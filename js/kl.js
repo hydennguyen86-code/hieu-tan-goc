@@ -1,0 +1,167 @@
+/* [Fable] KL core namespace: registries + small utilities.
+ * Loaded first. Works in the browser (window.KL) and in Node tests (globalThis.KL).
+ * Lessons and widgets NEVER edit this file - they call KL.registerLesson / KL.registerWidget.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+
+  KL.version = '1.0.0';
+  KL.STEPS = ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review'];
+
+  KL.SUBJECTS = {
+    physics:   { vi: 'Vật lý',              en: 'Physics',          color: '#2563eb', soft: '#dbeafe' },
+    chemistry: { vi: 'Hoá học',             en: 'Chemistry',        color: '#0d9488', soft: '#ccfbf1' },
+    math:      { vi: 'Toán',                en: 'Mathematics',      color: '#7c3aed', soft: '#ede9fe' },
+    science:   { vi: 'Tự nhiên và Xã hội',  en: 'Nature & Society', color: '#3f8f29', soft: '#dcfce7' }
+  };
+
+  KL.manifest = null;   // set by lessons/manifest.js through KL.defineManifest
+  KL.nodes = {};        // id -> graph node from the manifest (always present)
+  KL.nodeOrder = [];    // ids in manifest order
+  KL.lessons = {};      // id -> lesson content (present only once its file registered)
+  KL.widgets = {};      // name -> factory(host, ctx)
+  KL.errors = [];       // registration problems, shown on the parent page
+
+  function warn(msg) {
+    KL.errors.push(msg);
+    if (root.console && root.console.warn) root.console.warn('[KL] ' + msg);
+  }
+  KL.warn = warn;
+
+  /** Called once by lessons/manifest.js. */
+  KL.defineManifest = function (manifest) {
+    KL.manifest = manifest;
+    KL.nodes = {};
+    KL.nodeOrder = [];
+    (manifest.lessons || []).forEach(function (n) {
+      if (KL.nodes[n.id]) { warn('Manifest: duplicate lesson id ' + n.id); return; }
+      n.prerequisites = n.prerequisites || [];
+      n.related = n.related || [];
+      KL.nodes[n.id] = n;
+      KL.nodeOrder.push(n.id);
+    });
+    KL.nodeOrder.forEach(function (id) {
+      var n = KL.nodes[id];
+      n.prerequisites.concat(n.related).forEach(function (p) {
+        if (!KL.nodes[p]) warn('Manifest: ' + id + ' refers to unknown lesson ' + p);
+      });
+    });
+  };
+
+  /** Lessons call this from lessons/<id>/lesson.js. Content only; graph data lives in the manifest. */
+  KL.registerLesson = function (lesson) {
+    if (!lesson || typeof lesson.id !== 'string') { warn('registerLesson: missing id'); return; }
+    if (!KL.nodes[lesson.id]) { warn('registerLesson: "' + lesson.id + '" is not in lessons/manifest.js'); return; }
+    if (KL.lessons[lesson.id]) { warn('registerLesson: "' + lesson.id + '" registered twice'); return; }
+    KL.lessons[lesson.id] = lesson;
+  };
+
+  /** Widgets call this from lessons/<id>/widgets.js. Name must be "<lessonId>/<name>" (or "shared/<name>" for core). */
+  KL.registerWidget = function (name, factory) {
+    if (typeof name !== 'string' || typeof factory !== 'function') { warn('registerWidget: bad arguments'); return; }
+    if (KL.widgets[name]) { warn('registerWidget: "' + name + '" registered twice'); return; }
+    KL.widgets[name] = factory;
+  };
+
+  /* ---------- graph helpers ---------- */
+  KL.graph = {
+    node: function (id) { return KL.nodes[id] || null; },
+    title: function (id) { var n = KL.nodes[id]; return n ? n.title : { vi: id, en: id }; },
+    forGrade: function (grade) {
+      return KL.nodeOrder.filter(function (id) { return grade == null || KL.nodes[id].grade === grade; });
+    },
+    leadsTo: function (id) {
+      return KL.nodeOrder.filter(function (x) { return KL.nodes[x].prerequisites.indexOf(id) >= 0; });
+    },
+    relatedOf: function (id) {
+      var out = (KL.nodes[id] ? KL.nodes[id].related.slice() : []);
+      KL.nodeOrder.forEach(function (x) {
+        if (KL.nodes[x].related.indexOf(id) >= 0 && out.indexOf(x) < 0) out.push(x);
+      });
+      return out;
+    },
+    /** depth = longest prerequisite chain above the node (0 for roots). Throws on cycles. */
+    depth: function (id, seen) {
+      seen = seen || {};
+      if (seen[id]) throw new Error('Cycle in prerequisites at ' + id);
+      seen[id] = true;
+      var n = KL.nodes[id], d = 0;
+      if (n) n.prerequisites.forEach(function (p) {
+        if (KL.nodes[p]) d = Math.max(d, 1 + KL.graph.depth(p, seen));
+      });
+      seen[id] = false;
+      return d;
+    }
+  };
+
+  /* ---------- utilities ---------- */
+  KL.util = {
+    clone: function (o) { return JSON.parse(JSON.stringify(o)); },
+    clamp: function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); },
+    round: function (v, digits) { var p = Math.pow(10, digits || 0); return Math.round(v * p) / p; },
+    isBi: function (o) {
+      return !!o && typeof o === 'object' && typeof o.vi === 'string' && typeof o.en === 'string' &&
+        o.vi.trim() !== '' && o.en.trim() !== '';
+    },
+    /** Reads a number typed by a child, Vietnamese or English style. Returns an array of candidate values:
+     *  [] = not a number, [v] = clear, [a, b] = ambiguous ("1.020" / "1,020": 1020 or 1.02?) - the caller accepts either
+     *  if one is right, otherwise asks which one was meant. Spaces group thousands; several groups are unambiguous. */
+    parseNumber: function (str) {
+      var s = String(str == null ? '' : str).trim().replace(/[\s\u00a0\u202f]/g, '').replace(/\u2212/g, '-');
+      if (!/^-?[\d.,]+$/.test(s) || !/\d/.test(s)) return [];
+      var neg = s[0] === '-' ? -1 : 1; if (neg < 0) s = s.slice(1);
+      var dots = (s.match(/\./g) || []).length, commas = (s.match(/,/g) || []).length;
+      function num(x) { var v = parseFloat(x); return isFinite(v) ? [neg * v] : []; }
+      if (!dots && !commas) return num(s);
+      if (dots && commas) {                       // 1.020,5 (vi) or 1,020.5 (en): the LAST separator is the decimal mark
+        var dec = s.lastIndexOf('.') > s.lastIndexOf(',') ? '.' : ',', grp = dec === '.' ? ',' : '.';
+        var parts = s.split(dec);
+        if (parts.length !== 2 || !new RegExp('^\\d{1,3}(\\' + grp + '\\d{3})+$').test(parts[0]) || !/^\d+$/.test(parts[1])) return [];
+        return num(parts[0].split(grp).join('') + '.' + parts[1]);
+      }
+      var sep = dots ? '.' : ',', n = dots || commas, pieces = s.split(sep);
+      if (pieces.some(function (x) { return x === ''; })) return [];
+      var grouped = pieces[0].length <= 3 && pieces.slice(1).every(function (x) { return x.length === 3; });
+      if (n > 1) return grouped ? num(pieces.join('')) : [];          // 1.020.000
+      if (grouped && pieces[0] !== '0') {                              // 1.020 or 1,020: thousands or decimal?
+        var a = num(pieces.join('')), b = num(pieces[0] + '.' + pieces[1]);
+        return a.concat(b);
+      }
+      return num(pieces[0] + '.' + pieces[1]);                         // 1,5  0,25  3.6
+    },
+    /** Local calendar day key, e.g. "2026-11-28". */
+    dayKey: function (date) {
+      var d = date ? new Date(date) : new Date();
+      var m = d.getMonth() + 1, day = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+    },
+    endOfDay: function (date) {
+      var d = date ? new Date(date) : new Date();
+      d.setHours(23, 59, 59, 999);
+      return d;
+    },
+    /** Fisher-Yates; pass rng() for deterministic tests. Returns a new array. */
+    shuffle: function (arr, rng) {
+      var a = arr.slice(), r = rng || Math.random;
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(r() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    },
+    /** Small seeded RNG (mulberry32) for reproducible shuffles in tests. */
+    rng: function (seed) {
+      var s = seed >>> 0;
+      return function () {
+        s += 0x6D2B79F5; var t = s;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+  };
+
+  /** Clock indirection so tests (and the e2e "time travel") can move time: KL.now = function(){...}. */
+  KL.now = function () { return new Date(); };
+})(typeof window !== 'undefined' ? window : globalThis);

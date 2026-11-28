@@ -1,0 +1,414 @@
+/* [Sonnet-A] m7-angles - lesson: supplementary (adjacent) angles and vertical angles.
+ * Original content and figures. Graph data (title, prerequisites) lives in lessons/manifest.js.
+ * Colour code used in every figure: BLUE = one pair of vertical angles, ORANGE = the other pair.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, T = KL.svg.t;
+  var INK = '#1e293b', BLUE = '#2563eb', ORANGE = '#ea580c', GREEN = '#15803d', MUTED = '#64748b', RED = '#dc2626';
+
+  /* ---------- small SVG string helpers ---------- */
+  function f(n) { return Math.round(n * 10) / 10; }
+  function P(cx, cy, r, deg) { var a = deg * Math.PI / 180; return [f(cx + r * Math.cos(a)), f(cy - r * Math.sin(a))]; }
+  function sec(cx, cy, r, a0, a1, color, op) {
+    var p0 = P(cx, cy, r, a0), p1 = P(cx, cy, r, a1);
+    return '<path d="M' + cx + ',' + cy + ' L' + p0[0] + ',' + p0[1] + ' A' + r + ',' + r + ' 0 ' + ((a1 - a0) > 180 ? 1 : 0) + ' 0 ' + p1[0] + ',' + p1[1] + ' Z" fill="' + color + '" fill-opacity="' + (op || 0.28) + '" stroke="' + color + '" stroke-width="2"/>';
+  }
+  function arc(cx, cy, r, a0, a1, color, w) {
+    var p0 = P(cx, cy, r, a0), p1 = P(cx, cy, r, a1);
+    return '<path d="M' + p0[0] + ',' + p0[1] + ' A' + r + ',' + r + ' 0 ' + ((a1 - a0) > 180 ? 1 : 0) + ' 0 ' + p1[0] + ',' + p1[1] + '" fill="none" stroke="' + color + '" stroke-width="' + (w || 3) + '"/>';
+  }
+  function ln(x1, y1, x2, y2, color, w, dash) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 4) + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+  }
+  function ray(cx, cy, r, deg, color, w, dash) { var p = P(cx, cy, r, deg); return ln(cx, cy, p[0], p[1], color, w, dash); }
+  function dot(x, y, r, color) { return '<circle cx="' + x + '" cy="' + y + '" r="' + (r || 5) + '" fill="' + (color || INK) + '"/>'; }
+  function L(x, y, s, color, size, anchor) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 18) + '" font-weight="800" fill="' + (color || INK) + '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + s + '</text>';
+  }
+  function box(x, y, w, h, fill, stroke) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
+  }
+  /** Two crossing lines at centre (cx,cy): line AC horizontal, line BD at theta degrees. Returns svg fragments. */
+  function crossing(cx, cy, theta, len, o) {
+    o = o || {};
+    var a = [0, theta, 180, 180 + theta], names = ['A', 'B', 'C', 'D'], s = '';
+    var secs = [[0, theta, BLUE], [theta, 180, ORANGE], [180, 180 + theta, BLUE], [180 + theta, 360, ORANGE]];
+    if (!o.noSectors) secs.forEach(function (x, i) { if (!o.only || o.only.indexOf(i) >= 0) s += sec(cx, cy, o.r || 60, x[0], x[1], x[2], o.op); });
+    s += ln(P(cx, cy, len, 0)[0], P(cx, cy, len, 0)[1], P(cx, cy, len, 180)[0], P(cx, cy, len, 180)[1], INK, 4);
+    s += ln(P(cx, cy, len, theta)[0], P(cx, cy, len, theta)[1], P(cx, cy, len, 180 + theta)[0], P(cx, cy, len, 180 + theta)[1], INK, 4);
+    a.forEach(function (d, i) { var p = P(cx, cy, len + 18, d); s += L(p[0], p[1] + 6, names[i], INK, 18); });
+    s += dot(cx, cy, 5.5) + L(cx + 4, cy + 26, 'O', INK, 18);
+    return s;
+  }
+
+  /* Figure: scissors are two crossing lines (hook) */
+  var figScissors = (function () {
+    var cx = 330, cy = 140, s = '<svg viewBox="0 0 660 290" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="290" fill="#f8fafc"/>';
+    var th = 24;          // half of the opening angle
+    // blades (right) and handles (left)
+    s += sec(cx, cy, 78, 180 - th, 180 + th, BLUE, 0.28) + sec(cx, cy, 78, -th, th, BLUE, 0.28);
+    [th, -th, 180 - th, 180 + th].forEach(function (d) { s += ray(cx, cy, 220, d, '#475569', 11); });
+    [180 - th, 180 + th].forEach(function (d) { var p = P(cx, cy, 255, d); s += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="36" ry="26" fill="none" stroke="#475569" stroke-width="9"/>'; });
+    [th, -th].forEach(function (d) { var p = P(cx, cy, 222, d); s += dot(p[0], p[1], 7, '#475569'); });
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="#e2e8f0" stroke="#334155" stroke-width="4"/>';
+    s += arc(cx, cy, 98, 180 - th + 2, 180 + th - 2, BLUE, 4) + arc(cx, cy, 98, -th + 2, th - 2, BLUE, 4);
+    s += T(78, 132, 'tay cầm', 'handles', { size: 17, weight: 800, fill: INK }) + T(582, 132, 'lưỡi kéo', 'blades', { size: 17, weight: 800, fill: INK });
+    s += T(228, 272, 'góc mở của tay cầm', 'handle opening', { size: 15, weight: 700, fill: BLUE });
+    s += T(452, 272, 'góc mở của lưỡi: ?', 'blade opening: ?', { size: 15, weight: 700, fill: BLUE });
+    return s + '</svg>';
+  })();
+
+  /* Figure: a straight angle split by a ray */
+  var figStraight = (function () {
+    var cx = 330, cy = 170, th = 62, s = '<svg viewBox="0 0 660 230" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="230" fill="#f8fafc"/>';
+    s += sec(cx, cy, 110, 0, th, BLUE, 0.28) + sec(cx, cy, 110, th, 180, ORANGE, 0.28);
+    s += ln(60, cy, 600, cy, INK, 4) + ray(cx, cy, 200, th, INK, 4);
+    s += dot(cx, cy, 5.5) + L(cx + 4, cy + 28, 'O', INK, 18) + L(612, cy + 7, 'A', INK, 18) + L(48, cy + 7, 'C', INK, 18);
+    var pb = P(cx, cy, 218, th); s += L(pb[0], pb[1] + 6, 'B', INK, 18);
+    s += L(cx + 70, cy - 22, 'AOB', '#1d4ed8', 17) + L(cx - 78, cy - 62, 'BOC', '#c2410c', 17);
+    s += T(cx, cy + 56, 'A, O, C thẳng hàng: AOC là góc bẹt = 180°', 'A, O, C lie on one line: AOC is a straight angle = 180°', { size: 15, weight: 700, fill: INK });
+    return s + '</svg>';
+  })();
+
+  /* Figure: the three-step proof picture (theta = 50) */
+  var figProof = (function () {
+    var cx = 250, cy = 150, th = 50, s = '<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="300" fill="#f8fafc"/>';
+    s += sec(cx, cy, 80, th, 180, ORANGE, 0.3) + sec(cx, cy, 64, 0, th, BLUE, 0.3) + sec(cx, cy, 64, 180, 180 + th, BLUE, 0.3);
+    s += crossing(cx, cy, th, 140, { noSectors: true });
+    s += arc(cx, cy, 36, 2, th - 2, BLUE, 3) + arc(cx, cy, 36, 182, 180 + th - 2, BLUE, 3) + arc(cx, cy, 36, th + 2, 178, ORANGE, 3) + arc(cx, cy, 44, th + 2, 178, ORANGE, 3);
+    s += L(cx + 98, cy - 34, 'AOB', '#1d4ed8', 16) + L(cx - 100, cy + 52, 'COD', '#1d4ed8', 16) + L(cx - 40, cy - 94, 'BOC', '#c2410c', 17);
+    s += box(470, 30, 215, 64, '#ffffff', ORANGE) + T(578, 56, 'AOB và BOC kề bù', 'AOB and BOC are supplementary', { size: 14, weight: 800, fill: INK }) ;
+    s += box(470, 118, 215, 64, '#ffffff', ORANGE) + T(578, 144, 'COD và BOC kề bù', 'COD and BOC are supplementary', { size: 14, weight: 800, fill: INK });
+    s += box(470, 206, 215, 64, '#ecfdf5', GREEN) + T(578, 232, 'Vậy AOB = COD', 'So AOB = COD', { size: 17, weight: 800, fill: '#14532d' });
+    s += '<path d="M578,94 L578,118 M578,182 L578,206" stroke="' + MUTED + '" stroke-width="3" fill="none"/>';
+    return s + '</svg>';
+  })();
+
+  /* Figure: a paper fan - equal angles with a common vertex that are NOT vertical */
+  var figFan = (function () {
+    var cx = 330, cy = 210, s = '<svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="250" fill="#f8fafc"/>';
+    s += sec(cx, cy, 170, 40, 80, BLUE, 0.28) + sec(cx, cy, 170, 80, 120, ORANGE, 0.28);
+    s += ray(cx, cy, 190, 40, INK, 4) + ray(cx, cy, 190, 80, INK, 4) + ray(cx, cy, 190, 120, INK, 4);
+    s += dot(cx, cy, 5.5) + L(cx + 4, cy + 26, 'O', INK, 18);
+    var px = P(cx, cy, 208, 40), py = P(cx, cy, 208, 80), pz = P(cx, cy, 208, 120);
+    s += L(px[0], px[1] + 6, 'X', INK, 18) + L(py[0], py[1] + 2, 'Y', INK, 18) + L(pz[0], pz[1] + 6, 'Z', INK, 18);
+    s += arc(cx, cy, 70, 42, 78, BLUE, 3) + arc(cx, cy, 70, 82, 118, ORANGE, 3);
+    s += L(cx + 70, cy - 78, '40°', '#1d4ed8', 18) + L(cx - 66, cy - 78, '40°', '#c2410c', 18);
+    return s + '</svg>';
+  })();
+
+  /* Figure: same angle, different arm lengths */
+  var figArms = (function () {
+    var s = '<svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="200" fill="#f8fafc"/>';
+    s += sec(70, 160, 60, 0, 40, BLUE, 0.28) + ln(70, 160, 270, 160, INK, 4) + ray(70, 160, 200, 40, INK, 4) + dot(70, 160, 5) + arc(70, 160, 40, 2, 38, BLUE, 3);
+    s += sec(420, 160, 60, 0, 40, BLUE, 0.28) + ln(420, 160, 480, 160, INK, 4) + ray(420, 160, 60, 40, INK, 4) + dot(420, 160, 5) + arc(420, 160, 40, 2, 38, BLUE, 3);
+    s += L(120, 118, '40°', '#1d4ed8', 18) + L(470, 118, '40°', '#1d4ed8', 18);
+    s += T(170, 30, 'cạnh vẽ dài', 'long arms', { size: 15, weight: 700, fill: INK }) + T(450, 30, 'cạnh vẽ ngắn', 'short arms', { size: 15, weight: 700, fill: INK });
+    s += T(560, 130, 'cùng 40°', 'same 40°', { size: 17, weight: 800, fill: GREEN });
+    return s + '</svg>';
+  })();
+
+  /* Figure: question figure, crossing lines with one known angle */
+  function figCross(theta, label) {
+    var s = '<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="270" fill="#f8fafc"/>';
+    s += crossing(310, 135, theta, 195, { op: 0.28, r: 60 });
+    s += arc(310, 135, 34, 2, theta - 2, BLUE, 3);
+    var m = P(310, 135, 90, theta / 2); s += L(m[0] + 6, m[1] + 6, label, '#1d4ed8', 18);
+    return s + '</svg>';
+  }
+
+  /* Figure: folding chair (two crossing wooden bars) */
+  var figChair = (function () {
+    var cx = 310, cy = 120, th = 56, s = '<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="270" fill="#f8fafc"/>';
+    s += '<rect x="40" y="236" width="540" height="10" rx="4" fill="#cbd5e1"/>';
+    var tl = P(cx, cy, 120, 90 + th / 2), tr = P(cx, cy, 120, 90 - th / 2), bl = P(cx, cy, 120, 270 - th / 2), br = P(cx, cy, 120, 270 + th / 2);
+    s += ln(tl[0], tl[1], br[0], br[1], '#92400e', 12) + ln(tr[0], tr[1], bl[0], bl[1], '#92400e', 12);
+    s += ln(tl[0] - 8, tl[1], tr[0] + 8, tr[1], '#92400e', 14);
+    s += dot(cx, cy, 9, '#e2e8f0') + '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="none" stroke="#334155" stroke-width="3"/>';
+    s += arc(cx, cy, 52, 270 - th / 2 + 5, 270 + th / 2 - 5, BLUE, 4);
+    s += L(cx, cy + 82, '56°', '#1d4ed8', 19);
+    s += T(cx + 150, 62, 'góc phía trên chốt: ?', 'angle above the pivot: ?', { size: 15, weight: 700, fill: ORANGE, anchor: 'start' });
+    s += T(cx - 150, 62, 'mặt ghế', 'seat', { size: 15, weight: 700, fill: INK, anchor: 'end' });
+    s += T(cx + 85, 205, 'góc giữa hai chân = 56°', 'angle between the legs = 56°', { size: 14, weight: 700, fill: BLUE, anchor: 'start' });
+    s += sec(cx, cy, 40, 90 - th / 2, 90 + th / 2, ORANGE, 0.25);
+    return s + '</svg>';
+  })();
+
+  /* Figure: the whole lesson on one page */
+  var figMap = (function () {
+    var s = '<svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="480" fill="#f8fafc"/>';
+    s += T(380, 26, 'HAI ĐƯỜNG THẲNG CẮT NHAU TẠO BỐN GÓC', 'TWO CROSSING LINES MAKE FOUR ANGLES', { size: 18, weight: 800, fill: '#4c1d95' });
+    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M200,186 L322,262"/><path d="M560,186 L438,262"/></g>';
+    s += box(20, 48, 360, 138, '#ffffff', ORANGE) + T(200, 76, 'KỀ BÙ', 'SUPPLEMENTARY (linear pair)', { size: 18, weight: 800, fill: INK });
+    s += T(200, 120, 'chung 1 cạnh, 2 cạnh kia là tia đối', 'one shared side, other sides opposite', { size: 13.5, fill: INK }) + T(200, 158, 'tổng = 180° (ghép thành góc bẹt)', 'sum = 180° (they fill a straight angle)', { size: 13.5, weight: 700, fill: '#9a3412' });
+    s += box(380, 48, 360, 138, '#ffffff', BLUE) + T(560, 76, 'ĐỐI ĐỈNH', 'VERTICAL', { size: 18, weight: 800, fill: INK });
+    s += T(560, 120, 'cạnh này là tia đối của cạnh kia', 'sides are opposite rays', { size: 13.5, fill: INK }) + T(560, 158, 'bằng nhau (cùng kề bù với góc thứ ba)', 'equal (same supplement)', { size: 13.5, weight: 700, fill: '#1d4ed8' });
+    s += crossing(380, 290, 52, 80, { r: 50, op: 0.3 });
+    s += L(380 + 58, 290 - 22, '52°', '#1d4ed8', 16) + L(380 - 58, 290 - 30, '128°', '#c2410c', 16);
+    s += box(20, 392, 720, 80, '#fef3c7', '#b45309') + T(380, 416, 'Cẩn thận ba cái bẫy', 'Watch out for three traps', { size: 16, weight: 800, fill: '#78350f' });
+    s += T(140, 448, 'Tổng 180° chưa chắc là kề bù', 'Sum 180° is not always a linear pair', { size: 12.5, fill: INK });
+    s += T(380, 448, 'Bằng nhau + chung đỉnh chưa chắc đối đỉnh', 'Equal + same vertex is not always vertical', { size: 12.5, fill: INK });
+    s += T(620, 448, 'Đo bằng thước chỉ gần đúng', 'Measuring is only approximate', { size: 12.5, fill: INK });
+    return s + '</svg>';
+  })();
+
+  KL.registerLesson({
+    id: 'm7-angles',
+    version: 1,
+    minutes: 30,
+    summary: { vi: 'Vì sao khi con mở tay cầm kéo ra thì lưỡi kéo mở đúng bằng ấy, và vì sao điều đó luôn đúng với mọi hai đường thẳng cắt nhau.', en: 'Why opening the handles of scissors opens the blades by exactly the same angle, and why that holds for any two crossing lines.' },
+
+    terms: [
+      { vi: 'góc', en: 'angle', note: { vi: 'hình tạo bởi hai tia chung gốc', en: 'two rays that start at the same point' } },
+      { vi: 'đỉnh, cạnh của góc', en: 'vertex, sides of an angle' },
+      { vi: 'độ (°)', en: 'degree (°)', note: { vi: 'một vòng tròn đầy là 360°', en: 'a full turn is 360°' } },
+      { vi: 'góc bẹt', en: 'straight angle', note: { vi: 'góc 180°, hai cạnh là hai tia đối nhau', en: 'a 180° angle whose sides are opposite rays' } },
+      { vi: 'hai tia đối nhau', en: 'opposite rays' },
+      { vi: 'hai góc kề bù', en: 'adjacent supplementary angles', note: { vi: 'sách tiếng Anh gọi là linear pair', en: 'also called a linear pair' } },
+      { vi: 'hai góc bù nhau', en: 'supplementary angles', note: { vi: 'tổng 180°, không cần kề nhau', en: 'sum 180°, they need not be adjacent' } },
+      { vi: 'hai góc đối đỉnh', en: 'vertical angles', note: { vi: 'còn gọi là vertically opposite angles', en: 'also called vertically opposite angles' } },
+      { vi: 'hai đường thẳng cắt nhau', en: 'intersecting lines' }
+    ],
+
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: { vi: 'Bài giảng Toán 7: hai góc kề bù, hai góc đối đỉnh', en: 'Vietnamese Math 7 lessons: supplementary and vertical angles' },
+        url: 'https://www.youtube.com/results?search_query=%C4%91%E1%BB%91i+%C4%91%E1%BB%89nh+k%E1%BB%81+b%C3%B9+to%C3%A1n+l%E1%BB%9Bp+7+hai+g%C3%B3c+%C4%91%E1%BB%91i+%C4%91%E1%BB%89nh' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
+        title: { vi: 'Giới thiệu góc đối đỉnh (tiếng Anh, có thể bật phụ đề)', en: 'Introduction to vertical angles' },
+        url: 'https://www.youtube.com/watch?v=_7aUxFzTG5w' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
+        title: { vi: 'Góc đối đỉnh, góc kề nhau và cặp góc nằm trên đường thẳng (tiếng Anh)', en: 'Vertical, adjacent and linearly paired angles' },
+        url: 'https://www.youtube.com/watch?v=vAlazPPFlyY' }
+    ],
+
+    steps: {
+      /* 1 ---------------------------------------------------------------- */
+      hook: {
+        scenario: { vi: 'Con cầm cái kéo cắt giấy. Hai tay cầm ở phía con, hai lưỡi kéo ở phía kia chốt. Tay cầm khép lại thì lưỡi khép lại; tay cầm mở ra thì lưỡi mở ra. Bây giờ con mở hai tay cầm rộng thêm đúng 10° so với lúc trước.', en: 'You hold scissors to cut paper. The two handles are on your side, the two blades are on the far side of the pivot. Squeeze the handles and the blades close; open the handles and the blades open. Now you open the handles exactly 10° wider than before.' },
+        figure: { svg: figScissors, alt: { vi: 'Cái kéo vẽ như hai đường thẳng bắt chéo nhau tại chốt: hai tay cầm bên trái tạo một góc, hai lưỡi bên phải tạo một góc.', en: 'Scissors drawn as two lines crossing at the pivot: the handles on the left make one angle, the blades on the right make another.' } },
+        prompt: { vi: 'Hai lưỡi kéo sẽ mở rộng thêm bao nhiêu?', en: 'By how much do the blades open wider?' },
+        options: [
+          { text: { vi: 'Nhiều hơn 10°, vì đầu lưỡi kéo ở xa chốt nên "phóng đại" lên.', en: 'More than 10°, because the blade tips are far from the pivot and "magnify" the motion.' } },
+          { text: { vi: 'Đúng 10°, bằng với góc tay cầm mở thêm.', en: 'Exactly 10°, the same as the handles.' } },
+          { text: { vi: 'Ít hơn 10°, vì lưỡi kéo ngắn hơn phần tay cầm.', en: 'Less than 10°, because the blades are shorter than the handle part.' } }
+        ],
+        answer: 1,
+        reveal: { vi: 'Hai tay cầm và hai lưỡi kéo nằm trên hai đường thẳng cắt nhau ở chốt. Góc giữa hai tay cầm và góc giữa hai lưỡi là hai góc **đối đỉnh**, và hai góc đối đỉnh luôn bằng nhau. Độ dài của cạnh không làm góc thay đổi. Hôm nay con sẽ tự thấy vì sao điều này đúng với mọi hai đường thẳng cắt nhau, chứ không chỉ với cái kéo.', en: 'The handles and the blades lie on two lines that cross at the pivot. The angle between the handles and the angle between the blades are **vertical angles**, and vertical angles are always equal. The length of the sides does not change the angle. Today you will see why this holds for any two crossing lines, not just scissors.' }
+      },
+
+      /* 2 ---------------------------------------------------------------- */
+      explore: {
+        intro: { vi: 'Hai đường thẳng AC và BD cắt nhau tại O. Con **kéo điểm B** (hoặc dùng thanh trượt) để xoay đường BD. Hai góc **cùng màu** là một cặp. Thanh dài ở dưới cho con thấy hai góc kề nhau ghép lại thế nào. Hãy thử mọi thứ trước khi trả lời.', en: 'Lines AC and BD cross at O. **Drag point B** (or use the slider) to turn line BD. Two angles of the **same colour** form a pair. The long bar below shows how two neighbouring angles fit together. Try everything before you answer.' },
+        widget: 'm7-angles/crossing',
+        tasks: [
+          { id: 'sum', auto: true, text: { vi: 'Xoay BD sang ít nhất 3 vị trí khác nhau. Mỗi lần, nhìn thanh 180°: hai góc kề nhau cộng lại bằng bao nhiêu?', en: 'Turn BD to at least 3 different positions. Each time, look at the 180° bar: what do two neighbouring angles add up to?' } },
+          { id: 'spin', auto: true, text: { vi: 'Bấm "Xoay nửa vòng quanh O". Hai hình mờ rơi vào đâu? Điều đó nói gì về hai góc đối đỉnh?', en: 'Press "Half-turn about O". Where do the two faint shapes land? What does that say about vertical angles?' } },
+          { id: 'predict', auto: true, text: { vi: 'Bấm "Thử thách". Cho trước góc AOB, đoán cả ba góc còn lại mà không nhìn số, rồi bấm Kiểm tra.', en: 'Press "Challenge". Given angle AOB, predict all three other angles without seeing numbers, then press Check.' } },
+          { id: 'right', auto: true, text: { vi: 'Xoay để một góc đúng 90°. Ba góc còn lại là bao nhiêu? Con đoán được trước không?', en: 'Turn until one angle is exactly 90°. What are the other three? Could you have guessed?' } }
+        ]
+      },
+
+      /* 3 ---------------------------------------------------------------- */
+      why: {
+        blocks: [
+          { type: 'text', text: { vi: 'Nhắc lại: **góc** là hai tia chung gốc; gốc là **đỉnh**, hai tia là hai **cạnh**. Ta đo góc bằng **độ**. Xoay đủ một vòng là 360°, xoay nửa vòng là 180°. Góc 180° có hai cạnh nằm trên cùng một đường thẳng, về hai phía của đỉnh, gọi là **góc bẹt**. Hai tia như thế gọi là **hai tia đối nhau**.', en: 'Recall: an **angle** is two rays from the same point; the point is the **vertex**, the rays are the **sides**. We measure angles in **degrees**. A full turn is 360°, a half-turn is 180°. An angle of 180° has its two sides on one line, on opposite sides of the vertex, and is called a **straight angle**. Such rays are called **opposite rays**.' } },
+          { type: 'figure', svg: figStraight,
+            alt: { vi: 'Đường thẳng AC đi qua O. Tia OB chia góc bẹt AOC thành hai góc: AOB màu xanh và BOC màu cam.', en: 'Line AC passes through O. Ray OB splits the straight angle AOC into two angles: AOB in blue and BOC in orange.' },
+            caption: { vi: 'Tia OB cắt góc bẹt thành hai phần.', en: 'Ray OB cuts the straight angle into two parts.' } },
+          { type: 'chain', title: { vi: 'Vì sao hai góc kề nhau cộng lại được 180°?', en: 'Why do two neighbouring angles add up to 180°?' }, items: [
+            { vi: 'Hai góc AOB và BOC **chung cạnh OB**, nên nằm cạnh nhau và không chồng lên nhau.', en: 'Angles AOB and BOC **share side OB**, so they sit next to each other without overlapping.' },
+            { vi: 'Hai cạnh còn lại là OA và OC. Chúng là **hai tia đối nhau**, tức là A, O, C nằm trên cùng một đường thẳng. Hai tia đó tạo thành một **góc bẹt** AOC = 180°.', en: 'The other two sides are OA and OC. They are **opposite rays**: A, O, C lie on one line. Together they make a **straight angle** AOC = 180°.' },
+            { vi: 'Tia OB chỉ chia góc bẹt đó làm hai phần, không bớt đi cũng không thêm vào. Vậy AOB + BOC = 180°. Hai góc như thế gọi là **hai góc kề bù**.', en: 'Ray OB only splits that straight angle into two parts, adding nothing and losing nothing. So AOB + BOC = 180°. Two such angles are called **adjacent supplementary angles** (a linear pair).' }
+          ] },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Hai góc cộng lại 180° thì là kề bù."** Chưa chắc. Góc 100° ở góc bàn và góc 80° ở cuối sân cộng lại cũng được 180° (ta nói chúng **bù nhau**), nhưng chúng không kề nhau nên không thể ghép thành một góc bẹt. Kề bù cần cả hai điều kiện: **kề nhau** và **tổng 180°**.', en: '**"Two angles that add to 180° are a linear pair."** Not necessarily. A 100° angle at a table corner and an 80° angle at the end of a field also add to 180° (we say they are **supplementary**), but they are not neighbours, so they cannot fit together into a straight angle. A linear pair needs both: **adjacent** and **sum 180°**.' } },
+          { type: 'check', question: { id: 'c-adj', type: 'mcq',
+            prompt: { vi: 'Ba điểm x, O, x\' thẳng hàng (O ở giữa). Tia Om nằm ở một phía của đường thẳng và góc xOm = 72°. Góc mOx\' bằng bao nhiêu?', en: 'Points x, O, x\' are on one line (O in the middle). Ray Om lies on one side of the line and angle xOm = 72°. What is angle mOx\'?' },
+            options: [
+              { text: { vi: '108°', en: '108°' }, correct: true, feedback: { vi: 'xOm và mOx\' chung cạnh Om, còn Ox và Ox\' là hai tia đối nhau, nên hai góc kề bù: 72° + 108° = 180°.', en: 'xOm and mOx\' share side Om, and Ox and Ox\' are opposite rays, so they are a linear pair: 72° + 108° = 180°.' } },
+              { text: { vi: '72°', en: '72°' }, feedback: { vi: 'Hai góc này không đối đỉnh, mà kề nhau. Nếu cả hai cùng 72° thì chúng chỉ chiếm 144°, chưa lấp đầy nửa vòng 180°.', en: 'These two angles are not vertical; they are neighbours. If both were 72° they would fill only 144°, not the half-turn of 180°.' } },
+              { text: { vi: '18°', en: '18°' }, feedback: { vi: 'Con đã lấy 90° trừ 72°. Nhưng ở đây hai góc ghép thành góc bẹt (180°), không phải góc vuông (90°).', en: 'That is 90° − 72°. But here the two angles fill a straight angle (180°), not a right angle (90°).' } }
+            ],
+            explain: { vi: 'Kề bù nghĩa là ghép thành góc bẹt, nên phần còn lại luôn là 180° trừ góc đã biết.', en: 'A linear pair fills a straight angle, so the rest is always 180° minus the known angle.' } } },
+          { type: 'text', text: { vi: 'Khi hai đường thẳng cắt nhau tại O, ta có bốn tia: OA, OB, OC, OD, trong đó OA đối OC và OB đối OD. Hai góc **không kề nhau**, đứng đối diện nhau qua đỉnh O, như AOB và COD: cạnh OA của góc này là tia đối của cạnh OC của góc kia, và OB là tia đối của OD. Ta gọi chúng là **hai góc đối đỉnh**.', en: 'When two lines cross at O we get four rays: OA, OB, OC, OD, where OA is opposite OC and OB is opposite OD. Two angles that are **not neighbours** but face each other across O, such as AOB and COD, are special: side OA of one is the opposite ray of side OC of the other, and OB is opposite OD. We call them **vertical angles**.' } },
+          { type: 'chain', title: { vi: 'Vì sao hai góc đối đỉnh bằng nhau?', en: 'Why are vertical angles equal?' }, items: [
+            { vi: 'Hãy nhìn góc thứ ba BOC, nằm giữa hai góc AOB và COD.', en: 'Look at a third angle, BOC, which sits between AOB and COD.' },
+            { vi: 'AOB và BOC là hai góc kề bù, nên AOB = 180° − BOC.', en: 'AOB and BOC are a linear pair, so AOB = 180° − BOC.' },
+            { vi: 'COD và BOC cũng kề bù (chung cạnh OC, còn OB và OD là hai tia đối nhau), nên COD = 180° − BOC.', en: 'COD and BOC are also a linear pair (they share side OC, and OB and OD are opposite rays), so COD = 180° − BOC.' },
+            { vi: 'AOB và COD cùng bằng 180° − BOC, nên **AOB = COD**. Ta không đo gì cả, và lập luận đúng với mọi góc BOC.', en: 'AOB and COD both equal 180° − BOC, so **AOB = COD**. We measured nothing, and the argument works for every size of BOC.' }
+          ] },
+          { type: 'figure', svg: figProof,
+            alt: { vi: 'Hai đường thẳng cắt nhau tại O. Góc BOC màu cam kề bù với cả AOB và COD (màu xanh). Ba ô bên phải: AOB và BOC kề bù; COD và BOC kề bù; vậy AOB bằng COD.', en: 'Two lines cross at O. The orange angle BOC is supplementary to both AOB and COD (blue). Three boxes on the right: AOB and BOC supplementary; COD and BOC supplementary; so AOB equals COD.' },
+            caption: { vi: 'Góc cam là "người trung gian".', en: 'The orange angle is the "go-between".' } },
+          { type: 'check', question: { id: 'c-proof', type: 'order',
+            prompt: { vi: 'Sắp xếp các bước lập luận cho đúng thứ tự để chứng minh AOB = COD.', en: 'Put the steps in the right order to show that AOB = COD.' },
+            items: [
+              { text: { vi: 'AOB kề bù với BOC, nên AOB = 180° − BOC.', en: 'AOB and BOC are a linear pair, so AOB = 180° − BOC.' } },
+              { text: { vi: 'COD cũng kề bù với BOC, nên COD = 180° − BOC.', en: 'COD and BOC are also a linear pair, so COD = 180° − BOC.' } },
+              { text: { vi: 'Hai góc cùng bằng 180° − BOC, nên AOB = COD.', en: 'Both equal 180° − BOC, so AOB = COD.' } }
+            ],
+            wrongFeedback: { vi: 'Hãy nghĩ: ta cần hai điều "cùng bằng một số" trước, rồi mới kết luận chúng bằng nhau. Kết luận luôn đứng cuối.', en: 'Think: first we need two facts saying "equal to the same number", and only then can we conclude they are equal. The conclusion comes last.' },
+            explain: { vi: 'Hai thứ cùng bằng một thứ thứ ba thì bằng nhau. Đó là cách suy luận quen thuộc trong hình học.', en: 'Two things that are both equal to a third thing are equal to each other. This is a basic move in geometry.' } } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Hai góc bằng nhau và chung đỉnh thì đối đỉnh."** Sai. Trong chiếc quạt giấy, hai nan cạnh nhau tạo hai góc 40° chung đỉnh O, nhưng chúng kề nhau chứ không đối diện nhau. Đối đỉnh cần **cạnh này là tia đối của cạnh kia**, không phải chỉ cần bằng nhau.', en: '**"Equal angles with the same vertex are vertical."** Wrong. In a paper fan, two neighbouring slats make two 40° angles with the same vertex O, but they are neighbours, not facing each other. Vertical angles need **each side to be the opposite ray of a side of the other angle**, not just equal size.' } },
+          { type: 'figure', svg: figArms,
+            alt: { vi: 'Hai góc cùng 40°: một góc vẽ với hai cạnh dài, một góc vẽ với hai cạnh ngắn.', en: 'Two angles of 40°: one drawn with long sides, one with short sides.' },
+            caption: { vi: 'Cạnh vẽ dài hay ngắn không làm góc to hay nhỏ. Cạnh là tia, kéo dài mãi.', en: 'Long or short drawn sides do not change the angle. A side is a ray that goes on forever.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Hình vẽ chỉ là một ví dụ minh hoạ. Đường thẳng thật kéo dài vô tận, ta chỉ vẽ một đoạn. Đo bằng thước đo góc cho kết quả gần đúng (sai vài độ là bình thường). Còn lập luận kề bù ở trên cho kết quả **đúng cho mọi hình**, kể cả hình ta chưa vẽ.', en: 'A drawing is only one example. A real line goes on forever and we draw a piece of it. Measuring with a protractor gives approximate results (an error of a few degrees is normal). The linear-pair argument above gives a result that is **true for every picture**, even ones we have not drawn.' } },
+          { type: 'callout', kind: 'real', text: { vi: 'Cái kéo, ghế xếp chữ X, kìm, cầu thang xếp, hai thanh chéo trên cổng sắt: đều là hai thanh cắt nhau. Mở một cặp góc thêm bao nhiêu thì cặp đối đỉnh mở thêm đúng bấy nhiêu. Đó là lí do kéo cắt đều ở hai lưỡi.', en: 'Scissors, an X-shaped folding chair, pliers, a folding ladder, crossed bars on a gate: all are two bars crossing. Open one angle by some amount and its vertical partner opens by exactly the same amount. That is why both blades of a pair of scissors move together.' } }
+        ]
+      },
+
+      /* 4 ---------------------------------------------------------------- */
+      summary: {
+        figure: { svg: figMap,
+          alt: { vi: 'Sơ đồ: hai đường thẳng cắt nhau ở giữa, tạo bốn góc 52°, 128°, 52°, 128°. Bên trái: kề bù, tổng 180°. Bên phải: đối đỉnh, bằng nhau. Hàng dưới: ba cái bẫy cần tránh.', en: 'Diagram: two crossing lines in the middle making four angles 52°, 128°, 52°, 128°. Left: supplementary pair, sum 180°. Right: vertical pair, equal. Bottom: three traps to avoid.' },
+          caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
+        keyPoints: [
+          { vi: 'Hai góc kề bù chung một cạnh và hai cạnh còn lại là hai tia đối nhau, nên tổng bằng 180° (góc bẹt).', en: 'Two supplementary neighbours share one side and their other sides are opposite rays, so they sum to 180° (a straight angle).' },
+          { vi: 'Hai góc đối đỉnh có cạnh này là tia đối của cạnh kia, và luôn bằng nhau.', en: 'Vertical angles have sides that are opposite rays of each other, and they are always equal.' },
+          { vi: 'Lí do đối đỉnh bằng nhau: chúng cùng kề bù với góc thứ ba, nên cùng bằng 180° trừ góc đó.', en: 'Why vertical angles are equal: both are supplementary to a third angle, so both equal 180° minus it.' },
+          { vi: 'Tổng 180° chưa chắc kề bù; bằng nhau và chung đỉnh chưa chắc đối đỉnh; đo bằng thước chỉ gần đúng.', en: 'A sum of 180° is not always a linear pair; equal with the same vertex is not always vertical; measuring is only approximate.' },
+          { vi: 'Khi hai đường thẳng cắt nhau tạo một góc vuông thì cả bốn góc đều vuông.', en: 'If two crossing lines make one right angle, all four angles are right angles.' }
+        ],
+        links: [
+          { lesson: 'm7-parallel', note: { vi: 'Bài sau dùng đúng hai điều này (kề bù, đối đỉnh) để suy ra các góc so le trong và đồng vị khi hai đường thẳng song song.', en: 'The next lesson uses exactly these two facts (supplementary and vertical) to work out alternate and corresponding angles on parallel lines.' } }
+        ]
+      },
+
+      /* 5 ---------------------------------------------------------------- */
+      practice: {
+        questions: [
+          { id: 'p-sort', type: 'classify', kind: 'explain',
+            prompt: { vi: 'Xếp mỗi mô tả vào đúng nhóm.', en: 'Put each description in the right group.' },
+            buckets: [
+              { id: 'adj', label: { vi: 'Kề bù', en: 'Linear pair' } },
+              { id: 'vert', label: { vi: 'Đối đỉnh', en: 'Vertical' } },
+              { id: 'none', label: { vi: 'Cả hai đều không', en: 'Neither' } }
+            ],
+            items: [
+              { text: { vi: 'Hai góc chung cạnh OB; hai cạnh còn lại OA và OC là hai tia đối nhau.', en: 'Two angles share side OB; the other sides OA and OC are opposite rays.' }, bucket: 'adj', feedback: { vi: 'Chung một cạnh và hai cạnh kia ghép thành một đường thẳng AC: đó là kề bù.', en: 'One shared side and the other two sides form line AC: a linear pair.' } },
+              { text: { vi: 'Hai góc mà hai cạnh của góc này là hai tia đối của hai cạnh góc kia.', en: 'Two angles whose sides are the opposite rays of the other angle\'s sides.' }, bucket: 'vert', feedback: { vi: 'Đúng định nghĩa góc đối đỉnh: hai góc đứng đối diện nhau qua đỉnh.', en: 'This is exactly the definition of vertical angles: they face each other across the vertex.' } },
+              { text: { vi: 'Hai góc cùng bằng 40° nằm cạnh nhau trong một chiếc quạt giấy.', en: 'Two 40° angles side by side in a paper fan.' }, bucket: 'none', feedback: { vi: 'Chúng bằng nhau và kề nhau, nhưng hai cạnh ngoài không phải tia đối nhau (tổng chỉ 80°), và chúng cũng không đối diện nhau.', en: 'They are equal and neighbours, but their outer sides are not opposite rays (the total is only 80°), and they do not face each other.' } },
+              { text: { vi: 'Một góc 100° ở góc bàn và một góc 80° ở cuối sân.', en: 'A 100° angle at a table corner and an 80° angle at the end of a field.' }, bucket: 'none', feedback: { vi: 'Tổng 180° nên chúng bù nhau, nhưng không kề nhau nên không phải kề bù.', en: 'The sum is 180°, so they are supplementary, but they are not neighbours, so not a linear pair.' } },
+              { text: { vi: 'Góc ở hai lưỡi kéo và góc ở hai tay cầm (hai bên chốt).', en: 'The angle between the blades and the angle between the handles (on either side of the pivot).' }, bucket: 'vert', feedback: { vi: 'Hai đường thẳng cắt nhau ở chốt, hai góc đối diện qua chốt: đối đỉnh.', en: 'Two lines cross at the pivot and the two angles face each other across it: vertical.' } },
+              { text: { vi: 'Góc xOy và góc yOx\', trong đó xx\' là một đường thẳng đi qua O.', en: 'Angle xOy and angle yOx\', where xx\' is a line through O.' }, bucket: 'adj', feedback: { vi: 'Chung cạnh Oy; Ox và Ox\' đối nhau vì xx\' là đường thẳng: kề bù.', en: 'They share side Oy; Ox and Ox\' are opposite because xx\' is a line: a linear pair.' } }
+            ],
+            explain: { vi: 'Hãy luôn hỏi hai câu: có chung cạnh không, và các cạnh còn lại có là tia đối nhau không. Số đo chỉ là hệ quả.', en: 'Always ask two questions: do they share a side, and are the remaining sides opposite rays? The sizes are only a consequence.' } },
+
+          { id: 'p-fan', type: 'mcq', kind: 'find-error',
+            figure: { svg: figFan, alt: { vi: 'Chiếc quạt có ba nan OX, OY, OZ. Góc XOY = 40° (xanh) và góc YOZ = 40° (cam), hai góc kề nhau chung cạnh OY.', en: 'A fan with three slats OX, OY, OZ. Angle XOY = 40° (blue) and angle YOZ = 40° (orange), neighbours sharing side OY.' } },
+            prompt: { vi: 'Mai nhìn chiếc quạt và nói: "XOY = YOZ = 40° và cùng đỉnh O, nên hai góc này đối đỉnh." Mai sai ở đâu?', en: 'Mai looks at the fan and says: "XOY = YOZ = 40° and they share vertex O, so they are vertical angles." What is wrong?' },
+            options: [
+              { text: { vi: 'Hai góc này kề nhau (chung cạnh OY). Góc đối đỉnh phải có cạnh là tia đối của cạnh kia.', en: 'These angles are neighbours (they share side OY). Vertical angles need sides that are opposite rays of the other angle\'s sides.' }, correct: true, feedback: { vi: 'Đúng. Bằng nhau và chung đỉnh chưa đủ. Ở đây OX và OZ không phải tia đối nhau, nên hai góc không đối đỉnh.', en: 'Right. Equal and a shared vertex are not enough. Here OX and OZ are not opposite rays, so the angles are not vertical.' } },
+              { text: { vi: 'Không sai: hai góc bằng nhau và chung đỉnh thì đối đỉnh.', en: 'Nothing wrong: equal angles with a shared vertex are vertical.' }, feedback: { vi: 'Chiếc quạt là phản ví dụ: hai góc bằng nhau, chung đỉnh mà vẫn đứng cạnh nhau. Khi con xoay hai đường thẳng ở bước 2, các góc đối đỉnh luôn đứng đối diện nhau.', en: 'The fan is a counter-example: equal angles with a shared vertex that still sit side by side. In the lab, vertical angles always faced each other.' } },
+              { text: { vi: 'Hai góc đối đỉnh phải có số đo khác nhau.', en: 'Vertical angles must have different sizes.' }, feedback: { vi: 'Ngược lại: hai góc đối đỉnh luôn bằng nhau, như con đã thấy ở thí nghiệm xoay nửa vòng.', en: 'The opposite: vertical angles are always equal, as the half-turn experiment showed.' } },
+              { text: { vi: '40° là góc quá nhỏ nên không thể đối đỉnh.', en: '40° is too small to be a vertical angle.' }, feedback: { vi: 'Góc nào cũng có thể là góc đối đỉnh, từ 1° đến 179°. Điều quyết định là vị trí của các cạnh, không phải độ lớn.', en: 'Any angle from 1° to 179° can be a vertical angle. What matters is the position of the sides, not the size.' } }
+            ],
+            explain: { vi: 'Đối đỉnh là chuyện về **vị trí của các cạnh** (tia đối nhau). Bằng nhau là hệ quả của vị trí đó, không phải điều kiện để nhận ra nó.', en: 'Being vertical is about the **position of the sides** (opposite rays). Equal size is a consequence of that position, not a test for it.' } },
+
+          { id: 'p-whatif', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Hai đường thẳng cắt nhau tạo các góc 30°, 150°, 30°, 150°. Con giữ nguyên một đường và xoay đường kia cho một góc 30° thành 60°. Lúc này bốn góc là gì?', en: 'Two lines cross making angles 30°, 150°, 30°, 150°. You keep one line fixed and turn the other until a 30° angle becomes 60°. What are the four angles now?' },
+            options: [
+              { text: { vi: '60°, 120°, 60°, 120°', en: '60°, 120°, 60°, 120°' }, correct: true, feedback: { vi: 'Góc đối đỉnh với góc 60° cũng 60°. Hai góc còn lại kề bù với 60° nên mỗi góc 180° − 60° = 120°.', en: 'The vertical partner of the 60° angle is also 60°. The other two are supplementary to 60°, so each is 180° − 60° = 120°.' } },
+              { text: { vi: '60°, 150°, 30°, 150°', en: '60°, 150°, 30°, 150°' }, feedback: { vi: 'Nếu một góc tăng mà các góc kề nó không giảm thì tổng quanh O vượt 360°. Hơn nữa góc đối đỉnh với 60° buộc phải 60°.', en: 'If one angle grows and its neighbours do not shrink, the total around O exceeds 360°. Also the vertical partner of 60° is forced to be 60°.' } },
+              { text: { vi: '60°, 60°, 60°, 60°', en: '60°, 60°, 60°, 60°' }, feedback: { vi: 'Hai góc kề nhau phải cộng thành 180°. Bốn góc 60° chỉ cộng được 240°, không đủ một vòng 360°.', en: 'Two neighbouring angles must add to 180°. Four 60° angles total only 240°, not a full turn of 360°.' } },
+              { text: { vi: '60°, 60°, 150°, 150°', en: '60°, 60°, 150°, 150°' }, feedback: { vi: 'Hai góc 60° này kề nhau chứ không đối đỉnh. Hai góc kề nhau phải bù nhau, nên không thể cùng là 60°.', en: 'Those two 60° angles would be neighbours, not vertical. Neighbours must be supplementary, so they cannot both be 60°.' } }
+            ],
+            explain: { vi: 'Khi một góc đổi, góc đối đỉnh đổi cùng, và hai góc kề bù đổi ngược lại để tổng vẫn là 180°. Bốn góc quanh O luôn cộng thành 360°.', en: 'When one angle changes, its vertical partner changes with it, and the two linear-pair angles change the other way so the sum stays 180°. The four angles around O always total 360°.' } },
+
+          { id: 'p-total', type: 'mcq', kind: 'predict',
+            prompt: { vi: 'Hai đường thẳng cắt nhau tại O. Con cộng cả bốn góc quanh O lại. Dự đoán kết quả trước khi tính.', en: 'Two lines cross at O. You add up all four angles around O. Predict the result before calculating.' },
+            options: [
+              { text: { vi: '360°, không phụ thuộc hai đường nghiêng thế nào', en: '360°, no matter how the lines are tilted' }, correct: true, feedback: { vi: 'Ghép hai cặp kề bù: 180° + 180° = 360°, đúng một vòng quanh O. Con thấy điều này cả khi xoay đường BD.', en: 'Pair them as two linear pairs: 180° + 180° = 360°, exactly one full turn around O. You can see this as you turn line BD.' } },
+              { text: { vi: '180°', en: '180°' }, feedback: { vi: '180° chỉ là tổng của MỘT cặp kề bù (nửa vòng). Bốn góc quanh O phủ kín cả vòng quanh điểm O.', en: '180° is the sum of ONE linear pair (a half-turn). The four angles cover the whole way around O.' } },
+              { text: { vi: 'Thay đổi: bé khi hai đường gần vuông góc, lớn khi chúng lệch nhau nhiều', en: 'It changes: smaller when the lines are nearly perpendicular, larger when they are very slanted' }, feedback: { vi: 'Khi xoay BD, hai góc tăng thì hai góc kia giảm đúng bấy nhiêu, nên tổng giữ nguyên. Tổng quanh một điểm không đổi.', en: 'When you turn BD, two angles grow and the other two shrink by exactly as much, so the total stays the same. The total around a point is fixed.' } }
+            ],
+            explain: { vi: 'Quanh một điểm luôn đủ một vòng 360°. Cắt nhau chỉ chia vòng đó thành bốn phần chứ không đổi tổng.', en: 'There is always one full turn of 360° around a point. Crossing lines only cut it into four parts without changing the total.' } },
+
+          { id: 'p-measure', type: 'mcq', kind: 'find-error',
+            prompt: { vi: 'Tuấn vẽ hai đường cắt nhau, đo thấy AOB = 50° và COD = 50°, rồi kết luận: "Vậy đã chứng minh hai góc đối đỉnh luôn bằng nhau." Lan nói: "Chưa chứng minh được." Ai đúng?', en: 'Tuan draws two crossing lines, measures AOB = 50° and COD = 50°, and concludes: "So I have proved that vertical angles are always equal." Lan says: "That is not a proof." Who is right?' },
+            options: [
+              { text: { vi: 'Lan đúng: đo chỉ cho biết hình này và có sai số. Phải lập luận (cùng kề bù với góc thứ ba) mới chắc đúng cho mọi hình.', en: 'Lan is right: measuring only tells about this drawing and has error. We need an argument (both are supplementary to a third angle) to be sure for every drawing.' }, correct: true, feedback: { vi: 'Đúng. Một phép đo không cho ta biết các hình khác, và thước có thể lệch vài độ. Lập luận mới bao quát mọi trường hợp.', en: 'Right. One measurement says nothing about other drawings, and the protractor can be off by a few degrees. A reasoned argument covers every case.' } },
+              { text: { vi: 'Tuấn đúng: hai số đo bằng nhau thì chứng minh xong.', en: 'Tuan is right: two equal measurements finish the proof.' }, feedback: { vi: 'Hai số đo bằng nhau chỉ là một ví dụ. Có thể hình này trùng hợp, hoặc ta làm tròn. Ví dụ không thể thay cho chứng minh.', en: 'Two equal measurements are one example. This drawing could be a coincidence, or we may have rounded. An example is not a proof.' } },
+              { text: { vi: 'Cả hai sai: chỉ cần đo thêm 100 hình nữa là chứng minh được.', en: 'Both are wrong: measuring 100 more drawings would prove it.' }, feedback: { vi: '100 hình đo vẫn chỉ là 100 ví dụ, còn vô số hình khác chưa vẽ. Chứng minh phải đúng với mọi hình.', en: '100 drawings are still just 100 examples, and there are endless drawings not yet made. A proof must work for every drawing.' } },
+              { text: { vi: 'Cả hai đúng vì chuyện này chẳng cần chứng minh.', en: 'Both are right because this needs no proof.' }, feedback: { vi: 'Hai ý kiến trái nhau không thể cùng đúng. Và trong Toán, một điều luôn đúng phải có lí do.', en: 'Two opposite opinions cannot both be right. And in maths, something that is always true has a reason.' } }
+            ],
+            explain: { vi: 'Đo giúp con **nghi** ra một quy luật, lập luận giúp con **chắc chắn** nó đúng. Cả hai đều cần.', en: 'Measuring helps you **suspect** a rule; reasoning makes you **sure** it holds. You need both.' } },
+
+          { id: 'p-compute', type: 'numeric', kind: 'compute',
+            figure: { svg: figCross(35, '35°'), alt: { vi: 'Hai đường thẳng AC và BD cắt nhau tại O, góc AOB = 35°.', en: 'Lines AC and BD cross at O; angle AOB = 35°.' } },
+            prompt: { vi: 'Hai đường thẳng cắt nhau tại O và AOB = 35°. Tính góc BOC (đơn vị độ).', en: 'Two lines cross at O and AOB = 35°. Find angle BOC (in degrees).' },
+            answer: 145, tolerance: 0, unit: { vi: 'độ', en: 'degrees' },
+            commonErrors: [
+              { value: 55, feedback: { vi: 'Con lấy 90° trừ 35°. Nhưng BOC và AOB ghép thành góc bẹt (180°), không phải góc vuông (90°).', en: 'You did 90° − 35°. But BOC and AOB make a straight angle (180°), not a right angle (90°).' } },
+              { value: 35, feedback: { vi: 'BOC không đối đỉnh với AOB mà kề bù với nó. Góc đối đỉnh với AOB là COD.', en: 'BOC is not vertical to AOB; it is supplementary to it. The vertical partner of AOB is COD.' } },
+              { value: 325, feedback: { vi: 'Con lấy 360° trừ 35°. Nhưng BOC và AOB chỉ ghép thành nửa vòng (180°), không phải cả vòng.', en: 'You did 360° − 35°. But BOC and AOB make only a half-turn (180°), not a full turn.' } }
+            ],
+            wrongFeedback: { vi: 'BOC và AOB là hai góc kề bù, ghép thành góc bẹt. Vậy BOC = 180° trừ góc đã biết.', en: 'BOC and AOB are a linear pair making a straight angle. So BOC = 180° minus the known angle.' },
+            explain: { vi: 'BOC = 180° − 35° = 145°. Và góc đối đỉnh với BOC là DOA cũng 145°.', en: 'BOC = 180° − 35° = 145°. Its vertical partner DOA is also 145°.' } },
+
+          { id: 'p-multi', type: 'multi', kind: 'explain',
+            prompt: { vi: 'Hai đường thẳng AC và BD cắt nhau tại O, biết AOB = 70°. Chọn **tất cả** khẳng định đúng.', en: 'Lines AC and BD cross at O and AOB = 70°. Choose **all** the true statements.' },
+            options: [
+              { text: { vi: 'COD = 70°, vì đối đỉnh với AOB', en: 'COD = 70°, because it is vertical to AOB' }, correct: true, feedback: { vi: 'Đúng: đối đỉnh thì bằng nhau.', en: 'True: vertical angles are equal.' } },
+              { text: { vi: 'BOC = 110°, vì kề bù với AOB', en: 'BOC = 110°, because it is supplementary to AOB' }, correct: true, feedback: { vi: 'Đúng: 180° − 70° = 110°.', en: 'True: 180° − 70° = 110°.' } },
+              { text: { vi: 'DOA = 110°, vì đối đỉnh với BOC', en: 'DOA = 110°, because it is vertical to BOC' }, correct: true, feedback: { vi: 'Đúng: DOA đối đỉnh với BOC = 110°, nên cũng 110°.', en: 'True: DOA is vertical to BOC = 110°, so it is 110° too.' } },
+              { text: { vi: 'BOC = 70°, vì hai góc ở trên đường thẳng AC bằng nhau', en: 'BOC = 70°, because the two angles above line AC are equal' }, feedback: { vi: 'Hai góc cạnh nhau trên một đường thẳng chỉ bằng nhau khi mỗi góc 90°. Ở đây chúng cộng thành 180°, mà 70° + 70° = 140°.', en: 'Two neighbours on a line are equal only when each is 90°. Here they add to 180°, but 70° + 70° = 140°.' } },
+              { text: { vi: 'AOB + COD = 180°, vì hai góc này bù nhau', en: 'AOB + COD = 180°, because these two angles are supplementary' }, feedback: { vi: 'AOB và COD là đối đỉnh, mỗi góc 70°, tổng 140°. Hai góc kề bù mới cộng thành 180°.', en: 'AOB and COD are vertical, each 70°, total 140°. It is a linear pair that adds to 180°.' } }
+            ],
+            explain: { vi: 'Biết một góc là suy ra cả bốn: hai góc 70° (đối đỉnh) và hai góc 110° (kề bù với 70°, và đối đỉnh với nhau).', en: 'One angle gives all four: two 70° angles (vertical) and two 110° angles (supplementary to 70°, and vertical to each other).' } }
+        ]
+      },
+
+      /* 6 ---------------------------------------------------------------- */
+      apply: {
+        intro: { vi: 'Hai đường thẳng cắt nhau ở khắp nơi quanh con: kéo, kìm, ghế xếp, ngã tư đường. Hãy dùng hai điều con vừa biết để suy ra góc mà không cần đo.', en: 'Crossing lines are everywhere around you: scissors, pliers, folding chairs, road junctions. Use the two facts you just learned to work out angles without measuring.' },
+        figure: { svg: figChair, alt: { vi: 'Ghế xếp chữ X: hai thanh gỗ bắt chéo nhau tại chốt. Góc giữa hai chân ghế phía dưới là 56°; góc giữa hai thanh phía trên chốt cần tìm.', en: 'An X-shaped folding chair: two wooden bars cross at the pivot. The angle between the legs below is 56°; the angle between the bars above the pivot is unknown.' } },
+        questions: [
+          { id: 'a-chair', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Chiếc ghế xếp chữ X có hai chân bắt chéo, góc giữa hai chân phía dưới chốt là 56°. Góc giữa hai thanh phía trên chốt (chỗ đỡ mặt ghế) là bao nhiêu?', en: 'The X-shaped folding chair has crossed legs, and the angle between the legs below the pivot is 56°. What is the angle between the bars above the pivot (under the seat)?' },
+            options: [
+              { text: { vi: '56°', en: '56°' }, correct: true, feedback: { vi: 'Hai góc này đối diện nhau qua chốt nên đối đỉnh: bằng nhau.', en: 'These two angles face each other across the pivot, so they are vertical: equal.' } },
+              { text: { vi: '124°', en: '124°' }, feedback: { vi: '124° là góc bên cạnh (kề bù với 56°). Góc phía trên chốt không kề mà đối diện với góc 56°.', en: '124° is the side angle (supplementary to 56°). The angle above the pivot does not neighbour the 56° angle; it faces it.' } },
+              { text: { vi: '34°', en: '34°' }, feedback: { vi: 'Con lấy 90° trừ 56°. Không có góc vuông nào trong bài này, nên phép trừ từ 90° không có cơ sở.', en: 'You did 90° − 56°. There is no right angle here, so subtracting from 90° has no basis.' } }
+            ],
+            explain: { vi: 'Hai thanh bắt chéo luôn cho hai cặp góc đối đỉnh. Biết một góc là biết cả bốn.', en: 'Two crossed bars always give two pairs of vertical angles. Knowing one angle gives all four.' } },
+
+          { id: 'a-scissors', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Con mở hai tay cầm của kéo tạo góc 30°. Góc giữa hai lưỡi kéo (phía bên kia chốt) là bao nhiêu, và góc giữa một tay cầm với một lưỡi kéo bên cạnh là bao nhiêu?', en: 'You open the scissor handles to an angle of 30°. What is the angle between the two blades (the far side of the pivot), and the angle between one handle and the neighbouring blade?' },
+            options: [
+              { text: { vi: '30° và 150°', en: '30° and 150°' }, correct: true, feedback: { vi: 'Hai lưỡi đối đỉnh với hai tay cầm nên 30°. Một tay cầm và lưỡi bên cạnh kề bù với góc 30° nên 180° − 30° = 150°.', en: 'The blades are vertical to the handles, so 30°. A handle and the neighbouring blade are supplementary to the 30° angle: 180° − 30° = 150°.' } },
+              { text: { vi: '30° và 60°', en: '30° and 60°' }, feedback: { vi: '60° không từ đâu ra cả. Hai góc kề nhau trên một đường thẳng phải cộng thành 180°, nên 30° đi với 150°.', en: '60° comes from nowhere. Two neighbours on a line must add to 180°, so 30° goes with 150°.' } },
+              { text: { vi: '150° và 150°', en: '150° and 150°' }, feedback: { vi: 'Hai góc bên là 150° nhưng góc giữa hai lưỡi đối đỉnh với góc giữa hai tay cầm, tức là 30°, không phải 150°.', en: 'The two side angles are 150°, but the angle between the blades is vertical to the handles\' 30°, not 150°.' } }
+            ],
+            explain: { vi: 'Trong mọi hai đường thẳng cắt nhau: hai góc đối đỉnh bằng nhau và hai góc kề nhau bù nhau.', en: 'For any two crossing lines: vertical angles are equal and neighbouring angles are supplementary.' } },
+
+          { id: 'a-measure', type: 'mcq', kind: 'explain',
+            prompt: { vi: 'Con dùng thước đo góc đo hai thanh bắt chéo và được 49°, 131°, 50°, 130° (theo thứ tự quanh chốt). Điều này có "mâu thuẫn" với điều đã học không?', en: 'You measure two crossed bars with a protractor and read 49°, 131°, 50°, 130° (in order around the pivot). Does this "contradict" what you learned?' },
+            options: [
+              { text: { vi: 'Không: sai số đo vài độ là bình thường. Giá trị thật chắc là khoảng 50° và 130°.', en: 'No: a few degrees of measuring error is normal. The true values are probably about 50° and 130°.' }, correct: true, feedback: { vi: 'Đúng. Mọi phép đo đều có sai số. Lí thuyết nói đối đỉnh bằng nhau và kề nhau cộng 180°, nên ta dùng nó để kiểm tra việc đo, chứ không phải ngược lại.', en: 'Right. Every measurement has error. The theory says vertical angles are equal and neighbours sum to 180°, so we use it to check the measuring, not the other way round.' } },
+              { text: { vi: 'Có: vậy điều đã học sai và phải sửa lại.', en: 'Yes: so what we learned is wrong and must be corrected.' }, feedback: { vi: 'Điều đã học được chứng minh bằng lập luận cho mọi hình, nên một lần đo lệch không làm nó sai. Nên nghi ngờ phép đo trước.', en: 'What we learned was proved by reasoning for every drawing, so one slightly-off measurement does not make it wrong. Doubt the measurement first.' } },
+              { text: { vi: 'Có: nghĩa là hai thanh này không thật sự cắt nhau.', en: 'Yes: it means the two bars do not really cross.' }, feedback: { vi: 'Hai thanh bắt chéo ở một chốt thì cắt nhau. Hai số 49° và 50° chỉ lệch 1° do đo, không liên quan việc có cắt hay không.', en: 'Two bars crossed at a pivot do cross. 49° and 50° differ by 1° because of measuring, nothing to do with whether they cross.' } }
+            ],
+            explain: { vi: 'Thước đo cho số gần đúng; định lí cho số đúng. Khi chúng lệch nhau chút ít, ta tin định lí và tìm lỗi ở cách đo.', en: 'A protractor gives an approximate number; a theorem gives the exact one. When they differ slightly, trust the theorem and look for error in the measuring.' } }
+        ],
+        mission: { vi: 'Lấy hai chiếc đũa hoặc hai cây thước, đặt bắt chéo nhau trên một tờ giấy. Dùng thước đo góc (hoặc góc tờ giấy A4 làm mốc 90°) để đo cả bốn góc và ghi lại. Sau đó xoay một chiếc đi một chút rồi đo lại. Cặp góc nào luôn bằng nhau? Cặp nào luôn cộng thành 180°?', en: 'Take two chopsticks or two rulers and lay them crossed on a sheet of paper. Use a protractor (or the corner of an A4 sheet as a 90° reference) to measure all four angles and write them down. Then turn one a little and measure again. Which pairs are always equal? Which always add to 180°?' }
+      },
+
+      /* 7 ---------------------------------------------------------------- */
+      review: {
+        cards: [
+          { id: 'straight', front: { vi: 'Góc bẹt là gì? Hai cạnh của nó có đặc điểm gì?', en: 'What is a straight angle? What is special about its sides?' }, back: { vi: 'Góc bẹt bằng 180° (nửa vòng). Hai cạnh của nó là hai tia đối nhau, nằm trên cùng một đường thẳng.', en: 'A straight angle is 180° (a half-turn). Its two sides are opposite rays on one line.' } },
+          { id: 'adj-def', front: { vi: 'Hai góc kề bù cần thoả hai điều kiện nào?', en: 'What two conditions make two angles a linear pair?' }, back: { vi: 'Chung một cạnh, và hai cạnh còn lại là hai tia đối nhau. Khi đó tổng của chúng là 180°.', en: 'They share one side, and their other two sides are opposite rays. Then they add up to 180°.' } },
+          { id: 'adj-why', front: { vi: 'Vì sao hai góc kề bù cộng lại là 180°?', en: 'Why does a linear pair add up to 180°?' }, back: { vi: 'Hai cạnh ngoài tạo thành góc bẹt (180°), còn cạnh chung chỉ chia góc bẹt làm hai phần.', en: 'The outer sides make a straight angle (180°), and the shared side just splits it into two parts.' } },
+          { id: 'vert-why', front: { vi: 'Vì sao hai góc đối đỉnh luôn bằng nhau?', en: 'Why are vertical angles always equal?' }, back: { vi: 'Cả hai đều kề bù với một góc thứ ba, nên cùng bằng 180° trừ góc thứ ba đó.', en: 'Both are supplementary to the same third angle, so both equal 180° minus that angle.' } },
+          { id: 'myth-fan', front: { vi: 'Hai góc bằng nhau và chung đỉnh có chắc là đối đỉnh không? Cho ví dụ.', en: 'Are equal angles with a shared vertex always vertical? Give an example.' }, back: { vi: 'Không. Hai nan cạnh nhau của chiếc quạt cho hai góc bằng nhau, chung đỉnh nhưng kề nhau, không đối nhau.', en: 'No. Two neighbouring slats of a fan give equal angles with a shared vertex, but they are neighbours, not facing each other.' } },
+          { id: 'myth-sum', front: { vi: 'Hai góc cộng lại 180° có chắc là kề bù không?', en: 'Do two angles adding to 180° have to be a linear pair?' }, back: { vi: 'Không. Chúng chỉ "bù nhau". Muốn kề bù, hai góc còn phải kề nhau (chung một cạnh).', en: 'No. They are only "supplementary". To be a linear pair they must also be neighbours (share a side).' } },
+          { id: 'total', front: { vi: 'Hai đường thẳng cắt nhau tạo bốn góc. Tổng bốn góc là bao nhiêu, vì sao?', en: 'Two crossing lines make four angles. What is their total, and why?' }, back: { vi: '360°: hai cặp kề bù, mỗi cặp 180°. Đó cũng là một vòng đầy quanh điểm O.', en: '360°: two linear pairs of 180° each. It is also one full turn around point O.' } },
+          { id: 'next', front: { vi: 'Con sẽ dùng kề bù và đối đỉnh ở bài nào tiếp theo? Để làm gì?', en: 'In which next lesson will you use supplementary and vertical angles? For what?' }, back: { vi: 'Bài "Góc so le trong và hai đường thẳng song song": suy ra góc so le trong từ góc đồng vị.', en: 'The lesson "Alternate interior angles and parallel lines": to get alternate angles from corresponding angles.' } }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);

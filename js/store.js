@@ -1,0 +1,216 @@
+/* [Fable] Persistence. One JSON document in localStorage under KL.store.KEY.
+ * Every storage call is wrapped in try/catch; if storage is blocked we keep working in memory
+ * and KL.store.persistent becomes false (the UI then asks the parent to export a backup).
+ * Schema is documented in SPEC.md section 4.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  var SCHEMA = 2;   // 2 adds profile.guard + profile.mistakes (v1 data is migrated in normalize, nothing is lost)
+  var KEY = 'kl.v1';
+  var LOG_MAX = 400;
+
+  function nowIso() { return KL.now().toISOString(); }
+
+  function newProfile(id, name, grade, avatar) {
+    return { id: id, name: name, grade: grade, avatar: avatar, createdAt: nowIso(),
+      unlockAll: false, lessons: {}, cards: {}, days: {}, log: [], guard: {}, mistakes: [], badges: {}, pending: {}, drill: {} };
+  }
+
+  function defaultState() {
+    return {
+      app: 'kid-learning', schema: SCHEMA, createdAt: nowIso(), updatedAt: nowIso(),
+      settings: { lang: 'both', activeProfile: null }, rivals: {},
+      profiles: {
+        p7: newProfile('p7', 'Anh Hai', 7, 'rocket'),
+        p3: newProfile('p3', 'Em Út', 3, 'star')
+      }
+    };
+  }
+
+  function newLessonRec() {
+    return { status: 'new', stepsDone: [], hook: null, tasks: {}, checks: {}, answers: {}, history: {},
+      mission: false, runs: 0, score: null, best: null, passed: false, parentUnlocked: false,
+      startedAt: null, completedAt: null, updatedAt: null };
+  }
+
+  /** Validate + repair an imported/loaded document. Throws Error with a readable message when unusable. */
+  function normalize(data) {
+    if (!data || typeof data !== 'object') throw new Error('not an object');
+    if (data.app !== 'kid-learning') throw new Error('not a kid-learning backup');
+    if (typeof data.schema !== 'number' || data.schema > SCHEMA) throw new Error('unsupported schema ' + data.schema);
+    var base = defaultState();
+    var out = { app: 'kid-learning', schema: SCHEMA,
+      createdAt: data.createdAt || base.createdAt, updatedAt: data.updatedAt || base.updatedAt,
+      settings: { lang: 'both', activeProfile: null }, profiles: {} };
+    var s = data.settings || {};
+    if (['vi', 'both', 'en'].indexOf(s.lang) >= 0) out.settings.lang = s.lang;
+    if (!data.profiles || typeof data.profiles !== 'object') throw new Error('missing profiles');
+    Object.keys(base.profiles).forEach(function (pid) {
+      var src = data.profiles[pid], dst = base.profiles[pid];
+      if (src && typeof src === 'object') {
+        if (typeof src.name === 'string' && src.name.trim()) dst.name = src.name.trim().slice(0, 24);
+        if (typeof src.avatar === 'string') dst.avatar = src.avatar;
+        dst.createdAt = src.createdAt || dst.createdAt;
+        dst.unlockAll = !!src.unlockAll;
+        ['lessons', 'cards', 'days'].forEach(function (k) {
+          if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) dst[k] = src[k];
+        });
+        if (Array.isArray(src.log)) dst.log = src.log.slice(-LOG_MAX);
+        ['pending', 'drill'].forEach(function (k) { if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) dst[k] = src[k]; });
+        if (src.badges && typeof src.badges === 'object' && !Array.isArray(src.badges)) dst.badges = src.badges;
+        if (src.guard && typeof src.guard === 'object' && !Array.isArray(src.guard)) dst.guard = src.guard;
+        if (Array.isArray(src.mistakes)) dst.mistakes = src.mistakes.filter(function (m) { return m && typeof m.lesson === 'string' && typeof m.q === 'string' && typeof m.t === 'string'; }).slice(-800);
+        Object.keys(dst.lessons).forEach(function (lid) {
+          var rec = dst.lessons[lid], fresh = newLessonRec();
+          if (!rec || typeof rec !== 'object') { delete dst.lessons[lid]; return; }
+          Object.keys(fresh).forEach(function (k) { if (rec[k] === undefined) rec[k] = fresh[k]; });
+          if (!Array.isArray(rec.stepsDone)) rec.stepsDone = [];
+        });
+        Object.keys(dst.cards).forEach(function (cid) {
+          var c = dst.cards[cid];
+          if (!c || typeof c !== 'object' || !c.fsrs || !c.fsrs.due || isNaN(new Date(c.fsrs.due).getTime())) delete dst.cards[cid];
+        });
+      }
+      out.profiles[pid] = dst;
+    });
+    if (s.activeProfile && out.profiles[s.activeProfile]) out.settings.activeProfile = s.activeProfile;
+    out.rivals = {};   // sibling contest codes imported from the other computer (never touches progress)
+    if (data.rivals && typeof data.rivals === 'object') Object.keys(out.profiles).forEach(function (pid) { var r = data.rivals[pid]; if (r && typeof r.week === 'string' && typeof r.total === 'number' && r.raw) out.rivals[pid] = r; });
+    return out;
+  }
+
+  var store = {
+    KEY: KEY, SCHEMA: SCHEMA,
+    state: null,
+    persistent: true,
+    recovered: false,   // true when unreadable data was set aside and defaults were loaded (parent page warns)
+    ackRecovered: function () { store.recovered = false; try { store._backend().removeItem(KEY + '.recovered'); } catch (e) { /* ignore */ } },
+    /** Injectable for tests: anything with getItem/setItem. Defaults to window.localStorage. */
+    backend: null,
+    _listeners: [],
+
+    _backend: function () {
+      if (store.backend) return store.backend;
+      try { return root.localStorage || null; } catch (e) { return null; }
+    },
+
+    load: function () {
+      var raw = null, be = store._backend();
+      store.persistent = !!be;
+      if (be) {
+        try { raw = be.getItem(KEY); } catch (e) { store.persistent = false; }
+      }
+      try { if (be && be.getItem(KEY + '.recovered')) store.recovered = true; } catch (e3) { /* ignore */ }
+      if (raw) {
+        try { store.state = normalize(JSON.parse(raw)); }
+        catch (e) {
+          // Keep the unreadable document aside instead of silently destroying it.
+          try { be.setItem(KEY + '.corrupt.' + KL.now().toISOString().replace(/[:.]/g, '-'), raw); be.setItem(KEY + '.recovered', KL.now().toISOString()); } catch (e2) { /* ignore */ }
+          store.recovered = true;
+          store.state = defaultState();
+        }
+      } else {
+        store.state = defaultState();
+      }
+      return store.state;
+    },
+
+    save: function () {
+      if (!store.state) return false;
+      store.state.updatedAt = nowIso();
+      var be = store._backend(), ok = false;
+      if (be) {
+        try { be.setItem(KEY, JSON.stringify(store.state)); ok = true; } catch (e) { ok = false; }
+      }
+      store.persistent = ok;
+      store._listeners.slice().forEach(function (fn) { try { fn(store.state); } catch (e) { /* ignore */ } });
+      return ok;
+    },
+
+    onChange: function (fn) { store._listeners.push(fn); },
+
+    profiles: function () {
+      return Object.keys(store.state.profiles).map(function (k) { return store.state.profiles[k]; });
+    },
+    profile: function (id) { return store.state.profiles[id] || null; },
+    active: function () {
+      var id = store.state.settings.activeProfile;
+      return id ? store.state.profiles[id] || null : null;
+    },
+    setActive: function (id) {
+      store.state.settings.activeProfile = store.state.profiles[id] ? id : null;
+      store.save();
+    },
+    setLang: function (lang) { store.state.settings.lang = lang; store.save(); },
+
+    /** Lesson progress record for a profile (created on demand). */
+    lessonRec: function (profile, lessonId) {
+      if (!profile.lessons[lessonId]) profile.lessons[lessonId] = newLessonRec();
+      return profile.lessons[lessonId];
+    },
+    peekLessonRec: function (profile, lessonId) { return profile.lessons[lessonId] || null; },
+    newLessonRec: newLessonRec,
+
+    /** Append to the capped activity log and bump today's counters. type: 'review' | 'lesson' | 'step'. */
+    logEvent: function (profile, type, data) {
+      var ev = { t: nowIso(), type: type };
+      if (data) Object.keys(data).forEach(function (k) { ev[k] = data[k]; });
+      profile.log.push(ev);
+      if (profile.log.length > LOG_MAX) profile.log.splice(0, profile.log.length - LOG_MAX);
+      var key = KL.util.dayKey(KL.now());
+      var d = profile.days[key] || (profile.days[key] = { reviews: 0, lessons: 0, steps: 0 });
+      if (type === 'review') d.reviews++;
+      else if (type === 'lesson') d.lessons++;
+      else if (type === 'step') d.steps++;
+    },
+
+    resetProfile: function (id) {
+      var p = store.state.profiles[id];
+      if (!p) return;
+      var fresh = defaultState().profiles[id];
+      fresh.name = p.name; fresh.avatar = p.avatar;
+      store.state.profiles[id] = fresh;
+      store.save();
+    },
+    resetLesson: function (profile, lessonId) {
+      delete profile.lessons[lessonId];
+      Object.keys(profile.cards).forEach(function (cid) {
+        if (profile.cards[cid].lessonId === lessonId) delete profile.cards[cid];
+      });
+      store.save();
+    },
+
+    exportJSON: function () { return JSON.stringify(store.state, null, 2); },
+    /** Parse + validate a backup WITHOUT applying it. Returns { state, lessons, cards } (counts of started lessons / seen cards). Throws on invalid input. */
+    previewImport: function (text) {
+      var parsed;
+      try { parsed = JSON.parse(text); } catch (e) { throw new Error('not valid JSON'); }
+      var next = normalize(parsed);
+      return { state: next, lessons: store.countProgress(next).lessons, cards: store.countProgress(next).cards };
+    },
+    countProgress: function (state) {
+      var lessons = 0, cards = 0;
+      Object.keys(state.profiles).forEach(function (pid) {
+        var p = state.profiles[pid];
+        lessons += Object.keys(p.lessons).filter(function (k) { return p.lessons[k].status !== 'new'; }).length;
+        cards += Object.keys(p.cards).filter(function (k) { return p.cards[k].seen > 0; }).length;
+      });
+      return { lessons: lessons, cards: cards };
+    },
+    /** Replaces the whole state. Throws on invalid input (state untouched). */
+    importJSON: function (text) {
+      var parsed;
+      try { parsed = JSON.parse(text); } catch (e) { throw new Error('not valid JSON'); }
+      var next = normalize(parsed);
+      store.state = next;
+      store.save();
+      return next;
+    },
+
+    normalize: normalize,
+    defaultState: defaultState
+  };
+
+  KL.store = store;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,98 @@
+/* [Fable] Boot, lesson loader, hash router and the app header.
+ * Lessons are loaded with plain <script> tags (works from file://, no fetch, no ES modules):
+ *   for every node in lessons/manifest.js ->  lessons/<id>/widgets.js  then  lessons/<id>/lesson.js
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  var doc = root.document;
+  var ui = KL.ui, h = ui.h, bi = ui.bi, t = KL.t, I = KL.i18n;
+  var app = KL.app = {};
+
+  function loadScript(src) {
+    return new Promise(function (resolve) {
+      var s = doc.createElement('script');
+      s.src = src; s.async = false;
+      s.onload = function () { resolve(true); };
+      s.onerror = function () { KL.warn('Could not load ' + src); resolve(false); };
+      doc.head.appendChild(s);
+    });
+  }
+  app.loadLessons = function () {
+    var jobs = [];
+    KL.nodeOrder.forEach(function (id) {
+      jobs.push(loadScript('lessons/' + id + '/widgets.js'));
+      jobs.push(loadScript('lessons/' + id + '/lesson.js'));
+    });
+    return Promise.all(jobs);
+  };
+
+  function parseHash() {
+    var parts = (root.location.hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    return { name: parts[0] || '', a: parts[1], b: parts[2] };
+  }
+
+  app.refreshHeader = function () {
+    var host = doc.getElementById('header'), p = KL.store.active(), r = parseHash();
+    ui.clear(host);
+    doc.documentElement.setAttribute('data-grade', p ? String(p.grade) : '');
+    doc.documentElement.setAttribute('data-tone', p ? p.id : '');
+    var due = p ? KL.srs.due(p).length : 0;
+    function nav(route, key, iconName, badge) {
+      return h('a.nav-link' + (r.name === route ? '.nav-active' : ''), { href: '#/' + route, 'data-nav': route }, [ui.icon(iconName, 20), bi(t(key), 'span', 'nav-text'), badge ? h('span.badge', { text: String(badge) }) : null]);
+    }
+    var mode = I.getMode();
+    var lang = h('div.lang', { role: 'group', 'aria-label': 'Language' }, [['vi', 'VI'], ['both', 'VI+EN'], ['en', 'EN']].map(function (m) {
+      return h('button.lang-btn' + (mode === m[0] ? '.lang-on' : ''), { type: 'button', 'data-lang-btn': m[0], 'aria-pressed': mode === m[0] ? 'true' : 'false', title: I.plain(t(m[0] === 'vi' ? 'langVi' : m[0] === 'en' ? 'langEn' : 'langBoth')), text: m[1],
+        onclick: function () { I.setMode(m[0]); KL.store.setLang(m[0]); app.refreshHeader(); } });
+    }));
+    ui.add(host, [
+      h('a.brand', { href: p ? '#/home' : '#/' }, [h('span.brand-mark', null, ui.icon('bulb', 22)), bi(t('appName'), 'span', 'brand-name')]),
+      p ? h('nav.nav', { 'aria-label': 'Main' }, [nav('home', 'home', 'home'), nav('map', 'map', 'map'), nav('review', 'review', 'cards', due), nav('mistakes', 'mistakes', 'bulb', p ? KL.guard.groups(p).filter(function (g) { return g.open; }).length : 0), nav('arena', 'arena', 'star'), nav('parent', 'parent', 'parent')]) : h('span.nav'),
+      h('div.header-right', null, [lang,
+        p ? h('a.profile-chip', { href: '#/', title: I.plain(t('switchProfile')), 'data-act': 'switch-profile' }, [KL.views.avatar(p, 18), h('span.profile-chip-name', { text: p.name })]) : null])
+    ]);
+  };
+
+  app.route = function () {
+    var main = doc.getElementById('view'), r = parseHash(), p = KL.store.active();
+    ui.destroyWidgets();
+    ui.clear(main);
+    if (r.name !== 'parent') KL.views.parentLock();
+    if (r.name === '' ) { KL.store.state.settings.activeProfile = null; KL.store.save(); p = null; }
+    else if (!p) { root.location.hash = '#/'; return; }
+    if (p && r.name !== 'parent') KL.views.celebrate(p);
+    app.refreshHeader();
+    try {
+      if (r.name === '') KL.views.profiles(main);
+      else if (r.name === 'home') KL.views.home(main);
+      else if (r.name === 'map') KL.views.map(main, { all: r.a === 'all' });
+      else if (r.name === 'review') KL.views.review(main);
+      else if (r.name === 'parent') KL.views.parent(main);
+      else if (r.name === 'mistakes') KL.views.mistakes(main);
+      else if (r.name === 'arena' || r.name === 'badges') KL.views.arena(main);
+      else if (r.name === 'drill' && r.a) KL.views.drill(main, { id: r.a });
+      else if (r.name === 'lesson' && r.a) KL.views.lesson(main, { id: r.a, step: r.b });
+      else main.appendChild(bi(t('notFound'), 'p'));
+    } catch (e) {
+      KL.warn('View error: ' + (e && e.message));
+      if (root.console) root.console.error(e);
+      main.appendChild(h('div.fb.fb-no', null, h('p', { text: 'Lỗi hiển thị / Display error: ' + (e && e.message) })));
+    }
+    root.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  };
+
+  app.boot = function () {
+    KL.store.load();
+    I.setMode(KL.store.state.settings.lang);
+    return app.loadLessons().then(function () {
+      root.addEventListener('hashchange', app.route);
+      if (!KL.store.active() && parseHash().name !== '') root.location.hash = '#/';
+      app.route();
+      doc.documentElement.setAttribute('data-ready', '1');
+    });
+  };
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', app.boot); else app.boot();
+})(window);

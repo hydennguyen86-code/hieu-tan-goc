@@ -1,0 +1,607 @@
+/* [Fable] Shared UI components (KL.ui). Browser only. Lessons never build these by hand:
+ * they describe questions / figures / videos as data and the lesson runner calls these.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  var doc = root.document;
+  var t = KL.t, I = KL.i18n;
+  var mounted = [];
+
+  /** h('div.card.big', {id:'x', onclick: fn}, [child, 'text', null]) */
+  function h(spec, attrs, children) {
+    var parts = spec.split('.'), el = doc.createElement(parts[0] || 'div');
+    if (parts.length > 1) el.className = parts.slice(1).join(' ');
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else if (k === 'text') el.textContent = v;
+      else if (v === true) el.setAttribute(k, '');
+      else el.setAttribute(k, v);
+    });
+    add(el, children);
+    return el;
+  }
+  function add(el, children) {
+    if (children == null) return el;
+    if (!Array.isArray(children)) children = [children];
+    children.forEach(function (c) {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) add(el, c);
+      else el.appendChild(typeof c === 'string' ? doc.createTextNode(c) : c);
+    });
+    return el;
+  }
+  function bi(text, tag, cls) { return I.node(text, tag, cls); }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+
+  var ICONS = {
+    home: 'M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+    map: 'M6 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm12 12a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 9v3a4 4 0 0 0 4 4h5M18 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 6v6',
+    cards: 'M4 7h12a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm4-3h12a1 1 0 0 1 1 1v11',
+    parent: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm-7 9a7 7 0 0 1 14 0zm15-10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm1 3a5 5 0 0 1 4 5v2h-4',
+    lock: 'M7 10V7a5 5 0 0 1 10 0v3m-11 0h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z',
+    check: 'M4 12.5 9.5 18 20 6.5',
+    cross: 'M6 6l12 12M18 6 6 18',
+    star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.200 9.500l6.100-.900z',
+    play: 'M8 5v14l11-7z',
+    next: 'M5 12h14m-6-6 6 6-6 6',
+    prev: 'M19 12H5m6-6-6 6 6 6',
+    up: 'M12 19V5m-6 6 6-6 6 6',
+    down: 'M12 5v14m-6-6 6 6 6-6',
+    bulb: 'M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.500 10.900V16h7v-2.100A6 6 0 0 0 12 3z',
+    clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-14v5l3 2',
+    wifi: 'M2 8.500a15 15 0 0 1 20 0M5.500 12a10 10 0 0 1 13 0M9 15.500a5 5 0 0 1 6 0M12 19h.010',
+    physics: 'M13 2 4 14h7l-1 8 9-12h-7z',
+    chemistry: 'M9 3h6m-5 0v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9',
+    math: 'M4 7h6M7 4v6m7-3h6M5 15l4 4m0-4-4 4m9-3.500h6m-6 3h6',
+    science: 'M12 21v-9m0 0C12 8 9 5 4 5c0 5 3 8 8 7zm0 3c0-3 2.500-6 8-6 0 4.500-3 7-8 6z',
+    rocket: 'M12 3c3 2 5 5.500 5 9l-2 3H9l-2-3c0-3.500 2-7 5-9zm0 6a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM9 15l-2 5 5-2 5 2-2-5',
+    out: 'M14 4h6v6m0-6-9 9M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5'
+  };
+  function icon(name, size) {
+    var s = KL.svg.el('svg', { viewBox: '0 0 24 24', width: size || 22, height: size || 22, class: 'icon icon-' + name, 'aria-hidden': 'true', fill: name === 'play' || name === 'star' ? 'currentColor' : 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    s.appendChild(KL.svg.el('path', { d: ICONS[name] || ICONS.star }));
+    return s;
+  }
+
+  function button(label, opts) {
+    opts = opts || {};
+    var b = h('button.btn' + (opts.kind ? '.btn-' + opts.kind : ''), { type: 'button', onclick: opts.onClick, disabled: opts.disabled, 'data-act': opts.act },
+      [opts.icon ? icon(opts.icon, 20) : null, bi(label)]);
+    return b;
+  }
+
+  function callout(kind, text) {
+    var titles = { model: 'modelNote', tip: 'tipNote', warning: 'warnNote', myth: 'mythNote', real: 'realNote' };
+    return h('aside.callout.callout-' + kind, null, [bi(t(titles[kind] || 'tipNote'), 'div', 'callout-title'), bi(text, 'div', 'callout-body')]);
+  }
+
+  /* ---------- widgets ---------- */
+  /** Mount a registered widget into host. ctx is passed to the factory (see SPEC 5.2). Never throws. */
+  function mountWidget(name, host, ctx) {
+    var factory = KL.widgets[name];
+    host.classList.add('widget');
+    host.setAttribute('data-widget', name);
+    if (!factory) { host.appendChild(bi(t('widgetMissing'), 'p', 'muted')); KL.warn('Widget not registered: ' + name); return null; }
+    var full = { lessonId: null, props: {}, done: function () {}, grade: null };
+    Object.keys(ctx || {}).forEach(function (k) { full[k] = ctx[k]; });
+    full.lang = I.getMode;
+    var unsubs = [];
+    full.onLang = function (fn) { unsubs.push(I.onChange(fn)); };
+    var inst = null;
+    try { inst = factory(host, full) || {}; }
+    catch (e) {
+      clear(host).appendChild(bi(t('widgetMissing'), 'p', 'muted'));
+      KL.warn('Widget "' + name + '" failed: ' + (e && e.message));
+      if (root.console) root.console.error(e);
+      return null;
+    }
+    var entry = { destroy: function () {
+      unsubs.forEach(function (u) { u(); });
+      try { if (inst.destroy) inst.destroy(); } catch (e) { /* ignore */ }
+    } };
+    mounted.push(entry);
+    return inst;
+  }
+  /** Called by the router before every view change. */
+  function destroyWidgets() {
+    mounted.splice(0).forEach(function (m) { m.destroy(); });
+  }
+
+  /** Figure = { svg | widget, props?, alt, caption? } */
+  function figure(fig, ctx) {
+    var box = h('div.figure-box');
+    if (fig.svg) {
+      box.innerHTML = fig.svg; // authored by us, validated: no scripts / events / external refs
+      var svg = box.querySelector('svg');
+      if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', I.plain(fig.alt)); svg.classList.add('kl-svg'); }
+    } else if (fig.widget) {
+      var c = {}; Object.keys(ctx || {}).forEach(function (k) { c[k] = ctx[k]; });
+      c.props = fig.props || {};
+      mountWidget(fig.widget, box, c);
+    }
+    return h('figure.figure', null, [box, fig.svg ? bi(t('figScroll'), 'div', 'fig-scroll-hint muted small') : null, fig.caption ? bi(fig.caption, 'figcaption') : null]);
+  }
+
+  /* ---------- videos ---------- */
+  function videoCard(v) {
+    var isSearch = v.kind === 'search';
+    return h('a.video-card', { href: v.url, target: '_blank', rel: 'noopener noreferrer' }, [
+      h('span.video-play', null, icon(isSearch ? 'out' : 'play', 22)),
+      h('span.video-body', null, [
+        bi(v.title, 'span', 'video-title'),
+        h('span.video-meta', null, [
+          h('span.chip', { text: v.lang === 'vi' ? 'Tiếng Việt' : 'English' }),
+          h('span.chip.chip-plain', { text: v.source }),
+          bi(t(isSearch ? 'videoSearch' : 'videoVerified'), 'span', 'chip ' + (isSearch ? 'chip-warn' : 'chip-ok'))
+        ])
+      ])
+    ]);
+  }
+  function videoList(videos, opts) {
+    opts = opts || {};
+    if (!videos || !videos.length) return null;
+    return h('section.videos' + (opts.compact ? '.videos-compact' : ''), null, [
+      opts.title === false ? null : bi(opts.title || t('videos'), 'h3'),
+      h('div.video-grid', null, videos.map(videoCard)),
+      bi(t('videoNeedsNet'), 'p', 'muted small')
+    ]);
+  }
+
+  /* ---------- PhET ---------- */
+  function phetUrl(spec) { return 'https://phet.colorado.edu/sims/html/' + spec.sim + '/latest/' + spec.sim + '_' + spec.locale + '.html'; }
+  function phet(spec) {
+    var url = phetUrl(spec);
+    var stage = h('div.phet-stage');
+    var note = h('div.phet-note', { 'aria-live': 'polite' });
+    var timer = null;
+    function offline() { return root.navigator && root.navigator.onLine === false; }
+    function showOffline() {
+      clear(stage); clear(note);
+      note.appendChild(h('div.fb.fb-info', null, [icon('wifi', 20), bi(t('phetOffline'))]));
+    }
+    function open() {
+      clear(note);
+      if (offline()) { showOffline(); return; }
+      clear(stage);
+      var frame = h('iframe.phet-frame', { src: url, title: I.plain(spec.title), allowfullscreen: true, loading: 'lazy', referrerpolicy: 'no-referrer' });
+      var loaded = false;
+      frame.addEventListener('load', function () { loaded = true; root.clearTimeout(timer); });
+      stage.appendChild(frame);
+      timer = root.setTimeout(function () {
+        if (!loaded && stage.isConnected) note.appendChild(h('div.fb.fb-info', null, [icon('clock', 20), bi(t('phetSlow'))]));
+      }, 12000);
+    }
+    var openBtn = button(t('phetOpen'), { kind: 'primary', icon: 'play', act: 'phet-open', onClick: open });
+    root.addEventListener('offline', function () { if (stage.isConnected && stage.firstChild) showOffline(); });
+    return h('section.phet', null, [
+      h('div.phet-head', null, [bi(t('phetTitle'), 'h3'), bi(spec.title, 'p', 'phet-name')]),
+      bi(spec.task, 'p'),
+      h('div.row', null, [openBtn, h('a.btn.btn-ghost', { href: url, target: '_blank', rel: 'noopener noreferrer' }, [icon('out', 18), bi(t('phetNewTab'))])]),
+      note, stage,
+      bi(t('phetCredit'), 'p', 'muted small phet-credit')
+    ]);
+  }
+
+  /* ---------- feedback ---------- */
+  function fb(ok, parts) {
+    return h('div.fb.' + (ok ? 'fb-ok' : 'fb-no'), null, [
+      h('span.fb-icon', null, icon(ok ? 'check' : 'cross', 20)),
+      h('div.fb-body', null, [bi(t(ok ? 'correct' : 'notYet'), 'strong', 'fb-title')].concat(parts))
+    ]);
+  }
+
+  /* ---------- questions ----------
+   * question(q, { saved, onResult({first, tries, done}), videos, shuffle, ctx, track: { profile, lessonId, step } })
+   * `first` is true only if the very first evaluated attempt was right.
+   * Anti-guessing (KL.guard, SPEC 12): a wrong answer LOCKS the question; the child must read the analysis of the
+   * choice they made (timed), pass a short "why was it wrong?" gate, and only then may retry on reshuffled options
+   * (or the next variant). Blind fast clicks are not evaluated at all. e2e hooks: el.klGate, [data-gate], [data-conf]. */
+  function question(q, opts) {
+    opts = opts || {};
+    var G = KL.guard, track = opts.track || null, prof = track ? track.profile : {};
+    var saved = opts.saved || null;
+    var tries = saved ? saved.tries : 0;
+    var first = saved ? saved.first : null;
+    var done = !!(saved && saved.done);
+    var locked = false, variant = 0, shownAt = Date.now(), timers = [];
+    var pkey = track ? G.pendingKey(track.mode, track.lessonId, q.id) : null;   // lock survives reloads / leaving the page
+    var pending = track && !done ? G.getPending(prof, pkey) : null;
+    function lastEntry() { var ms = prof.mistakes || []; for (var i = ms.length - 1; i >= 0; i--) if (ms[i].lesson === track.lessonId && ms[i].q === q.id && !ms[i].fast) return ms[i]; return null; }
+    var variants = [q].concat((q.variants || []).map(function (v) { var o = {}; Object.keys(q).forEach(function (k) { o[k] = q[k]; }); Object.keys(v).forEach(function (k) { o[k] = v[k]; }); return o; }));
+    var cur = q;
+    var body = h('div.q-body');
+    var out = h('div.q-feedback', { 'aria-live': 'polite' });
+    var extra = h('div.q-extra');
+    var promptHost = h('div.q-prompt-host', null, bi(q.prompt, 'p', 'q-prompt'));
+    var root_ = h('div.question.q-' + q.type, { 'data-qid': q.id || '', 'data-done': done ? '1' : '0', 'data-locked': '0' }, [
+      h('div.q-head', null, [q.kind ? bi(t('kind_' + q.kind), 'span', 'chip chip-kind') : null, promptHost]),
+      q.figure ? figure(q.figure, opts.ctx) : null,
+      body, out, extra
+    ]);
+    try { // start the reading clock when the question actually scrolls into view
+      var io = new root.IntersectionObserver(function (es) { if (es[0].isIntersecting) { shownAt = Date.now(); io.disconnect(); } }, { threshold: 0.4 });
+      io.observe(root_);
+    } catch (e) { /* older browsers: clock starts at render */ }
+
+    function persist() { if (track) KL.store.save(); }
+    function setLocked(v) { locked = v; root_.setAttribute('data-locked', v ? '1' : '0'); }
+    function later(fn, ms) { var id = root.setTimeout(function () { if (root_.isConnected) fn(); }, ms); timers.push(id); return id; }
+    function report() { if (opts.onResult) opts.onResult({ first: first, tries: tries, done: done }); }
+    function attempt(ok, optIdx) {
+      tries++;
+      if (first === null) first = ok;
+      if (ok) done = true;
+      root_.setAttribute('data-done', done ? '1' : '0');
+      var entry = null;
+      if (track) {
+        G.noteAnswer(prof, ok);
+        if (!ok) entry = G.logMistake(prof, { lesson: track.lessonId, step: track.step, q: q.id, opt: optIdx, type: q.type });
+      }
+      report();
+      if (!ok) showStuck();
+      return entry;
+    }
+    function showStuck() {
+      clear(extra);
+      if (q.hint && tries >= 1) extra.appendChild(h('div.fb.fb-info', null, [icon('bulb', 20), h('div', null, [bi(t('hint'), 'strong'), bi(q.hint, 'div')])]));
+      if (tries >= 2 && opts.videos && opts.videos.length) {
+        extra.appendChild(h('div.stuck', null, [bi(t('stuckVideo'), 'p'), videoList(opts.videos.slice(0, 2), { compact: true, title: false })]));
+      }
+    }
+    function explainNode() { return h('div.q-explain', null, [bi(t('explainWhy'), 'strong'), bi(cur.explain, 'span')]); }
+    function finish(parts) {
+      clear(out).appendChild(fb(true, (parts || []).concat([explainNode(), first === false ? bi(t('firstOnly'), 'div', 'muted small') : null])));
+      clear(extra);
+    }
+    /** Timed reading bar; calls next() when the minimum reading time has passed. */
+    function readBar(text, next) {
+      var ms = G.readTime(text), fill = h('span'), bar = h('div.readbar', { 'data-readbar': '1', role: 'progressbar', 'aria-label': I.plain(t('readFirst')) }, fill);
+      fill.style.transitionDuration = ms + 'ms';
+      later(function () { fill.style.width = '100%'; }, 30);
+      later(next, ms + 40);
+      return h('div.read-wrap', null, [bi(t('readFirst'), 'span', 'muted small'), bar]);
+    }
+    /** Non-mcq types: lock, timed read of the feedback, then an explicit "I read it" before retrying. */
+    function lockRead(parts, text, unlock) {
+      setLocked(true);
+      if (track) { G.setPending(prof, pkey, { type: 'ack' }); persist(); }
+      var slot = h('div');
+      clear(out).appendChild(fb(false, parts.concat([bi(t('firstOnly'), 'div', 'muted small'), slot])));
+      slot.appendChild(readBar(text, function () {
+        clear(slot).appendChild(button(t('readAck'), { kind: 'primary', act: 'read-ack', onClick: function () {
+          if (track) { G.noteAck(prof); G.clearPending(prof, pkey); persist(); }
+          setLocked(false); clear(out); unlock();
+        } }));
+      }));
+    }
+
+    var render = {
+      mcq: function () {
+        var btns = [], conf = null;
+        function draw() {
+          clear(body); btns = []; conf = null;
+          clear(promptHost).appendChild(bi(cur.prompt, 'p', 'q-prompt'));
+          var order = cur.options.map(function (o, i) { return i; });
+          if (q.shuffle !== false && opts.shuffle !== false) order = KL.util.shuffle(order);
+          var needConf = !done && track && G.needConfidence(prof);
+          if (needConf) {
+            body.appendChild(h('div.conf', { 'data-conf-row': '1' }, [bi(t('confAsk'), 'p', 'conf-title'),
+              h('div.wk-seg', null, ['sure', 'maybe', 'guess'].map(function (c) {
+                return h('button', { type: 'button', 'data-conf': c, 'aria-pressed': 'false', onclick: function (e) {
+                  conf = c; body.querySelectorAll('[data-conf]').forEach(function (x) { x.setAttribute('aria-pressed', x === e.currentTarget ? 'true' : 'false'); });
+                  btns.forEach(function (b) { b.disabled = false; });
+                } }, bi(t('conf_' + c)));
+              }))]));
+          }
+          order.forEach(function (idx) {
+            var o = cur.options[idx];
+            var b = h('button.opt', { type: 'button', 'data-opt': idx, disabled: needConf ? true : null }, [h('span.opt-mark'), bi(o.text)]);
+            b.addEventListener('click', function () { choose(idx, b); });
+            btns.push(b); body.appendChild(b);
+          });
+          shownAt = Date.now();
+        }
+        function choose(idx, b) {
+          if (done || locked || b.disabled) return;
+          var o = cur.options[idx];
+          if (track && tries === 0 && Date.now() - shownAt < G.fastThreshold(cur)) {   // blind click: not evaluated at all
+            G.noteFast(prof);
+            G.logMistake(prof, { lesson: track.lessonId, step: track.step, q: q.id, opt: null, type: 'mcq', fast: true });
+            persist();
+            clear(out).appendChild(h('div.fb.fb-info', { 'data-fast': '1' }, [icon('clock', 20), bi(t(G.needConfidence(prof) ? 'fastAgain' : 'fastNote'))]));
+            draw();
+            return;
+          }
+          if (o.correct) {
+            b.classList.add('opt-right');
+            attempt(true, idx);
+            btns.forEach(function (x) { x.disabled = true; });
+            finish([bi(o.feedback, 'div')]);
+            return;
+          }
+          b.classList.add('opt-wrong');
+          btns.forEach(function (x) { x.disabled = true; });
+          setLocked(true);
+          var entry = attempt(false, idx);
+          if (track) { G.setPending(prof, pkey, { type: 'mcq', opt: idx, variant: variant }); persist(); }
+          analysis(idx, entry);
+        }
+        function analysis(idx, entry) {
+          var o = cur.options[idx], slot = h('div');
+          clear(out).appendChild(h('div', { 'data-analysis': '1' }, fb(false, [bi(t('yourChoice'), 'div', 'muted small'), bi(o.text, 'div', 'chosen-text'),
+            bi(o.feedback, 'div', 'analysis-text'), bi(t('firstOnly'), 'div', 'muted small'), slot])));
+          slot.appendChild(readBar(o.feedback, function () { gate(idx, entry); }));
+        }
+        function gate(idx, entry) {
+          var g = G.buildGate(cur, idx), correctIndex = -1;
+          var box = h('div.gate', { 'data-gate': '1' }, [bi(t('gateTitle'), 'strong'), bi(g.prompt, 'p', 'gate-prompt')]);
+          g.options.forEach(function (go, gi) {
+            if (go.correct) correctIndex = gi;
+            box.appendChild(h('button.opt.gate-opt', { type: 'button', 'data-g': gi, onclick: function () {
+              if (go.correct) {
+                if (track) { G.noteGate(prof, true); if (entry) entry.gate = 'pass'; G.clearPending(prof, pkey); persist(); }
+                root_.klGate = null;
+                setLocked(false);
+                variant = (variant + 1) % variants.length; cur = variants[variant];
+                clear(out).appendChild(h('div.fb.fb-info', { 'data-retry': '1' }, [icon('bulb', 20), bi(t('gatePassed'))]));
+                draw();
+              } else {
+                if (track) { G.noteGate(prof, false); if (entry) entry.gate = 'fail'; persist(); }
+                root_.klGate = null;
+                analysis(idx, entry);
+                out.insertBefore(h('div.fb.fb-info', { 'data-gate-fail': '1' }, [icon('bulb', 20), bi(t('gateFailed'))]), out.firstChild);
+              }
+            } }, [h('span.opt-mark'), bi(go.text)]));
+          });
+          if (KL.ai && KL.ai.configured() && KL.ai.settings().gradeExplain) {   // optional: explain in your own words, AI comments (never replaces the gate)
+            var ta = h('textarea.text-input.explain-own', { rows: 2, maxlength: 400, 'data-role': 'explain-own', 'aria-label': I.plain(t('explainOwn')) }), aiOut = h('div', { 'aria-live': 'polite' });
+            box.appendChild(h('div.explain-box', null, [bi(t('explainOwn'), 'span', 'muted small'), ta, button(t('explainSend'), { kind: 'small', act: 'explain-send', onClick: function (e) {
+              if (ta.value.trim().length < 8) { ta.focus(); return; }
+              e.currentTarget.disabled = true;
+              KL.ai.gradeExplanation({ grade: opts.ctx && opts.ctx.grade || '', question: cur.prompt.vi, chosen: cur.options[idx].text.vi, analysis: cur.options[idx].feedback.vi, text: ta.value })
+                .then(function (txt) { clear(aiOut).appendChild(h('div.fb.fb-info', { 'data-ai-feedback': '1' }, [h('span', { text: txt }), bi(t('aiMade'), 'span', 'chip chip-warn')])); },
+                  function (err) { clear(aiOut).appendChild(h('div.muted.small', { 'data-ai-feedback': 'err' }, bi(err.bi || t('gateReread')))); });
+            } }), aiOut]));
+          }
+          root_.klGate = { correctIndex: correctIndex };
+          clear(out).appendChild(box);   // the analysis is hidden now: the child answers from what they read
+          box.appendChild(h('button.btn.btn-ghost.btn-small', { type: 'button', 'data-act': 'gate-reread', onclick: function () { root_.klGate = null; analysis(idx, entry); } }, bi(t('gateReread'))));
+        }
+        if (pending && pending.type === 'mcq' && variants[pending.variant || 0] && variants[pending.variant || 0].options[pending.opt]) {
+          variant = pending.variant || 0; cur = variants[variant];
+        } else if (pending && pending.type === 'mcq') pending = null;
+        draw();
+        if (done) {
+          btns.forEach(function (b) { b.disabled = true; if (cur.options[+b.getAttribute('data-opt')].correct) b.classList.add('opt-right'); });
+          finish([]);
+        } else if (pending && pending.type === 'mcq') {   // came back (reload, Home then Back...) while still owing the gate: stay locked
+          btns.forEach(function (b) { b.disabled = true; if (+b.getAttribute('data-opt') === pending.opt) b.classList.add('opt-wrong'); });
+          setLocked(true); root_.setAttribute('data-resumed', '1');
+          analysis(pending.opt, lastEntry());
+        }
+      },
+
+      multi: function () {
+        var order = q.options.map(function (o, i) { return i; });
+        if (q.shuffle !== false && opts.shuffle !== false) order = KL.util.shuffle(order);
+        var btns = [];
+        body.appendChild(bi(t('pickAll'), 'p', 'muted small'));
+        order.forEach(function (idx) {
+          var o = q.options[idx];
+          var b = h('button.opt.opt-multi', { type: 'button', 'data-opt': idx, 'aria-pressed': 'false' }, [h('span.opt-mark'), bi(o.text)]);
+          b.addEventListener('click', function () {
+            if (done || locked) return;
+            var on = b.getAttribute('aria-pressed') !== 'true';
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.remove('opt-wrong');
+          });
+          btns.push(b); body.appendChild(b);
+        });
+        var check = button(t('check'), { kind: 'primary', act: 'check', onClick: function () {
+          if (done || locked) return;
+          var wrongPicked = [], missed = 0;
+          btns.forEach(function (b) {
+            var o = q.options[+b.getAttribute('data-opt')], on = b.getAttribute('aria-pressed') === 'true';
+            if (on && !o.correct) { wrongPicked.push(o); b.classList.add('opt-wrong'); }
+            if (!on && o.correct) missed++;
+          });
+          if (!wrongPicked.length && !missed) { attempt(true); lock(); return; }
+          var parts = wrongPicked.map(function (o) { return bi(o.feedback, 'div'); });
+          if (missed) parts.push(bi(I.fmt({ vi: 'Còn {n} ý đúng con chưa chọn.', en: '{n} correct choice(s) still missing.' }, { n: missed }), 'div'));
+          attempt(false);
+          lockRead(parts, wrongPicked[0] ? wrongPicked[0].feedback : q.prompt, function () {});
+        } });
+        body.appendChild(h('div.row', null, check));
+        function lock() {
+          var parts = [];
+          btns.forEach(function (b) {
+            var o = q.options[+b.getAttribute('data-opt')];
+            b.disabled = true;
+            b.setAttribute('aria-pressed', o.correct ? 'true' : 'false');
+            if (o.correct) { b.classList.add('opt-right'); parts.push(bi(o.feedback, 'div')); }
+          });
+          check.disabled = true;
+          finish(parts);
+        }
+        if (done) lock();
+      },
+
+      order: function () {
+        var idxs = q.items.map(function (o, i) { return i; });
+        if (!done) { // shuffle, but never start in the solved order
+          var guard = 0;
+          do { idxs = KL.util.shuffle(idxs); guard++; } while (guard < 20 && idxs.every(function (v, i) { return v === i; }));
+        }
+        var list = h('ol.order-list');
+        body.appendChild(bi(t('orderHelp'), 'p', 'muted small'));
+        body.appendChild(list);
+        function draw() {
+          clear(list);
+          idxs.forEach(function (idx, pos) {
+            var up = h('button.icon-btn', { type: 'button', 'aria-label': 'up', 'data-move': 'up', disabled: done || pos === 0 }, icon('up', 18));
+            var down = h('button.icon-btn', { type: 'button', 'aria-label': 'down', 'data-move': 'down', disabled: done || pos === idxs.length - 1 }, icon('down', 18));
+            up.addEventListener('click', function () { if (!locked) swap(pos, pos - 1); });
+            down.addEventListener('click', function () { if (!locked) swap(pos, pos + 1); });
+            list.appendChild(h('li.order-item', { 'data-item': idx }, [h('span.order-moves', null, [up, down]), bi(q.items[idx].text)]));
+          });
+        }
+        function swap(a, b) { var x = idxs[a]; idxs[a] = idxs[b]; idxs[b] = x; draw(); }
+        var check = button(t('check'), { kind: 'primary', act: 'check', onClick: function () {
+          if (done || locked) return;
+          if (idxs.every(function (v, i) { return v === i; })) { attempt(true); check.disabled = true; draw(); finish([]); }
+          else { attempt(false); lockRead([bi(q.wrongFeedback, 'div')], q.wrongFeedback, function () {}); }
+        } });
+        draw();
+        body.appendChild(h('div.row', null, check));
+        if (done) { check.disabled = true; finish([]); }
+      },
+
+      numeric: function () {
+        var input = h('input.num-input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': I.plain(t('yourAnswer')) });
+        var tol = q.tolerance || 0;
+        function evaluate(v) {
+          var near = function (x, target, extra) { return Math.abs(x - target) <= Math.max(tol, extra || 0) + 1e-9; };
+          if (near(v, q.answer)) { attempt(true); input.disabled = true; check.disabled = true; finish([]); return; }
+          var hit = (q.commonErrors || []).filter(function (c) { return near(v, c.value, Math.abs(c.value) * 0.005); })[0];
+          var text = hit ? hit.feedback : q.wrongFeedback;
+          attempt(false);
+          input.disabled = true;
+          lockRead([bi(text, 'div')], text, function () { input.disabled = false; input.value = ''; input.focus(); });
+        }
+        function show(v) { return String(v).replace('.', ','); }
+        function go() {
+          if (done || locked) return;
+          var cand = KL.util.parseNumber(input.value);
+          if (!cand.length) { clear(out).appendChild(h('div.fb.fb-info', { 'data-num-bad': '1' }, bi(t('numBad')))); input.focus(); return; }
+          var right = cand.filter(function (v) { return Math.abs(v - q.answer) <= tol + 1e-9; });
+          if (right.length) { evaluate(right[0]); return; }
+          if (cand.length > 1) {   // "1.020": 1020 or 1,02? Ask instead of guessing and locking the question on a notation slip
+            clear(out).appendChild(h('div.fb.fb-info', { 'data-num-ask': '1' }, [h('div', null, [bi(t('numAsk'), 'div'), h('div.wk-seg', null, cand.map(function (v, i) {
+              return h('button', { type: 'button', 'data-num-pick': i, onclick: function () { clear(out); evaluate(v); } }, h('span', { text: show(v) + (I.getMode() === 'vi' ? '' : '  (' + String(v) + ')') }));
+            }))])]));
+            return;
+          }
+          evaluate(cand[0]);
+        }
+        var check = button(t('check'), { kind: 'primary', act: 'check', onClick: go });
+        input.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+        body.appendChild(h('div.row.num-row', null, [bi(t('yourAnswer'), 'label'), input, q.unit ? bi(q.unit, 'span', 'num-unit') : null, check]));
+        if (done) { input.value = String(q.answer).replace('.', ','); input.disabled = true; check.disabled = true; finish([]); }
+      },
+
+      classify: function () {
+        var place = {}; // item index -> bucket id
+        var selected = null;
+        var pool = h('div.cl-pool'), zones = h('div.cl-zones');
+        body.appendChild(bi(t('classifyHelp'), 'p', 'muted small'));
+        body.appendChild(pool); body.appendChild(zones);
+        var order = KL.util.shuffle(q.items.map(function (o, i) { return i; }));
+        if (done) q.items.forEach(function (it, i) { place[i] = it.bucket; });
+        function chip(i) {
+          var c = h('button.cl-item' + (selected === i ? '.cl-sel' : ''), { type: 'button', 'data-item': i, disabled: done }, bi(q.items[i].text));
+          c.addEventListener('click', function () {
+            if (done || locked) return;
+            if (place[i]) { delete place[i]; selected = i; } else selected = selected === i ? null : i;
+            draw();
+          });
+          return c;
+        }
+        function draw() {
+          clear(pool); clear(zones);
+          order.forEach(function (i) { if (!place[i]) pool.appendChild(chip(i)); });
+          q.buckets.forEach(function (b) {
+            var z = h('div.cl-zone', { 'data-bucket': b.id, role: 'button', tabindex: '0' }, [bi(b.label, 'div', 'cl-zone-title'),
+              h('div.cl-zone-items', null, order.filter(function (i) { return place[i] === b.id; }).map(chip))]);
+            function drop(e) {
+              if (done || locked || selected === null) return;
+              if (e.target.closest && e.target.closest('.cl-item')) return;
+              place[selected] = b.id; selected = null; draw();
+            }
+            z.addEventListener('click', drop);
+            z.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(e); } });
+            zones.appendChild(z);
+          });
+          check.disabled = done || Object.keys(place).length < q.items.length;
+        }
+        var check = button(t('check'), { kind: 'primary', act: 'check', onClick: function () {
+          if (done || locked) return;
+          var wrong = [];
+          q.items.forEach(function (it, i) { if (place[i] !== it.bucket) wrong.push(i); });
+          if (!wrong.length) { attempt(true); draw(); finish([]); return; }
+          var parts = wrong.map(function (i) { return h('div', null, [bi(q.items[i].text, 'strong'), doc.createTextNode(': '), bi(q.items[i].feedback)]); });
+          attempt(false);
+          lockRead(parts, q.items[wrong[0]].feedback, function () { wrong.forEach(function (i) { delete place[i]; }); draw(); });
+        } });
+        body.appendChild(h('div.row', null, check));
+        draw();
+        if (done) finish([]);
+      }
+    };
+    (render[q.type] || function () { body.appendChild(h('p', { text: 'Unknown question type: ' + q.type })); })();
+    if (pending && pending.type === 'ack' && !done && q.type !== 'mcq') { root_.setAttribute('data-resumed', '1'); lockRead([bi(t('resumeLocked'), 'div')], q.wrongFeedback || q.prompt, function () {}); }
+    if (done && track && G.getPending(prof, pkey)) { G.clearPending(prof, pkey); }
+    return root_;
+  }
+
+  /* ---------- memory card ---------- */
+  /** flipCard(card, { onFlip }) -> element. card = { front, back, figure? } */
+  function flipCard(card, opts) {
+    opts = opts || {};
+    var back = h('div.fc-back', { hidden: true }, [bi(card.back, 'div', 'fc-text'), card.figure ? figure(card.figure, opts.ctx) : null]);
+    var flipBtn = button(t('flip'), { kind: 'primary', act: 'flip', onClick: function () {
+      back.hidden = false; flipBtn.hidden = true; el.classList.add('fc-open');
+      if (opts.onFlip) opts.onFlip();
+    } });
+    var el = h('div.flashcard', null, [h('div.fc-front', null, bi(card.front, 'div', 'fc-text')), h('div.row.center', null, flipBtn), back]);
+    // think first: the flip button wakes up only after a moment proportional to the question's length
+    var think = Math.round(Math.max(1500, Math.min(4000, String(card.front.vi).length * 30)) * KL.guard.config.timeScale);
+    flipBtn.disabled = true;
+    root.setTimeout(function () { flipBtn.disabled = false; }, think);
+    return el;
+  }
+
+  /** Four rating buttons with the FSRS interval preview. onRate('again'|'hard'|'good'|'easy') */
+  function ratingBar(preview, onRate) {
+    return h('div.rating', null, [
+      bi(t('rateHow'), 'p', 'rating-title'),
+      h('div.rating-row', null, ['again', 'hard', 'good', 'easy'].map(function (r) {
+        return h('button.rate.rate-' + r, { type: 'button', 'data-rate': r, onclick: function () { onRate(r); } },
+          [bi(t('rate_' + r), 'span', 'rate-label'), preview ? bi(t('inDays', { n: preview[r] }), 'span', 'rate-days') : null]);
+      }))
+    ]);
+  }
+
+  function termTable(terms) {
+    return h('section.terms', null, [bi(t('terms'), 'h3'),
+      h('div.term-grid', null, terms.map(function (tm) {
+        return h('div.term', null, [h('span.term-vi', { lang: 'vi', text: tm.vi }), h('span.term-en', { lang: 'en', text: tm.en }),
+          tm.note ? bi(tm.note, 'span', 'term-note') : null]);
+      }))]);
+  }
+
+  /** Lesson-specific CSS: widgets call KL.ui.addStyle('<lessonId>', '.xx-foo{...}') once. Prefix class names with a short lesson tag. */
+  function addStyle(id, css) {
+    var sid = 'kl-style-' + id;
+    if (doc.getElementById(sid)) return;
+    var st = doc.createElement('style'); st.id = sid; st.textContent = css;
+    doc.head.appendChild(st);
+  }
+
+  function statusChip(state) { return bi(t('st_' + state), 'span', 'chip st st-' + state); }
+
+  function toast(text, kind) {
+    var host = doc.getElementById('toasts');
+    if (!host) return;
+    var el = h('div.toast' + (kind ? '.toast-' + kind : ''), { role: 'status' }, bi(text));
+    host.appendChild(el);
+    root.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
+  }
+
+  KL.ui = { addStyle: addStyle, h: h, add: add, bi: bi, clear: clear, icon: icon, button: button, callout: callout, figure: figure,
+    mountWidget: mountWidget, destroyWidgets: destroyWidgets, videoCard: videoCard, videoList: videoList,
+    phet: phet, phetUrl: phetUrl, question: question, flipCard: flipCard, ratingBar: ratingBar,
+    termTable: termTable, statusChip: statusChip, toast: toast, feedback: fb };
+})(typeof window !== 'undefined' ? window : globalThis);

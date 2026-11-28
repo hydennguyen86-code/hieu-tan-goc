@@ -1,0 +1,93 @@
+/* [Opus-D] Model behind the "hands" widget (lessons/c7-valence/widgets.js): valence rule, simplest formulas,
+ * finding a valence from a formula, molecular mass and percentage by mass with the rounded school masses.
+ */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load } = require('./helpers');
+
+const { KL } = load({ lessons: ['c7-valence'] });
+const m = KL.widgets['c7-valence/hands'].model;
+const close = (a, b, eps) => assert.ok(Math.abs(a - b) < (eps || 0.05), a + ' should be close to ' + b);
+
+test('rounded atomic masses match the usual school table', () => {
+  const table = { H: 1, C: 12, N: 14, O: 16, Na: 23, Mg: 24, Al: 27, S: 32, Cl: 35.5, K: 39, Ca: 40, Fe: 56, Cu: 64 };
+  assert.deepEqual(JSON.parse(JSON.stringify(m.MASS)), table);
+});
+
+test('simplest subscripts from two valences (valence rule a.x = b.y, reduced)', () => {
+  const cases = [
+    [1, 1, 1, 1],   // HCl
+    [1, 2, 2, 1],   // H2O  (H first)
+    [3, 1, 1, 3],   // NH3
+    [4, 1, 1, 4],   // CH4
+    [4, 2, 1, 2],   // CO2, not C2O4
+    [3, 2, 2, 3],   // Al2O3
+    [2, 2, 1, 1],   // FeO, MgO
+    [6, 2, 1, 3],   // SO3
+    [2, 1, 1, 2]    // CaCl2
+  ];
+  cases.forEach(([va, vb, x, y]) => {
+    const r = m.indices(va, vb);
+    assert.equal(r.x, x, va + '/' + vb); assert.equal(r.y, y, va + '/' + vb);
+    assert.equal(va * r.x, vb * r.y, 'rule holds');
+    assert.equal(m.gcd(r.x, r.y), 1, 'reduced');
+  });
+});
+
+test('hands bookkeeping: free hands, balance and multiples', () => {
+  let k = m.hands(1, 1, 2, 1);                 // H + O: one O hand free
+  assert.equal(k.balanced, false); assert.equal(k.freeB, 1); assert.equal(k.freeA, 0);
+  k = m.hands(1, 2, 2, 1);                     // H2O
+  assert.equal(k.balanced, true); assert.equal(k.minimal, true); assert.equal(k.a, 2);
+  k = m.hands(4, 2, 2, 4);                     // C2O4 = 2 x CO2
+  assert.equal(k.balanced, true); assert.equal(k.minimal, false); assert.equal(k.multiple, 2);
+  k = m.hands(3, 1, 2, 1);                     // AlO: not balanced
+  assert.equal(k.balanced, false); assert.equal(k.freeA, 1);
+  k = m.hands(3, 2, 2, 3);
+  assert.ok(k.minimal); assert.equal(k.a, 6);
+});
+
+test('every widget case can reach a balanced, minimal compound within the 1..6 atom limit', () => {
+  m.CASES.forEach((c) => c.a.v.forEach((va) => {
+    const r = m.indices(va, c.b.v[0]);
+    assert.ok(r.x <= m.MAX && r.y <= m.MAX, c.id);
+    assert.ok(m.hands(va, r.x, c.b.v[0], r.y).minimal, c.id);
+  }));
+});
+
+test('formula strings use subscripts and omit 1', () => {
+  assert.equal(m.formula('H', 2, 'O', 1), 'H₂O');
+  assert.equal(m.formula('Al', 2, 'O', 3), 'Al₂O₃');
+  assert.equal(m.formula('C', 1, 'O', 2), 'CO₂');
+  assert.equal(m.formula('N', 1, 'H', 3), 'NH₃');
+  assert.equal(m.roman(4), 'IV'); assert.equal(m.roman(3), 'III');
+});
+
+test('valence from a formula', () => {
+  assert.equal(m.valenceFrom(2, 3, 2), 3);  // Fe in Fe2O3
+  assert.equal(m.valenceFrom(2, 1, 1), 2);  // Fe in FeO
+  assert.equal(m.valenceFrom(2, 1, 2), 1);  // Cu in Cu2O
+  assert.equal(m.valenceFrom(2, 2, 1), 4);  // C in CO2
+  assert.equal(m.valenceFrom(1, 3, 1), 3);  // P in PH3
+  assert.equal(m.valenceFrom(1, 4, 1), 4);  // Si in SiH4
+});
+
+test('molecular mass and percentage by mass (numbers used in the lesson)', () => {
+  assert.equal(m.mass([{ sym: 'C', n: 1 }, { sym: 'O', n: 2 }]), 44);
+  assert.equal(m.mass([{ sym: 'Fe', n: 2 }, { sym: 'O', n: 3 }]), 160);
+  const urea = [{ sym: 'C', n: 1 }, { sym: 'O', n: 1 }, { sym: 'N', n: 2 }, { sym: 'H', n: 4 }];
+  assert.equal(m.mass(urea), 60);
+  close(m.percent(urea, 'N'), 46.7);
+  close(m.percent(urea, 'N') / 100 * 50, 23.3);                         // 50 kg bag -> about 23 kg N
+  close(m.percent([{ sym: 'H', n: 2 }, { sym: 'O', n: 1 }], 'O'), 88.9);
+  close(m.percent([{ sym: 'H', n: 2 }, { sym: 'O', n: 1 }], 'H'), 11.1);
+  close(m.percent([{ sym: 'N', n: 1 }, { sym: 'H', n: 3 }], 'N'), 82.4);
+  close(m.percent([{ sym: 'N', n: 1 }, { sym: 'H', n: 3 }], 'H'), 17.6);
+  close(m.percent([{ sym: 'C', n: 1 }, { sym: 'O', n: 2 }], 'C'), 27.3);
+  close(m.percent([{ sym: 'C', n: 1 }, { sym: 'O', n: 2 }], 'O'), 72.7);
+  assert.equal(m.percent([{ sym: 'Fe', n: 2 }, { sym: 'O', n: 3 }], 'Fe'), 70);   // hematite -> 700 kg per tonne
+  close(14 / 15 * 100, 93.3);   // distractor in p-percent: molecular mass taken as 15
+  // the distractor 350 kg in the lesson = one Fe over the real molar mass
+  close(56 / m.mass([{ sym: 'Fe', n: 2 }, { sym: 'O', n: 3 }]) * 1000, 350);
+});

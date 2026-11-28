@@ -1,0 +1,49 @@
+/* [Fable] Physics model of the friction lab (lessons/p7-friction/widgets.js). Example of a per-lesson test:
+ * workers add tests/<lessonId>.test.js for the pure model behind each of their widgets.
+ */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load } = require('./helpers');
+
+const { KL } = load({ lessons: ['p7-friction'] });
+const m = KL.widgets['p7-friction/pull-lab'].model;
+const wood1 = { surface: 'wood', mass: 1, upright: false, wheels: false };
+
+test('static friction equals the pull until the limit', () => {
+  [0.5, 1, 2.9, 3].forEach((pull) => {
+    const r = m.step(wood1, { v: 0, x: 0 }, pull, 0.016);
+    assert.equal(r.v, 0); assert.equal(r.friction, pull); assert.equal(r.kind, 'static'); assert.equal(r.slipped, false);
+  });
+  assert.equal(m.step(wood1, { v: 0, x: 0 }, 0, 0.016).kind, 'none');
+});
+
+test('beyond the limit it slips, and sliding friction is smaller than the static limit', () => {
+  const r = m.step(wood1, { v: 0, x: 0 }, 3.5, 0.016);
+  assert.equal(r.slipped, true); assert.equal(r.kind, 'sliding'); assert.ok(r.v > 0);
+  assert.ok(r.friction < m.limit(wood1));
+  m.SURFACES.forEach((s) => assert.ok(s.mk < s.ms && s.mr < s.mk, s.id));
+});
+
+test('friction scales with pressing force, not with contact area', () => {
+  assert.equal(m.limit({ surface: 'wood', mass: 2 }), 2 * m.limit(wood1));
+  assert.equal(m.limit({ surface: 'wood', mass: 1, upright: true }), m.limit(wood1));
+  assert.ok(m.limit({ surface: 'rubber', mass: 1 }) > m.limit({ surface: 'concrete', mass: 1 }));
+  assert.ok(m.limit({ surface: 'ice', mass: 1 }) < m.limit(wood1));
+});
+
+test('rolling resistance is far below sliding friction', () => {
+  assert.ok(m.moving({ surface: 'wood', mass: 1, wheels: true }) < m.moving(wood1) / 5);
+});
+
+test('a sliding block with too little pull slows down and stops (never reverses)', () => {
+  let st = { v: 1, x: 0 };
+  for (let i = 0; i < 2000 && st.v > 0; i++) st = m.step(wood1, st, 1, 0.016);
+  assert.equal(st.v, 0);
+  const rest = m.step(wood1, st, 1, 0.016);
+  assert.equal(rest.kind, 'static'); assert.equal(rest.friction, 1);
+});
+
+test('every slider-reachable configuration can be made to slip (pull max 30 N)', () => {
+  m.SURFACES.forEach((s) => [1, 2, 3].forEach((mass) => assert.ok(m.limit({ surface: s.id, mass }) < 30, s.id + '/' + mass)));
+});

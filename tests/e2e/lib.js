@@ -1,0 +1,205 @@
+/* [Fable] Playwright helpers shared by e2e scripts. They drive the REAL UI over file:// (double-click scenario).
+ * Playwright is not a dependency of the app. Resolution order: local node_modules, then PLAYWRIGHT_PATH,
+ * then the global install of the build machine.
+ */
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const ROOT = path.join(__dirname, '..', '..');
+
+function requirePlaywright() {
+  const tries = ['playwright', process.env.PLAYWRIGHT_PATH, '/opt/npm-tools/node_modules/playwright'].filter(Boolean);
+  for (const t of tries) { try { return require(t); } catch (e) { /* next */ } }
+  throw new Error('Playwright not found. Run "npm i -D playwright" or set PLAYWRIGHT_PATH.');
+}
+
+const VIEWPORTS = { desktop: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } };
+
+/** Opens index.html from disk. Returns { browser, context, page, errors } - errors collects console errors,
+ *  page errors and failed LOCAL requests (network failures to phet/youtube are expected offline and ignored). */
+async function open(opts) {
+  opts = opts || {};
+  const { chromium } = requirePlaywright();
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: VIEWPORTS[opts.viewport || 'desktop'], acceptDownloads: true });
+  // Shrink the guard's waiting times (reading bars, blind-click threshold) so runs stay fast; the LOGIC is unchanged.
+  await context.addInitScript((scale) => { window.__KL_TIME_SCALE = scale; }, opts.timeScale == null ? 0.01 : opts.timeScale);
+  const page = await context.newPage();
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error' && !/phet\.colorado\.edu|youtube\.com|net::ERR_(INTERNET|NAME|TUNNEL|PROXY|CONNECTION|CERT)/.test(m.text() + ' ' + (m.location().url || ''))) errors.push('console: ' + m.text()); });
+  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  page.on('requestfailed', (r) => { if (r.url().startsWith('file:')) errors.push('requestfailed: ' + r.url()); });
+  await page.goto('file://' + path.join(ROOT, 'index.html') + (opts.hash || ''));
+  await page.waitForSelector('html[data-ready="1"]');
+  return { browser, context, page, errors };
+}
+
+async function pickProfile(page, id) {
+  await page.click('[data-profile="' + id + '"]');
+  await page.waitForSelector('.home');
+}
+
+async function shot(page, name) {
+  const dir = path.join(ROOT, 'docs', 'screenshots');
+  fs.mkdirSync(dir, { recursive: true });
+  // full-page captures repeat sticky elements mid-page, so pin the header and hide toasts just for the picture
+  const tag = await page.addStyleTag({ content: '.header{position:static!important}.toasts{display:none!important}' });
+  await page.screenshot({ path: path.join(dir, name + '.png'), fullPage: true });
+  await tag.evaluate((el) => el.remove());
+}
+
+/** No horizontal scrolling: the document must not be wider than the viewport. */
+async function assertNoHScroll(page, label) {
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  if (over > 1) throw new Error('Horizontal scroll (' + over + 'px) at ' + label);
+}
+
+/** Open the Parents page: sets the PIN on first use (PIN 2468, recovery answer "sai gon"), enters it afterwards. */
+async function enterParent(page, pin) {
+  pin = pin || '2468';
+  await page.click('[data-nav="parent"]');
+  await page.waitForSelector('[data-view="parent-setup"], [data-view="parent-gate"], [data-view="parent"]');
+  if (await page.locator('[data-view="parent"]').count()) return;
+  if (await page.locator('[data-view="parent-setup"]').count()) {
+    await page.fill('[data-role="pin-new"]', pin); await page.fill('[data-role="pin-again"]', pin);
+    await page.fill('[data-role="pin-question"]', 'Thanh pho noi bo me gap nhau?'); await page.fill('[data-role="pin-answer"]', 'Sai Gon');
+    await page.click('[data-act="pin-save"]');
+  } else { await page.fill('[data-role="pin"]', pin); await page.click('[data-act="gate-enter"]'); }
+  await page.waitForSelector('[data-view="parent"]');
+}
+
+async function next(page) { await page.click('[data-act="step-next"]'); }
+async function waitStep(page, step) { await page.waitForSelector('.step-body[data-step="' + step + '"]'); }
+
+/** After a wrong mcq answer: wait for the understanding gate and answer it (rightly by default). */
+async function passGate(page, box, opts) {
+  opts = opts || {};
+  await box.locator('[data-gate]').waitFor();
+  const correct = await box.evaluate((el) => el.klGate.correctIndex);
+  const n = await box.locator('.gate-opt').count();
+  const pick = opts.wrong ? (correct + 1) % n : correct;
+  await box.locator('.gate-opt[data-g="' + pick + '"]').click();
+  if (!opts.wrong) await box.locator('[data-retry]').waitFor();
+}
+/** After a wrong answer on other question types: wait out the reading bar and acknowledge. */
+async function ackRead(box) { await box.locator('[data-act="read-ack"]').click(); }
+/** Click an mcq option like a child who has read the question (waits past the blind-click threshold; retries if flagged). */
+async function clickOpt(page, box, idx) {
+  for (let i = 0; i < 6; i++) {
+    await page.waitForTimeout(160);   // comfortably past the (shrunken) blind-click threshold
+    if (await box.locator('[data-conf="sure"][aria-pressed="false"]').count()) await box.locator('[data-conf="sure"]').click();   // confidence tier, when the guard asks for it
+    await box.locator('.q-body .opt[data-opt="' + idx + '"]').click();
+    await page.waitForTimeout(30);
+    if (!(await box.locator('[data-fast]').count())) return;
+    const state = await box.evaluate((el) => el.getAttribute('data-done') + el.getAttribute('data-locked'));
+    if (state !== '00') return;
+    if (await box.locator('[data-conf="sure"]').count()) await box.locator('[data-conf="sure"]').click();
+  }
+}
+
+/** Answer one rendered question through the UI. mode 'right' | 'wrong-first' (one wrong try, gate/acknowledge, then right). */
+async function answer(page, lessonId, where, q, mode) {
+  const box = page.locator('.question[data-qid="' + q.id + '"]');
+  await box.scrollIntoViewIfNeeded();
+  if (await box.locator('[data-conf="sure"]').count()) await box.locator('[data-conf="sure"]').click();
+  if (q.type === 'mcq') {
+    if (mode === 'wrong-first') { await clickOpt(page, box, q.options.findIndex((o) => !o.correct)); await passGate(page, box); }
+    await clickOpt(page, box, q.options.findIndex((o) => o.correct));
+  } else if (q.type === 'multi') {
+    if (mode === 'wrong-first') {
+      const w = q.options.findIndex((o) => !o.correct);
+      await box.locator('.opt[data-opt="' + w + '"]').click();
+      await box.locator('[data-act="check"]').click();
+      await ackRead(box);
+      await box.locator('.opt[data-opt="' + w + '"]').click();
+    }
+    for (let i = 0; i < q.options.length; i++) if (q.options[i].correct) await box.locator('.opt[data-opt="' + i + '"]').click();
+    await box.locator('[data-act="check"]').click();
+  } else if (q.type === 'order') {
+    if (mode === 'wrong-first') { await box.locator('[data-act="check"]').click(); await ackRead(box); } // shuffled order is never the solved one
+    for (let target = 0; target < q.items.length; target++) {
+      for (let guard = 0; guard < 20; guard++) {
+        const order = await box.locator('.order-item').evaluateAll((els) => els.map((e) => +e.getAttribute('data-item')));
+        const pos = order.indexOf(target);
+        if (pos === target) break;
+        await box.locator('.order-item').nth(pos).locator('[data-move="up"]').click();
+      }
+    }
+    await box.locator('[data-act="check"]').click();
+  } else if (q.type === 'numeric') {
+    if (mode === 'wrong-first') { await box.locator('.num-input').fill(String(q.answer + 1 + (q.tolerance || 0))); await box.locator('[data-act="check"]').click(); await ackRead(box); }
+    await box.locator('.num-input').fill(String(q.answer).replace('.', ','));
+    await box.locator('[data-act="check"]').click();
+  } else if (q.type === 'classify') {
+    const place = async (i, bucket) => {
+      await box.locator('.cl-pool .cl-item[data-item="' + i + '"]').click();
+      await box.locator('.cl-zone[data-bucket="' + bucket + '"] .cl-zone-title').click();
+    };
+    if (mode === 'wrong-first') {
+      const other = q.buckets.find((b) => b.id !== q.items[0].bucket).id;
+      await place(0, other);
+      for (let i = 1; i < q.items.length; i++) await place(i, q.items[i].bucket);
+      await box.locator('[data-act="check"]').click();
+      await ackRead(box);
+      await place(0, q.items[0].bucket);
+    } else {
+      for (let i = 0; i < q.items.length; i++) await place(i, q.items[i].bucket);
+    }
+    await box.locator('[data-act="check"]').click();
+  } else throw new Error('Unknown question type ' + q.type);
+  await page.waitForSelector('.question[data-qid="' + q.id + '"][data-done="1"]');
+  void lessonId; void where;
+}
+
+/** Walk a whole lesson through the UI. opts: { wrong: [question ids answered wrong first], rating: 'good', onStep(step) async hook, explore(page) async custom driver }.
+ *  Ends on the "done" screen. Returns the lesson data read from the page. */
+async function runLesson(page, id, opts) {
+  opts = opts || {};
+  const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
+  const mode = (q) => ((opts.wrong || []).includes(q.id) ? 'wrong-first' : 'right');
+  const hookFn = async (s) => { if (opts.onStep) await opts.onStep(s); };
+  await page.goto('file://' + path.join(ROOT, 'index.html') + '#/lesson/' + id + '/hook');
+  await waitStep(page, 'hook');
+  await page.click('.step-body[data-step="hook"] .opt[data-opt="0"]');
+  await hookFn('hook'); await next(page);
+
+  await waitStep(page, 'explore');
+  if (opts.explore) await opts.explore(page);
+  for (const t of lesson.steps.explore.tasks) {
+    const cb = page.locator('[data-task="' + t.id + '"]');
+    if (!(await cb.isChecked())) await cb.check();
+  }
+  await hookFn('explore'); await next(page);
+
+  await waitStep(page, 'why');
+  for (let guard = 0; guard < 40; guard++) {
+    const more = page.locator('[data-act="chain-next"]:visible');
+    if (!(await more.count())) break;
+    await more.first().click();
+  }
+  for (const b of lesson.steps.why.blocks) if (b.type === 'check') await answer(page, id, 'why', b.question, mode(b.question));
+  await hookFn('why'); await next(page);
+
+  await waitStep(page, 'summary');
+  await hookFn('summary'); await next(page);
+
+  await waitStep(page, 'practice');
+  for (const q of lesson.steps.practice.questions) await answer(page, id, 'practice', q, mode(q));
+  await hookFn('practice'); await next(page);
+
+  await waitStep(page, 'apply');
+  for (const q of lesson.steps.apply.questions) await answer(page, id, 'apply', q, mode(q));
+  await hookFn('apply'); await next(page);
+
+  await waitStep(page, 'review');
+  for (let i = 0; i < lesson.steps.review.cards.length; i++) {
+    await page.click('.review-stage [data-act="flip"]');
+    await page.click('.review-stage [data-rate="' + (opts.rating || 'good') + '"]');
+  }
+  await page.waitForSelector('[data-cards-done="1"]');
+  await hookFn('review'); await next(page);
+  await page.waitForSelector('[data-view="lesson-done"]');
+  return lesson;
+}
+
+module.exports = { enterParent, passGate, ackRead, clickOpt, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright };

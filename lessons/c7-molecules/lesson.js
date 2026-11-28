@@ -1,0 +1,411 @@
+/* [Opus-D] c7-molecules - Molecules and chemical bonds (Science 7, lessons 5-6).
+ * All explanations, questions and figures are original (no textbook text or pictures).
+ * Builds on c7-atom (2-8-8 shells) and c7-elements (group A number = outer electrons).
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, T = KL.svg.t;
+  var INK = '#1e293b', TEAL = '#0f766e', ORANGE = '#c2410c', MUTED = '#64748b', PURPLE = '#7c3aed', BLUE = '#2563eb', RED = '#dc2626';
+
+  /* ---------- small SVG string helpers ---------- */
+  function box(x, y, w, h, fill, stroke) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
+  }
+  function polar(cx, cy, r, deg) { var a = deg * Math.PI / 180; return { x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }; }
+  function eDot(x, y, style) {
+    if (style === 0) return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="' + TEAL + '"/>';
+    return '<path d="M' + (x - 4.5).toFixed(1) + ',' + (y - 4.5).toFixed(1) + ' L' + (x + 4.5).toFixed(1) + ',' + (y + 4.5).toFixed(1) + ' M' + (x - 4.5).toFixed(1) + ',' + (y + 4.5).toFixed(1) + ' L' + (x + 4.5).toFixed(1) + ',' + (y - 4.5).toFixed(1) + '" stroke="' + ORANGE + '" stroke-width="2.6" stroke-linecap="round"/>';
+  }
+  /** Dot-and-cross drawing of the OUTER shells only. atoms: {x,y,r,sym,st,lone}; bonds: {a,b,n}. */
+  function mol(atoms, bonds) {
+    var out = '';
+    bonds.forEach(function (b) {
+      var A = atoms[b.a], B = atoms[b.b], dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx * dx + dy * dy);
+      var t = (d * d + A.r * A.r - B.r * B.r) / (2 * d), lx = A.x + dx / d * t, ly = A.y + dy / d * t;
+      b.L = { x: lx, y: ly, ux: dx / d, uy: dy / d };
+      out += '<ellipse cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" rx="15" ry="' + (b.n > 2 ? 28 : 24) + '" transform="rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1) + ' ' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ')" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>';
+    });
+    atoms.forEach(function (a) {
+      out += '<circle cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="' + a.r + '" fill="none" stroke="#16a34a" stroke-width="3"/>' +
+        '<circle cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>' +
+        '<text x="' + a.x.toFixed(1) + '" y="' + (a.y + 6).toFixed(1) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#78350f">' + a.sym + '</text>';
+    });
+    atoms.forEach(function (a, i) {
+      var dirs = [];
+      bonds.forEach(function (b) { if (b.a === i || b.b === i) { var o = atoms[b.a === i ? b.b : b.a]; dirs.push(Math.atan2(-(o.y - a.y), o.x - a.x) * 180 / Math.PI); } });
+      var cand = [];
+      for (var ang = 0; ang < 360; ang += 3) if (dirs.every(function (d) { return Math.abs(((ang - d) % 360 + 540) % 360 - 180) > 34; })) cand.push(ang);
+      for (var k = 0; k < a.lone; k++) {
+        var angle = cand.length ? cand[Math.floor((k + 0.5) * cand.length / a.lone)] : k * 360 / a.lone;
+        var p = polar(a.x, a.y, a.r, angle + (dirs.length ? 0 : 45));
+        out += eDot(p.x, p.y, a.st);
+      }
+    });
+    bonds.forEach(function (b) {
+      var L = b.L, px = -L.uy, py = L.ux;
+      for (var t = 0; t < b.n; t++) {
+        var off = (t - (b.n - 1) / 2) * 15;
+        out += eDot(L.x + px * off - L.ux * 5.5, L.y + py * off - L.uy * 5.5, atoms[b.a].st) + eDot(L.x + px * off + L.ux * 5.5, L.y + py * off + L.uy * 5.5, atoms[b.b].st);
+      }
+    });
+    return out;
+  }
+
+  /* Figure 1 (why): shared pairs in water, oxygen and nitrogen */
+  var h1 = polar(130, 112, 72, 217.75), h2 = polar(130, 112, 72, 322.25);
+  var figPairs = '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="720" height="300" fill="#f8fafc"/>' +
+    mol([{ x: 130, y: 112, r: 54, sym: 'O', st: 0, lone: 4 }, { x: h1.x, y: h1.y, r: 34, sym: 'H', st: 1, lone: 0 }, { x: h2.x, y: h2.y, r: 34, sym: 'H', st: 1, lone: 0 }],
+      [{ a: 0, b: 1, n: 1 }, { a: 0, b: 2, n: 1 }]) +
+    mol([{ x: 324, y: 120, r: 54, sym: 'O', st: 0, lone: 4 }, { x: 416, y: 120, r: 54, sym: 'O', st: 1, lone: 4 }], [{ a: 0, b: 1, n: 2 }]) +
+    mol([{ x: 554, y: 120, r: 54, sym: 'N', st: 0, lone: 2 }, { x: 646, y: 120, r: 54, sym: 'N', st: 1, lone: 2 }], [{ a: 0, b: 1, n: 3 }]) +
+    T(130, 240, 'H₂O: mỗi O–H một cặp', 'H2O: one pair per O-H', { size: 16, weight: 800, fill: INK }) +
+    T(370, 240, 'O₂: hai cặp', 'O2: two pairs', { size: 16, weight: 800, fill: INK }) +
+    T(600, 240, 'N₂: ba cặp', 'N2: three pairs', { size: 16, weight: 800, fill: INK }) +
+    T(360, 284, 'Đếm cho mỗi O, N: electron riêng + cặp dùng chung = 8', 'Count for each O or N: own electrons + shared pairs = 8', { size: 15, fill: MUTED, weight: 700 }) +
+    '</svg>';
+
+  /* Figure 2 (why): ionic lattice versus separate molecules */
+  var lattice = '';
+  for (var row = 0; row < 4; row++) for (var col = 0; col < 7; col++) {
+    var x = 40 + col * 44, y = 84 + row * 44, plus = (row + col) % 2 === 0;
+    lattice += plus ? '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="15" font-weight="800" fill="' + PURPLE + '">+</text>'
+      : '<circle cx="' + x + '" cy="' + y + '" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#14532d">−</text>';
+  }
+  function water(x, y, rot) {
+    var a = polar(x, y, 24, 217.75 + rot), b = polar(x, y, 24, 322.25 + rot);
+    return '<circle cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
+      '<circle cx="' + b.x.toFixed(1) + '" cy="' + b.y.toFixed(1) + '" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="18" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' +
+      '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">O</text>';
+  }
+  var figLattice = '<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="720" height="320" fill="#f8fafc"/>' +
+    T(172, 30, 'Muối ăn rắn: một mạng ion', 'Solid salt: one lattice of ions', { size: 17, weight: 800, fill: INK }) +
+    lattice +
+    T(172, 254, 'Mỗi ion bị nhiều ion trái dấu xung quanh hút', 'Each ion is pulled by many opposite neighbours', { size: 15, fill: INK }) +
+    T(172, 292, 'NaCl chỉ cho biết tỉ lệ Na⁺ : Cl⁻ = 1 : 1', 'NaCl only tells the ratio Na+ : Cl- = 1 : 1', { size: 15, fill: PURPLE, weight: 700 }) +
+    '<line x1="356" y1="20" x2="356" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6"/>' +
+    T(540, 30, 'Nước: từng phân tử riêng', 'Water: separate molecules', { size: 17, weight: 800, fill: INK }) +
+    water(430, 100, 0) + water(530, 86, 40) + water(640, 112, -30) + water(470, 186, 160) + water(600, 196, 80) +
+    T(540, 254, 'Trong phân tử: liên kết mạnh', 'Inside a molecule: strong bonds', { size: 15, fill: INK }) +
+    T(540, 292, 'Giữa các phân tử: chỉ hút nhau yếu', 'Between molecules: only weak pulls', { size: 15, fill: RED, weight: 700 }) +
+    '</svg>';
+
+  /* Figure 3 (summary): the whole lesson in one picture */
+  var figMap = '<svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="760" height="500" fill="#f8fafc"/>' +
+    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,104 L380,160"/><path d="M380,262 L190,318"/><path d="M380,262 L570,318"/><path d="M220,212 L196,212"/><path d="M540,212 L564,212"/></g>' +
+    box(200, 14, 360, 90, '#ffffff', MUTED) +
+    T(380, 44, 'Từ bài trước: số electron lớp ngoài cùng', 'From last lesson: outer-shell electrons', { size: 16, weight: 800, fill: INK }) +
+    T(380, 80, '= số thứ tự nhóm A (Na: 1, Cl: 7, O: 6)', '= group A number (Na: 1, Cl: 7, O: 6)', { size: 15, fill: INK }) +
+    box(220, 160, 320, 102, '#ccfbf1', '#0d9488') +
+    T(380, 192, 'LIÊN KẾT HOÁ HỌC', 'CHEMICAL BOND', { size: 21, weight: 800, fill: '#134e4a' }) +
+    T(380, 236, 'để lớp ngoài cùng bền như khí hiếm', 'to get a noble-gas-like outer shell', { size: 15, fill: INK }) +
+    box(10, 160, 186, 102, '#ffffff', MUTED) +
+    T(103, 192, 'Khí hiếm', 'Noble gases', { size: 17, weight: 800, fill: INK }) +
+    T(103, 230, 'đã có 8 e (He: 2)', 'already 8 e (He: 2)', { size: 15, fill: INK }) +
+    box(564, 160, 186, 102, '#ffffff', MUTED) +
+    T(657, 192, 'Phân tử', 'Molecule', { size: 17, weight: 800, fill: INK }) +
+    T(657, 230, 'khối lượng = tổng', 'mass = sum of atoms', { size: 15, fill: INK }) +
+    box(10, 318, 360, 170, '#ede9fe', PURPLE) +
+    T(190, 348, 'Liên kết ion', 'Ionic bond', { size: 19, weight: 800, fill: '#4c1d95' }) +
+    T(190, 386, 'kim loại CHO e, phi kim NHẬN e', 'metal GIVES e, non-metal TAKES e', { size: 15, fill: INK }) +
+    T(190, 422, 'ion trái dấu hút nhau: NaCl, MgO', 'opposite ions attract: NaCl, MgO', { size: 15, fill: INK }) +
+    T(190, 458, 'mạng ion, rắn, khó nóng chảy', 'ion lattice, solid, hard to melt', { size: 15, fill: INK }) +
+    box(390, 318, 360, 170, '#fef9c3', '#ca8a04') +
+    T(570, 348, 'Liên kết cộng hoá trị', 'Covalent bond', { size: 19, weight: 800, fill: '#713f12' }) +
+    T(570, 386, 'phi kim + phi kim DÙNG CHUNG cặp e', 'non-metals SHARE electron pairs', { size: 15, fill: INK }) +
+    T(570, 422, 'H₂, Cl₂, H₂O, NH₃: 1 cặp; O₂: 2; N₂: 3', 'H2, Cl2, H2O, NH3: 1 pair; O2: 2; N2: 3', { size: 15, fill: INK }) +
+    T(570, 458, 'thường nóng chảy, sôi ở nhiệt độ thấp', 'usually low melting and boiling points', { size: 15, fill: INK }) +
+    '</svg>';
+
+  KL.registerLesson({
+    id: 'c7-molecules',
+    version: 1,
+    minutes: 35,
+    summary: { vi: 'Sodium cháy trong nước, chlorine là khí độc, vậy mà ghép lại thành muối ăn. Vì sao các nguyên tử lại liên kết với nhau?', en: 'Sodium burns in water and chlorine is a poison gas, yet together they make table salt. Why do atoms bond at all?' },
+
+    terms: [
+      { vi: 'phân tử', en: 'molecule' },
+      { vi: 'đơn chất', en: 'element (substance made of one element)', note: { vi: 'ví dụ: O₂, N₂, Cu, He', en: 'e.g. O₂, N₂, Cu, He' } },
+      { vi: 'hợp chất', en: 'compound' },
+      { vi: 'khối lượng phân tử', en: 'molecular mass', note: { vi: 'đo bằng amu', en: 'measured in amu' } },
+      { vi: 'liên kết hoá học', en: 'chemical bond' },
+      { vi: 'lớp electron ngoài cùng', en: 'outer electron shell' },
+      { vi: 'khí hiếm', en: 'noble gas' },
+      { vi: 'ion dương / ion âm', en: 'positive ion / negative ion', note: { vi: 'tiếng Anh còn gọi là cation / anion', en: 'also called cation / anion' } },
+      { vi: 'liên kết ion', en: 'ionic bond' },
+      { vi: 'liên kết cộng hoá trị', en: 'covalent bond' },
+      { vi: 'cặp electron dùng chung', en: 'shared electron pair' },
+      { vi: 'quy tắc octet (quy tắc 8)', en: 'octet rule' }
+    ],
+
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: { vi: 'Bài giảng tiếng Việt: liên kết ion và liên kết cộng hoá trị (KHTN 7)', en: 'Vietnamese lessons: ionic and covalent bonds (Science 7)' },
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('liên kết ion liên kết cộng hóa trị KHTN 7') },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
+        title: { vi: 'Phân tử, tinh thể và đơn chất hai nguyên tử (cấp THCS)', en: 'Molecules, crystals, and diatomic elements (middle school)' },
+        url: 'https://www.youtube.com/watch?v=thXilnp5UNQ' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
+        title: { vi: 'Liên kết ion (nâng cao, cấp phổ thông Mỹ)', en: 'Ionic bonds (more advanced, AP level)' },
+        url: 'https://www.youtube.com/watch?v=FaeAurHnQJs' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
+        title: { vi: 'Liên kết cộng hoá trị (nâng cao, cấp phổ thông Mỹ)', en: 'Covalent bonds (more advanced, AP level)' },
+        url: 'https://www.youtube.com/watch?v=kS5iU4v0QZk' },
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: { vi: 'Thí nghiệm sodium cháy trong khí chlorine (chỉ xem, không làm thử)', en: 'Sodium burning in chlorine gas (watch only, never try it)' },
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('natri cháy trong khí clo tạo muối ăn thí nghiệm') }
+    ],
+
+    steps: {
+      /* 1 ---------------------------------------------------------------- */
+      hook: {
+        scenario: { vi: 'Muối ăn và đường cát trông rất giống nhau: đều là hạt nhỏ màu trắng, đều tan trong nước. Mẹ rắc một thìa đường vào chảo nóng để làm nước hàng (kho thịt), và lỡ tay rắc một thìa muối vào một chảo nóng khác y hệt.', en: 'Table salt and sugar look very alike: small white grains that both dissolve in water. Mum sprinkles a spoon of sugar into a hot pan to make caramel sauce, and by mistake a spoon of salt into another, identical hot pan.' },
+        prompt: { vi: 'Sau vài phút trên bếp, con đoán chuyện gì xảy ra?', en: 'After a few minutes on the stove, what do you predict happens?' },
+        options: [
+          { text: { vi: 'Cả hai đều chảy lỏng như nhau, vì chúng giống nhau đến thế.', en: 'Both melt in the same way, since they are so alike.' } },
+          { text: { vi: 'Đường chảy thành chất lỏng sánh rồi ngả nâu; muối vẫn là hạt rắn.', en: 'The sugar melts into a thick liquid and turns brown; the salt stays as solid grains.' } },
+          { text: { vi: 'Muối chảy trước, vì hạt muối nhỏ và mặn hơn.', en: 'The salt melts first, because its grains are smaller and saltier.' } }
+        ],
+        answer: 1,
+        reveal: { vi: 'Đường bắt đầu chảy ở dưới 200 °C, chảo trên bếp dễ đạt mức đó. Muối ăn phải tới khoảng 800 °C mới nóng chảy, cao hơn mức đó khoảng 600 độ, bếp nhà không làm nổi. Hai chất trông giống nhau nhưng các hạt bên trong được giữ với nhau theo hai kiểu hoàn toàn khác: muối là **liên kết ion**, đường là **liên kết cộng hoá trị**.', en: 'Sugar starts to melt below 200 °C, which a pan on the stove easily reaches. Table salt only melts at about 800 °C, some 600 degrees higher, far beyond a home stove. The two look alike, but their particles are held together in two completely different ways: salt by **ionic bonds**, sugar by **covalent bonds**.' }
+      },
+
+      /* 2 ---------------------------------------------------------------- */
+      explore: {
+        intro: { vi: 'Đây là bàn ghép liên kết. Mỗi nguyên tử hiện các lớp electron như bài Nguyên tử. Chấm **xanh** và dấu **x cam** là electron của hai nguyên tử khác nhau, để con theo dõi electron nào đi đâu. Con số cạnh mỗi nguyên tử là số electron nó đếm được ở lớp ngoài cùng.', en: 'This is the bonding bench. Each atom shows its electron shells, as in the Atom lesson. **Green dots** and **orange crosses** are electrons of two different atoms, so you can track where each one goes. The number beside each atom is how many electrons it can count in its outer shell.' },
+        widget: 'c7-molecules/bond-bench',
+        tasks: [
+          { id: 'noble', auto: true, text: { vi: 'Chọn **Ne + Ne** và thử bắt hai nguyên tử neon cho hoặc dùng chung electron. Vì sao chúng không chịu?', en: 'Choose **Ne + Ne** and try to make the two neon atoms give or share electrons. Why do they refuse?' } },
+          { id: 'ionic', auto: true, text: { vi: 'Chọn **NaCl**: làm cho cả sodium và chlorine đều bền. Nguyên tử nào cho, nguyên tử nào nhận?', en: 'Choose **NaCl**: make both sodium and chlorine stable. Which atom gives and which one takes?' } },
+          { id: 'mgo', auto: true, text: { vi: 'Chọn **MgO**: lần này cần chuyển mấy electron? Điện tích hai ion là bao nhiêu?', en: 'Choose **MgO**: how many electrons must move this time? What are the charges of the two ions?' } },
+          { id: 'covalent', auto: true, text: { vi: 'Chọn **H₂O**: thử cho electron trước, rồi thử dùng chung. Cách nào làm được?', en: 'Choose **H₂O**: try giving electrons first, then try sharing. Which method works?' } },
+          { id: 'multiple', auto: true, text: { vi: 'Ghép **O₂**, **N₂** hoặc **CO₂**. Một cặp dùng chung có đủ không?', en: 'Build **O₂**, **N₂** or **CO₂**. Is one shared pair enough?' } }
+        ],
+        phet: {
+          sim: 'build-a-molecule', locale: 'vi',
+          title: { vi: 'Tạo dựng phân tử', en: 'Build a Molecule' },
+          task: { vi: 'Ở màn đầu tiên, kéo các nguyên tử vào nhau để ghép đủ các phân tử mà sim yêu cầu (như H₂, O₂, H₂O). Để ý: một nguyên tử H chỉ nối được với đúng một nguyên tử khác. Vì sao? Câu trả lời nằm ở số electron lớp ngoài cùng.', en: 'On the first screen, drag atoms together to build the molecules the sim asks for (such as H₂, O₂, H₂O). Notice: an H atom can join only one other atom. Why? The answer lies in its outer electrons.' }
+        }
+      },
+
+      /* 3 ---------------------------------------------------------------- */
+      why: {
+        blocks: [
+          { type: 'text', text: { vi: 'Con vừa thấy neon "từ chối" mọi kiểu ghép. Ngoài đời cũng vậy: các khí hiếm (helium, neon, argon) gần như không phản ứng với chất nào và tồn tại thành từng nguyên tử riêng lẻ. Còn hầu hết nguyên tố khác hiếm khi đứng một mình: chúng gắn với nguyên tử khác. Điểm chung của khí hiếm: lớp ngoài cùng có **8 electron** (helium chỉ có một lớp, chứa 2).', en: 'You just saw neon "refuse" every kind of joining. Real life agrees: the noble gases (helium, neon, argon) hardly react with anything and exist as single atoms. Most other elements are rarely found alone: they join other atoms. What noble gases share: an outer shell of **8 electrons** (helium has only one shell, holding 2).' } },
+          { type: 'chain', title: { vi: 'Vì sao sodium và chlorine ghép với nhau?', en: 'Why do sodium and chlorine join?' }, items: [
+            { vi: 'Lớp ngoài cùng đủ 8 electron (hoặc 2 nếu chỉ có lớp thứ nhất) là cách sắp xếp rất bền. Bằng chứng: khí hiếm, những nguyên tử có sẵn cách xếp ấy, gần như không phản ứng.', en: 'An outer shell of 8 electrons (or 2 if there is only the first shell) is a very stable arrangement. Evidence: noble gases, the atoms that already have it, hardly react.' },
+            { vi: 'Sodium (2, 8, 1) có 1 electron lẻ loi ở lớp thứ ba. Chlorine (2, 8, 7) chỉ thiếu đúng 1 electron là đủ 8.', en: 'Sodium (2, 8, 1) has 1 lonely electron in its third shell. Chlorine (2, 8, 7) is exactly 1 electron short of 8.' },
+            { vi: 'Nếu sodium trao hẳn electron đó cho chlorine: sodium còn lại lớp (2, 8), giống neon; chlorine thành (2, 8, 8), giống argon. Cả hai đều bền.', en: 'If sodium hands that electron over to chlorine: sodium is left with (2, 8), like neon; chlorine becomes (2, 8, 8), like argon. Both are stable.' },
+            { vi: 'Nhưng số proton không đổi. Sodium còn 11 proton mà chỉ 10 electron, nên mang điện dương: ion **Na⁺**. Chlorine có 17 proton và 18 electron: ion **Cl⁻**.', en: 'But the proton numbers do not change. Sodium still has 11 protons but only 10 electrons, so it is positive: the ion **Na⁺**. Chlorine has 17 protons and 18 electrons: the ion **Cl⁻**.' },
+            { vi: 'Hai hạt mang điện trái dấu hút nhau rất mạnh. Lực hút đó chính là **liên kết ion**. Điển hình: kim loại (cho electron) với phi kim (nhận electron).', en: 'Particles with opposite charges attract strongly. That attraction is the **ionic bond**. Typical case: a metal (gives electrons) with a non-metal (takes electrons).' }
+          ] },
+          { type: 'callout', kind: 'model', text: { vi: 'Ta hay nói "nguyên tử **muốn** có 8 electron". Đó chỉ là cách nói cho dễ nhớ: nguyên tử không có ý muốn. Nói đúng hơn, cách sắp xếp giống khí hiếm có năng lượng thấp hơn, nên các nguyên tử dễ "rơi" vào đó, như quả bóng lăn xuống chỗ trũng. Còn "quy tắc 8" (octet) là quy tắc rút ra từ kinh nghiệm, đúng tốt với các nguyên tố nhóm A ta học; lên lớp trên con sẽ gặp ngoại lệ.', en: 'We often say an atom "**wants** 8 electrons". That is just a handy way of speaking: atoms have no wishes. More precisely, the noble-gas-like arrangement has lower energy, so atoms tend to "fall" into it, like a ball rolling into a dip. The "rule of 8" (octet rule) is a rule found from experience; it works well for the group A elements we study, and later you will meet exceptions.' } },
+          { type: 'check', question: { id: 'c-mgo', type: 'mcq',
+            prompt: { vi: 'Magnesium có cấu hình (2, 8, 2), oxygen có (2, 6). Khi tạo magnesium oxide, chuyện gì xảy ra?', en: 'Magnesium is (2, 8, 2) and oxygen is (2, 6). When magnesium oxide forms, what happens?' },
+            options: [
+              { text: { vi: 'Mg cho O 2 electron, tạo Mg²⁺ và O²⁻', en: 'Mg gives O 2 electrons, making Mg²⁺ and O²⁻' }, correct: true, feedback: { vi: 'Mg bỏ 2 electron thì còn (2, 8); O nhận 2 thì thành (2, 8). Cả hai giống neon. Mất 2 electron nên điện tích +2, nhận 2 nên −2.', en: 'Losing 2 leaves Mg with (2, 8); gaining 2 makes O (2, 8). Both are like neon. Lose 2 electrons, charge +2; gain 2, charge -2.' } },
+              { text: { vi: 'Mg cho O 1 electron, tạo Mg⁺ và O⁻', en: 'Mg gives O 1 electron, making Mg⁺ and O⁻' }, feedback: { vi: 'Thử đếm: Mg còn (2, 8, 1) và O thành (2, 7). Chưa ai đủ 8. Con đã thấy điều này trên bàn ghép: một electron là chưa đủ.', en: 'Count: Mg is left with (2, 8, 1) and O becomes (2, 7). Neither has 8. You saw this on the bench: one electron is not enough.' } },
+              { text: { vi: 'O cho Mg 6 electron để Mg đủ 8', en: 'O gives Mg 6 electrons so Mg reaches 8' }, feedback: { vi: 'Phi kim như oxygen giữ electron rất chặt, nó nhận chứ không cho. Hơn nữa nhận 6 electron là quá nhiều, trong khi Mg chỉ cần bỏ đi 2.', en: 'A non-metal like oxygen holds electrons tightly: it takes, it does not give. And taking in 6 electrons is far too many, when Mg only needs to lose 2.' } }
+            ],
+            explain: { vi: 'Kim loại cho đi đúng số electron lớp ngoài cùng của nó, phi kim nhận đúng số electron nó còn thiếu để đủ 8.', en: 'A metal gives away exactly its outer electrons; a non-metal takes exactly as many as it lacks to reach 8.' } } },
+          { type: 'chain', title: { vi: 'Hai phi kim gặp nhau thì sao?', en: 'What if two non-metals meet?' }, items: [
+            { vi: 'Hai nguyên tử chlorine, mỗi nguyên tử thiếu 1 electron. Cả hai đều giữ electron rất chặt, không bên nào chịu cho hẳn electron của mình.', en: 'Two chlorine atoms, each 1 electron short. Both hold their electrons tightly, so neither gives one away.' },
+            { vi: 'Cách giải quyết: mỗi nguyên tử góp 1 electron thành một **cặp electron dùng chung**, nằm giữa hai hạt nhân.', en: 'The way out: each atom puts in 1 electron to make a **shared electron pair** that sits between the two nuclei.' },
+            { vi: 'Cặp này được tính cho CẢ HAI nguyên tử. Mỗi chlorine giờ đếm được 7 + 1 = 8 electron ở lớp ngoài cùng.', en: 'The pair counts for BOTH atoms. Each chlorine can now count 7 + 1 = 8 outer electrons.' },
+            { vi: 'Cả hai hạt nhân cùng hút cặp electron ở giữa, nên hai nguyên tử bị giữ lại với nhau. Đó là **liên kết cộng hoá trị**, điển hình giữa các phi kim.', en: 'Both nuclei pull on the pair between them, so the two atoms are held together. That is a **covalent bond**, typical between non-metals.' },
+            { vi: 'Thiếu bao nhiêu thì góp bấy nhiêu cặp: oxygen thiếu 2 nên O₂ có 2 cặp; nitrogen thiếu 3 nên N₂ có 3 cặp; trong H₂O, oxygen dùng chung 1 cặp với mỗi hydrogen.', en: 'Short by how many, share that many pairs: oxygen lacks 2, so O₂ has 2 pairs; nitrogen lacks 3, so N₂ has 3 pairs; in H₂O, oxygen shares 1 pair with each hydrogen.' }
+          ] },
+          { type: 'figure', svg: figPairs,
+            alt: { vi: 'Sơ đồ chấm và dấu x của lớp ngoài cùng: H₂O có hai cặp dùng chung (mỗi O–H một cặp), O₂ có hai cặp giữa hai O, N₂ có ba cặp giữa hai N.', en: 'Dot-and-cross diagrams of outer shells: H₂O has two shared pairs (one per O-H), O₂ has two pairs between the O atoms, N₂ has three pairs between the N atoms.' },
+            caption: { vi: 'Chỉ vẽ lớp ngoài cùng. Vùng vàng là chỗ electron dùng chung.', en: 'Only the outer shells are drawn. The yellow zones hold the shared electrons.' } },
+          { type: 'check', question: { id: 'c-nh3', type: 'mcq',
+            prompt: { vi: 'Nitrogen (2, 5) liên kết với hydrogen tạo ammonia NH₃. Trong phân tử có tất cả bao nhiêu cặp electron dùng chung?', en: 'Nitrogen (2, 5) bonds with hydrogen to make ammonia, NH₃. How many shared electron pairs are in the molecule altogether?' },
+            options: [
+              { text: { vi: '3 cặp, mỗi liên kết N–H một cặp', en: '3 pairs, one for each N-H bond' }, correct: true, feedback: { vi: 'N có 5, thiếu 3 nên cần 3 cặp; mỗi H có 1, thiếu 1 nên dùng chung đúng 1 cặp. Ba H, ba cặp: N đếm 5 + 3 = 8, mỗi H đếm 2.', en: 'N has 5 and lacks 3, so it needs 3 pairs; each H has 1 and lacks 1, so it shares exactly 1 pair. Three H atoms, three pairs: N counts 5 + 3 = 8, each H counts 2.' } },
+              { text: { vi: '5 cặp, vì N có 5 electron lớp ngoài', en: '5 pairs, because N has 5 outer electrons' }, feedback: { vi: 'Nếu dùng chung 5 cặp, N sẽ đếm được 5 + 5 = 10, vượt quá 8. Số cặp bằng số electron còn THIẾU, không phải số electron đang có.', en: 'With 5 shared pairs N would count 5 + 5 = 10, more than 8. The number of pairs equals the electrons MISSING, not the electrons it has.' } },
+              { text: { vi: '1 cặp, vì cả phân tử là một liên kết', en: '1 pair, because the whole molecule is one bond' }, feedback: { vi: 'Mỗi hydrogen cần một cặp của riêng nó để đủ 2. Một cặp chỉ nối được N với một H, hai H còn lại chưa bền.', en: 'Each hydrogen needs a pair of its own to reach 2. One pair joins N to only one H, leaving two H atoms unstable.' } }
+            ],
+            explain: { vi: 'Số cặp electron một nguyên tử dùng chung = số electron nó còn thiếu để đủ 8 (H: đủ 2). Ở bài sau, con số này có tên là hoá trị.', en: 'The number of pairs an atom shares = the electrons it lacks to reach 8 (H: 2). In the next lesson this number gets a name: valence.' } } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Liên kết là một cái que nhỏ nối hai nguyên tử."** Trong mô hình bằng nhựa, que chỉ là cách vẽ cho dễ nhìn. Liên kết thật là **lực hút điện**: hạt nhân dương hút cặp electron dùng chung (cộng hoá trị), hoặc ion dương hút ion âm (ion). Không có vật chất nào hình cái que ở giữa.', en: '**"A bond is a little stick joining two atoms."** In plastic models the stick is only a drawing aid. A real bond is an **electrical attraction**: positive nuclei pulling on a shared electron pair (covalent), or a positive ion pulling a negative ion (ionic). There is no stick-shaped stuff in between.' } },
+          { type: 'text', text: { vi: '**Phân tử** là hạt đại diện cho một chất: các nguyên tử liên kết với nhau, mang đủ tính chất hoá học của chất. Chất tạo từ **một** nguyên tố là **đơn chất** (H₂, O₂, N₂, Cl₂). Từ **hai** nguyên tố trở lên là **hợp chất** (H₂O, CO₂, NH₃, NaCl). Với kim loại (Cu, Fe) và khí hiếm (He, Ne), hạt đại diện là từng nguyên tử. **Khối lượng phân tử** = tổng khối lượng các nguyên tử, tính bằng amu: CO₂ = 12 + 2 × 16 = 44 amu.', en: 'A **molecule** is the particle that stands for a substance: atoms bonded together, carrying all the chemical properties of that substance. A substance made of **one** element is an **element** in this sense (H₂, O₂, N₂, Cl₂). Made of **two or more** elements, it is a **compound** (H₂O, CO₂, NH₃, NaCl). For metals (Cu, Fe) and noble gases (He, Ne), the representative particle is a single atom. **Molecular mass** = the sum of the atoms\' masses, in amu: CO₂ = 12 + 2 × 16 = 44 amu.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Một điều sách hay nói gọn: "phân tử NaCl". Thật ra muối ăn rắn **không** gồm những cặp NaCl rời nhau. Nó là một **mạng tinh thể** khổng lồ, mỗi Na⁺ bị 6 ion Cl⁻ bao quanh và ngược lại. Công thức NaCl chỉ cho biết tỉ lệ 1 : 1. Ta vẫn gọi "phân tử NaCl" và tính "khối lượng phân tử" 58,5 amu theo quy ước, cho một nhóm tỉ lệ ấy.', en: 'Books often say "a molecule of NaCl" for short. In fact solid salt is **not** made of separate NaCl pairs. It is one giant **crystal lattice** where each Na⁺ is surrounded by 6 Cl⁻ ions and vice versa. The formula NaCl only gives the 1 : 1 ratio. We still say "NaCl molecule" and a "molecular mass" of 58.5 amu by convention, for one such ratio unit.' } },
+          { type: 'figure', svg: figLattice,
+            alt: { vi: 'Bên trái: muối ăn rắn là một lưới xen kẽ ion dương nhỏ và ion âm lớn, không có cặp nào tách riêng. Bên phải: nước gồm nhiều phân tử H₂O riêng rẽ nằm rải rác.', en: 'Left: solid salt is a grid of alternating small positive and large negative ions, with no separate pairs. Right: water is many separate H₂O molecules scattered around.' },
+            caption: { vi: 'Hình không đúng tỉ lệ; ion Cl⁻ thật sự lớn hơn Na⁺.', en: 'Not to scale; Cl⁻ ions really are bigger than Na⁺ ions.' } },
+          { type: 'text', text: { vi: 'Giờ giải được câu đố chảo nóng. Trong muối, mỗi ion bị rất nhiều ion trái dấu xung quanh hút chặt: muốn làm nó chảy phải phá cả mạng, nên cần khoảng 800 °C. Chất ion thường rắn, khó nóng chảy, khó bay hơi; tan trong nước thì dung dịch dẫn được điện. Trong đường, liên kết cộng hoá trị bên trong mỗi phân tử rất bền, nhưng giữa các phân tử chỉ hút nhau yếu, nên chỉ cần ít nhiệt là chúng trượt khỏi nhau.', en: 'Now the hot-pan puzzle is solved. In salt, every ion is gripped by many opposite neighbours: to melt it you must break the whole lattice, which takes about 800 °C. Ionic substances are usually solid, hard to melt and hard to boil; dissolved in water, they conduct electricity. In sugar, the covalent bonds inside each molecule are strong, but molecules only pull weakly on each other, so a little heat lets them slide apart.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Hợp chất cũng là một kiểu hỗn hợp."** Không. Trộn bột sắt với bột lưu huỳnh là hỗn hợp: nam châm vẫn hút sắt ra được. Còn trong hợp chất, các nguyên tử đã liên kết theo tỉ lệ cố định và tạo ra chất mới với tính chất mới: muối ăn chẳng cháy trong nước như sodium, cũng không độc như khí chlorine.', en: '**"A compound is just a kind of mixture."** No. Iron filings stirred with sulfur powder are a mixture: a magnet can still pull the iron out. In a compound the atoms are bonded in a fixed ratio, making a new substance with new properties: salt does not burn in water like sodium, nor is it poisonous like chlorine gas.' } }
+        ]
+      },
+
+      /* 4 ---------------------------------------------------------------- */
+      summary: {
+        figure: { svg: figMap,
+          alt: { vi: 'Sơ đồ: từ số electron lớp ngoài cùng (bài trước) đến liên kết hoá học ở giữa, mục tiêu là lớp ngoài cùng bền như khí hiếm. Hai nhánh: liên kết ion (kim loại cho, phi kim nhận, ion trái dấu hút nhau, NaCl, MgO, khó nóng chảy) và liên kết cộng hoá trị (phi kim dùng chung cặp electron, H₂, Cl₂, H₂O, NH₃ một cặp, O₂ hai, N₂ ba, nhiệt độ nóng chảy thấp). Hai bên: khí hiếm đã bền; phân tử có khối lượng bằng tổng các nguyên tử.', en: 'Diagram: from outer-shell electrons (last lesson) to chemical bonds in the centre, aiming for a noble-gas-like outer shell. Two branches: ionic bonds (metal gives, non-metal takes, opposite ions attract, NaCl, MgO, hard to melt) and covalent bonds (non-metals share electron pairs, H₂, Cl₂, H₂O, NH₃ one pair, O₂ two, N₂ three, low melting points). Sides: noble gases are already stable; a molecule\'s mass is the sum of its atoms.' },
+          caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
+        keyPoints: [
+          { vi: 'Lớp ngoài cùng có 8 electron (chỉ một lớp thì 2) là cách sắp xếp bền; khí hiếm có sẵn nên hầu như không liên kết.', en: 'An outer shell of 8 electrons (2 if only one shell) is stable; noble gases already have it, so they hardly bond.' },
+          { vi: 'Liên kết ion: kim loại cho electron, phi kim nhận, tạo ion trái dấu hút nhau (NaCl, MgO).', en: 'Ionic bond: a metal gives electrons, a non-metal takes them, and the opposite ions attract (NaCl, MgO).' },
+          { vi: 'Liên kết cộng hoá trị: các phi kim góp electron thành cặp dùng chung; thiếu bao nhiêu thì dùng chung bấy nhiêu cặp.', en: 'Covalent bond: non-metals put electrons into shared pairs; an atom shares as many pairs as it is short.' },
+          { vi: 'Cho hay nhận electron không làm đổi số proton, nên ion vẫn thuộc nguyên tố cũ.', en: 'Giving or taking electrons never changes the proton number, so an ion still belongs to the same element.' },
+          { vi: 'Đơn chất: một nguyên tố; hợp chất: từ hai nguyên tố trở lên. Khối lượng phân tử = tổng khối lượng nguyên tử (amu).', en: 'Element substance: one element; compound: two or more. Molecular mass = sum of atomic masses (amu).' },
+          { vi: 'Chất ion khó nóng chảy, dung dịch dẫn điện; chất cộng hoá trị gồm các phân tử riêng rẽ (như nước, đường) thường nóng chảy, sôi ở nhiệt độ thấp.', en: 'Ionic substances are hard to melt and conduct when dissolved; covalent substances made of separate molecules (such as water or sugar) usually melt and boil at low temperatures.' }
+        ],
+        links: [
+          { lesson: 'c7-elements', note: { vi: 'Số electron lớp ngoài cùng đọc từ số nhóm A cho biết nguyên tử sẽ cho, nhận hay dùng chung mấy electron.', en: 'The outer-electron count read from the group A number tells how many electrons an atom will give, take or share.' } },
+          { lesson: 'c7-valence', note: { vi: 'Số cặp electron dùng chung của mỗi nguyên tử chính là hoá trị của nó, và từ đó lập được công thức hoá học.', en: 'The number of shared pairs of each atom is its valence, which lets us write chemical formulas.' } }
+        ]
+      },
+
+      /* 5 ---------------------------------------------------------------- */
+      practice: {
+        questions: [
+          { id: 'p-sort-substances', type: 'classify', kind: 'explain',
+            prompt: { vi: 'Xếp mỗi chất vào đúng nhóm.', en: 'Sort each substance into the right group.' },
+            buckets: [ { id: 'element', label: { vi: 'Đơn chất (một nguyên tố)', en: 'Element substance (one element)' } }, { id: 'compound', label: { vi: 'Hợp chất (từ hai nguyên tố)', en: 'Compound (two or more elements)' } } ],
+            items: [
+              { text: { vi: 'Khí oxygen O₂', en: 'Oxygen gas O₂' }, bucket: 'element', feedback: { vi: 'Hai nguyên tử nhưng chỉ một nguyên tố (O). Số nguyên tử không quyết định; số NGUYÊN TỐ mới quyết định.', en: 'Two atoms, but only one element (O). The number of atoms does not decide it; the number of ELEMENTS does.' } },
+              { text: { vi: 'Ozone O₃', en: 'Ozone O₃' }, bucket: 'element', feedback: { vi: 'Ba nguyên tử, vẫn chỉ một nguyên tố. Ozone và oxygen là hai đơn chất khác nhau của cùng nguyên tố oxygen.', en: 'Three atoms, still only one element. Ozone and oxygen gas are two different elementary substances of the same element, oxygen.' } },
+              { text: { vi: 'Dây đồng Cu', en: 'Copper wire Cu' }, bucket: 'element', feedback: { vi: 'Chỉ có nguyên tố đồng. Với kim loại, hạt đại diện là từng nguyên tử Cu.', en: 'Only the element copper. For a metal, the representative particle is a single Cu atom.' } },
+              { text: { vi: 'Nước H₂O', en: 'Water H₂O' }, bucket: 'compound', feedback: { vi: 'Hai nguyên tố H và O liên kết với nhau: hợp chất.', en: 'Two elements, H and O, bonded together: a compound.' } },
+              { text: { vi: 'Muối ăn NaCl', en: 'Table salt NaCl' }, bucket: 'compound', feedback: { vi: 'Hai nguyên tố Na và Cl, liên kết ion: hợp chất.', en: 'Two elements, Na and Cl, held by ionic bonds: a compound.' } },
+              { text: { vi: 'Khí carbon dioxide CO₂', en: 'Carbon dioxide gas CO₂' }, bucket: 'compound', feedback: { vi: 'Hai nguyên tố C và O: hợp chất.', en: 'Two elements, C and O: a compound.' } }
+            ],
+            explain: { vi: 'Đếm số loại NGUYÊN TỐ trong công thức, không đếm số nguyên tử: một loại là đơn chất, từ hai loại là hợp chất.', en: 'Count the kinds of ELEMENTS in the formula, not the atoms: one kind is an elementary substance, two or more is a compound.' } },
+
+          { id: 'p-ion-error', type: 'mcq', kind: 'find-error',
+            prompt: { vi: 'Lan nói: "Ion Na⁺ có cấu hình (2, 8) giống hệt neon, vậy sodium đã biến thành neon rồi." Lan sai ở đâu?', en: 'Lan says: "The Na⁺ ion has the arrangement (2, 8), exactly like neon, so sodium has turned into neon." Where is Lan wrong?' },
+            options: [
+              { text: { vi: 'Na⁺ vẫn có 11 proton; nguyên tố do số proton quyết định, nên nó vẫn là sodium', en: 'Na⁺ still has 11 protons; the proton number decides the element, so it is still sodium' }, correct: true, feedback: { vi: 'Neon có 10 proton. Na⁺ chỉ giống neon ở cách xếp electron, còn hạt nhân vẫn là của sodium.', en: 'Neon has 10 protons. Na⁺ only copies neon\'s electron arrangement; its nucleus is still sodium\'s.' } },
+              { text: { vi: 'Lan đúng, vì electron giống nhau thì là cùng nguyên tố', en: 'Lan is right: the same electrons means the same element' }, feedback: { vi: 'Ở bài Nguyên tố, nguyên tố được định nghĩa bằng số PROTON. Electron có thể cho đi, nhận thêm; proton trong hạt nhân thì không đổi khi liên kết.', en: 'In the Elements lesson, an element is defined by its PROTON number. Electrons can be given or taken; the protons in the nucleus do not change in bonding.' } },
+              { text: { vi: 'Sai vì Na⁺ có 12 electron chứ không phải 10', en: 'Wrong because Na⁺ has 12 electrons, not 10' }, feedback: { vi: 'Na⁺ mang điện dương vì MẤT một electron: 11 − 1 = 10 electron. Nhận thêm electron sẽ cho ion âm.', en: 'Na⁺ is positive because it LOST an electron: 11 - 1 = 10 electrons. Gaining electrons would make a negative ion.' } },
+              { text: { vi: 'Sai vì ion không có lớp electron nào', en: 'Wrong because ions have no electron shells' }, feedback: { vi: 'Ion vẫn có các lớp electron; chỉ là số electron khác số proton. Na⁺ còn hai lớp (2, 8).', en: 'Ions still have electron shells; only the electron count differs from the proton count. Na⁺ keeps two shells (2, 8).' } }
+            ],
+            explain: { vi: 'Cho hoặc nhận electron chỉ biến nguyên tử thành ion của chính nguyên tố đó. Muốn đổi nguyên tố phải đổi số proton, điều không xảy ra trong phản ứng hoá học.', en: 'Giving or taking electrons only turns an atom into an ion of the same element. Changing the element would need a change in protons, which never happens in chemical reactions.' } },
+
+          { id: 'p-na2o', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Nếu thay chlorine bằng oxygen (2, 6) và cho ghép với sodium (2, 8, 1), cần mấy nguyên tử sodium cho mỗi nguyên tử oxygen?', en: 'If chlorine is replaced by oxygen (2, 6) and joined with sodium (2, 8, 1), how many sodium atoms are needed for each oxygen atom?' },
+            options: [
+              { text: { vi: '2 nguyên tử Na, vì mỗi Na chỉ cho được 1 electron mà O cần 2', en: '2 Na atoms, because each Na can give only 1 electron and O needs 2' }, correct: true, feedback: { vi: 'Hai Na⁺ và một O²⁻: tổng điện tích (+1) + (+1) + (−2) = 0. Công thức Na₂O.', en: 'Two Na⁺ and one O²⁻: total charge (+1) + (+1) + (-2) = 0. Formula Na₂O.' } },
+              { text: { vi: '1 nguyên tử Na, giống như NaCl', en: '1 Na atom, just like NaCl' }, feedback: { vi: 'Với một Na, oxygen chỉ nhận được 1 electron và dừng ở (2, 7), chưa bền. Chlorine thiếu 1, oxygen thiếu 2: tỉ lệ phải khác.', en: 'With one Na, oxygen gets only 1 electron and stops at (2, 7), not stable. Chlorine lacks 1 but oxygen lacks 2: the ratio must differ.' } },
+              { text: { vi: '1 nguyên tử Na cho O 2 electron', en: '1 Na atom giving O 2 electrons' }, feedback: { vi: 'Sodium chỉ có 1 electron lớp ngoài. Cho thêm electron thứ hai sẽ phá lớp (2, 8) đang bền của nó.', en: 'Sodium has only 1 outer electron. Giving a second one would break its stable (2, 8) shell.' } }
+            ],
+            explain: { vi: 'Số nguyên tử ghép với nhau được quyết định bởi số electron mỗi bên cho hoặc cần, sao cho tổng điện tích bằng 0.', en: 'How many atoms join is set by the electrons each side gives or needs, so that the total charge is zero.' } },
+
+          { id: 'p-fluorine', type: 'mcq', kind: 'connect',
+            prompt: { vi: 'Fluorine (F) ở nhóm VIIA, chu kì 2 của bảng tuần hoàn. Hai nguyên tử F liên kết thành F₂. Giữa chúng có mấy cặp electron dùng chung?', en: 'Fluorine (F) is in group VIIA, period 2 of the periodic table. Two F atoms bond to make F₂. How many shared electron pairs are between them?' },
+            options: [
+              { text: { vi: '1 cặp', en: '1 pair' }, correct: true, feedback: { vi: 'Nhóm VIIA: 7 electron lớp ngoài, thiếu 1. Mỗi F góp 1 electron thành một cặp, mỗi bên đếm 7 + 1 = 8. Giống hệt Cl₂, vì F và Cl cùng nhóm.', en: 'Group VIIA: 7 outer electrons, 1 short. Each F puts in 1 electron to make one pair, each counting 7 + 1 = 8. Just like Cl₂, because F and Cl are in the same group.' } },
+              { text: { vi: '2 cặp, vì F ở chu kì 2', en: '2 pairs, because F is in period 2' }, feedback: { vi: 'Số chu kì cho biết số LỚP electron, không phải số electron lớp ngoài. Số cặp dùng chung phụ thuộc số electron còn thiếu, đọc từ số NHÓM.', en: 'The period number gives the number of electron SHELLS, not the outer electrons. The pairs depend on how many electrons are missing, read from the GROUP number.' } },
+              { text: { vi: '7 cặp, vì F có 7 electron lớp ngoài', en: '7 pairs, because F has 7 outer electrons' }, feedback: { vi: 'Nếu dùng chung 7 cặp, mỗi F sẽ đếm 7 + 7 = 14, quá xa con số 8. Chỉ cần bù đúng phần còn thiếu: 1.', en: 'With 7 shared pairs each F would count 7 + 7 = 14, far beyond 8. It only needs to make up what is missing: 1.' } }
+            ],
+            explain: { vi: 'Nhóm A cho số electron lớp ngoài cùng; 8 trừ con số đó là số cặp một phi kim cần dùng chung. Cùng nhóm thì liên kết giống nhau.', en: 'Group A gives the outer-electron count; 8 minus that number is how many pairs a non-metal needs to share. Same group, same bonding pattern.' } },
+
+          { id: 'p-bond-type', type: 'classify', kind: 'predict',
+            prompt: { vi: 'Đoán kiểu liên kết trong mỗi chất (gợi ý: có kim loại không?).', en: 'Predict the bond type in each substance (hint: is there a metal?).' },
+            buckets: [ { id: 'ionic', label: { vi: 'Liên kết ion', en: 'Ionic' } }, { id: 'cov', label: { vi: 'Liên kết cộng hoá trị', en: 'Covalent' } } ],
+            items: [
+              { text: { vi: 'KCl (potassium chloride)', en: 'KCl (potassium chloride)' }, bucket: 'ionic', feedback: { vi: 'K là kim loại nhóm IA, Cl là phi kim: K cho 1 electron, tạo K⁺ và Cl⁻.', en: 'K is a group IA metal and Cl a non-metal: K gives 1 electron, making K⁺ and Cl⁻.' } },
+              { text: { vi: 'CaO (calcium oxide, vôi sống)', en: 'CaO (calcium oxide, quicklime)' }, bucket: 'ionic', feedback: { vi: 'Ca là kim loại nhóm IIA, cho O 2 electron, giống MgO.', en: 'Ca is a group IIA metal that gives O 2 electrons, just like MgO.' } },
+              { text: { vi: 'HCl (hydrogen chloride)', en: 'HCl (hydrogen chloride)' }, bucket: 'cov', feedback: { vi: 'H và Cl đều là phi kim nên dùng chung 1 cặp. Nhớ: hydrogen ở nhóm IA nhưng là phi kim.', en: 'H and Cl are both non-metals, so they share 1 pair. Remember: hydrogen sits in group IA but is a non-metal.' } },
+              { text: { vi: 'CH₄ (methane, thành phần chính của biogas)', en: 'CH₄ (methane, the main gas in biogas)' }, bucket: 'cov', feedback: { vi: 'C và H đều là phi kim: C dùng chung 4 cặp, mỗi cặp với một H.', en: 'C and H are both non-metals: C shares 4 pairs, one with each H.' } },
+              { text: { vi: 'Cl₂ (khí chlorine)', en: 'Cl₂ (chlorine gas)' }, bucket: 'cov', feedback: { vi: 'Hai nguyên tử giống hệt nhau thì không bên nào cho bên nào: dùng chung 1 cặp.', en: 'Two identical atoms: neither gives to the other, so they share 1 pair.' } },
+              { text: { vi: 'MgCl₂ (magnesium chloride)', en: 'MgCl₂ (magnesium chloride)' }, bucket: 'ionic', feedback: { vi: 'Mg cho 2 electron, mỗi Cl nhận 1: một Mg²⁺ và hai Cl⁻.', en: 'Mg gives 2 electrons, each Cl takes 1: one Mg²⁺ and two Cl⁻.' } }
+            ],
+            explain: { vi: 'Ở cấp này: kim loại + phi kim thường là liên kết ion; phi kim + phi kim là liên kết cộng hoá trị.', en: 'At this level: metal + non-metal is usually ionic; non-metal + non-metal is covalent.' } },
+
+          { id: 'p-mass', type: 'numeric', kind: 'compute',
+            prompt: { vi: 'Khí ammonia NH₃ có mùi khai. Tính khối lượng phân tử của NH₃ (N = 14, H = 1).', en: 'Ammonia gas, NH₃, has a sharp smell. Work out the molecular mass of NH₃ (N = 14, H = 1).' },
+            answer: 17, tolerance: 0, unit: { vi: 'amu', en: 'amu' },
+            commonErrors: [
+              { value: 15, feedback: { vi: '15 = 14 + 1: con mới tính một nguyên tử H. Chỉ số 3 nghĩa là có ba nguyên tử H.', en: '15 = 14 + 1: you counted only one H atom. The subscript 3 means three H atoms.' } },
+              { value: 45, feedback: { vi: '45 = (14 + 1) × 3: chỉ số 3 chỉ áp dụng cho H đứng ngay trước nó, không nhân cả N.', en: '45 = (14 + 1) × 3: the subscript 3 belongs only to the H right before it, not to N.' } }
+            ],
+            wrongFeedback: { vi: 'Đếm từng nguyên tử: một N và ba H, rồi cộng khối lượng của tất cả.', en: 'Count each atom: one N and three H, then add all their masses.' },
+            explain: { vi: 'NH₃ = 14 + 3 × 1 = 17 amu. Chỉ số chỉ đi với kí hiệu đứng ngay trước nó.', en: 'NH₃ = 14 + 3 × 1 = 17 amu. A subscript belongs only to the symbol right before it.' } },
+
+          { id: 'p-conduct', type: 'mcq', kind: 'explain',
+            prompt: { vi: 'Nước muối dẫn được điện, còn nước đường thì gần như không. Giải thích nào đúng?', en: 'Salt water conducts electricity, but sugar water hardly does. Which explanation is right?' },
+            options: [
+              { text: { vi: 'Muối tan tạo ra các ion Na⁺ và Cl⁻ mang điện, di chuyển được; đường tan ra vẫn là các phân tử không mang điện', en: 'Dissolved salt releases charged Na⁺ and Cl⁻ ions that can move; dissolved sugar is still uncharged molecules' }, correct: true, feedback: { vi: 'Dòng điện cần hạt mang điện chuyển động. Trong nước muối có ion; trong nước đường chỉ có phân tử trung hoà.', en: 'An electric current needs moving charged particles. Salt water has ions; sugar water only has neutral molecules.' } },
+              { text: { vi: 'Vì muối mặn còn đường ngọt', en: 'Because salt is salty and sugar is sweet' }, feedback: { vi: 'Vị là cảm giác trên lưỡi, không cho biết chất có hạt mang điện hay không.', en: 'Taste is a feeling on the tongue; it says nothing about whether there are charged particles.' } },
+              { text: { vi: 'Vì hạt muối nặng hơn hạt đường', en: 'Because salt grains are heavier than sugar grains' }, feedback: { vi: 'Khối lượng không quyết định việc dẫn điện. Một phân tử đường còn nặng hơn một cặp Na⁺ và Cl⁻ nhiều, vậy mà không dẫn điện.', en: 'Mass does not decide conduction. A sugar molecule is much heavier than one Na⁺ and Cl⁻ pair, yet it does not conduct.' } }
+            ],
+            explain: { vi: 'Chất ion tan trong nước cho các ion tự do, nên dung dịch dẫn điện. Đây là một cách phân biệt chất ion với chất cộng hoá trị như đường.', en: 'An ionic substance dissolved in water gives free ions, so the solution conducts. This is one way to tell ionic substances from covalent ones like sugar.' } }
+        ]
+      },
+
+      /* 6 ---------------------------------------------------------------- */
+      apply: {
+        intro: { vi: 'Kiểu liên kết quyết định chất cư xử thế nào ngoài đời: có bay hơi không, có dẫn điện không, có phản ứng không.', en: 'The kind of bonding decides how a substance behaves in real life: whether it evaporates, conducts electricity or reacts.' },
+        questions: [
+          { id: 'a-salt-field', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Ở ruộng muối, diêm dân dẫn nước biển vào ô ruộng rồi phơi nắng nhiều ngày. Nước biến mất, muối ở lại. Vì sao?', en: 'In salt fields, workers let seawater into shallow pans and leave it in the sun for days. The water disappears and the salt stays. Why?' },
+            options: [
+              { text: { vi: 'Các phân tử nước chỉ hút nhau yếu nên dễ bay hơi; các ion trong muối hút nhau rất mạnh nên ở lại', en: 'Water molecules pull on each other only weakly, so they evaporate easily; the ions in salt attract strongly, so they stay' }, correct: true, feedback: { vi: 'Nắng đủ để tách các phân tử nước khỏi nhau, nhưng còn xa mới phá được mạng ion của muối.', en: 'Sunshine is enough to separate water molecules, but nowhere near enough to break salt\'s ion lattice.' } },
+              { text: { vi: 'Muối nặng hơn nên chìm xuống, còn nước nhẹ nên bay lên', en: 'Salt is heavier so it sinks, and water is lighter so it rises' }, feedback: { vi: 'Muối đang tan đều trong nước chứ không chìm. Điều quyết định là lực giữ các hạt lại với nhau.', en: 'The salt is dissolved evenly, not sunk. What matters is the force holding the particles together.' } },
+              { text: { vi: 'Ánh nắng biến nước thành muối', en: 'Sunlight turns the water into salt' }, feedback: { vi: 'Muối có sẵn trong nước biển từ trước. Nước H₂O không thể thành NaCl vì không có nguyên tố Na hay Cl.', en: 'The salt was in the seawater all along. Water, H₂O, cannot become NaCl: it has no Na or Cl.' } }
+            ],
+            explain: { vi: 'Chất có các phân tử hút nhau yếu thì dễ bay hơi; chất ion thì khó bay hơi. Làm muối bằng nắng dựa đúng vào khác biệt này.', en: 'Substances whose molecules pull weakly evaporate easily; ionic substances hardly do. Sun-dried salt relies on exactly this difference.' } },
+
+          { id: 'a-wet-hands', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Vì sao không được chạm vào ổ điện, công tắc khi tay ướt mồ hôi hoặc nước?', en: 'Why must you never touch sockets or switches with hands wet from sweat or water?' },
+            options: [
+              { text: { vi: 'Nước trên tay có hoà tan muối, tức là có ion, nên dẫn điện tốt hơn và điện dễ truyền qua người', en: 'Water on the skin has dissolved salts, meaning ions, so it conducts better and current passes into the body more easily' }, correct: true, feedback: { vi: 'Mồ hôi chứa muối ăn và các muối khác. Lớp nước có ion trên da làm dòng điện đi vào cơ thể dễ hơn nhiều.', en: 'Sweat contains table salt and other salts. A layer of ion-rich water on the skin lets current into the body much more easily.' } },
+              { text: { vi: 'Nước làm tay trơn nên dễ trượt vào ổ điện, ngoài ra không sao', en: 'Water makes hands slippery so they slip into the socket; otherwise it is fine' }, feedback: { vi: 'Trơn tay là một nguy cơ, nhưng nguy hiểm chính là nước có ion dẫn điện.', en: 'Slipping is one risk, but the main danger is that ion-rich water conducts.' } },
+              { text: { vi: 'Không nguy hiểm gì, vì nước là chất cộng hoá trị', en: 'There is no danger, because water is a covalent substance' }, feedback: { vi: 'Nước thật tinh khiết dẫn điện rất kém, nhưng nước ngoài đời (nước máy, mồ hôi) luôn có muối hoà tan, nên dẫn điện. Đừng bao giờ thử.', en: 'Truly pure water conducts very poorly, but real water (tap water, sweat) always has dissolved salts, so it conducts. Never test this.' } }
+            ],
+            explain: { vi: 'Dung dịch có ion thì dẫn điện. Nước quanh ta luôn có ion, nên tay ướt và điện là một cặp nguy hiểm.', en: 'Solutions with ions conduct. Everyday water always contains ions, so wet hands and electricity are a dangerous pair.' } },
+
+          { id: 'a-bulb', type: 'mcq', kind: 'connect',
+            prompt: { vi: 'Bóng đèn sợi đốt kiểu cũ có sợi kim loại nóng sáng tới hơn 2000 °C. Bên trong bóng người ta bơm khí argon chứ không để không khí. Vì sao?', en: 'Old filament bulbs have a metal filament glowing above 2000 °C. The bulb is filled with argon gas rather than air. Why?' },
+            options: [
+              { text: { vi: 'Argon là khí hiếm, lớp ngoài cùng đã đủ 8 electron nên không phản ứng với sợi đốt nóng; oxygen trong không khí sẽ làm sợi cháy đứt', en: 'Argon is a noble gas with a full outer shell of 8, so it does not react with the hot filament; the oxygen in air would burn it through' }, correct: true, feedback: { vi: 'Đúng tính chất con thấy ở neon trên bàn ghép: khí hiếm không cho, không nhận, không dùng chung electron.', en: 'The same behaviour you saw with neon on the bench: noble gases neither give, take nor share electrons.' } },
+              { text: { vi: 'Argon giúp bóng sáng hơn vì argon tự phát sáng', en: 'Argon makes the bulb brighter because argon glows by itself' }, feedback: { vi: 'Ánh sáng đến từ sợi kim loại nóng. Argon chỉ là lớp khí "trơ" bảo vệ sợi đốt.', en: 'The light comes from the hot metal filament. The argon is only an unreactive gas that protects it.' } },
+              { text: { vi: 'Argon liên kết với sợi kim loại làm sợi chắc hơn', en: 'Argon bonds to the metal filament and strengthens it' }, feedback: { vi: 'Argon gần như không liên kết với chất nào, chính vì lớp ngoài cùng của nó đã bền. Đó là lí do nó được chọn.', en: 'Argon hardly bonds to anything, precisely because its outer shell is already stable. That is why it was chosen.' } }
+            ],
+            explain: { vi: 'Khí hiếm được dùng ở nơi cần một chất khí không phản ứng: bóng đèn, hàn kim loại, bóng bay bơm helium.', en: 'Noble gases are used wherever an unreactive gas is needed: light bulbs, welding, helium balloons.' } },
+
+          { id: 'a-gas-label', type: 'multi', kind: 'real-world',
+            prompt: { vi: 'Bình gas nấu ăn chứa chủ yếu propane C₃H₈ và butane C₄H₁₀. Những nhận xét nào ĐÚNG?', en: 'Cooking-gas cylinders contain mainly propane, C₃H₈, and butane, C₄H₁₀. Which statements are TRUE?' },
+            options: [
+              { text: { vi: 'Cả hai đều là hợp chất', en: 'Both are compounds' }, correct: true, feedback: { vi: 'Mỗi chất gồm hai nguyên tố C và H.', en: 'Each is made of two elements, C and H.' } },
+              { text: { vi: 'Liên kết trong chúng là liên kết cộng hoá trị', en: 'Their bonds are covalent' }, correct: true, feedback: { vi: 'C và H đều là phi kim nên dùng chung electron.', en: 'C and H are both non-metals, so they share electrons.' } },
+              { text: { vi: 'Khối lượng phân tử của propane là 44 amu', en: 'The molecular mass of propane is 44 amu' }, correct: true, feedback: { vi: '3 × 12 + 8 × 1 = 36 + 8 = 44 amu.', en: '3 × 12 + 8 × 1 = 36 + 8 = 44 amu.' } },
+              { text: { vi: 'Chúng là đơn chất vì chỉ chứa C và H', en: 'They are elementary substances because they contain only C and H' }, feedback: { vi: 'C và H là HAI nguyên tố khác nhau, nên đây là hợp chất. Đơn chất chỉ có một nguyên tố.', en: 'C and H are TWO different elements, so these are compounds. An elementary substance has only one element.' } },
+              { text: { vi: 'Chúng có liên kết ion nên rất khó bay hơi', en: 'They have ionic bonds, so they barely evaporate' }, feedback: { vi: 'Không có kim loại nào, nên không có ion. Gas bay hơi rất dễ, vì thế rò gas rất nguy hiểm.', en: 'There is no metal, so no ions. Cooking gas evaporates very easily, which is why gas leaks are dangerous.' } }
+            ],
+            explain: { vi: 'Đọc công thức: đếm số nguyên tố (đơn chất hay hợp chất), xem có kim loại không (ion hay cộng hoá trị), cộng khối lượng nguyên tử (khối lượng phân tử).', en: 'Read the formula: count the elements (elementary substance or compound), check for a metal (ionic or covalent), add the atomic masses (molecular mass).' } }
+        ],
+        mission: { vi: 'Pha một cốc nước muối đậm và một cốc nước đường đậm. Nhỏ vài giọt mỗi loại lên hai cái đĩa, để chỗ nắng hoặc qua đêm cho khô. Dùng kính lúp so sánh: muối để lại những hạt tinh thể nhỏ có mặt phẳng và góc vuông vức; đường để lại một lớp dính. Thử nghĩ: hình khối vuông của hạt muối gợi ý gì về mạng ion bên trong?', en: 'Make a cup of strong salt water and a cup of strong sugar water. Put a few drops of each on two plates and leave them in the sun or overnight to dry. Compare with a magnifying glass: the salt leaves tiny crystals with flat faces and square corners; the sugar leaves a sticky film. Think: what does the cube shape of salt grains suggest about the ion lattice inside?' }
+      },
+
+      /* 7 ---------------------------------------------------------------- */
+      review: {
+        cards: [
+          { id: 'noble', front: { vi: 'Vì sao khí hiếm như neon hầu như không liên kết với nguyên tử nào?', en: 'Why do noble gases such as neon hardly bond with anything?' },
+            back: { vi: 'Lớp ngoài cùng của chúng đã đủ 8 electron (helium: 2), một cách sắp xếp rất bền. Không cần cho, nhận hay dùng chung.', en: 'Their outer shell already has 8 electrons (helium: 2), a very stable arrangement. They need to give, take or share nothing.' } },
+          { id: 'ionic', front: { vi: 'Liên kết ion trong muối ăn hình thành như thế nào?', en: 'How does the ionic bond in table salt form?' },
+            back: { vi: 'Na cho Cl một electron: Na⁺ (giống Ne) và Cl⁻ (giống Ar). Hai ion trái dấu hút nhau.', en: 'Na gives Cl one electron: Na⁺ (like Ne) and Cl⁻ (like Ar). The opposite ions attract.' } },
+          { id: 'covalent', front: { vi: 'Liên kết cộng hoá trị là gì? Cho một ví dụ.', en: 'What is a covalent bond? Give an example.' },
+            back: { vi: 'Hai phi kim mỗi bên góp electron thành cặp dùng chung, cặp được tính cho cả hai. Ví dụ H₂O: O dùng chung 1 cặp với mỗi H.', en: 'Two non-metals each put electrons into shared pairs that count for both. Example H₂O: O shares 1 pair with each H.' } },
+          { id: 'n2-pairs', front: { vi: 'Trong N₂ có mấy cặp electron dùng chung? Vì sao?', en: 'How many shared pairs are in N₂? Why?' },
+            back: { vi: 'Ba cặp. Mỗi N có 5 electron lớp ngoài, thiếu 3; dùng chung 3 cặp thì mỗi bên đếm 5 + 3 = 8.', en: 'Three pairs. Each N has 5 outer electrons and lacks 3; sharing 3 pairs lets each count 5 + 3 = 8.' } },
+          { id: 'crystal', front: { vi: 'Đúng hay sai: "Muối ăn rắn gồm nhiều phân tử NaCl rời nhau."', en: 'True or false: "Solid salt is made of many separate NaCl molecules."' },
+            back: { vi: 'Sai. Muối rắn là một mạng ion Na⁺ và Cl⁻ xen kẽ. NaCl chỉ cho biết tỉ lệ 1 : 1; "phân tử NaCl" là cách gọi quy ước.', en: 'False. Solid salt is one lattice of alternating Na⁺ and Cl⁻ ions. NaCl only gives the 1 : 1 ratio; "NaCl molecule" is a convention.' },
+            figure: { svg: figLattice, alt: { vi: 'Mạng ion của muối ăn so với các phân tử nước riêng rẽ.', en: 'The ion lattice of salt compared with separate water molecules.' } } },
+          { id: 'ion-element', front: { vi: 'Ion Na⁺ còn là nguyên tố sodium không? Vì sao?', en: 'Is the Na⁺ ion still the element sodium? Why?' },
+            back: { vi: 'Còn. Nó vẫn có 11 proton; chỉ mất một electron. Số proton quyết định nguyên tố.', en: 'Yes. It still has 11 protons; it only lost an electron. The proton number decides the element.' } },
+          { id: 'melting', front: { vi: 'Vì sao muối ăn khó nóng chảy hơn đường rất nhiều?', en: 'Why is salt so much harder to melt than sugar?' },
+            back: { vi: 'Muốn muối chảy phải phá mạng ion hút nhau mạnh. Đường chảy chỉ cần tách các phân tử vốn hút nhau yếu.', en: 'Melting salt means breaking a lattice of strongly attracting ions. Melting sugar only separates molecules that pull on each other weakly.' } },
+          { id: 'element-compound', front: { vi: 'O₂ và O₃ là đơn chất hay hợp chất? Còn CO₂?', en: 'Are O₂ and O₃ elementary substances or compounds? And CO₂?' },
+            back: { vi: 'O₂ và O₃ là đơn chất (chỉ nguyên tố O). CO₂ là hợp chất (hai nguyên tố C và O).', en: 'O₂ and O₃ are elementary substances (only O). CO₂ is a compound (two elements, C and O).' } },
+          { id: 'to-valence', front: { vi: 'Con số "số cặp electron một nguyên tử dùng chung" sẽ được gọi là gì ở bài sau? Ví dụ trong H₂O?', en: 'What will "the number of pairs an atom shares" be called in the next lesson? Example in H₂O?' },
+            back: { vi: 'Hoá trị. Trong H₂O, mỗi H dùng chung 1 cặp (hoá trị I), O dùng chung 2 cặp (hoá trị II).', en: 'Valence. In H₂O each H shares 1 pair (valence I) and O shares 2 pairs (valence II).' } }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
