@@ -4,9 +4,11 @@ import importlib.util
 import io
 import json
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,6 +114,22 @@ class HostedRequests(unittest.TestCase):
         self.server.relay = None
         self.assertEqual(self.request("GET", "/api/gold")[0], 404)
         self.assertEqual(self.request("GET", "/")[0], 200)
+
+    def test_analysis_requires_parent_token_and_exact_origin(self):
+        self.server.model = "local:model"
+        self.server.analysis_lock = threading.Lock()
+        parent = {"Authorization": "Bearer " + self.tokens["parent"], "Origin": ORIGIN}
+        child = {**parent, "Authorization": "Bearer " + self.tokens["p3"]}
+        foreign = {**parent, "Origin": "https://other.example.com"}
+        with patch.object(origin.local_analysis, "analyze", return_value={"summary": "Đã học", "actions": []}) as analyze:
+            self.assertEqual(self.request("POST", "/api/analysis", foreign)[0], 403)
+            self.assertEqual(self.request("POST", "/api/analysis", child)[0], 401)
+            self.assertEqual(self.request("POST", "/api/analysis", parent, "{}")[0], 400)
+            analyze.assert_not_called()
+            status, _, body = self.request("POST", "/api/analysis", parent)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["summary"], "Đã học")
+        analyze.assert_called_once_with({"profiles": [], "updatedAt": {}}, "local:model")
 
 
 if __name__ == "__main__":
