@@ -36,7 +36,7 @@
       var v = state.v, x = state.x, friction, kind, slipped = false;
       if (v <= 0) {
         if (pull <= model.limit(cfg) + 1e-9) {
-          return { v: 0, x: x, friction: pull, kind: pull > 0 ? (cfg.wheels ? 'rolling' : 'static') : 'none', slipped: false };
+          return { v: 0, x: x, friction: pull, kind: pull > 0 ? 'static' : 'none', slipped: false };
         }
         slipped = true; // pull just beat the largest static friction
       }
@@ -46,7 +46,7 @@
       if (v <= 0) { v = 0; }
       if (v > V_MAX) v = V_MAX;
       x += v * dt;
-      return { v: v, x: x, friction: v > 0 ? friction : Math.min(pull, model.limit(cfg)), kind: v > 0 ? kind : (pull > 0 ? (cfg.wheels ? 'rolling' : 'static') : 'none'), slipped: slipped };
+      return { v: v, x: x, friction: v > 0 ? friction : Math.min(pull, model.limit(cfg)), kind: v > 0 ? kind : (pull > 0 ? 'static' : 'none'), slipped: slipped };
     }
   };
 
@@ -145,7 +145,7 @@
       sliding: { vi: 'ma sát trượt', en: 'sliding friction' },
       rolling: { vi: 'ma sát lăn', en: 'rolling friction' }
     };
-    function fmt(n) { return (Math.round(n * 10) / 10).toFixed(1).replace('.', ','); }
+    function fmt(n) { var s = (Math.round(n * 10) / 10).toFixed(1); return KL.i18n.getMode() === 'en' ? s : s.replace('.', ','); }
 
     function drawDynamic(r) {
       var b = blockSize(), lift = cfg.wheels ? 16 : 0, ks = 6.2, k = 8.4; // ks: spring stretch px/N, k: arrow length px/N
@@ -197,8 +197,8 @@
       var s = model.surface(cfg.surface);
       slips.push({ surface: cfg.surface, mass: cfg.mass, upright: cfg.upright, wheels: cfg.wheels, pull: pull });
       var row = h('li', null, bi({
-        vi: s.name.vi + ', ' + cfg.mass + ' kg, ' + (cfg.wheels ? 'bánh xe' : cfg.upright ? 'dựng' : 'nằm') + ': khoảng ' + fmt(model.limit(cfg)) + ' N',
-        en: s.name.en + ', ' + cfg.mass + ' kg, ' + (cfg.wheels ? 'wheels' : cfg.upright ? 'upright' : 'flat') + ': about ' + fmt(model.limit(cfg)) + ' N' }));
+        vi: s.name.vi + ', ' + cfg.mass + ' kg, ' + (cfg.wheels ? 'bánh xe' : cfg.upright ? 'dựng' : 'nằm') + ': ' + fmt(pull) + ' N',
+        en: s.name.en + ', ' + cfg.mass + ' kg, ' + (cfg.wheels ? 'wheels' : cfg.upright ? 'upright' : 'flat') + ': ' + fmt(pull) + ' N' }));
       log.insertBefore(row, log.firstChild);
       while (log.children.length > 5) log.removeChild(log.lastChild);
       // explore tasks (ids match lesson.js steps.explore.tasks)
