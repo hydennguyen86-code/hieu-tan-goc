@@ -52,7 +52,7 @@ def analyze(records, model, provider="ollama", api_key=None):
     if provider == "claude":
         result = send(client, "https://api.anthropic.com/v1/messages", {
             "model": model, "max_tokens": 600, "system": system, "messages": messages[1:],
-            "output_config": {"format": {"type": "json_schema", "schema": REPORT_SCHEMA}},
+            "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": REPORT_SCHEMA}},
         }, {"x-api-key": api_key, "anthropic-version": "2023-06-01"})
         content = "".join(block["text"] for block in result["content"] if block["type"] == "text")
     elif provider == "openrouter":

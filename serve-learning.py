@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlsplit
 
 
 APP_ROOT = Path(__file__).resolve().parent
+DEFAULT_CLAUDE_MODEL = "claude-sonnet-5-5"
 DEFAULT_GOLD_CONFIG = Path.home() / ".config" / "hieu-tan-goc" / "gold-relay.json"
 GOLD_SPEC = importlib.util.spec_from_file_location("gold_relay", APP_ROOT / "gold-relay.py")
 gold = importlib.util.module_from_spec(GOLD_SPEC)
@@ -263,8 +264,12 @@ def provider_settings(path):
     config = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(config, dict) or set(config) - {"claude", "openrouter"}:
         raise ValueError("Invalid AI provider config")
-    for value in config.values():
-        if not isinstance(value, dict) or not all(
+    for provider, value in config.items():
+        if not isinstance(value, dict):
+            raise ValueError("Invalid AI provider settings")
+        if provider == "claude":
+            value.setdefault("model", DEFAULT_CLAUDE_MODEL)
+        if not all(
             isinstance(value.get(field), str) and value[field].strip()
             and not any(char.isspace() for char in value[field]) for field in ("model", "api_key")
         ):

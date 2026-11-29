@@ -165,7 +165,7 @@
     ]);
     var analysis = h('div', { role: 'status' });
     var provider = h('select', null, [
-      h('option', { value: 'claude', text: 'Claude API' }),
+      h('option', { value: 'claude', text: 'Claude API · Sonnet 5.5' }),
       h('option', { value: 'openrouter', text: 'OpenRouter' }),
       h('option', { value: 'ollama', text: 'Ollama · Local' })
     ]);

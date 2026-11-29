@@ -19,6 +19,13 @@ ORIGIN = "https://learn.example.com"
 
 
 class AssetPaths(unittest.TestCase):
+    def test_claude_defaults_to_sonnet_55(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / "ai.json"
+            file.write_text(json.dumps({"claude": {"api_key": "fake"}}), encoding="utf-8")
+            file.chmod(0o600)
+            self.assertEqual(origin.provider_settings(file)["claude"]["model"], "claude-sonnet-5-5")
+
     def test_approved_assets_only(self):
         self.assertEqual(origin.asset_path(ROOT, "/"), ROOT / "index.html")
         self.assertEqual(origin.asset_path(ROOT, "/css/app.css?v=2"), ROOT / "css/app.css")

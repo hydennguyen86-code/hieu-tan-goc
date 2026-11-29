@@ -39,7 +39,7 @@ API Ollama chỉ cần nghe tại `127.0.0.1:11434`. Cloudflare Tunnel trỏ và
 
 ## Claude API và OpenRouter
 
-Trang Bố mẹ → Huy chương Vàng → Tổng kết từ các máy có bộ chọn dịch vụ AI. Mặc định là Claude API. Ollama dùng đối số `--model` như trên. Hai dịch vụ API dùng tệp cấu hình riêng trên máy chủ, mặc định `~/.config/hieu-tan-goc/ai-providers.json`, quyền `0600`. Có thể cấu hình một hoặc cả hai khối `claude` và `openrouter`. Mỗi khối chứa chuỗi `model` (mã model tại nhà cung cấp) và `api_key` (thông tin xác thực chỉ lưu trên máy chủ). Với OpenRouter, chọn model hỗ trợ JSON Schema và endpoint cho phép tắt thu thập dữ liệu. Sau khi cấu hình, nạp lại LaunchAgent Smartlearn. Cấu hình Gold và mã Bố mẹ vẫn cần để lấy dữ liệu.
+Trang Bố mẹ → Huy chương Vàng → Tổng kết từ các máy có bộ chọn dịch vụ AI. Mặc định là Claude Sonnet 5.5 qua Claude API. Ollama dùng đối số `--model` như trên. Hai dịch vụ API dùng tệp cấu hình riêng trên máy chủ, mặc định `~/.config/hieu-tan-goc/ai-providers.json`, quyền `0600`. Có thể cấu hình một hoặc cả hai khối `claude` và `openrouter`. Mỗi khối chứa chuỗi `api_key` (thông tin xác thực chỉ lưu trên máy chủ). Với khối `claude`, mã model mặc định là `claude-sonnet-5-5`. Với khối `openrouter`, khai thêm chuỗi `model`. Với OpenRouter, chọn model hỗ trợ JSON Schema và endpoint cho phép tắt thu thập dữ liệu. Sau khi cấu hình, nạp lại LaunchAgent Smartlearn. Cấu hình Gold và mã Bố mẹ vẫn cần để lấy dữ liệu.
 
 Chỉ khi bố mẹ bấm tổng hợp, máy chủ mới gửi số liệu bảy ngày gồm lớp, số ngày hoạt động, huy chương, lượt ôn và mục tiêu sang dịch vụ đã chọn. [Claude API](https://platform.claude.com/docs/en/api/messages) · [OpenRouter](https://learn.openrouter.ai/courses/first-request/make-a-request)
 
