@@ -116,10 +116,10 @@
         intro: q('Có hai chế độ. Một chế độ xếp các chấm thành **hàng và cột**. Chế độ kia **chia kẹo**. Bấm các nút to và nhìn kỹ.', 'There are two views. One lines dots up in **rows and columns**. The other **shares candies**. Press the big buttons and look closely.'),
         widget: 'm3-mul-div/share-lab',
         tasks: [
-          { id: 'array', auto: true, text: q('Ở chế độ “Hàng và cột”, bấm “Xoay mảng”. Số chấm có đổi không?', 'In “Rows and columns”, press “Turn the array”. Does the number of dots change?') },
-          { id: 'share', auto: true, text: q('Chế độ “Chia kẹo”, chia đều vào đĩa: 12 kẹo cho 3 đĩa. Bấm “Chia một vòng” đến hết. Mỗi đĩa được mấy cái?', 'In “Share candies”, use plates: 12 candies, 3 plates. Press “One round” until done. How many on each plate?') },
-          { id: 'bags', auto: true, text: q('Đổi sang “Chia theo túi”: mỗi túi 3 cái. Được mấy túi?', 'Switch to “Fill bags”: 3 in each bag. How many bags can you fill?') },
-          { id: 'remainder', auto: true, text: q('Đổi thành 13 kẹo và số 4. Chia đến hết. Còn mấy cái? Vì sao không chia thêm được?', 'Change to 13 candies and the number 4. Share until done. How many are left? Why can we not share more?') }
+          { id: 'array', auto: true, text: q('Ở chế độ “Hàng và cột”, chọn số hàng khác số chấm mỗi hàng rồi bấm “Xoay mảng”. Số chấm có đổi không?', 'In “Rows and columns”, set the number of rows different from the dots in each row, then press “Turn the array”. Does the number of dots change?') },
+          { id: 'share', auto: true, text: q('Chế độ “Chia kẹo”, chia đều vào đĩa (ví dụ 12 kẹo cho 3 đĩa). Bấm “Chia một vòng” đến hết. Mỗi đĩa được mấy cái?', 'In “Share candies”, use plates (for example 12 candies, 3 plates). Press “One round” until done. How many on each plate?') },
+          { id: 'bags', auto: true, text: q('Đổi sang “Chia theo túi” (ví dụ mỗi túi 3 cái). Được mấy túi?', 'Switch to “Fill bags” (for example 3 in each bag). How many bags can you fill?') },
+          { id: 'remainder', auto: true, text: q('Đổi thành số kẹo chia có dư (ví dụ 13 kẹo và số 4). Chia đến hết. Còn mấy cái? Vì sao không chia thêm được?', 'Change to a number that leaves a remainder (for example 13 candies and the number 4). Share until done. How many are left? Why can we not share more?') }
         ],
         phet: {
           sim: 'arithmetic', locale: 'vi',
@@ -130,7 +130,7 @@
 
       why: {
         blocks: [
-          { type: 'text', text: q('**Phép nhân** là gộp các nhóm **bằng nhau**. 3 × 4 nghĩa là **3 được lấy 4 lần**: 3 + 3 + 3 + 3. Tức là có 4 nhóm, mỗi nhóm 3.', '**Multiplication** is joining **equal** groups. 3 × 4 means **3 taken 4 times**: 3 + 3 + 3 + 3. That is 4 groups with 3 in each. (This is how your school books read it.)') },
+          { type: 'text', text: q('**Phép nhân** là gộp các nhóm **bằng nhau**. 3 × 4 nghĩa là **3 được lấy 4 lần**: 3 + 3 + 3 + 3. Tức là có 4 nhóm, mỗi nhóm 3. (Sách của con đọc như vậy.)', '**Multiplication** is joining **equal** groups. 3 × 4 means **3 taken 4 times**: 3 + 3 + 3 + 3. That is 4 groups with 3 in each. (This is how your school books read it.)') },
           { type: 'figure', svg: figArray,
             alt: q('Hai mảng chấm. Bên trái 3 hàng, mỗi hàng 4 chấm. Bên phải là mảng xoay lại: 4 hàng, mỗi hàng 3 chấm. Cả hai đều có 12 chấm.', 'Two dot arrays. Left: 3 rows of 4 dots. Right: the turned array, 4 rows of 3 dots. Both have 12 dots.'),
             caption: q('Xoay mảng: vẫn là 12 chấm.', 'Turn the array: still 12 dots.') },
@@ -199,14 +199,14 @@
               { text: q('4 + 6 = 10', '4 + 6 = 10'), feedback: q('Phép cộng chỉ gộp hai số. Ở đây có 4 nhóm, mỗi nhóm 6, nên là nhân.', 'Adding joins only two numbers. Here there are 4 groups of 6, so we multiply.') },
               { text: q('6 × 6 = 36', '6 × 6 = 36'), feedback: q('Chỉ có 4 hàng, không phải 6 hàng.', 'There are only 4 rows, not 6.') }
             ],
-            explain: q('Số hàng nhân với số chấm mỗi hàng.', 'Number of rows times dots in each row.') },
+            explain: q('Số chấm mỗi hàng được lấy theo số hàng: 6 × 4.', 'Dots in each row, taken once for every row: 6 × 4.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Mai nói: “12 : 3 bằng 3 : 12, vì đổi chỗ không sao.” Mai sai ở đâu?', 'Mai says: “12 ÷ 3 equals 3 ÷ 12, because swapping is fine.” What is wrong?'),
             options: [
-              { text: q('Đổi chỗ chỉ đúng với phép nhân, không đúng với phép chia', 'Swapping works for multiplying, not for dividing'), correct: true, feedback: q('Đúng! 12 kẹo cho 3 bạn được 4 cái. 3 kẹo cho 12 bạn thì chưa được cái nào.', 'Yes! 12 candies for 3 friends gives 4 each. 3 candies for 12 friends gives none each.') },
+              { text: q('Đổi chỗ được với phép nhân, còn phép chia thì không', 'Swapping works for multiplying, but not for dividing'), correct: true, feedback: q('Đúng! 12 kẹo cho 3 bạn được 4 cái. 3 kẹo cho 12 bạn thì chưa được cái nào.', 'Yes! 12 candies for 3 friends gives 4 each. 3 candies for 12 friends gives none each.') },
               { text: q('Không sai, hai phép chia này bằng nhau', 'Nothing is wrong, they are equal'), feedback: q('Thử với kẹo: 12 kẹo chia 3 bạn và 3 kẹo chia 12 bạn có giống nhau không?', 'Try with candies: is 12 candies for 3 friends like 3 candies for 12 friends?') },
-              { text: q('12 : 3 bằng 9', '12 ÷ 3 equals 9'), feedback: q('9 là 12 trừ 3. Chia không phải trừ. 3 × 4 = 12 nên 12 : 3 = 4.', '9 is 12 minus 3. Dividing is not subtracting. 3 × 4 = 12, so 12 ÷ 3 = 4.') }
+              { text: q('12 : 3 bằng 9', '12 ÷ 3 equals 9'), feedback: q('9 là 12 trừ 3. Chia không phải là trừ. Con nghĩ xem: 3 nhân mấy thì được 12?', '9 is 12 minus 3. Dividing is not subtracting. Think: 3 times what makes 12?') }
             ],
             explain: q('Nhân đổi chỗ được. Chia thì không.', 'You can swap in multiplying. You cannot swap in dividing.') },
 
@@ -214,7 +214,7 @@
             prompt: q('13 kẹo chia cho 4 bạn, mỗi bạn 3 cái, dư 1. Nếu có thêm 3 cái kẹo (tất cả 16) thì sao?', '13 candies shared among 4 friends: 3 each, 1 left. What if there are 3 more candies (16 in all)?'),
             options: [
               { text: q('Mỗi bạn được 4 cái, không dư', 'Each friend gets 4, nothing left'), correct: true, feedback: q('Đúng! 1 + 3 = 4 cái đủ cho một vòng nữa. 4 × 4 = 16.', 'Yes! 1 + 3 = 4 candies make one more round. 4 × 4 = 16.') },
-              { text: q('Vẫn dư 1', 'Still 1 left'), feedback: q('Có thêm kẹo thì số dư cũng đổi. 1 + 3 = 4 đủ cho một vòng.', 'With more candies the remainder changes. 1 + 3 = 4 makes a whole round.') },
+              { text: q('Vẫn dư 1', 'Still 1 left'), feedback: q('Có thêm kẹo thì số dư có thể đổi. Con cộng 1 cái dư với 3 cái mới xem có đủ một vòng không nhé.', 'More candies can change the remainder. Add the 1 leftover to the 3 new ones: is that enough for a round?') },
               { text: q('Mỗi bạn được 3 cái, dư 4', 'Each gets 3, 4 left'), feedback: q('Dư 4 thì còn chia thêm được một vòng. Số dư phải bé hơn 4.', 'With 4 left we can share one more round. The remainder must be less than 4.') }
             ],
             explain: q('Khi số dư cộng thêm đủ số chia, ta được thêm một vòng.', 'When the leftovers plus new ones reach the divisor, we get another round.') },
@@ -240,7 +240,7 @@
               { text: q('14 : 4', '14 ÷ 4') },
               { text: q('15 : 4', '15 ÷ 4') }
             ],
-            wrongFeedback: q('Chia thử từng phép: 12 : 4 = 3 và hết. 13 : 4 = 3 dư 1. Hãy tìm số dư của hai phép còn lại.', 'Try each one: 12 ÷ 4 = 3 exactly. 13 ÷ 4 = 3 remainder 1. Find the remainder of the other two.'),
+            wrongFeedback: q('Con tìm số dư của từng phép rồi xếp từ bé đến lớn. Phép chia hết có số dư 0.', 'Find the remainder of each one, then order them smallest first. An exact division has remainder 0.'),
             explain: q('Số dư là 0, 1, 2, 3. Thêm 1 kẹo thì số dư tăng thêm 1, cho tới khi đủ 4 thì dư về 0.', 'The remainders are 0, 1, 2, 3. Each extra candy adds 1 to the remainder, until it reaches 4 and goes back to 0.') },
 
           { id: 'p-quotient', type: 'numeric', kind: 'compute',
@@ -257,7 +257,7 @@
             prompt: q('Biết 4 × 5 = 20. Phép chia nào đúng?', 'We know 4 × 5 = 20. Which division is right?'),
             options: [
               { text: q('20 : 5 = 4', '20 ÷ 5 = 4'), correct: true, feedback: q('Đúng! Chia là ngược của nhân: 20 chia thành 5 nhóm thì mỗi nhóm 4.', 'Yes! Dividing is the opposite of multiplying: 20 in 5 groups gives 4 in each.') },
-              { text: q('20 : 4 = 16', '20 ÷ 4 = 16'), feedback: q('16 là 20 trừ 4. Hãy nhớ 4 × 5 = 20 nên 20 : 4 = 5.', '16 is 20 minus 4. Remember 4 × 5 = 20, so 20 ÷ 4 = 5.') },
+              { text: q('20 : 4 = 16', '20 ÷ 4 = 16'), feedback: q('16 là 20 trừ 4. Chia không phải là trừ. Con dùng phép nhân đã cho để kiểm tra lại nhé.', '16 is 20 minus 4. Dividing is not subtracting. Use the multiplication you were given to check.') },
               { text: q('5 : 20 = 4', '5 ÷ 20 = 4'), feedback: q('Không đổi chỗ như vậy được: 5 kẹo chia cho 20 bạn thì không đủ cái nào.', 'We cannot swap like that: 5 candies for 20 friends is not even one each.') }
             ],
             explain: q('Từ một phép nhân, ta viết được hai phép chia.', 'From one multiplication we can write two divisions.') }
@@ -316,7 +316,7 @@
           { id: 'rem-small', front: q('Vì sao số dư luôn bé hơn số chia?', 'Why is the remainder always less than the divisor?'),
             back: q('Nếu còn bằng hoặc hơn số chia thì chia thêm được một vòng nữa.', 'If it were equal or more, we could share one more round.') },
           { id: 'div-order', front: q('Đúng hay sai: 12 : 3 = 3 : 12?', 'True or false: 12 ÷ 3 = 3 ÷ 12?'),
-            back: q('Sai. Đổi chỗ chỉ đúng với phép nhân.', 'False. Swapping works only for multiplying.') },
+            back: q('Sai. Phép nhân đổi chỗ được, phép chia thì không.', 'False. You can swap in multiplying, not in dividing.') },
           { id: 'real-rem', front: q('13 bạn, xe 4 chỗ: cần mấy xe? Vì sao?', '13 children, 4-seat cars: how many cars? Why?'),
             back: q('4 xe. 13 : 4 = 3 dư 1, bạn dư vẫn cần một xe.', '4 cars. 13 ÷ 4 = 3 remainder 1, and the extra child still needs a car.'),
             figure: { svg: figRemain, alt: q('13 viên kẹo vào 3 túi và dư 1.', '13 candies in 3 bags with 1 left.') } }
