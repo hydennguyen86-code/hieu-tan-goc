@@ -18,9 +18,9 @@
   var KL = root.KL;
 
   var PHASES = {
-    sunrise:   { vi: 'Bình minh', en: 'Sunrise' },   morning: { vi: 'Buổi sáng', en: 'Morning' },
+    sunrise:   { vi: 'Gần bình minh', en: 'Near sunrise' },   morning: { vi: 'Buổi sáng', en: 'Morning' },
     noon:      { vi: 'Trưa', en: 'Noon' },            afternoon: { vi: 'Buổi chiều', en: 'Afternoon' },
-    sunset:    { vi: 'Hoàng hôn', en: 'Sunset' },     evening: { vi: 'Buổi tối', en: 'Evening' },
+    sunset:    { vi: 'Gần hoàng hôn', en: 'Near sunset' },     evening: { vi: 'Buổi tối', en: 'Evening' },
     midnight:  { vi: 'Nửa đêm', en: 'Midnight' },     night: { vi: 'Đêm khuya', en: 'Late night' }
   };
 
@@ -54,7 +54,7 @@
     bothSeeSun: function (theta) { return model.isDay(model.hour(theta, 'me')) && model.isDay(model.hour(theta, 'friend')); },
     /** Where the Sun is drawn in a sky panel: null at night, else {t: 0..1 east to west, height: 0..1}. */
     sunInSky: function (hour) {
-      if (!model.isDay(hour)) return null;
+      if (!(hour >= 6 && hour <= 18)) return null;
       var t = (hour - 6) / 12;
       return { t: t, height: Math.sin(Math.PI * t) };
     },
@@ -195,7 +195,7 @@
     var both = h('div.dn-both', { 'data-role': 'both' });
     function chip(color, text) { return h('span.dn-chip', null, [h('span.dn-dot', { style: 'background:' + color }), bi(text)]); }
     var legend = h('div.dn-legend', null, [chip(ME, { vi: 'Con (Việt Nam)', en: 'You (Viet Nam)' }), chip(FR, { vi: 'Bạn ở phía đối diện', en: 'A friend on the opposite side' })]);
-    var note = bi({ vi: 'Đây là mô hình. Giờ trong hình là giờ Mặt Trời theo mô hình, hơi khác giờ ở đồng hồ thật. Mặt Trời thật to và xa hơn rất nhiều so với hình vẽ.', en: 'This is a model. The hours are "Sun time" in the model, a little different from real clocks. The real Sun is much bigger and much further away than in the drawing.' }, 'p', 'muted');
+    var note = bi({ vi: 'Đây là mô hình. Giờ trong hình là giờ Mặt Trời theo mô hình, hơi khác giờ ở đồng hồ thật. Mặt Trời thật to và xa hơn rất nhiều so với hình vẽ. Trời sáng dần trước bình minh và tối dần sau hoàng hôn: đó là chạng vạng.', en: 'This is a model. The hours are "Sun time" in the model, a little different from real clocks. The real Sun is much bigger and much further away than in the drawing. The sky brightens before sunrise and darkens after sunset: that is twilight.' }, 'p', 'muted');
     [svg, legend,
       h('div.wk-group', null, [bi({ vi: 'Quay Trái Đất: kéo thanh trượt, kéo quả cầu, hoặc bấm nút', en: 'Turn the Earth: drag the slider, drag the globe, or press a button' }, 'span', 'wk-label'),
         h('div.dn-row', null, [slider, spinBtn])]),

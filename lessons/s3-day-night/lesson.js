@@ -86,7 +86,7 @@
     T(380, 98, 'một vòng khoảng 24 giờ', 'once in about 24 hours', { size: 14, fill: INK }) +
     box(520, 30, 220, 110, '#dcfce7', GREEN) + T(630, 60, 'Một nơi: ngày rồi đêm', 'One place: day, then night', { size: 17, weight: 800, fill: '#14532d' }) +
     T(630, 98, 'lần lượt vào nửa sáng, nửa tối', 'goes into the lit, then dark half', { size: 14, fill: INK }) +
-    box(80, 370, 220, 90, '#fee2e2', ME) + T(190, 400, 'Mọc ở đông, lặn ở tây', 'Rises in east, sets in west', { size: 17, weight: 800, fill: '#7f1d1d' }) +
+    box(80, 370, 220, 90, '#fee2e2', ME) + T(190, 400, 'Mọc phía đông, lặn phía tây', 'Rises towards east, sets towards west', { size: 15, weight: 800, fill: '#7f1d1d' }) +
     T(190, 436, 'vì Trái Đất quay', 'because the Earth turns', { size: 14, fill: INK }) +
     box(460, 370, 220, 90, '#e0e7ff', '#4338ca') + T(570, 400, 'Chỗ này ngày, chỗ kia đêm', 'Day here, night there', { size: 17, weight: 800, fill: '#312e81' }) +
     T(570, 436, 'ở hai phía đối diện', 'on opposite sides', { size: 14, fill: INK }) +
@@ -173,7 +173,7 @@
           { type: 'text', text: { vi: 'Con vừa thấy: Trái Đất quay thì ngày đổi thành đêm. Và chẳng bao giờ cả hai bạn cùng thấy Mặt Trời. Vì sao vậy? Ta thử với đèn pin và quả bóng.', en: 'You just saw it: when the Earth turns, day changes into night. And the two children never see the Sun at the same time. Why? Let us try a torch and a ball.' } },
           { type: 'figure', svg: figBall,
             alt: { vi: 'Đèn pin chiếu vào quả bóng. Nửa bóng quay về đèn thì sáng, ghi NGÀY. Nửa bóng bên kia tối, ghi ĐÊM.', en: 'A torch shines on a ball. The half facing the torch is bright, marked DAY. The other half is dark, marked NIGHT.' },
-            caption: { vi: 'Đèn pin chỉ làm sáng được một nửa quả bóng.', en: 'The torch can only light half of the ball.' } },
+            caption: { vi: 'Đèn pin làm sáng gần một nửa quả bóng.', en: 'The torch lights almost half of the ball.' } },
           { type: 'chain', title: { vi: 'Vì sao có ngày và đêm?', en: 'Why do we have day and night?' }, items: [
             { vi: 'Mặt Trời toả sáng. Trái Đất hình cầu, nên Mặt Trời chỉ chiếu sáng được một nửa Trái Đất.', en: 'The Sun gives light. The Earth is a ball, so the Sun can only light half of it.' },
             { vi: 'Nửa quay về phía Mặt Trời có ánh sáng: đó là ban ngày. Nửa còn lại tối: đó là ban đêm.', en: 'The half facing the Sun has light: that is day. The other half is dark: that is night.' },
@@ -192,7 +192,7 @@
           { type: 'figure', svg: figSpin,
             alt: { vi: 'Trái Đất nhìn từ trên cực Bắc, quay ngược chiều kim đồng hồ. Chấm đỏ ở phía trên vừa đi vào vùng sáng: bình minh. Chấm tím ở phía dưới sắp rời vùng sáng: hoàng hôn.', en: 'The Earth seen from above the North Pole, turning anticlockwise. The red dot at the top is just entering the light: sunrise. The purple dot at the bottom is about to leave the light: sunset.' },
             caption: { vi: 'Ta đi vào vùng sáng ở một phía và rời nó ở phía kia.', en: 'We enter the light on one side and leave it on the other.' } },
-          { type: 'chain', title: { vi: 'Vì sao Mặt Trời mọc ở đông, lặn ở tây?', en: 'Why does the Sun rise in the east and set in the west?' }, items: [
+          { type: 'chain', title: { vi: 'Vì sao Mặt Trời mọc về phía đông, lặn về phía tây?', en: 'Why does the Sun rise towards the east and set towards the west?' }, items: [
             { vi: 'Trái Đất quay từ tây sang đông. Nhìn từ trên cực Bắc xuống, đó là ngược chiều kim đồng hồ.', en: 'The Earth turns from west to east. Seen from above the North Pole, that is anticlockwise.' },
             { vi: 'Chỗ con đứng cũng đi về phía đông, và đi vào vùng sáng. Vùng sáng nằm ngay phía đông của con.', en: 'Your spot also moves east, into the light. The light is right there, to your east.' },
             { vi: 'Nên con thấy Mặt Trời hiện lên ở phía đông. Đó là bình minh.', en: 'So you see the Sun appear in the east. That is sunrise.' },
@@ -206,7 +206,7 @@
               { text: { vi: 'Trái Đất quay từ tây sang đông, nên chỗ ta đứng gặp vùng sáng ở phía đông.', en: 'The Earth turns west to east, so our spot meets the light in the east.' }, correct: true, feedback: { vi: 'Đúng. Ta đi về phía đông và vào vùng sáng, nên Mặt Trời hiện ra ở phía đông.', en: 'Yes. We move east into the light, so the Sun appears in the east.' } },
               { text: { vi: 'Vì phía đông có núi cao, Mặt Trời leo lên từ đó.', en: 'Because there are tall mountains in the east and the Sun climbs up from there.' }, feedback: { vi: 'Ở giữa biển hay đồng bằng, Mặt Trời cũng mọc ở phía đông. Không cần núi.', en: 'Out at sea or on flat land, the Sun still rises in the east. No mountains are needed.' } }
             ],
-            explain: { vi: 'Mặt Trời mọc ở đông vì Trái Đất quay về phía đông.', en: 'The Sun rises in the east because the Earth turns towards the east.' } } },
+            explain: { vi: 'Mặt Trời mọc về phía đông vì Trái Đất quay về phía đông.', en: 'The Sun rises towards the east because the Earth turns towards the east.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Mặt Trời đi ngủ sau núi, hoặc chạy quanh Trái Đất."** Chưa đúng. Mặt Trời không chạy quanh ta. Trái Đất tự quay, nên ta lần lượt thấy Mặt Trời hiện ra rồi khuất đi.', en: '**"The Sun goes to sleep behind a mountain, or runs around the Earth."** Not true. The Sun does not run around us. The Earth spins, so we see the Sun appear and then disappear.' } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Đêm là do mây hoặc Mặt Trăng che Mặt Trời."** Chưa đúng. Đêm là khi chỗ con đứng quay sang nửa không có ánh sáng Mặt Trời. Mặt Trăng và mây không làm ra đêm.', en: '**"Night comes when clouds or the Moon cover the Sun."** Not true. Night is when your spot turns to the half with no sunlight. Clouds and the Moon do not make night.' } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Ngày và đêm là do Trái Đất quay quanh Mặt Trời."** Chưa đúng. Trái Đất đi quanh Mặt Trời một vòng hết khoảng 365 ngày: đó là một **năm**. Ngày và đêm là do Trái Đất tự quay quanh trục, khoảng 24 giờ. Hai việc này khác nhau.', en: '**"Day and night happen because the Earth goes around the Sun."** Not true. The Earth takes about 365 days to go around the Sun: that is one **year**. Day and night come from the Earth spinning on its axis, about 24 hours. These are two different things.' } },
@@ -218,13 +218,13 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: Ngày và đêm ở giữa. Mặt Trời chiếu sáng một nửa Trái Đất. Trái Đất tự quay một vòng khoảng 24 giờ. Mỗi nơi lần lượt có ngày rồi đêm. Mặt Trời mọc ở đông, lặn ở tây vì Trái Đất quay. Hai phía đối diện: một nơi ngày, một nơi đêm.', en: 'Diagram: day and night in the middle. The Sun lights half of the Earth. The Earth spins once in about 24 hours. Each place has day, then night. The Sun rises in the east and sets in the west because the Earth turns. Opposite sides: day in one, night in the other.' },
+          alt: { vi: 'Sơ đồ: Ngày và đêm ở giữa. Mặt Trời chiếu sáng một nửa Trái Đất. Trái Đất tự quay một vòng khoảng 24 giờ. Mỗi nơi lần lượt có ngày rồi đêm. Mặt Trời mọc về phía đông, lặn về phía tây vì Trái Đất quay. Hai phía đối diện: một nơi ngày, một nơi đêm.', en: 'Diagram: day and night in the middle. The Sun lights half of the Earth. The Earth spins once in about 24 hours. Each place has day, then night. The Sun rises in the east and sets in the west because the Earth turns. Opposite sides: day in one, night in the other.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
           { vi: 'Mặt Trời chỉ chiếu sáng được một nửa Trái Đất. Nửa sáng là ngày, nửa tối là đêm.', en: 'The Sun lights only half of the Earth. The lit half has day, the dark half has night.' },
           { vi: 'Trái Đất tự quay quanh trục. Một vòng hết khoảng 24 giờ.', en: 'The Earth spins on its axis. One turn takes about 24 hours.' },
           { vi: 'Khi quay, mỗi nơi lần lượt có ngày rồi đêm.', en: 'As it spins, each place has day, then night.' },
-          { vi: 'Trái Đất quay từ tây sang đông, nên ta thấy Mặt Trời mọc ở đông, lặn ở tây.', en: 'The Earth turns west to east, so we see the Sun rise in the east and set in the west.' },
+          { vi: 'Trái Đất quay từ tây sang đông, nên ta thấy Mặt Trời mọc về phía đông, lặn về phía tây.', en: 'The Earth turns west to east, so we see the Sun rise towards the east and set towards the west.' },
           { vi: 'Ngày đêm do Trái Đất tự quay. Một năm là Trái Đất đi quanh Mặt Trời.', en: 'Day and night come from the Earth spinning. A year is the Earth going around the Sun.' }
         ]
       },
@@ -264,7 +264,7 @@
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Tưởng tượng Trái Đất ngừng tự quay. Chỗ con đứng sẽ thế nào?', en: 'Imagine the Earth stops spinning. What happens where you stand?' },
             options: [
-              { text: { vi: 'Sáng hoặc tối kéo dài rất, rất lâu. Không đổi mỗi 24 giờ nữa.', en: 'Light or dark would last a very, very long time. No change every 24 hours.' }, correct: true, feedback: { vi: 'Đúng. Chính việc quay làm ngày đổi sang đêm. Hết quay thì chỗ con cứ ở mãi trong vùng sáng hoặc vùng tối.', en: 'Yes. Spinning is what turns day into night. Without it your spot would stay in the light or the dark for a very long time.' } },
+              { text: { vi: 'Sáng hoặc tối kéo dài rất, rất lâu. Không đổi mỗi 24 giờ nữa.', en: 'Light or dark would last a very, very long time. No change every 24 hours.' }, correct: true, feedback: { vi: 'Đúng. Chính việc quay làm ngày đổi sang đêm. Hết quay thì chỗ con ở rất, rất lâu trong vùng sáng hoặc vùng tối (mô hình giữ hướng nắng đứng yên).', en: 'Yes. Spinning is what turns day into night. Without it your spot would stay in the light or the dark for a very long time (the model keeps the sunlight direction fixed).' } },
               { text: { vi: 'Vẫn có ngày và đêm như cũ, vì Mặt Trời chạy quanh.', en: 'Still day and night as before, because the Sun runs around.' }, feedback: { vi: 'Mặt Trời không chạy quanh ta. Nếu Trái Đất không quay thì ngày đêm không đổi nhanh nữa.', en: 'The Sun does not run around us. If the Earth did not spin, day and night would not change quickly any more.' } },
               { text: { vi: 'Lúc nào cũng là đêm ở khắp nơi.', en: 'It is night everywhere, all the time.' }, feedback: { vi: 'Mặt Trời vẫn chiếu sáng một nửa Trái Đất. Nơi nào quay về phía Mặt Trời vẫn là ngày.', en: 'The Sun still lights half of the Earth. Places facing the Sun would still have day.' } }
             ],
@@ -275,7 +275,7 @@
             options: [
               { text: { vi: 'Gần nửa đêm.', en: 'Close to midnight.' }, correct: true, feedback: { vi: 'Đúng. Hai phía đối diện cách nhau khoảng nửa vòng, tức khoảng 12 giờ.', en: 'Yes. Opposite sides are about half a turn apart, which is about 12 hours.' } },
               { text: { vi: 'Cũng giữa trưa.', en: 'Also noon.' }, feedback: { vi: 'Phía bên kia quay lưng với Mặt Trời, nên không thể cũng là trưa.', en: 'The far side faces away from the Sun, so it cannot be noon there too.' } },
-              { text: { vi: 'Bình minh.', en: 'Sunrise.' }, feedback: { vi: 'Bình minh ở nơi cách chỗ con khoảng một phần tư vòng, không phải nửa vòng.', en: 'Sunrise happens about a quarter turn away from you, not half a turn.' } }
+              { text: { vi: 'Bình minh.', en: 'Sunrise.' }, feedback: { vi: 'Trong mô hình ngày 12 giờ này, bình minh ở nơi cách chỗ con khoảng một phần tư vòng, không phải nửa vòng.', en: 'In this 12-hour-day model, sunrise is about a quarter turn away from you, not half a turn.' } }
             ],
             explain: { vi: 'Nửa vòng quay là khoảng 12 giờ. Trưa ở đây thì đêm ở phía đối diện.', en: 'Half a turn is about 12 hours. Noon here means night on the opposite side.' } },
 
@@ -310,13 +310,13 @@
             explain: { vi: 'Muốn đổi từ đêm sang ngày, hãy quay chỗ đứng, không phải di Mặt Trời.', en: 'To go from night to day, turn the place you stand on, not the Sun.' } },
 
           { id: 'a-call', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Con gọi video cho bạn ở nước lệch 12 giờ so với Việt Nam, ví dụ nước Peru. Bên con đang 8 giờ tối. Bên bạn khoảng mấy giờ?', en: 'You call a friend in a country 12 hours apart from Viet Nam, for example Peru. It is 8 in the evening for you. About what time is it for your friend?' },
+            prompt: { vi: 'Con gọi video cho bạn ở nước có đồng hồ chậm hơn Việt Nam 12 giờ, ví dụ Peru. Bên con đang 8 giờ tối. Bên bạn khoảng mấy giờ?', en: 'You call a friend in a country whose clocks are 12 hours behind Viet Nam, for example Peru. It is 8 in the evening for you. About what time is it for your friend?' },
             options: [
-              { text: { vi: '8 giờ sáng', en: '8 in the morning' }, correct: true, feedback: { vi: 'Đúng. Lệch 12 giờ nghĩa là nửa ngày đêm: tối thành sáng.', en: 'Yes. A 12-hour gap is half a day: evening becomes morning.' } },
-              { text: { vi: '8 giờ tối', en: '8 in the evening' }, feedback: { vi: 'Nếu cùng giờ thì hai nơi phải cùng hướng về Mặt Trời hoặc cùng quay lưng. Nhưng hai bạn ở hai phía đối diện.', en: 'The same time would mean both places face the Sun or both face away. But you are on opposite sides.' } },
-              { text: { vi: '12 giờ trưa', en: '12 noon' }, feedback: { vi: 'Từ 8 giờ tối cộng 12 giờ không ra 12 giờ trưa. Cộng 12 giờ thì được 8 giờ sáng hôm sau.', en: 'Adding 12 hours to 8 in the evening does not give noon. It gives 8 in the morning.' } }
+              { text: { vi: '8 giờ sáng', en: '8 in the morning' }, correct: true, feedback: { vi: 'Đúng. 8 giờ tối trừ 12 giờ là 8 giờ sáng. Lệch 12 giờ là nửa ngày đêm: tối thành sáng.', en: 'Yes. 8 in the evening minus 12 hours is 8 in the morning. A 12-hour gap is half a day: evening becomes morning.' } },
+              { text: { vi: '8 giờ tối', en: '8 in the evening' }, feedback: { vi: 'Cùng giờ nghĩa là đồng hồ hai nơi không lệch. Đề cho biết đồng hồ bên bạn chậm 12 giờ.', en: 'The same time would mean the two clocks do not differ. The question says your friend\'s clock is 12 hours behind.' } },
+              { text: { vi: '12 giờ trưa', en: '12 noon' }, feedback: { vi: '12 giờ trưa chỉ cách 8 giờ tối 4 giờ, không phải 12 giờ. Con đếm lại số giờ lệch xem.', en: 'Noon is only 4 hours from 8 in the evening, not 12. Count the gap again.' } }
             ],
-            explain: { vi: 'Hai nơi đối diện lệch khoảng 12 giờ, nên một nơi tối thì nơi kia sáng.', en: 'Opposite places are about 12 hours apart, so when one is dark the other is bright.' } },
+            explain: { vi: 'Lệch 12 giờ là nửa ngày đêm: tối thành sáng. Muốn tìm giờ bên bạn, lấy giờ bên con trừ đi số giờ đồng hồ bạn chậm.', en: 'A 12-hour gap is half a day: evening becomes morning. To find your friend\'s time, subtract the hours their clock is behind.' } },
 
           { id: 'a-moon', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Em nói: "Mặt Trăng chỉ có ban đêm." Hôm nay con thấy Mặt Trăng nhạt trên trời lúc 4 giờ chiều. Con nói sao?', en: 'Your cousin says: "The Moon only comes out at night." Today you see a pale Moon at 4 in the afternoon. What do you say?' },
