@@ -26,13 +26,13 @@
     t(181, 168, 'Một phần dội lại', 'Some sound reflects', { size: 18, weight: 800, fill: ink }) +
     t(539, 168, 'Một phần bị hấp thụ', 'Some sound is absorbed', { size: 18, weight: 800, fill: ink }) +
     '<path d="M67 223h229" stroke="#1d4ed8" stroke-width="7"/><path d="M115 248h177" stroke="#9a3412" stroke-width="6" stroke-dasharray="10 6"/>' +
-    '<path d="M429 223h220" stroke="#1d4ed8" stroke-width="7"/><path d="M475 248h92" stroke="#9a3412" stroke-width="3" stroke-dasharray="10 6"/>' +
-    t(181, 282, 'Đường vòng dài → về muộn hơn', 'Longer round trip → later return', { size: 14, fill: ink }) +
+    '<path d="M429 223h220" stroke="#1d4ed8" stroke-width="7"/><path d="M477 248h177" stroke="#9a3412" stroke-width="3" stroke-dasharray="10 6"/>' +
+    t(181, 282, 'Tường cứng: dội lại nhiều âm hơn', 'Hard wall: more sound comes back', { size: 14, fill: ink }) +
     t(539, 282, 'Hấp thụ nhiều → dội yếu hơn', 'More absorption → weaker return', { size: 14, fill: ink }) +
     t(360, 339, 'Cũng có âm truyền qua một số bề mặt.', 'Some sound can also pass through a surface.', { size: 12, fill: '#475569' }) +
     '</svg>';
-  var figure = { svg: map, alt: b('Sơ đồ: đường vòng dài làm âm về muộn. Lớp hấp thụ làm phần âm dội yếu hơn.',
-    'Diagram: a longer round trip delays the return. An absorptive layer weakens reflected sound.') };
+  var figure = { svg: map, alt: b('Sơ đồ: một phần âm dội lại, một phần bị hấp thụ. Nét đứt dày là phần dội mạnh từ tường cứng, nét đứt mảnh là phần dội yếu khi có lớp hấp thụ; cả hai đều bắt đầu sau nét liền của âm trực tiếp.',
+    'Diagram: some sound reflects, some is absorbed. The thick dashed bar is the strong return from a hard wall, the thin dashed bar the weak return with an absorptive layer; both start after the solid bar of the direct sound.') };
 
   KL.registerLesson({
     id: 'p7-sound-reflection',
@@ -87,8 +87,8 @@
           ] },
           { type: 'callout', kind: 'model', text: b('Hình đặt nguồn sát tai và giữ một đường dội vuông góc với tường. Âm đi ở 343 m/s, gần đúng cho không khí ở 20 °C. Vạch dài 60 ms chỉ là tín hiệu mẫu.',
             'The model places the source beside the ear and shows one perpendicular bounce. Sound travels at 343 m/s, about its speed in air at 20 °C. The 60 ms bars are sample signals.') },
-          { type: 'callout', kind: 'model', text: b('Độ đậm nét đứt minh hoạ phần năng lượng dội tại tường, chưa tính âm lan rộng. Âm thật còn dội ở nhiều mặt. Nghe được tiếng vang hay không phụ thuộc cả tín hiệu lẫn người nghe.',
-            'Dashed line thickness illustrates the energy reflected at the wall, ignoring spreading. Real sound bounces off several surfaces. Hearing a separate echo depends on the signal and the listener.') },
+          { type: 'callout', kind: 'model', text: b('Độ đậm nét đứt minh hoạ phần năng lượng dội tại tường, chưa tính âm lan rộng. Âm thật còn dội ở nhiều mặt. Hai vạch tách nhau trong hình chưa chắc nghe thành tiếng vang riêng: tai thường cần âm dội đến muộn hơn khoảng 0,1 s.',
+            'Dashed line thickness illustrates the energy reflected at the wall, ignoring spreading. Real sound bounces off several surfaces. Two bars separating in the picture do not guarantee a separate echo: the ear usually needs the return about 0.1 s later.') },
           { type: 'text', text: b('Tiếng ồn là âm không mong muốn. Tiếng ồn lớn hoặc kéo dài có thể cản trở học, ngủ và gây hại thính giác. Ta có thể giảm âm ở nguồn, cản đường truyền hoặc bảo vệ tai.',
             'Noise is unwanted sound. Loud or persistent noise can disrupt study and sleep and can harm hearing. We can reduce sound at the source, block its path or protect our ears.') },
           { type: 'check', question: question('c-delay', 'explain', b('Tường giữ nguyên chỗ. Thêm tấm tiêu âm như trong hình. Nét đứt thay đổi thế nào?',
@@ -106,6 +106,7 @@
           b('Âm có thể dội khi gặp bề mặt.', 'Sound can reflect when it meets a surface.'),
           b('Đường dội dài hơn làm âm về muộn hơn trong cùng môi trường.', 'A longer reflected path gives a later return in the same medium.'),
           b('Âm dội có thể hoà với âm gốc hoặc nghe thành tiếng vang riêng.', 'A return may blend into the original sound or be heard as a separate echo.'),
+          b('Muốn nghe tiếng vang riêng, âm dội thường phải đến muộn hơn khoảng 0,1 s: tường cách chừng 17 m trở lên (âm đi khoảng 340 m/s).', 'To hear a separate echo the return usually must arrive about 0.1 s later: a wall roughly 17 m away or more (sound travels at about 340 m/s).'),
           b('Tấm tiêu âm giúp giảm tiếng dội. Giảm âm ngay tại nguồn giúp người xung quanh bớt ồn.', 'An acoustic panel reduces reflected sound. Reducing sound at the source helps people around it.')
         ],
         links: [{ lesson: 'p7-sound', note: b('Sóng âm truyền qua không khí. Bài này theo dõi điều xảy ra khi sóng gặp bề mặt.',
@@ -123,7 +124,7 @@
           'Keep the wall surface and the air the same. Move the wall farther from source and ear. When does the return arrive?'),
           option(b('Muộn hơn.', 'Later.'), b('Xét cả đoạn đi và đoạn về.', 'Consider both the outward and the return path.')),
           option(b('Sớm hơn.', 'Earlier.'), b('Đoạn xa hơn không làm sóng đi nhanh hơn trong mô hình.', 'Moving the wall farther does not make sound travel faster in this model.')),
-          option(b('Cùng lúc như trước.', 'At the same time as before.'), b('Tốc độ giữ nguyên, nhưng thời gian còn phụ thuộc chiều dài đường đi.', 'Speed stays the same, but time also depends on the path length.')),
+          option(b('Cùng lúc như trước.', 'At the same time as before.'), b('Hãy so tổng quãng đường đi và về trước và sau khi dời tường.', 'Compare the total out-and-back distance before and after moving the wall.')),
           b('Cả đoạn đi và đoạn về dài thêm. Sóng đi với cùng tốc độ nên âm dội đến muộn hơn.',
             'Both legs of the trip get longer. At the same wave speed, the return arrives later.')),
         question('p-close', 'find-error', b('An nói: “Không nghe tiếng vang riêng thì không có âm dội”. Điều gì bác bỏ câu đó?',
