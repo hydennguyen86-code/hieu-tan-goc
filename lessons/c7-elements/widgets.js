@@ -253,7 +253,10 @@
       var vi = [], en = [];
       if (!r.samePeriod) { vi.push(b.symbol + ' có ' + b.period + ' lớp electron, nguyên tố bí ẩn có ' + a.period + ' lớp: sai hàng'); en.push(b.symbol + ' has ' + b.period + ' shells, the mystery has ' + a.period + ': wrong row'); }
       else { vi.push('Đúng hàng (cùng ' + a.period + ' lớp)'); en.push('Right row (same ' + a.period + ' shells)'); }
-      if (!r.sameGroup) { vi.push(b.symbol + ' có ' + b.outer + ' electron lớp ngoài cùng, nguyên tố bí ẩn có ' + a.outer + ': sai cột'); en.push(b.symbol + ' has ' + b.outer + ' outer electrons, the mystery has ' + a.outer + ': wrong column'); }
+      if (!r.sameGroup) {
+        if (b.z === 2) { vi.push('He chỉ có 2 electron nhưng lớp duy nhất của nó đã đầy, nên ở nhóm VIIIA chứ không phải nhóm IIA'); en.push('He has only 2 electrons but its single shell is full, so it sits in group VIIIA, not IIA'); }
+        else { vi.push(b.symbol + ' có ' + b.outer + ' electron lớp ngoài cùng, nguyên tố bí ẩn có ' + a.outer + ': sai cột'); en.push(b.symbol + ' has ' + b.outer + ' outer electrons, the mystery has ' + a.outer + ': wrong column'); }
+      } else if (b.z === 2) { vi.push('đúng cột: He ở nhóm VIIIA vì lớp duy nhất của nó đã đầy, dù chỉ có 2 electron'); en.push('right column: He is in group VIIIA because its single shell is full, even with only 2 electrons'); }
       else { vi.push('đúng cột (cùng ' + a.outer + ' electron ngoài cùng)'); en.push('right column (same ' + a.outer + ' outer electrons)'); }
       setMsg({ vi: vi.join('; ') + '.', en: en.join('; ') + '.' }, 'no');
     }
