@@ -7,7 +7,7 @@
  *           at its own little facet (local normal), but the facets point different ways, so the rays scatter.
  *   image - an object in front of a vertical mirror and an eye. Rays from the tip reflect (by the law) into the
  *           eye; their backward extensions (dashed) meet at one point behind the mirror: the virtual image.
- *           A screen can be placed there: it stays dark.
+ *           A screen can be placed there: no image of the object appears on it.
  * The pure geometry lives in KL.widgets['p7-reflection/mirror-lab'].model (tests/p7-reflection.test.js).
  * Lengths in image mode: 76 px = 1 m (illustrative).
  */
@@ -318,7 +318,7 @@
       layer.appendChild(S.biText(img.x, OBJ_BASE - OBJ_H - 30, { vi: 'Ảnh (ảo)', en: 'Image (virtual)' }, { size: 14, weight: 800, fill: '#475569' }));
       if (st.screen) {
         layer.appendChild(el('rect', { x: img.x + 16, y: OBJ_BASE - OBJ_H - 6, width: 12, height: OBJ_H + 6, fill: '#1e293b' }));
-        layer.appendChild(S.biText(Math.min(W - 70, img.x + 34), OBJ_BASE - OBJ_H - 58, { vi: 'Màn chắn: tối om', en: 'Screen: stays dark' }, { size: 13, weight: 800, fill: C.ink }));
+        layer.appendChild(S.biText(Math.min(W - 105, img.x + 34), OBJ_BASE - OBJ_H - 58, { vi: 'Màn chắn: không hiện ảnh của vật', en: 'Screen: no image of the object' }, { size: 13, weight: 800, fill: C.ink }));
       }
       // distances
       var yD = OBJ_BASE + 22;
@@ -338,7 +338,7 @@
       ]);
       setMsg(st.screen
         ? { vi: 'Không tia sáng nào thật sự đi ra sau gương, nên màn chắn không hứng được gì. Ảnh qua gương phẳng là ảnh ảo.', en: 'No light actually goes behind the mirror, so the screen catches nothing. The image in a plane mirror is virtual.' }
-        : { vi: 'Hai tia vào mắt như thể đến từ một điểm sau gương: chỗ các nét đứt gặp nhau. Mắt "thấy" ảnh ở đó.', en: 'The two rays enter the eye as if they came from one point behind the mirror: where the dashed lines meet. The eye "sees" the image there.' });
+        : { vi: 'Tia phản xạ vào mắt như thể đến từ một điểm sau gương; hai đường kéo dài (nét đứt) gặp nhau ở ảnh ảo. Mắt "thấy" ảnh ở đó.', en: 'The reflected rays enter the eye as if they came from one point behind the mirror; the two backward extensions (dashed) meet at the virtual image. The eye "sees" the image there.' });
     }
 
     function draw() {
