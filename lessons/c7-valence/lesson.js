@@ -317,7 +317,7 @@
               { text: { vi: '400 kg, vì Fe là 2 trong 5 nguyên tử', en: '400 kg, because Fe is 2 of the 5 atoms' }, feedback: { vi: 'Lại là tính theo số nguyên tử. Nguyên tử sắt nặng 56, gấp 3,5 lần oxygen, nên sắt chiếm phần khối lượng lớn hơn nhiều.', en: 'That counts atoms again. An iron atom weighs 56, 3.5 times an oxygen atom, so iron has a much larger mass share.' } },
               { text: { vi: '350 kg', en: '350 kg' }, feedback: { vi: '350 kg ứng với 56 ÷ 160: con mới tính một nguyên tử Fe. Fe₂O₃ có hai nguyên tử Fe.', en: '350 kg matches 56 ÷ 160: you counted only one Fe atom. Fe₂O₃ has two.' } }
             ],
-            explain: { vi: 'Từ công thức tính được lượng kim loại tối đa trong quặng. Thực tế ít hơn vì quặng có lẫn đất đá.', en: 'From the formula you can work out the most metal an ore can give. Real ore gives less because it contains rock too.' } },
+            explain: { vi: 'M(Fe₂O₃) = 2 × 56 + 3 × 16 = 160; phần sắt là 112 ÷ 160 = 70%, nên 1000 kg Fe₂O₃ tinh khiết cho tối đa 700 kg sắt. Quặng thật còn lẫn đất đá và khi luyện có hao hụt, nên thực tế thu được ít hơn.', en: 'M(Fe₂O₃) = 2 × 56 + 3 × 16 = 160; iron is 112 ÷ 160 = 70%, so 1000 kg of pure Fe₂O₃ gives at most 700 kg of iron. Real ore also contains rock and smelting loses some, so the actual yield is lower.' } },
 
           { id: 'a-co', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Đốt than trong phòng kín sinh ra khí carbon monoxide CO, rất độc, không màu, không mùi. Hơi thở của con thì có CO₂. Hoá trị của carbon trong CO là bao nhiêu?', en: 'Burning charcoal in a closed room makes carbon monoxide, CO: very poisonous, colourless and odourless. Your breath contains CO₂. What is carbon\'s valence in CO?' },

@@ -299,7 +299,7 @@
               { text: { vi: '8, 5', en: '8, 5' }, feedback: { vi: 'Lớp thứ nhất, gần hạt nhân nhất, chỉ chứa tối đa 2 electron chứ không phải 8.', en: 'The first shell, closest to the nucleus, holds at most 2 electrons, not 8.' } },
               { text: { vi: '3, 10', en: '3, 10' }, feedback: { vi: 'Electron vào lớp trong trước và lớp 1 tối đa 2. Không lớp nào ở đây được vượt sức chứa.', en: 'Electrons fill the inner shell first, and shell 1 takes at most 2. No shell can go over its limit.' } }
             ],
-            explain: { vi: 'Xếp electron: lấp đầy lớp trong trước (2), rồi lớp hai (8), phần còn lại sang lớp tiếp theo.', en: 'Arranging electrons: fill the inner shell first (2), then the second (8), and the rest go to the next shell.' } },
+            explain: { vi: 'Xếp electron theo quy tắc 2, 8, 8, 2 của mô hình: lấp lớp trong trước (2), rồi lớp hai (8), phần còn lại sang lớp tiếp theo. Quy tắc này chỉ dùng cho nguyên tử trung hoà ở trạng thái cơ bản của 20 nguyên tố đầu.', en: 'Arrange electrons with the model\'s 2, 8, 8, 2 rule: fill the inner shell first (2), then the second (8), and the rest go to the next shell. The rule is only for neutral, ground-state atoms of the first 20 elements.' } },
 
           { id: 'p-mass', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Một nguyên tử có 8 proton, 8 neutron và 8 electron. Khối lượng của nó khoảng bao nhiêu amu?', en: 'An atom has 8 protons, 8 neutrons and 8 electrons. About how many amu is its mass?' },
