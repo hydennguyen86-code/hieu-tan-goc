@@ -1,0 +1,62 @@
+.gold-today {
+  margin-bottom: 1rem;
+  background: #fffbeb;
+  color: #422006;
+  border: 1px solid #e5bc66;
+}
+.gold-today-heading,
+.gold-parent-heading,
+.gold-target,
+.gold-finish,
+.gold-medal-track {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
+}
+.gold-today-heading { justify-content: space-between; }
+.gold-today h2,
+.gold-parent h2,
+.gold-parent h3 { margin: 0; }
+.gold-today p { margin: .65rem 0 0; }
+.gold-medal-track { margin-top: .65rem; }
+.gold-medal-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #8b735a;
+  border-radius: 50%;
+  background: #fff9eb;
+  color: #756456;
+}
+.gold-medal-icon.gold-medal-earned {
+  border-color: #854d0e;
+  background: #fcd34d;
+  color: #713f12;
+}
+.gold-count {
+  color: #713f12;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.gold-today .gold-count { font-size: 1.45rem; }
+.gold-finish { color: #713f12; justify-content: center; }
+.gold-chip {
+  color: #713f12;
+  background: #fef3c7;
+  border: 1px solid #c99b4e;
+}
+.gold-parent-profile { margin-top: 1rem; }
+.gold-parent-heading { margin-bottom: .55rem; }
+.gold-parent-heading h3 { margin-right: auto; }
+.gold-target-select {
+  padding: .35rem .55rem;
+  background: #fff;
+  color: #1e293b;
+  border: 1px solid #64748b;
+  border-radius: .45rem;
+  font: inherit;
+}
+.gold-target-status:empty { display: none; }
+.gold-lesson-list { padding-left: 1rem; margin: .2rem 0 0; }

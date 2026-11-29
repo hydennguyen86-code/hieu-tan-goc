@@ -1,0 +1,8 @@
+.gold-sync { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #cbd5e1; }
+.gold-sync > summary { cursor: pointer; font-weight: 700; }
+.gold-sync-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; margin-top: 1rem; align-items: end; }
+.gold-sync-field { display: grid; gap: .3rem; font-weight: 600; }
+.gold-sync-field input, .gold-sync-field select { font: inherit; padding: .55rem .65rem; border: 1px solid #64748b; border-radius: .55rem; background: #fff; color: #172033; min-width: 0; }
+.gold-sync-result > .gold-sync-field { max-width: 15rem; }
+.gold-sync-summary { padding-block: .75rem; border-bottom: 1px solid #cbd5e1; }
+.gold-sync-summary h3, .gold-sync-summary p { margin: .3rem 0; }
