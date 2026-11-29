@@ -374,7 +374,7 @@
             back: { vi: '2, 8, 1. Lớp 1 tối đa 2, lớp 2 tối đa 8 (với 20 nguyên tố đầu, lớp 3 tới 8).', en: '2, 8, 1. Shell 1 holds up to 2, shell 2 up to 8 (for the first 20 elements, shell 3 up to 8).' },
             figure: { svg: figSodium, alt: { vi: 'Sơ đồ nguyên tử sodium với các lớp 2, 8, 1.', en: 'Sodium atom with shells 2, 8, 1.' } } },
           { id: 'empty', front: { vi: 'Thí nghiệm lá vàng cho biết hai điều gì về nguyên tử?', en: 'What two things did the gold foil experiment reveal about atoms?' },
-            back: { vi: 'Hầu hết hạt đi thẳng: nguyên tử phần lớn là khoảng trống. Vài hạt bật lại: có hạt nhân rất nhỏ, nặng, mang điện dương.', en: 'Most particles went straight through: atoms are mostly empty. A few bounced back: there is a tiny, heavy, positive nucleus.' } },
+            back: { vi: 'Hầu hết hạt đi thẳng: nguyên tử phần lớn là khoảng trống. Rất hiếm hạt bật lại: có hạt nhân rất nhỏ, nặng, mang điện dương.', en: 'Most particles went straight through: atoms are mostly empty. Very rarely one bounced back: there is a tiny, heavy, positive nucleus.' } },
           { id: 'mass', front: { vi: 'Làm sao ước khối lượng một nguyên tử theo amu? Vì sao bỏ qua electron?', en: 'How do you estimate an atom\'s mass in amu? Why ignore the electrons?' },
             back: { vi: 'Cộng số proton và số neutron (mỗi hạt khoảng 1 amu). Electron nhẹ hơn proton khoảng 1840 lần.', en: 'Add the protons and the neutrons (about 1 amu each). An electron is about 1840 times lighter than a proton.' } },
           { id: 'myth-neutrons', front: { vi: 'Đúng hay sai: "Nguyên tử nào cũng có số neutron bằng số proton." Cho ví dụ.', en: 'True or false: "Every atom has as many neutrons as protons." Give an example.' },

@@ -177,7 +177,7 @@
       [
         { vi: 'Số proton: ' + atom.p, en: 'Protons: ' + atom.p },
         { vi: 'Khối lượng: khoảng ' + model.massRounded(atom) + ' amu', en: 'Mass: about ' + model.massRounded(atom) + ' amu' },
-        { vi: 'Các lớp electron: ' + (shells.length ? shells.join(', ') : 'chưa có'), en: 'Electron shells: ' + (shells.length ? shells.join(', ') : 'none yet') }
+        { vi: 'Các lớp electron (mô hình đơn giản): ' + (shells.length ? shells.join(', ') : 'chưa có'), en: 'Electron shells (simple model): ' + (shells.length ? shells.join(', ') : 'none yet') }
       ].concat(info ? [{ vi: info.vi + ' thường gặp nhất có ' + info.commonN + ' neutron', en: 'The most common ' + info.en + ' atom has ' + info.commonN + ' neutron' + (info.commonN === 1 ? '' : 's') }] : [])
         .forEach(function (x) { readout.appendChild(bi(x, 'span', 'wk-value')); });
       readout.setAttribute('data-element', info ? info.symbol : '');
