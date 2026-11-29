@@ -8,3 +8,7 @@ scratchpad/*
 !scratchpad/sonnet-e2e/
 scratchpad/sonnet-e2e/*
 !scratchpad/sonnet-e2e/drivers.js
+!scratchpad/sonnet-e2e/explore-mul-div.js
+!scratchpad/sonnet-e2e/explore-fractions.js
+!scratchpad/sonnet-e2e/explore-parallel.js
+!scratchpad/sonnet-e2e/explore-perimeter.js

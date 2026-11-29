@@ -1,0 +1,43 @@
+const assert = require('assert');
+module.exports = async function (page, u) {
+  const { setRange, pick, waitTask, checked } = u;
+  assert.equal(await checked(page, 'slide'), false);
+  await setRange(page, 'slide', 100); await waitTask(page, 'slide');
+  assert.match(await page.locator('[data-role="msg"]').textContent(), /KHÔNG khít|does NOT fit/);
+  assert.equal(await checked(page, 'fit'), false, 'fit needs tilt 0');
+  await setRange(page, 'tilt', 0); await waitTask(page, 'fit');
+  assert.match(await page.locator('[data-role="msg"]').textContent(), /KHÍT|EXACTLY/);
+  assert.equal(await page.locator('[data-role="status"]').getAttribute('data-parallel'), '1');
+  await setRange(page, 'slide', 0); await setRange(page, 'tilt', 12);
+  await pick(page, 'pair', 'alt');
+  assert.match(await page.locator('[data-role="msg"]').textContent(), /lệch 12°|differ by 12°/);
+  assert.equal(await checked(page, 'alt'), false);
+  await setRange(page, 'tilt', 0); await waitTask(page, 'alt');
+  assert.match(await page.locator('[data-role="msg"]').textContent(), /BẰNG NHAU|EQUAL/);
+  await page.click('[data-role="rot"]'); await waitTask(page, 'rotate');
+  await page.click('[data-role="flip"]'); await pick(page, 'pair', 'corr'); await pick(page, 'pair', 'coint');
+  await page.click('[data-role="rot"]'); await page.click('[data-role="rot"]'); await page.click('[data-role="rot"]');
+  await page.click('[data-role="flip"]'); await pick(page, 'pair', 'none');
+  await setRange(page, 'gamma', 110);
+  // real pointer drags (scroll the handles to the middle of the viewport first: the header is sticky)
+  const drag = async (role, dx, dy) => {
+    await page.evaluate((r) => document.querySelector('[data-role="' + r + '"]').scrollIntoView({ block: 'center' }), role);
+    const b = await page.locator('[data-role="' + role + '"]').boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2 + dx, b.y + b.height / 2 + dy, { steps: 6 }); await page.mouse.up();
+  };
+  const before = await page.locator('[data-role="slide"]').inputValue();
+  await drag('ghost-handle', 8, 22);
+  assert.notEqual(await page.locator('[data-role="slide"]').inputValue(), before, 'ghost drag moved the slider');
+  const t0 = await page.locator('[data-role="tilt"]').inputValue();
+  await drag('b-handle', 0, -25);
+  assert.notEqual(await page.locator('[data-role="tilt"]').inputValue(), t0, 'b-handle drag changed the tilt');
+  await setRange(page, 'gamma', 60); await setRange(page, 'tilt', 4);
+  await pick(page, 'zoom', 'far');
+  assert.equal(await page.locator('[data-role="status"]').getAttribute('data-parallel'), '0');
+  assert.equal(await checked(page, 'far'), false);
+  await setRange(page, 'tilt', 0); await waitTask(page, 'far');
+  assert.match(await page.locator('[data-role="status"]').textContent(), /KHÔNG BAO GIỜ|NEVER/);
+  await pick(page, 'zoom', 'near');
+  await setRange(page, 'tilt', 15); await pick(page, 'pair', 'alt'); await setRange(page, 'slide', 100);
+};

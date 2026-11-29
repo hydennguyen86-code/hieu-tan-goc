@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const cp = require('child_process');
 const L = require('./lib');
+const { semesterFlow } = require('./semester');
 const DRIVERS = require('../../scratchpad/sonnet-e2e/drivers.js');
 const SCRATCH = path.join(L.ROOT, 'scratchpad', 'sonnet-e2e');
 const SHOTS = path.join(L.ROOT, 'docs', 'screenshots');
@@ -16,7 +17,7 @@ fs.mkdirSync(SCRATCH, { recursive: true });
 
 const args = process.argv.slice(2);
 const ONLY = (args.find((a) => a.startsWith('--only=')) || '').split('=')[1];
-const FLOW = (args.find((a) => a.startsWith('--flow=')) || '').split('=')[1];   // main | score | parent (default: all)
+const FLOW = (args.find((a) => a.startsWith('--flow=')) || '').split('=')[1];   // main | semester | score | parent (default: all)
 const want = (f) => !FLOW || FLOW === f;
 const results = { findings: [], lessons: {}, notes: [], shots: 0, pre: {} };
 function find(sev, lesson, step, vp, msg, img) { results.findings.push({ sev, lesson, step, vp, msg, img: img || null }); console.log('  [' + sev + '] ' + lesson + '/' + step + '@' + vp + ': ' + msg); }
@@ -394,16 +395,15 @@ async function langWalk(s, vp, items) {
 const L_STEPS = ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review'];
 
 /* ---------------- main browser pass ---------------- */
-const P7_ORDER = ['p7-speed', 'p7-friction', 'p7-braking', 'p7-sound', 'p7-reflection', 'c7-atom', 'c7-elements', 'c7-molecules', 'c7-valence', 'm7-angles', 'm7-parallel'];
-const P3_ORDER = ['m3-mul-div', 'm3-fractions', 'm3-perimeter-area', 's3-plant-parts', 's3-day-night'];
 
 async function mainPass(vp) {
   log('=== main pass @' + vp);
   const s = await L.open({ viewport: vp });
   const page = s.page;
   await shot(page, 'profiles-' + vp);
-  const names = await page.evaluate(() => KL.nodeOrder.length);
-  if (names !== 16) find('Major', 'manifest', 'all', vp, 'manifest has ' + names + ' lessons, expected 16');
+  const order = await page.evaluate(() => ({
+    all: KL.nodeOrder.length, p7: KL.graph.forGrade(7), p3: KL.graph.forGrade(3)
+  }));
   const soon = await page.evaluate(() => KL.nodeOrder.filter((x) => !KL.lessons[x]));
   soon.forEach((x) => find('Blocker', x, 'all', vp, 'lesson not registered (still "Dang soan")'));
   await L.pickProfile(page, 'p7');
@@ -418,14 +418,14 @@ async function mainPass(vp) {
   let okLessons = 0;
   okLessons += await chain(s, 7, ['p7-speed'], vp);
   if ((await stateOf(page, 'p7-braking')) !== 'locked') find('Major', 'p7-braking', 'unlock', vp, 'unlocked with only one of its two prerequisites passed');
-  okLessons += await chain(s, 7, P7_ORDER.slice(1), vp);
+  okLessons += await chain(s, 7, order.p7.filter((id) => id !== 'p7-speed'), vp);
   await mapChecks(s, vp, 7, 'g7-end');
   const allSt = await page.evaluate(() => KL.graph.forGrade(7).map((x) => KL.mastery.state(KL.store.active(), x)));
   if (allSt.some((x) => x !== 'passed' && x !== 'mastered')) find('Major', 'map', 'g7-end', vp, 'after all grade-7 lessons some node is not passed: ' + allSt.join(','));
   await page.click('[data-nav="map"]'); await page.waitForSelector('.map-node');
   await hashTo(page, '#/map/all'); await page.waitForSelector('.map-node');
   const allN = await page.locator('.map-node').count();
-  if (allN !== 16) find('Major', 'map', 'all-grades', vp, 'all-grades map shows ' + allN + ' nodes');
+  if (allN !== order.all) find('Major', 'map', 'all-grades', vp, 'all-grades map shows ' + allN + ' nodes, expected ' + order.all);
   await audit(page, 'map', 'all-grades', vp, 'both', true, 'map-all');
   /* review across many lessons */
   await reviewFlow(s, vp, 'g7');
@@ -444,7 +444,7 @@ async function mainPass(vp) {
   await mapChecks(s, vp, 3, 'g3-start');
   await mapLocked(s, vp);
   await hashTo(page, '#/home');
-  okLessons += await chain(s, 3, P3_ORDER, vp);
+  okLessons += await chain(s, 3, order.p3, vp);
   await mapChecks(s, vp, 3, 'g3-end');
   const iso2 = await page.evaluate(() => { const p3 = KL.store.state.profiles.p3, p7 = KL.store.state.profiles.p7; return { bad3: Object.keys(p3.lessons).filter((x) => KL.nodes[x].grade !== 3), bad7: Object.keys(p7.lessons).filter((x) => KL.nodes[x].grade !== 7) }; });
   if (iso2.bad3.length || iso2.bad7.length) find('Blocker', 'profiles', 'isolation', vp, 'cross-grade progress: ' + JSON.stringify(iso2));
@@ -638,6 +638,11 @@ function pre() {
       if (ONLY && ONLY !== vp) continue;
       if (!want('main')) continue;
       try { await mainPass(vp); } catch (e) { find('Blocker', 'run', 'main-pass', vp, 'main pass crashed: ' + unwrap(e) + ' :: ' + String(e.stack || '').split('\n')[1]); }
+    }
+    for (const vp of ['desktop', 'phone']) {
+      if (!want('semester') || (ONLY && ONLY !== vp)) continue;
+      try { await semesterFlow(vp); log('Semester review passed @' + vp); }
+      catch (e) { find('Blocker', 'run', 'semester-flow', vp, unwrap(e)); }
     }
     if (want('score') && (!ONLY || ONLY === 'desktop')) { try { await scoreFlow('desktop'); } catch (e) { find('Blocker', 'run', 'score-flow', 'desktop', unwrap(e)); } }
     if (want('score') && (!ONLY || ONLY === 'phone')) { try { await scoreFlow('phone'); } catch (e) { find('Blocker', 'run', 'score-flow', 'phone', unwrap(e)); } }

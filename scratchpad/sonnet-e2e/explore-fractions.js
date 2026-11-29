@@ -1,0 +1,22 @@
+const assert = require('assert');
+module.exports = ({ pick, waitTask, checked, shot }) => async (page) => {
+  assert.equal(await checked(page, 'equal'), false);
+  await pick(page, 'parts', 3);
+  await page.click('[data-role="piece"][data-index="0"]'); await waitTask(page, 'equal');
+  assert.match(await page.locator('[data-role="msg"]').innerText(), /một phần ba|one third/);
+  await pick(page, 'shape', 'circle');
+  await page.click('[data-role="piece"][data-index="1"]');
+  await pick(page, 'kind', 'uneven');
+  await page.click('[data-role="piece"][data-index="0"]'); await waitTask(page, 'uneven');
+  assert.match(await page.locator('[data-role="msg"]').innerText(), /không bằng nhau|not equal/);
+  await shot(page, 'm3-fractions-explore-state-uneven');
+  await pick(page, 'view', 'compare');
+  await pick(page, 'den-a', 2); await pick(page, 'den-b', 8); await waitTask(page, 'compare');
+  assert.match(await page.locator('[data-role="cmp-msg"]').innerText(), /to hơn|bigger/);
+  await pick(page, 'view', 'group');
+  await pick(page, 'total', 8); await pick(page, 'gparts', 3);
+  assert.equal(await checked(page, 'group'), false);
+  await pick(page, 'total', 12); await waitTask(page, 'group');
+  assert.match(await page.locator('[data-role="grp-out"]').innerText(), /4/);
+  await pick(page, 'view', 'one'); await pick(page, 'kind', 'equal'); await pick(page, 'shape', 'bar');
+};

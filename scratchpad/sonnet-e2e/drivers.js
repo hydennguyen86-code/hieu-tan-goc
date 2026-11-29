@@ -308,4 +308,27 @@ D['p7-friction'] = async function (page) {
   await pick(page, 'wheels', 'true'); await setPull(1); await waitTask(page, 'wheels');
   await page.click('[data-role="stop"]');
 };
+D['p7-magnet'] = async (page) => {
+    const click = (role, value) => page.locator('button[data-role="' + role + '"][data-value="' + value + '"]').click();
+    await click('flip-pole', 'flip');
+    await click('gap', 'near');
+    await click('mode', 'field');
+    const probes = page.locator('button[data-role="probe"]');
+    for (let i = 0; i < 3; i++) await probes.nth(i).click();
+    await click('flip-field', 'flip');
+  };
+D['p7-sound-reflection'] = async (page) => {
+    await page.locator('[data-role="echo-distance"][data-value="30"]').click();
+    await page.locator('[data-role="echo-surface"][data-value="panel"]').click();
+  };
+D['p7-light-shadow'] = async (page) => {
+    await page.locator('[data-role="light-source"][data-value="wide"]').click();
+    await page.locator('[data-role="shadow-screen"][data-value="near"]').click();
+  };
+D['m3-data-tables'] = async (page) => {
+    for (const [fruit, time] of [['apple', 0], ['banana', 0], ['banana', 1]]) {
+      await page.locator('[data-role="data-cell"][data-fruit="' + fruit + '"][data-time="' + time + '"]').click();
+    }
+    await page.locator('[data-role="data-total"][data-time="1"]').click();
+  };
 module.exports = D;
