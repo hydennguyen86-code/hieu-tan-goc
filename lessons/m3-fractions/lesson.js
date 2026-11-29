@@ -217,11 +217,11 @@
             explain: q('Cần đủ hai điều: đúng số phần và các phần bằng nhau.', 'You need two things: the right number of pieces, and equal pieces.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Lan cắt bánh thành 3 phần: một phần to, hai phần bé. Lan nói: “Tớ lấy một phần ba cái bánh.” Lan sai ở đâu?', 'Lan cuts a cake into 3 pieces: one big, two small. She says: “I take one third of the cake.” What is wrong?'),
+            prompt: q('Lan cắt bánh thành 3 phần: một phần to, hai phần bé bằng nhau. Lan lấy phần to nhất và nói: “Tớ lấy một phần ba cái bánh.” Lan sai ở đâu?', 'Lan cuts a cake into 3 pieces: one big and two equal small ones. She takes the biggest piece and says: “I take one third of the cake.” What is wrong?'),
             options: [
               { text: q('Các phần không bằng nhau nên không gọi là một phần ba', 'The pieces are not equal, so it is not one third'), correct: true, feedback: q('Đúng! Phải cắt 3 phần bằng nhau.', 'Yes! The 3 pieces must be equal.') },
               { text: q('Lan phải cắt 4 phần', 'Lan must cut 4 pieces'), feedback: q('Số phần là 3 thì tên là “ba”. Chỗ sai là các phần to nhỏ khác nhau.', 'With 3 pieces the name is “third”. What is wrong is that the pieces differ in size.') },
-              { text: q('Lan không sai gì cả', 'Nothing is wrong'), feedback: q('Các phần to nhỏ khác nhau. Nếu Lan lấy phần to thì được nhiều hơn một phần ba thật; lấy phần bé thì được ít hơn.', 'The pieces differ in size. If Lan took the big one she got more than a real third; a small one is less.') }
+              { text: q('Lan không sai gì cả', 'Nothing is wrong'), feedback: q('Các phần to nhỏ khác nhau. Con thử so phần to nhất với một phần của cách cắt 3 phần bằng nhau xem.', 'The pieces differ in size. Compare the biggest piece with one piece of an equal 3-way cut.') }
             ],
             explain: q('“Bằng nhau” là điều kiện bắt buộc.', '“Equal” is a must.') },
 
@@ -258,7 +258,7 @@
             prompt: q('Muốn tìm 1/4 của 8 viên kẹo, ta làm phép tính nào?', 'To find 1/4 of 8 candies, which calculation do we do?'),
             options: [
               { text: q('8 : 4', '8 ÷ 4'), correct: true, feedback: q('Đúng! Chia 8 viên thành 4 nhóm bằng nhau: mỗi nhóm 2 viên.', 'Yes! Split 8 candies into 4 equal groups: 2 in each.') },
-              { text: q('4 : 8', '4 ÷ 8'), feedback: q('Bài trước ta đã biết: đổi chỗ trong phép chia thì không được. Ta chia 8 cho 4.', 'We learned last time: we cannot swap in a division. We divide 8 by 4.') },
+              { text: q('4 : 8', '4 ÷ 8'), feedback: q('Đổi chỗ trong phép chia thì không được. Con nghĩ xem: ta chia số kẹo cho số nhóm, hay số nhóm cho số kẹo?', 'We cannot swap in a division. Think: do we divide the candies by the groups, or the groups by the candies?') },
               { text: q('8 × 4', '8 × 4'), feedback: q('Nhân sẽ làm số to lên 32. Mà 1/4 của 8 phải bé hơn 8.', 'Multiplying gives 32. But 1/4 of 8 must be smaller than 8.') }
             ],
             explain: q('Một phần mấy của một nhóm là phép chia.', 'One part of a group is a division.') },
@@ -303,16 +303,16 @@
             prompt: q('Mai có một cái bánh TO, Nam có một cái bánh BÉ. Mỗi bạn ăn một nửa cái bánh của mình. Ai ăn nhiều bánh hơn?', 'Mai has a BIG cake and Nam has a SMALL cake. Each eats half of their own cake. Who eats more cake?'),
             options: [
               { text: q('Mai, vì một nửa của bánh to thì to hơn', 'Mai, because half of a big cake is bigger'), correct: true, feedback: q('Đúng! “Một nửa” phụ thuộc vào cái bánh gốc. Cái gốc to thì một nửa cũng to.', 'Yes! “Half” depends on the whole. A big whole has a big half.') },
-              { text: q('Bằng nhau, vì cùng là một nửa', 'The same, because both are half'), feedback: q('Cùng là 1/2 nhưng hai cái bánh to nhỏ khác nhau. Một nửa của bánh to thì to hơn.', 'Both are 1/2 but the cakes differ in size. Half of a big cake is bigger.') },
+              { text: q('Bằng nhau, vì cùng là một nửa', 'The same, because both are half'), feedback: q('Cùng là 1/2 nhưng hai cái bánh to nhỏ khác nhau. Con thử vẽ hai cái bánh đó rồi tô một nửa mỗi cái xem.', 'Both are 1/2 but the cakes differ in size. Try drawing both cakes and colouring half of each.') },
               { text: q('Nam, vì bánh bé nên dễ ăn hết', 'Nam, because a small cake is easy to finish'), feedback: q('Nam ăn một nửa bánh bé, được ít hơn một nửa bánh to.', 'Nam eats half of a small cake, which is less than half of a big cake.') }
             ],
-            explain: q('So sánh các phần chỉ đúng khi cái bánh gốc bằng nhau.', 'Comparing pieces works only when the wholes are equal.') },
+            explain: q('Chỉ nhìn phân số thì chưa biết miếng nào to hơn nếu hai cái bánh khác cỡ. Muốn so bằng phân số, hai cái bánh gốc phải bằng nhau.', 'If the cakes differ in size, the fractions alone do not tell which piece is bigger. To compare by fraction, the wholes must be equal.') },
 
           { id: 'a-group', type: 'mcq', kind: 'real-world',
             prompt: q('18 cái kẹo chia đều cho 3 bạn. Mỗi bạn được 1/3 số kẹo. Đó là mấy cái kẹo?', '18 candies are shared equally among 3 friends. Each gets 1/3 of them. How many candies is that?'),
             options: [
               { text: q('6 cái', '6 candies'), correct: true, feedback: q('Đúng! 18 : 3 = 6.', 'Yes! 18 ÷ 3 = 6.') },
-              { text: q('3 cái', '3 candies'), feedback: q('3 là số bạn. Mỗi bạn được 18 : 3.', '3 is the number of friends. Each gets 18 ÷ 3.') },
+              { text: q('3 cái', '3 candies'), feedback: q('3 là số bạn, không phải số kẹo mỗi bạn. Con thử chia số kẹo cho số bạn xem.', '3 is the number of friends, not the candies each gets. Try dividing the candies by the number of friends.') },
               { text: q('15 cái', '15 candies'), feedback: q('15 là 18 trừ 3. Ta không trừ, ta chia.', '15 is 18 minus 3. We do not subtract, we divide.') }
             ],
             explain: q('1/3 của 18 = 18 : 3 = 6.', '1/3 of 18 = 18 ÷ 3 = 6.') }
@@ -337,7 +337,7 @@
           { id: 'link-div', front: q('Một phần mấy của một nhóm nối với phép tính nào?', 'Which operation connects to one part of a group?'),
             back: q('Phép chia. 1/4 của 8 = 8 : 4.', 'Division. 1/4 of 8 = 8 ÷ 4.') },
           { id: 'whole', front: q('Nửa cái bánh to và nửa cái bánh bé có bằng nhau không?', 'Are half of a big cake and half of a small cake equal?'),
-            back: q('Không. Phải cùng một cái bánh gốc thì mới so sánh được.', 'No. The wholes must be the same size to compare.') }
+            back: q('Không. Bánh khác cỡ thì chỉ nhìn phân số chưa biết miếng nào to hơn; phải biết cỡ hai cái bánh gốc.', 'No. With different-sized cakes the fractions alone do not tell which piece is bigger; you need the size of both wholes.') }
         ]
       }
     }
