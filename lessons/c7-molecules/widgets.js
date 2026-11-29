@@ -367,8 +367,8 @@
       done.hidden = false;
       var m = model.mass(caseId), vi, en;
       if (c.kind === 'ionic') {
-        vi = 'Xong! ' + st.atoms.map(function (a, i) { return ionName(st, i); }).join(' và ') + ' đều bền và trái dấu nên hút nhau: **liên kết ion**. Muối ăn rắn là cả một mạng gồm rất nhiều ion như thế. Khối lượng ' + c.formula + ': ' + num(m, 'vi') + ' amu.';
-        en = 'Done! ' + st.atoms.map(function (a, i) { return ionName(st, i); }).join(' and ') + ' are both stable and oppositely charged, so they attract: an **ionic bond**. Solid salt is a whole lattice of such ions. Mass of ' + c.formula + ': ' + num(m, 'en') + ' amu.';
+        vi = 'Xong! ' + st.atoms.map(function (a, i) { return ionName(st, i); }).join(' và ') + ' đều bền và trái dấu nên hút nhau: **liên kết ion**. ' + (c.id === 'nacl' ? 'Muối ăn rắn' : 'Chất ion rắn') + ' là cả một mạng gồm rất nhiều ion như thế. Khối lượng ' + c.formula + ': ' + num(m, 'vi') + ' amu.';
+        en = 'Done! ' + st.atoms.map(function (a, i) { return ionName(st, i); }).join(' and ') + ' are both stable and oppositely charged, so they attract: an **ionic bond**. ' + (c.id === 'nacl' ? 'Solid table salt' : 'A solid ionic substance') + ' is a whole lattice of such ions. Mass of ' + c.formula + ': ' + num(m, 'en') + ' amu.';
       } else {
         vi = 'Xong! Mọi nguyên tử đều bền nhờ ' + status.pairs + ' cặp electron dùng chung: **liên kết cộng hoá trị**. ' + c.formula + ' (' + c.name.vi + ') là ' + (c.substance === 'element' ? 'đơn chất' : 'hợp chất') + ', khối lượng phân tử ' + num(m, 'vi') + ' amu.';
         en = 'Done! Every atom is stable thanks to ' + status.pairs + ' shared electron pair' + (status.pairs > 1 ? 's' : '') + ': **covalent bonds**. ' + c.formula + ' (' + c.name.en + ') is ' + (c.substance === 'element' ? 'an element (one kind of atom)' : 'a compound') + ', molecular mass ' + num(m, 'en') + ' amu.';
