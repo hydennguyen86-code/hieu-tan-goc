@@ -155,7 +155,7 @@ async function playLesson(s, id, vp, opts) {
   const nWrong = Math.max(1, Math.floor(scored.length * 0.25));
   const wrong = lesson.steps.practice.questions.slice(0, nWrong).map((q) => q.id);
   const autoTasks = lesson.steps.explore.tasks.filter((t) => t.auto).map((t) => t.id);
-  info.autoTasks = autoTasks; info.autoTicked = [];
+  info.autoTasks = autoTasks; info.autoTicked = info.autoTicked || [];
   let exploreErr = null;
   const t0 = Date.now();
   try {

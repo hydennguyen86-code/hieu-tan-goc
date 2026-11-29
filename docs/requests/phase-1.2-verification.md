@@ -50,3 +50,7 @@ Kết quả `full.js` gốc qua 16/16 bài ở mỗi cỡ màn hình, không có
 - Các ảnh trong `docs/screenshots/` có tên ID bài, `explore` hoặc `summary`, và cỡ `desktop`. Đã mở xem cả hai loại cho từng bài mới. Không dùng video ID chưa xác minh. Chưa kiểm trên Safari/Edge, chưa đo AA toàn giao diện bằng công cụ, chưa kết nối hai máy thật qua Tailscale.
 
 `full.js` trên bản 20 bài trước khi đưa giao diện điện thoại vào đã kết thúc sau 643 giây. Qua 16 bài cũ trên mỗi cỡ màn hình, 0 Blocker, 7 Major, 250 Minor. Sáu Major do kỳ vọng danh sách 16 bài cố định, một do bản đồ toàn bộ cuộn 3 px ở 390 px. Bản giao diện điện thoại sau đó kiểm riêng trang chủ, toàn bộ bản đồ và bài học ở 320, 390, 430 và 1280 px. Cả bốn cỡ không cuộn ngang toàn trang và không có lỗi JavaScript. Ảnh điện thoại đã mở xem. Origin có 7 ca qua, tổng hợp Ollama có 3 ca qua bằng mô phỏng phản hồi. Chưa chạy với Ollama thật trên Max1.
+
+## QA cập nhật
+
+Full chạy theo thứ tự manifest, có driver cho cả bốn bài giai đoạn 1.2 và thêm luồng đề ôn. Một lượt đầy đủ qua 20/20 bài ở desktop và 20/20 ở kích thước điện thoại, không có Blocker hoặc Major, thoát mã 0 (780 giây). Luồng đề ôn, điểm/mastery và trang Bố mẹ đều qua trên hai cỡ màn hình. Còn 268 Minor, trong đó 266 lượt ghi nhận hình tĩnh vượt khung hiển thị hoặc được đặt trong vùng cuộn. Báo cáo tổng số nhiệm vụ tự đánh dấu đã được chỉnh sau lượt chạy để cộng cả hai cỡ màn hình.
