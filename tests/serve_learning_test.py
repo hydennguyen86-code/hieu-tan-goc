@@ -115,6 +115,31 @@ class HostedRequests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/api/gold")[0], 404)
         self.assertEqual(self.request("GET", "/")[0], 200)
 
+    def test_progress_handoff_conflict_and_scoped_access(self):
+        self.server.relay = origin.HostedRelay(self.config)
+        child = {"Authorization": "Bearer " + self.tokens["p3"], "Origin": ORIGIN,
+                 "Content-Type": "application/json"}
+        parent = {"Authorization": "Bearer " + self.tokens["parent"], "Origin": ORIGIN}
+        path = "/api/progress/p3"
+        profile = {field: cls() for field, cls in origin.PROFILE_FIELDS.items()}
+        summary = {"id": "p3", "target": 3, "days": {}}
+        payload = {"revision": 0, "profile": profile, "summary": summary}
+        self.assertEqual(self.request("GET", path, parent)[0], 401)
+        self.assertEqual(self.request("GET", "/api/progress/p7", child)[0], 401)
+        self.assertEqual(self.request("PUT", path, {**child, "Origin": "https://other.example.com"}, json.dumps(payload))[0], 403)
+        self.assertEqual(self.request("PUT", path, child, json.dumps(payload))[0], 200)
+        self.assertEqual(self.request("PUT", path, child, json.dumps(payload))[0], 200)
+        profile["lessons"]["m3-data-tables"] = {"stepsDone": ["hook"]}
+        self.assertEqual(self.request("PUT", path, child, json.dumps(payload))[0], 409)
+        payload["revision"] = 1
+        self.assertEqual(self.request("PUT", path, child, json.dumps(payload))[0], 200)
+        self.server.relay = origin.HostedRelay(self.config)
+        status, _, body = self.request("GET", path, child)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body), {"revision": 2, "profile": profile})
+        self.server.relay.put("p3", {**summary, "target": 5})
+        self.assertEqual(self.server.relay.get()["profiles"], [summary])
+
     def test_analysis_requires_parent_token_and_exact_origin(self):
         self.server.model = "local:model"
         self.server.analysis_lock = threading.Lock()

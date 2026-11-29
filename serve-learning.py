@@ -6,6 +6,7 @@ import json
 import importlib.util
 import re
 import threading
+from datetime import datetime, timezone
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -31,6 +32,56 @@ CONTENT_TYPES = {
     ".js": "text/javascript; charset=utf-8",
 }
 GOLD_PATHS = {gold.SUMMARY_PATH, *gold.PROFILE_PATHS}
+PROGRESS_PATHS = {"/api/progress/" + profile: profile for profile in gold.PROFILES}
+PROFILE_FIELDS = {
+    "unlockAll": bool, "lessons": dict, "cards": dict, "days": dict, "log": list,
+    "guard": dict, "mistakes": list, "badges": dict, "pending": dict, "drill": dict,
+}
+PROGRESS_LIMIT = 1024 * 1024
+
+
+class HostedRelay(gold.GoldRelay):
+    def __init__(self, config_path):
+        super().__init__(config_path)
+        self.progress_path = config_path.with_name(config_path.name + ".progress")
+        self.progress = json.loads(self.progress_path.read_text(encoding="utf-8")) if self.progress_path.exists() else {}
+
+    def get_progress(self, profile):
+        with self.lock:
+            return self.progress.get(profile, {"revision": 0, "profile": None})
+
+    def save_progress(self, profile, payload):
+        if (not isinstance(payload, dict) or payload.keys() != {"revision", "profile", "summary"}
+            or type(payload["revision"]) is not int or payload["revision"] < 0
+            or not isinstance(payload["profile"], dict) or payload["profile"].keys() != PROFILE_FIELDS.keys()
+            or any(type(payload["profile"][key]) is not expected for key, expected in PROFILE_FIELDS.items())):
+            raise ValueError("Invalid progress")
+        gold.validate_snapshot(profile, payload["summary"])
+        with self.lock:
+            previous = self.progress.get(profile, {"revision": 0})
+            if previous.get("profile") == payload["profile"] and previous.get("snapshot") == payload["summary"]:
+                return previous
+            if payload["revision"] != previous["revision"]:
+                return None
+            record = {"revision": previous["revision"] + 1, "profile": payload["profile"],
+                      "snapshot": payload["summary"], "updatedAt": datetime.now(timezone.utc).isoformat()}
+            records = {**self.progress, profile: record}
+            gold.write_private_json(self.progress_path, records)
+            self.progress = records
+            return record
+
+    def get(self, profile_id=None):
+        with self.lock:
+            records = {**self.records, **self.progress}
+            if profile_id:
+                row = records.get(profile_id)
+                return {key: row[key] for key in ("snapshot", "updatedAt")} if row else None
+            return {"profiles": [records[key]["snapshot"] for key in gold.PROFILES if key in records],
+                    "updatedAt": {key: row["updatedAt"] for key, row in records.items()}}
+
+
+def reject_constant(value):
+    raise ValueError("Invalid JSON constant")
 
 
 def public_origin(value):
@@ -68,7 +119,9 @@ def asset_path(root, request_target):
 
 class LearningHandler(gold.GoldHandler):
     def do_GET(self):
-        if self.path.partition("?")[0] in GOLD_PATHS:
+        if self.path in PROGRESS_PATHS:
+            self.progress_route()
+        elif self.path.partition("?")[0] in GOLD_PATHS:
             self.gold_route()
         else:
             self.serve_asset()
@@ -77,7 +130,51 @@ class LearningHandler(gold.GoldHandler):
         self.serve_asset()
 
     def do_PUT(self):
-        self.gold_route()
+        if self.path in PROGRESS_PATHS:
+            self.progress_route()
+        else:
+            self.gold_route()
+
+    def progress_route(self):
+        relay = self.server.relay
+        profile = PROGRESS_PATHS[self.path]
+        if not relay:
+            self.respond(404, {"error": "Progress not configured"})
+            return
+        origins = self.headers.get_all("Origin", [])
+        if (not self.server.public_origin or (origins and origins != [self.server.public_origin])
+            or self.headers.get("Sec-Fetch-Site") not in (None, "same-origin")
+            or (self.command == "PUT" and origins != [self.server.public_origin])):
+            self.respond(403, {"error": "Origin refused"})
+            return
+        if not relay.authorized(self.headers.get("Authorization"), profile):
+            self.respond(401, {"error": "Unauthorized"})
+            return
+        if self.command == "GET":
+            record = relay.get_progress(profile)
+            self.respond(200, {key: record[key] for key in ("revision", "profile")})
+            return
+        lengths = self.headers.get_all("Content-Length", [])
+        if (len(lengths) != 1 or not re.fullmatch(r"[0-9]{1,12}", lengths[0])
+            or self.headers.get("Transfer-Encoding") or self.headers.get_content_type() != "application/json"):
+            self.respond(400, {"error": "Invalid body"})
+            return
+        length = int(lengths[0])
+        if length > PROGRESS_LIMIT:
+            self.respond(413, {"error": "Progress too large"})
+            return
+        try:
+            payload = json.loads(self.rfile.read(length), parse_constant=reject_constant)
+            record = relay.save_progress(profile, payload)
+        except (ValueError, RecursionError, TimeoutError):
+            self.respond(400, {"error": "Invalid progress"})
+        except OSError:
+            self.respond(503, {"error": "Could not save progress"})
+        else:
+            if record is None:
+                self.respond(409, {"error": "Progress changed on another device"})
+            else:
+                self.respond(200, {"revision": record["revision"]})
 
     def do_OPTIONS(self):
         self.send_error(405)
@@ -178,7 +275,7 @@ def provider_settings(path):
 def create_server(port=8875, *, root=APP_ROOT, origin=None, gold_config=DEFAULT_GOLD_CONFIG, model=None, providers=None):
     relay = None
     if gold_config and gold_config.is_file():
-        relay = gold.GoldRelay(gold_config)
+        relay = HostedRelay(gold_config)
     server = ThreadingHTTPServer(("127.0.0.1", port), LearningHandler)
     server.app_root = root.resolve()
     server.public_origin = origin

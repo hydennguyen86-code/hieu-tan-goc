@@ -42,3 +42,15 @@ API Ollama chỉ cần nghe tại `127.0.0.1:11434`. Cloudflare Tunnel trỏ và
 Trang Bố mẹ → Huy chương Vàng → Tổng kết từ các máy có bộ chọn dịch vụ AI. Mặc định là Claude API. Ollama dùng đối số `--model` như trên. Hai dịch vụ API dùng tệp cấu hình riêng trên máy chủ, mặc định `~/.config/hieu-tan-goc/ai-providers.json`, quyền `0600`. Có thể cấu hình một hoặc cả hai khối `claude` và `openrouter`. Mỗi khối chứa chuỗi `model` (mã model tại nhà cung cấp) và `api_key` (thông tin xác thực chỉ lưu trên máy chủ). Với OpenRouter, chọn model hỗ trợ JSON Schema và endpoint cho phép tắt thu thập dữ liệu. Sau khi cấu hình, nạp lại LaunchAgent Smartlearn. Cấu hình Gold và mã Bố mẹ vẫn cần để lấy dữ liệu.
 
 Chỉ khi bố mẹ bấm tổng hợp, máy chủ mới gửi số liệu bảy ngày gồm lớp, số ngày hoạt động, huy chương, lượt ôn và mục tiêu sang dịch vụ đã chọn. [Claude API](https://platform.claude.com/docs/en/api/messages) · [OpenRouter](https://learn.openrouter.ai/courses/first-request/make-a-request)
+
+## Học tiếp trên máy khác
+
+Mỗi trình duyệt định cấu hình một hồ sơ. Trên Mac và điện thoại, vào **Bố mẹ → Huy chương Vàng → Tổng kết từ các máy**. Giữ địa chỉ của Smartlearn, chọn cùng hồ sơ và lưu cùng mã thiết bị của bé. Mã Bố mẹ chỉ dùng để đọc thống kê. Mã này không cấp quyền tải hồ sơ học.
+
+1. Học xong trên máy A, về trang chủ, phần **Học tiếp trên máy khác**, bấm **Gửi tiến độ**.
+2. Trước khi học trên máy B, chọn cùng hồ sơ, về trang chủ và bấm **Nhận tiến độ**.
+3. Khi đổi chiều, gửi từ máy B trước. Nếu máy A đã thay đổi đồng thời, nút gửi báo xung đột và hai bản vẫn được giữ. Khi chọn nhận và xác nhận thay bản đang học, app để lại bản dự phòng ngay trên trình duyệt. Có thể bấm **Tải bản trước khi nhận** để giữ một tệp riêng.
+
+Lần đầu, chọn máy đang có tiến độ đầy đủ nhất để gửi. Tiến độ trước đây khi mở bằng file:// nằm ở nơi khác, có thể chuyển vào web bằng chức năng xuất và nhập JSON trước khi gửi. App chuyển từng hồ sơ gồm bài, thẻ ôn, lỗi và huy chương. Tên, PIN và cài đặt AI ở nơi cũ. Sau lần gửi thành công đầu tiên, trang Bố mẹ dùng tổng kết đi kèm bản tiến độ đã gửi. App không tự hợp nhất hai lượt học song song.
+
+Dữ liệu của hai hồ sơ nằm trong `gold-relay.json.progress`, cạnh cấu hình Gold trên máy chủ. Sao lưu tệp này khi sao lưu máy chủ. App yêu cầu mã thiết bị tương ứng cho cả đọc lẫn ghi.
