@@ -95,9 +95,9 @@
   var figRecogC = svgOf(tf({ gamma: 70, tilt: 0, rot: 180, marks: [{ k: 3, color: TEAL, text: 'x' }, { k: 6, color: TEAL, text: 'y' }] }));
   var figConnect = svgOf(tf({ gamma: 65, tilt: 0, marks: [{ k: 1, color: BLUE, text: '65°' }, { k: 6, color: ORANGE, text: '?' }] }) +
     cap(310, 'a // b', 'a // b', GREEN));
-  var figCompute = svgOf(tf({ gamma: 72, tilt: 3, marks: [{ k: 3, color: BLUE, text: '72°' }, { k: 5, color: ORANGE, text: '75°' }] }));
+  var figCompute = svgOf(tf({ gamma: 72, tilt: -3, marks: [{ k: 3, color: BLUE, text: '72°' }, { k: 5, color: ORANGE, text: '75°' }] }));
   var figRail = svgOf(tf({ gamma: 88, tilt: -2, marks: [{ k: 1, color: BLUE, text: '88°' }, { k: 5, color: ORANGE, text: '90°' }] }) +
-    cap(310, 'hai thanh ray a, b và thanh chắn c', 'two rails a, b and a cross sleeper c', MUTED));
+    cap(310, 'hai thanh ray a, b và thanh tà vẹt c', 'two rails a, b and a cross sleeper c', MUTED));
   var figShelf = svgOf(tf({ gamma: 50, tilt: 0, marks: [{ k: 3, color: BLUE, text: '50°' }, { k: 5, color: ORANGE, text: '?' }] }) +
     cap(310, 'kệ sách: hai thanh ngang song song', 'bookshelf: two parallel shelves', MUTED));
 
@@ -105,10 +105,10 @@
   var figMap = (function () {
     var s = '<svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="480" fill="#f8fafc"/>';
     s += T(380, 28, 'MỘT ĐƯỜNG CẮT HAI ĐƯỜNG: TÁM GÓC, GỌI TÊN THEO VỊ TRÍ', 'ONE LINE CUTS TWO LINES: EIGHT ANGLES, NAMED BY POSITION', { size: 17, weight: 800, fill: '#4c1d95' });
-    s += '<g transform="translate(240,50) scale(0.45)">' + tf({ gamma: 62, tilt: 0, marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }, { k: 1, color: ORANGE, text: '1' }, { k: 7, color: ORANGE, text: '7' }] }) + '</g>';
-    s += box(20, 200, 350, 130, '#ffffff', BLUE) + T(195, 226, 'So le trong (chữ Z)', 'Alternate interior (Z)', { size: 16, weight: 800, fill: INK });
+    s += '<g transform="translate(240,50) scale(0.45)">' + tf({ gamma: 62, tilt: 0, marks: [{ k: 4, color: BLUE, text: '4' }, { k: 6, color: BLUE, text: '6' }, { k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }] }) + '</g>';
+    s += box(20, 200, 350, 130, '#ffffff', BLUE) + T(195, 226, 'So le trong (chữ Z): cặp 4 và 6', 'Alternate interior (Z): pair 4 and 6', { size: 15, weight: 800, fill: INK });
     s += T(195, 262, '"trong": giữa a và b', '"interior": between a and b', { size: 13, fill: INK }) + T(195, 296, '"so le": hai phía khác nhau của c', '"alternate": opposite sides of c', { size: 13, fill: INK });
-    s += box(390, 200, 350, 130, '#ffffff', ORANGE) + T(565, 226, 'Đồng vị (chữ F)', 'Corresponding (F)', { size: 16, weight: 800, fill: INK });
+    s += box(390, 200, 350, 130, '#ffffff', ORANGE) + T(565, 226, 'Đồng vị (chữ F): cặp 1 và 5', 'Corresponding (F): pair 1 and 5', { size: 15, weight: 800, fill: INK });
     s += T(565, 262, 'cùng vị trí ở hai chỗ cắt', 'same position at the two crossings', { size: 13, fill: INK }) + T(565, 296, 'ví dụ cùng ở phía trên bên phải', 'for example both upper right', { size: 13, fill: INK });
     s += box(20, 346, 350, 122, '#ecfdf5', GREEN) + T(195, 372, 'TÍNH CHẤT: a // b  ⇒  góc bằng nhau', 'PROPERTY: a // b  ⇒  angles equal', { size: 14.5, weight: 800, fill: '#14532d' });
     s += T(195, 408, 'so le trong bằng nhau, đồng vị bằng nhau', 'alternate and corresponding angles equal', { size: 12.5, fill: INK }) + T(195, 442, 'trong cùng phía: tổng 180°', 'co-interior: sum 180°', { size: 12.5, fill: INK });
@@ -131,7 +131,7 @@
       { vi: 'góc trong cùng phía', en: 'co-interior (same-side interior) angles', note: { vi: 'ở giữa hai đường, cùng một phía của cát tuyến', en: 'between the two lines, on the same side of the transversal' } },
       { vi: 'tiên đề Euclid', en: 'parallel postulate', note: { vi: 'qua một điểm ngoài đường thẳng chỉ có một đường song song', en: 'through a point off a line there is exactly one parallel' } },
       { vi: 'tính chất', en: 'property', note: { vi: 'đã biết song song, suy ra góc bằng nhau', en: 'we know the lines are parallel and conclude the angles' } },
-      { vi: 'dấu hiệu nhận biết', en: 'test (criterion)', note: { vi: 'thấy góc bằng nhau, kết luận song song', en: 'we see equal angles and conclude the lines are parallel' } },
+      { vi: 'dấu hiệu nhận biết', en: 'test (criterion)', note: { vi: 'thấy một cặp so le trong (hoặc đồng vị) bằng nhau, kết luận song song', en: 'we see one equal alternate (or corresponding) pair and conclude the lines are parallel' } },
       { vi: 'góc đối đỉnh', en: 'vertical angles' }
     ],
 
@@ -220,7 +220,7 @@
             { vi: 'Giả sử ta đo thấy ∠5 = ∠1. Khi đó b và b\' cùng đi qua Q và cùng tạo với tia Qc một góc như nhau, cùng phía.', en: 'Suppose we measure ∠5 = ∠1. Then b and b\' both pass through Q and make the same angle with ray Qc, on the same side.' },
             { vi: 'Chỉ có một đường qua Q tạo với tia Qc góc như vậy, nên b trùng b\', tức b // a.', en: 'Only one line through Q makes that angle with ray Qc, so b is b\', that is, b // a.' }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Song song là nhìn trong hình thấy chúng không cắt nhau."** Không. Hai đường lệch 1° trông như song song trong hình, nhưng kéo dài đủ xa thì cắt nhau (con đã thấy khi bấm "Thu xa"). **Song song** nghĩa là không bao giờ cắt nhau, và ta chỉ biết điều đó nhờ lập luận hoặc dấu hiệu góc.', en: '**"Parallel means they do not seem to meet in the picture."** No. Two lines 1° apart look parallel in a drawing but meet if extended far enough (you saw this with "Zoom out"). **Parallel** means never meeting, and we know that only from an argument or an angle test.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Song song là nhìn trong hình thấy chúng không cắt nhau."** Không. Hai đường lệch nhau chừng 10° trông vẫn gần như song song trong hình, nhưng bấm "Thu xa" sẽ thấy chúng cắt nhau; lệch ít hơn nữa thì mắt càng khó thấy. **Song song** nghĩa là không bao giờ cắt nhau, và ta chỉ biết điều đó nhờ lập luận hoặc dấu hiệu góc.', en: '**"Parallel means they do not seem to meet in the picture."** No. Two lines about 10° apart still look almost parallel in a drawing, but press "Zoom out" and you see them meet; with an even smaller tilt the eye notices less. **Parallel** means never meeting, and we know that only from an argument or an angle test.' } },
           { type: 'check', question: { id: 'c-sign', type: 'mcq',
             prompt: { vi: 'Thợ đo được hai góc so le trong ∠3 = 70° và ∠5 = 70° (dụng cụ chính xác). Kết luận nào đúng?', en: 'A builder measures the alternate interior angles ∠3 = 70° and ∠5 = 70° (with an accurate tool). Which conclusion is correct?' },
             options: [
@@ -263,7 +263,7 @@
             explain: { vi: 'Hỏi lần lượt: có nằm giữa hai đường không (trong)? Có ở hai phía khác nhau của đường cắt không (so le)? Xoay hình không đổi câu trả lời.', en: 'Ask in turn: between the two lines (interior)? On opposite sides of the cutting line (alternate)? Turning the figure does not change the answer.' } },
 
           { id: 'p-recog-f', type: 'mcq', kind: 'explain',
-            figure: { svg: figRecogF, alt: { vi: 'Hình bị lật và có thêm đường nét đứt. Hai góc x và y tô cam: cùng ở phía trên bên trái (sau khi lật) của hai chỗ cắt.', en: 'A flipped figure with a dashed distraction. Angles x and y, shaded orange, are in the same position at the two crossings.' } },
+            figure: { svg: figRecogF, alt: { vi: 'Hình bị lật và có thêm đường nét đứt. Hai góc x và y tô cam: sau khi lật, cả hai cùng ở phía trên bên phải của hai chỗ cắt.', en: 'A flipped figure with a dashed distraction. Angles x and y, shaded orange, are both upper right after the flip, the same position at the two crossings.' } },
             prompt: { vi: 'Hai góc x và y tô cam là cặp góc nào?', en: 'Which kind of pair are the orange angles x and y?' },
             options: [
               { text: { vi: 'Đồng vị', en: 'Corresponding' }, correct: true, feedback: { vi: 'Hai góc cùng vị trí ở hai chỗ cắt, cùng phía của đường cắt: chữ F (lật). Một góc nằm giữa hai đường, một góc nằm phía ngoài.', en: 'The same position at the two crossings, on the same side of the cutting line: an F (flipped). One is between the lines, the other outside.' } },
@@ -278,7 +278,7 @@
               { text: { vi: 'Đề chưa cho a // b. So le trong chỉ bằng nhau khi a // b; "trông song song" không phải bằng chứng.', en: 'The problem does not say a // b. Alternate interior angles are equal only when a // b; "looks parallel" is no evidence.' }, correct: true, feedback: { vi: 'Đúng. Nam dùng tính chất (song song ⇒ góc bằng nhau) khi chưa có điều kiện của nó. Trong thanh trượt, lệch 1° là mắt không thấy mà góc đã khác.', en: 'Right. Nam used the property (parallel ⇒ equal angles) without its condition. With the slider, a 1° tilt is invisible yet the angles already differ.' } },
               { text: { vi: 'Phải là góc đồng vị mới bằng nhau, so le trong thì không.', en: 'Only corresponding angles can be equal; alternate interior angles cannot.' }, feedback: { vi: 'Khi a // b, cả so le trong lẫn đồng vị đều bằng nhau. Lỗi không nằm ở tên góc mà ở điều kiện song song.', en: 'When a // b, both alternate and corresponding angles are equal. The mistake is not the name of the angles but the missing parallel condition.' } },
               { text: { vi: 'Không sai: so le trong luôn bằng nhau.', en: 'Nothing is wrong: alternate interior angles are always equal.' }, feedback: { vi: 'Phản ví dụ: nghiêng b đi 15°, hai góc so le trong lệch nhau 15°. Chúng không "luôn" bằng nhau.', en: 'Counter-example: tilt b by 15° and the alternate interior angles differ by 15°. They are not "always" equal.' } },
-              { text: { vi: 'Sai vì phải tính ∠5 = 180° − 70° = 110°.', en: 'Wrong: it should be ∠5 = 180° − 70° = 110°.' }, feedback: { vi: '110° chỉ đúng với góc kề bù, mà ∠3 và ∠5 không kề nhau (khác đỉnh). Không có cơ sở lấy 180° trừ.', en: '110° would fit a supplementary neighbour, but ∠3 and ∠5 are not neighbours (different vertices). Subtracting from 180° has no basis.' } }
+              { text: { vi: 'Sai vì phải tính ∠5 = 180° − 70° = 110°.', en: 'Wrong: it should be ∠5 = 180° − 70° = 110°.' }, feedback: { vi: '∠5 = 110° có thể xảy ra, nhưng không suy ra được từ đề: ∠3 và ∠5 không kề nhau (khác đỉnh) nên không có cơ sở lấy 180° trừ, mà đề cũng chưa cho a // b.', en: '∠5 = 110° is possible, but it does not follow from the given facts: ∠3 and ∠5 are not neighbours (different vertices), so there is no basis for subtracting from 180°, and a // b is not given either.' } }
             ],
             explain: { vi: 'Luôn hỏi: "Đề có cho a // b không?" Nếu có thì dùng tính chất; nếu muốn chứng minh a // b thì dùng dấu hiệu.', en: 'Always ask: "Is a // b given?" If yes, use the property; if you want to prove a // b, use the test.' } },
 
@@ -315,7 +315,7 @@
             explain: { vi: '75° − 72° = 3°. Hai thanh không song song; kéo dài đủ xa chúng sẽ cắt nhau.', en: '75° − 72° = 3°. The bars are not parallel; extended far enough they will meet.' } },
 
           { id: 'p-multi', type: 'multi', kind: 'explain',
-            prompt: { vi: 'Cho a // b bị c cắt (đánh số như trong bài). Chọn **tất cả** khẳng định đúng.', en: 'Given a // b cut by c (numbered as in the lesson). Choose **all** the true statements.' },
+            prompt: { vi: 'Cho a // b bị c cắt, c không vuông góc với a (đánh số như trong bài). Chọn **tất cả** khẳng định đúng.', en: 'Given a // b cut by c, with c not perpendicular to a (numbered as in the lesson). Choose **all** the true statements.' },
             options: [
               { text: { vi: '∠3 = ∠5 (so le trong)', en: '∠3 = ∠5 (alternate interior)' }, correct: true, feedback: { vi: 'Đúng: a // b nên so le trong bằng nhau.', en: 'True: a // b, so alternate interior angles are equal.' } },
               { text: { vi: '∠2 = ∠6 (đồng vị)', en: '∠2 = ∠6 (corresponding)' }, correct: true, feedback: { vi: 'Đúng: ∠2 và ∠6 cùng vị trí (trên trái) nên bằng nhau.', en: 'True: ∠2 and ∠6 are in the same position (upper left), so they are equal.' } },
@@ -330,10 +330,10 @@
       /* 6 ---------------------------------------------------------------- */
       apply: {
         intro: { vi: 'Hai đường song song có ở khắp nơi: thanh ray, bậc thang, kệ sách, vạch kẻ đường. Hãy dùng đúng chiều của mệnh đề: **tính chất** khi đã biết song song, **dấu hiệu** khi muốn kiểm tra.', en: 'Parallel lines are everywhere: rails, stair steps, shelves, road markings. Use the right direction: the **property** when parallel is known, the **test** when you want to check.' },
-        figure: { svg: figRail, alt: { vi: 'Hai thanh ray a, b gần nằm ngang, thanh chắn c gần thẳng đứng cắt cả hai. Hai góc đồng vị đo được 88° tại P và 90° tại Q.', en: 'Two rails a, b nearly horizontal, and a sleeper c nearly vertical cutting both. The corresponding angles measure 88° at P and 90° at Q.' } },
+        figure: { svg: figRail, alt: { vi: 'Hai thanh ray a, b gần nằm ngang, thanh tà vẹt c gần thẳng đứng cắt cả hai. Hai góc đồng vị đo được 88° tại P và 90° tại Q.', en: 'Two rails a, b nearly horizontal, and a sleeper c nearly vertical cutting both. The corresponding angles measure 88° at P and 90° at Q.' } },
         questions: [
           { id: 'a-rail', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Thợ đặt hai thanh ray a, b và dùng dụng cụ chính xác đo hai góc đồng vị với thanh chắn c: 88° và 90°. Kết luận đúng là gì?', en: 'A worker lays two rails a and b and uses an accurate tool to measure the corresponding angles with the sleeper c: 88° and 90°. What is the right conclusion?' },
+            prompt: { vi: 'Thợ đặt hai thanh ray a, b và dùng dụng cụ chính xác đo hai góc đồng vị với thanh tà vẹt c: 88° và 90°. Kết luận đúng là gì?', en: 'A worker lays two rails a and b and uses an accurate tool to measure the corresponding angles with the sleeper c: 88° and 90°. What is the right conclusion?' },
             options: [
               { text: { vi: 'Hai ray chưa song song (lệch 2°); nếu cứ để vậy, kéo dài đủ xa chúng sẽ cắt nhau, cần chỉnh lại.', en: 'The rails are not parallel (2° off); left like this and extended far enough they would meet, so they need adjusting.' }, correct: true, feedback: { vi: 'Đồng vị không bằng nhau nên a, b không song song. Lệch 2° thì mắt khó thấy nhưng tàu thì "thấy".', en: 'Corresponding angles are not equal, so a and b are not parallel. 2° is hard for the eye, but a train will notice.' } },
               { text: { vi: 'Hai ray song song vì 88° gần bằng 90°.', en: 'The rails are parallel because 88° is close to 90°.' }, feedback: { vi: '"Gần bằng" không phải "bằng". Dấu hiệu song song đòi hỏi hai góc bằng nhau; chỉ cần 1° lệch là hai đường cắt nhau ở đâu đó.', en: '"Nearly equal" is not "equal". The test needs the angles equal; even 1° off and the lines meet somewhere.' } },
@@ -354,11 +354,11 @@
           { id: 'a-eye', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Hai vạch kẻ trên đường "trông" song song. Cách kiểm tra ngắn nhất bằng thước đo góc mà không kéo dài vạch là gì?', en: 'Two painted road lines "look" parallel. What is the shortest way to check with a protractor without extending them?' },
             options: [
-              { text: { vi: 'Vẽ một đường cắt ngang cả hai và so sánh một cặp góc so le trong hoặc đồng vị.', en: 'Draw a line cutting both and compare one pair of alternate interior or corresponding angles.' }, correct: true, feedback: { vi: 'Bằng nhau thì song song, lệch thì không. Một cặp là đủ, không cần kéo dài.', en: 'Equal means parallel; off means not. One pair is enough; no extending needed.' } },
+              { text: { vi: 'Vẽ một đường cắt ngang cả hai, đo cả hai góc của một cặp so le trong (hoặc đồng vị) rồi so sánh.', en: 'Draw a line cutting both, measure both angles of one alternate interior (or corresponding) pair, then compare.' }, correct: true, feedback: { vi: 'Hai góc bằng nhau (trong sai số của thước đo) thì song song; lệch rõ rệt thì không. Chỉ một cặp là đủ, không cần kéo dài.', en: 'Equal within the protractor\'s error means parallel; a clear difference means not. One pair is enough; no extending needed.' } },
               { text: { vi: 'Đứng thật xa nhìn lại xem có cắt nhau không.', en: 'Stand far away and see whether they seem to meet.' }, feedback: { vi: 'Mắt không phân biệt được độ lệch 1° hay 2°, nên cách này không đủ tin cậy.', en: 'The eye cannot tell 1° or 2° off, so this is not reliable.' } },
               { text: { vi: 'Đo khoảng cách giữa hai vạch ở một chỗ; nếu đều nhau thì song song.', en: 'Measure the distance between the lines at one place; if it is steady they are parallel.' }, feedback: { vi: 'Đo ở MỘT chỗ không cho biết gì. Phải đo ở nhiều chỗ, và vẫn khó. Dấu hiệu góc nhanh hơn nhiều.', en: 'Measuring at ONE place says nothing. You would need many places, and it is still hard. The angle test is much quicker.' } }
             ],
-            explain: { vi: 'Dấu hiệu góc biến câu hỏi "kéo dài mãi" thành một phép đo duy nhất ở chỗ ta đứng.', en: 'The angle test turns the "extend forever" question into one measurement right where you stand.' } }
+            explain: { vi: 'Dấu hiệu góc biến câu hỏi "kéo dài mãi" thành phép đo hai góc ngay chỗ ta đứng; nhớ rằng thước đo luôn có sai số nhỏ.', en: 'The angle test turns the "extend forever" question into measuring two angles right where you stand; remember a protractor always has a small error.' } }
         ],
         mission: { vi: 'Lấy một trang vở kẻ ngang (các dòng kẻ song song). Vẽ một đường thẳng cắt qua hai dòng và đo hai góc so le trong và hai góc đồng vị bằng thước đo góc. Rồi vẽ hai đường nghiêng nhau chừng 3° (gần như song song) và cũng đo như vậy. Con rút ra điều gì về tính chất và dấu hiệu?', en: 'Take a page of lined paper (the lines are parallel). Draw a line cutting two lines and measure two alternate interior angles and two corresponding angles with a protractor. Then draw two lines about 3° apart (almost parallel) and measure the same way. What do you learn about the property and the test?' }
       },

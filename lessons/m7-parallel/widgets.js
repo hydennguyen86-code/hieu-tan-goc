@@ -248,7 +248,7 @@
       var par = model.isParallel(st.tilt), ratio = model.farRatio(st.tilt);
       KL.ui.clear(status).appendChild(bi(par
         ? { vi: 'Hai đường thẳng a và b KHÔNG BAO GIỜ cắt nhau: a // b.', en: 'Lines a and b NEVER meet: a is parallel to b.' }
-        : { vi: 'a và b cắt nhau ở xa, cách chừng ' + Math.round(ratio) + ' lần khoảng cách giữa hai đường; chúng lệch nhau ' + Math.abs(st.tilt) + '°.', en: 'a and b meet far away, about ' + Math.round(ratio) + ' times the gap between the lines; they differ by ' + Math.abs(st.tilt) + '°.' }));
+        : { vi: 'a và b cắt nhau ở xa, cách chừng ' + Math.round(ratio) + ' lần khoảng cách vuông góc từ Q đến a; chúng lệch nhau ' + Math.abs(st.tilt) + '°.', en: 'a and b meet far away, about ' + Math.round(ratio) + ' times the perpendicular distance from Q to a; they differ by ' + Math.abs(st.tilt) + '°.' }));
       status.setAttribute('data-parallel', par ? '1' : '0');
       var key = st.pair + '|' + st.tilt + '|' + st.gamma + '|' + (st.slide >= 0.98 ? 1 : 0) + '|' + st.which;
       if (key !== lastMsg) {
