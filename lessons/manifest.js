@@ -85,6 +85,11 @@ KL.defineManifest({
       ref: { vi: 'Toán 3 · Chu vi, diện tích', en: 'Math 3 · Perimeter and area' },
       prerequisites: ['m3-mul-div'], related: [] },
 
+    { id: 'm3-data-tables', grade: 3, subject: 'math', owner: 'Codex',
+      title: { vi: 'Đọc bảng số liệu', en: 'Reading data tables' },
+      ref: { vi: 'Toán 3 · Thu thập, đọc và so sánh số liệu', en: 'Math 3 · Collecting, reading and comparing data' },
+      prerequisites: [], related: ['m3-mul-div'] },
+
     /* ---------- Grade 3 · Nature & Society ---------- */
     { id: 's3-plant-parts', grade: 3, subject: 'science', owner: 'Sonnet-C',
       title: { vi: 'Các bộ phận của cây làm việc gì?', en: 'What do the parts of a plant do?' },
