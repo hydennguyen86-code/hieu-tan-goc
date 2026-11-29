@@ -189,7 +189,7 @@
           card('r-across', 'Muốn so táo sáng với táo chiều, con đọc theo đâu?', 'Where do you look to compare morning and afternoon apples?', 'Giữ hàng Táo. Đọc hai cột Sáng và Chiều.', 'Stay in the Apples row. Read the Morning and Afternoon columns.'),
           card('r-down', 'Muốn tìm loại quả nhiều nhất sáng nay, con so gì?', 'How do you find the most common fruit in the morning?', 'So các số trong cột Sáng.', 'Compare the numbers in the Morning column.'),
           card('r-total', 'Muốn tính tổng số quả chiều, con làm gì?', 'How do you find the total fruit in the afternoon?', 'Cộng các số trong cột Chiều.', 'Add the numbers in the Afternoon column.'),
-          card('r-zero', 'Ô Chuối · Sáng ghi 0. Số 0 nói gì?', 'The Bananas · Morning cell shows 0. What does that mean?', 'Giỏ sáng không có quả chuối.', 'There are no bananas in the morning basket.'),
+          card('r-zero', 'Nếu ô Chuối · Sáng ghi 0 thì số 0 nói gì?', 'Suppose the Bananas · Morning cell shows 0. What does that mean?', 'Giỏ sáng không có quả chuối.', 'There are no bananas in the morning basket.'),
           card('r-equal', 'Hai ô cùng ghi 5. Chúng có chắc đếm cùng loại quả?', 'Two cells both show 5. Must they count the same fruit?', 'Chưa chắc. Xem tên hàng của hai ô.', 'Not necessarily. Check the row headings.'),
           card('r-change', 'Thêm một quả cam vào giỏ sáng. Ô nào đổi?', 'You add one orange to the morning basket. Which cell changes?', 'Ô Cam · Sáng tăng một.', 'The Oranges · Morning cell goes up by one.')
         ]

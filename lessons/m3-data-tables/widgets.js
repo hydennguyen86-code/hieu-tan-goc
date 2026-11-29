@@ -66,7 +66,7 @@
       highlight(rowIndex, time);
       drawCounts({
         vi: row.label.vi + ' · ' + TIMES[time].vi + ' · ' + count + ' quả',
-        en: row.label.en + ' · ' + TIMES[time].en + ' · ' + count
+        en: row.label.en + ' · ' + TIMES[time].en + ' · ' + count + (count === 1 ? ' piece' : ' pieces')
       }, [{ count: count, color: row.color }]);
       chosen[row.id + time] = true;
       if (chosen.apple0) ctx.done('read-cell');
