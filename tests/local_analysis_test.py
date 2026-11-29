@@ -48,6 +48,24 @@ class LocalAnalysisTest(unittest.TestCase):
                 local_analysis.analyze({"profiles": []}, "qwen")
             connect.assert_not_called()
 
+    def test_cloud_providers_send_only_aggregate_and_parse_report(self):
+        report = '{"summary":"Đã học","actions":["Ôn lại"]}'
+        cases = {
+            "claude": ("https://api.anthropic.com/v1/messages", {"content": [{"type": "text", "text": report}]}),
+            "openrouter": ("https://openrouter.ai/api/v1/chat/completions", {"choices": [{"message": {"content": report}}]}),
+        }
+        for provider, (url, response) in cases.items():
+            with self.subTest(provider=provider):
+                client = Mock()
+                client.open.return_value = io.BytesIO(json.dumps(response).encode())
+                with patch.object(local_analysis, "build_opener", return_value=client):
+                    self.assertEqual(local_analysis.analyze(self.records(), "model-id", provider, "fake")["actions"],
+                                     ["Ôn lại"])
+                request = client.open.call_args.args[0]
+                self.assertEqual(request.full_url, url)
+                self.assertNotIn(b"Private Name", request.data)
+                self.assertNotIn(b"m3-data-tables", request.data)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -161,6 +161,11 @@
       } }, labels('Ngắt kết nối', 'Disconnect', 'span'))
     ]);
     var analysis = h('div', { role: 'status' });
+    var provider = h('select', null, [
+      h('option', { value: 'claude', text: 'Claude API' }),
+      h('option', { value: 'openrouter', text: 'OpenRouter' }),
+      h('option', { value: 'ollama', text: 'Ollama · Local' })
+    ]);
     var analyzeButton = h('button.btn', { type: 'button', onclick: function () {
       var current = config();
       if (!current.parentToken || current.origin !== root.location.origin) {
@@ -168,21 +173,26 @@
         return;
       }
       analyzeButton.disabled = true;
-      ui.clear(analysis).appendChild(labels('Đang tổng hợp trên Max1…', 'Preparing the report on Max1…', 'p'));
-      request(current.origin, '/api/analysis', current.parentToken, undefined, true).then(function (report) {
+      ui.clear(analysis).appendChild(labels('Đang tạo tổng kết…', 'Preparing the report…', 'p'));
+      request(current.origin, '/api/analysis?provider=' + provider.value, current.parentToken, undefined, true).then(function (report) {
         ui.clear(analysis).appendChild(h('p', { text: report.summary }));
         analysis.appendChild(h('ul', null, report.actions.map(function (item) { return h('li', { text: item }); })));
       }).catch(function (error) {
         ui.clear(analysis).appendChild(error.message === 'HTTP 409'
           ? labels('Chưa có hoạt động được gửi trong bảy ngày gần đây.', 'No recent activity has reached the server.', 'p')
-          : labels('Chưa có tổng hợp AI. Kiểm tra mã Bố mẹ và model trên Max1.', 'No AI report yet. Check the parent token and the model on Max1.', 'p'));
+          : labels('Chưa có tổng hợp AI. Kiểm tra mã Bố mẹ và cấu hình dịch vụ AI trên máy chủ.', 'No AI report yet. Check the parent token and AI settings on the server.', 'p'));
       }).finally(function () { analyzeButton.disabled = false; });
-    } }, labels('AI trên Max1 · tổng hợp 7 ngày', 'Max1 AI · seven-day summary', 'span'));
+    } }, labels('Tổng hợp 7 ngày bằng AI', 'AI seven-day summary', 'span'));
     if (settings.parentToken) refresh();
     return h('details.gold-sync', { open: settings.parentToken ? true : null }, [
       h('summary', null, hosted ? labels('Tổng kết từ các máy', 'Summary from connected devices', 'span') :
         labels('Tổng kết hai máy qua Tailscale', 'Two-Mac summary via Tailscale', 'span')),
-      form, status, result, hosted ? analyzeButton : null, hosted ? analysis : null
+      form, status, result, hosted ? h('div', null, [
+        field('Dịch vụ AI', 'AI provider', provider),
+        labels('Claude và OpenRouter nhận số liệu tổng hợp theo lớp. Chọn Ollama để xử lý trên máy chủ gia đình.',
+          'Claude and OpenRouter receive aggregate figures by grade. Choose Ollama for processing on your own server.', 'p'),
+        analyzeButton, analysis
+      ]) : null
     ]);
   }
 
