@@ -162,7 +162,7 @@
           { text: { vi: 'Không so được, vì cả quãng đường lẫn thời gian đều khác nhau.', en: 'You cannot tell, because both the distance and the time are different.' } }
         ],
         answer: 1,
-        reveal: { vi: 'Bình nhanh hơn. Hãy xem mỗi bạn đi được bao nhiêu mét trong **một giây**: An 60 m : 15 s = 4 m mỗi giây; Bình 40 m : 8 s = 5 m mỗi giây. Chạy xa hơn chưa chắc là nhanh hơn, vì An cũng chạy lâu hơn. Và vẫn so được, chỉ cần đưa về cùng một khoảng thời gian.', en: 'Binh was faster. Look at how many metres each covers in **one second**: An 60 m / 15 s = 4 m each second; Binh 40 m / 8 s = 5 m each second. Going further does not mean going faster, because An also ran for longer. And you can compare them: just bring both to the same amount of time.' }
+        reveal: { vi: 'Bình có tốc độ trung bình lớn hơn. Hãy xem mỗi bạn đi được bao nhiêu mét trong **một giây**: An 60 m : 15 s = 4 m mỗi giây; Bình 40 m : 8 s = 5 m mỗi giây. Chạy xa hơn chưa chắc là nhanh hơn, vì An cũng chạy lâu hơn. Và vẫn so được, chỉ cần đưa về cùng một khoảng thời gian.', en: 'Binh had the higher average speed. Look at how many metres each covers in **one second**: An 60 m / 15 s = 4 m each second; Binh 40 m / 8 s = 5 m each second. Going further does not mean going faster, because An also ran for longer. And you can compare them: just bring both to the same amount of time.' }
       },
 
       /* 2 ---------------------------------------------------------------- */
@@ -180,12 +180,12 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Trong một cuộc đua, ai về đích trước là nhanh hơn: mọi người chạy **cùng một quãng đường**, ta chỉ cần so thời gian. Nhưng ở giờ thể dục, An và Bình chạy quãng đường khác nhau, trong thời gian khác nhau. Làm sao so cho công bằng?', en: 'In a race, whoever finishes first is faster: everyone runs **the same distance**, so we only compare times. But in PE, An and Binh ran different distances in different times. How can we compare them fairly?' } },
+          { type: 'text', text: { vi: 'Trong một cuộc đua, ai về đích trước là nhanh hơn: mọi người chạy **cùng một quãng đường** và xuất phát cùng lúc, ta chỉ cần so thời gian. Nhưng ở giờ thể dục, An và Bình chạy quãng đường khác nhau, trong thời gian khác nhau. Làm sao so cho công bằng?', en: 'In a race, whoever finishes first is faster: everyone runs **the same distance** and starts at the same moment, so we only compare times. But in PE, An and Binh ran different distances in different times. How can we compare them fairly?' } },
           { type: 'chain', title: { vi: 'Từ "ai nhanh hơn?" đến tốc độ', en: 'From "who is faster?" to speed' }, items: [
             { vi: 'Cách 1: cho mọi người đi **cùng một quãng đường**. Ai mất ít thời gian hơn thì nhanh hơn. Đó là cách của một cuộc đua.', en: 'Way 1: everyone covers **the same distance**. Whoever takes less time is faster. That is how a race works.' },
             { vi: 'Cách 2: cho mọi người đi trong **cùng một khoảng thời gian**. Ai đi được xa hơn thì nhanh hơn.', en: 'Way 2: everyone moves for **the same amount of time**. Whoever gets further is faster.' },
-            { vi: 'Khi cả quãng đường lẫn thời gian đều khác, ta tự tạo ra "cùng thời gian": tính xem mỗi người đi được bao nhiêu mét trong **1 giây**. An: 60 m chia đều cho 15 giây, mỗi giây 4 m. Bình: 40 m chia cho 8 giây, mỗi giây 5 m.', en: 'When both the distance and the time differ, we create "the same time" ourselves: work out how many metres each covers in **1 second**. An: 60 m shared over 15 seconds is 4 m each second. Binh: 40 m over 8 seconds is 5 m each second.' },
-            { vi: 'Con số "quãng đường đi được trong một đơn vị thời gian" ấy gọi là **tốc độ**. Muốn có nó, ta lấy quãng đường chia cho thời gian. Viết gọn: **v = s : t** (s là quãng đường, t là thời gian, v là tốc độ).', en: 'That number, "the distance covered in one unit of time", is called **speed**. To get it, divide the distance by the time. In short: **v = s / t** (s is distance, t is time, v is speed).' }
+            { vi: 'Khi cả quãng đường lẫn thời gian đều khác, ta tự tạo ra "cùng thời gian": tính xem trung bình mỗi người đi được bao nhiêu mét trong **1 giây**. An: 60 m chia đều cho 15 giây, mỗi giây 4 m. Bình: 40 m chia cho 8 giây, mỗi giây 5 m.', en: 'When both the distance and the time differ, we create "the same time" ourselves: work out how many metres each covers on average in **1 second**. An: 60 m shared over 15 seconds is 4 m each second. Binh: 40 m over 8 seconds is 5 m each second.' },
+            { vi: 'Con số "quãng đường đi được trong một đơn vị thời gian" ấy gọi là **tốc độ trung bình**. Muốn có nó, ta lấy tổng quãng đường chia cho tổng thời gian. Viết gọn: **v = s : t** (s là quãng đường, t là thời gian, v là tốc độ trung bình).', en: 'That number, "the distance covered in one unit of time", is called **average speed**. To get it, divide the total distance by the total time. In short: **v = s / t** (s is distance, t is time, v is average speed).' }
           ] },
           { type: 'check', question: { id: 'c-who', type: 'mcq',
             prompt: { vi: 'Xe A đi 100 m trong 5 s. Xe B đi 150 m trong 10 s. Xe nào nhanh hơn?', en: 'Car A covers 100 m in 5 s. Car B covers 150 m in 10 s. Which car is faster?' },
@@ -297,7 +297,7 @@
             explain: { vi: 'Độ dốc chỉ phụ thuộc tốc độ. Lúc xuất phát chỉ làm đường dịch sang trái hay phải.', en: 'Steepness depends only on speed. The start time only shifts the line left or right.' } },
 
           { id: 'p-shape', type: 'classify', kind: 'explain',
-            prompt: { vi: 'Mỗi đoạn đồ thị quãng đường – thời gian (hoặc tình huống) dưới đây cho biết vật đang làm gì?', en: 'What does each piece of distance-time graph (or situation) tell you about the motion?' },
+            prompt: { vi: 'Mỗi đoạn đồ thị quãng đường – thời gian (hoặc tình huống) dưới đây cho biết vật đang làm gì? Các đoạn đồ thị vẽ trên cùng một hệ trục, cùng thang đo.', en: 'What does each piece of distance-time graph (or situation) tell you about the motion? The graph pieces are drawn on the same axes with the same scale.' },
             buckets: [
               { id: 'fast', label: { vi: 'Đang đi nhanh', en: 'Moving fast' } },
               { id: 'slow', label: { vi: 'Đang đi chậm', en: 'Moving slowly' } },
@@ -335,7 +335,7 @@
           { id: 'a-trip', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Nhìn đồ thị chuyến đi học của Vy. Kể nào đúng với chuyến đi?', en: 'Look at the graph of Vy\'s trip. Which story fits it?' },
             options: [
-              { text: { vi: 'Vy đi bộ, dừng chờ qua đường 3 phút, rồi chạy cho kịp giờ', en: 'Vy walks, waits 3 minutes to cross the road, then runs to be on time' }, correct: true, feedback: { vi: 'P đi lên: đang đi. Q nằm ngang 3 phút: đứng yên. R dốc hơn P: đi nhanh hơn (720 m trong 4 phút so với 480 m trong 6 phút).', en: 'P rises: moving. Q is flat for 3 minutes: standing still. R is steeper than P: faster (720 m in 4 minutes against 480 m in 6 minutes).' } },
+              { text: { vi: 'Vy đi bộ, dừng 3 phút, rồi đi nhanh hơn', en: 'Vy walks, stops for 3 minutes, then moves faster' }, correct: true, feedback: { vi: 'P đi lên: đang đi. Q nằm ngang 3 phút: đứng yên. R dốc hơn P: đi nhanh hơn (720 m trong 4 phút so với 480 m trong 6 phút).', en: 'P rises: moving. Q is flat for 3 minutes: standing still. R is steeper than P: faster (720 m in 4 minutes against 480 m in 6 minutes).' } },
               { text: { vi: 'Vy đi lên dốc, đi trên đoạn bằng phẳng, rồi leo một con dốc cao hơn', en: 'Vy walks uphill, then along a flat stretch, then up a steeper hill' }, feedback: { vi: 'Đây là đọc đồ thị như bức vẽ con đường. Đoạn nằm ngang không phải đường bằng, mà là lúc quãng đường không tăng: Vy đứng yên.', en: 'This reads the graph as a picture of the road. The flat part is not flat ground; it is when the distance stops growing: Vy is standing still.' } },
               { text: { vi: 'Vy đi nhanh lúc đầu, rồi đi chậm dần đến trường', en: 'Vy goes fast at first and gradually slows down on the way' }, feedback: { vi: 'Đoạn cuối R còn dốc hơn đoạn đầu P, nên lúc cuối Vy đi nhanh hơn chứ không chậm hơn.', en: 'The last part R is steeper than the first part P, so Vy was faster at the end, not slower.' } }
             ],

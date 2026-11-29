@@ -302,7 +302,7 @@
       var A = avg('A', a, fa), B = avg('B', b, fb), note;
       if (model.sameFinish(a, b) && a.delay !== b.delay) {
         ctx.done('tie');
-        note = { vi: ' Về đích CÙNG LÚC dù xuất phát lệch nhau! Người xuất phát muộn phải chạy nhanh hơn.', en: ' They finished TOGETHER despite different starts! The later starter had to run faster.' };
+        note = { vi: ' Về đích CÙNG LÚC dù xuất phát lệch nhau! Tính từ lúc mỗi bạn xuất phát, bạn xuất phát muộn có tốc độ trung bình lớn hơn (bạn kia có thể đã nghỉ giữa đường).', en: ' They finished TOGETHER despite different starts! Counting from each runner\'s own start, the later starter has the higher average speed (the other may have rested on the way).' };
       } else if (a.delay !== b.delay) {
         note = { vi: ' Chưa cùng lúc: thử đổi tốc độ của một bạn.', en: ' Not together yet: try changing one runner\'s speed.' };
       } else note = { vi: '', en: '' };
