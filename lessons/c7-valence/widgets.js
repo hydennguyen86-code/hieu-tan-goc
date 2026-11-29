@@ -180,8 +180,8 @@
       } else if (k.minimal) {
         result.className = 'vh-result ok';
         result.appendChild(h('div.vh-formula', { 'data-role': 'formula', text: f }));
-        result.appendChild(bi({ vi: 'Không còn tay thừa: thành hợp chất ' + f + '. Kiểm tra: ' + model.roman(o.vA) + ' × ' + x + ' = ' + model.roman(o.vB) + ' × ' + y + ' = ' + k.a + '.',
-          en: 'No free hands: the compound ' + f + ' is formed. Check: ' + model.roman(o.vA) + ' x ' + x + ' = ' + model.roman(o.vB) + ' x ' + y + ' = ' + k.a + '.' }));
+        result.appendChild(bi({ vi: 'Mô hình cân bằng tay: không còn tay thừa, thành hợp chất ' + f + '. Kiểm tra: ' + model.roman(o.vA) + ' × ' + x + ' = ' + model.roman(o.vB) + ' × ' + y + ' = ' + k.a + '.',
+          en: 'Hand-balancing model: no free hands, the compound ' + f + ' is formed. Check: ' + model.roman(o.vA) + ' x ' + x + ' = ' + model.roman(o.vB) + ' x ' + y + ' = ' + k.a + '.' }));
       } else {
         result.className = 'vh-result part';
         result.appendChild(h('div.vh-formula', { 'data-role': 'formula', text: f }));
