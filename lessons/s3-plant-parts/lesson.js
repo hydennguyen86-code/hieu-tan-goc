@@ -46,7 +46,7 @@
   /* Figure 1 (hook): the pot, then and now */
   var figHook = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="640" height="300" fill="#f8fafc"/>' +
-    T(150, 30, 'Lúc gieo hạt', 'Sowing day', { size: 19, weight: 800, fill: INK }) +
+    T(150, 30, 'Cây vừa nảy mầm', 'Just sprouted', { size: 19, weight: 800, fill: INK }) +
     T(490, 30, 'Vài tháng sau', 'A few months later', { size: 19, weight: 800, fill: INK }) +
     plant(150, 214, 34, false) + pot(150, 214) +
     plant(490, 214, 128, true) + pot(490, 214) +
@@ -69,7 +69,7 @@
     arrow(352, 372, 352, 196, BLUE, 'ff-water', 7) +
     T(470, 350, 'Nước đi lên', 'Water goes up', { size: 17, weight: 800, fill: '#0369a1' }) +
     arrow(286, 214, 286, 352, ORANGE, 'ff-food', 7) +
-    T(150, 330, 'Thức ăn đi xuống', 'Food goes down', { size: 17, weight: 800, fill: '#b45309' }) +
+    T(150, 330, 'Thức ăn xuống rễ', 'Food down to roots', { size: 17, weight: 800, fill: '#b45309' }) +
     T(150, 390, 'Lá làm ra thức ăn', 'Leaves make the food', { size: 17, weight: 800, fill: '#fff7ed' }) +
     '</svg>';
 
@@ -162,7 +162,7 @@
         tasks: [
           { id: 'parts', auto: true, text: { vi: 'Bấm cả 5 bộ phận: rễ, thân, lá, hoa, quả. Đọc việc của từng bộ phận.', en: 'Tap all 5 parts: root, stem, leaf, flower, fruit. Read each job.' } },
           { id: 'dark', auto: true, text: { vi: 'Bấm "Che tối". Nước có lên tới lá không? Lá có làm được thức ăn không?', en: 'Tap "Dark". Does water still reach the leaves? Can the leaves make food?' } },
-          { id: 'dry', auto: true, text: { vi: 'Bật nắng lại, rồi bấm "Không tưới". Cây thế nào?', en: 'Switch the sun back on, then tap "No water". What happens to the plant?' } },
+          { id: 'dry', auto: true, text: { vi: 'Bật nắng lại, rồi bấm "Đất khô" (như tua nhanh vài ngày không tưới). Cây thế nào?', en: 'Switch the sun back on, then tap "Dry soil" (like fast-forwarding a few days without water). What happens to the plant?' } },
           { id: 'cut', auto: true, text: { vi: 'Bật nước lại, rồi bấm "Cắt rễ". Đất vẫn ướt. Cây có hút được nước không?', en: 'Switch the water back on, then tap "Cut roots". The soil is still wet. Can the plant take in water?' } }
         ]
       },
@@ -172,14 +172,14 @@
         blocks: [
           { type: 'text', text: { vi: 'Cây giống một cỗ máy sống. Mỗi bộ phận có một việc. Con vừa thấy: thiếu nắng, thiếu nước hay mất rễ đều làm cây yếu. Giờ ta xem cỗ máy chạy thế nào.', en: 'A plant is like a living machine. Every part has a job. You just saw that no sun, no water or no roots makes the plant weak. Now let us see how the machine works.' } },
           { type: 'figure', svg: figFlow,
-            alt: { vi: 'Một cây có rễ trong đất. Mũi tên xanh: nước đi lên từ rễ. Mũi tên vàng cam: nắng đến lá và thức ăn đi xuống từ lá. Mũi tên xám: khí carbon dioxide đến lá.', en: 'A plant with roots in soil. Blue arrow: water goes up from the roots. Orange arrows: sunlight reaches the leaf and food goes down from the leaf. Grey arrow: carbon dioxide reaches the leaf.' },
+            alt: { vi: 'Một cây có rễ trong đất. Mũi tên xanh: nước đi lên từ rễ. Mũi tên vàng cam: nắng đến lá và thức ăn từ lá đi xuống rễ. Mũi tên xám: khí carbon dioxide đến lá.', en: 'A plant with roots in soil. Blue arrow: water goes up from the roots. Orange arrows: sunlight reaches the leaf and food goes from the leaf down to the roots. Grey arrow: carbon dioxide reaches the leaf.' },
             caption: { vi: 'Lá nhận nắng, nước và khí, rồi làm ra thức ăn.', en: 'Leaves get sunlight, water and gas, then make food.' } },
           { type: 'chain', title: { vi: 'Cây làm thức ăn thế nào?', en: 'How does a plant make food?' }, items: [
             { vi: 'Rễ hút nước và chất khoáng từ đất. Rễ cũng giữ cho cây đứng vững.', en: 'Roots take in water and minerals from the soil. Roots also hold the plant firmly.' },
             { vi: 'Thân là ống dẫn. Nước đi từ rễ, lên thân, tới lá.', en: 'The stem is a set of pipes. Water goes from the roots, up the stem, to the leaves.' },
             { vi: 'Lá nhận ánh sáng Mặt Trời. Lá cũng hút khí carbon dioxide từ không khí qua những lỗ rất nhỏ.', en: 'Leaves catch sunlight. Leaves also take carbon dioxide from the air through tiny holes.' },
             { vi: 'Trong lá, nắng giúp nước và khí carbon dioxide biến thành thức ăn. Việc này gọi là **quang hợp**. Cây không "ăn" nắng. Nắng chỉ là sức để làm việc.', en: 'In the leaf, sunlight helps turn water and carbon dioxide into food. This is called **photosynthesis**. The plant does not "eat" sunlight. Sunlight is the energy for the work.' },
-            { vi: 'Thức ăn chạy theo thân đi nuôi cả cây: rễ, hoa, quả. Vì thế lá là nhà bếp của cây.', en: 'The food travels down the stem to feed the whole plant: roots, flowers, fruits. That is why the leaf is the plant\'s kitchen.' }
+            { vi: 'Thức ăn theo thân đi tới nơi cần: lên ngọn, hoa, quả và xuống rễ. Vì thế lá là nhà bếp của cây.', en: 'The food travels along the stem to where it is needed: up to shoots, flowers and fruit, and down to the roots. That is why the leaf is the plant\'s kitchen.' }
           ] },
           { type: 'check', question: { id: 'c-dark', type: 'mcq',
             prompt: { vi: 'Cây được tưới nước đủ, nhưng bị che tối nhiều ngày. Cây sẽ thế nào?', en: 'A plant gets enough water but is kept in the dark for many days. What happens?' },
@@ -191,22 +191,22 @@
             explain: { vi: 'Lá cần cả nắng, nước và khí carbon dioxide. Thiếu một thứ là không làm được thức ăn.', en: 'Leaves need sunlight, water and carbon dioxide together. Without one of them, no food.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Cây ăn đất."** Chưa đúng. Thức ăn của cây do lá tự làm ra từ nước và khí carbon dioxide. Đất giữ cây đứng vững và cho nước, chất khoáng. Vì thế chậu đất gần như không vơi.', en: '**"Plants eat soil."** Not true. A plant\'s food is made by its leaves from water and carbon dioxide. Soil holds the plant up and gives water and minerals. That is why the soil in a pot hardly goes down.' } },
           { type: 'callout', kind: 'tip', text: { vi: 'Phân bón cho cây thêm chất khoáng. Cây cần chất khoáng ít thôi. Thân cây chủ yếu làm từ nước và khí carbon dioxide. Rắc quá nhiều phân còn làm hại rễ.', en: 'Fertiliser gives a plant extra minerals. A plant needs only small amounts of minerals. Its body is mostly made from water and carbon dioxide. Too much fertiliser can even hurt the roots.' } },
-          { type: 'text', text: { vi: 'Lá còn có việc khác. Qua các lỗ nhỏ, lá hút khí vào, thải khí ra và thoát hơi nước. Nước bay hơi ở lá giúp kéo nước từ rễ lên. Cây cũng thở cả ngày lẫn đêm, như con.', en: 'Leaves have other jobs. Through tiny holes they take gas in, let gas out and let water vapour escape. Water leaving the leaves helps pull water up from the roots. Plants also breathe day and night, like you.' } },
+          { type: 'text', text: { vi: 'Lá còn có việc khác. Qua các lỗ nhỏ, lá hút khí vào, thải khí ra và thoát hơi nước. Nước bay hơi ở lá giúp kéo nước từ rễ lên. Cây trao đổi khí cả ngày lẫn đêm qua các lỗ nhỏ, không có phổi như con.', en: 'Leaves have other jobs. Through tiny holes they take gas in, let gas out and let water vapour escape. Water leaving the leaves helps pull water up from the roots. Plants exchange gases day and night through tiny pores; they have no lungs like you.' } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Rễ chỉ để giữ cây. Lá chỉ để che mát."** Chưa đủ. Rễ còn hút nước. Lá còn làm ra thức ăn cho cả cây.', en: '**"Roots only hold the plant. Leaves only give shade."** Not enough. Roots also take in water. Leaves also make food for the whole plant.' } },
           { type: 'chain', title: { vi: 'Từ hoa đến cây mới', en: 'From flower to new plant' }, items: [
-            { vi: 'Hoa tạo ra quả và hạt.', en: 'Flowers make fruits and seeds.' },
+            { vi: 'Hoa được thụ phấn rồi mới tạo ra quả và hạt.', en: 'After pollination, a flower can make fruit and seeds.' },
             { vi: 'Quả bảo vệ hạt. Quả còn giúp hạt đi xa: gió, nước hoặc con vật mang hạt đi.', en: 'The fruit protects the seeds. It also helps seeds travel: wind, water or animals carry them away.' },
-            { vi: 'Hạt rơi xuống đất ẩm sẽ nảy mầm. Rễ nhú ra trước, rồi tới thân và lá. Một cây mới bắt đầu.', en: 'A seed that lands in damp soil sprouts. The root comes out first, then the stem and leaves. A new plant begins.' }
+            { vi: 'Hạt khoẻ gặp đất ẩm, có không khí và đủ ấm sẽ nảy mầm. Rễ nhú ra trước, rồi tới thân và lá. Một cây mới bắt đầu.', en: 'A healthy seed in damp soil with air and enough warmth sprouts. The root comes out first, then the stem and leaves. A new plant begins.' }
           ] },
           { type: 'check', question: { id: 'c-roots', type: 'mcq',
             prompt: { vi: 'Con nhổ cây lên, rễ bị đứt hết. Đất vẫn ướt. Vì sao cây héo?', en: 'You pull up a plant and its roots break off. The soil is still wet. Why does the plant wilt?' },
             options: [
-              { text: { vi: 'Không có rễ thì cây không hút được nước.', en: 'Without roots the plant cannot take in water.' }, correct: true, feedback: { vi: 'Đúng. Nước ở trong đất, nhưng chỉ rễ mới hút được. Giống như con không có ống hút để uống nước.', en: 'Yes. The water is in the soil, but only roots can take it in. It is like having a drink but no straw.' } },
+              { text: { vi: 'Không có rễ thì cây không hút được nước.', en: 'Without roots the plant cannot take in water.' }, correct: true, feedback: { vi: 'Đúng. Cây trong chậu lấy phần lớn nước từ đất qua rễ. Giống như con không có ống hút để uống nước.', en: 'Yes. A potted plant takes most of its water from the soil through its roots. It is like having a drink but no straw.' } },
               { text: { vi: 'Vì đất bị ướt quá.', en: 'Because the soil is too wet.' }, feedback: { vi: 'Ở trò chơi, đất ướt mà cây cắt rễ vẫn héo. Vấn đề là nước không đi vào cây được.', en: 'In the game the soil was wet and the plant with cut roots still wilted. The problem is that water cannot get into the plant.' } },
               { text: { vi: 'Vì lá hết nắng.', en: 'Because the leaves lost their sunlight.' }, feedback: { vi: 'Nắng vẫn chiếu vào lá. Cây héo vì thiếu nước, không phải thiếu nắng.', en: 'Sunlight still reaches the leaves. The plant wilts from lack of water, not lack of sunlight.' } }
             ],
             explain: { vi: 'Rễ là cửa để nước đi vào cây. Mất rễ là mất đường lấy nước.', en: 'Roots are the doorway for water. No roots means no way to get water.' } } },
-          { type: 'callout', kind: 'model', text: { vi: 'Hình cây trong bài là hình vẽ đơn giản. Cây thật có nhiều lá, nhiều rễ nhỏ và rất nhiều ống nhỏ trong thân. Các chấm và mũi tên chỉ để con nhìn thấy đường đi của nước và thức ăn.', en: 'The plant in the lesson is a simple drawing. A real plant has many leaves, many small roots and lots of tiny pipes in its stem. The dots and arrows only help you see where water and food go.' } }
+          { type: 'callout', kind: 'model', text: { vi: 'Hình cây trong bài là hình vẽ đơn giản. Cây thật có nhiều lá, nhiều rễ nhỏ và rất nhiều ống nhỏ trong thân. Các chấm và mũi tên chỉ để con nhìn thấy đường đi của nước và thức ăn. Trong hình, che tối là chấm thức ăn dừng ngay; cây thật còn dùng thức ăn dự trữ nên yếu dần.', en: 'The plant in the lesson is a simple drawing. A real plant has many leaves, many small roots and lots of tiny pipes in its stem. The dots and arrows only help you see where water and food go. In the drawing the food dots stop at once in the dark; a real plant lives on stored food and weakens slowly.' } }
         ]
       },
 
@@ -219,7 +219,7 @@
           { vi: 'Rễ hút nước và chất khoáng từ đất, và giữ cho cây đứng vững.', en: 'Roots take in water and minerals from the soil, and hold the plant firmly.' },
           { vi: 'Thân nâng cây lên và đưa nước, thức ăn đi khắp cây.', en: 'The stem holds the plant up and carries water and food around.' },
           { vi: 'Lá dùng nắng, nước và khí carbon dioxide để làm thức ăn cho cây.', en: 'Leaves use sunlight, water and carbon dioxide to make the plant\'s food.' },
-          { vi: 'Hoa tạo ra quả và hạt. Hạt mọc thành cây mới.', en: 'Flowers make fruits and seeds. A seed grows into a new plant.' },
+          { vi: 'Hoa được thụ phấn rồi tạo quả và hạt. Hạt khoẻ mọc thành cây mới.', en: 'After pollination a flower makes fruit and seeds. A healthy seed grows into a new plant.' },
           { vi: 'Cây không ăn đất. Đất giữ cây và cho nước, chất khoáng.', en: 'Plants do not eat soil. Soil holds the plant and gives water and minerals.' }
         ]
       },
@@ -250,7 +250,7 @@
               { text: { vi: 'Lá dùng nước để làm thức ăn', en: 'Leaves use the water to make food' } }
             ],
             wrongFeedback: { vi: 'Hãy nghĩ: nước bắt đầu ở đâu? Ai hút nó vào? Ai đưa nó đi?', en: 'Think: where does the water start? Who takes it in? Who carries it?' },
-            explain: { vi: 'Đất, rễ, thân, lá. Nước luôn đi từ dưới lên.', en: 'Soil, root, stem, leaf. Water always goes from the bottom up.' } },
+            explain: { vi: 'Đất, rễ, thân, lá. Hình này theo dõi nước từ đất lên lá.', en: 'Soil, root, stem, leaf. This picture follows water from the soil up to the leaves.' } },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bin nói: "Cây ăn đất nên đất trong chậu cứ vơi dần." Bin sai ở đâu?', en: 'Bin says: "Plants eat soil, so the soil in a pot slowly goes down." What is wrong?' },
@@ -264,7 +264,7 @@
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Con cắt hết lá của một cây nhỏ. Cây vẫn có nắng và nước. Rồi sao?', en: 'You cut all the leaves off a small plant. It still has sun and water. What next?' },
             options: [
-              { text: { vi: 'Cây yếu dần, vì không còn nhà bếp.', en: 'It gets weak, because the kitchen is gone.' }, correct: true, feedback: { vi: 'Đúng. Không có lá thì không ai làm thức ăn. Cây dùng thức ăn dự trữ rồi yếu dần.', en: 'Yes. With no leaves nobody makes food. The plant uses its stored food and gets weak.' } },
+              { text: { vi: 'Cây yếu dần, vì không còn nhà bếp.', en: 'It gets weak, because the kitchen is gone.' }, correct: true, feedback: { vi: 'Đúng. Cây làm ít thức ăn hơn hẳn và dùng phần dự trữ trong lúc mọc lá mới, nên yếu dần.', en: 'Yes. The plant makes much less food and uses its stores while it grows new leaves, so it gets weak.' } },
               { text: { vi: 'Cây lớn nhanh hơn, vì rễ có nhiều nước hơn.', en: 'It grows faster, because the roots have more water.' }, feedback: { vi: 'Nước không đủ. Thức ăn cần cả nắng và lá để làm. Nước một mình không nuôi được cây.', en: 'Water is not enough. Making food needs sunlight and leaves. Water alone cannot feed the plant.' } },
               { text: { vi: 'Không sao, rễ sẽ làm thức ăn.', en: 'No problem, the roots will make the food.' }, feedback: { vi: 'Rễ hút nước, không làm thức ăn nhờ nắng. Rễ nằm dưới đất tối.', en: 'Roots take in water; they do not make food from sunlight. Roots are in the dark soil.' } }
             ],
@@ -276,7 +276,7 @@
             options: [
               { text: { vi: 'Thân có ống đưa nước lên tới hoa.', en: 'The stem has pipes that carry water up to the flower.' }, correct: true, feedback: { vi: 'Đúng. Nước màu đi lên theo các ống trong thân, nên ta thấy đường đi của nước.', en: 'Yes. The coloured water climbs the pipes in the stem, so we can see where water goes.' } },
               { text: { vi: 'Cánh hoa hút màu từ không khí.', en: 'The petals take colour from the air.' }, feedback: { vi: 'Không khí không có màu xanh. Màu chỉ có trong nước ở cốc.', en: 'The air has no blue in it. The colour is only in the water in the cup.' } },
-              { text: { vi: 'Nắng làm hoa đổi màu.', en: 'The sun changes the colour of the flower.' }, feedback: { vi: 'Nếu là nắng thì hoa cắm nước trong cũng đổi màu. Nhưng chỉ hoa trong nước màu mới ngả xanh.', en: 'If it were the sun, a flower in clear water would change too. Only the flower in coloured water turns blue.' } }
+              { text: { vi: 'Nắng làm hoa đổi màu.', en: 'The sun changes the colour of the flower.' }, feedback: { vi: 'Con thử đặt thêm một cốc nước trong cạnh đó để kiểm tra: hoa trong nước trong không ngả xanh. Chỉ hoa trong nước màu mới đổi màu.', en: 'Try adding a glass of clear water beside it to check: that flower stays white. Only the flower in coloured water changes.' } }
             ],
             explain: { vi: 'Thân là ống dẫn nước. Màu giúp ta thấy nước đi lên.', en: 'The stem is a water pipe. The colour lets us see the water rising.' } },
 
@@ -335,15 +335,15 @@
           { id: 'root-job', front: { vi: 'Rễ làm những việc gì?', en: 'What jobs do roots do?' },
             back: { vi: 'Hút nước và chất khoáng từ đất. Giữ cho cây đứng vững.', en: 'They take in water and minerals from the soil. They hold the plant firmly.' } },
           { id: 'stem-job', front: { vi: 'Thân là gì đối với nước và thức ăn?', en: 'What is the stem for water and food?' },
-            back: { vi: 'Là ống dẫn. Nước đi lên lá, thức ăn đi xuống nuôi cây. Thân cũng nâng cây lên.', en: 'It is a set of pipes. Water goes up to the leaves and food goes down to feed the plant. The stem also holds the plant up.' } },
+            back: { vi: 'Là ống dẫn. Nước đi lên lá; thức ăn từ lá đi tới nơi cần, cả lên ngọn lẫn xuống rễ. Thân cũng nâng cây lên.', en: 'It is a set of pipes. Water goes up to the leaves; food goes from the leaves to where it is needed, up to shoots and down to roots. The stem also holds the plant up.' } },
           { id: 'leaf-job', front: { vi: 'Lá cần những gì để làm thức ăn?', en: 'What do leaves need to make food?' },
             back: { vi: 'Ánh sáng, nước và khí carbon dioxide. Thiếu một thứ là không làm được.', en: 'Sunlight, water and carbon dioxide. Without one of them, no food.' } },
           { id: 'no-soil', front: { vi: 'Cây có ăn đất không? Vì sao?', en: 'Do plants eat soil? Why or why not?' },
             back: { vi: 'Không. Lá tự làm thức ăn từ nước và khí carbon dioxide. Đất chỉ giữ cây và cho nước, chất khoáng.', en: 'No. Leaves make food from water and carbon dioxide. Soil only holds the plant and gives water and minerals.' } },
           { id: 'flower-job', front: { vi: 'Hoa, quả và hạt liên quan thế nào?', en: 'How are flower, fruit and seed connected?' },
-            back: { vi: 'Hoa tạo ra quả và hạt. Quả bảo vệ hạt. Hạt mọc thành cây mới.', en: 'Flowers make fruits and seeds. The fruit protects the seeds. A seed grows into a new plant.' } },
+            back: { vi: 'Hoa được thụ phấn rồi tạo quả và hạt. Quả bảo vệ hạt. Hạt khoẻ mọc thành cây mới.', en: 'After pollination a flower makes fruit and seeds. The fruit protects the seeds. A healthy seed grows into a new plant.' } },
           { id: 'cut-roots', front: { vi: 'Đất ướt mà cây cắt rễ vẫn héo. Vì sao?', en: 'The soil is wet but a plant with cut roots wilts. Why?' },
-            back: { vi: 'Chỉ rễ mới hút được nước. Mất rễ thì nước không vào được cây.', en: 'Only roots can take in water. With no roots, water cannot get into the plant.' } },
+            back: { vi: 'Cây lấy phần lớn nước từ đất qua rễ. Mất rễ thì cây khó lấy đủ nước.', en: 'A plant takes most of its water from the soil through its roots. Without roots it cannot get enough.' } },
           { id: 'fertiliser', front: { vi: 'Phân bón cho cây gì? Có phải thức ăn chính không?', en: 'What does fertiliser give a plant? Is it the main food?' },
             back: { vi: 'Phân cho chất khoáng, cây cần ít thôi. Không phải thức ăn chính: thức ăn do lá làm ra.', en: 'It gives minerals, and only a little is needed. It is not the main food: the leaves make that.' },
             figure: { svg: figFlow, alt: { vi: 'Cây với nước đi lên và thức ăn đi xuống.', en: 'A plant with water going up and food going down.' } } },

@@ -20,9 +20,9 @@
     { id: 'leaf', name: { vi: 'Lá', en: 'Leaf' },
       job: { vi: 'Lá làm ra thức ăn cho cây từ nắng, nước và khí carbon dioxide. Lá còn thở và thoát hơi nước.', en: 'Leaves make food for the plant from sunlight, water and carbon dioxide. Leaves also breathe and let water vapour out.' } },
     { id: 'flower', name: { vi: 'Hoa', en: 'Flower' },
-      job: { vi: 'Hoa tạo ra quả và hạt.', en: 'Flowers make fruits and seeds.' } },
+      job: { vi: 'Hoa được thụ phấn rồi tạo ra quả và hạt.', en: 'After pollination, flowers make fruits and seeds.' } },
     { id: 'fruit', name: { vi: 'Quả', en: 'Fruit' },
-      job: { vi: 'Quả bảo vệ hạt và giúp hạt đi xa. Hạt gặp đất ẩm sẽ mọc thành cây mới.', en: 'A fruit protects the seeds and helps them travel. A seed in damp soil grows into a new plant.' } }
+      job: { vi: 'Quả bảo vệ hạt và giúp hạt đi xa. Hạt khoẻ gặp đất ẩm, có không khí và đủ ấm sẽ mọc thành cây mới.', en: 'A fruit protects the seeds and helps them travel. A healthy seed with damp soil, air and enough warmth grows into a new plant.' } }
   ];
 
   var model = {
@@ -45,8 +45,8 @@
       en: 'Too dark! Water still reaches the leaves, but with no sunlight they cannot make food. The plant will get weak.' },
     dry: { vi: 'Không có nước! Rễ không có gì để hút, lá cũng không có nước để làm thức ăn. Cây héo.',
       en: 'No water! The roots have nothing to take in, and the leaves have no water to make food. The plant wilts.' },
-    cut: { vi: 'Rễ bị cắt! Trong đất có nước, nhưng cây không hút được. Cây héo dù đất còn ướt.',
-      en: 'Roots cut off! There is water in the soil, but the plant cannot take it in. It wilts even though the soil is wet.' }
+    cut: { vi: 'Rễ bị cắt! Cây không hút được nước từ đất nên héo, dù đất còn ướt hay đã khô.',
+      en: 'Roots cut off! The plant cannot take in water from the soil, so it wilts whether the soil is wet or dry.' }
   };
 
   function plantLab(host, ctx) {
@@ -224,7 +224,7 @@
     var controls = h('div.wk-controls', null, [
       seg({ vi: 'Ánh sáng', en: 'Sunlight' }, [{ value: 'on', label: { vi: 'Có nắng', en: 'Sun' } }, { value: 'off', label: { vi: 'Che tối', en: 'Dark' } }],
         function () { return cfg.light ? 'on' : 'off'; }, function (v) { cfg.light = v === 'on'; }, 'light'),
-      seg({ vi: 'Nước', en: 'Water' }, [{ value: 'on', label: { vi: 'Có nước', en: 'Water' } }, { value: 'off', label: { vi: 'Không tưới', en: 'No water' } }],
+      seg({ vi: 'Nước', en: 'Water' }, [{ value: 'on', label: { vi: 'Có nước', en: 'Water' } }, { value: 'off', label: { vi: 'Đất khô', en: 'Dry soil' } }],
         function () { return cfg.water ? 'on' : 'off'; }, function (v) { cfg.water = v === 'on'; }, 'water'),
       seg({ vi: 'Rễ', en: 'Roots' }, [{ value: 'on', label: { vi: 'Còn rễ', en: 'Roots' } }, { value: 'off', label: { vi: 'Cắt rễ', en: 'Cut roots' } }],
         function () { return cfg.roots ? 'on' : 'off'; }, function (v) { cfg.roots = v === 'on'; }, 'roots')
