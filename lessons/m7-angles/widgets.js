@@ -93,7 +93,7 @@
     var inputs = {};
     var guessRow = h('div.ma-guess-row');
     ['BOC', 'COD', 'DOA'].forEach(function (k) {
-      inputs[k] = h('input', { type: 'number', inputmode: 'numeric', min: 0, max: 180, 'data-role': 'guess-' + k.toLowerCase(), 'aria-label': 'Góc ' + k + ' (độ)' });
+      inputs[k] = h('input', { type: 'number', inputmode: 'numeric', min: 0, max: 180, 'data-role': 'guess-' + k.toLowerCase(), 'aria-label': KL.i18n.plain({ vi: 'Góc ' + k + ' (độ)', en: 'Angle ' + k + ' (degrees)' }) });
       guessRow.appendChild(h('label', null, [h('span', null, k + ' ='), inputs[k], h('span', null, '°')]));
     });
     var checkBtn = h('button.wk-btn', { type: 'button', 'data-role': 'guess-check', onclick: checkGuess }, bi({ vi: 'Kiểm tra', en: 'Check' }));
