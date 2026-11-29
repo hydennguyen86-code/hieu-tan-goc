@@ -96,15 +96,15 @@
 
     steps: {
       hook: {
-        scenario: q('Bác nông dân có 12 m hàng rào. Bác rào hai mảnh vườn hình chữ nhật, mỗi mảnh dùng hết 12 m. Mảnh A dài 5 m, rộng 1 m. Mảnh B dài 3 m, rộng 3 m.', 'A farmer has 12 m of fence. She fences two rectangular gardens, using 12 m on each. Garden A is 5 m long and 1 m wide. Garden B is 3 m long and 3 m wide.'),
-        prompt: q('Mảnh nào trồng được nhiều rau hơn?', 'Which garden can grow more veggies?'),
+        scenario: q('Bác nông dân có hai đoạn hàng rào, mỗi đoạn dài 12 m. Bác rào hai mảnh vườn hình chữ nhật, mỗi mảnh dùng hết một đoạn. Mảnh A dài 5 m, rộng 1 m. Mảnh B dài 3 m, rộng 3 m.', 'A farmer has two lengths of fence, each 12 m long. She fences two rectangular gardens, using one length on each. Garden A is 5 m long and 1 m wide. Garden B is 3 m long and 3 m wide.'),
+        prompt: q('Mảnh nào có chỗ trồng rau rộng hơn?', 'Which garden has more growing space?'),
         options: [
           { text: q('Mảnh A, vì nó dài hơn', 'Garden A, because it is longer') },
           { text: q('Mảnh B', 'Garden B') },
           { text: q('Như nhau, vì cùng 12 m hàng rào', 'The same, because both use 12 m of fence') }
         ],
         answer: 1,
-        reveal: q('Mảnh B trồng được nhiều hơn. Cùng độ dài hàng rào nhưng hai mảnh vườn có chỗ trồng rau khác nhau. Hàng rào là chu vi. Chỗ trồng rau là diện tích.', 'Garden B grows more. The fence length is the same but the growing space differs. The fence is the perimeter. The growing space is the area.')
+        reveal: q('Mảnh B có chỗ trồng rộng hơn. Cùng độ dài hàng rào nhưng hai mảnh vườn có chỗ trồng rau khác nhau. Hàng rào là chu vi. Chỗ trồng rau là diện tích.', 'Garden B has more growing space. The fence length is the same but the growing space differs. The fence is the perimeter. The growing space is the area.')
       },
 
       explore: {
@@ -113,7 +113,7 @@
         tasks: [
           { id: 'area', auto: true, text: q('Kéo ra một hình chữ nhật có ít nhất 6 ô tím. Đếm ô tím rồi so với phép nhân dài × rộng.', 'Make a rectangle with at least 6 purple squares. Count them and compare with length × width.') },
           { id: 'square', auto: true, text: q('Kéo thành một hình vuông (dài bằng rộng, ít nhất 2 cm). Chu vi của nó là mấy?', 'Make a square (length equals width, at least 2 cm). What is its perimeter?') },
-          { id: 'rope', auto: true, text: q('Chọn “Sợi dây 12 cm”. Thử ít nhất 3 chiều dài khác nhau. Diện tích có giống nhau không?', 'Choose “12 cm rope”. Try at least 3 different lengths. Are the areas the same?') }
+          { id: 'rope', auto: true, text: q('Chọn “Sợi dây 12 cm”. Thử ít nhất 3 hình khác nhau bằng cách đổi cạnh ngang. Diện tích có giống nhau không?', 'Choose “12 cm rope”. Try at least 3 different shapes by changing the horizontal side. Are the areas the same?') }
         ],
         phet: {
           sim: 'area-builder', locale: 'vi',
@@ -167,7 +167,7 @@
             q('Dây dài 12 cm, nên dài + rộng luôn bằng 6.', 'The rope is 12 cm, so length + width is always 6.'),
             q('Hình dài mà hẹp: 5 và 1. Chỉ có 1 hàng ô, nên diện tích 5.', 'A long thin shape: 5 and 1. Only 1 row of squares, so the area is 5.'),
             q('Hình đều hơn: 3 và 3. Có 3 hàng, mỗi hàng 3 ô, nên diện tích 9.', 'A balanced shape: 3 and 3. That is 3 rows of 3 squares, so the area is 9.'),
-            q('Cùng độ dài dây nhưng nhiều hàng hơn thì chứa được nhiều ô hơn.', 'The same rope but more rows holds more squares.')
+            q('Cùng độ dài dây: số ô = số hàng × số ô mỗi hàng. Hình 5 × 1 chỉ có 1 hàng; hình 3 × 3 có 3 hàng, mỗi hàng 3 ô.', 'The same rope: squares = rows × squares per row. A 5 × 1 shape has only 1 row; a 3 × 3 shape has 3 rows of 3.')
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Chu vi hay diện tích đều đo bằng cm.”** Sai! Chu vi là độ dài nên đo bằng cm. Diện tích đếm ô vuông nên đo bằng cm² (xăng-ti-mét vuông).', '**“Perimeter and area are both in cm.”** Wrong! Perimeter is a length, so we use cm. Area counts squares, so we use cm² (square centimetres).') },
           { type: 'callout', kind: 'tip', text: q('Hình vuông là hình chữ nhật có 4 cạnh bằng nhau. Chu vi hình vuông cạnh 3 cm là 3 × 4 = 12 cm. Diện tích là 3 × 3 = 9 cm².', 'A square is a rectangle with 4 equal sides. The perimeter of a square with sides of 3 cm is 3 × 4 = 12 cm. Its area is 3 × 3 = 9 cm².') }
@@ -234,7 +234,7 @@
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: q('Một hình chữ nhật có 3 hàng ô, mỗi hàng 5 ô. Phép tính nhanh nhất để tìm số ô là gì?', 'A rectangle has 3 rows of 5 squares. What is the quickest way to find the number of squares?'),
             options: [
-              { text: q('5 × 3', '5 × 3'), correct: true, feedback: q('Đúng! Giống mảng chấm ở bài nhân: 5 ô được lấy 3 lần (3 hàng). Kết quả 15 cm².', 'Yes! Like the dot arrays in the multiplication lesson: 5 squares taken 3 times (3 rows). That makes 15 cm².') },
+              { text: q('5 × 3', '5 × 3'), correct: true, feedback: q('Đúng! Giống mảng chấm ở bài nhân: 5 ô được lấy 3 lần (3 hàng). Kết quả 15 ô.', 'Yes! Like the dot arrays in the multiplication lesson: 5 squares taken 3 times (3 rows). That makes 15 squares.') },
               { text: q('5 + 3', '5 + 3'), feedback: q('Cộng chỉ cho 8, ít hơn số ô thật. Các hàng bằng nhau nên ta nhân.', 'Adding gives only 8, fewer than the real squares. The rows are equal, so we multiply.') },
               { text: q('5 : 3', '5 ÷ 3'), feedback: q('Chia là chia nhóm, không phải gộp nhóm. Ở đây ta gộp 3 hàng bằng nhau.', 'Dividing splits things. Here we join 3 equal rows.') }
             ],
@@ -269,7 +269,7 @@
           caption: q('Cùng hàng rào, khác chỗ trồng rau.', 'Same fence, different growing space.') },
         questions: [
           { id: 'a-garden', type: 'mcq', kind: 'real-world',
-            prompt: q('Nhìn lại hai mảnh vườn. Vườn A (5 m × 1 m) và vườn B (3 m × 3 m). Mảnh nào trồng được nhiều rau hơn, và vì sao?', 'Look at the two gardens again. Garden A (5 m × 1 m) and garden B (3 m × 3 m). Which grows more, and why?'),
+            prompt: q('Nhìn lại hai mảnh vườn. Vườn A (5 m × 1 m) và vườn B (3 m × 3 m). Mảnh nào có chỗ trồng rau rộng hơn, và vì sao?', 'Look at the two gardens again. Garden A (5 m × 1 m) and garden B (3 m × 3 m). Which has more growing space, and why?'),
             options: [
               { text: q('Vườn B: phủ kín 9 ô vuông cạnh 1 m, vườn A chỉ 5 ô', 'Garden B: it holds 9 squares with 1 m sides, garden A only 5'), correct: true, feedback: q('Đúng! 3 × 3 = 9 còn 5 × 1 = 5. Hàng rào bằng nhau nhưng diện tích khác.', 'Yes! 3 × 3 = 9 and 5 × 1 = 5. The fence is equal but the area is not.') },
               { text: q('Vườn A, vì nó dài hơn', 'Garden A, because it is longer'), feedback: q('Dài nhưng chỉ có 1 hàng ô, nên chỉ được 5 ô. Vườn B có 3 hàng.', 'Long but only 1 row of squares, so just 5 squares. Garden B has 3 rows.') },

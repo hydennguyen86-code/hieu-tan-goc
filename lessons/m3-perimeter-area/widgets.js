@@ -68,9 +68,9 @@
       { value: 'free', label: { vi: 'Tự kéo hình', en: 'Drag freely' } },
       { value: 'rope', label: { vi: 'Sợi dây 12 cm', en: '12 cm rope' } }
     ], function () { return st.mode; }, function (v) { st.mode = v; if (v === 'rope') { st.w = 3; st.h = 3; } updateModeUi(); render(); }, 'mode');
-    var wR = range({ vi: 'Chiều dài (ô)', en: 'Length (squares)' }, 'w', function () { return st.w; }, function (v) { st.w = v; st.changed = true; render(); });
-    var hR = range({ vi: 'Chiều rộng (ô)', en: 'Width (squares)' }, 'h', function () { return st.h; }, function (v) { st.h = v; st.changed = true; render(); });
-    var ropeSeg = seg({ vi: 'Chiều dài của hình', en: 'Length of the shape' }, model.ropeWidths().map(function (n) { return { value: n, label: n + ' cm' }; }),
+    var wR = range({ vi: 'Cạnh ngang (ô)', en: 'Horizontal side (squares)' }, 'w', function () { return st.w; }, function (v) { st.w = v; st.changed = true; render(); });
+    var hR = range({ vi: 'Cạnh dọc (ô)', en: 'Vertical side (squares)' }, 'h', function () { return st.h; }, function (v) { st.h = v; st.changed = true; render(); });
+    var ropeSeg = seg({ vi: 'Cạnh ngang của hình', en: 'Horizontal side of the shape' }, model.ropeWidths().map(function (n) { return { value: n, label: n + ' cm' }; }),
       function () { return st.w; }, function (v) { st.w = v; st.h = model.ROPE / 2 - v; tryRope(); render(); }, 'rope-w');
     var freeBox = h('div.pa-row', null, [wR.node, hR.node]);
     var ropeBox = h('div.pa-row', null, [ropeSeg.node]);
@@ -88,9 +88,9 @@
     wrap.appendChild(freeBox); wrap.appendChild(ropeBox); wrap.appendChild(logBox);
     wrap.appendChild(out); wrap.appendChild(msg);
 
-    function updateModeUi() { freeBox.hidden = st.mode !== 'free'; ropeBox.hidden = st.mode !== 'rope'; logBox.hidden = st.mode !== 'rope'; ropeSeg.redraw(); if (st.mode === 'rope') tryRope(); }
+    function updateModeUi() { freeBox.hidden = st.mode !== 'free'; ropeBox.hidden = st.mode !== 'rope'; logBox.hidden = st.mode !== 'rope'; ropeSeg.redraw(); }
     function tryRope() {
-      var key = st.w + 'x' + st.h;
+      var key = Math.min(st.w, st.h) + 'x' + Math.max(st.w, st.h);
       if (!st.tried[key]) {
         st.tried[key] = model.area(st.w, st.h);
         var row = h('li', null, bi({ vi: st.w + ' cm × ' + st.h + ' cm: diện tích ' + st.tried[key] + ' cm²', en: st.w + ' cm × ' + st.h + ' cm: area ' + st.tried[key] + ' cm²' }));
