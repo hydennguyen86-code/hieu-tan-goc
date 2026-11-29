@@ -176,7 +176,7 @@
       playBtn.classList.toggle('snd-btn-on', cfg.on);
       KL.ui.clear(airBtn).appendChild(bi(airTarget > 0 ? { vi: 'Hút hết không khí', en: 'Pump out all the air' } : { vi: 'Cho không khí vào lại', en: 'Let the air back in' }));
       airBtn.classList.toggle('snd-btn-on', airTarget === 0);
-      KL.ui.clear(soundBtn).appendChild(bi(audio && audio.on ? { vi: 'Tắt âm thật', en: 'Turn real sound off' } : { vi: 'Nghe âm thật (nhỏ)', en: 'Hear the real tone (quiet)' }));
+      KL.ui.clear(soundBtn).appendChild(bi(audio && audio.on ? { vi: 'Tắt âm thật', en: 'Turn real sound off' } : { vi: 'Nghe âm thật (nhỏ, tại loa)', en: 'Hear the real tone (quiet, at the speaker)' }));
       soundBtn.classList.toggle('snd-btn-on', !!(audio && audio.on));
     }
 
@@ -237,7 +237,7 @@
       var hz = FREQS[cfg.freq].real;
       [
         { vi: 'Tần số: ' + hz + ' Hz (' + hz + ' dao động mỗi giây)', en: 'Frequency: ' + hz + ' Hz (' + hz + ' vibrations per second)' },
-        { vi: 'Độ to ở gần loa: khoảng ' + model.decibels(cfg.amp) + ' dB (minh hoạ)', en: 'Loudness near the speaker: about ' + model.decibels(cfg.amp) + ' dB (illustrative)' },
+        { vi: 'Mức âm ở gần loa: khoảng ' + model.decibels(cfg.amp) + ' dB (minh hoạ)', en: 'Sound level near the speaker: about ' + model.decibels(cfg.amp) + ' dB (illustrative)' },
         { vi: 'Không khí còn lại: ' + Math.round(air * 100) + '%', en: 'Air left: ' + Math.round(air * 100) + '%' },
         { vi: 'Tai: ' + (earLevel ? 'đang nghe thấy' : 'im lặng'), en: 'Ear: ' + (earLevel ? 'hearing sound' : 'silent') }
       ].forEach(function (x) { readout.appendChild(bi(x, 'span', 'wk-value')); });

@@ -119,17 +119,17 @@
     '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M388,140 L388,170 L130,170 L130,200"/><path d="M388,170 L388,200"/><path d="M388,170 L640,170 L640,200"/></g>' +
     box(14, 200, 236, 150, '#ffffff', MUTED) +
     T(132, 230, 'Môi trường truyền âm', 'What carries sound', { size: 16, weight: 800, fill: INK }) +
-    T(132, 266, 'rắn nhanh nhất, rồi lỏng,', 'fastest in solids, then liquids,', { size: 13, fill: INK }) +
-    T(132, 298, 'rồi khí (khoảng 340 m/s)', 'then gases (air: about 340 m/s)', { size: 13, fill: INK }) +
+    T(132, 266, 'thường rắn nhanh nhất, rồi', 'usually fastest in solids,', { size: 13, fill: INK }) +
+    T(132, 298, 'lỏng, rồi khí (không khí ~340 m/s)', 'then liquids, gases (air ~340 m/s)', { size: 13, fill: INK }) +
     T(132, 330, 'Chân không: KHÔNG truyền', 'Vacuum: does NOT carry it', { size: 13, weight: 800, fill: RED }) +
     box(262, 200, 236, 150, '#ffffff', MUTED) +
     T(380, 230, 'Biên độ lớn', 'Bigger amplitude', { size: 16, weight: 800, fill: INK }) +
     sine(290, 470, 278, 20, 2) +
-    T(380, 330, 'âm to hơn (đo bằng dB)', 'louder (measured in dB)', { size: 13, fill: INK }) +
+    T(380, 330, 'mức âm lớn hơn (dB)', 'higher sound level (dB)', { size: 13, fill: INK }) +
     box(510, 200, 236, 150, '#ffffff', MUTED) +
     T(628, 230, 'Tần số lớn', 'Higher frequency', { size: 16, weight: 800, fill: INK }) +
     sine(538, 718, 278, 14, 6) +
-    T(628, 330, 'âm cao (bổng) hơn, đo bằng Hz', 'higher pitch, measured in Hz', { size: 13, fill: INK }) +
+    T(628, 330, 'âm cao hơn; tần số đo bằng Hz', 'higher pitch; frequency in Hz', { size: 13, fill: INK }) +
     box(130, 380, 500, 80, '#fee2e2', RED) +
     T(380, 410, 'Âm to KHÔNG đi nhanh hơn. Độ to và độ cao là hai chuyện khác nhau.', 'Loud is NOT faster. Loudness and pitch are two different things.', { size: 14, weight: 800, fill: '#7f1d1d' }) +
     '</svg>';
@@ -240,7 +240,7 @@
             { vi: 'Đổi biên độ không làm âm tới tai sớm hơn, đổi tần số cũng vậy: thời gian đi tới tai vẫn thế. Tốc độ của âm do **môi trường** quyết định.', en: 'Changing the amplitude did not make the sound arrive sooner, and neither did changing the frequency: the travel time stayed the same. The speed of sound is set by the **medium**.' }
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"Âm cao là âm to."** Không phải. Trong đời thường ta hay nói "vặn nhạc cao lên" khi muốn to hơn, nhưng trong khoa học, *cao* nói về tần số còn *to* nói về biên độ. Tiếng muỗi vo ve khá cao mà rất nhỏ; một tiếng sấm rền rất trầm mà rất to.', en: '**"A high sound is a loud sound."** No. People say "turn it up" for louder, but in science *high* is about frequency and *loud* is about amplitude. A mosquito\'s whine is fairly high yet very quiet; a rumble of thunder is very low yet very loud.' } },
-          { type: 'text', text: { vi: 'Độ to thường đo bằng **đêxiben (dB)**. Vài con số để hình dung (làm tròn): tiếng thì thầm khoảng 30 dB, nói chuyện khoảng 60 dB, đường phố đông xe khoảng 80 dB. Âm rất to, kéo dài có thể làm hỏng tai vĩnh viễn. Đứng càng xa nguồn âm thì nghe càng nhỏ, vì dao động bị dàn ra và yếu dần.', en: 'Loudness is often measured in **decibels (dB)**. Some rounded numbers to picture it: a whisper is about 30 dB, conversation about 60 dB, a busy street about 80 dB. Very loud sound for a long time can damage hearing for good. The further you are from the source, the quieter it sounds, because the vibration spreads out and weakens.' } },
+          { type: 'text', text: { vi: 'Mức cường độ âm đo bằng **đêxiben (dB)**; cùng tần số và cùng điều kiện nghe, mức dB lớn hơn thì âm to hơn. Vài con số để hình dung (làm tròn): tiếng thì thầm khoảng 30 dB, nói chuyện khoảng 60 dB, đường phố đông xe khoảng 80 dB. Âm rất to, kéo dài có thể làm hỏng tai vĩnh viễn. Đứng càng xa nguồn âm thì nghe càng nhỏ, vì dao động bị dàn ra và yếu dần.', en: 'Sound intensity level is measured in **decibels (dB)**; at the same frequency and listening conditions, a higher dB level means a louder sound. Some rounded numbers to picture it: a whisper is about 30 dB, conversation about 60 dB, a busy street about 80 dB. Very loud sound for a long time can damage hearing for good. The further you are from the source, the quieter it sounds, because the vibration spreads out and weakens.' } },
           { type: 'figure', svg: figMedia,
             alt: { vi: 'Biểu đồ thanh: chân không không truyền âm; không khí khoảng 340 m/s; nước khoảng 1 500 m/s; thép hơn 5 000 m/s.', en: 'Bar chart: a vacuum does not carry sound; air about 340 m/s; water about 1,500 m/s; steel over 5,000 m/s.' },
             caption: { vi: 'Âm truyền được trong chất rắn, lỏng, khí; nói chung nhanh nhất trong chất rắn.', en: 'Sound travels through solids, liquids and gases; in general fastest in solids.' } },
@@ -266,7 +266,7 @@
           { vi: 'Mọi nguồn âm đều đang dao động.', en: 'Every sound source is vibrating.' },
           { vi: 'Sóng âm là dao động lan truyền qua môi trường; các hạt chỉ dao động tại chỗ, không bay tới tai.', en: 'A sound wave is a vibration spreading through a medium; particles only vibrate in place, they do not fly to the ear.' },
           { vi: 'Âm truyền được trong chất rắn, lỏng, khí (nói chung rắn nhanh nhất), không truyền được trong chân không. Trong không khí khoảng 340 m/s.', en: 'Sound travels through solids, liquids and gases (usually fastest in solids) but not through a vacuum. In air: about 340 m/s.' },
-          { vi: 'Biên độ dao động càng lớn thì âm càng to (độ to đo bằng dB).', en: 'The bigger the amplitude, the louder the sound (loudness in dB).' },
+          { vi: 'Biên độ dao động càng lớn thì âm càng to; mức cường độ âm đo bằng dB.', en: 'The bigger the amplitude, the louder the sound; sound intensity level is measured in dB.' },
           { vi: 'Tần số (số dao động mỗi giây, Hz) càng lớn thì âm càng cao (bổng); người nghe được khoảng 20 Hz đến 20 000 Hz.', en: 'The higher the frequency (vibrations per second, Hz), the higher the pitch; people hear about 20 Hz to 20,000 Hz.' }
         ],
         links: [
@@ -304,7 +304,7 @@
               { text: { vi: 'B cao hơn, vì đồ thị B vẽ cao hơn', en: 'B is higher, because graph B reaches higher' }, feedback: { vi: 'Đây là nhầm "cao" của hình vẽ với "cao" của âm. Đồ thị lệch xa hơn nghĩa là biên độ lớn, tức âm to hơn, không phải bổng hơn.', en: 'This mixes up "high" on the drawing with high pitch. A graph that swings further means a bigger amplitude, so a louder sound, not a higher one.' } },
               { text: { vi: 'A to hơn, vì A có nhiều đỉnh hơn', en: 'A is louder, because it has more peaks' }, feedback: { vi: 'Số đỉnh trong cùng thời gian cho biết tần số (độ cao), không cho biết độ to. Độ to xem ở chỗ đồ thị lệch xa tới đâu.', en: 'The number of peaks in the same time gives the frequency (pitch), not the loudness. For loudness, look at how far the graph swings.' } }
             ],
-            explain: { vi: 'Đọc đồ thị dao động: lệch xa hay gần cho biết to hay nhỏ; dày hay thưa cho biết bổng hay trầm.', en: 'Reading a vibration graph: how far it swings tells loud or quiet; how crowded it is tells high or low.' } },
+            explain: { vi: 'Đọc đồ thị dao động: lệch xa hay gần cho biết to hay nhỏ; dày hay thưa cho biết bổng hay trầm. Quy ước của mô hình: độ to chỉ xét theo biên độ, bỏ qua độ nhạy của tai theo tần số.', en: 'Reading a vibration graph: how far it swings tells loud or quiet; how crowded it is tells high or low. Model convention: loudness here is judged by amplitude only, ignoring how ear sensitivity varies with frequency.' } },
 
           { id: 'p-sort', type: 'classify', kind: 'real-world',
             prompt: { vi: 'Mỗi việc sau chủ yếu làm thay đổi độ to hay độ cao của âm?', en: 'Does each action mainly change the loudness or the pitch of the sound?' },
@@ -355,7 +355,7 @@
         intro: { vi: 'Âm thanh có mặt ở khắp nơi quanh con: tiếng sấm, tai nghe, cái bàn học. Hãy dùng những gì con vừa hiểu để giải thích chúng.', en: 'Sound is all around you: thunder, earphones, your desk. Use what you just understood to explain them.' },
         questions: [
           { id: 'a-thunder', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Con thấy tia chớp, đếm được 3 giây thì nghe tiếng sấm. Ánh sáng tới gần như ngay lập tức. Cơn dông cách con khoảng bao nhiêu mét? (Âm trong không khí đi khoảng 340 m/s.)', en: 'You see lightning and count 3 seconds before you hear the thunder. The light arrives almost instantly. About how many metres away is the storm? (Sound travels about 340 m/s in air.)' },
+            prompt: { vi: 'Con thấy tia chớp, đếm được 3 giây thì nghe tiếng sấm. Ánh sáng tới gần như ngay lập tức. Chỗ tia chớp cách con khoảng bao nhiêu mét? (Âm trong không khí đi khoảng 340 m/s.)', en: 'You see lightning and count 3 seconds before you hear the thunder. The light arrives almost instantly. About how many metres away is the lightning? (Sound travels about 340 m/s in air.)' },
             answer: 1020, tolerance: 30, unit: { vi: 'm', en: 'm' },
             commonErrors: [
               { value: 340, feedback: { vi: '340 m là quãng đường âm đi trong 1 giây. Tiếng sấm đã đi 3 giây.', en: '340 m is how far sound goes in 1 second. The thunder travelled for 3 seconds.' } },
@@ -383,7 +383,7 @@
             explain: { vi: 'Độ to (biên độ) và thời gian nghe quyết định nguy cơ hại tai. Vặn nhỏ và cho tai nghỉ.', en: 'Loudness (amplitude) and listening time decide the risk to hearing. Turn it down and let your ears rest.' } },
 
           { id: 'a-whistle', type: 'mcq', kind: 'explain',
-            prompt: { vi: 'Có loại còi huấn luyện chó: thổi thì chó vểnh tai chạy tới, còn người đứng cạnh không nghe thấy gì. Giải thích nào đúng?', en: 'There are dog-training whistles: blow one and the dog pricks up its ears and runs over, while the person next to it hears nothing. Which explanation is right?' },
+            prompt: { vi: 'Có loại còi huấn luyện chó phát âm khoảng 25 000 Hz: thổi thì chó vểnh tai chạy tới, còn người đứng cạnh không nghe thấy gì. Giải thích nào đúng?', en: 'Some dog-training whistles make a sound of about 25,000 Hz: blow one and the dog pricks up its ears and runs over, while the person next to it hears nothing. Which explanation is right?' },
             options: [
               { text: { vi: 'Còi phát âm có tần số trên 20 000 Hz (siêu âm): tai người không nghe được nhưng tai chó nghe được', en: 'The whistle makes sound above 20,000 Hz (ultrasound): human ears cannot hear it but dog ears can' }, correct: true, feedback: { vi: 'Mỗi loài nghe được một khoảng tần số riêng. Chó nghe được những âm bổng hơn mức cao nhất mà người nghe được.', en: 'Each animal hears its own range of frequencies. Dogs hear sounds higher than the highest a person can.' } },
               { text: { vi: 'Còi phát âm rất nhỏ, chỉ tai thính như chó mới nghe được', en: 'The whistle is very quiet, so only sharp ears like a dog\'s can hear it' }, feedback: { vi: 'Nếu chỉ là âm nhỏ thì người ghé sát tai vào còi sẽ nghe thấy. Người không nghe được vì tần số nằm ngoài khoảng tai người cảm nhận, không phải vì nhỏ.', en: 'If it were only quiet, a person putting an ear close would hear it. People miss it because the frequency is outside the human range, not because it is quiet.' } },
@@ -391,7 +391,7 @@
             ],
             explain: { vi: 'Người nghe được khoảng 20 Hz đến 20 000 Hz. Âm trên 20 000 Hz là siêu âm, dưới 20 Hz là hạ âm.', en: 'People hear about 20 Hz to 20,000 Hz. Above 20,000 Hz is ultrasound; below 20 Hz is infrasound.' } }
         ],
-        mission: { vi: 'Căng vài sợi dây thun quanh một hộp nhựa hoặc hộp giấy rỗng (không nắp) để làm "đàn". (1) Gảy nhẹ rồi gảy mạnh một sợi: cái gì thay đổi? (2) Kéo căng thêm sợi đó rồi gảy: cái gì thay đổi? (3) Đặt vài hạt gạo lên mặt hộp và gảy: con thấy gì chứng tỏ hộp đang dao động?', en: 'Stretch a few rubber bands around an empty plastic or cardboard box (no lid) to make a "guitar". (1) Pluck one band gently, then hard: what changes? (2) Stretch that band tighter and pluck again: what changes? (3) Put a few grains of rice on the box and pluck: what shows you the box is vibrating?' }
+        mission: { vi: 'Căng vài sợi dây thun quanh một hộp nhựa hoặc hộp giấy rỗng (không nắp) để làm "đàn". (1) Gảy nhẹ rồi gảy mạnh một sợi: cái gì thay đổi? (2) Kéo căng thêm sợi đó rồi gảy: cái gì thay đổi? (3) Đặt vài hạt gạo lên mặt đáy kín của hộp (không phải miệng hộp hở) và gảy: con thấy gì chứng tỏ hộp đang dao động?', en: 'Stretch a few rubber bands around an empty plastic or cardboard box (no lid) to make a "guitar". (1) Pluck one band gently, then hard: what changes? (2) Stretch that band tighter and pluck again: what changes? (3) Put a few grains of rice on the closed bottom of the box (not the open mouth) and pluck: what shows you the box is vibrating?' }
       },
 
       /* 7 ---------------------------------------------------------------- */
@@ -407,7 +407,7 @@
           { id: 'media', front: { vi: 'Âm đi nhanh nhất trong chất rắn, lỏng hay khí? Trong không khí khoảng bao nhiêu?', en: 'Is sound usually fastest in solids, liquids or gases? About how fast in air?' },
             back: { vi: 'Nói chung nhanh nhất trong chất rắn, rồi lỏng, chậm nhất là khí. Trong không khí khoảng 340 m/s.', en: 'Usually fastest in solids, then liquids, slowest in gases. In air about 340 m/s.' } },
           { id: 'loudness', front: { vi: 'Âm to hay nhỏ do đâu? Đơn vị đo độ to là gì?', en: 'What makes a sound loud or quiet? What unit measures loudness?' },
-            back: { vi: 'Do biên độ dao động: biên độ càng lớn, âm càng to. Độ to thường đo bằng đêxiben (dB).', en: 'The amplitude: the bigger it is, the louder the sound. Loudness is often measured in decibels (dB).' } },
+            back: { vi: 'Do biên độ dao động: biên độ càng lớn, âm càng to. Mức cường độ âm đo bằng đêxiben (dB).', en: 'The amplitude: the bigger it is, the louder the sound. Sound intensity level is measured in decibels (dB).' } },
           { id: 'pitch', front: { vi: 'Tần số là gì? Tần số lớn thì âm thế nào?', en: 'What is frequency? What does a higher frequency sound like?' },
             back: { vi: 'Số dao động trong 1 giây, đo bằng hertz (Hz). Tần số càng lớn thì âm càng cao (bổng).', en: 'The number of vibrations per second, in hertz (Hz). The higher the frequency, the higher the pitch.' } },
           { id: 'high-not-loud', front: { vi: 'Đúng hay sai: "Âm to hơn thì cũng cao hơn và đi nhanh hơn." Giải thích.', en: 'True or false: "A louder sound is also higher and faster." Explain.' },
