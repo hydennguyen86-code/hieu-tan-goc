@@ -26,6 +26,10 @@ async function main() {
       const context = await browser.newContext();
       await context.route(site + '/**', async route => {
         const request = route.request();
+        if (context.progressOffline && new URL(request.url()).pathname.startsWith('/api/progress/')) {
+          await route.abort();
+          return;
+        }
         const target = new URL(request.url());
         const headers = await request.allHeaders();
         if (request.method() === 'PUT') headers.origin = site;
@@ -44,35 +48,44 @@ async function main() {
       await page.waitForSelector('[data-view="device-progress"]');
       return page;
     }
-    const a = await device(), b = await device();
+    const a = await device();
     const note = '[data-view="device-progress"] [role="status"]';
     const putMark = (page, value) => page.evaluate(value => {
       const rec = KL.store.lessonRec(KL.store.active(), 'p7-magnet');
+      rec.status = value.length === 2 ? 'done' : 'started';
+      rec.updatedAt = new Date().toISOString();
       rec.stepsDone = value;
       KL.store.save();
     }, value);
     const readMark = page => page.evaluate(() => KL.store.active().lessons['p7-magnet']?.stepsDone || []);
-    async function clickAndWait(page, action, message) {
-      await page.locator('[data-act="progress-' + action + '"]').click();
-      await page.locator(note, { hasText: message }).waitFor({ timeout: 4000 }).catch(async error => {
+    const uploaded = page => page.waitForResponse(response =>
+      response.url().endsWith('/api/progress/p7') && response.request().method() === 'PUT' && response.status() === 200);
+    async function waitNote(page, message) {
+      await page.locator(note, { hasText: message }).waitFor({ timeout: 6000 }).catch(async error => {
         throw new Error('Expected ' + message + ', received ' + await page.locator(note).innerText(), { cause: error });
       });
     }
-    await putMark(a, ['hook']);
-    await clickAndWait(a, 'push', 'Đã gửi.');
-    await clickAndWait(b, 'pull', 'Đã nhận tiến độ.');
+
+    await Promise.all([uploaded(a), putMark(a, ['hook'])]);
+    const b = await device();
     assert.deepEqual(await readMark(b), ['hook']);
-    await putMark(b, ['hook', 'explore']);
-    await clickAndWait(b, 'push', 'Đã gửi.');
+    await b.locator('[data-view="device-progress"] a[href="#/lesson/p7-magnet"]').waitFor();
+
+    a.context().progressOffline = true;
     await putMark(a, ['hook', 'why']);
-    await clickAndWait(a, 'push', 'Máy chủ đã có bản khác.');
+    await waitNote(a, 'Đã giữ trên máy.');
+    await Promise.all([uploaded(b), putMark(b, ['hook', 'explore'])]);
+    a.context().progressOffline = false;
+    await a.evaluate(() => dispatchEvent(new Event('online')));
+    await waitNote(a, 'Hai máy có tiến độ khác nhau.');
     assert.deepEqual(await readMark(a), ['hook', 'why']);
     a.once('dialog', dialog => dialog.accept());
-    await clickAndWait(a, 'pull', 'Đã nhận tiến độ.');
+    await a.locator('[data-progress-recovery]').click();
+    await waitNote(a, 'Tiến độ đã đồng bộ.');
     assert.deepEqual(await readMark(a), ['hook', 'explore']);
     const backup = await a.evaluate(() => JSON.parse(localStorage.getItem('kl.goldSync.v1.progress.p7.backup')));
     assert.deepEqual(backup.profiles.p7.lessons['p7-magnet'].stepsDone, ['hook', 'why']);
-    console.log('Device transfer, conflict, and local backup passed.');
+    console.log('Automatic send, refresh-free resume on a second device, offline conflict, and local backup passed.');
   } finally {
     await browser.close();
     server.kill();

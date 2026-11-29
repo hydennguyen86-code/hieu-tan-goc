@@ -47,10 +47,8 @@ Chỉ khi bố mẹ bấm tổng hợp, máy chủ mới gửi số liệu bảy
 
 Mỗi trình duyệt định cấu hình một hồ sơ. Trên Mac và điện thoại, vào **Bố mẹ → Huy chương Vàng → Tổng kết từ các máy**. Giữ địa chỉ của Smartlearn, chọn cùng hồ sơ và lưu cùng mã thiết bị của bé. Mã Bố mẹ chỉ dùng để đọc thống kê. Mã này không cấp quyền tải hồ sơ học.
 
-1. Học xong trên máy A, về trang chủ, phần **Học tiếp trên máy khác**, bấm **Gửi tiến độ**.
-2. Trước khi học trên máy B, chọn cùng hồ sơ, về trang chủ và bấm **Nhận tiến độ**.
-3. Khi đổi chiều, gửi từ máy B trước. Nếu máy A đã thay đổi đồng thời, nút gửi báo xung đột và hai bản vẫn được giữ. Khi chọn nhận và xác nhận thay bản đang học, app để lại bản dự phòng ngay trên trình duyệt. Có thể bấm **Tải bản trước khi nhận** để giữ một tệp riêng.
+Sau bước kết nối một lần, khi bé làm bài, học xong hoặc ôn thẻ, Smartlearn lưu trên trình duyệt và tự đồng bộ lên máy chủ khi có mạng. Mở cùng hồ sơ trên máy khác sẽ tự tải bản mới. Trang chủ có nút mở lại bài còn dang dở. Nếu đóng trang trước khi đồng bộ xong, app thử gửi lại lần sau khi mở thiết bị đó và có kết nối.
 
-Lần đầu, chọn máy đang có tiến độ đầy đủ nhất để gửi. Tiến độ trước đây khi mở bằng file:// nằm ở nơi khác, có thể chuyển vào web bằng chức năng xuất và nhập JSON trước khi gửi. App chuyển từng hồ sơ gồm bài, thẻ ôn, lỗi và huy chương. Tên, PIN và cài đặt AI ở nơi cũ. Sau lần gửi thành công đầu tiên, trang Bố mẹ dùng tổng kết đi kèm bản tiến độ đã gửi. App không tự hợp nhất hai lượt học song song.
+Nếu hai máy cùng có thay đổi, app giữ cả hai bản. Chỉ khi bố mẹ chọn nhận bản máy chủ và xác nhận, app mới thay bản trên thiết bị và giữ bản cũ để tải lại. App chưa tự gộp các lượt học song song. Tiến độ cũ của bản file:// có thể chuyển sang web bằng chức năng xuất và nhập JSON. App đồng bộ từng hồ sơ gồm bài, thẻ ôn, lỗi và huy chương. Tên, PIN và cài đặt AI vẫn ở trình duyệt.
 
 Dữ liệu của hai hồ sơ nằm trong `gold-relay.json.progress`, cạnh cấu hình Gold trên máy chủ. Sao lưu tệp này khi sao lưu máy chủ. App yêu cầu mã thiết bị tương ứng cho cả đọc lẫn ghi.

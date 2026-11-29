@@ -88,6 +88,8 @@
     KL.store.load();
     I.setMode(KL.store.state.settings.lang);
     return app.loadLessons().then(function () {
+      return KL.goldSync.onOpen();
+    }).then(function () {
       root.addEventListener('hashchange', app.route);
       if (!KL.store.active() && parseHash().name !== '') root.location.hash = '#/';
       app.route();

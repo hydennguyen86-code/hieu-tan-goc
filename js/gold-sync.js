@@ -18,15 +18,16 @@
     return url.origin;
   }
 
-  function request(origin, path, token, data, analyze) {
+  function request(origin, path, token, data, analyze, boot) {
     var controller = new AbortController();
-    var expiry = root.setTimeout(function () { controller.abort(); }, analyze ? 85000 : (path.startsWith('/api/progress/') ? 25000 : 8000));
+    var expiry = root.setTimeout(function () { controller.abort(); }, boot ? 3500 : analyze ? 85000 : (path.startsWith('/api/progress/') ? 10000 : 8000));
     var headers = { Authorization: 'Bearer ' + token };
     if (data) headers['Content-Type'] = 'application/json';
     return root.fetch(origin + path, {
       method: analyze ? 'POST' : (data ? 'PUT' : 'GET'), headers: headers, body: data,
       signal: controller.signal, cache: 'no-store',
-      credentials: origin === root.location.origin ? 'same-origin' : 'omit', redirect: 'error'
+      credentials: origin === root.location.origin ? 'same-origin' : 'omit', redirect: 'error',
+      keepalive: Boolean(data && path.startsWith('/api/progress/') && new Blob([data]).size < 60000)
     }).then(function (response) {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.json();
@@ -41,6 +42,7 @@
   function publish() {
     if (sending) { pending = true; return Promise.resolve(false); }
     var settings = config();
+    if (settings.origin === root.location.origin && root.location.protocol === "https:") return Promise.resolve(false);
     if (!settings.origin || !settings.kidToken || profiles.indexOf(settings.profile) < 0 || !KL.gold || !KL.store.state) return Promise.resolve(false);
     var snapshot = KL.gold.snapshot();
     var profile = snapshot.profiles.find(function (item) { return item.id === settings.profile; });
@@ -140,7 +142,8 @@
       revision++;
       sent = '';
       message('Đã lưu cấu hình trên trình duyệt này.', 'Settings saved in this browser.');
-      if (next.kidToken && !next.parentToken) publish().then(function (ok) {
+      if (next.kidToken && next.origin === root.location.origin) { scheduleProgress(0); if (next.parentToken) refresh(); }
+      else if (next.kidToken && !next.parentToken) publish().then(function (ok) {
         message(ok ? 'Đã gửi tổng kết của bé.' : 'Chưa gửi được. App sẽ thử lại khi đang mở.', ok ? 'Child summary sent.' : 'Unable to send yet. The app retries while open.');
       });
       else { schedule(); refresh(); }
@@ -197,136 +200,191 @@
   }
 
   var PROGRESS_FIELDS = ['unlockAll', 'lessons', 'cards', 'days', 'log', 'guard', 'mistakes', 'badges', 'pending', 'drill'];
+  var progressTimer, inProgress, again = false, uiState = 'idle';
 
   function profileData(profile) {
-    return Object.fromEntries(PROGRESS_FIELDS.map(function (key) { return [key, profile[key]]; }));
+    var result = Object.fromEntries(PROGRESS_FIELDS.map(function (key) { return [key, profile[key]]; }));
+    result.guard = Object.fromEntries(Object.entries(result.guard || {}).filter(function (pair) { return pair[1] !== 0; }));
+    return result;
   }
 
-  async function fingerprint(data) {
-    var digest = await root.crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(data)));
+  function hasLearning(profile) {
+    return profile.unlockAll || PROGRESS_FIELDS.slice(1).some(function (key) { return Object.keys(profile[key] || {}).length; });
+  }
+
+  async function fingerprint(text) {
+    var digest = await root.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
     return Array.from(new Uint8Array(digest), function (byte) { return byte.toString(16).padStart(2, '0'); }).join('');
   }
 
-  function progressPanel(profileId) {
-    var storage = root.localStorage, base = KEY + '.progress.' + profileId;
-    var status = h('p', { role: 'status' }), buttons = [];
-    var path = '/api/progress/' + profileId;
-    function message(vi, en) { ui.clear(status).appendChild(labels(vi, en, 'span')); }
+  function connected() {
+    var settings = config();
+    return root.location.protocol === 'https:' && settings.origin === root.location.origin &&
+      settings.kidToken && profiles.includes(settings.profile) ? settings : null;
+  }
 
-    function currentData() {
-      var local = profileData(KL.store.profile(profileId));
-      var stored = JSON.parse(storage.getItem(KL.store.KEY));
-      if (stored && stored.updatedAt !== KL.store.state.updatedAt) {
-        throw new Error('stale-tab');
-      }
-      return local;
+  var messages = {
+    idle: ['Tiến độ tự đồng bộ giữa các máy đã kết nối.', 'Progress syncs automatically between linked devices.'],
+    sync: ['Đang đồng bộ…', 'Syncing…'],
+    saved: ['Tiến độ đã đồng bộ.', 'Progress is synced.'],
+    offline: ['Đã giữ trên máy. App sẽ đồng bộ lại khi có mạng.', 'Saved here. The app will sync again when online.'],
+    auth: ['Kiểm tra mã thiết bị trong trang Bố mẹ.', 'Check the device token in the parent page.'],
+    conflict: ['Hai máy có tiến độ khác nhau. App đã giữ cả hai bản.', 'Both devices have different progress. Both copies were kept.'],
+    newer: ['Có tiến độ mới trên máy chủ. Về Trang chủ để nhận.', 'New progress is available. Return home to receive it.']
+  };
+  function paint(state) {
+    uiState = state;
+    var status = root.document.querySelector('[data-progress-status]');
+    if (status) ui.clear(status).appendChild(labels(messages[state][0], messages[state][1], 'span'));
+    var recovery = root.document.querySelector('[data-progress-recovery]');
+    if (recovery) recovery.hidden = state !== 'conflict';
+  }
+
+  function scheduleProgress(delay) {
+    root.clearTimeout(progressTimer);
+    progressTimer = root.setTimeout(function () { syncProgress(); }, delay === undefined ? 300 : delay);
+  }
+
+  function stampKey(profile) { return KEY + '.progress.' + profile; }
+
+  function syncProgress(options) {
+    options = options || {};
+    var settings = connected();
+    if (!settings || !KL.store.state || !KL.app) return Promise.resolve();
+    if (inProgress) {
+      if (!options.force) { again = true; return inProgress; }
+      return inProgress.then(function () { return syncProgress(options); });
     }
 
-    function latestBackup() { return storage.getItem(base + '.backup'); }
-    function downloadBackup() {
-      var text = latestBackup();
-      if (!text) { message('Chưa có bản dự phòng trên máy này.', 'No previous copy on this device.'); return; }
-      var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    var profileId = settings.profile;
+    var path = '/api/progress/' + profileId;
+    var storage = root.localStorage, base = stampKey(profileId);
+    inProgress = (async function () {
+      try {
+        var local = profileData(KL.store.profile(profileId));
+        var localText = JSON.stringify(local);
+        var persisted = storage.getItem(KL.store.KEY);
+        var storedState = JSON.parse(persisted);
+        if (storedState && storedState.updatedAt !== KL.store.state.updatedAt) { paint('conflict'); return; }
+        var stamp = JSON.parse(storage.getItem(base)) || { revision: 0 };
+        var hash = await fingerprint(localText);
+        var remote = await request(settings.origin, path, settings.kidToken, null, false, options.boot);
+        var current = connected();
+        if (!current || current.profile !== profileId || current.kidToken !== settings.kidToken) return;
+        var remoteText = remote.profile ? JSON.stringify(profileData(remote.profile)) : null;
+        var unchanged = localText === remoteText;
+        var newer = remote.revision !== stamp.revision;
+        var dirty = stamp.hash ? stamp.hash !== hash : hasLearning(local);
+        if (unchanged || (!remote.profile && !dirty)) {
+          storage.setItem(base, JSON.stringify({ revision: remote.revision, hash: hash }));
+          paint('saved');
+          return;
+        }
+        if ((newer || options.force) && remote.profile) {
+          if (dirty && !options.force) { paint('conflict'); return; }
+          var onHome = !root.location.hash || /^#\/(?:home)?$/.test(root.location.hash);
+          if (!options.boot && !onHome) { paint('newer'); return; }
+          if (JSON.stringify(profileData(KL.store.profile(profileId))) !== localText ||
+              storage.getItem(KL.store.KEY) !== persisted) { again = true; return; }
+          var previous = KL.store.exportJSON();
+          if (options.force) storage.setItem(base + '.backup', previous);
+          var state = JSON.parse(previous);
+          Object.assign(state.profiles[profileId], profileData(remote.profile));
+          var next = KL.store.normalize(state);
+          var receivedHash = await fingerprint(JSON.stringify(profileData(next.profiles[profileId])));
+          if (storage.getItem(KL.store.KEY) !== persisted ||
+              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again = true; return; }
+          storage.setItem(KL.store.KEY, JSON.stringify(next));
+          KL.store.state = next;
+          storage.setItem(base, JSON.stringify({ revision: remote.revision, hash: receivedHash }));
+          if (!options.boot) KL.app.route();
+          paint('saved');
+          return;
+        }
+        if (dirty && !options.force) {
+          if (JSON.stringify(profileData(KL.store.profile(profileId))) !== localText ||
+              storage.getItem(KL.store.KEY) !== persisted) { again = true; return; }
+          paint('sync');
+          var summary = KL.gold.snapshot().profiles.find(function (item) { return item.id === profileId; });
+          var saved = await request(settings.origin, path, settings.kidToken, JSON.stringify({
+            revision: stamp.revision, profile: JSON.parse(localText), summary: summary
+          }));
+          storage.setItem(base, JSON.stringify({ revision: saved.revision, hash: hash }));
+        }
+        paint('saved');
+      } catch (error) {
+        paint(error.message === 'HTTP 409' ? 'conflict' : error.message === 'HTTP 401' || error.message === 'HTTP 404' ? 'auth' : 'offline');
+      }
+    })().finally(function () {
+      inProgress = null;
+      if (again) { again = false; scheduleProgress(0); }
+    });
+    return inProgress;
+  }
+
+  function progressStatus() { return h('p.small', { role: 'status', 'data-progress-status': '1' },
+    labels(messages[uiState][0], messages[uiState][1], 'span')); }
+
+  function progressPanel(profile) {
+    var id = profile.id, storage = root.localStorage;
+    var base = stampKey(id);
+    var recovery = h('button.btn', { type: 'button', 'data-progress-recovery': '1', hidden: uiState !== 'conflict',
+      onclick: function () {
+        if (root.confirm(KL.i18n.plain({ vi: 'Nhận bản máy chủ và giữ bản hiện tại để tải lại?',
+          en: 'Receive the server copy and keep the current copy for download?' }))) syncProgress({ force: true });
+      } }, labels('Nhận bản máy chủ', 'Receive server copy', 'span'));
+    var backup = storage.getItem(base + '.backup');
+    var download = backup ? h('button.btn', { type: 'button', onclick: function () {
+      var url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }));
       var link = h('a', { href: url, download: 'smartlearn-truoc-khi-nhan.json' });
       root.document.body.appendChild(link);
       link.click();
       link.remove();
       root.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    }
-
-    async function transfer(upload) {
-      var settings = config();
-      if (settings.profile !== profileId || !settings.kidToken || settings.origin !== root.location.origin) {
-        message('Cần mã thiết bị của hồ sơ này trong trang Bố mẹ.', 'Set up this learner’s device token in the parent page.');
-        return;
-      }
-      buttons.forEach(function (button) { button.disabled = true; });
-      message('Đang kết nối…', 'Connecting…');
-      try {
-        var local = currentData();
-        var persisted = storage.getItem(KL.store.KEY);
-        var stamp = JSON.parse(storage.getItem(base)) || { revision: 0 };
-        var hash = await fingerprint(local);
-        if (upload) {
-          var summary = KL.gold.snapshot().profiles.find(function (item) { return item.id === profileId; });
-          var saved = await request(settings.origin, path, settings.kidToken, JSON.stringify({
-            revision: stamp.revision, profile: local, summary: summary
-          }));
-          storage.setItem(base, JSON.stringify({ revision: saved.revision, hash: hash }));
-          message('Đã gửi. Sang thiết bị kia và chọn Nhận tiến độ.', 'Saved. On the other device, choose Receive progress.');
-          return;
-        }
-        var remote = await request(settings.origin, path, settings.kidToken);
-        if (!remote.profile) { message('Máy chủ chưa có tiến độ. Hãy gửi từ máy đang học trước.', 'Nothing saved yet. Send from the learning device first.'); return; }
-        if (hash !== await fingerprint(currentData()) || persisted !== storage.getItem(KL.store.KEY)) {
-          throw new Error('stale-tab');
-        }
-        var hasLearning = Object.keys(local.lessons).length || Object.keys(local.cards).length ||
-          Object.keys(local.days).length || Object.keys(local.badges).length || local.mistakes.length || local.log.length;
-        if (hash !== stamp.hash && hasLearning && !root.confirm(KL.i18n.plain({
-          vi: 'Máy này có dữ liệu chưa gửi. Nhận bản từ máy chủ và giữ bản hiện tại để tải lại?',
-          en: 'This device has unsent changes. Receive the server copy and keep the current copy for download?'
-        }))) {
-          message('Đã giữ tiến độ trên máy này.', 'The local progress was kept.'); return;
-        }
-        var previous = KL.store.exportJSON();
-        storage.setItem(base + '.backup', previous);
-        var state = JSON.parse(previous);
-        Object.assign(state.profiles[profileId], profileData(remote.profile));
-        var next = KL.store.normalize(state);
-        var receivedHash = await fingerprint(profileData(next.profiles[profileId]));
-        if (hash !== await fingerprint(currentData()) || persisted !== storage.getItem(KL.store.KEY)) {
-          throw new Error('stale-tab');
-        }
-        storage.setItem(KL.store.KEY, JSON.stringify(next));
-        KL.store.state = next;
-        storage.setItem(base, JSON.stringify({ revision: remote.revision, hash: receivedHash }));
-        KL.app.route();
-        var newStatus = root.document.querySelector('[data-view="device-progress"] [role="status"]');
-        if (newStatus) newStatus.appendChild(labels('Đã nhận tiến độ. Mở bài để học tiếp.',
-          'Progress received. Open a lesson to continue.', 'span'));
-      } catch (e) {
-        if (e.message === 'HTTP 409') {
-          message('Máy chủ đã có bản khác. Dữ liệu hai bên vẫn giữ nguyên. Hãy kiểm tra trước khi nhận bản mới.',
-            'The server has a different version. Both copies are unchanged. Check before receiving.');
-        } else if (e.message === 'stale-tab') {
-          message('Tiến độ vừa thay đổi. Tải lại trang trước khi thử lại.', 'Progress changed. Reload before retrying.');
-        } else {
-          message('Chưa chuyển được tiến độ. Kiểm tra kết nối, mã thiết bị và dung lượng trình duyệt.',
-            'Could not transfer progress. Check your connection, device token and browser storage.');
-        }
-      } finally {
-        buttons.forEach(function (button) { button.disabled = false; });
-      }
-    }
-
-    function action(vi, en, id, click) {
-      return h('button.btn', { type: 'button', 'data-act': id, onclick: click }, labels(vi, en, 'span'));
-    }
-    buttons = [
-      action('Gửi tiến độ', 'Send progress', 'progress-push', function () { return transfer(true); }),
-      action('Nhận tiến độ', 'Receive progress', 'progress-pull', function () { return transfer(false); }),
-      action('Tải bản trước khi nhận', 'Download previous copy', 'progress-backup', downloadBackup)
-    ];
+    } }, labels('Tải bản dự phòng', 'Download previous copy', 'span')) : null;
+    var last = Object.keys(profile.lessons).filter(function (lesson) {
+      return KL.lessons[lesson] && profile.lessons[lesson].status === 'started';
+    }).sort(function (left, right) {
+      return String(profile.lessons[right].updatedAt).localeCompare(String(profile.lessons[left].updatedAt));
+    })[0];
     return h('section.card', { 'data-view': 'device-progress' }, [
       labels('Học tiếp trên máy khác', 'Continue on another device', 'h2'),
-      labels('Gửi khi học xong ở máy này. Nhận trước khi bắt đầu ở máy kia.',
-        'Send when you finish here. Receive before starting on the other device.', 'p'),
-      h('div.row', null, buttons), status
+      progressStatus(),
+      last ? h('a.btn.btn-primary', { href: '#/lesson/' + last }, bi(KL.nodes[last].title, 'span')) : null,
+      h('div.row', null, [recovery, download])
     ]);
   }
 
   var showHome = KL.views.home;
   KL.views.home = function (main) {
     showHome(main);
-    var active = KL.store.active(), settings = config();
-    if (root.location.protocol !== 'https:' || settings.origin !== root.location.origin ||
-        !settings.kidToken || !active || active.id !== settings.profile) return;
+    var active = KL.store.active(), settings = connected();
+    if (!active || !settings || active.id !== settings.profile) return;
     var home = main.querySelector('.home');
-    home.insertBefore(progressPanel(active.id), home.firstChild);
+    home.insertBefore(progressPanel(active), home.firstChild);
+    scheduleProgress(0);
   };
 
-  KL.goldSync = { panel: panel };
+  var showLesson = KL.views.lesson;
+  KL.views.lesson = function (main, params) {
+    showLesson(main, params);
+    var done = main.querySelector('[data-view="lesson-done"]');
+    var active = KL.store.active(), settings = connected();
+    if (done && settings && active && settings.profile === active.id) {
+      done.appendChild(progressStatus());
+      scheduleProgress(0);
+    }
+  };
+
+  KL.store.onChange(function () { if (connected()) scheduleProgress(); });
+  root.addEventListener('online', function () { scheduleProgress(0); });
+  root.addEventListener('focus', function () { scheduleProgress(0); });
+  root.document.addEventListener('visibilitychange', function () {
+    if (!root.document.hidden || connected()) scheduleProgress(0);
+  });
+  root.setInterval(function () { if (!root.document.hidden && connected()) scheduleProgress(0); }, 12000);
+
+  KL.goldSync = { panel: panel, onOpen: function () { return syncProgress({ boot: true }); } };
   KL.store.onChange(schedule);
   root.addEventListener('online', schedule);
   root.addEventListener('pageshow', schedule);
