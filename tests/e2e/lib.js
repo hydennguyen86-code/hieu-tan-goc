@@ -85,6 +85,7 @@ async function passGate(page, box, opts) {
 async function ackRead(box) { await box.locator('[data-act="read-ack"]').click(); }
 /** Click an mcq option like a child who has read the question (waits past the blind-click threshold; retries if flagged). */
 async function clickOpt(page, box, idx) {
+  await box.scrollIntoViewIfNeeded();
   for (let i = 0; i < 6; i++) {
     await page.waitForTimeout(160);   // comfortably past the (shrunken) blind-click threshold
     if (await box.locator('[data-conf="sure"][aria-pressed="false"]').count()) await box.locator('[data-conf="sure"]').click();   // confidence tier, when the guard asks for it

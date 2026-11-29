@@ -79,10 +79,19 @@ async function main() {
     await page.click('[data-act="redo"]');
     await L.waitStep(page, 'practice');
     const q = page.locator('.question[data-qid="p-error"]');
+    // Observe the analysis before the accelerated reading timer replaces it.
+    await q.evaluate((element) => {
+      const observer = new MutationObserver(() => {
+        if (!element.querySelector('[data-analysis] .fb-no')) return;
+        element.dataset.smokeSawAnalysis = '1';
+        observer.disconnect();
+      });
+      observer.observe(element, { subtree: true, childList: true });
+    });
     await L.clickOpt(page, q, 1);
     assert.equal(await q.getAttribute('data-locked'), '1');
     assert.equal(await q.locator('.q-body .opt:not([disabled])').count(), 0, 'no option can be clicked right after a wrong answer');
-    assert.equal(await q.locator('[data-analysis] .fb-no').count(), 1);
+    assert.equal(await q.getAttribute('data-smoke-saw-analysis'), '1');
     await q.locator('.q-body .opt[data-opt="0"]').click({ force: true });          // forcing a click on the right answer does nothing
     assert.equal(await q.getAttribute('data-done'), '0');
     await L.passGate(page, q, { wrong: true });                                    // wrong gate answer: back to the analysis, still locked
@@ -128,7 +137,10 @@ async function main() {
     assert.equal(await nq.getAttribute('data-done'), '1');
   });
   await step('anti-guess: a blind fast click is not marked and brings the confidence tier', async () => {
-    await page.evaluate(() => { KL.guard.config.timeScale = 1; });                 // real thresholds for this step only
+    const previousFast = await page.evaluate(() => {
+      KL.guard.config.timeScale = 1;                                             // real thresholds for this step only
+      return KL.store.active().guard.fast;
+    });
     const q = page.locator('.question[data-qid="p-slope"]');
     await q.scrollIntoViewIfNeeded();
     await q.locator('.q-body .opt[data-opt="0"]').click();                          // opt 0 is the right answer, clicked instantly
@@ -138,7 +150,7 @@ async function main() {
     await q.locator('[data-conf-row]').waitFor();
     assert.equal(await q.locator('.q-body .opt:not([disabled])').count(), 0, 'options stay disabled until a confidence level is chosen');
     await page.evaluate(() => { KL.guard.config.timeScale = 0.01; });
-    assert.equal(await page.evaluate(() => KL.store.active().guard.fast), 2);
+    assert.equal(await page.evaluate(() => KL.store.active().guard.fast), previousFast + 2);
   });
   await step('mistakes page, drill session repairs a mistake, skills radar on home', async () => {
     await page.click('[data-nav="mistakes"]');
