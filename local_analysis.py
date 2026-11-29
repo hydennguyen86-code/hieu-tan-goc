@@ -46,7 +46,7 @@ def analyze(records, model):
                and item.get("size", 0) > 0 for item in models) or "cloud" in tag.lower():
         raise RuntimeError("Model unavailable locally")
     prompt = {
-        "model": tag, "stream": False, "format": SCHEMA,
+        "model": tag, "stream": False, "think": False, "format": SCHEMA,
         "options": {"temperature": 0, "num_predict": 340},
         "messages": [
             {"role": "system", "content": "Viết tiếng Việt. Tóm tắt hoạt động trong bảy ngày "
