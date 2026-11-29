@@ -11,21 +11,22 @@
 
   function endpoint(value) {
     var url = new URL(value);
-    if (url.protocol !== 'https:' || !url.hostname.endsWith('.ts.net') ||
+    if (url.protocol !== 'https:' || (url.origin !== root.location.origin && !url.hostname.endsWith('.ts.net')) ||
         url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
       throw new Error('endpoint');
     }
     return url.origin;
   }
 
-  function request(origin, path, token, data) {
+  function request(origin, path, token, data, analyze) {
     var controller = new AbortController();
-    var expiry = root.setTimeout(function () { controller.abort(); }, 8000);
+    var expiry = root.setTimeout(function () { controller.abort(); }, analyze ? 85000 : 8000);
     var headers = { Authorization: 'Bearer ' + token };
     if (data) headers['Content-Type'] = 'application/json';
     return root.fetch(origin + path, {
-      method: data ? 'PUT' : 'GET', headers: headers, body: data,
-      signal: controller.signal, cache: 'no-store', credentials: 'omit', redirect: 'error'
+      method: analyze ? 'POST' : (data ? 'PUT' : 'GET'), headers: headers, body: data,
+      signal: controller.signal, cache: 'no-store',
+      credentials: origin === root.location.origin ? 'same-origin' : 'omit', redirect: 'error'
     }).then(function (response) {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return data ? null : response.json();
@@ -63,7 +64,8 @@
     var settings = config();
     var result = h('div.gold-sync-result');
     var status = h('p.small', { role: 'status' });
-    var origin = h('input', { type: 'url', required: '', value: settings.origin || '', placeholder: 'https://ten-mac.ten-mang.ts.net' });
+    var hosted = root.location.protocol === 'https:';
+    var origin = h('input', { type: 'url', required: '', value: settings.origin || (hosted ? root.location.origin : ''), placeholder: 'https://ten-mac.ten-mang.ts.net' });
     var profile = h('select', null, [h('option', { value: '', text: '—' })].concat(profiles.map(function (id) {
       return h('option', { value: id, text: KL.store.profile(id).name });
     })));
@@ -130,7 +132,7 @@
         if (Boolean(next.kidToken) !== Boolean(next.profile) || !(next.kidToken || next.parentToken)) throw new Error('config');
         root.localStorage.setItem(KEY, JSON.stringify(next));
       } catch (e) {
-        message('Dùng địa chỉ HTTPS của Tailscale. Chọn hồ sơ cùng mã máy bé, hoặc nhập mã Bố mẹ.', 'Use a Tailscale HTTPS address. Select a profile with its child token, or enter the parent token.');
+        message('Dùng địa chỉ HTTPS của trang này hoặc của Tailscale. Chọn hồ sơ cùng mã máy bé, hoặc nhập mã Bố mẹ.', 'Use this site’s HTTPS address or a Tailscale address. Select a profile with its child token, or enter the parent token.');
         return;
       }
       fetchId++;
@@ -143,7 +145,7 @@
       });
       else { schedule(); refresh(); }
     } }, [
-      field('Địa chỉ Tailscale Serve', 'Tailscale Serve address', origin),
+      field('Địa chỉ nhận tổng kết', 'Summary server address', origin),
       field('Hồ sơ gửi từ máy này', 'Profile reported by this Mac', profile),
       field('Mã máy bé', 'Child token', kid), field('Mã Bố mẹ', 'Parent token', parent),
       h('button.btn', { type: 'submit' }, labels('Lưu và kết nối', 'Save and connect', 'span')),
@@ -158,10 +160,29 @@
         message('Đã ngắt kết nối trên trình duyệt này.', 'Disconnected in this browser.');
       } }, labels('Ngắt kết nối', 'Disconnect', 'span'))
     ]);
+    var analysis = h('div', { role: 'status' });
+    var analyzeButton = h('button.btn', { type: 'button', onclick: function () {
+      var current = config();
+      if (!current.parentToken || current.origin !== root.location.origin) {
+        ui.clear(analysis).appendChild(labels('Lưu mã Bố mẹ cho trang này trước.', 'Save the parent token for this site first.', 'p'));
+        return;
+      }
+      analyzeButton.disabled = true;
+      ui.clear(analysis).appendChild(labels('Đang tổng hợp trên Max1…', 'Preparing the report on Max1…', 'p'));
+      request(current.origin, '/api/analysis', current.parentToken, undefined, true).then(function (report) {
+        ui.clear(analysis).appendChild(h('p', { text: report.summary }));
+        analysis.appendChild(h('ul', null, report.actions.map(function (item) { return h('li', { text: item }); })));
+      }).catch(function (error) {
+        ui.clear(analysis).appendChild(error.message === 'HTTP 409'
+          ? labels('Chưa có hoạt động được gửi trong bảy ngày gần đây.', 'No recent activity has reached the server.', 'p')
+          : labels('Chưa có tổng hợp AI. Kiểm tra mã Bố mẹ và model trên Max1.', 'No AI report yet. Check the parent token and the model on Max1.', 'p'));
+      }).finally(function () { analyzeButton.disabled = false; });
+    } }, labels('AI trên Max1 · tổng hợp 7 ngày', 'Max1 AI · seven-day summary', 'span'));
     if (settings.parentToken) refresh();
     return h('details.gold-sync', { open: settings.parentToken ? true : null }, [
-      h('summary', null, labels('Tổng kết hai máy qua Tailscale', 'Two-Mac summary via Tailscale', 'span')),
-      form, status, result
+      h('summary', null, hosted ? labels('Tổng kết từ các máy', 'Summary from connected devices', 'span') :
+        labels('Tổng kết hai máy qua Tailscale', 'Two-Mac summary via Tailscale', 'span')),
+      form, status, result, hosted ? analyzeButton : null, hosted ? analysis : null
     ]);
   }
 

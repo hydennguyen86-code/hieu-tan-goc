@@ -1,0 +1,80 @@
+/* Compact reading layout and touch controls for phones. */
+@media screen and (max-width: 760px) {
+  .header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .45rem;
+    padding: .48rem .65rem;
+  }
+  .brand { min-width: 0; }
+  .brand-mark { flex: none; }
+  .brand-name { display: block; font-size: .78rem; line-height: 1.15; }
+  .header-right { margin: 0; gap: .25rem; }
+  .lang-btn { min-height: 40px; min-width: 32px; padding: .22rem .38rem; }
+  .profile-chip { min-height: 44px; padding: .2rem .35rem; }
+  .profile-chip .avatar { flex-shrink: 0; }
+  .profile-chip-name { display: none; }
+  nav.nav {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .25rem;
+    width: 100%;
+  }
+  .header > span.nav { display: none; }
+  .nav-link {
+    min-height: 44px;
+    padding: .35rem .2rem;
+    flex-direction: row;
+    justify-content: center;
+    gap: .24rem;
+    border-radius: .6rem;
+  }
+  .nav-link .icon { width: 15px; height: 15px; flex: none; }
+  .nav-link .badge { position: static; min-width: 1.05rem; line-height: 1.05rem; padding: 0 .16rem; }
+  .nav-text { overflow: visible; }
+  .nav-text > span { white-space: normal; text-overflow: clip; overflow: visible; }
+
+  .view { padding: .7rem .65rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  .view > *, .lesson > *, .home-top > *, .explore-grid > * { min-width: 0; }
+  .lesson { padding: .75rem .65rem 1rem; }
+  .lesson-h1 { font-size: clamp(1.2rem, 5vw, 1.5rem); line-height: 1.22; }
+  .lesson-titlebar > :first-child { flex-shrink: 0; }
+  .lesson-titlebar > :last-child { min-width: 0; overflow-wrap: anywhere; }
+  .stepper { gap: .27rem; }
+  .step a, .step-off { min-height: 44px; }
+  .step-current .step-name { display: none; } /* The heading below names the active step. */
+  .step-nav { gap: .5rem; margin-top: 1rem; }
+  .step-nav .btn { justify-content: center; padding-inline: .65rem; }
+  .step-nav [data-act="step-next"] { min-width: min(58%, 14rem); }
+  .task label { min-height: 44px; }
+  .opt, .wk-btn, .wk-seg button { min-height: 44px; }
+  .wk-range { min-height: 44px; }
+  .figure-box:not(.widget), .table-scroll { max-width: 100%; overscroll-behavior-inline: contain; }
+  .term-grid, .video-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .gold-sync-form { grid-template-columns: minmax(0, 1fr); }
+  .gold-sync-field, .pin-form input { min-width: 0; max-width: 100%; }
+  .gold-parent-heading { gap: .5rem; }
+  .gold-parent .ptable { min-width: 17rem; }
+
+  /* Accessible lesson links stay in curriculum order, with full titles and lock state. */
+  .map-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    height: auto !important;
+    gap: .5rem;
+  }
+  .map-page .map-edges, .map-page .map-lane-head { display: none; }
+  .map-node {
+    position: relative;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 4.25rem;
+    min-width: 0;
+    padding: .55rem .7rem;
+  }
+  .map-node-title { font-size: .88rem; overflow-wrap: anywhere; }
+  .map-node .st { font-size: .72rem; }
+}

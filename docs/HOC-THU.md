@@ -7,3 +7,5 @@ Tiến độ lưu trong trình duyệt của từng máy. Nếu bé đã học �
 Các bài bổ sung, kết quả kiểm thử và phạm vi đã xác nhận được ghi ở `docs/requests/phase-1.2-verification.md`.
 
 Vào **Bố mẹ → Huy chương Vàng** để đặt 3 hoặc 5 Vàng/ngày cho từng bé. Học thử có thể bắt đầu trên từng máy riêng. Nếu muốn xem chung từ hai Mac, xem `gold-medals.md`.
+
+Để chạy bản web riêng trên Max1, xem `MAX1.md`. Bản dùng trực tiếp bằng Chrome vẫn chạy như trên.

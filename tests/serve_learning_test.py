@@ -1,0 +1,118 @@
+import argparse
+import http.client
+import importlib.util
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("serve_learning", ROOT / "serve-learning.py")
+origin = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(origin)
+ORIGIN = "https://learn.example.com"
+
+
+class AssetPaths(unittest.TestCase):
+    def test_approved_assets_only(self):
+        self.assertEqual(origin.asset_path(ROOT, "/"), ROOT / "index.html")
+        self.assertEqual(origin.asset_path(ROOT, "/css/app.css?v=2"), ROOT / "css/app.css")
+        self.assertIsNotNone(origin.asset_path(ROOT, "/lessons/p7-magnet/lesson.js"))
+        for path in (
+            "/.git/config", "/docs/BRIEF.md", "/gold-relay.py", "/js/", "/package.json",
+            "/tests/core.test.js", "/js/../gold-relay.py", "/js/%2e%2e/gold-relay.py",
+            "/vendor/ts-fsrs.LICENSE", "/lessons/p7-magnet/../../gold-relay.py",
+        ):
+            with self.subTest(path=path):
+                self.assertIsNone(origin.asset_path(ROOT, path))
+
+    def test_symlinks_to_private_files_are_excluded(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "js").mkdir()
+            private = root / "private.json"
+            private.write_text("{}", encoding="utf-8")
+            (root / "js" / "candidate.js").symlink_to(private)
+            self.assertIsNone(origin.asset_path(root, "/js/candidate.js"))
+
+    def test_exact_https_origin(self):
+        self.assertEqual(origin.public_origin(ORIGIN + "/"), ORIGIN)
+        self.assertEqual(origin.public_origin(ORIGIN + ":443"), ORIGIN)
+        self.assertEqual(origin.public_origin(ORIGIN + ":8443"), ORIGIN + ":8443")
+        for value in ("http://learn.example.com", ORIGIN + "/page", ORIGIN + "?x=1",
+                      "https://user@learn.example.com", ORIGIN + ":99999"):
+            with self.subTest(value=value), self.assertRaises(argparse.ArgumentTypeError):
+                origin.public_origin(value)
+
+
+class HostedRequests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.config = Path(self.directory.name) / "relay.json"
+        self.tokens = {"p3": "a" * 43, "p7": "b" * 43, "parent": "c" * 43}
+        self.config.write_text(json.dumps(self.tokens), encoding="utf-8")
+        self.server = SimpleNamespace(
+            relay=origin.gold.GoldRelay(self.config), public_origin=ORIGIN, app_root=ROOT,
+        )
+
+    def request(self, method, path, headers=None, body=None):
+        headers = dict(headers or {})
+        body = (body or "").encode()
+        headers.setdefault("Host", "learn.example.com")
+        if body:
+            headers.setdefault("Content-Length", str(len(body)))
+        raw_headers = "".join(f"{key}: {value}\r\n" for key, value in headers.items())
+        stream = io.BytesIO(f"{method} {path} HTTP/1.1\r\n{raw_headers}\r\n".encode() + body)
+        output = io.BytesIO()
+        # Feed a complete HTTP request to the real handler without opening a port.
+        request = SimpleNamespace(
+            makefile=lambda *_: stream, settimeout=lambda *_: None, sendall=output.write,
+        )
+        origin.LearningHandler(request, ("127.0.0.1", 1234), self.server)
+        output.seek(0)
+        response = http.client.HTTPResponse(SimpleNamespace(makefile=lambda *_: output), method=method)
+        response.begin()
+        return response.status, dict(response.getheaders()), response.read()
+
+    def test_static_get_head_and_methods(self):
+        status, headers, body = self.request("GET", "/")
+        self.assertEqual(status, 200)
+        self.assertEqual(headers["Cache-Control"], "private, no-store")
+        self.assertIn(b"js/app.js", body)
+        self.assertEqual(self.request("HEAD", "/")[2], b"")
+        self.assertEqual(self.request("GET", "/.git/config")[0], 404)
+        self.assertEqual(self.request("GET", "/docs/")[0], 404)
+        self.assertEqual(self.request("PUT", "/index.html")[0], 404)
+
+    def test_gold_scope_and_exact_same_origin(self):
+        data = json.dumps({"id": "p3", "target": 3, "days": {}})
+        child = {
+            "Authorization": "Bearer " + self.tokens["p3"], "Origin": ORIGIN,
+            "Content-Type": "application/json", "Sec-Fetch-Site": "same-origin",
+        }
+        foreign = {**child, "Origin": "https://other.example.com"}
+        null = {**child, "Origin": "null"}
+        self.assertEqual(self.request("PUT", "/api/gold/p3", foreign, data)[0], 403)
+        self.assertEqual(self.request("PUT", "/api/gold/p3", null, data)[0], 403)
+        self.assertEqual(self.request("PUT", "/api/gold/p7", child, data)[0], 401)
+        status, headers, _ = self.request("PUT", "/api/gold/p3", child, data)
+        self.assertEqual(status, 200)
+        self.assertNotIn("Access-Control-Allow-Origin", headers)
+        self.assertEqual(self.request("GET", "/api/gold", child)[0], 401)
+        parent = {"Authorization": "Bearer " + self.tokens["parent"]}
+        status, _, body = self.request("GET", "/api/gold", parent)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["profiles"][0]["id"], "p3")
+
+    def test_missing_config_disables_gold_routes(self):
+        self.server.relay = None
+        self.assertEqual(self.request("GET", "/api/gold")[0], 404)
+        self.assertEqual(self.request("GET", "/")[0], 200)
+
+
+if __name__ == "__main__":
+    unittest.main()
