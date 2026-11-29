@@ -1,0 +1,10 @@
+# Bàn giao Claude triển khai Smartlearn
+
+Hãy triển khai bản Hiểu Tận Gốc tại `smartlearn.hydennguyen.com`, qua Cloudflare Tunnel hiện có trên máy Max1. Làm trực tiếp trên Max1 hoặc trong phiên đã kết nối được với Max1. Bản cần đưa lên là `/Users/admin/Documents/Kid learning/Ban hoc thu 29-11/` hoặc bản giải nén của `Ban hoc thu 29-11.zip`. Bản này có 20 bài, giao diện điện thoại, Huy chương Vàng và đề ôn KHTN 7 học kỳ 1. Thư mục `app/` và `source/` là các bản trước.
+
+1. Xác nhận đang ở Max1 và cổng 8875 còn trống. Chạy trong thư mục bản học thử: `python3 serve-learning.py --public-origin https://smartlearn.hydennguyen.com`. Kiểm tra `http://127.0.0.1:8875/` tại Max1 trước khi cấu hình Cloudflare. Sau khi kiểm tra, dùng cách máy này đang chạy dịch vụ nền để giữ origin chạy qua lần khởi động lại.
+2. Trong Cloudflare Zero Trust, tạo hoặc kiểm tra Access cho đúng hostname. Dùng danh sách tài khoản gia đình do người dùng xác nhận. Sau đó thêm Published application vào tunnel Max1 hiện có: hostname `smartlearn.hydennguyen.com` → `http://127.0.0.1:8875`. Bật Protect with Access. Giữ nguyên các route đang dùng cho ứng dụng khác. Mở cửa sổ ẩn danh, kiểm tra khách chưa đăng nhập thấy cổng Access.
+3. Sau khi đăng nhập, thử ở kích thước điện thoại và máy tính. Chọn hồ sơ lớp 7 → **Đề ôn học kỳ 1**. Mở được đủ 20 câu, mặc định ẩn 3 câu Nam châm, và lời giải chỉ hiện sau khi nộp. Thử mở thêm hồ sơ lớp 3.
+4. Nếu bật tổng kết chung, làm theo `docs/MAX1.md`. Chỉ dùng lại hoặc tạo cấu hình Gold trên Max1. Với AI, kiểm `ollama list` trên Max1 rồi khởi động origin với `--model <tên-model-cục-bộ-đã-cài>`. Giữ Ollama ở 127.0.0.1:11434, ngoài tunnel. Thử tổng hợp với dữ liệu minh hoạ trước, không cần API key. Tiến độ chi tiết lưu từng trình duyệt, chỉ số liệu Huy chương đã cấu hình được gửi lên Max1.
+
+Codex chưa tạo route Cloudflare hoặc chạy dịch vụ trên Max1. Lượt trước SSH tới Max1 bị từ chối và Chrome không cấp quyền Dashboard. Khi báo xong, gửi URL đã thử, xác nhận Access hoạt động và ghi rõ trạng thái Ollama.

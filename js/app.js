@@ -66,6 +66,7 @@
     try {
       if (r.name === '') KL.views.profiles(main);
       else if (r.name === 'home') KL.views.home(main);
+      else if (r.name === 'semester-review') KL.views.semesterReview(main);
       else if (r.name === 'map') KL.views.map(main, { all: r.a === 'all' });
       else if (r.name === 'review') KL.views.review(main);
       else if (r.name === 'parent') KL.views.parent(main);
