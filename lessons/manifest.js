@@ -30,6 +30,11 @@ KL.defineManifest({
       ref: { vi: 'KHTN 7 · Bài 15–17', en: 'Science 7 · Lessons 15–17' },
       prerequisites: [], related: ['m7-angles'] },
 
+    { id: 'p7-magnet', grade: 7, subject: 'physics', owner: 'Codex',
+      title: { vi: 'Nam châm và từ trường', en: 'Magnets and magnetic fields' },
+      ref: { vi: 'KHTN 7 · Bài 18–19', en: 'Science 7 · Lessons 18–19' },
+      prerequisites: [], related: ['p7-friction'] },
+
     /* ---------- Grade 7 · Chemistry ---------- */
     { id: 'c7-atom', grade: 7, subject: 'chemistry', owner: 'Opus-C',
       title: { vi: 'Nguyên tử', en: 'The atom' },
