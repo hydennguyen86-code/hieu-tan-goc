@@ -132,21 +132,15 @@
     ],
 
     videos: [
-      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-28',
-        title: { vi: 'Bài 8 - Tốc độ chuyển động (KHTN 7)', en: 'Lesson 8 - Speed (Science 7, in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=5zpZPaQOnWA' },
-      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn', verified: '2026-11-28',
-        title: { vi: 'Bài 10: Đồ thị quãng đường - thời gian (KHTN 7, Kết nối tri thức)', en: 'Lesson 10: Distance-time graphs (Science 7, in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=h3zdHhPTPIk' },
-      { kind: 'video', lang: 'en', source: 'Physics Online', verified: '2026-11-28',
-        title: { vi: 'Đồ thị quãng đường - thời gian (tiếng Anh)', en: 'Distance-Time Graphs - GCSE Physics' },
-        url: 'https://www.youtube.com/watch?v=wrRhlz2exuc' },
-      { kind: 'video', lang: 'en', source: 'Cognito', verified: '2026-11-28',
-        title: { vi: 'Đồ thị quãng đường - thời gian (tiếng Anh, có tính độ dốc)', en: 'GCSE Physics - Distance-Time Graphs (with gradients)' },
-        url: 'https://www.youtube.com/watch?v=RM02SnuJ0MY' },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Tìm thêm: đo tốc độ bằng cổng quang điện', en: 'More: measuring speed with light gates (Vietnamese search)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('đo tốc độ cổng quang điện KHTN 7') }
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Đồ thị quãng đường – thời gian', en: 'Distance–time graphs' },
+        url: 'https://www.youtube.com/watch?v=eHOB5Vc_MVk' },
+      { kind: 'video', lang: 'vi', source: 'BÀI GIẢNG KHOA HỌC TỰ NHIÊN', verified: '2026-11-30',
+        title: { vi: 'Đo tốc độ bằng cổng quang điện', en: 'Measuring speed with light gates' },
+        url: 'https://www.youtube.com/watch?v=lmwtNbx6R50' },
+      { kind: 'video', lang: 'en', source: 'Cognito', verified: '2026-11-30',
+        title: { vi: 'Đồ thị quãng đường – thời gian và tốc độ', en: 'Distance–time graphs and speed' },
+        url: 'https://www.youtube.com/watch?v=RM02SnuJ0MY' }
     ],
 
     steps: {

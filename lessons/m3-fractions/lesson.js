@@ -95,18 +95,12 @@
     ],
 
     videos: [
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: q('Phân số của một nhóm đồ vật (tiếng Anh, có hình)', 'Understanding fractions as sets of objects (English, with pictures)'),
-        url: 'https://www.youtube.com/watch?v=b_QIsX1lyAs' },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Một phần hai, một phần ba, một phần tư lớp 3 (tiếng Việt)', 'One half, one third, one quarter, grade 3 (Vietnamese)'),
-        url: search('một phần hai một phần ba một phần tư toán lớp 3') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Chia bánh thành các phần bằng nhau (tiếng Việt)', 'Cutting a cake into equal parts (Vietnamese)'),
-        url: search('các phần bằng nhau phân số lớp 3 chia hình') },
-      { kind: 'search', lang: 'en', source: 'YouTube',
-        title: q('Phân số đơn vị cho trẻ em (tiếng Anh)', 'Unit fractions for kids (English)'),
-        url: search('unit fractions for kids equal parts grade 3') }
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Một phần mấy', en: 'Unit fractions' },
+        url: 'https://www.youtube.com/watch?v=Gud0PAnEuHM' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-30',
+        title: { vi: 'Phân số của một nhóm đồ vật', en: 'Fractions of a set' },
+        url: 'https://www.youtube.com/watch?v=b_QIsX1lyAs' }
     ],
 
     steps: {

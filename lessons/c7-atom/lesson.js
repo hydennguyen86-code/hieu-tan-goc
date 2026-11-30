@@ -140,18 +140,18 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Nguyên tử (KHTN 7): proton, neutron, electron và lớp electron', en: 'Vietnamese lessons on the atom (Science 7): protons, neutrons, electrons and shells' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('nguyên tử KHTN 7 kết nối tri thức proton neutron electron lớp electron') },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Proton, neutron và electron trong nguyên tử', en: 'Protons, neutrons, and electrons in atoms' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn', verified: '2026-11-30',
+        title: { vi: 'Cấu tạo nguyên tử', en: 'Atomic structure' },
+        url: 'https://www.youtube.com/watch?v=ZBWeQBmX5jA' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Mô hình nguyên tử Rutherford–Bohr', en: 'The Rutherford–Bohr atomic model' },
+        url: 'https://www.youtube.com/watch?v=-GJTpY_MkVo' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-30',
+        title: { vi: 'Cấu tạo nguyên tử', en: 'Atomic structure' },
         url: 'https://www.youtube.com/watch?v=lz_gMkQr7YE' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Video tiếng Anh: thí nghiệm lá vàng của Rutherford', en: 'English videos: Rutherford\'s gold foil experiment' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('Rutherford gold foil experiment explained simply') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Mô hình nguyên tử Rutherford – Bohr', en: 'The Rutherford-Bohr atom model (Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('mô hình nguyên tử Rutherford Bohr lớp 7') }
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('Rutherford gold foil experiment explained simply') }
     ],
 
     steps: {

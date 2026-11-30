@@ -136,15 +136,15 @@
     ],
 
     videos: [
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Các góc tạo bởi hai đường song song và cát tuyến (tiếng Anh, bật phụ đề được)', en: 'Angles formed by parallel lines and transversals' },
-        url: 'https://www.youtube.com/watch?v=H-E5rlpCVu4' },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 7: góc so le trong, góc đồng vị, hai đường thẳng song song', en: 'Vietnamese Math 7 lessons: alternate and corresponding angles, parallel lines' },
-        url: 'https://www.youtube.com/results?search_query=g%C3%B3c+so+le+trong+g%C3%B3c+%C4%91%E1%BB%93ng+v%E1%BB%8B+hai+%C4%91%C6%B0%E1%BB%9Dng+th%E1%BA%B3ng+song+song+to%C3%A1n+l%E1%BB%9Bp+7' },
-      { kind: 'search', lang: 'en', source: 'YouTube',
-        title: { vi: 'Video tiếng Anh: alternate interior và corresponding angles', en: 'English videos: alternate interior and corresponding angles' },
-        url: 'https://www.youtube.com/results?search_query=alternate+interior+angles+corresponding+angles+parallel+lines+explained' }
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Góc so le trong và góc đồng vị', en: 'Alternate interior and corresponding angles' },
+        url: 'https://www.youtube.com/watch?v=6pOcN34pQgo' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Dấu hiệu hai đường thẳng song song', en: 'Tests for parallel lines' },
+        url: 'https://www.youtube.com/watch?v=J1vk4mcEDH0' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-30',
+        title: { vi: 'Các cặp góc khi một đường cắt hai đường thẳng', en: 'Angle pairs formed by a transversal' },
+        url: 'https://www.youtube.com/watch?v=H-E5rlpCVu4' }
     ],
 
     steps: {

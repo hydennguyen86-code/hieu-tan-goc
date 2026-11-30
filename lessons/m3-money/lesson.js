@@ -85,15 +85,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Tiền Việt Nam lớp 3: nhận biết các tờ tiền (tiếng Việt)', 'Vietnamese money, grade 3: know the notes (Vietnamese)'),
-        url: search('toán lớp 3 tiền Việt Nam các tờ tiền 1000 2000 5000 10000') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Tính tiền thối lớp 3 (tiếng Việt)', 'Working out change, grade 3 (Vietnamese)'),
-        url: search('toán lớp 3 tiền Việt Nam tính tiền thối trả lại') },
-      { kind: 'search', lang: 'en', source: 'YouTube',
-        title: q('Đếm tiền và tiền thối cho trẻ em (tiếng Anh)', 'Counting money and making change for kids (English)'),
-        url: search('making change counting up for kids grade 3 money') }
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Nhận biết tiền Việt Nam', en: 'Recognising Vietnamese banknotes' },
+        url: 'https://www.youtube.com/watch?v=JIMdn9a90j8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Đổi tiền và tính với đơn vị đồng', en: 'Exchanging banknotes and calculating in dong' },
+        url: 'https://www.youtube.com/watch?v=APH92ww1D6s' },
+      { kind: 'video', lang: 'en', source: 'Math Mammoth', verified: '2026-11-30',
+        title: { vi: 'Tính tiền trả lại', en: 'Making change' },
+        url: 'https://www.youtube.com/watch?v=zWcCTA1bqGo' }
     ],
 
     steps: {

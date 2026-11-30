@@ -173,12 +173,17 @@
       bi('chùm sáng', 'light beam'), bi('chùm song song', 'parallel beam'), bi('chùm hội tụ', 'convergent beam'), bi('chùm phân kì', 'divergent beam'),
       bi('vùng tối', 'umbra (full shadow)'), bi('vùng nửa tối', 'penumbra (partial shadow)'), bi('nhật thực', 'solar eclipse'), bi('nguyệt thực', 'lunar eclipse')],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: bi('Thí nghiệm tia sáng và vùng tối', 'Light-ray and shadow experiments in Vietnamese'),
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('KHTN 7 Kết nối tri thức Bài 15 tia sáng vùng tối vùng nửa tối thí nghiệm') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Tia sáng và vùng tối, phần 1', en: 'Light rays and shadows, part 1' },
+        url: 'https://www.youtube.com/watch?v=a18y7VbjyzI' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Tia sáng và vùng tối, phần 2', en: 'Light rays and shadows, part 2' },
+        url: 'https://www.youtube.com/watch?v=kZvI2X7rXU0' },
+      { kind: 'video', lang: 'en', source: 'ThinkTac', verified: '2026-11-30',
+        title: { vi: 'Vùng tối và vùng nửa tối', en: 'Umbra and penumbra' },
+        url: 'https://www.youtube.com/watch?v=rgzCJMITswA' },
       { kind: 'search', lang: 'vi', source: 'YouTube', title: bi('Nhật thực và nguyệt thực giải thích bằng bóng', 'Solar and lunar eclipse explained with shadows (Vietnamese)'),
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('nhật thực toàn phần một phần vùng tối nửa tối giải thích lớp 7') },
-      { kind: 'search', lang: 'en', source: 'YouTube', title: bi('Vùng tối và vùng nửa tối', 'Umbra and penumbra demonstration'),
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('physics shadows umbra penumbra extended light source demonstration') }
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('nhật thực toàn phần một phần vùng tối nửa tối giải thích lớp 7') }
     ],
     steps: {
       hook: {

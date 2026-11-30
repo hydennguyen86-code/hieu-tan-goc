@@ -88,12 +88,15 @@
       { vi: 'từ trường Trái Đất', en: 'Earth\'s magnetic field' }
     ],
     videos: [
-      { lang: 'vi', kind: 'search', source: 'YouTube', title: bi('Nam châm và từ trường KHTN 7', 'Magnets and fields in Vietnamese'),
-        url: 'https://www.youtube.com/results?search_query=KHTN+7+Ket+noi+tri+thuc+nam+cham+tu+truong+la+ban' },
-      { lang: 'vi', kind: 'search', source: 'YouTube', title: bi('Từ phổ của nam châm: mạt sắt', 'Iron filings pattern, in Vietnamese'),
-        url: 'https://www.youtube.com/results?search_query=thi+nghiem+tu+pho+mat+sat+nam+cham+thanh+lop+7' },
-      { lang: 'en', kind: 'search', source: 'YouTube', title: bi('Thí nghiệm la bàn quanh nam châm', 'Compass experiment around a bar magnet'),
-        url: 'https://www.youtube.com/results?search_query=bar+magnet+compass+magnetic+field+lines+school+experiment' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Từ trường của nam châm', en: 'Magnetic fields' },
+        url: 'https://www.youtube.com/watch?v=l7Ywy1MUdYc' },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-11-30',
+        title: { vi: 'Mạt sắt và từ phổ', en: 'Iron filings and field patterns' },
+        url: 'https://www.youtube.com/watch?v=28dkzCBj2V0' },
+      { kind: 'video', lang: 'en', source: 'Cognito', verified: '2026-11-30',
+        title: { vi: 'Nam châm và đường sức từ', en: 'Magnets and magnetic field lines' },
+        url: 'https://www.youtube.com/watch?v=3elpPfyHV0E' },
       { lang: 'en', kind: 'search', source: 'YouTube', title: bi('Vì sao la bàn chỉ Bắc: từ trường Trái Đất', 'Why a compass points north: Earth\'s field'),
         url: 'https://www.youtube.com/results?search_query=why+does+a+compass+point+north+earth+magnetic+field+explained' }
     ],

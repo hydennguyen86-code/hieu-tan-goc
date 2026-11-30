@@ -101,18 +101,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng tiếng Việt: hoá trị và lập công thức hoá học (KHTN 7)', en: 'Vietnamese lessons: valence and writing chemical formulas (Science 7)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('hóa trị và công thức hóa học KHTN 7 lập công thức') },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Hợp chất và công thức hoá học (cấp THCS)', en: 'Compounds and chemical formulas (middle school)' },
-        url: 'https://www.youtube.com/watch?v=36nlbUdRvUM' },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Tính phần trăm khối lượng nguyên tố trong hợp chất (lớp 7)', en: 'Working out the percentage by mass of an element in a compound (grade 7)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('tính phần trăm khối lượng nguyên tố trong hợp chất lớp 7') },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Ví dụ: tìm công thức hợp chất ion (nâng cao, dùng điện tích ion thay cho hoá trị)', en: 'Worked example: finding the formula of an ionic compound (advanced, uses ion charges instead of valence)' },
-        url: 'https://www.youtube.com/watch?v=8_fMpRUsnBk' }
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Hoá trị và công thức hoá học, phần 1', en: 'Valence and chemical formulas, part 1' },
+        url: 'https://www.youtube.com/watch?v=pb1wA4aqkLw' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Lập công thức hoá học, phần 2', en: 'Writing chemical formulas, part 2' },
+        url: 'https://www.youtube.com/watch?v=WVboK7CwyO4' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-30',
+        title: { vi: 'Hợp chất và công thức hoá học', en: 'Compounds and chemical formulas' },
+        url: 'https://www.youtube.com/watch?v=36nlbUdRvUM' }
     ],
 
     steps: {

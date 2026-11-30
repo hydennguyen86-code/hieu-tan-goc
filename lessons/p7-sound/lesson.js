@@ -155,21 +155,18 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Sóng âm (KHTN 7): nguồn âm, sự truyền âm', en: 'Vietnamese lessons on sound waves (Science 7): sources and how sound travels' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('sóng âm KHTN 7 kết nối tri thức thí nghiệm') },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Sóng âm (vật lí trung học cơ sở)', en: 'Sound waves (middle school physics)' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn', verified: '2026-11-30',
+        title: { vi: 'Nguồn âm và sự truyền âm', en: 'Sound sources and sound propagation' },
+        url: 'https://www.youtube.com/watch?v=M_7DNs88shE' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Độ to và độ cao của âm', en: 'Loudness and pitch' },
+        url: 'https://www.youtube.com/watch?v=aC51_o1_eio' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-30',
+        title: { vi: 'Sóng âm', en: 'Sound waves' },
         url: 'https://www.youtube.com/watch?v=9u1PjsBfrmg' },
       { kind: 'search', lang: 'vi', source: 'YouTube',
         title: { vi: 'Thí nghiệm chuông điện trong bình hút chân không', en: 'Experiment: an electric bell in a jar as the air is pumped out' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('thí nghiệm chuông trong bình chân không âm không truyền') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Độ to và độ cao của âm (KHTN 7)', en: 'Vietnamese lessons on loudness and pitch (Science 7)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('độ to và độ cao của âm KHTN 7 biên độ tần số') },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Giới thiệu về sóng (nâng cao hơn)', en: 'Introduction to waves (more advanced)' },
-        url: 'https://www.youtube.com/watch?v=c38H6UKt3_I' }
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('thí nghiệm chuông trong bình chân không âm không truyền') }
     ],
 
     steps: {

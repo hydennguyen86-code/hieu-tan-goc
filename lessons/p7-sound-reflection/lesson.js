@@ -143,14 +143,14 @@
     ],
 
     videos: [
-      search('vi', b('Bài giảng Phản xạ âm, tiếng vang (KHTN 7 Kết nối tri thức)', 'Vietnamese lessons on sound reflection and echoes (Science 7)'),
-        'phản xạ âm tiếng vang KHTN 7 kết nối tri thức'),
-      search('vi', b('Bài giảng Chống ô nhiễm tiếng ồn (KHTN 7)', 'Vietnamese lessons on reducing noise pollution (Science 7)'),
-        'chống ô nhiễm tiếng ồn KHTN 7 biện pháp'),
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Phản xạ âm và chống tiếng ồn', en: 'Sound reflection and noise control' },
+        url: 'https://www.youtube.com/watch?v=zt3AjAK6QJI' },
+      { kind: 'video', lang: 'en', source: 'SciShow Kids', verified: '2026-11-30',
+        title: { vi: 'Dơi định vị bằng tiếng vang', en: 'How bats echolocate' },
+        url: 'https://www.youtube.com/watch?v=fSIFU8OTwrg' },
       search('en', b('Tiếng vang là gì và đo khoảng cách bằng tiếng vang (tiếng Anh)', 'What is an echo, and measuring distance with echoes'),
-        'echo measuring distance speed of sound experiment'),
-      search('en', b('Dơi và cá heo định vị bằng tiếng vang; sonar đo độ sâu biển (tiếng Anh)', 'How bats and dolphins use echolocation; sonar and sea depth'),
-        'echolocation bats sonar how it works for kids')
+        'echo measuring distance speed of sound experiment')
     ],
 
     steps: {

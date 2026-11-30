@@ -184,18 +184,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Sự phản xạ ánh sáng (KHTN 7): định luật phản xạ', en: 'Vietnamese lessons on reflection of light (Science 7): the law of reflection' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('sự phản xạ ánh sáng KHTN 7 định luật phản xạ thí nghiệm') },
-      { kind: 'video', lang: 'en', source: 'Khan Academy India - English', verified: '2026-11-28',
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Phản xạ ánh sáng', en: 'Reflection of light' },
+        url: 'https://www.youtube.com/watch?v=CyAGq_XNrE4' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Ảnh qua gương phẳng', en: 'Images in plane mirrors' },
+        url: 'https://www.youtube.com/watch?v=6a9gBJ_Wcq0' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy India - English', verified: '2026-11-30',
         title: { vi: 'Định luật phản xạ ánh sáng', en: 'Law of reflection' },
-        url: 'https://www.youtube.com/watch?v=9rV_mijMF0Y' },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Ảnh của vật qua gương phẳng (KHTN 7)', en: 'Vietnamese lessons on images in a plane mirror (Science 7)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('ảnh của vật tạo bởi gương phẳng KHTN 7') },
-      { kind: 'video', lang: 'en', source: 'Khan Academy India - English', verified: '2026-11-28',
-        title: { vi: 'Đặc điểm của ảnh qua gương phẳng', en: 'Characteristics of the image formed by a plane mirror' },
-        url: 'https://www.youtube.com/watch?v=AdWY3rwEWjM' }
+        url: 'https://www.youtube.com/watch?v=9rV_mijMF0Y' }
     ],
 
     steps: {

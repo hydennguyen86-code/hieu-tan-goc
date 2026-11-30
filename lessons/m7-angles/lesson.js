@@ -186,14 +186,14 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 7: hai góc kề bù, hai góc đối đỉnh', en: 'Vietnamese Math 7 lessons: supplementary and vertical angles' },
-        url: 'https://www.youtube.com/results?search_query=%C4%91%E1%BB%91i+%C4%91%E1%BB%89nh+k%E1%BB%81+b%C3%B9+to%C3%A1n+l%E1%BB%9Bp+7+hai+g%C3%B3c+%C4%91%E1%BB%91i+%C4%91%E1%BB%89nh' },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Giới thiệu góc đối đỉnh (tiếng Anh, có thể bật phụ đề)', en: 'Introduction to vertical angles' },
-        url: 'https://www.youtube.com/watch?v=_7aUxFzTG5w' },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Góc đối đỉnh, góc kề nhau và cặp góc nằm trên đường thẳng (tiếng Anh)', en: 'Vertical, adjacent and linearly paired angles' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Hai góc kề bù', en: 'Adjacent supplementary angles' },
+        url: 'https://www.youtube.com/watch?v=svUvQ5yvIEk' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Hai góc đối đỉnh', en: 'Vertically opposite angles' },
+        url: 'https://www.youtube.com/watch?v=N8NfhlCwaio' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-30',
+        title: { vi: 'Góc đối đỉnh và góc kề bù', en: 'Vertical angles and linear pairs' },
         url: 'https://www.youtube.com/watch?v=vAlazPPFlyY' }
     ],
 

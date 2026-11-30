@@ -115,11 +115,11 @@
     ],
 
     videos: [
-      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn', verified: '2026-11-28',
-        title: { vi: 'Bài 11: Thảo luận về ảnh hưởng của tốc độ trong an toàn giao thông (KHTN 7)', en: 'Lesson 11: How speed affects road safety (Science 7, in Vietnamese)' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn', verified: '2026-11-30',
+        title: { vi: 'Ảnh hưởng của tốc độ đến an toàn giao thông', en: 'Speed and road safety' },
         url: 'https://www.youtube.com/watch?v=F1Pb0wh_mpk' },
-      { kind: 'video', lang: 'en', source: 'Cognito', verified: '2026-11-28',
-        title: { vi: 'Quãng đường dừng xe: quãng đường phản ứng và quãng đường phanh (tiếng Anh)', en: 'GCSE Physics - Stopping Distances: Thinking Distance and Braking Distance' },
+      { kind: 'video', lang: 'en', source: 'Cognito', verified: '2026-11-30',
+        title: { vi: 'Quãng đường phản ứng và quãng đường phanh', en: 'Thinking and braking distances' },
         url: 'https://www.youtube.com/watch?v=q0yjYZdTS3I' },
       { kind: 'search', lang: 'vi', source: 'YouTube',
         title: { vi: 'Tìm thêm: thời gian phản ứng và khoảng cách an toàn khi lái xe', en: 'More: reaction time and safe following distance (Vietnamese search)' },

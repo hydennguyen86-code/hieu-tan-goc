@@ -128,15 +128,12 @@
     ],
 
     videos: [
-      { kind: 'video', lang: 'en', source: 'Crash Course Kids', verified: '2026-11-28',
-        title: { vi: 'Trái Đất quay và quay quanh Mặt Trời (có cả phần về một năm, xem cùng bố mẹ)', en: 'Earth\'s Rotation & Revolution (also covers the year, watch with a grown-up)' },
-        url: 'https://www.youtube.com/watch?v=l64YwNl1wr0' },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Vì sao có ngày và đêm? (video tiếng Việt cho bé)', en: 'Why do we have day and night? (Vietnamese videos for kids)' },
-        url: searchUrl('vì sao có ngày và đêm Trái Đất tự quay quanh trục cho bé') },
-      { kind: 'search', lang: 'en', source: 'YouTube',
-        title: { vi: 'Ngày và đêm cho trẻ em (tiếng Anh dễ hiểu)', en: 'Day and night for kids (easy English)' },
-        url: searchUrl('why do we have day and night for kids Earth spinning') }
+      { kind: 'video', lang: 'vi', source: 'Cô Giáo Nữ', verified: '2026-11-30',
+        title: { vi: 'Ngày và đêm trên Trái Đất', en: 'Day and night on Earth' },
+        url: 'https://www.youtube.com/watch?v=21T5nypStJ4' },
+      { kind: 'video', lang: 'en', source: 'Next Generation Science', verified: '2026-11-30',
+        title: { vi: 'Vì sao có ngày và đêm?', en: 'Why do we have day and night?' },
+        url: 'https://www.youtube.com/watch?v=MtRzy2TJAOQ' }
     ],
 
     steps: {

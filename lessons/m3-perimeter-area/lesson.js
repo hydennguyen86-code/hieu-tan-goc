@@ -82,18 +82,12 @@
     ],
 
     videos: [
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: q('So sánh diện tích và chu vi hình chữ nhật (tiếng Anh, có hình, xem cùng bố mẹ)', 'Comparing areas and perimeters of rectangles (English, with pictures, watch with a grown-up)'),
-        url: 'https://www.youtube.com/watch?v=nLY2bzRfQyo' },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: q('Các hình chữ nhật có cùng chu vi (tiếng Anh)', 'Rectangles that have the same perimeter (English)'),
-        url: 'https://www.youtube.com/watch?v=tnZmzk4Imq0' },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Chu vi hình chữ nhật lớp 3 (tiếng Việt)', 'Perimeter of a rectangle, grade 3 (Vietnamese)'),
-        url: search('chu vi hình chữ nhật toán lớp 3') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Diện tích hình chữ nhật lớp 3 (tiếng Việt)', 'Area of a rectangle, grade 3 (Vietnamese)'),
-        url: search('diện tích hình chữ nhật toán lớp 3 xăng-ti-mét vuông') }
+      { kind: 'video', lang: 'vi', source: 'Nhà Giang Gấm', verified: '2026-11-30',
+        title: { vi: 'Chu vi và diện tích hình chữ nhật', en: 'Rectangle perimeter and area' },
+        url: 'https://www.youtube.com/watch?v=wEXIODp95Lk' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-30',
+        title: { vi: 'Chu vi và diện tích', en: 'Perimeter and area' },
+        url: 'https://www.youtube.com/watch?v=nLY2bzRfQyo' }
     ],
 
     steps: {

@@ -142,18 +142,12 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng tiếng Việt: liên kết ion và liên kết cộng hoá trị (KHTN 7)', en: 'Vietnamese lessons: ionic and covalent bonds (Science 7)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('liên kết ion liên kết cộng hóa trị KHTN 7') },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Phân tử, tinh thể và đơn chất hai nguyên tử (cấp THCS)', en: 'Molecules, crystals, and diatomic elements (middle school)' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Liên kết ion và cộng hoá trị', en: 'Ionic and covalent bonding' },
+        url: 'https://www.youtube.com/watch?v=dWNoHdwiqlU' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-30',
+        title: { vi: 'Phân tử, tinh thể và đơn chất hai nguyên tử', en: 'Molecules, crystals and diatomic elements' },
         url: 'https://www.youtube.com/watch?v=thXilnp5UNQ' },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Liên kết ion (nâng cao, cấp phổ thông Mỹ)', en: 'Ionic bonds (more advanced, AP level)' },
-        url: 'https://www.youtube.com/watch?v=FaeAurHnQJs' },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Liên kết cộng hoá trị (nâng cao, cấp phổ thông Mỹ)', en: 'Covalent bonds (more advanced, AP level)' },
-        url: 'https://www.youtube.com/watch?v=kS5iU4v0QZk' },
       { kind: 'search', lang: 'vi', source: 'YouTube',
         title: { vi: 'Thí nghiệm sodium cháy trong khí chlorine (chỉ xem, không làm thử)', en: 'Sodium burning in chlorine gas (watch only, never try it)' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('natri cháy trong khí clo tạo muối ăn thí nghiệm') }

@@ -93,14 +93,17 @@
     summary: b('Sạp trái cây của cô Ba: buổi nào bán nhiều quả hơn? Kiểm đếm bằng vạch rồi đọc bảng.', 'Co Ba sells fruit at the market: which half of the day sells more? Count with tally marks, then read the table.'),
     terms: [b('bảng số liệu', 'data table'), b('hàng', 'row'), b('cột', 'column'), b('ô', 'cell'), b('tổng', 'total'), b('kiểm đếm', 'tally'), b('vạch', 'tally mark')],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: b('Đọc bảng số liệu Toán 3', 'Reading data tables, grade 3 (Vietnamese)'),
-        url: search('đọc bảng số liệu toán lớp 3') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: b('Kiểm đếm bằng vạch lớp 3', 'Tally marks, grade 3 (Vietnamese)'),
-        url: search('kiểm đếm số liệu vạch toán lớp 3') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Đọc bảng số liệu', en: 'Reading data tables' },
+        url: 'https://www.youtube.com/watch?v=Ny-DhUw1wnA' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Thu thập và ghi chép số liệu', en: 'Collecting and recording data' },
+        url: 'https://www.youtube.com/watch?v=1D06fudLNhQ' },
+      { kind: 'video', lang: 'en', source: 'IXL', verified: '2026-11-30',
+        title: { vi: 'Đếm và so sánh bằng vạch', en: 'Counting and comparing with tally marks' },
+        url: 'https://www.youtube.com/watch?v=Va_slzMjcgg' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: b('Đọc bảng bằng tiếng Anh', 'Read simple data tables in English'),
-        url: search('grade 3 reading simple data tables rows columns') },
-      { kind: 'search', lang: 'en', source: 'YouTube', title: b('Vạch kiểm đếm cho trẻ em', 'Tally marks for kids'),
-        url: search('tally marks for kids grade 3') }
+        url: search('grade 3 reading simple data tables rows columns') }
     ],
     steps: {
       hook: {

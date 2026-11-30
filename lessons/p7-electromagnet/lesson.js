@@ -97,12 +97,14 @@
       { vi: 'đoản mạch (nối tắt)', en: 'short circuit', note: bi('Nối hai cực pin bằng dây rất ngắn: dòng lớn làm pin và dây nóng.', 'Joining the cell terminals with a very short wire: a large current heats the cell and wire.') }
     ],
     videos: [
-      { lang: 'vi', kind: 'search', source: 'YouTube', title: bi('Chế tạo nam châm điện đơn giản KHTN 7', 'Build a simple electromagnet in Vietnamese'),
-        url: 'https://www.youtube.com/results?search_query=KHTN+7+Ket+noi+tri+thuc+che+tao+nam+cham+dien+don+gian' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn', verified: '2026-11-30',
+        title: { vi: 'Chế tạo nam châm điện đơn giản', en: 'Building a simple electromagnet' },
+        url: 'https://www.youtube.com/watch?v=5SLY7xTtBew' },
+      { kind: 'video', lang: 'en', source: 'Cognito', verified: '2026-11-30',
+        title: { vi: 'Dòng điện, cuộn dây và nam châm điện', en: 'Current, coils and electromagnets' },
+        url: 'https://www.youtube.com/watch?v=LTfP8yPAVFw' },
       { lang: 'vi', kind: 'search', source: 'YouTube', title: bi('Thí nghiệm Oersted: dòng điện làm lệch kim la bàn', 'Oersted experiment in Vietnamese'),
         url: 'https://www.youtube.com/results?search_query=thi+nghiem+Oersted+dong+dien+lam+lech+kim+nam+cham' },
-      { lang: 'en', kind: 'search', source: 'YouTube', title: bi('Thí nghiệm nam châm điện quấn đinh sắt', 'Nail-and-wire electromagnet experiment'),
-        url: 'https://www.youtube.com/results?search_query=simple+electromagnet+nail+wire+battery+school+experiment' },
       { lang: 'en', kind: 'search', source: 'YouTube', title: bi('Cần cẩu nam châm điện hoạt động ra sao', 'How a scrap-yard electromagnet crane works'),
         url: 'https://www.youtube.com/results?search_query=how+does+an+electromagnet+crane+work+scrap+yard+explained' }
     ],

@@ -118,15 +118,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Lực ma sát (KHTN 6): ma sát nghỉ, ma sát trượt', en: 'Vietnamese lessons on friction (Science 6): static and sliding friction' },
-        url: 'https://www.youtube.com/results?search_query=l%E1%BB%B1c+ma+s%C3%A1t+KHTN+6+ma+s%C3%A1t+ngh%E1%BB%89+ma+s%C3%A1t+tr%C6%B0%E1%BB%A3t+th%C3%AD+nghi%E1%BB%87m' },
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: { vi: 'Ví dụ về ma sát nghỉ và ma sát trượt (nâng cao, có tính toán)', en: 'Static and kinetic friction example (more advanced, with numbers)' },
-        url: 'https://www.youtube.com/watch?v=ZA_D4O6l1lo' },
-      { kind: 'search', lang: 'en', source: 'YouTube',
-        title: { vi: 'Video tiếng Anh dễ hiểu về các loại ma sát', en: 'Friendly English videos on the types of friction' },
-        url: 'https://www.youtube.com/results?search_query=friction+static+sliding+rolling+explained+for+middle+school' }
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn', verified: '2026-11-30',
+        title: { vi: 'Ôn lực ma sát theo Kết nối tri thức', en: 'Friction review' },
+        url: 'https://www.youtube.com/watch?v=8F5j4vxGIDc' },
+      { kind: 'video', lang: 'vi', source: 'BÀI GIẢNG KHOA HỌC TỰ NHIÊN', verified: '2026-11-30',
+        title: { vi: 'Thí nghiệm đo ma sát nghỉ và trượt', en: 'Measuring static and sliding friction' },
+        url: 'https://www.youtube.com/watch?v=CAqygy0KeSI' },
+      { kind: 'video', lang: 'en', source: 'MooMooMath and Science', verified: '2026-11-30',
+        title: { vi: 'Các loại lực ma sát', en: 'Types of friction' },
+        url: 'https://www.youtube.com/watch?v=R10tuvCdl8c' }
     ],
 
     steps: {

@@ -103,12 +103,12 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Mi-li-mét, đơn vị đo độ dài lớp 3 (tiếng Việt)', 'Millimetre, a unit of length, grade 3 (Vietnamese)'),
-        url: search('mi-li-mét đơn vị đo độ dài toán lớp 3') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Gam, mi-li-lít, nhiệt độ toán lớp 3 (tiếng Việt)', 'Gram, millilitre, temperature, grade 3 (Vietnamese)'),
-        url: search('gam mi-li-lít nhiệt độ toán lớp 3') },
+      { kind: 'video', lang: 'vi', source: 'Lớp Cô Giang', verified: '2026-11-30',
+        title: { vi: 'Thực hành các đơn vị đo', en: 'Practising units of measurement' },
+        url: 'https://www.youtube.com/watch?v=Bg6RgHGA5lw' },
+      { kind: 'video', lang: 'en', source: 'Math with Mr. J', verified: '2026-11-30',
+        title: { vi: 'Đổi giữa mi-li-lít và lít', en: 'Converting millilitres and litres' },
+        url: 'https://www.youtube.com/watch?v=ToGNq7Tf3GY' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Đo bằng mm và cm cho trẻ em (tiếng Anh, có hình)', 'Measuring in mm and cm for kids (English, with pictures)'),
         url: search('measuring in millimetres and centimetres for kids') },

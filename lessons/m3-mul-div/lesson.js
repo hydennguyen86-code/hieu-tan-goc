@@ -83,15 +83,15 @@
     ],
 
     videos: [
-      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-28',
-        title: q('Giới thiệu phép nhân (tiếng Anh, có hình minh hoạ)', 'Intro to multiplication (English, with pictures)'),
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Lập bảng nhân 4', en: 'Building the four times table' },
+        url: 'https://www.youtube.com/watch?v=GloMJ_LwzVA' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-11-30',
+        title: { vi: 'Phép chia hết và phép chia có dư', en: 'Exact division and division with remainders' },
+        url: 'https://www.youtube.com/watch?v=BthpSkIUWzM' },
+      { kind: 'video', lang: 'en', source: 'Khan Academy', verified: '2026-11-30',
+        title: { vi: 'Nhóm bằng nhau trong phép nhân', en: 'Equal groups in multiplication' },
         url: 'https://www.youtube.com/watch?v=RNxwasijbAo' },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Bài giảng phép nhân và bảng nhân lớp 3 (tiếng Việt)', 'Vietnamese lessons on multiplication, grade 3'),
-        url: search('phép nhân lớp 3 ý nghĩa phép nhân nhóm bằng nhau') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Phép chia có dư lớp 3 (tiếng Việt)', 'Division with remainders, grade 3 (Vietnamese)'),
-        url: search('phép chia có dư lớp 3 số dư bé hơn số chia') },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Chia có dư cho trẻ em (tiếng Anh)', 'Division with remainders for kids (English)'),
         url: search('division with remainders for kids grade 3') }
