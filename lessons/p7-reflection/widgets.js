@@ -248,6 +248,7 @@
         : { vi: 'Góc tới và góc phản xạ luôn bằng nhau, cả hai đo từ pháp tuyến (nét đứt).', en: 'The angles of incidence and reflection are always equal, both measured from the normal (dashed).' });
     }
 
+    var seenSurf = {};
     function drawRough() {
       var pts = st.surface === 'rough' ? model.bumpy(60, 580, 22, 4, MY, 5) : model.flat(60, 580, MY);
       var aims = [230, 260, 290, 320, 350, 380, 410];
@@ -274,7 +275,8 @@
       setMsg(st.surface === 'rough'
         ? { vi: 'Từng tia VẪN tuân theo định luật phản xạ. Chỉ vì mỗi chỗ nghiêng một kiểu nên các tia hắt đi tứ tung: phản xạ khuếch tán.', en: 'Each ray STILL obeys the law of reflection. Only because every spot tilts differently do the rays scatter: diffuse reflection.' }
         : { vi: 'Mặt nhẵn: chùm tia song song hắt ra vẫn song song, giữ nguyên "hình" mà nó mang theo. Đó là phản xạ gương.', en: 'Smooth surface: a parallel beam comes out still parallel, keeping the "picture" it carries. That is specular (mirror) reflection.' });
-      if (st.surface === 'rough') ctx.done('rough');
+      seenSurf[st.surface] = true;
+      if (seenSurf.rough && seenSurf.smooth) ctx.done('rough');   // only after BOTH surfaces have been looked at
     }
 
     function eyeIcon(x, y) {

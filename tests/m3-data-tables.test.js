@@ -24,3 +24,23 @@ test('preserves equal numbers in different cells and independent totals', () => 
   assert.equal(model.read('orange', 0), model.read('orange', 1));
   assert.notEqual(model.total(0), model.total(1));
 });
+
+test('tally trays repeat the table columns, so counting by tally gives the same numbers', () => {
+  const fruits = ['apple', 'banana', 'orange'];
+  for (const time of [0, 1]) {
+    fruits.forEach((f) => assert.equal(model.trayCount(time, f), model.read(f, time)));
+    assert.equal(model.TRAYS[time].length, model.total(time));
+  }
+});
+
+test('tally marks: four bars and a crossing mark make a group of five', () => {
+  assert.deepEqual({ ...model.tallyMarks(4) }, { fives: 0, ones: 4 });
+  assert.deepEqual({ ...model.tallyMarks(5) }, { fives: 1, ones: 0 });
+  assert.deepEqual({ ...model.tallyMarks(7) }, { fives: 1, ones: 2 });
+  assert.deepEqual({ ...model.tallyMarks(17) }, { fives: 3, ones: 2 });
+});
+
+test('the whole afternoon has more fruit than the morning although apples are fewer', () => {
+  assert.ok(model.read('apple', 0) > model.read('apple', 1));
+  assert.ok(model.total(1) > model.total(0));
+});

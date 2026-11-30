@@ -6,7 +6,7 @@ async function semesterFlow(viewport) {
   const { page, browser, errors } = await L.open({ viewport });
   try {
     await L.pickProfile(page, 'p7');
-    await page.locator('[data-view="semester-entry"] a').click();
+    await page.locator('[data-view="semester-entry"][data-exam="science"]').click();
     await page.waitForSelector('[data-view="semester-review"]');
     const rows = page.locator('[data-semester-question]:visible');
     const submit = page.locator('[data-act="semester-submit"]');
@@ -47,4 +47,43 @@ async function semesterFlow(viewport) {
   }
 }
 
-module.exports = { semesterFlow };
+async function mathFlow(viewport) {
+  const { page, browser, errors } = await L.open({ viewport });
+  try {
+    await L.pickProfile(page, 'p7');
+    const entries = await page.$$eval('[data-view="semester-entry"]', els => els.map(e => e.getAttribute('data-exam')));
+    assert.deepEqual(entries, ['math', 'science'], 'the maths exam is listed first, before science');
+    await page.locator('[data-view="semester-entry"][data-exam="math"]').click();
+    await page.waitForSelector('[data-view="semester-review"][data-exam="math"]');
+    const rows = page.locator('[data-semester-question]:visible');
+    const submit = page.locator('[data-act="semester-submit"]');
+    assert.equal(await rows.count(), 24);
+    assert.equal(await page.locator('.semester-recap').count(), 5);
+    assert.equal(await page.locator('[data-written]').count(), 4);
+    assert.equal(await page.locator('[data-written-solution]:visible').count(), 0, 'solutions stay hidden before submitting');
+    await page.locator('[data-act="semester-optional"]').check();
+    assert.equal(await rows.count(), 27);
+    const answers = await page.evaluate(() => KL.semesterExams.math7.groups.flatMap(g => g.items).map((question, i) => {
+      const pick = i === 1 ? question.options.find(o => !o.correct) : question.options.find(o => o.correct);
+      return KL.i18n.strip(pick.text.vi) + (pick.text.vi === pick.text.en ? '' : KL.i18n.strip(pick.text.en));
+    }));
+    for (let i = 0; i < answers.length; i++) {
+      const labels = rows.nth(i).locator('label');
+      const matches = (await labels.allTextContents()).map((t, k) => t === answers[i] ? k : -1).filter(k => k >= 0);
+      assert.equal(matches.length, 1, 'Question ' + (i + 1) + ' has a unique answer label');
+      await labels.nth(matches[0]).locator('input').check();
+    }
+    await submit.click();
+    const result = page.locator('[data-role="semester-result"]');
+    assert.match(await result.innerText(), /23\/24/);
+    assert.equal(await page.locator('[data-written-solution]:visible').count(), 4);
+    assert.match(await page.locator('[data-semester-question="2"] .semester-feedback').innerText(), /Lựa chọn của con/);
+    await L.assertNoHScroll(page, 'math exam ' + viewport);
+    if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/math-' + viewport + '.png', fullPage: false });
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+}
+
+module.exports = { semesterFlow, mathFlow };

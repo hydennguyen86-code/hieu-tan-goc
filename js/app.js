@@ -36,7 +36,7 @@
     var host = doc.getElementById('header'), p = KL.store.active(), r = parseHash();
     ui.clear(host);
     doc.documentElement.setAttribute('data-grade', p ? String(p.grade) : '');
-    doc.documentElement.setAttribute('data-tone', p ? p.id : '');
+    doc.documentElement.setAttribute('data-tone', p ? (p.grade === 3 ? 'p3' : 'p7') : '');
     var due = p ? KL.srs.due(p).length : 0;
     function nav(route, key, iconName, badge) {
       return h('a.nav-link' + (r.name === route ? '.nav-active' : ''), { href: '#/' + route, 'data-nav': route }, [ui.icon(iconName, 20), bi(t(key), 'span', 'nav-text'), badge ? h('span.badge', { text: String(badge) }) : null]);
@@ -52,6 +52,7 @@
       h('div.header-right', null, [lang,
         p ? h('a.profile-chip', { href: '#/', title: I.plain(t('switchProfile')), 'data-act': 'switch-profile' }, [KL.views.avatar(p, 18), h('span.profile-chip-name', { text: p.name })]) : null])
     ]);
+    if (KL.courses && KL.courses.drawBar) KL.courses.drawBar();
   };
 
   app.route = function () {
@@ -60,17 +61,20 @@
     ui.clear(main);
     if (r.name !== 'parent') KL.views.parentLock();
     if (r.name === '' ) { KL.store.state.settings.activeProfile = null; KL.store.save(); p = null; }
+    else if (!p && r.name === 'parent' && KL.family && KL.family.hosted) { KL.store.state.settings.activeProfile = KL.store.profiles()[0].id; KL.store.save(); p = KL.store.active(); }
     else if (!p) { root.location.hash = '#/'; return; }
+    else if (r.name !== 'parent' && KL.family && KL.family.needsPin(p.id)) { root.location.hash = '#/'; return; }
     if (p && r.name !== 'parent') KL.views.celebrate(p);
     app.refreshHeader();
     try {
       if (r.name === '') KL.views.profiles(main);
       else if (r.name === 'home') KL.views.home(main);
-      else if (r.name === 'semester-review') KL.views.semesterReview(main);
+      else if (r.name === 'semester-review') KL.views.semesterReview(main, r.a);
       else if (r.name === 'map') KL.views.map(main, { all: r.a === 'all' });
-      else if (r.name === 'review') KL.views.review(main);
+      else if (r.name === 'review') KL.views.review(main, { course: r.a });
+      else if (r.name === 'subject' && r.a) KL.views.subject(main, { id: r.a });
       else if (r.name === 'parent') KL.views.parent(main);
-      else if (r.name === 'mistakes') KL.views.mistakes(main);
+      else if (r.name === 'mistakes') KL.views.mistakes(main, { course: r.a });
       else if (r.name === 'arena' || r.name === 'badges') KL.views.arena(main);
       else if (r.name === 'drill' && r.a) KL.views.drill(main, { id: r.a });
       else if (r.name === 'lesson' && r.a) KL.views.lesson(main, { id: r.a, step: r.b });
@@ -85,6 +89,10 @@
   };
 
   app.boot = function () {
+    return KL.family.init().then(app.start);
+  };
+  app.start = function () {
+    KL.family.hook();
     KL.store.load();
     I.setMode(KL.store.state.settings.lang);
     return app.loadLessons().then(function () {

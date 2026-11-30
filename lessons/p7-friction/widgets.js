@@ -90,7 +90,7 @@
       draw();
       return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
     }
-    function stop() { state.v = 0; pull = 0; slider.value = 0; heldFor = 0; last = null; }
+    function stop() { slider.max = cfg.wheels ? 3 : F_MAX; slider.step = cfg.wheels ? 0.1 : 0.5; state.v = 0; pull = 0; slider.value = 0; heldFor = 0; last = null; }
 
     var controls = h('div.wk-controls', null, [
       seg({ vi: 'Mặt sàn', en: 'Floor' }, SURFACES.map(function (s) { return { value: s.id, label: s.name }; }), function () { return cfg.surface; }, function (v) { cfg.surface = v; }, 'surface'),
@@ -148,7 +148,7 @@
     function fmt(n) { var s = (Math.round(n * 10) / 10).toFixed(1); return KL.i18n.getMode() === 'en' ? s : s.replace('.', ','); }
 
     function drawDynamic(r) {
-      var b = blockSize(), lift = cfg.wheels ? 16 : 0, ks = 6.2, k = 8.4; // ks: spring stretch px/N, k: arrow length px/N
+      var b = blockSize(), lift = cfg.wheels ? 16 : 0, ks = cfg.wheels ? 40 : 6.2, k = cfg.wheels ? 150 : 8.4; // ks: spring stretch px/N, k: arrow length px/N
       var yMid = FLOOR - lift - Math.min(b.h / 2, 46), xR = CX + b.w / 2, xL = CX - b.w / 2;
       // spring scale body + hand end moves with the pull
       S.clear(scale);
@@ -161,10 +161,10 @@
       scale.appendChild(el('circle', { cx: endX + 10, cy: yMid, r: 10, fill: 'none', stroke: '#475569', 'stroke-width': 3 }));
       // force arrows (drawn above the block so they never overlap the scale)
       var yA = FLOOR - lift - b.h - 18;
-      if (pull > 0.05) { pullLine.setAttribute('visibility', 'visible'); setLine(pullLine, CX, yA, CX + Math.max(4, pull * k - HEAD), yA); }   // tip = CX + max(20, F x k)
+      if (pull > 0.05) { pullLine.setAttribute('visibility', 'visible'); setLine(pullLine, CX, yA, CX + Math.min(260, Math.max(4, pull * k - HEAD)), yA); }   // tip = CX + max(20, F x k)
       else pullLine.setAttribute('visibility', 'hidden');
       var yF = FLOOR + 14;
-      if (r.friction > 0.05) { fricLine.setAttribute('visibility', 'visible'); setLine(fricLine, CX, yF, CX - Math.max(4, r.friction * k - HEAD), yF); }
+      if (r.friction > 0.05) { fricLine.setAttribute('visibility', 'visible'); setLine(fricLine, CX, yF, CX - Math.min(260, Math.max(4, r.friction * k - HEAD)), yF); }
       else fricLine.setAttribute('visibility', 'hidden');
       label(pullLabel, CX, yA - 30, { vi: 'Lực kéo ' + fmt(pull) + ' N', en: 'Pull ' + fmt(pull) + ' N' }, C.blue, 'start');
       if (r.friction <= 0.05) S.clear(fricLabel); else label(fricLabel, CX, yF + 34, { vi: 'Lực ma sát ' + fmt(r.friction) + ' N', en: 'Friction ' + fmt(r.friction) + ' N' }, C.red, 'end');

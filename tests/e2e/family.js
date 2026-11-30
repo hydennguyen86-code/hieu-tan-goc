@@ -1,0 +1,148 @@
+'use strict';
+/* Hosted family mode end to end, real browser + real server (serve-learning.py --family):
+ * PIN sign-in once per device, progress follows the learner to a second device, the parent sees it read-only,
+ * the API key status comes from the server file, a changed PIN signs that learner out, a new friend can join. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const L = require('./lib');
+
+const site = 'https://family.test';
+const PINS = 'Kali | 7 | 1111\nSoda | 3 | 2222\nBố mẹ | bố mẹ | 9999\n';
+
+async function main() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kl-family-'));
+  const pinFile = path.join(dir, 'MA-PIN.txt'), keyFile = path.join(dir, 'API-KEY.txt');
+  fs.writeFileSync(pinFile, PINS);
+  const server = spawn('python3', ['-B', path.join(L.ROOT, 'serve-learning.py'), '--port', '0', '--public-origin', site,
+    '--family', '--pin-file', pinFile, '--key-file', keyFile, '--state-dir', path.join(dir, 'state')]);
+  let log = '';
+  server.stderr.on('data', d => { log += d; });
+  const browser = await L.requirePlaywright().chromium.launch();
+  const pages = [];
+  try {
+    const origin = await new Promise((resolve, reject) => {
+      server.once('exit', code => reject(new Error('Test server exited: ' + code + ' ' + log)));
+      server.stdout.on('data', data => { const m = data.toString().match(/http:\/\/127\.0\.0\.1:\d+/); if (m) resolve(m[0]); });
+    });
+    async function device(viewport) {
+      const context = await browser.newContext({ viewport });
+      await context.addInitScript(() => { window.__KL_TIME_SCALE = 0.01; });
+      await context.route(site + '/**', async route => {
+        const request = route.request(), target = new URL(request.url()), headers = await request.allHeaders();
+        if (request.method() !== 'GET') headers.origin = site;
+        const response = await fetch(origin + target.pathname + target.search, { method: request.method(), headers, body: request.postData() ?? undefined });
+        await route.fulfill({ status: response.status, contentType: response.headers.get('content-type') || undefined, body: Buffer.from(await response.arrayBuffer()) });
+      });
+      const page = await context.newPage();
+      page.errors = [];
+      page.on('pageerror', e => page.errors.push(e.message));
+      pages.push(page);
+      await page.goto(site + '/');
+      await page.waitForSelector('html[data-ready="1"]');
+      return page;
+    }
+    async function enterPin(page, pin) {
+      await page.fill('[data-role="family-pin"]', pin);
+      await page.click('[data-act="family-pin-go"]');
+    }
+    const names = page => page.$$eval('.profile-name', els => els.map(e => e.textContent));
+
+    // 1) Kali on the Mac: roster from the server, a wrong PIN is refused, the right one opens home.
+    const mac = await device({ width: 1280, height: 800 });
+    assert.deepEqual(await names(mac), ['Kali', 'Soda']);
+    await mac.click('[data-profile="p7"]');
+    await enterPin(mac, '0000');
+    await mac.waitForSelector('[data-pin-error="wrong"]');
+    await enterPin(mac, '1111');
+    await mac.waitForSelector('.home');
+    const uploaded = mac.waitForResponse(r => r.url().endsWith('/api/progress/p7') && r.request().method() === 'PUT' && r.status() === 200);
+    await mac.evaluate(() => {
+      const p = KL.store.active(), rec = KL.store.lessonRec(p, 'p7-friction');
+      rec.status = 'started'; rec.stepsDone = ['hook']; rec.updatedAt = new Date().toISOString();
+      p.mistakes.push({ lesson: 'p7-friction', q: 'p-test', t: new Date().toISOString() });
+      KL.store.save();
+    });
+    await uploaded;
+    // Second visit on the same Mac: no PIN asked again.
+    await mac.goto(site + '/');
+    await mac.waitForSelector('html[data-ready="1"]');
+    await mac.click('[data-profile="p7"]');
+    await mac.waitForSelector('.home');
+
+    // 2) Kali on a phone: one PIN, and the Mac's work is already there.
+    const phone = await device({ width: 390, height: 844 });
+    await phone.click('[data-profile="p7"]');
+    await enterPin(phone, '1111');
+    await phone.waitForSelector('.home');
+    assert.deepEqual(await phone.evaluate(() => KL.store.active().lessons['p7-friction'].stepsDone), ['hook']);
+    assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    // Soda's card on Kali's phone still asks for Soda's PIN.
+    await phone.goto(site + '/');
+    await phone.waitForSelector('html[data-ready="1"]');
+    await phone.click('[data-profile="p3"]');
+    await phone.waitForSelector('[data-view="family-pin"][data-who="p3"]');
+    if (process.env.SHOTS) await phone.waitForTimeout(900), await phone.screenshot({ path: process.env.SHOTS + '/pin.png' });
+
+    // 3) Parent phone: "Bố mẹ" + parent PIN opens the Parents page with Kali's progress, read-only.
+    const mom = await device({ width: 390, height: 844 });
+    await mom.click('[data-act="family-parent"]');
+    await enterPin(mom, '9999');
+    await mom.waitForSelector('[data-view="parent"]');
+    assert.equal(await mom.evaluate(() => KL.store.profile('p7').mistakes.length), 1);
+    await mom.waitForSelector('[data-ai-server="missing"]');
+    if (process.env.SHOTS) await mom.waitForTimeout(900), await mom.screenshot({ path: process.env.SHOTS + '/parent.png' });
+    // Leaving and coming back asks the parent PIN again.
+    await mom.evaluate(() => { location.hash = '#/'; });
+    await mom.waitForSelector('.profile-grid');
+    await mom.evaluate(() => { location.hash = '#/parent'; });
+    await mom.waitForSelector('[data-view="family-pin"][data-who="parent"]');
+
+    // 4) The parent pastes a key into the text file: after a reload the page shows it is ready.
+    fs.writeFileSync(keyFile, 'Dán key:\nsk-ant-api03-' + 'k'.repeat(40) + '\n');
+    await mom.goto(site + '/');
+    await mom.waitForSelector('html[data-ready="1"]');
+    await mom.click('[data-act="family-parent"]');
+    await enterPin(mom, '9999');
+    await mom.waitForSelector('[data-ai-server="ready"]');
+    assert.equal(await mom.evaluate(() => KL.ai.configured()), true);
+    assert.ok(!(await mom.content()).includes('k'.repeat(40)), 'the key never reaches the browser');
+
+    // 5) Changing Kali's PIN in the file signs Kali's devices out at their next sync.
+    fs.writeFileSync(pinFile, PINS.replace('1111', '4444'));
+    await mac.goto(site + '/');
+    await mac.waitForSelector('html[data-ready="1"]');
+    // The first sync after opening is refused (old session): the device forgets it and asks Kali's PIN again.
+    await mac.click('[data-profile="p7"]');
+    await mac.waitForFunction(() => document.querySelector('[data-view="family-pin"][data-who="p7"]') || (!KL.store.active() && document.querySelector('.profile-grid')), null, { timeout: 8000 });
+    if (!(await mac.$('[data-view="family-pin"]'))) await mac.click('[data-profile="p7"]');
+    await mac.waitForSelector('[data-view="family-pin"][data-who="p7"]');
+    assert.equal(await mac.evaluate(() => KL.family.token('p7')), null);
+    await enterPin(mac, '4444');
+    await mac.waitForSelector('.home');
+
+    // 6) A friend added as a new line joins with their own PIN and gets grade-3 lessons.
+    fs.writeFileSync(pinFile, PINS.replace('1111', '4444') + 'Bin | 3 | 5555\n');
+    const friend = await device({ width: 390, height: 844 });
+    assert.deepEqual(await names(friend), ['Kali', 'Soda', 'Bin']);
+    const bin = await friend.$eval('.profile-card:nth-child(3)', e => e.getAttribute('data-profile'));
+    await friend.click('[data-profile="' + bin + '"]');
+    await enterPin(friend, '5555');
+    await friend.waitForSelector('.home');
+    assert.equal(await friend.evaluate(() => KL.store.active().grade), 3);
+    await friend.click('[data-subject-tab="toan3"]'); await friend.waitForSelector('[data-view="subject"]');
+    assert.ok(await friend.$('[data-lesson="m3-fractions"]'), 'grade-3 lessons are listed');
+    assert.equal(await friend.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+
+    assert.deepEqual(pages.map(p => p.errors).flat(), []);
+    console.log('Family mode passed: PIN sign-in, cross-device sync, parent read-only view, server key status, PIN change sign-out, new friend.');
+  } finally {
+    await browser.close();
+    server.kill();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });

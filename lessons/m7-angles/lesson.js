@@ -118,6 +118,19 @@
     return s + '</svg>';
   }
 
+  /* Figure: bisector of an angle */
+  var figBisect = (function () {
+    var cx = 150, cy = 238, s = '<svg viewBox="0 0 620 262" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="262" fill="#f8fafc"/>';
+    s += sec(cx, cy, 120, 0, 38, BLUE, 0.28) + sec(cx, cy, 120, 38, 76, ORANGE, 0.28);
+    s += ray(cx, cy, 300, 0, INK, 4) + ray(cx, cy, 215, 76, INK, 4) + ray(cx, cy, 250, 38, GREEN, 4, '10 7');
+    s += dot(cx, cy, 5.5) + L(cx - 6, cy + 20, 'O', INK, 18);
+    var px = P(cx, cy, 300, 0), pt = P(cx, cy, 262, 38), py = P(cx, cy, 228, 76);
+    s += L(px[0] + 14, px[1] + 6, 'x', INK, 18) + L(pt[0] + 10, pt[1] + 2, 't', GREEN, 18) + L(py[0] + 4, py[1] - 4, 'y', INK, 18);
+    s += L(cx + 95, cy - 25, '?', '#1d4ed8', 20) + L(cx + 62, cy - 85, '?', '#c2410c', 20);
+    s += T(470, 160, 'xOy = 76°', 'xOy = 76°', { size: 16, weight: 700, fill: INK }) + T(470, 184, 'Ot là phân giác', 'Ot is the bisector', { size: 15, weight: 700, fill: GREEN });
+    return s + '</svg>';
+  })();
+
   /* Figure: folding chair (two crossing wooden bars) */
   var figChair = (function () {
     var cx = 310, cy = 120, th = 56, s = '<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="270" fill="#f8fafc"/>';
@@ -155,8 +168,8 @@
 
   KL.registerLesson({
     id: 'm7-angles',
-    version: 1,
-    minutes: 30,
+    version: 2,
+    minutes: 34,
     summary: { vi: 'Vì sao khi con mở tay cầm kéo ra thì lưỡi kéo mở đúng bằng ấy, và vì sao điều đó luôn đúng với mọi hai đường thẳng cắt nhau.', en: 'Why opening the handles of scissors opens the blades by exactly the same angle, and why that holds for any two crossing lines.' },
 
     terms: [
@@ -168,7 +181,8 @@
       { vi: 'hai góc kề bù', en: 'adjacent supplementary angles', note: { vi: 'sách tiếng Anh gọi là linear pair', en: 'also called a linear pair' } },
       { vi: 'hai góc bù nhau', en: 'supplementary angles', note: { vi: 'tổng 180°, không cần kề nhau', en: 'sum 180°, they need not be adjacent' } },
       { vi: 'hai góc đối đỉnh', en: 'vertical angles', note: { vi: 'còn gọi là vertically opposite angles', en: 'also called vertically opposite angles' } },
-      { vi: 'hai đường thẳng cắt nhau', en: 'intersecting lines' }
+      { vi: 'hai đường thẳng cắt nhau', en: 'intersecting lines' },
+      { vi: 'tia phân giác của một góc', en: 'angle bisector', note: { vi: 'tia nằm giữa hai cạnh, chia góc thành hai góc bằng nhau', en: 'a ray between the sides that splits the angle into two equal angles' } }
     ],
 
     videos: [
@@ -226,9 +240,9 @@
           { type: 'check', question: { id: 'c-adj', type: 'mcq',
             prompt: { vi: 'Ba điểm x, O, x\' thẳng hàng (O ở giữa). Tia Om nằm ở một phía của đường thẳng và góc xOm = 72°. Góc mOx\' bằng bao nhiêu?', en: 'Points x, O, x\' are on one line (O in the middle). Ray Om lies on one side of the line and angle xOm = 72°. What is angle mOx\'?' },
             options: [
-              { text: { vi: '108°', en: '108°' }, correct: true, feedback: { vi: 'xOm và mOx\' chung cạnh Om, còn Ox và Ox\' là hai tia đối nhau, nên hai góc kề bù: 72° + 108° = 180°.', en: 'xOm and mOx\' share side Om, and Ox and Ox\' are opposite rays, so they are a linear pair: 72° + 108° = 180°.' } },
-              { text: { vi: '72°', en: '72°' }, feedback: { vi: 'Hai góc này không đối đỉnh, mà kề nhau. Nếu cả hai cùng 72° thì chúng chỉ chiếm 144°, chưa lấp đầy nửa vòng 180°.', en: 'These two angles are not vertical; they are neighbours. If both were 72° they would fill only 144°, not the half-turn of 180°.' } },
-              { text: { vi: '18°', en: '18°' }, feedback: { vi: 'Con đã lấy 90° trừ 72°. Nhưng ở đây hai góc ghép thành góc bẹt (180°), không phải góc vuông (90°).', en: 'That is 90° − 72°. But here the two angles fill a straight angle (180°), not a right angle (90°).' } }
+              { text: { vi: '108° (180° − 72°)', en: '108° (180° − 72°)' }, correct: true, feedback: { vi: 'xOm và mOx\' chung cạnh Om, còn Ox và Ox\' là hai tia đối nhau, nên hai góc kề bù: 72° + 108° = 180°.', en: 'xOm and mOx\' share side Om, and Ox and Ox\' are opposite rays, so they are a linear pair: 72° + 108° = 180°.' } },
+              { text: { vi: '72° (bằng góc xOm)', en: '72° (same as angle xOm)' }, feedback: { vi: 'Hai góc này không đối đỉnh, mà kề nhau. Nếu cả hai cùng 72° thì chúng chỉ chiếm 144°, chưa lấp đầy nửa vòng 180°.', en: 'These two angles are not vertical; they are neighbours. If both were 72° they would fill only 144°, not the half-turn of 180°.' } },
+              { text: { vi: '18° (90° − 72°)', en: '18° (90° − 72°)' }, feedback: { vi: 'Con đã lấy 90° trừ 72°. Nhưng ở đây hai góc ghép thành góc bẹt (180°), không phải góc vuông (90°).', en: 'That is 90° − 72°. But here the two angles fill a straight angle (180°), not a right angle (90°).' } }
             ],
             explain: { vi: 'Kề bù nghĩa là ghép thành góc bẹt, nên phần còn lại luôn là 180° trừ góc đã biết.', en: 'A linear pair fills a straight angle, so the rest is always 180° minus the known angle.' } } },
           { type: 'text', text: { vi: 'Khi hai đường thẳng cắt nhau tại O, ta có bốn tia: OA, OB, OC, OD, trong đó OA đối OC và OB đối OD. Hai góc **không kề nhau**, đứng đối diện nhau qua đỉnh O, như AOB và COD: cạnh OA của góc này là tia đối của cạnh OC của góc kia, và OB là tia đối của OD. Ta gọi chúng là **hai góc đối đỉnh**.', en: 'When two lines cross at O we get four rays: OA, OB, OC, OD, where OA is opposite OC and OB is opposite OD. Two angles that are **not neighbours** but face each other across O, such as AOB and COD, are special: side OA of one is the opposite ray of side OC of the other, and OB is opposite OD. We call them **vertical angles**.' } },
@@ -254,7 +268,12 @@
           { type: 'figure', svg: figArms,
             alt: { vi: 'Hai góc cùng 40°: một góc vẽ với hai cạnh dài, một góc vẽ với hai cạnh ngắn.', en: 'Two angles of 40°: one drawn with long sides, one with short sides.' },
             caption: { vi: 'Cạnh vẽ dài hay ngắn không làm góc to hay nhỏ. Cạnh là tia, kéo dài mãi.', en: 'Long or short drawn sides do not change the angle. A side is a ray that goes on forever.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Hình vẽ chỉ là một ví dụ minh hoạ. Đường thẳng thật kéo dài vô tận, ta chỉ vẽ một đoạn. Đo bằng thước đo góc cho kết quả gần đúng (sai vài độ là bình thường). Còn lập luận kề bù ở trên cho kết quả **đúng cho mọi hình**, kể cả hình ta chưa vẽ.', en: 'A drawing is only one example. A real line goes on forever and we draw a piece of it. Measuring with a protractor gives approximate results (an error of a few degrees is normal). The linear-pair argument above gives a result that is **true for every picture**, even ones we have not drawn.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Hình vẽ chỉ là một ví dụ minh hoạ. Đường thẳng thật kéo dài vô tận, ta chỉ vẽ một đoạn. Đo bằng thước đo góc cho kết quả gần đúng (sai vài độ là bình thường). Còn lập luận kề bù ở trên cho kết quả **đúng cho mọi hình**, kể cả hình ta chưa vẽ. Kéo thật cũng chỉ gần đúng: tay cầm và lưỡi không thẳng hàng hoàn toàn, nhưng mỗi bên là một thanh cứng quay quanh chốt nên "mở thêm bao nhiêu" vẫn đúng.', en: 'A drawing is only one example. A real line goes on forever and we draw a piece of it. Measuring with a protractor gives approximate results (an error of a few degrees is normal). The linear-pair argument above gives a result that is **true for every picture**, even ones we have not drawn. Real scissors are only approximately two straight lines, but each side is a rigid bar turning about the pivot, so "opens by the same amount" still holds.' } },
+          { type: 'chain', title: { vi: 'Tia phân giác: chia đôi một góc', en: 'Angle bisector: cutting an angle in half' }, items: [
+            { vi: 'Gấp đôi một tờ giấy hình góc sao cho hai cạnh trùng nhau. Nếp gấp là một tia xuất phát từ đỉnh, nằm giữa hai cạnh.', en: 'Fold a paper angle so that its two sides land exactly on each other. The crease is a ray from the vertex, lying between the two sides.' },
+            { vi: 'Nếp gấp chia góc thành hai góc **bằng nhau** (vì chúng trùng khít khi gấp). Tia đó là **tia phân giác** của góc. Góc xOy = 70° và Ot là phân giác thì xOt = tOy = 70° : 2 = 35°.', en: 'The crease cuts the angle into two **equal** angles (they match exactly when folded). That ray is the **angle bisector**. If xOy = 70° and Ot is its bisector, then xOt = tOy = 70° : 2 = 35°.' },
+            { vi: 'Góc bẹt 180° cũng có tia phân giác. Mỗi nửa là 90°, nên phân giác của góc bẹt vuông góc với đường thẳng. Mỗi góc chỉ có **một** tia phân giác.', en: 'A straight angle of 180° has a bisector too. Each half is 90°, so the bisector of a straight angle is perpendicular to the line. Every angle has exactly **one** bisector.' }
+          ] },
           { type: 'callout', kind: 'real', text: { vi: 'Cái kéo, ghế xếp chữ X, kìm, cầu thang xếp, hai thanh chéo trên cổng sắt: đều là hai thanh cắt nhau. Mở một cặp góc thêm bao nhiêu thì cặp đối đỉnh mở thêm đúng bấy nhiêu. Đó là lí do hai lưỡi kéo luôn mở thêm đúng bằng góc tay cầm mở thêm.', en: 'Scissors, an X-shaped folding chair, pliers, a folding ladder, crossed bars on a gate: all are two bars crossing. Open one angle by some amount and its vertical partner opens by exactly the same amount. That is why the blades always open by exactly as much as the handles do.' } }
         ]
       },
@@ -269,6 +288,7 @@
           { vi: 'Hai góc đối đỉnh có cạnh này là tia đối của cạnh kia, và luôn bằng nhau.', en: 'Vertical angles have sides that are opposite rays of each other, and they are always equal.' },
           { vi: 'Lí do đối đỉnh bằng nhau: chúng cùng kề bù với góc thứ ba, nên cùng bằng 180° trừ góc đó.', en: 'Why vertical angles are equal: both are supplementary to a third angle, so both equal 180° minus it.' },
           { vi: 'Tổng 180° chưa chắc kề bù; bằng nhau và chung đỉnh chưa chắc đối đỉnh; đo bằng thước chỉ gần đúng.', en: 'A sum of 180° is not always a linear pair; equal with the same vertex is not always vertical; measuring is only approximate.' },
+          { vi: 'Tia phân giác của một góc chia góc đó thành hai góc bằng nhau, mỗi góc bằng một nửa góc ban đầu.', en: 'The bisector of an angle splits it into two equal angles, each half of the original.' },
           { vi: 'Khi hai đường thẳng cắt nhau tạo một góc vuông thì cả bốn góc đều vuông.', en: 'If two crossing lines make one right angle, all four angles are right angles.' }
         ],
         links: [
@@ -300,10 +320,10 @@
             figure: { svg: figFan, alt: { vi: 'Chiếc quạt có ba nan OX, OY, OZ. Góc XOY = 40° (xanh) và góc YOZ = 40° (cam), hai góc kề nhau chung cạnh OY.', en: 'A fan with three slats OX, OY, OZ. Angle XOY = 40° (blue) and angle YOZ = 40° (orange), neighbours sharing side OY.' } },
             prompt: { vi: 'Mai nhìn chiếc quạt và nói: "XOY = YOZ = 40° và cùng đỉnh O, nên hai góc này đối đỉnh." Mai sai ở đâu?', en: 'Mai looks at the fan and says: "XOY = YOZ = 40° and they share vertex O, so they are vertical angles." What is wrong?' },
             options: [
-              { text: { vi: 'Hai góc này kề nhau (chung cạnh OY). Góc đối đỉnh phải có cạnh là tia đối của cạnh kia.', en: 'These angles are neighbours (they share side OY). Vertical angles need sides that are opposite rays of the other angle\'s sides.' }, correct: true, feedback: { vi: 'Đúng. Bằng nhau và chung đỉnh chưa đủ. Ở đây OX và OZ không phải tia đối nhau, nên hai góc không đối đỉnh.', en: 'Right. Equal and a shared vertex are not enough. Here OX and OZ are not opposite rays, so the angles are not vertical.' } },
-              { text: { vi: 'Không sai: hai góc bằng nhau và chung đỉnh thì đối đỉnh.', en: 'Nothing wrong: equal angles with a shared vertex are vertical.' }, feedback: { vi: 'Chiếc quạt là phản ví dụ: hai góc bằng nhau, chung đỉnh mà vẫn đứng cạnh nhau. Khi con xoay hai đường thẳng ở bước 2, các góc đối đỉnh luôn đứng đối diện nhau.', en: 'The fan is a counter-example: equal angles with a shared vertex that still sit side by side. In the lab, vertical angles always faced each other.' } },
-              { text: { vi: 'Hai góc đối đỉnh phải có số đo khác nhau.', en: 'Vertical angles must have different sizes.' }, feedback: { vi: 'Ngược lại: hai góc đối đỉnh luôn bằng nhau, như con đã thấy ở thí nghiệm xoay nửa vòng.', en: 'The opposite: vertical angles are always equal, as the half-turn experiment showed.' } },
-              { text: { vi: '40° là góc quá nhỏ nên không thể đối đỉnh.', en: '40° is too small to be a vertical angle.' }, feedback: { vi: 'Góc nào cũng có thể là góc đối đỉnh, từ hơn 0° đến dưới 180°. Điều quyết định là vị trí của các cạnh, không phải độ lớn.', en: 'Any angle greater than 0° and less than 180° can be a vertical angle. What matters is the position of the sides, not the size.' } }
+              { text: { vi: 'Hai góc này kề nhau, chung cạnh OY, nên không đối đỉnh.', en: 'These angles are neighbours sharing side OY, so they are not vertical.' }, correct: true, feedback: { vi: 'Đúng. Bằng nhau và chung đỉnh chưa đủ. Ở đây OX và OZ không phải tia đối nhau, nên hai góc không đối đỉnh.', en: 'Right. Equal and a shared vertex are not enough. Here OX and OZ are not opposite rays, so the angles are not vertical.' } },
+              { text: { vi: 'Mai không sai: hai góc bằng nhau và chung đỉnh thì là đối đỉnh.', en: 'Mai is not wrong: equal angles with a shared vertex are vertical.' }, feedback: { vi: 'Chiếc quạt là phản ví dụ: hai góc bằng nhau, chung đỉnh mà vẫn đứng cạnh nhau. Khi con xoay hai đường thẳng ở bước 2, các góc đối đỉnh luôn đứng đối diện nhau.', en: 'The fan is a counter-example: equal angles with a shared vertex that still sit side by side. In the lab, vertical angles always faced each other.' } },
+              { text: { vi: 'Mai chưa đo bằng thước, nên chưa biết hai góc có thật bằng 40° không.', en: 'Mai has not used a protractor, so she cannot know both are really 40°.' }, feedback: { vi: 'Hình đã cho sẵn hai góc cùng 40°. Lỗi không nằm ở số đo mà ở vị trí hai góc: chúng kề nhau, nên đo kĩ đến đâu cũng không thành đối đỉnh.', en: 'The figure already gives both angles as 40°. The error is not the measurement but the position: they are neighbours, so careful measuring cannot make them vertical.' } },
+              { text: { vi: 'Góc nhọn như 40° thì không thể có góc đối đỉnh với nó.', en: 'An acute angle like 40° cannot have a vertical partner.' }, feedback: { vi: 'Góc nào cũng có thể là góc đối đỉnh, từ hơn 0° đến dưới 180°. Điều quyết định là vị trí của các cạnh, không phải độ lớn.', en: 'Any angle greater than 0° and less than 180° can be a vertical angle. What matters is the position of the sides, not the size.' } }
             ],
             explain: { vi: 'Đối đỉnh là chuyện về **vị trí của các cạnh** (tia đối nhau). Bằng nhau là hệ quả của vị trí đó, không phải điều kiện để nhận ra nó.', en: 'Being vertical is about the **position of the sides** (opposite rays). Equal size is a consequence of that position, not a test for it.' } },
 
@@ -329,10 +349,10 @@
           { id: 'p-measure', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Tuấn vẽ hai đường cắt nhau, đo thấy AOB = 50° và COD = 50°, rồi kết luận: "Vậy đã chứng minh hai góc đối đỉnh luôn bằng nhau." Lan nói: "Chưa chứng minh được." Ai đúng?', en: 'Tuan draws two crossing lines, measures AOB = 50° and COD = 50°, and concludes: "So I have proved that vertical angles are always equal." Lan says: "That is not a proof." Who is right?' },
             options: [
-              { text: { vi: 'Lan đúng: đo chỉ cho biết hình này và có sai số. Phải lập luận (cùng kề bù với góc thứ ba) mới chắc đúng cho mọi hình.', en: 'Lan is right: measuring only tells about this drawing and has error. We need an argument (both are supplementary to a third angle) to be sure for every drawing.' }, correct: true, feedback: { vi: 'Đúng. Một phép đo không cho ta biết các hình khác, và thước có thể lệch vài độ. Lập luận mới bao quát mọi trường hợp.', en: 'Right. One measurement says nothing about other drawings, and the protractor can be off by a few degrees. A reasoned argument covers every case.' } },
-              { text: { vi: 'Tuấn đúng: hai số đo bằng nhau thì chứng minh xong.', en: 'Tuan is right: two equal measurements finish the proof.' }, feedback: { vi: 'Hai số đo bằng nhau chỉ là một ví dụ. Có thể hình này trùng hợp, hoặc ta làm tròn. Ví dụ không thể thay cho chứng minh.', en: 'Two equal measurements are one example. This drawing could be a coincidence, or we may have rounded. An example is not a proof.' } },
-              { text: { vi: 'Cả hai sai: chỉ cần đo thêm 100 hình nữa là chứng minh được.', en: 'Both are wrong: measuring 100 more drawings would prove it.' }, feedback: { vi: '100 hình đo vẫn chỉ là 100 ví dụ, còn vô số hình khác chưa vẽ. Chứng minh phải đúng với mọi hình.', en: '100 drawings are still just 100 examples, and there are endless drawings not yet made. A proof must work for every drawing.' } },
-              { text: { vi: 'Cả hai đúng vì chuyện này chẳng cần chứng minh.', en: 'Both are right because this needs no proof.' }, feedback: { vi: 'Hai ý kiến trái nhau không thể cùng đúng. Và trong Toán, một điều luôn đúng phải có lí do.', en: 'Two opposite opinions cannot both be right. And in maths, something that is always true has a reason.' } }
+              { text: { vi: 'Lan đúng: đo chỉ cho biết một hình, chắc cho mọi hình phải lập luận.', en: 'Lan is right: measuring tells about one drawing; to be sure about all drawings we must reason.' }, correct: true, feedback: { vi: 'Đúng. Một phép đo không cho ta biết các hình khác, và thước có thể lệch vài độ. Lập luận mới bao quát mọi trường hợp.', en: 'Right. One measurement says nothing about other drawings, and the protractor can be off by a few degrees. A reasoned argument covers every case.' } },
+              { text: { vi: 'Tuấn đúng: đo ra hai góc bằng nhau là chứng minh xong, không cần gì thêm.', en: 'Tuan is right: two equal measurements finish the proof, nothing more needed.' }, feedback: { vi: 'Hai số đo bằng nhau chỉ là một ví dụ. Có thể hình này trùng hợp, hoặc ta làm tròn. Ví dụ không thể thay cho chứng minh.', en: 'Two equal measurements are one example. This drawing could be a coincidence, or we may have rounded. An example is not a proof.' } },
+              { text: { vi: 'Lan chưa đúng hẳn: chỉ cần đo thêm 100 hình nữa là thành chứng minh.', en: 'Lan is not quite right: measuring 100 more drawings would make it a proof.' }, feedback: { vi: '100 hình đo vẫn chỉ là 100 ví dụ, còn vô số hình khác chưa vẽ. Chứng minh phải đúng với mọi hình.', en: '100 drawings are still just 100 examples, and there are endless drawings not yet made. A proof must work for every drawing.' } },
+              { text: { vi: 'Tuấn đúng nếu thước đo của bạn ấy chính xác tuyệt đối, không sai chút nào.', en: 'Tuan is right if his protractor is perfectly accurate, with no error at all.' }, feedback: { vi: 'Dù thước chính xác tuyệt đối thì đó vẫn chỉ là một hình. Hình khác thì sao? Chỉ lập luận mới trả lời được cho mọi hình.', en: 'Even a perfect protractor still measures only one drawing. What about the other drawings? Only reasoning answers for all of them.' } }
             ],
             explain: { vi: 'Đo giúp con **nghi** ra một quy luật, lập luận giúp con **chắc chắn** nó đúng. Cả hai đều cần.', en: 'Measuring helps you **suspect** a rule; reasoning makes you **sure** it holds. You need both.' } },
 
@@ -347,6 +367,18 @@
             ],
             wrongFeedback: { vi: 'BOC và AOB là hai góc kề bù, ghép thành góc bẹt. Vậy BOC = 180° trừ góc đã biết.', en: 'BOC and AOB are a linear pair making a straight angle. So BOC = 180° minus the known angle.' },
             explain: { vi: 'BOC = 180° − 35° = 145°. Và góc đối đỉnh với BOC là DOA cũng 145°.', en: 'BOC = 180° − 35° = 145°. Its vertical partner DOA is also 145°.' } },
+
+          { id: 'p-bisect', type: 'numeric', kind: 'compute',
+            figure: { svg: figBisect, alt: { vi: 'Góc xOy = 76°, tia Ot nằm giữa hai cạnh và chia góc thành hai góc bằng nhau.', en: 'Angle xOy = 76°; ray Ot lies between the sides and splits the angle into two equal angles.' } },
+            prompt: { vi: 'Góc xOy = 76° và Ot là tia phân giác của nó. Tính góc xOt (đơn vị độ).', en: 'Angle xOy = 76° and Ot is its bisector. Find angle xOt (in degrees).' },
+            answer: 38, tolerance: 0, unit: { vi: 'độ', en: 'degrees' },
+            commonErrors: [
+              { value: 76, feedback: { vi: 'Đó là cả góc xOy. Tia phân giác chia góc làm hai phần bằng nhau, nên xOt chỉ là một phần.', en: 'That is the whole angle xOy. The bisector splits it into two equal parts, so xOt is only one part.' } },
+              { value: 104, feedback: { vi: 'Con đã lấy 180° trừ 76°. Nhưng ở đây ta không ghép thành góc bẹt; ta chia đôi góc 76°.', en: 'You did 180° − 76°. But nothing makes a straight angle here; we are cutting the 76° angle in half.' } },
+              { value: 152, feedback: { vi: 'Con đã nhân đôi. Chia đôi một góc thì mỗi phần nhỏ hơn góc ban đầu, không lớn hơn.', en: 'You doubled it. Cutting an angle in half makes each part smaller than the original, not bigger.' } }
+            ],
+            wrongFeedback: { vi: 'Phân giác chia góc làm hai góc bằng nhau, nên xOt = góc xOy chia 2.', en: 'The bisector splits the angle into two equal angles, so xOt = angle xOy divided by 2.' },
+            explain: { vi: 'xOt = 76° : 2 = 38°, và tOy cũng 38°. Hai góc nhỏ cộng lại phải ra góc lớn: 38° + 38° = 76°.', en: 'xOt = 76° : 2 = 38°, and tOy is also 38°. The two small angles must add up to the big one: 38° + 38° = 76°.' } },
 
           { id: 'p-multi', type: 'multi', kind: 'explain',
             prompt: { vi: 'Hai đường thẳng AC và BD cắt nhau tại O, biết AOB = 70°. Chọn **tất cả** khẳng định đúng.', en: 'Lines AC and BD cross at O and AOB = 70°. Choose **all** the true statements.' },
@@ -363,7 +395,7 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: { vi: 'Hai đường thẳng cắt nhau ở khắp nơi quanh con: kéo, kìm, ghế xếp, ngã tư đường. Hãy dùng hai điều con vừa biết để suy ra góc mà không cần đo.', en: 'Crossing lines are everywhere around you: scissors, pliers, folding chairs, road junctions. Use the two facts you just learned to work out angles without measuring.' },
+        intro: { vi: 'Hai đường thẳng cắt nhau ở khắp nơi quanh con: kéo, kìm, ghế xếp, cổng sắt có thanh chéo. Hãy dùng hai điều con vừa biết để suy ra góc mà không cần đo.', en: 'Crossing lines are everywhere around you: scissors, pliers, folding chairs, gates with crossed bars. Use the two facts you just learned to work out angles without measuring.' },
         figure: { svg: figChair, alt: { vi: 'Ghế xếp chữ X: hai thanh gỗ bắt chéo nhau tại chốt. Góc giữa hai chân ghế phía dưới là 56°; góc giữa hai thanh phía trên chốt cần tìm.', en: 'An X-shaped folding chair: two wooden bars cross at the pivot. The angle between the legs below is 56°; the angle between the bars above the pivot is unknown.' } },
         questions: [
           { id: 'a-chair', type: 'mcq', kind: 'real-world',
@@ -387,13 +419,21 @@
           { id: 'a-measure', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Con dùng thước đo góc đo hai thanh bắt chéo và được 49°, 131°, 50°, 130° (theo thứ tự quanh chốt). Điều này có "mâu thuẫn" với điều đã học không?', en: 'You measure two crossed bars with a protractor and read 49°, 131°, 50°, 130° (in order around the pivot). Does this "contradict" what you learned?' },
             options: [
-              { text: { vi: 'Không: sai số đo vài độ là bình thường. Giá trị thật chắc là khoảng 50° và 130°.', en: 'No: a few degrees of measuring error is normal. The true values are probably about 50° and 130°.' }, correct: true, feedback: { vi: 'Đúng. Mọi phép đo đều có sai số. Lí thuyết nói đối đỉnh bằng nhau và kề nhau cộng 180°, nên ta dùng nó để kiểm tra việc đo, chứ không phải ngược lại.', en: 'Right. Every measurement has error. The theory says vertical angles are equal and neighbours sum to 180°, so we use it to check the measuring, not the other way round.' } },
-              { text: { vi: 'Có: vậy điều đã học sai và phải sửa lại.', en: 'Yes: so what we learned is wrong and must be corrected.' }, feedback: { vi: 'Điều đã học được chứng minh bằng lập luận cho mọi hình, nên một lần đo lệch không làm nó sai. Nên nghi ngờ phép đo trước.', en: 'What we learned was proved by reasoning for every drawing, so one slightly-off measurement does not make it wrong. Doubt the measurement first.' } },
-              { text: { vi: 'Có: nghĩa là hai thanh này không thật sự cắt nhau.', en: 'Yes: it means the two bars do not really cross.' }, feedback: { vi: 'Hai thanh bắt chéo ở một chốt thì cắt nhau. Hai số 49° và 50° chỉ lệch 1° do đo, không liên quan việc có cắt hay không.', en: 'Two bars crossed at a pivot do cross. 49° and 50° differ by 1° because of measuring, nothing to do with whether they cross.' } }
+              { text: { vi: 'Không: đo lệch vài độ là bình thường, thật ra là 50° và 130°.', en: 'No: a few degrees of error is normal; the true values are probably 50° and 130°.' }, correct: true, feedback: { vi: 'Đúng. Mọi phép đo đều có sai số. Lí thuyết nói đối đỉnh bằng nhau và kề nhau cộng 180°, nên ta dùng nó để kiểm tra việc đo, chứ không phải ngược lại.', en: 'Right. Every measurement has error. The theory says vertical angles are equal and neighbours sum to 180°, so we use it to check the measuring, not the other way round.' } },
+              { text: { vi: 'Có: đo ra 49° khác 50°, nên điều đã học về góc đối đỉnh là sai.', en: 'Yes: 49° differs from 50°, so what we learned about vertical angles is wrong.' }, feedback: { vi: 'Điều đã học được chứng minh bằng lập luận cho mọi hình, nên một lần đo lệch không làm nó sai. Nên nghi ngờ phép đo trước.', en: 'What we learned was proved by reasoning for every drawing, so one slightly-off measurement does not make it wrong. Doubt the measurement first.' } },
+              { text: { vi: 'Có: số đo lệch nghĩa là hai thanh không thật sự cắt nhau ở một điểm.', en: 'Yes: uneven readings mean the two bars do not really cross at one point.' }, feedback: { vi: 'Hai thanh bắt chéo ở một chốt thì cắt nhau. Hai số 49° và 50° chỉ lệch 1° do đo, không liên quan việc có cắt hay không.', en: 'Two bars crossed at a pivot do cross. 49° and 50° differ by 1° because of measuring, nothing to do with whether they cross.' } }
             ],
-            explain: { vi: 'Thước đo cho số gần đúng; định lí cho quan hệ đúng tuyệt đối (đối đỉnh bằng nhau, kề bù cộng 180°) chứ không cho số đo của góc. Khi các số đo lệch nhau chút ít, ta tin định lí và tìm lỗi ở cách đo.', en: 'A protractor gives approximate numbers; a theorem gives exact relations (vertical angles equal, a linear pair sums to 180°), not the size of the angle. When the measurements differ slightly, trust the theorem and look for error in the measuring.' } }
+            explain: { vi: 'Thước đo cho số gần đúng; định lí cho quan hệ đúng tuyệt đối (đối đỉnh bằng nhau, kề bù cộng 180°) chứ không cho số đo của góc. Khi các số đo lệch nhau chút ít, ta tin định lí và tìm lỗi ở cách đo.', en: 'A protractor gives approximate numbers; a theorem gives exact relations (vertical angles equal, a linear pair sums to 180°), not the size of the angle. When the measurements differ slightly, trust the theorem and look for error in the measuring.' } },
+          { id: 'a-bisect', type: 'mcq', kind: 'connect',
+            prompt: { vi: 'Hai đường thẳng AC và BD cắt nhau tại O, AOB = 80°. Tia Ot là phân giác của AOB. Kéo dài Ot về phía bên kia điểm O thì tia đối của Ot sẽ ra sao với góc COD?', en: 'Lines AC and BD cross at O and AOB = 80°. Ray Ot is the bisector of AOB. If you extend Ot to the other side of O, what does the opposite ray do to angle COD?' },
+            options: [
+              { text: { vi: 'Chia COD thành hai góc 40° bằng nhau', en: 'Splits COD into two equal angles of 40°' }, correct: true, feedback: { vi: 'COD đối đỉnh với AOB nên cũng 80°. Tia đối của Ot tạo với OC và OD hai góc đối đỉnh với 40° và 40°, nên mỗi góc 40°.', en: 'COD is vertical to AOB so it is 80° too. The opposite ray of Ot makes angles with OC and OD that are vertical to the two 40° angles, so each is 40°.' } },
+              { text: { vi: 'Chia COD thành hai góc 50° bằng nhau', en: 'Splits COD into two equal angles of 50°' }, feedback: { vi: 'Con đã lấy 100° : 2. Nhưng COD = 80° (đối đỉnh với AOB), nên chia đôi được 40°.', en: 'That is 100° : 2. But COD = 80° (vertical to AOB), so halving gives 40°.' } },
+              { text: { vi: 'Chia COD thành hai góc không bằng nhau', en: 'Splits COD into two unequal angles' }, feedback: { vi: 'Hai nửa của AOB bằng nhau (40° và 40°). Xoay nửa vòng quanh O đưa AOB lên COD, nên hai nửa cũng bằng nhau.', en: 'The two halves of AOB are equal (40° and 40°). A half-turn about O carries AOB onto COD, so its two halves are equal too.' } }
+            ],
+            explain: { vi: 'Đối đỉnh luôn bằng nhau, nên chia đôi một góc thì tia phân giác kéo dài cũng chia đôi góc đối đỉnh của nó.', en: 'Vertical angles are equal, so the extended bisector of an angle also bisects its vertical partner.' } }
         ],
-        mission: { vi: 'Lấy hai chiếc đũa hoặc hai cây thước, đặt bắt chéo nhau trên một tờ giấy. Dùng thước đo góc để đo cả bốn góc và ghi lại (góc tờ giấy A4 chỉ giúp nhận ra góc vuông, không thay được thước đo). Sau đó xoay một chiếc đi một chút rồi đo lại. Cặp góc nào luôn bằng nhau? Cặp nào luôn cộng thành 180°?', en: 'Take two chopsticks or two rulers and lay them crossed on a sheet of paper. Use a protractor to measure all four angles and write them down (the corner of an A4 sheet only helps you spot a right angle; it cannot replace the protractor). Then turn one a little and measure again. Which pairs are always equal? Which always add to 180°?' }
+        mission: { vi: 'Lấy hai chiếc đũa hoặc hai cây thước, đặt bắt chéo nhau trên một tờ giấy. Dùng thước đo góc để đo cả bốn góc và ghi lại (góc tờ giấy A4 chỉ giúp nhận ra góc vuông, không thay được thước đo). Nếu nhà không có thước đo góc, con gấp đôi một tờ giấy cho hai cạnh góc trùng nhau, nếp gấp chính là tia phân giác, rồi so hai nửa. Sau đó xoay một chiếc đi một chút rồi đo lại. Cặp góc nào luôn bằng nhau? Cặp nào luôn cộng thành 180°?', en: 'Take two chopsticks or two rulers and lay them crossed on a sheet of paper. Use a protractor to measure all four angles and write them down (the corner of an A4 sheet only helps you spot a right angle; it cannot replace the protractor). If you have no protractor, fold a sheet so the two sides of an angle land on each other: the crease is the bisector, and you can compare the two halves. Then turn one a little and measure again. Which pairs are always equal? Which always add to 180°?' }
       },
 
       /* 7 ---------------------------------------------------------------- */
@@ -406,6 +446,7 @@
           { id: 'myth-fan', front: { vi: 'Hai góc bằng nhau và chung đỉnh có chắc là đối đỉnh không? Cho ví dụ.', en: 'Are equal angles with a shared vertex always vertical? Give an example.' }, back: { vi: 'Không. Hai nan cạnh nhau của chiếc quạt cho hai góc bằng nhau, chung đỉnh nhưng kề nhau, không đối nhau.', en: 'No. Two neighbouring slats of a fan give equal angles with a shared vertex, but they are neighbours, not facing each other.' } },
           { id: 'myth-sum', front: { vi: 'Hai góc cộng lại 180° có chắc là kề bù không?', en: 'Do two angles adding to 180° have to be a linear pair?' }, back: { vi: 'Không. Chúng chỉ "bù nhau". Muốn kề bù, hai góc còn phải kề nhau: chung một cạnh, không chồng lên nhau, và hai cạnh còn lại là hai tia đối nhau.', en: 'No. They are only "supplementary". To be a linear pair they must also be neighbours: share one side, not overlap, and their other two sides must be opposite rays.' } },
           { id: 'total', front: { vi: 'Hai đường thẳng cắt nhau tạo bốn góc. Tổng bốn góc là bao nhiêu, vì sao?', en: 'Two crossing lines make four angles. What is their total, and why?' }, back: { vi: '360°: hai cặp kề bù, mỗi cặp 180°. Đó cũng là một vòng đầy quanh điểm O.', en: '360°: two linear pairs of 180° each. It is also one full turn around point O.' } },
+          { id: 'bisect', front: { vi: 'Tia phân giác của một góc là gì? Nếu góc 70° thì mỗi nửa bao nhiêu?', en: 'What is an angle bisector? If the angle is 70°, how big is each half?' }, back: { vi: 'Là tia nằm giữa hai cạnh và chia góc thành hai góc bằng nhau. Góc 70° được chia thành hai góc 35°.', en: 'A ray between the sides that splits the angle into two equal angles. A 70° angle splits into two 35° angles.' } },
           { id: 'next', front: { vi: 'Con sẽ dùng kề bù và đối đỉnh ở bài nào tiếp theo? Để làm gì?', en: 'In which next lesson will you use supplementary and vertical angles? For what?' }, back: { vi: 'Bài "Góc so le trong và hai đường thẳng song song": suy ra góc so le trong từ góc đồng vị.', en: 'The lesson "Alternate interior angles and parallel lines": to get alternate angles from corresponding angles.' } }
         ]
       }

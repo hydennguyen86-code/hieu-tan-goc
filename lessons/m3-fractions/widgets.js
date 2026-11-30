@@ -86,7 +86,7 @@
       for (i = 0; i < sizes.length; i++) {
         var a0 = acc, a1 = acc + sizes[i]; acc = a1;
         var attrs = { fill: i === st.sel ? '#f59e0b' : PAL[i % PAL.length], stroke: '#78350f', 'stroke-width': 4, 'stroke-linejoin': 'round', 'data-role': 'piece', 'data-index': i, tabindex: 0, role: 'button', cursor: 'pointer',
-          'aria-label': 'piece ' + (i + 1) };
+          'aria-label': KL.i18n.plain({ vi: 'phần ' + (i + 1), en: 'piece ' + (i + 1) }) };
         var node = st.shape === 'bar'
           ? el('rect', Object.assign({ x: 40 + a0 * 560, y: 40, width: sizes[i] * 560, height: 150 }, attrs))
           : el('path', Object.assign({ d: sizes.length === 1 ? '' : slicePath(320, 108, 88, a0, a1) }, attrs));
@@ -104,7 +104,7 @@
         var w = WORDS[st.n];
         oneOut.appendChild(bi({ vi: 'Phần đã tô: 1/' + st.n + ' (' + w.vi + ')', en: 'Coloured: 1/' + st.n + ' (' + w.en + ')' }, 'span', 'wk-value'));
         msg = { vi: 'Các phần bằng nhau, nên phần tô là ' + w.vi + ' cái bánh (1/' + st.n + ').', en: 'All pieces are equal, so the coloured piece is ' + w.en + ' of the cake (1/' + st.n + ').' };
-      } else msg = { vi: 'Các phần không bằng nhau, nên không gọi được là “một phần ' + st.n + '”. Phải cắt bằng nhau mới gọi được!', en: 'The pieces are not equal, so we cannot call it “one of ' + st.n + '”. Pieces must be equal to name them!' };
+      } else msg = { vi: 'Các phần không bằng nhau, nên không gọi được là “' + WORDS[st.n].vi + '”. Phải cắt bằng nhau mới gọi được!', en: 'The pieces are not equal, so we cannot call it “' + WORDS[st.n].en + '”. Pieces must be equal to name them!' };
       KL.ui.clear(oneMsg).appendChild(bi(msg));
     }
 
@@ -167,7 +167,7 @@
       KL.ui.clear(grpOut);
       grpOut.appendChild(bi(share === null ? { vi: st.total + ' không chia đều cho ' + n + ' nhóm', en: st.total + ' cannot split equally into ' + n + ' groups' } : { vi: 'Một nhóm có ' + share + ' viên', en: 'One group has ' + share + ' marbles' }, 'span', 'wk-value'));
       KL.ui.clear(grpMsg).appendChild(bi(share === null
-        ? { vi: 'Các nhóm không bằng nhau thì không có “một phần ' + n + '”. Hãy thử số khác.', en: 'If the groups are not equal there is no “one of ' + n + '”. Try another number.' }
+        ? { vi: 'Các nhóm không bằng nhau thì không có “' + WORDS[n].vi + '”. Hãy thử số khác.', en: 'If the groups are not equal there is no “' + WORDS[n].en + '”. Try another number.' }
         : { vi: 'Chia ' + st.total + ' viên bi thành ' + n + ' nhóm bằng nhau. Nhóm được tô là 1/' + n + ' của ' + st.total + ', tức là ' + share + ' viên. Đây là phép chia ' + st.total + ' : ' + n + '.', en: 'Split ' + st.total + ' marbles into ' + n + ' equal groups. The coloured group is 1/' + n + ' of ' + st.total + ': ' + share + ' marbles. That is the division ' + st.total + ' ÷ ' + n + '.' }));
       if (touched && share !== null) ctx.done('group');
     }

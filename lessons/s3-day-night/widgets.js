@@ -127,12 +127,12 @@
     svg.appendChild(markers);
 
     var pole = el('g'); pole.setAttribute('style', 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round');
-    pole.appendChild(S.biText(CX, CY + 24, { vi: 'cực Bắc', en: 'North Pole' }, { size: 13, weight: 800, fill: '#1e293b' }));
+    pole.appendChild(el('rect', { x: CX - 48, y: CY + 8, width: 96, height: 36, rx: 8, fill: '#ffffff', opacity: 0.88 }));
+    pole.appendChild(S.biText(CX, CY + 22, { vi: 'cực Bắc', en: 'North Pole' }, { size: 13, weight: 800, fill: '#1e293b' }));
     svg.appendChild(el('circle', { cx: CX, cy: CY, r: 5, fill: '#1e293b' }));
     svg.appendChild(pole);
 
     // rotation arrow (counter-clockwise seen from above) and captions
-    svg.appendChild(el('path', { d: S.arcPath(448, 34, 12, 30, 300), fill: 'none', stroke: '#15803d', 'stroke-width': 5, 'stroke-linecap': 'round', 'marker-end': arrowRot }));
     svg.appendChild(S.biText(W - 12, 30, { vi: 'Quay từ tây sang đông', en: 'Turns west to east' }, { size: 16, weight: 800, anchor: 'end', fill: '#15803d' }));
     svg.appendChild(S.biText(14, 26, { vi: 'Nhìn từ phía trên cực Bắc xuống', en: 'Seen from above the North Pole' }, { size: 15, weight: 700, anchor: 'start', fill: '#334155' }));
     svg.appendChild(S.biText(W - 12, 296, { vi: 'Hình không đúng tỉ lệ', en: 'Not to scale' }, { size: 13, anchor: 'end', fill: '#64748b' }));
@@ -195,7 +195,7 @@
     var both = h('div.dn-both', { 'data-role': 'both' });
     function chip(color, text) { return h('span.dn-chip', null, [h('span.dn-dot', { style: 'background:' + color }), bi(text)]); }
     var legend = h('div.dn-legend', null, [chip(ME, { vi: 'Con (Việt Nam)', en: 'You (Viet Nam)' }), chip(FR, { vi: 'Bạn ở phía đối diện', en: 'A friend on the opposite side' })]);
-    var note = bi({ vi: 'Đây là mô hình. Giờ trong hình là giờ Mặt Trời theo mô hình, hơi khác giờ ở đồng hồ thật. Mặt Trời thật to và xa hơn rất nhiều so với hình vẽ. Trời sáng dần trước bình minh và tối dần sau hoàng hôn: đó là chạng vạng.', en: 'This is a model. The hours are "Sun time" in the model, a little different from real clocks. The real Sun is much bigger and much further away than in the drawing. The sky brightens before sunrise and darkens after sunset: that is twilight.' }, 'p', 'muted');
+    var note = bi({ vi: 'Đây là mô hình. Hai bạn đứng trên đường vòng giữa Trái Đất cho dễ nhìn. Giờ trong hình chỉ để minh hoạ. Mặt Trời thật to và xa hơn nhiều so với hình vẽ.', en: 'This is a model. The two children stand on the middle line of the Earth to keep things easy to see. The hours in the picture are only for illustration. The real Sun is much bigger and much further away than in the drawing.' }, 'p', 'muted');
     [svg, legend,
       h('div.wk-group', null, [bi({ vi: 'Quay Trái Đất: kéo thanh trượt, kéo quả cầu, hoặc bấm nút', en: 'Turn the Earth: drag the slider, drag the globe, or press a button' }, 'span', 'wk-label'),
         h('div.dn-row', null, [slider, spinBtn])]),

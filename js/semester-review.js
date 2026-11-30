@@ -34,20 +34,39 @@
     });
   }
   KL.semesterReview = { questions: questions };
+  KL.semesterExams = KL.semesterExams || {};
+  /* The science exam reuses lesson questions; other exams (js/semester-math7.js) carry their own. */
+  KL.semesterExams.science7 = {
+    id: '', grade: 7, title: TITLE,
+    entry: { vi: 'Làm đề ôn · 20 câu', en: 'Start practice · 20 questions' },
+    intro: [{ vi: '20 câu · khoảng 30 phút. Làm hết rồi nộp để xem lời giải và điểm từng phần.', en: '20 questions · about 30 minutes. Submit for explanations and a score for each part.' },
+      { vi: 'Đề ôn phần Lý–Hóa trong app. Đối chiếu thêm đề cương của trường nếu có phần Sinh hoặc tự luận.', en: 'This covers the app’s physics and chemistry topics. Check the school outline for biology or written questions.' }],
+    optionalLabel: { vi: 'Thêm 3 câu Nam châm nếu có trong đề cương', en: 'Add 3 magnetism questions if on your syllabus' },
+    groups: function () { return questions().map(function (g, i) { return { title: g.title, optional: i === 3, items: g.items }; }); }
+  };
   if (!root.document) return;
 
   function text(vi, en, tag) { return bi({ vi: vi, en: en }, tag); }
+  function examFor(id) {
+    var all = KL.semesterExams;
+    return Object.keys(all).map(function (k) { return all[k]; }).filter(function (e) { return (e.id || '') === (id || ''); })[0] || null;
+  }
 
-  KL.views.semesterReview = function (main) {
-    if (KL.store.active().grade !== 7) { root.location.hash = '#/home'; return; }
-    var parts = questions(), page = h('article.semester', { 'data-view': 'semester-review' });
+  KL.views.semesterReview = function (main, examId) {
+    var exam = examFor(examId);
+    if (!exam || KL.store.active().grade !== exam.grade) { root.location.hash = '#/home'; return; }
+    var parts = (typeof exam.groups === 'function' ? exam.groups() : exam.groups).map(function (g) {
+      return { title: g.title, recap: g.recap, optional: g.optional, items: g.items.map(function (it) { return it.question ? it : { lesson: it.lesson, question: it }; }) };
+    });
+    var page = h('article.semester', { 'data-view': 'semester-review', 'data-exam': exam.id || 'science' });
     var status = h('div', { role: 'status', tabindex: '-1' });
     var result = h('section.card', { hidden: true, tabindex: '-1', 'data-role': 'semester-result' });
     var optional = h('input', { type: 'checkbox', 'data-act': 'semester-optional' });
     var questionsHost = h('div');
-    var form = h('form', { onsubmit: grade }, [questionsHost, status,
+    var writtenHost = h('div');
+    var form = h('form', { onsubmit: grade }, [questionsHost, writtenHost, status,
       h('button.btn.btn-primary', { type: 'submit', 'data-act': 'semester-submit' }, text('Nộp bài và xem lời giải', 'Submit and see explanations', 'span')), result]);
-    var extra, rows = [];
+    var extras = [], rows = [], solutions = [];
 
     function question(item, index, groupIndex) {
       var q = item.question, id = 'semester-' + index;
@@ -69,14 +88,14 @@
           return h('label.semester-option', null, [input, bi(choice.text, 'span')]);
         }), feedback
       ]);
-      rows.push({ field: field, inputs: inputs, feedback: feedback, item: item, group: groupIndex });
+      rows.push({ field: field, inputs: inputs, feedback: feedback, item: item, group: groupIndex, optional: !!parts[groupIndex].optional });
       return field;
     }
 
     function grade(event) {
       event.preventDefault();
       if (!result.hidden) return;
-      var active = rows.filter(function (row) { return row.group < 3 || optional.checked; });
+      var active = rows.filter(function (row) { return !row.optional || optional.checked; });
       var missing = active.filter(function (row) { return !row.inputs.some(function (entry) { return entry.input.checked; }); });
       ui.clear(status);
       if (missing.length) {
@@ -93,52 +112,71 @@
         if (selected.choice.correct) score.right++;
         row.inputs.forEach(function (entry) { entry.input.disabled = true; });
         row.feedback.hidden = false;
-        row.feedback.appendChild(selected.choice.correct ? text('Đúng', 'Correct', 'strong') :
-          h('div', null, [text('Đáp án đúng', 'Correct answer', 'strong'), bi(right.text, 'p')]));
+        if (selected.choice.correct) row.feedback.appendChild(text('Đúng', 'Correct', 'strong'));
+        else {
+          row.feedback.appendChild(h('div', null, [text('Đáp án đúng', 'Correct answer', 'strong'), bi(right.text, 'p')]));
+          if (selected.choice.feedback) row.feedback.appendChild(h('div.semester-why', null, [text('Lựa chọn của con', 'Your choice', 'strong'), bi(selected.choice.feedback, 'p')]));
+        }
         row.feedback.appendChild(bi(row.item.question.explain, 'p'));
-        row.feedback.appendChild(h('a', { href: '#/lesson/' + row.item.lesson },
+        if (row.item.lesson && KL.nodes[row.item.lesson]) row.feedback.appendChild(h('a', { href: '#/lesson/' + row.item.lesson },
           bi(KL.nodes[row.item.lesson].title, 'span')));
       });
+      solutions.forEach(function (box) { box.hidden = false; });
       optional.disabled = true;
       form.querySelector('[data-act="semester-submit"]').disabled = true;
       result.hidden = false;
-      var score = scores.slice(0, 3).reduce(function (sum, part) { return sum + part.right; }, 0);
-      result.appendChild(text('Kết quả đề chính · ' + score + '/20', 'Main score · ' + score + '/20', 'h2'));
+      var main_ = 0, total = 0;
+      scores.forEach(function (part, i) { if (!parts[i].optional) { main_ += part.right; total += part.total; } });
+      result.appendChild(text('Kết quả đề chính · ' + main_ + '/' + total, 'Main score · ' + main_ + '/' + total, 'h2'));
       result.appendChild(h('ul', null, scores.map(function (part, i) {
         return part.total ? h('li', null, [bi(parts[i].title, 'span'), ' · ' + part.right + '/' + part.total]) : null;
       })));
-      result.appendChild(h('button.btn', { type: 'button', onclick: function () { ui.clear(main); KL.views.semesterReview(main); root.scrollTo(0, 0); } },
+      if (solutions.length) result.appendChild(text('Lời giải bài tự luận đã hiện ở phía trên. Con so với bài làm trên giấy và tự chấm.', 'Written solutions are shown above. Compare with your paper.', 'p'));
+      result.appendChild(h('button.btn', { type: 'button', onclick: function () { ui.clear(main); KL.views.semesterReview(main, examId); root.scrollTo(0, 0); } },
         text('Làm lại đề', 'Try the test again', 'span')));
       result.focus();
     }
 
     var number = 0;
     parts.forEach(function (part, i) {
-      var section = h('section.semester-part', null, [bi(part.title, 'h2'), part.items.map(function (item) {
+      var recap = part.recap ? h('details.semester-recap', { open: true }, [h('summary', null, text('Ôn nhanh', 'Quick recap', 'span')),
+        h('ul', null, part.recap.map(function (line) { return h('li', null, bi(line, 'span')); }))]) : null;
+      var section = h('section.semester-part', null, [bi(part.title, 'h2'), recap, part.items.map(function (item) {
         return question(item, ++number, i);
       })]);
       questionsHost.appendChild(section);
-      if (i === 3) { extra = section; extra.hidden = true; }
+      if (part.optional) { extras.push(section); section.hidden = true; }
     });
-    optional.addEventListener('change', function () { extra.hidden = !optional.checked; });
+    if (exam.written && exam.written.length) {
+      writtenHost.appendChild(text('Phần tự luận · làm ra giấy', 'Written part · on paper', 'h2'));
+      exam.written.forEach(function (w) {
+        var sol = h('div.semester-feedback', { hidden: true, 'data-written-solution': w.id }, [text('Lời giải', 'Solution', 'strong'), bi(w.solution, 'p')]);
+        solutions.push(sol);
+        writtenHost.appendChild(h('section.card.semester-question', { 'data-written': w.id }, [bi(w.prompt, 'p'), sol]));
+      });
+    }
+    optional.addEventListener('change', function () { extras.forEach(function (x) { x.hidden = !optional.checked; }); });
     page.appendChild(h('section.card', null, [
       h('a', { href: '#/home' }, text('Về trang chủ', 'Back to home', 'span')),
-      bi(TITLE, 'h1'),
-      text('20 câu · khoảng 30 phút. Làm hết rồi nộp để xem lời giải và điểm từng phần.', '20 questions · about 30 minutes. Submit for explanations and a score for each part.', 'p'),
-      text('Đề ôn phần Lý–Hóa trong app. Đối chiếu thêm đề cương của trường nếu có phần Sinh hoặc tự luận.', 'This covers the app’s physics and chemistry topics. Check the school outline for biology or written questions.', 'p'),
-      h('label.semester-option', null, [optional, text('Thêm 3 câu Nam châm nếu có trong đề cương', 'Add 3 magnetism questions if on your syllabus', 'span')])
+      bi(exam.title, 'h1'),
+      (exam.intro || []).map(function (line) { return bi(line, 'p'); }),
+      extras.length ? h('label.semester-option', null, [optional, bi(exam.optionalLabel, 'span')]) : null
     ]));
     page.appendChild(form);
     main.appendChild(page);
   };
 
-  var showHome = KL.views.home;
-  KL.views.home = function (main) {
+  /* Exam entry points now live on the subject cards and subject pages (js/courses.js). */
+  var showHome = null;
+  if (showHome) KL.views.home = function (main) {
     showHome(main);
-    if (KL.store.active().grade !== 7) return;
-    var home = main.querySelector('.home');
-    home.insertBefore(h('section.card', { 'data-view': 'semester-entry' }, [
-      bi(TITLE, 'h2'), h('a.btn.btn-primary', { href: '#/semester-review' }, text('Làm đề ôn · 20 câu', 'Start practice · 20 questions', 'span'))
-    ]), home.firstChild);
+    var p = KL.store.active(), home = main.querySelector('.home');
+    var all = KL.semesterExams, keys = Object.keys(all).filter(function (k) { return all[k].grade === p.grade; }).reverse();
+    keys.forEach(function (k) {
+      var exam = all[k];
+      home.insertBefore(h('section.card', { 'data-view': 'semester-entry', 'data-exam': exam.id || 'science' }, [
+        bi(exam.title, 'h2'), h('a.btn.btn-primary', { href: '#/semester-review' + (exam.id ? '/' + exam.id : '') }, bi(exam.entry, 'span'))
+      ]), home.firstChild);
+    });
   };
 })(typeof window === 'undefined' ? globalThis : window);

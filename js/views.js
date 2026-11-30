@@ -30,11 +30,12 @@
   views.subjectChip = subjectChip;
 
   /* ---------- profile picker ---------- */
+  views.pickProfile = function (p) { KL.store.setActive(p.id); go('#/home'); };
   views.profiles = function (main) {
     main.appendChild(h('section.center-col', null, [
       bi(t('whoLearns'), 'h1', 'hero-title'),
       h('div.profile-grid', null, KL.store.profiles().map(function (p) {
-        return h('button.profile-card', { type: 'button', 'data-profile': p.id, onclick: function () { KL.store.setActive(p.id); go('#/home'); } }, [
+        return h('button.profile-card', { type: 'button', 'data-profile': p.id, onclick: function () { views.pickProfile(p, main); } }, [
           avatar(p, 44), h('span.profile-name', { text: p.name }), bi(t('grade', { n: p.grade }), 'span', 'chip')
         ]);
       }))
@@ -60,6 +61,7 @@
     return card;
   }
 
+  views.lessonCard = lessonCard;
   views.home = function (main) {
     var p = KL.store.active();
     var due = KL.srs.due(p), rec = KL.mastery.recommended(p), next = KL.srs.nextDue(p);
@@ -234,6 +236,8 @@
   /* ---------- parent page ---------- */
   var parentOpen = false;
   views.parentLock = function () { parentOpen = false; };
+  views.parentUnlock = function () { parentOpen = true; };   // hosted family mode: the server checked the parent PIN
+  views.parentIsOpen = function () { return parentOpen; };
 
   views.parent = function (main) {
     if (!parentOpen) { gate(main); return; }

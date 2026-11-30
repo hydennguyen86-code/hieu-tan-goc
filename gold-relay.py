@@ -25,7 +25,7 @@ LESSON_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*", re.ASCII)
 TOKEN = re.compile(r"[A-Za-z0-9_-]{43}", re.ASCII)
 
 
-def validate_snapshot(profile_id, snapshot):
+def validate_snapshot(profile_id, snapshot, prefixes=None):
     if (
         not isinstance(snapshot, dict)
         or snapshot.keys() != {"id", "target", "days"}
@@ -56,7 +56,7 @@ def validate_snapshot(profile_id, snapshot):
                 not isinstance(medal, str)
                 or len(medal) > 64
                 or LESSON_ID.fullmatch(medal) is None
-                or not medal.startswith(LESSON_PREFIXES[profile_id])
+                or not medal.startswith(prefixes or LESSON_PREFIXES[profile_id])
                 or medal in seen_medals
             ):
                 raise ValueError("Invalid medal")

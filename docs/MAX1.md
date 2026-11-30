@@ -43,9 +43,20 @@ Trang Bố mẹ → Huy chương Vàng → Tổng kết từ các máy có bộ 
 
 Chỉ khi bố mẹ bấm tổng hợp, máy chủ mới gửi số liệu bảy ngày gồm lớp, số ngày hoạt động, huy chương, lượt ôn và mục tiêu sang dịch vụ đã chọn. [Claude API](https://platform.claude.com/docs/en/api/messages) · [OpenRouter](https://learn.openrouter.ai/courses/first-request/make-a-request)
 
+## Chế độ gia đình: mã PIN và API key trong file văn bản (30/11/2026)
+
+LaunchAgent chạy `serve-learning.py --family`. Hai file người dùng sửa bằng TextEdit, nằm trong `~/Smartlearn/`:
+
+- `MA-PIN.txt`: mỗi dòng `Tên | lớp | PIN` (lớp 3 hoặc 7; dòng `Bố mẹ | bố mẹ | PIN` cho bố mẹ). Thêm bạn học = thêm một dòng rồi lưu, không cần khởi động lại. Đổi PIN của ai thì các máy của người đó phải nhập lại. Xoá dòng thì người đó bị đăng xuất. Đổi tên một người được coi là người mới (tiến độ cũ vẫn giữ trên máy chủ theo tên cũ).
+- `API-KEY.txt`: dán key Claude (`sk-ant-…`) rồi lưu. Key chỉ nằm trên máy chủ; mọi lời gọi AI đi qua `/api/ai`, giới hạn 80 lượt/ngày.
+
+Mỗi máy nhập PIN của bé **một lần**; sau đó tiến độ tự đồng bộ. Trang Bố mẹ hỏi PIN bố mẹ mỗi lần vào và cho xem tiến độ của mọi bé (chỉ đọc). Sai PIN 5 lần thì khoá 15 phút. Dữ liệu máy chủ: `~/.config/hieu-tan-goc/` (`learners.json`, `sessions.json`, `gold-relay.json.progress`). Kali = `p7`, Soda = `p3`; bạn mới nhận mã `u1`, `u2`…
+
+Mở `index.html` bằng file:// vẫn chạy kiểu cũ (lưu trên từng máy, không PIN).
+
 ## Học tiếp trên máy khác
 
-Mỗi trình duyệt định cấu hình một hồ sơ. Trên Mac và điện thoại, vào **Bố mẹ → Huy chương Vàng → Tổng kết từ các máy**. Giữ địa chỉ của Smartlearn, chọn cùng hồ sơ và lưu cùng mã thiết bị của bé. Mã Bố mẹ chỉ dùng để đọc thống kê. Mã này không cấp quyền tải hồ sơ học.
+Mỗi trình duyệt định cấu hình một hồ sơ. Trên Mac và điện thoại, vào **Bố mẹ → Huy chương Vàng → Tổng kết từ các máy**. Giữ địa chỉ của Smartlearn, chọn cùng hồ sơ và lưu cùng mã thiết bị của bé. Mã Bố mẹ chỉ đọc: xem thống kê và nhận bản sao chỉ đọc tiến độ của hai bé, không ghi được.
 
 Sau bước kết nối một lần, khi bé làm bài, học xong hoặc ôn thẻ, Smartlearn lưu trên trình duyệt và tự đồng bộ lên máy chủ khi có mạng. Mở cùng hồ sơ trên máy khác sẽ tự tải bản mới. Trang chủ có nút mở lại bài còn dang dở. Nếu đóng trang trước khi đồng bộ xong, app thử gửi lại lần sau khi mở thiết bị đó và có kết nối.
 

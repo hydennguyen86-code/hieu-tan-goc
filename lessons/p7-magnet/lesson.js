@@ -1,3 +1,7 @@
+/* p7-magnet: Nam chau va tu truong (KHTN 7 KNTT, Bai 18 "Nam cham" + Bai 19 "Tu truong").
+ * v2 (30/11/2026, upgrade-u2): free-drag compass, iron-filings pattern with field lines, materials, Earth's field,
+ * balanced option lengths, real misconceptions as distractors.
+ */
 (function (root) {
   'use strict';
   var KL = root.KL;
@@ -42,35 +46,56 @@
     '<path d="M408 107h128v10H408z" fill="#475569"/><circle cx="432" cy="118" r="7" fill="#172554"/><circle cx="512" cy="118" r="7" fill="#172554"/>' +
     label(349, 23, 'Bìa', 'Card', '#78350f', 15), 180);
 
+  // A bar broken in two: each piece still has an N and an S pole.
+  var breakFig = svg(
+    bar(220, 24, 200, false) +
+    '<path d="M320 14v58" stroke="#0f172a" stroke-width="3" stroke-dasharray="6 5"/>' +
+    label(320, 104, 'Bẻ đôi thanh nam châm', 'Break the magnet in two', '#172554', 16) +
+    '<path d="M320 124v22m-8-8l8 8 8-8" fill="none" stroke="#475569" stroke-width="3"/>' +
+    bar(110, 166, 190, false) + bar(340, 166, 190, false) +
+    label(205, 232, 'Mảnh trái: có đủ S và N', 'Left piece: both S and N', '#1e3a8a', 15) +
+    label(435, 232, 'Mảnh phải: có đủ S và N', 'Right piece: both S and N', '#1e3a8a', 15), 270);
+
+  function box(x, y, vi, en, l1vi, l1en, l2vi, l2en) {
+    return '<rect x="' + x + '" y="' + y + '" width="296" height="146" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
+      label(x + 148, y + 30, vi, en, '#172554', 17) +
+      label(x + 148, y + 80, l1vi, l1en, '#475569', 15) +
+      label(x + 148, y + 118, l2vi, l2en, '#475569', 15);
+  }
   var mapFig = svg(
-    '<path d="M320 87v21m-170 0H490M150 108v23m340-23v23" fill="none" stroke="#64748b" stroke-width="3"/>' +
-    '<rect x="204" y="15" width="232" height="72" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' +
-    label(320, 43, 'Nam châm và từ trường', 'Magnets and magnetic fields', '#1e3a8a', 18) +
-    '<rect x="13" y="132" width="296" height="194" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
-    '<rect x="330" y="132" width="297" height="194" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
-    label(161, 155, 'Hai cực tương tác', 'Poles interact') +
-    bar(57, 181, 90, false) + bar(174, 181, 90, true) + label(161, 244, 'N gặp N: đẩy', 'N faces N: repel') +
-    label(161, 291, 'N gặp S: hút', 'N faces S: attract') +
-    label(479, 155, 'Kim dò hướng từ trường', 'A compass probes field direction') +
-    bar(427, 221, 104, false) +
-    '<path d="M531 226Q543 179 479 184Q416 185 427 226M486 177l-9 7 9 6" fill="none" stroke="#475569" stroke-width="3"/>' +
-    '<path d="M542 241h45m-9-7l9 7-9 7" fill="none" stroke="#b91c1c" stroke-width="3"/>' +
-    label(479, 291, 'Ngoài thanh: từ N về S', 'Outside the magnet: N to S'), 342);
+    '<path d="M320 70v18M162 88H478M162 88v16M478 88v16M162 250v22M478 250v22" fill="none" stroke="#64748b" stroke-width="3"/>' +
+    '<rect x="190" y="12" width="260" height="58" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' +
+    label(320, 38, 'Nam châm và từ trường', 'Magnets and magnetic fields', '#1e3a8a', 18) +
+    box(14, 104, 'Hai cực', 'Two poles', 'N gặp N: đẩy · N gặp S: hút', 'N-N repel · N-S attract', 'Bẻ đôi: mỗi mảnh đủ N và S', 'Break it: each piece has N and S') +
+    box(330, 104, 'Vật liệu từ', 'Magnetic materials', 'Hút: sắt, thép, niken, cobalt', 'Attracted: iron, steel, nickel, cobalt', 'Không hút: nhôm, đồng, nhựa', 'Not attracted: aluminium, copper, plastic') +
+    box(14, 272, 'Từ trường', 'Magnetic field', 'La bàn: đầu N chỉ hướng từ trường', 'Compass N end shows the field', 'Đường sức ra N vào S; mau = mạnh', 'Lines leave N, enter S; close = strong') +
+    box(330, 272, 'Trái Đất', 'The Earth', 'Trái Đất là nam châm khổng lồ', 'Earth is a giant magnet', 'La bàn chỉ Bắc nhờ từ trường đó', 'A compass points north because of it'), 436);
 
   KL.registerLesson({
     id: 'p7-magnet',
-    version: 1,
-    minutes: 27,
-    summary: bi('Hai nam châm có thể đẩy nhau qua tấm bìa. Con dùng la bàn để dò hướng của từ trường quanh một thanh nam châm.', 'Two magnets can repel through card. Use a compass to probe field direction around a bar magnet.'),
+    version: 2,
+    minutes: 40,
+    summary: bi('Hai nam châm đẩy nhau qua tấm bìa. Con lần ra vì sao: cực từ, từ trường vô hình, mạt sắt vẽ ra đường sức và la bàn chỉ Bắc.', 'Two magnets push each other through card. Find out why: poles, an invisible field, iron filings that draw field lines, and a compass that points north.'),
     terms: [
-      bi('nam châm', 'magnet'), bi('cực Bắc (N)', 'north pole (N)'), bi('cực Nam (S)', 'south pole (S)'),
-      bi('từ trường', 'magnetic field'), bi('đường sức từ', 'magnetic field line'), bi('kim la bàn', 'compass needle')
+      { vi: 'nam châm', en: 'magnet' },
+      { vi: 'cực từ (cực Bắc N, cực Nam S)', en: 'magnetic pole (north N, south S)' },
+      { vi: 'vật liệu từ', en: 'magnetic material', note: bi('Sắt, thép, niken, cobalt và hợp kim của chúng.', 'Iron, steel, nickel, cobalt and their alloys.') },
+      { vi: 'nhiễm từ', en: 'magnetisation', note: bi('Vật liệu từ đặt gần nam châm thì tạm thời thành nam châm.', 'A magnetic material near a magnet becomes a temporary magnet.') },
+      { vi: 'từ trường', en: 'magnetic field' },
+      { vi: 'đường sức từ', en: 'magnetic field line' },
+      { vi: 'từ phổ', en: 'magnetic field pattern (iron filings)', note: bi('Hình mạt sắt tạo ra quanh nam châm.', 'The pattern iron filings make around a magnet.') },
+      { vi: 'kim la bàn', en: 'compass needle' },
+      { vi: 'từ trường Trái Đất', en: 'Earth\'s magnetic field' }
     ],
     videos: [
       { lang: 'vi', kind: 'search', source: 'YouTube', title: bi('Nam châm và từ trường KHTN 7', 'Magnets and fields in Vietnamese'),
         url: 'https://www.youtube.com/results?search_query=KHTN+7+Ket+noi+tri+thuc+nam+cham+tu+truong+la+ban' },
+      { lang: 'vi', kind: 'search', source: 'YouTube', title: bi('Từ phổ của nam châm: mạt sắt', 'Iron filings pattern, in Vietnamese'),
+        url: 'https://www.youtube.com/results?search_query=thi+nghiem+tu+pho+mat+sat+nam+cham+thanh+lop+7' },
       { lang: 'en', kind: 'search', source: 'YouTube', title: bi('Thí nghiệm la bàn quanh nam châm', 'Compass experiment around a bar magnet'),
-        url: 'https://www.youtube.com/results?search_query=bar+magnet+compass+magnetic+field+lines+school+experiment' }
+        url: 'https://www.youtube.com/results?search_query=bar+magnet+compass+magnetic+field+lines+school+experiment' },
+      { lang: 'en', kind: 'search', source: 'YouTube', title: bi('Vì sao la bàn chỉ Bắc: từ trường Trái Đất', 'Why a compass points north: Earth\'s field'),
+        url: 'https://www.youtube.com/results?search_query=why+does+a+compass+point+north+earth+magnetic+field+explained' }
     ],
     steps: {
       hook: {
@@ -78,118 +103,195 @@
         figure: { svg: hookFig, alt: bi('Hai cực N đối diện, tấm bìa đứng giữa. Nam châm bên phải đặt trên xe.', 'Both north poles face the card between them. The right magnet is on a cart.') },
         prompt: bi('Nếu xe lăn dễ, nó có thể làm gì?', 'If the cart rolls freely, what might it do?'),
         options: [
-          { text: bi('Lăn ra xa', 'Roll away') }, { text: bi('Lăn lại gần', 'Roll closer') }, { text: bi('Không đổi vì có bìa chắn', 'Stay still because the card blocks it') }
+          { text: bi('Lăn ra xa', 'Roll away') }, { text: bi('Lăn lại gần', 'Roll closer') }, { text: bi('Đứng yên vì bìa chắn lực', 'Stay still because the card stops the force') }
         ],
         answer: 0,
-        reveal: bi('Hai cực N đẩy nhau. Nếu lực đủ thắng lực cản của xe, xe lăn ra xa dù hai thanh cách nhau và có bìa mỏng ở giữa.', 'The N poles repel. If the force overcomes the cart’s resistance, it rolls away even though the magnets are apart with thin card between them.')
+        reveal: bi('Hai cực N đẩy nhau. Nếu lực đủ thắng lực cản của xe, xe lăn ra xa dù hai thanh không chạm nhau và có bìa mỏng ở giữa. Lực ấy truyền qua khoảng trống bằng cách nào? Con sẽ tự tìm ra.', 'The N poles repel. If the force overcomes the cart\'s resistance, it rolls away even though the magnets do not touch and thin card is between them. How does that force cross the gap? You will find out.')
       },
       explore: {
         widget: 'p7-magnet/lab',
-        intro: bi('Nhìn hai chữ ở hai đầu gần nhau. Thử đổi một yếu tố mỗi lần, rồi chuyển sang la bàn.', 'Look at the letters on the facing ends. Change one thing at a time, then switch to the compass.'),
+        intro: bi('Bàn thử có ba chế độ. Mỗi lần chỉ đổi một yếu tố. Ở chế độ La bàn, con tự kéo la bàn đi khắp nơi và để lại mũi tên: không có mũi tên nào vẽ sẵn, hình từ trường là do con dò ra.', 'The lab has three modes. Change one thing at a time. In Compass mode you drag the compass around and leave arrows yourself: no arrow is drawn for you, so you map the field.'),
         tasks: [
-          { id: 'poles', auto: true, text: bi('Giữ nguyên khoảng cách. Lật thanh bên phải và so hướng hai mũi tên trước và sau.', 'Keep the gap fixed. Flip the right bar and compare the arrow directions before and after.') },
-          { id: 'distance', auto: true, text: bi('Giữ nguyên hai cực đối diện. Chọn Đặt gần và Đặt xa để so chiều dài mũi tên.', 'Keep the same poles facing. Compare the arrows with the magnets close and far apart.') },
-          { id: 'probe', auto: true, text: bi('Mở Dò từ trường. Đặt la bàn ở ít nhất ba điểm và so hướng đầu N màu đỏ.', 'Open Probe the field. Put the compass at three or more points and compare the red N end.') },
-          { id: 'reverse', auto: true, text: bi('Giữ nguyên chỗ đặt la bàn. Đảo đầu thanh nam châm và theo dõi đầu N.', 'Keep the compass in place. Reverse the bar magnet and watch the N end.') }
+          { id: 'poles', auto: true, text: bi('Chế độ Hút và đẩy. Giữ nguyên khoảng cách, bấm Lật thanh bên phải và so hướng hai mũi tên lực trước và sau.', 'Push and pull mode. Keep the gap fixed, press Flip the right magnet and compare the two force arrows before and after.') },
+          { id: 'distance', auto: true, text: bi('Giữ nguyên hai cực đối diện. Kéo thanh Khoảng cách từ xa vào gần và xem mũi tên lực dài ra hay ngắn đi.', 'Keep the same poles facing. Slide the gap from far to near and watch whether the force arrows grow or shrink.') },
+          { id: 'probe', auto: true, text: bi('Chế độ La bàn. Kéo la bàn đến ít nhất 4 vùng khác nhau (gần cực N, trên giữa thanh, gần cực S, phía dưới) và bấm Để lại mũi tên ở năm điểm.', 'Compass mode. Drag the compass to at least 4 different regions (near N, above the middle, near S, below) and press Leave an arrow at five points.') },
+          { id: 'far', auto: true, text: bi('Bật Từ trường Trái Đất, rồi kéo la bàn ra thật xa thanh. Kim chỉ về đâu khi ở xa?', 'Switch Earth\'s field on, then drag the compass far from the bar. Where does the needle point when it is far away?') },
+          { id: 'filings', auto: true, text: bi('Chế độ Mạt sắt. Gõ nhẹ vào tờ bìa hai lần cho mạt sắt xếp hình, rồi bấm Hiện đường sức để so với các mũi tên con đã để lại.', 'Iron filings mode. Tap the card twice so the filings line up, then press Show field lines and compare with the arrows you left.') }
         ]
       },
       why: {
         blocks: [
-          { type: 'chain', title: bi('Từ lực đến hướng tại một điểm', 'From a force to a direction at a point'), items: [
-            bi('Khi hai thanh còn cách nhau, ta vẫn thấy chúng kéo hoặc đẩy nhau. Nam châm có thể tác dụng lực từ từ xa.', 'Even with a gap, the bars pull or push each other. A magnet can exert a magnetic force at a distance.'),
-            bi('Quanh nam châm có từ trường. Đặt một kim nam châm nhỏ ở đó, kim tự xoay nếu được quay tự do.', 'There is a magnetic field around the magnet. A small magnetic needle placed there turns if it can rotate freely.'),
-            bi('Ở mỗi điểm, đầu N của kim đã đứng yên chỉ hướng của từ trường tại điểm đó. Con có thể dời kim để tìm hướng ở điểm khác.', 'At each point, the N end of the settled needle shows the local field direction. Move the compass to find the direction at a different point.'),
-            bi('Đường sức từ là nét vẽ đi theo hướng đó tại từng điểm. Bên ngoài thanh, chúng đi ra từ N và đi vào S.', 'A magnetic field line follows that direction from point to point. Outside the bar, field lines run out of N and into S.')
+          { type: 'chain', title: bi('Hai cực và lực giữa chúng', 'Two poles and the force between them'), items: [
+            bi('Treo một nam châm bằng sợi chỉ cho xoay tự do: một đầu luôn quay về phía Bắc. Đầu đó gọi là cực Bắc (N), đầu kia là cực Nam (S). Nam châm nào cũng có đủ cả hai cực.', 'Hang a magnet on a thread so it can turn: one end always swings towards the north. That end is the north pole (N), the other is the south pole (S). Every magnet has both poles.'),
+            bi('Ở bàn thử, hai cực cùng tên (N–N hoặc S–S) đẩy nhau, hai cực khác tên (N–S) hút nhau. Chỉ cần nhìn hai đầu đang đối diện là đoán được đẩy hay hút.', 'In the lab, like poles (N–N or S–S) repelled and unlike poles (N–S) attracted. Just look at the two facing ends to predict push or pull.'),
+            bi('Lực nằm trên cả hai thanh: hai mũi tên luôn dài bằng nhau và ngược chiều. Tay giữ yên một thanh không có nghĩa thanh đó không chịu lực; tay chỉ cân bằng lực ấy.', 'The force acts on both magnets: the two arrows are always equal and opposite. A hand holding one magnet still does not mean it feels no force; the hand just balances it.'),
+            bi('Lực mạnh khi hai thanh gần nhau, yếu dần khi ra xa, và đi qua cả tấm bìa mỏng. Nam châm tác dụng từ xa, không cần chạm. Phải có thứ gì đó lan ra trong khoảng không quanh nam châm.', 'The force is strong when close, weaker with distance, and passes through thin card. A magnet acts at a distance, with no touching. Something must spread out through the space around it.')
           ] },
-          { type: 'callout', kind: 'model', text: bi('Mô phỏng dùng hai cực hiệu dụng để vẽ hướng từ trường quanh thanh, bỏ qua từ trường Trái Đất và các vật khác. Mũi tên lực dài hơn thể hiện lực mạnh hơn; chúng không cho số đo niutơn. Mũi tên xám bằng nhau chỉ biểu diễn hướng.', 'The simulation uses two effective poles to show field directions outside the bar and leaves out Earth’s field and other objects. Longer force arrows mean stronger force, without giving a reading in newtons. The equal grey arrows show direction alone.') },
-          { type: 'callout', kind: 'myth', text: bi('“Nam châm hút mọi kim loại.” Con có thể thấy một nam châm hút kẹp thép thường, nhưng lá nhôm không bị hút rõ trong thử nghiệm tĩnh đơn giản.', '“Magnets attract every metal.” A magnet can pick up an ordinary steel paper clip, but aluminium foil shows no noticeable attraction in this simple, still test.') },
-          { type: 'callout', kind: 'myth', text: bi('“Đầu N của la bàn luôn chỉ về cùng một phía.” Gần thanh nam châm, kim chỉ theo từ trường tổng hợp tại chỗ. Xa nam châm và các nguồn gây nhiễu, đầu N chỉ gần hướng Bắc địa lí.', '“The N end of a compass always points the same way.” Near a bar magnet it follows the combined field where it sits. Away from magnets and other sources of interference, it points roughly towards geographic north.') },
-          { type: 'check', question: q('c-gap', 'explain', 'Vì sao kim có thể đổi hướng dù không chạm thanh nam châm?', 'Why can the needle turn without touching the bar magnet?', [
-            option('Kim chịu tác dụng của từ trường tại chỗ.', 'The magnetic field acts on the needle where it sits.', 'Kim là một nam châm nhỏ có thể xoay trên trục.', 'The needle is a small magnet that can pivot.', true),
-            option('Kim chỉ phản ứng nếu luồng gió từ thanh thổi đến.', 'The needle reacts to air blowing from the bar.', 'Luồng gió có thể xoay vật nhẹ, nhưng thử nghiệm giữ không khí yên khi đổi đầu thanh.', 'Air can turn something light, but the experiment keeps the air still when the bar is reversed.'),
-            option('Kim phải có dây nối ngầm với thanh.', 'There must be a hidden wire joining the parts.', 'Dây có thể truyền tác dụng, nhưng giữa hai vật chỉ có khoảng trống.', 'A wire can transmit a pull, but there is only a gap between the objects.')
-          ], 'Một kim quay tự do có thể phản ứng với từ trường dù không chạm vật tạo từ trường.', 'A freely pivoting needle can respond to a magnetic field without touching its source.') }
+          { type: 'figure', svg: breakFig, alt: bi('Một thanh nam châm bẻ đôi thành hai mảnh; mỗi mảnh vẫn có cực S và cực N.', 'A bar magnet broken into two pieces; each piece still has an S pole and an N pole.'), caption: bi('Bẻ đôi không tách được cực N khỏi cực S.', 'Breaking a magnet does not separate N from S.') },
+          { type: 'callout', kind: 'myth', text: bi('**"Bẻ đôi thanh nam châm thì được một mảnh chỉ có cực N, một mảnh chỉ có cực S."** Không đúng: mỗi mảnh mới lại có đủ hai cực. Người ta chưa từng tìm thấy một cực từ đứng riêng một mình.', '**"Break a magnet and you get one piece with only N and one with only S."** Not so: each new piece again has both poles. A single pole on its own has never been found.') },
+          { type: 'widget', widget: 'p7-magnet/materials' },
+          { type: 'callout', kind: 'myth', text: bi('**"Nam châm hút mọi kim loại."** Thử với lon nước ngọt (nhôm) và dây đồng: không hút rõ. Chỉ sắt, thép, niken, cobalt và hợp kim của chúng là vật liệu từ. Kẹp giấy thép và lon đồ hộp có thép nên bị hút.', '**"A magnet attracts every metal."** Try a soft-drink can (aluminium) and copper wire: no clear pull. Only iron, steel, nickel, cobalt and their alloys are magnetic materials. Steel paper clips and food cans contain steel, so they are attracted.') },
+          { type: 'chain', title: bi('Vì sao kẹp thép lại hút được kẹp thép khác?', 'Why can a steel clip pick up another steel clip?'), items: [
+            bi('Chạm một kẹp thép vào nam châm: kẹp đó hút được kẹp thứ hai, rồi thứ ba, thành một chuỗi nhỏ.', 'Touch a steel clip to a magnet: it picks up a second clip, then a third, forming a small chain.'),
+            bi('Kéo nam châm ra, các kẹp thường rời nhau và rơi. Vậy khi ở gần nam châm, mỗi kẹp trở thành một nam châm yếu và tạm thời. Hiện tượng đó gọi là nhiễm từ.', 'Pull the magnet away and the clips usually separate and fall. So near a magnet each clip becomes a weak, temporary magnet. This is called magnetisation.'),
+            bi('Chỉ vật liệu từ mới nhiễm từ rõ. Nhôm, đồng, nhựa, gỗ thì không, nên nam châm không hút chúng.', 'Only magnetic materials magnetise clearly. Aluminium, copper, plastic and wood do not, so a magnet does not attract them.'),
+            bi('Sắt non nhiễm từ mạnh nhưng mất từ tính rất nhanh. Thép cứng nhiễm từ khó hơn nhưng giữ được lâu, nên dùng làm nam châm vĩnh cửu. Bài sau, con sẽ dùng sắt non làm lõi nam châm điện.', 'Soft iron magnetises strongly but loses it quickly. Hard steel is harder to magnetise but keeps it, so it makes permanent magnets. In the next lesson soft iron becomes the core of an electromagnet.')
+          ] },
+          { type: 'chain', title: bi('Từ lực đến hướng tại một điểm', 'From a force to a direction at a point'), items: [
+            bi('Hai thanh không chạm nhau mà vẫn đẩy hay hút: tác dụng lan ra trong không gian quanh nam châm. Vùng không gian đó gọi là từ trường.', 'Two magnets push or pull without touching: the effect spreads through the space around a magnet. That region is the magnetic field.'),
+            bi('Từ trường không nhìn thấy, nhưng ta phát hiện được: đặt một kim nam châm nhỏ vào đó, kim bị lực từ làm quay.', 'The field cannot be seen, but we can detect it: put a small magnetic needle there and the magnetic force turns it.'),
+            bi('Kim la bàn quay tự do rồi đứng yên: đầu N của kim chỉ một hướng. Ta quy ước đó là hướng của từ trường tại chỗ đặt kim.', 'A freely turning compass needle settles with its N end pointing one way. By convention, that is the direction of the field where the needle sits.'),
+            bi('Dời kim sang điểm khác thì hướng đổi theo: ngoài cực N, kim chỉ ra xa; trên giữa thanh, kim chỉ về phía S. Nối các hướng ấy lại ta có đường sức từ.', 'Move the needle and the direction changes: beyond N it points away; above the middle it points towards S. Joining those directions gives a magnetic field line.')
+          ] },
+          { type: 'check', question: q('c-gap', 'explain', 'Con đưa kim la bàn lại gần một thanh nam châm, không chạm. Kim xoay đi. Vì sao?', 'You bring a compass close to a bar magnet without touching it. The needle turns. Why?', [
+            option('Từ trường của thanh tác dụng lực lên kim', 'The bar\'s magnetic field exerts a force on the needle', 'Kim là một nam châm nhỏ có thể xoay trên trục; lực từ từ trường làm nó quay.', 'The needle is a small magnet free to pivot; the force from the field turns it.', true),
+            option('Không khí giữa hai vật bị nén và đẩy kim xoay đi', 'Air between them is squeezed and pushes the needle round', 'Nếu là không khí thì kim phải xoay như nhau dù đổi cực. Nhưng đổi cực thanh thì kim đổi hướng, và kim vẫn xoay khi có tấm bìa ở giữa.', 'If air did it, the needle would turn the same way whichever pole faced it. But reversing the bar flips the needle, and it still turns with card in between.'),
+            option('Kim bị hút bằng tĩnh điện như lược chải tóc hút giấy', 'The needle is pulled by static electricity, like a comb picking up paper', 'Tĩnh điện cần cọ xát và hút cả giấy vụn lẫn vật không từ tính. Ở đây không cọ xát, và nam châm không nhặt giấy.', 'Static needs rubbing and picks up scraps of paper and other non-magnetic things. There is no rubbing here, and a magnet does not pick up paper.')
+          ], 'Một kim quay tự do phản ứng với từ trường dù không chạm vật tạo ra từ trường.', 'A freely pivoting needle responds to a magnetic field without touching its source.') },
+          { type: 'figure', widget: 'p7-magnet/fieldmap', alt: bi('Đường sức từ quanh thanh nam châm: đi ra từ N, đi vào S, mau ở gần cực.', 'Field lines around a bar magnet: leaving N, entering S, close together near the poles.'), caption: bi('Đường sức từ của thanh nam châm (hình dạng, không phải số đo).', 'Field lines of a bar magnet (shape only, not measurements).') },
+          { type: 'chain', title: bi('Từ phổ và đường sức từ', 'The filings pattern and field lines'), items: [
+            bi('Rắc mạt sắt lên tờ bìa đặt trên nam châm rồi gõ nhẹ. Mỗi mạt sắt nhiễm từ thành một kim nam châm tí hon và xoay theo hướng từ trường tại chỗ nó.', 'Sprinkle iron filings on card over a magnet and tap. Each filing becomes a tiny magnetic needle and turns along the field where it lies.'),
+            bi('Các mạt sắt xếp thành những đường cong nối hai cực. Hình đó gọi là từ phổ; nó cho ta thấy hình dạng của đường sức từ.', 'The filings line up in curves joining the poles. This is the magnetic field pattern, and it shows the shape of the field lines.'),
+            bi('Gần cực, mạt sắt dày và các đường sức mau; xa dần thì thưa. Nơi đường sức mau là nơi từ trường mạnh.', 'Near the poles the filings are dense and the lines close together; farther away they spread out. Where lines are close, the field is stronger.'),
+            bi('Quy ước chiều: bên ngoài thanh, đường sức đi ra từ cực N và đi vào cực S; trong thanh nó đi tiếp từ S về N, nên mỗi đường là một vòng khép kín. Hai đường sức không cắt nhau vì mỗi điểm chỉ có một hướng.', 'Direction convention: outside the bar, lines leave N and enter S; inside, they continue from S to N, so each line is a closed loop. Two lines never cross because each point has just one direction.')
+          ] },
+          { type: 'callout', kind: 'model', text: bi('Hình đường sức trong mô phỏng được dựng từ hai cực ở hai đầu thanh, chỉ đúng hình dạng bên ngoài thanh; phần trong thanh vẽ nét đứt. Chỉ số lực, độ mạnh và hình Trái Đất là mô hình lý tưởng, không phải số đo thật. Mạt sắt thật cho hình rõ hay mờ tuỳ lượng mạt.', 'Field lines in the simulation come from two poles at the ends of the bar, so only the outside shape is right; the inside is dashed. Force, field values and the Earth picture are an idealised model, not real measurements. Real filings give a clearer or fainter pattern depending on how many there are.') },
+          { type: 'chain', title: bi('La bàn chỉ Bắc vì Trái Đất là nam châm', 'A compass points north because the Earth is a magnet'), items: [
+            bi('Đem một la bàn ra xa mọi nam châm: kim vẫn chỉ Bắc–Nam. Chỉ có một từ trường lớn hơn đang chi phối kim: từ trường của chính Trái Đất.', 'Take a compass far from all magnets and it still points north–south. Only a larger field can be steering it: the Earth\'s own field.'),
+            bi('Trái Đất giống một thanh nam châm khổng lồ. Đầu N của kim chỉ về phía Bắc, mà chỉ cực khác tên mới hút nhau, nên gần cực Bắc địa lí là cực từ thuộc loại S của "nam châm Trái Đất".', 'The Earth acts like a giant bar magnet. The needle\'s N end points north, and only unlike poles attract, so near the geographic north lies a magnetic pole of the S kind in the "Earth magnet".'),
+            bi('Kim chỉ gần đúng Bắc địa lí, lệch ít hay nhiều tuỳ nơi (độ từ thiên); ở nước ta độ lệch này nhỏ. Càng gần cực, đường sức càng cắm xuống đất nên kim nghiêng.', 'The needle points close to geographic north, off by more or less depending on place (declination); in Vietnam it is small. Nearer the poles field lines dive into the ground, so a needle tilts.'),
+            bi('Từ trường Trái Đất khá yếu: một nam châm nhỏ ở gần (khoá túi, loa, nam châm tủ lạnh) là át được và làm kim lệch. Muốn dò hướng, để la bàn cách xa nam châm và đồ sắt.', 'Earth\'s field is fairly weak: a small nearby magnet (bag clasp, speaker, fridge magnet) overpowers it and swings the needle. To find a direction, keep the compass away from magnets and iron.')
+          ] },
+          { type: 'widget', widget: 'p7-magnet/earth' },
+          { type: 'check', question: q('c-earth', 'explain', 'Đầu N của kim la bàn chỉ về phía Bắc địa lí. Từ đó suy ra gì về từ cực của Trái Đất ở gần phía Bắc địa lí?', 'The N end of a compass points to geographic north. What follows about the Earth\'s magnetic pole near geographic north?', [
+            option('Nó là cực loại S, vì cực khác tên mới hút đầu N', 'It is an S-type pole, because only an unlike pole draws the N end', 'Đầu N của kim bị hút về phía Bắc; cực khác tên mới hút nhau, nên từ cực ở đó là loại S.', 'The needle\'s N end is drawn north, and only unlike poles attract, so the pole there is of the S kind.', true),
+            option('Nó thuộc loại cực N, vì tên của nó có chữ "Bắc"', 'It is an N-type pole, because its name has "north" in it', 'Tên cực của nam châm chỉ nói loại cực, không tuỳ theo chữ "Bắc" địa lí. Hai cực N sẽ đẩy nhau chứ không hút kim.', 'A magnet\'s pole name tells its kind, not a place name. Two N poles would repel the needle instead of drawing it.'),
+            option('Nó đẩy đầu N của kim, nên kim quay ngược về phía Nam', 'It pushes the needle\'s N end, so the needle turns round to the south', 'Kim chỉ Bắc, tức đầu N bị kéo về phía đó chứ không bị đẩy. Cực đẩy đầu N phải là cực N, mà kim không chỉ về phía ấy.', 'The needle points north: its N end is pulled that way, not pushed. A pole that pushes the N end would have to be N, and the needle does not point there.')
+          ], 'Kim la bàn bị kéo về phía Bắc, nên ở đó có cực từ khác tên với đầu N của kim: cực S theo cách gọi nam châm.', 'The needle is drawn north, so a pole unlike its N end sits there: an S pole in magnet terms.') }
         ]
       },
       summary: {
-        figure: { svg: mapFig, alt: bi('Hai nhánh. Bên trái: N gặp N thì đẩy, N gặp S thì hút. Bên phải: đường sức ngoài thanh đi từ N về S; la bàn dò hướng.', 'Two branches. Left: N facing N repels, N facing S attracts. Right: outside a magnet field lines run from N to S; a compass probes their direction.') },
+        figure: { svg: mapFig, alt: bi('Bốn nhánh quanh Nam châm và từ trường. Hai cực: N gặp N đẩy, N gặp S hút, bẻ đôi vẫn đủ hai cực. Vật liệu từ: sắt, thép, niken, cobalt bị hút; nhôm, đồng, nhựa không. Từ trường: la bàn chỉ hướng, đường sức ra từ N vào S, mau thì mạnh. Trái Đất là nam châm khổng lồ nên la bàn chỉ Bắc.', 'Four branches around Magnets and fields. Two poles: N-N repels, N-S attracts, a broken magnet still has two poles. Magnetic materials: iron, steel, nickel, cobalt are attracted; aluminium, copper, plastic are not. Field: a compass shows direction, lines leave N and enter S, close lines mean strong. The Earth is a giant magnet, so a compass points north.') },
         keyPoints: [
-          bi('Hai cực cùng tên đẩy nhau; hai cực khác tên hút nhau.', 'Like poles repel; unlike poles attract.'),
-          bi('Cùng hai thanh đặt dọc trục như trong bàn thử, lực mạnh hơn khi hai đầu ở gần hơn.', 'For the same two aligned bars in the lab, the force is stronger when their ends are closer.'),
-          bi('Đầu N của kim chỉ hướng từ trường tại nơi đặt kim.', 'The N end of a compass shows the field direction at its location.'),
-          bi('Bên ngoài thanh, đường sức từ đi ra từ cực N và đi vào cực S.', 'Outside the bar, field lines leave N and enter S.')
+          bi('Hai cực cùng tên đẩy nhau, khác tên hút nhau; nam châm bẻ đôi vẫn có đủ hai cực.', 'Like poles repel, unlike poles attract; a broken magnet still has two poles.'),
+          bi('Nam châm chỉ hút rõ vật liệu từ: sắt, thép, niken, cobalt. Nhôm, đồng, nhựa, gỗ thì không.', 'A magnet clearly attracts only magnetic materials: iron, steel, nickel, cobalt. Not aluminium, copper, plastic or wood.'),
+          bi('Quanh nam châm có từ trường; đầu N của kim la bàn chỉ hướng từ trường tại nơi đặt kim.', 'A magnet has a magnetic field around it; the N end of a compass shows the field direction where it sits.'),
+          bi('Từ phổ cho thấy đường sức từ: ngoài thanh chúng đi ra từ N, vào S; chỗ nào mau thì từ trường mạnh.', 'The filings pattern shows field lines: outside the bar they leave N and enter S; where close, the field is strong.'),
+          bi('Trái Đất là một nam châm khổng lồ nên la bàn chỉ Bắc; nam châm gần kim có thể át từ trường Trái Đất.', 'The Earth is a giant magnet, so a compass points north; a nearby magnet can overpower Earth\'s field.')
+        ],
+        links: [
+          { lesson: 'p7-electromagnet', note: bi('Bài sau: dòng điện cũng tạo ra từ trường. Quấn dây thành ống dây quanh lõi sắt non, ta được nam châm bật tắt được. Con vẫn dùng la bàn dò hướng và cực N, S như bài này.', 'Next lesson: an electric current also makes a field. Wind wire round a soft iron core and you get a magnet you can switch on and off, probed with a compass and N, S poles as here.') }
         ]
       },
       practice: {
         questions: [
           q('p-two-s', 'what-if', 'Hai đầu N đẩy nhau. Nếu con lật cả hai thanh để hai đầu S đối diện, điều gì xảy ra?', 'Two N ends repel. If you flip both bars so two S ends face, what happens?', [
-            option('Vẫn đẩy nhau.', 'They still repel.', 'Cặp S–S vẫn là hai cực cùng tên.', 'S–S is still a pair of like poles.', true),
-            option('Chuyển sang hút nhau.', 'They now attract.', 'Thay cả hai chữ cùng lúc không tạo ra hai chữ khác nhau.', 'Changing both letters does not give two different letters.'),
-            option('Hết lực vì đã bỏ cả hai đầu N.', 'The force vanishes because neither end is N.', 'Hai cực S cũng là cực của nam châm; lật thanh không làm mất từ tính.', 'An S end is still a magnetic pole; flipping a bar does not demagnetise it.')
-          ], 'Hãy so hai đầu đang đối diện. Quy tắc giống nhau đối với cặp N–N và cặp S–S.', 'Compare the two facing ends. The rule is the same for N–N and S–S.'),
-          q('p-two-arrows', 'find-error', 'Bình nói “Thanh giữ bằng tay không chạy, nên nó không chịu lực từ”. Con kiểm tra thế nào?', 'Binh says “The magnet held in my hand does not move, so it feels no magnetic force.” What would you check?', [
-            option('Chỉ xem xe chuyển động; lực từ chỉ có ở vật đang chạy.', 'Only watch the moving cart; magnetic forces act only on moving objects.', 'Chuyển động cho ta một dấu hiệu, nhưng nhìn riêng chiếc xe chưa cho biết tay đang làm gì.', 'Motion gives one clue, but watching the cart alone cannot tell you what the hand does.'),
-            option('Xem tay có cần giữ thanh lại khi đưa thanh kia tới gần.', 'Check if the hand must hold the bar in place as the other bar approaches.', 'Tay có thể giữ thanh ở nguyên chỗ dù thanh chịu lực từ.', 'A hand can keep the bar still even when a magnetic force acts.', true),
-            option('Chỉ so kích thước hai thanh.', 'Only compare the sizes of the bars.', 'Kích thước có thể ảnh hưởng kết quả, nhưng chưa thử xem vật giữ đứng yên có chịu lực hay không.', 'Size may affect the result, but it does not test whether the held bar feels a force.')
-          ], 'Một vật đứng yên vẫn có thể chịu lực. Lực từ trên hai thanh hướng ngược nhau; tay có thể cân bằng lực trên thanh được giữ.', 'An object can feel a force while resting. The forces on the magnets point in opposite directions; the hand can balance the force on the held bar.'),
-          q('p-distance', 'explain', 'Muốn biết khoảng cách ảnh hưởng thế nào trong bàn thử, con chọn hai lượt nào?', 'Which two runs let you test the effect of distance in the lab?', [
-            option('N–S đặt gần và N–N đặt xa.', 'Compare N–S close with N–N far apart.', 'Đổi cả cách đặt cực lẫn khoảng cách khiến hai tác dụng lẫn vào nhau.', 'Changing both the pole arrangement and the gap mixes their effects.'),
-            option('Hai lượt N–N ở đúng cùng khoảng cách.', 'Compare two N–N trials at the same gap.', 'Lặp lại giúp kiểm tra phép thử, nhưng khoảng cách ở đây chưa thay đổi.', 'Repeating a trial checks consistency, but the distance has not changed here.'),
-            option('Hai lượt đều N–S; chỉ đổi khoảng cách.', 'Keep N–S facing and change only the gap.', 'Giữ nguyên hai đầu và thanh giúp con xem riêng tác dụng của khoảng cách.', 'Keeping the same ends and bars isolates the effect of the gap.', true)
-          ], 'Muốn thử một yếu tố, đổi đúng yếu tố đó và giữ các điều kiện còn lại như cũ.', 'To test one factor, change that factor and keep the remaining conditions the same.'),
+            option('Vẫn đẩy nhau, vì S đối diện S cũng là cùng tên', 'They still repel, because S facing S is also a like pair', 'Chỉ cần hai đầu đối diện cùng tên là đẩy; N–N hay S–S đều vậy, như bàn thử đã cho thấy.', 'Any facing pair with the same name repels; N–N or S–S, as the lab showed.', true),
+            option('Chuyển sang hút, vì lật thanh làm lực đổi chiều', 'They attract, because flipping a bar reverses the force', 'Lật MỘT thanh mới đổi đẩy thành hút. Lật cả hai thì hai đầu đối diện vẫn cùng tên.', 'Flipping ONE bar turns push into pull. Flip both and the facing ends still share a name.'),
+            option('Hết lực, vì chỉ cực N mới đẩy được cực khác', 'The force vanishes, because only an N pole can push', 'Cực S cũng là cực từ thật sự và cũng đẩy cực S. Lật thanh không làm mất từ tính.', 'An S pole is just as real and also pushes another S pole. Flipping a bar does not remove magnetism.')
+          ], 'Hãy so tên hai đầu đang đối diện. Quy tắc giống nhau với cặp N–N và cặp S–S.', 'Compare the names of the two facing ends. The rule is the same for N–N and S–S.'),
+          q('p-two-arrows', 'find-error', 'Bình nói: "Tay mình giữ thanh này đứng yên, nên nó không chịu lực từ nào cả." Con kiểm tra lời Bình bằng cách nào?', 'Binh says: "My hand holds this magnet still, so it feels no magnetic force." How would you check his claim?', [
+            option('Giữ chặt hơn; nếu thanh vẫn đứng yên thì chắc chắn không có lực', 'Hold it tighter; if it stays still there is surely no force', 'Giữ chặt hơn chỉ cho thấy tay cân bằng được lực, không cho biết lực có hay không.', 'Holding tighter only shows the hand balances the force; it cannot tell whether a force exists.'),
+            option('Đặt thanh lên xe nhẹ, đưa thanh kia lại gần xem xe có lăn không', 'Put it on a light cart, bring the other bar near and see if the cart rolls', 'Bỏ tay ra và để thanh tự do thì lực không còn bị tay cân bằng, nên xe lăn chứng tỏ có lực.', 'With no hand balancing it, a rolling cart shows a force was there all along.', true),
+            option('Chỉ nhìn thanh thứ hai: nếu nó chạy thì chỉ riêng nó chịu lực', 'Only watch the second bar: if it moves, only it feels a force', 'Lực từ luôn có ở cả hai thanh, bằng nhau và ngược chiều. Thanh thứ nhất bị tay giữ nên không chạy.', 'The force acts on both bars, equal and opposite. The first one just does not move because a hand holds it.')
+          ], 'Một vật đứng yên vẫn có thể chịu lực. Lực từ trên hai thanh bằng nhau và ngược chiều; tay chỉ cân bằng lực trên thanh được giữ.', 'An object can feel a force while resting. The forces on the two magnets are equal and opposite; the hand just balances the force on the held bar.'),
+          q('p-distance', 'explain', 'Muốn biết khoảng cách ảnh hưởng thế nào đến lực từ trong bàn thử, con chọn hai lượt nào?', 'Which two runs let you test the effect of distance on the magnetic force in the lab?', [
+            option('Một lượt N–S ở gần và một lượt N–N ở xa', 'One N–S run close and one N–N run far', 'Đổi cả cách đặt cực lẫn khoảng cách thì không biết lực khác nhau vì cái nào.', 'Changing both the poles and the gap leaves you unable to tell which caused the difference.'),
+            option('Hai lượt N–N ở đúng cùng một khoảng cách', 'Two N–N runs at exactly the same gap', 'Lặp lại giúp kiểm tra phép thử, nhưng khoảng cách chưa hề thay đổi.', 'Repeating checks consistency, but the gap has not changed.'),
+            option('Hai lượt cùng cặp cực, một gần một xa', 'Two runs with the same poles, one close, one far', 'Giữ nguyên hai đầu và hai thanh, chỉ đổi khoảng cách, nên mọi khác biệt đến từ khoảng cách.', 'Same poles and bars, only the gap changes, so any difference comes from the gap.', true)
+          ], 'Muốn thử một yếu tố, đổi đúng yếu tố đó và giữ các điều kiện còn lại như cũ.', 'To test one factor, change that factor and keep every other condition the same.'),
           q('p-compass-end', 'explain', 'Thanh nằm ngang: S bên trái, N bên phải. Kim nằm trên trục, ngoài đầu N. Bỏ qua từ trường khác. Đầu N của kim chỉ thế nào?', 'A horizontal bar has S on the left and N on the right. A compass is on the axis beyond N. Ignore other fields. Where does its N end point?', [
-            option('Sang trái, chĩa vào cực N của thanh.', 'Left, into the N pole.', 'Hai chữ N không tự tìm nhau. Hãy xem chiều mũi tên xám ngay ngoài đầu thanh.', 'The two N labels do not seek each other. Check the grey arrows beyond the pole.'),
-            option('Sang phải, ra xa thanh.', 'Right, away from the bar.', 'Ngay ngoài đầu N trên trục, từ trường hướng ra khỏi thanh.', 'On the axis beyond N, the field points outwards.', true),
-            option('Lên trên trang giấy vì đó là hướng Bắc trên bản đồ.', 'Up the page, as north is up on a map.', 'Quy ước đặt bản đồ không phải là một tác dụng lên kim.', 'How a map is usually drawn does not exert any effect on the needle.')
-          ], 'Đầu N của kim chỉ hướng từ trường tại điểm đặt kim. Ở phía ngoài cực N trên trục, hướng đó đi ra xa thanh.', 'The N end follows the local field. On the axis beyond N, that direction is away from the magnet.'),
-          q('p-move', 'what-if', 'Giữ S bên trái và N bên phải. Dời la bàn từ bên phải trên trục sang điểm ngay trên giữa thanh. Bỏ qua từ trường khác. Đầu N đổi thế nào?', 'Keep S on the left and N on the right. Move a compass from the right-hand axis to directly above the middle. Ignore other fields. What happens to its N end?', [
-            option('Ban đầu chỉ phải, sau đó chỉ trái.', 'It points right first, then left.', 'Ngoài đầu N, hướng là ra xa thanh. Trên giữa thanh, hướng là từ phía N về phía S.', 'Beyond N the field points away from the bar. Above the middle it points from the N side towards S.', true),
-            option('Vẫn chỉ phải vì không lật thanh.', 'It keeps pointing right because the bar was not flipped.', 'Giữ thanh đứng yên không giữ la bàn ở cùng điểm trong từ trường.', 'Keeping the bar still does not hold the compass at the same point in the field.'),
-            option('Luôn chỉ thẳng vào tâm thanh.', 'It always points straight at the centre of the bar.', 'Từ trường của thanh liên quan đến cả hai đầu. Chỉ nhìn tâm thanh là chưa đủ.', 'Both ends shape the field. The centre alone does not tell you the direction.')
-          ], 'Hướng từ trường có thể khác ở những vị trí khác nhau quanh cùng một thanh.', 'Field direction can differ from point to point around the same magnet.'),
-          q('p-flip', 'predict', 'Giữ la bàn ở một điểm ngoài thanh, rồi đổi chỗ N và S. Trong mô hình, đầu N của kim sẽ thế nào?', 'Keep a compass fixed at a point outside the bar, then swap N and S. What happens to the N end in the model?', [
-            option('Giữ nguyên vì la bàn chưa dời chỗ.', 'It stays the same because the compass has not moved.', 'Điểm đặt kim không đổi, nhưng nguồn tạo từ trường đã thay hướng.', 'The needle is in the same place, but the field source has changed orientation.'),
-            option('Đổi chỗ hai đầu trên chính cây kim.', 'The two ends of the needle change their identities.', 'N và S là tên hai đầu của kim. Hãy phân biệt tên trên đầu kim với hướng kim quay.', 'N and S name the ends of the needle. Distinguish these labels from the way the needle turns.'),
-            option('Quay về hướng ngược lại.', 'It turns to face the opposite way.', 'Đổi hai đầu đảo hướng từ trường do thanh tạo ra.', 'Swapping the ends reverses the field made by the bar.', true)
-          ], 'Tại một điểm cố định, đảo thanh đảo hướng từ trường của riêng thanh trong mô hình.', 'At a fixed point in the model, reversing the bar reverses the direction of its own field.'),
-          q('p-lines', 'find-error', 'Mai nói giữa hai nét đường sức không có từ trường. Dùng la bàn kiểm tra ra sao?', 'Mai says there is no magnetic field between two drawn field lines. How can you check with a compass?', [
-            option('Chỉ đặt la bàn đúng lên một nét đã vẽ.', 'Place the compass only on one drawn line.', 'Điểm nằm trên nét không kiểm tra được khẳng định về khoảng ở giữa.', 'A point on a line cannot test a claim about the gap between lines.'),
-            option('Đặt la bàn tại một điểm giữa hai nét và xem kim định hướng.', 'Place the compass at a point between the lines and see how it settles.', 'Con đang thử đúng chỗ Mai cho rằng không có từ trường.', 'You are testing exactly where Mai says there is no field.', true),
-            option('Vẽ thêm một nét bằng thước, rồi coi đó là kết quả.', 'Draw an extra line with a ruler and use that as the result.', 'Thêm nét bằng thước không cung cấp phép đo hướng nào.', 'Adding a line with a ruler does not measure any direction.')
-          ], 'Đường sức là cách vẽ một số hướng của trường. Từ trường vẫn có ở giữa các đường đã vẽ.', 'Field lines represent some paths through the field. The field also exists between the drawn lines.')
+            option('Sang trái, vì đầu N của kim bị hút về cực S của thanh', 'Left, because the needle\'s N end is drawn to the bar\'s S pole', 'Cực S ở xa còn cực N của thanh ở sát kim và đẩy đầu N mạnh hơn. Ở chế độ La bàn, kim ở đây chỉ ra xa thanh.', 'The S pole is far while the bar\'s N pole is right beside the needle and pushes its N end harder. In Compass mode the needle here points away from the bar.'),
+            option('Sang phải, vì đầu N của kim bị cực N của thanh đẩy ra', 'Right, because the needle\'s N end is pushed away by the bar\'s N pole', 'Ngoài cực N trên trục, từ trường hướng ra khỏi thanh, nên đầu N của kim chỉ ra xa.', 'On the axis beyond N the field points out of the bar, so the needle\'s N end points away.', true),
+            option('Lên trên trang giấy, vì kim luôn chỉ hướng Bắc', 'Up the page, because a compass always points north', 'Đề đã bỏ qua từ trường Trái Đất. Ngay sát thanh, từ trường thanh mạnh hơn nhiều nên kim chỉ theo thanh.', 'Earth\'s field is ignored here. Right next to the bar its field is far stronger, so the needle follows it.')
+          ], 'Đầu N của kim chỉ hướng từ trường tại điểm đặt kim. Ngoài cực N trên trục, hướng đó đi ra xa thanh.', 'The N end follows the local field. On the axis beyond N, that direction is away from the magnet.'),
+          q('p-move', 'what-if', 'Giữ S bên trái và N bên phải. Dời la bàn từ bên phải trên trục sang điểm ngay trên giữa thanh. Bỏ qua từ trường khác. Đầu N đổi thế nào?', 'Keep S on the left and N on the right. Move a compass from the right of the axis to directly above the middle. Ignore other fields. What happens to its N end?', [
+            option('Ban đầu chỉ phải, sau đó chỉ trái', 'It points right first, then left', 'Ngoài đầu N, hướng là ra xa thanh. Ngay trên giữa thanh, hướng đi từ phía N về phía S.', 'Beyond N the field points away from the bar. Directly above the middle it runs from the N side towards S.', true),
+            option('Vẫn chỉ phải, vì thanh không bị lật', 'It still points right, because the bar was not flipped', 'Thanh giữ nguyên nhưng la bàn đã sang chỗ khác, mà hướng từ trường đổi theo chỗ.', 'The bar is unchanged but the compass is somewhere else, and field direction depends on place.'),
+            option('Chỉ thẳng xuống tâm thanh, vì thanh hút kim', 'It points straight down at the bar\'s centre, because the bar pulls it in', 'Kim không chỉ vào tâm thanh. Hai cực ở hai đầu cùng tác dụng, nên kim nằm song song với thanh.', 'The needle does not aim at the centre. Both end poles act, so it lies parallel to the bar.')
+          ], 'Hướng từ trường khác nhau ở những chỗ khác nhau quanh cùng một thanh.', 'Field direction differs from place to place around the same magnet.'),
+          { id: 'p-lines', type: 'mcq', kind: 'find-error',
+            prompt: bi('Mai nói: "Giữa hai nét đường sức không có từ trường." Con dùng la bàn kiểm tra lời Mai ra sao?', 'Mai says: "There is no magnetic field between two drawn field lines." How could you check with a compass?'),
+            options: [
+              option('Đặt la bàn đúng lên một nét đã vẽ; kim chỉ dọc nét là đủ', 'Put the compass exactly on one drawn line; a needle along it is enough', 'Một điểm nằm trên nét không kiểm tra được chỗ ở giữa hai nét.', 'A point on a line cannot test the space between two lines.'),
+              option('Đặt la bàn giữa hai nét, xem kim còn quay theo một hướng không', 'Put the compass between two lines and see if the needle still settles in one direction', 'Con đang thử đúng chỗ Mai nói không có từ trường.', 'You are testing exactly where Mai says there is no field.', true),
+              option('Nhìn mạt sắt: chỗ nào không có mạt sắt thì không có từ trường', 'Look at iron filings: where there are none, there is no field', 'Mạt sắt chỉ là cách ta thấy từ trường; chỗ ít mạt vẫn có từ trường, chỉ là yếu.', 'Filings are only a way of seeing the field; where there are few, the field is just weaker.')
+            ],
+            explain: bi('Đường sức chỉ vẽ một số hướng đại diện của từ trường. Từ trường vẫn có ở giữa các nét đã vẽ.', 'Field lines show only some sample directions. The field also exists between the drawn lines.') },
+          { id: 'p-break', type: 'numeric', kind: 'predict',
+            prompt: bi('Con bẻ một thanh nam châm thành 3 mảnh. Tổng cộng có bao nhiêu cực từ (tính cả cực N và cực S) trên ba mảnh?', 'You break a bar magnet into 3 pieces. How many magnetic poles (N and S together) are there on the three pieces in total?'),
+            answer: 6, tolerance: 0, unit: bi('cực', 'poles'),
+            commonErrors: [
+              { value: 2, feedback: bi('2 cực là của thanh còn nguyên. Mỗi mảnh bẻ ra lại tự có đủ N và S.', '2 poles belong to the unbroken bar. Every new piece gets its own N and S.') },
+              { value: 3, feedback: bi('Mỗi mảnh không chỉ có một cực. Mảnh nào cũng có cả N lẫn S, nên đếm 2 cực mỗi mảnh.', 'A piece does not have just one pole. Each has both N and S, so count 2 per piece.') },
+              { value: 4, feedback: bi('4 cực là của hai mảnh. Có ba mảnh thì mỗi mảnh 2 cực.', '4 poles belong to two pieces. With three pieces, count 2 each.') }
+            ],
+            wrongFeedback: bi('Nhớ lại hình bẻ đôi: mỗi mảnh vẫn có đủ hai cực. Có mấy mảnh thì nhân với 2.', 'Recall the broken-magnet picture: each piece still has both poles. Multiply the number of pieces by 2.'),
+            explain: bi('Cực N và cực S luôn đi cùng nhau: 3 mảnh, mỗi mảnh 2 cực, tổng 6 cực.', 'N and S always come together: 3 pieces, 2 poles each, 6 poles in total.') },
+          { id: 'p-materials', type: 'classify', kind: 'real-world',
+            prompt: bi('Con đưa một nam châm tủ lạnh lại gần từng vật. Vật nào bị hút rõ?', 'You hold a fridge magnet near each object. Which are clearly attracted?'),
+            buckets: [ { id: 'yes', label: bi('Bị hút rõ', 'Clearly attracted') }, { id: 'no', label: bi('Không bị hút rõ', 'Not clearly attracted') } ],
+            items: [
+              { text: bi('Ghim bấm giấy bằng thép', 'Steel staple'), bucket: 'yes', feedback: bi('Thép chứa sắt nên bị hút.', 'Steel contains iron, so it is attracted.') },
+              { text: bi('Nồi nhôm', 'Aluminium pan'), bucket: 'no', feedback: bi('Nhôm không phải vật liệu từ, nồi nhôm không hút nam châm.', 'Aluminium is not a magnetic material, so the pan does not attract a magnet.') },
+              { text: bi('Đinh sắt', 'Iron nail'), bucket: 'yes', feedback: bi('Sắt là vật liệu từ điển hình.', 'Iron is the classic magnetic material.') },
+              { text: bi('Chìa khoá bằng đồng thau', 'Brass key'), bucket: 'no', feedback: bi('Đồng thau (đồng pha kẽm) không bị hút rõ.', 'Brass (copper and zinc) is not clearly attracted.') },
+              { text: bi('Ly thuỷ tinh', 'Glass cup'), bucket: 'no', feedback: bi('Thuỷ tinh không phải vật liệu từ.', 'Glass is not a magnetic material.') },
+              { text: bi('Lưỡi kéo bằng thép', 'Steel scissor blade'), bucket: 'yes', feedback: bi('Thép thường bị hút; kéo cũng dễ bị nhiễm từ nhẹ. Riêng inox (thép không gỉ) nhiều loại hút rất yếu hoặc không hút.', 'Ordinary steel is attracted; scissors can even pick up a little magnetism. Stainless steel is the exception: many kinds are weakly attracted or not at all.') },
+              { text: bi('Thìa nhựa', 'Plastic spoon'), bucket: 'no', feedback: bi('Nhựa không bị nam châm hút dù là vật cứng.', 'Plastic is not attracted, however hard it is.') },
+              { text: bi('Ốc vít sắt', 'Iron screw'), bucket: 'yes', feedback: bi('Ốc vít sắt bị hút như đinh sắt.', 'An iron screw is attracted like an iron nail.') }
+            ],
+            explain: bi('Bị hút rõ khi vật làm bằng sắt, thép, niken hoặc cobalt; không phụ thuộc vào việc vật có phải kim loại hay không.', 'A clear attraction needs iron, steel, nickel or cobalt; being a metal or not is not what decides.') }
         ]
       },
       apply: {
-        intro: bi('Con có thể dùng một nam châm hoặc la bàn để kiểm tra các ý vừa học ở nhà.', 'You can use a magnet or compass to examine these ideas at home.'),
+        intro: bi('Con có thể dùng một nam châm hoặc la bàn để kiểm tra các ý vừa học ở nhà và ngoài trời.', 'You can use a magnet or compass to test these ideas at home and outdoors.'),
         questions: [
-          q('a-fridge', 'real-world', 'Nam châm dính vào mặt tủ thép qua một tờ giấy mỏng. Quan sát chứng tỏ điều gì?', 'A magnet sticks to steel through a sheet of paper. What does this show?', [
-            option('Tờ giấy tự trở thành một nam châm vĩnh cửu.', 'The paper becomes a permanent magnet.', 'Tờ giấy nằm giữa hai vật trong thử nghiệm. Con chưa kiểm tra tính từ của giấy khi đứng riêng.', 'The paper is between two objects in the test. You have not tested it on its own.'),
-            option('Tất cả vật bằng kim loại đều bị hút qua giấy.', 'All metal objects are attracted through paper.', 'Chỉ có mặt tủ thép được thử. Con chưa thử những kim loại khác.', 'Only the steel surface was tested. Other metals have not been tested.'),
-            option('Lực hút vẫn có thể tác dụng khi giữa hai vật có giấy mỏng.', 'There can still be attraction with thin paper between the objects.', 'Giấy tạo một khoảng ngăn tiếp xúc, nhưng không chặn hết tác dụng của từ trường.', 'The paper separates the surfaces, but it does not block all effects of the magnetic field.', true)
-          ], 'Nam châm có thể hút thép qua khoảng cách nhỏ. Quan sát với một vật liệu chưa cho kết luận về mọi vật liệu.', 'A magnet can attract steel across a small gap. A test with one material cannot establish what all materials do.'),
-          q('a-sort', 'real-world', 'Con đưa cùng một nam châm lại gần một kẹp thép và một miếng lá nhôm, từng vật một. Kết quả điển hình dễ thấy là gì?', 'You bring the same magnet close to a steel paper clip and a piece of aluminium foil, one at a time. What typical result can you see?', [
-            option('Kẹp thép bị hút rõ; lá nhôm không bị hút rõ.', 'The steel clip is clearly attracted; the foil shows no obvious attraction.', 'Nhiều loại thép thông thường bị nam châm hút mạnh hơn nhiều so với lá nhôm trong phép thử này.', 'Ordinary steel is attracted much more strongly than aluminium foil in this test.', true),
-            option('Cả hai bị hút mạnh như nhau vì cùng là kim loại.', 'Both are pulled equally hard because both are metals.', '“Kim loại” là tên một nhóm rộng. Hãy kiểm tra từng vật thay vì gộp theo vẻ ngoài.', 'Metal is a broad group. Test the objects individually rather than grouping them by appearance.'),
-            option('Lá nhôm bị hút mạnh hơn vì nó mỏng.', 'The foil is attracted more strongly because it is thin.', 'Độ mỏng không cho biết vật liệu phản ứng mạnh hay yếu với từ trường.', 'Thickness alone does not tell you how a material responds to a magnetic field.')
-          ], 'So sánh các vật bằng phép thử cụ thể. Tên chung “kim loại” chưa đủ để dự đoán mức hút.', 'Compare objects in a direct test. The label “metal” is not enough to predict strong attraction.'),
-          q('a-hike', 'real-world', 'Khi con đặt la bàn áp sát khoá túi có nam châm, kim lệch đi. Con nên làm gì trước khi dò đường?', 'Your compass shifts when it is next to a magnetic bag clasp. What should you do before finding your way?', [
-            option('Đọc ngay vì địa lí phía Bắc không đổi.', 'Read it immediately because geographic north does not move.', 'Hướng địa lí không đổi, nhưng ở đó còn có nguồn từ trường ở gần kim.', 'Geographic north does not move, but there is another field source near the needle.'),
-            option('Dời la bàn xa khoá và nhìn lại khi kim đứng yên.', 'Move the compass away from the clasp and read it once the needle settles.', 'Dời xa giúp giảm ảnh hưởng của nam châm trên khoá.', 'Moving away reduces the influence of the clasp magnet.', true),
-            option('Xoay mặt số tới khi chữ N nằm ở trên màn hình.', 'Turn the dial until N is at the top of your view.', 'Xoay mặt số đổi vị trí chữ, chưa thay thế phép đọc hướng kim đứng yên.', 'Turning the dial moves the label; the needle reading still matters.')
-          ], 'Khi dò hướng, để la bàn xa nam châm và các vật gây nhiễu để kim chủ yếu đáp ứng từ trường Trái Đất.', 'To find a direction, keep a compass clear of magnets and other sources of interference so it responds mainly to Earth’s field.')
+          q('a-fridge', 'real-world', 'Nam châm dính vào cánh tủ lạnh qua một tờ giấy mỏng. Điều chắc chắn nhất con rút ra là gì?', 'A magnet sticks to a fridge door through a sheet of paper. What is the safest conclusion?', [
+            option('Tờ giấy mỏng không chặn được lực từ', 'A thin sheet of paper does not block the magnetic force', 'Nam châm vẫn tác dụng qua một khoảng nhỏ, cũng như xe đồ chơi bị đẩy qua tấm bìa ở bước đầu.', 'The magnet still acts across a small gap, just like the toy cart pushed through card at the start.', true),
+            option('Tờ giấy đã nhiễm từ nên hút cả nam châm', 'The paper has become magnetised and pulls the magnet', 'Giấy không phải vật liệu từ nên không nhiễm từ. Lực là giữa nam châm và cánh tủ bằng thép.', 'Paper is not a magnetic material, so it does not magnetise. The force is between the magnet and the steel door.'),
+            option('Mọi vật bằng kim loại đều hút nam châm qua giấy', 'Every metal object attracts a magnet through paper', 'Chỉ cánh tủ bằng thép được thử. Nhôm hay đồng sẽ không giữ nam châm như vậy.', 'Only a steel door was tested. Aluminium or copper would not hold a magnet like this.')
+          ], 'Nam châm có thể hút thép qua khoảng cách nhỏ. Một phép thử với một vật liệu chưa cho biết điều gì về mọi vật liệu.', 'A magnet can attract steel across a small gap. A test with one material says nothing about all materials.'),
+          q('a-hike', 'real-world', 'Con đặt la bàn sát khoá túi có nam châm, kim lệch đi. Con nên làm gì trước khi dò đường?', 'Your compass shifts when it sits beside a magnetic bag clasp. What should you do before finding your way?', [
+            option('Đọc ngay, vì Bắc địa lí đâu có đổi', 'Read it now, since geographic north does not change', 'Bắc địa lí không đổi, nhưng nam châm ở khoá đang kéo kim lệch khỏi hướng Bắc.', 'North does not change, but the clasp magnet is pulling the needle away from it.'),
+            option('Đem la bàn ra xa khoá rồi đọc khi kim đứng yên', 'Move the compass away from the clasp and read it once the needle settles', 'Ra xa thì từ trường của khoá yếu đi, kim lại chủ yếu theo từ trường Trái Đất.', 'Farther away the clasp\'s field weakens and the needle mostly follows Earth\'s field again.', true),
+            option('Xoay mặt số cho chữ N nằm trên cùng rồi đọc', 'Turn the dial so N is on top, then read it', 'Xoay mặt số chỉ đổi chỗ chữ, kim vẫn bị nam châm kéo lệch.', 'Turning the dial only moves the letters; the needle is still dragged off by the magnet.')
+          ], 'Khi dò hướng, để la bàn xa nam châm và đồ sắt để kim theo từ trường Trái Đất.', 'To find a direction, keep a compass clear of magnets and iron so it follows Earth\'s field.'),
+          { id: 'a-order', type: 'order', kind: 'real-world',
+            prompt: bi('Con muốn nhìn từ phổ của một thanh nam châm. Sắp xếp các việc theo đúng thứ tự.', 'You want to see the filings pattern of a bar magnet. Put the steps in the right order.'),
+            items: [
+              { text: bi('Đặt một tờ bìa phẳng lên thanh nam châm', 'Lay a flat card on the bar magnet') },
+              { text: bi('Rắc đều một lớp mạt sắt mỏng lên tờ bìa', 'Sprinkle a thin, even layer of iron filings on the card') },
+              { text: bi('Gõ nhẹ vào mép tờ bìa vài lần', 'Tap the edge of the card a few times') },
+              { text: bi('Nhìn các đường cong mạt sắt tạo ra giữa hai cực', 'Look at the curves the filings make between the poles') }
+            ],
+            wrongFeedback: bi('Phải có bìa nằm trên nam châm rồi mới rắc mạt sắt, và phải gõ nhẹ để mạt sắt xoay theo từ trường rồi mới quan sát.', 'The card must be on the magnet before the filings go on, and you must tap so the filings can turn with the field before you look.'),
+            explain: bi('Tờ bìa đỡ mạt sắt, gõ nhẹ giúp mạt sắt thắng ma sát để xoay theo từ trường, và hình hiện ra là từ phổ.', 'The card carries the filings, tapping lets them overcome friction and turn with the field, and the pattern that appears is the field pattern.') },
+          q('a-earth', 'real-world', 'Lan nói: "La bàn chỉ Bắc vì Trái Đất là một nam châm lớn." Hùng nói: "Vì cực Bắc hút mọi kim loại, kim cũng là kim loại." Ai gần đúng hơn?', 'Lan says: "A compass points north because the Earth is a big magnet." Hung says: "The north pole attracts every metal, and the needle is metal." Who is closer?', [
+            option('Hùng, vì kim bằng kim loại nên bị cực Bắc hút', 'Hung, because the needle is metal and is drawn to the north pole', 'Nếu cực Bắc hút mọi kim loại thì nó phải hút cả lon nhôm và dây đồng, mà ta đã thấy chúng không bị hút.', 'If the north pole pulled every metal it would pull aluminium cans and copper wire, which we saw are not attracted.'),
+            option('Lan, vì kim là nam châm nhỏ trong từ trường lớn', 'Lan, because the needle is a small magnet in a big field', 'Kim la bàn là một nam châm nhỏ quay tự do; từ trường Trái Đất làm nó xoay về hướng Bắc–Nam.', 'A compass needle is a small free magnet; Earth\'s field turns it north–south.', true),
+            option('Cả hai sai, vì kim tự quay theo hướng Mặt Trời mọc', 'Both are wrong, because the needle turns by itself towards the sunrise', 'Kim vẫn chỉ Bắc ở trong nhà và ban đêm, không liên quan đến Mặt Trời.', 'The needle still points north indoors and at night, so the Sun is not the cause.')
+          ], 'Kim la bàn là một nam châm nhỏ; từ trường Trái Đất làm nó xoay chỉ hướng Bắc–Nam.', 'The needle is a small magnet; Earth\'s field turns it to point north–south.'),
+          q('a-safe', 'real-world', 'Nam châm tròn nhỏ rất mạnh bán làm đồ chơi hoặc đồ dùng. Cách dùng nào an toàn?', 'Small, very strong round magnets are sold as toys and gadgets. Which use is safe?', [
+            option('Cho em bé chơi vì nam châm không có điện nên không nguy hiểm', 'Let a baby play with them, since a magnet carries no electricity and is harmless', 'Nuốt nhiều viên nam châm có thể làm chúng hút nhau qua thành ruột và gây tổn thương nặng.', 'Swallowing several can make them pull together through the gut wall and cause serious harm.'),
+            option('Dán lên lưng điện thoại cho chắc, gần thẻ ngân hàng', 'Stick one on the back of a phone beside a bank card', 'Nam châm mạnh có thể làm hỏng dải từ của thẻ và làm la bàn trong điện thoại chỉ sai hướng.', 'A strong magnet can damage a card\'s magnetic strip and send a phone\'s compass in the wrong direction.'),
+            option('Cất trong hộp, xa thẻ từ, điện thoại và tầm tay trẻ nhỏ', 'Store in a box, away from cards, phones and small children', 'Cất riêng tránh được cả hai nguy cơ: trẻ nhỏ nuốt phải và nam châm làm hỏng thẻ, la bàn.', 'Keeping them apart avoids both hazards: small children swallowing them, and damage to cards and compasses.', true)
+          ], 'Nam châm mạnh nên cất riêng, xa thẻ có dải từ, điện thoại và trẻ nhỏ.', 'Keep strong magnets stored apart, away from magnetic-strip cards, phones and small children.')
         ],
-        mission: bi('Dùng một nam châm tủ lạnh loại lớn và một chiếc kẹp thép. Đặt kẹp trên bàn, thử qua một tờ giấy rồi chồng thêm giấy để so sánh. Giữ nguyên nam châm, kẹp và cách đặt. Làm cùng người lớn nếu có em nhỏ ở gần.', 'Use one large fridge magnet and a steel paper clip. Put the clip on a table, try with one sheet of paper, then add more sheets to compare. Keep the magnet, clip and arrangement the same. Work with an adult if small children are nearby.')
+        mission: bi('Đi quanh nhà với một nam châm tủ lạnh. Chọn 8 vật, đoán trước vật nào bị hút rồi mới thử và ghi vào bảng hút / không hút. Tìm một vật làm con bất ngờ. Giữ nam châm cách xa điện thoại và thẻ ngân hàng, không cho em nhỏ ngậm.', 'Walk round your home with a fridge magnet. Pick 8 objects, predict which will be attracted before testing, and record them in an attract / no-attract table. Find one that surprises you. Keep the magnet away from phones and bank cards, and do not let small children put it in their mouths.')
       },
       review: {
         cards: [
-          card('r-like', 'Đặt N đối diện N thì lực hướng ra sao?', 'What happens with N facing N?', 'Hai thanh đẩy nhau. S đối diện S cũng vậy.', 'The bars repel. S facing S behaves the same way.'),
-          card('r-unlike', 'Đặt N đối diện S thì lực hướng ra sao?', 'What happens with N facing S?', 'Hai thanh hút nhau.', 'The bars attract.'),
-          card('r-gap', 'Muốn thử ảnh hưởng của khoảng cách, con cần giữ nguyên gì?', 'What should stay fixed when testing how the gap changes the force?', 'Dùng cùng hai thanh và giữ nguyên hai đầu đối diện.', 'Use the same bars and keep the same ends facing.'),
-          card('r-probe', 'Đầu N của kim la bàn đứng yên cho biết gì?', 'What does the N end of a settled compass show?', 'Nó chỉ hướng từ trường tại chỗ đặt kim.', 'It shows the direction of the field where it sits.'),
-          card('r-line', 'Ngoài thanh nam châm, đường sức từ đi theo chiều nào?', 'Which way do field lines run outside a bar magnet?', 'Chúng đi ra từ N và đi vào S.', 'They leave N and enter S.'),
-          card('r-metal', 'Mọi kim loại có bị nam châm hút rõ không? Cho ví dụ.', 'Are all metals noticeably attracted to a magnet? Give an example.', 'Không. Một nam châm thường hút kẹp thép rõ, còn lá nhôm thì không.', 'No. An ordinary magnet can clearly attract a steel clip, while foil shows no obvious attraction.'),
-          card('r-earth', 'Vì sao để la bàn xa một chiếc khoá có nam châm khi tìm hướng?', 'Why keep a compass away from a magnetic clasp when finding a direction?', 'Nam châm trên khoá có thể làm kim lệch khỏi hướng chỉ bởi từ trường Trái Đất.', 'The clasp magnet can deflect the needle away from the direction it shows in Earth’s field.'),
-          card('r-distance', 'Nam châm có cần chạm vào kẹp thép mới hút được kẹp không?', 'Must a magnet touch a steel clip to attract it?', 'Không. Con có thể quan sát lực hút qua một khoảng nhỏ, chẳng hạn qua một tờ giấy.', 'No. Attraction can act across a small gap, such as through a sheet of paper.')
+          card('r-poles', 'Hai nam châm đặt N đối diện N, rồi N đối diện S. Lực khác nhau thế nào?', 'Two magnets face N to N, then N to S. How does the force differ?', 'N–N (cùng tên) đẩy nhau; N–S (khác tên) hút nhau. S–S cũng đẩy.', 'N–N (like) repels; N–S (unlike) attracts. S–S also repels.'),
+          card('r-break', 'Bẻ đôi một thanh nam châm thì được gì?', 'What do you get by breaking a magnet in two?', 'Hai nam châm nhỏ, mỗi cái có đủ cực N và cực S. Không tách riêng được một cực.', 'Two smaller magnets, each with both N and S. A pole cannot be separated on its own.'),
+          card('r-metal', 'Nam châm có hút mọi kim loại không? Cho ví dụ.', 'Does a magnet attract every metal? Give an example.', 'Không. Hút rõ sắt, thép, niken, cobalt (kẹp thép bị hút); nhôm và đồng thì không.', 'No. Iron, steel, nickel, cobalt are attracted (a steel clip is); aluminium and copper are not.'),
+          card('r-induce', 'Vì sao một kẹp thép chạm nam châm lại hút được kẹp khác?', 'Why can a steel clip touching a magnet pick up another clip?', 'Nó bị nhiễm từ, tạm thời thành nam châm yếu; kéo nam châm ra thì mất.', 'It is magnetised and becomes a weak temporary magnet; it fades when the magnet is removed.'),
+          card('r-field', 'Đầu N của kim la bàn đứng yên cho ta biết gì?', 'What does the N end of a settled compass needle tell you?', 'Hướng của từ trường tại chỗ đặt kim.', 'The direction of the magnetic field where the needle sits.'),
+          card('r-lines', 'Đường sức từ ngoài thanh nam châm đi theo chiều nào, mau hay thưa nói lên điều gì?', 'Which way do field lines run outside a bar magnet, and what does their spacing tell you?', 'Đi ra từ N, vào S. Mau là từ trường mạnh (gần cực), thưa là yếu (xa).', 'Out of N, into S. Close together means strong (near poles), spread out means weak (far).'),
+          card('r-filings', 'Làm sao thấy được hình dạng của từ trường bằng mạt sắt?', 'How can iron filings show the shape of a field?', 'Rắc mạt sắt lên bìa đặt trên nam châm, gõ nhẹ: mạt sắt xoay theo từ trường, tạo từ phổ.', 'Sprinkle filings on card over a magnet and tap: they turn with the field and make the pattern.'),
+          card('r-earth', 'Vì sao la bàn chỉ hướng Bắc?', 'Why does a compass point north?', 'Kim là nam châm nhỏ; Trái Đất như nam châm khổng lồ nên từ trường của nó xoay kim về Bắc–Nam.', 'The needle is a small magnet; the Earth acts like a giant magnet and its field turns the needle north–south.'),
+          card('r-hike', 'Vì sao khi dò hướng phải để la bàn xa nam châm và đồ sắt?', 'Why keep a compass away from magnets and iron when finding direction?', 'Từ trường Trái Đất yếu; nam châm gần kim át được nó và làm kim lệch khỏi hướng Bắc.', 'Earth\'s field is weak; a magnet near the needle overpowers it and pulls the needle off north.'),
+          card('r-next', 'Dòng điện chạy trong dây có tạo ra từ trường không? (nối sang bài sau)', 'Does a current in a wire make a magnetic field? (link to the next lesson)', 'Có: đặt la bàn gần dây có dòng, kim lệch. Quấn dây quanh lõi sắt non ta được nam châm điện.', 'Yes: a compass near a live wire turns. Wind the wire round a soft iron core for an electromagnet.')
         ]
       }
     }

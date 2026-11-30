@@ -33,7 +33,7 @@ test('lesson and manifest (with the proposed row) validate cleanly', () => {
 
 test('explore task ids match the ids the bench widget ticks', () => {
   const tasks = KL.lessons['p7-electromagnet'].steps.explore.tasks.map((t) => t.id).sort();
-  assert.equal(json(tasks), json(['cells', 'core', 'flip', 'off', 'turns']));
+  assert.equal(json(tasks), json(['cells', 'core', 'current', 'oersted', 'turns']));
 });
 
 test('switch open: no strength, no clips, compass back to north', () => {
@@ -42,8 +42,9 @@ test('switch open: no strength, no clips, compass back to north', () => {
     assert.equal(m.clips(turns, cells, core, false), 0);
     assert.equal(m.isMagnetic(false), false);
   })));
-  assert.equal(m.needle(false, false), 90);
-  assert.equal(m.needle(true, false), 90);
+  assert.equal(m.wireStrength(3, false), 0);
+  assert.equal(m.needle(0, false), 90);
+  assert.equal(m.needle(0, true), 90);
 });
 
 test('strength grows with turns and with cells (same wire convention)', () => {
@@ -75,11 +76,55 @@ test('clips stay within 1..12 for every slider-reachable on-state', () => {
   assert.equal(m.clips(80, 3, 'iron', true), m.CLIP_MAX);
 });
 
-test('reversing the battery swaps the poles and the compass needle', () => {
+test('reversing the battery swaps the poles and the side the needle turns to', () => {
   assert.equal(json(m.poles(false)), json({ left: 'S', right: 'N' }));
   assert.equal(json(m.poles(true)), json({ left: 'N', right: 'S' }));
-  assert.equal(m.needle(false, true), 0);
-  assert.equal(m.needle(true, true), 180);
+  const s = m.strength(40, 2, 'iron', true);
+  assert.ok(m.needle(s, false) < 90);
+  assert.ok(m.needle(s, true) > 90);
+  assert.ok(Math.abs((90 - m.needle(s, false)) - (m.needle(s, true) - 90)) < 1e-9);
+});
+
+test('needle deflection grows with strength but stays under 90 degrees (weak field: small turn, not a full turn)', () => {
+  const weak = m.deflection(m.strength(20, 1, 'air', true));
+  const mid = m.deflection(m.strength(20, 1, 'iron', true));
+  const strong = m.deflection(m.strength(80, 3, 'iron', true));
+  assert.ok(weak < 10, 'air core, 20 turns, 1 cell: needle barely moves, got ' + weak);
+  assert.ok(weak < mid && mid < strong && strong < 90);
+  assert.ok(strong > 75);
+  assert.equal(m.deflection(0), 0);
+});
+
+test('a straight wire already turns the needle, more with more cells, and has no clips to show', () => {
+  assert.ok(m.deflection(m.wireStrength(1, true), true) > 15);
+  assert.ok(m.deflection(m.wireStrength(3, true), true) > m.deflection(m.wireStrength(1, true), true));
+  assert.ok(m.needle(m.wireStrength(1, true), false, true) < 75);
+});
+
+test('any coil (even without a core) is stronger than a straight wire on the same cells; an iron core is much stronger', () => {
+  for (let c = 1; c <= 3; c++) {
+    for (let t = 20; t <= 80; t += 10) {
+      assert.ok(m.strength(t, c, 'air', true) > m.wireStrength(c, true));
+      assert.ok(m.strength(t, c, 'iron', true) >= 5 * m.strength(t, c, 'wood', true));
+    }
+  }
+});
+
+test('heat gauge rises while the switch is closed (faster with more cells) and falls when open, always within 0..1', () => {
+  let a = 0, b = 0;
+  for (let i = 0; i < 20; i++) { a = m.heatStep(a, true, 1, 0.1); b = m.heatStep(b, true, 3, 0.1); }
+  assert.ok(b > a && a > 0 && b <= 1);
+  let c = b;
+  for (let i = 0; i < 100; i++) c = m.heatStep(c, false, 3, 0.1);
+  assert.equal(c, 0);
+  for (let i = 0; i < 200; i++) c = m.heatStep(c, true, 3, 0.1);
+  assert.equal(c, 1);
+});
+
+test('lesson does not teach the right-hand grip rule and warns about short circuits', () => {
+  const text = JSON.stringify(KL.lessons['p7-electromagnet']);
+  assert.ok(!/nắm tay phải|right-hand/i.test(text));
+  assert.ok(/nóng/.test(text) && /vài giây/.test(text));
 });
 
 test('sliders clamp to the allowed grid', () => {

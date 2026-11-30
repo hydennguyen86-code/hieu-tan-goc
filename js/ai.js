@@ -27,7 +27,9 @@
     settings: function () { var s = read(KEY, {}), out = {}; Object.keys(DEFAULTS).forEach(function (k) { out[k] = s[k] === undefined ? DEFAULTS[k] : s[k]; }); return out; },
     save: function (patch) { var s = ai.settings(); Object.keys(patch).forEach(function (k) { if (k in DEFAULTS) s[k] = patch[k]; }); return write(KEY, s); },
     clearKey: function () { ai.save({ key: '' }); try { be().removeItem(CACHE); be().removeItem('kl.ai.child'); } catch (e) { /* ignore */ } },
-    configured: function () { return !!ai.settings().key; },
+    /** Hosted family mode: the Claude key lives in a text file on the server and calls go through /api/ai. */
+    hosted: function () { return !!(KL.family && KL.family.hosted); },
+    configured: function () { return ai.hosted() ? !!KL.family.ai : !!ai.settings().key; },
     /** "sk-ant-...abcd" style display; the full key is never rendered back. */
     maskedKey: function () { var k = ai.settings().key; return k ? k.slice(0, 7) + '…' + k.slice(-4) : ''; },
 
@@ -41,6 +43,7 @@
     /** Low-level call. opts: { system, user, maxTokens, cacheKey?, noCount? }. Resolves to the text. Rejects with err.bi (friendly, bilingual). */
     call: function (opts) {
       var s = ai.settings(), f = ai.fetch || root.fetch;
+      if (ai.hosted()) return ai._callServer(opts, f);
       if (!s.key) return Promise.reject(fail('nokey', 'Chưa có API key.', 'No API key set.'));
       if (!f) return Promise.reject(fail('nofetch', 'Trình duyệt này không gọi được mạng.', 'This browser cannot make network calls.'));
       var u = ai.usage();
@@ -70,6 +73,31 @@
         throw fail('network', 'Không kết nối được tới máy chủ AI. Kiểm tra mạng. Nếu đang mở app bằng cách bấm đúp file, hãy thử mở bằng start.command (macOS) hoặc start.bat (Windows).',
           'Could not reach the AI server. Check the internet. If you opened the app by double-clicking the file, try start.command (macOS) or start.bat (Windows).');
       });
+    },
+
+    _callServer: function (opts, f) {
+      var s = ai.settings(), u = ai.usage(), token = KL.family.anyToken();
+      if (!KL.family.ai) return Promise.reject(fail('nokey', 'Chưa có API key trên máy chủ. Dán key vào file API-KEY.txt rồi tải lại trang.', 'No API key on the server yet. Paste it into API-KEY.txt and reload.'));
+      if (!token) return Promise.reject(fail('auth', 'Cần nhập mã PIN trước.', 'Enter a PIN first.'));
+      if (opts.cacheKey && u.items[opts.cacheKey]) return Promise.resolve(u.items[opts.cacheKey].text);
+      if (u.count >= s.dailyLimit) return Promise.reject(fail('limit', 'Hôm nay đã dùng hết ' + s.dailyLimit + ' lượt gọi AI. Mai thử lại nhé.', 'Today\'s limit of ' + s.dailyLimit + ' AI calls is used up. Try again tomorrow.'));
+      u.count++; write(CACHE, u);
+      return f('/api/ai', { method: 'POST', cache: 'no-store', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ system: opts.system, user: opts.user, max_tokens: Math.min(1000, opts.maxTokens || 700) }) })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (j) {
+            if (res.ok && typeof j.text === 'string') {
+              if (opts.cacheKey) { var c = ai.usage(); c.items[opts.cacheKey] = { text: j.text, t: KL.now().toISOString() }; write(CACHE, c); }
+              return j.text;
+            }
+            if (j.error === 'nokey') throw fail('nokey', 'Chưa có API key trên máy chủ. Dán key vào file API-KEY.txt.', 'No API key on the server yet.');
+            if (j.error === 'auth') throw fail('auth', 'API key trong file API-KEY.txt không đúng hoặc hết hạn.', 'The API key in API-KEY.txt is wrong or expired.');
+            if (res.status === 429 || j.error === 'rate' || j.error === 'limit') throw fail('rate', 'AI đang bận hoặc đã dùng hết lượt hôm nay. Thử lại sau.', 'The AI is busy or today\'s calls are used up. Try later.');
+            if (res.status === 401) throw fail('auth', 'Cần nhập lại mã PIN.', 'Enter the PIN again.');
+            throw fail('http', 'Máy chủ AI trả lỗi ' + res.status + '.', 'The AI server returned error ' + res.status + '.');
+          });
+        }, function () { throw fail('net', 'Không kết nối được máy chủ.', 'Cannot reach the server.'); });
     },
 
     /** The AI's friendly note for the child lives under its own key so the result cache can never evict it. */

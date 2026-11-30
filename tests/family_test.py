@@ -1,0 +1,188 @@
+"""Family mode: PIN file, sign-in, sessions, progress scope and the server-held Claude key."""
+import http.client
+import importlib.util
+import io
+import json
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("serve_learning", ROOT / "serve-learning.py")
+origin = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(origin)
+family = origin.family
+ORIGIN = "https://learn.example.com"
+PINS = "# comment\nKali | 7 | 1111\nSoda | lớp 3 | 2222\nBố mẹ | bố mẹ | 9999\n"
+
+
+class Clock:
+    def __init__(self):
+        self.now = 1_000_000.0
+
+    def __call__(self):
+        return self.now
+
+
+class FakeOpener:
+    def __init__(self, reply=None, error=None):
+        self.reply, self.error, self.requests = reply, error, []
+
+    def open(self, request, timeout):
+        self.requests.append(request)
+        if self.error:
+            raise self.error
+        body = io.BytesIO(json.dumps(self.reply).encode())
+        body.__enter__ = lambda: body
+        body.__exit__ = lambda *a: False
+        return body
+
+
+class FamilyMode(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        base = Path(self.dir.name)
+        self.pin_file, self.key_file, self.state = base / "MA-PIN.txt", base / "API-KEY.txt", base / "state"
+        self.pin_file.write_text(PINS, encoding="utf-8")
+        self.key_file.write_text(family.KEY_TEMPLATE, encoding="utf-8")
+        self.clock = Clock()
+        self.fam = family.Family(self.pin_file, self.key_file, self.state, clock=self.clock)
+        self.server = SimpleNamespace(relay=None, family=self.fam, public_origin=ORIGIN, app_root=ROOT,
+                                      analysis_lock=threading.Lock(), model=None, providers={})
+
+    def request(self, method, path, headers=None, body=None):
+        headers = dict(headers or {})
+        raw = (body if isinstance(body, str) else json.dumps(body) if body is not None else "").encode()
+        headers.setdefault("Host", "learn.example.com")
+        if method in ("POST", "PUT"):
+            headers.setdefault("Origin", ORIGIN)
+        if raw:
+            headers.setdefault("Content-Length", str(len(raw)))
+            headers.setdefault("Content-Type", "application/json")
+        lines = "".join(f"{k}: {v}\r\n" for k, v in headers.items())
+        stream = io.BytesIO(f"{method} {path} HTTP/1.1\r\n{lines}\r\n".encode() + raw)
+        out = io.BytesIO()
+        origin.LearningHandler(SimpleNamespace(makefile=lambda *_: stream, settimeout=lambda *_: None, sendall=out.write),
+                               ("127.0.0.1", 1), self.server)
+        out.seek(0)
+        response = http.client.HTTPResponse(SimpleNamespace(makefile=lambda *_: out), method=method)
+        response.begin()
+        data = response.read()
+        return response.status, (json.loads(data) if data and data[:1] in b"{[" else data)
+
+    def login(self, who, pin):
+        status, body = self.request("POST", "/api/login", body={"who": who, "pin": pin})
+        self.assertEqual(status, 200, body)
+        return {"Authorization": "Bearer " + body["token"]}
+
+    def empty_progress(self, pid, revision=0):
+        profile = {field: cls() for field, cls in origin.PROFILE_FIELDS.items()}
+        return {"revision": revision, "profile": profile, "summary": {"id": pid, "target": 3, "days": {}}}
+
+    def test_pin_file_parsing_and_stable_ids(self):
+        people, problems = family.parse_pins(PINS + "Bad line\nAn | 5 | 1234\nBé | 3 | 12\n")
+        self.assertEqual(len(problems), 3)
+        self.assertEqual({p["name"]: p["grade"] for p in people.values()}, {"Kali": 7, "Soda": 3, "Bố mẹ": None})
+        self.assertEqual(self.fam.learners(), [{"id": "p7", "name": "Kali", "grade": 7}, {"id": "p3", "name": "Soda", "grade": 3}])
+        self.pin_file.write_text(PINS + "Minh Anh | 7 | 3333\n", encoding="utf-8")
+        self.fam._mtime = None
+        self.assertEqual(self.fam.learners()[-1], {"id": "u1", "name": "Minh Anh", "grade": 7})
+        again = family.Family(self.pin_file, self.key_file, self.state)
+        self.assertEqual(again.learners()[-1]["id"], "u1", "a new friend keeps the same id after restart")
+
+    def test_create_files_never_overwrites(self):
+        base = Path(self.dir.name) / "new"
+        created = family.create_files(base / "MA-PIN.txt", base / "API-KEY.txt")
+        self.assertEqual(len(created), 2)
+        people, problems = family.parse_pins((base / "MA-PIN.txt").read_text(encoding="utf-8"))
+        self.assertEqual((problems, len({p["pin"] for p in people.values()})), ([], 3))
+        self.assertEqual((base / "MA-PIN.txt").stat().st_mode & 0o777, 0o600)
+        self.assertEqual(family.create_files(base / "MA-PIN.txt", base / "API-KEY.txt"), [])
+
+    def test_public_roster_has_no_pins(self):
+        status, body = self.request("GET", "/api/family")
+        self.assertEqual(status, 200)
+        self.assertEqual(body, {"learners": self.fam.learners(), "ai": False})
+        self.assertNotIn("1111", json.dumps(body))
+
+    def test_login_wrong_pin_lockout_and_origin(self):
+        self.assertEqual(self.request("POST", "/api/login", body={"who": "p7", "pin": "1111"},
+                                      headers={"Origin": "https://evil.example"})[0], 403)
+        self.assertEqual(self.request("POST", "/api/login", body={"who": "zz", "pin": "1111"})[0], 404)
+        for _ in range(family.MAX_FAILS):
+            self.assertEqual(self.request("POST", "/api/login", body={"who": "p7", "pin": "0000"})[0], 401)
+        status, body = self.request("POST", "/api/login", body={"who": "p7", "pin": "1111"})
+        self.assertEqual(status, 423, "the right PIN is refused while locked")
+        self.clock.now += family.LOCK_SECONDS + 1
+        self.login("p7", "1111")
+        self.assertEqual(self.request("POST", "/api/login", body={"who": "p3", "pin": 2222})[0], 401, "PIN must be text")
+
+    def test_progress_scope(self):
+        kali, soda, parent = self.login("p7", "1111"), self.login("p3", "2222"), self.login("parent", "9999")
+        self.assertEqual(self.request("GET", "/api/progress/p7")[0], 401)
+        self.assertEqual(self.request("PUT", "/api/progress/p7", soda, self.empty_progress("p7"))[0], 401)
+        self.assertEqual(self.request("PUT", "/api/progress/p7", parent, self.empty_progress("p7"))[0], 401)
+        self.assertEqual(self.request("PUT", "/api/progress/p7", kali, self.empty_progress("p7"))[0], 200)
+        self.assertEqual(self.request("PUT", "/api/progress/p7", kali, self.empty_progress("p7"))[0], 200)
+        changed = self.empty_progress("p7")
+        changed["profile"]["lessons"]["p7-friction"] = {"stepsDone": ["hook"]}
+        self.assertEqual(self.request("PUT", "/api/progress/p7", kali, changed)[0], 409)
+        changed["revision"] = 1
+        self.assertEqual(self.request("PUT", "/api/progress/p7", kali, changed)[0], 200)
+        self.assertEqual(self.request("GET", "/api/progress/p7", soda)[0], 401, "children cannot read each other")
+        status, body = self.request("GET", "/api/progress/p7", parent)
+        self.assertEqual((status, body["revision"], body["profile"]["lessons"]), (200, 2, {"p7-friction": {"stepsDone": ["hook"]}}))
+        self.assertEqual(self.request("GET", "/api/progress/parent", parent)[0], 404)
+        medal = self.empty_progress("p3")
+        medal["summary"]["days"] = {"2026-11-29": {"steps": 1, "reviews": 0, "lessons": 1, "answers": 3, "medals": ["p7-friction"]}}
+        self.assertEqual(self.request("PUT", "/api/progress/p3", soda, medal)[0], 400, "grade-3 learner cannot claim a grade-7 medal")
+        self.assertEqual(self.request("GET", "/api/gold", soda)[0], 401)
+        status, body = self.request("GET", "/api/gold", parent)
+        self.assertEqual((status, [p["grade"] for p in body["profiles"]]), (200, [7]))
+
+    def test_changing_or_removing_a_pin_signs_out_that_person_only(self):
+        kali, soda = self.login("p7", "1111"), self.login("p3", "2222")
+        self.pin_file.write_text(PINS.replace("1111", "4444"), encoding="utf-8")
+        self.fam._mtime = None
+        self.assertEqual(self.request("GET", "/api/progress/p7", kali)[0], 401)
+        self.assertEqual(self.request("GET", "/api/progress/p3", soda)[0], 200)
+        self.pin_file.write_text(PINS.replace("Soda | lớp 3 | 2222\n", ""), encoding="utf-8")
+        self.fam._mtime = None
+        self.assertEqual(self.request("GET", "/api/progress/p3", soda)[0], 401)
+
+    def test_new_friend_signs_in_and_syncs(self):
+        self.pin_file.write_text(PINS + "Bin | 3 | 5555\n", encoding="utf-8")
+        self.fam._mtime = None
+        status, body = self.request("POST", "/api/login", body={"who": "u1", "pin": "5555"})
+        self.assertEqual(status, 200)
+        bin_ = {"Authorization": "Bearer " + body["token"]}
+        self.assertEqual(self.request("PUT", "/api/progress/u1", bin_, self.empty_progress("u1"))[0], 200)
+
+    def test_ai_uses_server_key_and_needs_a_session(self):
+        kali = self.login("p7", "1111")
+        ask = {"system": "s", "user": "u", "max_tokens": 50}
+        self.assertEqual(self.request("POST", "/api/ai", body=ask)[0], 401)
+        status, body = self.request("POST", "/api/ai", kali, ask)
+        self.assertEqual((status, body), (503, {"error": "nokey"}))
+        self.key_file.write_text(family.KEY_TEMPLATE + "sk-ant-api03-" + "x" * 40 + "\n", encoding="utf-8")
+        self.assertEqual(self.request("GET", "/api/family")[1]["ai"], True)
+        self.assertEqual(self.request("POST", "/api/ai", kali, {**ask, "max_tokens": 5000})[0], 400)
+        opener = FakeOpener({"content": [{"type": "text", "text": "OK"}]})
+        status, body = self.fam.ai_call("s", "u", 50, opener=opener)
+        self.assertEqual((status, body), (200, {"text": "OK"}))
+        sent = opener.requests[0]
+        self.assertEqual(sent.get_header("X-api-key"), "sk-ant-api03-" + "x" * 40)
+        self.assertEqual(json.loads(sent.data)["model"], family.AI_MODEL)
+        self.fam.ai_count = family.AI_DAILY_LIMIT
+        self.assertEqual(self.fam.ai_call("s", "u", 50, opener=opener)[0], 429)
+
+    def test_static_files_still_served(self):
+        self.assertEqual(self.request("GET", "/")[0], 200)
+        self.assertEqual(self.request("GET", "/family.py")[0], 404, "server code is never served")
+
+
+if __name__ == "__main__":
+    unittest.main()

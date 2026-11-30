@@ -1,0 +1,149 @@
+/* Hosted family mode (served over https by serve-learning.py --family).
+ * - The list of learners comes from the server (/api/family): names and grades only, never PINs.
+ * - Each learner enters their own PIN once per device; the device then keeps a session token for that learner.
+ * - The Parents page asks the parent PIN on every visit; the parent session also lets this browser receive a
+ *   read-only copy of every learner's progress.
+ * - Tokens live under their own localStorage key, never in the progress document or its backups.
+ * Opened from file:// nothing here changes: the app keeps its offline, per-computer behaviour.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  var KEY = 'kl.family.v1';
+  var fam = KL.family = { hosted: false, ai: false, learners: [] };
+
+  function read() { try { return JSON.parse(root.localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function write(v) { try { root.localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+  fam.token = function (who) { var s = read().sessions || {}; return typeof s[who] === 'string' ? s[who] : null; };
+  fam.forget = function (who) { var d = read(); if (d.sessions) { delete d.sessions[who]; write(d); } };
+  fam.needsPin = function (pid) { return fam.hosted && !fam.token(pid); };
+
+  function rosterOf(list) {
+    return list.map(function (l) { return { id: l.id, name: l.name, grade: l.grade, avatar: l.grade === 3 ? 'star' : 'rocket' }; });
+  }
+
+  /** Called once before the store loads. Resolves when the roster is known (server, else the last cached copy). */
+  fam.init = function () {
+    if (root.location.protocol !== 'https:' || !root.fetch) return Promise.resolve();
+    var controller = new AbortController(), timer = root.setTimeout(function () { controller.abort(); }, 3500);
+    return root.fetch('/api/family', { cache: 'no-store', credentials: 'same-origin', signal: controller.signal })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (body) {
+        if (!body || !Array.isArray(body.learners) || !body.learners.length) throw new Error('roster');
+        var d = read(); d.roster = body.learners; d.ai = !!body.ai; write(d);
+        return body;
+      })
+      .catch(function () { var d = read(); return d.roster ? { learners: d.roster, ai: d.ai, offline: true } : null; })
+      .then(function (body) {
+        root.clearTimeout(timer);
+        if (!body) return;
+        fam.hosted = true; fam.ai = !!body.ai; fam.learners = body.learners;
+        KL.store.roster = rosterOf(body.learners);
+        KL.store.rosterNames = true;
+      });
+  };
+
+  /** Resolves { ok:true } or { ok:false, code:'wrong'|'locked'|'offline'|'unknown', left?, minutes? }. */
+  fam.login = function (who, pin) {
+    return root.fetch('/api/login', { method: 'POST', cache: 'no-store', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ who: who, pin: String(pin) }) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (body) {
+          if (r.ok && typeof body.token === 'string') {
+            var d = read(); d.sessions = d.sessions || {}; d.sessions[who] = body.token; write(d);
+            return { ok: true };
+          }
+          if (r.status === 401) return { ok: false, code: 'wrong', left: body.left };
+          if (r.status === 423) return { ok: false, code: 'locked', minutes: Math.max(1, Math.ceil((body.seconds || 60) / 60)) };
+          if (r.status === 404) return { ok: false, code: 'unknown' };
+          return { ok: false, code: 'offline' };
+        });
+      }, function () { return { ok: false, code: 'offline' }; });
+  };
+
+  /** Any session this device holds, preferring the active learner (used for AI calls through the server). */
+  fam.anyToken = function () {
+    var p = KL.store && KL.store.active();
+    return (p && fam.token(p.id)) || fam.token('parent') || Object.keys(read().sessions || {}).map(fam.token).filter(Boolean)[0] || null;
+  };
+
+  var ui, h, bi;
+  function lazy() { ui = KL.ui; h = ui.h; bi = ui.bi; }
+  function msgFor(res) {
+    if (res.code === 'wrong') return { vi: 'Sai mã PIN.' + (res.left ? ' Còn ' + res.left + ' lần thử.' : ''), en: 'Wrong PIN.' + (res.left ? ' ' + res.left + ' tries left.' : '') };
+    if (res.code === 'locked') return { vi: 'Nhập sai nhiều lần. Thử lại sau ' + res.minutes + ' phút.', en: 'Too many tries. Try again in ' + res.minutes + ' min.' };
+    if (res.code === 'unknown') return { vi: 'Tên này không còn trong danh sách. Tải lại trang.', en: 'This name is no longer listed. Reload the page.' };
+    return { vi: 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.', en: 'Cannot reach the server. Check the connection and try again.' };
+  }
+
+  /** A PIN card. who: learner id or 'parent'. onDone runs after a successful sign-in. */
+  fam.pinCard = function (main, who, title, onDone, onBack) {
+    lazy();
+    var input = h('input.text-input.pin-input', { type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: 6,
+      'aria-label': 'PIN', 'data-role': 'family-pin' });
+    var msg = h('div', { 'aria-live': 'polite' });
+    var busy = false;
+    function submit(ev) {
+      if (ev) ev.preventDefault();
+      if (busy) return;
+      if (!/^\d{4,6}$/.test(input.value)) { ui.clear(msg).appendChild(h('div.fb.fb-no', null, bi({ vi: 'Mã PIN gồm 4 đến 6 chữ số.', en: 'The PIN has 4 to 6 digits.' }))); return; }
+      busy = true;
+      fam.login(who, input.value).then(function (res) {
+        busy = false;
+        if (res.ok) { onDone(); return; }
+        input.value = '';
+        ui.clear(msg).appendChild(h('div.fb.fb-no', { 'data-pin-error': res.code }, bi(msgFor(res))));
+        input.focus();
+      });
+    }
+    var form = h('form.card.center-col.gate', { 'data-view': 'family-pin', 'data-who': who, onsubmit: submit }, [
+      ui.icon('lock', 40), h('h1', { text: title }),
+      bi({ vi: 'Nhập mã PIN (chỉ cần một lần trên máy này).', en: 'Enter the PIN (only once on this device).' }, 'p'),
+      input, msg,
+      h('div.row', null, [
+        h('button.btn.btn-primary', { type: 'submit', 'data-act': 'family-pin-go' }, bi({ vi: 'Vào', en: 'Enter' }, 'span')),
+        onBack ? h('button.btn', { type: 'button', onclick: onBack }, bi({ vi: 'Quay lại', en: 'Back' }, 'span')) : null
+      ])
+    ]);
+    ui.clear(main).appendChild(form);
+    root.setTimeout(function () { input.focus(); }, 0);
+  };
+
+  function hook() {
+    lazy();
+    var V = KL.views;
+    var pick = V.pickProfile;
+    V.pickProfile = function (p, main) {
+      if (!fam.needsPin(p.id)) { pick(p, main); return; }
+      fam.pinCard(main, p.id, p.name, function () {
+        KL.store.setActive(p.id);
+        Promise.resolve(KL.goldSync && KL.goldSync.onOpen()).then(function () { root.location.hash = '#/home'; KL.app.route(); });
+      }, function () { KL.app.route(); });
+    };
+    var profiles = V.profiles;
+    V.profiles = function (main) {
+      profiles(main);
+      if (!fam.hosted) return;
+      var col = main.querySelector('.center-col') || main;
+      col.appendChild(h('div.row.family-parent', null, h('button.btn', { type: 'button', 'data-act': 'family-parent', onclick: function () {
+        fam.pinCard(main, 'parent', KL.i18n.plain({ vi: 'Bố mẹ', en: 'Parents' }), function () {
+          fam.parentFresh = true;
+          if (!KL.store.active()) KL.store.setActive(KL.store.profiles()[0].id);
+          root.location.hash = '#/parent';
+        }, function () { KL.app.route(); });
+      } }, [ui.icon('parent', 18), bi({ vi: 'Bố mẹ', en: 'Parents' }, 'span')])));
+    };
+    var parent = V.parent;
+    V.parent = function (main) {
+      if (!fam.hosted) { parent(main); return; }
+      function open() {
+        V.parentUnlock();
+        Promise.resolve(KL.goldSync && KL.goldSync.mirror()).then(function () { ui.clear(main); parent(main); });
+      }
+      if (fam.parentFresh || (V.parentIsOpen && V.parentIsOpen())) { fam.parentFresh = false; if (V.parentIsOpen && V.parentIsOpen()) parent(main); else open(); return; }
+      fam.pinCard(main, 'parent', KL.i18n.plain({ vi: 'Bố mẹ', en: 'Parents' }), open, function () { root.history.back(); });
+    };
+  }
+  fam.hook = hook;
+})(typeof window !== 'undefined' ? window : globalThis);

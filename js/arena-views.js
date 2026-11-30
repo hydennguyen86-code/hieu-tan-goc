@@ -33,7 +33,7 @@
       h('div.card-head', null, [ui.icon('star', 24), bi(t('weekBoard'), 'h2')]),
       bi(t('weekFair'), 'p', 'muted small'),
       h('div.board', null, board.map(function (row, i) {
-        var bar = h('span.board-bar'); bar.style.width = (row.total > 0 ? Math.max(4, Math.round(100 * row.total / top)) : 0) + '%'; bar.style.background = row.id === 'p7' ? '#2563eb' : '#ea580c';
+        var bar = h('span.board-bar'); bar.style.width = (row.total > 0 ? Math.max(4, Math.round(100 * row.total / top)) : 0) + '%'; bar.style.background = (KL.store.profile(row.id) || {}).grade !== 3 ? '#2563eb' : '#ea580c';
         return h('div.board-row' + (row.id === p.id ? '.board-me' : ''), { 'data-board': row.id, 'data-total': row.total }, [
           h('span.board-rank', { text: String(i + 1) }), views.avatar(state.profiles[row.id], 22),
           h('span.board-name', null, [h('strong', { text: row.name }), bi(t('grade', { n: row.grade }), 'span', 'chip'), row.source === 'code' ? bi(t('fromCode'), 'span', 'chip chip-plain') : null]),
@@ -102,13 +102,17 @@
     });
     return h('section.card', { 'data-view': 'parent-ai' }, [
       h('div.card-head', null, bi(t('aiTitle'), 'h2')),
-      bi(t('aiIntro'), 'p'), h('div.fb.fb-info', null, [ui.icon('lock', 20), bi(t('aiWarn'))]),
-      h('div.row', null, [h('label', { text: 'API key' }), key, h('label', { text: 'Model' }), model]),
+      bi(t('aiIntro'), 'p'),
+      A.hosted() ? h('div.fb.' + (A.configured() ? 'fb-ok' : 'fb-info'), { 'data-ai-server': A.configured() ? 'ready' : 'missing' }, [ui.icon('lock', 20), bi(A.configured()
+        ? { vi: 'API key Claude đã có trên máy chủ (file API-KEY.txt). Key không bao giờ gửi về trình duyệt.', en: 'The Claude API key is on the server (API-KEY.txt). It is never sent to the browser.' }
+        : { vi: 'Chưa có API key. Trên máy chủ, mở file API-KEY.txt trong thư mục Smartlearn, dán key, lưu, rồi tải lại trang này.', en: 'No API key yet. On the server, open API-KEY.txt in the Smartlearn folder, paste the key, save, then reload this page.' })])
+        : h('div.fb.fb-info', null, [ui.icon('lock', 20), bi(t('aiWarn'))]),
+      A.hosted() ? null : h('div.row', null, [h('label', { text: 'API key' }), key, h('label', { text: 'Model' }), model]),
       h('label.switch', null, [grade, bi(t('aiExplainOpt'))]),
       h('div.row', null, [
-        ui.button(t('save'), { kind: 'primary', act: 'ai-save', onClick: function () { var patch = { model: model.value.trim() || A.DEFAULTS.model, gradeExplain: grade.checked }; if (key.value.trim()) patch.key = key.value.trim(); A.save(patch); rerender(); } }),
+        A.hosted() ? null : ui.button(t('save'), { kind: 'primary', act: 'ai-save', onClick: function () { var patch = { model: model.value.trim() || A.DEFAULTS.model, gradeExplain: grade.checked }; if (key.value.trim()) patch.key = key.value.trim(); A.save(patch); rerender(); } }),
         ui.button(t('aiTest'), { act: 'ai-test', disabled: !A.configured(), onClick: function () { say(true, t('aiTesting')); A.testConnection().then(function () { say(true, t('aiOk')); }, function (e) { say(false, e.bi || { vi: String(e.message), en: String(e.message) }); }); } }),
-        ui.button(t('aiDelete'), { kind: 'danger', act: 'ai-delete', disabled: !A.configured(), onClick: function () { A.clearKey(); rerender(); } }),
+        A.hosted() ? null : ui.button(t('aiDelete'), { kind: 'danger', act: 'ai-delete', disabled: !A.configured(), onClick: function () { A.clearKey(); rerender(); } }),
         h('span.muted.small', { 'data-ai-usage': '1', text: A.configured() ? A.usage().count + '/' + s.dailyLimit : '' })
       ]), msg,
       bi(t('aiAnalysis'), 'h3'), results

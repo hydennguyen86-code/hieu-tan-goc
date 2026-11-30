@@ -80,13 +80,13 @@
 
   KL.registerLesson({
     id: 'm3-fractions',
-    version: 1,
+    version: 2,
     minutes: 18,
     summary: q('Hai cái bánh bằng nhau: cắt 2 phần hay 4 phần thì phần nào to hơn? Hiểu “một phần mấy” từ cái bánh.', 'Two equal cakes: is a piece bigger when cut in 2 or in 4? Understand “one of equal parts” from a cake.'),
 
     terms: [
       { vi: 'phần bằng nhau', en: 'equal parts' },
-      { vi: 'một phần hai', en: 'one half', note: q('viết 1/2', 'written 1/2') },
+      { vi: 'một phần hai (một nửa)', en: 'one half', note: q('viết 1/2', 'written 1/2') },
       { vi: 'một phần ba', en: 'one third', note: q('viết 1/3', 'written 1/3') },
       { vi: 'một phần tư', en: 'one quarter', note: q('viết 1/4', 'written 1/4') },
       { vi: 'một phần năm', en: 'one fifth' },
@@ -111,7 +111,7 @@
 
     steps: {
       hook: {
-        scenario: q('Mai và Nam có hai cái bánh to bằng nhau. Mai cắt bánh của mình thành 2 phần bằng nhau. Nam cắt bánh của mình thành 4 phần bằng nhau. Mỗi bạn lấy một phần.', 'Mai and Nam have two cakes of the same size. Mai cuts her cake into 2 equal pieces. Nam cuts his into 4 equal pieces. Each takes one piece.'),
+        scenario: q('Mai và Nam có hai cái bánh to bằng nhau. Mai cắt bánh thành 2 phần bằng nhau.\nNam cắt bánh thành 4 phần bằng nhau. Mỗi bạn lấy một phần.', 'Mai and Nam have two cakes of the same size. Mai cuts her cake into 2 equal pieces.\nNam cuts his into 4 equal pieces. Each takes one piece.'),
         prompt: q('Phần của ai to hơn?', 'Whose piece is bigger?'),
         options: [
           { text: q('Của Nam, vì 4 lớn hơn 2', 'Nam’s, because 4 is bigger than 2') },
@@ -119,7 +119,7 @@
           { text: q('To bằng nhau', 'The same size') }
         ],
         answer: 1,
-        reveal: q('Phần của Mai to hơn. Cắt thành ít phần thì mỗi phần to. Cắt thành nhiều phần thì mỗi phần bé. Hôm nay con sẽ tự thấy điều đó.', 'Mai’s piece is bigger. Fewer pieces means each piece is big. More pieces means each piece is small. Today you will see it yourself.')
+        reveal: q('Phần của Mai to hơn. Cắt ít phần thì mỗi phần to.\nCắt nhiều phần thì mỗi phần bé. Hôm nay con sẽ tự thấy.', 'Mai’s piece is bigger. Fewer pieces means each piece is big.\nMore pieces means each piece is small. Today you will see it yourself.')
       },
 
       explore: {
@@ -134,7 +134,7 @@
         phet: {
           sim: 'fractions-intro', locale: 'vi',
           title: q('Phân số: phần giới thiệu', 'Fractions: Intro'),
-          task: q('Chọn mẫu số (số phần bằng nhau) rồi bấm vào các ô để tô. Thử xem 1/2 và 1/4 khác nhau thế nào.', 'Pick how many equal parts, then click the cells to fill them. See how 1/2 and 1/4 differ.')
+          task: q('Chọn chia 2 phần, tô đúng 1 ô. Rồi chọn chia 4 phần, tô đúng 1 ô. Ô nào bé hơn?', 'Choose 2 parts and colour exactly 1 cell. Then choose 4 parts and colour exactly 1 cell. Which cell is smaller?')
         }
       },
 
@@ -145,23 +145,23 @@
             alt: q('Thanh trên chia 3 phần bằng nhau, phần đầu tô màu: một phần ba. Thanh dưới chia 3 phần to nhỏ khác nhau: không phải một phần ba.', 'Top bar cut in 3 equal pieces, first one coloured: one third. Bottom bar cut in 3 unequal pieces: not one third.'),
             caption: q('Phải bằng nhau mới gọi là một phần ba.', 'Pieces must be equal to be called one third.') },
           { type: 'chain', title: q('Vì sao các phần phải bằng nhau?', 'Why must the pieces be equal?'), items: [
-            q('Nếu cắt 3 phần to nhỏ khác nhau, ai lấy phần to sẽ được nhiều hơn.', 'If we cut 3 pieces of different sizes, whoever takes the big piece gets more.'),
-            q('Khi đó tên “một phần ba” không cho ta biết phần ấy to bao nhiêu.', 'Then the name “one third” does not tell us how big the piece is.'),
-            q('Khi 3 phần bằng nhau, phần nào cũng to như nhau. Gọi tên “một phần ba” là rõ ràng và công bằng.', 'When the 3 pieces are equal, every piece is the same size. The name “one third” is clear and fair.')
+            q('Cắt 3 phần to nhỏ khác nhau thì ai lấy phần to sẽ được nhiều hơn.', 'If we cut 3 pieces of different sizes, whoever takes the big piece gets more.'),
+            q('Khi đó tên “một phần ba” không cho con biết phần ấy to bao nhiêu.', 'Then the name “one third” does not tell you how big the piece is.'),
+            q('Khi 3 phần bằng nhau, phần nào cũng to như nhau. Chia đều thì ai cũng được bằng nhau.', 'When the 3 pieces are equal, every piece is the same size. Shared equally, everyone gets the same.')
           ] },
           { type: 'check', question: { id: 'c-equal', type: 'mcq',
             prompt: q('Bánh cắt 3 phần: một phần to, hai phần bé. Phần to có là “một phần ba” không?', 'A cake is cut in 3 pieces: one big, two small. Is the big piece “one third”?'),
             options: [
               { text: q('Không, vì các phần không bằng nhau', 'No, because the pieces are not equal'), correct: true, feedback: q('Đúng! Phải bằng nhau mới gọi là một phần ba.', 'Yes! The pieces must be equal to say one third.') },
-              { text: q('Có, vì có 3 phần', 'Yes, because there are 3 pieces'), feedback: q('Có 3 phần chưa đủ. Con thử ở máy: cắt “Không bằng nhau” rồi chạm một phần, máy không gọi tên.', 'Having 3 pieces is not enough. In the lab, cut “Not equal” and tap a piece: it has no name.') },
-              { text: q('Có, vì nó là phần to nhất', 'Yes, because it is the biggest'), feedback: q('Phần to nhất lại càng không bằng một phần ba. Cả ba phần phải to bằng nhau.', 'The biggest piece is even less likely to be one third. All three must be the same size.') }
+              { text: q('Có, vì cái bánh được cắt thành 3 phần', 'Yes, because the cake is cut in 3 pieces'), feedback: q('Có 3 phần chưa đủ. Con thử ở máy: cắt “Không bằng nhau” rồi chạm một phần, máy không gọi tên.', 'Having 3 pieces is not enough. In the lab, cut “Not equal” and tap a piece: it has no name.') },
+              { text: q('Có, vì nó là phần to nhất', 'Yes, because it is the biggest'), feedback: q('Phần to nhất to hơn một phần ba. Ba phần phải to bằng nhau mới gọi là một phần ba.', 'The biggest piece is bigger than one third. All three pieces must be the same size to say one third.') }
             ],
             explain: q('Một phần mấy chỉ có khi các phần bằng nhau.', 'A unit fraction exists only when the pieces are equal.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Số lớn hơn thì phần to hơn.”** Sai! 1/4 có số 4 lớn hơn 2, nhưng phần 1/4 lại bé hơn phần 1/2. Số dưới cho biết cắt thành **mấy phần**, không phải phần to cỡ nào.', '**“A bigger number means a bigger piece.”** Wrong! 1/4 has a bigger number than 1/2, but a 1/4 piece is smaller than a 1/2 piece. The bottom number tells **how many pieces**, not how big they are.') },
+          { type: 'callout', kind: 'myth', text: q('**“Số lớn hơn thì phần to hơn.”** Sai! Số 4 lớn hơn số 2, nhưng 1/4 bé hơn 1/2.\nSố dưới gạch cho biết cắt **mấy phần**, không cho biết phần to hay bé.', '**“A bigger number means a bigger piece.”** Wrong! 4 is bigger than 2, but 1/4 is smaller than 1/2.\nThe bottom number tells **how many pieces**, not how big they are.') },
           { type: 'chain', title: q('Vì sao nhiều phần hơn thì mỗi phần bé hơn?', 'Why are pieces smaller when there are more of them?'), items: [
-            q('Cái bánh chỉ có một cái, to như nhau.', 'The cake is one cake, always the same size.'),
-            q('Cắt thành nhiều phần thì cái bánh phải được chia ra cho nhiều phần hơn.', 'More pieces means the same cake is shared among more pieces.'),
-            q('Mỗi phần nhận được ít bánh hơn. Vậy mỗi phần bé hơn.', 'Each piece gets less cake. So each piece is smaller.'),
+            q('Cái bánh chỉ có một cái.', 'There is only one cake.'),
+            q('Cắt càng nhiều phần thì mỗi phần được càng ít bánh.', 'The more pieces we cut, the less cake each piece gets.'),
+            q('Vậy mỗi phần bé hơn.', 'So each piece is smaller.'),
             q('Vì vậy 1/2 > 1/3 > 1/4 > 1/8.', 'So 1/2 > 1/3 > 1/4 > 1/8.')
           ] },
           { type: 'figure', svg: figMore,
@@ -220,10 +220,10 @@
             prompt: q('Lan cắt bánh thành 3 phần: một phần to, hai phần bé bằng nhau. Lan lấy phần to nhất và nói: “Tớ lấy một phần ba cái bánh.” Lan sai ở đâu?', 'Lan cuts a cake into 3 pieces: one big and two equal small ones. She takes the biggest piece and says: “I take one third of the cake.” What is wrong?'),
             options: [
               { text: q('Các phần không bằng nhau nên không gọi là một phần ba', 'The pieces are not equal, so it is not one third'), correct: true, feedback: q('Đúng! Phải cắt 3 phần bằng nhau.', 'Yes! The 3 pieces must be equal.') },
-              { text: q('Lan phải cắt 4 phần', 'Lan must cut 4 pieces'), feedback: q('Số phần là 3 thì tên là “ba”. Chỗ sai là các phần to nhỏ khác nhau.', 'With 3 pieces the name is “third”. What is wrong is that the pieces differ in size.') },
-              { text: q('Lan không sai gì cả', 'Nothing is wrong'), feedback: q('Các phần to nhỏ khác nhau. Con thử so phần to nhất với một phần của cách cắt 3 phần bằng nhau xem.', 'The pieces differ in size. Compare the biggest piece with one piece of an equal 3-way cut.') }
+              { text: q('Lan phải lấy phần bé nhất mới là một phần ba', 'Lan must take the smallest piece to get one third'), feedback: q('Phần bé nhất cũng không phải một phần ba, vì ba phần không bằng nhau. Chỗ sai là các phần to nhỏ khác nhau.', 'The smallest piece is not one third either, because the three pieces are not equal. What is wrong is that the pieces differ in size.') },
+              { text: q('Lan không sai: có 3 phần, lấy một phần là một phần ba', 'Lan is right: 3 pieces, take one, that is one third'), feedback: q('Các phần to nhỏ khác nhau. Con thử so phần to nhất với một phần của cách cắt 3 phần bằng nhau xem.', 'The pieces differ in size. Compare the biggest piece with one piece of an equal 3-way cut.') }
             ],
-            explain: q('“Bằng nhau” là điều kiện bắt buộc.', '“Equal” is a must.') },
+            explain: q('Phải chia bằng nhau mới gọi được “một phần ba”.', 'The pieces must be equal to say “one third”.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Nam cắt bánh thành 4 phần bằng nhau. Nếu cắt thành 8 phần bằng nhau thì mỗi phần thế nào?', 'Nam cuts a cake into 4 equal pieces. If he cuts 8 equal pieces instead, each piece is...'),
@@ -302,11 +302,11 @@
           { id: 'a-size', type: 'mcq', kind: 'what-if',
             prompt: q('Mai có một cái bánh TO, Nam có một cái bánh BÉ. Mỗi bạn ăn một nửa cái bánh của mình. Ai ăn nhiều bánh hơn?', 'Mai has a BIG cake and Nam has a SMALL cake. Each eats half of their own cake. Who eats more cake?'),
             options: [
-              { text: q('Mai, vì một nửa của bánh to thì to hơn', 'Mai, because half of a big cake is bigger'), correct: true, feedback: q('Đúng! “Một nửa” phụ thuộc vào cái bánh gốc. Cái gốc to thì một nửa cũng to.', 'Yes! “Half” depends on the whole. A big whole has a big half.') },
+              { text: q('Mai, vì nửa bánh to thì to hơn', 'Mai, because half of a big cake is bigger'), correct: true, feedback: q('Đúng! Bánh to thì một nửa cũng to. Bánh bé thì một nửa cũng bé.', 'Yes! A big cake has a big half. A small cake has a small half.') },
               { text: q('Bằng nhau, vì cùng là một nửa', 'The same, because both are half'), feedback: q('Cùng là 1/2 nhưng hai cái bánh to nhỏ khác nhau. Con thử vẽ hai cái bánh đó rồi tô một nửa mỗi cái xem.', 'Both are 1/2 but the cakes differ in size. Try drawing both cakes and colouring half of each.') },
               { text: q('Nam, vì bánh bé nên dễ ăn hết', 'Nam, because a small cake is easy to finish'), feedback: q('Nam ăn một nửa bánh bé, được ít hơn một nửa bánh to.', 'Nam eats half of a small cake, which is less than half of a big cake.') }
             ],
-            explain: q('Chỉ nhìn phân số thì chưa biết miếng nào to hơn nếu hai cái bánh khác cỡ. Muốn so bằng phân số, hai cái bánh gốc phải bằng nhau.', 'If the cakes differ in size, the fractions alone do not tell which piece is bigger. To compare by fraction, the wholes must be equal.') },
+            explain: q('Bánh to và bánh bé thì nửa bánh cũng khác nhau. Muốn so, hai cái bánh phải to bằng nhau.', 'Half of a big cake is not the same as half of a small cake. To compare, the two cakes must be the same size.') },
 
           { id: 'a-group', type: 'mcq', kind: 'real-world',
             prompt: q('18 cái kẹo chia đều cho 3 bạn. Mỗi bạn được 1/3 số kẹo. Đó là mấy cái kẹo?', '18 candies are shared equally among 3 friends. Each gets 1/3 of them. How many candies is that?'),
@@ -337,7 +337,7 @@
           { id: 'link-div', front: q('Một phần mấy của một nhóm nối với phép tính nào?', 'Which operation connects to one part of a group?'),
             back: q('Phép chia. 1/4 của 8 = 8 : 4.', 'Division. 1/4 of 8 = 8 ÷ 4.') },
           { id: 'whole', front: q('Nửa cái bánh to và nửa cái bánh bé có bằng nhau không?', 'Are half of a big cake and half of a small cake equal?'),
-            back: q('Không. Bánh khác cỡ thì chỉ nhìn phân số chưa biết miếng nào to hơn; phải biết cỡ hai cái bánh gốc.', 'No. With different-sized cakes the fractions alone do not tell which piece is bigger; you need the size of both wholes.') }
+            back: q('Không. Bánh to và bánh bé thì nửa bánh cũng khác nhau. Muốn so, hai bánh phải to bằng nhau.', 'No. Half of a big cake and half of a small cake are different. To compare, the cakes must be the same size.') }
         ]
       }
     }

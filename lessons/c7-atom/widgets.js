@@ -100,8 +100,8 @@
 
     host.appendChild(svg); host.appendChild(rows); host.appendChild(readout); host.appendChild(msg);
     host.appendChild(h('div.wk-controls', null, [presets]));
-    host.appendChild(bi({ vi: 'Hình không theo tỉ lệ: hạt nhân thật nhỏ hơn nguyên tử hàng chục nghìn lần. Electron thật không chạy trên vòng tròn; các vòng chỉ cho biết electron thuộc lớp nào.',
-      en: 'Not to scale: a real nucleus is tens of thousands of times smaller than the atom. Real electrons do not run along circles; the rings only show which shell each electron belongs to.' }, 'p', 'muted'));
+    host.appendChild(bi({ vi: 'Hình không theo tỉ lệ: hạt nhân thật nhỏ hơn nguyên tử khoảng 100 000 lần. Electron thật không chạy trên vòng tròn; các vòng chỉ cho biết electron thuộc lớp nào.',
+      en: 'Not to scale: a real nucleus is roughly 100,000 times smaller than the atom. Real electrons do not run along circles; the rings only show which shell each electron belongs to.' }, 'p', 'muted'));
 
     var history = [];
     function act(kind, d) {

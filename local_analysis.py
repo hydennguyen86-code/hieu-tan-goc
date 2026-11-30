@@ -23,7 +23,7 @@ def recent_summary(records, today):
     for profile in records["profiles"]:
         days = [row for key, row in profile["days"].items() if first <= key <= last]
         profiles.append({
-            "grade": int(profile["id"][1:]),
+            "grade": profile.get("grade") or int(profile["id"][1:]),
             "daysWithActivity": sum(bool(row["medals"] or any(row[field] for field in
                                     ("steps", "reviews", "lessons", "answers"))) for row in days),
             "goldMedals": sum(len(row["medals"]) for row in days),

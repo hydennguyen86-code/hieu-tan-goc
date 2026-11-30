@@ -63,6 +63,7 @@
   function labels(vi, en, tag, cls) { return bi({ vi: vi, en: en }, tag, cls); }
 
   function panel() {
+    if (KL.family && KL.family.hosted) return null;   // hosted family mode: PINs replace the token form
     var settings = config();
     var result = h('div.gold-sync-result');
     var status = h('p.small', { role: 'status' });
@@ -121,6 +122,7 @@
         if (id !== fetchId) return;
         draw(data);
         message('Đã tải tổng kết.', 'Summary loaded.');
+        mirror().then(function (changed) { if (changed && id === fetchId && /^#\/parent/.test(root.location.hash)) KL.app.route(); });
       }).catch(function () {
         if (id === fetchId) message('Chưa tải được tổng kết. Kiểm tra Tailscale, máy nhận và mã Bố mẹ.', 'Could not load the summary. Check Tailscale, the relay Mac and the parent token.');
       });
@@ -218,6 +220,10 @@
   }
 
   function connected() {
+    if (KL.family && KL.family.hosted) {
+      var active = KL.store.state && KL.store.active(), token = active && KL.family.token(active.id);
+      return token ? { origin: root.location.origin, profile: active.id, kidToken: token } : null;
+    }
     var settings = config();
     return root.location.protocol === 'https:' && settings.origin === root.location.origin &&
       settings.kidToken && profiles.includes(settings.profile) ? settings : null;
@@ -228,7 +234,7 @@
     sync: ['Đang đồng bộ…', 'Syncing…'],
     saved: ['Tiến độ đã đồng bộ.', 'Progress is synced.'],
     offline: ['Đã giữ trên máy. App sẽ đồng bộ lại khi có mạng.', 'Saved here. The app will sync again when online.'],
-    auth: ['Kiểm tra mã thiết bị trong trang Bố mẹ.', 'Check the device token in the parent page.'],
+    auth: ['Cần nhập lại mã PIN trên máy này.', 'Enter the PIN again on this device.'],
     conflict: ['Hai máy có tiến độ khác nhau. App đã giữ cả hai bản.', 'Both devices have different progress. Both copies were kept.'],
     newer: ['Có tiến độ mới trên máy chủ. Về Trang chủ để nhận.', 'New progress is available. Return home to receive it.']
   };
@@ -314,6 +320,11 @@
         paint('saved');
       } catch (error) {
         paint(error.message === 'HTTP 409' ? 'conflict' : error.message === 'HTTP 401' || error.message === 'HTTP 404' ? 'auth' : 'offline');
+        if (error.message === 'HTTP 401' && KL.family && KL.family.hosted) {
+          KL.family.forget(profileId);   // PIN changed or removed on the server: ask for it again
+          var active = KL.store.active();
+          if (active && active.id === profileId) root.location.hash = '#/';
+        }
       }
     })().finally(function () {
       inProgress = null;
@@ -384,7 +395,58 @@
   });
   root.setInterval(function () { if (!root.document.hidden && connected()) scheduleProgress(0); }, 12000);
 
-  KL.goldSync = { panel: panel, onOpen: function () { return syncProgress({ boot: true }); } };
+  /* ----- Parent view: a browser holding the parent token receives a read-only copy of the children's progress, so the
+   * skills chart, mistake list and AI analysis on the Parents page describe what the children did on THEIR devices.
+   * The profile this browser itself reports (child token) is left to syncProgress. Nothing is ever uploaded here. ----- */
+  var mirrorKey = KEY + '.mirror.backup', mirroring = null;
+  function mirrorTargets() {
+    if (KL.family && KL.family.hosted) {
+      var parentToken = KL.family.token('parent');
+      if (!parentToken || !KL.store.state) return null;
+      return { settings: { origin: root.location.origin, parentToken: parentToken },
+        ids: KL.store.profiles().map(function (p) { return p.id; }).filter(function (id) { return !KL.family.token(id); }) };
+    }
+    var settings = config();
+    if (root.location.protocol !== 'https:' || settings.origin !== root.location.origin || !settings.parentToken) return null;
+    return { settings: settings, ids: profiles.filter(function (id) { return !(settings.kidToken && settings.profile === id); }) };
+  }
+  function mirror(boot) {
+    var plan = mirrorTargets();
+    if (!plan || !KL.store.state) return Promise.resolve(false);
+    if (mirroring) return mirroring;
+    var storage = root.localStorage;
+    mirroring = Promise.all(plan.ids.map(function (id) {
+      return request(plan.settings.origin, '/api/progress/' + id, plan.settings.parentToken, null, false, boot)
+        .then(function (remote) { return { id: id, remote: remote }; }, function (error) {
+          if (error.message === 'HTTP 401' && KL.family && KL.family.hosted) KL.family.forget('parent');
+          return null;
+        });
+    })).then(function (rows) {
+      var now = mirrorTargets();
+      if (!now || now.settings.parentToken !== plan.settings.parentToken) return false;
+      var state = JSON.parse(KL.store.exportJSON()), changed = false, hadLocal = false;
+      rows.forEach(function (row) {
+        if (!row || !row.remote.profile || now.ids.indexOf(row.id) < 0) return;
+        var local = profileData(KL.store.profile(row.id));
+        if (JSON.stringify(local) === JSON.stringify(profileData(row.remote.profile))) return;
+        if (hasLearning(local)) hadLocal = true;
+        Object.assign(state.profiles[row.id], profileData(row.remote.profile));
+        changed = true;
+      });
+      if (!changed) return false;
+      var next = KL.store.normalize(state);
+      if (hadLocal && !storage.getItem(mirrorKey)) storage.setItem(mirrorKey, KL.store.exportJSON());
+      next.updatedAt = KL.store.state.updatedAt;
+      storage.setItem(KL.store.KEY, JSON.stringify(next));
+      KL.store.state = next;
+      return true;
+    }).catch(function () { return false; }).finally(function () { mirroring = null; });
+    return mirroring;
+  }
+
+  KL.goldSync = { panel: panel, mirror: mirror, onOpen: function () {
+    return syncProgress({ boot: true }).then(function () { return mirror(true); });
+  } };
   KL.store.onChange(schedule);
   root.addEventListener('online', schedule);
   root.addEventListener('pageshow', schedule);

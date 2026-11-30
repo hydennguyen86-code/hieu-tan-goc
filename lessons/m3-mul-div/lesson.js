@@ -27,7 +27,7 @@
 
   /* Figure: 13 candies in bags of 4 -> 3 bags and 1 left */
   var figRemain = (function () {
-    var s = '<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="270" fill="#f8fafc"/>', i, j;
+    var s = '<svg viewBox="0 0 640 296" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="296" fill="#f8fafc"/>', i, j;
     for (i = 0; i < 3; i++) {
       s += box(30 + i * 140, 30, 124, 100, '#fde68a', '#b45309', 18);
       for (j = 0; j < 4; j++) s += candy(62 + i * 140 + (j % 2) * 56, 62 + Math.floor(j / 2) * 40, false);
@@ -53,7 +53,7 @@
 
   /* Figure (apply): 13 children, 4 cars of 4 seats */
   var figCars = (function () {
-    var s = '<svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="230" fill="#f8fafc"/>', i, j, n = 0;
+    var s = '<svg viewBox="0 0 640 256" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="256" fill="#f8fafc"/>', i, j, n = 0;
     for (i = 0; i < 4; i++) {
       s += box(24 + i * 152, 30, 136, 96, '#dbeafe', '#1d4ed8', 16);
       for (j = 0; j < 4; j++) { if (n < 13) { s += dot(52 + i * 152 + j * 28, 78, '#fdba74', '#9a3412', 10); n++; } else s += '<circle cx="' + (52 + i * 152 + j * 28) + '" cy="78" r="10" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 4"/>'; }
@@ -68,18 +68,16 @@
 
   KL.registerLesson({
     id: 'm3-mul-div',
-    version: 1,
+    version: 2,
     minutes: 18,
     summary: q('Vì sao 13 bạn đi xe 4 chỗ lại cần 4 xe chứ không phải 3? Cùng tìm hiểu nhân, chia và số dư.', 'Why do 13 children in 4-seat cars need 4 cars, not 3? Let\'s explore multiplying, dividing and remainders.'),
 
     terms: [
       { vi: 'phép nhân', en: 'multiplication', note: q('gộp các nhóm bằng nhau', 'joining equal groups') },
-      { vi: 'số bị chia', en: 'dividend', note: q('số đem chia', 'the number being divided') },
       { vi: 'số chia', en: 'divisor', note: q('số ta chia cho', 'the number we divide by') },
       { vi: 'mảng (hàng và cột)', en: 'array (rows and columns)' },
       { vi: 'phép chia', en: 'division' },
       { vi: 'chia đều', en: 'sharing equally' },
-      { vi: 'thương', en: 'quotient', note: q('kết quả của phép chia', 'the answer to a division') },
       { vi: 'số dư', en: 'remainder', note: q('phần còn lại không đủ chia thêm', 'what is left and cannot be shared again') },
       { vi: 'chia hết', en: 'divides exactly', note: q('số dư bằng 0', 'the remainder is 0') }
     ],
@@ -106,10 +104,10 @@
         options: [
           { text: q('3 xe', '3 cars') },
           { text: q('4 xe', '4 cars') },
-          { text: q('9 xe', '9 cars') }
+          { text: q('3 xe, mỗi xe cho 1 bạn ngồi chen', '3 cars, one child squeezes into each') }
         ],
         answer: 1,
-        reveal: q('Cần 4 xe. 3 xe chỉ chở được 12 bạn. Còn 1 bạn nữa nên phải thêm một xe. Cái “1 bạn còn lại” ấy gọi là số dư. Hôm nay con sẽ hiểu vì sao.', 'You need 4 cars. 3 cars carry only 12 children. One child is still waiting, so we need one more car. That “one left over” is called the remainder. Today you will see why.')
+        reveal: q('Cần 4 xe. 3 xe chỉ chở được 12 bạn. Xe 4 chỗ không chở được 5 bạn.\nCòn 1 bạn nữa nên phải thêm một xe. Bạn còn lại ấy gọi là số dư.', 'You need 4 cars. 3 cars carry only 12 children. A 4-seat car cannot carry 5.\nOne child is still waiting, so we need one more car. That child is the remainder.')
       },
 
       explore: {
@@ -130,15 +128,15 @@
 
       why: {
         blocks: [
-          { type: 'text', text: q('**Phép nhân** là gộp các nhóm **bằng nhau**. 3 × 4 nghĩa là **3 được lấy 4 lần**: 3 + 3 + 3 + 3. Tức là có 4 nhóm, mỗi nhóm 3. (Sách của con đọc như vậy.)', '**Multiplication** is joining **equal** groups. 3 × 4 means **3 taken 4 times**: 3 + 3 + 3 + 3. That is 4 groups with 3 in each. (This is how your school books read it.)') },
+          { type: 'text', text: q('**Phép nhân** là gộp các nhóm **bằng nhau**. 3 × 4 nghĩa là **3 được lấy 4 lần**: 3 + 3 + 3 + 3.\nTức là có 4 nhóm, mỗi nhóm 3.', '**Multiplication** is joining **equal** groups. 3 × 4 means **3 taken 4 times**: 3 + 3 + 3 + 3. That is 4 groups with 3 in each. (This is how your school books read it.)') },
           { type: 'figure', svg: figArray,
             alt: q('Hai mảng chấm. Bên trái 3 hàng, mỗi hàng 4 chấm. Bên phải là mảng xoay lại: 4 hàng, mỗi hàng 3 chấm. Cả hai đều có 12 chấm.', 'Two dot arrays. Left: 3 rows of 4 dots. Right: the turned array, 4 rows of 3 dots. Both have 12 dots.'),
             caption: q('Xoay mảng: vẫn là 12 chấm.', 'Turn the array: still 12 dots.') },
           { type: 'chain', title: q('Vì sao 4 × 3 bằng 3 × 4?', 'Why is 4 × 3 equal to 3 × 4?'), items: [
             q('Có 3 hàng, mỗi hàng 4 chấm: 4 được lấy 3 lần, viết là 4 × 3. Ta đếm được 12 chấm.', 'There are 3 rows of 4 dots: 4 taken 3 times, written 4 × 3. We can count 12 dots.'),
-            q('Xoay mảng một phần tư vòng. Hàng thành cột, cột thành hàng.', 'Turn the array a quarter turn. Rows become columns and columns become rows.'),
+            q('Xoay mảng cho nằm ngang thành nằm dọc. Hàng thành cột, cột thành hàng.', 'Turn the array so it lies the other way. Rows become columns and columns become rows.'),
             q('Giờ là 4 hàng, mỗi hàng 3 chấm: 3 được lấy 4 lần, viết là 3 × 4. Ta chỉ xoay, không thêm không bớt chấm nào.', 'Now it is 4 rows of 3 dots: 3 taken 4 times, written 3 × 4. We only turned it. No dot was added or taken away.'),
-            q('Vậy 4 × 3 = 3 × 4 = 12. Con nhớ được một nửa bảng nhân rồi đấy!', 'So 4 × 3 = 3 × 4 = 12. That is half of the times table already!')
+            q('Vậy 4 × 3 = 3 × 4 = 12. Đổi chỗ giúp con nhớ ít phép nhân hơn.', 'So 4 × 3 = 3 × 4 = 12. Swapping helps you remember fewer multiplications.')
           ] },
           { type: 'check', question: { id: 'c-turn', type: 'mcq',
             prompt: q('Có 5 hàng ghế, mỗi hàng 2 ghế. Xoay lại thành 2 hàng, mỗi hàng 5 ghế. Số ghế thế nào?', 'There are 5 rows of 2 chairs. Turn it into 2 rows of 5 chairs. What happens to the number of chairs?'),
@@ -148,7 +146,7 @@
               { text: q('Ít hơn 10 ghế', 'Fewer than 10 chairs'), feedback: q('Không ghế nào biến mất. Ta chỉ đổi cách xếp.', 'No chair disappeared. We only changed how they are arranged.') }
             ],
             explain: q('Đổi chỗ hai số trong phép nhân thì kết quả không đổi.', 'Swapping the two numbers in a multiplication does not change the answer.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Nhân luôn làm số to lên.”** Gần đúng, nhưng nhớ hai ngoại lệ: 5 × 1 vẫn là 5, và 5 × 0 là 0. Nhân là gộp nhóm bằng nhau, không phải lúc nào cũng “to lên”.', '**“Multiplying always makes a number bigger.”** Nearly, but remember two exceptions: 5 × 1 is still 5, and 5 × 0 is 0. Multiplying is joining equal groups, not always “getting bigger”.') },
+          { type: 'callout', kind: 'myth', text: q('**“Nhân luôn làm số to lên.”** Gần đúng, nhưng có hai trường hợp đặc biệt: 5 × 1 vẫn là 5, và 5 × 0 là 0.\nNhân là gộp nhóm bằng nhau, không phải lúc nào cũng “to lên”.', '**“Multiplying always makes a number bigger.”** Nearly, but there are two special cases: 5 × 1 is still 5, and 5 × 0 is 0.\nMultiplying is joining equal groups, not always “getting bigger”.') },
           { type: 'chain', title: q('Chia có hai nghĩa', 'Division has two meanings'), items: [
             q('**Chia đều**: 12 kẹo chia cho 3 bạn. Mỗi bạn được mấy cái? Ta chia từng vòng, mỗi bạn một cái.', '**Sharing equally**: 12 candies shared among 3 friends. How many each? We share round by round, one candy per friend.'),
             q('**Chia theo nhóm**: 12 kẹo, mỗi túi 3 cái. Được mấy túi? Ta xếp đầy từng túi.', '**Making groups**: 12 candies, 3 in each bag. How many bags? We fill one bag after another.'),
@@ -169,11 +167,11 @@
             prompt: q('Một bạn nói: “17 : 5 = 2 dư 7”. Có đúng không?', 'A friend says: “17 ÷ 5 = 2 remainder 7”. Is that right?'),
             options: [
               { text: q('Sai, vì 7 lớn hơn 5, còn chia thêm được', 'Wrong, because 7 is bigger than 5 so we can share more'), correct: true, feedback: q('Đúng! Còn 7 thì chia thêm một vòng nữa được: 17 : 5 = 3 dư 2.', 'Yes! With 7 left we can do one more round: 17 ÷ 5 = 3 remainder 2.') },
-              { text: q('Đúng, vì 5 × 2 + 7 = 17', 'Right, because 5 × 2 + 7 = 17'), feedback: q('Phép cộng đúng, nhưng số dư 7 còn đủ cho một vòng nữa. Số dư phải bé hơn 5.', 'The adding is correct, but 7 left is enough for another round. The remainder must be less than 5.') },
-              { text: q('Sai, vì số dư phải là 0', 'Wrong, because a remainder must be 0'), feedback: q('Số dư không phải lúc nào cũng 0. Nó chỉ cần bé hơn số chia.', 'A remainder is not always 0. It only needs to be less than the divisor.') }
+              { text: q('Đúng, vì 5 × 2 = 10 và 10 + 7 = 17, tính đúng rồi', 'Right, because 5 × 2 = 10 and 10 + 7 = 17, the sum works'), feedback: q('Phép cộng đúng, nhưng số dư 7 còn đủ cho một vòng nữa. Số dư phải bé hơn 5.', 'The adding is correct, but 7 left is enough for another round. The remainder must be less than 5.') },
+              { text: q('Sai, vì khi chia thì số dư phải luôn bằng 0', 'Wrong, because the remainder must always be 0'), feedback: q('Số dư không phải lúc nào cũng 0. Nó chỉ cần bé hơn số chia.', 'A remainder is not always 0. It only needs to be less than the divisor.') }
             ],
             explain: q('Số dư luôn bé hơn số chia.', 'The remainder is always less than the divisor.') } },
-          { type: 'callout', kind: 'real', text: q('Trong bài toán thật, hãy hỏi: “Số dư có cần không?” 13 bạn, xe 4 chỗ: bạn dư vẫn cần một xe nữa. Còn 14 kẹo, mỗi túi 5 cái, bán được mấy túi đầy? Số dư bỏ đi.', 'In a real problem ask: “Do we need the remainder?” 13 children and 4-seat cars: the extra child still needs a car. But 14 candies, 5 per bag, how many full bags? The remainder is left out.') }
+          { type: 'callout', kind: 'real', text: q('Trong bài toán thật, hãy hỏi: “Số dư có cần không?”\n13 bạn, xe 4 chỗ: bạn dư vẫn cần một xe. 14 kẹo, mỗi túi 5 cái, được mấy túi đầy? Số dư bỏ đi.', 'In a real problem ask: “Do we need the remainder?”\n13 children and 4-seat cars: the extra child still needs a car. 14 candies, 5 per bag, how many full bags? The remainder is left out.') }
         ]
       },
 
@@ -181,6 +179,9 @@
         figure: { svg: figMap,
           alt: q('Sơ đồ: Nhân và chia ở giữa. Nhánh nhân: các nhóm bằng nhau, đổi chỗ vẫn bằng. Nhánh chia: chia đều hoặc theo túi, ngược của nhân. Nhánh số dư: luôn bé hơn số chia.', 'Diagram: multiply and divide in the middle. Multiply branch: equal groups, swapping gives the same answer. Divide branch: equal shares or bags, the opposite of multiply. Remainder branch: always less than the divisor.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
+        links: [
+          { lesson: 'm3-perimeter-area', note: q('Ở bài diện tích, các ô vuông cũng xếp thành hàng và cột như mảng chấm này.', 'In the area lesson, squares are also lined up in rows and columns like this array of dots.') }
+        ],
         keyPoints: [
           q('Nhân là gộp các nhóm bằng nhau. 3 × 4 là 3 được lấy 4 lần: 3 + 3 + 3 + 3.', 'Multiplying joins equal groups. 3 × 4 is 3 taken 4 times: 3 + 3 + 3 + 3.'),
           q('Đổi chỗ hai số, kết quả không đổi: 3 × 4 = 4 × 3.', 'Swap the two numbers and the answer stays: 3 × 4 = 4 × 3.'),
@@ -204,18 +205,18 @@
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Mai nói: “12 : 3 bằng 3 : 12, vì đổi chỗ không sao.” Mai sai ở đâu?', 'Mai says: “12 ÷ 3 equals 3 ÷ 12, because swapping is fine.” What is wrong?'),
             options: [
-              { text: q('Đổi chỗ được với phép nhân, còn phép chia thì không', 'Swapping works for multiplying, but not for dividing'), correct: true, feedback: q('Đúng! 12 kẹo cho 3 bạn được 4 cái. 3 kẹo cho 12 bạn thì chưa được cái nào.', 'Yes! 12 candies for 3 friends gives 4 each. 3 candies for 12 friends gives none each.') },
+              { text: q('Nhân đổi chỗ được, còn chia thì không', 'Swapping works for multiplying, but not for dividing'), correct: true, feedback: q('Đúng! 12 kẹo cho 3 bạn được 4 cái. 3 kẹo cho 12 bạn thì chưa được cái nào.', 'Yes! 12 candies for 3 friends gives 4 each. 3 candies for 12 friends gives none each.') },
               { text: q('Không sai, hai phép chia này bằng nhau', 'Nothing is wrong, they are equal'), feedback: q('Thử với kẹo: 12 kẹo chia 3 bạn và 3 kẹo chia 12 bạn có giống nhau không?', 'Try with candies: is 12 candies for 3 friends like 3 candies for 12 friends?') },
-              { text: q('12 : 3 bằng 9', '12 ÷ 3 equals 9'), feedback: q('9 là 12 trừ 3. Chia không phải là trừ. Con nghĩ xem: 3 nhân mấy thì được 12?', '9 is 12 minus 3. Dividing is not subtracting. Think: 3 times what makes 12?') }
+              { text: q('Mai tính sai: 12 : 3 bằng 9, vì 12 − 3 = 9', 'Mai miscalculated: 12 ÷ 3 equals 9, because 12 − 3 = 9'), feedback: q('9 là 12 trừ 3. Chia không phải là trừ. Con nghĩ xem: 3 nhân mấy thì được 12?', '9 is 12 minus 3. Dividing is not subtracting. Think: 3 times what makes 12?') }
             ],
             explain: q('Nhân đổi chỗ được. Chia thì không.', 'You can swap in multiplying. You cannot swap in dividing.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('13 kẹo chia cho 4 bạn, mỗi bạn 3 cái, dư 1. Nếu có thêm 3 cái kẹo (tất cả 16) thì sao?', '13 candies shared among 4 friends: 3 each, 1 left. What if there are 3 more candies (16 in all)?'),
             options: [
-              { text: q('Mỗi bạn được 4 cái, không dư', 'Each friend gets 4, nothing left'), correct: true, feedback: q('Đúng! 1 + 3 = 4 cái đủ cho một vòng nữa. 4 × 4 = 16.', 'Yes! 1 + 3 = 4 candies make one more round. 4 × 4 = 16.') },
-              { text: q('Vẫn dư 1', 'Still 1 left'), feedback: q('Có thêm kẹo thì số dư có thể đổi. Con cộng 1 cái dư với 3 cái mới xem có đủ một vòng không nhé.', 'More candies can change the remainder. Add the 1 leftover to the 3 new ones: is that enough for a round?') },
-              { text: q('Mỗi bạn được 3 cái, dư 4', 'Each gets 3, 4 left'), feedback: q('Dư 4 thì còn chia thêm được một vòng. Số dư phải bé hơn 4.', 'With 4 left we can share one more round. The remainder must be less than 4.') }
+              { text: q('Mỗi bạn 4 cái, không còn dư', 'Each friend gets 4, nothing left'), correct: true, feedback: q('Đúng! 1 + 3 = 4 cái đủ cho một vòng nữa. 4 × 4 = 16.', 'Yes! 1 + 3 = 4 candies make one more round. 4 × 4 = 16.') },
+              { text: q('Vẫn dư 1, vì kẹo mới không đủ chia', 'Still 1 left, because the new candies are not enough'), feedback: q('Có thêm kẹo thì số dư có thể đổi. Con cộng 1 cái dư với 3 cái mới xem có đủ một vòng không nhé.', 'More candies can change the remainder. Add the 1 leftover to the 3 new ones: is that enough for a round?') },
+              { text: q('Mỗi bạn được 3 cái, còn dư 4 cái', 'Each gets 3, 4 candies left'), feedback: q('Dư 4 thì còn chia thêm được một vòng. Số dư phải bé hơn 4.', 'With 4 left we can share one more round. The remainder must be less than 4.') }
             ],
             explain: q('Khi số dư cộng thêm đủ số chia, ta được thêm một vòng.', 'When the leftovers plus new ones reach the divisor, we get another round.') },
 
@@ -242,6 +243,17 @@
             ],
             wrongFeedback: q('Con tìm số dư của từng phép rồi xếp từ bé đến lớn. Phép chia hết có số dư 0.', 'Find the remainder of each one, then order them smallest first. An exact division has remainder 0.'),
             explain: q('Số dư là 0, 1, 2, 3. Thêm 1 kẹo thì số dư tăng thêm 1, cho tới khi đủ 4 thì dư về 0.', 'The remainders are 0, 1, 2, 3. Each extra candy adds 1 to the remainder, until it reaches 4 and goes back to 0.') },
+
+          { id: 'p-twodiv', type: 'classify', kind: 'explain',
+            prompt: q('Mỗi bài là kiểu chia nào? Xếp vào đúng ô.', 'Which kind of division is each problem? Put it in the right box.'),
+            buckets: [ { id: 'share', label: q('Chia đều (mỗi bạn được mấy)', 'Sharing (how many each)') }, { id: 'group', label: q('Chia theo nhóm (được mấy túi)', 'Making groups (how many bags)') } ],
+            items: [
+              { text: q('24 cái kẹo chia đều cho 6 bạn. Mỗi bạn được mấy cái?', '24 candies shared equally among 6 friends. How many each?'), bucket: 'share', feedback: q('Biết số bạn, hỏi mỗi bạn được mấy: chia đều. 24 : 6 = 4.', 'We know the number of friends and ask how many each: sharing. 24 ÷ 6 = 4.') },
+              { text: q('24 cái kẹo, mỗi túi 6 cái. Được mấy túi?', '24 candies, 6 in each bag. How many bags?'), bucket: 'group', feedback: q('Biết mỗi túi mấy cái, hỏi được mấy túi: chia theo nhóm. Vẫn là 24 : 6 = 4.', 'We know how many per bag and ask how many bags: making groups. Still 24 ÷ 6 = 4.') },
+              { text: q('15 quả cam xếp vào các giỏ, mỗi giỏ 5 quả. Cần mấy giỏ?', '15 oranges go into baskets, 5 in each. How many baskets?'), bucket: 'group', feedback: q('Mỗi giỏ 5 quả, hỏi mấy giỏ: chia theo nhóm. 15 : 5 = 3.', '5 in each basket, how many baskets: making groups. 15 ÷ 5 = 3.') },
+              { text: q('15 quả cam chia đều cho 5 bạn. Mỗi bạn mấy quả?', '15 oranges shared equally among 5 friends. How many each?'), bucket: 'share', feedback: q('Chia cho 5 bạn, hỏi mỗi bạn: chia đều. 15 : 5 = 3.', 'Shared among 5 friends, asking how many each: sharing. 15 ÷ 5 = 3.') }
+            ],
+            explain: q('Hai kiểu đều ra cùng một phép chia. Chỉ khác ở chỗ ta biết gì và hỏi gì.', 'Both kinds give the same division. They differ only in what we know and what we ask.') },
 
           { id: 'p-quotient', type: 'numeric', kind: 'compute',
             prompt: q('17 : 5 bằng mấy (không tính số dư)?', 'What is 17 ÷ 5 (not counting the remainder)?'),
@@ -277,7 +289,7 @@
               { text: q('3 xe', '3 cars'), feedback: q('3 xe chỉ có 15 chỗ. Còn 3 bạn đứng ngoài.', '3 cars have only 15 seats. 3 children would be left standing.') },
               { text: q('13 xe', '13 cars'), feedback: q('13 là 18 trừ 5. Ta không trừ mà chia nhóm 5.', '13 is 18 minus 5. We do not subtract. We make groups of 5.') }
             ],
-            explain: q('Số dư khác 0 nghĩa là cần thêm một xe.', 'A remainder that is not 0 means one more car.') },
+            explain: q('Hỏi cần mấy xe để chở hết, mà còn số dư thì cần thêm một xe.', 'If we ask how many cars carry everyone and there is a remainder, we need one more car.') },
 
           { id: 'a-sort', type: 'classify', kind: 'real-world',
             prompt: q('Với số dư, ta phải làm gì? Xếp mỗi bài vào đúng ô.', 'What do we do with the remainder? Put each problem in the right box.'),

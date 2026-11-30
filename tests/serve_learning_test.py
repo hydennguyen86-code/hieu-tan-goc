@@ -131,7 +131,11 @@ class HostedRequests(unittest.TestCase):
         profile = {field: cls() for field, cls in origin.PROFILE_FIELDS.items()}
         summary = {"id": "p3", "target": 3, "days": {}}
         payload = {"revision": 0, "profile": profile, "summary": summary}
-        self.assertEqual(self.request("GET", path, parent)[0], 401)
+        # The parent token reads a child's progress but can never write it; children cannot read each other.
+        status, _, body = self.request("GET", path, parent)
+        self.assertEqual((status, json.loads(body)), (200, {"revision": 0, "profile": None}))
+        self.assertEqual(self.request("PUT", path, {**parent, "Content-Type": "application/json"}, json.dumps(payload))[0], 401)
+        self.assertEqual(self.request("GET", path, {"Authorization": "Bearer " + "z" * 43, "Origin": ORIGIN})[0], 401)
         self.assertEqual(self.request("GET", "/api/progress/p7", child)[0], 401)
         self.assertEqual(self.request("PUT", path, {**child, "Origin": "https://other.example.com"}, json.dumps(payload))[0], 403)
         self.assertEqual(self.request("PUT", path, child, json.dumps(payload))[0], 200)
@@ -144,6 +148,8 @@ class HostedRequests(unittest.TestCase):
         status, _, body = self.request("GET", path, child)
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(body), {"revision": 2, "profile": profile})
+        status, _, body = self.request("GET", path, parent)
+        self.assertEqual((status, json.loads(body)), (200, {"revision": 2, "profile": profile}))
         self.server.relay.put("p3", {**summary, "target": 5})
         self.assertEqual(self.server.relay.get()["profiles"], [summary])
 

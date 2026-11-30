@@ -71,5 +71,5 @@ test('delta is the shortest signed turn and clock formats hh:mm', () => {
 });
 
 test('task ids match the lesson', () => {
-  assert.deepEqual([...KL.lessons['s3-day-night'].steps.explore.tasks.map((t) => t.id)], ['sunrise', 'midnight', 'turn', 'both']);
+  assert.deepEqual([...KL.lessons['s3-day-night'].steps.explore.tasks.map((t) => t.id)], ['sunrise', 'midnight', 'turn', 'both', 'torch']);
 });

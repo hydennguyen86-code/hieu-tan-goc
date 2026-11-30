@@ -7,3 +7,11 @@
 .semester-option input { flex: none; accent-color: var(--accent); }
 .semester-feedback { margin-top: .5rem; padding: .65rem; background: #eff6ff; border-radius: .55rem; color: #172554; }
 .semester [data-role="semester-result"] { margin-top: 1rem; }
+
+.semester-recap { margin: .4rem 0 .8rem; padding: .6rem .8rem; background: #fefce8; border: 1px solid #fde68a; border-radius: .6rem; }
+.semester-recap summary { font-weight: 750; cursor: pointer; }
+.semester-recap ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+.semester-recap li { margin: .25rem 0; }
+.semester-why { margin-top: .35rem; }
+[data-written] p { white-space: pre-line; }
+.semester-feedback p { white-space: pre-line; }

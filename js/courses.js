@@ -1,0 +1,198 @@
+/* Môn học (kiểu IXL): mỗi lớp có vài môn; mỗi môn có trang riêng chỉ chứa bài, đề ôn, thẻ ôn và lỗi sai của môn đó,
+ * xếp theo chương/chủ đề của SGK Kết nối tri thức. Bài nào chưa được xếp chương thì rơi vào "Chủ đề khác" (không bao giờ mất).
+ * Route: #/subject/<courseId> · #/review/<courseId> · #/mistakes/<courseId>.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+
+  var COURSES = [
+    { id: 'toan7', grade: 7, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math',
+      title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 7', en: 'Grade 7 maths' },
+      chapters: [
+        { title: { vi: 'Chương I · Số hữu tỉ', en: 'Chapter I · Rational numbers' }, ids: ['m7-rational', 'm7-powers'] },
+        { title: { vi: 'Chương II · Số thực', en: 'Chapter II · Real numbers' }, ids: ['m7-real'] },
+        { title: { vi: 'Chương III · Góc và đường thẳng song song', en: 'Chapter III · Angles and parallel lines' }, ids: ['m7-angles', 'm7-parallel'] },
+        { title: { vi: 'Chương IV · Tam giác bằng nhau', en: 'Chapter IV · Congruent triangles' }, ids: ['m7-triangle', 'm7-isosceles'] },
+        { title: { vi: 'Chương V · Thu thập và biểu diễn dữ liệu', en: 'Chapter V · Collecting and showing data' }, ids: ['m7-data'] }
+      ] },
+    { id: 'khtn7', grade: 7, subjects: ['physics', 'chemistry'], color: '#0d9488', soft: '#ccfbf1', icon: 'physics', exam: '',
+      title: { vi: 'Khoa học tự nhiên', en: 'Science' }, full: { vi: 'Khoa học tự nhiên 7', en: 'Grade 7 science' },
+      chapters: [
+        { title: { vi: 'Chương I · Nguyên tử. Bảng tuần hoàn', en: 'Chapter I · Atoms. The periodic table' }, ids: ['c7-atom', 'c7-elements'] },
+        { title: { vi: 'Chương II · Phân tử. Liên kết hoá học', en: 'Chapter II · Molecules. Chemical bonds' }, ids: ['c7-molecules', 'c7-valence'] },
+        { title: { vi: 'Chương III · Tốc độ', en: 'Chapter III · Speed' }, ids: ['p7-speed', 'p7-braking'] },
+        { title: { vi: 'Chương IV · Âm thanh', en: 'Chapter IV · Sound' }, ids: ['p7-sound', 'p7-sound-reflection'] },
+        { title: { vi: 'Chương V · Ánh sáng', en: 'Chapter V · Light' }, ids: ['p7-light-shadow', 'p7-reflection'] },
+        { title: { vi: 'Chương VI · Từ', en: 'Chapter VI · Magnetism' }, ids: ['p7-magnet', 'p7-electromagnet'] },
+        { title: { vi: 'Nền tảng từ lớp 6', en: 'Grade 6 foundations' }, ids: ['p7-friction'] }
+      ] },
+    { id: 'toan3', grade: 3, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
+      title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 3', en: 'Grade 3 maths' },
+      chapters: [
+        { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-mul-div', 'm3-fractions'] },
+        { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-clock', 'm3-money'] },
+        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area'] },
+        { title: { vi: 'Thống kê', en: 'Data' }, ids: ['m3-data-tables'] }
+      ] },
+    { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
+      title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
+      chapters: [
+        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts'] },
+        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-day-night'] }
+      ] }
+  ];
+
+  var C = KL.courses = {
+    list: COURSES,
+    forGrade: function (grade) { return COURSES.filter(function (c) { return c.grade === grade; }); },
+    get: function (id) { return COURSES.filter(function (c) { return c.id === id; })[0] || null; },
+    /** The course a lesson belongs to (by grade + subject). */
+    ofLesson: function (lessonId) {
+      var n = KL.nodes[lessonId];
+      if (!n) return null;
+      return COURSES.filter(function (c) { return c.grade === n.grade && c.subjects.indexOf(n.subject) >= 0; })[0] || null;
+    },
+    /** Lesson ids of a course that exist in the manifest, in manifest order. */
+    lessons: function (course) {
+      return KL.graph.forGrade(course.grade).filter(function (id) { return course.subjects.indexOf(KL.nodes[id].subject) >= 0; });
+    },
+    /** Chapters with only the lessons that exist; lessons not placed in any chapter go to a final "other" group. */
+    chapters: function (course) {
+      var have = C.lessons(course), placed = {};
+      var out = course.chapters.map(function (ch) {
+        var ids = ch.ids.filter(function (id) { placed[id] = true; return have.indexOf(id) >= 0; });
+        return { title: ch.title, ids: ids, planned: ch.ids.length };
+      });
+      var rest = have.filter(function (id) { return !placed[id]; });
+      if (rest.length) out.push({ title: { vi: 'Chủ đề khác', en: 'Other topics' }, ids: rest, planned: rest.length });
+      return out;
+    },
+    inCourse: function (course, lessonId) { return !course || C.lessons(course).indexOf(lessonId) >= 0; }
+  };
+  if (!root.document) return;
+
+  var ui = KL.ui, h = ui.h, bi = ui.bi, V = KL.views;
+  function text(vi, en, tag, cls) { return bi({ vi: vi, en: en }, tag, cls); }
+
+  function stats(p, course) {
+    var ids = C.lessons(course);
+    var passed = ids.filter(function (id) { return KL.mastery.isPassed(p, id); }).length;
+    var due = KL.srs.due(p).filter(function (gid) { return C.inCourse(course, p.cards[gid].lessonId); }).length;
+    var open = KL.guard.groups(p).filter(function (g) { return g.open && C.inCourse(course, g.lesson); }).length;
+    var next = ids.filter(function (id) { var s = KL.mastery.state(p, id); return s === 'started' || s === 'needs-work'; })[0] ||
+      ids.filter(function (id) { return KL.mastery.state(p, id) === 'available'; })[0] || null;
+    return { total: ids.length, passed: passed, due: due, open: open, next: next };
+  }
+  function examOf(course) {
+    if (course.exam == null || !KL.semesterExams) return null;
+    var all = KL.semesterExams;
+    return Object.keys(all).map(function (k) { return all[k]; }).filter(function (e) { return (e.id || '') === course.exam && e.grade === course.grade; })[0] || null;
+  }
+  function examLink(course, exam) {
+    return h('a.btn.btn-primary', { href: '#/semester-review' + (exam.id ? '/' + exam.id : ''), 'data-view': 'semester-entry', 'data-exam': exam.id || 'science' }, bi(exam.entry, 'span'));
+  }
+  function progressBar(s, course) {
+    var bar = h('div.progress', { 'aria-hidden': 'true' }, h('div.progress-bar', { style: 'width:' + Math.round(100 * s.passed / Math.max(1, s.total)) + '%;background:' + course.color }));
+    return h('div.course-progress', null, [bar, text(s.passed + '/' + s.total + ' bài đã vững', s.passed + '/' + s.total + ' lessons solid', 'span', 'muted small')]);
+  }
+
+  /* ---------- subject bar under the header ---------- */
+  /* Called at the end of KL.app.refreshHeader (app.js loads after this file). */
+  C.drawBar = function () {
+    var bar = root.document.getElementById('subjects'), p = KL.store.active();
+    if (!bar) return;
+    ui.clear(bar);
+    bar.hidden = !p;
+    if (!p) return;
+    var r = (root.location.hash || '').replace(/^#\/?/, '').split('/');
+    var current = r[0] === 'subject' || r[0] === 'review' || r[0] === 'mistakes' ? r[1] : r[0] === 'lesson' && r[1] && C.ofLesson(r[1]) ? C.ofLesson(r[1]).id
+      : r[0] === 'semester-review' ? (C.forGrade(p.grade).filter(function (c) { return (c.exam || '') === (r[1] || ''); })[0] || {}).id : null;
+    C.forGrade(p.grade).forEach(function (c) {
+      var on = c.id === current;
+      var tab = h('a.subject-tab' + (on ? '.subject-on' : ''), { href: '#/subject/' + c.id, 'data-subject-tab': c.id, 'aria-current': on ? 'page' : null }, [ui.icon(c.icon, 20), bi(c.title, 'span')]);
+      tab.style.setProperty('--subj', c.color); tab.style.setProperty('--subj-soft', c.soft);
+      bar.appendChild(tab);
+    });
+  };
+
+  /* ---------- subject page ---------- */
+  V.subject = function (main, params) {
+    var p = KL.store.active(), course = C.get(params && params.id);
+    if (!course || course.grade !== p.grade) { root.location.hash = '#/home'; return; }
+    var s = stats(p, course), exam = examOf(course);
+    var page = h('div.course-page', { 'data-view': 'subject', 'data-course': course.id });
+    page.style.setProperty('--subj', course.color); page.style.setProperty('--subj-soft', course.soft);
+    page.appendChild(h('section.card.course-head', null, [
+      h('div.card-head', null, [ui.icon(course.icon, 30), bi(course.full, 'h1')]),
+      progressBar(s, course),
+      h('div.row.course-actions', null, [
+        s.next ? h('a.btn.btn-primary', { href: '#/lesson/' + s.next, 'data-act': 'course-next' }, [ui.icon('play', 18), text('Học tiếp: ', 'Continue: ', 'span'), bi(KL.nodes[s.next].title, 'span')]) : null,
+        h('a.btn' + (s.due ? '' : '.btn-ghost'), { href: '#/review/' + course.id, 'data-act': 'course-review' }, [ui.icon('cards', 18), text('Ôn thẻ môn này', 'Review this subject', 'span'), s.due ? h('span.badge', { text: String(s.due) }) : null]),
+        h('a.btn' + (s.open ? '' : '.btn-ghost'), { href: '#/mistakes/' + course.id, 'data-act': 'course-mistakes' }, [ui.icon('bulb', 18), text('Lỗi hay sai môn này', 'Mistakes in this subject', 'span'), s.open ? h('span.badge', { text: String(s.open) }) : null])
+      ])
+    ]));
+    if (exam) page.appendChild(h('section.card.course-exam', null, [bi(exam.title, 'h2'), examLink(course, exam)]));
+    C.chapters(course).forEach(function (ch, i) {
+      var missing = ch.planned - ch.ids.length;
+      page.appendChild(h('section.course-chapter', { 'data-chapter': String(i) }, [
+        bi(ch.title, 'h2', 'chapter-title'),
+        ch.ids.length ? h('div.lesson-list', null, ch.ids.map(function (id) { return V.lessonCard(p, id); }))
+          : text('Bài học chương này đang được soạn.', 'Lessons for this chapter are being written.', 'p', 'muted small'),
+        ch.ids.length && missing > 0 ? text('Còn ' + missing + ' bài của chương này đang được soạn.', missing + ' more lessons in this chapter are being written.', 'p', 'muted small') : null
+      ]));
+    });
+    page.appendChild(h('div.row', null, h('a.btn.btn-ghost', { href: '#/map' }, [ui.icon('map', 18), bi(KL.t('openMap'))])));
+    main.appendChild(page);
+  };
+
+  /* ---------- home: one card per subject instead of one long list ---------- */
+  var showHome = V.home;
+  V.home = function (main) {
+    showHome(main);
+    var p = KL.store.active(), home = main.querySelector('.home');
+    if (!home) return;
+    // The old all-subjects list (section head + subject blocks) moves to the subject pages.
+    Array.prototype.slice.call(home.querySelectorAll('.subject-block')).forEach(function (el) { el.remove(); });
+    var head = home.querySelector('.section-head');
+    if (head && head.querySelector('a[href="#/map"]')) head.remove();
+    var cards = h('div.course-cards', { 'data-view': 'courses' }, C.forGrade(p.grade).map(function (course) {
+      var s = stats(p, course), exam = examOf(course);
+      var card = h('section.card.course-card', { 'data-course': course.id }, [
+        h('a.course-title', { href: '#/subject/' + course.id }, [ui.icon(course.icon, 28), bi(course.full, 'h2')]),
+        progressBar(s, course),
+        s.next ? h('p.small', null, [text('Bài tiếp theo: ', 'Next: ', 'span', 'muted'), h('a', { href: '#/lesson/' + s.next }, bi(KL.nodes[s.next].title, 'span'))]) : null,
+        h('div.row', null, [
+          h('a.btn', { href: '#/subject/' + course.id, 'data-act': 'open-course' }, text('Vào môn ' + course.title.vi, 'Open ' + course.title.en, 'span')),
+          exam ? examLink(course, exam) : null
+        ])
+      ]);
+      card.style.setProperty('--subj', course.color); card.style.setProperty('--subj-soft', course.soft);
+      return card;
+    }));
+    var hello = home.querySelector('.home-hello');
+    home.insertBefore(cards, hello ? hello.nextSibling : home.firstChild);
+  };
+
+  /* ---------- review and mistakes limited to one subject ---------- */
+  var showReview = V.review;
+  V.review = function (main, params) {
+    var course = params && C.get(params.course);
+    if (!course) { showReview(main); return; }
+    var srs = KL.srs, due = srs.due;
+    srs.due = function (profile, now) { return due.call(srs, profile, now).filter(function (gid) { return C.inCourse(course, profile.cards[gid].lessonId); }); };
+    try { showReview(main); } finally { srs.due = due; }
+    var pageEl = main.querySelector('.review-page');
+    if (pageEl) main.insertBefore(h('p.course-filter', null, [text('Chỉ ôn thẻ môn ', 'Only cards from ', 'span'), bi(course.full, 'strong')]), pageEl);
+  };
+  var showMistakes = V.mistakes;
+  V.mistakes = function (main, params) {
+    var course = params && C.get(params.course);
+    if (!course) { showMistakes(main); return; }
+    var G = KL.guard, byLesson = G.byLesson;
+    G.byLesson = function (profile, now) { return byLesson.call(G, profile, now).filter(function (L) { return C.inCourse(course, L.lesson); }); };
+    try { showMistakes(main); } finally { G.byLesson = byLesson; }
+    var title = main.querySelector('.mist-page h1');
+    if (title) title.parentNode.insertBefore(h('p.course-filter', null, [text('Chỉ lỗi của môn ', 'Only mistakes from ', 'span'), bi(course.full, 'strong')]), title.nextSibling);
+  };
+})(typeof window === 'undefined' ? globalThis : window);

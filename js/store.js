@@ -17,14 +17,16 @@
       unlockAll: false, lessons: {}, cards: {}, days: {}, log: [], guard: {}, mistakes: [], badges: {}, pending: {}, drill: {} };
   }
 
+  var DEFAULT_ROSTER = [{ id: 'p7', name: 'Kali', grade: 7, avatar: 'rocket' }, { id: 'p3', name: 'Soda', grade: 3, avatar: 'star' }];
+  var OLD_NAMES = { 'Anh Hai': 1, 'Em Út': 1 };   // earlier default names: replaced by the current defaults
+
   function defaultState() {
+    var profiles = {};
+    (store.roster || DEFAULT_ROSTER).forEach(function (r) { profiles[r.id] = newProfile(r.id, r.name, r.grade, r.avatar || (r.grade === 3 ? 'star' : 'rocket')); });
     return {
       app: 'kid-learning', schema: SCHEMA, createdAt: nowIso(), updatedAt: nowIso(),
       settings: { lang: 'both', activeProfile: null }, rivals: {},
-      profiles: {
-        p7: newProfile('p7', 'Anh Hai', 7, 'rocket'),
-        p3: newProfile('p3', 'Em Út', 3, 'star')
-      }
+      profiles: profiles
     };
   }
 
@@ -49,7 +51,8 @@
     Object.keys(base.profiles).forEach(function (pid) {
       var src = data.profiles[pid], dst = base.profiles[pid];
       if (src && typeof src === 'object') {
-        if (typeof src.name === 'string' && src.name.trim()) dst.name = src.name.trim().slice(0, 24);
+        // Hosted family mode: names come from the server's PIN file. Offline: the stored name, unless it is an old default.
+        if (!store.rosterNames && typeof src.name === 'string' && src.name.trim() && !OLD_NAMES[src.name.trim()]) dst.name = src.name.trim().slice(0, 24);
         if (typeof src.avatar === 'string') dst.avatar = src.avatar;
         dst.createdAt = src.createdAt || dst.createdAt;
         dst.unlockAll = !!src.unlockAll;
@@ -83,6 +86,8 @@
   var store = {
     KEY: KEY, SCHEMA: SCHEMA,
     state: null,
+    roster: null,        // [{id,name,grade,avatar}] set by KL.family in hosted mode; null = the two default learners
+    rosterNames: false,
     persistent: true,
     recovered: false,   // true when unreadable data was set aside and defaults were loaded (parent page warns)
     ackRecovered: function () { store.recovered = false; try { store._backend().removeItem(KEY + '.recovered'); } catch (e) { /* ignore */ } },

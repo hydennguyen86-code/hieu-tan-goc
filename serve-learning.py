@@ -21,6 +21,9 @@ GOLD_SPEC.loader.exec_module(gold)
 ANALYSIS_SPEC = importlib.util.spec_from_file_location("local_analysis", APP_ROOT / "local_analysis.py")
 local_analysis = importlib.util.module_from_spec(ANALYSIS_SPEC)
 ANALYSIS_SPEC.loader.exec_module(local_analysis)
+FAMILY_SPEC = importlib.util.spec_from_file_location("family", APP_ROOT / "family.py")
+family = importlib.util.module_from_spec(FAMILY_SPEC)
+FAMILY_SPEC.loader.exec_module(family)
 
 ASSETS = re.compile(
     r"/(?:css/[a-z0-9-]+\.css|js/[a-z0-9-]+\.js|lessons/manifest\.js|"
@@ -119,7 +122,122 @@ def asset_path(root, request_target):
 
 
 class LearningHandler(gold.GoldHandler):
+    # ----- family mode: one PIN per person, sessions, server-held API key (family.py) -----
+    def family_route(self):
+        """Handles /api/* when the server runs in family mode. Returns False for non-API paths."""
+        fam = self.server.family
+        path = self.path.partition("?")[0]
+        if not path.startswith("/api/"):
+            return False
+        origins = self.headers.get_all("Origin", [])
+        if ((origins and origins != [self.server.public_origin])
+                or self.headers.get("Sec-Fetch-Site") not in (None, "same-origin")
+                or (self.command != "GET" and origins != [self.server.public_origin])):
+            self.respond(403, {"error": "Origin refused"})
+            return True
+        if path == "/api/family" and self.command == "GET":
+            self.respond(200, {"learners": fam.learners(), "ai": fam.ai_ready()})
+            return True
+        if path == "/api/login" and self.command == "POST":
+            body = self.json_body(1024)
+            if body is None:
+                return True
+            if not isinstance(body, dict):
+                self.respond(400, {"error": "Invalid body"})
+                return True
+            status, payload = fam.login(body.get("who"), body.get("pin"))
+            self.respond(status, payload)
+            return True
+        who = fam.whoami(self.headers.get("Authorization"))
+        if who is None:
+            self.respond(401, {"error": "Unauthorized"})
+            return True
+        if path.startswith("/api/progress/") and self.command in ("GET", "PUT"):
+            pid = path[len("/api/progress/"):]
+            if pid == family.PARENT or pid not in fam.people():
+                self.respond(404, {"error": "Not found"})
+            elif self.command == "GET":
+                if not fam.can_read(who, pid):
+                    self.respond(401, {"error": "Unauthorized"})
+                else:
+                    record = fam.get_progress(pid)
+                    self.respond(200, {key: record[key] for key in ("revision", "profile")})
+            elif who != pid:
+                self.respond(401, {"error": "Unauthorized"})
+            else:
+                payload = self.json_body(PROGRESS_LIMIT)
+                if payload is None:
+                    return True
+                try:
+                    record = fam.save_progress(pid, payload, PROFILE_FIELDS, gold.validate_snapshot)
+                except (ValueError, KeyError, TypeError, RecursionError):
+                    self.respond(400, {"error": "Invalid progress"})
+                except OSError:
+                    self.respond(503, {"error": "Could not save progress"})
+                else:
+                    if record is None:
+                        self.respond(409, {"error": "Progress changed on another device"})
+                    else:
+                        self.respond(200, {"revision": record["revision"]})
+            return True
+        if path == "/api/gold" and self.command == "GET":
+            self.respond(200, fam.summaries()) if who == family.PARENT else self.respond(401, {"error": "Unauthorized"})
+            return True
+        if path == "/api/ai" and self.command == "POST":
+            body = self.json_body(family.AI_MAX_BODY)
+            if body is None:
+                return True
+            if (not isinstance(body, dict) or not isinstance(body.get("system"), str) or not isinstance(body.get("user"), str)
+                    or type(body.get("max_tokens")) is not int or not 1 <= body["max_tokens"] <= 1000):
+                self.respond(400, {"error": "Invalid body"})
+                return True
+            status, payload = fam.ai_call(body["system"], body["user"], body["max_tokens"])
+            self.respond(status, payload)
+            return True
+        if path == "/api/analysis" and self.command == "POST":
+            if who != family.PARENT:
+                self.respond(401, {"error": "Unauthorized"})
+                return True
+            key = family.read_key(fam.key_file)
+            if not key:
+                self.respond(503, {"error": "Provider not configured"})
+                return True
+            if not self.server.analysis_lock.acquire(blocking=False):
+                self.respond(429, {"error": "Analysis already running"})
+                return True
+            try:
+                report = local_analysis.analyze(fam.summaries(), DEFAULT_CLAUDE_MODEL, "claude", key)
+            except ValueError as error:
+                self.respond(409 if str(error) == "empty" else 503, {"error": "Analysis unavailable"})
+            except (OSError, RuntimeError, KeyError, TypeError, IndexError):
+                self.respond(503, {"error": "Analysis unavailable"})
+            else:
+                self.respond(200, report)
+            finally:
+                self.server.analysis_lock.release()
+            return True
+        self.respond(404, {"error": "Not found"})
+        return True
+
+    def json_body(self, limit):
+        """Reads one JSON body; responds with an error and returns None when it is unusable."""
+        lengths = self.headers.get_all("Content-Length", [])
+        if (len(lengths) != 1 or not re.fullmatch(r"[0-9]{1,12}", lengths[0])
+                or self.headers.get("Transfer-Encoding") or self.headers.get_content_type() != "application/json"):
+            self.respond(400, {"error": "Invalid body"})
+            return None
+        if int(lengths[0]) > limit:
+            self.respond(413, {"error": "Body too large"})
+            return None
+        try:
+            return json.loads(self.rfile.read(int(lengths[0])), parse_constant=reject_constant)
+        except (ValueError, RecursionError, TimeoutError):
+            self.respond(400, {"error": "Invalid body"})
+            return None
+
     def do_GET(self):
+        if getattr(self.server, "family", None) and self.family_route():
+            return
         if self.path in PROGRESS_PATHS:
             self.progress_route()
         elif self.path.partition("?")[0] in GOLD_PATHS:
@@ -131,6 +249,10 @@ class LearningHandler(gold.GoldHandler):
         self.serve_asset()
 
     def do_PUT(self):
+        if getattr(self.server, "family", None):
+            if not self.family_route():
+                self.respond(404, {"error": "Not found"})
+            return
         if self.path in PROGRESS_PATHS:
             self.progress_route()
         else:
@@ -148,7 +270,11 @@ class LearningHandler(gold.GoldHandler):
             or (self.command == "PUT" and origins != [self.server.public_origin])):
             self.respond(403, {"error": "Origin refused"})
             return
-        if not relay.authorized(self.headers.get("Authorization"), profile):
+        authorization = self.headers.get("Authorization")
+        # The parent token may READ a child's progress (skills and mistakes on the Parents page). Only the child's
+        # own device token may write it.
+        if not (relay.authorized(authorization, profile)
+                or (self.command == "GET" and relay.authorized(authorization, "parent"))):
             self.respond(401, {"error": "Unauthorized"})
             return
         if self.command == "GET":
@@ -181,6 +307,10 @@ class LearningHandler(gold.GoldHandler):
         self.send_error(405)
 
     def do_POST(self):
+        if getattr(self.server, "family", None):
+            if not self.family_route():
+                self.respond(404, {"error": "Not found"})
+            return
         target = urlsplit(self.path)
         if target.path != "/api/analysis" or not self.server.relay:
             self.respond(404, {"error": "Not found"})
@@ -277,9 +407,9 @@ def provider_settings(path):
     return config
 
 
-def create_server(port=8875, *, root=APP_ROOT, origin=None, gold_config=DEFAULT_GOLD_CONFIG, model=None, providers=None):
+def create_server(port=8875, *, root=APP_ROOT, origin=None, gold_config=DEFAULT_GOLD_CONFIG, model=None, providers=None, family_files=None):
     relay = None
-    if gold_config and gold_config.is_file():
+    if gold_config and gold_config.is_file() and not family_files:
         relay = HostedRelay(gold_config)
     server = ThreadingHTTPServer(("127.0.0.1", port), LearningHandler)
     server.app_root = root.resolve()
@@ -288,6 +418,9 @@ def create_server(port=8875, *, root=APP_ROOT, origin=None, gold_config=DEFAULT_
     server.model = model
     server.providers = providers or {}
     server.analysis_lock = threading.Lock()
+    server.family = family.Family(**family_files) if family_files else None
+    if server.family and not origin:
+        raise ValueError("Family mode needs --public-origin")
     return server
 
 
@@ -298,9 +431,20 @@ def main():
     parser.add_argument("--gold-config", type=Path, default=DEFAULT_GOLD_CONFIG)
     parser.add_argument("--model", help="Exact tag of an installed local Ollama model")
     parser.add_argument("--ai-config", type=Path, default=DEFAULT_GOLD_CONFIG.with_name("ai-providers.json"))
+    parser.add_argument("--family", action="store_true",
+                        help="Family mode: PINs from ~/Smartlearn/MA-PIN.txt, Claude key from ~/Smartlearn/API-KEY.txt")
+    parser.add_argument("--pin-file", type=Path, default=family.DEFAULT_PIN_FILE)
+    parser.add_argument("--key-file", type=Path, default=family.DEFAULT_KEY_FILE)
+    parser.add_argument("--state-dir", type=Path, default=family.DEFAULT_STATE_DIR)
     args = parser.parse_args()
+    files = None
+    if args.family:
+        for created in family.create_files(args.pin_file, args.key_file):
+            print(f"Created {created}", flush=True)
+        files = {"pin_file": args.pin_file, "key_file": args.key_file, "state_dir": args.state_dir}
     try:
-        with create_server(args.port, origin=args.public_origin, gold_config=args.gold_config, model=args.model, providers=provider_settings(args.ai_config)) as server:
+        with create_server(args.port, origin=args.public_origin, gold_config=args.gold_config, model=args.model,
+                           providers=provider_settings(args.ai_config), family_files=files) as server:
             print(f"Learning app listening on http://127.0.0.1:{server.server_port}", flush=True)
             server.serve_forever()
     except KeyboardInterrupt:

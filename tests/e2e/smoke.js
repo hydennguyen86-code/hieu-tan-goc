@@ -301,7 +301,10 @@ async function main() {
   await step('grade-3 profile opens and shows its own lessons', async () => {
     await page.click('[data-act="switch-profile"]');
     await L.pickProfile(page, 'p3');
-    assert.equal(await page.locator('.lesson-card').count() >= 5, true);
+    assert.deepEqual(await page.$$eval('[data-subject-tab]', (e) => e.map((x) => x.getAttribute('data-subject-tab'))), ['toan3', 'tnxh3']);
+    await page.click('[data-subject-tab="toan3"]'); await page.waitForSelector('[data-view="subject"]');
+    assert.equal(await page.locator('[data-view="subject"] .lesson-card').count() >= 5, true);
+    assert.equal(await page.locator('[data-view="subject"] .lesson-card[data-lesson^="s3-"]').count(), 0, 'maths page shows only maths');
     await L.assertNoHScroll(page, 'home-p3@390');
   });
   assert.deepEqual(s.errors, [], 'console errors on phone');
