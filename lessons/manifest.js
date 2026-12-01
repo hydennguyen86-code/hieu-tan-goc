@@ -66,6 +66,10 @@ KL.defineManifest({
       prerequisites: ['c7-molecules'], related: [] },
 
     /* ---------- Grade 7 · Math ---------- */
+    { id: 'm7-rational', grade: 7, subject: 'math', owner: 'Qoder',
+      title: { vi: 'Số hữu tỉ', en: 'Rational numbers' },
+      ref: { vi: 'Toán 7 · Bài 1–2', en: 'Math 7 · Lessons 1–2' },
+      prerequisites: [], related: [] },
     { id: 'm7-angles', grade: 7, subject: 'math', owner: 'Sonnet-A',
       title: { vi: 'Góc kề bù và góc đối đỉnh', en: 'Supplementary and vertical angles' },
       ref: { vi: 'Toán 7 · Góc ở vị trí đặc biệt', en: 'Math 7 · Special angle pairs' },

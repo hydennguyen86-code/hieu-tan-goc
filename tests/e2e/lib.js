@@ -13,15 +13,22 @@ function requirePlaywright() {
   throw new Error('Playwright not found. Run "npm i -D playwright" or set PLAYWRIGHT_PATH.');
 }
 
+function browserType() {
+  const name = process.env.BROWSER || 'chromium';
+  if (!['chromium', 'webkit'].includes(name)) throw new Error('BROWSER must be chromium or webkit.');
+  return requirePlaywright()[name];
+}
+
 const VIEWPORTS = { desktop: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } };
 
 /** Opens index.html from disk. Returns { browser, context, page, errors } - errors collects console errors,
  *  page errors and failed LOCAL requests (network failures to phet/youtube are expected offline and ignored). */
 async function open(opts) {
   opts = opts || {};
-  const { chromium } = requirePlaywright();
-  const browser = await chromium.launch();
-  const context = await browser.newContext({ viewport: VIEWPORTS[opts.viewport || 'desktop'], acceptDownloads: true });
+  const browser = await browserType().launch();
+  const context = await browser.newContext({
+    viewport: VIEWPORTS[opts.viewport || 'desktop'], acceptDownloads: true, ...opts.context
+  });
   // Shrink the guard's waiting times (reading bars, blind-click threshold) so runs stay fast; the LOGIC is unchanged.
   await context.addInitScript((scale) => { window.__KL_TIME_SCALE = scale; }, opts.timeScale == null ? 0.01 : opts.timeScale);
   const page = await context.newPage();
@@ -40,11 +47,11 @@ async function pickProfile(page, id) {
 }
 
 async function shot(page, name) {
-  const dir = path.join(ROOT, 'docs', 'screenshots');
+  const dir = process.env.SHOTS || path.join(ROOT, 'docs', 'screenshots');
   fs.mkdirSync(dir, { recursive: true });
   // full-page captures repeat sticky elements mid-page, so pin the header and hide toasts just for the picture
   const tag = await page.addStyleTag({ content: '.header{position:static!important}.toasts{display:none!important}' });
-  await page.screenshot({ path: path.join(dir, name + '.png'), fullPage: true });
+  await page.screenshot({ path: path.join(dir, name + '.png'), fullPage: true, animations: 'disabled' });
   await tag.evaluate((el) => el.remove());
 }
 
@@ -203,4 +210,4 @@ async function runLesson(page, id, opts) {
   return lesson;
 }
 
-module.exports = { enterParent, passGate, ackRead, clickOpt, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright };
+module.exports = { enterParent, passGate, ackRead, clickOpt, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };

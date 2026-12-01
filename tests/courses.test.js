@@ -26,7 +26,7 @@ test('chapters show each lesson once; lessons not yet placed go to "other topics
     assert.equal(new Set(shown).size, shown.length, c.id + ' shows a lesson twice');
   }
   assert.deepEqual(plain(C.chapters(C.get('khtn7'))[0].ids), ['c7-atom', 'c7-elements']);
-  assert.deepEqual(plain(C.chapters(C.get('toan7'))).find((ch) => ch.ids.length).ids, ['m7-angles', 'm7-parallel']);
+  assert.deepEqual(plain(C.chapters(C.get('toan7'))).find((ch) => ch.ids.length).ids, ['m7-rational']);
 });
 
 test('maths and science pages never mix', () => {

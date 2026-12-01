@@ -13,20 +13,26 @@ const site = 'https://family.test';
 const PINS = 'Kali | 7 | 1111\nSoda | 3 | 2222\nBố mẹ | bố mẹ | 9999\n';
 
 async function main() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kl-family-'));
+  const qa = path.join(os.homedir(), 'smartlearn-qa');
+  const port = process.env.FAMILY_TEST_PORT || '8941';
+  if (!/^894[1-9]$/.test(port)) throw new Error('FAMILY_TEST_PORT must be between 8941 and 8949.');
+  fs.mkdirSync(qa, { recursive: true });
+  const dir = fs.mkdtempSync(path.join(qa, 'kl-family-'));
   const pinFile = path.join(dir, 'MA-PIN.txt'), keyFile = path.join(dir, 'API-KEY.txt');
   fs.writeFileSync(pinFile, PINS);
-  const server = spawn('python3', ['-B', path.join(L.ROOT, 'serve-learning.py'), '--port', '0', '--public-origin', site,
+  const server = spawn('python3', ['-B', path.join(L.ROOT, 'serve-learning.py'), '--port', port, '--public-origin', site,
+    '--gold-config', path.join(dir, 'gold-relay.json'), '--ai-config', path.join(dir, 'ai-providers.json'),
     '--family', '--pin-file', pinFile, '--key-file', keyFile, '--state-dir', path.join(dir, 'state')]);
   let log = '';
   server.stderr.on('data', d => { log += d; });
-  const browser = await L.requirePlaywright().chromium.launch();
+  let browser;
   const pages = [];
   try {
     const origin = await new Promise((resolve, reject) => {
       server.once('exit', code => reject(new Error('Test server exited: ' + code + ' ' + log)));
       server.stdout.on('data', data => { const m = data.toString().match(/http:\/\/127\.0\.0\.1:\d+/); if (m) resolve(m[0]); });
     });
+    browser = await L.browserType().launch();
     async function device(viewport) {
       const context = await browser.newContext({ viewport });
       await context.addInitScript(() => { window.__KL_TIME_SCALE = 0.01; });
@@ -139,7 +145,7 @@ async function main() {
     assert.deepEqual(pages.map(p => p.errors).flat(), []);
     console.log('Family mode passed: PIN sign-in, cross-device sync, parent read-only view, server key status, PIN change sign-out, new friend.');
   } finally {
-    await browser.close();
+    if (browser) await browser.close();
     server.kill();
     fs.rmSync(dir, { recursive: true, force: true });
   }

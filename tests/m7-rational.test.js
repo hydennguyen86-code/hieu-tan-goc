@@ -1,0 +1,154 @@
+/* [Qoder] Model + answer cross-checks for the rational-numbers lab (lessons/m7-rational). */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load } = require('./helpers');
+
+const { KL } = load({ lessons: ['m7-rational'] });
+const m = KL.widgets['m7-rational/line'].model;
+const L = KL.lessons['m7-rational'];
+const close = (a, b, eps) => assert.ok(Math.abs(a - b) < (eps || 1e-9), a + ' != ' + b);
+const plain = (x) => JSON.parse(JSON.stringify(x));
+const step = (n, d) => (n * 6) / d;           // value n/d expressed in sixths
+
+test('model: frac reduces step/6 to lowest terms and fracStr drops /1', () => {
+  assert.deepEqual(plain(m.frac(-9)), { n: -3, d: 2 });       // -9/6 = -3/2
+  assert.equal(m.fracStr(-9), '-3/2');
+  assert.equal(m.fracStr(12), '2');                    // 12/6 = 2
+  assert.equal(m.fracStr(3), '1/2');
+  assert.equal(m.fracStr(2), '1/3');
+  assert.equal(m.fracStr(5), '5/6');
+});
+
+test('model: decText is exact for halves/integers, approximated otherwise', () => {
+  assert.equal(m.decText(-12).vi, '-2');               // -2 exact
+  assert.equal(m.decText(3).vi, '0,5');                // 1/2 exact
+  assert.equal(m.decText(3).en, '0.5');
+  assert.equal(m.decText(2).vi, '~ 0,33');             // 1/3 approx
+  assert.equal(m.decText(-9).vi, '-1,5');
+});
+
+test('model: cmp, opposite, add/sub and the mirror invariant', () => {
+  assert.equal(m.cmp(-9, -12), 1);                     // -3/2 > -2
+  assert.equal(m.cmp(3, 2), 1);                        // 1/2 > 1/3
+  assert.equal(m.cmp(6, 6), 0);
+  assert.equal(m.opposite(-9), 9);
+  assert.equal(m.add(-12, 30), 18);                    // -2 + 5 = 3
+  assert.equal(m.sub(18, 30), -12);
+  for (let s = -30; s <= 30; s++) {
+    assert.equal(m.add(s, m.opposite(s)), 0);          // a + (-a) = 0
+    assert.equal(m.dec(m.opposite(s)), -m.dec(s));     // same distance to 0
+  }
+});
+
+test('model: walkable bounds and the addition equation in sixths', () => {
+  assert.ok(m.walkable(-12, 30));                      // lands at 3 (18 steps)
+  assert.ok(!m.walkable(24, 12));                      // 6 > 5
+  const eq = m.equation(3, 2);                         // 1/2 + 1/3
+  assert.equal(eq.a, '1/2'); assert.equal(eq.b, '1/3');
+  assert.equal(eq.a6, '3/6'); assert.equal(eq.b6, '2/6');
+  assert.equal(eq.c, '5/6');
+});
+
+/* ---- cross-check every answer number in the lesson ---- */
+const P = {}; L.steps.practice.questions.forEach((q) => { P[q.id] = q; });
+const A = {}; L.steps.apply.questions.forEach((q) => { A[q.id] = q; });
+const C = {}; L.steps.why.blocks.forEach((b) => { if (b.type === 'check') C[b.question.id] = b.question; });
+const correct = (q) => q.options.findIndex((o) => o.correct);
+
+test('hook: -2 + 5 = 3 (answer index 1)', () => {
+  close(m.dec(m.add(-12, 30)), 3);
+  assert.equal(L.steps.hook.answer, 1);
+});
+
+test('check c-place: -3/2 sits between -2 and -1', () => {
+  const v = m.dec(step(-3, 2));
+  assert.ok(v > -2 && v < -1);
+  assert.equal(correct(C['c-place']), 0);
+});
+
+test('check c-compare: -2/3 > -3/4 via -8/12 > -9/12', () => {
+  assert.ok(step(-2, 3) > step(-3, 4));                // -8 > -9 in twelfths
+  assert.equal(correct(C['c-compare']), 0);
+});
+
+test('check c-mult: 1/2 x 1/3 = 1/6 (1 cell of 6)', () => {
+  close((1 / 2) * (1 / 3), 1 / 6);
+  assert.equal(correct(C['c-mult']), 0);
+});
+
+test('practice p-temp: -3 + 5 = 2; common errors are -8 and 8', () => {
+  close(m.dec(m.add(step(-3, 1), step(5, 1))), 2);
+  assert.equal(P['p-temp'].answer, 2);
+  assert.deepEqual(plain(P['p-temp'].commonErrors.map((e) => e.value)).sort((a, b) => a - b), [-8, 8]);
+});
+
+test('practice p-water: -3/4 + 1/2 = -1/4 -> 0.25 below the mark', () => {
+  const c = m.dec(m.add(step(-3, 4), step(1, 2)));
+  close(c, -0.25);
+  assert.equal(P['p-water'].answer, 0.25);
+  assert.deepEqual(plain(P['p-water'].commonErrors.map((e) => e.value)).sort((a, b) => a - b), [-0.25, 1.25]);
+});
+
+test('practice p-sign: (-2/3) x (-3/4) = +1/2 (positive)', () => {
+  close((-2 / 3) * (-3 / 4), 1 / 2);
+  assert.equal(correct(P['p-sign']), 0);
+});
+
+test('practice p-div: 3/4 : 2/3 = 9/8 > 3/4 (grows)', () => {
+  const r = (3 / 4) / (2 / 3);
+  close(r, 9 / 8); assert.ok(r > 3 / 4);
+  assert.equal(correct(P['p-div']), 0);
+});
+
+test('practice p-error: 1/2 + 1/3 = 5/6, not 2/5', () => {
+  close(1 / 2 + 1 / 3, 5 / 6);
+  assert.ok(2 / 5 < 1 / 2);                            // the absurd-method check
+  assert.equal(correct(P['p-error']), 0);
+});
+
+test('practice p-whatif: -1/2 + a negative lands left of -1/2', () => {
+  assert.ok(m.dec(m.add(step(-1, 2), step(-1, 4))) < -0.5);
+  assert.equal(correct(P['p-whatif']), 0);
+});
+
+test('practice p-order: written smallest to largest is strictly increasing', () => {
+  const vals = [-3 / 2, -5 / 6, 0, 1 / 4, 2 / 3];
+  for (let i = 1; i < vals.length; i++) assert.ok(vals[i - 1] < vals[i]);
+  assert.equal(P['p-order'].items.length, vals.length);
+});
+
+test('practice p-classify: every item lands in its declared bucket', () => {
+  const items = { '-5/4': -5 / 4, '-2/3': -2 / 3, '0.3': 0.3, '-0.9': -0.9, '7/2': 7 / 2, '-3/2': -3 / 2 };
+  const bucketOf = (v) => (v < -1 ? 'lt' : v <= 0 ? 'mid' : 'gt');
+  P['p-classify'].items.forEach((it) => {
+    const v = items[it.text.en];
+    assert.equal(it.bucket, bucketOf(v), it.text.en + ' = ' + v);
+  });
+});
+
+test('apply a-bank: 200 - 250 = -50', () => {
+  assert.equal(200 - 250, -50);
+  assert.equal(correct(A['a-bank']), 0);
+});
+
+test('apply a-flood: -1/2 + 3/4 = +1/4 (above the mark)', () => {
+  close(-1 / 2 + 3 / 4, 1 / 4);
+  assert.equal(correct(A['a-flood']), 0);
+});
+
+test('apply a-temp: -4 < -1 < 12, Mau Son coldest', () => {
+  assert.ok(-4 < -1 && -1 < 12);
+  assert.equal(correct(A['a-temp']), 0);
+});
+
+test('apply a-cups: (3/2) : (1/4) = 6; common errors 0.375 and 1.25', () => {
+  close((3 / 2) / (1 / 4), 6);
+  assert.equal(A['a-cups'].answer, 6);
+  assert.deepEqual(plain(A['a-cups'].commonErrors.map((e) => e.value)).sort((a, b) => a - b), [0.375, 1.25]);
+});
+
+test('mission numbers: 4 - (-18) = 22 and -18 - 3 = -21', () => {
+  assert.equal(4 - (-18), 22);
+  assert.equal(-18 - 3, -21);
+});
