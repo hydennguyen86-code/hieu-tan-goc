@@ -68,7 +68,7 @@
     '<text x="396" y="26" font-size="16" font-weight="800" fill="#334155">°C</text>' +
     '<line x1="300" y1="310" x2="200" y2="310" stroke="' + BLUE + '" stroke-width="3"/>' + T(100, 286, '0 °C', '0 °C', { size: 22, weight: 800, fill: BLUE }) + T(100, 330, 'Nước đá tan', 'Melting ice', { size: 15, weight: 700, fill: INK }) +
     '<line x1="300" y1="206" x2="200" y2="206" stroke="' + GREEN + '" stroke-width="3"/>' + T(100, 184, 'khoảng 37 °C', 'about 37 °C', { size: 22, weight: 800, fill: GREEN }) + T(100, 240, 'Người khoẻ', 'A healthy body', { size: 15, weight: 700, fill: INK }) +
-    '<line x1="300" y1="30" x2="200" y2="30" stroke="' + RED + '" stroke-width="3"/>' + T(100, 24, '100 °C', '100 °C', { size: 22, weight: 800, fill: RED }) + T(100, 52, 'Nước sôi: chỉ nhìn', 'Boiling water: look only', { size: 15, weight: 700, fill: INK }) +
+    '<line x1="300" y1="30" x2="200" y2="30" stroke="' + RED + '" stroke-width="3"/>' + T(100, 24, '100 °C', '100 °C', { size: 22, weight: 800, fill: RED }) + T(100, 52, 'Nước sôi, chỉ nhìn', 'Boiling water: look only', { size: 15, weight: 700, fill: INK }) +
     '</svg>';
 
   /* Figure 5: the whole lesson */
@@ -91,7 +91,7 @@
     summary: q('Hai cục tẩy đều “khoảng 4 cm” mà vẫn khác nhau. Con sẽ chọn đúng đơn vị: mm, cm, g, kg, ml, lít, °C.', 'Two erasers are both “about 4 cm” yet different. Pick the right unit: mm, cm, g, kg, ml, litre, °C.'),
 
     terms: [
-      { vi: 'mi-li-mét (mm)', en: 'millimetre (mm)', note: q('đơn vị đo độ dài rất nhỏ: 1 cm = 10 mm', 'a tiny unit of length: 1 cm = 10 mm') },
+      { vi: 'mi-li-mét (mm)', en: 'millimetre (mm)', note: q('đơn vị đo độ dài rất nhỏ, 1 cm = 10 mm', 'a tiny unit of length: 1 cm = 10 mm') },
       { vi: 'xăng-ti-mét (cm)', en: 'centimetre (cm)', note: q('đo độ dài vật nhỏ, như cây bút', 'measures small things, like a pen') },
       { vi: 'gam (g)', en: 'gram (g)', note: q('đo khối lượng vật nhẹ, như gói kẹo', 'measures light things, like a bag of sweets') },
       { vi: 'ki-lô-gam (kg)', en: 'kilogram (kg)', note: q('1 kg = 1000 g', '1 kg = 1000 g') },
@@ -130,17 +130,17 @@
           { text: q('Cục của Bi dài hơn, vì Bi nói trước', 'Bi’s is longer, because Bi spoke first') }
         ],
         answer: 1,
-        reveal: q('Hai cục tẩy có thể khác nhau. Một cục dài 41 mm, cục kia dài 48 mm. Thước chỉ có cm không thấy được chỗ khác nhau nhỏ này. Con cần đơn vị nhỏ hơn: mi-li-mét.', 'The erasers can differ. One is 41 mm long, the other 48 mm. A ruler with only cm cannot show this small difference. You need a smaller unit: the millimetre.')
+        reveal: q('Hai cục tẩy có thể khác nhau. Một cục dài 41 mm, cục kia dài 48 mm. Thước chỉ có cm không cho con thấy chỗ khác nhau nhỏ này. Con cần một đơn vị nhỏ hơn, đó là mi-li-mét.', 'The erasers can differ. One is 41 mm long, the other 48 mm. A ruler with only cm cannot show this small difference. You need a smaller unit: the millimetre.')
       },
 
       explore: {
-        intro: q('Chào mừng đến **phòng thí nghiệm bếp**! Có 4 bàn: thước, cân đĩa, ca đong và nhiệt kế. Bấm các nút ở trên để đổi bàn. Số liệu là số minh hoạ.', 'Welcome to the **kitchen lab**! There are 4 benches: ruler, balance, jug and thermometer. Press the buttons above to switch benches. The numbers are made up for practice.'),
+        intro: q('Chào mừng con đến **phòng thí nghiệm bếp**! Ở đây có 4 bàn, là thước, cân đĩa, ca đong và nhiệt kế. Bấm các nút ở trên để đổi bàn. Các số ở đây chỉ để tập, không phải số thật.', 'Welcome to the **kitchen lab**! There are 4 benches: ruler, balance, jug and thermometer. Press the buttons above to switch benches. The numbers are made up for practice.'),
         widget: 'm3-measure/kitchen-lab',
         tasks: [
-          { id: 'eraser', auto: true, text: q('Bàn thước: đo cục tẩy bằng mm. Nhìn kính lúp, rồi bấm “Kiểm tra”. Thử cả thước chỉ có cm.', 'Ruler bench: measure the eraser in mm. Look in the magnifier, then press “Check”. Also try the cm-only ruler.') },
-          { id: 'balance', auto: true, text: q('Bàn cân đĩa: chọn “Gói đường”. Dùng các quả cân 100 g, 200 g, 500 g cho đến khi cân thăng bằng.', 'Balance bench: choose “Bag of sugar”. Use the 100 g, 200 g and 500 g weights until it balances.') },
-          { id: 'jug', auto: true, text: q('Bàn ca đong: rót nước cho đủ 250 ml. Đọc kỹ vạch chia.', 'Jug bench: pour exactly 250 ml of water. Read the marks with care.') },
-          { id: 'thermo', auto: true, text: q('Bàn nhiệt kế: đọc đúng nhiệt độ của hai tình huống khác nhau.', 'Thermometer bench: read the temperature correctly in two different situations.') }
+          { id: 'eraser', auto: true, text: q('Ở bàn thước, đo cục tẩy bằng mm. Nhìn kính lúp, rồi bấm “Kiểm tra”. Con thử cả thước chỉ có cm nữa.', 'Ruler bench: measure the eraser in mm. Look in the magnifier, then press “Check”. Also try the cm-only ruler.') },
+          { id: 'balance', auto: true, text: q('Ở bàn cân đĩa, chọn “Gói đường”. Dùng các quả cân 100 g, 200 g, 500 g cho đến khi cân thăng bằng.', 'Balance bench: choose “Bag of sugar”. Use the 100 g, 200 g and 500 g weights until it balances.') },
+          { id: 'jug', auto: true, text: q('Ở bàn ca đong, rót nước cho đủ 250 ml. Đọc kỹ vạch chia.', 'Jug bench: pour exactly 250 ml of water. Read the marks with care.') },
+          { id: 'thermo', auto: true, text: q('Ở bàn nhiệt kế, đọc đúng nhiệt độ của hai tình huống khác nhau.', 'Thermometer bench: read the temperature correctly in two different situations.') }
         ]
       },
 
@@ -148,13 +148,13 @@
         blocks: [
           { type: 'text', text: q('Mỗi đơn vị là một “bước đo”. Bước quá to thì đo vật nhỏ không chính xác. Bước quá nhỏ thì số quá dài. Ta chọn bước **vừa với vật**.', 'Each unit is a “step” for measuring. A step that is too big cannot measure a small thing exactly. A step that is too small makes a very long number. We pick the step that **fits the thing**.') },
           { type: 'figure', svg: figRuler,
-            alt: q('Một đoạn thước từ 3 cm đến 5 cm có vạch mm. Cục tẩy dài đến vạch 4 cm rồi thêm 2 vạch mm: 42 mm.', 'A piece of ruler from 3 cm to 5 cm with mm marks. The eraser reaches the 4 cm mark plus 2 mm: 42 mm.'),
-            caption: q('Chia 1 cm thành 10 phần: mỗi phần là 1 mm.', 'Split 1 cm into 10 parts: each part is 1 mm.') },
+            alt: q('Một đoạn thước từ 3 cm đến 5 cm có vạch mm. Cục tẩy dài đến vạch 4 cm rồi thêm 2 vạch mm, vậy là 42 mm.', 'A piece of ruler from 3 cm to 5 cm with mm marks. The eraser reaches the 4 cm mark plus 2 mm: 42 mm.'),
+            caption: q('Chia 1 cm thành 10 phần, mỗi phần là 1 mm.', 'Split 1 cm into 10 parts: each part is 1 mm.') },
           { type: 'chain', title: q('Vì sao cần mi-li-mét?', 'Why do we need millimetres?'), items: [
             q('Thước chỉ có vạch cm. Cục tẩy dài hơn 4 cm một chút.', 'The ruler has cm marks only. The eraser is a little longer than 4 cm.'),
             q('Con chỉ nói được “khoảng 4 cm”. Hai cục tẩy khác nhau vẫn cùng “khoảng 4 cm”.', 'You can only say “about 4 cm”. Two different erasers are both “about 4 cm”.'),
             q('Ta chia 1 cm thành 10 phần bằng nhau. Mỗi phần là 1 mm. Vậy 1 cm = 10 mm.', 'We split 1 cm into 10 equal parts. Each part is 1 mm. So 1 cm = 10 mm.'),
-            q('Đếm thêm vạch mm, ta nói chính xác: 42 mm. Đồ càng nhỏ, càng cần đơn vị nhỏ.', 'Counting the extra mm marks, we say exactly: 42 mm. The smaller the thing, the smaller the unit we need.')
+            q('Đếm thêm các vạch mm, ta nói chính xác được là 42 mm. Đồ càng nhỏ thì càng cần đơn vị nhỏ.', 'Counting the extra mm marks, we say exactly: 42 mm. The smaller the thing, the smaller the unit we need.')
           ] },
           { type: 'check', question: { id: 'c-mm', type: 'mcq',
             prompt: q('Một cái ghim dài 4 cm 5 mm. Đó là bao nhiêu mm?', 'A pin is 4 cm 5 mm long. How many mm is that?'),
@@ -163,13 +163,13 @@
               { text: q('9 mm', '9 mm'), feedback: q('9 là 4 + 5. Nhưng 4 cm không phải 4 mm. 1 cm là 10 mm.', '9 is 4 + 5. But 4 cm is not 4 mm. 1 cm is 10 mm.') },
               { text: q('405 mm', '405 mm'), feedback: q('Con ghép số 4 và 5 thành 405. 4 cm chỉ là 40 mm, rồi cộng 5 mm.', 'You glued 4 and 5 into 405. 4 cm is just 40 mm, then add 5 mm.') }
             ],
-            explain: q('Đổi cm sang mm: nhân với 10, rồi cộng phần mm lẻ.', 'cm to mm: multiply by 10, then add the extra mm.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Luôn đọc số ở đầu kia của vật.”** Không đúng! Nếu đầu vật đặt ở vạch 1 cm thì số ở đầu kia lớn hơn thật 10 mm. Phải lấy số ở đầu phải trừ số ở đầu trái. Tốt nhất là đặt đầu vật đúng vạch 0.', '**“Always read the number at the far end.”** Not true! If the object starts at the 1 cm mark, the number at the far end is 10 mm too big. Take the right number minus the left number. Best of all, start the object exactly at 0.') },
+            explain: q('Muốn đổi cm sang mm, con nhân với 10 rồi cộng thêm phần mm lẻ.', 'cm to mm: multiply by 10, then add the extra mm.') } },
+          { type: 'callout', kind: 'myth', text: q('**“Luôn đọc số ở đầu kia của vật.”** Không đúng! Nếu một đầu vật đặt ở vạch 1 cm thì số ở đầu kia lớn hơn chiều dài thật 10 mm. Con phải lấy số ở đầu phải trừ số ở đầu trái. Tốt nhất là đặt một đầu vật đúng vạch 0.', '**“Always read the number at the far end.”** Not true! If the object starts at the 1 cm mark, the number at the far end is 10 mm too big. Take the right number minus the left number. Best of all, start the object exactly at 0.') },
           { type: 'chain', title: q('Vì sao có cả gam và ki-lô-gam?', 'Why do we have both grams and kilograms?'), items: [
-            q('Gói kẹo rất nhẹ. Nặng khoảng 100 g, nên đếm bằng gam là vừa.', 'A bag of sweets is very light. About 100 g, so grams fit well.'),
-            q('Bao gạo nặng 5 kg. Viết bằng gam là 5000 g: số dài, khó nhớ.', 'A bag of rice weighs 5 kg. In grams that is 5000 g: a long number, hard to remember.'),
+            q('Gói kẹo rất nhẹ, chỉ nặng khoảng 100 g, nên đo bằng gam là vừa.', 'A bag of sweets is very light. About 100 g, so grams fit well.'),
+            q('Bao gạo nặng 5 kg. Viết bằng gam là 5000 g, số dài và khó nhớ.', 'A bag of rice weighs 5 kg. In grams that is 5000 g: a long number, hard to remember.'),
             q('Vật nặng thì dùng đơn vị lớn hơn: 1 kg = 1000 g.', 'For heavy things we use a bigger unit: 1 kg = 1000 g.'),
-            q('Vậy gói kẹo cân bằng g, bao gạo cân bằng kg. Cái nào vừa thì dùng cái đó.', 'So sweets in g, rice in kg. Use whichever fits.')
+            q('Vậy gói kẹo cân bằng g, còn bao gạo cân bằng kg. Đơn vị nào vừa thì dùng đơn vị đó.', 'So sweets in g, rice in kg. Use whichever fits.')
           ] },
           { type: 'check', question: { id: 'c-kg', type: 'mcq',
             prompt: q('Bao gạo nặng 5 kg. Bao gạo nặng bao nhiêu gam?', 'A bag of rice weighs 5 kg. How many grams is that?'),
@@ -178,19 +178,19 @@
               { text: q('500 g', '500 g'), feedback: q('500 g mới là nửa ki-lô-gam. 1 kg có tới 1000 g, không phải 100 g.', '500 g is only half a kilogram. 1 kg is 1000 g, not 100 g.') },
               { text: q('1005 g', '1005 g'), feedback: q('Con cộng 1000 với 5. Nhưng 5 kg là 5 lần 1000 g, nên phải nhân.', 'You added 1000 and 5. But 5 kg is 5 times 1000 g, so we multiply.') }
             ],
-            explain: q('Đổi kg sang g: nhân với 1000.', 'kg to g: multiply by 1000.') } },
+            explain: q('Muốn đổi kg sang g, con nhân với 1000.', 'kg to g: multiply by 1000.') } },
           { type: 'figure', svg: figPillow,
-            alt: q('Cân đĩa nghiêng: cục sắt nhỏ nặng 800 g ở đĩa phải chúi xuống, gối bông to nặng 300 g ở đĩa trái bay lên. Số liệu minh hoạ.', 'A tilted balance: the small iron block of 800 g on the right sinks, the big pillow of 300 g on the left rises. Illustrative numbers.'),
+            alt: q('Cân đĩa nghiêng. Cục sắt nhỏ nặng 800 g ở đĩa phải chúi xuống, gối bông to nặng 300 g ở đĩa trái bay lên. Đây là số minh hoạ.', 'A tilted balance: the small iron block of 800 g on the right sinks, the big pillow of 300 g on the left rises. Illustrative numbers.'),
             caption: q('To không có nghĩa là nặng.', 'Big does not mean heavy.') },
-          { type: 'callout', kind: 'myth', text: q('**“Vật to hơn thì nặng hơn.”** Không đúng! Gối bông to mà nhẹ. Cục sắt nhỏ mà nặng. Chỉ nhìn kích thước thì chưa biết khối lượng. Muốn biết phải cân.', '**“A bigger thing is heavier.”** Not true! A big pillow can be light. A small iron block can be heavy. Size alone does not tell the mass. To find out, weigh it.') },
+          { type: 'callout', kind: 'myth', text: q('**“Vật to hơn thì nặng hơn.”** Không đúng! Gối bông to mà nhẹ. Cục sắt nhỏ mà nặng. Chỉ nhìn vật to hay nhỏ thì chưa biết vật nặng bao nhiêu. Muốn biết, con phải cân.', '**“A bigger thing is heavier.”** Not true! A big pillow can be light. A small iron block can be heavy. Size alone does not tell the mass. To find out, weigh it.') },
           { type: 'chain', title: q('Vì sao có mi-li-lít và lít?', 'Why do we have millilitres and litres?'), items: [
-            q('Một thìa thuốc ho chỉ có vài ml. Lít thì quá to, ml là vừa.', 'A spoon of cough medicine is only a few ml. A litre is too big; ml fits.'),
-            q('Chai nước lớn chứa 1000 ml. Con có thể nói gọn hơn: 1 lít.', 'A big bottle holds 1000 ml. You can say it shorter: 1 litre.'),
+            q('Một thìa thuốc ho chỉ có vài ml. Dùng lít thì quá to, dùng ml mới vừa.', 'A spoon of cough medicine is only a few ml. A litre is too big; ml fits.'),
+            q('Chai nước lớn chứa 1000 ml. Con có thể nói gọn hơn là 1 lít.', 'A big bottle holds 1000 ml. You can say it shorter: 1 litre.'),
             q('Vậy 1 lít = 1000 ml. Chai 500 ml là nửa lít.', 'So 1 litre = 1000 ml. A 500 ml bottle is half a litre.'),
-            q('Cùng một ý với cm và mm, kg và g: đơn vị lớn thì gọn, đơn vị nhỏ thì chính xác.', 'The same idea as cm and mm, kg and g: a big unit is short, a small unit is exact.')
+            q('Giống như cm và mm, kg và g. Đơn vị lớn thì nói gọn, đơn vị nhỏ thì chính xác.', 'The same idea as cm and mm, kg and g: a big unit is short, a small unit is exact.')
           ] },
           { type: 'check', question: { id: 'c-ml', type: 'mcq',
-            prompt: q('Một chai nước 1 lít rót đầy các ly 250 ml. Rót được mấy ly?', 'A 1 litre bottle fills cups of 250 ml. How many cups?'),
+            prompt: q('Một chai nước 1 lít rót đầy các ly, mỗi ly 250 ml. Rót được mấy ly?', 'A 1 litre bottle fills cups of 250 ml. How many cups?'),
             options: [
               { text: q('4 ly', '4 cups'), correct: true, feedback: q('Đúng! 1 lít = 1000 ml. 250 ml được lấy 4 lần là 1000 ml.', 'Yes! 1 litre = 1000 ml. 250 ml taken 4 times makes 1000 ml.') },
               { text: q('2 ly', '2 cups'), feedback: q('2 ly mới được 500 ml, là nửa chai. Còn 500 ml nữa.', '2 cups is only 500 ml, half the bottle. 500 ml is left.') },
@@ -200,19 +200,19 @@
           { type: 'figure', svg: figThermo,
             alt: q('Nhiệt kế từ 0 đến 100 °C. Nước đá tan là 0 °C. Người khoẻ khoảng 37 °C. Nước sôi là 100 °C.', 'A thermometer from 0 to 100 °C. Melting ice is 0 °C. A healthy body is about 37 °C. Boiling water is 100 °C.'),
             caption: q('Ba mốc nên nhớ.', 'Three landmarks to remember.') },
-          { type: 'callout', kind: 'warning', text: q('Nhiệt kế đo **độ nóng, lạnh** và dùng đơn vị °C. Con chỉ **đọc** nhiệt kế. Không tự đo nước sôi hay nước nóng: dễ bị bỏng. Nhờ người lớn.', 'A thermometer measures **how hot or cold** and uses °C. You only **read** it. Never measure boiling or hot water yourself: it can burn you. Ask an adult.') }
+          { type: 'callout', kind: 'warning', text: q('Nhiệt kế đo **độ nóng, lạnh** và dùng đơn vị °C. Con chỉ **đọc** nhiệt kế. Con không tự đo nước sôi hay nước nóng vì dễ bị bỏng. Hãy nhờ người lớn.', 'A thermometer measures **how hot or cold** and uses °C. You only **read** it. Never measure boiling or hot water yourself: it can burn you. Ask an adult.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ: chọn đơn vị vừa với vật. Độ dài: mm, cm, 1 cm = 10 mm. Khối lượng: g, kg, 1 kg = 1000 g. Thể tích: ml, lít, 1 lít = 1000 ml. Nhiệt độ: °C, 0, 37, 100.', 'Diagram: pick the unit that fits. Length: mm, cm, 1 cm = 10 mm. Mass: g, kg, 1 kg = 1000 g. Volume: ml, litre, 1 litre = 1000 ml. Temperature: °C, 0, 37, 100.'),
+          alt: q('Sơ đồ chọn đơn vị vừa với vật. Về độ dài có mm, cm, và 1 cm = 10 mm. Về khối lượng có g, kg, và 1 kg = 1000 g. Về thể tích có ml, lít, và 1 lít = 1000 ml. Về nhiệt độ có °C với các mốc 0, 37, 100.', 'Diagram: pick the unit that fits. Length: mm, cm, 1 cm = 10 mm. Mass: g, kg, 1 kg = 1000 g. Volume: ml, litre, 1 litre = 1000 ml. Temperature: °C, 0, 37, 100.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          q('Chọn đơn vị vừa với vật: đồ nhỏ dùng đơn vị nhỏ để đo chính xác.', 'Pick a unit that fits: small things need a small unit to be exact.'),
-          q('Đổi đơn vị: 1 cm = 10 mm, 1 kg = 1000 g, 1 lít = 1000 ml.', 'Changing units: 1 cm = 10 mm, 1 kg = 1000 g, 1 litre = 1000 ml.'),
-          q('Đọc thước từ vạch 0. To không có nghĩa là nặng: muốn biết phải cân.', 'Read a ruler from 0. Big does not mean heavy: to know, weigh it.'),
-          q('Nhiệt độ đo bằng °C: nước đá tan 0 °C, người khoẻ khoảng 37 °C, nước sôi 100 °C.', 'Temperature is in °C: melting ice 0 °C, a healthy body about 37 °C, boiling water 100 °C.')
+          q('Hãy chọn đơn vị vừa với vật. Đồ nhỏ thì dùng đơn vị nhỏ để đo chính xác.', 'Pick a unit that fits: small things need a small unit to be exact.'),
+          q('Cần nhớ 1 cm = 10 mm, 1 kg = 1000 g, 1 lít = 1000 ml.', 'Changing units: 1 cm = 10 mm, 1 kg = 1000 g, 1 litre = 1000 ml.'),
+          q('Đọc thước từ vạch 0. Vật to chưa chắc nặng, muốn biết thì phải cân.', 'Read a ruler from 0. Big does not mean heavy: to know, weigh it.'),
+          q('Nhiệt độ đo bằng °C. Nước đá tan là 0 °C, người khoẻ khoảng 37 °C, nước sôi là 100 °C.', 'Temperature is in °C: melting ice 0 °C, a healthy body about 37 °C, boiling water 100 °C.')
         ],
         links: [
           { lesson: 'm3-mul-div', note: q('Đổi từ đơn vị lớn sang đơn vị nhỏ là phép nhân: 4 cm = 4 × 10 mm.', 'Changing from a big unit to a small unit is multiplication: 4 cm = 4 × 10 mm.') },
@@ -240,11 +240,11 @@
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Bi đặt đầu bút ở vạch 1 cm. Đầu kia ở vạch 13 cm. Bi nói: “Bút dài 13 cm.” Bi sai ở đâu?', 'Bi puts one end of a pen at 1 cm. The other end is at 13 cm. Bi says: “The pen is 13 cm.” What is wrong?'),
             options: [
-              { text: q('Bi quên trừ vạch đầu: bút dài 13 − 1 = 12 cm', 'Bi forgot the start mark: it is 13 − 1 = 12 cm'), correct: true, feedback: q('Đúng! Bút bắt đầu ở vạch 1 nên phải lấy 13 trừ 1.', 'Yes! The pen starts at 1, so take 13 minus 1.') },
+              { text: q('Bi quên trừ vạch đầu, bút dài 13 − 1 = 12 cm', 'Bi forgot the start mark: it is 13 − 1 = 12 cm'), correct: true, feedback: q('Đúng! Bút bắt đầu ở vạch 1 nên phải lấy 13 trừ 1.', 'Yes! The pen starts at 1, so take 13 minus 1.') },
               { text: q('Bi phải đổi sang mm nên đáp án là 13 mm', 'Bi must switch to mm, so the answer is 13 mm'), feedback: q('Đổi đơn vị không làm số đo thành 13 mm. 13 cm vẫn là 130 mm.', 'Changing unit does not turn it into 13 mm. 13 cm is still 130 mm.') },
               { text: q('Bi không sai, vì số đầu kia luôn là chiều dài', 'Bi is right, the far-end number is always the length'), feedback: q('Chỉ đúng khi đầu bút ở vạch 0. Ở đây đầu bút ở vạch 1.', 'That works only if the pen starts at 0. Here it starts at 1.') }
             ],
-            explain: q('Chiều dài = số ở đầu phải trừ số ở đầu trái.', 'Length = right-end number minus left-end number.') },
+            explain: q('Chiều dài bằng số ở đầu phải trừ số ở đầu trái.', 'Length = right-end number minus left-end number.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu con đo hạt gạo dài 7 mm bằng thước chỉ có vạch cm thì sao?', 'What if you measure a 7 mm rice grain with a ruler that has cm marks only?'),
@@ -256,13 +256,13 @@
             explain: q('Vật nhỏ cần thước có vạch mm.', 'A small thing needs a ruler with mm marks.') },
 
           { id: 'p-heavy', type: 'mcq', kind: 'explain',
-            prompt: q('Một quả bóng bay rất to. Một cục sắt rất nhỏ. Cái nào nặng hơn?', 'A huge balloon. A tiny iron block. Which is heavier?'),
+            prompt: q('Có một quả bóng bay rất to và một cục sắt rất nhỏ. Cái nào nặng hơn?', 'A huge balloon. A tiny iron block. Which is heavier?'),
             options: [
               { text: q('Phải cân mới biết', 'You must weigh them to know'), correct: true, feedback: q('Đúng! Kích thước không cho biết khối lượng.', 'Yes! Size does not tell the mass.') },
               { text: q('Quả bóng, vì nó to hơn', 'The balloon, because it is bigger'), feedback: q('Bóng to nhưng bên trong là không khí rất nhẹ. Gối bông cũng vậy.', 'The balloon is big but full of very light air. The pillow was the same.') },
               { text: q('Cục sắt, vì sắt luôn nặng hơn', 'The iron, because iron is always heavier'), feedback: q('Cục sắt rất nhỏ có thể còn nhẹ hơn một vật khác to. Phải cân mới chắc.', 'A tiny iron block can be lighter than a bigger thing. Only weighing makes sure.') }
             ],
-            explain: q('To hay nhỏ chưa nói được nặng hay nhẹ. Dùng cân.', 'Big or small does not say heavy or light. Use a balance.') },
+            explain: q('Vật to hay nhỏ chưa cho biết vật nặng hay nhẹ. Con hãy dùng cân.', 'Big or small does not say heavy or light. Use a balance.') },
 
           { id: 'p-cm-mm', type: 'numeric', kind: 'compute',
             prompt: q('Cái bút dài 3 cm. Đó là bao nhiêu mi-li-mét?', 'A pen is 3 cm long. How many millimetres is that?'),
@@ -275,29 +275,29 @@
             explain: q('3 × 10 = 30 mm.', '3 × 10 = 30 mm.') },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: q('Xếp từ NHẸ đến NẶNG:', 'Put in order, LIGHTEST first:'),
+            prompt: q('Xếp từ nhẹ nhất đến nặng nhất.', 'Put in order, LIGHTEST first:'),
             items: [
               { text: q('800 g', '800 g') },
               { text: q('1 kg', '1 kg') },
               { text: q('1100 g', '1100 g') },
               { text: q('2 kg', '2 kg') }
             ],
-            wrongFeedback: q('Đưa về cùng đơn vị gam: 1 kg = 1000 g, 2 kg = 2000 g. Rồi so sánh.', 'Put them all in grams: 1 kg = 1000 g, 2 kg = 2000 g. Then compare.'),
+            wrongFeedback: q('Con hãy đổi hết về gam: 1 kg = 1000 g, 2 kg = 2000 g. Rồi so sánh.', 'Put them all in grams: 1 kg = 1000 g, 2 kg = 2000 g. Then compare.'),
             explain: q('800 g, 1000 g, 1100 g, 2000 g. Đổi về cùng đơn vị rồi so sánh.', '800 g, 1000 g, 1100 g, 2000 g. Change to the same unit, then compare.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: q('Đổi 5 cm sang mm. Phép tính nào đúng?', 'Change 5 cm to mm. Which sum is right?'),
             options: [
-              { text: q('5 × 10', '5 × 10'), correct: true, feedback: q('Đúng! Giống bài nhân: 5 nhóm, mỗi nhóm 10 mm, được 50 mm.', 'Yes! Like the multiplication lesson: 5 groups of 10 mm make 50 mm.') },
-              { text: q('5 + 10', '5 + 10'), feedback: q('5 + 10 = 15 là cộng lẫn đơn vị. Mỗi cm là một nhóm 10 mm nên phải nhân.', '5 + 10 = 15 mixes the units. Each cm is a group of 10 mm, so we multiply.') },
+              { text: q('5 × 10', '5 × 10'), correct: true, feedback: q('Đúng! Giống bài phép nhân, 5 nhóm, mỗi nhóm 10 mm, được 50 mm.', 'Yes! Like the multiplication lesson: 5 groups of 10 mm make 50 mm.') },
+              { text: q('5 + 10', '5 + 10'), feedback: q('5 + 10 = 15 là cộng hai đơn vị khác nhau. Mỗi cm là một nhóm 10 mm nên phải nhân.', '5 + 10 = 15 mixes the units. Each cm is a group of 10 mm, so we multiply.') },
               { text: q('5 : 10', '5 ÷ 10'), feedback: q('Chia cho ra số nhỏ hơn 1. Đổi sang đơn vị nhỏ thì số phải lớn hơn.', 'Dividing gives less than 1. In a smaller unit the number gets bigger.') }
             ],
-            explain: q('Đổi sang đơn vị nhỏ hơn: nhân.', 'To a smaller unit: multiply.') }
+            explain: q('Đổi sang đơn vị nhỏ hơn thì nhân.', 'To a smaller unit: multiply.') }
         ]
       },
 
       apply: {
-        intro: q('Trong bếp, ở chợ, ở nhà thuốc đều có số đo. Mỗi lần hãy hỏi: **đơn vị nào vừa với vật này?**', 'In the kitchen, at the market and at the pharmacy there are numbers. Each time ask: **which unit fits this thing?**'),
+        intro: q('Số đo có ở khắp nơi, như trong bếp, ngoài chợ và ở nhà thuốc. Mỗi lần, con hãy tự hỏi **đơn vị nào vừa với vật này?**', 'In the kitchen, at the market and at the pharmacy there are numbers. Each time ask: **which unit fits this thing?**'),
         questions: [
           { id: 'a-balance', type: 'mcq', kind: 'real-world',
             prompt: q('Đĩa trái có túi bột. Đĩa phải có quả cân 500 g, 200 g và 100 g. Cân thăng bằng. Túi bột nặng bao nhiêu?', 'The left pan has a bag of flour. The right pan has 500 g, 200 g and 100 g weights. The balance is level. How heavy is the flour?'),
@@ -306,7 +306,7 @@
               { text: q('500 g', '500 g'), feedback: q('Con chỉ nhìn quả cân to nhất. Cả ba quả cân đều có trên đĩa.', 'You looked only at the biggest weight. All three weights are on the pan.') },
               { text: q('700 g', '700 g'), feedback: q('700 g là 500 + 200: con bỏ sót quả cân 100 g. Phải cộng đủ cả ba quả.', '700 g is 500 + 200: you left out the 100 g weight. Add all three.') }
             ],
-            explain: q('Cân thăng bằng: hai bên nặng bằng nhau.', 'A level balance: both sides weigh the same.') },
+            explain: q('Cân thăng bằng thì hai bên nặng bằng nhau.', 'A level balance: both sides weigh the same.') },
 
           { id: 'a-fever', type: 'mcq', kind: 'real-world',
             prompt: q('Nhiệt kế đặt dưới nách bé chỉ 39 °C. Điều này cho biết gì?', 'A thermometer under a child’s arm reads 39 °C. What does it tell us?'),
@@ -328,19 +328,19 @@
               { text: q('Bình nước uống ở nhà', 'The drinking-water tank at home'), bucket: 'l', feedback: q('Bình nước chứa hàng chục lít.', 'A water tank holds tens of litres.') },
               { text: q('Sốt hay không sốt', 'A fever or no fever'), bucket: 'c', feedback: q('Nhiệt kế cho số °C.', 'A thermometer gives a number in °C.') }
             ],
-            explain: q('Nước ít: ml. Nước nhiều: lít. Nóng, lạnh: °C.', 'A little water: ml. A lot: litre. Hot or cold: °C.') },
+            explain: q('Nước ít thì dùng ml, nước nhiều thì dùng lít, nóng hay lạnh thì dùng °C.', 'A little water: ml. A lot: litre. Hot or cold: °C.') },
 
           { id: 'a-bag', type: 'numeric', kind: 'compute',
             prompt: q('Mẹ mua 2 kg gạo. Mẹ nấu cơm hết 500 g. Còn lại bao nhiêu gam?', 'Mum buys 2 kg of rice. Cooking uses 500 g. How many grams are left?'),
             answer: 1500, tolerance: 0, unit: q('g', 'g'),
             commonErrors: [
-              { value: 1000, feedback: q('Con mới đổi 2 kg ra 2000 g rồi trừ nhầm 1000. Mẹ chỉ nấu hết 500 g.', 'You changed 2 kg to 2000 g but took away 1000. Cooking used only 500 g.') },
-              { value: 2500, feedback: q('2500 là 2000 + 500: con đã cộng. Mẹ nấu hết 500 g thì phải trừ đi.', '2500 is 2000 + 500: you added. Cooking used up 500 g, so subtract.') }
+              { value: 1000, feedback: q('Con đã đổi 2 kg ra 2000 g, nhưng lại trừ nhầm 1000. Mẹ chỉ nấu hết 500 g.', 'You changed 2 kg to 2000 g but took away 1000. Cooking used only 500 g.') },
+              { value: 2500, feedback: q('2500 là 2000 + 500, con đã cộng. Mẹ nấu hết 500 g thì con phải trừ đi.', '2500 is 2000 + 500: you added. Cooking used up 500 g, so subtract.') }
             ],
-            wrongFeedback: q('Đổi 2 kg ra gam: 2000 g. Rồi trừ 500 g.', 'Change 2 kg to grams: 2000 g. Then take away 500 g.'),
+            wrongFeedback: q('Con hãy đổi 2 kg ra gam, được 2000 g. Rồi trừ đi 500 g.', 'Change 2 kg to grams: 2000 g. Then take away 500 g.'),
             explain: q('2000 g − 500 g = 1500 g.', '2000 g − 500 g = 1500 g.') }
         ],
-        mission: q('Cùng bố mẹ đọc khối lượng in trên bao gạo và gói mì. Rồi dùng thước đo 3 món trong cặp, ghi bằng mm. Nhớ đặt đầu vật ở vạch 0. Không đụng vào nước nóng.', 'With a parent, read the mass printed on a rice bag and a noodle packet. Then measure 3 things in your school bag with a ruler and write the answer in mm. Start each thing at 0. Do not touch hot water.')
+        mission: q('Con cùng bố mẹ đọc khối lượng in trên bao gạo và gói mì. Rồi dùng thước đo 3 món đồ trong cặp, ghi kết quả bằng mm. Nhớ đặt một đầu vật ở vạch 0. Đừng đụng vào nước nóng.', 'With a parent, read the mass printed on a rice bag and a noodle packet. Then measure 3 things in your school bag with a ruler and write the answer in mm. Start each thing at 0. Do not touch hot water.')
       },
 
       review: {

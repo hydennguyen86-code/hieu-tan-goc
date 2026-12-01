@@ -115,8 +115,8 @@
       text(563, 276, 'Màn', 'Screen');
       if (ok) st.seenAligned = true; else if (Math.abs(st.offset) >= 20) st.seenOff = true;
       if (st.seenAligned && st.seenOff) ctx.done('straight');
-      if (ok) observe('Ba lỗ thẳng hàng: chùm hẹp tới được màn và hiện một chấm sáng.', 'The three holes line up: the narrow beam reaches the screen and makes a bright spot.');
-      else observe('Lỗ bìa 2 lệch ' + Math.abs(st.offset) * CM + ' cm: chùm đập vào phần bìa đặc, màn không sáng.', 'Card 2’s hole is ' + Math.abs(st.offset) * CM + ' cm off: the beam hits solid card and the screen stays dark.');
+      if (ok) observe('Ba lỗ thẳng hàng nên chùm hẹp tới được màn và hiện một chấm sáng.', 'The three holes line up: the narrow beam reaches the screen and makes a bright spot.');
+      else observe('Lỗ bìa 2 lệch ' + Math.abs(st.offset) * CM + ' cm nên chùm đập vào phần bìa đặc và màn không sáng.', 'Card 2’s hole is ' + Math.abs(st.offset) * CM + ' cm off: the beam hits solid card and the screen stays dark.');
       legend([['Nét đứt: đường thẳng đi qua hai lỗ ngoài', 'Dashed: straight line through the outer holes'], ['Chấm cam: nơi ánh sáng dừng lại', 'Orange dot: where the light stops']]);
     }
     function buildStraight() {
@@ -126,9 +126,9 @@
 
     /* ---------- part 2: beams ---------- */
     var BEAMS = {
-      parallel: ['Chùm song song: các tia không gặp nhau, bề rộng chùm giữ nguyên.', 'Parallel beam: the rays never meet and the beam keeps its width.'],
-      convergent: ['Chùm hội tụ: các tia gặp nhau ở một điểm rồi tách ra; bề rộng nhỏ dần tới điểm đó.', 'Convergent beam: the rays meet at one point and then spread; the width shrinks towards that point.'],
-      divergent: ['Chùm phân kì: các tia tỏa ra từ một điểm; bề rộng chùm tăng dần.', 'Divergent beam: the rays spread out from one point and the beam keeps widening.']
+      parallel: ['Chùm song song có các tia không gặp nhau, bề rộng chùm giữ nguyên.', 'Parallel beam: the rays never meet and the beam keeps its width.'],
+      convergent: ['Chùm hội tụ có các tia gặp nhau ở một điểm rồi tách ra, và bề rộng nhỏ dần tới điểm đó.', 'Convergent beam: the rays meet at one point and then spread; the width shrinks towards that point.'],
+      divergent: ['Chùm phân kì có các tia tỏa ra từ một điểm, và bề rộng chùm tăng dần.', 'Divergent beam: the rays spread out from one point and the beam keeps widening.']
     };
     function drawBeam() {
       var X0 = 110, X1 = 560, offs = [-60, -30, 0, 30, 60], type = st.beam;
@@ -199,9 +199,9 @@
         ['Mỗi dải nửa tối: ' + fmt1(bandCm) + ' cm', 'Each partial-shadow band: ' + fmt1(bandCm) + ' cm'],
         ['Vùng tối: ' + (e.inner > 0 ? fmt1(umbraCm) + ' cm' : 'không còn') , 'Full shadow: ' + (e.inner > 0 ? fmt1(umbraCm) + ' cm' : 'gone')]
       ]);
-      if (!half) observe('Nguồn điểm: không có dải nửa tối, rìa bóng sắc.', 'Point source: no partial-shadow band, so the edge is sharp.');
-      else if (e.inner <= 0) observe('Nguồn rộng hơn vật chắn và màn đủ xa: vùng tối biến mất, chỉ còn nửa tối.', 'The source is wider than the blocker and the screen is far enough: the full shadow is gone, only partial shadow remains.');
-      else observe('Nguồn rộng: giữa là vùng tối, hai bên là dải nửa tối rộng ' + fmt1(bandCm) + ' cm.', 'Wide source: full shadow in the middle, a partial-shadow band ' + fmt1(bandCm) + ' cm wide on each side.');
+      if (!half) observe('Nguồn điểm thì không có dải nửa tối, nên rìa bóng sắc.', 'Point source: no partial-shadow band, so the edge is sharp.');
+      else if (e.inner <= 0) observe('Nguồn rộng hơn vật chắn và màn đủ xa nên vùng tối biến mất, chỉ còn nửa tối.', 'The source is wider than the blocker and the screen is far enough: the full shadow is gone, only partial shadow remains.');
+      else observe('Nguồn rộng thì ở giữa là vùng tối, hai bên là dải nửa tối rộng ' + fmt1(bandCm) + ' cm.', 'Wide source: full shadow in the middle, a partial-shadow band ' + fmt1(bandCm) + ' cm wide on each side.');
     }
     function buildShadow() {
       ctrl.appendChild(slider('source-width', 'Bề rộng nguồn sáng', 'Width of the light source', 0, 40, 4, st.half, function (v) { st.half = v; draw(); }, function (v) { return fmt1(v) + ' cm'; }));
@@ -244,9 +244,9 @@
       if (st.seenLit && st.seenShield) ctx.done('energy');
       var name = ['không có', 'yếu', '', 'mạnh'][lvl], nameEn = ['none', 'weak', '', 'strong'][lvl];
       legend([['Mức ánh sáng tới: ' + name + ' (minh hoạ)', 'Light reaching them: ' + nameEn + ' (illustration)'], ['Quạt quay khi pin có điện', 'The fan turns when the panel makes electricity']]);
-      if (!st.on) observe('Đèn tắt: không có ánh sáng tới, quạt đứng yên, bìa không ấm lên.', 'Lamp off: no light arrives, the fan is still and the card does not warm.');
-      else if (st.shield) observe('Tấm chắn giữ lại ánh sáng: không có năng lượng tới pin và bìa, quạt đứng yên.', 'The shield stops the light: no energy reaches the panel or the card, so the fan is still.');
-      else observe(st.near ? 'Đèn gần: nhiều ánh sáng tới, pin cấp điện cho quạt và bìa đen ấm lên rõ.' : 'Đèn xa: ánh sáng tới yếu hơn, quạt quay chậm và bìa ấm lên ít.', st.near ? 'Lamp near: lots of light arrives, the panel powers the fan and the black card warms clearly.' : 'Lamp far: weaker light, the fan turns slowly and the card warms a little.');
+      if (!st.on) observe('Đèn tắt nên không có ánh sáng tới, quạt đứng yên và bìa không ấm lên.', 'Lamp off: no light arrives, the fan is still and the card does not warm.');
+      else if (st.shield) observe('Tấm chắn giữ lại ánh sáng nên không có năng lượng tới pin và bìa, quạt đứng yên.', 'The shield stops the light: no energy reaches the panel or the card, so the fan is still.');
+      else observe(st.near ? 'Đèn gần nên nhiều ánh sáng tới, pin cấp điện cho quạt và bìa đen ấm lên rõ.' : 'Đèn xa nên ánh sáng tới yếu hơn, quạt quay chậm và bìa ấm lên ít.', st.near ? 'Lamp near: lots of light arrives, the panel powers the fan and the black card warms clearly.' : 'Lamp far: weaker light, the fan turns slowly and the card warms a little.');
     }
     function buildEnergy() {
       ctrl.appendChild(group('Đèn', 'Lamp', [

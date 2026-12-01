@@ -146,7 +146,7 @@
   function dip(lat) { return Math.atan(2 * Math.tan(lat / DEG)) * DEG; }
 
   var OBJECTS = [
-    { id: 'clip', vi: 'Kẹp giấy thép', en: 'Steel paper clip', magnetic: true, why: { vi: 'Thép chứa sắt: vật liệu từ. Riêng inox (thép không gỉ), nhiều loại hút rất yếu hoặc không hút.', en: 'Steel contains iron: a magnetic material. Stainless steel is the exception: many kinds are only weakly attracted or not at all.' } },
+    { id: 'clip', vi: 'Kẹp giấy thép', en: 'Steel paper clip', magnetic: true, why: { vi: 'Thép chứa sắt nên là vật liệu từ. Riêng inox (thép không gỉ), nhiều loại hút rất yếu hoặc không hút.', en: 'Steel contains iron: a magnetic material. Stainless steel is the exception: many kinds are only weakly attracted or not at all.' } },
     { id: 'can-soda', vi: 'Lon nước ngọt', en: 'Soft-drink can', magnetic: false, why: { vi: 'Lon làm bằng nhôm, nhôm không phải vật liệu từ.', en: 'The can is aluminium, which is not a magnetic material.' } },
     { id: 'nail', vi: 'Đinh sắt', en: 'Iron nail', magnetic: true, why: { vi: 'Sắt là vật liệu từ điển hình.', en: 'Iron is the classic magnetic material.' } },
     { id: 'wire', vi: 'Dây đồng', en: 'Copper wire', magnetic: false, why: { vi: 'Đồng không bị nam châm hút rõ dù dẫn điện rất tốt.', en: 'Copper is not noticeably attracted, even though it conducts well.' } },
@@ -309,7 +309,7 @@
       if (st.marks.length >= 5 && cell >= 4) ctx.done('probe');
       if (st.earth && barStrength(st.cx, st.cy) < 0.45) ctx.done('far');
       return {
-        vi: 'Đầu N của kim chỉ ' + word.vi + '. Từ trường của thanh ở đây ' + sw.vi + (st.earth ? '; có thêm từ trường Trái Đất kéo kim về phía Bắc (lên trên).' : '.') + ' Đã để lại ' + st.marks.length + ' mũi tên.',
+        vi: 'Đầu N của kim chỉ ' + word.vi + '. Từ trường của thanh ở đây ' + sw.vi + (st.earth ? '. Ngoài ra còn có từ trường Trái Đất kéo kim về phía Bắc (lên trên).' : '.') + ' Đã để lại ' + st.marks.length + ' mũi tên.',
         en: 'The N end of the needle points ' + word.en + '. The bar\'s field here is ' + sw.en + (st.earth ? '; Earth\'s field also pulls the needle to the north (up).' : '.') + ' ' + st.marks.length + ' arrows left.'
       };
     }
@@ -346,7 +346,7 @@
           ? { vi: 'Mạt sắt bắt đầu xoay theo từ trường. Gõ thêm một lần nữa.', en: 'The filings start to turn with the field. Tap once more.' }
           : st.lines
             ? { vi: 'Đường sức đi ra từ cực N, đi vào cực S; mau ở gần cực, thưa ở xa. Mạt sắt nằm dọc theo các đường này.', en: 'Field lines leave N and enter S; close together near the poles, spread out far away. The filings lie along them.' }
-            : { vi: 'Mạt sắt xếp thành các đường cong nối hai cực: đó là từ phổ. Bật "Hiện đường sức" để so sánh.', en: 'The filings form curves joining the poles: the magnetic field pattern. Switch on "Show field lines" to compare.' };
+            : { vi: 'Mạt sắt xếp thành các đường cong nối hai cực, gọi là từ phổ. Bật "Hiện đường sức" để so sánh.', en: 'The filings form curves joining the poles: the magnetic field pattern. Switch on "Show field lines" to compare.' };
     }
 
     function update() {
@@ -450,9 +450,9 @@
     });
     svg.appendChild(el('line', { x1: BAR.x0 + 20, y1: 160, x2: BAR.x1 - 24, y2: 160, stroke: '#0f766e', 'stroke-width': 2.4, 'stroke-dasharray': '6 5', 'marker-end': head }));
     barRects(svg, BAR.x0, BAR.y0, BAR.x1 - BAR.x0, false, S, el);
-    svg.appendChild(S.biText(450, 62, { vi: 'Gần cực: đường sức mau, từ trường mạnh', en: 'Near a pole: lines close together, strong field' }, { size: 15, fill: '#0f766e', weight: 800 }));
+    svg.appendChild(S.biText(450, 62, { vi: 'Gần cực, đường sức mau, từ trường mạnh', en: 'Near a pole: lines close together, strong field' }, { size: 15, fill: '#0f766e', weight: 800 }));
     svg.appendChild(S.biText(100, 290, { vi: 'Xa nam châm: thưa, từ trường yếu', en: 'Far away: spread out, weak field' }, { size: 15, fill: '#0f766e', weight: 800 }));
-    svg.appendChild(S.biText(320, 214, { vi: 'Trong thanh: nét đứt, từ S về N', en: 'Inside the bar: dashed, from S to N' }, { size: 14, fill: '#475569', weight: 700 }));
+    svg.appendChild(S.biText(320, 214, { vi: 'Trong thanh, nét đứt đi từ S về N', en: 'Inside the bar: dashed, from S to N' }, { size: 14, fill: '#475569', weight: 700 }));
     host.appendChild(svg);
   }
   fieldmap.model = { fieldLines: fieldLines };
@@ -509,10 +509,10 @@
       scene.appendChild(el('circle', { cx: p.x, cy: p.y, r: 3.5, fill: INK }));
       
       var msg = Math.abs(lat) < 5
-        ? { vi: 'Gần xích đạo kim gần như nằm ngang, đầu N chỉ về hướng Bắc.', en: 'Near the equator the needle lies almost flat and its N end points north.' }
+        ? { vi: 'Gần xích đạo, kim gần như nằm ngang và đầu N chỉ về hướng Bắc.', en: 'Near the equator the needle lies almost flat and its N end points north.' }
         : Math.abs(lat) < 50
-          ? { vi: 'Ở vĩ độ trung bình kim chỉ về phía Bắc và hơi chúc xuống (bán cầu Bắc) hoặc ngẩng lên (bán cầu Nam). Hình là mô hình lý tưởng.', en: 'At middle latitudes the needle points north and tilts down (north) or up (south). The picture is an idealised model.' }
-          : { vi: 'Gần cực, kim chúc xuống (hoặc ngẩng lên) rất mạnh vì đường sức gần như thẳng đứng. Hình là mô hình lý tưởng.', en: 'Near the poles the needle tilts steeply because the field lines are almost vertical. The picture is an idealised model.' };
+          ? { vi: 'Ở vĩ độ trung bình, kim chỉ về phía Bắc và hơi chúc xuống (bán cầu Bắc) hoặc ngẩng lên (bán cầu Nam). Hình này là mô hình lý tưởng.', en: 'At middle latitudes the needle points north and tilts down (north) or up (south). The picture is an idealised model.' }
+          : { vi: 'Gần cực, kim chúc xuống (hoặc ngẩng lên) rất nhiều vì đường sức gần như thẳng đứng. Hình này là mô hình lý tưởng.', en: 'Near the poles the needle tilts steeply because the field lines are almost vertical. The picture is an idealised model.' };
       KL.ui.clear(out);
       out.appendChild(bi(msg));
       svg.setAttribute('aria-label', I.plain(msg));

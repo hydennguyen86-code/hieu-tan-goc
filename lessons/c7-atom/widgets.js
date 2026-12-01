@@ -186,9 +186,9 @@
       // feedback message
       if (!atom.p && !atom.e && !atom.n) setMsg({ vi: 'Xưởng đang trống. Thêm proton để bắt đầu một nguyên tố.', en: 'The workshop is empty. Add protons to start an element.' });
       else if (!atom.p) setMsg({ vi: 'Chưa có proton nên chưa phải nguyên tử của nguyên tố nào. Thêm proton để bắt đầu.', en: 'With no protons this is not an atom of any element yet. Add protons to start.' }, 'warn');
-      else if (q !== 0) setMsg({ vi: 'Chưa trung hoà: ' + atom.p + ' proton nhưng ' + atom.e + ' electron. Vẫn là ' + info.vi + ' vì số proton không đổi, nhưng hạt này mang điện ' + fmtCharge(q) + '.',
+      else if (q !== 0) setMsg({ vi: 'Chưa trung hoà, vì có ' + atom.p + ' proton nhưng ' + atom.e + ' electron. Vẫn là ' + info.vi + ' vì số proton không đổi, nhưng hạt này mang điện ' + fmtCharge(q) + '.',
         en: 'Not neutral: ' + atom.p + ' protons but ' + atom.e + ' electrons. Still ' + info.en + ', because the proton number has not changed, but this particle has a charge of ' + fmtCharge(q) + '.' }, 'warn');
-      else setMsg({ vi: 'Nguyên tử ' + info.vi + ' trung hoà: ' + atom.p + ' proton (+) cân bằng ' + atom.e + ' electron (−).', en: 'A neutral ' + info.en + ' atom: ' + atom.p + ' protons (+) balance ' + atom.e + ' electrons (−).' }, 'ok');
+      else setMsg({ vi: 'Đây là nguyên tử ' + info.vi + ' trung hoà, vì ' + atom.p + ' proton (+) cân bằng với ' + atom.e + ' electron (−).', en: 'A neutral ' + info.en + ' atom: ' + atom.p + ' protons (+) balance ' + atom.e + ' electrons (−).' }, 'ok');
 
       if (atom.p === 6 && atom.n === 6 && atom.e === 6) ctx.done('carbon');
       if (shells[1] === 8) ctx.done('shell2');

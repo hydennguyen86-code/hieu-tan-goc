@@ -197,7 +197,7 @@
     var legend = h('div.dn-legend', null, [chip(ME, { vi: 'Con (Việt Nam)', en: 'You (Viet Nam)' }), chip(FR, { vi: 'Bạn ở phía đối diện', en: 'A friend on the opposite side' })]);
     var note = bi({ vi: 'Đây là mô hình. Hai bạn đứng trên đường vòng giữa Trái Đất cho dễ nhìn. Giờ trong hình chỉ để minh hoạ. Mặt Trời thật to và xa hơn nhiều so với hình vẽ.', en: 'This is a model. The two children stand on the middle line of the Earth to keep things easy to see. The hours in the picture are only for illustration. The real Sun is much bigger and much further away than in the drawing.' }, 'p', 'muted');
     [svg, legend,
-      h('div.wk-group', null, [bi({ vi: 'Quay Trái Đất: kéo thanh trượt, kéo quả cầu, hoặc bấm nút', en: 'Turn the Earth: drag the slider, drag the globe, or press a button' }, 'span', 'wk-label'),
+      h('div.wk-group', null, [bi({ vi: 'Quay Trái Đất bằng thanh trượt, quả cầu hoặc nút bấm', en: 'Turn the Earth: drag the slider, drag the globe, or press a button' }, 'span', 'wk-label'),
         h('div.dn-row', null, [slider, spinBtn])]),
       h('div.wk-group', null, [bi({ vi: 'Nhảy tới lúc (giờ ở chỗ con)', en: 'Jump to (time where you are)' }, 'span', 'wk-label'), jumpBox]),
       readout, msg, both, note].forEach(function (n) { host.appendChild(n); });
@@ -244,8 +244,8 @@
         readout.appendChild(h('span.wk-value', { style: 'color:' + ME }, bi({ vi: 'Chỗ con: ' + model.clock(hMe) + ', ' + PHASES[phMe].vi.toLowerCase(), en: 'You: ' + model.clock(hMe) + ', ' + PHASES[phMe].en.toLowerCase() })));
         readout.appendChild(h('span.wk-value', { style: 'color:' + FR }, bi({ vi: 'Chỗ bạn: ' + model.clock(hFr) + ', ' + PHASES[phFr].vi.toLowerCase(), en: 'Friend: ' + model.clock(hFr) + ', ' + PHASES[phFr].en.toLowerCase() })));
         var text;
-        if (phMe === 'sunrise') text = { vi: 'Bình minh ở chỗ con: nơi con đứng vừa đi vào vùng sáng, ở phía đông. Bên kia Trái Đất đang là hoàng hôn.', en: 'Sunrise where you are: your spot is just entering the lit half, on the east side. On the far side it is sunset.' };
-        else if (phMe === 'sunset') text = { vi: 'Hoàng hôn ở chỗ con: nơi con đứng sắp đi vào vùng tối, ở phía tây. Bên kia Trái Đất đang là bình minh.', en: 'Sunset where you are: your spot is about to enter the dark half, on the west side. On the far side it is sunrise.' };
+        if (phMe === 'sunrise') text = { vi: 'Chỗ con đang là bình minh. Nơi con đứng vừa đi vào vùng sáng, ở phía đông. Bên kia Trái Đất đang là hoàng hôn.', en: 'Sunrise where you are: your spot is just entering the lit half, on the east side. On the far side it is sunset.' };
+        else if (phMe === 'sunset') text = { vi: 'Chỗ con đang là hoàng hôn. Nơi con đứng sắp đi vào vùng tối, ở phía tây. Bên kia Trái Đất đang là bình minh.', en: 'Sunset where you are: your spot is about to enter the dark half, on the west side. On the far side it is sunrise.' };
         else if (model.isDay(hMe)) text = { vi: 'Chỗ con là ban ngày vì đang quay về phía Mặt Trời. Chỗ bạn ở phía đối diện nên là ban đêm.', en: 'It is day where you are, because you face the Sun. Your friend is on the opposite side, so it is night there.' };
         else text = { vi: 'Chỗ con là ban đêm vì đang quay lưng với Mặt Trời. Chỗ bạn ở phía đối diện nên là ban ngày.', en: 'It is night where you are, because you face away from the Sun. Your friend is on the opposite side, so it is day there.' };
         KL.ui.clear(msg).appendChild(bi(text));

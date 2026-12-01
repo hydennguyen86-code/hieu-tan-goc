@@ -247,8 +247,8 @@
       });
       var par = model.isParallel(st.tilt), ratio = model.farRatio(st.tilt);
       KL.ui.clear(status).appendChild(bi(par
-        ? { vi: 'Hai đường thẳng a và b KHÔNG BAO GIỜ cắt nhau: a // b.', en: 'Lines a and b NEVER meet: a is parallel to b.' }
-        : { vi: 'a và b cắt nhau ở xa, cách chừng ' + Math.round(ratio) + ' lần khoảng cách vuông góc từ Q đến a; chúng lệch nhau ' + Math.abs(st.tilt) + '°.', en: 'a and b meet far away, about ' + Math.round(ratio) + ' times the perpendicular distance from Q to a; they differ by ' + Math.abs(st.tilt) + '°.' }));
+        ? { vi: 'Hai đường thẳng a và b không bao giờ cắt nhau, tức là a // b.', en: 'Lines a and b NEVER meet: a is parallel to b.' }
+        : { vi: 'a và b cắt nhau ở rất xa, cách chừng ' + Math.round(ratio) + ' lần khoảng cách vuông góc từ Q đến a. Hai đường lệch nhau ' + Math.abs(st.tilt) + '°.', en: 'a and b meet far away, about ' + Math.round(ratio) + ' times the perpendicular distance from Q to a; they differ by ' + Math.abs(st.tilt) + '°.' }));
       status.setAttribute('data-parallel', par ? '1' : '0');
       var key = st.pair + '|' + st.tilt + '|' + st.gamma + '|' + (st.slide >= 0.98 ? 1 : 0) + '|' + st.which;
       if (key !== lastMsg) {
@@ -257,13 +257,13 @@
         if (st.pair !== 'none') {
           var pv = model.pairValues(st.gamma, st.tilt, st.pair), name = { alt: { vi: 'so le trong', en: 'alternate interior' }, corr: { vi: 'đồng vị', en: 'corresponding' }, coint: { vi: 'trong cùng phía', en: 'co-interior' } }[st.pair];
           var p0 = pv[0], txtV, txtE;
-          if (st.pair === 'coint') { txtV = '∠' + p0.pair[0] + ' + ∠' + p0.pair[1] + ' = ' + p0.sum + '°' + (p0.supplementary ? ': bù nhau (tổng 180°).' : ': không phải 180°.'); txtE = '∠' + p0.pair[0] + ' + ∠' + p0.pair[1] + ' = ' + p0.sum + '°' + (p0.supplementary ? ': they add to 180°.' : ': not 180°.'); }
-          else { txtV = '∠' + p0.pair[0] + ' = ' + p0.values[0] + '°, ∠' + p0.pair[1] + ' = ' + p0.values[1] + '°' + (p0.equal ? ': BẰNG NHAU.' : ': lệch ' + Math.abs(p0.delta) + '°.'); txtE = '∠' + p0.pair[0] + ' = ' + p0.values[0] + '°, ∠' + p0.pair[1] + ' = ' + p0.values[1] + '°' + (p0.equal ? ': EQUAL.' : ': differ by ' + Math.abs(p0.delta) + '°.'); }
-          m = { vi: 'Cặp ' + name.vi + ' (chữ ' + model.SHAPE[st.pair] + '): ' + txtV, en: 'Pair type: ' + name.en + ' (' + model.SHAPE[st.pair] + ' shape): ' + txtE };
+          if (st.pair === 'coint') { txtV = '∠' + p0.pair[0] + ' + ∠' + p0.pair[1] + ' = ' + p0.sum + '°' + (p0.supplementary ? ', hai góc bù nhau (tổng 180°).' : ', tổng không bằng 180°.'); txtE = '∠' + p0.pair[0] + ' + ∠' + p0.pair[1] + ' = ' + p0.sum + '°' + (p0.supplementary ? ': they add to 180°.' : ': not 180°.'); }
+          else { txtV = '∠' + p0.pair[0] + ' = ' + p0.values[0] + '°, ∠' + p0.pair[1] + ' = ' + p0.values[1] + '°' + (p0.equal ? ', hai góc bằng nhau.' : ', hai góc lệch nhau ' + Math.abs(p0.delta) + '°.'); txtE = '∠' + p0.pair[0] + ' = ' + p0.values[0] + '°, ∠' + p0.pair[1] + ' = ' + p0.values[1] + '°' + (p0.equal ? ': EQUAL.' : ': differ by ' + Math.abs(p0.delta) + '°.'); }
+          m = { vi: 'Cặp ' + name.vi + ' (chữ ' + model.SHAPE[st.pair] + '). ' + txtV, en: 'Pair type: ' + name.en + ' (' + model.SHAPE[st.pair] + ' shape): ' + txtE };
         } else if (st.slide >= 0.98) {
           m = st.tilt === 0
-            ? { vi: 'Cụm góc trượt xuống Q chồng KHÍT lên các góc của b: góc đồng vị bằng nhau, vì chúng là cùng một góc đã được trượt đi.', en: 'The cluster slid down to Q fits EXACTLY on the angles at b: corresponding angles are equal because they are the same angle slid along.' }
-            : { vi: 'Cụm góc trượt xuống Q KHÔNG khít: còn lệch ' + Math.abs(st.tilt) + '°. Hai góc đồng vị không bằng nhau, và a, b cắt nhau.', en: 'The cluster at Q does NOT fit: it is off by ' + Math.abs(st.tilt) + '°. Corresponding angles are not equal, and a and b meet.' };
+            ? { vi: 'Cụm góc trượt xuống Q chồng khít lên các góc của b. Vậy góc đồng vị bằng nhau, vì chúng là cùng một góc, chỉ bị trượt đi.', en: 'The cluster slid down to Q fits EXACTLY on the angles at b: corresponding angles are equal because they are the same angle slid along.' }
+            : { vi: 'Cụm góc trượt xuống Q không khít, còn lệch ' + Math.abs(st.tilt) + '°. Hai góc đồng vị không bằng nhau, và a, b cắt nhau.', en: 'The cluster at Q does NOT fit: it is off by ' + Math.abs(st.tilt) + '°. Corresponding angles are not equal, and a and b meet.' };
         } else m = { vi: 'Kéo thanh trượt (hoặc chấm tím) để trượt cụm góc từ P xuống Q dọc theo c. Rồi xoay b và thử lại.', en: 'Drag the slider (or the purple dot) to slide the cluster from P down to Q along c. Then turn b and try again.' };
         KL.ui.clear(msg).appendChild(bi(m));
       }

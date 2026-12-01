@@ -96,13 +96,13 @@
       seg({ vi: 'Mặt sàn', en: 'Floor' }, SURFACES.map(function (s) { return { value: s.id, label: s.name }; }), function () { return cfg.surface; }, function (v) { cfg.surface = v; }, 'surface'),
       seg({ vi: 'Khối lượng', en: 'Mass' }, [1, 2, 3].map(function (m) { return { value: m, label: m + ' kg' }; }), function () { return cfg.mass; }, function (v) { cfg.mass = v; }, 'mass'),
       seg({ vi: 'Cách đặt', en: 'Placement' }, [{ value: false, label: { vi: 'Nằm (mặt rộng)', en: 'Flat (wide face)' } }, { value: true, label: { vi: 'Dựng (mặt hẹp)', en: 'Upright (narrow face)' } }], function () { return cfg.upright; }, function (v) { cfg.upright = v; }, 'upright'),
-      seg({ vi: 'Di chuyển kiểu', en: 'Moves by' }, [{ value: false, label: { vi: 'Trượt', en: 'Sliding' } }, { value: true, label: { vi: 'Lăn trên bánh xe', en: 'Rolling on wheels' } }], function () { return cfg.wheels; }, function (v) { cfg.wheels = v; }, 'wheels')
+      seg({ vi: 'Cách di chuyển', en: 'Moves by' }, [{ value: false, label: { vi: 'Trượt', en: 'Sliding' } }, { value: true, label: { vi: 'Lăn trên bánh xe', en: 'Rolling on wheels' } }], function () { return cfg.wheels; }, function (v) { cfg.wheels = v; }, 'wheels')
     ]);
-    var pullRow = h('div.wk-group.fr-pull', null, [bi({ vi: 'Lực kéo: con kéo thanh trượt TỪ TỪ sang phải', en: 'Pull: drag the slider SLOWLY to the right' }, 'span', 'wk-label'),
+    var pullRow = h('div.wk-group.fr-pull', null, [bi({ vi: 'Lực kéo (con kéo thanh trượt thật chậm sang phải)', en: 'Pull: drag the slider SLOWLY to the right' }, 'span', 'wk-label'),
       h('div.fr-pull-row', null, [slider, h('button.wk-btn', { type: 'button', 'data-role': 'stop', onclick: function () { stop(); } }, bi({ vi: 'Thả tay', en: 'Let go' }))])]);
 
     host.appendChild(svg); host.appendChild(pullRow); host.appendChild(readout); host.appendChild(msg); host.appendChild(controls);
-    host.appendChild(h('div.fr-logbox', null, [bi({ vi: 'Sổ ghi: lực kéo lúc khối bắt đầu chuyển động', en: 'Notebook: pull at the moment the block starts to move' }, 'span', 'wk-label'), log]));
+    host.appendChild(h('div.fr-logbox', null, [bi({ vi: 'Sổ ghi lực kéo lúc khối bắt đầu chuyển động', en: 'Notebook: pull at the moment the block starts to move' }, 'span', 'wk-label'), log]));
 
     function blockSize() { return cfg.upright ? { w: 62, h: 124 } : { w: 124, h: 62 }; }
 
@@ -183,9 +183,9 @@
     function setMsg(key, r) {
       var text = {
         idle:    { vi: 'Khối đang đứng yên. Hãy kéo thanh trượt thật chậm và nhìn mũi tên đỏ.', en: 'The block is at rest. Drag the slider very slowly and watch the red arrow.' },
-        static:  { vi: 'Vẫn đứng yên: lực ma sát nghỉ tự lớn lên đúng bằng lực kéo, hai lực cân bằng.', en: 'Still at rest: static friction grows to exactly match the pull, so the forces balance.' },
-        sliding: { vi: 'Đang trượt: lực ma sát trượt giữ nguyên khoảng ' + fmt(r.friction) + ' N, nhỏ hơn mức lớn nhất của ma sát nghỉ (' + fmt(model.limit(cfg)) + ' N).', en: 'Sliding: sliding friction stays at about ' + fmt(r.friction) + ' N, less than the largest static friction (' + fmt(model.limit(cfg)) + ' N).' },
-        rolling: { vi: 'Lăn trên bánh xe: lực ma sát lăn chỉ khoảng ' + fmt(r.friction) + ' N. Nhỏ hơn ma sát trượt rất nhiều!', en: 'Rolling on wheels: rolling friction is only about ' + fmt(r.friction) + ' N. Far smaller than sliding friction!' },
+        static:  { vi: 'Khối vẫn đứng yên vì ma sát nghỉ tự lớn lên đúng bằng lực kéo, hai lực cân bằng nhau.', en: 'Still at rest: static friction grows to exactly match the pull, so the forces balance.' },
+        sliding: { vi: 'Khối đang trượt. Ma sát trượt giữ nguyên khoảng ' + fmt(r.friction) + ' N, nhỏ hơn mức lớn nhất của ma sát nghỉ (' + fmt(model.limit(cfg)) + ' N).', en: 'Sliding: sliding friction stays at about ' + fmt(r.friction) + ' N, less than the largest static friction (' + fmt(model.limit(cfg)) + ' N).' },
+        rolling: { vi: 'Khối lăn trên bánh xe nên ma sát lăn chỉ khoảng ' + fmt(r.friction) + ' N, nhỏ hơn ma sát trượt rất nhiều!', en: 'Rolling on wheels: rolling friction is only about ' + fmt(r.friction) + ' N. Far smaller than sliding friction!' },
         slowing: { vi: 'Lực kéo nhỏ hơn lực ma sát nên khối chậm dần rồi dừng.', en: 'The pull is smaller than friction, so the block slows down and stops.' }
       }[key];
       if (msg.getAttribute('data-key') === key && key !== 'sliding' && key !== 'rolling') return;

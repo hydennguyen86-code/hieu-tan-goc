@@ -104,7 +104,7 @@
     svg.appendChild(el('path', { d: 'M' + PX + ',84 L' + PX + ',126 M' + PX + ',126 L' + (PX - 12) + ',' + GROUND + ' M' + PX + ',126 L' + (PX + 12) + ',' + GROUND +
       ' M' + PX + ',96 L' + (PX + 20) + ',90 M' + PX + ',96 L' + (PX + 22) + ',100', stroke: C.ink, 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }));
     svg.appendChild(S.biText(PX, 26, { vi: 'Con vỗ tay', en: 'You clap' }, { size: 14, weight: 800, fill: C.ink }));
-    var gRays = el('g'), gWall = el('g', { 'data-role': 'wall', 'aria-label': KL.i18n.plain({ vi: 'Bức vách: kéo sang trái phải, hoặc dùng phím mũi tên', en: 'The wall: drag left or right, or use the arrow keys' }) });
+    var gRays = el('g'), gWall = el('g', { 'data-role': 'wall', 'aria-label': KL.i18n.plain({ vi: 'Bức vách, kéo sang trái phải hoặc dùng phím mũi tên', en: 'The wall: drag left or right, or use the arrow keys' }) });
     var gDist = el('g'), gTL = el('g'), gFront = el('g');
     [gRays, gDist, gWall, gFront, gTL].forEach(function (n) { svg.appendChild(n); });
 
@@ -149,7 +149,7 @@
       return h('div.wk-group', null, [bi({ vi: 'Bề mặt của vách', en: 'Wall surface' }, 'span', 'wk-label'), boxEl]);
     }
     host.appendChild(svg);
-    host.appendChild(h('div.wk-group', null, [bi({ vi: 'Khoảng cách tới vách: kéo vách trên hình hoặc kéo thanh này', en: 'Distance to the wall: drag the wall or this slider' }, 'span', 'wk-label'),
+    host.appendChild(h('div.wk-group', null, [bi({ vi: 'Khoảng cách tới vách (kéo vách trên hình hoặc kéo thanh này)', en: 'Distance to the wall: drag the wall or this slider' }, 'span', 'wk-label'),
       h('div.sr-row', null, [slider])]));
     host.appendChild(h('div.wk-controls', null, [seg()]));
     host.appendChild(h('div.sr-row', null, [clapBtn, soundBtn]));
@@ -214,11 +214,11 @@
       ].forEach(function (r) { readout.appendChild(bi(r, 'span', 'wk-value')); });
 
       var text = bnd === 'blend'
-        ? { vi: 'Âm phản xạ về chỉ sau ' + num(t * 1000, 0).vi + ' ms, chưa tới 1/15 s: nó hoà vào âm trực tiếp. Tai nghe một tiếng, có thể to hơn, "đầy" hơn.', en: 'The reflection arrives only ' + num(t * 1000, 0).en + ' ms later, under 1/15 s: it blends into the direct sound. You hear one sound, perhaps louder and fuller.' }
+        ? { vi: 'Âm phản xạ về chỉ sau ' + num(t * 1000, 0).vi + ' ms, chưa tới 1/15 s nên hoà vào âm trực tiếp. Tai chỉ nghe một tiếng, có thể to hơn và "đầy" hơn.', en: 'The reflection arrives only ' + num(t * 1000, 0).en + ' ms later, under 1/15 s: it blends into the direct sound. You hear one sound, perhaps louder and fuller.' }
         : bnd === 'edge'
-          ? { vi: 'Vùng ranh giới (từ 1/15 s đến 0,1 s): có tai tách được hai tiếng, có tai không. Tiếng vỗ ngắn dễ tách hơn tiếng nói kéo dài.', en: 'Borderline (1/15 s to 0.1 s): some people can split the two sounds, some cannot. A short clap is easier to split than drawn-out speech.' }
-          : { vi: 'Âm phản xạ về sau ' + num(t * 1000, 0).vi + ' ms: đủ muộn để nghe thành một tiếng riêng, đó là tiếng vang.', en: 'The reflection arrives ' + num(t * 1000, 0).en + ' ms later: late enough to be heard as a separate sound, an echo.' };
-      if (faint) text = { vi: text.vi + ' Nhưng âm dội rất yếu: giữa tiếng ồn xung quanh có thể không nghe ra.', en: text.en + ' But the reflection is very weak: with other noise around you may not notice it.' };
+          ? { vi: 'Vùng ranh giới (từ 1/15 s đến 0,1 s). Có người tách được hai tiếng, có người không. Tiếng vỗ ngắn dễ tách hơn tiếng nói kéo dài.', en: 'Borderline (1/15 s to 0.1 s): some people can split the two sounds, some cannot. A short clap is easier to split than drawn-out speech.' }
+          : { vi: 'Âm phản xạ về sau ' + num(t * 1000, 0).vi + ' ms, đủ muộn để nghe thành một tiếng riêng. Đó là tiếng vang.', en: 'The reflection arrives ' + num(t * 1000, 0).en + ' ms later: late enough to be heard as a separate sound, an echo.' };
+      if (faint) text = { vi: text.vi + ' Nhưng âm dội rất yếu nên giữa tiếng ồn xung quanh, con có thể không nghe ra.', en: text.en + ' But the reflection is very weak: with other noise around you may not notice it.' };
       if (t > TL_MAX) text = { vi: text.vi + ' (Vạch cam đã ra ngoài thước 300 ms.)', en: text.en + ' (The orange spike is beyond the 300 ms ruler.)' };
       KL.ui.clear(msg).appendChild(bi(text));
       msg.setAttribute('data-key', bnd + (faint ? '-faint' : ''));
@@ -259,7 +259,7 @@
         if (soundOn && audio.ac.state === 'suspended' && audio.ac.resume) audio.ac.resume();
       } catch (e) {
         audio = null; soundOn = false;
-        KL.ui.clear(msg).appendChild(bi({ vi: 'Máy này không phát được âm thanh. Không sao: thước thời gian vẫn cho con thấy đủ.', en: 'This device cannot play sound. No problem: the time ruler still shows everything.' }));
+        KL.ui.clear(msg).appendChild(bi({ vi: 'Máy này không phát được âm thanh. Không sao, thước thời gian vẫn cho con thấy đủ.', en: 'This device cannot play sound. No problem: the time ruler still shows everything.' }));
       }
       drawSoundBtn();
     }
@@ -332,7 +332,7 @@
       KL.ui.clear(info);
       info.appendChild(bi(pinged ? { vi: 'Thời gian sóng đi xuống rồi dội về: t = ' + num(sonarModel.roundTrip(DEPTHS[idx]), 1).vi + ' s', en: 'Time for the pulse to go down and come back: t = ' + num(sonarModel.roundTrip(DEPTHS[idx]), 1).en + ' s' }
         : { vi: 'Bấm "Phát sóng" để đo thời gian đi và về', en: 'Press "Send a ping" to measure the round-trip time' }, 'span', 'wk-value'));
-      info.appendChild(bi({ vi: 'Âm trong nước biển: khoảng 1 500 m/s', en: 'Sound in sea water: about 1,500 m/s' }, 'span', 'wk-value'));
+      info.appendChild(bi({ vi: 'Âm đi trong nước biển khoảng 1 500 m/s', en: 'Sound in sea water: about 1,500 m/s' }, 'span', 'wk-value'));
     }
     function say(key) {
       var T = {

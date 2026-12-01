@@ -29,7 +29,7 @@
   /* Figure 1: equal versus not equal */
   var figEqual = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" fill="#f8fafc"/>' +
     bar(40, 30, 560, 70, eq(3), true) + T(320, 134, 'Bằng nhau: phần tô là một phần ba (1/3)', 'Equal: the coloured piece is one third (1/3)', { size: 17, weight: 800, fill: GREEN }) +
-    bar(40, 180, 560, 70, [0.2, 0.5, 0.3], true) + T(320, 284, 'Không bằng nhau: KHÔNG phải một phần ba', 'Not equal: NOT one third', { size: 17, weight: 800, fill: RED }) +
+    bar(40, 180, 560, 70, [0.2, 0.5, 0.3], true) + T(320, 284, 'Không bằng nhau nên không phải một phần ba', 'Not equal: NOT one third', { size: 17, weight: 800, fill: RED }) +
     '</svg>';
 
   /* Figure 2: more pieces, smaller pieces */
@@ -63,7 +63,7 @@
     '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,225 L140,170"/><path d="M380,225 L620,170"/><path d="M380,295 L140,350"/><path d="M380,295 L620,350"/></g>' +
     box(220, 210, 320, 100, '#ede9fe', PURPLE) +
     T(380, 252, 'MỘT PHẦN MẤY', 'UNIT FRACTIONS', { size: 24, weight: 800, fill: '#4c1d95' }) +
-    box(20, 20, 240, 150, '#ffffff', MUTED) + T(140, 56, 'Phải BẰNG NHAU', 'Pieces must be EQUAL', { size: 17, weight: 800, fill: INK }) + bar(50, 110, 180, 34, eq(3), true) +
+    box(20, 20, 240, 150, '#ffffff', MUTED) + T(140, 56, 'Phải bằng nhau', 'Pieces must be EQUAL', { size: 17, weight: 800, fill: INK }) + bar(50, 110, 180, 34, eq(3), true) +
     box(500, 20, 240, 150, '#ffffff', MUTED) + T(620, 56, 'Nhiều phần hơn', 'More pieces', { size: 17, weight: 800, fill: INK }) + T(620, 112, 'mỗi phần bé hơn', 'each piece is smaller', { size: 15, fill: INK }) +
     box(20, 350, 240, 150, '#ffffff', MUTED) + T(140, 384, 'Dùng cho nhóm đồ vật', 'Works for groups', { size: 17, weight: 800, fill: INK }) + T(140, 440, '1/3 của 12 = 12 : 3', '1/3 of 12 = 12 ÷ 3', { size: 15, weight: 700, fill: PURPLE }) +
     box(500, 350, 240, 150, '#ffffff', MUTED) + T(620, 384, 'Đọc là', 'We say', { size: 17, weight: 800, fill: INK }) + T(620, 424, '1/2 một phần hai', '1/2 one half', { size: 15, fill: INK }) + T(620, 468, '1/4 một phần tư', '1/4 one quarter', { size: 15, fill: INK }) +
@@ -117,13 +117,13 @@
       },
 
       explore: {
-        intro: q('Con có ba chế độ: **cắt bánh**, **so sánh hai bánh**, và **nhóm viên bi**. Bấm các nút và chạm vào các phần bánh.', 'You have three views: **cut a cake**, **compare two cakes**, and **a group of marbles**. Press the buttons and tap the cake pieces.'),
+        intro: q('Con có ba chế độ là **cắt bánh**, **so sánh hai bánh** và **nhóm viên bi**. Bấm các nút và chạm vào các phần bánh.', 'You have three views: **cut a cake**, **compare two cakes**, and **a group of marbles**. Press the buttons and tap the cake pieces.'),
         widget: 'm3-fractions/slice-lab',
         tasks: [
-          { id: 'equal', auto: true, text: q('Cắt bánh “Bằng nhau” thành 3 phần. Chạm vào một phần. Nó tên là gì?', 'Cut the cake “Equal” into 3 pieces. Tap one piece. What is its name?') },
+          { id: 'equal', auto: true, text: q('Cắt bánh “Bằng nhau” thành 3 phần. Chạm vào một phần. Phần ấy tên là gì?', 'Cut the cake “Equal” into 3 pieces. Tap one piece. What is its name?') },
           { id: 'uneven', auto: true, text: q('Đổi sang “Không bằng nhau” rồi chạm vào một phần. Gọi tên được không? Vì sao?', 'Switch to “Not equal” and tap a piece. Can you name it? Why?') },
-          { id: 'compare', auto: true, text: q('Chế độ “So sánh hai bánh”: chọn 2 và 8. Phần nào bé hơn?', 'In “Compare two cakes”: choose 2 and 8. Which piece is smaller?') },
-          { id: 'group', auto: true, text: q('Chế độ “Nhóm viên bi”: 12 viên chia thành 3 nhóm. Một nhóm có mấy viên?', 'In “Group of marbles”: 12 marbles in 3 groups. How many in one group?') }
+          { id: 'compare', auto: true, text: q('Vào chế độ “So sánh hai bánh”, chọn 2 và 8. Phần nào bé hơn?', 'In “Compare two cakes”: choose 2 and 8. Which piece is smaller?') },
+          { id: 'group', auto: true, text: q('Vào chế độ “Nhóm viên bi”, chia 12 viên thành 3 nhóm. Một nhóm có mấy viên?', 'In “Group of marbles”: 12 marbles in 3 groups. How many in one group?') }
         ],
         phet: {
           sim: 'fractions-intro', locale: 'vi',
@@ -134,7 +134,7 @@
 
       why: {
         blocks: [
-          { type: 'text', text: q('Khi chia một cái bánh thành các phần **bằng nhau**, một phần gọi là “**một phần mấy**” cái bánh. Chia thành 3 phần bằng nhau: một phần là **một phần ba**.', 'When a cake is cut into **equal** pieces, one piece is called “**one of** the equal parts”. Cut into 3 equal pieces: one piece is **one third**.') },
+          { type: 'text', text: q('Khi chia một cái bánh thành các phần **bằng nhau**, một phần gọi là “**một phần mấy**” cái bánh. Nếu chia thành 3 phần bằng nhau, một phần là **một phần ba**.', 'When a cake is cut into **equal** pieces, one piece is called “**one of** the equal parts”. Cut into 3 equal pieces: one piece is **one third**.') },
           { type: 'figure', svg: figEqual,
             alt: q('Thanh trên chia 3 phần bằng nhau, phần đầu tô màu: một phần ba. Thanh dưới chia 3 phần to nhỏ khác nhau: không phải một phần ba.', 'Top bar cut in 3 equal pieces, first one coloured: one third. Bottom bar cut in 3 unequal pieces: not one third.'),
             caption: q('Phải bằng nhau mới gọi là một phần ba.', 'Pieces must be equal to be called one third.') },
@@ -173,22 +173,22 @@
             q('Không chỉ bánh mới chia được. Con có 12 viên bi.', 'Not only cakes can be cut. You have 12 marbles.'),
             q('Chia 12 viên bi thành 3 nhóm bằng nhau. Mỗi nhóm có 4 viên.', 'Split 12 marbles into 3 equal groups. Each group has 4 marbles.'),
             q('Một nhóm là một phần ba của 12 viên bi. Vậy 1/3 của 12 là 4.', 'One group is one third of the 12 marbles. So 1/3 of 12 is 4.'),
-            q('Chia nhóm bằng nhau chính là phép chia ở bài trước: 12 : 3 = 4.', 'Splitting into equal groups is the division from the last lesson: 12 ÷ 3 = 4.')
+            q('Chia thành các nhóm bằng nhau chính là phép chia ở bài trước, 12 : 3 = 4.', 'Splitting into equal groups is the division from the last lesson: 12 ÷ 3 = 4.')
           ] },
           { type: 'figure', svg: figGroup,
             alt: q('12 viên bi chia thành 3 nhóm, mỗi nhóm 4 viên, nhóm đầu được tô màu.', '12 marbles in 3 groups of 4, the first group coloured.'),
             caption: q('1/3 của 12 = 12 : 3 = 4.', '1/3 of 12 = 12 ÷ 3 = 4.') },
-          { type: 'callout', kind: 'myth', text: q('**“Phân số chỉ dùng cho hình tròn.”** Không! Bánh hình tròn, thanh chữ nhật, một nhóm bi, một sợi dây đều chia được thành các phần bằng nhau.', '**“Fractions are only for circles.”** No! A round cake, a bar, a group of marbles or a piece of string can all be cut into equal parts.') },
-          { type: 'callout', kind: 'model', text: q('Lớp 3 mình chỉ học “một phần mấy”: lấy đúng **một** phần. Số dưới dấu gạch cho biết có mấy phần bằng nhau. Chưa cộng trừ phân số.', 'In grade 3 we only learn “one of equal parts”: taking exactly **one** piece. The bottom number says how many equal parts. We do not add fractions yet.') }
+          { type: 'callout', kind: 'myth', text: q('**“Phân số chỉ dùng cho hình tròn.”** Không! Bánh hình tròn, thanh hình chữ nhật, một nhóm bi hay một sợi dây đều chia được thành các phần bằng nhau.', '**“Fractions are only for circles.”** No! A round cake, a bar, a group of marbles or a piece of string can all be cut into equal parts.') },
+          { type: 'callout', kind: 'model', text: q('Ở lớp 3, con chỉ học “một phần mấy”, tức là lấy đúng **một** phần. Số dưới dấu gạch cho biết có mấy phần bằng nhau. Con chưa phải cộng trừ phân số.', 'In grade 3 we only learn “one of equal parts”: taking exactly **one** piece. The bottom number says how many equal parts. We do not add fractions yet.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ: Một phần mấy ở giữa. Nhánh: phải bằng nhau; nhiều phần hơn thì mỗi phần bé hơn; dùng cho nhóm đồ vật, 1/3 của 12 bằng 12 chia 3; cách đọc 1/2, 1/4.', 'Diagram: unit fractions in the middle. Branches: pieces must be equal; more pieces, smaller pieces; works for groups, 1/3 of 12 is 12 divided by 3; how to say 1/2 and 1/4.'),
+          alt: q('Sơ đồ có “Một phần mấy” ở giữa. Các nhánh nói rằng các phần phải bằng nhau, nhiều phần hơn thì mỗi phần bé hơn, dùng được cho nhóm đồ vật (1/3 của 12 bằng 12 chia 3), và cách đọc 1/2, 1/4.', 'Diagram: unit fractions in the middle. Branches: pieces must be equal; more pieces, smaller pieces; works for groups, 1/3 of 12 is 12 divided by 3; how to say 1/2 and 1/4.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          q('Chia thành các phần BẰNG NHAU, lấy một phần: đó là “một phần mấy”.', 'Cut into EQUAL parts and take one: that is “one of the parts”.'),
+          q('Chia thành các phần **bằng nhau** rồi lấy một phần, đó là “một phần mấy”.', 'Cut into EQUAL parts and take one: that is “one of the parts”.'),
           q('Các phần không bằng nhau thì không gọi được tên “một phần ba”.', 'Unequal pieces cannot be called “one third”.'),
           q('Cùng một cái bánh: nhiều phần hơn thì mỗi phần bé hơn. 1/4 bé hơn 1/2.', 'Same cake: more pieces, smaller pieces. 1/4 is smaller than 1/2.'),
           q('Một phần mấy của một nhóm đồ vật chính là phép chia. 1/3 của 12 = 12 : 3 = 4.', 'One part of a group is a division. 1/3 of 12 = 12 ÷ 3 = 4.')
@@ -208,7 +208,7 @@
               { text: q('Hình B', 'Picture B'), feedback: q('B cũng có 3 phần, nhưng các phần không bằng nhau.', 'B also has 3 pieces, but they are not equal.') },
               { text: q('Hình C', 'Picture C'), feedback: q('C có 4 phần bằng nhau, nên phần tô là một phần tư.', 'C has 4 equal pieces, so the coloured piece is one quarter.') }
             ],
-            explain: q('Cần đủ hai điều: đúng số phần và các phần bằng nhau.', 'You need two things: the right number of pieces, and equal pieces.') },
+            explain: q('Cần đủ hai điều. Phải đúng số phần, và các phần phải bằng nhau.', 'You need two things: the right number of pieces, and equal pieces.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Lan cắt bánh thành 3 phần: một phần to, hai phần bé bằng nhau. Lan lấy phần to nhất và nói: “Tớ lấy một phần ba cái bánh.” Lan sai ở đâu?', 'Lan cuts a cake into 3 pieces: one big and two equal small ones. She takes the biggest piece and says: “I take one third of the cake.” What is wrong?'),
@@ -229,15 +229,15 @@
             explain: q('Nhiều phần hơn thì mỗi phần bé hơn.', 'More pieces make each piece smaller.') },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: q('Cùng một cái bánh. Xếp các phần từ BÉ nhất đến LỚN nhất:', 'The same cake. Put the pieces from SMALLEST to BIGGEST:'),
+            prompt: q('Cùng một cái bánh. Con hãy xếp các phần từ bé nhất đến lớn nhất.', 'The same cake. Put the pieces from SMALLEST to BIGGEST:'),
             items: [
               { text: q('1/8', '1/8') }, { text: q('1/4', '1/4') }, { text: q('1/3', '1/3') }, { text: q('1/2', '1/2') }
             ],
-            wrongFeedback: q('Nhớ: càng chia nhiều phần thì mỗi phần càng bé. Số nào chia nhiều phần nhất?', 'Remember: more pieces means smaller pieces. Which one has the most pieces?'),
+            wrongFeedback: q('Con nhớ nhé, càng chia nhiều phần thì mỗi phần càng bé. Số nào chia nhiều phần nhất?', 'Remember: more pieces means smaller pieces. Which one has the most pieces?'),
             explain: q('1/8 bé nhất vì chia 8 phần. 1/2 lớn nhất vì chỉ chia 2 phần.', '1/8 is smallest because there are 8 pieces. 1/2 is biggest because there are only 2.') },
 
           { id: 'p-sort', type: 'classify', kind: 'explain',
-            prompt: q('Cách cắt nào cho ta một “phần mấy” gọi được tên?', 'Which cuts give a piece we can name as “one of the parts”?'),
+            prompt: q('Cách cắt nào cho một phần mà con gọi được tên?', 'Which cuts give a piece we can name as “one of the parts”?'),
             buckets: [ { id: 'yes', label: q('Gọi được tên', 'Can be named') }, { id: 'no', label: q('Không gọi được', 'Cannot be named') } ],
             items: [
               { text: q('4 phần bằng nhau', '4 equal pieces'), bucket: 'yes', feedback: q('Bằng nhau, nên một phần là một phần tư.', 'Equal, so one piece is one quarter.') },
@@ -252,7 +252,7 @@
             prompt: q('Muốn tìm 1/4 của 8 viên kẹo, ta làm phép tính nào?', 'To find 1/4 of 8 candies, which calculation do we do?'),
             options: [
               { text: q('8 : 4', '8 ÷ 4'), correct: true, feedback: q('Đúng! Chia 8 viên thành 4 nhóm bằng nhau: mỗi nhóm 2 viên.', 'Yes! Split 8 candies into 4 equal groups: 2 in each.') },
-              { text: q('4 : 8', '4 ÷ 8'), feedback: q('Đổi chỗ trong phép chia thì không được. Con nghĩ xem: ta chia số kẹo cho số nhóm, hay số nhóm cho số kẹo?', 'We cannot swap in a division. Think: do we divide the candies by the groups, or the groups by the candies?') },
+              { text: q('4 : 8', '4 ÷ 8'), feedback: q('Trong phép chia, con không đổi chỗ hai số được. Con nghĩ xem, ta chia số kẹo cho số nhóm, hay số nhóm cho số kẹo?', 'We cannot swap in a division. Think: do we divide the candies by the groups, or the groups by the candies?') },
               { text: q('8 × 4', '8 × 4'), feedback: q('Nhân sẽ làm số to lên 32. Mà 1/4 của 8 phải bé hơn 8.', 'Multiplying gives 32. But 1/4 of 8 must be smaller than 8.') }
             ],
             explain: q('Một phần mấy của một nhóm là phép chia.', 'One part of a group is a division.') },
@@ -270,7 +270,7 @@
       },
 
       apply: {
-        intro: q('Phân số có trong bữa ăn, trong trò chơi, trong việc chia đồ. Cứ hỏi: **các phần có bằng nhau không?**', 'Fractions appear in meals, games and sharing. Always ask: **are the parts equal?**'),
+        intro: q('Phân số có trong bữa ăn, trong trò chơi, trong việc chia đồ. Con cứ tự hỏi **các phần có bằng nhau không?**', 'Fractions appear in meals, games and sharing. Always ask: **are the parts equal?**'),
         figure: { svg: figPizza,
           alt: q('Hai cái bánh pizza giống nhau. Một cái cắt 4 phần, một cái cắt 2 phần.', 'Two identical pizzas. One cut in 4 pieces, one cut in 2.'),
           caption: q('Cùng một cái bánh, hai cách cắt.', 'The same pizza, two ways to cut.') },
@@ -282,7 +282,7 @@
               { text: q('Một phần hai', 'One half'), feedback: q('Một phần hai là chia cho 2 bạn. Ở đây có 4 bạn.', 'One half is for 2 friends. Here there are 4.') },
               { text: q('Một phần ba', 'One third'), feedback: q('Một phần ba là chia cho 3 bạn.', 'One third is for 3 friends.') }
             ],
-            explain: q('Chia đều cho mấy bạn thì là một phần mấy.', 'Sharing equally among 4 friends gives each one a quarter; among 3 friends, a third.') },
+            explain: q('Chia đều cho mấy bạn thì mỗi bạn được một phần mấy cái bánh.', 'Sharing equally among 4 friends gives each one a quarter; among 3 friends, a third.') },
 
           { id: 'a-compare', type: 'mcq', kind: 'real-world',
             prompt: q('Hai bạn ăn hai cái bánh giống nhau. Mai ăn 1/2 cái bánh, Nam ăn 1/4 cái bánh. Ai ăn nhiều hơn?', 'Two friends eat two identical cakes. Mai eats 1/2 of a cake, Nam eats 1/4. Who eats more?'),
@@ -294,7 +294,7 @@
             explain: q('Cùng một cái bánh: ít phần hơn thì mỗi phần to hơn.', 'Same cake: fewer pieces, bigger pieces.') },
 
           { id: 'a-size', type: 'mcq', kind: 'what-if',
-            prompt: q('Mai có một cái bánh TO, Nam có một cái bánh BÉ. Mỗi bạn ăn một nửa cái bánh của mình. Ai ăn nhiều bánh hơn?', 'Mai has a BIG cake and Nam has a SMALL cake. Each eats half of their own cake. Who eats more cake?'),
+            prompt: q('Mai có một cái bánh to, Nam có một cái bánh bé. Mỗi bạn ăn một nửa cái bánh của mình. Ai ăn nhiều bánh hơn?', 'Mai has a BIG cake and Nam has a SMALL cake. Each eats half of their own cake. Who eats more cake?'),
             options: [
               { text: q('Mai, vì nửa bánh to thì to hơn', 'Mai, because half of a big cake is bigger'), correct: true, feedback: q('Đúng! Bánh to thì một nửa cũng to. Bánh bé thì một nửa cũng bé.', 'Yes! A big cake has a big half. A small cake has a small half.') },
               { text: q('Bằng nhau, vì cùng là một nửa', 'The same, because both are half'), feedback: q('Cùng là 1/2 nhưng hai cái bánh to nhỏ khác nhau. Con thử vẽ hai cái bánh đó rồi tô một nửa mỗi cái xem.', 'Both are 1/2 but the cakes differ in size. Try drawing both cakes and colouring half of each.') },
@@ -311,19 +311,19 @@
             ],
             explain: q('1/3 của 18 = 18 : 3 = 6.', '1/3 of 18 = 18 ÷ 3 = 6.') }
         ],
-        mission: q('Gấp đôi một tờ giấy: hai nửa có trùng khít nhau không? Gấp đôi nữa để được 4 phần. So sánh phần 1/2 và phần 1/4. Rồi lấy 12 hạt đậu chia thành 3 nhóm bằng nhau.', 'Fold a sheet of paper in half: do the two halves match exactly? Fold again to get 4 parts. Compare a 1/2 part with a 1/4 part. Then split 12 beans into 3 equal groups.')
+        mission: q('Con gấp đôi một tờ giấy. Hai nửa có trùng khít nhau không? Gấp đôi nữa để được 4 phần, rồi so sánh phần 1/2 với phần 1/4. Sau đó lấy 12 hạt đậu chia thành 3 nhóm bằng nhau.', 'Fold a sheet of paper in half: do the two halves match exactly? Fold again to get 4 parts. Compare a 1/2 part with a 1/4 part. Then split 12 beans into 3 equal groups.')
       },
 
       review: {
         cards: [
           { id: 'what', front: q('“Một phần ba” cái bánh là gì?', 'What is “one third” of a cake?'),
-            back: q('Chia bánh thành 3 phần BẰNG NHAU, lấy một phần.', 'Cut the cake into 3 EQUAL pieces and take one.'),
+            back: q('Chia bánh thành 3 phần bằng nhau, rồi lấy một phần.', 'Cut the cake into 3 EQUAL pieces and take one.'),
             figure: { svg: figEqual, alt: q('Thanh chia 3 phần bằng nhau và 3 phần không bằng nhau.', 'A bar cut in 3 equal pieces and a bar cut in 3 unequal pieces.') } },
           { id: 'equal', front: q('Vì sao các phần phải bằng nhau?', 'Why must the pieces be equal?'),
-            back: q('Nếu không, tên “một phần ba” không cho biết phần to cỡ nào và không công bằng.', 'Otherwise “one third” does not tell the size and is not fair.') },
+            back: q('Nếu không, tên “một phần ba” không cho biết phần to cỡ nào, và chia như vậy cũng không công bằng.', 'Otherwise “one third” does not tell the size and is not fair.') },
           { id: 'smaller', front: q('1/2 hay 1/4 bé hơn? Vì sao?', 'Which is smaller, 1/2 or 1/4? Why?'),
             back: q('1/4 bé hơn. Chia nhiều phần hơn thì mỗi phần bé hơn.', '1/4 is smaller. More pieces make each piece smaller.') },
-          { id: 'myth-num', front: q('Đúng hay sai: số lớn hơn dưới gạch thì phần to hơn?', 'True or false: a bigger number below the bar means a bigger piece?'),
+          { id: 'myth-num', front: q('Số dưới gạch càng lớn thì phần càng to. Câu này đúng hay sai?', 'True or false: a bigger number below the bar means a bigger piece?'),
             back: q('Sai. Số dưới gạch là số phần. Nhiều phần hơn thì phần bé hơn.', 'False. The bottom number counts pieces. More pieces means smaller pieces.') },
           { id: 'group', front: q('1/3 của 12 viên bi là mấy viên?', 'How many marbles is 1/3 of 12?'),
             back: q('4 viên, vì 12 : 3 = 4.', '4 marbles, because 12 ÷ 3 = 4.'),

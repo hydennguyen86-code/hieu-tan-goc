@@ -410,7 +410,7 @@
           });
           if (!wrongPicked.length && !missed) { attempt(true); lock(); return; }
           var parts = wrongPicked.map(function (o) { return bi(o.feedback, 'div'); });
-          if (missed) parts.push(bi(I.fmt({ vi: 'Còn {n} ý đúng con chưa chọn.', en: '{n} correct choice(s) still missing.' }, { n: missed }), 'div'));
+          if (missed) parts.push(bi(I.fmt({ vi: 'Con còn thiếu {n} ý đúng.', en: '{n} correct choice(s) still missing.' }, { n: missed }), 'div'));
           attempt(false);
           lockRead(parts, wrongPicked[0] ? wrongPicked[0].feedback : q.prompt, function () {});
         } });

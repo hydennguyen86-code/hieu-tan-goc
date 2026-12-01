@@ -101,7 +101,7 @@ KL.defineManifest({
       ref: { vi: 'Toán 3 · Xem đồng hồ, tháng – năm', en: 'Math 3 · Telling time, months and years' },
       prerequisites: [], related: ['m3-mul-div'] },
     { id: 'm3-measure', grade: 3, subject: 'math', owner: 'Sonnet',
-      title: { vi: 'Đo lường: mi-li-mét, gam, mi-li-lít, độ C', en: 'Measuring: millimetres, grams, millilitres, °C' },
+      title: { vi: 'Đo mi-li-mét, gam, mi-li-lít và độ C', en: 'Measuring: millimetres, grams, millilitres, °C' },
       ref: { vi: 'Toán 3 · Đo lường: mm, g, ml, °C', en: 'Math 3 · Measuring: mm, g, ml, °C' },
       prerequisites: [], related: ['m3-mul-div', 'm3-perimeter-area'] },
 

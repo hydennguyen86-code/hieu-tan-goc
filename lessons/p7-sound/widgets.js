@@ -101,7 +101,7 @@
     svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#f8fafc' }));
     var box = el('rect', { x: XS + 6, y: ROW0 - 20, width: X_END - XS + 6, height: (ROWS - 1) * ROW_GAP + 40, rx: 12, fill: '#eef6ff', stroke: '#bfdbfe', 'stroke-width': 2.5 });
     svg.appendChild(box);
-    svg.appendChild(S.biText(W / 2, 22, { vi: 'Chỗ các hạt dồn sát: vùng nén. Chỗ thưa: vùng dãn.', en: 'Where particles crowd together: compression. Where they spread out: rarefaction.' }, { size: 14, weight: 700, fill: C.ink }));
+    svg.appendChild(S.biText(W / 2, 22, { vi: 'Chỗ các hạt dồn sát là vùng nén, chỗ thưa là vùng dãn.', en: 'Where particles crowd together: compression. Where they spread out: rarefaction.' }, { size: 14, weight: 700, fill: C.ink }));
 
     // speaker
     svg.appendChild(el('rect', { x: 8, y: EAR_Y - 34, width: 30, height: 68, rx: 6, fill: '#334155' }));
@@ -142,13 +142,13 @@
     // vacuum label
     var vacLabel = el('g', { visibility: 'hidden' });
     vacLabel.appendChild(el('rect', { x: 210, y: EAR_Y - 22, width: 250, height: 44, rx: 10, fill: '#ffffff', stroke: C.muted, 'stroke-width': 2 }));
-    vacLabel.appendChild(S.biText(335, EAR_Y - 2, { vi: 'Chân không: không có hạt nào', en: 'Vacuum: no particles at all' }, { size: 15, weight: 800, fill: C.ink }));
+    vacLabel.appendChild(S.biText(335, EAR_Y - 2, { vi: 'Chân không, không có hạt nào', en: 'Vacuum: no particles at all' }, { size: 15, weight: 800, fill: C.ink }));
     svg.appendChild(vacLabel);
 
     // graph of the red particle
     svg.appendChild(el('line', { x1: GX0, y1: GY, x2: GX1, y2: GY, stroke: C.line, 'stroke-width': 2 }));
     svg.appendChild(el('line', { x1: GX0, y1: GY - GH - 4, x2: GX0, y2: GY + GH + 4, stroke: C.line, 'stroke-width': 2 }));
-    svg.appendChild(S.biText(GX0 + 4, GY - GH - 14, { vi: 'Đồ thị dao động của hạt đỏ (lệch khỏi chỗ cũ theo thời gian), KHÔNG phải hình dạng sóng', en: 'Vibration graph of the red particle (shift from home over time), NOT the shape of the wave' }, { size: 13, weight: 700, fill: C.ink, anchor: 'start' }));
+    svg.appendChild(S.biText(GX0 + 4, GY - GH - 14, { vi: 'Đồ thị dao động của hạt đỏ (lệch khỏi chỗ cũ theo thời gian), không phải hình dạng sóng', en: 'Vibration graph of the red particle (shift from home over time), NOT the shape of the wave' }, { size: 13, weight: 700, fill: C.ink, anchor: 'start' }));
     var tracePath = el('path', { fill: 'none', stroke: C.red, 'stroke-width': 3, 'stroke-linejoin': 'round' });
     svg.appendChild(tracePath);
     svg.appendChild(S.biText(GX1, GY + GH + 14, { vi: 'thời gian', en: 'time' }, { size: 13, fill: C.muted, anchor: 'end' }));
@@ -196,7 +196,7 @@
         drawButtons();
       } catch (e) {
         audio = null;
-        KL.ui.clear(msg).appendChild(bi({ vi: 'Máy này không phát được âm thanh. Không sao: con vẫn học đủ bài bằng hình.', en: 'This computer cannot play the tone. No problem: the pictures are enough for the lesson.' }));
+        KL.ui.clear(msg).appendChild(bi({ vi: 'Máy này không phát được âm thanh. Không sao, con vẫn học đủ bài bằng hình.', en: 'This computer cannot play the tone. No problem: the pictures are enough for the lesson.' }));
         msg.setAttribute('data-key', 'noaudio');
       }
     }
@@ -224,8 +224,8 @@
         idle:    { vi: 'Loa đang im. Bấm "Cho loa rung" rồi nhìn kĩ hạt đỏ: nó có bay tới tai không?', en: 'The speaker is silent. Press "Start the speaker" and watch the red particle: does it fly to the ear?' },
         going:   { vi: 'Màng loa đang rung. Dao động đang lan dần sang phải, chưa tới tai.', en: 'The membrane is vibrating. The vibration is spreading to the right, not at the ear yet.' },
         heard:   { vi: 'Tai nghe thấy rồi! Hạt đỏ chỉ lắc qua lắc lại quanh vạch đứt, không đi theo sóng.', en: 'The ear hears it! The red particle only shakes back and forth around its dashed mark; it does not travel with the wave.' },
-        thin:    { vi: 'Đang hút không khí: càng ít hạt, âm tới tai càng nhỏ.', en: 'Pumping the air out: fewer particles, so less sound reaches the ear.' },
-        vacuum:  { vi: 'Chân không: màng loa vẫn rung, nhưng không còn hạt nào để rung theo, nên tai không nghe gì.', en: 'Vacuum: the membrane still vibrates, but there are no particles to pass it on, so the ear hears nothing.' },
+        thin:    { vi: 'Đang hút không khí, càng ít hạt thì âm tới tai càng nhỏ.', en: 'Pumping the air out: fewer particles, so less sound reaches the ear.' },
+        vacuum:  { vi: 'Đây là chân không. Màng loa vẫn rung, nhưng không còn hạt nào để rung theo, nên tai không nghe gì.', en: 'Vacuum: the membrane still vibrates, but there are no particles to pass it on, so the ear hears nothing.' },
         fading:  { vi: 'Loa đã dừng, nhưng đoạn sóng cuối vẫn đang trên đường tới tai.', en: 'The speaker has stopped, but the last stretch of wave is still on its way to the ear.' }
       }[key];
       if (msg.getAttribute('data-key') === key && !extra) return;
