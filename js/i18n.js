@@ -18,7 +18,6 @@
     learnerCreate:  { vi: 'Tạo hồ sơ người học', en: 'Create learner profile' },
     learnerLocal:   { vi: 'Mỗi hồ sơ lưu tiến độ riêng trong trình duyệt này.', en: 'Each profile keeps its own progress in this browser.' },
     learnerCancel:  { vi: 'Quay lại', en: 'Back' },
-    learnerName:    { vi: 'Tên người học', en: 'Learner name' },
     learnerGrade:   { vi: 'Lớp đang học', en: 'Grade' },
     learnerChooseGrade: { vi: 'Chọn lớp', en: 'Choose a grade' },
     learnerInvalid: { vi: 'Nhập tên từ 1 đến 24 ký tự và chọn lớp 3 hoặc lớp 7.', en: 'Enter a name of 1–24 characters and select grade 3 or 7.' },

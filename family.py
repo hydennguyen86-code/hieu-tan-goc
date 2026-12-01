@@ -184,6 +184,28 @@ class Family:
         return [{"id": p["id"], "name": p["name"], "grade": p["grade"]}
                 for p in self.people().values() if p["grade"] is not None]
 
+    def add_learner(self, name, grade, pin):
+        if not isinstance(name, str) or type(grade) is not int or grade not in (3, 7):
+            raise ValueError("invalid")
+        if not isinstance(pin, str) or not re.fullmatch(r"[0-9]{4,6}", pin):
+            raise ValueError("invalid")
+        name = name.strip()
+        if not name or len(name) > 24 or "|" in name or "#" == name[0] or any(not ch.isprintable() for ch in name):
+            raise ValueError("invalid")
+        key = fold(name)
+        if not key or key in ("parent", "bo me", "phu huynh"):
+            raise ValueError("invalid")
+        with self.lock:
+            current = self.pin_file.read_text(encoding="utf-8")
+            people, problems = parse_pins(current)
+            if problems:
+                raise OSError("Invalid roster")
+            if key in people:
+                raise ValueError("duplicate")
+            write_private(self.pin_file, current.rstrip("\n") + f"\n{name} | {grade} | {pin}\n")
+            self._mtime = None
+            return self.learners()
+
     def grade_of(self, pid):
         person = self.people().get(pid)
         return person["grade"] if person else None

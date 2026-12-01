@@ -142,8 +142,31 @@ async function main() {
     assert.ok(await friend.$('[data-lesson="m3-fractions"]'), 'grade-3 lessons are listed');
     assert.equal(await friend.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
 
+    // 7) Only the parent can add a learner using the profile picker.
+    const status = await friend.evaluate(async pid => {
+      const response = await fetch('/api/learners', { method: 'POST',
+        headers: { Authorization: 'Bearer ' + KL.family.token(pid), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Blocked', grade: 3, pin: '6688' }) });
+      return response.status;
+    }, bin);
+    assert.equal(status, 403);
+    await friend.click('[data-act="switch-profile"]');
+    await friend.click('[data-act="family-new-learner"]');
+    await friend.waitForSelector('[data-view="family-pin"][data-who="parent"]');
+    await enterPin(friend, '9999');
+    await friend.fill('#family-new-name', 'Minh');
+    await friend.selectOption('#family-new-grade', '7');
+    await friend.fill('#family-new-pin', '6688');
+    await friend.click('[data-view="family-create"] button[type="submit"]');
+    const minh = friend.locator('.profile-card').filter({ hasText: 'Minh' });
+    await minh.waitFor();
+    await minh.click();
+    await enterPin(friend, '6688');
+    await friend.waitForSelector('.home');
+    assert.equal(await friend.evaluate(() => KL.store.active().grade), 7);
+
     assert.deepEqual(pages.map(p => p.errors).flat(), []);
-    console.log('Family mode passed: PIN sign-in, cross-device sync, parent read-only view, server key status, PIN change sign-out, new friend.');
+    console.log('Family mode passed: PIN sign-in, cross-device sync, parent read-only view, server key status, PIN change sign-out, new friend, parent-created learner.');
   } finally {
     if (browser) await browser.close();
     server.kill();

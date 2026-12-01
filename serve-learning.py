@@ -152,6 +152,26 @@ class LearningHandler(gold.GoldHandler):
         if who is None:
             self.respond(401, {"error": "Unauthorized"})
             return True
+        if path == "/api/learners" and self.command == "POST":
+            if who != family.PARENT:
+                self.respond(403, {"error": "Unauthorized"})
+                return True
+            body = self.json_body(1024)
+            if body is None:
+                return True
+            if not isinstance(body, dict):
+                self.respond(400, {"error": "invalid"})
+                return True
+            try:
+                roster = fam.add_learner(body.get("name"), body.get("grade"), body.get("pin"))
+            except ValueError as error:
+                code = str(error)
+                self.respond(409 if code == "duplicate" else 400, {"error": code})
+            except OSError:
+                self.respond(503, {"error": "unavailable"})
+            else:
+                self.respond(201, {"learners": roster})
+            return True
         if path.startswith("/api/progress/") and self.command in ("GET", "PUT"):
             pid = path[len("/api/progress/"):]
             if pid == family.PARENT or pid not in fam.people():

@@ -1,15 +1,33 @@
 # Hiểu Tận Gốc — app học lớp 3 và lớp 7
 
-Web tĩnh, song ngữ Việt–Anh. Không cần cài đặt, không cần mạng để học.
+**Hiểu Tận Gốc** là ứng dụng học Việt–Anh cho học sinh lớp 3 và lớp 7, theo các chủ đề của bộ Kết nối tri thức. Trẻ dự đoán, thử trên mô phỏng và giải thích điều mình quan sát trước khi làm bài tập.
 
-## Cách mở
-1. Chép cả thư mục này về máy (có thể bỏ `tests/`, `scratchpad/`, `docs/screenshots/`).
-2. Bấm đúp vào `index.html`. Nên dùng **Chrome hoặc Edge**.
-3. Chọn một hồ sơ hoặc bấm **Tạo hồ sơ người học**, nhập tên và chọn lớp 3 hoặc lớp 7. Bấm **Đổi** ở góc trên để chuyển hồ sơ.
+## Xem giao diện
 
-Mỗi hồ sơ lưu tiến độ riêng trong trình duyệt. Khi chuyển máy, dùng chức năng xuất và nhập bản sao lưu. Với máy chủ gia đình có PIN, bố mẹ quản lý danh sách người học trên máy chủ.
+![Trang chủ với nền LED và thẻ môn học](docs/screenshots/trang-chu.jpg)
 
-Safari có thể không cho lưu tiến độ khi mở file trực tiếp; khi đó trang Bố mẹ sẽ hiện cảnh báo. Hãy dùng Chrome/Edge.
+*Trang chủ hiện bài tiếp theo, tiến độ từng môn và nút vào đề ôn.*
+
+<img src="docs/screenshots/tao-ho-so.jpg" alt="Màn hình tạo hồ sơ trên điện thoại, có ô tên và chọn lớp" width="330">
+
+*Người học mới chọn lớp và có tiến độ riêng.*
+
+## Điểm khác biệt
+
+- **Học theo 7 bước.** Mỗi bài bắt đầu bằng một tình huống để đoán, có phần khám phá và giải thích, rồi mới tới luyện tập, vận dụng và ghi nhớ.
+- **Sai có giải thích.** Phản hồi chỉ ra chỗ nhầm theo từng lựa chọn. Với câu phù hợp, trẻ cần vượt qua câu hỏi kiểm tra hiểu trước khi thử lại.
+- **Ôn từ chính lỗi của mình.** App lưu lỗi cần luyện lại và xếp lịch thẻ ghi nhớ bằng FSRS. Bản đồ kiến thức chỉ ra bài nền và bài tiếp theo.
+- **Học bằng hai ngôn ngữ.** Có chế độ VI, VI+EN và EN. Hình, thuật ngữ và lời giải song ngữ giúp trẻ đối chiếu cách gọi.
+- **Chạy tại chỗ, dễ mở rộng.** Tải một bản để mở ngay; mỗi bài là một cặp tệp JavaScript, nên giáo viên hoặc AI agent có thể soạn thêm bài theo cấu trúc sẵn.
+
+## Dùng thử và chia sẻ
+
+| Cách dùng | Tạo và đổi hồ sơ |
+| --- | --- |
+| [Website Hiểu Tận Gốc](https://smartlearn.hydennguyen.com/) | Bấm **Đổi** ở góc trên để về màn hình chọn người học. Bấm **Tạo hồ sơ người học** rồi xác nhận bằng PIN bố mẹ. Bố mẹ đặt PIN riêng cho hồ sơ mới. |
+| Bản tải từ GitHub | Có quyền vào repo thì chọn **Code → Download ZIP** hoặc clone. Giải nén, mở tệp `index.html`, chọn **Tạo hồ sơ người học**, nhập tên và chọn lớp. Tiến độ của bản này lưu riêng trong trình duyệt. |
+
+Chỉ gửi link repo cho người đã được cấp quyền nếu GitHub đặt repo ở chế độ riêng tư.
 
 ## Bé học thế nào
 - Mỗi bài 7 bước: đoán thử, khám phá, vì sao, sơ đồ, luyện tập, thực tế, ghi nhớ.
@@ -38,6 +56,14 @@ Chỉ hai thứ: mô phỏng PhET (bấm mới tải) và video YouTube (mở ta
 1. Thêm một dòng vào `lessons/manifest.js` (id, tên, lớp, môn, bài tiền đề).
 2. Tạo `lessons/<id>/widgets.js` và `lessons/<id>/lesson.js` theo mẫu `lessons/p7-friction/`.
 3. Quy cách đầy đủ ở `docs/SPEC.md`. Kiểm tra bằng `npm test` (cần Node, chỉ trên máy người soạn).
+
+### Nhờ AI agent soạn theo bài mẫu
+
+Mở một bản clone trong Codex, Qoder hoặc agent có quyền sửa tệp. Giao một chủ đề và yêu cầu agent dùng bài cùng lớp làm mẫu. Ví dụ:
+
+> Soạn bài Toán 7 về lũy thừa với số mũ tự nhiên theo Kết nối tri thức, ID m7-powers. Đọc docs/SPEC.md và lessons/m7-rational trước. Viết đủ 7 bước Việt–Anh, gồm mô phỏng và phản hồi riêng cho từng phương án sai. Thêm lesson.js, widgets.js và đăng ký trong lessons/manifest.js. Tự giải mỗi câu, kiểm số đo trên hình, chạy npm test và báo những điểm còn cần giáo viên kiểm định.
+
+Có thể thêm một lần rà độc lập bằng agent khác trước khi nhập bài vào nhánh chính. Xem cách đối chiếu từng câu trong [bản kiểm định bài Số hữu tỉ](docs/requests/codex-review-m7-rational.md).
 
 ## Thành tích và thi đua hai anh em
 - Trang **Thành tích**: tủ huy hiệu (thưởng cho bền bỉ và hiểu bài, không thưởng cho bấm nhanh) và bảng thi đua tuần.

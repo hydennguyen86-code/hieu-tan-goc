@@ -110,6 +110,55 @@
     root.setTimeout(function () { input.focus(); }, 0);
   };
 
+  function createLearner(main) {
+    var t = KL.t, plain = KL.i18n.plain;
+    var name = h('input.text-input', { id: 'family-new-name', maxlength: 24, required: true });
+    var grade = h('select.text-input', { id: 'family-new-grade', required: true }, [
+      h('option', { value: '', text: plain(t('learnerChooseGrade')) }),
+      h('option', { value: '3', text: plain(t('grade', { n: 3 })) }),
+      h('option', { value: '7', text: plain(t('grade', { n: 7 })) })
+    ]);
+    var pin = h('input.text-input', { id: 'family-new-pin', type: 'password', required: true, pattern: '[0-9]{4,6}', maxlength: 6, inputmode: 'numeric', autocomplete: 'new-password' });
+    var feedback = h('p.small', { role: 'alert' });
+    var submit = h('button.btn.btn-primary', { type: 'submit' }, bi(t('learnerCreate')));
+    function show(message) { ui.clear(feedback).appendChild(bi(message)); }
+    var form = h('form.card.profile-create', { 'data-view': 'family-create', onsubmit: async function (event) {
+      event.preventDefault();
+      if (submit.disabled) return;
+      submit.disabled = true;
+      try {
+        var response = await root.fetch('/api/learners', {
+          method: 'POST', credentials: 'same-origin', cache: 'no-store',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + fam.token('parent') },
+          body: JSON.stringify({ name: name.value, grade: Number(grade.value), pin: pin.value })
+        });
+        if (response.status === 201) {
+          var body = await response.json(), data = read();
+          data.roster = body.learners; write(data);
+          fam.learners = body.learners;
+          KL.store.roster = rosterOf(body.learners);
+          KL.store.load();
+          if (form.isConnected) KL.app.route();
+          return;
+        }
+        if (response.status === 409) show({ vi: 'Tên này đã có trong danh sách.', en: 'This name is already in the list.' });
+        else if (response.status === 400) show({ vi: 'Kiểm tra tên, lớp và mã PIN rồi thử lại.', en: 'Check the name, grade and PIN, then try again.' });
+        else if (response.status === 401 || response.status === 403) show({ vi: 'Phiên hết hạn. Quay lại rồi nhập PIN bố mẹ lần nữa.', en: 'Session expired. Go back and enter the parent PIN again.' });
+        else show(msgFor({ code: 'offline' }));
+      } catch (error) { show(msgFor({ code: 'offline' })); }
+      finally { submit.disabled = false; }
+    } }, [
+      bi(t('learnerCreate'), 'h1'),
+      h('label', { for: name.id }, bi(t('learnerName'))), name,
+      h('label', { for: grade.id }, bi(t('learnerGrade'))), grade,
+      h('label', { for: pin.id }, bi({ vi: 'PIN của người học (4 đến 6 chữ số)', en: 'Learner PIN (4 to 6 digits)' })), pin,
+      feedback,
+      h('div.row', null, [submit, ui.button(t('learnerCancel'), { onClick: function () { KL.app.route(); } })])
+    ]);
+    ui.clear(main).appendChild(form);
+    name.focus();
+  }
+
   function hook() {
     lazy();
     var V = KL.views;
@@ -126,6 +175,10 @@
       profiles(main);
       if (!fam.hosted) return;
       var col = main.querySelector('.center-col') || main;
+      var create = ui.button(KL.t('learnerCreate'), { kind: 'primary', act: 'family-new-learner', onClick: function () {
+        fam.pinCard(main, 'parent', KL.i18n.plain(KL.t('learnerCreate')), function () { createLearner(main); }, function () { KL.app.route(); });
+      } });
+      col.appendChild(create);
       col.appendChild(h('div.row.family-parent', null, h('button.btn', { type: 'button', 'data-act': 'family-parent', onclick: function () {
         fam.pinCard(main, 'parent', KL.i18n.plain({ vi: 'Bố mẹ', en: 'Parents' }), function () {
           fam.parentFresh = true;
