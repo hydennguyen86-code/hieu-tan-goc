@@ -359,10 +359,14 @@
       return String(profile.lessons[right].updatedAt).localeCompare(String(profile.lessons[left].updatedAt));
     })[0];
     return h('section.card', { 'data-view': 'device-progress' }, [
-      labels('Học tiếp trên máy khác', 'Continue on another device', 'h2'),
-      progressStatus(),
-      last ? h('a.btn.btn-primary', { href: '#/lesson/' + last }, bi(KL.nodes[last].title, 'span')) : null,
-      h('div.row', null, [recovery, download])
+      h('div.device-progress-copy', null, [
+        labels('Đồng bộ tiến độ', 'Progress sync', 'h2'),
+        progressStatus()
+      ]),
+      h('div.device-progress-actions', null, [
+        last ? h('a.btn.btn-primary', { href: '#/lesson/' + last }, [ui.icon('play', 16), bi(KL.nodes[last].title, 'span')]) : null,
+        recovery, download
+      ])
     ]);
   }
 
@@ -372,7 +376,7 @@
     var active = KL.store.active(), settings = connected();
     if (!active || !settings || active.id !== settings.profile) return;
     var home = main.querySelector('.home');
-    home.insertBefore(progressPanel(active), home.firstChild);
+    home.insertBefore(progressPanel(active), home.querySelector('.home-top'));
     scheduleProgress(0);
   };
 

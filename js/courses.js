@@ -159,11 +159,11 @@
     var cards = h('div.course-cards', { 'data-view': 'courses' }, C.forGrade(p.grade).map(function (course) {
       var s = stats(p, course), exam = examOf(course);
       var card = h('section.card.course-card', { 'data-course': course.id }, [
-        h('a.course-title', { href: '#/subject/' + course.id }, [ui.icon(course.icon, 28), bi(course.full, 'h2')]),
+        h('a.course-title', { href: '#/subject/' + course.id }, [h('span.course-emblem', null, ui.icon(course.icon, 29)), bi(course.full, 'h2')]),
         progressBar(s, course),
-        s.next ? h('p.small', null, [text('Bài tiếp theo: ', 'Next: ', 'span', 'muted'), h('a', { href: '#/lesson/' + s.next }, bi(KL.nodes[s.next].title, 'span'))]) : null,
-        h('div.row', null, [
-          h('a.btn', { href: '#/subject/' + course.id, 'data-act': 'open-course' }, text('Vào môn ' + course.title.vi, 'Open ' + course.title.en, 'span')),
+        s.next ? h('div.course-next', null, [text('Bài tiếp theo', 'Next lesson', 'span', 'muted small'), h('a', { href: '#/lesson/' + s.next }, [bi(KL.nodes[s.next].title, 'span'), ui.icon('next', 16)])]) : null,
+        h('div.course-home-actions', null, [
+          h('a.btn', { href: '#/subject/' + course.id, 'data-act': 'open-course' }, [text('Vào môn ' + course.title.vi, 'Open ' + course.title.en, 'span'), ui.icon('next', 17)]),
           exam ? examLink(course, exam) : null
         ])
       ]);
@@ -172,6 +172,12 @@
     }));
     var hello = home.querySelector('.home-hello');
     home.insertBefore(cards, hello ? hello.nextSibling : home.firstChild);
+    if (hello) {
+      hello.appendChild(h('div.home-orbit', { 'aria-hidden': 'true' }, [
+        h('span.home-planet', null, ui.icon('rocket', 54)),
+        h('span.home-orbit-star', null, ui.icon('star', 18))
+      ]));
+    }
   };
 
   /* ---------- review and mistakes limited to one subject ---------- */
