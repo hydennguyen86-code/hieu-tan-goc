@@ -26,7 +26,7 @@
 
     /* weekly contest */
     var board = R.board(state), mine = R.week(p), top = Math.max(1, board[0].total);
-    var codeOut = h('input.text-input.code-input', { type: 'text', readonly: true, value: R.makeCode(p), 'data-role': 'my-code', 'aria-label': I.plain(t('myCode')) });
+    var codeOut = (p.id === 'p7' || p.id === 'p3') ? h('input.text-input.code-input', { type: 'text', readonly: true, value: R.makeCode(p), 'data-role': 'my-code', 'aria-label': I.plain(t('myCode')) }) : null;
     var codeIn = h('input.text-input.code-input', { type: 'text', placeholder: 'KL-…', 'data-role': 'rival-code', 'aria-label': I.plain(t('rivalCode')) });
     var codeMsg = h('div', { 'aria-live': 'polite' });
     page.appendChild(h('section.card', { 'data-view': 'board' }, [
@@ -48,9 +48,9 @@
         return h('div.challenge' + (c.done ? '.challenge-done' : ''), { 'data-challenge': c.id }, [ui.icon(c.done ? 'check' : 'clock', 20), bi(c, 'span.challenge-text'.split('.')[0], 'challenge-text'), h('strong.challenge-count', { text: c.have + '/' + c.need }), c.done ? h('span.chip.chip-ok', { text: '+20' }) : null]);
       })),
       bi(t('codeTitle'), 'h3'), bi(t('codeHelp'), 'p', 'muted small'),
-      h('div.row', null, [bi(t('myCode'), 'label'), codeOut, ui.button(t('copy'), { kind: 'small', act: 'copy-code', onClick: function () {
+      codeOut ? h('div.row', null, [bi(t('myCode'), 'label'), codeOut, ui.button(t('copy'), { kind: 'small', act: 'copy-code', onClick: function () {
         codeOut.select(); try { if (root.navigator.clipboard) root.navigator.clipboard.writeText(codeOut.value); else doc.execCommand('copy'); } catch (e) { /* selection stays for manual copy */ }
-        ui.toast(t('copied'), 'ok'); } })]),
+        ui.toast(t('copied'), 'ok'); } })]) : null,
       h('div.row', null, [bi(t('rivalCode'), 'label'), codeIn, ui.button(t('enter'), { kind: 'small', act: 'import-code', onClick: function () {
         ui.clear(codeMsg);
         try { R.importCode(state, p.id, codeIn.value); KL.store.save(); ui.clear(main); views.arena(main); }

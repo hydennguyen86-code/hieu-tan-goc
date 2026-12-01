@@ -1,11 +1,13 @@
-# Hiểu Tận Gốc — app học cho hai anh em (lớp 7 và lớp 3)
+# Hiểu Tận Gốc — app học lớp 3 và lớp 7
 
 Web tĩnh, song ngữ Việt–Anh. Không cần cài đặt, không cần mạng để học.
 
 ## Cách mở
 1. Chép cả thư mục này về máy (có thể bỏ `tests/`, `scratchpad/`, `docs/screenshots/`).
 2. Bấm đúp vào `index.html`. Nên dùng **Chrome hoặc Edge**.
-3. Chọn hồ sơ của bé. Tên bé đổi được ở trang **Bố mẹ**.
+3. Chọn một hồ sơ hoặc bấm **Tạo hồ sơ người học**, nhập tên và chọn lớp 3 hoặc lớp 7. Bấm **Đổi** ở góc trên để chuyển hồ sơ.
+
+Mỗi hồ sơ lưu tiến độ riêng trong trình duyệt. Khi chuyển máy, dùng chức năng xuất và nhập bản sao lưu. Với máy chủ gia đình có PIN, bố mẹ quản lý danh sách người học trên máy chủ.
 
 Safari có thể không cho lưu tiến độ khi mở file trực tiếp; khi đó trang Bố mẹ sẽ hiện cảnh báo. Hãy dùng Chrome/Edge.
 

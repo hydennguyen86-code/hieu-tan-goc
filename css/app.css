@@ -595,3 +595,42 @@ body:has(.home) .nav-active {
   .home-hello h1, html[data-lang="both"] .home-hello h1 > .en { color: #1b2445; text-shadow: none; }
   .home-orbit { display: none; }
 }
+
+/* ---------- Shared-device learner picker ---------- */
+.profile-picker { gap: 1rem; }
+.profile-picker .profile-card { overflow-wrap: anywhere; }
+.profile-picker [data-act="new-learner"] { margin-top: .35rem; }
+.profile-switch-label {
+  font-size: .65rem;
+  color: var(--muted);
+  font-weight: 750;
+}
+.profile-create {
+  display: grid;
+  gap: .45rem;
+  width: min(100%, 26rem);
+  margin: 1.6rem auto;
+  padding: clamp(.9rem, 4vw, 1.5rem);
+  background: radial-gradient(ellipse at 100% 0%, #ddd1ff, transparent 65%), linear-gradient(145deg, #fff, #eef8ff);
+  box-shadow: inset 0 1px 1px #fff, 0 10px 26px #6d52bc30;
+}
+.profile-create label { font-weight: 750; }
+.profile-create .text-input { width: 100%; margin-bottom: .35rem; }
+.profile-create [role="alert"] { color: var(--no); }
+.profile-create .row { margin: .5rem 0 0; }
+@media (max-width: 355px) {
+  .profile-switch-label { display: none; }
+}
+
+.profile-chip-name { max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body:has(.profile-picker, .profile-create) {
+  background:
+    radial-gradient(ellipse at 12% 9%, #cbb8ffad, transparent 54%),
+    radial-gradient(ellipse at 88% 90%, #b1f3e4ba, transparent 54%),
+    #f0f4ff;
+}
+.profile-picker .profile-card {
+  border-color: #fff;
+  background: linear-gradient(145deg, #fff, #eae7ff);
+  box-shadow: inset 0 1px 2px #fff, 0 7px 24px #7050ba28;
+}

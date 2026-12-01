@@ -31,14 +31,44 @@
 
   /* ---------- profile picker ---------- */
   views.pickProfile = function (p) { KL.store.setActive(p.id); go('#/home'); };
+  function profileCreate(main) {
+    var name = h('input.text-input', { id: 'learner-name', type: 'text', maxlength: 24, required: true, autocomplete: 'off' });
+    var grade = h('select.text-input', { id: 'learner-grade', required: true }, [
+      h('option', { value: '', text: I.plain(t('learnerChooseGrade')) }),
+      h('option', { value: '3', text: I.plain(t('grade', { n: 3 })) }),
+      h('option', { value: '7', text: I.plain(t('grade', { n: 7 })) })
+    ]);
+    var error = h('p.small', { role: 'alert', hidden: true }, bi(t('learnerInvalid')));
+    var form = h('form.card.profile-create', { 'data-view': 'profile-create', onsubmit: function (event) {
+      event.preventDefault();
+      var profile = KL.store.createProfile(name.value, Number(grade.value));
+      if (profile) views.pickProfile(profile, main);
+      else { error.hidden = false; name.focus(); }
+    } }, [
+      bi(t('learnerCreate'), 'h1'),
+      bi(t('learnerLocal'), 'p', 'muted small'),
+      h('label', { for: name.id }, bi(t('learnerName'))), name,
+      h('label', { for: grade.id }, bi(t('learnerGrade'))), grade,
+      error,
+      h('div.row', null, [
+        h('button.btn.btn-primary', { type: 'submit' }, bi(t('learnerCreate'))),
+        ui.button(t('learnerCancel'), { onClick: function () { KL.app.route(); } })
+      ])
+    ]);
+    ui.clear(main);
+    main.appendChild(form);
+    name.focus();
+  }
+
   views.profiles = function (main) {
-    main.appendChild(h('section.center-col', null, [
+    main.appendChild(h('section.center-col.profile-picker', null, [
       bi(t('whoLearns'), 'h1', 'hero-title'),
       h('div.profile-grid', null, KL.store.profiles().map(function (p) {
         return h('button.profile-card', { type: 'button', 'data-profile': p.id, onclick: function () { views.pickProfile(p, main); } }, [
           avatar(p, 44), h('span.profile-name', { text: p.name }), bi(t('grade', { n: p.grade }), 'span', 'chip')
         ]);
-      }))
+      })),
+      !KL.store.roster ? ui.button(t('learnerCreate'), { kind: 'primary', act: 'new-learner', onClick: function () { profileCreate(main); } }) : null
     ]));
   };
 

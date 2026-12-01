@@ -18,6 +18,8 @@
   }
 
   var DEFAULT_ROSTER = [{ id: 'p7', name: 'Kali', grade: 7, avatar: 'rocket' }, { id: 'p3', name: 'Soda', grade: 3, avatar: 'star' }];
+  var LOCAL_ID = /^learner[0-9a-z]{12,32}$/;
+
   var OLD_NAMES = { 'Anh Hai': 1, 'Em Út': 1 };   // earlier default names: replaced by the current defaults
 
   function defaultState() {
@@ -48,6 +50,13 @@
     var s = data.settings || {};
     if (['vi', 'both', 'en'].indexOf(s.lang) >= 0) out.settings.lang = s.lang;
     if (!data.profiles || typeof data.profiles !== 'object') throw new Error('missing profiles');
+    if (!store.roster) Object.keys(data.profiles).forEach(function (pid) {
+      var saved = data.profiles[pid];
+      if (LOCAL_ID.test(pid) && saved && (saved.grade === 3 || saved.grade === 7) &&
+          typeof saved.name === 'string' && saved.name.trim()) {
+        base.profiles[pid] = newProfile(pid, saved.name.trim().slice(0, 24), saved.grade, saved.grade === 3 ? 'star' : 'rocket');
+      }
+    });
     Object.keys(base.profiles).forEach(function (pid) {
       var src = data.profiles[pid], dst = base.profiles[pid];
       if (src && typeof src === 'object') {
@@ -143,6 +152,19 @@
       var id = store.state.settings.activeProfile;
       return id ? store.state.profiles[id] || null : null;
     },
+    createProfile: function (name, grade) {
+      name = typeof name === 'string' ? name.trim() : '';
+      if (store.roster || !name || name.length > 24 || (grade !== 3 && grade !== 7)) return null;
+      var id;
+      do {
+        var random = Math.random().toString(36).slice(2, 10).padEnd(8, '0');
+        id = 'learner' + Date.now().toString(36) + random;
+      } while (store.profile(id));
+      var profile = newProfile(id, name, grade, grade === 3 ? 'star' : 'rocket');
+      store.state.profiles[id] = profile;
+      store.save();
+      return profile;
+    },
     setActive: function (id) {
       store.state.settings.activeProfile = store.state.profiles[id] ? id : null;
       store.save();
@@ -173,8 +195,7 @@
     resetProfile: function (id) {
       var p = store.state.profiles[id];
       if (!p) return;
-      var fresh = defaultState().profiles[id];
-      fresh.name = p.name; fresh.avatar = p.avatar;
+      var fresh = newProfile(id, p.name, p.grade, p.avatar);
       store.state.profiles[id] = fresh;
       store.save();
     },

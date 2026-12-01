@@ -199,3 +199,34 @@ test('validator catches the mistakes authors actually make', () => {
   assert.match(errs((l) => { l.steps.why.blocks = l.steps.why.blocks.filter((b) => b.type !== 'chain'); }), /chain/);
   assert.match(errs((l) => { delete l.steps.apply; }), /steps\.apply: missing/);
 });
+
+test('local learner profiles retain class and progress through reload, backup and reset', () => {
+  const storage = memoryStorage();
+  const { KL } = load({ storage });
+  assert.equal(KL.store.createProfile('  ', 3), null);
+  assert.equal(KL.store.createProfile('Minh', 6), null);
+  const p = KL.store.createProfile('  Minh  ', 3);
+  const older = KL.store.createProfile('Minh', 7);
+  assert.notEqual(p.id, older.id);
+  KL.store.lessonRec(p, 'm3-fractions').status = 'started';
+  KL.store.setActive(p.id);
+
+  const { KL: fresh } = load({ storage });
+  const loaded = fresh.store.active();
+  assert.equal(loaded.id, p.id);
+  assert.equal(loaded.name, 'Minh');
+  assert.equal(loaded.grade, 3);
+  assert.equal(loaded.lessons['m3-fractions'].status, 'started');
+  assert.equal(fresh.store.profile(older.id).grade, 7);
+  assert.equal(fresh.store.previewImport(fresh.store.exportJSON()).state.profiles[p.id].grade, 3);
+  fresh.store.resetProfile(p.id);
+  assert.equal(fresh.store.profile(p.id).name, 'Minh');
+  assert.deepEqual(Object.keys(fresh.store.profile(p.id).lessons), []);
+  assert.ok(fresh.store.profile('p7'));
+
+  fresh.store.roster = [{ id: 'p7', name: 'Hosted learner', grade: 7 }];
+  fresh.store.rosterNames = true;
+  fresh.store.load();
+  assert.equal(fresh.store.createProfile('Local only', 3), null);
+  assert.equal(fresh.store.profile(p.id), null);
+});
