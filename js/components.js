@@ -600,7 +600,19 @@
     root.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
   }
 
-  KL.ui = { addStyle: addStyle, h: h, add: add, bi: bi, clear: clear, icon: icon, button: button, callout: callout, figure: figure,
+  /** Shared title panel for the learning dashboard routes. */
+  function pageBanner(title, symbol, description, actions) {
+    return h('header.page-banner', null, [
+      h('span.page-emblem', { 'aria-hidden': 'true' }, icon(symbol, 30)),
+      h('div.page-banner-title', null, [
+        bi(title, 'h1'),
+        description ? bi(description, 'p') : null
+      ]),
+      actions ? h('div.page-banner-actions', null, actions) : null
+    ]);
+  }
+
+  KL.ui = { addStyle: addStyle, h: h, add: add, bi: bi, clear: clear, icon: icon, pageBanner: pageBanner, button: button, callout: callout, figure: figure,
     mountWidget: mountWidget, destroyWidgets: destroyWidgets, videoCard: videoCard, videoList: videoList,
     phet: phet, phetUrl: phetUrl, question: question, flipCard: flipCard, ratingBar: ratingBar,
     termTable: termTable, statusChip: statusChip, toast: toast, feedback: fb };

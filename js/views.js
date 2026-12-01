@@ -138,8 +138,7 @@
     var wrap = h('div.map-wrap');
     var toggle = h('label.switch', null, [h('input', { type: 'checkbox', checked: all ? true : null, onchange: function () { go(all ? '#/map' : '#/map/all'); } }), bi(t('mapAllGrades'))]);
     main.appendChild(h('div.map-page', null, [
-      h('div.section-head', null, [bi(t('map'), 'h1'), toggle]),
-      bi(t('mapLegend'), 'p', 'muted small'), wrap
+      ui.pageBanner(t('map'), 'map', t('mapLegend'), toggle), wrap
     ]));
 
     var nextId = KL.mastery.recommended(p);
@@ -147,7 +146,7 @@
       ui.clear(wrap);
       var W = Math.max(300, wrap.clientWidth || 900);
       var n = layout.lanes.length;
-      var colW = W / n, gutter = W < 600 ? 12 : 26, nodeW = Math.min(240, colW - gutter - 8), nodeH = W < 600 ? 128 : 112, rowH = nodeH + 46, top = 46;
+      var colW = W / n, gutter = W < 600 ? 12 : 26, nodeW = Math.min(240, colW - gutter - 8), nodeH = nodeW < 195 ? 194 : 164, rowH = nodeH + 46, top = 46;
       var H = top + layout.rows * rowH;
       wrap.style.height = H + 'px';
       var svg = KL.svg.el('svg', { class: 'map-edges', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
@@ -203,6 +202,7 @@
     var queue = KL.srs.due(p).map(function (gid) { return { gid: gid, repeat: 0 }; });
     var total = queue.length, seen = 0, goodFirst = 0;
     var box = h('div.review-page');
+    main.appendChild(ui.pageBanner(t('review'), 'cards'));
     main.appendChild(box);
 
     function finish() {
@@ -210,7 +210,7 @@
       var next = KL.srs.nextDue(p);
       box.appendChild(h('section.card.center-col', { 'data-view': 'review-done' }, [
         h('span.big-badge', null, ui.icon('star', 44)),
-        bi(t(total ? 'reviewDone' : 'noCardsDue'), 'h1'),
+        bi(t(total ? 'reviewDone' : 'noCardsDue'), 'h2'),
         total ? bi(t('reviewStats', { n: total, g: goodFirst }), 'p') : null,
         next ? bi(t('nextDue', { d: fmtDate(next) }), 'p', 'muted') : null,
         h('a.btn.btn-primary', { href: '#/home' }, bi(t('backHome')))
@@ -274,7 +274,7 @@
     var state = KL.store.state;
     var page = h('div.parent-page', { 'data-view': 'parent' });
     main.appendChild(page);
-    page.appendChild(bi(t('parent'), 'h1'));
+    page.appendChild(ui.pageBanner(t('parent'), 'parent'));
     if (!KL.store.persistent) page.appendChild(h('div.fb.fb-no', null, bi(t('storageWarn'))));
     if (KL.store.recovered) page.appendChild(h('div.fb.fb-no', { 'data-recovered': '1' }, [bi(t('recoveredWarn')), ui.button(t('save'), { kind: 'small', onClick: function () { KL.store.ackRecovered(); rerender(); } })]));
     function rerender() { ui.clear(main); views.parent(main); if (KL.app) KL.app.refreshHeader(); }

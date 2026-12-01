@@ -65,6 +65,7 @@
     else if (!p) { root.location.hash = '#/'; return; }
     else if (r.name !== 'parent' && KL.family && KL.family.needsPin(p.id)) { root.location.hash = '#/'; return; }
     if (p && r.name !== 'parent') KL.views.celebrate(p);
+    doc.documentElement.setAttribute('data-route', r.name || 'profiles');
     app.refreshHeader();
     try {
       if (r.name === '') KL.views.profiles(main);

@@ -156,9 +156,9 @@
       });
     }
     optional.addEventListener('change', function () { extras.forEach(function (x) { x.hidden = !optional.checked; }); });
-    page.appendChild(h('section.card', null, [
-      h('a', { href: '#/home' }, text('Về trang chủ', 'Back to home', 'span')),
-      bi(exam.title, 'h1'),
+    page.appendChild(ui.pageBanner(exam.title, 'cards', null,
+      h('a.btn', { href: '#/home' }, [ui.icon('home', 17), text('Về trang chủ', 'Back to home', 'span')])));
+    page.appendChild(h('section.card.semester-intro', null, [
       (exam.intro || []).map(function (line) { return bi(line, 'p'); }),
       extras.length ? h('label.semester-option', null, [optional, bi(exam.optionalLabel, 'span')]) : null
     ]));

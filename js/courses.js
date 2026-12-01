@@ -123,8 +123,8 @@
     var s = stats(p, course), exam = examOf(course);
     var page = h('div.course-page', { 'data-view': 'subject', 'data-course': course.id });
     page.style.setProperty('--subj', course.color); page.style.setProperty('--subj-soft', course.soft);
+    page.appendChild(ui.pageBanner(course.full, course.icon));
     page.appendChild(h('section.card.course-head', null, [
-      h('div.card-head', null, [ui.icon(course.icon, 30), bi(course.full, 'h1')]),
       progressBar(s, course),
       h('div.row.course-actions', null, [
         s.next ? h('a.btn.btn-primary', { href: '#/lesson/' + s.next, 'data-act': 'course-next' }, [ui.icon('play', 18), text('Học tiếp: ', 'Continue: ', 'span'), bi(KL.nodes[s.next].title, 'span')]) : null,
@@ -198,7 +198,7 @@
     var G = KL.guard, byLesson = G.byLesson;
     G.byLesson = function (profile, now) { return byLesson.call(G, profile, now).filter(function (L) { return C.inCourse(course, L.lesson); }); };
     try { showMistakes(main); } finally { G.byLesson = byLesson; }
-    var title = main.querySelector('.mist-page h1');
-    if (title) title.parentNode.insertBefore(h('p.course-filter', null, [text('Chỉ lỗi của môn ', 'Only mistakes from ', 'span'), bi(course.full, 'strong')]), title.nextSibling);
+    var banner = main.querySelector('.mist-page .page-banner');
+    if (banner) banner.after(h('p.course-filter', null, [text('Chỉ lỗi của môn ', 'Only mistakes from ', 'span'), bi(course.full, 'strong')]));
   };
 })(typeof window === 'undefined' ? globalThis : window);

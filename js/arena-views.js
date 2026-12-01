@@ -21,7 +21,7 @@
 
   views.arena = function (main) {
     var p = KL.store.active(), state = KL.store.state;
-    var page = h('div.arena-page', { 'data-view': 'arena' }, bi(t('arena'), 'h1'));
+    var page = h('div.arena-page', { 'data-view': 'arena' }, ui.pageBanner(t('arena'), 'star'));
     main.appendChild(page);
 
     /* weekly contest */

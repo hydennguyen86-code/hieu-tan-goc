@@ -82,7 +82,7 @@
   /* ---------- "My mistakes" page ---------- */
   views.mistakes = function (main) {
     var p = KL.store.active(), lessons = G.byLesson(p);
-    var page = h('div.mist-page', { 'data-view': 'mistakes' }, [bi(t('mistakes'), 'h1'), bi(t('mistakesIntro'), 'p', 'lead')]);
+    var page = h('div.mist-page', { 'data-view': 'mistakes' }, ui.pageBanner(t('mistakes'), 'bulb', t('mistakesIntro')));
     main.appendChild(page);
     if (!lessons.length) { page.appendChild(h('section.card', null, bi(t('mistakesNone'), 'p'))); return; }
     if (views.childAdvice) page.appendChild(views.childAdvice(p));
