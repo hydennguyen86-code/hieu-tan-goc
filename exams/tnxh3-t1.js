@@ -62,11 +62,11 @@
     s += '<path d="M70,' + g + ' C40,160 100,145 70,130 C40,115 100,100 70,85 C40,70 100,55 70,44" stroke="' + STEM + '" stroke-width="5" fill="none"/>';
     s += leaf(58, 148, -1, 0.45) + leaf(84, 118, 1, 0.45) + leaf(58, 92, -1, 0.45) + leaf(82, 62, 1, 0.45);
     // B: thân bò sát mặt đất
-    s += '<path d="M150,' + (g - 4) + ' C180,' + (g - 10) + ' 220,' + (g - 2) + ' 260,' + (g - 6) + '" stroke="' + STEM + '" stroke-width="5" fill="none"/>';
-    [160, 192, 224, 252].forEach(function (x, i) { s += leaf(x, g - 6, i % 2 ? 1 : -1, 0.4) + '<path d="M' + x + ',' + (g - 3) + ' l-4,14 M' + x + ',' + (g - 3) + ' l5,13" stroke="' + ROOT + '" stroke-width="2.5"/>'; });
+    s += '<path d="M128,' + (g - 4) + ' C170,' + (g - 12) + ' 230,' + (g + 2) + ' 292,' + (g - 6) + '" stroke="' + STEM + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    [140, 180, 220, 260].forEach(function (x, i) { s += leaf(x, g - 6, i % 2 ? 1 : -1, 0.6) + '<path d="M' + x + ',' + (g - 3) + ' l-5,16 M' + x + ',' + (g - 3) + ' l6,15" stroke="' + ROOT + '" stroke-width="3"/>'; });
     // C: thân đứng (cây gỗ nhỏ)
     s += '<rect x="327" y="100" width="14" height="' + (g - 100) + '" fill="#92400e"/><circle cx="334" cy="80" r="44" fill="' + LEAFC + '" stroke="' + GREEN + '" stroke-width="3"/>';
-    return card(s + T(28, 40, 'A', '', LBL) + T(205, 140, 'B', '', LBL) + T(270, 40, 'C', '', LBL), 220);
+    return card(s + T(28, 40, 'A', '', LBL) + T(210, 112, 'B', '', LBL) + T(270, 40, 'C', '', LBL), 220);
   })();
 
   var figLeafParts = (function () {
@@ -80,18 +80,24 @@
     return card(s, 224);
   })();
 
+  /** mũi tên nước: từ đám rễ đi lên, dọc theo thân, dừng dưới cặp lá thấp */
+  function waterUp(x, yRoot, side) {
+    return '<path d="M' + (x + side * 22) + ',' + yRoot + ' L' + x + ',118 L' + x + ',96" stroke="#0369a1" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M' + (x - 8) + ',104 L' + x + ',92 L' + (x + 8) + ',104" stroke="#0369a1" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
   var figWater = card(soil(120, 100) + smallPlant(200, 120, 80) + fibrous(200, 120, 72) +
     [[150, 172], [250, 176], [176, 200], [228, 202]].map(function (d) {
       return '<path d="M' + d[0] + ',' + (d[1] - 12) + ' c7,8 7,12 0,14 c-7,-2 -7,-6 0,-14 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>';
-    }).join('') + arrow(268, 112, 268, 50, '#0369a1', 5) + arrow(132, 112, 132, 50, '#0369a1', 5), 220);
+    }).join('') + waterUp(188, 172, -1) + waterUp(212, 172, 1), 220);
 
   var figSeed = (function () {
     var g = 150, s = soil(g, 70);
-    s += '<ellipse cx="70" cy="' + (g - 12) + '" rx="22" ry="14" fill="#a16207" stroke="#713f12" stroke-width="3"/>';
-    s += '<ellipse cx="200" cy="' + (g - 10) + '" rx="20" ry="13" fill="#a16207" stroke="#713f12" stroke-width="3"/>' + '<path d="M200,' + (g - 22) + ' q-4,-26 10,-34" stroke="' + STEM + '" stroke-width="5" fill="none"/>' + leaf(210, g - 56, 1, 0.3) + fibrous(200, g, 24);
+    s += '<ellipse cx="70" cy="' + (g + 22) + '" rx="20" ry="13" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>';   // hạt nằm trong đất
+    s += fibrous(200, g + 30, 20) + '<ellipse cx="200" cy="' + (g + 22) + '" rx="18" ry="12" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>' +
+      '<path d="M200,' + (g + 10) + ' q-6,-30 10,-46" stroke="' + STEM + '" stroke-width="5" fill="none"/>' + leaf(210, g - 36, 1, 0.32);
     s += smallPlant(330, g, 78) + fibrous(330, g, 40);
     s += arrow(102, 118, 160, 118, '#64748b', 5) + arrow(232, 110, 284, 110, '#64748b', 5);
-    return card(s + T(70, 200, '1', '', { size: 26, weight: 900, fill: '#fff' }) + T(200, 200, '2', '', { size: 26, weight: 900, fill: '#fff' }) + T(330, 200, '3', '', { size: 26, weight: 900, fill: '#fff' }), 220);
+    return card(s + T(70, 214, '1', '', { size: 26, weight: 900, fill: '#fff' }) + T(200, 214, '2', '', { size: 26, weight: 900, fill: '#fff' }) + T(330, 214, '3', '', { size: 26, weight: 900, fill: '#fff' }), 220);
   })();
 
   var figWilt = (function () {
@@ -180,9 +186,9 @@
     ] },
     { title: { vi: 'Phần 2 · Chức năng của rễ, thân, lá', en: 'Part 2 · What roots, stems and leaves do' }, items: [
       q('n3-root-job', 'explain', 'Rễ giúp cây làm việc gì?', 'What do roots do for the plant?', [
-        o('Hút nước, chất khoáng và giữ cây', 'Take in water and minerals, hold the plant', 'Đúng rồi. Rễ hút nước và bám đất cho cây đứng vững.', 'Right. Roots take in water and hold the plant firmly.', true),
+        o('Hút nước, chất khoáng và giữ cây', 'Take in water and hold the plant', 'Đúng rồi. Rễ hút nước và bám đất cho cây đứng vững.', 'Right. Roots take in water and hold the plant firmly.', true),
         o('Dùng ánh sáng để làm thức ăn', 'Use sunlight to make food', 'Đó là việc của lá. Rễ ở dưới đất tối, không có nắng.', 'That is the leaves’ job. Roots are in the dark soil.'),
-        o('Chỉ giữ cây, không hút gì cả', 'Only hold the plant up', 'Rễ có giữ cây, nhưng rễ còn hút nước cho cả cây.', 'Roots hold the plant, but they also take in water.')
+        o('Chỉ giữ cây, không hút gì cả', 'Only hold the plant up, take in nothing', 'Rễ có giữ cây, nhưng rễ còn hút nước cho cả cây.', 'Roots hold the plant, but they also take in water.')
       ], 'Rễ hút nước, chất khoáng và giữ cây đứng vững.', 'Roots take in water and minerals and hold the plant steady.',
         fig(figWater, 'Cây có rễ dưới đất và các giọt nước xung quanh. Mũi tên xanh chỉ nước đi lên thân.', 'A plant with roots in soil, water drops around them and blue arrows going up the stem.')),
       borrow('p-cup'),
@@ -220,7 +226,7 @@
         o('Cá chép', 'Carp', 'Cá chép bơi bằng vây và đuôi, không có cánh.', 'A carp swims with fins and a tail; it has no wings.')
       ], 'Có cánh chưa chắc đã bay giỏi. Con xem con vật đi lại bằng gì nhiều nhất.', 'Having wings does not mean flying a lot. Look at how the animal mostly moves.'),
       q('n3-frog', 'explain', 'Ếch dùng bộ phận nào để nhảy xa?', 'What does a frog use to jump far?', [
-        o('Hai chân sau', 'Its long, strong back legs', 'Đúng rồi. Chân sau dài, khoẻ, gấp lại rồi bật mạnh.', 'Right. The long back legs fold and then push hard.', true),
+        o('Hai chân sau', 'Its back legs', 'Đúng rồi. Chân sau dài, khoẻ, gấp lại rồi bật mạnh.', 'Right. The long back legs fold and then push hard.', true),
         o('Hai chân trước', 'Its front legs', 'Chân trước của ếch ngắn, dùng để chống đỡ khi đáp xuống.', 'The front legs are short; they help when it lands.'),
         o('Cái đuôi', 'Its tail', 'Ếch trưởng thành không có đuôi. Nòng nọc mới có đuôi.', 'Adult frogs have no tail. Only tadpoles do.')
       ], 'Chân sau dài và khoẻ giúp ếch bật nhảy xa.', 'Long, strong back legs help a frog jump far.',

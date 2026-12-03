@@ -44,3 +44,22 @@ for (const id of KL.nodeOrder) {
 }
 
 module.exports = { longestShare, LIMIT };
+
+/* Monthly mock exams (exams/*.js, js/mock-exams.js): same rule, in Vietnamese and in English, per exam. */
+{
+  const { KL: K } = load({ lessons: true, exams: true });
+  for (const exam of K.mockExams.all()) {
+    for (const lang of ['vi', 'en']) {
+      test('mock exam ' + exam.id + ' (' + lang + '): the correct option is not usually the longest', () => {
+        let n = 0; const hits = [];
+        K.mockExams.items(exam).forEach(({ key, question: q }) => {
+          if (!q || q.type !== 'mcq' || q.options.length < 3 || q.options.filter((o) => o.correct).length !== 1) return;
+          n++;
+          const len = q.options.map((o) => o.text[lang].length), c = q.options.findIndex((o) => o.correct), max = Math.max(...len);
+          if (len[c] === max && len.filter((l) => l === max).length === 1) hits.push(key);
+        });
+        assert.ok(n === 0 || hits.length / n <= LIMIT, `${exam.id} ${lang}: correct option is the longest in ${hits.length}/${n} questions: ${hits.join(', ')}`);
+      });
+    }
+  }
+}

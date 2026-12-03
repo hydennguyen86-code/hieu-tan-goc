@@ -76,7 +76,7 @@
       var a = onCircle(cx, cy, 98, m * 6), b = onCircle(cx, cy, m % 5 ? 93 : 88, m * 6);
       s += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + MUTED + '" stroke-width="' + (m % 5 ? 1.5 : 3) + '"/>';
     }
-    ROMAN.forEach(function (r, i) { var p = onCircle(cx, cy, 76, i * 30); s += T(p.x, p.y + 7, r, '', { size: 20, weight: 800, fill: INK }); });
+    ROMAN.forEach(function (r, i) { var p = onCircle(cx, cy, 76, i * 30); s += T(p.x, p.y + 8, r, '', { size: 22, weight: 800, fill: INK }); });
     var hEnd = onCircle(cx, cy, 38, hourDeg), mEnd = onCircle(cx, cy, 58, minuteDeg);   // hai kim ngắn hơn vòng số, không che số
     s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + hEnd.x + '" y2="' + hEnd.y + '" stroke="' + INK + '" stroke-width="9" stroke-linecap="round"/>';
     s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + mEnd.x + '" y2="' + mEnd.y + '" stroke="' + BLUE + '" stroke-width="5" stroke-linecap="round"/>';
@@ -96,17 +96,23 @@
     return '<rect x="' + c[1] + '" y="40" width="70" height="96" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="4"/>' + T(c[1] + 35, 104, c[0], '', { size: 44, weight: 900, fill: '#6d28d9' });
   }).join(''), 176);
 
+  /** Cân đĩa kiểu Roberval: hai đĩa đặt trên hai trụ, không có dây treo, để nhãn quả cân nằm thoáng phía trên. */
   var figScale = (function () {
-    var s = '<rect x="188" y="76" width="24" height="122" fill="#94a3b8"/><rect x="140" y="194" width="120" height="16" rx="6" fill="#64748b"/>';
-    s += '<line x1="40" y1="70" x2="360" y2="70" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><circle cx="200" cy="70" r="9" fill="' + INK + '"/>';
+    var s = '<rect x="150" y="196" width="100" height="14" rx="6" fill="#64748b"/><rect x="192" y="150" width="16" height="48" fill="#94a3b8"/>';
+    s += '<line x1="70" y1="150" x2="330" y2="150" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="150" r="9" fill="' + INK + '"/>';
     function pan(cx) {
-      return '<path d="M' + cx + ',70 L' + (cx - 72) + ',132 M' + cx + ',70 L' + (cx + 72) + ',132" stroke="' + INK + '" stroke-width="2"/>' +
-        '<path d="M' + (cx - 82) + ',132 h164 q-10,22 -82,22 q-72,0 -82,-22 Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3"/>';
+      return '<rect x="' + (cx - 4) + '" y="128" width="8" height="22" fill="' + INK + '"/>' +
+        '<path d="M' + (cx - 80) + ',128 h160 l-14,14 h-132 Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
     }
     s += pan(98) + pan(302);
-    s += '<ellipse cx="98" cy="108" rx="46" ry="24" fill="#4ade80" stroke="#166534" stroke-width="3"/><path d="M62,100 q36,-12 72,0 M58,112 q40,-8 80,0" stroke="#166534" stroke-width="2.5" fill="none"/>';
-    function weight(x, label) { return '<path d="M' + (x - 27) + ',132 l7,-46 h40 l7,46 Z" fill="#475569" stroke="' + INK + '" stroke-width="2"/>' + T(x, 118, label, '', { size: 18, weight: 900, fill: '#fff' }); }
-    s += weight(246, '1 kg') + weight(302, '1 kg') + weight(358, '500 g');
+    s += '<ellipse cx="98" cy="104" rx="48" ry="24" fill="#4ade80" stroke="#166534" stroke-width="3"/><path d="M60,96 q38,-12 76,0 M56,108 q42,-8 84,0" stroke="#166534" stroke-width="2.5" fill="none"/>';
+    /** quả cân hình thang: 1 kg to hơn 500 g; nhãn chữ tối đặt ngay trên quả cân */
+    function weight(x, w, hgt, label) {
+      return '<path d="M' + (x - w / 2) + ',128 l7,' + (-hgt) + ' h' + (w - 14) + ' l7,' + hgt + ' Z" fill="#475569" stroke="' + INK + '" stroke-width="2"/>' +
+        '<rect x="' + (x - 6) + '" y="' + (128 - hgt - 8) + '" width="12" height="8" rx="3" fill="#475569" stroke="' + INK + '" stroke-width="2"/>' +
+        T(x, 128 - hgt - 16, label, '', { size: 22, weight: 900, fill: INK });
+    }
+    s += weight(248, 50, 50, '1 kg') + weight(300, 50, 50, '1 kg') + weight(358, 38, 32, '500 g');
     return card(s, 220);
   })();
 
@@ -132,7 +138,7 @@
       q('t3-expand', 'compute', '8 000 + 400 + 9 = ?', '8,000 + 400 + 9 = ?', [
         o('8 409', '8,409', 'Đúng rồi. Không có chục nên hàng chục là 0.', 'Right. No tens, so the tens digit is 0.', true),
         o('8 490', '8,490', 'Con đặt 9 vào hàng chục. Số 9 ở đây là 9 đơn vị.', 'You put the 9 in the tens place. It is 9 ones.'),
-        o('849', '849', 'Con quên viết chữ số 0 ở hàng chục nên mất hàng nghìn.', 'You forgot the 0 in the tens place and lost the thousands.')
+        o('849', '849', 'Con bỏ mất chữ số 0 ở hàng chục nên số chỉ còn ba chữ số. 849 chỉ có 8 trăm, không phải 8 nghìn.', 'You dropped the 0 in the tens place, so only three digits are left. 849 has 8 hundreds, not 8 thousands.')
       ], '8 nghìn, 4 trăm, 0 chục, 9 đơn vị viết là 8 409.', '8 thousands, 4 hundreds, 0 tens, 9 ones: 8,409.'),
       q('t3-next', 'predict', 'Trên tia số, số nào ở chỗ dấu hỏi?', 'Which number goes where the question mark is?', [
         o('10 000', '10,000', 'Đúng rồi. 9 999 thêm 1 là 10 000, đọc là mười nghìn.', 'Right. 9,999 plus 1 is 10,000.', true),
@@ -173,8 +179,8 @@
         fig(figNine, 'Đồng hồ số La Mã, kim ngắn chỉ IX, kim dài chỉ XII.', 'A clock with Roman numerals; the short hand points to IX, the long hand to XII.')),
       q('t3-roman-half', 'compute', 'Đồng hồ chỉ mấy giờ?', 'What time does the clock show?', [
         o('4 giờ 30 phút', '4:30', 'Đúng rồi. Kim ngắn qua IV, kim dài chỉ VI.', 'Right. The short hand is past IV; the long hand is at VI.', true),
-        o('5 giờ 30 phút', '5:30', 'Kim ngắn chưa tới V. Khi kim ngắn ở giữa hai số, con lấy số nhỏ hơn.', 'The short hand has not reached V. Between two numbers, take the smaller one.'),
-        o('6 giờ 20 phút', '6:20', 'Con đọc nhầm hai kim. Kim dài chỉ phút, kim ngắn chỉ giờ.', 'You swapped the hands. The long hand shows minutes.')
+        o('5 giờ 30 phút', '5:30', 'Kim ngắn chưa tới V. Kim ngắn ở giữa hai số thì con lấy số kim vừa đi qua.', 'The short hand has not reached V. Between two numbers, take the one it has just passed.'),
+        o('6 giờ 20 phút', '6:20', 'Con đọc nhầm hai kim: lấy kim dài làm giờ, kim ngắn làm phút. Kim ngắn mới chỉ giờ.', 'You swapped the hands: the long hand was read as hours. The short hand shows the hour.')
       ], 'Kim ngắn ở giữa IV và V là 4 giờ. Kim dài chỉ VI là 30 phút.', 'Short hand between IV and V: 4. Long hand at VI: 30 minutes.',
         fig(figHalfFour, 'Đồng hồ số La Mã, kim ngắn ở giữa IV và V, kim dài chỉ VI.', 'A clock with Roman numerals; the short hand is between IV and V, the long hand at VI.')),
       q('t3-roman-read', 'explain', 'Số La Mã XIV là số mấy?', 'Which number is the Roman numeral XIV?', [

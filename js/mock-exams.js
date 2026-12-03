@@ -47,7 +47,7 @@
       B('Chương VII · Biểu thức đại số và đa thức một biến (Bài 24–28)', 'Chapter VII · Algebraic expressions and polynomials in one variable (24–28)'),
       B('Chương VIII · Biến cố và xác suất (Bài 29–30); Chương IX · Bài 31–32', 'Chapter VIII · Events and probability (29–30); Chapter IX · Lessons 31–32'),
       B('Chương IX · Quan hệ giữa các yếu tố trong tam giác, Bài 33–35', 'Chapter IX · Relations in a triangle, Lessons 33–35'),
-      B('Chương X · Hình hộp chữ nhật, hình lập phương, lăng trụ đứng (Bài 36–37) và ôn tập cuối năm', 'Chapter X · Cuboids, cubes and right prisms (36–37) and end-of-year review')
+      B('Chương X · Một số hình khối trong thực tiễn (Bài 36–37) và ôn tập cuối năm', 'Chapter X · 3D shapes in everyday life (36–37) and end-of-year review')
     ],
     khtn7: [
       B('Chương VI · Từ (Bài 18–20); Chương VII · Trao đổi chất, quang hợp (Bài 21–22)', 'Chapter VI · Magnetism (Lessons 18–20); Chapter VII · Metabolism, photosynthesis (21–22)'),
@@ -176,13 +176,15 @@
     if (cur) cur.picks[key] = optionIndex;
     return cur;
   }
+  /** Gold key of a right answer: own questions 'exam:<id>|q|<qid>'; a borrowed question shares its lesson's key
+   *  ('<lesson>|q|<qid>', as js/quick-gold.js gives on the first run), so it earns gold once, in the lesson or in a test. */
+  function goldKey(exam, it) { return it.lesson ? it.lesson + '|q|' + it.ref : nodeId(exam.id) + '|q|' + it.key; }
   /** Grades the current attempt, stores it, logs wrong answers as mistakes and gives gold. Returns { attempt, index, result, medals, bonus }. */
   function submit(profile, exam, now) {
     now = now || KL.now();
     var rec = record(profile, exam.id), cur = rec.current;
     if (!cur) throw new Error('no attempt in progress for ' + exam.id);
     var c = clock(cur, exam, now), g = grade(exam, cur.picks, {});
-    var first = rec.attempts.length === 0;
     var attempt = { started: cur.started, submitted: now.toISOString(), seconds: c.elapsed, limit: c.limit, over: c.over,
       seed: cur.seed, picks: JSON.parse(JSON.stringify(cur.picks)), right: g.right, total: g.total, score10: g.score10, marks: {} };
     rec.attempts.push(attempt);
@@ -191,8 +193,9 @@
     if (KL.guard) g.wrong.forEach(function (w) { KL.guard.logMistake(profile, { lesson: w.lesson, step: 'exam', q: w.q, opt: w.opt, type: 'mcq' }); });
     var medals = 0, bonus = 0, QG = KL.quickGold, lessonId = nodeId(exam.id);
     if (QG && QG.award) {
-      g.correct.forEach(function (it) { if (QG.award(profile, lessonId + '|q|' + it.key, { kind: 'question', lessonId: lessonId, first: true, silent: true })) medals++; });
-      if (first) for (var k = 1; k <= BONUS; k++) if (QG.award(profile, lessonId + '|done|' + k, { kind: 'bonus', lessonId: lessonId, silent: true })) bonus++;
+      g.correct.forEach(function (it) { if (QG.award(profile, goldKey(exam, it), { kind: 'question', lessonId: it.lesson || lessonId, first: true, silent: true })) medals++; });
+      // The finishing bonus is given once, and only for a real try: at least half of the questions answered.
+      if ((g.total - g.unanswered) * 2 >= g.total) for (var k = 1; k <= BONUS; k++) if (QG.award(profile, lessonId + '|done|' + k, { kind: 'bonus', lessonId: lessonId, silent: true })) bonus++;
     }
     return { attempt: attempt, index: rec.attempts.length - 1, result: g, medals: medals, bonus: bonus };
   }
@@ -323,7 +326,7 @@
     register: register, get: get, all: function () { return Object.keys(exams).map(function (k) { return exams[k]; }); }, forCourse: forCourse,
     items: items, unlockDate: unlockDate, isOpen: isOpen, clock: clock, mmss: mmss, points: points, grade: grade, num: num,
     record: record, start: start, order: order, pick: pick, submit: submit, mark: mark, status: status, best: best,
-    findQuestion: findQuestion, validate: validate, nodeId: nodeId
+    findQuestion: findQuestion, validate: validate, nodeId: nodeId, goldKey: goldKey
   };
   if (!root.document) return;
 
@@ -539,7 +542,8 @@
       root.clearInterval(tick);
       var out = M.submit(p, exam);
       KL.store.save();
-      var praise = out.result.score10 >= 8 ? B('Làm tốt lắm! Con được ' + (out.medals + out.bonus) + ' Huy chương Vàng!', 'Great work! ' + (out.medals + out.bonus) + ' gold medals!')
+      // grade 7: the written part is not marked yet, so compare with the multiple-choice points only
+      var praise = out.result.mcqScore >= 0.8 * out.result.mcqPoints ? B('Làm tốt lắm! Con được ' + (out.medals + out.bonus) + ' Huy chương Vàng!', 'Great work! ' + (out.medals + out.bonus) + ' gold medals!')
         : B('Con đã làm xong đề! +' + (out.medals + out.bonus) + ' Huy chương Vàng', 'Test finished! +' + (out.medals + out.bonus) + ' gold medals');
       if (KL.quickGold && KL.quickGold.celebrate) KL.quickGold.celebrate(out.medals + out.bonus, praise);
       graded(out.attempt, out.index, out);

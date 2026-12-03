@@ -70,9 +70,9 @@
       ],
       items: [
         q('k7-field-where', 'explain', 'Từ trường có ở đâu?', 'Where is there a magnetic field?', [
-          o('Xung quanh nam châm và quanh dòng điện', 'Around magnets and around electric currents', 'Đúng. Kim la bàn đặt ở những chỗ đó đều bị lệch.', 'Correct. A compass turns near both.', true),
-          o('Chỉ ở bên trong thanh nam châm', 'Only inside the magnet', 'Con nghĩ hẹp quá rồi. Đặt kim la bàn bên ngoài gần nam châm, kim vẫn quay, tức là bên ngoài cũng có từ trường.', 'A compass outside the magnet still turns, so the field is outside too.'),
-          o('Chỉ ở hai đầu cực của nam châm', 'Only at the two poles', 'Con nhầm chỗ mạnh nhất với chỗ duy nhất. Quanh nam châm chỗ nào cũng có từ trường.', 'It is strongest at the poles but exists all around.')
+          o('Xung quanh nam châm và quanh dòng điện', 'Around magnets and electric currents', 'Đúng. Kim la bàn đặt ở những chỗ đó đều bị lệch.', 'Correct. A compass turns near both.', true),
+          o('Chỉ ở bên trong thanh nam châm', 'Only inside the bar magnet', 'Con nghĩ hẹp quá rồi. Đặt kim la bàn bên ngoài gần nam châm, kim vẫn quay, tức là bên ngoài cũng có từ trường.', 'A compass outside the magnet still turns, so the field is outside too.'),
+          o('Chỉ ở hai đầu cực của nam châm', 'Only at the two ends (poles)', 'Con nhầm chỗ mạnh nhất với chỗ duy nhất. Quanh nam châm chỗ nào cũng có từ trường.', 'It is strongest at the poles but exists all around.')
         ], 'Vùng không gian xung quanh nam châm và dòng điện đều có từ trường.', 'The space around magnets and currents has a magnetic field.'),
         q('k7-line-dir', 'explain', 'Hình bên vẽ các đường sức từ nhưng chưa có mũi tên chỉ chiều. Bên ngoài nam châm, đường sức có chiều thế nào?', 'The picture shows field lines without arrows. Outside the magnet, which way do they go?', [
           o('Đi ra từ cực N, đi vào cực S', 'Out of N and into S', 'Đúng. Kim la bàn đặt trên đường sức thì đầu N chỉ theo chiều đó.', 'Correct. A compass on a line points its N end that way.', true),
@@ -87,9 +87,9 @@
         ], 'Chỗ đường sức từ dày thì từ trường mạnh. Vì vậy, gần hai cực từ trường mạnh nhất.', 'Dense field lines mean a strong field: strongest near the poles.',
           { svg: figDense, alt: { vi: 'Thanh nam châm với các đường sức. Điểm A sát cực N, điểm B ở phía trên giữa thanh, điểm C ở xa phía dưới bên phải.', en: 'A bar magnet with field lines. A is next to the N pole, B is above the middle, C is far away bottom right.' } }),
         q('k7-filings', 'predict', 'Rắc mạt sắt lên tấm bìa đặt trên thanh nam châm rồi gõ nhẹ. Mạt sắt xếp thế nào?', 'You sprinkle iron filings on card over a bar magnet and tap it. How do they settle?', [
-          o('Thành đường cong nối hai cực, dày ở hai cực', 'In curves joining the poles, dense at the poles', 'Đúng. Hình mạt sắt đó gọi là từ phổ.', 'Correct. That pattern is called a magnetic spectrum.', true),
+          o('Thành đường cong nối hai cực', 'In curves joining the two poles', 'Đúng. Hình mạt sắt đó gọi là từ phổ.', 'Correct. That is the magnetic field pattern.', true),
           o('Rải đều ra khắp trên mặt tấm bìa', 'Spread evenly over the card', 'Con quên nam châm hút mạt sắt. Lực từ kéo mạt sắt xếp theo đường sức, không rải đều.', 'The filings line up with the field, so they are not even.'),
-          o('Dồn hết vào giữa thanh nam châm', 'All at the middle of the magnet', 'Con nhớ ngược rồi. Giữa thanh hút yếu nhất, mạt sắt tụ dày ở hai cực.', 'The middle attracts least; filings gather at the poles.')
+          o('Dồn hết vào phần giữa thanh nam châm', 'All bunched at the middle of the magnet', 'Con nhớ ngược rồi. Giữa thanh hút yếu nhất, mạt sắt tụ dày ở hai cực.', 'The middle attracts least; filings gather at the poles.')
         ], 'Từ phổ cho thấy hình dạng đường sức từ là các đường cong nối hai cực và dày ở hai cực.', 'The filings show the field lines: curves between the poles.'),
         borrow('p7-magnet', 'a-earth')
       ] },
@@ -172,12 +172,12 @@
   var written = [
     { id: 'w1', points: 1.5,
       prompt: { vi: '**Bài 1** (1,5 điểm). Con có một đinh sắt to, một đoạn dây đồng bọc cách điện, một pin 1,5 V, một công tắc và vài kẹp giấy.\na) Nêu cách làm một nam châm điện.\nb) Nêu hai cách giúp nam châm điện hút được nhiều kẹp giấy hơn.', en: '**Problem 1** (1.5 points). You have a big iron nail, insulated copper wire, a 1.5 V battery, a switch and some paper clips.\na) How do you make an electromagnet?\nb) Give two ways to make it pick up more clips.' },
-      solution: { vi: 'a) Quấn dây đồng thành nhiều vòng sát nhau quanh đinh sắt (đinh làm lõi). Nối hai đầu dây với hai cực của pin qua công tắc. Đóng công tắc thì đinh hút được kẹp giấy. (0,75 điểm)\nb) Hai cách (mỗi cách 0,375 điểm):\n• Quấn thêm nhiều vòng dây quanh đinh.\n• Tăng dòng điện, ví dụ mắc thêm một pin nối tiếp.\nAn toàn: chỉ dùng pin, không bao giờ nối vào ổ điện trong nhà; đóng mạch một lúc rồi ngắt để dây không nóng.',
-        en: 'a) Wind the wire in many close turns around the nail, connect the ends to the battery through the switch, close the switch. (0.75)\nb) Wind more turns; increase the current, e.g. add a second battery in series. (0.375 each)\nSafety: batteries only, never the mains; switch off so the wire does not get hot.' } },
+      solution: { vi: 'a) Quấn dây đồng thành nhiều vòng sát nhau quanh đinh sắt (đinh làm lõi). Cạo sạch lớp cách điện ở hai đầu dây. Nối hai đầu dây với hai cực của pin qua công tắc. Đóng công tắc thì đinh hút được kẹp giấy.\nb) Hai cách:\n• Quấn thêm nhiều vòng dây quanh đinh.\n• Tăng dòng điện, ví dụ mắc thêm một pin nối tiếp.\nTự chấm: Đúng hết khi a) có đủ cuộn dây quanh đinh, cạo đầu dây, pin và công tắc, và b) nêu đủ hai cách. Đúng một phần khi chỉ đúng câu a), hoặc câu b) chỉ nêu một cách.\nAn toàn: chỉ dùng pin, không bao giờ nối vào ổ điện trong nhà; đóng mạch một lúc rồi ngắt để dây không nóng.',
+        en: 'a) Wind the wire in many close turns around the nail, scrape the insulation off both ends, connect them to the battery through the switch, close the switch.\nb) Wind more turns; increase the current, e.g. add a second battery in series.\nSelf-marking: all right if a) has the coil, bare wire ends, battery and switch and b) gives both ways; partly right if only a) is right or b) gives one way.\nSafety: batteries only, never the mains; switch off so the wire does not get hot.' } },
     { id: 'w2', points: 1.5,
       prompt: { vi: '**Bài 2** (1,5 điểm).\na) Viết phương trình chữ của quá trình quang hợp.\nb) Vì sao trồng nhiều cây xanh giúp không khí trong lành hơn?', en: '**Problem 2** (1.5 points).\na) Write the word equation for photosynthesis.\nb) Why does planting many trees make the air cleaner?' },
-      solution: { vi: 'a) Nước + Carbon dioxide → (ánh sáng, diệp lục) → Glucose + Oxygen. (0,75 điểm; thiếu điều kiện ánh sáng, diệp lục thì trừ 0,25)\nb) Khi quang hợp, cây lấy khí carbon dioxide từ không khí và thải ra khí oxygen. Nhiều cây xanh thì lượng carbon dioxide giảm, lượng oxygen tăng, nên không khí trong lành hơn. Lá cây còn giữ lại một phần bụi. (0,75 điểm)',
-        en: 'a) Water + carbon dioxide → (light, chlorophyll) → glucose + oxygen. (0.75)\nb) Plants take in carbon dioxide and give out oxygen, so the air has less CO₂ and more O₂; leaves also trap some dust. (0.75)' } }
+      solution: { vi: 'a) Nước + Carbon dioxide → (ánh sáng, diệp lục) → Glucose + Oxygen.\nb) Khi quang hợp, cây lấy khí carbon dioxide từ không khí và thải ra khí oxygen. Nhiều cây xanh thì lượng carbon dioxide giảm, lượng oxygen tăng, nên không khí trong lành hơn. Lá cây còn giữ lại một phần bụi.\nTự chấm: Đúng hết khi a) đủ hai chất ở mỗi bên và ghi ánh sáng, diệp lục, và b) nói được cây lấy carbon dioxide, thải oxygen. Đúng một phần khi chỉ đúng một câu, hoặc a) thiếu ánh sáng, diệp lục.',
+        en: 'a) Water + carbon dioxide → (light, chlorophyll) → glucose + oxygen.\nb) Plants take in carbon dioxide and give out oxygen, so the air has less CO₂ and more O₂; leaves also trap some dust.\nSelf-marking: all right if a) is complete with light and chlorophyll and b) says plants take in CO₂ and give out O₂; partly right if only one part is right or a) misses light and chlorophyll.' } }
   ];
 
   KL.mockExams.register({

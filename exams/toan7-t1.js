@@ -60,11 +60,11 @@
           ok('x = 6', 'x = 6'),
           o('x = 8/3', 'x = 8/3', 'Con nhân chéo sai cặp (x · 9 = 4 · 6). Đúng là x · 6 = 4 · 9.', 'Wrong cross pair (x · 9 = 4 · 6). It is x · 6 = 4 · 9.'),
           o('x = 7', 'x = 7', 'Con lấy hiệu bằng nhau (x − 4 = 9 − 6). Tỉ lệ thức là hai **thương** bằng nhau.', 'You set the differences equal. A proportion has equal **quotients**.'),
-          o('x = 13,5', 'x = 13.5', 'Con tính 9 · 6 : 4, tức là con tìm x như khi đảo ngược tỉ số 9/6.', 'You worked out 9 · 6 : 4, as if the ratio were flipped.')
+          o('x = 13,5', 'x = 13.5', 'Con nhân 9 với 6 rồi chia 4, tức là nhân hai số của cùng một tỉ số. Phải nhân chéo: x · 6 = 4 · 9.', 'You multiplied 9 by 6 and divided by 4, using two numbers of the same ratio. Cross-multiply: x · 6 = 4 · 9.')
         ], 'x · 6 = 4 · 9 = 36, nên x = 36 : 6 = 6. Thử lại, ta thấy 6/4 = 1,5 = 9/6.', 'x · 6 = 36, so x = 6. Check: 6/4 = 1.5 = 9/6.'),
         q('m7-from-product', 'explain', 'Từ đẳng thức 2 · 15 = 5 · 6, tỉ lệ thức nào đúng?', 'From 2 · 15 = 5 · 6, which proportion is correct?', [
           ok('2/5 = 6/15', '2/5 = 6/15'),
-          o('2/5 = 15/6', '2/5 = 15/6', 'Con xếp nhầm cặp. Hai thừa số 2 và 15 cùng một tích phải ở vị trí ngoài cùng hai bên (a và d).', '2 and 15 come from the same product, so they must be the outer terms.'),
+          o('2/5 = 15/6', '2/5 = 15/6', 'Con xếp nhầm cặp. Hai thừa số 2 và 15 của cùng một tích phải cùng là hai số ngoài, hoặc cùng là hai số trong.', '2 and 15 come from the same product, so they must both be outer terms or both inner terms.'),
           o('2/15 = 5/6', '2/15 = 5/6', 'Con đặt hai thừa số của cùng một tích (2 và 15) vào cùng một tỉ số.', 'You put both factors of one product (2 and 15) into the same ratio.'),
           o('2/6 = 15/5', '2/6 = 15/5', 'Con ghép nhầm 2 và 5 thành hai số ngoài, nhưng 2 · 5 không bằng 6 · 15.', 'Here the outer terms are 2 and 5, but 2 · 5 is not 6 · 15.')
         ], 'Với a = 2, d = 15, b = 5, c = 6, từ a · d = b · c ta được a/b = c/d. Tức là 2/5 = 6/15 (cùng bằng 0,4).', 'With a = 2, d = 15, b = 5, c = 6: 2/5 = 6/15 (both 0.4).'),
@@ -214,16 +214,16 @@
   var written = [
     { id: 'w1', points: 1,
       prompt: { vi: '**Bài 1** (1 điểm). Tìm x trong tỉ lệ thức 3,6 : x = 2,4 : 5.', en: '**Problem 1** (1 point). Find x if 3.6 : x = 2.4 : 5.' },
-      solution: { vi: 'Tích hai số ngoài bằng tích hai số trong:\nx · 2,4 = 3,6 · 5\nx · 2,4 = 18\nx = 18 : 2,4 = **7,5**.\nThử lại, ta thấy 3,6 : 7,5 = 0,48 và 2,4 : 5 = 0,48. Đúng.',
-        en: 'Outer product = inner product: x · 2.4 = 3.6 · 5 = 18, so x = 18 : 2.4 = **7.5**. Check: 3.6 : 7.5 = 0.48 = 2.4 : 5.' } },
+      solution: { vi: 'Tích hai số ngoài bằng tích hai số trong:\nx · 2,4 = 3,6 · 5\nx · 2,4 = 18\nx = 18 : 2,4 = **7,5**.\nThử lại, ta thấy 3,6 : 7,5 = 0,48 và 2,4 : 5 = 0,48. Đúng.\nTự chấm: Đúng hết khi ra x = 7,5. Đúng một phần khi viết đúng x · 2,4 = 3,6 · 5 nhưng tính sai.',
+        en: 'Outer product = inner product: x · 2.4 = 3.6 · 5 = 18, so x = 18 : 2.4 = **7.5**. Check: 3.6 : 7.5 = 0.48 = 2.4 : 5.\nSelf-marking: all right if x = 7.5; partly right if x · 2.4 = 3.6 · 5 is set up but the arithmetic is wrong.' } },
     { id: 'w2', points: 1,
       prompt: { vi: '**Bài 2** (1 điểm). Ba lớp 7A, 7B, 7C trồng được tất cả 180 cây. Số cây của ba lớp tỉ lệ với 3; 4; 5. Tính số cây mỗi lớp trồng được.', en: '**Problem 2** (1 point). Classes 7A, 7B, 7C planted 180 trees, in the ratio 3 : 4 : 5. How many trees did each class plant?' },
-      solution: { vi: 'Gọi số cây của 7A, 7B, 7C lần lượt là a, b, c.\nTa có a/3 = b/4 = c/5 và a + b + c = 180.\nTheo tính chất dãy tỉ số bằng nhau:\na/3 = b/4 = c/5 = (a + b + c)/(3 + 4 + 5) = 180/12 = 15.\nVậy a = 3 · 15 = **45**, b = 4 · 15 = **60**, c = 5 · 15 = **75** (cây).\nThử lại, ta thấy 45 + 60 + 75 = 180. Đúng.',
-        en: 'a/3 = b/4 = c/5 = 180/12 = 15, so a = **45**, b = **60**, c = **75**. Check: 45 + 60 + 75 = 180.' } },
+      solution: { vi: 'Gọi số cây của 7A, 7B, 7C lần lượt là a, b, c.\nTa có a/3 = b/4 = c/5 và a + b + c = 180.\nTheo tính chất dãy tỉ số bằng nhau:\na/3 = b/4 = c/5 = (a + b + c)/(3 + 4 + 5) = 180/12 = 15.\nVậy a = 3 · 15 = **45**, b = 4 · 15 = **60**, c = 5 · 15 = **75** (cây).\nThử lại, ta thấy 45 + 60 + 75 = 180. Đúng.\nTự chấm: Đúng hết khi đủ cả ba số. Đúng một phần khi lập đúng dãy tỉ số và tìm được 15 nhưng sai hoặc thiếu một lớp.',
+        en: 'a/3 = b/4 = c/5 = 180/12 = 15, so a = **45**, b = **60**, c = **75**. Check: 45 + 60 + 75 = 180.\nSelf-marking: all right with all three numbers; partly right if you found 15 but one class is wrong or missing.' } },
     { id: 'w3', points: 1,
       prompt: { vi: '**Bài 3** (1 điểm). Một đội 12 người sửa xong một đoạn đường trong 15 ngày. Muốn sửa xong trong 9 ngày thì đội cần **thêm** bao nhiêu người (năng suất mỗi người như nhau)?', en: '**Problem 3** (1 point). A team of 12 people repairs a road in 15 days. How many **more** people are needed to finish in 9 days (same rate)?' },
-      solution: { vi: 'Cùng một công việc, số người và số ngày là hai đại lượng tỉ lệ nghịch.\nGọi x là số người cần có. Ta có 12 · 15 = x · 9.\nx = 180 : 9 = 20 (người).\nSố người cần thêm là 20 − 12 = **8 người**.\nCon chú ý, đề hỏi số người **thêm**, nên đáp số là 8, không phải 20.',
-        en: 'People and days are inversely proportional: 12 · 15 = x · 9, so x = 20. Extra people: 20 − 12 = **8**.' } }
+      solution: { vi: 'Cùng một công việc, số người và số ngày là hai đại lượng tỉ lệ nghịch.\nGọi x là số người cần có. Ta có 12 · 15 = x · 9.\nx = 180 : 9 = 20 (người).\nSố người cần thêm là 20 − 12 = **8 người**.\nCon chú ý, đề hỏi số người **thêm**, nên đáp số là 8, không phải 20.\nTự chấm: Đúng hết khi ra 8 người. Đúng một phần khi ra 20 người mà quên trừ 12.',
+        en: 'People and days are inversely proportional: 12 · 15 = x · 9, so x = 20. Extra people: 20 − 12 = **8**.\nSelf-marking: all right with 8; partly right if you stopped at 20 people.' } }
   ];
 
   KL.mockExams.register({

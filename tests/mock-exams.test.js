@@ -196,6 +196,37 @@ test('gold: +1 per right answer once ever, +5 for the first finished test', () =
   assert.equal(KL.quickGold.today(p), n + M.BONUS);
 });
 
+test('gold: no finishing bonus for a blank or half-empty test; the bonus waits for a real try', () => {
+  const { M, KL } = setup();
+  const p = KL.store.profile('p3'), exam = M.get('toan3-t1'), items = M.items(exam);
+  M.start(p, exam);
+  let out = M.submit(p, exam);                       // pressed Submit twice on an empty paper
+  assert.equal(out.bonus, 0); assert.equal(out.medals, 0);
+  M.start(p, exam);
+  items.slice(0, Math.floor(items.length / 2) - 1).forEach((it) => M.pick(p, exam, it.key, 0));
+  assert.equal(M.submit(p, exam).bonus, 0, 'fewer than half answered');
+  M.start(p, exam);
+  items.slice(0, Math.ceil(items.length / 2)).forEach((it) => M.pick(p, exam, it.key, 0));
+  assert.equal(M.submit(p, exam).bonus, M.BONUS, 'half answered: the bonus, once');
+});
+
+test('gold: a question borrowed from a lesson earns gold once, in the lesson or in the test', () => {
+  const { M, KL } = setup();
+  const p = KL.store.profile('p3'), exam = M.get('tnxh3-t1');
+  const borrowed = M.items(exam).filter((it) => it.lesson);
+  assert.ok(borrowed.length >= 2);
+  const [inLesson, notYet] = borrowed;
+  // the child already answered one of them in the lesson (quick-gold key of a lesson question, first run)
+  assert.equal(KL.quickGold.award(p, inLesson.lesson + '|q|' + inLesson.ref, { kind: 'question', lessonId: inLesson.lesson }), true);
+  assert.equal(M.goldKey(exam, inLesson), inLesson.lesson + '|q|' + inLesson.ref);
+  M.start(p, exam);
+  const picks = allRight(M, exam);
+  Object.keys(picks).forEach((k) => M.pick(p, exam, k, picks[k]));
+  const out = M.submit(p, exam);
+  assert.equal(out.medals, M.items(exam).length - 1, 'the question already rewarded in the lesson gives no second medal');
+  assert.equal(KL.quickGold.has(p, notYet.lesson + '|q|' + notYet.ref), true, 'the lesson will not reward it again either');
+});
+
 test('self-marking a written problem updates the stored score', () => {
   const { M, KL } = setup();
   const p = KL.store.profile('p7'), exam = M.get('khtn7-t1');

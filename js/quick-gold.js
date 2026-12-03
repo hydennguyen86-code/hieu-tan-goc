@@ -2,8 +2,8 @@
  *   +1 khi trả lời xong một câu hỏi (câu "vì sao", luyện tập, thực tế)  -> khoá: <lesson>|q|<qid>
  *   +1 khi xong một bước (đoán thử, khám phá, ...)                        -> khoá: <lesson>|s|<step>
  *   Làm lại phần luyện tập: chỉ câu đúng NGAY lần đầu mới được thêm huy chương -> khoá: <lesson>|q|<qid>|r<run>
- *   Thi thử (js/mock-exams.js): +1 mỗi câu đúng                       -> khoá: exam:<id>|q|<qid>
- *                               +5 khi nộp đề lần đầu (thưởng lớn)    -> khoá: exam:<id>|done|1..5
+ *   Thi thử (js/mock-exams.js): +1 mỗi câu đúng                       -> khoá: exam:<id>|q|<qid> (câu mượn: khoá của bài gốc <lesson>|q|<qid>)
+ *                               +5 khi nộp đề có ít nhất nửa số câu   -> khoá: exam:<id>|done|1..5 (một lần)
  * Mỗi khoá chỉ thưởng một lần, nên không "cày" lại được. Bấm bừa vẫn bị khoá câu (guard.js) như cũ.
  * Sổ huy chương nằm trong profile.badges.quickGold = { khoá: 'YYYY-MM-DD' }, nên đi theo file sao lưu.
  * Cúp Vàng (gold.js, mỗi bài Đã vững) và mã đồng bộ gia đình không đổi.
