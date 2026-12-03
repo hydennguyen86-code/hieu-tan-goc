@@ -48,26 +48,9 @@
     T(340, 205, 'Cắt đôi, cắt đôi nữa, cắt mãi...', 'Cut in half, and in half again, and again...', { size: 17, weight: 700, fill: INK }) +
     '</svg>';
 
-  /* Rutherford's gold-foil experiment (simplified, not to scale) */
-  var figGold = '<svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">' + marker('ag-a', TEAL) + marker('ag-b', AMBER) +
-    '<rect width="700" height="330" fill="#f8fafc"/>' +
-    '<rect x="20" y="130" width="70" height="60" rx="8" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="2.5"/>' +
-    T(55, 215, 'nguồn hạt (+)', 'source of (+) particles', { size: 13, fill: INK, weight: 700 }) +
-    '<rect x="300" y="58" width="10" height="222" fill="#facc15" stroke="#a16207" stroke-width="2"/>' +
-    T(305, 24, 'lá vàng rất mỏng', 'very thin gold foil', { size: 14, fill: '#854d0e', weight: 700 }) +
-    [140, 150, 160, 170, 180].map(function (y) { return '<line x1="95" y1="' + y + '" x2="515" y2="' + y + '" stroke="' + TEAL + '" stroke-width="2.5" marker-end="url(#ag-a)"/>'; }).join('') +
-    '<path d="M95,135 L305,135 L520,60" fill="none" stroke="' + AMBER + '" stroke-width="3" marker-end="url(#ag-b)"/>' +
-    '<path d="M95,185 L305,185 L500,272" fill="none" stroke="' + AMBER + '" stroke-width="3" marker-end="url(#ag-b)"/>' +
-    '<path d="M95,165 L300,165 L160,236" fill="none" stroke="' + RED + '" stroke-width="3" marker-end="url(#ag-b)"/>' +
-    T(610, 150, 'Hầu hết đi thẳng', 'Almost all: go straight', { size: 14, fill: TEAL, weight: 800 }) +
-    T(600, 52, 'Một ít bị lệch', 'A few: deflected', { size: 14, fill: AMBER, weight: 800 }) +
-    T(170, 265, 'Rất hiếm bật ngược lại', 'Very rarely: bounce back', { size: 14, fill: RED, weight: 800 }) +
-    T(560, 300, 'Hình đơn giản hoá, không theo tỉ lệ', 'Simplified, not to scale', { size: 13, fill: MUTED }) +
-    '</svg>';
-
   /* Scale: if the atom were a stadium */
-  var figScale = '<svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">' + marker('as-z', INK) +
-    '<rect width="700" height="330" fill="#f8fafc"/>' +
+  var figScale = '<svg viewBox="0 0 700 344" xmlns="http://www.w3.org/2000/svg">' + marker('as-z', INK) +
+    '<rect width="700" height="344" fill="#f8fafc"/>' +
     '<ellipse cx="230" cy="175" rx="200" ry="120" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/>' +
     '<ellipse cx="230" cy="175" rx="150" ry="80" fill="none" stroke="#ffffff" stroke-width="3"/>' +
     '<ellipse cx="230" cy="175" rx="200" ry="120" fill="none" stroke="' + BLUE + '" stroke-width="2.5" stroke-dasharray="8 8"/>' +
@@ -76,38 +59,10 @@
     '<line x1="246" y1="170" x2="478" y2="120" stroke="' + INK + '" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#as-z)"/>' +
     '<circle cx="560" cy="120" r="70" fill="#ffffff" stroke="' + INK + '" stroke-width="3"/>' +
     '<circle cx="560" cy="120" r="9" fill="' + RED + '"/>' +
-    T(560, 220, 'Hạt nhân cỡ hạt cát', 'Nucleus: about a grain of sand', { size: 15, fill: RED, weight: 800 }) +
-    T(560, 262, 'ở giữa sân', 'in the middle of the pitch', { size: 15, fill: RED, weight: 800 }) +
+    T(560, 220, 'Hạt nhân cỡ hạt cát', 'Nucleus: about a grain of sand', { size: 17, fill: RED, weight: 800 }) +
+    T(560, 266, 'ở giữa sân', 'in the middle of the pitch', { size: 17, fill: RED, weight: 800 }) +
     T(230, 34, 'Nếu nguyên tử to bằng một sân vận động', 'If an atom were as big as a stadium', { size: 17, fill: INK, weight: 800 }) +
-    T(230, 315, 'Vỏ electron ở khán đài ngoài cùng', 'Electron shells: out at the far stands', { size: 14, fill: BLUE, weight: 700 }) +
-    '</svg>';
-
-  /* Summary map */
-  var figMap = '<svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="760" height="500" fill="#f8fafc"/>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,200 L150,150"/><path d="M380,200 L610,150"/><path d="M380,290 L190,350"/><path d="M380,290 L570,350"/></g>' +
-    box(230, 196, 300, 96, '#ccfbf1', TEAL) +
-    T(380, 232, 'NGUYÊN TỬ', 'THE ATOM', { size: 23, weight: 800, fill: '#134e4a' }) +
-    T(380, 272, 'hạt cực nhỏ tạo nên mọi chất', 'the tiny particle all matter is made of', { size: 13.5, fill: INK }) +
-    // nucleus box
-    box(14, 20, 320, 150, '#fff1f2', RED) +
-    T(174, 48, 'Hạt nhân (ở giữa, rất nhỏ)', 'Nucleus (centre, tiny)', { size: 16, weight: 800, fill: '#7f1d1d' }) +
-    particle(54, 100, 'p', 12) + T(190, 98, 'proton: điện +, ~1 amu', 'proton: charge +, ~1 amu', { size: 14, fill: INK }) +
-    particle(54, 140, 'n', 12) + T(190, 138, 'neutron: không điện, ~1 amu', 'neutron: no charge, ~1 amu', { size: 14, fill: INK }) +
-    // shell box
-    box(426, 20, 320, 150, '#eff6ff', BLUE) +
-    T(586, 48, 'Vỏ: các lớp electron', 'Shells of electrons', { size: 16, weight: 800, fill: '#1e3a8a' }) +
-    particle(466, 100, 'e', 12) + T(600, 98, 'electron: điện −, rất nhẹ', 'electron: charge −, very light', { size: 14, fill: INK }) +
-    T(586, 138, 'Lớp 1 tối đa 2, lớp 2 tối đa 8', 'Shell 1 up to 2, shell 2 up to 8', { size: 14, fill: INK }) +
-    // bottom boxes
-    box(20, 350, 340, 130, '#dcfce7', '#15803d') +
-    T(190, 378, 'Trung hoà điện', 'Electrically neutral', { size: 16, weight: 800, fill: '#14532d' }) +
-    T(190, 414, 'số proton = số electron', 'protons = electrons', { size: 15, fill: INK }) +
-    T(190, 452, 'Số proton quyết định nguyên tố', 'Protons decide the element', { size: 14, fill: INK, weight: 700 }) +
-    box(400, 350, 340, 130, '#fef3c7', AMBER) +
-    T(570, 378, 'Gần như rỗng', 'Mostly empty space', { size: 16, weight: 800, fill: '#78350f' }) +
-    T(570, 414, 'khối lượng dồn ở hạt nhân', 'mass packed in the nucleus', { size: 15, fill: INK }) +
-    T(570, 452, 'Sang bài sau: nguyên tố', 'Next: elements', { size: 14, fill: TEAL, weight: 800 }) +
+    T(230, 318, 'Vỏ electron ở khán đài ngoài cùng', 'Electron shells: out at the far stands', { size: 16, fill: BLUE, weight: 700 }) +
     '</svg>';
 
   /* Sodium shells: used in why-step and in a card */
@@ -120,9 +75,160 @@
     T(440, 200, 'lớp 3: 1 (lớp ngoài cùng)', 'shell 3: 1 (outer shell)', { size: 16, fill: BLUE, weight: 700 }) +
     '</svg>';
 
+  /* ---------- Picture-first kit (SPEC §21). KL.svg.t draws the English line under the Vietnamese one: leave room. ---------- */
+  function pic(inner, h) {
+    h = h || 220;
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  }
+  function arrow(x1, y1, x2, y2, color, w) {
+    var a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 12 * Math.cos(a - 0.5), hy = y2 - 12 * Math.sin(a - 0.5), kx = x2 - 12 * Math.cos(a + 0.5), ky = y2 - 12 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) +
+      '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function lab(x, y, vi, en, color, size) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK }); }
+  /* Bohr-style atom: nucleus with a label, shells r0, r0+gap, ...; outer: colour the outer shell amber */
+  function atom(cx, cy, shells, label, r0, gap, outer) {
+    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' + T(cx, cy + 6, label, label, { size: 16, weight: 800, fill: '#7f1d1d' });
+    shells.forEach(function (k, i) {
+      var r = r0 + i * gap, last = outer && i === shells.length - 1, col = last ? AMBER : BLUE;
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + (last ? AMBER : GREY) + '" stroke-width="' + (last ? 3.5 : 2.5) + '" stroke-dasharray="5 5"/>';
+      for (var j = 0; j < k; j++) {
+        var a = -Math.PI / 2 + j / k * Math.PI * 2 + i * 0.35;
+        s += '<circle cx="' + (cx + r * Math.cos(a)).toFixed(1) + '" cy="' + (cy + r * Math.sin(a)).toFixed(1) + '" r="6" fill="' + col + '"/>';
+      }
+    });
+    return s;
+  }
+  /* a nucleus as a cluster of p protons and n neutrons (at most 12 in all) */
+  function cluster(cx, cy, p, n, r) {
+    r = r || 11;
+    var spots = [], s = '', k, kinds = [];
+    for (k = 0; k < 4; k++) spots.push([cx + r * 0.95 * Math.cos(Math.PI / 4 + k * Math.PI / 2), cy + r * 0.95 * Math.sin(Math.PI / 4 + k * Math.PI / 2)]);
+    for (k = 0; k < 8; k++) spots.push([cx + r * 2.5 * Math.cos(Math.PI / 8 + k * Math.PI / 4), cy + r * 2.5 * Math.sin(Math.PI / 8 + k * Math.PI / 4)]);
+    var pp = p, nn = n;
+    for (k = 0; k < p + n; k++) { if ((k % 2 === 0 && pp > 0) || nn === 0) { kinds.push('p'); pp--; } else { kinds.push('n'); nn--; } }
+    for (k = p + n - 1; k >= 0; k--) s += particle(spots[k][0].toFixed(1), spots[k][1].toFixed(1), kinds[k], r);
+    return s;
+  }
+  function track(d, color) { return '<path d="' + d + '" fill="none" stroke="' + (color || TEAL) + '" stroke-width="3" stroke-linecap="round"/>'; }
+
+  /* gold foil, 1: the set-up */
+  var picSetup = pic('<rect x="14" y="84" width="60" height="52" rx="8" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+    '<line x1="76" y1="110" x2="214" y2="110" stroke="' + TEAL + '" stroke-width="3" stroke-dasharray="6 6"/>' + arrow(200, 110, 222, 110, TEAL, 3) +
+    particle(104, 110, 'p', 10) + particle(142, 110, 'p', 10) + particle(180, 110, 'p', 10) +
+    '<rect x="232" y="24" width="12" height="172" fill="#facc15" stroke="#a16207" stroke-width="2"/>' +
+    lab(44, 170, 'nguồn', 'source', INK, 17) + lab(150, 160, 'hạt (+)', '(+) particles', RED, 17) +
+    lab(320, 96, 'lá vàng', 'gold foil', '#854d0e', 21) + lab(320, 146, 'rất mỏng', 'very thin', '#854d0e', 17), 220);
+
+  /* gold foil, 2: what the old "filled ball" picture predicted */
+  var ATOM_Y = [86, 142, 198], TRACK_Y = [72, 100, 128, 156, 184, 212];
+  var picGuess = pic(ATOM_Y.map(function (y) {
+      return '<circle cx="200" cy="' + y + '" r="28" fill="#fee2e2" stroke="' + RED + '" stroke-width="2"/>' +
+        T(188, y - 6, '+', '+', { size: 16, weight: 800, fill: RED }) + T(212, y + 4, '+', '+', { size: 16, weight: 800, fill: RED }) + T(194, y + 18, '+', '+', { size: 16, weight: 800, fill: RED }) +
+        '<circle cx="210" cy="' + (y - 12) + '" r="4" fill="' + BLUE + '"/><circle cx="186" cy="' + (y + 8) + '" r="4" fill="' + BLUE + '"/>';
+    }).join('') +
+    TRACK_Y.map(function (y, i) { var e = y + (i % 2 ? 4 : -4); return track('M20,' + y + ' L200,' + y + ' L372,' + e) + arrow(352, e - (i % 2 ? 0.5 : -0.5), 374, e, TEAL, 3); }).join('') +
+    lab(96, 28, 'Dự đoán', 'Prediction', INK, 18) + lab(300, 28, 'chỉ lệch rất ít', 'only tiny turns', TEAL, 17), 236);
+
+  /* gold foil, 3: almost all go straight */
+  var picEmpty = pic(ATOM_Y.map(function (y) {
+      return '<circle cx="200" cy="' + y + '" r="28" fill="none" stroke="' + GREY + '" stroke-width="2" stroke-dasharray="4 4"/><circle cx="200" cy="' + y + '" r="3" fill="' + RED + '"/>';
+    }).join('') +
+    TRACK_Y.map(function (y) { return track('M20,' + y + ' L366,' + y) + arrow(352, y, 374, y, TEAL, 3); }).join('') +
+    lab(96, 28, 'Thực tế', 'Result', INK, 18) + lab(296, 28, 'hầu hết đi thẳng', 'almost all go straight', TEAL, 17), 236);
+
+  /* gold foil, 4: a few swerve, very rarely one bounces back: a tiny, heavy, positive nucleus */
+  var picHit = pic('<circle cx="220" cy="130" r="88" fill="none" stroke="' + GREY + '" stroke-width="2" stroke-dasharray="5 5"/>' +
+    track('M20,40 L370,40') + arrow(356, 40, 378, 40, TEAL, 3) + track('M20,64 L370,64') + arrow(356, 64, 378, 64, TEAL, 3) +
+    track('M20,226 L370,226') + arrow(356, 226, 378, 226, TEAL, 3) +
+    track('M20,116 L196,116 Q214,114 232,94 L292,30', AMBER) + arrow(282, 41, 292, 30, AMBER, 3) +
+    track('M20,132 L204,132 L44,166', RED) + arrow(64, 162, 44, 166, RED, 3) +
+    particle(220, 130, 'p', 10) +
+    lab(356, 128, 'lệch mạnh', 'sharp turn', AMBER, 17) + lab(92, 196, 'bật ngược', 'bounces back', RED, 17) + lab(228, 176, 'hạt nhân (+)', 'nucleus (+)', '#7f1d1d', 17), 250);
+
+  /* gold foil, 5: electrons outside, around the nucleus */
+  var picShellRegion = pic(atom(130, 110, [2, 4], '+', 40, 28) +
+    '<path d="M150,104 L246,72 M200,136 L238,144" stroke="' + MUTED + '" stroke-width="2"/>' +
+    lab(316, 70, 'hạt nhân (+)', 'nucleus (+)', '#7f1d1d', 17) + lab(316, 146, 'vỏ: electron (−)', 'shells: electrons (−)', BLUE, 17), 220);
+
+  /* the three particles */
+  function partPic(kind, vi1, en1, name) {
+    var col = kind === 'p' ? RED : kind === 'n' ? MUTED : BLUE;
+    return pic(particle(110, 96, kind, 46) + lab(110, 186, name, name, INK, 22) +
+      lab(286, 76, vi1, en1, col, 19) + lab(286, 150, '≈ 1 amu', '≈ 1 amu', INK, 26), 220);
+  }
+  var picProton = partPic('p', 'điện tích +1', 'charge +1', 'proton');
+  var picNeutron = partPic('n', 'không mang điện', 'no charge', 'neutron');
+  var picElectron = (function () {
+    var s = '<path d="M200,152 L182,190 L218,190 Z" fill="#cbd5e1" stroke="' + MUTED + '" stroke-width="2.5"/><line x1="60" y1="152" x2="340" y2="152" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
+      particle(100, 126, 'p', 24);
+    var rows = [8, 7, 6, 5, 4], k = 0;
+    rows.forEach(function (n, r) { for (var i = 0; i < n; i++) { s += '<circle cx="' + (300 - (n - 1) * 5.5 + i * 11) + '" cy="' + (143 - r * 10) + '" r="5" fill="' + BLUE + '"/>'; k++; } });
+    return pic(s + lab(200, 32, 'electron: điện tích −1', 'electron: charge −1', BLUE, 18) +
+      lab(100, 216, '1 proton', '1 proton', RED, 18) + lab(300, 216, '≈ 1840 electron', '≈ 1840 electrons', BLUE, 18), 244);
+  })();
+  var picNeutral = pic(atom(116, 110, [2, 4], '6+', 36, 26) +
+    lab(296, 56, '6 proton (+)', '6 protons (+)', RED, 19) + lab(296, 116, '6 electron (−)', '6 electrons (−)', BLUE, 19) +
+    lab(296, 182, 'tổng điện tích: 0', 'total charge: 0', INK, 20), 220);
+  var picMass = pic('<circle cx="110" cy="110" r="76" fill="none" stroke="' + GREY + '" stroke-width="2" stroke-dasharray="5 5"/>' +
+    [0, 1, 2, 3, 4, 5].map(function (j) { var a = j * Math.PI / 3; return '<circle cx="' + (110 + 76 * Math.cos(a)).toFixed(1) + '" cy="' + (110 + 76 * Math.sin(a)).toFixed(1) + '" r="5" fill="' + BLUE + '"/>'; }).join('') +
+    cluster(110, 110, 6, 6, 11) +
+    T(292, 72, '6 + 6', '6 + 6', { size: 30, weight: 800, fill: INK }) + T(292, 120, '= 12 amu', '= 12 amu', { size: 30, weight: 800, fill: TEAL }) +
+    lab(292, 178, 'electron ≈ 0', 'electrons ≈ 0', BLUE, 18), 220);
+
+  /* shells */
+  var picRings = pic(atom(130, 110, [0, 0, 0], '+', 34, 26) +
+    [34, 60, 86].map(function (r, i) { var x = 130 + r * Math.cos(-0.7), y = 110 + r * Math.sin(-0.7); return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="#fff" stroke="' + GREY + '" stroke-width="2"/>' + T(x.toFixed(1), (y + 6).toFixed(1), String(i + 1), String(i + 1), { size: 16, weight: 800, fill: INK }); }).join('') +
+    lab(316, 80, 'lớp electron', 'electron shells', BLUE, 19) + lab(316, 150, 'lớp 1 gần nhất', 'shell 1 is closest', INK, 17), 220);
+  var picNeon = pic(atom(120, 110, [2, 8], '10+', 38, 34) + lab(120, 206, 'neon: 2, 8', 'neon: 2, 8', INK, 17) +
+    lab(300, 76, 'lớp 1: tối đa 2', 'shell 1: up to 2', INK, 19) + lab(300, 146, 'lớp 2: tối đa 8', 'shell 2: up to 8', INK, 19), 222);
+  var picNaK = pic(atom(100, 112, [2, 8, 1], '11+', 28, 20) + atom(290, 112, [2, 8, 8, 1], '19+', 28, 20) +
+    lab(100, 236, 'sodium: 2, 8, 1', 'sodium: 2, 8, 1', INK, 17) + lab(290, 236, 'potassium: 2, 8, 8, 1', 'potassium: 2, 8, 8, 1', INK, 17), 256);
+  var picOuter = pic(atom(120, 112, [2, 8, 1], '11+', 32, 26, true) +
+    '<path d="M199,104 L246,86" stroke="' + AMBER + '" stroke-width="2.5"/>' +
+    lab(316, 80, 'lớp ngoài cùng', 'outer shell', AMBER, 19) + lab(316, 150, '1 electron', '1 electron', AMBER, 19), 224);
+
+  /* key-point pictures */
+  var picMatter = (function () {
+    var s = '<rect x="36" y="70" width="84" height="84" rx="4" fill="#cbd5e1" stroke="' + MUTED + '" stroke-width="2.5"/><rect x="100" y="76" width="14" height="14" fill="none" stroke="' + INK + '" stroke-width="2"/>' +
+      '<path d="M114,76 L222,40 M114,90 L222,176" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="4 4"/>' +
+      '<circle cx="282" cy="108" r="80" fill="#fff" stroke="' + INK + '" stroke-width="3"/>';
+    for (var i = -2; i <= 2; i++) for (var j = -2; j <= 2; j++) if (i * i + j * j <= 5) s += '<circle cx="' + (282 + i * 28) + '" cy="' + (108 + j * 28) + '" r="12" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="2"/><circle cx="' + (282 + i * 28) + '" cy="' + (108 + j * 28) + '" r="2.5" fill="' + RED + '"/>';
+    return pic(s + lab(78, 186, 'nhôm', 'aluminium', INK, 18) + lab(282, 216, 'các nguyên tử', 'atoms', INK, 18), 244);
+  })();
+  var picParts = pic('<circle cx="86" cy="110" r="64" fill="none" stroke="' + GREY + '" stroke-width="2.5" stroke-dasharray="5 5"/>' + cluster(86, 110, 2, 2, 11) +
+    particle(86, 46, 'e', 8) + particle(86, 174, 'e', 8) +
+    particle(188, 62, 'p', 11) + lab(238, 68, 'proton', 'proton', RED, 17) + particle(188, 110, 'n', 11) + lab(238, 116, 'neutron', 'neutron', MUTED, 17) +
+    particle(188, 158, 'e', 11) + lab(238, 164, 'electron', 'electron', BLUE, 17) +
+    '<circle cx="342" cy="96" r="38" fill="none" stroke="' + GREY + '" stroke-width="2.5" stroke-dasharray="5 5"/>' + particle(342, 96, 'p', 11) + particle(342, 58, 'e', 8) +
+    lab(342, 170, 'hydrogen:', 'hydrogen:', INK, 17) + lab(342, 194, '0 neutron', '0 neutrons', INK, 17), 230);
+  var picIdentity = pic('<circle cx="96" cy="96" r="54" fill="#fecaca" stroke="' + RED + '" stroke-width="3"/>' + T(96, 112, '6', '6', { size: 44, weight: 800, fill: '#7f1d1d' }) +
+    '<circle cx="304" cy="96" r="54" fill="#fecaca" stroke="' + RED + '" stroke-width="3"/>' + T(304, 112, '7', '7', { size: 44, weight: 800, fill: '#7f1d1d' }) +
+    arrow(162, 96, 238, 96, MUTED, 4) + lab(200, 70, '+1 proton', '+1 proton', RED, 17) +
+    lab(96, 184, 'carbon', 'carbon', INK, 20) + lab(304, 184, 'nitrogen', 'nitrogen', INK, 20), 210);
+
+  /* summary map: the atom in the middle, five branches */
+  var mapPic = (function () {
+    function boxAt(x, y, inner, vi, en) {
+      return '<rect x="' + x + '" y="' + y + '" width="300" height="204" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' + inner + lab(x + 150, y + 168, vi, en, INK, 20);
+    }
+    var s = '<svg viewBox="0 0 760 476" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="476" rx="12" fill="#f8fafc"/>' +
+      '<g stroke="#94a3b8" stroke-width="4"><path d="M380,238 L300,206 M380,238 L460,206 M380,238 L300,270 M380,238 L460,270"/></g>';
+    s += boxAt(14, 14, cluster(164, 82, 3, 4, 15), 'Hạt nhân: proton + neutron', 'Nucleus: protons + neutrons');
+    s += boxAt(446, 14, atom(596, 82, [2, 8, 8], '', 22, 20), 'Vỏ: lớp electron 2, 8, 8', 'Shells: electrons 2, 8, 8');
+    var row = '';
+    for (var i = 0; i < 6; i++) row += particle(84 + i * 32, 296, 'p', 12) + particle(84 + i * 32, 360, 'e', 12);
+    s += boxAt(14, 262, row + T(164, 336, '=', '=', { size: 26, weight: 800, fill: INK }), 'Số proton = số electron', 'Protons = electrons');
+    s += boxAt(446, 262, '<circle cx="596" cy="330" r="64" fill="#dcfce7" stroke="#15803d" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="596" cy="330" r="4" fill="' + RED + '"/>',
+      'Rỗng; khối lượng ở hạt nhân', 'Empty; mass in the nucleus');
+    s += '<circle cx="380" cy="238" r="62" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="4"/>' +
+      T(380, 236, 'Nguyên tử', 'The atom', { size: 21, weight: 800, fill: '#134e4a' });
+    return s + '</svg>';
+  })();
+
   KL.registerLesson({
     id: 'c7-atom',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Cắt mãi một mẩu nhôm thì tới đâu là hết? Bên trong hạt nhỏ nhất ấy có gì, và vì sao nó gần như rỗng?', en: 'Keep cutting a piece of aluminium: where does it end? What is inside that smallest bit, and why is it almost empty?' },
 
@@ -191,23 +297,30 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Trong xưởng, con đã thấy ba điều. Chỉ **số proton** làm đổi tên nguyên tố. Thêm neutron chỉ làm nguyên tử nặng hơn. Thêm hoặc bớt electron làm nguyên tử mang điện. Nhưng nguyên tử nhỏ tới mức không ai nhìn thấy trực tiếp. Vậy làm sao các nhà khoa học biết bên trong nó có gì?', en: 'In the workshop you saw three things: only the **number of protons** changes the element; adding neutrons only makes the atom heavier; adding or removing electrons gives the atom a charge. But atoms are far too small to see directly. So how did scientists find out what is inside?' } },
+          { type: 'text', text: { vi: 'Ở xưởng, con thấy: chỉ **số proton** làm đổi tên nguyên tố; thêm neutron chỉ làm nặng hơn; thêm bớt electron làm nguyên tử mang điện. Nhưng nguyên tử quá nhỏ để nhìn. Làm sao biết bên trong có gì?', en: 'In the workshop you saw: only the **number of protons** changes the element; neutrons only add mass; adding or removing electrons gives a charge. But atoms are far too small to see. So how do we know what is inside?' } },
           { type: 'chain', title: { vi: 'Thí nghiệm "bắn" vào lá vàng', en: 'The experiment of "shooting" at gold foil' }, items: [
-            { vi: 'Khoảng năm 1909–1911, nhóm của nhà khoa học Rutherford bắn những hạt cực nhỏ mang điện dương vào một lá vàng mỏng hơn sợi tóc hàng trăm lần.', en: 'Around 1909-1911, Rutherford\'s team fired tiny positively charged particles at a gold foil hundreds of times thinner than a hair.' },
-            { vi: 'Lúc đó người ta nghĩ nguyên tử là một khối đặc, điện dương dàn đều. Nếu vậy, các hạt sẽ đi qua và chỉ lệch rất ít, không hạt nào bật ngược lại được.', en: 'On the picture of that time (an atom as a filled ball with its positive charge spread out), the particles should pass through with only tiny deflections; none could bounce back.' },
-            { vi: 'Thực tế thì **hầu hết** hạt đi thẳng qua như không có gì. Vậy nguyên tử phần lớn là **khoảng trống**.', en: 'In fact **almost all** of them went straight through as if nothing was there. So an atom is mostly **empty space**.' },
-            { vi: 'Thỉnh thoảng lại có hạt bị lệch mạnh, và rất hiếm hạt bật ngược trở lại. Vậy giữa nguyên tử có một phần **rất nhỏ, rất nặng, mang điện dương** đẩy chúng ra. Phần đó là **hạt nhân**.', en: 'But now and then a particle swerved sharply, and very rarely one bounced straight back. So the atom has a **tiny, heavy, positively charged** centre pushing them away: the **nucleus**.' },
-            { vi: 'Còn các electron mang điện âm ở phía ngoài, quanh hạt nhân, tạo thành **vỏ nguyên tử**.', en: 'The negatively charged electrons are further out, around the nucleus, forming the **shell region** of the atom.' }
+            { svg: picSetup, alt: { vi: 'Một nguồn bắn các hạt nhỏ mang điện dương thành chùm vào một lá vàng rất mỏng.', en: 'A source fires a beam of tiny positive particles at a very thin gold foil.' },
+              text: { vi: 'Khoảng năm 1909–1911, nhóm Rutherford bắn những hạt cực nhỏ mang điện dương vào lá vàng mỏng hơn sợi tóc hàng trăm lần.', en: 'Around 1909-1911, Rutherford\'s team fired tiny positive particles at a gold foil hundreds of times thinner than a hair.' } },
+            { svg: picGuess, alt: { vi: 'Dự đoán thời đó: nguyên tử là quả cầu đặc, điện dương dàn đều. Các hạt bay qua và chỉ lệch rất ít.', en: 'The old prediction: atoms are filled balls with the positive charge spread out. The particles fly through with only tiny turns.' },
+              text: { vi: 'Thời đó, người ta nghĩ nguyên tử là khối đặc, điện dương dàn đều: hạt chỉ lệch rất ít, không hạt nào bật lại.', en: 'People then pictured an atom as a filled ball with the positive charge spread out: particles should turn only a little, and none bounce back.' } },
+            { svg: picEmpty, alt: { vi: 'Kết quả: nguyên tử vẽ bằng nét đứt, ở giữa có một chấm rất nhỏ. Hầu hết các hạt đi thẳng qua.', en: 'Result: atoms drawn as dashed circles with a tiny dot in the middle. Almost all particles go straight through.' } ,
+              text: { vi: 'Thực tế thì **hầu hết** hạt đi thẳng qua như không có gì. Vậy nguyên tử phần lớn là **khoảng trống**.', en: 'In fact **almost all** went straight through as if nothing was there. So an atom is mostly **empty space**.' } },
+            { svg: picHit, alt: { vi: 'Một nguyên tử phóng to (không theo tỉ lệ): hạt nhân dương ở giữa. Một hạt bay gần thì lệch mạnh, một hạt bay thẳng vào thì bật ngược lại. Bật ngược hiếm đến mức phải bắn rất nhiều hạt mới thấy một lần.', en: 'One atom, enlarged and not to scale: a positive nucleus in the middle. A particle passing close swerves sharply; one heading straight at it bounces back. Bounce-backs were so rare that a huge number of particles had to be fired to see one.' },
+              text: { vi: 'Vài hạt lệch mạnh, rất hiếm hạt bật ngược. Vậy giữa nguyên tử có **hạt nhân** rất nhỏ, rất nặng, mang điện dương.', en: 'A few swerved sharply, and very rarely one bounced back. So the atom has a **nucleus**: tiny, heavy and positive.' } },
+            { svg: picShellRegion, alt: { vi: 'Hạt nhân dương ở giữa, các electron mang điện âm ở các vòng phía ngoài.', en: 'A positive nucleus in the middle, negative electrons on the rings further out.' },
+              text: { vi: 'Các electron mang điện âm ở phía ngoài, quanh hạt nhân, tạo thành **vỏ nguyên tử**.', en: 'The negative electrons are further out, around the nucleus, forming the **shell region** of the atom.' } }
           ] },
-          { type: 'figure', svg: figGold,
-            alt: { vi: 'Sơ đồ thí nghiệm: nguồn bắn các hạt mang điện dương vào lá vàng mỏng. Hầu hết đi thẳng, một ít bị lệch, rất hiếm hạt bật ngược lại.', en: 'Experiment diagram: a source fires positive particles at thin gold foil. Most go straight, a few are deflected, very rarely one bounces back.' },
-            caption: { vi: 'Hạt bật ngược hiếm đến mức phải bắn rất nhiều hạt mới thấy một lần.', en: 'Bounce-backs were so rare that a huge number of particles had to be fired to see one.' } },
           { type: 'chain', title: { vi: 'Ba loại hạt và hai con số quan trọng', en: 'Three particles and two key numbers' }, items: [
-            { vi: '**Proton** nằm trong hạt nhân, mang một điện tích dương (+1), nặng khoảng **1 amu**. amu là đơn vị khối lượng dùng riêng cho nguyên tử vì gam quá lớn.', en: 'The **proton** sits in the nucleus, carries one positive charge (+1) and has a mass of about **1 amu**. The amu is a mass unit made for atoms, because grams are far too big.' },
-            { vi: '**Neutron** cũng nằm trong hạt nhân, không mang điện, nặng cũng khoảng 1 amu.', en: 'The **neutron** is also in the nucleus, has no charge, and also weighs about 1 amu.' },
-            { vi: '**Electron** ở vỏ, mang một điện tích âm (−1) có độ lớn đúng bằng điện tích của proton, nhưng nhẹ hơn proton khoảng 1840 lần. Vì thế khối lượng nguyên tử gần như dồn hết vào hạt nhân.', en: 'The **electron** is in the shells and carries one negative charge (−1), exactly as big as a proton\'s charge, but it is about 1840 times lighter than a proton. So almost all of an atom\'s mass is in the nucleus.' },
-            { vi: 'Một nguyên tử có **số proton = số electron**, nên điện dương và điện âm triệt tiêu nhau. Vì vậy nguyên tử **trung hoà về điện**.', en: 'An atom has **as many electrons as protons**, so the positive and negative charges cancel: the atom is **electrically neutral**.' },
-            { vi: 'Vậy khối lượng nguyên tử (amu) ≈ số proton + số neutron. Ví dụ carbon thường gặp có 6 + 6 = 12 amu.', en: 'So an atom\'s mass (amu) ≈ protons + neutrons. Example, the common carbon atom: 6 + 6 = 12 amu.' }
+            { svg: picProton, alt: { vi: 'Hạt proton màu đỏ: điện tích +1, khối lượng khoảng 1 amu.', en: 'A red proton: charge +1, mass about 1 amu.' },
+              text: { vi: '**Proton** ở hạt nhân, điện tích +1, nặng khoảng **1 amu** (đơn vị khối lượng cho nguyên tử, vì gam quá lớn).', en: 'The **proton** is in the nucleus, has charge +1 and a mass of about **1 amu** (a mass unit for atoms, as grams are far too big).' } },
+            { svg: picNeutron, alt: { vi: 'Hạt neutron màu xám: không mang điện, khối lượng khoảng 1 amu.', en: 'A grey neutron: no charge, mass about 1 amu.' },
+              text: { vi: '**Neutron** cũng ở hạt nhân, không mang điện, cũng nặng khoảng 1 amu.', en: 'The **neutron** is also in the nucleus, has no charge, and also weighs about 1 amu.' } },
+            { svg: picElectron, alt: { vi: 'Cái cân: một proton nặng bằng khoảng 1840 electron.', en: 'A balance: one proton weighs about as much as 1840 electrons.' },
+              text: { vi: '**Electron** ở vỏ, điện tích −1, độ lớn bằng điện tích proton, nhưng nhẹ hơn proton khoảng 1840 lần.', en: 'The **electron** is in the shells. Its charge is −1, as big as a proton\'s, but it is about 1840 times lighter than a proton.' } },
+            { svg: picNeutral, alt: { vi: 'Nguyên tử có hạt nhân 6+ và 6 electron: 6 điện dương, 6 điện âm, tổng điện tích bằng 0.', en: 'An atom with a 6+ nucleus and 6 electrons: 6 positive, 6 negative, total charge 0.' },
+              text: { vi: 'Số proton = số electron: điện dương và âm triệt tiêu, nguyên tử **trung hoà về điện**.', en: '**As many electrons as protons**: the charges cancel, so the atom is **electrically neutral**.' } },
+            { svg: picMass, alt: { vi: 'Hạt nhân carbon có 6 proton và 6 neutron: 6 + 6 = 12 amu. Electron ở ngoài gần như không có khối lượng.', en: 'A carbon nucleus with 6 protons and 6 neutrons: 6 + 6 = 12 amu. The electrons outside add almost no mass.' },
+              text: { vi: 'Electron rất nhẹ, nên khối lượng (amu) ≈ số proton + số neutron. Carbon thường gặp: 6 + 6 = 12 amu.', en: 'Electrons are so light that the mass (amu) ≈ protons + neutrons. Common carbon: 6 + 6 = 12 amu.' } }
           ] },
           { type: 'check', question: { id: 'c-count', type: 'mcq',
             prompt: { vi: 'Một nguyên tử trung hoà có 11 proton và 12 neutron. Nó có bao nhiêu electron?', en: 'A neutral atom has 11 protons and 12 neutrons. How many electrons does it have?' },
@@ -218,19 +331,22 @@
             ],
             explain: { vi: 'Nguyên tử trung hoà có số electron = số proton. Neutron không ảnh hưởng tới điện tích.', en: 'Neutral atom: electrons = protons. Neutrons do not affect the charge.' } } },
           { type: 'chain', title: { vi: 'Electron xếp thành từng lớp', en: 'Electrons are arranged in shells' }, items: [
-            { vi: 'Electron không chen chúc lộn xộn mà xếp thành **từng lớp** quanh hạt nhân, lớp trong gần hạt nhân nhất.', en: 'Electrons do not crowd randomly; they are arranged in **shells** around the nucleus, the inner shell closest to it.' },
-            { vi: 'Electron vào lớp trong trước. Lớp thứ nhất chứa **tối đa 2** electron, lớp thứ hai **tối đa 8**.', en: 'Electrons fill the inner shell first. The first shell holds **at most 2** electrons, the second **at most 8**.' },
-            { vi: 'Với 20 nguyên tố đầu tiên, lớp thứ ba nhận tới 8 rồi electron tiếp theo sang lớp thứ tư. Ví dụ sodium có 11 electron, xếp thành 2, 8, 1.', en: 'For the first 20 elements the third shell takes up to 8, and then the next electrons go to the fourth shell. Example: sodium has 11 electrons: 2, 8, 1.' },
-            { vi: 'Lớp xa hạt nhân nhất có electron gọi là **lớp ngoài cùng**. Số electron ở lớp này sẽ giải thích rất nhiều điều ở bài sau.', en: 'The farthest shell that has electrons is called the **outer shell**. The number of electrons there will explain a lot in the next lesson.' }
+            { svg: picRings, alt: { vi: 'Hạt nhân ở giữa và ba vòng đánh số 1, 2, 3 từ trong ra ngoài.', en: 'A nucleus in the middle and three rings numbered 1, 2, 3 from the inside out.' },
+              text: { vi: 'Electron không lộn xộn mà xếp thành **từng lớp** quanh hạt nhân; lớp trong gần hạt nhân nhất.', en: 'Electrons do not crowd randomly; they sit in **shells** around the nucleus, the inner shell closest to it.' } },
+            { svg: picNeon, alt: { vi: 'Nguyên tử neon: lớp 1 có 2 electron (đầy), lớp 2 có 8 electron (đầy).', en: 'A neon atom: shell 1 has 2 electrons (full), shell 2 has 8 (full).' },
+              text: { vi: 'Electron vào lớp trong trước. Lớp 1 chứa **tối đa 2**, lớp 2 **tối đa 8**.', en: 'Electrons fill the inner shell first. Shell 1 holds **at most 2**, shell 2 **at most 8**.' } },
+            { svg: picNaK, alt: { vi: 'Sodium có các lớp 2, 8, 1. Potassium có các lớp 2, 8, 8, 1.', en: 'Sodium has shells 2, 8, 1. Potassium has shells 2, 8, 8, 1.' },
+              text: { vi: 'Với 20 nguyên tố đầu, lớp 3 nhận tới 8 rồi sang lớp 4. Ví dụ sodium có 11 electron: 2, 8, 1.', en: 'For the first 20 elements, shell 3 takes up to 8, then shell 4 starts. Example: sodium has 11 electrons: 2, 8, 1.' } },
+            { svg: picOuter, alt: { vi: 'Nguyên tử sodium, lớp ngoài cùng tô màu cam, có 1 electron.', en: 'A sodium atom with its outer shell coloured orange; it holds 1 electron.' },
+              text: { vi: 'Lớp xa hạt nhân nhất có electron là **lớp ngoài cùng**. Số electron lớp này giải thích nhiều điều ở bài sau.', en: 'The farthest shell with electrons is the **outer shell**. Its electron count will explain a lot in the next lesson.' } }
           ] },
-          { type: 'figure', svg: figSodium,
-            alt: { vi: 'Sơ đồ nguyên tử sodium: hạt nhân 11+ ở giữa, lớp 1 có 2 electron, lớp 2 có 8, lớp 3 có 1.', en: 'Sodium atom diagram: a 11+ nucleus in the middle, 2 electrons in shell 1, 8 in shell 2, 1 in shell 3.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Hình các vòng tròn là **mô hình Rutherford – Bohr**, một mô hình đơn giản hoá. Electron thật không chạy theo quỹ đạo tròn như hành tinh quanh Mặt Trời, và ta không biết được đường đi chính xác của chúng. Quy tắc 2, 8, 8, 2 ở đây chỉ dùng cho nguyên tử trung hoà ở trạng thái cơ bản (trạng thái bình thường) của 20 nguyên tố đầu. Với nguyên tố nặng hơn, lớp thứ ba còn chứa được nhiều hơn 8.', en: 'The ring picture is the **Rutherford-Bohr model**, a simplified model. Real electrons do not orbit in circles like planets round the Sun; they have no exact path we can know. The 2, 8, 8, 2 filling used here is for neutral atoms in their ground state among the first 20 elements; in heavier elements the third shell can hold more than 8.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Hình vòng tròn là **mô hình Rutherford – Bohr**, một mô hình đơn giản hoá. Electron thật không chạy theo quỹ đạo tròn như hành tinh quanh Mặt Trời; ta không biết được đường đi chính xác của nó.', en: 'The ring picture is the **Rutherford-Bohr model**, a simplified model. Real electrons do not orbit in circles like planets round the Sun; we cannot know an exact path for them.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Quy tắc 2, 8, 8, 2 chỉ dùng cho nguyên tử trung hoà ở trạng thái cơ bản của 20 nguyên tố đầu. Ở nguyên tố nặng hơn, lớp thứ ba chứa được hơn 8.', en: 'The 2, 8, 8, 2 filling is for neutral atoms in their ground state among the first 20 elements. In heavier elements the third shell can hold more than 8.' } },
           { type: 'figure', svg: figScale,
             alt: { vi: 'Một sân vận động nhìn từ trên xuống tượng trưng cho nguyên tử. Hạt nhân ở chính giữa chỉ nhỏ bằng hạt cát; vỏ electron ở tận khán đài ngoài cùng.', en: 'A stadium seen from above stands for an atom. The nucleus at the very centre is only the size of a grain of sand; the electron shells are out at the far stands.' },
             caption: { vi: 'Hạt nhân nhỏ hơn cả nguyên tử khoảng 100 000 lần (tính theo đường kính).', en: 'The nucleus is roughly 100,000 times smaller than the whole atom (across).' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Nguyên tử là quả cầu đặc, soi kính hiển vi là thấy."** Sai cả hai. Nguyên tử gần như rỗng, như thí nghiệm lá vàng cho thấy. Và nguyên tử nhỏ hơn rất nhiều so với mức kính hiển vi ở trường soi được. Muốn "chụp" nguyên tử phải dùng loại kính đặc biệt, không dùng ánh sáng.', en: '**"An atom is a solid ball you can see with a microscope."** Both parts are wrong. An atom is mostly empty, as the gold foil showed. And it is far smaller than anything a school light microscope can show; "imaging" atoms needs special microscopes that do not use light.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Số neutron luôn bằng số proton."** Không. Hydrogen thường gặp có 1 proton và **0 neutron**. Sodium có 11 proton nhưng 12 neutron; chlorine thường gặp có 17 proton và 18 neutron. Neutron không quyết định tên nguyên tố nên số neutron có thể khác số proton.', en: '**"There are always as many neutrons as protons."** No. Ordinary hydrogen has 1 proton and **0 neutrons**. Sodium has 11 protons but 12 neutrons; common chlorine has 17 protons and 18 neutrons. Neutrons do not decide the element, so their number can differ from the proton number.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Nguyên tử là quả cầu đặc, soi kính hiển vi là thấy."** Sai. Nguyên tử gần như rỗng (thí nghiệm lá vàng). Nó quá nhỏ với kính hiển vi ở trường; chỉ kính hiển vi đặc biệt, không dùng ánh sáng, mới "chụp" được.', en: '**"An atom is a solid ball you can see with a microscope."** Wrong. An atom is mostly empty (the gold foil showed it). It is far too small for a school microscope; "imaging" atoms needs special microscopes that do not use light.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Số neutron luôn bằng số proton."** Không. Hydrogen thường gặp có 1 proton, **0 neutron**. Sodium: 11 proton, 12 neutron; chlorine thường gặp: 17 proton, 18 neutron. Neutron không quyết định tên nguyên tố, nên số của nó có thể khác số proton.', en: '**"There are always as many neutrons as protons."** No. Ordinary hydrogen has 1 proton and **0 neutrons**. Sodium: 11 protons, 12 neutrons; common chlorine: 17 protons, 18 neutrons. Neutrons do not decide the element, so their number can differ.' } },
           { type: 'check', question: { id: 'c-oxygen', type: 'mcq',
             prompt: { vi: 'Nguyên tử oxygen có 8 proton và 8 electron. Nếu nó nhận thêm 1 electron thì nó trở thành gì?', en: 'An oxygen atom has 8 protons and 8 electrons. If it gains 1 more electron, what does it become?' },
             options: [
@@ -239,24 +355,31 @@
               { text: { vi: 'Vẫn là oxygen trung hoà, electron nhẹ quá nên không tính', en: 'Still neutral oxygen; electrons are too light to count' }, feedback: { vi: 'Electron rất nhẹ nên gần như không đổi khối lượng, nhưng điện tích của nó lớn bằng điện tích proton. Thêm một electron là mất cân bằng điện.', en: 'Electrons are so light they barely change the mass, but their charge is as big as a proton\'s. One extra electron upsets the balance.' } }
             ],
             explain: { vi: 'Proton quyết định nguyên tố. Electron quyết định nguyên tử trung hoà hay mang điện. Neutron chỉ làm thay đổi khối lượng.', en: 'Protons decide the element. Electrons decide whether the atom is neutral or charged. Neutrons only change the mass.' } } },
-          { type: 'callout', kind: 'real', text: { vi: 'Nguyên tử gần như rỗng, vậy sao tay con không xuyên qua mặt bàn? Vì bề mặt mỗi nguyên tử là các electron mang điện âm. Khi tay ép vào bàn, electron của tay và của bàn đẩy nhau rất mạnh, và các electron không thể tuỳ ý chồng lên nhau, nên hai vật không lồng vào nhau. (Giải thích đơn giản; lớp trên con sẽ học đầy đủ hơn.)', en: 'If atoms are mostly empty, why does your hand not pass through the table? Because the outside of every atom is made of negatively charged electrons. When your hand presses on the table, its electrons and the table\'s push each other away very strongly, and electrons cannot simply overlap at will, so the two cannot merge. (A simplified explanation; you will meet the full story in later grades.)' } }
+          { type: 'callout', kind: 'real', text: { vi: 'Nguyên tử gần như rỗng, sao tay con không xuyên qua bàn? Vì mặt ngoài nguyên tử là electron mang điện âm. Electron của tay và của bàn đẩy nhau rất mạnh, không tuỳ ý chồng lên nhau được. (Giải thích đơn giản hoá.)', en: 'If atoms are mostly empty, why does your hand not pass through the table? The outside of every atom is negative electrons. The electrons of your hand and of the table push each other away very strongly and cannot simply overlap. (A simplified explanation.)' } }
         ]
       },
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
-        figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: Nguyên tử ở giữa. Nhánh hạt nhân: proton (điện dương, khoảng 1 amu) và neutron (không mang điện, khoảng 1 amu). Nhánh vỏ: electron (điện âm, rất nhẹ), lớp 1 tối đa 2, lớp 2 tối đa 8. Dưới: trung hoà vì số proton bằng số electron; gần như rỗng, khối lượng dồn ở hạt nhân; mũi tên sang bài nguyên tố.', en: 'Diagram: the atom in the centre. Nucleus branch: proton (positive, about 1 amu) and neutron (no charge, about 1 amu). Shell branch: electron (negative, very light), shell 1 up to 2, shell 2 up to 8. Below: neutral because protons equal electrons; mostly empty, mass in the nucleus; arrow to the elements lesson.' },
+        figure: { svg: mapPic,
+          alt: { vi: 'Sơ đồ: nguyên tử ở giữa, bốn nhánh. Hạt nhân gồm proton và neutron. Vỏ gồm các lớp electron 2, 8, 8. Số proton bằng số electron. Nguyên tử gần như rỗng, khối lượng dồn ở hạt nhân.', en: 'Map: the atom in the middle, four branches. The nucleus holds protons and neutrons. The shells hold electrons 2, 8, 8. Protons equal electrons. The atom is mostly empty, with its mass in the nucleus.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { vi: 'Mọi chất đều do những hạt cực nhỏ gọi là nguyên tử tạo nên.', en: 'All matter is made of extremely tiny particles called atoms.' },
-          { vi: 'Hạt nhân ở giữa gồm proton (+) và neutron (không mang điện); vỏ gồm các electron (−). Hydrogen thường gặp không có neutron.', en: 'The central nucleus holds protons (+) and neutrons (no charge); the shells hold electrons (−). Ordinary hydrogen has no neutron.' },
-          { vi: 'Số proton = số electron nên nguyên tử trung hoà về điện.', en: 'Protons = electrons, so an atom is electrically neutral.' },
-          { vi: 'Electron xếp thành lớp. Lớp 1 tối đa 2, lớp 2 tối đa 8 (với 20 nguyên tố đầu là 2, 8, 8, rồi sang lớp 4).', en: 'Electrons fill shells: shell 1 up to 2, shell 2 up to 8 (first 20 elements: 2, 8, 8, then shell 4).' },
-          { vi: 'Khối lượng (amu) ≈ số proton + số neutron. Nguyên tử gần như rỗng, còn khối lượng dồn vào hạt nhân rất nhỏ.', en: 'Mass (amu) ≈ protons + neutrons; the atom is mostly empty, its mass packed into a tiny nucleus.' }
+          { svg: picMatter, alt: { vi: 'Mẩu nhôm phóng to: bên trong là các nguyên tử xếp sát nhau.', en: 'A piece of aluminium magnified: inside are atoms packed together.' },
+            text: { vi: 'Mọi chất được tạo từ những hạt cực nhỏ: nguyên tử.', en: 'All matter is made of extremely tiny particles: atoms.' } },
+          { svg: picParts, alt: { vi: 'Một nguyên tử có proton, neutron ở hạt nhân và electron ở vỏ. Nguyên tử hydrogen thường gặp chỉ có 1 proton và 1 electron, không có neutron.', en: 'An atom with protons and neutrons in the nucleus and electrons in the shells. An ordinary hydrogen atom has just 1 proton and 1 electron, no neutron.' },
+            text: { vi: 'Hạt nhân: proton, neutron; vỏ: electron. Hydrogen thường gặp không có neutron.', en: 'Nucleus: protons, neutrons; shells: electrons. Ordinary hydrogen has no neutron.' } },
+          { svg: picNeutral, alt: { vi: '6 proton và 6 electron: tổng điện tích bằng 0.', en: '6 protons and 6 electrons: total charge 0.' },
+            text: { vi: 'Số proton = số electron: nguyên tử trung hoà về điện.', en: 'Protons = electrons: the atom is electrically neutral.' } },
+          { svg: picNaK, alt: { vi: 'Sodium 2, 8, 1 và potassium 2, 8, 8, 1.', en: 'Sodium 2, 8, 1 and potassium 2, 8, 8, 1.' },
+            text: { vi: 'Electron xếp lớp: tối đa 2, rồi 8, rồi 8, rồi sang lớp 4.', en: 'Electrons fill shells: up to 2, then 8, then 8, then shell 4.' } },
+          { svg: picMass, alt: { vi: 'Hạt nhân carbon 6 + 6 = 12 amu, electron gần như không có khối lượng.', en: 'Carbon nucleus 6 + 6 = 12 amu; electrons add almost no mass.' },
+            text: { vi: 'Khối lượng ≈ proton + neutron; nguyên tử gần như rỗng.', en: 'Mass ≈ protons + neutrons; the atom is mostly empty.' } },
+          { svg: picIdentity, alt: { vi: 'Hạt nhân có 6 proton là carbon; thêm 1 proton thành 7 proton là nitrogen.', en: 'A nucleus with 6 protons is carbon; add 1 proton to get 7: nitrogen.' },
+            text: { vi: 'Số proton quyết định tên nguyên tố.', en: 'The proton number decides the element.' } }
         ],
         links: [
-          { lesson: 'c7-elements', note: { vi: 'Số proton quyết định nguyên tố. Số lớp electron và số electron lớp ngoài cùng cho biết vì sao bảng tuần hoàn xếp như vậy.', en: 'The proton number decides the element; the number of shells and of outer electrons explain how the periodic table is laid out.' } }
+          { lesson: 'c7-elements', note: { vi: 'Số proton quyết định nguyên tố; số lớp và số electron lớp ngoài cùng giải thích bảng tuần hoàn.', en: 'The proton number decides the element; the shells and outer electrons explain the periodic table.' } }
         ]
       },
 

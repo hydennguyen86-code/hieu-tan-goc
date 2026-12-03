@@ -162,7 +162,35 @@
     return out + '</g>';
   }
 
-  KL.svg = { NS: NS, t: t, esc: esc, el: el, create: create, biText: biText, arrowMarker: arrowMarker, point: point, drag: drag,
+  /* ---------- Picture-first kit (SPEC §21): STRING helpers for picture cards in lesson.js ---------- */
+  /** A picture card: '<svg viewBox="0 0 400 H">' with a soft rounded background. inner = SVG markup string. */
+  function card(inner, height) {
+    var h = height || 220;
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  }
+  /** A straight arrow from (x1,y1) to (x2,y2) with an open head, as a path string. */
+  function arrow(x1, y1, x2, y2, color, width) {
+    var a = Math.atan2(y2 - y1, x2 - x1), L = 14;
+    var hx = x2 - L * Math.cos(a - 0.5), hy = y2 - L * Math.sin(a - 0.5), kx = x2 - L * Math.cos(a + 0.5), ky = y2 - L * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) +
+      '" fill="none" stroke="' + (color || '#64748b') + '" stroke-width="' + (width || 5) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  /** k small things in a tidy heap centred on (cx,cy): draw(x, y, i) returns the markup of one thing. Exactly k are drawn. */
+  function heap(cx, cy, k, draw, gap) {
+    var s = '', cols = k > 4 ? 3 : 2, rows = Math.ceil(k / cols), g = gap || 24;
+    for (var i = 0; i < k; i++) {
+      var r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, k - r * cols);
+      s += draw(cx + (c - (inRow - 1) / 2) * g, cy + (r - (rows - 1) / 2) * g, i);
+    }
+    return s;
+  }
+  /** Point on a circle (degrees clockwise from 12 o'clock): use for clock hands and angles drawn to measure. */
+  function onCircle(cx, cy, r, deg) {
+    var a = (deg - 90) * Math.PI / 180;
+    return { x: +(cx + r * Math.cos(a)).toFixed(2), y: +(cy + r * Math.sin(a)).toFixed(2) };
+  }
+
+  KL.svg = { NS: NS, t: t, card: card, arrow: arrow, heap: heap, onCircle: onCircle, esc: esc, el: el, create: create, biText: biText, arrowMarker: arrowMarker, point: point, drag: drag,
     polar: polar, arcPath: arcPath, clear: clear, animate: animate, reducedMotion: reducedMotion,
     /** Palette shared by all diagrams (same values as CSS variables in css/app.css). */
     colors: { ink: '#1e293b', muted: '#64748b', line: '#94a3b8', paper: '#ffffff', soft: '#f1f5f9',

@@ -55,18 +55,18 @@
   /* Why 1: the two arrivals on a time ruler, small room vs big wall (to scale: 0 to 150 ms) */
   function ruler(y, delayMs, label, en, verdict, verdictEn, color) {
     var x0 = 150, k = 3.4, ex = x0 + delayMs * k;
-    return T(72, y - 18, label, en, { size: 15, weight: 800, fill: INK }) +
+    return T(72, y - 18, label, en, { size: 16, weight: 800, fill: INK }) +
       line(x0, y, x0 + 150 * k, y, MUTED, 2.5) +
       '<rect x="' + x0 + '" y="' + (y - 46) + '" width="8" height="46" fill="' + BLUE + '"/>' +
       '<rect x="' + ex + '" y="' + (y - 34) + '" width="8" height="34" fill="' + ORANGE + '"/>' +
-      T(ex + 4, y + 22, delayMs + ' ms', delayMs + ' ms', { size: 14, weight: 800, fill: ORANGE }) +
-      T(x0 + 150 * k - 4, y - 52, verdict, verdictEn, { size: 14, weight: 800, fill: color, anchor: 'end' });
+      T(ex + 4, y + 22, delayMs + ' ms', delayMs + ' ms', { size: 16, weight: 800, fill: ORANGE }) +
+      T(x0 + 150 * k - 4, y - 58, verdict, verdictEn, { size: 16, weight: 800, fill: color, anchor: 'end' });
   }
   var figRuler = '<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="680" height="300" fill="#f8fafc"/>' +
-    T(340, 26, 'Âm trực tiếp (xanh) tới ngay; âm phản xạ (cam) tới trễ 2d : 340 m/s', 'Direct sound (blue) arrives at once; the reflection (orange) is 2d / 340 m/s later', { size: 14, weight: 800, fill: INK }) +
+    T(340, 26, 'Âm trực tiếp (xanh) tới ngay; âm phản xạ (cam) tới trễ 2d : 340 m/s', 'Direct sound (blue) arrives at once; the reflection (orange) is 2d / 340 m/s later', { size: 16, weight: 800, fill: INK }) +
     '<rect x="150" y="50" width="' + (1000 / 15 * 3.4).toFixed(1) + '" height="210" fill="#e2e8f0" opacity="0.6"/>' +
-    T(150 + 1000 / 15 * 1.7, 270, 'dưới 1/15 s', 'under 1/15 s', { size: 13, fill: MUTED }) +
+    T(150 + 1000 / 15 * 1.7, 270, 'dưới 1/15 s', 'under 1/15 s', { size: 16, fill: MUTED }) +
     ruler(120, 18, 'd = 3 m', 'd = 3 m', 'hoà thành một tiếng', 'blends into one', MUTED) +
     ruler(220, 118, 'd = 20 m', 'd = 20 m', 'có tiếng vang', 'separate: an echo', GREEN) +
     '</svg>';
@@ -74,57 +74,196 @@
   /* Why 2: noise path and where to act */
   var figNoise = (function () {
     function col(x, items) {
-      return items.map(function (it, k) { return T(x, 196 + k * 38, it[0], it[1], { size: 13, fill: INK }); }).join('');
+      return items.map(function (it, k) { return T(x, 196 + k * 38, it[0], it[1], { size: 15, fill: INK }); }).join('');
     }
     return '<svg viewBox="0 0 720 412" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('srn-a', '#94a3b8') + '</defs>' +
       '<rect width="720" height="412" fill="#f8fafc"/>' +
-      box(14, 16, 210, 92, '#fee2e2', RED) + T(119, 44, '1. Nguồn âm', '1. The source', { size: 17, weight: 800, fill: '#7f1d1d' }) + T(119, 86, 'loa karaoke, còi xe', 'karaoke speaker, horns', { size: 13, fill: INK }) +
-      box(255, 16, 210, 92, '#fef3c7', '#b45309') + T(360, 44, '2. Đường truyền', '2. The path', { size: 17, weight: 800, fill: '#78350f' }) + T(360, 86, 'không khí, cửa, tường', 'air, doors, walls', { size: 13, fill: INK }) +
-      box(496, 16, 210, 92, '#dcfce7', GREEN) + T(601, 44, '3. Người nghe', '3. The listener', { size: 17, weight: 800, fill: '#14532d' }) + T(601, 86, 'tai của con', 'your ears', { size: 13, fill: INK }) +
+      box(14, 16, 210, 92, '#fee2e2', RED) + T(119, 44, '1. Nguồn âm', '1. The source', { size: 17, weight: 800, fill: '#7f1d1d' }) + T(119, 86, 'loa karaoke, còi xe', 'karaoke speaker, horns', { size: 15, fill: INK }) +
+      box(255, 16, 210, 92, '#fef3c7', '#b45309') + T(360, 44, '2. Đường truyền', '2. The path', { size: 17, weight: 800, fill: '#78350f' }) + T(360, 86, 'không khí, cửa, tường', 'air, doors, walls', { size: 15, fill: INK }) +
+      box(496, 16, 210, 92, '#dcfce7', GREEN) + T(601, 44, '3. Người nghe', '3. The listener', { size: 17, weight: 800, fill: '#14532d' }) + T(601, 86, 'tai của con', 'your ears', { size: 15, fill: INK }) +
       line(226, 62, 250, 62, '#94a3b8', 4, ' marker-end="url(#srn-a)"') + line(467, 62, 491, 62, '#94a3b8', 4, ' marker-end="url(#srn-a)"') +
       box(14, 124, 210, 232, '#ffffff', MUTED) + box(255, 124, 210, 232, '#ffffff', MUTED) + box(496, 124, 210, 232, '#ffffff', MUTED) +
-      T(119, 152, 'Giảm độ to', 'Make it quieter', { size: 15, weight: 800, fill: INK }) +
+      T(119, 152, 'Giảm độ to', 'Make it quieter', { size: 16, weight: 800, fill: INK }) +
       col(119, [['vặn nhỏ loa', 'turn the speaker down'], ['bớt bóp còi', 'fewer horns'], ['đệm cao su chân máy', 'rubber pads on machines'], ['hát đúng giờ', 'sing at sensible hours']]) +
-      T(360, 152, 'Chặn, hút, hắt đi', 'Block, absorb, deflect', { size: 15, weight: 800, fill: INK }) +
+      T(360, 152, 'Chặn, hút, hắt đi', 'Block, absorb, deflect', { size: 16, weight: 800, fill: INK }) +
       col(360, [['cửa kín, kính dày', 'tight doors, thick glass'], ['rèm, thảm hút âm', 'curtains, rugs absorb'], ['tường chắn hắt âm đi', 'barriers deflect it'], ['dải cây xanh dày', 'a thick belt of trees']]) +
-      T(601, 152, 'Bảo vệ tai', 'Protect the ears', { size: 15, weight: 800, fill: INK }) +
+      T(601, 152, 'Bảo vệ tai', 'Protect the ears', { size: 16, weight: 800, fill: INK }) +
       col(601, [['ở xa nguồn ồn', 'stay far from the source'], ['nút bịt tai khi cần', 'earplugs when needed'], ['cho tai nghỉ', 'give ears a rest']]) +
-      T(360, 384, 'Cắt khâu nào cũng giảm ồn, khâu 1 có lợi cho mọi người', 'Cutting any link helps; link 1 helps everyone', { size: 13, weight: 700, fill: MUTED }) +
+      T(360, 384, 'Cắt khâu nào cũng giảm ồn, khâu 1 có lợi cho mọi người', 'Cutting any link helps; link 1 helps everyone', { size: 15, weight: 700, fill: MUTED }) +
       '</svg>';
   })();
 
-  /* Summary: the whole lesson in one picture */
-  var figMap = (function () {
-    function lines(x, arr) {
-      return arr.map(function (it, k) { return T(x, 214 + k * 32, it[0], it[1], { size: it[2] || 13, weight: it[2] ? 800 : null, fill: it[3] || INK }); }).join('');
+  /* ---------- Picture-first kit (v3): one idea per 400-wide card, big shapes, short labels.
+   * KL.svg.t puts the English line UNDER the Vietnamese one (VI+EN mode), so every label keeps ~1 font-size free below it. */
+  function pic(inner, h) {
+    h = h || 220;
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  }
+  function arr(x1, y1, x2, y2, color, w, dash) {
+    var a = Math.atan2(y2 - y1, x2 - x1), k = 13, sw = w || 5;
+    var hx = x2 - k * Math.cos(a - 0.5), hy = y2 - k * Math.sin(a - 0.5), kx = x2 - k * Math.cos(a + 0.5), ky = y2 - k * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + '" fill="none" stroke="' + color + '" stroke-width="' + sw + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="10 7"' : '') + '/>' +
+      '<path d="M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function grp(x, y, s, inner) { return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' + inner + '</g>'; }
+  /* a small standing child, 64 tall, top of the head at `top`, arms forward (clapping) */
+  function kid(x, top) {
+    return '<circle cx="' + x + '" cy="' + (top + 10) + '" r="10" fill="#fde68a" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<path d="M' + x + ',' + (top + 20) + ' V' + (top + 44) + ' M' + x + ',' + (top + 44) + ' L' + (x - 9) + ',' + (top + 64) + ' M' + x + ',' + (top + 44) + ' L' + (x + 9) + ',' + (top + 64) +
+      ' M' + x + ',' + (top + 28) + ' L' + (x + 16) + ',' + (top + 24) + ' M' + x + ',' + (top + 28) + ' L' + (x + 16) + ',' + (top + 32) + '" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  }
+  /* walls seen from the side: tiles (hard, smooth), foam (soft, porous), rough */
+  function wall(x, y, h, kind) {
+    var s = '', i;
+    if (kind === 'foam') {
+      s = '<rect x="' + x + '" y="' + y + '" width="30" height="' + h + '" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>';
+      for (i = 10; i < h - 4; i += 13) s += '<circle cx="' + (x + 9) + '" cy="' + (y + i) + '" r="3.2" fill="#d97706"/><circle cx="' + (x + 21) + '" cy="' + (y + i + 6) + '" r="3.2" fill="#d97706"/>';
+      return s;
     }
-    return '<svg viewBox="0 0 760 596" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="760" height="596" fill="#f8fafc"/>' +
-      box(220, 14, 320, 104, '#dbeafe', BLUE) +
-      T(380, 44, 'ÂM GẶP MẶT CHẮN', 'SOUND MEETS A SURFACE', { size: 19, weight: 800, fill: '#1e3a8a' }) +
-      T(380, 88, 'một phần dội lại, một phần bị hút', 'some reflects, some is absorbed', { size: 13, fill: INK }) +
-      '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,118 L380,130 L130,130 L130,144"/><path d="M380,130 L380,144"/><path d="M380,130 L630,130 L630,144"/><path d="M380,338 L380,356"/></g>' +
-      box(14, 144, 232, 194, '#ffffff', MUTED) +
-      T(130, 172, 'Phản xạ tốt / kém', 'Good / poor reflectors', { size: 15, weight: 800, fill: INK }) +
-      lines(130, [['cứng, nhẵn thì dội tốt', 'hard, smooth: reflect well'], ['(gạch men, kính, bê tông)', '(tiles, glass, concrete)', 0, MUTED], ['mềm, xốp, gồ ghề thì dội kém', 'soft, porous, rough: poorly'], ['(rèm nhung, mút, thảm)', '(velvet, foam, rugs)', 0, MUTED]]) +
-      box(264, 144, 232, 194, '#ffffff', MUTED) +
-      T(380, 172, 'Tiếng vang', 'Echo', { size: 15, weight: 800, fill: INK }) +
-      lines(380, [['âm dội trễ t = 2d : v', 'delay t = 2d / v'], ['trễ khoảng 1/15 s trở lên', 'about 1/15 s or more'], ['thì nghe tách ra', 'and it is heard apart'], ['trễ ít thì hoà vào âm gốc', 'less: it blends in', 0, MUTED]]) +
-      box(514, 144, 232, 194, '#ffffff', MUTED) +
-      T(630, 172, 'Đo khoảng cách', 'Measuring distance', { size: 15, weight: 800, fill: INK }) +
-      lines(630, [['d = v × t : 2', 'd = v × t / 2', 15], ['sonar đo độ sâu biển', 'sonar: depth of the sea'], ['(nước biển ~1 500 m/s)', '(sea water ~1,500 m/s)', 0, MUTED], ['dơi định vị bằng tiếng vang', 'bats locate by echoes']]) +
-      box(40, 356, 680, 180, '#fff7ed', ORANGE) +
-      T(380, 384, 'CHỐNG Ô NHIỄM TIẾNG ỒN: cắt chuỗi nguồn → đường truyền → tai', 'NOISE CONTROL: cut the chain source → path → ear', { size: 15, weight: 800, fill: '#7c2d12' }) +
-      T(160, 432, 'Tại nguồn', 'At the source', { size: 14, weight: 800, fill: INK }) + T(160, 474, 'vặn nhỏ loa,', 'turn it down,', { size: 13, fill: INK }) + T(160, 506, 'bớt còi', 'fewer horns', { size: 13, fill: INK }) +
-      T(380, 432, 'Trên đường truyền', 'On the path', { size: 14, weight: 800, fill: INK }) + T(380, 474, 'cửa kín, tường dày, cây,', 'tight doors, thick walls, trees,', { size: 13, fill: INK }) + T(380, 506, 'rèm hút âm, tường chắn', 'absorbers, barriers', { size: 13, fill: INK }) +
-      T(600, 432, 'Ở người nghe', 'At the listener', { size: 14, weight: 800, fill: INK }) + T(600, 474, 'ở xa nguồn,', 'stay far away,', { size: 13, fill: INK }) + T(600, 506, 'nút bịt tai', 'earplugs', { size: 13, fill: INK }) +
-      T(380, 566, 'Tiêu âm (giảm dội trong phòng) khác cách âm (chặn âm đi qua)', 'Absorbing echoes indoors is not the same as blocking sound', { size: 13, weight: 700, fill: RED }) +
+    if (kind === 'rough') {
+      var pts = [[x + 26, y], [x + 26, y + h]];
+      for (i = 0; i * 14 <= h; i++) pts.push([x + (i % 2 ? 0 : 11), y + h - i * 14]);
+      return '<polygon points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="#d6d3d1" stroke="#57534e" stroke-width="2.5" stroke-linejoin="round"/>';
+    }
+    s = '<rect x="' + x + '" y="' + y + '" width="22" height="' + h + '" fill="#e0f2fe" stroke="' + INK + '" stroke-width="2.5"/>';
+    for (i = 20; i < h; i += 20) s += line(x, y + i, x + 22, y + i, '#64748b', 1.5);
+    return s;
+  }
+  function speaker(x, y) {
+    return '<rect x="' + (x - 22) + '" y="' + (y - 32) + '" width="44" height="64" rx="8" fill="#334155"/>' +
+      '<circle cx="' + x + '" cy="' + (y + 10) + '" r="14" fill="#94a3b8" stroke="#e2e8f0" stroke-width="3"/><circle cx="' + x + '" cy="' + (y - 17) + '" r="6" fill="#94a3b8"/>';
+  }
+  /* n sound-wave arcs opening to the right, centred on (x, y) */
+  function waves(x, y, n, color, r0, step, w) {
+    var s = '';
+    for (var k = 0; k < n; k++) {
+      var r = r0 + k * step, dx = (r * 0.707).toFixed(1), dy = (r * 0.707).toFixed(1);
+      s += '<path d="M' + (x + +dx) + ',' + (y - dy) + ' A' + r + ',' + r + ' 0 0 1 ' + (x + +dx) + ',' + (y + +dy) + '" fill="none" stroke="' + color + '" stroke-width="' + (w || 4) + '" stroke-linecap="round"/>';
+    }
+    return s;
+  }
+  function ear(x, y) {
+    return '<path d="M' + (x - 10) + ',' + (y - 24) + ' C' + (x + 20) + ',' + (y - 34) + ' ' + (x + 30) + ',' + (y + 2) + ' ' + (x + 8) + ',' + (y + 14) + ' C' + x + ',' + (y + 18) + ' ' + (x + 4) + ',' + (y + 30) + ' ' + (x - 8) + ',' + (y + 28) + '" fill="#fcd9b6" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M' + (x - 2) + ',' + (y - 12) + ' C' + (x + 12) + ',' + (y - 14) + ' ' + (x + 14) + ',' + y + ' ' + (x + 4) + ',' + (y + 4) + '" fill="none" stroke="' + INK + '" stroke-width="2.5"/>';
+  }
+  /* a dimension line with end ticks */
+  function dim(x1, x2, y, color) {
+    return line(x1, y, x2, y, color, 2.5) + line(x1, y - 8, x1, y + 8, color, 2.5) + line(x2, y - 8, x2, y + 8, color, 2.5);
+  }
+  var LB = { size: 18, weight: 800, fill: INK };
+  function lb(color, size) { return { size: size || 18, weight: 800, fill: color || INK }; }
+
+  /* Chain 1 - echo */
+  var picRoutes = pic(grp(60, 60, 1.5, kid(0, 0)) + wall(340, 30, 160, 'tile') +
+    arr(98, 100, 80, 78, BLUE, 4) + T(138, 40, 'âm trực tiếp', 'direct sound', lb(BLUE)) +
+    arr(104, 112, 330, 112, ORANGE) + arr(330, 140, 104, 140, ORANGE, 5, true) +
+    T(220, 180, 'âm phản xạ', 'reflected sound', lb(ORANGE)));
+  var picTwoD = pic(grp(50, 60, 1.5, kid(0, 0)) + wall(350, 30, 160, 'tile') +
+    arr(92, 100, 340, 100, ORANGE) + T(216, 86, 'd', 'd', lb(ORANGE, 24)) +
+    arr(340, 140, 92, 140, ORANGE, 5, true) + T(216, 172, 'd', 'd', lb(ORANGE, 24)) +
+    T(200, 210, 'đi + về = 2d', 'there + back = 2d', lb(INK, 20)), 240);
+  function tick(x, y, h, color) { return '<rect x="' + (x - 3) + '" y="' + (y - h) + '" width="6" height="' + h + '" fill="' + color + '"/>'; }
+  var picDelay = pic(T(200, 44, 't = 2d : 340', 't = 2d / 340', lb(BLUE, 26)) +
+    T(46, 136, 'd', 'd', lb(INK, 22)) + line(80, 130, 380, 130, MUTED, 2.5) + tick(100, 130, 30, BLUE) + tick(160, 130, 22, ORANGE) + T(176, 125, 't', 't', { size: 20, weight: 800, fill: ORANGE, anchor: 'start' }) +
+    T(46, 196, '2d', '2d', lb(INK, 22)) + line(80, 190, 380, 190, MUTED, 2.5) + tick(100, 190, 30, BLUE) + tick(220, 190, 22, ORANGE) + T(236, 185, '2t', '2t', { size: 20, weight: 800, fill: ORANGE, anchor: 'start' }));
+  /* 1/15 s zone, to scale: 1.5 px per ms (wall 3 m: 18 ms; wall 20 m: 118 ms, as in the time-ruler figure) */
+  var picBlend = pic('<rect x="100" y="44" width="' + (1000 / 15 * 1.5).toFixed(1) + '" height="150" fill="#e2e8f0"/>' + line(200, 44, 200, 196, MUTED, 2.5, ' stroke-dasharray="6 5"') +
+    T(200, 34, '1/15 s', '1/15 s', lb(MUTED, 18)) +
+    T(52, 106, '3 m', '3 m', lb(INK, 18)) + line(90, 100, 390, 100, MUTED, 2.5) + tick(100, 100, 34, BLUE) + tick(127, 100, 26, ORANGE) +
+    T(300, 72, 'hoà làm một', 'one sound', lb(MUTED, 18)) +
+    T(52, 181, '20 m', '20 m', lb(INK, 18)) + line(90, 175, 390, 175, MUTED, 2.5) + tick(100, 175, 34, BLUE) + tick(277, 175, 26, ORANGE) +
+    T(340, 144, 'tiếng vang', 'echo', lb(GREEN, 18)));
+  var picEleven = pic(kid(40, 16) + wall(300, 12, 72, 'tile') + dim(64, 294, 48, INK) + T(179, 38, '≥ 11 m', '≥ 11 m', lb(INK, 20)) +
+    T(179, 76, 'nghe tiếng vang', 'echo heard', lb(GREEN, 17)) +
+    kid(40, 124) + wall(122, 120, 72, 'tile') + dim(62, 118, 150, INK) + T(90, 180, '2–3 m', '2–3 m', lb(INK, 16)) +
+    T(268, 154, 'không có tiếng vang', 'no echo', lb(RED, 17)));
+
+  /* Chain 2 - what the surface does */
+  var picSameTime = pic(T(260, 34, 'về cùng lúc', 'same arrival time', lb(MUTED, 17)) + line(260, 62, 260, 192, MUTED, 2.5, ' stroke-dasharray="6 5"') +
+    T(62, 96, 'gạch men', 'tiles', lb(INK, 17)) + line(110, 100, 390, 100, MUTED, 2.5) + tick(130, 100, 34, BLUE) + tick(260, 100, 34, ORANGE) + T(334, 70, 'mạnh', 'strong', lb(ORANGE, 17)) +
+    T(62, 176, 'mút xốp', 'foam', lb(INK, 17)) + line(110, 180, 390, 180, MUTED, 2.5) + tick(130, 180, 34, BLUE) + tick(260, 180, 10, ORANGE) + T(334, 148, 'yếu', 'weak', lb(ORANGE, 17)));
+  var picHard = pic(wall(300, 30, 160, 'tile') + arr(50, 90, 292, 90, ORANGE, 7) + arr(292, 136, 50, 136, ORANGE, 7) +
+    T(160, 186, 'cứng, nhẵn: dội gần hết', 'hard, smooth: almost all comes back', lb(INK, 17)));
+  var picSoft = pic(wall(290, 30, 160, 'foam') + arr(40, 90, 282, 90, ORANGE, 7) + arr(282, 136, 150, 136, ORANGE, 2.5, true) +
+    '<path d="M338,108 q6,-8 0,-16 q-6,-8 0,-16 M356,112 q6,-8 0,-16 q-6,-8 0,-16 M374,108 q6,-8 0,-16 q-6,-8 0,-16" fill="none" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>' +
+    T(356, 136, 'nhiệt', 'heat', lb(RED, 17)) +
+    T(150, 186, 'mềm, xốp: hút âm', 'soft, porous: absorbs', lb(INK, 17)));
+  var picRough = pic(wall(300, 24, 170, 'rough') + arr(40, 80, 292, 80, ORANGE, 7) +
+    arr(292, 80, 200, 32, ORANGE, 3) + arr(292, 80, 170, 120, ORANGE, 3) + arr(292, 80, 236, 150, ORANGE, 3) +
+    T(130, 186, 'gồ ghề: hắt tán ra', 'rough: scattered', lb(INK, 17)));
+
+  /* Sonar: a ship times the echo from the sea floor */
+  function artSonar(ox, oy, wid) {
+    var w = wid || 300;
+    return '<rect x="' + ox + '" y="' + (oy + 50) + '" width="' + w + '" height="90" fill="#bfdbfe"/>' +
+      '<rect x="' + ox + '" y="' + (oy + 140) + '" width="' + w + '" height="14" fill="#a16207"/>' +
+      '<path d="M' + (ox + 30) + ',' + (oy + 34) + ' H' + (ox + 130) + ' L' + (ox + 116) + ',' + (oy + 52) + ' H' + (ox + 44) + ' Z" fill="#475569"/>' +
+      '<rect x="' + (ox + 62) + '" y="' + (oy + 18) + '" width="34" height="16" fill="#94a3b8"/>' +
+      arr(ox + 66, oy + 58, ox + 66, oy + 134, BLUE, 4) + arr(ox + 96, oy + 134, ox + 96, oy + 58, ORANGE, 4, true);
+  }
+  var picSonar = pic(artSonar(20, 20, 360) + line(380 - 14, 70, 380 - 14, 160, INK, 2.5) + line(358, 70, 374, 70, INK, 2.5) + line(358, 160, 374, 160, INK, 2.5) +
+    T(346, 120, 'h', 'h', { size: 22, weight: 800, fill: INK, anchor: 'end' }) +
+    T(230, 104, 'h = 1 500 × t : 2', 'h = 1,500 × t / 2', lb(INK, 18)) +
+    T(200, 204, 'âm trong nước ~1 500 m/s', 'sound in water ~1,500 m/s', lb(BLUE, 16)), 230);
+
+  /* Chain 3 - noise */
+  var picNoisy = pic(speaker(60, 110) + waves(70, 110, 3, RED, 30, 18, 5) +
+    '<circle cx="350" cy="44" r="18" fill="#fde68a"/><circle cx="360" cy="38" r="16" fill="#f8fafc"/>' + T(270, 50, 'tới khuya', 'late at night', lb(INK, 16)) +
+    '<circle cx="300" cy="126" r="26" fill="#fde68a" stroke="' + INK + '" stroke-width="3"/>' + line(287, 120, 295, 120, INK, 3) + line(305, 120, 313, 120, INK, 3) +
+    '<path d="M290,140 Q300,132 310,140" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+    T(200, 192, 'to + kéo dài = ô nhiễm', 'loud + long = pollution', lb(RED, 18)), 220);
+  function artChain(ox, oy) {
+    return speaker(ox + 30, oy + 60) + arr(ox + 64, oy + 60, ox + 100, oy + 60, MUTED, 4) +
+      waves(ox + 106, oy + 60, 3, ORANGE, 12, 12, 4) + arr(ox + 170, oy + 60, ox + 206, oy + 60, MUTED, 4) + ear(ox + 236, oy + 60);
+  }
+  var picChain = pic(artChain(46, 40) + line(128, 76, 128, 124, RED, 3, ' stroke-dasharray="6 5"') +
+    T(76, 150, 'nguồn âm', 'source', lb(INK, 17)) + T(196, 150, 'đường truyền', 'path', lb(INK, 17)) + T(290, 150, 'tai', 'ear', lb(INK, 17)) +
+    T(200, 196, 'cắt một khâu: bớt ồn', 'cut one link: less noise', lb(RED, 16)));
+  var picSource = pic(speaker(60, 96) + waves(70, 96, 3, RED, 30, 18, 5) + arr(170, 96, 214, 96, GREEN, 5) +
+    speaker(270, 96) + waves(280, 96, 1, GREEN, 26, 18, 4) +
+    T(200, 180, 'vặn nhỏ ngay tại nguồn', 'turn it down at the source', lb(GREEN, 18)));
+  var picPath = pic(speaker(46, 96) + waves(56, 96, 2, RED, 26, 18, 5) +
+    '<rect x="160" y="40" width="30" height="120" fill="#94a3b8" stroke="' + INK + '" stroke-width="2.5"/>' + arr(154, 70, 112, 48, ORANGE, 3) +
+    waves(196, 110, 1, '#94a3b8', 14, 10, 3) +
+    '<path d="M300,150 V98 L330,74 L360,98 V150 Z" fill="#fde68a" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/><rect x="318" y="112" width="24" height="20" fill="#bfdbfe" stroke="' + INK + '" stroke-width="2"/>' +
+    '<circle cx="250" cy="122" r="18" fill="#4d7c0f"/><rect x="247" y="138" width="6" height="14" fill="#78350f"/>' +
+    T(200, 192, 'chặn, hút, hắt đi, cây xanh', 'block, absorb, deflect, trees', lb(INK, 17)));
+  var picListener = pic(speaker(46, 96) + waves(56, 96, 2, RED, 26, 18, 4) + dim(100, 300, 160, INK) + T(200, 130, 'ở xa nguồn', 'far from the source', lb(INK, 17)) +
+    kid(340, 70) + '<circle cx="331" cy="80" r="5" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1.5"/>' +
+    T(340, 44, 'nút bịt tai', 'earplugs', lb(ORANGE, 16)) +
+    T(200, 196, 'bảo vệ tai người nghe', 'protect the listener', lb(GREEN, 18)));
+
+  /* Surfaces side by side (summary and key point) */
+  function artSurf(ox, oy) {
+    return wall(ox + 112, oy + 14, 120, 'tile') + arr(ox + 12, oy + 50, ox + 106, oy + 50, ORANGE, 5) + arr(ox + 106, oy + 90, ox + 12, oy + 90, ORANGE, 5) +
+      wall(ox + 262, oy + 14, 120, 'foam') + arr(ox + 160, oy + 50, ox + 256, oy + 50, ORANGE, 5) + arr(ox + 256, oy + 90, ox + 196, oy + 90, ORANGE, 2.5, true);
+  }
+  function artEcho(ox, oy) {
+    return '<rect x="' + (ox + 40) + '" y="' + (oy + 30) + '" width="80" height="116" fill="#e2e8f0"/>' + line(ox + 120, oy + 30, ox + 120, oy + 146, MUTED, 2.5, ' stroke-dasharray="6 5"') +
+      T(ox + 120, oy + 22, '1/15 s', '1/15 s', lb(MUTED, 16)) +
+      line(ox + 30, oy + 78, ox + 290, oy + 78, MUTED, 2.5) + tick(ox + 40, oy + 78, 30, BLUE) + tick(ox + 62, oy + 78, 22, ORANGE) +
+      line(ox + 30, oy + 136, ox + 290, oy + 136, MUTED, 2.5) + tick(ox + 40, oy + 136, 30, BLUE) + tick(ox + 190, oy + 136, 22, ORANGE);
+  }
+
+  /* Summary: the whole lesson as a picture map */
+  var figMap = (function () {
+    function panel(x, y, art, l) {
+      return '<rect x="' + x + '" y="' + y + '" width="320" height="236" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>' + art +
+        T(x + 160, y + 196, l[0], l[1], lb(l[2] || INK, 20));
+    }
+    return '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>' +
+      panel(10, 12, artSurf(20, 24), ['Cứng dội tốt, mềm hút âm', 'Hard reflects, soft absorbs']) +
+      panel(430, 12, artEcho(440, 24), ['Trễ ≥ 1/15 s: tiếng vang', 'Delay ≥ 1/15 s: an echo', GREEN]) +
+      panel(10, 352, artSonar(20, 356, 300), ['d = v × t : 2', 'd = v × t / 2', BLUE]) +
+      panel(430, 352, artChain(460, 370), ['Chống ồn: nguồn, đường, tai', 'Noise: source, path, ear', RED]) +
+      '<circle cx="380" cy="300" r="104" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
+      T(380, 296, 'Âm gặp mặt chắn', 'Sound meets a surface', lb('#1e3a8a', 22)) +
       '</svg>';
   })();
 
   KL.registerLesson({
     id: 'p7-sound-reflection',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: b('Vỗ tay trước dãy lớp học thì nghe "bốp... bốp", còn trong phòng ngủ chỉ nghe một tiếng. Vậy trong phòng, âm có dội lại không? Và làm sao để chặn tiếng karaoke?',
       'Clap in front of the school building and you hear "clap... clap"; in a bedroom only once. Does sound reflect indoors? And how do you stop karaoke noise?'),
@@ -188,51 +327,67 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: b('Khi sóng âm gặp một mặt chắn (tường, vách núi, mặt nước, đáy biển), một phần bị **dội ngược lại**, gọi là **âm phản xạ**. Phần còn lại bị mặt chắn **hấp thụ** hoặc đi xuyên qua. Trong thí nghiệm, âm luôn dội về, kể cả khi vách chỉ cách 1 m. Chỉ **lúc** nó về tới tai là đổi theo khoảng cách.',
-            'When a sound wave meets a surface (a wall, a cliff, water, the sea floor), part of it **bounces back**: that is **reflected sound**. The rest is **absorbed** by the surface or passes through it. In the lab, the sound always came back, even with the wall only 1 m away. What changed with distance was **when** it reached your ear.') },
+          { type: 'text', text: b('Âm gặp mặt chắn thì một phần **dội lại**: đó là **âm phản xạ**. Phần còn lại bị **hấp thụ** hoặc đi xuyên qua. Vách gần hay xa, âm đều dội; chỉ **lúc về tới tai** là khác.',
+            'When sound meets a surface, part of it **bounces back**: that is **reflected sound**. The rest is **absorbed** or passes through. Near wall or far wall, the sound always came back; only **when it reached your ear** changed.') },
           { type: 'chain', title: b('Vì sao lúc nghe tiếng vang, lúc không?', 'Why do you sometimes hear an echo and sometimes not?'), items: [
-            b('Từ tay con, âm tới tai theo hai đường: đi thẳng (**âm trực tiếp**, gần như tới ngay) và đi tới vách rồi dội về (**âm phản xạ**).', 'From your hands, sound reaches your ear by two routes: straight (**direct sound**, almost at once) and to the wall and back (**reflected sound**).'),
-            b('Con đứng cạnh nguồn, cách vách d mét, nên âm phản xạ phải đi **d mét tới vách và d mét quay về**, tổng cộng là 2d.', 'You stand next to the source, d metres from the wall, so the reflection must travel **d metres to the wall and d metres back**: 2d in total.'),
-            b('Cả hai cùng đi trong không khí với tốc độ khoảng 340 m/s (bài Sóng âm). Theo s = v × t (bài Tốc độ), âm phản xạ về **trễ t = 2d : 340** giây. Vách xa gấp đôi thì trễ gấp đôi, như con thấy ở nhiệm vụ 3.', 'Both travel in air at about 340 m/s (Sound Waves lesson). From s = v × t (Speed lesson), the reflection is **t = 2d / 340** seconds late. A wall twice as far gives twice the delay, as you saw in task 3.'),
-            b('Tai và não cần một khoảng nghỉ mới tách được hai tiếng. Trễ quá ít thì hai tiếng **hoà làm một**, chỉ nghe to và kéo dài hơn. SGK lấy mốc khoảng **1/15 giây**, và trễ từ mức đó trở lên thì con nghe được **tiếng vang**.', 'The ear and brain need a short gap to tell two sounds apart. If the delay is too small the two **merge into one**, just louder and longer. The Vietnamese textbook uses a mark of about **1/15 s**; at or above that delay we hear an **echo**.'),
-            b('Vậy vách phải cách ít nhất d = 340 × (1/15) : 2 ≈ **11 m**. Phòng ngủ rộng 2–3 m chỉ trễ khoảng 0,01–0,02 s, nên không có tiếng vang dù âm vẫn dội.', 'So the wall must be at least d = 340 × (1/15) / 2 ≈ **11 m** away. A 2–3 m bedroom gives a delay of only about 0.01–0.02 s, so no echo, even though the sound still reflects.')
+            { svg: picRoutes, alt: b('Con vỗ tay trước một bức vách. Mũi tên xanh ngắn từ tay tới tai: âm trực tiếp. Mũi tên cam đi tới vách rồi quay về: âm phản xạ.', 'You clap in front of a wall. A short blue arrow from your hands to your ear: direct sound. An orange arrow goes to the wall and comes back: reflected sound.'),
+              text: b('Âm tới tai theo hai đường: đi thẳng (**âm trực tiếp**) và tới vách rồi dội về (**âm phản xạ**).', 'Sound reaches your ear by two routes: straight (**direct sound**) and to the wall and back (**reflected sound**).') },
+            { svg: picTwoD, alt: b('Mũi tên đi tới vách dài d, mũi tên quay về cũng dài d. Đi cộng về bằng 2d.', 'The arrow to the wall is d long, the arrow back is also d long. There plus back is 2d.'),
+              text: b('Con đứng cạnh nguồn, cách vách d mét. Âm phản xạ đi **d mét tới vách, d mét quay về**: tổng cộng 2d.', 'You stand by the source, d metres from the wall. The reflection goes **d metres there and d metres back**: 2d in total.') },
+            { svg: picDelay, alt: b('Công thức t = 2d : 340. Vách cách d thì âm dội trễ t; vách cách 2d thì trễ 2t.', 'Formula t = 2d / 340. A wall at d gives a delay t; a wall at 2d gives 2t.'),
+              text: b('Âm đi khoảng 340 m/s. Từ s = v × t, âm phản xạ **trễ t = 2d : 340** giây.', 'Sound travels about 340 m/s. From s = v × t, the reflection is **t = 2d / 340** seconds late.') },
+            { svg: picBlend, alt: b('Hai thước thời gian, vùng xám là dưới 1/15 giây. Vách 3 m: vạch cam nằm trong vùng xám, hoà làm một tiếng. Vách 20 m: vạch cam ra ngoài vùng xám, thành tiếng vang.', 'Two time rulers; the grey zone is under 1/15 s. Wall at 3 m: the orange spike is inside the grey zone and blends into one sound. Wall at 20 m: the orange spike is beyond it and is heard as an echo.'),
+              text: b('Tai cần một khoảng nghỉ để tách hai tiếng. Trễ dưới khoảng **1/15 s**: **hoà làm một**. Trễ từ đó trở lên: **tiếng vang**.', 'The ear needs a short gap to split two sounds. Under about **1/15 s** late: they **merge into one**. At or above that: an **echo**.') },
+            { svg: picEleven, alt: b('Trên: vách cách từ 11 m trở lên, nghe tiếng vang. Dưới: vách trong phòng cách 2 đến 3 m, không có tiếng vang.', 'Top: a wall 11 m away or more, an echo is heard. Bottom: a room wall 2 to 3 m away, no echo.'),
+              text: b('Vách phải cách ít nhất 340 × (1/15) : 2 ≈ **11 m**. Phòng 2–3 m: âm vẫn dội nhưng không thành tiếng vang.', 'The wall must be at least 340 × (1/15) / 2 ≈ **11 m** away. In a 2–3 m bedroom the sound still reflects, but there is no echo.') }
           ] },
-          { type: 'figure', svg: figRuler,
-            alt: b('Hai thước thời gian vẽ cùng tỉ lệ. Với vách 3 m, âm phản xạ tới sau 18 ms, nằm trong vùng xám dưới 1/15 s nên hoà thành một tiếng. Với vách 20 m, âm phản xạ tới sau 118 ms, tách ra thành tiếng vang.',
-              'Two time rulers on the same scale. Wall at 3 m: the reflection arrives after 18 ms, inside the grey zone under 1/15 s, and blends into one sound. Wall at 20 m: the reflection arrives after 118 ms and is heard separately as an echo.'),
-            caption: b('Cùng một tiếng vỗ, chỉ khác khoảng cách tới vách.', 'The same clap; only the distance to the wall differs.') },
-          { type: 'callout', kind: 'model', text: b('Mô hình này đơn giản hoá. Hình chỉ vẽ một đường dội thẳng góc và làm tròn tốc độ âm thành 340 m/s (thực tế đổi chút ít theo nhiệt độ). Mốc 1/15 s không phải luật tuyệt đối. Nhiều tài liệu nước ngoài dùng khoảng 0,1 s (vách cách khoảng 17 m). Tai mỗi người, loại âm (tiếng vỗ ngắn dễ tách hơn tiếng nói kéo dài) và độ to của âm dội đều làm mốc này xê dịch. Số phần trăm dội và độ mạnh trong thí nghiệm chỉ để minh hoạ.',
-            'Simplified model: one straight-back bounce is drawn; the speed of sound is rounded to 340 m/s (it shifts a little with temperature). The 1/15 s mark is not an exact law: many sources abroad use about 0.1 s (a wall about 17 m away), and the listener, the kind of sound (a short clap splits more easily than drawn-out speech) and how loud the reflection is all move the mark. The percentages and strengths in the lab are illustrative.') },
-          { type: 'callout', kind: 'myth', text: b('**"Không nghe tiếng vang tức là âm không bị phản xạ."** Sai. Trong phòng tắm lát gạch, âm dội rất mạnh nhưng về quá sớm nên hoà vào giọng con, làm giọng nghe to và "ấm" hơn. Đó cũng là âm phản xạ. **"Tiếng vang chỉ có ở hang động, núi non."** Cũng sai, vì dãy nhà, bức tường lớn, sân vận động đều cho tiếng vang nếu con đứng đủ xa.',
-            '**"No echo means no reflection."** Wrong. In a tiled bathroom the sound reflects strongly but comes back so soon that it merges with your voice, making it sound louder and richer: that is reflected sound too. **"Echoes only happen in caves and mountains."** Also wrong: a row of buildings, a big wall or a stadium all give echoes if you stand far enough away.') },
+          { type: 'callout', kind: 'model', text: b('Mô hình: âm dội thẳng về; tốc độ lấy tròn 340 m/s (đổi chút ít theo nhiệt độ). Mốc 1/15 s không phải luật tuyệt đối: nhiều tài liệu dùng 0,1 s (vách khoảng 17 m), và mốc xê dịch theo tai người, loại âm.',
+            'Model: the sound bounces straight back; its speed is rounded to 340 m/s (it shifts a little with temperature). The 1/15 s mark is not an exact law: many sources use 0.1 s (a wall about 17 m away), and the mark moves with the listener and the kind of sound.') },
+          { type: 'callout', kind: 'myth', text: b('**"Không nghe tiếng vang là âm không phản xạ."** Sai. Trong phòng tắm lát gạch, âm dội rất mạnh nhưng về quá sớm, hoà vào giọng con, làm giọng nghe to và "ấm" hơn.',
+            '**"No echo means no reflection."** Wrong. In a tiled bathroom the sound reflects strongly but comes back so soon that it merges with your voice, making it sound louder and richer.') },
+          { type: 'callout', kind: 'myth', text: b('**"Tiếng vang chỉ có ở hang động, núi non."** Cũng sai: dãy nhà, bức tường lớn, sân vận động đều cho tiếng vang nếu con đứng đủ xa.',
+            '**"Echoes only happen in caves and mountains."** Also wrong: a row of buildings, a big wall or a stadium all give echoes if you stand far enough away.') },
           { type: 'check', question: mcq('c-delay', 'compute', b('Con đứng cách một vách núi 34 m và hét một tiếng. Sau bao lâu con nghe tiếng vang? (Âm trong không khí khoảng 340 m/s.)', 'You stand 34 m from a cliff and shout. How long until you hear the echo? (Sound in air: about 340 m/s.)'), [
             ok(b('0,2 s', '0.2 s'), b('Âm đi 34 m tới vách rồi 34 m quay về: 68 m. 68 : 340 = 0,2 s.', 'The sound goes 34 m to the cliff and 34 m back: 68 m. 68 / 340 = 0.2 s.')),
             no(b('0,1 s, vì 34 : 340', '0.1 s, because 34 / 340'), b('34 : 340 chỉ là thời gian âm đi tới vách. Tiếng vang còn phải quay về tai con, thêm 34 m nữa.', '34 / 340 is only the time to REACH the cliff. The echo still has to come back to your ear, another 34 m.')),
             no(b('10 s, vì 340 : 34', '10 s, because 340 / 34'), b('Phép chia bị đảo. Thời gian = quãng đường : tốc độ, nên số mét phải nằm trên. Âm đi 340 m mỗi giây thì 68 m chỉ mất một phần nhỏ của giây.', 'The division is upside down. Time = distance / speed, so the metres go on top. At 340 m every second, 68 m takes only a small part of a second.'))
           ], b('Thời gian tiếng vang = (2 × khoảng cách) : tốc độ âm. Luôn nhớ đường đi và đường về.', 'Echo time = (2 × distance) / speed of sound. Always count the way there and the way back.')) },
-          { type: 'text', text: b('Vì sao đổi bề mặt chỉ làm âm dội **yếu đi** mà không làm nó về **muộn hơn**? Lúc về do quãng đường và tốc độ quyết định, còn độ mạnh do mặt chắn quyết định. Mặt **cứng, nhẵn** (gạch men, kính, bê tông) dội lại gần hết. Mặt **mềm, xốp** (mút, rèm, thảm) có vô số lỗ nhỏ. Âm lọt vào, làm sợi và không khí trong lỗ dao động, cọ xát, nên năng lượng âm chuyển dần thành nhiệt. Mặt **gồ ghề** thì hắt âm tán ra nhiều hướng.',
-            'Why does changing the surface only make the reflection **weaker**, not **later**? Arrival time is set by distance and speed. Strength is set by the surface: **hard, smooth** ones (tiles, glass, concrete, stone) send back almost everything. **Soft, porous** ones (foam, velvet, rugs, quilts) are full of tiny holes: sound gets in, makes the fibres and the air in the holes vibrate and rub, and its energy slowly turns into heat. **Rough** surfaces scatter sound in many directions.') },
-          { type: 'callout', kind: 'myth', text: b('**"Âm bị hấp thụ là biến mất."** Không có gì biến mất. Năng lượng âm chuyển thành nhiệt, nhưng nhiệt ấy quá nhỏ để con thấy rèm ấm lên. **"Dán mút tiêu âm là cách âm."** Cũng sai. Mút làm phòng **bớt dội**, nhưng âm vẫn xuyên qua tường mỏng và khe cửa. Muốn **chặn** âm đi qua thì cần vật nặng, dày, kín khít, như tường gạch dày, cửa kín, kính hai lớp.',
-            '**"Absorbed sound just disappears."** Nothing disappears: the sound energy becomes heat, but so little that you could never feel the curtain warm up. **"Sticking up acoustic foam soundproofs a room."** Also wrong: foam makes a room **echo less**, but sound still goes through thin walls and gaps round the door. To **block** sound you need heavy, thick, airtight barriers: thick brick walls, tight doors, double glazing.') },
-          { type: 'callout', kind: 'real', text: b('**Đo khoảng cách bằng tiếng vang.** Tàu có máy **sonar** phát sóng âm (thường là siêu âm) xuống đáy biển, đo thời gian t cho tới khi nhận được âm dội. Âm trong nước biển đi khoảng **1 500 m/s**, nên độ sâu **h = 1 500 × t : 2**. Tàu cá còn dùng nó để dò đàn cá. **Dơi** phát siêu âm và nghe tiếng dội để biết vật cản và con mồi ở đâu. Cá heo cũng vậy. Máy siêu âm ở bệnh viện cũng dựa vào âm dội trong cơ thể.',
-            '**Measuring distance with echoes.** A ship\'s **sonar** sends sound (often ultrasound) down to the sea floor and times how long until the echo returns. Sound in sea water travels about **1,500 m/s**, so the depth is **h = 1,500 × t / 2**. Fishing boats also use this to find shoals of fish. **Bats** send out ultrasound and listen to the echoes to tell where obstacles and prey are and how far; dolphins do too. Hospital ultrasound scanners also rely on echoes inside the body.') },
+          { type: 'chain', title: b('Mặt chắn quyết định âm dội mạnh hay yếu', 'The surface decides how strong the reflection is'), items: [
+            { svg: picSameTime, alt: b('Hai thước thời gian: tường gạch men và tấm mút ở cùng khoảng cách. Vạch cam về cùng lúc; với gạch men vạch cao (mạnh), với mút vạch thấp (yếu).', 'Two time rulers: a tiled wall and foam at the same distance. The orange spikes arrive at the same time; tall (strong) for tiles, short (weak) for foam.'),
+              text: b('Đổi bề mặt, âm dội chỉ **yếu đi**, không về **muộn hơn**. Lúc về do quãng đường quyết định; độ mạnh do mặt chắn.', 'A different surface makes the reflection **weaker**, not **later**. Arrival time depends on distance; strength depends on the surface.') },
+            { svg: picHard, alt: b('Mũi tên âm to đi vào tường gạch men và mũi tên to như thế dội ra.', 'A thick sound arrow goes into a tiled wall and an equally thick arrow comes back.'),
+              text: b('Mặt **cứng, nhẵn** (gạch men, kính, bê tông, đá) dội lại gần hết.', '**Hard, smooth** surfaces (tiles, glass, concrete, stone) send back almost everything.') },
+            { svg: picSoft, alt: b('Mũi tên âm to đi vào tấm mút đầy lỗ nhỏ, chỉ một mũi tên mảnh dội ra; trong mút có dấu nhiệt.', 'A thick sound arrow goes into foam full of tiny holes; only a thin arrow comes back, and heat marks show in the foam.'),
+              text: b('Mặt **mềm, xốp** (mút, rèm, thảm) đầy lỗ nhỏ. Âm lọt vào, sợi và không khí cọ xát, năng lượng âm thành nhiệt.', '**Soft, porous** things (foam, curtains, rugs) are full of tiny holes. Sound gets in, fibres and air rub, and its energy becomes heat.') },
+            { svg: picRough, alt: b('Mũi tên âm đi vào mặt gồ ghề và tách thành nhiều mũi tên nhỏ toả ra các hướng.', 'A sound arrow hits a rough surface and splits into small arrows going many ways.'),
+              text: b('Mặt **gồ ghề** hắt âm tán ra nhiều hướng.', '**Rough** surfaces scatter sound in many directions.') }
+          ] },
+          { type: 'callout', kind: 'myth', text: b('**"Âm bị hấp thụ là biến mất."** Không có gì biến mất: năng lượng âm chuyển thành nhiệt, nhưng rất ít, con không cảm thấy rèm ấm lên.',
+            '**"Absorbed sound just disappears."** Nothing disappears: the sound energy becomes heat, but so little that you could never feel the curtain warm up.') },
+          { type: 'callout', kind: 'myth', text: b('**"Dán mút tiêu âm là cách âm."** Sai: mút chỉ làm phòng **bớt dội**; âm vẫn xuyên qua tường mỏng, khe cửa. Muốn **chặn** âm cần vật nặng, dày, kín khít: tường gạch dày, cửa kín, kính hai lớp.',
+            '**"Acoustic foam soundproofs a room."** Wrong: foam makes a room **echo less**, but sound still goes through thin walls and door gaps. To **block** sound you need heavy, thick, airtight barriers: thick brick walls, tight doors, double glazing.') },
+          { type: 'callout', kind: 'real', text: b('Tàu dùng **sonar** phát sóng âm xuống đáy biển, đo thời gian t tới khi nhận âm dội: **h = 1 500 × t : 2** (âm trong nước biển khoảng 1 500 m/s). Dơi, cá heo cũng định vị bằng tiếng vang.',
+            'A ship\'s **sonar** sends sound down to the sea floor and times how long until the echo returns: **h = 1,500 × t / 2** (sound in sea water travels about 1,500 m/s). Bats and dolphins also find their way by echoes.') },
           { type: 'widget', widget: 'p7-sound-reflection/sonar' },
           { type: 'check', question: mcq('c-sonar', 'compute', b('Máy sonar của một tàu nhận được âm dội từ đáy biển sau 2 giây. Biển ở đó sâu khoảng bao nhiêu? (Âm trong nước biển khoảng 1 500 m/s.)', 'A ship\'s sonar receives the echo from the sea floor after 2 seconds. About how deep is the sea there? (Sound in sea water: about 1,500 m/s.)'), [
             ok(b('Khoảng 1 500 m', 'About 1,500 m'), b('Trong 2 s âm đi 3 000 m, gồm đường xuống và đường lên, nên đáy biển cách tàu một nửa: 1 500 m.', 'In 2 s the sound covers 3,000 m, down and back up, so the floor is half that: 1,500 m.')),
             no(b('Khoảng 3 000 m', 'About 3,000 m'), b('3 000 m là cả quãng đi xuống lẫn quay lên. Đáy biển chỉ cách tàu một nửa quãng đó.', '3,000 m is the whole trip down and back up. The floor is only half that distance from the ship.')),
             no(b('Khoảng 340 m', 'About 340 m'), b('340 m/s là tốc độ âm trong không khí. Sóng sonar đi trong nước, mà trong nước âm đi nhanh hơn nhiều (bài Sóng âm).', '340 m/s is the speed of sound in air. The sonar pulse travels in water, where sound is much faster (Sound Waves lesson).'))
-          ], b('Độ sâu = tốc độ âm trong nước × thời gian : 2. Chọn đúng tốc độ của môi trường và nhớ chia đôi.', 'Depth = speed of sound in water × time / 2. Use the speed for the right medium and remember to halve.')) },
+          ], b('Độ sâu = tốc độ âm trong nước × thời gian : 2. Chọn đúng tốc độ của môi trường và nhớ chia đôi.', 'Depth = speed of sound in water × time / 2. Use the speed for the right medium and remember to halve.'),
+          { figure: { svg: picSonar, alt: b('Tàu trên mặt biển phát sóng âm xuống đáy biển (mũi tên xanh) và nhận âm dội lên (mũi tên cam). Độ sâu h = 1 500 × t : 2.', 'A ship on the sea sends sound down to the sea floor (blue arrow) and receives the echo coming up (orange arrow). Depth h = 1,500 × t / 2.'),
+            caption: b('Tàu cá dùng sonar dò đàn cá; máy siêu âm ở bệnh viện cũng dựa vào âm dội.', 'Fishing boats find fish with sonar; hospital ultrasound scanners also rely on echoes.') } }) },
           { type: 'chain', title: b('Chống ô nhiễm tiếng ồn thì cắt ở khâu nào?', 'Fighting noise pollution: where to cut?'), items: [
-            b('Tiếng ồn gây **ô nhiễm** khi nó to và kéo dài, làm hại sức khoẻ (mệt, mất ngủ, lâu ngày giảm thính lực) và cản trở việc học, việc làm. Ví dụ như loa kéo hát karaoke tới khuya, còi xe giờ tan tầm, công trường cạnh trường.', 'Noise becomes **pollution** when it is loud and goes on and on, harming health (tiredness, lost sleep, hearing damage over time) and getting in the way of study and work. Examples: a karaoke speaker late at night, horns at rush hour, a building site next to a school.'),
-            b('Mọi tiếng ồn đi theo một chuỗi gồm **nguồn âm → đường truyền → tai người nghe**. Cắt được khâu nào thì tai bớt ồn nhờ khâu đó.', 'Every noise follows a chain: **source → path → listener\'s ear**. Cutting any link means less noise at the ear.'),
-            b('**Tại nguồn** thì giảm độ to ngay từ chỗ phát ra (vặn nhỏ loa, không bóp còi inh ỏi, đệm cao su cho máy). Cách này có lợi cho cả xóm, không riêng một người.', '**At the source**: make it quieter where it starts (turn the speaker down, no needless horns, rubber pads under machines). This helps the whole street, not just one person.'),
-            b('**Trên đường truyền** thì chặn âm (cửa kín, tường dày, kính hai lớp), hút bớt âm (rèm, thảm), hắt âm sang hướng khác (tường chắn ven đường cao tốc) hoặc làm âm tán ra (dải cây xanh dày, nhiều lá).', '**On the path**: block it (tight doors, thick walls, double glazing), absorb it (curtains, rugs), deflect it elsewhere (barriers along motorways), scatter it (a thick, leafy belt of trees).'),
-            b('**Ở người nghe** thì đứng xa nguồn (âm toả rộng nên yếu dần theo khoảng cách, bài Sóng âm) và dùng nút bịt tai khi phải ở chỗ rất ồn.', '**At the listener**: move away from the source (sound spreads out and weakens with distance, Sound Waves lesson), wear earplugs in very noisy places.')
+            { svg: picNoisy, alt: b('Loa kéo phát âm rất to giữa đêm, một người mệt mỏi không ngủ được.', 'A loud speaker blares late at night; a tired person cannot sleep.'),
+              text: b('Tiếng ồn to, kéo dài là **ô nhiễm**: gây mệt, mất ngủ, lâu ngày giảm thính lực. Ví dụ: loa karaoke tới khuya.', 'Loud noise that goes on and on is **pollution**: it causes tiredness, lost sleep and, over time, hearing damage. Example: karaoke late at night.') },
+            { svg: picChain, alt: b('Chuỗi ba khâu: loa (nguồn âm), sóng âm (đường truyền), tai. Một nét đỏ cắt ngang chuỗi.', 'A chain of three links: a speaker (source), sound waves (path), an ear. A red line cuts the chain.'),
+              text: b('Tiếng ồn đi theo chuỗi: **nguồn âm → đường truyền → tai**. Cắt được khâu nào, tai bớt ồn khâu đó.', 'Noise follows a chain: **source → path → ear**. Cut any link and less noise reaches the ear.') },
+            { svg: picSource, alt: b('Loa phát sóng to được vặn nhỏ thành loa phát sóng nhỏ.', 'A speaker making big waves is turned down to one making small waves.'),
+              text: b('**Tại nguồn**: vặn nhỏ loa, không bóp còi inh ỏi, đệm cao su cho máy. Cách này có lợi cho cả xóm.', '**At the source**: turn the speaker down, no needless horns, rubber pads under machines. This helps the whole street.') },
+            { svg: picPath, alt: b('Sóng âm từ loa gặp bức tường dày, phần lớn bị chặn và hắt lại; hàng cây và ngôi nhà ở phía sau.', 'Sound waves from a speaker hit a thick wall; most is blocked and bounced back; a tree and a house are behind it.'),
+              text: b('**Trên đường truyền**: chặn (cửa kín, tường dày, kính hai lớp), hút (rèm, thảm), hắt đi (tường chắn), tán ra (dải cây xanh dày).', '**On the path**: block it (tight doors, thick walls, double glazing), absorb it (curtains, rugs), deflect it (barriers), scatter it (a thick belt of trees).') },
+            { svg: picListener, alt: b('Người nghe đứng xa loa và đeo nút bịt tai.', 'The listener stands far from the speaker and wears earplugs.'),
+              text: b('**Ở người nghe**: đứng xa nguồn (âm yếu dần theo khoảng cách), đeo nút bịt tai ở chỗ rất ồn.', '**At the listener**: move away from the source (sound weakens with distance), wear earplugs in very noisy places.') }
           ] },
-          { type: 'figure', svg: figNoise,
-            alt: b('Chuỗi ba khâu: nguồn âm, đường truyền, người nghe. Dưới mỗi khâu có các cách giảm ồn. Ở nguồn thì giảm độ to; trên đường truyền thì chặn, hút, hắt âm và trồng cây; ở người nghe thì đứng xa và bịt tai.',
-              'A chain of three links: source, path, listener. Under each link are ways to cut noise: make it quieter at the source; block, absorb, deflect and plant trees on the path; stay far away and use earplugs at the listener.'),
-            caption: b('Cắt chuỗi ở bất kì khâu nào cũng giảm ồn.', 'Cutting the chain at any link reduces noise.') },
           { type: 'check', question: mcq('c-noise', 'explain', b('Nhà con sát đường lớn. Bố lắp cửa kính hai lớp, đóng kín. Việc này giảm tiếng xe theo cách nào?', 'Your home is right by a main road. Dad fits double-glazed windows and keeps them shut. How does this reduce the traffic noise?'), [
             ok(b('Chặn phần lớn tiếng xe trên đường truyền vào nhà', 'It blocks most of the traffic noise on its path into the home'), b('Kính dày, kín khít nằm giữa xe và tai con, cản phần lớn âm đi qua. Xe ngoài đường vẫn ồn như cũ.', 'Thick, airtight glass sits between the traffic and your ear and stops most of the sound getting through. The traffic outside is just as loud.')),
             no(b('Giảm tại nguồn: xe chạy qua nhỏ tiếng đi', 'At the source: passing vehicles become quieter'), b('Cửa nhà con không chạm tới xe, nên xe vẫn phát ra tiếng như trước. Người đi bộ ngoài đường vẫn nghe ồn như cũ.', 'Your windows do not touch the vehicles, so they make the same noise as before. People on the pavement still hear it just as loudly.')),
@@ -244,20 +399,25 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: b('Sơ đồ cho thấy âm gặp mặt chắn thì một phần dội lại, một phần bị hút. Có ba nhánh. Nhánh một là vật phản xạ tốt (cứng, nhẵn) và kém (mềm, xốp, gồ ghề). Nhánh hai là tiếng vang, khi âm dội trễ t = 2d : v đủ lâu, khoảng 1/15 s trở lên. Nhánh ba là đo khoảng cách d = v × t : 2 bằng sonar và dơi. Dưới cùng là chống ô nhiễm tiếng ồn bằng cách cắt chuỗi nguồn, đường truyền, người nghe; tiêu âm khác cách âm.',
-            'Diagram: sound meets a surface; some reflects, some is absorbed. Three branches: good reflectors (hard, smooth) and poor ones (soft, porous, rough); an echo when the reflection is late enough, t = 2d / v, about 1/15 s or more; measuring distance d = v × t / 2 with sonar and bats. Bottom: noise control by cutting the chain source, path, listener; absorbing echoes is not blocking sound.'),
+          alt: b('Sơ đồ: ở giữa là "Âm gặp mặt chắn", bốn nhánh. Một: tường cứng dội âm mạnh, tấm mút dội yếu. Hai: thước thời gian, âm dội trễ từ 1/15 s trở lên thành tiếng vang. Ba: tàu dùng sonar, d = v × t : 2. Bốn: chuỗi loa, đường truyền, tai để chống ồn.',
+            'Diagram: "Sound meets a surface" in the centre, four branches. One: a hard wall reflects strongly, foam weakly. Two: a time ruler, a reflection 1/15 s late or more is an echo. Three: a ship using sonar, d = v × t / 2. Four: the chain speaker, path, ear for noise control.'),
           caption: b('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          b('Âm gặp mặt chắn thì một phần bị phản xạ. Vật cứng, nhẵn phản xạ âm tốt; vật mềm, xốp, gồ ghề phản xạ âm kém (hấp thụ âm tốt).', 'When sound meets a surface, part of it reflects. Hard, smooth objects reflect sound well; soft, porous, rough ones reflect poorly (absorb well).'),
-          b('Đứng cạnh nguồn, cách mặt chắn d, âm phản xạ về trễ t = 2d : v vì phải đi tới và quay về.', 'Standing by the source, d from the surface, the reflection is t = 2d / v late because it goes there and back.'),
-          b('Tiếng vang là âm phản xạ nghe tách khỏi âm trực tiếp. Muốn vậy, âm dội phải trễ đủ lâu (SGK lấy khoảng 1/15 s, tức vách cách khoảng 11 m trở lên). Trễ ít hơn thì âm dội hoà vào âm gốc, không mất đi.', 'An echo is a reflection heard apart from the direct sound: it needs enough delay (the textbook uses about 1/15 s, so a wall about 11 m away or more). With less delay it blends in; it does not vanish.'),
-          b('Đo khoảng cách bằng tiếng vang theo công thức d = v × t : 2 (không khí khoảng 340 m/s, nước biển khoảng 1 500 m/s). Sonar đo độ sâu biển, còn dơi định vị bằng siêu âm.', 'Distance from an echo: d = v × t / 2 (air about 340 m/s, sea water about 1,500 m/s). Sonar measures sea depth; bats locate things with ultrasound.'),
-          b('Chống ô nhiễm tiếng ồn có ba cách. Tại nguồn thì giảm độ to. Trên đường truyền thì chặn, hút, hắt âm đi hướng khác hoặc trồng cây. Với người nghe thì đứng xa nguồn hoặc bịt tai.', 'Noise control: quieten the source; block, absorb, deflect it or plant trees along the path; stay far away or protect the ears at the listener.')
+          { svg: pic(artSurf(50, 30), 200), alt: b('Tường gạch men dội âm mạnh; tấm mút dội âm yếu.', 'A tiled wall reflects sound strongly; foam reflects it weakly.'),
+            text: b('Cứng, nhẵn dội âm tốt; mềm, xốp, gồ ghề dội kém.', 'Hard, smooth things reflect sound well; soft, porous, rough ones poorly.') },
+          { svg: picTwoD, alt: b('Âm đi tới vách d rồi về d.', 'Sound goes d to the wall and d back.'),
+            text: b('Âm phản xạ về trễ t = 2d : v (đi và về).', 'The reflection is t = 2d / v late (there and back).') },
+          { svg: picBlend, alt: b('Âm dội trễ dưới 1/15 s thì hoà làm một; trễ hơn thì thành tiếng vang.', 'A reflection under 1/15 s late blends in; later, it is an echo.'),
+            text: b('Trễ từ khoảng 1/15 s (vách cách ≈ 11 m) mới thành tiếng vang.', 'An echo needs a delay of about 1/15 s (a wall ≈ 11 m away).') },
+          { svg: picSonar, alt: b('Tàu đo độ sâu biển bằng sonar.', 'A ship measures sea depth with sonar.'),
+            text: b('Sonar, dơi đo khoảng cách: d = v × t : 2.', 'Sonar and bats find distance: d = v × t / 2.') },
+          { svg: picChain, alt: b('Chuỗi nguồn âm, đường truyền, tai.', 'The chain source, path, ear.'),
+            text: b('Chống ồn: giảm ở nguồn, chặn trên đường truyền, bảo vệ tai.', 'Noise control: quieten the source, block the path, protect the ear.') }
         ],
         links: [
-          { lesson: 'p7-sound', note: b('Âm là dao động cần môi trường để truyền, đi khoảng 340 m/s trong không khí và khoảng 1 500 m/s trong nước. Nhờ các tốc độ đó, ta tính được khoảng cách từ thời gian của tiếng vang. Chân không không truyền âm nên ở đó cũng không có tiếng vang.', 'Sound is a vibration that needs a medium, travelling about 340 m/s in air and about 1,500 m/s in water. Those speeds let us turn an echo time into a distance; and since a vacuum carries no sound, there are no echoes there either.') },
-          { lesson: 'p7-speed', note: b('t = 2d : v thực ra là công thức s = v × t, trong đó quãng đường gồm đường đi cộng đường về.', 't = 2d / v is just s = v × t, with the distance being the way there plus the way back.') },
-          { lesson: 'p7-reflection', note: b('Ánh sáng cũng phản xạ khi gặp mặt chắn. Mặt nhẵn phản xạ gọn về một hướng, mặt gồ ghề tán ra nhiều hướng, giống như âm.', 'Light also reflects off surfaces: smooth ones send it back neatly in one direction, rough ones scatter it, just like sound.') }
+          { lesson: 'p7-sound', note: b('Âm cần môi trường để truyền: khoảng 340 m/s trong không khí, 1 500 m/s trong nước. Nhờ đó tính được khoảng cách từ tiếng vang; chân không thì không có tiếng vang.', 'Sound needs a medium: about 340 m/s in air, 1,500 m/s in water. That turns an echo time into a distance; a vacuum has no echoes.') },
+          { lesson: 'p7-speed', note: b('t = 2d : v chính là s = v × t, với quãng đường là đi cộng về.', 't = 2d / v is just s = v × t, with the distance being there plus back.') },
+          { lesson: 'p7-reflection', note: b('Ánh sáng cũng phản xạ: mặt nhẵn dội gọn một hướng, mặt gồ ghề tán ra, giống âm.', 'Light reflects too: smooth surfaces send it one way, rough ones scatter it, just like sound.') }
         ]
       },
 

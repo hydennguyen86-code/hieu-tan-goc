@@ -99,9 +99,155 @@
     }).join('') +
     '</svg>';
 
+  /* ---------- Picture-first kit (SPEC §21): one idea per picture, short labels ---------- */
+  var ORANGE = '#fb923c', BROWN = '#9a3412', TAN = '#e7c08a', GROUND = '#d6d3d1';
+  function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  /* force arrow with a filled head; the length of the arrow carries the size of the force */
+  function force(x1, y1, x2, y2, color, w) {
+    var a = Math.atan2(y2 - y1, x2 - x1), L = 15, hw = 9, bx = x2 - L * Math.cos(a), by = y2 - L * Math.sin(a), px = -Math.sin(a) * hw, py = Math.cos(a) * hw;
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + color + '" stroke-width="' + (w || 6) + '" stroke-linecap="round"/>' +
+      '<path d="M' + x2 + ',' + y2 + ' L' + (bx + px).toFixed(1) + ',' + (by + py).toFixed(1) + ' L' + (bx - px).toFixed(1) + ',' + (by - py).toFixed(1) + ' Z" fill="' + color + '"/>';
+  }
+  function block(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="' + ORANGE + '" stroke="' + BROWN + '" stroke-width="3"/>'; }
+  function ground(x, y, w) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="12" fill="' + GROUND + '" stroke="#78716c" stroke-width="2"/>'; }
+  function wheel(cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#334155" stroke="#0f172a" stroke-width="2"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r / 3).toFixed(1) + '" fill="#cbd5e1"/>'; }
+  function shoe(x, y, k) {   // sole bottom-left corner at (x, y), scale k
+    function p(px, py) { return (x + px * k).toFixed(1) + ',' + (y + py * k).toFixed(1); }
+    return '<path d="M' + p(0, 0) + ' L' + p(0, -40) + ' Q' + p(2, -60) + ' ' + p(26, -58) + ' L' + p(52, -54) + ' Q' + p(66, -36) + ' ' + p(100, -26) + ' Q' + p(126, -20) + ' ' + p(126, 0) + ' Z" fill="#334155" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="' + x + '" y="' + (y - 6 * k).toFixed(1) + '" width="' + (126 * k).toFixed(1) + '" height="' + (6 * k).toFixed(1) + '" fill="#facc15"/>';
+  }
+  var LBL = { size: 18, weight: 700, fill: INK }, LRED = { size: 18, weight: 800, fill: RED }, LBLUE = { size: 18, weight: 800, fill: BLUE };
+
+  /* 1. Looks flat, is bumpy */
+  var picLook = pic(
+    '<rect x="20" y="120" width="150" height="14" fill="#b7791f"/>' + block(50, 78, 80, 42) +
+    '<circle cx="90" cy="120" r="20" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+    '<line x1="108" y1="110" x2="198" y2="70" stroke="' + INK + '" stroke-width="3" stroke-dasharray="6 5"/>' +
+    '<rect x="200" y="14" width="184" height="136" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+    '<path d="' + jag(202, 382, 78, 12, 20, 0) + ' L382,16 L202,16 Z" fill="#fdba74" stroke="' + BROWN + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="' + jag(202, 382, 88, 12, 20, 0) + ' L382,148 L202,148 Z" fill="' + TAN + '" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>' +
+    T(95, 178, 'Mắt thường: phẳng', 'To the eye: flat', LBL) + T(292, 182, 'Phóng to: lồi lõm', 'Magnified: bumpy', LBL));
+
+  /* 2. Bumps fit into dips; at the real contact points the surfaces stick a little */
+  var picLock = pic(
+    '<path d="' + jag(20, 380, 96, 18, 40, 0) + ' L380,16 L20,16 Z" fill="#fdba74" stroke="' + BROWN + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="' + jag(20, 380, 104, 18, 40, 0) + ' L380,178 L20,178 Z" fill="' + TAN + '" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>' +
+    [140, 220, 300].map(function (x) { return '<circle cx="' + x + '" cy="118" r="7" fill="' + GREEN + '" stroke="#fff" stroke-width="2"/>'; }).join('') +
+    T(200, 52, 'đáy hộp', 'box bottom', { size: 18, weight: 700, fill: '#7c2d12' }) + T(200, 150, 'mặt bàn', 'table top', { size: 18, weight: 700, fill: '#7c2d12' }) +
+    '<circle cx="120" cy="198" r="7" fill="' + GREEN + '"/>' + T(136, 204, 'chỗ bám dính', 'sticky contact spot', { size: 18, weight: 700, fill: GREEN, anchor: 'start' }), 236);
+
+  /* 3. Pull one way: friction at the contact surface pulls back */
+  var picResist = pic(ground(20, 140, 360) + block(140, 80, 120, 60) +
+    force(260, 110, 370, 110, BLUE) + T(318, 70, 'lực kéo', 'pull', LBLUE) +
+    force(200, 140, 90, 140, RED) + T(110, 180, 'lực ma sát', 'friction', LRED));
+
+  /* 4. Press harder or rougher surface: deeper interlocking, more friction */
+  var picMore = pic(
+    '<line x1="200" y1="14" x2="200" y2="236" stroke="#cbd5e1" stroke-width="2"/>' +
+    T(100, 32, 'Ép mạnh hơn', 'Press harder', LBL) + T(300, 32, 'Mặt nhám hơn', 'Rougher surface', LBL) +
+    ground(10, 112, 180) + block(100, 80, 60, 32) + force(130, 112, 95, 112, RED) +
+    ground(10, 222, 180) + block(100, 158, 60, 32) + block(100, 190, 60, 32) + force(130, 222, 60, 222, RED) +
+    ground(210, 112, 180) + block(300, 80, 60, 32) + force(330, 112, 295, 112, RED) +
+    '<path d="' + jag(210, 390, 228, 8, 12, 0) + ' L390,236 L210,236 Z" fill="' + GROUND + '" stroke="#78716c" stroke-width="2"/>' + block(300, 188, 60, 32) + force(330, 220, 260, 220, RED) +
+    force(120, 256, 70, 256, RED, 5) + T(130, 262, 'ma sát', 'friction', { size: 17, weight: 800, fill: RED, anchor: 'start' }), 290);
+
+  /* 5. Static friction matches the push (20 N and 50 N from the hook) */
+  var picStatic = pic(
+    ground(20, 80, 360) + block(160, 40, 80, 40) + force(240, 60, 290, 60, BLUE) + T(298, 66, '20 N', '20 N', { size: 20, weight: 800, fill: BLUE, anchor: 'start' }) +
+    force(200, 80, 150, 80, RED) + T(140, 72, '20 N', '20 N', { size: 20, weight: 800, fill: RED, anchor: 'end' }) +
+    ground(20, 176, 360) + block(160, 136, 80, 40) + force(240, 156, 365, 156, BLUE) + T(300, 140, '50 N', '50 N', { size: 20, weight: 800, fill: BLUE }) +
+    force(200, 176, 75, 176, RED) + T(112, 162, '50 N', '50 N', { size: 20, weight: 800, fill: RED }) +
+    T(200, 214, 'Vẫn đứng yên: hai lực bằng nhau', 'Still at rest: the forces are equal', { size: 17, weight: 700, fill: INK }), 240);
+
+  /* 6. Friction against pull: grows with the pull, peaks, then drops a little and stays (sliding) */
+  var picGraph = pic(
+    '<line x1="60" y1="190" x2="380" y2="190" stroke="' + INK + '" stroke-width="3"/><line x1="60" y1="190" x2="60" y2="40" stroke="' + INK + '" stroke-width="3"/>' +
+    '<path d="M60,190 L220,80" fill="none" stroke="' + BLUE + '" stroke-width="6" stroke-linecap="round"/>' +
+    '<path d="M220,80 L236,100 L370,100" fill="none" stroke="' + RED + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="220" cy="80" r="7" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+    T(68, 30, 'ma sát', 'friction', { size: 17, weight: 700, fill: INK, anchor: 'start' }) +
+    T(240, 42, 'mức lớn nhất', 'largest value', { size: 17, weight: 800, fill: INK }) +
+    T(118, 108, 'nghỉ', 'static', { size: 18, weight: 800, fill: BLUE, anchor: 'end' }) +
+    T(306, 130, 'trượt', 'sliding', { size: 18, weight: 800, fill: RED }) +
+    T(380, 214, 'lực kéo', 'pull', { size: 17, weight: 700, fill: INK, anchor: 'end' }), 240);
+
+  /* 7. Sliding versus rolling: the same box, a much smaller resisting force on wheels */
+  function motion(x, y) { return force(x, y, x + 60, y, GREEN, 4); }
+  var picRoll = pic(
+    ground(20, 90, 360) + block(170, 50, 90, 40) + motion(185, 34) + force(215, 90, 85, 90, RED) + T(60, 56, 'trượt', 'sliding', { size: 18, weight: 800, fill: INK }) +
+    ground(20, 200, 360) + block(170, 152, 90, 34) + wheel(192, 192, 9) + wheel(238, 192, 9) + motion(185, 138) + force(215, 200, 190, 200, RED) +
+    T(60, 166, 'lăn', 'rolling', { size: 18, weight: 800, fill: INK }) +
+    T(200, 240, 'ma sát nhỏ hơn rất nhiều', 'far less friction', { size: 17, weight: 800, fill: RED }), 266);
+
+  /* check: a crate on an accelerating truck */
+  var picTruck = pic(ground(10, 172, 380) +
+    '<rect x="40" y="110" width="220" height="40" rx="6" fill="#93c5fd" stroke="#1e40af" stroke-width="3"/>' +
+    '<path d="M260,150 L260,82 L320,82 L346,112 L346,150 Z" fill="#93c5fd" stroke="#1e40af" stroke-width="3" stroke-linejoin="round"/>' +
+    wheel(90, 160, 14) + wheel(300, 160, 14) + block(110, 70, 80, 40) +
+    T(150, 98, '?', '?', { size: 26, weight: 800, fill: '#7c2d12' }) +
+    force(240, 40, 350, 40, GREEN, 5) + T(170, 46, 'xe tăng tốc', 'speeding up', { size: 18, weight: 800, fill: GREEN }), 196);
+
+  /* myth: lying flat or standing up, the same pull starts the slide */
+  var picArea = pic(
+    ground(10, 120, 180) + block(40, 90, 110, 30) + force(150, 105, 190, 105, BLUE) + T(95, 160, 'nằm', 'flat', LBL) +
+    ground(210, 120, 180) + block(255, 40, 40, 80) + force(295, 80, 335, 80, BLUE) + T(275, 160, 'dựng', 'upright', LBL) +
+    T(200, 90, '=', '=', { size: 34, weight: 800, fill: INK }) +
+    T(200, 204, 'lực kéo để trượt gần như bằng nhau', 'about the same pull to slide', { size: 17, weight: 700, fill: INK }), 236);
+
+  /* friend or enemy */
+  var picHelpHarm = pic(
+    '<rect x="10" y="10" width="185" height="216" rx="14" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' +
+    '<rect x="205" y="10" width="185" height="216" rx="14" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>' +
+    T(102, 38, 'Có lợi', 'Helpful', { size: 20, weight: 800, fill: GREEN }) + T(298, 38, 'Có hại', 'Harmful', { size: 20, weight: 800, fill: RED }) +
+    ground(24, 140, 156) + shoe(40, 140, 0.95) + force(112, 156, 160, 156, RED, 5) +
+    T(102, 190, 'Tăng: nhám, ép mạnh', 'More: rough, press hard', { size: 16, weight: 700, fill: INK }) +
+    '<circle cx="262" cy="110" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="4"/>' +
+    [0, 1, 2, 3, 4, 5].map(function (i) { var a = i * Math.PI / 3; return '<circle cx="' + (262 + 22 * Math.cos(a)).toFixed(1) + '" cy="' + (110 + 22 * Math.sin(a)).toFixed(1) + '" r="7" fill="#94a3b8" stroke="#334155" stroke-width="2"/>'; }).join('') +
+    '<circle cx="262" cy="110" r="10" fill="#334155"/>' +
+    '<path d="M346,80 Q336,98 336,108 A10,10 0 0 0 356,108 Q356,98 346,80 Z" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>' +
+    T(298, 190, 'Giảm: dầu, ổ bi', 'Less: oil, bearings', { size: 16, weight: 700, fill: INK }), 236);
+
+  /* walking: the ground's friction pushes the foot forward */
+  var picWalkSmall = pic(ground(10, 150, 380) + shoe(120, 150, 1.25) +
+    force(200, 166, 330, 166, RED) + T(270, 196, 'ma sát đẩy chân tới', 'friction pushes the foot ahead', { size: 17, weight: 800, fill: RED }) +
+    force(250, 40, 350, 40, GREEN, 5) + T(170, 46, 'hướng đi', 'way you walk', { size: 18, weight: 800, fill: GREEN }), 226);
+
+  /* the three kinds side by side: largest static, sliding a little less, rolling far less */
+  function bars(x, y, s, gap) {   // x,y = bottom-left; s = scale; gap = distance between bars (bar heights are a sketch, not data)
+    var hs = [100, 82, 12], cols = [BLUE, RED, GREEN], bw = 32 * s;
+    return hs.map(function (h, i) { return '<rect x="' + (x + i * gap) + '" y="' + (y - h * s) + '" width="' + bw + '" height="' + (h * s) + '" rx="4" fill="' + cols[i] + '"/>'; }).join('') +
+      '<line x1="' + (x - 10) + '" y1="' + y + '" x2="' + (x + 2 * gap + bw + 10) + '" y2="' + y + '" stroke="' + INK + '" stroke-width="3"/>';
+  }
+  var picKinds = pic(bars(60, 160, 1.3, 120) +
+    T(81, 188, 'nghỉ (lớn nhất)', 'static (max)', { size: 16, weight: 800, fill: BLUE }) + T(201, 188, 'trượt', 'sliding', { size: 16, weight: 800, fill: RED }) +
+    T(321, 188, 'lăn', 'rolling', { size: 16, weight: 800, fill: GREEN }) + T(380, 34, 'độ lớn ma sát', 'size of friction', { size: 16, weight: 700, fill: MUTED, anchor: 'end' }), 220);
+
+  /* Summary map: friction in the middle, five picture branches */
+  var figMap2 = (function () {
+    function cell(x, y, inner, vi, en, stroke, w) {
+      w = w || 240;
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="190" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + w / 2, y + 152, vi, en, { size: 20, weight: 800, fill: INK });
+    }
+    var s = '<svg viewBox="0 0 760 580" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="580" fill="#f8fafc"/>' +
+      '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M380,290 L130,200"/><path d="M380,290 L380,200"/><path d="M380,290 L630,200"/><path d="M380,290 L230,380"/><path d="M380,290 L530,380"/></g>';
+    s += cell(10, 20, ground(30, 120, 200) + block(95, 70, 70, 50) + force(165, 95, 225, 95, BLUE) + force(130, 120, 70, 120, RED),
+      'Nghỉ = lực kéo', 'Static = pull', BLUE);
+    s += cell(260, 20, bars(300, 125, 0.9, 62), 'Nghỉ > trượt ≫ lăn', 'Static > sliding >> rolling', RED);
+    s += cell(510, 20, '<path d="' + jag(530, 730, 120, 7, 10, 0) + ' L730,132 L530,132 Z" fill="' + GROUND + '" stroke="#78716c" stroke-width="2"/>' + block(600, 36, 60, 40) + block(600, 76, 60, 40) +
+      force(630, 116, 550, 116, RED), 'Nhám, ép mạnh: tăng', 'Rough, pressed: more', '#b45309');
+    s += cell(85, 380, ground(110, 486, 240) + block(140, 450, 100, 36) + T(270, 476, '≈', '≈', { size: 34, weight: 800, fill: INK }) + block(300, 410, 40, 76),
+      'Diện tích: gần như không', 'Area: hardly matters', MUTED, 290);
+    s += cell(385, 380, ground(420, 486, 140) + shoe(430, 486, 0.85) + '<path d="M610,410 Q592,442 592,458 A18,18 0 0 0 628,458 Q628,442 610,410 Z" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>',
+      'Có lợi và có hại', 'Helpful and harmful', GREEN, 290);
+    s += '<rect x="270" y="245" width="220" height="90" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
+      T(380, 288, 'LỰC MA SÁT', 'FRICTION', { size: 28, weight: 800, fill: '#1e3a8a' });
+    return s + '</svg>';
+  })();
+
   KL.registerLesson({
     id: 'p7-friction',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: { vi: 'Vì sao tủ nặng đẩy mãi không đi, và vì sao không có ma sát thì con không thể bước nổi một bước.', en: 'Why a heavy cupboard refuses to move, and why you could not take one step without friction.' },
 
@@ -164,64 +310,84 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Con nhớ lại nhé, **lực** là một cái đẩy hoặc một cái kéo, đo bằng niutơn (N). Ta vẽ lực bằng mũi tên. Mũi tên chỉ hướng của lực, mũi tên càng dài thì lực càng mạnh. Trong thí nghiệm, con đã thấy một lực không ai dùng tay tạo ra mà vẫn xuất hiện, đó là lực ma sát. Lực này từ đâu ra?', en: 'Recall: a **force** is a push or a pull, measured in newtons (N). We draw it as an arrow: the arrow shows the direction, and a longer arrow means a stronger force. In the lab you saw a force that nobody applied by hand, yet it appeared: friction. Where does it come from?' } },
-          { type: 'figure', svg: figZoom,
-            alt: { vi: 'Bên trái: hộp trên mặt bàn trông phẳng. Bên phải: phóng to chỗ tiếp xúc, hai mặt lởm chởm như răng cưa cài vào nhau.', en: 'Left: a box on a table that looks flat. Right: the contact magnified, two jagged surfaces interlocking like saw teeth.' },
-            caption: { vi: 'Mặt nào trông nhẵn đến mấy, phóng to lên cũng gồ ghề.', en: 'However smooth a surface looks, it is bumpy when magnified.' } },
+          { type: 'text', text: { vi: 'Nhắc lại: **lực** là đẩy hoặc kéo, đo bằng niutơn (N). Mũi tên chỉ hướng; mũi tên càng dài, lực càng mạnh. Thí nghiệm cho thấy một lực không ai tạo ra: lực ma sát. Nó từ đâu ra?', en: 'Recall: a **force** is a push or a pull, measured in newtons (N). The arrow shows its direction; a longer arrow means a stronger force. The lab showed a force nobody made by hand: friction. Where does it come from?' } },
           { type: 'chain', title: { vi: 'Vì sao có lực ma sát?', en: 'Why does friction exist?' }, items: [
-            { vi: 'Nhìn bằng mắt, mặt bàn phẳng lì. Nhưng phóng to lên rất nhiều lần thì mặt nào cũng lồi lõm như một dãy núi tí hon.', en: 'To the eye a table top is flat. Magnified many times, every surface is as bumpy as a tiny mountain range.' },
-            { vi: 'Khi hai mặt áp vào nhau, chỗ lồi của mặt này cài vào chỗ lõm của mặt kia. Ở những điểm chạm nhau thật sự, hai mặt còn bám dính vào nhau một chút.', en: 'When two surfaces touch, the bumps of one fit into the dips of the other. At the points of real contact the two surfaces also stick together a little.' },
-            { vi: 'Muốn mặt này trượt trên mặt kia, con phải kéo cho các chỗ cài và chỗ dính ấy bật ra. Hai mặt chống lại điều đó. Lực chống lại này chính là **lực ma sát**.', en: 'To make one surface slide over the other you must tear those interlocked and sticky spots apart. The surfaces resist. That resistance is **friction**.' },
-            { vi: 'Ép mạnh hơn (vật nặng hơn) thì hai mặt cài vào nhau sâu hơn, ở nhiều chỗ hơn, nên ma sát lớn hơn. Mặt nhám hơn thì "núi" cao hơn, nên ma sát cũng lớn hơn. Đúng như sổ ghi của con.', en: 'Press harder (a heavier object) and the surfaces interlock more deeply, in more places: more friction. A rougher surface has taller mountains: more friction too. Just like your notebook showed.' }
+            { svg: picLook,
+              alt: { vi: 'Bên trái: hộp trên bàn trông phẳng. Bên phải: phóng to chỗ tiếp xúc, hai mặt lởm chởm như răng cưa.', en: 'Left: a box on a table looks flat. Right: the contact magnified, two jagged surfaces like saw teeth.' },
+              text: { vi: 'Nhìn bằng mắt, mặt bàn phẳng lì. Phóng to rất nhiều lần thì mặt nào cũng lồi lõm như dãy núi tí hon.', en: 'To the eye a table top is flat. Magnified many times, every surface is bumpy, like a tiny mountain range.' } },
+            { svg: picLock,
+              alt: { vi: 'Phóng to: răng của đáy hộp cài vào răng của mặt bàn. Chấm xanh là những chỗ hai mặt bám dính.', en: 'Magnified: the teeth of the box bottom fit into the teeth of the table. Green dots are spots where the surfaces stick.' },
+              text: { vi: 'Chỗ lồi mặt này cài vào chỗ lõm mặt kia. Ở điểm chạm thật, hai mặt còn dính nhau một chút.', en: 'The bumps of one surface fit into the dips of the other. Where they really touch, they also stick together a little.' } },
+            { svg: picResist,
+              alt: { vi: 'Hộp trên sàn. Mũi tên xanh: lực kéo sang phải. Mũi tên đỏ ở mặt tiếp xúc: lực ma sát sang trái.', en: 'A box on the floor. Blue arrow: the pull to the right. Red arrow at the contact surface: friction to the left.' },
+              text: { vi: 'Muốn trượt, con phải làm các chỗ cài và chỗ dính bật ra. Hai mặt chống lại: đó là **lực ma sát**.', en: 'To slide, you must pull those interlocked, sticky spots apart. The surfaces resist: that is **friction**.' } },
+            { svg: picMore,
+              alt: { vi: 'Bên trái: một hộp, rồi hai hộp chồng nhau; mũi tên ma sát của hai hộp dài gấp đôi. Bên phải: mặt nhẵn và mặt nhám; trên mặt nhám mũi tên ma sát dài hơn.', en: 'Left: one box, then two stacked boxes; the friction arrow for two boxes is twice as long. Right: a smooth and a rough floor; on the rough one the friction arrow is longer.' },
+              text: { vi: 'Ép mạnh hơn (vật nặng hơn) hoặc mặt nhám hơn thì cài sâu hơn: ma sát lớn hơn. Đúng như sổ ghi!', en: 'Press harder (a heavier object) or use a rougher surface and they interlock more deeply: more friction. Just like your notebook!' } }
           ] },
-          { type: 'callout', kind: 'model', text: { vi: 'Hình "núi cài vào nhau" là một mô hình đơn giản hoá. Các nhà khoa học thấy phần lớn ma sát đến từ lực hút giữa các nguyên tử ở những điểm hai mặt thật sự chạm nhau. Vì vậy hai tấm kim loại cực nhẵn và sạch áp vào nhau lại có thể ma sát rất lớn. Với bài này, mô hình gồ ghề đã đủ để dự đoán đúng.', en: 'The "interlocking mountains" picture is a simplified model. Scientists find that most friction comes from attraction between atoms at the points of real contact. That is why two extremely smooth, clean metal plates can have very high friction. For this lesson the bumpy model predicts things well enough.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Hình "núi cài vào nhau" là mô hình đơn giản hoá. Thật ra ma sát chủ yếu do lực hút giữa nguyên tử ở điểm chạm, nên hai tấm kim loại rất nhẵn, sạch vẫn ma sát rất lớn. Ở bài này, thế là đủ.', en: 'The "interlocking mountains" picture is a simplified model. Most friction really comes from attraction between atoms at the contact points, so two very smooth, clean metal plates can still have very high friction. For this lesson the model is good enough.' } },
           { type: 'chain', title: { vi: 'Ba kiểu ma sát con vừa gặp', en: 'The three kinds of friction you just met' }, items: [
-            { vi: '**Ma sát nghỉ**: xuất hiện khi con kéo mà vật chưa trượt. Nó không có giá trị cố định. Con kéo bao nhiêu, nó chống lại đúng bấy nhiêu, nên vật đứng yên. Nhưng nó có một mức lớn nhất.', en: '**Static friction** appears when you pull and the object has not slid yet. It has no fixed value: it resists exactly as hard as you pull, so the object stays still. But it has a largest possible value.' },
-            { vi: '**Ma sát trượt**: khi lực kéo vượt mức lớn nhất ấy, vật bắt đầu trượt. Lúc này lực ma sát gần như không đổi và nhỏ hơn một chút so với mức lớn nhất của ma sát nghỉ. Vì thế, làm tủ bắt đầu đi thì khó, còn giữ cho tủ đi tiếp lại dễ hơn.', en: '**Sliding friction**: once the pull beats that largest value, the object slides. Friction is now roughly constant and a little smaller than the largest static friction. That is why getting a cupboard moving is hard but keeping it moving is easier.' },
-            { vi: '**Ma sát lăn**: khi vật lăn trên bánh xe, hai mặt không bị kéo trượt qua nhau. Lực cản lúc này chủ yếu do bánh xe và mặt đường hơi lún, bẹp xuống ở chỗ tiếp xúc (nói đơn giản). Lực này nhỏ hơn ma sát trượt rất nhiều. Đó là lí do con người phát minh ra bánh xe.', en: '**Rolling friction**: when something rolls on wheels, the surfaces are not dragged across each other. The resistance now comes mainly from the wheel and the road squashing slightly where they touch (put simply), and it is far smaller than sliding friction. That is why people invented the wheel.' }
+            { svg: picStatic,
+              alt: { vi: 'Kéo 20 N: ma sát nghỉ 20 N ngược lại. Kéo 50 N: ma sát nghỉ 50 N. Hộp vẫn đứng yên, hai mũi tên luôn dài bằng nhau.', en: 'Pull 20 N: static friction 20 N the other way. Pull 50 N: static friction 50 N. The box stays still; the two arrows are always equal.' },
+              text: { vi: '**Ma sát nghỉ**: con kéo mà vật chưa trượt. Kéo bao nhiêu, nó chống lại đúng bấy nhiêu, nên vật đứng yên.', en: '**Static friction**: you pull but the object has not slid yet. It resists exactly as hard as you pull, so the object stays still.' } },
+            { svg: picGraph,
+              alt: { vi: 'Đồ thị ma sát theo lực kéo. Đoạn nghỉ đi lên cùng lực kéo tới mức lớn nhất, rồi tụt xuống một chút thành đoạn trượt nằm ngang. Vì thế làm tủ bắt đầu đi thì khó, giữ cho nó đi tiếp lại dễ hơn.', en: 'Graph of friction against pull. The static part rises with the pull up to its largest value, then drops a little to a flat sliding part. That is why getting a cupboard moving is hard but keeping it moving is easier.' },
+              text: { vi: 'Ma sát nghỉ có **mức lớn nhất**. Kéo vượt mức ấy, vật trượt. **Ma sát trượt** gần như không đổi, nhỏ hơn một chút.', en: 'Static friction has a **largest value**. Pull harder than that and the object slides. **Sliding friction** stays about the same, a little smaller.' } },
+            { svg: picRoll,
+              alt: { vi: 'Cùng một hộp. Trượt trên sàn: mũi tên ma sát dài. Lăn trên bánh xe: mũi tên ma sát rất ngắn. Nói đơn giản, lực cản khi lăn chủ yếu do bánh xe và mặt đường hơi lún ở chỗ tiếp xúc. Vì thế con người phát minh ra bánh xe.', en: 'The same box. Sliding on the floor: a long friction arrow. Rolling on wheels: a very short one. Put simply, rolling resistance comes mainly from the wheel and road squashing slightly where they touch. That is why people invented the wheel.' },
+              text: { vi: '**Ma sát lăn**: vật lăn trên bánh xe, hai mặt không bị kéo trượt. Lực cản nhỏ hơn ma sát trượt rất nhiều.', en: '**Rolling friction**: the object rolls on wheels, so the surfaces are not dragged across each other. It is far smaller than sliding friction.' } }
           ] },
           { type: 'check', question: { id: 'c-static', type: 'mcq',
-            prompt: { vi: 'Con đẩy ngang một thùng hàng với lực 50 N, thùng không nhúc nhích. Lực ma sát nghỉ của sàn lên thùng lúc này là bao nhiêu?', en: 'You push a crate sideways with 50 N and it does not budge. How big is the static friction from the floor on the crate right now?' },
+            prompt: { vi: 'Con đẩy ngang thùng hàng với lực 50 N, thùng không nhúc nhích. Ma sát nghỉ của sàn lên thùng lúc này bằng bao nhiêu?', en: 'You push a crate sideways with 50 N and it does not budge. How big is the static friction from the floor on it right now?' },
             options: [
               { text: { vi: '0 N', en: '0 N' }, feedback: { vi: 'Nếu ma sát bằng 0 thì chỉ còn mỗi lực đẩy 50 N của con, và thùng đã phải chuyển động rồi. Thùng đứng yên, tức là có một lực khác cân bằng với lực đẩy.', en: 'If friction were zero, your 50 N push would be the only sideways force and the crate would already be moving. Staying still means another force balances your push.' } },
               { text: { vi: '50 N', en: '50 N' }, correct: true, feedback: { vi: 'Thùng đứng yên nên hai lực ngang phải cân bằng. Ma sát nghỉ là 50 N, ngược hướng với lực đẩy.', en: 'The crate is at rest, so the sideways forces balance: 50 N of static friction, opposite to your push.' } },
               { text: { vi: 'Lớn hơn 50 N', en: 'More than 50 N' }, feedback: { vi: 'Nếu ma sát lớn hơn lực đẩy thì thùng sẽ bị đẩy ngược về phía con! Ma sát nghỉ không bao giờ "thắng" lực kéo, nó chỉ hoà.', en: 'If friction were larger than your push, the crate would move back towards you! Static friction never "wins" against the pull; it only ties.' } }
             ],
             explain: { vi: 'Vật đứng yên thì các lực tác dụng lên nó cân bằng nhau. Ma sát nghỉ tự điều chỉnh để bằng đúng lực kéo, cho tới mức lớn nhất của nó.', en: 'An object at rest has balanced forces. Static friction adjusts itself to equal the pull, up to its largest value.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Ma sát luôn cản trở chuyển động."** Chưa đúng. Ma sát chống lại sự *trượt giữa hai bề mặt*, chứ không phải chống lại mọi chuyển động. Khi bước đi, bàn chân con đạp mặt đất về phía sau. Mặt đất không cho đế giày trượt, nên ma sát nghỉ đẩy bàn chân con về phía **trước**. Chính ma sát làm con tiến lên.', en: '**"Friction always opposes motion."** Not quite. Friction opposes *sliding between two surfaces*, not all motion. When you walk, your foot pushes the ground backward. The ground will not let your sole slide, so static friction pushes your foot **forward**. Friction is what moves you ahead.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Ma sát luôn cản trở chuyển động."** Chưa đúng. Ma sát chống lại sự *trượt giữa hai mặt*. Bước đi, chân con đạp đất về phía sau; đất không cho đế giày trượt, nên ma sát nghỉ đẩy chân về phía **trước**.', en: '**"Friction always opposes motion."** Not quite. Friction opposes *sliding between two surfaces*. When you walk, your foot pushes the ground backward; the ground will not let your sole slide, so static friction pushes your foot **forward**.' } },
           { type: 'figure', svg: figWalk,
             alt: { vi: 'Một chiếc giày đang đạp trên mặt đất. Mũi tên xanh dương: chân đạp đất về phía sau. Mũi tên đỏ: ma sát nghỉ của mặt đất đẩy chân về phía trước, cùng hướng con đi. Mũi tên xanh lá: hướng con đi.', en: 'A shoe pushing off the ground. Blue arrow: the foot pushes the ground backward. Red arrow: static friction from the ground pushes the foot forward, the way you walk. Green arrow: the way you walk.' },
-            caption: { vi: 'Trên băng trơn, ma sát quá nhỏ nên chân trượt ra sau và người không tiến lên được.', en: 'On slippery ice friction is too small: the foot slides back and you go nowhere.' } },
+            caption: { vi: 'Trên băng trơn, ma sát quá nhỏ: chân trượt ra sau, người không tiến lên được.', en: 'On slippery ice friction is too small: the foot slides back and you go nowhere.' } },
           { type: 'check', question: { id: 'c-truck', type: 'mcq',
-            prompt: { vi: 'Một thùng hàng đặt trên sàn xe tải. Xe tăng tốc về phía trước, thùng không trượt mà đi cùng xe. Lực ma sát của sàn xe tác dụng lên thùng hướng về đâu?', en: 'A crate sits on the floor of a truck. The truck speeds up forward and the crate does not slide; it goes along. Which way does friction from the truck floor act on the crate?' },
+            figure: { svg: picTruck, alt: { vi: 'Xe tải tăng tốc sang phải. Một thùng hàng nằm trên sàn xe, dấu hỏi ở chỗ thùng chạm sàn.', en: 'A truck speeding up to the right. A crate on its floor, with a question mark where the crate touches the floor.' } },
+            prompt: { vi: 'Thùng hàng nằm trên sàn xe tải. Xe tăng tốc về phía trước, thùng đi cùng xe, không trượt. Ma sát của sàn xe lên thùng hướng về đâu?', en: 'A crate sits on a truck floor. The truck speeds up forward and the crate goes along without sliding. Which way does friction from the floor act on the crate?' },
             options: [
               { text: { vi: 'Về phía trước, cùng hướng xe chạy', en: 'Forward, the way the truck moves' }, correct: true, feedback: { vi: 'Nếu không có ma sát, sàn xe sẽ chạy đi còn thùng ở lại và trượt về phía đuôi xe. Ma sát chống lại sự trượt đó nên nó kéo thùng về phía trước.', en: 'Without friction the floor would drive away and leave the crate sliding towards the back. Friction opposes that sliding, so it pulls the crate forward.' } },
               { text: { vi: 'Về phía sau, ngược hướng xe chạy', en: 'Backward, against the motion' }, feedback: { vi: 'Đây là suy nghĩ "ma sát luôn ngược hướng chuyển động". Nhưng nếu lực duy nhất theo phương ngang hướng về phía sau thì thùng không thể tăng tốc về phía trước cùng xe được.', en: 'This is the "friction always points against motion" idea. But if the only sideways force pointed backward, the crate could not speed up forward with the truck.' } },
               { text: { vi: 'Không có ma sát vì thùng không trượt', en: 'There is no friction because the crate is not sliding' }, feedback: { vi: 'Không trượt chính là nhờ có ma sát nghỉ. Thùng đang tăng tốc nên phải có lực đẩy nó, và lực đó là ma sát nghỉ.', en: 'Not sliding is exactly what static friction achieves. The crate is speeding up, so something must push it: static friction.' } }
             ],
             explain: { vi: 'Muốn biết hướng của ma sát, hãy hỏi: "Nếu trơn tuột thì bề mặt này sẽ trượt về phía nào?" Ma sát hướng ngược lại với phía đó.', en: 'To find the direction of friction, ask: "If it were perfectly slippery, which way would this surface slide?" Friction points the opposite way.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Diện tích tiếp xúc càng lớn thì ma sát càng lớn."** Với vật rắn và khô thì gần như không đúng. Khi khối hộp nằm, diện tích rộng nhưng lực ép bị dàn mỏng ra. Khi dựng đứng, diện tích hẹp nhưng mỗi chỗ bị ép mạnh hơn. Hai điều này bù trừ nhau, nên lực ma sát gần như không đổi. (Vật mềm như cao su lốp xe thì phức tạp hơn.)', en: '**"A bigger contact area means more friction."** For dry, solid objects: almost not at all. Lay the block flat: a wide area, but the pressing force is spread thin. Stand it upright: a narrow area, but each spot is pressed harder. The two effects cancel, so friction stays about the same. (Soft materials such as tyre rubber are more complicated.)' } },
-          { type: 'text', text: { vi: 'Vậy ma sát là bạn hay là thù? Là cả hai. **Có lợi** khi ta cần bám, như đi bộ, cầm bút, phanh xe, đinh nằm chắc trong tường. Muốn tăng ma sát thì làm mặt nhám hơn hoặc ép mạnh hơn. **Có hại** khi nó làm mòn đồ, làm nóng máy và bắt ta tốn sức. Muốn giảm thì làm mặt nhẵn, bôi dầu mỡ, hoặc đổi trượt thành lăn bằng bánh xe, ổ bi.', en: 'So is friction a friend or an enemy? Both. It is **helpful** when we need grip: walking, holding a pen, braking, a nail staying in a wall. To increase it, make surfaces rougher or press harder. It is **harmful** when it wears parts out, heats machines and wastes effort. To reduce it, smooth the surfaces, lubricate with oil or grease, or swap sliding for rolling with wheels and ball bearings.' } }
+          { type: 'callout', kind: 'myth', text: { vi: '**"Diện tích tiếp xúc càng lớn thì ma sát càng lớn."** Vật rắn, khô: gần như không. Đặt nằm: rộng nhưng lực ép dàn mỏng. Dựng đứng: hẹp nhưng mỗi chỗ ép mạnh hơn. Hai điều bù nhau. (Lốp cao su phức tạp hơn.)', en: '**"A bigger contact area means more friction."** For dry, solid objects: almost not. Lying flat: a wide area, but the pressing force is spread thin. Standing up: narrow, but each spot is pressed harder. The two cancel. (Tyre rubber is more complicated.)' } },
+          { type: 'figure', svg: picArea,
+            alt: { vi: 'Cùng một khối hộp, đặt nằm và dựng đứng. Lực kéo cần để nó bắt đầu trượt gần như bằng nhau.', en: 'The same block lying flat and standing upright. The pull needed to start it sliding is about the same.' } },
+          { type: 'figure', svg: picHelpHarm,
+            alt: { vi: 'Hai ô. Có lợi: đế giày bám đất; muốn tăng thì làm nhám, ép mạnh. Có hại: trục bánh xe mòn, nóng, quay tốn sức; muốn giảm thì tra dầu, dùng ổ bi.', en: 'Two boxes. Helpful: a sole gripping the ground; to increase it, roughen or press harder. Harmful: a worn, hot axle that wastes effort; to reduce it, oil it or use ball bearings.' } },
+          { type: 'text', text: { vi: 'Ma sát là bạn hay thù? Cả hai. **Có lợi** khi cần bám: đi bộ, cầm bút, phanh xe, giữ đinh trong tường. **Có hại** khi làm mòn, nóng máy. Muốn giảm: làm nhẵn, bôi trơn, đổi trượt thành lăn.', en: 'Is friction a friend or an enemy? Both. It **helps** when we need grip: walking, holding a pen, braking, a nail staying in a wall. It **harms** when it wears parts and heats machines. To reduce it: smooth, lubricate, roll instead of slide.' } }
         ]
       },
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
-        figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: Lực ma sát ở giữa, nối tới ba loại (nghỉ, trượt, lăn), tới các yếu tố ảnh hưởng (độ nhám, lực ép; gần như không phụ thuộc diện tích) và tới mặt lợi, mặt hại.', en: 'Diagram: friction in the centre, linked to its three kinds (static, sliding, rolling), to what affects it (roughness, pressing force; almost not area) and to its helpful and harmful sides.' },
+        figure: { svg: figMap2,
+          alt: { vi: 'Sơ đồ: LỰC MA SÁT ở giữa, chống trượt. Năm nhánh: ma sát nghỉ bằng lực kéo tới mức lớn nhất; cột so sánh: nghỉ lớn nhất cao nhất, trượt thấp hơn một chút, lăn rất thấp; mặt nhám hơn, ép mạnh hơn thì ma sát lớn hơn; diện tích tiếp xúc gần như không ảnh hưởng; ma sát vừa có lợi vừa có hại.', en: 'Diagram: FRICTION in the middle, resisting sliding. Five branches: static friction equals the pull up to a largest value; bars: the static maximum is tallest, sliding a little lower, rolling very low; rougher surfaces and harder pressing give more friction; contact area hardly matters; friction is both helpful and harmful.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { vi: 'Lực ma sát xuất hiện ở chỗ hai bề mặt tiếp xúc và chống lại sự trượt giữa chúng.', en: 'Friction appears where two surfaces touch and resists sliding between them.' },
-          { vi: 'Ma sát nghỉ tự điều chỉnh để bằng đúng lực kéo, cho tới một mức lớn nhất.', en: 'Static friction adjusts itself: equal to the pull, up to a largest value.' },
-          { vi: 'Ma sát trượt nhỏ hơn mức lớn nhất của ma sát nghỉ, còn ma sát lăn nhỏ hơn rất nhiều.', en: 'Sliding friction is below the static limit; rolling friction is far smaller.' },
-          { vi: 'Ma sát lớn hơn khi mặt nhám hơn hoặc lực ép mạnh hơn, và gần như không phụ thuộc diện tích tiếp xúc.', en: 'Friction grows with rougher surfaces or harder pressing; it hardly depends on contact area.' },
-          { vi: 'Ma sát không phải lúc nào cũng cản chuyển động. Nhờ nó, ta đi được và xe phanh được.', en: 'Friction does not always oppose motion: it lets us walk and lets vehicles brake.' }
+          { svg: picResist, alt: { vi: 'Lực kéo sang phải, ma sát ở mặt tiếp xúc sang trái.', en: 'Pull to the right, friction at the contact surface to the left.' },
+            text: { vi: 'Ma sát ở chỗ hai mặt tiếp xúc, chống lại sự trượt.', en: 'Friction acts where two surfaces touch and resists sliding.' } },
+          { svg: picStatic, alt: { vi: 'Kéo 20 N, ma sát 20 N; kéo 50 N, ma sát 50 N.', en: 'Pull 20 N, friction 20 N; pull 50 N, friction 50 N.' },
+            text: { vi: 'Ma sát nghỉ bằng đúng lực kéo, tới một mức lớn nhất.', en: 'Static friction equals the pull, up to a largest value.' } },
+          { svg: picKinds, alt: { vi: 'Ba cột: nghỉ lớn nhất cao nhất, trượt thấp hơn một chút, lăn rất thấp.', en: 'Three bars: static maximum tallest, sliding a little lower, rolling very low.' },
+            text: { vi: 'Trượt nhỏ hơn mức nghỉ lớn nhất; lăn nhỏ hơn rất nhiều.', en: 'Sliding is below the static limit; rolling is far smaller.' } },
+          { svg: picMore, alt: { vi: 'Hai hộp chồng nhau và mặt nhám cho mũi tên ma sát dài hơn.', en: 'Two stacked boxes and a rough floor give longer friction arrows.' },
+            text: { vi: 'Mặt nhám, ép mạnh: ma sát lớn. Diện tích gần như không ảnh hưởng.', en: 'Rougher, pressed harder: more friction. Contact area hardly matters.' } },
+          { svg: picWalkSmall, alt: { vi: 'Chân bước đi, ma sát của mặt đất đẩy chân về phía trước.', en: 'A foot walking; friction from the ground pushes it forward.' },
+            text: { vi: 'Ma sát không luôn cản: nhờ nó ta bước đi, xe phanh được.', en: 'It does not always oppose motion: it lets us walk and lets vehicles brake.' } }
         ],
         links: [
           { lesson: 'p7-braking', note: { vi: 'Quãng đường phanh dài hay ngắn là do ma sát giữa lốp và mặt đường.', en: 'Braking distance is set by the friction between tyres and road.' } }
         ]
       },
-
       /* 5 ---------------------------------------------------------------- */
       practice: {
         questions: [

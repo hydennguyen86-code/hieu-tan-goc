@@ -107,28 +107,187 @@
     return s + '</svg>';
   })();
 
-  /* Figure (summary): the whole lesson on one page */
+  /* ---------- Picture-first kit (SPEC §21): one idea per 400 × 220 card; numbers, number lines, bars and grids ---------- */
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function num(v) { return v < 0 ? '−' + (-v) : String(v); }
+  /** Number line from v0 to v1 drawn from x0 to x1 at height y, ticks every 1/sub; o.labels: false | array of values to label (default: all integers) */
+  function nl(x0, x1, y, v0, v1, sub, o) {
+    o = o || {};
+    var X = function (v) { return r1(x0 + (v - v0) * (x1 - x0) / (v1 - v0)); }, s = '';
+    s += ln(x0 - 14, y, x1 + 18, y, INK, 3.5) + '<path d="M' + (x1 + 26) + ',' + y + ' l-11,-6 l0,12 z" fill="' + INK + '"/>';
+    for (var k = Math.round(v0 * sub); k <= Math.round(v1 * sub); k++) {
+      var v = k / sub, big = k % sub === 0;
+      s += ln(X(v), y - (big ? 10 : 6), X(v), y + (big ? 10 : 6), big ? INK : MUTED, big ? 3 : 2);
+      if (big && o.labels !== false && (!o.labels || o.labels.indexOf(v) >= 0)) s += L(X(v), y + 34, num(v), INK, o.ls || 17);
+    }
+    return { s: s, X: X };
+  }
+  /** bar of n equal cells; cells listed in `fill` as [from, to, colour] are shaded */
+  function bar(x, y, w, h, n, fill, dashAt) {
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="#ffffff" stroke="' + INK + '" stroke-width="2.5"/>';
+    (fill || []).forEach(function (fl) { s += '<rect x="' + r1(x + w * fl[0] / n) + '" y="' + y + '" width="' + r1(w * (fl[1] - fl[0]) / n) + '" height="' + h + '" fill="' + fl[2] + '" fill-opacity="0.55"/>'; });
+    for (var i = 1; i < n; i++) s += ln(r1(x + w * i / n), y, r1(x + w * i / n), y + h, INK, 2.5);
+    if (dashAt) for (var j = 1; j < dashAt; j++) s += ln(r1(x + w * j / dashAt), y - 8, r1(x + w * j / dashAt), y + h + 8, MUTED, 2, '5 4');
+    return s + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="none" stroke="' + INK + '" stroke-width="2.5"/>';
+  }
+  function arrowR(x1, y1, x2, y2, color) {
+    var a = Math.atan2(y2 - y1, x2 - x1), h = function (d) { return r1(x2 - 14 * Math.cos(a + d)) + ',' + r1(y2 - 14 * Math.sin(a + d)); };
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + h(0.5) + ' L' + x2 + ',' + y2 + ' L' + h(-0.5) + '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function toks(list, y, size) { return list.map(function (t) { return L(t[1], y, t[0], t[2] || INK, size); }).join(''); }
+  function check(x, y, color) { return '<path d="M' + x + ',' + y + ' l10,12 l20,-24" fill="none" stroke="' + (color || GREEN) + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function cross(x, y, color) { return '<path d="M' + x + ',' + y + ' l22,22 M' + (x + 22) + ',' + y + ' l-22,22" stroke="' + (color || RED) + '" stroke-width="5" stroke-linecap="round"/>'; }
+  /* 2 rows × 3 columns grid: one column is 1/3, its top cell is half of it */
+  function grid6(x, y, cw, ch) {
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="' + (2 * ch) + '" fill="' + ORANGE + '" fill-opacity="0.35"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="' + ch + '" fill="' + GREEN + '" fill-opacity="0.75"/>';
+    for (var i = 0; i <= 3; i++) s += ln(x + i * cw, y, x + i * cw, y + 2 * ch, INK, 2.5);
+    for (var j = 0; j <= 2; j++) s += ln(x, y + j * ch, x + 3 * cw, y + j * ch, INK, 2.5);
+    return s;
+  }
+
+  /* chain 1: from counting to rational numbers */
+  var picNat = (function () {
+    var s = ln(40, 120, 168, 120, '#cbd5e1', 3, '7 6') + ln(180, 120, 366, 120, INK, 3.5) + '<path d="M376,120 l-11,-6 l0,12 z" fill="' + INK + '"/>';
+    [0, 1, 2, 3].forEach(function (k) { var x = 180 + 50 * k; s += ln(x, 110, x, 130, INK, 3) + dot(x, 120, 7, PURPLE) + L(x, 156, String(k), INK, 18); });
+    s += T(270, 70, 'đếm đồ vật', 'counting things', { size: 18, weight: 800, fill: PURPLE });
+    s += L(104, 106, '?', RED, 30) + L(104, 160, '−2°C ?', RED, 18) + T(104, 192, 'nợ 5 nghìn ?', 'owe 5 thousand ?', { size: 16, weight: 800, fill: RED });
+    return pic(s);
+  })();
+  var picInt = (function () {
+    var n = nl(50, 330, 120, -3, 3, 1), s = n.s;
+    [-3, -2, -1, 0, 1, 2, 3].forEach(function (k) { s += dot(n.X(k), 120, 7, BLUE); });
+    s += L(n.X(-2), 86, '−2°C', GREEN, 18) + check(n.X(-2) - 15, 30, GREEN);
+    s += L(n.X(0.5), 86, '1/2 ?', RED, 20) + L(n.X(0.5), 118, '?', RED, 22);
+    s += T(200, 180, 'số nguyên', 'integers', { size: 18, weight: 800, fill: BLUE });
+    return pic(s);
+  })();
+  var picFrac = pic(bar(120, 30, 230, 40, 2, [[0, 1, BLUE]]) + L(72, 58, '1/2', '#1d4ed8', 22) +
+    bar(120, 92, 230, 40, 4, [[0, 3, ORANGE]]) + L(72, 120, '3/4', '#c2410c', 22) +
+    T(200, 182, 'a/b: a, b nguyên, b ≠ 0', 'a/b: a, b integers, b ≠ 0', { size: 19, weight: 800, fill: PURPLE }));
+  var picSets = pic('<ellipse cx="200" cy="105" rx="188" ry="95" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
+    '<ellipse cx="160" cy="118" rx="125" ry="70" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+    '<ellipse cx="125" cy="130" rx="66" ry="44" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' +
+    L(352, 66, 'Q', PURPLE, 26) + L(258, 92, 'Z', BLUE, 24) + L(125, 113, 'N', GREEN, 22) +
+    L(105, 152, '5', INK, 20) + L(145, 152, '0', INK, 20) + L(228, 144, '−2', INK, 20) + L(330, 118, '1/2', INK, 20) + L(318, 160, '−3/4', INK, 20) +
+    L(130, 230, '5 = 5/1', INK, 19) + L(270, 230, '−2 = −2/1', INK, 19), 245);
+
+  /* chain 2: comparing */
+  var picRight = (function () {
+    var n = nl(50, 330, 140, -3, 3, 1), s = n.s;
+    s += arrowR(60, 96, 340, 96, PURPLE) + T(200, 56, 'đi sang phải: lớn dần', 'going right: bigger', { size: 18, weight: 800, fill: PURPLE });
+    s += dot(n.X(-2), 140, 8, BLUE) + dot(n.X(3), 140, 8, GREEN) + L(200, 210, '−2 < 3', INK, 22);
+    return pic(s);
+  })();
+  var picTwelfths = pic(bar(150, 30, 216, 38, 12, [[0, 8, BLUE]]) + L(80, 57, '2/3 = 8/12', '#1d4ed8', 18) +
+    bar(150, 92, 216, 38, 12, [[0, 9, ORANGE]]) + L(80, 119, '3/4 = 9/12', '#c2410c', 18) +
+    L(200, 190, '8/12 < 9/12  ⇒  2/3 < 3/4', INK, 21));
+  var picNegSixths = (function () {
+    var n = nl(60, 340, 120, -1, 0, 6), s = n.s;
+    s += dot(n.X(-5 / 6), 120, 8, ORANGE) + L(n.X(-5 / 6), 96, '−5/6', '#c2410c', 19);
+    s += dot(n.X(-4 / 6), 120, 8, BLUE) + L(n.X(-4 / 6) + 28, 66, '−2/3 = −4/6', '#1d4ed8', 19) + ln(n.X(-4 / 6), 74, n.X(-4 / 6), 108, BLUE, 2);
+    s += L(200, 205, '−5/6 < −2/3', INK, 22);
+    return pic(s);
+  })();
+  var picZero = (function () {
+    var n = nl(50, 330, 120, -3, 3, 1), s = '<rect x="36" y="88" width="' + (n.X(0) - 36) + '" height="64" fill="#fee2e2"/><rect x="' + n.X(0) + '" y="88" width="' + (354 - n.X(0)) + '" height="64" fill="#dcfce7"/>' + n.s;
+    s += dot(n.X(0), 120, 9, PURPLE) + T(110, 44, 'số âm', 'negatives', { size: 19, weight: 800, fill: RED }) + T(275, 44, 'số dương', 'positives', { size: 19, weight: 800, fill: GREEN });
+    s += T(200, 196, 'số âm < 0 < số dương', 'negative < 0 < positive', { size: 19, weight: 800, fill: INK });
+    return pic(s);
+  })();
+
+  /* chain 3: adding fractions needs one piece size */
+  var picSizes = pic(bar(120, 34, 240, 44, 2, [[0, 1, BLUE]]) + L(70, 64, '1/2', '#1d4ed8', 22) +
+    bar(120, 104, 240, 44, 3, [[0, 1, ORANGE]]) + L(70, 134, '1/3', '#c2410c', 22) +
+    T(200, 190, 'hai cỡ miếng khác nhau', 'two different piece sizes', { size: 19, weight: 800, fill: RED }));
+  var picSixths = pic(bar(140, 34, 222, 44, 2, [[0, 1, BLUE]], 6) + L(72, 64, '1/2 = 3/6', '#1d4ed8', 19) +
+    bar(140, 104, 222, 44, 3, [[0, 1, ORANGE]], 6) + L(72, 134, '1/3 = 2/6', '#c2410c', 19) +
+    T(200, 192, 'cùng cỡ miếng 1/6', 'same piece size: 1/6', { size: 19, weight: 800, fill: GREEN }));
+  var picSum = pic(bar(120, 30, 240, 44, 6, [[0, 3, BLUE], [3, 5, ORANGE]]) + L(70, 60, '5/6', '#14532d', 22) +
+    toks([['3/6', 130, '#1d4ed8'], ['+', 175], ['2/6', 220, '#c2410c'], ['=', 262], ['5/6', 304, GREEN]], 126, 24) +
+    L(200, 190, 'a/b + c/d = (a×d + c×b)/(b×d)', INK, 18));
+
+  /* chain 4: multiplying and dividing */
+  var picHalfThird = pic(grid6(40, 30, 60, 80) + L(70, 78, '1', '#052e16', 22) +
+    L(300, 66, '1/2 × 1/3', INK, 22) + L(300, 112, '= 1/6', GREEN, 26) + T(300, 160, '1 ô trong 6 ô', '1 cell out of 6', { size: 18, weight: 800, fill: INK }));
+  var picSigns = (function () {
+    var x0 = 80, y0 = 22, cw = 56, ch = 40, s = '';
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (3 * cw) + '" height="' + (3 * ch) + '" rx="8" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>';
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (3 * cw) + '" height="' + ch + '" fill="#f1f5f9"/><rect x="' + x0 + '" y="' + y0 + '" width="' + cw + '" height="' + (3 * ch) + '" fill="#f1f5f9"/>';
+    for (var i = 1; i < 3; i++) s += ln(x0 + i * cw, y0, x0 + i * cw, y0 + 3 * ch, INK, 2) + ln(x0, y0 + i * ch, x0 + 3 * cw, y0 + i * ch, INK, 2);
+    s += L(x0 + cw / 2, y0 + 28, '×', INK, 22) + L(x0 + 1.5 * cw, y0 + 28, '+', INK, 24) + L(x0 + 2.5 * cw, y0 + 28, '−', INK, 24) + L(x0 + cw / 2, y0 + ch + 28, '+', INK, 24) + L(x0 + cw / 2, y0 + 2 * ch + 28, '−', INK, 24);
+    s += L(x0 + 1.5 * cw, y0 + ch + 28, '+', GREEN, 26) + L(x0 + 2.5 * cw, y0 + ch + 28, '−', RED, 26) + L(x0 + 1.5 * cw, y0 + 2 * ch + 28, '−', RED, 26) + L(x0 + 2.5 * cw, y0 + 2 * ch + 28, '+', GREEN, 26);
+    s += L(320, 90, '× 0 = 0', PURPLE, 24);
+    s += L(200, 194, '(−2/3) × (−3/4) = 1/2', INK, 21);
+    return pic(s);
+  })();
+  var picRecip = pic(L(200, 48, '2/3 × ? = 3/4', INK, 24) +
+    '<rect x="105" y="74" width="190" height="46" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' + L(200, 106, '2/3 × 3/2 = 1', '#14532d', 22) +
+    L(200, 166, '3/4 : 2/3 = 3/4 × 3/2 = 9/8', PURPLE, 20) + T(200, 206, 'số chia ≠ 0', 'divisor ≠ 0', { size: 17, weight: 800, fill: MUTED }), 240);
+
+  /* chain 5: calculating efficiently */
+  var picRegroup = pic(toks([['−2/3', 70, RED], ['+', 130], ['1/2', 185], ['+', 240], ['2/3', 300, RED]], 70, 26) +
+    '<path d="M70,84 Q185,160 300,84" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="7 5"/>' + L(185, 144, '0', RED, 22) +
+    L(200, 200, '= 0 + 1/2 = 1/2', GREEN, 24));
+  var picBrackets = pic(L(200, 58, '1/2 − (1/2 − 2/3)', INK, 26) + arrowR(200, 74, 200, 104, MUTED) +
+    T(320, 92, 'đổi dấu', 'signs flip', { size: 17, weight: 800, fill: RED }) +
+    toks([['1/2', 110], ['−', 156, RED], ['1/2', 200], ['+', 246, RED], ['2/3', 292]], 140, 26) + L(200, 200, '= 2/3', GREEN, 26));
+  var picDistrib = pic(toks([['(−3/4)', 62, '#1d4ed8'], ['× 1/3', 136], ['+', 190], ['(−3/4)', 244, '#1d4ed8'], ['× 2/3', 320]], 52, 21) +
+    arrowR(200, 66, 200, 92, MUTED) +
+    toks([['(−3/4)', 112, '#1d4ed8'], ['×', 166], ['(1/3 + 2/3)', 258]], 124, 22) + L(200, 192, '= (−3/4) × 1 = −3/4', GREEN, 22));
+
+  /* key-point extras */
+  var picOpp = (function () {
+    var n = nl(60, 340, 138, -2, 2, 2, { labels: [0] }), s = n.s;
+    s += '<path d="M' + n.X(-1.5) + ',130 A105,62 0 0 1 ' + n.X(1.5) + ',130" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="7 5"/>';
+    s += T(200, 36, 'cách đều 0', 'same distance to 0', { size: 18, weight: 800, fill: PURPLE });
+    s += dot(n.X(-1.5), 138, 8, BLUE) + dot(n.X(1.5), 138, 8, BLUE) + L(n.X(-1.5), 174, '−3/2', '#1d4ed8', 20) + L(n.X(1.5), 174, '3/2', '#1d4ed8', 20);
+    s += L(200, 214, '3 − 5 = 3 + (−5)', INK, 22);
+    return pic(s, 235);
+  })();
+  var picDebt = (function () {
+    var n = nl(40, 330, 130, -6, 1, 1), s = n.s;
+    s += dot(n.X(-5), 130, 8, RED) + dot(n.X(-2), 130, 8, ORANGE);
+    s += T(n.X(-5), 70, 'nợ 5 nghìn', 'owe 5 thousand', { size: 16, weight: 800, fill: RED }) + T(n.X(-2), 70, 'nợ 2 nghìn', 'owe 2 thousand', { size: 16, weight: 800, fill: '#c2410c' });
+    s += L(200, 206, '−5 < −2', INK, 26);
+    return pic(s);
+  })();
+  var picAddTrap = pic(L(170, 70, '1/2 + 1/3 = 5/6', GREEN, 26) + check(300, 52, GREEN) +
+    L(170, 160, '1/2 + 1/3 = 2/5', RED, 26) + ln(70, 152, 270, 152, RED, 4) + cross(300, 140, RED));
+  var picMulDiv = pic(L(200, 60, '1/2 × 1/3 = (1×1)/(2×3) = 1/6', INK, 19) + L(200, 128, '3/4 : 2/3 = 3/4 × 3/2', PURPLE, 23) +
+    T(200, 182, 'số chia ≠ 0', 'divisor ≠ 0', { size: 17, weight: 800, fill: MUTED }));
+  var picGrow = (function () {
+    var n = nl(50, 330, 130, 0, 2, 8), s = n.s;
+    s += dot(n.X(0.75), 130, 8, BLUE) + dot(n.X(1.125), 130, 8, GREEN) + L(n.X(0.75) - 6, 104, '3/4', '#1d4ed8', 19) + L(n.X(1.125) + 8, 104, '9/8', '#14532d', 19);
+    s += '<path d="M' + n.X(0.75) + ',80 Q' + r1((n.X(0.75) + n.X(1.125)) / 2) + ',40 ' + r1(n.X(1.125) - 4) + ',78" fill="none" stroke="' + PURPLE + '" stroke-width="3.5"/>' + arrowR(r1(n.X(1.125) - 10), 70, r1(n.X(1.125) - 4), 80, PURPLE);
+    s += L(250, 44, ': 2/3', PURPLE, 21) + L(200, 206, '9/8 > 3/4', GREEN, 24);
+    return pic(s);
+  })();
+
+  /* Summary map: Q in the middle, four branches and one trap, each a small diagram + a short label */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
-    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M300,132 L105,180"/><path d="M350,132 L285,180"/><path d="M410,132 L475,180"/><path d="M460,132 L655,180"/></g>';
-    s += box(230, 36, 300, 96, '#ede9fe', PURPLE);
-    s += T(380, 64, 'SỐ HỮU TỈ · Q', 'RATIONAL NUMBERS · Q', { size: 20, weight: 800, fill: '#4c1d95' });
-    s += T(380, 108, 'a/b với a, b nguyên, b ≠ 0', 'a/b with integer a, b and b ≠ 0', { size: 14, weight: 700, fill: INK });
-    s += box(20, 180, 170, 110, '#ffffff', BLUE) + T(105, 208, 'Trục số', 'Number line', { size: 16, weight: 800, fill: '#1d4ed8' });
-    s += T(105, 240, 'mỗi số một điểm', 'one point each', { size: 12.5, fill: INK }) + T(105, 268, 'bên phải lớn hơn', 'right > left', { size: 12.5, fill: INK });
-    s += box(200, 180, 170, 110, '#ffffff', BLUE) + T(285, 208, 'So sánh', 'Compare', { size: 16, weight: 800, fill: '#1d4ed8' });
-    s += T(285, 240, 'quy đồng mẫu dương', 'common positive bottom', { size: 12.5, fill: INK }) + T(285, 268, 'rồi so tử số', 'then compare tops', { size: 12.5, fill: INK });
-    s += box(390, 180, 170, 110, '#ffffff', ORANGE) + T(475, 208, 'Cộng · trừ', 'Add · subtract', { size: 16, weight: 800, fill: '#c2410c' });
-    s += T(475, 240, 'cùng cỡ miếng (quy đồng)', 'same piece size', { size: 12.5, fill: INK }) + T(475, 268, 'trừ = cộng số đối', 'subtract = add opposite', { size: 12.5, fill: INK });
-    s += box(570, 180, 170, 110, '#ffffff', ORANGE) + T(655, 208, 'Nhân · chia', 'Multiply · divide', { size: 16, weight: 800, fill: '#c2410c' });
-    s += T(655, 240, 'tử×tử, mẫu×mẫu', 'top×top, bottom×bottom', { size: 12.5, fill: INK }) + T(655, 268, 'số chia phải khác 0', 'divisor must be nonzero', { size: 12.5, fill: INK });
-    s += box(20, 330, 720, 90, '#fef3c7', '#b45309') + T(380, 356, 'Ba cái bẫy', 'Three traps', { size: 16, weight: 800, fill: '#78350f' });
-    s += T(140, 392, '−5 < −2 (nợ nhiều hơn thì nghèo hơn)', '-5 < -2 (more debt, poorer)', { size: 12.5, fill: INK });
-    s += T(380, 392, '1/2 + 1/3 khác 2/5', '1/2 + 1/3 is not 2/5', { size: 12.5, fill: INK });
-    s += T(620, 380, 'số dương chia cho 0 < b < 1', 'positive number ÷ (0 < b < 1)', { size: 12.5, fill: INK });
-    s += T(620, 402, '→ kết quả lớn hơn', '→ larger result', { size: 11, fill: INK });
-    s += box(20, 448, 720, 96, '#dcfce7', GREEN) + T(380, 476, 'Đời sống', 'Real life', { size: 15, weight: 800, fill: '#14532d' });
-    s += T(380, 514, 'nhiệt độ âm · nợ/có · mực nước · công thức nấu ăn', 'negative temperatures · debt/credit · water levels · recipes', { size: 13.5, fill: INK });
+    var s = '<svg viewBox="0 0 760 540" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="540" fill="#f8fafc"/>';
+    function cell(x, y, stroke, inner, vi, en, ink) {
+      return '<rect x="' + x + '" y="' + y + '" width="250" height="250" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 125, y + 212, vi, en, { size: 17, weight: 800, fill: ink || INK });
+    }
+    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M275,110 L260,110"/><path d="M485,110 L500,110"/><path d="M300,200 L260,300"/><path d="M460,200 L500,300"/><path d="M380,200 L380,300"/></g>';
+    var a = nl(40, 210, 110, -2, 2, 2, { labels: [-2, -1, 0, 1, 2], ls: 16 });
+    s += cell(10, 10, BLUE, a.s + '<path d="M' + a.X(-1.5) + ',102 A64,52 0 0 1 ' + a.X(1.5) + ',102" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="6 5"/>' +
+      dot(a.X(-1.5), 110, 7, BLUE) + dot(a.X(1.5), 110, 7, BLUE) + L(a.X(-1.5) - 20, 84, '−3/2', '#1d4ed8', 17) + L(a.X(1.5) + 18, 84, '3/2', '#1d4ed8', 17),
+      'Mỗi số một điểm', 'One point each', '#1d4ed8');
+    var b = nl(530, 700, 110, -6, 0, 1, { labels: [-6, -5, -4, -3, -2, -1, 0], ls: 16 });
+    s += cell(500, 10, BLUE, b.s + dot(b.X(-5), 110, 7, RED) + dot(b.X(-2), 110, 7, ORANGE) + L(625, 64, '−5 < −2', INK, 22),
+      'Bên phải lớn hơn', 'Right is greater', '#1d4ed8');
+    s += cell(10, 280, ORANGE, bar(40, 320, 190, 40, 6, [[0, 3, BLUE], [3, 5, ORANGE]]) + L(135, 420, '3/6 + 2/6 = 5/6', INK, 20),
+      'Quy đồng rồi mới cộng', 'Common denominator first', '#c2410c');
+    s += cell(500, 280, ORANGE, grid6(530, 310, 34, 34) + L(690, 344, '= 1/6', GREEN, 22) + L(625, 420, ': 2/3 = × 3/2', PURPLE, 21),
+      'Chia: nhân nghịch đảo', 'Divide: times the reciprocal', '#c2410c');
+    s += '<rect x="275" y="40" width="210" height="160" rx="20" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
+      T(380, 84, 'SỐ HỮU TỈ', 'RATIONAL NUMBERS', { size: 22, weight: 800, fill: '#4c1d95' }) + L(380, 146, 'a/b, b ≠ 0', INK, 22) + L(380, 182, '5 = 5/1', PURPLE, 20);
+    s += '<rect x="275" y="300" width="210" height="190" rx="18" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
+      L(380, 372, '1/2 + 1/3 ≠ 2/5', RED, 21) + cross(369, 316, RED) + T(380, 430, 'Không cộng mẫu với mẫu', 'Never add the bottoms', { size: 16, weight: 800, fill: RED });
     return s + '</svg>';
   })();
 
@@ -157,7 +316,7 @@
 
   KL.registerLesson({
     id: 'm7-rational',
-    version: 1,
+    version: 2,
     minutes: 34,
     summary: { vi: 'Vì sao nợ 5 nghìn lại "nhỏ hơn" nợ 2 nghìn, và vì sao cộng 1/2 với 1/3 không thể ra 2/5.', en: 'Why owing 5 thousand is "less" than owing 2 thousand, and why adding 1/2 and 1/3 cannot give 2/5.' },
 
@@ -216,12 +375,16 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Con đã quen dùng số tự nhiên để đếm và phân số để chia đều. Nhưng đời sống còn cần số âm, như nhiệt độ dưới 0, tiền nợ, mực nước dưới vạch chuẩn. Có lúc ta cần cả hai cùng một lúc, ví dụ mực nước thấp hơn vạch chuẩn nửa mét. Vậy loại số nào chứa được tất cả những số đó?', en: 'You know whole numbers for counting and fractions for sharing equally. But life also needs negative numbers: temperatures below 0, money owed, water below the mark. And sometimes both at once: water half a metre below the mark. What kind of number holds all of these?' } },
+          { type: 'text', text: { vi: 'Số tự nhiên để đếm, phân số để chia đều. Đời sống còn cần số âm: nhiệt độ dưới 0, tiền nợ, nước dưới vạch chuẩn nửa mét. Loại số nào chứa hết những số ấy?', en: 'Whole numbers count; fractions share equally. Life also needs negatives: temperatures below 0, money owed, water half a metre below the mark. What kind of number holds them all?' } },
           { type: 'chain', title: { vi: 'Từ đếm số đến số hữu tỉ', en: 'From counting to rational numbers' }, items: [
-            { vi: 'Số tự nhiên 0, 1, 2, 3… dùng để đếm đồ vật. Nhưng chúng không nói được "nợ 5 nghìn" hay "âm 2 độ".', en: 'Whole numbers 0, 1, 2, 3… count things. But they cannot show "owing 5 thousand" or "minus 2 degrees".' },
-            { vi: 'Thêm các số âm vào, ta có số nguyên: …, −2, −1, 0, 1, 2… Số nguyên nói được nợ và nhiệt độ âm, nhưng chưa nói được "nửa mét".', en: 'Adding negatives gives the integers: …, -2, -1, 0, 1, 2… They show debt and cold, but not "half a metre".' },
-            { vi: 'Phân số như 1/2, 3/4 nói được phần chia đều. Ghép cả hai nhu cầu lại, ta được các số viết được dưới dạng a/b với a, b nguyên, b khác 0.', en: 'Fractions like 1/2, 3/4 show equal shares. Combine both needs: numbers writable as a/b with integers a, b and b not 0.' },
-            { vi: 'Đó là các **số hữu tỉ**, tập hợp của chúng kí hiệu là **Q**. Mọi số nguyên đều là số hữu tỉ, vì 5 = 5/1 và −2 = −2/1. Mọi phân số cũng vậy.', en: 'Those are the **rational numbers**, the set **Q**. Every integer is rational because 5 = 5/1, -2 = -2/1; every fraction is too.' }
+            { svg: picNat, alt: { vi: 'Tia số 0, 1, 2, 3 dùng để đếm; bên trái 0 là dấu hỏi: −2°C? nợ 5 nghìn?', en: 'A number ray 0, 1, 2, 3 for counting; left of 0 is a question mark: -2°C? owing 5 thousand?' },
+              text: { vi: 'Số tự nhiên 0, 1, 2, 3… đếm được đồ vật, nhưng không diễn được "nợ 5 nghìn" hay "−2°C".', en: 'Whole numbers 0, 1, 2, 3… count things, but cannot show "owing 5 thousand" or "-2°C".' } },
+            { svg: picInt, alt: { vi: 'Trục số nguyên từ −3 đến 3: có −2°C, nhưng giữa 0 và 1 (chỗ 1/2) là dấu hỏi.', en: 'Integers from -3 to 3: -2°C fits, but between 0 and 1 (where 1/2 goes) is a question mark.' },
+              text: { vi: 'Thêm số âm, được số nguyên: …, −2, −1, 0, 1, 2… Diễn được nợ, nhiệt độ âm, nhưng chưa có "nửa mét".', en: 'Adding negatives gives the integers: …, -2, -1, 0, 1, 2… They show debt and cold, but not "half a metre".' } },
+            { svg: picFrac, alt: { vi: 'Thanh tô 1/2 và thanh tô 3/4; dòng chữ: a/b với a, b nguyên, b ≠ 0.', en: 'A bar with 1/2 shaded and a bar with 3/4 shaded; the line: a/b with integers a, b and b ≠ 0.' },
+              text: { vi: 'Phân số như 1/2, 3/4 diễn phần chia đều. Gộp cả hai: số viết được dạng a/b với a, b nguyên, b ≠ 0.', en: 'Fractions like 1/2, 3/4 show equal shares. Combine both: numbers writable as a/b with integers a, b and b ≠ 0.' } },
+            { svg: picSets, alt: { vi: 'Ba vòng lồng nhau: N chứa 0 và 5, Z chứa thêm −2, Q chứa thêm 1/2 và −3/4. Dưới: 5 = 5/1, −2 = −2/1.', en: 'Three nested rings: N holds 0 and 5, Z also holds -2, Q also holds 1/2 and -3/4. Below: 5 = 5/1, -2 = -2/1.' },
+              text: { vi: 'Đó là **số hữu tỉ**, tập hợp **Q**. Mọi số nguyên, mọi phân số đều thuộc Q: 5 = 5/1, −2 = −2/1.', en: 'Those are the **rational numbers**, the set **Q**. Every integer and every fraction is in Q: 5 = 5/1, -2 = -2/1.' } }
           ] },
           { type: 'figure', svg: figLine,
             alt: { vi: 'Trục số từ −3 đến 3 chia nửa đơn vị. Điểm −3/2 và 3/2 đối nhau qua 0, cách 0 bằng nhau; điểm 1/2 = 0,5.', en: 'A number line from -3 to 3 in half units. The points -3/2 and 3/2 are opposites across 0 at equal distance; the point 1/2 = 0.5.' },
@@ -235,12 +398,16 @@
             ],
             explain: { vi: 'Con viết phân số với mẫu dương b, rồi chia mỗi đơn vị thành b phần bằng nhau. Từ 0, nếu a dương thì đi a phần sang phải. Nếu a âm thì đi sang trái số phần bằng số đối của a. Tử số bằng 0 thì ta được điểm 0.', en: 'Use a positive denominator b. Divide each unit into b equal parts. From 0, go a parts right if a is positive, or -a parts left if a is negative. A zero numerator gives the point 0.' } } },
           { type: 'chain', title: { vi: 'Vì sao số bên phải thì lớn hơn?', en: 'Comparing: why is the right greater?' }, items: [
-            { vi: 'Trên trục số, đi từ trái sang phải là chiều tăng, vì đi sang phải một quãng nghĩa là cộng thêm một số dương. Nên điểm bên phải luôn lớn hơn điểm bên trái.', en: 'The number line grows left to right: moving right adds a positive amount. So the right point is always greater than the left point.' },
-            { vi: 'Với hai phân số, ta quy đồng về cùng mẫu dương rồi so sánh tử số. Tử số lớn hơn thì số đó lớn hơn. Ví dụ 2/3 = 8/12 và 3/4 = 9/12 nên 2/3 < 3/4.', en: 'For two fractions, write them with the same positive denominator and compare numerators: the bigger numerator is the bigger number. E.g. 2/3 = 8/12 and 3/4 = 9/12, so 2/3 < 3/4.' },
-            { vi: 'Số âm thì ngược với cảm giác "số to hơn thì lớn hơn". Ví dụ −5/6 và −2/3 = −4/6. Vì −5 < −4 nên −5/6 < −2/3. Càng xa 0 về bên trái thì số càng nhỏ.', en: 'Negatives reverse the "bigger digits" instinct: -5/6 and -2/3 = -4/6; since -5 < -4, -5/6 < -2/3. Farther left of 0 means smaller.' },
-            { vi: 'Mọi số âm đều nhỏ hơn 0 và nhỏ hơn mọi số dương. Số 0 là ranh giới.', en: 'Every negative is less than 0 and less than every positive. Zero is the boundary.' }
+            { svg: picRight, alt: { vi: 'Trục số từ −3 đến 3, mũi tên chỉ sang phải: lớn dần. Điểm −2 và 3: −2 < 3.', en: 'A number line from -3 to 3 with an arrow to the right: bigger. Points -2 and 3: -2 < 3.' },
+              text: { vi: 'Trên trục số, đi sang phải là cộng thêm một số dương. Nên điểm bên phải luôn lớn hơn điểm bên trái.', en: 'On the number line, moving right adds a positive amount. So the right point is always greater than the left one.' } },
+            { svg: picTwelfths, alt: { vi: 'Hai thanh 12 ô: 2/3 = 8/12 tô 8 ô, 3/4 = 9/12 tô 9 ô. Vậy 2/3 < 3/4.', en: 'Two bars of 12 cells: 2/3 = 8/12 has 8 shaded, 3/4 = 9/12 has 9. So 2/3 < 3/4.' },
+              text: { vi: 'Hai phân số: quy đồng về cùng mẫu dương rồi so tử số. 2/3 = 8/12, 3/4 = 9/12, nên 2/3 < 3/4.', en: 'Two fractions: use the same positive denominator, then compare numerators. 2/3 = 8/12, 3/4 = 9/12, so 2/3 < 3/4.' } },
+            { svg: picNegSixths, alt: { vi: 'Đoạn từ −1 đến 0 chia 6 phần: −5/6 nằm bên trái −2/3 = −4/6.', en: 'The segment from -1 to 0 in sixths: -5/6 lies left of -2/3 = -4/6.' },
+              text: { vi: 'Số âm ngược trực giác: −2/3 = −4/6, mà −5 < −4 nên −5/6 < −2/3. Càng xa 0 về bên trái càng nhỏ.', en: 'Negatives go against instinct: -2/3 = -4/6, and -5 < -4, so -5/6 < -2/3. Farther left of 0 means smaller.' } },
+            { svg: picZero, alt: { vi: 'Trục số: bên trái 0 tô đỏ là số âm, bên phải tô xanh là số dương; số âm < 0 < số dương.', en: 'Number line: left of 0 in red are the negatives, right of 0 in green the positives; negative < 0 < positive.' },
+              text: { vi: 'Mọi số âm đều nhỏ hơn 0 và nhỏ hơn mọi số dương. Số 0 là ranh giới.', en: 'Every negative is less than 0 and less than every positive. Zero is the boundary.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"−5 lớn hơn −2 vì 5 lớn hơn 2."** Sai. Con thử nghĩ bằng tiền nợ. Nợ 5 nghìn thì nghèo hơn nợ 2 nghìn, nên −5 < −2. Nghĩ bằng nhiệt độ thì −5°C lạnh hơn −2°C. Trên trục số, −5 nằm bên trái −2. Trong hai số âm, số có điểm biểu diễn xa 0 hơn thì nhỏ hơn.', en: '**"-5 is greater than -2 because 5 is greater than 2."** Wrong. Think in debt: owing 5 thousand is poorer than owing 2 thousand, so -5 < -2. Think in temperature: -5°C is colder than -2°C. On the line, -5 lies left of -2. Of two negative numbers, the one farther from 0 is smaller.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"−5 lớn hơn −2 vì 5 lớn hơn 2."** Sai. Nợ 5 nghìn thì nghèo hơn nợ 2 nghìn; −5°C lạnh hơn −2°C. Trên trục số, −5 nằm bên trái −2. Số âm nào xa 0 hơn thì nhỏ hơn.', en: '**"-5 is greater than -2 because 5 is greater than 2."** Wrong. Owing 5 thousand is poorer than owing 2 thousand; -5°C is colder than -2°C. On the line, -5 lies left of -2. The negative farther from 0 is smaller.' } },
           { type: 'check', question: { id: 'c-compare', type: 'mcq',
             figure: { svg: figCompare, alt: { vi: 'Đoạn trục số từ −1 đến 0 chia 12 ô. Điểm −3/4 và −2/3 được đánh dấu.', en: 'The segment from -1 to 0 cut into 12 cells. The points -3/4 and -2/3 are marked.' } },
             prompt: { vi: 'So sánh −2/3 và −3/4. Dấu nào đúng?', en: 'Compare -2/3 and -3/4. Which sign is correct?' },
@@ -250,25 +417,34 @@
               { text: { vi: '−2/3 = −3/4', en: '-2/3 = -3/4' }, feedback: { vi: 'Hai phân số chỉ bằng nhau khi quy đồng về cùng mẫu mà tử số cũng bằng nhau. Ở đây −8/12 khác −9/12. Nhìn hình thì hai điểm không trùng nhau.', en: 'Two fractions are equal only if a common denominator gives the same numerator: -8/12 differs from -9/12. In the picture the points do not coincide.' } }
             ],
             explain: { vi: 'Muốn so sánh số hữu tỉ âm, ta quy đồng về mẫu dương. Số nào có tử số lớn hơn thì số đó lớn hơn (ít âm hơn).', en: 'To compare negative rationals: use a common positive denominator; the larger numerator is the larger (less negative) number.' } } },
-          { type: 'text', text: { vi: 'Ở bước 2, con đã thấy cộng một số là bước thêm trên trục số. Cộng số dương thì đi sang phải, cộng số âm thì đi sang trái. Trừ một số chính là cộng số đối của nó, ví dụ 3 − 5 = 3 + (−5) = −2. Vậy mọi phép trừ đều quay về phép cộng.', en: 'In step 2, adding a number means stepping on along the line: adding a positive steps right, adding a negative steps left. Subtracting a number is adding its opposite: 3 - 5 = 3 + (-5) = -2. So every subtraction turns into addition.' } },
+          { type: 'text', text: { vi: 'Cộng số dương: đi sang phải. Cộng số âm: đi sang trái. Trừ một số là cộng số đối của nó: 3 − 5 = 3 + (−5) = −2. Vậy trừ quay về cộng.', en: 'Adding a positive: step right. Adding a negative: step left. Subtracting a number is adding its opposite: 3 - 5 = 3 + (-5) = -2. So subtraction turns into addition.' } },
           { type: 'chain', title: { vi: 'Vì sao khi cộng phân số phải cùng cỡ miếng?', en: 'Adding fractions: why the same piece size?' }, items: [
-            { vi: '1/2 là "1 miếng cỡ một nửa", còn 1/3 là "1 miếng cỡ một phần ba". Hai cỡ miếng khác nhau thì không đếm gộp được, vì một miếng to và một miếng nhỏ không giống nhau.', en: '1/2 is "1 piece of size half", 1/3 is "1 piece of size third". Different piece sizes cannot be counted together, just like you cannot tally mismatched pieces.' },
-            { vi: 'Cắt cả hai về cùng cỡ miếng 1/6 thì 1/2 = 3/6 và 1/3 = 2/6. Bây giờ các miếng cùng cỡ nên đếm gộp được: 3 miếng + 2 miếng = 5 miếng cỡ 1/6.', en: 'Cut both into the same piece size 1/6: 1/2 = 3/6 and 1/3 = 2/6. Now the sizes match and you can count: 3 pieces + 2 pieces = 5 pieces of size 1/6.' },
-            { vi: 'Vậy 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Tổng quát: a/b + c/d = (a×d + c×b)/(b×d). Phép trừ làm tương tự, hoặc con cộng với số đối.', en: 'So 1/2 + 1/3 = 3/6 + 2/6 = 5/6. In general: a/b + c/d = (a×d + c×b)/(b×d). Subtraction works the same way, or add the opposite.' }
+            { svg: picSizes, alt: { vi: 'Thanh 1/2 có 2 ô to, thanh 1/3 có 3 ô nhỏ hơn: hai cỡ miếng khác nhau.', en: 'The 1/2 bar has 2 big cells, the 1/3 bar 3 smaller cells: two different piece sizes.' },
+              text: { vi: '1/2 là một miếng cỡ "nửa", 1/3 là một miếng cỡ "phần ba". Hai cỡ khác nhau thì chưa đếm gộp được.', en: '1/2 is one piece of size "half", 1/3 is one piece of size "third". Different sizes cannot be counted together yet.' } },
+            { svg: picSixths, alt: { vi: 'Vạch đứt cắt cả hai thanh thành phần sáu: 1/2 = 3/6, 1/3 = 2/6.', en: 'Dashed lines cut both bars into sixths: 1/2 = 3/6, 1/3 = 2/6.' },
+              text: { vi: 'Cắt cả hai thành miếng cỡ 1/6: 1/2 = 3/6, 1/3 = 2/6. Giờ cùng cỡ, đếm được: 3 + 2 = 5 miếng.', en: 'Cut both into pieces of size 1/6: 1/2 = 3/6, 1/3 = 2/6. Same size now, so count: 3 + 2 = 5 pieces.' } },
+            { svg: picSum, alt: { vi: 'Thanh 6 ô: 3 ô xanh và 2 ô cam, tức 3/6 + 2/6 = 5/6; dưới là công thức tổng quát.', en: 'A bar of 6 cells: 3 blue and 2 orange, so 3/6 + 2/6 = 5/6; below is the general formula.' },
+              text: { vi: 'Vậy 1/2 + 1/3 = 5/6. Tổng quát: a/b + c/d = (a×d + c×b)/(b×d). Phép trừ làm tương tự, hoặc cộng số đối.', en: 'So 1/2 + 1/3 = 5/6. In general: a/b + c/d = (a×d + c×b)/(b×d). Subtract the same way, or add the opposite.' } }
           ] },
           { type: 'figure', svg: figAdd,
             alt: { vi: 'Ba thanh bằng nhau: thanh 1 tô 1/2, thanh 2 tô 1/3, thanh 3 cắt thành 6 ô và tô 5 ô. Các vạch đứt cho thấy 1/2 = 3/6 và 1/3 = 2/6.', en: 'Three equal bars: the first shades 1/2, the second 1/3, the third is cut into 6 cells with 5 shaded. Dashed lines show 1/2 = 3/6 and 1/3 = 2/6.' },
             caption: { vi: 'Cùng cỡ miếng 1/6 thì mới cộng được tử số.', en: 'Only with the same piece size 1/6 can the numerators add.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Cộng tử với tử, mẫu với mẫu, nên 1/2 + 1/3 = 2/5."** Sai. Cộng thêm một lượng dương mà kết quả 2/5 lại nhỏ hơn 1/2 ban đầu thì vô lí. Con thử 1/2 + 1/2 xem. Cách đó cho 2/4 = 1/2, tức là cộng thêm một nửa mà số không tăng. Phải quy đồng mẫu rồi mới cộng tử số. (Chỉ với phép nhân mới là tử nhân tử, mẫu nhân mẫu.)', en: '**"Add top to top and bottom to bottom": 1/2 + 1/3 = 2/5.** Wrong. Adding a positive amount gives 2/5, smaller than the starting 1/2: absurd. Try 1/2 + 1/2: that method gives 2/4 = 1/2, adding a half with no growth. You must use a common denominator before adding numerators. (Only multiplication is top×top, bottom×bottom.)' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"1/2 + 1/3 = 2/5" (cộng tử với tử, mẫu với mẫu).** Sai. Thêm một lượng dương mà 2/5 lại nhỏ hơn 1/2: vô lí. Phải quy đồng mẫu rồi mới cộng tử số. (Nhân mới là tử nhân tử, mẫu nhân mẫu.)', en: '**"1/2 + 1/3 = 2/5" (add top to top, bottom to bottom).** Wrong. You add a positive amount, yet 2/5 is smaller than 1/2: absurd. Use a common denominator, then add the numerators. (Only multiplication is top×top, bottom×bottom.)' } },
           { type: 'chain', title: { vi: 'Nhân và chia', en: 'Multiplying and dividing' }, items: [
-            { vi: '1/2 × 1/3 nghĩa là lấy một nửa của một phần ba. Cắt phần ba làm 2 rồi lấy 1, ta được 1 ô trong 6 ô của cả hình, tức là 1/6. Vì thế ta nhân tử với tử, mẫu với mẫu: số ô lấy là 1×1, tổng số ô là 2×3.', en: '1/2 × 1/3 means taking half of a third. Cut the third in 2 and take 1: that is 1 cell out of the whole\'s 6 cells, i.e. 1/6. That is why you multiply tops and bottoms: taken cells = 1×1, total cells = 2×3.' },
-            { vi: 'Với hai thừa số khác 0, cùng dấu thì tích dương, khác dấu thì tích âm. Có thừa số 0 thì tích bằng 0. Ví dụ (−2/3) × (−3/4) = +6/12 = 1/2.', en: 'For two nonzero factors, like signs give a positive product and unlike signs a negative product. A zero factor makes the product zero. E.g. (-2/3) × (-3/4) = +6/12 = 1/2.' },
-            { vi: 'Với số chia khác 0, chia nghĩa là đi tìm số mà nhân với số chia thì được số bị chia. Chẳng hạn 3/4 : 2/3 hỏi "2/3 nhân với số nào thì ra 3/4?". Nhân với số nghịch đảo 3/2 làm đúng điều đó, vì 2/3 × 3/2 = 1. Vậy 3/4 : 2/3 = 3/4 × 3/2 = 9/8.', en: 'With a nonzero divisor, division asks which number times the divisor gives the dividend: 3/4 : 2/3 asks "2/3 times what gives 3/4?". Multiplying by the reciprocal 3/2 does exactly that because 2/3 × 3/2 = 1. So 3/4 : 2/3 = 3/4 × 3/2 = 9/8.' }
+            { svg: picHalfThird, alt: { vi: 'Lưới 6 ô (3 cột, 2 hàng): cột đầu là 1/3, nửa trên của nó tô đậm là 1 ô. 1/2 × 1/3 = 1/6.', en: 'A grid of 6 cells (3 columns, 2 rows): the first column is 1/3, its dark top half is 1 cell. 1/2 × 1/3 = 1/6.' },
+              text: { vi: '1/2 × 1/3: lấy nửa của một phần ba, được 1 ô trong 6 ô. Ô lấy: 1×1, tổng ô: 2×3.', en: '1/2 × 1/3: take half of a third, which is 1 cell out of 6. Taken cells: 1×1, all cells: 2×3.' } },
+            { svg: picSigns, alt: { vi: 'Bảng dấu: cùng dấu cho tích dương, khác dấu cho tích âm; × 0 = 0. Ví dụ (−2/3) × (−3/4) = 1/2.', en: 'Sign table: like signs give a positive product, unlike signs a negative one; × 0 = 0. Example (-2/3) × (-3/4) = 1/2.' },
+              text: { vi: 'Hai thừa số khác 0: cùng dấu thì tích dương, khác dấu thì tích âm. Có thừa số 0 thì tích bằng 0.', en: 'Two nonzero factors: like signs give a positive product, unlike signs a negative one. A zero factor makes the product 0.' } },
+            { svg: picRecip, alt: { vi: '2/3 × ? = 3/4. Vì 2/3 × 3/2 = 1 nên 3/4 : 2/3 = 3/4 × 3/2 = 9/8. Số chia khác 0.', en: '2/3 × ? = 3/4. Since 2/3 × 3/2 = 1, 3/4 : 2/3 = 3/4 × 3/2 = 9/8. The divisor is not 0.' },
+              text: { vi: '3/4 : 2/3 hỏi "2/3 nhân mấy ra 3/4?". Vì 2/3 × 3/2 = 1, ta nhân 3/4 với nghịch đảo 3/2: được 9/8.', en: '3/4 : 2/3 asks "2/3 times what gives 3/4?". Since 2/3 × 3/2 = 1, multiply 3/4 by the reciprocal 3/2: 9/8.' } }
           ] },
           { type: 'chain', title: { vi: 'Tính nhanh nhờ đổi chỗ và nhóm lại', en: 'Calculate efficiently by reordering and grouping' }, items: [
-            { vi: 'Trong một tổng, ta có thể đổi chỗ và nhóm các số hạng. Chẳng hạn, −2/3 + 1/2 + 2/3 = (−2/3 + 2/3) + 1/2 = 1/2.', en: 'In a sum you can reorder and group the terms. For example: -2/3 + 1/2 + 2/3 = (-2/3 + 2/3) + 1/2 = 1/2.' },
-            { vi: 'Muốn trừ một biểu thức, ta cộng số đối của biểu thức đó. Vì thế khi bỏ ngoặc sau dấu trừ, ta đổi dấu từng số hạng trong ngoặc. Ví dụ 1/2 − (1/2 − 2/3) = 1/2 − 1/2 + 2/3 = 2/3.', en: 'To subtract an expression, add its opposite. So when removing parentheses after a minus sign, reverse the signs inside: 1/2 - (1/2 - 2/3) = 1/2 - 1/2 + 2/3 = 2/3.' },
-            { vi: 'Tính chất phân phối giúp ta nhóm lại trước khi nhân. Ví dụ (−3/4) × 1/3 + (−3/4) × 2/3 = (−3/4) × (1/3 + 2/3) = −3/4.', en: 'The distributive property lets you group before multiplying: (-3/4) × 1/3 + (-3/4) × 2/3 = (-3/4) × (1/3 + 2/3) = -3/4.' }
+            { svg: picRegroup, alt: { vi: '−2/3 + 1/2 + 2/3: hai số đối −2/3 và 2/3 được nối với nhau thành 0, còn lại 1/2.', en: '-2/3 + 1/2 + 2/3: the opposites -2/3 and 2/3 are linked and make 0, leaving 1/2.' },
+              text: { vi: 'Trong một tổng, được đổi chỗ và nhóm các số hạng. Ghép hai số đối −2/3 và 2/3 thành 0.', en: 'In a sum you may reorder and group the terms. Pair the opposites -2/3 and 2/3 to make 0.' } },
+            { svg: picBrackets, alt: { vi: '1/2 − (1/2 − 2/3) thành 1/2 − 1/2 + 2/3: hai dấu trong ngoặc đổi màu đỏ. Kết quả 2/3.', en: '1/2 - (1/2 - 2/3) becomes 1/2 - 1/2 + 2/3: the two signs from the brackets turn red. Result 2/3.' },
+              text: { vi: 'Trừ một biểu thức là cộng số đối của nó. Nên bỏ ngoặc sau dấu trừ thì đổi dấu mọi số hạng trong ngoặc.', en: 'Subtracting an expression means adding its opposite. So when you drop brackets after a minus sign, flip the sign of every term inside.' } },
+            { svg: picDistrib, alt: { vi: '(−3/4) × 1/3 + (−3/4) × 2/3 = (−3/4) × (1/3 + 2/3) = (−3/4) × 1 = −3/4.', en: '(-3/4) × 1/3 + (-3/4) × 2/3 = (-3/4) × (1/3 + 2/3) = (-3/4) × 1 = -3/4.' },
+              text: { vi: 'Tính chất phân phối: đặt thừa số chung ra ngoài ngoặc. (−3/4) × 1/3 + (−3/4) × 2/3 = (−3/4) × 1.', en: 'The distributive property: take the common factor outside the brackets. (-3/4) × 1/3 + (-3/4) × 2/3 = (-3/4) × 1.' } }
           ] },
           { type: 'check', question: { id: 'c-mult', type: 'mcq',
             figure: { svg: figGrid, alt: { vi: 'Hình chữ nhật chia 6 ô bằng nhau (3 cột, 2 hàng). Cột đầu là 1/3 của hình; nửa trên của cột đó được tô đậm.', en: 'A rectangle cut into 6 equal cells (3 columns, 2 rows). The first column is 1/3 of the shape; its top half is shaded dark.' } },
@@ -285,18 +461,24 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ có số hữu tỉ Q ở giữa, bốn nhánh là Trục số, So sánh, Cộng trừ, Nhân chia. Hàng dưới là ba cái bẫy và ứng dụng đời sống.', en: 'Diagram: Rational numbers Q in the centre with four branches Number line, Compare, Add/subtract, Multiply/divide; below are three traps and real-life uses.' },
+          alt: { vi: 'Sơ đồ: giữa là Số hữu tỉ, a/b với b ≠ 0, ví dụ 5 = 5/1. Bốn nhánh: mỗi số một điểm trên trục số (−3/2 và 3/2 đối nhau); bên phải lớn hơn (−5 < −2); quy đồng rồi mới cộng (3/6 + 2/6 = 5/6); chia là nhân nghịch đảo (: 2/3 = × 3/2). Nhánh bẫy: 1/2 + 1/3 ≠ 2/5.', en: 'Map: in the middle, Rational numbers, a/b with b ≠ 0, e.g. 5 = 5/1. Four branches: each number is one point on the line (-3/2 and 3/2 are opposites); the right is greater (-5 < -2); use a common denominator before adding (3/6 + 2/6 = 5/6); dividing is multiplying by the reciprocal (÷ 2/3 = × 3/2). Trap branch: 1/2 + 1/3 ≠ 2/5.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { vi: 'Số hữu tỉ là số viết được dạng a/b với a, b nguyên, b khác 0. Tập hợp Q chứa cả số nguyên và phân số.', en: 'A rational is writable as a/b with integers a, b and b not 0; the set Q contains integers and fractions.' },
-          { vi: 'Mỗi số hữu tỉ là một điểm trên trục số, điểm bên phải thì lớn hơn. Hai số đối nhau thì có hai điểm đối xứng qua 0. Số đối của 0 là 0.', en: 'Each rational is one point on the line; the right point is greater. Opposites reflect across 0. The opposite of 0 is 0.' },
-          { vi: 'Muốn so sánh, ta quy đồng về mẫu dương rồi so tử số. Trong hai số âm, số nằm xa 0 hơn thì nhỏ hơn (−5 < −2).', en: 'Compare: common positive denominator, then numerators; of two negatives, the one farther from 0 is smaller (-5 < -2).' },
-          { vi: 'Muốn cộng trừ, ta quy đồng về cùng cỡ miếng rồi cộng trừ tử số. Trừ một số là cộng với số đối của nó.', en: 'Add/subtract: cut to the same piece size then add/subtract numerators; subtracting is adding the opposite.' },
-          { vi: 'Khi nhân phân số, ta nhân hai tử số và nhân hai mẫu số. Muốn chia cho một số khác 0, ta nhân với số nghịch đảo của nó.', en: 'Multiply the numerators and multiply the denominators. To divide by a nonzero number, multiply by its reciprocal.' },
-          { vi: 'Cộng tử với tử, mẫu với mẫu là sai. Chia một số dương cho một số lớn hơn 0 và nhỏ hơn 1 thì kết quả lớn hơn số bị chia.', en: 'Adding tops and bottoms is wrong; dividing a positive number by a number between 0 and 1 gives a result larger than the dividend.' }
+          { svg: picSets, alt: { vi: 'N nằm trong Z, Z nằm trong Q.', en: 'N sits inside Z, and Z inside Q.' },
+            text: { vi: 'Số hữu tỉ: viết được a/b, a và b nguyên, b ≠ 0.', en: 'A rational number can be written a/b, with integers a, b and b ≠ 0.' } },
+          { svg: picOpp, alt: { vi: '−3/2 và 3/2 cách đều 0; 3 − 5 = 3 + (−5).', en: '-3/2 and 3/2 are equally far from 0; 3 - 5 = 3 + (-5).' },
+            text: { vi: 'Hai số đối cách đều 0. Trừ là cộng số đối.', en: 'Opposites are equally far from 0. Subtracting is adding the opposite.' } },
+          { svg: picDebt, alt: { vi: 'Nợ 5 nghìn nằm bên trái nợ 2 nghìn: −5 < −2.', en: 'Owing 5 thousand lies left of owing 2 thousand: -5 < -2.' },
+            text: { vi: 'So sánh: quy đồng mẫu dương; số âm xa 0 hơn thì nhỏ hơn.', en: 'Compare: same positive denominator; the negative farther from 0 is smaller.' } },
+          { svg: picAddTrap, alt: { vi: '1/2 + 1/3 = 5/6 đúng; 1/2 + 1/3 = 2/5 bị gạch.', en: '1/2 + 1/3 = 5/6 is right; 1/2 + 1/3 = 2/5 is crossed out.' },
+            text: { vi: 'Cộng trừ: quy đồng cùng mẫu, không cộng mẫu với mẫu.', en: 'Add and subtract with a common denominator; never add the bottoms.' } },
+          { svg: picMulDiv, alt: { vi: '1/2 × 1/3 = 1/6; 3/4 : 2/3 = 3/4 × 3/2; số chia khác 0.', en: '1/2 × 1/3 = 1/6; 3/4 ÷ 2/3 = 3/4 × 3/2; the divisor is not 0.' },
+            text: { vi: 'Nhân: tử×tử, mẫu×mẫu. Chia cho số khác 0: nhân nghịch đảo.', en: 'Multiply: top×top, bottom×bottom. To divide by a nonzero number, multiply by its reciprocal.' } },
+          { svg: picGrow, alt: { vi: 'Trên trục số, 3/4 chia cho 2/3 được 9/8, lớn hơn 3/4.', en: 'On the number line, 3/4 divided by 2/3 gives 9/8, more than 3/4.' },
+            text: { vi: 'Số dương chia cho số giữa 0 và 1 thì được số lớn hơn.', en: 'A positive number divided by a number between 0 and 1 gets bigger.' } }
         ],
         links: [
-          { lesson: 'm3-fractions', note: { vi: 'Bài "Một phần mấy" ở lớp 3 cho con khái niệm phân số và chia đều. Bài này nâng phân số lên thành số hữu tỉ có dấu và đặt chúng lên trục số.', en: 'The grade-3 "Unit fractions" lesson gave you fractions and equal sharing; this lesson lifts fractions to signed rationals and places them on the number line.' } }
+          { lesson: 'm3-fractions', note: { vi: 'Lớp 3 con đã học phân số và chia đều; bài này thêm dấu và đặt chúng lên trục số.', en: 'In grade 3 you met fractions and equal sharing; here they get signs and a place on the number line.' } }
         ]
       },
 

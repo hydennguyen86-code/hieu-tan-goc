@@ -1,35 +1,51 @@
-/* [new-n2] m3-clock - Xem đồng hồ chính xác đến phút, tháng - năm, đọc lịch (lớp 3). Original text and figures. */
+/* [new-n2] m3-clock - Xem đồng hồ chính xác đến phút, tháng - năm, đọc lịch (lớp 3). Original text and figures.
+ * Version 2: picture-first (SPEC §21). Every reasoning step is a picture card; text is a short line under it. */
 (function (root) {
   'use strict';
   var KL = root.KL, T = KL.svg.t, P = KL.svg.polar;
-  var INK = '#1e293b', MUTED = '#64748b', PURPLE = '#7c3aed', DPURPLE = '#6d28d9', ORANGE = '#ea580c', DORANGE = '#c2410c', BLUE = '#2563eb', DBLUE = '#1d4ed8', GREEN = '#15803d';
+  var INK = '#1e293b', MUTED = '#64748b', PURPLE = '#7c3aed', DPURPLE = '#6d28d9', ORANGE = '#ea580c', DORANGE = '#c2410c', BLUE = '#2563eb', DBLUE = '#1d4ed8', GREEN = '#15803d', RED = '#dc2626';
 
   function box(x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>'; }
   function f1(n) { return Math.round(n * 10) / 10; }
   function line(a, b, color, w, extra) { return '<line x1="' + f1(a.x) + '" y1="' + f1(a.y) + '" x2="' + f1(b.x) + '" y2="' + f1(b.y) + '" stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round"' + (extra || '') + '/>'; }
+  /* pie slice of the dial from minute m0 to minute m1 (clockwise) */
+  function wedge(cx, cy, r, m0, m1, fill) {
+    var p0 = P(cx, cy, r, 90 - 6 * m0), p1 = P(cx, cy, r, 90 - 6 * m1);
+    return '<path d="M' + cx + ',' + cy + ' L' + f1(p0.x) + ',' + f1(p0.y) + ' A' + r + ',' + r + ' 0 ' + (m1 - m0 > 30 ? 1 : 0) + ' 1 ' + f1(p1.x) + ',' + f1(p1.y) + ' Z" fill="' + fill + '"/>';
+  }
 
-  /* Analogue clock as an SVG string. t = minutes since midnight. R = radius of the white face. */
+  /* Analogue clock as an SVG string. t = minutes since midnight. R = radius of the white face.
+   * o: minutes (false = no blue 5-10-15 ring), num (numeral size), parts (12 striped slices), wedge [m0, m1, fill],
+   *    hour / min (false = hide that hand), ghosts [times: faded hour hands], ghostMin (minute: dashed minute hand) */
   function clockG(cx, cy, R, t, o) {
     o = o || {};
     var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 10) + '" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/>';
     var i, a, p1, p2, pt, major;
+    if (o.parts) for (i = 0; i < 12; i++) s += wedge(cx, cy, R - 2, i * 5, i * 5 + 5, i % 2 ? '#ffffff' : '#bfdbfe');
+    if (o.wedge) s += wedge(cx, cy, R - 2, o.wedge[0], o.wedge[1], o.wedge[2]);
     for (i = 0; i < 60; i++) {
       a = 90 - i * 6; major = i % 5 === 0;
       p1 = P(cx, cy, R - 2, a); p2 = P(cx, cy, R - (major ? R * 0.12 : R * 0.06), a);
       s += line(p1, p2, major ? INK : MUTED, major ? 4 : 2);
     }
+    var hw = Math.max(7, Math.round(R * 0.075)), mw = Math.max(5, Math.round(R * 0.04));
+    (o.ghosts || []).forEach(function (g, k) {
+      s += line({ x: cx, y: cy }, P(cx, cy, R * 0.52, 90 - 0.5 * (g % 720)), ORANGE, hw, ' opacity="' + (0.2 + 0.15 * k) + '"');
+    });
+    if (o.ghostMin != null) s += line({ x: cx, y: cy }, P(cx, cy, R * 0.9, 90 - 6 * o.ghostMin), BLUE, mw, ' stroke-dasharray="6 7" opacity="0.6"');
+    if (o.hour !== false) s += line({ x: cx, y: cy }, P(cx, cy, R * 0.52, 90 - 0.5 * (t % 720)), ORANGE, hw);
+    if (o.min !== false) s += line({ x: cx, y: cy }, P(cx, cy, R * 0.9, 90 - 6 * (t % 60)), BLUE, mw);
+    /* numerals on top of the hands (white halo), so a hand never hides the number it points at */
+    var ns = o.num || Math.round(R * 0.19);
     for (i = 1; i <= 12; i++) {
-      pt = P(cx, cy, R * 0.74, 90 - i * 30);
-      s += '<text x="' + f1(pt.x) + '" y="' + f1(pt.y + R * 0.07) + '" text-anchor="middle" font-size="' + Math.round(R * 0.19) + '" font-weight="800" fill="' + INK + '">' + i + '</text>';
+      pt = P(cx, cy, R * 0.72, 90 - i * 30);
+      s += '<text x="' + f1(pt.x) + '" y="' + f1(pt.y + ns * 0.36) + '" text-anchor="middle" font-size="' + ns + '" font-weight="800" fill="' + INK + '" stroke="#ffffff" stroke-width="' + Math.max(3, Math.round(ns * 0.22)) + '" paint-order="stroke" stroke-linejoin="round">' + i + '</text>';
       if (o.minutes !== false) {
         pt = P(cx, cy, R + R * 0.17 + 8, 90 - i * 30);
         s += '<text x="' + f1(pt.x) + '" y="' + f1(pt.y + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="' + BLUE + '">' + (i * 5) + '</text>';
       }
     }
-    var ha = 0.5 * (t % 720), ma = 6 * (t % 60);
-    s += line({ x: cx, y: cy }, P(cx, cy, R * 0.52, 90 - ha), ORANGE, Math.round(R * 0.075));
-    s += line({ x: cx, y: cy }, P(cx, cy, R * 0.9, 90 - ma), BLUE, Math.round(R * 0.04));
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="' + INK + '"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + Math.max(6, Math.round(R * 0.06)) + '" fill="' + INK + '"/>';
     return s;
   }
 
@@ -37,28 +53,29 @@
   var figFace = '<svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="440" fill="#f8fafc"/>' + clockG(205, 222, 150, 8 * 60 + 45) +
     T(430, 70, 'Kim ngắn chỉ giờ', 'Short hand: hours', { size: 20, weight: 800, fill: DORANGE, anchor: 'start' }) +
     T(430, 140, 'Kim dài chỉ phút', 'Long hand: minutes', { size: 20, weight: 800, fill: DBLUE, anchor: 'start' }) +
-    T(430, 215, 'Mỗi số cách 5 phút', 'Each number: 5 minutes', { size: 18, weight: 700, fill: INK, anchor: 'start' }) +
-    T(430, 275, 'Mỗi vạch nhỏ: 1 phút', 'Each small tick: 1 minute', { size: 18, weight: 700, fill: INK, anchor: 'start' }) +
+    T(430, 215, 'Mỗi số: 5 phút', 'Each number: 5 minutes', { size: 20, weight: 700, fill: INK, anchor: 'start' }) +
+    T(430, 285, 'Mỗi vạch nhỏ: 1 phút', 'Each small tick: 1 minute', { size: 20, weight: 700, fill: INK, anchor: 'start' }) +
     T(430, 365, '8 giờ 45 phút', '8:45', { size: 26, weight: 800, fill: INK, anchor: 'start' }) +
     '</svg>';
 
-  /* Figure 2: 24-hour numbers */
-  var dayA = '', dayB = '', k;
-  for (k = 0; k < 11; k++) {
-    var x = 65 + k * 50, hot = k === 1;
-    dayA += '<rect x="' + x + '" y="50" width="46" height="46" rx="8" fill="#e0f2fe" stroke="' + (hot ? ORANGE : '#0284c7') + '" stroke-width="' + (hot ? 5 : 2.5) + '"/><text x="' + (x + 23) + '" y="81" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '">' + (k + 1) + '</text>';
-    dayB += '<line x1="' + (x + 23) + '" y1="100" x2="' + (x + 23) + '" y2="166" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 6"/>' +
-      '<rect x="' + x + '" y="170" width="46" height="46" rx="8" fill="#ede9fe" stroke="' + (hot ? ORANGE : PURPLE) + '" stroke-width="' + (hot ? 5 : 2.5) + '"/><text x="' + (x + 23) + '" y="201" text-anchor="middle" font-size="22" font-weight="800" fill="' + DPURPLE + '">' + (k + 13) + '</text>';
-  }
-  var figDay = '<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="400" fill="#f8fafc"/>' + dayA + dayB +
-    T(340, 24, 'Buổi sáng (trước 12 giờ trưa) giữ nguyên số', 'Morning (before noon): the same numbers', { size: 18, weight: 800, fill: INK }) +
-    '<rect x="270" y="112" width="140" height="40" rx="10" fill="#ffffff"/>' + T(340, 138, '+ 12', '+ 12', { size: 24, weight: 800, fill: DPURPLE }) +
-    T(340, 246, 'Buổi chiều, tối: cộng thêm 12', 'Afternoon, evening: add 12', { size: 18, weight: 800, fill: INK }) +
-    box(190, 274, 300, 62, '#fef9c3', '#ca8a04') + T(340, 302, '12 giờ trưa vẫn là 12 giờ', '12 noon stays 12', { size: 18, weight: 800, fill: INK }) +
-    T(340, 366, 'Ví dụ: 2 giờ chiều = 2 + 12 = 14 giờ', 'Example: 2 p.m. = 2 + 12 = 14 hours', { size: 18, weight: 800, fill: DORANGE }) +
-    '</svg>';
+  /* Figure (why, with the month tip): days in each month. Bar height grows with the number of days. */
+  var figMonths = (function () {
+    var days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], s = '<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="330" fill="#f8fafc"/>';
+    days.forEach(function (d, i) {
+      var x = 34 + i * 49, h = (d - 20) * 15, col = d === 31 ? ORANGE : d === 30 ? BLUE : PURPLE;
+      s += '<rect x="' + x + '" y="' + (220 - h) + '" width="40" height="' + h + '" rx="6" fill="' + col + '" opacity="0.85"/>' +
+        T(x + 20, 212 - h, d === 28 ? '28/29' : String(d), d === 28 ? '28/29' : String(d), { size: d === 28 ? 15 : 18, weight: 800, fill: INK }) +
+        T(x + 20, 248, String(i + 1), String(i + 1), { size: 20, weight: 800, fill: INK });
+    });
+    s += '<line x1="24" y1="221" x2="616" y2="221" stroke="' + INK + '" stroke-width="3"/>' +
+      T(30, 290, 'tháng', 'month', { size: 18, weight: 700, fill: MUTED, anchor: 'start' }) +
+      '<rect x="150" y="274" width="22" height="22" rx="4" fill="' + ORANGE + '"/>' + T(180, 292, '31 ngày', '31 days', { size: 20, weight: 800, fill: INK, anchor: 'start' }) +
+      '<rect x="310" y="274" width="22" height="22" rx="4" fill="' + BLUE + '"/>' + T(340, 292, '30 ngày', '30 days', { size: 20, weight: 800, fill: INK, anchor: 'start' }) +
+      '<rect x="460" y="274" width="22" height="22" rx="4" fill="' + PURPLE + '"/>' + T(490, 292, '28 hoặc 29', '28 or 29', { size: 20, weight: 800, fill: INK, anchor: 'start' });
+    return s + '</svg>';
+  })();
 
-  /* Figure 3: jumping along a timeline, 7:15 to 7:50 */
+  /* Figure (apply + review): jumping along a timeline, 7:15 to 7:50 */
   function tx(m) { return Math.round(80 + (m - 15) * 13.14); }
   var figJump = '<svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="310" fill="#f8fafc"/>' +
     '<line x1="60" y1="150" x2="590" y2="150" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
@@ -69,24 +86,178 @@
     T(Math.round((tx(15) + tx(30)) / 2), 52, '+ 15 phút', '+ 15 min', { size: 19, weight: 800, fill: DBLUE }) +
     T(Math.round((tx(30) + tx(50)) / 2), 52, '+ 20 phút', '+ 20 min', { size: 19, weight: 800, fill: DPURPLE }) +
     '<path d="M' + tx(15) + ',236 L' + tx(15) + ',250 L' + tx(50) + ',250 L' + tx(50) + ',236" fill="none" stroke="' + DORANGE + '" stroke-width="4" stroke-linejoin="round"/>' +
-    T(Math.round((tx(15) + tx(50)) / 2), 278, 'Cả hai đoạn: 15 + 20 = 35 phút', 'Both jumps: 15 + 20 = 35 minutes', { size: 19, weight: 800, fill: DORANGE }) +
+    T(Math.round((tx(15) + tx(50)) / 2), 278, '15 + 20 = 35 phút', '15 + 20 = 35 minutes', { size: 20, weight: 800, fill: DORANGE }) +
     '</svg>';
 
-  /* Figure 4: the whole lesson */
-  function cell(x, y, color, title, entitle, l1, e1, l2, e2, l3, e3) {
-    return box(x, y, 330, 150, '#ffffff', color) + T(x + 165, y + 34, title, entitle, { size: 20, weight: 800, fill: color }) +
-      T(x + 165, y + 82, l1, e1, { size: 16.5, weight: 700, fill: INK }) + T(x + 165, y + 124, l2, e2, { size: 16.5, weight: 700, fill: INK }) + (l3 ? '' : '');
+  /* ---------- Picture-first kit (grade 3 reads little): big clocks, numbers, at most a few words ---------- */
+  function pic(inner, height) { return '<svg viewBox="0 0 400 ' + (height || 220) + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + (height || 220) + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function arrow(x1, y1, x2, y2, color) {
+    var a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 14 * Math.cos(a - 0.5), hy = y2 - 14 * Math.sin(a - 0.5), kx = x2 - 14 * Math.cos(a + 0.5), ky = y2 - 14 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) + '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
   }
-  var figMap = '<svg viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="600" fill="#f8fafc"/>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M350,72 L350,86"/><path d="M175,86 L525,86"/><path d="M175,86 L175,100"/><path d="M525,86 L525,100"/></g>' +
-    box(130, 8, 440, 62, '#ede9fe', PURPLE) + T(350, 36, 'XEM GIỜ VÀ ĐỌC LỊCH', 'TELLING THE TIME AND READING A CALENDAR', { size: 22, weight: 800, fill: '#4c1d95' }) +
-    cell(10, 100, BLUE, 'HAI KIM', 'TWO HANDS', 'Kim ngắn chỉ giờ', 'The short hand shows hours', 'Kim dài chỉ phút', 'The long hand shows minutes') +
-    cell(360, 100, BLUE, 'MỖI SỐ 5 PHÚT', 'EACH NUMBER: 5 MIN', '60 : 12 = 5 phút', '60 ÷ 12 = 5 minutes', 'Mỗi vạch nhỏ là 1 phút', 'Each small tick is 1 minute') +
-    cell(10, 270, ORANGE, 'KIM GIỜ TRƯỢT', 'THE HOUR HAND CREEPS', '6 giờ 30 ở giữa số 6 và 7', '6:30: between 6 and 7', 'Chưa tới số 7 thì vẫn 6 giờ', 'Not at 7 yet: still 6 o’clock') +
-    cell(360, 270, DPURPLE, 'CHIỀU: CỘNG 12', 'AFTERNOON: ADD 12', '2 giờ chiều = 14 giờ', '2 p.m. = 14 hours', '7 giờ tối = 19 giờ', '7 p.m. = 19 hours') +
-    cell(10, 440, GREEN, 'BAO LÂU?', 'HOW LONG?', 'Nhảy mốc từ 7:15 lên 7:50', 'Jump: 7:15 up to 7:50', '15 + 20 = 35 phút', '15 + 20 = 35 minutes') +
-    cell(360, 440, DORANGE, 'LỊCH', 'CALENDAR', '1 tuần = 7 ngày. N ngày nữa: N : 7', '1 week = 7 days. N days later: N ÷ 7', 'Tháng 30 hoặc 31; tháng 2: 28, 29', 'Months: 30 or 31; February: 28, 29') +
-    '</svg>';
+  /* curved hop from (x1, y) to (x2, y), bulging up to y - lift, with a label above */
+  function hop(x1, x2, y, lift, color, label) {
+    var mx = (x1 + x2) / 2;
+    return '<path d="M' + x1 + ',' + y + ' Q' + mx + ',' + (y - lift) + ' ' + x2 + ',' + y + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round"/>' +
+      arrow(x2 - 10, y - 14, x2, y, color) + (label ? T(mx, y - lift / 2 - 10, label, label, { size: 22, weight: 800, fill: color }) : '');
+  }
+  function sun(cx, cy, r) {
+    var s = '', i, a;
+    for (i = 0; i < 8; i++) { a = i * 45; s += line(P(cx, cy, r + 5, a), P(cx, cy, r + 13, a), '#ca8a04', 4); }
+    return s + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>';
+  }
+  function moon(cx, cy, r) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fde68a" stroke="#a16207" stroke-width="3"/><circle cx="' + (cx + r * 0.55) + '" cy="' + (cy - r * 0.35) + '" r="' + r + '" fill="#f8fafc"/>';
+  }
+  function digital(x, y, w, h, txt, size) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="#0f172a"/><text x="' + (x + w / 2) + '" y="' + (y + h / 2 + (size || 30) * 0.36) + '" text-anchor="middle" font-family="monospace" font-size="' + (size || 30) + '" font-weight="800" fill="#4ade80">' + txt + '</text>';
+  }
+  var DAY_VI = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], DAY_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  /* weekday card: d = 0 (Monday) .. 6 (Sunday); the English name sits under the Vietnamese one in VI+EN mode */
+  function day(x, y, w, h, d, hot, size) {
+    var sz = size || 20;
+    return box(x, y, w, h, hot ? (hot === 'green' ? '#dcfce7' : '#ffedd5') : '#ffffff', hot ? (hot === 'green' ? GREEN : ORANGE) : '#94a3b8') +
+      T(x + w / 2, y + h / 2 - 2, DAY_VI[d % 7], DAY_EN[d % 7], { size: sz, weight: 800, fill: INK });
+  }
+  var BIG = { size: 30, weight: 800, fill: DPURPLE };
+  var MID = { size: 22, weight: 800, fill: INK };
+  var H = function (h, m) { return h * 60 + m; };
+  var CARD = { minutes: false, num: 18 };
+
+  /* Chain 1: why each number is 5 minutes */
+  var picTurn = pic(clockG(110, 110, 80, 0, { minutes: false, num: 18, hour: false }) +
+    '<path d="' + KL.svg.arcPath(110, 110, 97, 80, -250) + '" fill="none" stroke="' + DBLUE + '" stroke-width="4" stroke-linecap="round"/>' + arrow(64, 23, 77, 19, DBLUE) +
+    T(295, 62, '1 vòng', '1 turn', { size: 28, weight: 800, fill: DBLUE }) + T(295, 128, '60 phút', '60 minutes', { size: 28, weight: 800, fill: INK }) +
+    T(295, 186, '= 1 giờ', '= 1 hour', { size: 22, weight: 800, fill: MUTED }));
+  var picParts = pic(clockG(110, 110, 80, 0, { minutes: false, num: 18, hour: false, min: false, parts: true }) +
+    T(290, 92, '12 phần', '12 parts', BIG) + T(290, 158, 'bằng nhau', 'all the same', { size: 24, weight: 800, fill: INK }));
+  var picFive = pic(clockG(110, 110, 80, 0, { minutes: false, num: 18, hour: false, min: false, wedge: [0, 5, '#fdba74'] }) +
+    T(290, 82, '60 : 12 = 5', '60 ÷ 12 = 5', BIG) + T(290, 168, '5 phút', '5 minutes', { size: 28, weight: 800, fill: DORANGE }));
+  var picTimes5 = pic(clockG(100, 88, 64, 15, { minutes: false, num: 17, hour: false }) + clockG(300, 88, 64, 45, { minutes: false, num: 17, hour: false }) +
+    T(100, 196, '3 × 5 = 15', '3 × 5 = 15', MID) + T(300, 196, '9 × 5 = 45', '9 × 5 = 45', MID));
+  var picTicks = (function () {
+    var s = '<rect x="30" y="58" width="340" height="54" rx="10" fill="#e0f2fe"/>', i, x;
+    for (i = 0; i <= 5; i++) {
+      x = 50 + i * 60;
+      s += '<line x1="' + x + '" y1="58" x2="' + x + '" y2="' + (i % 5 === 0 ? 112 : 88) + '" stroke="' + (i % 5 === 0 ? INK : MUTED) + '" stroke-width="' + (i % 5 === 0 ? 6 : 4) + '"/>';
+      if (i > 0) s += T(x, 142, String(i), String(i), { size: 22, weight: 800, fill: BLUE });
+    }
+    s += T(50, 44, '12', '12', { size: 24, weight: 800, fill: INK }) + T(350, 44, '1', '1', { size: 24, weight: 800, fill: INK });
+    s += T(200, 186, 'cả vòng: 60 vạch', 'whole circle: 60 ticks', { size: 22, weight: 800, fill: INK });
+    return pic(s);
+  })();
+
+  /* Chain 2: the short hand slides */
+  var picHourStep = pic(clockG(85, 88, 62, H(3, 0), { minutes: false, num: 16 }) + clockG(315, 88, 62, H(4, 0), { minutes: false, num: 16 }) +
+    arrow(170, 92, 230, 92, MUTED) + T(200, 50, '60 phút', '60 minutes', { size: 18, weight: 800, fill: MUTED }) +
+    T(85, 186, '3 giờ', '3 o’clock', MID) + T(315, 186, '4 giờ', '4 o’clock', MID));
+  var picSlide = pic(clockG(115, 110, 82, H(6, 45), { minutes: false, num: 18, min: false, ghosts: [H(6, 0), H(6, 15), H(6, 30)] }) +
+    T(295, 92, 'trượt dần', 'slides slowly', { size: 28, weight: 800, fill: DORANGE }) + T(295, 160, 'không nhảy', 'no jumps', { size: 24, weight: 800, fill: INK }));
+  var picHalf = pic(clockG(115, 110, 82, H(6, 30), CARD) +
+    T(295, 82, '6 giờ 30', '6:30', BIG) + T(295, 152, 'giữa 6 và 7', 'between 6 and 7', { size: 24, weight: 800, fill: DORANGE }));
+  var pic845 = pic(clockG(115, 110, 82, H(8, 45), CARD) +
+    T(295, 82, '8 giờ 45', '8:45', BIG) + T(295, 152, 'sát số 9', 'close to 9', { size: 24, weight: 800, fill: DORANGE }));
+  var pic650 = pic(clockG(115, 110, 82, H(6, 50), CARD) +
+    T(295, 82, '6 giờ 50', '6:50', BIG) + T(295, 152, 'chưa tới 7', 'not at 7 yet', { size: 24, weight: 800, fill: DORANGE }));
+
+  /* Chain 3: 24 hours */
+  var picDay24 = pic(sun(60, 80, 26) + moon(340, 80, 28) + T(200, 92, '12 + 12 = 24', '12 + 12 = 24', BIG) +
+    T(200, 172, '1 ngày = 24 giờ', '1 day = 24 hours', { size: 24, weight: 800, fill: INK }));
+  var picTwice = (function () {
+    var s = sun(34, 58, 15) + moon(34, 128, 16), i;
+    for (i = 1; i <= 12; i++) {
+      s += T(42 + i * 27.5, 66, String(i), String(i), { size: 18, weight: 800, fill: INK }) + T(42 + i * 27.5, 136, String(i), String(i), { size: 18, weight: 800, fill: DPURPLE });
+    }
+    return pic(s + T(200, 186, 'mỗi số dùng 2 lần', 'each number is used twice', { size: 22, weight: 800, fill: DORANGE }));
+  })();
+  var picPlus12 = pic(clockG(85, 86, 58, H(14, 0), { minutes: false, num: 15 }) + sun(184, 34, 12) + arrow(160, 86, 200, 86, MUTED) +
+    digital(212, 56, 168, 62, '14:00', 34) + T(85, 184, '2 giờ chiều', '2 p.m.', { size: 20, weight: 800, fill: INK }) +
+    T(296, 180, '2 + 12 = 14', '2 + 12 = 14', { size: 28, weight: 800, fill: DPURPLE }));
+  var picEvening = pic(moon(38, 62, 20) + T(140, 68, '7 giờ tối', '7 p.m.', MID) + arrow(222, 62, 262, 62, MUTED) + digital(276, 34, 108, 56, '19:00', 28) +
+    sun(38, 152, 17) + T(140, 158, '12 giờ trưa', '12 noon', MID) + arrow(222, 152, 262, 152, MUTED) + digital(276, 124, 108, 56, '12:00', 28));
+
+  /* Chain 4: how long from 7:15 to 7:50 */
+  var picHowLong = pic(clockG(80, 86, 60, H(7, 15), { minutes: false, num: 15 }) + clockG(320, 86, 60, H(7, 50), { minutes: false, num: 15 }) +
+    arrow(162, 86, 238, 86, MUTED) + T(200, 62, '?', '?', { size: 30, weight: 800, fill: RED }) +
+    T(80, 186, '7 giờ 15', '7:15', MID) + T(320, 186, '7 giờ 50', '7:50', MID) + T(200, 142, 'bao lâu?', 'how long?', { size: 20, weight: 800, fill: RED }));
+  var picSweep = pic(clockG(110, 110, 82, H(7, 50), { minutes: false, num: 18, wedge: [15, 50, '#ddd6fe'], ghostMin: 15 }) +
+    T(290, 56, 'từ số 3: 15', 'from 3: 15', { size: 22, weight: 800, fill: INK }) + T(290, 116, 'đến số 10: 50', 'to 10: 50', { size: 22, weight: 800, fill: INK }) +
+    T(290, 178, 'đều là 7 giờ', 'both in hour 7', { size: 20, weight: 800, fill: MUTED }));
+  function mx(m) { return Math.round(40 + (m - 15) * 9); }
+  var picJump = pic('<line x1="25" y1="140" x2="375" y2="140" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+    [15, 30, 50].map(function (m) { return '<circle cx="' + mx(m) + '" cy="140" r="9" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/>' + T(mx(m), 182, String(m), String(m), { size: 24, weight: 800, fill: INK }); }).join('') +
+    hop(mx(15), mx(30), 128, 80, DBLUE, '+15') + hop(mx(30), mx(50), 128, 80, DPURPLE, '+20'));
+  var picAdd = pic(T(200, 70, '15 + 20 = 35', '15 + 20 = 35', BIG) + T(200, 118, 'hoặc', 'or', { size: 20, weight: 700, fill: MUTED }) +
+    T(200, 182, '50 − 15 = 35', '50 − 15 = 35', { size: 30, weight: 800, fill: DORANGE }) +
+    '<path d="M330,60 l12,14 l24,-30" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>');
+  var picPassHour = pic('<line x1="25" y1="96" x2="375" y2="96" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+    [[45, 40, '7 giờ 45', '7:45'], [60, 220, '8 giờ', '8:00'], [70, 340, '8 giờ 10', '8:10']].map(function (p) {
+      return '<circle cx="' + p[1] + '" cy="96" r="9" fill="' + (p[0] === 60 ? GREEN : ORANGE) + '" stroke="' + INK + '" stroke-width="3"/>' + T(p[1] + (p[0] === 45 ? 14 : 0), 128, p[2], p[3], { size: 18, weight: 800, fill: INK });
+    }).join('') +
+    hop(40, 220, 84, 56, DBLUE, '+15') + hop(220, 340, 84, 56, DPURPLE, '+10') +
+    T(200, 184, '15 + 10 = 25 phút', '15 + 10 = 25 minutes', { size: 22, weight: 800, fill: DORANGE }));
+
+  /* Chain 5: weekdays repeat every 7 days */
+  var picWeek = (function () {
+    var s = '', i;
+    for (i = 0; i < 7; i++) s += day(16 + i * 54, 26, 48, 64, i, i === 0 ? 'orange' : false);
+    s += '<path d="M364,98 Q364,142 200,142 Q40,142 40,102" fill="none" stroke="' + DORANGE + '" stroke-width="4" stroke-linecap="round"/>' + arrow(46, 116, 40, 100, DORANGE);
+    return pic(s + T(200, 182, '7 ngày', '7 days', MID));
+  })();
+  var picSeven = (function () {
+    var s = '', i;
+    for (i = 0; i < 8; i++) s += day(10 + i * 48, 40, 44, 60, i, i === 0 || i === 7 ? 'orange' : false, 18);
+    s += '<path d="M32,112 L32,124 L368,124 L368,112" fill="none" stroke="' + DORANGE + '" stroke-width="4" stroke-linejoin="round"/>';
+    return pic(s + T(200, 160, '+ 7 ngày: lại T2', '+ 7 days: Monday again', { size: 24, weight: 800, fill: DORANGE }));
+  })();
+  var picDiv7 = (function () {
+    var s = box(16, 28, 254, 64, '#ffedd5', ORANGE) + box(288, 28, 96, 64, '#ffffff', RED).replace('stroke-width="3"', 'stroke-width="3" stroke-dasharray="8 6"'), i;
+    for (i = 0; i < 7; i++) s += '<circle cx="' + (40 + i * 34) + '" cy="60" r="12" fill="' + ORANGE + '" stroke="' + DORANGE + '" stroke-width="2.5"/>';
+    for (i = 0; i < 3; i++) s += '<circle cx="' + (308 + i * 28) + '" cy="60" r="12" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>';
+    s += T(143, 122, '1 tuần', '1 week', MID) + T(336, 122, 'dư 3', '3 left', { size: 22, weight: 800, fill: RED });
+    return pic(s + T(200, 180, '10 : 7 = 1 (dư 3)', '10 ÷ 7 = 1 r 3', { size: 26, weight: 800, fill: DPURPLE }));
+  })();
+  var picCount3 = pic(day(20, 120, 74, 60, 0, false, 22) + day(114, 120, 74, 60, 1, false, 22) + day(208, 120, 74, 60, 2, false, 22) + day(302, 120, 74, 60, 3, 'green', 22) +
+    hop(57, 151, 112, 56, DORANGE, '1') + hop(151, 245, 112, 56, DORANGE, '2') + hop(245, 339, 112, 56, DORANGE, '3'));
+  var picToday = pic(T(60, 40, 'hôm nay', 'today', { size: 20, weight: 800, fill: MUTED }) + day(20, 72, 80, 60, 0, 'orange') +
+    T(170, 40, 'ngày mai', 'tomorrow', { size: 20, weight: 800, fill: MUTED }) + day(130, 72, 80, 60, 1) +
+    '<circle cx="60" cy="172" r="20" fill="#f1f5f9" stroke="' + MUTED + '" stroke-width="3"/>' + T(60, 181, '0', '0', { size: 24, weight: 800, fill: MUTED }) +
+    '<circle cx="170" cy="172" r="20" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="3"/>' + T(170, 181, '1', '1', { size: 24, weight: 800, fill: DORANGE }) +
+    arrow(226, 102, 262, 102, MUTED) + T(328, 40, '10 ngày nữa', 'in 10 days', { size: 20, weight: 800, fill: GREEN }) + day(278, 72, 100, 60, 3, 'green', 24) +
+    T(328, 181, '10', '10', { size: 24, weight: 800, fill: GREEN }));
+
+  /* Key point picture: which hand shows what */
+  var picHands = pic(clockG(110, 110, 82, H(8, 45), CARD) +
+    line({ x: 218, y: 62 }, { x: 258, y: 62 }, ORANGE, 9) + T(268, 70, 'ngắn: giờ', 'short: hours', { size: 24, weight: 800, fill: DORANGE, anchor: 'start' }) +
+    line({ x: 218, y: 140 }, { x: 258, y: 140 }, BLUE, 5) + T(268, 148, 'dài: phút', 'long: minutes', { size: 24, weight: 800, fill: DBLUE, anchor: 'start' }));
+
+  /* Summary map: the whole lesson in five pictures around one idea */
+  var figMap = (function () {
+    function cell(x, y, inner, title, sum, stroke) {
+      return '<rect x="' + x + '" y="' + y + '" width="250" height="285" rx="20" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 125, y + 198, title[0], title[1], { size: 19, weight: 800, fill: INK }) + T(x + 125, y + 250, sum[0], sum[1], { size: 21, weight: 800, fill: stroke });
+    }
+    var s = '<svg viewBox="0 0 800 640" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="640" fill="#f8fafc"/>';
+    s += '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M315,150 L270,150"/><path d="M485,150 L530,150"/><path d="M400,235 L400,335"/><path d="M345,215 L250,335"/><path d="M455,215 L550,335"/></g>';
+    s += cell(20, 20, clockG(145, 108, 68, H(8, 45), { minutes: false, num: 16, wedge: [0, 5, '#fdba74'] }),
+      ['Ngắn: giờ · Dài: phút', 'Short: hour · Long: min'], ['1 số = 5 phút', '1 number = 5 min'], DBLUE);
+    s += cell(530, 20, clockG(655, 108, 68, H(6, 30), { minutes: false, num: 16 }),
+      ['Kim giờ trượt dần', 'Hour hand slides'], ['6:30: giữa 6 và 7', '6:30: between 6 and 7'], DORANGE);
+    s += cell(20, 335, clockG(85, 430, 50, H(14, 0), { minutes: false, num: 13 }) + sun(200, 380, 13) + arrow(142, 445, 162, 445, MUTED) + digital(166, 420, 94, 50, '14:00', 26),
+      ['Chiều, tối: + 12', 'Afternoon, evening: + 12'], ['2 + 12 = 14', '2 + 12 = 14'], DPURPLE);
+    s += cell(275, 335, '<line x1="288" y1="470" x2="512" y2="470" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+      [[15, 300], [30, 385], [50, 498]].map(function (p) { return '<circle cx="' + p[1] + '" cy="470" r="8" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/>' + T(p[1], 502, String(p[0]), String(p[0]), { size: 19, weight: 800, fill: INK }); }).join('') +
+      hop(300, 385, 460, 70, DBLUE, '+15') + hop(385, 498, 460, 70, DPURPLE, '+20'),
+      ['Bao lâu? Nhảy mốc', 'How long? Jump'], ['15 + 20 = 35 phút', '15 + 20 = 35 min'], GREEN);
+    s += cell(530, 335, (function () {
+      var r = '', i, p;
+      for (i = 0; i < 7; i++) { p = P(655, 440, 62, 90 - i * 360 / 7); r += '<circle cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="15" fill="' + (i === 0 ? ORANGE : '#fed7aa') + '" stroke="' + DORANGE + '" stroke-width="2.5"/>'; }
+      return r + T(655, 450, '7', '7', { size: 30, weight: 800, fill: DORANGE });
+    })(), ['1 tuần = 7 ngày', '1 week = 7 days'], ['10 : 7 = 1 (dư 3)', '10 ÷ 7 = 1 r 3'], DORANGE);
+    s += '<circle cx="400" cy="150" r="85" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
+      T(400, 126, 'GIỜ', 'TIME', { size: 28, weight: 800, fill: '#4c1d95' }) + T(400, 196, 'LỊCH', 'DATES', { size: 26, weight: 800, fill: '#4c1d95' });
+    return s + '</svg>';
+  })();
 
   /* Small clocks used in questions and cards */
   function clockFig(t) {
@@ -98,7 +269,7 @@
 
   KL.registerLesson({
     id: 'm3-clock',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Lúc 6 giờ 30, kim ngắn chỉ ở đâu? Đọc đồng hồ đến từng phút, tính thời gian và đọc lịch.', 'At 6:30, where is the short hand? Read a clock to the minute, work out how long things take, and read a calendar.'),
 
@@ -144,7 +315,7 @@
       },
 
       explore: {
-        intro: q('Kéo **chấm xanh** ở đầu kim dài (kim phút). Kim ngắn (kim giờ) sẽ chạy theo. Con cũng dùng được các nút bấm bên dưới.', 'Drag the **blue dot** at the tip of the long hand (minute hand). The short hand (hour hand) follows. You can also use the buttons below.'),
+        intro: q('Kéo **chấm xanh** ở đầu kim dài. Kim ngắn sẽ chạy theo. Con bấm các nút bên dưới cũng được.', 'Drag the **blue dot** at the tip of the long hand. The short hand follows. You can also use the buttons below.'),
         widget: 'm3-clock/clock',
         tasks: [
           { id: 'set845', auto: true, text: q('Đặt đồng hồ chỉ 8 giờ 45 phút. Kim dài chỉ số mấy?', 'Set the clock to 8:45. Which number does the long hand point to?') },
@@ -154,92 +325,124 @@
         ]
       },
 
+
       why: {
         blocks: [
           { type: 'figure', svg: figFace,
             alt: q('Đồng hồ kim chỉ 8 giờ 45 phút. Kim ngắn màu cam chỉ giờ, kim dài màu xanh chỉ phút. Mỗi số cách 5 phút, mỗi vạch nhỏ là 1 phút.', 'An analogue clock showing 8:45. The short orange hand shows hours, the long blue hand shows minutes. Each number is 5 minutes, each small tick is 1 minute.'),
             caption: q('Hai kim và các vạch trên mặt đồng hồ.', 'The two hands and the ticks on the clock face.') },
-          { type: 'chain', title: q('Vì sao mỗi số cách nhau 5 phút?', 'Why is each number 5 minutes apart?'), items: [
-            q('Kim dài đi một vòng quanh mặt đồng hồ hết 60 phút. Đó là 1 giờ.', 'The long hand goes once round the clock in 60 minutes. That is 1 hour.'),
-            q('Mặt đồng hồ có 12 số. Chúng chia vòng thành 12 phần bằng nhau.', 'The clock has 12 numbers. They split the circle into 12 equal parts.'),
-            q('Vậy mỗi phần là 60 : 12 = 5 phút. Mỗi số cách nhau 5 phút.', 'So each part is 60 ÷ 12 = 5 minutes. Each number is 5 minutes apart.'),
-            q('Kim dài chỉ số 3 là 3 × 5 = 15 phút. Chỉ số 9 là 9 × 5 = 45 phút.', 'The long hand on 3 is 3 × 5 = 15 minutes. On 9 it is 9 × 5 = 45 minutes.'),
-            q('Giữa hai số có 5 khoảng nhỏ, mỗi khoảng là 1 phút. Cả vòng có 60 vạch.', 'Between two numbers there are 5 small gaps, each 1 minute. The whole circle has 60 ticks.')
+          { type: 'chain', title: q('Vì sao mỗi số là 5 phút?', 'Why is each number 5 minutes?'), items: [
+            { svg: picTurn, alt: q('Kim dài quay một vòng quanh mặt đồng hồ: 60 phút, bằng 1 giờ.', 'The long hand goes once round the clock: 60 minutes, which is 1 hour.'),
+              text: q('Kim dài đi hết một vòng là 60 phút, tức 1 giờ.', 'The long hand goes once round in 60 minutes. That is 1 hour.') },
+            { svg: picParts, alt: q('Mặt đồng hồ tô xen kẽ thành 12 phần bằng nhau, mỗi phần từ số này sang số kế tiếp.', 'The clock face coloured in 12 equal parts, each from one number to the next.'),
+              text: q('12 số chia vòng tròn thành 12 phần bằng nhau.', 'The 12 numbers split the circle into 12 equal parts.') },
+            { svg: picFive, alt: q('Một phần từ số 12 đến số 1 được tô cam. 60 : 12 = 5 phút.', 'One part, from 12 to 1, is coloured orange. 60 ÷ 12 = 5 minutes.'),
+              text: q('Mỗi phần là 60 : 12 = 5 phút.', 'Each part is 60 ÷ 12 = 5 minutes.') },
+            { svg: picTimes5, alt: q('Hai đồng hồ: kim dài chỉ số 3 là 3 × 5 = 15 phút; kim dài chỉ số 9 là 9 × 5 = 45 phút.', 'Two clocks: the long hand on 3 is 3 × 5 = 15 minutes; the long hand on 9 is 9 × 5 = 45 minutes.'),
+              text: q('Kim dài chỉ số 3 là 15 phút, chỉ số 9 là 45 phút.', 'The long hand on 3 is 15 minutes. On 9 it is 45 minutes.') },
+            { svg: picTicks, alt: q('Phóng to đoạn từ số 12 đến số 1: có 5 khoảng nhỏ, đánh số 1, 2, 3, 4, 5. Cả vòng có 60 vạch.', 'A close-up from 12 to 1: there are 5 small gaps, numbered 1, 2, 3, 4, 5. The whole circle has 60 ticks.'),
+              text: q('Giữa hai số có 5 khoảng nhỏ, mỗi khoảng 1 phút.', 'Between two numbers there are 5 small gaps, each 1 minute.') }
           ] },
           { type: 'check', question: { id: 'c-minute', type: 'mcq',
             prompt: q('Kim dài chỉ số 7. Đó là bao nhiêu phút?', 'The long hand points to 7. How many minutes is that?'),
             options: [
               { text: q('35 phút', '35 minutes'), correct: true, feedback: q('Đúng! Mỗi số là 5 phút. 7 × 5 = 35 phút.', 'Yes! Each number is 5 minutes. 7 × 5 = 35 minutes.') },
-              { text: q('7 phút', '7 minutes'), feedback: q('Số 7 không có nghĩa là 7 phút. Mỗi số là 5 phút, nên phải nhân với 5.', 'The number 7 does not mean 7 minutes. Each number is 5 minutes, so we multiply by 5.') },
-              { text: q('25 phút', '25 minutes'), feedback: q('25 phút là số 5 (5 × 5). Kim đang chỉ số 7, không phải số 5.', '25 minutes is the number 5 (5 × 5). The hand points to 7, not 5.') }
+              { text: q('7 phút', '7 minutes'), feedback: q('Số 7 không phải 7 phút. Mỗi số là 5 phút, nên nhân 5.', 'The number 7 does not mean 7 minutes. Each number is 5 minutes, so multiply by 5.') },
+              { text: q('25 phút', '25 minutes'), feedback: q('25 phút là số 5 (5 × 5). Kim đang chỉ số 7.', '25 minutes is the number 5 (5 × 5). The hand points to 7.') }
             ],
             explain: q('Lấy số trên đồng hồ nhân 5 thì ra số phút.', 'Number on the clock times 5 gives the minutes.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Kim dài chỉ số 5 thì là 5 phút.”** Không đúng! Mỗi số là 5 phút. Kim dài chỉ số 5 là 5 × 5 = 25 phút. Kim chỉ số 1 mới là 5 phút.', '**“The long hand on 5 means 5 minutes.”** Not true! Each number is 5 minutes. The long hand on 5 means 5 × 5 = 25 minutes. The hand on 1 is 5 minutes.') },
-          { type: 'chain', title: q('Vì sao kim ngắn không đứng yên ở số?', 'Why does the short hand not stay still on a number?'), items: [
-            q('Kim dài đi một vòng thì đủ 1 giờ. Lúc đó kim ngắn đi từ số này sang số kế tiếp.', 'When the long hand goes once round, 1 hour has passed. The short hand then moves from one number to the next.'),
-            q('Kim ngắn không nhảy. Kim ngắn trượt chậm và đều trong cả giờ đó.', 'The short hand does not jump. It slides slowly and steadily through the whole hour.'),
-            q('Kim dài đi nửa vòng (30 phút) thì kim ngắn đi nửa quãng. Vậy lúc 6 giờ 30, kim ngắn ở chính giữa số 6 và số 7.', 'When the long hand goes half way (30 minutes), the short hand goes half way too. So at 6:30 it is exactly between 6 and 7.'),
-            q('Lúc 8 giờ 45, kim dài chỉ số 9. Kim ngắn đã đi gần hết quãng từ số 8 sang số 9, nên nằm sát số 9.', 'At 8:45 the long hand is on 9. The short hand has gone almost all the way from 8 to 9, so it is close to 9.'),
-            q('Muốn đọc giờ, nhìn số mà kim ngắn vừa đi qua. Chưa tới số 7 thì vẫn là 6 giờ.', 'To read the hour, look at the number the short hand just passed. Not at 7 yet means it is still 6 o’clock.')
+          { type: 'callout', kind: 'myth', text: q('**“Kim dài chỉ số 5 là 5 phút.”** Không đúng! Đó là 5 × 5 = 25 phút. Kim chỉ số 1 mới là 5 phút.', '**“The long hand on 5 means 5 minutes.”** Not true! It is 5 × 5 = 25 minutes. The hand on 1 is 5 minutes.') },
+          { type: 'chain', title: q('Vì sao kim ngắn không đứng yên ở số?', 'Why does the short hand not stay on a number?'), items: [
+            { svg: picHourStep, alt: q('Đồng hồ 3 giờ và đồng hồ 4 giờ. Sau 60 phút, kim ngắn đi từ số 3 sang số 4.', 'A clock at 3 o’clock and a clock at 4 o’clock. After 60 minutes the short hand moves from 3 to 4.'),
+              text: q('Kim dài đi 1 vòng thì kim ngắn sang số kế tiếp.', 'One turn of the long hand moves the short hand to the next number.') },
+            { svg: picSlide, alt: q('Kim ngắn mờ ở 6 giờ, 6 giờ 15, 6 giờ 30 và đậm ở 6 giờ 45: nó trượt dần từ số 6 về phía số 7.', 'Faded short hands at 6:00, 6:15, 6:30 and a bold one at 6:45: it slides slowly from 6 towards 7.'),
+              text: q('Kim ngắn không nhảy. Nó trượt chậm và đều.', 'The short hand does not jump. It slides slowly and steadily.') },
+            { svg: picHalf, alt: q('Đồng hồ 6 giờ 30: kim dài chỉ số 6, kim ngắn ở chính giữa số 6 và số 7.', 'A clock at 6:30: the long hand is on 6, the short hand is exactly between 6 and 7.'),
+              text: q('Kim dài đi nửa vòng, kim ngắn đi nửa quãng: giữa 6 và 7.', 'Half a turn of the long hand, half the way for the short hand: between 6 and 7.') },
+            { svg: pic845, alt: q('Đồng hồ 8 giờ 45: kim dài chỉ số 9, kim ngắn nằm sát số 9 nhưng chưa tới.', 'A clock at 8:45: the long hand is on 9, the short hand is close to 9 but not there yet.'),
+              text: q('Lúc 8 giờ 45, kim ngắn đã sát số 9.', 'At 8:45 the short hand is already close to 9.') },
+            { svg: pic650, alt: q('Đồng hồ 6 giờ 50: kim ngắn gần số 7 nhưng chưa tới, nên vẫn là 6 giờ.', 'A clock at 6:50: the short hand is near 7 but not there, so it is still 6 o’clock.'),
+              text: q('Kim ngắn chưa tới số 7 thì vẫn là 6 giờ.', 'If the short hand has not reached 7, it is still 6 o’clock.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Lúc 6 giờ 30 kim giờ chỉ đúng số 6.”** Không đúng! Kim giờ chạy chậm và đều. Lúc 6 giờ 30 nó nằm giữa số 6 và số 7. Chỉ lúc đúng 6 giờ, kim giờ mới chỉ đúng số 6.', '**“At 6:30 the hour hand points exactly at 6.”** Not true! The hour hand moves slowly and steadily. At 6:30 it is between 6 and 7. Only at exactly 6 o’clock does it point exactly at 6.') },
+          { type: 'callout', kind: 'myth', text: q('**“Lúc 6 giờ 30, kim giờ chỉ đúng số 6.”** Không đúng! Lúc đó nó nằm giữa số 6 và số 7. Chỉ lúc đúng 6 giờ mới chỉ số 6.', '**“At 6:30 the hour hand points exactly at 6.”** Not true! It is between 6 and 7. Only at exactly 6 o’clock is it exactly on 6.') },
           { type: 'check', question: { id: 'c-hour', type: 'mcq',
             prompt: q('Lúc 8 giờ 45 phút, kim ngắn nằm ở đâu?', 'At 8:45, where is the short hand?'),
             options: [
-              { text: q('Sát số 9, chưa chạm số 9', 'Close to 9, not touching it'), correct: true, feedback: q('Đúng! Kim dài chỉ số 9, đã đi 45 phút. Kim ngắn đi gần hết quãng từ số 8 sang số 9.', 'Yes! The long hand is on 9, so 45 minutes have passed. The short hand has gone almost all the way from 8 to 9.') },
-              { text: q('Đúng chỗ số 8, vì mới 8 giờ', 'Exactly on 8, because it is 8 o’clock'), feedback: q('Chỉ lúc đúng 8 giờ kim ngắn mới chỉ đúng số 8. Đã qua 45 phút thì nó trượt đi rồi.', 'Only at exactly 8 o’clock is it exactly on 8. After 45 minutes it has slid on.') },
-              { text: q('Đúng chỗ số 9, vì kim dài chỉ số 9', 'Exactly on 9, because the long hand is on 9'), feedback: q('Kim dài chỉ số 9 là 45 phút, không làm kim ngắn chỉ số 9. Kim ngắn chỉ đúng số 9 lúc đúng 9 giờ.', 'The long hand on 9 means 45 minutes. It does not put the short hand on 9. That happens at exactly 9 o’clock.') }
+              { text: q('Sát số 9, chưa chạm số 9', 'Close to 9, not touching it'), correct: true, feedback: q('Đúng! Đã qua 45 phút. Kim ngắn đi gần hết quãng từ 8 sang 9.', 'Yes! 45 minutes have passed. The short hand has gone almost all the way from 8 to 9.') },
+              { text: q('Đúng chỗ số 8, vì mới 8 giờ', 'Exactly on 8, because it is 8 o’clock'), feedback: q('Chỉ lúc đúng 8 giờ kim mới ở số 8. Qua 45 phút, nó đã trượt đi.', 'Only at exactly 8 o’clock is it on 8. After 45 minutes it has slid on.') },
+              { text: q('Đúng chỗ số 9, vì kim dài chỉ số 9', 'Exactly on 9, because the long hand is on 9'), feedback: q('Kim dài chỉ số 9 là 45 phút. Kim ngắn chỉ đúng số 9 lúc đúng 9 giờ.', 'The long hand on 9 means 45 minutes. The short hand is on 9 only at exactly 9 o’clock.') }
             ],
             explain: q('Kim ngắn trượt dần từ số này sang số kế tiếp.', 'The short hand slides from one number to the next.') } },
-          { type: 'figure', svg: figDay,
-            alt: q('Hàng trên: các số 1 đến 11 của buổi sáng. Hàng dưới: các số 13 đến 23 của buổi chiều và tối, mỗi số bằng số hàng trên cộng 12. 12 giờ trưa vẫn là 12 giờ. Ví dụ 2 giờ chiều là 14 giờ.', 'Top row: the numbers 1 to 11 for the morning. Bottom row: 13 to 23 for the afternoon and evening, each the top number plus 12. 12 noon stays 12. For example 2 p.m. is 14.'),
-            caption: q('Buổi chiều và tối: cộng thêm 12.', 'Afternoon and evening: add 12.') },
           { type: 'chain', title: q('Vì sao 2 giờ chiều là 14 giờ?', 'Why is 2 p.m. called 14 hours?'), items: [
-            q('Một ngày có 24 giờ. Kim ngắn đi hai vòng quanh mặt đồng hồ.', 'A day has 24 hours. The short hand goes round the clock twice.'),
-            q('Mặt đồng hồ chỉ có 12 số. Nên các số 1 đến 12 được dùng hai lần, một lần buổi sáng, một lần buổi chiều và tối.', 'The clock has only 12 numbers. So the numbers 1 to 12 are used twice: in the morning, then in the afternoon and evening.'),
-            q('Để khỏi nhầm, buổi chiều và tối ta cộng thêm 12. 2 giờ chiều là 2 + 12 = 14 giờ.', 'To avoid mix-ups, we add 12 for the afternoon and evening. 2 p.m. is 2 + 12 = 14.'),
-            q('7 giờ tối là 7 + 12 = 19 giờ. Còn 12 giờ trưa vẫn là 12 giờ.', '7 p.m. is 7 + 12 = 19. And 12 noon stays 12.')
+            { svg: picDay24, alt: q('Mặt trời và mặt trăng. 12 + 12 = 24. Một ngày có 24 giờ.', 'A sun and a moon. 12 + 12 = 24. A day has 24 hours.'),
+              text: q('Một ngày có 24 giờ. Kim ngắn đi hai vòng.', 'A day has 24 hours. The short hand goes round twice.') },
+            { svg: picTwice, alt: q('Hàng số 1 đến 12 cạnh mặt trời, rồi lại hàng số 1 đến 12 cạnh mặt trăng.', 'A row of 1 to 12 next to a sun, then another row of 1 to 12 next to a moon.'),
+              text: q('Đồng hồ chỉ có 12 số, nên mỗi số dùng hai lần.', 'The clock has only 12 numbers, so each number is used twice.') },
+            { svg: picPlus12, alt: q('Đồng hồ kim chỉ 2 giờ buổi chiều, đồng hồ số ghi 14:00. 2 + 12 = 14.', 'A clock showing 2 in the afternoon and a digital clock showing 14:00. 2 + 12 = 14.'),
+              text: q('Chiều và tối cộng thêm 12: 2 giờ chiều là 14 giờ.', 'Afternoon and evening: add 12. 2 p.m. is 14:00.') },
+            { svg: picEvening, alt: q('7 giờ tối là 19:00. 12 giờ trưa là 12:00.', '7 p.m. is 19:00. 12 noon is 12:00.'),
+              text: q('7 giờ tối là 19 giờ. 12 giờ trưa vẫn là 12 giờ.', '7 p.m. is 19:00. 12 noon stays 12:00.') }
           ] },
-          { type: 'chain', title: q('Vì sao từ 7 giờ 15 đến 7 giờ 50 là 35 phút?', 'Why is 7:15 to 7:50 exactly 35 minutes?'), items: [
-            q('Muốn biết mất bao lâu, ta đếm xem kim dài đi được bao nhiêu phút.', 'To find how long something takes, we count how many minutes the long hand moves.'),
-            q('Cả hai lúc đều nằm trong khoảng 7 giờ. Kim dài đi từ số 3 (15 phút) đến số 10 (50 phút).', 'Both times are in the 7 o’clock hour. The long hand goes from 3 (15 minutes) to 10 (50 minutes).'),
-            q('Nhảy theo mốc: từ 15 lên 30 là 15 phút. Từ 30 lên 50 là 20 phút.', 'Jump by landmarks: from 15 up to 30 is 15 minutes. From 30 up to 50 is 20 minutes.'),
-            q('Cộng lại: 15 + 20 = 35 phút. Hoặc lấy 50 − 15 = 35 phút.', 'Add them: 15 + 20 = 35 minutes. Or take 50 − 15 = 35 minutes.'),
-            q('Nếu qua mốc giờ, như từ 7 giờ 45 đến 8 giờ 10, thì từ 45 lên 60 là 15 phút, thêm 10 phút nữa là 25 phút.', 'If you pass the hour, like 7:45 to 8:10: from 45 up to 60 is 15 minutes, plus 10 more is 25 minutes.')
+          { type: 'chain', title: q('Vì sao 7 giờ 15 đến 7 giờ 50 là 35 phút?', 'Why is 7:15 to 7:50 exactly 35 minutes?'), items: [
+            { svg: picHowLong, alt: q('Đồng hồ 7 giờ 15 và đồng hồ 7 giờ 50, ở giữa là dấu hỏi: bao lâu?', 'A clock at 7:15 and a clock at 7:50, with a question mark between: how long?'),
+              text: q('Muốn biết bao lâu, đếm số phút kim dài đi được.', 'To find how long, count the minutes the long hand moves.') },
+            { svg: picSweep, alt: q('Một đồng hồ: phần tô tím từ số 3 (15 phút) đến số 10 (50 phút). Cả hai lúc đều trong giờ 7.', 'One clock: the purple part goes from 3 (15 minutes) to 10 (50 minutes). Both times are in the 7 o’clock hour.'),
+              text: q('Kim dài đi từ số 3 (15 phút) đến số 10 (50 phút).', 'The long hand goes from 3 (15 minutes) to 10 (50 minutes).') },
+            { svg: picJump, alt: q('Đường thẳng có mốc 15, 30, 50. Nhảy +15 từ 15 lên 30, rồi +20 từ 30 lên 50.', 'A line with marks 15, 30, 50. Jump +15 from 15 to 30, then +20 from 30 to 50.'),
+              text: q('Nhảy mốc: 15 lên 30 là 15 phút, 30 lên 50 là 20 phút.', 'Jump by landmarks: 15 to 30 is 15 minutes, 30 to 50 is 20 minutes.') },
+            { svg: picAdd, alt: q('15 + 20 = 35, hoặc 50 − 15 = 35.', '15 + 20 = 35, or 50 − 15 = 35.'),
+              text: q('Cộng lại: 15 + 20 = 35 phút. Hoặc 50 − 15 = 35.', 'Add them: 15 + 20 = 35 minutes. Or 50 − 15 = 35.') },
+            { svg: picPassHour, alt: q('Từ 7 giờ 45 nhảy +15 lên 8 giờ, rồi +10 lên 8 giờ 10. 15 + 10 = 25 phút.', 'From 7:45 jump +15 to 8:00, then +10 to 8:10. 15 + 10 = 25 minutes.'),
+              text: q('Qua giờ tròn: nhảy lên 8 giờ trước. 15 + 10 = 25 phút.', 'Passing the hour: jump to 8:00 first. 15 + 10 = 25 minutes.') }
           ] },
           { type: 'check', question: { id: 'c-dur', type: 'mcq',
-            prompt: q('Giờ ra chơi bắt đầu lúc 9 giờ 30 phút và hết lúc 9 giờ 50 phút. Ra chơi mấy phút?', 'Break starts at 9:30 and ends at 9:50. How many minutes is break?'),
+            prompt: q('Ra chơi từ 9 giờ 30 phút đến 9 giờ 50 phút. Ra chơi mấy phút?', 'Break is from 9:30 to 9:50. How many minutes is break?'),
             options: [
               { text: q('20 phút', '20 minutes'), correct: true, feedback: q('Đúng! Từ 30 lên 50 là 20 phút.', 'Yes! From 30 up to 50 is 20 minutes.') },
-              { text: q('80 phút', '80 minutes'), feedback: q('80 là 30 + 50. Ta không cộng hai lúc lại, mà đếm kim dài đi được bao xa.', '80 is 30 + 50. We do not add the two times. We count how far the long hand moves.') },
-              { text: q('50 phút', '50 minutes'), feedback: q('50 chỉ là số phút lúc hết giờ. Con còn phải trừ 30 phút lúc bắt đầu: 50 − 30.', '50 is only the minutes at the end. We must take away the minutes at the start: 50 − 30.') }
+              { text: q('80 phút', '80 minutes'), feedback: q('80 là 30 + 50. Không cộng hai lúc lại. Đếm xem kim dài đi bao xa.', '80 is 30 + 50. Do not add the two times. Count how far the long hand moves.') },
+              { text: q('50 phút', '50 minutes'), feedback: q('50 chỉ là phút lúc hết giờ. Phải bỏ phần lúc bắt đầu: 50 − 30.', '50 is only the minutes at the end. Take away the start: 50 − 30.') }
             ],
             explain: q('Muốn biết mất bao lâu, con đếm từ lúc bắt đầu đến lúc kết thúc.', 'Elapsed time: count from the start to the end.') } },
           { type: 'widget', widget: 'm3-clock/calendar' },
-          { type: 'chain', title: q('Hôm nay Thứ Hai. Vì sao 10 ngày nữa là Thứ Năm? (Thử trên lịch phía trên.)', 'Today is Monday. Why is it Thursday in 10 days? (Try it on the calendar above.)'), items: [
-            q('Một tuần có 7 ngày: Thứ Hai, Ba, Tư, Năm, Sáu, Bảy, Chủ nhật. Rồi lại về Thứ Hai.', 'A week has 7 days: Monday to Sunday. Then it is Monday again.'),
-            q('Sau 7 ngày ta gặp lại đúng thứ cũ. Thứ Hai thì 7 ngày nữa vẫn là Thứ Hai.', 'After 7 days we meet the same weekday. If today is Monday, in 7 days it is Monday again.'),
-            q('10 ngày là 1 tuần và 3 ngày. Đó là phép chia có dư: 10 : 7 = 1 (dư 3).', '10 days is 1 week and 3 days. That is division with a remainder: 10 ÷ 7 = 1 remainder 3.'),
-            q('Tuần đầy thì thứ không đổi. Con chỉ đếm thêm 3 ngày dư, là Thứ Ba, Thứ Tư, Thứ Năm.', 'Whole weeks do not change the weekday. Only count the 3 left over: Tuesday, Wednesday, Thursday.'),
-            q('Vậy 10 ngày nữa là Thứ Năm. Hôm nay không tính, vì ngày mai mới là 1 ngày nữa.', 'So in 10 days it is Thursday. Today does not count: tomorrow is 1 day later.')
+          { type: 'chain', title: q('Hôm nay Thứ Hai. Vì sao 10 ngày nữa là Thứ Năm?', 'Today is Monday. Why is it Thursday in 10 days?'), items: [
+            { svg: picWeek, alt: q('7 ô: Thứ Hai, Ba, Tư, Năm, Sáu, Bảy, Chủ nhật. Mũi tên từ Chủ nhật quay về Thứ Hai.', '7 boxes: Monday to Sunday. An arrow goes from Sunday back to Monday.'),
+              text: q('Một tuần có 7 ngày, rồi lại về Thứ Hai.', 'A week has 7 days, then it is Monday again.') },
+            { svg: picSeven, alt: q('8 ô từ Thứ Hai đến Thứ Hai tuần sau. Cách nhau 7 ngày.', '8 boxes from Monday to the next Monday. They are 7 days apart.'),
+              text: q('7 ngày nữa lại đúng thứ cũ: Thứ Hai.', '7 days later it is the same weekday: Monday.') },
+            { svg: picDiv7, alt: q('10 chấm: 7 chấm trong ô 1 tuần, 3 chấm dư. 10 : 7 = 1 (dư 3).', '10 dots: 7 dots in a 1-week box and 3 left over. 10 ÷ 7 = 1 remainder 3.'),
+              text: q('10 ngày là 1 tuần, dư 3 ngày.', '10 days is 1 week and 3 days left over.') },
+            { svg: picCount3, alt: q('Từ Thứ Hai nhảy 3 bước: Thứ Ba (1), Thứ Tư (2), Thứ Năm (3).', 'From Monday, 3 hops: Tuesday (1), Wednesday (2), Thursday (3).'),
+              text: q('Tuần đầy không đổi thứ. Chỉ đếm thêm 3 ngày: Ba, Tư, Năm.', 'Whole weeks keep the weekday. Just count 3 more: Tuesday, Wednesday, Thursday.') },
+            { svg: picToday, alt: q('Hôm nay Thứ Hai là ngày 0, ngày mai Thứ Ba là ngày 1. 10 ngày nữa là Thứ Năm.', 'Today, Monday, is day 0; tomorrow, Tuesday, is day 1. In 10 days it is Thursday.'),
+              text: q('Hôm nay không tính. Ngày mai mới là 1 ngày nữa.', 'Today does not count. Tomorrow is 1 day later.') }
           ] },
-          { type: 'callout', kind: 'tip', text: q('Tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày. Tháng 4, 6, 9, 11 có 30 ngày. Tháng 2 có 28 ngày, còn năm nhuận thì có 29 ngày. Năm nhuận thường cứ 4 năm có một lần, ví dụ năm 2028.', 'Months 1, 3, 5, 7, 8, 10 and 12 have 31 days. Months 4, 6, 9 and 11 have 30 days. February has 28 days, and 29 in a leap year. A leap year usually comes every 4 years, for example 2028.') }
+          { type: 'callout', kind: 'tip', text: q('Tháng 4, 6, 9, 11 có 30 ngày. Tháng 2 có 28 ngày, năm nhuận 29. Các tháng còn lại có 31 ngày. Năm nhuận thường 4 năm một lần, như 2028.', 'Months 4, 6, 9 and 11 have 30 days. February has 28 days, or 29 in a leap year. The other months have 31. A leap year usually comes every 4 years, like 2028.') },
+          { type: 'figure', svg: figMonths,
+            alt: q('Cột ngày của 12 tháng. Tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày. Tháng 4, 6, 9, 11 có 30 ngày. Tháng 2 có 28 hoặc 29 ngày.', 'Day bars for the 12 months. Months 1, 3, 5, 7, 8, 10, 12 have 31 days. Months 4, 6, 9, 11 have 30 days. February has 28 or 29 days.'),
+            caption: q('Mỗi tháng có bao nhiêu ngày.', 'How many days each month has.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ xem giờ và đọc lịch. Kim ngắn chỉ giờ, kim dài chỉ phút. Mỗi số là 5 phút, mỗi vạch là 1 phút. Kim giờ trượt chậm, nên 6 giờ 30 nằm giữa số 6 và 7. Buổi chiều cộng 12. Muốn biết bao lâu thì nhảy mốc. Về lịch, 1 tuần có 7 ngày, tháng có 30 hoặc 31 ngày, tháng 2 có 28 hoặc 29 ngày.', 'Diagram: telling the time and reading a calendar. Two hands: short for hours, long for minutes. Each number 5 minutes, each tick 1 minute. The hour hand creeps: 6:30 is between 6 and 7. Afternoon: add 12. How long: jump by landmarks. Calendar: 1 week is 7 days, months have 30 or 31 days, February has 28 or 29.'),
+          alt: q('Sơ đồ quanh chữ Giờ và Lịch. Đồng hồ 8 giờ 45: kim ngắn chỉ giờ, kim dài chỉ phút, mỗi số 5 phút. Đồng hồ 6 giờ 30: kim giờ ở giữa 6 và 7. Chiều cộng 12: 2 giờ chiều là 14:00. Nhảy mốc 15, 30, 50: 15 + 20 = 35 phút. Vòng 7 ngày: 10 : 7 = 1 dư 3.', 'A map around Time and Dates. A clock at 8:45: the short hand shows hours, the long hand minutes, each number is 5 minutes. A clock at 6:30: the hour hand is between 6 and 7. Afternoon adds 12: 2 p.m. is 14:00. Jumps 15, 30, 50: 15 + 20 = 35 minutes. A ring of 7 days: 10 ÷ 7 = 1 remainder 3.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          q('Kim ngắn chỉ giờ, kim dài chỉ phút. Mỗi số cách 5 phút, mỗi vạch nhỏ là 1 phút.', 'The short hand shows hours, the long hand minutes. Each number is 5 minutes, each small tick is 1 minute.'),
-          q('Kim ngắn trượt chậm. Lúc 6 giờ 30, kim ngắn nằm giữa số 6 và số 7. Chưa tới số 7 thì vẫn là 6 giờ.', 'The short hand creeps: at 6:30 it is between 6 and 7. Not at 7 yet means it is still 6 o’clock.'),
-          q('Buổi chiều và tối ta cộng 12. Vậy 2 giờ chiều là 14 giờ.', 'In the afternoon and evening we add 12: 2 p.m. is 14.'),
-          q('Muốn tính mất bao lâu, con nhảy mốc từ lúc bắt đầu đến lúc kết thúc. Từ 7 giờ 15 đến 7 giờ 50 là 35 phút.', 'Find elapsed time by jumping from the start to the end. 7:15 to 7:50 is 35 minutes.'),
-          q('Một tuần có 7 ngày. Tháng có 30 hoặc 31 ngày, tháng 2 có 28 hoặc 29 ngày. Muốn biết N ngày nữa là thứ mấy, chia N cho 7 rồi lấy số dư.', 'A week has 7 days. Months have 30 or 31 days, February 28 or 29. For N days later: divide N by 7 and use the remainder.')
+          { svg: picHands, alt: q('Đồng hồ 8 giờ 45. Kim ngắn màu cam chỉ giờ, kim dài màu xanh chỉ phút.', 'A clock at 8:45. The short orange hand shows hours, the long blue hand shows minutes.'),
+            text: q('Kim ngắn chỉ giờ, kim dài chỉ phút.', 'Short hand: hours. Long hand: minutes.') },
+          { svg: picFive, alt: q('Một phần từ số 12 đến số 1: 60 : 12 = 5 phút.', 'One part from 12 to 1: 60 ÷ 12 = 5 minutes.'),
+            text: q('Mỗi số là 5 phút.', 'Each number is 5 minutes.') },
+          { svg: picHalf, alt: q('Lúc 6 giờ 30, kim ngắn ở giữa số 6 và số 7.', 'At 6:30 the short hand is between 6 and 7.'),
+            text: q('Kim ngắn trượt dần, không nhảy.', 'The short hand slides, it does not jump.') },
+          { svg: picPlus12, alt: q('2 giờ chiều là 14:00. 2 + 12 = 14.', '2 p.m. is 14:00. 2 + 12 = 14.'),
+            text: q('Chiều, tối: cộng thêm 12.', 'Afternoon, evening: add 12.') },
+          { svg: picJump, alt: q('Nhảy mốc từ 15 lên 30 rồi lên 50: 15 + 20 = 35 phút.', 'Jump from 15 to 30, then to 50: 15 + 20 = 35 minutes.'),
+            text: q('Tính bao lâu: nhảy theo mốc.', 'How long? Jump by landmarks.') },
+          { svg: picDiv7, alt: q('10 ngày là 1 tuần và dư 3 ngày. 10 : 7 = 1 (dư 3).', '10 days is 1 week and 3 days. 10 ÷ 7 = 1 remainder 3.'),
+            text: q('N ngày nữa: chia N cho 7.', 'N days later: divide N by 7.') }
         ],
         links: [
-          { lesson: 'm3-mul-div', note: q('Tìm thứ sau N ngày là phép chia có dư. Chia N cho 7, số dư cho biết phải đếm thêm mấy ngày.', 'Finding the weekday N days later is division with a remainder: divide N by 7, and the remainder tells how many more days to count.') }
+          { lesson: 'm3-mul-div', note: q('Thứ sau N ngày: chia N cho 7, số dư là số ngày đếm thêm.', 'Weekday N days later: divide N by 7; the remainder is how many days to count on.') }
         ]
       },
 
@@ -325,7 +528,7 @@
       },
 
       apply: {
-        intro: q('Đồng hồ và lịch giúp con lo giờ đi học, giờ chơi, giờ xem phim. Mỗi lần, con hãy tự hỏi **kim nào chỉ gì, và có qua mốc giờ không?**', 'Clocks and calendars help with school time, play time and film time. Each time ask: **which hand shows what, and do we pass the hour?**'),
+        intro: q('Đồng hồ và lịch giúp con biết giờ học, giờ chơi, giờ xem phim. Mỗi lần hỏi: **kim nào chỉ gì, có qua giờ tròn không?**', 'Clocks and calendars help with school time, play time and film time. Each time ask: **which hand shows what, and do we pass the hour?**'),
         figure: { svg: figJump,
           alt: q('Đường thời gian từ 7 giờ 15 đến 7 giờ 50. Nhảy 15 phút đến 7 giờ 30, rồi nhảy 20 phút đến 7 giờ 50. Tổng 35 phút.', 'A timeline from 7:15 to 7:50. Jump 15 minutes to 7:30, then 20 minutes to 7:50. Total 35 minutes.'),
           caption: q('Nhảy theo mốc để tính bao lâu.', 'Jump by landmarks to find how long.') },
@@ -367,7 +570,7 @@
             ],
             explain: q('Tháng có 28 ngày là đúng 4 tuần, nên ngày 1 tháng sau cùng thứ với ngày 1 tháng này.', 'A 28-day month is exactly 4 weeks, so the 1st of next month is the same weekday as the 1st of this month.') }
         ],
-        mission: q('Tối nay con ghi giờ đi ngủ. Sáng mai ghi giờ thức dậy và giờ ra khỏi nhà đi học. Tính xem từ lúc thức dậy đến lúc ra khỏi nhà là bao nhiêu phút. Nhờ bố mẹ kiểm lại bằng đồng hồ kim thật. Sau đó, nhìn kim giờ vào lúc giờ rưỡi. Kim giờ nằm giữa hai số nào?', 'Tonight write down your bedtime. Tomorrow write down when you wake up and when you leave for school. Work out how many minutes pass from waking up to leaving. Ask a parent to check on a real analogue clock. Then look at the short hand at half past: which two numbers is it between?')
+        mission: q('Sáng mai, con ghi giờ thức dậy và giờ ra khỏi nhà đi học. Tính xem cách nhau mấy phút, rồi nhờ bố mẹ kiểm lại trên đồng hồ kim. Lúc nửa giờ, nhìn kim ngắn: nó nằm giữa hai số nào?', 'Tomorrow morning, write down when you wake up and when you leave for school. Work out how many minutes that is, then ask a parent to check on a real clock with hands. At half past, look at the short hand: which two numbers is it between?')
       },
 
       review: {

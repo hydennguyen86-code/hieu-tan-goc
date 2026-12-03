@@ -1,0 +1,87 @@
+# Hướng dẫn cho agent soạn bài (Claude, Codex, Qoder/Qwen, Gemini…)
+
+App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 3 và lớp 7, theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
+
+Đọc theo thứ tự này trước khi viết một dòng nào:
+1. `docs/SPEC.md` §3 (cấu trúc bài), §8 (quy ước nội dung), §21 (**hình trước, chữ sau**: bắt buộc).
+2. **Bài mẫu lớp 3:** `lessons/m3-mul-div/lesson.js` + `tests/m3-mul-div.test.js`.
+3. Bài cùng môn, cùng lớp đã chuyển sang kiểu hình (mọi bài trong `lessons/` hiện đều đã chuyển).
+
+## Định hướng của app
+
+- **Hình là chính, chữ chỉ là nhãn.** Trẻ (nhất là lớp 3) lười đọc khi màn hình nhiều chữ. Mỗi ý là một hình. Chữ dưới hình là một câu ngắn.
+- **Song ngữ là thế mạnh.** Mọi chữ đều có `{ vi, en }`. Bé tự chọn VI, VI+EN hoặc EN. Tiếng Việt viết trước, như bố mẹ nói với con. Tiếng Anh là bản dịch tự nhiên (A2 cho lớp 3, B1 cho lớp 7). Không để dấu tiếng Việt trong `en`.
+- **Chính xác là ràng buộc số 1.** Số đếm trong hình phải khớp với chữ. Góc ghi 50° thì phải vẽ đúng 50°. Không bịa số liệu, không bịa link video.
+- **Thưởng nhanh, phản hồi nhanh.** Mỗi câu đúng và mỗi bước xong đều được +1 Huy chương Vàng (`js/quick-gold.js`). Vì vậy câu hỏi nên ngắn, mỗi câu một ý.
+
+## Cách viết một bài theo kiểu hình
+
+Một **thẻ hình** có dạng `{ svg, alt: {vi,en}, text: {vi,en} }`:
+- `svg` là chuỗi SVG tự vẽ, khung chuẩn `viewBox="0 0 400 220"` (cao hơn nếu cần).
+- `alt` mô tả hình cho người không nhìn thấy.
+- `text` là câu ngắn hiện dưới hình.
+
+| Chỗ | Dùng gì | Giới hạn lớp 3 | Giới hạn lớp 7 |
+|---|---|---|---|
+| Bước 3, mỗi mắt xích `chain` | thẻ hình | ≤ 14 từ | ≤ 24 từ |
+| Bước 3, khối `text` | 1–2 câu, hoặc thay bằng `figure` | ≤ 20 từ | ≤ 40 từ |
+| Bước 3, `callout` | ngắn, giữ đủ số `myth` | ≤ 32 từ | ≤ 45 từ |
+| Bước 3, đề `check` | | ≤ 22 từ | ≤ 35 từ |
+| Bước 3, tổng số khối | | ≤ 14 | ≤ 14 |
+| Bước 4, `summary.figure` | sơ đồ hình: ý giữa + 3–5 ô, mỗi ô một hình + nhãn ≤ 5–6 từ | | |
+| Bước 4, `keyPoints` | 3–6 thẻ hình | ≤ 8 từ | ≤ 14 từ |
+
+`tests/visual-first.test.js` tự kiểm các giới hạn này cho mọi bài.
+
+### Bộ vẽ dùng chung (`js/svg.js`, gọi trong lesson.js)
+
+```js
+var T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow, heap = KL.svg.heap, onCircle = KL.svg.onCircle;
+card(inner, 220)                     // khung thẻ hình 400×220 nền nhạt
+T(200, 180, 'còn 1: dừng', '1 left: stop', { size: 20, weight: 800, fill: '#dc2626' })  // chữ song ngữ
+arrow(110, 100, 150, 100, '#64748b') // mũi tên thẳng
+heap(cx, cy, 12, function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#f472b6"/>'; })  // vẽ ĐÚNG 12 vật
+onCircle(cx, cy, r, 150)             // điểm trên đường tròn: kim đồng hồ, góc đo bằng độ
+```
+
+### Lỗi hay gặp (đã gặp thật khi chuyển 25 bài)
+
+1. **Chữ tiếng Anh đè lên hình.** Khi `vi ≠ en`, `T()` vẽ dòng tiếng Anh ngay dưới dòng tiếng Việt, thấp hơn khoảng một cỡ chữ. Phải chừa chỗ cho dòng này. Số và công thức nên viết giống nhau ở hai ngôn ngữ để chỉ ra một dòng.
+2. **Số trong hình không khớp chữ.** Ví dụ chữ ghi "3 túi, mỗi túi 4" mà hình vẽ 11 viên. Hãy viết test đếm, giống `tests/m3-mul-div.test.js` ("pictures draw exactly…").
+3. **Bước 3 quá 14 khối.** Đưa câu giải thích vào `caption` của hình, hoặc gộp hai hình. Không được bỏ ý.
+4. **Chữ trong hình quá nhỏ.** Lớp 3 cỡ chữ từ 18 trở lên, lớp 7 từ 16 trở lên, trong khung rộng 400.
+5. **Hình vẽ theo cảm tính.** Góc, tia sáng, kim đồng hồ phải tính bằng lượng giác (`onCircle`), không ước chừng.
+6. **Đổi nội dung đã kiểm định.** Không đổi id câu hỏi, đáp án đúng, đáp số, dung sai, widget, PhET, hay video đã có `verified`.
+
+## Quy trình bắt buộc trước khi giao bài
+
+```bash
+node tools/render-figures.js <id> both   # chụp mọi hình ở chế độ Việt + Anh -> scratchpad/renders/*.png
+node tools/render-figures.js <id> vi
+npm test                                 # cần Node; mọi test phải xanh
+```
+
+Mở **từng** ảnh PNG và tự hỏi:
+- Có chữ đè chữ, chữ đè hình hay tràn khung không?
+- Số đếm có khớp không?
+- Vật lý, hình học, hoá học có vẽ đúng không?
+- Bé 8 tuổi nhìn hình có hiểu ý mà không cần đọc chữ không?
+
+Bài sửa thì tăng `version` của bài lên 1.
+
+## Phân vai khi nhiều agent cùng làm
+
+- Mỗi agent chỉ sửa `lessons/<id của mình>/` và `tests/<id của mình>.test.js`. Không sửa `js/`, `css/`, `docs/`, `index.html`, `lessons/manifest.js` nếu không được giao.
+- **Một model viết, một model khác rà.** Người rà phải mở ảnh render ra xem, không chỉ đọc mã.
+- Báo cáo cuối gồm: đã đổi gì, kết quả test, và chỗ chưa chắc (một sự kiện, một hình, một câu tiếng Việt cần người bản ngữ đọc lại).
+- Không commit, không deploy nếu không được giao.
+
+## Tiếng Việt tự nhiên
+
+Chuẩn giọng văn, lỗi "văn dịch" và thuật ngữ SGK nằm ở `docs/VIET-STYLE.md`. Đọc trước khi viết bất kỳ câu tiếng Việt nào.
+
+Nếu được giao "sửa tiếng Việt cho tự nhiên":
+- Chỉ sửa trường `vi`.
+- Giữ nguyên nghĩa, số, đơn vị, thuật ngữ SGK và các dấu `**đậm**`.
+- Giữ trong giới hạn số từ ở bảng trên.
+- Sau đó chạy `npm test` và render lại hình nếu đã sửa chữ trong SVG.

@@ -337,3 +337,27 @@ Ràng buộc đã áp dụng: chữ bài học, câu hỏi, hình, widget nằm 
 | H28, H29 | Sửa: lời nhắn AI cho bé ở khoá riêng; bản dữ liệu hỏng được cất kèm dấu thời gian và trang Bố mẹ báo. |
 | Tên hồ sơ có dấu hiện ở chế độ EN | Từ chối: tên riêng, đúng thiết kế. |
 | 249 mục "Nhẹ" hình tĩnh cuộn trong khung ở 390 px | Từ chối: hành vi cố ý (mục 15). |
+
+## 21. Hình trước, chữ sau (định hướng từ 03/12/2026)
+
+Trẻ lớp 3 lười đọc khi màn hình nhiều chữ. Từ nay mọi bài mới và bài sửa đi theo hướng **hình là chính, chữ chỉ là nhãn**. Bài mẫu: `lessons/m3-mul-div` (phiên bản 3).
+
+**Thẻ hình** `{ text: Bi, svg: '<svg viewBox="0 0 400 220">…', alt: Bi }` dùng được ở hai chỗ:
+- mắt xích của khối `chain` (bước 3): mỗi mắt xích là một hình, chữ dưới hình là một câu ngắn;
+- `summary.keyPoints` (bước 4): khi MỌI ý chính đều có `svg`, app hiện thành lưới thẻ hình thay cho danh sách gạch đầu dòng.
+
+**Lớp 3 (bắt buộc, `tests/visual-first.test.js` kiểm tra các bài trong danh sách đã chuyển):**
+1. Mọi mắt xích `chain` là thẻ hình; chữ của mỗi mắt xích ≤ 14 từ tiếng Việt.
+2. Khối `text` ≤ 20 từ; `callout` ≤ 32 từ; câu hỏi kiểm tra (`check`) ≤ 22 từ phần đề.
+3. Ý chính: 3–6 thẻ hình, mỗi thẻ ≤ 8 từ.
+4. Sơ đồ tổng kết: mỗi ô là một HÌNH (đồ vật, số, phép tính) kèm nhãn ≤ 5 từ. Không viết câu trong sơ đồ.
+5. Chữ trong hình chủ yếu là số và phép tính; nhãn chữ ≤ 5 từ, cỡ ≥ 18 trong khung 400×220.
+6. Song ngữ là thế mạnh của app: mặc định vẫn Việt + Anh, bé tự chọn VI / VI+EN / EN (mỗi bé nhớ lựa chọn riêng). Lớp 3 thì bảng "Từ mới" gập lại.
+
+**Lớp 7 (bắt buộc như lớp 3, giới hạn rộng hơn):** mọi mắt xích `chain` là thẻ hình, chữ ≤ 24 từ; khối `text` ≤ 40 từ; `callout` ≤ 45 từ; đề `check` ≤ 35 từ; ý chính 3–6 thẻ hình, mỗi thẻ ≤ 14 từ; sơ đồ tổng kết là hình có nhãn ngắn (≤ 6 từ mỗi nhãn), được dùng ký hiệu, công thức, mũi tên, trục, đồ thị.
+
+**Soát hình bằng mắt (bắt buộc trước khi giao bài):** `node tools/render-figures.js <id> both` rồi xem từng ảnh PNG trong `scratchpad/renders/`. Ở chế độ Việt + Anh, `KL.svg.t` vẽ dòng tiếng Anh NGAY DƯỚI dòng tiếng Việt (cách ~1 cỡ chữ): phải chừa chỗ, không để chữ đè chữ hay đè hình, không tràn khung. Chạy thêm `vi` và `en` nếu nghi ngờ. Số đếm trong hình phải khớp số trong chữ.
+
+**Phạm vi chuyển đổi:** bước 3 (Vì sao) và bước 4 (Sơ đồ) là chính. Bước 1, 5, 6, 7 giữ nguyên nội dung, chỉ được rút gọn câu chữ quá dài; không đổi id câu hỏi, đáp án đúng, hay số liệu đã kiểm định.
+
+Chính xác vẫn là ràng buộc số 1: số trong hình phải đếm khớp (ví dụ 4 đĩa × 3 chấm = 12 chấm vẽ thật).

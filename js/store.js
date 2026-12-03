@@ -27,7 +27,7 @@
     (store.roster || DEFAULT_ROSTER).forEach(function (r) { profiles[r.id] = newProfile(r.id, r.name, r.grade, r.avatar || (r.grade === 3 ? 'star' : 'rocket')); });
     return {
       app: 'kid-learning', schema: SCHEMA, createdAt: nowIso(), updatedAt: nowIso(),
-      settings: { lang: 'both', activeProfile: null }, rivals: {},
+      settings: { lang: 'both', activeProfile: null, langBy: {} }, rivals: {},
       profiles: profiles
     };
   }
@@ -46,7 +46,7 @@
     var base = defaultState();
     var out = { app: 'kid-learning', schema: SCHEMA,
       createdAt: data.createdAt || base.createdAt, updatedAt: data.updatedAt || base.updatedAt,
-      settings: { lang: 'both', activeProfile: null }, profiles: {} };
+      settings: { lang: 'both', activeProfile: null, langBy: {} }, profiles: {} };
     var s = data.settings || {};
     if (['vi', 'both', 'en'].indexOf(s.lang) >= 0) out.settings.lang = s.lang;
     if (!data.profiles || typeof data.profiles !== 'object') throw new Error('missing profiles');
@@ -87,6 +87,10 @@
       out.profiles[pid] = dst;
     });
     if (s.activeProfile && out.profiles[s.activeProfile]) out.settings.activeProfile = s.activeProfile;
+    // Each learner keeps their own language mode (grade 3 starts with Vietnamese only: less to read).
+    if (s.langBy && typeof s.langBy === 'object') Object.keys(out.profiles).forEach(function (pid) {
+      if (['vi', 'both', 'en'].indexOf(s.langBy[pid]) >= 0) out.settings.langBy[pid] = s.langBy[pid];
+    });
     out.rivals = {};   // sibling contest codes imported from the other computer (never touches progress)
     if (data.rivals && typeof data.rivals === 'object') Object.keys(out.profiles).forEach(function (pid) { var r = data.rivals[pid]; if (r && typeof r.week === 'string' && typeof r.total === 'number' && r.raw) out.rivals[pid] = r; });
     return out;
@@ -169,7 +173,17 @@
       store.state.settings.activeProfile = store.state.profiles[id] ? id : null;
       store.save();
     },
-    setLang: function (lang) { store.state.settings.lang = lang; store.save(); },
+    setLang: function (lang) {
+      var settings = store.state.settings, p = store.active();
+      settings.lang = lang;
+      if (p) { settings.langBy = settings.langBy || {}; settings.langBy[p.id] = lang; }
+      store.save();
+    },
+    /** Language mode for a learner: their own last choice, else the device setting (bilingual by default). */
+    langFor: function (profile) {
+      var settings = store.state.settings, own = settings.langBy && profile && settings.langBy[profile.id];
+      return own || settings.lang;
+    },
 
     /** Lesson progress record for a profile (created on demand). */
     lessonRec: function (profile, lessonId) {

@@ -142,7 +142,7 @@
   var ui = KL.ui;
   var h = ui.h;
   var bi = ui.bi;
-  var GOLD = { vi: 'Huy chương Vàng', en: 'Gold medal' };
+  var GOLD = { vi: 'Cúp Vàng', en: 'Gold cup' };
   var DAILY = { vi: 'Mục tiêu hôm nay', en: 'Today’s goal' };
 
   function medalIcon(earned) {
@@ -150,10 +150,11 @@
   }
 
   function activityText(row) {
-    if (row.steps + row.reviews + row.lessons + row.answers === 0 && !row.medals.length) {
+    if (row.steps + row.reviews + row.lessons + row.answers + (row.quick || 0) === 0 && !row.medals.length) {
       return { vi: 'Chưa ghi nhận hoạt động học', en: 'No learning activity recorded' };
     }
     var vi = [], en = [];
+    if (row.quick) { vi.push(row.quick + ' huy chương'); en.push(row.quick + (row.quick === 1 ? ' medal' : ' medals')); }
     if (row.steps) { vi.push(row.steps + ' bước'); en.push(row.steps + (row.steps === 1 ? ' step' : ' steps')); }
     if (row.answers) { vi.push(row.answers + ' lượt trả lời'); en.push(row.answers + (row.answers === 1 ? ' answer' : ' answers')); }
     if (row.reviews) { vi.push(row.reviews + ' lượt ôn'); en.push(row.reviews + (row.reviews === 1 ? ' review' : ' reviews')); }
@@ -175,8 +176,8 @@
       h('div.gold-medal-track', { 'aria-hidden': 'true' }, Array.from({ length: target }, function (_, index) {
         return medalIcon(index < total);
       })),
-      bi(reached ? { vi: 'Đạt mục tiêu Huy chương Vàng hôm nay!', en: 'You reached today’s gold medal goal!' } :
-        { vi: 'Một Huy chương Vàng cho mỗi bài đạt mức Đã vững.', en: 'Earn one gold medal for each lesson you pass.' }, 'p')
+      bi(reached ? { vi: 'Đạt mục tiêu Cúp Vàng hôm nay!', en: 'You reached today’s gold cup goal!' } :
+        { vi: 'Mục tiêu Cúp Vàng: mỗi bài Đã vững được một cúp.', en: 'Gold cup goal: one cup for each lesson you pass.' }, 'p')
     ]);
   }
 
@@ -194,6 +195,7 @@
     for (var index = 0; index < HISTORY_DAYS; index++) {
       var day = KL.util.dayKey(date);
       var row = days[day] || counts();
+      row.quick = KL.quickGold ? KL.quickGold.countOn(profile, day) : 0;
       var target = goalFor(profile, day);
       rows.push(h('tr', { 'data-gold-day': day }, [
         h('th', { scope: 'row' }, dateCell(day, today)),
@@ -234,7 +236,7 @@
     return h('section.gold-parent-profile', { 'data-gold-profile': profile.id }, [
       h('div.gold-parent-heading', null, [
         h('h3', { text: profile.name }),
-        h('label.gold-target', null, [bi({ vi: 'Mục tiêu Vàng/ngày', en: 'Daily gold medal goal' }), select]),
+        h('label.gold-target', null, [bi({ vi: 'Mục tiêu Cúp/ngày', en: 'Daily gold cup goal' }), select]),
         status
       ]),
       tableHost
@@ -264,8 +266,8 @@
     var today = KL.util.dayKey(KL.now());
     var newToday = medals(profile)[params.id] === today;
     done.insertBefore(h('div.gold-finish', null, [medalIcon(true), bi(newToday ?
-      { vi: 'Con đã nhận Huy chương Vàng hôm nay!', en: 'You earned this gold medal today!' } :
-      { vi: 'Bài này đã có Huy chương Vàng.', en: 'You already earned a gold medal for this lesson.' }, 'strong')]), done.querySelector('.big-number-line'));
+      { vi: 'Con đã nhận Cúp Vàng hôm nay!', en: 'You earned this gold cup today!' } :
+      { vi: 'Bài này đã có Cúp Vàng.', en: 'You already earned a gold cup for this lesson.' }, 'strong')]), done.querySelector('.big-number-line'));
   };
 
   var showParent = views.parent;
@@ -274,7 +276,7 @@
     var page = main.querySelector('[data-view="parent"]');
     if (!page) return;
     var report = h('section.card.gold-parent', { 'data-view': 'gold-report' }, [
-      bi({ vi: 'Huy chương Vàng · 7 ngày gần nhất', en: 'Gold medals · last 7 days' }, 'h2'),
+      bi({ vi: 'Cúp Vàng và Huy chương Vàng · 7 ngày gần nhất', en: 'Gold cups and gold medals · last 7 days' }, 'h2'),
       store.profiles().map(parentProfile)
     ]);
     if (KL.goldSync && KL.goldSync.panel) {

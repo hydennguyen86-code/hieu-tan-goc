@@ -25,7 +25,7 @@
     function atom(cx, cy, sym, v, fill, stroke, down) {
       return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy + '" r="' + R + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
         '<text x="' + cx.toFixed(1) + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="17" font-weight="800" fill="' + INK + '">' + sym + '</text>' +
-        '<text x="' + cx.toFixed(1) + '" y="' + (down ? cy - R - 8 : cy + R + 20) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">' + ROMAN[v] + '</text>';
+        '<text x="' + cx.toFixed(1) + '" y="' + (down ? cy - R - 8 : cy + R + 20) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#475569">' + ROMAN[v] + '</text>';
     }
     var atoms = '';
     for (var i = 0; i < x; i++) { var ax = x0 + w * (i + 0.5) / x; tips(ax, yA, vA, true, tA); atoms += atom(ax, yA, symA, vA, '#ccfbf1', '#0f766e', true); }
@@ -50,40 +50,214 @@
     '</svg>';
 
   /* Figure 2 (practice): 2 C + 4 O is just two CO2 units */
-  var figTwo = '<svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="720" height="280" fill="#f8fafc"/>' +
+  var figTwo = '<svg viewBox="0 0 720 296" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="720" height="296" fill="#f8fafc"/>' +
     '<rect x="30" y="18" width="320" height="230" rx="16" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 6"/>' +
     '<rect x="370" y="18" width="320" height="230" rx="16" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 6"/>' +
     handsSvg('C', 4, 1, 'O', 2, 2, 60, 260, 78, 196) + handsSvg('C', 4, 1, 'O', 2, 2, 400, 260, 78, 196) +
     T(360, 272, 'Hai nhóm giống hệt nhau, mỗi nhóm 1 C và 2 O', 'Two identical units, each 1 C and 2 O', { size: 15, weight: 700, fill: '#5b21b6' }) +
     '</svg>';
 
-  /* Figure 3 (summary) */
-  var figMap = '<svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="760" height="520" fill="#f8fafc"/>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,96 L380,132"/><path d="M380,238 L380,262"/><path d="M300,300 L190,330"/><path d="M460,300 L570,330"/></g>' +
-    box(170, 10, 420, 86, '#ffffff', MUTED) +
-    T(380, 40, 'Từ bài Liên kết, số cặp electron dùng chung', 'From the Bonds lesson: shared electron pairs', { size: 16, weight: 800, fill: INK }) +
-    T(380, 76, 'H: 1 cặp · O: 2 · N: 3 · C: 4', 'H: 1 pair · O: 2 · N: 3 · C: 4', { size: 15, fill: INK }) +
-    box(170, 132, 420, 106, '#ccfbf1', '#0d9488') +
-    T(380, 164, 'HOÁ TRỊ = số "tay" của nguyên tử', 'VALENCE = number of "hands" of an atom', { size: 19, weight: 800, fill: '#134e4a' }) +
-    T(380, 210, 'số La Mã; quy ước H là I, O là II', 'Roman numerals; by convention H is I, O is II', { size: 15, fill: INK }) +
-    box(220, 262, 320, 56, '#fef3c7', '#b45309') +
-    T(380, 290, 'QUY TẮC: a × x = b × y', 'RULE: a × x = b × y', { size: 18, weight: 800, fill: '#78350f' }) +
-    box(10, 330, 360, 120, '#ffffff', MUTED) +
-    T(190, 358, 'Biết công thức → tìm hoá trị', 'Formula known → find valence', { size: 16, weight: 800, fill: INK }) +
-    T(190, 396, 'Fe₂O₃: O có 3 × II = 6 tay', 'Fe2O3: O has 3 × II = 6 hands', { size: 15, fill: INK }) +
-    T(190, 430, '6 tay chia 2 Fe → Fe hoá trị III', '6 hands over 2 Fe → Fe is III', { size: 15, fill: INK }) +
-    box(390, 330, 360, 120, '#ffffff', MUTED) +
-    T(570, 358, 'Biết hoá trị → lập công thức', 'Valences known → write formula', { size: 16, weight: 800, fill: INK }) +
-    T(570, 396, 'Al(III), O(II): cùng đạt 6 → Al₂O₃', 'Al(III), O(II): both reach 6 → Al2O3', { size: 15, fill: INK }) +
-    T(570, 430, 'luôn tối giản (CO₂, không C₂O₄)', 'always simplest: CO2, not C2O4', { size: 15, fill: RED, weight: 700 }) +
-    T(380, 480, '% khối lượng = KL nguyên tử × số nguyên tử ÷ KL phân tử × 100%', '% by mass = atomic mass × atoms ÷ molecular mass × 100%', { size: 15, weight: 700, fill: INK }) +
-    '</svg>';
+  /* ---- Picture kit: small cards for the why chains, key points and the summary map ---- */
+  var TEAL = '#0f766e', BRED = '#b91c1c', PURPLE = '#7c3aed', ORANGE = '#c2410c', BLUE = '#2563eb';
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  /** One-line label (same in both languages: symbols, formulas, numbers) */
+  function L(x, y, s, fill, size) { return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="middle" font-size="' + (size || 18) + '" font-weight="800" fill="' + (fill || INK) + '">' + s + '</text>'; }
+  function seg(x1, y1, x2, y2, col, sw, dash) {
+    return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + col + '" stroke-width="' + (sw || 3) + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+  }
+  var STY = { H: ['#e0f2fe', '#0369a1'], O: ['#fee2e2', BRED], A: ['#ccfbf1', TEAL] };
+  function atomC(cx, cy, sym, r, kind, fs) {
+    var c = STY[kind || (sym === 'O' ? 'O' : sym === 'H' ? 'H' : 'A')]; fs = fs || Math.max(16, Math.round(r * 0.8));
+    return '<circle cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + r + '" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="3"/>' + L(cx, cy + fs * 0.35, sym, INK, fs);
+  }
+  /** A free hand: a short arm with a round "hand" at its end, pointing at angle deg (maths convention, y up) */
+  function hand(cx, cy, r, deg, col) {
+    var a = polar(cx, cy, r, deg), b = polar(cx, cy, r + 20, deg);
+    return seg(a.x, a.y, b.x, b.y, col, 4) + '<circle cx="' + r1(b.x) + '" cy="' + r1(b.y) + '" r="5" fill="' + col + '"/>';
+  }
+  /** n handshakes (parallel green lines) between atom centres p and q; drawn before the atoms */
+  function bond(p, q, n, col) {
+    var dx = q.x - p.x, dy = q.y - p.y, len = Math.sqrt(dx * dx + dy * dy), nx = -dy / len, ny = dx / len, s = '';
+    for (var k = 0; k < (n || 1); k++) { var f = (k - ((n || 1) - 1) / 2) * 9; s += seg(p.x + nx * f, p.y + ny * f, q.x + nx * f, q.y + ny * f, col || GREEN, 4); }
+    return s;
+  }
+  function tick(x, y, col) { return '<path d="M' + (x - 11) + ',' + y + ' l8,9 l15,-18" fill="none" stroke="' + (col || GREEN) + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function cross(x, y, col) { return seg(x - 9, y - 9, x + 9, y + 9, col || RED, 5) + seg(x + 9, y - 9, x - 9, y + 9, col || RED, 5); }
+  function arrow(x1, y1, x2, y2, col) {
+    var a = Math.atan2(y2 - y1, x2 - x1), h = 11;
+    return seg(x1, y1, x2, y2, col || MUTED, 4) + '<path d="M' + r1(x2) + ',' + r1(y2) + ' L' + r1(x2 - h * Math.cos(a - 0.45)) + ',' + r1(y2 - h * Math.sin(a - 0.45)) + ' L' + r1(x2 - h * Math.cos(a + 0.45)) + ',' + r1(y2 - h * Math.sin(a + 0.45)) + ' z" fill="' + (col || MUTED) + '"/>';
+  }
+  /** Outer shell with electron dots (filled) and dashed empty places (missing), then an arrow to the atom with its hands */
+  function shellCard(sym, kind, slots, filled, needVi, needEn, hands, roman) {
+    var s = '<circle cx="100" cy="100" r="46" fill="none" stroke="#94a3b8" stroke-width="2"/>' + atomC(100, 100, sym, 20, kind);
+    slots.forEach(function (deg, i) {
+      var p = polar(100, 100, 46, deg);
+      s += i < filled ? '<circle cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="6" fill="' + BLUE + '"/>' :
+        '<circle cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="7" fill="#fff" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="3 3"/>';
+    });
+    s += T(100, 180, needVi, needEn, { size: 17, weight: 800, fill: INK });
+    s += arrow(165, 100, 220, 100);
+    hands.forEach(function (deg) { s += hand(290, 100, 26, deg, GREEN); });
+    s += atomC(290, 100, sym, 26, kind);
+    s += T(295, 180, 'hoá trị ' + roman, 'valence ' + roman, { size: 20, weight: 800, fill: TEAL });
+    return pic(s);
+  }
+
+  /* chain 1: where valence comes from */
+  var picH = shellCard('H', 'H', [180, 0], 1, '1 electron, thiếu 1', '1 electron, needs 1', [0], 'I');
+  var picO = shellCard('O', 'O', [90, 135, 180, 225, 270, 0, 45, 315], 6, '6 electron, thiếu 2', '6 electrons, needs 2', [45, -45], 'II');
+  var picNC = (function () {
+    var s = '', N = { x: 100, y: 100 }, C = { x: 300, y: 100 };
+    [90, 210, 330].forEach(function (d) { var h = polar(N.x, N.y, 62, d); s += bond(N, h) + atomC(h.x, h.y, 'H', 17); });
+    [90, 0, 180, 270].forEach(function (d) { var h = polar(C.x, C.y, 58, d); s += bond(C, h) + atomC(h.x, h.y, 'H', 17); });
+    s += atomC(N.x, N.y, 'N', 24) + atomC(C.x, C.y, 'C', 24);
+    s += T(100, 212, 'NH₃: N là III', 'NH₃: N is III', { size: 18, weight: 800, fill: TEAL }) + T(300, 212, 'CH₄: C là IV', 'CH₄: C is IV', { size: 18, weight: 800, fill: TEAL });
+    return pic(s, 240);
+  })();
+  var picPairs = (function () {
+    var O = { x: 200, y: 92 }, H1 = { x: 100, y: 152 }, H2 = { x: 300, y: 152 }, s = '';
+    [H1, H2].forEach(function (h) {
+      s += seg(O.x, O.y, h.x, h.y, '#94a3b8', 3);
+      var m = { x: (O.x + h.x) / 2, y: (O.y + h.y) / 2 };
+      s += '<circle cx="' + r1(m.x) + '" cy="' + r1(m.y) + '" r="15" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' +
+        '<circle cx="' + r1(m.x - 5) + '" cy="' + r1(m.y) + '" r="4" fill="' + BLUE + '"/><circle cx="' + r1(m.x + 5) + '" cy="' + r1(m.y) + '" r="4" fill="' + BLUE + '"/>';
+    });
+    s += atomC(O.x, O.y, 'O', 24) + atomC(H1.x, H1.y, 'H', 20) + atomC(H2.x, H2.y, 'H', 20);
+    s += T(200, 34, 'O: 2 cặp chung → II', 'O: 2 shared pairs → II', { size: 18, weight: 800, fill: TEAL });
+    s += T(100, 204, 'H: 1 cặp → I', 'H: 1 pair → I', { size: 17, weight: 800, fill: TEAL });
+    s += T(300, 204, '1 cặp = 1 tay', '1 pair = 1 hand', { size: 17, weight: 800, fill: GREEN });
+    return pic(s, 235);
+  })();
+  var picRef = (function () {
+    var s = T(200, 32, 'Mốc: H là I, O là II', 'Reference: H is I, O is II', { size: 18, weight: 800, fill: PURPLE });
+    var O = { x: 100, y: 108 }, Ha = { x: 50, y: 148 }, Hb = { x: 150, y: 148 };
+    s += bond(O, Ha) + bond(O, Hb) + atomC(O.x, O.y, 'O', 22) + atomC(Ha.x, Ha.y, 'H', 17) + atomC(Hb.x, Hb.y, 'H', 17);
+    var C = { x: 300, y: 115 }, O1 = { x: 238, y: 115 }, O2 = { x: 362, y: 115 };
+    s += bond(C, O1, 2) + bond(C, O2, 2) + atomC(C.x, C.y, 'C', 22) + atomC(O1.x, O1.y, 'O', 20) + atomC(O2.x, O2.y, 'O', 20);
+    s += T(100, 196, 'O nối 2 H → II', 'O joins 2 H → II', { size: 17, weight: 800, fill: TEAL });
+    s += T(300, 196, 'C: 2 O × 2 → IV', 'C: 2 O × 2 → IV', { size: 17, weight: 800, fill: TEAL });
+    return pic(s, 230);
+  })();
+
+  /* chain 2: the valence rule */
+  var picNoFree = (function () {
+    var s = L(90, 42, 'HO', RED, 24) + cross(135, 34) + L(290, 42, 'H₂O', GREEN, 24) + tick(342, 34);
+    var O = { x: 125, y: 112 }, H = { x: 60, y: 112 };
+    s += bond(O, H) + hand(O.x, O.y, 24, -50, RED) + atomC(O.x, O.y, 'O', 24) + atomC(H.x, H.y, 'H', 18);
+    var O2 = { x: 300, y: 98 }, Ha = { x: 248, y: 145 }, Hb = { x: 352, y: 145 };
+    s += bond(O2, Ha) + bond(O2, Hb) + atomC(O2.x, O2.y, 'O', 24) + atomC(Ha.x, Ha.y, 'H', 18) + atomC(Hb.x, Hb.y, 'H', 18);
+    s += T(95, 192, 'thừa 1 tay', '1 free hand', { size: 18, weight: 800, fill: RED }) + T(300, 192, 'vừa khít', 'fits exactly', { size: 18, weight: 800, fill: GREEN });
+    return pic(s);
+  })();
+  var picTotals = pic(handsSvg('H', 1, 2, 'O', 2, 1, 20, 200, 60, 165) +
+    L(300, 58, 'a × x', TEAL, 22) + T(300, 90, '2 × I = 2 tay', '2 × I = 2 hands', { size: 17, weight: 800, fill: INK }) +
+    L(300, 160, 'b × y', BRED, 22) + T(300, 192, '1 × II = 2 tay', '1 × II = 2 hands', { size: 17, weight: 800, fill: INK }), 230);
+  function balance(cx, top, half, la, lb, sc) {
+    sc = sc || 1;
+    var s = seg(cx - half, top, cx + half, top, INK, 5) + '<path d="M' + cx + ',' + (top + 2) + ' L' + (cx - 20 * sc) + ',' + (top + 40 * sc) + ' L' + (cx + 20 * sc) + ',' + (top + 40 * sc) + ' z" fill="' + INK + '"/>';
+    [[cx - half, la, TEAL], [cx + half, lb, BRED]].forEach(function (p) {
+      var x = p[0], py = top + 60 * sc, w = 48 * sc;
+      s += seg(x, top, x - w, py, '#64748b', 2.5) + seg(x, top, x + w, py, '#64748b', 2.5) +
+        '<path d="M' + (x - w - 6) + ',' + py + ' Q' + x + ',' + (py + 34 * sc) + ' ' + (x + w + 6) + ',' + py + ' z" fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5"/>' +
+        L(x, py - 8 * sc, p[1], p[2], Math.round(22 * sc));
+    });
+    return s;
+  }
+  var picBalance = pic(balance(200, 62, 120, 'a × x', 'b × y') + L(200, 150, '=', INK, 40) +
+    T(80, 182, 'tay của A', 'hands of A', { size: 17, weight: 800, fill: TEAL }) + T(320, 182, 'tay của B', 'hands of B', { size: 17, weight: 800, fill: BRED }));
+  var picMeet6 = (function () {
+    var X = function (v) { return 100 + 36 * v; }, s = '';
+    function line(y, step, col, sym, rom, n) {
+      var o = seg(X(0) - 6, y, X(6) + 16, y, INK, 3);
+      for (var v = 0; v <= 6; v++) o += seg(X(v), y - 6, X(v), y + 6, INK, 2.5) + L(X(v), y + 24, String(v), MUTED, 16);
+      for (var k = 0; k < 6; k += step) o += '<path d="M' + X(k) + ',' + (y - 4) + ' Q' + r1((X(k) + X(k + step)) / 2) + ',' + (y - 44) + ' ' + X(k + step) + ',' + (y - 4) + '" fill="none" stroke="' + col + '" stroke-width="3.5"/>';
+      return o + L(48, y - 4, sym, col, 22) + L(48, y + 18, rom, col, 17) + L(364, y + 6, n, col, 20);
+    }
+    s += line(76, 3, TEAL, 'Al', 'III', '2 Al') + line(162, 2, BRED, 'O', 'II', '3 O');
+    s += seg(X(6), 108, X(6), 156, GREEN, 3, '6 5') + '<circle cx="' + X(6) + '" cy="76" r="7" fill="' + GREEN + '"/><circle cx="' + X(6) + '" cy="162" r="7" fill="' + GREEN + '"/>';
+    s += L(200, 222, '→ Al₂O₃', GREEN, 24);
+    return pic(s, 240);
+  })();
+  function oco(cx, cy) {
+    var C = { x: cx, y: cy }, O1 = { x: cx - 58, y: cy }, O2 = { x: cx + 58, y: cy };
+    return bond(C, O1, 2) + bond(C, O2, 2) + atomC(C.x, C.y, 'C', 20) + atomC(O1.x, O1.y, 'O', 19) + atomC(O2.x, O2.y, 'O', 19);
+  }
+  var picCO2 = (function () {
+    var s = '';
+    [62, 128].forEach(function (y) {
+      s += '<rect x="128" y="' + (y - 29) + '" width="204" height="58" rx="12" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' + oco(230, y) + L(368, y + 6, 'CO₂', PURPLE, 18);
+    });
+    s += L(62, 102, 'C₂O₄', RED, 22) + seg(28, 95, 96, 95, RED, 3);
+    s += T(200, 198, 'tối giản: CO₂', 'simplest: CO₂', { size: 20, weight: 800, fill: GREEN });
+    return pic(s, 235);
+  })();
+
+  /* key points */
+  var picFormula = pic(L(150, 108, 'H', INK, 64) + L(190, 124, '2', ORANGE, 38) + L(244, 108, 'O', INK, 64) +
+    arrow(186, 134, 140, 158, ORANGE) + arrow(248, 124, 290, 158, MUTED) +
+    T(112, 186, '2 nguyên tử H', '2 H atoms', { size: 17, weight: 800, fill: ORANGE }) +
+    T(300, 186, 'chỉ số 1 không viết', 'a 1 is not written', { size: 17, weight: 800, fill: MUTED }));
+  var picFe = pic(L(100, 30, 'FeO', INK, 22) + L(290, 30, 'Fe₂O₃', INK, 22) +
+    handsSvg('Fe', 2, 1, 'O', 2, 1, 30, 140, 84, 200) + handsSvg('Fe', 3, 2, 'O', 2, 3, 190, 200, 84, 200) +
+    seg(180, 50, 180, 240, '#cbd5e1', 2), 262);
+  var picPercent = (function () {
+    var x0 = 50, W = 300, wc = r1(W * 12 / 44), s = L(200, 34, 'CO₂ = 12 + 2 × 16 = 44 amu', INK, 19);
+    s += atomC(150, 76, 'C', 17) + atomC(200, 76, 'O', 17) + atomC(250, 76, 'O', 17);
+    s += '<rect x="' + x0 + '" y="112" width="' + wc + '" height="44" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="2.5"/>' +
+      '<rect x="' + (x0 + wc) + '" y="112" width="' + r1(W - wc) + '" height="44" fill="#fee2e2" stroke="' + BRED + '" stroke-width="2.5"/>' +
+      L(x0 + wc / 2, 141, 'C 12', TEAL, 17) + L(x0 + wc + (W - wc) / 2, 141, 'O 32', BRED, 17);
+    s += T(x0 + wc / 2, 184, '27,3%', '27.3%', { size: 20, weight: 800, fill: TEAL }) + T(x0 + wc + (W - wc) / 2, 184, '72,7%', '72.7%', { size: 20, weight: 800, fill: BRED });
+    return pic(s, 230);
+  })();
+
+  /* Summary map: valence in the middle, five branches, each a small drawing and a short label */
+  var figMap = (function () {
+    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
+    function cell(x, y, w, h, stroke, vi, en) {
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' +
+        T(x + w / 2, y + h - 30, vi, en, { size: 17, weight: 800, fill: stroke });
+    }
+    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,106 L380,120"/><path d="M270,200 L250,150"/><path d="M490,200 L510,150"/>' +
+      '<path d="M300,320 L250,370"/><path d="M460,320 L510,370"/><path d="M380,320 L380,370"/></g>';
+    /* top: from the last lesson */
+    s += '<rect x="270" y="8" width="220" height="98" rx="16" fill="#fff" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+      T(380, 34, '1 cặp electron chung', '1 shared electron pair', { size: 17, weight: 800, fill: INK }) + T(380, 76, '= 1 cái tay', '= 1 hand', { size: 18, weight: 800, fill: GREEN });
+    /* centre */
+    s += '<rect x="270" y="120" width="220" height="200" rx="20" fill="#ccfbf1" stroke="#0d9488" stroke-width="4"/>' +
+      T(380, 156, 'HOÁ TRỊ', 'VALENCE', { size: 26, weight: 800, fill: '#134e4a' }) + T(380, 210, '= số tay', '= number of hands', { size: 19, weight: 800, fill: INK }) +
+      hand(380, 270, 22, 30, GREEN) + hand(380, 270, 22, 150, GREEN) + atomC(380, 270, 'O', 22) + L(430, 300, 'II', TEAL, 20);
+    /* top left: references */
+    s += cell(10, 10, 240, 200, '#0369a1', 'H là I, O là II', 'H is I, O is II') +
+      hand(80, 80, 22, 0, GREEN) + atomC(80, 80, 'H', 22) + L(80, 135, 'I', TEAL, 22) +
+      hand(180, 80, 22, 45, GREEN) + hand(180, 80, 22, -45, GREEN) + atomC(180, 80, 'O', 22) + L(180, 135, 'II', TEAL, 22);
+    /* top right: rule */
+    s += cell(510, 10, 240, 200, '#b45309', 'Không tay nào thừa', 'No free hand') +
+      balance(630, 44, 70, 'a × x', 'b × y', 0.75) + L(630, 132, '=', INK, 30);
+    /* bottom left: valences to formula */
+    s += cell(10, 350, 240, 200, '#0f766e', 'Hoá trị → công thức', 'Valences → formula') +
+      L(130, 384, 'Al(III) + O(II)', INK, 18) + L(130, 414, '3 × 2 = 2 × 3 = 6', TEAL, 17) + L(130, 448, '→ Al₂O₃', GREEN, 24) +
+      T(130, 476, 'CO₂, không C₂O₄', 'CO₂, not C₂O₄', { size: 16, weight: 800, fill: RED });
+    /* bottom right: formula to valence */
+    s += cell(510, 350, 240, 200, '#7c3aed', 'Công thức → hoá trị', 'Formula → valence') +
+      L(630, 392, 'Fe₂O₃', INK, 24) + T(630, 428, 'O: 3 × II = 6 tay', 'O: 3 × II = 6 hands', { size: 17, weight: 800, fill: BRED }) +
+      L(630, 482, 'Fe: 6 ÷ 2 = III', TEAL, 19);
+    /* bottom middle: percentage by mass */
+    var wc = r1(180 * 12 / 44);
+    s += cell(270, 370, 220, 180, '#475569', '% theo khối lượng', '% by mass') +
+      L(380, 402, 'CO₂ = 44 amu', INK, 18) +
+      '<rect x="290" y="416" width="' + wc + '" height="30" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="2"/>' +
+      '<rect x="' + (290 + wc) + '" y="416" width="' + r1(180 - wc) + '" height="30" fill="#fee2e2" stroke="' + BRED + '" stroke-width="2"/>' +
+      L(290 + wc / 2, 437, 'C', TEAL, 16) + L(290 + wc + (180 - wc) / 2, 437, 'O', BRED, 16) +
+      T(290 + wc / 2, 470, '27,3%', '27.3%', { size: 16, weight: 800, fill: TEAL }) + T(290 + wc + (180 - wc) / 2, 470, '72,7%', '72.7%', { size: 16, weight: 800, fill: BRED });
+    return s + '</svg>';
+  })();
+
 
   KL.registerLesson({
     id: 'c7-valence',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Vì sao nước là H₂O mà không phải HO hay H₃O? Mỗi nguyên tử có một số "tay" nhất định, và trong hợp chất không tay nào được để thừa.', en: 'Why is water H₂O and not HO or H₃O? Each atom has a set number of "hands", and in a compound no hand is left free.' },
 
@@ -142,13 +316,18 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Ở bài trước con đã thấy, trong H₂O oxygen dùng chung 2 cặp electron (mỗi cặp với một H), còn mỗi hydrogen dùng chung 1 cặp. Số cặp mà một nguyên tử dùng chung cho biết nó nối được với bao nhiêu nguyên tử H. Con số ấy có tên riêng là **hoá trị**.', en: 'Recall the last lesson: in H₂O, oxygen shares 2 electron pairs (one with each H), while each hydrogen shares 1 pair. "How many pairs an atom shares" tells how many H atoms it can bond with. That number has a name: **valence**.' } },
+          { type: 'text', text: { vi: 'Nhắc lại bài trước: trong H₂O, oxygen dùng chung 2 cặp electron, mỗi hydrogen dùng chung 1 cặp. Số cặp một nguyên tử dùng chung cho biết nó nối được với mấy H. Con số ấy gọi là **hoá trị**.', en: 'Recall the last lesson: in H₂O, oxygen shares 2 electron pairs and each hydrogen shares 1. The number of pairs an atom shares tells how many H atoms it can join. That number is called **valence**.' } },
           { type: 'chain', title: { vi: 'Hoá trị từ đâu mà ra?', en: 'Where does valence come from?' }, items: [
-            { vi: 'H có 1 electron, thiếu 1 để đủ 2 nên dùng chung 1 cặp. Hoá trị của H là **I**.', en: 'H has 1 electron and lacks 1 to reach 2: it shares 1 pair. The valence of H is **I**.' },
-            { vi: 'O có 6 electron lớp ngoài, thiếu 2 nên dùng chung 2 cặp. Hoá trị của O là **II**.', en: 'O has 6 outer electrons and lacks 2: it shares 2 pairs. The valence of O is **II**.' },
-            { vi: 'N thiếu 3 nên trong NH₃ có hoá trị **III**; C thiếu 4 nên trong CH₄ và CO₂ có hoá trị **IV**.', en: 'N lacks 3, so in NH₃ its valence is **III**; C lacks 4, so in CH₄ and CO₂ its valence is **IV**.' },
-            { vi: 'Vậy trong chất cộng hoá trị, **hoá trị = số cặp electron nguyên tử đó dùng chung** với nguyên tử khác. Hoá trị là con số chỉ khả năng liên kết, viết bằng số La Mã.', en: 'So: in a covalent substance, **valence = the number of electron pairs the atom shares** with other atoms. It is a number for bonding power, written in Roman numerals.' },
-            { vi: 'Người ta lấy H làm mốc và quy ước hoá trị của H là I, của O là II. Một nguyên tử nối được với bao nhiêu nguyên tử H thì hoá trị bằng bấy nhiêu. Nếu nó nối với O thì mỗi nguyên tử O tính là 2 tay.', en: 'Chemists use H as the reference (I by convention) and O (II). However many H atoms one atom can join, that is its valence. If it joins O instead, each O atom counts as 2.' }
+            { svg: picH, alt: { vi: 'Lớp electron của H có 1 electron và 1 chỗ trống. Mũi tên chỉ sang nguyên tử H có 1 tay: hoá trị I.', en: 'The H shell has 1 electron and 1 empty place. An arrow points to an H atom with 1 hand: valence I.' },
+              text: { vi: 'H có 1 electron, thiếu 1 để đủ 2 nên dùng chung 1 cặp. Hoá trị của H là **I**.', en: 'H has 1 electron and lacks 1 to reach 2: it shares 1 pair. The valence of H is **I**.' } },
+            { svg: picO, alt: { vi: 'Lớp ngoài của O có 6 electron và 2 chỗ trống. Mũi tên chỉ sang nguyên tử O có 2 tay: hoá trị II.', en: 'The outer shell of O has 6 electrons and 2 empty places. An arrow points to an O atom with 2 hands: valence II.' },
+              text: { vi: 'O có 6 electron lớp ngoài, thiếu 2 nên dùng chung 2 cặp. Hoá trị của O là **II**.', en: 'O has 6 outer electrons and lacks 2: it shares 2 pairs. The valence of O is **II**.' } },
+            { svg: picNC, alt: { vi: 'Phân tử NH₃: N nối 3 H. Phân tử CH₄: C nối 4 H.', en: 'NH₃: N joins 3 H. CH₄: C joins 4 H.' },
+              text: { vi: 'N thiếu 3 nên trong NH₃ có hoá trị **III**; C thiếu 4 nên trong CH₄ và CO₂ có hoá trị **IV**.', en: 'N lacks 3, so in NH₃ its valence is **III**; C lacks 4, so in CH₄ and CO₂ its valence is **IV**.' } },
+            { svg: picPairs, alt: { vi: 'Phân tử H₂O: giữa O và mỗi H có một cặp 2 electron dùng chung. O có 2 cặp nên hoá trị II, mỗi H có 1 cặp nên hoá trị I.', en: 'H₂O: between O and each H is one shared pair of 2 electrons. O has 2 pairs, so valence II; each H has 1 pair, so valence I.' },
+              text: { vi: 'Vậy: trong chất cộng hoá trị, **hoá trị = số cặp electron dùng chung**, viết bằng số La Mã.', en: 'So, in a covalent substance, **valence = the number of shared electron pairs**, written in Roman numerals.' } },
+            { svg: picRef, alt: { vi: 'Mốc H là I, O là II. Bên trái: O nối 2 H nên O hoá trị II. Bên phải: C nối 2 O, mỗi O tính 2, nên C hoá trị IV.', en: 'Reference: H is I, O is II. Left: O joins 2 H, so O is II. Right: C joins 2 O, each O counts as 2, so C is IV.' },
+              text: { vi: 'Mốc: H là I, O là II. Nguyên tử nối được mấy H thì hoá trị bấy nhiêu; mỗi O tính là 2.', en: 'Reference: H is I, O is II. However many H an atom joins, that is its valence; each O counts as 2.' } }
           ] },
           { type: 'check', question: { id: 'c-ph3', type: 'mcq',
             prompt: { vi: 'Phosphine có công thức PH₃: một nguyên tử P liên kết với ba nguyên tử H. Hoá trị của P trong chất này là bao nhiêu?', en: 'Phosphine has the formula PH₃: one P atom bonded to three H atoms. What is the valence of P in it?' },
@@ -158,13 +337,18 @@
               { text: { vi: 'V, vì P có 5 electron lớp ngoài', en: 'V, because P has 5 outer electrons' }, feedback: { vi: 'Hoá trị đếm số cặp **dùng chung**, không phải số electron lớp ngoài. Ở đây P dùng chung 3 cặp, mỗi cặp với một H.', en: 'Valence counts SHARED pairs, not outer electrons. Here P shares 3 pairs, one with each H.' } }
             ],
             explain: { vi: 'Trong hợp chất với hydrogen, hoá trị của nguyên tố bằng số nguyên tử H mà một nguyên tử của nó giữ.', en: 'In a compound with hydrogen, an element\'s valence equals the number of H atoms one of its atoms holds.' } } },
-          { type: 'callout', kind: 'model', text: { vi: 'Trong mô hình "tay nắm tay", mỗi cái nắm tay giữa hai nguyên tử là một cặp electron dùng chung. Với hợp chất ion như Al₂O₃ thì không có cặp dùng chung nào, và "tay" chỉ là **cách đếm quy ước** (Al cho 3 electron nên tính III, O nhận 2 nên tính II). Ngay với chất cộng hoá trị, đếm tay cũng chỉ là quy ước, vì phân tử như CO có liên kết phức tạp hơn, lớp trên con sẽ học.', en: 'The "hands" model: each handshake is one shared electron pair. Ionic compounds such as Al₂O₃ have no shared pairs; there a "hand" is only a **counting convention** (Al gives 3 electrons so it counts as III, O takes 2 so it counts as II). Even for covalent substances the counting is a convention: a molecule like CO has more complex bonding, which you will meet in later grades.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Mỗi cái nắm tay là một cặp electron dùng chung. Hợp chất ion như Al₂O₃ không có cặp chung: "tay" chỉ là **cách đếm quy ước** (Al cho 3 electron, O nhận 2). Ngay phân tử CO cũng phức tạp hơn mô hình này.', en: 'Each handshake is one shared electron pair. Ionic compounds such as Al₂O₃ have no shared pairs: there a "hand" is only a **counting convention** (Al gives 3 electrons, O takes 2). Even the CO molecule is more complex than this model.' } },
           { type: 'chain', title: { vi: 'Quy tắc hoá trị: chỉ là đếm tay', en: 'The valence rule: just counting hands' }, items: [
-            { vi: 'Trong một hợp chất gồm hai nguyên tố A và B, không tay nào được để trống: mỗi tay của A phải nắm một tay của B.', en: 'In a compound of just two elements A and B, no hand is left empty: every hand of A must hold a hand of B.' },
-            { vi: 'Hợp chất AₓBᵧ có x nguyên tử A, mỗi nguyên tử có a tay, nên bên A có tổng **a × x** tay. Bên B có tổng **b × y** tay.', en: 'A compound AxBy has x atoms of A, each with a hands: **a × x** hands in all. Side B has **b × y** hands.' },
-            { vi: 'Không tay nào thừa nghĩa là hai tổng bằng nhau, tức là **a × x = b × y**. Đó là **quy tắc hoá trị**.', en: 'No free hand means the two totals are equal: **a × x = b × y**. That is the **valence rule**.' },
-            { vi: 'Muốn lập công thức của Al(III) với O(II), ta tìm số nhỏ nhất mà cả 3 × x và 2 × y cùng đạt được. Số đó là 6, nên x = 2, y = 3 và công thức là **Al₂O₃**.', en: 'Formula for Al(III) with O(II): find the smallest number both 3 × x and 2 × y can reach. It is 6, so x = 2, y = 3: **Al₂O₃**.' },
-            { vi: 'Luôn lấy tỉ lệ tối giản. Với C(IV) và O(II), 4 × x = 2 × y cho x : y = 1 : 2, nên viết **CO₂**. Ghép 2 C với 4 O cũng đủ tay, nhưng đó chỉ là hai nhóm CO₂.', en: 'Always take the simplest ratio. C(IV) with O(II): 4 × x = 2 × y gives x : y = 1 : 2, so write **CO₂**. Joining 2 C with 4 O also fills every hand, but that is only two CO₂ units.' }
+            { svg: picNoFree, alt: { vi: 'HO bị gạch: O còn thừa 1 tay đỏ. H₂O đúng: hai tay của O nắm hai H, vừa khít.', en: 'HO is crossed out: O has 1 red free hand. H₂O is right: the two hands of O hold two H, a perfect fit.' },
+              text: { vi: 'Trong hợp chất hai nguyên tố A và B, không tay nào để trống: mỗi tay của A nắm một tay của B.', en: 'In a compound of two elements A and B, no hand is left empty: every hand of A holds a hand of B.' } },
+            { svg: picTotals, alt: { vi: 'Hai H, mỗi H 1 tay: a × x = 2 × I = 2 tay. Một O có 2 tay: b × y = 1 × II = 2 tay.', en: 'Two H with 1 hand each: a × x = 2 × I = 2 hands. One O with 2 hands: b × y = 1 × II = 2 hands.' },
+              text: { vi: 'AₓBᵧ có x nguyên tử A, mỗi cái a tay: tổng **a × x** tay. Bên B có **b × y** tay.', en: 'AxBy has x atoms of A with a hands each: **a × x** hands in all. Side B has **b × y** hands.' } },
+            { svg: picBalance, alt: { vi: 'Một cái cân thăng bằng: đĩa trái a × x (tay của A), đĩa phải b × y (tay của B).', en: 'A balanced scale: left pan a × x (hands of A), right pan b × y (hands of B).' },
+              text: { vi: 'Không tay nào thừa thì hai tổng bằng nhau: **a × x = b × y**. Đó là **quy tắc hoá trị**.', en: 'No free hand means the two totals are equal: **a × x = b × y**. That is the **valence rule**.' } },
+            { svg: picMeet6, alt: { vi: 'Hai trục số. Al nhảy bước 3: 3, 6. O nhảy bước 2: 2, 4, 6. Gặp nhau ở 6 sau 2 bước Al và 3 bước O: Al₂O₃.', en: 'Two number lines. Al jumps by 3: 3, 6. O jumps by 2: 2, 4, 6. They meet at 6 after 2 Al jumps and 3 O jumps: Al₂O₃.' },
+              text: { vi: 'Al(III) với O(II): số tay chung nhỏ nhất là 6, vì 3 × 2 = 2 × 3 = 6. Vậy **Al₂O₃**.', en: 'Al(III) with O(II): the smallest common number of hands is 6, because 3 × 2 = 2 × 3 = 6. So **Al₂O₃**.' } },
+            { svg: picCO2, alt: { vi: 'C₂O₄ bị gạch. 2 C và 4 O tách thành hai nhóm O=C=O giống hệt nhau, mỗi nhóm là CO₂.', en: 'C₂O₄ is crossed out. 2 C and 4 O split into two identical O=C=O units, each one CO₂.' },
+              text: { vi: 'Luôn lấy tỉ lệ tối giản: C(IV) với O(II) viết **CO₂**. Ghép 2 C với 4 O chỉ là hai nhóm CO₂.', en: 'Always use the simplest ratio: C(IV) with O(II) is written **CO₂**. Joining 2 C with 4 O just makes two CO₂ units.' } }
           ] },
           { type: 'figure', svg: figAl,
             alt: { vi: 'Hai nguyên tử Al, mỗi nguyên tử 3 tay, nối với ba nguyên tử O, mỗi nguyên tử 2 tay. Sáu tay nối sáu tay, không tay nào thừa: Al₂O₃.', en: 'Two Al atoms with 3 hands each joined to three O atoms with 2 hands each. Six hands meet six hands, none free: Al₂O₃.' },
@@ -177,11 +361,11 @@
               { text: { vi: 'Ca₂Cl', en: 'Ca₂Cl' }, feedback: { vi: 'Hai Ca có 4 tay mà một Cl chỉ có 1: nên còn thừa 3 tay. Con đã đặt chỉ số nhầm phía.', en: 'Two Ca have 4 hands but one Cl has only 1: three hands free. The subscript went on the wrong side.' } }
             ],
             explain: { vi: 'Muốn lập công thức, hãy viết hai hoá trị, tìm số tay chung nhỏ nhất rồi chia ra số nguyên tử mỗi bên.', en: 'To write a formula: note both valences, find the smallest common number of hands, then divide to get the atoms on each side.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Cứ bắt chéo hoá trị làm chỉ số là xong."** Mẹo bắt chéo (hoá trị của A thành chỉ số của B) cho Al₂O₃ đúng, nhưng với C(IV) và O(II) lại ra C₂O₄. Phải rút gọn về tỉ lệ tối giản: CO₂. Cũng đừng nhầm theo hướng ngược lại: chỉ số của một nguyên tố không phải hoá trị của chính nó (trong H₂O, chỉ số 2 thuộc H mà H có hoá trị I).', en: '**"Just cross the valences over as subscripts."** The cross-over trick (A\'s valence becomes B\'s subscript) gives Al₂O₃ correctly, but C(IV) with O(II) gives C₂O₄. You must reduce to the simplest ratio: CO₂. And do not mix it up the other way: an element\'s subscript is not its own valence (in H₂O the 2 belongs to H, whose valence is I).' } },
-          { type: 'text', text: { vi: 'Ngược lại, biết công thức thì tìm được hoá trị. Trong Fe₂O₃, ba O có 3 × II = 6 tay. Hai Fe phải nắm đủ 6 tay đó, nên mỗi Fe có 3 tay, tức hoá trị **III**. Trong FeO, một O có 2 tay nên Fe hoá trị **II**. Một nguyên tố có thể có nhiều hoá trị: Fe (II, III), Cu (I, II), C (II, IV), S (II, IV, VI). Vì vậy đừng học thuộc một con số, hãy tính từ công thức.', en: 'Going backwards: from a formula you can find a valence. In Fe₂O₃ three O atoms have 3 × II = 6 hands; the two Fe atoms must hold all 6, three each: Fe is **III**. In FeO one O has 2 hands, so Fe is **II**. One element can have several valences: Fe (II, III), Cu (I, II), C (II, IV), S (II, IV, VI). So do not memorise one number; work it out from the formula.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Hoá trị chính là điện tích."** Không. Điện tích có dấu + hoặc − và là điện thật của hạt (Na⁺, O²⁻). Hoá trị là một con số đếm, không có dấu, viết bằng số La Mã. Trong phân tử H₂O, tổng điện tích bằng 0 và không có ion nào, vậy mà H vẫn có hoá trị I và O có hoá trị II.', en: '**"Valence is the same as charge."** No. Charge has a + or − sign and is real electricity on a particle (Na⁺, O²⁻). Valence is a counting number with no sign, written in Roman numerals. The H₂O molecule has zero total charge and no ions, yet H still has valence I and O valence II.' } },
-          { type: 'callout', kind: 'warning', text: { vi: '**Chỉ số khác hệ số.** Chỉ số nằm trong công thức. H₂O₂ (hydrogen peroxide, dung dịch quen gọi là oxy già) là **một** phân tử của một chất khác hẳn nước. Hệ số đứng trước công thức, và 2H₂O là **hai** phân tử nước. Đổi chỉ số là đổi chất, còn đổi hệ số chỉ là đổi số lượng. (H₂O₂ còn có liên kết O–O nên không theo kiểu "mọi tay O nắm tay H" của quy tắc trên.)', en: '**Subscripts are not coefficients.** A subscript is inside the formula: H₂O₂ (hydrogen peroxide; its dilute solution is sold as a mild disinfectant) is ONE molecule of a substance quite different from water. A coefficient stands in front: 2H₂O is TWO water molecules. Change a subscript and you change the substance; change a coefficient and you only change how many. (H₂O₂ also has an O-O bond, so it does not follow the "every O hand holds an H" pattern of the rule above.)' } },
-          { type: 'text', text: { vi: 'Công thức còn cho biết **mỗi nguyên tố chiếm bao nhiêu phần khối lượng**. Lấy CO₂ làm ví dụ. Khối lượng phân tử là 12 + 2 × 16 = 44 amu. Phần của C là 12 trên 44, tức khoảng **27,3%**, còn phần của O là 32 trên 44, khoảng **72,7%**. Cách làm chung là lấy (khối lượng nguyên tử × số nguyên tử), chia cho khối lượng phân tử rồi nhân 100%.', en: 'A formula also tells **what share of the mass each element has**. Take CO₂: molecular mass 12 + 2 × 16 = 44 amu. Carbon\'s share is 12 out of 44, about **27.3%**; oxygen\'s is 32 out of 44, about **72.7%**. The general recipe: (atomic mass × number of atoms) divided by the molecular mass, times 100%.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Cứ bắt chéo hoá trị là xong."** Bắt chéo cho Al₂O₃ đúng, nhưng C(IV) với O(II) ra C₂O₄. Phải rút gọn: CO₂. Chỉ số cũng không phải hoá trị của chính nó: trong H₂O, số 2 thuộc H, mà H hoá trị I.', en: '**"Just cross the valences over."** Crossing over gives Al₂O₃ correctly, but C(IV) with O(II) gives C₂O₄. You must reduce: CO₂. A subscript is not the element\'s own valence either: in H₂O the 2 belongs to H, and H is I.' } },
+          { type: 'text', text: { vi: 'Biết công thức, tìm được hoá trị. Fe₂O₃: 6 tay của ba O chia cho 2 Fe, nên Fe là **III**. FeO: Fe là **II**. Cu (I, II), C (II, IV), S (II, IV, VI) cũng có nhiều hoá trị.', en: 'From a formula you can find a valence. Fe₂O₃: the 6 hands of three O are shared by 2 Fe, so Fe is **III**. FeO: Fe is **II**. Cu (I, II), C (II, IV) and S (II, IV, VI) also have several valences.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Hoá trị chính là điện tích."** Không. Điện tích có dấu + hoặc − (Na⁺, O²⁻). Hoá trị là số đếm, không dấu, viết số La Mã. Phân tử H₂O không có ion nào, vậy mà H vẫn hoá trị I, O hoá trị II.', en: '**"Valence is the same as charge."** No. Charge has a + or − sign (Na⁺, O²⁻). Valence is a counting number with no sign, in Roman numerals. The H₂O molecule has no ions, yet H is still I and O is II.' } },
+          { type: 'callout', kind: 'warning', text: { vi: '**Chỉ số khác hệ số.** H₂O₂ (có trong oxy già) là MỘT phân tử, khác hẳn nước. 2H₂O là HAI phân tử nước. Đổi chỉ số là đổi chất, đổi hệ số thì không. (H₂O₂ có liên kết O–O, không theo quy tắc trên.)', en: '**Subscripts are not coefficients.** H₂O₂ (found in a mild disinfectant) is ONE molecule, quite different from water. 2H₂O is TWO water molecules. Change a subscript and you change the substance; a coefficient does not. (H₂O₂ has an O-O bond, so it does not follow the rule above.)' } },
+          { type: 'text', text: { vi: 'CO₂: 12 + 2 × 16 = 44 amu. C chiếm 12/44 ≈ **27,3%**, O chiếm 32/44 ≈ **72,7%**. Tổng quát: **% khối lượng** = (khối lượng nguyên tử × số nguyên tử) ÷ khối lượng phân tử × 100%.', en: 'CO₂: 12 + 2 × 16 = 44 amu. C is 12/44 ≈ **27.3%** of the mass, O is 32/44 ≈ **72.7%**. In general: **% by mass** = (atomic mass × number of atoms) ÷ molecular mass × 100%.' } },
           { type: 'check', question: { id: 'c-water-percent', type: 'mcq',
             prompt: { vi: 'Trong nước H₂O (H = 1, O = 16), oxygen chiếm khoảng bao nhiêu phần trăm khối lượng?', en: 'In water, H₂O (H = 1, O = 16), about what percentage of the mass is oxygen?' },
             options: [
@@ -197,18 +381,25 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: từ số cặp electron dùng chung (bài trước) tới hoá trị là số tay của nguyên tử, viết số La Mã, quy ước H là I, O là II. Ở giữa là quy tắc a × x = b × y, tách thành hai việc: biết công thức thì tìm hoá trị (ví dụ Fe₂O₃ cho Fe hoá trị III) và biết hoá trị thì lập công thức (Al₂O₃, luôn tối giản: CO₂ chứ không C₂O₄). Dưới cùng là công thức phần trăm khối lượng.', en: 'Diagram: from shared electron pairs (last lesson) to valence, the number of hands of an atom, written in Roman numerals, with H as I and O as II. In the middle the rule a × x = b × y splits into two jobs: from a formula find a valence (Fe₂O₃ gives Fe as III), and from valences write a formula (Al₂O₃; always simplest: CO₂, not C₂O₄). At the bottom: the percentage by mass recipe.' },
+          alt: { vi: 'Sơ đồ: trên cùng, 1 cặp electron chung là 1 cái tay. Giữa: hoá trị là số tay. Năm nhánh: H là I, O là II; quy tắc a × x = b × y, không tay nào thừa; biết hoá trị thì lập công thức (Al(III) + O(II) → Al₂O₃; CO₂ chứ không C₂O₄); biết công thức thì tìm hoá trị (Fe₂O₃: O có 3 × II = 6 tay, Fe là III); phần trăm khối lượng của CO₂: C 27,3%, O 72,7%.', en: 'Map: at the top, 1 shared electron pair is 1 hand. In the middle: valence is the number of hands. Five branches: H is I, O is II; the rule a × x = b × y, no free hand; from valences write a formula (Al(III) + O(II) → Al₂O₃; CO₂, not C₂O₄); from a formula find a valence (Fe₂O₃: O has 3 × II = 6 hands, Fe is III); percentage by mass in CO₂: C 27.3%, O 72.7%.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { vi: 'Công thức hoá học cho biết chất gồm nguyên tố nào và bao nhiêu nguyên tử mỗi loại (chỉ số). Chỉ số 1 thì không viết.', en: 'A chemical formula shows which elements a substance has and how many atoms of each (subscripts); a subscript of 1 is not written.' },
-          { vi: 'Hoá trị là số "tay" của nguyên tử. Với chất cộng hoá trị, nó bằng số cặp electron mà nguyên tử dùng chung. Quy ước H là I, O là II.', en: 'Valence is the number of "hands" of an atom: in covalent substances, the number of electron pairs it shares. By convention H is I, O is II.' },
-          { vi: 'Quy tắc hoá trị cho hợp chất AₓBᵧ là a × x = b × y, vì không tay nào được để thừa.', en: 'Valence rule for a compound AxBy: a × x = b × y, because no hand may be left free.' },
-          { vi: 'Khi lập công thức, ta lấy tỉ lệ tối giản (CO₂, không phải C₂O₄). Một nguyên tố có thể có nhiều hoá trị (Fe II, III).', en: 'Writing a formula, use the simplest ratio (CO₂, not C₂O₄). One element may have several valences (Fe II, III).' },
-          { vi: 'Phần trăm khối lượng = khối lượng nguyên tử × số nguyên tử ÷ khối lượng phân tử × 100%.', en: 'Percentage by mass = atomic mass × number of atoms ÷ molecular mass × 100%.' }
+          { svg: picFormula, alt: { vi: 'H₂O: chỉ số 2 cho biết có 2 nguyên tử H; O có chỉ số 1 nên không viết.', en: 'H₂O: the subscript 2 means 2 H atoms; O has a subscript of 1, so none is written.' },
+            text: { vi: 'Chỉ số cho biết số nguyên tử mỗi loại; chỉ số 1 không viết.', en: 'Subscripts show how many atoms of each kind; a 1 is not written.' } },
+          { svg: picPairs, alt: { vi: 'H₂O: O có 2 cặp electron chung nên hoá trị II, mỗi H có 1 cặp nên hoá trị I.', en: 'H₂O: O has 2 shared pairs, so valence II; each H has 1 pair, so valence I.' },
+            text: { vi: 'Hoá trị = số cặp electron chung. Mốc: H là I, O là II.', en: 'Valence = the number of shared electron pairs. Reference: H is I, O is II.' } },
+          { svg: picBalance, alt: { vi: 'Cân thăng bằng: a × x bên trái bằng b × y bên phải.', en: 'A balanced scale: a × x on the left equals b × y on the right.' },
+            text: { vi: 'Quy tắc hoá trị cho AₓBᵧ: a × x = b × y.', en: 'The valence rule for AxBy: a × x = b × y.' } },
+          { svg: picCO2, alt: { vi: 'C₂O₄ bị gạch; đó chỉ là hai nhóm CO₂.', en: 'C₂O₄ is crossed out; it is only two CO₂ units.' },
+            text: { vi: 'Công thức luôn lấy tỉ lệ tối giản: CO₂, không phải C₂O₄.', en: 'A formula always uses the simplest ratio: CO₂, not C₂O₄.' } },
+          { svg: picFe, alt: { vi: 'FeO: một Fe 2 tay nắm một O, Fe hoá trị II. Fe₂O₃: hai Fe 3 tay nắm ba O, Fe hoá trị III.', en: 'FeO: one Fe with 2 hands holds one O, Fe is II. Fe₂O₃: two Fe with 3 hands hold three O, Fe is III.' },
+            text: { vi: 'Một nguyên tố có thể có nhiều hoá trị: FeO (II), Fe₂O₃ (III).', en: 'One element can have several valences: FeO (II), Fe₂O₃ (III).' } },
+          { svg: picPercent, alt: { vi: 'CO₂ có 1 nguyên tử C và 2 nguyên tử O, nhưng theo khối lượng 44 amu: C 12 là 27,3%, O 32 là 72,7%.', en: 'CO₂ has 1 C atom and 2 O atoms, but by mass, 44 amu: C 12 is 27.3%, O 32 is 72.7%.' },
+            text: { vi: 'Phần trăm khối lượng tính theo khối lượng, không theo số nguyên tử.', en: 'Percentage by mass is about mass, not the number of atoms.' } }
         ],
         links: [
-          { lesson: 'c7-molecules', note: { vi: 'Hoá trị chính là số cặp electron dùng chung con đã đếm trên bàn ghép liên kết: H₂O, NH₃, CO₂.', en: 'Valence is exactly the number of shared electron pairs you counted on the bonding bench: H₂O, NH₃, CO₂.' } },
-          { lesson: 'c7-elements', note: { vi: 'Số nhóm A cho biết số electron lớp ngoài, từ đó đoán được hoá trị của phi kim với hydrogen. Nhóm VIIA là I, VIA là II, VA là III, IVA là IV.', en: 'The group A number gives the outer electrons, which predicts a non-metal\'s valence with hydrogen: group VIIA is I, VIA is II, VA is III, IVA is IV.' } }
+          { lesson: 'c7-molecules', note: { vi: 'Hoá trị chính là số cặp electron dùng chung con đã đếm ở bài trước: H₂O, NH₃, CO₂.', en: 'Valence is the number of shared electron pairs you counted in the last lesson: H₂O, NH₃, CO₂.' } },
+          { lesson: 'c7-elements', note: { vi: 'Số nhóm A cho số electron lớp ngoài, từ đó đoán hoá trị với H: VIIA là I, VIA là II, VA là III, IVA là IV.', en: 'The group A number gives the outer electrons, which predicts valence with H: VIIA is I, VIA II, VA III, IVA IV.' } }
         ]
       },
 

@@ -80,9 +80,9 @@
   }
   var figStraight = {
     svg: canvas(640, 300, panel(8, 8, 624, 284) + cardRow(105, 0, true) + cardRow(238, 20, false) +
-      label(580, 103, 'Màn sáng', 'Screen lit', 14) + label(580, 236, 'Màn tối', 'Screen dark', 14) +
-      label(320, 30, 'Ba lỗ thẳng hàng thì ánh sáng tới màn', 'Holes in line: light reaches the screen', 14) +
-      label(320, 172, 'Lỗ giữa lệch thì bìa đặc chặn chùm', 'Middle hole off: solid card stops the beam', 14)),
+      label(580, 103, 'Màn sáng', 'Screen lit', 16) + label(580, 236, 'Màn tối', 'Screen dark', 16) +
+      label(320, 30, 'Ba lỗ thẳng hàng thì ánh sáng tới màn', 'Holes in line: light reaches the screen', 16) +
+      label(320, 172, 'Lỗ giữa lệch thì bìa đặc chặn chùm', 'Middle hole off: solid card stops the beam', 16)),
     alt: bi('Ở hàng trên, ba tấm bìa có lỗ thẳng hàng nên chùm hẹp tới màn. Ở hàng dưới, lỗ giữa lệch nên chùm bị chặn ở tấm bìa thứ hai.', 'Top row: three cards with holes in line, the narrow beam reaches the screen. Bottom row: the middle hole is off, the beam is stopped at the second card.')
   };
 
@@ -166,8 +166,181 @@
     alt: bi('Ba nhóm ý: ánh sáng đi thẳng (tia và chùm), vật chắn tạo vùng tối và nửa tối, ánh sáng mang năng lượng tới pin và bìa đen.', 'Three ideas: light travels straight (rays and beams), a blocker makes full and partial shadow, and light carries energy to a panel and a black card.')
   };
 
+  /* ---------- Picture-first kit (v3): one idea per 400-wide card, big shapes, short labels.
+   * KL.svg.t puts the English line UNDER the Vietnamese one (VI+EN mode), so every label keeps ~1 font-size free below it. */
+  var BLUE = '#1d4ed8', RED = '#dc2626', GREEN = '#15803d', MUTED = '#64748b', SUN = '#fde68a', PEN = '#93c5fd', UMB = '#1e293b';
+  function pic(inner, h) {
+    h = h || 220;
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  }
+  function lb(color, size) { return { size: size || 18, weight: 800, fill: color || ink }; }
+  function grp(x, y, s, inner) { return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' + inner + '</g>'; }
+  function f1(n) { return Math.round(n * 10) / 10; }
+  /* a light ray: straight line with a small arrowhead in the middle (direction of travel) */
+  function rayLine(x1, y1, x2, y2, color, w) {
+    var a = Math.atan2(y2 - y1, x2 - x1), mx = x1 + (x2 - x1) * 0.55, my = y1 + (y2 - y1) * 0.55, k = 12;
+    return line(f1(x1), f1(y1), f1(x2), f1(y2), color || ray, w || 3.5, ' stroke-linecap="round"') +
+      '<path d="M' + f1(mx - k * Math.cos(a - 0.5)) + ',' + f1(my - k * Math.sin(a - 0.5)) + ' L' + f1(mx) + ',' + f1(my) + ' L' + f1(mx - k * Math.cos(a + 0.5)) + ',' + f1(my - k * Math.sin(a + 0.5)) +
+      '" fill="none" stroke="' + (color || ray) + '" stroke-width="' + (w || 3.5) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function bulb(x, y, r) { return circle(x, y, r || 16, SUN, gold) + '<circle cx="' + x + '" cy="' + y + '" r="' + ((r || 16) + 7) + '" fill="none" stroke="' + SUN + '" stroke-width="4" opacity="0.7"/>'; }
+  function sunAt(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fcd34d" stroke="' + gold + '" stroke-width="3"/>'; }
+  function heat(x, y, n) {
+    var s = '';
+    for (var i = 0; i < (n || 3); i++) s += '<path d="M' + (x + i * 14) + ',' + y + ' q6,-7 0,-14 q-6,-7 0,-14" fill="none" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>';
+    return s;
+  }
+  function fan(x, y, spin, stick) {
+    var s = '';
+    [0, 120, 240].forEach(function (a) { s += '<ellipse cx="' + x + '" cy="' + (y - 15) + '" rx="7" ry="15" fill="#60a5fa" stroke="' + BLUE + '" stroke-width="2" transform="rotate(' + a + ' ' + x + ' ' + y + ')"/>'; });
+    s += circle(x, y, 5, ink) + (stick ? line(x, y + 5, x, y + 44, edge, 4) : '');
+    if (spin) s += '<path d="M' + (x + 26) + ',' + (y - 22) + ' A34,34 0 0 1 ' + (x + 30) + ',' + (y + 18) + '" fill="none" stroke="' + GREEN + '" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M' + (x + 22) + ',' + (y + 12) + ' L' + (x + 30) + ',' + (y + 18) + ' L' + (x + 36) + ',' + (y + 9) + '" fill="none" stroke="' + GREEN + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    return s;
+  }
+  function thermo(x, y, hot) {
+    return '<rect x="' + (x - 7) + '" y="' + y + '" width="14" height="70" rx="7" fill="#fff" stroke="' + edge + '" stroke-width="2.5"/>' +
+      '<rect x="' + (x - 3) + '" y="' + (y + (hot ? 10 : 42)) + '" width="6" height="' + (hot ? 62 : 30) + '" fill="' + (hot ? RED : '#2563eb') + '"/>' +
+      circle(x, y + 76, 11, hot ? RED : '#2563eb', edge);
+  }
+
+  /* --- rays and beams --- */
+  var picRay = pic(bulb(60, 100, 18) + rayLine(86, 100, 370, 100, ray, 4.5) +
+    T(225, 54, 'tia sáng', 'light ray', lb(ray, 22)) +
+    T(210, 160, 'đường thẳng + mũi tên', 'straight line + arrow', lb(ink, 19)));
+  function artBeam() {
+    return '<path d="M96,74 L380,26 L380,174 L96,126 Z" fill="' + SUN + '" opacity="0.7"/>' +
+      '<rect x="22" y="84" width="58" height="32" rx="6" fill="#475569"/><path d="M80,80 L98,68 L98,132 L80,120 Z" fill="#334155"/>' +
+      rayLine(100, 82, 380, 44) + rayLine(100, 100, 380, 100) + rayLine(100, 118, 380, 156);
+  }
+  var picBeam = pic(artBeam() + T(220, 206, 'chùm sáng: vô số tia', 'a beam: countless rays', lb(ink, 19)), 236);
+  var picParallel = pic(sunAt(40, 38, 24) + line(20, 160, 390, 160, '#a16207', 4) +
+    [0, 1, 2, 3, 4].map(function (k) { return rayLine(70 + 58 * k, 30, 130 + 58 * k, 156); }).join('') +
+    T(200, 196, 'song song: bề rộng không đổi', 'parallel: the width stays the same', lb(ink, 18)), 228);
+  var picConverge = pic('<ellipse cx="130" cy="100" rx="11" ry="76" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+    [44, 72, 100, 128, 156].map(function (y) { return rayLine(20, y, 128, y) + rayLine(134, y, 300, 100); }).join('') +
+    line(300, 50, 300, 150, '#a16207', 4) + circle(300, 100, 8, '#f59e0b') +
+    T(200, 206, 'hội tụ: gặp nhau ở một điểm', 'convergent: the rays meet at a point', lb(ink, 18)), 236);
+  var picDiverge = pic(bulb(70, 100, 14) +
+    [30, 65, 100, 135, 170].map(function (y) { return rayLine(92, 100 + (y - 100) * 0.08, 370, y); }).join('') +
+    T(220, 210, 'phân kì: toả ra từ một điểm', 'divergent: spreading from a point', lb(ink, 18)), 236);
+  function artThree() {
+    return grp(4, 4, 0.58, beamPanel(0, 'parallel')) + grp(136, 4, 0.58, beamPanel(0, 'convergent')) + grp(268, 4, 0.58, beamPanel(0, 'divergent'));
+  }
+  var picThree = pic(artThree() + T(70, 140, 'song song', 'parallel', lb(ink, 16)) + T(200, 140, 'hội tụ', 'convergent', lb(ink, 16)) + T(332, 140, 'phân kì', 'divergent', lb(ink, 16)) +
+    T(200, 200, 'mỗi tia vẫn là đường thẳng', 'every ray is still straight', lb(ray, 19)), 230);
+
+  /* --- shadows: one cross-section used by several cards (to scale, computed, not drawn by eye) ---
+   * source at x=60 (half-width a), blocker at x=180 (half-height 22), screen at x=340, axis y=100 */
+  var SX = 60, BX = 180, WX = 340, CY = 100, BH = 22;
+  function onScreen(sy, by) { return sy + (by - sy) * (WX - SX) / (BX - SX); }   /* y where the ray (SX,sy)->(BX,by) meets the screen */
+  function atBlocker(px, py, sy) { return py + (sy - py) * (px - BX) / (px - SX); } /* y at the blocker of the sight line from P to (SX,sy) */
+  function shadowArt(a, rays) {
+    var top = CY - BH, bot = CY + BH, oT = onScreen(CY + a, top), oB = onScreen(CY - a, bot), iT = onScreen(CY - a, top), iB = onScreen(CY + a, bot);
+    var s = poly([[BX, top], [WX, oT], [WX, oB], [BX, bot]], PEN, 0.85) + poly([[BX, top], [WX, iT], [WX, iB], [BX, bot]], UMB);
+    if (rays) [[CY - a, top], [CY - a, bot], [CY + a, top], [CY + a, bot]].forEach(function (p) { s += line(SX, p[0], WX, f1(onScreen(p[0], p[1])), gold, 1.6); });
+    s += rect(WX + 2, 12, 12, f1(oT - 12), '#facc15') + rect(WX + 2, f1(oB), 12, f1(188 - oB), '#facc15') +
+      rect(WX + 2, f1(oT), 12, f1(iT - oT), PEN) + rect(WX + 2, f1(iB), 12, f1(oB - iB), PEN) + rect(WX + 2, f1(iT), 12, f1(iB - iT), UMB);
+    s += line(WX, 12, WX, 188, edge, 3) + line(BX, top, BX, bot, edge, 10, ' stroke-linecap="round"');
+    s += a ? line(SX, CY - a, SX, CY + a, gold, 9, ' stroke-linecap="round"') : circle(SX, CY, 8, SUN, gold);
+    return s;
+  }
+  function dot(x, y, c) { return circle(x, f1(y), 6, c || RED, '#fff'); }
+  function cross(x, y) { return '<path d="M' + (x - 8) + ',' + f1(y - 8) + ' l16,16 m0,-16 l-16,16" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>'; }
+  function sight(px, py, sy) {     /* from P back towards the source end sy: blocked or not */
+    var yb = atBlocker(px, py, sy), hit = Math.abs(yb - CY) <= BH;
+    return hit ? line(px, py, BX, f1(yb), MUTED, 3, ' stroke-dasharray="7 5"') + cross(BX - 12, yb)
+      : line(px, py, SX, sy, '#f59e0b', 3.5, ' stroke-dasharray="7 5"');
+  }
+
+  /* opaque, transparent, translucent */
+  var picMaterials = pic([['đục', 'opaque', '#92400e', 0], ['trong suốt', 'transparent', '#bfdbfe', 2], ['mờ', 'translucent', '#e2e8f0', 1]].map(function (m, i) {
+    var cx = 67 + i * 133, s = bulb(cx, 36, 12) + rect(cx - 54, 140, 108, 8, ['#334155', '#fde68a', '#facc15'][m[3]], ' rx="3"');
+    [-16, 0, 16].forEach(function (d) {
+      var x2 = cx + d * (140 - 44) / (80 - 44);
+      s += m[3] ? line(cx, 44, f1(x2), 140, '#f59e0b', m[3] === 2 ? 3.5 : 2.5, m[3] === 1 ? ' stroke-dasharray="5 5"' : '') : line(cx, 44, cx + d, 80, '#f59e0b', 3.5);
+    });
+    return s + rect(cx - 40, 80, 80, 18, m[2], ' stroke="' + edge + '" stroke-width="2" rx="4"' + (m[3] === 2 ? ' opacity="0.8"' : '')) + T(cx, 180, m[0], m[1], lb(ink, 18));
+  }).join(''));
+  var picLookP = pic(shadowArt(24) + dot(WX, 50, '#7c3aed') + T(WX - 14, 44, 'P', 'P', { size: 20, weight: 800, fill: '#7c3aed', anchor: 'end' }) +
+    T(380, 66, '?', '?', { size: 30, weight: 800, fill: '#7c3aed' }) +
+    T(60, 214, 'nguồn', 'source', lb(gold, 17)) + T(180, 214, 'vật chắn', 'blocker', lb(ink, 17)) + T(330, 214, 'màn', 'screen', lb(ink, 17)), 240);
+  var picUmbra = pic(shadowArt(24) + sight(WX, 100, CY - 24) + sight(WX, 100, CY + 24) + dot(WX, 100, '#7c3aed') + T(WX + 22, 92, 'P', 'P', { size: 18, weight: 800, fill: '#7c3aed' }) +
+    T(200, 214, 'che cả nguồn: vùng tối', 'whole source hidden: full shadow', lb(ink, 18)), 240);
+  var picPenumbra = pic(shadowArt(24) + sight(WX, 50, CY - 24) + sight(WX, 50, CY + 24) + dot(WX, 50, '#7c3aed') + T(WX + 22, 42, 'P', 'P', { size: 18, weight: 800, fill: '#7c3aed' }) +
+    T(200, 214, 'che một phần: vùng nửa tối', 'part hidden: partial shadow', lb(BLUE, 18)), 240);
+  var picPoint = pic(shadowArt(0, true) + T(200, 214, 'nguồn điểm: rìa bóng sắc', 'point source: sharp edge', lb(ink, 18)), 240);
+
+  /* --- why the partial shadow widens (upper band only; same geometry) --- */
+  var oTop = onScreen(CY + 24, CY - BH), iTop = onScreen(CY - 24, CY - BH);
+  var picEdgeRays = pic(shadowArt(24) + line(SX, CY + 24, WX, f1(oTop), RED, 4) + line(SX, CY - 24, WX, f1(iTop), BLUE, 4) +
+    '<path d="M' + (WX + 20) + ',' + f1(oTop) + ' h10 V' + f1(iTop) + ' h-10" fill="none" stroke="' + ink + '" stroke-width="2.5"/>' +
+    T(200, 214, 'hai tia biên kẹp dải nửa tối', 'two edge rays frame the band', lb(ink, 18)), 240);
+  var picSameEdge = pic(line(40, 64, 40, 136, gold, 9, ' stroke-linecap="round"') + line(180, 100, 180, 190, edge, 10, ' stroke-linecap="round"') +
+    line(40, 64, 380, f1(100 + (100 - 64) / 140 * 200), BLUE, 4) + line(40, 136, 380, f1(100 - (136 - 100) / 140 * 200), RED, 4) + circle(180, 100, 7, '#fff', ink) +
+    T(290, 34, 'cùng một mép', 'the same edge', lb(ink, 18)) + T(110, 214, 'thẳng, tách đều', 'straight, spreading evenly', lb(ink, 18)), 240);
+  var picDouble = (function () {
+    var ex = 60, ey = 150, k1 = -46 / 120, k2 = 2 / 120, s = '';
+    function band(x, lab) {
+      var y1 = ey + k1 * (x - ex), y2 = ey + k2 * (x - ex);
+      return line(x, f1(y1 - 16), x, f1(y2 + 16), edge, 3) + rect(x + 2, f1(y1), 10, f1(y2 - y1), PEN) +
+        T(x + 18, f1((y1 + y2) / 2 + 6), lab, lab, { size: 20, weight: 800, fill: BLUE, anchor: 'start' });
+    }
+    s += line(ex, ey, ex, 196, edge, 10, ' stroke-linecap="round"') + line(ex, ey, 380, f1(ey + k1 * 320), RED, 3.5) + line(ex, ey, 380, f1(ey + k2 * 320), BLUE, 3.5) +
+      band(180, 'w') + band(300, '2w') + T(180, 84, 'd', 'd', lb(ink, 20)) + T(300, 30, '2d', '2d', lb(ink, 20));
+    return pic(s + T(220, 214, 'xa gấp đôi → rộng gấp đôi', 'twice as far → twice as wide', lb(ink, 18)), 240);
+  })();
+  var picFormula = (function () {
+    var sx = 40, s1 = 112, s2 = 148, bx = 150, by = 118, wx = 330;
+    var yO = by + (by - s2) / (bx - sx) * (wx - bx), yI = by + (by - s1) / (bx - sx) * (wx - bx);
+    return pic(T(200, 32, 'dải = s × d2 : d1', 'band = s × d2 / d1', lb(BLUE, 22)) +
+      poly([[bx, by], [wx, f1(yO)], [wx, f1(yI)]], PEN, 0.85) + line(sx, s2, wx, f1(yO), RED, 3) + line(sx, s1, wx, f1(yI), BLUE, 3) +
+      line(sx, s1, sx, s2, gold, 9, ' stroke-linecap="round"') + line(bx, by, bx, 176, edge, 10, ' stroke-linecap="round"') + line(wx, 56, wx, 180, edge, 3) +
+      T(22, 136, 's', 's', { size: 20, weight: 800, fill: gold, anchor: 'end' }) + T(366, f1((yO + yI) / 2), 'dải', 'band', lb(BLUE, 17)) +
+      line(sx, 200, bx, 200, ink, 2.5) + line(sx, 192, sx, 208, ink, 2.5) + line(bx, 192, bx, 208, ink, 2.5) + line(wx, 192, wx, 208, ink, 2.5) + line(bx, 200, wx, 200, ink, 2.5) +
+      T(95, 226, 'd1', 'd1', lb(ink, 18)) + T(240, 226, 'd2', 'd2', lb(ink, 18)), 240);
+  })();
+
+  /* --- light carries energy --- */
+  var picEnergy = pic(bulb(44, 60, 14) + rayLine(66, 54, 158, 46) + rayLine(66, 70, 292, 96) + fan(190, 46, true) + rect(300, 70, 30, 44, '#0f172a', ' rx="3"') + heat(342, 110, 2) +
+    bulb(44, 166, 14) + line(66, 166, 102, 166, ray, 3.5) + rect(106, 130, 14, 72, '#94a3b8', ' stroke="' + edge + '" stroke-width="2" rx="3"') + fan(190, 160, false) + rect(300, 150, 30, 44, '#0f172a', ' rx="3"') +
+    T(113, 228, 'tấm chắn', 'shield', lb(ink, 17)) + T(290, 228, 'quạt đứng, bìa nguội', 'fan stops, card stays cool', lb(MUTED, 16)), 252);
+  var picBlackWhite = pic(bulb(200, 40, 16) + rayLine(186, 58, 116, 136) + rayLine(214, 58, 284, 136) +
+    rect(70, 140, 90, 22, '#0f172a', ' rx="4"') + heat(74, 128, 3) + rect(240, 140, 90, 22, '#ffffff', ' stroke="' + edge + '" stroke-width="2" rx="4"') + rayLine(290, 138, 350, 70, '#f59e0b', 2.5) +
+    T(115, 196, 'bìa đen: ấm hơn', 'black card: warmer', lb(RED, 17)) + T(290, 196, 'bìa trắng: ấm ít', 'white card: less warm', lb(MUTED, 17)), 226);
+  function artSolar() {
+    return sunAt(44, 44, 26) + rayLine(66, 60, 130, 96) + rayLine(54, 74, 116, 118) + rayLine(76, 46, 154, 76) +
+      '<path d="M96,140 L150,66 L210,90 L156,164 Z" fill="#1e3a8a" stroke="#93c5fd" stroke-width="3"/><path d="M123,103 L183,127 M126,153 L180,78" stroke="#93c5fd" stroke-width="2"/>' +
+      '<path d="M190,128 C240,150 260,120 300,118" fill="none" stroke="' + edge + '" stroke-width="3.5"/>' + fan(322, 86, true, true);
+  }
+  var picSolar = pic(artSolar() + T(200, 204, 'ánh sáng → điện', 'light → electricity', lb(GREEN, 20)), 232);
+  var picShade = (function () {
+    var g = 170, s = sunAt(40, 36, 24) + line(10, g, 390, g, '#a16207', 4);
+    s += '<ellipse cx="238" cy="' + g + '" rx="66" ry="7" fill="' + UMB + '" opacity="0.45"/>';
+    s += rect(165, 112, 10, g - 112, '#78350f') + circle(170, 92, 32, '#4d7c0f');
+    s += rayLine(70, 110, 130, g, '#f59e0b', 3) + rayLine(72, 42, 148, 118, '#f59e0b', 3) + rayLine(240, 40, 370, g, '#f59e0b', 3);
+    s += thermo(40, 84, true) + thermo(250, 84, false);
+    return pic(s + T(60, 200, 'nắng: nóng', 'sun: hot', lb(RED, 17)) + T(250, 200, 'bóng râm: mát', 'shade: cooler', lb('#2563eb', 17)), 228);
+  })();
+
+  /* Summary: the whole lesson as a picture map */
+  var figMap = (function () {
+    function panel(x, y, art, l) {
+      return '<rect x="' + x + '" y="' + y + '" width="320" height="236" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>' + art +
+        T(x + 160, y + 196, l[0], l[1], lb(l[2] || ink, 20));
+    }
+    return '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>' +
+      panel(10, 12, grp(20, 18, 0.75, artBeam()), ['Ánh sáng truyền thẳng', 'Light travels straight', ray]) +
+      panel(430, 12, grp(440, 24, 0.75, artThree()), ['Song song, hội tụ, phân kì', 'Parallel, convergent, divergent']) +
+      panel(10, 352, grp(30, 362, 0.72, shadowArt(24, true)), ['Vùng tối và vùng nửa tối', 'Full and partial shadow', BLUE]) +
+      panel(430, 352, grp(450, 360, 0.72, artSolar()), ['Mang năng lượng: nóng, điện', 'Carries energy: heat, electricity', GREEN]) +
+      '<circle cx="380" cy="300" r="96" fill="#fef3c7" stroke="' + gold + '" stroke-width="4"/>' + circle(380, 262, 14, SUN, gold) +
+      T(380, 306, 'Ánh sáng', 'Light', lb(ink, 24)) +
+      '</svg>';
+  })();
+
   KL.registerLesson({
-    id: 'p7-light-shadow', version: 2, minutes: 34,
+    id: 'p7-light-shadow', version: 3, minutes: 34,
     summary: bi('Vì sao bóng có khi viền sắc, có khi mờ? Con tự đo bóng và tìm ra quy luật từ những tia sáng đi thẳng.', 'Why do some shadows have sharp edges while others are soft? Measure shadows and find the rule from straight rays of light.'),
     terms: [bi('nguồn sáng', 'light source'), bi('năng lượng ánh sáng', 'light energy'), bi('tia sáng', 'light ray'),
       bi('chùm sáng', 'light beam'), bi('chùm song song', 'parallel beam'), bi('chùm hội tụ', 'convergent beam'), bi('chùm phân kì', 'divergent beam'),
@@ -209,62 +382,92 @@
       },
       why: {
         blocks: [
-          { type: 'text', text: bi('Ở phần 1, chùm hẹp chỉ tới màn khi ba lỗ nằm trên một đường thẳng. Lệch lỗ giữa một chút là bìa đặc chặn ngay. Vệt nắng qua khe cửa cũng là một vệt thẳng. Từ các quan sát ấy, ta thấy trong không khí ánh sáng truyền theo đường thẳng.', 'In part 1 the narrow beam reached the screen only when the three holes were on one straight line. Move the middle hole a little and solid card stops it. A sunbeam through a door gap is also a straight streak. So in air, light travels in straight lines.') },
+          { type: 'text', text: bi('Ở phần 1, chùm hẹp chỉ tới màn khi ba lỗ **thẳng hàng**. Lệch lỗ giữa một chút là bìa chặn ngay. Vệt nắng qua khe cửa cũng thẳng. Vậy trong không khí, ánh sáng truyền theo **đường thẳng**.', 'In part 1 the narrow beam reached the screen only when the three holes were **in line**. Move the middle hole a little and the card stops it. A sunbeam through a door gap is straight too. So in air, light travels in **straight lines**.') },
           Object.assign({ type: 'figure' }, figStraight),
           { type: 'chain', title: bi('Từ đường thẳng đến tia và chùm', 'From straight lines to rays and beams'), items: [
-            bi('Vì ánh sáng đi thẳng, ta vẽ đường đi của nó bằng một đường thẳng có mũi tên. Đó là **tia sáng**. Tia là nét vẽ để theo dõi hướng, không phải sợi dây thật.', 'Because light goes straight, we draw its path as a straight line with an arrow. That is a **light ray**. A ray is a drawn line to follow direction, not a real thread.'),
-            bi('Nhưng đèn pin không phát ra một sợi mảnh. Nó phát ra cả **chùm sáng**, có bề rộng, gồm vô số tia. Khi vẽ, ta chỉ chọn vài tia đại diện.', 'But a flashlight does not send out one thin thread. It sends a whole **beam** with width, made of countless rays. In a drawing we pick a few sample rays.'),
-            bi('Chùm **song song** có các tia không gặp nhau, và chùm giữ nguyên bề rộng. Nắng Mặt Trời tới mặt đất gần như thế.', 'A **parallel** beam: the rays never meet and the beam keeps its width. Sunlight arriving on the ground is almost like this.'),
-            bi('Chùm **hội tụ** có các tia gặp nhau ở một điểm, như kính lúp gom nắng thành chấm nhỏ. Chùm **phân kì** có các tia tỏa ra từ một điểm, như ánh sáng một bóng đèn nhỏ.', 'A **convergent** beam: the rays meet at one point, like a magnifying glass gathering sunlight into a small spot. A **divergent** beam: the rays spread out from one point, like light from a small bulb.'),
-            bi('Dù loại chùm nào, mỗi tia vẫn là đường thẳng. Chỉ khác ở cách các tia xếp cạnh nhau.', 'Whatever the beam, each ray is still a straight line. Only how the rays sit next to each other differs.')
+            { svg: picRay, alt: bi('Một bóng đèn và một đường thẳng có mũi tên đi ra: tia sáng.', 'A bulb and a straight line with an arrow coming out: a light ray.'),
+              text: bi('Ta vẽ đường đi của ánh sáng bằng đường thẳng có mũi tên: **tia sáng**. Tia chỉ là nét vẽ, không phải sợi dây.', 'We draw the path of light as a straight line with an arrow: a **light ray**. A ray is only a drawn line, not a real thread.') },
+            { svg: picBeam, alt: bi('Đèn pin phát ra một chùm sáng rộng màu vàng, bên trong vẽ ba tia đại diện.', 'A flashlight sends out a wide yellow beam, with three sample rays drawn inside.'),
+              text: bi('Đèn pin phát ra cả **chùm sáng** có bề rộng, gồm vô số tia. Khi vẽ, ta chỉ chọn vài tia đại diện.', 'A flashlight sends out a whole **beam** with width, made of countless rays. In a drawing we pick a few sample rays.') },
+            { svg: picParallel, alt: bi('Các tia nắng song song chiếu xuống mặt đất.', 'Parallel rays of sunlight falling on the ground.'),
+              text: bi('Chùm **song song**: các tia không gặp nhau, chùm giữ nguyên bề rộng. Nắng tới mặt đất gần như thế.', 'A **parallel** beam: the rays never meet and the beam keeps its width. Sunlight on the ground is almost like this.') },
+            { svg: picConverge, alt: bi('Các tia song song đi qua kính lúp rồi gặp nhau ở một chấm sáng trên tờ giấy.', 'Parallel rays pass through a magnifying glass and meet at one bright spot on the paper.'),
+              text: bi('Chùm **hội tụ**: các tia gặp nhau ở một điểm, như kính lúp gom nắng thành chấm nhỏ.', 'A **convergent** beam: the rays meet at one point, like a magnifying glass gathering sunlight into a small spot.') },
+            { svg: picDiverge, alt: bi('Các tia toả ra từ một bóng đèn nhỏ.', 'Rays spreading out from a small bulb.'),
+              text: bi('Chùm **phân kì**: các tia toả ra từ một điểm, như ánh sáng của một bóng đèn nhỏ.', 'A **divergent** beam: the rays spread out from one point, like light from a small bulb.') },
+            { svg: picThree, alt: bi('Ba chùm song song, hội tụ, phân kì; trong mỗi chùm, tia nào cũng là đường thẳng.', 'Parallel, convergent and divergent beams; in each one every ray is a straight line.'),
+              text: bi('Loại chùm nào thì mỗi tia vẫn là đường thẳng. Chỉ cách các tia xếp cạnh nhau là khác.', 'Whatever the beam, each ray is still a straight line. Only how the rays sit next to each other differs.') }
           ] },
           Object.assign({ type: 'figure' }, figBeams),
-          { type: 'callout', kind: 'myth', text: bi('Có bạn nghĩ rằng ánh sáng chỉ có ở mấy nét con vẽ. Không phải vậy. Ánh sáng lấp đầy cả chùm, còn tia chỉ là vài nét đại diện giúp đọc hướng đi. Rọi đèn pin lên tường, con thấy một mảng sáng liền, không phải vài chấm.', 'Myth: light exists only along the few lines you draw. Not true. Light fills the whole beam; rays are just a few sample lines to read direction. Shine a flashlight on a wall and you see one lit patch, not a few dots.') },
+          { type: 'callout', kind: 'myth', text: bi('**Ngộ nhận:** ánh sáng chỉ có ở mấy nét con vẽ. Không phải: ánh sáng lấp đầy cả chùm, tia chỉ là vài nét đại diện. Rọi đèn pin lên tường, con thấy một mảng sáng liền, không phải vài chấm.', '**Myth:** light exists only along the few lines you draw. Not true: light fills the whole beam; rays are just a few sample lines. Shine a flashlight on a wall and you see one lit patch, not a few dots.') },
           { type: 'chain', title: bi('Theo tia để giải thích bóng', 'Follow rays to explain shadows'), items: [
-            bi('Vật **đục** (gỗ, bìa, tường) không cho ánh sáng đi qua. Vật **trong suốt** (kính trong, nước trong) cho đi qua gần hết. Vật **mờ** chỉ cho qua một phần. Ánh sáng không uốn quanh vật đục, nên sau vật đục có chỗ mất đường sáng.', 'An **opaque** object (wood, card, wall) lets no light through; a **transparent** one (clear glass, clear water) lets almost all through; a **translucent** one lets some through. Light does not bend round an opaque object, so some paths behind it are lost.'),
-            bi('Muốn biết một điểm P trên màn sáng hay tối, hãy hỏi rằng nếu đứng ở P nhìn về nguồn, ta còn thấy phần nào của nguồn?', 'To decide whether a screen point P is lit or dark, ask: standing at P and looking at the source, which part of the source can I still see?'),
-            bi('Nếu thấy cả nguồn, P sáng đầy đủ. Nếu vật chắn che cả nguồn, mọi đường sáng tới P bị chặn, và P ở **vùng tối**.', 'If I see the whole source, P is fully lit. If the blocker hides the whole source, every light path to P is cut: P is in **full shadow** (umbra).'),
-            bi('Nếu vật chắn chỉ che một phần nguồn, phần còn lại vẫn gửi ánh sáng tới P. Khi đó P ở **vùng nửa tối**, sáng hơn vùng tối và tối hơn chỗ sáng đầy đủ.', 'If the blocker hides only part of the source, the rest still sends light to P: P is in **partial shadow** (penumbra), brighter than full shadow and darker than fully lit ground.'),
-            bi('Nguồn điểm không có "một phần", vì từ mỗi chỗ trên màn, nguồn hoặc bị che hoặc không. Vì vậy chỉ nguồn có bề rộng mới tạo vùng nửa tối.', 'A point source has no "part": from each screen position it is either hidden or visible. So only a source with width makes partial shadow.')
+            { svg: picMaterials, alt: bi('Ba bóng đèn chiếu xuống: tấm gỗ đục chặn hết, mặt sàn tối; kính trong cho ánh sáng qua; kính mờ cho qua một phần.', 'Three bulbs shine down: an opaque wooden board stops all light and the floor is dark; clear glass lets light through; frosted glass lets some through.'),
+              text: bi('Vật **đục** (gỗ, bìa) chặn ánh sáng; vật **trong suốt** (kính trong) cho qua gần hết; vật **mờ** cho qua một phần.', 'An **opaque** object (wood, card) stops light; a **transparent** one (clear glass) lets almost all through; a **translucent** one lets some through.') },
+            { svg: picLookP, alt: bi('Nguồn sáng rộng, vật chắn và màn. Điểm P trên màn có dấu hỏi.', 'A wide light source, a blocker and a screen. Point P on the screen has a question mark.'),
+              text: bi('Ánh sáng không uốn quanh vật đục. Điểm P sáng hay tối? Đứng ở P nhìn về nguồn, còn thấy phần nào?', 'Light does not bend round an opaque object. Is point P lit or dark? Standing at P and looking at the source, what can you still see?') },
+            { svg: picUmbra, alt: bi('Từ P ở giữa bóng, cả hai đường nhìn về hai đầu nguồn đều bị vật chắn chặn. P ở vùng tối.', 'From P in the middle of the shadow, both sight lines to the two ends of the source are stopped by the blocker. P is in full shadow.'),
+              text: bi('Thấy cả nguồn thì P sáng đầy đủ. Vật chắn che cả nguồn: mọi đường sáng tới P bị chặn, P ở **vùng tối**.', 'If P sees the whole source, it is fully lit. If the blocker hides the whole source, every light path is cut: P is in **full shadow**.') },
+            { svg: picPenumbra, alt: bi('Từ P gần rìa bóng, đường nhìn tới đầu trên của nguồn vẫn thông, đường tới đầu dưới bị chặn. P ở vùng nửa tối.', 'From P near the edge of the shadow, the sight line to the top of the source is clear and the one to the bottom is blocked. P is in partial shadow.'),
+              text: bi('Vật chắn chỉ che **một phần** nguồn: phần còn lại vẫn chiếu tới P. P ở **vùng nửa tối**, sáng hơn vùng tối.', 'If the blocker hides only **part** of the source, the rest still lights P. P is in **partial shadow**, brighter than full shadow.') },
+            { svg: picPoint, alt: bi('Nguồn điểm, vật chắn và màn: bóng có rìa sắc, không có vùng nửa tối.', 'A point source, a blocker and a screen: the shadow has a sharp edge and no partial shadow.'),
+              text: bi('Nguồn điểm không có "một phần": nó hoặc bị che, hoặc không. Vì vậy chỉ nguồn có bề rộng mới tạo vùng nửa tối.', 'A point source has no "part": it is either hidden or not. So only a source with width makes partial shadow.') }
           ] },
           Object.assign({ type: 'figure' }, shadowFigure),
-          { type: 'callout', kind: 'model', text: bi('Hình là một mặt cắt. Vật chắn không cho ánh sáng đi qua. Ta chỉ xét ánh sáng trực tiếp của một nguồn và bỏ qua ánh sáng hắt từ tường. Màu xanh nhạt chỉ đánh dấu vùng nửa tối; bóng thật thường chuyển độ sáng dần.', 'The diagram is a cross-section. The blocker lets no light through. We count only direct light from one source and ignore light bouncing off walls. Blue marks partial shadow; real brightness usually changes gradually.') },
+          { type: 'callout', kind: 'model', text: bi('Hình là một mặt cắt. Vật chắn không cho ánh sáng qua. Ta chỉ xét ánh sáng trực tiếp của một nguồn, bỏ qua ánh sáng hắt từ tường. Màu xanh nhạt đánh dấu vùng nửa tối; bóng thật chuyển độ sáng dần.', 'The diagram is a cross-section. The blocker lets no light through. We count only direct light from one source and ignore light bouncing off walls. Pale blue marks partial shadow; real brightness changes gradually.') },
           { type: 'check', question: q('c-source', 'explain', 'Từ điểm P trên màn, vật chắn che đúng một nửa nguồn rộng. Tại P có ánh sáng thế nào?', 'From screen point P, the blocker hides exactly half of a wide source. What is it like at P?', [
             a('P vẫn nhận ánh sáng trực tiếp từ nửa nguồn còn lộ', 'P still gets direct light from the visible half of the source', 'Đúng vì đường sáng từ nửa nguồn lộ ra không bị chặn, nên P thuộc vùng nửa tối.', 'Right: paths from the visible half are not blocked, so P is in partial shadow.', true),
             a('P tối hẳn, vì chỉ cần che một phần là mất hết ánh sáng', 'P is fully dark, because hiding any part removes all the light', 'Mỗi phần của nguồn gửi ánh sáng riêng. Che nửa này không làm mất ánh sáng của nửa kia, như phần 3 của thí nghiệm cho thấy.', 'Each part of the source sends its own light. Hiding one half does not remove the other half’s light, as part 3 of the lab showed.'),
             a('P sáng bằng chỗ không bị chắn, vì nguồn rộng vẫn đủ sáng', 'P is as bright as unshaded ground, because a wide source is bright enough', 'Một nửa nguồn bị che thì ánh sáng tới P ít hơn chỗ thấy cả nguồn. Trên màn thí nghiệm, vùng nửa tối đậm hơn vùng sáng.', 'With half the source hidden, P gets less light than a spot that sees all of it. On the lab screen the partial shadow is darker than the lit area.')
           ], 'P thuộc vùng nửa tối vì một phần nguồn vẫn có đường sáng tới P.', 'P is in partial shadow because light from part of the source can still reach it.') },
           { type: 'chain', title: bi('Vì sao dải nửa tối rộng ra khi màn xa?', 'Why does partial shadow widen when the screen moves away?'), items: [
-            bi('Mỗi dải nửa tối bị giới hạn bởi hai tia biên. Một tia đi từ mép này của nguồn, tia kia đi từ mép còn lại, và cả hai cùng sát mép vật chắn.', 'Each partial-shadow band is bounded by two edge rays: one from one end of the source, one from the other end, both grazing the blocker’s edge.'),
-            bi('Hai tia ấy rời mép vật chắn ở cùng một chỗ rồi tách xa nhau đều đặn, vì ánh sáng đi thẳng.', 'The two rays leave the blocker’s edge at the same spot and then spread apart steadily, because light goes straight.'),
-            bi('Đi xa gấp đôi thì hai tia cách nhau gấp đôi. Vậy dải nửa tối rộng tỉ lệ với khoảng cách từ vật chắn tới màn.', 'Twice as far, twice as far apart. So the band’s width is proportional to the blocker-to-screen distance.'),
-            bi('Nguồn rộng gấp đôi thì dải rộng gấp đôi, còn dời đèn ra xa vật chắn thì dải hẹp lại. **Mở rộng (không bắt buộc).** Với các tam giác đồng dạng, bề rộng dải = bề rộng nguồn × (vật chắn–màn) ÷ (nguồn–vật chắn), khi vẫn còn vùng tối.', 'A source twice as wide gives a band twice as wide; moving the lamp farther from the blocker narrows it. **Extension (optional):** using similar triangles, band width = source width × (blocker-to-screen) ÷ (source-to-blocker), as long as a full shadow remains.')
+            { svg: picEdgeRays, alt: bi('Tia đỏ từ đầu dưới nguồn và tia xanh từ đầu trên nguồn cùng đi sát mép trên vật chắn; giữa hai tia là dải nửa tối trên màn.', 'A red ray from the bottom of the source and a blue ray from the top both graze the top edge of the blocker; between them is the partial-shadow band on the screen.'),
+              text: bi('Mỗi dải nửa tối nằm giữa hai **tia biên**: từ hai đầu nguồn, cùng đi sát một mép vật chắn.', 'Each partial-shadow band lies between two **edge rays**: from the two ends of the source, both grazing one edge of the blocker.') },
+            { svg: picSameEdge, alt: bi('Hai tia biên cắt nhau ở mép vật chắn rồi đi thẳng, tách xa nhau đều.', 'The two edge rays cross at the blocker’s edge, then go straight and spread apart evenly.'),
+              text: bi('Hai tia rời mép vật chắn ở cùng một chỗ, rồi tách xa nhau đều đặn vì ánh sáng đi thẳng.', 'The two rays leave the blocker’s edge at the same spot, then spread apart steadily, because light goes straight.') },
+            { svg: picDouble, alt: bi('Màn ở khoảng cách d: dải nửa tối rộng w. Màn ở 2d: dải rộng 2w.', 'Screen at distance d: the band is w wide. Screen at 2d: the band is 2w wide.'),
+              text: bi('Màn xa gấp đôi thì hai tia cách nhau gấp đôi. Dải nửa tối rộng tỉ lệ với khoảng cách vật chắn – màn.', 'Twice as far, twice as far apart. So the band’s width is proportional to the blocker-to-screen distance.') },
+            { svg: picFormula, alt: bi('Nguồn rộng s, cách vật chắn d1; vật chắn cách màn d2. Dải nửa tối bằng s nhân d2 chia d1.', 'A source of width s, d1 from the blocker; the blocker is d2 from the screen. The band equals s times d2 divided by d1.'),
+              text: bi('Nguồn rộng gấp đôi, dải gấp đôi; đèn xa vật chắn, dải hẹp lại. **Mở rộng** (khi còn vùng tối): xem công thức.', 'A source twice as wide gives a band twice as wide; a lamp farther from the blocker narrows it. **Extension** (while a full shadow remains): see the formula.') }
           ] },
-          { type: 'callout', kind: 'myth', text: bi('Có bạn nghĩ rằng rìa bóng mờ là vì ánh sáng yếu. Nhưng trong thí nghiệm, độ sáng của nguồn không hề đổi mà rìa vẫn đổi khi con đổi bề rộng nguồn. Bóng mờ vì nguồn có bề rộng. Mặt Trời rất sáng, vậy mà bóng ngoài nắng vẫn hơi mờ ở rìa, nhất là bóng ở xa vật.', 'Myth: a shadow edge is soft because the light is weak. In the lab the source’s brightness never changed, yet the edge changed when you changed the source width. Shadows are soft because the source has width. The Sun is very bright, yet outdoor shadows are slightly soft at the edge, especially far from the object.') },
+          { type: 'callout', kind: 'myth', text: bi('**Ngộ nhận:** bóng mờ rìa vì ánh sáng yếu. Trong thí nghiệm, độ sáng nguồn không đổi mà rìa vẫn đổi khi đổi bề rộng nguồn. Mặt Trời rất sáng, vậy mà bóng ngoài nắng vẫn hơi mờ rìa, nhất là bóng ở xa vật.', '**Myth:** a shadow edge is soft because the light is weak. In the lab the brightness never changed, yet the edge changed with the source width. The Sun is very bright, yet outdoor shadows are slightly soft, especially far from the object.') },
           { type: 'check', question: q('c-band', 'predict', 'Giữ nguyên nguồn rộng và vật chắn, rồi tăng khoảng cách từ vật chắn tới màn lên gấp đôi. Mỗi dải nửa tối sẽ thế nào?', 'Keep the wide source and blocker fixed and double the distance from the blocker to the screen. What happens to each partial-shadow band?', [
             a('Hẹp lại, vì ánh sáng tới màn xa thì yếu đi', 'It narrows, because light is weaker at a far screen', 'Độ yếu của ánh sáng không quyết định bề rộng dải. Hãy nhìn khoảng cách giữa hai tia biên ở phần 3.', 'Weaker light does not set the band’s width. Look at the gap between the two edge rays in part 3.'),
             a('Rộng gấp đôi, vì hai tia biên tách đều', 'It is twice as wide, because the two edge rays spread steadily', 'Đúng vì xa gấp đôi thì hai tia biên cách nhau gấp đôi.', 'Right: twice as far means the edge rays are twice as far apart.', true),
             a('Giữ nguyên, vì nguồn vẫn rộng như cũ', 'It stays the same, because the source is as wide as before', 'Nguồn không đổi nhưng màn cắt hai tia biên ở chỗ khác. Thử kéo thanh trượt vật chắn–màn để thấy số đo đổi.', 'The source is the same, but the screen cuts the two edge rays at another place. Drag the blocker-to-screen slider and watch the reading change.')
           ], 'Dải nửa tối rộng tỉ lệ với khoảng cách từ vật chắn tới màn.', 'Band width is proportional to the blocker-to-screen distance.') },
           { type: 'chain', title: bi('Ánh sáng mang năng lượng', 'Light carries energy'), items: [
-            bi('Ở phần 4, đèn bật mà không có tấm chắn thì quạt quay và bìa đen ấm lên. Có tấm chắn thì cả hai đứng yên. Vậy có thứ gì đó truyền từ đèn tới, và đó là **năng lượng ánh sáng**.', 'In part 4, with the lamp on and no shield, the fan turned and the black card warmed. With the shield, neither changed. So something travels from the lamp: **light energy**.'),
-            bi('Vật hấp thụ ánh sáng thì nhận năng lượng và nóng lên. Bìa đen hấp thụ nhiều ánh sáng nên ấm lên rõ hơn bìa trắng.', 'An object that absorbs light gains energy and warms up. Black card absorbs more light than white card, so it warms more.'),
-            bi('Pin mặt trời biến một phần năng lượng ánh sáng thành điện năng, đủ cho quạt nhỏ quay. Ít ánh sáng thì ít điện.', 'A solar panel turns part of the light energy into electrical energy, enough for a small fan. Less light, less electricity.'),
-            bi('Che ánh sáng là cắt đường truyền năng lượng. Vì thế chỗ trong bóng ít nóng hơn chỗ nắng.', 'Blocking the light cuts the energy’s path. That is why a spot in shadow stays cooler than a sunny spot.')
+            { svg: picEnergy, alt: bi('Trên: đèn chiếu tới, quạt quay, bìa đen nóng lên. Dưới: có tấm chắn, quạt đứng yên, bìa không nóng.', 'Top: the lamp shines, the fan turns, the black card warms up. Bottom: with a shield, the fan stops and the card stays cool.'),
+              text: bi('Đèn bật: quạt quay, bìa đen ấm lên. Có tấm chắn: cả hai đứng yên. Vậy ánh sáng mang **năng lượng**.', 'Lamp on: the fan turns and the black card warms. With the shield: neither changes. So light carries **energy**.') },
+            { svg: picBlackWhite, alt: bi('Đèn chiếu xuống bìa đen và bìa trắng. Bìa đen nóng lên nhiều hơn.', 'A lamp shines on a black card and a white card. The black card warms up more.'),
+              text: bi('Vật hấp thụ ánh sáng thì nhận năng lượng và nóng lên. Bìa đen hấp thụ nhiều hơn bìa trắng nên ấm hơn.', 'An object that absorbs light gains energy and warms up. Black card absorbs more than white card, so it warms more.') },
+            { svg: picSolar, alt: bi('Nắng chiếu vào tấm pin mặt trời, dây điện nối tới quạt nhỏ đang quay.', 'Sunlight falls on a solar panel; a wire leads to a small fan that turns.'),
+              text: bi('Pin mặt trời biến một phần năng lượng ánh sáng thành điện, đủ cho quạt nhỏ quay. Ít ánh sáng thì ít điện.', 'A solar panel turns part of the light energy into electricity, enough for a small fan. Less light, less electricity.') },
+            { svg: picShade, alt: bi('Cái cây chắn nắng tạo bóng râm. Nhiệt kế ngoài nắng chỉ cao, nhiệt kế trong bóng chỉ thấp hơn.', 'A tree blocks the sunlight and makes shade. The thermometer in the sun reads high; the one in the shade reads lower.'),
+              text: bi('Che ánh sáng là cắt đường truyền năng lượng. Vì thế chỗ trong bóng mát hơn chỗ nắng.', 'Blocking light cuts the path of the energy. That is why a spot in shadow stays cooler than a sunny spot.') }
           ] },
           { type: 'callout', kind: 'real', text: bi('Máy nước nóng năng lượng mặt trời trên mái nhà dùng ống màu tối hấp thụ nắng để làm nóng nước. Tấm pin mặt trời thì biến nắng thành điện. Cả hai đều lấy năng lượng từ ánh sáng.', 'A rooftop solar water heater uses dark tubes that absorb sunlight to heat the water. A solar panel turns sunlight into electricity. Both take their energy from light.') }
         ]
       },
       summary: {
-        figure: overview,
+        figure: { svg: figMap,
+          alt: bi('Sơ đồ: ở giữa là Ánh sáng, bốn nhánh. Một: đèn pin phát chùm sáng, các tia thẳng. Hai: ba loại chùm song song, hội tụ, phân kì. Ba: nguồn rộng, vật chắn, màn có vùng tối ở giữa và vùng nửa tối hai bên. Bốn: nắng chiếu tấm pin làm quạt quay.',
+            'Diagram: Light in the centre, four branches. One: a flashlight beam with straight rays. Two: parallel, convergent and divergent beams. Three: a wide source, a blocker and a screen with full shadow in the middle and partial shadow on each side. Four: sunlight on a solar panel turns a fan.'),
+          caption: bi('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          bi('Trong không khí, ánh sáng truyền thẳng. Tia sáng là nét vẽ chỉ hướng; chùm sáng có bề rộng và có thể song song, hội tụ hoặc phân kì.', 'In air, light travels straight. A ray is a drawn line showing direction; a beam has width and can be parallel, convergent or divergent.'),
-          bi('Ánh sáng mang năng lượng. Năng lượng ấy làm vật hấp thụ nóng lên, và pin mặt trời có thể biến nó thành điện.', 'Light carries energy: it warms what absorbs it and can become electricity in a solar panel.'),
-          bi('Một điểm ở vùng tối khi vật chắn che toàn bộ nguồn; che một phần nguồn thì ở vùng nửa tối.', 'A point is in full shadow when the blocker hides the whole source; hiding only part of it gives partial shadow.'),
-          bi('Nguồn điểm cho bóng sắc. Nguồn rộng cho dải nửa tối, và dải ấy rộng ra khi màn xa vật chắn hơn hoặc khi nguồn rộng hơn.', 'A point source gives a sharp shadow. A wide source gives a penumbra that widens with a farther screen and a wider source.'),
-          bi('Nhật thực, nguyệt thực và bóng cây dài ngắn trong ngày đều là bóng của một vật chắn và giải thích được bằng tia sáng đi thẳng.', 'Eclipses and the changing length of a tree’s shadow are all shadows of a blocker and follow from straight rays.')
+          { svg: picRay, alt: bi('Tia sáng: đường thẳng có mũi tên.', 'A light ray: a straight line with an arrow.'),
+            text: bi('Trong không khí, ánh sáng đi thẳng; tia sáng là nét vẽ chỉ hướng.', 'In air, light travels straight; a ray is a drawn line showing direction.') },
+          { svg: picThree, alt: bi('Ba loại chùm sáng.', 'Three kinds of beam.'),
+            text: bi('Chùm sáng song song, hội tụ hoặc phân kì; mỗi tia vẫn thẳng.', 'Beams are parallel, convergent or divergent; every ray is still straight.') },
+          { svg: pic(shadowArt(24, true) + T(200, 214, 'tối giữa, nửa tối hai bên', 'full in the middle, partial at the sides', lb(ink, 18)), 240), alt: bi('Vùng tối ở giữa, vùng nửa tối hai bên.', 'Full shadow in the middle, partial shadow on each side.'),
+            text: bi('Che cả nguồn: vùng tối. Che một phần nguồn: vùng nửa tối.', 'Whole source hidden: full shadow. Part hidden: partial shadow.') },
+          { svg: picDouble, alt: bi('Màn xa gấp đôi, dải nửa tối rộng gấp đôi.', 'Twice as far, the band is twice as wide.'),
+            text: bi('Nguồn điểm: bóng sắc. Nguồn rộng: dải nửa tối, rộng hơn khi màn xa.', 'Point source: sharp shadow. Wide source: a band that widens with a farther screen.') },
+          { svg: picSolar, alt: bi('Nắng làm quạt chạy nhờ pin mặt trời.', 'Sunlight runs a fan through a solar panel.'),
+            text: bi('Ánh sáng mang năng lượng: làm vật nóng lên, pin mặt trời tạo điện.', 'Light carries energy: it warms things, and solar panels make electricity.') },
+          { svg: eclipseFigure.svg, alt: eclipseFigure.alt,
+            text: bi('Nhật thực, bóng cây dài ngắn: đều là bóng, giải thích bằng tia thẳng.', 'Eclipses and changing tree shadows are all shadows, explained by straight rays.') }
         ],
-        links: [{ lesson: 'p7-reflection', note: bi('Bài sau, tia sáng chạm gương rồi đổi hướng. Ta vẫn dùng đúng mô hình tia thẳng của bài này.', 'In the next lesson a ray hits a mirror and changes direction. We keep using this lesson’s straight-ray model.') }]
+        links: [{ lesson: 'p7-reflection', note: bi('Bài sau, tia sáng chạm gương rồi đổi hướng. Ta vẫn dùng mô hình tia thẳng của bài này.', 'Next, a ray hits a mirror and changes direction. We keep this lesson’s straight-ray model.') }]
       },
       practice: {
         questions: [

@@ -47,6 +47,13 @@
       if (name.indexOf(lesson.id + '/') !== 0 && name.indexOf('shared/') !== 0) err(path, 'widget "' + name + '" must be named "' + lesson.id + '/..." or "shared/..."');
       if (!opts.skipWidgetLookup && !widgets[name]) err(path, 'widget "' + name + '" is not registered');
     }
+    /** Bi, or a picture card { text: Bi, svg, alt } (picture first, few words: grade 3 reads less). */
+    function picItem(it, path, max) {
+      if (it && typeof it === 'object' && it.text !== undefined) {
+        bi(it.text, path + '.text', max);
+        figure({ svg: it.svg, alt: it.alt }, path, true);
+      } else bi(it, path, max);
+    }
     function figure(f, path, required) {
       if (!f) { if (required) err(path, 'figure is required'); return; }
       var hasSvg = typeof f.svg === 'string', hasW = typeof f.widget === 'string';
@@ -200,7 +207,7 @@
           else if (b.type === 'chain') {
             nChain++;
             if (b.title !== undefined) bi(b.title, p + '.title');
-            if (arr(b.items, p + '.items', 2, 6)) b.items.forEach(function (it, k) { bi(it, p + '.items[' + k + ']', 300); });
+            if (arr(b.items, p + '.items', 2, 6)) b.items.forEach(function (it, k) { picItem(it, p + '.items[' + k + ']', 300); });
           } else if (b.type === 'check') { nCheck++; question(b.question, p + '.question', false); if (b.question) checkIds.push(b.question); }
           else if (b.type === 'widget') widgetName(b.widget, p + '.widget');
         });
@@ -212,7 +219,7 @@
     // 4 summary
     if (s.summary) {
       figure(s.summary.figure, 'steps.summary.figure', true);
-      if (arr(s.summary.keyPoints, 'steps.summary.keyPoints', 3, 6)) s.summary.keyPoints.forEach(function (k, i) { bi(k, 'steps.summary.keyPoints[' + i + ']', 200); });
+      if (arr(s.summary.keyPoints, 'steps.summary.keyPoints', 3, 6)) s.summary.keyPoints.forEach(function (k, i) { picItem(k, 'steps.summary.keyPoints[' + i + ']', 200); });
       if (s.summary.links !== undefined && arr(s.summary.links, 'steps.summary.links')) s.summary.links.forEach(function (l, i) {
         if (!nodes[l.lesson]) err('steps.summary.links[' + i + '].lesson', 'unknown lesson "' + l.lesson + '"');
         bi(l.note, 'steps.summary.links[' + i + '].note');

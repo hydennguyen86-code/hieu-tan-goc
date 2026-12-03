@@ -41,24 +41,6 @@
     label(548, 140, 'Công tắc', 'Switch', '#172554', 15) +
     '<path d="M500 120 L500 170 L334 170 L334 130" fill="none" stroke="#94a3b8" stroke-width="3"/>', 220);
 
-  var mapFig = svg(
-    '<rect x="200" y="14" width="240" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' +
-    label(320, 42, 'Nam châm điện', 'Electromagnet', '#1e3a8a', 19) +
-    '<path d="M320 74v22M164 96h312M164 96v22M476 96v22M164 214v22M476 214v22" fill="none" stroke="#64748b" stroke-width="3"/>' +
-    '<rect x="16" y="118" width="296" height="96" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
-    label(164, 146, 'Cấu tạo', 'Parts', '#172554', 17) +
-    label(164, 174, 'Ống dây + lõi sắt non', 'Coil + soft iron core', '#475569', 15) +
-    label(164, 198, 'pin + công tắc', 'cells + switch', '#475569', 15) +
-    '<rect x="328" y="118" width="296" height="96" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
-    label(476, 146, 'Làm mạnh hơn', 'Make it stronger', '#172554', 17) +
-    label(476, 174, 'Thêm vòng dây', 'More turns of wire', '#475569', 15) +
-    label(476, 198, 'thêm pin nối tiếp', 'more cells in series', '#475569', 15) +
-    '<rect x="16" y="236" width="296" height="96" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
-    label(164, 264, 'Đảo chiều dòng điện', 'Reverse the current', '#172554', 17) +
-    label(164, 292, 'Hai cực N, S đổi chỗ', 'N and S swap ends', '#475569', 15) +
-    '<rect x="328" y="236" width="296" height="96" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
-    label(476, 264, 'Ngắt dòng điện', 'Switch the current off', '#172554', 17) +
-    label(476, 292, 'Hết từ tính, nhả kẹp', 'Magnetism gone, clips fall', '#475569', 15), 348);
 
 
   function bar(x, y, width, reverse) {
@@ -80,9 +62,202 @@
     bar(190, 214, 260, false) +
     label(320, 276, 'Thanh nam châm', 'A bar magnet', '#172554', 16), 304);
 
+  /* ---------- Picture-first kit (SPEC §21): big shapes, few words. KL.svg.t draws the English line under the Vietnamese one. ---------- */
+  var INK = '#172554', MUTED = '#64748b', COPPER = '#b45309', IRON = '#94a3b8', STEEL = '#334155', RED = '#b91c1c', BLUE = '#1d4ed8', TEAL = '#0f766e', HOT = '#ea580c', GREY = '#a8a29e';
+  function pic(inner, h) {
+    h = h || 220;
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  }
+  function arrow(x1, y1, x2, y2, color, w) {
+    var a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 13 * Math.cos(a - 0.5), hy = y2 - 13 * Math.sin(a - 0.5), kx = x2 - 13 * Math.cos(a + 0.5), ky = y2 - 13 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) +
+      '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="' + (w || 5) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function lab(x, y, vi, en, color, size) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK }); }
+  /* compass seen from above: red = N end of the needle; deg = turn from north (clockwise); tick = little north mark on the rim */
+  function compass(cx, cy, r, deg, tick) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff" stroke="#475569" stroke-width="3"/>' +
+      (tick ? '<path d="M' + (cx - 6) + ',' + (cy - r - 2) + ' L' + cx + ',' + (cy - r - 11) + ' L' + (cx + 6) + ',' + (cy - r - 2) + ' Z" fill="#475569"/>' : '') +
+      '<g transform="rotate(' + deg + ' ' + cx + ' ' + cy + ')"><path d="M' + cx + ',' + (cy - r + 6) + ' L' + (cx + 7) + ',' + cy + ' L' + (cx - 7) + ',' + cy + ' Z" fill="' + RED + '"/>' +
+      '<path d="M' + cx + ',' + (cy + r - 6) + ' L' + (cx + 7) + ',' + cy + ' L' + (cx - 7) + ',' + cy + ' Z" fill="' + BLUE + '"/></g>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#1e293b"/>';
+  }
+  /* horizontal coil: n turns between x and x+w; core 'iron' or none */
+  function coilH(x, cy, w, n, core, on) {
+    var s = core ? '<rect x="' + (x - 10) + '" y="' + (cy - 12) + '" width="' + (w + 20) + '" height="24" rx="4" fill="' + IRON + '" stroke="#475569" stroke-width="2"/>'
+      : '<rect x="' + x + '" y="' + (cy - 12) + '" width="' + w + '" height="24" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>';
+    for (var i = 0; i < n; i++) s += '<ellipse cx="' + (x + 6 + i * (w - 12) / (n - 1)) + '" cy="' + cy + '" rx="7" ry="26" fill="none" stroke="' + (on === false ? GREY : COPPER) + '" stroke-width="4"/>';
+    return s;
+  }
+  /* vertical coil from y to y+len; core 'iron', 'steel' or none */
+  function coilV(cx, y, n, core, on, len) {
+    len = len || 100;
+    var s = core ? '<rect x="' + (cx - 13) + '" y="' + (y - 8) + '" width="26" height="' + (len + 16) + '" rx="4" fill="' + (core === 'steel' ? STEEL : IRON) + '" stroke="#475569" stroke-width="2"/>'
+      : '<rect x="' + (cx - 13) + '" y="' + (y - 8) + '" width="26" height="' + (len + 16) + '" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>';
+    for (var i = 0; i < n; i++) s += '<ellipse cx="' + cx + '" cy="' + (y + 6 + i * (len - 12) / (n - 1)) + '" rx="26" ry="7" fill="none" stroke="' + (on === false ? GREY : COPPER) + '" stroke-width="4"/>';
+    return s;
+  }
+  function clip(x, y, tilt) {
+    return '<rect x="' + (x - 5) + '" y="' + y + '" width="10" height="22" rx="5" fill="none" stroke="#475569" stroke-width="3"' + (tilt ? ' transform="rotate(' + tilt + ' ' + x + ' ' + (y + 11) + ')"' : '') + '/>';
+  }
+  /* n clips hanging under a coil tip, rows of 3 */
+  function clipsHang(cx, y, n) {
+    var s = '';
+    for (var i = 0; i < n; i++) { var r = Math.floor(i / 3), c = i % 3, inRow = Math.min(3, n - r * 3); s += clip(cx + (c - (inRow - 1) / 2) * 15, y + r * 24); }
+    return s;
+  }
+  /* n clips lying on the floor line at y */
+  function clipsFloor(cx, y, n) {
+    var s = '<line x1="' + (cx - 60) + '" y1="' + (y + 8) + '" x2="' + (cx + 60) + '" y2="' + (y + 8) + '" stroke="#cbd5e1" stroke-width="3"/>';
+    for (var i = 0; i < n; i++) s += clip(cx - (n - 1) * 13 + i * 26, y - 14, 80 + i * 6);
+    return s;
+  }
+  /* AA cell standing up, + on top */
+  function cellV(x, y) {
+    return '<rect x="' + (x + 7) + '" y="' + (y - 6) + '" width="10" height="7" rx="2" fill="#92400e"/><rect x="' + x + '" y="' + y + '" width="24" height="54" rx="5" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>' +
+      T(x + 12, y + 20, '+', '+', { size: 16, weight: 800, fill: '#92400e' }) + T(x + 12, y + 46, '−', '−', { size: 16, weight: 800, fill: '#92400e' });
+  }
+  /* AA cell lying down, + on the right */
+  function cellH(x, y) {
+    return '<rect x="' + x + '" y="' + y + '" width="44" height="20" rx="5" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/><rect x="' + (x + 44) + '" y="' + (y + 6) + '" width="5" height="8" rx="2" fill="#92400e"/>';
+  }
+  function switchAt(x, y, closed) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#1e293b"/><circle cx="' + (x + 40) + '" cy="' + y + '" r="5" fill="#1e293b"/>' +
+      '<line x1="' + x + '" y1="' + y + '" x2="' + (x + (closed ? 40 : 34)) + '" y2="' + (y - (closed ? 0 : 22)) + '" stroke="' + (closed ? '#15803d' : RED) + '" stroke-width="5" stroke-linecap="round"/>';
+  }
+  function wire(d, on) { return '<path d="' + d + '" fill="none" stroke="' + (on ? HOT : GREY) + '" stroke-width="3.5" stroke-linejoin="round"/>'; }
+
+  /* 1. Oersted: compass under a straight wire (top view, north up). Current going north above the needle turns its N end west. */
+  function oersted(cx, deg, dir, vi, en) {
+    return compass(cx, 106, 36, deg, true) +
+      '<line x1="' + cx + '" y1="36" x2="' + cx + '" y2="172" stroke="' + (dir ? HOT : '#94a3b8') + '" stroke-width="5" opacity="0.75"/>' +
+      (dir > 0 ? arrow(cx + 14, 56, cx + 14, 34, HOT, 4) : dir < 0 ? arrow(cx + 14, 34, cx + 14, 56, HOT, 4) : '') +
+      lab(cx, 200, vi, en, INK, 18);
+  }
+  var picWire = pic(arrow(30, 140, 30, 70, MUTED, 4) + lab(30, 166, 'Bắc', 'North', MUTED, 15) +
+    oersted(126, 0, 0, 'không dòng', 'no current') + oersted(236, -50, 1, 'có dòng', 'current on') + oersted(346, 50, -1, 'đổi chiều', 'reversed'), 236);
+
+  /* 2. one wire: weak; many turns: the fields add up and the coil gets an N and an S pole */
+  var picCoil = pic(
+    '<line x1="22" y1="100" x2="142" y2="100" stroke="' + HOT + '" stroke-width="5"/>' +
+    '<ellipse cx="62" cy="100" rx="5" ry="16" fill="none" stroke="' + TEAL + '" stroke-width="2.5" stroke-dasharray="4 4"/>' +
+    '<ellipse cx="104" cy="100" rx="5" ry="16" fill="none" stroke="' + TEAL + '" stroke-width="2.5" stroke-dasharray="4 4"/>' +
+    lab(82, 206, '1 dây: yếu', 'one wire: weak', MUTED, 18) + arrow(150, 100, 176, 100, MUTED, 4) +
+    '<path d="M352,86 C390,20 170,20 208,86 M352,114 C390,180 170,180 208,114" fill="none" stroke="' + TEAL + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+    arrow(292, 37, 272, 37, TEAL, 3) + arrow(292, 163, 272, 163, TEAL, 3) +
+    coilH(220, 100, 120, 7, null, true) +
+    lab(199, 109, 'S', 'S', BLUE, 24) + lab(371, 109, 'N', 'N', RED, 24) +
+    lab(286, 206, 'nhiều vòng: mạnh', 'many turns: strong', INK, 18), 236);
+
+  /* 3. finding the poles: the needle's N end is pushed away from the coil's N end */
+  var picPoles = pic(coilH(62, 96, 140, 7, null, true) +
+    lab(38, 105, 'S', 'S', BLUE, 24) + lab(228, 105, 'N', 'N', RED, 24) +
+    compass(312, 96, 40, 90, false) + arrow(300, 40, 356, 40, RED, 4) +
+    lab(312, 168, 'đầu N kim bị đẩy', 'needle N pushed away', INK, 17) +
+    lab(132, 168, 'đổi chiều: N ⇄ S', 'reverse: N ⇄ S', MUTED, 17), 210);
+
+  /* 4. same coil, no core vs soft iron core */
+  var picCore = pic(coilV(100, 40, 8, null, true) + clipsHang(100, 152, 1) +
+    coilV(300, 40, 8, 'iron', true) + clipsHang(300, 152, 6) +
+    lab(98, 228, 'không lõi: ít kẹp', 'no core: few clips', MUTED, 17) +
+    lab(302, 228, 'lõi sắt non: nhiều kẹp', 'soft iron: many clips', INK, 17), 256);
+
+  /* 5. switch open: no current, the core lets go, the clips drop */
+  var circuitOff = cellV(54, 84) + switchAt(118, 56, false) +
+    wire('M66,78 V56 H118 M158,56 H210 V46 H224 M224,134 H196 V170 H66 V138', false) + coilV(250, 40, 8, 'iron', false);
+  var picOff = pic(circuitOff + lab(138, 104, 'ngắt', 'off', RED, 20) + clipsFloor(250, 196, 4) +
+    arrow(306, 140, 306, 178, MUTED, 3) + lab(345, 92, 'kẹp rơi', 'clips fall', INK, 18), 226);
+
+  /* soft iron vs hard steel: on, then off */
+  function keepPic(core, offHolds, vi, en) {
+    return pic(lab(110, 30, 'có dòng', 'current on', INK, 17) + lab(290, 30, 'ngắt dòng', 'current off', INK, 17) +
+      coilV(110, 72, 6, core, true, 70) + clipsHang(110, 152, 3) +
+      coilV(290, 72, 6, core, false, 70) + (offHolds ? clipsHang(290, 152, offHolds) : clipsFloor(290, 186, 3)) +
+      lab(200, 226, vi, en, core === 'steel' ? STEEL : '#475569', 20), 254);
+  }
+  var picSoft = keepPic('iron', 0, 'Sắt non', 'Soft iron');
+  var picSteel = keepPic('steel', 2, 'Thép cứng', 'Hard steel');
+  var picChoose = pic('<line x1="100" y1="14" x2="100" y2="52" stroke="#475569" stroke-width="4"/>' +
+    '<ellipse cx="100" cy="70" rx="64" ry="20" fill="' + IRON + '" stroke="#475569" stroke-width="3"/><ellipse cx="100" cy="70" rx="40" ry="11" fill="none" stroke="' + COPPER + '" stroke-width="4"/>' +
+    lab(100, 128, 'Nam châm điện', 'Electromagnet', INK, 17) + lab(100, 180, '→ sắt non', '→ soft iron', '#475569', 19) +
+    '<rect x="230" y="52" width="70" height="36" fill="' + RED + '"/><rect x="300" y="52" width="70" height="36" fill="' + BLUE + '"/>' +
+    lab(265, 77, 'N', 'N', '#fff', 20) + lab(335, 77, 'S', 'S', '#fff', 20) +
+    lab(300, 128, 'Nam châm vĩnh cửu', 'Permanent magnet', INK, 17) + lab(300, 180, '→ thép cứng', '→ hard steel', STEEL, 19), 214);
+
+  /* electric bell: arm pivots at (230, 200); electromagnet on the right pulls it; contact screw on the left */
+  function bell(step) {
+    var pulled = step === 2, on = step !== 2, ang = pulled ? 19.5 : 0;
+    var springEnd = 230 + 22 * Math.sin(ang * Math.PI / 180);
+    var s = '<circle cx="322" cy="62" r="36" fill="#fde68a" stroke="' + COPPER + '" stroke-width="3"/>' +
+      '<rect x="246" y="140" width="104" height="22" rx="3" fill="' + IRON + '" stroke="#475569" stroke-width="2"/>';
+    for (var i = 0; i < 7; i++) s += '<ellipse cx="' + (262 + i * 12) + '" cy="151" rx="5" ry="17" fill="none" stroke="' + (on ? COPPER : GREY) + '" stroke-width="3.5"/>';
+    s += '<rect x="164" y="101" width="8" height="18" fill="#475569"/><rect x="172" y="106" width="' + 54 + '" height="8" fill="#64748b"/>' +
+      '<rect x="168" y="190" width="14" height="22" fill="#475569"/>' +
+      '<path d="M182,184 l6,-8 l6,16 l6,-16 l6,16 l6,-16 l6,16 l' + ((springEnd - 218) / 1).toFixed(1) + ',-8" fill="none" stroke="#475569" stroke-width="2.5" transform="translate(0,-4)"/>' +
+      '<g transform="rotate(' + ang + ' 230 200)"><rect x="226" y="72" width="8" height="132" fill="#475569"/><circle cx="230" cy="62" r="13" fill="#1e293b"/></g>' +
+      '<circle cx="230" cy="204" r="5" fill="#1e293b"/>' +
+      cellV(40, 118) +
+      wire('M52,112 V110 H164 M52,172 V226 H96 M136,226 H366 V151 H350 M246,151 H240 V214 H230 V208', on) + switchAt(96, 226, true);
+    if (step === 1) s += arrow(236, 132, 262, 132, RED, 3) + lab(92, 44, 'Có dòng: hút', 'Current: pull', INK, 18);
+    if (step === 2) s += '<path d="M362,30 l14,-10 M368,52 l18,-2 M364,76 l16,8" stroke="' + COPPER + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="230" cy="110" r="14" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="4 3"/>' + lab(92, 44, 'Gõ chuông, mạch hở', 'Ding! Circuit opens', RED, 18);
+    if (step === 3) s += arrow(212, 156, 192, 156, '#15803d', 3) + lab(112, 44, 'Lò xo kéo về, lặp lại', 'Spring pulls back, repeat', INK, 18);
+    return pic(s, 240);
+  }
+  var picBell1 = bell(1), picBell2 = bell(2), picBell3 = bell(3);
+
+  /* permanent magnet vs electromagnet, side by side */
+  var figCompare = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" rx="12" fill="#f8fafc"/>' +
+    '<rect x="12" y="12" width="300" height="276" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><rect x="328" y="12" width="300" height="276" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' +
+    lab(162, 40, 'Nam châm vĩnh cửu', 'Permanent magnet', INK, 19) + lab(478, 40, 'Nam châm điện', 'Electromagnet', INK, 19) +
+    '<rect x="92" y="76" width="70" height="34" fill="' + RED + '"/><rect x="162" y="76" width="70" height="34" fill="' + BLUE + '"/>' + lab(127, 100, 'N', 'N', '#fff', 19) + lab(197, 100, 'S', 'S', '#fff', 19) +
+    cellH(366, 82) + switchAt(436, 92, true) + wire('M415,92 H436 M476,92 H498', true) + coilH(510, 92, 76, 5, 'iron', true) +
+    lab(162, 156, '✓ luôn có từ tính', '✓ always magnetic', '#15803d', 17) + lab(162, 204, '✓ không cần pin', '✓ needs no battery', '#15803d', 17) + lab(162, 252, '✗ không tắt được', '✗ cannot switch off', RED, 17) +
+    lab(478, 156, '✓ bật, tắt, đổi cực', '✓ on, off, swap poles', '#15803d', 17) + lab(478, 204, '✓ chỉnh độ mạnh', '✓ change the strength', '#15803d', 17) + lab(478, 252, '✗ cần nguồn, dòng lớn thì nóng', '✗ needs power, gets hot', RED, 17) +
+    '</svg>';
+
+  /* key-point pictures */
+  var picStronger = (function () {
+    function panel(cx, n, cells, clips, vi, en) {
+      var s = '';
+      for (var i = 0; i < cells; i++) s += cellH(cx - (cells - 1) * 28 - 22 + i * 56, 14);
+      return s + coilV(cx, 58, n, 'iron', true, 80) + clipsHang(cx, 148, clips) + lab(cx, 200, vi, en, INK, 18);
+    }
+    return pic(panel(70, 4, 1, 1, 'ban đầu', 'start') + panel(200, 8, 1, 3, '+ vòng', '+ turns') + panel(330, 4, 2, 3, '+ pin', '+ cells'), 230);
+  })();
+  var picFlip = pic(coilH(110, 62, 160, 7, 'iron', true) + lab(80, 71, 'S', 'S', BLUE, 24) + lab(300, 71, 'N', 'N', RED, 24) +
+    arrow(40, 86, 40, 136, MUTED, 4) + lab(352, 120, 'đổi chiều', 'reverse', MUTED, 17) +
+    coilH(110, 160, 160, 7, 'iron', true) + lab(80, 169, 'N', 'N', RED, 24) + lab(300, 169, 'S', 'S', BLUE, 24), 214);
+  var picSafe = pic(cellV(56, 86) + switchAt(112, 70, true) + wire('M68,80 V70 H112 M152,70 H196 V60 H214 M214,128 H190 V160 H68 V140', true) + coilV(240, 56, 6, 'iron', true, 70) +
+    '<path d="M48,64 q6,-8 0,-16 q-6,-8 0,-16 M68,58 q6,-8 0,-16 q-6,-8 0,-16 M88,64 q6,-8 0,-16 q-6,-8 0,-16" fill="none" stroke="' + HOT + '" stroke-width="3" stroke-linecap="round"/>' +
+    lab(68, 188, 'nóng!', 'hot!', HOT, 20) +
+    '<circle cx="334" cy="92" r="34" fill="#fff" stroke="#475569" stroke-width="3"/><path d="M334,92 V68 M334,92 L352,100" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>' +
+    lab(334, 160, 'vài giây', 'a few seconds', INK, 18), 220);
+
+  /* summary map: the electromagnet in the middle, four branches */
+  var mapPic = (function () {
+    function boxAt(x, y, inner, vi, en) {
+      return '<rect x="' + x + '" y="' + y + '" width="240" height="160" rx="16" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' + inner + lab(x + 120, y + 128, vi, en, INK, 19);
+    }
+    var s = '<svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="440" rx="12" fill="#f8fafc"/>' +
+      '<path d="M266,183 L250,170 M374,183 L390,170 M266,257 L250,270 M374,257 L390,270" stroke="#64748b" stroke-width="4"/>';
+    s += boxAt(16, 16, cellV(34, 40) + switchAt(70, 40, true) + wire('M46,34 V40 H70 M110,40 H128 V64 M46,94 V104 H128 V96', true) + coilH(140, 80, 80, 5, 'iron', true),
+      'Ống dây + lõi sắt non', 'Coil + soft iron core');
+    s += boxAt(384, 16, coilV(450, 34, 3, 'iron', true, 50) + clipsHang(450, 94, 1) + arrow(492, 60, 518, 60, MUTED, 4) +
+      coilV(560, 34, 6, 'iron', true, 50) + clipsHang(560, 94, 3),
+      '+ vòng, + pin: mạnh hơn', '+ turns, + cells: stronger');
+    s += boxAt(16, 264, coilH(102, 330, 56, 5, 'iron', true) + lab(72, 338, 'S', 'S', BLUE, 22) + lab(188, 338, 'N', 'N', RED, 22) +
+      '<path d="M78,300 Q130,268 182,300" fill="none" stroke="#64748b" stroke-width="4"/>' + arrow(160, 286, 182, 300, MUTED, 4) + arrow(100, 286, 78, 300, MUTED, 4),
+      'Đổi chiều dòng: N ⇄ S', 'Reverse current: N ⇄ S');
+    s += boxAt(384, 264, switchAt(408, 318, false) + coilV(500, 286, 5, 'iron', false, 50) + clipsFloor(566, 360, 2).replace(/<line[^>]*>/, '') + arrow(566, 296, 566, 330, MUTED, 3),
+      'Ngắt dòng: kẹp rơi', 'Switch off: clips drop');
+    s += '<circle cx="320" cy="220" r="68" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' + lab(320, 218, 'Nam châm điện', 'Electromagnet', '#1e3a8a', 16);
+    return s + '</svg>';
+  })();
+
   KL.registerLesson({
     id: 'p7-electromagnet',
-    version: 2,
+    version: 3,
     minutes: 38,
     summary: bi('Dòng điện làm kim la bàn lệch. Quấn dây quanh lõi sắt non thành nam châm bật tắt được. Đóng mạch thì hút kẹp, ngắt mạch thì nhả.',
       'A current turns a compass needle. Wind wire round a soft iron core for a magnet you can switch: close the circuit and it holds clips, open it and they drop.'),
@@ -138,34 +313,49 @@
       why: {
         blocks: [
           { type: 'chain', title: bi('Từ dòng điện đến nam châm có công tắc', 'From a current to a magnet with a switch'), items: [
-            bi('Dòng điện chạy trong dây thẳng làm kim la bàn lệch khỏi hướng Bắc. Ngắt dòng thì kim lại chỉ Bắc. Vậy dòng điện tạo ra từ trường quanh dây. Đổi chiều dòng thì kim lệch ngược lại.',
-              'A current in a straight wire turns a compass needle away from north; cut the current and it points north again. So a current makes a magnetic field around the wire, and reversing it turns the needle the other way.'),
-            bi('Một dây thẳng chỉ tạo từ trường yếu. Nếu quấn dây thành nhiều vòng sát nhau, từ trường các vòng sẽ cộng lại trong lòng ống dây. Ống dây có dòng điện giống một thanh nam châm, có hai cực N và S.',
-              'One straight wire makes only a weak field. Wind it into many close turns and the turns\' fields add up inside the coil. A coil carrying current acts like a bar magnet with an N and an S pole.'),
-            bi('Muốn tìm cực, con đặt la bàn sát một đầu ống dây. Nếu đầu N của kim bị đẩy ra xa thì đầu ống dây đó là cực N. Đổi chiều dòng điện thì hai cực đổi chỗ.',
-              'Find the poles with a compass: hold it beside one end of the coil. If the needle\'s N end is pushed away, that end of the coil is an N pole. Reverse the current and the poles swap.'),
-            bi('Luồn lõi sắt non vào lòng ống dây. Sắt non bị từ hoá mạnh, và từ trường của nó cộng vào từ trường ống dây. Nhờ vậy nam châm mạnh hơn nhiều so với ống dây không lõi, và hút được nhiều kẹp hơn.',
-              'Slide a soft iron core into the coil. The iron magnetises strongly and its field adds to the coil\'s, so the magnet is far stronger than an empty coil and holds more clips.'),
-            bi('Ngắt công tắc thì dòng điện bằng 0, từ trường do dòng điện tạo ra biến mất, và lõi sắt non mất gần hết từ tính. Kẹp giấy rơi xuống. Vậy nam châm điện có "công tắc" riêng.',
-              'Open the switch: the current is zero, the field made by the current disappears and the soft iron loses almost all its magnetism. The clips fall: the electromagnet has its own switch.')
+            { svg: picWire, alt: bi('Ba la bàn nằm dưới một dây thẳng. Không có dòng: kim chỉ Bắc. Dòng chạy về phía Bắc: kim lệch sang trái. Dòng đổi chiều: kim lệch sang phải.',
+              'Three compasses under a straight wire. No current: the needle points north. Current flowing north: the needle turns left. Reversed current: it turns right.'),
+              text: bi('Bật dòng: kim lệch. Ngắt dòng: kim chỉ Bắc. Đổi chiều: kim lệch ngược lại. Vậy dòng điện tạo ra từ trường quanh dây.',
+                'Current on: the needle turns. Current off: it points north. Reversed: it turns the other way. So a current makes a magnetic field around the wire.') },
+            { svg: picCoil, alt: bi('Bên trái: một dây thẳng có vòng từ trường mờ, yếu. Bên phải: ống dây nhiều vòng, đường sức đi qua lòng ống, cực S bên trái, cực N bên phải.',
+              'Left: one straight wire with faint, weak field rings. Right: a coil of many turns with field lines through it, S on the left and N on the right.'),
+              text: bi('Một dây thẳng chỉ tạo từ trường yếu. Quấn nhiều vòng, từ trường các vòng cộng lại: ống dây có cực N và S.',
+                'One straight wire makes only a weak field. Wind it into many turns and their fields add up: the coil gets an N and an S pole.') },
+            { svg: picPoles, alt: bi('La bàn đặt sát đầu phải ống dây. Đầu N màu đỏ của kim bị đẩy ra xa, nên đầu phải là cực N. Đổi chiều dòng thì N và S đổi chỗ.',
+              'A compass beside the right end of the coil. The red N end of the needle is pushed away, so the right end is N. Reverse the current and N and S swap.'),
+              text: bi('Đầu N của kim bị đẩy ra xa thì đầu ống dây đó là cực N. Đổi chiều dòng, hai cực đổi chỗ.',
+                'If the needle\'s N end is pushed away, that end of the coil is N. Reverse the current and the poles swap.') },
+            { svg: picCore, alt: bi('Hai ống dây giống nhau. Ống không lõi hút 1 kẹp. Ống có lõi sắt non hút cả chùm kẹp.',
+              'Two identical coils. The one with no core holds 1 clip. The one with a soft iron core holds a bunch of clips.'),
+              text: bi('Luồn lõi sắt non vào ống dây. Sắt non bị từ hoá mạnh, góp thêm từ trường: hút nhiều kẹp hơn hẳn.',
+                'Slide a soft iron core into the coil. The iron magnetises strongly and adds its field: it holds far more clips.') },
+            { svg: picOff, alt: bi('Công tắc mở, dây và ống dây màu xám vì không có dòng. Các kẹp giấy rơi xuống sàn.',
+              'The switch is open; the wires and coil are grey because there is no current. The paper clips fall to the floor.'),
+              text: bi('Ngắt công tắc: hết dòng điện, hết từ trường, sắt non mất gần hết từ tính. Kẹp rơi: nam châm điện tắt được.',
+                'Open the switch: no current, no field, and the soft iron loses almost all its magnetism. The clips fall: the electromagnet switches off.') }
           ] },
           { type: 'figure', svg: coilFig, alt: bi('Ống dây quấn quanh lõi sắt non, có hai cực S bên trái và N bên phải và đường sức từ đi ra từ N về S; bên dưới là thanh nam châm S, N có cùng dạng.', 'A coil on a soft iron core with S on the left and N on the right and field lines running from N to S; below is a bar magnet with the same S and N.'), caption: bi('Ống dây có dòng điện cư xử như thanh nam châm.', 'A live coil behaves like a bar magnet.') },
-          { type: 'callout', kind: 'model', text: bi('Bàn thử dùng quy ước minh hoạ, độ mạnh = hệ số lõi × số vòng × số pin; số kẹp là phần nguyên của độ mạnh chia 20, tối đa 12. La bàn đặt sát ngay dưới dây thẳng nên kim lệch rõ, dù dây thẳng yếu hơn mọi ống dây cùng số pin. Bàn thử giả định dòng điện tăng theo số pin và gần như giữ nguyên khi thêm vài chục vòng (dây ngắn, pin tốt). Thực tế dây dài hơn cản dòng nhiều hơn chút, nên mức tăng thật nhỏ hơn bàn thử.',
-            'The bench uses illustrative conventions (the compass sits right under the straight wire, so it turns clearly although a straight wire is weaker than any coil on the same cells): strength = core factor x turns x cells; clips = the whole part of strength / 20, capped at 12. Assumption: the current rises with the number of cells and stays almost the same when a few tens of turns are added (short wire, good cell). In reality longer wire resists the current a bit more, so the real gain is smaller than in the bench.') },
-          { type: 'callout', kind: 'myth', text: bi('**"Lõi nào cũng làm nam châm điện mạnh lên."** Không phải. Chỉ vật liệu từ như sắt non mới bị từ hoá mạnh và góp thêm từ trường. Lõi gỗ, nhựa hay không khí gần như không làm từ trường mạnh hơn. Trong bàn thử, lõi gỗ và không lõi hút ít kẹp như nhau, kim cũng lệch rất ít.',
-            '**"Any core makes an electromagnet stronger."** Not so. Only a magnetic material like soft iron magnetises strongly and adds to the field. A wood or plastic core, or no core, barely strengthens the field; in the bench, wood and air hold equally few clips and the needle turns very little.') },
+          { type: 'callout', kind: 'model', text: bi('**Bàn thử là mô hình minh hoạ.** Độ mạnh = hệ số lõi × số vòng × số pin. Số kẹp = phần nguyên của (độ mạnh : 20), tối đa 12. Đây là quy ước để so sánh, không phải số đo thật.',
+            '**The bench is an illustrative model.** Strength = core factor x turns x cells. Clips = the whole part of (strength / 20), at most 12. These are conventions for comparing, not real measurements.') },
+          { type: 'callout', kind: 'model', text: bi('**Giả định của bàn thử:** dòng tăng theo số pin, gần như không đổi khi thêm vài chục vòng. Thực tế dây dài cản dòng hơn chút, nên thêm vòng mạnh lên ít hơn. La bàn nằm ngay dưới dây thẳng nên kim lệch rõ.',
+            '**Bench assumptions:** the current rises with the cells and stays almost the same when a few tens of turns are added. Really, longer wire resists a bit more, so extra turns help less. The compass sits right under the straight wire, so it turns clearly.') },
+          { type: 'callout', kind: 'myth', text: bi('**"Lõi nào cũng làm nam châm điện mạnh lên."** Không. Chỉ vật liệu từ như sắt non mới bị từ hoá mạnh. Lõi gỗ, nhựa hay không lõi gần như không giúp: ở bàn thử, lõi gỗ và không lõi hút ít kẹp như nhau.',
+            '**"Any core makes an electromagnet stronger."** No. Only a magnetic material like soft iron magnetises strongly. Wood, plastic or no core barely helps: in the bench, wood and no core hold equally few clips.') },
           { type: 'chain', title: bi('Vì sao lõi là sắt non, không phải thép cứng?', 'Why a soft iron core and not hard steel?'), items: [
-            bi('Cả sắt non và thép cứng đều là vật liệu từ, nhưng sắt non nhiễm từ rất nhanh và mất từ tính gần hết ngay khi ngắt dòng.',
-              'Soft iron and hard steel are both magnetic materials, but soft iron magnetises very quickly and loses almost all its magnetism as soon as the current stops.'),
-            bi('Thép cứng nhiễm từ khó hơn nhưng giữ từ tính rất lâu, kể cả khi đã ngắt dòng điện.',
-              'Hard steel is harder to magnetise but keeps its magnetism for a long time, even after the current stops.'),
-            bi('Nam châm điện cần "tắt" được nên lõi là sắt non. Nam châm vĩnh cửu cần giữ từ tính mãi nên làm bằng thép cứng hoặc hợp kim đặc biệt.',
-              'An electromagnet must switch off, so its core is soft iron. A permanent magnet must keep its magnetism, so it is made of hard steel or a special alloy.')
+            { svg: picSoft, alt: bi('Lõi sắt non: có dòng thì hút 3 kẹp, ngắt dòng thì kẹp rơi hết xuống sàn.', 'Soft iron core: with current it holds 3 clips; with the current off they all fall.'),
+              text: bi('Sắt non và thép cứng đều là vật liệu từ. Sắt non nhiễm từ rất nhanh, ngắt dòng là mất gần hết từ tính.',
+                'Soft iron and hard steel are both magnetic materials. Soft iron magnetises very fast and loses almost all of it when the current stops.') },
+            { svg: picSteel, alt: bi('Lõi thép cứng: có dòng thì hút kẹp, ngắt dòng rồi vẫn giữ 2 kẹp.', 'Hard steel core: with current it holds clips; with the current off it still keeps 2 clips.'),
+              text: bi('Thép cứng nhiễm từ khó hơn, nhưng giữ từ tính rất lâu, kể cả khi đã ngắt dòng.',
+                'Hard steel is harder to magnetise but keeps its magnetism for a long time, even after the current stops.') },
+            { svg: picChoose, alt: bi('Đĩa cần cẩu nam châm điện dùng sắt non. Thanh nam châm vĩnh cửu dùng thép cứng.', 'A crane\'s electromagnet disc uses soft iron. A permanent bar magnet uses hard steel.'),
+              text: bi('Nam châm điện cần tắt được: lõi sắt non. Nam châm vĩnh cửu cần giữ từ: dùng thép cứng hoặc hợp kim đặc biệt.',
+                'An electromagnet must switch off: soft iron core. A permanent magnet must stay magnetic: hard steel or a special alloy.') }
           ] },
-          { type: 'callout', kind: 'myth', text: bi('**"Đổi chiều dòng điện thì nam châm điện yếu đi."** Không đúng. Đổi chiều chỉ làm hai cực N, S đổi chỗ, độ mạnh giữ nguyên nếu dòng điện lớn như cũ. Đổi chiều không phải là ngắt dòng. Dòng điện vẫn chạy, chỉ chạy theo chiều ngược lại.',
-            '**"Reversing the current weakens an electromagnet."** No: reversing only swaps the N and S poles, and the strength stays the same if the current is as large as before. Reversing is not switching off; the current still flows, just the other way.') },
-          { type: 'callout', kind: 'warning', text: bi('**An toàn khi tự làm.** Con dùng 1–2 pin kiềm 1,5 V và dây đồng có vỏ cách điện, và làm cùng người lớn. Cuộn dây ngắn nối thẳng vào pin cản dòng rất ít, nên dòng điện lớn và pin, dây nóng nhanh. Vì vậy chỉ đóng mạch vài giây mỗi lần rồi ngắt cho nguội. Thấy nóng thì ngắt ngay. Không nối tắt hai cực pin, và tuyệt đối không cắm dây vào ổ điện gia đình.',
-            '**Safety when building at home:** use one or two 1.5 V alkaline cells and insulated copper wire, with an adult. A short coil joined straight to a cell resists the current very little, so the current is large and the cell and wire heat fast: close the circuit only for a few seconds at a time, then open it to cool; if it feels hot, disconnect at once. Never short the cell terminals; never plug the wires into a mains socket.') },
+          { type: 'callout', kind: 'myth', text: bi('**"Đổi chiều dòng điện thì nam châm điện yếu đi."** Không. Đổi chiều chỉ làm hai cực N, S đổi chỗ. Dòng vẫn chạy, chỉ ngược chiều, nên độ mạnh giữ nguyên nếu dòng lớn như cũ.',
+            '**"Reversing the current weakens an electromagnet."** No. Reversing only swaps the N and S poles. The current still flows, just the other way, so the strength stays the same if the current is as large as before.') },
+          { type: 'callout', kind: 'warning', text: bi('**An toàn:** 1–2 pin kiềm 1,5 V, dây có vỏ, làm cùng người lớn. Cuộn ngắn nối thẳng pin cho dòng lớn, pin và dây nóng nhanh. Chỉ đóng mạch vài giây; thấy nóng thì ngắt ngay. Không nối tắt pin, không cắm ổ điện.',
+            '**Safety:** one or two 1.5 V alkaline cells, insulated wire, with an adult. A short coil straight on a cell gives a large current, so cell and wire heat fast. Close the circuit only for a few seconds; if it feels hot, disconnect at once. Never short the cell, never use a mains socket.') },
           { type: 'check', question: q('c-off', 'explain', 'Cần cẩu nam châm điện đang hút một tấm sắt. Người lái bấm nút ngắt dòng. Vì sao tấm sắt rơi xuống?',
             'An electromagnet crane is holding a steel plate. The driver presses the button that cuts the current. Why does the plate fall?', [
             option('Hết dòng điện thì từ trường mất, lõi sắt non mất gần hết từ tính', 'No current means no field, and the soft iron loses almost all its magnetism',
@@ -176,15 +366,22 @@
               'Sắt bị cả cực N lẫn cực S hút, nên đổi chiều không làm sắt rơi. Nút của cần cẩu là ngắt dòng, không phải đổi chiều.', 'Steel is drawn by N and S poles alike, so reversing does not drop it. The crane\'s button cuts the current, not reverses it.')
           ], 'Nam châm điện chỉ mạnh khi có dòng điện. Ngắt dòng là "tắt" lực hút, điều mà nam châm vĩnh cửu không làm được.',
             'An electromagnet is strong only while current flows. Cutting the current switches the pull off: something a permanent magnet cannot do.') },
-          { type: 'text', text: bi('**Nam châm vĩnh cửu và nam châm điện.** Nam châm vĩnh cửu luôn có từ tính, không cần nguồn điện, nhưng không tắt được. Nam châm điện chỉ có từ tính khi có dòng điện. Ta có thể bật, tắt, đổi cực và tăng giảm độ mạnh bằng số vòng, số pin. Đổi lại, nó cần nguồn điện và nóng lên khi dòng điện lớn.',
-            '**Permanent and electromagnets.** A permanent magnet is always magnetic and needs no power, but it cannot be switched off. An electromagnet is magnetic only with current: you can switch it on and off, swap its poles and change its strength with turns and cells; in return it needs a power source and heats when the current is large.') },
+          { type: 'figure', svg: figCompare, alt: bi('Hai cột. Nam châm vĩnh cửu: luôn có từ tính, không cần pin, nhưng không tắt được. Nam châm điện: bật, tắt, đổi cực và chỉnh độ mạnh được, nhưng cần nguồn điện và nóng lên khi dòng lớn.',
+            'Two columns. Permanent magnet: always magnetic, needs no battery, but cannot be switched off. Electromagnet: can be switched on and off, have its poles swapped and its strength changed, but needs power and heats up when the current is large.'),
+            caption: bi('Mỗi loại có điểm mạnh riêng.', 'Each kind has its own strengths.') },
           { type: 'chain', title: bi('Chuông điện: nam châm điện tự bật tắt', 'The electric bell: an electromagnet that switches itself'), items: [
-            bi('Đóng công tắc chuông thì dòng điện chạy qua ống dây, lõi sắt non thành nam châm và hút cần búa về phía mình.',
-              'Close the bell switch: current runs through the coil, the soft iron becomes a magnet and pulls the hammer arm towards it.'),
-            bi('Cần búa bị hút thì gõ vào chuông, đồng thời làm hở tiếp điểm trên đường dây, nên mạch bị ngắt.',
-              'Pulled over, the hammer strikes the bell and at the same moment opens a contact in the circuit: the circuit breaks.'),
-            bi('Mạch ngắt thì lõi sắt non hết từ tính, lò xo kéo cần búa về, tiếp điểm lại đóng và dòng điện chạy lại. Cứ thế lặp đi lặp lại nên chuông rung liên tục.',
-              'With the circuit broken the core loses its magnetism, a spring pulls the arm back, the contact closes again and the current resumes. This repeats, so the bell keeps ringing.')
+            { svg: picBell1, alt: bi('Chuông điện: pin, vít tiếp điểm chạm cần búa, ống dây có lõi sắt. Có dòng, nam châm điện hút cần búa sang phải.',
+              'Electric bell: a cell, a contact screw touching the hammer arm, and a coil on an iron core. With current, the electromagnet pulls the arm to the right.'),
+              text: bi('Đóng công tắc: dòng điện qua ống dây, lõi sắt non thành nam châm, hút cần búa về phía nó.',
+                'Close the switch: current flows in the coil, the soft iron becomes a magnet and pulls the hammer arm over.') },
+            { svg: picBell2, alt: bi('Cần búa nghiêng sang phải, búa gõ vào chuông. Chỗ tiếp điểm bị hở nên dây chuyển màu xám: mạch ngắt.',
+              'The arm leans right and the hammer hits the bell. The contact opens, so the wires turn grey: the circuit is broken.'),
+              text: bi('Cần búa gõ vào chuông, đồng thời làm hở tiếp điểm: mạch bị ngắt.',
+                'The hammer strikes the bell and at the same moment opens a contact: the circuit breaks.') },
+            { svg: picBell3, alt: bi('Lò xo kéo cần búa về chỗ cũ, tiếp điểm chạm lại, dòng chạy lại. Mũi tên vòng tròn: lặp lại.',
+              'The spring pulls the arm back, the contact touches again and the current flows again. A round arrow: repeat.'),
+              text: bi('Mạch ngắt, lõi hết từ tính, lò xo kéo cần búa về, tiếp điểm đóng lại. Cứ thế lặp lại, chuông reo liên tục.',
+                'With no current the core loses its magnetism, a spring pulls the arm back and the contact closes. This repeats, so the bell keeps ringing.') }
           ] },
           { type: 'check', question: q('c-needle', 'what-if', 'Hai nam châm điện A và B đặt cách la bàn một khoảng như nhau. Với A, kim lệch 15° khỏi hướng Bắc. Với B, kim lệch 60°. Câu nào đúng?',
             'Electromagnets A and B sit the same distance from a compass. The needle turns 15° from north with A and 60° with B. Which statement is right?', [
@@ -199,18 +396,26 @@
         ]
       },
       summary: {
-        figure: { svg: mapFig, alt: bi('Sơ đồ bốn nhánh: cấu tạo gồm ống dây, lõi sắt non, pin, công tắc; thêm vòng hoặc thêm pin nối tiếp thì mạnh hơn; đảo chiều dòng thì N và S đổi chỗ; ngắt dòng thì hết từ tính, nhả kẹp.',
-          'Four branches: parts are coil, soft iron core, cells and switch; more turns or more cells in series make it stronger; reversing the current swaps N and S; cutting the current removes the magnetism and drops the clips.') },
+        figure: { svg: mapPic, alt: bi('Sơ đồ: nam châm điện ở giữa, bốn nhánh. Cấu tạo: pin, công tắc, ống dây quấn quanh lõi sắt non. Thêm vòng, thêm pin: hút nhiều kẹp hơn. Đổi chiều dòng: N và S đổi chỗ. Ngắt dòng: kẹp rơi.',
+          'Map: the electromagnet in the middle, four branches. Parts: cell, switch, coil wound on a soft iron core. More turns or cells: more clips. Reverse the current: N and S swap. Switch off: the clips drop.'),
+          caption: bi('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          bi('Dòng điện tạo ra từ trường; ống dây có dòng điện giống thanh nam châm, lõi sắt non làm từ trường mạnh hơn nhiều.', 'A current makes a magnetic field; a live coil is like a bar magnet and a soft iron core makes it much stronger.'),
-          bi('Mạnh hơn khi thêm pin nối tiếp (dòng lớn hơn) hoặc thêm vòng dây (khi dòng gần như không đổi).', 'It gets stronger with more cells in series (larger current) or more turns (when the current stays about the same).'),
-          bi('Đổi chiều dòng điện thì hai cực N, S đổi chỗ, độ mạnh không đổi; tìm cực bằng la bàn.', 'Reversing the current swaps the N and S poles with no change in strength; find the poles with a compass.'),
-          bi('Ngắt dòng thì lõi sắt non mất gần hết từ tính. Nam châm điện tắt được, nam châm vĩnh cửu thì không.', 'Cut the current and soft iron loses almost all magnetism: an electromagnet can be switched off, a permanent magnet cannot.'),
-          bi('Chỉ đóng mạch vài giây mỗi lần, vì cuộn dây ngắn nối thẳng vào pin cho dòng lớn, làm pin và dây nóng nhanh.', 'Close the circuit only for a few seconds: a short coil straight on a cell gives a large current and heats cell and wire fast.')
+          { svg: picCoil, alt: bi('Ống dây có dòng điện có cực N và S.', 'A coil carrying current has an N and an S pole.'),
+            text: bi('Dòng điện tạo ra từ trường; ống dây có dòng giống thanh nam châm.', 'A current makes a magnetic field; a live coil acts like a bar magnet.') },
+          { svg: picCore, alt: bi('Lõi sắt non hút nhiều kẹp hơn hẳn không lõi.', 'A soft iron core holds far more clips than no core.'),
+            text: bi('Lõi sắt non làm nam châm điện mạnh hơn nhiều.', 'A soft iron core makes the electromagnet much stronger.') },
+          { svg: picStronger, alt: bi('Ba ống dây: ban đầu hút 1 kẹp; thêm vòng hoặc thêm pin thì hút 3 kẹp.', 'Three coils: at the start 1 clip; with more turns or more cells, 3 clips.'),
+            text: bi('Thêm pin nối tiếp, hoặc thêm vòng (dòng gần như không đổi): mạnh hơn.', 'More cells in series, or more turns at about the same current: stronger.') },
+          { svg: picFlip, alt: bi('Hai ống dây giống nhau: đổi chiều dòng thì cực S, N đổi chỗ.', 'Two identical coils: reversing the current swaps S and N.'),
+            text: bi('Đổi chiều dòng: hai cực đổi chỗ, độ mạnh giữ nguyên.', 'Reverse the current: the poles swap, the strength stays.') },
+          { svg: picOff, alt: bi('Công tắc mở, kẹp rơi xuống.', 'Switch open, the clips fall.'),
+            text: bi('Ngắt dòng, sắt non mất gần hết từ tính: nam châm điện tắt được.', 'Cut the current and soft iron loses almost all magnetism: it switches off.') },
+          { svg: picSafe, alt: bi('Pin nóng lên khi đóng mạch lâu; đồng hồ nhắc chỉ đóng vài giây.', 'The cell heats up if the circuit stays closed; a clock says only a few seconds.'),
+            text: bi('Chỉ đóng mạch vài giây: dòng lớn làm pin và dây nóng nhanh.', 'Close the circuit only a few seconds: the large current heats cell and wire.') }
         ],
         links: [
-          { lesson: 'p7-magnet', note: bi('Ống dây có dòng điện cũng có hai cực N, S, và đường sức đi ra từ N, vào S như thanh nam châm con đã học. Con vẫn dùng la bàn để dò từ trường và cực như ở bài trước. Sắt non chính là vật liệu từ nhiễm từ mạnh mà bài trước đã nhắc.',
-            'A live coil has N and S poles and field lines leaving N and entering S, like the bar magnet you studied. You probe its field and poles with a compass as before, and soft iron is the strongly magnetising material mentioned there.') }
+          { lesson: 'p7-magnet', note: bi('Ống dây có dòng điện cũng có cực N, S và đường sức như thanh nam châm bài trước. Con vẫn dò cực bằng la bàn; sắt non là vật liệu từ đã học.',
+            'A live coil has N and S poles and field lines like the bar magnet you studied. You still find its poles with a compass; soft iron is the magnetic material you met there.') }
         ]
       },
       practice: {

@@ -4,7 +4,6 @@
   var KL = root.KL, T = KL.svg.t;
   var INK = '#1e293b', MUTED = '#64748b', PURPLE = '#7c3aed', ORANGE = '#ea580c', DORANGE = '#c2410c', DPURPLE = '#6d28d9', GREEN = '#15803d';
 
-  function box(x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>'; }
   /* w × h grid of unit squares; border drawn thick */
   function grid(x, y, cell, w, h, border) {
     var s = '', r, c;
@@ -26,16 +25,6 @@
     T(470, 200, 'Đó là chu vi', 'That is the perimeter', { size: 18, weight: 700, fill: INK }) +
     '</svg>';
 
-  /* Figure 2: area by counting squares */
-  var figArea = '<svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="280" fill="#f8fafc"/>' +
-    grid(60, 40, 50, 4, 3, false) +
-    '<g font-size="20" font-weight="800" fill="' + DPURPLE + '" text-anchor="middle">' + [0, 1, 2].map(function (r) { return [0, 1, 2, 3].map(function (c) { return '<text x="' + (85 + c * 50) + '" y="' + (73 + r * 50) + '">' + (r * 4 + c + 1) + '</text>'; }).join(''); }).join('') + '</g>' +
-    T(160, 224, '3 hàng, mỗi hàng 4 ô', '3 rows, 4 squares in each', { size: 17, weight: 700, fill: INK }) +
-    T(470, 100, 'Đếm ô: 12 ô', 'Count: 12 squares', { size: 19, weight: 800, fill: INK }) +
-    T(470, 160, '4 × 3 = 12', '4 × 3 = 12', { size: 26, weight: 800, fill: DPURPLE }) +
-    T(470, 212, 'Diện tích 12 cm²', 'Area: 12 cm²', { size: 19, weight: 800, fill: DPURPLE }) +
-    '</svg>';
-
   /* Figure 3: three gardens with the same 12 cm border */
   var figSame = '<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="320" fill="#f8fafc"/>' +
     grid(24, 40, 28, 5, 1, true) + T(94, 120, '5 × 1', '5 × 1', { size: 18, weight: 800, fill: INK }) + T(94, 160, 'Diện tích 5 cm²', 'Area 5 cm²', { size: 16, weight: 700, fill: DPURPLE }) +
@@ -45,16 +34,6 @@
     T(320, 284, 'mà diện tích khác nhau', 'but their areas differ', { size: 16, weight: 700, fill: INK }) +
     '</svg>';
 
-  /* Figure 4: the whole lesson */
-  var figMap = '<svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="520" fill="#f8fafc"/>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,225 L140,170"/><path d="M380,225 L620,170"/><path d="M380,295 L140,350"/><path d="M380,295 L620,350"/></g>' +
-    box(190, 210, 380, 100, '#ede9fe', PURPLE) + T(380, 252, 'HÌNH CHỮ NHẬT', 'RECTANGLE', { size: 24, weight: 800, fill: '#4c1d95' }) +
-    box(20, 20, 240, 150, '#fff7ed', ORANGE) + T(140, 52, 'CHU VI', 'PERIMETER', { size: 20, weight: 800, fill: DORANGE }) + T(140, 100, 'đường viền, đo bằng cm', 'the border, in cm', { size: 14.5, fill: INK }) + T(140, 146, '(dài + rộng) × 2', '(length + width) × 2', { size: 16, weight: 800, fill: DORANGE }) +
-    box(500, 20, 240, 150, '#f5f3ff', PURPLE) + T(620, 52, 'DIỆN TÍCH', 'AREA', { size: 20, weight: 800, fill: DPURPLE }) + T(620, 100, 'đếm ô vuông, đo bằng cm²', 'count squares, in cm²', { size: 14.5, fill: INK }) + T(620, 146, 'dài × rộng', 'length × width', { size: 16, weight: 800, fill: DPURPLE }) +
-    box(20, 350, 240, 150, '#ffffff', MUTED) + T(140, 384, 'Cùng chu vi', 'Same perimeter', { size: 18, weight: 800, fill: INK }) + T(140, 434, 'có thể khác diện tích', 'can have different areas', { size: 14.5, fill: INK }) +
-    box(500, 350, 240, 150, '#ffffff', MUTED) + T(620, 384, 'Hình vuông', 'Square', { size: 18, weight: 800, fill: INK }) + T(620, 434, '4 cạnh bằng nhau', '4 equal sides', { size: 14.5, fill: INK }) + T(620, 476, 'là hình chữ nhật đặc biệt', 'a special rectangle', { size: 13.5, fill: INK }) +
-    '</svg>';
-
   /* Figure 5: garden fence */
   var figGarden = '<svg viewBox="0 0 640 262" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="262" fill="#f8fafc"/>' +
     '<rect x="40" y="70" width="250" height="50" fill="#bbf7d0" stroke="#92400e" stroke-width="7" stroke-dasharray="14 6"/>' + T(165, 160, 'Vườn A: 5 m × 1 m', 'Garden A: 5 m × 1 m', { size: 17, weight: 800, fill: INK }) +
@@ -62,12 +41,145 @@
     T(320, 24, '12 m hàng rào mỗi vườn', '12 m of fence each', { size: 16, weight: 700, fill: DORANGE }) +
     '</svg>';
 
+  /* ---------- Picture-first kit (grade 3 reads little): big shapes, numbers, at most a few words ---------- */
+  var BLUE = '#2563eb', RED = '#dc2626', LGREEN = '#bbf7d0';
+  function pic(inner) { return '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  /* w × h unit squares; fill(r, c) picks a colour per square (default light purple) */
+  function cells(x, y, cell, w, h, fill) {
+    var s = '', r, c;
+    for (r = 0; r < h; r++) for (c = 0; c < w; c++) {
+      var f = fill ? fill(r, c) : '#ddd6fe';
+      s += '<rect x="' + (x + c * cell) + '" y="' + (y + r * cell) + '" width="' + cell + '" height="' + cell + '" fill="' + f + '" stroke="' + (f === LGREEN ? GREEN : PURPLE) + '" stroke-width="2"/>';
+    }
+    return s;
+  }
+  function edge(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="' + ORANGE + '" stroke-width="6" stroke-linejoin="round"/>'; }
+  /* a square that was taken away: red dashed outline */
+  function ghost(x, y, cell) { return '<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" fill="#fff" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="5 4"/>'; }
+  function line(x1, y1, x2, y2, color, w) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 8) + '" stroke-linecap="round"/>'; }
+  function arr(x1, y1, x2, y2, color) {
+    var a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 14 * Math.cos(a - 0.5), hy = y2 - 14 * Math.sin(a - 0.5), kx = x2 - 14 * Math.cos(a + 0.5), ky = y2 - 14 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) + '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function ant(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><g stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"><line x1="-8" y1="0" x2="-14" y2="-9"/><line x1="0" y1="0" x2="-2" y2="-10"/><line x1="6" y1="0" x2="10" y2="-9"/><line x1="-8" y1="0" x2="-14" y2="9"/><line x1="0" y1="0" x2="-2" y2="10"/><line x1="6" y1="0" x2="10" y2="9"/><line x1="16" y1="-3" x2="22" y2="-9"/><line x1="16" y1="3" x2="22" y2="9"/></g>' +
+      '<ellipse cx="-12" cy="0" rx="11" ry="7" fill="#1e293b"/><ellipse cx="3" cy="0" rx="6" ry="5" fill="#1e293b"/><circle cx="13" cy="0" r="5.5" fill="#1e293b"/></g>';
+  }
+  function badge(x, y, n) { return '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#fff7ed" stroke="' + DORANGE + '" stroke-width="2.5"/>' + T(x, y + 6, n, n, { size: 18, weight: 800, fill: DORANGE }); }
+  var BIGO = { size: 30, weight: 800, fill: DORANGE }, BIGP = { size: 30, weight: 800, fill: DPURPLE };
+
+  /* Perimeter chain: the ant walks round a 4 × 3 rectangle and passes 4 sides */
+  var picWalk = pic(cells(40, 40, 36, 4, 3) + edge(40, 40, 144, 108) +
+    '<path d="M40,40 L184,40 L184,148 L40,148 L40,112" fill="none" stroke="' + DORANGE + '" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>' + arr(40, 112, 40, 78, DORANGE) +
+    ant(80, 40) + badge(130, 20, '1') + badge(206, 94, '2') + badge(112, 170, '3') + badge(18, 94, '4') +
+    T(305, 92, '4 cạnh', '4 sides', BIGO) + T(305, 168, '1 vòng', '1 lap', { size: 26, weight: 800, fill: INK }));
+  /* 2 equal long sides (orange) and 2 equal short sides (blue) */
+  var picPairs = pic('<rect x="110" y="55" width="180" height="90" fill="#fff7ed"/>' +
+    line(110, 55, 290, 55, ORANGE) + line(110, 145, 290, 145, ORANGE) + line(110, 55, 110, 145, BLUE) + line(290, 55, 290, 145, BLUE) +
+    T(200, 40, '4 cm', '4 cm', { size: 22, weight: 800, fill: DORANGE }) + T(200, 178, '4 cm', '4 cm', { size: 22, weight: 800, fill: DORANGE }) +
+    T(68, 108, '3 cm', '3 cm', { size: 22, weight: 800, fill: BLUE }) + T(332, 108, '3 cm', '3 cm', { size: 22, weight: 800, fill: BLUE }));
+  /* the 4 sides laid in a row: 4 + 3 + 4 + 3 = (4 + 3) × 2 (unit = 24 px) */
+  var picSum = pic(line(36, 62, 124, 62, ORANGE, 14) + line(132, 62, 196, 62, BLUE, 14) + line(204, 62, 292, 62, ORANGE, 14) + line(300, 62, 364, 62, BLUE, 14) +
+    T(80, 40, '4', '4', { size: 22, weight: 800, fill: DORANGE }) + T(164, 40, '3', '3', { size: 22, weight: 800, fill: BLUE }) +
+    T(248, 40, '4', '4', { size: 22, weight: 800, fill: DORANGE }) + T(332, 40, '3', '3', { size: 22, weight: 800, fill: BLUE }) +
+    T(200, 128, '(4 + 3) × 2', '(4 + 3) × 2', BIGO) + T(200, 186, '= 14 cm', '= 14 cm', { size: 34, weight: 800, fill: DORANGE }));
+  /* the border opened into a straight line on a ruler: 14 cm long */
+  var picUnroll = (function () {
+    var s = line(32, 56, 128, 56, ORANGE, 10) + line(128, 56, 200, 56, BLUE, 10) + line(200, 56, 296, 56, ORANGE, 10) + line(296, 56, 368, 56, BLUE, 10);
+    s += '<rect x="20" y="72" width="360" height="50" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2.5"/>';
+    for (var i = 0; i <= 14; i++) s += '<line x1="' + (32 + i * 24) + '" y1="72" x2="' + (32 + i * 24) + '" y2="' + (i % 7 === 0 ? 96 : 86) + '" stroke="#a16207" stroke-width="2"/>';
+    s += T(36, 116, '0', '0', { size: 18, weight: 800, fill: '#a16207' }) + T(360, 116, '14', '14', { size: 18, weight: 800, fill: '#a16207' });
+    return pic(s + T(200, 168, 'dài 14 cm', '14 cm long', { size: 32, weight: 800, fill: DORANGE }));
+  })();
+
+  /* Area chain: cover with 1 cm squares, count, see rows, multiply */
+  var picUnit = pic('<rect x="58" y="64" width="44" height="44" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
+    T(80, 146, '1 cm²', '1 cm²', { size: 26, weight: 800, fill: DPURPLE }) + arr(128, 86, 178, 86) +
+    cells(200, 20, 44, 4, 3, function (r, c) { return r * 4 + c < 5 ? '#ddd6fe' : '#ffffff'; }) +
+    '<circle cx="310" cy="108" r="22" fill="#fff"/>' + T(310, 122, '?', '?', { size: 38, weight: 800, fill: MUTED }) +
+    T(288, 184, 'phủ kín', 'cover it all', { size: 22, weight: 800, fill: INK }));
+  var picCount = pic(cells(30, 22, 44, 4, 3) +
+    '<g font-size="20" font-weight="800" fill="' + DPURPLE + '" text-anchor="middle">' + [0, 1, 2].map(function (r) { return [0, 1, 2, 3].map(function (c) { return '<text x="' + (52 + c * 44) + '" y="' + (51 + r * 44) + '">' + (r * 4 + c + 1) + '</text>'; }).join(''); }).join('') + '</g>' +
+    T(305, 90, '12 ô', '12 squares', { size: 34, weight: 800, fill: DPURPLE }) + T(305, 170, 'đếm lâu!', 'slow to count!', { size: 22, weight: 800, fill: MUTED }));
+  var picRowsArea = pic(cells(30, 18, 44, 4, 3) +
+    [0, 1, 2].map(function (r) { return [0, 1, 2, 3].map(function (c) { return '<circle cx="' + (52 + c * 44) + '" cy="' + (40 + r * 44) + '" r="9" fill="' + PURPLE + '"/>'; }).join('') + T(222, 48 + r * 44, '4', '4', { size: 24, weight: 800, fill: DPURPLE }); }).join('') +
+    T(115, 196, '4 + 4 + 4', '4 + 4 + 4', { size: 26, weight: 800, fill: INK }) +
+    T(315, 92, '3 hàng', '3 rows', BIGP) + T(315, 168, 'mỗi hàng 4', '4 in each', { size: 22, weight: 800, fill: INK }));
+  var picAreaMul = pic(cells(60, 50, 36, 4, 3) + T(132, 38, '4 cm', '4 cm', { size: 20, weight: 800, fill: INK }) + T(32, 110, '3 cm', '3 cm', { size: 20, weight: 800, fill: INK }) +
+    T(300, 98, '4 × 3 = 12', '4 × 3 = 12', BIGP) + T(300, 160, '12 cm²', '12 cm²', { size: 36, weight: 800, fill: DPURPLE }));
+
+  /* Same 12 cm rope: length + width = 6, then squarer shapes hold more squares */
+  var picRope = pic(line(44, 50, 196, 50, ORANGE, 10) + line(204, 50, 356, 50, ORANGE, 10) + T(200, 30, '12 cm', '12 cm', { size: 22, weight: 800, fill: DORANGE }) +
+    T(120, 84, '6', '6', { size: 24, weight: 800, fill: DORANGE }) + T(280, 84, '6', '6', { size: 24, weight: 800, fill: DORANGE }) +
+    cells(40, 118, 36, 5, 1) + edge(40, 118, 180, 36) + T(130, 186, '5', '5', { size: 22, weight: 800, fill: INK }) + T(238, 144, '1', '1', { size: 22, weight: 800, fill: INK }) +
+    T(320, 146, '5 + 1 = 6', '5 + 1 = 6', { size: 26, weight: 800, fill: DORANGE }));
+  var pic51 = pic(cells(60, 36, 56, 5, 1) + edge(60, 36, 280, 56) +
+    '<g font-size="22" font-weight="800" fill="' + DPURPLE + '" text-anchor="middle">' + [1, 2, 3, 4, 5].map(function (n) { return '<text x="' + (32 + n * 56) + '" y="' + 72 + '">' + n + '</text>'; }).join('') + '</g>' +
+    T(200, 145, '5 × 1 = 5', '5 × 1 = 5', BIGP) + T(200, 186, '1 hàng', '1 row', { size: 22, weight: 800, fill: INK }));
+  var picStep1 = pic(cells(20, 70, 30, 4, 1) + ghost(140, 70, 30) + '<path d="M146,76 l18,18 M164,76 l-18,18" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>' +
+    arr(184, 85, 222, 85) + cells(240, 55, 30, 4, 2, function (r) { return r ? LGREEN : '#ddd6fe'; }) +
+    T(95, 145, '5 × 1', '5 × 1', { size: 26, weight: 800, fill: INK }) + T(300, 145, '4 × 2', '4 × 2', { size: 26, weight: 800, fill: INK }) +
+    T(200, 186, 'dài −1, rộng +1', 'length −1, width +1', { size: 20, weight: 800, fill: MUTED }));
+  var picStep2 = pic(cells(80, 24, 40, 4, 2, function (r) { return r ? LGREEN : '#ddd6fe'; }) + ghost(240, 24, 40) +
+    T(260, 50, '−1', '−1', { size: 18, weight: 800, fill: RED }) + T(268, 92, '+4', '+4', { size: 24, weight: 800, fill: GREEN }) +
+    T(200, 152, '5 − 1 + 4 = 8', '5 − 1 + 4 = 8', BIGP) + T(200, 198, '8 > 5', '8 > 5', { size: 26, weight: 800, fill: GREEN }));
+  var picStep3 = pic(cells(110, 14, 36, 3, 3, function (r) { return r === 2 ? LGREEN : '#ddd6fe'; }) + ghost(218, 14, 36) + ghost(218, 50, 36) +
+    T(236, 38, '−1', '−1', { size: 18, weight: 800, fill: RED }) + T(236, 74, '−1', '−1', { size: 18, weight: 800, fill: RED }) +
+    T(244, 110, '+3', '+3', { size: 24, weight: 800, fill: GREEN }) +
+    T(200, 160, '8 − 2 + 3 = 9', '8 − 2 + 3 = 9', BIGP) + T(200, 202, '9 > 8', '9 > 8', { size: 26, weight: 800, fill: GREEN }));
+  /* all four shapes with a 12 cm border, bottoms lined up (unit = 16 px) */
+  var picAll = pic([[5, 1, 5, 55], [4, 2, 8, 150], [3, 3, 9, 250], [2, 4, 8, 345]].map(function (d) {
+    var w = d[0] * 16, h = d[1] * 16, x = d[3] - w / 2, y = 112 - h, best = d[2] === 9;
+    return cells(x, y, 16, d[0], d[1]) + edge(x, y, w, h).replace('stroke-width="6"', 'stroke-width="4"') +
+      T(d[3], 142, d[0] + ' × ' + d[1], d[0] + ' × ' + d[1], { size: 20, weight: 800, fill: INK }) +
+      (best ? '<circle cx="' + d[3] + '" cy="178" r="22" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' : '') +
+      T(d[3], 188, String(d[2]), String(d[2]), { size: 28, weight: 800, fill: best ? GREEN : DPURPLE });
+  }).join(''));
+
+  /* cm is a length, cm² is a square */
+  var picUnits = pic(line(70, 104, 130, 104, ORANGE, 8) + line(70, 92, 70, 116, ORANGE, 4) + line(130, 92, 130, 116, ORANGE, 4) +
+    T(100, 72, '1 cm', '1 cm', { size: 28, weight: 800, fill: DORANGE }) + T(100, 160, 'độ dài', 'a length', { size: 24, weight: 800, fill: INK }) +
+    T(200, 116, '≠', '≠', { size: 44, weight: 800, fill: RED }) +
+    '<rect x="270" y="56" width="60" height="60" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="3"/>' + T(300, 93, '1 cm²', '1 cm²', { size: 18, weight: 800, fill: DPURPLE }) +
+    T(300, 160, 'ô vuông', 'a square', { size: 24, weight: 800, fill: INK }));
+  /* a square: 4 equal sides of 3 cm */
+  var picSquare = pic(cells(70, 50, 40, 3, 3) + edge(70, 50, 120, 120) +
+    T(130, 38, '3 cm', '3 cm', { size: 18, weight: 800, fill: DORANGE }) + T(130, 196, '3 cm', '3 cm', { size: 18, weight: 800, fill: DORANGE }) +
+    T(36, 116, '3 cm', '3 cm', { size: 18, weight: 800, fill: DORANGE }) + T(224, 116, '3 cm', '3 cm', { size: 18, weight: 800, fill: DORANGE }) +
+    T(318, 96, '3 × 4 = 12 cm', '3 × 4 = 12 cm', { size: 20, weight: 800, fill: DORANGE }) + T(318, 150, '3 × 3 = 9 cm²', '3 × 3 = 9 cm²', { size: 20, weight: 800, fill: DPURPLE }));
+  /* same 12 cm border, different areas */
+  var picCompare = pic(cells(30, 75, 30, 5, 1) + edge(30, 75, 150, 30) + cells(250, 45, 30, 3, 3) + edge(250, 45, 90, 90) +
+    T(105, 160, '12 cm', '12 cm', { size: 22, weight: 800, fill: DORANGE }) + T(295, 160, '12 cm', '12 cm', { size: 22, weight: 800, fill: DORANGE }) +
+    T(105, 202, '5 cm²', '5 cm²', { size: 26, weight: 800, fill: DPURPLE }) + T(295, 202, '9 cm²', '9 cm²', { size: 26, weight: 800, fill: GREEN }) +
+    T(200, 202, '<', '<', { size: 28, weight: 800, fill: INK }));
+
+  /* Summary map: the whole lesson in four pictures around a rectangle */
+  var figMapPic = (function () {
+    function cell(x, y, inner, title, sum, stroke, ink) {
+      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 165, y + 150, title[0], title[1], { size: 19, weight: 800, fill: INK }) + T(x + 165, y + 205, Array.isArray(sum) ? sum[0] : sum, Array.isArray(sum) ? sum[1] : sum, { size: 22, weight: 800, fill: ink });
+    }
+    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
+    s += cell(20, 20, cells(125, 40, 30, 4, 3, function () { return '#fff7ed'; }) + edge(125, 40, 120, 90) + ant(152, 40),
+      ['CHU VI: quanh viền', 'PERIMETER: round the edge'], '(4 + 3) × 2 = 14 cm', ORANGE, DORANGE);
+    s += cell(410, 20, cells(515, 40, 30, 4, 3), ['DIỆN TÍCH: đếm ô', 'AREA: count squares'], '4 × 3 = 12 cm²', PURPLE, DPURPLE);
+    s += cell(20, 300, cells(50, 375, 24, 5, 1) + edge(50, 375, 120, 24) + cells(230, 340, 24, 3, 3) + edge(230, 340, 72, 72),
+      ['Cùng chu vi 12 cm', 'Same perimeter: 12 cm'], '5 cm² < 9 cm²', MUTED, DPURPLE);
+    s += cell(410, 300, cells(536, 326, 26, 3, 3) + edge(536, 326, 78, 78) +
+      T(575, 320, '3', '3', { size: 18, weight: 800, fill: DORANGE }) + T(575, 424, '3', '3', { size: 18, weight: 800, fill: DORANGE }) +
+      T(522, 371, '3', '3', { size: 18, weight: 800, fill: DORANGE }) + T(628, 371, '3', '3', { size: 18, weight: 800, fill: DORANGE }),
+      ['HÌNH VUÔNG', 'SQUARE'], ['4 cạnh bằng nhau', '4 equal sides'], MUTED, DORANGE);
+    s += '<circle cx="380" cy="280" r="44" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
+      '<rect x="356" y="264" width="48" height="32" fill="#ddd6fe" stroke="' + ORANGE + '" stroke-width="5"/>';
+    return s + '</svg>';
+  })();
+
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm3-perimeter-area',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: q('Hai mảnh vườn cùng dùng 12 m hàng rào, mảnh nào trồng được nhiều rau hơn? Chu vi và diện tích khác nhau thế nào?', 'Two gardens use 12 m of fence each. Which grows more veggies? How do perimeter and area differ?'),
 
@@ -92,7 +204,7 @@
 
     steps: {
       hook: {
-        scenario: q('Bác nông dân có hai đoạn hàng rào, mỗi đoạn dài 12 m. Bác rào hai mảnh vườn hình chữ nhật, mỗi mảnh dùng hết một đoạn. Mảnh A dài 5 m, rộng 1 m. Mảnh B dài 3 m, rộng 3 m.', 'A farmer has two lengths of fence, each 12 m long. She fences two rectangular gardens, using one length on each. Garden A is 5 m long and 1 m wide. Garden B is 3 m long and 3 m wide.'),
+        scenario: q('Bác nông dân rào hai mảnh vườn hình chữ nhật. Mỗi mảnh dùng 12 m hàng rào. Mảnh A dài 5 m, rộng 1 m. Mảnh B dài 3 m, rộng 3 m.', 'A farmer fences two rectangular gardens. Each one uses 12 m of fence. Garden A is 5 m long and 1 m wide. Garden B is 3 m long and 3 m wide.'),
         prompt: q('Mảnh nào có chỗ trồng rau rộng hơn?', 'Which garden has more growing space?'),
         options: [
           { text: q('Mảnh A, vì nó dài hơn', 'Garden A, because it is longer') },
@@ -100,11 +212,11 @@
           { text: q('Như nhau, vì cùng 12 m hàng rào', 'The same, because both use 12 m of fence') }
         ],
         answer: 1,
-        reveal: q('Mảnh B có chỗ trồng rộng hơn. Hai mảnh vườn dùng hàng rào dài bằng nhau, nhưng chỗ trồng rau khác nhau. Hàng rào là chu vi. Chỗ trồng rau là diện tích.', 'Garden B has more growing space. The fence length is the same but the growing space differs. The fence is the perimeter. The growing space is the area.')
+        reveal: q('Mảnh B rộng hơn. Hàng rào dài bằng nhau, mà chỗ trồng rau khác nhau.\nHàng rào là chu vi. Chỗ trồng rau là diện tích.', 'Garden B has more space. The fences are the same length, but the growing space is not.\nThe fence is the perimeter. The growing space is the area.')
       },
 
       explore: {
-        intro: q('Hãy kéo **chấm cam** ở góc để đổi hình chữ nhật. Mỗi ô vuông là 1 cm × 1 cm. **Đường cam** là chu vi. **Các ô tím** là diện tích. Con cũng dùng được hai thanh trượt.', 'Drag the **orange dot** in the corner to change the rectangle. Each square is 1 cm × 1 cm. The **orange line** is the perimeter. The **purple squares** are the area. You can also use the two sliders.'),
+        intro: q('Kéo **chấm cam** ở góc để đổi hình. Mỗi ô là 1 cm × 1 cm. **Đường cam** là chu vi. **Ô tím** là diện tích.', 'Drag the **orange dot** in the corner to change the shape. Each square is 1 cm × 1 cm. The **orange line** is the perimeter. The **purple squares** are the area.'),
         widget: 'm3-perimeter-area/rect-lab',
         tasks: [
           { id: 'area', auto: true, text: q('Kéo ra một hình chữ nhật có ít nhất 6 ô tím. Đếm ô tím rồi so với phép nhân dài × rộng.', 'Make a rectangle with at least 6 purple squares. Count them and compare with length × width.') },
@@ -120,15 +232,16 @@
 
       why: {
         blocks: [
-          { type: 'text', text: q('**Chu vi** là độ dài đường bao quanh hình. **Diện tích** là số ô vuông 1 cm² phủ kín hình. Hai điều này khác nhau.', '**Perimeter** is the length around a shape. **Area** is the number of 1 cm² squares that cover it. These are two different things.') },
-          { type: 'figure', svg: figBorder,
-            alt: q('Hình chữ nhật dài 4 cm, rộng 3 cm. Một con kiến bò một vòng quanh viền, được 4 + 3 + 4 + 3 = 14 cm.', 'A rectangle 4 cm long and 3 cm wide. An ant walks once round the border: 4 + 3 + 4 + 3 = 14 cm.'),
-            caption: q('Chu vi là đi một vòng quanh viền.', 'Perimeter: walk once round the border.') },
+          { type: 'text', text: q('**Chu vi**: đi một vòng quanh viền. **Diện tích**: đếm ô vuông bên trong.', '**Perimeter**: walk once round the border. **Area**: count the squares inside.') },
           { type: 'chain', title: q('Vì sao chu vi là (dài + rộng) × 2?', 'Why is the perimeter (length + width) × 2?'), items: [
-            q('Con kiến đi một vòng quanh hình chữ nhật, qua 4 cạnh.', 'The ant walks once round the rectangle. It passes 4 sides.'),
-            q('Hình chữ nhật có 2 cạnh dài bằng nhau và 2 cạnh rộng bằng nhau.', 'A rectangle has 2 equal long sides and 2 equal short sides.'),
-            q('Vậy quãng đường là dài + rộng + dài + rộng, tức là (dài + rộng) × 2.', 'So the path is length + width + length + width. That is (length + width) × 2.'),
-            q('Chu vi là độ dài, nên ta đo bằng cm hoặc m.', 'The perimeter is a length, so we measure it in cm or m.')
+            { svg: picWalk, alt: q('Con kiến bò một vòng quanh hình chữ nhật, đi qua 4 cạnh được đánh số 1, 2, 3, 4.', 'An ant walks once round a rectangle and passes 4 sides, numbered 1, 2, 3, 4.'),
+              text: q('Kiến bò một vòng, đi qua 4 cạnh.', 'The ant walks once round. It passes 4 sides.') },
+            { svg: picPairs, alt: q('Hình chữ nhật: hai cạnh dài cùng 4 cm, hai cạnh rộng cùng 3 cm.', 'A rectangle: both long sides are 4 cm, both short sides are 3 cm.'),
+              text: q('2 cạnh dài bằng nhau, 2 cạnh rộng bằng nhau.', '2 long sides are equal. 2 short sides are equal.') },
+            { svg: picSum, alt: q('Bốn cạnh xếp thành hàng: 4 + 3 + 4 + 3 = (4 + 3) × 2 = 14 cm.', 'The four sides in a row: 4 + 3 + 4 + 3 = (4 + 3) × 2 = 14 cm.'),
+              text: q('Dài + rộng + dài + rộng = (dài + rộng) × 2.', 'Length + width + length + width = (length + width) × 2.') },
+            { svg: picUnroll, alt: q('Viền hình được kéo thẳng ra trên thước: dài 14 cm.', 'The border is pulled straight along a ruler: 14 cm long.'),
+              text: q('Chu vi là độ dài, đo bằng cm hoặc m.', 'The perimeter is a length. We measure it in cm or m.') }
           ] },
           { type: 'check', question: { id: 'c-peri', type: 'mcq',
             prompt: q('Hình chữ nhật dài 5 cm, rộng 2 cm. Kiến bò một vòng quanh được bao nhiêu?', 'A rectangle is 5 cm long and 2 cm wide. How far does an ant walk once round?'),
@@ -138,55 +251,64 @@
               { text: q('10 cm', '10 cm'), feedback: q('10 là 5 × 2. Đó là diện tích, không phải đường đi quanh viền.', '10 is 5 × 2. That is the area, not the walk round the border.') }
             ],
             explain: q('Muốn tính chu vi, con cộng dài với rộng rồi nhân 2.', 'Perimeter: add length and width, then times 2.') } },
-          { type: 'figure', svg: figArea,
-            alt: q('Hình chữ nhật 4 cột, 3 hàng, có 12 ô vuông được đánh số từ 1 đến 12.', 'A rectangle with 4 columns and 3 rows of 12 squares numbered 1 to 12.'),
-            caption: q('Muốn tìm diện tích, ta đếm các ô vuông.', 'Area: count the squares.') },
           { type: 'chain', title: q('Vì sao diện tích là dài × rộng?', 'Why is the area length × width?'), items: [
-            q('Diện tích cho biết cần bao nhiêu ô vuông 1 cm² để phủ kín hình.', 'Area tells how many 1 cm² squares cover the shape completely.'),
-            q('Ta có thể đếm từng ô, 1, 2, 3, ... 12, nhưng đếm như vậy lâu.', 'We can count each square: 1, 2, 3, ... 12. But that is slow.'),
-            q('Các ô xếp thành hàng và cột, giống mảng chấm ở bài nhân. Ở đây có 3 hàng, mỗi hàng 4 ô.', 'The squares sit in rows and columns, like the dot arrays in the multiplication lesson. 3 rows with 4 squares in each.'),
-            q('Mỗi hàng 4 ô, lấy 3 lần, nên số ô là 4 × 3 = 12. Vậy diện tích = dài × rộng, đo bằng cm².', '4 squares in a row, taken 3 times: 4 × 3 = 12 squares. So area = length × width, in cm².')
+            { svg: picUnit, alt: q('Một ô vuông 1 cm² và một hình chữ nhật mới phủ được vài ô. Cần mấy ô để phủ kín?', 'One 1 cm² square, and a rectangle only partly covered. How many squares cover it all?'),
+              text: q('Diện tích: cần mấy ô 1 cm² để phủ kín hình?', 'Area: how many 1 cm² squares cover the shape?') },
+            { svg: picCount, alt: q('Hình chữ nhật có 12 ô được đánh số từ 1 đến 12.', 'A rectangle with 12 squares numbered 1 to 12.'),
+              text: q('Đếm từng ô: 1, 2, 3, … 12. Lâu quá!', 'Count each square: 1, 2, 3, … 12. So slow!') },
+            { svg: picRowsArea, alt: q('Các ô xếp thành 3 hàng, mỗi hàng 4 ô, giống mảng chấm: 4 + 4 + 4.', 'The squares make 3 rows of 4, like a dot array: 4 + 4 + 4.'),
+              text: q('3 hàng, mỗi hàng 4 ô. Giống mảng chấm ở bài nhân!', '3 rows, 4 squares in each. Like the dot arrays!') },
+            { svg: picAreaMul, alt: q('Hình dài 4 cm, rộng 3 cm: 4 × 3 = 12, diện tích 12 cm².', 'A shape 4 cm long and 3 cm wide: 4 × 3 = 12, area 12 cm².'),
+              text: q('4 × 3 = 12. Diện tích = dài × rộng, đo bằng cm².', '4 × 3 = 12. Area = length × width, in cm².') }
           ] },
           { type: 'check', question: { id: 'c-area', type: 'mcq',
             prompt: q('Hình chữ nhật dài 6 cm, rộng 2 cm. Cần bao nhiêu ô vuông 1 cm² để phủ kín?', 'A rectangle is 6 cm long and 2 cm wide. How many 1 cm² squares cover it?'),
             options: [
-              { text: q('12 ô', '12 squares'), correct: true, feedback: q('Đúng! Có 2 hàng, mỗi hàng 6 ô. 6 được lấy 2 lần, nên 6 × 2 = 12.', 'Yes! 2 rows with 6 squares each: 6 taken 2 times, 6 × 2 = 12.') },
+              { text: q('12 ô', '12 squares'), correct: true, feedback: q('Đúng! 2 hàng, mỗi hàng 6 ô: 6 × 2 = 12.', 'Yes! 2 rows with 6 squares each: 6 × 2 = 12.') },
               { text: q('16 ô', '16 squares'), feedback: q('16 là (6 + 2) × 2, tức là chu vi. Diện tích thì đếm ô bên trong.', '16 is (6 + 2) × 2, the perimeter. Area counts the squares inside.') },
               { text: q('8 ô', '8 squares'), feedback: q('Cộng 6 + 2 thì không đếm được số ô trong các hàng.', '8 is 6 + 2. Adding does not count the squares in the rows.') }
             ],
             explain: q('Muốn tính diện tích, con nhân số ô một hàng với số hàng.', 'Area: rows times columns.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Chu vi lớn hơn thì diện tích lớn hơn.”** Không đúng! Hình 5 × 1 có chu vi 12 cm, diện tích 5 cm². Hình 3 × 2 có chu vi 10 cm, diện tích 6 cm². Chu vi bé hơn mà diện tích lại lớn hơn.', '**“A bigger perimeter means a bigger area.”** Not true! A 5 × 1 shape has perimeter 12 cm and area 5 cm². A 3 × 2 shape has perimeter 10 cm and area 6 cm². The perimeter is smaller, yet the area is bigger.') },
-          { type: 'figure', svg: figSame,
-            alt: q('Ba hình chữ nhật cùng chu vi 12 cm: 5 × 1 có diện tích 5, 4 × 2 có diện tích 8, 3 × 3 có diện tích 9.', 'Three rectangles with the same 12 cm perimeter: 5 × 1 has area 5, 4 × 2 has area 8, 3 × 3 has area 9.'),
-            caption: q('Cùng chu vi, khác diện tích.', 'Same perimeter, different areas.') },
-          { type: 'chain', title: q('Vì sao hình gần vuông thì diện tích lớn hơn?', 'Why is the area bigger when the shape is closer to a square?'), items: [
-            q('Dây dài 12 cm, nên dài + rộng luôn bằng 6.', 'The rope is 12 cm, so length + width is always 6.'),
-            q('Bắt đầu từ hình 5 × 1. Hình này chỉ có một hàng 5 ô, diện tích là 5.', 'Start with 5 × 1: just one row of 5 squares. The area is 5.'),
-            q('Bớt 1 ô ở chiều dài, thêm 1 ô ở chiều rộng. Ta được hình 4 × 2.', 'Take 1 off the length and add 1 to the width. It becomes 4 × 2.'),
-            q('Hàng cũ mất 1 ô, nhưng có thêm một hàng mới 4 ô. Tất cả được 8 ô, hơn trước 3 ô.', 'The old row loses 1 square, but a new row of 4 appears. That is 8 squares, 3 more than before.'),
-            q('Đổi tiếp thành 3 × 3. Hai hàng cũ mất 2 ô, còn hàng mới có 3 ô. Tất cả được 9 ô, hơn trước 1 ô.', 'Change again to 3 × 3: two old rows lose 2 squares, the new row has 3. That is 9 squares, 1 more.'),
-            q('Nếu đổi nữa thành 2 × 4 thì chỉ còn 8 ô. Vậy dài và rộng càng gần nhau, diện tích càng lớn.', 'Change once more to 2 × 4 and it drops back to 8. The closer length and width are, the bigger the area.')
+          { type: 'callout', kind: 'myth', text: q('**“Chu vi lớn hơn thì diện tích lớn hơn.”** Sai! 5 × 1: chu vi 12 cm, diện tích 5 cm². 3 × 2: chu vi 10 cm, diện tích 6 cm².', '**“A bigger perimeter means a bigger area.”** Not true! 5 × 1: perimeter 12 cm, area 5 cm². 3 × 2: perimeter 10 cm, area 6 cm².') },
+          { type: 'chain', title: q('Cùng dây 12 cm: vì sao hình gần vuông được nhiều ô hơn?', 'Same 12 cm rope: why does a squarer shape hold more squares?'), items: [
+            { svg: picRope, alt: q('Sợi dây 12 cm chia đôi thành 6 và 6. Hình 5 × 1 có dài + rộng = 5 + 1 = 6.', 'A 12 cm rope halved into 6 and 6. The 5 × 1 shape has length + width = 5 + 1 = 6.'),
+              text: q('Dây 12 cm, nên dài + rộng luôn bằng 6.', 'The rope is 12 cm, so length + width is always 6.') },
+            { svg: pic51, alt: q('Hình 5 × 1: một hàng 5 ô. Diện tích 5.', 'The 5 × 1 shape: one row of 5 squares. Area 5.'),
+              text: q('Hình 5 × 1: chỉ một hàng 5 ô. Diện tích 5.', '5 × 1: just one row of 5 squares. Area 5.') },
+            { svg: picStep1, alt: q('Hàng 5 ô bỏ đi 1 ô, rồi thêm một hàng: thành hình 4 × 2.', 'The row of 5 loses 1 square and a new row is added: it becomes 4 × 2.'),
+              text: q('Bớt 1 ở chiều dài, thêm 1 ở chiều rộng: thành 4 × 2.', 'Take 1 off the length, add 1 to the width: 4 × 2.') },
+            { svg: picStep2, alt: q('Hàng cũ mất 1 ô, hàng mới có 4 ô: 5 − 1 + 4 = 8. 8 lớn hơn 5.', 'The old row loses 1, the new row has 4: 5 − 1 + 4 = 8. 8 is more than 5.'),
+              text: q('Mất 1 ô, thêm hàng mới 4 ô. Được 8, hơn trước 3 ô.', 'Lose 1, gain a new row of 4. That makes 8, 3 more.') },
+            { svg: picStep3, alt: q('Thành hình 3 × 3: hai hàng cũ mất 2 ô, hàng mới có 3 ô: 8 − 2 + 3 = 9.', 'Now 3 × 3: the two old rows lose 2, the new row has 3: 8 − 2 + 3 = 9.'),
+              text: q('Thành 3 × 3: mất 2, thêm 3. Được 9, hơn 1 ô.', 'Now 3 × 3: lose 2, gain 3. That makes 9, 1 more.') },
+            { svg: picAll, alt: q('Bốn hình cùng chu vi 12 cm: 5 × 1 được 5 ô, 4 × 2 được 8, 3 × 3 được 9, 2 × 4 được 8.', 'Four shapes with a 12 cm border: 5 × 1 holds 5, 4 × 2 holds 8, 3 × 3 holds 9, 2 × 4 holds 8.'),
+              text: q('2 × 4: lại 8. Dài, rộng càng gần nhau, diện tích càng lớn.', '2 × 4 drops back to 8. The closer length and width are, the bigger the area.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Diện tích 12 cm² cũng là 12 cm.”** Không đúng! cm đo độ dài, như một đoạn dây. cm² đếm ô vuông phủ kín hình. Hai đơn vị này khác nhau.', '**“An area of 12 cm² is also 12 cm.”** Not true! cm measures a length, like a piece of string. cm² counts the squares that cover a shape. The two units are different.') },
-          { type: 'callout', kind: 'tip', text: q('Hình vuông là hình chữ nhật có 4 cạnh bằng nhau. Chu vi hình vuông cạnh 3 cm là 3 × 4 = 12 cm. Diện tích là 3 × 3 = 9 cm².', 'A square is a rectangle with 4 equal sides. The perimeter of a square with sides of 3 cm is 3 × 4 = 12 cm. Its area is 3 × 3 = 9 cm².') }
+          { type: 'callout', kind: 'myth', text: q('**“Diện tích 12 cm² cũng là 12 cm.”** Sai! cm đo độ dài, như sợi dây. cm² đếm ô vuông phủ kín hình.', '**“An area of 12 cm² is also 12 cm.”** Not true! cm measures a length, like a string. cm² counts the squares that cover a shape.') },
+          { type: 'figure', svg: picUnits,
+            alt: q('Bên trái: đoạn thẳng 1 cm là độ dài. Bên phải: ô vuông 1 cm². Hai thứ khác nhau.', 'Left: a 1 cm line is a length. Right: a 1 cm² square. They are different.'),
+            caption: q('cm khác cm².', 'cm is not cm².') },
+          { type: 'callout', kind: 'tip', text: q('Hình vuông là hình chữ nhật có 4 cạnh bằng nhau. Cạnh 3 cm: chu vi 3 × 4 = 12 cm, diện tích 3 × 3 = 9 cm².', 'A square is a rectangle with 4 equal sides. Sides of 3 cm: perimeter 3 × 4 = 12 cm, area 3 × 3 = 9 cm².') },
+          { type: 'figure', svg: picSquare,
+            alt: q('Hình vuông cạnh 3 cm: chu vi 3 × 4 = 12 cm, diện tích 3 × 3 = 9 cm².', 'A square with 3 cm sides: perimeter 3 × 4 = 12 cm, area 3 × 3 = 9 cm².') }
         ]
       },
 
       summary: {
-        figure: { svg: figMap,
-          alt: q('Sơ đồ có “Hình chữ nhật” ở giữa. Chu vi là đường viền, đo bằng cm, tính bằng (dài + rộng) × 2. Diện tích là số ô vuông, đo bằng cm², tính bằng dài × rộng. Cùng chu vi có thể khác diện tích. Hình vuông là hình chữ nhật đặc biệt.', 'Diagram: a rectangle in the middle. Perimeter: the border in cm, (length + width) × 2. Area: count squares, in cm², length × width. The same perimeter can give different areas. A square is a special rectangle.'),
+        figure: { svg: figMapPic,
+          alt: q('Sơ đồ 4 hình quanh một hình chữ nhật. Chu vi: kiến bò quanh viền, (4 + 3) × 2 = 14 cm. Diện tích: đếm ô, 4 × 3 = 12 cm². Cùng chu vi 12 cm: hình 5 × 1 được 5 cm², hình 3 × 3 được 9 cm². Hình vuông: 4 cạnh bằng nhau.', 'A map of 4 pictures around a rectangle. Perimeter: an ant walks round the border, (4 + 3) × 2 = 14 cm. Area: count squares, 4 × 3 = 12 cm². Same 12 cm perimeter: 5 × 1 gives 5 cm², 3 × 3 gives 9 cm². Square: 4 equal sides.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          q('Chu vi là độ dài đường bao quanh hình. Chu vi = (dài + rộng) × 2, đo bằng cm.', 'Perimeter is the length around: (length + width) × 2, in cm.'),
-          q('Diện tích là số ô vuông 1 cm² phủ kín hình. Diện tích = dài × rộng, đo bằng cm².', 'Area is the number of 1 cm² squares that cover a shape: length × width, in cm².'),
-          q('Cùng chu vi có thể khác diện tích. Chu vi lớn hơn chưa chắc diện tích lớn hơn.', 'The same perimeter can give different areas. A bigger perimeter does not always mean a bigger area.'),
-          q('Hình vuông là hình chữ nhật có 4 cạnh bằng nhau.', 'A square is a rectangle with 4 equal sides.')
+          { svg: picWalk, alt: q('Kiến bò một vòng quanh viền hình chữ nhật.', 'An ant walks once round the rectangle.'), text: q('Chu vi là đi một vòng quanh viền.', 'Perimeter: once round the border.') },
+          { svg: picAreaMul, alt: q('Hình 4 cm × 3 cm có 12 ô vuông 1 cm².', 'A 4 cm by 3 cm shape holds 12 squares of 1 cm².'), text: q('Diện tích: đếm ô, dài × rộng.', 'Area: count squares, length × width.') },
+          { svg: picUnits, alt: q('Đoạn 1 cm và ô vuông 1 cm².', 'A 1 cm line and a 1 cm² square.'), text: q('Độ dài đo cm, diện tích đo cm².', 'Length in cm, area in cm².') },
+          { svg: picCompare, alt: q('Hình 5 × 1 và hình 3 × 3 cùng chu vi 12 cm, diện tích 5 cm² và 9 cm².', 'A 5 × 1 shape and a 3 × 3 shape, both with a 12 cm border: areas 5 cm² and 9 cm².'), text: q('Cùng chu vi, diện tích có thể khác.', 'Same perimeter, maybe different areas.') },
+          { svg: picSquare, alt: q('Hình vuông có 4 cạnh cùng 3 cm.', 'A square with 4 sides of 3 cm.'), text: q('Hình vuông là hình chữ nhật đặc biệt.', 'A square is a special rectangle.') }
         ],
         links: [
-          { lesson: 'm3-mul-div', note: q('Các ô vuông xếp thành hàng và cột như mảng chấm. Đếm ô chính là phép nhân: diện tích = dài × rộng.', 'The squares sit in rows and columns like the dot arrays. Counting them is multiplication: area = length × width.') }
+          { lesson: 'm3-mul-div', note: q('Ô vuông xếp hàng và cột như mảng chấm. Đếm ô là phép nhân.', 'Squares sit in rows and columns like dot arrays. Counting them is multiplying.') }
         ]
       },
-
       practice: {
         questions: [
           { id: 'p-which', type: 'mcq', kind: 'explain',
@@ -217,7 +339,7 @@
             explain: q('Hình vuông có chu vi = cạnh × 4 và diện tích = cạnh × cạnh.', 'Square: perimeter = side × 4, area = side × side.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
-            prompt: q('Hình chữ nhật dài 3 cm, rộng 2 cm có diện tích 6 cm². Con kéo dài ra thành 6 cm, chiều rộng vẫn 2 cm. Diện tích sẽ thế nào?', 'A rectangle 3 cm long and 2 cm wide has area 6 cm². Stretch it to 6 cm long (still 2 cm wide). What happens to the area?'),
+            prompt: q('Hình 3 cm × 2 cm có diện tích 6 cm². Kéo dài thành 6 cm, rộng vẫn 2 cm. Diện tích thế nào?', 'A 3 cm × 2 cm shape has area 6 cm². Stretch it to 6 cm long, still 2 cm wide. What happens to the area?'),
             options: [
               { text: q('Gấp đôi: 12 cm²', 'It doubles: 12 cm²'), correct: true, feedback: q('Đúng! Mỗi hàng có 6 ô thay vì 3, mà vẫn 2 hàng: 6 × 2 = 12.', 'Yes! Each row has 6 squares instead of 3, still 2 rows: 6 × 2 = 12.') },
               { text: q('Vẫn 6 cm²', 'Still 6 cm²'), feedback: q('Hình dài ra thì có thêm ô. Con hãy kéo thử ở máy.', 'The shape gets longer, so there are more squares. Try it in the lab.') },
@@ -270,13 +392,13 @@
       },
 
       apply: {
-        intro: q('Chu vi và diện tích có ở khắp nơi, trong sân vườn, nhà cửa và trường học. Mỗi lần, con hãy tự hỏi **cần đường viền hay cần phủ kín?** Ở đây mỗi ô vuông có cạnh 1 m. Lên lớp sau, con sẽ gọi ô này là mét vuông (m²).', 'Perimeter and area are in gardens, homes and schools. Each time ask: **do we need the border or the covering?** Here each square has sides of 1 m. In later grades you will call it a square metre (m²).'),
+        intro: q('Mỗi lần hãy hỏi: **cần đường viền hay cần phủ kín?** Ở đây mỗi ô vuông có cạnh 1 m. Lớp sau con sẽ gọi nó là mét vuông (m²).', 'Each time ask: **do we need the border or the covering?** Here each square has sides of 1 m. In later grades you will call it a square metre (m²).'),
         figure: { svg: figGarden,
           alt: q('Hai mảnh vườn cùng 12 m hàng rào: vườn A dài 5 m rộng 1 m, vườn B vuông 3 m mỗi cạnh.', 'Two gardens with the same 12 m of fence: garden A is 5 m by 1 m, garden B is a 3 m square.'),
           caption: q('Cùng hàng rào, khác chỗ trồng rau.', 'Same fence, different growing space.') },
         questions: [
           { id: 'a-garden', type: 'mcq', kind: 'real-world',
-            prompt: q('Nhìn lại hai mảnh vườn. Vườn A là 5 m × 1 m, vườn B là 3 m × 3 m. Mảnh nào có chỗ trồng rau rộng hơn, và vì sao?', 'Look at the two gardens again. Garden A (5 m × 1 m) and garden B (3 m × 3 m). Which has more growing space, and why?'),
+            prompt: q('Vườn A (5 m × 1 m) và vườn B (3 m × 3 m). Vườn nào trồng rau được nhiều hơn? Vì sao?', 'Garden A (5 m × 1 m) and garden B (3 m × 3 m). Which has more growing space? Why?'),
             options: [
               { text: q('Vườn B: được 9 ô vuông, vườn A chỉ được 5 ô', 'Garden B: it holds 9 squares, garden A only 5'), correct: true, feedback: q('Đúng! 3 × 3 = 9 còn 5 × 1 = 5. Hàng rào bằng nhau nhưng diện tích khác.', 'Yes! 3 × 3 = 9 and 5 × 1 = 5. The fence is equal but the area is not.') },
               { text: q('Vườn A, vì nó dài hơn nên rộng hơn', 'Garden A, because it is longer so it is bigger'), feedback: q('Dài nhưng chỉ có 1 hàng ô, nên chỉ được 5 ô. Vườn B có 3 hàng.', 'Long but only 1 row of squares, so just 5 squares. Garden B has 3 rows.') },
@@ -312,7 +434,7 @@
             ],
             explain: q('Độ dài viết cm. Diện tích viết cm².', 'Length: cm. Area: cm².') }
         ],
-        mission: q('Con lấy giấy kẻ ô và vẽ hình chữ nhật dài 4 ô, rộng 3 ô. Đếm ô bên trong thì được 12. Đếm cạnh ô quanh viền thì được 14. Giờ vẽ một hình chữ nhật khác cũng có 14 cạnh ô quanh viền, ví dụ 6 × 1 hoặc 5 × 2. Đếm ô bên trong xem có bằng 12 không. Sau đó lấy thước đo mặt bàn hoặc quyển vở, rồi tính chu vi bằng cm.', 'Take squared paper. Draw a rectangle 4 squares long and 3 wide. Count the squares inside: 12. Count the square sides along the border: 14. Now draw another rectangle with 14 border sides too, such as 6 × 1 or 5 × 2. Count the squares inside: is it 12? Then use a ruler to measure a table top or a notebook, and work out its perimeter in cm.')
+        mission: q('Lấy giấy kẻ ô. Vẽ hình 4 ô × 3 ô: bên trong 12 ô, quanh viền 14 cạnh ô.\nVẽ thêm hình 6 × 1 hoặc 5 × 2: viền cũng 14. Bên trong có bằng 12 không?\nRồi lấy thước đo quyển vở, tính chu vi bằng cm.', 'Take squared paper. Draw a 4 × 3 rectangle: 12 squares inside, 14 square sides round the border.\nNow draw 6 × 1 or 5 × 2: the border is 14 too. Is the inside 12?\nThen measure a notebook with a ruler and work out its perimeter in cm.')
       },
 
       review: {

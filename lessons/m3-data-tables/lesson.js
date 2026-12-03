@@ -58,12 +58,12 @@
   }
   function tallyFigure(title, rows) {
     var options = { size: 19, fill: '#172554', weight: 700 };
-    var h = 70 + rows.length * 50;
+    var h = 80 + rows.length * 50;
     return '<svg viewBox="0 0 600 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="' + h + '" fill="#f8fafc"/>' +
-      '<rect x="30" y="46" width="540" height="' + (rows.length * 50 + 8) + '" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>' +
+      '<rect x="30" y="56" width="540" height="' + (rows.length * 50 + 8) + '" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>' +
       T(300, 27, title.vi, title.en, options) +
       rows.map(function (row, i) {
-        var y = 56 + i * 50;
+        var y = 66 + i * 50;
         return T(110, y + 22, row[0].vi, row[0].en, options) + marks(220, y + 4, row[1]) +
           (row[2] ? T(520, y + 24, String(row[1]), String(row[1]), { size: 22, fill: '#1e40af', weight: 800 }) : '');
       }).join('') + '</svg>';
@@ -84,11 +84,109 @@
   var dishFigure = { svg: tallyFigure(b('Lớp bình chọn món ăn trưa', 'Class vote: favourite lunch'), [[b('Phở', 'Pho'), 7, true], [b('Cơm tấm', 'Broken rice'), 5, true], [b('Bún riêu', 'Crab noodle soup'), 3, true], [b('Hủ tiếu', 'Hu tieu noodles'), 5, true]]),
     alt: b('Phở 7 phiếu, Cơm tấm 5 phiếu, Bún riêu 3 phiếu, Hủ tiếu 5 phiếu.', 'Pho 7 votes, Broken rice 5 votes, Crab noodle soup 3 votes, Hu tieu 5 votes.') };
 
+  /* ---------- Picture-first kit (SPEC §21): 400×220 cards, fruit drawn as pictures, numbers big ---------- */
+  var INK = '#172554', BLUE = '#1e40af', AMBER = '#b45309', GREEN = '#15803d', RED = '#dc2626', MUTED = '#64748b';
+  function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function arrow(x1, y1, x2, y2, color) {
+    var a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 14 * Math.cos(a - 0.5), hy = y2 - 14 * Math.sin(a - 0.5), kx = x2 - 14 * Math.cos(a + 0.5), ky = y2 - 14 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) + '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function apple(x, y, r) {
+    return '<path d="M' + x + ',' + (y - r + 3) + ' L' + (x + 2) + ',' + (y - r - 5) + '" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="' + (x + 8) + '" cy="' + (y - r - 3) + '" rx="6" ry="3" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>' +
+      '<circle cx="' + x + '" cy="' + (y + 1) + '" r="' + r + '" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>';
+  }
+  function banana(x, y, r) {
+    return '<path d="M' + (x - r * 1.2) + ',' + (y - r * 0.5) + ' Q' + x + ',' + (y + r * 1.5) + ' ' + (x + r * 1.2) + ',' + (y - r * 0.8) + ' Q' + x + ',' + (y + r * 0.5) + ' ' + (x - r * 1.2) + ',' + (y - r * 0.5) + ' Z" fill="#facc15" stroke="#a16207" stroke-width="2.5" stroke-linejoin="round"/>';
+  }
+  function orange(x, y, r) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/><circle cx="' + x + '" cy="' + (y - r + 4) + '" r="2.5" fill="#15803d"/>';
+  }
+  var FRUIT = [apple, banana, orange], DATA = [[4, 2], [2, 5], [3, 3]];
+  var NUM = { size: 26, weight: 800, fill: INK };
+  /* The fruit-stall table as a picture. o.row / o.col: highlight one row / column; o.cell: [row, col] gets a ring;
+   * o.totals: adds a total row (sum of each column); o.more: a ">" between the two cells of the highlighted row. */
+  function table(o) {
+    o = o || {};
+    var X = [40, 140, 260, 380], top = o.totals ? 8 : 14, hh = o.totals ? 46 : 52, rh = o.totals ? 38 : 46, i, j;
+    var Y = [top, top + hh, top + hh + rh, top + hh + 2 * rh, top + hh + 3 * rh], bottom = o.totals ? Y[4] + 40 : Y[4];
+    var s = '<rect x="40" y="' + top + '" width="340" height="' + (bottom - top) + '" rx="10" fill="#fff" stroke="#64748b" stroke-width="2"/>';
+    if (o.row != null) s += '<rect x="41" y="' + Y[o.row + 1] + '" width="338" height="' + rh + '" fill="#fde68a"/>';
+    if (o.col != null) s += '<rect x="' + X[o.col + 1] + '" y="' + (top + 1) + '" width="120" height="' + (bottom - top - 2) + '" fill="#bfdbfe" opacity="0.85"/>';
+    s += '<path d="M' + X[1] + ' ' + top + 'V' + bottom + ' M' + X[2] + ' ' + top + 'V' + bottom + ' M40 ' + Y[1] + 'H380 M40 ' + Y[2] + 'H380 M40 ' + Y[3] + 'H380" stroke="#64748b" stroke-width="1.5" fill="none"/>';
+    if (o.totals) s += '<line x1="40" y1="' + Y[4] + '" x2="380" y2="' + Y[4] + '" stroke="' + INK + '" stroke-width="3"/>';
+    var hs = o.totals ? 18 : 20;
+    s += T(200, top + hs + 4, 'Sáng', 'Morning', { size: hs, weight: 800, fill: BLUE }) + T(320, top + hs + 4, 'Chiều', 'Afternoon', { size: hs, weight: 800, fill: BLUE });
+    for (i = 0; i < 3; i++) {
+      var cy = Y[i + 1] + rh / 2;
+      s += FRUIT[i](90, cy, o.totals ? 12 : 14);
+      for (j = 0; j < 2; j++) s += T(200 + j * 120, cy + 9, String(DATA[i][j]), String(DATA[i][j]), NUM);
+    }
+    if (o.more) s += T(260, Y[o.row + 1] + rh / 2 + 10, '>', '>', { size: 30, weight: 800, fill: RED });
+    if (o.cell) s += '<rect x="' + (X[o.cell[1] + 1] + 30) + '" y="' + (Y[o.cell[0] + 1] + 3) + '" width="60" height="' + (rh - 6) + '" rx="12" fill="none" stroke="' + RED + '" stroke-width="4"/>';
+    if (o.totals) {
+      s += T(90, Y[4] + 18, 'Tổng', 'Total', { size: 18, weight: 800, fill: INK });
+      s += T(200, Y[4] + 30, '9', '9', { size: 28, weight: 800, fill: BLUE }) + T(320, Y[4] + 30, '10', '10', { size: 28, weight: 800, fill: GREEN });
+    }
+    return s;
+  }
+  /* small table for the summary map: fruit pictures and numbers only, no words (each cell 50 px) */
+  function mini(x, y, o) {
+    o = o || {};
+    var s = '<rect x="' + x + '" y="' + y + '" width="220" height="126" rx="8" fill="#fff" stroke="#64748b" stroke-width="2"/>', i, j;
+    if (o.row != null) s += '<rect x="' + (x + 1) + '" y="' + (y + o.row * 42) + '" width="218" height="42" fill="#fde68a"/>';
+    if (o.col != null) s += '<rect x="' + (x + 80 + o.col * 70) + '" y="' + (y + 1) + '" width="70" height="124" fill="#bfdbfe" opacity="0.85"/>';
+    s += '<path d="M' + (x + 80) + ' ' + y + 'v126 M' + (x + 150) + ' ' + y + 'v126 M' + x + ' ' + (y + 42) + 'h220 M' + x + ' ' + (y + 84) + 'h220" stroke="#64748b" stroke-width="1.5" fill="none"/>';
+    for (i = 0; i < 3; i++) {
+      s += FRUIT[i](x + 40, y + 21 + i * 42, 13);
+      for (j = 0; j < 2; j++) s += T(x + 115 + j * 70, y + 30 + i * 42, String(DATA[i][j]), String(DATA[i][j]), NUM);
+    }
+    if (o.cell) s += '<rect x="' + (x + 90 + o.cell[1] * 70) + '" y="' + (y + 3 + o.cell[0] * 42) + '" width="50" height="36" rx="10" fill="none" stroke="' + RED + '" stroke-width="4"/>';
+    return s;
+  }
+  /* one big tally group: four bars and the fifth crossing them */
+  function bigFive(x, y) {
+    var s = '';
+    for (var i = 0; i < 4; i++) s += '<line x1="' + (x + i * 26) + '" y1="' + y + '" x2="' + (x + i * 26) + '" y2="' + (y + 80) + '" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>';
+    return s + '<line x1="' + (x - 16) + '" y1="' + (y + 66) + '" x2="' + (x + 94) + '" y2="' + (y + 14) + '" stroke="#b91c1c" stroke-width="8" stroke-linecap="round"/>';
+  }
+
+  /* why · chain 1: why a table */
+  var picMessy = pic('<path d="M30,24 H290 Q306,24 306,40 V150 Q306,166 290,166 H120 L84,200 L92,166 H30 Q14,166 14,150 V40 Q14,24 30,24 Z" fill="#fff" stroke="#64748b" stroke-width="3"/>' +
+    apple(56, 62, 14) + T(92, 72, '4', '4', NUM) + banana(150, 120, 15) + T(196, 128, '5', '5', NUM) + orange(236, 64, 14) + T(272, 72, '3', '3', NUM) +
+    apple(264, 128, 14) + T(130, 74, '2', '2', NUM) + orange(48, 128, 14) + T(84, 138, '3', '3', NUM) + banana(188, 60, 14) + T(224, 132, '2', '2', NUM) +
+    T(356, 128, '?', '?', { size: 80, weight: 800, fill: RED }));
+  var picGrid = pic(table() + arrow(120, 108, 336, 108, AMBER) + arrow(362, 72, 362, 198, BLUE));
+  var picMeet = pic(table({ row: 0, col: 0, cell: [0, 0] }));
+  var picTotals = pic(table({ totals: true }));
+  var picRow = pic(table({ row: 0, more: true }));
+  var picRowOnly = pic(table({ row: 0 }) + arrow(120, 108, 372, 108, AMBER));
+  var picColOnly = pic(table({ col: 0 }) + arrow(244, 72, 244, 198, BLUE));
+  var picFive = pic(bigFive(70, 50) + T(250, 118, '= 5', '= 5', { size: 48, weight: 800, fill: '#b91c1c' }) +
+    T(118, 168, '4 vạch đứng', '4 bars', { size: 20, weight: 800, fill: INK }) + T(300, 168, '1 vạch chéo', '1 across', { size: 20, weight: 800, fill: '#b91c1c' }));
+
+  /* Summary map: one idea in the middle, four picture cells */
+  var figMap = (function () {
+    function cell(x, y, inner, title, sum, ink) {
+      return '<rect x="' + x + '" y="' + y + '" width="330" height="260" rx="20" fill="#fff" stroke="' + ink + '" stroke-width="3"/>' + inner +
+        T(x + 165, y + 34, title[0], title[1], { size: 20, weight: 800, fill: ink }) + T(x + 165, y + 232, sum[0], sum[1], { size: 24, weight: 800, fill: INK });
+    }
+    var s = '<svg viewBox="0 0 760 620" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="620" fill="#f8fafc"/>';
+    s += cell(20, 20, '<g transform="translate(119 104) scale(2)">' + marks(0, 0, 7) + '</g>',
+      ['KIỂM ĐẾM', 'TALLY'], ['5 + 2 = 7', '5 + 2 = 7'], '#b91c1c');
+    s += cell(410, 20, mini(465, 100, { row: 0, col: 0, cell: [0, 0] }), ['HÀNG GẶP CỘT', 'ROW MEETS COLUMN'], ['Táo, sáng: 4', 'Apples, morning: 4'], RED);
+    s += cell(20, 340, mini(75, 420, { row: 0 }), ['MỘT LOẠI QUẢ: HÀNG', 'ONE FRUIT: A ROW'], ['4 > 2', '4 > 2'], AMBER);
+    s += cell(410, 340, mini(465, 420, { col: 0 }), ['CẢ BUỔI: CỘNG CỘT', 'WHOLE TIME: ADD A COLUMN'], ['4 + 2 + 3 = 9', '4 + 2 + 3 = 9'], BLUE);
+    s += '<rect x="230" y="287" width="300" height="48" rx="24" fill="#e0e7ff" stroke="' + BLUE + '" stroke-width="3"/>' +
+      T(380, 308, 'BẢNG SỐ LIỆU', 'DATA TABLE', { size: 20, weight: 800, fill: BLUE });
+    return s + '</svg>';
+  })();
+
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm3-data-tables',
-    version: 2,
+    version: 3,
     minutes: 22,
     summary: b('Sạp trái cây của cô Ba: buổi nào bán nhiều quả hơn? Kiểm đếm bằng vạch rồi đọc bảng.', 'Co Ba sells fruit at the market: which half of the day sells more? Count with tally marks, then read the table.'),
     terms: [b('bảng số liệu', 'data table'), b('hàng', 'row'), b('cột', 'column'), b('ô', 'cell'), b('tổng', 'total'), b('kiểm đếm', 'tally'), b('vạch', 'tally mark')],
@@ -131,19 +229,28 @@
       },
       why: {
         blocks: [
-          { type: 'text', text: b('Cô Ba đếm quả bằng **vạch**: mỗi quả một vạch.\nBốn vạch đứng, vạch thứ năm gạch chéo. Cứ năm quả là một nhóm, đếm cho nhanh.',
-            'Co Ba counts fruit with **tally marks**: one mark for each fruit.\nFour bars stand up and the fifth crosses them. Every five fruits make one group, so counting is fast.') },
-          { type: 'figure', svg: tallyIntro.svg, alt: tallyIntro.alt, caption: b('Kiểm đếm khay sáng: 4, 2 và 3 vạch.', 'Tally of the morning tray: 4, 2 and 3 marks.') },
+          { type: 'text', text: b('Cô Ba đếm quả bằng **vạch**: mỗi quả một vạch. Vạch thứ năm gạch chéo.',
+            'Co Ba counts fruit with **tally marks**: one mark for each fruit. The fifth mark crosses the others.') },
+          { type: 'figure', svg: tallyIntro.svg, alt: tallyIntro.alt, caption: b('Khay sáng: 4, 2 và 3 vạch.', 'Morning tray: 4, 2 and 3 marks.') },
           { type: 'chain', title: b('Vì sao dùng bảng?', 'Why use a table?'), items: [
-            b('Cô Ba bán nhiều loại quả, nhiều buổi. Kể bằng lời thì rối.', 'Co Ba sells many fruits at many times. Telling it in words gets messy.'),
-            b('Bảng xếp mỗi loại quả vào một hàng, mỗi buổi vào một cột.', 'A table puts each fruit in a row and each time in a column.'),
-            b('Muốn tìm một số, con tìm hàng, tìm cột, rồi đến ô nơi hai đường gặp nhau.', 'To find a number: find the row, find the column, then go to the cell where they meet.'),
-            b('Muốn so cả buổi, con cộng cả cột. Muốn so một loại quả, con đọc cả hàng.', 'To compare whole times: add a whole column. To compare one fruit: read a whole row.')
+            { svg: picMessy, alt: b('Một bong bóng lời nói đầy táo, chuối, cam và các con số lộn xộn, kèm dấu hỏi to.', 'A speech bubble full of apples, bananas, oranges and numbers in a jumble, with a big question mark.'),
+              text: b('Nhiều loại quả, hai buổi. Kể bằng lời thì rối.', 'Many fruits, two times of day. In words it gets messy.') },
+            { svg: picGrid, alt: b('Bảng: mỗi loại quả một hàng (mũi tên ngang), mỗi buổi một cột (mũi tên dọc).', 'A table: each fruit has a row (across arrow), each time has a column (down arrow).'),
+              text: b('Mỗi loại quả một hàng. Mỗi buổi một cột.', 'Each fruit gets a row. Each time gets a column.') },
+            { svg: picMeet, alt: b('Hàng Táo và cột Sáng được tô màu. Chúng gặp nhau ở ô số 4, được khoanh đỏ.', 'The Apples row and the Morning column are coloured. They meet at the cell with 4, circled in red.'),
+              text: b('Tìm hàng, tìm cột. Số nằm ở ô chúng gặp nhau.', 'Find the row, find the column. The number is where they meet.') },
+            { svg: picTotals, alt: b('Bảng có thêm hàng tổng: cột Sáng cộng được 9, cột Chiều cộng được 10.', 'The table with a total row: the Morning column adds up to 9, the Afternoon column to 10.'),
+              text: b('So cả buổi: cộng cả cột. Sáng 9, chiều 10.', 'To compare whole times, add each column. Morning 9, afternoon 10.') },
+            { svg: picRow, alt: b('Hàng Táo được tô màu: sáng 4, chiều 2. 4 lớn hơn 2.', 'The Apples row is coloured: morning 4, afternoon 2. 4 is more than 2.'),
+              text: b('So một loại quả: đọc cả hàng.', 'To compare one fruit, read its whole row.') }
           ] },
           { type: 'chain', title: b('Tìm đúng ô', 'Find the right cell'), items: [
-            b('Con muốn biết số táo buổi sáng. Tìm hàng Táo.', 'To find the morning apples, start at the Apples row.'),
-            b('Tìm cột Sáng. Đi xuống theo cột đó.', 'Find the Morning column. Move straight down.'),
-            b('Hàng và cột gặp nhau ở ô số 4.', 'The row and column meet at the cell with 4.')
+            { svg: picRowOnly, alt: b('Hàng Táo được tô vàng.', 'The Apples row is coloured yellow.'),
+              text: b('Muốn biết số táo buổi sáng? Tìm hàng Táo.', 'Want the morning apples? Find the Apples row.') },
+            { svg: picColOnly, alt: b('Cột Sáng được tô xanh, mũi tên chỉ đi xuống.', 'The Morning column is coloured blue, with an arrow going down.'),
+              text: b('Tìm cột Sáng. Đi xuống theo cột đó.', 'Find the Morning column. Move straight down.') },
+            { svg: picMeet, alt: b('Hàng Táo gặp cột Sáng ở ô số 4.', 'The Apples row meets the Morning column at 4.'),
+              text: b('Hàng và cột gặp nhau ở ô số 4.', 'The row and column meet at the cell with 4.') }
           ] },
           { type: 'check', question: q('c-address', 'explain', 'Muốn biết số cam buổi chiều, con tìm ô nào?',
             'Which cell shows the number of oranges in the afternoon?', [
@@ -151,13 +258,13 @@
               o('Chuối · Chiều', 'Bananas · Afternoon', 'Buổi đúng rồi. Hãy nhìn tên loại quả.', 'The time is right. Check the fruit name.'),
               o('Cam · Chiều', 'Oranges · Afternoon', 'Cả loại quả và buổi đều khớp.', 'Both the fruit and the time match.', true)
             ], 'Ô cần tìm nằm ở chỗ hàng Cam gặp cột Chiều.', 'Look where the Oranges row meets the Afternoon column.') },
-          { type: 'callout', kind: 'myth', text: b('**“Có một ô số to thì cả buổi nhiều hơn.”** Không đúng. Táo buổi sáng là 4, nhiều hơn táo buổi chiều là 2. Nhưng cả buổi chiều lại nhiều hơn, 10 quả so với 9 quả.\nMuốn so cả buổi, phải cộng cả cột.',
-            '**“One big cell means the whole time has more.”** Not true. Morning apples are 4, more than afternoon apples at 2. But the whole afternoon has more: 10 against 9.\nTo compare whole times, add the whole column.') },
-          { type: 'callout', kind: 'myth', text: b('**“Hai ô cùng một số thì cùng loại quả.”** Không. Chuối sáng và Táo chiều đều là 2, nhưng đếm hai loại quả khác nhau.\nSố cho biết có bao nhiêu. Tên hàng cho biết đó là quả gì.',
-            '**“Two cells with the same number count the same fruit.”** No. Bananas in the morning and Apples in the afternoon are both 2, but they count different fruits.\nThe number says how many. The row heading says what.') },
+          { type: 'callout', kind: 'myth', text: b('**“Có một ô số to thì cả buổi nhiều hơn.”** Không đúng. Táo sáng 4, táo chiều chỉ 2. Nhưng cả chiều là 10, cả sáng là 9. Phải cộng cả cột.',
+            '**“One big cell means the whole time has more.”** Not true. Morning apples are 4, afternoon apples only 2. But the whole afternoon is 10 and the morning 9. Add the whole column.') },
+          { type: 'callout', kind: 'myth', text: b('**“Hai ô cùng một số thì cùng loại quả.”** Không. Chuối sáng và táo chiều đều là 2. Số cho biết bao nhiêu. Tên hàng cho biết là quả gì.',
+            '**“Two cells with the same number count the same fruit.”** No. Morning bananas and afternoon apples are both 2. The number says how many. The row heading says which fruit.') },
           { type: 'check', question: { id: 'c-tally', type: 'numeric', kind: 'compute',
             figure: tallySeven,
-            prompt: b('Cô Ba kẻ vạch đếm cam: một nhóm năm vạch gạch chéo và thêm 2 vạch. Có bao nhiêu quả cam?', 'Co Ba tallies oranges: one group of five marks crossed, plus 2 more marks. How many oranges?'),
+            prompt: b('Cô Ba kẻ vạch đếm cam như hình: một nhóm gạch chéo và 2 vạch. Có bao nhiêu quả cam?', 'Co Ba tallies oranges like this: one crossed group and 2 marks. How many oranges?'),
             answer: 7, tolerance: 0, unit: b('quả', 'oranges'),
             commonErrors: [
               { value: 3, feedback: b('Con mới đếm các vạch lẻ. Nhóm gạch chéo là 5 quả, đừng quên nó.', 'You counted only the single marks. The crossed group is 5 fruits, so do not forget it.') },
@@ -170,17 +277,22 @@
         ]
       },
       summary: {
-        figure: { svg: tableFigure(sample, b('Hàng gặp cột', 'Where row meets column'), fruitTimes, true),
-          alt: b('Hàng Táo và cột Sáng sáng lên. Hai đường gặp nhau ở ô 4.',
-            'The Apples row and Morning column are highlighted. They meet at 4.') },
+        figure: { svg: figMap,
+          alt: b('Sơ đồ bảng số liệu, 4 hình. Kiểm đếm: một nhóm năm vạch và 2 vạch, 5 + 2 = 7. Hàng Táo gặp cột Sáng ở ô 4. Đọc hàng Táo: 4 > 2. Cộng cột Sáng: 4 + 2 + 3 = 9.',
+            'Map of the data table, 4 pictures. Tally: a group of five and 2 marks, 5 + 2 = 7. The Apples row meets the Morning column at 4. Read the Apples row: 4 > 2. Add the Morning column: 4 + 2 + 3 = 9.'),
+          caption: b('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          b('Mỗi ô có một tên hàng và một tên cột.', 'Each cell has a row heading and a column heading.'),
-          b('Muốn so một loại quả ở hai buổi, con đọc cùng một hàng.', 'To compare one fruit at two times, stay in one row.'),
-          b('Muốn có tổng của một buổi, con cộng các số trong cột đó. Đừng chỉ nhìn một ô.', 'For the total at one time, add the numbers in that column. Do not look at just one cell.'),
-          b('Khi kiểm đếm, mỗi quả một vạch, vạch thứ năm gạch chéo.', 'Tally: one mark for each fruit, and the fifth mark crosses the four.')
+          { svg: picMeet, alt: b('Hàng Táo gặp cột Sáng ở ô số 4.', 'The Apples row meets the Morning column at 4.'),
+            text: b('Mỗi ô: một tên hàng, một tên cột.', 'Each cell: one row heading, one column heading.') },
+          { svg: picRow, alt: b('Hàng Táo: sáng 4, chiều 2.', 'Apples row: morning 4, afternoon 2.'),
+            text: b('So một loại quả: đọc một hàng.', 'One fruit at two times: read one row.') },
+          { svg: picTotals, alt: b('Tổng cột Sáng là 9, tổng cột Chiều là 10.', 'The Morning column adds to 9, the Afternoon column to 10.'),
+            text: b('Tổng một buổi: cộng cả cột.', 'Total for one time: add the whole column.') },
+          { svg: picFive, alt: b('Bốn vạch đứng và một vạch chéo: một nhóm 5.', 'Four bars and one crossing mark: a group of 5.'),
+            text: b('Vạch thứ năm gạch chéo qua bốn vạch.', 'The fifth mark crosses the four bars.') }
         ],
         links: [
-          { lesson: 'm3-mul-div', note: b('Đếm theo nhóm năm là phép nhân. 3 nhóm gạch chéo là 3 × 5 = 15 quả.', 'Counting in fives is multiplication. 3 crossed groups are 3 × 5 = 15 fruits.') }
+          { lesson: 'm3-mul-div', note: b('Đếm theo nhóm năm là phép nhân: 3 nhóm là 3 × 5 = 15.', 'Counting in fives is multiplying: 3 groups are 3 × 5 = 15.') }
         ]
       },
       practice: {
