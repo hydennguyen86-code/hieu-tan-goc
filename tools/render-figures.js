@@ -56,7 +56,7 @@ for (let p = 0; p < pages; p++) {
   fs.writeFileSync(base + '.html', html);
   try {
     execFileSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
-      '--user-data-dir=' + path.join(outDir, '.chrome-profile-' + id), '--window-size=720,1600', '--screenshot=' + base + '.png', 'file://' + base + '.html'],
+      '--user-data-dir=' + path.join(outDir, '.chrome-profile-' + id), '--window-size=720,2400', '--screenshot=' + base + '.png', 'file://' + base + '.html'],
       { stdio: 'ignore', timeout: 60000 });
     out.push(base + '.png');
   } catch (e) { out.push(base + '.html (Chrome screenshot failed: open it in a browser)'); }

@@ -35,6 +35,11 @@
         { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area'] },
         { title: { vi: 'Thống kê', en: 'Data' }, ids: ['m3-data-tables'] }
       ] },
+    { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
+      title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 4', en: 'Grade 4 maths' },
+      chapters: [
+        { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions'] }
+      ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [

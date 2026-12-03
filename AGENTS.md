@@ -1,6 +1,6 @@
 # Hướng dẫn cho agent soạn bài (Claude, Codex, Qoder/Qwen, Gemini…)
 
-App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 3 và lớp 7, theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
+App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 3 đến lớp 9 (bài hiện có: lớp 3, 4 và 7), theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
 
 Đọc theo thứ tự này trước khi viết một dòng nào:
 1. `docs/SPEC.md` §3 (cấu trúc bài), §8 (quy ước nội dung), §21 (**hình trước, chữ sau**: bắt buộc).
@@ -31,7 +31,7 @@ Một **thẻ hình** có dạng `{ svg, alt: {vi,en}, text: {vi,en} }`:
 | Bước 4, `summary.figure` | sơ đồ hình: ý giữa + 3–5 ô, mỗi ô một hình + nhãn ≤ 5–6 từ | | |
 | Bước 4, `keyPoints` | 3–6 thẻ hình | ≤ 8 từ | ≤ 14 từ |
 
-`tests/visual-first.test.js` tự kiểm các giới hạn này cho mọi bài.
+Lớp 4–5 dùng cột lớp 3; lớp 6, 8, 9 dùng cột lớp 7. `tests/visual-first.test.js` tự kiểm các giới hạn này cho mọi bài.
 
 ### Bộ vẽ dùng chung (`js/svg.js`, gọi trong lesson.js)
 
@@ -85,3 +85,11 @@ Nếu được giao "sửa tiếng Việt cho tự nhiên":
 - Giữ nguyên nghĩa, số, đơn vị, thuật ngữ SGK và các dấu `**đậm**`.
 - Giữ trong giới hạn số từ ở bảng trên.
 - Sau đó chạy `npm test` và render lại hình nếu đã sửa chữ trong SVG.
+
+Khi giao việc sửa tiếng Việt cho một model khác, không cho model đó sửa tệp `.js`. Đi qua tệp trung gian:
+```bash
+node tools/vi-roundtrip.js export <id>   # -> scratchpad/vi/<id>.json: [{key, where, vi, en, maxWords}]
+# model kia chỉ sửa trường vi trong tệp JSON
+node tools/vi-roundtrip.js apply <id>    # gắn lại; từ chối câu đổi số, đơn vị, **đậm**, vượt maxWords, chữ trong hình dài hơn 10%
+```
+Câu bị từ chối nằm ở `scratchpad/vi/<id>.rejected.json` kèm lý do, gửi lại được ngay.
