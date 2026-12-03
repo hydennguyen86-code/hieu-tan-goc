@@ -107,7 +107,7 @@
     for (k = 0; k < 8; k++) spots.push([cx + r * 2.5 * Math.cos(Math.PI / 8 + k * Math.PI / 4), cy + r * 2.5 * Math.sin(Math.PI / 8 + k * Math.PI / 4)]);
     var pp = p, nn = n;
     for (k = 0; k < p + n; k++) { if ((k % 2 === 0 && pp > 0) || nn === 0) { kinds.push('p'); pp--; } else { kinds.push('n'); nn--; } }
-    for (k = p + n - 1; k >= 0; k--) s += particle(spots[k][0].toFixed(1), spots[k][1].toFixed(1), kinds[k], r);
+    for (k = p + n - 1; k >= 0; k--) s += particle(+spots[k][0].toFixed(1), +spots[k][1].toFixed(1), kinds[k], r);
     return s;
   }
   function track(d, color) { return '<path d="' + d + '" fill="none" stroke="' + (color || TEAL) + '" stroke-width="3" stroke-linecap="round"/>'; }
