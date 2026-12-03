@@ -9,10 +9,9 @@ const PENDING = [];   // every lesson is picture-first since 2026-12-03
 
 const { KL } = load({ lessons: true });
 const words = (s) => s.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
-const LIMITS = {
-  3: { chain: 14, text: 20, callout: 32, check: 22, keyPoint: 8 },
-  7: { chain: 24, text: 40, callout: 45, check: 35, keyPoint: 14 }
-};
+const YOUNG = { chain: 14, text: 20, callout: 32, check: 22, keyPoint: 8 };    // grade 3 limits, also grades 4–5
+const OLDER = { chain: 24, text: 40, callout: 45, check: 35, keyPoint: 14 };   // grade 7 limits, also grades 6, 8, 9
+const LIMITS = { 3: YOUNG, 4: YOUNG, 5: YOUNG, 6: OLDER, 7: OLDER, 8: OLDER, 9: OLDER };
 const chains = (id) => KL.lessons[id].steps.why.blocks.filter((b) => b.type === 'chain');
 const converted = (id) => chains(id).some((b) => b.items.some((it) => it && it.svg));
 

@@ -20,7 +20,7 @@
   fam.needsPin = function (pid) { return fam.hosted && !fam.token(pid); };
 
   function rosterOf(list) {
-    return list.map(function (l) { return { id: l.id, name: l.name, grade: l.grade, avatar: l.grade === 3 ? 'star' : 'rocket' }; });
+    return list.map(function (l) { return { id: l.id, name: l.name, grade: l.grade, avatar: KL.gradeAvatar(l.grade) }; });
   }
 
   /** Called once before the store loads. Resolves when the roster is known (server, else the last cached copy). */

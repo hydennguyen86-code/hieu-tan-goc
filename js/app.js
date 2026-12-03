@@ -36,7 +36,7 @@
     var host = doc.getElementById('header'), p = KL.store.active(), r = parseHash();
     ui.clear(host);
     doc.documentElement.setAttribute('data-grade', p ? String(p.grade) : '');
-    doc.documentElement.setAttribute('data-tone', p ? (p.grade === 3 ? 'p3' : 'p7') : '');
+    doc.documentElement.setAttribute('data-tone', p ? KL.gradeTone(p.grade) : '');
     var due = p ? KL.srs.due(p).length : 0;
     function nav(route, key, iconName, badge) {
       return h('a.nav-link' + (r.name === route ? '.nav-active' : ''), { href: '#/' + route, 'data-nav': route }, [ui.icon(iconName, 20), bi(t(key), 'span', 'nav-text'), badge ? h('span.badge', { text: String(badge) }) : null]);

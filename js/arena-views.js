@@ -33,7 +33,7 @@
       h('div.card-head', null, [ui.icon('star', 24), bi(t('weekBoard'), 'h2')]),
       bi(t('weekFair'), 'p', 'muted small'),
       h('div.board', null, board.map(function (row, i) {
-        var bar = h('span.board-bar'); bar.style.width = (row.total > 0 ? Math.max(4, Math.round(100 * row.total / top)) : 0) + '%'; bar.style.background = (KL.store.profile(row.id) || {}).grade !== 3 ? '#2563eb' : '#ea580c';
+        var bar = h('span.board-bar'); bar.style.width = (row.total > 0 ? Math.max(4, Math.round(100 * row.total / top)) : 0) + '%'; bar.style.background = KL.isPrimary((KL.store.profile(row.id) || {}).grade) ? '#ea580c' : '#2563eb';
         return h('div.board-row' + (row.id === p.id ? '.board-me' : ''), { 'data-board': row.id, 'data-total': row.total }, [
           h('span.board-rank', { text: String(i + 1) }), views.avatar(state.profiles[row.id], 22),
           h('span.board-name', null, [h('strong', { text: row.name }), bi(t('grade', { n: row.grade }), 'span', 'chip'), row.source === 'code' ? bi(t('fromCode'), 'span', 'chip chip-plain') : null]),

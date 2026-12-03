@@ -24,7 +24,7 @@
 
   function defaultState() {
     var profiles = {};
-    (store.roster || DEFAULT_ROSTER).forEach(function (r) { profiles[r.id] = newProfile(r.id, r.name, r.grade, r.avatar || (r.grade === 3 ? 'star' : 'rocket')); });
+    (store.roster || DEFAULT_ROSTER).forEach(function (r) { profiles[r.id] = newProfile(r.id, r.name, r.grade, r.avatar || KL.gradeAvatar(r.grade)); });
     return {
       app: 'kid-learning', schema: SCHEMA, createdAt: nowIso(), updatedAt: nowIso(),
       settings: { lang: 'both', activeProfile: null, langBy: {} }, rivals: {},
@@ -52,9 +52,9 @@
     if (!data.profiles || typeof data.profiles !== 'object') throw new Error('missing profiles');
     if (!store.roster) Object.keys(data.profiles).forEach(function (pid) {
       var saved = data.profiles[pid];
-      if (LOCAL_ID.test(pid) && saved && (saved.grade === 3 || saved.grade === 7) &&
+      if (LOCAL_ID.test(pid) && saved && KL.isGrade(saved.grade) &&
           typeof saved.name === 'string' && saved.name.trim()) {
-        base.profiles[pid] = newProfile(pid, saved.name.trim().slice(0, 24), saved.grade, saved.grade === 3 ? 'star' : 'rocket');
+        base.profiles[pid] = newProfile(pid, saved.name.trim().slice(0, 24), saved.grade, KL.gradeAvatar(saved.grade));
       }
     });
     Object.keys(base.profiles).forEach(function (pid) {
@@ -158,13 +158,13 @@
     },
     createProfile: function (name, grade) {
       name = typeof name === 'string' ? name.trim() : '';
-      if (store.roster || !name || name.length > 24 || (grade !== 3 && grade !== 7)) return null;
+      if (store.roster || !name || name.length > 24 || !KL.isGrade(grade)) return null;
       var id;
       do {
         var random = Math.random().toString(36).slice(2, 10).padEnd(8, '0');
         id = 'learner' + Date.now().toString(36) + random;
       } while (store.profile(id));
-      var profile = newProfile(id, name, grade, grade === 3 ? 'star' : 'rocket');
+      var profile = newProfile(id, name, grade, KL.gradeAvatar(grade));
       store.state.profiles[id] = profile;
       store.save();
       return profile;
