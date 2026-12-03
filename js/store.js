@@ -14,7 +14,7 @@
 
   function newProfile(id, name, grade, avatar) {
     return { id: id, name: name, grade: grade, avatar: avatar, createdAt: nowIso(),
-      unlockAll: false, lessons: {}, cards: {}, days: {}, log: [], guard: {}, mistakes: [], badges: {}, pending: {}, drill: {} };
+      unlockAll: false, lessons: {}, cards: {}, days: {}, log: [], guard: {}, mistakes: [], badges: {}, pending: {}, drill: {}, mock: {} };
   }
 
   var DEFAULT_ROSTER = [{ id: 'p7', name: 'Kali', grade: 7, avatar: 'rocket' }, { id: 'p3', name: 'Soda', grade: 3, avatar: 'star' }];
@@ -69,7 +69,7 @@
           if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) dst[k] = src[k];
         });
         if (Array.isArray(src.log)) dst.log = src.log.slice(-LOG_MAX);
-        ['pending', 'drill'].forEach(function (k) { if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) dst[k] = src[k]; });
+        ['pending', 'drill', 'mock'].forEach(function (k) { if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) dst[k] = src[k]; });
         if (src.badges && typeof src.badges === 'object' && !Array.isArray(src.badges)) dst.badges = src.badges;
         if (src.guard && typeof src.guard === 'object' && !Array.isArray(src.guard)) dst.guard = src.guard;
         if (Array.isArray(src.mistakes)) dst.mistakes = src.mistakes.filter(function (m) { return m && typeof m.lesson === 'string' && typeof m.q === 'string' && typeof m.t === 'string'; }).slice(-800);

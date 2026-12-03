@@ -47,6 +47,43 @@
   if (!root.document) return;
 
   function text(vi, en, tag) { return bi({ vi: vi, en: en }, tag); }
+
+  /* Shared by the semester review below and the monthly mock exams (js/mock-exams.js). */
+  /** One mcq as a fieldset of radio buttons. opts: { name, number, grade, order: [original option index…], picked: original index | null }.
+   *  Returns { field, inputs: [{ input, choice, index }], feedback }. */
+  function questionField(item, opts) {
+    var q = item.question;
+    var feedback = h('div.semester-feedback', { hidden: true });
+    var inputs = [];
+    var field = h('fieldset.card.semester-question', { 'data-semester-question': opts.number }, [
+      h('legend', null, [h('span', { text: String(opts.number) + '. ' }), bi(q.prompt, 'span')]),
+      q.figure ? ui.figure(q.figure, { lessonId: item.lesson, grade: opts.grade || 7 }) : null,
+      opts.order.map(function (index, i) {
+        var choice = q.options[index];
+        var input = h('input', { type: 'radio', name: opts.name, value: String(i), checked: opts.picked === index ? true : null });
+        inputs.push({ input: input, choice: choice, index: index });
+        return h('label.semester-option', null, [input, bi(choice.text, 'span')]);
+      }), feedback
+    ]);
+    return { field: field, inputs: inputs, feedback: feedback };
+  }
+  /** Feedback after grading: right/wrong, why the chosen option is wrong, the explanation, a link to the lesson. selected may be null (unanswered). */
+  function showFeedback(row, selected) {
+    var right = row.item.question.options.find(function (choice) { return choice.correct; });
+    row.inputs.forEach(function (entry) { entry.input.disabled = true; });
+    row.feedback.hidden = false;
+    if (selected && selected.choice.correct) row.feedback.appendChild(text('Đúng', 'Correct', 'strong'));
+    else {
+      if (!selected) row.feedback.appendChild(text('Con chưa chọn câu này.', 'You did not answer this one.', 'p'));
+      row.feedback.appendChild(h('div', null, [text('Đáp án đúng', 'Correct answer', 'strong'), bi(right.text, 'p')]));
+      if (selected && selected.choice.feedback) row.feedback.appendChild(h('div.semester-why', null, [text('Lựa chọn của con', 'Your choice', 'strong'), bi(selected.choice.feedback, 'p')]));
+    }
+    row.feedback.appendChild(bi(row.item.question.explain, 'p'));
+    if (row.item.lesson && KL.nodes[row.item.lesson]) row.feedback.appendChild(h('a', { href: '#/lesson/' + row.item.lesson },
+      bi(KL.nodes[row.item.lesson].title, 'span')));
+  }
+  KL.semesterReview.ui = { questionField: questionField, showFeedback: showFeedback };
+
   function examFor(id) {
     var all = KL.semesterExams;
     return Object.keys(all).map(function (k) { return all[k]; }).filter(function (e) { return (e.id || '') === (id || ''); })[0] || null;
@@ -69,27 +106,10 @@
     var extras = [], rows = [], solutions = [];
 
     function question(item, index, groupIndex) {
-      var q = item.question, id = 'semester-' + index;
-      var choices = q.options.slice();
-      for (var slot = choices.length - 1; slot > 0; slot--) {
-        var pick = Math.floor(Math.random() * (slot + 1));
-        var choice = choices[pick];
-        choices[pick] = choices[slot];
-        choices[slot] = choice;
-      }
-      var feedback = h('div.semester-feedback', { hidden: true });
-      var inputs = [];
-      var field = h('fieldset.card.semester-question', { 'data-semester-question': index }, [
-        h('legend', null, [h('span', { text: String(index) + '. ' }), bi(q.prompt, 'span')]),
-        q.figure ? ui.figure(q.figure, { lessonId: item.lesson, grade: 7 }) : null,
-        choices.map(function (choice, i) {
-          var input = h('input', { type: 'radio', name: id, value: String(i) });
-          inputs.push({ input: input, choice: choice });
-          return h('label.semester-option', null, [input, bi(choice.text, 'span')]);
-        }), feedback
-      ]);
-      rows.push({ field: field, inputs: inputs, feedback: feedback, item: item, group: groupIndex, optional: !!parts[groupIndex].optional });
-      return field;
+      var order = KL.util.shuffle(item.question.options.map(function (o, i) { return i; }));
+      var row = questionField(item, { name: 'semester-' + index, number: index, grade: exam.grade, order: order, picked: null });
+      rows.push({ field: row.field, inputs: row.inputs, feedback: row.feedback, item: item, group: groupIndex, optional: !!parts[groupIndex].optional });
+      return row.field;
     }
 
     function grade(event) {
@@ -106,20 +126,10 @@
       var scores = parts.map(function () { return { right: 0, total: 0 }; });
       active.forEach(function (row) {
         var selected = row.inputs.find(function (entry) { return entry.input.checked; });
-        var right = row.item.question.options.find(function (choice) { return choice.correct; });
         var score = scores[row.group];
         score.total++;
         if (selected.choice.correct) score.right++;
-        row.inputs.forEach(function (entry) { entry.input.disabled = true; });
-        row.feedback.hidden = false;
-        if (selected.choice.correct) row.feedback.appendChild(text('Đúng', 'Correct', 'strong'));
-        else {
-          row.feedback.appendChild(h('div', null, [text('Đáp án đúng', 'Correct answer', 'strong'), bi(right.text, 'p')]));
-          if (selected.choice.feedback) row.feedback.appendChild(h('div.semester-why', null, [text('Lựa chọn của con', 'Your choice', 'strong'), bi(selected.choice.feedback, 'p')]));
-        }
-        row.feedback.appendChild(bi(row.item.question.explain, 'p'));
-        if (row.item.lesson && KL.nodes[row.item.lesson]) row.feedback.appendChild(h('a', { href: '#/lesson/' + row.item.lesson },
-          bi(KL.nodes[row.item.lesson].title, 'span')));
+        showFeedback(row, selected);
       });
       solutions.forEach(function (box) { box.hidden = false; });
       optional.disabled = true;

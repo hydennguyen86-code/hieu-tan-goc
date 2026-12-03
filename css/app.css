@@ -645,7 +645,7 @@ html[data-route] {
   --tab-wash: #e7dfff;
   --tab-beam: #bfd9ff;
 }
-html:is([data-route="review"], [data-route="lesson"], [data-route="semester-review"]) {
+html:is([data-route="review"], [data-route="lesson"], [data-route="semester-review"], [data-route="mock"]) {
   --tab-ink: #174479;
   --tab-dark: #121e42;
   --tab-mid: #334f98;
@@ -835,3 +835,46 @@ html[data-lang="both"] .page-banner h1 > .en { margin-top: .24rem; font-size: .5
 .terms-fold { margin-top: 1rem; }
 .terms-fold > summary { cursor: pointer; font-weight: 700; padding: .4rem 0; }
 .figure-box > svg[viewBox^="0 0 400 "] { max-width: 520px; }
+
+/* ---------- monthly mock exams (js/mock-exams.js) ---------- */
+.mock-list { margin-top: 1rem; border-top: 6px solid var(--subj); }
+.mock-list .card-head { color: var(--subj); }
+.mock-rows { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.mock-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .8rem; padding: .7rem .8rem; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); }
+.mock-row-head { display: grid; gap: .1rem; min-width: 0; flex: 1 1 16rem; }
+.mock-month { color: var(--subj); font-size: 1.05rem; }
+.mock-scope { font-size: .9rem; }
+.mock-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.mock-row-locked { background: var(--soft); color: var(--muted); }
+.mock-row-planned { border-style: dashed; color: var(--muted); }
+.mock-lock { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; }
+.mock-facts { display: flex; flex-wrap: wrap; gap: .5rem .9rem; margin-bottom: .7rem; }
+.mock-fact { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: var(--subj); }
+.mock-start { margin: .4rem 0 .8rem; }
+.mock-history ul { padding-left: 1.1rem; margin: .2rem 0; }
+.mock-history li { margin: .25rem 0; }
+.mock-history li a { margin-left: .5rem; }
+.mock-timer-bar { position: sticky; top: .4rem; z-index: 20; margin: .8rem 0; }
+.mock-timer { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .55rem .9rem; border-radius: 999px; background: var(--paper); border: 2px solid var(--subj); color: var(--subj); box-shadow: var(--shadow); font-size: 1.05rem; width: fit-content; max-width: 100%; }
+.mock-timer .mock-count { color: var(--muted); font-size: .85rem; }
+.mock-timer.mock-over { border-color: var(--no); color: var(--no); background: var(--no-soft); }
+.mock-timer-note p { margin: .4rem 0 0; padding: .45rem .8rem; border-radius: var(--radius-sm); background: var(--no-soft); color: var(--no); font-weight: 700; }
+.mock .semester-question { margin-top: .8rem; }
+.mock .semester-option { display: flex; align-items: flex-start; gap: .55rem; padding: .5rem .65rem; margin: .35rem 0; border: 2px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; background: var(--paper); }
+.mock .semester-option input { margin-top: .3rem; flex: none; width: 1.15rem; height: 1.15rem; }
+.mock .semester-option:has(input:checked) { border-color: var(--subj); background: var(--subj-soft); }
+.mock .mock-answered legend > span:first-child { color: var(--subj); }
+.mock .mock-wrong { border-left: 6px solid var(--no); }
+.mock .mock-right { border-left: 6px solid var(--ok); }
+.mock .semester-feedback { margin-top: .6rem; padding: .6rem .8rem; border-radius: var(--radius-sm); background: var(--soft); }
+.mock .figure-box svg { max-height: 300px; }
+.mock-warn { color: var(--warn); font-weight: 700; }
+.mock-result { margin: 1rem 0; border-top: 6px solid var(--subj); }
+.mock-result-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .6rem; }
+.mock-score { font-size: 2.6rem; font-weight: 900; line-height: 1.1; color: var(--subj); margin: 0; }
+.mock-result-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.mock-parts { padding-left: 1.1rem; }
+.mock-points { float: right; margin-left: .5rem; }
+.mock-marks { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .6rem; }
+/* a score is a number: in VI+EN show it once (Vietnamese decimal comma) */
+html[data-lang="both"] .mock-score .en, html[data-lang="both"] .mock-history strong .en, html[data-lang="both"] [data-mock-best] .en { display: none !important; }

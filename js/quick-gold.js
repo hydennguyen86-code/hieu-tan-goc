@@ -2,6 +2,8 @@
  *   +1 khi trả lời xong một câu hỏi (câu "vì sao", luyện tập, thực tế)  -> khoá: <lesson>|q|<qid>
  *   +1 khi xong một bước (đoán thử, khám phá, ...)                        -> khoá: <lesson>|s|<step>
  *   Làm lại phần luyện tập: chỉ câu đúng NGAY lần đầu mới được thêm huy chương -> khoá: <lesson>|q|<qid>|r<run>
+ *   Thi thử (js/mock-exams.js): +1 mỗi câu đúng                       -> khoá: exam:<id>|q|<qid>
+ *                               +5 khi nộp đề lần đầu (thưởng lớn)    -> khoá: exam:<id>|done|1..5
  * Mỗi khoá chỉ thưởng một lần, nên không "cày" lại được. Bấm bừa vẫn bị khoá câu (guard.js) như cũ.
  * Sổ huy chương nằm trong profile.badges.quickGold = { khoá: 'YYYY-MM-DD' }, nên đi theo file sao lưu.
  * Cúp Vàng (gold.js, mỗi bài Đã vững) và mã đồng bộ gia đình không đổi.
@@ -74,7 +76,9 @@
 
   KL.quickGold = {
     onAward: function (fn) { listeners.push(fn); },
-    has: has, countOn: countOn, today: today, forLesson: forLesson, possible: possible
+    has: has, countOn: countOn, today: today, forLesson: forLesson, possible: possible,
+    /** For other reward sources (mock exams). info.silent = no pop-up per medal (the caller shows one celebration). */
+    award: function (profile, key, info) { return award(profile, key, info || {}); }
   };
   if (!root.document) return;
 
@@ -146,7 +150,7 @@
 
   function show(info) {
     busy = true;
-    var praise = info.kind === 'step'
+    var praise = info.kind === 'bonus' ? info.praise : info.kind === 'step'
       ? { vi: 'Xong bước ' + stepName(info.step).vi + '!', en: 'Step done: ' + stepName(info.step).en + '!' }
       : info.first ? FIRST : (info.why ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : FIXED);
     var sparks = Array.from({ length: 10 }, function (_, i) {
@@ -156,14 +160,14 @@
     });
     var pop = h('div.qg-pop' + (info.kind === 'step' ? '.qg-pop-step' : ''), { 'aria-hidden': 'true' }, [
       h('div.qg-burst', null, sparks), medal('qg-medal-big'),
-      h('div.qg-plus', { text: '+1' }), bi(praise, 'div', 'qg-praise')
+      h('div.qg-plus', { text: '+' + (info.plus || 1) }), bi(praise, 'div', 'qg-praise')
     ]);
     doc.body.appendChild(pop);
     var region = liveRegion();
     ui.clear(region);
-    region.appendChild(bi({ vi: '+1 Huy chương Vàng. ' + praise.vi, en: '+1 gold medal. ' + praise.en }));
-    chime(info.kind === 'step');
-    bumpCounters(info);
+    region.appendChild(bi({ vi: '+' + (info.plus || 1) + ' Huy chương Vàng. ' + praise.vi, en: '+' + (info.plus || 1) + ' gold medal' + ((info.plus || 1) > 1 ? 's' : '') + '. ' + praise.en }));
+    chime(info.kind !== 'question');
+    if (info.kind !== 'bonus') bumpCounters(info);
     root.setTimeout(function () {
       pop.remove();
       busy = false;
@@ -173,8 +177,15 @@
 
   KL.quickGold.onAward(function (info) {
     if (info.profile !== KL.store.active()) return;
+    if (info.silent) { bumpCounters(info); return; }
     if (busy) queue.push(info); else show(info);
   });
+  /** One big pop for many medals at once (end of a mock exam). praise: Bi. */
+  KL.quickGold.celebrate = function (n, praise) {
+    if (!(n > 0)) return;
+    var info = { kind: 'bonus', plus: n, praise: praise };
+    if (busy) queue.push(info); else show(info);
+  };
 
   function counterText(profile, lessonId) {
     var max = possible(lessonId), got = forLesson(profile, lessonId);

@@ -2,6 +2,7 @@
 /* Chụp ảnh mọi hình SVG của một bài để soát bằng mắt (không cần mở app).
  *   node tools/render-figures.js <lessonId> [both|vi|en] [thư mục ra]
  * Ra: <thư mục>/<lessonId>-<lang>.png (một trang dài, mỗi hình có nhãn chỗ dùng) và .html cùng tên.
+ * Đề thi thử: node tools/render-figures.js exam:<id> [both|vi|en] (hình của mọi câu, kể cả câu mượn từ bài học).
  * Mặc định lang = both (chế độ Việt + Anh: chữ tiếng Anh nằm DƯỚI chữ Việt, hình phải chừa chỗ).
  * Cần Google Chrome (macOS: /Applications/Google Chrome.app).
  */
@@ -16,13 +17,17 @@ if (!id) { console.error('usage: node tools/render-figures.js <lessonId> [both|v
 const outDir = path.resolve(outArg || path.join(ROOT, 'scratchpad', 'renders'));
 fs.mkdirSync(outDir, { recursive: true });
 
-const { KL } = load({ lessons: [id] });
-const lesson = KL.lessons[id];
-if (!lesson) { console.error('unknown lesson ' + id); process.exit(2); }
-
 const figs = [];
 function add(where, f) { if (f && typeof f.svg === 'string') figs.push({ where, svg: f.svg, text: f.text }); }
-const s = lesson.steps;
+const examId = id.indexOf('exam:') === 0 ? id.slice(5) : null;   // monthly mock exam: node tools/render-figures.js exam:toan3-t1
+const { KL } = examId ? load({ lessons: true, exams: [examId] }) : load({ lessons: [id] });
+const exam = examId && KL.mockExams.get(examId);
+const lesson = examId ? null : KL.lessons[id];
+if (examId && !exam) { console.error('unknown exam ' + examId); process.exit(2); }
+if (!examId && !lesson) { console.error('unknown lesson ' + id); process.exit(2); }
+if (exam) KL.mockExams.items(exam).forEach((it, i) => add('question ' + (i + 1) + ' ' + it.key, it.question && it.question.figure));
+const s = lesson ? lesson.steps : null;
+if (s) {
 add('hook.figure', s.hook.figure);
 (s.why.blocks || []).forEach((b, i) => {
   if (b.type === 'figure') add('why[' + i + '] figure', b);
@@ -34,6 +39,7 @@ add('summary.figure', s.summary.figure);
 add('apply.figure', s.apply.figure);
 [].concat(s.practice.questions, s.apply.questions).forEach((q) => add('question ' + q.id, q.figure));
 (s.review.cards || []).forEach((c) => add('card ' + c.id, c.figure));
+}
 
 const esc = (t) => String(t).replace(/\*\*/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const style = '<style>' +
@@ -52,11 +58,11 @@ for (let p = 0; p < pages; p++) {
     part.map((f) => '<div class="fig"><div class="where">' + esc(f.where) + '</div>' + f.svg +
       (f.text ? '<div class="cap"><span class="vi">' + esc(f.text.vi) + '</span><span class="en">' + esc(f.text.en) + '</span></div>' : '') + '</div>').join('') +
     '</body></html>';
-  const base = path.join(outDir, id + '-' + lang + '-p' + (p + 1));
+  const base = path.join(outDir, id.replace(':', '-') + '-' + lang + '-p' + (p + 1));
   fs.writeFileSync(base + '.html', html);
   try {
     execFileSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
-      '--user-data-dir=' + path.join(outDir, '.chrome-profile-' + id), '--window-size=720,2400', '--screenshot=' + base + '.png', 'file://' + base + '.html'],
+      '--user-data-dir=' + path.join(outDir, '.chrome-profile-' + id.replace(':', '-')), '--window-size=720,2400', '--screenshot=' + base + '.png', 'file://' + base + '.html'],
       { stdio: 'ignore', timeout: 60000 });
     out.push(base + '.png');
   } catch (e) { out.push(base + '.html (Chrome screenshot failed: open it in a browser)'); }

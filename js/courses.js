@@ -73,7 +73,11 @@
       if (rest.length) out.push({ title: { vi: 'Chủ đề khác', en: 'Other topics' }, ids: rest, planned: rest.length });
       return out;
     },
-    inCourse: function (course, lessonId) { return !course || C.lessons(course).indexOf(lessonId) >= 0; }
+    inCourse: function (course, lessonId) {
+      if (!course) return true;
+      var exam = KL.examNodes && KL.examNodes[lessonId];   // mistakes from a mock exam ('exam:<id>') belong to its course
+      return exam ? exam.course === course.id : C.lessons(course).indexOf(lessonId) >= 0;
+    }
   };
   if (!root.document) return;
 
@@ -112,7 +116,8 @@
     if (!p) return;
     var r = (root.location.hash || '').replace(/^#\/?/, '').split('/');
     var current = r[0] === 'subject' || r[0] === 'review' || r[0] === 'mistakes' ? r[1] : r[0] === 'lesson' && r[1] && C.ofLesson(r[1]) ? C.ofLesson(r[1]).id
-      : r[0] === 'semester-review' ? (C.forGrade(p.grade).filter(function (c) { return (c.exam || '') === (r[1] || ''); })[0] || {}).id : null;
+      : r[0] === 'semester-review' ? (C.forGrade(p.grade).filter(function (c) { return (c.exam || '') === (r[1] || ''); })[0] || {}).id
+      : r[0] === 'mock' && KL.mockExams && KL.mockExams.get(r[1]) ? KL.mockExams.get(r[1]).course : null;
     C.forGrade(p.grade).forEach(function (c) {
       var on = c.id === current;
       var tab = h('a.subject-tab' + (on ? '.subject-on' : ''), { href: '#/subject/' + c.id, 'data-subject-tab': c.id, 'aria-current': on ? 'page' : null }, [ui.icon(c.icon, 20), bi(c.title, 'span')]);
