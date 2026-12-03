@@ -161,9 +161,9 @@
     function sw(color, label) { return h('span.el-sw', null, [h('i', { style: 'background:' + color }), bi(label)]); }
     function drawLegend() {
       KL.ui.clear(legend);
-      if (mode === 'none') legend.appendChild(bi({ vi: 'Mỗi ô: số hiệu nguyên tử (góc trái), kí hiệu, khối lượng nguyên tử (amu). Bấm vào một ô.', en: 'Each cell: atomic number (top left), symbol, atomic mass (amu). Tap a cell.' }, 'span'));
+      if (mode === 'none') legend.appendChild(bi({ vi: 'Mỗi ô ghi số hiệu nguyên tử (góc trái), kí hiệu và khối lượng nguyên tử (amu). Bấm vào một ô.', en: 'Each cell: atomic number (top left), symbol, atomic mass (amu). Tap a cell.' }, 'span'));
       if (mode === 'shells') [1, 2, 3, 4].forEach(function (n) { legend.appendChild(sw(PERIOD_COL[n - 1], { vi: n + ' lớp', en: n + (n > 1 ? ' shells' : ' shell') })); });
-      if (mode === 'outer') [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (n) { legend.appendChild(sw(OUTER_COL[n], { vi: n + ' e ngoài cùng', en: n + ' outer e' })); });
+      if (mode === 'outer') [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (n) { legend.appendChild(sw(OUTER_COL[n], { vi: n + ' electron ngoài cùng', en: n + ' outer e' })); });
       if (mode === 'kind') ['metal', 'nonmetal', 'noble'].forEach(function (k) {
         legend.appendChild(sw(KIND_COL[k], { vi: ABBR.vi[k] + ' = ' + KIND_NAME[k].vi, en: ABBR.en[k] + ' = ' + KIND_NAME[k].en }));
       });
@@ -229,7 +229,7 @@
       if (z === 11 || z === 19) setMsg({ vi: e.name + ' có 1 electron lớp ngoài cùng, nằm ở nhóm IA. Nhóm IA còn ai nữa?', en: e.name + ' has 1 outer electron and sits in group IA. Who else is in group IA?' });
       else if (z === 2) setMsg({ vi: 'Helium chỉ có 2 electron nhưng lớp duy nhất của nó đã đầy, giống cách xếp 8 electron rất bền của neon và argon. Vì thế nó ở nhóm VIIIA.', en: 'Helium has only 2 electrons, but its single shell is full, like the very stable outer 8 of neon and argon. That is why it is in group VIIIA.' });
       else if (z === 1) setMsg({ vi: 'Hydrogen có 1 electron nên đứng ở nhóm IA, nhưng nó là chất khí, một phi kim, không giống các kim loại cùng cột.', en: 'Hydrogen has 1 electron so it stands in group IA, but it is a gas, a non-metal, unlike the metals below it.' });
-      else if (z === 18) setMsg({ vi: 'Argon (khoảng 40 amu) nặng hơn potassium (khoảng 39 amu) mà vẫn đứng TRƯỚC: bảng xếp theo số proton, không theo khối lượng.', en: 'Argon (about 40 amu) is heavier than potassium (about 39 amu) yet comes BEFORE it: the table is ordered by protons, not by mass.' });
+      else if (z === 18) setMsg({ vi: 'Argon (khoảng 40 amu) nặng hơn potassium (khoảng 39 amu) mà vẫn đứng trước, vì bảng xếp theo số proton chứ không theo khối lượng.', en: 'Argon (about 40 amu) is heavier than potassium (about 39 amu) yet comes BEFORE it: the table is ordered by protons, not by mass.' });
       else setMsg(null);
     }
     function newMystery() {
@@ -251,12 +251,12 @@
         return;
       }
       var vi = [], en = [];
-      if (!r.samePeriod) { vi.push(b.symbol + ' có ' + b.period + ' lớp electron, nguyên tố bí ẩn có ' + a.period + ' lớp: sai hàng'); en.push(b.symbol + ' has ' + b.period + ' shells, the mystery has ' + a.period + ': wrong row'); }
+      if (!r.samePeriod) { vi.push(b.symbol + ' có ' + b.period + ' lớp electron còn nguyên tố bí ẩn có ' + a.period + ' lớp, nên sai hàng'); en.push(b.symbol + ' has ' + b.period + ' shells, the mystery has ' + a.period + ': wrong row'); }
       else { vi.push('Đúng hàng (cùng ' + a.period + ' lớp)'); en.push('Right row (same ' + a.period + ' shells)'); }
       if (!r.sameGroup) {
         if (b.z === 2) { vi.push('He chỉ có 2 electron nhưng lớp duy nhất của nó đã đầy, nên ở nhóm VIIIA chứ không phải nhóm IIA'); en.push('He has only 2 electrons but its single shell is full, so it sits in group VIIIA, not IIA'); }
-        else { vi.push(b.symbol + ' có ' + b.outer + ' electron lớp ngoài cùng, nguyên tố bí ẩn có ' + a.outer + ': sai cột'); en.push(b.symbol + ' has ' + b.outer + ' outer electrons, the mystery has ' + a.outer + ': wrong column'); }
-      } else if (b.z === 2) { vi.push('đúng cột: He ở nhóm VIIIA vì lớp duy nhất của nó đã đầy, dù chỉ có 2 electron'); en.push('right column: He is in group VIIIA because its single shell is full, even with only 2 electrons'); }
+        else { vi.push(b.symbol + ' có ' + b.outer + ' electron lớp ngoài cùng còn nguyên tố bí ẩn có ' + a.outer + ', nên sai cột'); en.push(b.symbol + ' has ' + b.outer + ' outer electrons, the mystery has ' + a.outer + ': wrong column'); }
+      } else if (b.z === 2) { vi.push('đúng cột, vì He ở nhóm VIIIA (lớp duy nhất đã đầy, dù chỉ có 2 electron)'); en.push('right column: He is in group VIIIA because its single shell is full, even with only 2 electrons'); }
       else { vi.push('đúng cột (cùng ' + a.outer + ' electron ngoài cùng)'); en.push('right column (same ' + a.outer + ' outer electrons)'); }
       setMsg({ vi: vi.join('; ') + '.', en: en.join('; ') + '.' }, 'no');
     }

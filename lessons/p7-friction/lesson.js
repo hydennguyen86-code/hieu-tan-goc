@@ -29,7 +29,7 @@
     '<rect x="90" y="110" width="100" height="60" rx="8" fill="#fb923c" stroke="#9a3412" stroke-width="3"/>' +
     '<circle cx="140" cy="170" r="26" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
     '<line x1="160" y1="188" x2="232" y2="236" stroke="' + INK + '" stroke-width="3" stroke-dasharray="6 5"/>' +
-    T(140, 60, 'Nhìn bằng mắt: phẳng lì', 'To the eye: perfectly flat', { size: 17, weight: 700, fill: INK }) +
+    T(140, 60, 'Mắt thấy phẳng lì', 'To the eye: perfectly flat', { size: 17, weight: 700, fill: INK }) +
     // right: magnified view inside a big lens
     '<circle cx="440" cy="165" r="118" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/>' +
     '<clipPath id="fz-clip"><circle cx="440" cy="165" r="116"/></clipPath>' +
@@ -39,7 +39,7 @@
     '</g>' +
     T(440, 92, 'đáy hộp', 'bottom of the box', { size: 15, fill: '#7c2d12', weight: 700 }) +
     T(440, 232, 'mặt bàn', 'table top', { size: 15, fill: '#7c2d12', weight: 700 }) +
-    T(440, 22, 'Phóng to: gồ ghề, cài vào nhau', 'Magnified: bumpy and interlocked', { size: 17, weight: 700, fill: INK }) +
+    T(440, 22, 'Phóng to thì gồ ghề, cài nhau', 'Magnified: bumpy and interlocked', { size: 17, weight: 700, fill: INK }) +
     '</svg>';
 
   /* Figure 2: friction can push you FORWARD */
@@ -52,8 +52,8 @@
     '<rect x="250" y="180" width="128" height="8" fill="#facc15"/>' +
     '<path d="M262,128 L262,60 L300,60 L300,132" fill="#93c5fd" stroke="#1e40af" stroke-width="3"/>' +
     arrow(470, 46, 590, 46, GREEN, 'fw-go') + T(530, 76, 'Hướng con đi', 'You walk this way', { size: 15, fill: GREEN, weight: 700 }) +
-    arrow(300, 222, 180, 222, BLUE, 'fw-push') + T(150, 250, 'Chân đạp mặt đất về phía SAU', 'Foot pushes the ground BACKWARD', { size: 15, fill: BLUE, weight: 700 }) +
-    arrow(330, 204, 450, 204, RED, 'fw-fric') + T(500, 232, 'Ma sát nghỉ đẩy chân về phía TRƯỚC', 'Static friction pushes the foot FORWARD', { size: 15, fill: RED, weight: 700 }) +
+    arrow(300, 222, 180, 222, BLUE, 'fw-push') + T(150, 250, 'Chân đạp đất ra phía sau', 'Foot pushes the ground BACKWARD', { size: 15, fill: BLUE, weight: 700 }) +
+    arrow(330, 204, 450, 204, RED, 'fw-fric') + T(500, 232, 'Ma sát nghỉ đẩy chân ra trước', 'Static friction pushes the foot FORWARD', { size: 15, fill: RED, weight: 700 }) +
     '</svg>';
 
   /* Figure 3 (summary): one-picture map of the lesson */
@@ -77,8 +77,8 @@
     T(632, 100, 'nhỏ hơn ma sát trượt rất nhiều', 'far smaller than sliding friction', { size: 12.5, fill: INK }) +
     box(20, 330, 340, 124, '#fef3c7', '#b45309') +
     T(190, 356, 'Lớn hay nhỏ là do đâu?', 'What makes it big or small?', { size: 16, weight: 800, fill: '#78350f' }) +
-    T(190, 394, 'CÓ: mặt nhám hơn, ép mạnh hơn', 'YES: rougher surface, harder pressing', { size: 13.5, fill: INK }) +
-    T(190, 428, 'GẦN NHƯ KHÔNG: diện tích tiếp xúc', 'ALMOST NOT: contact area', { size: 13.5, fill: INK }) +
+    T(190, 394, 'Có: mặt nhám hơn, ép mạnh hơn', 'YES: rougher surface, harder pressing', { size: 13.5, fill: INK }) +
+    T(190, 428, 'Gần như không: diện tích tiếp xúc', 'ALMOST NOT: contact area', { size: 13.5, fill: INK }) +
     box(400, 330, 340, 124, '#dcfce7', GREEN) +
     T(570, 356, 'Có lợi hay có hại?', 'Helpful or harmful?', { size: 16, weight: 800, fill: '#14532d' }) +
     T(570, 394, 'Lợi (đi, cầm, phanh): làm nhám, ép mạnh', 'Helpful (walk, grip, brake): roughen, press', { size: 13, fill: INK }) +
@@ -95,7 +95,7 @@
         '<path d="M62,' + (y + 24) + ' L78,' + (y + 4) + ' L98,' + (y + 4) + ' L104,' + (y + 24) + ' M78,' + (y + 4) + ' L86,' + (y + 24) + ' L62,' + (y + 24) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
         '<line x1="118" y1="' + (y + 58) + '" x2="' + (118 + len) + '" y2="' + (y + 58) + '" stroke="' + RED + '" stroke-width="5"/>' +
         '<line x1="118" y1="' + (y + 50) + '" x2="118" y2="' + (y + 66) + '" stroke="' + RED + '" stroke-width="4"/><line x1="' + (118 + len) + '" y1="' + (y + 50) + '" x2="' + (118 + len) + '" y2="' + (y + 66) + '" stroke="' + RED + '" stroke-width="4"/>' +
-        T(118 + len / 2, y + 80, i ? 'Đường ướt: quãng đường phanh dài hơn' : 'Đường khô: quãng đường phanh ngắn', i ? 'Wet road: longer braking distance' : 'Dry road: short braking distance', { size: 14, fill: RED, weight: 700 });
+        T(118 + len / 2, y + 80, i ? 'Đường ướt, quãng đường phanh dài hơn' : 'Đường khô, quãng đường phanh ngắn', i ? 'Wet road: longer braking distance' : 'Dry road: short braking distance', { size: 14, fill: RED, weight: 700 });
     }).join('') +
     '</svg>';
 
@@ -278,7 +278,7 @@
     steps: {
       /* 1 ---------------------------------------------------------------- */
       hook: {
-        scenario: { vi: 'Con giúp bố đẩy một tủ sách nặng. Đẩy nhẹ: tủ không nhúc nhích. Đẩy mạnh hơn một chút: vẫn không nhúc nhích. Lạ thật: con có đẩy thật mà tủ cứ đứng im, vậy phải có một lực nào đó đang chống lại con.', en: 'You help Dad push a heavy bookcase. A gentle push: it does not budge. A slightly harder push: still nothing. Strange: you really are pushing, yet it stays put, so some force must be pushing back.' },
+        scenario: { vi: 'Con giúp bố đẩy một tủ sách nặng. Con đẩy nhẹ thì tủ không nhúc nhích. Đẩy mạnh hơn một chút, tủ vẫn không nhúc nhích. Lạ thật, con đẩy thật mà tủ cứ đứng im. Chắc có một lực nào đó đang chống lại con.', en: 'You help Dad push a heavy bookcase. A gentle push: it does not budge. A slightly harder push: still nothing. Strange: you really are pushing, yet it stays put, so some force must be pushing back.' },
         prompt: { vi: 'Lúc tủ còn đứng yên, lực ma sát của sàn nhà tác dụng lên tủ lớn bao nhiêu?', en: 'While the bookcase stays still, how big is the friction from the floor on it?' },
         options: [
           { text: { vi: 'Bằng 0, vì tủ có chuyển động đâu mà có ma sát.', en: 'Zero, because nothing is moving so there is no friction.' } },
@@ -286,24 +286,24 @@
           { text: { vi: 'Đúng bằng trọng lượng của tủ, dù con đẩy nhẹ hay đẩy mạnh.', en: 'Exactly equal to the weight of the bookcase, however gently or hard you push.' } }
         ],
         answer: 1,
-        reveal: { vi: 'Khi tủ đứng yên, lực ma sát nghỉ đúng bằng lực con đẩy và ngược hướng với nó. Con đẩy 20 N, sàn "đẩy lại" 20 N; con đẩy 50 N, sàn đẩy lại 50 N. Chỉ khi con đẩy vượt qua mức lớn nhất mà ma sát nghỉ chịu được thì tủ mới bắt đầu trượt.', en: 'While the bookcase is still, static friction is exactly equal to your push and points the opposite way. Push with 20 N and the floor pushes back with 20 N; push with 50 N and it pushes back with 50 N. Only when your push beats the largest static friction does the bookcase start to slide.' }
+        reveal: { vi: 'Khi tủ đứng yên, lực ma sát nghỉ đúng bằng lực con đẩy và ngược hướng với nó. Con đẩy 20 N thì sàn "đẩy lại" 20 N, con đẩy 50 N thì sàn đẩy lại 50 N. Chỉ khi lực đẩy vượt mức lớn nhất mà ma sát nghỉ đạt được, tủ mới bắt đầu trượt.', en: 'While the bookcase is still, static friction is exactly equal to your push and points the opposite way. Push with 20 N and the floor pushes back with 20 N; push with 50 N and it pushes back with 50 N. Only when your push beats the largest static friction does the bookcase start to slide.' }
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Đây là phòng thí nghiệm của con: một khối hộp, một lực kế lò xo và bốn loại mặt sàn. Mũi tên **xanh** là lực con kéo, mũi tên **đỏ** là lực ma sát. Hãy kéo thật chậm và để ý xem mũi tên đỏ làm gì. Lưu ý: các con số lực trong phòng thí nghiệm này chỉ là số minh hoạ, mặt sàn thật có thể cho số khác.', en: 'This is your lab: a block, a spring scale and four kinds of floor. The **blue** arrow is your pull and the **red** arrow is friction. Pull slowly and watch what the red arrow does. Note: the forces in this lab are illustrative numbers; real floors can give different values.' },
+        intro: { vi: 'Đây là phòng thí nghiệm của con, có một khối hộp, một lực kế lò xo và bốn loại mặt sàn. Mũi tên **xanh** là lực con kéo, mũi tên **đỏ** là lực ma sát. Con hãy kéo thật chậm và xem mũi tên đỏ thay đổi thế nào. Lưu ý, các con số lực ở đây chỉ để minh hoạ, mặt sàn thật có thể cho số khác.', en: 'This is your lab: a block, a spring scale and four kinds of floor. The **blue** arrow is your pull and the **red** arrow is friction. Pull slowly and watch what the red arrow does. Note: the forces in this lab are illustrative numbers; real floors can give different values.' },
         widget: 'p7-friction/pull-lab',
         tasks: [
-          { id: 'hold', auto: true, text: { vi: 'Kéo nhẹ (khoảng 2 N) và giữ nguyên. Khối chưa đi: mũi tên đỏ dài bằng mũi tên xanh không?', en: 'Pull gently (about 2 N) and hold. The block stays: is the red arrow as long as the blue one?' } },
-          { id: 'slip', auto: true, text: { vi: 'Tăng lực kéo từ từ đến khi khối bắt đầu trượt. Ngay lúc đó, mũi tên đỏ thay đổi thế nào?', en: 'Slowly increase the pull until the block starts sliding. What happens to the red arrow at that moment?' } },
-          { id: 'compare', auto: true, text: { vi: 'Đổi mặt sàn hoặc khối lượng rồi tìm lại lực làm khối bắt đầu trượt. So sánh trong sổ ghi.', en: 'Change the floor or the mass and find the pull that starts the slide again. Compare in the notebook.' } },
+          { id: 'hold', auto: true, text: { vi: 'Con kéo nhẹ (khoảng 2 N) và giữ nguyên. Khối chưa đi, vậy mũi tên đỏ có dài bằng mũi tên xanh không?', en: 'Pull gently (about 2 N) and hold. The block stays: is the red arrow as long as the blue one?' } },
+          { id: 'slip', auto: true, text: { vi: 'Tăng lực kéo từ từ cho đến khi khối bắt đầu trượt. Ngay lúc đó, mũi tên đỏ thay đổi thế nào?', en: 'Slowly increase the pull until the block starts sliding. What happens to the red arrow at that moment?' } },
+          { id: 'compare', auto: true, text: { vi: 'Đổi mặt sàn hoặc khối lượng rồi tìm lại lực làm khối bắt đầu trượt. Rồi so sánh các số trong sổ ghi.', en: 'Change the floor or the mass and find the pull that starts the slide again. Compare in the notebook.' } },
           { id: 'area', auto: true, text: { vi: 'Giữ nguyên mặt sàn và khối lượng, thử cả hai cách đặt: nằm và dựng. Lực cần để trượt có khác nhau không?', en: 'Keep the floor and mass the same and try both placements: flat and upright. Does the pull needed to slide change?' } },
           { id: 'wheels', auto: true, text: { vi: 'Lắp bánh xe rồi kéo. Cần bao nhiêu niutơn thì khối chạy?', en: 'Put it on wheels and pull. How many newtons does it take to get going?' } }
         ],
         phet: {
           sim: 'forces-and-motion-basics', locale: 'vi',
           title: { vi: 'Lực và chuyển động: Phần cơ bản', en: 'Forces and Motion: Basics' },
-          task: { vi: 'Chọn màn **Ma sát** (Friction). Đẩy thùng gỗ, rồi kéo thanh "Ma sát" về gần mức "Không có". Khi đã đang chạy mà con ngừng đẩy thì thùng còn đi được bao xa?', en: 'Open the **Friction** screen. Push the crate, then slide the "Friction" control down towards "None". Once it is moving and you stop pushing, how far does the crate keep going?' }
+          task: { vi: 'Chọn màn **Ma sát** (Friction). Đẩy thùng gỗ, rồi kéo thanh "Ma sát" về gần mức "Không có". Khi thùng đang chạy mà con ngừng đẩy, thùng còn đi được bao xa?', en: 'Open the **Friction** screen. Push the crate, then slide the "Friction" control down towards "None". Once it is moving and you stop pushing, how far does the crate keep going?' }
         }
       },
 
@@ -340,8 +340,8 @@
           { type: 'check', question: { id: 'c-static', type: 'mcq',
             prompt: { vi: 'Con đẩy ngang thùng hàng với lực 50 N, thùng không nhúc nhích. Ma sát nghỉ của sàn lên thùng lúc này bằng bao nhiêu?', en: 'You push a crate sideways with 50 N and it does not budge. How big is the static friction from the floor on it right now?' },
             options: [
-              { text: { vi: '0 N', en: '0 N' }, feedback: { vi: 'Nếu ma sát bằng 0 thì chỉ còn mỗi lực đẩy 50 N của con, và thùng đã phải chuyển động rồi. Thùng đứng yên nghĩa là có một lực khác cân bằng với lực đẩy.', en: 'If friction were zero, your 50 N push would be the only sideways force and the crate would already be moving. Staying still means another force balances your push.' } },
-              { text: { vi: '50 N', en: '50 N' }, correct: true, feedback: { vi: 'Thùng đứng yên nên hai lực ngang phải cân bằng: ma sát nghỉ 50 N, ngược hướng lực đẩy.', en: 'The crate is at rest, so the sideways forces balance: 50 N of static friction, opposite to your push.' } },
+              { text: { vi: '0 N', en: '0 N' }, feedback: { vi: 'Nếu ma sát bằng 0 thì chỉ còn mỗi lực đẩy 50 N của con, và thùng đã phải chuyển động rồi. Thùng đứng yên, tức là có một lực khác cân bằng với lực đẩy.', en: 'If friction were zero, your 50 N push would be the only sideways force and the crate would already be moving. Staying still means another force balances your push.' } },
+              { text: { vi: '50 N', en: '50 N' }, correct: true, feedback: { vi: 'Thùng đứng yên nên hai lực ngang phải cân bằng. Ma sát nghỉ là 50 N, ngược hướng với lực đẩy.', en: 'The crate is at rest, so the sideways forces balance: 50 N of static friction, opposite to your push.' } },
               { text: { vi: 'Lớn hơn 50 N', en: 'More than 50 N' }, feedback: { vi: 'Nếu ma sát lớn hơn lực đẩy thì thùng sẽ bị đẩy ngược về phía con! Ma sát nghỉ không bao giờ "thắng" lực kéo, nó chỉ hoà.', en: 'If friction were larger than your push, the crate would move back towards you! Static friction never "wins" against the pull; it only ties.' } }
             ],
             explain: { vi: 'Vật đứng yên thì các lực tác dụng lên nó cân bằng nhau. Ma sát nghỉ tự điều chỉnh để bằng đúng lực kéo, cho tới mức lớn nhất của nó.', en: 'An object at rest has balanced forces. Static friction adjusts itself to equal the pull, up to its largest value.' } } },
@@ -355,7 +355,7 @@
             options: [
               { text: { vi: 'Về phía trước, cùng hướng xe chạy', en: 'Forward, the way the truck moves' }, correct: true, feedback: { vi: 'Nếu không có ma sát, sàn xe sẽ chạy đi còn thùng ở lại và trượt về phía đuôi xe. Ma sát chống lại sự trượt đó nên nó kéo thùng về phía trước.', en: 'Without friction the floor would drive away and leave the crate sliding towards the back. Friction opposes that sliding, so it pulls the crate forward.' } },
               { text: { vi: 'Về phía sau, ngược hướng xe chạy', en: 'Backward, against the motion' }, feedback: { vi: 'Đây là suy nghĩ "ma sát luôn ngược hướng chuyển động". Nhưng nếu lực duy nhất theo phương ngang hướng về phía sau thì thùng không thể tăng tốc về phía trước cùng xe được.', en: 'This is the "friction always points against motion" idea. But if the only sideways force pointed backward, the crate could not speed up forward with the truck.' } },
-              { text: { vi: 'Không có ma sát vì thùng không trượt', en: 'There is no friction because the crate is not sliding' }, feedback: { vi: 'Không trượt chính là nhờ có ma sát nghỉ. Thùng đang tăng tốc nên phải có lực đẩy nó: đó là ma sát nghỉ.', en: 'Not sliding is exactly what static friction achieves. The crate is speeding up, so something must push it: static friction.' } }
+              { text: { vi: 'Không có ma sát vì thùng không trượt', en: 'There is no friction because the crate is not sliding' }, feedback: { vi: 'Không trượt chính là nhờ có ma sát nghỉ. Thùng đang tăng tốc nên phải có lực đẩy nó, và lực đó là ma sát nghỉ.', en: 'Not sliding is exactly what static friction achieves. The crate is speeding up, so something must push it: static friction.' } }
             ],
             explain: { vi: 'Muốn biết hướng của ma sát, hãy hỏi: "Nếu trơn tuột thì bề mặt này sẽ trượt về phía nào?" Ma sát hướng ngược lại với phía đó.', en: 'To find the direction of friction, ask: "If it were perfectly slippery, which way would this surface slide?" Friction points the opposite way.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Diện tích tiếp xúc càng lớn thì ma sát càng lớn."** Vật rắn, khô: gần như không. Đặt nằm: rộng nhưng lực ép dàn mỏng. Dựng đứng: hẹp nhưng mỗi chỗ ép mạnh hơn. Hai điều bù nhau. (Lốp cao su phức tạp hơn.)', en: '**"A bigger contact area means more friction."** For dry, solid objects: almost not. Lying flat: a wide area, but the pressing force is spread thin. Standing up: narrow, but each spot is pressed harder. The two cancel. (Tyre rubber is more complicated.)' } },
@@ -429,7 +429,7 @@
             explain: { vi: 'Với vật rắn khô, ma sát phụ thuộc vào loại bề mặt và lực ép, gần như không phụ thuộc diện tích tiếp xúc.', en: 'For dry solid objects friction depends on the kind of surfaces and the pressing force, and hardly at all on contact area.' } },
 
           { id: 'p-number', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Một hộp nằm trên sàn. Kéo 3 N: hộp đứng yên. Kéo 5 N: vẫn đứng yên. Kéo 6,5 N: hộp bắt đầu trượt. Khi con đang kéo 5 N, lực ma sát tác dụng lên hộp là bao nhiêu niutơn?', en: 'A box sits on the floor. Pull with 3 N: it stays. Pull with 5 N: it still stays. Pull with 6.5 N: it starts sliding. While you pull with 5 N, how many newtons of friction act on the box?' },
+            prompt: { vi: 'Một hộp nằm trên sàn. Khi kéo 3 N, hộp đứng yên. Khi kéo 5 N, hộp vẫn đứng yên. Khi kéo 6,5 N, hộp bắt đầu trượt. Khi con đang kéo 5 N, lực ma sát tác dụng lên hộp là bao nhiêu niutơn?', en: 'A box sits on the floor. Pull with 3 N: it stays. Pull with 5 N: it still stays. Pull with 6.5 N: it starts sliding. While you pull with 5 N, how many newtons of friction act on the box?' },
             answer: 5, tolerance: 0, unit: { vi: 'N', en: 'N' },
             commonErrors: [
               { value: 6.5, feedback: { vi: '6,5 N là mức lớn nhất mà ma sát nghỉ đạt được. Khi con mới kéo 5 N, nó chưa cần lớn tới mức đó.', en: '6.5 N is the largest value static friction can reach. While you pull with only 5 N it does not need to be that big.' } },
@@ -440,7 +440,7 @@
             explain: { vi: 'Hộp đứng yên nên ma sát nghỉ đúng bằng lực kéo: 5 N. Không cần công thức, chỉ cần lí lẽ "đứng yên thì lực cân bằng".', en: 'The box is at rest, so static friction equals the pull: 5 N. No formula needed, only the reasoning "at rest means balanced forces".' } },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: { vi: 'Sắp xếp theo lực kéo cần dùng, từ NHỎ NHẤT đến LỚN NHẤT (các thùng giống hệt nhau):', en: 'Put these in order of the pull needed, from SMALLEST to LARGEST (all boxes are identical):' },
+            prompt: { vi: 'Con hãy sắp xếp theo lực kéo cần dùng, từ **nhỏ nhất** đến **lớn nhất** (các thùng giống hệt nhau).', en: 'Put these in order of the pull needed, from SMALLEST to LARGEST (all boxes are identical):' },
             items: [
               { text: { vi: 'Một thùng đặt trên xe đẩy có bánh, trên sàn gạch', en: 'One box on a wheeled trolley, on a tiled floor' } },
               { text: { vi: 'Một thùng trượt trên sàn gạch nhẵn', en: 'One box sliding on a smooth tiled floor' } },
@@ -452,11 +452,11 @@
 
           { id: 'p-sort', type: 'classify', kind: 'real-world',
             prompt: { vi: 'Ở mỗi chỗ sau, ma sát là có lợi (người ta muốn nó lớn) hay có hại (người ta tìm cách giảm)?', en: 'In each place, is friction helpful (people want more of it) or harmful (people try to reduce it)?' },
-            buckets: [ { id: 'good', label: { vi: 'Có lợi: muốn lớn', en: 'Helpful: want more' } }, { id: 'bad', label: { vi: 'Có hại: muốn giảm', en: 'Harmful: want less' } } ],
+            buckets: [ { id: 'good', label: { vi: 'Có lợi (muốn lớn)', en: 'Helpful: want more' } }, { id: 'bad', label: { vi: 'Có hại (muốn giảm)', en: 'Harmful: want less' } } ],
             items: [
               { text: { vi: 'Đế giày và mặt đường', en: 'Shoe sole and road' }, bucket: 'good', feedback: { vi: 'Không có ma sát ở đây thì chân trượt ra sau và con không bước tới được.', en: 'Without friction here your foot slips backward and you cannot step forward.' } },
               { text: { vi: 'Má phanh và vành bánh xe', en: 'Brake pad and wheel rim' }, bucket: 'good', feedback: { vi: 'Phanh làm xe chậm lại nhờ ma sát. Phanh dính dầu là rất nguy hiểm.', en: 'Brakes slow the bike by friction. Oily brakes are very dangerous.' } },
-              { text: { vi: 'Bàn tay và nắp chai cần vặn', en: 'Hand and a bottle cap you twist' }, bucket: 'good', feedback: { vi: 'Tay ướt và trơn thì vặn mãi không được: ta cần ma sát để nắm chặt.', en: 'With wet, slippery hands the cap will not turn: we need friction to grip.' } },
+              { text: { vi: 'Bàn tay và nắp chai cần vặn', en: 'Hand and a bottle cap you twist' }, bucket: 'good', feedback: { vi: 'Tay ướt và trơn thì vặn mãi không được, vì ta cần ma sát để nắm chặt.', en: 'With wet, slippery hands the cap will not turn: we need friction to grip.' } },
               { text: { vi: 'Trục bánh xe và ổ trục', en: 'Wheel axle and its bearing' }, bucket: 'bad', feedback: { vi: 'Ma sát ở trục làm bánh quay nặng và mòn trục, nên người ta dùng ổ bi và tra dầu mỡ.', en: 'Friction at the axle makes the wheel hard to turn and wears it out, so people use ball bearings and grease.' } },
               { text: { vi: 'Các mắt xích xe đạp', en: 'Links of a bicycle chain' }, bucket: 'bad', feedback: { vi: 'Xích khô thì kêu, mòn nhanh và đạp nặng. Tra dầu là để giảm ma sát ở đây.', en: 'A dry chain squeaks, wears quickly and makes pedalling hard. Oiling it reduces friction here.' } },
               { text: { vi: 'Đáy tủ và sàn khi cần dời tủ', en: 'Cupboard base and floor when moving it' }, bucket: 'bad', feedback: { vi: 'Lúc cần dời tủ, ma sát bắt ta tốn sức và làm xước sàn. Người ta lót vải hoặc lắp bánh xe.', en: 'When moving a cupboard friction wastes effort and scratches the floor. People put cloth or wheels underneath.' } }
@@ -467,7 +467,7 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: { vi: 'Ma sát quyết định chuyện an toàn trên đường. Xe chỉ dừng được nhờ ma sát giữa lốp và mặt đường. Từ lúc bóp phanh đến lúc dừng hẳn, xe còn đi thêm một đoạn gọi là **quãng đường phanh**: ma sát càng nhỏ thì đoạn này càng dài.', en: 'Friction decides how safe we are on the road. A vehicle can stop only because of friction between tyres and road. From braking until fully stopped it travels a further stretch called the **braking distance**: the smaller the friction, the longer this stretch.' },
+        intro: { vi: 'Ma sát quyết định chuyện an toàn trên đường. Xe chỉ dừng được nhờ ma sát giữa lốp và mặt đường. Từ lúc bóp phanh đến lúc dừng hẳn, xe còn đi thêm một đoạn gọi là **quãng đường phanh**. Ma sát càng nhỏ thì quãng đường này càng dài.', en: 'Friction decides how safe we are on the road. A vehicle can stop only because of friction between tyres and road. From braking until fully stopped it travels a further stretch called the **braking distance**: the smaller the friction, the longer this stretch.' },
         figure: { svg: figBrake,
           alt: { vi: 'Hai chiếc xe đạp cùng tốc độ bóp phanh: trên đường khô quãng đường phanh ngắn, trên đường ướt quãng đường phanh dài hơn nhiều.', en: 'Two bicycles braking from the same speed: a short braking distance on a dry road, a much longer one on a wet road.' },
           caption: { vi: 'Cùng tốc độ, cùng xe, chỉ khác mặt đường.', en: 'Same speed, same bike, only the road surface differs.' } },
@@ -477,40 +477,40 @@
             options: [
               { text: { vi: 'Nước làm giảm ma sát giữa lốp và đường nên xe dừng xa hơn', en: 'Water lowers friction between tyre and road, so the vehicle stops further away' }, correct: true, feedback: { vi: 'Nước lấp vào các chỗ gồ ghề và ngăn bớt cao su chạm vào mặt đường, giống như một lớp bôi trơn.', en: 'Water fills the bumps and keeps some rubber from touching the road, acting like a lubricant.' } },
               { text: { vi: 'Mưa làm xe nặng hơn nhiều, nên xe cần quãng đường dài hơn để dừng lại', en: 'Rain makes the vehicle much heavier, so it needs a longer distance to stop' }, feedback: { vi: 'Vài giọt nước không làm xe nặng thêm bao nhiêu. Và nếu chỉ nặng hơn thì lực ép và ma sát cũng tăng theo.', en: 'A few drops barely add weight. And extra weight alone would also raise the pressing force and the friction.' } },
-              { text: { vi: 'Mưa làm ma sát tăng lên nên xe dễ bị khựng lại đột ngột và lật nhào', en: 'Rain increases friction, so the vehicle jerks to a sudden stop and tips over' }, feedback: { vi: 'Ngược lại: đường ướt trơn hơn, tức là ma sát giảm. Hãy nhớ lúc con bước trên nền nhà tắm ướt.', en: 'The opposite: a wet road is more slippery, meaning less friction. Remember walking on a wet bathroom floor.' } }
+              { text: { vi: 'Mưa làm ma sát tăng lên nên xe dễ bị khựng lại đột ngột và lật nhào', en: 'Rain increases friction, so the vehicle jerks to a sudden stop and tips over' }, feedback: { vi: 'Ngược lại, đường ướt thì trơn hơn, tức là ma sát giảm. Con thử nhớ lúc bước trên nền nhà tắm ướt xem.', en: 'The opposite: a wet road is more slippery, meaning less friction. Remember walking on a wet bathroom floor.' } }
             ],
             explain: { vi: 'Nước đóng vai trò chất bôi trơn giữa lốp và đường. Ma sát nhỏ hơn thì cần quãng đường dài hơn mới dừng được, nên phải đi chậm và giữ khoảng cách xa.', en: 'Water acts as a lubricant between tyre and road. With less friction it takes a longer distance to stop, hence slower speeds and bigger gaps.' } },
 
           { id: 'a-tread', type: 'mcq', kind: 'explain',
-            prompt: { vi: 'Lốp xe có các rãnh (gai lốp). Lốp mòn nhẵn hết rãnh nguy hiểm nhất khi nào, và vì sao?', en: 'Tyres have grooves (tread). When is a tyre worn completely smooth most dangerous, and why?' },
+            prompt: { vi: 'Lốp xe có các rãnh (gai lốp). Khi nào lốp mòn nhẵn hết rãnh nguy hiểm nhất, và vì sao?', en: 'Tyres have grooves (tread). When is a tyre worn completely smooth most dangerous, and why?' },
             options: [
-              { text: { vi: 'Đường ướt, xe chạy nhanh: hết rãnh thoát nước, nước kẹt dưới lốp', en: 'Wet road, fast vehicle: no grooves to drain water, so it is trapped under the tyre' }, correct: true, feedback: { vi: 'Rãnh lốp là đường thoát nước. Mất rãnh, lốp như lướt trên một màng nước và mất bám rất nhiều (hiện tượng trượt nước; ở tốc độ thấp lốp mòn trên đường ướt vẫn bám, chỉ kém đi).', en: 'The grooves are drains. Without them the tyre rides on a film of water and loses much of its grip (aquaplaning; at low speed a worn tyre on a wet road still grips, only worse).' } },
-              { text: { vi: 'Khi đường khô: lốp nhẵn tiếp xúc với đường ít hơn lốp có rãnh nên dễ trơn', en: 'On dry roads: a smooth tyre touches less of the road than a grooved one, so it slips' }, feedback: { vi: 'Trên đường khô, lốp nhẵn vẫn chạm mặt đường rất nhiều; nó không tự nhiên trơn hẳn đi. Chỗ nguy hiểm thật sự là khi có nước.', en: 'On a dry road a smooth tyre still touches plenty of road; it does not suddenly become slippery. The real danger is when there is water.' } },
-              { text: { vi: 'Lúc nào cũng như nhau, vì rãnh lốp chỉ để cho lốp trông đẹp và chạy êm', en: 'It never matters, because the grooves are only for looks and a quiet ride' }, feedback: { vi: 'Rãnh lốp có nhiệm vụ rõ ràng: dẫn nước ra khỏi chỗ lốp chạm đường. Luật giao thông nhiều nước còn quy định độ sâu rãnh tối thiểu.', en: 'The grooves have a clear job: carrying water out from under the tyre. Traffic law in many countries sets a minimum groove depth.' } }
+              { text: { vi: 'Đường ướt, xe chạy nhanh, vì hết rãnh thoát nước nên nước kẹt dưới lốp', en: 'Wet road, fast vehicle: no grooves to drain water, so it is trapped under the tyre' }, correct: true, feedback: { vi: 'Rãnh lốp là đường thoát nước. Mất rãnh thì lốp như lướt trên một màng nước và mất bám rất nhiều. Đó là hiện tượng trượt nước. Ở tốc độ thấp, lốp mòn trên đường ướt vẫn bám, chỉ kém đi.', en: 'The grooves are drains. Without them the tyre rides on a film of water and loses much of its grip (aquaplaning; at low speed a worn tyre on a wet road still grips, only worse).' } },
+              { text: { vi: 'Khi đường khô, vì lốp nhẵn tiếp xúc với đường ít hơn lốp có rãnh nên dễ trơn', en: 'On dry roads: a smooth tyre touches less of the road than a grooved one, so it slips' }, feedback: { vi: 'Trên đường khô, lốp nhẵn vẫn chạm mặt đường rất nhiều; nó không tự nhiên trơn hẳn đi. Chỗ nguy hiểm thật sự là khi có nước.', en: 'On a dry road a smooth tyre still touches plenty of road; it does not suddenly become slippery. The real danger is when there is water.' } },
+              { text: { vi: 'Lúc nào cũng như nhau, vì rãnh lốp chỉ để cho lốp trông đẹp và chạy êm', en: 'It never matters, because the grooves are only for looks and a quiet ride' }, feedback: { vi: 'Rãnh lốp có nhiệm vụ rõ ràng: dẫn nước ra khỏi chỗ lốp chạm đường. Luật giao thông ở nhiều nước còn quy định độ sâu rãnh tối thiểu.', en: 'The grooves have a clear job: carrying water out from under the tyre. Traffic law in many countries sets a minimum groove depth.' } }
             ],
             explain: { vi: 'Muốn có ma sát thì cao su phải chạm được vào mặt đường. Rãnh lốp giúp đẩy nước đi để việc đó xảy ra.', en: 'For friction the rubber has to reach the road. Tread grooves push the water away so that it can.' } },
 
           { id: 'a-lock', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Bóp phanh quá gấp có thể làm bánh xe bị khoá cứng và trượt lết trên đường. Trên đường nhựa, so với phanh vừa đủ để bánh vẫn lăn mà không trượt, điều gì xảy ra?', en: 'Braking too hard can lock the wheels so they skid along the road. On tarmac, compared with braking just enough that the wheels keep rolling without slipping, what happens?' },
             options: [
-              { text: { vi: 'Xe dừng xa hơn và khó lái, vì ma sát trượt nhỏ hơn mức tối đa của ma sát nghỉ', en: 'The vehicle stops further and is hard to steer, because sliding friction is below the maximum static friction' }, correct: true, feedback: { vi: 'Bánh còn lăn thì chỗ lốp chạm đường không trượt: đường tác dụng ma sát nghỉ, có thể đạt mức lớn nhất. Bánh trượt lết thì chỉ còn ma sát trượt, nhỏ hơn.', en: 'While the wheel rolls, the patch touching the road does not slide: the road supplies static friction, which can reach its largest value. A skidding wheel gets only sliding friction, which is smaller.' } },
+              { text: { vi: 'Xe dừng xa hơn và khó lái, vì ma sát trượt nhỏ hơn mức tối đa của ma sát nghỉ', en: 'The vehicle stops further and is hard to steer, because sliding friction is below the maximum static friction' }, correct: true, feedback: { vi: 'Bánh còn lăn thì chỗ lốp chạm đường không trượt, nên đường tạo ra ma sát nghỉ, và lực này có thể đạt mức lớn nhất. Bánh trượt lết thì chỉ còn ma sát trượt, nhỏ hơn.', en: 'While the wheel rolls, the patch touching the road does not slide: the road supplies static friction, which can reach its largest value. A skidding wheel gets only sliding friction, which is smaller.' } },
               { text: { vi: 'Xe dừng nhanh hơn, vì bánh đã ngừng quay nên không còn gì kéo xe đi tiếp', en: 'It stops sooner, because the wheels have stopped turning so nothing pulls the vehicle on' }, feedback: { vi: 'Bánh ngừng quay không có nghĩa là xe ngừng đi. Thứ làm xe chậm lại là lực ma sát của mặt đường, và khi trượt lết lực này nhỏ đi.', en: 'Wheels that stop turning do not mean the vehicle stops moving. What slows it is friction from the road, and in a skid that force gets smaller.' } },
               { text: { vi: 'Không khác gì, vì cùng loại lốp và cùng mặt đường nên lực của đường lên xe vẫn như nhau', en: 'No difference, since the tyres and road are the same so the force of the road on the vehicle is the same' }, feedback: { vi: 'Cùng hai bề mặt nhưng hai loại ma sát khác nhau. Hãy nhớ lại thí nghiệm: lúc khối bắt đầu trượt, mũi tên đỏ thay đổi thế nào?', en: 'Same surfaces, but two different kinds of friction. Recall the lab: what did the red arrow do when the block began to slide?' } }
             ],
-            explain: { vi: 'Đây là lí do xe hiện đại có hệ thống chống bó cứng phanh (ABS): nó nhả rồi bóp phanh rất nhanh để bánh không bị trượt lết.', en: 'This is why modern vehicles have anti-lock brakes (ABS): they release and reapply the brake very quickly so the wheels never skid.' } },
+            explain: { vi: 'Đây là lí do xe hiện đại có hệ thống chống bó cứng phanh (ABS). Hệ thống này nhả rồi bóp phanh rất nhanh để bánh không bị trượt lết.', en: 'This is why modern vehicles have anti-lock brakes (ABS): they release and reapply the brake very quickly so the wheels never skid.' } },
 
           { id: 'a-increase', type: 'multi', kind: 'real-world',
-            prompt: { vi: 'Những việc nào sau đây nhằm làm TĂNG ma sát?', en: 'Which of these are done to INCREASE friction?' },
+            prompt: { vi: 'Những việc nào sau đây làm **tăng** ma sát?', en: 'Which of these are done to INCREASE friction?' },
             options: [
               { text: { vi: 'Rải cát lên đoạn đường đóng băng hoặc dính dầu', en: 'Spreading sand on an icy or oily stretch of road' }, correct: true, feedback: { vi: 'Cát tạo ra một bề mặt nhám để lốp và đế giày bám vào.', en: 'Sand makes a rough surface for tyres and soles to grip.' } },
               { text: { vi: 'Làm đế giày thể thao có nhiều rãnh và gai', en: 'Giving sports shoes grooved, studded soles' }, correct: true, feedback: { vi: 'Đế có gai bám mặt sân tốt hơn, giúp chạy và đổi hướng không bị trượt.', en: 'Studded soles grip the ground better so you can run and turn without slipping.' } },
               { text: { vi: 'Vận động viên xoa bột phấn vào tay trước khi lên xà', en: 'Gymnasts rubbing chalk on their hands before the bar' }, correct: true, feedback: { vi: 'Bột phấn hút mồ hôi, tay khô thì bám xà chắc hơn.', en: 'Chalk soaks up sweat, and dry hands grip the bar more firmly.' } },
-              { text: { vi: 'Tra dầu vào bản lề cửa', en: 'Oiling a door hinge' }, feedback: { vi: 'Dầu là chất bôi trơn: nó làm giảm ma sát để cửa quay nhẹ và hết kêu.', en: 'Oil is a lubricant: it reduces friction so the door swings easily and stops squeaking.' } },
+              { text: { vi: 'Tra dầu vào bản lề cửa', en: 'Oiling a door hinge' }, feedback: { vi: 'Dầu là chất bôi trơn, làm giảm ma sát để cửa quay nhẹ và hết kêu.', en: 'Oil is a lubricant: it reduces friction so the door swings easily and stops squeaking.' } },
               { text: { vi: 'Lắp bánh xe dưới đáy vali', en: 'Fitting wheels under a suitcase' }, feedback: { vi: 'Bánh xe đổi ma sát trượt thành ma sát lăn, nhỏ hơn rất nhiều, tức là giảm ma sát.', en: 'Wheels swap sliding friction for rolling friction, which is far smaller, so this reduces friction.' } }
             ],
-            explain: { vi: 'Tăng ma sát: làm nhám, làm khô, ép mạnh hơn. Giảm ma sát: làm nhẵn, bôi trơn, đổi trượt thành lăn.', en: 'More friction: rougher, drier, pressed harder. Less friction: smoother, lubricated, rolling instead of sliding.' } }
+            explain: { vi: 'Muốn tăng ma sát thì làm nhám, làm khô, ép mạnh hơn. Muốn giảm thì làm nhẵn, bôi trơn, đổi trượt thành lăn.', en: 'More friction: rougher, drier, pressed harder. Less friction: smoother, lubricated, rolling instead of sliding.' } }
         ],
-        mission: { vi: 'Buộc một sợi dây thun vào quyển sách dày rồi kéo ngang trên mặt bàn. Dây thun giãn dài bao nhiêu lúc sách bắt đầu trượt? Thử lại khi: (1) chồng thêm một quyển sách lên trên; (2) lót vài cây bút chì tròn bên dưới. Dây thun giãn càng dài nghĩa là lực kéo càng lớn.', en: 'Tie a rubber band to a thick book and pull it sideways across a table. How far does the band stretch when the book starts to slide? Try again with (1) a second book stacked on top; (2) a few round pencils underneath. A longer stretch means a bigger pull.' }
+        mission: { vi: 'Con buộc một sợi dây thun vào quyển sách dày rồi kéo ngang trên mặt bàn. Lúc sách bắt đầu trượt, dây thun giãn dài bao nhiêu? Con thử lại hai lần nữa: (1) chồng thêm một quyển sách lên trên, (2) lót vài cây bút chì tròn bên dưới. Dây thun giãn càng dài thì lực kéo càng lớn.', en: 'Tie a rubber band to a thick book and pull it sideways across a table. How far does the band stretch when the book starts to slide? Try again with (1) a second book stacked on top; (2) a few round pencils underneath. A longer stretch means a bigger pull.' }
       },
 
       /* 7 ---------------------------------------------------------------- */
@@ -520,15 +520,15 @@
             back: { vi: 'Là lực xuất hiện ở chỗ hai bề mặt tiếp xúc nhau, chống lại sự trượt giữa hai bề mặt đó.', en: 'A force that appears where two surfaces touch and resists sliding between them.' } },
           { id: 'static-size', front: { vi: 'Con đẩy tủ 30 N mà tủ đứng yên. Ma sát nghỉ là bao nhiêu? Vì sao?', en: 'You push a cupboard with 30 N and it stays still. How big is the static friction? Why?' },
             back: { vi: '30 N. Vật đứng yên thì các lực cân bằng; ma sát nghỉ tự điều chỉnh để bằng đúng lực đẩy.', en: '30 N. At rest the forces balance; static friction adjusts itself to equal the push.' } },
-          { id: 'three-kinds', front: { vi: 'Xếp ba loại ma sát theo thứ tự từ lớn đến nhỏ (cùng vật, cùng mặt sàn; với ma sát nghỉ, tính mức lớn nhất của nó).', en: 'Put the three kinds of friction in order from largest to smallest (same object, same floor; for static friction, use its largest value).' },
-            back: { vi: 'Mức tối đa của ma sát nghỉ là lớn nhất, rồi ma sát trượt (nhỏ hơn một chút), rồi ma sát lăn (nhỏ hơn rất nhiều).', en: 'The largest value static friction can reach is biggest, then sliding friction (a little smaller), then rolling friction (far smaller).' } },
+          { id: 'three-kinds', front: { vi: 'Con hãy xếp ba loại ma sát từ lớn đến nhỏ (cùng vật, cùng mặt sàn; với ma sát nghỉ thì lấy mức lớn nhất của nó).', en: 'Put the three kinds of friction in order from largest to smallest (same object, same floor; for static friction, use its largest value).' },
+            back: { vi: 'Mức lớn nhất của ma sát nghỉ đứng đầu, rồi đến ma sát trượt (nhỏ hơn một chút), rồi đến ma sát lăn (nhỏ hơn rất nhiều).', en: 'The largest value static friction can reach is biggest, then sliding friction (a little smaller), then rolling friction (far smaller).' } },
           { id: 'depends', front: { vi: 'Lực ma sát lớn hay nhỏ phụ thuộc vào những gì?', en: 'What does the size of friction depend on?' },
-            back: { vi: 'Loại bề mặt (nhám hay nhẵn, khô hay ướt) và lực ép hai mặt vào nhau. Gần như không phụ thuộc diện tích tiếp xúc.', en: 'The kind of surfaces (rough or smooth, dry or wet) and how hard they are pressed together. Hardly at all on contact area.' } },
+            back: { vi: 'Phụ thuộc loại bề mặt (nhám hay nhẵn, khô hay ướt) và lực ép hai mặt vào nhau. Gần như không phụ thuộc diện tích tiếp xúc.', en: 'The kind of surfaces (rough or smooth, dry or wet) and how hard they are pressed together. Hardly at all on contact area.' } },
           { id: 'why', front: { vi: 'Vì sao có ma sát? Giải thích bằng hình ảnh phóng to.', en: 'Why does friction exist? Explain with the magnified picture.' },
-            back: { vi: 'Phóng to lên, mặt nào cũng gồ ghề. Các chỗ lồi lõm cài vào nhau và bám dính ở điểm chạm; muốn trượt phải làm chúng bật ra. (Đây là mô hình đơn giản hoá.)', en: 'Magnified, every surface is bumpy. The bumps interlock and stick at the contact points; sliding means tearing them apart. (This is a simplified model.)' },
+            back: { vi: 'Phóng to lên, mặt nào cũng gồ ghề. Các chỗ lồi lõm cài vào nhau và bám dính ở điểm chạm, còn muốn trượt thì phải làm chúng bật ra. (Đây là mô hình đơn giản hoá.)', en: 'Magnified, every surface is bumpy. The bumps interlock and stick at the contact points; sliding means tearing them apart. (This is a simplified model.)' },
             figure: { svg: figZoom, alt: { vi: 'Hai bề mặt gồ ghề cài vào nhau khi phóng to.', en: 'Two bumpy surfaces interlocking when magnified.' } } },
-          { id: 'direction', front: { vi: 'Đúng hay sai: "Ma sát luôn ngược hướng chuyển động của vật." Cho một ví dụ.', en: 'True or false: "Friction always points against an object\'s motion." Give an example.' },
-            back: { vi: 'Sai. Ma sát chống lại sự trượt giữa hai mặt. Khi đi bộ, chân đạp đất ra sau và ma sát nghỉ đẩy chân về phía trước.', en: 'False. Friction resists sliding between surfaces. When walking, the foot pushes the ground back and static friction pushes the foot forward.' } },
+          { id: 'direction', front: { vi: 'Câu "Ma sát luôn ngược hướng chuyển động của vật" đúng hay sai? Cho một ví dụ.', en: 'True or false: "Friction always points against an object\'s motion." Give an example.' },
+            back: { vi: 'Sai. Ma sát chống lại việc trượt giữa hai mặt. Khi đi bộ, chân đạp đất ra sau và ma sát nghỉ đẩy chân về phía trước.', en: 'False. Friction resists sliding between surfaces. When walking, the foot pushes the ground back and static friction pushes the foot forward.' } },
           { id: 'change', front: { vi: 'Nêu hai cách tăng và hai cách giảm ma sát.', en: 'Give two ways to increase friction and two ways to reduce it.' },
             back: { vi: 'Tăng: làm mặt nhám hơn, ép mạnh hơn. Giảm: bôi trơn bằng dầu mỡ, đổi trượt thành lăn (bánh xe, ổ bi).', en: 'Increase: rougher surfaces, pressing harder. Reduce: lubricate with oil or grease, replace sliding by rolling (wheels, bearings).' } },
           { id: 'wet-road', front: { vi: 'Vì sao đường ướt thì phải đi chậm và giữ khoảng cách xa hơn?', en: 'Why go slower and keep a bigger gap on a wet road?' },

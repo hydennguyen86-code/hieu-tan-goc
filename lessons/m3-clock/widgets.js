@@ -92,7 +92,7 @@
     var wrap = h('div.ck-lab');
     host.appendChild(wrap);
 
-    var svg = S.create(400, 400, { alt: { vi: 'Đồng hồ kim: kéo chấm xanh ở đầu kim phút', en: 'An analogue clock: drag the blue dot at the tip of the minute hand' } });
+    var svg = S.create(400, 400, { alt: { vi: 'Đồng hồ kim. Kéo chấm xanh ở đầu kim phút', en: 'An analogue clock: drag the blue dot at the tip of the minute hand' } });
     var dyn = el('g');
     var handle = el('circle', { r: 16, fill: '#2563eb', stroke: '#1e3a8a', 'stroke-width': 4, 'data-role': 'handle', role: 'slider', 'aria-label': 'minute hand' });
     // static face
@@ -116,8 +116,8 @@
     var out = h('div.wk-readout', { 'data-role': 'readout' });
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
     var legend = h('div.wk-readout', null, [
-      bi({ vi: 'Kim ngắn, màu cam: chỉ GIỜ', en: 'Short orange hand: HOURS' }, 'span', 'wk-value'),
-      bi({ vi: 'Kim dài, màu xanh: chỉ PHÚT', en: 'Long blue hand: MINUTES' }, 'span', 'wk-value')
+      bi({ vi: 'Kim ngắn màu cam chỉ giờ', en: 'Short orange hand: HOURS' }, 'span', 'wk-value'),
+      bi({ vi: 'Kim dài màu xanh chỉ phút', en: 'Long blue hand: MINUTES' }, 'span', 'wk-value')
     ]);
 
     function seg(label, options, get, set, role) {
@@ -137,7 +137,7 @@
     function setT(t) { st.t = model.norm(t); st.touched = true; render(); }
     function stepMinutes(d) { st.moved += Math.abs(d); setT(st.t + d); }
 
-    var periodSeg = seg({ vi: 'Buổi', en: 'Part of day' }, [
+    var periodSeg = seg({ vi: 'Chọn buổi', en: 'Part of day' }, [
       { value: 0, label: { vi: 'Trước 12 giờ trưa (0–11)', en: 'Before noon (0–11)' } },
       { value: 1, label: { vi: 'Từ 12 giờ trưa (12–23)', en: 'From noon (12–23)' } }
     ], function () { return st.t >= 720 ? 1 : 0; }, function (v) { setT((st.t % 720) + (v ? 720 : 0)); }, 'period');
@@ -206,11 +206,11 @@
         hv = { vi: 'Kim giờ chỉ đúng số ' + p.h12 + '. Đúng ' + p.h12 + ' giờ.', en: 'The hour hand is exactly on ' + p.h12 + '. It is exactly ' + p.h12 + ' o’clock.' };
       } else {
         mv = mr.ticks === 0
-          ? { vi: 'Kim phút chỉ số ' + (mr.numbers) + ': ' + mr.numbers + ' × 5 = ' + p.m + ' phút.', en: 'The minute hand is on ' + mr.numbers + ': ' + mr.numbers + ' × 5 = ' + p.m + ' minutes.' }
-          : { vi: 'Kim phút qua số ' + mr.numbers + ' (' + (mr.numbers * 5) + ' phút) rồi thêm ' + mr.ticks + ' vạch nhỏ: ' + p.m + ' phút.', en: 'The minute hand passed ' + mr.numbers + ' (' + (mr.numbers * 5) + ' minutes) plus ' + mr.ticks + ' small tick(s): ' + p.m + ' minutes.' };
+          ? { vi: 'Kim phút chỉ số ' + (mr.numbers) + ', nên ' + mr.numbers + ' × 5 = ' + p.m + ' phút.', en: 'The minute hand is on ' + mr.numbers + ': ' + mr.numbers + ' × 5 = ' + p.m + ' minutes.' }
+          : { vi: 'Kim phút qua số ' + mr.numbers + ' (' + (mr.numbers * 5) + ' phút) rồi thêm ' + mr.ticks + ' vạch nhỏ, vậy là ' + p.m + ' phút.', en: 'The minute hand passed ' + mr.numbers + ' (' + (mr.numbers * 5) + ' minutes) plus ' + mr.ticks + ' small tick(s): ' + p.m + ' minutes.' };
         hv = p.m === 30
-          ? { vi: 'Kim giờ nằm chính giữa số ' + btw.from + ' và số ' + btw.to + ': đã đi nửa quãng. Giờ là ' + p.h12 + ' vì kim giờ chưa tới số ' + btw.to + '.', en: 'The hour hand is exactly halfway between ' + btw.from + ' and ' + btw.to + '. The hour is ' + p.h12 + ' because it has not reached ' + btw.to + ' yet.' }
-          : { vi: 'Kim giờ nằm giữa số ' + btw.from + ' và số ' + btw.to + ', ' + (p.m < 30 ? 'còn gần số ' + btw.from : 'đã gần số ' + btw.to) + '. Giờ là ' + p.h12 + ' vì kim giờ chưa tới số ' + btw.to + '.', en: 'The hour hand is between ' + btw.from + ' and ' + btw.to + ', ' + (p.m < 30 ? 'still near ' + btw.from : 'getting near ' + btw.to) + '. The hour is ' + p.h12 + ' because it has not reached ' + btw.to + ' yet.' };
+          ? { vi: 'Kim giờ nằm chính giữa số ' + btw.from + ' và số ' + btw.to + ', tức là đã đi nửa quãng. Kim giờ chưa tới số ' + btw.to + ' nên vẫn là ' + p.h12 + ' giờ.', en: 'The hour hand is exactly halfway between ' + btw.from + ' and ' + btw.to + '. The hour is ' + p.h12 + ' because it has not reached ' + btw.to + ' yet.' }
+          : { vi: 'Kim giờ nằm giữa số ' + btw.from + ' và số ' + btw.to + ', ' + (p.m < 30 ? 'còn gần số ' + btw.from : 'đã gần số ' + btw.to) + '. Kim giờ chưa tới số ' + btw.to + ' nên vẫn là ' + p.h12 + ' giờ.', en: 'The hour hand is between ' + btw.from + ' and ' + btw.to + ', ' + (p.m < 30 ? 'still near ' + btw.from : 'getting near ' + btw.to) + '. The hour is ' + p.h12 + ' because it has not reached ' + btw.to + ' yet.' };
       }
       KL.ui.clear(msg);
       msg.appendChild(bi(mv, 'div'));
@@ -274,7 +274,7 @@
       drawN();
       KL.ui.clear(info);
       info.appendChild(bi({ vi: 'Tháng này có ' + dim + ' ngày', en: MONTH_EN[st.m - 1] + ' has ' + dim + ' days' }, 'span', 'wk-value'));
-      if (st.m === 2) info.appendChild(bi(model.isLeap(st.y) ? { vi: 'Năm nhuận: tháng 2 có 29 ngày', en: 'Leap year: February has 29 days' } : { vi: 'Năm thường: tháng 2 có 28 ngày', en: 'Ordinary year: February has 28 days' }, 'span', 'wk-value'));
+      if (st.m === 2) info.appendChild(bi(model.isLeap(st.y) ? { vi: 'Năm nhuận, tháng 2 có 29 ngày', en: 'Leap year: February has 29 days' } : { vi: 'Năm thường, tháng 2 có 28 ngày', en: 'Ordinary year: February has 28 days' }, 'span', 'wk-value'));
       KL.ui.clear(msg);
       msg.appendChild(bi({ vi: 'Hôm nay (ô tím) là ' + DAYS_VI[wd] + ', ngày ' + st.d + '.', en: 'Today (purple) is ' + DAYS_EN[wd] + ', day ' + st.d + '.' }, 'div'));
       msg.appendChild(bi({

@@ -64,7 +64,7 @@
       return el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': size || 17, 'font-weight': 800, fill: fill || C.ink, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round', text: s, 'data-role': role || null });
     }
 
-    var svg = S.create(W, H, { alt: { vi: 'Trục số từ -5 đến 5 chia thành từng phần sáu; kéo điểm A và điểm B để đặt số hữu tỉ', en: 'A number line from -5 to 5 cut into sixths; drag points A and B to place rational numbers' }, maxWidth: 680 });
+    var svg = S.create(W, H, { alt: { vi: 'Trục số từ -5 đến 5 chia thành từng phần sáu. Kéo điểm A và điểm B để đặt số hữu tỉ', en: 'A number line from -5 to 5 cut into sixths; drag points A and B to place rational numbers' }, maxWidth: 680 });
     var gBase = el('g'), gMirror = el('g'), gWalk = el('g'), gPts = el('g'), gLabels = el('g');
     [gBase, gMirror, gWalk, gPts, gLabels].forEach(function (n) { svg.appendChild(n); });
     var walkMarker = S.arrowMarker(svg, GREEN);
@@ -165,10 +165,10 @@
     var lastMsg = '';
     function setMsg(t) { if (lastMsg === t.vi) return; lastMsg = t.vi; KL.ui.clear(msg).appendChild(bi(t)); }
     function drawMsg() {
-      if (walk) { setMsg({ vi: 'Điểm xanh đang đi từ A một quãng đúng bằng B: cộng là bước tiếp trên trục số.', en: 'The green point walks from A by exactly B: adding means stepping on along the number line.' }); return; }
-      if (landed != null) { setMsg({ vi: 'Điểm đến là A + B. Nhìn phương trình: hai phân số được cắt về cùng cỡ miếng 1/6 rồi mới cộng tử số.', en: 'The landing point is A + B. Look at the equation: both fractions are cut into the same piece size 1/6 before the numerators add.' }); return; }
+      if (walk) { setMsg({ vi: 'Điểm xanh đang đi từ A một quãng đúng bằng B. Cộng thêm một số nghĩa là bước tiếp trên trục số.', en: 'The green point walks from A by exactly B: adding means stepping on along the number line.' }); return; }
+      if (landed != null) { setMsg({ vi: 'Điểm đến là A + B. Con nhìn phép tính: hai phân số được cắt về cùng cỡ miếng 1/6 rồi mới cộng tử số.', en: 'The landing point is A + B. Look at the equation: both fractions are cut into the same piece size 1/6 before the numerators add.' }); return; }
       if (mirror && a === 0) { setMsg({ vi: 'Số đối của 0 là 0. Hai điểm biểu diễn trùng nhau tại gốc 0.', en: 'The opposite of 0 is 0. The two points coincide at the origin.' }); return; }
-      if (mirror) { setMsg({ vi: 'Điểm đứt nét là số đối của A: hai điểm nằm về hai phía của 0 và cách 0 đúng bằng nhau.', en: 'The dashed point is the opposite of A: the two points sit on opposite sides of 0 at exactly the same distance from 0.' }); return; }
+      if (mirror) { setMsg({ vi: 'Điểm đứt nét là số đối của A. Hai điểm nằm ở hai phía của 0 và cách đều 0.', en: 'The dashed point is the opposite of A: the two points sit on opposite sides of 0 at exactly the same distance from 0.' }); return; }
       setMsg({ vi: 'Kéo A và B (hoặc dùng thanh trượt). Điểm bên phải luôn lớn hơn. Bấm "Số đối của A" rồi bấm "A đi thêm B" để xem phép cộng.', en: 'Drag A and B (or use the sliders). The point on the right is always greater. Press "Opposite of A", then "A walks B" to see addition.' });
     }
 
@@ -199,7 +199,7 @@
     var landedFrom = 0;
     function startWalk() {
       if (walk) return;
-      if (!model.walkable(a, b)) { setMsg({ vi: 'Điểm đến sẽ ra ngoài đoạn trục từ -5 đến 5. Chọn A hoặc B gần 0 hơn rồi thử lại.', en: 'The landing point would fall outside the -5 to 5 line. Pick A or B closer to 0 and try again.' }); return; }
+      if (!model.walkable(a, b)) { setMsg({ vi: 'Điểm đến sẽ nằm ngoài trục số từ -5 đến 5. Con chọn A hoặc B gần 0 hơn rồi thử lại.', en: 'The landing point would fall outside the -5 to 5 line. Pick A or B closer to 0 and try again.' }); return; }
       landedFrom = a; landed = null;
       var to = a + b;
       if (S.reducedMotion()) { finishWalk(to); draw(); return; }

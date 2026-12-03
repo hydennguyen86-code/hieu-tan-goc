@@ -232,14 +232,14 @@
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Đây là Trái Đất nhìn từ phía trên cực Bắc. Mặt Trời ở bên trái. Chấm **đỏ** là con ở Việt Nam. Chấm **xanh** là bạn ở phía đối diện. Hai chấm đứng ở đường vòng giữa Trái Đất cho dễ nhìn. Hãy quay Trái Đất: kéo thanh trượt, hoặc bấm nút "Quay". Nhìn hai ô bầu trời bên dưới nhé!', en: 'This is the Earth seen from above the North Pole. The Sun is on the left. The **red** dot is you in Viet Nam. The **blue** dot is your friend on the opposite side. Both dots stand on the middle line of the Earth to keep things easy to see. Turn the Earth: drag the slider or press "Spin". Watch the two skies below!' },
+        intro: { vi: 'Đây là Trái Đất nhìn từ phía trên cực Bắc. Mặt Trời ở bên trái. Chấm **đỏ** là con ở Việt Nam. Chấm **xanh** là bạn ở phía đối diện. Hai chấm nằm trên đường vòng giữa Trái Đất cho dễ nhìn. Hãy quay Trái Đất bằng cách kéo thanh trượt hoặc bấm nút "Quay". Nhìn hai ô bầu trời bên dưới nhé!', en: 'This is the Earth seen from above the North Pole. The Sun is on the left. The **red** dot is you in Viet Nam. The **blue** dot is your friend on the opposite side. Both dots stand on the middle line of the Earth to keep things easy to see. Turn the Earth: drag the slider or press "Spin". Watch the two skies below!' },
         widget: 's3-day-night/spin-earth',
         tasks: [
           { id: 'sunrise', auto: true, text: { vi: 'Đưa con tới lúc bình minh. Nơi con đứng đang đi vào vùng sáng hay vùng tối?', en: 'Take yourself to sunrise. Is your spot entering the light or the dark?' } },
           { id: 'midnight', auto: true, text: { vi: 'Tìm lúc nửa đêm ở chỗ con. Bạn bên kia đang là buổi nào?', en: 'Find midnight where you are. What time of day is it for your friend?' } },
           { id: 'turn', auto: true, text: { vi: 'Quay Trái Đất đủ một vòng. Một vòng là bao nhiêu giờ?', en: 'Turn the Earth one full circle. How many hours is one circle?' } },
           { id: 'both', auto: true, text: { vi: 'Quay thật nhiều chỗ. Có lúc nào cả hai bạn cùng thấy Mặt Trời không?', en: 'Try many places. Is there a moment when both children see the Sun?' } },
-          { id: 'torch', text: { vi: 'Thử thật: trong phòng tối, chiếu đèn pin vào một quả bóng rồi xoay bóng. Nửa nào của bóng sáng?', en: 'Try it for real: in a dark room, shine a torch on a ball and turn the ball. Which half of the ball is bright?' } }
+          { id: 'torch', text: { vi: 'Thử thật nhé. Trong phòng tối, con chiếu đèn pin vào một quả bóng rồi xoay bóng. Nửa nào của bóng sáng?', en: 'Try it for real: in a dark room, shine a torch on a ball and turn the ball. Which half of the ball is bright?' } }
         ]
       },
 
@@ -268,8 +268,8 @@
             prompt: { vi: 'Vì sao chỉ một nửa Trái Đất có ánh sáng?', en: 'Why does only half of the Earth have light?' },
             options: [
               { text: { vi: 'Trái Đất hình cầu, nên nửa sau không có nắng.', en: 'The Earth is a ball, so the back half gets no sunlight.' }, correct: true, feedback: { vi: 'Đúng. Giống quả bóng trước đèn pin: nửa sau bóng không được chiếu tới.', en: 'Yes. Like the ball in front of the torch: the back half is not reached by the light.' } },
-              { text: { vi: 'Nửa kia luôn bị mây dày che mất ánh sáng.', en: 'Thick clouds always hide the light on the other half.' }, feedback: { vi: 'Mây chỉ che từng vùng nhỏ và đôi khi. Nửa tối của Trái Đất luôn có, kể cả nơi trời quang.', en: 'Clouds cover only small areas, and only sometimes. The dark half is always there, even where the sky is clear.' } },
-              { text: { vi: 'Mặt Trời chỉ toả sáng về một phía, phía còn lại thì không.', en: 'The Sun shines to one side only, and not to the other side.' }, feedback: { vi: 'Mặt Trời toả sáng đều mọi phía. Chỉ là Trái Đất hình cầu nên nửa kia nằm sau, không nhận được ánh sáng.', en: 'The Sun shines in all directions. It is just that the Earth is a ball, so the far half is behind it and gets no light.' } }
+              { text: { vi: 'Nửa kia luôn bị mây dày che mất ánh sáng.', en: 'Thick clouds always hide the light on the other half.' }, feedback: { vi: 'Mây chỉ che từng vùng nhỏ, và chỉ đôi khi. Nửa tối của Trái Đất lúc nào cũng có, kể cả nơi trời quang.', en: 'Clouds cover only small areas, and only sometimes. The dark half is always there, even where the sky is clear.' } },
+              { text: { vi: 'Mặt Trời chỉ toả sáng về một phía, phía còn lại thì không.', en: 'The Sun shines to one side only, and not to the other side.' }, feedback: { vi: 'Mặt Trời toả sáng ra mọi phía. Nhưng Trái Đất hình cầu, nên nửa kia nằm phía sau và không nhận được ánh sáng.', en: 'The Sun shines in all directions. It is just that the Earth is a ball, so the far half is behind it and gets no light.' } }
             ],
             explain: { vi: 'Vật hình cầu trước một nguồn sáng chỉ được chiếu sáng một nửa.', en: 'A ball in front of a light is only lit on one half.' } } },
           { type: 'chain', title: { vi: 'Vì sao Mặt Trời mọc ở phía đông, lặn ở phía tây?', en: 'Why does the Sun rise in the east and set in the west?' }, items: [
@@ -287,7 +287,7 @@
           { type: 'check', question: { id: 'c-east', type: 'mcq',
             prompt: { vi: 'Vì sao ta thấy Mặt Trời mọc ở phía đông?', en: 'Why do we see the Sun rise in the east?' },
             options: [
-              { text: { vi: 'Mặt Trời chạy một vòng quanh Trái Đất, bắt đầu từ phía đông.', en: 'The Sun runs around the Earth, starting in the east.' }, feedback: { vi: 'Trong trò chơi, Mặt Trời đứng yên một chỗ và Trái Đất quay. Cảm giác Mặt Trời di chuyển là do ta đang quay cùng Trái Đất.', en: 'In the game the Sun stayed in one place and the Earth turned. The feeling that the Sun moves comes from us turning with the Earth.' } },
+              { text: { vi: 'Mặt Trời chạy một vòng quanh Trái Đất, bắt đầu từ phía đông.', en: 'The Sun runs around the Earth, starting in the east.' }, feedback: { vi: 'Trong trò chơi, Mặt Trời đứng yên một chỗ và Trái Đất quay. Ta thấy Mặt Trời như đang di chuyển là vì ta đang quay cùng Trái Đất.', en: 'In the game the Sun stayed in one place and the Earth turned. The feeling that the Sun moves comes from us turning with the Earth.' } },
               { text: { vi: 'Trái Đất quay về phía đông, nên ta gặp vùng sáng ở phía đông.', en: 'The Earth turns towards the east, so we meet the light in the east.' }, correct: true, feedback: { vi: 'Đúng. Ta đi về phía đông và vào vùng sáng, nên Mặt Trời hiện ra ở phía đông.', en: 'Yes. We move east into the light, so the Sun appears in the east.' } },
               { text: { vi: 'Phía đông có núi cao hơn, nên Mặt Trời leo lên từ đó.', en: 'The east has taller mountains, so the Sun climbs up from there.' }, feedback: { vi: 'Ở giữa biển hay đồng bằng, Mặt Trời cũng mọc ở phía đông. Không cần núi.', en: 'Out at sea or on flat land, the Sun still rises in the east. No mountains are needed.' } }
             ],
@@ -332,12 +332,12 @@
           { id: 'p-order', type: 'order', kind: 'explain',
             prompt: { vi: 'Xếp một ngày ở chỗ con theo thứ tự thời gian. Bắt đầu từ lúc trời vừa sáng.', en: 'Put a day where you live in time order. Start when it just gets light.' },
             items: [
-              { text: { vi: 'Bình minh: Mặt Trời hiện ở phía đông', en: 'Sunrise: the Sun appears in the east' } },
-              { text: { vi: 'Trưa: Mặt Trời ở trên cao', en: 'Noon: the Sun is high up' } },
-              { text: { vi: 'Hoàng hôn: Mặt Trời lặn ở phía tây', en: 'Sunset: the Sun sets in the west' } },
-              { text: { vi: 'Nửa đêm: trời tối, nơi con đứng quay lưng với Mặt Trời', en: 'Midnight: it is dark, your spot faces away from the Sun' } }
+              { text: { vi: 'Lúc bình minh, Mặt Trời hiện ở phía đông', en: 'Sunrise: the Sun appears in the east' } },
+              { text: { vi: 'Buổi trưa, Mặt Trời ở trên cao', en: 'Noon: the Sun is high up' } },
+              { text: { vi: 'Lúc hoàng hôn, Mặt Trời lặn ở phía tây', en: 'Sunset: the Sun sets in the west' } },
+              { text: { vi: 'Nửa đêm, trời tối vì nơi con đứng quay lưng với Mặt Trời', en: 'Midnight: it is dark, your spot faces away from the Sun' } }
             ],
-            wrongFeedback: { vi: 'Hãy nhớ trò chơi: nơi con đứng đi vào vùng sáng ở phía đông trước, rồi tới giữa vùng sáng, rồi rời đi.', en: 'Remember the game: your spot enters the light in the east first, then reaches the middle of the light, then leaves.' },
+            wrongFeedback: { vi: 'Con nhớ lại trò chơi nhé. Nơi con đứng đi vào vùng sáng ở phía đông trước, rồi tới giữa vùng sáng, rồi rời đi.', en: 'Remember the game: your spot enters the light in the east first, then reaches the middle of the light, then leaves.' },
             explain: { vi: 'Bình minh, trưa, hoàng hôn, nửa đêm. Rồi lại bình minh.', en: 'Sunrise, noon, sunset, midnight. Then sunrise again.' } },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
@@ -378,7 +378,7 @@
               { text: { vi: 'Một vòng quanh Mặt Trời gọi là một năm', en: 'One trip around the Sun is called a year' }, bucket: 'orbit', feedback: { vi: 'Năm là thời gian Trái Đất đi hết một vòng quanh Mặt Trời.', en: 'A year is the time the Earth takes to go once around the Sun.' } },
               { text: { vi: 'Con ở Việt Nam là đêm, bạn bên kia là ngày', en: 'It is night in Viet Nam and day on the far side' }, bucket: 'spin', feedback: { vi: 'Hai phía đối diện, một phía hướng về Mặt Trời, một phía quay lưng.', en: 'Two opposite sides: one faces the Sun, the other faces away.' } }
             ],
-            explain: { vi: 'Tự quay: khoảng 24 giờ, cho ngày đêm. Đi quanh Mặt Trời: khoảng 365 ngày, cho một năm.', en: 'Spinning: about 24 hours, for day and night. Going around the Sun: about 365 days, for a year.' } }
+            explain: { vi: 'Tự quay mất khoảng 24 giờ và cho ta ngày đêm. Đi quanh Mặt Trời mất khoảng 365 ngày và cho ta một năm.', en: 'Spinning: about 24 hours, for day and night. Going around the Sun: about 365 days, for a year.' } }
         ]
       },
 
@@ -391,31 +391,31 @@
           { id: 'a-ball', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Đèn pin đứng yên. Nhãn dán ở nửa tối của quả bóng. Con làm gì để nhãn dán sang nửa sáng?', en: 'The torch stays still. The sticker is on the dark half of the ball. What do you do to bring it into the light?' },
             options: [
-              { text: { vi: 'Xoay quả bóng tại chỗ.', en: 'Turn the ball on the spot.' }, correct: true, feedback: { vi: 'Đúng. Giống Trái Đất tự quay: Mặt Trời đứng yên, chỗ con đứng đi vào vùng sáng.', en: 'Yes. Like the Earth spinning: the Sun stays still and your spot moves into the light.' } },
+              { text: { vi: 'Xoay quả bóng tại chỗ.', en: 'Turn the ball on the spot.' }, correct: true, feedback: { vi: 'Đúng. Giống Trái Đất tự quay. Mặt Trời đứng yên, còn chỗ con đứng đi vào vùng sáng.', en: 'Yes. Like the Earth spinning: the Sun stays still and your spot moves into the light.' } },
               { text: { vi: 'Cho đèn pin chạy một vòng quanh quả bóng.', en: 'Run the torch all the way around the ball.' }, feedback: { vi: 'Làm vậy nhãn dán cũng sáng, nhưng đó là Mặt Trời chạy quanh Trái Đất. Thật ra Trái Đất mới là vật quay.', en: 'The sticker would light up, but that is the Sun running around the Earth. In truth the Earth is what turns.' } },
               { text: { vi: 'Tắt đèn rồi bật lại.', en: 'Switch the torch off and on again.' }, feedback: { vi: 'Đèn tắt thì cả quả bóng tối. Mặt Trời thật không tắt đi bật lại. Ta phải quay quả bóng.', en: 'With the torch off the whole ball is dark. The real Sun does not switch off and on. We have to turn the ball.' } }
             ],
-            explain: { vi: 'Muốn đổi từ đêm sang ngày, hãy quay chỗ đứng, không phải di Mặt Trời.', en: 'To go from night to day, turn the place you stand on, not the Sun.' } },
+            explain: { vi: 'Muốn từ đêm sang ngày, ta quay chỗ mình đứng, không phải dời Mặt Trời.', en: 'To go from night to day, turn the place you stand on, not the Sun.' } },
 
           { id: 'a-call', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Con gọi video cho bạn ở nước có đồng hồ chậm hơn Việt Nam 12 giờ (như Peru). Bên con là 8 giờ tối. Bên bạn là mấy giờ?', en: 'You call a friend in a country whose clocks are 12 hours behind Viet Nam, for example Peru. It is 8 in the evening for you. About what time is it for your friend?' },
             options: [
-              { text: { vi: '8 giờ sáng', en: '8 in the morning' }, correct: true, feedback: { vi: 'Đúng. 8 giờ tối trừ 12 giờ là 8 giờ sáng. Lệch 12 giờ là nửa ngày đêm: tối thành sáng.', en: 'Yes. 8 in the evening minus 12 hours is 8 in the morning. A 12-hour gap is half a day: evening becomes morning.' } },
+              { text: { vi: '8 giờ sáng', en: '8 in the morning' }, correct: true, feedback: { vi: 'Đúng. 8 giờ tối trừ 12 giờ là 8 giờ sáng. Lệch 12 giờ là nửa ngày đêm, nên tối thành sáng.', en: 'Yes. 8 in the evening minus 12 hours is 8 in the morning. A 12-hour gap is half a day: evening becomes morning.' } },
               { text: { vi: '8 giờ tối', en: '8 in the evening' }, feedback: { vi: 'Cùng giờ nghĩa là đồng hồ hai nơi không lệch. Đề cho biết đồng hồ bên bạn chậm 12 giờ.', en: 'The same time would mean the two clocks do not differ. The question says your friend\'s clock is 12 hours behind.' } },
               { text: { vi: '12 giờ trưa', en: '12 noon' }, feedback: { vi: '12 giờ trưa chỉ cách 8 giờ tối 4 giờ, không phải 12 giờ. Con đếm lại số giờ lệch xem.', en: 'Noon is only 4 hours from 8 in the evening, not 12. Count the gap again.' } }
             ],
-            explain: { vi: 'Lệch 12 giờ là nửa ngày đêm: tối thành sáng. Muốn tìm giờ bên bạn, lấy giờ bên con trừ đi số giờ đồng hồ bạn chậm.', en: 'A 12-hour gap is half a day: evening becomes morning. To find your friend\'s time, subtract the hours their clock is behind.' } },
+            explain: { vi: 'Lệch 12 giờ là nửa ngày đêm, nên tối thành sáng. Muốn biết giờ bên bạn, con lấy giờ bên con trừ đi số giờ đồng hồ bạn chậm.', en: 'A 12-hour gap is half a day: evening becomes morning. To find your friend\'s time, subtract the hours their clock is behind.' } },
 
           { id: 'a-moon', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Bạn Nam nói: "Mặt Trăng chỉ có ban đêm." Hôm nay con thấy Mặt Trăng nhạt trên trời lúc 4 giờ chiều. Con nói sao?', en: 'Your friend Nam says: "The Moon only comes out at night." Today you see a pale Moon at 4 in the afternoon. What do you say?' },
             options: [
               { text: { vi: 'Mặt Trăng cũng có lúc hiện ban ngày.', en: 'The Moon shows up in the daytime sometimes too.' }, correct: true, feedback: { vi: 'Đúng. Mặt Trăng không bị ban ngày làm biến mất. Có hôm nó mọc khi trời còn sáng.', en: 'Yes. Daytime does not make the Moon vanish. Some days it is up while the sky is still bright.' } },
-              { text: { vi: 'Con nhìn nhầm, đó là một đám mây trắng.', en: 'You must be mistaken, it is a white cloud.' }, feedback: { vi: 'Mặt Trăng ban ngày là thật, thường nhạt vì trời sáng. Hãy quan sát kỹ hình tròn hay khuyết.', en: 'A daytime Moon is real; it often looks pale because the sky is bright. Look closely at its round or crescent shape.' } },
+              { text: { vi: 'Con nhìn nhầm, đó là một đám mây trắng.', en: 'You must be mistaken, it is a white cloud.' }, feedback: { vi: 'Mặt Trăng ban ngày là thật. Nó thường nhạt vì trời sáng. Con nhìn kỹ xem nó tròn hay khuyết.', en: 'A daytime Moon is real; it often looks pale because the sky is bright. Look closely at its round or crescent shape.' } },
               { text: { vi: 'Mặt Trời biến thành Mặt Trăng lúc chiều.', en: 'The Sun turns into the Moon in the afternoon.' }, feedback: { vi: 'Mặt Trời và Mặt Trăng là hai vật khác nhau. Mặt Trời không biến thành Mặt Trăng.', en: 'The Sun and the Moon are two different things. The Sun never turns into the Moon.' } }
             ],
             explain: { vi: 'Đêm là do Trái Đất quay, không phải do Mặt Trăng. Mặt Trăng có thể thấy cả ngày lẫn đêm.', en: 'Night comes from the Earth turning, not from the Moon. The Moon can be seen in the day or at night.' } }
         ],
-        mission: { vi: '**Làm cùng bố mẹ:** Trong phòng tối, bật đèn pin chiếu vào một quả bóng, để đèn đứng yên. Dán một miếng giấy nhỏ lên bóng. Chậm rãi xoay bóng và xem miếng giấy đi vào vùng sáng rồi ra vùng tối. Dán miếng thứ hai ở phía đối diện: khi miếng này sáng thì miếng kia thế nào? Đừng chiếu đèn vào mắt ai, và không nhìn thẳng vào Mặt Trời thật.', en: '**Do it with a grown-up:** In a dark room, shine a torch on a ball and keep the torch still. Stick a small paper on the ball. Turn the ball slowly and watch the paper go into the light and out into the dark. Stick a second paper on the opposite side: when this one is lit, what about the other? Never shine the torch in anyone\'s eyes, and never look straight at the real Sun.' }
+        mission: { vi: '**Làm cùng bố mẹ.** Trong phòng tối, bật đèn pin chiếu vào một quả bóng, để đèn đứng yên. Dán một miếng giấy nhỏ lên bóng. Xoay bóng thật chậm và xem miếng giấy đi vào vùng sáng rồi ra vùng tối. Dán miếng thứ hai ở phía đối diện. Khi miếng này sáng thì miếng kia thế nào? Đừng chiếu đèn vào mắt ai, và đừng nhìn thẳng vào Mặt Trời thật.', en: '**Do it with a grown-up:** In a dark room, shine a torch on a ball and keep the torch still. Stick a small paper on the ball. Turn the ball slowly and watch the paper go into the light and out into the dark. Stick a second paper on the opposite side: when this one is lit, what about the other? Never shine the torch in anyone\'s eyes, and never look straight at the real Sun.' }
       },
 
       /* 7 ---------------------------------------------------------------- */
@@ -431,11 +431,11 @@
           { id: 'not-sun', front: { vi: 'Mặt Trời có chạy quanh Trái Đất không?', en: 'Does the Sun run around the Earth?' },
             back: { vi: 'Không. Trái Đất quay, nên ta thấy Mặt Trời như đang di chuyển trên trời.', en: 'No. The Earth spins, so the Sun only seems to move across the sky.' } },
           { id: 'opposite', front: { vi: 'Việt Nam giữa trưa. Bên kia Trái Đất là lúc nào? Vì sao?', en: 'It is noon in Viet Nam. What is it on the far side? Why?' },
-            back: { vi: 'Gần nửa đêm. Hai phía đối diện: một phía hướng về Mặt Trời, một phía quay lưng.', en: 'Close to midnight. On opposite sides one faces the Sun and the other faces away.' } },
-          { id: 'night-cause', front: { vi: 'Đêm là do mây hay Mặt Trăng che Mặt Trời. Đúng hay sai?', en: 'Night is clouds or the Moon covering the Sun. True or false?' },
+            back: { vi: 'Gần nửa đêm. Hai phía đối diện nhau, một phía hướng về Mặt Trời, một phía quay lưng.', en: 'Close to midnight. On opposite sides one faces the Sun and the other faces away.' } },
+          { id: 'night-cause', front: { vi: 'Có người nói: "Đêm là do mây hay Mặt Trăng che Mặt Trời." Đúng hay sai?', en: 'Night is clouds or the Moon covering the Sun. True or false?' },
             back: { vi: 'Sai. Đêm là khi chỗ ta đứng quay sang nửa không có ánh sáng Mặt Trời.', en: 'False. Night is when our spot turns to the half with no sunlight.' } },
-          { id: 'day-vs-year', front: { vi: 'Phân biệt: ngày đêm và một năm khác nhau thế nào?', en: 'What is the difference between day and night, and a year?' },
-            back: { vi: 'Ngày đêm: Trái Đất tự quay, khoảng 24 giờ. Năm: Trái Đất đi quanh Mặt Trời, khoảng 365 ngày.', en: 'Day and night: the Earth spins, about 24 hours. Year: the Earth goes around the Sun, about 365 days.' },
+          { id: 'day-vs-year', front: { vi: 'Ngày đêm và một năm khác nhau thế nào?', en: 'What is the difference between day and night, and a year?' },
+            back: { vi: 'Ngày đêm do Trái Đất tự quay, khoảng 24 giờ. Một năm là Trái Đất đi quanh Mặt Trời, khoảng 365 ngày.', en: 'Day and night: the Earth spins, about 24 hours. Year: the Earth goes around the Sun, about 365 days.' },
             figure: { svg: figDayYear, alt: { vi: 'Trái: Trái Đất tự quay, một vòng 24 giờ. Phải: Trái Đất đi quanh Mặt Trời, 365 ngày.', en: 'Left: the Earth spins, one turn in 24 hours. Right: the Earth goes around the Sun, 365 days.' } } }
         ]
       }

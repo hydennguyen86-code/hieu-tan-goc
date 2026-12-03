@@ -211,7 +211,7 @@
     function intro() {
       var c = getCase(caseId);
       if (c.kind === 'none') return { vi: 'Hai nguyên tử neon. Con thử bắt chúng cho, nhận hoặc dùng chung electron xem sao.', en: 'Two neon atoms. Try to make them give, take or share electrons and see what happens.' };
-      return { vi: 'Mục tiêu: làm cho MỌI nguyên tử có lớp ngoài cùng đủ 8 electron (H chỉ cần 2). Chọn cách làm rồi bấm nút, hoặc kéo một electron lớp ngoài sang nguyên tử kia (cho) hay vào vùng giữa hai nguyên tử (dùng chung).',
+      return { vi: 'Mục tiêu là làm cho **mọi** nguyên tử có lớp ngoài cùng đủ 8 electron (riêng H chỉ cần 2). Con chọn cách làm rồi bấm nút, hoặc kéo một electron lớp ngoài sang nguyên tử kia (để cho), hay kéo vào vùng giữa hai nguyên tử (để dùng chung).',
         en: 'Goal: give EVERY atom an outer shell of 8 electrons (H needs only 2). Choose a method and press a button, or drag an outer electron onto the other atom (give) or into the zone between two atoms (share).' };
     }
 
@@ -367,10 +367,10 @@
       done.hidden = false;
       var m = model.mass(caseId), vi, en;
       if (c.kind === 'ionic') {
-        vi = 'Xong! ' + st.atoms.map(function (a, i) { return ionName(st, i); }).join(' và ') + ' đều bền và trái dấu nên hút nhau: **liên kết ion**. ' + (c.id === 'nacl' ? 'Muối ăn rắn' : 'Chất ion rắn') + ' là cả một mạng gồm rất nhiều ion như thế. Khối lượng ' + c.formula + ': ' + num(m, 'vi') + ' amu.';
+        vi = 'Xong! ' + st.atoms.map(function (a, i) { return ionName(st, i); }).join(' và ') + ' đều bền và trái dấu nên hút nhau. Đây là **liên kết ion**. ' + (c.id === 'nacl' ? 'Muối ăn rắn' : 'Chất ion rắn') + ' là cả một mạng gồm rất nhiều ion như thế. Khối lượng ' + c.formula + ' là ' + num(m, 'vi') + ' amu.';
         en = 'Done! ' + st.atoms.map(function (a, i) { return ionName(st, i); }).join(' and ') + ' are both stable and oppositely charged, so they attract: an **ionic bond**. ' + (c.id === 'nacl' ? 'Solid table salt' : 'A solid ionic substance') + ' is a whole lattice of such ions. Mass of ' + c.formula + ': ' + num(m, 'en') + ' amu.';
       } else {
-        vi = 'Xong! Mọi nguyên tử đều bền nhờ ' + status.pairs + ' cặp electron dùng chung: **liên kết cộng hoá trị**. ' + c.formula + ' (' + c.name.vi + ') là ' + (c.substance === 'element' ? 'đơn chất' : 'hợp chất') + ', khối lượng phân tử ' + num(m, 'vi') + ' amu.';
+        vi = 'Xong! Mọi nguyên tử đều bền nhờ ' + status.pairs + ' cặp electron dùng chung. Đây là **liên kết cộng hoá trị**. ' + c.formula + ' (' + c.name.vi + ') là ' + (c.substance === 'element' ? 'đơn chất' : 'hợp chất') + ', khối lượng phân tử ' + num(m, 'vi') + ' amu.';
         en = 'Done! Every atom is stable thanks to ' + status.pairs + ' shared electron pair' + (status.pairs > 1 ? 's' : '') + ': **covalent bonds**. ' + c.formula + ' (' + c.name.en + ') is ' + (c.substance === 'element' ? 'an element (one kind of atom)' : 'a compound') + ', molecular mass ' + num(m, 'en') + ' amu.';
       }
       KL.ui.clear(done).appendChild(bi({ vi: vi, en: en }));
@@ -399,8 +399,8 @@
     function refuse(r, i, j) {
       var w = r.who != null ? nm(r.who) : '';
       var text = {
-        noble: { vi: w + ' đã có 8 electron ở lớp ngoài cùng, như mọi khí hiếm. Nó không cần cho, nhận hay dùng chung: vì thế khí hiếm tồn tại thành từng nguyên tử riêng lẻ.', en: w + ' already has 8 outer electrons, like every noble gas. It needs to give, take or share nothing: that is why noble gases exist as single atoms.' },
-        nonmetals: { vi: nm(i) + ' và ' + nm(j) + ' đều là phi kim, giữ electron rất chặt: không bên nào chịu cho hẳn. Hãy chọn cách **Dùng chung cặp electron**.', en: nm(i) + ' and ' + nm(j) + ' are both non-metals and hold their electrons tightly: neither gives one away. Choose **Share an electron pair**.' },
+        noble: { vi: w + ' đã có 8 electron ở lớp ngoài cùng, như mọi khí hiếm. Nó không cần cho, nhận hay dùng chung, nên khí hiếm tồn tại thành từng nguyên tử riêng lẻ.', en: w + ' already has 8 outer electrons, like every noble gas. It needs to give, take or share nothing: that is why noble gases exist as single atoms.' },
+        nonmetals: { vi: nm(i) + ' và ' + nm(j) + ' đều là phi kim và giữ electron rất chặt, nên không bên nào chịu cho hẳn. Hãy chọn cách **Dùng chung cặp electron**.', en: nm(i) + ' and ' + nm(j) + ' are both non-metals and hold their electrons tightly: neither gives one away. Choose **Share an electron pair**.' },
         wrongway: { vi: 'Phi kim ' + nm(i) + ' giữ electron chặt hơn kim loại ' + nm(j) + '. Electron đi từ kim loại sang phi kim, không đi ngược lại.', en: 'The non-metal ' + nm(i) + ' holds electrons more tightly than the metal ' + nm(j) + '. Electrons go from metal to non-metal, not the other way.' },
         giverStable: { vi: w + ' đã có lớp ngoài cùng bền rồi. Cho thêm electron sẽ phá lớp vỏ bền ấy.', en: w + ' already has a stable outer shell. Giving more would break it.' },
         takerFull: { vi: w + ' đã đủ electron ở lớp ngoài cùng, không nhận thêm.', en: w + ' already has a full outer shell and takes no more.' },
@@ -433,7 +433,7 @@
       if (!r.ok) { refuse(r, i, j); return; }
       st = model.share(st, i, j);
       var k = model.edgeIndex(st, i, j);
-      after(i, j, { vi: nm(i) + ' và ' + nm(j) + ' mỗi bên góp 1 electron thành một cặp. Cặp này được tính cho CẢ HAI. Giữa chúng giờ có ' + st.pairs[k] + ' cặp dùng chung.',
+      after(i, j, { vi: nm(i) + ' và ' + nm(j) + ' mỗi bên góp 1 electron thành một cặp. Cặp này được tính cho **cả hai**. Giữa chúng giờ có ' + st.pairs[k] + ' cặp dùng chung.',
         en: nm(i) + ' and ' + nm(j) + ' each put in 1 electron to make a pair. The pair counts for BOTH. They now share ' + st.pairs[k] + ' pair' + (st.pairs[k] > 1 ? 's' : '') + '.' });
     }
 
@@ -450,7 +450,7 @@
             if (c.kind !== 'ionic' && Math.hypot(pt.x - Lz.x, pt.y - Lz.y) < 24) hit = { share: true, j: e[0] === i ? e[1] : e[0] };
           });
           if (!hit) pos.forEach(function (p, j) { if (!hit && j !== i && Math.hypot(pt.x - p.x, pt.y - p.y) < radius(j) + 6) hit = { share: false, j: j }; });
-          if (!hit) { node.removeAttribute('transform'); say({ vi: 'Thả electron lên nguyên tử kia để CHO, hoặc vào vùng nét đứt ở giữa để DÙNG CHUNG.', en: 'Drop the electron on the other atom to GIVE it, or in the dashed zone between them to SHARE.' }); return; }
+          if (!hit) { node.removeAttribute('transform'); say({ vi: 'Con thả electron lên nguyên tử kia để cho, hoặc thả vào vùng nét đứt ở giữa để dùng chung.', en: 'Drop the electron on the other atom to GIVE it, or in the dashed zone between them to SHARE.' }); return; }
           if (hit.share) shareAct(i, hit.j); else give(i, hit.j);
           if (svg.contains(node)) node.removeAttribute('transform');
         }

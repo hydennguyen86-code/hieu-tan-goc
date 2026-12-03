@@ -74,7 +74,7 @@
       function () { return st.w; }, function (v) { st.w = v; st.h = model.ROPE / 2 - v; tryRope(); render(); }, 'rope-w');
     var freeBox = h('div.pa-row', null, [wR.node, hR.node]);
     var ropeBox = h('div.pa-row', null, [ropeSeg.node]);
-    var logBox = h('div.wk-group.pa-row', null, [bi({ vi: 'Sổ ghi: các hình có sợi dây 12 cm', en: 'Notebook: shapes made with the 12 cm rope' }, 'span', 'wk-label'), log]);
+    var logBox = h('div.wk-group.pa-row', null, [bi({ vi: 'Sổ ghi các hình làm từ sợi dây 12 cm', en: 'Notebook: shapes made with the 12 cm rope' }, 'span', 'wk-label'), log]);
 
     wrap.appendChild(h('div.wk-controls', null, [modeSeg.node]));
     var dyn = el('g');
@@ -139,7 +139,7 @@
           ? { vi: 'Sợi dây vẫn dài 12 cm (chu vi ' + P + ' cm), nhưng diện tích thì khác nhau! Hình càng gần hình vuông thì diện tích càng lớn.', en: 'The rope is still 12 cm (perimeter ' + P + ' cm), but the areas differ! The closer to a square, the bigger the area.' }
           : { vi: 'Sợi dây dài 12 cm uốn thành hình chữ nhật. Hãy thử các chiều dài khác nhau và xem diện tích.', en: 'A 12 cm rope is bent into a rectangle. Try different lengths and watch the area.' };
       } else if (w === hh) m = { vi: 'Đây là hình vuông: 4 cạnh bằng nhau. Chu vi = ' + w + ' × 4 = ' + P + ' cm.', en: 'This is a square: 4 equal sides. Perimeter = ' + w + ' × 4 = ' + P + ' cm.' };
-      else m = { vi: 'Có ' + hh + ' hàng, mỗi hàng ' + w + ' ô tím, nên diện tích là ' + w + ' × ' + hh + ' = ' + A + ' cm². Đường cam đi một vòng: 2 cạnh dài và 2 cạnh rộng.', en: 'There are ' + hh + ' rows of ' + w + ' purple squares, so the area is ' + w + ' × ' + hh + ' = ' + A + ' cm². The orange path goes round once: 2 long sides and 2 short sides.' };
+      else m = { vi: 'Có ' + hh + ' hàng, mỗi hàng ' + w + ' ô tím, nên diện tích là ' + w + ' × ' + hh + ' = ' + A + ' cm². Đường cam đi một vòng, qua 2 cạnh dài và 2 cạnh rộng.', en: 'There are ' + hh + ' rows of ' + w + ' purple squares, so the area is ' + w + ' × ' + hh + ' = ' + A + ' cm². The orange path goes round once: 2 long sides and 2 short sides.' };
       KL.ui.clear(msg).appendChild(bi(m));
     }
     updateModeUi();

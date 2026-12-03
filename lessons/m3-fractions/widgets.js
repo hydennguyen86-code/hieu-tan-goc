@@ -51,7 +51,7 @@
     }
     function nums(list) { return list.map(function (n) { return { value: n, label: String(n) }; }); }
 
-    wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Xem', en: 'View' }, [
+    wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn cách xem', en: 'View' }, [
       { value: 'one', label: { vi: 'Cắt một cái bánh', en: 'Cut one cake' } },
       { value: 'compare', label: { vi: 'So sánh hai bánh', en: 'Compare two cakes' } },
       { value: 'group', label: { vi: 'Nhóm viên bi', en: 'Group of marbles' } }
@@ -97,7 +97,7 @@
       oneSvg.appendChild(S.biText(320, 228, { vi: 'Chạm vào một phần để tô màu', en: 'Tap a piece to colour it' }, { size: 17, fill: C.muted, weight: 700 }));
       var eq = model.allEqual(sizes);
       KL.ui.clear(oneOut);
-      oneOut.appendChild(bi(eq ? { vi: st.n + ' phần bằng nhau', en: st.n + ' equal pieces' } : { vi: st.n + ' phần KHÔNG bằng nhau', en: st.n + ' pieces, NOT equal' }, 'span', 'wk-value'));
+      oneOut.appendChild(bi(eq ? { vi: st.n + ' phần bằng nhau', en: st.n + ' equal pieces' } : { vi: st.n + ' phần không bằng nhau', en: st.n + ' pieces, NOT equal' }, 'span', 'wk-value'));
       var msg;
       if (st.sel < 0) msg = eq ? { vi: 'Các phần bằng nhau. Hãy chạm vào một phần.', en: 'The pieces are equal. Tap one piece.' } : { vi: 'Các phần to nhỏ khác nhau. Hãy chạm vào một phần.', en: 'The pieces are different sizes. Tap one piece.' };
       else if (eq) {

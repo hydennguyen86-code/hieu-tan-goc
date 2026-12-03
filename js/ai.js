@@ -148,7 +148,8 @@
       var system = 'Bạn là chuyên gia sư phạm khoa học và toán. Bạn nhận dữ liệu học tập ẩn danh của MỘT học sinh Việt Nam (lớp ghi trong dữ liệu) từ một app học theo kiểu hiểu bản chất. ' +
         'Chỉ dựa vào dữ liệu được đưa, không bịa. Các con số phần trăm kĩ năng là do app tính: KHÔNG được sửa hay tự đưa ra con số khác. ' +
         'Trả lời bằng tiếng Việt, DUY NHẤT một đối tượng JSON, không có chữ nào ngoài JSON, đúng dạng: ' +
-        '{"rootCauses":["tối đa 3 nhận định ngắn về ngộ nhận hoặc thói quen gốc"],"actions":["đúng 3 việc bố mẹ nên làm tuần này, cụ thể"],"reviewLessons":["tên bài nên ôn, lấy từ dữ liệu"],"child":"2-3 câu lời khuyên thân thiện, khích lệ, nói với học sinh, xưng con"}';
+        '{"rootCauses":["tối đa 3 nhận định ngắn về ngộ nhận hoặc thói quen gốc"],"actions":["đúng 3 việc bố mẹ nên làm tuần này, cụ thể"],"reviewLessons":["tên bài nên ôn, lấy từ dữ liệu"],"child":"2-3 câu lời khuyên thân thiện, khích lệ, nói trực tiếp với học sinh và gọi học sinh là con"} ' +
+        'Viết tiếng Việt tự nhiên như người Việt nói với trẻ, không văn dịch từ tiếng Anh: câu ngắn, mỗi câu một ý, từ ngữ quen thuộc, dùng đúng thuật ngữ SGK Kết nối tri thức và giải thích bằng lời thường. Phần child phải hợp với tuổi của học sinh (lớp 3 là 8 tuổi, lớp 7 là 12 tuổi).';
       return ai.call({ system: system, user: data, maxTokens: 900, cacheKey: 'an:' + hash(data) }).then(function (text) {
         var m = text.match(/\{[\s\S]*\}/), j = JSON.parse(m ? m[0] : text);
         var arr = function (x) { return Array.isArray(x) ? x.filter(function (s) { return typeof s === 'string' && s.trim(); }).map(function (s) { return s.trim().slice(0, 400); }) : []; };
@@ -160,8 +161,10 @@
 
     /** Optional: short feedback on the child's own 1-2 sentence explanation of why their choice was wrong. Resolves text or rejects. */
     gradeExplanation: function (ctx) {
-      var system = 'Bạn là giáo viên kiên nhẫn. Học sinh (lớp ' + ctx.grade + ') vừa chọn sai và đã đọc phần phân tích. Em tự giải thích lại bằng lời vì sao lựa chọn của mình sai. ' +
-        'Hãy phản hồi bằng tiếng Việt, tối đa 2 câu ngắn, xưng "con": nói em đã nắm được ý chính chưa và bổ sung một ý nếu thiếu. KHÔNG tiết lộ đáp án đúng của câu hỏi. Chỉ dựa vào phần phân tích được cung cấp.';
+      var system = 'Bạn là giáo viên kiên nhẫn. Học sinh lớp ' + ctx.grade + ' vừa chọn sai, đã đọc phần phân tích, rồi tự giải thích lại bằng lời vì sao lựa chọn của mình sai. ' +
+        'Hãy phản hồi tối đa 2 câu ngắn, nói trực tiếp với học sinh và gọi học sinh là "con": cho con biết con đã nắm được ý chính chưa, thiếu ý nào thì bổ sung một ý. ' +
+        'Viết tiếng Việt tự nhiên như người Việt nói với trẻ, không văn dịch từ tiếng Anh: câu ngắn, mỗi câu một ý, từ ngữ quen thuộc, dùng đúng thuật ngữ SGK Kết nối tri thức và giải thích bằng lời thường. ' +
+        'KHÔNG tiết lộ đáp án đúng của câu hỏi. Chỉ dựa vào phần phân tích được cung cấp.';
       var user = JSON.stringify({ question: ctx.question, chosenWrong: ctx.chosen, analysis: ctx.analysis, studentExplanation: ai.scrub(String(ctx.text).slice(0, 400)) });
       return ai.call({ system: system, user: user, maxTokens: 160 });
     }

@@ -78,6 +78,8 @@ Bài sửa thì tăng `version` của bài lên 1.
 
 ## Tiếng Việt tự nhiên
 
+Chuẩn giọng văn, lỗi "văn dịch" và thuật ngữ SGK nằm ở `docs/VIET-STYLE.md`. Đọc trước khi viết bất kỳ câu tiếng Việt nào.
+
 Nếu được giao "sửa tiếng Việt cho tự nhiên":
 - Chỉ sửa trường `vi`.
 - Giữ nguyên nghĩa, số, đơn vị, thuật ngữ SGK và các dấu `**đậm**`.

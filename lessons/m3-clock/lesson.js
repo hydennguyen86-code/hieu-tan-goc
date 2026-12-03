@@ -51,8 +51,8 @@
 
   /* Figure 1: the face of the clock, 8:45 */
   var figFace = '<svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="440" fill="#f8fafc"/>' + clockG(205, 222, 150, 8 * 60 + 45) +
-    T(430, 70, 'Kim ngắn: chỉ GIỜ', 'Short hand: hours', { size: 20, weight: 800, fill: DORANGE, anchor: 'start' }) +
-    T(430, 140, 'Kim dài: chỉ PHÚT', 'Long hand: minutes', { size: 20, weight: 800, fill: DBLUE, anchor: 'start' }) +
+    T(430, 70, 'Kim ngắn chỉ giờ', 'Short hand: hours', { size: 20, weight: 800, fill: DORANGE, anchor: 'start' }) +
+    T(430, 140, 'Kim dài chỉ phút', 'Long hand: minutes', { size: 20, weight: 800, fill: DBLUE, anchor: 'start' }) +
     T(430, 215, 'Mỗi số: 5 phút', 'Each number: 5 minutes', { size: 20, weight: 700, fill: INK, anchor: 'start' }) +
     T(430, 285, 'Mỗi vạch nhỏ: 1 phút', 'Each small tick: 1 minute', { size: 20, weight: 700, fill: INK, anchor: 'start' }) +
     T(430, 365, '8 giờ 45 phút', '8:45', { size: 26, weight: 800, fill: INK, anchor: 'start' }) +
@@ -350,7 +350,7 @@
               { text: q('7 phút', '7 minutes'), feedback: q('Số 7 không phải 7 phút. Mỗi số là 5 phút, nên nhân 5.', 'The number 7 does not mean 7 minutes. Each number is 5 minutes, so multiply by 5.') },
               { text: q('25 phút', '25 minutes'), feedback: q('25 phút là số 5 (5 × 5). Kim đang chỉ số 7.', '25 minutes is the number 5 (5 × 5). The hand points to 7.') }
             ],
-            explain: q('Số trên đồng hồ nhân 5 ra số phút.', 'Number on the clock times 5 gives the minutes.') } },
+            explain: q('Lấy số trên đồng hồ nhân 5 thì ra số phút.', 'Number on the clock times 5 gives the minutes.') } },
           { type: 'callout', kind: 'myth', text: q('**“Kim dài chỉ số 5 là 5 phút.”** Không đúng! Đó là 5 × 5 = 25 phút. Kim chỉ số 1 mới là 5 phút.', '**“The long hand on 5 means 5 minutes.”** Not true! It is 5 × 5 = 25 minutes. The hand on 1 is 5 minutes.') },
           { type: 'chain', title: q('Vì sao kim ngắn không đứng yên ở số?', 'Why does the short hand not stay on a number?'), items: [
             { svg: picHourStep, alt: q('Đồng hồ 3 giờ và đồng hồ 4 giờ. Sau 60 phút, kim ngắn đi từ số 3 sang số 4.', 'A clock at 3 o’clock and a clock at 4 o’clock. After 60 minutes the short hand moves from 3 to 4.'),
@@ -402,7 +402,7 @@
               { text: q('80 phút', '80 minutes'), feedback: q('80 là 30 + 50. Không cộng hai lúc lại. Đếm xem kim dài đi bao xa.', '80 is 30 + 50. Do not add the two times. Count how far the long hand moves.') },
               { text: q('50 phút', '50 minutes'), feedback: q('50 chỉ là phút lúc hết giờ. Phải bỏ phần lúc bắt đầu: 50 − 30.', '50 is only the minutes at the end. Take away the start: 50 − 30.') }
             ],
-            explain: q('Khoảng thời gian: đếm từ lúc bắt đầu đến lúc kết thúc.', 'Elapsed time: count from the start to the end.') } },
+            explain: q('Muốn biết mất bao lâu, con đếm từ lúc bắt đầu đến lúc kết thúc.', 'Elapsed time: count from the start to the end.') } },
           { type: 'widget', widget: 'm3-clock/calendar' },
           { type: 'chain', title: q('Hôm nay Thứ Hai. Vì sao 10 ngày nữa là Thứ Năm?', 'Today is Monday. Why is it Thursday in 10 days?'), items: [
             { svg: picWeek, alt: q('7 ô: Thứ Hai, Ba, Tư, Năm, Sáu, Bảy, Chủ nhật. Mũi tên từ Chủ nhật quay về Thứ Hai.', '7 boxes: Monday to Sunday. An arrow goes from Sunday back to Monday.'),
@@ -450,34 +450,34 @@
         questions: [
           { id: 'p-read', type: 'mcq', kind: 'real-world',
             prompt: q('Đồng hồ trong hình chỉ mấy giờ?', 'What time does the clock in the picture show?'),
-            figure: { svg: clockFig(4 * 60 + 12), alt: q('Đồng hồ kim: kim ngắn vừa qua số 4, kim dài qua số 2 và thêm hai vạch nhỏ.', 'An analogue clock: the short hand just past 4, the long hand past 2 and two more small ticks.') },
+            figure: { svg: clockFig(4 * 60 + 12), alt: q('Đồng hồ kim. Kim ngắn vừa qua số 4, kim dài qua số 2 và thêm hai vạch nhỏ.', 'An analogue clock: the short hand just past 4, the long hand past 2 and two more small ticks.') },
             options: [
-              { text: q('4 giờ 12 phút', '4:12'), correct: true, feedback: q('Đúng! Kim ngắn vừa qua số 4. Kim dài qua số 2 (10 phút) rồi thêm 2 vạch nhỏ: 12 phút.', 'Yes! The short hand just passed 4. The long hand passed 2 (10 minutes) plus 2 small ticks: 12 minutes.') },
+              { text: q('4 giờ 12 phút', '4:12'), correct: true, feedback: q('Đúng! Kim ngắn vừa qua số 4. Kim dài qua số 2 (10 phút) rồi thêm 2 vạch nhỏ, vậy là 12 phút.', 'Yes! The short hand just passed 4. The long hand passed 2 (10 minutes) plus 2 small ticks: 12 minutes.') },
               { text: q('4 giờ 2 phút', '4:02'), feedback: q('Kim dài chỉ gần số 2, nhưng mỗi số là 5 phút. Số 2 là 10 phút, không phải 2 phút.', 'The long hand is near 2, but each number is 5 minutes. The number 2 is 10 minutes, not 2 minutes.') },
               { text: q('2 giờ 20 phút', '2:20'), feedback: q('Con nhầm hai kim. Kim ngắn chỉ giờ, kim dài chỉ phút. Kim ngắn đang ở gần số 4.', 'The hands are mixed up. The short hand shows hours, the long hand minutes. The short hand is near 4.') }
             ],
-            explain: q('Kim ngắn cho giờ. Kim dài cho phút: số nhân 5, rồi cộng các vạch nhỏ.', 'The short hand gives the hour. The long hand gives the minutes: number times 5, then add small ticks.') },
+            explain: q('Kim ngắn cho biết giờ. Với kim dài, con lấy số nhân 5, rồi cộng thêm các vạch nhỏ.', 'The short hand gives the hour. The long hand gives the minutes: number times 5, then add small ticks.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Kim dài chỉ số 6. Kim ngắn ở giữa số 5 và số 6. Nam đọc: “6 giờ 30 phút”. Nam sai ở đâu?', 'The long hand is on 6. The short hand is between 5 and 6. Nam reads “6:30”. What is wrong?'),
             options: [
               { text: q('Giờ phải là 5, vì kim ngắn chưa tới số 6', 'The hour must be 5, because the short hand has not reached 6'), correct: true, feedback: q('Đúng! Kim ngắn chưa tới số 6 thì giờ vẫn là 5. Lúc đó là 5 giờ 30 phút.', 'Yes! If the short hand has not reached 6, the hour is still 5. The time is 5:30.') },
               { text: q('Phút phải là 6, vì kim dài đang chỉ số 6', 'The minutes must be 6, because the long hand is on 6'), feedback: q('Kim dài chỉ số 6 là 6 × 5 = 30 phút. Nam đọc phút đúng rồi.', 'The long hand on 6 is 6 × 5 = 30 minutes. Nam read the minutes correctly.') },
-              { text: q('Nam đọc đúng, vì kim ngắn đã gần tới số 6 rồi', 'Nam is right, because the short hand is already near 6'), feedback: q('Kim ngắn phải tới hoặc qua số 6 mới là 6 giờ. Ở đây nó chưa tới.', 'The short hand must reach or pass 6 for it to be 6 o’clock. Here it has not reached it yet.') }
+              { text: q('Nam đọc đúng, vì kim ngắn đã gần tới số 6 rồi', 'Nam is right, because the short hand is already near 6'), feedback: q('Kim ngắn phải tới hoặc qua số 6 thì mới là 6 giờ. Ở đây kim ngắn chưa tới.', 'The short hand must reach or pass 6 for it to be 6 o’clock. Here it has not reached it yet.') }
             ],
-            explain: q('Đọc giờ: lấy số mà kim ngắn vừa đi qua.', 'To read the hour, take the number the short hand just passed.') },
+            explain: q('Muốn đọc giờ, con lấy số mà kim ngắn vừa đi qua.', 'To read the hour, take the number the short hand just passed.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Lúc 3 giờ đúng, con kéo kim dài quay đúng một vòng. Kim ngắn sẽ ở đâu?', 'At exactly 3 o’clock you turn the long hand exactly once round. Where will the short hand be?'),
             options: [
               { text: q('Nhích sang đúng số 4', 'It moves on to exactly 4'), correct: true, feedback: q('Đúng! Kim dài đi một vòng là 60 phút, tức là 1 giờ. Kim ngắn nhích sang số kế tiếp.', 'Yes! One turn of the long hand is 60 minutes, which is 1 hour. The short hand moves to the next number.') },
-              { text: q('Quay hết một vòng về lại số 3', 'It goes all the way round to 3 again'), feedback: q('Kim ngắn phải mất 12 giờ mới quay hết một vòng. Một giờ nó chỉ đi một số.', 'The short hand takes 12 hours to go all the way round. In 1 hour it moves just one number.') },
+              { text: q('Quay hết một vòng về lại số 3', 'It goes all the way round to 3 again'), feedback: q('Kim ngắn phải mất 12 giờ mới quay hết một vòng. Trong 1 giờ, kim ngắn chỉ đi một số.', 'The short hand takes 12 hours to go all the way round. In 1 hour it moves just one number.') },
               { text: q('Đứng yên ở số 3 vì chưa đủ 1 giờ', 'It stays on 3 because 1 hour is not over')  , feedback: q('Một vòng kim dài chính là đủ 1 giờ. Ở bài khám phá, kim ngắn luôn trượt theo kim dài.', 'One turn of the long hand is a full hour. In the lab the short hand always slides along with the long hand.') }
             ],
             explain: q('Kim dài đi 1 vòng thì kim ngắn đi 1 số.', 'One turn of the long hand moves the short hand one number.') },
 
           { id: 'p-order', type: 'order', kind: 'real-world',
-            prompt: q('Xếp các việc theo thứ tự trong một ngày, từ sớm đến muộn:', 'Put these jobs in the order they happen in a day, earliest first:'),
+            prompt: q('Con hãy xếp các việc trong một ngày, từ sớm đến muộn.', 'Put these jobs in the order they happen in a day, earliest first:'),
             items: [
               { text: q('Thức dậy lúc 6 giờ 30 phút sáng', 'Wake up at 6:30 in the morning') },
               { text: q('Ăn cơm trưa lúc 11 giờ 30 phút', 'Lunch at 11:30') },
@@ -485,8 +485,8 @@
               { text: q('Tan học lúc 16 giờ 30 phút', 'School ends at 16:30') },
               { text: q('Đi ngủ lúc 9 giờ tối', 'Go to bed at 9 p.m.') }
             ],
-            wrongFeedback: q('Đổi mọi giờ về kiểu 24 giờ. 2 giờ chiều là 14 giờ, 9 giờ tối là 21 giờ. Rồi xếp từ số bé đến số lớn.', 'Change every time to the 24-hour style. 2 p.m. is 14, 9 p.m. is 21. Then order from the smallest number to the biggest.'),
-            explain: q('6:30, 11:30, 14:00, 16:30, 21:00. Đổi sang kiểu 24 giờ giúp so sánh dễ.', '6:30, 11:30, 14:00, 16:30, 21:00. The 24-hour style makes comparing easy.') },
+            wrongFeedback: q('Con hãy đổi mọi giờ sang kiểu 24 giờ. 2 giờ chiều là 14 giờ, 9 giờ tối là 21 giờ. Rồi xếp từ số bé đến số lớn.', 'Change every time to the 24-hour style. 2 p.m. is 14, 9 p.m. is 21. Then order from the smallest number to the biggest.'),
+            explain: q('6:30, 11:30, 14:00, 16:30, 21:00. Đổi sang kiểu 24 giờ thì so sánh dễ hơn.', '6:30, 11:30, 14:00, 16:30, 21:00. The 24-hour style makes comparing easy.') },
 
           { id: 'p-cal', type: 'mcq', kind: 'connect',
             prompt: q('Hôm nay là Thứ Hai. 10 ngày nữa là thứ mấy?', 'Today is Monday. What day will it be in 10 days?'),
@@ -495,16 +495,16 @@
               { text: q('Thứ Tư, vì đếm cả hôm nay là ngày 1', 'Wednesday, because today counts as day 1'), feedback: q('Hôm nay không tính. Ngày mai mới là 1 ngày nữa. Đếm 3 ngày từ Thứ Hai: Ba, Tư, Năm.', 'Today does not count. Tomorrow is 1 day later. Count 3 days from Monday: Tuesday, Wednesday, Thursday.') },
               { text: q('Thứ Hai, vì một tuần quay về thứ cũ', 'Monday, because a week comes back to the same day'), feedback: q('7 ngày thì quay về Thứ Hai. Nhưng 10 ngày còn dư 3 ngày nữa.', 'After 7 days it is Monday again. But 10 days has 3 days left over.') }
             ],
-            explain: q('N ngày nữa: chia N cho 7, rồi đi thêm số dư.', 'N days later: divide N by 7, then move on by the remainder.') },
+            explain: q('Muốn biết N ngày nữa là thứ mấy, chia N cho 7 rồi đếm thêm số dư.', 'N days later: divide N by 7, then move on by the remainder.') },
 
           { id: 'p-dur', type: 'numeric', kind: 'compute',
             prompt: q('Phim bắt đầu lúc 8 giờ 10 phút và hết lúc 8 giờ 55 phút. Phim dài bao nhiêu phút?', 'A film starts at 8:10 and ends at 8:55. How many minutes long is it?'),
             answer: 45, tolerance: 0, unit: q('phút', 'minutes'),
             commonErrors: [
               { value: 65, feedback: q('65 là 10 + 55. Ta không cộng hai lúc lại, mà đếm kim dài đi từ phút 10 đến phút 55.', '65 is 10 + 55. We do not add the two times. We count the long hand from minute 10 to minute 55.') },
-              { value: 55, feedback: q('55 chỉ là phút lúc hết phim. Còn phải bỏ 10 phút đầu: 55 − 10.', '55 is only the minutes at the end. We must take away the first 10: 55 − 10.') }
+              { value: 55, feedback: q('55 chỉ là phút lúc hết phim. Con còn phải trừ 10 phút đầu: 55 − 10.', '55 is only the minutes at the end. We must take away the first 10: 55 − 10.') }
             ],
-            wrongFeedback: q('Nhảy mốc: từ 10 lên 30 là bao nhiêu phút? Từ 30 lên 55 là bao nhiêu phút? Cộng lại.', 'Jump: how many minutes from 10 up to 30? From 30 up to 55? Add them.'),
+            wrongFeedback: q('Con nhảy theo mốc nhé. Từ 10 lên 30 là bao nhiêu phút? Từ 30 lên 55 là bao nhiêu phút? Rồi cộng lại.', 'Jump: how many minutes from 10 up to 30? From 30 up to 55? Add them.'),
             explain: q('20 + 25 = 45 phút. Hoặc 55 − 10 = 45.', '20 + 25 = 45 minutes. Or 55 − 10 = 45.') },
 
           { id: 'p-month', type: 'classify', kind: 'real-world',
@@ -516,7 +516,7 @@
             ],
             items: [
               { text: q('Tháng 1', 'January'), bucket: 'd31', feedback: q('Tháng 1 có 31 ngày.', 'January has 31 days.') },
-              { text: q('Tháng 2', 'February'), bucket: 'feb', feedback: q('Tháng 2 ngắn nhất: 28 ngày, năm nhuận 29 ngày.', 'February is the shortest: 28 days, or 29 in a leap year.') },
+              { text: q('Tháng 2', 'February'), bucket: 'feb', feedback: q('Tháng 2 ngắn nhất, có 28 ngày. Năm nhuận thì có 29 ngày.', 'February is the shortest: 28 days, or 29 in a leap year.') },
               { text: q('Tháng 4', 'April'), bucket: 'd30', feedback: q('Tháng 4 có 30 ngày.', 'April has 30 days.') },
               { text: q('Tháng 7', 'July'), bucket: 'd31', feedback: q('Tháng 7 có 31 ngày.', 'July has 31 days.') },
               { text: q('Tháng 9', 'September'), bucket: 'd30', feedback: q('Tháng 9 có 30 ngày.', 'September has 30 days.') },
@@ -538,10 +538,10 @@
             answer: 25, tolerance: 0, unit: q('phút', 'minutes'),
             commonErrors: [
               { value: 55, feedback: q('55 là 45 + 10. Ta không cộng hai số phút. Kim dài đi từ 45 lên 60, rồi thêm 10.', '55 is 45 + 10. We do not add the two minute numbers. The long hand goes from 45 up to 60, then 10 more.') },
-              { value: 35, feedback: q('35 là 45 − 10. Nhưng kim dài đã qua số 12: từ 45 lên 60 là 15 phút, thêm 10 phút nữa.', '35 is 45 − 10. But the long hand passed 12: from 45 up to 60 is 15 minutes, then 10 more.') }
+              { value: 35, feedback: q('35 là 45 − 10. Nhưng kim dài đã qua số 12. Từ 45 lên 60 là 15 phút, rồi thêm 10 phút nữa.', '35 is 45 − 10. But the long hand passed 12: from 45 up to 60 is 15 minutes, then 10 more.') }
             ],
-            wrongFeedback: q('Nhảy mốc: từ 6 giờ 45 lên 7 giờ là mấy phút? Từ 7 giờ lên 7 giờ 10 là mấy phút? Cộng lại.', 'Jump: how many minutes from 6:45 up to 7:00? From 7:00 up to 7:10? Add them.'),
-            explain: q('15 + 10 = 25 phút. Khi qua mốc giờ, nhảy lên giờ tròn trước.', '15 + 10 = 25 minutes. When you pass the hour, jump to the round hour first.') },
+            wrongFeedback: q('Con nhảy theo mốc nhé. Từ 6 giờ 45 lên 7 giờ là mấy phút? Từ 7 giờ lên 7 giờ 10 là mấy phút? Rồi cộng lại.', 'Jump: how many minutes from 6:45 up to 7:00? From 7:00 up to 7:10? Add them.'),
+            explain: q('15 + 10 = 25 phút. Nếu qua mốc giờ, con nhảy lên giờ tròn trước.', '15 + 10 = 25 minutes. When you pass the hour, jump to the round hour first.') },
 
           { id: 'a-film', type: 'mcq', kind: 'real-world',
             prompt: q('Phim bắt đầu lúc 3 giờ chiều và chiếu 1 giờ 30 phút. Phim hết lúc mấy giờ?', 'A film starts at 3 p.m. and lasts 1 hour 30 minutes. When does it end?'),
@@ -555,11 +555,11 @@
           { id: 'a-24h', type: 'mcq', kind: 'real-world',
             prompt: q('Bảng giờ xe buýt ghi 14 giờ 20 phút. Đó là mấy giờ?', 'The bus timetable says 14:20. What time is that?'),
             options: [
-              { text: q('2 giờ 20 phút chiều, vì 14 − 12 = 2', '2:20 p.m., because 14 − 12 = 2'), correct: true, feedback: q('Đúng! Buổi chiều ta cộng 12, nên muốn về lại thì trừ 12: 14 − 12 = 2.', 'Yes! In the afternoon we add 12, so to go back we take away 12: 14 − 12 = 2.') },
+              { text: q('2 giờ 20 phút chiều, vì 14 − 12 = 2', '2:20 p.m., because 14 − 12 = 2'), correct: true, feedback: q('Đúng! Buổi chiều ta cộng 12, nên muốn đổi lại thì trừ 12. Vậy 14 − 12 = 2.', 'Yes! In the afternoon we add 12, so to go back we take away 12: 14 − 12 = 2.') },
               { text: q('4 giờ 20 phút chiều, vì 14 − 10 = 4', '4:20 p.m., because 14 − 10 = 4'), feedback: q('Ta trừ 12, không trừ 10. Một ngày có 24 giờ, là hai lần 12.', 'We take away 12, not 10. A day has 24 hours, which is two times 12.') },
-              { text: q('1 giờ 20 phút chiều, vì 14 − 13 = 1', '1:20 p.m., because 14 − 13 = 1'), feedback: q('13 giờ mới là 1 giờ chiều. 14 hơn 12 là 2, nên là 2 giờ chiều.', '13 is 1 p.m. 14 is 2 more than 12, so it is 2 p.m.') }
+              { text: q('1 giờ 20 phút chiều, vì 14 − 13 = 1', '1:20 p.m., because 14 − 13 = 1'), feedback: q('13 giờ mới là 1 giờ chiều. 14 hơn 12 là 2, nên 14 giờ là 2 giờ chiều.', '13 is 1 p.m. 14 is 2 more than 12, so it is 2 p.m.') }
             ],
-            explain: q('Giờ lớn hơn 12: trừ 12 để đọc trên đồng hồ kim.', 'For hours above 12: take away 12 to read it on an analogue clock.') },
+            explain: q('Giờ lớn hơn 12 thì con trừ 12 để đọc trên đồng hồ kim.', 'For hours above 12: take away 12 to read it on an analogue clock.') },
 
           { id: 'a-feb', type: 'mcq', kind: 'connect',
             prompt: q('Ngày 1 tháng 2 là Thứ Hai. Năm đó tháng 2 có 28 ngày. Ngày 1 tháng 3 là thứ mấy?', 'February 1 is a Monday. That year February has 28 days. What day is March 1?'),
@@ -568,7 +568,7 @@
               { text: q('Thứ Ba, vì sang tháng thì thêm 1 thứ', 'Tuesday, because a new month adds one weekday'), feedback: q('Sang tháng mới không tự thêm 1 thứ. Đếm ngày: 28 ngày là đủ 4 tuần.', 'A new month does not add a weekday by itself. Count days: 28 days is exactly 4 weeks.') },
               { text: q('Chủ nhật, vì tháng hết ngày 28', 'Sunday, because the month ends on the 28th'), feedback: q('Ngày 28 tháng 2 đúng là Chủ nhật. Nhưng ngày 1 tháng 3 là ngày kế tiếp, tức Thứ Hai.', 'February 28 is a Sunday. But March 1 is the next day.') }
             ],
-            explain: q('Tháng 28 ngày đúng 4 tuần, nên ngày 1 tháng sau cùng thứ với ngày 1 tháng này.', 'A 28-day month is exactly 4 weeks, so the 1st of next month is the same weekday as the 1st of this month.') }
+            explain: q('Tháng có 28 ngày là đúng 4 tuần, nên ngày 1 tháng sau cùng thứ với ngày 1 tháng này.', 'A 28-day month is exactly 4 weeks, so the 1st of next month is the same weekday as the 1st of this month.') }
         ],
         mission: q('Sáng mai, con ghi giờ thức dậy và giờ ra khỏi nhà đi học. Tính xem cách nhau mấy phút, rồi nhờ bố mẹ kiểm lại trên đồng hồ kim. Lúc nửa giờ, nhìn kim ngắn: nó nằm giữa hai số nào?', 'Tomorrow morning, write down when you wake up and when you leave for school. Work out how many minutes that is, then ask a parent to check on a real clock with hands. At half past, look at the short hand: which two numbers is it between?')
       },
@@ -578,7 +578,7 @@
           { id: 'hands', front: q('Kim nào chỉ giờ, kim nào chỉ phút?', 'Which hand shows hours and which shows minutes?'),
             back: q('Kim ngắn chỉ giờ. Kim dài chỉ phút.', 'The short hand shows hours. The long hand shows minutes.') },
           { id: 'five', front: q('Vì sao mỗi số trên đồng hồ cách nhau 5 phút?', 'Why is each number on the clock 5 minutes apart?'),
-            back: q('Một vòng là 60 phút, chia cho 12 số: 60 : 12 = 5. Mỗi vạch nhỏ là 1 phút.', 'One turn is 60 minutes, split by 12 numbers: 60 ÷ 12 = 5. Each small tick is 1 minute.') },
+            back: q('Một vòng là 60 phút. Chia cho 12 số, ta có 60 : 12 = 5. Mỗi vạch nhỏ là 1 phút.', 'One turn is 60 minutes, split by 12 numbers: 60 ÷ 12 = 5. Each small tick is 1 minute.') },
           { id: 'myth-five', front: q('Kim dài chỉ số 5 là mấy phút?', 'The long hand points to 5. How many minutes?'),
             back: q('25 phút, vì 5 × 5 = 25. Mỗi số là 5 phút, không phải 1 phút.', '25 minutes, because 5 × 5 = 25. Each number is 5 minutes, not 1 minute.') },
           { id: 'hour-hand', front: q('Lúc 6 giờ 30, kim ngắn nằm ở đâu? Vì sao?', 'At 6:30, where is the short hand? Why?'),
@@ -587,9 +587,9 @@
           { id: 'pm', front: q('2 giờ chiều là mấy giờ kiểu 24 giờ? Vì sao?', 'What is 2 p.m. in the 24-hour style? Why?'),
             back: q('14 giờ. Một ngày có 24 giờ, nên buổi chiều và tối ta cộng 12.', '14. A day has 24 hours, so in the afternoon and evening we add 12.') },
           { id: 'jump', front: q('Làm sao tính từ 7 giờ 15 đến 7 giờ 50?', 'How do you work out 7:15 to 7:50?'),
-            back: q('Nhảy mốc: 15 lên 30 là 15 phút, 30 lên 50 là 20 phút. Tổng 35 phút.', 'Jump: 15 up to 30 is 15 minutes, 30 up to 50 is 20 minutes. Total 35 minutes.'),
+            back: q('Con nhảy theo mốc. Từ 15 lên 30 là 15 phút, từ 30 lên 50 là 20 phút. Tổng cộng là 35 phút.', 'Jump: 15 up to 30 is 15 minutes, 30 up to 50 is 20 minutes. Total 35 minutes.'),
             figure: { svg: figJump, alt: q('Đường thời gian: nhảy 15 phút rồi 20 phút, tổng 35 phút.', 'A timeline: jump 15 minutes then 20 minutes, 35 minutes in all.') } },
-          { id: 'week', front: q('Hôm nay Thứ Hai. 10 ngày nữa là thứ mấy? Làm sao?', 'Today is Monday. What day in 10 days? How?'),
+          { id: 'week', front: q('Hôm nay Thứ Hai. 10 ngày nữa là thứ mấy? Con tính thế nào?', 'Today is Monday. What day in 10 days? How?'),
             back: q('10 : 7 = 1 dư 3. Thứ Hai đi thêm 3 ngày là Thứ Năm.', '10 ÷ 7 = 1 remainder 3. Three days after Monday is Thursday.') },
           { id: 'month', front: q('Tháng nào có 30 ngày? Tháng nào 31 ngày? Tháng 2 thì sao?', 'Which months have 30 days? Which 31? What about February?'),
             back: q('Tháng 4, 6, 9, 11 có 30 ngày. Tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày. Tháng 2 có 28 hoặc 29 ngày.', 'Months 4, 6, 9, 11 have 30 days. Months 1, 3, 5, 7, 8, 10, 12 have 31. February has 28 or 29.') }

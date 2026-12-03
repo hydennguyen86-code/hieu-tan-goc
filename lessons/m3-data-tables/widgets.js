@@ -201,7 +201,7 @@
         ctx.done(tray === 0 ? 'tally-morning' : 'tally-afternoon');
       } else {
         tallyMsg.appendChild(bi({ vi: 'Đã đếm ' + done + ' trên ' + TRAYS[tray].length + ' quả. Bấm từng quả để kẻ một vạch.', en: 'Counted ' + done + ' of ' + TRAYS[tray].length + ' fruits. Tap each fruit to add one mark.' }, 'p'));
-        if (c.apple === 5 || c.banana === 5 || c.orange === 5) tallyMsg.appendChild(bi({ vi: 'Vạch thứ năm gạch chéo qua bốn vạch: đếm theo nhóm năm cho nhanh.', en: 'The fifth mark crosses the four: count in fives to go faster.' }, 'p'));
+        if (c.apple === 5 || c.banana === 5 || c.orange === 5) tallyMsg.appendChild(bi({ vi: 'Vạch thứ năm gạch chéo qua bốn vạch, để con đếm theo nhóm năm cho nhanh.', en: 'The fifth mark crosses the four: count in fives to go faster.' }, 'p'));
       }
     }
 

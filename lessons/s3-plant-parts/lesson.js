@@ -292,8 +292,8 @@
           '**Game 1:** put the 5 parts in the right places. **Game 2:** two bean plants. Plant A always gets everything. You change **one thing** for plant B, then skip day by day.'),
         widget: 's3-plant-parts/plant-lab',
         tasks: [
-          { id: 'build', auto: true, text: q('Trò 1: ghép đủ rễ, thân, lá, hoa, quả. Đọc việc của từng bộ phận.', 'Game 1: place the root, stem, leaf, flower and fruit. Read what each part does.') },
-          { id: 'dry', auto: true, text: q('Trò 2: chọn “Không tưới” cho cây B. Qua 3 ngày trở lên. Cây B thế nào?', 'Game 2: choose “No water” for plant B. Go to day 3 or later. What happens to B?') },
+          { id: 'build', auto: true, text: q('Ở trò 1, con ghép đủ rễ, thân, lá, hoa, quả. Đọc việc của từng bộ phận.', 'Game 1: place the root, stem, leaf, flower and fruit. Read what each part does.') },
+          { id: 'dry', auto: true, text: q('Ở trò 2, chọn “Không tưới” cho cây B. Cho qua 3 ngày trở lên. Cây B thế nào?', 'Game 2: choose “No water” for plant B. Go to day 3 or later. What happens to B?') },
           { id: 'dark', auto: true, text: q('Cho B nước lại, rồi chọn “Trong tối”. Qua 7 ngày. Cây nào cao hơn? Lá màu gì?', 'Give B water again, then choose “Dark”. Go to day 7. Which plant is taller? What colour are the leaves?') },
           { id: 'minerals', auto: true, text: q('Cho B nắng lại, rồi chọn “Cát thiếu khoáng”. Ngày 3 có khác không? Ngày 10 thì sao?', 'Give B light again, then choose “Poor sand”. Is it different on day 3? And on day 10?') },
           { id: 'too-much', auto: true, text: q('Thử “Ngập úng” hoặc “Quá nhiều phân”. Qua 5 ngày. Nhiều quá có tốt không?', 'Try “Flooded” or “Too much fertiliser”. Go to day 5. Is more always better?') }
@@ -427,14 +427,14 @@
               { text: q('Thân dẫn nước lên', 'The stem carries it up') },
               { text: q('Lá dùng nước làm thức ăn', 'Leaves use it to make food') }
             ],
-            wrongFeedback: q('Nghĩ xem: nước bắt đầu ở đâu? Ai hút nó vào? Ai đưa nó lên?', 'Think: where does the water start? Who takes it in? Who carries it up?'),
+            wrongFeedback: q('Con nghĩ xem, nước bắt đầu ở đâu? Ai hút nó vào? Ai đưa nó lên?', 'Think: where does the water start? Who takes it in? Who carries it up?'),
             explain: q('Đất, rễ, thân, lá. Nước luôn vào cây qua rễ trước.', 'Soil, root, stem, leaf. Water enters the plant through the roots first.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Tí nói: “Cây trong tối cao hơn. Vậy cây không cần ánh sáng.” Tí sai ở đâu?', 'Ti says: “The plant in the dark is taller. So plants do not need light.” What is wrong?'),
             options: [
-              { text: q('Cao hơn nhưng yếu, rồi sẽ chết', 'Taller but weak, and it will die'), correct: true, feedback: q('Đúng. Cây vươn dài để tìm ánh sáng. Lá vàng, không làm được thức ăn.', 'Yes. The plant stretches to find light. Its leaves are yellow and cannot make food.') },
-              { text: q('Tí đúng, cây cao hơn là khoẻ hơn', 'Ti is right, taller means healthier'), feedback: q('Nhìn lại cây B ở trò 2: cao nhưng thân mảnh, lá vàng. Đến ngày 14 nó rũ xuống.', 'Look again at plant B in game 2: tall, but thin with yellow leaves. By day 14 it flops over.') },
+              { text: q('Cao hơn nhưng yếu, rồi sẽ chết', 'Taller but weak, and it will die'), correct: true, feedback: q('Đúng. Cây vươn dài để tìm ánh sáng. Lá vàng nên không làm được thức ăn.', 'Yes. The plant stretches to find light. Its leaves are yellow and cannot make food.') },
+              { text: q('Tí đúng, cây cao hơn là khoẻ hơn', 'Ti is right, taller means healthier'), feedback: q('Con nhìn lại cây B ở trò 2. Nó cao nhưng thân mảnh, lá vàng, và đến ngày 14 thì rũ xuống.', 'Look again at plant B in game 2: tall, but thin with yellow leaves. By day 14 it flops over.') },
               { text: q('Cây trong tối thật ra thấp hơn', 'The plant in the dark is really shorter'), feedback: q('Cây trong tối đúng là cao hơn. Thước đo ở trò 2 cho thấy điều đó. Cái sai nằm ở chỗ khác.', 'The plant in the dark really is taller. The ruler in game 2 shows it. The mistake is somewhere else.') }
             ],
             explain: q('Phải xem cả màu lá và độ chắc của thân, không chỉ chiều cao.', 'Look at leaf colour and how strong the stem is, not only the height.') },
@@ -478,7 +478,7 @@
               { text: q('Cây đậu xanh', 'Mung bean'), bucket: 'tap', feedback: q('Cây đậu con có một rễ chính, mọc ra nhiều rễ con.', 'A young bean plant has one main root with many side roots.') },
               { text: q('Cây cải', 'Mustard greens'), bucket: 'tap', feedback: q('Cây cải có một rễ chính ở giữa.', 'Mustard greens have one main root in the middle.') }
             ],
-            explain: q('Rễ cọc: một rễ to và nhiều rễ con. Rễ chùm: nhiều rễ nhỏ gần bằng nhau.', 'Taproot: one big root with small ones. Fibrous: many thin roots of about the same size.') }
+            explain: q('Rễ cọc có một rễ to và nhiều rễ con. Rễ chùm có nhiều rễ nhỏ gần bằng nhau.', 'Taproot: one big root with small ones. Fibrous: many thin roots of about the same size.') }
         ]
       },
 
@@ -499,7 +499,7 @@
             prompt: q('Ruộng chú Tư trồng nhiều vụ mà không bón phân. Lúa còi, lá vàng, dù đủ nước, đủ nắng. Chú nên làm gì?', 'Uncle Tu has grown many crops without fertiliser. The rice is small and yellow, with enough water and sun. What should he do?'),
             options: [
               { text: q('Bón phân vừa đủ, đúng loại lúa cần', 'Add the right fertiliser, just enough'), correct: true, feedback: q('Đúng. Các vụ lúa trước đã lấy đi chất khoáng. Bón phân đúng cách để bổ sung lại.', 'Yes. Earlier crops took minerals out of the soil. The right fertiliser puts them back.') },
-              { text: q('Bón gấp ba lần cho lúa mau xanh', 'Use three times as much so it greens fast'), feedback: q('Nhiều quá sẽ hại rễ, như cây B ở trò 2. Còn phí tiền và làm bẩn nước kênh.', 'Too much hurts the roots, like plant B in game 2. It also wastes money and dirties the canal water.') },
+              { text: q('Bón gấp ba lần cho lúa mau xanh', 'Use three times as much so it greens fast'), feedback: q('Nhiều quá sẽ hại rễ, như cây B ở trò 2. Như vậy còn tốn tiền và làm bẩn nước kênh.', 'Too much hurts the roots, like plant B in game 2. It also wastes money and dirties the canal water.') },
               { text: q('Không cần bón, vì cây tự ăn đất', 'No need, the plants eat the soil'), feedback: q('Cây không ăn đất. Đất ruộng đã nghèo chất khoáng sau nhiều vụ.', 'Plants do not eat soil. After many crops the field is low in minerals.') }
             ],
             explain: q('Cây cần đủ chất khoáng. Bón phân vừa đủ, đúng loại để bổ sung cho đất.', 'Plants need enough minerals. Add the right fertiliser, in the right amount, to refill the soil.') },
@@ -511,7 +511,7 @@
               { text: q('Đưa cây ra chỗ có ánh sáng', 'Move it to a place with light'), correct: true, feedback: q('Đúng. Thân dài, lá nhạt là dấu hiệu thiếu ánh sáng, như cây B trong tối.', 'Yes. A long stem and pale leaves show it lacks light, like plant B in the dark.') },
               { text: q('Tưới thêm nước mỗi ngày hai lần', 'Water it twice a day'), feedback: q('Nước đủ rồi mà cây vẫn vàng. Tưới nhiều còn làm rễ thiếu không khí.', 'It already has water and is still pale. Extra water can leave the roots short of air.') }
             ],
-            explain: q('Nhìn dấu hiệu để đoán cây thiếu gì: thân dài, lá nhạt là thiếu ánh sáng.', 'Read the signs to tell what is missing: a long stem and pale leaves mean too little light.') },
+            explain: q('Nhìn dấu hiệu để đoán cây thiếu gì. Thân dài, lá nhạt là thiếu ánh sáng.', 'Read the signs to tell what is missing: a long stem and pale leaves mean too little light.') },
 
           { id: 'a-eat', type: 'classify', kind: 'real-world',
             prompt: q('Ở chợ, món này là bộ phận nào của cây?', 'At the market, which part of the plant is this food?'),
@@ -542,13 +542,13 @@
           { id: 'needs', front: q('Cây cần những gì để sống?', 'What does a plant need to live?'),
             back: q('Nước, ánh sáng, không khí và chất khoáng. Thiếu một thứ, cây yếu đi.', 'Water, light, air and minerals. Without one of them, it gets weak.') },
           { id: 'dark-tall', front: q('Cây trong tối cao hơn. Vì sao nó không khoẻ hơn?', 'The plant in the dark is taller. Why is it not healthier?'),
-            back: q('Nó vươn dài để tìm ánh sáng, dùng hết thức ăn trong hạt. Lá vàng, không làm được thức ăn mới.', 'It stretches to find light and uses up the food in the seed. Its yellow leaves cannot make new food.') },
+            back: q('Nó vươn dài để tìm ánh sáng, dùng hết thức ăn trong hạt. Lá vàng nên không làm được thức ăn mới.', 'It stretches to find light and uses up the food in the seed. Its yellow leaves cannot make new food.') },
           { id: 'no-soil', front: q('Cây có ăn đất không? Làm sao biết?', 'Do plants eat soil? How do we know?'),
             back: q('Không. Cây lớn nhiều mà đất trong chậu gần như không vơi. Thức ăn do lá làm.', 'No. A plant grows a lot, but the soil in its pot hardly goes down. Leaves make the food.') },
           { id: 'fertiliser', front: q('Vì sao người trồng lúa bón phân? Bón bao nhiêu?', 'Why do rice farmers add fertiliser? How much?'),
-            back: q('Để bổ sung chất khoáng mà các vụ lúa đã lấy đi. Bón vừa đủ, đúng loại; nhiều quá hại rễ.', 'To put back the minerals that earlier crops took away. Just enough, of the right kind; too much hurts the roots.') },
+            back: q('Để bổ sung chất khoáng mà các vụ lúa đã lấy đi. Bón vừa đủ, đúng loại. Nhiều quá thì hại rễ.', 'To put back the minerals that earlier crops took away. Just enough, of the right kind; too much hurts the roots.') },
           { id: 'flood', front: q('Tưới thật nhiều có tốt cho cây không?', 'Is lots of water always good for a plant?'),
-            back: q('Không. Đất ngập lâu, rễ thiếu không khí sẽ thối, lá vàng.', 'No. If the soil stays flooded, the roots lack air and rot, and the leaves turn yellow.') },
+            back: q('Không. Đất ngập lâu thì rễ thiếu không khí và thối, lá vàng.', 'No. If the soil stays flooded, the roots lack air and rot, and the leaves turn yellow.') },
           { id: 'fair-test', front: q('Làm thí nghiệm với cây, vì sao chỉ đổi một thứ?', 'In a plant test, why change only one thing?'),
             back: q('Để biết chắc thứ nào làm cây thay đổi. Đổi hai thứ thì không biết do cái nào.', 'So we know for sure what made the change. Change two, and we cannot tell which.') },
           { id: 'day-night', front: q('Ban đêm lá có làm thức ăn không? Vì sao?', 'Do leaves make food at night? Why?'),

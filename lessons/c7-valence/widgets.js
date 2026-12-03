@@ -69,7 +69,7 @@
       '.vh-result.ok{background:#dcfce7;border:2px solid #16a34a}.vh-result.part{background:#fef9c3;border:2px solid #ca8a04}.vh-result.no{background:#f1f5f9;border:2px solid #cbd5e1}' +
       '.vh-formula{font-size:1.6rem;letter-spacing:.02em}');
 
-    var svg = S.create(W, H, { alt: { vi: 'Mô hình tay nắm tay: hàng trên là nguyên tử thứ nhất, hàng dưới là nguyên tử thứ hai, mỗi nguyên tử có số tay bằng hoá trị, các tay được nối với nhau', en: 'Hands model: top row holds the first element, bottom row the second; each atom has as many hands as its valence, and hands are joined in pairs' } });
+    var svg = S.create(W, H, { alt: { vi: 'Mô hình tay nắm tay. Hàng trên là nguyên tử thứ nhất, hàng dưới là nguyên tử thứ hai. Mỗi nguyên tử có số tay bằng hoá trị, và các tay nắm lấy nhau từng đôi một', en: 'Hands model: top row holds the first element, bottom row the second; each atom has as many hands as its valence, and hands are joined in pairs' } });
     var g = el('g');
     svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#f8fafc', rx: 12 }));
     svg.appendChild(g);
@@ -175,17 +175,17 @@
       if (!k.balanced) {
         result.className = 'vh-result no';
         var who = k.freeA ? A : Bs;
-        result.appendChild(bi({ vi: 'Chưa thành hợp chất: còn ' + (k.freeA || k.freeB) + ' tay của ' + who + ' chưa có ai nắm. Thêm hoặc bớt nguyên tử cho tới khi không còn tay nào thừa.',
+        result.appendChild(bi({ vi: 'Chưa thành hợp chất vì còn ' + (k.freeA || k.freeB) + ' tay của ' + who + ' chưa có ai nắm. Con thêm hoặc bớt nguyên tử cho tới khi không còn tay nào thừa.',
           en: 'Not a compound yet: ' + (k.freeA || k.freeB) + ' hand' + ((k.freeA || k.freeB) > 1 ? 's' : '') + ' of ' + who + ' still free. Add or remove atoms until no hand is left free.' }));
       } else if (k.minimal) {
         result.className = 'vh-result ok';
         result.appendChild(h('div.vh-formula', { 'data-role': 'formula', text: f }));
-        result.appendChild(bi({ vi: 'Mô hình cân bằng tay: không còn tay thừa, thành hợp chất ' + f + '. Kiểm tra: ' + model.roman(o.vA) + ' × ' + x + ' = ' + model.roman(o.vB) + ' × ' + y + ' = ' + k.a + '.',
+        result.appendChild(bi({ vi: 'Không còn tay nào thừa, nên thành hợp chất ' + f + '. Kiểm tra: ' + model.roman(o.vA) + ' × ' + x + ' = ' + model.roman(o.vB) + ' × ' + y + ' = ' + k.a + '.',
           en: 'Hand-balancing model: no free hands, the compound ' + f + ' is formed. Check: ' + model.roman(o.vA) + ' x ' + x + ' = ' + model.roman(o.vB) + ' x ' + y + ' = ' + k.a + '.' }));
       } else {
         result.className = 'vh-result part';
         result.appendChild(h('div.vh-formula', { 'data-role': 'formula', text: f }));
-        result.appendChild(bi({ vi: 'Không còn tay thừa, nhưng ' + x + ' ' + A + ' và ' + y + ' ' + Bs + ' chỉ là ' + k.multiple + ' nhóm ' + f + ' đặt cạnh nhau. Công thức viết theo tỉ lệ tối giản: ' + f + ', không viết ' + model.formula(A, x, Bs, y) + '.',
+        result.appendChild(bi({ vi: 'Không còn tay thừa, nhưng ' + x + ' ' + A + ' và ' + y + ' ' + Bs + ' chỉ là ' + k.multiple + ' nhóm ' + f + ' đặt cạnh nhau. Công thức phải viết theo tỉ lệ tối giản là ' + f + ', chứ không viết ' + model.formula(A, x, Bs, y) + '.',
           en: 'No free hands, but ' + x + ' ' + A + ' and ' + y + ' ' + Bs + ' are just ' + k.multiple + ' units of ' + f + ' side by side. The formula uses the simplest ratio: ' + f + ', not ' + model.formula(A, x, Bs, y) + '.' }));
       }
       if (k.balanced) {

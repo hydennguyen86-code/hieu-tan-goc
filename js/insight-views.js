@@ -15,7 +15,7 @@
     apply:   { vi: 'Làm các nhiệm vụ "Thử ở nhà" và kể cho bố mẹ nghe con thấy gì.', en: 'Do the "Try it at home" missions and tell your parents what you saw.' },
     visual:  { vi: 'Với câu có hình, hãy chỉ tay vào hình và đọc từng nhãn trước khi đọc đáp án.', en: 'For picture questions, point at the figure and read every label before the choices.' },
     compute: { vi: 'Viết phép tính và đơn vị ra giấy nháp, đừng nhẩm vội.', en: 'Write the calculation and the units on paper; do not rush it in your head.' },
-    care:    { vi: 'Đọc hết câu hỏi rồi mới bấm; khi sai, đọc kĩ phần phân tích.', en: 'Read the whole question before clicking; when wrong, read the analysis carefully.' }
+    care:    { vi: 'Con đọc hết câu hỏi rồi mới bấm. Khi làm sai, con đọc kĩ phần phân tích.', en: 'Read the whole question before clicking; when wrong, read the analysis carefully.' }
   };
 
   /** Radar chart. series = [{ label, color, data: KL.guard.radar(...) }] */

@@ -194,7 +194,7 @@
     var readout = h('div.wk-readout');
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
     var guessBox = h('div.sp-guess.wk-group', { 'data-role': 'guess' }, [
-      bi({ vi: 'Chỉ nhìn đồ thị: ai chạy nhanh hơn?', en: 'Looking only at the graph: who runs faster?' }, 'span', 'wk-label'),
+      bi({ vi: 'Chỉ nhìn đồ thị, ai chạy nhanh hơn?', en: 'Looking only at the graph: who runs faster?' }, 'span', 'wk-label'),
       h('div.wk-seg', null, ['a', 'b'].map(function (id) {
         return h('button', { type: 'button', 'data-value': id, onclick: function () { guess(id); } }, bi(RUN[id].name));
       }))
@@ -202,7 +202,7 @@
     var btns = h('div.sp-btns', null, [
       h('button.wk-btn', { type: 'button', 'data-role': 'run', onclick: function () { start(); } }, bi({ vi: 'Chạy!', en: 'Run!' })),
       h('button.wk-btn', { type: 'button', 'data-role': 'reset', onclick: function () { reset(); } }, bi({ vi: 'Về vạch xuất phát', en: 'Back to start' })),
-      h('button.wk-btn', { type: 'button', 'data-role': 'mystery', onclick: function () { enterMystery(); } }, bi({ vi: 'Đố vui: giấu tốc độ', en: 'Puzzle: hide the speeds' }))
+      h('button.wk-btn', { type: 'button', 'data-role': 'mystery', onclick: function () { enterMystery(); } }, bi({ vi: 'Đố vui (giấu tốc độ)', en: 'Puzzle: hide the speeds' }))
     ]);
 
     host.appendChild(svg); host.appendChild(btns); host.appendChild(readout); host.appendChild(msg); host.appendChild(guessBox);
@@ -245,11 +245,11 @@
       var m = mystery, right = model.faster(m.a, m.b);
       if (id === right) {
         guessed = true; render();
-        setMsg({ vi: 'Đúng! Đường của ' + RUN[id].name.vi + ' dốc hơn: mỗi giây lên cao hơn, tức là đi được nhiều mét hơn. Tốc độ thật: A ' + m.a.v + ' m/s, B ' + m.b.v + ' m/s.',
+        setMsg({ vi: 'Đúng! Đường của ' + RUN[id].name.vi + ' dốc hơn, nên mỗi giây lên cao hơn, tức là đi được nhiều mét hơn. Tốc độ thật là A ' + m.a.v + ' m/s, B ' + m.b.v + ' m/s.',
           en: 'Right! ' + RUN[id].name.en + '\'s line is steeper: it climbs more each second, so it covers more metres. Real speeds: A ' + m.a.v + ' m/s, B ' + m.b.v + ' m/s.' });
         ctx.done('read');
       } else {
-        setMsg({ vi: 'Chưa đúng. Đừng nhìn đường nào nằm cao hơn hay về đích trước: bạn xuất phát sớm có thể ở cao hơn dù chậm hơn. Hãy so độ DỐC của hai đoạn đang đi.',
+        setMsg({ vi: 'Chưa đúng. Con đừng nhìn đường nào nằm cao hơn hay về đích trước, vì bạn xuất phát sớm có thể ở cao hơn dù chậm hơn. Hãy so độ dốc của hai đoạn đang đi.',
           en: 'Not quite. Do not look at which line is higher or which finishes first: an early starter can be higher yet slower. Compare how STEEP the moving parts are.' });
       }
     }
@@ -296,15 +296,15 @@
       }
       function avg(id, r, f) {
         var av = model.runAverage(r);
-        return { vi: id + ' về đích ở giây ' + num(f, 2).vi + '; tốc độ trung bình ' + num(av, 2).vi + ' m/s (' + num(model.toKmh(av), 1).vi + ' km/h)',
+        return { vi: id + ' về đích ở giây ' + num(f, 2).vi + ', tốc độ trung bình ' + num(av, 2).vi + ' m/s (' + num(model.toKmh(av), 1).vi + ' km/h)',
           en: id + ' finished at ' + num(f, 2).en + ' s; average speed ' + num(av, 2).en + ' m/s (' + num(model.toKmh(av), 1).en + ' km/h)' };
       }
       var A = avg('A', a, fa), B = avg('B', b, fb), note;
       if (model.sameFinish(a, b) && a.delay !== b.delay) {
         ctx.done('tie');
-        note = { vi: ' Về đích CÙNG LÚC dù xuất phát lệch nhau! Tính từ lúc mỗi bạn xuất phát, bạn xuất phát muộn có tốc độ trung bình lớn hơn (bạn kia có thể đã nghỉ giữa đường).', en: ' They finished TOGETHER despite different starts! Counting from each runner\'s own start, the later starter has the higher average speed (the other may have rested on the way).' };
+        note = { vi: ' Hai bạn về đích cùng lúc dù xuất phát lệch nhau! Nếu tính từ lúc mỗi bạn xuất phát, bạn xuất phát muộn có tốc độ trung bình lớn hơn (bạn kia có thể đã nghỉ giữa đường).', en: ' They finished TOGETHER despite different starts! Counting from each runner\'s own start, the later starter has the higher average speed (the other may have rested on the way).' };
       } else if (a.delay !== b.delay) {
-        note = { vi: ' Chưa cùng lúc: thử đổi tốc độ của một bạn.', en: ' Not together yet: try changing one runner\'s speed.' };
+        note = { vi: ' Chưa về đích cùng lúc, con thử đổi tốc độ của một bạn.', en: ' Not together yet: try changing one runner\'s speed.' };
       } else note = { vi: '', en: '' };
       setMsg({ vi: A.vi + '. ' + B.vi + '.' + note.vi, en: A.en + '. ' + B.en + '.' + note.en });
     }
@@ -317,7 +317,7 @@
           ['a', 'b'].forEach(function (id) {
             var r = R[id];
             if (r.rest && model.speedAt(r, simT) === 0 && simT > r.delay && model.position(r, simT) === REST_AT && !mystery) {
-              setMsg({ vi: RUN[id].name.vi + ' đang nghỉ: quãng đường không tăng nên đồ thị đi ngang.', en: RUN[id].name.en + ' is resting: the distance does not grow, so the graph runs flat.' });
+              setMsg({ vi: RUN[id].name.vi + ' đang nghỉ, quãng đường không tăng nên đồ thị đi ngang.', en: RUN[id].name.en + ' is resting: the distance does not grow, so the graph runs flat.' });
             }
           });
         }

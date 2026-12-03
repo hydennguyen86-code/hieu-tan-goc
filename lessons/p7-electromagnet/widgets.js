@@ -83,7 +83,7 @@
     var msg = h('div.wk-msg', { 'data-role': 'msg', 'aria-live': 'polite' });
     var hot = h('div.em-hot', { 'data-role': 'hot', 'aria-live': 'assertive' });
     hot.style.display = 'none';
-    hot.appendChild(bi({ vi: 'Pin đang nóng dần. Ngắt công tắc ngay: ở thí nghiệm thật, chỉ đóng mạch vài giây mỗi lần.', en: 'The cell is heating up. Open the switch now: in a real experiment, close the circuit only for a few seconds at a time.' }));
+    hot.appendChild(bi({ vi: 'Pin đang nóng dần. Con ngắt công tắc ngay nhé, vì ở thí nghiệm thật chỉ được đóng mạch vài giây mỗi lần.', en: 'The cell is heating up. Open the switch now: in a real experiment, close the circuit only for a few seconds at a time.' }));
 
     function rng(role, min, max, step, val, label, fn) {
       var inp = h('input.wk-range', { type: 'range', min: min, max: max, step: step, value: val, 'data-role': role, 'aria-label': KL.i18n.plain(label) });
@@ -273,14 +273,14 @@
       KL.ui.clear(status);
       status.appendChild(bi(!st.on
         ? (coil
-            ? { vi: 'Công tắc ngắt: dòng điện bằng 0, lõi sắt non mất gần hết từ tính nên kẹp giấy rơi xuống, kim la bàn về hướng Bắc.',
+            ? { vi: 'Công tắc ngắt nên dòng điện bằng 0, lõi sắt non mất gần hết từ tính, kẹp giấy rơi xuống và kim la bàn về hướng Bắc.',
                 en: 'Switch open: the current is zero, the soft iron loses almost all its magnetism so the clips fall and the compass returns to north.' }
-            : { vi: 'Công tắc ngắt: không có dòng điện, kim la bàn chỉ hướng Bắc. Hãy đóng công tắc rồi nhìn kim.',
+            : { vi: 'Công tắc ngắt nên không có dòng điện, kim la bàn chỉ hướng Bắc. Hãy đóng công tắc rồi nhìn kim.',
                 en: 'Switch open: no current, the compass points north. Close the switch and watch the needle.' })
         : (coil
             ? { vi: 'Đầu phải ống dây là cực ' + poles.right + ', đầu trái là cực ' + poles.left + '. Đổi chiều pin thì hai cực đổi chỗ và kim lệch về phía ngược lại.',
                 en: 'The right end of the coil is pole ' + poles.right + ', the left end is pole ' + poles.left + '. Reverse the battery and the poles swap and the needle turns the other way.' }
-            : { vi: 'Có dòng điện trong dây thẳng: kim la bàn lệch khỏi hướng Bắc. Đổi chiều pin thì kim lệch về phía ngược lại.',
+            : { vi: 'Có dòng điện trong dây thẳng nên kim la bàn lệch khỏi hướng Bắc. Đổi chiều pin thì kim lệch về phía ngược lại.',
                 en: 'A current in a straight wire: the compass needle turns away from north. Reverse the battery and it turns the other way.' })));
       KL.ui.clear(msg);
       msg.style.display = 'none';

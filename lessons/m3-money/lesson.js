@@ -207,9 +207,9 @@
         intro: q('Đây là quầy hàng của con. Bấm tờ tiền trong ví để trả. Có hai chế độ: **Quầy hàng** và **Đổi tiền**. Giá chỉ là ví dụ.', 'This is your shop counter. Tap notes in your wallet to pay. There are two views: **Shop** and **Exchange**. The prices are only examples.'),
         widget: 'm3-money/shop',
         tasks: [
-          { id: 'fewest', auto: true, text: q('Chọn “Hộp bút màu” (35 000 đồng). Trả đúng 35 000 bằng ÍT tờ nhất. Con cần mấy tờ?', 'Choose “Box of colour pencils” (35,000 dong). Pay exactly 35,000 with the FEWEST notes. How many do you need?') },
-          { id: 'two-ways', auto: true, text: q('Chọn một món. Trả đúng giá bằng hai cách KHÁC nhau. Cách nào ít tờ hơn?', 'Choose any item. Pay the exact price in two DIFFERENT ways. Which way uses fewer notes?') },
-          { id: 'change', auto: true, text: q('Chọn “Bánh mì và vở” (27 000 đồng). Đưa một tờ 50 000. Tiền thối là bao nhiêu? Quầy trả lại những tờ nào?', 'Choose “Bread roll and notebook” (27,000 dong). Hand over one 50,000 note. How much is the change? Which notes does the shop give back?') },
+          { id: 'fewest', auto: true, text: q('Chọn “Hộp bút màu” (35 000 đồng). Trả đúng 35 000 đồng bằng ít tờ nhất. Con cần mấy tờ?', 'Choose “Box of colour pencils” (35,000 dong). Pay exactly 35,000 with the FEWEST notes. How many do you need?') },
+          { id: 'two-ways', auto: true, text: q('Chọn một món. Trả đúng giá bằng hai cách khác nhau. Cách nào ít tờ hơn?', 'Choose any item. Pay the exact price in two DIFFERENT ways. Which way uses fewer notes?') },
+          { id: 'change', auto: true, text: q('Chọn “Bánh mì và vở” (27 000 đồng). Đưa một tờ 50 000 đồng. Tiền thối là bao nhiêu? Quầy trả lại con những tờ nào?', 'Choose “Bread roll and notebook” (27,000 dong). Hand over one 50,000 note. How much is the change? Which notes does the shop give back?') },
           { id: 'exchange', auto: true, text: q('Chuyển sang “Đổi tiền”. Đổi tờ 10 000 ra tờ 1 000, rồi đổi tờ 50 000 ra tờ 10 000. Mỗi lần được mấy tờ?', 'Switch to “Exchange”. Swap a 10,000 note for 1,000 notes, then a 50,000 note for 10,000 notes. How many notes each time?') }
         ]
       },
@@ -269,7 +269,7 @@
           ] },
           { type: 'figure', svg: figChange,
             alt: q('Món 27 000 đồng, con đưa tờ 50 000, nhận lại 20 000, 2 000 và 1 000. 50 000 − 27 000 = 23 000. Kiểm tra: 27 000 + 23 000 = 50 000.', 'An item costs 27,000 dong, you give a 50,000 note and get back 20,000, 2,000 and 1,000. 50,000 − 27,000 = 23,000. Check: 27,000 + 23,000 = 50,000.'),
-            caption: q('Đưa 50 000 cho món 27 000: thối 23 000.', 'Give 50,000 for 27,000: change is 23,000.') },
+            caption: q('Đưa 50 000 đồng cho món 27 000 đồng thì được thối 23 000 đồng.', 'Give 50,000 for 27,000: change is 23,000.') },
           { type: 'check', question: { id: 'c-change', type: 'numeric',
             prompt: q('Con mua hộp sữa 8 000 đồng, đưa tờ 10 000. Tiền thối là bao nhiêu đồng?', 'You buy a carton of milk for 8,000 dong and hand over a 10,000 note. How many dong is the change?'),
             figure: { svg: picMilk, alt: q('Hộp sữa giá 8 000 và tờ 10 000 con đưa.', 'A carton of milk at 8,000 and the 10,000 note you give.') },
@@ -307,7 +307,7 @@
       practice: {
         questions: [
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: q('Xếp các cách này theo số tiền từ ÍT đến NHIỀU:', 'Put these in order of money, LEAST first:'),
+            prompt: q('Con hãy xếp các cách này theo số tiền, từ ít nhất đến nhiều nhất.', 'Put these in order of money, LEAST first:'),
             items: [
               { text: q('1 tờ 5 000', 'one 5,000 note') },
               { text: q('4 tờ 2 000', 'four 2,000 notes') },
@@ -315,14 +315,14 @@
               { text: q('1 tờ 20 000', 'one 20,000 note') }
             ],
             wrongFeedback: q('Con tính tiền của từng cách trước (ví dụ 4 tờ 2 000 là 4 × 2 000), rồi mới xếp. Đừng xếp theo số tờ.', 'Work out the money of each one first (for example four 2,000 notes is 4 × 2,000), then put them in order. Do not order by the number of notes.'),
-            explain: q('5 000 < 8 000 < 15 000 < 20 000. Tờ 20 000 là một tờ mà nhiều hơn 3 tờ 5 000.', '5,000 < 8,000 < 15,000 < 20,000. The single 20,000 note is worth more than three 5,000 notes.') },
+            explain: q('5 000 < 8 000 < 15 000 < 20 000. Một tờ 20 000 còn nhiều tiền hơn 3 tờ 5 000.', '5,000 < 8,000 < 15,000 < 20,000. The single 20,000 note is worth more than three 5,000 notes.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Nam có 3 tờ 2 000. Mai có 1 tờ 10 000. Nam nói: “Mình nhiều tiền hơn vì có 3 tờ.” Nam sai ở đâu?', 'Nam has three 2,000 notes. Mai has one 10,000 note. Nam says: “I have more money because I have 3 notes.” What is wrong?'),
             options: [
               { text: q('Nam đếm số tờ, đáng ra phải cộng giá trị các tờ', 'Nam counts notes, but should add their values'), correct: true, feedback: q('Đúng! 3 × 2 000 = 6 000, còn Mai có 10 000. Phải cộng giá trị rồi mới so sánh.', 'Yes! 3 × 2,000 = 6,000, but Mai has 10,000. Add the values, then compare.') },
-              { text: q('Nam cộng sai, 3 tờ 2 000 phải là 8 000', 'Nam adds wrongly: three 2,000 notes make 8,000'), feedback: q('Chưa đúng, 2 000 + 2 000 + 2 000 = 6 000. Và dù là 8 000 thì vẫn ít hơn 10 000. Lỗi nằm ở cách so sánh.', 'No: 2,000 + 2,000 + 2,000 = 6,000. Even 8,000 would be less than 10,000. The mistake is in how he compares.') },
-              { text: q('Nam đúng, người có nhiều tờ hơn thì có nhiều tiền hơn', 'Nam is right: more notes means more money'), feedback: q('Thử đổi: Mai đổi tờ 10 000 lấy 5 tờ 2 000, thì Mai có 5 tờ, nhiều hơn 3 tờ của Nam. Số tiền của Mai không đổi.', 'Try swapping: Mai exchanges her 10,000 note for five 2,000 notes. She now has 5 notes, more than Nam\'s 3, and her money is the same.') }
+              { text: q('Nam cộng sai, 3 tờ 2 000 phải là 8 000', 'Nam adds wrongly: three 2,000 notes make 8,000'), feedback: q('Chưa đúng, vì 2 000 + 2 000 + 2 000 = 6 000. Và dù là 8 000 thì vẫn ít hơn 10 000. Lỗi nằm ở cách so sánh.', 'No: 2,000 + 2,000 + 2,000 = 6,000. Even 8,000 would be less than 10,000. The mistake is in how he compares.') },
+              { text: q('Nam đúng, người có nhiều tờ hơn thì có nhiều tiền hơn', 'Nam is right: more notes means more money'), feedback: q('Con thử đổi nhé. Mai đổi tờ 10 000 lấy 5 tờ 2 000, thì Mai có 5 tờ, nhiều hơn 3 tờ của Nam, mà số tiền của Mai vẫn không đổi.', 'Try swapping: Mai exchanges her 10,000 note for five 2,000 notes. She now has 5 notes, more than Nam\'s 3, and her money is the same.') }
             ],
             explain: q('So sánh tiền bằng tổng giá trị, không bằng số tờ.', 'Compare money by total value, not by the number of notes.') },
 
@@ -333,13 +333,13 @@
               { text: q('Món hàng đắt lên vì con đưa tờ to hơn', 'The item costs more because the note is bigger'), feedback: q('Giá do món hàng quyết định, không đổi theo tờ con đưa. Con đưa nhiều hơn thì được thối nhiều hơn.', 'The item sets the price, not the note you hand over. If you give more, you get more change.') },
               { text: q('Tiền thối vẫn là 5 000 như cũ', 'The change is still 5,000, as before'), feedback: q('Tiền thối = đã đưa − giá. Đã đưa thay đổi thì tiền thối cũng đổi: 50 000 − 15 000 chứ không phải 20 000 − 15 000.', 'Change = given − price. If the money given changes, so does the change: 50,000 − 15,000, not 20,000 − 15,000.') }
             ],
-            explain: q('Giá giữ nguyên, tiền đưa tăng thì tiền thối tăng đúng bằng phần tăng.', 'The price stays, so when you give more, the change grows by exactly that much.') },
+            explain: q('Giá không đổi, nên đưa thêm bao nhiêu thì tiền thối tăng bấy nhiêu.', 'The price stays, so when you give more, the change grows by exactly that much.') },
 
           { id: 'p-enough', type: 'classify', kind: 'real-world',
-            prompt: q('Con mua cuốn vở 27 000 đồng. Bộ tiền nào ĐỦ để trả, bộ nào CHƯA đủ?', 'You buy a notebook for 27,000 dong. Which sets of notes are ENOUGH and which are NOT?'),
+            prompt: q('Con mua cuốn vở 27 000 đồng. Bộ tiền nào đủ để trả, bộ nào chưa đủ?', 'You buy a notebook for 27,000 dong. Which sets of notes are ENOUGH and which are NOT?'),
             buckets: [{ id: 'yes', label: q('Đủ tiền', 'Enough') }, { id: 'no', label: q('Chưa đủ', 'Not enough') }],
             items: [
-              { text: q('1 tờ 20 000, 1 tờ 5 000 và 1 tờ 2 000', 'one 20,000, one 5,000 and one 2,000'), bucket: 'yes', feedback: q('20 000 + 5 000 + 2 000 = 27 000: vừa đủ.', '20,000 + 5,000 + 2,000 = 27,000: exactly enough.') },
+              { text: q('1 tờ 20 000, 1 tờ 5 000 và 1 tờ 2 000', 'one 20,000, one 5,000 and one 2,000'), bucket: 'yes', feedback: q('20 000 + 5 000 + 2 000 = 27 000, vừa đủ.', '20,000 + 5,000 + 2,000 = 27,000: exactly enough.') },
               { text: q('13 tờ 2 000', 'thirteen 2,000 notes'), bucket: 'no', feedback: q('13 × 2 000 = 26 000, còn thiếu 1 000. Nhiều tờ mà vẫn chưa đủ.', '13 × 2,000 = 26,000, still 1,000 short. Many notes, but not enough.') },
               { text: q('1 tờ 50 000', 'one 50,000 note'), bucket: 'yes', feedback: q('50 000 lớn hơn 27 000, đủ trả và được thối.', '50,000 is more than 27,000: enough, and you get change.') },
               { text: q('5 tờ 5 000', 'five 5,000 notes'), bucket: 'no', feedback: q('5 × 5 000 = 25 000, thiếu 2 000.', '5 × 5,000 = 25,000, 2,000 short.') },
@@ -349,23 +349,23 @@
             explain: q('Cộng giá trị các tờ rồi so với giá. Số tờ không quyết định.', 'Add up the values and compare with the price. The number of notes does not decide.') },
 
           { id: 'p-fewest', type: 'numeric', kind: 'compute',
-            prompt: q('Trả đúng 65 000 đồng bằng ÍT tờ nhất. Cần mấy tờ?', 'Pay exactly 65,000 dong with the FEWEST notes. How many notes?'),
+            prompt: q('Trả đúng 65 000 đồng bằng ít tờ nhất. Cần mấy tờ?', 'Pay exactly 65,000 dong with the FEWEST notes. How many notes?'),
             answer: 3, unit: q('tờ', 'notes'),
             commonErrors: [
               { value: 2, feedback: q('Thử các cặp tờ lớn: 50 000 + 20 000 = 70 000, 50 000 + 10 000 = 60 000. Không cặp nào ra đúng 65 000.', 'Try the big pairs: 50,000 + 20,000 = 70,000, 50,000 + 10,000 = 60,000. No pair makes exactly 65,000.') },
-              { value: 4, feedback: q('Có cách trả 4 tờ, nhưng còn cách ít hơn. Con thử lấy 50 000 trước, rồi tờ lớn nhất không vượt 15 000.', 'Four notes works, but there is a way with fewer. Take 50,000 first, then the biggest note not over 15,000.') }
+              { value: 4, feedback: q('Có cách trả 4 tờ, nhưng còn cách ít hơn. Con thử lấy 50 000 trước, rồi lấy tờ lớn nhất không vượt quá 15 000.', 'Four notes works, but there is a way with fewer. Take 50,000 first, then the biggest note not over 15,000.') }
             ],
             wrongFeedback: q('Lấy tờ lớn nhất không vượt quá 65 000 (tờ 50 000), rồi làm tiếp với số còn lại.', 'Take the biggest note not over 65,000 (the 50,000 note), then carry on with what is left.'),
-            explain: q('65 000 = 50 000 + 10 000 + 5 000: 3 tờ.', '65,000 = 50,000 + 10,000 + 5,000: 3 notes.') },
+            explain: q('65 000 = 50 000 + 10 000 + 5 000, vậy là 3 tờ.', '65,000 = 50,000 + 10,000 + 5,000: 3 notes.') },
 
           { id: 'p-mul', type: 'mcq', kind: 'connect',
             prompt: q('Con có 6 tờ 5 000 đồng. Phép tính nào cho biết con có bao nhiêu tiền?', 'You have six 5,000 dong notes. Which calculation tells how much money you have?'),
             options: [
               { text: q('5 000 × 6 = 30 000', '5,000 × 6 = 30,000'), correct: true, feedback: q('Đúng! 6 nhóm bằng nhau, mỗi nhóm 5 000, nên là phép nhân.', 'Yes! Six equal groups of 5,000, so we multiply.') },
               { text: q('5 000 + 6 = 5 006', '5,000 + 6 = 5,006'), feedback: q('6 là số tờ, không phải số tiền. Ta không cộng số tờ với số tiền.', '6 is the number of notes, not money. We do not add notes to money.') },
-              { text: q('5 000 × 6 = 3 000', '5,000 × 6 = 3,000'), feedback: q('Đúng phép nhân nhưng thiếu số 0: 5 × 6 = 30, nên 5 nghìn × 6 = 30 nghìn, tức 30 000.', 'Right operation but a zero is missing: 5 × 6 = 30, so 5 thousand × 6 = 30 thousand, that is 30,000.') }
+              { text: q('5 000 × 6 = 3 000', '5,000 × 6 = 3,000'), feedback: q('Con chọn đúng phép nhân nhưng thiếu số 0. 5 × 6 = 30, nên 5 nghìn × 6 = 30 nghìn, tức là 30 000.', 'Right operation but a zero is missing: 5 × 6 = 30, so 5 thousand × 6 = 30 thousand, that is 30,000.') }
             ],
-            explain: q('Nhiều tờ cùng loại là các nhóm bằng nhau: dùng phép nhân như ở bài nhân chia.', 'Many notes of one kind are equal groups: use multiplication, as in the multiply-and-divide lesson.') }
+            explain: q('Nhiều tờ cùng loại là các nhóm bằng nhau, nên con dùng phép nhân như ở bài nhân chia.', 'Many notes of one kind are equal groups: use multiplication, as in the multiply-and-divide lesson.') }
         ]
       },
 
@@ -390,19 +390,19 @@
             answer: 7000, unit: q('đồng', 'dong'),
             commonErrors: [
               { value: 23000, feedback: q('23 000 là tổng giá hai món. Đó là số tiền người bán giữ, chưa phải tiền thối.', '23,000 is the total price of both. That is what the seller keeps, not yet the change.') },
-              { value: 15000, feedback: q('15 000 là giá bánh mì. Con đã trừ mỗi món bánh mì, quên hộp sữa.', '15,000 is the price of the bread roll. You subtracted only the bread roll and forgot the milk.') }
+              { value: 15000, feedback: q('15 000 là giá bánh mì. Con mới trừ giá bánh mì, quên hộp sữa.', '15,000 is the price of the bread roll. You subtracted only the bread roll and forgot the milk.') }
             ],
-            wrongFeedback: q('Bước 1: 15 000 + 8 000 = 23 000. Bước 2: lấy 30 000 trừ tổng giá đó.', 'Step 1: 15,000 + 8,000 = 23,000. Step 2: subtract that total from 30,000.'),
-            explain: q('Tổng giá 23 000, thối 30 000 − 23 000 = 7 000.', 'Total price 23,000, change 30,000 − 23,000 = 7,000.') },
+            wrongFeedback: q('Trước hết, 15 000 + 8 000 = 23 000. Sau đó, lấy 30 000 trừ tổng giá đó.', 'Step 1: 15,000 + 8,000 = 23,000. Step 2: subtract that total from 30,000.'),
+            explain: q('Tổng giá là 23 000, nên tiền thối là 30 000 − 23 000 = 7 000.', 'Total price 23,000, change 30,000 − 23,000 = 7,000.') },
 
           { id: 'a-compare', type: 'mcq', kind: 'real-world',
-            prompt: q('Bố đưa con hai cách trả 40 000 đồng: (A) 2 tờ 20 000; (B) 8 tờ 5 000. Điều nào đúng?', 'Dad shows two ways to pay 40,000 dong: (A) two 20,000 notes; (B) eight 5,000 notes. Which is true?'),
+            prompt: q('Bố cho con xem hai cách trả 40 000 đồng. Cách A là 2 tờ 20 000. Cách B là 8 tờ 5 000. Ý nào đúng?', 'Dad shows two ways to pay 40,000 dong: (A) two 20,000 notes; (B) eight 5,000 notes. Which is true?'),
             options: [
               { text: q('Bằng nhau, cách A chỉ gọn hơn', 'Equal; A is just neater'), correct: true, feedback: q('Đúng! 2 × 20 000 = 40 000 và 8 × 5 000 = 40 000. Cách A ít tờ nên gọn hơn.', 'Yes! 2 × 20,000 = 40,000 and 8 × 5,000 = 40,000. Way A uses fewer notes, so it is neater.') },
               { text: q('Cách B nhiều tiền hơn vì có 8 tờ', 'B is more money because it has 8 notes'), feedback: q('8 × 5 000 = 40 000, đúng bằng cách A. Số tờ nhiều không làm tiền nhiều hơn.', '8 × 5,000 = 40,000, exactly the same as A. More notes does not make more money.') },
               { text: q('Cách A nhiều tiền hơn vì tờ 20 000 to hơn', 'A is more money because 20,000 is a bigger note'), feedback: q('Tờ 20 000 to hơn, nhưng A chỉ có 2 tờ. Hãy nhân: 2 × 20 000 = 40 000, bằng cách B.', 'The 20,000 note is bigger, but A has only 2 of them. Multiply: 2 × 20,000 = 40,000, the same as B.') }
             ],
-            explain: q('Hai cách trả có thể cùng số tiền. Chỉ khác ít tờ hay nhiều tờ.', 'Two ways to pay can be the same amount. They only differ in the number of notes.') }
+            explain: q('Hai cách trả có thể cùng số tiền. Chúng chỉ khác nhau ở số tờ.', 'Two ways to pay can be the same amount. They only differ in the number of notes.') }
         ],
         mission: q('Đi chợ hoặc tiệm tạp hoá cùng bố mẹ. Hỏi giá một món, nhẩm trước: đưa tờ này thì được thối bao nhiêu? Con tự trả tiền, rồi đếm lại tiền thối. Có đúng như con nhẩm không?', 'Go to the market or a corner shop with your parents. Ask the price of one item and work it out first: if I give this note, how much change? Pay yourself, then count the change. Is it what you worked out?')
       },
@@ -410,18 +410,18 @@
       review: {
         cards: [
           { id: 'read-number', front: q('Muốn biết tờ tiền đáng bao nhiêu, con nhìn gì?', 'How do you know what a note is worth?'),
-            back: q('Nhìn SỐ lớn ghi trên tờ (mệnh giá). Màu chỉ giúp nhớ, vì có tờ cùng màu xanh.', 'Look at the big NUMBER on it (the denomination). Colour only helps memory, since some notes are both bluish.'),
+            back: q('Con nhìn số lớn ghi trên tờ (mệnh giá). Màu chỉ giúp nhớ, vì có hai tờ cùng hơi xanh.', 'Look at the big NUMBER on it (the denomination). Colour only helps memory, since some notes are both bluish.'),
             figure: { svg: figDenoms, alt: q('Bảy tờ tiền với số lớn.', 'Seven notes with big numbers.') } },
-          { id: 'myth-more', front: q('Đúng hay sai: nhiều tờ hơn là nhiều tiền hơn? Cho ví dụ.', 'True or false: more notes means more money? Give an example.'),
+          { id: 'myth-more', front: q('Nhiều tờ hơn thì có nhiều tiền hơn. Câu này đúng hay sai? Con cho ví dụ.', 'True or false: more notes means more money? Give an example.'),
             back: q('Sai. 13 tờ 2 000 chỉ là 26 000, còn 1 tờ 50 000 nhiều hơn. Phải cộng giá trị các tờ.', 'False. Thirteen 2,000 notes are only 26,000, but one 50,000 note is worth more. Add up the values.'),
             figure: { svg: figHook, alt: q('5 tờ 1 000 và 1 tờ 50 000.', 'Five 1,000 notes and one 50,000 note.') } },
           { id: 'ten-thousand', front: q('Một tờ 10 000 đổi được mấy tờ 1 000? Vì sao?', 'How many 1,000 notes equal one 10,000 note? Why?'),
             back: q('10 tờ, vì 10 × 1 000 = 10 000. Đổi tiền chỉ đổi số tờ, không đổi số tiền.', '10 notes, because 10 × 1,000 = 10,000. Exchanging changes the number of notes, not the amount.') },
           { id: 'fewest', front: q('Muốn trả 35 000 bằng ít tờ nhất, con bắt đầu từ tờ nào?', 'To pay 35,000 with the fewest notes, which note do you start with?'),
-            back: q('Tờ lớn nhất không vượt quá 35 000, là 20 000. Rồi 10 000, rồi 5 000: chỉ 3 tờ.', 'The biggest note not over 35,000: the 20,000 note. Then 10,000, then 5,000: only 3 notes.') },
+            back: q('Tờ lớn nhất không vượt quá 35 000, là 20 000. Rồi đến 10 000, rồi 5 000. Chỉ cần 3 tờ.', 'The biggest note not over 35,000: the 20,000 note. Then 10,000, then 5,000: only 3 notes.') },
           { id: 'change-rule', front: q('Tiền thối tính thế nào? Kiểm tra ra sao?', 'How do you work out change? How do you check it?'),
             back: q('Tiền thối = tiền đã đưa − giá. Kiểm tra: giá + tiền thối = tiền đã đưa.', 'Change = money given − price. Check: price + change = money given.') },
-          { id: 'change-27', front: q('Đưa 50 000 cho món 27 000. Thối bao nhiêu? Nhẩm bằng đếm thêm.', 'Give 50,000 for a 27,000 item. What is the change? Count up in your head.'),
+          { id: 'change-27', front: q('Con đưa 50 000 cho món 27 000. Thối bao nhiêu? Hãy nhẩm bằng cách đếm thêm.', 'Give 50,000 for a 27,000 item. What is the change? Count up in your head.'),
             back: q('Từ 27 lên 30 là 3, từ 30 lên 50 là 20, cộng lại 23. Thối 23 000.', 'From 27 to 30 is 3, from 30 to 50 is 20, together 23. Change: 23,000.'),
             figure: { svg: figChange, alt: q('Đưa 50 000, giá 27 000, thối 23 000.', 'Give 50,000, price 27,000, change 23,000.') } },
           { id: 'mul-link', front: q('Con có 6 tờ 5 000. Tổng là bao nhiêu? Vì sao dùng phép nhân?', 'You have six 5,000 notes. How much in total? Why multiply?'),

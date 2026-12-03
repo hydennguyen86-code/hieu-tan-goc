@@ -18,9 +18,9 @@
   ];
   var SPEEDS = [20, 30, 40, 50, 60, 70, 80, 90, 100];   // km/h
   var REACT = [
-    { value: 0.5, name: { vi: '0,5 s: rất tập trung', en: '0.5 s: fully focused' } },
-    { value: 1, name: { vi: '1 s: bình thường', en: '1 s: typical' } },
-    { value: 2, name: { vi: '2 s: đang liếc điện thoại', en: '2 s: glancing at a phone' } }
+    { value: 0.5, name: { vi: '0,5 s (rất tập trung)', en: '0.5 s: fully focused' } },
+    { value: 1, name: { vi: '1 s (bình thường)', en: '1 s: typical' } },
+    { value: 2, name: { vi: '2 s (liếc điện thoại)', en: '2 s: glancing at a phone' } }
   ];
   var OBSTACLE = 40;    // metres ahead when the driver notices it
   var TIME_SCALE = 1.5; // simulated seconds per real second
@@ -189,7 +189,7 @@
     function reset() {
       t = 0; running = false; done = false; crashed = false; last = '';
       drawRoad(); car(0); drawBars(0); setReadout(model.at(cfg, 0));
-      setMsg({ vi: 'Chọn tốc độ, mặt đường, thời gian phản ứng rồi bấm "Nguy hiểm!". Xe có dừng kịp trước vật cản không?', en: 'Choose a speed, road and reaction time, then press "Danger!". Does the car stop before the obstacle?' });
+      setMsg({ vi: 'Con chọn tốc độ, mặt đường, thời gian phản ứng rồi bấm "Nguy hiểm!". Xe có dừng kịp trước vật cản không?', en: 'Choose a speed, road and reaction time, then press "Danger!". Does the car stop before the obstacle?' });
     }
     function go() { t = 0; done = false; crashed = false; running = true; last = ''; }
 
@@ -224,10 +224,10 @@
 
     function finishMsg(res) {
       var c = cfg, extra = { vi: '', en: '' };
-      if (res.half) extra = { vi: ' So với ' + res.half.speed + ' km/h: quãng đường phản ứng gấp ' + num(model.reaction(c) / res.half.rd, 1).vi + ' lần, quãng đường phanh gấp ' + num(model.braking(c) / res.half.br, 1).vi + ' lần!',
+      if (res.half) extra = { vi: ' So với ' + res.half.speed + ' km/h, quãng đường phản ứng gấp ' + num(model.reaction(c) / res.half.rd, 1).vi + ' lần, còn quãng đường phanh gấp ' + num(model.braking(c) / res.half.br, 1).vi + ' lần!',
         en: ' Compared with ' + res.half.speed + ' km/h: thinking distance x' + num(model.reaction(c) / res.half.rd, 1).en + ', braking distance x' + num(model.braking(c) / res.half.br, 1).en + '!' };
       if (res.ok) setMsg({ vi: 'Dừng kịp, còn cách vật cản ' + num(OBSTACLE - model.total(c), 1).vi + ' m.' + extra.vi, en: 'Stopped in time, ' + num(OBSTACLE - model.total(c), 1).en + ' m before the obstacle.' + extra.en });
-      else setMsg({ vi: 'Không dừng kịp: xe đâm vào vật cản với tốc độ khoảng ' + num(model.impactSpeed(c), 0).vi + ' km/h.' + extra.vi, en: 'Too late: the car hits the obstacle at about ' + num(model.impactSpeed(c), 0).en + ' km/h.' + extra.en });
+      else setMsg({ vi: 'Không dừng kịp. Xe đâm vào vật cản với tốc độ khoảng ' + num(model.impactSpeed(c), 0).vi + ' km/h.' + extra.vi, en: 'Too late: the car hits the obstacle at about ' + num(model.impactSpeed(c), 0).en + ' km/h.' + extra.en });
     }
 
     function frame(dt) {
@@ -239,8 +239,8 @@
       if (sig !== last) {
         last = sig;
         car(x); drawBars(x); setReadout(crashed ? { v: model.ms(model.impactSpeed(cfg)) } : st);
-        if (!crashed) setMsg(st.phase === 'react' ? { vi: 'Người lái đang phản ứng: xe CHƯA phanh, vẫn chạy nguyên tốc độ.', en: 'The driver is reacting: the car has NOT braked yet and keeps its full speed.' }
-          : { vi: 'Đang phanh: ma sát giữa lốp và đường làm xe chậm dần.', en: 'Braking: tyre-road friction slows the car down gradually.' });
+        if (!crashed) setMsg(st.phase === 'react' ? { vi: 'Người lái đang phản ứng, xe chưa phanh nên vẫn chạy nguyên tốc độ.', en: 'The driver is reacting: the car has NOT braked yet and keeps its full speed.' }
+          : { vi: 'Xe đang phanh, ma sát giữa lốp và đường làm xe chậm dần.', en: 'Braking: tyre-road friction slows the car down gradually.' });
       }
       if (crashed || st.phase === 'stopped') {
         running = false; done = true;

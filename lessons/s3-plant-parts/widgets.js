@@ -112,7 +112,7 @@
   };
 
   var MSG = {
-    start: { vi: 'Ngày 0: hai cây con giống hệt nhau. Đổi MỘT thứ cho cây B, rồi bấm “Qua 1 ngày”.', en: 'Day 0: the two young plants are the same. Change ONE thing for plant B, then press “Next day”.' },
+    start: { vi: 'Ngày 0: hai cây con giống hệt nhau. Đổi một thứ cho cây B, rồi bấm “Qua 1 ngày”.', en: 'Day 0: the two young plants are the same. Change ONE thing for plant B, then press “Next day”.' },
     ok: { vi: 'Cây B được đủ mọi thứ, giống cây A. Hai cây lớn như nhau. Hãy đổi một thứ cho cây B.', en: 'Plant B gets everything, like plant A. They grow the same. Now change one thing for plant B.' },
     multi: { vi: 'Con đổi nhiều thứ một lúc. Cây B yếu vì thứ nào? Không biết được! Mỗi lần chỉ đổi một thứ.', en: 'You changed several things at once. Which one made B weak? We cannot tell! Change only one thing at a time.' },
     'water:none': [{ vi: 'Đất khô dần. Cây B bắt đầu rũ lá. Qua thêm vài ngày xem sao.', en: 'The soil is drying. Plant B starts to droop. Skip a few more days.' },
@@ -121,7 +121,7 @@
       { vi: 'Ngập lâu, rễ thiếu không khí nên thâm lại. Cây B ngừng lớn, lá vàng. Nhiều nước quá cũng hại!', en: 'Flooded for long, the roots lack air and turn dark. Plant B stops growing and turns yellow. Too much water hurts too!' }],
     'light:off': [{ vi: 'Trong tối, cây B vươn cao nhanh. Nhưng nhìn màu lá xem. Qua thêm vài ngày nữa.', en: 'In the dark, plant B stretches up fast. But look at the leaf colour. Skip a few more days.' },
       { vi: 'Cây B cao hơn nhưng thân mảnh, lá vàng. Không có ánh sáng, lá không làm được thức ăn. Cao chưa chắc là khoẻ!', en: 'Plant B is taller but thin, with yellow leaves. With no light, leaves cannot make food. Taller is not always healthier!' }],
-    'soil:sand': [{ vi: 'Mấy ngày đầu, cây B còn giống cây A. Cây đang dùng phần để dành trong hạt. Qua thêm nhiều ngày.', en: 'For the first days plant B looks like A. It is using the food stored in the seed. Skip more days.' },
+    'soil:sand': [{ vi: 'Mấy ngày đầu, cây B còn giống cây A. Cây đang dùng thức ăn để dành trong hạt. Qua thêm nhiều ngày.', en: 'For the first days plant B looks like A. It is using the food stored in the seed. Skip more days.' },
       { vi: 'Cát này thiếu chất khoáng. Cây B còi, lá vàng nhạt, dù đủ nước và nắng. Cây cần đủ chất khoáng.', en: 'This sand has few minerals. Plant B is small with pale yellow leaves, even with water and sun. Plants need enough minerals.' }],
     'soil:lots': [{ vi: 'Con đổ quá nhiều phân bón vào cốc. Cây B bắt đầu rũ. Qua thêm vài ngày.', en: 'You put far too much fertiliser in the cup. Plant B starts to droop. Skip a few more days.' },
       { vi: 'Quá nhiều phân làm hại rễ. Cây B héo, mép lá cháy nâu. Bón phân phải vừa đủ.', en: 'Too much fertiliser hurts the roots. Plant B wilts and the leaf edges go brown. Use just the right amount.' }]

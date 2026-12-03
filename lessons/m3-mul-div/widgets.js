@@ -55,7 +55,7 @@
       return { node: h('div.wk-group', null, [bi(label, 'span', 'wk-label'), h('div', { style: 'display:flex;gap:.5rem;align-items:center' }, [input, out])]), input: input, out: out };
     }
 
-    var viewSeg = seg({ vi: 'Xem', en: 'View' }, [
+    var viewSeg = seg({ vi: 'Chọn cách xem', en: 'View' }, [
       { value: 'array', label: { vi: 'Hàng và cột (nhân)', en: 'Rows and columns (multiply)' } },
       { value: 'divide', label: { vi: 'Chia kẹo', en: 'Share candies' } }
     ], function () { return st.view; }, function (v) { st.view = v; showView(); }, 'view');
@@ -113,7 +113,7 @@
       { value: 'bags', label: { vi: 'Chia theo túi', en: 'Fill bags' } }
     ], function () { return st.mode; }, function (v) { st.mode = v; st.k = 0; drawDivide(); }, 'meaning');
     var roundBtn = h('button.wk-btn.md-big', { type: 'button', 'data-role': 'round', onclick: function () { stepRound(1); } }, bi({ vi: 'Chia một vòng', en: 'One round' }));
-    var allBtn = h('button.wk-btn.md-big', { type: 'button', 'data-role': 'all', onclick: function () { stepRound(999); } }, bi({ vi: 'Chia hết cỡ', en: 'Share all' }));
+    var allBtn = h('button.wk-btn.md-big', { type: 'button', 'data-role': 'all', onclick: function () { stepRound(999); } }, bi({ vi: 'Chia đến hết', en: 'Share all' }));
     var resetBtn = h('button.wk-btn.md-big', { type: 'button', 'data-role': 'reset', onclick: function () { st.k = 0; drawDivide(); } }, bi({ vi: 'Làm lại', en: 'Reset' }));
     divPane.appendChild(divSvg);
     divPane.appendChild(h('div.md-row', null, [totalR.node, divSeg, meaningSeg]));
@@ -179,7 +179,7 @@
       else if (s.k === 0) msg = { vi: 'Bấm “Chia một vòng”: ' + per.vi + '.', en: 'Press “One round”: ' + per.en + '.' };
       else if (s.canRound) msg = { vi: 'Còn ' + s.left + ' cái. ' + s.left + ' không bé hơn ' + b + ', nên chia thêm được một vòng nữa.', en: s.left + ' left. ' + s.left + ' is not less than ' + b + ', so we can share one more round.' };
       else if (s.r === 0) msg = { vi: 'Chia hết! ' + a + ' : ' + b + ' = ' + s.q + ', không còn cái nào.', en: 'Shared out exactly! ' + a + ' ÷ ' + b + ' = ' + s.q + ', nothing left.' };
-      else msg = { vi: 'Còn ' + s.r + ' cái. ' + s.r + ' bé hơn ' + b + ' nên không đủ cho một vòng nữa. Đó là số dư: ' + s.r + '.', en: s.r + ' left. ' + s.r + ' is less than ' + b + ', not enough for another round. That is the remainder: ' + s.r + '.' };
+      else msg = { vi: 'Còn ' + s.r + ' cái. ' + s.r + ' bé hơn ' + b + ' nên không đủ cho một vòng nữa. Vậy số dư là ' + s.r + '.', en: s.r + ' left. ' + s.r + ' is less than ' + b + ', not enough for another round. That is the remainder: ' + s.r + '.' };
       KL.ui.clear(divMsg).appendChild(bi(msg));
       roundBtn.disabled = !s.canRound; allBtn.disabled = !s.canRound;
       roundBtn.setAttribute('aria-disabled', s.canRound ? 'false' : 'true');

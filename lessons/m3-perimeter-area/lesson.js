@@ -190,7 +190,7 @@
       { vi: 'hình vuông', en: 'square', note: q('hình chữ nhật có 4 cạnh bằng nhau', 'a rectangle with 4 equal sides') },
       { vi: 'chiều dài, chiều rộng', en: 'length, width' },
       { vi: 'xăng-ti-mét (cm)', en: 'centimetre (cm)', note: q('đo độ dài', 'measures length') },
-      { vi: 'xăng-ti-mét vuông (cm²)', en: 'square centimetre (cm²)', note: q('đo diện tích: một ô vuông cạnh 1 cm', 'measures area: a square with sides of 1 cm') }
+      { vi: 'xăng-ti-mét vuông (cm²)', en: 'square centimetre (cm²)', note: q('đơn vị đo diện tích, là một ô vuông cạnh 1 cm', 'measures area: a square with sides of 1 cm') }
     ],
 
     videos: [
@@ -250,7 +250,7 @@
               { text: q('7 cm', '7 cm'), feedback: q('7 là 5 + 2, mới đi hết 2 cạnh. Còn 2 cạnh nữa.', '7 is 5 + 2, which covers only 2 sides. There are 2 more sides.') },
               { text: q('10 cm', '10 cm'), feedback: q('10 là 5 × 2. Đó là diện tích, không phải đường đi quanh viền.', '10 is 5 × 2. That is the area, not the walk round the border.') }
             ],
-            explain: q('Chu vi: cộng dài và rộng rồi nhân 2.', 'Perimeter: add length and width, then times 2.') } },
+            explain: q('Muốn tính chu vi, con cộng dài với rộng rồi nhân 2.', 'Perimeter: add length and width, then times 2.') } },
           { type: 'chain', title: q('Vì sao diện tích là dài × rộng?', 'Why is the area length × width?'), items: [
             { svg: picUnit, alt: q('Một ô vuông 1 cm² và một hình chữ nhật mới phủ được vài ô. Cần mấy ô để phủ kín?', 'One 1 cm² square, and a rectangle only partly covered. How many squares cover it all?'),
               text: q('Diện tích: cần mấy ô 1 cm² để phủ kín hình?', 'Area: how many 1 cm² squares cover the shape?') },
@@ -266,9 +266,9 @@
             options: [
               { text: q('12 ô', '12 squares'), correct: true, feedback: q('Đúng! 2 hàng, mỗi hàng 6 ô: 6 × 2 = 12.', 'Yes! 2 rows with 6 squares each: 6 × 2 = 12.') },
               { text: q('16 ô', '16 squares'), feedback: q('16 là (6 + 2) × 2, tức là chu vi. Diện tích thì đếm ô bên trong.', '16 is (6 + 2) × 2, the perimeter. Area counts the squares inside.') },
-              { text: q('8 ô', '8 squares'), feedback: q('8 là 6 + 2. Cộng thì không đếm được số ô trong các hàng.', '8 is 6 + 2. Adding does not count the squares in the rows.') }
+              { text: q('8 ô', '8 squares'), feedback: q('Cộng 6 + 2 thì không đếm được số ô trong các hàng.', '8 is 6 + 2. Adding does not count the squares in the rows.') }
             ],
-            explain: q('Diện tích: hàng nhân cột.', 'Area: rows times columns.') } },
+            explain: q('Muốn tính diện tích, con nhân số ô một hàng với số hàng.', 'Area: rows times columns.') } },
           { type: 'callout', kind: 'myth', text: q('**“Chu vi lớn hơn thì diện tích lớn hơn.”** Sai! 5 × 1: chu vi 12 cm, diện tích 5 cm². 3 × 2: chu vi 10 cm, diện tích 6 cm².', '**“A bigger perimeter means a bigger area.”** Not true! 5 × 1: perimeter 12 cm, area 5 cm². 3 × 2: perimeter 10 cm, area 6 cm².') },
           { type: 'chain', title: q('Cùng dây 12 cm: vì sao hình gần vuông được nhiều ô hơn?', 'Same 12 cm rope: why does a squarer shape hold more squares?'), items: [
             { svg: picRope, alt: q('Sợi dây 12 cm chia đôi thành 6 và 6. Hình 5 × 1 có dài + rộng = 5 + 1 = 6.', 'A 12 cm rope halved into 6 and 6. The 5 × 1 shape has length + width = 5 + 1 = 6.'),
@@ -299,7 +299,7 @@
           alt: q('Sơ đồ 4 hình quanh một hình chữ nhật. Chu vi: kiến bò quanh viền, (4 + 3) × 2 = 14 cm. Diện tích: đếm ô, 4 × 3 = 12 cm². Cùng chu vi 12 cm: hình 5 × 1 được 5 cm², hình 3 × 3 được 9 cm². Hình vuông: 4 cạnh bằng nhau.', 'A map of 4 pictures around a rectangle. Perimeter: an ant walks round the border, (4 + 3) × 2 = 14 cm. Area: count squares, 4 × 3 = 12 cm². Same 12 cm perimeter: 5 × 1 gives 5 cm², 3 × 3 gives 9 cm². Square: 4 equal sides.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          { svg: picWalk, alt: q('Kiến bò một vòng quanh viền hình chữ nhật.', 'An ant walks once round the rectangle.'), text: q('Chu vi: đi một vòng quanh viền.', 'Perimeter: once round the border.') },
+          { svg: picWalk, alt: q('Kiến bò một vòng quanh viền hình chữ nhật.', 'An ant walks once round the rectangle.'), text: q('Chu vi là đi một vòng quanh viền.', 'Perimeter: once round the border.') },
           { svg: picAreaMul, alt: q('Hình 4 cm × 3 cm có 12 ô vuông 1 cm².', 'A 4 cm by 3 cm shape holds 12 squares of 1 cm².'), text: q('Diện tích: đếm ô, dài × rộng.', 'Area: count squares, length × width.') },
           { svg: picUnits, alt: q('Đoạn 1 cm và ô vuông 1 cm².', 'A 1 cm line and a 1 cm² square.'), text: q('Độ dài đo cm, diện tích đo cm².', 'Length in cm, area in cm².') },
           { svg: picCompare, alt: q('Hình 5 × 1 và hình 3 × 3 cùng chu vi 12 cm, diện tích 5 cm² và 9 cm².', 'A 5 × 1 shape and a 3 × 3 shape, both with a 12 cm border: areas 5 cm² and 9 cm².'), text: q('Cùng chu vi, diện tích có thể khác.', 'Same perimeter, maybe different areas.') },
@@ -316,9 +316,9 @@
             options: [
               { text: q('Chu vi', 'The perimeter'), correct: true, feedback: q('Đúng! Hàng rào chạy quanh viền, đó là chu vi.', 'Yes! The fence runs round the border: that is the perimeter.') },
               { text: q('Diện tích', 'The area'), feedback: q('Diện tích cho biết chỗ trồng rau bên trong, không phải độ dài hàng rào.', 'The area tells the growing space inside, not the length of fence.') },
-              { text: q('Cả hai giống nhau', 'Both are the same'), feedback: q('Hai thứ khác nhau: vườn A và B cùng hàng rào 12 m mà chỗ trồng rau khác nhau.', 'They are different: gardens A and B have the same 12 m fence but different growing space.') }
+              { text: q('Cả hai giống nhau', 'Both are the same'), feedback: q('Hai thứ này khác nhau. Vườn A và B cùng hàng rào 12 m mà chỗ trồng rau khác nhau.', 'They are different: gardens A and B have the same 12 m fence but different growing space.') }
             ],
-            explain: q('Viền là chu vi. Bên trong là diện tích.', 'The border is perimeter. The inside is area.') },
+            explain: q('Đường viền là chu vi. Phần bên trong là diện tích.', 'The border is perimeter. The inside is area.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Bi tính chu vi hình chữ nhật dài 6 cm, rộng 2 cm: “6 + 2 = 8 cm”. Bi sai ở đâu?', 'Bi works out the perimeter of a rectangle 6 cm long and 2 cm wide: “6 + 2 = 8 cm”. What is wrong?'),
@@ -327,7 +327,7 @@
               { text: q('Bi phải nhân dài với rộng: 6 × 2 = 12 cm', 'Bi should multiply length by width: 6 × 2 = 12 cm'), feedback: q('6 × 2 = 12 là diện tích (12 cm²), không phải chu vi.', '6 × 2 = 12 is the area (12 cm²), not the perimeter.') },
               { text: q('Bi đúng, vì 8 cm là tổng hai cạnh', 'Bi is right, since 8 cm is the two sides added'), feedback: q('Con kiến đi một vòng qua 4 cạnh, mà 6 + 2 chỉ có 2 cạnh.', 'The ant passes 4 sides, but 6 + 2 covers only 2.') }
             ],
-            explain: q('Đừng quên: chu vi gồm 4 cạnh.', 'Do not forget: the perimeter has 4 sides.') },
+            explain: q('Con đừng quên chu vi gồm 4 cạnh.', 'Do not forget: the perimeter has 4 sides.') },
 
           { id: 'p-square', type: 'mcq', kind: 'explain',
             prompt: q('Hình vuông có cạnh 3 cm. Câu nào đúng?', 'A square has sides of 3 cm. Which sentence is right?'),
@@ -336,36 +336,36 @@
               { text: q('Chu vi 12 cm, diện tích 12 cm²', 'Perimeter 12 cm, area 12 cm²'), feedback: q('Chu vi đúng. Nhưng diện tích là 3 hàng, mỗi hàng 3 ô: 3 × 3 = 9, chứ không phải 3 × 4.', 'The perimeter is right. But the area is 3 rows of 3 squares: 3 × 3 = 9, not 3 × 4.') },
               { text: q('Chu vi 6 cm, diện tích 9 cm²', 'Perimeter 6 cm, area 9 cm²'), feedback: q('3 + 3 = 6 mới đi hết 2 cạnh. Hình vuông có 4 cạnh, nên chu vi là 3 × 4.', '3 + 3 = 6 covers only 2 sides. A square has 4 sides, so the perimeter is 3 × 4.') }
             ],
-            explain: q('Hình vuông: chu vi = cạnh × 4, diện tích = cạnh × cạnh.', 'Square: perimeter = side × 4, area = side × side.') },
+            explain: q('Hình vuông có chu vi = cạnh × 4 và diện tích = cạnh × cạnh.', 'Square: perimeter = side × 4, area = side × side.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Hình 3 cm × 2 cm có diện tích 6 cm². Kéo dài thành 6 cm, rộng vẫn 2 cm. Diện tích thế nào?', 'A 3 cm × 2 cm shape has area 6 cm². Stretch it to 6 cm long, still 2 cm wide. What happens to the area?'),
             options: [
               { text: q('Gấp đôi: 12 cm²', 'It doubles: 12 cm²'), correct: true, feedback: q('Đúng! Mỗi hàng có 6 ô thay vì 3, mà vẫn 2 hàng: 6 × 2 = 12.', 'Yes! Each row has 6 squares instead of 3, still 2 rows: 6 × 2 = 12.') },
-              { text: q('Vẫn 6 cm²', 'Still 6 cm²'), feedback: q('Hình dài ra thì có thêm ô. Hãy kéo thử ở máy.', 'The shape gets longer, so there are more squares. Try it in the lab.') },
+              { text: q('Vẫn 6 cm²', 'Still 6 cm²'), feedback: q('Hình dài ra thì có thêm ô. Con hãy kéo thử ở máy.', 'The shape gets longer, so there are more squares. Try it in the lab.') },
               { text: q('Thêm 3: thành 9 cm²', 'It grows by 3: 9 cm²'), feedback: q('Thêm 3 cm vào chiều dài thì thêm 3 ô ở mỗi hàng, mà có 2 hàng, nên thêm 6 ô.', 'Adding 3 cm of length adds 3 squares in each row, and there are 2 rows, so 6 more squares.') }
             ],
-            explain: q('Dài gấp đôi thì diện tích gấp đôi (khi chiều rộng không đổi).', 'Double the length gives double the area (if the width stays the same).') },
+            explain: q('Chiều dài gấp đôi mà chiều rộng không đổi thì diện tích gấp đôi.', 'Double the length gives double the area (if the width stays the same).') },
 
           { id: 'p-sort', type: 'classify', kind: 'real-world',
             prompt: q('Việc nào cần tính chu vi, việc nào cần tính diện tích?', 'Which jobs need the perimeter and which need the area?'),
             buckets: [ { id: 'peri', label: q('Chu vi (độ dài viền)', 'Perimeter (length of border)') }, { id: 'area', label: q('Diện tích (ô bên trong)', 'Area (squares inside)') } ],
             items: [
               { text: q('Mua dây viền quanh tấm thảm', 'Buying ribbon to edge a rug'), bucket: 'peri', feedback: q('Dây chạy quanh mép, nên cần chu vi.', 'The ribbon runs round the edge, so we need the perimeter.') },
-              { text: q('Lát gạch kín nền nhà', 'Tiling the whole floor'), bucket: 'area', feedback: q('Gạch phủ kín phần bên trong: cần diện tích.', 'Tiles cover the inside: we need the area.') },
-              { text: q('Rào xung quanh vườn rau', 'Fencing round a vegetable garden'), bucket: 'peri', feedback: q('Hàng rào chạy quanh viền: chu vi.', 'The fence runs round the border: perimeter.') },
-              { text: q('Sơn kín một bức tường', 'Painting a whole wall'), bucket: 'area', feedback: q('Sơn phủ kín mặt tường: diện tích.', 'Paint covers the wall: area.') },
-              { text: q('Chạy một vòng quanh sân trường', 'Running once round the playground'), bucket: 'peri', feedback: q('Quãng đường chạy là độ dài quanh sân: chu vi.', 'The running distance is the length round the field: perimeter.') },
-              { text: q('Phủ kín tờ giấy bằng ô vuông nhỏ', 'Covering a sheet of paper with small squares'), bucket: 'area', feedback: q('Phủ kín bên trong: diện tích.', 'Covering the inside: area.') }
+              { text: q('Lát gạch kín nền nhà', 'Tiling the whole floor'), bucket: 'area', feedback: q('Gạch phủ kín phần bên trong, nên cần diện tích.', 'Tiles cover the inside: we need the area.') },
+              { text: q('Rào xung quanh vườn rau', 'Fencing round a vegetable garden'), bucket: 'peri', feedback: q('Hàng rào chạy quanh viền, nên cần chu vi.', 'The fence runs round the border: perimeter.') },
+              { text: q('Sơn kín một bức tường', 'Painting a whole wall'), bucket: 'area', feedback: q('Sơn phủ kín mặt tường, nên cần diện tích.', 'Paint covers the wall: area.') },
+              { text: q('Chạy một vòng quanh sân trường', 'Running once round the playground'), bucket: 'peri', feedback: q('Quãng đường chạy là độ dài quanh sân, nên cần chu vi.', 'The running distance is the length round the field: perimeter.') },
+              { text: q('Phủ kín tờ giấy bằng ô vuông nhỏ', 'Covering a sheet of paper with small squares'), bucket: 'area', feedback: q('Phủ kín bên trong, nên cần diện tích.', 'Covering the inside: area.') }
             ],
-            explain: q('Quanh mép là chu vi. Phủ kín là diện tích.', 'Round the edge is perimeter. Covering is area.') },
+            explain: q('Việc chạy quanh mép thì cần chu vi. Việc phủ kín thì cần diện tích.', 'Round the edge is perimeter. Covering is area.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: q('Một hình chữ nhật có 3 hàng ô, mỗi hàng 5 ô. Phép tính nhanh nhất để tìm số ô là gì?', 'A rectangle has 3 rows of 5 squares. What is the quickest way to find the number of squares?'),
             options: [
-              { text: q('5 × 3', '5 × 3'), correct: true, feedback: q('Đúng! Giống mảng chấm ở bài nhân: 5 ô được lấy 3 lần (3 hàng). Kết quả 15 ô.', 'Yes! Like the dot arrays in the multiplication lesson: 5 squares taken 3 times (3 rows). That makes 15 squares.') },
+              { text: q('5 × 3', '5 × 3'), correct: true, feedback: q('Đúng! Giống mảng chấm ở bài nhân: 5 ô được lấy 3 lần vì có 3 hàng. Kết quả là 15 ô.', 'Yes! Like the dot arrays in the multiplication lesson: 5 squares taken 3 times (3 rows). That makes 15 squares.') },
               { text: q('5 + 3', '5 + 3'), feedback: q('Cộng chỉ cho 8, ít hơn số ô thật. Các hàng bằng nhau nên ta nhân.', 'Adding gives only 8, fewer than the real squares. The rows are equal, so we multiply.') },
-              { text: q('5 : 3', '5 ÷ 3'), feedback: q('Chia là chia nhóm, không phải gộp nhóm. Ở đây ta gộp 3 hàng bằng nhau.', 'Dividing splits things. Here we join 3 equal rows.') }
+              { text: q('5 : 3', '5 ÷ 3'), feedback: q('Chia là tách ra, không phải gộp lại. Ở đây ta gộp 3 hàng bằng nhau.', 'Dividing splits things. Here we join 3 equal rows.') }
             ],
             explain: q('Đếm ô theo hàng và cột chính là phép nhân.', 'Counting squares by rows and columns is multiplication.') },
 
@@ -373,20 +373,20 @@
             prompt: q('Hình chữ nhật dài 7 cm, rộng 3 cm. Chu vi là bao nhiêu xăng-ti-mét?', 'A rectangle is 7 cm long and 3 cm wide. What is its perimeter in centimetres?'),
             answer: 20, tolerance: 0, unit: q('cm', 'cm'),
             commonErrors: [
-              { value: 10, feedback: q('10 là 7 + 3: mới đi 2 cạnh. Còn hai cạnh nữa.', '10 is 7 + 3: only 2 sides. Two more to go.') },
-              { value: 21, feedback: q('21 là 7 × 3: đó là diện tích (21 cm²), không phải chu vi.', '21 is 7 × 3: that is the area (21 cm²), not the perimeter.') }
+              { value: 10, feedback: q('10 là 7 + 3, mới đi 2 cạnh. Còn hai cạnh nữa.', '10 is 7 + 3: only 2 sides. Two more to go.') },
+              { value: 21, feedback: q('21 là 7 × 3, đó là diện tích (21 cm²), không phải chu vi.', '21 is 7 × 3: that is the area (21 cm²), not the perimeter.') }
             ],
-            wrongFeedback: q('Con kiến đi qua 4 cạnh: 7, 3, 7, 3. Cộng lại xem.', 'The ant passes 4 sides: 7, 3, 7, 3. Add them up.'),
+            wrongFeedback: q('Con kiến đi qua 4 cạnh là 7, 3, 7, 3. Con cộng lại xem.', 'The ant passes 4 sides: 7, 3, 7, 3. Add them up.'),
             explain: q('(7 + 3) × 2 = 20 cm.', '(7 + 3) × 2 = 20 cm.') },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: q('Cả ba hình chữ nhật đều có chu vi 12 cm. Xếp theo diện tích từ BÉ đến LỚN:', 'All three rectangles have a 12 cm perimeter. Put them in order of area, SMALLEST first:'),
+            prompt: q('Cả ba hình chữ nhật đều có chu vi 12 cm. Con hãy xếp chúng theo diện tích, từ bé đến lớn.', 'All three rectangles have a 12 cm perimeter. Put them in order of area, SMALLEST first:'),
             items: [
               { text: q('Dài 5 cm, rộng 1 cm', '5 cm long, 1 cm wide') },
               { text: q('Dài 4 cm, rộng 2 cm', '4 cm long, 2 cm wide') },
               { text: q('Dài 3 cm, rộng 3 cm', '3 cm long, 3 cm wide') }
             ],
-            wrongFeedback: q('Tính từng hình: dài × rộng. 5 × 1 là bao nhiêu? 4 × 2? 3 × 3?', 'Work each one out: length × width. What is 5 × 1? 4 × 2? 3 × 3?'),
+            wrongFeedback: q('Con tính từng hình theo dài × rộng. 5 × 1 là bao nhiêu? 4 × 2 là bao nhiêu? 3 × 3 là bao nhiêu?', 'Work each one out: length × width. What is 5 × 1? 4 × 2? 3 × 3?'),
             explain: q('5 × 1 = 5, 4 × 2 = 8, 3 × 3 = 9. Hình càng gần vuông thì diện tích càng lớn.', '5 × 1 = 5, 4 × 2 = 8, 3 × 3 = 9. The closer to a square, the bigger the area.') }
         ]
       },
@@ -413,17 +413,17 @@
               { value: 30, feedback: q('30 là 20 + 10, mới có 2 cạnh. Một vòng đi qua 4 cạnh.', '30 is 20 + 10, only 2 sides. A lap passes 4 sides.') },
               { value: 200, feedback: q('200 là 20 × 10, tức là diện tích (200 ô vuông cạnh 1 m). Chạy một vòng quanh là chu vi.', '200 is 20 × 10, the area (200 squares with 1 m sides). A run round is the perimeter.') }
             ],
-            wrongFeedback: q('Một vòng đi qua 20, 10, 20, 10. Cộng lại xem.', 'One lap passes 20, 10, 20, 10. Add them.'),
+            wrongFeedback: q('Một vòng đi qua các cạnh 20, 10, 20, 10. Con cộng lại xem.', 'One lap passes 20, 10, 20, 10. Add them.'),
             explain: q('(20 + 10) × 2 = 60 m.', '(20 + 10) × 2 = 60 m.') },
 
           { id: 'a-tiles', type: 'mcq', kind: 'real-world',
             prompt: q('Sàn phòng chơi dài 4 m, rộng 3 m. Mỗi tấm xốp lót sàn là ô vuông cạnh 1 m. Cần mấy tấm để lót kín?', 'A playroom floor is 4 m long and 3 m wide. Each foam mat is a square with 1 m sides. How many mats cover it?'),
             options: [
-              { text: q('12 tấm', '12 mats'), correct: true, feedback: q('Đúng! 3 hàng, mỗi hàng 4 tấm: 4 × 3 = 12.', 'Yes! 3 rows of 4 mats: 4 × 3 = 12.') },
-              { text: q('14 tấm', '14 mats'), feedback: q('14 là chu vi (4 + 3) × 2. Lót sàn là phủ bên trong, cần diện tích.', '14 is the perimeter (4 + 3) × 2. Covering a floor fills the inside, so we need the area.') },
+              { text: q('12 tấm', '12 mats'), correct: true, feedback: q('Đúng! Có 3 hàng, mỗi hàng 4 tấm, nên 4 × 3 = 12.', 'Yes! 3 rows of 4 mats: 4 × 3 = 12.') },
+              { text: q('14 tấm', '14 mats'), feedback: q('14 là chu vi (4 + 3) × 2. Lót sàn là phủ kín bên trong, nên cần diện tích.', '14 is the perimeter (4 + 3) × 2. Covering a floor fills the inside, so we need the area.') },
               { text: q('7 tấm', '7 mats'), feedback: q('7 là 4 + 3. Hàng nào cũng cần đủ tấm nên phải nhân.', '7 is 4 + 3. Every row needs its mats, so we multiply.') }
             ],
-            explain: q('Lót kín sàn: diện tích = dài × rộng.', 'Covering a floor: area = length × width.') },
+            explain: q('Lót kín sàn thì diện tích = dài × rộng.', 'Covering a floor: area = length × width.') },
 
           { id: 'a-units', type: 'mcq', kind: 'explain',
             prompt: q('Một tờ giấy dài 5 cm, rộng 2 cm. Câu nào viết đúng đơn vị?', 'A card is 5 cm long and 2 cm wide. Which sentence uses the right units?'),
@@ -432,7 +432,7 @@
               { text: q('Chu vi 14 cm², diện tích 10 cm', 'Perimeter 14 cm², area 10 cm'), feedback: q('Hai đơn vị bị đảo. Chu vi là độ dài nên là cm.', 'The units are swapped. Perimeter is a length, so cm.') },
               { text: q('Chu vi 14 cm, diện tích 10 cm', 'Perimeter 14 cm, area 10 cm'), feedback: q('Diện tích đếm ô vuông nên viết cm² (có số 2 nhỏ).', 'Area counts squares, so we write cm² (with the small 2).') }
             ],
-            explain: q('Độ dài: cm. Diện tích: cm².', 'Length: cm. Area: cm².') }
+            explain: q('Độ dài viết cm. Diện tích viết cm².', 'Length: cm. Area: cm².') }
         ],
         mission: q('Lấy giấy kẻ ô. Vẽ hình 4 ô × 3 ô: bên trong 12 ô, quanh viền 14 cạnh ô.\nVẽ thêm hình 6 × 1 hoặc 5 × 2: viền cũng 14. Bên trong có bằng 12 không?\nRồi lấy thước đo quyển vở, tính chu vi bằng cm.', 'Take squared paper. Draw a 4 × 3 rectangle: 12 squares inside, 14 square sides round the border.\nNow draw 6 × 1 or 5 × 2: the border is 14 too. Is the inside 12?\nThen measure a notebook with a ruler and work out its perimeter in cm.')
       },
@@ -447,9 +447,9 @@
           { id: 'peri-formula', front: q('Chu vi hình chữ nhật tính thế nào? Vì sao nhân 2?', 'How do you find the perimeter of a rectangle? Why times 2?'),
             back: q('(dài + rộng) × 2. Có 2 cạnh dài và 2 cạnh rộng.', '(length + width) × 2. There are 2 long and 2 short sides.') },
           { id: 'area-formula', front: q('Diện tích hình chữ nhật tính thế nào? Vì sao nhân?', 'How do you find the area of a rectangle? Why multiply?'),
-            back: q('Dài × rộng. Các ô xếp thành hàng và cột như mảng, đếm là nhân.', 'Length × width. The squares form rows and columns like an array, so counting is multiplying.') },
+            back: q('Dài × rộng. Các ô xếp thành hàng và cột như mảng chấm, nên đếm ô chính là nhân.', 'Length × width. The squares form rows and columns like an array, so counting is multiplying.') },
           { id: 'same-peri', front: q('Hai hình cùng chu vi có cùng diện tích không? Cho ví dụ.', 'Do two shapes with the same perimeter have the same area? Give an example.'),
-            back: q('Không chắc. Chu vi 12 cm: 5 × 1 có diện tích 5, 3 × 3 có diện tích 9.', 'Not always. Perimeter 12 cm: 5 × 1 has area 5, 3 × 3 has area 9.'),
+            back: q('Chưa chắc. Cùng chu vi 12 cm, hình 5 × 1 có diện tích 5, còn hình 3 × 3 có diện tích 9.', 'Not always. Perimeter 12 cm: 5 × 1 has area 5, 3 × 3 has area 9.'),
             figure: { svg: figSame, alt: q('Ba hình chữ nhật cùng chu vi 12 cm, diện tích 5, 8 và 9.', 'Three rectangles with a 12 cm perimeter and areas 5, 8 and 9.') } },
           { id: 'units', front: q('Vì sao diện tích viết cm² còn chu vi viết cm?', 'Why is area in cm² but perimeter in cm?'),
             back: q('Chu vi là độ dài. Diện tích đếm ô vuông 1 cm × 1 cm.', 'Perimeter is a length. Area counts squares of 1 cm × 1 cm.') },

@@ -106,7 +106,7 @@
 
     KL.ui.addStyle('p7-reflection', '.rf-row{display:flex;gap:.6rem;align-items:center;margin-top:.5rem}.rf-row .wk-range{flex:1}');
 
-    var svg = S.create(W, H, { alt: { vi: 'Phòng thí nghiệm gương: đèn laze, gương, pháp tuyến và các góc; mặt gồ ghề; ảnh của vật qua gương phẳng.', en: 'Mirror lab: a laser, a mirror, the normal and the angles; a bumpy surface; the image of an object in a plane mirror.' } });
+    var svg = S.create(W, H, { alt: { vi: 'Phòng thí nghiệm gương gồm đèn laze, gương, pháp tuyến và các góc, mặt gồ ghề, và ảnh của vật qua gương phẳng.', en: 'Mirror lab: a laser, a mirror, the normal and the angles; a bumpy surface; the image of an object in a plane mirror.' } });
     var mkIn = S.arrowMarker(svg, LASER), mkOut = S.arrowMarker(svg, OUT), mkGrey = S.arrowMarker(svg, '#94a3b8');
     svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#f8fafc' }));
     var layer = el('g'); svg.appendChild(layer);
@@ -145,8 +145,8 @@
       { value: 'rough', label: { vi: 'Gồ ghề (như tờ giấy phóng to)', en: 'Bumpy (like magnified paper)' } }
     ], function () { return st.surface; }, function (v) { st.surface = v; }, 'surface');
 
-    var angleRow = h('div.wk-group', null, [bi({ vi: 'Góc tới: kéo đèn laze trên hình, hoặc kéo thanh này', en: 'Angle of incidence: drag the laser in the picture, or this slider' }, 'span', 'wk-label'), h('div.rf-row', null, [angleSlider])]);
-    var distRow = h('div.wk-group', null, [bi({ vi: 'Khoảng cách vật – gương: kéo vật trên hình, hoặc kéo thanh này', en: 'Object to mirror distance: drag the object, or this slider' }, 'span', 'wk-label'), h('div.rf-row', null, [distSlider, screenBtn])]);
+    var angleRow = h('div.wk-group', null, [bi({ vi: 'Góc tới (kéo đèn laze trên hình hoặc kéo thanh này)', en: 'Angle of incidence: drag the laser in the picture, or this slider' }, 'span', 'wk-label'), h('div.rf-row', null, [angleSlider])]);
+    var distRow = h('div.wk-group', null, [bi({ vi: 'Khoảng cách vật – gương (kéo vật trên hình hoặc kéo thanh này)', en: 'Object to mirror distance: drag the object, or this slider' }, 'span', 'wk-label'), h('div.rf-row', null, [distSlider, screenBtn])]);
     host.appendChild(h('div.wk-controls', null, [modeSeg.node]));
     host.appendChild(svg);
     host.appendChild(angleRow); host.appendChild(distRow);
@@ -241,10 +241,10 @@
       chips([
         { vi: 'Góc tới: ' + i + '°', en: 'Angle of incidence: ' + i + '°' },
         { vi: 'Góc phản xạ: ' + model.reflectionAngle(i) + '°', en: 'Angle of reflection: ' + model.reflectionAngle(i) + '°' },
-        { vi: 'Góc giữa tia tới và MẶT GƯƠNG (nét xám): ' + model.surfaceAngle(i) + '°, không phải góc tới', en: 'Angle between the ray and the MIRROR SURFACE (grey): ' + model.surfaceAngle(i) + '°, not the angle of incidence' }
+        { vi: 'Góc giữa tia tới và mặt gương (nét xám): ' + model.surfaceAngle(i) + '°, không phải góc tới', en: 'Angle between the ray and the MIRROR SURFACE (grey): ' + model.surfaceAngle(i) + '°, not the angle of incidence' }
       ]);
-      setMsg(i === 0 ? { vi: 'Chiếu vuông góc vào gương (góc tới 0°): tia phản xạ đi ngược trở lại đúng đường cũ.', en: 'Shining straight at the mirror (incidence 0°): the reflected ray goes straight back along the same path.' }
-        : i >= 75 ? { vi: 'Tia gần như lướt sát mặt gương, nên góc tới (đo từ pháp tuyến) rất LỚN: ' + i + '°.', en: 'The ray almost skims the mirror, so the angle of incidence (from the normal) is LARGE: ' + i + '°.' }
+      setMsg(i === 0 ? { vi: 'Chiếu vuông góc vào gương (góc tới 0°) thì tia phản xạ đi ngược trở lại đúng đường cũ.', en: 'Shining straight at the mirror (incidence 0°): the reflected ray goes straight back along the same path.' }
+        : i >= 75 ? { vi: 'Tia gần như lướt sát mặt gương, nên góc tới (đo từ pháp tuyến) rất lớn: ' + i + '°.', en: 'The ray almost skims the mirror, so the angle of incidence (from the normal) is LARGE: ' + i + '°.' }
         : { vi: 'Góc tới và góc phản xạ luôn bằng nhau, cả hai đo từ pháp tuyến (nét đứt).', en: 'The angles of incidence and reflection are always equal, both measured from the normal (dashed).' });
     }
 
@@ -266,15 +266,15 @@
       });
       var mid = rays[3];
       layer.appendChild(S.biText(W / 2, 26, st.surface === 'rough'
-        ? { vi: 'Mặt gồ ghề: mỗi chỗ một pháp tuyến (nét đứt), tia phản xạ toả đi nhiều hướng', en: 'Bumpy surface: each spot has its own normal (dashed); reflected rays go many ways' }
-        : { vi: 'Gương nhẵn: mọi pháp tuyến cùng hướng, các tia phản xạ song song', en: 'Smooth mirror: all normals point the same way; reflected rays stay parallel' }, { size: 15, weight: 800, fill: C.ink }));
+        ? { vi: 'Mặt gồ ghề, mỗi chỗ một pháp tuyến (nét đứt) nên tia phản xạ toả đi nhiều hướng', en: 'Bumpy surface: each spot has its own normal (dashed); reflected rays go many ways' }
+        : { vi: 'Gương nhẵn, mọi pháp tuyến cùng hướng nên các tia phản xạ song song', en: 'Smooth mirror: all normals point the same way; reflected rays stay parallel' }, { size: 15, weight: 800, fill: C.ink }));
       chips([
         { vi: 'Tia đậm: góc tới ' + Math.round(mid.i) + '°, góc phản xạ ' + Math.round(mid.r) + '° (đo từ pháp tuyến ở chỗ nó chạm)', en: 'Bold ray: incidence ' + Math.round(mid.i) + '°, reflection ' + Math.round(mid.r) + '° (from the normal where it lands)' },
         { vi: 'Độ toả của các tia phản xạ: ' + Math.round(model.spread(rays)) + '°', en: 'Spread of the reflected rays: ' + Math.round(model.spread(rays)) + '°' }
       ]);
       setMsg(st.surface === 'rough'
-        ? { vi: 'Từng tia VẪN tuân theo định luật phản xạ. Chỉ vì mỗi chỗ nghiêng một kiểu nên các tia hắt đi tứ tung: phản xạ khuếch tán.', en: 'Each ray STILL obeys the law of reflection. Only because every spot tilts differently do the rays scatter: diffuse reflection.' }
-        : { vi: 'Mặt nhẵn: chùm tia song song hắt ra vẫn song song, giữ nguyên "hình" mà nó mang theo. Đó là phản xạ gương.', en: 'Smooth surface: a parallel beam comes out still parallel, keeping the "picture" it carries. That is specular (mirror) reflection.' });
+        ? { vi: 'Từng tia vẫn tuân theo định luật phản xạ. Chỉ vì mỗi chỗ nghiêng một kiểu nên các tia hắt đi tứ tung, đó là phản xạ khuếch tán.', en: 'Each ray STILL obeys the law of reflection. Only because every spot tilts differently do the rays scatter: diffuse reflection.' }
+        : { vi: 'Mặt nhẵn thì chùm tia song song hắt ra vẫn song song, giữ nguyên "hình" mà chùm tia mang theo. Đó là phản xạ gương.', en: 'Smooth surface: a parallel beam comes out still parallel, keeping the "picture" it carries. That is specular (mirror) reflection.' });
       seenSurf[st.surface] = true;
       if (seenSurf.rough && seenSurf.smooth) ctx.done('rough');   // only after BOTH surfaces have been looked at
     }
@@ -320,7 +320,7 @@
       layer.appendChild(S.biText(img.x, OBJ_BASE - OBJ_H - 30, { vi: 'Ảnh (ảo)', en: 'Image (virtual)' }, { size: 14, weight: 800, fill: '#475569' }));
       if (st.screen) {
         layer.appendChild(el('rect', { x: img.x + 16, y: OBJ_BASE - OBJ_H - 6, width: 12, height: OBJ_H + 6, fill: '#1e293b' }));
-        layer.appendChild(S.biText(Math.min(W - 105, img.x + 34), OBJ_BASE - OBJ_H - 58, { vi: 'Màn chắn: không hiện ảnh của vật', en: 'Screen: no image of the object' }, { size: 13, weight: 800, fill: C.ink }));
+        layer.appendChild(S.biText(Math.min(W - 105, img.x + 34), OBJ_BASE - OBJ_H - 58, { vi: 'Màn chắn không hiện ảnh của vật', en: 'Screen: no image of the object' }, { size: 13, weight: 800, fill: C.ink }));
       }
       // distances
       var yD = OBJ_BASE + 22;
@@ -339,8 +339,8 @@
         { vi: 'Chiều cao: ảnh bằng vật', en: 'Height: image equals object' }
       ]);
       setMsg(st.screen
-        ? { vi: 'Không tia sáng nào thật sự đi ra sau gương, nên màn chắn không hứng được gì. Ảnh qua gương phẳng là ảnh ảo.', en: 'No light actually goes behind the mirror, so the screen catches nothing. The image in a plane mirror is virtual.' }
-        : { vi: 'Tia phản xạ vào mắt như thể đến từ một điểm sau gương; hai đường kéo dài (nét đứt) gặp nhau ở ảnh ảo. Mắt "thấy" ảnh ở đó.', en: 'The reflected rays enter the eye as if they came from one point behind the mirror; the two backward extensions (dashed) meet at the virtual image. The eye "sees" the image there.' });
+        ? { vi: 'Không có tia sáng nào thật sự đi ra sau gương, nên màn chắn không hứng được gì. Ảnh qua gương phẳng là ảnh ảo.', en: 'No light actually goes behind the mirror, so the screen catches nothing. The image in a plane mirror is virtual.' }
+        : { vi: 'Tia phản xạ vào mắt như thể đến từ một điểm sau gương. Hai đường kéo dài (nét đứt) gặp nhau ở ảnh ảo, và mắt "thấy" ảnh ở đó.', en: 'The reflected rays enter the eye as if they came from one point behind the mirror; the two backward extensions (dashed) meet at the virtual image. The eye "sees" the image there.' });
     }
 
     function draw() {

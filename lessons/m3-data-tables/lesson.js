@@ -217,7 +217,7 @@
       },
       explore: {
         widget: 'm3-data-tables/fruit-table',
-        intro: b('Có hai chế độ. **Đọc bảng**: bấm một số, xem hàng và cột sáng lên. **Kiểm đếm**: bấm từng quả để kẻ một vạch.',
+        intro: b('Có hai chế độ. Với **Đọc bảng**, con bấm một số và xem hàng, cột sáng lên. Với **Kiểm đếm**, con bấm từng quả để kẻ một vạch.',
           'There are two modes. **Read the table**: tap a number and see its row and column light up. **Count with tally marks**: tap each fruit to add one mark.'),
         tasks: [
           { id: 'read-cell', auto: true, text: b('Chạm ô Táo, cột Sáng. Đếm số chấm.', 'Tap Apples in the Morning column. Count the dots.') },
@@ -257,7 +257,7 @@
               o('Cam · Sáng', 'Oranges · Morning', 'Con nhìn đúng loại quả rồi. Hãy kiểm tra buổi.', 'You found the right fruit. Check the time.'),
               o('Chuối · Chiều', 'Bananas · Afternoon', 'Buổi đúng rồi. Hãy nhìn tên loại quả.', 'The time is right. Check the fruit name.'),
               o('Cam · Chiều', 'Oranges · Afternoon', 'Cả loại quả và buổi đều khớp.', 'Both the fruit and the time match.', true)
-            ], 'Ô cần tìm ở nơi hàng Cam gặp cột Chiều.', 'Look where the Oranges row meets the Afternoon column.') },
+            ], 'Ô cần tìm nằm ở chỗ hàng Cam gặp cột Chiều.', 'Look where the Oranges row meets the Afternoon column.') },
           { type: 'callout', kind: 'myth', text: b('**“Có một ô số to thì cả buổi nhiều hơn.”** Không đúng. Táo sáng 4, táo chiều chỉ 2. Nhưng cả chiều là 10, cả sáng là 9. Phải cộng cả cột.',
             '**“One big cell means the whole time has more.”** Not true. Morning apples are 4, afternoon apples only 2. But the whole afternoon is 10 and the morning 9. Add the whole column.') },
           { type: 'callout', kind: 'myth', text: b('**“Hai ô cùng một số thì cùng loại quả.”** Không. Chuối sáng và táo chiều đều là 2. Số cho biết bao nhiêu. Tên hàng cho biết là quả gì.',
@@ -327,10 +327,10 @@
             prompt: b('Muốn trả lời câu hỏi này, con đọc một hàng hay một cột?', 'To answer this question, do you read one row or one column?'),
             buckets: [{ id: 'row', label: b('Đọc một hàng', 'Read one row') }, { id: 'col', label: b('Đọc một cột', 'Read one column') }],
             items: [
-              { text: b('Táo bán buổi nào nhiều hơn?', 'In which time were more apples sold?'), bucket: 'row', feedback: b('Cùng loại quả, hai buổi: đọc hàng Táo.', 'One fruit at two times: read the Apples row.') },
-              { text: b('Buổi chiều bán tất cả bao nhiêu quả?', 'How many fruits were sold in the afternoon in all?'), bucket: 'col', feedback: b('Cả một buổi: cộng cột Chiều.', 'A whole time: add the Afternoon column.') },
-              { text: b('Cả hai buổi bán được bao nhiêu quả cam?', 'How many oranges were sold in both times together?'), bucket: 'row', feedback: b('Một loại quả qua hai buổi: cộng hàng Cam.', 'One fruit over two times: add the Oranges row.') },
-              { text: b('Buổi sáng, loại quả nào bán nhiều nhất?', 'In the morning, which fruit sold the most?'), bucket: 'col', feedback: b('Một buổi, so các loại quả: đọc cột Sáng.', 'One time, comparing fruits: read the Morning column.') }
+              { text: b('Táo bán buổi nào nhiều hơn?', 'In which time were more apples sold?'), bucket: 'row', feedback: b('Cùng một loại quả ở hai buổi, nên đọc hàng Táo.', 'One fruit at two times: read the Apples row.') },
+              { text: b('Buổi chiều bán tất cả bao nhiêu quả?', 'How many fruits were sold in the afternoon in all?'), bucket: 'col', feedback: b('Hỏi cả một buổi, nên cộng cột Chiều.', 'A whole time: add the Afternoon column.') },
+              { text: b('Cả hai buổi bán được bao nhiêu quả cam?', 'How many oranges were sold in both times together?'), bucket: 'row', feedback: b('Một loại quả ở cả hai buổi, nên cộng hàng Cam.', 'One fruit over two times: add the Oranges row.') },
+              { text: b('Buổi sáng, loại quả nào bán nhiều nhất?', 'In the morning, which fruit sold the most?'), bucket: 'col', feedback: b('So các loại quả trong một buổi, nên đọc cột Sáng.', 'One time, comparing fruits: read the Morning column.') }
             ],
             explain: b('Một loại quả thì đọc hàng. Một buổi thì đọc cột.', 'One fruit: read a row. One time: read a column.') },
           Object.assign(q('p-equal-two', 'explain', 'Hai ô cùng ghi 2. Chúng có chắc đếm cùng loại quả không?',
@@ -338,7 +338,7 @@
               o('Chắc chắn, vì hai số bằng nhau thì cùng loại', 'Sure, because equal numbers mean the same kind', 'Số cho biết bao nhiêu. Tên hàng mới cho biết loại quả.', 'The number tells how many. The row heading tells the kind.'),
               o('Chắc chắn, nếu hai ô cùng nằm trong cột Sáng', 'Sure, if both cells are in the Morning column', 'Cột cho biết buổi. Một buổi có nhiều loại quả.', 'The column tells the time. One time can include several fruits.'),
               o('Chưa chắc, phải xem tên hàng của hai ô', 'Not sure, we must check both row headings', 'Hai hàng có thể ghi hai loại quả khác nhau.', 'Two rows can count two different kinds of fruit.', true)
-            ], 'Táo · Chiều và Chuối · Sáng đều ghi 2 nhưng đếm khác loại.', 'Apples · Afternoon and Bananas · Morning both show 2, but count different fruits.'), { figure: fruitFigure }),
+            ], 'Táo · Chiều và Chuối · Sáng đều ghi 2, nhưng đếm hai loại quả khác nhau.', 'Apples · Afternoon and Bananas · Morning both show 2, but count different fruits.'), { figure: fruitFigure }),
           { id: 'p-fives', type: 'numeric', kind: 'connect',
             prompt: b('Cô Ba kẻ 3 nhóm vạch gạch chéo, mỗi nhóm 5 quả, và thêm 2 vạch lẻ. Tất cả bao nhiêu quả?', 'Co Ba draws 3 crossed groups of 5 and 2 single marks. How many fruits in all?'),
             answer: 17, tolerance: 0, unit: b('quả', 'fruits'),
@@ -381,14 +381,14 @@
               o('Lấy số phiếu của món được chọn nhiều nhất bảng'.replace(' bảng',''), 'Take the votes of the most popular dish', 'Số đó chỉ là các bạn chọn một món. Còn các món khác nữa.', 'That counts only one dish. Other dishes got votes too.'),
               o('Đếm xem bảng có bao nhiêu hàng và bao nhiêu cột', 'Count how many rows and columns the table has', 'Số hàng cho biết có mấy món, không cho biết có mấy bạn.', 'The number of rows tells how many dishes, not how many children.')
             ], '7 + 5 + 3 + 5 = 20 bạn.', '7 + 5 + 3 + 5 = 20 children.'),
-          q('a-limit', 'explain', 'Bảng bình chọn này KHÔNG cho biết điều gì?',
+          q('a-limit', 'explain', 'Bảng bình chọn này không cho biết điều gì?',
             'What does this vote table NOT tell us?', [
               o('Vì sao các bạn thích món đó', 'Why the children like that dish', 'Đúng. Bảng chỉ có số phiếu, không có lí do. Muốn biết thì phải hỏi các bạn.', 'Right. The table has only vote counts, not reasons. To know, we must ask the children.', true),
               o('Món nào ít bạn chọn nhất', 'Which dish had the fewest votes', 'Bảng cho biết điều này: Bún riêu chỉ có 3 phiếu.', 'The table shows this: Crab noodle soup has only 3 votes.'),
               o('Có bao nhiêu bạn chọn món phở', 'How many children chose pho', 'Bảng cho biết điều này: 7 bạn.', 'The table shows this: 7 children.')
             ], 'Bảng cho biết có bao nhiêu, không cho biết vì sao.', 'A table tells how many, not why.')
         ],
-        mission: b('Hỏi 10 người trong nhà hoặc ở lớp: thích táo, chuối hay cam nhất? Mỗi người kẻ một vạch. Vẽ bảng ba hàng rồi điền số. Cộng lại có đủ 10 không?',
+        mission: b('Con hỏi 10 người trong nhà hoặc ở lớp xem ai thích táo, chuối hay cam nhất. Mỗi người, con kẻ một vạch. Rồi vẽ bảng ba hàng và điền số. Cộng lại có đủ 10 không?',
           'Ask 10 people at home or in class: do they like apples, bananas or oranges most? Draw one mark per person. Draw a table with three rows and fill in the numbers. Do they add up to 10?')
       },
       review: {
@@ -400,7 +400,7 @@
           card('r-big', 'Một ô có số to thì cả buổi có nhiều hơn không?', 'If one cell has a big number, does the whole time have more?', 'Chưa chắc. Phải cộng cả cột mới biết.', 'Not necessarily. Add the whole column to know.'),
           card('r-zero', 'Nếu ô Chuối · Sáng ghi 0 thì số 0 nói gì?', 'Suppose the Bananas · Morning cell shows 0. What does that mean?', 'Buổi sáng không bán quả chuối nào.', 'No bananas were sold in the morning.'),
           card('r-equal', 'Hai ô cùng ghi 5. Chúng có chắc đếm cùng loại quả?', 'Two cells both show 5. Must they count the same fruit?', 'Chưa chắc. Xem tên hàng của hai ô.', 'Not necessarily. Check the row headings.'),
-          card('r-tally', 'Kiểm đếm bằng vạch: vạch thứ năm vẽ thế nào?', 'In a tally, how do you draw the fifth mark?', 'Gạch chéo qua bốn vạch. Mỗi nhóm như vậy là 5.', 'Draw it across the four bars. Each such group is 5.'),
+          card('r-tally', 'Khi kiểm đếm, vạch thứ năm vẽ thế nào?', 'In a tally, how do you draw the fifth mark?', 'Gạch chéo qua bốn vạch. Mỗi nhóm như vậy là 5.', 'Draw it across the four bars. Each such group is 5.'),
           card('r-limit', 'Bảng số liệu cho biết điều gì, không cho biết điều gì?', 'What does a data table tell us, and what does it not tell us?', 'Cho biết có bao nhiêu. Không cho biết vì sao.', 'It tells how many. It does not tell why.')
         ]
       }

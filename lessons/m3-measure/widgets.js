@@ -200,7 +200,7 @@
         var len = model.ruler.objects[st.obj].mm;
         if (!st.fine) {
           var c = model.ruler.cmOnly(len);
-          setMsg({ vi: c === 0 ? 'Thước chỉ có cm: con chỉ nói được “chưa tới 1 cm”. Bật thước có vạch mm để đo.' : 'Thước chỉ có cm: con chỉ nói được “hơn ' + c + ' cm, chưa tới ' + (c + 1) + ' cm”. Bật thước có vạch mm để đo.',
+          setMsg({ vi: c === 0 ? 'Thước chỉ có cm nên con chỉ nói được “chưa tới 1 cm”. Hãy bật thước có vạch mm để đo.' : 'Thước chỉ có cm nên con chỉ nói được “hơn ' + c + ' cm, chưa tới ' + (c + 1) + ' cm”. Hãy bật thước có vạch mm để đo.',
                    en: c === 0 ? 'A cm-only ruler can only say “less than 1 cm”. Switch on the mm marks to measure.' : 'A cm-only ruler can only say “more than ' + c + ' cm, less than ' + (c + 1) + ' cm”. Switch on the mm marks to measure.' });
           return;
         }
@@ -211,9 +211,9 @@
           st.solved[st.obj] = true;
           if (st.obj === 'eraser') ctx.done('eraser');
         } else if (r.kind === 'endmark') {
-          setMsg({ vi: 'Con đã đọc vạch ở đầu bên phải. Nhưng đầu bên trái nằm ở vạch 1 cm = 10 mm. Lấy vạch bên phải trừ vạch bên trái.', en: 'You read the mark at the right end. But the left end sits at 1 cm = 10 mm. Take the right mark minus the left mark.' });
+          setMsg({ vi: 'Con đã đọc vạch ở đầu bên phải. Nhưng đầu bên trái nằm ở vạch 1 cm, tức là 10 mm. Con lấy vạch bên phải trừ vạch bên trái.', en: 'You read the mark at the right end. But the left end sits at 1 cm = 10 mm. Take the right mark minus the left mark.' });
         } else {
-          setMsg({ vi: 'Chưa đúng. Nhìn kính lúp: đầu phải qua mấy cm và thêm mấy vạch mm?', en: 'Not yet. Look in the magnifier: how many whole cm, and how many extra mm ticks?' });
+          setMsg({ vi: 'Chưa đúng. Nhìn kính lúp xem, đầu phải qua mấy cm và thêm mấy vạch mm?', en: 'Not yet. Look in the magnifier: how many whole cm, and how many extra mm ticks?' });
         }
       }
       render();
@@ -276,8 +276,8 @@
           var kg = B.kgText(mass);
           m = { vi: 'Thăng bằng! ' + NAMES[st.item].vi + ' nặng ' + mass + ' g' + (kg ? ' = ' + kg : '') + '.', en: 'Balanced! The ' + NAMES[st.item].en.toLowerCase() + ' weighs ' + mass + ' g' + (kg ? ' = ' + kg : '') + '.' };
           if (st.item === 'sugar') ctx.done('balance');
-        } else if (sum < mass) m = { vi: 'Đĩa trái chúi xuống: vật còn nặng hơn quả cân. Thêm quả cân.', en: 'The left pan sinks: the object is heavier than the weights. Add a weight.' };
-        else m = { vi: 'Đĩa phải chúi xuống: quả cân nặng quá. Bỏ bớt quả cân.', en: 'The right pan sinks: the weights are too heavy. Take one off.' };
+        } else if (sum < mass) m = { vi: 'Đĩa trái chúi xuống vì vật còn nặng hơn quả cân. Hãy thêm quả cân.', en: 'The left pan sinks: the object is heavier than the weights. Add a weight.' };
+        else m = { vi: 'Đĩa phải chúi xuống vì quả cân nặng quá. Hãy bỏ bớt quả cân.', en: 'The right pan sinks: the weights are too heavy. Take one off.' };
         KL.ui.clear(msg).appendChild(bi(m));
       }
       render();
@@ -339,7 +339,7 @@
       pane.appendChild(svg);
       pane.appendChild(h('div.ms-row', null, [bi({ vi: 'Nhiệt kế chỉ bao nhiêu °C?', en: 'What does it read, in °C?' }, 'span', 'wk-label')]));
       pane.appendChild(optBox); pane.appendChild(msg);
-      pane.appendChild(h('p.ms-note', null, bi({ vi: 'Chỉ đọc nhiệt kế. Không tự đo nước nóng: nước sôi (100 °C) làm bỏng, chỉ người lớn được đụng vào.', en: 'Reading only. Never measure hot water yourself: boiling water (100 °C) burns. Only adults handle it.' })));
+      pane.appendChild(h('p.ms-note', null, bi({ vi: 'Con chỉ đọc nhiệt kế. Đừng tự đo nước nóng, vì nước sôi (100 °C) làm bỏng. Chỉ người lớn được đụng vào.', en: 'Reading only. Never measure hot water yourself: boiling water (100 °C) burns. Only adults handle it.' })));
       function render() {
         S.clear(dyn);
         var X = 320, BOT = 330, PXC = 5, v, y;

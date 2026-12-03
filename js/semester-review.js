@@ -40,7 +40,7 @@
     id: '', grade: 7, title: TITLE,
     entry: { vi: 'Làm đề ôn · 20 câu', en: 'Start practice · 20 questions' },
     intro: [{ vi: '20 câu · khoảng 30 phút. Làm hết rồi nộp để xem lời giải và điểm từng phần.', en: '20 questions · about 30 minutes. Submit for explanations and a score for each part.' },
-      { vi: 'Đề ôn phần Lý–Hóa trong app. Đối chiếu thêm đề cương của trường nếu có phần Sinh hoặc tự luận.', en: 'This covers the app’s physics and chemistry topics. Check the school outline for biology or written questions.' }],
+      { vi: 'Đề này ôn phần Lý và Hoá có trong app. Nếu đề cương của trường có thêm phần Sinh hoặc tự luận, con nhớ ôn thêm nhé.', en: 'This covers the app’s physics and chemistry topics. Check the school outline for biology or written questions.' }],
     optionalLabel: { vi: 'Thêm 3 câu Nam châm nếu có trong đề cương', en: 'Add 3 magnetism questions if on your syllabus' },
     groups: function () { return questions().map(function (g, i) { return { title: g.title, optional: i === 3, items: g.items }; }); }
   };
@@ -131,7 +131,7 @@
       result.appendChild(h('ul', null, scores.map(function (part, i) {
         return part.total ? h('li', null, [bi(parts[i].title, 'span'), ' · ' + part.right + '/' + part.total]) : null;
       })));
-      if (solutions.length) result.appendChild(text('Lời giải bài tự luận đã hiện ở phía trên. Con so với bài làm trên giấy và tự chấm.', 'Written solutions are shown above. Compare with your paper.', 'p'));
+      if (solutions.length) result.appendChild(text('Lời giải bài tự luận đã hiện ở phía trên. Con so với bài làm trên giấy rồi tự chấm nhé.', 'Written solutions are shown above. Compare with your paper.', 'p'));
       result.appendChild(h('button.btn', { type: 'button', onclick: function () { ui.clear(main); KL.views.semesterReview(main, examId); root.scrollTo(0, 0); } },
         text('Làm lại đề', 'Try the test again', 'span')));
       result.focus();
@@ -148,7 +148,7 @@
       if (part.optional) { extras.push(section); section.hidden = true; }
     });
     if (exam.written && exam.written.length) {
-      writtenHost.appendChild(text('Phần tự luận · làm ra giấy', 'Written part · on paper', 'h2'));
+      writtenHost.appendChild(text('Phần tự luận, con làm ra giấy', 'Written part · on paper', 'h2'));
       exam.written.forEach(function (w) {
         var sol = h('div.semester-feedback', { hidden: true, 'data-written-solution': w.id }, [text('Lời giải', 'Solution', 'strong'), bi(w.solution, 'p')]);
         solutions.push(sol);

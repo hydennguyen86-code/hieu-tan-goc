@@ -50,11 +50,11 @@
       if (big) s += L(x(v), 162, String(v), INK, 16);
     }
     s += '<path d="M' + x(-1.5) + ',130 A145,62 0 0 1 ' + x(1.5) + ',130" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
-    s += T(350, 52, 'hai số đối: cách 0 bằng nhau', 'opposites: same distance to 0', { size: 14, weight: 700, fill: PURPLE });
+    s += T(350, 52, 'hai số đối cách đều 0', 'opposites: same distance to 0', { size: 14, weight: 700, fill: PURPLE });
     s += dot(x(-1.5), 130, 6, BLUE) + L(x(-1.5), 100, '−3/2', '#1d4ed8', 18);
     s += dot(x(1.5), 130, 6, BLUE) + L(x(1.5), 100, '3/2', '#1d4ed8', 18);
     s += dot(x(0.5), 130, 6, ORANGE) + L(x(0.5), 196, '1/2 = 0,5', '#c2410c', 16);
-    s += T(350, 226, 'Mỗi số hữu tỉ là một điểm; chia đơn vị thành b phần để đặt a/b (b > 0)', 'To plot a/b (b > 0), split each unit into b equal parts', { size: 13.5, weight: 700, fill: MUTED });
+    s += T(350, 226, 'Mỗi số hữu tỉ là một điểm. Chia đơn vị thành b phần để đặt a/b (b > 0)', 'To plot a/b (b > 0), split each unit into b equal parts', { size: 13.5, weight: 700, fill: MUTED });
     return s + '</svg>';
   })();
 
@@ -348,7 +348,7 @@
     steps: {
       /* 1 ---------------------------------------------------------------- */
       hook: {
-        scenario: { vi: 'Bản tin thời tiết mùa đông: đêm qua đỉnh Mẫu Sơn (Lạng Sơn) lạnh −2°C. Đến trưa, trời hửng nắng và nhiệt độ tăng thêm đúng 5°C so với đêm qua.', en: 'A winter weather report: last night the Mau Son peak (Lang Son) was at -2°C. By noon the sun comes out and the temperature rises exactly 5°C from last night.' },
+        scenario: { vi: 'Trong bản tin thời tiết mùa đông, đêm qua đỉnh Mẫu Sơn (Lạng Sơn) lạnh −2°C. Đến trưa trời hửng nắng, nhiệt độ tăng thêm đúng 5°C so với đêm qua.', en: 'A winter weather report: last night the Mau Son peak (Lang Son) was at -2°C. By noon the sun comes out and the temperature rises exactly 5°C from last night.' },
         figure: { svg: figTherm, alt: { vi: 'Nhiệt kế chỉ −2°C, mũi tên xanh đi lên 5°C, dấu hỏi ở mức nhiệt độ mới.', en: 'A thermometer reading -2°C, a green arrow going up 5°C, a question mark at the new temperature.' } },
         prompt: { vi: 'Nhiệt độ lúc trưa ở Mẫu Sơn là bao nhiêu?', en: 'What is the temperature at noon on Mau Son?' },
         options: [
@@ -357,18 +357,18 @@
           { text: { vi: '−7°C, vì đã âm thì lạnh thêm.', en: '-7°C, because once negative it only gets colder.' } }
         ],
         answer: 1,
-        reveal: { vi: 'Đúng là 3°C: xuất phát từ −2 rồi ấm thêm 5, con đi lên 5 nấc trên trục số và vượt qua 0 để tới 3. Những số như −2, 3, và cả những phân số như −1/2, 3/4 đều là **số hữu tỉ**. Hôm nay con sẽ tự thấy vì sao chúng xếp được lên một trục số, so sánh được, và cộng trừ nhân chia được mà không cần học vẹt quy tắc.', en: 'It is 3°C: starting at -2 and warming by 5, you climb 5 notches on the number line, cross 0 and land on 3. Numbers like -2, 3, and fractions like -1/2, 3/4 are all **rational numbers**. Today you will see why they fit on one number line, can be compared, and can be added, subtracted, multiplied and divided without memorising rules by rote.' }
+        reveal: { vi: 'Đúng là 3°C. Xuất phát từ −2 rồi ấm thêm 5, con đi lên 5 nấc trên trục số, vượt qua 0 và tới 3. Những số như −2, 3, và cả những phân số như −1/2, 3/4 đều là **số hữu tỉ**. Hôm nay con sẽ tự thấy vì sao các số này xếp được lên một trục số, so sánh được, và cộng trừ nhân chia được, mà không cần học vẹt quy tắc.', en: 'It is 3°C: starting at -2 and warming by 5, you climb 5 notches on the number line, cross 0 and land on 3. Numbers like -2, 3, and fractions like -1/2, 3/4 are all **rational numbers**. Today you will see why they fit on one number line, can be compared, and can be added, subtracted, multiplied and divided without memorising rules by rote.' }
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Trục số dưới đây chạy từ −5 đến 5 và được cắt thành từng ô nhỏ bằng 1/6. Con **kéo điểm A và điểm B** (hoặc dùng thanh trượt) để đặt các số hữu tỉ. Bấm **Số đối của A** để thấy điểm biểu diễn số đối qua gốc 0, rồi bấm **A đi thêm B** để xem phép cộng như một bước đi. Mô phỏng chỉ chọn được các bội của 1/6. Chẳng hạn, 1/4 nằm giữa vạch 1/6 và 2/6 nên không đặt được A đúng vào 1/4.', en: 'The number line below runs from -5 to 5 and is cut into small cells of 1/6. **Drag points A and B** (or use the sliders) to place rational numbers. Press **Opposite of A** to see the mirror point across 0, then **A walks B** to see addition as a walk. The simulator only selects multiples of 1/6. For instance, 1/4 lies between the 1/6 and 2/6 ticks, so you cannot put A exactly at 1/4.' },
+        intro: { vi: 'Trục số dưới đây chạy từ −5 đến 5, mỗi ô nhỏ dài 1/6. Con **kéo điểm A và điểm B** (hoặc dùng thanh trượt) để đặt các số hữu tỉ. Bấm **Số đối của A** để thấy điểm biểu diễn số đối của A, đối xứng qua gốc 0. Rồi bấm **A đi thêm B** để xem phép cộng như một bước đi. Bài mô phỏng này chỉ chọn được các bội của 1/6. Chẳng hạn, 1/4 nằm giữa vạch 1/6 và 2/6, nên con không đặt được A đúng vào 1/4.', en: 'The number line below runs from -5 to 5 and is cut into small cells of 1/6. **Drag points A and B** (or use the sliders) to place rational numbers. Press **Opposite of A** to see the mirror point across 0, then **A walks B** to see addition as a walk. The simulator only selects multiples of 1/6. For instance, 1/4 lies between the 1/6 and 2/6 ticks, so you cannot put A exactly at 1/4.' },
         widget: 'm7-rational/line',
         tasks: [
           { id: 'place', auto: true, text: { vi: 'Kéo A đến ít nhất 3 vị trí khác nhau, trong đó có một điểm âm nằm giữa hai số nguyên (ví dụ giữa −2 và −1). Đọc giá trị phân số của nó.', en: 'Drag A to at least 3 different positions, including a negative point between two integers (for example between -2 and -1). Read its fraction value.' } },
-          { id: 'compare', auto: true, text: { vi: 'Đặt A bên trái B, rồi đổi lại cho A bên phải B. Nhìn dấu so sánh đổi chiều: điểm bên nào lớn hơn?', en: 'Put A to the left of B, then swap so A is to the right of B. Watch the comparison sign flip: which side is greater?' } },
+          { id: 'compare', auto: true, text: { vi: 'Đặt A bên trái B, rồi đổi lại cho A bên phải B. Con nhìn dấu so sánh đổi chiều. Điểm ở bên nào thì lớn hơn?', en: 'Put A to the left of B, then swap so A is to the right of B. Watch the comparison sign flip: which side is greater?' } },
           { id: 'mirror', auto: true, text: { vi: 'Bật "Số đối của A" khi A dương và khi A âm. Hai điểm A và số đối của nó nằm thế nào so với 0?', en: 'Turn on "Opposite of A" with A positive and with A negative. How do A and its opposite sit relative to 0?' } },
-          { id: 'walk', auto: true, text: { vi: 'Dùng "A đi thêm B": đặt A = −2, B = 5 rồi cho đi (đúng như bản tin). Sau đó thử A = 1/2, B = 1/3 và đọc phương trình cộng ở dưới.', en: 'Use "A walks B": set A = -2, B = 5 and walk (just like the report). Then try A = 1/2, B = 1/3 and read the addition equation below.' } }
+          { id: 'walk', auto: true, text: { vi: 'Dùng "A đi thêm B", đặt A = −2, B = 5 rồi cho A đi, giống như bản tin thời tiết. Sau đó thử A = 1/2, B = 1/3 và đọc phép cộng ở dưới.', en: 'Use "A walks B": set A = -2, B = 5 and walk (just like the report). Then try A = 1/2, B = 1/3 and read the addition equation below.' } }
         ]
       },
 
@@ -392,12 +392,12 @@
           { type: 'check', question: { id: 'c-place', type: 'mcq',
             prompt: { vi: 'Điểm biểu diễn số −3/2 trên trục số nằm ở đâu?', en: 'Where does the point for -3/2 sit on the number line?' },
             options: [
-              { text: { vi: 'Giữa −2 và −1', en: 'Between -2 and -1' }, correct: true, feedback: { vi: '−3/2 = −1,5: chia mỗi đơn vị làm 2 phần rồi đi 3 phần về trái từ 0, điểm rơi giữa −2 và −1.', en: '-3/2 = -1.5: cut each unit into 2 parts and step 3 parts left from 0; the point lands between -2 and -1.' } },
-              { text: { vi: 'Giữa −1 và 0', en: 'Between -1 and 0' }, feedback: { vi: 'Đó là chỗ của −1/2. −3/2 có độ lớn 1,5 nên phải xa 0 hơn −1: nằm bên trái −1.', en: 'That is where -1/2 sits. -3/2 has size 1.5, so it is farther from 0 than -1: left of -1.' } },
+              { text: { vi: 'Giữa −2 và −1', en: 'Between -2 and -1' }, correct: true, feedback: { vi: '−3/2 = −1,5. Chia mỗi đơn vị làm 2 phần rồi đi 3 phần về bên trái từ 0, điểm sẽ rơi giữa −2 và −1.', en: '-3/2 = -1.5: cut each unit into 2 parts and step 3 parts left from 0; the point lands between -2 and -1.' } },
+              { text: { vi: 'Giữa −1 và 0', en: 'Between -1 and 0' }, feedback: { vi: 'Đó là chỗ của −1/2. −3/2 có độ lớn 1,5 nên phải xa 0 hơn −1, tức là nằm bên trái −1.', en: 'That is where -1/2 sits. -3/2 has size 1.5, so it is farther from 0 than -1: left of -1.' } },
               { text: { vi: 'Giữa 1 và 2', en: 'Between 1 and 2' }, feedback: { vi: 'Số âm nằm bên trái 0. Con đã bỏ dấu âm và đặt 3/2 thay vì −3/2.', en: 'Negatives lie left of 0. You dropped the sign and placed 3/2 instead of -3/2.' } }
             ],
-            explain: { vi: 'Viết phân số với mẫu dương b. Chia mỗi đơn vị thành b phần bằng nhau. Từ 0, đi a phần sang phải nếu a dương; nếu a âm, đi sang trái số phần bằng số đối của a. Tử số 0 cho điểm 0.', en: 'Use a positive denominator b. Divide each unit into b equal parts. From 0, go a parts right if a is positive, or -a parts left if a is negative. A zero numerator gives the point 0.' } } },
-          { type: 'chain', title: { vi: 'So sánh: vì sao bên phải lớn hơn?', en: 'Comparing: why is the right greater?' }, items: [
+            explain: { vi: 'Con viết phân số với mẫu dương b, rồi chia mỗi đơn vị thành b phần bằng nhau. Từ 0, nếu a dương thì đi a phần sang phải. Nếu a âm thì đi sang trái số phần bằng số đối của a. Tử số bằng 0 thì ta được điểm 0.', en: 'Use a positive denominator b. Divide each unit into b equal parts. From 0, go a parts right if a is positive, or -a parts left if a is negative. A zero numerator gives the point 0.' } } },
+          { type: 'chain', title: { vi: 'Vì sao số bên phải thì lớn hơn?', en: 'Comparing: why is the right greater?' }, items: [
             { svg: picRight, alt: { vi: 'Trục số từ −3 đến 3, mũi tên chỉ sang phải: lớn dần. Điểm −2 và 3: −2 < 3.', en: 'A number line from -3 to 3 with an arrow to the right: bigger. Points -2 and 3: -2 < 3.' },
               text: { vi: 'Trên trục số, đi sang phải là cộng thêm một số dương. Nên điểm bên phải luôn lớn hơn điểm bên trái.', en: 'On the number line, moving right adds a positive amount. So the right point is always greater than the left one.' } },
             { svg: picTwelfths, alt: { vi: 'Hai thanh 12 ô: 2/3 = 8/12 tô 8 ô, 3/4 = 9/12 tô 9 ô. Vậy 2/3 < 3/4.', en: 'Two bars of 12 cells: 2/3 = 8/12 has 8 shaded, 3/4 = 9/12 has 9. So 2/3 < 3/4.' },
@@ -412,13 +412,13 @@
             figure: { svg: figCompare, alt: { vi: 'Đoạn trục số từ −1 đến 0 chia 12 ô. Điểm −3/4 và −2/3 được đánh dấu.', en: 'The segment from -1 to 0 cut into 12 cells. The points -3/4 and -2/3 are marked.' } },
             prompt: { vi: 'So sánh −2/3 và −3/4. Dấu nào đúng?', en: 'Compare -2/3 and -3/4. Which sign is correct?' },
             options: [
-              { text: { vi: '−2/3 > −3/4', en: '-2/3 > -3/4' }, correct: true, feedback: { vi: 'Quy đồng mẫu 12: −2/3 = −8/12, −3/4 = −9/12. Vì −8 > −9 nên −2/3 > −3/4; trên trục số −2/3 nằm bên phải.', en: 'Common denominator 12: -2/3 = -8/12, -3/4 = -9/12. Since -8 > -9, -2/3 > -3/4; on the line -2/3 is to the right.' } },
-              { text: { vi: '−2/3 < −3/4', en: '-2/3 < -3/4' }, feedback: { vi: 'Con so 8 < 9 rồi giữ nguyên dấu. Nhưng với số âm, tử số âm lớn hơn (−8 > −9) mới là số lớn hơn: −8/12 nằm bên phải −9/12.', en: 'You compared 8 < 9 and kept the sign. But for negatives the larger (less negative) numerator wins: -8 > -9, and -8/12 lies right of -9/12.' } },
-              { text: { vi: '−2/3 = −3/4', en: '-2/3 = -3/4' }, feedback: { vi: 'Hai phân số chỉ bằng nhau khi quy đồng cho cùng tử số: −8/12 khác −9/12. Nhìn hình: hai điểm không trùng nhau.', en: 'Two fractions are equal only if a common denominator gives the same numerator: -8/12 differs from -9/12. In the picture the points do not coincide.' } }
+              { text: { vi: '−2/3 > −3/4', en: '-2/3 > -3/4' }, correct: true, feedback: { vi: 'Quy đồng mẫu 12 thì −2/3 = −8/12 và −3/4 = −9/12. Vì −8 > −9 nên −2/3 > −3/4. Trên trục số, −2/3 nằm bên phải.', en: 'Common denominator 12: -2/3 = -8/12, -3/4 = -9/12. Since -8 > -9, -2/3 > -3/4; on the line -2/3 is to the right.' } },
+              { text: { vi: '−2/3 < −3/4', en: '-2/3 < -3/4' }, feedback: { vi: 'Con so 8 < 9 rồi giữ nguyên dấu. Nhưng với số âm, số nào có tử lớn hơn (−8 > −9) mới là số lớn hơn, vì −8/12 nằm bên phải −9/12.', en: 'You compared 8 < 9 and kept the sign. But for negatives the larger (less negative) numerator wins: -8 > -9, and -8/12 lies right of -9/12.' } },
+              { text: { vi: '−2/3 = −3/4', en: '-2/3 = -3/4' }, feedback: { vi: 'Hai phân số chỉ bằng nhau khi quy đồng về cùng mẫu mà tử số cũng bằng nhau. Ở đây −8/12 khác −9/12. Nhìn hình thì hai điểm không trùng nhau.', en: 'Two fractions are equal only if a common denominator gives the same numerator: -8/12 differs from -9/12. In the picture the points do not coincide.' } }
             ],
-            explain: { vi: 'So sánh số hữu tỉ âm: quy đồng mẫu dương, tử số nào lớn hơn thì số đó lớn hơn (ít âm hơn).', en: 'To compare negative rationals: use a common positive denominator; the larger numerator is the larger (less negative) number.' } } },
+            explain: { vi: 'Muốn so sánh số hữu tỉ âm, ta quy đồng về mẫu dương. Số nào có tử số lớn hơn thì số đó lớn hơn (ít âm hơn).', en: 'To compare negative rationals: use a common positive denominator; the larger numerator is the larger (less negative) number.' } } },
           { type: 'text', text: { vi: 'Cộng số dương: đi sang phải. Cộng số âm: đi sang trái. Trừ một số là cộng số đối của nó: 3 − 5 = 3 + (−5) = −2. Vậy trừ quay về cộng.', en: 'Adding a positive: step right. Adding a negative: step left. Subtracting a number is adding its opposite: 3 - 5 = 3 + (-5) = -2. So subtraction turns into addition.' } },
-          { type: 'chain', title: { vi: 'Cộng phân số: vì sao phải cùng cỡ miếng?', en: 'Adding fractions: why the same piece size?' }, items: [
+          { type: 'chain', title: { vi: 'Vì sao khi cộng phân số phải cùng cỡ miếng?', en: 'Adding fractions: why the same piece size?' }, items: [
             { svg: picSizes, alt: { vi: 'Thanh 1/2 có 2 ô to, thanh 1/3 có 3 ô nhỏ hơn: hai cỡ miếng khác nhau.', en: 'The 1/2 bar has 2 big cells, the 1/3 bar 3 smaller cells: two different piece sizes.' },
               text: { vi: '1/2 là một miếng cỡ "nửa", 1/3 là một miếng cỡ "phần ba". Hai cỡ khác nhau thì chưa đếm gộp được.', en: '1/2 is one piece of size "half", 1/3 is one piece of size "third". Different sizes cannot be counted together yet.' } },
             { svg: picSixths, alt: { vi: 'Vạch đứt cắt cả hai thanh thành phần sáu: 1/2 = 3/6, 1/3 = 2/6.', en: 'Dashed lines cut both bars into sixths: 1/2 = 3/6, 1/3 = 2/6.' },
@@ -448,9 +448,9 @@
           ] },
           { type: 'check', question: { id: 'c-mult', type: 'mcq',
             figure: { svg: figGrid, alt: { vi: 'Hình chữ nhật chia 6 ô bằng nhau (3 cột, 2 hàng). Cột đầu là 1/3 của hình; nửa trên của cột đó được tô đậm.', en: 'A rectangle cut into 6 equal cells (3 columns, 2 rows). The first column is 1/3 of the shape; its top half is shaded dark.' } },
-            prompt: { vi: 'Nhìn lưới ô: vì sao 1/2 × 1/3 = 1/6?', en: 'Look at the cell grid: why is 1/2 × 1/3 = 1/6?' },
+            prompt: { vi: 'Nhìn lưới ô, vì sao 1/2 × 1/3 = 1/6?', en: 'Look at the cell grid: why is 1/2 × 1/3 = 1/6?' },
             options: [
-              { text: { vi: 'Cả hình có 6 ô bằng nhau, phần lấy đúng 1 ô', en: 'The whole has 6 equal cells and the taken part is exactly 1 cell' }, correct: true, feedback: { vi: 'Lấy nửa của một phần ba: phần ba bị cắt đôi, lấy một nửa là 1 ô; cả hình 2×3 = 6 ô nên là 1/6.', en: 'Half of a third: the third is cut in two and one half taken is 1 cell; the whole has 2×3 = 6 cells, so it is 1/6.' } },
+              { text: { vi: 'Cả hình có 6 ô bằng nhau, phần lấy đúng 1 ô', en: 'The whole has 6 equal cells and the taken part is exactly 1 cell' }, correct: true, feedback: { vi: 'Lấy một nửa của một phần ba thì phần ba bị cắt đôi, lấy một nửa là 1 ô. Cả hình có 2×3 = 6 ô nên kết quả là 1/6.', en: 'Half of a third: the third is cut in two and one half taken is 1 cell; the whole has 2×3 = 6 cells, so it is 1/6.' } },
               { text: { vi: 'Vì cộng tử với tử, mẫu với mẫu', en: 'Because you add top to top and bottom to bottom' }, feedback: { vi: 'Cách đó đã sai cho phép cộng, và ở đây 1+1=2, 2+3=5 cho 2/5 chứ không phải 1/6. Nhân là lấy một phần của một phần.', en: 'That method is already wrong for addition, and here 1+1=2, 2+3=5 gives 2/5, not 1/6. Multiplication is taking a part of a part.' } },
               { text: { vi: 'Vì nhân luôn làm số lớn hơn nên phải hơn 1/3', en: 'Because multiplying always makes a number bigger, so it must exceed 1/3' }, feedback: { vi: 'Ở đây, nhân số dương 1/3 với 1/2 nghĩa là lấy một nửa của nó, nên kết quả nhỏ đi: 1/6 < 1/3. Nhìn lưới: phần đậm nhỏ hơn cột 1/3.', en: 'Here, multiplying the positive number 1/3 by 1/2 takes half of it, so the result is smaller: 1/6 < 1/3. In the grid the dark part is smaller than the 1/3 column.' } }
             ],
@@ -493,17 +493,17 @@
               { id: 'gt', label: { vi: 'Lớn hơn 0', en: 'Greater than 0' } }
             ],
             items: [
-              { text: { vi: '−5/4', en: '-5/4' }, bucket: 'lt', feedback: { vi: '−5/4 = −1,25: xa 0 hơn −1 về phía trái nên nhỏ hơn −1.', en: '-5/4 = -1.25: farther left of 0 than -1, so less than -1.' } },
-              { text: { vi: '−2/3', en: '-2/3' }, bucket: 'mid', feedback: { vi: '−2/3 ≈ −0,67: nằm giữa −1 và 0.', en: '-2/3 is about -0.67: between -1 and 0.' } },
+              { text: { vi: '−5/4', en: '-5/4' }, bucket: 'lt', feedback: { vi: '−5/4 = −1,25, nằm xa 0 hơn −1 về bên trái nên nhỏ hơn −1.', en: '-5/4 = -1.25: farther left of 0 than -1, so less than -1.' } },
+              { text: { vi: '−2/3', en: '-2/3' }, bucket: 'mid', feedback: { vi: '−2/3 ≈ −0,67 nên nằm giữa −1 và 0.', en: '-2/3 is about -0.67: between -1 and 0.' } },
               { text: { vi: '0,3', en: '0.3' }, bucket: 'gt', feedback: { vi: '0,3 = 3/10 là số dương nên lớn hơn 0.', en: '0.3 = 3/10 is positive, so greater than 0.' } },
-              { text: { vi: '−0,9', en: '-0.9' }, bucket: 'mid', feedback: { vi: '−0,9 = −9/10: gần 0 hơn −1 nên vẫn lớn hơn −1, nằm trong khoảng từ −1 đến 0.', en: '-0.9 = -9/10: closer to 0 than -1, so still greater than -1, inside -1 to 0.' } },
+              { text: { vi: '−0,9', en: '-0.9' }, bucket: 'mid', feedback: { vi: '−0,9 = −9/10, gần 0 hơn −1 nên vẫn lớn hơn −1, tức là nằm trong khoảng từ −1 đến 0.', en: '-0.9 = -9/10: closer to 0 than -1, so still greater than -1, inside -1 to 0.' } },
               { text: { vi: '7/2', en: '7/2' }, bucket: 'gt', feedback: { vi: '7/2 = 3,5 là số dương nên lớn hơn 0.', en: '7/2 = 3.5 is positive, so greater than 0.' } },
-              { text: { vi: '−3/2', en: '-3/2' }, bucket: 'lt', feedback: { vi: '−3/2 = −1,5: nằm bên trái −1 nên nhỏ hơn −1.', en: '-3/2 = -1.5: left of -1, so less than -1.' } }
+              { text: { vi: '−3/2', en: '-3/2' }, bucket: 'lt', feedback: { vi: '−3/2 = −1,5 nên nằm bên trái −1, tức là nhỏ hơn −1.', en: '-3/2 = -1.5: left of -1, so less than -1.' } }
             ],
-            explain: { vi: 'Đổi mỗi số ra phân số hoặc số thập phân rồi nhìn vị trí so với −1 và 0: bên trái −1 là nhỏ hơn −1, giữa −1 và 0, hay bên phải 0.', en: 'Turn each number into a fraction or decimal and see where it sits against -1 and 0: left of -1, between -1 and 0, or right of 0.' } },
+            explain: { vi: 'Con đổi mỗi số ra phân số hoặc số thập phân, rồi xem nó nằm ở đâu so với −1 và 0: bên trái −1, giữa −1 và 0, hay bên phải 0.', en: 'Turn each number into a fraction or decimal and see where it sits against -1 and 0: left of -1, between -1 and 0, or right of 0.' } },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: { vi: 'Sắp xếp các số từ NHỎ NHẤT đến LỚN NHẤT:', en: 'Put the numbers from SMALLEST to LARGEST:' },
+            prompt: { vi: 'Sắp xếp các số từ **nhỏ nhất** đến **lớn nhất**.', en: 'Put the numbers from SMALLEST to LARGEST:' },
             items: [
               { text: { vi: '−3/2', en: '-3/2' } },
               { text: { vi: '−5/6', en: '-5/6' } },
@@ -511,16 +511,16 @@
               { text: { vi: '1/4', en: '1/4' } },
               { text: { vi: '2/3', en: '2/3' } }
             ],
-            wrongFeedback: { vi: 'Số âm đứng trước 0, số dương đứng sau. Trong các số âm, số nào xa 0 về phía trái hơn thì nhỏ hơn: −3/2 = −1,5 nhỏ hơn −5/6 ≈ −0,83.', en: 'Negatives come before 0, positives after. Among negatives, the one farther left of 0 is smaller: -3/2 = -1.5 is less than -5/6 (about -0.83).' },
-            explain: { vi: 'Thứ tự đúng: −3/2 < −5/6 < 0 < 1/4 < 2/3. Trên trục số, đi từ trái sang phải chính là đi từ nhỏ đến lớn.', en: 'Correct order: -3/2 < -5/6 < 0 < 1/4 < 2/3. On the line, left to right is smallest to largest.' } },
+            wrongFeedback: { vi: 'Số âm đứng trước 0, số dương đứng sau. Trong các số âm, số nào nằm xa 0 hơn về bên trái thì nhỏ hơn. Chẳng hạn −3/2 = −1,5 nhỏ hơn −5/6 ≈ −0,83.', en: 'Negatives come before 0, positives after. Among negatives, the one farther left of 0 is smaller: -3/2 = -1.5 is less than -5/6 (about -0.83).' },
+            explain: { vi: 'Thứ tự đúng là −3/2 < −5/6 < 0 < 1/4 < 2/3. Trên trục số, đi từ trái sang phải chính là đi từ nhỏ đến lớn.', en: 'Correct order: -3/2 < -5/6 < 0 < 1/4 < 2/3. On the line, left to right is smallest to largest.' } },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bạn Mai tính 1/2 + 1/3 = 2/5 (cộng tử với tử, mẫu với mẫu). Mai sai ở đâu?', en: 'Mai computes 1/2 + 1/3 = 2/5 (adding top to top, bottom to bottom). Where is Mai wrong?' },
             options: [
-              { text: { vi: 'Phải quy đồng mẫu rồi cộng tử số: 3/6 + 2/6 = 5/6', en: 'Use a common denominator then add numerators: 3/6 + 2/6 = 5/6' }, correct: true, feedback: { vi: 'Đúng. Hai phân số khác cỡ miếng phải cắt về cùng cỡ 1/6 rồi mới cộng: 3 + 2 = 5 miếng, tức 5/6. Và 5/6 > 1/2 như mong đợi khi thêm lượng dương.', en: 'Right. Different piece sizes must be cut to the same size 1/6 before adding: 3 + 2 = 5 pieces, i.e. 5/6. And 5/6 > 1/2, as expected when adding a positive.' } },
-              { text: { vi: 'Mai chỉ sai vì chưa rút gọn 2/5', en: 'Mai is only wrong for not reducing 2/5' }, feedback: { vi: '2/5 đã tối giản rồi. Lỗi không nằm ở rút gọn mà ở cách cộng: cộng tử với tử, mẫu với mẫu cho 2/5, nhỏ hơn 1/2 dù đang cộng thêm 1/3.', en: '2/5 is already in lowest terms. The error is not reducing but the method: adding tops and bottoms gives 2/5, less than 1/2 even though 1/3 was added.' } },
-              { text: { vi: 'Phải lấy tử cộng tử nhưng mẫu nhân mẫu: 2/6', en: 'Add tops but multiply bottoms: 2/6' }, feedback: { vi: 'Đó là trộn quy tắc cộng và nhân. 6 là một mẫu chung đúng. Nhưng phải đổi cả tử: 1/2 = 3/6 và 1/3 = 2/6, nên tử của tổng là 3 + 2 = 5.', en: 'That mixes the addition and multiplication rules. 6 is a valid common denominator, but the numerators must change too: 1/2 = 3/6 and 1/3 = 2/6, so the sum has numerator 3 + 2 = 5.' } },
-              { text: { vi: 'Không sai: cộng phân số là cộng tử với tử, mẫu với mẫu', en: 'Not wrong: adding fractions means adding tops and bottoms' }, feedback: { vi: 'Thử 1/2 + 1/2: cách đó cho 2/4 = 1/2, tức thêm nửa mà không tăng. Vô lí. Phải quy đồng mẫu.', en: 'Try 1/2 + 1/2: that method gives 2/4 = 1/2, adding a half with no growth. Absurd. Use a common denominator.' } }
+              { text: { vi: 'Phải quy đồng mẫu rồi cộng tử số: 3/6 + 2/6 = 5/6', en: 'Use a common denominator then add numerators: 3/6 + 2/6 = 5/6' }, correct: true, feedback: { vi: 'Đúng. Hai phân số khác cỡ miếng phải cắt về cùng cỡ 1/6 rồi mới cộng: 3 + 2 = 5 miếng, tức là 5/6. Và 5/6 > 1/2, đúng như ta mong đợi khi cộng thêm một lượng dương.', en: 'Right. Different piece sizes must be cut to the same size 1/6 before adding: 3 + 2 = 5 pieces, i.e. 5/6. And 5/6 > 1/2, as expected when adding a positive.' } },
+              { text: { vi: 'Mai chỉ sai vì chưa rút gọn 2/5', en: 'Mai is only wrong for not reducing 2/5' }, feedback: { vi: '2/5 đã tối giản rồi. Lỗi không nằm ở rút gọn mà ở cách cộng. Cộng tử với tử, mẫu với mẫu cho 2/5, nhỏ hơn 1/2 dù đang cộng thêm 1/3.', en: '2/5 is already in lowest terms. The error is not reducing but the method: adding tops and bottoms gives 2/5, less than 1/2 even though 1/3 was added.' } },
+              { text: { vi: 'Phải lấy tử cộng tử nhưng mẫu nhân mẫu: 2/6', en: 'Add tops but multiply bottoms: 2/6' }, feedback: { vi: 'Đó là trộn lẫn quy tắc cộng và nhân. 6 là một mẫu chung đúng, nhưng phải đổi cả tử số: 1/2 = 3/6 và 1/3 = 2/6, nên tử của tổng là 3 + 2 = 5.', en: 'That mixes the addition and multiplication rules. 6 is a valid common denominator, but the numerators must change too: 1/2 = 3/6 and 1/3 = 2/6, so the sum has numerator 3 + 2 = 5.' } },
+              { text: { vi: 'Không sai, cộng phân số là cộng tử với tử, mẫu với mẫu', en: 'Not wrong: adding fractions means adding tops and bottoms' }, feedback: { vi: 'Con thử 1/2 + 1/2 xem. Cách đó cho 2/4 = 1/2, tức là thêm một nửa mà số không tăng. Vô lí. Phải quy đồng mẫu.', en: 'Try 1/2 + 1/2: that method gives 2/4 = 1/2, adding a half with no growth. Absurd. Use a common denominator.' } }
             ],
             explain: { vi: 'Cộng phân số là đếm các miếng cùng cỡ: quy đồng mẫu rồi cộng tử số, không cộng mẫu số.', en: 'Adding fractions counts same-size pieces: common denominator then add numerators, never add denominators.' } },
 
@@ -528,7 +528,7 @@
             prompt: { vi: 'Con đang ở điểm −1/2 trên trục số. Nếu con cộng thêm một số âm nữa, điểm đến nằm đâu so với −1/2?', en: 'You stand at -1/2 on the number line. If you add another negative number, where does the landing point sit relative to -1/2?' },
             options: [
               { text: { vi: 'Bên trái −1/2 (nhỏ hơn)', en: 'Left of -1/2 (smaller)' }, correct: true, feedback: { vi: 'Cộng số âm là bước sang trái, nên điểm đến nhỏ hơn −1/2. Ví dụ −1/2 + (−1/4) = −3/4.', en: 'Adding a negative steps left, so the landing point is less than -1/2. E.g. -1/2 + (-1/4) = -3/4.' } },
-              { text: { vi: 'Bên phải, vì cộng thì luôn lớn hơn', en: 'Right, because adding always makes it greater' }, feedback: { vi: '"Cộng thì lớn hơn" chỉ đúng khi cộng số dương. Cộng số âm là đi sang trái, ví dụ vay thêm 1 nghìn làm số dư ròng giảm thêm 1 nghìn.', en: '"Adding makes it greater" holds only for adding positives. Adding a negative steps left, for example, taking on another thousand of debt lowers the net balance by another thousand.' } },
+              { text: { vi: 'Bên phải, vì cộng thì luôn lớn hơn', en: 'Right, because adding always makes it greater' }, feedback: { vi: '"Cộng thì lớn hơn" chỉ đúng khi cộng số dương. Cộng số âm là đi sang trái. Chẳng hạn vay thêm 1 nghìn thì số dư ròng giảm thêm 1 nghìn.', en: '"Adding makes it greater" holds only for adding positives. Adding a negative steps left, for example, taking on another thousand of debt lowers the net balance by another thousand.' } },
               { text: { vi: 'Về 0, vì hai số âm triệt tiêu nhau', en: 'Back at 0, because two negatives cancel' }, feedback: { vi: 'Hai số âm cộng nhau càng âm hơn, không triệt tiêu. Chỉ số đối của nhau (như −1/2 và 1/2) mới cộng về 0.', en: 'Two negatives add to something more negative, they do not cancel. Only opposites (like -1/2 and 1/2) add to 0.' } }
             ],
             explain: { vi: 'Cộng số dương đi phải, cộng số âm đi trái. Dấu của số được cộng quyết định chiều bước đi.', en: 'Adding a positive steps right, adding a negative steps left. The sign of the added number sets the direction.' } },
@@ -540,34 +540,34 @@
               { value: -8, feedback: { vi: 'Con lấy −3 − 5. Nhưng "tăng 5°C" là cộng 5, đi lên trên trục số, không phải đi xuống.', en: 'You did -3 - 5. But "rises 5°C" means add 5, stepping up the line, not down.' } },
               { value: 8, feedback: { vi: 'Con lấy 3 + 5, bỏ dấu âm của −3. Phải bắt đầu từ −3 rồi mới cộng 5.', en: 'You did 3 + 5, dropping the sign of -3. Start at -3, then add 5.' } }
             ],
-            wrongFeedback: { vi: 'Bắt đầu ở −3 rồi đi lên 5 nấc: vượt qua 0 để tới 2. Tức −3 + 5 = 2.', en: 'Start at -3 and climb 5 notches: cross 0 to reach 2. That is -3 + 5 = 2.' },
+            wrongFeedback: { vi: 'Bắt đầu ở −3 rồi đi lên 5 nấc, vượt qua 0 để tới 2. Tức là −3 + 5 = 2.', en: 'Start at -3 and climb 5 notches: cross 0 to reach 2. That is -3 + 5 = 2.' },
             explain: { vi: '−3 + 5 = 2°C. Từ −3 đi lên 3 nấc tới 0, còn 2 nấc nữa tới 2.', en: '-3 + 5 = 2°C. From -3 climb 3 notches to 0, then 2 more to 2.' } },
 
           { id: 'p-water', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Mực nước hồ đang thấp hơn vạch chuẩn 3/4 m. Sau mưa, mực nước dâng thêm 1/2 m. Mực nước mới còn thấp hơn vạch chuẩn bao nhiêu mét? Ghi số thập phân dương.', en: 'A lake is 3/4 m below the mark. After rain the level rises 1/2 m. How many metres below the mark is the new level? Enter a positive decimal.' },
             answer: 0.25, tolerance: 0.001, unit: { vi: 'm', en: 'm' },
             commonErrors: [
-              { value: 1.25, feedback: { vi: 'Con cộng 3/4 + 1/2 = 5/4, bỏ dấu âm của mực nước ban đầu. Mực nước bắt đầu ở −3/4, dâng 1/2 là −3/4 + 1/2.', en: 'You added 3/4 + 1/2 = 5/4, dropping the sign of the starting level. It starts at -3/4; rising 1/2 is -3/4 + 1/2.' } },
-              { value: -0.25, feedback: { vi: '−1/4 là độ cao so với vạch (âm = dưới vạch). Câu hỏi hỏi "thấp hơn bao nhiêu", nên ghi độ lớn 1/4 = 0,25.', en: '-1/4 is the height relative to the mark (negative = below). The question asks "how far below", so give the size 1/4 = 0.25.' } }
+              { value: 1.25, feedback: { vi: 'Con cộng 3/4 + 1/2 = 5/4, bỏ dấu âm của mực nước ban đầu. Mực nước bắt đầu ở −3/4, và dâng thêm 1/2 nghĩa là −3/4 + 1/2.', en: 'You added 3/4 + 1/2 = 5/4, dropping the sign of the starting level. It starts at -3/4; rising 1/2 is -3/4 + 1/2.' } },
+              { value: -0.25, feedback: { vi: '−1/4 là độ cao so với vạch chuẩn (âm nghĩa là dưới vạch). Câu hỏi là "thấp hơn bao nhiêu", nên con ghi độ lớn 1/4 = 0,25.', en: '-1/4 is the height relative to the mark (negative = below). The question asks "how far below", so give the size 1/4 = 0.25.' } }
             ],
-            wrongFeedback: { vi: 'Quy đồng mẫu 4: −3/4 + 2/4 = −1/4. Mực nước mới dưới vạch 1/4 m, tức 0,25 m.', en: 'Common denominator 4: -3/4 + 2/4 = -1/4. The new level is 1/4 m below the mark, i.e. 0.25 m.' },
-            explain: { vi: '−3/4 + 1/2 = −3/4 + 2/4 = −1/4. Còn thấp hơn vạch 0,25 m.', en: '-3/4 + 1/2 = -3/4 + 2/4 = -1/4. Still 0.25 m below the mark.' } },
+            wrongFeedback: { vi: 'Quy đồng mẫu 4 thì −3/4 + 2/4 = −1/4. Mực nước mới ở dưới vạch 1/4 m, tức là 0,25 m.', en: 'Common denominator 4: -3/4 + 2/4 = -1/4. The new level is 1/4 m below the mark, i.e. 0.25 m.' },
+            explain: { vi: '−3/4 + 1/2 = −3/4 + 2/4 = −1/4. Vậy mực nước vẫn còn thấp hơn vạch 0,25 m.', en: '-3/4 + 1/2 = -3/4 + 2/4 = -1/4. Still 0.25 m below the mark.' } },
 
           { id: 'p-sign', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bạn Nam tính (−2/3) × (−3/4) = −1/2. Nam sai ở đâu?', en: 'Nam computes (-2/3) × (-3/4) = -1/2. Where is Nam wrong?' },
             options: [
-              { text: { vi: 'Hai số âm nhân nhau cho số dương: phải là +1/2', en: 'Two negatives multiply to a positive: it must be +1/2' }, correct: true, feedback: { vi: 'Đúng. Độ lớn 2/3 × 3/4 = 6/12 = 1/2 là đúng, nhưng cùng dấu âm thì tích dương: +1/2.', en: 'Right. The size 2/3 × 3/4 = 6/12 = 1/2 is correct, but same (negative) signs give a positive product: +1/2.' } },
-              { text: { vi: 'Không sai: tích hai số âm vẫn âm', en: 'Not wrong: the product of two negatives stays negative' }, feedback: { vi: 'Quy tắc dấu: cùng dấu cho dương, khác dấu cho âm. Hai số âm cùng dấu nên tích dương.', en: 'Sign rule: same signs give positive, different signs give negative. Two negatives share a sign, so the product is positive.' } },
-              { text: { vi: 'Sai vì phải nghịch đảo số thứ hai rồi nhân', en: 'Wrong because you must flip the second number then multiply' }, feedback: { vi: 'Nghịch đảo chỉ dùng cho phép chia. Đây là phép nhân: nhân thẳng tử với tử, mẫu với mẫu, rồi xét dấu.', en: 'Reciprocals are only for division. This is multiplication: multiply tops and bottoms directly, then fix the sign.' } }
+              { text: { vi: 'Hai số âm nhân nhau cho số dương, phải là +1/2', en: 'Two negatives multiply to a positive: it must be +1/2' }, correct: true, feedback: { vi: 'Đúng. Độ lớn 2/3 × 3/4 = 6/12 = 1/2 là đúng, nhưng hai số cùng dấu âm thì tích dương, tức là +1/2.', en: 'Right. The size 2/3 × 3/4 = 6/12 = 1/2 is correct, but same (negative) signs give a positive product: +1/2.' } },
+              { text: { vi: 'Không sai, tích hai số âm vẫn âm', en: 'Not wrong: the product of two negatives stays negative' }, feedback: { vi: 'Theo quy tắc dấu, hai số cùng dấu cho tích dương, hai số khác dấu cho tích âm. Hai số âm cùng dấu nên tích dương.', en: 'Sign rule: same signs give positive, different signs give negative. Two negatives share a sign, so the product is positive.' } },
+              { text: { vi: 'Sai vì phải nghịch đảo số thứ hai rồi nhân', en: 'Wrong because you must flip the second number then multiply' }, feedback: { vi: 'Nghịch đảo chỉ dùng cho phép chia. Đây là phép nhân, nên con nhân thẳng tử với tử, mẫu với mẫu, rồi xét dấu.', en: 'Reciprocals are only for division. This is multiplication: multiply tops and bottoms directly, then fix the sign.' } }
             ],
-            explain: { vi: 'Nhân số hữu tỉ: nhân độ lớn rồi đặt dấu theo quy tắc cùng dấu dương, khác dấu âm.', en: 'Multiplying rationals: multiply the sizes, then set the sign by same-signs-positive, different-signs-negative.' } },
+            explain: { vi: 'Khi nhân số hữu tỉ, ta nhân độ lớn rồi đặt dấu theo quy tắc: cùng dấu thì dương, khác dấu thì âm.', en: 'Multiplying rationals: multiply the sizes, then set the sign by same-signs-positive, different-signs-negative.' } },
 
           { id: 'p-div', type: 'mcq', kind: 'predict',
-            prompt: { vi: 'Con chia một số dương cho 2/3 (một số nhỏ hơn 1). Không tính, đoán kết quả so với số ban đầu.', en: 'You divide a positive number by 2/3 (a number below 1). Without computing, predict the result against the starting number.' },
+            prompt: { vi: 'Con chia một số dương cho 2/3 (một số nhỏ hơn 1). Không cần tính, con đoán xem kết quả lớn hơn, nhỏ hơn hay bằng số ban đầu?', en: 'You divide a positive number by 2/3 (a number below 1). Without computing, predict the result against the starting number.' },
             options: [
               { text: { vi: 'Lớn hơn số ban đầu', en: 'Larger than the starting number' }, correct: true, feedback: { vi: 'Chia cho 2/3 là nhân với 3/2 > 1, nên kết quả tăng. Ví dụ 3/4 : 2/3 = 9/8 > 3/4.', en: 'Dividing by 2/3 is multiplying by 3/2 > 1, so the result grows. E.g. 3/4 : 2/3 = 9/8 > 3/4.' } },
               { text: { vi: 'Nhỏ hơn, vì phép chia luôn làm giảm', en: 'Smaller, because division always shrinks' }, feedback: { vi: 'Với số bị chia dương, chia cho số lớn hơn 1 làm kết quả nhỏ đi. Chia cho 2/3 lại là nhân với 3/2, nên kết quả lớn hơn.', en: '"Division shrinks" can apply to a positive dividend when the divisor is greater than 1. Here 0 < 2/3 < 1. Dividing by 2/3 asks "how many such small pieces fit", so you get more.' } },
-              { text: { vi: 'Bằng số ban đầu', en: 'Equal to the starting number' }, feedback: { vi: 'Số dương này giữ nguyên nếu chia cho 1. Chia cho 2/3 là nhân với 3/2 nên kết quả tăng.', en: 'Dividing this positive number by 1 leaves it unchanged. Dividing by 2/3 multiplies it by 3/2, making it larger.' } }
+              { text: { vi: 'Bằng số ban đầu', en: 'Equal to the starting number' }, feedback: { vi: 'Số dương này chỉ giữ nguyên nếu chia cho 1. Chia cho 2/3 là nhân với 3/2, nên kết quả tăng.', en: 'Dividing this positive number by 1 leaves it unchanged. Dividing by 2/3 multiplies it by 3/2, making it larger.' } }
             ],
             explain: { vi: 'Với số bị chia dương, chia cho số nằm giữa 0 và 1 làm kết quả lớn hơn. Chia cho số lớn hơn 1 làm kết quả nhỏ hơn.', en: 'For a positive dividend, dividing by a number between 0 and 1 makes it larger; dividing by more than 1 makes it smaller.' } }
         ]
@@ -575,35 +575,35 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: { vi: 'Số hữu tỉ có dấu xuất hiện mỗi ngày: bản tin nhiệt độ, số dư tài khoản, trạm đo mực nước sông. Hãy dùng trục số và quy tắc dấu để suy ra kết quả mà không cần máy tính.', en: 'Signed rationals appear every day: weather forecasts, account balances, river level gauges. Use the number line and the sign rules to work out results without a calculator.' },
+        intro: { vi: 'Số hữu tỉ có dấu xuất hiện mỗi ngày, như bản tin nhiệt độ, số dư tài khoản, trạm đo mực nước sông. Hãy dùng trục số và quy tắc dấu để tìm kết quả mà không cần máy tính.', en: 'Signed rationals appear every day: weather forecasts, account balances, river level gauges. Use the number line and the sign rules to work out results without a calculator.' },
         figure: { svg: figGauge,
           alt: { vi: 'Bể trạm đo mực nước: vạch chuẩn 0 ở giữa, mực nước đang ở −1/2 m, mũi tên xanh dâng +3/4 m, dấu hỏi ở mức mới.', en: 'A gauge tank: mark 0 in the middle, the level at -1/2 m, a green arrow rising +3/4 m, a question mark at the new level.' },
           caption: { vi: 'Mực nước dưới vạch là số âm, dâng lên là cộng số dương.', en: 'Below the mark is negative; rising adds a positive.' } },
         questions: [
           { id: 'a-bank', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Tài khoản của bố có 200 nghìn đồng. Bố trả tiền điện 250 nghìn (được phép thấu chi). Số dư mới là bao nhiêu?', en: 'Dad\'s account holds 200 thousand dong. He pays a 250 thousand electricity bill (overdraft allowed). What is the new balance?' },
+            prompt: { vi: 'Tài khoản của bố có 200 nghìn đồng. Bố trả tiền điện 250 nghìn, và ngân hàng cho phép tài khoản bị âm (gọi là thấu chi). Số dư mới là bao nhiêu?', en: 'Dad\'s account holds 200 thousand dong. He pays a 250 thousand electricity bill (overdraft allowed). What is the new balance?' },
             options: [
-              { text: { vi: '−50 nghìn (âm 50 nghìn)', en: '-50 thousand (negative 50 thousand)' }, correct: true, feedback: { vi: '200 − 250 = −50: trả nhiều hơn số có thì tài khoản âm, tức bố nợ ngân hàng 50 nghìn.', en: '200 - 250 = -50: paying more than you hold makes the balance negative, i.e. Dad owes the bank 50 thousand.' } },
-              { text: { vi: '50 nghìn', en: '50 thousand' }, feedback: { vi: '250 − 200 = 50 là số tiền còn thiếu. Số dư phải mang dấu âm. Trả nhiều hơn số có thì phải âm: 200 − 250 = −50, không phải +50.', en: '250 - 200 = 50 is the shortfall. The balance must carry a minus sign. Paying more than you hold must be negative: 200 - 250 = -50, not +50.' } },
+              { text: { vi: '−50 nghìn (âm 50 nghìn)', en: '-50 thousand (negative 50 thousand)' }, correct: true, feedback: { vi: '200 − 250 = −50. Trả nhiều hơn số tiền đang có thì tài khoản bị âm, tức là bố nợ ngân hàng 50 nghìn.', en: '200 - 250 = -50: paying more than you hold makes the balance negative, i.e. Dad owes the bank 50 thousand.' } },
+              { text: { vi: '50 nghìn', en: '50 thousand' }, feedback: { vi: '250 − 200 = 50 là số tiền còn thiếu. Số dư phải mang dấu âm. Trả nhiều hơn số tiền đang có thì số dư âm, nên 200 − 250 = −50, không phải +50.', en: '250 - 200 = 50 is the shortfall. The balance must carry a minus sign. Paying more than you hold must be negative: 200 - 250 = -50, not +50.' } },
               { text: { vi: '−450 nghìn', en: '-450 thousand' }, feedback: { vi: 'Con cộng 200 + 250 rồi đặt dấu âm. Trả tiền là trừ khỏi số dư: 200 − 250, không phải cộng hai số.', en: 'You added 200 + 250 then made it negative. Paying subtracts from the balance: 200 - 250, not adding the two.' } }
             ],
-            explain: { vi: 'Số dư = số có − số trả. Kết quả âm nghĩa là nợ (thấu chi).', en: 'Balance = held - paid. A negative result means debt (overdraft).' } },
+            explain: { vi: 'Số dư bằng số tiền có trừ số tiền trả. Kết quả âm nghĩa là nợ (thấu chi).', en: 'Balance = held - paid. A negative result means debt (overdraft).' } },
 
           { id: 'a-flood', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Mực nước sông tại trạm đo đang thấp hơn vạch chuẩn 1/2 m. Sau trận mưa, mực nước dâng 3/4 m. Mực nước mới so với vạch chuẩn thế nào?', en: 'The river at the gauge is 1/2 m below the mark. After a storm the level rises 3/4 m. How does the new level compare with the mark?' },
             options: [
-              { text: { vi: 'Cao hơn vạch 1/4 m', en: '1/4 m above the mark' }, correct: true, feedback: { vi: '−1/2 + 3/4 = −2/4 + 3/4 = 1/4: dâng quá vạch chuẩn 1/4 m.', en: '-1/2 + 3/4 = -2/4 + 3/4 = 1/4: it rises past the mark by 1/4 m.' } },
+              { text: { vi: 'Cao hơn vạch 1/4 m', en: '1/4 m above the mark' }, correct: true, feedback: { vi: '−1/2 + 3/4 = −2/4 + 3/4 = 1/4, tức là nước dâng quá vạch chuẩn 1/4 m.', en: '-1/2 + 3/4 = -2/4 + 3/4 = 1/4: it rises past the mark by 1/4 m.' } },
               { text: { vi: 'Thấp hơn vạch 1/4 m', en: '1/4 m below the mark' }, feedback: { vi: 'Con giữ dấu âm của mực nước cũ. Nhưng dâng 3/4 nhiều hơn khoảng dưới vạch 1/2, nên mực nước vượt lên trên vạch.', en: 'You kept the old negative sign. But rising 3/4 is more than the 1/2 below the mark, so the level crosses above it.' } },
               { text: { vi: 'Cao hơn vạch 5/4 m', en: '5/4 m above the mark' }, feedback: { vi: 'Con cộng 1/2 + 3/4 = 5/4, bỏ dấu âm ban đầu. Phải bắt đầu từ −1/2 rồi cộng 3/4.', en: 'You added 1/2 + 3/4 = 5/4, dropping the starting sign. Start at -1/2 then add 3/4.' } }
             ],
-            explain: { vi: '−1/2 + 3/4 = 1/4 m trên vạch. Mực nước dâng 3/4 m, nhiều hơn 1/2 m cần để vừa chạm vạch.', en: '-1/2 + 3/4 = 1/4 m above the mark. The water rose 3/4 m, more than the 1/2 m needed to reach the mark.' } },
+            explain: { vi: '−1/2 + 3/4 = 1/4, nên mực nước ở trên vạch 1/4 m. Nước dâng 3/4 m, nhiều hơn 1/2 m cần để vừa chạm vạch.', en: '-1/2 + 3/4 = 1/4 m above the mark. The water rose 3/4 m, more than the 1/2 m needed to reach the mark.' } },
 
           { id: 'a-temp', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Bản tin: Mẫu Sơn −4°C, Sa Pa −1°C, Hà Nội 12°C. Nơi nào lạnh nhất và vì sao?', en: 'Forecast: Mau Son -4°C, Sa Pa -1°C, Ha Noi 12°C. Which place is coldest, and why?' },
+            prompt: { vi: 'Bản tin thời tiết cho biết Mẫu Sơn −4°C, Sa Pa −1°C, Hà Nội 12°C. Nơi nào lạnh nhất, và vì sao?', en: 'Forecast: Mau Son -4°C, Sa Pa -1°C, Ha Noi 12°C. Which place is coldest, and why?' },
             options: [
               { text: { vi: 'Mẫu Sơn, vì −4 < −1 < 12', en: 'Mau Son, because -4 < -1 < 12' }, correct: true, feedback: { vi: 'Nhiệt độ càng nhỏ càng lạnh. −4 nhỏ nhất nên Mẫu Sơn lạnh nhất.', en: 'The smaller the temperature, the colder. -4 is smallest, so Mau Son is coldest.' } },
-              { text: { vi: 'Sa Pa, vì −1 gần 0 nhất', en: 'Sa Pa, because -1 is closest to 0' }, feedback: { vi: 'Gần 0 nhất trong các số âm nghĩa là ẤM nhất trong các số âm, không phải lạnh nhất. Sa Pa ấm hơn Mẫu Sơn.', en: 'Closest to 0 among negatives means WARMEST among negatives, not coldest. Sa Pa is warmer than Mau Son.' } },
-              { text: { vi: 'Mẫu Sơn, vì 4 là số lớn nhất trong bản tin', en: 'Mau Son, because 4 is the biggest number in the report' }, feedback: { vi: 'Mẫu Sơn đúng, nhưng 4°C không phải nhiệt độ của Mẫu Sơn, và 4 cũng nhỏ hơn 12. So sánh các số có dấu: −4 < −1 < 12.', en: 'Mau Son is correct, but its temperature is not 4°C, and 4 is less than 12. Compare the signed values: -4 < -1 < 12.' } }
+              { text: { vi: 'Sa Pa, vì −1 gần 0 nhất', en: 'Sa Pa, because -1 is closest to 0' }, feedback: { vi: 'Gần 0 nhất trong các số âm nghĩa là **ấm** nhất trong các số âm, không phải lạnh nhất. Sa Pa ấm hơn Mẫu Sơn.', en: 'Closest to 0 among negatives means WARMEST among negatives, not coldest. Sa Pa is warmer than Mau Son.' } },
+              { text: { vi: 'Mẫu Sơn, vì 4 là số lớn nhất trong bản tin', en: 'Mau Son, because 4 is the biggest number in the report' }, feedback: { vi: 'Mẫu Sơn đúng là nơi lạnh nhất, nhưng nhiệt độ của Mẫu Sơn là −4°C chứ không phải 4°C, và 4 cũng nhỏ hơn 12. Con phải so sánh các số có dấu: −4 < −1 < 12.', en: 'Mau Son is correct, but its temperature is not 4°C, and 4 is less than 12. Compare the signed values: -4 < -1 < 12.' } }
             ],
             explain: { vi: 'So sánh nhiệt độ âm chính là so sánh số hữu tỉ: số càng nhỏ càng lạnh.', en: 'Comparing negative temperatures is comparing rationals: the smaller the number, the colder.' } },
 
@@ -611,36 +611,36 @@
             prompt: { vi: 'Một bình có 3/2 lít nước. Con rót đầy các cốc, mỗi cốc đúng 1/4 lít. Rót được bao nhiêu cốc?', en: 'A jug holds 3/2 litres of water. You fill cups holding exactly 1/4 litre each. How many cups can you fill?' },
             answer: 6, tolerance: 0, unit: { vi: 'cốc', en: 'cups' },
             commonErrors: [
-              { value: 0.375, feedback: { vi: 'Con nhân 3/2 × 1/4 = 3/8. Nhưng "có mấy cốc 1/4 trong 3/2" là phép chia: 3/2 : 1/4.', en: 'You multiplied 3/2 × 1/4 = 3/8. But "how many 1/4 cups fit in 3/2" is division: 3/2 : 1/4.' } },
-              { value: 1.25, feedback: { vi: 'Con trừ 3/2 − 1/4 = 5/4. Trừ chỉ cho phần còn lại sau MỘT cốc; muốn đếm số cốc phải chia.', en: 'You subtracted 3/2 - 1/4 = 5/4. Subtraction gives what is left after ONE cup; to count cups you divide.' } }
+              { value: 0.375, feedback: { vi: 'Con nhân 3/2 × 1/4 = 3/8. Nhưng muốn biết có bao nhiêu cốc 1/4 lít trong 3/2 lít thì phải chia: 3/2 : 1/4.', en: 'You multiplied 3/2 × 1/4 = 3/8. But "how many 1/4 cups fit in 3/2" is division: 3/2 : 1/4.' } },
+              { value: 1.25, feedback: { vi: 'Con trừ 3/2 − 1/4 = 5/4. Phép trừ chỉ cho phần còn lại sau **một** cốc. Muốn đếm số cốc thì phải chia.', en: 'You subtracted 3/2 - 1/4 = 5/4. Subtraction gives what is left after ONE cup; to count cups you divide.' } }
             ],
             wrongFeedback: { vi: 'Số cốc = 3/2 : 1/4 = 3/2 × 4 = 6. Chia cho 1/4 là nhân với nghịch đảo 4.', en: 'Cups = 3/2 : 1/4 = 3/2 × 4 = 6. Dividing by 1/4 is multiplying by its reciprocal 4.' },
             explain: { vi: '3/2 : 1/4 = 3/2 × 4/1 = 12/4 = 6 cốc. Mỗi lít có 4 cốc 1/4, nên 1,5 lít có 6 cốc.', en: '3/2 : 1/4 = 3/2 × 4/1 = 12/4 = 6 cups. One litre fills four cups of 1/4 litre each, so 1.5 litres fills six.' } }
         ],
-        mission: { vi: 'Hỏi bố mẹ nhiệt độ ngăn mát và ngăn đá tủ lạnh nhà mình (thường khoảng 4°C và −18°C). Vẽ đoạn trục số từ −25 đến 10 trên giấy (mở rộng nếu cần), đặt hai nhiệt độ đó lên. Rồi tính: ngăn mát ấm hơn ngăn đá bao nhiêu độ (4 − (−18))? Nếu ngăn đá giảm thêm 3°C thì nhiệt độ mới là bao nhiêu (−18 − 3)? Ghi kết quả và nhờ bố mẹ kiểm tra bằng nhiệt kế tủ lạnh nếu có.', en: 'Ask your parents for the fridge and freezer temperatures at home (often about 4°C and -18°C). Draw the number line from -25 to 10 on paper (extend it if needed) and place both temperatures. Then work out: how much warmer is the fridge than the freezer (4 - (-18))? If the freezer drops 3°C more, what is the new temperature (-18 - 3)? Write the results and check with the fridge thermometer if there is one.' }
+        mission: { vi: 'Con hỏi bố mẹ nhiệt độ ngăn mát và ngăn đá của tủ lạnh nhà mình (thường khoảng 4°C và −18°C). Con vẽ đoạn trục số từ −25 đến 10 trên giấy (mở rộng nếu cần) và đặt hai nhiệt độ đó lên. Sau đó con tính xem ngăn mát ấm hơn ngăn đá bao nhiêu độ (4 − (−18)). Nếu ngăn đá giảm thêm 3°C thì nhiệt độ mới là bao nhiêu (−18 − 3)? Con ghi kết quả, rồi nhờ bố mẹ kiểm tra bằng nhiệt kế tủ lạnh nếu nhà có.', en: 'Ask your parents for the fridge and freezer temperatures at home (often about 4°C and -18°C). Draw the number line from -25 to 10 on paper (extend it if needed) and place both temperatures. Then work out: how much warmer is the fridge than the freezer (4 - (-18))? If the freezer drops 3°C more, what is the new temperature (-18 - 3)? Write the results and check with the fridge thermometer if there is one.' }
       },
 
       /* 7 ---------------------------------------------------------------- */
       review: {
         cards: [
-          { id: 'def', front: { vi: 'Số hữu tỉ là gì? Cho một số nguyên và một phân số đều là số hữu tỉ.', en: 'What is a rational number? Show that an integer and a fraction are both rational.' },
+          { id: 'def', front: { vi: 'Số hữu tỉ là gì? Lấy ví dụ một số nguyên và một phân số cũng là số hữu tỉ.', en: 'What is a rational number? Show that an integer and a fraction are both rational.' },
             back: { vi: 'Số viết được dạng a/b với a, b nguyên, b khác 0. Ví dụ −2 = −2/1 và 3/4 đều là số hữu tỉ.', en: 'A number writable as a/b with integers a, b and b not 0. E.g. -2 = -2/1 and 3/4 are both rational.' } },
           { id: 'place', front: { vi: 'Đặt số −3/2 lên trục số thế nào?', en: 'How do you place -3/2 on the number line?' },
-            back: { vi: 'Chia mỗi đơn vị làm 2 phần, đi 3 phần về trái từ 0: điểm rơi giữa −2 và −1 (−1,5).', en: 'Cut each unit into 2 parts, step 3 parts left from 0: the point lands between -2 and -1 (-1.5).' } },
+            back: { vi: 'Chia mỗi đơn vị làm 2 phần, rồi đi 3 phần về bên trái từ 0. Điểm đó rơi giữa −2 và −1 (là −1,5).', en: 'Cut each unit into 2 parts, step 3 parts left from 0: the point lands between -2 and -1 (-1.5).' } },
           { id: 'opposite', front: { vi: 'Số đối của a là gì? Hai điểm a và số đối nằm thế nào trên trục số?', en: 'What is the opposite of a? How do a and its opposite sit on the line?' },
-            back: { vi: 'Số đối của a là −a; nếu a ≠ 0, hai điểm ở hai phía của 0 và cách 0 bằng nhau. Số đối của 0 là 0. Luôn có a + (−a) = 0.', en: 'The opposite of a is -a; if a ≠ 0, the points lie on opposite sides of 0 at equal distance. The opposite of 0 is 0. Always a + (-a) = 0.' } },
+            back: { vi: 'Số đối của a là −a. Nếu a ≠ 0 thì hai điểm ở hai phía của 0 và cách 0 bằng nhau. Số đối của 0 là 0. Luôn có a + (−a) = 0.', en: 'The opposite of a is -a; if a ≠ 0, the points lie on opposite sides of 0 at equal distance. The opposite of 0 is 0. Always a + (-a) = 0.' } },
           { id: 'compare', front: { vi: 'So sánh hai số hữu tỉ thế nào?', en: 'How do you compare two rational numbers?' },
-            back: { vi: 'Quy đồng về cùng mẫu dương rồi so tử số; hoặc nhìn trục số: điểm bên phải lớn hơn.', en: 'Write with a common positive denominator and compare numerators; or read the line: the right point is greater.' } },
-          { id: 'myth-neg', front: { vi: 'Đúng hay sai: "−5 lớn hơn −2 vì 5 lớn hơn 2."', en: 'True or false: "-5 is greater than -2 because 5 is greater than 2."' },
-            back: { vi: 'Sai. Nợ 5 nghìn nghèo hơn nợ 2 nghìn; −5 nằm bên trái −2 nên −5 < −2.', en: 'False. Owing 5 thousand is poorer than owing 2; -5 lies left of -2, so -5 < -2.' } },
+            back: { vi: 'Quy đồng về cùng mẫu dương rồi so tử số. Hoặc nhìn trên trục số, điểm bên phải thì lớn hơn.', en: 'Write with a common positive denominator and compare numerators; or read the line: the right point is greater.' } },
+          { id: 'myth-neg', front: { vi: 'Câu sau đúng hay sai? "−5 lớn hơn −2 vì 5 lớn hơn 2."', en: 'True or false: "-5 is greater than -2 because 5 is greater than 2."' },
+            back: { vi: 'Sai. Nợ 5 nghìn thì nghèo hơn nợ 2 nghìn, và −5 nằm bên trái −2 nên −5 < −2.', en: 'False. Owing 5 thousand is poorer than owing 2; -5 lies left of -2, so -5 < -2.' } },
           { id: 'add-why', front: { vi: 'Vì sao cộng phân số phải quy đồng mẫu?', en: 'Why must adding fractions use a common denominator?' },
-            back: { vi: 'Phải cùng cỡ miếng mới đếm gộp được: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.', en: 'Only same-size pieces can be tallied: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.' } },
-          { id: 'myth-add', front: { vi: 'Đúng hay sai: "1/2 + 1/3 = 2/5."', en: 'True or false: "1/2 + 1/3 = 2/5."' },
-            back: { vi: 'Sai. Thêm lượng dương phải tăng, mà 2/5 < 1/2. Đúng là 5/6 sau khi quy đồng.', en: 'False. Adding a positive must grow, but 2/5 < 1/2. Correct is 5/6 after a common denominator.' } },
-          { id: 'mult-div', front: { vi: 'Quy tắc nhân và chia số hữu tỉ?', en: 'The rules for multiplying and dividing rationals?' },
-            back: { vi: 'Nhân: nhân hai tử và nhân hai mẫu. Chia cho số khác 0: nhân với số nghịch đảo của số chia. Không chia cho 0.', en: 'Multiply the numerators and multiply the denominators. To divide by a nonzero number, multiply by its reciprocal.' } },
-          { id: 'link', front: { vi: 'Nối bài: kiến thức phân số lớp 3 giúp gì cho bài số hữu tỉ?', en: 'Link: how does grade-3 fraction knowledge help with rational numbers?' },
-            back: { vi: 'Cho khái niệm chia đều và tử/mẫu; bài này thêm dấu âm, đặt lên trục số và dạy cộng trừ nhân chia có dấu.', en: 'It gives equal sharing and numerator/denominator; this lesson adds signs, places them on the line and teaches signed operations.' } }
+            back: { vi: 'Có cùng cỡ miếng thì mới đếm gộp được, ví dụ 1/2 + 1/3 = 3/6 + 2/6 = 5/6.', en: 'Only same-size pieces can be tallied: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.' } },
+          { id: 'myth-add', front: { vi: 'Câu sau đúng hay sai? "1/2 + 1/3 = 2/5."', en: 'True or false: "1/2 + 1/3 = 2/5."' },
+            back: { vi: 'Sai. Cộng thêm một lượng dương thì số phải tăng, mà 2/5 < 1/2. Kết quả đúng là 5/6 sau khi quy đồng.', en: 'False. Adding a positive must grow, but 2/5 < 1/2. Correct is 5/6 after a common denominator.' } },
+          { id: 'mult-div', front: { vi: 'Nhân và chia số hữu tỉ làm thế nào?', en: 'The rules for multiplying and dividing rationals?' },
+            back: { vi: 'Nhân thì nhân hai tử số và nhân hai mẫu số. Chia cho số khác 0 thì nhân với số nghịch đảo của số chia. Không được chia cho 0.', en: 'Multiply the numerators and multiply the denominators. To divide by a nonzero number, multiply by its reciprocal.' } },
+          { id: 'link', front: { vi: 'Kiến thức phân số ở lớp 3 giúp gì cho bài số hữu tỉ?', en: 'Link: how does grade-3 fraction knowledge help with rational numbers?' },
+            back: { vi: 'Lớp 3 cho con khái niệm chia đều và tử số, mẫu số. Bài này thêm dấu âm, đặt số lên trục số và dạy cộng trừ nhân chia có dấu.', en: 'It gives equal sharing and numerator/denominator; this lesson adds signs, places them on the line and teaches signed operations.' } }
         ]
       }
     }

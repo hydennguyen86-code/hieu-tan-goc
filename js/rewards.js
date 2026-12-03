@@ -20,9 +20,9 @@
 
   /* ---------- badges ---------- */
   var BADGES = [
-    { id: 'first-solid', icon: 'star', vi: 'Viên gạch đầu tiên', en: 'First brick', dvi: 'Vững bài học đầu tiên.', den: 'Get solid on your first lesson.', need: 1, have: function (p) { return passedIds(p).length; } },
-    { id: 'three-solid', icon: 'star', vi: 'Ba bài vững', en: 'Three solid', dvi: 'Vững 3 bài học.', den: 'Get solid on 3 lessons.', need: 3, have: function (p) { return passedIds(p).length; } },
-    { id: 'chapter', icon: 'map', vi: 'Trọn một môn', en: 'A whole subject', dvi: 'Vững mọi bài của một môn.', den: 'Get solid on every lesson of one subject.', need: 1, have: function (p) {
+    { id: 'first-solid', icon: 'star', vi: 'Viên gạch đầu tiên', en: 'First brick', dvi: 'Học vững bài đầu tiên.', den: 'Get solid on your first lesson.', need: 1, have: function (p) { return passedIds(p).length; } },
+    { id: 'three-solid', icon: 'star', vi: 'Ba bài vững', en: 'Three solid', dvi: 'Học vững 3 bài.', den: 'Get solid on 3 lessons.', need: 3, have: function (p) { return passedIds(p).length; } },
+    { id: 'chapter', icon: 'map', vi: 'Trọn một môn', en: 'A whole subject', dvi: 'Học vững mọi bài của một môn.', den: 'Get solid on every lesson of one subject.', need: 1, have: function (p) {
       var ids = KL.graph.forGrade(p.grade), by = {};
       ids.forEach(function (id) { var s = KL.nodes[id].subject; by[s] = by[s] || { n: 0, ok: 0 }; by[s].n++; if (KL.mastery.isPassed(p, id)) by[s].ok++; });
       return Object.keys(by).some(function (s) { return by[s].n > 0 && by[s].ok === by[s].n; }) ? 1 : 0; } },
@@ -71,7 +71,7 @@
       var challenges = [
         { id: 'days5', vi: 'Học 5 ngày trong tuần', en: 'Study on 5 days this week', have: Math.min(5, days), need: 5 },
         { id: 'fix3', vi: 'Sửa đúng 3 câu từng sai', en: 'Fix 3 questions you got wrong', have: Math.min(3, fixed), need: 3 },
-        { id: 'solid1', vi: 'Vững thêm 1 bài mới', en: 'Get solid on 1 new lesson', have: Math.min(1, solid), need: 1 }
+        { id: 'solid1', vi: 'Học vững thêm 1 bài mới', en: 'Get solid on 1 new lesson', have: Math.min(1, solid), need: 1 }
       ];
       var bonus = 0; challenges.forEach(function (c) { c.done = c.have >= c.need; if (c.done) bonus += 20; });
       parts.challenges = bonus;

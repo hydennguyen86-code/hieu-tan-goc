@@ -87,7 +87,7 @@
       phiTarget = phiTarget >= 180 ? 0 : 180;
       if (S.reducedMotion()) { phi = phiTarget; lastKey = ''; if (phi >= 180) ctx.done('spin'); draw(); drawSpinLabel(); }
     } });
-    var guessBtn = h('button.wk-btn', { type: 'button', 'data-role': 'guess-start', onclick: startGuess }, bi({ vi: 'Thử thách: đoán trước 3 góc', en: 'Challenge: predict 3 angles first' }));
+    var guessBtn = h('button.wk-btn', { type: 'button', 'data-role': 'guess-start', onclick: startGuess }, bi({ vi: 'Thử thách đoán trước 3 góc', en: 'Challenge: predict 3 angles first' }));
     var guessBox = h('div.ma-guess', { 'data-role': 'guess-box', hidden: true });
     var guessInfo = h('div', { 'data-role': 'guess-info', 'aria-live': 'polite' });
     var inputs = {};
@@ -212,10 +212,10 @@
       var k2 = key + theta;
       if (k2 === lastKey) return; lastKey = k2;
       var t = {
-        free: { vi: 'Con xoay BD và nhìn: hai góc đối đỉnh (cùng màu) luôn bằng nhau; hai góc kề nhau (khác màu) luôn cộng thành 180°.', en: 'Turn BD and watch: vertical angles (same colour) are always equal; two neighbouring angles (different colours) always add up to 180°.' },
-        half: { vi: 'Xoay nửa vòng quanh O: góc AOB chồng khít lên góc COD, góc BOC chồng khít lên góc DOA. Chồng khít nghĩa là bằng nhau.', en: 'A half-turn about O: angle AOB lands exactly on COD, and BOC lands exactly on DOA. Landing exactly means equal.' },
-        right: { vi: 'Khi một góc là 90° thì cả bốn góc đều 90°: hai đường thẳng vuông góc với nhau.', en: 'When one angle is 90°, all four are 90°: the two lines are perpendicular.' },
-        guess: { vi: guess && guess.revealed ? 'Đúng rồi! Con đã đoán trước mà không cần đo.' : 'Chưa nhìn số. Hãy dùng lí lẽ: góc nào kề bù, góc nào đối đỉnh với AOB?', en: guess && guess.revealed ? 'Correct! You predicted it without measuring.' : 'No peeking at numbers. Use reasoning: which angle is supplementary to AOB, and which is vertical to it?' }
+        free: { vi: 'Con xoay BD và quan sát. Hai góc đối đỉnh (cùng màu) luôn bằng nhau. Hai góc kề nhau (khác màu) luôn cộng thành 180°.', en: 'Turn BD and watch: vertical angles (same colour) are always equal; two neighbouring angles (different colours) always add up to 180°.' },
+        half: { vi: 'Sau khi xoay nửa vòng quanh O, góc AOB chồng khít lên góc COD, còn góc BOC chồng khít lên góc DOA. Chồng khít tức là bằng nhau.', en: 'A half-turn about O: angle AOB lands exactly on COD, and BOC lands exactly on DOA. Landing exactly means equal.' },
+        right: { vi: 'Khi một góc bằng 90° thì cả bốn góc đều bằng 90°, tức là hai đường thẳng vuông góc với nhau.', en: 'When one angle is 90°, all four are 90°: the two lines are perpendicular.' },
+        guess: { vi: guess && guess.revealed ? 'Đúng rồi! Con đã đoán trước mà không cần đo.' : 'Con chưa được nhìn số. Hãy suy luận xem góc nào kề bù với AOB, góc nào đối đỉnh với AOB.', en: guess && guess.revealed ? 'Correct! You predicted it without measuring.' : 'No peeking at numbers. Use reasoning: which angle is supplementary to AOB, and which is vertical to it?' }
       }[key];
       KL.ui.clear(msg).appendChild(bi(t));
       void a; void hidden;
@@ -243,7 +243,7 @@
       phiTarget = 0; phi = 0; drawSpinLabel();
       guessBox.hidden = false; guessBox.setAttribute('data-target', String(guess.target));
       Object.keys(inputs).forEach(function (k) { inputs[k].value = ''; inputs[k].className = ''; });
-      KL.ui.clear(guessInfo).appendChild(bi({ vi: 'Cho trước: AOB = ' + guess.target + '°. Đoán BOC, COD, DOA rồi bấm Kiểm tra.', en: 'Given: AOB = ' + guess.target + '°. Predict BOC, COD and DOA, then press Check.' }, 'strong'));
+      KL.ui.clear(guessInfo).appendChild(bi({ vi: 'Cho góc AOB = ' + guess.target + '°. Con đoán góc BOC, COD, DOA rồi bấm Kiểm tra.', en: 'Given: AOB = ' + guess.target + '°. Predict BOC, COD and DOA, then press Check.' }, 'strong'));
       lastKey = ''; draw();
     }
     function checkGuess() {
@@ -252,7 +252,7 @@
       ['BOC', 'COD', 'DOA'].forEach(function (k) { inputs[k].className = res[k] ? 'ok' : (inputs[k].value === '' ? '' : 'no'); });
       if (res.all) { guess.revealed = true; ctx.done('predict'); lastKey = ''; draw(); }
       else KL.ui.clear(guessInfo).appendChild(bi({
-        vi: 'Chưa đúng hết. Gợi ý: góc kề bù với AOB cộng với AOB bằng bao nhiêu? Góc đối đỉnh với AOB thì sao?',
+        vi: 'Chưa đúng hết rồi. Con thử nghĩ xem, góc kề bù với AOB cộng với AOB bằng bao nhiêu? Góc đối đỉnh với AOB thì sao?',
         en: 'Not all correct yet. Hint: what must the angle supplementary to AOB add up to with AOB? And what about the vertical angle?' }, 'strong'));
     }
     function nextGuess() { targetIdx++; startGuess(); }

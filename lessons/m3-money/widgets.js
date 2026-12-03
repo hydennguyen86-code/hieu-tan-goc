@@ -91,7 +91,7 @@
       return { node: h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]), redraw: draw };
     }
 
-    var viewSeg = seg({ vi: 'Xem', en: 'View' }, [
+    var viewSeg = seg({ vi: 'Chọn cách xem', en: 'View' }, [
       { value: 'shop', label: { vi: 'Quầy hàng', en: 'Shop' } },
       { value: 'exchange', label: { vi: 'Đổi tiền', en: 'Exchange' } }
     ], function () { return st.view; }, function (v) { st.view = v; showView(); }, 'view');
@@ -143,7 +143,7 @@
 
       var m;
       if (!st.bills.length) m = { vi: 'Bấm các tờ tiền trong ví để đưa cho người bán. Con trả sao cho vừa đủ giá nhé.', en: 'Tap notes in your wallet to hand them over. Try to pay exactly the price.' };
-      else if (s.kind === 'short') m = { vi: 'Mới đưa ' + model.fmtVi(given) + ', còn thiếu ' + model.fmtVi(s.missing) + '. Con thêm tờ nữa.', en: 'You gave ' + model.fmtEn(given) + ', still missing ' + model.fmtEn(s.missing) + '. Add more notes.' };
+      else if (s.kind === 'short') m = { vi: 'Mới đưa ' + model.fmtVi(given) + ', còn thiếu ' + model.fmtVi(s.missing) + '. Con đưa thêm tờ nữa nhé.', en: 'You gave ' + model.fmtEn(given) + ', still missing ' + model.fmtEn(s.missing) + '. Add more notes.' };
       else if (s.kind === 'exact') {
         var best = model.fewest(item.price).length;
         m = st.bills.length === best

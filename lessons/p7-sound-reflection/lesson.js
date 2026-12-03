@@ -40,13 +40,13 @@
   var figHook = '<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('srh-b', BLUE) + marker('srh-o', ORANGE) + '</defs>' +
     '<rect width="700" height="260" fill="#f8fafc"/>' +
     box(10, 10, 420, 240, '#ffffff', '#cbd5e1') + box(445, 10, 245, 240, '#ffffff', '#cbd5e1') +
-    T(220, 36, 'Sân trường: dãy lớp cách khoảng 30 m', 'Schoolyard: classrooms about 30 m away', { size: 15, weight: 800, fill: INK }) +
+    T(220, 36, 'Sân trường, dãy lớp cách 30 m', 'Schoolyard: classrooms about 30 m away', { size: 15, weight: 800, fill: INK }) +
     person(50, 120) + '<rect x="372" y="60" width="44" height="150" fill="#fcd34d" stroke="' + INK + '" stroke-width="2.5"/>' +
     [80, 115, 150].map(function (y) { return '<rect x="382" y="' + y + '" width="24" height="18" fill="#bfdbfe" stroke="' + INK + '" stroke-width="2"/>'; }).join('') +
     line(80, 132, 362, 132, BLUE, 4, ' marker-end="url(#srh-b)"') + line(362, 152, 80, 152, ORANGE, 4, ' stroke-dasharray="9 6" marker-end="url(#srh-o)"') +
     T(200, 196, '"Bốp!" ... "bốp"', '"Clap!" ... "clap"', { size: 17, weight: 800, fill: ORANGE }) +
     T(200, 230, 'nghe hai tiếng tách nhau', 'two separate sounds', { size: 14, fill: INK }) +
-    T(567, 36, 'Phòng ngủ: tường cách 2 m', 'Bedroom: wall 2 m away', { size: 15, weight: 800, fill: INK }) +
+    T(567, 36, 'Phòng ngủ, tường cách 2 m', 'Bedroom: wall 2 m away', { size: 15, weight: 800, fill: INK }) +
     person(480, 120) + '<rect x="640" y="60" width="18" height="150" fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5"/>' +
     T(560, 196, '"Bốp!"', '"Clap!"', { size: 17, weight: 800, fill: BLUE }) +
     T(560, 230, 'chỉ nghe một tiếng', 'only one sound', { size: 14, fill: INK }) +
@@ -68,7 +68,7 @@
     '<rect x="150" y="50" width="' + (1000 / 15 * 3.4).toFixed(1) + '" height="210" fill="#e2e8f0" opacity="0.6"/>' +
     T(150 + 1000 / 15 * 1.7, 270, 'dưới 1/15 s', 'under 1/15 s', { size: 16, fill: MUTED }) +
     ruler(120, 18, 'd = 3 m', 'd = 3 m', 'hoà thành một tiếng', 'blends into one', MUTED) +
-    ruler(220, 118, 'd = 20 m', 'd = 20 m', 'tách ra: tiếng vang', 'separate: an echo', GREEN) +
+    ruler(220, 118, 'd = 20 m', 'd = 20 m', 'có tiếng vang', 'separate: an echo', GREEN) +
     '</svg>';
 
   /* Why 2: noise path and where to act */
@@ -89,7 +89,7 @@
       col(360, [['cửa kín, kính dày', 'tight doors, thick glass'], ['rèm, thảm hút âm', 'curtains, rugs absorb'], ['tường chắn hắt âm đi', 'barriers deflect it'], ['dải cây xanh dày', 'a thick belt of trees']]) +
       T(601, 152, 'Bảo vệ tai', 'Protect the ears', { size: 16, weight: 800, fill: INK }) +
       col(601, [['ở xa nguồn ồn', 'stay far from the source'], ['nút bịt tai khi cần', 'earplugs when needed'], ['cho tai nghỉ', 'give ears a rest']]) +
-      T(360, 384, 'Cắt ở khâu nào cũng giảm được; khâu 1 có lợi cho mọi người', 'Cutting any link helps; link 1 helps everyone', { size: 15, weight: 700, fill: MUTED }) +
+      T(360, 384, 'Cắt khâu nào cũng giảm ồn, khâu 1 có lợi cho mọi người', 'Cutting any link helps; link 1 helps everyone', { size: 15, weight: 700, fill: MUTED }) +
       '</svg>';
   })();
 
@@ -265,7 +265,7 @@
     id: 'p7-sound-reflection',
     version: 3,
     minutes: 35,
-    summary: b('Vỗ tay trước dãy lớp học nghe "bốp... bốp", vào phòng ngủ chỉ còn một tiếng. Âm có dội lại trong phòng không? Và chặn tiếng karaoke thế nào?',
+    summary: b('Vỗ tay trước dãy lớp học thì nghe "bốp... bốp", còn trong phòng ngủ chỉ nghe một tiếng. Vậy trong phòng, âm có dội lại không? Và làm sao để chặn tiếng karaoke?',
       'Clap in front of the school building and you hear "clap... clap"; in a bedroom only once. Does sound reflect indoors? And how do you stop karaoke noise?'),
 
     terms: [
@@ -295,9 +295,9 @@
     steps: {
       /* 1 ---------------------------------------------------------------- */
       hook: {
-        scenario: b('Giờ ra chơi, con đứng giữa sân trường, cách dãy lớp học khoảng 30 m, vỗ tay thật mạnh một cái: "Bốp!"... rồi một tiếng "bốp" nhỏ hơn vọng lại. Về nhà, con vào phòng ngủ nhỏ, đứng cách tường 2 m, vỗ tay đúng như thế: chỉ nghe một tiếng.',
+        scenario: b('Giờ ra chơi, con đứng giữa sân trường, cách dãy lớp học khoảng 30 m, vỗ tay thật mạnh một cái, "Bốp!"... rồi một tiếng "bốp" nhỏ hơn vọng lại. Về nhà, con vào phòng ngủ nhỏ, đứng cách tường 2 m, vỗ tay y như thế, nhưng chỉ nghe một tiếng.',
           'At break time you stand in the schoolyard about 30 m from the classroom building and clap hard once: "Clap!"... then a softer "clap" comes back. At home you go into your small bedroom, stand 2 m from the wall and clap the same way: you hear only one sound.'),
-        figure: { svg: figHook, alt: b('Bên trái: con vỗ tay trước dãy lớp cách khoảng 30 m, âm đi tới và dội về, nghe hai tiếng. Bên phải: con vỗ tay trong phòng ngủ, tường cách 2 m, chỉ nghe một tiếng.',
+        figure: { svg: figHook, alt: b('Bên trái, con vỗ tay trước dãy lớp cách khoảng 30 m, âm đi tới và dội về nên nghe hai tiếng. Bên phải, con vỗ tay trong phòng ngủ, tường cách 2 m, chỉ nghe một tiếng.',
           'Left: you clap about 30 m from the classroom building; the sound goes there and comes back, and you hear two sounds. Right: you clap in a bedroom 2 m from the wall and hear only one sound.') },
         prompt: b('Trong phòng ngủ, tiếng vỗ tay có dội lại từ tường không?', 'In the bedroom, does the clap reflect off the wall?'),
         options: [
@@ -306,20 +306,20 @@
           { text: b('Không. Tường sơn trong nhà hút hết âm nên không còn gì dội về.', 'No. A painted indoor wall soaks up all the sound, so nothing comes back.') }
         ],
         answer: 1,
-        reveal: b('Có dội. Tường phòng cứng và nhẵn nên dội âm tốt. Nhưng với tường cách 2 m, âm dội chỉ đi thêm 4 m, về trễ khoảng 0,012 s: quá sớm để tai tách thành hai tiếng, nên nghe như một tiếng (thường to và "đầy" hơn ngoài trời). Ở sân trường, âm dội đi thêm khoảng 60 m, trễ gần 0,2 s: đủ để nghe thành tiếng vang.',
+        reveal: b('Có dội. Tường phòng cứng và nhẵn nên dội âm tốt. Nhưng tường chỉ cách 2 m, nên âm dội chỉ đi thêm 4 m và về trễ khoảng 0,012 s. Khoảng trễ ấy quá ngắn để tai tách thành hai tiếng, nên con nghe như một tiếng (thường to và "đầy" hơn ngoài trời). Ở sân trường, âm dội đi thêm khoảng 60 m, trễ gần 0,2 s, đủ để nghe thành tiếng vang.',
           'Yes. A room wall is hard and smooth, so it reflects sound well. But with the wall 2 m away the reflection travels only 4 m extra and is about 0.012 s late: too soon for the ear to split it into two sounds, so you hear one (often louder and fuller than outdoors). In the schoolyard the reflection travels about 60 m extra, nearly 0.2 s late: enough to be heard as an echo.')
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: b('Con đứng ngay cạnh chỗ vỗ tay. Phía trước là một bức vách: **kéo vách** (hoặc thanh trượt) từ 1 m tới 60 m và **đổi bề mặt** của vách. Thước thời gian bên dưới cho biết âm phản xạ tới tai trễ bao nhiêu so với âm trực tiếp, và mạnh hay yếu. Nếu máy có loa, bật **Âm thật** để nghe đúng độ trễ đó. Độ mạnh và các vùng màu là mô hình minh hoạ.',
+        intro: b('Con đứng ngay cạnh chỗ vỗ tay. Phía trước có một bức vách. Con **kéo vách** (hoặc thanh trượt) từ 1 m tới 60 m và **đổi bề mặt** của vách. Thước thời gian bên dưới cho biết âm phản xạ tới tai trễ bao nhiêu so với âm trực tiếp, và mạnh hay yếu. Nếu máy có loa, bật **Âm thật** để nghe đúng độ trễ đó. Độ mạnh và các vùng màu chỉ là mô hình minh hoạ.',
           'You stand right next to the clap. In front of you is a wall: **drag the wall** (or the slider) from 1 m to 60 m and **change its surface**. The time ruler below shows how much later the reflection reaches your ear than the direct sound, and how strong it is. If your device has a speaker, turn on **Real sound** to hear that exact delay. The strength and the coloured bands are an illustrative model.'),
         widget: 'p7-sound-reflection/echo-lab',
         tasks: [
           { id: 'near', auto: true, text: b('Đặt vách thật gần (dưới 5 m) rồi bấm "Vỗ tay". Âm phản xạ về sau bao nhiêu mili giây? Hai vạch trên thước gần hay xa nhau?', 'Put the wall very close (under 5 m) and press "Clap". How many milliseconds later does the reflection come back? Are the two spikes close together or far apart?') },
           { id: 'threshold', auto: true, text: b('Kéo vách ra xa dần cho tới khi vạch cam đi qua cả ba vùng màu. Từ khoảng bao nhiêu mét thì âm phản xạ bắt đầu tách thành tiếng vang? Ghi lại hai mốc con thấy.', 'Drag the wall slowly away until the orange spike has crossed all three coloured bands. From about how many metres does the reflection start to be heard as an echo? Note the two marks you find.') },
           { id: 'double', auto: true, text: b('Đặt vách ở một chỗ (ví dụ 15 m) rồi ở chỗ xa gấp đôi (30 m). Thời gian trễ tăng mấy lần? Vì sao?', 'Put the wall at one place (say 15 m), then twice as far (30 m). How many times longer is the delay? Why?') },
-          { id: 'surface', auto: true, text: b('Đặt vách xa (từ 17 m trở lên). Đổi tường gạch men sang rèm nhung hoặc mút xốp. Cái gì thay đổi: thời gian trễ hay độ mạnh của âm dội?', 'Put the wall far away (17 m or more). Switch from tiles to the velvet curtain or the foam. What changes: the delay or the strength of the reflection?') },
+          { id: 'surface', auto: true, text: b('Đặt vách xa (từ 17 m trở lên). Đổi tường gạch men sang rèm nhung hoặc mút xốp. Điều gì thay đổi, thời gian trễ hay độ mạnh của âm dội?', 'Put the wall far away (17 m or more). Switch from tiles to the velvet curtain or the foam. What changes: the delay or the strength of the reflection?') },
           { id: 'listen', auto: true, text: b('Bật "Âm thật", vỗ tay khi vách ở 3 m rồi khi vách ở 30 m. Con nghe một tiếng hay hai tiếng? (Máy không phát được âm thì con tự đánh dấu sau khi xem thước thời gian.)', 'Turn on "Real sound" and clap with the wall at 3 m, then at 30 m. Do you hear one sound or two? (If your device cannot play sound, tick this yourself after studying the time ruler.)') }
         ]
       },
@@ -349,7 +349,7 @@
             '**"Echoes only happen in caves and mountains."** Also wrong: a row of buildings, a big wall or a stadium all give echoes if you stand far enough away.') },
           { type: 'check', question: mcq('c-delay', 'compute', b('Con đứng cách một vách núi 34 m và hét một tiếng. Sau bao lâu con nghe tiếng vang? (Âm trong không khí khoảng 340 m/s.)', 'You stand 34 m from a cliff and shout. How long until you hear the echo? (Sound in air: about 340 m/s.)'), [
             ok(b('0,2 s', '0.2 s'), b('Âm đi 34 m tới vách rồi 34 m quay về: 68 m. 68 : 340 = 0,2 s.', 'The sound goes 34 m to the cliff and 34 m back: 68 m. 68 / 340 = 0.2 s.')),
-            no(b('0,1 s, vì 34 : 340', '0.1 s, because 34 / 340'), b('34 : 340 chỉ là thời gian âm đi TỚI vách. Tiếng vang còn phải quay về tai con, thêm 34 m nữa.', '34 / 340 is only the time to REACH the cliff. The echo still has to come back to your ear, another 34 m.')),
+            no(b('0,1 s, vì 34 : 340', '0.1 s, because 34 / 340'), b('34 : 340 chỉ là thời gian âm đi tới vách. Tiếng vang còn phải quay về tai con, thêm 34 m nữa.', '34 / 340 is only the time to REACH the cliff. The echo still has to come back to your ear, another 34 m.')),
             no(b('10 s, vì 340 : 34', '10 s, because 340 / 34'), b('Phép chia bị đảo. Thời gian = quãng đường : tốc độ, nên số mét phải nằm trên. Âm đi 340 m mỗi giây thì 68 m chỉ mất một phần nhỏ của giây.', 'The division is upside down. Time = distance / speed, so the metres go on top. At 340 m every second, 68 m takes only a small part of a second.'))
           ], b('Thời gian tiếng vang = (2 × khoảng cách) : tốc độ âm. Luôn nhớ đường đi và đường về.', 'Echo time = (2 × distance) / speed of sound. Always count the way there and the way back.')) },
           { type: 'chain', title: b('Mặt chắn quyết định âm dội mạnh hay yếu', 'The surface decides how strong the reflection is'), items: [
@@ -376,7 +376,7 @@
           ], b('Độ sâu = tốc độ âm trong nước × thời gian : 2. Chọn đúng tốc độ của môi trường và nhớ chia đôi.', 'Depth = speed of sound in water × time / 2. Use the speed for the right medium and remember to halve.'),
           { figure: { svg: picSonar, alt: b('Tàu trên mặt biển phát sóng âm xuống đáy biển (mũi tên xanh) và nhận âm dội lên (mũi tên cam). Độ sâu h = 1 500 × t : 2.', 'A ship on the sea sends sound down to the sea floor (blue arrow) and receives the echo coming up (orange arrow). Depth h = 1,500 × t / 2.'),
             caption: b('Tàu cá dùng sonar dò đàn cá; máy siêu âm ở bệnh viện cũng dựa vào âm dội.', 'Fishing boats find fish with sonar; hospital ultrasound scanners also rely on echoes.') } }) },
-          { type: 'chain', title: b('Chống ô nhiễm tiếng ồn: cắt ở đâu?', 'Fighting noise pollution: where to cut?'), items: [
+          { type: 'chain', title: b('Chống ô nhiễm tiếng ồn thì cắt ở khâu nào?', 'Fighting noise pollution: where to cut?'), items: [
             { svg: picNoisy, alt: b('Loa kéo phát âm rất to giữa đêm, một người mệt mỏi không ngủ được.', 'A loud speaker blares late at night; a tired person cannot sleep.'),
               text: b('Tiếng ồn to, kéo dài là **ô nhiễm**: gây mệt, mất ngủ, lâu ngày giảm thính lực. Ví dụ: loa karaoke tới khuya.', 'Loud noise that goes on and on is **pollution**: it causes tiredness, lost sleep and, over time, hearing damage. Example: karaoke late at night.') },
             { svg: picChain, alt: b('Chuỗi ba khâu: loa (nguồn âm), sóng âm (đường truyền), tai. Một nét đỏ cắt ngang chuỗi.', 'A chain of three links: a speaker (source), sound waves (path), an ear. A red line cuts the chain.'),
@@ -391,8 +391,8 @@
           { type: 'check', question: mcq('c-noise', 'explain', b('Nhà con sát đường lớn. Bố lắp cửa kính hai lớp, đóng kín. Việc này giảm tiếng xe theo cách nào?', 'Your home is right by a main road. Dad fits double-glazed windows and keeps them shut. How does this reduce the traffic noise?'), [
             ok(b('Chặn phần lớn tiếng xe trên đường truyền vào nhà', 'It blocks most of the traffic noise on its path into the home'), b('Kính dày, kín khít nằm giữa xe và tai con, cản phần lớn âm đi qua. Xe ngoài đường vẫn ồn như cũ.', 'Thick, airtight glass sits between the traffic and your ear and stops most of the sound getting through. The traffic outside is just as loud.')),
             no(b('Giảm tại nguồn: xe chạy qua nhỏ tiếng đi', 'At the source: passing vehicles become quieter'), b('Cửa nhà con không chạm tới xe, nên xe vẫn phát ra tiếng như trước. Người đi bộ ngoài đường vẫn nghe ồn như cũ.', 'Your windows do not touch the vehicles, so they make the same noise as before. People on the pavement still hear it just as loudly.')),
-            no(b('Làm âm trong phòng dội ít hơn nên nghe nhỏ', 'It makes the room echo less, so it sounds quieter'), b('Kính cứng, nhẵn nên dội âm tốt chứ không hút âm. Giảm tiếng dội trong phòng là việc của rèm, thảm, mút; đó không phải điều giữ tiếng xe ở ngoài.', 'Glass is hard and smooth, so it reflects sound rather than absorbing it. Cutting echoes indoors is the job of curtains, rugs and foam; that is not what keeps traffic noise out.'))
-          ], b('Hỏi xem biện pháp đặt ở khâu nào: nguồn, đường truyền hay người nghe. Cách âm (chặn âm đi qua) khác tiêu âm (giảm dội trong phòng).', 'Ask which link a measure acts on: source, path or listener. Blocking sound from passing through is not the same as absorbing echoes indoors.')) }
+            no(b('Làm âm trong phòng dội ít hơn nên nghe nhỏ', 'It makes the room echo less, so it sounds quieter'), b('Kính cứng, nhẵn nên dội âm tốt chứ không hút âm. Giảm tiếng dội trong phòng là việc của rèm, thảm, mút, chứ không phải việc giữ tiếng xe ở ngoài.', 'Glass is hard and smooth, so it reflects sound rather than absorbing it. Cutting echoes indoors is the job of curtains, rugs and foam; that is not what keeps traffic noise out.'))
+          ], b('Hãy xem biện pháp tác động ở khâu nào trong ba khâu nguồn, đường truyền, người nghe. Cách âm (chặn âm đi qua) khác tiêu âm (giảm dội trong phòng).', 'Ask which link a measure acts on: source, path or listener. Blocking sound from passing through is not the same as absorbing echoes indoors.')) }
         ]
       },
 
@@ -425,12 +425,12 @@
       practice: {
         questions: [
           mcq('p-close', 'find-error', b('An nói: "Phòng tắm nhà mình nhỏ, nói gì cũng không nghe tiếng vang. Vậy trong phòng tắm âm không bị phản xạ." An sai ở đâu?', 'An says: "Our bathroom is small and I never hear an echo in it. So sound does not reflect in the bathroom." Where is An wrong?'), [
-            ok(b('Âm vẫn dội, nhưng về quá sớm nên hoà vào tiếng gốc', 'Sound still reflects, but returns too soon and blends in'), b('Tường cách khoảng 1–2 m nên âm dội trễ chỉ khoảng 0,01 s, tai không tách được. Nó vẫn có mặt: giọng con trong phòng tắm nghe to và vang hơn ngoài sân.', 'With walls about 1–2 m away the reflection is only about 0.01 s late, too soon for the ear to split. It is still there: your voice sounds louder and fuller in the bathroom than outdoors.')),
-            no(b('An đúng: vách phải cách trên 11 m thì âm mới dội lại', 'An is right: a wall must be over 11 m away to reflect'), b('Mốc 11 m là để NGHE TÁCH thành tiếng vang, không phải để âm dội. Trong thí nghiệm, vách 1 m vẫn có vạch âm phản xạ, chỉ là sát vạch âm trực tiếp.', 'The 11 m mark is for HEARING a separate echo, not for reflection itself. In the lab, a wall 1 m away still gave a reflected spike, just very close to the direct one.')),
-            no(b('An đúng: gạch men nhẵn bóng hút gần hết âm', 'An is right: shiny smooth tiles soak up most sound'), b('Ngược lại: gạch men cứng và nhẵn nên phản xạ âm rất tốt. Vật hút âm tốt là vật mềm, xốp như rèm, thảm, mút.', 'The opposite: tiles are hard and smooth, so they reflect sound very well. Good absorbers are soft and porous, like curtains, rugs and foam.'))
+            ok(b('Âm vẫn dội, nhưng về quá sớm nên hoà vào tiếng gốc', 'Sound still reflects, but returns too soon and blends in'), b('Tường cách khoảng 1–2 m nên âm dội trễ chỉ khoảng 0,01 s, tai không tách được. Âm dội vẫn có đó, vì giọng con trong phòng tắm nghe to và vang hơn ngoài sân.', 'With walls about 1–2 m away the reflection is only about 0.01 s late, too soon for the ear to split. It is still there: your voice sounds louder and fuller in the bathroom than outdoors.')),
+            no(b('An đúng: vách phải cách trên 11 m thì âm mới dội lại', 'An is right: a wall must be over 11 m away to reflect'), b('Mốc 11 m chỉ để nghe tách thành tiếng vang, không phải điều kiện để âm dội. Trong thí nghiệm, vách 1 m vẫn có vạch âm phản xạ, chỉ là sát vạch âm trực tiếp.', 'The 11 m mark is for HEARING a separate echo, not for reflection itself. In the lab, a wall 1 m away still gave a reflected spike, just very close to the direct one.')),
+            no(b('An đúng: gạch men nhẵn bóng hút gần hết âm', 'An is right: shiny smooth tiles soak up most sound'), b('Ngược lại, gạch men cứng và nhẵn nên phản xạ âm rất tốt. Vật hút âm tốt là vật mềm, xốp như rèm, thảm, mút.', 'The opposite: tiles are hard and smooth, so they reflect sound very well. Good absorbers are soft and porous, like curtains, rugs and foam.'))
           ], b('Có âm phản xạ chưa chắc có tiếng vang. Tiếng vang cần âm dội tới trễ đủ lâu sau âm trực tiếp.', 'Reflection does not always mean an echo. An echo needs the reflection to arrive late enough after the direct sound.')),
 
-          mcq('p-surface', 'predict', b('Hội trường trường con nói micro nghe ù, lùng bùng. Thầy cho treo rèm nhung dày và dán mút xốp lên tường cuối phòng, giữ nguyên loa và chỗ ngồi. Dự đoán điều gì xảy ra với âm dội từ các mảng tường đó?', 'In the school hall the microphone sounds boomy and muddy. The teacher hangs thick velvet curtains and fixes foam on the back wall, keeping the speakers and seats as they were. Predict what happens to the sound reflected from those walls.'), [
+          mcq('p-surface', 'predict', b('Hội trường của trường con nói bằng micro nghe ù ù, lùng bùng. Thầy cho treo rèm nhung dày và dán mút xốp lên tường cuối phòng, giữ nguyên loa và chỗ ngồi. Dự đoán điều gì xảy ra với âm dội từ các mảng tường đó?', 'In the school hall the microphone sounds boomy and muddy. The teacher hangs thick velvet curtains and fixes foam on the back wall, keeping the speakers and seats as they were. Predict what happens to the sound reflected from those walls.'), [
             ok(b('Yếu đi, nên tiếng nói nghe rõ hơn', 'It gets weaker, so speech sounds clearer'), b('Rèm và mút mềm, xốp, hút bớt năng lượng âm tới. Âm dội yếu thì ít chồng lên tiếng nói gốc, nên nghe rõ hơn. Trong thí nghiệm, đổi sang mút làm vạch cam thấp xuống.', 'Curtains and foam are soft and porous and absorb some of the incoming sound. Weaker reflections pile up less on the speech, so it is clearer. In the lab, switching to foam made the orange spike shorter.')),
             no(b('Về muộn hơn nên tách thành tiếng vang rõ', 'It comes back later, so it becomes a clear echo'), b('Thời điểm âm dội về do khoảng cách và tốc độ âm quyết định; tường vẫn ở chỗ cũ. Trong thí nghiệm, đổi bề mặt không làm vạch cam dịch sang phải.', 'When a reflection returns is set by distance and the speed of sound; the wall has not moved. In the lab, changing the surface did not shift the orange spike to the right.')),
             no(b('Mạnh hơn, vì rèm và mút rất dày', 'It gets stronger, because curtains and foam are thick'), b('"Dày" không có nghĩa là dội âm tốt. Vật dội tốt là vật cứng, nhẵn; rèm và mút mềm, xốp nên giữ lại phần lớn âm thay vì hắt về.', '"Thick" does not mean reflective. Good reflectors are hard and smooth; curtains and foam are soft and porous, so they keep most of the sound instead of sending it back.'))
@@ -440,19 +440,19 @@
             prompt: b('Xếp mỗi bề mặt trong nhà vào nhóm phản xạ âm tốt hay phản xạ âm kém.', 'Sort each surface at home into good or poor sound reflectors.'),
             buckets: [ { id: 'good', label: b('Phản xạ âm tốt', 'Reflects sound well') }, { id: 'poor', label: b('Phản xạ âm kém (hấp thụ tốt)', 'Reflects poorly (absorbs well)') } ],
             items: [
-              { text: b('Tường phòng tắm lát gạch men', 'Tiled bathroom wall'), bucket: 'good', feedback: b('Gạch men cứng, nhẵn: âm dội lại gần hết, nên phòng tắm nghe vang.', 'Tiles are hard and smooth: almost all the sound bounces back, so bathrooms sound boomy.') },
+              { text: b('Tường phòng tắm lát gạch men', 'Tiled bathroom wall'), bucket: 'good', feedback: b('Gạch men cứng, nhẵn nên âm dội lại gần hết, phòng tắm vì vậy nghe vang.', 'Tiles are hard and smooth: almost all the sound bounces back, so bathrooms sound boomy.') },
               { text: b('Cửa kính', 'Glass window'), bucket: 'good', feedback: b('Kính cứng và rất nhẵn nên phản xạ âm tốt.', 'Glass is hard and very smooth, so it reflects sound well.') },
-              { text: b('Mặt bàn đá hoa', 'Marble table top'), bucket: 'good', feedback: b('Đá cứng, mặt nhẵn: dội âm tốt.', 'Stone is hard with a smooth face: it reflects well.') },
-              { text: b('Rèm nhung dày', 'Thick velvet curtain'), bucket: 'poor', feedback: b('Vải dày, mềm, nhiều sợi: âm lọt vào và mất năng lượng, ít dội lại.', 'Thick, soft, fibrous cloth: sound gets in and loses energy, little comes back.') },
+              { text: b('Mặt bàn đá hoa', 'Marble table top'), bucket: 'good', feedback: b('Đá cứng, mặt nhẵn nên dội âm tốt.', 'Stone is hard with a smooth face: it reflects well.') },
+              { text: b('Rèm nhung dày', 'Thick velvet curtain'), bucket: 'poor', feedback: b('Vải dày, mềm, nhiều sợi nên âm lọt vào, mất năng lượng và ít dội lại.', 'Thick, soft, fibrous cloth: sound gets in and loses energy, little comes back.') },
               { text: b('Ghế sofa đệm mút', 'Foam-cushioned sofa'), bucket: 'poor', feedback: b('Mút xốp đầy lỗ nhỏ, hút âm tốt.', 'Foam is full of tiny holes and absorbs sound well.') },
-              { text: b('Thảm len trải sàn', 'Woollen rug'), bucket: 'poor', feedback: b('Len mềm, xốp: hút bớt âm, nên phòng có thảm bớt vang.', 'Wool is soft and porous: it absorbs sound, so a carpeted room echoes less.') },
-              { text: b('Chăn bông', 'Cotton quilt'), bucket: 'poor', feedback: b('Bông mềm, xốp như mút: phản xạ âm kém.', 'Cotton wadding is soft and porous like foam: a poor reflector.') }
+              { text: b('Thảm len trải sàn', 'Woollen rug'), bucket: 'poor', feedback: b('Len mềm, xốp nên hút bớt âm, vì vậy phòng có thảm bớt vang.', 'Wool is soft and porous: it absorbs sound, so a carpeted room echoes less.') },
+              { text: b('Chăn bông', 'Cotton quilt'), bucket: 'poor', feedback: b('Bông mềm, xốp như mút nên phản xạ âm kém.', 'Cotton wadding is soft and porous like foam: a poor reflector.') }
             ],
             explain: b('Cứng và nhẵn thì dội âm tốt; mềm, xốp, gồ ghề thì dội kém vì hút hoặc tán âm đi.', 'Hard and smooth reflects well; soft, porous or rough reflects poorly because it absorbs or scatters the sound.') },
 
-          mcq('p-farther', 'what-if', b('Con đứng trước vách núi ở Ninh Bình, cách 20 m, hét và nghe tiếng vang. Nếu con lùi ra xa gấp đôi (40 m) thì tiếng vang về sau bao lâu so với trước?', 'You stand 20 m from a cliff in Ninh Binh, shout and hear the echo. If you step back to twice the distance (40 m), how long does the echo take compared with before?'), [
-            ok(b('Lâu gấp đôi, vì quãng đường gấp đôi', 'Twice as long, because the path is twice as long'), b('Đường đi và đường về đều dài gấp đôi, tốc độ âm như cũ, nên thời gian gấp đôi: từ khoảng 0,12 s lên khoảng 0,24 s. Đúng như nhiệm vụ 3 của thí nghiệm.', 'The way there and the way back are both twice as long and the speed is unchanged, so the time doubles: from about 0.12 s to about 0.24 s. Just as in task 3 of the lab.')),
-            no(b('Lâu gấp bốn, vì đi cả đi lẫn về', 'Four times as long, because it goes there and back'), b('Đi và về làm quãng đường là 2d chứ không làm nó tăng theo d × d. Khi d gấp đôi thì 2d cũng chỉ gấp đôi. (Gấp bốn là chuyện của quãng đường phanh, một quy luật khác.)', 'There-and-back makes the path 2d; it does not make it grow like d × d. When d doubles, 2d only doubles. (Four times belongs to braking distance, a different rule.)')),
+          mcq('p-farther', 'what-if', b('Con đứng trước vách núi ở Ninh Bình, cách 20 m, hét và nghe tiếng vang. Nếu con lùi ra xa gấp đôi (40 m) thì thời gian chờ tiếng vang so với trước sẽ thế nào?', 'You stand 20 m from a cliff in Ninh Binh, shout and hear the echo. If you step back to twice the distance (40 m), how long does the echo take compared with before?'), [
+            ok(b('Lâu gấp đôi, vì quãng đường gấp đôi', 'Twice as long, because the path is twice as long'), b('Đường đi và đường về đều dài gấp đôi, tốc độ âm như cũ, nên thời gian cũng gấp đôi, từ khoảng 0,12 s lên khoảng 0,24 s. Đúng như nhiệm vụ 3 của thí nghiệm.', 'The way there and the way back are both twice as long and the speed is unchanged, so the time doubles: from about 0.12 s to about 0.24 s. Just as in task 3 of the lab.')),
+            no(b('Lâu gấp bốn, vì đi cả đi lẫn về', 'Four times as long, because it goes there and back'), b('Đi và về làm quãng đường thành 2d, chứ không làm nó tăng theo d × d. Khi d gấp đôi thì 2d cũng chỉ gấp đôi. (Gấp bốn là chuyện của quãng đường phanh, một quy luật khác.)', 'There-and-back makes the path 2d; it does not make it grow like d × d. When d doubles, 2d only doubles. (Four times belongs to braking distance, a different rule.)')),
             no(b('Như cũ, vì tốc độ âm không đổi', 'The same, because the speed of sound has not changed'), b('Tốc độ không đổi thật, nhưng quãng đường dài hơn thì cần nhiều thời gian hơn (t = s : v). Trong thí nghiệm, kéo vách ra xa làm vạch cam dịch sang phải.', 'The speed is indeed the same, but a longer path takes more time (t = s / v). In the lab, moving the wall away pushed the orange spike to the right.'))
           ], b('Thời gian tiếng vang tỉ lệ thuận với khoảng cách tới mặt chắn: t = 2d : v.', 'Echo time is proportional to the distance to the surface: t = 2d / v.')),
 
@@ -474,7 +474,7 @@
           ], b('Muốn có tiếng vang phải có môi trường truyền âm cả lúc đi lẫn lúc về. Tàu vũ trụ dùng sóng vô tuyến hoặc ánh sáng (đi được trong chân không) để đo khoảng cách.', 'An echo needs a medium both ways. Spacecraft use radio waves or light (which cross a vacuum) to measure distance.')),
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: b('Sắp xếp các bước khi tàu đo độ sâu biển bằng sonar, từ ĐẦU đến CUỐI:', 'Put the steps of measuring sea depth with sonar in order, from FIRST to LAST:'),
+            prompt: b('Sắp xếp các bước đo độ sâu biển bằng sonar, từ bước đầu tiên đến bước cuối cùng.', 'Put the steps of measuring sea depth with sonar in order, from FIRST to LAST:'),
             items: [
               { text: b('Máy ở đáy tàu phát sóng âm xuống', 'The device under the hull sends sound down') },
               { text: b('Sóng âm truyền trong nước tới đáy biển', 'The sound travels through the water to the sea floor') },
@@ -482,29 +482,29 @@
               { text: b('Máy thu nhận âm dội và đo thời gian t', 'The receiver picks up the echo and measures the time t') },
               { text: b('Tính độ sâu h = 1 500 × t : 2', 'Work out the depth h = 1,500 × t / 2') }
             ],
-            wrongFeedback: b('Hãy dõi theo đường đi của âm: phát ra, đi xuống, gặp đáy thì dội lên, rồi mới tới máy thu. Chỉ khi có t mới tính được độ sâu.', 'Follow the sound: sent out, goes down, reflects off the floor, then reaches the receiver. Only once you have t can you work out the depth.'),
+            wrongFeedback: b('Hãy dõi theo đường đi của âm. Âm được phát ra, đi xuống, gặp đáy thì dội lên, rồi mới tới máy thu. Chỉ khi có t mới tính được độ sâu.', 'Follow the sound: sent out, goes down, reflects off the floor, then reaches the receiver. Only once you have t can you work out the depth.'),
             explain: b('Thời gian t gồm cả lượt xuống và lượt lên, nên độ sâu bằng một nửa quãng đường âm đi.', 'The time t covers the trip down and the trip up, so the depth is half the distance the sound travelled.') }
         ]
       },
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: b('Tiếng ồn và tiếng vang ở quanh con mỗi ngày: karaoke nhà bên, lớp học sát đường, quán cà phê đông khách, chiếc tàu cá ngoài biển. Dùng chuỗi "nguồn → đường truyền → tai" và công thức tiếng vang để giải quyết.',
+        intro: b('Tiếng ồn và tiếng vang có ở quanh con mỗi ngày, từ karaoke nhà bên, lớp học sát đường, quán cà phê đông khách đến chiếc tàu cá ngoài biển. Con hãy dùng chuỗi "nguồn → đường truyền → tai" và công thức tiếng vang để giải quyết.',
           'Noise and echoes are around you every day: karaoke next door, a classroom by a busy road, a crowded cafe, a fishing boat at sea. Use the chain "source → path → ear" and the echo rule to deal with them.'),
         questions: [
-          mcq('a-karaoke', 'real-world', b('Nhà hàng xóm hát karaoke bằng loa kéo tới 11 giờ đêm, con không ngủ được. Cách nào giảm tiếng ồn ngay TẠI NGUỒN?', 'The neighbours sing karaoke on a big speaker until 11 at night and you cannot sleep. Which way reduces the noise right AT THE SOURCE?'), [
+          mcq('a-karaoke', 'real-world', b('Nhà hàng xóm hát karaoke bằng loa kéo tới 11 giờ đêm, con không ngủ được. Cách nào giảm tiếng ồn ngay tại nguồn?', 'The neighbours sing karaoke on a big speaker until 11 at night and you cannot sleep. Which way reduces the noise right AT THE SOURCE?'), [
             ok(b('Nhà bên vặn nhỏ loa và hát sớm hơn', 'The neighbours turn it down and finish earlier'), b('Loa phát ra ít năng lượng âm hơn ngay từ đầu, nên mọi nhà trong xóm đều bớt ồn, không riêng nhà con. Người lớn nhà con có thể sang nói chuyện nhẹ nhàng.', 'The speaker sends out less sound energy in the first place, so every house nearby is quieter, not just yours. A grown-up from your family can go and ask politely.')),
             no(b('Nhà mình đóng kín cửa sổ và kéo rèm thật dày', 'Your family shuts the windows and draws thick curtains'), b('Cửa kín và rèm dày giúp thật, nhưng chúng nằm trên đường truyền vào nhà con. Loa bên kia vẫn phát to như cũ và các nhà khác vẫn bị ồn.', 'Shut windows and thick curtains do help, but they act on the path into your home. The speaker next door is still just as loud, and other homes still suffer.')),
             no(b('Con nhét nút bịt tai cho dễ ngủ khi đi nằm', 'You put in earplugs so you can sleep'), b('Nút bịt tai tác động ở tai người nghe, khâu cuối của chuỗi. Tiếng karaoke vẫn được phát ra to như trước.', 'Earplugs act at the listener\'s ear, the last link of the chain. The karaoke is still being produced just as loudly.'))
           ], b('Giảm tại nguồn có lợi cho tất cả mọi người; chặn đường truyền và bịt tai chỉ bảo vệ một chỗ, một người.', 'Cutting noise at the source helps everyone; blocking the path or the ears protects only one place or one person.')),
 
           mcq('a-classroom', 'real-world', b('Lớp học của con sát một đường lớn, xe tải và còi xe làm cả lớp khó nghe cô giảng. Nhà trường nên làm gì để giảm tiếng xe lọt vào lớp?', 'Your classroom is right by a busy road; lorries and horns make it hard to hear the teacher. What should the school do to cut the traffic noise getting in?'), [
-            ok(b('Lắp cửa kính kín khít và trồng dải cây dày ven đường', 'Fit tight glass windows and plant a thick belt of trees by the road'), b('Cả hai đều cắt ở đường truyền: kính kín chặn âm đi qua, dải cây nhiều lá làm âm tán ra và yếu bớt trước khi tới lớp.', 'Both act on the path: tight glass blocks sound from passing, and a leafy belt of trees scatters and weakens it before it reaches the room.')),
+            ok(b('Lắp cửa kính kín khít và trồng dải cây dày ven đường', 'Fit tight glass windows and plant a thick belt of trees by the road'), b('Cả hai đều cắt ở đường truyền. Kính kín chặn âm đi qua, còn dải cây nhiều lá làm âm tán ra và yếu bớt trước khi tới lớp.', 'Both act on the path: tight glass blocks sound from passing, and a leafy belt of trees scatters and weakens it before it reaches the room.')),
             no(b('Dán mút tiêu âm lên trần để chặn tiếng ngoài đường', 'Stick acoustic foam on the ceiling to keep street noise out'), b('Mút làm âm trong lớp bớt dội, nhưng không chặn âm từ cửa sổ, khe cửa đi vào. Tiêu âm không phải là cách âm.', 'Foam makes the classroom echo less, but it does not stop sound coming in through windows and gaps. Absorbing is not blocking.')),
             no(b('Sơn tường lớp bằng sơn bóng để hắt tiếng ồn ngược ra đường', 'Paint the classroom walls glossy so the noise bounces back out to the road'), b('Tiếng xe lọt vào qua cửa sổ, cửa ra vào. Tường bóng bên trong lớp chỉ làm mọi âm đã vào lớp dội qua dội lại nhiều hơn, lớp còn ồn hơn.', 'Traffic noise comes in through the windows and door. Glossy walls inside only make every sound already in the room bounce around more, so the room gets noisier.'))
-          ], b('Muốn giữ tiếng ồn ở ngoài: chặn đường truyền bằng vật dày, kín và cây xanh. Muốn trong phòng bớt vang: dùng vật mềm, xốp.', 'To keep noise out, block the path with thick, airtight barriers and trees. To make a room echo less, use soft, porous materials.')),
+          ], b('Muốn giữ tiếng ồn ở ngoài thì chặn đường truyền bằng vật dày, kín và cây xanh. Muốn trong phòng bớt vang thì dùng vật mềm, xốp.', 'To keep noise out, block the path with thick, airtight barriers and trees. To make a room echo less, use soft, porous materials.')),
 
-          mcq('a-cafe', 'explain', b('Một quán cà phê lát gạch men, trần bê tông, bàn ghế inox. Đông khách là ồn ào, ai cũng phải nói to. Giải thích nào đúng nhất?', 'A cafe has tiled floors, a concrete ceiling and steel furniture. When it is busy it gets loud and everyone has to shout. Which explanation is best?'), [
+          mcq('a-cafe', 'explain', b('Một quán cà phê lát gạch men, trần bê tông, bàn ghế inox. Khi đông khách thì quán ồn ào, ai cũng phải nói to. Giải thích nào đúng nhất?', 'A cafe has tiled floors, a concrete ceiling and steel furniture. When it is busy it gets loud and everyone has to shout. Which explanation is best?'), [
             ok(b('Mặt cứng, nhẵn dội âm nhiều lần nên tiếng ồn dồn lại', 'Hard, smooth surfaces bounce sound many times, so noise builds up'), b('Mỗi câu nói dội qua lại giữa sàn, trần, bàn ghế trước khi tắt, chồng lên các câu nói khác. Thêm rèm, nệm ghế, tranh vải, tấm trần hút âm sẽ làm quán dịu hẳn.', 'Each voice bounces between floor, ceiling and furniture before dying away, piling onto other voices. Adding curtains, seat cushions, fabric panels or absorbing ceiling tiles would calm it a lot.')),
             no(b('Chỉ do khách đông nói to; tường, bàn ghế không ảnh hưởng gì', 'It is only the crowd talking; the walls and furniture make no difference'), b('Khách đông là nguồn ồn thật, nhưng cùng số khách đó trong một quán có rèm, đệm, thảm thì nghe dịu hơn hẳn. Bề mặt quyết định âm dội mạnh hay yếu.', 'The crowd is a real source, but the same crowd in a cafe with curtains, cushions and rugs sounds much calmer. Surfaces decide how strong the reflections are.')),
             no(b('Gạch men hút tiếng nói nên khách phải nói to', 'Tiles swallow voices, so people must shout'), b('Gạch men cứng, nhẵn nên dội âm tốt chứ không hút âm. Khách phải nói to vì tiếng dội của cả quán lấn át, không phải vì tiếng bị hút mất.', 'Tiles are hard and smooth, so they reflect sound; they do not absorb it. People shout because the whole room\'s reflections drown them out, not because their voices are swallowed.'))
@@ -521,7 +521,7 @@
             wrongFeedback: b('Trong 0,8 s âm đi 1 500 × 0,8 mét trong nước, gồm lượt xuống và lượt lên. Độ sâu là bao nhiêu?', 'In 0.8 s sound covers 1,500 × 0.8 metres in water, down and back up. What is the depth?'),
             explain: b('1 500 × 0,8 = 1 200 m (xuống và lên), 1 200 : 2 = 600 m.', '1,500 × 0.8 = 1,200 m (down and up), 1,200 / 2 = 600 m.') }
         ],
-        mission: b('Đi cùng người lớn tới một bãi đất rộng hoặc sân trường, đứng trước một bức tường lớn hay dãy nhà, xa đường xe chạy. (1) Đứng cách khoảng 40 bước, vỗ tay mạnh một cái: có tiếng vang không? (2) Mỗi lần tiến lại 5 bước rồi vỗ tiếp. Tới khoảng bao nhiêu bước thì không còn tách được hai tiếng? Một bước của con khoảng 0,5 m: đổi ra mét và so với mốc 11–17 m của bài. (3) Ở nhà: nói một câu trong phòng tắm lát gạch rồi trong phòng có nhiều chăn gối. Giọng con nghe khác nhau thế nào?',
+        mission: b('Đi cùng người lớn tới một bãi đất rộng hoặc sân trường, đứng trước một bức tường lớn hay dãy nhà, xa đường xe chạy. (1) Đứng cách khoảng 40 bước, vỗ tay mạnh một cái. Con có nghe tiếng vang không? (2) Mỗi lần tiến lại 5 bước rồi vỗ tiếp. Tới khoảng bao nhiêu bước thì con không còn tách được hai tiếng? Một bước của con khoảng 0,5 m, nên hãy đổi ra mét và so với mốc 11–17 m của bài. (3) Ở nhà, con nói một câu trong phòng tắm lát gạch, rồi nói lại trong phòng có nhiều chăn gối. Giọng con nghe khác nhau thế nào?',
           'Go with an adult to an open space or the schoolyard and stand in front of a big wall or building, away from traffic. (1) Stand about 40 steps away and clap hard once: is there an echo? (2) Walk 5 steps closer each time and clap again. At about how many steps can you no longer hear two sounds? One of your steps is about 0.5 m: convert to metres and compare with the 11–17 m marks in the lesson. (3) At home: say a sentence in a tiled bathroom, then in a room full of quilts and pillows. How does your voice sound different?')
       },
 
@@ -536,18 +536,18 @@
           { id: 'r-threshold', front: b('Vì sao phải đứng cách vách khoảng 11 m trở lên mới dễ nghe tiếng vang?', 'Why do you need to be about 11 m or more from a wall to hear an echo easily?'),
             back: b('Tai cần âm dội trễ khoảng 1/15 s mới tách được. Trong 1/15 s âm đi khoảng 23 m, tức 11 m đi và 11 m về. Đây là mốc gần đúng, mỗi người mỗi khác.', 'The ear needs the reflection about 1/15 s late to split it. In 1/15 s sound covers about 23 m: 11 m there and 11 m back. It is a rough mark that varies.') },
           { id: 'r-materials', front: b('Cho hai ví dụ vật phản xạ âm tốt và hai ví dụ vật phản xạ âm kém. Chúng khác nhau ở đâu?', 'Give two good and two poor sound reflectors. How do they differ?'),
-            back: b('Tốt: gạch men, kính (cứng, nhẵn). Kém: rèm nhung, mút xốp (mềm, xốp, hút âm).', 'Good: tiles, glass (hard, smooth). Poor: velvet curtains, foam (soft, porous, absorbing).') },
-          { id: 'r-absorb', front: b('Đúng hay sai: "Dán mút tiêu âm khắp phòng thì hàng xóm không nghe thấy tiếng con tập trống." Giải thích.', 'True or false: "Cover the room in acoustic foam and the neighbours will not hear your drum practice." Explain.'),
+            back: b('Tốt là gạch men, kính (cứng, nhẵn). Kém là rèm nhung, mút xốp (mềm, xốp, hút âm).', 'Good: tiles, glass (hard, smooth). Poor: velvet curtains, foam (soft, porous, absorbing).') },
+          { id: 'r-absorb', front: b('Câu sau đúng hay sai? "Dán mút tiêu âm khắp phòng thì hàng xóm không nghe thấy tiếng con tập trống." Hãy giải thích.', 'True or false: "Cover the room in acoustic foam and the neighbours will not hear your drum practice." Explain.'),
             back: b('Sai. Mút chỉ làm phòng bớt dội. Muốn chặn âm đi ra cần tường dày, cửa kín, vật nặng.', 'False. Foam only makes the room echo less. To stop sound getting out you need thick walls, tight doors and heavy barriers.') },
           { id: 'r-sonar', front: b('Sonar đo độ sâu biển thế nào? Vì sao phải chia đôi?', 'How does sonar measure sea depth? Why halve?'),
-            back: b('Phát âm xuống, đo thời gian t tới khi âm dội về: h = 1 500 × t : 2. Chia đôi vì t gồm cả lượt xuống và lượt lên.', 'Send sound down and time the echo: h = 1,500 × t / 2. Halve because t covers the trip down and back up.') },
+            back: b('Phát âm xuống rồi đo thời gian t cho tới khi âm dội về, sau đó tính h = 1 500 × t : 2. Chia đôi vì t gồm cả lượt xuống và lượt lên.', 'Send sound down and time the echo: h = 1,500 × t / 2. Halve because t covers the trip down and back up.') },
           { id: 'r-bat', front: b('Dơi bay trong đêm tối mà không va vào cành cây. Chúng làm thế nào?', 'Bats fly in the dark without hitting branches. How?'),
-            back: b('Dơi phát siêu âm rồi nghe âm dội: âm dội về càng sớm thì vật càng gần.', 'They send out ultrasound and listen for echoes: the sooner an echo returns, the closer the object.') },
+            back: b('Dơi phát siêu âm rồi nghe âm dội. Âm dội về càng sớm thì vật càng gần.', 'They send out ultrasound and listen for echoes: the sooner an echo returns, the closer the object.') },
           { id: 'r-noise', front: b('Nêu ba khâu có thể tác động để chống ô nhiễm tiếng ồn, mỗi khâu một ví dụ.', 'Name the three links where you can fight noise pollution, with one example each.'),
-            back: b('Nguồn: vặn nhỏ loa. Đường truyền: đóng cửa kín, trồng cây. Người nghe: ở xa nguồn, nút bịt tai.', 'Source: turn the speaker down. Path: shut the door tight, plant trees. Listener: stay far away, earplugs.'),
+            back: b('Ở nguồn thì vặn nhỏ loa. Ở đường truyền thì đóng cửa kín, trồng cây. Ở người nghe thì đứng xa nguồn, đeo nút bịt tai.', 'Source: turn the speaker down. Path: shut the door tight, plant trees. Listener: stay far away, earplugs.'),
             figure: { svg: figNoise, alt: b('Chuỗi nguồn, đường truyền, người nghe và các cách giảm ồn ở mỗi khâu.', 'The chain source, path, listener, with ways to cut noise at each link.') } },
           { id: 'r-light', front: b('Âm và ánh sáng giống và khác nhau thế nào khi gặp mặt chắn?', 'How are sound and light alike and different when they meet a surface?'),
-            back: b('Giống: đều phản xạ, mặt nhẵn dội gọn, mặt gồ ghề tán ra. Khác: ánh sáng đi qua chân không, âm thì không.', 'Alike: both reflect; smooth surfaces send them back neatly, rough ones scatter. Different: light crosses a vacuum, sound cannot.') }
+            back: b('Giống nhau ở chỗ cả hai đều phản xạ, mặt nhẵn dội gọn, mặt gồ ghề tán ra. Khác nhau ở chỗ ánh sáng đi qua được chân không còn âm thì không.', 'Alike: both reflect; smooth surfaces send them back neatly, rough ones scatter. Different: light crosses a vacuum, sound cannot.') }
         ]
       }
     }
