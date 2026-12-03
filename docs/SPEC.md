@@ -361,3 +361,26 @@ Trẻ lớp 3 lười đọc khi màn hình nhiều chữ. Từ nay mọi bài m
 **Phạm vi chuyển đổi:** bước 3 (Vì sao) và bước 4 (Sơ đồ) là chính. Bước 1, 5, 6, 7 giữ nguyên nội dung, chỉ được rút gọn câu chữ quá dài; không đổi id câu hỏi, đáp án đúng, hay số liệu đã kiểm định.
 
 Chính xác vẫn là ràng buộc số 1: số trong hình phải đếm khớp (ví dụ 4 đĩa × 3 chấm = 12 chấm vẽ thật).
+
+## 22. Thi thử học kỳ 2 theo tháng (`js/mock-exams.js`, `exams/*.js`, từ 03/12/2026)
+
+Lịch chia chương, cách bé làm đề và chỗ chưa chắc: `docs/THI-THU-HK2.md`. Khung mở rộng đề ôn học kỳ (`js/semester-review.js` xuất `KL.semesterReview.ui.questionField/showFeedback` để dùng chung), không viết lại.
+
+```js
+KL.mockExams.register({
+  id: 'toan3-t1', course: 'toan3', grade: 3, month: 1 /*1–5*/, year?: 2027, minutes: 30 /*lớp 3 ~30, lớp 7 ~45*/,
+  title: Bi, scope: Bi, intro?: [Bi],
+  groups: [ { title: Bi, recap?: [Bi], items: [ Question(mcq) | { lesson: '<id bài>', ref: '<id câu mcq của bước 5/6>' } ] } ],
+  written?: [ { id, points, prompt: Bi, solution: Bi } ]   // lớp 6–9: 2–3 bài; tổng điểm để lại 5–9,5 điểm cho trắc nghiệm
+});
+```
+- `KL.mockExams.validate(exam)` (test chạy cho mọi đề): song ngữ, `en` không dấu tiếng Việt, id duy nhất, đúng 1 đáp án đúng, mọi phương án có `feedback`, không hai phương án trùng chữ; lớp 3–5: 15–20 câu, 3–4 phương án, không tự luận, ít nhất 1/3 số câu có hình; lớp 6–9: 20–25 câu, 3–5 phương án, 2–3 bài tự luận; câu mượn phải là mcq có thật; SVG có viewBox, không script.
+- Điểm thang 10: trắc nghiệm chia đều (10 − điểm tự luận); tự luận bé tự chấm Đúng hết / Đúng một phần / Chưa đúng (1 / 0,5 / 0 × điểm bài). Làm tròn 1 chữ số thập phân.
+- Đồng hồ: tính từ lúc bấm Bắt đầu (`attempt.started`), không dừng khi rời trang. Quá `minutes` thì vẫn làm và nộp được, lượt làm ghi `over: true`.
+- Khóa: mở từ 0 giờ ngày 1 của tháng (`year`, `month`); `profile.mock.early` (Bố mẹ bật) hoặc `profile.unlockAll` mở sớm.
+- Lưu: `profile.mock = { early, exams: { <id>: { current: { started, seed, picks: { key: chỉ số phương án gốc } } | null, attempts: [ { started, submitted, seconds, limit, over, seed, picks, right, total, score10, marks } ] } } }` (tối đa 20 lượt; đi theo sao lưu JSON và đồng bộ gia đình). Thứ tự phương án xáo theo `seed`, giữ nguyên khi tải lại trang.
+- Câu sai: `KL.guard.logMistake` với `step: 'exam'`; câu của đề ghi `lesson: 'exam:<id>'` (`KL.examNodes`, `KL.sourceNode`, `guard.findQuestion` hiểu id này), câu mượn ghi vào bài gốc. Trang "Lỗi hay sai" và phiên luyện lại dùng chung.
+- Huy chương Vàng (`KL.quickGold.award`, `KL.mockExams.goldKey`): câu của đề khoá `exam:<id>|q|<qid>`; câu mượn dùng chung khoá của bài gốc `<lesson>|q|<qid>` nên chỉ được Vàng một lần dù làm ở bài hay ở đề; `exam:<id>|done|1..5` (+5, một lần, khi đã chọn ít nhất nửa số câu). Một màn chúc mừng gộp (`KL.quickGold.celebrate`).
+- Đồng bộ gia đình: `mock` có trong `PROGRESS_FIELDS` (js/gold-sync.js) và `PROFILE_FIELDS` (serve-learning.py); máy chủ phục vụ `exams/*.js`. `tests/serve_learning_test.py` so hai danh sách và kiểm mọi tệp đề được phục vụ.
+- Route `#/mock/<id>` (trang đề), `#/mock/<id>/<n>` (xem lại lượt n). Trang môn học có mục "Thi thử học kỳ 2" với 5 tháng; thẻ môn ở trang chủ có nút tới đề đang mở chưa làm.
+- Test: `tests/mock-exams.test.js` (khung), `tests/exams-t1.test.js` (đáp án, tính lại phép tính, đếm hình), `tests/e2e/mock-exams.js` (Chrome thật).

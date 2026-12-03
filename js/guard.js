@@ -108,7 +108,7 @@
     /** Find a question (or card) by id anywhere in a lesson. Returns { q, step } or null. */
     findQuestion: function (lessonId, qid) {
       var l = KL.lessons[lessonId];
-      if (!l) return null;
+      if (!l) return KL.mockExams && KL.mockExams.findQuestion ? KL.mockExams.findQuestion(lessonId, qid) : null;   // 'exam:<id>' questions
       var s = l.steps, hit = null;
       (s.why.blocks || []).forEach(function (b) { if (b.type === 'check' && b.question.id === qid) hit = { q: b.question, step: 'why' }; });
       (s.practice.questions || []).forEach(function (q) { if (q.id === qid) hit = { q: q, step: 'practice' }; });

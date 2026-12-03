@@ -1,5 +1,6 @@
 /* [Fable] Test harness: loads the plain browser scripts into a Node vm context (no DOM).
  * Usage: const { load } = require('./helpers'); const { KL, ctx } = load({ lessons: true });
+ *        load({ lessons: true, exams: true }) also loads the monthly mock exams (exams/*.js); exams: ['toan3-t1'] loads only those.
  */
 'use strict';
 const fs = require('fs');
@@ -31,6 +32,11 @@ function load(opts) {
   if (opts.lessons) {
     const only = Array.isArray(opts.lessons) ? opts.lessons : KL.nodeOrder;
     only.forEach((id) => { run('lessons/' + id + '/widgets.js'); run('lessons/' + id + '/lesson.js'); });
+  }
+  if (opts.exams) {   // monthly mock exams (js/mock-exams.js) + the reward and course code they use
+    ['js/quick-gold.js', 'js/courses.js', 'js/mock-exams.js'].forEach(run);
+    const only = Array.isArray(opts.exams) ? opts.exams : KL.mockExams.FILES;
+    only.forEach((f) => run('exams/' + f + '.js'));
   }
   if (opts.now) { const fixed = new Date(opts.now); KL.now = () => new Date(fixed.getTime()); }
   KL.store.load();

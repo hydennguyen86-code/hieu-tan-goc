@@ -7,6 +7,8 @@ App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 3 đến l�
 2. **Bài mẫu lớp 3:** `lessons/m3-mul-div/lesson.js` + `tests/m3-mul-div.test.js`.
 3. Bài cùng môn, cùng lớp đã chuyển sang kiểu hình (mọi bài trong `lessons/` hiện đều đã chuyển).
 
+Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`) thì đọc thêm `docs/THI-THU-HK2.md` và `docs/SPEC.md` §22.
+
 ## Định hướng của app
 
 - **Hình là chính, chữ chỉ là nhãn.** Trẻ (nhất là lớp 3) lười đọc khi màn hình nhiều chữ. Mỗi ý là một hình. Chữ dưới hình là một câu ngắn.

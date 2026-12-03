@@ -3,6 +3,7 @@ import http.client
 import importlib.util
 import io
 import json
+import re
 import tempfile
 import threading
 import unittest
@@ -30,13 +31,36 @@ class AssetPaths(unittest.TestCase):
         self.assertEqual(origin.asset_path(ROOT, "/"), ROOT / "index.html")
         self.assertEqual(origin.asset_path(ROOT, "/css/app.css?v=2"), ROOT / "css/app.css")
         self.assertIsNotNone(origin.asset_path(ROOT, "/lessons/p7-magnet/lesson.js"))
+        self.assertIsNotNone(origin.asset_path(ROOT, "/exams/toan3-t1.js"))
         for path in (
             "/.git/config", "/docs/BRIEF.md", "/gold-relay.py", "/js/", "/package.json",
             "/tests/core.test.js", "/js/../gold-relay.py", "/js/%2e%2e/gold-relay.py",
-            "/vendor/ts-fsrs.LICENSE", "/lessons/p7-magnet/../../gold-relay.py",
+            "/vendor/ts-fsrs.LICENSE", "/lessons/p7-magnet/../../gold-relay.py", "/exams/../gold-relay.py",
         ):
             with self.subTest(path=path):
                 self.assertIsNone(origin.asset_path(ROOT, path))
+
+    def test_every_monthly_exam_file_is_served(self):
+        # app.js loads exams/<name>.js for every name in KL.mockExams.FILES; hosted mode must serve them all.
+        files = re.search(r"var FILES = \[([^\]]*)\]", (ROOT / "js" / "mock-exams.js").read_text(encoding="utf-8")).group(1)
+        names = re.findall(r"'([^']+)'", files)
+        self.assertTrue(names)
+        for name in names:
+            with self.subTest(name=name):
+                self.assertIsNotNone(origin.asset_path(ROOT, "/exams/" + name + ".js"))
+
+    def test_profile_fields_match_the_app(self):
+        # js/gold-sync.js sends exactly PROGRESS_FIELDS; the server refuses any other key set (400 "Invalid progress").
+        source = (ROOT / "js" / "gold-sync.js").read_text(encoding="utf-8")
+        fields = re.findall(r"'([A-Za-z]+)'", re.search(r"var PROGRESS_FIELDS = \[([^\]]*)\]", source).group(1))
+        self.assertEqual(set(fields), set(origin.PROFILE_FIELDS))
+        self.assertEqual(len(fields), len(set(fields)))
+        store = (ROOT / "js" / "store.js").read_text(encoding="utf-8")
+        start = store.index("function newProfile")
+        new_profile = store[start:store.index("\n  }", start)]
+        for field in fields:
+            with self.subTest(field=field):
+                self.assertIn(field + ":", new_profile, "every new profile carries " + field)
 
     def test_symlinks_to_private_files_are_excluded(self):
         with tempfile.TemporaryDirectory() as directory:

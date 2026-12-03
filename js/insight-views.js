@@ -87,13 +87,14 @@
     if (!lessons.length) { page.appendChild(h('section.card', null, bi(t('mistakesNone'), 'p'))); return; }
     if (views.childAdvice) page.appendChild(views.childAdvice(p));
     lessons.forEach(function (L) {
-      var node = KL.nodes[L.lesson];
+      var node = KL.sourceNode(L.lesson);
       page.appendChild(h('section.card.mist-lesson', { 'data-lesson': L.lesson }, [
-        h('div.card-head', null, [views.subjectChip(node.subject), bi(node.title, 'h2')]),
+        h('div.card-head', null, [node.exam && KL.mockExams ? KL.mockExams.chip(node) : views.subjectChip(node.subject), bi(node.title, 'h2')]),
         L.items.map(function (g) { return groupItem(p, g); }),
         h('div.row', null, [
-          h('a.btn.btn-primary', { href: '#/drill/' + L.lesson, 'data-act': 'drill' }, [ui.icon('play', 18), bi(t('drill'))]),
-          h('a.btn.btn-ghost', { href: '#/lesson/' + L.lesson + '/why' }, bi(t('seeWhy')))
+          h('a.btn.btn-primary', { href: '#/drill/' + encodeURIComponent(L.lesson), 'data-act': 'drill' }, [ui.icon('play', 18), bi(t('drill'))]),
+          node.exam ? h('a.btn.btn-ghost', { href: '#/mock/' + node.exam }, bi(t('seeExam')))   // a mock exam has no "Why?" step
+            : h('a.btn.btn-ghost', { href: '#/lesson/' + L.lesson + '/why' }, bi(t('seeWhy')))
         ])
       ]));
     });
@@ -101,9 +102,9 @@
 
   /* ---------- drill: exactly the questions (and cards) of one lesson that went wrong ---------- */
   views.drill = function (main, params) {
-    var p = KL.store.active(), id = params.id, node = KL.nodes[id], lesson = KL.lessons[id];
+    var p = KL.store.active(), id = params.id, node = KL.sourceNode(id), lesson = KL.lessons[id];
     var L = G.byLesson(p).filter(function (x) { return x.lesson === id; })[0];
-    if (!node || !lesson || !L) { main.appendChild(h('section.card', null, [bi(t('mistakesNone'), 'p'), h('a.btn.btn-primary', { href: '#/mistakes' }, bi(t('mistakes')))])); return; }
+    if (!node || !(lesson || node.exam) || !L) { main.appendChild(h('section.card', null, [bi(t('mistakesNone'), 'p'), h('a.btn.btn-primary', { href: '#/mistakes' }, bi(t('mistakes')))])); return; }
     var fixedNow = 0, pending = 0;
     var doneBox = h('div');
     var page = h('div.lesson', { 'data-view': 'drill', 'data-lesson': id }, [
@@ -129,7 +130,7 @@
       if (hit.q) {
         var counted = !!(sess[g.q] && sess[g.q].done);
         if (counted) pending--;
-        page.appendChild(h('div.q-wrap', null, [h('span.q-num', { text: String(i + 1) }), ui.question(hit.q, { saved: sess[g.q] || null, videos: lesson.videos, ctx: { lessonId: id, grade: p.grade },
+        page.appendChild(h('div.q-wrap', null, [h('span.q-num', { text: String(i + 1) }), ui.question(hit.q, { saved: sess[g.q] || null, videos: lesson ? lesson.videos : [], ctx: { lessonId: id, grade: p.grade },
           track: { profile: p, lessonId: id, step: hit.step, mode: 'D' }, onResult: function (r) {
             sess[g.q] = { first: r.first, tries: r.tries, done: r.done };
             if (!r.done || counted) { KL.store.save(); return; }
@@ -161,7 +162,7 @@
       var rd = G.radar(p), sm = G.summary(p);
       return { grade: p.grade, effort: sm, skills: rd, mistakes: G.groups(p).slice(0, 40).map(function (g) {
         var hit = G.findQuestion(g.lesson, g.q);
-        return { lesson: g.lesson, lessonTitle: KL.nodes[g.lesson].title.vi, step: g.step, question: g.q, prompt: promptOf(hit).vi, timesWrong: g.count, notFixed: g.open, blindClicks: g.fast, last: g.last,
+        return { lesson: g.lesson, lessonTitle: KL.sourceNode(g.lesson).title.vi, step: g.step, question: g.q, prompt: promptOf(hit).vi, timesWrong: g.count, notFixed: g.open, blindClicks: g.fast, last: g.last,
           wrongChoices: hit.q && hit.q.options ? Object.keys(g.opts).filter(function (i) { return hit.q.options[i]; }).map(function (i) { return { text: hit.q.options[i].text.vi, times: g.opts[i] }; }) : [] };
       }) };
     }) };
@@ -179,7 +180,7 @@
           return h('div.radar-row', { 'data-effort': x[0] }, [bi(t(x[0]), 'span'), h('strong', { text: pct(x[1]) })]);
         })),
         bi(t('mistakes'), 'div', 'link-col-title'),
-        groups.length ? groups.map(function (g) { return h('div', null, [bi(KL.nodes[g.lesson].title, 'div', 'muted small'), groupItem(p, g)]); }) : bi(t('mistakesNone'), 'p', 'muted small')
+        groups.length ? groups.map(function (g) { return h('div', null, [bi(KL.sourceNode(g.lesson).title, 'div', 'muted small'), groupItem(p, g)]); }) : bi(t('mistakesNone'), 'p', 'muted small')
       ]);
     });
     return h('section.card', { 'data-view': 'parent-insights' }, [

@@ -201,7 +201,7 @@
     ]);
   }
 
-  var PROGRESS_FIELDS = ['unlockAll', 'lessons', 'cards', 'days', 'log', 'guard', 'mistakes', 'badges', 'pending', 'drill'];
+  var PROGRESS_FIELDS = ['unlockAll', 'lessons', 'cards', 'days', 'log', 'guard', 'mistakes', 'badges', 'pending', 'drill', 'mock'];
   var progressTimer, inProgress, again = false, uiState = 'idle';
 
   function profileData(profile) {

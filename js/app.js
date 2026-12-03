@@ -24,6 +24,8 @@
       jobs.push(loadScript('lessons/' + id + '/widgets.js'));
       jobs.push(loadScript('lessons/' + id + '/lesson.js'));
     });
+    // Monthly mock exams load after the lessons they may borrow questions from (js/mock-exams.js).
+    if (KL.mockExams) KL.mockExams.FILES.forEach(function (f) { jobs.push(loadScript('exams/' + f + '.js')); });
     return Promise.all(jobs);
   };
 
@@ -73,6 +75,7 @@
       if (r.name === '') KL.views.profiles(main);
       else if (r.name === 'home') KL.views.home(main);
       else if (r.name === 'semester-review') KL.views.semesterReview(main, r.a);
+      else if (r.name === 'mock' && r.a) KL.views.mockExam(main, { id: r.a, review: r.b });
       else if (r.name === 'map') KL.views.map(main, { all: r.a === 'all' });
       else if (r.name === 'review') KL.views.review(main, { course: r.a });
       else if (r.name === 'subject' && r.a) KL.views.subject(main, { id: r.a });

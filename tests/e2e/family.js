@@ -32,7 +32,7 @@ async function main() {
       server.once('exit', code => reject(new Error('Test server exited: ' + code + ' ' + log)));
       server.stdout.on('data', data => { const m = data.toString().match(/http:\/\/127\.0\.0\.1:\d+/); if (m) resolve(m[0]); });
     });
-    browser = await L.browserType().launch();
+    browser = await L.browserType().launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
     async function device(viewport) {
       const context = await browser.newContext({ viewport });
       await context.addInitScript(() => { window.__KL_TIME_SCALE = 0.01; });
@@ -69,6 +69,12 @@ async function main() {
       const p = KL.store.active(), rec = KL.store.lessonRec(p, 'p7-friction');
       rec.status = 'started'; rec.stepsDone = ['hook']; rec.updatedAt = new Date().toISOString();
       p.mistakes.push({ lesson: 'p7-friction', q: 'p-test', t: new Date().toISOString() });
+      // A monthly mock exam (exams/*.js served by the origin) is part of the synced progress (profile.mock).
+      p.mock.early = true;
+      const M = KL.mockExams, exam = M.get('toan7-t1');
+      M.start(p, exam);
+      M.items(exam).forEach((it) => M.pick(p, exam, it.key, it.question.options.findIndex((o) => o.correct)));   // all right: no new mistakes
+      M.submit(p, exam);
       KL.store.save();
     });
     await uploaded;
@@ -84,6 +90,7 @@ async function main() {
     await enterPin(phone, '1111');
     await phone.waitForSelector('.home');
     assert.deepEqual(await phone.evaluate(() => KL.store.active().lessons['p7-friction'].stepsDone), ['hook']);
+    assert.deepEqual(await phone.evaluate(() => { const m = KL.store.active().mock; return [m.early, m.exams['toan7-t1'].attempts.length]; }), [true, 1]);
     assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
     // Soda's card on Kali's phone still asks for Soda's PIN.
     await phone.goto(site + '/');

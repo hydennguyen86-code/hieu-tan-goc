@@ -121,7 +121,7 @@
         skillsPercent: skills,
         mistakes: G.groups(profile).slice(0, 12).map(function (g) {
           var hit = G.findQuestion(g.lesson, g.q), q = hit.q;
-          return { lessonId: g.lesson, lesson: KL.nodes[g.lesson].title.vi, step: g.step, question: (q ? q.prompt : hit.card.front).vi, timesWrong: g.count, notRepaired: g.open, blindClicks: g.fast,
+          return { lessonId: g.lesson, lesson: KL.sourceNode(g.lesson).title.vi, step: g.step, question: (q ? q.prompt : hit.card.front).vi, timesWrong: g.count, notRepaired: g.open, blindClicks: g.fast,
             wrongChoices: q && q.options ? Object.keys(g.opts).filter(function (i) { return q.options[i]; }).map(function (i) { return q.options[i].text.vi; }) : [] };
         }) };
     },
@@ -133,11 +133,11 @@
       if (sm.fastRate != null && sm.fastRate > 0.15) { causes.push('Hay bấm trước khi đọc hết câu hỏi (' + Math.round(sm.fastRate * 100) + '% lượt bấm).'); actions.push('Ngồi cạnh con 10 phút, yêu cầu con đọc to câu hỏi rồi mới chọn.'); }
       if (sm.gateRate != null && sm.gateRate < 0.6) { causes.push('Đọc lướt phần phân tích khi sai (chỉ ' + Math.round(sm.gateRate * 100) + '% lần hiểu ngay).'); actions.push('Khi con sai, nhờ con kể lại bằng lời vì sao lựa chọn đó sai.'); }
       if (weak && weak !== 'care') { var sk = G.SKILLS.filter(function (s) { return s.id === weak; })[0]; causes.push('Kĩ năng yếu nhất hiện tại: ' + sk.vi + ' (' + Math.round(rd[weak].score * 100) + '%).'); }
-      lessons.forEach(function (L) { if (L.open) actions.push('Cho con bấm "Luyện lại" bài "' + KL.nodes[L.lesson].title.vi + '" (còn ' + L.open + ' lỗi chưa sửa).'); });
+      lessons.forEach(function (L) { if (L.open) actions.push('Cho con bấm "Luyện lại" bài "' + KL.sourceNode(L.lesson).title.vi + '" (còn ' + L.open + ' lỗi chưa sửa).'); });
       if (!causes.length) causes.push(lessons.length ? 'Chưa thấy khuôn mẫu rõ; lỗi rải ở vài câu riêng lẻ.' : 'Chưa đủ dữ liệu để nhận định.');
       while (actions.length < 3) actions.push(['Giữ nhịp học ngắn mỗi ngày thay vì dồn một buổi dài.', 'Làm một nhiệm vụ "Thử ở nhà" cùng con trong tuần này.', 'Ôn thẻ ghi nhớ đúng ngày app nhắc.'][actions.length % 3]);
-      return { source: 'local', parent: { rootCauses: causes.slice(0, 3), actions: actions.slice(0, 3), reviewLessons: lessons.map(function (L) { return KL.nodes[L.lesson].title.vi; }) },
-        child: lessons.length ? 'Con đã rất cố gắng. Tuần này mình sửa lại bài "' + KL.nodes[lessons[0].lesson].title.vi + '" nhé: đọc chậm câu hỏi, và khi sai thì đọc kĩ phần phân tích.' : 'Con đang làm tốt. Cứ đọc kĩ câu hỏi rồi mới chọn nhé!' };
+      return { source: 'local', parent: { rootCauses: causes.slice(0, 3), actions: actions.slice(0, 3), reviewLessons: lessons.map(function (L) { return KL.sourceNode(L.lesson).title.vi; }) },
+        child: lessons.length ? 'Con đã rất cố gắng. Tuần này mình sửa lại bài "' + KL.sourceNode(lessons[0].lesson).title.vi + '" nhé: đọc chậm câu hỏi, và khi sai thì đọc kĩ phần phân tích.' : 'Con đang làm tốt. Cứ đọc kĩ câu hỏi rồi mới chọn nhé!' };
     },
 
     /** AI analysis of the mistake log. Falls back to localAnalysis on any failure. Resolves { source, parent:{rootCauses,actions,reviewLessons}, child, error? }. */

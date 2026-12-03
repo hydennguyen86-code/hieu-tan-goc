@@ -28,6 +28,9 @@
   KL.manifest = null;   // set by lessons/manifest.js through KL.defineManifest
   KL.nodes = {};        // id -> graph node from the manifest (always present)
   KL.nodeOrder = [];    // ids in manifest order
+  KL.examNodes = {};    // 'exam:<id>' -> { id, title, grade, subject, course } for mock exams (js/mock-exams.js); never in the graph
+  /** Node of a lesson, or of a mock exam when the id is 'exam:<id>' (mistakes can come from either). */
+  KL.sourceNode = function (id) { return KL.nodes[id] || KL.examNodes[id] || null; };
   KL.lessons = {};      // id -> lesson content (present only once its file registered)
   KL.widgets = {};      // name -> factory(host, ctx)
   KL.errors = [];       // registration problems, shown on the parent page
