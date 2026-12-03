@@ -1,6 +1,6 @@
 # Chuẩn tiếng Việt cho bài học Hiểu Tận Gốc
 
-Người đọc là học sinh lớp 3 (8 tuổi) và lớp 7 (12 tuổi), tự đọc một mình trên máy. Câu nào trẻ phải đọc hai lần mới hiểu là câu hỏng. Mọi người viết bài (Claude, Codex, Qoder) đều theo file này.
+Người đọc là học sinh lớp 3 đến lớp 9 (8 đến 14 tuổi). Lớp 4–5 theo chuẩn câu của lớp 3, lớp 6, 8, 9 theo chuẩn của lớp 7. Các em tự đọc một mình trên máy. Câu nào trẻ phải đọc hai lần mới hiểu là câu hỏng. Mọi người viết bài (Claude, Codex, Qoder) đều theo file này.
 
 ## 1. Giọng văn
 - Gọi học sinh là **con**. Người viết không tự xưng (không "cô", "thầy", "mình", "chúng ta" trừ khi thật tự nhiên như "ta thấy").

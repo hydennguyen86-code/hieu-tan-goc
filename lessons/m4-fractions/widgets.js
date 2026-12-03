@@ -63,6 +63,8 @@
       }
       return { piecesPerCake: friends, totalPieces: cakes * friends, owners: owners, piecesEach: count, each: model.fraction(cakes, friends) };
     },
+    /** The lab only shares at most as many cakes as friends: this lesson stops at fractions up to 1 (4 cakes, 4 friends = 4/4 = 1). */
+    fits: function (cakes, friends) { return cakes <= friends; },
     /** Same denominator: more parts taken means more. Returns 'a', 'b' or 'same' for a/den versus b/den. */
     sameDenBigger: function (a, b) { return a === b ? 'same' : (a > b ? 'a' : 'b'); }
   };
@@ -71,7 +73,7 @@
   function fractionLab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
     var st = { view: 'color', den: 4, on: [], shape: 'bar', cakes: 3, friends: 4, step: 0 };
-    KL.ui.addStyle('m4-fractions', '.fr4-lab .wk-seg button{min-height:46px}.fr4-pane[hidden]{display:none}.fr4-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem}');
+    KL.ui.addStyle('m4-fractions', '.fr4-lab .wk-seg button{min-height:46px}.fr4-pane[hidden]{display:none}.fr4-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem}.fr4-lab .wk-seg button:disabled{opacity:.3;cursor:not-allowed}');
     var wrap = h('div.fr4-lab');
     host.appendChild(wrap);
 
@@ -81,11 +83,13 @@
         KL.ui.clear(box);
         options.forEach(function (o) {
           box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); draw(); } }, bi(o.label)));
+            disabled: o.off && o.off() ? true : null, onclick: function () { set(o.value); draw(); } }, bi(o.label)));
         });
       }
       draw();
-      return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
+      var group = h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
+      group.redraw = draw;
+      return group;
     }
     function nums(list) { return list.map(function (n) { return { value: n, label: String(n) }; }); }
 
@@ -96,7 +100,7 @@
 
     /* ---------- COLOUR: tap pieces, read numerator and denominator ---------- */
     var colorPane = h('div.fr4-pane');
-    var colorSvg = S.create(640, 250, { alt: { vi: 'Một cái bánh chia thành các phần bằng nhau, chạm để tô', en: 'A cake cut into equal pieces, tap to colour' } });
+    var colorSvg = S.create(640, 215, { alt: { vi: 'Một cái bánh chia thành các phần bằng nhau, chạm để tô', en: 'A cake cut into equal pieces, tap to colour' } });
     var colorOut = h('div.wk-readout', { 'data-role': 'color-out' });
     var colorMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
     colorPane.appendChild(colorSvg);
@@ -137,28 +141,31 @@
       colorSvg.appendChild(el('text', { x: 530, y: 92, 'text-anchor': 'middle', 'font-size': 48, 'font-weight': 800, fill: '#b45309', text: String(a) }));
       colorSvg.appendChild(el('path', { d: 'M490,112 L570,112', stroke: C.ink, 'stroke-width': 5, 'stroke-linecap': 'round' }));
       colorSvg.appendChild(el('text', { x: 530, y: 160, 'text-anchor': 'middle', 'font-size': 48, 'font-weight': 800, fill: C.ink, text: String(n) }));
-      colorSvg.appendChild(S.biText(320, 225, { vi: 'Chạm vào các phần để tô màu', en: 'Tap the pieces to colour them' }, { size: 17, fill: C.muted, weight: 700 }));
+      /* no hint drawn inside the picture: at phone width it would be ~9px; the message below says what to do */
       var f = model.fraction(a, n), r = model.read(a, n);
       KL.ui.clear(colorOut);
       colorOut.appendChild(bi({ vi: 'Tử số ' + a + ': số phần đã tô', en: 'Numerator ' + a + ': pieces coloured' }, 'span', 'wk-value'));
       colorOut.appendChild(bi({ vi: 'Mẫu số ' + n + ': số phần bằng nhau', en: 'Denominator ' + n + ': equal pieces' }, 'span', 'wk-value'));
       var msg;
-      if (a === 0) msg = { vi: 'Chưa tô phần nào. Con chạm vào một phần nhé.', en: 'Nothing is coloured yet. Tap a piece.' };
-      else if (f.whole) msg = { vi: 'Con đã tô hết ' + n + ' phần: ' + f.text + ' (' + r.vi + ') là cả cái bánh, tức là 1.', en: 'You coloured all ' + n + ' pieces: ' + f.text + ' (' + r.en + ') is the whole cake, that is 1.' };
-      else msg = { vi: 'Phần tô là ' + f.text + ', đọc là “' + r.vi + '” cái bánh.', en: 'The coloured part is ' + f.text + ', read “' + r.en + '” of the cake.' };
+      if (a === 0) msg = { vi: 'Chưa tô phần nào. Con chạm vào các phần bánh để tô màu nhé.', en: 'Nothing is coloured yet. Tap the pieces to colour them.' };
+      else if (f.whole) msg = { vi: 'Con đã tô hết ' + n + ' phần. ' + f.text + ' (' + r.vi + ') là cả cái bánh, tức là bằng 1.', en: 'You coloured all ' + n + ' pieces. ' + f.text + ' (' + r.en + ') is the whole cake, that is 1.' };
+      else msg = { vi: 'Phần đã tô là ' + f.text + ' cái bánh, đọc là “' + r.vi + '”.', en: 'The coloured part is ' + f.text + ' of the cake, read “' + r.en + '”.' };
       KL.ui.clear(colorMsg).appendChild(bi(msg));
     }
 
     /* ---------- SHARE: a cakes among b friends = a/b cake each ---------- */
     var sharePane = h('div.fr4-pane');
-    var shareSvg = S.create(640, 300, { alt: { vi: 'Những cái bánh đã cắt nhỏ và chia đều cho các bạn', en: 'Cakes cut up and shared equally among friends' } });
+    var shareSvg = S.create(460, 300, { alt: { vi: 'Những cái bánh đã cắt nhỏ và chia đều cho các bạn', en: 'Cakes cut up and shared equally among friends' } });
     var shareOut = h('div.wk-readout', { 'data-role': 'share-out' });
     var shareMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'share-msg' });
+    var cakeSeg;   // cake buttons above the number of friends are switched off (fractions up to 1 only)
     var stepBtn = h('button.wk-btn', { type: 'button', 'data-role': 'share-step', onclick: function () { if (st.step < 2) st.step++; else st.step = 0; drawShare(); } });
     sharePane.appendChild(shareSvg);
     sharePane.appendChild(h('div.fr4-row', null, [
-      seg({ vi: 'Số cái bánh', en: 'Cakes' }, nums(model.CAKES), function () { return st.cakes; }, function (v) { st.cakes = v; st.step = 0; drawShare(); }, 'cakes'),
-      seg({ vi: 'Số bạn', en: 'Friends' }, nums(model.FRIENDS), function () { return st.friends; }, function (v) { st.friends = v; st.step = 0; drawShare(); }, 'friends'),
+      cakeSeg = seg({ vi: 'Số cái bánh', en: 'Cakes' }, model.CAKES.map(function (n) { return { value: n, label: String(n), off: function () { return !model.fits(n, st.friends); } }; }),
+        function () { return st.cakes; }, function (v) { st.cakes = v; st.step = 0; drawShare(); }, 'cakes'),
+      seg({ vi: 'Số bạn', en: 'Friends' }, nums(model.FRIENDS), function () { return st.friends; },
+        function (v) { st.friends = v; if (!model.fits(st.cakes, v)) st.cakes = v; st.step = 0; cakeSeg.redraw(); drawShare(); }, 'friends'),
       h('div.wk-group', null, [bi({ vi: 'Làm tiếp', en: 'Next' }, 'span', 'wk-label'), stepBtn])
     ]));
     sharePane.appendChild(shareOut); sharePane.appendChild(shareMsg);
@@ -166,20 +173,20 @@
     function drawShare() {
       var a = st.cakes, b = st.friends, sh = model.share(a, b), c, p;
       S.clear(shareSvg);
-      shareSvg.setAttribute('viewBox', '0 0 640 ' + (Math.max(a * 52, b * 60) + 16));
+      shareSvg.setAttribute('viewBox', '0 0 460 ' + (Math.max(a * 52, b * 76) + 16));   // narrow frame: labels stay >= 14px on phones
       for (c = 0; c < a; c++) {
         var y = 14 + c * 52;
         for (p = 0; p < (st.step === 0 ? 1 : b); p++) {
-          var w = st.step === 0 ? 400 : 400 / b;
+          var w = st.step === 0 ? 280 : 280 / b;
           shareSvg.appendChild(el('rect', { x: 20 + p * w, y: y, width: w, height: 40, fill: st.step === 2 ? FRIEND[sh.owners[c][p]] : '#fef3c7', stroke: '#78350f', 'stroke-width': 3 }));
-          if (st.step === 2) shareSvg.appendChild(el('text', { x: 20 + p * w + w / 2, y: y + 28, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: C.ink, text: LETTER[p] }));
+          if (st.step === 2) shareSvg.appendChild(el('text', { x: 20 + p * w + w / 2, y: y + 29, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: C.ink, text: LETTER[p] }));
         }
       }
       /* the friends, each with the pieces they got */
       for (p = 0; p < b; p++) {
-        var fy = 4 + p * 60;
-        var who = el('g'); who.innerHTML = kidSvg(470, fy + 30, p, 0.8); shareSvg.appendChild(who);
-        if (st.step === 2) shareSvg.appendChild(el('text', { x: 500, y: fy + 38, 'font-size': 22, 'font-weight': 800, fill: C.ink, text: '= ' + sh.each.text }));   // next to the child's shirt
+        var fy = 4 + p * 76;
+        var who = el('g'); who.innerHTML = kidSvg(338, fy + 36, p, 1); shareSvg.appendChild(who);
+        if (st.step === 2) shareSvg.appendChild(el('text', { x: 366, y: fy + 46, 'font-size': 30, 'font-weight': 800, fill: C.ink, text: '= ' + sh.each.text }));   // next to the child's shirt
       }
       KL.ui.clear(stepBtn).appendChild(bi(st.step === 0 ? { vi: 'Cắt mỗi bánh thành ' + b + ' phần', en: 'Cut each cake into ' + b } :
         st.step === 1 ? { vi: 'Chia cho các bạn', en: 'Give out the pieces' } : { vi: 'Làm lại', en: 'Start again' }));
@@ -188,7 +195,8 @@
       var msg;
       if (st.step === 0) msg = { vi: a + ' cái bánh chia đều cho ' + b + ' bạn. Mỗi bạn được bao nhiêu?', en: a + ' cakes shared equally among ' + b + ' friends. How much does each get?' };
       else if (st.step === 1) msg = { vi: 'Mỗi cái bánh cắt thành ' + b + ' phần bằng nhau. Mỗi phần là 1/' + b + ' cái bánh.', en: 'Each cake is cut into ' + b + ' equal pieces. Each piece is 1/' + b + ' of a cake.' };
-      else msg = { vi: 'Mỗi bạn lấy 1 phần của mỗi bánh: ' + a + ' phần 1/' + b + ', tức là ' + a + '/' + b + ' cái bánh.', en: 'Each friend takes 1 piece of every cake: ' + a + ' pieces of 1/' + b + ', that is ' + a + '/' + b + ' of a cake.' };
+      else msg = { vi: 'Mỗi bạn lấy 1 phần của mỗi bánh: ' + a + ' phần 1/' + b + ', tức là ' + a + '/' + b + (a === b ? ' = 1 cái bánh.' : ' cái bánh.'),
+        en: 'Each friend takes 1 piece of every cake: ' + a + ' pieces of 1/' + b + ', that is ' + a + '/' + b + (a === b ? ' = 1 whole cake.' : ' of a cake.') };
       KL.ui.clear(shareMsg).appendChild(bi(msg));
       if (st.step === 2 && a < b) ctx.done('share');
     }

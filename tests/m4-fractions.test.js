@@ -163,3 +163,10 @@ test('the hook answer gives each friend 3/4 of a cake', () => {
   const { answer, options } = steps.hook;
   assert.match(options[answer].text.vi, /3\/4/);
 });
+
+test('the sharing lab stops at fractions up to 1: never more cakes than friends', () => {
+  for (const cakes of m.CAKES) for (const friends of m.FRIENDS) {
+    assert.equal(m.fits(cakes, friends), cakes <= friends, cakes + ' cakes, ' + friends + ' friends');
+    if (m.fits(cakes, friends)) assert.ok(!m.share(cakes, friends).each.lessThanOne === (cakes === friends));
+  }
+});

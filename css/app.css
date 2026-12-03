@@ -822,6 +822,11 @@ html[data-lang="both"] .page-banner h1 > .en { margin-top: .24rem; font-size: .5
 @media (max-width: 760px) {
   .pic-card .figure-box:not(.widget) > svg, .figure-box:not(.widget) > svg[viewBox^="0 0 400 "] { width: 100%; max-width: 520px; }
   .figure:has(> .figure-box > svg[viewBox^="0 0 400 "]) > .fig-scroll-hint { display: none; }   /* nothing to swipe */
+  /* give picture cards the whole width so 18-unit labels stay about 15px: step number above the picture, thin frame */
+  .chain-box { padding: .5rem; }
+  .chain-pic { flex-direction: column; align-items: stretch; }
+  .pic-card .figure-box { padding: 0; border-width: 1px; }
+  .pic-card .kl-svg { max-height: none; }
 }
 .pic-text { font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
 .kp-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: .8rem; }

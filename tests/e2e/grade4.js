@@ -40,6 +40,11 @@ async function check(cond, msg) { if (!cond) throw new Error(msg); }
       },
       onStep: async (step) => {
         await L.assertNoHScroll(page, step + ' (' + viewport + ')');
+        if (viewport === 'phone') {   // AGENTS.md: Vietnamese labels inside pictures stay readable on a phone
+          const small = await page.$$eval('.step-body svg text:not(.en)', (ts) => ts.map((t) => ({ s: t.textContent.trim(), h: t.getBoundingClientRect().height }))
+            .filter((t) => t.h > 0 && t.s && t.h < 14).map((t) => t.s + ' ' + t.h.toFixed(1) + 'px'));
+          await check(!small.length, 'labels under 14px on the phone at ' + step + ': ' + small.join(', '));
+        }
         if (step === 'summary') await check(await page.locator('details.terms-fold').count() === 1, 'grade 4 folds the word table');
         await L.shot(page, 'grade4-' + viewport + '-' + step);
       }
@@ -62,6 +67,21 @@ async function check(cond, msg) { if (!cond) throw new Error(msg); }
     await check(!errors.length, 'errors: ' + errors.join(' | '));
     await browser.close();
     console.log(pid + ': ' + lessons.join(', ') + ' done');
+  }
+  {   // a grade without lessons yet: marked "coming soon" in the form, and home says lessons are on the way (not "you finished everything")
+    const { browser, page, errors } = await L.open();
+    await page.click('[data-act="new-learner"]');
+    const label = await page.$eval('#learner-grade option[value="5"]', (o) => o.textContent);
+    await check(/\(sắp có\)/.test(label) && !/sắp có/.test(await page.$eval('#learner-grade option[value="4"]', (o) => o.textContent)), 'grade labels: ' + label);
+    await page.fill('#learner-name', 'Be Thu Lop 5');
+    await page.selectOption('#learner-grade', '5');
+    await page.click('[data-view="profile-create"] button[type="submit"]');
+    await page.waitForSelector('.home');
+    const text = await page.textContent('.home');
+    await check(/đang được soạn bài/.test(text) && !/học hết các bài/.test(text), 'grade 5 home message');
+    await check(!errors.length, 'errors: ' + errors.join(' | '));
+    await browser.close();
+    console.log('grade 5: coming soon');
   }
   console.log('grade4 e2e OK');
 })().catch((e) => { console.error(e); process.exit(1); });

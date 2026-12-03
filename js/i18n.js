@@ -37,6 +37,8 @@
     startLesson:    { vi: 'Bắt đầu', en: 'Start' },
     resumeLesson:   { vi: 'Học tiếp', en: 'Continue' },
     redoLesson:     { vi: 'Học lại', en: 'Study again' },
+    gradeSoon:      { vi: 'Lớp này đang được soạn bài. Con quay lại sau nhé!', en: 'Lessons for this grade are on the way. Please come back later!' },
+    gradeSoonTag:   { vi: 'sắp có', en: 'coming soon' },
     allDone:        { vi: 'Con đã học hết các bài đang mở. Hãy ôn tập để nhớ lâu nhé!', en: 'You finished every open lesson. Keep reviewing to remember!' },
     lessonsBySubject: { vi: 'Các bài học', en: 'Lessons' },
     openMap:        { vi: 'Xem bản đồ', en: 'Open the map' },
