@@ -78,6 +78,7 @@
     taskAuto:       { vi: 'tự đánh dấu khi con làm được', en: 'ticks itself when you do it' },
     why_next:       { vi: 'Vì sao tiếp?', en: 'And then why?' },
     keyPoints:      { vi: 'Ý chính', en: 'Key ideas' },
+    newWords:       { vi: 'Từ mới (bấm để xem)', en: 'New words (tap to open)' },
     terms:          { vi: 'Từ vựng khoa học', en: 'Science words' },
     termVi:         { vi: 'Tiếng Việt', en: 'Vietnamese' },
     termEn:         { vi: 'Tiếng Anh', en: 'English' },

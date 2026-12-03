@@ -58,6 +58,8 @@
   app.route = function () {
     var main = doc.getElementById('view'), r = parseHash(), p = KL.store.active();
     ui.destroyWidgets();
+    var wantLang = p ? KL.store.langFor(p) : KL.store.state.settings.lang;
+    if (I.getMode() !== wantLang) I.setMode(wantLang);
     ui.clear(main);
     if (r.name !== 'parent') KL.views.parentLock();
     if (r.name === '' ) { KL.store.state.settings.activeProfile = null; KL.store.save(); p = null; }

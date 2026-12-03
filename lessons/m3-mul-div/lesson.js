@@ -40,16 +40,73 @@
     return s + '</svg>';
   })();
 
-  /* Figure (summary): the whole lesson */
-  var figMap = '<svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="520" fill="#f8fafc"/>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,225 L140,170"/><path d="M380,225 L620,170"/><path d="M380,295 L140,350"/><path d="M380,295 L620,350"/></g>' +
-    box(240, 210, 280, 100, '#ede9fe', PURPLE) +
-    T(380, 252, 'NHÂN VÀ CHIA', 'MULTIPLY AND DIVIDE', { size: 24, weight: 800, fill: '#4c1d95' }) +
-    box(20, 20, 240, 150, '#ffffff', MUTED) + T(140, 56, 'NHÂN', 'MULTIPLY', { size: 20, weight: 800, fill: INK }) + T(140, 108, 'các nhóm BẰNG NHAU', 'equal groups', { size: 15, fill: INK }) +
-    box(500, 20, 240, 150, '#ffffff', MUTED) + T(620, 56, 'Đổi chỗ vẫn bằng', 'Swap: same answer', { size: 18, weight: 800, fill: INK }) + T(620, 120, '3 × 4 = 4 × 3', '3 × 4 = 4 × 3', { size: 22, weight: 800, fill: PURPLE }) +
-    box(20, 350, 240, 150, '#ffffff', MUTED) + T(140, 384, 'CHIA', 'DIVIDE', { size: 20, weight: 800, fill: INK }) + T(140, 434, 'chia đều hoặc theo túi', 'equal shares or bags', { size: 14.5, fill: INK }) + T(140, 476, 'ngược của nhân', 'opposite of multiply', { size: 14.5, fill: INK }) +
-    box(500, 350, 240, 150, '#fee2e2', RED) + T(620, 384, 'SỐ DƯ', 'REMAINDER', { size: 20, weight: 800, fill: '#7f1d1d' }) + T(620, 434, 'luôn BÉ HƠN số chia', 'always LESS than the divisor', { size: 14.5, fill: INK }) + T(620, 480, '13 : 4 = 3 (dư 1)', '13 ÷ 4 = 3 r 1', { size: 15, weight: 700, fill: INK }) +
-    '</svg>';
+  /* ---------- Picture-first kit (grade 3 reads little): big objects, numbers, at most a few words ---------- */
+  var pic = KL.svg.card, heap = KL.svg.heap, arrow = KL.svg.arrow;   // shared kit (js/svg.js)
+  function plate(cx, cy, k, kind) {
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="44" ry="34" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>' +
+      heap(cx, cy, k, function (x, y) { return kind === 'dot' ? dot(x, y, PURPLE, '#4c1d95', 9) : candy(x, y, false); });
+  }
+  function bag(cx, cy, k, empty) {
+    return '<rect x="' + (cx - 40) + '" y="' + (cy - 36) + '" width="80" height="72" rx="14" fill="' + (empty ? '#fff' : '#fde68a') + '" stroke="#b45309" stroke-width="3"' + (empty ? ' stroke-dasharray="8 6"' : '') + '/>' +
+      heap(cx, cy, k, function (x, y) { return candy(x, y, false); });
+  }
+  function arrow(x1, y1, x2, y2, color) {
+    var a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 14 * Math.cos(a - 0.5), hy = y2 - 14 * Math.sin(a - 0.5), kx = x2 - 14 * Math.cos(a + 0.5), ky = y2 - 14 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) + '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  var BIG = { size: 30, weight: 800, fill: PURPLE };
+
+  /* 4 plates with 3 dots: 3 + 3 + 3 + 3 = 3 × 4 */
+  var picGroups = pic(plate(62, 80, 3, 'dot') + plate(154, 80, 3, 'dot') + plate(246, 80, 3, 'dot') + plate(338, 80, 3, 'dot') +
+    T(200, 160, '3 + 3 + 3 + 3', '3 + 3 + 3 + 3', { size: 24, weight: 700, fill: INK }) + T(200, 200, '= 3 × 4 = 12', '= 3 × 4 = 12', BIG));
+  var picRows = pic(array(112, 18, 3, 4, 44) + T(200, 196, '4 × 3 = 12', '4 × 3 = 12', BIG));
+  var picTurn = pic(array(30, 52, 3, 4, 28) + '<path d="M172,70 Q200,24 228,70" fill="none" stroke="' + MUTED + '" stroke-width="5" stroke-linecap="round"/>' + arrow(212, 52, 230, 74) +
+    T(200, 108, 'xoay', 'turn', { size: 20, weight: 800, fill: MUTED }) + array(270, 24, 4, 3, 28) +
+    T(200, 186, 'không thêm, không bớt', 'nothing added, nothing taken', { size: 20, weight: 700, fill: INK }));
+  var picCols = pic(array(134, 12, 4, 3, 44) + T(320, 110, '3 × 4', '3 × 4', BIG) + T(320, 150, '= 12', '= 12', BIG));
+  var picShare = pic(heap(56, 100, 12, function (x, y) { return candy(x, y, false); }) + arrow(118, 100, 150, 100) +
+    plate(205, 100, 4) + plate(300, 56, 4) + plate(300, 164, 4) +
+    T(370, 112, '4', '4', { size: 30, weight: 800, fill: '#9d174d' }));
+  var picBags = pic(heap(56, 100, 12, function (x, y) { return candy(x, y, false); }) + arrow(118, 100, 150, 100) +
+    bag(200, 60, 3) + bag(300, 60, 3) + bag(200, 150, 3) + bag(300, 150, 3) + T(370, 112, '4', '4', { size: 30, weight: 800, fill: '#b45309' }));
+  var picInverse = pic(T(200, 70, '3 × 4 = 12', '3 × 4 = 12', BIG) + T(200, 186, '12 : 3 = 4', '12 ÷ 3 = 4', { size: 30, weight: 800, fill: '#9d174d' }) +
+    arrow(110, 92, 110, 150, MUTED) + arrow(290, 150, 290, 92, MUTED) + T(200, 128, 'ngược nhau', 'opposites', { size: 18, weight: 700, fill: MUTED }));
+  var picRounds = pic([13, 9, 5, 1].map(function (n, i) {
+    var x = 50 + i * 100;
+    return '<circle cx="' + x + '" cy="100" r="36" fill="' + (n < 4 ? '#fee2e2' : '#fce7f3') + '" stroke="' + (n < 4 ? RED : '#9d174d') + '" stroke-width="3"/>' +
+      T(x, 112, String(n), String(n), { size: 30, weight: 800, fill: n < 4 ? RED : INK }) +
+      (i < 3 ? arrow(x + 40, 100, x + 60, 100) + T(x + 50, 160, '− 4', '− 4', { size: 20, weight: 800, fill: MUTED }) : '');
+  }).join(''));
+  var picFive = pic(bag(150, 100, 4) + candy(250, 100, false) + T(200, 190, 'còn 5: đủ 1 túi nữa', '5 left: one more bag', { size: 20, weight: 800, fill: GREEN }) +
+    '<path d="M300,80 l14,16 l26,-32" fill="none" stroke="' + GREEN + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>');
+  var picOne = pic(bag(150, 100, 0, true) + T(150, 106, 'cần 4', 'needs 4', { size: 18, weight: 700, fill: MUTED }) + candy(250, 100, true) +
+    '<path d="M300,78 l40,40 M340,78 l-40,40" stroke="' + RED + '" stroke-width="7" stroke-linecap="round"/>' +
+    T(200, 190, 'còn 1: dừng. Dư 1', '1 left: stop. Remainder 1', { size: 20, weight: 800, fill: RED }));
+  var picRemain = pic(bag(70, 80, 4) + bag(170, 80, 4) + bag(270, 80, 4) + candy(352, 80, true) +
+    T(200, 170, '13 : 4 = 3 (dư 1)', '13 ÷ 4 = 3 r 1', BIG) + T(352, 128, 'dư', 'left', { size: 18, weight: 800, fill: RED }));
+  var picCar = pic('<rect x="40" y="40" width="150" height="90" rx="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' + heap(115, 85, 4, function (x, y) { return dot(x, y, '#fdba74', '#9a3412', 9); }) +
+    '<rect x="220" y="40" width="150" height="90" rx="20" fill="#fff" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 6"/>' + dot(295, 85, '#fdba74', '#9a3412', 9) +
+    T(295, 170, '+1 xe', '+1 car', { size: 26, weight: 800, fill: '#1d4ed8' }) + T(115, 170, 'đủ 4', 'full', { size: 20, weight: 700, fill: INK }));
+
+  /* Summary map: the whole lesson in four pictures around one idea */
+  var figMap = (function () {
+    /* each cell: picture on top, a short title, then the sum; room left for the English line under each (VI+EN mode) */
+    function cell(x, y, inner, title, sum, fill, stroke, ink) {
+      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 165, y + 150, title[0], title[1], { size: 19, weight: 800, fill: INK }) + T(x + 165, y + 205, sum[0], sum[1], { size: 22, weight: 800, fill: ink });
+    }
+    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
+    s += cell(20, 20, plate(85, 85, 3, 'dot') + plate(185, 85, 3, 'dot') + plate(285, 85, 3, 'dot'),
+      ['NHÂN: nhóm bằng nhau', 'MULTIPLY: equal groups'], ['3 × 3 = 9', '3 × 3 = 9'], '#fff', PURPLE, PURPLE);
+    s += cell(410, 20, array(440, 40, 2, 3, 30) + T(575, 82, '=', '=', { size: 34, weight: 800, fill: INK }) + array(620, 26, 3, 2, 30),
+      ['Đổi chỗ vẫn bằng', 'Swap: same answer'], ['3 × 2 = 2 × 3', '3 × 2 = 2 × 3'], '#fff', PURPLE, PURPLE);
+    s += cell(20, 300, plate(85, 365, 2) + plate(185, 365, 2) + plate(285, 365, 2),
+      ['CHIA: chia đều', 'DIVIDE: share equally'], ['6 : 3 = 2', '6 ÷ 3 = 2'], '#fff', '#9d174d', '#9d174d');
+    s += cell(410, 300, bag(490, 365, 4) + bag(590, 365, 4) + candy(680, 365, true),
+      ['SỐ DƯ bé hơn số chia', 'REMAINDER < divisor'], ['9 : 4 = 2 (dư 1)', '9 ÷ 4 = 2 r 1'], '#fee2e2', RED, RED);
+    s += '<circle cx="380" cy="280" r="40" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + T(380, 292, '× :', '× :', { size: 30, weight: 800, fill: '#4c1d95' });
+    return s + '</svg>';
+  })();
 
   /* Figure (apply): 13 children, 4 cars of 4 seats */
   var figCars = (function () {
@@ -68,7 +125,7 @@
 
   KL.registerLesson({
     id: 'm3-mul-div',
-    version: 2,
+    version: 3,
     minutes: 18,
     summary: q('Vì sao 13 bạn đi xe 4 chỗ lại cần 4 xe chứ không phải 3? Cùng tìm hiểu nhân, chia và số dư.', 'Why do 13 children in 4-seat cars need 4 cars, not 3? Let\'s explore multiplying, dividing and remainders.'),
 
@@ -128,66 +185,71 @@
 
       why: {
         blocks: [
-          { type: 'text', text: q('**Phép nhân** là gộp các nhóm **bằng nhau**. 3 × 4 nghĩa là **3 được lấy 4 lần**: 3 + 3 + 3 + 3.\nTức là có 4 nhóm, mỗi nhóm 3.', '**Multiplication** is joining **equal** groups. 3 × 4 means **3 taken 4 times**: 3 + 3 + 3 + 3. That is 4 groups with 3 in each. (This is how your school books read it.)') },
-          { type: 'figure', svg: figArray,
-            alt: q('Hai mảng chấm. Bên trái 3 hàng, mỗi hàng 4 chấm. Bên phải là mảng xoay lại: 4 hàng, mỗi hàng 3 chấm. Cả hai đều có 12 chấm.', 'Two dot arrays. Left: 3 rows of 4 dots. Right: the turned array, 4 rows of 3 dots. Both have 12 dots.'),
-            caption: q('Xoay mảng: vẫn là 12 chấm.', 'Turn the array: still 12 dots.') },
-          { type: 'chain', title: q('Vì sao 4 × 3 bằng 3 × 4?', 'Why is 4 × 3 equal to 3 × 4?'), items: [
-            q('Có 3 hàng, mỗi hàng 4 chấm: 4 được lấy 3 lần, viết là 4 × 3. Ta đếm được 12 chấm.', 'There are 3 rows of 4 dots: 4 taken 3 times, written 4 × 3. We can count 12 dots.'),
-            q('Xoay mảng cho nằm ngang thành nằm dọc. Hàng thành cột, cột thành hàng.', 'Turn the array so it lies the other way. Rows become columns and columns become rows.'),
-            q('Giờ là 4 hàng, mỗi hàng 3 chấm: 3 được lấy 4 lần, viết là 3 × 4. Ta chỉ xoay, không thêm không bớt chấm nào.', 'Now it is 4 rows of 3 dots: 3 taken 4 times, written 3 × 4. We only turned it. No dot was added or taken away.'),
-            q('Vậy 4 × 3 = 3 × 4 = 12. Đổi chỗ giúp con nhớ ít phép nhân hơn.', 'So 4 × 3 = 3 × 4 = 12. Swapping helps you remember fewer multiplications.')
+          { type: 'text', text: q('**Nhân** là gộp các nhóm **bằng nhau**.', '**Multiplying** joins **equal** groups.') },
+          { type: 'figure', svg: picGroups,
+            alt: q('4 đĩa, mỗi đĩa 3 chấm. 3 + 3 + 3 + 3 = 3 × 4 = 12.', '4 plates with 3 dots on each. 3 + 3 + 3 + 3 = 3 × 4 = 12.'),
+            caption: q('3 được lấy 4 lần.', '3 taken 4 times.') },
+          { type: 'chain', title: q('Vì sao 4 × 3 = 3 × 4?', 'Why is 4 × 3 = 3 × 4?'), items: [
+            { svg: picRows, alt: q('3 hàng, mỗi hàng 4 chấm. 4 × 3 = 12.', '3 rows of 4 dots. 4 × 3 = 12.'),
+              text: q('3 hàng, mỗi hàng 4 chấm.', '3 rows, 4 dots in each.') },
+            { svg: picTurn, alt: q('Mảng chấm được xoay lại. Không thêm, không bớt chấm nào.', 'The dot array is turned. No dot is added or taken away.'),
+              text: q('Xoay mảng chấm lại.', 'Turn the dot array.') },
+            { svg: picCols, alt: q('4 hàng, mỗi hàng 3 chấm. 3 × 4 = 12.', '4 rows of 3 dots. 3 × 4 = 12.'),
+              text: q('Vẫn 12 chấm. Vậy 4 × 3 = 3 × 4.', 'Still 12 dots. So 4 × 3 = 3 × 4.') }
           ] },
           { type: 'check', question: { id: 'c-turn', type: 'mcq',
-            prompt: q('Có 5 hàng ghế, mỗi hàng 2 ghế. Xoay lại thành 2 hàng, mỗi hàng 5 ghế. Số ghế thế nào?', 'There are 5 rows of 2 chairs. Turn it into 2 rows of 5 chairs. What happens to the number of chairs?'),
+            prompt: q('5 hàng, mỗi hàng 2 ghế. Xếp lại thành 2 hàng, mỗi hàng 5 ghế. Số ghế thế nào?', '5 rows of 2 chairs. Rearrange into 2 rows of 5 chairs. What happens to the number of chairs?'),
             options: [
-              { text: q('Vẫn là 10 ghế', 'Still 10 chairs'), correct: true, feedback: q('Đúng! Ta chỉ sắp xếp lại, không thêm ghế nào.', 'Yes! We only rearranged them. No chair was added.') },
-              { text: q('Nhiều hơn 10 ghế', 'More than 10 chairs'), feedback: q('Con xoay mảng chấm rồi: chấm không tự sinh thêm. Ghế cũng vậy.', 'You turned the dot array: dots do not appear from nowhere. Neither do chairs.') },
+              { text: q('Vẫn là 10 ghế', 'Still 10 chairs'), correct: true, feedback: q('Đúng! Ta chỉ xếp lại, không thêm ghế nào.', 'Yes! We only rearranged them. No chair was added.') },
+              { text: q('Nhiều hơn 10 ghế', 'More than 10 chairs'), feedback: q('Xoay mảng chấm, chấm không tự sinh thêm. Ghế cũng vậy.', 'When you turned the dots, no new dots appeared. Chairs are the same.') },
               { text: q('Ít hơn 10 ghế', 'Fewer than 10 chairs'), feedback: q('Không ghế nào biến mất. Ta chỉ đổi cách xếp.', 'No chair disappeared. We only changed how they are arranged.') }
             ],
-            explain: q('Đổi chỗ hai số trong phép nhân thì kết quả không đổi.', 'Swapping the two numbers in a multiplication does not change the answer.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Nhân luôn làm số to lên.”** Gần đúng, nhưng có hai trường hợp đặc biệt: 5 × 1 vẫn là 5, và 5 × 0 là 0.\nNhân là gộp nhóm bằng nhau, không phải lúc nào cũng “to lên”.', '**“Multiplying always makes a number bigger.”** Nearly, but there are two special cases: 5 × 1 is still 5, and 5 × 0 is 0.\nMultiplying is joining equal groups, not always “getting bigger”.') },
-          { type: 'chain', title: q('Chia có hai nghĩa', 'Division has two meanings'), items: [
-            q('**Chia đều**: 12 kẹo chia cho 3 bạn. Mỗi bạn được mấy cái? Ta chia từng vòng, mỗi bạn một cái.', '**Sharing equally**: 12 candies shared among 3 friends. How many each? We share round by round, one candy per friend.'),
-            q('**Chia theo nhóm**: 12 kẹo, mỗi túi 3 cái. Được mấy túi? Ta xếp đầy từng túi.', '**Making groups**: 12 candies, 3 in each bag. How many bags? We fill one bag after another.'),
-            q('Cả hai đều ra 4, và đều là 12 : 3 = 4.', 'Both give 4, and both are 12 ÷ 3 = 4.'),
-            q('Chia là **ngược** của nhân. Vì 3 × 4 = 12, nên 12 : 3 = 4 và 12 : 4 = 3.', 'Division is the **opposite** of multiplication. Since 3 × 4 = 12, we get 12 ÷ 3 = 4 and 12 ÷ 4 = 3.')
+            explain: q('Đổi chỗ hai số trong phép nhân, kết quả không đổi.', 'Swapping the two numbers in a multiplication does not change the answer.') } },
+          { type: 'callout', kind: 'myth', text: q('**“Nhân luôn làm số to lên.”** Chưa đúng: 5 × 1 = 5, còn 5 × 0 = 0.', '**“Multiplying always makes a number bigger.”** Not quite: 5 × 1 = 5, and 5 × 0 = 0.') },
+          { type: 'chain', title: q('Chia có hai cách', 'Two ways to divide'), items: [
+            { svg: picShare, alt: q('12 viên kẹo chia đều vào 3 đĩa. Mỗi đĩa 4 viên.', '12 candies shared equally on 3 plates. 4 on each plate.'),
+              text: q('**Chia đều:** 12 kẹo cho 3 bạn. Mỗi bạn 4 cái.', '**Share equally:** 12 candies for 3 friends. 4 each.') },
+            { svg: picBags, alt: q('12 viên kẹo xếp vào túi, mỗi túi 3 viên. Được 4 túi.', '12 candies put in bags of 3. That makes 4 bags.'),
+              text: q('**Chia theo túi:** mỗi túi 3 cái. Được 4 túi.', '**Fill bags:** 3 in each bag. That makes 4 bags.') },
+            { svg: picInverse, alt: q('3 × 4 = 12 và 12 : 3 = 4 là hai phép ngược nhau.', '3 × 4 = 12 and 12 ÷ 3 = 4 undo each other.'),
+              text: q('Chia là **ngược** của nhân.', 'Dividing is the **opposite** of multiplying.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“12 : 3 và 3 : 12 như nhau.”** Không! 12 kẹo chia cho 3 bạn thì mỗi bạn được 4 cái. Còn 3 kẹo chia cho 12 bạn thì không đủ một cái mỗi người. Thứ tự rất quan trọng.', '**“12 ÷ 3 and 3 ÷ 12 are the same.”** No! 12 candies for 3 friends gives 4 each. But 3 candies for 12 friends is less than one each. The order matters.') },
-          { type: 'figure', svg: figRemain,
-            alt: q('13 viên kẹo xếp vào túi, mỗi túi 4 viên. Được 3 túi đầy, còn 1 viên nằm ngoài, đó là số dư.', '13 candies put in bags of 4. That fills 3 bags, and 1 candy is left outside: the remainder.'),
-            caption: q('13 : 4 = 3, dư 1.', '13 ÷ 4 = 3, remainder 1.') },
+          { type: 'callout', kind: 'myth', text: q('**“12 : 3 và 3 : 12 như nhau.”** Không! 12 kẹo cho 3 bạn: mỗi bạn 4 cái. 3 kẹo cho 12 bạn: không đủ mỗi bạn 1 cái.', '**“12 ÷ 3 and 3 ÷ 12 are the same.”** No! 12 candies for 3 friends: 4 each. 3 candies for 12 friends: not even 1 each.') },
           { type: 'chain', title: q('Vì sao số dư luôn bé hơn số chia?', 'Why is the remainder always less than the divisor?'), items: [
-            q('Mỗi vòng cần đủ 4 cái (bằng số chia). Chia 13 cho 4: vòng 1, 13 còn 9. Vòng 2, còn 5. Vòng 3, còn 1.', 'Each round needs 4 candies (the number we divide by). Share 13 by 4: after round 1, 9 are left. After round 2, 5. After round 3, 1.'),
-            q('Còn 5 cái thì sao? 5 không bé hơn 4, nên còn đủ cho thêm một vòng. Ta chưa được dừng.', 'What about 5 left? 5 is not less than 4, so there are enough for another round. We cannot stop yet.'),
-            q('Chỉ khi còn 1 cái, bé hơn 4, ta mới không chia thêm được. Lúc đó mới là số dư.', 'Only when 1 is left, which is less than 4, can we not share any more. Only then is it the remainder.'),
-            q('Vậy số dư luôn bé hơn số chia. Nếu số dư bằng hoặc lớn hơn số chia thì còn chia tiếp được.', 'So the remainder is always less than the divisor. If it were equal or bigger, we could still share more.')
+            { svg: picRounds, alt: q('Chia 13 cho 4: mỗi vòng bớt 4. 13, rồi 9, rồi 5, rồi 1.', 'Divide 13 by 4: each round takes 4. 13, then 9, then 5, then 1.'),
+              text: q('Mỗi vòng lấy 4 kẹo: 13 → 9 → 5 → 1.', 'Each round takes 4 candies: 13 → 9 → 5 → 1.') },
+            { svg: picFive, alt: q('Còn 5 viên: đủ thêm một túi 4 viên.', '5 left: enough for one more bag of 4.'),
+              text: q('Còn 5: vẫn đủ 4. Chia tiếp!', '5 left: still enough for 4. Keep going!') },
+            { svg: picOne, alt: q('Còn 1 viên, túi cần 4 viên. Không đủ, dừng lại. Dư 1.', '1 left, but a bag needs 4. Not enough, so stop. Remainder 1.'),
+              text: q('Còn 1: không đủ 4. Dừng. **Số dư luôn bé hơn số chia.**', '1 left: not enough for 4. Stop. **The remainder is always less than the divisor.**') }
           ] },
+          { type: 'figure', svg: picRemain,
+            alt: q('3 túi, mỗi túi 4 viên kẹo, và 1 viên dư. 13 : 4 = 3 (dư 1).', '3 bags of 4 candies and 1 candy left over. 13 ÷ 4 = 3 remainder 1.') },
           { type: 'check', question: { id: 'c-rem', type: 'mcq',
-            prompt: q('Một bạn nói: “17 : 5 = 2 dư 7”. Có đúng không?', 'A friend says: “17 ÷ 5 = 2 remainder 7”. Is that right?'),
+            prompt: q('Bạn Nam viết: “17 : 5 = 2 (dư 7)”. Đúng không?', 'Nam writes: “17 ÷ 5 = 2 remainder 7”. Is that right?'),
             options: [
-              { text: q('Sai, vì 7 lớn hơn 5, còn chia thêm được', 'Wrong, because 7 is bigger than 5 so we can share more'), correct: true, feedback: q('Đúng! Còn 7 thì chia thêm một vòng nữa được: 17 : 5 = 3 dư 2.', 'Yes! With 7 left we can do one more round: 17 ÷ 5 = 3 remainder 2.') },
-              { text: q('Đúng, vì 5 × 2 = 10 và 10 + 7 = 17, tính đúng rồi', 'Right, because 5 × 2 = 10 and 10 + 7 = 17, the sum works'), feedback: q('Phép cộng đúng, nhưng số dư 7 còn đủ cho một vòng nữa. Số dư phải bé hơn 5.', 'The adding is correct, but 7 left is enough for another round. The remainder must be less than 5.') },
-              { text: q('Sai, vì khi chia thì số dư phải luôn bằng 0', 'Wrong, because the remainder must always be 0'), feedback: q('Số dư không phải lúc nào cũng 0. Nó chỉ cần bé hơn số chia.', 'A remainder is not always 0. It only needs to be less than the divisor.') }
+              { text: q('Sai. Còn 7 thì chia tiếp được', 'Wrong. With 7 left we can keep going'), correct: true, feedback: q('Đúng! 7 đủ thêm một nhóm 5 nữa: 17 : 5 = 3 (dư 2).', 'Yes! 7 is enough for one more group of 5: 17 ÷ 5 = 3 remainder 2.') },
+              { text: q('Đúng. 5 × 2 + 7 = 17 mà', 'Right. 5 × 2 + 7 = 17'), feedback: q('Phép cộng đúng. Nhưng còn 7 thì đủ thêm một nhóm 5. Số dư phải bé hơn 5.', 'The adding is right. But 7 is enough for another group of 5. The remainder must be less than 5.') },
+              { text: q('Sai. Số dư phải luôn bằng 0', 'Wrong. The remainder must always be 0'), feedback: q('Số dư không phải lúc nào cũng là 0. Nó chỉ cần bé hơn số chia.', 'A remainder is not always 0. It only needs to be less than the divisor.') }
             ],
             explain: q('Số dư luôn bé hơn số chia.', 'The remainder is always less than the divisor.') } },
-          { type: 'callout', kind: 'real', text: q('Trong bài toán thật, hãy hỏi: “Số dư có cần không?”\n13 bạn, xe 4 chỗ: bạn dư vẫn cần một xe. 14 kẹo, mỗi túi 5 cái, được mấy túi đầy? Số dư bỏ đi.', 'In a real problem ask: “Do we need the remainder?”\n13 children and 4-seat cars: the extra child still needs a car. 14 candies, 5 per bag, how many full bags? The remainder is left out.') }
+          { type: 'callout', kind: 'real', text: q('Bài toán thật, hãy hỏi: **số dư có cần không?** 13 bạn, xe 4 chỗ: bạn dư cần thêm 1 xe.', 'In real problems ask: **is the remainder needed?** 13 children, 4-seat cars: the extra child needs one more car.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ: Nhân và chia ở giữa. Nhánh nhân: các nhóm bằng nhau, đổi chỗ vẫn bằng. Nhánh chia: chia đều hoặc theo túi, ngược của nhân. Nhánh số dư: luôn bé hơn số chia.', 'Diagram: multiply and divide in the middle. Multiply branch: equal groups, swapping gives the same answer. Divide branch: equal shares or bags, the opposite of multiply. Remainder branch: always less than the divisor.'),
+          alt: q('Sơ đồ 4 hình quanh dấu nhân chia. Nhân: 3 đĩa, mỗi đĩa 3 chấm. Đổi chỗ: mảng 2 hàng 3 cột bằng mảng 3 hàng 2 cột. Chia: 6 kẹo chia đều 3 đĩa, mỗi đĩa 2. Số dư: 9 kẹo vào túi 4, được 2 túi, dư 1.', 'A map of 4 pictures around the multiply and divide signs. Multiply: 3 plates of 3 dots. Swap: a 2 by 3 array equals a 3 by 2 array. Divide: 6 candies shared on 3 plates, 2 each. Remainder: 9 candies in bags of 4 makes 2 bags with 1 left.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         links: [
-          { lesson: 'm3-perimeter-area', note: q('Ở bài diện tích, các ô vuông cũng xếp thành hàng và cột như mảng chấm này.', 'In the area lesson, squares are also lined up in rows and columns like this array of dots.') }
+          { lesson: 'm3-perimeter-area', note: q('Bài diện tích: ô vuông cũng xếp thành hàng và cột.', 'Area lesson: squares also line up in rows and columns.') }
         ],
         keyPoints: [
-          q('Nhân là gộp các nhóm bằng nhau. 3 × 4 là 3 được lấy 4 lần: 3 + 3 + 3 + 3.', 'Multiplying joins equal groups. 3 × 4 is 3 taken 4 times: 3 + 3 + 3 + 3.'),
-          q('Đổi chỗ hai số, kết quả không đổi: 3 × 4 = 4 × 3.', 'Swap the two numbers and the answer stays: 3 × 4 = 4 × 3.'),
-          q('Chia có hai nghĩa: chia đều và chia theo nhóm. Chia là ngược của nhân.', 'Division has two meanings: sharing equally and making groups. It is the opposite of multiplying.'),
-          q('Số dư luôn bé hơn số chia. 13 : 4 = 3 (dư 1).', 'The remainder is always less than the divisor. 13 ÷ 4 = 3 remainder 1.'),
-          q('Trong bài toán thật, hãy nghĩ xem số dư có cần thêm một xe, một hộp không.', 'In real problems, think whether the remainder needs one more car or box.')
+          { svg: picGroups, alt: q('4 đĩa, mỗi đĩa 3 chấm.', '4 plates with 3 dots each.'), text: q('Nhân: gộp nhóm bằng nhau.', 'Multiply: join equal groups.') },
+          { svg: picTurn, alt: q('Xoay mảng chấm, số chấm không đổi.', 'Turning the dot array keeps the same number of dots.'), text: q('Đổi chỗ: kết quả không đổi.', 'Swap: same answer.') },
+          { svg: picShare, alt: q('12 kẹo chia đều 3 đĩa.', '12 candies shared on 3 plates.'), text: q('Chia: ngược của nhân.', 'Divide: the opposite of multiply.') },
+          { svg: picRemain, alt: q('13 kẹo vào túi 4, dư 1.', '13 candies in bags of 4, 1 left.'), text: q('Số dư bé hơn số chia.', 'Remainder is less than the divisor.') },
+          { svg: picCar, alt: q('Một xe đủ 4 bạn, 1 bạn dư cần thêm 1 xe.', 'One full car of 4, and the extra child needs one more car.'), text: q('Số dư có cần thêm xe không?', 'Does the remainder need one more car?') }
         ]
       },
 

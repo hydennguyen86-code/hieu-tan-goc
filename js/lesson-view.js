@@ -112,7 +112,7 @@
             var counted = already;
             var draw = function () {
               ui.clear(ol);
-              b.items.slice(0, shown).forEach(function (it, i) { ol.appendChild(h('li.chain-item', null, [h('span.chain-num', { text: String(i + 1) }), bi(it, 'div')])); });
+              b.items.slice(0, shown).forEach(function (it, i) { ol.appendChild(h('li.chain-item' + (it.svg ? '.chain-pic' : ''), null, [h('span.chain-num', { text: String(i + 1) }), picBody(it)])); });
               more.hidden = shown >= b.items.length;
               if (shown >= b.items.length && !counted) { counted = true; pending--; }
             };
@@ -152,15 +152,18 @@
         }
         var extraLinked = Object.keys(linkNote).filter(function (x) { return node.prerequisites.indexOf(x) < 0 && KL.graph.leadsTo(id).indexOf(x) < 0; });
         var related = KL.graph.relatedOf(id).concat(extraLinked.filter(function (x) { return KL.graph.relatedOf(id).indexOf(x) < 0; }));
+        var cards = sm.keyPoints.every(function (k) { return k.svg; });
         ui.add(body, [ui.figure(sm.figure, ctxBase),
-          h('section.keypoints', null, [bi(t('keyPoints'), 'h3'), h('ul', null, sm.keyPoints.map(function (k) { return bi(k, 'li'); }))]),
+          h('section.keypoints', null, [bi(t('keyPoints'), 'h3'), cards
+            ? h('ul.kp-cards', null, sm.keyPoints.map(function (k) { return h('li.kp-card', null, picBody(k)); }))
+            : h('ul', null, sm.keyPoints.map(function (k) { return bi(k.text || k, 'li'); }))]),
           h('section.links', null, [bi(t('links'), 'h3'), h('div.link-row', null, [
             linkCol('linkBefore', node.prerequisites, 'link-before'),
             h('div.link-col.link-this', null, [bi(t('thisLesson'), 'div', 'link-col-title'), h('div.link-node.link-node-this', null, bi(node.title, 'span', 'link-node-title'))]),
             linkCol('linkAfter', KL.graph.leadsTo(id), 'link-after'),
             linkCol('linkRelated', related, 'link-related')
           ])]),
-          ui.termTable(lesson.terms)]);
+          p.grade === 3 ? h('details.terms-fold', null, [h('summary', null, bi(t('newWords'))), ui.termTable(lesson.terms)]) : ui.termTable(lesson.terms)]);
       },
 
       practice: function () { questionStep(lesson.steps.practice.questions, null); },
@@ -194,6 +197,12 @@
         gate = function () { return pendingCards().length ? t('needCards') : null; };
       }
     };
+
+    /** A chain item or key point: plain Bi, or a picture card { text, svg, alt } (picture first, words under it). */
+    function picBody(it) {
+      if (!it.svg) return bi(it.text || it, 'div');
+      return h('div.pic-card', null, [ui.figure({ svg: it.svg, alt: it.alt }, ctxBase), bi(it.text, 'div', 'pic-text')]);
+    }
 
     function questionStep(questions, tail) {
       var pending = 0;

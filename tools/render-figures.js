@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+/* Chụp ảnh mọi hình SVG của một bài để soát bằng mắt (không cần mở app).
+ *   node tools/render-figures.js <lessonId> [both|vi|en] [thư mục ra]
+ * Ra: <thư mục>/<lessonId>-<lang>.png (một trang dài, mỗi hình có nhãn chỗ dùng) và .html cùng tên.
+ * Mặc định lang = both (chế độ Việt + Anh: chữ tiếng Anh nằm DƯỚI chữ Việt, hình phải chừa chỗ).
+ * Cần Google Chrome (macOS: /Applications/Google Chrome.app).
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const { load, ROOT } = require('../tests/helpers');
+
+const [id, lang = 'both', outArg] = process.argv.slice(2);
+if (!id) { console.error('usage: node tools/render-figures.js <lessonId> [both|vi|en] [outDir]'); process.exit(2); }
+const outDir = path.resolve(outArg || path.join(ROOT, 'scratchpad', 'renders'));
+fs.mkdirSync(outDir, { recursive: true });
+
+const { KL } = load({ lessons: [id] });
+const lesson = KL.lessons[id];
+if (!lesson) { console.error('unknown lesson ' + id); process.exit(2); }
+
+const figs = [];
+function add(where, f) { if (f && typeof f.svg === 'string') figs.push({ where, svg: f.svg, text: f.text }); }
+const s = lesson.steps;
+add('hook.figure', s.hook.figure);
+(s.why.blocks || []).forEach((b, i) => {
+  if (b.type === 'figure') add('why[' + i + '] figure', b);
+  if (b.type === 'chain') b.items.forEach((it, k) => add('why[' + i + '] chain ' + (k + 1), it));
+  if (b.type === 'check' && b.question.figure) add('why[' + i + '] check', b.question.figure);
+});
+add('summary.figure', s.summary.figure);
+(s.summary.keyPoints || []).forEach((k, i) => add('keyPoint ' + (i + 1), k));
+add('apply.figure', s.apply.figure);
+[].concat(s.practice.questions, s.apply.questions).forEach((q) => add('question ' + q.id, q.figure));
+(s.review.cards || []).forEach((c) => add('card ' + c.id, c.figure));
+
+const esc = (t) => String(t).replace(/\*\*/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const style = '<style>' +
+  'body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;margin:12px;background:#fff;color:#1e293b}' +
+  'html[data-lang="vi"] .en{display:none}html[data-lang="en"] .vi{display:none}' +
+  'html:not([data-lang="en"]) svg .en{fill:#64748b;font-style:italic}' +
+  '.fig{border:1px solid #cbd5e1;border-radius:10px;padding:6px;margin:0 0 10px}' +
+  '.where{font:600 13px monospace;color:#7c3aed;margin-bottom:4px}.fig svg{display:block;height:auto;max-height:330px;max-width:100%;margin:0 auto}' +
+  '.cap{font-weight:700;margin-top:4px}.cap .en{display:block;font-weight:400;color:#64748b}html[data-lang="vi"] .cap .en{display:none}' +
+  '</style>';
+const chrome = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'google-chrome', 'chromium'].find((c) => c.indexOf('/') < 0 || fs.existsSync(c));
+const PER = 4, pages = Math.ceil(figs.length / PER), out = [];
+for (let p = 0; p < pages; p++) {
+  const part = figs.slice(p * PER, p * PER + PER);
+  const html = '<!doctype html><html data-lang="' + lang + '"><head><meta charset="utf-8">' + style + '</head><body><h3>' + esc(id) + ' · ' + lang + ' · page ' + (p + 1) + '/' + pages + '</h3>' +
+    part.map((f) => '<div class="fig"><div class="where">' + esc(f.where) + '</div>' + f.svg +
+      (f.text ? '<div class="cap"><span class="vi">' + esc(f.text.vi) + '</span><span class="en">' + esc(f.text.en) + '</span></div>' : '') + '</div>').join('') +
+    '</body></html>';
+  const base = path.join(outDir, id + '-' + lang + '-p' + (p + 1));
+  fs.writeFileSync(base + '.html', html);
+  try {
+    execFileSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
+      '--user-data-dir=' + path.join(outDir, '.chrome-profile-' + id), '--window-size=720,1600', '--screenshot=' + base + '.png', 'file://' + base + '.html'],
+      { stdio: 'ignore', timeout: 60000 });
+    out.push(base + '.png');
+  } catch (e) { out.push(base + '.html (Chrome screenshot failed: open it in a browser)'); }
+}
+console.log(figs.length + ' figures on ' + pages + ' pages:\n' + out.join('\n'));

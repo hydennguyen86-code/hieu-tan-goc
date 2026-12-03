@@ -67,3 +67,29 @@ test('array: turning swaps rows and columns and never changes the total', () => 
     assert.equal(m.array(a.turned.rows, a.turned.cols).total, a.total);
   }
 });
+
+/* Picture-first model lesson (SPEC §21): the numbers in the words must match what is really DRAWN.
+ * Every dot and candy is one <circle>, plates are <ellipse>, bags are <rect>, so counting circles checks each picture. */
+test('pictures draw exactly the objects their words count', () => {
+  const { KL: K } = load({ lessons: ['m3-mul-div'] });
+  const s = K.lessons['m3-mul-div'].steps;
+  const circles = (svg) => (svg.match(/<circle/g) || []).length;
+  const chainOf = (title) => s.why.blocks.find((b) => b.type === 'chain' && b.title.vi.indexOf(title) === 0).items;
+  const groups = s.why.blocks.find((b) => b.type === 'figure');
+  assert.equal(circles(groups.svg), 4 * 3, '4 plates of 3 dots = 3 × 4 = 12');
+  const [rows, turn, cols] = chainOf('Vì sao 4 × 3');
+  assert.equal(circles(rows.svg), 3 * 4, '3 rows of 4');
+  assert.equal(circles(turn.svg), 12 + 12, 'the same 12 dots before and after the turn');
+  assert.equal(circles(cols.svg), 4 * 3, '4 rows of 3');
+  const [share, bags] = chainOf('Chia có hai cách');
+  assert.equal(circles(share.svg), 12 + 3 * 4, '12 candies, then 3 plates of 4');
+  assert.equal(circles(bags.svg), 12 + 4 * 3, '12 candies, then 4 bags of 3');
+  const [rounds, five, one] = chainOf('Vì sao số dư');
+  assert.equal(circles(rounds.svg), 4, 'the four stops 13, 9, 5, 1');
+  assert.equal(circles(five.svg), 5, '5 left: a bag of 4 plus 1');
+  assert.equal(circles(one.svg), 1, '1 left');
+  const remain = s.why.blocks.filter((b) => b.type === 'figure')[1];
+  assert.equal(circles(remain.svg), 3 * 4 + 1, '13 : 4 = 3 bags of 4, remainder 1');
+  // summary map: 3 plates of 3, two 2×3 arrays, 3 plates of 2, 2 bags of 4 + 1, and the centre badge
+  assert.equal(circles(s.summary.figure.svg), 9 + 6 + 6 + 6 + 9 + 1);
+});

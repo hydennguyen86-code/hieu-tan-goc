@@ -808,3 +808,18 @@ html[data-lang="both"] .page-banner h1 > .en { margin-top: .24rem; font-size: .5
   html[data-lang="both"] .page-banner-title .bi > .en, html[data-lang="both"] .lesson-titlebar h1 > .en,
   .lesson-titlebar .lesson-h1, .lesson-titlebar .lesson-meta .chip-plain, .lesson-titlebar .muted { color: #1e293b; }
 }
+
+/* Thẻ hình (picture-first): chuỗi "Vì sao" và ý chính bằng hình, chữ ít bên dưới */
+.chain-pic { align-items: center; }
+.pic-card { flex: 1; min-width: 0; display: grid; gap: .35rem; }
+.pic-card .figure { margin: 0; }
+.pic-card .figure-box { padding: .3rem; }
+.pic-card .kl-svg { max-height: 240px; }
+.pic-card .fig-scroll-hint { display: none !important; }
+.pic-text { font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.kp-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: .8rem; }
+.kp-card { background: #fff; border: 2px solid var(--subj-soft, #ede9fe); border-radius: var(--radius); padding: .6rem; }
+.kp-card .pic-text { text-align: center; }
+.terms-fold { margin-top: 1rem; }
+.terms-fold > summary { cursor: pointer; font-weight: 700; padding: .4rem 0; }
+.figure-box > svg[viewBox^="0 0 400 "] { max-width: 520px; }
