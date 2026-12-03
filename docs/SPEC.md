@@ -106,7 +106,7 @@ KL.registerLesson({
 
 Ràng buộc do `KL.validate.lesson` kiểm (test đỏ nếu sai): song ngữ đủ; `en` không được là bản sao tiếng Việt, không chứa dấu tiếng Việt; MỌI lựa chọn có `feedback`; bài có prerequisites thì `summary.links` phải giải thích mối nối tới từng bài tiền đề và phải có ≥1 câu `kind:'connect'`; widget phải đặt tên `<lessonId>/...` và đã đăng ký; SVG có `viewBox`, không script/sự kiện/ảnh ngoài; URL video đúng dạng; id thẻ duy nhất.
 
-Nút đồ thị (manifest, chỉ Fable sửa): `{ id, title: Bi, grade: 3|7, subject: 'physics'|'chemistry'|'math'|'science', prerequisites: [id cùng lớp, đứng trước trong manifest], related: [id], ref: Bi (vị trí trong chương trình/SGK), foundation?: true, owner }`.
+Nút đồ thị (manifest, chỉ Fable sửa): `{ id, title: Bi, grade: 3–9 (KL.GRADES; lớp ≤ 5 dùng giao diện và giới hạn chữ của lớp 3, lớp ≥ 6 của lớp 7), subject: 'physics'|'chemistry'|'math'|'science', prerequisites: [id cùng lớp, đứng trước trong manifest], related: [id], ref: Bi (vị trí trong chương trình/SGK), foundation?: true, owner }`.
 
 ## 4. Schema tiến độ (localStorage, khoá `kl.v1`)
 

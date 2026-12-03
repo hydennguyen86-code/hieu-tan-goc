@@ -9,6 +9,14 @@
   KL.version = '1.0.0';
   KL.STEPS = ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review'];
 
+  /* Grades the app serves (lớp 3 đến lớp 9). Primary grades (≤ 5) share the warm "p3" look, the young-reader
+   * limits and the folded word table; grades 6–9 share the "p7" look. */
+  KL.GRADES = [3, 4, 5, 6, 7, 8, 9];
+  KL.isGrade = function (g) { return typeof g === 'number' && KL.GRADES.indexOf(g) >= 0; };
+  KL.isPrimary = function (g) { return g <= 5; };
+  KL.gradeTone = function (g) { return g <= 5 ? 'p3' : 'p7'; };
+  KL.gradeAvatar = function (g) { return g <= 5 ? 'star' : 'rocket'; };
+
   KL.SUBJECTS = {
     physics:   { vi: 'Vật lý',              en: 'Physics',          color: '#2563eb', soft: '#dbeafe' },
     chemistry: { vi: 'Hoá học',             en: 'Chemistry',        color: '#0d9488', soft: '#ccfbf1' },

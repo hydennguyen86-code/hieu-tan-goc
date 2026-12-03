@@ -83,9 +83,15 @@ class FamilyMode(unittest.TestCase):
         return {"revision": revision, "profile": profile, "summary": {"id": pid, "target": 3, "days": {}}}
 
     def test_pin_file_parsing_and_stable_ids(self):
-        people, problems = family.parse_pins(PINS + "Bad line\nAn | 5 | 1234\nBé | 3 | 12\n")
-        self.assertEqual(len(problems), 3)
+        people, problems = family.parse_pins(PINS + "Bad line\nAn | 10 | 1234\nBé | 3 | 12\nCi | 2 | 1234\n")
+        self.assertEqual(len(problems), 4, "grades outside 3-9 are refused")
         self.assertEqual({p["name"]: p["grade"] for p in people.values()}, {"Kali": 7, "Soda": 3, "Bố mẹ": None})
+        people, problems = family.parse_pins(PINS + "Tư | lớp 4 | 4444\nNăm | 5 | 5555\nChín | 9 | 6666\n")
+        self.assertEqual((problems, {p["name"]: p["grade"] for p in people.values() if p["grade"] not in (3, 7, None)}),
+                         ([], {"Tư": 4, "Năm": 5, "Chín": 9}))
+        self.assertEqual(family.GRADE_PREFIXES[4], ("m3-", "s3-", "m4-", "s4-", "p4-", "c4-"), "grade 4 keeps grade-3 medals")
+        self.assertEqual(family.GRADE_PREFIXES[3], ("m3-", "s3-"), "grade 3 keeps its exact lesson prefixes")
+        self.assertTrue({"p7-", "c7-", "m7-", "m3-", "m4-"} <= set(family.GRADE_PREFIXES[8]), "grade 8 keeps every lower grade")
         self.assertEqual(self.fam.learners(), [{"id": "p7", "name": "Kali", "grade": 7}, {"id": "p3", "name": "Soda", "grade": 3}])
         self.pin_file.write_text(PINS + "Minh Anh | 7 | 3333\n", encoding="utf-8")
         self.fam._mtime = None
@@ -142,6 +148,22 @@ class FamilyMode(unittest.TestCase):
         self.assertEqual(self.request("GET", "/api/gold", soda)[0], 401)
         status, body = self.request("GET", "/api/gold", parent)
         self.assertEqual((status, [p["grade"] for p in body["profiles"]]), (200, [7]))
+
+    def test_moving_up_a_grade_keeps_old_medals(self):
+        def with_medals(medals):
+            body = self.empty_progress("p3")
+            body["summary"]["days"] = {"2026-11-29": {"steps": 1, "reviews": 0, "lessons": 1, "answers": 3, "medals": medals}}
+            return body
+        soda = self.login("p3", "2222")
+        self.assertEqual(self.request("PUT", "/api/progress/p3", soda, with_medals(["m4-fractions"]))[0], 400,
+                         "a grade-3 learner cannot claim a grade-4 medal")
+        self.pin_file.write_text(PINS.replace("Soda | lớp 3", "Soda | lớp 4"), encoding="utf-8")   # fake roster: Soda moves up to grade 4
+        self.fam._mtime = None
+        soda = self.login("p3", "2222")
+        status, body = self.request("PUT", "/api/progress/p3", soda, with_medals(["m3-mul-div", "m4-fractions"]))
+        self.assertEqual(status, 200, body)
+        status, body = self.request("PUT", "/api/progress/p3", soda, dict(with_medals(["m3-mul-div", "p7-friction"]), revision=1))
+        self.assertEqual(status, 400, "grade 4 still cannot claim a grade-7 medal")
 
     def test_changing_or_removing_a_pin_signs_out_that_person_only(self):
         kali, soda = self.login("p7", "1111"), self.login("p3", "2222")

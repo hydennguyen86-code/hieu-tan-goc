@@ -21,7 +21,7 @@
     return c;
   }
   function avatar(profile, size) {
-    var color = profile.grade === 7 ? '#2563eb' : '#ea580c';
+    var color = KL.isPrimary(profile.grade) ? '#ea580c' : '#2563eb';
     var el = h('span.avatar', { 'aria-hidden': 'true' }, ui.icon(profile.avatar === 'rocket' ? 'rocket' : 'star', size || 28));
     el.style.background = color;
     return el;
@@ -35,9 +35,10 @@
     var name = h('input.text-input', { id: 'learner-name', type: 'text', maxlength: 24, required: true, autocomplete: 'off' });
     var grade = h('select.text-input', { id: 'learner-grade', required: true }, [
       h('option', { value: '', text: I.plain(t('learnerChooseGrade')) }),
-      h('option', { value: '3', text: I.plain(t('grade', { n: 3 })) }),
-      h('option', { value: '7', text: I.plain(t('grade', { n: 7 })) })
-    ]);
+    ].concat(KL.GRADES.map(function (g) {   // grades without lessons yet can be chosen, marked "coming soon"
+      var soon = KL.graph.forGrade(g).length ? '' : ' (' + I.plain(t('gradeSoonTag')) + ')';
+      return h('option', { value: String(g), text: I.plain(t('grade', { n: g })) + soon });
+    })));
     var error = h('p.small', { role: 'alert', hidden: true }, bi(t('learnerInvalid')));
     var form = h('form.card.profile-create', { 'data-view': 'profile-create', onsubmit: function (event) {
       event.preventDefault();
@@ -103,7 +104,7 @@
     ]);
     var learnCard = h('section.card.card-learn', null, [
       h('div.card-head', null, [ui.icon('bulb', 26), bi(t('continueLearn'), 'h2')]),
-      rec ? lessonCard(p, rec) : bi(t('allDone'), 'p')
+      rec ? lessonCard(p, rec) : bi(t(KL.graph.forGrade(p.grade).length ? 'allDone' : 'gradeSoon'), 'p', null)
     ]);
     var ids = KL.graph.forGrade(p.grade), bySubject = {};
     ids.forEach(function (id) { (bySubject[KL.nodes[id].subject] = bySubject[KL.nodes[id].subject] || []).push(id); });

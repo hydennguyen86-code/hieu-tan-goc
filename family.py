@@ -1,7 +1,7 @@
 """Family accounts for the hosted app: one PIN per learner, read from a plain-text file the parent edits.
 
 Files (all on the server Mac, never served to browsers):
-  ~/Smartlearn/MA-PIN.txt     lines "Name | grade | PIN"; grade 3 or 7, or "bố mẹ" for the parent row
+  ~/Smartlearn/MA-PIN.txt     lines "Name | grade | PIN"; grade 3 to 9, or "bố mẹ" for the parent row
   ~/Smartlearn/API-KEY.txt    the parent pastes a Claude API key (sk-ant-...) anywhere in this file
   ~/.config/hieu-tan-goc/     learner ids, sessions and synced progress (private, 0600)
 
@@ -25,7 +25,12 @@ HOME = Path.home()
 DEFAULT_PIN_FILE = HOME / "Smartlearn" / "MA-PIN.txt"
 DEFAULT_KEY_FILE = HOME / "Smartlearn" / "API-KEY.txt"
 DEFAULT_STATE_DIR = HOME / ".config" / "hieu-tan-goc"
-GRADE_PREFIXES = {3: ("m3-", "s3-"), 7: ("p7-", "c7-", "m7-")}
+GRADES = range(3, 10)   # lớp 3 đến lớp 9
+# Lesson-id prefixes of each grade's own lessons ("m4-fractions" belongs to grade 4).
+_OWN = {grade: tuple(f"{subject}{grade}-" for subject in "mspc") for grade in GRADES}
+_OWN.update({3: ("m3-", "s3-"), 7: ("p7-", "c7-", "m7-")})
+# A learner keeps the medals of earlier grades: moving from 3 to 4 in MA-PIN.txt must not make old m3- medals fail the sync.
+GRADE_PREFIXES = {grade: tuple(p for lower in GRADES if lower <= grade for p in _OWN[lower]) for grade in GRADES}
 PARENT = "parent"
 LEGACY_IDS = {"kali": "p7", "soda": "p3"}
 MAX_FAILS, LOCK_SECONDS = 5, 15 * 60
@@ -35,7 +40,7 @@ AI_MAX_BODY = 48 * 1024
 KEY_PATTERN = re.compile(r"sk-ant-[A-Za-z0-9_\-]{20,}")
 
 PIN_TEMPLATE = """# Hiểu Tận Gốc · danh sách người học và mã PIN
-# Mỗi dòng: Tên | lớp (3 hoặc 7) | mã PIN (4 đến 6 chữ số)
+# Mỗi dòng: Tên | lớp (3 đến 9) | mã PIN (4 đến 6 chữ số)
 # Muốn thêm bạn học: thêm một dòng mới rồi lưu (Cmd+S). Không cần khởi động lại gì.
 # Đổi PIN của ai thì các máy của người đó phải nhập lại PIN mới.
 # Dòng "Bố mẹ" mở trang Bố mẹ và xem kết quả của tất cả các bé.
@@ -102,10 +107,10 @@ def parse_pins(text):
             continue
         if grade_key in ("bo me", "parent", "phu huynh"):
             grade = None
-        elif re.fullmatch(r"(lop )?(3|7)", grade_key):
+        elif re.fullmatch(r"(lop )?[3-9]", grade_key):
             grade = int(grade_key[-1])
         else:
-            problems.append(f"Dòng {number}: lớp phải là 3 hoặc 7 (hoặc bố mẹ)")
+            problems.append(f"Dòng {number}: lớp phải từ 3 đến 9 (hoặc bố mẹ)")
             continue
         if key in people:
             problems.append(f"Dòng {number}: tên {name} bị trùng")
@@ -185,7 +190,7 @@ class Family:
                 for p in self.people().values() if p["grade"] is not None]
 
     def add_learner(self, name, grade, pin):
-        if not isinstance(name, str) or type(grade) is not int or grade not in (3, 7):
+        if not isinstance(name, str) or type(grade) is not int or grade not in GRADES:
             raise ValueError("invalid")
         if not isinstance(pin, str) or not re.fullmatch(r"[0-9]{4,6}", pin):
             raise ValueError("invalid")

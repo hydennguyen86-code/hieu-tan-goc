@@ -1,6 +1,6 @@
 # Hướng dẫn cho agent soạn bài (Claude, Codex, Qoder/Qwen, Gemini…)
 
-App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 3 và lớp 7, theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
+App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 3 đến lớp 9 (bài hiện có: lớp 3, 4 và 7), theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
 
 Đọc theo thứ tự này trước khi viết một dòng nào:
 1. `docs/SPEC.md` §3 (cấu trúc bài), §8 (quy ước nội dung), §21 (**hình trước, chữ sau**: bắt buộc).
@@ -31,7 +31,7 @@ Một **thẻ hình** có dạng `{ svg, alt: {vi,en}, text: {vi,en} }`:
 | Bước 4, `summary.figure` | sơ đồ hình: ý giữa + 3–5 ô, mỗi ô một hình + nhãn ≤ 5–6 từ | | |
 | Bước 4, `keyPoints` | 3–6 thẻ hình | ≤ 8 từ | ≤ 14 từ |
 
-`tests/visual-first.test.js` tự kiểm các giới hạn này cho mọi bài.
+Lớp 4–5 dùng cột lớp 3; lớp 6, 8, 9 dùng cột lớp 7. `tests/visual-first.test.js` tự kiểm các giới hạn này cho mọi bài.
 
 ### Bộ vẽ dùng chung (`js/svg.js`, gọi trong lesson.js)
 
@@ -49,7 +49,7 @@ onCircle(cx, cy, r, 150)             // điểm trên đường tròn: kim đồ
 1. **Chữ tiếng Anh đè lên hình.** Khi `vi ≠ en`, `T()` vẽ dòng tiếng Anh ngay dưới dòng tiếng Việt, thấp hơn khoảng một cỡ chữ. Phải chừa chỗ cho dòng này. Số và công thức nên viết giống nhau ở hai ngôn ngữ để chỉ ra một dòng.
 2. **Số trong hình không khớp chữ.** Ví dụ chữ ghi "3 túi, mỗi túi 4" mà hình vẽ 11 viên. Hãy viết test đếm, giống `tests/m3-mul-div.test.js` ("pictures draw exactly…").
 3. **Bước 3 quá 14 khối.** Đưa câu giải thích vào `caption` của hình, hoặc gộp hai hình. Không được bỏ ý.
-4. **Chữ trong hình quá nhỏ.** Lớp 3 cỡ chữ từ 18 trở lên, lớp 7 từ 16 trở lên, trong khung rộng 400.
+4. **Chữ trong hình quá nhỏ.** Trên điện thoại (390px) khung 400 chỉ còn khoảng 340px, tức chữ nhỏ đi khoảng 0,85 lần. Lớp 3–5: chữ tiếng Việt trong khung 400 cỡ **≥ 22** (ra khoảng 18px), tuyệt đối không dưới 18; lớp 6–9 từ 16 trở lên. Widget vẽ khung rộng (640) thì chữ trong SVG phải to tương ứng (≥ 28) hoặc thu khung lại; câu hướng dẫn trong widget đưa ra HTML (`wk-msg`, `wk-value`, `wk-label`), không vẽ trong SVG. `tests/e2e/grade4.js` đo trên khổ điện thoại: mọi chữ tiếng Việt trong hình của bài phải cao ≥ 14px.
 5. **Hình vẽ theo cảm tính.** Góc, tia sáng, kim đồng hồ phải tính bằng lượng giác (`onCircle`), không ước chừng.
 6. **Đổi nội dung đã kiểm định.** Không đổi id câu hỏi, đáp án đúng, đáp số, dung sai, widget, PhET, hay video đã có `verified`.
 
@@ -85,3 +85,11 @@ Nếu được giao "sửa tiếng Việt cho tự nhiên":
 - Giữ nguyên nghĩa, số, đơn vị, thuật ngữ SGK và các dấu `**đậm**`.
 - Giữ trong giới hạn số từ ở bảng trên.
 - Sau đó chạy `npm test` và render lại hình nếu đã sửa chữ trong SVG.
+
+Khi giao việc sửa tiếng Việt cho một model khác, không cho model đó sửa tệp `.js`. Đi qua tệp trung gian:
+```bash
+node tools/vi-roundtrip.js export <id>   # -> scratchpad/vi/<id>.json: [{key, where, vi, en, maxWords}]
+# model kia chỉ sửa trường vi trong tệp JSON
+node tools/vi-roundtrip.js apply <id>    # gắn lại; từ chối câu đổi số, đơn vị, **đậm**, vượt maxWords, chữ trong hình dài hơn 10%
+```
+Câu bị từ chối nằm ở `scratchpad/vi/<id>.rejected.json` kèm lý do, gửi lại được ngay.

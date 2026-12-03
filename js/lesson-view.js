@@ -163,7 +163,7 @@
             linkCol('linkAfter', KL.graph.leadsTo(id), 'link-after'),
             linkCol('linkRelated', related, 'link-related')
           ])]),
-          p.grade === 3 ? h('details.terms-fold', null, [h('summary', null, bi(t('newWords'))), ui.termTable(lesson.terms)]) : ui.termTable(lesson.terms)]);
+          KL.isPrimary(p.grade) ? h('details.terms-fold', null, [h('summary', null, bi(t('newWords'))), ui.termTable(lesson.terms)]) : ui.termTable(lesson.terms)]);
       },
 
       practice: function () { questionStep(lesson.steps.practice.questions, null); },
