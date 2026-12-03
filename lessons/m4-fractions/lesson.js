@@ -39,11 +39,9 @@
     return s;
   }
   function wholeCake(x, y, w, h) { return '<rect class="cake" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="' + OFF + '" stroke="' + STROKE + '" stroke-width="4"/>'; }
-  function kid(cx, cy, p, r) {
-    r = r || 22;
-    return '<circle class="kid" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + FRIEND[p] + '" stroke="' + INK + '" stroke-width="2.5"/>' +
-      T(cx, cy + Math.round(r * 0.36), LETTER[p], LETTER[p], { size: Math.max(18, Math.round(r * 0.9)), weight: 800, fill: INK });
-  }
+  /* a child (hair, smiling face, shirt with the friend's letter, legs), drawn by the widget kit so lesson and lab match;
+   * (cx, cy) = middle of the shirt, about 70 tall at s = 1 */
+  function kid(cx, cy, p, s) { return KL.widgets['m4-fractions/fraction-lab'].model.kidSvg(cx, cy, p, s); }
   /* a fraction written the school way: numerator, bar, denominator */
   function frac(x, y, a, b, size, numFill, denFill) {
     var half = Math.round(size * 0.75);
@@ -78,20 +76,20 @@
   var picAll = card(cut(40, 30, 320, 84, 4, 4) + nums(4, 4, 40, 80, 320) + T(200, 172, '4/4 = 1', '4/4 = 1', BIG));
 
   /* ---------- 3 cakes shared among 4 friends ---------- */
-  function friends4(x0, y0, gap) { return kid(x0, y0, 0) + kid(x0 + gap, y0, 1) + kid(x0, y0 + gap, 2) + kid(x0 + gap, y0 + gap, 3); }
-  var picShare1 = card(wholeCake(30, 28, 220, 40) + wholeCake(30, 86, 220, 40) + wholeCake(30, 144, 220, 40) + friends4(300, 66, 66));
+  function friends4(x0, y0, gx, gy) { return kid(x0, y0, 0, 1.15) + kid(x0 + gx, y0, 1, 1.15) + kid(x0, y0 + gy, 2, 1.15) + kid(x0 + gx, y0 + gy, 3, 1.15); }
+  var picShare1 = card(wholeCake(30, 28, 220, 40) + wholeCake(30, 86, 220, 40) + wholeCake(30, 144, 220, 40) + friends4(305, 64, 62, 96));
   var picShare2 = card(cut(30, 28, 240, 40, 4, 0) + cut(30, 86, 240, 40, 4, 0) + cut(30, 144, 240, 40, 4, 0) +
     '<rect x="210" y="28" width="60" height="40" fill="none" stroke="' + DENC + '" stroke-width="6"/>' + arrow(318, 92, 280, 62, DENC) +
     T(345, 132, '1/4', '1/4', { size: 40, weight: 800, fill: DENC }));
   var picShare3 = card(shared(30, 28, 240, 40, 4, true) + shared(30, 86, 240, 40, 4, true) + shared(30, 144, 240, 40, 4, true) +
-    kid(340, 50, 0, 26) + [0, 1, 2].map(function (i) { return '<rect class="got" x="' + (304 + i * 26) + '" y="92" width="22" height="22" fill="' + FRIEND[0] + '" stroke="' + STROKE + '" stroke-width="2.5"/>'; }).join('') +
-    T(340, 170, '3/4', '3/4', { size: 34, weight: 800, fill: NUMC }));
+    kid(340, 56, 0, 1.15) + [0, 1, 2].map(function (i) { return '<rect class="got" x="' + (304 + i * 26) + '" y="110" width="22" height="22" fill="' + FRIEND[0] + '" stroke="' + STROKE + '" stroke-width="2.5"/>'; }).join('') +
+    T(340, 176, '3/4', '3/4', { size: 34, weight: 800, fill: NUMC }));
   var picShare4 = card(T(60, 100, '3', '3', { size: 48, weight: 800, fill: NUMC }) + T(100, 100, ':', '÷', { size: 48, weight: 800, fill: INK }) +
     T(140, 100, '4', '4', { size: 48, weight: 800, fill: DENC }) + T(200, 100, '=', '=', { size: 48, weight: 800, fill: INK }) +
     frac(280, 78, 3, 4, 48, NUMC, DENC) + T(200, 188, '3 bánh, 4 bạn', '3 cakes, 4 friends', { size: 20, weight: 700, fill: MUTED }));
   /* check: 2 cakes, 5 friends */
   var picTwoFive = card(wholeCake(30, 50, 200, 44) + wholeCake(30, 120, 200, 44) +
-    kid(270, 70, 0, 20) + kid(320, 70, 1, 20) + kid(370, 70, 2, 20) + kid(295, 140, 3, 20) + kid(345, 140, 4, 20));
+    kid(272, 60, 0) + kid(322, 60, 1) + kid(372, 60, 2) + kid(297, 156, 3) + kid(347, 156, 4));
 
   /* Summary map: the whole lesson in four pictures around 3/4 */
   var figMap = (function () {
@@ -104,7 +102,7 @@
     s += cell(410, 20, pie(520, 88, 56, 5, 2) + T(640, 100, '2/5', '2/5', { size: 34, weight: 800, fill: GREEN }) + tick(676, 68, 0.8),
       ['Mẫu số đếm tất cả', 'Denominator counts all'], ['2/5, không phải 2/3', '2/5, not 2/3'], GREEN, GREEN);
     s += cell(20, 300, cut(50, 324, 270, 72, 4, 4), ['Tô hết các phần', 'All pieces coloured'], ['4/4 = 1', '4/4 = 1'], PURPLE, PURPLE);
-    s += cell(410, 300, cut(440, 318, 160, 26, 4, 1) + cut(440, 350, 160, 26, 4, 1) + cut(440, 382, 160, 26, 4, 1) + kid(672, 363, 0, 26),
+    s += cell(410, 300, cut(440, 318, 160, 26, 4, 1) + cut(440, 350, 160, 26, 4, 1) + cut(440, 382, 160, 26, 4, 1) + kid(672, 360, 0, 1.5),
       ['Chia bánh cho các bạn', 'Sharing cakes'], ['3 : 4 = 3/4', '3 ÷ 4 = 3/4'], DENC, DENC);
     s += '<circle cx="380" cy="280" r="46" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + frac(380, 272, 3, 4, 28, NUMC, DENC);
     return s + '</svg>';
@@ -169,11 +167,11 @@
       },
 
       explore: {
-        intro: q('Ở đây có hai phần là **tô phân số** và **chia bánh cho các bạn**. Con chạm vào từng phần bánh rồi bấm nút to nhé.', 'Two views: **colour a fraction** and **share cakes**. Tap the pieces and press the big buttons.'),
+        intro: q('Ở đây có hai phần là **tô phân số** và **chia bánh cho các bạn**. Con cứ chạm vào từng phần bánh rồi bấm nút to.', 'Two views: **colour a fraction** and **share cakes**. Tap the pieces and press the big buttons.'),
         widget: 'm4-fractions/fraction-lab',
         tasks: [
           { id: 'three-quarters', auto: true, text: q('Con chia bánh thành 4 phần bằng nhau rồi tô 3 phần. Lúc này tử số và mẫu số là mấy?', 'Cut the cake into 4 equal pieces. Colour 3. What are the numerator and the denominator?') },
-          { id: 'whole', auto: true, text: q('Con tô hết tất cả các phần nhé. Phân số lúc đó bằng mấy?', 'Colour every piece. What is the fraction equal to now?') },
+          { id: 'whole', auto: true, text: q('Thử tô hết tất cả các phần xem phân số lúc đó bằng mấy?', 'Colour every piece. What is the fraction equal to now?') },
           { id: 'share', auto: true, text: q('Con sang mục “Chia bánh cho các bạn”, chọn 3 bánh và 4 bạn, rồi bấm nút đến khi chia xong. Mỗi bạn được bao nhiêu?', 'In “Share cakes”, choose 3 cakes and 4 friends. Press the button until the sharing is done. How much does each friend get?') }
         ],
         phet: {
@@ -199,8 +197,8 @@
             figure: { svg: picFive, alt: q('Bánh tròn chia 5 phần bằng nhau, 2 phần tô màu.', 'A round cake in 5 equal pieces, 2 of them coloured.') },
             options: [
               { text: q('2/5', '2/5'), correct: true, feedback: q('Đúng rồi! Tô 2 phần nên tử số là 2, còn tất cả có 5 phần bằng nhau nên mẫu số là 5.', 'Yes! 2 coloured gives numerator 2. 5 equal pieces gives denominator 5.') },
-              { text: q('5/2', '5/2'), feedback: q('Con viết ngược rồi. Số phần đã tô nằm trên, còn tất cả các phần bằng nhau nằm dưới nhé.', 'That is upside down. The coloured pieces go on top, all the equal pieces go below.') },
-              { text: q('2/3', '2/3'), feedback: q('Chưa đúng rồi, 3 là số phần trắng. Mẫu số phải đếm cả 5 phần bằng nhau.', '3 is the number of white pieces. The denominator counts all 5 pieces.') }
+              { text: q('5/2', '5/2'), feedback: q('Con viết ngược rồi. Số phần đã tô viết ở trên, còn tất cả các phần bằng nhau viết ở dưới.', 'That is upside down. The coloured pieces go on top, all the equal pieces go below.') },
+              { text: q('2/3', '2/3'), feedback: q('3 mới chỉ là số phần trắng thôi. Mẫu số phải đếm cả 5 phần bằng nhau.', '3 is the number of white pieces. The denominator counts all 5 pieces.') }
             ],
             explain: q('Tử số đếm phần đã tô. Mẫu số đếm tất cả các phần bằng nhau.', 'The numerator counts the coloured pieces. The denominator counts all the equal pieces.') } },
           { type: 'callout', kind: 'myth', text: q('**“Mẫu số là số phần không tô.”** Không phải đâu. Mẫu số đếm **tất cả** các phần bằng nhau. Tô 2 phần, còn 3 phần trắng thì viết 2/5.', '**“The denominator is the white pieces.”** Wrong. The denominator counts **all** the equal pieces. 2 coloured and 3 white is 2/5.') },
@@ -226,9 +224,9 @@
             prompt: q('Chia đều 2 cái bánh cho 5 bạn. Mỗi bạn được bao nhiêu cái bánh?', '2 cakes shared equally among 5 friends. How much cake does each friend get?'),
             figure: { svg: picTwoFive, alt: q('2 cái bánh nguyên và 5 bạn.', '2 whole cakes and 5 friends.') },
             options: [
-              { text: q('2/5 cái bánh', '2/5 of a cake'), correct: true, feedback: q('Đúng rồi! Cắt mỗi bánh thành 5 phần, mỗi bạn lấy 2 phần, tức là 2 : 5 = 2/5.', 'Yes! Cut each cake into 5 pieces and each friend takes 2: 2 ÷ 5 = 2/5.') },
-              { text: q('5/2 cái bánh', '5/2 of a cake'), feedback: q('Con viết ngược rồi. Số bánh đem chia (2) nằm trên, còn số bạn (5) nằm dưới.', 'Upside down. The cakes being shared (2) go on top, the friends (5) go below.') },
-              { text: q('Không chia được', 'It cannot be done'), feedback: q('Bánh cắt nhỏ được mà. Con thử sang mục chia bánh, chọn 2 bánh và 5 bạn nhé.', 'Cakes can be cut. Try it in the sharing view: 2 cakes, 5 friends.') }
+              { text: q('2/5 cái bánh', '2/5 of a cake'), correct: true, feedback: q('Chuẩn rồi. Cắt mỗi bánh thành 5 phần, mỗi bạn lấy 2 phần, tức là 2 : 5 = 2/5.', 'Yes! Cut each cake into 5 pieces and each friend takes 2: 2 ÷ 5 = 2/5.') },
+              { text: q('5/2 cái bánh', '5/2 of a cake'), feedback: q('Tử và mẫu bị đảo chỗ rồi. Số bánh đem chia (2) ở trên, còn số bạn (5) ở dưới.', 'Upside down. The cakes being shared (2) go on top, the friends (5) go below.') },
+              { text: q('Không chia được', 'It cannot be done'), feedback: q('Bánh cắt nhỏ được mà. Con thử sang mục chia bánh, chọn 2 bánh và 5 bạn xem sao.', 'Cakes can be cut. Try it in the sharing view: 2 cakes, 5 friends.') }
             ],
             explain: q('Số bị chia là tử số, số chia là mẫu số, nên 2 : 5 = 2/5.', 'The dividend is the numerator, the divisor the denominator: 2 ÷ 5 = 2/5.') } },
           { type: 'callout', kind: 'myth', text: q('**“3 : 4 không làm được, vì 3 bé hơn 4.”** Với kẹo thì đúng là không đủ. Nhưng bánh cắt nhỏ được, nên mỗi bạn được 3/4 cái.', '**“3 ÷ 4 is impossible, because 3 is less than 4.”** With sweets there are not enough. But a cake can be cut: 3/4 of a cake each.') },
@@ -258,9 +256,9 @@
             prompt: q('Phần đã tô màu là phân số nào?', 'Which fraction is coloured?'),
             figure: { svg: picEight, alt: q('Bánh tròn chia 8 phần bằng nhau, tô 5 phần.', 'A round cake in 8 equal pieces, 5 coloured.') },
             options: [
-              { text: q('5/8', '5/8'), correct: true, feedback: q('Đúng rồi! 5 phần đã tô là tử số, còn 8 phần bằng nhau là mẫu số.', 'Yes! 5 coloured is the numerator, 8 equal pieces is the denominator.') },
-              { text: q('8/5', '8/5'), feedback: q('Con viết ngược rồi. Số phần đã tô phải nằm trên gạch ngang.', 'Upside down. The coloured pieces go above the bar.') },
-              { text: q('5/3', '5/3'), feedback: q('Chưa đúng rồi, 3 là số phần trắng. Mẫu số phải đếm cả 8 phần.', '3 is the white pieces. The denominator counts all 8.') }
+              { text: q('5/8', '5/8'), correct: true, feedback: q('Con đếm chuẩn rồi. 5 phần đã tô là tử số, còn 8 phần bằng nhau là mẫu số.', 'Yes! 5 coloured is the numerator, 8 equal pieces is the denominator.') },
+              { text: q('8/5', '8/5'), feedback: q('Tử số và mẫu số bị đổi chỗ rồi. Số phần đã tô phải nằm trên gạch ngang.', 'Upside down. The coloured pieces go above the bar.') },
+              { text: q('5/3', '5/3'), feedback: q('Con đang đếm 3 phần trắng đấy. Mẫu số phải tính cả 8 phần bằng nhau.', '3 is the white pieces. The denominator counts all 8.') }
             ],
             explain: q('Con đếm phần đã tô để viết tử số, đếm tất cả các phần để viết mẫu số.', 'Count the coloured pieces for the numerator and all pieces for the denominator.') },
 
@@ -268,18 +266,18 @@
             prompt: q('Lan tô 2 phần, còn 3 phần trắng rồi viết thành 2/3. Bạn Lan làm sai ở đâu?', 'Lan colours 2 pieces, and 3 stay white. Lan writes 2/3. What is wrong?'),
             figure: { svg: picLan, alt: q('Thanh bánh 5 phần bằng nhau, tô 2 phần.', 'A cake bar in 5 equal pieces, 2 coloured.') },
             options: [
-              { text: q('Mẫu số phải đếm cả 5 phần', 'The denominator must count all 5'), correct: true, feedback: q('Đúng rồi! Có 2 + 3 = 5 phần bằng nhau, nên phải viết là 2/5.', 'Yes! 2 + 3 = 5 equal pieces, so it is 2/5.') },
-              { text: q('Lan đúng, 2 tô và 3 trắng mà', 'Lan is right: 2 coloured, 3 white'), feedback: q('Chưa đúng đâu. Mẫu số không chỉ đếm phần trắng, mà đếm tất cả các phần bằng nhau.', 'The denominator does not count the white pieces. It counts all the equal pieces.') },
-              { text: q('Lan phải viết ngược là 3/2', 'Lan should write it as 3/2'), feedback: q('Chưa đúng, viết 3/2 vẫn là đếm phần trắng. Mẫu số phải đếm cả 5 phần.', '3/2 still uses only the white pieces. Count all 5.') }
+              { text: q('Mẫu số phải đếm cả 5 phần', 'The denominator must count all 5'), correct: true, feedback: q('Con nhìn đúng chỗ rồi. Cả bánh có 2 + 3 = 5 phần bằng nhau, nên phải viết là 2/5.', 'Yes! 2 + 3 = 5 equal pieces, so it is 2/5.') },
+              { text: q('Lan đúng, 2 tô và 3 trắng mà', 'Lan is right: 2 coloured, 3 white'), feedback: q('Không phải thế đâu. Mẫu số không chỉ đếm phần trắng, mà đếm tất cả các phần bằng nhau.', 'The denominator does not count the white pieces. It counts all the equal pieces.') },
+              { text: q('Lan phải viết ngược là 3/2', 'Lan should write it as 3/2'), feedback: q('Viết 3/2 vẫn chỉ đếm phần trắng thôi. Mẫu số phải đếm cả 5 phần.', '3/2 still uses only the white pieces. Count all 5.') }
             ],
             explain: q('Mẫu số là tổng số phần bằng nhau của cả cái bánh, gồm cả phần tô lẫn phần trắng.', 'The denominator is all the equal pieces of the cake, coloured and white.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Chia 3 cái bánh cho 4 bạn thì mỗi bạn được 3/4 cái. Nếu có 4 cái bánh thì sao?', '3 cakes for 4 friends gives 3/4 of a cake each. What if there are 4 cakes?'),
             options: [
-              { text: q('Mỗi bạn được đúng 1 cái', 'Exactly 1 cake each'), correct: true, feedback: q('Đúng rồi! 4 : 4 = 4/4 = 1 cái bánh.', 'Yes! 4 ÷ 4 = 4/4 = 1 whole cake.') },
-              { text: q('Mỗi bạn vẫn được 3/4 cái', 'Still 3/4 of a cake each'), feedback: q('Chưa đúng rồi. Thêm bánh mà số bạn vẫn vậy thì mỗi bạn được nhiều hơn chứ.', 'More cake with the same friends means more for each.') },
-              { text: q('Mỗi bạn được 4/3 cái bánh', '4/3 of a cake each'), feedback: q('Con viết ngược rồi. Số bánh (4) ở trên, số bạn (4) ở dưới, nên là 4/4.', 'Upside down. Cakes (4) on top, friends (4) below: 4/4.') }
+              { text: q('Mỗi bạn được đúng 1 cái', 'Exactly 1 cake each'), correct: true, feedback: q('Ừ, 4 : 4 = 4/4 = 1 cái bánh.', 'Yes! 4 ÷ 4 = 4/4 = 1 whole cake.') },
+              { text: q('Mỗi bạn vẫn được 3/4 cái', 'Still 3/4 of a cake each'), feedback: q('Con nghĩ lại xem. Thêm bánh mà số bạn vẫn vậy thì mỗi bạn phải được nhiều hơn chứ.', 'More cake with the same friends means more for each.') },
+              { text: q('Mỗi bạn được 4/3 cái bánh', '4/3 of a cake each'), feedback: q('Số trên và số dưới bị ngược mất rồi. Số bánh (4) ở trên, số bạn (4) ở dưới, nên là 4/4.', 'Upside down. Cakes (4) on top, friends (4) below: 4/4.') }
             ],
             explain: q('Tử số bằng mẫu số thì phân số bằng 1.', 'When the numerator equals the denominator, the fraction is 1.') },
 
@@ -297,7 +295,7 @@
             explain: q('Tử số bằng mẫu số thì phân số bằng 1. Tử số bé hơn mẫu số thì phân số bé hơn 1.', 'Numerator equal to the denominator: 1. Numerator smaller: less than 1.') },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: q('Một cái bánh chia thành 6 phần bằng nhau. Con hãy xếp các phân số từ bé đến lớn nhé.', 'One cake cut into 6 equal pieces. Put these in order, smallest first.'),
+            prompt: q('Một cái bánh chia thành 6 phần bằng nhau. Con hãy xếp các phân số từ bé đến lớn.', 'One cake cut into 6 equal pieces. Put these in order, smallest first.'),
             items: [
               { text: q('1/6', '1/6') },
               { text: q('2/6', '2/6') },
@@ -305,15 +303,15 @@
               { text: q('5/6', '5/6') },
               { text: q('6/6', '6/6') }
             ],
-            wrongFeedback: q('Mỗi phần đều to bằng nhau, nên lấy nhiều phần hơn thì được nhiều bánh hơn. Con nhìn vào tử số nhé.', 'The pieces are all the same size, so more pieces means more cake. Look at the numerators.'),
+            wrongFeedback: q('Mỗi phần đều to bằng nhau, nên lấy nhiều phần hơn thì được nhiều bánh hơn. Con thử so sánh các tử số xem.', 'The pieces are all the same size, so more pieces means more cake. Look at the numerators.'),
             explain: q('Cùng mẫu số thì phân số nào có tử số lớn hơn sẽ lớn hơn. 6/6 là cả cái bánh.', 'With the same denominator, the bigger numerator is the bigger fraction. 6/6 is the whole cake.') },
 
           { id: 'p-divide', type: 'mcq', kind: 'explain',
             prompt: q('Con hãy viết 5 : 7 thành phân số.', 'Write 5 ÷ 7 as a fraction.'),
             options: [
-              { text: q('5/7', '5/7'), correct: true, feedback: q('Đúng rồi! Số bị chia 5 là tử số, còn số chia 7 là mẫu số.', 'Yes! The dividend 5 is the numerator, the divisor 7 the denominator.') },
-              { text: q('7/5', '7/5'), feedback: q('Con viết ngược rồi. Chia 5 bánh cho 7 bạn thì số bánh nằm trên nhé.', 'Upside down. 5 cakes for 7 friends: the cakes go on top.') },
-              { text: q('5/12', '5/12'), feedback: q('Chưa đúng, 12 là 5 + 7. Mẫu số là số chia, con không cộng hai số lại nhé.', '12 is 5 + 7. The denominator is the divisor; do not add the numbers.') }
+              { text: q('5/7', '5/7'), correct: true, feedback: q('Đúng vậy, số bị chia 5 là tử số, còn số chia 7 là mẫu số.', 'Yes! The dividend 5 is the numerator, the divisor 7 the denominator.') },
+              { text: q('7/5', '7/5'), feedback: q('Bị đảo ngược rồi. Chia 5 bánh cho 7 bạn thì số bánh phải nằm trên.', 'Upside down. 5 cakes for 7 friends: the cakes go on top.') },
+              { text: q('5/12', '5/12'), feedback: q('12 là do lấy 5 + 7. Mẫu số chỉ là số chia thôi, con đừng cộng hai số lại.', '12 is 5 + 7. The denominator is the divisor; do not add the numbers.') }
             ],
             explain: q('Phép chia a : b viết thành phân số a/b, với b khác 0.', 'a ÷ b is written as the fraction a/b (b is not 0).') },
 
@@ -321,10 +319,10 @@
             prompt: q('Ở lớp 3, con đã biết 1/4 là một phần tư. Vậy 3/4 gồm mấy phần 1/4?', 'In grade 3 you learned 1/4 is one quarter. How many quarters make 3/4?'),
             answer: 3, tolerance: 0,
             commonErrors: [
-              { value: 4, feedback: q('4 là mẫu số, cho biết cả bánh có 4 phần. Đề bài hỏi con đã lấy mấy phần cơ.', '4 is the denominator: the cake has 4 pieces. The question asks how many are taken.') },
-              { value: 1, feedback: q('1/4 mới là một phần thôi. 3/4 có nhiều phần như thế hơn cơ.', '1/4 is just one piece. 3/4 has more of those pieces.') }
+              { value: 4, feedback: q('4 là mẫu số, cho biết cả bánh có 4 phần. Còn đề bài đang hỏi con đã lấy mấy phần.', '4 is the denominator: the cake has 4 pieces. The question asks how many are taken.') },
+              { value: 1, feedback: q('1/4 mới chỉ là một phần thôi, còn 3/4 thì gồm nhiều phần như thế hơn.', '1/4 is just one piece. 3/4 has more of those pieces.') }
             ],
-            wrongFeedback: q('Con nhìn lại thanh bánh 4 phần đã tô 3 phần nhé.', 'Look again at the 4-piece bar with 3 pieces coloured.'),
+            wrongFeedback: q('Con nhìn lại thanh bánh có 4 phần đã tô 3 phần xem.', 'Look again at the 4-piece bar with 3 pieces coloured.'),
             explain: q('3/4 là 3 phần, mỗi phần là 1/4.', '3/4 is 3 pieces, each of them 1/4.') }
         ]
       },
@@ -338,17 +336,17 @@
           { id: 'a-choco', type: 'mcq', kind: 'real-world',
             prompt: q('Thanh sô-cô-la có 8 ô bằng nhau. Con ăn 3 ô thì đã ăn mấy phần thanh sô-cô-la?', 'A chocolate bar has 8 equal squares. You eat 3. What fraction of the bar did you eat?'),
             options: [
-              { text: q('3/8', '3/8'), correct: true, feedback: q('Đúng rồi! Con đã ăn 3 ô trong 8 ô bằng nhau.', 'Yes! 3 eaten out of 8 equal squares.') },
-              { text: q('3/5', '3/5'), feedback: q('Chưa đúng, 5 là số ô còn lại. Mẫu số phải đếm cả 8 ô cơ.', '5 is the squares left. The denominator counts all 8.') },
-              { text: q('8/3', '8/3'), feedback: q('Con viết ngược rồi. Số ô đã ăn phải nằm trên nhé.', 'Upside down. The squares eaten go on top.') }
+              { text: q('3/8', '3/8'), correct: true, feedback: q('Con đã ăn 3 ô trong 8 ô bằng nhau, chọn đúng rồi.', 'Yes! 3 eaten out of 8 equal squares.') },
+              { text: q('3/5', '3/5'), feedback: q('Con đang đếm ô còn lại rồi: 5 là số ô chưa ăn. Mẫu số phải đếm cả 8 ô.', '5 is the squares left. The denominator counts all 8.') },
+              { text: q('8/3', '8/3'), feedback: q('Con đặt nhầm chỗ tử số và mẫu số rồi. Số ô đã ăn phải nằm trên.', 'Upside down. The squares eaten go on top.') }
             ],
             explain: q('Số ô đã ăn viết trên, cả thanh viết dưới.', 'The part eaten on top, the whole bar below.') },
 
           { id: 'a-bread', type: 'mcq', kind: 'real-world',
             prompt: q('Chia đều 2 ổ bánh mì cho 3 bạn. Mỗi bạn được bao nhiêu?', '2 loaves of bread shared equally among 3 friends. How much does each get?'),
             options: [
-              { text: q('2/3 ổ bánh mì', '2/3 of a loaf'), correct: true, feedback: q('Đúng rồi! 2 : 3 = 2/3. Cắt mỗi ổ thành 3 phần, rồi mỗi bạn lấy 2 phần.', 'Yes! 2 ÷ 3 = 2/3. Cut each loaf into 3 and each friend takes 2 pieces.') },
-              { text: q('3/2 ổ bánh mì', '3/2 of a loaf'), feedback: q('Con viết ngược rồi. Số ổ bánh (2) ở trên, còn số bạn (3) ở dưới.', 'Upside down. Loaves (2) on top, friends (3) below.') },
+              { text: q('2/3 ổ bánh mì', '2/3 of a loaf'), correct: true, feedback: q('2 : 3 = 2/3 là chuẩn rồi. Cắt mỗi ổ thành 3 phần, rồi mỗi bạn lấy 2 phần.', 'Yes! 2 ÷ 3 = 2/3. Cut each loaf into 3 and each friend takes 2 pieces.') },
+              { text: q('3/2 ổ bánh mì', '3/2 of a loaf'), feedback: q('Nhầm vị trí trên dưới rồi. Số ổ bánh (2) ở trên, còn số bạn (3) ở dưới.', 'Upside down. Loaves (2) on top, friends (3) below.') },
               { text: q('Không chia đều được', 'It cannot be shared'), feedback: q('Bánh mì cắt nhỏ được mà. Ở bài này, ta viết 2 : 3 thành 2/3.', 'Bread can be cut. In this lesson, 2 ÷ 3 can be written as 2/3.') }
             ],
             explain: q('Chia đều a cái cho b bạn thì mỗi bạn được a/b cái.', 'Sharing a things equally among b friends gives a/b each.') },
@@ -356,9 +354,9 @@
           { id: 'a-ribbon', type: 'mcq', kind: 'real-world',
             prompt: q('Một sợi dây chia thành 10 đoạn bằng nhau. Con cắt lấy 7 đoạn. Con đã lấy mấy phần sợi dây?', 'A string is split into 10 equal bits. You cut off 7 bits. What fraction of the string did you take?'),
             options: [
-              { text: q('7/10', '7/10'), correct: true, feedback: q('Đúng rồi! Con đã lấy 7 trong 10 đoạn bằng nhau.', 'Yes! 7 of 10 equal bits.') },
-              { text: q('3/10', '3/10'), feedback: q('Chưa đúng, 3/10 là phần còn lại. Con đã cắt lấy 7 đoạn cơ.', '3/10 is what is left. You took 7 bits.') },
-              { text: q('7/3', '7/3'), feedback: q('Chưa đúng, 3 là số đoạn còn lại. Mẫu số phải đếm cả 10 đoạn.', '3 is the bits left. The denominator counts all 10.') }
+              { text: q('7/10', '7/10'), correct: true, feedback: q('Tốt lắm, con đã lấy 7 trong 10 đoạn bằng nhau.', 'Yes! 7 of 10 equal bits.') },
+              { text: q('3/10', '3/10'), feedback: q('Con đang nhìn phần còn lại rồi. 3/10 là phần chưa cắt, còn con cắt lấy 7 đoạn.', '3/10 is what is left. You took 7 bits.') },
+              { text: q('7/3', '7/3'), feedback: q('Con thử đếm lại xem, 3 là số đoạn còn lại. Mẫu số phải đếm cả 10 đoạn.', '3 is the bits left. The denominator counts all 10.') }
             ],
             explain: q('Số phần đã lấy viết trên gạch ngang, tổng số phần bằng nhau viết dưới gạch ngang.', 'The part taken above the bar, all the equal parts below it.') }
         ],
@@ -374,7 +372,7 @@
             back: q('Năm phần tám.', 'Five eighths.') },
           { id: 'white', front: q('Tô 2 phần, còn 3 phần trắng. Vì sao viết 2/5 chứ không phải 2/3?', '2 pieces coloured, 3 white. Why is it 2/5 and not 2/3?'),
             back: q('Vì mẫu số đếm tất cả các phần bằng nhau: 2 + 3 = 5 phần.', 'The denominator counts all the equal pieces: 2 + 3 = 5.') },
-          { id: 'one', front: q('Khi nào phân số bằng 1? Con cho một ví dụ nhé.', 'When is a fraction equal to 1? Give an example.'),
+          { id: 'one', front: q('Khi nào phân số bằng 1? Con nêu một ví dụ xem.', 'When is a fraction equal to 1? Give an example.'),
             back: q('Khi tử số bằng mẫu số, ví dụ 4/4 là tô hết cả cái bánh.', 'When the numerator equals the denominator, like 4/4: the whole cake is coloured.') },
           { id: 'divide', front: q('Vì sao 3 : 4 = 3/4?', 'Why is 3 ÷ 4 = 3/4?'),
             back: q('Cắt mỗi bánh thành 4 phần, mỗi bạn lấy 1 phần ở mỗi bánh, được 3 phần 1/4 tức là 3/4.', 'Cut each cake into 4 pieces and each friend takes 1 piece of every cake: 3 quarters make 3/4.'),

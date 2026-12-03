@@ -12,7 +12,29 @@
   var DEN_EN = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter', 'quarters'], 5: ['fifth', 'fifths'], 6: ['sixth', 'sixths'],
     7: ['seventh', 'sevenths'], 8: ['eighth', 'eighths'], 9: ['ninth', 'ninths'], 10: ['tenth', 'tenths'] };
 
+  var FRIEND = ['#f59e0b', '#38bdf8', '#a78bfa', '#4ade80', '#f472b6'];
+  var LETTER = ['A', 'B', 'C', 'D', 'E'];
+  var HAIR = ['#3f2a1d', '#1f2937', '#7c2d12', '#3f2a1d', '#1f2937'];
+
+  /** A child drawn as SVG markup: hair, smiling face, a shirt in the friend's colour with the friend's letter, two legs.
+   *  (cx, cy) is the middle of the shirt; s scales it (s = 1: about 70 units tall, 36 wide). Exactly ONE <circle class="kid">. */
+  function kidSvg(cx, cy, p, s) {
+    s = s || 1;
+    var f = function (v) { return +(v * s).toFixed(1); }, x = function (d) { return +(cx + d * s).toFixed(1); }, y = function (d) { return +(cy + d * s).toFixed(1); };
+    return '<g class="friend">' +
+      '<path d="M' + x(-6) + ',' + y(24) + ' L' + x(-7) + ',' + y(36) + ' M' + x(6) + ',' + y(24) + ' L' + x(7) + ',' + y(36) + '" stroke="#1e293b" stroke-width="' + f(4) + '" stroke-linecap="round"/>' +
+      '<rect x="' + x(-17) + '" y="' + y(-6) + '" width="' + f(34) + '" height="' + f(32) + '" rx="' + f(10) + '" fill="' + FRIEND[p] + '" stroke="#1e293b" stroke-width="' + f(2.5) + '"/>' +
+      '<circle class="kid" cx="' + cx + '" cy="' + y(-20) + '" r="' + f(13) + '" fill="#fcd9b6" stroke="#1e293b" stroke-width="' + f(2.5) + '"/>' +
+      '<path d="M' + x(-13.5) + ',' + y(-22) + ' A' + f(13.5) + ',' + f(13.5) + ' 0 0 1 ' + x(13.5) + ',' + y(-22) + ' Z" fill="' + HAIR[p] + '"/>' +
+      '<circle cx="' + x(-4.5) + '" cy="' + y(-18) + '" r="' + f(1.9) + '" fill="#1e293b"/><circle cx="' + x(4.5) + '" cy="' + y(-18) + '" r="' + f(1.9) + '" fill="#1e293b"/>' +
+      '<path d="M' + x(-5) + ',' + y(-13) + ' Q' + cx + ',' + y(-8) + ' ' + x(5) + ',' + y(-13) + '" fill="none" stroke="#1e293b" stroke-width="' + f(2) + '" stroke-linecap="round"/>' +
+      '<text x="' + cx + '" y="' + y(17) + '" text-anchor="middle" font-size="' + Math.max(18, Math.round(20 * s)) + '" font-weight="800" fill="#1e293b">' + LETTER[p] + '</text></g>';
+  }
+
   var model = {
+    FRIEND: FRIEND,
+    LETTER: LETTER,
+    kidSvg: kidSvg,
     DENS: [2, 3, 4, 5, 6, 8],
     CAKES: [1, 2, 3, 4],
     FRIENDS: [2, 3, 4, 5],
@@ -45,8 +67,6 @@
     sameDenBigger: function (a, b) { return a === b ? 'same' : (a > b ? 'a' : 'b'); }
   };
 
-  var FRIEND = ['#f59e0b', '#38bdf8', '#a78bfa', '#4ade80', '#f472b6'];
-  var LETTER = ['A', 'B', 'C', 'D', 'E'];
 
   function fractionLab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
@@ -146,7 +166,7 @@
     function drawShare() {
       var a = st.cakes, b = st.friends, sh = model.share(a, b), c, p;
       S.clear(shareSvg);
-      shareSvg.setAttribute('viewBox', '0 0 640 ' + (Math.max(a * 52, b * 56) + 16));
+      shareSvg.setAttribute('viewBox', '0 0 640 ' + (Math.max(a * 52, b * 60) + 16));
       for (c = 0; c < a; c++) {
         var y = 14 + c * 52;
         for (p = 0; p < (st.step === 0 ? 1 : b); p++) {
@@ -157,10 +177,9 @@
       }
       /* the friends, each with the pieces they got */
       for (p = 0; p < b; p++) {
-        var fy = 18 + p * 56;
-        shareSvg.appendChild(el('circle', { cx: 470, cy: fy + 18, r: 18, fill: FRIEND[p], stroke: C.ink, 'stroke-width': 2.5 }));
-        shareSvg.appendChild(el('text', { x: 470, y: fy + 25, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: C.ink, text: LETTER[p] }));
-        if (st.step === 2) shareSvg.appendChild(el('text', { x: 500, y: fy + 26, 'font-size': 22, 'font-weight': 800, fill: C.ink, text: '= ' + sh.each.text }));
+        var fy = 4 + p * 60;
+        var who = el('g'); who.innerHTML = kidSvg(470, fy + 30, p, 0.8); shareSvg.appendChild(who);
+        if (st.step === 2) shareSvg.appendChild(el('text', { x: 500, y: fy + 38, 'font-size': 22, 'font-weight': 800, fill: C.ink, text: '= ' + sh.each.text }));   // next to the child's shirt
       }
       KL.ui.clear(stepBtn).appendChild(bi(st.step === 0 ? { vi: 'Cắt mỗi bánh thành ' + b + ' phần', en: 'Cut each cake into ' + b } :
         st.step === 1 ? { vi: 'Chia cho các bạn', en: 'Give out the pieces' } : { vi: 'Làm lại', en: 'Start again' }));

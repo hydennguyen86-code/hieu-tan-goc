@@ -8,7 +8,7 @@ const fs = require('fs');
 const ROOT = path.join(__dirname, '..', '..');
 
 function requirePlaywright() {
-  const tries = ['playwright', process.env.PLAYWRIGHT_PATH, '/opt/npm-tools/node_modules/playwright'].filter(Boolean);
+  const tries = ['playwright', process.env.PLAYWRIGHT_PATH, '/opt/npm-tools/node_modules/playwright', 'playwright-core'].filter(Boolean);
   for (const t of tries) { try { return require(t); } catch (e) { /* next */ } }
   throw new Error('Playwright not found. Run "npm i -D playwright" or set PLAYWRIGHT_PATH.');
 }
@@ -25,7 +25,8 @@ const VIEWPORTS = { desktop: { width: 1280, height: 800 }, phone: { width: 390, 
  *  page errors and failed LOCAL requests (network failures to phet/youtube are expected offline and ignored). */
 async function open(opts) {
   opts = opts || {};
-  const browser = await browserType().launch();
+  // CHROME_PATH: drive an installed Chrome with playwright-core (no downloaded browsers needed)
+  const browser = await browserType().launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const context = await browser.newContext({
     viewport: VIEWPORTS[opts.viewport || 'desktop'], acceptDownloads: true, ...opts.context
   });
