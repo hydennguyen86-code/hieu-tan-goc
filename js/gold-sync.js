@@ -98,7 +98,7 @@
           var progress = target ? medals.length + '/' + target : String(medals.length);
           var state = medals.length ? '' : (active ? ' · Có học' : ' · Chưa có hoạt động được gửi');
           var stateEn = medals.length ? '' : (active ? ' · Studied' : ' · No activity received');
-          card.appendChild(labels(progress + ' Vàng' + state, progress + ' Gold' + stateEn, 'p'));
+          card.appendChild(labels(progress + ' Cúp Vàng' + state, progress + ' gold cups' + stateEn, 'p'));
           if (medals.length) card.appendChild(h('ul', null, medals.map(function (lessonId) {
             return h('li', null, KL.nodes[lessonId] ? bi(KL.nodes[lessonId].title) : lessonId);
           })));
