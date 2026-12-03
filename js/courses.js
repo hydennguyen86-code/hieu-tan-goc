@@ -38,26 +38,27 @@
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 4', en: 'Grade 4 maths' },
       chapters: [
+        { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-expressions'] },
         { title: { vi: 'Góc và đơn vị đo góc', en: 'Angles' }, ids: ['m4-angles'] },
-        { title: { vi: 'Số có nhiều chữ số', en: 'Large numbers' }, ids: ['m4-big-numbers'] },
+        { title: { vi: 'Số có nhiều chữ số', en: 'Large numbers' }, ids: ['m4-big-numbers', 'm4-compare-round'] },
         { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions'] }
       ] },
     { id: 'khoahoc4', grade: 4, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 4', en: 'Grade 4 science' },
       chapters: [
-        { title: { vi: 'Chất: nước và không khí', en: 'Matter: water and air' }, ids: ['s4-water', 's4-air'] }
+        { title: { vi: 'Chất: nước và không khí', en: 'Matter: water and air' }, ids: ['s4-water', 's4-water-cycle', 's4-air', 's4-wind'] }
       ] },
     { id: 'toan8', grade: 8, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 8', en: 'Grade 8 maths' },
       chapters: [
-        { title: { vi: 'Chương I · Đa thức', en: 'Chapter I · Polynomials' }, ids: ['m8-polynomials'] },
-        { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities'] }
+        { title: { vi: 'Chương I · Đa thức', en: 'Chapter I · Polynomials' }, ids: ['m8-polynomials', 'm8-poly-ops'] },
+        { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities', 'm8-cubes'] }
       ] },
     { id: 'khtn8', grade: 8, subjects: ['physics', 'chemistry'], color: '#0d9488', soft: '#ccfbf1', icon: 'physics',
       title: { vi: 'Khoa học tự nhiên', en: 'Science' }, full: { vi: 'Khoa học tự nhiên 8', en: 'Grade 8 science' },
       chapters: [
-        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions'] },
-        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density'] }
+        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-mole'] },
+        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure'] }
       ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },

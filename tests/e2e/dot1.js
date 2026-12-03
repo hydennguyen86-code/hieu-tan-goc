@@ -1,4 +1,4 @@
-/* Đợt 1 lớp 4 + lớp 8 in the real UI (file://), on a phone. A FAKE grade-4 and a FAKE grade-8 learner are created through
+/* Đợt 1 + đợt 2, lớp 4 + lớp 8, in the real UI (file://), on a phone. A FAKE grade-4 and a FAKE grade-8 learner are created through
  * the form and walk every new lesson through all 7 steps (one wrong answer first in each step that has questions).
  * Checks per step: no horizontal scroll, Vietnamese labels inside pictures readable on the phone, no console errors.
  * No real child data is used or written.
@@ -13,8 +13,10 @@ async function check(cond, msg) { if (!cond) throw new Error(msg); }
 
 // grade, learner name, lessons in an order that respects prerequisites, smallest readable label (px) on a 390 phone
 const RUNS = [
-  [4, 'Be Thu Lop 4', ['m4-angles', 'm4-big-numbers', 's4-water', 's4-air'], 14, '4/p3'],
-  [8, 'Be Thu Lop 8', ['m8-polynomials', 'm8-identities', 'c8-reactions', 'p8-density'], 12, '8/p7']
+  [4, 'Be Thu Lop 4', ['m4-angles', 'm4-big-numbers', 's4-water', 's4-air',                     // đợt 1
+    'm4-expressions', 'm4-compare-round', 's4-water-cycle', 's4-wind'], 14, '4/p3'],              // đợt 2
+  [8, 'Be Thu Lop 8', ['m8-polynomials', 'm8-identities', 'c8-reactions', 'p8-density',           // đợt 1
+    'm8-poly-ops', 'm8-cubes', 'c8-mole', 'p8-pressure'], 12, '8/p7']                              // đợt 2
 ];
 
 (async () => {
