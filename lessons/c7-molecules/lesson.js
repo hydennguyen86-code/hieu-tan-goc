@@ -8,9 +8,6 @@
   var INK = '#1e293b', TEAL = '#0f766e', ORANGE = '#c2410c', MUTED = '#64748b', PURPLE = '#7c3aed', BLUE = '#2563eb', RED = '#dc2626';
 
   /* ---------- small SVG string helpers ---------- */
-  function box(x, y, w, h, fill, stroke) {
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
-  }
   function polar(cx, cy, r, deg) { var a = deg * Math.PI / 180; return { x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }; }
   function eDot(x, y, style) {
     if (style === 0) return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="' + TEAL + '"/>';
@@ -62,14 +59,14 @@
     T(130, 240, 'H₂O: mỗi O–H một cặp', 'H2O: one pair per O-H', { size: 16, weight: 800, fill: INK }) +
     T(370, 240, 'O₂: hai cặp', 'O2: two pairs', { size: 16, weight: 800, fill: INK }) +
     T(600, 240, 'N₂: ba cặp', 'N2: three pairs', { size: 16, weight: 800, fill: INK }) +
-    T(360, 284, 'Đếm cho mỗi O, N: electron không dùng chung + electron trong các cặp chung = 8', 'Count for each O or N: unshared electrons + electrons in the shared pairs = 8', { size: 15, fill: MUTED, weight: 700 }) +
+    T(360, 284, 'Đếm cho mỗi O, N: electron không dùng chung + electron trong các cặp chung = 8', 'Count for each O or N: unshared electrons + electrons in the shared pairs = 8', { size: 16, fill: MUTED, weight: 700 }) +
     '</svg>';
 
   /* Figure 2 (why): ionic lattice versus separate molecules */
   var lattice = '';
   for (var row = 0; row < 4; row++) for (var col = 0; col < 7; col++) {
     var x = 40 + col * 44, y = 84 + row * 44, plus = (row + col) % 2 === 0;
-    lattice += plus ? '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="15" font-weight="800" fill="' + PURPLE + '">+</text>'
+    lattice += plus ? '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + PURPLE + '">+</text>'
       : '<circle cx="' + x + '" cy="' + y + '" r="18" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#14532d">−</text>';
   }
   function water(x, y, rot) {
@@ -77,52 +74,274 @@
     return '<circle cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
       '<circle cx="' + b.x.toFixed(1) + '" cy="' + b.y.toFixed(1) + '" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
       '<circle cx="' + x + '" cy="' + y + '" r="18" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' +
-      '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">O</text>';
+      '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#7f1d1d">O</text>';
   }
   var figLattice = '<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="720" height="320" fill="#f8fafc"/>' +
     T(172, 30, 'Muối ăn rắn: một mạng ion', 'Solid salt: one lattice of ions', { size: 17, weight: 800, fill: INK }) +
     lattice +
-    T(172, 254, 'Mỗi ion bị nhiều ion trái dấu xung quanh hút', 'Each ion is pulled by many opposite neighbours', { size: 15, fill: INK }) +
-    T(172, 292, 'NaCl chỉ cho biết tỉ lệ Na⁺ : Cl⁻ = 1 : 1', 'NaCl only tells the ratio Na+ : Cl- = 1 : 1', { size: 15, fill: PURPLE, weight: 700 }) +
+    T(172, 254, 'Mỗi ion bị nhiều ion trái dấu hút', 'Each ion is pulled by many opposite ions', { size: 16, fill: INK }) +
+    T(172, 292, 'NaCl chỉ cho biết tỉ lệ Na⁺ : Cl⁻ = 1 : 1', 'NaCl only tells the ratio Na+ : Cl- = 1 : 1', { size: 16, fill: PURPLE, weight: 700 }) +
     '<line x1="356" y1="20" x2="356" y2="300" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6"/>' +
     T(540, 30, 'Nước: từng phân tử riêng', 'Water: separate molecules', { size: 17, weight: 800, fill: INK }) +
     water(430, 100, 0) + water(530, 86, 40) + water(640, 112, -30) + water(470, 186, 160) + water(600, 196, 80) +
-    T(540, 254, 'Trong phân tử: liên kết mạnh', 'Inside a molecule: strong bonds', { size: 15, fill: INK }) +
-    T(540, 292, 'Giữa các phân tử: chỉ hút nhau yếu', 'Between molecules: only weak pulls', { size: 15, fill: RED, weight: 700 }) +
+    T(540, 254, 'Trong phân tử: liên kết mạnh', 'Inside a molecule: strong bonds', { size: 16, fill: INK }) +
+    T(540, 292, 'Giữa các phân tử: chỉ hút nhau yếu', 'Between molecules: only weak pulls', { size: 16, fill: RED, weight: 700 }) +
     '</svg>';
 
-  /* Figure 3 (summary): the whole lesson in one picture */
-  var figMap = '<svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="760" height="500" fill="#f8fafc"/>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,104 L380,160"/><path d="M380,262 L190,318"/><path d="M380,262 L570,318"/><path d="M220,212 L196,212"/><path d="M540,212 L564,212"/></g>' +
-    box(200, 14, 360, 90, '#ffffff', MUTED) +
-    T(380, 44, 'Từ bài trước: số electron lớp ngoài cùng', 'From last lesson: outer-shell electrons', { size: 16, weight: 800, fill: INK }) +
-    T(380, 80, '= số thứ tự nhóm A (Na: 1, Cl: 7, O: 6)', '= group A number (Na: 1, Cl: 7, O: 6)', { size: 15, fill: INK }) +
-    box(220, 160, 320, 102, '#ccfbf1', '#0d9488') +
-    T(380, 192, 'LIÊN KẾT HOÁ HỌC', 'CHEMICAL BOND', { size: 21, weight: 800, fill: '#134e4a' }) +
-    T(380, 236, 'để lớp ngoài cùng bền như khí hiếm', 'to get a noble-gas-like outer shell', { size: 15, fill: INK }) +
-    box(10, 160, 186, 102, '#ffffff', MUTED) +
-    T(103, 192, 'Khí hiếm', 'Noble gases', { size: 17, weight: 800, fill: INK }) +
-    T(103, 230, 'đã có 8 e (He: 2)', 'already 8 e (He: 2)', { size: 15, fill: INK }) +
-    box(564, 160, 186, 102, '#ffffff', MUTED) +
-    T(657, 192, 'Phân tử', 'Molecule', { size: 17, weight: 800, fill: INK }) +
-    T(657, 230, 'khối lượng = tổng', 'mass = sum of atoms', { size: 15, fill: INK }) +
-    box(10, 318, 360, 170, '#ede9fe', PURPLE) +
-    T(190, 348, 'Liên kết ion', 'Ionic bond', { size: 19, weight: 800, fill: '#4c1d95' }) +
-    T(190, 386, 'kim loại CHO e, phi kim NHẬN e', 'metal GIVES e, non-metal TAKES e', { size: 15, fill: INK }) +
-    T(190, 422, 'ion trái dấu hút nhau: NaCl, MgO', 'opposite ions attract: NaCl, MgO', { size: 15, fill: INK }) +
-    T(190, 458, 'mạng ion, rắn, khó nóng chảy', 'ion lattice, solid, hard to melt', { size: 15, fill: INK }) +
-    box(390, 318, 360, 170, '#fef9c3', '#ca8a04') +
-    T(570, 348, 'Liên kết cộng hoá trị', 'Covalent bond', { size: 19, weight: 800, fill: '#713f12' }) +
-    T(570, 386, 'phi kim + phi kim DÙNG CHUNG cặp e', 'non-metals SHARE electron pairs', { size: 15, fill: INK }) +
-    T(570, 422, 'H₂, Cl₂, H₂O, NH₃: 1 cặp; O₂: 2; N₂: 3', 'H2, Cl2, H2O, NH3: 1 pair; O2: 2; N2: 3', { size: 15, fill: INK }) +
-    T(570, 458, 'thường nóng chảy ở nhiệt độ thấp', 'usually a low melting point', { size: 15, fill: INK }) +
-    '</svg>';
+  /* ---------- Picture-first kit (SPEC §21). KL.svg.t draws the English line under the Vietnamese one: leave room. ---------- */
+  var GREY = '#94a3b8', GREEN = '#15803d';
+  function pic(inner, h) {
+    h = h || 220;
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  }
+  function arrow(x1, y1, x2, y2, color, w) {
+    var a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 12 * Math.cos(a - 0.5), hy = y2 - 12 * Math.sin(a - 0.5), kx = x2 - 12 * Math.cos(a + 0.5), ky = y2 - 12 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) +
+      '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  /* curved arrow (quadratic, control point qx,qy) */
+  function curve(x1, y1, qx, qy, x2, y2, color) {
+    var a = Math.atan2(y2 - qy, x2 - qx), hx = x2 - 12 * Math.cos(a - 0.5), hy = y2 - 12 * Math.sin(a - 0.5), kx = x2 - 12 * Math.cos(a + 0.5), ky = y2 - 12 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' Q' + qx + ',' + qy + ' ' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) +
+      '" fill="none" stroke="' + color + '" stroke-width="3.5" stroke-dasharray="0" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function lab(x, y, vi, en, color, size) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK }); }
+  /* Bohr-style atom with every shell. st: 0 = green dots, 1 = orange crosses (same code as the bonding bench).
+     o.alien = how many electrons of the OTHER style sit in the outer shell; o.hi = colour of the outer ring; o.ghost = an emptied shell. */
+  var lastAlien = null;
+  function atomB(cx, cy, shells, label, o) {
+    o = o || {};
+    var r0 = o.r0 || 24, gap = o.gap || 14, st = o.st || 0, s = '';
+    if (o.ghost) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r0 + shells.length * gap) + '" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 6"/>';
+    shells.forEach(function (k, i) {
+      var r = r0 + i * gap, last = i === shells.length - 1;
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + (last && o.hi ? o.hi : GREY) + '" stroke-width="' + (last && o.hi ? 3.5 : 2) + '" stroke-dasharray="5 4"/>';
+      for (var j = 0; j < k; j++) {
+        var a = (o.rot || -90) * Math.PI / 180 + j / k * Math.PI * 2 + i * 0.35, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+        var other = last && j >= k - (o.alien || 0);
+        if (other) lastAlien = { x: x, y: y };
+        s += eDot(x, y, other ? 1 - st : st);
+      }
+    });
+    return s + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (o.nr || 17) + '" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' +
+      T(cx, cy + 6, label, label, { size: 16, weight: 800, fill: '#7f1d1d' });
+  }
+  /* coloured ball for ball-and-stick pictures */
+  var BALL = { H: ['#f1f5f9', '#475569'], O: ['#fecaca', RED], N: ['#bfdbfe', BLUE], C: ['#cbd5e1', INK], Cl: ['#bbf7d0', GREEN], Na: ['#ddd6fe', PURPLE] };
+  function ball(x, y, r, sym, txt) {
+    var c = BALL[sym];
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="2.5"/>' +
+      (txt ? T(x.toFixed(1), (y + 6).toFixed(1), sym, sym, { size: 16, weight: 800, fill: c[1] }) : '');
+  }
+  function waterBalls(x, y, R, rH, txt) {
+    var d = R + rH * 0.6, a = polar(x, y, d, 217.75), b = polar(x, y, d, 322.25);
+    return ball(a.x, a.y, rH, 'H', txt) + ball(b.x, b.y, rH, 'H', txt) + ball(x, y, R, 'O', txt);
+  }
+  /* small shared-pair icon */
+  function pairIcon(x, y) {
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="18" ry="13" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>' + eDot(x - 6, y, 0) + eDot(x + 6, y, 1);
+  }
+  function thermo(x, top, level, color) {
+    return '<rect x="' + (x - 9) + '" y="' + top + '" width="18" height="118" rx="9" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="' + (x - 4) + '" y="' + level + '" width="8" height="' + (top + 124 - level) + '" fill="' + color + '"/>' +
+      '<circle cx="' + x + '" cy="' + (top + 128) + '" r="15" fill="' + color + '" stroke="' + INK + '" stroke-width="2.5"/>';
+  }
+  function miniLattice(x0, y0, cols, rows, step) {
+    var s = '';
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var x = x0 + c * step, y = y0 + r * step;
+      s += (r + c) % 2 === 0 ? '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2"/>'
+        : '<circle cx="' + x + '" cy="' + y + '" r="14" fill="#bbf7d0" stroke="' + GREEN + '" stroke-width="2"/>';
+    }
+    return s;
+  }
+  function sugarBlob(x, y) {
+    return '<path d="M' + (x - 16) + ',' + y + ' L' + (x + 16) + ',' + y + ' M' + x + ',' + (y - 16) + ' L' + x + ',' + (y + 16) + '" stroke="' + INK + '" stroke-width="6"/>' +
+      ball(x - 16, y, 10, 'C') + ball(x + 16, y, 10, 'C') + ball(x, y - 16, 9, 'O') + ball(x, y + 16, 7, 'H');
+  }
+
+  /* ---- why: chain 1 (giving and taking) ---- */
+  var picNoble = pic(
+    atomB(70, 92, [2], 'He', { r0: 26, st: 0, hi: '#16a34a', nr: 15 }) +
+    atomB(192, 92, [2, 8], 'Ne', { r0: 24, gap: 14, st: 0, hi: '#16a34a', nr: 15 }) +
+    atomB(320, 92, [2, 8, 8], 'Ar', { r0: 22, gap: 14, st: 0, hi: '#16a34a', nr: 15 }) +
+    lab(70, 168, '(2)', '(2)') + lab(192, 168, '(2, 8)', '(2, 8)') + lab(320, 168, '(2, 8, 8)', '(2, 8, 8)') +
+    lab(200, 204, 'Lớp ngoài đã đủ: rất bền', 'Outer shell full: very stable', '#15803d'), 236);
+
+  var picNaCl = pic(
+    atomB(100, 86, [2, 8, 1], '11+', { st: 1, hi: ORANGE }) +
+    atomB(300, 86, [2, 8, 7], '17+', { st: 0, hi: TEAL }) +
+    lab(100, 168, 'Na (2, 8, 1)', 'Na (2, 8, 1)') + lab(300, 168, 'Cl (2, 8, 7)', 'Cl (2, 8, 7)') +
+    lab(100, 198, 'dư 1 electron', '1 extra electron', ORANGE, 17) + lab(300, 198, 'thiếu 1 electron', '1 electron short', TEAL, 17), 230);
+
+  var picGive = (function () {
+    var cl = atomB(306, 104, [2, 8, 8], '17+', { st: 0, hi: TEAL, alien: 1, rot: -150 }), al = lastAlien;
+    return pic(
+      atomB(94, 104, [2, 8], '11+', { st: 1, hi: ORANGE, ghost: true }) + cl +
+      curve(94, 50, 190, -20, al.x - 10, al.y - 12, ORANGE) + eDot(178, 20, 1) +
+      lab(94, 184, 'Na⁺ (2, 8)', 'Na⁺ (2, 8)', PURPLE) + lab(306, 184, 'Cl⁻ (2, 8, 8)', 'Cl⁻ (2, 8, 8)', GREEN) +
+      lab(94, 210, 'giống neon', 'like neon', INK, 17) + lab(306, 210, 'giống argon', 'like argon', INK, 17), 238);
+  })();
+
+  function chargeSide(x0, sym, p, e, fill, stroke, vi, en) {
+    return '<circle cx="' + (x0 + 26) + '" cy="' + 44 + '" r="14" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' + T(x0 + 26, 51, '+', '+', { size: 20, weight: 800, fill: RED }) +
+      T(x0 + 50, 50, p + ' proton', p + ' protons', { size: 18, weight: 700, fill: INK, anchor: 'start' }) +
+      '<circle cx="' + (x0 + 26) + '" cy="' + 100 + '" r="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' + T(x0 + 26, 107, '−', '−', { size: 20, weight: 800, fill: BLUE }) +
+      T(x0 + 50, 106, e + ' electron', e + ' electrons', { size: 18, weight: 700, fill: INK, anchor: 'start' }) +
+      '<rect x="' + (x0 + 46) + '" y="142" width="108" height="48" rx="24" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+      T(x0 + 100, 175, sym, sym, { size: 26, weight: 800, fill: stroke }) + lab(x0 + 100, 216, vi, en, stroke, 17);
+  }
+  var picCharge = pic(
+    chargeSide(0, 'Na⁺', 11, 10, '#ede9fe', PURPLE, 'ion dương', 'positive ion') +
+    '<line x1="200" y1="20" x2="200" y2="226" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6"/>' +
+    chargeSide(200, 'Cl⁻', 17, 18, '#dcfce7', GREEN, 'ion âm', 'negative ion'), 244);
+
+  var picAttract = pic(
+    '<circle cx="112" cy="96" r="28" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' + T(112, 104, 'Na⁺', 'Na⁺', { size: 22, weight: 800, fill: PURPLE }) +
+    '<circle cx="290" cy="96" r="40" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' + T(290, 104, 'Cl⁻', 'Cl⁻', { size: 24, weight: 800, fill: GREEN }) +
+    arrow(148, 96, 192, 96, RED) + arrow(244, 96, 204, 96, RED) +
+    lab(198, 50, 'hút nhau', 'attract', RED) +
+    lab(112, 160, 'kim loại: cho e', 'metal: gives e', PURPLE, 17) + lab(290, 160, 'phi kim: nhận e', 'non-metal: takes e', GREEN, 17) +
+    lab(200, 206, '= liên kết ion', '= ionic bond', INK, 20), 236);
+
+  /* ---- why: chain 2 (sharing) ---- */
+  var picClTwo = pic(
+    mol([{ x: 100, y: 88, r: 54, sym: 'Cl', st: 0, lone: 7 }], []) + mol([{ x: 300, y: 88, r: 54, sym: 'Cl', st: 1, lone: 7 }], []) +
+    T(200, 100, '?', '?', { size: 36, weight: 800, fill: MUTED }) +
+    lab(100, 170, '7 e: thiếu 1', '7 e: 1 short') + lab(300, 170, '7 e: thiếu 1', '7 e: 1 short') +
+    lab(200, 212, 'Không bên nào chịu cho', 'Neither will give one', MUTED, 17), 240);
+
+  var picClShare = pic(
+    mol([{ x: 154, y: 88, r: 54, sym: 'Cl', st: 0, lone: 6 }, { x: 246, y: 88, r: 54, sym: 'Cl', st: 1, lone: 6 }], [{ a: 0, b: 1, n: 1 }]) +
+    arrow(200, 166, 200, 118, '#ca8a04') +
+    lab(200, 190, '1 cặp electron dùng chung', '1 shared electron pair', '#a16207'), 222);
+
+  var picClCount = pic(
+    mol([{ x: 154, y: 84, r: 54, sym: 'Cl', st: 0, lone: 6 }, { x: 246, y: 84, r: 54, sym: 'Cl', st: 1, lone: 6 }], [{ a: 0, b: 1, n: 1 }]) +
+    '<circle cx="154" cy="84" r="60" fill="none" stroke="' + TEAL + '" stroke-width="3" stroke-dasharray="8 5"/>' +
+    lab(100, 172, '6 + 2 = 8', '6 + 2 = 8', TEAL, 20) + lab(300, 172, 'hoặc 7 + 1 = 8', 'or 7 + 1 = 8', ORANGE, 18) +
+    lab(200, 214, 'Cặp chung tính cho cả hai', 'The pair counts for both', INK, 17), 240);
+
+  var picPull = pic(
+    lab(200, 28, 'phi kim + phi kim', 'non-metal + non-metal', MUTED, 17) +
+    '<circle cx="80" cy="110" r="30" fill="#fecaca" stroke="' + RED + '" stroke-width="3"/>' + T(80, 117, '17+', '17+', { size: 18, weight: 800, fill: '#7f1d1d' }) +
+    '<circle cx="320" cy="110" r="30" fill="#fecaca" stroke="' + RED + '" stroke-width="3"/>' + T(320, 117, '17+', '17+', { size: 18, weight: 800, fill: '#7f1d1d' }) +
+    pairIcon(200, 110) + arrow(116, 110, 170, 110, RED) + arrow(284, 110, 230, 110, RED) +
+    lab(143, 72, 'hút', 'pulls', RED, 17) + lab(257, 72, 'hút', 'pulls', RED, 17) +
+    lab(80, 166, 'hạt nhân Cl', 'Cl nucleus', MUTED, 16) + lab(320, 166, 'hạt nhân Cl', 'Cl nucleus', MUTED, 16) +
+    lab(200, 206, 'Liên kết cộng hoá trị', 'Covalent bond', INK, 20), 236);
+
+  function needRow(y, sym, vi, en, n, f) {
+    var s = ball(40, y, 22, sym, true) + T(72, y - 2, vi, en, { size: 18, weight: 700, fill: INK, anchor: 'start' }) + arrow(196, y, 222, y, MUTED, 3);
+    for (var i = 0; i < n; i++) s += pairIcon(248 + i * 40, y);
+    return s + T(370, y + 7, f, f, { size: 20, weight: 800, fill: INK });
+  }
+  var picHowMany = pic(
+    needRow(56, 'O', '6 e: thiếu 2', '6 e: 2 short', 2, 'O₂') +
+    needRow(132, 'N', '5 e: thiếu 3', '5 e: 3 short', 3, 'N₂') +
+    lab(200, 200, 'Thiếu mấy, góp mấy cặp', 'Short by n: share n pairs', '#a16207'), 230);
+
+  /* ---- why: molecules and substances ---- */
+  var picMolecule = pic(
+    '<path d="M44,56 L56,172 L132,172 L144,56" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+    '<path d="M50,96 L138,96 L132,172 L56,172 Z" fill="#bfdbfe" opacity="0.8"/>' +
+    '<circle cx="94" cy="132" r="18" fill="none" stroke="' + INK + '" stroke-width="2.5"/>' +
+    '<path d="M108,120 L232,80 M108,144 L232,140" stroke="' + GREY + '" stroke-width="2" stroke-dasharray="5 5"/>' +
+    '<circle cx="296" cy="104" r="72" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+    waterBalls(296, 98, 28, 18, true) +
+    lab(200, 206, '1 phân tử nước = 2 H + 1 O', '1 water molecule = 2 H + 1 O'), 236);
+
+  function pairOf(x, y, r, sym) { return ball(x - r * 0.85, y, r, sym) + ball(x + r * 0.85, y, r, sym); }
+  var picKinds = pic(
+    '<rect x="10" y="10" width="184" height="244" rx="14" fill="#fff" stroke="' + TEAL + '" stroke-width="2.5"/>' +
+    '<rect x="206" y="10" width="184" height="244" rx="14" fill="#fff" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
+    lab(102, 36, 'Đơn chất', 'Elementary substance', TEAL, 19) + lab(298, 36, 'Hợp chất', 'Compound', ORANGE, 19) +
+    pairOf(58, 92, 10, 'H') + pairOf(146, 92, 13, 'O') + pairOf(58, 160, 13, 'N') + pairOf(146, 160, 14, 'Cl') +
+    lab(58, 130, 'H₂', 'H₂', INK, 17) + lab(146, 130, 'O₂', 'O₂', INK, 17) + lab(58, 198, 'N₂', 'N₂', INK, 17) + lab(146, 198, 'Cl₂', 'Cl₂', INK, 17) +
+    waterBalls(254, 86, 13, 9) +
+    ball(320, 92, 12, 'O') + ball(364, 92, 12, 'O') + ball(342, 92, 13, 'C') +
+    (function () { var p = [-30, -150, -90].map(function (d) { return polar(254, 158, 19, d); }); return p.map(function (q) { return ball(q.x, q.y, 9, 'H'); }).join('') + ball(254, 158, 14, 'N'); })() +
+    ball(326, 152, 8, 'Na') + ball(352, 152, 12, 'Cl') + ball(326, 176, 12, 'Cl') + ball(352, 176, 8, 'Na') +
+    lab(254, 130, 'H₂O', 'H₂O', INK, 17) + lab(342, 130, 'CO₂', 'CO₂', INK, 17) + lab(254, 206, 'NH₃', 'NH₃', INK, 17) + lab(339, 206, 'NaCl', 'NaCl', INK, 16) +
+    lab(102, 230, '1 nguyên tố', '1 element', TEAL, 17) + lab(298, 230, 'từ 2 nguyên tố', '2 or more elements', ORANGE, 17), 262);
+
+  var picAtomsOnly = (function () {
+    var cu = '', he = '';
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) cu += '<circle cx="' + (64 + c * 28) + '" cy="' + (62 + r * 28) + '" r="13" fill="#fdba74" stroke="#9a3412" stroke-width="2"/>';
+    [[278, 56], [318, 70], [296, 96], [336, 104], [270, 112]].forEach(function (p) { he += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>'; });
+    return pic(
+      '<rect x="40" y="40" width="136" height="98" rx="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>' + cu +
+      '<ellipse cx="302" cy="84" rx="58" ry="56" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="2.5"/>' + he +
+      '<path d="M302,140 L296,148 L304,150 L300,158" fill="none" stroke="' + MUTED + '" stroke-width="2"/>' +
+      lab(108, 178, 'Kim loại: Cu, Fe', 'Metals: Cu, Fe', '#9a3412', 17) + lab(302, 178, 'Khí hiếm: He, Ne', 'Noble gases: He, Ne', BLUE, 17) +
+      lab(200, 222, 'Mỗi hạt là một nguyên tử', 'Each particle is one atom'), 252);
+  })();
+
+  var picMass = pic(
+    ball(140, 80, 30, 'O', true) + ball(260, 80, 30, 'O', true) + ball(200, 80, 27, 'C', true) +
+    lab(140, 140, '16', '16', RED, 20) + lab(200, 140, '12', '12', INK, 20) + lab(260, 140, '16', '16', RED, 20) +
+    lab(200, 190, 'CO₂ = 12 + 2 × 16 = 44 amu', 'CO₂ = 12 + 2 × 16 = 44 amu', TEAL, 22), 220);
+
+  /* ---- why: the hot-pan puzzle ---- */
+  var picSaltHot = pic(
+    miniLattice(44, 52, 5, 3, 32) +
+    thermo(270, 26, 34, RED) + T(292, 72, '≈ 800 °C', '≈ 800 °C', { size: 20, weight: 800, fill: RED, anchor: 'start' }) +
+    lab(108, 160, 'phải phá cả mạng ion', 'must break the whole lattice', PURPLE, 17) +
+    lab(200, 212, 'Muối ăn: rất khó nóng chảy', 'Salt: very hard to melt'), 240);
+
+  var picSugar = pic(
+    sugarBlob(70, 70) + sugarBlob(160, 70) + sugarBlob(110, 140) +
+    '<path d="M94,70 L136,70 M82,92 L98,120 M150,92 L130,120" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="2 5"/>' +
+    arrow(186, 70, 220, 56, ORANGE, 3) +
+    thermo(270, 26, 104, ORANGE) + T(292, 120, '< 200 °C', '< 200 °C', { size: 20, weight: 800, fill: ORANGE, anchor: 'start' }) +
+    lab(110, 190, 'trong: bền; giữa: hút yếu', 'inside: strong; between: weak', INK, 17) +
+    lab(290, 200, 'đường đã chảy', 'sugar melts', ORANGE, 17), 230);
+
+  var picConduct = pic(
+    '<path d="M110,92 L118,196 L282,196 L290,92" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+    '<path d="M113,124 L287,124 L282,196 L118,196 Z" fill="#bfdbfe" opacity="0.8"/>' +
+    '<path d="M140,52 L140,176 M260,52 L260,176" stroke="#475569" stroke-width="6"/>' +
+    '<path d="M140,52 L140,34 L158,34 M210,34 L218,34 M246,34 L260,34 L260,52" fill="none" stroke="' + INK + '" stroke-width="2.5"/>' +
+    '<rect x="158" y="22" width="46" height="24" rx="5" fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5"/><rect x="204" y="28" width="6" height="12" fill="' + INK + '"/>' +
+    '<circle cx="232" cy="34" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>' +
+    '<path d="M232,15 L232,7 M246,22 L253,15 M218,22 L211,15" stroke="#ca8a04" stroke-width="3" stroke-linecap="round"/>' +
+    T(190, 154, '+', '+', { size: 20, weight: 800, fill: PURPLE }) + T(212, 176, '−', '−', { size: 22, weight: 800, fill: GREEN }) +
+    T(170, 178, '−', '−', { size: 22, weight: 800, fill: GREEN }) + T(236, 150, '+', '+', { size: 20, weight: 800, fill: PURPLE }) +
+    lab(200, 224, 'Nước muối dẫn được điện', 'Salt water conducts electricity'), 252);
+
+  /* ---- summary ---- */
+  var picKpSubst = pic(
+    pairOf(110, 66, 22, 'O') + lab(110, 136, 'đơn chất O₂', 'elementary substance O₂', TEAL) +
+    waterBalls(290, 62, 26, 16, true) + lab(290, 136, 'hợp chất H₂O', 'compound H₂O', ORANGE) +
+    lab(200, 200, 'H₂O = 1 + 1 + 16 = 18 amu', 'H₂O = 1 + 1 + 16 = 18 amu', INK, 20), 220);
+
+  var picMelt = pic(
+    lab(80, 30, 'Muối (ion)', 'Salt (ionic)', PURPLE) + lab(262, 30, 'Đường', 'Sugar', INK) +
+    miniLattice(50, 84, 3, 3, 30) + thermo(160, 40, 48, RED) + T(160, 212, '≈ 800 °C', '≈ 800 °C', { size: 20, weight: 800, fill: RED }) +
+    sugarBlob(262, 94) + sugarBlob(262, 154) + thermo(350, 40, 118, ORANGE) + T(345, 212, '< 200 °C', '< 200 °C', { size: 20, weight: 800, fill: ORANGE }), 228);
+
+  var mapPic = (function () {
+    function boxAt(x, y, inner, vi, en) {
+      return '<rect x="' + x + '" y="' + y + '" width="300" height="176" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' + inner + lab(x + 150, y + 146, vi, en, INK, 20);
+    }
+    var s = '<svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="480" rx="12" fill="#f8fafc"/>' +
+      '<g stroke="#94a3b8" stroke-width="4"><path d="M240,190 L200,206 M520,190 L560,206 M240,290 L200,276 M520,290 L560,276"/></g>';
+    s += boxAt(14, 14, atomB(164, 74, [2, 8], 'Ne', { r0: 26, gap: 20, st: 0, hi: '#16a34a', nr: 16 }), 'Khí hiếm: đã đủ 8', 'Noble gases: already 8');
+    s += boxAt(446, 14, '<circle cx="530" cy="76" r="24" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' + T(530, 83, 'Na⁺', 'Na⁺', { size: 18, weight: 800, fill: PURPLE }) +
+      '<circle cx="662" cy="76" r="34" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' + T(662, 84, 'Cl⁻', 'Cl⁻', { size: 20, weight: 800, fill: GREEN }) +
+      curve(546, 44, 596, 8, 640, 40, ORANGE) + eDot(596, 26, 1), 'Ion: cho và nhận e', 'Ionic: give and take e');
+    s += boxAt(14, 290, mol([{ x: 126, y: 346, r: 46, sym: 'Cl', st: 0, lone: 6 }, { x: 202, y: 346, r: 46, sym: 'Cl', st: 1, lone: 6 }], [{ a: 0, b: 1, n: 1 }]),
+      'Cộng hoá trị: dùng chung e', 'Covalent: share electrons');
+    s += boxAt(446, 290, waterBalls(560, 356, 30, 18, true) + T(660, 364, '18 amu', '18 amu', { size: 22, weight: 800, fill: TEAL }), 'Phân tử: khối lượng = tổng', 'Molecule: mass = sum');
+    s += '<rect x="150" y="196" width="460" height="88" rx="18" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="4"/>' +
+      T(380, 236, 'LIÊN KẾT HOÁ HỌC', 'CHEMICAL BOND', { size: 24, weight: 800, fill: '#134e4a' });
+    return s + '</svg>';
+  })();
 
   KL.registerLesson({
     id: 'c7-molecules',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Sodium cháy trong nước, chlorine là khí độc, vậy mà ghép lại thành muối ăn. Vì sao các nguyên tử lại liên kết với nhau?', en: 'Sodium burns in water and chlorine is a poison gas, yet together they make table salt. Why do atoms bond at all?' },
 
@@ -188,15 +407,21 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Con vừa thấy neon "từ chối" mọi kiểu ghép. Ngoài đời cũng vậy: các khí hiếm (helium, neon, argon) gần như không phản ứng với chất nào và tồn tại thành từng nguyên tử riêng lẻ. Còn hầu hết nguyên tố khác hiếm khi đứng một mình: chúng gắn với nguyên tử khác. Điểm chung của khí hiếm: lớp ngoài cùng có **8 electron** (helium chỉ có một lớp, chứa 2).', en: 'You just saw neon "refuse" every kind of joining. Real life agrees: the noble gases (helium, neon, argon) hardly react with anything and exist as single atoms. Most other elements are rarely found alone: they join other atoms. What noble gases share: an outer shell of **8 electrons** (helium has only one shell, holding 2).' } },
+          { type: 'text', text: { vi: 'Con vừa thấy neon "từ chối" mọi kiểu ghép. Ngoài đời cũng vậy: khí hiếm (helium, neon, argon) gần như không phản ứng, sống thành từng nguyên tử riêng. Hầu hết nguyên tố khác thì gắn với nguyên tử khác.', en: 'You just saw neon "refuse" every kind of joining. Real life agrees: noble gases (helium, neon, argon) hardly react and live as single atoms. Most other elements join other atoms.' } },
           { type: 'chain', title: { vi: 'Vì sao sodium và chlorine ghép với nhau?', en: 'Why do sodium and chlorine join?' }, items: [
-            { vi: 'Lớp ngoài cùng đủ 8 electron (hoặc 2 nếu chỉ có lớp thứ nhất) là cách sắp xếp rất bền. Bằng chứng: khí hiếm, những nguyên tử có sẵn cách xếp ấy, gần như không phản ứng.', en: 'An outer shell of 8 electrons (or 2 if there is only the first shell) is a very stable arrangement. Evidence: noble gases, the atoms that already have it, hardly react.' },
-            { vi: 'Sodium (2, 8, 1) có 1 electron lẻ loi ở lớp thứ ba. Chlorine (2, 8, 7) chỉ thiếu đúng 1 electron là đủ 8.', en: 'Sodium (2, 8, 1) has 1 lonely electron in its third shell. Chlorine (2, 8, 7) is exactly 1 electron short of 8.' },
-            { vi: 'Nếu sodium trao hẳn electron đó cho chlorine: sodium còn lại lớp (2, 8), giống neon; chlorine thành (2, 8, 8), giống argon. Trong muối rắn, mỗi ion còn bị nhiều ion trái dấu xung quanh hút chặt, nên cả mạng tinh thể mới bền.', en: 'If sodium hands that electron over to chlorine: sodium is left with (2, 8), like neon; chlorine becomes (2, 8, 8), like argon. In solid salt each ion is also gripped by many opposite neighbours, so the whole lattice is what is stable.' },
-            { vi: 'Nhưng số proton không đổi. Sodium còn 11 proton mà chỉ 10 electron, nên mang điện dương: ion **Na⁺**. Chlorine có 17 proton và 18 electron: ion **Cl⁻**.', en: 'But the proton numbers do not change. Sodium still has 11 protons but only 10 electrons, so it is positive: the ion **Na⁺**. Chlorine has 17 protons and 18 electrons: the ion **Cl⁻**.' },
-            { vi: 'Hai hạt mang điện trái dấu hút nhau rất mạnh. Lực hút đó chính là **liên kết ion**. Điển hình: kim loại (cho electron) với phi kim (nhận electron).', en: 'Particles with opposite charges attract strongly. That attraction is the **ionic bond**. Typical case: a metal (gives electrons) with a non-metal (takes electrons).' }
+            { svg: picNoble, alt: { vi: 'Ba nguyên tử khí hiếm: helium (2), neon (2, 8), argon (2, 8, 8). Lớp ngoài cùng của cả ba đều đã đủ.', en: 'Three noble gas atoms: helium (2), neon (2, 8), argon (2, 8, 8). The outer shell of each one is full.' },
+              text: { vi: 'Lớp ngoài cùng đủ 8 electron (chỉ một lớp thì 2) rất bền. Khí hiếm có sẵn nên hầu như không phản ứng.', en: 'An outer shell of 8 electrons (2 if there is only one shell) is very stable. Noble gases already have it, so they hardly react.' } },
+            { svg: picNaCl, alt: { vi: 'Nguyên tử sodium: 11 proton, các lớp 2, 8, 1. Nguyên tử chlorine: 17 proton, các lớp 2, 8, 7.', en: 'A sodium atom: 11 protons, shells 2, 8, 1. A chlorine atom: 17 protons, shells 2, 8, 7.' },
+              text: { vi: 'Sodium (2, 8, 1) có 1 electron lẻ loi ở lớp thứ ba. Chlorine (2, 8, 7) chỉ thiếu 1 electron là đủ 8.', en: 'Sodium (2, 8, 1) has 1 lonely electron in its third shell. Chlorine (2, 8, 7) is just 1 electron short of 8.' } },
+            { svg: picGive, alt: { vi: 'Electron lớp ngoài của sodium chuyển sang chlorine. Sodium còn hai lớp (2, 8), chlorine thành (2, 8, 8).', en: 'Sodium\'s outer electron moves over to chlorine. Sodium is left with two shells (2, 8); chlorine becomes (2, 8, 8).' },
+              text: { vi: 'Sodium trao hẳn electron đó cho chlorine. Sodium còn (2, 8), giống neon; chlorine thành (2, 8, 8), giống argon.', en: 'Sodium hands that electron over to chlorine. Sodium is left with (2, 8), like neon; chlorine becomes (2, 8, 8), like argon.' } },
+            { svg: picCharge, alt: { vi: 'Bên trái: 11 proton, 10 electron, thành ion dương Na⁺. Bên phải: 17 proton, 18 electron, thành ion âm Cl⁻.', en: 'Left: 11 protons and 10 electrons make the positive ion Na⁺. Right: 17 protons and 18 electrons make the negative ion Cl⁻.' },
+              text: { vi: 'Số proton không đổi. Sodium: 11 proton, 10 electron, thành ion dương **Na⁺**. Chlorine: 17 proton, 18 electron, thành ion âm **Cl⁻**.', en: 'The proton numbers do not change. Sodium: 11 protons, 10 electrons, so the positive ion **Na⁺**. Chlorine: 17 protons, 18 electrons, so the negative ion **Cl⁻**.' } },
+            { svg: picAttract, alt: { vi: 'Ion Na⁺ và ion Cl⁻ hút nhau. Kim loại cho electron, phi kim nhận electron: đó là liên kết ion.', en: 'The Na⁺ ion and the Cl⁻ ion attract. The metal gives electrons, the non-metal takes them: that is an ionic bond.' },
+              text: { vi: 'Hai ion trái dấu hút nhau rất mạnh: đó là **liên kết ion**. Điển hình: kim loại cho electron, phi kim nhận electron.', en: 'Opposite ions attract strongly: that is the **ionic bond**. Typical case: a metal gives electrons, a non-metal takes them.' } }
           ] },
-          { type: 'callout', kind: 'model', text: { vi: 'Ta hay nói "nguyên tử **muốn** có 8 electron". Đó chỉ là cách nói cho dễ nhớ: nguyên tử không có ý muốn. Nói đúng hơn, cách sắp xếp giống khí hiếm có năng lượng thấp hơn, nên các nguyên tử dễ "rơi" vào đó, như quả bóng lăn xuống chỗ trũng. Còn "quy tắc 8" (octet) là quy tắc rút ra từ kinh nghiệm, đúng tốt với các nguyên tố nhóm A ta học; lên lớp trên con sẽ gặp ngoại lệ.', en: 'We often say an atom "**wants** 8 electrons". That is just a handy way of speaking: atoms have no wishes. More precisely, the noble-gas-like arrangement has lower energy, so atoms tend to "fall" into it, like a ball rolling into a dip. The "rule of 8" (octet rule) is a rule found from experience; it works well for the group A elements we study, and later you will meet exceptions.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Ta hay nói nguyên tử **"muốn"** có 8 electron. Đó chỉ là cách nói: nguyên tử không có ý muốn. Cách xếp giống khí hiếm có năng lượng thấp hơn, nên nguyên tử dễ "rơi" vào đó, như bóng lăn xuống chỗ trũng.', en: 'We often say an atom "**wants**" 8 electrons. That is just a way of speaking: atoms have no wishes. The noble-gas-like arrangement has lower energy, so atoms tend to "fall" into it, like a ball rolling into a dip.' } },
+          { type: 'callout', kind: 'model', text: { vi: '**Quy tắc 8** (octet) là quy tắc rút ra từ kinh nghiệm. Nó đúng tốt với các nguyên tố nhóm A ta học; lên lớp trên con sẽ gặp ngoại lệ.', en: 'The **rule of 8** (octet rule) is a rule found from experience. It works well for the group A elements we study; later you will meet exceptions.' } },
           { type: 'check', question: { id: 'c-mgo', type: 'mcq',
             prompt: { vi: 'Magnesium có cấu hình (2, 8, 2), oxygen có (2, 6). Khi tạo magnesium oxide, chuyện gì xảy ra?', en: 'Magnesium is (2, 8, 2) and oxygen is (2, 6). When magnesium oxide forms, what happens?' },
             options: [
@@ -206,11 +431,16 @@
             ],
             explain: { vi: 'Với các kim loại và phi kim nhóm A ta học: kim loại cho đi số electron lớp ngoài cùng, phi kim nhận đúng số electron còn thiếu để đủ 8.', en: 'For the group-A metals and non-metals we study: a metal gives away its outer electrons; a non-metal takes exactly as many as it lacks to reach 8.' } } },
           { type: 'chain', title: { vi: 'Hai phi kim gặp nhau thì sao?', en: 'What if two non-metals meet?' }, items: [
-            { vi: 'Hai nguyên tử chlorine, mỗi nguyên tử thiếu 1 electron. Cả hai đều giữ electron rất chặt, không bên nào chịu cho hẳn electron của mình.', en: 'Two chlorine atoms, each 1 electron short. Both hold their electrons tightly, so neither gives one away.' },
-            { vi: 'Cách giải quyết: mỗi nguyên tử góp 1 electron thành một **cặp electron dùng chung**, nằm giữa hai hạt nhân.', en: 'The way out: each atom puts in 1 electron to make a **shared electron pair** that sits between the two nuclei.' },
-            { vi: 'Cặp này được tính cho CẢ HAI nguyên tử. Mỗi chlorine giờ đếm được 6 electron riêng + 2 electron của cặp chung = 8 electron ở lớp ngoài cùng. (Cách đếm khác cho cùng kết quả: 7 electron lớp ngoài của nó + 1 electron do nguyên tử kia góp vào cặp chung = 8.)', en: 'The pair counts for BOTH atoms. Each chlorine now counts 6 electrons of its own + the 2 electrons of the shared pair = 8 outer electrons. (Another way to count, same result: its own 7 outer electrons + 1 electron from the other atom in the shared pair = 8.)' },
-            { vi: 'Cả hai hạt nhân cùng hút cặp electron ở giữa, nên hai nguyên tử bị giữ lại với nhau. Đó là **liên kết cộng hoá trị**, điển hình giữa các phi kim.', en: 'Both nuclei pull on the pair between them, so the two atoms are held together. That is a **covalent bond**, typical between non-metals.' },
-            { vi: 'Thiếu bao nhiêu thì góp bấy nhiêu cặp: oxygen thiếu 2 nên O₂ có 2 cặp; nitrogen thiếu 3 nên N₂ có 3 cặp; trong H₂O, oxygen dùng chung 1 cặp với mỗi hydrogen.', en: 'Short by how many, share that many pairs: oxygen lacks 2, so O₂ has 2 pairs; nitrogen lacks 3, so N₂ has 3 pairs; in H₂O, oxygen shares 1 pair with each hydrogen.' }
+            { svg: picClTwo, alt: { vi: 'Hai nguyên tử chlorine đứng riêng, mỗi nguyên tử có 7 electron ở lớp ngoài cùng, đều thiếu 1.', en: 'Two separate chlorine atoms, each with 7 outer electrons, each 1 short.' },
+              text: { vi: 'Hai nguyên tử chlorine, mỗi nguyên tử thiếu 1 electron. Cả hai đều giữ electron rất chặt, không bên nào chịu cho.', en: 'Two chlorine atoms, each 1 electron short. Both hold their electrons tightly, so neither gives one away.' } },
+            { svg: picClShare, alt: { vi: 'Phân tử Cl₂: hai lớp ngoài cùng chồng lên nhau, ở giữa là một cặp electron dùng chung, một chấm xanh và một dấu x cam.', en: 'A Cl₂ molecule: the two outer shells overlap, and in the middle sits one shared electron pair, one green dot and one orange cross.' },
+              text: { vi: 'Cách giải: mỗi nguyên tử góp 1 electron thành một **cặp electron dùng chung**, nằm giữa hai hạt nhân.', en: 'The way out: each atom puts in 1 electron to make a **shared electron pair** between the two nuclei.' } },
+            { svg: picClCount, alt: { vi: 'Đếm cho một nguyên tử chlorine: 6 electron riêng cộng 2 electron của cặp chung bằng 8. Cách khác: 7 electron của nó cộng 1 electron do nguyên tử kia góp bằng 8.', en: 'Counting for one chlorine atom: 6 electrons of its own plus the 2 in the shared pair make 8. Another way: its own 7 plus 1 from the other atom make 8.' },
+              text: { vi: 'Cặp chung tính cho CẢ HAI nguyên tử: mỗi Cl đếm 6 electron riêng + 2 của cặp chung = 8.', en: 'The pair counts for BOTH atoms: each Cl counts its own 6 electrons + the 2 in the shared pair = 8.' } },
+            { svg: picPull, alt: { vi: 'Hai hạt nhân chlorine ở hai bên cùng hút cặp electron dùng chung ở giữa: đó là liên kết cộng hoá trị giữa hai phi kim.', en: 'Two chlorine nuclei on each side both pull on the shared pair in the middle: that is a covalent bond between two non-metals.' },
+              text: { vi: 'Cả hai hạt nhân cùng hút cặp electron ở giữa, nên hai nguyên tử bị giữ với nhau: **liên kết cộng hoá trị**.', en: 'Both nuclei pull on the pair between them, so the two atoms are held together: a **covalent bond**.' } },
+            { svg: picHowMany, alt: { vi: 'Oxygen có 6 electron ngoài cùng, thiếu 2, nên O₂ có 2 cặp chung. Nitrogen có 5, thiếu 3, nên N₂ có 3 cặp chung.', en: 'Oxygen has 6 outer electrons and is 2 short, so O₂ has 2 shared pairs. Nitrogen has 5 and is 3 short, so N₂ has 3 shared pairs.' },
+              text: { vi: 'Thiếu bao nhiêu, góp bấy nhiêu cặp: oxygen thiếu 2 nên O₂ có 2 cặp; nitrogen thiếu 3 nên N₂ có 3 cặp.', en: 'Short by how many, share that many pairs: oxygen lacks 2, so O₂ has 2 pairs; nitrogen lacks 3, so N₂ has 3 pairs.' } }
           ] },
           { type: 'figure', svg: figPairs,
             alt: { vi: 'Sơ đồ chấm và dấu x của lớp ngoài cùng: H₂O có hai cặp dùng chung (mỗi O–H một cặp), O₂ có hai cặp giữa hai O, N₂ có ba cặp giữa hai N.', en: 'Dot-and-cross diagrams of outer shells: H₂O has two shared pairs (one per O-H), O₂ has two pairs between the O atoms, N₂ has three pairs between the N atoms.' },
@@ -223,36 +453,57 @@
               { text: { vi: '1 cặp, vì cả phân tử là một liên kết', en: '1 pair, because the whole molecule is one bond' }, feedback: { vi: 'Mỗi hydrogen cần một cặp của riêng nó để đủ 2. Một cặp chỉ nối được N với một H, hai H còn lại chưa bền.', en: 'Each hydrogen needs a pair of its own to reach 2. One pair joins N to only one H, leaving two H atoms unstable.' } }
             ],
             explain: { vi: 'Số cặp electron một nguyên tử dùng chung = số electron nó còn thiếu để đủ 8 (H: đủ 2). Ở bài sau, con số này có tên là hoá trị.', en: 'The number of pairs an atom shares = the electrons it lacks to reach 8 (H: 2). In the next lesson this number gets a name: valence.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Liên kết là một cái que nhỏ nối hai nguyên tử."** Trong mô hình bằng nhựa, que chỉ là cách vẽ cho dễ nhìn. Liên kết thật là **lực hút điện**: hạt nhân dương hút cặp electron dùng chung (cộng hoá trị), hoặc ion dương hút ion âm (ion). Không có vật chất nào hình cái que ở giữa.', en: '**"A bond is a little stick joining two atoms."** In plastic models the stick is only a drawing aid. A real bond is an **electrical attraction**: positive nuclei pulling on a shared electron pair (covalent), or a positive ion pulling a negative ion (ionic). There is no stick-shaped stuff in between.' } },
-          { type: 'text', text: { vi: '**Phân tử** là hạt đại diện cho một chất: các nguyên tử liên kết với nhau, mang đủ tính chất hoá học của chất. Chất tạo từ **một** nguyên tố là **đơn chất** (H₂, O₂, N₂, Cl₂). Từ **hai** nguyên tố trở lên là **hợp chất** (H₂O, CO₂, NH₃, NaCl). Với kim loại (Cu, Fe) và khí hiếm (He, Ne), hạt đại diện là từng nguyên tử. **Khối lượng phân tử** = tổng khối lượng các nguyên tử, tính bằng amu: CO₂ = 12 + 2 × 16 = 44 amu.', en: 'A **molecule** is the particle that stands for a substance: atoms bonded together, carrying all the chemical properties of that substance. A substance made of **one** element is an **elementary substance** (a "simple substance") (H₂, O₂, N₂, Cl₂). Made of **two or more** elements, it is a **compound** (H₂O, CO₂, NH₃, NaCl). For metals (Cu, Fe) and noble gases (He, Ne), the representative particle is a single atom. **Molecular mass** = the sum of the atoms\' masses, in amu: CO₂ = 12 + 2 × 16 = 44 amu.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Một điều sách hay nói gọn: "phân tử NaCl". Thật ra muối ăn rắn **không** gồm những cặp NaCl rời nhau. Nó là một **mạng tinh thể** khổng lồ, mỗi Na⁺ bị 6 ion Cl⁻ bao quanh và ngược lại. Công thức NaCl chỉ cho biết tỉ lệ 1 : 1, nên gọi đúng hơn là **đơn vị công thức**. Ta vẫn gọi "phân tử NaCl" và tính "khối lượng phân tử" 58,5 amu theo quy ước, cho một đơn vị công thức ấy.', en: 'Books often say "a molecule of NaCl" for short. In fact solid salt is **not** made of separate NaCl pairs. It is one giant **crystal lattice** where each Na⁺ is surrounded by 6 Cl⁻ ions and vice versa. The formula NaCl only gives the 1 : 1 ratio, so the better name is a **formula unit**. We still say "NaCl molecule" and a "molecular mass" of 58.5 amu by convention, for one such formula unit.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Liên kết là một cái que nối hai nguyên tử."** Que trong mô hình nhựa chỉ để dễ nhìn. Liên kết thật là **lực hút điện**: hạt nhân hút cặp electron chung (cộng hoá trị), hoặc ion dương hút ion âm (ion).', en: '**"A bond is a little stick joining two atoms."** The stick in plastic models is only a drawing aid. A real bond is an **electrical pull**: nuclei pulling a shared pair (covalent), or a positive ion pulling a negative ion (ionic).' } },
+          { type: 'chain', title: { vi: 'Phân tử, đơn chất, hợp chất', en: 'Molecules, elementary substances, compounds' }, items: [
+            { svg: picMolecule, alt: { vi: 'Một cốc nước, phóng to thấy một phân tử nước gồm 1 nguyên tử oxygen và 2 nguyên tử hydrogen.', en: 'A glass of water, zoomed in to one water molecule: 1 oxygen atom and 2 hydrogen atoms.' },
+              text: { vi: '**Phân tử** là hạt đại diện cho một chất: các nguyên tử liên kết lại, mang đủ tính chất hoá học của chất.', en: 'A **molecule** is the particle that stands for a substance: bonded atoms that carry all its chemical properties.' } },
+            { svg: picKinds, alt: { vi: 'Đơn chất (một nguyên tố): H₂, O₂, N₂, Cl₂. Hợp chất (từ hai nguyên tố): H₂O, CO₂, NH₃, NaCl.', en: 'Elementary substances (one element): H₂, O₂, N₂, Cl₂. Compounds (two or more elements): H₂O, CO₂, NH₃, NaCl.' },
+              text: { vi: 'Chất tạo từ **một** nguyên tố là **đơn chất**; từ **hai** nguyên tố trở lên là **hợp chất**.', en: 'A substance made of **one** element is an **elementary substance**; made of **two or more**, it is a **compound**.' } },
+            { svg: picAtomsOnly, alt: { vi: 'Một khối đồng gồm các nguyên tử Cu xếp sát nhau, và một quả bóng chứa các nguyên tử helium bay riêng lẻ.', en: 'A block of copper made of Cu atoms packed together, and a balloon holding single helium atoms.' },
+              text: { vi: 'Với kim loại (Cu, Fe) và khí hiếm (He, Ne), hạt đại diện là từng nguyên tử riêng.', en: 'For metals (Cu, Fe) and noble gases (He, Ne), the particle is a single atom.' } },
+            { svg: picMass, alt: { vi: 'Phân tử CO₂: một C nặng 12 amu và hai O, mỗi O 16 amu. Tổng: 44 amu.', en: 'A CO₂ molecule: one C of 12 amu and two O of 16 amu each. Total: 44 amu.' },
+              text: { vi: '**Khối lượng phân tử** = tổng khối lượng các nguyên tử, tính bằng amu: CO₂ = 12 + 2 × 16 = 44 amu.', en: '**Molecular mass** = the sum of the atoms\' masses, in amu: CO₂ = 12 + 2 × 16 = 44 amu.' } }
+          ] },
+          { type: 'callout', kind: 'model', text: { vi: 'Muối rắn **không** gồm các cặp NaCl rời mà là một **mạng tinh thể**: mỗi Na⁺ nằm giữa 6 Cl⁻, và ngược lại. NaCl chỉ cho tỉ lệ 1 : 1 (**đơn vị công thức**); theo quy ước vẫn gọi "phân tử NaCl" (58,5 amu).', en: 'Solid salt is **not** separate NaCl pairs but one **crystal lattice**: each Na⁺ has 6 Cl⁻ around it, and the other way round. NaCl only gives the 1 : 1 ratio (a **formula unit**); by convention we still say "NaCl molecule", 58.5 amu.' } },
           { type: 'figure', svg: figLattice,
             alt: { vi: 'Bên trái: muối ăn rắn là một lưới xen kẽ ion dương nhỏ và ion âm lớn, không có cặp nào tách riêng. Bên phải: nước gồm nhiều phân tử H₂O riêng rẽ nằm rải rác.', en: 'Left: solid salt is a grid of alternating small positive and large negative ions, with no separate pairs. Right: water is many separate H₂O molecules scattered around.' },
             caption: { vi: 'Hình không đúng tỉ lệ; ion Cl⁻ thật sự lớn hơn Na⁺.', en: 'Not to scale; Cl⁻ ions really are bigger than Na⁺ ions.' } },
-          { type: 'text', text: { vi: 'Giờ giải được câu đố chảo nóng. Trong muối, mỗi ion bị rất nhiều ion trái dấu xung quanh hút chặt: muốn làm nó chảy phải phá cả mạng, nên cần khoảng 800 °C. Chất ion thường rắn, khó nóng chảy, khó bay hơi; tan trong nước thì dung dịch dẫn được điện. Trong đường, liên kết cộng hoá trị bên trong mỗi phân tử rất bền, nhưng giữa các phân tử chỉ hút nhau yếu, nên chỉ cần ít nhiệt là chúng trượt khỏi nhau.', en: 'Now the hot-pan puzzle is solved. In salt, every ion is gripped by many opposite neighbours: to melt it you must break the whole lattice, which takes about 800 °C. Ionic substances are usually solid, hard to melt and hard to boil; dissolved in water, they conduct electricity. In sugar, the covalent bonds inside each molecule are strong, but molecules only pull weakly on each other, so a little heat lets them slide apart.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Hợp chất cũng là một kiểu hỗn hợp."** Không. Trộn bột sắt với bột lưu huỳnh là hỗn hợp: nam châm vẫn hút sắt ra được. Còn trong hợp chất, các nguyên tử đã liên kết theo tỉ lệ cố định và tạo ra chất mới với tính chất mới: muối ăn chẳng cháy trong nước như sodium, cũng không độc như khí chlorine.', en: '**"A compound is just a kind of mixture."** No. Iron filings stirred with sulfur powder are a mixture: a magnet can still pull the iron out. In a compound the atoms are bonded in a fixed ratio, making a new substance with new properties: salt does not burn in water like sodium, nor is it poisonous like chlorine gas.' } }
+          { type: 'chain', title: { vi: 'Giải câu đố chảo nóng', en: 'Solving the hot-pan puzzle' }, items: [
+            { svg: picSaltHot, alt: { vi: 'Mạng ion của muối và nhiệt kế chỉ khoảng 800 °C: phải nóng tới mức đó muối mới chảy.', en: 'The ion lattice of salt and a thermometer at about 800 °C: salt only melts that hot.' },
+              text: { vi: 'Trong muối, mỗi ion bị nhiều ion trái dấu hút chặt. Muốn muối chảy phải phá cả mạng: cần khoảng 800 °C.', en: 'In salt, every ion is gripped by many opposite ions. To melt it you must break the whole lattice: about 800 °C.' } },
+            { svg: picSugar, alt: { vi: 'Các phân tử đường: liên kết bên trong mỗi phân tử bền (nét đậm), giữa các phân tử chỉ hút yếu (nét chấm). Nhiệt kế dưới 200 °C, đường đã chảy.', en: 'Sugar molecules: strong bonds inside each one (thick lines), only weak pulls between them (dotted lines). Below 200 °C, sugar already melts.' },
+              text: { vi: 'Đường: liên kết cộng hoá trị trong mỗi phân tử rất bền, nhưng các phân tử hút nhau yếu, nên ít nhiệt đã chảy.', en: 'Sugar: the covalent bonds inside each molecule are strong, but molecules pull weakly on each other, so a little heat melts it.' } },
+            { svg: picConduct, alt: { vi: 'Hai thanh điện cực nhúng trong nước muối, nối với pin và bóng đèn. Bóng đèn sáng.', en: 'Two rods in salt water, joined to a battery and a bulb. The bulb lights up.' },
+              text: { vi: 'Chất ion thường rắn, khó nóng chảy, khó bay hơi. Tan trong nước, dung dịch của chúng dẫn được điện.', en: 'Ionic substances are usually solid, hard to melt and hard to boil. Dissolved in water, they conduct electricity.' } }
+          ] },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Hợp chất cũng là hỗn hợp."** Không. Bột sắt trộn bột lưu huỳnh là hỗn hợp: nam châm vẫn hút sắt ra. Hợp chất là chất mới, nguyên tử liên kết theo tỉ lệ cố định: muối không cháy như sodium, không độc như chlorine.', en: '**"A compound is a kind of mixture."** No. Iron filings stirred with sulfur powder are a mixture: a magnet still pulls the iron out. A compound is a new substance with atoms bonded in a fixed ratio: salt does not burn like sodium and is not poisonous like chlorine.' } }
         ]
       },
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
-        figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: từ số electron lớp ngoài cùng (bài trước) đến liên kết hoá học ở giữa, mục tiêu là lớp ngoài cùng bền như khí hiếm. Hai nhánh: liên kết ion (kim loại cho, phi kim nhận, ion trái dấu hút nhau, NaCl, MgO, khó nóng chảy) và liên kết cộng hoá trị (phi kim dùng chung cặp electron, H₂, Cl₂, H₂O, NH₃ một cặp, O₂ hai, N₂ ba, nhiệt độ nóng chảy thấp). Hai bên: khí hiếm đã bền; phân tử có khối lượng bằng tổng các nguyên tử.', en: 'Diagram: from outer-shell electrons (last lesson) to chemical bonds in the centre, aiming for a noble-gas-like outer shell. Two branches: ionic bonds (metal gives, non-metal takes, opposite ions attract, NaCl, MgO, hard to melt) and covalent bonds (non-metals share electron pairs, H₂, Cl₂, H₂O, NH₃ one pair, O₂ two, N₂ three, low melting points). Sides: noble gases are already stable; a molecule\'s mass is the sum of its atoms.' },
+        figure: { svg: mapPic,
+          alt: { vi: 'Bản đồ: ở giữa là liên kết hoá học. Bốn nhánh: khí hiếm đã đủ 8 electron (neon 2, 8); liên kết ion, sodium cho electron cho chlorine thành Na⁺ và Cl⁻; liên kết cộng hoá trị, hai chlorine dùng chung một cặp electron; phân tử nước có khối lượng bằng tổng, 18 amu.', en: 'Map: chemical bonds in the centre. Four branches: noble gases already have 8 electrons (neon 2, 8); ionic bond, sodium gives an electron to chlorine, making Na⁺ and Cl⁻; covalent bond, two chlorine atoms share one electron pair; a water molecule has mass equal to the sum, 18 amu.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { vi: 'Lớp ngoài cùng có 8 electron (chỉ một lớp thì 2) là cách sắp xếp bền; khí hiếm có sẵn nên hầu như không liên kết.', en: 'An outer shell of 8 electrons (2 if only one shell) is stable; noble gases already have it, so they hardly bond.' },
-          { vi: 'Liên kết ion: kim loại cho electron, phi kim nhận, tạo ion trái dấu hút nhau (NaCl, MgO).', en: 'Ionic bond: a metal gives electrons, a non-metal takes them, and the opposite ions attract (NaCl, MgO).' },
-          { vi: 'Liên kết cộng hoá trị: các phi kim góp electron thành cặp dùng chung; thiếu bao nhiêu thì dùng chung bấy nhiêu cặp.', en: 'Covalent bond: non-metals put electrons into shared pairs; an atom shares as many pairs as it is short.' },
-          { vi: 'Cho hay nhận electron không làm đổi số proton, nên ion vẫn thuộc nguyên tố cũ.', en: 'Giving or taking electrons never changes the proton number, so an ion still belongs to the same element.' },
-          { vi: 'Đơn chất: một nguyên tố; hợp chất: từ hai nguyên tố trở lên. Khối lượng phân tử = tổng khối lượng nguyên tử (amu).', en: 'Elementary substance: one element; compound: two or more. Molecular mass = sum of atomic masses (amu).' },
-          { vi: 'Chất ion khó nóng chảy, dung dịch dẫn điện; chất cộng hoá trị gồm các phân tử riêng rẽ (như nước, đường) thường nóng chảy ở nhiệt độ thấp hơn nhiều so với chất ion.', en: 'Ionic substances are hard to melt and conduct when dissolved; covalent substances made of separate molecules (such as water or sugar) usually melt at much lower temperatures than ionic substances.' }
+          { svg: picNoble, alt: { vi: 'Helium, neon, argon: lớp ngoài cùng đã đủ.', en: 'Helium, neon, argon: the outer shell is full.' },
+            text: { vi: 'Lớp ngoài đủ 8 electron (hoặc 2) là bền, như ở khí hiếm.', en: 'A full outer shell of 8 (or 2) is stable, as in noble gases.' } },
+          { svg: picGive, alt: { vi: 'Sodium trao 1 electron cho chlorine, thành Na⁺ và Cl⁻.', en: 'Sodium gives 1 electron to chlorine, making Na⁺ and Cl⁻.' },
+            text: { vi: 'Liên kết ion: kim loại cho, phi kim nhận electron; hai ion hút nhau.', en: 'Ionic bond: a metal gives electrons, a non-metal takes them; the ions attract.' } },
+          { svg: picClShare, alt: { vi: 'Hai chlorine dùng chung một cặp electron.', en: 'Two chlorine atoms share one electron pair.' },
+            text: { vi: 'Cộng hoá trị: phi kim dùng chung cặp electron, thiếu mấy góp mấy cặp.', en: 'Covalent bond: non-metals share electron pairs, one pair for each missing electron.' } },
+          { svg: picCharge, alt: { vi: 'Na⁺: 11 proton, 10 electron. Cl⁻: 17 proton, 18 electron.', en: 'Na⁺: 11 protons, 10 electrons. Cl⁻: 17 protons, 18 electrons.' },
+            text: { vi: 'Cho hay nhận electron không đổi số proton: ion vẫn thuộc nguyên tố cũ.', en: 'Giving or taking electrons keeps the proton number: an ion is still the same element.' } },
+          { svg: picKpSubst, alt: { vi: 'O₂ là đơn chất, H₂O là hợp chất. Khối lượng phân tử H₂O = 1 + 1 + 16 = 18 amu.', en: 'O₂ is an elementary substance, H₂O is a compound. Molecular mass of H₂O = 1 + 1 + 16 = 18 amu.' },
+            text: { vi: 'Đơn chất: một nguyên tố. Hợp chất: từ hai nguyên tố trở lên.', en: 'Elementary substance: one element. Compound: two or more elements.' } },
+          { svg: picMelt, alt: { vi: 'Muối (chất ion) chảy ở khoảng 800 °C; đường (gồm phân tử) chảy dưới 200 °C.', en: 'Salt (ionic) melts at about 800 °C; sugar (molecules) melts below 200 °C.' },
+            text: { vi: 'Muối (ion) chảy ở khoảng 800 °C; đường (phân tử) chảy dưới 200 °C.', en: 'Salt (ionic) melts at about 800 °C; sugar (molecules) melts below 200 °C.' } }
         ],
         links: [
-          { lesson: 'c7-elements', note: { vi: 'Số electron lớp ngoài cùng đọc từ số nhóm A cho biết nguyên tử sẽ cho, nhận hay dùng chung mấy electron.', en: 'The outer-electron count read from the group A number tells how many electrons an atom will give, take or share.' } },
-          { lesson: 'c7-valence', note: { vi: 'Số cặp electron dùng chung của mỗi nguyên tử chính là hoá trị của nó, và từ đó lập được công thức hoá học.', en: 'The number of shared pairs of each atom is its valence, which lets us write chemical formulas.' } }
+          { lesson: 'c7-elements', note: { vi: 'Số nhóm A cho biết số electron ngoài cùng, nên biết nguyên tử cho, nhận hay dùng chung mấy electron.', en: 'The group A number gives the outer electrons, so you know how many an atom gives, takes or shares.' } },
+          { lesson: 'c7-valence', note: { vi: 'Số cặp dùng chung của mỗi nguyên tử là hoá trị, dùng để lập công thức hoá học.', en: 'The number of shared pairs of an atom is its valence, used to write chemical formulas.' } }
         ]
       },
-
       /* 5 ---------------------------------------------------------------- */
       practice: {
         questions: [

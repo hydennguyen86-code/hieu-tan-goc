@@ -41,10 +41,10 @@
   var hookFig = svg(
     '<rect x="337" y="32" width="23" height="138" rx="8" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>' +
     bar(117, 66, 164, false) + bar(416, 66, 112, true) +
-    label(199, 135, 'Nam châm cầm tay', 'Handheld magnet') +
-    label(472, 135, 'Nam châm trên xe', 'Magnet on cart') +
+    label(199, 150, 'Nam châm cầm tay', 'Handheld magnet') +
+    label(472, 150, 'Nam châm trên xe', 'Magnet on cart') +
     '<path d="M408 107h128v10H408z" fill="#475569"/><circle cx="432" cy="118" r="7" fill="#172554"/><circle cx="512" cy="118" r="7" fill="#172554"/>' +
-    label(349, 23, 'Bìa', 'Card', '#78350f', 15), 180);
+    label(310, 30, 'Bìa', 'Card', '#78350f', 16), 180);
 
   // A bar broken in two: each piece still has an N and an S pole.
   var breakFig = svg(
@@ -53,27 +53,295 @@
     label(320, 104, 'Bẻ đôi thanh nam châm', 'Break the magnet in two', '#172554', 16) +
     '<path d="M320 124v22m-8-8l8 8 8-8" fill="none" stroke="#475569" stroke-width="3"/>' +
     bar(110, 166, 190, false) + bar(340, 166, 190, false) +
-    label(205, 232, 'Mảnh trái: có đủ S và N', 'Left piece: both S and N', '#1e3a8a', 15) +
-    label(435, 232, 'Mảnh phải: có đủ S và N', 'Right piece: both S and N', '#1e3a8a', 15), 270);
+    label(205, 232, 'Mảnh trái: có đủ S và N', 'Left piece: both S and N', '#1e3a8a', 16) +
+    label(435, 232, 'Mảnh phải: có đủ S và N', 'Right piece: both S and N', '#1e3a8a', 16), 270);
 
-  function box(x, y, vi, en, l1vi, l1en, l2vi, l2en) {
-    return '<rect x="' + x + '" y="' + y + '" width="296" height="146" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
-      label(x + 148, y + 30, vi, en, '#172554', 17) +
-      label(x + 148, y + 80, l1vi, l1en, '#475569', 15) +
-      label(x + 148, y + 118, l2vi, l2en, '#475569', 15);
+  /* ---- Picture cards (v3, picture-first). Field shapes come from the lab model, so they match the widgets. ---- */
+  var LAB = KL.widgets['p7-magnet/lab'].model;
+  var EARTH_DIR = KL.widgets['p7-magnet/earth'].model.dipoleNeedle;
+  var RED = '#b91c1c', BLUE = '#1d4ed8', INK = '#172554', MUTED = '#475569', TEAL = '#0f766e', GREEN = '#15803d';
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function pic(inner, h) {
+    h = h || 220;
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
   }
-  var mapFig = svg(
-    '<path d="M320 70v18M162 88H478M162 88v16M478 88v16M162 250v22M478 250v22" fill="none" stroke="#64748b" stroke-width="3"/>' +
-    '<rect x="190" y="12" width="260" height="58" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' +
-    label(320, 38, 'Nam châm và từ trường', 'Magnets and magnetic fields', '#1e3a8a', 18) +
-    box(14, 104, 'Hai cực', 'Two poles', 'N gặp N: đẩy · N gặp S: hút', 'N-N repel · N-S attract', 'Bẻ đôi: mỗi mảnh đủ N và S', 'Break it: each piece has N and S') +
-    box(330, 104, 'Vật liệu từ', 'Magnetic materials', 'Hút: sắt, thép, niken, cobalt', 'Attracted: iron, steel, nickel, cobalt', 'Không hút: nhôm, đồng, nhựa', 'Not attracted: aluminium, copper, plastic') +
-    box(14, 272, 'Từ trường', 'Magnetic field', 'La bàn: đầu N chỉ hướng từ trường', 'Compass N end shows the field', 'Đường sức ra N vào S; mau = mạnh', 'Lines leave N, enter S; close = strong') +
-    box(330, 272, 'Trái Đất', 'The Earth', 'Trái Đất là nam châm khổng lồ', 'Earth is a giant magnet', 'La bàn chỉ Bắc nhờ từ trường đó', 'A compass points north because of it'), 436);
+  function lb(color, size) { return { size: size || 17, weight: 800, fill: color || INK }; }
+  function grp(x, y, s, inner) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + inner + '</g>'; }
+  function seg(x1, y1, x2, y2, color, w, extra) {
+    return '<line x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"' + (extra || '') + '/>';
+  }
+  function head(x, y, ang, color, size) {
+    size = size || 12;
+    var a1 = ang + 2.6, a2 = ang - 2.6;
+    return '<path d="M' + f1(x) + ' ' + f1(y) + 'L' + f1(x + size * Math.cos(a1)) + ' ' + f1(y + size * Math.sin(a1)) +
+      'L' + f1(x + size * Math.cos(a2)) + ' ' + f1(y + size * Math.sin(a2)) + 'Z" fill="' + color + '"/>';
+  }
+  function arrow(x1, y1, x2, y2, color, w, hs, extra) {
+    var a = Math.atan2(y2 - y1, x2 - x1);
+    w = w || 4; hs = hs || 8 + 2 * w;
+    return seg(x1, y1, x2 - 0.6 * hs * Math.cos(a), y2 - 0.6 * hs * Math.sin(a), color, w, extra) + head(x2, y2, a, color, hs);
+  }
+  /* Bar magnet lying flat; nRight = N pole on the right. */
+  function magnet(x, y, w, h, nRight, size) {
+    var l = nRight ? 'S' : 'N', r = nRight ? 'N' : 'S', C = { N: RED, S: BLUE };
+    size = size || 18;
+    return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w / 2) + '" height="' + f1(h) + '" fill="' + C[l] + '"/>' +
+      '<rect x="' + f1(x + w / 2) + '" y="' + f1(y) + '" width="' + f1(w / 2) + '" height="' + f1(h) + '" fill="' + C[r] + '"/>' +
+      '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" fill="none" stroke="#0f172a" stroke-width="2"/>' +
+      T(x + w / 4, y + h / 2 + size * 0.36, l, l, { size: size, weight: 800, fill: '#fff' }) +
+      T(x + 3 * w / 4, y + h / 2 + size * 0.36, r, r, { size: size, weight: 800, fill: '#fff' });
+  }
+  /* Bar magnet standing up; nTop = N pole on top. */
+  function magV(x, y, w, h, nTop, size) {
+    var t = nTop ? 'N' : 'S', b = nTop ? 'S' : 'N', C = { N: RED, S: BLUE };
+    size = size || 18;
+    return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h / 2) + '" fill="' + C[t] + '"/>' +
+      '<rect x="' + f1(x) + '" y="' + f1(y + h / 2) + '" width="' + f1(w) + '" height="' + f1(h / 2) + '" fill="' + C[b] + '"/>' +
+      '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" fill="none" stroke="#0f172a" stroke-width="2"/>' +
+      T(x + w / 2, y + h / 4 + size * 0.36, t, t, { size: size, weight: 800, fill: '#fff' }) +
+      T(x + w / 2, y + 3 * h / 4 + size * 0.36, b, b, { size: size, weight: 800, fill: '#fff' });
+  }
+  /* Compass: the red half is the N end of the needle; deg on screen (0 = right, -90 = up). */
+  function compass(x, y, r, deg, ring) {
+    var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), w = r * 0.26;
+    function P(px, py) { return f1(px) + ' ' + f1(py); }
+    var tip = P(x + 0.84 * r * c, y + 0.84 * r * s), tail = P(x - 0.84 * r * c, y - 0.84 * r * s);
+    var s1 = P(x - w * s, y + w * c), s2 = P(x + w * s, y - w * c);
+    return (ring === false ? '' : '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" stroke="' + MUTED + '" stroke-width="2.5"/>') +
+      '<path d="M' + tip + 'L' + s1 + 'L' + s2 + 'Z" fill="' + RED + '"/><path d="M' + tail + 'L' + s1 + 'L' + s2 + 'Z" fill="#94a3b8"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + f1(0.1 * r + 1.5) + '" fill="' + INK + '"/>';
+  }
+  /* Steel paper clip hanging from (cx, y). */
+  function clip(cx, y, h, rot) {
+    return '<g transform="rotate(' + (rot || 0) + ' ' + cx + ' ' + y + ')"><rect x="' + (cx - 7) + '" y="' + y + '" width="14" height="' + h + '" rx="7" fill="none" stroke="#64748b" stroke-width="3"/>' +
+      seg(cx - 2, y + 7, cx - 2, y + h - 12, '#64748b', 2.5) + '</g>';
+  }
+  function hash(i) { var v = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); }
+
+  /* The lab frame (640 x 320, N on the right) drawn at scale s from (ox, oy). */
+  var LINES = LAB.fieldLines(false);
+  /* Lines that leave the picture from N have mirror twins that come in to S (mirror across the middle, direction reversed). */
+  var ALL_LINES = LINES.concat(LINES.filter(function (pts) {
+    var e = pts[pts.length - 1];
+    return Math.hypot(e.x - (LAB.MIDDLE.x - LAB.HALF_LENGTH), e.y - LAB.MIDDLE.y) > 8;
+  }).map(function (pts) {
+    return pts.map(function (p) { return { x: 2 * LAB.MIDDLE.x - p.x, y: p.y }; }).reverse();
+  }));
+  function pathOf(pts, s, ox, oy) {
+    return pts.map(function (p, i) { return (i ? 'L' : 'M') + f1(ox + s * p.x) + ' ' + f1(oy + s * p.y); }).join('');
+  }
+  function barAt(s, ox, oy, size, faint) {
+    var B = LAB.BAR, x = ox + s * B.x0, y = oy + s * B.y0, w = s * (B.x1 - B.x0), h = s * (B.y1 - B.y0);
+    if (faint) return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w / 2) + '" height="' + f1(h) + '" fill="' + BLUE + '" opacity="0.3"/>' +
+      '<rect x="' + f1(x + w / 2) + '" y="' + f1(y) + '" width="' + f1(w / 2) + '" height="' + f1(h) + '" fill="' + RED + '" opacity="0.3"/>';
+    return magnet(x, y, w, h, true, size || 16);
+  }
+  function fieldArt(s, ox, oy, opt) {
+    opt = opt || {};
+    var out = '';
+    ALL_LINES.forEach(function (pts) {
+      out += '<path d="' + pathOf(pts, s, ox, oy) + '" fill="none" stroke="' + TEAL + '" stroke-width="2.3"/>';
+      if (opt.arrows !== false) {
+        var k = Math.floor(pts.length * 0.5), m = pts[k], m2 = pts[Math.min(pts.length - 1, k + 3)];
+        out += head(ox + s * m2.x, oy + s * m2.y, Math.atan2(m2.y - m.y, m2.x - m.x), TEAL, 11);
+      }
+    });
+    out += barAt(s, ox, oy, opt.size);
+    if (opt.inside) {
+      var B = LAB.BAR, yc = oy + s * LAB.MIDDLE.y;
+      out += arrow(ox + s * (LAB.MIDDLE.x - 22), yc + 0.5, ox + s * (LAB.MIDDLE.x + 22), yc + 0.5, '#fff', 2.5, 8, ' stroke-dasharray="4 3"');
+    }
+    return out;
+  }
+  function filings(s, ox, oy, aligned, box, step, len) {
+    var out = '', i = 0;
+    for (var y = box[1]; y <= box[3]; y += step) {
+      for (var x = box[0]; x <= box[2]; x += step) {
+        i++;
+        var jx = x + (hash(i) - 0.5) * step * 0.8, jy = y + (hash(i + 999) - 0.5) * step * 0.8;
+        if (LAB.insideBar(jx, jy, 6)) continue;
+        var keep = aligned ? Math.min(1, 0.12 + 0.42 * Math.log(1 + LAB.barStrength(jx, jy)) / Math.LN10) : 0.5;
+        if (hash(i + 555) > keep) continue;
+        var f = LAB.fieldAt(jx, jy, false), a = aligned ? Math.atan2(f.y, f.x) : hash(i + 77) * Math.PI;
+        var cx = ox + s * jx, cy = oy + s * jy;
+        out += seg(cx - len * Math.cos(a), cy - len * Math.sin(a), cx + len * Math.cos(a), cy + len * Math.sin(a), '#334155', 1.8);
+      }
+    }
+    return out;
+  }
+
+  /* Chain 1: two poles */
+  var picHang = pic(seg(40, 204, 40, 28, '#78716c', 6) + seg(20, 204, 90, 204, '#78716c', 6) + seg(40, 30, 210, 30, '#78716c', 6) +
+    seg(200, 30, 200, 92, MUTED, 2) + magnet(120, 92, 160, 34, true) +
+    arrow(298, 109, 386, 109, GREEN, 5) + T(342, 146, 'phía Bắc', 'north', lb(GREEN, 17)) +
+    T(232, 184, 'luôn có đủ N và S', 'always both N and S', lb(INK, 17)));
+  function artPoles() {
+    return magnet(30, 28, 140, 34, true) + magnet(230, 28, 140, 34, false) +
+      arrow(140, 82, 60, 82, '#7c2d12', 4) + arrow(260, 82, 340, 82, '#7c2d12', 4) + T(200, 78, 'đẩy', 'repel', lb(RED, 18)) +
+      magnet(30, 126, 140, 34, true) + magnet(230, 126, 140, 34, true) +
+      arrow(70, 180, 146, 180, '#7c2d12', 4) + arrow(330, 180, 254, 180, '#7c2d12', 4) + T(200, 176, 'hút', 'attract', lb(BLUE, 18));
+  }
+  var picPoles = pic(artPoles(), 220);
+  var picEqual = pic(magnet(40, 92, 130, 34, true) + magnet(230, 92, 130, 34, false) +
+    arrow(150, 70, 60, 70, '#7c2d12', 5) + arrow(250, 70, 340, 70, '#7c2d12', 5) +
+    '<rect x="50" y="122" width="56" height="34" rx="14" fill="#fcd9b6" stroke="#9a3412" stroke-width="2.5"/>' +
+    '<rect x="64" y="152" width="28" height="56" fill="#fcd9b6" stroke="#9a3412" stroke-width="2.5"/>' +
+    seg(64, 124, 64, 134, '#9a3412', 2) + seg(78, 123, 78, 134, '#9a3412', 2) + seg(92, 124, 92, 134, '#9a3412', 2) +
+    T(262, 182, 'dài bằng nhau, ngược chiều', 'equal and opposite', lb(INK, 17)));
+  var picGap = pic(magnet(12, 44, 90, 28, true, 16) + '<rect x="112" y="40" width="6" height="48" fill="#d6a756"/>' + magnet(128, 44, 90, 28, false, 16) +
+    T(115, 16, 'bìa', 'card', lb('#92400e', 16)) +
+    arrow(90, 100, 22, 100, '#7c2d12', 5) + arrow(140, 100, 208, 100, '#7c2d12', 5) + T(345, 64, 'gần: mạnh', 'close: strong', lb(RED, 18)) +
+    magnet(12, 150, 90, 28, true, 16) + '<rect x="150" y="136" width="6" height="56" fill="#d6a756"/>' + magnet(206, 150, 90, 28, false, 16) +
+    arrow(66, 204, 38, 204, '#7c2d12', 4, 13) + arrow(242, 204, 270, 204, '#7c2d12', 4, 13) + T(350, 168, 'xa: yếu', 'far: weak', lb(BLUE, 18)), 220);
+
+  /* Chain 2: magnetisation */
+  var picClipChain = pic(magV(172, 14, 50, 90, true) + clip(197, 100, 40) + clip(197, 136, 40, 6) + clip(193, 172, 36, -5) +
+    T(318, 110, 'kẹp hút kẹp', 'clip picks up clip', lb(INK, 18)));
+  var picTemp = pic(magV(76, 12, 44, 72, true, 16) + clip(98, 80, 34) + clip(98, 110, 34, 5) + clip(96, 140, 34, -4) +
+    T(98, 206, 'gần: thành nam châm', 'near: tiny magnets', lb(GREEN, 16)) +
+    T(200, 40, 'nhiễm từ', 'magnetisation', lb(INK, 19)) +
+    '<rect x="276" y="8" width="44" height="60" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>' + arrow(340, 66, 340, 14, '#94a3b8', 3, 12) +
+    seg(250, 182, 360, 182, '#cbd5e1', 3) + clip(272, 168, 32, 78) + clip(312, 172, 32, 100) + clip(338, 164, 30, 64) +
+    seg(296, 96, 296, 124, '#cbd5e1', 2.5) + seg(318, 100, 318, 136, '#cbd5e1', 2.5) +
+    T(304, 206, 'xa: rơi', 'away: they fall', lb(RED, 16)), 228);
+  function artWhich() {
+    return magnet(40, 20, 150, 32, true) +
+      '<rect x="69" y="52" width="26" height="7" fill="#64748b"/><rect x="78" y="58" width="8" height="58" fill="#64748b"/><path d="M78 116l4 10 4-10z" fill="#64748b"/>' +
+      clip(150, 50, 46) + T(82, 150, 'Fe', 'Fe', lb(MUTED, 16)) + T(115, 192, 'bị hút', 'attracted', lb(GREEN, 18)) +
+      seg(212, 126, 392, 126, '#94a3b8', 3) +
+      '<rect x="222" y="74" width="34" height="52" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/><ellipse cx="239" cy="74" rx="17" ry="5" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>' +
+      '<ellipse cx="286" cy="104" rx="14" ry="6" fill="none" stroke="#c2410c" stroke-width="3"/><ellipse cx="286" cy="113" rx="14" ry="6" fill="none" stroke="#c2410c" stroke-width="3"/><ellipse cx="286" cy="122" rx="14" ry="4" fill="none" stroke="#c2410c" stroke-width="3"/>' +
+      '<rect x="312" y="112" width="74" height="14" fill="#fde047" stroke="#a16207" stroke-width="2"/>' + seg(324, 112, 324, 118, '#a16207', 2) + seg(338, 112, 338, 118, '#a16207', 2) + seg(352, 112, 352, 118, '#a16207', 2) + seg(366, 112, 366, 118, '#a16207', 2) +
+      seg(318, 100, 380, 94, '#92400e', 3) +
+      T(239, 150, 'Al', 'Al', lb(MUTED, 16)) + T(286, 150, 'Cu', 'Cu', lb(MUTED, 16)) + T(302, 192, 'không bị hút', 'not attracted', lb(RED, 18));
+  }
+  var picWhich = pic(artWhich(), 220);
+  var picSoftHard = pic(
+    '<rect x="68" y="8" width="44" height="36" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+    '<rect x="81" y="50" width="18" height="84" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>' +
+    seg(20, 192, 180, 192, '#cbd5e1', 3) + clip(60, 180, 30, 84) + clip(104, 184, 30, 96) + clip(146, 176, 30, 70) +
+    T(100, 220, 'sắt non: mất nhanh', 'soft iron: loses it fast', lb(MUTED, 16)) +
+    '<rect x="268" y="8" width="44" height="36" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+    '<rect x="281" y="50" width="18" height="84" rx="3" fill="#475569" stroke="#1e293b" stroke-width="2.5"/>' +
+    clip(290, 132, 30) + clip(290, 158, 30, 5) +
+    T(300, 220, 'thép: giữ lâu', 'steel: keeps it', lb(INK, 16)), 244);
+
+  /* Chain 3: the field */
+  var picRegion = pic('<ellipse cx="200" cy="112" rx="170" ry="92" fill="#ddd6fe" opacity="0.35"/><ellipse cx="200" cy="112" rx="122" ry="64" fill="#c4b5fd" opacity="0.35"/><ellipse cx="200" cy="112" rx="80" ry="40" fill="#a78bfa" opacity="0.3"/>' +
+    magnet(148, 97, 104, 30, true) + T(200, 46, 'từ trường', 'magnetic field', lb('#5b21b6', 20)) +
+    T(200, 172, 'vùng quanh nam châm', 'the space around a magnet', lb('#5b21b6', 16)));
+  var picDetect = (function () {
+    var deg = LAB.needleAngle(300 + 190, 82 + 34, false, false);
+    return pic(magnet(60, 110, 140, 32, true) + compass(300, 82, 34, deg) +
+      '<path d="M341 60A46 46 0 0 1 344 104" fill="none" stroke="#7c3aed" stroke-width="3"/>' + head(344, 106, 1.75, '#7c3aed', 11) +
+      T(300, 158, 'kim quay', 'the needle turns', lb('#7c3aed', 18)));
+  })();
+  var picNeedle = pic(compass(110, 120, 80, -35) + arrow(176, 74, 246, 25, GREEN, 5) +
+    T(300, 128, 'đầu N chỉ', 'the N end shows', lb(RED, 18)) + T(300, 176, 'hướng từ trường', 'the field direction', lb(GREEN, 18)));
+  var picTrace = (function () {
+    var s = 0.85, ox = -72, oy = 8, pts = LINES[5], out = '<path d="' + pathOf(pts, s, ox, oy) + '" fill="none" stroke="' + TEAL + '" stroke-width="2.5" stroke-dasharray="7 5"/>';
+    out += seg(ox + s * 400, oy + s * 160, ox + s * 530, oy + s * 160, TEAL, 2.5, ' stroke-dasharray="7 5"') + compass(ox + s * 482, oy + s * 160, 17, LAB.needleAngle(482, 160, false, false));
+    [0.1, 0.3, 0.5, 0.7, 0.9].forEach(function (fr) {
+      var p = pts[Math.floor(pts.length * fr)];
+      out += compass(ox + s * p.x, oy + s * p.y, 17, LAB.needleAngle(p.x, p.y, false, false));
+    });
+    return pic(out + barAt(s, ox, oy, 18) + T(200, 196, 'đường sức từ', 'a field line', lb(TEAL, 18)), 226);
+  })();
+
+  /* Chain 4: filings and field lines */
+  var picSprinkle = (function () {
+    var box = [122, 78, 518, 242];
+    function panel(dx, aligned) {
+      return '<rect x="' + (dx + 8) + '" y="16" width="176" height="124" rx="8" fill="#fef3c7" stroke="#d6a756" stroke-width="2"/>' +
+        barAt(0.4, dx - 28, 14, 16, true) + filings(0.4, dx - 28, 14, aligned, box, 20, 3.4);
+    }
+    return pic(panel(0, false) + panel(200, true) + arrow(186, 78, 210, 78, MUTED, 3, 11) +
+      T(96, 170, 'trước khi gõ', 'before tapping', lb(MUTED, 17)) + T(298, 170, 'sau khi gõ', 'after tapping', lb(INK, 17)));
+  })();
+  var picPattern = pic('<rect x="8" y="6" width="384" height="192" rx="10" fill="#fef3c7"/>' + filings(0.6, 8, 6, true, [14, 12, 626, 308], 15, 4.2) + barAt(0.6, 8, 6) +
+    T(200, 226, 'từ phổ', 'the field pattern', lb('#92400e', 19)), 250);
+  var picDense = pic(fieldArt(0.6, 8, 6, { arrows: false }) +
+    '<circle cx="' + f1(8 + 0.6 * 390) + '" cy="' + f1(6 + 0.6 * 160) + '" r="26" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="6 4"/>' +
+    '<circle cx="46" cy="164" r="24" fill="none" stroke="' + BLUE + '" stroke-width="3" stroke-dasharray="6 4"/>' +
+    T(300, 226, 'mau: mạnh', 'close: strong', lb(RED, 18)) + T(90, 226, 'thưa: yếu', 'spread: weak', lb(BLUE, 18)), 250);
+  function artLoop() { return fieldArt(0.6, 8, 6, { inside: true }); }
+  var picLoop = pic(artLoop() + T(110, 226, 'ra N, vào S', 'out of N, into S', lb(TEAL, 17)) +
+    T(290, 226, 'mỗi điểm một hướng', 'one direction at each point', lb(INK, 16)), 250);
+
+  /* Chain 5: the Earth */
+  function earthLines(cx, cy, R, Ls, sides) {
+    var out = '';
+    Ls.forEach(function (L) {
+      sides.forEach(function (side) {
+        var top = Math.acos(Math.sqrt(1 / L)), d = '';
+        for (var k = 0; k <= 40; k++) {
+          var lat = -top + 2 * top * k / 40, r = R * L * Math.cos(lat) * Math.cos(lat);
+          d += (k ? 'L' : 'M') + f1(cx + side * r * Math.cos(lat)) + ' ' + f1(cy - r * Math.sin(lat));
+        }
+        out += '<path d="' + d + '" fill="none" stroke="' + TEAL + '" stroke-width="2.2"/>' + head(cx + side * R * L, cy - 8, -Math.PI / 2, TEAL, 11);
+      });
+    });
+    return out;
+  }
+  function earth(cx, cy, R) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#bfdbfe" stroke="#1e40af" stroke-width="3"/>' +
+      '<path d="M' + f1(cx - 0.6 * R) + ' ' + f1(cy - 0.35 * R) + 'q' + f1(0.3 * R) + ' ' + f1(-0.3 * R) + ' ' + f1(0.5 * R) + ' 0t' + f1(0.1 * R) + ' ' + f1(0.45 * R) + 't' + f1(-0.5 * R) + ' ' + f1(0.1 * R) + 'z" fill="#86efac" opacity="0.8"/>' +
+      magV(cx - 0.13 * R, cy - 0.62 * R, 0.26 * R, 1.24 * R, false, 16);
+  }
+  var picFar = pic('<rect x="0" y="168" width="400" height="52" fill="#bbf7d0"/><rect x="0" y="204" width="400" height="16" rx="0" fill="#bbf7d0"/>' +
+    '<rect x="52" y="112" width="12" height="58" fill="#92400e"/><circle cx="58" cy="100" r="32" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>' +
+    compass(200, 104, 54, -90) + arrow(340, 160, 340, 74, GREEN, 5) + T(340, 50, 'Bắc', 'North', lb(GREEN, 18)) +
+    T(200, 198, 'xa mọi nam châm', 'far from all magnets', lb('#14532d', 17)), 220);
+  function artEarth() {
+    return earth(130, 128, 82) + T(130, 22, 'Bắc địa lí', 'geographic north', lb(GREEN, 17)) +
+      compass(306, 112, 40, -90) + '<path d="M306 70Q240 22 160 66" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="7 5"/>' + head(156, 69, 2.6, '#7c3aed', 12) +
+      T(306, 186, 'khác tên: hút', 'unlike poles attract', lb('#7c3aed', 17));
+  }
+  var picEarth = pic(artEarth(), 226);
+  var picDip = (function () {
+    var cx = 140, cy = 132, R = 56, out = earthLines(cx, cy, R, [1.5, 2.2], [1, -1]) + earth(cx, cy, R);
+    function needleAt(lat, gap, r) {
+      var a = lat * Math.PI / 180, n = EARTH_DIR(lat), x = cx + (R + gap) * Math.cos(a), y = cy - (R + gap) * Math.sin(a);
+      return compass(f1(x), f1(y), r, Math.atan2(-n.y, n.x) * 180 / Math.PI);
+    }
+    [4, 7].forEach(function (L) {
+      var top = Math.acos(Math.sqrt(1 / L)), from = L === 4 ? 0.72 : 0.95, d = '', mid;
+      for (var k = 0; k <= 20; k++) {
+        var lat = from + (top - from) * k / 20, r = R * L * Math.cos(lat) * Math.cos(lat), px = cx + r * Math.cos(lat), py = cy - r * Math.sin(lat);
+        d += (k ? 'L' : 'M') + f1(px) + ' ' + f1(py);
+        if (k === 10) mid = [px, py];
+        if (k === 12) out += head(px, py, Math.atan2(py - mid[1], px - mid[0]), TEAL, 11);
+      }
+      out += '<path d="' + d + '" fill="none" stroke="' + TEAL + '" stroke-width="2.2"/>';
+    });
+    out += needleAt(52, 16, 16) + needleAt(0, 24, 17);
+    return pic(out + T(140, 30, 'Bắc', 'North', lb(GREEN, 17)) + seg(250, 76, 204, 76, MUTED, 2, ' stroke-dasharray="4 4"') +
+      T(320, 62, 'gần cực:', 'near a pole:', lb(INK, 17)) + T(320, 108, 'kim nghiêng', 'the needle tilts', lb(INK, 17)), 214);
+  })();
+  var picNear = pic('<rect x="20" y="10" width="170" height="200" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>' + seg(36, 60, 36, 150, '#94a3b8', 5) +
+    magnet(120, 92, 66, 30, false, 16) + compass(262, 107, 40, 180) +
+    '<path d="M262 61V25" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>' + head(262, 20, -Math.PI / 2, '#94a3b8', 11) + T(296, 30, 'Bắc', 'North', lb(MUTED, 16)) +
+    T(104, 186, 'nam châm tủ lạnh', 'fridge magnet', lb(INK, 16)) + T(300, 186, 'kim lệch', 'the needle swings', lb(RED, 18)), 220);
+
+  /* Summary map */
+  var figMap = (function () {
+    function panel(x, y, art, l) {
+      return '<rect x="' + x + '" y="' + y + '" width="320" height="236" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>' + art +
+        T(x + 160, y + 200, l[0], l[1], lb(l[2] || INK, 20));
+    }
+    return '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>' +
+      panel(10, 12, grp(26, 18, 0.72, artPoles()), ['Cùng tên đẩy, khác tên hút', 'Like repel, unlike attract']) +
+      panel(430, 12, grp(446, 22, 0.72, artWhich()), ['Hút sắt, thép, niken, cobalt', 'Attracts iron, steel, nickel, cobalt']) +
+      panel(10, 352, grp(26, 356, 0.72, artLoop()), ['Đường sức: ra N, vào S', 'Field lines: out of N, into S', TEAL]) +
+      panel(430, 352, grp(456, 356, 0.68, artEarth()), ['Trái Đất: nam châm khổng lồ', 'The Earth: a giant magnet', GREEN]) +
+      '<circle cx="380" cy="300" r="96" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
+      T(380, 298, 'Nam châm', 'Magnets', lb('#1e3a8a', 24)) +
+      '</svg>';
+  })();
 
   KL.registerLesson({
     id: 'p7-magnet',
-    version: 2,
+    version: 3,
     minutes: 40,
     summary: bi('Hai nam châm đẩy nhau qua tấm bìa. Con lần ra vì sao: cực từ, từ trường vô hình, mạt sắt vẽ ra đường sức và la bàn chỉ Bắc.', 'Two magnets push each other through card. Find out why: poles, an invisible field, iron filings that draw field lines, and a compass that points north.'),
     terms: [
@@ -125,26 +393,38 @@
       why: {
         blocks: [
           { type: 'chain', title: bi('Hai cực và lực giữa chúng', 'Two poles and the force between them'), items: [
-            bi('Treo một nam châm bằng sợi chỉ cho xoay tự do: một đầu luôn quay về phía Bắc. Đầu đó gọi là cực Bắc (N), đầu kia là cực Nam (S). Nam châm nào cũng có đủ cả hai cực.', 'Hang a magnet on a thread so it can turn: one end always swings towards the north. That end is the north pole (N), the other is the south pole (S). Every magnet has both poles.'),
-            bi('Ở bàn thử, hai cực cùng tên (N–N hoặc S–S) đẩy nhau, hai cực khác tên (N–S) hút nhau. Chỉ cần nhìn hai đầu đang đối diện là đoán được đẩy hay hút.', 'In the lab, like poles (N–N or S–S) repelled and unlike poles (N–S) attracted. Just look at the two facing ends to predict push or pull.'),
-            bi('Lực nằm trên cả hai thanh: hai mũi tên luôn dài bằng nhau và ngược chiều. Tay giữ yên một thanh không có nghĩa thanh đó không chịu lực; tay chỉ cân bằng lực ấy.', 'The force acts on both magnets: the two arrows are always equal and opposite. A hand holding one magnet still does not mean it feels no force; the hand just balances it.'),
-            bi('Lực mạnh khi hai thanh gần nhau, yếu dần khi ra xa, và đi qua cả tấm bìa mỏng. Nam châm tác dụng từ xa, không cần chạm. Phải có thứ gì đó lan ra trong khoảng không quanh nam châm.', 'The force is strong when close, weaker with distance, and passes through thin card. A magnet acts at a distance, with no touching. Something must spread out through the space around it.')
+            { svg: picHang, alt: bi('Thanh nam châm treo bằng sợi chỉ, đầu N quay về phía Bắc. Nam châm có đủ cực N và cực S.', 'A bar magnet hangs on a thread with its N end turned to the north. The magnet has both an N and an S pole.'),
+              text: bi('Treo nam châm cho xoay tự do: một đầu quay về phía Bắc, gọi là **cực Bắc (N)**; đầu kia là **cực Nam (S)**.', 'Hang a magnet so it can turn freely: one end swings to the north. That is the **north pole (N)**; the other is the **south pole (S)**.') },
+            { svg: picPoles, alt: bi('Trên: hai cực N đối diện, hai mũi tên đẩy ra xa. Dưới: cực N đối diện cực S, hai mũi tên kéo lại gần.', 'Top: two N poles face each other and the arrows push apart. Bottom: an N pole faces an S pole and the arrows pull together.'),
+              text: bi('**Cùng tên** (N–N, S–S) thì **đẩy** nhau, **khác tên** (N–S) thì **hút** nhau. Nhìn hai đầu đối diện là đoán được.', '**Like poles** (N–N, S–S) **repel**; **unlike poles** (N–S) **attract**. Look at the two facing ends to predict which.') },
+            { svg: picEqual, alt: bi('Hai nam châm đẩy nhau, hai mũi tên lực dài bằng nhau và ngược chiều. Một bàn tay giữ thanh bên trái.', 'Two magnets repel; the two force arrows are equal in length and opposite. A hand holds the left magnet.'),
+              text: bi('Lực đặt lên cả hai thanh: hai mũi tên dài bằng nhau, ngược chiều. Tay giữ yên một thanh chỉ cân bằng lực ấy.', 'The force acts on both magnets: the arrows are equal and opposite. A hand holding one still just balances that force.') },
+            { svg: picGap, alt: bi('Trên: hai nam châm gần nhau, tấm bìa ở giữa, mũi tên lực dài. Dưới: hai thanh xa nhau, mũi tên lực ngắn.', 'Top: two magnets close together with card between, long force arrows. Bottom: magnets far apart, short arrows.'),
+              text: bi('Gần thì lực mạnh, xa thì yếu, và lực đi qua cả tấm bìa mỏng. Nam châm tác dụng từ xa, không cần chạm.', 'Close means strong, far means weak, and the force passes through thin card. A magnet acts at a distance, with no touching.') }
           ] },
           { type: 'figure', svg: breakFig, alt: bi('Một thanh nam châm bẻ đôi thành hai mảnh; mỗi mảnh vẫn có cực S và cực N.', 'A bar magnet broken into two pieces; each piece still has an S pole and an N pole.'), caption: bi('Bẻ đôi không tách được cực N khỏi cực S.', 'Breaking a magnet does not separate N from S.') },
           { type: 'callout', kind: 'myth', text: bi('**"Bẻ đôi thanh nam châm thì được một mảnh chỉ có cực N, một mảnh chỉ có cực S."** Không đúng: mỗi mảnh mới lại có đủ hai cực. Người ta chưa từng tìm thấy một cực từ đứng riêng một mình.', '**"Break a magnet and you get one piece with only N and one with only S."** Not so: each new piece again has both poles. A single pole on its own has never been found.') },
           { type: 'widget', widget: 'p7-magnet/materials' },
           { type: 'callout', kind: 'myth', text: bi('**"Nam châm hút mọi kim loại."** Thử với lon nước ngọt (nhôm) và dây đồng: không hút rõ. Chỉ sắt, thép, niken, cobalt và hợp kim của chúng là vật liệu từ. Kẹp giấy thép và lon đồ hộp có thép nên bị hút.', '**"A magnet attracts every metal."** Try a soft-drink can (aluminium) and copper wire: no clear pull. Only iron, steel, nickel, cobalt and their alloys are magnetic materials. Steel paper clips and food cans contain steel, so they are attracted.') },
           { type: 'chain', title: bi('Vì sao kẹp thép lại hút được kẹp thép khác?', 'Why can a steel clip pick up another steel clip?'), items: [
-            bi('Chạm một kẹp thép vào nam châm: kẹp đó hút được kẹp thứ hai, rồi thứ ba, thành một chuỗi nhỏ.', 'Touch a steel clip to a magnet: it picks up a second clip, then a third, forming a small chain.'),
-            bi('Kéo nam châm ra, các kẹp thường rời nhau và rơi. Vậy khi ở gần nam châm, mỗi kẹp trở thành một nam châm yếu và tạm thời. Hiện tượng đó gọi là nhiễm từ.', 'Pull the magnet away and the clips usually separate and fall. So near a magnet each clip becomes a weak, temporary magnet. This is called magnetisation.'),
-            bi('Chỉ vật liệu từ mới nhiễm từ rõ. Nhôm, đồng, nhựa, gỗ thì không, nên nam châm không hút chúng.', 'Only magnetic materials magnetise clearly. Aluminium, copper, plastic and wood do not, so a magnet does not attract them.'),
-            bi('Sắt non nhiễm từ mạnh nhưng mất từ tính rất nhanh. Thép cứng nhiễm từ khó hơn nhưng giữ được lâu, nên dùng làm nam châm vĩnh cửu. Bài sau, con sẽ dùng sắt non làm lõi nam châm điện.', 'Soft iron magnetises strongly but loses it quickly. Hard steel is harder to magnetise but keeps it, so it makes permanent magnets. In the next lesson soft iron becomes the core of an electromagnet.')
+            { svg: picClipChain, alt: bi('Ba kẹp giấy thép treo nối nhau thành chuỗi dưới một nam châm.', 'Three steel paper clips hang in a chain under a magnet.'),
+              text: bi('Chạm một kẹp thép vào nam châm: nó hút được kẹp thứ hai, rồi thứ ba, thành một chuỗi nhỏ.', 'Touch a steel clip to a magnet: it picks up a second clip, then a third, in a small chain.') },
+            { svg: picTemp, alt: bi('Trái: kẹp treo dưới nam châm. Phải: nam châm nhấc đi, các kẹp rơi xuống bàn.', 'Left: clips hang under the magnet. Right: the magnet is lifted away and the clips fall.'),
+              text: bi('Kéo nam châm ra, kẹp thường rơi. Vậy ở gần nam châm, mỗi kẹp thành nam châm yếu, tạm thời: đó là **nhiễm từ**.', 'Pull the magnet away and the clips usually fall. So near a magnet each clip is a weak, temporary magnet: **magnetisation**.') },
+            { svg: picWhich, alt: bi('Đinh sắt và kẹp thép dính vào nam châm. Lon nhôm, dây đồng, thước nhựa, que gỗ nằm yên trên bàn.', 'An iron nail and a steel clip stick to the magnet. An aluminium can, copper wire, a plastic ruler and a wooden stick stay on the table.'),
+              text: bi('Chỉ vật liệu từ mới nhiễm từ rõ. Nhôm, đồng, nhựa, gỗ thì không, nên nam châm không hút chúng.', 'Only magnetic materials magnetise clearly. Aluminium, copper, plastic and wood do not, so a magnet does not attract them.') },
+            { svg: picSoftHard, alt: bi('Nam châm đã nhấc đi. Thanh sắt non thả rơi hết kẹp; thanh thép vẫn giữ kẹp.', 'The magnet has been taken away. The soft iron bar drops all its clips; the steel bar still holds its clips.'),
+              text: bi('**Sắt non** nhiễm từ mạnh nhưng mất từ tính nhanh. **Thép** cứng khó nhiễm từ hơn nhưng giữ lâu, làm nam châm vĩnh cửu.', '**Soft iron** magnetises strongly but loses it fast. Hard **steel** is harder to magnetise but keeps it: permanent magnets.') }
           ] },
           { type: 'chain', title: bi('Từ lực đến hướng tại một điểm', 'From a force to a direction at a point'), items: [
-            bi('Hai thanh không chạm nhau mà vẫn đẩy hay hút: tác dụng lan ra trong không gian quanh nam châm. Vùng không gian đó gọi là từ trường.', 'Two magnets push or pull without touching: the effect spreads through the space around a magnet. That region is the magnetic field.'),
-            bi('Từ trường không nhìn thấy, nhưng ta phát hiện được: đặt một kim nam châm nhỏ vào đó, kim bị lực từ làm quay.', 'The field cannot be seen, but we can detect it: put a small magnetic needle there and the magnetic force turns it.'),
-            bi('Kim la bàn quay tự do rồi đứng yên: đầu N của kim chỉ một hướng. Ta quy ước đó là hướng của từ trường tại chỗ đặt kim.', 'A freely turning compass needle settles with its N end pointing one way. By convention, that is the direction of the field where the needle sits.'),
-            bi('Dời kim sang điểm khác thì hướng đổi theo: ngoài cực N, kim chỉ ra xa; trên giữa thanh, kim chỉ về phía S. Nối các hướng ấy lại ta có đường sức từ.', 'Move the needle and the direction changes: beyond N it points away; above the middle it points towards S. Joining those directions gives a magnetic field line.')
+            { svg: picRegion, alt: bi('Thanh nam châm ở giữa một vùng tô mờ quanh nó: từ trường.', 'A bar magnet in the middle of a shaded region around it: the magnetic field.'),
+              text: bi('Không chạm mà vẫn đẩy hay hút: tác dụng lan ra trong không gian quanh nam châm. Vùng đó gọi là **từ trường**.', 'Push or pull with no touching: the effect spreads through the space around a magnet. That region is the **magnetic field**.') },
+            { svg: picDetect, alt: bi('Một la bàn đặt gần thanh nam châm; kim xoay đi.', 'A compass placed near a bar magnet; the needle turns.'),
+              text: bi('Từ trường không nhìn thấy, nhưng phát hiện được: đặt một kim nam châm nhỏ vào đó, kim bị lực từ làm quay.', 'The field cannot be seen, but we can detect it: put a small magnetic needle in it and the magnetic force turns it.') },
+            { svg: picNeedle, alt: bi('Kim la bàn lớn; mũi tên xanh nối dài từ đầu N màu đỏ là hướng từ trường.', 'A large compass needle; a green arrow continuing from the red N end shows the field direction.'),
+              text: bi('Kim la bàn quay tự do rồi đứng yên. Hướng đầu N của kim là **hướng của từ trường** tại chỗ đó (quy ước).', 'A freely turning needle settles. Where its N end points is **the field direction** at that spot (a convention).') },
+            { svg: picTrace, alt: bi('Bốn la bàn nhỏ đặt dọc một đường cong nét đứt từ cực N vòng sang cực S; kim nào cũng chỉ dọc theo đường đó.', 'Four small compasses sit along a dashed curve from the N pole round to the S pole; each needle points along the curve.'),
+              text: bi('Dời kim: ngoài cực N, kim chỉ ra xa; trên giữa thanh, kim chỉ về S. Nối các hướng lại: **đường sức từ**.', 'Move the needle: beyond N it points away; above the middle it points to S. Join the directions: a **field line**.') }
           ] },
           { type: 'check', question: q('c-gap', 'explain', 'Con đưa kim la bàn lại gần một thanh nam châm, không chạm. Kim xoay đi. Vì sao?', 'You bring a compass close to a bar magnet without touching it. The needle turns. Why?', [
             option('Từ trường của thanh tác dụng lực lên kim', 'The bar\'s magnetic field exerts a force on the needle', 'Kim là một nam châm nhỏ có thể xoay trên trục; lực từ từ trường làm nó quay.', 'The needle is a small magnet free to pivot; the force from the field turns it.', true),
@@ -153,17 +433,25 @@
           ], 'Một kim quay tự do phản ứng với từ trường dù không chạm vật tạo ra từ trường.', 'A freely pivoting needle responds to a magnetic field without touching its source.') },
           { type: 'figure', widget: 'p7-magnet/fieldmap', alt: bi('Đường sức từ quanh thanh nam châm: đi ra từ N, đi vào S, mau ở gần cực.', 'Field lines around a bar magnet: leaving N, entering S, close together near the poles.'), caption: bi('Đường sức từ của thanh nam châm (hình dạng, không phải số đo).', 'Field lines of a bar magnet (shape only, not measurements).') },
           { type: 'chain', title: bi('Từ phổ và đường sức từ', 'The filings pattern and field lines'), items: [
-            bi('Rắc mạt sắt lên tờ bìa đặt trên nam châm rồi gõ nhẹ. Mỗi mạt sắt nhiễm từ thành một kim nam châm tí hon và xoay theo hướng từ trường tại chỗ nó.', 'Sprinkle iron filings on card over a magnet and tap. Each filing becomes a tiny magnetic needle and turns along the field where it lies.'),
-            bi('Các mạt sắt xếp thành những đường cong nối hai cực. Hình đó gọi là từ phổ; nó cho ta thấy hình dạng của đường sức từ.', 'The filings line up in curves joining the poles. This is the magnetic field pattern, and it shows the shape of the field lines.'),
-            bi('Gần cực, mạt sắt dày và các đường sức mau; xa dần thì thưa. Nơi đường sức mau là nơi từ trường mạnh.', 'Near the poles the filings are dense and the lines close together; farther away they spread out. Where lines are close, the field is stronger.'),
-            bi('Quy ước chiều: bên ngoài thanh, đường sức đi ra từ cực N và đi vào cực S; trong thanh nó đi tiếp từ S về N, nên mỗi đường là một vòng khép kín. Hai đường sức không cắt nhau vì mỗi điểm chỉ có một hướng.', 'Direction convention: outside the bar, lines leave N and enter S; inside, they continue from S to N, so each line is a closed loop. Two lines never cross because each point has just one direction.')
+            { svg: picSprinkle, alt: bi('Hai tấm bìa trên nam châm. Trước khi gõ, mạt sắt nằm lộn xộn. Sau khi gõ, mạt sắt xếp theo đường cong.', 'Two cards over a magnet. Before tapping, the filings lie every which way. After tapping, they line up in curves.'),
+              text: bi('Rắc mạt sắt lên bìa trên nam châm, gõ nhẹ. Mỗi mạt nhiễm từ thành kim nam châm tí hon, xoay theo từ trường.', 'Sprinkle iron filings on card over a magnet and tap. Each filing becomes a tiny magnetic needle and turns with the field.') },
+            { svg: picPattern, alt: bi('Mạt sắt xếp thành những đường cong nối cực N với cực S.', 'Iron filings form curves joining the N pole to the S pole.'),
+              text: bi('Mạt sắt xếp thành những đường cong nối hai cực. Hình đó là **từ phổ**: nó cho thấy hình dạng đường sức từ.', 'The filings line up in curves joining the poles. This is the **field pattern**: it shows the shape of the field lines.') },
+            { svg: picDense, alt: bi('Đường sức quanh thanh nam châm. Vòng đỏ ở cực N: đường sức mau. Vòng xanh ở xa: đường sức thưa.', 'Field lines around a bar magnet. Red ring at the N pole: lines close together. Blue ring far away: lines spread out.'),
+              text: bi('Gần cực, mạt sắt dày, đường sức mau; xa dần thì thưa. Nơi đường sức mau, từ trường mạnh.', 'Near the poles the filings are dense and the lines close; farther away they spread out. Close lines mean a strong field.') },
+            { svg: picLoop, alt: bi('Đường sức có mũi tên đi ra từ cực N, vòng sang cực S; trong thanh có mũi tên nét đứt từ S về N. Các đường không cắt nhau.', 'Field lines with arrows leave the N pole and curve round to the S pole; inside the bar a dashed arrow goes from S to N. The lines never cross.'),
+              text: bi('Quy ước: ngoài thanh, đường sức ra từ N, vào S; trong thanh từ S về N, thành vòng kín. Chúng không cắt nhau.', 'Convention: outside the bar, lines leave N and enter S; inside, from S to N, making closed loops. They never cross.') }
           ] },
-          { type: 'callout', kind: 'model', text: bi('Hình đường sức trong mô phỏng được dựng từ hai cực ở hai đầu thanh, chỉ đúng hình dạng bên ngoài thanh; phần trong thanh vẽ nét đứt. Chỉ số lực, độ mạnh và hình Trái Đất là mô hình lý tưởng, không phải số đo thật. Mạt sắt thật cho hình rõ hay mờ tuỳ lượng mạt.', 'Field lines in the simulation come from two poles at the ends of the bar, so only the outside shape is right; the inside is dashed. Force, field values and the Earth picture are an idealised model, not real measurements. Real filings give a clearer or fainter pattern depending on how many there are.') },
+          { type: 'callout', kind: 'model', text: bi('Mô phỏng dựng đường sức từ hai cực ở hai đầu thanh, chỉ đúng hình bên ngoài; trong thanh vẽ nét đứt. Lực, độ mạnh, hình Trái Đất là mô hình lý tưởng, không phải số đo. Mạt sắt thật: rõ hay mờ tuỳ lượng.', 'The simulation builds field lines from two poles at the ends of the bar, so only the outside shape is right; the inside is dashed. Forces, field values and the Earth picture are an idealised model, not measurements. Real filings: clear or faint depending on how many.') },
           { type: 'chain', title: bi('La bàn chỉ Bắc vì Trái Đất là nam châm', 'A compass points north because the Earth is a magnet'), items: [
-            bi('Đem một la bàn ra xa mọi nam châm: kim vẫn chỉ Bắc–Nam. Chỉ có một từ trường lớn hơn đang chi phối kim: từ trường của chính Trái Đất.', 'Take a compass far from all magnets and it still points north–south. Only a larger field can be steering it: the Earth\'s own field.'),
-            bi('Trái Đất giống một thanh nam châm khổng lồ. Đầu N của kim chỉ về phía Bắc, mà chỉ cực khác tên mới hút nhau, nên gần cực Bắc địa lí là cực từ thuộc loại S của "nam châm Trái Đất".', 'The Earth acts like a giant bar magnet. The needle\'s N end points north, and only unlike poles attract, so near the geographic north lies a magnetic pole of the S kind in the "Earth magnet".'),
-            bi('Kim chỉ gần đúng Bắc địa lí, lệch ít hay nhiều tuỳ nơi (độ từ thiên); ở nước ta độ lệch này nhỏ. Càng gần cực, đường sức càng cắm xuống đất nên kim nghiêng.', 'The needle points close to geographic north, off by more or less depending on place (declination); in Vietnam it is small. Nearer the poles field lines dive into the ground, so a needle tilts.'),
-            bi('Từ trường Trái Đất khá yếu: một nam châm nhỏ ở gần (khoá túi, loa, nam châm tủ lạnh) là át được và làm kim lệch. Muốn dò hướng, để la bàn cách xa nam châm và đồ sắt.', 'Earth\'s field is fairly weak: a small nearby magnet (bag clasp, speaker, fridge magnet) overpowers it and swings the needle. To find a direction, keep the compass away from magnets and iron.')
+            { svg: picFar, alt: bi('La bàn đặt ngoài trời, xa mọi nam châm; kim chỉ về phía Bắc.', 'A compass outdoors, far from all magnets; the needle points north.'),
+              text: bi('Đem la bàn ra xa mọi nam châm: kim vẫn chỉ Bắc–Nam. Phải có từ trường lớn chi phối kim: **từ trường Trái Đất**.', 'Take a compass far from all magnets: it still points north–south. A larger field must steer it: **the Earth\'s field**.') },
+            { svg: picEarth, alt: bi('Trái Đất có một thanh nam châm bên trong, cực S ở phía Bắc địa lí, cực N ở phía Nam. Đầu N của kim la bàn bị hút về phía Bắc.', 'The Earth with a bar magnet inside: its S pole towards geographic north, its N pole towards the south. The compass needle\'s N end is drawn north.'),
+              text: bi('Trái Đất như nam châm khổng lồ. Đầu N của kim bị hút về Bắc, nên gần Bắc địa lí là cực **loại S**.', 'The Earth acts like a giant magnet. The needle\'s N end is drawn north, so near geographic north is an **S-type** pole.') },
+            { svg: picDip, alt: bi('Trái Đất với các đường sức từ. La bàn ở gần cực có kim chúc xuống đất; la bàn ở giữa có kim song song mặt đất.', 'The Earth with its field lines. A compass near a pole has its needle dipping into the ground; one in the middle has its needle level with the ground.'),
+              text: bi('Kim chỉ gần Bắc địa lí, lệch tuỳ nơi (độ từ thiên), ở nước ta nhỏ. Gần cực, đường sức cắm xuống: kim nghiêng.', 'The needle points close to geographic north, off by an amount that depends on place (declination); small in Vietnam. Near the poles the lines dive down: the needle tilts.') },
+            { svg: picNear, alt: bi('La bàn đặt cạnh nam châm trên cửa tủ lạnh; kim quay về phía nam châm thay vì chỉ Bắc.', 'A compass beside a magnet on a fridge door; the needle turns towards the magnet instead of north.'),
+              text: bi('Từ trường Trái Đất khá yếu: nam châm nhỏ ở gần (loa, khoá túi) át được. Dò hướng: tránh xa nam châm, đồ sắt.', 'Earth\'s field is fairly weak: a small nearby magnet (speaker, bag clasp) overpowers it. To find direction, keep away from magnets and iron.') }
           ] },
           { type: 'widget', widget: 'p7-magnet/earth' },
           { type: 'check', question: q('c-earth', 'explain', 'Đầu N của kim la bàn chỉ về phía Bắc địa lí. Từ đó suy ra gì về từ cực của Trái Đất ở gần phía Bắc địa lí?', 'The N end of a compass points to geographic north. What follows about the Earth\'s magnetic pole near geographic north?', [
@@ -174,16 +462,22 @@
         ]
       },
       summary: {
-        figure: { svg: mapFig, alt: bi('Bốn nhánh quanh Nam châm và từ trường. Hai cực: N gặp N đẩy, N gặp S hút, bẻ đôi vẫn đủ hai cực. Vật liệu từ: sắt, thép, niken, cobalt bị hút; nhôm, đồng, nhựa không. Từ trường: la bàn chỉ hướng, đường sức ra từ N vào S, mau thì mạnh. Trái Đất là nam châm khổng lồ nên la bàn chỉ Bắc.', 'Four branches around Magnets and fields. Two poles: N-N repels, N-S attracts, a broken magnet still has two poles. Magnetic materials: iron, steel, nickel, cobalt are attracted; aluminium, copper, plastic are not. Field: a compass shows direction, lines leave N and enter S, close lines mean strong. The Earth is a giant magnet, so a compass points north.') },
+        figure: { svg: figMap, alt: bi('Sơ đồ: ở giữa là Nam châm, bốn nhánh. Một: hai cực cùng tên đẩy nhau, khác tên hút nhau. Hai: nam châm hút đinh sắt và kẹp thép, không hút lon nhôm, dây đồng, thước nhựa, que gỗ. Ba: đường sức đi ra từ N, vào S. Bốn: Trái Đất là nam châm khổng lồ, kéo đầu N của kim la bàn về phía Bắc.', 'Diagram: Magnets in the centre, four branches. One: like poles repel, unlike poles attract. Two: a magnet picks up an iron nail and a steel clip, not an aluminium can, copper wire, plastic ruler or wooden stick. Three: field lines leave N and enter S. Four: the Earth is a giant magnet that draws a compass needle\'s N end to the north.'),
+          caption: bi('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          bi('Hai cực cùng tên đẩy nhau, khác tên hút nhau; nam châm bẻ đôi vẫn có đủ hai cực.', 'Like poles repel, unlike poles attract; a broken magnet still has two poles.'),
-          bi('Nam châm chỉ hút rõ vật liệu từ: sắt, thép, niken, cobalt. Nhôm, đồng, nhựa, gỗ thì không.', 'A magnet clearly attracts only magnetic materials: iron, steel, nickel, cobalt. Not aluminium, copper, plastic or wood.'),
-          bi('Quanh nam châm có từ trường; đầu N của kim la bàn chỉ hướng từ trường tại nơi đặt kim.', 'A magnet has a magnetic field around it; the N end of a compass shows the field direction where it sits.'),
-          bi('Từ phổ cho thấy đường sức từ: ngoài thanh chúng đi ra từ N, vào S; chỗ nào mau thì từ trường mạnh.', 'The filings pattern shows field lines: outside the bar they leave N and enter S; where close, the field is strong.'),
-          bi('Trái Đất là một nam châm khổng lồ nên la bàn chỉ Bắc; nam châm gần kim có thể át từ trường Trái Đất.', 'The Earth is a giant magnet, so a compass points north; a nearby magnet can overpower Earth\'s field.')
+          { svg: picPoles, alt: bi('Cùng tên đẩy, khác tên hút.', 'Like poles repel, unlike poles attract.'),
+            text: bi('Cùng tên đẩy nhau, khác tên hút nhau. Bẻ đôi vẫn đủ hai cực.', 'Like poles repel, unlike attract. A broken magnet still has both poles.') },
+          { svg: picWhich, alt: bi('Nam châm hút sắt, thép; không hút nhôm, đồng, nhựa, gỗ.', 'A magnet attracts iron and steel, not aluminium, copper, plastic or wood.'),
+            text: bi('Chỉ hút rõ sắt, thép, niken, cobalt; không hút nhôm, đồng, nhựa, gỗ.', 'It clearly attracts only iron, steel, nickel, cobalt; not aluminium, copper, plastic, wood.') },
+          { svg: picNeedle, alt: bi('Đầu N của kim la bàn chỉ hướng từ trường.', 'The compass needle\'s N end shows the field direction.'),
+            text: bi('Quanh nam châm có từ trường; đầu N la bàn chỉ hướng từ trường.', 'A magnet has a field around it; a compass N end shows its direction.') },
+          { svg: picLoop, alt: bi('Đường sức đi ra từ N, vào S.', 'Field lines leave N and enter S.'),
+            text: bi('Từ phổ cho thấy đường sức: ra N, vào S; mau là mạnh.', 'Filings show the field lines: out of N, into S; close means strong.') },
+          { svg: picEarth, alt: bi('Trái Đất là nam châm khổng lồ; kim la bàn chỉ Bắc.', 'The Earth is a giant magnet; a compass points north.'),
+            text: bi('Trái Đất là nam châm khổng lồ, nên la bàn chỉ Bắc.', 'The Earth is a giant magnet, so a compass points north.') }
         ],
         links: [
-          { lesson: 'p7-electromagnet', note: bi('Bài sau: dòng điện cũng tạo ra từ trường. Quấn dây thành ống dây quanh lõi sắt non, ta được nam châm bật tắt được. Con vẫn dùng la bàn dò hướng và cực N, S như bài này.', 'Next lesson: an electric current also makes a field. Wind wire round a soft iron core and you get a magnet you can switch on and off, probed with a compass and N, S poles as here.') }
+          { lesson: 'p7-electromagnet', note: bi('Bài sau: dòng điện cũng tạo ra từ trường. Ống dây quấn quanh lõi sắt non thành nam châm bật tắt được.', 'Next: an electric current also makes a field. A coil round a soft iron core becomes a magnet you can switch on and off.') }
         ]
       },
       practice: {

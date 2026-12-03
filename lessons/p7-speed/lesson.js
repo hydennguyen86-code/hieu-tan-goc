@@ -7,9 +7,6 @@
   var KL = root.KL, T = KL.svg.t;
   var INK = '#1e293b', BLUE = '#2563eb', ORANGE = '#ea580c', GREEN = '#15803d', MUTED = '#64748b', PURPLE = '#7c3aed', RED = '#dc2626';
 
-  function box(x, y, w, h, fill, stroke) {
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
-  }
   function line(x1, y1, x2, y2, color, w, dash) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 3) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>';
   }
@@ -55,55 +52,11 @@
     T(320, 268, 'Hình minh hoạ, không theo tỉ lệ', 'Illustration, not to scale', { size: 13, fill: MUTED }) +
     '</svg>';
 
-  /* Figure 2 (why): reading a distance-time graph - fast, stopped, slow */
-  var figRead = graph({ w: 640, h: 330, tMax: 60, sMax: 120, tStep: 10, sStep: 20, lines: [
-    { pts: [[0, 0], [20, 80]], color: BLUE },
-    { pts: [[20, 80], [35, 80]], color: PURPLE },
-    { pts: [[35, 80], [60, 110]], color: GREEN }
-  ] }).replace('</svg>',
-    T(170, 112, 'Dốc: đi nhanh', 'Steep: fast', { size: 15, weight: 800, fill: BLUE, anchor: 'end' }) +
-    T(323, 80, 'Ngang: đứng yên', 'Flat: standing still', { size: 15, weight: 800, fill: PURPLE }) +
-    T(530, 140, 'Thoải: đi chậm', 'Gentle: slow', { size: 15, weight: 800, fill: GREEN }) + '</svg>');
-
   /* Figure 3 (check): higher is not the same as faster */
   var figHigher = graph({ w: 640, h: 330, tMax: 40, sMax: 120, tStep: 5, sStep: 20, marks: [{ t: 25 }], lines: [
     { pts: [[0, 0], [40, 80]], color: BLUE, label: { vi: 'A', en: 'A', t: 37, s: 62 } },
     { pts: [[0, 0], [20, 0], [40, 100]], color: ORANGE, dash: '12 7', label: { vi: 'B', en: 'B', t: 38, s: 104, anchor: 'end' } }
   ] }).replace('</svg>', T(422, 60, 'giây thứ 25', 'second 25', { size: 14, weight: 700, fill: MUTED, anchor: 'start' }) + '</svg>');
-
-  /* Figure 4 (summary): the whole lesson in one picture */
-  var figMap = '<svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="760" height="520" fill="#f8fafc"/>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none">' +
-      '<path d="M380,180 L130,128"/><path d="M380,180 L380,128"/><path d="M380,180 L630,128"/>' +
-      '<path d="M380,326 L190,340"/><path d="M380,326 L570,340"/>' +
-    '</g>' +
-    box(200, 180, 360, 146, '#dbeafe', BLUE) +
-    T(380, 212, 'TỐC ĐỘ', 'SPEED', { size: 24, weight: 800, fill: '#1e3a8a' }) +
-    T(380, 264, 'quãng đường đi được trong 1 đơn vị thời gian', 'distance covered in one unit of time', { size: 13.5, fill: INK }) +
-    T(380, 300, 'v = s : t', 'v = s / t', { size: 17, weight: 800, fill: '#1e3a8a' }) +
-    box(10, 26, 240, 102, '#ffffff', MUTED) +
-    T(130, 54, 'So cho công bằng', 'Compare fairly', { size: 17, weight: 800, fill: INK }) +
-    T(130, 92, 'cùng thời gian hoặc cùng quãng đường', 'same time or same distance', { size: 12.5, fill: INK }) +
-    box(260, 26, 240, 102, '#ffffff', MUTED) +
-    T(380, 54, 'Đơn vị', 'Units', { size: 17, weight: 800, fill: INK }) +
-    T(380, 92, '1 m/s = 3,6 km/h', '1 m/s = 3.6 km/h', { size: 14, weight: 700, fill: INK }) +
-    box(510, 26, 240, 102, '#ffffff', MUTED) +
-    T(630, 54, 'Trung bình', 'Average', { size: 17, weight: 800, fill: INK }) +
-    T(630, 92, 'tổng quãng đường : tổng thời gian', 'total distance / total time', { size: 12.5, fill: INK }) +
-    box(20, 340, 340, 160, '#ede9fe', PURPLE) +
-    T(190, 366, 'Đồ thị quãng đường – thời gian', 'Distance-time graph', { size: 16, weight: 800, fill: '#4c1d95' }) +
-    line(50, 470, 50, 400, INK, 2.5) + line(50, 470, 150, 470, INK, 2.5) +
-    '<polyline fill="none" stroke="' + BLUE + '" stroke-width="4" points="50,470 85,420 115,420 150,405"/>' +
-    T(255, 412, 'dốc hơn = nhanh hơn', 'steeper = faster', { size: 13.5, fill: INK }) +
-    T(255, 446, 'nằm ngang = đứng yên', 'flat = not moving', { size: 13.5, fill: INK }) +
-    T(255, 480, 'đã đi: không giảm', 'travelled: never drops', { size: 13.5, fill: INK }) +
-    box(400, 340, 340, 160, '#dcfce7', GREEN) +
-    T(570, 366, 'Đo tốc độ', 'Measuring speed', { size: 16, weight: 800, fill: '#14532d' }) +
-    T(570, 404, 'thước + đồng hồ bấm giây', 'tape measure + stopwatch', { size: 13.5, fill: INK }) +
-    T(570, 438, 'cổng quang điện + đồng hồ hiện số', 'light gates + digital timer', { size: 13.5, fill: INK }) +
-    T(570, 472, 'thiết bị "bắn tốc độ"', 'speed gun', { size: 13.5, fill: INK }) +
-    '</svg>';
 
   /* Figure 5 (apply): a walk to school */
   var figTrip = graph({ w: 640, h: 330, tMax: 16, sMax: 1200, tStep: 2, sStep: 200, lines: [
@@ -111,9 +64,161 @@
   ] }).replace('Thời gian (s)', 'Thời gian (phút)').replace('Time (s)', 'Time (min)')
     .replace('</svg>', T(178, 175, 'P', 'P', { size: 18, weight: 800, fill: INK }) + T(329, 160, 'Q', 'Q', { size: 18, weight: 800, fill: INK }) + T(500, 110, 'R', 'R', { size: 18, weight: 800, fill: INK }) + '</svg>');
 
+  /* ---------- Picture-first kit (SPEC §21): one idea per picture, short labels ---------- */
+  function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function arr(x1, y1, x2, y2, color, w) {
+    var a = Math.atan2(y2 - y1, x2 - x1), L = 14, hw = 8, bx = x2 - L * Math.cos(a), by = y2 - L * Math.sin(a), px = -Math.sin(a) * hw, py = Math.cos(a) * hw;
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + color + '" stroke-width="' + (w || 5) + '" stroke-linecap="round"/>' +
+      '<path d="M' + x2 + ',' + y2 + ' L' + (bx + px).toFixed(1) + ',' + (by + py).toFixed(1) + ' L' + (bx - px).toFixed(1) + ',' + (by - py).toFixed(1) + ' Z" fill="' + color + '"/>';
+  }
+  /* stopwatch; `part` (0..1) of the dial is shaded = time used */
+  function watch(cx, cy, r, part, color) {
+    var s = '<rect x="' + (cx - 5) + '" y="' + (cy - r - 9) + '" width="10" height="8" fill="' + INK + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff" stroke="' + INK + '" stroke-width="3"/>';
+    if (part) {
+      var a = part * 2 * Math.PI - Math.PI / 2, ex = cx + (r - 3) * Math.cos(a), ey = cy + (r - 3) * Math.sin(a);
+      s += '<path d="M' + cx + ',' + cy + ' L' + cx + ',' + (cy - r + 3) + ' A' + (r - 3) + ',' + (r - 3) + ' 0 ' + (part > 0.5 ? 1 : 0) + ' 1 ' + ex.toFixed(1) + ',' + ey.toFixed(1) + ' Z" fill="' + (color || '#cbd5e1') + '" opacity="0.6"/>' +
+        line(cx, cy, ex.toFixed(1), ey.toFixed(1), INK, 3);
+    }
+    return s;
+  }
+  function lane(x, y, w) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="40" rx="8" fill="#fde4cf"/>'; }
+  function blueDot(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + BLUE + '"/>'; }
+  function orangeSq(x, y) { return '<rect x="' + (x - 12) + '" y="' + (y - 12) + '" width="24" height="24" rx="5" fill="' + ORANGE + '"/>'; }
+  function flag(x, y1, y2) {
+    var s = line(x, y1, x, y2, INK, 3);
+    for (var y = y1, i = 0; y < y2; y += 10, i++) s += '<rect x="' + (x + 2) + '" y="' + y + '" width="8" height="10" fill="' + (i % 2 ? '#fff' : INK) + '"/>';
+    return s;
+  }
+  /* small distance-time axes: origin (ox, oy), width w, height h */
+  function axes(ox, oy, w, h, labels) {
+    return arr(ox, oy, ox + w, oy, INK, 3) + arr(ox, oy, ox, oy - h, INK, 3) +
+      (labels === false ? '' : T(ox + w + 6, oy + 26, 'thời gian', 'time', { size: 16, weight: 700, fill: INK, anchor: 'end' }) +
+        T(ox + 10, oy - h + 4, 'quãng đường đã đi', 'distance travelled', { size: 16, weight: 700, fill: INK, anchor: 'start' }));
+  }
+  function poly(pts, color, w, dash) { return '<polyline fill="none" stroke="' + color + '" stroke-width="' + (w || 6) + '" stroke-linejoin="round" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>'; }
+  var LBL = { size: 18, weight: 700, fill: INK };
+
+  /* Way 1: same distance, less time wins */
+  var picSameDist = pic(T(200, 30, 'Cùng quãng đường', 'Same distance', { size: 19, weight: 800, fill: INK }) +
+    lane(20, 64, 290) + lane(20, 120, 290) + flag(300, 58, 166) + blueDot(286, 84) + orangeSq(286, 140) +
+    watch(350, 84, 20, 0.3, BLUE) + watch(350, 140, 20, 0.7, ORANGE) +
+    T(200, 200, 'Ít thời gian hơn: nhanh hơn', 'Less time: faster', { size: 18, weight: 800, fill: BLUE }), 236);
+  /* Way 2: same time, further wins */
+  var picSameTime = pic(T(200, 30, 'Cùng thời gian', 'Same time', { size: 19, weight: 800, fill: INK }) +
+    lane(20, 64, 300) + lane(20, 120, 300) + line(30, 84, 262, 84, BLUE, 4, '8 6') + blueDot(276, 84) + line(30, 140, 162, 140, ORANGE, 4, '8 6') + orangeSq(176, 140) +
+    watch(360, 84, 20, 0.5, '#94a3b8') + watch(360, 140, 20, 0.5, '#94a3b8') +
+    T(200, 200, 'Đi xa hơn: nhanh hơn', 'Further: faster', { size: 18, weight: 800, fill: BLUE }), 236);
+  /* Bring both to 1 second: 60 m in 15 s and 40 m in 8 s, drawn to the same scale (5 px per metre) */
+  function perSec(y, n, segM, color) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += '<rect x="' + (40 + i * segM * 5) + '" y="' + y + '" width="' + (segM * 5) + '" height="22" fill="' + color + '" opacity="' + (i % 2 ? 0.45 : 0.9) + '" stroke="#fff" stroke-width="1.5"/>';
+    return s;
+  }
+  var picPerSec = pic(
+    T(40, 34, 'An: 60 m trong 15 s', 'An: 60 m in 15 s', { size: 18, weight: 800, fill: BLUE, anchor: 'start' }) + perSec(60, 15, 4, BLUE) +
+    T(40, 106, 'mỗi giây 4 m', '4 m each second', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    T(40, 152, 'Bình: 40 m trong 8 s', 'Binh: 40 m in 8 s', { size: 18, weight: 800, fill: ORANGE, anchor: 'start' }) + perSec(178, 8, 5, ORANGE) +
+    T(40, 224, 'mỗi giây 5 m: nhanh hơn', '5 m each second: faster', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    T(384, 34, '1 ô = 1 s', '1 box = 1 s', { size: 16, weight: 700, fill: MUTED, anchor: 'end' }), 250);
+  /* the formula */
+  var picFormula = pic(
+    '<rect x="80" y="16" width="240" height="108" rx="16" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+    T(200, 70, 'v = s : t', 'v = s / t', { size: 42, weight: 800, fill: '#1e3a8a' }) +
+    T(70, 168, 'v: tốc độ', 'v: speed', { size: 18, weight: 800, fill: INK }) +
+    T(200, 168, 's: quãng đường', 's: distance', { size: 18, weight: 800, fill: INK }) +
+    T(330, 168, 't: thời gian', 't: time', { size: 18, weight: 800, fill: INK }), 200);
+  /* units */
+  var picUnits = pic(
+    '<rect x="12" y="12" width="182" height="190" rx="16" fill="#fff" stroke="' + BLUE + '" stroke-width="3"/>' +
+    '<rect x="206" y="12" width="182" height="190" rx="16" fill="#fff" stroke="' + GREEN + '" stroke-width="3"/>' +
+    watch(103, 52, 20, 0.25, BLUE) + T(103, 124, 'm/s', 'm/s', { size: 40, weight: 800, fill: BLUE }) +
+    T(103, 166, 'mét mỗi giây', 'metres each second', { size: 17, weight: 700, fill: INK }) +
+    '<circle cx="297" cy="52" r="22" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + line(297, 52, 297, 36, INK, 3) + line(297, 52, 309, 52, INK, 3) +
+    T(297, 124, 'km/h', 'km/h', { size: 40, weight: 800, fill: GREEN }) +
+    T(297, 166, 'ki-lô-mét mỗi giờ', 'kilometres each hour', { size: 17, weight: 700, fill: INK }), 214);
+  /* 1 m each second, for one hour */
+  var picHour = pic(
+    T(200, 44, '1 s  →  1 m', '1 s  →  1 m', { size: 30, weight: 800, fill: BLUE }) +
+    arr(200, 58, 200, 84, MUTED, 4) +
+    T(200, 114, '1 giờ = 60 × 60 = 3600 s', '1 hour = 60 × 60 = 3600 s', { size: 22, weight: 800, fill: INK }) +
+    arr(200, 148, 200, 172, MUTED, 4) +
+    T(200, 204, '1 giờ  →  3600 m', '1 hour  →  3600 m', { size: 30, weight: 800, fill: GREEN }), 248);
+  /* convert */
+  var picConvert = pic(
+    '<rect x="16" y="60" width="116" height="64" rx="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' + T(74, 102, 'm/s', 'm/s', { size: 28, weight: 800, fill: BLUE }) +
+    '<rect x="268" y="60" width="116" height="64" rx="14" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' + T(326, 102, 'km/h', 'km/h', { size: 28, weight: 800, fill: GREEN }) +
+    arr(142, 74, 258, 74, INK, 5) + T(200, 40, '× 3,6', '× 3.6', { size: 22, weight: 800, fill: INK }) +
+    arr(258, 112, 142, 112, INK, 5) + T(200, 146, ': 3,6', '÷ 3.6', { size: 22, weight: 800, fill: INK }) +
+    T(200, 206, '10 m/s = 36 km/h', '10 m/s = 36 km/h', { size: 24, weight: 800, fill: PURPLE }), 226);
+  /* average speed: the slow part lasts longer (time bar, 8 px per second) */
+  var picAvg = pic(
+    T(80, 44, '6 m/s', '6 m/s', { size: 20, weight: 800, fill: BLUE }) + T(240, 44, '2 m/s', '2 m/s', { size: 20, weight: 800, fill: GREEN }) +
+    '<rect x="40" y="58" width="80" height="40" fill="' + BLUE + '"/><rect x="120" y="58" width="240" height="40" fill="' + GREEN + '"/>' +
+    T(80, 84, '60 m', '60 m', { size: 17, weight: 800, fill: '#fff' }) + T(240, 84, '60 m', '60 m', { size: 17, weight: 800, fill: '#fff' }) +
+    T(80, 124, '10 s', '10 s', { size: 20, weight: 800, fill: BLUE }) + T(240, 124, '30 s', '30 s', { size: 20, weight: 800, fill: GREEN }) +
+    T(200, 172, '120 m : 40 s = 3 m/s', '120 m / 40 s = 3 m/s', { size: 24, weight: 800, fill: INK }) +
+    T(200, 228, 'không phải (6 + 2) : 2 = 4', 'not (6 + 2) / 2 = 4', { size: 18, weight: 700, fill: RED }), 256);
+  /* graph reading */
+  var picAxes = pic(axes(70, 196, 300, 170) + line(70, 124, 250, 124, MUTED, 2.5, '6 5') + line(250, 196, 250, 124, MUTED, 2.5, '6 5') +
+    '<circle cx="250" cy="124" r="9" fill="' + BLUE + '"/>' +
+    T(250, 218, 't', 't', { size: 20, weight: 800, fill: BLUE }) + T(56, 130, 's', 's', { size: 20, weight: 800, fill: BLUE, anchor: 'end' }) +
+    T(250, 88, 'đến lúc t: đã đi s mét', 'by time t: s metres', { size: 16, weight: 800, fill: BLUE }), 240);
+  var picSteady = pic(axes(70, 196, 300, 170) +
+    [0, 1, 2, 3].map(function (i) { var x = 70 + i * 66, y = 196 - i * 40; return line(x, y, x + 66, y, MUTED, 2.5, '5 4') + line(x + 66, y, x + 66, y - 40, ORANGE, 4); }).join('') +
+    poly([[70, 196], [334, 36]], BLUE) +
+    T(300, 150, 'mỗi giây thêm đều', 'same gain each second', { size: 16, weight: 800, fill: ORANGE }), 240);
+  var picSteeper = pic(axes(70, 196, 300, 170) + poly([[70, 196], [190, 62]], BLUE) + poly([[70, 196], [350, 116]], GREEN) +
+    T(204, 74, 'dốc: nhanh', 'steep: fast', { size: 18, weight: 800, fill: BLUE, anchor: 'start' }) +
+    T(346, 170, 'thoải: chậm', 'gentle: slow', { size: 18, weight: 800, fill: GREEN, anchor: 'end' }), 240);
+  var picFlat = pic(axes(70, 196, 300, 170) + poly([[70, 196], [150, 120]], BLUE) + poly([[150, 120], [230, 120]], PURPLE) + poly([[230, 120], [330, 70]], GREEN) +
+    T(190, 86, 'ngang: đứng yên', 'flat: not moving', { size: 18, weight: 800, fill: PURPLE }) +
+    line(330, 70, 370, 130, RED, 3, '6 5') + '<path d="M338,88 l24,24 M362,88 l-24,24" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>' +
+    T(300, 160, 'không đi xuống', 'never goes down', { size: 16, weight: 800, fill: RED }), 240);
+  /* measuring: three tools */
+  function measRow(y, icon, name, desc) {
+    return '<rect x="10" y="' + y + '" width="380" height="94" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' + icon +
+      T(150, y + 28, name[0], name[1], { size: 18, weight: 800, fill: INK, anchor: 'start' }) + T(150, y + 70, desc[0], desc[1], { size: 16, weight: 700, fill: '#475569', anchor: 'start' });
+  }
+  var picMeasure = pic(
+    measRow(10, '<rect x="24" y="70" width="70" height="12" fill="#facc15" stroke="#a16207" stroke-width="2"/>' + watch(110, 56, 20, 0.4, BLUE),
+      ['Đồng hồ bấm giây', 'Stopwatch'], ['tay người bấm hơi trễ', 'fingers press a bit late']) +
+    measRow(110, line(36, 132, 36, 186, INK, 5) + line(116, 132, 116, 186, INK, 5) + line(36, 144, 116, 144, RED, 3, '6 4') +
+      '<rect x="60" y="150" width="26" height="22" rx="4" fill="' + ORANGE + '"/>' + T(24, 132, '1', '1', { size: 16, weight: 800, fill: INK }) + T(128, 132, '2', '2', { size: 16, weight: 800, fill: INK }),
+      ['Cổng quang điện', 'Light gates'], ['tự bấm giờ: chính xác hơn', 'automatic: more accurate']) +
+    measRow(210, '<path d="M24,240 L76,240 L76,256 L50,256 L46,278 L32,278 L36,256 L24,256 Z" fill="#334155"/>' +
+      '<path d="M86,236 q8,12 0,24 M98,230 q12,18 0,36" fill="none" stroke="' + BLUE + '" stroke-width="3"/>' +
+      '<rect x="112" y="240" width="26" height="18" rx="4" fill="' + RED + '"/>',
+      ['Thiết bị bắn tốc độ', 'Speed gun'], ['sóng dội lại từ xe', 'waves echo off the car']), 314);
+
+  /* Summary map: speed in the middle, five picture branches */
+  var figMap2 = (function () {
+    function cell(x, y, inner, vi, en, stroke, w) {
+      w = w || 240;
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="190" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + w / 2, y + 152, vi, en, { size: 19, weight: 800, fill: INK });
+    }
+    var s = '<svg viewBox="0 0 760 580" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="580" fill="#f8fafc"/>' +
+      '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M380,290 L130,200"/><path d="M380,290 L380,200"/><path d="M380,290 L630,200"/><path d="M380,290 L230,380"/><path d="M380,290 L530,380"/></g>';
+    s += cell(10, 20, lane(30, 44, 170) + lane(30, 92, 170) + flag(196, 38, 140) + blueDot(186, 64) + orangeSq(186, 112),
+      'So: cùng s hoặc cùng t', 'Compare: same s or same t', BLUE);
+    s += cell(260, 20, T(380, 80, 'v = s : t', 'v = s / t', { size: 36, weight: 800, fill: '#1e3a8a' }), 'quãng đường : thời gian', 'distance / time', BLUE);
+    s += cell(510, 20, '<rect x="525" y="50" width="76" height="46" rx="10" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' + T(563, 81, 'm/s', 'm/s', { size: 22, weight: 800, fill: BLUE }) +
+      '<rect x="659" y="50" width="76" height="46" rx="10" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' + T(697, 81, 'km/h', 'km/h', { size: 22, weight: 800, fill: GREEN }) +
+      arr(605, 73, 655, 73, INK, 4) + T(630, 122, '× 3,6', '× 3.6', { size: 18, weight: 800, fill: INK }),
+      '1 m/s = 3,6 km/h', '1 m/s = 3.6 km/h', GREEN);
+    s += cell(85, 380, T(150, 420, '6 m/s', '6 m/s', { size: 18, weight: 800, fill: BLUE }) + T(270, 420, '2 m/s', '2 m/s', { size: 18, weight: 800, fill: GREEN }) +
+      '<rect x="120" y="440" width="60" height="40" fill="' + BLUE + '"/><rect x="180" y="440" width="180" height="40" fill="' + GREEN + '"/>',
+      'TB = tổng s : tổng t', 'Average = total s / total t', GREEN, 290);
+    s += cell(385, 380, axes(430, 495, 200, 90, false) + poly([[430, 495], [490, 425]], BLUE, 5) + poly([[490, 425], [540, 425]], PURPLE, 5) + poly([[540, 425], [620, 405]], GREEN, 5),
+      'Dốc hơn: nhanh hơn', 'Steeper: faster', PURPLE, 290);
+    s += '<rect x="250" y="245" width="260" height="90" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
+      T(380, 288, 'TỐC ĐỘ', 'SPEED', { size: 28, weight: 800, fill: '#1e3a8a' });
+    return s + '</svg>';
+  })();
+
   KL.registerLesson({
     id: 'p7-speed',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Bạn chạy xa hơn có chắc là nhanh hơn không? Cách so nhanh chậm cho công bằng, và cách đọc cả một chuyến đi từ một đồ thị.', en: 'Is the runner who goes further really faster? How to compare fairly, and how to read a whole trip from one graph.' },
 
@@ -174,12 +279,20 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Trong một cuộc đua, ai về đích trước là nhanh hơn: mọi người chạy **cùng một quãng đường** và xuất phát cùng lúc, ta chỉ cần so thời gian. Nhưng ở giờ thể dục, An và Bình chạy quãng đường khác nhau, trong thời gian khác nhau. Làm sao so cho công bằng?', en: 'In a race, whoever finishes first is faster: everyone runs **the same distance** and starts at the same moment, so we only compare times. But in PE, An and Binh ran different distances in different times. How can we compare them fairly?' } },
+          { type: 'text', text: { vi: 'Trong cuộc đua, mọi người chạy **cùng quãng đường**, xuất phát cùng lúc: ai về đích trước là nhanh hơn. Nhưng An và Bình chạy quãng đường khác nhau, thời gian khác nhau. So thế nào cho công bằng?', en: 'In a race everyone runs **the same distance** and starts together: whoever finishes first is faster. But An and Binh ran different distances in different times. How can we compare them fairly?' } },
           { type: 'chain', title: { vi: 'Từ "ai nhanh hơn?" đến tốc độ', en: 'From "who is faster?" to speed' }, items: [
-            { vi: 'Cách 1: cho mọi người đi **cùng một quãng đường**. Ai mất ít thời gian hơn thì nhanh hơn. Đó là cách của một cuộc đua.', en: 'Way 1: everyone covers **the same distance**. Whoever takes less time is faster. That is how a race works.' },
-            { vi: 'Cách 2: cho mọi người đi trong **cùng một khoảng thời gian**. Ai đi được xa hơn thì nhanh hơn.', en: 'Way 2: everyone moves for **the same amount of time**. Whoever gets further is faster.' },
-            { vi: 'Khi cả quãng đường lẫn thời gian đều khác, ta tự tạo ra "cùng thời gian": tính xem trung bình mỗi người đi được bao nhiêu mét trong **1 giây**. An: 60 m chia đều cho 15 giây, mỗi giây 4 m. Bình: 40 m chia cho 8 giây, mỗi giây 5 m.', en: 'When both the distance and the time differ, we create "the same time" ourselves: work out how many metres each covers on average in **1 second**. An: 60 m shared over 15 seconds is 4 m each second. Binh: 40 m over 8 seconds is 5 m each second.' },
-            { vi: 'Con số "quãng đường đi được trong một đơn vị thời gian" ấy gọi là **tốc độ trung bình**. Muốn có nó, ta lấy tổng quãng đường chia cho tổng thời gian. Viết gọn: **v = s : t** (s là quãng đường, t là thời gian, v là tốc độ trung bình).', en: 'That number, "the distance covered in one unit of time", is called **average speed**. To get it, divide the total distance by the total time. In short: **v = s / t** (s is distance, t is time, v is average speed).' }
+            { svg: picSameDist,
+              alt: { vi: 'Hai đường chạy dài bằng nhau, cùng một vạch đích. Đồng hồ của bạn xanh mới chạy một ít, của bạn cam chạy nhiều hơn: bạn xanh nhanh hơn.', en: 'Two lanes of the same length with one finish line. The blue runner\'s stopwatch shows little time, the orange runner\'s shows more: blue is faster.' },
+              text: { vi: 'Cách 1: mọi người đi **cùng một quãng đường**. Ai mất ít thời gian hơn thì nhanh hơn, như một cuộc đua.', en: 'Way 1: everyone covers **the same distance**. Whoever takes less time is faster, just like a race.' } },
+            { svg: picSameTime,
+              alt: { vi: 'Hai đồng hồ chỉ cùng một khoảng thời gian. Bạn xanh đi xa hơn bạn cam nên nhanh hơn.', en: 'Two stopwatches show the same time. The blue runner got further than the orange one, so blue is faster.' },
+              text: { vi: 'Cách 2: mọi người đi trong **cùng một khoảng thời gian**. Ai đi được xa hơn thì nhanh hơn.', en: 'Way 2: everyone moves for **the same amount of time**. Whoever gets further is faster.' } },
+            { svg: picPerSec,
+              alt: { vi: 'An: 60 m chia thành 15 ô, mỗi ô là 1 giây và dài 4 m. Bình: 40 m chia thành 8 ô, mỗi ô dài 5 m. Ô của Bình dài hơn: Bình nhanh hơn.', en: 'An: 60 m split into 15 boxes, each box is 1 second and 4 m long. Binh: 40 m split into 8 boxes, each 5 m long. Binh\'s boxes are longer: Binh is faster.' },
+              text: { vi: 'Cả hai đều khác thì đưa về **1 giây**: An đi 4 m mỗi giây, Bình đi 5 m mỗi giây.', en: 'If both differ, bring them to **1 second**: An covers 4 m each second, Binh 5 m each second.' } },
+            { svg: picFormula,
+              alt: { vi: 'Công thức v = s : t. v là tốc độ, s là quãng đường, t là thời gian.', en: 'The formula v = s / t. v is speed, s is distance, t is time.' },
+              text: { vi: 'Quãng đường đi trong một đơn vị thời gian gọi là **tốc độ trung bình**: **v = s : t**.', en: 'The distance covered in one unit of time is called **average speed**: **v = s / t**.' } }
           ] },
           { type: 'check', question: { id: 'c-who', type: 'mcq',
             prompt: { vi: 'Xe A đi 100 m trong 5 s. Xe B đi 150 m trong 10 s. Xe nào nhanh hơn?', en: 'Car A covers 100 m in 5 s. Car B covers 150 m in 10 s. Which car is faster?' },
@@ -190,23 +303,37 @@
             ],
             explain: { vi: 'So nhanh chậm bằng tốc độ, tức là quãng đường trong 1 giây, chứ không bằng riêng quãng đường hay riêng thời gian.', en: 'Compare speeds, the distance in 1 second, not the distance alone or the time alone.' } } },
           { type: 'chain', title: { vi: 'Vì sao 1 m/s = 3,6 km/h?', en: 'Why is 1 m/s = 3.6 km/h?' }, items: [
-            { vi: 'Đơn vị của tốc độ ghép từ đơn vị quãng đường và đơn vị thời gian: **m/s** đọc là "mét trên giây", nghĩa là số mét đi được mỗi giây. **km/h** là số ki-lô-mét đi được mỗi giờ.', en: 'A unit of speed joins a unit of distance and a unit of time: **m/s**, "metres per second", is the metres covered each second. **km/h** is the kilometres covered each hour.' },
-            { vi: 'Đi 1 m/s nghĩa là mỗi giây đi 1 m. Một giờ có 60 × 60 = 3600 giây, nên trong một giờ đi được 3600 m.', en: 'Going at 1 m/s means 1 m every second. An hour has 60 × 60 = 3600 seconds, so in one hour you cover 3600 m.' },
-            { vi: '3600 m = 3,6 km. Vậy 1 m/s = 3,6 km/h. Đổi m/s sang km/h thì **nhân 3,6**; đổi km/h sang m/s thì **chia 3,6**. Ví dụ 36 km/h = 10 m/s.', en: '3600 m = 3.6 km. So 1 m/s = 3.6 km/h. From m/s to km/h, **multiply by 3.6**; from km/h to m/s, **divide by 3.6**. For example 36 km/h = 10 m/s.' }
+            { svg: picUnits,
+              alt: { vi: 'Hai ô: m/s là số mét mỗi giây, có hình đồng hồ bấm giây; km/h là số ki-lô-mét mỗi giờ, có hình đồng hồ treo tường.', en: 'Two boxes: m/s is metres each second, with a stopwatch; km/h is kilometres each hour, with a clock.' },
+              text: { vi: '**m/s** (mét trên giây): số mét đi được mỗi giây. **km/h**: số ki-lô-mét đi được mỗi giờ.', en: '**m/s** (metres per second): metres covered each second. **km/h**: kilometres covered each hour.' } },
+            { svg: picHour,
+              alt: { vi: '1 giây đi 1 m. 1 giờ = 60 × 60 = 3600 giây. Vậy 1 giờ đi 3600 m.', en: '1 second: 1 m. 1 hour = 60 × 60 = 3600 seconds. So in 1 hour: 3600 m.' },
+              text: { vi: 'Đi 1 m/s: mỗi giây 1 m. Một giờ có 60 × 60 = 3600 giây, nên đi 3600 m.', en: 'At 1 m/s you cover 1 m every second. An hour has 60 × 60 = 3600 seconds, so you cover 3600 m.' } },
+            { svg: picConvert,
+              alt: { vi: 'Từ m/s sang km/h: nhân 3,6. Từ km/h sang m/s: chia 3,6. Ví dụ 10 m/s = 36 km/h.', en: 'From m/s to km/h: multiply by 3.6. From km/h to m/s: divide by 3.6. Example: 10 m/s = 36 km/h.' },
+              text: { vi: '3600 m = 3,6 km, vậy 1 m/s = 3,6 km/h. Sang km/h: **nhân 3,6**. Sang m/s: **chia 3,6**.', en: '3600 m = 3.6 km, so 1 m/s = 3.6 km/h. To km/h: **multiply by 3.6**. To m/s: **divide by 3.6**.' } }
           ] },
-          { type: 'callout', kind: 'tip', text: { vi: 'Tự kiểm tra khi đổi đơn vị: cùng một tốc độ, con số km/h luôn **lớn hơn** con số m/s (khoảng 3,6 lần). Nếu đổi xong mà số km/h nhỏ hơn thì con đã nhân nhầm thành chia.', en: 'Check yourself when converting: for the same speed the km/h number is always **bigger** than the m/s number (about 3.6 times). If your km/h number came out smaller, you divided instead of multiplying.' } },
-          { type: 'text', text: { vi: 'Trong thí nghiệm, khi một bạn nghỉ 3 s, tốc độ lúc nghỉ là 0, lúc chạy vẫn như cũ, nhưng **tốc độ trung bình** cả chặng nhỏ đi. Tốc độ trung bình = tổng quãng đường : tổng thời gian (tính cả lúc nghỉ). Đồng hồ tốc độ trên xe máy thì khác: nó chỉ tốc độ **ở từng thời điểm**.', en: 'In the lab, while a runner rests for 3 s their speed is 0, while running it is unchanged, but the **average speed** for the whole run drops. Average speed = total distance / total time (rests included). A motorbike speedometer is different: it shows the speed **at each moment**.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Tốc độ trung bình là trung bình cộng các tốc độ."** Sai. Đi 60 m với 6 m/s (10 s), rồi 60 m với 2 m/s (30 s): tổng 120 m trong 40 s, tốc độ trung bình 3 m/s, không phải (6 + 2) : 2 = 4 m/s. Lí do: con ở đoạn chậm **lâu hơn** nên đoạn chậm "nặng ký" hơn.', en: '**"Average speed is the mean of the speeds."** Wrong. Go 60 m at 6 m/s (10 s), then 60 m at 2 m/s (30 s): 120 m in 40 s, an average speed of 3 m/s, not (6 + 2) / 2 = 4 m/s. Why: you spend **longer** on the slow part, so it counts for more.' } },
-          { type: 'figure', svg: figRead,
-            alt: { vi: 'Đồ thị quãng đường – thời gian gồm ba đoạn: đoạn đầu dốc (đi nhanh), đoạn giữa nằm ngang (đứng yên), đoạn cuối thoải (đi chậm).', en: 'Distance-time graph with three parts: a steep first part (fast), a flat middle part (standing still), a gentle last part (slow).' },
-            caption: { vi: 'Đọc chuyển động từ hình dạng của đồ thị.', en: 'Reading the motion from the shape of the graph.' } },
+          { type: 'callout', kind: 'tip', text: { vi: 'Tự kiểm tra: cùng một tốc độ, số km/h luôn **lớn hơn** số m/s (khoảng 3,6 lần). Đổi xong mà số km/h nhỏ hơn là con đã chia nhầm.', en: 'Check yourself: for the same speed, the km/h number is always **bigger** than the m/s number (about 3.6 times). If yours came out smaller, you divided by mistake.' } },
+          { type: 'text', text: { vi: 'Bạn nghỉ 3 s thì tốc độ bằng 0, nên **tốc độ trung bình** nhỏ đi. Nó bằng tổng quãng đường : tổng thời gian, tính cả lúc nghỉ. Đồng hồ tốc độ xe máy chỉ tốc độ **từng lúc**.', en: 'When a runner rests for 3 s, their speed is 0, so the **average speed** for the whole run drops. It equals total distance / total time, rests included. A motorbike speedometer shows the speed **at each moment**.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Tốc độ trung bình là trung bình cộng các tốc độ."** Sai. 60 m với 6 m/s, rồi 60 m với 2 m/s: 120 m : 40 s = 3 m/s, không phải 4. Đoạn chậm **lâu hơn** nên "nặng ký" hơn.', en: '**"Average speed is the mean of the speeds."** Wrong. 60 m at 6 m/s, then 60 m at 2 m/s: 120 m / 40 s = 3 m/s, not 4. The slow part lasts **longer**, so it counts for more.' } },
+          { type: 'figure', svg: picAvg,
+            alt: { vi: 'Thanh thời gian: đoạn nhanh 6 m/s đi 60 m hết 10 s, đoạn chậm 2 m/s đi 60 m hết 30 s. 120 m : 40 s = 3 m/s, không phải (6 + 2) : 2 = 4.', en: 'A time bar: the fast part, 60 m at 6 m/s, takes 10 s; the slow part, 60 m at 2 m/s, takes 30 s. 120 m / 40 s = 3 m/s, not (6 + 2) / 2 = 4.' } },
           { type: 'chain', title: { vi: 'Đọc đồ thị quãng đường – thời gian', en: 'Reading a distance-time graph' }, items: [
-            { vi: 'Trục ngang là thời gian, trục đứng là **quãng đường đã đi được**. Mỗi điểm trả lời: "đến giây này, đã đi được bao nhiêu mét?"', en: 'The horizontal axis is time; the vertical axis is **distance travelled so far**. Each point answers: "by this second, how many metres have been covered?"' },
-            { vi: 'Đi với tốc độ không đổi thì mỗi giây quãng đường tăng thêm đúng bấy nhiêu mét, nên các điểm nằm trên một **đường thẳng xiên**.', en: 'At a steady speed the distance grows by the same number of metres each second, so the points lie on a **straight sloping line**.' },
-            { vi: 'Nhanh hơn thì mỗi giây tăng nhiều mét hơn, nên đường **dốc hơn**. Độ dốc cho biết tốc độ.', en: 'Faster means more metres each second, so the line is **steeper**. The steepness shows the speed.' },
-            { vi: 'Đứng yên thì quãng đường không tăng, nên đồ thị **nằm ngang**. Đồ thị này vẽ **quãng đường đã đi**, mà mét đã đi thì không mất đi, nên đồ thị **không đi xuống**. (Nếu đề vẽ "khoảng cách tới nhà" thì đoạn đi về làm nó đi xuống: đó là một đồ thị khác, nhớ đọc tên trục.)', en: 'Standing still, the distance does not grow, so the graph is **flat**. This graph shows **distance travelled**, and metres already covered are not lost, so it **does not go down**. (If a question plots "distance from home", the trip back makes it go down: that is a different graph, so read the axis label.)' }
+            { svg: picAxes,
+              alt: { vi: 'Trục ngang là thời gian, trục đứng là quãng đường đã đi. Một điểm trên đồ thị: đến lúc t đã đi s mét.', en: 'The horizontal axis is time, the vertical axis is distance travelled. One point on the graph: by time t, s metres covered.' },
+              text: { vi: 'Trục ngang: thời gian. Trục đứng: **quãng đường đã đi**. Mỗi điểm cho biết: đến lúc ấy, đã đi bao nhiêu mét.', en: 'Across: time. Up: **distance travelled so far**. Each point tells how many metres have been covered by that moment.' } },
+            { svg: picSteady,
+              alt: { vi: 'Một đường thẳng xiên. Các bậc thang dưới đường cho thấy mỗi giây quãng đường tăng thêm như nhau.', en: 'A straight sloping line. Steps under the line show the distance grows by the same amount each second.' },
+              text: { vi: 'Tốc độ không đổi: mỗi giây quãng đường tăng đều, nên đồ thị là **đường thẳng xiên**.', en: 'Steady speed: the distance grows by the same amount each second, so the graph is a **straight sloping line**.' } },
+            { svg: picSteeper,
+              alt: { vi: 'Hai đường từ gốc: đường dốc là đi nhanh, đường thoải là đi chậm.', en: 'Two lines from the origin: the steep one is fast, the gentle one is slow.' },
+              text: { vi: 'Nhanh hơn thì mỗi giây đi nhiều mét hơn: đường **dốc hơn**. Độ dốc cho biết tốc độ.', en: 'Faster means more metres each second: a **steeper** line. The steepness shows the speed.' } },
+            { svg: picFlat,
+              alt: { vi: 'Đồ thị đi lên, rồi nằm ngang (đứng yên), rồi đi lên tiếp. Một nét đi xuống bị gạch chéo: đồ thị quãng đường đã đi không đi xuống. (Đồ thị "khoảng cách tới nhà" là đồ thị khác: đoạn đi về làm nó đi xuống. Luôn đọc tên trục.)', en: 'The graph rises, then is flat (standing still), then rises again. A line going down is crossed out: a graph of distance travelled never goes down. (A graph of "distance from home" is a different graph: the trip back makes it go down. Always read the axis labels.)' },
+              text: { vi: 'Đứng yên: quãng đường không tăng, đồ thị **nằm ngang**. Mét đã đi không mất đi, nên đồ thị **không đi xuống**.', en: 'Standing still: the distance does not grow, so the graph is **flat**. Metres already covered are not lost, so it **never goes down**.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Đồ thị đi lên là xe đang lên dốc."** Sai. Đồ thị không phải bức vẽ con đường. Xe chạy trên đường bằng phẳng vẫn có đồ thị đi lên, vì quãng đường đã đi cứ tăng. Một ngộ nhận khác: **"đường nằm cao hơn là nhanh hơn"**. Nằm cao hơn chỉ là đã đi được nhiều hơn (có thể vì xuất phát sớm). Nhanh hơn là **dốc hơn**.', en: '**"A rising graph means the car is going uphill."** Wrong. The graph is not a drawing of the road. A car on flat ground still has a rising graph, because its distance keeps growing. Another myth: **"the higher line is faster"**. Higher only means more distance so far (perhaps from an earlier start). Faster means **steeper**.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Đồ thị đi lên là xe đang lên dốc."** Sai. Đồ thị không phải bức vẽ con đường. Xe chạy trên đường bằng vẫn có đồ thị đi lên, vì quãng đường đã đi cứ tăng. Luôn đọc tên trục!', en: '**"A rising graph means the car is going uphill."** Wrong. The graph is not a drawing of the road. A car on flat ground still has a rising graph, because its distance keeps growing. Always read the axis labels!' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Đường nằm cao hơn là nhanh hơn."** Sai. Cao hơn chỉ là đã đi được nhiều hơn (có thể vì xuất phát sớm). Nhanh hơn là **dốc hơn**.', en: '**"The higher line is faster."** Wrong. Higher only means more distance so far (perhaps from an earlier start). Faster means **steeper**.' } },
           { type: 'check', question: { id: 'c-higher', type: 'mcq', figure: { svg: figHigher,
               alt: { vi: 'Đồ thị hai bạn: A xuất phát lúc 0 s, đường thoải. B xuất phát lúc 20 s, đường dốc hơn. Ở giây 25, đường A nằm cao hơn đường B.', en: 'Graph of two runners: A starts at 0 s with a gentle line. B starts at 20 s with a steeper line. At second 25, line A is higher than line B.' } },
             prompt: { vi: 'Nhìn đồ thị. Ở giây thứ 25, ai đang chạy nhanh hơn?', en: 'Look at the graph. At second 25, who is running faster?' },
@@ -216,28 +343,34 @@
               { text: { vi: 'Bằng nhau, vì hai đường sau này cắt nhau', en: 'Equal, because the lines cross later' }, feedback: { vi: 'Chỗ hai đường cắt nhau là lúc hai bạn ở cùng một chỗ, không phải lúc hai bạn cùng tốc độ. Tốc độ xem ở độ dốc.', en: 'Where the lines cross the runners are at the same place, not going at the same speed. Speed is read from the steepness.' } }
             ],
             explain: { vi: 'Trên đồ thị quãng đường – thời gian, độ cao cho biết đã đi bao xa; độ dốc cho biết đang đi nhanh hay chậm.', en: 'On a distance-time graph, height tells how far you have gone; steepness tells how fast you are going.' } } },
-          { type: 'text', text: { vi: 'Đo tốc độ là đo hai thứ: quãng đường (thước, thước dây) và thời gian. **Đồng hồ bấm giây** dễ dùng nhưng tay người bấm hơi trễ. **Cổng quang điện** nối với đồng hồ hiện số thì tự bắt đầu và dừng đếm khi vật chắn tia sáng ở cổng 1 rồi cổng 2, nên chính xác hơn. Cảnh sát dùng **thiết bị bắn tốc độ**: nó phát sóng tới xe, nhận sóng dội lại và tính ra tốc độ ngay lúc đó.', en: 'Measuring speed means measuring two things: distance (ruler, tape) and time. A **stopwatch** is easy but human fingers press a little late. **Light gates** linked to a digital timer start and stop the count by themselves when the object blocks the beam at gate 1 then gate 2, so they are more accurate. Police use a **speed gun**: it sends waves to a vehicle, picks up the echo and works out the speed at that moment.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Trong thí nghiệm, hai bạn đổi từ đứng yên sang chạy đều và dừng lại **ngay tức khắc**. Đó là mô hình đơn giản hoá: người thật cần vài giây để tăng tốc và giảm tốc, nên đồ thị thật bị cong ở những chỗ đó. Các tốc độ trong thí nghiệm là số minh hoạ.', en: 'In the lab, the runners switch from standing to steady running and stop **instantly**. That is a simplified model: real people need a few seconds to speed up and slow down, so a real graph curves at those points. The speeds in the lab are illustrative numbers.' } }
+          { type: 'figure', svg: picMeasure,
+            alt: { vi: 'Ba cách đo. Đồng hồ bấm giây và thước dây: dễ dùng nhưng tay người bấm hơi trễ. Cổng quang điện 1 và 2 nối với đồng hồ hiện số: tự bắt đầu và dừng đếm, chính xác hơn. Thiết bị bắn tốc độ: phát sóng tới xe, nhận sóng dội lại và tính ra tốc độ ngay lúc đó.', en: 'Three ways to measure. Stopwatch and tape: easy, but fingers press a bit late. Light gates 1 and 2 linked to a digital timer: start and stop the count by themselves, more accurate. Speed gun: sends waves to the vehicle, picks up the echo and works out the speed at that moment.' },
+            caption: { vi: 'Đo tốc độ là đo quãng đường và thời gian. **Cổng quang điện** tự đếm giờ khi vật chắn tia sáng ở cổng 1 rồi cổng 2. Cảnh sát dùng **thiết bị bắn tốc độ**.', en: 'Measuring speed means measuring distance and time. **Light gates** count by themselves as the object blocks the beam at gate 1, then gate 2. Police use a **speed gun**.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Trong thí nghiệm, hai bạn chạy đều và dừng **ngay tức khắc**. Đó là mô hình đơn giản hoá: người thật cần vài giây để tăng tốc, giảm tốc, nên đồ thị thật cong ở đó. Số liệu tốc độ chỉ là minh hoạ.', en: 'In the lab, the runners move steadily and stop **instantly**. That is a simplified model: real people need a few seconds to speed up and slow down, so a real graph curves there. The speeds are illustrative numbers.' } }
         ]
       },
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
-        figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: Tốc độ ở giữa (quãng đường trong một đơn vị thời gian, v = s : t), nối tới cách so công bằng, đơn vị m/s và km/h, tốc độ trung bình, đồ thị quãng đường – thời gian và các cách đo tốc độ.', en: 'Diagram: speed in the centre (distance per unit of time, v = s / t), linked to fair comparison, units m/s and km/h, average speed, distance-time graphs and ways of measuring speed.' },
+        figure: { svg: figMap2,
+          alt: { vi: 'Sơ đồ: TỐC ĐỘ ở giữa. Năm nhánh: so trong cùng quãng đường hoặc cùng thời gian; v = s : t; 1 m/s = 3,6 km/h; tốc độ trung bình bằng tổng quãng đường chia tổng thời gian (đoạn 2 m/s kéo dài hơn đoạn 6 m/s); đồ thị quãng đường – thời gian: dốc hơn là nhanh hơn, nằm ngang là đứng yên.', en: 'Diagram: SPEED in the middle. Five branches: compare over the same distance or the same time; v = s / t; 1 m/s = 3.6 km/h; average speed is total distance over total time (the 2 m/s part lasts longer than the 6 m/s part); distance-time graph: steeper is faster, flat is standing still.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { vi: 'Muốn so nhanh chậm phải xét cả quãng đường lẫn thời gian: so trong cùng thời gian, hoặc cùng quãng đường.', en: 'To compare how fast, look at both distance and time: compare over the same time or the same distance.' },
-          { vi: 'Tốc độ là quãng đường đi được trong một đơn vị thời gian: v = s : t.', en: 'Speed is the distance covered in one unit of time: v = s / t.' },
-          { vi: '1 m/s = 3,6 km/h vì một giờ có 3600 giây và 3600 m = 3,6 km.', en: '1 m/s = 3.6 km/h because an hour has 3600 seconds and 3600 m = 3.6 km.' },
-          { vi: 'Tốc độ trung bình = tổng quãng đường : tổng thời gian, không phải trung bình cộng các tốc độ.', en: 'Average speed = total distance / total time, not the mean of the speeds.' },
-          { vi: 'Đồ thị quãng đường – thời gian: dốc hơn là nhanh hơn, nằm ngang là đứng yên; đồ thị quãng đường đã đi thì không đi xuống.', en: 'Distance-time graph: steeper is faster, flat is standing still; a graph of distance travelled does not go down.' }
+          { svg: picSameTime, alt: { vi: 'Cùng thời gian, ai đi xa hơn thì nhanh hơn.', en: 'Same time: whoever goes further is faster.' },
+            text: { vi: 'So nhanh chậm: cùng thời gian, hoặc cùng quãng đường.', en: 'To compare, use the same time or the same distance.' } },
+          { svg: picFormula, alt: { vi: 'v = s : t.', en: 'v = s / t.' },
+            text: { vi: 'Tốc độ: quãng đường mỗi đơn vị thời gian. v = s : t', en: 'Speed: distance per unit of time. v = s / t' } },
+          { svg: picConvert, alt: { vi: 'm/s nhân 3,6 ra km/h; km/h chia 3,6 ra m/s.', en: 'm/s times 3.6 gives km/h; km/h divided by 3.6 gives m/s.' },
+            text: { vi: '1 m/s = 3,6 km/h, vì 1 giờ = 3600 s.', en: '1 m/s = 3.6 km/h, because 1 hour = 3600 s.' } },
+          { svg: picAvg, alt: { vi: '120 m trong 40 s là 3 m/s.', en: '120 m in 40 s is 3 m/s.' },
+            text: { vi: 'Tốc độ trung bình = tổng quãng đường : tổng thời gian.', en: 'Average speed = total distance / total time.' } },
+          { svg: picFlat, alt: { vi: 'Đồ thị dốc, rồi nằm ngang, rồi thoải; không bao giờ đi xuống.', en: 'A graph that is steep, then flat, then gentle; it never goes down.' },
+            text: { vi: 'Đồ thị: dốc hơn là nhanh hơn, nằm ngang là đứng yên.', en: 'Graph: steeper is faster, flat is standing still.' } }
         ],
         links: [
-          { lesson: 'p7-braking', note: { vi: 'Bài sau dùng ngay v = s : t theo chiều ngược lại: trong 1 giây người lái chưa kịp phanh, xe vẫn đi được quãng đường s = v × t.', en: 'The next lesson uses v = s / t the other way round: in the 1 second before the driver brakes, the car still covers s = v × t.' } }
+          { lesson: 'p7-braking', note: { vi: 'Bài sau dùng v = s : t theo chiều ngược lại: trong 1 giây chưa kịp phanh, xe vẫn đi được s = v × t.', en: 'The next lesson uses v = s / t the other way round: in the 1 second before braking, the car still covers s = v × t.' } }
         ]
       },
-
       /* 5 ---------------------------------------------------------------- */
       practice: {
         questions: [

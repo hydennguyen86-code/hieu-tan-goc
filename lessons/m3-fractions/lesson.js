@@ -29,15 +29,8 @@
   /* Figure 1: equal versus not equal */
   var figEqual = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" fill="#f8fafc"/>' +
     bar(40, 30, 560, 70, eq(3), true) + T(320, 134, 'Bằng nhau: phần tô là một phần ba (1/3)', 'Equal: the coloured piece is one third (1/3)', { size: 17, weight: 800, fill: GREEN }) +
-    bar(40, 180, 560, 70, [0.2, 0.5, 0.3], true) + T(320, 284, 'Không bằng nhau: KHÔNG phải một phần ba', 'Not equal: NOT one third', { size: 17, weight: 800, fill: RED }) +
+    bar(40, 180, 560, 70, [0.2, 0.5, 0.3], true) + T(320, 276, 'Không bằng nhau: KHÔNG phải một phần ba', 'Not equal: NOT one third', { size: 17, weight: 800, fill: RED }) +
     '</svg>';
-
-  /* Figure 2: more pieces, smaller pieces */
-  var figMore = '<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="330" fill="#f8fafc"/>' +
-    [2, 3, 4, 8].map(function (n, i) {
-      var y = 14 + i * 80;
-      return bar(150, y, 460, 52, eq(n), true) + T(70, y + 28, '1/' + n, '1/' + n, { size: 22, weight: 800, fill: INK });
-    }).join('') + '</svg>';
 
   /* Figure 3: 1/3 of 12 marbles */
   var figGroup = (function () {
@@ -58,29 +51,139 @@
     bar(40, 200, 560, 50, eq(4), true) + T(24, 232, 'C', 'C', { size: 22, weight: 800, fill: INK, anchor: 'end' }) +
     '</svg>';
 
-  /* Figure 5: whole lesson */
-  var figMap = '<svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="520" fill="#f8fafc"/>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,225 L140,170"/><path d="M380,225 L620,170"/><path d="M380,295 L140,350"/><path d="M380,295 L620,350"/></g>' +
-    box(220, 210, 320, 100, '#ede9fe', PURPLE) +
-    T(380, 252, 'MỘT PHẦN MẤY', 'UNIT FRACTIONS', { size: 24, weight: 800, fill: '#4c1d95' }) +
-    box(20, 20, 240, 150, '#ffffff', MUTED) + T(140, 56, 'Phải BẰNG NHAU', 'Pieces must be EQUAL', { size: 17, weight: 800, fill: INK }) + bar(50, 110, 180, 34, eq(3), true) +
-    box(500, 20, 240, 150, '#ffffff', MUTED) + T(620, 56, 'Nhiều phần hơn', 'More pieces', { size: 17, weight: 800, fill: INK }) + T(620, 112, 'mỗi phần bé hơn', 'each piece is smaller', { size: 15, fill: INK }) +
-    box(20, 350, 240, 150, '#ffffff', MUTED) + T(140, 384, 'Dùng cho nhóm đồ vật', 'Works for groups', { size: 17, weight: 800, fill: INK }) + T(140, 440, '1/3 của 12 = 12 : 3', '1/3 of 12 = 12 ÷ 3', { size: 15, weight: 700, fill: PURPLE }) +
-    box(500, 350, 240, 150, '#ffffff', MUTED) + T(620, 384, 'Đọc là', 'We say', { size: 17, weight: 800, fill: INK }) + T(620, 424, '1/2 một phần hai', '1/2 one half', { size: 15, fill: INK }) + T(620, 468, '1/4 một phần tư', '1/4 one quarter', { size: 15, fill: INK }) +
-    '</svg>';
-
   /* Figure 6: pizza for 4 friends */
   var figPizza = '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="240" fill="#f8fafc"/>' +
-    pie(160, 115, 90, 4) + T(160, 226, '4 phần bằng nhau', '4 equal pieces', { size: 16, weight: 700, fill: INK }) +
-    pie(480, 115, 90, 2) + T(480, 226, '2 phần bằng nhau', '2 equal pieces', { size: 16, weight: 700, fill: INK }) +
+    pie(160, 100, 85, 4) + T(160, 208, '4 phần bằng nhau', '4 equal pieces', { size: 18, weight: 700, fill: INK }) +
+    pie(480, 100, 85, 2) + T(480, 208, '2 phần bằng nhau', '2 equal pieces', { size: 18, weight: 700, fill: INK }) +
     '</svg>';
+
+  /* ---------- Picture-first kit (grade 3 reads little): big shapes, numbers, very few words ---------- */
+  function pic(inner, height) { return '<svg viewBox="0 0 400 ' + (height || 220) + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + (height || 220) + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  /* bar cut by sizes; piece number `shade` is orange (-1 = none) */
+  function cut(x, y, w, h, sizes, shade) {
+    var s = '', acc = 0;
+    sizes.forEach(function (z, i) {
+      s += '<rect x="' + (x + acc * w).toFixed(1) + '" y="' + y + '" width="' + (z * w).toFixed(1) + '" height="' + h + '" fill="' + (i === shade ? '#f59e0b' : '#fef3c7') + '" stroke="' + STROKE + '" stroke-width="4"/>';
+      acc += z;
+    });
+    return s;
+  }
+  /* round cake cut by sizes (fractions of a turn); piece `shade` is orange */
+  function cake(cx, cy, r, sizes, shade) {
+    if (sizes.length === 1) return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + (shade === 0 ? '#f59e0b' : '#fef3c7') + '" stroke="' + STROKE + '" stroke-width="4"/>';
+    var s = '', acc = 0;
+    sizes.forEach(function (z, i) {
+      var a0 = acc * 2 * Math.PI - Math.PI / 2, a1 = (acc + z) * 2 * Math.PI - Math.PI / 2;
+      s += '<path d="M' + cx + ',' + cy + ' L' + (cx + r * Math.cos(a0)).toFixed(1) + ',' + (cy + r * Math.sin(a0)).toFixed(1) + ' A' + r + ',' + r + ' 0 ' + (z > 0.5 ? 1 : 0) + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ',' + (cy + r * Math.sin(a1)).toFixed(1) + ' Z" fill="' + (i === shade ? '#f59e0b' : '#fef3c7') + '" stroke="' + STROKE + '" stroke-width="4" stroke-linejoin="round"/>';
+      acc += z;
+    });
+    return s;
+  }
+  function face(cx, cy, happy) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="24" fill="#fde047" stroke="#a16207" stroke-width="3"/>' +
+      '<circle cx="' + (cx - 8) + '" cy="' + (cy - 6) + '" r="3.5" fill="' + INK + '"/><circle cx="' + (cx + 8) + '" cy="' + (cy - 6) + '" r="3.5" fill="' + INK + '"/>' +
+      (happy ? '<path d="M' + (cx - 11) + ',' + (cy + 5) + ' Q' + cx + ',' + (cy + 17) + ' ' + (cx + 11) + ',' + (cy + 5) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>'
+        : '<path d="M' + (cx - 10) + ',' + (cy + 13) + ' Q' + cx + ',' + (cy + 3) + ' ' + (cx + 10) + ',' + (cy + 13) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>');
+  }
+  function tick(x, y, k) { k = k || 1; return '<path d="M' + x + ',' + y + ' l' + 12 * k + ',' + 14 * k + ' l' + 24 * k + ',-' + 30 * k + '" fill="none" stroke="' + GREEN + '" stroke-width="' + 7 * k + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function cross(x, y, k) { k = k || 1; var d = 30 * k; return '<path d="M' + x + ',' + y + ' l' + d + ',' + d + ' M' + (x + d) + ',' + y + ' l-' + d + ',' + d + '" stroke="' + RED + '" stroke-width="' + 7 * k + '" stroke-linecap="round"/>'; }
+  function marble(x, y, on, r) { return dot(x, y, on ? '#f59e0b' : '#bfdbfe', r || 14); }
+  function arrow(x1, y1, x2, y2, color) {
+    var a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 14 * Math.cos(a - 0.5), hy = y2 - 14 * Math.sin(a - 0.5), kx = x2 - 14 * Math.cos(a + 0.5), ky = y2 - 14 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) + '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  /* 3 boxes of 4 marbles = 12; box `on` (or -1) is coloured */
+  function groups3(x0, y0, wbox, on, r) {
+    var s = '', gap = wbox + 20, d = r * 1.5;
+    for (var g = 0; g < 3; g++) {
+      var cx = x0 + g * gap + wbox / 2, cy = y0 + wbox * 0.45;
+      s += '<rect x="' + (x0 + g * gap) + '" y="' + y0 + '" width="' + wbox + '" height="' + (wbox * 0.9) + '" rx="16" fill="' + (g === on ? '#fef3c7' : '#ffffff') + '" stroke="' + (g === on ? '#d97706' : '#94a3b8') + '" stroke-width="' + (g === on ? 5 : 3) + '"/>';
+      for (var m = 0; m < 4; m++) s += marble(cx + (m % 2 ? d : -d), cy + (m > 1 ? d : -d), g === on, r);
+    }
+    return s;
+  }
+  var BIG = { size: 30, weight: 800, fill: PURPLE };
+
+  /* equal (tick) versus not equal (cross) */
+  var picEqual = pic(cut(30, 30, 290, 60, eq(3), 0) + T(78, 70, '1/3', '1/3', { size: 26, weight: 800, fill: INK }) + tick(338, 54) +
+    cut(30, 130, 290, 60, [0.2, 0.5, 0.3], 0) + T(59, 170, '?', '?', { size: 26, weight: 800, fill: RED }) + cross(340, 145));
+  /* unequal cake: the child with the big piece is happy, the others are not */
+  var picUneven = pic(face(72, 48, false) + face(184, 48, true) + face(320, 48, false) +
+    cut(40, 100, 320, 70, [0.2, 0.5, 0.3], 1) + T(184, 132, 'to', 'big', { size: 24, weight: 800, fill: '#7c2d12' }) +
+    T(72, 132, 'bé', 'small', { size: 18, weight: 700, fill: MUTED }) + T(312, 132, 'bé', 'small', { size: 18, weight: 700, fill: MUTED }));
+  /* unequal: no piece can be called 1/3 */
+  var picNoName = pic(cut(40, 26, 320, 70, [0.2, 0.5, 0.3], -1) +
+    T(72, 72, '?', '?', { size: 30, weight: 800, fill: RED }) + T(184, 72, '?', '?', { size: 30, weight: 800, fill: RED }) + T(312, 72, '?', '?', { size: 30, weight: 800, fill: RED }) +
+    T(200, 170, '1/3', '1/3', { size: 44, weight: 800, fill: INK }) + '<path d="M150,140 L250,180" stroke="' + RED + '" stroke-width="7" stroke-linecap="round"/>');
+  /* equal: every child is happy, each piece is 1/3 */
+  var picFair = pic(face(93, 48, true) + face(200, 48, true) + face(307, 48, true) +
+    cut(40, 100, 320, 70, eq(3), -1) + [93, 200, 307].map(function (x) { return T(x, 145, '1/3', '1/3', { size: 24, weight: 800, fill: INK }); }).join(''));
+  /* the check question: one big piece, two small */
+  var picBigSmall = pic(cake(200, 108, 88, [0.5, 0.25, 0.25], 0) + T(246, 120, '?', '?', { size: 40, weight: 800, fill: '#7c2d12' }));
+  /* one whole cake */
+  var picWhole = pic(cut(50, 40, 300, 80, [1], 0) + T(200, 178, '1 cái bánh', '1 cake', { size: 24, weight: 800, fill: INK }));
+  /* same cake cut in 2, then in 4 */
+  var picCuts = pic(T(36, 70, '2', '2', { size: 28, weight: 800, fill: INK }) + cut(70, 30, 300, 64, eq(2), -1) +
+    T(36, 170, '4', '4', { size: 28, weight: 800, fill: INK }) + cut(70, 130, 300, 64, eq(4), -1));
+  /* the 1/2 piece and the 1/4 piece taken out */
+  var picSmaller = pic('<rect x="30" y="50" width="140" height="70" fill="#f59e0b" stroke="' + STROKE + '" stroke-width="4"/>' +
+    T(205, 100, '>', '>', { size: 44, weight: 800, fill: PURPLE }) +
+    '<rect x="240" y="50" width="70" height="70" fill="#f59e0b" stroke="' + STROKE + '" stroke-width="4"/>' +
+    '<rect x="310" y="50" width="70" height="70" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>' +
+    T(100, 176, '1/2', '1/2', { size: 32, weight: 800, fill: INK }) + T(275, 176, '1/4', '1/4', { size: 32, weight: 800, fill: INK }));
+  /* the ladder: 2, 3, 4, 8 pieces */
+  var picLadder = pic([2, 3, 4, 8].map(function (n, i) {
+    var y = 12 + i * 51;
+    return T(44, y + 28, '1/' + n, '1/' + n, { size: 24, weight: 800, fill: INK }) + cut(86, y, 296, 40, eq(n), 0);
+  }).join(''));
+  /* 12 marbles */
+  var pic12 = (function () {
+    var s = '';
+    for (var i = 0; i < 12; i++) s += marble(75 + (i % 6) * 50, 60 + Math.floor(i / 6) * 50, false, 17);
+    return pic(s + T(200, 178, '12 viên bi', '12 marbles', { size: 24, weight: 800, fill: INK }));
+  })();
+  /* 12 marbles in 3 equal groups of 4 */
+  var picGroups = pic(groups3(20, 20, 107, -1, 15) + [73, 200, 327].map(function (x) { return T(x, 160, '4', '4', { size: 30, weight: 800, fill: INK }); }).join(''));
+  /* one group of the three is 1/3 of 12 */
+  var picThird = pic(groups3(20, 14, 107, 0, 15) + T(200, 160, '1/3 của 12 = 4', '1/3 of 12 = 4', BIG));
+  /* 1/3 of 12 is the division 12 : 3 */
+  var picDivide = pic(T(200, 58, '1/3 của 12', '1/3 of 12', BIG) + arrow(200, 104, 200, 136, MUTED) + T(200, 170, '12 : 3 = 4', '12 ÷ 3 = 4', { size: 30, weight: 800, fill: '#9d174d' }));
+  /* not only circles: a cake, a bar, marbles and a string can all be cut equally */
+  var picAnyShape = pic(cake(50, 78, 40, [0.5, 0.5], 0) +
+    cut(108, 56, 84, 44, eq(3), 0) +
+    marble(232, 64, true, 11) + marble(232, 92, true, 11) + marble(268, 64, false, 11) + marble(268, 92, false, 11) +
+    '<path d="M250,48 L250,108" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="6 5"/>' +
+    '<path d="M308,78 L392,78" stroke="#a16207" stroke-width="8" stroke-linecap="round"/><path d="M308,78 L329,78" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>' +
+    [308, 329, 350, 371, 392].map(function (x) { return '<path d="M' + x + ',64 L' + x + ',92" stroke="' + INK + '" stroke-width="3"/>'; }).join('') +
+    [['1/2', 50], ['1/3', 150], ['1/2', 250], ['1/4', 350]].map(function (p) { return T(p[1], 146, p[0], p[0], { size: 24, weight: 800, fill: INK }); }).join('') +
+    [['bánh', 'cake', 50], ['thanh', 'bar', 150], ['bi', 'marbles', 250], ['dây', 'string', 350]].map(function (p) { return T(p[2], 186, p[0], p[1], { size: 20, weight: 700, fill: MUTED }); }).join(''));
+
+  /* Summary map: the whole lesson in four pictures around one cake */
+  var figMap = (function () {
+    function cell(x, y, inner, title, sum, stroke, ink) {
+      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 165, y + 158, title[0], title[1], { size: 20, weight: 800, fill: INK }) + (sum ? T(x + 165, y + 210, sum[0], sum[1], { size: 22, weight: 800, fill: ink }) : '');
+    }
+    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
+    s += cell(20, 20, cut(45, 36, 230, 46, eq(3), 0) + tick(290, 46, 0.9) + cut(45, 98, 230, 46, [0.2, 0.5, 0.3], 0) + cross(292, 108, 0.9),
+      ['Phải BẰNG NHAU', 'Pieces must be EQUAL'], null, GREEN, GREEN);
+    s += cell(410, 20, T(455, 68, '1/2', '1/2', { size: 26, weight: 800, fill: INK }) + cut(490, 36, 230, 46, eq(2), 0) +
+      T(455, 130, '1/4', '1/4', { size: 26, weight: 800, fill: INK }) + cut(490, 98, 230, 46, eq(4), 0),
+      ['Nhiều phần: phần bé hơn', 'More pieces: smaller pieces'], ['1/2 > 1/4', '1/2 > 1/4'], PURPLE, PURPLE);
+    s += cell(20, 300, groups3(30, 316, 90, 0, 12),
+      ['Một nhóm đồ vật', 'A group of things'], ['1/3 của 12 = 12 : 3', '1/3 of 12 = 12 ÷ 3'], '#9d174d', '#9d174d');
+    s += cell(410, 300, cake(478, 370, 48, eq(2), 0) + cake(575, 370, 48, eq(3), 0) + cake(672, 370, 48, eq(4), 0),
+      ['1/4: một phần tư', '1/4: one quarter'], ['1/2: một phần hai', '1/2: one half'], '#d97706', '#b45309');
+    s += '<circle cx="380" cy="280" r="46" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + cake(380, 280, 32, eq(3), 0);
+    return s + '</svg>';
+  })();
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm3-fractions',
-    version: 2,
+    version: 3,
     minutes: 18,
     summary: q('Hai cái bánh bằng nhau: cắt 2 phần hay 4 phần thì phần nào to hơn? Hiểu “một phần mấy” từ cái bánh.', 'Two equal cakes: is a piece bigger when cut in 2 or in 4? Understand “one of equal parts” from a cake.'),
 
@@ -117,7 +220,7 @@
       },
 
       explore: {
-        intro: q('Con có ba chế độ: **cắt bánh**, **so sánh hai bánh**, và **nhóm viên bi**. Bấm các nút và chạm vào các phần bánh.', 'You have three views: **cut a cake**, **compare two cakes**, and **a group of marbles**. Press the buttons and tap the cake pieces.'),
+        intro: q('Ba chế độ: **cắt bánh**, **so hai bánh**, **nhóm viên bi**. Bấm nút và chạm vào phần bánh.', 'Three views: **cut a cake**, **compare two cakes**, **a group of marbles**. Press the buttons and tap the pieces.'),
         widget: 'm3-fractions/slice-lab',
         tasks: [
           { id: 'equal', auto: true, text: q('Cắt bánh “Bằng nhau” thành 3 phần. Chạm vào một phần. Nó tên là gì?', 'Cut the cake “Equal” into 3 pieces. Tap one piece. What is its name?') },
@@ -134,67 +237,81 @@
 
       why: {
         blocks: [
-          { type: 'text', text: q('Khi chia một cái bánh thành các phần **bằng nhau**, một phần gọi là “**một phần mấy**” cái bánh. Chia thành 3 phần bằng nhau: một phần là **một phần ba**.', 'When a cake is cut into **equal** pieces, one piece is called “**one of** the equal parts”. Cut into 3 equal pieces: one piece is **one third**.') },
-          { type: 'figure', svg: figEqual,
-            alt: q('Thanh trên chia 3 phần bằng nhau, phần đầu tô màu: một phần ba. Thanh dưới chia 3 phần to nhỏ khác nhau: không phải một phần ba.', 'Top bar cut in 3 equal pieces, first one coloured: one third. Bottom bar cut in 3 unequal pieces: not one third.'),
+          { type: 'text', text: q('Cắt thành các phần **bằng nhau**, lấy một phần: đó là “**một phần mấy**”.', 'Cut into **equal** pieces and take one: that is “**one of the equal parts**”.') },
+          { type: 'figure', svg: picEqual,
+            alt: q('Thanh trên chia 3 phần bằng nhau, phần tô là 1/3, có dấu đúng. Thanh dưới chia 3 phần to nhỏ khác nhau, có dấu sai.', 'Top bar: 3 equal pieces, the coloured one is 1/3, with a tick. Bottom bar: 3 pieces of different sizes, with a cross.'),
             caption: q('Phải bằng nhau mới gọi là một phần ba.', 'Pieces must be equal to be called one third.') },
           { type: 'chain', title: q('Vì sao các phần phải bằng nhau?', 'Why must the pieces be equal?'), items: [
-            q('Cắt 3 phần to nhỏ khác nhau thì ai lấy phần to sẽ được nhiều hơn.', 'If we cut 3 pieces of different sizes, whoever takes the big piece gets more.'),
-            q('Khi đó tên “một phần ba” không cho con biết phần ấy to bao nhiêu.', 'Then the name “one third” does not tell you how big the piece is.'),
-            q('Khi 3 phần bằng nhau, phần nào cũng to như nhau. Chia đều thì ai cũng được bằng nhau.', 'When the 3 pieces are equal, every piece is the same size. Shared equally, everyone gets the same.')
+            { svg: picUneven, alt: q('Bánh cắt 3 phần to nhỏ khác nhau. Bạn có phần to thì cười, hai bạn có phần bé thì buồn.', 'A cake cut in 3 pieces of different sizes. The child with the big piece smiles, the two with small pieces are sad.'),
+              text: q('Cắt to nhỏ khác nhau: ai lấy phần to được nhiều hơn.', 'Pieces of different sizes: whoever takes the big one gets more.') },
+            { svg: picNoName, alt: q('Ba phần không bằng nhau, phần nào cũng có dấu hỏi. Chữ 1/3 bị gạch.', 'Three unequal pieces, each with a question mark. The word 1/3 is crossed out.'),
+              text: q('Khi đó, “một phần ba” không cho biết phần to bao nhiêu.', 'Then “one third” does not tell you how big the piece is.') },
+            { svg: picFair, alt: q('Bánh cắt 3 phần bằng nhau, mỗi phần là 1/3. Ba bạn đều cười.', 'A cake cut in 3 equal pieces, each is 1/3. All three children smile.'),
+              text: q('3 phần bằng nhau: ai cũng được phần như nhau.', '3 equal pieces: everyone gets the same.') }
           ] },
           { type: 'check', question: { id: 'c-equal', type: 'mcq',
             prompt: q('Bánh cắt 3 phần: một phần to, hai phần bé. Phần to có là “một phần ba” không?', 'A cake is cut in 3 pieces: one big, two small. Is the big piece “one third”?'),
+            figure: { svg: picBigSmall, alt: q('Cái bánh tròn cắt 3 phần: một nửa to tô màu và hai phần bé.', 'A round cake cut in 3 pieces: one big coloured half and two small pieces.') },
             options: [
               { text: q('Không, vì các phần không bằng nhau', 'No, because the pieces are not equal'), correct: true, feedback: q('Đúng! Phải bằng nhau mới gọi là một phần ba.', 'Yes! The pieces must be equal to say one third.') },
-              { text: q('Có, vì cái bánh được cắt thành 3 phần', 'Yes, because the cake is cut in 3 pieces'), feedback: q('Có 3 phần chưa đủ. Con thử ở máy: cắt “Không bằng nhau” rồi chạm một phần, máy không gọi tên.', 'Having 3 pieces is not enough. In the lab, cut “Not equal” and tap a piece: it has no name.') },
-              { text: q('Có, vì nó là phần to nhất', 'Yes, because it is the biggest'), feedback: q('Phần to nhất to hơn một phần ba. Ba phần phải to bằng nhau mới gọi là một phần ba.', 'The biggest piece is bigger than one third. All three pieces must be the same size to say one third.') }
+              { text: q('Có, vì cái bánh được cắt thành 3 phần', 'Yes, because the cake is cut in 3 pieces'), feedback: q('Có 3 phần chưa đủ. Ở máy, cắt “Không bằng nhau” rồi chạm một phần: máy không gọi tên.', 'Having 3 pieces is not enough. In the lab, cut “Not equal” and tap a piece: it has no name.') },
+              { text: q('Có, vì nó là phần to nhất', 'Yes, because it is the biggest'), feedback: q('Phần to nhất to hơn một phần ba. Ba phần phải to bằng nhau.', 'The biggest piece is bigger than one third. All three pieces must be the same size.') }
             ],
             explain: q('Một phần mấy chỉ có khi các phần bằng nhau.', 'A unit fraction exists only when the pieces are equal.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Số lớn hơn thì phần to hơn.”** Sai! Số 4 lớn hơn số 2, nhưng 1/4 bé hơn 1/2.\nSố dưới gạch cho biết cắt **mấy phần**, không cho biết phần to hay bé.', '**“A bigger number means a bigger piece.”** Wrong! 4 is bigger than 2, but 1/4 is smaller than 1/2.\nThe bottom number tells **how many pieces**, not how big they are.') },
+          { type: 'callout', kind: 'myth', text: q('**“Số lớn hơn thì phần to hơn.”** Sai! 4 lớn hơn 2, nhưng 1/4 bé hơn 1/2. Số dưới gạch là **số phần**, không phải cỡ phần.', '**“A bigger number means a bigger piece.”** Wrong! 4 is bigger than 2, but 1/4 is smaller than 1/2. The bottom number is **how many pieces**, not their size.') },
           { type: 'chain', title: q('Vì sao nhiều phần hơn thì mỗi phần bé hơn?', 'Why are pieces smaller when there are more of them?'), items: [
-            q('Cái bánh chỉ có một cái.', 'There is only one cake.'),
-            q('Cắt càng nhiều phần thì mỗi phần được càng ít bánh.', 'The more pieces we cut, the less cake each piece gets.'),
-            q('Vậy mỗi phần bé hơn.', 'So each piece is smaller.'),
-            q('Vì vậy 1/2 > 1/3 > 1/4 > 1/8.', 'So 1/2 > 1/3 > 1/4 > 1/8.')
+            { svg: picWhole, alt: q('Một cái bánh dài, chưa cắt.', 'One long cake, not cut yet.'),
+              text: q('Cái bánh chỉ có một cái.', 'There is only one cake.') },
+            { svg: picCuts, alt: q('Cùng cái bánh đó: một lần cắt 2 phần, một lần cắt 4 phần.', 'The same cake: once cut in 2 pieces, once cut in 4 pieces.'),
+              text: q('Cắt càng nhiều phần, mỗi phần càng ít bánh.', 'The more pieces we cut, the less cake in each piece.') },
+            { svg: picSmaller, alt: q('Phần 1/2 dài gấp đôi phần 1/4. 1/2 lớn hơn 1/4.', 'The 1/2 piece is twice as long as the 1/4 piece. 1/2 is bigger than 1/4.'),
+              text: q('Vậy mỗi phần bé hơn.', 'So each piece is smaller.') },
+            { svg: picLadder, alt: q('Bốn thanh bằng nhau chia 2, 3, 4 và 8 phần. Phần tô màu bé dần.', 'Four equal bars cut in 2, 3, 4 and 8 pieces. The coloured piece gets smaller.'),
+              text: q('Vì vậy 1/2 > 1/3 > 1/4 > 1/8.', 'So 1/2 > 1/3 > 1/4 > 1/8.') }
           ] },
-          { type: 'figure', svg: figMore,
-            alt: q('Bốn thanh bằng nhau chia thành 2, 3, 4 và 8 phần. Phần tô màu càng ngày càng bé.', 'Four equal bars cut into 2, 3, 4 and 8 pieces. The coloured piece gets smaller each time.'),
-            caption: q('Cùng một cái bánh: nhiều phần hơn thì mỗi phần bé hơn.', 'Same cake: more pieces, smaller pieces.') },
           { type: 'check', question: { id: 'c-small', type: 'mcq',
             prompt: q('Cùng một cái bánh. Phần nào bé hơn: 1/3 hay 1/5?', 'The same cake. Which piece is smaller: 1/3 or 1/5?'),
             options: [
               { text: q('1/5', '1/5'), correct: true, feedback: q('Đúng! Cắt 5 phần thì mỗi phần bé hơn cắt 3 phần.', 'Yes! With 5 pieces each piece is smaller than with 3.') },
-              { text: q('1/3', '1/3'), feedback: q('Cắt 3 phần thì mỗi phần to hơn cắt 5 phần. Hãy nhìn lại thanh 1/2, 1/3, 1/4, 1/8.', 'With 3 pieces each piece is bigger than with 5. Look at the bars for 1/2, 1/3, 1/4, 1/8 again.') },
+              { text: q('1/3', '1/3'), feedback: q('Cắt 3 phần thì mỗi phần to hơn cắt 5 phần. Nhìn lại các thanh 1/2, 1/3, 1/4, 1/8.', 'With 3 pieces each piece is bigger than with 5. Look at the bars for 1/2, 1/3, 1/4, 1/8 again.') },
               { text: q('Hai phần bằng nhau', 'They are equal'), feedback: q('Chia khác số phần thì phần khác cỡ. 1/5 và 1/3 không bằng nhau.', 'Different numbers of pieces give different sizes. 1/5 and 1/3 are not equal.') }
             ],
             explain: q('Nhiều phần hơn, mỗi phần bé hơn.', 'More pieces, smaller pieces.') } },
           { type: 'chain', title: q('Một phần mấy của một nhóm đồ vật', 'One part of a group of things'), items: [
-            q('Không chỉ bánh mới chia được. Con có 12 viên bi.', 'Not only cakes can be cut. You have 12 marbles.'),
-            q('Chia 12 viên bi thành 3 nhóm bằng nhau. Mỗi nhóm có 4 viên.', 'Split 12 marbles into 3 equal groups. Each group has 4 marbles.'),
-            q('Một nhóm là một phần ba của 12 viên bi. Vậy 1/3 của 12 là 4.', 'One group is one third of the 12 marbles. So 1/3 of 12 is 4.'),
-            q('Chia nhóm bằng nhau chính là phép chia ở bài trước: 12 : 3 = 4.', 'Splitting into equal groups is the division from the last lesson: 12 ÷ 3 = 4.')
+            { svg: pic12, alt: q('12 viên bi xếp hai hàng, mỗi hàng 6 viên.', '12 marbles in two rows of 6.'),
+              text: q('Không chỉ bánh mới chia được. Con có 12 viên bi.', 'Not only cakes can be cut. You have 12 marbles.') },
+            { svg: picGroups, alt: q('12 viên bi chia vào 3 hộp, mỗi hộp 4 viên.', '12 marbles in 3 boxes, 4 in each.'),
+              text: q('Chia 12 viên thành 3 nhóm bằng nhau. Mỗi nhóm 4 viên.', 'Split 12 marbles into 3 equal groups. Each group has 4.') },
+            { svg: picThird, alt: q('Một trong ba hộp được tô màu. 1/3 của 12 = 4.', 'One of the three boxes is coloured. 1/3 of 12 = 4.'),
+              text: q('Một nhóm là 1/3 của 12 viên. Vậy 1/3 của 12 là 4.', 'One group is 1/3 of the 12 marbles. So 1/3 of 12 is 4.') },
+            { svg: picDivide, alt: q('1/3 của 12 chính là phép chia 12 : 3 = 4.', '1/3 of 12 is the division 12 ÷ 3 = 4.'),
+              text: q('Đó chính là phép chia ở bài trước: 12 : 3 = 4.', 'That is the division from the last lesson: 12 ÷ 3 = 4.') }
           ] },
-          { type: 'figure', svg: figGroup,
-            alt: q('12 viên bi chia thành 3 nhóm, mỗi nhóm 4 viên, nhóm đầu được tô màu.', '12 marbles in 3 groups of 4, the first group coloured.'),
-            caption: q('1/3 của 12 = 12 : 3 = 4.', '1/3 of 12 = 12 ÷ 3 = 4.') },
-          { type: 'callout', kind: 'myth', text: q('**“Phân số chỉ dùng cho hình tròn.”** Không! Bánh hình tròn, thanh chữ nhật, một nhóm bi, một sợi dây đều chia được thành các phần bằng nhau.', '**“Fractions are only for circles.”** No! A round cake, a bar, a group of marbles or a piece of string can all be cut into equal parts.') },
-          { type: 'callout', kind: 'model', text: q('Lớp 3 mình chỉ học “một phần mấy”: lấy đúng **một** phần. Số dưới dấu gạch cho biết có mấy phần bằng nhau. Chưa cộng trừ phân số.', 'In grade 3 we only learn “one of equal parts”: taking exactly **one** piece. The bottom number says how many equal parts. We do not add fractions yet.') }
+          { type: 'callout', kind: 'myth', text: q('**“Phân số chỉ dùng cho hình tròn.”** Không! Bánh tròn, thanh dài, nhóm bi, sợi dây đều chia được thành các phần bằng nhau.', '**“Fractions are only for circles.”** No! A round cake, a bar, a group of marbles or a string can all be cut into equal parts.') },
+          { type: 'figure', svg: picAnyShape,
+            alt: q('Bánh tròn chia 2 phần, thanh chia 3 phần, 4 viên bi chia 2 nhóm, sợi dây chia 4 đoạn bằng nhau. Mỗi cái có một phần tô màu.', 'A round cake in 2 pieces, a bar in 3, 4 marbles in 2 groups, a string in 4 equal bits. One part of each is coloured.') },
+          { type: 'callout', kind: 'model', text: q('Lớp 3 mình chỉ học “một phần mấy”: lấy đúng **một** phần. Chưa cộng, trừ phân số.', 'In grade 3 we only learn “one of equal parts”: taking exactly **one** piece. We do not add or subtract fractions yet.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ: Một phần mấy ở giữa. Nhánh: phải bằng nhau; nhiều phần hơn thì mỗi phần bé hơn; dùng cho nhóm đồ vật, 1/3 của 12 bằng 12 chia 3; cách đọc 1/2, 1/4.', 'Diagram: unit fractions in the middle. Branches: pieces must be equal; more pieces, smaller pieces; works for groups, 1/3 of 12 is 12 divided by 3; how to say 1/2 and 1/4.'),
+          alt: q('Sơ đồ 4 hình quanh một cái bánh chia 3. Phải bằng nhau: thanh bằng nhau có dấu đúng, thanh không bằng nhau có dấu sai. Nhiều phần thì phần bé hơn: 1/2 > 1/4. Một nhóm đồ vật: 12 viên bi trong 3 hộp, 1/3 của 12 = 12 : 3. Cách đọc: 1/2 một phần hai, 1/4 một phần tư.', 'A map of 4 pictures around a cake cut in 3. Pieces must be equal: an equal bar with a tick, an unequal bar with a cross. More pieces, smaller pieces: 1/2 > 1/4. A group of things: 12 marbles in 3 boxes, 1/3 of 12 = 12 ÷ 3. How we say them: 1/2 one half, 1/4 one quarter.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          q('Chia thành các phần BẰNG NHAU, lấy một phần: đó là “một phần mấy”.', 'Cut into EQUAL parts and take one: that is “one of the parts”.'),
-          q('Các phần không bằng nhau thì không gọi được tên “một phần ba”.', 'Unequal pieces cannot be called “one third”.'),
-          q('Cùng một cái bánh: nhiều phần hơn thì mỗi phần bé hơn. 1/4 bé hơn 1/2.', 'Same cake: more pieces, smaller pieces. 1/4 is smaller than 1/2.'),
-          q('Một phần mấy của một nhóm đồ vật chính là phép chia. 1/3 của 12 = 12 : 3 = 4.', 'One part of a group is a division. 1/3 of 12 = 12 ÷ 3 = 4.')
+          { svg: picEqual, alt: q('Thanh chia 3 phần bằng nhau có dấu đúng, thanh không bằng nhau có dấu sai.', 'An equal 3-piece bar with a tick, an unequal one with a cross.'),
+            text: q('Chia bằng nhau, lấy một phần.', 'Cut equal pieces, take one.') },
+          { svg: picNoName, alt: q('Ba phần không bằng nhau, 1/3 bị gạch.', 'Three unequal pieces, 1/3 crossed out.'),
+            text: q('Không bằng nhau: không gọi được tên.', 'Not equal: no name.') },
+          { svg: picSmaller, alt: q('Phần 1/2 to hơn phần 1/4.', 'The 1/2 piece is bigger than the 1/4 piece.'),
+            text: q('Nhiều phần hơn, mỗi phần bé hơn.', 'More pieces, smaller pieces.') },
+          { svg: picThird, alt: q('12 viên bi trong 3 hộp, một hộp là 1/3 của 12.', '12 marbles in 3 boxes, one box is 1/3 of 12.'),
+            text: q('1/3 của 12 là 12 : 3.', '1/3 of 12 is 12 ÷ 3.') },
+          { svg: picAnyShape, alt: q('Bánh, thanh, bi và dây đều chia được thành phần bằng nhau.', 'A cake, a bar, marbles and a string can all be cut into equal parts.'),
+            text: q('Bánh, thanh, bi, dây đều chia được.', 'Cakes, bars, marbles, string: all work.') }
         ],
         links: [
-          { lesson: 'm3-mul-div', note: q('Chia một nhóm đồ vật thành các nhóm bằng nhau là phép chia. 1/3 của 12 chính là 12 : 3.', 'Splitting a group into equal groups is division. 1/3 of 12 is just 12 ÷ 3.') }
+          { lesson: 'm3-mul-div', note: q('1/3 của 12 chính là phép chia 12 : 3.', '1/3 of 12 is just the division 12 ÷ 3.') }
         ]
       },
 
@@ -211,7 +328,7 @@
             explain: q('Cần đủ hai điều: đúng số phần và các phần bằng nhau.', 'You need two things: the right number of pieces, and equal pieces.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Lan cắt bánh thành 3 phần: một phần to, hai phần bé bằng nhau. Lan lấy phần to nhất và nói: “Tớ lấy một phần ba cái bánh.” Lan sai ở đâu?', 'Lan cuts a cake into 3 pieces: one big and two equal small ones. She takes the biggest piece and says: “I take one third of the cake.” What is wrong?'),
+            prompt: q('Lan cắt bánh 3 phần: một phần to, hai phần bé. Lan lấy phần to và nói: “Tớ lấy một phần ba cái bánh.” Lan sai ở đâu?', 'Lan cuts a cake into 3 pieces: one big, two small. She takes the big one and says: “I take one third of the cake.” What is wrong?'),
             options: [
               { text: q('Các phần không bằng nhau nên không gọi là một phần ba', 'The pieces are not equal, so it is not one third'), correct: true, feedback: q('Đúng! Phải cắt 3 phần bằng nhau.', 'Yes! The 3 pieces must be equal.') },
               { text: q('Lan phải lấy phần bé nhất mới là một phần ba', 'Lan must take the smallest piece to get one third'), feedback: q('Phần bé nhất cũng không phải một phần ba, vì ba phần không bằng nhau. Chỗ sai là các phần to nhỏ khác nhau.', 'The smallest piece is not one third either, because the three pieces are not equal. What is wrong is that the pieces differ in size.') },
@@ -270,7 +387,7 @@
       },
 
       apply: {
-        intro: q('Phân số có trong bữa ăn, trong trò chơi, trong việc chia đồ. Cứ hỏi: **các phần có bằng nhau không?**', 'Fractions appear in meals, games and sharing. Always ask: **are the parts equal?**'),
+        intro: q('Phân số có trong bữa ăn, trò chơi, chia đồ. Luôn hỏi: **các phần có bằng nhau không?**', 'Fractions are in meals, games and sharing. Always ask: **are the parts equal?**'),
         figure: { svg: figPizza,
           alt: q('Hai cái bánh pizza giống nhau. Một cái cắt 4 phần, một cái cắt 2 phần.', 'Two identical pizzas. One cut in 4 pieces, one cut in 2.'),
           caption: q('Cùng một cái bánh, hai cách cắt.', 'The same pizza, two ways to cut.') },
@@ -282,7 +399,7 @@
               { text: q('Một phần hai', 'One half'), feedback: q('Một phần hai là chia cho 2 bạn. Ở đây có 4 bạn.', 'One half is for 2 friends. Here there are 4.') },
               { text: q('Một phần ba', 'One third'), feedback: q('Một phần ba là chia cho 3 bạn.', 'One third is for 3 friends.') }
             ],
-            explain: q('Chia đều cho mấy bạn thì là một phần mấy.', 'Sharing equally among 4 friends gives each one a quarter; among 3 friends, a third.') },
+            explain: q('Chia đều cho mấy bạn thì mỗi bạn được một phần mấy.', 'Share equally among 4 friends: each gets one quarter. Among 3: one third.') },
 
           { id: 'a-compare', type: 'mcq', kind: 'real-world',
             prompt: q('Hai bạn ăn hai cái bánh giống nhau. Mai ăn 1/2 cái bánh, Nam ăn 1/4 cái bánh. Ai ăn nhiều hơn?', 'Two friends eat two identical cakes. Mai eats 1/2 of a cake, Nam eats 1/4. Who eats more?'),
@@ -311,7 +428,7 @@
             ],
             explain: q('1/3 của 18 = 18 : 3 = 6.', '1/3 of 18 = 18 ÷ 3 = 6.') }
         ],
-        mission: q('Gấp đôi một tờ giấy: hai nửa có trùng khít nhau không? Gấp đôi nữa để được 4 phần. So sánh phần 1/2 và phần 1/4. Rồi lấy 12 hạt đậu chia thành 3 nhóm bằng nhau.', 'Fold a sheet of paper in half: do the two halves match exactly? Fold again to get 4 parts. Compare a 1/2 part with a 1/4 part. Then split 12 beans into 3 equal groups.')
+        mission: q('Gấp đôi tờ giấy: hai nửa có khít nhau không? Gấp tiếp được 4 phần. So 1/2 với 1/4. Rồi chia 12 hạt đậu thành 3 nhóm bằng nhau.', 'Fold a paper in half: do the halves match? Fold again to get 4 parts. Compare 1/2 with 1/4. Then split 12 beans into 3 equal groups.')
       },
 
       review: {

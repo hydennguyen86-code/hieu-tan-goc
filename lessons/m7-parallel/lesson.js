@@ -21,7 +21,7 @@
    *  numbered angles, coloured marks [{k, color, text}] and a Z / F / C shape for two angle numbers.
    *  Figure space is 620 × 300; clipped. Angle numbering: see file header. */
   function tf(o) {
-    var CX = 310, CY = 150, G = 100, g = o.gamma || 60, t = o.tilt || 0, rot = o.rot || 0, flip = !!o.flip, id = 'tfc' + (++uid);
+    var W = o.W || 620, H = o.H || 300, CX = o.CX || 310, CY = o.CY || 150, G = o.G || 100, MR = o.mr || 40, LR = o.lr || 62, LS = o.ls || 19, g = o.gamma || 60, t = o.tilt || 0, rot = o.rot || 0, flip = !!o.flip, id = 'tfc' + (++uid);
     function dirT(d) { return flip ? 180 - (d - rot) : d - rot; }
     function T0(p) {
       var dx = p.x - CX, dy = p.y - CY, x, y;
@@ -45,7 +45,7 @@
     }
     var off = (G / 2) / Math.tan(g * RAD);
     var Pb = { x: CX + off, y: CY - G / 2 }, Qb = { x: CX - off, y: CY + G / 2 }, P = T0(Pb), Q = T0(Qb), s = '';
-    s += '<clipPath id="' + id + '"><rect width="620" height="300"/></clipPath><g clip-path="url(#' + id + ')">';
+    s += '<clipPath id="' + id + '"><rect width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#' + id + ')">';
     if (o.noise) {
       var n1 = T0({ x: CX - 140, y: CY - 70 }), n2 = T0({ x: CX + 150, y: CY + 90 });
       s += '<line x1="' + f(n1.x - (n2.x - n1.x)) + '" y1="' + f(n1.y - (n2.y - n1.y)) + '" x2="' + f(n2.x + (n2.x - n1.x)) + '" y2="' + f(n2.y + (n2.y - n1.y)) + '" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="9 7"/>';
@@ -54,10 +54,10 @@
     (o.marks || []).forEach(function (m) { marked[m.k] = m; });
     for (var k = 1; k <= 8; k++) {
       var v = k <= 4 ? P : Q, rg = region(k, k <= 4 ? 0 : t), m = marked[k], mid = dirT(rg.start + rg.size / 2);
-      if (m) s += sect(v, 40, rg.start, rg.size, m.color, 0.35);
+      if (m) s += sect(v, MR, rg.start, rg.size, m.color, 0.35);
       else if (o.nums) s += sect(v, 28, rg.start, rg.size, '#94a3b8', 0.12);
-      var lp = pol(v, m ? 62 : 50, mid);
-      if (m) s += L(lp.x, lp.y + 6, m.text, m.color, 19);
+      var lp = pol(v, m ? LR : (o.nr || 50), mid);
+      if (m) s += L(lp.x, lp.y + 6, m.text, m.color, LS);
       else if (o.nums) s += L(lp.x, lp.y + 6, String(k), MUTED, 17);
     }
     if (o.shape) {
@@ -65,30 +65,29 @@
       s += '<line x1="' + f(P.x) + '" y1="' + f(P.y) + '" x2="' + f(Q.x) + '" y2="' + f(Q.y) + '" stroke="' + col + '" stroke-width="10" stroke-linecap="round" stroke-opacity="0.4"/>';
       o.shape.forEach(function (k2, i) {
         var v2 = i === 0 ? P : Q, rg2 = region(k2, i === 0 ? 0 : t);
-        s += ray(v2, rg2.start, 105, col, 10, 0.4) + ray(v2, rg2.start + rg2.size, 105, col, 10, 0.4);
+        s += ray(v2, rg2.start, o.sl || 105, col, 10, 0.4) + ray(v2, rg2.start + rg2.size, o.sl || 105, col, 10, 0.4);
       });
     }
-    s += line(P, 0, INK, 4) + line(Q, t, INK, 4) + line(P, g, GREEN, 4);
-    var la = T0({ x: Pb.x - 135, y: Pb.y - 14 }), lb = T0({ x: Qb.x + 140 * Math.cos(t * RAD) + 4, y: Qb.y - 140 * Math.sin(t * RAD) - 14 }), lc = T0({ x: Pb.x + 72 * Math.cos(g * RAD) + 12, y: Pb.y - 72 * Math.sin(g * RAD) });
-    s += L(la.x, la.y, 'a', INK, 22) + L(lb.x, lb.y, 'b', INK, 22) + L(lc.x, lc.y, 'c', GREEN, 22);
+    if (o.under) s += o.under({ P: P, Q: Q, line: line, pol: pol, sect: sect, region: region, dirT: dirT });
+    s += line(P, 0, INK, 4) + (o.noB ? '' : line(Q, t, INK, 4)) + line(P, g, GREEN, 4);
+    if (o.over) s += o.over({ P: P, Q: Q, line: line, pol: pol, sect: sect, region: region, dirT: dirT });
+    var LA = o.laX || 135, LB = o.lbX || 140, LC = o.lcR || 72;
+    var la = T0({ x: Pb.x - LA, y: Pb.y - 14 }), lb = T0({ x: Qb.x + LB * Math.cos(t * RAD) + 4, y: Qb.y - LB * Math.sin(t * RAD) - 14 }), lc = T0({ x: Pb.x + LC * Math.cos(g * RAD) + 12, y: Pb.y - LC * Math.sin(g * RAD) });
+    s += L(la.x, la.y, 'a', INK, 22) + (o.noB ? '' : L(lb.x, lb.y, 'b', INK, 22)) + (o.bare ? '' : L(lc.x, lc.y, 'c', GREEN, 22));
     s += '<circle cx="' + f(P.x) + '" cy="' + f(P.y) + '" r="6" fill="' + INK + '"/><circle cx="' + f(Q.x) + '" cy="' + f(Q.y) + '" r="6" fill="' + INK + '"/>';
-    s += L(P.x + (flip ? -16 : 16) * (rot === 0 || rot === 180 ? 1 : 0.2), P.y - 16, 'P', INK, 18) + L(Q.x - (flip ? -16 : 16) * (rot === 0 || rot === 180 ? 1 : 0.2), Q.y + 28, 'Q', INK, 18);
+    if (!o.bare) s += L(P.x + (flip ? -16 : 16) * (rot === 0 || rot === 180 ? 1 : 0.2), P.y - 16, 'P', INK, 18) + L(Q.x - (flip ? -16 : 16) * (rot === 0 || rot === 180 ? 1 : 0.2), Q.y + 28, 'Q', INK, 18);
     return s + '</g>';
   }
   function svgOf(frag, bg) { return '<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="300" fill="' + (bg || '#f8fafc') + '"/>' + frag + '</svg>'; }
 
-  function cap(x, vi, en, color) { return '<rect x="0" y="254" width="620" height="46" fill="#f8fafc" fill-opacity="0.92"/>' + T(x, 276, vi, en, { size: 14, weight: 700, fill: color || MUTED }); }
+  function cap(x, vi, en, color) { return '<rect x="0" y="254" width="620" height="46" fill="#f8fafc" fill-opacity="0.92"/>' + T(x, 276, vi, en, { size: 16, weight: 700, fill: color || MUTED }); }
   var figHook = svgOf(tf({ gamma: 62, tilt: 2, marks: [{ k: 1, color: BLUE, text: '?' }, { k: 5, color: ORANGE, text: '?' }] }) +
     cap(310, 'hai thanh gỗ a và b, thanh ngang c', 'two wooden bars a and b, cross bar c', MUTED));
   var figEight = svgOf(tf({ gamma: 60, tilt: 0, nums: true }));
-  var figZ = svgOf(tf({ gamma: 62, tilt: 0, marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }], shape: [3, 5], shapeColor: BLUE }) +
-    cap(310, 'Chữ Z: ∠3 và ∠5 (hai cạnh ngoài là hai nét ngang của chữ Z)', 'Z shape: ∠3 and ∠5 (the two outer sides are the bars of the Z)', BLUE));
-  var figF = svgOf(tf({ gamma: 62, tilt: 0, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], shape: [1, 5], shapeColor: ORANGE }) +
-    cap(310, 'Chữ F: ∠1 và ∠5 (cùng vị trí ở hai chỗ cắt)', 'F shape: ∠1 and ∠5 (same position at the two crossings)', '#c2410c'));
   var figSlide = svgOf(tf({ gamma: 62, tilt: 0, marks: [{ k: 1, color: PURPLE, text: '1' }, { k: 5, color: PURPLE, text: '5' }] }) +
     '<path d="M375,100 L270,214" stroke="' + PURPLE + '" stroke-width="5" stroke-dasharray="10 8" fill="none" marker-end="url(#sl-ar)"/>' +
     '<defs><marker id="sl-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="' + PURPLE + '"/></marker></defs>' +
-    T(490, 138, 'trượt xuống dọc c', 'slide down along c', { size: 14, weight: 800, fill: PURPLE }));
+    T(490, 138, 'trượt xuống dọc c', 'slide down along c', { size: 16, weight: 800, fill: PURPLE }));
   // recognition figures: rotated / flipped, with a distracting extra line
   var figRecogZ = svgOf(tf({ gamma: 55, tilt: 0, rot: 90, noise: true, marks: [{ k: 4, color: BLUE, text: 'x' }, { k: 6, color: BLUE, text: 'y' }] }));
   var figRecogF = svgOf(tf({ gamma: 118, tilt: 0, flip: true, noise: true, marks: [{ k: 2, color: ORANGE, text: 'x' }, { k: 6, color: ORANGE, text: 'y' }] }));
@@ -101,25 +100,106 @@
   var figShelf = svgOf(tf({ gamma: 50, tilt: 0, marks: [{ k: 3, color: BLUE, text: '50°' }, { k: 5, color: ORANGE, text: '?' }] }) +
     cap(310, 'kệ sách: hai thanh ngang song song', 'bookshelf: two parallel shelves', MUTED));
 
-  /* One-picture map of the lesson */
+  /* ---------- Picture-first kit (SPEC §21): 400 × 260 cards, same numbering and colours as the big figures ---------- */
+  var CARD = { W: 400, H: 260, CX: 200, CY: 135, G: 100, mr: 36, lr: 56, ls: 19, sl: 90 };
+  function card(o, extra) {
+    var k, opt = {};
+    for (k in CARD) opt[k] = CARD[k];
+    for (k in o) opt[k] = o[k];
+    return '<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" rx="16" fill="#f8fafc"/>' + tf(opt) + (extra || '') + '</svg>';
+  }
+  var G62 = 62;   // direction of c in every card (as in the big figures)
+  function eq(x, y, s, color, anchor) { return L(x, y, s, color || INK, 21, anchor); }
+  /* the slid copy of a through Q (dashed purple) and a few other lines through Q that are NOT parallel to a */
+  function copyAt(c) { return c.line(c.Q, 0, PURPLE, 4, '12 8'); }
+  function others(c) { return [-26, -13, 13, 26].map(function (d) { var a = c.pol(c.Q, 130, d), b = c.pol(c.Q, -130, d); return '<line x1="' + f(a.x) + '" y1="' + f(a.y) + '" x2="' + f(b.x) + '" y2="' + f(b.y) + '" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>'; }).join(''); }
+  var ALL4 = [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }, { k: 2, color: BLUE, text: '2' }, { k: 6, color: BLUE, text: '6' },
+    { k: 3, color: TEAL, text: '3' }, { k: 7, color: TEAL, text: '7' }, { k: 4, color: PURPLE, text: '4' }, { k: 8, color: PURPLE, text: '8' }];
+  function arrowAlongC(x1, y1, x2, y2) {
+    var a = Math.atan2(y2 - y1, x2 - x1), h = function (d) { return f(x2 - 15 * Math.cos(a + d)) + ',' + f(y2 - 15 * Math.sin(a + d)); };
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + h(0.5) + ' L' + x2 + ',' + y2 + ' L' + h(-0.5) + '" stroke="' + PURPLE + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  }
+  function cluster(at) { return [1, 2, 3, 4].map(function (k) { return { k: k + at, color: PURPLE, text: String(k + at) }; }); }
+
+  /* chain 1: why corresponding angles are equal when a // b */
+  var picSlide = card({ gamma: G62, noB: true, marks: cluster(0), mr: 30, lr: 48 },
+    arrowAlongC(275, 126, 241, 189) + T(338, 100, 'trượt dọc c', 'slide along c', { size: 18, weight: 800, fill: PURPLE }));
+  var picCopy = card({ gamma: G62, noB: true, marks: cluster(4), mr: 30, lr: 48, over: copyAt },
+    T(322, 226, 'qua Q, // a', 'through Q, // a', { size: 18, weight: 800, fill: PURPLE }));
+  var picOnly = card({ gamma: G62, under: others, over: copyAt },
+    T(100, 30, 'chỉ một đường // a', 'only one line // a', { size: 17, weight: 800, fill: PURPLE }));
+  var picFit = card({ gamma: G62, marks: ALL4, mr: 30, lr: 47, ls: 18 }, eq(340, 34, '∠1 = ∠5', '#c2410c'));
+
+  /* chain 2: alternate interior from corresponding + vertical */
+  var picAltGoal = card({ gamma: G62, marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }], shape: [3, 5], shapeColor: BLUE },
+    eq(340, 34, '∠3 = ∠5 ?', '#1d4ed8') + eq(72, 34, 'a // b', GREEN));
+  var picAltVert = card({ gamma: G62, marks: [{ k: 1, color: BLUE, text: '1' }, { k: 3, color: BLUE, text: '3' }] },
+    eq(340, 34, '∠3 = ∠1', '#1d4ed8') + T(330, 232, 'đối đỉnh', 'vertical angles', { size: 18, weight: 800, fill: '#1d4ed8' }));
+  var picAltCorr = card({ gamma: G62, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }] },
+    eq(340, 34, '∠1 = ∠5', '#c2410c') + T(330, 232, 'đồng vị', 'corresponding', { size: 18, weight: 800, fill: '#c2410c' }));
+  var picAltDone = card({ gamma: G62, marks: [{ k: 3, color: GREEN, text: '3' }, { k: 5, color: GREEN, text: '5' }], shape: [3, 5], shapeColor: GREEN },
+    eq(330, 60, '∠3 = ∠1 = ∠5', '#14532d'));
+
+  /* chain 3: the test (equal angles => a // b) */
+  var labB2 = function (c) { return L(c.Q.x + 170, c.Q.y - 10, "b'", PURPLE, 22); };
+  var picB2 = card({ gamma: G62, noB: true, over: function (c) { return copyAt(c) + labB2(c); } }, eq(330, 34, "b' // a", PURPLE));
+  var picB2Corr = card({ gamma: G62, noB: true, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '=' }], over: function (c) { return copyAt(c) + labB2(c); } },
+    T(300, 236, "góc giữa b' và c", "angle of b' with c", { size: 17, weight: 800, fill: '#c2410c' }));
+  var picSame = card({ gamma: G62, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], over: copyAt },
+    eq(340, 34, '∠5 = ∠1', '#c2410c') + T(86, 238, "b và b' trùng", "b and b' coincide", { size: 18, weight: 800, fill: PURPLE }));
+  var picOneB = card({ gamma: G62, under: others, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }] },
+    eq(326, 60, 'b // a', GREEN) + '<path d="M366,48 l10,12 l20,-24" fill="none" stroke="' + GREEN + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    T(100, 30, 'chỉ một đường qua Q', 'only one line through Q', { size: 17, weight: 800, fill: INK }));
+
+  /* key-point extras: Z and F side by side, co-interior, and "a drawing cannot prove parallel" */
+  var picZF = '<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" rx="16" fill="#f8fafc"/>' +
+    tf({ W: 200, H: 200, CX: 100, CY: 100, G: 90, gamma: G62, mr: 26, lr: 42, ls: 17, sl: 70, marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }], shape: [3, 5], shapeColor: BLUE }) +
+    '<g transform="translate(200,0)">' + tf({ W: 200, H: 200, CX: 100, CY: 100, G: 90, gamma: G62, mr: 26, lr: 42, ls: 17, sl: 70, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], shape: [1, 5], shapeColor: ORANGE }) + '</g>' +
+    '<line x1="200" y1="10" x2="200" y2="250" stroke="#cbd5e1" stroke-width="2"/>' +
+    L(22, 44, 'a', INK, 20) + L(22, 134, 'b', INK, 20) + L(222, 44, 'a', INK, 20) + L(222, 134, 'b', INK, 20) +
+    T(100, 226, 'chữ Z', 'Z shape', { size: 19, weight: 800, fill: '#1d4ed8' }) + T(300, 226, 'chữ F', 'F shape', { size: 19, weight: 800, fill: '#c2410c' });
+  var picCoInt = card({ gamma: G62, marks: [{ k: 4, color: TEAL, text: '4' }, { k: 5, color: TEAL, text: '5' }] }, eq(300, 238, '∠4 + ∠5 = 180°', '#115e59'));
+  /* a and b drawn really 2° apart: close up they look parallel; zoomed out they meet (angles do not change when zooming) */
+  var picLooks = (function () {
+    var s = '<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" rx="16" fill="#f8fafc"/>', tn = Math.tan(2 * RAD);
+    s += '<line x1="60" y1="40" x2="340" y2="40" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
+    s += '<line x1="60" y1="96" x2="340" y2="' + f(96 - 280 * tn) + '" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
+    s += L(40, 46, 'a', INK, 20) + L(40, 102, 'b', INK, 20) + L(372, 80, '?', PURPLE, 30);
+    s += '<line x1="20" y1="168" x2="380" y2="168" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>';
+    var g0 = 340 * tn;     // gap that closes after 340 units at 2°
+    s += '<line x1="20" y1="190" x2="360" y2="190" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+    s += '<line x1="20" y1="' + f(190 + g0) + '" x2="360" y2="190" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+    s += '<circle cx="360" cy="190" r="7" fill="none" stroke="' + RED + '" stroke-width="3"/>';
+    s += T(200, 136, 'nhìn gần: như song song', 'close up: look parallel', { size: 17, weight: 800, fill: INK });
+    s += T(200, 228, 'thu xa: cắt nhau', 'zoomed out: they meet', { size: 17, weight: 800, fill: RED });
+    return s + '</svg>';
+  })();
+
+  /* Summary map: the eight angles in the middle, four branches around (each a small diagram + a short label) */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="480" fill="#f8fafc"/>';
-    s += T(380, 28, 'MỘT ĐƯỜNG CẮT HAI ĐƯỜNG: TÁM GÓC, GỌI TÊN THEO VỊ TRÍ', 'ONE LINE CUTS TWO LINES: EIGHT ANGLES, NAMED BY POSITION', { size: 17, weight: 800, fill: '#4c1d95' });
-    s += '<g transform="translate(240,50) scale(0.45)">' + tf({ gamma: 62, tilt: 0, marks: [{ k: 4, color: BLUE, text: '4' }, { k: 6, color: BLUE, text: '6' }, { k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }] }) + '</g>';
-    s += box(20, 200, 350, 130, '#ffffff', BLUE) + T(195, 226, 'So le trong (chữ Z): cặp 4 và 6', 'Alternate interior (Z): pair 4 and 6', { size: 15, weight: 800, fill: INK });
-    s += T(195, 262, '"trong": giữa a và b', '"interior": between a and b', { size: 13, fill: INK }) + T(195, 296, '"so le": hai phía khác nhau của c', '"alternate": opposite sides of c', { size: 13, fill: INK });
-    s += box(390, 200, 350, 130, '#ffffff', ORANGE) + T(565, 226, 'Đồng vị (chữ F): cặp 1 và 5', 'Corresponding (F): pair 1 and 5', { size: 15, weight: 800, fill: INK });
-    s += T(565, 262, 'cùng vị trí ở hai chỗ cắt', 'same position at the two crossings', { size: 13, fill: INK }) + T(565, 296, 'ví dụ cùng ở phía trên bên phải', 'for example both upper right', { size: 13, fill: INK });
-    s += box(20, 346, 350, 122, '#ecfdf5', GREEN) + T(195, 372, 'TÍNH CHẤT: a // b  ⇒  góc bằng nhau', 'PROPERTY: a // b  ⇒  angles equal', { size: 14.5, weight: 800, fill: '#14532d' });
-    s += T(195, 408, 'so le trong bằng nhau, đồng vị bằng nhau', 'alternate and corresponding angles equal', { size: 12.5, fill: INK }) + T(195, 442, 'trong cùng phía: tổng 180°', 'co-interior: sum 180°', { size: 12.5, fill: INK });
-    s += box(390, 346, 350, 122, '#fef3c7', '#b45309') + T(565, 372, 'DẤU HIỆU: góc bằng nhau  ⇒  a // b', 'TEST: angles equal  ⇒  a // b', { size: 14.5, weight: 800, fill: '#78350f' });
-    s += T(565, 408, 'một cặp so le trong (hoặc đồng vị) bằng nhau', 'one equal alternate (or corresponding) pair', { size: 12.5, fill: INK }) + T(565, 442, 'hai chiều KHÁC nhau, không lẫn lộn', 'two DIFFERENT directions, do not mix them up', { size: 12.5, weight: 700, fill: '#78350f' });
+    var s = '<svg viewBox="0 0 760 580" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="580" fill="#f8fafc"/>';
+    var MINI = { W: 230, H: 170, CX: 115, CY: 88, G: 80, gamma: G62, mr: 28, lr: 44, ls: 17, sl: 68, laX: 95, lbX: 95, bare: true };
+    function mini(x, y, o) { var k, opt = {}; for (k in MINI) opt[k] = MINI[k]; for (k in o) opt[k] = o[k]; return '<g transform="translate(' + x + ',' + y + ')">' + tf(opt) + '</g>'; }
+    function cell(x, y, stroke, inner, formula, fcolor, vi, en, ink) {
+      return '<rect x="' + x + '" y="' + y + '" width="236" height="250" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' +
+        mini(x + 3, y + 6, inner) + (formula ? L(x + 118, y + 196, formula, fcolor, 18) : '') +
+        T(x + 118, formula ? y + 222 : y + 206, vi, en, { size: 17, weight: 800, fill: ink || INK });
+    }
+    s += T(380, 30, 'ĐƯỜNG c CẮT a VÀ b: 8 GÓC', 'LINE c CUTS a AND b: 8 ANGLES', { size: 19, weight: 800, fill: '#4c1d95' });
+    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M270,240 L246,200"/><path d="M490,240 L514,200"/><path d="M270,400 L246,440"/><path d="M490,400 L514,440"/></g>';
+    s += '<rect x="262" y="180" width="236" height="270" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>';
+    s += '<g transform="translate(264,190)">' + tf({ W: 232, H: 250, CX: 116, CY: 125, G: 110, gamma: G62, nums: true, nr: 44, lbX: 100, lcR: 50 }) + '</g>';
+    s += cell(10, 70, BLUE, { marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }], shape: [3, 5], shapeColor: BLUE }, '', '', 'So le trong: chữ Z', 'Alternate interior: Z', '#1d4ed8');
+    s += cell(10, 325, ORANGE, { marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], shape: [1, 5], shapeColor: ORANGE }, '', '', 'Đồng vị: chữ F', 'Corresponding: F', '#c2410c');
+    s += cell(514, 70, GREEN, { marks: [{ k: 1, color: GREEN, text: '1' }, { k: 5, color: GREEN, text: '5' }] }, 'a // b ⇒ ∠1 = ∠5', '#14532d', 'Tính chất', 'Property', '#14532d');
+    s += cell(514, 325, '#b45309', { marks: [{ k: 3, color: '#b45309', text: '3' }, { k: 5, color: '#b45309', text: '5' }] }, '∠3 = ∠5 ⇒ a // b', '#78350f', 'Dấu hiệu', 'Test', '#78350f');
+    s += T(380, 500, 'Tính chất và dấu hiệu:', 'Property and test:', { size: 17, weight: 800, fill: INK }) + T(380, 546, 'hai chiều ngược nhau', 'opposite directions', { size: 17, weight: 800, fill: INK });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 'm7-parallel',
-    version: 2,
+    version: 3,
     minutes: 40,
     summary: { vi: 'Làm sao biết hai thanh đã song song mà không cần kéo dài mãi? Con sẽ trượt một góc xuống và nhìn thấy "góc so le trong" là gì.', en: 'How can you tell two bars are parallel without extending them forever? You will slide an angle down and see what "alternate interior angles" really are.' },
 
@@ -178,27 +258,28 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Khi đường c cắt hai đường a, b ta có tám góc, và ta gọi tên chúng theo **vị trí**. **"Trong"**: nằm giữa a và b. **"So le"**: ở hai phía khác nhau của c. **"Đồng vị"**: cùng một vị trí ở hai chỗ cắt (ví dụ cùng ở phía trên bên phải). **"Trong cùng phía"**: nằm giữa a và b, cùng một phía của c.', en: 'When line c cuts lines a and b we get eight angles and name them by **position**. **"Interior"**: between a and b. **"Alternate"**: on opposite sides of c. **"Corresponding"**: the same position at the two crossings (for example both upper right). **"Co-interior"**: between a and b, on the same side of c.' } },
+          { type: 'text', text: { vi: 'Tám góc được gọi tên theo **vị trí**. **Trong**: giữa a và b. **So le**: hai phía khác nhau của c. **Đồng vị**: cùng vị trí ở hai chỗ cắt. **Trong cùng phía**: giữa a và b, cùng phía c.', en: 'The eight angles are named by **position**. **Interior**: between a and b. **Alternate**: on opposite sides of c. **Corresponding**: the same position at the two crossings. **Co-interior**: between a and b, on the same side of c.' } },
           { type: 'figure', svg: figEight,
             alt: { vi: 'Đường c cắt a tại P và b tại Q. Tám góc được đánh số: 1 phía trên bên phải, 2 trên trái, 3 dưới trái, 4 dưới phải tại P; 5, 6, 7, 8 cùng vị trí tại Q.', en: 'Line c cuts a at P and b at Q. The eight angles are numbered: 1 upper right, 2 upper left, 3 lower left, 4 lower right at P; 5, 6, 7, 8 in the same positions at Q.' },
             caption: { vi: 'Quy ước đánh số dùng cả bài.', en: 'The numbering used in this whole lesson.' } },
-          { type: 'figure', svg: figZ,
-            alt: { vi: 'Hình có chữ Z tô đậm: hai góc 3 và 5 là hai góc so le trong; chúng nằm giữa a và b, ở hai phía khác nhau của c.', en: 'A figure with a bold Z: angles 3 and 5 are alternate interior angles, between a and b on opposite sides of c.' },
-            caption: { vi: 'So le trong tạo thành hình chữ Z (hoặc Z ngược).', en: 'Alternate interior angles make a Z (or a mirrored Z).' } },
-          { type: 'figure', svg: figF,
-            alt: { vi: 'Hình có chữ F tô đậm: hai góc 1 và 5 là hai góc đồng vị, cùng ở phía trên bên phải của hai chỗ cắt.', en: 'A figure with a bold F: angles 1 and 5 are corresponding angles, both upper right at the two crossings.' },
-            caption: { vi: 'Đồng vị tạo thành hình chữ F (xoay hoặc lật cũng vẫn là F).', en: 'Corresponding angles make an F (turned or flipped it is still an F).' } },
-          { type: 'text', text: { vi: 'Ý then chốt là một **tiên đề** (điều ta chấp nhận): **qua một điểm nằm ngoài đường thẳng a, chỉ có đúng một đường thẳng song song với a** (tiên đề Euclid). Tức là qua Q, trong mọi đường thẳng, chỉ có một đường duy nhất "cùng hướng" với a.', en: 'The key idea is an **axiom** (something we accept): **through a point off line a there is exactly one line parallel to a** (the parallel postulate, due to Euclid). So through Q, among all lines, exactly one has "the same direction" as a.' } },
+          { type: 'figure', svg: picZF,
+            alt: { vi: 'Bên trái, chữ Z tô xanh: góc 3 và 5 so le trong, nằm giữa a và b, hai phía khác nhau của c. Bên phải, chữ F tô cam: góc 1 và 5 đồng vị, cùng ở phía trên bên phải của hai chỗ cắt.', en: 'Left, a blue Z: angles 3 and 5 are alternate interior, between a and b on opposite sides of c. Right, an orange F: angles 1 and 5 are corresponding, both upper right at the two crossings.' },
+            caption: { vi: 'So le trong: chữ Z. Đồng vị: chữ F. Xoay hay lật hình vẫn vậy.', en: 'Alternate interior: a Z. Corresponding: an F. Still true when the figure is turned or flipped.' } },
+          { type: 'text', text: { vi: 'Ý then chốt là một **tiên đề** (điều ta chấp nhận), gọi là tiên đề Euclid: **qua một điểm nằm ngoài đường thẳng a, chỉ có đúng một đường thẳng song song với a**.', en: 'The key idea is an **axiom** (something we accept), the parallel postulate due to Euclid: **through a point off line a there is exactly one line parallel to a**.' } },
           { type: 'chain', title: { vi: 'Vì sao a // b thì hai góc đồng vị bằng nhau?', en: 'Why are corresponding angles equal when a // b?' }, items: [
-            { vi: 'Lấy cụm góc tại P (gồm đường a và đường c) rồi **trượt** nó dọc c xuống Q mà không xoay. Trượt không làm đổi số đo góc nào.', en: 'Take the cluster of angles at P (made by lines a and c) and **slide** it along c down to Q without turning. Sliding changes no angle.' },
-            { vi: 'Khi tới Q, nét ngang của cụm là một đường thẳng đi qua Q và song song với a (nó chỉ được dời đi, không xoay).', en: 'At Q, the horizontal line of the cluster passes through Q and is parallel to a (it was only moved, not turned).' },
-            { vi: 'Theo tiên đề Euclid, qua Q chỉ có một đường song song với a. Nếu b // a thì b chính là đường đó, nên b **trùng** nét ngang của cụm.', en: 'By the parallel postulate, only one line through Q is parallel to a. If b // a then b is that line, so b **coincides** with the horizontal line of the cluster.' },
-            { vi: 'Cụm góc chồng khít lên các góc ở Q, nên ∠1 = ∠5, ∠2 = ∠6, ∠3 = ∠7, ∠4 = ∠8: các góc đồng vị bằng nhau.', en: 'The cluster fits exactly on the angles at Q, so ∠1 = ∠5, ∠2 = ∠6, ∠3 = ∠7, ∠4 = ∠8: corresponding angles are equal.' }
+            { svg: picSlide, alt: { vi: 'Cụm bốn góc tím tại P, do a và c tạo ra; mũi tên tím chỉ hướng trượt dọc c xuống Q.', en: 'The purple cluster of four angles at P, made by a and c; a purple arrow points down along c to Q.' },
+              text: { vi: 'Lấy cụm góc tại P, **trượt** nó dọc c xuống Q, không xoay. Trượt không làm đổi số đo góc nào.', en: 'Take the cluster of angles at P and **slide** it along c down to Q, without turning. Sliding changes no angle.' } },
+            { svg: picCopy, alt: { vi: 'Cụm góc đã tới Q; nét ngang của nó là đường nét đứt tím qua Q, song song với a.', en: 'The cluster has reached Q; its horizontal line is the dashed purple line through Q, parallel to a.' },
+              text: { vi: 'Tới Q, nét ngang của cụm là một đường đi qua Q và song song với a (chỉ dời đi, không xoay).', en: 'At Q, the cluster\'s horizontal line passes through Q and is parallel to a (it was only moved, not turned).' } },
+            { svg: picOnly, alt: { vi: 'Qua Q có nhiều đường thẳng (nét xám), nhưng chỉ đường nét đứt tím song song với a; b nằm đúng trên đường đó.', en: 'Many lines pass through Q (grey), but only the dashed purple one is parallel to a; b lies exactly on it.' },
+              text: { vi: 'Tiên đề Euclid: qua Q chỉ có một đường song song với a. Nếu b // a thì b **trùng** nét ngang ấy.', en: 'Parallel postulate: only one line through Q is parallel to a. If b // a, then b **coincides** with that line.' } },
+            { svg: picFit, alt: { vi: 'Tám góc tô theo cặp cùng màu: 1 và 5 cam, 2 và 6 xanh dương, 3 và 7 xanh ngọc, 4 và 8 tím.', en: 'The eight angles coloured in pairs: 1 and 5 orange, 2 and 6 blue, 3 and 7 teal, 4 and 8 purple.' },
+              text: { vi: 'Cụm góc khít các góc ở Q: ∠1 = ∠5, ∠2 = ∠6, ∠3 = ∠7, ∠4 = ∠8. **Đồng vị bằng nhau.**', en: 'The cluster fits the angles at Q: ∠1 = ∠5, ∠2 = ∠6, ∠3 = ∠7, ∠4 = ∠8. **Corresponding angles are equal.**' } }
           ] },
           { type: 'figure', svg: figSlide,
             alt: { vi: 'Góc 1 ở P được trượt dọc đường c xuống Q và chồng khít lên góc 5 khi a song song b.', en: 'Angle 1 at P slides along c down to Q and fits exactly on angle 5 when a is parallel to b.' },
             caption: { vi: 'Góc đồng vị là cùng một góc, chỉ được trượt đi.', en: 'Corresponding angles are the same angle, just slid along.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Hình "trượt" là cách nhìn trực quan, không phải toàn bộ chứng minh. Trong sách giáo khoa, tính chất này được chứng minh chặt chẽ hơn từ tiên đề Euclid. Ở đây, hình trượt giúp con thấy **vì sao** nó đúng và nhớ nó lâu.', en: 'The "slide" picture is an intuition, not the whole proof. Textbooks prove this property more formally from the parallel postulate. Here the slide helps you see **why** it is true and remember it.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Hình "trượt" là cách nhìn trực quan, chưa phải toàn bộ chứng minh. Sách giáo khoa chứng minh chặt chẽ hơn từ tiên đề Euclid. Hình trượt giúp con thấy **vì sao** nó đúng và nhớ lâu.', en: 'The "slide" picture is an intuition, not the whole proof. Textbooks prove this more formally from the parallel postulate. The slide helps you see **why** it is true and remember it.' } },
           { type: 'check', question: { id: 'c-corr', type: 'mcq',
             prompt: { vi: 'Biết a // b và ∠1 = 65°. Góc ∠5 (đồng vị với ∠1) bằng bao nhiêu?', en: 'We know a // b and ∠1 = 65°. How big is ∠5 (corresponding to ∠1)?' },
             options: [
@@ -208,19 +289,30 @@
             ],
             explain: { vi: 'Song song → trượt khít → đồng vị bằng nhau.', en: 'Parallel → the slide fits → corresponding angles are equal.' } } },
           { type: 'chain', title: { vi: 'Từ đồng vị suy ra so le trong (dùng bài trước)', en: 'From corresponding to alternate interior (using the last lesson)' }, items: [
-            { vi: 'Giả sử a // b. Ta muốn chứng tỏ cặp so le trong ∠3 và ∠5 bằng nhau.', en: 'Suppose a // b. We want to show that the alternate interior pair ∠3 and ∠5 is equal.' },
-            { vi: '∠3 và ∠1 là hai góc **đối đỉnh** ở P (bài trước), nên ∠3 = ∠1.', en: '∠3 and ∠1 are **vertical angles** at P (previous lesson), so ∠3 = ∠1.' },
-            { vi: '∠1 và ∠5 là hai góc đồng vị, và a // b nên ∠1 = ∠5.', en: '∠1 and ∠5 are corresponding angles, and a // b, so ∠1 = ∠5.' },
-            { vi: 'Vậy ∠3 = ∠1 = ∠5: hai góc so le trong bằng nhau. Cặp ∠4, ∠6 cũng làm y hệt.', en: 'So ∠3 = ∠1 = ∠5: the alternate interior angles are equal. The pair ∠4, ∠6 works the same way.' }
+            { svg: picAltGoal, alt: { vi: 'Chữ Z tô xanh: hai góc so le trong 3 và 5, kèm câu hỏi ∠3 = ∠5? khi a // b.', en: 'A blue Z: the alternate interior angles 3 and 5, with the question ∠3 = ∠5? when a // b.' },
+              text: { vi: 'Giả sử a // b. Ta muốn chứng tỏ cặp so le trong ∠3 và ∠5 bằng nhau.', en: 'Suppose a // b. We want to show that the alternate interior angles ∠3 and ∠5 are equal.' } },
+            { svg: picAltVert, alt: { vi: 'Tại P, góc 1 và góc 3 đối đỉnh, tô cùng màu xanh: ∠3 = ∠1.', en: 'At P, angles 1 and 3 are vertical angles, both blue: ∠3 = ∠1.' },
+              text: { vi: '∠3 và ∠1 là hai góc **đối đỉnh** ở P (bài trước), nên ∠3 = ∠1.', en: '∠3 and ∠1 are **vertical angles** at P (previous lesson), so ∠3 = ∠1.' } },
+            { svg: picAltCorr, alt: { vi: 'Góc 1 ở P và góc 5 ở Q là hai góc đồng vị, tô cùng màu cam: ∠1 = ∠5.', en: 'Angle 1 at P and angle 5 at Q are corresponding angles, both orange: ∠1 = ∠5.' },
+              text: { vi: '∠1 và ∠5 là hai góc đồng vị, mà a // b, nên ∠1 = ∠5.', en: '∠1 and ∠5 are corresponding angles, and a // b, so ∠1 = ∠5.' } },
+            { svg: picAltDone, alt: { vi: 'Chữ Z tô xanh lá: ∠3 = ∠1 = ∠5.', en: 'A green Z: ∠3 = ∠1 = ∠5.' },
+              text: { vi: 'Vậy ∠3 = ∠1 = ∠5: hai góc so le trong bằng nhau. Cặp ∠4, ∠6 cũng làm y hệt.', en: 'So ∠3 = ∠1 = ∠5: the alternate interior angles are equal. The pair ∠4, ∠6 works the same way.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Hai góc so le trong lúc nào cũng bằng nhau."** Không. Chúng chỉ bằng nhau **khi a // b**. Khi b nghiêng 15°, hai góc so le trong lệch nhau đúng 15°, như con đã thấy trên thanh trượt. Đừng dùng tính chất này khi đề chưa cho biết hai đường song song.', en: '**"Alternate interior angles are always equal."** No. They are equal only **when a // b**. When b is tilted by 15°, the alternate interior angles differ by exactly 15°, as you saw with the slider. Do not use this property when the problem has not told you the lines are parallel.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Hai góc so le trong lúc nào cũng bằng nhau."** Không. Chúng chỉ bằng nhau **khi a // b**. Khi b nghiêng 15°, chúng lệch nhau đúng 15°, như con đã thấy trên thanh trượt.', en: '**"Alternate interior angles are always equal."** No. They are equal only **when a // b**. When b is tilted by 15°, they differ by exactly 15°, as you saw with the slider.' } },
           { type: 'chain', title: { vi: 'Chiều ngược lại: góc bằng nhau thì a // b (dấu hiệu)', en: 'The other direction: equal angles mean a // b (the test)' }, items: [
-            { vi: 'Qua Q, vẽ đường b\' song song với a (tiên đề Euclid: có và chỉ có một đường như thế).', en: 'Through Q draw the line b\' parallel to a (the parallel postulate: there is exactly one).' },
-            { vi: 'Vì b\' // a, góc đồng vị của ∠1 tại Q (giữa b\' và c) bằng ∠1 (đã chứng minh ở trên).', en: 'Since b\' // a, the corresponding angle of ∠1 at Q (between b\' and c) equals ∠1 (shown above).' },
-            { vi: 'Giả sử ta đo thấy ∠5 = ∠1. Khi đó b và b\' cùng đi qua Q và cùng tạo với tia Qc một góc như nhau, cùng phía.', en: 'Suppose we measure ∠5 = ∠1. Then b and b\' both pass through Q and make the same angle with ray Qc, on the same side.' },
-            { vi: 'Chỉ có một đường qua Q tạo với tia Qc góc như vậy, nên b trùng b\', tức b // a.', en: 'Only one line through Q makes that angle with ray Qc, so b is b\', that is, b // a.' }
+            { svg: picB2, alt: { vi: 'Qua Q vẽ đường b\' nét đứt tím, song song với a.', en: 'Through Q, the dashed purple line b\' is drawn parallel to a.' },
+              text: { vi: 'Qua Q, vẽ đường b\' song song với a. Tiên đề Euclid: có đúng một đường như thế.', en: 'Through Q draw the line b\' parallel to a. By the parallel postulate there is exactly one.' } },
+            { svg: picB2Corr, alt: { vi: 'Góc 1 ở P và góc giữa b\' với c ở Q tô cùng màu cam, bằng nhau.', en: 'Angle 1 at P and the angle between b\' and c at Q, both orange and equal.' },
+              text: { vi: 'Vì b\' // a, góc đồng vị của ∠1 tại Q (giữa b\' và c) bằng ∠1.', en: 'Since b\' // a, the corresponding angle of ∠1 at Q (between b\' and c) equals ∠1.' } },
+            { svg: picSame, alt: { vi: 'Đo được ∠5 = ∠1: đường b đi qua Q, nằm đúng trên đường b\' nét đứt.', en: 'We measure ∠5 = ∠1: line b through Q lies exactly on the dashed line b\'.' },
+              text: { vi: 'Giả sử đo được ∠5 = ∠1. Vậy b và b\' cùng qua Q, cùng phía, tạo với tia Qc hai góc bằng nhau.', en: 'Suppose we measure ∠5 = ∠1. Then b and b\' both pass through Q and make equal angles with ray Qc, on the same side.' } },
+            { svg: picOneB, alt: { vi: 'Các đường xám qua Q đều tạo góc khác; chỉ b tạo đúng góc ấy, và b song song với a.', en: 'The grey lines through Q all make other angles; only b makes that angle, and b is parallel to a.' },
+              text: { vi: 'Qua Q chỉ có một đường tạo với tia Qc góc như vậy, nên b trùng b\', tức **b // a**.', en: 'Only one line through Q makes that angle with ray Qc, so b is b\', that is, **b // a**.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Song song là nhìn trong hình thấy chúng không cắt nhau."** Không. Hai đường lệch nhau chỉ 1° hay 2° thì mắt không phân biệt được, nhưng bấm "Thu xa" sẽ thấy chúng cắt nhau ở rất xa (lệch cỡ 10° thì mắt đã thấy xiên rõ). **Song song** nghĩa là không bao giờ cắt nhau, và ta chỉ biết điều đó nhờ lập luận hoặc dấu hiệu góc.', en: '**"Parallel means they do not seem to meet in the picture."** No. Two lines only 1° or 2° apart look parallel to the eye, but press "Zoom out" and you see them meet very far away (at about 10° the tilt is already easy to see). **Parallel** means never meeting, and we know that only from an argument or an angle test.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Nhìn hình thấy không cắt nhau là song song."** Không. Lệch 1° hay 2° thì mắt không thấy, nhưng bấm "Thu xa" sẽ thấy chúng cắt nhau ở rất xa. Ta chỉ biết song song nhờ lập luận hoặc dấu hiệu góc.', en: '**"If they do not seem to meet in the picture, they are parallel."** No. A 1° or 2° tilt is invisible to the eye, but press "Zoom out" and you see them meet far away. We only know lines are parallel from an argument or an angle test.' } },
+          { type: 'figure', svg: picLooks,
+            alt: { vi: 'Trên: hai đường a, b lệch nhau 2°, nhìn gần như song song. Dưới: thu xa, hai đường ấy cắt nhau.', en: 'Top: lines a and b, 2° apart, look parallel close up. Bottom: zoomed out, the same lines meet.' },
+            caption: { vi: 'Hai đường lệch nhau 2°, vẽ đúng góc.', en: 'Two lines 2° apart, drawn at the true angle.' } },
           { type: 'check', question: { id: 'c-sign', type: 'mcq',
             prompt: { vi: 'Thợ đo được hai góc so le trong ∠3 = 70° và ∠5 = 70° (dụng cụ chính xác). Kết luận nào đúng?', en: 'A builder measures the alternate interior angles ∠3 = 70° and ∠5 = 70° (with an accurate tool). Which conclusion is correct?' },
             options: [
@@ -235,17 +327,24 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: một đường cắt hai đường tạo tám góc. Hai ô tên góc: so le trong (chữ Z) và đồng vị (chữ F). Hai ô dưới: tính chất (song song thì góc bằng nhau) và dấu hiệu (góc bằng nhau thì song song), hai chiều khác nhau.', en: 'Diagram: one line cutting two lines makes eight angles. Two boxes naming pairs: alternate interior (Z) and corresponding (F). Two boxes below: the property (parallel means equal angles) and the test (equal angles mean parallel), two different directions.' },
+          alt: { vi: 'Sơ đồ: giữa là đường c cắt a và b tạo tám góc đánh số 1 đến 8. Bốn nhánh: so le trong (chữ Z, góc 3 và 5); đồng vị (chữ F, góc 1 và 5); tính chất a // b ⇒ ∠1 = ∠5; dấu hiệu ∠3 = ∠5 ⇒ a // b. Tính chất và dấu hiệu là hai chiều ngược nhau.', en: 'Map: in the middle, line c cuts a and b and makes eight angles numbered 1 to 8. Four branches: alternate interior (Z, angles 3 and 5); corresponding (F, angles 1 and 5); the property a // b ⇒ ∠1 = ∠5; the test ∠3 = ∠5 ⇒ a // b. The property and the test go in opposite directions.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { vi: 'Góc so le trong: ở giữa a và b, hai phía khác nhau của c (chữ Z). Góc đồng vị: cùng vị trí ở hai chỗ cắt (chữ F).', en: 'Alternate interior angles: between a and b, on opposite sides of c (Z). Corresponding angles: the same position at the two crossings (F).' },
-          { vi: 'Tính chất: nếu a // b thì các cặp so le trong bằng nhau, các cặp đồng vị bằng nhau, hai góc trong cùng phía bù nhau.', en: 'Property: if a // b then alternate pairs are equal, corresponding pairs are equal, and co-interior angles add to 180°.' },
-          { vi: 'Dấu hiệu: nếu một cặp so le trong (hoặc đồng vị) bằng nhau thì a // b. Đây là chiều ngược lại với tính chất.', en: 'Test: if one pair of alternate (or corresponding) angles is equal then a // b. This is the reverse direction of the property.' },
-          { vi: 'Đồng vị bằng nhau vì cụm góc trượt dọc c khít lên nhau; so le trong bằng nhau vì cùng bằng một góc đồng vị qua góc đối đỉnh.', en: 'Corresponding angles are equal because the cluster slides along c and fits; alternate angles are equal because both equal a corresponding angle via a vertical angle.' },
-          { vi: 'Không dùng hình để "chứng minh" song song: hai đường lệch rất ít vẫn trông song song.', en: 'Never use a drawing to "prove" parallel: two lines slightly off still look parallel.' }
+          { svg: picZF, alt: { vi: 'Bên trái chữ Z: góc 3 và 5 so le trong. Bên phải chữ F: góc 1 và 5 đồng vị.', en: 'Left, a Z: angles 3 and 5 are alternate interior. Right, an F: angles 1 and 5 are corresponding.' },
+            text: { vi: 'So le trong: hình chữ Z. Đồng vị: hình chữ F.', en: 'Alternate interior: a Z shape. Corresponding: an F shape.' } },
+          { svg: picFit, alt: { vi: 'Khi a // b, tám góc bằng nhau theo từng cặp đồng vị.', en: 'When a // b, the eight angles are equal in corresponding pairs.' },
+            text: { vi: 'Tính chất: a // b ⇒ so le trong, đồng vị bằng nhau.', en: 'Property: a // b ⇒ alternate and corresponding angles are equal.' } },
+          { svg: picCoInt, alt: { vi: 'Góc 4 và góc 5 trong cùng phía, tổng 180° khi a // b.', en: 'Angles 4 and 5 are co-interior; they add to 180° when a // b.' },
+            text: { vi: 'Khi a // b, hai góc trong cùng phía bù nhau: tổng 180°.', en: 'When a // b, co-interior angles add to 180°.' } },
+          { svg: picOneB, alt: { vi: 'Chỉ một đường qua Q tạo đúng góc ấy: b // a.', en: 'Only one line through Q makes that angle: b // a.' },
+            text: { vi: 'Dấu hiệu: so le trong (hoặc đồng vị) bằng nhau ⇒ a // b.', en: 'Test: equal alternate (or corresponding) angles ⇒ a // b.' } },
+          { svg: picSlide, alt: { vi: 'Cụm góc tại P trượt dọc c xuống Q.', en: 'The cluster of angles at P slides along c to Q.' },
+            text: { vi: 'Vì sao: trượt cụm góc dọc c, cộng thêm góc đối đỉnh.', en: 'Why: slide the angle cluster along c, plus vertical angles.' } },
+          { svg: picLooks, alt: { vi: 'Hai đường lệch 2° trông như song song nhưng thu xa thì cắt nhau.', en: 'Two lines 2° apart look parallel but meet when zoomed out.' },
+            text: { vi: 'Hình vẽ không chứng minh được song song: lệch 1° mắt không thấy.', en: 'A drawing cannot prove lines are parallel: a 1° tilt is invisible.' } }
         ],
         links: [
-          { lesson: 'm7-angles', note: { vi: 'Ta dùng góc đối đỉnh (∠3 = ∠1) và góc kề bù (∠6 = 180° − ∠5) để đi từ góc đồng vị sang góc so le trong và các góc còn lại.', en: 'We used vertical angles (∠3 = ∠1) and supplementary angles (∠6 = 180° − ∠5) to move from corresponding angles to alternate angles and the rest.' } }
+          { lesson: 'm7-angles', note: { vi: 'Dùng góc đối đỉnh (∠3 = ∠1) và kề bù (∠6 = 180° − ∠5) để đi từ đồng vị sang các góc còn lại.', en: 'Vertical angles (∠3 = ∠1) and linear pairs (∠6 = 180° − ∠5) take us from corresponding angles to all the others.' } }
         ]
       },
 

@@ -104,8 +104,8 @@ test('explore tasks are exactly the ones the widget can tick', () => {
 
 test('grade-3 wording: no long sentences in the main text, and minerals are never played down', () => {
   const texts = [];
-  lesson.steps.why.blocks.forEach((b) => { if (b.text) texts.push(b.text.vi); if (b.items) b.items.forEach((i) => texts.push(i.vi)); });
-  lesson.steps.summary.keyPoints.forEach((k) => texts.push(k.vi));
+  lesson.steps.why.blocks.forEach((b) => { if (b.text) texts.push(b.text.vi); if (b.items) b.items.forEach((i) => texts.push((i.text || i).vi)); });
+  lesson.steps.summary.keyPoints.forEach((k) => texts.push((k.text || k).vi));
   texts.forEach((t) => t.replace(/\*\*/g, '').split(/(?<=[.!?])\s+/).forEach((s) => {
     assert.ok(s.split(/\s+/).filter(Boolean).length <= 18, 'sentence too long: ' + s);
   }));

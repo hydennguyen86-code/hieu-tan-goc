@@ -70,28 +70,6 @@
     T(470, 334, 'Cao hơn, lá vàng, thân mảnh', 'Taller, yellow, thin stem', { size: 15, weight: 800, fill: '#b45309' }) +
     '</svg>';
 
-  /* Figure (why): where water goes and what the leaf does. Labels stay in the side columns, away from the plant. */
-  var figPath = '<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg"><defs>' + arrowDef('pp-a-blue', '#0284c7') + arrowDef('pp-a-grey', '#475569') + arrowDef('pp-a-sun', '#d97706') + '</defs>' +
-    '<rect width="640" height="290" fill="#f0f9ff"/><rect y="290" width="640" height="110" fill="#a9784a"/><line x1="0" y1="290" x2="640" y2="290" stroke="#4d7c0f" stroke-width="5"/>' +
-    '<g fill="none" stroke="#7c2d12" stroke-width="6" stroke-linecap="round"><path d="M320,290 C320,318 304,336 278,356"/><path d="M320,290 C322,322 338,340 364,360"/><path d="M320,290 C320,326 320,346 322,372"/></g>' +
-    '<path d="M320,290 L320,96" stroke="#4d7c0f" stroke-width="18" stroke-linecap="round"/>' +
-    leafAt(320, 210, -1, 1.05) + leafAt(320, 210, 1, 1.05) + leafAt(320, 150, -1, 0.85) + leafAt(320, 150, 1, 0.85) + flowerAt(320, 84, 10) +
-    '<line x1="320" y1="350" x2="320" y2="112" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 8" marker-end="url(#pp-a-blue)"/>' +
-    '<line x1="320" y1="210" x2="240" y2="200" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 6" marker-end="url(#pp-a-blue)"/>' +
-    sunAt(56, 58, 22) +
-    '<line x1="92" y1="86" x2="214" y2="176" stroke="#d97706" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" marker-end="url(#pp-a-sun)"/>' +
-    '<line x1="596" y1="226" x2="436" y2="214" stroke="#475569" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round" marker-end="url(#pp-a-grey)"/>' +
-    '<line x1="420" y1="160" x2="560" y2="104" stroke="#16a34a" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round" marker-end="url(#pp-a-grey)"/>' +
-    T(56, 122, 'Ánh sáng', 'Light', { size: 16, weight: 800, fill: '#b45309' }) +
-    T(530, 74, 'Lá nhả khí ô-xi', 'Leaves give off oxygen', { size: 15, weight: 800, fill: GREEN }) +
-    T(530, 254, 'Khí từ không khí', 'A gas from the air', { size: 15, weight: 800, fill: '#334155' }) +
-    T(16, 238, 'Thân dẫn nước lên', 'The stem carries water up', { size: 15, weight: 800, fill: '#0369a1', anchor: 'start' }) +
-    '<rect x="6" y="308" width="190" height="80" rx="10" fill="#fff7ed" fill-opacity="0.92"/>' +
-    T(16, 330, 'Rễ hút nước', 'Roots take in water', { size: 15, weight: 800, fill: '#7c2d12', anchor: 'start' }) +
-    T(16, 366, 'và chất khoáng', 'and minerals', { size: 15, weight: 800, fill: '#7c2d12', anchor: 'start' }) +
-    T(530, 184, 'Lá làm thức ăn', 'Leaves make food', { size: 15, weight: 800, fill: GREEN }) +
-    '</svg>';
-
   /* Figure (practice): white flower in clear water and in blue water, after about one day */
   var figCup = (function () {
     var s = '<svg viewBox="0 0 640 334" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="334" fill="#f8fafc"/>' +
@@ -108,38 +86,158 @@
     return s + T(320, 304, 'Sau khoảng một ngày', 'After about a day', { size: 15, weight: 800, fill: MUTED }) + '</svg>';
   })();
 
-  /* Figure (summary): the whole lesson. Part boxes left and right, the four needs along the bottom. */
-  var figMap = (function () {
-    var s = '<svg viewBox="0 0 760 530" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="530" fill="#f8fafc"/>';
-    s += '<rect x="270" y="262" width="220" height="74" fill="#a9784a"/><line x1="270" y1="262" x2="490" y2="262" stroke="#4d7c0f" stroke-width="4"/>';
-    s += '<g fill="none" stroke="#7c2d12" stroke-width="5" stroke-linecap="round"><path d="M380,262 C380,286 366,302 344,318"/><path d="M380,262 C382,290 396,306 418,322"/><path d="M380,262 C380,294 380,312 382,330"/></g>';
-    s += '<path d="M380,262 L380,80" stroke="#4d7c0f" stroke-width="12" stroke-linecap="round"/><path d="M380,128 L424,110" stroke="#4d7c0f" stroke-width="5" stroke-linecap="round"/>';
-    s += leafAt(380, 210, -1, 0.95) + leafAt(380, 210, 1, 0.95) + leafAt(380, 164, -1, 0.75) + leafAt(380, 164, 1, 0.75) + flowerAt(380, 66, 9);
-    s += '<circle cx="432" cy="134" r="15" fill="#f97316" stroke="#9a3412" stroke-width="3"/>';
-    s += '<g stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-dasharray="5 5"><path d="M230,65 L300,200"/><path d="M230,170 L372,240"/><path d="M230,285 L350,305"/><path d="M530,65 L396,66"/><path d="M530,170 L446,138"/></g>';
-    function partBox(x, y, fill, stroke, title, titleEn, line, lineEn, tc) {
-      return box(x, y, 210, 96, fill, stroke) + T(x + 105, y + 30, title, titleEn, { size: 19, weight: 800, fill: tc }) + T(x + 105, y + 72, line, lineEn, { size: 13.5, fill: INK });
-    }
-    s += partBox(20, 18, '#dcfce7', GREEN, 'LÁ', 'LEAF', 'Làm ra thức ăn nhờ nắng', 'Makes food with light', '#14532d');
-    s += partBox(20, 124, '#ffffff', MUTED, 'THÂN', 'STEM', 'Nâng cây, dẫn nước lên', 'Holds up, carries water', INK);
-    s += partBox(20, 230, '#fff7ed', '#b45309', 'RỄ', 'ROOT', 'Bám đất, hút nước, khoáng', 'Grips soil, takes in water', '#7c2d12');
-    s += partBox(530, 18, '#fce7f3', '#be185d', 'HOA', 'FLOWER', 'Sau này thành quả', 'Later turns into fruit', '#831843');
-    s += partBox(530, 124, '#ffedd5', '#c2410c', 'QUẢ VÀ HẠT', 'FRUIT AND SEED', 'Hạt mọc thành cây mới', 'Seeds grow new plants', '#7c2d12');
-    s += partBox(530, 230, '#fee2e2', '#dc2626', 'KHÔNG ĂN ĐẤT', 'DOES NOT EAT SOIL', 'Lá tự làm thức ăn', 'Leaves make the food', '#7f1d1d');
-    s += T(380, 372, 'CÂY CẦN ĐỦ 4 THỨ', 'A PLANT NEEDS 4 THINGS', { size: 19, weight: 800, fill: '#14532d' });
-    [['NƯỚC', 'WATER', 'vừa đủ, không úng', 'not too much', '#e0f2fe', '#0284c7'],
-      ['ÁNH SÁNG', 'LIGHT', 'để lá làm thức ăn', 'so leaves make food', '#fef9c3', '#ca8a04'],
-      ['KHÔNG KHÍ', 'AIR', 'cho lá và cho rễ', 'for leaves and roots', '#f1f5f9', '#64748b'],
-      ['CHẤT KHOÁNG', 'MINERALS', 'đủ, bón phân đúng', 'enough, right fertiliser', '#fae8ff', '#a21caf']].forEach(function (n, i) {
-      var x = 20 + i * 182;
-      s += box(x, 406, 172, 110, n[4], n[5]) + T(x + 86, 440, n[0], n[1], { size: 18, weight: 800, fill: INK }) + T(x + 86, 484, n[2], n[3], { size: 13.5, fill: INK });
+  /* ---------- Picture-first kit (SPEC §21): 400×220 cards, one idea per picture, labels of 1-3 words ---------- */
+  var BLUE = '#0369a1', BROWN = '#7c2d12', AMBER = '#b45309', RED = '#dc2626', PURPLE = '#7e22ce';
+  function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function arrow(x1, y1, x2, y2, color, dash) {
+    var c = color || MUTED, a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 14 * Math.cos(a - 0.5), hy = y2 - 14 * Math.sin(a - 0.5), kx = x2 - 14 * Math.cos(a + 0.5), ky = y2 - 14 * Math.sin(a + 0.5);
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + '" fill="none" stroke="' + c + '" stroke-width="5" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>' +
+      '<path d="M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x2 + ',' + y2 + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) + '" fill="none" stroke="' + c + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  /* soil from y down to the bottom of a 400×220 card (rounded bottom corners) */
+  function soil(y) { return '<path d="M0,' + y + ' H400 V204 Q400,220 384,220 H16 Q0,220 0,204 Z" fill="#a9784a"/><line x1="0" y1="' + y + '" x2="400" y2="' + y + '" stroke="#4d7c0f" stroke-width="4"/>'; }
+  function drop(x, y, r) { return '<path d="M' + x + ',' + (y - r * 1.7) + ' C' + (x + r) + ',' + (y - r * 0.4) + ' ' + (x + r) + ',' + (y + r) + ' ' + x + ',' + (y + r) + ' C' + (x - r) + ',' + (y + r) + ' ' + (x - r) + ',' + (y - r * 0.4) + ' ' + x + ',' + (y - r * 1.7) + ' Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>'; }
+  function minerals(x, y) { return '<circle cx="' + (x - 7) + '" cy="' + y + '" r="5" fill="#c084fc" stroke="' + PURPLE + '" stroke-width="2"/><circle cx="' + (x + 7) + '" cy="' + (y - 3) + '" r="5" fill="#c084fc" stroke="' + PURPLE + '" stroke-width="2"/><circle cx="' + x + '" cy="' + (y + 8) + '" r="5" fill="#c084fc" stroke="' + PURPLE + '" stroke-width="2"/>'; }
+  function gas(x, y) { return '<g fill="#e2e8f0" stroke="#64748b" stroke-width="2"><circle cx="' + (x - 8) + '" cy="' + y + '" r="7"/><circle cx="' + (x + 7) + '" cy="' + (y - 5) + '" r="6"/><circle cx="' + (x + 4) + '" cy="' + (y + 9) + '" r="5"/></g>'; }
+  function wind(x, y) { return '<g fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"><path d="M' + (x - 26) + ',' + (y - 12) + ' H' + (x + 10) + ' q12,0 12,-10 q0,-10 -10,-10"/><path d="M' + (x - 30) + ',' + y + ' H' + (x + 22) + '"/><path d="M' + (x - 26) + ',' + (y + 12) + ' H' + (x + 6) + ' q12,0 12,10 q0,10 -10,10"/></g>'; }
+  function cross(x, y, r) { return '<path d="M' + (x - r) + ',' + (y - r) + ' L' + (x + r) + ',' + (y + r) + ' M' + (x + r) + ',' + (y - r) + ' L' + (x - r) + ',' + (y + r) + '" stroke="' + RED + '" stroke-width="7" stroke-linecap="round"/>'; }
+  /* a big leaf around (0,0), about 210 × 110, drawn with transform */
+  function bigLeaf(x, y, s, fill, line) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-90,30 C-60,-50 60,-70 120,-40 C100,40 -10,70 -90,30 Z" fill="' + (fill || '#4ade80') + '" stroke="' + (line || GREEN) + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M-90,30 Q20,0 120,-40 M-110,52 L-90,30" fill="none" stroke="' + (line || GREEN) + '" stroke-width="3" stroke-linecap="round"/></g>';
+  }
+  function fruitCut(x, y, r) {
+    var s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><circle cx="' + x + '" cy="' + y + '" r="' + (r - 9) + '" fill="#fed7aa"/>';
+    [[-12, -10], [12, -10], [-12, 10], [12, 10]].forEach(function (p) { s += '<ellipse cx="' + (x + p[0]) + '" cy="' + (y + p[1]) + '" rx="5" ry="8" fill="#78350f"/>'; });
+    return s + '<path d="M' + x + ',' + (y - r) + ' l3,-10" stroke="#4d7c0f" stroke-width="4" stroke-linecap="round"/>';
+  }
+  /* rice plant standing at (x, b): h tall, n grains on the drooping ear */
+  function rice(x, b, h, leaf, n, grain) {
+    var s = '', i, tx = x, ty = b - h;
+    [[-38, 0.7], [-20, 0.9], [0, 1], [20, 0.88], [38, 0.68]].forEach(function (l) {
+      s += '<path d="M' + x + ',' + b + ' Q' + (x + l[0] * 0.25) + ',' + (b - h * l[1] * 0.6) + ' ' + (x + l[0]) + ',' + (b - h * l[1]) + '" fill="none" stroke="' + leaf + '" stroke-width="5" stroke-linecap="round"/>';
     });
+    s += '<path d="M' + tx + ',' + ty + ' Q' + (tx + 26) + ',' + (ty - 10) + ' ' + (tx + 36) + ',' + (ty + 28) + '" fill="none" stroke="#a16207" stroke-width="3"/>';
+    for (i = 0; i < n; i++) {
+      var t = (i + 1) / (n + 1), px = (1 - t) * (1 - t) * tx + 2 * (1 - t) * t * (tx + 26) + t * t * (tx + 36), py = (1 - t) * (1 - t) * ty + 2 * (1 - t) * t * (ty - 10) + t * t * (ty + 28);
+      s += '<ellipse cx="' + (px + (i % 2 ? 6 : -6)).toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="6" ry="4" fill="' + grain + '" stroke="#a16207" stroke-width="1.5"/>';
+    }
+    return s;
+  }
+  function pot(x, y) { return '<path d="M' + (x - 40) + ',' + y + ' L' + (x + 40) + ',' + y + ' L' + (x + 30) + ',' + (y + 50) + ' L' + (x - 30) + ',' + (y + 50) + ' Z" fill="#c2410c" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/><rect x="' + (x - 44) + '" y="' + (y - 8) + '" width="88" height="12" rx="4" fill="#ea580c" stroke="#7c2d12" stroke-width="3"/>'; }
+  var LBL = { size: 18, weight: 800, fill: INK };
+  function lbl(color, size) { return { size: size || 18, weight: 800, fill: color || INK }; }
+
+  /* why · chain 1: the plant in the dark */
+  var picSeedFood = pic('<ellipse cx="130" cy="120" rx="96" ry="64" fill="#16a34a" stroke="#14532d" stroke-width="4"/>' +
+    '<ellipse cx="134" cy="122" rx="80" ry="50" fill="#fde68a" stroke="#ca8a04" stroke-width="3"/>' +
+    '<path d="M64,120 q-6,-18 10,-24" fill="none" stroke="#65a30d" stroke-width="6" stroke-linecap="round"/>' +
+    T(305, 70, 'thức ăn để dành', 'stored food', lbl(AMBER, 20)) + arrow(282, 100, 196, 118, AMBER));
+  var picStretch = pic('<rect x="50" y="18" width="210" height="190" rx="8" fill="#1e293b"/>' +
+    '<g transform="translate(150 148) scale(0.62)">' + clearCup(0, 0) + seedling(0, 0, 190, { thin: true, leaf: 0.42, fill: '#fde047', line: '#a16207', stem: '#d9d36a' }) + '</g>' +
+    arrow(214, 140, 214, 40, '#fde047', '10 8') + sunAt(330, 52, 18) + T(330, 118, 'tìm ánh sáng', 'looking for light', lbl(AMBER)));
+  var picNoLight = pic(sunAt(64, 64, 26) + cross(64, 64, 34) + arrow(120, 84, 158, 98) +
+    bigLeaf(250, 98, 0.8, '#fde047', '#a16207') + T(200, 192, 'không có thức ăn mới', 'no new food', lbl(RED, 20)));
+  var picWeak = pic('<path d="M74,118 q10,-22 36,-20 q26,-6 34,18 q4,20 -18,24 q-24,10 -40,-4 q-16,-6 -12,-18 Z" fill="#d6c7a1" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>' +
+    T(110, 176, 'hết thức ăn', 'food used up', lbl(BROWN, 20)) +
+    '<g transform="translate(285 132) scale(0.62)">' + clearCup(0, 0) + '</g>' +
+    '<path d="M285,132 C285,50 340,30 356,86" fill="none" stroke="#d9d36a" stroke-width="5" stroke-linecap="round"/>' +
+    leafAt(356, 86, -1, 0.36, '#fde047', '#a16207') + leafAt(356, 86, 1, 0.36, '#fde047', '#a16207'));
+
+  /* why · chain 2: what each part does */
+  var picRoot = pic(soil(70) + '<path d="M200,70 L200,22" stroke="#4d7c0f" stroke-width="10" stroke-linecap="round"/>' + leafAt(200, 28, -1, 0.42) + leafAt(200, 28, 1, 0.42) +
+    '<g fill="none" stroke="#fde68a" stroke-width="6" stroke-linecap="round"><path d="M200,70 C198,110 180,140 150,170"/><path d="M200,70 C204,112 222,142 254,172"/><path d="M200,70 C200,120 200,160 202,198"/><path d="M190,120 L160,128"/><path d="M210,120 L240,126"/></g>' +
+    drop(60, 120, 10) + drop(88, 168, 10) + arrow(80, 124, 140, 140, '#7dd3fc') + minerals(336, 120) + minerals(312, 172) + arrow(322, 128, 262, 146, '#e9d5ff') +
+    T(70, 34, 'nước', 'water', lbl(BLUE, 20)) + T(325, 34, 'chất khoáng', 'minerals', lbl(PURPLE, 20)));
+  var picStem = pic(soil(176) + '<g fill="none" stroke="#fde68a" stroke-width="5" stroke-linecap="round"><path d="M200,176 C198,192 186,202 170,210"/><path d="M200,176 C202,194 214,204 232,210"/></g>' +
+    '<path d="M200,176 L200,40" stroke="#4d7c0f" stroke-width="14" stroke-linecap="round"/>' + leafAt(200, 96, -1, 0.6) + leafAt(200, 96, 1, 0.6) + leafAt(200, 52, -1, 0.5) + leafAt(200, 52, 1, 0.5) +
+    arrow(200, 200, 200, 58, '#7dd3fc', '12 8') + T(82, 132, 'thân', 'stem', lbl(GREEN, 22)) + T(320, 140, 'dẫn nước lên', 'carries water up', lbl(BLUE, 20)));
+  var picLeafIn = pic(sunAt(52, 46, 22) + T(52, 112, 'ánh sáng', 'light', lbl(AMBER)) + arrow(84, 66, 158, 96, '#f59e0b', '10 8') +
+    bigLeaf(220, 120, 0.9) + gas(352, 186) + arrow(334, 176, 292, 150, MUTED, '3 8') + T(362, 140, 'khí', 'a gas', lbl('#334155')));
+  var picLeafFood = pic(sunAt(200, 30, 12) + bigLeaf(200, 116, 0.5) +
+    drop(22, 82, 8) + T(38, 88, 'nước', 'water', { size: 18, weight: 800, fill: BLUE, anchor: 'start' }) + arrow(100, 88, 142, 106, '#7dd3fc') +
+    gas(22, 160) + T(38, 166, 'khí', 'gas', { size: 18, weight: 800, fill: '#334155', anchor: 'start' }) + arrow(90, 162, 142, 132, MUTED) +
+    arrow(258, 104, 318, 86, GREEN) + T(390, 88, 'ô-xi', 'oxygen', { size: 18, weight: 800, fill: GREEN, anchor: 'end' }) +
+    arrow(258, 130, 286, 150, AMBER) + '<g fill="#fbbf24" stroke="#b45309" stroke-width="2"><circle cx="378" cy="146" r="7"/><circle cx="366" cy="158" r="7"/><circle cx="382" cy="162" r="7"/></g>' +
+    T(352, 172, 'thức ăn', 'food', { size: 18, weight: 800, fill: AMBER, anchor: 'end' }));
+  var picFlowerFruit = pic('<path d="M66,140 L66,96" stroke="#4d7c0f" stroke-width="6" stroke-linecap="round"/>' + flowerAt(66, 80, 13) + arrow(112, 90, 148, 90) +
+    fruitCut(206, 90, 42) + arrow(262, 90, 298, 90) + '<ellipse cx="340" cy="140" rx="40" ry="9" fill="#a9784a"/>' + seedling(340, 138, 54, { leaf: 0.42 }) +
+    T(66, 178, 'hoa', 'flower', lbl('#be185d', 20)) + T(206, 178, 'quả, hạt', 'fruit, seeds', lbl('#c2410c', 20)) + T(340, 178, 'cây mới', 'new plant', lbl(GREEN, 20)));
+
+  /* why · chain 3: minerals and fertiliser */
+  var picMinerals = (function () {
+    var s = soil(64), i;
+    for (i = 0; i < 18; i++) s += '<circle cx="' + (20 + (i * 53) % 190) + '" cy="' + (84 + (i * 37) % 120) + '" r="4" fill="#c084fc" stroke="' + PURPLE + '" stroke-width="1.5"/>';
+    s += '<circle cx="296" cy="132" r="66" fill="#e0f2fe" stroke="#334155" stroke-width="6"/><line x1="343" y1="179" x2="380" y2="212" stroke="#334155" stroke-width="12" stroke-linecap="round"/>';
+    [[270, 112], [310, 104], [292, 140], [326, 150], [262, 158]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#c084fc" stroke="' + PURPLE + '" stroke-width="2" opacity="0.75"/>'; });
+    return pic(s + T(110, 34, 'chất khoáng', 'minerals', lbl(PURPLE, 20)) + T(296, 34, 'tan trong nước', 'dissolved in water', lbl(BLUE, 20)));
+  })();
+  var picRiceTwo = pic(sunAt(170, 34, 12) + drop(232, 36, 9) + '<rect x="16" y="158" width="368" height="14" rx="7" fill="#a9784a"/>' +
+    rice(104, 160, 112, '#16a34a', 10, '#facc15') + rice(296, 160, 66, '#d9d36a', 3, '#fef3c7') +
+    T(110, 192, 'đủ khoáng', 'enough minerals', lbl(GREEN)) + T(296, 192, 'thiếu khoáng', 'too few minerals', lbl(RED)));
+  var picHarvest = pic(soil(150) + minerals(60, 186) + minerals(200, 196) + minerals(330, 184) +
+    [-14, -7, 0, 7, 14].map(function (d) { return '<path d="M' + (96 + d * 0.4) + ',140 L' + (96 + d * 1.5) + ',78" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/><ellipse cx="' + (96 + d * 1.5) + '" cy="72" rx="5" ry="9" fill="#facc15" stroke="#a16207" stroke-width="2"/>'; }).join('') + '<rect x="82" y="112" width="28" height="9" rx="3" fill="#92400e"/>' +
+    arrow(150, 140, 150, 64, PURPLE) + minerals(166, 108) +
+    '<g transform="translate(294 100) rotate(-28)"><rect x="-34" y="-26" width="68" height="56" rx="8" fill="#e9d5ff" stroke="' + PURPLE + '" stroke-width="3"/>' + minerals(0, 2) + '</g>' +
+    arrow(322, 126, 322, 148, PURPLE) + T(110, 28, 'lúa lấy đi', 'the crop takes', lbl(BROWN)) + T(300, 28, 'bón phân', 'fertiliser', lbl(PURPLE)));
+  var picJustRight = (function () {
+    var s = pot(70, 112) + pot(200, 112) + pot(330, 112);
+    s += seedling(70, 104, 34, { leaf: 0.34, fill: '#fde68a', line: '#a16207', stem: '#ca8a04' });
+    s += seedling(200, 104, 76, { leaf: 0.5, pairs: 2 });
+    s += '<path d="M330,104 C330,50 358,40 368,80" fill="none" stroke="#a16207" stroke-width="5" stroke-linecap="round"/>' + leafAt(368, 80, -1, 0.32, '#fde047', '#a16207') + leafAt(368, 80, 1, 0.32, '#fde047', '#a16207');
+    s += '<path d="M248,40 l12,14 l22,-28" fill="none" stroke="' + GREEN + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+    return pic(s + T(70, 192, 'thiếu', 'too little', lbl(RED)) + T(200, 192, 'vừa đủ', 'just right', lbl(GREEN)) + T(330, 192, 'quá nhiều', 'too much', lbl(RED)));
+  })();
+  var picRoots = pic(soil(96) + '<path d="M100,96 L100,70" stroke="#4d7c0f" stroke-width="8" stroke-linecap="round"/>' + leafAt(100, 74, -1, 0.3) + leafAt(100, 74, 1, 0.3) +
+    '<path d="M100,96 C102,140 100,180 100,208" fill="none" stroke="#fde68a" stroke-width="9" stroke-linecap="round"/>' +
+    '<g fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"><path d="M101,120 L72,136"/><path d="M101,132 L132,150"/><path d="M100,152 L76,170"/><path d="M100,166 L126,186"/><path d="M100,186 L82,200"/></g>' +
+    '<path d="M300,96 L300,70" stroke="#4d7c0f" stroke-width="8" stroke-linecap="round"/>' + leafAt(300, 74, -1, 0.3) + leafAt(300, 74, 1, 0.3) +
+    '<g fill="none" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round">' + [-52, -38, -24, -10, 4, 18, 32, 46].map(function (d) { return '<path d="M300,96 Q' + (300 + d * 0.5) + ',150 ' + (300 + d) + ',196"/>'; }).join('') + '</g>' +
+    T(100, 30, 'rễ cọc', 'taproot', lbl(BROWN, 20)) + T(300, 30, 'rễ chùm', 'fibrous roots', lbl(BROWN, 20)));
+
+  /* summary cards */
+  var picNeeds = pic('<path d="M200,14 V206 M14,110 H386" stroke="#cbd5e1" stroke-width="2"/>' +
+    drop(52, 60, 16) + T(84, 60, 'nước', 'water', { size: 22, weight: 800, fill: BLUE, anchor: 'start' }) +
+    sunAt(240, 56, 16) + T(286, 60, 'ánh sáng', 'light', { size: 20, weight: 800, fill: AMBER, anchor: 'start' }) +
+    '<ellipse cx="46" cy="162" rx="28" ry="18" fill="#a9784a"/>' + minerals(46, 158) + T(84, 166, 'chất khoáng', 'minerals', { size: 20, weight: 800, fill: PURPLE, anchor: 'start' }) +
+    wind(252, 160) + T(292, 166, 'không khí', 'air', { size: 20, weight: 800, fill: '#334155', anchor: 'start' }));
+  var picFair = pic(T(200, 28, 'chỉ khác 1 thứ', 'only 1 thing differs', lbl(INK, 20)) + sunAt(40, 92, 16) +
+    '<g transform="translate(110 150) scale(0.55)">' + clearCup(0, 0) + seeds(0, 0) + '</g>' + T(110, 108, 'A', 'A', lbl(INK, 26)) +
+    '<rect x="220" y="62" width="150" height="148" rx="8" fill="#1e293b"/>' +
+    '<g transform="translate(295 150) scale(0.55)">' + clearCup(0, 0) + seeds(0, 0) + '</g>' + T(295, 108, 'B', 'B', lbl('#fde68a', 26)));
+
+  /* Summary map: the plant in the middle, its parts on the left, flower/fruit and the four needs on the right */
+  var figMap = (function () {
+    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
+    function cell(x, y, w, h, fill, stroke) { return box(x, y, w, h, fill, stroke); }
+    /* plant */
+    s += '<rect x="286" y="388" width="188" height="90" fill="#a9784a"/><line x1="286" y1="388" x2="474" y2="388" stroke="#4d7c0f" stroke-width="4"/>';
+    s += '<g fill="none" stroke="#fde68a" stroke-width="5" stroke-linecap="round"><path d="M380,388 C380,416 364,436 340,456"/><path d="M380,388 C382,420 398,440 422,460"/><path d="M380,388 C380,424 380,446 382,470"/></g>';
+    s += '<path d="M380,388 L380,130" stroke="#4d7c0f" stroke-width="12" stroke-linecap="round"/><path d="M380,190 L424,172" stroke="#4d7c0f" stroke-width="5" stroke-linecap="round"/>';
+    s += leafAt(380, 320, -1, 0.95) + leafAt(380, 320, 1, 0.95) + leafAt(380, 250, -1, 0.8) + leafAt(380, 250, 1, 0.8) + flowerAt(380, 114, 10) + fruitCut(436, 196, 20);
+    s += T(380, 40, 'CÂY XANH', 'A PLANT', { size: 22, weight: 800, fill: '#14532d' });
+    s += '<g stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-dasharray="5 5"><path d="M260,100 L300,300"/><path d="M260,280 L372,350"/><path d="M260,460 L350,440"/><path d="M500,100 L398,112"/><path d="M500,100 L452,186"/></g>';
+    /* left: leaf, stem, root */
+    s += cell(20, 20, 240, 160, '#dcfce7', GREEN) + sunAt(66, 62, 14) + bigLeaf(160, 76, 0.5) + T(140, 140, 'Lá làm thức ăn', 'Leaves make food', { size: 20, weight: 800, fill: '#14532d' });
+    s += cell(20, 200, 240, 160, '#fff', MUTED) + '<path d="M140,300 L140,222" stroke="#4d7c0f" stroke-width="12" stroke-linecap="round"/>' + arrow(110, 296, 110, 230, '#38bdf8') + arrow(170, 296, 170, 230, '#38bdf8') +
+      T(140, 330, 'Thân dẫn nước lên', 'Stem carries water up', { size: 20, weight: 800, fill: INK });
+    s += cell(20, 380, 240, 160, '#fff7ed', AMBER) + '<rect x="30" y="398" width="220" height="74" rx="8" fill="#a9784a"/>' +
+      '<g fill="none" stroke="#fde68a" stroke-width="5" stroke-linecap="round"><path d="M140,398 C138,420 124,440 104,458"/><path d="M140,398 C142,422 156,442 176,458"/><path d="M140,398 L140,466"/></g>' + drop(62, 432, 9) + minerals(216, 430) +
+      T(140, 508, 'Rễ hút nước, khoáng', 'Roots take water, minerals', { size: 20, weight: 800, fill: BROWN });
+    /* right: flower and fruit, then the four needs */
+    s += cell(500, 20, 240, 160, '#fce7f3', '#be185d') + flowerAt(566, 70, 11) + arrow(604, 72, 634, 72) + fruitCut(686, 72, 30) +
+      T(620, 140, 'Hoa thành quả, hạt', 'Flower: fruit, seeds', { size: 20, weight: 800, fill: '#831843' });
+    s += cell(500, 200, 240, 340, '#f0f9ff', BLUE) + T(620, 236, 'CÂY CẦN', 'A PLANT NEEDS', { size: 20, weight: 800, fill: BLUE }) +
+      drop(560, 300, 14) + T(560, 350, 'nước', 'water', { size: 19, weight: 800, fill: BLUE }) +
+      sunAt(680, 298, 15) + T(680, 350, 'ánh sáng', 'light', { size: 19, weight: 800, fill: AMBER }) +
+      wind(564, 430) + T(560, 486, 'không khí', 'air', { size: 19, weight: 800, fill: '#334155' }) +
+      '<ellipse cx="680" cy="432" rx="30" ry="18" fill="#a9784a"/>' + minerals(680, 428) + T(680, 486, 'chất khoáng', 'minerals', { size: 19, weight: 800, fill: PURPLE });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 's3-plant-parts',
-    version: 2,
+    version: 3,
     minutes: 22,
     summary: q('Cốc đậu trong tối lại cao hơn cốc ngoài nắng. Vậy nó có khoẻ hơn không? Cây cần gì để sống?', 'The beans in the dark grow taller than the ones in the sun. Are they healthier? What does a plant need to live?'),
 
@@ -184,14 +282,14 @@
           { text: q('Cao bằng nhau', 'The same height') }
         ],
         answer: 1,
-        reveal: q('Cây trong tối cao hơn! Nhưng thân mảnh, lá vàng nhạt, rất yếu. Cây đang vươn đi tìm ánh sáng. Cao chưa chắc là khoẻ. Hôm nay con sẽ hiểu vì sao.',
-          'The plants in the dark are taller! But their stems are thin and their leaves are pale yellow and weak. They are stretching to find light. Taller is not always healthier. Today you will see why.')
+        reveal: q('Cây trong tối cao hơn! Nhưng thân mảnh, lá vàng nhạt, rất yếu. Cây đang vươn đi tìm ánh sáng. Cao chưa chắc là khoẻ.',
+          'The plants in the dark are taller! But their stems are thin and their leaves are pale yellow and weak. They are stretching to find light. Taller is not always healthier.')
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: q('Có hai trò chơi. **Trò 1:** ghép 5 bộ phận vào đúng chỗ trên cây. **Trò 2:** thí nghiệm hai cây đậu. Cây A luôn được đủ mọi thứ. Con đổi **một thứ** cho cây B, rồi cho qua từng ngày.',
-          'There are two games. **Game 1:** put the 5 parts in the right places. **Game 2:** a test with two bean plants. Plant A always gets everything. You change **one thing** for plant B, then skip day by day.'),
+        intro: q('**Trò 1:** ghép 5 bộ phận vào đúng chỗ trên cây. **Trò 2:** hai cây đậu. Cây A luôn đủ mọi thứ. Con đổi **một thứ** cho cây B, rồi cho qua từng ngày.',
+          '**Game 1:** put the 5 parts in the right places. **Game 2:** two bean plants. Plant A always gets everything. You change **one thing** for plant B, then skip day by day.'),
         widget: 's3-plant-parts/plant-lab',
         tasks: [
           { id: 'build', auto: true, text: q('Trò 1: ghép đủ rễ, thân, lá, hoa, quả. Đọc việc của từng bộ phận.', 'Game 1: place the root, stem, leaf, flower and fruit. Read what each part does.') },
@@ -205,28 +303,37 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: q('Ở trò 2, cây A luôn khoẻ. Cây B thiếu một thứ là yếu đi. Vậy cây cần **nước, ánh sáng, không khí và chất khoáng**. Mỗi lần chỉ đổi **một thứ**, ta mới biết thứ nào làm cây yếu.',
-            'In game 2, plant A stayed healthy. When B missed one thing, it got weak. So a plant needs **water, light, air and minerals**. Change only **one thing** at a time, so you know which one made the plant weak.') },
+          { type: 'text', text: q('Mỗi lần chỉ đổi **một thứ** cho cây B. Thiếu thứ nào, cây cũng yếu đi.',
+            'Change only **one thing** for plant B each time. Whatever is missing, the plant gets weak.') },
+          { type: 'figure', svg: picNeeds,
+            alt: q('Bốn thứ cây cần: nước, ánh sáng, không khí, chất khoáng.', 'The four things a plant needs: water, light, air, minerals.'),
+            caption: q('Cây cần đủ 4 thứ.', 'A plant needs all 4.') },
           { type: 'figure', svg: figWeek,
             alt: q('Sau một tuần. Cây A thấp hơn, lá xanh, thân chắc. Cây B trong tối cao hơn, thân mảnh, lá nhỏ màu vàng.', 'After one week. Plant A is shorter, green, with a strong stem. Plant B from the dark is taller, thin, with small yellow leaves.'),
             caption: q('Cao hơn chưa chắc khoẻ hơn.', 'Taller is not always healthier.') },
           { type: 'chain', title: q('Vì sao cây trong tối lại cao hơn?', 'Why does the plant in the dark grow taller?'), items: [
-            q('Hạt đậu có sẵn một ít thức ăn để dành.', 'A bean seed holds a little stored food.'),
-            q('Trong tối, cây dùng thức ăn đó để vươn thật nhanh. Nó đang tìm ánh sáng.', 'In the dark, the plant uses that food to stretch up fast. It is looking for light.'),
-            q('Không có ánh sáng, lá không làm được thức ăn mới. Lá cũng không xanh được.', 'With no light, the leaves cannot make new food. They cannot turn green either.'),
-            q('Hết thức ăn để dành, cây yếu dần rồi chết. Vậy cây cần ánh sáng.', 'When the stored food runs out, the plant gets weak and dies. So plants need light.')
+            { svg: picSeedFood, alt: q('Hạt đậu xanh bổ đôi: bên trong có phần thức ăn để dành.', 'A mung bean cut open: inside is its stored food.'),
+              text: q('Hạt đậu có sẵn một ít thức ăn để dành.', 'A bean seed holds a little stored food.') },
+            { svg: picStretch, alt: q('Trong thùng tối, cây đậu mảnh, vàng, vươn thật cao về phía ánh sáng bên ngoài.', 'In a dark box, a thin yellow bean plant stretches up high towards the light outside.'),
+              text: q('Trong tối, cây dùng thức ăn đó để vươn thật nhanh, tìm ánh sáng.', 'In the dark, the plant uses that food to stretch fast, looking for light.') },
+            { svg: picNoLight, alt: q('Mặt Trời bị gạch chéo. Lá màu vàng, không làm được thức ăn mới.', 'The Sun is crossed out. The leaf is yellow and makes no new food.'),
+              text: q('Không có ánh sáng, lá không làm được thức ăn, không xanh được.', 'With no light, leaves cannot make food or turn green.') },
+            { svg: picWeak, alt: q('Vỏ hạt đã teo vì hết thức ăn. Cây đậu gục xuống, lá vàng.', 'The seed has shrunk because its food is used up. The bean plant flops over, with yellow leaves.'),
+              text: q('Hết thức ăn để dành, cây yếu dần rồi chết. Cây cần ánh sáng.', 'When the stored food runs out, the plant weakens and dies. Plants need light.') }
           ] },
           { type: 'callout', kind: 'real', text: q('Giá đỗ con ăn được ủ trong chỗ tối. Vì thế giá dài, trắng, mềm. Đó là cây đậu xanh còn non.',
             'The bean sprouts you eat are grown in the dark. That is why they are long, white and soft. They are young mung bean plants.') },
-          { type: 'figure', svg: figPath,
-            alt: q('Một cây. Mũi tên xanh dương đi từ rễ, lên thân, tới lá. Nắng chiếu vào lá. Một loại khí từ không khí đi vào lá. Lá nhả khí ô-xi ra.', 'A plant. A blue arrow goes from the roots, up the stem, to the leaves. Light shines on a leaf. A gas from the air goes into the leaf. The leaf gives off oxygen.'),
-            caption: q('Nước đi từ rễ lên lá. Lá làm thức ăn.', 'Water goes from the roots to the leaves. Leaves make food.') },
           { type: 'chain', title: q('Mỗi bộ phận làm việc gì?', 'What does each part do?'), items: [
-            q('**Rễ** bám chặt vào đất. Rễ hút nước và chất khoáng.', '**Roots** grip the soil. They take in water and minerals.'),
-            q('**Thân** nâng lá lên cao. Thân dẫn nước từ rễ lên lá.', 'The **stem** lifts the leaves up high. It carries water from the roots to the leaves.'),
-            q('**Lá** đón ánh sáng. Lá lấy một loại khí từ không khí.', '**Leaves** catch light. They take in a gas from the air.'),
-            q('Có ánh sáng, lá dùng nước và khí đó làm ra thức ăn. Lá nhả ra khí ô-xi (oxygen).', 'With light, leaves use water and that gas to make food. They give off oxygen.'),
-            q('Thức ăn đi khắp cây, nuôi rễ, thân, hoa, quả. **Hoa** sau này thành **quả**. Trong quả có **hạt**.', 'The food travels to feed the roots, stem, flowers and fruit. A **flower** later becomes a **fruit**. Inside the fruit are **seeds**.')
+            { svg: picRoot, alt: q('Rễ nằm trong đất. Nước và chất khoáng đi vào rễ.', 'Roots in the soil. Water and minerals go into the roots.'),
+              text: q('**Rễ** bám chặt vào đất. Rễ hút nước và chất khoáng.', '**Roots** grip the soil. They take in water and minerals.') },
+            { svg: picStem, alt: q('Mũi tên xanh đi từ rễ, theo thân, lên tới lá.', 'A blue arrow goes from the roots, up the stem, to the leaves.'),
+              text: q('**Thân** nâng lá lên cao, dẫn nước từ rễ lên lá.', 'The **stem** holds the leaves up and carries water to them.') },
+            { svg: picLeafIn, alt: q('Ánh sáng chiếu vào lá. Một loại khí từ không khí đi vào lá.', 'Light shines on a leaf. A gas from the air goes into the leaf.'),
+              text: q('**Lá** đón ánh sáng và lấy một loại khí từ không khí.', '**Leaves** catch light and take in a gas from the air.') },
+            { svg: picLeafFood, alt: q('Có nắng, lá dùng nước và khí để làm thức ăn. Lá nhả khí ô-xi ra.', 'With sunlight, the leaf uses water and the gas to make food. It gives off oxygen.'),
+              text: q('Có ánh sáng, lá dùng nước và khí đó làm thức ăn, nhả ô-xi.', 'With light, leaves use water and that gas to make food, and give off oxygen.') },
+            { svg: picFlowerFruit, alt: q('Hoa, rồi quả có hạt bên trong, rồi hạt mọc thành cây mới.', 'A flower, then a fruit with seeds inside, then a seed grows into a new plant.'),
+              text: q('Thức ăn nuôi cả cây. **Hoa** thành **quả**, trong quả có **hạt**.', 'The food feeds the whole plant. A **flower** becomes a **fruit** with **seeds** inside.') }
           ] },
           { type: 'check', question: { id: 'c-roots', type: 'mcq',
             prompt: q('Nhổ cây rau lên, rễ đứt hết. Đất vẫn ướt. Vì sao rau héo?', 'You pull up a vegetable and all its roots break. The soil is still wet. Why does it wilt?'),
@@ -238,14 +345,19 @@
             explain: q('Rễ là cửa cho nước đi vào cây.', 'Roots are the door that lets water into the plant.') } },
           { type: 'callout', kind: 'myth', text: q('**“Ban đêm cây cũng nhả khí ô-xi.”** Chưa đúng. Lá chỉ làm thức ăn và nhả ô-xi khi có ánh sáng. Cây thì thở cả ngày lẫn đêm, giống con.',
             '**“Plants give off oxygen at night too.”** Not true. Leaves make food and give off oxygen only when there is light. But plants breathe day and night, like you.') },
-          { type: 'callout', kind: 'myth', text: q('**“Cây ăn đất.”** Chưa đúng. Cây lớn lên rất nhiều mà đất trong chậu gần như không vơi. Thức ăn do lá làm ra. Đất giữ cây và cho nước, chất khoáng.',
+          { type: 'callout', kind: 'myth', text: q('**“Cây ăn đất.”** Chưa đúng. Cây lớn lên nhiều mà đất trong chậu gần như không vơi. Thức ăn do lá làm ra. Đất giữ cây và cho nước, chất khoáng.',
             '**“Plants eat soil.”** Not true. A plant grows a lot, but the soil in its pot hardly goes down. The food is made by the leaves. Soil holds the plant and gives water and minerals.') },
           { type: 'chain', title: q('Vì sao người trồng lúa phải bón phân?', 'Why do rice farmers use fertiliser?'), items: [
-            q('Chất khoáng là những chất rất nhỏ trong đất. Chúng tan trong nước.', 'Minerals are tiny things in the soil. They dissolve in water.'),
-            q('Rễ hút chất khoáng vào cùng với nước. Cây cần **đủ** chất khoáng để lớn.', 'Roots take in minerals with the water. A plant needs **enough** minerals to grow.'),
-            q('Thiếu chất khoáng, cây còi, lá vàng, ít hạt. Dù có đủ nắng và nước.', 'Without enough minerals, a plant stays small, turns yellow and gives little grain. Even with enough sun and water.'),
-            q('Mỗi vụ lúa lấy đi chất khoáng của ruộng. Người trồng bón phân để bổ sung chất khoáng cho đất.', 'Every rice crop takes minerals out of the field. Farmers add fertiliser to put minerals back into the soil.'),
-            q('Bón **vừa đủ, đúng loại** cây cần. Bón quá nhiều sẽ hại rễ, như trong trò 2.', 'Use **just enough, of the right kind**. Too much hurts the roots, as in game 2.')
+            { svg: picMinerals, alt: q('Đất có rất nhiều hạt chất khoáng nhỏ. Kính lúp cho thấy chúng tan trong nước.', 'The soil holds many tiny bits of minerals. A magnifier shows them dissolved in water.'),
+              text: q('Chất khoáng là những chất rất nhỏ trong đất. Chúng tan trong nước.', 'Minerals are tiny things in the soil. They dissolve in water.') },
+            { svg: picRoot, alt: q('Nước và chất khoáng cùng đi vào rễ.', 'Water and minerals go into the roots together.'),
+              text: q('Rễ hút chất khoáng cùng với nước. Cây cần **đủ** chất khoáng.', 'Roots take in minerals with the water. A plant needs **enough** minerals.') },
+            { svg: picRiceTwo, alt: q('Hai cây lúa cùng có nắng và nước. Cây đủ khoáng cao, xanh, nhiều hạt. Cây thiếu khoáng còi, vàng, ít hạt.', 'Two rice plants, both with sun and water. With enough minerals: tall, green, many grains. With too few: small, yellow, few grains.'),
+              text: q('Thiếu chất khoáng: cây còi, lá vàng, ít hạt, dù đủ nắng, nước.', 'Too few minerals: small, yellow, few grains, even with sun and water.') },
+            { svg: picHarvest, alt: q('Lúa gặt mang chất khoáng ra khỏi ruộng. Bao phân bón đổ chất khoáng trở lại đất.', 'The harvested rice carries minerals out of the field. A bag of fertiliser puts minerals back into the soil.'),
+              text: q('Mỗi vụ lúa lấy đi chất khoáng. Bón phân để trả lại cho đất.', 'Each rice crop takes minerals away. Fertiliser puts them back into the soil.') },
+            { svg: picJustRight, alt: q('Ba chậu cây: thiếu thì còi, vừa đủ thì xanh tốt, quá nhiều thì héo.', 'Three pots: too little and the plant is small, just right and it is healthy, too much and it wilts.'),
+              text: q('Bón **vừa đủ, đúng loại**. Bón quá nhiều sẽ hại rễ.', 'Use **just enough, of the right kind**. Too much hurts the roots.') }
           ] },
           { type: 'check', question: { id: 'c-minerals', type: 'mcq',
             prompt: q('Cây B trồng trong cát thiếu khoáng. Đủ nước, đủ nắng. Sau 10 ngày, cây thế nào?', 'Plant B grows in poor sand, with enough water and sun. What is it like after 10 days?'),
@@ -255,10 +367,11 @@
               { text: q('Héo khô ngay hôm sau', 'Wilts and dries out the next day'), feedback: q('Cây vẫn có nước nên không héo ngay. Thiếu chất khoáng làm cây lớn chậm, lá vàng dần.', 'The plant still has water, so it does not wilt at once. Few minerals make it grow slowly and turn yellow.') }
             ],
             explain: q('Cây cần đủ cả nước, ánh sáng, không khí và chất khoáng.', 'A plant needs enough water, light, air and minerals, all together.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Rễ chỉ để giữ cây. Tưới càng nhiều càng tốt.”** Chưa đúng. Rễ còn hút nước, và rễ cũng cần không khí. Chậu ngập nước lâu, rễ thiếu không khí sẽ thối. Lúa, rau muống thì có cách riêng để sống trong nước.',
-            '**“Roots only hold the plant. More water is always better.”** Not true. Roots also take in water, and they need air too. In a pot that stays flooded, roots lack air and rot. Rice and water spinach have their own ways to live in water.') },
-          { type: 'text', text: q('Rễ có hai kiểu. **Rễ cọc** có một rễ to, mọc nhiều rễ con, như cây xoài, cây đậu. **Rễ chùm** có nhiều rễ nhỏ dài gần bằng nhau, như cây lúa, cây hành.',
-            'Roots come in two kinds. A **taproot** has one big root with many small ones, like a mango tree or a bean. **Fibrous roots** are many thin roots of about the same size, like rice or spring onion.') },
+          { type: 'callout', kind: 'myth', text: q('**“Rễ chỉ để giữ cây. Tưới càng nhiều càng tốt.”** Chưa đúng. Rễ còn hút nước, cũng cần không khí. Ngập nước lâu, rễ sẽ thối. Lúa, rau muống có cách riêng.',
+            '**“Roots only hold the plant. More water is always better.”** Not true. Roots also take in water, and they need air too. Flooded for long, roots rot. Rice and water spinach have their own ways.') },
+          { type: 'figure', svg: picRoots,
+            alt: q('Hai kiểu rễ. Rễ cọc: một rễ to và nhiều rễ con. Rễ chùm: nhiều rễ nhỏ dài gần bằng nhau.', 'Two kinds of roots. Taproot: one big root with small side roots. Fibrous roots: many thin roots of about the same size.'),
+            caption: q('Rễ cọc: xoài, đậu. Rễ chùm: lúa, hành.', 'Taproot: mango, bean. Fibrous: rice, spring onion.') },
           { type: 'callout', kind: 'model', text: q('Trò chơi là hình vẽ đơn giản. Số ngày và số cm chỉ để so sánh. Cây thật lớn nhanh hay chậm còn tuỳ loại cây và thời tiết.',
             'The games are simple drawings. The days and centimetres are only for comparing. Real plants grow faster or slower depending on the kind of plant and the weather.') }
         ]
@@ -267,19 +380,25 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ cả bài. Giữa là cái cây. Bên trái: lá làm thức ăn, thân nâng cây và dẫn nước, rễ bám đất và hút nước. Bên phải: hoa thành quả, hạt mọc cây mới, cây không ăn đất. Dưới cùng: cây cần nước vừa đủ, ánh sáng, không khí, chất khoáng.',
-            'Map of the lesson. A plant in the middle. Left: leaves make food, the stem holds up and carries water, roots grip the soil and take in water. Right: flowers become fruit, seeds grow new plants, plants do not eat soil. Bottom: a plant needs the right amount of water, light, air and minerals.'),
+          alt: q('Sơ đồ cả bài. Giữa là cái cây. Bên trái: lá làm thức ăn, thân dẫn nước lên, rễ hút nước và chất khoáng. Bên phải: hoa thành quả có hạt; cây cần nước, ánh sáng, không khí, chất khoáng.',
+            'Map of the lesson. A plant in the middle. Left: leaves make food, the stem carries water up, roots take in water and minerals. Right: a flower becomes a fruit with seeds; a plant needs water, light, air and minerals.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          q('Rễ bám đất, hút nước và chất khoáng. Thân nâng cây, dẫn nước lên lá.', 'Roots grip the soil and take in water and minerals. The stem holds the plant up and carries water to the leaves.'),
-          q('Lá đón ánh sáng, làm ra thức ăn cho cây và nhả khí ô-xi.', 'Leaves catch light, make the plant’s food and give off oxygen.'),
-          q('Hoa sau này thành quả. Hạt trong quả mọc thành cây mới.', 'A flower later becomes a fruit. The seeds inside grow into new plants.'),
-          q('Cây cần nước, ánh sáng, không khí và chất khoáng. Thiếu một thứ, cây yếu đi.', 'A plant needs water, light, air and minerals. Without one of them, it gets weak.'),
-          q('Nước và phân bón đều phải vừa đủ. Thiếu hay thừa đều hại cây.', 'Water and fertiliser must both be just right. Too little or too much both hurt.'),
-          q('Thử cho công bằng: mỗi lần chỉ đổi một thứ.', 'For a fair test, change only one thing at a time.')
+          { svg: picStem, alt: q('Nước đi từ rễ, theo thân lên lá.', 'Water goes from the roots up the stem to the leaves.'),
+            text: q('Rễ hút nước. Thân dẫn nước lên.', 'Roots take in water. The stem carries it up.') },
+          { svg: picLeafFood, alt: q('Lá dùng nắng, nước và khí để làm thức ăn, nhả ô-xi.', 'The leaf uses light, water and a gas to make food, and gives off oxygen.'),
+            text: q('Lá đón nắng, làm thức ăn cho cây.', 'Leaves catch light and make the food.') },
+          { svg: picFlowerFruit, alt: q('Hoa thành quả, hạt trong quả mọc thành cây mới.', 'A flower becomes a fruit; its seeds grow into new plants.'),
+            text: q('Hoa thành quả. Hạt mọc cây mới.', 'Flowers become fruit. Seeds grow new plants.') },
+          { svg: picNeeds, alt: q('Nước, ánh sáng, không khí, chất khoáng.', 'Water, light, air, minerals.'),
+            text: q('Cần nước, nắng, không khí, chất khoáng.', 'It needs water, light, air and minerals.') },
+          { svg: picJustRight, alt: q('Ba chậu: thiếu, vừa đủ, quá nhiều.', 'Three pots: too little, just right, too much.'),
+            text: q('Nước, phân bón: thiếu hay thừa đều hại.', 'Water, fertiliser: too little or too much both hurt.') },
+          { svg: picFair, alt: q('Hai cốc đậu giống nhau, chỉ khác là cốc B ở trong tối.', 'Two identical cups of beans; the only difference is that cup B is in the dark.'),
+            text: q('Thử công bằng: mỗi lần đổi một thứ.', 'Fair test: change one thing at a time.') }
         ],
         links: [
-          { lesson: 's3-day-night', note: q('Lá chỉ làm thức ăn khi có ánh sáng. Bài ngày và đêm giải thích vì sao có lúc sáng, lúc tối.', 'Leaves make food only when there is light. The day and night lesson explains why it is sometimes light and sometimes dark.') }
+          { lesson: 's3-day-night', note: q('Lá chỉ làm thức ăn khi có ánh sáng. Bài ngày và đêm cho biết vì sao có lúc sáng, lúc tối.', 'Leaves make food only in the light. The day and night lesson shows why it is light or dark.') }
         ]
       },
 
@@ -407,8 +526,8 @@
             ],
             explain: q('Ta ăn đủ các bộ phận của cây: rễ, thân, lá, hoa, quả.', 'We eat every part of plants: roots, stems, leaves, flowers and fruits.') }
         ],
-        mission: q('**Thử ở nhà (nhờ người lớn giúp):**\n1. **Thân dẫn nước:** cắm một cọng cần tây (hoặc bông hoa trắng) vào cốc nước pha vài giọt màu thực phẩm. Cắm một cọng khác vào cốc nước lã để so sánh. Sau một ngày, nhìn lá và cánh hoa. Nhờ người lớn cắt ngang cọng để xem các chấm màu.\n2. **Cây cần ánh sáng:** gieo đậu xanh vào hai cốc có bông gòn ẩm. Một cốc để cạnh cửa sổ, một cốc úp thùng giấy cho tối. Tưới như nhau. Mỗi ngày đo chiều cao bằng thước và ghi màu lá.\nMàu thực phẩm có thể dính áo, nhớ rửa tay. Không ăn cây trong thí nghiệm.',
-          '**Try at home (ask an adult to help):**\n1. **The stem carries water:** stand a celery stick (or a white flower) in a cup of water with a few drops of food colouring. Put another one in plain water to compare. After a day, look at the leaves and petals. Ask an adult to cut the stick across to see the coloured dots.\n2. **Plants need light:** sow mung beans in two cups with damp cotton wool. Put one by the window and cover the other with a cardboard box. Water them the same. Each day, measure the height with a ruler and note the leaf colour.\nFood colouring can stain clothes, so wash your hands. Do not eat the test plants.')
+        mission: q('**Thử ở nhà (nhờ người lớn giúp):**\n1. **Thân dẫn nước:** cắm cọng cần tây (hoặc hoa trắng) vào cốc nước có vài giọt màu thực phẩm. Cắm một cọng khác vào nước lã để so. Sau một ngày, xem lá và cánh hoa. Nhờ người lớn cắt ngang cọng để xem chấm màu.\n2. **Cây cần ánh sáng:** gieo đậu xanh vào hai cốc có bông gòn ẩm. Một cốc cạnh cửa sổ, một cốc úp thùng giấy. Tưới như nhau. Mỗi ngày đo chiều cao, ghi màu lá.\nMàu thực phẩm dễ dính áo, nhớ rửa tay. Không ăn cây thí nghiệm.',
+          '**Try at home (ask an adult to help):**\n1. **The stem carries water:** stand a celery stick (or a white flower) in water with a few drops of food colouring. Put another in plain water to compare. After a day, look at the leaves and petals. Ask an adult to cut the stick across to see the coloured dots.\n2. **Plants need light:** sow mung beans in two cups with damp cotton wool. Put one by the window and cover the other with a box. Water them the same. Each day, measure the height and note the leaf colour.\nFood colouring can stain clothes, so wash your hands. Do not eat the test plants.')
       },
 
       /* 7 ---------------------------------------------------------------- */

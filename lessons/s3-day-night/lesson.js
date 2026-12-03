@@ -20,10 +20,10 @@
     return rays + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fbbf24" stroke="#f59e0b" stroke-width="4"/>';
   }
   /** Earth seen from above the North Pole, lit half on the left (Sun on the left). */
-  function earth(cx, cy, r) {
-    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#93c5fd"/>' +
+  function earth(cx, cy, r, plain) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#93c5fd"/>' + (plain ? '' :
       '<path d="M' + (cx + r * 0.2) + ',' + (cy - r * 0.1) + ' C' + (cx + r * 0.5) + ',' + (cy - r * 0.25) + ' ' + (cx + r * 0.78) + ',' + (cy - r * 0.1) + ' ' + (cx + r * 0.72) + ',' + (cy + r * 0.17) + ' C' + (cx + r * 0.66) + ',' + (cy + r * 0.4) + ' ' + (cx + r * 0.4) + ',' + (cy + r * 0.6) + ' ' + (cx + r * 0.22) + ',' + (cy + r * 0.42) + ' Z" fill="#86efac" stroke="#16a34a" stroke-width="3"/>' +
-      '<path d="M' + (cx - r * 0.7) + ',' + (cy + r * 0.25) + ' C' + (cx - r * 0.5) + ',' + (cy + r * 0.1) + ' ' + (cx - r * 0.3) + ',' + (cy + r * 0.18) + ' ' + (cx - r * 0.26) + ',' + (cy + r * 0.4) + ' C' + (cx - r * 0.22) + ',' + (cy + r * 0.62) + ' ' + (cx - r * 0.44) + ',' + (cy + r * 0.74) + ' ' + (cx - r * 0.62) + ',' + (cy + r * 0.62) + ' Z" fill="#86efac" stroke="#16a34a" stroke-width="3"/>' +
+      '<path d="M' + (cx - r * 0.7) + ',' + (cy + r * 0.25) + ' C' + (cx - r * 0.5) + ',' + (cy + r * 0.1) + ' ' + (cx - r * 0.3) + ',' + (cy + r * 0.18) + ' ' + (cx - r * 0.26) + ',' + (cy + r * 0.4) + ' C' + (cx - r * 0.22) + ',' + (cy + r * 0.62) + ' ' + (cx - r * 0.44) + ',' + (cy + r * 0.74) + ' ' + (cx - r * 0.62) + ',' + (cy + r * 0.62) + ' Z" fill="#86efac" stroke="#16a34a" stroke-width="3"/>') +
       '<path d="M' + cx + ',' + (cy - r) + ' A' + r + ',' + r + ' 0 0 1 ' + cx + ',' + (cy + r) + ' Z" fill="rgba(15,23,42,0.58)"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#1e3a8a" stroke-width="4"/>';
   }
@@ -73,24 +73,102 @@
     T(420, 306, 'Hoàng hôn', 'Sunset', { size: 17, weight: 800, fill: '#6d28d9', anchor: 'start' }) +
     '</svg>';
 
-  /* Figure 4 (summary): one-picture map */
-  var figMap = '<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="760" height="470" fill="#f8fafc"/>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,235 L130,100"/><path d="M380,235 L380,100"/><path d="M380,235 L630,100"/><path d="M380,235 L190,370"/><path d="M380,235 L570,370"/></g>' +
-    box(290, 175, 180, 120, '#dbeafe', '#1d4ed8') +
-    '<g transform="translate(380 258) scale(0.28)">' + earth(0, 0, 95) + '</g>' +
-    T(380, 205, 'NGÀY VÀ ĐÊM', 'DAY AND NIGHT', { size: 20, weight: 800, fill: '#1e3a8a' }) +
-    box(20, 30, 220, 110, '#fef9c3', '#a16207') + T(130, 60, 'Mặt Trời', 'The Sun', { size: 19, weight: 800, fill: '#713f12' }) +
-    T(130, 98, 'chiếu sáng một nửa Trái Đất', 'lights half of the Earth', { size: 14, fill: INK }) +
-    box(270, 30, 220, 110, '#ffffff', MUTED) + T(380, 60, 'Trái Đất tự quay', 'The Earth spins', { size: 19, weight: 800, fill: INK }) +
-    T(380, 98, 'một vòng khoảng 24 giờ', 'once in about 24 hours', { size: 14, fill: INK }) +
-    box(520, 30, 220, 110, '#dcfce7', GREEN) + T(630, 60, 'Một nơi: ngày rồi đêm', 'One place: day, then night', { size: 17, weight: 800, fill: '#14532d' }) +
-    T(630, 98, 'lần lượt vào nửa sáng, nửa tối', 'goes into the lit, then dark half', { size: 14, fill: INK }) +
-    box(80, 370, 220, 90, '#fee2e2', ME) + T(190, 400, 'Mọc phía đông, lặn phía tây', 'Rises towards east, sets towards west', { size: 13.5, weight: 800, fill: '#7f1d1d' }) +
-    T(190, 436, 'vì Trái Đất quay', 'because the Earth turns', { size: 14, fill: INK }) +
-    box(460, 370, 220, 90, '#e0e7ff', '#4338ca') + T(570, 400, 'Chỗ này ngày, chỗ kia đêm', 'Day here, night there', { size: 15, weight: 800, fill: '#312e81' }) +
-    T(570, 436, 'ở hai phía đối diện', 'on opposite sides', { size: 14, fill: INK }) +
-    '</svg>';
+  /* ---------- Picture-first kit (SPEC §21): 400×220 cards. Top views: seen from above the North Pole, Sun on the LEFT,
+   * lit half on the left, Earth turning counter-clockwise (west to east), as in the spin-earth widget. ---------- */
+  function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function head(x, y, ang, color) {
+    var hx = x - 14 * Math.cos(ang - 0.5), hy = y - 14 * Math.sin(ang - 0.5), kx = x - 14 * Math.cos(ang + 0.5), ky = y - 14 * Math.sin(ang + 0.5);
+    return '<path d="M' + hx.toFixed(1) + ',' + hy.toFixed(1) + ' L' + x.toFixed(1) + ',' + y.toFixed(1) + ' L' + kx.toFixed(1) + ',' + ky.toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function arr(x1, y1, x2, y2, color) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (color || MUTED) + '" stroke-width="5" stroke-linecap="round"/>' + head(x2, y2, Math.atan2(y2 - y1, x2 - x1), color || MUTED);
+  }
+  /* counter-clockwise arc (maths degrees a0 < a1) with an arrowhead at a1 */
+  function spinArc(cx, cy, r, a0, a1, color) {
+    var p = KL.svg.polar(cx, cy, r, a1), a = a1 * Math.PI / 180;
+    return '<path d="' + KL.svg.arcPath(cx, cy, r, a0, a1) + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-linecap="round"/>' + head(p.x, p.y, Math.atan2(-Math.cos(a), -Math.sin(a)), color);
+  }
+  function rays(x1, x2, ys) { return ys.map(function (y) { return arr(x1, y, x2, y, AMBER); }).join(''); }
+  /* globe seen from the side, North up, axis tilted; the front of the equator moves left to right (west to east) */
+  function globe(cx, cy, r, dot) {
+    var rx = r + 18, ry = Math.round(r * 0.26), g = 'rotate(23.5 ' + cx + ' ' + cy + ')';
+    return '<g transform="' + g + '"><line x1="' + cx + '" y1="' + (cy - r - 28) + '" x2="' + cx + '" y2="' + (cy + r + 28) + '" stroke="#334155" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M' + (cx - rx) + ',' + cy + ' A' + rx + ',' + ry + ' 0 0 1 ' + (cx + rx) + ',' + cy + '" fill="none" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="6 6"/></g>' +
+      earth(cx, cy, r) +
+      '<g transform="' + g + '"><line x1="' + cx + '" y1="' + (cy - r) + '" x2="' + cx + '" y2="' + (cy + r) + '" stroke="#334155" stroke-width="2" stroke-dasharray="5 5"/>' +
+      '<path d="M' + (cx - rx) + ',' + cy + ' A' + rx + ',' + ry + ' 0 0 0 ' + (cx + rx) + ',' + cy + '" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M' + (cx + 22) + ',' + (cy + ry - 11) + ' L' + (cx + 38) + ',' + (cy + ry - 1) + ' L' + (cx + 22) + ',' + (cy + ry + 9) + '" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      (dot ? '<circle cx="' + cx + '" cy="' + (cy + ry) + '" r="10" fill="' + ME + '" stroke="#fff" stroke-width="3"/>' : '') + '</g>';
+  }
+  /* small Earth on its orbit at angle t (maths degrees) around a Sun at (sx, sy): dark half away from the Sun */
+  function orbitEarth(sx, sy, rx, ry, t, r) {
+    var a = t * Math.PI / 180, x = sx + rx * Math.cos(a), y = sy - ry * Math.sin(a), ang = Math.atan2(y - sy, x - sx) * 180 / Math.PI;
+    return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')">' + earth(0, 0, r, true) + '</g>';
+  }
+  function kid(x, y) {
+    return '<g stroke="' + INK + '" stroke-width="4" stroke-linecap="round" fill="none"><circle cx="' + x + '" cy="' + (y - 46) + '" r="9" fill="#fde68a"/><path d="M' + x + ',' + (y - 37) + ' V' + (y - 16) + ' M' + x + ',' + (y - 16) + ' L' + (x - 9) + ',' + y + ' M' + x + ',' + (y - 16) + ' L' + (x + 9) + ',' + y + ' M' + (x - 12) + ',' + (y - 30) + ' H' + (x + 12) + '"/></g>';
+  }
+  /* ground-level view: west on the left, east on the right */
+  function horizon(sky, inner) {
+    return '<path d="M16,0 H384 Q400,0 400,16 V140 H0 V16 Q0,0 16,0 Z" fill="' + sky + '"/>' + inner +
+      '<path d="M0,140 H400 V204 Q400,220 384,220 H16 Q0,220 0,204 Z" fill="#bbf7d0"/><line x1="0" y1="140" x2="400" y2="140" stroke="' + GREEN + '" stroke-width="4"/>' + kid(200, 140) +
+      T(66, 178, 'TÂY', 'WEST', { size: 20, weight: 800, fill: '#6d28d9' }) + T(334, 178, 'ĐÔNG', 'EAST', { size: 20, weight: 800, fill: ME });
+  }
+  var LB = function (c, s) { return { size: s || 20, weight: 800, fill: c || INK }; };
+
+  /* why · chain 1: day and night */
+  var picHalf = pic(sun(62, 80, 26) + rays(116, 186, [70, 110, 150]) + earth(276, 110, 74) + T(62, 172, 'một nửa sáng', 'half is lit', LB('#92400e', 19)));
+  var picDayNight = pic(sun(46, 76, 20) + rays(84, 148, [76, 112]) + earth(240, 110, 82, true) +
+    T(108, 172, 'NGÀY', 'DAY', LB('#92400e', 24)) + T(362, 116, 'ĐÊM', 'NIGHT', LB('#1e3a8a', 24)));
+  var spinIn = sun(34, 110, 12) + globe(200, 110, 70) + T(290, 30, 'trục', 'axis', LB('#334155', 18)) + T(342, 104, '24 giờ', '24 hours', LB(GREEN, 24));
+  var picSpin = pic(spinIn);
+  var picPlace = pic(sun(36, 36, 14) + earth(200, 110, 62) + spinArc(200, 110, 96, 196, 344, GREEN) + spinArc(200, 110, 96, 16, 164, GREEN) +
+    kidAt(200, 110, 62, 180, ME) + kidAt(200, 110, 62, 0, ME) +
+    T(54, 150, 'ngày', 'day', LB('#92400e', 22)) + T(350, 150, 'đêm', 'night', LB('#1e3a8a', 22)));
+  var picOpposite = pic(sun(40, 120, 18) + earth(214, 120, 70) + kidAt(214, 120, 70, 180, ME) + kidAt(214, 120, 70, 0, FR) +
+    T(110, 52, 'trưa', 'noon', LB(ME, 22)) + T(326, 52, 'nửa đêm', 'midnight', LB(FR, 22)));
+  var yearIn = ('<ellipse cx="200" cy="118" rx="150" ry="64" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 7"/>' +
+    head(200 + 150 * Math.cos(-1.9), 118 - 64 * Math.sin(-1.9), Math.atan2(-64 * Math.cos(-1.9), -150 * Math.sin(-1.9)), MUTED) +
+    sun(200, 118, 22) + orbitEarth(200, 118, 150, 64, -28, 18) + T(72, 30, '365 ngày', '365 days', LB(GREEN, 22)));
+  var picYear = pic(yearIn);
+  /* review card: spin (one day) beside orbit (one year) */
+  var figDayYear = '<svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' + spinIn +
+    '<g transform="translate(420 0)"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' + yearIn + '</g></svg>';
+
+  /* why · chain 2: east and west */
+  var picEast = pic(sun(28, 30, 10) + globe(200, 112, 66, true) + T(52, 118, 'TÂY', 'WEST', LB('#6d28d9', 22)) + T(350, 118, 'ĐÔNG', 'EAST', LB(ME, 22)));
+  var picEnter = pic(sun(40, 120, 18) + earth(220, 124, 64) + spinArc(220, 124, 86, -50, 50, GREEN) + kidAt(220, 124, 64, 90, ME) +
+    arr(196, 30, 150, 30, ME) + T(84, 36, 'vào vùng sáng', 'into the light', { size: 18, weight: 800, fill: ME }));
+  var picSunrise = pic(horizon('#fef3c7', sun(334, 140, 24) + arr(334, 88, 334, 52, AMBER)) + T(200, 40, 'bình minh', 'sunrise', LB('#92400e', 22)));
+  var picSunset = pic(horizon('#ede9fe', sun(66, 140, 24) + arr(66, 52, 66, 88, '#6d28d9')) + T(200, 40, 'hoàng hôn', 'sunset', LB('#6d28d9', 22)));
+  var picNotSun = pic('<line x1="200" y1="20" x2="200" y2="200" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>' +
+    earth(100, 120, 32) + spinArc(100, 120, 66, 30, 320, '#94a3b8') + sun(100, 54, 12) + cross(100, 120, 62) +
+    sun(240, 120, 12) + earth(318, 120, 40) + spinArc(318, 120, 58, -60, 60, GREEN) + '<path d="M336,34 l12,14 l24,-30" fill="none" stroke="' + GREEN + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>');
+  function cross(x, y, r) { return '<path d="M' + (x - r) + ',' + (y - r) + ' L' + (x + r) + ',' + (y + r) + ' M' + (x + r) + ',' + (y - r) + ' L' + (x - r) + ',' + (y + r) + '" stroke="' + ME + '" stroke-width="8" stroke-linecap="round" opacity="0.85"/>'; }
+  var picRiseSet = pic(horizon('#e0f2fe', sun(334, 140, 22) + arr(334, 90, 334, 50, AMBER) + sun(66, 140, 22) + arr(66, 50, 66, 90, '#6d28d9')) +
+    T(262, 96, 'mọc', 'rises', LB(AMBER, 22)) + T(138, 96, 'lặn', 'sets', LB('#6d28d9', 22)));
+
+  /* Summary map: five picture cells around one idea */
+  var figMap = (function () {
+    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
+    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,430 L135,230"/><path d="M380,430 L380,230"/><path d="M380,430 L625,230"/><path d="M380,430 L250,440"/><path d="M380,430 L510,440"/></g>';
+    function cell(x, y, inner, label, fill, stroke, ink) {
+      return box(x, y, 230, 210, fill, stroke) + inner + T(x + 115, y + 172, label[0], label[1], { size: 19, weight: 800, fill: ink });
+    }
+    s += cell(20, 20, sun(62, 96, 18) + earth(160, 96, 48), ['Mặt Trời chiếu một nửa', 'The Sun lights half'], '#fef9c3', '#a16207', '#713f12');
+    s += cell(265, 20, globe(380, 96, 44), ['Tự quay: khoảng 24 giờ', 'Spins: about 24 hours'], '#fff', MUTED, INK);
+    s += cell(510, 20, earth(625, 96, 40) + spinArc(625, 96, 62, 196, 344, GREEN) + spinArc(625, 96, 62, 16, 164, GREEN) + kidAt(625, 96, 40, 180, ME),
+      ['Ngày rồi đêm', 'Day, then night'], '#dcfce7', GREEN, '#14532d');
+    s += cell(20, 330, '<rect x="30" y="340" width="210" height="96" fill="#e0f2fe"/>' +
+      sun(196, 436, 18) + arr(196, 390, 196, 356, AMBER) + sun(74, 436, 18) + arr(74, 356, 74, 390, '#6d28d9') +
+      '<rect x="30" y="436" width="210" height="40" fill="#bbf7d0"/><line x1="30" y1="436" x2="240" y2="436" stroke="' + GREEN + '" stroke-width="3"/>',
+      ['Mọc đông, lặn tây', 'Rises east, sets west'], '#fee2e2', ME, '#7f1d1d');
+    s += cell(510, 330, earth(625, 410, 46) + kidAt(625, 410, 46, 180, ME) + kidAt(625, 410, 46, 0, FR),
+      ['Hai phía: ngày, đêm', 'Two sides: day, night'], '#e0e7ff', '#4338ca', '#312e81');
+    s += box(280, 360, 200, 150, '#dbeafe', '#1d4ed8') + T(380, 392, 'NGÀY VÀ ĐÊM', 'DAY AND NIGHT', { size: 20, weight: 800, fill: '#1e3a8a' }) +
+      earth(380, 464, 34) + spinArc(380, 464, 44, -50, 50, GREEN);
+    return s + '</svg>';
+  })();
 
   /* Figure 5 (apply): torch and ball with a sticker */
   var figSticker = '<svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">' +
@@ -109,7 +187,7 @@
 
   KL.registerLesson({
     id: 's3-day-night',
-    version: 2,
+    version: 3,
     minutes: 18,
     summary: { vi: 'Vì sao nơi này là ngày thì nơi kia là đêm? Vì Trái Đất tròn và đang tự quay.', en: 'Why is it day in one place and night in another? Because the Earth is round and spinning.' },
 
@@ -168,17 +246,23 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Con vừa thấy: Trái Đất quay thì ngày đổi thành đêm. Hai bạn ở hai phía đối diện không cùng thấy Mặt Trời. Vì sao vậy? Ta thử với đèn pin và quả bóng.', en: 'You just saw it: when the Earth turns, day changes into night. Two children on opposite sides never see the Sun together. Why? Let us try a torch and a ball.' } },
+          { type: 'text', text: { vi: 'Trái Đất quay thì ngày đổi thành đêm. Vì sao? Ta thử với đèn pin và quả bóng.', en: 'When the Earth turns, day changes into night. Why? Let us try a torch and a ball.' } },
           { type: 'figure', svg: figBall,
             alt: { vi: 'Đèn pin chiếu vào quả bóng. Nửa bóng quay về đèn thì sáng, ghi NGÀY. Nửa bóng bên kia tối, ghi ĐÊM.', en: 'A torch shines on a ball. The half facing the torch is bright, marked DAY. The other half is dark, marked NIGHT.' },
             caption: { vi: 'Đèn pin làm sáng gần một nửa quả bóng.', en: 'The torch lights almost half of the ball.' } },
           { type: 'chain', title: { vi: 'Vì sao có ngày và đêm?', en: 'Why do we have day and night?' }, items: [
-            { vi: 'Mặt Trời toả sáng. Trái Đất hình cầu, nên chỉ một nửa được chiếu sáng.', en: 'The Sun gives light. The Earth is a ball, so only half of it is lit.' },
-            { vi: 'Nửa quay về Mặt Trời là ban ngày. Nửa kia tối: đó là ban đêm.', en: 'The half facing the Sun has day. The other half is dark: that is night.' },
-            { vi: 'Trái Đất tự quay quanh trục, như con quay. Một vòng hết khoảng 24 giờ.', en: 'The Earth spins on an axis, like a top. One turn takes about 24 hours.' },
-            { vi: 'Quay thì mỗi nơi lần lượt vào nửa sáng, rồi nửa tối. Nên có ngày, rồi đêm, rồi lại ngày.', en: 'As it spins, each place goes into the lit half, then the dark half. So we get day, night, then day again.' },
-            { vi: 'Chỗ này là ngày thì chỗ đối diện là đêm. Việt Nam giữa trưa thì bên kia gần nửa đêm.', en: 'When it is day in one place, the opposite place has night. When it is noon in Viet Nam, it is close to midnight on the far side.' },
-            { vi: 'Đi một vòng quanh Mặt Trời thì lâu hơn nhiều: khoảng 365 ngày. Đó là một năm.', en: 'Going once around the Sun takes much longer: about 365 days. That is one year.' }
+            { svg: picHalf, alt: { vi: 'Mặt Trời ở bên trái chiếu ánh sáng vào Trái Đất. Chỉ nửa bên trái của Trái Đất sáng.', en: 'The Sun on the left shines on the Earth. Only the left half of the Earth is lit.' },
+              text: { vi: 'Trái Đất hình cầu, nên Mặt Trời chỉ chiếu sáng một nửa.', en: 'The Earth is a ball, so the Sun lights only half of it.' } },
+            { svg: picDayNight, alt: { vi: 'Nửa Trái Đất quay về Mặt Trời ghi NGÀY. Nửa tối ghi ĐÊM.', en: 'The half of the Earth facing the Sun says DAY. The dark half says NIGHT.' },
+              text: { vi: 'Nửa quay về Mặt Trời là ngày. Nửa kia là đêm.', en: 'The half facing the Sun has day. The other half has night.' } },
+            { svg: picSpin, alt: { vi: 'Trái Đất nhìn ngang, có một trục xuyên qua. Mũi tên quanh đường giữa cho thấy Trái Đất tự quay. Một vòng 24 giờ.', en: 'The Earth seen from the side, with an axis through it. An arrow around its middle shows it spinning. One turn is 24 hours.' },
+              text: { vi: 'Trái Đất tự quay quanh trục, như con quay. Một vòng khoảng 24 giờ.', en: 'The Earth spins on its axis, like a top. One turn takes about 24 hours.' } },
+            { svg: picPlace, alt: { vi: 'Nhìn từ trên cực Bắc. Một bạn ở nửa sáng là ngày; quay nửa vòng sang nửa tối là đêm. Mũi tên chỉ chiều quay.', en: 'Seen from above the North Pole. A child in the lit half has day; half a turn later, in the dark half, it is night. Arrows show the spin.' },
+              text: { vi: 'Quay thì mỗi nơi vào nửa sáng, rồi nửa tối: ngày, rồi đêm.', en: 'As it spins, each place goes into the light, then the dark: day, then night.' } },
+            { svg: picOpposite, alt: { vi: 'Bạn đỏ quay về Mặt Trời: giữa trưa. Bạn xanh ở phía đối diện: nửa đêm.', en: 'The red child faces the Sun: noon. The blue child on the opposite side: midnight.' },
+              text: { vi: 'Việt Nam giữa trưa thì phía đối diện gần nửa đêm.', en: 'When it is noon in Viet Nam, it is close to midnight on the far side.' } },
+            { svg: picYear, alt: { vi: 'Trái Đất đi một vòng quanh Mặt Trời trên đường vòng nét đứt: khoảng 365 ngày. Hình không đúng tỉ lệ.', en: 'The Earth goes once around the Sun on a dashed path: about 365 days. Not to scale.' },
+              text: { vi: 'Đi một vòng quanh Mặt Trời lâu hơn nhiều: khoảng 365 ngày, một năm.', en: 'Going once around the Sun takes much longer: about 365 days, one year.' } }
           ] },
           { type: 'check', question: { id: 'c-half', type: 'mcq',
             prompt: { vi: 'Vì sao chỉ một nửa Trái Đất có ánh sáng?', en: 'Why does only half of the Earth have light?' },
@@ -188,15 +272,17 @@
               { text: { vi: 'Mặt Trời chỉ toả sáng về một phía, phía còn lại thì không.', en: 'The Sun shines to one side only, and not to the other side.' }, feedback: { vi: 'Mặt Trời toả sáng đều mọi phía. Chỉ là Trái Đất hình cầu nên nửa kia nằm sau, không nhận được ánh sáng.', en: 'The Sun shines in all directions. It is just that the Earth is a ball, so the far half is behind it and gets no light.' } }
             ],
             explain: { vi: 'Vật hình cầu trước một nguồn sáng chỉ được chiếu sáng một nửa.', en: 'A ball in front of a light is only lit on one half.' } } },
-          { type: 'figure', svg: figSpin,
-            alt: { vi: 'Trái Đất nhìn từ trên cực Bắc, quay từ tây sang đông. Chấm đỏ ở phía trên vừa đi vào vùng sáng: bình minh. Chấm tím ở phía dưới sắp rời vùng sáng: hoàng hôn.', en: 'The Earth seen from above the North Pole, turning from west to east. The red dot at the top is just entering the light: sunrise. The purple dot at the bottom is about to leave the light: sunset.' },
-            caption: { vi: 'Ta đi vào vùng sáng ở một phía và rời nó ở phía kia.', en: 'We enter the light on one side and leave it on the other.' } },
-          { type: 'chain', title: { vi: 'Vì sao Mặt Trời mọc về phía đông, lặn về phía tây?', en: 'Why does the Sun rise towards the east and set towards the west?' }, items: [
-            { vi: 'Trái Đất quay từ tây sang đông. Nơi con đứng cũng đi về phía đông.', en: 'The Earth turns from west to east. Your spot also moves east.' },
-            { vi: 'Đi về phía đông, con gặp vùng sáng trước. Vùng sáng hiện ra ở phía đông.', en: 'Moving east, you meet the light first. The light appears in the east.' },
-            { vi: 'Nên con thấy Mặt Trời hiện lên ở phía đông. Đó là bình minh.', en: 'So you see the Sun appear in the east. That is sunrise.' },
-            { vi: 'Rồi con đi qua vùng sáng và rời nó. Vùng sáng ở lại phía tây của con. Đó là hoàng hôn.', en: 'Then you cross the light and leave it. The light stays to your west. That is sunset.' },
-            { vi: 'Mặt Trời không chạy quanh con. Chính Trái Đất, và con trên đó, đang quay.', en: 'The Sun does not run around you. It is the Earth, and you on it, that is turning.' }
+          { type: 'chain', title: { vi: 'Vì sao Mặt Trời mọc ở phía đông, lặn ở phía tây?', en: 'Why does the Sun rise in the east and set in the west?' }, items: [
+            { svg: picEast, alt: { vi: 'Trái Đất nhìn ngang. Mũi tên ở đường giữa đi từ phía tây sang phía đông. Chấm đỏ là chỗ con đứng.', en: 'The Earth seen from the side. The arrow on its middle goes from west to east. The red dot is where you stand.' },
+              text: { vi: 'Trái Đất quay từ tây sang đông. Con cũng đi về phía đông.', en: 'The Earth turns from west to east. You move east too.' } },
+            { svg: picEnter, alt: { vi: 'Nhìn từ trên cực Bắc. Chấm đỏ ở mép trên, vừa đi vào vùng sáng.', en: 'Seen from above the North Pole. The red dot is at the top edge, just moving into the light.' },
+              text: { vi: 'Đi về phía đông, con gặp vùng sáng trước ở phía đông.', en: 'Moving east, you meet the light first in the east.' } },
+            { svg: picSunrise, alt: { vi: 'Một bạn đứng trên mặt đất. Mặt Trời nhô lên ở phía đông.', en: 'A child stands on the ground. The Sun comes up in the east.' },
+              text: { vi: 'Nên con thấy Mặt Trời hiện lên ở phía đông. Đó là bình minh.', en: 'So you see the Sun appear in the east. That is sunrise.' } },
+            { svg: picSunset, alt: { vi: 'Một bạn đứng trên mặt đất. Mặt Trời khuất dần ở phía tây.', en: 'A child stands on the ground. The Sun goes down in the west.' },
+              text: { vi: 'Con rời vùng sáng. Mặt Trời khuất phía tây: hoàng hôn.', en: 'You leave the light. The Sun goes down in the west: sunset.' } },
+            { svg: picNotSun, alt: { vi: 'Bên trái: Mặt Trời chạy quanh Trái Đất, bị gạch chéo. Bên phải: Trái Đất tự quay, có dấu đúng.', en: 'Left: the Sun running around the Earth, crossed out. Right: the Earth spinning, with a tick.' },
+              text: { vi: 'Mặt Trời không chạy quanh con. Trái Đất, cùng con, đang quay.', en: 'The Sun does not run around you. The Earth, with you on it, is turning.' } }
           ] },
           { type: 'check', question: { id: 'c-east', type: 'mcq',
             prompt: { vi: 'Vì sao ta thấy Mặt Trời mọc ở phía đông?', en: 'Why do we see the Sun rise in the east?' },
@@ -206,23 +292,28 @@
               { text: { vi: 'Phía đông có núi cao hơn, nên Mặt Trời leo lên từ đó.', en: 'The east has taller mountains, so the Sun climbs up from there.' }, feedback: { vi: 'Ở giữa biển hay đồng bằng, Mặt Trời cũng mọc ở phía đông. Không cần núi.', en: 'Out at sea or on flat land, the Sun still rises in the east. No mountains are needed.' } }
             ],
             explain: { vi: 'Mặt Trời mọc về phía đông vì Trái Đất quay về phía đông.', en: 'The Sun rises towards the east because the Earth turns towards the east.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Mặt Trời đi ngủ sau núi, hoặc chạy quanh Trái Đất."** Chưa đúng. Mặt Trời không chạy quanh ta. Trái Đất tự quay, nên ta thấy Mặt Trời hiện ra rồi khuất đi.', en: '**"The Sun goes to sleep behind a mountain, or runs around the Earth."** Not true. The Sun does not run around us. The Earth spins, so we see the Sun appear and then disappear.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Đêm là do mây hoặc Mặt Trăng che Mặt Trời."** Chưa đúng. Đêm là khi chỗ con quay sang nửa không có nắng. Có hôm Mặt Trăng còn hiện ra giữa ban ngày.', en: '**"Night comes when clouds or the Moon cover the Sun."** Not true. Night is when your spot turns to the half with no sunlight. Some days the Moon even shows up in the daytime.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Hình trong bài là mô hình. Hai bạn đứng trên đường vòng giữa Trái Đất cho dễ nhìn. Việt Nam thật nằm hơi lệch về phía bắc. Mặt Trời thật to hơn và xa hơn nhiều. 24 giờ là số gần đúng. Giờ trong hình chỉ để minh hoạ.', en: 'The pictures are a model. The two children stand on the middle line of the Earth to keep things easy to see. The real Viet Nam is a little north of that line. The real Sun is much bigger and much further away. "24 hours" is a rounded number. The hours in the pictures are only for illustration.' } }
+          { type: 'callout', kind: 'myth', text: { vi: '**"Mặt Trời đi ngủ sau núi, hoặc chạy quanh Trái Đất."** Chưa đúng. Trái Đất tự quay, nên ta thấy Mặt Trời hiện ra rồi khuất đi.', en: '**"The Sun goes to sleep behind a mountain, or runs around the Earth."** Not true. The Earth spins, so we see the Sun appear and then disappear.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Đêm là do mây hoặc Mặt Trăng che Mặt Trời."** Chưa đúng. Đêm là khi chỗ con quay sang nửa không có nắng. Có hôm Mặt Trăng hiện ra ban ngày.', en: '**"Night comes when clouds or the Moon cover the Sun."** Not true. Night is when your spot turns to the half with no sunlight. Some days the Moon shows up in the daytime.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Hình chỉ là mô hình, không đúng tỉ lệ. Mặt Trời thật to hơn, xa hơn nhiều. Việt Nam thật nằm lệch về phía bắc. 24 giờ là số gần đúng.', en: 'The pictures are a model, not to scale. The real Sun is much bigger and much further away. The real Viet Nam is further north. 24 hours is a rounded number.' } }
         ]
       },
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: Ngày và đêm ở giữa. Mặt Trời chiếu sáng một nửa Trái Đất. Trái Đất tự quay một vòng khoảng 24 giờ. Mỗi nơi lần lượt có ngày rồi đêm. Mặt Trời mọc về phía đông, lặn về phía tây vì Trái Đất quay. Hai phía đối diện: một nơi ngày, một nơi đêm.', en: 'Diagram: day and night in the middle. The Sun lights half of the Earth. The Earth spins once in about 24 hours. Each place has day, then night. The Sun rises in the east and sets in the west because the Earth turns. Opposite sides: day in one, night in the other.' },
+          alt: { vi: 'Sơ đồ ngày và đêm, 5 hình. Mặt Trời chiếu sáng một nửa Trái Đất. Trái Đất tự quay quanh trục, một vòng khoảng 24 giờ. Mỗi nơi có ngày rồi đêm. Mặt Trời mọc phía đông, lặn phía tây. Hai phía đối diện: một nơi ngày, một nơi đêm.', en: 'Map of day and night, 5 pictures. The Sun lights half of the Earth. The Earth spins on its axis, once in about 24 hours. Each place has day, then night. The Sun rises in the east and sets in the west. Opposite sides: day in one, night in the other.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { vi: 'Mặt Trời chỉ chiếu sáng được một nửa Trái Đất. Nửa sáng là ngày, nửa tối là đêm.', en: 'The Sun lights only half of the Earth. The lit half has day, the dark half has night.' },
-          { vi: 'Trái Đất tự quay quanh trục. Một vòng hết khoảng 24 giờ.', en: 'The Earth spins on its axis. One turn takes about 24 hours.' },
-          { vi: 'Khi quay, mỗi nơi lần lượt có ngày rồi đêm.', en: 'As it spins, each place has day, then night.' },
-          { vi: 'Trái Đất quay từ tây sang đông, nên ta thấy Mặt Trời mọc về phía đông, lặn về phía tây.', en: 'The Earth turns west to east, so we see the Sun rise towards the east and set towards the west.' },
-          { vi: 'Ngày đêm do Trái Đất tự quay. Một năm là Trái Đất đi quanh Mặt Trời.', en: 'Day and night come from the Earth spinning. A year is the Earth going around the Sun.' }
+          { svg: picHalf, alt: { vi: 'Mặt Trời chiếu sáng nửa Trái Đất.', en: 'The Sun lights half of the Earth.' },
+            text: { vi: 'Mặt Trời chỉ chiếu sáng một nửa.', en: 'The Sun lights only half.' } },
+          { svg: picSpin, alt: { vi: 'Trái Đất tự quay quanh trục.', en: 'The Earth spins on its axis.' },
+            text: { vi: 'Tự quay một vòng: khoảng 24 giờ.', en: 'One spin: about 24 hours.' } },
+          { svg: picPlace, alt: { vi: 'Một nơi đi qua nửa sáng rồi nửa tối.', en: 'One place goes through the light, then the dark.' },
+            text: { vi: 'Mỗi nơi lần lượt có ngày rồi đêm.', en: 'Each place has day, then night.' } },
+          { svg: picRiseSet, alt: { vi: 'Mặt Trời mọc ở phía đông, lặn ở phía tây.', en: 'The Sun rises in the east and sets in the west.' },
+            text: { vi: 'Vì Trái Đất quay: mọc đông, lặn tây.', en: 'Because the Earth turns: rises east, sets west.' } },
+          { svg: picYear, alt: { vi: 'Trái Đất đi quanh Mặt Trời: khoảng 365 ngày.', en: 'The Earth goes around the Sun: about 365 days.' },
+            text: { vi: 'Một năm: một vòng quanh Mặt Trời.', en: 'One year: once around the Sun.' } }
         ]
       },
 
@@ -345,7 +436,7 @@
             back: { vi: 'Sai. Đêm là khi chỗ ta đứng quay sang nửa không có ánh sáng Mặt Trời.', en: 'False. Night is when our spot turns to the half with no sunlight.' } },
           { id: 'day-vs-year', front: { vi: 'Phân biệt: ngày đêm và một năm khác nhau thế nào?', en: 'What is the difference between day and night, and a year?' },
             back: { vi: 'Ngày đêm: Trái Đất tự quay, khoảng 24 giờ. Năm: Trái Đất đi quanh Mặt Trời, khoảng 365 ngày.', en: 'Day and night: the Earth spins, about 24 hours. Year: the Earth goes around the Sun, about 365 days.' },
-            figure: { svg: figMap, alt: { vi: 'Sơ đồ ngày và đêm.', en: 'Diagram of day and night.' } } }
+            figure: { svg: figDayYear, alt: { vi: 'Trái: Trái Đất tự quay, một vòng 24 giờ. Phải: Trái Đất đi quanh Mặt Trời, 365 ngày.', en: 'Left: the Earth spins, one turn in 24 hours. Right: the Earth goes around the Sun, 365 days.' } } }
         ]
       }
     }

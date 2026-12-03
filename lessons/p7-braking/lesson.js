@@ -8,9 +8,6 @@
   var KL = root.KL, T = KL.svg.t;
   var INK = '#1e293b', BLUE = '#2563eb', RED = '#dc2626', GREEN = '#15803d', MUTED = '#64748b', PURPLE = '#7c3aed';
 
-  function box(x, y, w, h, fill, stroke) {
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
-  }
   function car(x, y) { // x = front bumper
     return '<rect x="' + (x - 58) + '" y="' + (y + 8) + '" width="58" height="20" rx="6" fill="' + BLUE + '" stroke="#1e3a8a" stroke-width="2.5"/>' +
       '<path d="M' + (x - 46) + ',' + (y + 8) + ' L' + (x - 38) + ',' + (y - 5) + ' L' + (x - 17) + ',' + (y - 5) + ' L' + (x - 8) + ',' + (y + 8) + ' Z" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.5"/>' +
@@ -53,38 +50,6 @@
     T(500, 84, 'phần tím: gấp 2', 'purple part: x2', { size: 14, weight: 800, fill: PURPLE }) + T(500, 122, 'phần đỏ: gấp 4', 'red part: x4', { size: 14, weight: 800, fill: RED }) +
     '</svg>';
 
-  /* Figure 3 (summary): the whole lesson in one picture */
-  var figMap = '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="760" height="600" fill="#f8fafc"/>' +
-    '<defs><marker id="bk-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>' +
-    '<g stroke="#64748b" stroke-width="3" fill="none">' +
-      '<path d="M170,110 L236,133" marker-end="url(#bk-m)"/><path d="M590,110 L524,133" marker-end="url(#bk-m)"/>' +
-    '</g>' +
-    '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M300,235 L195,265"/><path d="M460,235 L565,265"/><path d="M195,385 L300,425"/><path d="M565,385 L460,425"/></g>' +
-    box(20, 20, 300, 90, '#ffffff', MUTED) +
-    T(170, 50, 'Bài trước: Tốc độ', 'Earlier: Speed', { size: 16, weight: 800, fill: BLUE }) +
-    T(170, 92, 's = v × t', 's = v × t', { size: 15, weight: 700, fill: INK }) +
-    box(440, 20, 300, 90, '#ffffff', MUTED) +
-    T(590, 50, 'Bài trước: Ma sát', 'Earlier: Friction', { size: 16, weight: 800, fill: BLUE }) +
-    T(590, 92, 'ma sát lốp – mặt đường', 'tyre-road friction', { size: 15, weight: 700, fill: INK }) +
-    box(150, 135, 460, 100, '#dbeafe', BLUE) +
-    T(380, 168, 'QUÃNG ĐƯỜNG DỪNG XE', 'STOPPING DISTANCE', { size: 21, weight: 800, fill: '#1e3a8a' }) +
-    T(380, 214, '= phản ứng + phanh', '= thinking + braking', { size: 15, weight: 700, fill: INK }) +
-    box(20, 265, 350, 120, '#ede9fe', PURPLE) +
-    T(195, 292, 'Quãng đường phản ứng', 'Thinking distance', { size: 16, weight: 800, fill: '#4c1d95' }) +
-    T(195, 334, '= tốc độ × thời gian phản ứng', '= speed × reaction time', { size: 13.5, fill: INK }) +
-    T(195, 366, 'dài hơn khi: nhanh, mệt, điện thoại', 'longer if: fast, tired, phone', { size: 13, fill: INK }) +
-    box(390, 265, 350, 120, '#fee2e2', RED) +
-    T(565, 292, 'Quãng đường phanh', 'Braking distance', { size: 16, weight: 800, fill: '#7f1d1d' }) +
-    T(565, 334, 'tốc độ gấp 2 thì khoảng gấp 4', 'twice the speed, about 4 times', { size: 13.5, fill: INK }) +
-    T(565, 366, 'dài hơn khi: đường ướt, lốp mòn', 'longer if: wet road, worn tyres', { size: 13, fill: INK }) +
-    box(150, 425, 460, 160, '#dcfce7', GREEN) +
-    T(380, 452, 'Vì vậy', 'That is why', { size: 16, weight: 800, fill: '#14532d' }) +
-    T(380, 500, 'có giới hạn tốc độ', 'there are speed limits', { size: 14, fill: INK }) +
-    T(380, 532, 'phải giữ khoảng cách với xe trước', 'you keep a gap to the vehicle ahead', { size: 14, fill: INK }) +
-    T(380, 564, 'trời mưa: chậm lại, khoảng cách xa hơn', 'in rain: slow down, bigger gap', { size: 14, fill: INK }) +
-    '</svg>';
-
   /* Figure 4 (apply): the time gap to the vehicle ahead */
   var figGap = '<svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="640" height="200" fill="#f8fafc"/>' +
@@ -96,9 +61,126 @@
     T(335, 186, 'xe sau tới cột mốc sau xe trước bao nhiêu giây?', 'how many seconds after the car ahead does it reach the post?', { size: 14, weight: 700, fill: GREEN }) +
     '</svg>';
 
+  /* ---------- Picture-first kit (SPEC §21): one idea per picture, short labels ---------- */
+  function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function ln(x1, y1, x2, y2, color, w, dash) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 3) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>'; }
+  function arr(x1, y1, x2, y2, color, w) {
+    var a = Math.atan2(y2 - y1, x2 - x1), L = 13, hw = 8, bx = x2 - L * Math.cos(a), by = y2 - L * Math.sin(a), px = -Math.sin(a) * hw, py = Math.cos(a) * hw;
+    return ln(x1, y1, bx.toFixed(1), by.toFixed(1), color, w || 5) + '<path d="M' + x2 + ',' + y2 + ' L' + (bx + px).toFixed(1) + ',' + (by + py).toFixed(1) + ' L' + (bx - px).toFixed(1) + ',' + (by - py).toFixed(1) + ' Z" fill="' + color + '"/>';
+  }
+  function road(y, x, w) { return '<rect x="' + (x || 0) + '" y="' + y + '" width="' + (w || 400) + '" height="26" fill="#57534e"/>'; }
+  function dot(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="6" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'; }
+  function eye(cx, cy) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="26" ry="14" fill="#fff" stroke="' + INK + '" stroke-width="3"/><circle cx="' + cx + '" cy="' + cy + '" r="7" fill="' + INK + '"/>'; }
+  function brain(cx, cy) {
+    return '<path d="M' + (cx - 28) + ',' + (cy + 6) + ' Q' + (cx - 34) + ',' + (cy - 20) + ' ' + (cx - 10) + ',' + (cy - 22) + ' Q' + cx + ',' + (cy - 34) + ' ' + (cx + 14) + ',' + (cy - 22) + ' Q' + (cx + 36) + ',' + (cy - 18) + ' ' + (cx + 28) + ',' + (cy + 6) +
+      ' Q' + (cx + 20) + ',' + (cy + 22) + ' ' + cx + ',' + (cy + 16) + ' Q' + (cx - 22) + ',' + (cy + 24) + ' ' + (cx - 28) + ',' + (cy + 6) + ' Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="3"/>' +
+      '<path d="M' + cx + ',' + (cy - 22) + ' Q' + (cx - 6) + ',' + (cy - 4) + ' ' + cx + ',' + (cy + 14) + '" fill="none" stroke="#9d174d" stroke-width="2.5"/>';
+  }
+  function pedal(cx, cy) {
+    return '<rect x="' + (cx - 10) + '" y="' + (cy - 26) + '" width="8" height="44" fill="#475569"/><rect x="' + (cx - 26) + '" y="' + (cy + 14) + '" width="40" height="12" rx="4" fill="#334155" transform="rotate(-15 ' + cx + ' ' + (cy + 20) + ')"/>' +
+      '<path d="M' + (cx - 30) + ',' + (cy + 8) + ' L' + (cx - 30) + ',' + (cy - 14) + ' Q' + (cx - 28) + ',' + (cy - 24) + ' ' + (cx - 16) + ',' + (cy - 22) + ' Q' + (cx + 2) + ',' + (cy - 8) + ' ' + (cx + 22) + ',' + (cy - 2) + ' Q' + (cx + 30) + ',' + cy + ' ' + (cx + 28) + ',' + (cy + 8) + ' Z" fill="' + BLUE + '" stroke="#1e3a8a" stroke-width="2.5"/>';
+  }
+  function post(x, y) { return '<rect x="' + (x - 6) + '" y="' + y + '" width="12" height="44" fill="#fde047" stroke="#713f12" stroke-width="2.5"/>'; }
+  function cloud(cx, cy) {
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="34" ry="14" fill="#cbd5e1"/><circle cx="' + (cx - 12) + '" cy="' + (cy - 8) + '" r="14" fill="#cbd5e1"/><circle cx="' + (cx + 10) + '" cy="' + (cy - 12) + '" r="16" fill="#cbd5e1"/>' +
+      [-18, -4, 10, 24].map(function (d) { return ln(cx + d, cy + 18, cx + d - 5, cy + 30, BLUE, 3); }).join('');
+  }
+  function phone(cx, cy) { return '<rect x="' + (cx - 11) + '" y="' + (cy - 18) + '" width="22" height="36" rx="4" fill="#0f172a"/><rect x="' + (cx - 8) + '" y="' + (cy - 13) + '" width="16" height="24" fill="#93c5fd"/>'; }
+  var LP = { size: 18, weight: 800, fill: PURPLE }, LR = { size: 18, weight: 800, fill: RED }, LI = { size: 17, weight: 700, fill: INK };
+
+  /* 1. reaction: see, decide, press - about 1 s */
+  var picReact = pic(eye(70, 66) + arr(104, 66, 150, 66, MUTED, 4) + brain(200, 70) + arr(240, 66, 286, 66, MUTED, 4) + pedal(330, 66) +
+    T(70, 124, 'thấy', 'see', LI) + T(200, 124, 'quyết định', 'decide', LI) + T(330, 124, 'đạp phanh', 'brake', LI) +
+    ln(40, 166, 360, 166, PURPLE, 4) + ln(40, 156, 40, 176, PURPLE, 4) + ln(360, 156, 360, 176, PURPLE, 4) +
+    T(200, 200, 'khoảng 1 giây', 'about 1 second', LP), 228);
+  /* 2. thinking distance: no braking, even dots = same speed */
+  var picThink = pic(T(200, 38, 's = v × t', 's = v × t', { size: 30, weight: 800, fill: PURPLE }) +
+    T(170, 74, 'chấm cách đều: chưa phanh', 'even dots: no braking yet', { size: 16, weight: 700, fill: INK }) +
+    road(120) + [50, 120, 190, 260].map(function (x) { return dot(x, 133); }).join('') + car(330, 84) +
+    '<rect x="50" y="160" width="280" height="14" rx="3" fill="' + PURPLE + '"/>' + T(200, 202, 'quãng đường phản ứng', 'thinking distance', LP), 232);
+  /* 3. braking distance: friction slows the car, dots get closer (gaps 7 : 5 : 3 : 1) */
+  var picBrake = pic(T(170, 34, 'chấm sít dần: chậm dần', 'dots closer: slowing down', { size: 17, weight: 700, fill: INK }) +
+    road(120) + [40, 180, 340, 360].map(function (x) { return dot(x, 133); }).join('') + car(280, 84) +
+    arr(262, 133, 206, 133, '#f87171', 5) + T(200, 92, 'ma sát', 'friction', { size: 17, weight: 800, fill: RED, anchor: 'end' }) +
+    '<rect x="40" y="160" width="320" height="14" rx="3" fill="' + RED + '"/>' + T(200, 202, 'quãng đường phanh', 'braking distance', LR), 232);
+  /* 4. stopping distance = thinking + braking, must be shorter than the gap to the danger */
+  var picStop = pic(T(220, 30, 'quãng đường dừng xe', 'stopping distance', { size: 18, weight: 800, fill: INK }) +
+    ln(100, 64, 340, 64, INK, 3) + ln(100, 56, 100, 72, INK, 3) + ln(340, 56, 340, 72, INK, 3) +
+    road(112) + car(100, 76) + post(374, 68) + T(374, 58, '!', '!', { size: 20, weight: 800, fill: RED }) +
+    '<rect x="100" y="150" width="120" height="14" rx="3" fill="' + PURPLE + '"/><rect x="220" y="150" width="120" height="14" rx="3" fill="' + RED + '"/>' +
+    T(160, 190, 'phản ứng', 'thinking', LP) + T(280, 190, 'phanh', 'braking', LR), 222);
+
+  /* why four times: the same speed lost every second */
+  var picLoss = pic(T(380, 30, 'tốc độ', 'speed', { size: 16, weight: 700, fill: MUTED, anchor: 'end' }) + ln(30, 190, 380, 190, INK, 3) +
+    [150, 100, 50].map(function (h, i) { return '<rect x="' + (48 + i * 90) + '" y="' + (190 - h) + '" width="44" height="' + h + '" rx="4" fill="' + BLUE + '"/>'; }).join('') +
+    ln(318, 190, 362, 190, BLUE, 6) +
+    [1, 2, 3].map(function (i) { return T(70 + i * 90, 190 - 150 + i * 50 - 12, '−7 m/s', '−7 m/s', { size: 16, weight: 800, fill: RED }); }).join('') +
+    [0, 1, 2, 3].map(function (i) { return T(70 + i * 90, 214, i + ' s', i + ' s', { size: 16, weight: 700, fill: INK }); }).join(''), 226);
+  /* speed-time sketch: v and 2v, same slope (same braking force) */
+  function vt(inner) {
+    return arr(60, 190, 370, 190, INK, 3) + arr(60, 190, 60, 22, INK, 3) +
+      T(70, 30, 'tốc độ', 'speed', { size: 16, weight: 700, fill: INK, anchor: 'start' }) + T(376, 214, 'thời gian', 'time', { size: 16, weight: 700, fill: INK, anchor: 'end' }) + inner;
+  }
+  var picTwice = pic(vt(ln(60, 120, 160, 190, GREEN, 6) + ln(60, 50, 260, 190, RED, 6) +
+    T(48, 126, 'v', 'v', { size: 18, weight: 800, fill: GREEN, anchor: 'end' }) + T(48, 56, '2v', '2v', { size: 18, weight: 800, fill: RED, anchor: 'end' }) +
+    T(160, 214, 't', 't', { size: 18, weight: 800, fill: GREEN }) + T(260, 214, '2t', '2t', { size: 18, weight: 800, fill: RED }) +
+    T(212, 96, 'gấp đôi số giây', 'twice the seconds', { size: 17, weight: 800, fill: RED, anchor: 'start' })), 240);
+  var picHalf = pic(vt(ln(60, 60, 300, 190, RED, 6) + ln(60, 125, 300, 125, PURPLE, 3, '8 6') +
+    T(48, 66, 'v', 'v', { size: 18, weight: 800, fill: RED, anchor: 'end' }) +
+    T(200, 96, 'tốc độ TB = v : 2', 'average = v / 2', { size: 17, weight: 800, fill: PURPLE, anchor: 'start' })), 240);
+  /* distance = average speed x time: 2 x 2 = 4 */
+  function blocks(x, y, n, m, c) {
+    var s = '';
+    for (var i = 0; i < n; i++) for (var j = 0; j < m; j++) s += '<rect x="' + (x + j * 56) + '" y="' + (y + i * 40) + '" width="56" height="40" fill="' + c + '" stroke="#fff" stroke-width="3"/>';
+    return s;
+  }
+  var picFour = pic(T(200, 30, 'quãng đường = tốc độ TB × thời gian', 'distance = average speed × time', { size: 16, weight: 800, fill: INK }) +
+    blocks(50, 120, 1, 1, '#fca5a5') + T(78, 186, 'v', 'v', { size: 20, weight: 800, fill: INK }) +
+    blocks(170, 80, 2, 2, RED) + T(226, 186, '2v', '2v', { size: 20, weight: 800, fill: INK }) +
+    T(340, 134, '× 4', '× 4', { size: 32, weight: 800, fill: RED }) +
+    T(200, 220, 'gấp 3 tốc độ: 3 × 3 = 9', '3 times the speed: 3 × 3 = 9', { size: 17, weight: 700, fill: MUTED }), 246);
+
+  /* wet road vs phone: which stretch grows? */
+  function stretch(y, label, p, r) {
+    return T(140, y + 2, label[0], label[1], { size: 17, weight: 800, fill: INK, anchor: 'end' }) +
+      '<rect x="150" y="' + (y - 12) + '" width="' + p + '" height="18" rx="3" fill="' + PURPLE + '"/><rect x="' + (150 + p) + '" y="' + (y - 12) + '" width="' + r + '" height="18" rx="3" fill="' + RED + '"/>';
+  }
+  var picWetPhone = pic(ln(290, 14, 290, 196, MUTED, 2, '6 5') +
+    stretch(40, ['bình thường', 'normal'], 60, 80) + stretch(104, ['đường ướt', 'wet road'], 60, 140) + stretch(168, ['điện thoại', 'phone'], 120, 80), 212);
+  /* keep a gap, bigger in the rain */
+  var picGap = pic(T(20, 28, 'Trời khô', 'Dry', { size: 17, weight: 800, fill: INK, anchor: 'start' }) +
+    road(80) + car(120, 44) + car(300, 44) + T(181, 36, 'cách', 'gap', { size: 16, weight: 800, fill: GREEN }) + arr(181, 64, 126, 64, GREEN, 4) + arr(181, 64, 236, 64, GREEN, 4) +
+    T(20, 136, 'Trời mưa: xa hơn', 'Rain: further apart', { size: 17, weight: 800, fill: INK, anchor: 'start' }) + cloud(352, 140) +
+    road(230) + car(70, 194) + car(300, 194) + arr(156, 214, 74, 214, GREEN, 4) + arr(156, 214, 238, 214, GREEN, 4), 270);
+
+  /* Summary map: stopping distance in the middle, five picture branches */
+  var figMap2 = (function () {
+    function cell(x, y, inner, vi, en, stroke, w) {
+      w = w || 240;
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="190" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + w / 2, y + 152, vi, en, { size: 19, weight: 800, fill: INK });
+    }
+    var s = '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>' +
+      '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M380,300 L130,200"/><path d="M380,300 L380,200"/><path d="M380,300 L630,200"/><path d="M380,300 L230,400"/><path d="M380,300 L530,400"/></g>';
+    s += cell(10, 10, eye(70, 60) + T(160, 70, 's = v × t', 's = v × t', { size: 26, weight: 800, fill: PURPLE }) + '<rect x="40" y="100" width="180" height="16" rx="3" fill="' + PURPLE + '"/>',
+      'Phản ứng = v × t', 'Thinking = v × t', PURPLE);
+    s += cell(260, 10, blocks(290, 46, 1, 1, '#fca5a5') + blocks(380, 26, 2, 2, RED),
+      'Phanh: tốc độ ×2 → ×4', 'Braking: speed ×2 → ×4', RED);
+    s += cell(510, 10, cloud(580, 50) + '<rect x="540" y="100" width="40" height="16" rx="3" fill="' + PURPLE + '"/><rect x="580" y="100" width="140" height="16" rx="3" fill="' + RED + '"/>',
+      'Ướt, lốp mòn: phanh dài', 'Wet, worn tyres: longer braking', RED);
+    s += cell(85, 400, phone(130, 455) + '<rect x="160" y="450" width="130" height="16" rx="3" fill="' + PURPLE + '"/><rect x="290" y="450" width="50" height="16" rx="3" fill="' + RED + '"/>',
+      'Điện thoại, mệt: phản ứng dài', 'Phone, tired: longer thinking', PURPLE, 290);
+    s += cell(385, 400, road(470, 400, 260) + car(480, 434) + car(640, 434) + arr(540, 506, 484, 506, GREEN, 4) + arr(540, 506, 580, 506, GREEN, 4),
+      'Chậm lại, giữ khoảng cách', 'Slow down, keep a gap', GREEN, 290);
+    s += '<rect x="215" y="245" width="330" height="110" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
+      T(380, 280, 'QUÃNG ĐƯỜNG DỪNG XE', 'STOPPING DISTANCE', { size: 24, weight: 800, fill: '#1e3a8a' }) +
+      '<rect x="245" y="322" width="130" height="16" rx="3" fill="' + PURPLE + '"/><rect x="375" y="322" width="140" height="16" rx="3" fill="' + RED + '"/>';
+    return s + '</svg>';
+  })();
+
   KL.registerLesson({
     id: 'p7-braking',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Vì sao chạy nhanh gấp đôi lại cần khoảng cách dừng xe nhiều hơn gấp đôi, và vì sao liếc điện thoại một giây cũng nguy hiểm.', en: 'Why going twice as fast needs more than twice the distance to stop, and why a one-second glance at a phone is dangerous.' },
 
@@ -158,16 +240,21 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Trong thí nghiệm, xe không dừng ngay khi thấy nguy hiểm. Luôn có hai đoạn nối tiếp nhau, và mỗi đoạn có lí do riêng. Ta sẽ dùng lại đúng hai bài trước: tốc độ (s = v × t) và ma sát giữa lốp với mặt đường.', en: 'In the lab the car never stops the moment danger appears. There are always two stretches one after the other, each with its own cause. We will use exactly the two earlier lessons: speed (s = v × t) and friction between tyre and road.' } },
+          { type: 'text', text: { vi: 'Trong thí nghiệm, xe không dừng ngay khi thấy nguy hiểm. Luôn có hai đoạn nối tiếp nhau. Ta dùng lại hai bài trước: tốc độ (s = v × t) và ma sát giữa lốp với mặt đường.', en: 'In the lab the car never stops the moment danger appears. There are always two stretches, one after the other. We use the two earlier lessons again: speed (s = v × t) and friction between tyre and road.' } },
           { type: 'chain', title: { vi: 'Từ lúc thấy nguy hiểm đến lúc xe dừng', en: 'From seeing danger to standing still' }, items: [
-            { vi: 'Mắt thấy vật cản, não hiểu ra và quyết định, chân chuyển sang bàn đạp phanh. Việc này mất một khoảng **thời gian phản ứng**, thường khoảng 1 giây (người này khác người kia, lúc tỉnh táo khác lúc mệt).', en: 'The eyes see the obstacle, the brain understands and decides, the foot moves to the brake pedal. This takes a **reaction time**, often about 1 second (it varies from person to person, and is longer when tired).' },
-            { vi: 'Trong thời gian phản ứng, xe **chưa phanh**, nên mô hình coi xe vẫn chạy nguyên tốc độ. Từ v = s : t của bài trước suy ra s = v × t: **quãng đường phản ứng = tốc độ × thời gian phản ứng**.', en: 'During the reaction time the car has **not braked yet**, so the model treats it as keeping its full speed. From v = s / t in the last lesson, s = v × t: **thinking distance = speed × reaction time**.' },
-            { vi: 'Khi phanh ăn vào, ma sát giữa lốp và mặt đường cản xe lại, xe chậm dần rồi dừng. Đoạn xe đi trong lúc này là **quãng đường phanh**.', en: 'Once the brakes bite, friction between tyres and road holds the car back; it slows down and stops. The distance covered during this time is the **braking distance**.' },
-            { vi: 'Cộng lại: **quãng đường dừng xe = quãng đường phản ứng + quãng đường phanh**. Muốn an toàn, quãng đường này phải ngắn hơn khoảng cách tới chỗ nguy hiểm.', en: 'Added up: **stopping distance = thinking distance + braking distance**. To be safe, it must be shorter than the gap to the danger.' }
+            { svg: picReact,
+              alt: { vi: 'Mắt thấy, não quyết định, chân đạp phanh. Cả quá trình mất khoảng 1 giây; người này khác người kia, lúc mệt thì lâu hơn.', en: 'Eyes see, brain decides, foot brakes. It all takes about 1 second; it varies from person to person and is longer when tired.' },
+              text: { vi: 'Mắt thấy, não quyết định, chân đạp phanh: mất một **thời gian phản ứng**, thường khoảng 1 giây (tuỳ người, tuỳ lúc).', en: 'Eyes see, brain decides, foot moves to the brake: this takes a **reaction time**, often about 1 second (it varies).' } },
+            { svg: picThink,
+              alt: { vi: 'Xe chạy trên đường, các chấm vị trí cách đều nhau: chưa phanh, tốc độ không đổi. Đoạn tím là quãng đường phản ứng, s = v × t.', en: 'A car on the road; its position dots are evenly spaced: no braking, steady speed. The purple stretch is the thinking distance, s = v × t.' },
+              text: { vi: 'Lúc ấy xe **chưa phanh**, chạy nguyên tốc độ: **quãng đường phản ứng = tốc độ × thời gian phản ứng**.', en: 'Meanwhile the car has **not braked yet** and keeps its full speed: **thinking distance = speed × reaction time**.' } },
+            { svg: picBrake,
+              alt: { vi: 'Các chấm vị trí sít dần: xe chậm dần. Mũi tên ma sát hướng ngược chiều chuyển động. Đoạn đỏ là quãng đường phanh.', en: 'The position dots get closer: the car slows down. The friction arrow points against the motion. The red stretch is the braking distance.' },
+              text: { vi: 'Phanh ăn vào: ma sát giữa lốp và mặt đường cản xe, xe chậm dần rồi dừng. Đoạn này là **quãng đường phanh**.', en: 'Once the brakes bite, tyre-road friction holds the car back; it slows down and stops. This stretch is the **braking distance**.' } },
+            { svg: picStop,
+              alt: { vi: 'Đoạn tím (phản ứng) cộng đoạn đỏ (phanh) là quãng đường dừng xe. Xe dừng trước cột báo nguy hiểm.', en: 'The purple stretch (thinking) plus the red stretch (braking) is the stopping distance. The car stops before the danger post.' },
+              text: { vi: '**Quãng đường dừng xe = quãng đường phản ứng + quãng đường phanh**. Nó phải ngắn hơn khoảng cách tới nguy hiểm.', en: '**Stopping distance = thinking distance + braking distance**. It must be shorter than the gap to the danger.' } }
           ] },
-          { type: 'figure', svg: figTwo,
-            alt: { vi: 'Ô tô trên đường. Từ chỗ thấy nguy hiểm: đoạn tím là quãng đường phản ứng (chưa phanh, chạy nguyên tốc độ), tiếp theo đoạn đỏ là quãng đường phanh (chậm dần nhờ ma sát), rồi dừng.', en: 'A car on a road. From where the danger is seen: a purple stretch, the thinking distance (no braking yet, full speed), then a red stretch, the braking distance (slowing thanks to friction), then the stop.' },
-            caption: { vi: 'Hai đoạn của một lần dừng xe.', en: 'The two stretches of a stop.' } },
           { type: 'check', question: { id: 'c-react', type: 'mcq',
             prompt: { vi: 'Xe chạy 20 m/s. Người lái mất 1,5 s mới đạp phanh. Quãng đường phản ứng là bao nhiêu?', en: 'A car goes at 20 m/s. The driver takes 1.5 s to press the brake. What is the thinking distance?' },
             options: [
@@ -177,15 +264,23 @@
             ],
             explain: { vi: 'Quãng đường phản ứng = tốc độ × thời gian phản ứng, vì trong lúc đó xe giữ nguyên tốc độ.', en: 'Thinking distance = speed × reaction time, because the car keeps its speed during that time.' } } },
           { type: 'chain', title: { vi: 'Vì sao tốc độ gấp đôi thì quãng đường phanh khoảng gấp bốn?', en: 'Why does double the speed give about four times the braking distance?' }, items: [
-            { vi: 'Giả sử lực hãm (do ma sát lốp – đường) không đổi. Khi đó mỗi giây xe mất đi **cùng một lượng tốc độ**, ví dụ mỗi giây giảm 7 m/s.', en: 'Suppose the braking force (from tyre-road friction) stays the same. Then the car loses **the same amount of speed every second**, for example 7 m/s each second.' },
-            { vi: 'Đi nhanh gấp đôi thì có gấp đôi tốc độ phải "xả" đi, nên cần **gấp đôi số giây** để dừng.', en: 'Twice as fast means twice as much speed to get rid of, so it takes **twice as many seconds** to stop.' },
-            { vi: 'Tốc độ giảm đều từ lúc đầu về 0, nên tốc độ trung bình lúc phanh bằng một nửa tốc độ lúc đầu. Đi nhanh gấp đôi thì **tốc độ trung bình cũng gấp đôi**.', en: 'The speed falls evenly from its starting value to 0, so the average speed while braking is half the starting speed. Twice as fast means **twice the average speed** too.' },
-            { vi: 'Quãng đường = tốc độ trung bình × thời gian, nên quãng đường phanh gấp **2 × 2 = 4 lần**. Gấp ba tốc độ thì gấp 3 × 3 = 9 lần.', en: 'Distance = average speed × time, so the braking distance is **2 × 2 = 4 times** longer. Three times the speed gives 3 × 3 = 9 times.' }
+            { svg: picLoss,
+              alt: { vi: 'Cột tốc độ sau mỗi giây phanh: mỗi giây thấp đi cùng một lượng, 7 m/s, cho tới 0.', en: 'Speed bars after each second of braking: each second they drop by the same amount, 7 m/s, down to 0.' },
+              text: { vi: 'Giả sử lực hãm (do ma sát) không đổi: mỗi giây xe mất **cùng một lượng tốc độ**, ví dụ 7 m/s.', en: 'Suppose the braking force (from friction) stays the same: the car loses **the same amount of speed every second**, for example 7 m/s.' } },
+            { svg: picTwice,
+              alt: { vi: 'Đồ thị tốc độ theo thời gian: xe bắt đầu ở v dừng sau t giây; xe bắt đầu ở 2v giảm cùng độ dốc và dừng sau 2t giây.', en: 'Speed-time sketch: a car starting at v stops after t seconds; a car starting at 2v drops at the same slope and stops after 2t seconds.' },
+              text: { vi: 'Nhanh gấp đôi thì có gấp đôi tốc độ phải "xả" đi, nên cần **gấp đôi số giây** để dừng.', en: 'Twice as fast means twice as much speed to get rid of, so it takes **twice as many seconds** to stop.' } },
+            { svg: picHalf,
+              alt: { vi: 'Tốc độ giảm đều từ v về 0. Đường nét đứt ở giữa: tốc độ trung bình bằng v : 2.', en: 'Speed falls evenly from v to 0. The dashed line in the middle: the average speed is v / 2.' },
+              text: { vi: 'Tốc độ giảm đều về 0, nên trung bình bằng nửa tốc độ đầu. Nhanh gấp đôi: **tốc độ trung bình cũng gấp đôi**.', en: 'The speed falls evenly to 0, so the average speed is half the starting speed. Twice as fast: **twice the average speed** too.' } },
+            { svg: picFour,
+              alt: { vi: 'Quãng đường = tốc độ trung bình × thời gian. Ở v là 1 ô; ở 2v, gấp đôi thời gian và gấp đôi tốc độ trung bình là 2 × 2 = 4 ô. Gấp 3 tốc độ: 3 × 3 = 9.', en: 'Distance = average speed × time. At v it is 1 box; at 2v, twice the time and twice the average speed make 2 × 2 = 4 boxes. Three times the speed: 3 × 3 = 9.' },
+              text: { vi: 'Quãng đường = tốc độ trung bình × thời gian, nên quãng đường phanh gấp **2 × 2 = 4 lần**.', en: 'Distance = average speed × time, so the braking distance is **2 × 2 = 4 times** longer.' } }
           ] },
           { type: 'figure', svg: figDouble,
             alt: { vi: 'Hai thanh so sánh, đúng tỉ lệ theo mô hình: ở 40 km/h, phản ứng 11,1 m và phanh 8,8 m; ở 80 km/h, phản ứng 22,2 m và phanh 35,3 m.', en: 'Two bars to scale with the model: at 40 km/h, thinking 11.1 m and braking 8.8 m; at 80 km/h, thinking 22.2 m and braking 35.3 m.' },
             caption: { vi: 'Phần tím gấp đôi, phần đỏ gấp bốn.', en: 'The purple part doubles, the red part grows four times.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Kết quả "gấp bốn" đến từ **mô hình lực hãm không đổi**: đường phẳng, bánh không bị khoá cứng, cùng xe, cùng phanh, cùng mặt đường. Xe thật còn phụ thuộc lốp, tải, độ dốc, phanh ABS, nên con số thật xê dịch, nhưng quy luật "tăng nhanh hơn tốc độ" vẫn đúng. Mọi số trong thí nghiệm là minh hoạ.', en: 'The "four times" result comes from a **constant braking force model**: a level road, wheels not locked, same car, brakes and surface. Real cars also depend on tyres, load, slope and ABS, so real figures shift, but "grows faster than the speed" still holds. All numbers in the lab are illustrative.' } },
+          { type: 'callout', kind: 'model', text: { vi: '"Gấp bốn" đến từ **mô hình lực hãm không đổi**: đường phẳng, bánh không khoá cứng, cùng xe, phanh, mặt đường. Xe thật còn tuỳ lốp, tải, dốc, ABS, nhưng vẫn "tăng nhanh hơn tốc độ". Số trong thí nghiệm là minh hoạ.', en: '"Four times" comes from a **constant braking force model**: a level road, wheels not locked, same car, brakes and surface. Real cars also depend on tyres, load, slope and ABS, but it still "grows faster than the speed". The lab numbers are illustrative.' } },
           { type: 'check', question: { id: 'c-four', type: 'mcq',
             prompt: { vi: 'Ở 30 km/h, một xe phanh hết 5 m. Cùng xe, cùng mặt đường, đi 60 km/h thì quãng đường phanh khoảng bao nhiêu?', en: 'At 30 km/h a car brakes to a stop in 5 m. Same car, same road, at 60 km/h: about how long is the braking distance?' },
             options: [
@@ -194,9 +289,13 @@
               { text: { vi: 'Vẫn khoảng 5 m', en: 'Still about 5 m' }, feedback: { vi: 'Phanh tốt như cũ nghĩa là mỗi giây giảm cùng một lượng tốc độ. Nhưng có nhiều tốc độ hơn phải giảm, nên cần lâu hơn và xa hơn.', en: 'Brakes just as good means the same speed loss each second. But there is more speed to lose, so it takes longer and further.' } }
             ],
             explain: { vi: 'Với lực hãm không đổi, quãng đường phanh tăng theo "tốc độ nhân tốc độ": gấp đôi tốc độ thì gấp bốn.', en: 'With a constant braking force, braking distance grows with "speed times speed": double the speed, four times the distance.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Đạp phanh là xe dừng ngay."** Không có chiếc xe nào dừng ngay được. Phanh chỉ làm xe chậm dần, và mức chậm dần bị giới hạn bởi ma sát giữa lốp và mặt đường. Bóp phanh thật gấp đến mức bánh bị khoá cứng rồi trượt lết, với lốp thường trên đường nhựa, còn làm lực cản nhỏ đi (ma sát trượt nhỏ hơn mức lớn nhất của ma sát nghỉ, như bài Ma sát) và mất khả năng đánh lái để tránh.', en: '**"Press the brake and the car stops at once."** No vehicle can stop at once. Brakes only slow it down, and how fast it slows is limited by tyre-road friction. With ordinary tyres on tarmac, braking so hard that the wheels lock and skid lowers the resisting force (sliding friction is below the largest static friction, as in the Friction lesson) and you lose the ability to steer around.' } },
-          { type: 'text', text: { vi: 'Đường ướt: lớp nước làm giảm ma sát giữa lốp và mặt đường (bài Ma sát), nên mỗi giây xe mất ít tốc độ hơn, quãng đường phanh dài ra. Còn quãng đường phản ứng thì **không đổi**: mặt đường không làm não người lái nghĩ chậm hơn. Ngược lại, điện thoại, buồn ngủ, rượu bia làm thời gian phản ứng dài ra, nên kéo dài **quãng đường phản ứng** chứ không đổi quãng đường phanh.', en: 'Wet road: the water lowers tyre-road friction (Friction lesson), so the car loses less speed each second and the braking distance grows. The thinking distance does **not** change: the road surface does not slow the driver\'s brain. In contrast, a phone, sleepiness or alcohol lengthen the reaction time, so they stretch the **thinking distance**, not the braking distance.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Người phản xạ nhanh thì không cần giữ khoảng cách."** Phản xạ nhanh chỉ rút ngắn phần tím. Phần đỏ do tốc độ và ma sát quyết định, ai lái cũng thế. Và phản xạ của ai cũng chậm đi khi mệt hay mất tập trung. **"Đường ướt chỉ trơn khi phanh gấp"** cũng sai: ma sát nhỏ hơn ở mọi lúc, nên phanh nhẹ cũng cần quãng đường dài hơn.', en: '**"Quick reflexes mean you need no gap."** Quick reflexes only shorten the purple part. The red part is set by speed and friction, whoever drives. And everyone reacts more slowly when tired or distracted. **"A wet road is only slippery when you brake hard"** is wrong too: friction is lower all the time, so even gentle braking needs more distance.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Đạp phanh là xe dừng ngay."** Không xe nào dừng ngay được. Phanh chỉ làm xe chậm dần, và mức chậm dần bị giới hạn bởi ma sát giữa lốp và mặt đường.', en: '**"Press the brake and the car stops at once."** No vehicle can stop at once. Brakes only slow it down, and how fast it slows is limited by tyre-road friction.' } },
+          { type: 'callout', kind: 'warning', text: { vi: 'Lốp thường trên đường nhựa: phanh gấp đến mức bánh khoá cứng, trượt lết thì lực cản **nhỏ đi** (ma sát trượt nhỏ hơn mức lớn nhất của ma sát nghỉ, như bài Ma sát) và xe mất khả năng đánh lái để tránh.', en: 'Ordinary tyres on tarmac: braking so hard that the wheels lock and skid makes the resisting force **smaller** (sliding friction is below the largest static friction, as in the Friction lesson) and you can no longer steer around.' } },
+          { type: 'figure', svg: picWetPhone,
+            alt: { vi: 'Ba thanh quãng đường dừng xe. Bình thường: tím ngắn, đỏ vừa. Đường ướt: tím như cũ, đỏ dài hơn. Điện thoại: tím dài hơn, đỏ như cũ.', en: 'Three stopping-distance bars. Normal: short purple, medium red. Wet road: same purple, longer red. Phone: longer purple, same red.' },
+            caption: { vi: 'Đường ướt: ma sát nhỏ hơn, xe chậm lại từ từ hơn: **phần đỏ dài ra**, phần tím không đổi. Điện thoại, buồn ngủ, rượu bia làm phản ứng chậm: **phần tím dài ra**, phần đỏ không đổi.', en: 'Wet road: less friction, so the car slows down more gently: **the red part grows**, the purple part stays. A phone, sleepiness or alcohol slow the reaction: **the purple part grows**, the red part stays.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Người phản xạ nhanh thì không cần giữ khoảng cách."** Sai. Phản xạ nhanh chỉ rút ngắn phần tím. Phần đỏ do tốc độ và ma sát quyết định, ai lái cũng thế. Và ai mệt hay mất tập trung cũng phản xạ chậm đi.', en: '**"Quick reflexes mean you need no gap."** Wrong. Quick reflexes only shorten the purple part. The red part is set by speed and friction, whoever drives. And everyone reacts more slowly when tired or distracted.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Đường ướt chỉ trơn khi phanh gấp."** Sai. Ma sát nhỏ hơn ở mọi lúc, nên phanh nhẹ cũng cần quãng đường dài hơn.', en: '**"A wet road is only slippery when you brake hard."** Wrong. Friction is lower all the time, so even gentle braking needs more distance.' } },
           { type: 'check', question: { id: 'c-phone', type: 'mcq',
             prompt: { vi: 'Một người lái xe 54 km/h (15 m/s) cúi xuống đọc tin nhắn 2 giây. Trong 2 giây đó xe đi được bao xa mà người lái không nhìn đường?', en: 'A driver at 54 km/h (15 m/s) looks down at a message for 2 seconds. How far does the car travel in those 2 seconds with nobody watching the road?' },
             options: [
@@ -205,28 +304,34 @@
               { text: { vi: 'Không đáng kể, vì chỉ có 2 giây thì xe chưa kịp đi bao xa', en: 'Hardly any, because in only 2 seconds the car cannot get far' }, feedback: { vi: '"Chỉ 2 giây" nghe ngắn, nhưng ở 15 m/s mỗi giây là 15 m. Thời gian ngắn nhân tốc độ lớn vẫn ra quãng đường dài.', en: '"Only 2 seconds" sounds short, but at 15 m/s each second is 15 m. A short time times a big speed is still a long distance.' } }
             ],
             explain: { vi: 'Mất tập trung kéo dài thời gian phản ứng, và quãng đường phản ứng tăng đúng theo s = v × t.', en: 'Distraction lengthens the reaction time, and the thinking distance grows exactly as s = v × t.' } } },
-          { type: 'text', text: { vi: 'Đó là lí do có **giới hạn tốc độ** (thấp hơn ở gần trường học, khu dân cư) và phải **giữ khoảng cách an toàn** với xe phía trước. Theo quy định hiện hành của Việt Nam (có thể thay đổi), khoảng cách an toàn tối thiểu tăng theo tốc độ, và khi trời mưa, sương mù hay đường trơn thì người lái phải giữ khoảng cách lớn hơn. Đến đây con đã hiểu vì sao.', en: 'That is why there are **speed limits** (lower near schools and homes) and why drivers must **keep a safe gap** to the vehicle ahead. Under current Vietnamese rules (which may change), the minimum safe gap grows with speed, and in rain, fog or on slippery roads drivers must keep a bigger gap. Now you know why.' } }
+          { type: 'figure', svg: picGap,
+            alt: { vi: 'Hai xe nối đuôi nhau. Trời khô: khoảng cách vừa. Trời mưa: khoảng cách xa hơn. Giới hạn tốc độ thấp hơn ở gần trường học và khu dân cư.', en: 'Two cars one behind the other. Dry: a normal gap. Rain: a bigger gap. Speed limits are lower near schools and homes.' },
+            caption: { vi: 'Vì thế có **giới hạn tốc độ** và phải **giữ khoảng cách an toàn**. Theo quy định hiện hành (có thể thay đổi), khoảng cách tối thiểu tăng theo tốc độ, lớn hơn khi mưa, sương mù, đường trơn.', en: 'That is why there are **speed limits** and drivers must **keep a safe gap**. Under current Vietnamese rules (which may change), the minimum gap grows with speed and is bigger in rain, fog or on slippery roads.' } },
         ]
       },
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
-        figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: hai bài trước (Tốc độ: s = v × t; Ma sát: lốp và mặt đường) dẫn vào Quãng đường dừng xe = phản ứng + phanh. Nhánh phản ứng: bằng tốc độ nhân thời gian phản ứng, dài hơn khi đi nhanh, mệt, dùng điện thoại. Nhánh phanh: tốc độ gấp đôi thì khoảng gấp bốn, dài hơn khi đường ướt, lốp mòn. Kết luận: giới hạn tốc độ, giữ khoảng cách, trời mưa phải chậm và xa hơn.', en: 'Diagram: the two earlier lessons (Speed: s = v × t; Friction: tyre and road) feed into Stopping distance = thinking + braking. Thinking branch: speed times reaction time, longer when fast, tired or on the phone. Braking branch: twice the speed gives about four times, longer on wet roads or worn tyres. Conclusion: speed limits, keep a gap, slower and further apart in rain.' },
+        figure: { svg: figMap2,
+          alt: { vi: 'Sơ đồ: QUÃNG ĐƯỜNG DỪNG XE ở giữa, gồm đoạn tím (phản ứng) và đoạn đỏ (phanh). Năm nhánh: quãng đường phản ứng = v × t (bài Tốc độ); tốc độ gấp 2 thì quãng đường phanh gấp 4; đường ướt, lốp mòn làm phanh dài hơn (bài Ma sát); điện thoại, mệt làm phản ứng dài hơn; vì vậy chậm lại và giữ khoảng cách.', en: 'Diagram: STOPPING DISTANCE in the middle, made of a purple part (thinking) and a red part (braking). Five branches: thinking distance = v × t (Speed lesson); twice the speed gives four times the braking distance; wet roads and worn tyres lengthen braking (Friction lesson); phones and tiredness lengthen thinking; so slow down and keep a gap.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { vi: 'Quãng đường dừng xe = quãng đường phản ứng + quãng đường phanh.', en: 'Stopping distance = thinking distance + braking distance.' },
-          { vi: 'Quãng đường phản ứng = tốc độ × thời gian phản ứng (khoảng 1 s, tuỳ người, tuỳ lúc): xe chưa phanh.', en: 'Thinking distance = speed × reaction time (about 1 s, varies): the car is not braking yet.' },
-          { vi: 'Quãng đường phanh phụ thuộc tốc độ và ma sát lốp – đường; với lực hãm không đổi, gấp đôi tốc độ thì gấp bốn.', en: 'Braking distance depends on speed and tyre-road friction; with a constant braking force, double the speed gives four times.' },
-          { vi: 'Đường ướt làm dài quãng đường phanh; điện thoại, buồn ngủ làm dài quãng đường phản ứng.', en: 'A wet road stretches the braking distance; phones and sleepiness stretch the thinking distance.' },
-          { vi: 'Vì thế phải tuân thủ giới hạn tốc độ và giữ khoảng cách, nhất là khi trời mưa.', en: 'So keep to speed limits and keep a gap, especially in the rain.' }
+          { svg: picStop, alt: { vi: 'Tím (phản ứng) + đỏ (phanh) = quãng đường dừng xe.', en: 'Purple (thinking) + red (braking) = stopping distance.' },
+            text: { vi: 'Quãng đường dừng xe = quãng đường phản ứng + quãng đường phanh.', en: 'Stopping distance = thinking distance + braking distance.' } },
+          { svg: picThink, alt: { vi: 'Chưa phanh, xe đi đều: s = v × t.', en: 'No braking yet, steady speed: s = v × t.' },
+            text: { vi: 'Quãng đường phản ứng = tốc độ × thời gian phản ứng.', en: 'Thinking distance = speed × reaction time.' } },
+          { svg: picFour, alt: { vi: 'Gấp đôi tốc độ: 2 × 2 = 4 ô quãng đường phanh.', en: 'Double the speed: 2 × 2 = 4 boxes of braking distance.' },
+            text: { vi: 'Lực hãm không đổi: gấp đôi tốc độ, quãng đường phanh gấp bốn.', en: 'Constant braking force: double the speed, four times the braking distance.' } },
+          { svg: picWetPhone, alt: { vi: 'Đường ướt: đỏ dài hơn. Điện thoại: tím dài hơn.', en: 'Wet road: longer red. Phone: longer purple.' },
+            text: { vi: 'Ướt: phanh dài hơn. Điện thoại, buồn ngủ: phản ứng dài hơn.', en: 'Wet: longer braking. Phone, sleepiness: longer thinking.' } },
+          { svg: picGap, alt: { vi: 'Trời mưa phải giữ khoảng cách xa hơn.', en: 'In rain, keep a bigger gap.' },
+            text: { vi: 'Vì thế: giữ đúng tốc độ, giữ khoảng cách, nhất là khi mưa.', en: 'So: keep to speed limits and keep a gap, especially in rain.' } }
         ],
         links: [
-          { lesson: 'p7-speed', note: { vi: 'Quãng đường phản ứng chính là s = v × t: trong lúc người lái chưa phanh, xe đi đều với tốc độ v.', en: 'The thinking distance is just s = v × t: while the driver has not braked, the car moves steadily at speed v.' } },
-          { lesson: 'p7-friction', note: { vi: 'Quãng đường phanh do ma sát lốp – đường quyết định: đường ướt, lốp mòn, bánh khoá cứng trượt lết (lốp thường trên đường nhựa) đều làm lực cản nhỏ đi và quãng đường phanh dài ra.', en: 'The braking distance is set by tyre-road friction: wet roads, worn tyres and locked, skidding wheels (ordinary tyres on tarmac) all lower the resisting force and lengthen the braking distance.' } }
+          { lesson: 'p7-speed', note: { vi: 'Quãng đường phản ứng chính là s = v × t: chưa phanh, xe đi đều với tốc độ v.', en: 'The thinking distance is just s = v × t: before braking, the car moves steadily at speed v.' } },
+          { lesson: 'p7-friction', note: { vi: 'Quãng đường phanh do ma sát lốp – đường quyết định: đường ướt, lốp mòn, bánh khoá cứng trượt lết (lốp thường, đường nhựa) đều làm nó dài ra.', en: 'The braking distance is set by tyre-road friction: wet roads, worn tyres and locked, skidding wheels (ordinary tyres, tarmac) all make it longer.' } }
         ]
       },
-
       /* 5 ---------------------------------------------------------------- */
       practice: {
         questions: [
