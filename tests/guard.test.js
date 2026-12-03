@@ -23,7 +23,7 @@ test('reading time and blind-click threshold scale with text length and stay wit
 test('gate: correct reason is the chosen option\'s own feedback; the right answer\'s feedback never appears', () => {
   const { KL } = load({ lessons: true });
   let checked = 0;
-  KL.nodeOrder.forEach((id) => {
+  KL.nodeOrder.filter((id) => KL.lessons[id]).forEach((id) => {   // placeholders (lesson being written) are skipped
     KL.mastery.scoredQuestions(KL.lessons[id]).filter((q) => q.type === 'mcq').forEach((q) => {
       const right = q.options.find((o) => o.correct);
       q.options.forEach((o, i) => {
@@ -154,7 +154,7 @@ test('number input: Vietnamese and English notation; ambiguous forms give both r
   ['', 'abc', '1,2,3', '1..2', '12,34,5', '5 m', '1.5.'].forEach((s) => assert.deepEqual(P(s), [], JSON.stringify(s)));
   // every numeric answer in the app is reachable in both notations
   const all = load({ lessons: true }).KL;
-  all.nodeOrder.forEach((id) => all.mastery.scoredQuestions(all.lessons[id]).filter((q) => q.type === 'numeric').forEach((q) => {
+  all.nodeOrder.filter((id) => all.lessons[id]).forEach((id) => all.mastery.scoredQuestions(all.lessons[id]).filter((q) => q.type === 'numeric').forEach((q) => {
     const vi = String(q.answer).replace('.', ','), viGrouped = q.answer >= 1000 && Number.isInteger(q.answer) ? String(q.answer).replace(/\B(?=(\d{3})+$)/g, '.') : vi;
     [vi, String(q.answer), viGrouped, viGrouped.replace(/\./g, ',')].forEach((typed) => {
       assert.ok(Array.from(all.util.parseNumber(typed)).some((v) => Math.abs(v - q.answer) <= (q.tolerance || 0) + 1e-9), id + '/' + q.id + ' typed as ' + typed);

@@ -21,7 +21,8 @@
     physics:   { vi: 'Vật lý',              en: 'Physics',          color: '#2563eb', soft: '#dbeafe' },
     chemistry: { vi: 'Hoá học',             en: 'Chemistry',        color: '#0d9488', soft: '#ccfbf1' },
     math:      { vi: 'Toán',                en: 'Mathematics',      color: '#7c3aed', soft: '#ede9fe' },
-    science:   { vi: 'Tự nhiên và Xã hội',  en: 'Nature & Society', color: '#3f8f29', soft: '#dcfce7' }
+    science:   { vi: 'Tự nhiên và Xã hội',  en: 'Nature & Society', color: '#3f8f29', soft: '#dcfce7' },
+    natsci:    { vi: 'Khoa học',            en: 'Science',          color: '#3f8f29', soft: '#dcfce7' }   // Khoa học 4–5 (s4-, s5-)
   };
 
   KL.manifest = null;   // set by lessons/manifest.js through KL.defineManifest

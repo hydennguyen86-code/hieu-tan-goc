@@ -25,3 +25,54 @@ Mỗi unit xoay quanh một hiện tượng + câu hỏi dẫn dắt — mượn
 ## 4. Yêu cầu mới của người dùng
 - Bé lớp 7 **đang vướng bài LỰC MA SÁT** → thêm bài này và làm thành BÀI MẪU.
 - Lưu ý: lực ma sát KHÔNG nằm trong SGK KHTN 7 KNTT (thuộc KHTN 6, chủ đề Lực) và cũng không có trong cuốn tiếng Anh. Vẫn làm, gắn nhãn "nền tảng (KHTN 6)", là nút tiền đề trong đồ thị (lực → ma sát → liên hệ với tốc độ/an toàn giao thông Bài 11).
+
+## 5. Kế hoạch lớp 4 và lớp 8 (Opus lập 03/12/2026)
+SGK Kết nối tri thức với cuộc sống. Chưa có bản sách trên máy: tên chủ đề/chương theo hiểu biết chung, chỗ ghi **(cần kiểm)** phải đối chiếu sách trước khi soạn. Một "bài app" ≈ 20 phút, có thể gộp vài bài SGK cùng một ý. `[đ1]` = đã giao trong đợt 1 (docs/DOT1-LOP4-LOP8.md).
+
+### Toán 4 (`m4-`, môn `math`) · khoảng 22 bài
+- HK1 · Ôn tập và bổ sung: `m4-expressions` Biểu thức chứa chữ · `m4-three-steps` Bài toán giải bằng ba bước tính
+- HK1 · Góc và đơn vị đo góc: `m4-angles` Góc nhọn, vuông, tù, bẹt; đo góc bằng độ `[đ1]`
+- HK1 · Số có nhiều chữ số: `m4-big-numbers` Hàng và lớp, đến lớp triệu `[đ1]` · `m4-compare-round` So sánh, làm tròn số, dãy số tự nhiên
+- HK1 · Một số đơn vị đo đại lượng: `m4-mass-units` Yến, tạ, tấn · `m4-area-units` dm², m², mm² · `m4-time-units` Giây, thế kỉ
+- HK1 · Phép cộng và phép trừ: `m4-add-properties` Tính chất giao hoán, kết hợp · `m4-sum-difference` Tìm hai số khi biết tổng và hiệu
+- HK1 · Đường thẳng vuông góc, song song: `m4-perpendicular-parallel` · `m4-parallelogram-rhombus` Hình bình hành, hình thoi
+- HK2 · Phép nhân và phép chia: `m4-multiply` Nhân với số có một, hai chữ số; tính chất · `m4-divide` Chia cho số có một, hai chữ số · `m4-average` Trung bình cộng **(cần kiểm vị trí)**
+- HK2 · Thống kê và xác suất: `m4-data` Dãy số liệu, biểu đồ cột · `m4-chance` Số lần lặp lại của một sự kiện
+- HK2 · Phân số: `m4-fractions` (đã có) · `m4-equivalent-fractions` Tính chất cơ bản, rút gọn, quy đồng · `m4-compare-fractions`
+- HK2 · Các phép tính với phân số: `m4-fraction-add-sub` · `m4-fraction-mul-div`
+
+### Khoa học 4 (`s4-`, môn `natsci` "Khoa học") · khoảng 13 bài
+- HK1 · Chất: `s4-water` Tính chất và sự chuyển thể của nước `[đ1]` · `s4-water-cycle` Vòng tuần hoàn, bảo vệ nguồn nước · `s4-air` Không khí: có ở đâu, tính chất, thành phần, vai trò `[đ1]` · `s4-wind` Không khí chuyển động, gió, bão
+- HK1 · Năng lượng: `s4-light` Nguồn sáng, vật cho ánh sáng truyền qua, bóng · `s4-sound` Âm thanh và sự lan truyền · `s4-heat` Nhiệt độ, nhiệt kế, vật dẫn nhiệt **(cần kiểm ranh giới HK1/HK2)**
+- HK2 · Thực vật và động vật: `s4-plant-needs` · `s4-animal-needs` (gồm chăm sóc cây trồng, vật nuôi)
+- HK2 · Nấm: `s4-fungi`
+- HK2 · Con người và sức khoẻ: `s4-nutrition` Các nhóm chất dinh dưỡng, ăn cân bằng · `s4-water-safety` Phòng tránh đuối nước
+- HK2 · Sinh vật và môi trường: `s4-food-chain`
+
+### Toán 8 (`m8-`) · khoảng 21 bài
+- HK1 · Ch. I Đa thức: `m8-polynomials` Đơn thức, đa thức, thu gọn, bậc `[đ1]` · `m8-poly-ops` Cộng, trừ, nhân, chia đa thức
+- HK1 · Ch. II Hằng đẳng thức: `m8-identities` (a ± b)², a² − b² `[đ1]` · `m8-cubes` Lập phương, tổng/hiệu hai lập phương · `m8-factoring` Phân tích đa thức thành nhân tử
+- HK1 · Ch. III Tứ giác: `m8-quadrilaterals` Tứ giác, hình thang cân · `m8-parallelogram` · `m8-rect-rhombus-square`
+- HK1 · Ch. IV Định lí Thalès: `m8-thales` · `m8-midline` Đường trung bình · `m8-bisector` Tính chất đường phân giác
+- HK1 · Ch. V Dữ liệu và biểu đồ: `m8-data-charts`
+- HK2 · Ch. VI Phân thức đại số: `m8-fractions-alg` · `m8-fractions-alg-ops`
+- HK2 · Ch. VII Phương trình bậc nhất và hàm số bậc nhất: `m8-linear-eq` · `m8-functions` · `m8-linear-function` (hệ số góc)
+- HK2 · Ch. VIII Xác suất của biến cố: `m8-probability`
+- HK2 · Ch. IX Tam giác đồng dạng: `m8-similar` · `m8-pythagoras`
+- HK2 · Ch. X Hình khối: `m8-pyramids` Hình chóp tam giác đều, tứ giác đều
+
+### KHTN 8 (`c8-` hoá, `p8-` lý, `b8-` sinh) · khoảng 32 bài
+- Mở đầu: `c8-lab` Dụng cụ, hoá chất, an toàn
+- Ch. I Phản ứng hoá học: `c8-reactions` Biến đổi vật lí, biến đổi hoá học, phản ứng, năng lượng của phản ứng `[đ1]` · `c8-mole` Mol, khối lượng mol, thể tích mol, tỉ khối · `c8-solutions` Dung dịch, độ tan, nồng độ · `c8-conservation` Bảo toàn khối lượng, phương trình hoá học · `c8-stoichiometry` Tính theo phương trình, hiệu suất · `c8-rate` Tốc độ phản ứng, chất xúc tác
+- Ch. II Hợp chất thông dụng: `c8-acids` · `c8-bases-ph` Base, thang pH · `c8-oxides` · `c8-salts` · `c8-fertilizers`
+- Ch. III Khối lượng riêng và áp suất: `p8-density` `[đ1]` · `p8-pressure` Áp suất trên bề mặt · `p8-fluid-pressure` Áp suất chất lỏng, khí quyển, lực đẩy Archimedes **(cần kiểm)**
+- Ch. IV Tác dụng làm quay của lực: `p8-moment` Moment lực · `p8-levers` Đòn bẩy
+- Ch. V Điện: `p8-charges` Nhiễm điện · `p8-circuits` Dòng điện, nguồn điện, mạch điện · `p8-current-effects` · `p8-meters` Cường độ dòng điện, hiệu điện thế
+- Ch. VI Nhiệt: `p8-thermal-energy` Năng lượng nhiệt, nội năng · `p8-heat-transfer` · `p8-expansion` Sự nở vì nhiệt
+- Ch. VII Sinh học cơ thể người (môn `biology`, **thêm sau đợt 1**; cần thêm chữ `b` vào tiền tố huy chương trong family.py): `b8-body` · `b8-digestion` · `b8-food-safety` · `b8-blood` · `b8-immunity` · `b8-breathing` · `b8-excretion` · `b8-hormones` · `b8-nerves-senses` · `b8-reproduction` · `b8-skin-temperature`
+- Ch. VIII Sinh vật và môi trường: `b8-ecosystems` Quần thể, quần xã, hệ sinh thái · `b8-environment` Cân bằng tự nhiên, bảo vệ môi trường
+
+### Thứ tự các đợt (mỗi đợt ~8 bài, một PR)
+1. Đợt 1: `m4-angles`, `m4-big-numbers`, `s4-water`, `s4-air`, `m8-polynomials`, `m8-identities`, `c8-reactions`, `p8-density`.
+2. Đợt 2: `m4-expressions`, `m4-compare-round`, `s4-water-cycle`, `s4-wind`, `m8-poly-ops`, `m8-cubes`, `c8-mole`, `p8-pressure`.
+3. Sau đó đi tiếp theo thứ tự HK1 ở trên, rồi HK2; môn Sinh 8 bắt đầu khi xong Ch. I–III.

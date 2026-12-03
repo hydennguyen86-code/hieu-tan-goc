@@ -1,6 +1,6 @@
 # Hướng dẫn cho agent soạn bài (Claude, Codex, Qoder/Qwen, Gemini…)
 
-App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 3 đến lớp 9 (bài hiện có: lớp 3, 4 và 7), theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
+App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 3 đến lớp 9 (bài hiện có: lớp 3, 4, 7 và 8), theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
 
 Đọc theo thứ tự này trước khi viết một dòng nào:
 1. `docs/SPEC.md` §3 (cấu trúc bài), §8 (quy ước nội dung), §21 (**hình trước, chữ sau**: bắt buộc).
@@ -93,3 +93,9 @@ node tools/vi-roundtrip.js export <id>   # -> scratchpad/vi/<id>.json: [{key, wh
 node tools/vi-roundtrip.js apply <id>    # gắn lại; từ chối câu đổi số, đơn vị, **đậm**, vượt maxWords, chữ trong hình dài hơn 10%
 ```
 Câu bị từ chối nằm ở `scratchpad/vi/<id>.rejected.json` kèm lý do, gửi lại được ngay.
+
+Gộp cả vòng trên vào một lệnh, dùng Gemini Neon (qua `agy`, Antigravity CLI, vì `gemini -p` cũ bị Google từ chối):
+```bash
+node tools/gemini-vi.js <id>             # export -> Gemini -> apply -> gửi lại câu bị từ chối (2 lần) -> scratchpad/vi/<id>.diff.txt
+```
+Đọc `<id>.diff.txt` (trước/sau) trước khi commit: Gemini viết tự nhiên nhưng đôi khi đổi nghĩa hoặc làm các câu phản hồi giống nhau.

@@ -12,8 +12,9 @@ const plain = (x) => JSON.parse(JSON.stringify(x));   // arrays from the vm real
 test('each grade has its subjects and every lesson lands in exactly one', () => {
   assert.deepEqual(plain(C.forGrade(7).map((c) => c.id)), ['toan7', 'khtn7']);
   assert.deepEqual(plain(C.forGrade(3).map((c) => c.id)), ['toan3', 'tnxh3']);
-  assert.deepEqual(plain(C.forGrade(4).map((c) => c.id)), ['toan4']);
-  assert.deepEqual(plain(C.lessons(C.get('toan4'))), ['m4-fractions']);
+  assert.deepEqual(plain(C.forGrade(4).map((c) => c.id)), ['toan4', 'khoahoc4']);
+  assert.deepEqual(plain(C.forGrade(8).map((c) => c.id)), ['toan8', 'khtn8']);
+  assert.ok(plain(C.lessons(C.get('toan4'))).includes('m4-fractions'));
   for (const id of KL.nodeOrder) {
     const owners = C.list.filter((c) => C.lessons(c).includes(id));
     assert.equal(owners.length, 1, id + ' belongs to ' + owners.map((c) => c.id));
