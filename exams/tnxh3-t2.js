@@ -208,7 +208,7 @@
       q('n3-waste', 'explain', 'Chất bã (phần thức ăn cơ thể không dùng) đi đâu?', 'Where does waste (food the body cannot use) go?', [
         o('Xuống ruột già rồi ra ngoài', 'To the large intestine, then out', 'Đúng rồi. Ở ruột già, chất bã thành phân, rồi ra ngoài qua hậu môn.', 'Right. It becomes poo in the large intestine and leaves through the anus.', true),
         o('Quay lại dạ dày tiêu hoá lại', 'Back to the stomach again', 'Thức ăn chỉ đi một chiều từ trên xuống, không quay lại dạ dày.', 'Food moves one way, downwards. It does not go back.'),
-        o('Theo máu đi nuôi cơ thể', 'Into the blood to feed the whole body', 'Chất dinh dưỡng mới theo máu. Chất bã được thải ra ngoài.', 'Only the goodness goes into the blood. Waste is pushed out.')
+        o('Theo máu đi nuôi cơ thể', 'Into the blood to feed the whole body', 'Chỉ chất dinh dưỡng mới theo máu đi nuôi cơ thể. Chất bã được thải ra ngoài.', 'Only the goodness goes into the blood. Waste is pushed out.')
       ], 'Chất bã xuống ruột già, thành phân, ra ngoài qua hậu môn.', 'Waste goes to the large intestine, becomes poo and leaves through the anus.')
     ] },
     { title: { vi: 'Phần 4 · Chăm sóc cơ quan tiêu hoá (Bài 19)', en: 'Part 4 · Caring for the digestive system (Lesson 19)' }, items: [

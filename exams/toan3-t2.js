@@ -163,7 +163,7 @@
       q('t3-area-compare', 'explain', 'Mỗi ô vuông là 1 cm². Hình nào có diện tích lớn hơn?', 'Each square is 1 cm². Which shape has the larger area?', [
         o('Hình B', 'Shape B', 'Đúng rồi. Hình B có 9 ô, hình A có 5 ô.', 'Right. B has 9 squares, A has 5.', true),
         o('Hình A', 'Shape A', 'Hình A dài hơn nhưng chỉ có 5 ô. Hình B có 9 ô.', 'A is longer but has only 5 squares. B has 9.'),
-        o('Hai hình bằng nhau', 'They are equal', 'Hai hình có chu vi bằng nhau (cùng 12 cm). Nhưng diện tích là số ô bên trong, 5 ô khác 9 ô.', 'Their perimeters are equal (12 cm each), but area is the squares inside: 5 is not 9.')
+        o('Hai hình bằng nhau', 'They are equal', 'Hai hình có chu vi bằng nhau (cùng 12 cm), nhưng diện tích thì khác. Hình A có 5 ô, hình B có 9 ô.', 'Their perimeters are equal (12 cm each), but area is the squares inside: 5 is not 9.')
       ], 'So diện tích thì đếm số ô vuông. Hình A có 5 ô, hình B có 9 ô.', 'To compare areas, count the squares: A has 5, B has 9.',
         fig(figCompare, 'Hình A là một hàng 5 ô vuông màu xanh. Hình B là hình vuông 3 hàng, mỗi hàng 3 ô màu hồng.', 'Shape A is one blue row of 5 squares. Shape B is a pink square of 3 rows of 3.')),
       q('t3-area-rect', 'compute', 'Diện tích hình chữ nhật là bao nhiêu?', 'What is the area of the rectangle?', [
@@ -194,13 +194,13 @@
       ], 'Cộng từ phải sang trái và nhớ sang hàng bên trái: 3 657 + 2 485 = 6 142.', 'Add right to left and carry: 3,657 + 2,485 = 6,142.'),
       q('t3-sub', 'compute', '7 205 − 2 638 = ?', '7,205 − 2,638 = ?', [
         o('4 567', '4,567', 'Đúng rồi. Thử lại: 4 567 + 2 638 = 7 205.', 'Right. Check: 4,567 + 2,638 = 7,205.', true),
-        o('5 433', '5,433', 'Con lấy số lớn trừ số bé ở mỗi hàng (8 − 5, 3 − 0). Số trên nhỏ hơn thì phải lấy 1 ở hàng bên trái.', 'You took the smaller digit from the bigger in each place (8 − 5, 3 − 0). When the top digit is smaller, take 1 from the next place.'),
-        o('5 677', '5,677', 'Con mượn 1 ở hàng bên trái để trừ nhưng quên bớt 1 ở hàng đó.', 'You borrowed 1 from the next place but forgot to take it off there.')
-      ], 'Trừ từ phải sang trái. 15 − 8 = 7, rồi 10 − 1 − 3 = 6, rồi 12 − 1 − 6 = 5, rồi 7 − 1 − 2 = 4.', 'Right to left: 15 − 8 = 7, 10 − 1 − 3 = 6, 12 − 1 − 6 = 5, 7 − 1 − 2 = 4.'),
+        o('5 433', '5,433', 'Con lấy số lớn trừ số bé ở mỗi hàng (8 − 5, 3 − 0). Chữ số ở trên bé hơn thì phải lấy thêm 10 để trừ, rồi nhớ 1 sang hàng bên trái.', 'You took the smaller digit from the bigger in each place (8 − 5, 3 − 0). When the top digit is smaller, take 1 from the next place.'),
+        o('5 677', '5,677', 'Con lấy thêm 10 để trừ nhưng quên nhớ 1 sang hàng bên trái.', 'You took an extra 10 to subtract but forgot to carry 1 to the next place.')
+      ], '15 − 8 = 7, viết 7 nhớ 1. 3 thêm 1 là 4, 10 − 4 = 6, viết 6 nhớ 1. 6 thêm 1 là 7, 12 − 7 = 5, viết 5 nhớ 1. 2 thêm 1 là 3, 7 − 3 = 4.', 'Right to left: 15 − 8 = 7, carry 1; 10 − 4 = 6, carry 1; 12 − 7 = 5, carry 1; 7 − 3 = 4.'),
       q('t3-library', 'real-world', 'Thư viện có 4 500 quyển sách. Các bạn mượn đi 1 250 quyển. Thư viện còn lại bao nhiêu quyển?', 'A library has 4,500 books. Children borrow 1,250. How many books are left?', [
         o('3 250 quyển', '3,250 books', 'Đúng rồi. 4 500 − 1 250 = 3 250.', 'Right. 4,500 − 1,250 = 3,250.', true),
         o('5 750 quyển', '5,750 books', 'Con làm phép cộng. Sách bị mượn đi thì bớt đi, phải làm phép trừ.', 'You added. Books taken away means subtract.'),
-        o('3 350 quyển', '3,350 books', 'Ở hàng chục, 0 không trừ được 5, con lại lấy 5 − 0. Phải lấy 1 trăm: 10 − 5 = 5.', 'In the tens, 0 − 5 does not work, so you did 5 − 0. Take 1 hundred: 10 − 5 = 5.')
+        o('3 350 quyển', '3,350 books', 'Ở hàng chục, 0 không trừ được 5, con lại lấy 5 − 0. Phải lấy 10 − 5 = 5, viết 5 nhớ 1 sang hàng trăm.', 'In the tens, 0 − 5 does not work, so you did 5 − 0. Do 10 − 5 = 5 and carry 1 to the hundreds.')
       ], 'Số sách còn lại là 4 500 − 1 250 = 3 250 (quyển).', 'Books left: 4,500 − 1,250 = 3,250.'),
       q('t3-missing', 'compute', '? − 1 800 = 2 700. Số ở dấu ? là số nào?', '? − 1,800 = 2,700. What number is the question mark?', [
         o('4 500', '4,500', 'Đúng rồi. Số bị trừ = hiệu + số trừ = 2 700 + 1 800.', 'Right. The first number = 2,700 + 1,800.', true),

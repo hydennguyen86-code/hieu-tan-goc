@@ -1,8 +1,9 @@
 /* Thi thử học kỳ 2 trong app thật (file://). Hai hồ sơ GIẢ (lớp 3 và lớp 7) được tạo qua form; không dùng dữ liệu thật.
- *  1. Trang môn học: đề tháng 1 bị khóa khi chưa tới tháng (hôm nay là 12/2026), tháng 2–5 "đang soạn".
+ *  1. Trang môn học: đề tháng 1 và tháng 2 bị khóa khi chưa tới tháng (hôm nay là 12/2026), tháng 3–5 "đang soạn".
  *  2. "Đi tới" 15/1/2027 (đồng hồ của app được dời, thời gian vẫn chạy): đề mở, bé bấm Bắt đầu, làm hết đề
  *     (cố ý sai 2 câu), nộp, thấy điểm thang 10; câu sai vào "Lỗi hay sai"; Huy chương Vàng tăng.
  *  3. Lớp 7: một đề làm quá 45 phút -> kết quả ghi "quá giờ"; tự chấm phần tự luận làm điểm thay đổi.
+ *  4. Tháng 2 vẫn khóa vào 15/1; bố mẹ bật "Mở sớm" thì đề tháng 2 mở, bé làm hết hai đề tháng 2 và thấy điểm.
  *  Desktop 1280×800 và điện thoại 390×844: không lỗi console, không cuộn ngang.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/mock-exams.js
  * Ảnh chụp: $SHOTS (mặc định docs/screenshots, không đưa vào git).
@@ -102,8 +103,8 @@ async function takeExam(page, viewport, examId, opts) {
 (async () => {
   for (const viewport of ['desktop', 'phone']) {
     const shots = true;
-    for (const kid of [{ name: 'Be Thu Lop 3', grade: 3, exams: [['toan3', 'toan3-t1'], ['tnxh3', 'tnxh3-t1']] },
-                       { name: 'Be Thu Lop 7', grade: 7, exams: [['toan7', 'toan7-t1'], ['khtn7', 'khtn7-t1']] }]) {
+    for (const kid of [{ name: 'Be Thu Lop 3', grade: 3, exams: [['toan3', 'toan3-t1'], ['tnxh3', 'tnxh3-t1']], feb: [['toan3', 'toan3-t2'], ['tnxh3', 'tnxh3-t2']] },
+                       { name: 'Be Thu Lop 7', grade: 7, exams: [['toan7', 'toan7-t1'], ['khtn7', 'khtn7-t1']], feb: [['toan7', 'toan7-t2'], ['khtn7', 'khtn7-t2']] }]) {
       const { browser, page, errors } = await L.open({ viewport });
       await newLearner(page, kid.name, kid.grade);
       // 1. December 2026: January test locked, later months planned
@@ -112,12 +113,14 @@ async function takeExam(page, viewport, examId, opts) {
       await page.waitForSelector('[data-view="mock-list"]');
       check(await page.locator('[data-mock-month="1"][data-mock-status="locked"]').count() === 1, 'January is locked in December');
       check(/Mở từ ngày 1\/1\/2027/.test(await page.locator('[data-mock-month="1"]').innerText()), 'locked row tells the opening date');
-      check(await page.locator('.mock-row-planned').count() === 4, 'four months still being written');
+      check(await page.locator('.mock-row-planned').count() === 3, 'months 3–5 still being written');
+      check(await page.locator('[data-mock-month="2"][data-mock-status="locked"]').count() === 1, 'February is locked in December');
       if (shots) await L.shot(page, 'mock-subject-locked-' + kid.grade + '-' + viewport);
       // 2. January 15th 2027: open, take both tests of this grade
       await travel(page, JAN15);
       await page.waitForSelector('[data-mock-month="1"][data-mock-status="new"]');
       if (shots) await L.shot(page, 'mock-subject-open-' + kid.grade + '-' + viewport);
+      check(await page.locator('[data-mock-month="2"][data-mock-status="locked"]').count() === 1, 'February is still locked on January 15th');
       for (const [c, id] of kid.exams) {
         const n = await takeExam(page, viewport, id, { shots, overtime: id === 'khtn7-t1' ? 46 : 0 });
         console.log(viewport + ' ' + kid.name + ' ' + id + ': ' + n + ' questions answered, score shown');
@@ -142,8 +145,20 @@ async function takeExam(page, viewport, examId, opts) {
       await L.enterParent(page);
       await page.waitForSelector('[data-view="parent-insights"]');
       check(await page.locator('[data-act="mock-early"]').count() >= 1, 'parent can open tests early');
-      await page.locator('[data-act="mock-early"]').first().check();
-      check(await page.evaluate(() => window.KL.store.profiles().some((p) => p.mock && p.mock.early === true)), 'early switch is saved');
+      const kidId = await page.evaluate(() => { const st = window.KL.store, me = st.active(); return Object.keys(st.state.profiles).find((k) => st.state.profiles[k] === me); });
+      await page.locator('.parent-profile[data-profile="' + kidId + '"] [data-act="mock-early"]').check();
+      check(await page.evaluate(() => { const p = window.KL.store.active(); return !!(p.mock && p.mock.early === true); }), 'early switch is saved for this learner');
+      // 5. "Mở sớm" is on: the February tests open before February 1st; take both and see the score
+      for (const [c, id] of kid.feb) {
+        await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + c);
+        await page.waitForSelector('[data-mock-month="2"][data-mock-status="new"]');
+        if (shots && c === kid.feb[0][0]) await L.shot(page, 'mock-subject-early-' + kid.grade + '-' + viewport);
+        const n = await takeExam(page, viewport, id, { shots });
+        console.log(viewport + ' ' + kid.name + ' ' + id + ' (opened early): ' + n + ' questions answered, score shown');
+        await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + c);
+        await page.waitForSelector('[data-mock-month="2"][data-mock-status="done"] [data-mock-best]');
+      }
+      check(errors.length === 0, 'console errors after February: ' + errors.join(' | '));
       check(errors.length === 0, 'console errors: ' + errors.join(' | '));
       await browser.close();
     }
