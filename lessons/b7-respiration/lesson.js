@@ -1,0 +1,681 @@
+/* [Opus] b7-respiration - Hô hấp tế bào / Cellular respiration (KHTN 7, Bài 25–26; thực hành Bài 27).
+ * Content only; graph data lives in lessons/manifest.js. All text and figures are original.
+ * Facts from the SGK (OCR pages 112–118):
+ *   - Glucose + Oxygen -> Carbon dioxide + Nước + Năng lượng (ATP); happens in mitochondria (ti thể) of every living (eukaryotic) cell.
+ *   - Synthesis (quang hợp) and breakdown (hô hấp) are opposite but depend on each other.
+ *   - Burning fuel: energy all at once as heat, efficiency usually < 25 %; respiration: step by step, mostly kept as ATP, about 40 %.
+ *   - Factors: water (Bảng 26.1, rice/wheat grains: 11–12 % water = 1,5 mg CO2 per kg per hour; 14–15 % = 4 to 5 times; 30–35 % = thousands
+ *     of times), O2 (plants: below 5 % respiration falls), CO2 (3 % to 5 % already inhibits), temperature (too high or too low; people above 40 °C).
+ *   - Storage: keep respiration at a minimum (too strong: nutrients and mass lost; stopped: cells die). Dry (grains 13 % to 16 % water),
+ *     cold (potato 4 °C, cabbage 1 °C, orange 6 °C), high CO2 (sealed stores). Fresh produce at or below 0 °C is not advised.
+ *   - Practical: sprouting seeds in a bell jar turn limewater cloudy (CO2); seeds soaked in warm water about 40 °C.
+ * Pictures that count things (tests can count classes):
+ *   picCell: 1 mitochondrion, chips glucose, o2 in; co2, water, atp out.   picEquation: 5 chips (2 in, 3 out).
+ *   picCycle: chips co2, water, glucose, o2 in each row + 1 atp.   picGas: 2 O2 molecules (low O2 jar), 6 CO2 molecules (high CO2 jar).
+ *   picWater: bars 20 px (x1) and 90 px (x4.5) to scale; third bar broken.   picFreeze: 6 ice crystals in the frozen cell.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, T = KL.svg.t;
+  var M = KL.widgets['b7-respiration/resp-lab'].model, D = M.draw;
+  var INK = '#1e293b', MUTED = '#64748b', GREEN = '#15803d', ORANGE = '#c2410c', BLUE = '#1d4ed8', RED = '#dc2626', TEAL = '#0f766e', PURPLE = '#7c3aed';
+
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
+  function pic(inner, h, bg) { return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="' + (bg || '#f8fafc') + '"/>' + inner + '</svg>'; }
+  function rect(x, y, w, h, fill, stroke, rx, sw) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 6 : rx) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2.5) + '"' : '') + '/>';
+  }
+  function line(x1, y1, x2, y2, color, w, dash) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 3) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>';
+  }
+  function plus(x, y, size) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 20) + '" font-weight="800" fill="' + INK + '">+</text>'; }
+  var A = D.arrow, chip = D.chip;
+
+  /* a plant in a pot: stem at x, pot bottom at yb */
+  function plant(x, yb) {
+    var s = '<path d="M' + (x - 26) + ',' + (yb - 36) + ' L' + (x + 26) + ',' + (yb - 36) + ' L' + (x + 20) + ',' + yb + ' L' + (x - 20) + ',' + yb + ' Z" fill="#c2410c" stroke="#7c2d12" stroke-width="2.5"/>';
+    s += rect(x - 30, yb - 44, 60, 10, '#ea580c', '#7c2d12', 3, 2);
+    s += line(x, yb - 44, x, yb - 128, GREEN, 5);
+    [[x - 24, yb - 82, -30], [x + 24, yb - 100, 30], [x - 18, yb - 120, -40], [x + 16, yb - 140, 35]].forEach(function (l) {
+      s += '<ellipse cx="' + l[0] + '" cy="' + l[1] + '" rx="22" ry="10" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2.5" transform="rotate(' + l[2] + ' ' + l[0] + ' ' + l[1] + ')"/>';
+    });
+    return s;
+  }
+  /* a small cell: rounded box with a nucleus and one mitochondrion */
+  function miniCell(cx, cy, w, h) {
+    return rect(cx - w / 2, cy - h / 2, w, h, '#f0fdfa', TEAL, Math.min(w, h) / 3, 2.5) +
+      '<circle cx="' + (cx - w / 4) + '" cy="' + (cy - 2) + '" r="' + Math.round(h / 6) + '" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2"/>' + D.mito(cx + w / 8, cy + 2, w / 2.4, h / 3);
+  }
+
+  /* ---------- figures ---------- */
+  /* Hook: sprouting mung beans and a cup of limewater under a bell jar, before waiting */
+  var figHook = M.jarSvg({ contents: 'sprouting', hours: 0, light: 'on', question: true });
+
+  /* A1: inside a living cell: glucose and O2 go into the mitochondrion, CO2, water and ATP come out */
+  var picCell = pic(
+    T(200, 28, 'Bên trong một tế bào sống', 'Inside a living cell', { size: 18, weight: 800, fill: INK }) +
+    rect(118, 56, 166, 160, '#f0fdfa', TEAL, 44, 3) +
+    '<circle cx="160" cy="96" r="18" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+    D.mito(204, 172, 112, 52) +
+    T(226, 112, 'ti thể', 'mitochondrion', { size: 18, weight: 800, fill: ORANGE }) +
+    chip(56, 104, 'glucose', 16) + chip(56, 168, 'o2', 16) +
+    A(104, 110, 150, 148, ORANGE, 4) + A(80, 168, 146, 170, BLUE, 4) +
+    A(262, 160, 316, 96, '#475569', 4) + A(262, 172, 316, 150, '#0891b2', 4) + A(258, 186, 316, 204, '#ca8a04', 4) +
+    chip(350, 88, 'co2', 16) + chip(350, 148, 'water', 16) + chip(350, 208, 'atp', 16), 236);
+
+  /* A2: the word equation, chips first, then the words of the SGK */
+  var picEquation = pic(
+    T(200, 30, 'Phương trình hô hấp tế bào', 'The equation of cell respiration', { size: 18, weight: 800, fill: INK }) +
+    chip(52, 88, 'glucose', 15) + plus(104, 95) + chip(132, 88, 'o2', 15) + A(156, 88, 196, 88, INK, 4) +
+    chip(222, 88, 'co2', 15) + plus(254, 95) + chip(283, 88, 'water', 15) + plus(315, 95) + chip(346, 88, 'atp', 15) +
+    T(200, 146, 'Glucose + Oxygen →', 'Glucose + Oxygen →', { size: 18, weight: 800, fill: ORANGE }) +
+    T(200, 180, 'Carbon dioxide + Nước + Năng lượng (ATP)', 'Carbon dioxide + Water + Energy (ATP)', { size: 17, weight: 800, fill: TEAL }) +
+    T(200, 232, 'Nơi diễn ra: ti thể', 'Where: in mitochondria', { size: 16, weight: 700, fill: MUTED }), 256);
+
+  /* A3: where glucose comes from: plants make it by photosynthesis, animals get it from digested food */
+  var bowl = '<path d="M262,84 L338,84 Q334,118 300,120 Q266,118 262,84 Z" fill="#60a5fa" stroke="#1e40af" stroke-width="2.5"/>' +
+    '<path d="M266,84 Q300,56 334,84 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>' +
+    line(320, 66, 348, 90, '#92400e', 4) + line(330, 62, 354, 88, '#92400e', 4);
+  var picSource = pic(
+    T(100, 28, 'Thực vật', 'Plants', { size: 18, weight: 800, fill: GREEN }) + T(300, 28, 'Người, động vật', 'People, animals', { size: 18, weight: 800, fill: BLUE }) +
+    line(200, 18, 200, 150, '#cbd5e1', 2, '6 5') +
+    D.sun(46, 78, 12) + '<ellipse cx="112" cy="90" rx="40" ry="18" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2.5" transform="rotate(-20 112 90)"/>' +
+    '<path d="M78,104 L146,76" stroke="' + GREEN + '" stroke-width="2.5"/>' + bowl +
+    T(100, 140, 'quang hợp', 'photosynthesis', { size: 17, weight: 800, fill: GREEN }) + T(300, 140, 'thức ăn tiêu hoá', 'digested food', { size: 17, weight: 800, fill: BLUE }) +
+    chip(100, 184, 'glucose', 16) + chip(300, 184, 'glucose', 16) +
+    A(130, 198, 166, 220, ORANGE, 4) + A(270, 198, 234, 220, ORANGE, 4) +
+    miniCell(200, 232, 70, 40), 262);
+
+  /* A4: what ATP is used for: growing, moving, reproducing (a cell dividing) */
+  function runner(x, y) {
+    return '<circle cx="' + x + '" cy="' + (y - 30) + '" r="9" fill="#fcd9bd" stroke="#c2410c" stroke-width="2"/>' +
+      line(x, y - 20, x - 4, y + 6, BLUE, 6) + line(x - 2, y - 14, x + 16, y - 6, BLUE, 4) + line(x - 2, y - 14, x - 18, y - 2, BLUE, 4) +
+      line(x - 4, y + 6, x + 12, y + 24, '#1e3a8a', 5) + line(x - 4, y + 6, x - 20, y + 20, '#1e3a8a', 5);
+  }
+  var picATP = pic(
+    T(200, 28, 'ATP dùng vào việc gì?', 'What is ATP used for?', { size: 18, weight: 800, fill: INK }) +
+    chip(200, 76, 'atp', 20) + A(176, 92, 84, 124, '#ca8a04', 4) + A(200, 96, 200, 114, '#ca8a04', 4) + A(224, 92, 316, 124, '#ca8a04', 4) +
+    /* seedling growing */
+    line(40, 186, 100, 186, '#92400e', 4) + line(70, 186, 70, 146, GREEN, 4) +
+    '<ellipse cx="58" cy="146" rx="12" ry="6" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2" transform="rotate(-25 58 146)"/>' +
+    '<ellipse cx="82" cy="140" rx="12" ry="6" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2" transform="rotate(25 82 140)"/>' +
+    A(104, 178, 104, 140, GREEN, 3) +
+    runner(200, 160) +
+    /* one cell dividing into two */
+    '<circle cx="314" cy="160" r="22" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2.5"/><circle cx="346" cy="160" r="22" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2.5"/>' +
+    '<circle cx="312" cy="160" r="7" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2"/><circle cx="348" cy="160" r="7" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2"/>' +
+    T(70, 218, 'lớn lên', 'growing', { size: 17, weight: 800, fill: INK }) + T(200, 218, 'vận động', 'moving', { size: 17, weight: 800, fill: INK }) +
+    T(330, 218, 'sinh sản', 'reproducing', { size: 17, weight: 800, fill: INK }), 244);
+
+  /* B1, B2: one plant by day and by night. Photosynthesis arrows (green, thick) on the left, respiration (orange, thin) on the right. */
+  function dayNight(day) {
+    var s = T(200, 28, day ? 'Ban ngày' : 'Ban đêm', day ? 'Daytime' : 'At night', { size: 19, weight: 800, fill: INK });
+    s += day ? D.sun(40, 40, 15) : D.moon(40, 40, 15, '#cbd5e1');
+    s += plant(200, 228);
+    if (day) {
+      s += chip(64, 96, 'co2', 16) + A(92, 100, 168, 124, GREEN, 7) + A(168, 150, 92, 168, GREEN, 7) + chip(64, 172, 'o2', 16);
+      s += T(64, 214, 'quang hợp', 'photosynthesis', { size: 17, weight: 800, fill: GREEN });
+    } else {
+      s += T(64, 128, 'không', 'no', { size: 17, weight: 800, fill: MUTED }) + T(64, 166, 'quang hợp', 'photosynthesis', { size: 17, weight: 800, fill: MUTED });
+    }
+    s += chip(336, 96, 'o2', 16) + A(312, 100, 236, 118, ORANGE, 3.5) + A(234, 146, 306, 168, ORANGE, 3.5) + chip(336, 172, 'co2', 16);
+    s += T(336, 214, 'hô hấp', 'respiration', { size: 17, weight: 800, fill: ORANGE });
+    return pic(s, 246, day ? '#fefce8' : '#cbd5e1');
+  }
+  var picDay = dayNight(true), picNight = dayNight(false);
+
+  /* B3: roots respire too: loose soil has air (O2) in its gaps, flooded soil has water instead */
+  function soil(x0, flooded) {
+    var s = rect(x0, 70, 176, 128, '#a16207', '#78350f', 8, 2.5);
+    if (flooded) s += rect(x0, 54, 176, 22, '#7dd3fc', '#0369a1', 4, 2);
+    s += line(x0 + 88, 30, x0 + 88, 70, GREEN, 4) + '<ellipse cx="' + (x0 + 74) + '" cy="40" rx="14" ry="6" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2"/>' +
+      '<ellipse cx="' + (x0 + 102) + '" cy="34" rx="14" ry="6" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2"/>';
+    var gaps = [[x0 + 34, 100], [x0 + 140, 104], [x0 + 46, 162], [x0 + 136, 164]];
+    gaps.forEach(function (g) {
+      s += '<ellipse cx="' + g[0] + '" cy="' + g[1] + '" rx="24" ry="15" fill="' + (flooded ? '#7dd3fc' : '#fef9c3') + '" stroke="' + (flooded ? '#0369a1' : '#a16207') + '" stroke-width="2"/>';
+      if (!flooded) s += D.o2Mol(g[0], g[1]);
+    });
+    s += '<path d="M' + (x0 + 88) + ',70 C' + (x0 + 86) + ',110 ' + (x0 + 70) + ',140 ' + (x0 + 62) + ',186 M' + (x0 + 88) + ',90 C' + (x0 + 100) + ',120 ' + (x0 + 112) + ',150 ' + (x0 + 112) + ',186 M' + (x0 + 80) + ',120 L' + (x0 + 56) + ',128" fill="none" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/>';
+    return s;
+  }
+  var picRoot = pic(
+    soil(16, false) + soil(208, true) +
+    T(104, 222, 'tơi xốp: rễ đủ O₂', 'loose: roots get O₂', { size: 16, weight: 800, fill: GREEN }) +
+    T(296, 222, 'ngập úng: rễ thiếu O₂', 'flooded: roots lack O₂', { size: 16, weight: 800, fill: RED }), 252);
+
+  /* C1: two lanes: photosynthesis left to right (stores energy), respiration right to left (releases energy as ATP) */
+  function lane(y) {
+    return chip(36, y, 'co2', 16) + plus(74, y + 7) + chip(112, y, 'water', 16) + chip(290, y, 'glucose', 16) + plus(345, y + 7) + chip(375, y, 'o2', 16);
+  }
+  var picCycle = pic(
+    D.sun(189, 28, 10) + lane(64) + A(144, 64, 240, 64, GREEN, 5) +
+    T(189, 96, 'Quang hợp: tích năng lượng', 'Photosynthesis: stores energy', { size: 16, weight: 800, fill: GREEN }) +
+    T(189, 144, 'Hô hấp: giải phóng năng lượng', 'Respiration: releases energy', { size: 16, weight: 800, fill: ORANGE }) +
+    lane(182) + A(240, 182, 144, 182, ORANGE, 5) + A(189, 188, 189, 212, '#ca8a04', 3.5) + chip(189, 230, 'atp', 16), 256);
+
+  /* C2: burning fuel (all heat at once) vs cell respiration (step by step, kept as ATP) */
+  var stairs = '', coins = '';
+  for (var k = 0; k < 4; k++) {
+    var sx = 226 + k * 38, sy = 92 + k * 22;
+    stairs += rect(sx, sy, 38, 182 - sy, '#e0f2fe', '#0369a1', 0, 2);
+    coins += '<circle class="coin" cx="' + (sx + 19) + '" cy="' + (sy - 12) + '" r="9" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>';
+  }
+  var heat = '';
+  [[52, 110], [158, 110], [44, 150], [166, 150]].forEach(function (h) { heat += '<path d="M' + h[0] + ',' + h[1] + ' q6,-8 0,-16 t0,-16" fill="none" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>'; });
+  var picBurn = pic(
+    T(104, 28, 'Đốt nhiên liệu', 'Burning fuel', { size: 17, weight: 800, fill: RED }) + T(300, 28, 'Hô hấp tế bào', 'Cell respiration', { size: 17, weight: 800, fill: TEAL }) +
+    line(200, 16, 200, 250, '#cbd5e1', 2, '6 5') +
+    rect(70, 170, 70, 12, '#92400e', '#78350f', 4, 2) + D.flame(105, 170, 2.4) + heat +
+    stairs + '<circle cx="214" cy="74" r="10" fill="#fdba74" stroke="#c2410c" stroke-width="2.5"/>' + coins +
+    T(104, 208, 'toả nhiệt ồ ạt', 'all heat, all at once', { size: 16, weight: 800, fill: INK }) +
+    T(104, 246, 'hiệu suất < 25%', 'efficiency < 25%', { size: 16, weight: 800, fill: RED }) +
+    T(300, 208, 'từng bước, ra ATP', 'step by step, into ATP', { size: 16, weight: 800, fill: INK }) +
+    T(300, 246, 'hiệu suất khoảng 40%', 'efficiency about 40%', { size: 16, weight: 800, fill: TEAL }), 272);
+
+  /* D1: water in rice grains (SGK table): 11–12 % = x1, 14–15 % = x4 to 5, 30–35 % = thousands of times. Bars 20 px per "x1". */
+  var picWater = pic(
+    T(200, 28, 'Nước trong hạt lúa và hô hấp', 'Water in rice grains and respiration', { size: 17, weight: 800, fill: INK }) +
+    T(54, 86, '11–12%', '11–12%', { size: 18, weight: 800, fill: '#0369a1' }) +
+    '<rect class="bar" data-times="1" x="104" y="72" width="20" height="20" rx="4" fill="' + ORANGE + '"/>' +
+    T(134, 86, '1,5 mg CO₂/kg/giờ', '1.5 mg CO₂/kg/h', { size: 16, weight: 700, fill: INK, anchor: 'start' }) +
+    T(54, 146, '14–15%', '14–15%', { size: 18, weight: 800, fill: '#0369a1' }) +
+    '<rect class="bar" data-times="4.5" x="104" y="132" width="90" height="20" rx="4" fill="' + ORANGE + '"/>' +
+    T(204, 146, 'gấp 4–5 lần', '4–5 times', { size: 16, weight: 800, fill: INK, anchor: 'start' }) +
+    T(54, 206, '30–35%', '30–35%', { size: 18, weight: 800, fill: '#0369a1' }) +
+    '<rect class="bar bar-broken" x="104" y="192" width="276" height="20" rx="4" fill="' + RED + '"/>' +
+    '<path d="M236,188 l8,8 l-8,8 l8,8 l-8,8" fill="none" stroke="#f8fafc" stroke-width="5"/>' +
+    T(242, 238, 'gấp hàng nghìn lần', 'thousands of times', { size: 16, weight: 800, fill: RED }), 266);
+
+  /* D2: respiration rate against temperature, qualitative: slow when cold, faster when warm, falls when too hot */
+  var picTemp = pic(
+    T(200, 26, 'Nhiệt độ và hô hấp', 'Temperature and respiration', { size: 18, weight: 800, fill: INK }) +
+    A(56, 196, 56, 58, INK, 3) + A(56, 196, 378, 196, INK, 3) +
+    T(66, 74, 'tốc độ hô hấp', 'respiration rate', { size: 16, weight: 700, fill: MUTED, anchor: 'start' }) +
+    '<path d="M64,188 C130,180 190,150 236,112 C262,90 282,84 292,88 C312,98 322,140 340,190" fill="none" stroke="' + ORANGE + '" stroke-width="5" stroke-linecap="round"/>' +
+    T(100, 222, 'lạnh: chậm', 'cold: slow', { size: 16, weight: 800, fill: BLUE }) +
+    T(236, 222, 'ấm: nhanh', 'warm: fast', { size: 16, weight: 800, fill: ORANGE }) +
+    T(340, 222, 'quá nóng', 'too hot', { size: 16, weight: 800, fill: RED }), 248);
+
+  /* D3: O2 below 5 % slows respiration; CO2 at 3 % to 5 % holds it back. Two jars with a potato in each. */
+  function jar(x0, inner) {
+    return rect(x0 + 8, 62, 120, 10, '#94a3b8', '#475569', 3, 2) + rect(x0, 70, 136, 100, '#e0f2fe', '#475569', 14, 3) + D.potato(x0 + 68, 142, 0.7) + inner;
+  }
+  var picGas = pic(
+    T(100, 30, 'O₂ dưới 5%', 'O₂ below 5%', { size: 18, weight: 800, fill: BLUE }) +
+    T(300, 30, 'CO₂ từ 3% đến 5%', 'CO₂ from 3% to 5%', { size: 18, weight: 800, fill: '#334155' }) +
+    jar(32, D.o2Mol(64, 96) + D.o2Mol(140, 104)) +
+    jar(232, D.co2Mol(262, 90) + D.co2Mol(308, 86) + D.co2Mol(350, 94) + D.co2Mol(268, 116) + D.co2Mol(342, 120) + D.co2Mol(304, 110)) +
+    A(40, 188, 40, 214, RED, 4) + T(108, 206, 'hô hấp giảm', 'respiration slows', { size: 17, weight: 800, fill: RED }) +
+    A(226, 188, 226, 214, RED, 4) + T(314, 206, 'hô hấp bị ức chế', 'respiration held back', { size: 17, weight: 800, fill: RED }), 238);
+
+  /* E1: keep respiration at the minimum: stopped = cells die, too strong = nutrients and mass lost */
+  var picGauge = pic(
+    T(200, 26, 'Hô hấp của nông sản khi cất giữ', 'Respiration of stored produce', { size: 17, weight: 800, fill: INK }) +
+    D.potato(65, 74, 0.6, false, '#78716c') + D.potato(170, 74, 0.6, false) + D.potato(305, 74, 0.6, true) +
+    rect(20, 100, 90, 26, '#fecaca', RED, 0, 2) + rect(110, 100, 120, 26, '#bbf7d0', GREEN, 0, 2) + rect(230, 100, 150, 26, '#fed7aa', ORANGE, 0, 2) +
+    '<path d="M170,132 L160,146 L180,146 Z" fill="' + GREEN + '"/>' +
+    T(65, 166, 'ngừng', 'stopped', { size: 17, weight: 800, fill: RED }) +
+    T(170, 166, 'tối thiểu', 'minimum', { size: 17, weight: 800, fill: GREEN }) +
+    T(305, 166, 'quá mạnh', 'too strong', { size: 17, weight: 800, fill: ORANGE }) +
+    T(65, 208, 'tế bào chết', 'cells die', { size: 16, weight: 700, fill: INK }) +
+    T(170, 208, 'giữ lâu nhất', 'keeps longest', { size: 16, weight: 700, fill: INK }) +
+    T(305, 208, 'hao chất, sụt cân', 'loses food, mass', { size: 16, weight: 700, fill: INK }), 236);
+
+  /* E2: three ways to store produce (SGK): dry, cold, high CO2 */
+  var fridge = rect(166, 60, 68, 104, '#f1f5f9', '#475569', 8, 2.5) + line(166, 96, 234, 96, '#475569', 2.5) + line(222, 70, 222, 88, '#475569', 3) + line(222, 106, 222, 128, '#475569', 3) +
+    D.potato(200, 140, 0.45) + D.ice(186, 78, 7);
+  var store = '<path d="M290,104 L328,72 L366,104 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>' + rect(294, 104, 68, 60, '#e2e8f0', '#475569', 2, 2.5) +
+    rect(318, 130, 20, 34, '#94a3b8', '#475569', 2, 2) + D.co2Mol(312, 116) + D.co2Mol(346, 148);
+  var picMethods = pic(
+    T(68, 30, 'Bảo quản khô', 'Dry storage', { size: 16, weight: 800, fill: '#a16207' }) +
+    T(200, 30, 'Bảo quản lạnh', 'Cold storage', { size: 16, weight: 800, fill: BLUE }) +
+    T(332, 30, 'Nhiều CO₂', 'High CO₂', { size: 16, weight: 800, fill: '#334155' }) +
+    D.sun(30, 74, 10) + D.rice(72, 130, 0.75) + fridge + store +
+    line(134, 20, 134, 250, '#cbd5e1', 2, '6 5') + line(266, 20, 266, 250, '#cbd5e1', 2, '6 5') +
+    T(68, 194, 'hạt', 'grains', { size: 16, weight: 800, fill: INK }) + T(68, 232, '13–16% nước', '13–16% water', { size: 16, weight: 800, fill: '#0369a1' }) +
+    T(200, 194, 'rau, củ, quả', 'fruit and veg', { size: 16, weight: 800, fill: INK }) + T(200, 232, 'khoai tây 4 °C', 'potatoes 4 °C', { size: 16, weight: 800, fill: BLUE }) +
+    T(332, 194, 'kho kín', 'sealed store', { size: 16, weight: 800, fill: INK }) + T(332, 232, 'nhiều CO₂', 'lots of CO₂', { size: 16, weight: 800, fill: '#334155' }), 262);
+
+  /* E3: a cell in the fridge stays whole; in the freezer ice crystals tear it */
+  function plantCell(cx, frozen) {
+    var s = rect(cx - 66, 60, 132, 104, frozen ? '#dbeafe' : '#dcfce7', frozen ? '#1d4ed8' : GREEN, 10, 4) + rect(cx - 58, 68, 116, 88, frozen ? '#bfdbfe' : '#f0fdf4', null, 6);
+    s += '<circle cx="' + (cx - 30) + '" cy="96" r="13" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2"/>';
+    if (frozen) {
+      [[cx + 10, 88], [cx + 40, 108], [cx - 20, 134], [cx + 22, 138], [cx - 44, 124], [cx + 44, 76]].forEach(function (p) { s += D.ice(p[0], p[1], 11); });
+      s += '<path d="M' + (cx + 66) + ',90 l-10,8 l8,6 l-8,8 M' + (cx - 66) + ',140 l10,-6 l-8,-8 l10,-6 M' + (cx - 10) + ',164 l6,-10 l6,8 l6,-10" fill="none" stroke="' + RED + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    } else {
+      [[cx + 14, 92], [cx + 30, 128], [cx - 12, 134]].forEach(function (p) { s += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="12" ry="7" fill="#4ade80" stroke="' + GREEN + '" stroke-width="1.5"/>'; });
+    }
+    return s;
+  }
+  var picFreeze = pic(
+    T(100, 30, 'Ngăn mát 4 °C', 'Fridge 4 °C', { size: 17, weight: 800, fill: GREEN }) + T(300, 30, 'Ngăn đá −18 °C', 'Freezer −18 °C', { size: 17, weight: 800, fill: BLUE }) +
+    plantCell(100, false) + plantCell(300, true) +
+    T(100, 196, 'tế bào nguyên vẹn', 'cells stay whole', { size: 16, weight: 800, fill: GREEN }) +
+    T(300, 196, 'đá làm rách tế bào', 'ice tears the cells', { size: 16, weight: 800, fill: RED }), 226);
+
+  /* Summary map: the whole lesson in one picture */
+  var figMap = (function () {
+    function cell(x, y, w, h, inner, vi, en, stroke) {
+      return rect(x, y, w, h, '#ffffff', stroke, 16, 3) + inner + T(x + w / 2, y + h - 32, vi, en, { size: 16, weight: 800, fill: INK });
+    }
+    var s = '<svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="640" fill="#f8fafc"/>' +
+      '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,110 L100,130"/><path d="M200,110 L300,130"/><path d="M200,110 L200,486"/></g>';
+    /* 1: in mitochondria of every living cell */
+    s += cell(8, 130, 184, 166, miniCell(100, 184, 120, 66), 'Ti thể, mọi tế bào', 'Mitochondria, every cell', ORANGE);
+    /* 2: day and night */
+    s += cell(208, 130, 184, 166, D.sun(262, 184, 16) + D.moon(338, 184, 18, '#ffffff'), 'Cả ngày lẫn đêm', 'Day and night', TEAL);
+    /* 3: opposite of photosynthesis */
+    s += cell(8, 310, 184, 166, A(46, 352, 154, 352, GREEN, 5) + A(154, 392, 46, 392, ORANGE, 5) + D.sun(100, 336, 7) + chip(100, 412, 'atp', 15),
+      'Ngược quang hợp', 'Photosynthesis reversed', GREEN);
+    /* 4: four factors */
+    s += cell(208, 310, 184, 166, D.thermometer(240, 336, 384, 10).replace(/<text[\s\S]*?<\/text>/, '') +
+      '<path d="M290,338 C300,352 306,360 306,370 A16,16 0 0 1 274,370 C274,360 280,352 290,338 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.5"/>' +
+      chip(340, 350, 'o2', 15) + chip(340, 392, 'co2', 15), '4 yếu tố ảnh hưởng', '4 factors', BLUE);
+    /* 5: storage */
+    s += cell(8, 490, 384, 142, D.rice(90, 546, 0.6) + rect(176, 510, 48, 66, '#f1f5f9', '#475569', 6, 2.5) + line(176, 532, 224, 532, '#475569', 2) + D.ice(200, 520, 6) +
+      D.co2Mol(300, 534) + D.co2Mol(330, 556) + D.co2Mol(300, 564), 'Bảo quản: khô, lạnh, CO₂ cao', 'Storing: dry, cold, high CO₂', '#a16207');
+    s += rect(30, 10, 340, 100, '#ffedd5', ORANGE, 18, 3) +
+      T(200, 44, 'HÔ HẤP TẾ BÀO', 'CELL RESPIRATION', { size: 22, weight: 800, fill: '#9a3412' }) +
+      T(200, 96, 'Glucose + O₂ → CO₂ + H₂O + ATP', 'Glucose + O₂ → CO₂ + H₂O + ATP', { size: 18, weight: 800, fill: INK });
+    return s + '</svg>';
+  })();
+
+  KL.registerLesson({
+    id: 'b7-respiration',
+    version: 1,
+    minutes: 35,
+    summary: q('Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?',
+      'Sprouting beans in a closed box turn limewater cloudy. Do plants also "breathe out" carbon dioxide? Where does every living cell get its energy?'),
+
+    terms: [
+      { vi: 'hô hấp tế bào', en: 'cellular respiration', note: q('quá trình phân giải chất hữu cơ (chủ yếu là glucose) thành carbon dioxide và nước, giải phóng năng lượng', 'breaking down food (mainly glucose) into carbon dioxide and water, releasing energy') },
+      { vi: 'ti thể', en: 'mitochondrion (plural: mitochondria)', note: q('bào quan trong tế bào, nơi diễn ra hô hấp tế bào', 'the part of a cell where cellular respiration happens') },
+      { vi: 'glucose', en: 'glucose', note: q('một loại đường, nguyên liệu chính của hô hấp tế bào', 'a sugar; the main fuel of cellular respiration') },
+      { vi: 'năng lượng ATP', en: 'ATP energy', note: q('dạng năng lượng tế bào dùng được ngay cho các hoạt động sống', 'the form of energy a cell can use straight away') },
+      { vi: 'phân giải', en: 'breakdown', note: q('tách chất lớn thành chất nhỏ hơn', 'splitting a big substance into smaller ones') },
+      { vi: 'tổng hợp', en: 'synthesis (building up)', note: q('tạo chất lớn từ chất nhỏ, như quang hợp tạo glucose', 'making a big substance from small ones, as photosynthesis makes glucose') },
+      { vi: 'cường độ hô hấp', en: 'respiration rate', note: q('hô hấp diễn ra mạnh hay yếu', 'how fast respiration goes') },
+      { vi: 'nước vôi trong', en: 'limewater', note: q('gặp carbon dioxide thì vẩn đục', 'turns cloudy with carbon dioxide') },
+      { vi: 'bảo quản nông sản', en: 'storing farm produce' },
+      { vi: 'ức chế', en: 'to hold back (inhibit)' }
+    ],
+
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hô hấp tế bào (KHTN 7)', 'Cellular respiration (Science 7, Vietnamese)'),
+        url: search('hô hấp tế bào KHTN 7 kết nối tri thức') },
+      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Thí nghiệm hạt nảy mầm và nước vôi trong', 'Sprouting seeds and limewater experiment (Vietnamese)'),
+        url: search('thí nghiệm hô hấp ở thực vật hạt nảy mầm nước vôi trong') },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Hô hấp tế bào cho học sinh (tiếng Anh)', 'Cellular respiration for students (English)'),
+        url: search('cellular respiration explained for kids') },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Ti thể, “nhà máy năng lượng” của tế bào (tiếng Anh)', 'Mitochondria, the powerhouse of the cell (English)'),
+        url: search('mitochondria powerhouse of the cell for kids') }
+    ],
+
+    steps: {
+      /* 1 ---------------------------------------------------------------- */
+      hook: {
+        scenario: q('Con ngâm một nắm hạt đậu xanh cho nảy mầm, rồi đặt đĩa hạt vào một chuông thuỷ tinh kín cùng một cốc nước vôi trong. Nước vôi trong gặp khí carbon dioxide sẽ vẩn đục.',
+          'You soak some mung beans until they sprout, then put the dish of seeds under a closed glass bell jar with a cup of limewater. Limewater turns cloudy when it meets carbon dioxide.'),
+        figure: { svg: figHook,
+          alt: q('Chuông thuỷ tinh đặt trên đế. Bên trong có đĩa hạt đậu xanh đang nảy mầm và một cốc nước vôi trong, trên cốc có dấu hỏi.',
+            'A glass bell jar on a base. Inside are a dish of sprouting mung beans and a cup of limewater with a question mark above it.') },
+        prompt: q('Sau 1 giờ, cốc nước vôi trong sẽ thế nào?', 'After 1 hour, what will the limewater look like?'),
+        options: [
+          { text: q('Vẫn trong, vì hạt chưa có lá nên chưa thở', 'Still clear: seeds have no leaves, so they do not breathe') },
+          { text: q('Vẩn đục, vì hạt đang sống thải ra carbon dioxide', 'Cloudy: the living seeds give out carbon dioxide') },
+          { text: q('Vẫn trong, vì cây chỉ hút carbon dioxide vào', 'Still clear: plants only take carbon dioxide in') }
+        ],
+        answer: 1,
+        reveal: q('Nước vôi vẩn đục. Hạt đang nảy mầm là những tế bào sống. Chúng phân giải chất dự trữ để lấy năng lượng lớn lên, và thải ra carbon dioxide. Quá trình đó gọi là **hô hấp tế bào**, diễn ra ở mọi tế bào sống.',
+          'The limewater turns cloudy. Sprouting seeds are living cells. They break down their stored food to get energy to grow, and give out carbon dioxide. This is called **cellular respiration**, and it happens in every living cell.')
+      },
+
+      /* 2 ---------------------------------------------------------------- */
+      explore: {
+        intro: q('Thí nghiệm 1: chọn thứ đặt trong chuông thuỷ tinh, bật hoặc tắt đèn, rồi bấm “Chờ 1 giờ” và xem cốc nước vôi trong. Thí nghiệm 2: chọn nông sản, đổi nhiệt độ hoặc lượng nước trong hạt và khí trong kho. Các số trong kho là **đơn vị tương đối**, không phải số đo thật.',
+          'Experiment 1: choose what goes under the bell jar, switch the lamp on or off, press “Wait 1 hour” and watch the limewater. Experiment 2: choose a kind of produce, change the temperature or the water in the grains, and the air in the store. The store numbers are **relative units**, not real measurements.'),
+        widget: 'b7-respiration/resp-lab',
+        tasks: [
+          { id: 'sprout', auto: true, text: q('Đặt hạt đang nảy mầm vào chuông rồi chờ. Nước vôi thay đổi thế nào?', 'Put sprouting seeds under the jar and wait. How does the limewater change?') },
+          { id: 'control', auto: true, text: q('Thử hạt đã luộc chín, rồi thử chuông không có hạt. Vì sao nước vôi vẫn trong?', 'Try boiled seeds, then a jar with no seeds. Why does the limewater stay clear?') },
+          { id: 'dark', auto: true, text: q('Tắt đèn rồi làm lại với hạt đang nảy mầm. Trong tối, hạt có ngừng hô hấp không?', 'Switch the lamp off and repeat with sprouting seeds. Do the seeds stop respiring in the dark?') },
+          { id: 'freeze', auto: true, text: q('Ở kho nông sản, đặt rau cải bắp ở −18 °C. Chuyện gì xảy ra?', 'In the produce store, keep cabbage at −18 °C. What happens?') },
+          { id: 'best', auto: true, text: q('Tìm cách giữ rau cải bắp được lâu nhất.', 'Find the way to keep cabbage the longest.') }
+        ]
+      },
+
+      /* 3 ---------------------------------------------------------------- */
+      why: {
+        blocks: [
+          { type: 'text', text: q('Ở bước 2, chỉ hạt còn sống mới làm nước vôi vẩn đục, dù đèn bật hay tắt. Vậy bên trong mỗi tế bào sống đang diễn ra quá trình gì?',
+            'In step 2, only living seeds turned the limewater cloudy, with the lamp on or off. So what is going on inside every living cell?') },
+          { type: 'chain', title: q('Hô hấp tế bào là gì?', 'What is cellular respiration?'), items: [
+            { svg: picCell,
+              alt: q('Một tế bào có nhân và một ti thể. Glucose và O₂ đi vào ti thể. CO₂, H₂O và ATP đi ra.', 'A cell with a nucleus and one mitochondrion. Glucose and O₂ go into the mitochondrion. CO₂, H₂O and ATP come out.'),
+              text: q('Trong tế bào sống, **ti thể** dùng oxygen phân giải glucose thành carbon dioxide và nước, đồng thời tạo ra năng lượng.',
+                'In a living cell, **mitochondria** use oxygen to break glucose down into carbon dioxide and water, and release energy at the same time.') },
+            { svg: picEquation,
+              alt: q('Phương trình: Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP). Nơi diễn ra: ti thể.', 'The equation: Glucose + Oxygen → Carbon dioxide + Water + Energy (ATP). Where: in mitochondria.'),
+              text: q('Đó là **hô hấp tế bào**: Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP).',
+                'This is **cellular respiration**: Glucose + Oxygen → Carbon dioxide + Water + Energy (ATP).') },
+            { svg: picSource,
+              alt: q('Bên trái: lá cây dưới nắng quang hợp tạo ra glucose. Bên phải: bát cơm, thức ăn tiêu hoá cho ra glucose. Cả hai mũi tên đi tới một tế bào.', 'Left: a leaf in the sun makes glucose by photosynthesis. Right: a bowl of rice; digested food gives glucose. Both arrows go to a cell.'),
+              text: q('Ở thực vật, glucose do quang hợp tạo ra. Ở động vật, glucose lấy từ thức ăn đã tiêu hoá.',
+                'In plants, glucose is made by photosynthesis. In animals, glucose comes from digested food.') },
+            { svg: picATP,
+              alt: q('ATP ở giữa, ba mũi tên tới: cây non lớn lên, người đang chạy, một tế bào đang chia đôi.', 'ATP in the middle with three arrows to: a seedling growing, a person running, a cell splitting in two.'),
+              text: q('Năng lượng ATP dùng cho các hoạt động sống của tế bào: lớn lên, vận động, sinh sản.',
+                'ATP energy powers the life activities of the cell: growing, moving, reproducing.') }
+          ] },
+          { type: 'callout', kind: 'myth', text: q('**“Hô hấp tế bào chính là hít thở.”** Chưa đúng. Hít thở chỉ đưa oxygen vào cơ thể và đưa carbon dioxide ra ngoài. Còn hô hấp tế bào là quá trình phân giải glucose ở ti thể, bên trong từng tế bào.',
+            '**"Cellular respiration is just breathing."** Not quite. Breathing only brings oxygen into the body and takes carbon dioxide out. Cellular respiration is breaking down glucose in the mitochondria, inside each cell.') },
+          { type: 'check', question: { id: 'c-products', type: 'mcq',
+            prompt: q('Hô hấp tế bào tạo ra những chất nào?', 'What does cellular respiration produce?'),
+            options: [
+              { text: q('Glucose, oxygen và năng lượng ánh sáng', 'Glucose, oxygen and light energy'),
+                feedback: q('Glucose và oxygen là thứ hô hấp **dùng vào**, không phải thứ tạo ra. Con đang nhầm với sản phẩm của quang hợp.', 'Glucose and oxygen are what respiration **uses up**, not what it makes. You are thinking of the products of photosynthesis.') },
+              { text: q('Carbon dioxide, nước và năng lượng ATP', 'Carbon dioxide, water and ATP energy'), correct: true,
+                feedback: q('Đúng. Ti thể phân giải glucose nhờ oxygen, tạo ra carbon dioxide, nước và năng lượng ATP.', 'Right. Mitochondria break down glucose with oxygen, making carbon dioxide, water and ATP energy.') },
+              { text: q('Oxygen, nước và năng lượng ATP', 'Oxygen, water and ATP energy'),
+                feedback: q('Oxygen bị dùng hết trong hô hấp chứ không sinh ra. Chất khí thải ra là carbon dioxide, như trong chuông thuỷ tinh.', 'Oxygen is used up in respiration, not made. The gas given out is carbon dioxide, as in the bell jar.') }
+            ],
+            explain: q('Nguyên liệu: glucose, oxygen. Sản phẩm: carbon dioxide, nước, năng lượng (ATP).', 'In: glucose, oxygen. Out: carbon dioxide, water, energy (ATP).') } },
+          { type: 'chain', title: q('Cây hô hấp cả ngày lẫn đêm', 'Plants respire day and night'), items: [
+            { svg: picDay,
+              alt: q('Ban ngày, có mặt trời. Bên trái, mũi tên xanh đậm: CO₂ vào lá, O₂ ra (quang hợp). Bên phải, mũi tên cam mảnh: O₂ vào, CO₂ ra (hô hấp).', 'Daytime with the sun. Left, thick green arrows: CO₂ into the leaves, O₂ out (photosynthesis). Right, thin orange arrows: O₂ in, CO₂ out (respiration).'),
+              text: q('Ban ngày, lá vừa quang hợp vừa hô hấp. Quang hợp mạnh hơn nên cây thải ra nhiều oxygen hơn lượng lấy vào.',
+                'By day, leaves both photosynthesise and respire. Photosynthesis is stronger, so the plant gives out more oxygen than it takes in.') },
+            { svg: picNight,
+              alt: q('Ban đêm, có mặt trăng. Bên trái ghi không quang hợp. Bên phải vẫn có mũi tên cam: O₂ vào, CO₂ ra (hô hấp).', 'Night with the moon. Left: no photosynthesis. Right: the orange arrows are still there: O₂ in, CO₂ out (respiration).'),
+              text: q('Ban đêm không có ánh sáng nên cây ngừng quang hợp. Cây vẫn hô hấp: lấy oxygen vào, thải carbon dioxide ra.',
+                'At night there is no light, so photosynthesis stops. The plant still respires: oxygen in, carbon dioxide out.') },
+            { svg: picRoot,
+              alt: q('Hai khoảnh đất. Đất tơi xốp có khe khí chứa O₂ quanh rễ. Đất ngập úng có nước tràn mặt và lấp đầy các khe, rễ thiếu O₂.', 'Two patches of soil. Loose soil has air gaps with O₂ around the roots. Flooded soil has water on top and in every gap, so the roots lack O₂.'),
+              text: q('Rễ cũng hô hấp. Đất tơi xốp có nhiều khí oxygen cho rễ, còn đất ngập úng thì rễ thiếu oxygen.',
+                'Roots respire too. Loose soil holds plenty of oxygen for them; in flooded soil the roots lack oxygen.') }
+          ] },
+          { type: 'callout', kind: 'myth', text: q('**“Cây chỉ hô hấp vào ban đêm.”** Sai. Cây hô hấp cả ngày lẫn đêm, giống hạt trong chuông dù đèn bật hay tắt. Ban ngày quang hợp mạnh hơn nên ta chỉ thấy cây thải ra oxygen.',
+            '**"Plants only respire at night."** Wrong. Plants respire day and night, like the seeds in the jar with the lamp on or off. By day photosynthesis is stronger, so we only notice the oxygen coming out.') },
+          { type: 'chain', title: q('Hai quá trình ngược chiều', 'Two opposite processes'), items: [
+            { svg: picCycle,
+              alt: q('Hàng trên: CO₂ + H₂O, mũi tên xanh sang phải, ra Glucose + O₂ (quang hợp, tích năng lượng). Hàng dưới: Glucose + O₂, mũi tên cam sang trái, ra CO₂ + H₂O và ATP (hô hấp, giải phóng năng lượng).',
+                'Top row: CO₂ + H₂O, a green arrow to the right, giving Glucose + O₂ (photosynthesis, stores energy). Bottom row: Glucose + O₂, an orange arrow to the left, giving CO₂ + H₂O and ATP (respiration, releases energy).'),
+              text: q('Glucose và oxygen do quang hợp tạo ra lại là nguyên liệu của hô hấp. Hai quá trình ngược chiều nhưng phụ thuộc nhau.',
+                'The glucose and oxygen made by photosynthesis are what respiration uses. The two processes run in opposite directions but depend on each other.') },
+            { svg: picBurn,
+              alt: q('Bên trái: ngọn lửa lớn, nhiệt toả ra ồ ạt, hiệu suất dưới 25%. Bên phải: cầu thang 4 bậc, mỗi bậc một đồng ATP, hiệu suất khoảng 40%.', 'Left: a big flame, heat pouring out all at once, efficiency below 25%. Right: a staircase of 4 steps with one ATP coin on each, efficiency about 40%.'),
+              text: q('Đốt nhiên liệu toả năng lượng ồ ạt thành nhiệt. Hô hấp giải phóng từ từ, phần lớn tích vào ATP.',
+                'Burning fuel gives out its energy as heat all at once. Respiration releases it bit by bit, keeping most of it in ATP.') }
+          ] },
+          { type: 'check', question: { id: 'c-depend', type: 'mcq',
+            prompt: q('Vì sao nói quang hợp và hô hấp tế bào phụ thuộc lẫn nhau?', 'Why do we say photosynthesis and cellular respiration depend on each other?'),
+            options: [
+              { text: q('Cả hai đều chỉ xảy ra khi có ánh sáng', 'Both happen only when there is light'),
+                feedback: q('Hô hấp không cần ánh sáng: hạt trong chuông vẫn thải carbon dioxide khi tắt đèn.', 'Respiration does not need light: the seeds in the jar still gave out carbon dioxide with the lamp off.') },
+              { text: q('Chất do quá trình này tạo ra, quá trình kia dùng', 'What one process makes, the other uses'), correct: true,
+                feedback: q('Chính xác. Quang hợp tạo glucose và oxygen cho hô hấp; hô hấp trả lại carbon dioxide và nước cho quang hợp.', 'Exactly. Photosynthesis makes glucose and oxygen for respiration; respiration gives back carbon dioxide and water for photosynthesis.') },
+              { text: q('Cả hai đều diễn ra trong lục lạp của lá', 'Both take place in the chloroplasts of leaves'),
+                feedback: q('Quang hợp ở lục lạp, còn hô hấp ở ti thể. Hô hấp có cả ở tế bào rễ, hạt và động vật, nơi không có lục lạp.', 'Photosynthesis is in chloroplasts, respiration in mitochondria. Respiration also happens in roots, seeds and animals, which have no chloroplasts.') }
+            ],
+            explain: q('Hai quá trình ngược chiều: quang hợp tích năng lượng, hô hấp giải phóng năng lượng, và chất của bên này là nguyên liệu của bên kia.', 'Opposite directions: photosynthesis stores energy, respiration releases it, and each one\'s products are the other\'s raw materials.') } },
+          { type: 'chain', title: q('Điều gì làm hô hấp nhanh hay chậm?', 'What makes respiration faster or slower?'), items: [
+            { svg: picWater,
+              alt: q('Ba thanh ngang. Hạt lúa 11–12% nước: thanh ngắn, 1,5 mg CO₂ mỗi kg mỗi giờ. 14–15% nước: thanh dài gấp 4,5 lần. 30–35% nước: thanh rất dài, bị cắt, gấp hàng nghìn lần.', 'Three bars. Rice grains with 11–12% water: a short bar, 1.5 mg CO₂ per kg per hour. 14–15% water: a bar 4.5 times as long. 30–35% water: a very long, broken bar, thousands of times more.'),
+              text: q('Hạt lúa 14–15% nước hô hấp mạnh gấp 4–5 lần hạt 11–12% nước; hạt 30–35% nước thì gấp hàng nghìn lần.',
+                'Rice grains with 14–15% water respire 4–5 times faster than at 11–12%; at 30–35% water, thousands of times faster.') },
+            { svg: picTemp,
+              alt: q('Đồ thị: tốc độ hô hấp thấp khi lạnh, tăng dần khi ấm, rồi giảm mạnh khi quá nóng.', 'A graph: respiration rate is low when cold, rises as it gets warmer, then drops sharply when too hot.'),
+              text: q('Lạnh thì hô hấp chậm, ấm hơn thì mạnh hơn. Quá nóng, như thân nhiệt người trên 40 °C, hô hấp gặp khó khăn.',
+                'Cold slows respiration and warmth speeds it up. When it is too hot, as with a body temperature above 40 °C, respiration struggles.') },
+            { svg: picGas,
+              alt: q('Hai bình có củ khoai. Bình trái ít O₂ (dưới 5%): hô hấp giảm. Bình phải nhiều CO₂ (từ 3% đến 5%): hô hấp bị ức chế.', 'Two jars with a potato each. Left jar, little O₂ (below 5%): respiration slows. Right jar, lots of CO₂ (3% to 5%): respiration is held back.'),
+              text: q('Oxygen là nguyên liệu: dưới 5% thì hô hấp giảm. Carbon dioxide là sản phẩm: từ 3% đến 5% đã ức chế hô hấp.',
+                'Oxygen is a raw material: below 5%, respiration slows. Carbon dioxide is a product: at 3% to 5% it already holds respiration back.') }
+          ] },
+          { type: 'chain', title: q('Bảo quản nông sản', 'Storing farm produce'), items: [
+            { svg: picGauge,
+              alt: q('Thang tốc độ hô hấp ba vùng. Ngừng: tế bào chết, củ khoai sẫm màu. Tối thiểu: giữ lâu nhất, củ khoai tươi. Quá mạnh: hao chất, sụt cân, củ khoai nhăn và mọc mầm.', 'A respiration scale with three zones. Stopped: cells die, a dark potato. Minimum: keeps longest, a fresh potato. Too strong: loses food and mass, a wrinkled, sprouting potato.'),
+              text: q('Hô hấp mạnh làm nông sản hao chất, sụt cân. Ngừng thì tế bào chết, nông sản hỏng. Tốt nhất là mức tối thiểu.',
+                'Strong respiration makes produce lose food and weight. If it stops, the cells die and the produce rots. The minimum is best.') },
+            { svg: picMethods,
+              alt: q('Ba ô. Bảo quản khô: hạt phơi nắng, 13–16% nước. Bảo quản lạnh: tủ lạnh, khoai tây 4 °C. Nhiều CO₂: kho kín có nhiều phân tử CO₂.', 'Three boxes. Dry storage: grains dried in the sun, 13–16% water. Cold storage: a fridge, potatoes at 4 °C. High CO₂: a sealed store full of CO₂ molecules.'),
+              text: q('Hạt thì phơi, sấy khô; rau quả tươi thì để lạnh (khoai tây 4 °C, bắp cải 1 °C); kho kín thì tăng CO₂.',
+                'Grains are dried; fresh fruit and vegetables are kept cold (potatoes 4 °C, cabbage 1 °C); sealed stores get more CO₂.') },
+            { svg: picFreeze,
+              alt: q('Hai tế bào thực vật. Ngăn mát 4 °C: tế bào nguyên vẹn. Ngăn đá −18 °C: 6 tinh thể đá trong tế bào, thành tế bào bị rách.', 'Two plant cells. Fridge at 4 °C: the cell stays whole. Freezer at −18 °C: 6 ice crystals inside, the cell wall is torn.'),
+              text: q('Dưới 0 °C, nước trong tế bào rau quả đóng băng. Tinh thể đá làm rách tế bào nên rã đông ra rau nhũn.',
+                'Below 0 °C, the water in the cells of fruit and vegetables freezes. Ice crystals tear the cells, so they go mushy when thawed.') }
+          ] },
+          { type: 'callout', kind: 'myth', text: q('**“Rau quả để càng lạnh càng tốt, kể cả trong ngăn đá.”** Sai. Mỗi loại rau quả có một nhiệt độ bảo quản thích hợp. Dưới 0 °C, đá làm rách tế bào và rau quả hỏng.',
+            '**"The colder the better for fruit and vegetables, even in the freezer."** Wrong. Each kind has its own best storage temperature. Below 0 °C, ice tears the cells and the produce spoils.') },
+          { type: 'callout', kind: 'warning', text: q('Thí nghiệm hạt nảy mầm cần ngâm hạt trong nước ấm khoảng 40 °C: nhờ bố mẹ pha nước để tránh bỏng. Không vào kho kín có nhiều carbon dioxide: ở trong đó dễ bị thiếu oxygen, rất nguy hiểm.',
+            'The sprouting-seed experiment needs warm water at about 40 °C: ask a parent to make it so you do not get burnt. Never go into a sealed store full of carbon dioxide: you can run short of oxygen, which is very dangerous.') },
+          { type: 'callout', kind: 'model', text: q('Phương trình chữ chỉ là bản tóm tắt: trong tế bào, glucose được phân giải qua nhiều bước nhỏ. Các số trong kho nông sản ở bước 2 là đơn vị tương đối, không phải số đo thật.',
+            'The word equation is only a summary: in the cell, glucose is broken down in many small steps. The numbers in the produce store in step 2 are relative units, not real measurements.') },
+          { type: 'check', question: { id: 'c-peanuts', type: 'mcq',
+            prompt: q('Bà gửi một bao lạc vừa nhổ, hạt còn ướt. Muốn giữ hạt lạc được lâu, việc đầu tiên con nên làm là gì?', 'Grandma sends a bag of freshly pulled peanuts; the nuts are still wet. To keep them a long time, what should you do first?'),
+            options: [
+              { text: q('Phơi khô hạt rồi mới cất', 'Dry the nuts, then store them'), correct: true,
+                feedback: q('Đúng. Hạt khô ít nước nên hô hấp rất yếu, hạt ít hao chất và không nảy mầm, không mốc.', 'Right. Dry nuts have little water, so they respire very slowly, lose little food and do not sprout or go mouldy.') },
+              { text: q('Cho cả bao ướt vào ngăn đá', 'Put the whole wet bag in the freezer'),
+                feedback: q('Hạt ướt mà đông đá thì nước trong tế bào thành đá, làm hỏng hạt. Cách bảo quản hạt là phơi hoặc sấy khô.', 'Wet nuts that freeze turn the water in their cells to ice, which damages them. Grains and nuts are kept by drying.') },
+              { text: q('Tưới thêm nước cho hạt khỏi héo', 'Add water so the nuts do not shrivel'),
+                feedback: q('Thêm nước làm hạt hô hấp mạnh gấp nhiều lần, hạt nóng lên, nảy mầm và mốc nhanh hơn.', 'More water makes the nuts respire many times faster: they heat up, sprout and go mouldy sooner.') }
+            ],
+            explain: q('Bảo quản hạt bằng cách phơi hoặc sấy khô để hạ hô hấp xuống mức tối thiểu.', 'Grains and nuts are kept by drying them, which brings respiration down to a minimum.') } }
+        ]
+      },
+
+      /* 4 ---------------------------------------------------------------- */
+      summary: {
+        figure: { svg: figMap,
+          alt: q('Sơ đồ: HÔ HẤP TẾ BÀO, Glucose + O₂ → CO₂ + H₂O + ATP ở trên cùng. Năm ô: ở ti thể của mọi tế bào sống; cả ngày lẫn đêm (mặt trời và mặt trăng); ngược chiều quang hợp (hai mũi tên ngược nhau và ATP); yếu tố: nước, nhiệt độ, O₂, CO₂; bảo quản: khô, lạnh, CO₂ cao.',
+            'Diagram: CELL RESPIRATION, Glucose + O₂ → CO₂ + H₂O + ATP at the top. Five boxes: in the mitochondria of every living cell; day and night (sun and moon); opposite of photosynthesis (two opposite arrows and ATP); factors: water, temperature, O₂, CO₂; storing: dry, cold, high CO₂.'),
+          caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
+        keyPoints: [
+          { svg: picCell, alt: q('Ti thể nhận glucose và O₂, cho ra CO₂, H₂O và ATP.', 'The mitochondrion takes in glucose and O₂ and gives out CO₂, H₂O and ATP.'),
+            text: q('Ti thể dùng oxygen phân giải glucose, giải phóng năng lượng ATP.', 'Mitochondria use oxygen to break down glucose and release ATP energy.') },
+          { svg: picEquation, alt: q('Phương trình hô hấp tế bào.', 'The equation of cellular respiration.'),
+            text: q('Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP).', 'Glucose + Oxygen → Carbon dioxide + Water + Energy (ATP).') },
+          { svg: picNight, alt: q('Ban đêm cây vẫn lấy O₂ và thải CO₂.', 'At night the plant still takes in O₂ and gives out CO₂.'),
+            text: q('Mọi tế bào sống hô hấp cả ngày lẫn đêm, kể cả ở cây.', 'Every living cell respires day and night, plants included.') },
+          { svg: picCycle, alt: q('Quang hợp và hô hấp là hai chiều ngược nhau.', 'Photosynthesis and respiration run in opposite directions.'),
+            text: q('Quang hợp tích năng lượng, hô hấp giải phóng năng lượng.', 'Photosynthesis stores energy; respiration releases it.') },
+          { svg: picMethods, alt: q('Bảo quản khô, lạnh, nhiều CO₂.', 'Dry, cold and high-CO₂ storage.'),
+            text: q('Giữ hô hấp ở mức tối thiểu: phơi khô, để lạnh, tăng CO₂.', 'Keep respiration at a minimum: dry, cool, add CO₂.') },
+          { svg: picFreeze, alt: q('Đá làm rách tế bào rau quả trong ngăn đá.', 'In the freezer, ice tears the cells of fresh produce.'),
+            text: q('Rau quả tươi không để dưới 0 °C: đá làm rách tế bào.', 'Never keep fresh produce below 0 °C: ice tears the cells.') }
+        ],
+        links: [
+          { lesson: 'b7-photosynthesis', note: q('Ở bài Quang hợp, lá dùng nước, carbon dioxide và ánh sáng để tạo ra glucose và oxygen. Hô hấp tế bào dùng chính glucose và oxygen ấy để giải phóng năng lượng ATP, và trả lại carbon dioxide, nước. Hai quá trình ngược chiều nhưng phụ thuộc nhau.',
+            'In the Photosynthesis lesson, leaves use water, carbon dioxide and light to make glucose and oxygen. Cellular respiration uses that same glucose and oxygen to release ATP energy, and gives back carbon dioxide and water. The two run in opposite directions but depend on each other.') }
+        ]
+      },
+
+      /* 5 ---------------------------------------------------------------- */
+      practice: {
+        questions: [
+          { id: 'p-in-out', type: 'classify', kind: 'explain',
+            prompt: q('Mỗi chất sau là nguyên liệu hay sản phẩm của hô hấp tế bào?', 'Is each of these a raw material or a product of cellular respiration?'),
+            buckets: [
+              { id: 'in', label: q('Nguyên liệu (đi vào)', 'Raw material (goes in)') },
+              { id: 'out', label: q('Sản phẩm (đi ra)', 'Product (comes out)') }
+            ],
+            items: [
+              { text: q('Glucose', 'Glucose'), bucket: 'in', feedback: q('Glucose là chất hữu cơ bị phân giải để lấy năng lượng.', 'Glucose is the food that is broken down for energy.') },
+              { text: q('Oxygen', 'Oxygen'), bucket: 'in', feedback: q('Oxygen cần cho ti thể phân giải glucose, nên bị dùng đi.', 'Oxygen is needed by mitochondria to break down glucose, so it is used up.') },
+              { text: q('Carbon dioxide', 'Carbon dioxide'), bucket: 'out', feedback: q('Carbon dioxide được thải ra; chính nó làm nước vôi trong vẩn đục.', 'Carbon dioxide is given out; it is what turned the limewater cloudy.') },
+              { text: q('Nước', 'Water'), bucket: 'out', feedback: q('Nước là một sản phẩm của hô hấp tế bào, cùng với carbon dioxide.', 'Water is a product of cellular respiration, along with carbon dioxide.') },
+              { text: q('Năng lượng ATP', 'ATP energy'), bucket: 'out', feedback: q('ATP là năng lượng giải phóng ra, tế bào dùng cho các hoạt động sống.', 'ATP is the energy released, which the cell uses for its life activities.') }
+            ],
+            explain: q('Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP).', 'Glucose + Oxygen → Carbon dioxide + Water + Energy (ATP).') },
+
+          { id: 'p-where', type: 'mcq', kind: 'explain',
+            prompt: q('Hô hấp tế bào diễn ra ở đâu?', 'Where does cellular respiration happen?'),
+            options: [
+              { text: q('Ở phổi của người và động vật', 'In the lungs of people and animals'),
+                feedback: q('Phổi chỉ trao đổi khí với môi trường. Oxygen phải theo máu tới từng tế bào, rồi mới được dùng trong ti thể.', 'Lungs only swap gases with the air. Oxygen travels in the blood to every cell, and is used in the mitochondria there.') },
+              { text: q('Ở ti thể trong mọi tế bào sống', 'In the mitochondria of every living cell'), correct: true,
+                feedback: q('Đúng. Tế bào lá, rễ, hạt, tế bào cơ của con đều có ti thể và đều hô hấp.', 'Right. Leaf, root and seed cells, and your muscle cells, all have mitochondria and all respire.') },
+              { text: q('Ở lục lạp trong tế bào lá cây', 'In the chloroplasts of leaf cells'),
+                feedback: q('Lục lạp là nơi quang hợp. Hạt trong chuông không có lá xanh mà vẫn hô hấp.', 'Chloroplasts are where photosynthesis happens. The seeds in the jar had no green leaves, yet they respired.') }
+            ],
+            explain: q('Hô hấp tế bào xảy ra ở ti thể, trong mọi tế bào sống của thực vật và động vật.', 'Cellular respiration happens in mitochondria, in every living cell of plants and animals.') },
+
+          { id: 'p-error', type: 'mcq', kind: 'find-error',
+            prompt: q('Lan nói: “Ban ngày cây quang hợp, ban đêm cây mới hô hấp. Vì thế ban ngày cây không cần oxygen.” Lan sai ở đâu?',
+              'Lan says: "Plants photosynthesise by day and respire only at night. So by day plants need no oxygen." Where is Lan wrong?'),
+            options: [
+              { text: q('Ban đêm cây vẫn quang hợp được nhờ ánh trăng', 'At night plants still photosynthesise by moonlight'),
+                feedback: q('Ánh trăng quá yếu để cây quang hợp. Chỗ sai của Lan là nghĩ cây chỉ hô hấp ban đêm.', 'Moonlight is far too weak for photosynthesis. Lan\'s mistake is thinking plants respire only at night.') },
+              { text: q('Cây hô hấp cả ngày, ban ngày vẫn cần oxygen', 'Plants respire all day, so they need oxygen by day'), correct: true,
+                feedback: q('Chính xác. Mọi tế bào sống của cây hô hấp liên tục, ngày cũng như đêm. Ban ngày cây vừa quang hợp vừa hô hấp.', 'Exactly. Every living plant cell respires all the time, day and night. By day the plant does both.') },
+              { text: q('Cây không hô hấp lúc nào cả, chỉ quang hợp', 'Plants never respire; they only photosynthesise'),
+                feedback: q('Hạt đậu nảy mầm trong chuông đã thải carbon dioxide, tức là cây có hô hấp.', 'The sprouting beans in the jar gave out carbon dioxide, so plants do respire.') }
+            ],
+            explain: q('Quang hợp cần ánh sáng, còn hô hấp diễn ra liên tục ở mọi tế bào sống, cả ngày lẫn đêm.', 'Photosynthesis needs light; respiration goes on all the time in every living cell, day and night.') },
+
+          { id: 'p-wet', type: 'mcq', kind: 'what-if',
+            prompt: q('Nếu thóc phơi chưa khô, hạt còn 30–35% nước, mà đã đem cất vào kho thì sao?', 'What if rice grains are stored before they are dry, still holding 30–35% water?'),
+            options: [
+              { text: q('Hạt ngừng hô hấp nên giữ được lâu hơn hạt khô', 'The grains stop respiring and keep longer than dry ones'),
+                feedback: q('Ngược lại. Nước là môi trường cho các phản ứng hô hấp, nên hạt ướt hô hấp mạnh hơn nhiều.', 'The opposite. Water is where respiration reactions happen, so wet grains respire much faster.') },
+              { text: q('Hạt hô hấp rất mạnh, nóng lên và hao chất', 'The grains respire very fast, heat up and lose food'), correct: true,
+                feedback: q('Đúng. Hạt 30–35% nước hô hấp mạnh gấp hàng nghìn lần hạt khô, nóng lên, mất chất dự trữ, dễ nảy mầm và mốc.', 'Right. Grains with 30–35% water respire thousands of times faster than dry ones; they heat up, lose their stores, sprout and go mouldy.') },
+              { text: q('Không khác gì, vì nước không ảnh hưởng hô hấp', 'No difference: water does not affect respiration'),
+                feedback: q('Nước ảnh hưởng rất mạnh: hạt 14–15% nước đã hô hấp gấp 4–5 lần hạt 11–12% nước.', 'Water matters a lot: grains at 14–15% water already respire 4–5 times faster than at 11–12%.') }
+            ],
+            explain: q('Càng nhiều nước, hạt hô hấp càng mạnh. Vì thế phải phơi, sấy khô hạt trước khi cất.', 'The more water, the faster grains respire. That is why grains are dried before storing.') },
+
+          { id: 'p-order', type: 'order', kind: 'explain',
+            prompt: q('Xếp đường đi của năng lượng từ Mặt Trời đến cơ bắp của con, theo đúng thứ tự.', 'Put the path of energy from the Sun to your muscles in the right order.'),
+            items: [
+              { text: q('Ánh sáng Mặt Trời chiếu vào lá lúa', 'Sunlight falls on the rice leaves') },
+              { text: q('Lá quang hợp, tích năng lượng vào glucose', 'The leaves photosynthesise, storing energy in glucose') },
+              { text: q('Con ăn cơm, glucose theo máu tới tế bào', 'You eat rice; glucose travels in the blood to your cells') },
+              { text: q('Ti thể phân giải glucose, giải phóng ATP', 'Mitochondria break down glucose and release ATP') },
+              { text: q('Tế bào cơ dùng ATP để con chạy nhảy', 'Muscle cells use ATP so you can run and jump') }
+            ],
+            wrongFeedback: q('Năng lượng phải được tích vào glucose (quang hợp) trước, rồi mới được giải phóng ra ATP (hô hấp) và đem dùng.', 'Energy must first be stored in glucose (photosynthesis), then released as ATP (respiration), then used.'),
+            explain: q('Quang hợp tích năng lượng ánh sáng vào glucose; hô hấp tế bào giải phóng năng lượng đó thành ATP cho cơ thể dùng.', 'Photosynthesis stores light energy in glucose; cellular respiration releases it as ATP for the body to use.') },
+
+          { id: 'p-co2', type: 'numeric', kind: 'compute',
+            prompt: q('Hạt lúa khô (11–12% nước) thải khoảng 1,5 mg carbon dioxide cho mỗi kg hạt trong mỗi giờ. Một bao 20 kg hạt như thế thải ra bao nhiêu mg carbon dioxide trong 1 giờ?',
+              'Dry rice grains (11–12% water) give out about 1.5 mg of carbon dioxide per kg of grain each hour. How many mg of carbon dioxide does a 20 kg sack of these grains give out in 1 hour?'),
+            answer: 30, tolerance: 0.01, unit: q('mg', 'mg'),
+            commonErrors: [
+              { value: 1.5, feedback: q('1,5 mg là của 1 kg hạt. Bao có 20 kg nên phải nhân với 20.', '1.5 mg is for 1 kg of grain. The sack holds 20 kg, so multiply by 20.') },
+              { value: 21.5, feedback: q('Con cộng 20 với 1,5 rồi. Mỗi kg thải 1,5 mg, có 20 kg thì nhân: 20 × 1,5.', 'You added 20 and 1.5. Each kg gives 1.5 mg; with 20 kg, multiply: 20 × 1.5.') },
+              { value: 300, feedback: q('Con nhân 20 với 15 rồi, quên dấu phẩy: 1,5 chứ không phải 15.', 'You multiplied 20 by 15 and lost the decimal point: it is 1.5, not 15.') }
+            ],
+            wrongFeedback: q('Mỗi kg hạt thải 1,5 mg trong 1 giờ. Có 20 kg thì lấy 20 × 1,5.', 'Each kg gives 1.5 mg in 1 hour. For 20 kg, work out 20 × 1.5.'),
+            explain: q('20 × 1,5 = 30 mg. Nếu hạt có 14–15% nước, con số này tăng gấp 4–5 lần.', '20 × 1.5 = 30 mg. If the grains had 14–15% water, this would be 4–5 times bigger.') },
+
+          { id: 'p-photo', type: 'mcq', kind: 'connect',
+            prompt: q('Ở bài Quang hợp, con biết lá tạo ra glucose và oxygen. Hai chất này liên quan gì đến hô hấp tế bào?',
+              'In the Photosynthesis lesson you learnt that leaves make glucose and oxygen. How are these two linked to cellular respiration?'),
+            options: [
+              { text: q('Chúng là sản phẩm thải ra của hô hấp tế bào', 'They are the waste products of cellular respiration'),
+                feedback: q('Hô hấp thải ra carbon dioxide và nước, không thải glucose hay oxygen.', 'Respiration gives out carbon dioxide and water, not glucose or oxygen.') },
+              { text: q('Chúng là nguyên liệu mà hô hấp tế bào sử dụng', 'They are the raw materials respiration uses'), correct: true,
+                feedback: q('Đúng. Sản phẩm của quang hợp là nguyên liệu của hô hấp. Hai quá trình phụ thuộc lẫn nhau.', 'Right. The products of photosynthesis are the raw materials of respiration. The two processes depend on each other.') },
+              { text: q('Chúng không liên quan, hai quá trình tách rời', 'Not linked at all: the two processes are separate'),
+                feedback: q('Không có glucose do quang hợp tạo ra thì tế bào cây không có gì để hô hấp.', 'Without the glucose made by photosynthesis, plant cells would have nothing to respire.') }
+            ],
+            explain: q('Quang hợp: Nước + Carbon dioxide → Glucose + Oxygen. Hô hấp dùng lại Glucose + Oxygen và trả về Carbon dioxide + Nước.', 'Photosynthesis: Water + Carbon dioxide → Glucose + Oxygen. Respiration uses Glucose + Oxygen and gives back Carbon dioxide + Water.') }
+        ]
+      },
+
+      /* 6 ---------------------------------------------------------------- */
+      apply: {
+        intro: q('Hô hấp tế bào có mặt ở khắp nơi: trong phòng ngủ, ngoài ruộng, trong tủ lạnh, và trong chính cơ thể con.',
+          'Cellular respiration is everywhere: in your bedroom, in the fields, in the fridge, and in your own body.'),
+        questions: [
+          { id: 'a-bedroom', type: 'mcq', kind: 'real-world',
+            prompt: q('Vì sao không nên để nhiều chậu hoa, cây xanh trong phòng ngủ đóng kín cửa vào ban đêm?', 'Why should you not keep lots of plants and flowers in a closed bedroom at night?'),
+            options: [
+              { text: q('Ban đêm cây quang hợp mạnh, thải quá nhiều oxygen', 'At night plants photosynthesise hard and give out too much oxygen'),
+                feedback: q('Ban đêm không có ánh sáng nên cây không quang hợp. Lúc đó cây chỉ hô hấp.', 'There is no light at night, so there is no photosynthesis. The plants only respire then.') },
+              { text: q('Ban đêm cây hô hấp, lấy bớt oxygen trong phòng', 'At night plants respire and use up oxygen in the room'), correct: true,
+                feedback: q('Đúng. Ban đêm cây chỉ hô hấp: lấy oxygen và thải carbon dioxide, tranh oxygen với người ngủ trong phòng kín.', 'Right. At night plants only respire: they take in oxygen and give out carbon dioxide, competing with the sleepers in a closed room.') },
+              { text: q('Cây xanh toả ra nhiều hơi nóng làm phòng nóng lên', 'Plants give off so much heat that the room warms up'),
+                feedback: q('Cây toả rất ít nhiệt. Vấn đề là khí: cây lấy oxygen và thải carbon dioxide khi hô hấp.', 'Plants give off very little heat. The problem is the gases: when respiring, plants take oxygen and give out carbon dioxide.') }
+            ],
+            explain: q('Ban đêm cây chỉ hô hấp, lấy oxygen và thải carbon dioxide, nên phòng ngủ kín không nên có nhiều cây.', 'At night plants only respire, taking in oxygen and giving out carbon dioxide, so a closed bedroom should not be full of plants.') },
+
+          { id: 'a-soil', type: 'mcq', kind: 'real-world',
+            prompt: q('Vì sao người ta xới cho đất tơi xốp trước khi trồng, và tháo nước khi ruộng bị ngập úng?', 'Why do farmers loosen the soil before planting, and drain fields that are flooded?'),
+            options: [
+              { text: q('Để rễ hút được nhiều carbon dioxide mà quang hợp', 'So roots can take in carbon dioxide to photosynthesise'),
+                feedback: q('Rễ nằm trong đất tối, không có diệp lục nên không quang hợp. Rễ cần oxygen để hô hấp.', 'Roots are in the dark soil with no chlorophyll, so they do not photosynthesise. Roots need oxygen to respire.') },
+              { text: q('Để rễ có đủ oxygen cho hô hấp tế bào', 'So the roots get enough oxygen to respire'), correct: true,
+                feedback: q('Chính xác. Đất tơi xốp có nhiều khe chứa không khí. Ngập nước thì các khe đầy nước, rễ thiếu oxygen.', 'Exactly. Loose soil has lots of air gaps. When it floods, the gaps fill with water and the roots run short of oxygen.') },
+              { text: q('Để đất khô hẳn, rễ cây không cần nước nữa', 'So the soil dries out and roots need no more water'),
+                feedback: q('Cây vẫn cần nước. Tháo nước chỉ để bỏ phần nước thừa lấp mất chỗ của không khí.', 'Plants still need water. Draining only removes the extra water that has taken the place of the air.') }
+            ],
+            explain: q('Tế bào rễ cũng hô hấp nên cần oxygen trong đất. Cày, bừa, xới xáo làm tăng oxygen trong đất.', 'Root cells respire too, so they need oxygen in the soil. Ploughing and hoeing put more oxygen into the soil.') },
+
+          { id: 'a-store', type: 'classify', kind: 'real-world',
+            prompt: q('Chọn cách bảo quản phù hợp cho mỗi loại nông sản.', 'Choose the right way to store each kind of produce.'),
+            buckets: [
+              { id: 'dry', label: q('Bảo quản khô', 'Dry storage') },
+              { id: 'cold', label: q('Bảo quản lạnh', 'Cold storage') }
+            ],
+            items: [
+              { text: q('Hạt lúa', 'Rice grains'), bucket: 'dry', feedback: q('Hạt phơi, sấy khô còn ít nước thì hô hấp rất yếu.', 'Dried grains hold little water, so they respire very slowly.') },
+              { text: q('Hạt lạc', 'Peanuts'), bucket: 'dry', feedback: q('Hạt lạc cũng là hạt, phơi khô để giữ lâu.', 'Peanuts are seeds too; drying keeps them long.') },
+              { text: q('Hạt đỗ đen', 'Black beans'), bucket: 'dry', feedback: q('Hạt đỗ phơi khô thì ít hô hấp, không nảy mầm.', 'Dried beans respire little and do not sprout.') },
+              { text: q('Khoai tây', 'Potatoes'), bucket: 'cold', feedback: q('Củ tươi nhiều nước, phơi khô sẽ héo. Khoai tây hợp để lạnh khoảng 4 °C.', 'Fresh tubers are full of water and would shrivel if dried. Potatoes keep well at about 4 °C.') },
+              { text: q('Rau cải bắp', 'Cabbage'), bucket: 'cold', feedback: q('Rau tươi để lạnh cho hô hấp chậm lại; bắp cải hợp khoảng 1 °C.', 'Fresh vegetables are kept cold to slow respiration; cabbage likes about 1 °C.') },
+              { text: q('Quả cam', 'Oranges'), bucket: 'cold', feedback: q('Quả tươi để lạnh; cam hợp khoảng 6 °C.', 'Fresh fruit is kept cold; oranges like about 6 °C.') },
+              { text: q('Rau muống', 'Water spinach'), bucket: 'cold', feedback: q('Rau ăn lá tươi không phơi khô được, cất ngăn mát tủ lạnh.', 'Fresh leafy greens cannot be dried; keep them in the fridge.') }
+            ],
+            explain: q('Hạt thì bảo quản khô; rau, củ, quả tươi thì bảo quản lạnh ở nhiệt độ hợp với từng loại (trên 0 °C).', 'Grains and seeds are stored dry; fresh fruit and vegetables are kept cold at the right temperature for each (above 0 °C).') },
+
+          { id: 'a-run', type: 'mcq', kind: 'real-world',
+            prompt: q('Khi con chạy nhanh, con thở dốc hơn lúc ngồi yên. Vì sao?', 'When you run fast, you breathe harder than when you sit still. Why?'),
+            options: [
+              { text: q('Phổi phải tự tạo thêm năng lượng cho cơ', 'The lungs must make extra energy for the muscles'),
+                feedback: q('Phổi chỉ lấy oxygen vào và đưa carbon dioxide ra. Năng lượng do ti thể trong tế bào cơ tạo ra.', 'Lungs only bring oxygen in and carbon dioxide out. The energy is made by mitochondria in the muscle cells.') },
+              { text: q('Cơ cần nhiều ATP nên cần thêm oxygen', 'Muscles need more ATP, so they need more oxygen'), correct: true,
+                feedback: q('Đúng. Cơ hoạt động mạnh, tế bào cơ hô hấp nhanh hơn, cần nhiều oxygen hơn và thải nhiều carbon dioxide hơn.', 'Right. Working muscles respire faster, so they need more oxygen and give out more carbon dioxide.') },
+              { text: q('Cơ thể cần thải bớt oxygen thừa ra ngoài', 'The body must get rid of extra oxygen'),
+                feedback: q('Oxygen không thừa mà bị dùng nhiều hơn. Thứ cần thải nhiều hơn là carbon dioxide.', 'Oxygen is not left over; more of it is used. What must go out faster is carbon dioxide.') }
+            ],
+            explain: q('Vận động càng mạnh, tế bào cơ càng cần nhiều ATP, nên hô hấp tế bào tăng, ta phải thở nhanh và sâu hơn.', 'The harder you move, the more ATP your muscle cells need, so cellular respiration speeds up and you breathe faster and deeper.') }
+        ],
+        mission: q('Con làm cùng bố mẹ nhé. Lấy hai nắm rau cải giống nhau, cân hoặc ước lượng như nhau. Một nắm cho vào túi, cất ngăn mát tủ lạnh; một nắm để trên bàn bếp. Sau 2 ngày, nắm nào héo hơn, nhẹ hơn? Con giải thích bằng hô hấp tế bào.',
+          'Do this with a parent. Take two equal handfuls of the same leafy vegetable. Put one in a bag in the fridge; leave the other on the kitchen table. After 2 days, which one is more wilted and lighter? Explain using cellular respiration.')
+      },
+
+      /* 7 ---------------------------------------------------------------- */
+      review: {
+        cards: [
+          { id: 'define', front: q('Hô hấp tế bào là gì?', 'What is cellular respiration?'),
+            back: q('Là quá trình phân giải chất hữu cơ (chủ yếu là glucose) thành carbon dioxide và nước, đồng thời giải phóng năng lượng cho tế bào.', 'It is the breakdown of food (mainly glucose) into carbon dioxide and water, releasing energy for the cell.') },
+          { id: 'equation', front: q('Viết phương trình chữ của hô hấp tế bào.', 'Write the word equation for cellular respiration.'),
+            back: q('Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP).', 'Glucose + Oxygen → Carbon dioxide + Water + Energy (ATP).'),
+            figure: { svg: picEquation, alt: q('Phương trình hô hấp tế bào.', 'The equation of cellular respiration.') } },
+          { id: 'where', front: q('Hô hấp tế bào diễn ra ở đâu và vào lúc nào?', 'Where and when does cellular respiration happen?'),
+            back: q('Ở ti thể của mọi tế bào sống, liên tục cả ngày lẫn đêm.', 'In the mitochondria of every living cell, all the time, day and night.') },
+          { id: 'myth-night', front: q('Cây có hô hấp vào ban ngày không? Vì sao ta ít để ý?', 'Do plants respire by day? Why do we hardly notice?'),
+            back: q('Có. Ban ngày cây vừa quang hợp vừa hô hấp, nhưng quang hợp mạnh hơn nên cây thải ra nhiều oxygen hơn lượng lấy vào.', 'Yes. By day plants both photosynthesise and respire, but photosynthesis is stronger, so they give out more oxygen than they take in.') },
+          { id: 'myth-breath', front: q('Hô hấp tế bào khác hít thở thế nào?', 'How is cellular respiration different from breathing?'),
+            back: q('Hít thở đưa oxygen vào và carbon dioxide ra khỏi cơ thể. Hô hấp tế bào là ti thể dùng oxygen phân giải glucose trong từng tế bào.', 'Breathing moves oxygen in and carbon dioxide out of the body. Cellular respiration is mitochondria using oxygen to break down glucose in each cell.') },
+          { id: 'photo-link', front: q('Quang hợp và hô hấp tế bào liên quan với nhau thế nào?', 'How are photosynthesis and cellular respiration linked?'),
+            back: q('Ngược chiều nhưng phụ thuộc nhau: quang hợp tạo glucose, oxygen cho hô hấp; hô hấp trả lại carbon dioxide, nước cho quang hợp.', 'Opposite but dependent: photosynthesis makes glucose and oxygen for respiration; respiration gives back carbon dioxide and water.'),
+            figure: { svg: picCycle, alt: q('Hai chiều: quang hợp và hô hấp.', 'Two directions: photosynthesis and respiration.') } },
+          { id: 'burn', front: q('Hô hấp tế bào khác đốt cháy nhiên liệu ở điểm nào?', 'How is cellular respiration different from burning fuel?'),
+            back: q('Đốt cháy toả hết năng lượng thành nhiệt một lúc (hiệu suất dưới 25%). Hô hấp giải phóng từ từ, phần lớn giữ lại thành ATP (khoảng 40%).', 'Burning releases all its energy as heat at once (efficiency below 25%). Respiration releases it step by step, keeping most as ATP (about 40%).') },
+          { id: 'factors', front: q('Kể bốn yếu tố ảnh hưởng đến hô hấp tế bào.', 'Name four factors that affect cellular respiration.'),
+            back: q('Nước, nhiệt độ, nồng độ khí oxygen và nồng độ khí carbon dioxide.', 'Water, temperature, oxygen level and carbon dioxide level.') },
+          { id: 'freezer', front: q('Vì sao không nên để rau quả tươi trong ngăn đá?', 'Why should fresh fruit and vegetables not go in the freezer?'),
+            back: q('Dưới 0 °C, nước trong tế bào đóng băng, tinh thể đá làm rách tế bào. Rã đông ra rau quả nhũn và hỏng.', 'Below 0 °C the water in the cells freezes and ice crystals tear the cells. When thawed, the produce is mushy and spoiled.'),
+            figure: { svg: picFreeze, alt: q('Tế bào trong ngăn đá bị đá làm rách.', 'A cell in the freezer torn by ice.') } }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
