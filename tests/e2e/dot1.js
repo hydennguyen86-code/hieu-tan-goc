@@ -1,4 +1,4 @@
-/* Đợt 1 + đợt 2 (lớp 4 + lớp 8) và đợt 3 (Sinh lớp 7 + lớp 8), in the real UI (file://), on a phone. FAKE grade-4, grade-8 and grade-7 learners are created through
+/* Đợt 1 + đợt 2 (lớp 4 + lớp 8), đợt 3 (Sinh lớp 7 + lớp 8) và đợt 4 (lớp 5 + lớp 9), in the real UI (file://), on a phone. FAKE grade-4, -8, -7, -5 and -9 learners are created through
  * the form and walk every new lesson through all 7 steps (one wrong answer first in each step that has questions).
  * Checks per step: no horizontal scroll, Vietnamese labels inside pictures readable on the phone, no console errors.
  * No real child data is used or written.
@@ -18,7 +18,9 @@ const RUNS = [
   [8, 'Be Thu Lop 8', ['m8-polynomials', 'm8-identities', 'c8-reactions', 'p8-density',           // đợt 1
     'm8-poly-ops', 'm8-cubes', 'c8-mole', 'p8-pressure',                                          // đợt 2
     'b8-digestion', 'b8-circulation', 'b8-breathing', 'b8-ecosystem'], 12, '8/p7'],                // đợt 3, Sinh
-  [7, 'Be Thu Lop 7', ['b7-photosynthesis', 'b7-respiration', 'b7-plant-transport', 'b7-responses'], 12, '7/p7']  // đợt 3, Sinh
+  [7, 'Be Thu Lop 7', ['b7-photosynthesis', 'b7-respiration', 'b7-plant-transport', 'b7-responses'], 12, '7/p7'],  // đợt 3, Sinh
+  [5, 'Be Thu Lop 5', ['m5-decimals', 'm5-area-units', 's5-soil', 's5-mixtures'], 14, '5/p3'],                     // đợt 4
+  [9, 'Be Thu Lop 9', ['m9-linear-systems', 'm9-square-roots', 'p9-mechanical-energy', 'p9-refraction'], 12, '9/p7']  // đợt 4
 ];
 
 (async () => {

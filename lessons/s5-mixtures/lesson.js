@@ -1,0 +1,470 @@
+/* [Opus] s5-mixtures - Hỗn hợp và dung dịch (Khoa học 5, Chủ đề Chất). Original text and drawings.
+ * Builds on s4-water (salt and sugar dissolve, sand and oil do not): here the child names these as mixtures and
+ * solutions and learns five ways to separate a mixture (sieve, filter paper, settling, magnet, drying in the sun).
+ * Pictures reuse the bench's drawing helpers (lessons/s5-mixtures/widgets.js), so the lesson and the bench look the same.
+ * Picture classes (tests count them): see the header of widgets.js ("sand", "pebble", "iron", "salt", "pepper", "oil", "vap"...).
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var M = KL.widgets['s5-mixtures/separation-bench'].model, D = M.draw;
+  var INK = '#1e293b', MUTED = '#64748b', BLUE = '#0369a1', RED = '#dc2626', GREEN = '#15803d', PURPLE = '#7c3aed', AMBER = '#b45309', BROWN = '#92400e';
+  var WATER = '#7dd3fc';
+
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
+  function lbl(fill, size) { return { size: size || 22, weight: 800, fill: fill || INK }; }
+  function n1(v) { return +v.toFixed(1); }
+
+  /* ---------- small drawing helpers ---------- */
+  /** a round face with an open mouth and a tongue: "taste it" */
+  function mouth(cx, cy, r) {
+    var k = r / 44;
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>' +
+      '<path d="M' + n1(cx - 28 * k) + ',' + n1(cy - 10 * k) + ' Q' + cx + ',' + n1(cy + 30 * k) + ' ' + n1(cx + 28 * k) + ',' + n1(cy - 10 * k) + ' Z" fill="#7f1d1d" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<ellipse cx="' + cx + '" cy="' + n1(cy + 10 * k) + '" rx="' + n1(13 * k) + '" ry="' + n1(8 * k) + '" fill="#f472b6"/>';
+  }
+  /** an eye with a slash: "cannot be seen" */
+  function eyeOff(x, y) {
+    return '<path d="M' + (x - 20) + ',' + y + ' Q' + x + ',' + (y - 16) + ' ' + (x + 20) + ',' + y + ' Q' + x + ',' + (y + 16) + ' ' + (x - 20) + ',' + y + ' Z" fill="#ffffff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="' + INK + '"/><line x1="' + (x - 18) + '" y1="' + (y + 14) + '" x2="' + (x + 18) + '" y2="' + (y - 14) + '" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>';
+  }
+  function magnifier(cx, cy, r, inner) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#ffffff"/>' + inner +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#334155" stroke-width="5"/>' +
+      '<line x1="' + n1(cx + r * 0.72) + '" y1="' + n1(cy + r * 0.72) + '" x2="' + n1(cx + r * 1.15) + '" y2="' + n1(cy + r * 1.15) + '" stroke="#334155" stroke-width="10" stroke-linecap="round"/>';
+  }
+  function hourglass(x, y) {
+    return '<path d="M' + (x - 12) + ',' + y + ' L' + (x + 12) + ',' + y + ' L' + x + ',' + (y + 18) + ' L' + (x + 12) + ',' + (y + 36) + ' L' + (x - 12) + ',' + (y + 36) + ' L' + x + ',' + (y + 18) + ' Z" fill="#fef3c7" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M' + (x - 7) + ',' + (y + 32) + ' L' + (x + 7) + ',' + (y + 32) + ' L' + x + ',' + (y + 24) + ' Z" fill="#d97706"/>';
+  }
+  /** a glass of a liquid mixture: 'stirred' or 'settled' */
+  function glass(mix, cx, b, wt, wb, h, level, state, seed) {
+    var V = D.vessel(cx, b, wt, wb, h);
+    return D.liquidIn(V, mix, level, state, seed) + V.outline();
+  }
+  /** a glass of sugar water (a solution: clear, nothing to see) */
+  function sugarGlass(cx, b, wt, wb, h, level) {
+    var V = D.vessel(cx, b, wt, wb, h);
+    return V.body(3, level, '#e0f2fe', 0.9, 'water') + V.surface(level) + V.outline();
+  }
+  function leader(x1, y1, x2, y2) { return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + '" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="' + x1 + '" cy="' + y1 + '" r="4" fill="' + MUTED + '"/>'; }
+
+  /* ---------- scenes (no labels), reused in cards and small in the summary map ---------- */
+  function saltFieldInner() {   // sea water let into shallow fields; the sun dries them; salt is left in the last one
+    var s = '<path d="M0,120 L84,120 L84,214 L16,214 Q0,214 0,198 Z" fill="' + WATER + '" fill-opacity="0.85"/>';
+    s += '<path d="M6,136 q10,-8 20,0 t20,0 t20,0 M6,160 q10,-8 20,0 t20,0 t20,0" fill="none" stroke="' + BLUE + '" stroke-width="3"/>';
+    s += D.sun(240, 40, 20);
+    s += '<rect class="water" x="84" y="164" width="14" height="12" fill="' + WATER + '" fill-opacity="0.85"/>';
+    [[96, 0.95], [196, 0.55]].forEach(function (f) {
+      s += '<rect x="' + f[0] + '" y="150" width="88" height="34" fill="#a8a29e" stroke="#57534e" stroke-width="3"/>';
+      s += '<rect class="water" x="' + (f[0] + 4) + '" y="' + (154 + Math.round((1 - f[1]) * 22)) + '" width="80" height="' + (26 - Math.round((1 - f[1]) * 22)) + '" fill="' + WATER + '" fill-opacity="0.85"/>';
+    });
+    s += '<rect x="296" y="150" width="88" height="34" fill="#a8a29e" stroke="#57534e" stroke-width="3"/>';
+    [[318, 16], [340, 20], [362, 16]].forEach(function (p) {
+      s += '<path class="salt" d="M' + (p[0] - p[1]) + ',152 Q' + p[0] + ',' + (152 - p[1] * 1.7) + ' ' + (p[0] + p[1]) + ',152 Z" fill="#ffffff" stroke="#64748b" stroke-width="2"/>';
+    });
+    s += D.arrow(176, 136, 210, 136, BLUE, 4) + D.arrow(276, 136, 310, 136, BLUE, 4);
+    [[116, 124], [146, 108], [222, 124], [252, 108], [130, 86], [176, 96]].forEach(function (p) { s += D.vap(p[0], p[1]); });
+    return s;
+  }
+  function twoCupsInner() {   // sand + water (cloudy, sand sinking) next to salt + water (clear)
+    return glass('sand-water', 100, 196, 120, 98, 140, 104, 'stirred', 5) + glass('salt-water', 300, 196, 120, 98, 140, 104, 'stirred');
+  }
+
+  /* ---------- hook: salt water poured into a filter-paper funnel ---------- */
+  var figHook = card(D.scene('salt-water', 'filter', { blank: true }) +
+    '<path d="M28,52 L44,52 L44,40 Q44,28 36,28 Q28,28 28,40 Z" fill="#ffffff" stroke="#475569" stroke-width="2.5"/><circle cx="33" cy="36" r="1.6" fill="#475569"/><circle cx="39" cy="38" r="1.6" fill="#475569"/>' +
+    D.saltCrystal(40, 66, 5) + D.saltCrystal(48, 80, 5) + D.saltCrystal(58, 92, 5) +
+    T(270, 92, '?', '?', { size: 40, weight: 800, fill: PURPLE }) + T(352, 186, '?', '?', { size: 40, weight: 800, fill: PURPLE }) +
+    T(64, 246, 'nước muối', 'salt water', lbl(BLUE)) + T(270, 246, 'giấy lọc', 'filter paper', lbl(INK)), 276);
+
+  /* ---------- chain 1: a mixture keeps each substance as it was ---------- */
+  var picGravelSand = (function () {
+    var s = D.tray('gravel-sand', 130, 170, 220, 'both', 13);
+    var inner = D.pebble(318, 76, 20, 1) + D.pebble(282, 104, 13, 2);
+    [[290, 70], [300, 82], [346, 98], [334, 112], [316, 118], [350, 80], [300, 124], [270, 86]].forEach(function (p) { inner += D.sandGrain(p[0], p[1]).replace('r="3.2"', 'r="5"'); });
+    s += magnifier(312, 96, 52, inner);
+    return card(s + T(130, 216, 'sỏi + cát', 'pebbles + sand', lbl(BROWN)), 250);
+  })();
+  var picSaltPepper = (function () {
+    var s = '<ellipse cx="120" cy="168" rx="96" ry="22" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>' +
+      '<path d="M44,164 Q120,104 196,164 Z" fill="#f1f5f9"/>';
+    var r = D.rng(91), i;
+    for (i = 0; i < 30; i++) { var u = r() * 2 - 1; s += D.saltCrystal(120 + u * 66, 164 - r() * 40 * (1 - u * u), 6); }
+    for (i = 0; i < 18; i++) { var v = r() * 2 - 1; s += D.pepper(120 + v * 66, 164 - r() * 40 * (1 - v * v)); }
+    s += mouth(310, 78, 44);
+    return card(s + T(120, 220, 'muối tiêu', 'salt and pepper', lbl(INK)) + T(268, 160, 'mặn', 'salty', lbl(BLUE)) + T(356, 160, 'cay', 'hot', lbl(RED)), 252);
+  })();
+  var picOilWater = card(glass('oil-water', 96, 190, 112, 92, 140, 106, 'stirred', 3) + D.arrow(164, 130, 218, 130, MUTED, 4) + hourglass(191, 70) +
+    glass('oil-water', 290, 190, 112, 92, 140, 106, 'settled') + leader(330, 92, 350, 92) + T(376, 99, 'dầu', 'oil', lbl(AMBER)) +
+    T(96, 224, 'vừa khuấy', 'just stirred', lbl(INK)) + T(290, 224, 'để yên', 'left still', lbl(INK)), 256);
+
+  /* ---------- chain 2: a solution ---------- */
+  var picTwoCups = card(twoCupsInner() + T(100, 40, 'đục', 'cloudy', lbl(BROWN)) + T(300, 40, 'trong', 'clear', lbl(BLUE)) +
+    T(100, 226, 'cát + nước', 'sand + water', lbl(INK)) + T(300, 226, 'muối + nước', 'salt + water', lbl(INK)), 258);
+  var picTaste = card(glass('salt-water', 110, 196, 120, 98, 136, 100, 'stirred') + eyeOff(110, 40) +
+    mouth(296, 92, 50) + T(296, 182, 'mặn', 'salty', lbl(BLUE)) + T(110, 228, 'nước muối', 'salt water', lbl(INK)), 258);
+  var picEvenSweet = (function () {
+    var s = sugarGlass(120, 214, 118, 98, 196, 176);
+    [52, 116, 180].forEach(function (y) {   // a taste from the top, the middle and the bottom
+      s += leader(140, y, 236, y) + T(290, y + 2, 'ngọt', 'sweet', lbl(GREEN));
+    });
+    return card(s + T(350, 120, '=', '=', { size: 40, weight: 800, fill: GREEN }), 232);
+  })();
+  var picCheckCups = card(glass('sand-water', 70, 184, 96, 78, 124, 92, 'settled') + sugarGlass(200, 184, 96, 78, 124, 92) +
+    glass('oil-water', 330, 184, 96, 78, 124, 92, 'settled') +
+    T(70, 220, 'cát', 'sand', lbl(BROWN)) + T(200, 220, 'đường', 'sugar', lbl(BLUE)) + T(330, 220, 'dầu ăn', 'oil', lbl(AMBER)), 252);
+
+  /* ---------- chain 3: five ways to separate (the bench's own pictures) ---------- */
+  function toolCard(mix, method, vi, en) { return card(D.scene(mix, method) + T(270, 248, vi, en, lbl(INK)), 278); }
+  var picSieve = toolCard('gravel-sand', 'sieve', 'rây', 'sieve');
+  var picFilter = toolCard('sand-water', 'filter', 'giấy lọc', 'filter paper');
+  var picSettle = toolCard('oil-water', 'settle', 'để lắng, hớt dầu', 'settle, scoop off');
+  var picMagnet = toolCard('iron-sand', 'magnet', 'nam châm', 'magnet');
+  var picSun = toolCard('salt-water', 'sun', 'phơi nắng', 'dry in the sun');
+  var figSaltFilter = card(D.scene('salt-water', 'filter') + mouth(362, 118, 26) + T(362, 172, 'mặn', 'salty', lbl(BLUE)) +
+    T(64, 248, 'nước muối', 'salt water', lbl(BLUE)) + T(250, 248, 'giấy lọc', 'filter paper', lbl(INK)), 278);
+  var figSaltField = card(saltFieldInner() + T(62, 238, 'nước biển', 'sea water', lbl(BLUE)) + T(340, 216, 'muối', 'salt', lbl(INK)), 274);
+
+  /* ---------- summary map: mixture / solution on top, the five tools and the salt fields below ---------- */
+  var figMap = (function () {
+    var W = 400, H = 768, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg"><rect width="' + W + '" height="' + H + '" fill="#f8fafc"/>';
+    s += '<rect x="8" y="8" width="384" height="244" rx="18" fill="#ffffff" stroke="' + BLUE + '" stroke-width="3"/>';
+    s += T(200, 42, 'hỗn hợp', 'mixture', lbl(INK, 28));
+    s += glass('sand-water', 110, 196, 100, 82, 112, 86, 'stirred', 5) + glass('salt-water', 290, 196, 100, 82, 112, 86, 'stirred');
+    s += T(110, 222, 'cát không tan', 'sand: not dissolved', lbl(BROWN)) + T(290, 222, 'dung dịch', 'solution', lbl(BLUE));
+    s += D.arrow(200, 254, 200, 272, BLUE, 4);
+    var cells = [
+      [D.scene('gravel-sand', 'sieve'), 'rây', 'sieve'],
+      [D.scene('sand-water', 'filter'), 'giấy lọc', 'filter paper'],
+      [D.scene('oil-water', 'settle'), 'để lắng', 'let it settle'],
+      [D.scene('iron-sand', 'magnet'), 'nam châm', 'magnet'],
+      [D.scene('salt-water', 'sun'), 'phơi nắng', 'dry in the sun'],
+      [saltFieldInner(), 'ruộng muối', 'salt fields']
+    ];
+    cells.forEach(function (c, i) {
+      var x = 8 + (i % 2) * 196, y = 274 + Math.floor(i / 2) * 164;
+      s += '<rect x="' + x + '" y="' + y + '" width="188" height="158" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>';
+      s += '<g transform="translate(' + (x + 6) + ' ' + (y + 4) + ') scale(0.44)">' + c[0] + '</g>';
+      s += T(x + 94, y + 126, c[1], c[2], lbl(INK, 22));
+    });
+    return s + '</svg>';
+  })();
+
+  KL.registerLesson({
+    id: 's5-mixtures',
+    version: 1,
+    minutes: 30,
+    summary: q('Lọc nước muối qua giấy lọc thì giữ lại được muối không? Con cùng tìm cách tách các chất ra khỏi hỗn hợp.', 'Can filter paper hold back the salt in salt water? Find out how to separate the substances in a mixture.'),
+
+    terms: [
+      { vi: 'hỗn hợp', en: 'mixture', note: q('hai hay nhiều chất trộn lẫn, mỗi chất vẫn giữ tính chất của nó', 'two or more substances mixed together; each keeps its own properties') },
+      { vi: 'dung dịch', en: 'solution', note: q('hỗn hợp trong đó một chất hoà tan đều vào chất lỏng, như nước muối', 'a mixture where one substance dissolves evenly in a liquid, like salt water') },
+      { vi: 'hoà tan', en: 'dissolve', note: q('tan đều vào chất lỏng, mắt không còn nhìn thấy', 'spread evenly through a liquid so you can no longer see it') },
+      { vi: 'rây', en: 'sieve', note: q('lưới có lỗ: hạt nhỏ lọt qua, hạt to ở lại', 'a mesh with holes: small grains fall through, big ones stay') },
+      { vi: 'lọc, giấy lọc', en: 'filter, filter paper', note: q('giữ hạt chất rắn không tan, cho nước đi qua', 'holds back grains that do not dissolve and lets the water through') },
+      { vi: 'để lắng', en: 'let it settle', note: q('để yên cho chất nặng chìm xuống, chất nhẹ nổi lên', 'leave it still so heavy things sink and light things float up') },
+      { vi: 'gạn, hớt', en: 'pour off, scoop off', note: q('rót phần nước trong ra, hoặc múc lớp nổi trên mặt', 'pour off the clear liquid, or scoop off the layer on top') },
+      { vi: 'nam châm', en: 'magnet', note: q('hút vật bằng sắt, không hút cát, nhôm, nhựa', 'pulls things made of iron, not sand, aluminium or plastic') },
+      { vi: 'mạt sắt', en: 'iron filings', note: q('những vụn sắt rất nhỏ', 'very small bits of iron') },
+      { vi: 'bay hơi', en: 'evaporation', note: q('nước lỏng thành hơi nước bay đi, chất đã tan ở lại', 'liquid water turns into vapour and leaves; what was dissolved stays') }
+    ],
+
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: q('Hỗn hợp và dung dịch (Khoa học 5)', 'Mixtures and solutions (Science 5, Vietnamese)'),
+        url: search('hỗn hợp và dung dịch khoa học lớp 5') },
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: q('Tách các chất ra khỏi hỗn hợp (Khoa học 5)', 'Separating a mixture (Science 5, Vietnamese)'),
+        url: search('tách các chất ra khỏi hỗn hợp khoa học lớp 5') },
+      { kind: 'search', lang: 'en', source: 'YouTube',
+        title: q('Hỗn hợp và dung dịch (tiếng Anh)', 'Mixtures and solutions for kids (English)'),
+        url: search('mixtures and solutions for kids') },
+      { kind: 'search', lang: 'en', source: 'YouTube',
+        title: q('Cách tách hỗn hợp (tiếng Anh)', 'Separating mixtures for kids (English)'),
+        url: search('separating mixtures for kids sieve filter magnet evaporation') }
+    ],
+
+    steps: {
+      /* 1 ---------------------------------------------------------------- */
+      hook: {
+        scenario: q('Con khuấy một thìa muối vào cốc nước, nước trong veo. Rồi con đổ cốc nước muối qua một cái phễu có lót giấy lọc.',
+          'You stir a spoon of salt into a glass of water, and the water is clear. Then you pour it through a funnel lined with filter paper.'),
+        figure: { svg: figHook, alt: q('Cốc nước muối bên trái. Bên phải là phễu lót giấy lọc đặt trên một cái cốc rỗng. Có dấu hỏi ở giấy lọc và ở cốc.', 'A glass of salt water on the left. On the right, a funnel lined with filter paper over an empty glass. Question marks on the paper and the glass.') },
+        prompt: q('Muối sẽ ở đâu?', 'Where will the salt end up?'),
+        options: [
+          { text: q('Nằm lại trên giấy lọc', 'It stays on the filter paper') },
+          { text: q('Đi qua giấy, xuống cốc cùng nước', 'Through the paper, into the glass with the water') },
+          { text: q('Biến mất, vì muối đã tan', 'It is gone, because it dissolved') }
+        ],
+        answer: 1,
+        reveal: q('Muối đi qua giấy lọc cùng với nước. Muối đã tan thành những phần rất nhỏ, nhỏ hơn lỗ của giấy lọc. Nếm nước dưới cốc vẫn thấy mặn. Muốn lấy lại muối, con phải để nước bay hơi.',
+          'The salt goes through the filter paper with the water. Dissolved salt is in pieces far smaller than the holes in the paper. The water in the glass still tastes salty. To get the salt back, let the water evaporate.')
+      },
+
+      /* 2 ---------------------------------------------------------------- */
+      explore: {
+        intro: q('**Bàn tách chất:** con chọn một hỗn hợp, rồi chọn một dụng cụ để thử tách. Hình cho con thấy tách được hay không, chữ bên dưới nói vì sao.',
+          '**Separation bench:** choose a mixture, then a tool to try to separate it. The picture shows whether it works, and the text below says why.'),
+        widget: 's5-mixtures/separation-bench',
+        tasks: [
+          { id: 'filter-sand', auto: true, text: q('Chọn cát + nước, rồi dùng giấy lọc. Cái gì ở lại trên giấy?', 'Choose sand + water, then use filter paper. What stays on the paper?') },
+          { id: 'salt-filter', auto: true, text: q('Chọn muối + nước, rồi dùng giấy lọc. Muối có bị giữ lại không?', 'Choose salt + water, then use filter paper. Is the salt held back?') },
+          { id: 'salt-sun', auto: true, text: q('Vẫn là muối + nước, giờ thử phơi nắng. Còn lại gì trên khay?', 'Still salt + water: now dry it in the sun. What is left on the tray?') },
+          { id: 'magnet', auto: true, text: q('Mạt sắt + cát: dụng cụ nào tách được?', 'Iron filings + sand: which tool works?') },
+          { id: 'oil-settle', auto: true, text: q('Dầu ăn + nước: thử giấy lọc, rồi thử để lắng. Cách nào được?', 'Oil + water: try filter paper, then let it settle. Which works?') }
+        ]
+      },
+
+      /* 3 ---------------------------------------------------------------- */
+      why: {
+        blocks: [
+          { type: 'chain', title: q('Trộn các chất với nhau thì sao?', 'What happens when you mix substances?'), items: [
+            { svg: picGravelSand, alt: q('Khay sỏi trộn với cát. Kính lúp cho thấy viên sỏi vẫn là sỏi, hạt cát vẫn là cát.', 'A tray of pebbles mixed with sand. A magnifier shows the pebbles are still pebbles and the sand is still sand.'),
+              text: q('Trộn sỏi với cát, ta được hỗn hợp. Mỗi chất vẫn như cũ.', 'Mix pebbles and sand: you get a mixture. Each one stays the same.') },
+            { svg: picSaltPepper, alt: q('Đĩa muối tiêu: hạt muối trắng lẫn hạt tiêu đen. Cái miệng nếm thấy mặn và cay.', 'A dish of salt and pepper: white salt and black pepper grains. A mouth tastes salty and hot.'),
+              text: q('Muối trộn với tiêu thành muối tiêu. Nếm vẫn mặn, vẫn cay.', 'Salt mixed with pepper still tastes salty and still tastes hot.') },
+            { svg: picOilWater, alt: q('Cốc dầu ăn và nước vừa khuấy có giọt dầu lơ lửng. Để yên một lúc, dầu nổi thành lớp vàng trên mặt nước.', 'A glass of oil and water just stirred, with drops of oil. Left still for a while, the oil floats up as a yellow layer.'),
+              text: q('Dầu ăn khuấy với nước rồi để yên, dầu lại nổi lên.', 'Stir oil into water and wait: the oil floats up again.') }
+          ] },
+          { type: 'text', text: q('**Hỗn hợp** gồm hai hay nhiều chất trộn lẫn, mỗi chất vẫn giữ tính chất của nó.', 'A **mixture** is two or more substances mixed together. Each one keeps its own properties.') },
+          { type: 'chain', title: q('Dung dịch khác gì?', 'What is special about a solution?'), items: [
+            { svg: picTwoCups, alt: q('Hai cốc đã khuấy. Cốc cát và nước đục, hạt cát lắng xuống đáy. Cốc muối và nước trong, không thấy muối.', 'Two stirred glasses. Sand and water is cloudy and the sand sinks. Salt and water is clear; no salt can be seen.'),
+              text: q('Cát không tan, nước đục rồi cát lắng. Muối tan hết, nước trong.', 'Sand does not dissolve: cloudy, then it sinks. Salt dissolves: the water is clear.') },
+            { svg: picTaste, alt: q('Cốc nước muối trong veo, có con mắt bị gạch vì không nhìn thấy muối. Cái miệng nếm thấy mặn.', 'A clear glass of salt water and a crossed-out eye: you cannot see the salt. A mouth tastes salty.'),
+              text: q('Nhìn không thấy muối, nhưng nếm thấy mặn. Muối vẫn ở đó.', 'You cannot see the salt, but you can taste it. It is still there.') },
+            { svg: picEvenSweet, alt: q('Cốc nước đường. Ở trên, ở giữa, ở dưới đều ngọt như nhau.', 'A glass of sugar water. The top, the middle and the bottom are all equally sweet.'),
+              text: q('Ngọt đều ở trên, giữa, dưới. Nước đường là một dung dịch.', 'Equally sweet at the top, middle and bottom. Sugar water is a solution.') }
+          ] },
+          { type: 'text', text: q('**Dung dịch** là hỗn hợp trong đó một chất hoà tan đều vào chất lỏng, như nước muối, nước đường.', 'A **solution** is a mixture where one substance dissolves evenly in a liquid, like salt water or sugar water.') },
+          { type: 'check', question: { id: 'c-which-solution', type: 'mcq',
+            prompt: q('Ba cốc đã khuấy rồi để yên. Cốc nào là dung dịch?', 'Three glasses were stirred, then left still. Which one is a solution?'),
+            figure: { svg: picCheckCups, alt: q('Ba cốc: cát và nước có lớp cát dưới đáy; nước đường trong; dầu ăn và nước có lớp dầu trên mặt.', 'Three glasses: sand and water with sand on the bottom; clear sugar water; oil and water with oil on top.') },
+            options: [
+              { text: q('Cốc nước đường', 'The sugar water'), correct: true, feedback: q('Đúng rồi. Đường tan đều, không nhìn thấy, không lắng, chỗ nào cũng ngọt.', 'Yes. The sugar dissolves evenly: you cannot see it, it does not sink, and it is sweet everywhere.') },
+              { text: q('Cốc cát và nước', 'The sand and water'), feedback: q('Cát không tan, để yên thì lắng xuống đáy, vẫn nhìn thấy. Đó là hỗn hợp, chưa phải dung dịch.', 'Sand does not dissolve. It sinks and you can still see it. It is a mixture, but not a solution.') },
+              { text: q('Cốc dầu ăn và nước', 'The oil and water'), feedback: q('Dầu ăn không tan, nổi thành lớp riêng trên mặt nước. Đó là hỗn hợp, chưa phải dung dịch.', 'Oil does not dissolve. It floats as its own layer. It is a mixture, but not a solution.') }
+            ],
+            explain: q('Dung dịch trong, đều, không lắng. Chất được hoà tan không nhìn thấy nhưng vẫn còn trong đó.', 'A solution is clear and even, and nothing settles. The dissolved substance cannot be seen, but it is still there.') } },
+          { type: 'callout', kind: 'myth', text: q('**“Cát khuấy với nước là dung dịch.”** Chưa đúng. Cát không tan, để yên là lắng xuống đáy. Đó là hỗn hợp, không phải dung dịch.',
+            '**“Sand stirred into water is a solution.”** Not quite. Sand does not dissolve; left still, it sinks. That is a mixture, not a solution.') },
+          { type: 'chain', title: q('Tách các chất ra khỏi hỗn hợp', 'Separating the substances in a mixture'), items: [
+            { svg: picSieve, alt: q('Đổ sỏi lẫn cát qua rây. Sỏi to nằm lại trên rây, hạt cát nhỏ lọt xuống bát.', 'Pebbles and sand poured into a sieve. The big pebbles stay on top; the small sand grains fall into the bowl.'),
+              text: q('Rây giữ sỏi to lại. Cát nhỏ lọt qua lỗ rây.', 'The sieve keeps the big pebbles. Small sand grains fall through.') },
+            { svg: picFilter, alt: q('Đổ cát lẫn nước qua phễu lót giấy lọc. Cát nằm lại trên giấy, nước trong nhỏ giọt xuống cốc.', 'Sand and water poured through a funnel lined with filter paper. The sand stays on the paper; clear water drips into the glass.'),
+              text: q('Giấy lọc giữ cát lại. Nước trong chảy xuống cốc.', 'The filter paper keeps the sand. Clear water runs into the glass.') },
+            { svg: picSettle, alt: q('Cốc dầu ăn và nước để yên, dầu nổi thành lớp trên mặt. Thìa hớt lớp dầu sang một cái bát nhỏ.', 'Oil and water left still: the oil floats as a layer. A spoon scoops the oil into a small bowl.'),
+              text: q('Để yên, dầu nổi lên trên. Hớt lớp dầu ra là tách được.', 'Leave it still and the oil floats up. Scoop it off: separated.') },
+            { svg: picMagnet, alt: q('Nam châm đưa trên khay mạt sắt lẫn cát. Mạt sắt bám vào hai đầu nam châm, cát nằm lại trong khay.', 'A magnet over a tray of iron filings and sand. The filings cling to the magnet; the sand stays in the tray.'),
+              text: q('Nam châm hút mạt sắt ra, cát nằm lại.', 'The magnet pulls the iron filings out. The sand stays.') },
+            { svg: picSun, alt: q('Khay nước muối phơi nắng. Hơi nước bay đi, vẽ bằng vòng nét đứt. Trên khay còn lại những đống muối trắng.', 'A tray of salt water in the sun. Water vapour, drawn as dashed rings, leaves. White piles of salt are left on the tray.'),
+              text: q('Phơi nắng, nước bay hơi hết. Muối còn lại trên khay.', 'In the sun, the water evaporates. The salt is left on the tray.') }
+          ] },
+          { type: 'figure', svg: figSaltFilter,
+            alt: q('Đổ nước muối qua giấy lọc. Giấy lọc không giữ lại gì, nước dưới cốc trong veo nhưng nếm vẫn mặn. Có dấu gạch chéo đỏ.', 'Salt water poured through filter paper. Nothing stays on the paper. The water in the glass is clear but still tastes salty. A red cross.'),
+            caption: q('Muối đã tan nên lọt qua giấy lọc. Nước dưới cốc vẫn mặn.', 'Dissolved salt goes through the paper. The water below is still salty.') },
+          { type: 'callout', kind: 'myth', text: q('**“Lọc được muối ra khỏi nước muối.”** Không được. Muối tan thành phần rất nhỏ, chui qua lỗ giấy lọc. Phải phơi cho nước bay hơi.',
+            '**“You can filter salt out of salt water.”** You cannot. Dissolved salt is in pieces small enough to pass through the paper. Let the water evaporate instead.') },
+          { type: 'figure', svg: figSaltField,
+            alt: q('Ruộng muối: nước biển được dẫn vào các ô ruộng nông. Nắng làm nước bay hơi dần. Ô cuối cùng chỉ còn những đống muối trắng.', 'Salt fields: sea water is let into shallow fields. The sun slowly evaporates the water. The last field has only white piles of salt.'),
+            caption: q('Làm muối từ nước biển cũng là cách phơi cho nước bay hơi.', 'Making salt from sea water works the same way: the water evaporates.') },
+          { type: 'check', question: { id: 'c-iron', type: 'mcq',
+            prompt: q('Mạt sắt lẫn vào cát. Con tách chúng bằng cách nào?', 'Iron filings got mixed into sand. How do you separate them?'),
+            options: [
+              { text: q('Dùng nam châm', 'Use a magnet'), correct: true, feedback: q('Chuẩn rồi. Nam châm hút sắt mà không hút cát, nên mạt sắt bám lên, cát ở lại.', 'Right. A magnet pulls iron but not sand, so the filings come up and the sand stays.') },
+              { text: q('Đổ qua giấy lọc', 'Use filter paper'), feedback: q('Hỗn hợp này khô, không có nước. Cả mạt sắt và cát đều nằm lại trên giấy.', 'This mixture is dry, with no water. The iron and the sand both stay on the paper.') },
+              { text: q('Đổ qua cái rây', 'Use a sieve'), feedback: q('Hạt mạt sắt và hạt cát nhỏ gần bằng nhau, nên cùng lọt qua lỗ rây.', 'Iron filings and sand grains are about the same size, so both fall through the sieve.') }
+            ],
+            explain: q('Chọn cách tách dựa vào chỗ khác nhau của hai chất: sắt bị nam châm hút, cát thì không.', 'Choose the way to separate from how the two substances differ: a magnet pulls iron, not sand.') } },
+          { type: 'callout', kind: 'myth', text: q('**“Đường tan trong nước là biến mất.”** Không phải. Nước vẫn ngọt. Để nước bay hơi hết, đường lại hiện ra.',
+            '**“Sugar that dissolves in water is gone.”** No. The water is still sweet. Let the water evaporate and the sugar appears again.') },
+          { type: 'callout', kind: 'model', text: q('Bàn tách chất là mô hình đơn giản. Rây ở đây có lỗ to hơn hạt cát, nhỏ hơn viên sỏi. Rây lỗ nhỏ hơn thì kết quả khác.',
+            'The bench is a simple model. Its sieve has holes bigger than a sand grain and smaller than a pebble. A finer sieve would give other results.') },
+          { type: 'callout', kind: 'warning', text: q('Không nếm chất lạ, chỉ nếm muối, đường khi bố mẹ cho phép. Cắt chai làm phễu thì nhờ bố mẹ. Để nam châm xa điện thoại, thẻ.',
+            'Never taste unknown things; taste salt or sugar only when a parent says yes. Ask a parent to cut a bottle into a funnel. Keep magnets away from phones and cards.') }
+        ]
+      },
+
+      /* 4 ---------------------------------------------------------------- */
+      summary: {
+        figure: { svg: figMap,
+          alt: q('Sơ đồ cả bài. Trên cùng là hỗn hợp: cốc cát và nước (cát không tan), cốc nước muối (dung dịch). Bên dưới là sáu ô: rây giữ sỏi, cho cát lọt qua; giấy lọc giữ cát, cho nước qua; để lắng rồi hớt lớp dầu; nam châm hút mạt sắt khỏi cát; phơi nắng nước muối còn lại muối; ruộng muối làm muối từ nước biển.',
+            'Map of the lesson. At the top, mixtures: sand and water (sand does not dissolve) and salt water (a solution). Below, six boxes: a sieve keeps pebbles and lets sand through; filter paper keeps sand and lets water through; let oil and water settle, then scoop off the oil; a magnet pulls iron filings out of sand; salt water dried in the sun leaves salt; salt fields make salt from sea water.'),
+          caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
+        keyPoints: [
+          { svg: picGravelSand, alt: q('Sỏi trộn với cát, mỗi chất vẫn như cũ.', 'Pebbles mixed with sand; each stays the same.'),
+            text: q('Trộn các chất, mỗi chất vẫn như cũ.', 'Mixed substances each stay the same.') },
+          { svg: picEvenSweet, alt: q('Nước đường ngọt đều ở trên, giữa, dưới.', 'Sugar water is equally sweet at the top, middle and bottom.'),
+            text: q('Dung dịch trong, đều, vẫn nếm thấy vị.', 'A solution is clear and even; you can taste it.') },
+          { svg: picSieve, alt: q('Rây giữ sỏi, cát lọt qua.', 'The sieve keeps the pebbles; the sand falls through.'),
+            text: q('Rây giữ hạt to, cho hạt nhỏ lọt.', 'A sieve keeps big grains, lets small ones through.') },
+          { svg: figSaltFilter, alt: q('Giấy lọc không giữ được muối đã tan.', 'Filter paper cannot hold back dissolved salt.'),
+            text: q('Giấy lọc giữ cát, muối tan lọt qua.', 'Filter paper keeps sand; dissolved salt goes through.') },
+          { svg: picMagnet, alt: q('Nam châm hút mạt sắt khỏi cát.', 'A magnet pulls iron filings out of sand.'),
+            text: q('Nam châm hút sắt ra khỏi cát.', 'A magnet pulls iron out of sand.') },
+          { svg: picSun, alt: q('Phơi nước muối, nước bay hơi, muối ở lại.', 'Salt water in the sun: the water goes, the salt stays.'),
+            text: q('Phơi nắng: nước bay hơi, muối ở lại.', 'In the sun the water goes; the salt stays.') }
+        ],
+        links: [
+          { lesson: 's4-water', note: q('Ở lớp 4 con đã thấy muối, đường tan trong nước, còn cát, dầu ăn thì không. Bài này gọi tên chúng là dung dịch và hỗn hợp, rồi tìm cách tách ra.',
+            'In grade 4 you saw salt and sugar dissolve in water, but not sand or oil. This lesson names them solutions and mixtures, and finds ways to separate them.') }
+        ]
+      },
+
+      /* 5 ---------------------------------------------------------------- */
+      practice: {
+        questions: [
+          { id: 'p-solution', type: 'classify', kind: 'explain',
+            prompt: q('Thứ nào là dung dịch, thứ nào không phải dung dịch?', 'Which ones are solutions, and which are not?'),
+            buckets: [{ id: 'sol', label: q('Dung dịch', 'Solution') }, { id: 'not', label: q('Không phải dung dịch', 'Not a solution') }],
+            items: [
+              { text: q('Nước muối đã khuấy tan', 'Salt stirred into water until it dissolves'), bucket: 'sol', feedback: q('Muối tan đều, không thấy, chỗ nào cũng mặn. Đó là dung dịch.', 'The salt dissolves evenly: you cannot see it and it is salty everywhere. A solution.') },
+              { text: q('Nước đường đã khuấy tan', 'Sugar stirred into water until it dissolves'), bucket: 'sol', feedback: q('Đường tan đều trong nước, nước trong và ngọt đều.', 'The sugar dissolves evenly. The water is clear and equally sweet.') },
+              { text: q('Cát khuấy với nước', 'Sand stirred into water'), bucket: 'not', feedback: q('Cát không tan, để yên là lắng xuống đáy.', 'Sand does not dissolve. Left still, it sinks.') },
+              { text: q('Dầu ăn khuấy với nước', 'Oil stirred into water'), bucket: 'not', feedback: q('Dầu ăn không tan, lại nổi thành lớp trên mặt nước.', 'Oil does not dissolve. It floats back up as a layer.') },
+              { text: q('Sỏi trộn với cát', 'Pebbles mixed with sand'), bucket: 'not', feedback: q('Đây là hỗn hợp hai chất rắn, không có chất nào tan cả.', 'This is a mixture of two solids. Nothing dissolves.') },
+              { text: q('Muối trộn với tiêu', 'Salt mixed with pepper'), bucket: 'not', feedback: q('Muối tiêu là hỗn hợp khô, vẫn nhìn rõ hạt muối, hạt tiêu.', 'Salt and pepper is a dry mixture. You can still see each grain.') }
+            ],
+            explain: q('Mọi dung dịch đều là hỗn hợp, nhưng chỉ khi một chất tan đều vào chất lỏng mới gọi là dung dịch.', 'Every solution is a mixture, but it is only a solution when one substance dissolves evenly in a liquid.') },
+
+          { id: 'p-method', type: 'classify', kind: 'real-world',
+            prompt: q('Mỗi hỗn hợp nên tách bằng cách nào?', 'Which way should you use to separate each mixture?'),
+            buckets: [
+              { id: 'sieve', label: q('Rây', 'Sieve') }, { id: 'filter', label: q('Lọc', 'Filter') },
+              { id: 'magnet', label: q('Nam châm', 'Magnet') }, { id: 'sun', label: q('Phơi nắng', 'Dry in the sun') }
+            ],
+            items: [
+              { text: q('Sỏi lẫn trong cát', 'Pebbles mixed in sand'), bucket: 'sieve', feedback: q('Sỏi to hơn lỗ rây nên ở lại, cát lọt qua.', 'Pebbles are bigger than the holes and stay; sand falls through.') },
+              { text: q('Hạt đậu xanh lẫn cát', 'Mung beans mixed with sand'), bucket: 'sieve', feedback: q('Hạt đậu to hơn hạt cát. Rây giữ đậu lại, cát lọt xuống.', 'The beans are bigger than the sand. The sieve keeps the beans.') },
+              { text: q('Nước đục vì lẫn cát', 'Water made cloudy by sand'), bucket: 'filter', feedback: q('Giấy lọc giữ hạt cát không tan, nước trong chảy qua.', 'Filter paper holds back the sand; clear water runs through.') },
+              { text: q('Nước lẫn bột phấn trắng', 'Water with chalk dust in it'), bucket: 'filter', feedback: q('Bột phấn không tan. Lọc thì bột ở lại trên giấy.', 'Chalk dust does not dissolve. It stays on the filter paper.') },
+              { text: q('Đinh ghim rơi vào hộp cát', 'Steel pins dropped in a box of sand'), bucket: 'magnet', feedback: q('Đinh ghim bằng thép bị nam châm hút, cát thì không.', 'Steel pins are pulled by a magnet; sand is not.') },
+              { text: q('Kẹp giấy sắt lẫn trong hộp cúc nhựa', 'Iron paper clips among plastic buttons'), bucket: 'magnet', feedback: q('Nam châm hút kẹp giấy sắt, không hút cúc nhựa.', 'The magnet pulls the iron clips, not the plastic buttons.') },
+              { text: q('Lấy muối từ nước biển', 'Getting salt from sea water'), bucket: 'sun', feedback: q('Muối đã tan nên không lọc được. Phơi cho nước bay hơi thì muối ở lại.', 'The salt is dissolved, so filtering fails. Let the water evaporate and the salt stays.') },
+              { text: q('Lấy lại muối từ cốc nước muối', 'Getting the salt back from salt water'), bucket: 'sun', feedback: q('Nước bay hơi hết thì muối còn lại.', 'When all the water evaporates, the salt is left.') }
+            ],
+            explain: q('Chọn cách tách theo chỗ khác nhau: to hay nhỏ, tan hay không tan, có bị nam châm hút không.', 'Choose by how the substances differ: big or small, dissolved or not, pulled by a magnet or not.') },
+
+          { id: 'p-filter-error', type: 'mcq', kind: 'find-error',
+            prompt: q('Na lọc nước muối qua giấy lọc. Nước chảy xuống trong veo. Na nói: “Muối nằm lại trên giấy rồi.” Na sai ở đâu?', 'Na filters salt water. The water that runs through is clear. Na says: “The salt stayed on the paper.” What is wrong?'),
+            figure: { svg: figSaltFilter, alt: q('Đổ nước muối qua giấy lọc. Giấy không giữ lại gì, nước dưới cốc vẫn mặn.', 'Salt water through filter paper. Nothing stays on the paper; the water below is still salty.') },
+            options: [
+              { text: q('Muối tan nên đi qua giấy lọc', 'Dissolved salt goes through the paper'), correct: true, feedback: q('Đúng thế. Muối tan thành phần rất nhỏ, chui qua lỗ giấy cùng nước. Nếm nước dưới cốc vẫn mặn.', 'Yes. Dissolved salt is in tiny pieces that pass through with the water. The water below still tastes salty.') },
+              { text: q('Na đúng, nước dưới cốc không mặn', 'Na is right: the water is not salty'), feedback: q('Nước trong không có nghĩa là không có muối. Nếm thử nước dưới cốc, con sẽ thấy vẫn mặn.', 'Clear water can still have salt in it. Taste the water in the glass: it is still salty.') },
+              { text: q('Muối đã biến mất khi tan vào nước', 'The salt vanished when it dissolved'), feedback: q('Muối không mất đi. Nước vẫn mặn, và phơi cho nước bay hơi thì muối lại hiện ra.', 'The salt is not gone. The water is still salty, and if the water evaporates the salt appears again.') }
+            ],
+            explain: q('Giấy lọc chỉ giữ được hạt chất rắn không tan. Chất đã tan đi qua giấy cùng với nước.', 'Filter paper only holds back solid grains that have not dissolved. Dissolved things pass through with the water.') },
+
+          { id: 'p-foil-whatif', type: 'mcq', kind: 'what-if',
+            prompt: q('Nếu thay mạt sắt bằng vụn giấy bạc (nhôm) trộn với cát, nam châm có hút vụn giấy bạc ra không?', 'What if you mix bits of aluminium foil into sand instead of iron filings? Will a magnet pull the foil out?'),
+            options: [
+              { text: q('Không, nam châm không hút nhôm', 'No, a magnet does not pull aluminium'), correct: true, feedback: q('Chính xác. Nam châm hút sắt, thép, nhưng không hút nhôm. Phải tìm cách tách khác.', 'Exactly. A magnet pulls iron and steel, but not aluminium. You need another way.') },
+              { text: q('Có, nam châm hút mọi kim loại', 'Yes, a magnet pulls every metal'), feedback: q('Nhiều người nghĩ vậy nhưng không đúng. Nam châm không hút nhôm, đồng. Con thử với lon nhôm sẽ thấy.', 'Many people think so, but no. A magnet does not pull aluminium or copper. Try it on a drink can.') },
+              { text: q('Có, vì vụn giấy bạc rất nhẹ', 'Yes, because the foil is very light'), feedback: q('Nhẹ không làm vật bị hút. Mẩu giấy thường cũng nhẹ mà nam châm không hút.', 'Being light does not make a thing pulled. Paper is light too, and a magnet does not pull it.') }
+            ],
+            explain: q('Mỗi cách tách chỉ dùng được khi hai chất khác nhau đúng ở điểm đó. Nam châm chỉ tách được vật bằng sắt, thép.', 'Each way works only if the substances differ in that way. A magnet only separates things made of iron or steel.') },
+
+          { id: 'p-sugar-wait', type: 'mcq', kind: 'predict',
+            prompt: q('Cốc nước đường đã khuấy tan, để yên trên bàn cả ngày. Đường có lắng xuống đáy không?', 'A glass of dissolved sugar water stands on the table all day. Does the sugar sink to the bottom?'),
+            options: [
+              { text: q('Không, vẫn ngọt đều như nhau', 'No, it stays equally sweet'), correct: true, feedback: q('Đúng rồi. Dung dịch không tự tách ra, để bao lâu vẫn ngọt đều.', 'Yes. A solution does not separate by itself; it stays equally sweet.') },
+              { text: q('Có, đường nặng nên lắng xuống đáy', 'Yes, sugar is heavy so it sinks'), feedback: q('Cát mới lắng, vì cát không tan. Đường đã tan đều vào nước nên không lắng nữa.', 'Sand sinks because it does not dissolve. Sugar has dissolved evenly, so it does not sink.') },
+              { text: q('Có, đường nổi lên trên như dầu', 'Yes, it floats up like oil'), feedback: q('Dầu nổi vì dầu không tan. Đường tan rồi thì không nổi thành lớp.', 'Oil floats because it does not dissolve. Dissolved sugar does not make a layer.') }
+            ],
+            explain: q('Trong dung dịch, chất được hoà tan phân bố đều và không tự lắng.', 'In a solution the dissolved substance is spread evenly and does not settle.') },
+
+          { id: 'p-sand-salt-order', type: 'order', kind: 'explain',
+            prompt: q('Cát lẫn trong nước muối. Con xếp các bước để lấy riêng cát và muối.', 'Sand is mixed into salt water. Put the steps in order to get the sand and the salt back.'),
+            items: [
+              { text: q('Đổ hỗn hợp qua giấy lọc', 'Pour the mixture through filter paper') },
+              { text: q('Cát nằm lại trên giấy lọc', 'The sand stays on the paper') },
+              { text: q('Hứng nước muối chảy xuống cốc', 'Catch the salt water in a glass') },
+              { text: q('Đổ nước muối ra khay, phơi nắng', 'Pour the salt water onto a tray in the sun') },
+              { text: q('Nước bay hơi hết, còn lại muối', 'The water evaporates; the salt is left') }
+            ],
+            wrongFeedback: q('Lọc trước để giữ cát lại. Nước muối chảy qua giấy, rồi mới phơi nắng để lấy muối.', 'Filter first to keep the sand. The salt water goes through, and then you dry it in the sun to get the salt.'),
+            explain: q('Hỗn hợp nhiều chất thì tách từng bước: lọc lấy cát, rồi phơi lấy muối.', 'For a mixture of several substances, separate step by step: filter out the sand, then dry out the salt.') },
+
+          { id: 'p-oil-filter', type: 'mcq', kind: 'explain',
+            prompt: q('Vì sao đổ dầu ăn lẫn nước qua giấy lọc thì không tách được?', 'Why does filter paper fail to separate oil and water?'),
+            options: [
+              { text: q('Vì dầu và nước đều thấm qua giấy', 'Oil and water both soak through'), correct: true, feedback: q('Đúng. Dầu và nước đều là chất lỏng, cả hai đều thấm qua giấy lọc.', 'Right. Oil and water are both liquids, and both soak through the paper.') },
+              { text: q('Vì dầu ăn đã tan hết vào trong nước', 'Because the oil dissolved in the water'), feedback: q('Dầu ăn không tan trong nước. Để yên, dầu nổi thành lớp riêng.', 'Oil does not dissolve in water. Left still, it floats as its own layer.') },
+              { text: q('Vì giấy lọc chỉ giữ lại được muối', 'Because filter paper only holds salt'), feedback: q('Giấy lọc không giữ được muối đã tan. Giấy giữ hạt rắn không tan, như cát.', 'Filter paper cannot hold dissolved salt. It holds solid grains that do not dissolve, like sand.') }
+            ],
+            explain: q('Dầu và nước tách bằng cách để lắng: dầu nổi lên, hớt lớp dầu ra.', 'Separate oil and water by letting it settle: the oil floats up and you scoop it off.') }
+        ]
+      },
+
+      /* 6 ---------------------------------------------------------------- */
+      apply: {
+        intro: q('Tách chất có ở khắp nơi: trong bếp, ở giếng nước, ngoài ruộng muối, ở bãi phế liệu.', 'Separating mixtures happens everywhere: in the kitchen, at the well, at the salt fields, at the scrapyard.'),
+        figure: { svg: figSaltField, alt: q('Ruộng muối: nước biển chảy vào các ô ruộng nông, nắng làm nước bay hơi, còn lại muối.', 'Salt fields: sea water flows into shallow fields; the sun evaporates the water and salt is left.') },
+        questions: [
+          { id: 'a-salt-field', type: 'mcq', kind: 'real-world',
+            prompt: q('Ruộng muối được làm rất nông và rộng, phơi giữa trời nắng gió. Vì sao?', 'Salt fields are very shallow and wide, open to the sun and wind. Why?'),
+            options: [
+              { text: q('Để nước bay hơi nhanh hơn', 'So the water evaporates faster'), correct: true, feedback: q('Chính xác. Nước nông, mặt rộng, có nắng gió thì nước bay hơi nhanh, muối sớm còn lại.', 'Exactly. Shallow, wide water in sun and wind evaporates fast, so the salt is left sooner.') },
+              { text: q('Để muối lắng xuống đáy ruộng', 'So the salt sinks to the bottom'), feedback: q('Muối đã tan trong nước biển nên không tự lắng. Phải chờ nước bay hơi.', 'The salt is dissolved in the sea water, so it does not sink. You have to wait for the water to evaporate.') },
+              { text: q('Để nước thấm hết xuống đất', 'So the water soaks into the ground'), feedback: q('Nước thấm xuống đất sẽ mang muối đi theo. Người ta muốn nước bay hơi lên, để muối ở lại trên mặt ruộng.', 'Water soaking away would take the salt with it. People want the water to evaporate so the salt stays on the field.') }
+            ],
+            explain: q('Muối tan trong nước biển. Nước bay hơi càng nhanh thì càng sớm có muối.', 'Salt is dissolved in sea water. The faster the water evaporates, the sooner there is salt.') },
+
+          { id: 'a-muddy-well', type: 'mcq', kind: 'real-world',
+            prompt: q('Sau mưa lũ, nước giếng đục vì lẫn đất cát. Muốn nước trong hơn, làm cách nào?', 'After a flood, the well water is cloudy with soil and sand. How can you make it clearer?'),
+            options: [
+              { text: q('Để lắng rồi lọc lấy nước trong', 'Let it settle, then filter it'), correct: true, feedback: q('Đúng rồi. Để yên cho đất cát lắng, rồi lọc để giữ lại hạt nhỏ còn sót.', 'Yes. Let the soil and sand sink, then filter out the small bits that are left.') },
+              { text: q('Phơi nắng cho nước bay hơi', 'Dry it in the sun'), feedback: q('Phơi thì nước bay đi mất, chỉ còn đất cát. Con cần giữ lại nước cơ mà.', 'Then the water goes into the air and only soil is left. You want to keep the water.') },
+              { text: q('Dùng nam châm hút hết đất cát ra', 'Use a magnet to pull out the soil'), feedback: q('Nam châm không hút đất cát. Nam châm chỉ hút sắt, thép.', 'A magnet does not pull soil or sand. It only pulls iron and steel.') }
+            ],
+            explain: q('Để lắng và lọc làm nước trong hơn. Nhưng nước trong chưa chắc sạch, phải đun sôi mới uống được.', 'Settling and filtering make water clearer. But clear water is not always clean: boil it before drinking.') },
+
+          { id: 'a-soup-fat', type: 'mcq', kind: 'real-world',
+            prompt: q('Nồi canh xương đang nóng, có váng mỡ nổi trên mặt. Mẹ bỏ bớt mỡ bằng cách nào?', 'A pot of hot bone soup has a layer of fat floating on top. How does Mum take some fat out?'),
+            options: [
+              { text: q('Lấy thìa hớt lớp mỡ trên mặt', 'Scoop the fat off the top'), correct: true, feedback: q('Đúng thế. Mỡ không tan, lại nhẹ hơn nước nên nổi lên trên. Hớt lớp trên là bỏ được mỡ.', 'Yes. Fat does not dissolve and floats on water, so you scoop off the top layer.') },
+              { text: q('Đổ canh qua rây cho mỡ ở lại', 'Pour it through a sieve'), feedback: q('Mỡ đang nóng là chất lỏng, chảy qua lỗ rây cùng nước canh.', 'Hot fat is a liquid, so it runs through the sieve with the soup.') },
+              { text: q('Khuấy thật đều cho mỡ tan hết', 'Stir hard so the fat dissolves'), feedback: q('Mỡ không tan trong nước. Khuấy xong để yên, mỡ lại nổi lên.', 'Fat does not dissolve in water. Stop stirring and it floats up again.') }
+            ],
+            explain: q('Chất lỏng không tan và nổi lên trên thì để lắng rồi hớt ra, như dầu ăn trên mặt nước.', 'A liquid that does not dissolve and floats can be left to settle and scooped off, like oil on water.') },
+
+          { id: 'a-scrapyard', type: 'mcq', kind: 'real-world',
+            prompt: q('Ở bãi phế liệu, người ta dùng một nam châm điện rất to treo trên cần cẩu. Để làm gì?', 'At a scrapyard, a huge electromagnet hangs from a crane. What is it for?'),
+            options: [
+              { text: q('Nhặt sắt thép ra khỏi đống phế liệu', 'Picking iron and steel out of the scrap'), correct: true, feedback: q('Chính xác. Nam châm hút sắt thép, để lại nhựa, gỗ, nhôm.', 'Exactly. The magnet picks up iron and steel and leaves plastic, wood and aluminium.') },
+              { text: q('Nhặt hết lon nhôm, dây đồng ra', 'Picking out aluminium cans and copper wire'), feedback: q('Nam châm không hút nhôm, đồng. Những thứ đó phải tách bằng cách khác.', 'A magnet does not pull aluminium or copper. They need another way.') },
+              { text: q('Làm đống phế liệu khô nhanh hơn', 'Drying the scrap faster'), feedback: q('Nam châm không làm khô được gì. Nó chỉ hút vật bằng sắt, thép.', 'A magnet does not dry anything. It only pulls iron and steel.') }
+            ],
+            explain: q('Tách sắt thép bằng nam châm là cách người ta làm thật để tái chế.', 'Separating iron and steel with magnets is really done for recycling.') }
+        ],
+        mission: q('**Thử ở nhà (làm cùng bố mẹ):**\n1. **Lọc:** khuấy một thìa cát vào cốc nước. Lót khăn giấy vào phễu (hoặc đầu chai nhựa, nhờ bố mẹ cắt), đổ qua rồi xem cát ở lại đâu.\n2. **Phơi:** hoà một thìa muối với ít nước, đổ ra đĩa, để chỗ nắng vài ngày.\n3. **Nam châm:** trộn vài kẹp giấy vào bát gạo, dùng nam châm tủ lạnh hút ra.\nKhông nếm thứ gì lạ. Để nam châm xa điện thoại và thẻ.',
+          '**Try at home (with a parent):**\n1. **Filter:** stir a spoon of sand into a glass of water. Line a funnel (or a bottle top a parent cuts off) with a paper towel, pour it through, and see where the sand stays.\n2. **Dry:** mix a spoon of salt with a little water, pour it onto a plate and leave it in a sunny place for a few days.\n3. **Magnet:** mix a few paper clips into a bowl of rice and pull them out with a fridge magnet.\nDo not taste anything unknown. Keep magnets away from phones and cards.')
+      },
+
+      /* 7 ---------------------------------------------------------------- */
+      review: {
+        cards: [
+          { id: 'mixture', front: q('Hỗn hợp là gì? Con cho một ví dụ.', 'What is a mixture? Give an example.'),
+            back: q('Hai hay nhiều chất trộn lẫn, mỗi chất vẫn giữ tính chất của nó. Ví dụ: sỏi trộn cát, muối tiêu.', 'Two or more substances mixed, each keeping its own properties. Examples: pebbles and sand, salt and pepper.') },
+          { id: 'solution', front: q('Nước muối khác cát khuấy với nước thế nào?', 'How is salt water different from sand stirred into water?'),
+            back: q('Nước muối là dung dịch: muối tan đều, không thấy, không lắng. Cát không tan và lắng xuống.', 'Salt water is a solution: the salt dissolves evenly, cannot be seen and does not sink. Sand does not dissolve and sinks.') },
+          { id: 'filter-myth', front: q('Lọc nước muối qua giấy lọc có lấy được muối không? Vì sao?', 'Can filter paper get the salt out of salt water? Why?'),
+            back: q('Không. Muối đã tan nên chui qua giấy cùng nước. Phải phơi cho nước bay hơi.', 'No. Dissolved salt passes through with the water. Let the water evaporate instead.'),
+            figure: { svg: figSaltFilter, alt: q('Nước muối qua giấy lọc, nước dưới cốc vẫn mặn.', 'Salt water through filter paper; the water below is still salty.') } },
+          { id: 'sieve', front: q('Rây tách được hỗn hợp như thế nào?', 'What kind of mixture can a sieve separate?'),
+            back: q('Hỗn hợp hạt to và hạt nhỏ, như sỏi và cát. Hạt nhỏ lọt qua lỗ, hạt to ở lại.', 'Big and small grains, like pebbles and sand. Small grains fall through; big ones stay.') },
+          { id: 'magnet', front: q('Vì sao nam châm tách được mạt sắt khỏi cát?', 'Why can a magnet separate iron filings from sand?'),
+            back: q('Vì nam châm hút sắt mà không hút cát.', 'Because a magnet pulls iron but not sand.') },
+          { id: 'oil', front: q('Tách dầu ăn ra khỏi nước bằng cách nào?', 'How do you separate cooking oil from water?'),
+            back: q('Để yên cho dầu nổi thành lớp, rồi hớt lớp dầu ra.', 'Leave it still so the oil floats up as a layer, then scoop it off.') },
+          { id: 'salt-field', front: q('Ruộng muối lấy muối từ nước biển như thế nào?', 'How do salt fields get salt from sea water?'),
+            back: q('Phơi nước biển dưới nắng gió. Nước bay hơi, muối ở lại.', 'Sea water is left in the sun and wind. The water evaporates and the salt stays.'),
+            figure: { svg: figSaltField, alt: q('Ruộng muối: nước biển vào ruộng nông, nắng làm nước bay hơi, còn lại muối.', 'Salt fields: sea water in shallow fields; the sun evaporates it and salt is left.') } },
+          { id: 'link-s4', front: q('Lớp 4 con thấy muối tan trong nước. Nước muối đó gọi là gì?', 'In grade 4 you saw salt dissolve in water. What do we call that salt water?'),
+            back: q('Là một dung dịch. Muốn lấy lại muối, con để nước bay hơi.', 'A solution. To get the salt back, let the water evaporate.') }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
