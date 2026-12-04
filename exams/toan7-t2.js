@@ -31,10 +31,10 @@
     return card(s + T(245, 176, '2x + 1', '', { size: 24, weight: 800, fill: INK }) + T(64, 92, 'x − 1', '', { size: 24, weight: 800, fill: INK }), 200);
   })();
   var figTickets = card(
-    '<rect x="30" y="36" width="150" height="100" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="3"/><rect x="220" y="36" width="150" height="100" rx="10" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>' +
-    T(105, 68, 'Người lớn', 'Adult', { size: 18, weight: 800, fill: '#92400e' }) + T(105, 120, '60 000 đ', '', { size: 20, weight: 900, fill: '#92400e' }) +
-    T(295, 68, 'Trẻ em', 'Child', { size: 18, weight: 800, fill: '#166534' }) + T(295, 120, '40 000 đ', '', { size: 20, weight: 900, fill: '#166534' }) +
-    T(105, 170, '× x vé', '× x tickets', { size: 20, weight: 800, fill: INK }) + T(295, 170, '× y vé', '× y tickets', { size: 20, weight: 800, fill: INK }), 206);
+    '<rect x="30" y="20" width="150" height="130" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="3"/><rect x="220" y="20" width="150" height="130" rx="10" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>' +
+    T(105, 52, 'Người lớn', 'Adult', { size: 18, weight: 800, fill: '#92400e' }) + T(105, 108, '60 000 đ', '60,000 VND', { size: 20, weight: 900, fill: '#92400e' }) +
+    T(295, 52, 'Trẻ em', 'Child', { size: 18, weight: 800, fill: '#166534' }) + T(295, 108, '40 000 đ', '40,000 VND', { size: 20, weight: 900, fill: '#166534' }) +
+    T(105, 180, '× x vé', '× x tickets', { size: 20, weight: 800, fill: INK }) + T(295, 180, '× y vé', '× y tickets', { size: 20, weight: 800, fill: INK }), 216);
 
   /* ---------- câu hỏi ---------- */
   var groups = [
@@ -69,7 +69,7 @@
           o('15', '15', 'Con quên dấu âm của y ở hạng tử đầu. 3² · (−1) = −9, không phải 9.', 'You lost the minus of y in the first term: 3² · (−1) = −9, not 9.'),
           o('3', '3', 'Con thay y = 1 thay vì y = −1, nên cả hai hạng tử đều sai dấu.', 'You used y = 1 instead of −1, so both terms have the wrong sign.')
         ], '3² · (−1) − 2 · 3 · (−1) = −9 + 6 = −3.', '9 · (−1) − 2 · 3 · (−1) = −9 + 6 = −3.'),
-        q('m7-tickets', 'real-world', 'Vé xem phim giá như trong hình. Biểu thức nào cho số tiền (đồng) mua x vé người lớn và y vé trẻ em?', 'Ticket prices are shown. Which expression gives the cost (dong) of x adult and y child tickets?', [
+        q('m7-tickets', 'real-world', 'Giá vé xem phim ghi trong hình. Biểu thức nào biểu thị số tiền (đồng) để mua x vé người lớn và y vé trẻ em?', 'Ticket prices are shown. Which expression gives the cost (dong) of x adult and y child tickets?', [
           ok('60 000x + 40 000y', '60,000x + 40,000y'),
           o('100 000(x + y)', '100,000(x + y)', 'Con cộng hai giá vé rồi nhân với tổng số vé. Mỗi loại vé có giá riêng nên phải nhân riêng.', 'You added the prices and multiplied by all tickets. Each kind has its own price.'),
           o('60 000y + 40 000x', '60,000y + 40,000x', 'Con ghép nhầm giá. Vé người lớn (x vé) giá 60 000 đồng.', 'You swapped the prices. The x adult tickets cost 60,000 each.'),
@@ -102,7 +102,7 @@
         ], 'Sắp xếp lại: Q(x) = x⁴ − 3x² − 2x + 5. Hệ số cao nhất là 1, hệ số tự do là 5.', 'Q(x) = x⁴ − 3x² − 2x + 5: leading coefficient 1, constant term 5.'),
         q('m7-arrange', 'explain', 'Sắp xếp 3x − 7 + x³ − 2x² theo luỹ thừa giảm của biến.', 'Write 3x − 7 + x³ − 2x² in decreasing powers of x.', [
           ok('x³ − 2x² + 3x − 7', 'x³ − 2x² + 3x − 7'),
-          o('x³ + 2x² + 3x − 7', 'x³ + 2x² + 3x − 7', 'Con làm mất dấu trừ của −2x² khi chuyển chỗ. Hạng tử đi cùng dấu đứng trước nó.', 'You lost the minus of −2x². A term keeps its sign when it moves.'),
+          o('x³ + 2x² + 3x − 7', 'x³ + 2x² + 3x − 7', 'Con làm mất dấu trừ của −2x² khi chuyển chỗ. Khi đổi chỗ, mỗi hạng tử mang theo dấu đứng trước nó.', 'You lost the minus of −2x². A term keeps its sign when it moves.'),
           o('−7 + 3x − 2x² + x³', '−7 + 3x − 2x² + x³', 'Con xếp theo luỹ thừa tăng. Đề hỏi luỹ thừa giảm, số mũ lớn đứng trước.', 'That is increasing order. Decreasing means the biggest power first.')
         ], 'Số mũ giảm dần 3, 2, 1, 0: x³ − 2x² + 3x − 7.', 'Powers 3, 2, 1, 0: x³ − 2x² + 3x − 7.'),
         q('m7-root', 'compute', 'x = 2 là nghiệm của đa thức nào?', 'x = 2 is a root of which polynomial?', [
@@ -118,8 +118,7 @@
       ] },
     { title: { vi: 'Phần 3 · Cộng, trừ đa thức một biến (Bài 26)', en: 'Part 3 · Adding and subtracting polynomials (Lesson 26)' },
       recap: [
-        { vi: 'Cộng, trừ đa thức: nhóm các hạng tử cùng số mũ rồi cộng, trừ hệ số. Trừ đa thức thì **đổi dấu mọi hạng tử** của đa thức bị trừ.', en: 'Group terms with the same power and add or subtract their coefficients. When subtracting, **change the sign of every term** being subtracted.' },
-        { vi: 'Trong câu 12 và 13: P(x) = 2x² − 3x + 1, Q(x) = −x² + 5x − 4.', en: 'In questions 12 and 13: P(x) = 2x² − 3x + 1, Q(x) = −x² + 5x − 4.' }
+        { vi: 'Cộng, trừ đa thức: nhóm các hạng tử cùng số mũ rồi cộng, trừ hệ số. Trừ đa thức thì **đổi dấu mọi hạng tử** của đa thức bị trừ.', en: 'Group terms with the same power and add or subtract their coefficients. When subtracting, **change the sign of every term** being subtracted.' }
       ],
       items: [
         q('m7-add', 'compute', 'Cho P(x) = 2x² − 3x + 1 và Q(x) = −x² + 5x − 4. Tính P(x) + Q(x).', 'P(x) = 2x² − 3x + 1, Q(x) = −x² + 5x − 4. Find P(x) + Q(x).', [
@@ -127,7 +126,7 @@
           o('3x² − 8x + 5', '3x² − 8x + 5', 'Con làm phép trừ P(x) − Q(x). Đề hỏi tổng.', 'That is P(x) − Q(x). The question asks for the sum.'),
           o('x² + 8x − 3', 'x² + 8x − 3', 'Con cộng −3x với 5x thành 8x vì bỏ dấu. −3x + 5x = 2x.', 'You dropped the sign: −3x + 5x = 2x, not 8x.')
         ], '(2 − 1)x² + (−3 + 5)x + (1 − 4) = x² + 2x − 3.', '(2 − 1)x² + (−3 + 5)x + (1 − 4) = x² + 2x − 3.'),
-        q('m7-sub', 'compute', 'Với P(x), Q(x) như câu trên, tính P(x) − Q(x).', 'With the same P(x) and Q(x), find P(x) − Q(x).', [
+        q('m7-sub', 'compute', 'Cho P(x) = 2x² − 3x + 1 và Q(x) = −x² + 5x − 4. Tính P(x) − Q(x).', 'P(x) = 2x² − 3x + 1, Q(x) = −x² + 5x − 4. Find P(x) − Q(x).', [
           ok('3x² − 8x + 5', '3x² − 8x + 5'),
           o('3x² + 2x − 3', '3x² + 2x − 3', 'Con chỉ đổi dấu hạng tử đầu của Q(x). Phải đổi dấu cả ba hạng tử.', 'You changed only the first sign of Q(x). Change all three.'),
           o('x² + 2x − 3', 'x² + 2x − 3', 'Con làm phép cộng. Đề hỏi hiệu P(x) − Q(x).', 'That is the sum. The question asks for the difference.'),
@@ -203,7 +202,7 @@
   var written = [
     { id: 'w1', points: 1,
       prompt: { vi: '**Bài 1** (1 điểm). Cho P(x) = 3x³ − 2x² + x − 5 và Q(x) = −3x³ + 4x² − 2.\na) Tính P(x) + Q(x).\nb) Tính giá trị của P(x) + Q(x) tại x = 2.', en: '**Problem 1** (1 point). P(x) = 3x³ − 2x² + x − 5 and Q(x) = −3x³ + 4x² − 2.\na) Find P(x) + Q(x).\nb) Evaluate P(x) + Q(x) at x = 2.' },
-      solution: { vi: 'a) Nhóm các hạng tử cùng số mũ:\nP(x) + Q(x) = (3x³ − 3x³) + (−2x² + 4x²) + x + (−5 − 2)\n= 0 + 2x² + x − 7 = **2x² + x − 7**.\nb) Tại x = 2: 2 · 2² + 2 − 7 = 8 + 2 − 7 = **3**.\nTự chấm:\n• Đúng hết: a) ra 2x² + x − 7 và b) ra 3.\n• Đúng một phần: a) đúng nhưng b) tính sai; hoặc a) sai đúng một hệ số hay một dấu nhưng b) con tính đúng từ kết quả của mình.\n• Chưa đúng: không nhóm được các hạng tử cùng số mũ, hoặc sai từ hai chỗ trở lên.',
+      solution: { vi: 'a) Nhóm các hạng tử cùng số mũ:\nP(x) + Q(x) = (3x³ − 3x³) + (−2x² + 4x²) + x + (−5 − 2)\n= 0 + 2x² + x − 7 = **2x² + x − 7**.\nb) Tại x = 2: 2 · 2² + 2 − 7 = 8 + 2 − 7 = **3**.\nTự chấm:\n• Đúng hết: a) ra 2x² + x − 7 và b) ra 3.\n• Đúng một phần: a) đúng nhưng b) tính sai; hoặc a) chỉ sai một hệ số hay một dấu, còn b) con tính đúng theo kết quả a) của mình.\n• Chưa đúng: không nhóm được các hạng tử cùng số mũ, hoặc sai từ hai chỗ trở lên.',
         en: 'a) Group like terms: (3x³ − 3x³) + (−2x² + 4x²) + x + (−5 − 2) = **2x² + x − 7**.\nb) At x = 2: 8 + 2 − 7 = **3**.\nSelf-marking:\n• All right: a) 2x² + x − 7 and b) 3.\n• Partly right: a) right but b) wrong; or a) has one wrong coefficient or sign but b) is worked correctly from your own a).\n• Not yet right: like terms not grouped, or two or more mistakes.' } },
     { id: 'w2', points: 1,
       prompt: { vi: '**Bài 2** (1 điểm). Thực hiện phép nhân (x + 3)(2x² − x + 1).', en: '**Problem 2** (1 point). Multiply (x + 3)(2x² − x + 1).' },
@@ -211,7 +210,7 @@
         en: 'x(2x² − x + 1) = 2x³ − x² + x; 3(2x² − x + 1) = 6x² − 3x + 3. Add and simplify: **2x³ + 5x² − 2x + 3**. Check at x = 1: 4 · 2 = 8 and 2 + 5 − 2 + 3 = 8.\nSelf-marking:\n• All right: 2x³ + 5x² − 2x + 3.\n• Partly right: all six products made, but one coefficient or sign wrong when simplifying.\n• Not yet right: products missing, or two or more mistakes.' } },
     { id: 'w3', points: 1,
       prompt: { vi: '**Bài 3** (1 điểm). Một hình chữ nhật có diện tích (2x² + 7x + 3) cm² và chiều rộng (x + 3) cm.\na) Tìm biểu thức biểu thị chiều dài.\nb) Tính chiều dài khi x = 4.', en: '**Problem 3** (1 point). A rectangle has area (2x² + 7x + 3) cm² and width (x + 3) cm.\na) Find an expression for its length.\nb) Find the length when x = 4.' },
-      solution: { vi: 'a) Chiều dài = diện tích : chiều rộng. Chia 2x² + 7x + 3 cho x + 3:\n• 2x² : x = 2x; 2x · (x + 3) = 2x² + 6x; lấy 2x² + 7x + 3 trừ đi được x + 3.\n• x : x = 1; 1 · (x + 3) = x + 3; trừ đi được dư 0.\nVậy chiều dài là **2x + 1** (cm).\nThử lại: (x + 3)(2x + 1) = 2x² + x + 6x + 3 = 2x² + 7x + 3. Đúng.\nb) Khi x = 4, chiều dài là 2 · 4 + 1 = **9** (cm).\nTự chấm:\n• Đúng hết: a) ra 2x + 1 và b) ra 9 cm.\n• Đúng một phần: a) đúng nhưng b) sai; hoặc đặt đúng phép chia, làm đúng bước đầu nhưng sai ở bước sau.\n• Chưa đúng: không nhận ra phải chia diện tích cho chiều rộng, hoặc nhân thay vì chia.',
+      solution: { vi: 'a) Chiều dài = diện tích : chiều rộng. Chia 2x² + 7x + 3 cho x + 3:\n• 2x² : x = 2x; 2x · (x + 3) = 2x² + 6x; lấy 2x² + 7x + 3 trừ đi 2x² + 6x, còn x + 3.\n• x : x = 1; 1 · (x + 3) = x + 3; trừ đi được dư 0.\nVậy chiều dài là **2x + 1** (cm).\nThử lại: (x + 3)(2x + 1) = 2x² + x + 6x + 3 = 2x² + 7x + 3. Đúng.\nb) Khi x = 4, chiều dài là 2 · 4 + 1 = **9** (cm).\nTự chấm:\n• Đúng hết: a) ra 2x + 1 và b) ra 9 cm.\n• Đúng một phần: a) đúng nhưng b) sai; hoặc đặt đúng phép chia, làm đúng bước đầu nhưng sai ở bước sau.\n• Chưa đúng: không nhận ra phải chia diện tích cho chiều rộng, hoặc nhân thay vì chia.',
         en: 'a) Length = area ÷ width. 2x² : x = 2x, 2x(x + 3) = 2x² + 6x, leaving x + 3; x : x = 1, leaving 0. Length = **2x + 1** cm. Check: (x + 3)(2x + 1) = 2x² + 7x + 3.\nb) At x = 4: 2 · 4 + 1 = **9** cm.\nSelf-marking:\n• All right: a) 2x + 1 and b) 9 cm.\n• Partly right: a) right but b) wrong; or the division is set up and the first step is right but a later step is wrong.\n• Not yet right: you did not divide area by width, or multiplied instead.' } }
   ];
 

@@ -60,10 +60,10 @@
   var figQuad = card(polygon(QUAD, ['7 cm', '5 cm', '6 cm', '4 cm'], '#fef3c7', 28), 236);
 
   /** Hình chữ nhật vẽ đúng tỉ lệ: dài × rộng (px), nhãn chiều dài ở dưới, chiều rộng ở bên trái. */
-  function rect(w, h, lenLabel, widLabel, fill, extra) {
-    var x = Math.round(220 - w / 2), y = 26;
+  function rect(w, h, lenLabel, widLabel, fill, extra, widGap) {
+    var x = Math.round(220 - w / 2), y = 26, gap = widGap || 40;
     return card('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + BLUE + '" stroke-width="4"/>' + (extra || '') +
-      T(x + w / 2, y + h + 32, lenLabel, '', LBL) + T(x - 40, y + h / 2 + 8, widLabel, '', LBL), y + h + 52);
+      T(x + w / 2, y + h + 32, lenLabel, '', LBL) + T(x - gap, y + h / 2 + 8, widLabel, '', LBL), y + h + 52);
   }
   var figRect85 = rect(8 * 28, 5 * 28, '8 cm', '5 cm', '#dcfce7');
   var figRect94 = rect(9 * 28, 4 * 28, '9 cm', '4 cm', '#fde68a');
@@ -71,7 +71,7 @@
   /** Vườn rau 25 m × 15 m có hàng rào nét đứt quanh viền. */
   var figGarden = rect(25 * 10, 15 * 10, '25 m', '15 m', '#bbf7d0',
     [0, 1, 2, 3, 4].map(function (i) { return '<path d="M' + (105 + i * 46) + ',70 q8,-14 16,0 q8,-14 16,0" stroke="#15803d" stroke-width="3" fill="none"/>'; }).join('') +
-    '<rect x="85" y="16" width="270" height="170" fill="none" stroke="#92400e" stroke-width="3" stroke-dasharray="10 6"/>');
+    '<rect x="85" y="16" width="270" height="170" fill="none" stroke="#92400e" stroke-width="3" stroke-dasharray="10 6"/>', 56);
 
   /** Hình vuông cạnh s px, có vạch đánh dấu bốn cạnh bằng nhau, nhãn một cạnh. */
   function square(s, label, fill) {
@@ -163,7 +163,7 @@
       q('t3-area-compare', 'explain', 'Mỗi ô vuông là 1 cm². Hình nào có diện tích lớn hơn?', 'Each square is 1 cm². Which shape has the larger area?', [
         o('Hình B', 'Shape B', 'Đúng rồi. Hình B có 9 ô, hình A có 5 ô.', 'Right. B has 9 squares, A has 5.', true),
         o('Hình A', 'Shape A', 'Hình A dài hơn nhưng chỉ có 5 ô. Hình B có 9 ô.', 'A is longer but has only 5 squares. B has 9.'),
-        o('Hai hình bằng nhau', 'They are equal', 'Hai hình có chu vi bằng nhau (cùng 12 cm), nhưng diện tích thì khác. Hình A có 5 ô, hình B có 9 ô.', 'Their perimeters are equal (12 cm each), but area is the squares inside: 5 is not 9.')
+        o('Diện tích bằng nhau', 'Their areas are equal', 'Hai hình có chu vi bằng nhau (cùng 12 cm), nhưng diện tích thì khác. Hình A có 5 ô, hình B có 9 ô.', 'Their perimeters are equal (12 cm each), but area is the squares inside: 5 is not 9.')
       ], 'So diện tích thì đếm số ô vuông. Hình A có 5 ô, hình B có 9 ô.', 'To compare areas, count the squares: A has 5, B has 9.',
         fig(figCompare, 'Hình A là một hàng 5 ô vuông màu xanh. Hình B là hình vuông 3 hàng, mỗi hàng 3 ô màu hồng.', 'Shape A is one blue row of 5 squares. Shape B is a pink square of 3 rows of 3.')),
       q('t3-area-rect', 'compute', 'Diện tích hình chữ nhật là bao nhiêu?', 'What is the area of the rectangle?', [
@@ -194,13 +194,13 @@
       ], 'Cộng từ phải sang trái và nhớ sang hàng bên trái: 3 657 + 2 485 = 6 142.', 'Add right to left and carry: 3,657 + 2,485 = 6,142.'),
       q('t3-sub', 'compute', '7 205 − 2 638 = ?', '7,205 − 2,638 = ?', [
         o('4 567', '4,567', 'Đúng rồi. Thử lại: 4 567 + 2 638 = 7 205.', 'Right. Check: 4,567 + 2,638 = 7,205.', true),
-        o('5 433', '5,433', 'Con lấy số lớn trừ số bé ở mỗi hàng (8 − 5, 3 − 0). Chữ số ở trên bé hơn thì phải lấy thêm 10 để trừ, rồi nhớ 1 sang hàng bên trái.', 'You took the smaller digit from the bigger in each place (8 − 5, 3 − 0). When the top digit is smaller, take 1 from the next place.'),
-        o('5 677', '5,677', 'Con lấy thêm 10 để trừ nhưng quên nhớ 1 sang hàng bên trái.', 'You took an extra 10 to subtract but forgot to carry 1 to the next place.')
-      ], '15 − 8 = 7, viết 7 nhớ 1. 3 thêm 1 là 4, 10 − 4 = 6, viết 6 nhớ 1. 6 thêm 1 là 7, 12 − 7 = 5, viết 5 nhớ 1. 2 thêm 1 là 3, 7 − 3 = 4.', 'Right to left: 15 − 8 = 7, carry 1; 10 − 4 = 6, carry 1; 12 − 7 = 5, carry 1; 7 − 3 = 4.'),
+        o('5 433', '5,433', 'Con lấy số lớn trừ số bé ở mỗi hàng (8 − 5, 3 − 0). 5 không trừ được 8 thì lấy 15 − 8, rồi nhớ 1 sang hàng bên trái.', 'You took the smaller digit from the bigger in each place (8 − 5, 3 − 0). 5 − 8 does not work, so do 15 − 8 and borrow 1 from the next place.'),
+        o('5 677', '5,677', 'Con đã lấy 15 − 8 nhưng quên nhớ 1 sang hàng bên trái.', 'You did 15 − 8 but forgot to pay back the 1 you borrowed.')
+      ], '5 không trừ được 8, lấy 15 − 8 = 7, viết 7 nhớ 1. 3 thêm 1 là 4; 0 không trừ được 4, lấy 10 − 4 = 6, viết 6 nhớ 1. 6 thêm 1 là 7; 2 không trừ được 7, lấy 12 − 7 = 5, viết 5 nhớ 1. 2 thêm 1 là 3; 7 − 3 = 4.', 'Right to left, borrowing each time: 15 − 8 = 7; 10 − 4 = 6; 12 − 7 = 5; 7 − 3 = 4.'),
       q('t3-library', 'real-world', 'Thư viện có 4 500 quyển sách. Các bạn mượn đi 1 250 quyển. Thư viện còn lại bao nhiêu quyển?', 'A library has 4,500 books. Children borrow 1,250. How many books are left?', [
         o('3 250 quyển', '3,250 books', 'Đúng rồi. 4 500 − 1 250 = 3 250.', 'Right. 4,500 − 1,250 = 3,250.', true),
         o('5 750 quyển', '5,750 books', 'Con làm phép cộng. Sách bị mượn đi thì bớt đi, phải làm phép trừ.', 'You added. Books taken away means subtract.'),
-        o('3 350 quyển', '3,350 books', 'Ở hàng chục, 0 không trừ được 5, con lại lấy 5 − 0. Phải lấy 10 − 5 = 5, viết 5 nhớ 1 sang hàng trăm.', 'In the tens, 0 − 5 does not work, so you did 5 − 0. Do 10 − 5 = 5 and carry 1 to the hundreds.')
+        o('3 350 quyển', '3,350 books', 'Ở hàng chục, 0 không trừ được 5, con lại lấy 5 − 0. Phải lấy 10 − 5 = 5, viết 5 nhớ 1 sang hàng trăm.', 'In the tens, 0 − 5 does not work, so you did 5 − 0. Do 10 − 5 = 5 and borrow 1 from the hundreds.')
       ], 'Số sách còn lại là 4 500 − 1 250 = 3 250 (quyển).', 'Books left: 4,500 − 1,250 = 3,250.'),
       q('t3-missing', 'compute', '? − 1 800 = 2 700. Số ở dấu ? là số nào?', '? − 1,800 = 2,700. What number is the question mark?', [
         o('4 500', '4,500', 'Đúng rồi. Số bị trừ = hiệu + số trừ = 2 700 + 1 800.', 'Right. The first number = 2,700 + 1,800.', true),
@@ -221,7 +221,7 @@
       ], 'Đếm được 3 xe. Ta tính 1 250 × 3 = 3 750 (kg).', 'There are 3 trucks: 1,250 × 3 = 3,750 kg.',
         fig(figTrucks, 'Ba xe tải, thùng mỗi xe ghi 1 250 kg.', 'Three trucks, each marked 1,250 kg.')),
       q('t3-div', 'compute', '2 856 : 7 = ?', '2,856 ÷ 7 = ?', [
-        o('408', '408', 'Đúng rồi. 28 : 7 = 4, hạ 5 được 0, hạ 6 được 56 : 7 = 8.', 'Right. 28 ÷ 7 = 4; 5 ÷ 7 is 0; 56 ÷ 7 = 8.', true),
+        o('408', '408', 'Đúng rồi. 28 : 7 = 4. Hạ 5, 5 bé hơn 7 nên viết 0. Hạ 6 được 56, 56 : 7 = 8.', 'Right. 28 ÷ 7 = 4; 5 ÷ 7 is 0; 56 ÷ 7 = 8.', true),
         o('48', '48', 'Con quên viết 0 ở thương. Hạ 5 xuống, 5 bé hơn 7 nên viết 0.', 'You left out the 0. Bring down 5: it is less than 7, so write 0.'),
         o('2 849', '2,849', 'Con trừ đi 7. Đề bài là phép chia cho 7.', 'You subtracted 7. The question divides by 7.')
       ], '2 856 : 7 = 408. Thử lại: 408 × 7 = 2 856.', '2,856 ÷ 7 = 408. Check: 408 × 7 = 2,856.'),

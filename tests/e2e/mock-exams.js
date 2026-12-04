@@ -158,7 +158,6 @@ async function takeExam(page, viewport, examId, opts) {
         await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + c);
         await page.waitForSelector('[data-mock-month="2"][data-mock-status="done"] [data-mock-best]');
       }
-      check(errors.length === 0, 'console errors after February: ' + errors.join(' | '));
       check(errors.length === 0, 'console errors: ' + errors.join(' | '));
       await browser.close();
     }

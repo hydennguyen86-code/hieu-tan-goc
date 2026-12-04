@@ -80,8 +80,10 @@
     s += '<path d="M186,62 q14,12 28,0" stroke="' + RED + '" stroke-width="5" fill="#fca5a5" stroke-linecap="round"/>';   // miệng
     s += '<path d="M200,70 C200,96 210,112 214,128" stroke="#f97316" stroke-width="9" fill="none" stroke-linecap="round"/>';   // thực quản
     s += '<ellipse cx="240" cy="150" rx="32" ry="22" transform="rotate(-24 240 150)" fill="#fb923c" stroke="#9a3412" stroke-width="3"/>';   // dạ dày
-    s += '<path d="M150,276 V192 H262 V270 C262,290 222,286 206,296 V306" stroke="#a16207" stroke-width="16" fill="none" stroke-linejoin="round"/>';   // ruột già
+    s += '<path d="M150,276 V192 H262 V270 C262,290 222,286 206,296 V306" stroke="#a16207" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';   // ruột già
     s += '<path d="M172,206 h56 q10,0 10,10 q0,10 -10,10 h-56 q-10,0 -10,10 q0,10 10,10 h56 q10,0 10,10 q0,10 -10,10 h-56" stroke="#f472b6" stroke-width="9" fill="none" stroke-linecap="round"/>';   // ruột non
+    s += '<path d="M222,166 C214,184 182,190 172,206" stroke="#f472b6" stroke-width="9" fill="none" stroke-linecap="round"/>';   // dạ dày -> ruột non
+    s += '<path d="M172,266 C160,266 154,270 152,276" stroke="#f472b6" stroke-width="9" fill="none" stroke-linecap="round"/>';   // ruột non -> ruột già
     s += '<circle cx="206" cy="310" r="5" fill="#78350f"/>';   // hậu môn
     return s;
   }
@@ -142,7 +144,7 @@
         fig(figTreeTable, 'Một cây to có thân nâu, mũi tên chỉ sang một chiếc bàn gỗ.', 'A big tree with a brown trunk; an arrow points to a wooden table.')),
       q('n3-wool', 'real-world', 'Len để đan chiếc áo này lấy từ đâu?', 'Where does the wool for this jumper come from?', [
         o('Lông con cừu', 'Sheep’s fleece', 'Đúng rồi. Người ta cắt lông cừu, kéo thành sợi len.', 'Right. Sheep are sheared and the fleece is spun into wool.', true),
-        o('Quả của cây bông', 'Cotton plant bolls', 'Cây bông cho sợi bông để may áo phông. Len là lông cừu.', 'Cotton makes T-shirts. Wool is sheep’s fleece.'),
+        o('Quả của cây bông', 'Cotton plants', 'Cây bông cho sợi bông để may áo phông. Len là lông cừu.', 'Cotton makes T-shirts. Wool is sheep’s fleece.'),
         o('Kén của con tằm', 'Silkworm cocoons', 'Kén tằm cho tơ để dệt lụa. Len là lông cừu.', 'Cocoons give silk. Wool is sheep’s fleece.')
       ], 'Áo len làm từ lông cừu. Con người lấy đồ dùng từ cả động vật và thực vật.', 'Wool comes from sheep. We get things from both animals and plants.',
         fig(figSweater, 'Một chiếc áo len màu đỏ có các mũi đan nhỏ.', 'A red knitted jumper with small stitches.')),
@@ -196,7 +198,7 @@
       ], 'Thức ăn đi theo thứ tự 1 → 2 → 3 → 4 → 5, chất bã ra ngoài ở 6.', 'Food goes 1 → 2 → 3 → 4 → 5; waste leaves at 6.',
         fig(figDigestNum, 'Sơ đồ cơ quan tiêu hoá, các bộ phận đánh số từ 1 đến 6 theo đường đi của thức ăn.', 'A digestive system diagram, parts numbered 1 to 6 along the path of food.')),
       q('n3-mouth', 'explain', 'Ở miệng, thức ăn được làm gì?', 'What happens to food in the mouth?', [
-        o('Nhai nhỏ, trộn với nước bọt', 'Chewed and mixed with spit', 'Đúng rồi. Răng nhai nhỏ, lưỡi đảo, nước bọt làm mềm thức ăn.', 'Right. Teeth chew, the tongue mixes and spit softens the food.', true),
+        o('Nhai nhỏ, trộn với nước bọt', 'Chewed and mixed with saliva', 'Đúng rồi. Răng nhai nhỏ, lưỡi đảo, nước bọt làm mềm thức ăn.', 'Right. Teeth chew, the tongue mixes and saliva softens the food.', true),
         o('Thấm vào máu đi nuôi cơ thể', 'It soaks into the blood to feed you', 'Chất dinh dưỡng thấm vào máu ở ruột non, không phải ở miệng.', 'Food goes into the blood in the small intestine, not the mouth.'),
         o('Biến thành chất bã, thải ra', 'It turns into waste', 'Chất bã thành phân ở ruột già, rồi ra ngoài qua hậu môn.', 'Waste forms in the large intestine and leaves through the anus.')
       ], 'Miệng nhai nhỏ thức ăn và trộn với nước bọt.', 'The mouth chews food and mixes it with spit.'),
@@ -215,7 +217,7 @@
       q('n3-chew', 'explain', 'Vì sao nên ăn chậm, nhai kĩ?', 'Why should we eat slowly and chew well?', [
         o('Để thức ăn dễ tiêu hơn', 'So food is easier to digest', 'Đúng rồi. Thức ăn nhỏ, mềm thì dạ dày đỡ vất vả.', 'Right. Small, soft food is easier on the stomach.', true),
         o('Để ăn được nhiều hơn', 'So we can eat a lot more food', 'Nhai kĩ không phải để ăn nhiều. Ăn quá no còn hại dạ dày.', 'Chewing is not for eating more. Eating too much hurts the stomach.'),
-        o('Để không cần uống nước', 'So we need no water', 'Nhai kĩ vẫn phải uống đủ nước mỗi ngày.', 'Even if you chew well, you still need enough water every day.')
+        o('Để thức ăn ngon miệng hơn', 'So the food tastes better', 'Nhai kĩ không làm món ăn ngon hơn. Nhai kĩ để thức ăn nhỏ, mềm, dạ dày tiêu hoá dễ hơn.', 'Chewing does not make food taste better. It makes food small and soft so the stomach can digest it.')
       ], 'Ăn chậm, nhai kĩ giúp tiêu hoá tốt.', 'Eating slowly and chewing well helps digestion.'),
       q('n3-after-meal', 'real-world', 'Vừa ăn no xong, bạn nào làm đúng?', 'Just after a big meal, who is doing the right thing?', [
         o('Bạn B ngồi nghỉ', 'B, who is resting', 'Đúng rồi. Ăn xong nên nghỉ một lúc rồi mới chạy nhảy.', 'Right. Rest a while after eating before running about.', true),

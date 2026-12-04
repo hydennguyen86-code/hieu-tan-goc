@@ -634,3 +634,25 @@ test('k7-limewater: jar A contains sprouts and jar B contains none', () => {
   assert.equal(counts[1], 0, 'k7-limewater jar B must contain no sprouts');
   assert.equal(sum(counts), sprouts.length, 'k7-limewater all sprouts must be inside a jar');
 });
+
+/* "Lỗi hay sai" and "Luyện lại" show one question on its own (guard.findQuestion), so no question may lean on another one:
+ * every prompt, option, feedback and explanation must make sense without the question before it. Checks every registered exam. */
+const OTHER_QUESTION = {
+  vi: /câu (?:trên|trước|vừa rồi|kế trên|bên trên|\d+)|như câu|như trên|ở trên đã/i,
+  en: /(?:previous|above|last|earlier|preceding) question|question \d+|questions \d+|same [A-Z]\([a-z]\)|as above/i
+};
+for (const exam of KL.mockExams.all()) {
+  test(`${exam.id}: every question stands on its own (no "câu trên" / "previous question")`, () => {
+    const found = [];
+    for (const { key, question } of items(exam)) {
+      const texts = [['prompt', question.prompt], ['explain', question.explain], ['figure.alt', question.figure?.alt],
+        ...question.options.flatMap((option, i) => [[`options[${i}].text`, option.text], [`options[${i}].feedback`, option.feedback]])];
+      for (const [where, value] of texts) {
+        for (const lang of LANGS) {
+          if (value && OTHER_QUESTION[lang].test(value[lang])) found.push(`${key} ${where}.${lang}: ${value[lang]}`);
+        }
+      }
+    }
+    assert.deepEqual(found, [], 'questions that depend on another question');
+  });
+}
