@@ -50,16 +50,16 @@
   }
 
   var coldCard = paperCard(0, 'Chưa cọ: giấy nằm im.', 'Not rubbed: the paper stays flat.',
-    q('Chiếc thước nhựa đặt trên bàn, bên dưới là năm mẩu giấy nằm phẳng, không có dấu tích điện nào.',
+    q('Chiếc thước nhựa giơ phía trên bàn, bên dưới là năm mẩu giấy nằm phẳng, không có dấu tích điện nào.',
       'A plastic ruler above the table with five paper bits lying flat under it and no charge marks on it.'));
 
   var rubCard = paperCard(M.rub.LIFT, 'Cọ 3 lần: 1 mẩu giấy nhảy lên.', 'Three rubs: 1 paper bit jumps up.',
-    q('Chiếc thước nhựa nằm trên bàn, áo len ở bên trái, trên thân thước có 3 dấu tích điện. Một mẩu giấy bám dưới thước, bốn mẩu còn lại nằm trên bàn.',
-      'A plastic ruler on the table with the wool jumper at its left and 3 charge marks along the ruler. One paper bit sticks under it; four still lie on the table.'));
+    q('Chiếc thước nhựa giơ phía trên bàn, áo len ở bên trái, trên thân thước có 3 dấu tích điện. Một mẩu giấy bám dưới thước, bốn mẩu còn lại nằm trên bàn.',
+      'A plastic ruler held over the table with the wool jumper at its left and 3 charge marks along the ruler. One paper bit sticks under it; four still lie on the table.'));
 
   var hardCard = paperCard(M.rub.MAX, 'Cọ 5 lần: 3 mẩu giấy nhảy lên.', 'Five rubs: 3 paper bits jump up.',
-    q('Chiếc thước nhựa nằm trên bàn, áo len ở bên trái, trên thân thước có 5 dấu tích điện. Ba mẩu giấy bám dưới thước, hai mẩu còn nằm trên bàn.',
-      'A plastic ruler on the table with the wool jumper at its left and 5 charge marks along the ruler. Three paper bits stick under it; two remain on the table.'));
+    q('Chiếc thước nhựa giơ phía trên bàn, áo len ở bên trái, trên thân thước có 5 dấu tích điện. Ba mẩu giấy bám dưới thước, hai mẩu còn nằm trên bàn.',
+      'A plastic ruler held over the table with the wool jumper at its left and 5 charge marks along the ruler. Three paper bits stick under it; two remain on the table.'));
 
   /* ---------- bench 2: comb dry hair, strands stand up ---------- */
   function hairCard(combs, spread, capVi, capEn, alt) {
@@ -103,7 +103,7 @@
       'A yellow bolt from the cloud to the ground, with three sound rings ringing out on the right of the cloud.'));
 
   KL.registerLesson({
-    id: 's3-static', version: 3, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-static', version: 4, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Cọ xát làm thước nhựa nhiễm điện nên hút mẩu giấy, tóc dựng và xoè ra; tia chớp và tiếng sấm là nhiễm điện rất lớn trong mây.',
       'Rubbing leaves a plastic ruler charged, so it lifts paper and hair stands and fans out; lightning and thunder are a huge charge in the cloud.'),
     terms: [
@@ -118,7 +118,7 @@
     steps: {
       hook: {
         scenario: q('Giờ ra chơi, Việt cọ chiếc thước nhựa vào áo len rồi đưa lại gần những mẩu giấy vụn.', 'At break, Viet rubs a plastic ruler on his wool jumper and brings it near bits of scrap paper.'),
-        figure: picture(hardCard),
+        figure: picture(coldCard),
         prompt: q('Theo con, mấy mẩu giấy sẽ thế nào?', 'What will happen to the paper bits?'),
         options: [
           { text: q('Giấy nằm im trên bàn', 'The paper stays on the table') },
@@ -189,7 +189,7 @@
           choice(q('Trời lạnh làm mẩu giấy nhẹ hơn, dễ bay lên', 'Cold weather makes each paper bit lighter, so it lifts'), q('Giấy nặng nhẹ như nhau dù trời nóng hay lạnh.', 'Paper weighs the same whether it is cold or hot.'))
         ], q('Khô hanh giữ nhiễm điện, ẩm ướt làm mất nhiễm điện.', 'Dry air keeps a charge; damp air removes it.')),
         question('p-thunder', 'compute', q('Con đếm 6 giây giữa tia chớp và tiếng sấm. Mỗi 3 giây ứng với 1 km, vậy tia sét cách con bao nhiêu km?', 'You count 6 seconds between the flash and the bang. Every 3 seconds means 1 km. How far away is the lightning?'), [
-          choice(q('2 km', '2 km'), q('6 chia 3 bằng 2, nên sét còn khá xa.', '6 divided by 3 is 2, so the storm is still far off.'), true),
+          choice(q('2 km', '2 km'), q('6 : 3 = 2. Sét chỉ cách 2 km, rất gần: vào nhà ngay.', '6 ÷ 3 = 2. The lightning is only 2 km away, very close: go indoors now.'), true),
           choice(q('6 km', '6 km'), q('Con chia số giây cho 3, không giữ nguyên số giây.', 'Divide the seconds by 3; do not keep the seconds.')),
           choice(q('18 km', '18 km'), q('18 là 6 nhân 3, ở đây phải chia.', '18 comes from multiplying; here you divide.'))
         ], q('Tiếng sấm đi chậm hơn ánh sáng rất nhiều.', 'Thunder travels far slower than light.')),
@@ -198,7 +198,7 @@
           options: [
             choice(q('Đi vào trong nhà ngay', 'Go indoors straight away'), q('Trong nhà an toàn hơn ngoài trời có sét.', 'Indoors is safer than out in a storm.'), true),
             choice(q('Đứng trú mưa dưới cây cao', 'Shelter from the rain under a tall tree'), q('Cây cao dễ bị sét đánh trúng.', 'Tall trees get struck often.')),
-            choice(q('Rời khỏi hồ bơi, bể nước', 'Leave the swimming pool and water tanks'), q('Nước dẫn điện đi xa nên ngoài hồ bơi rất nguy hiểm.', 'Water carries the charge, so open water is dangerous.'), true),
+            choice(q('Rời khỏi hồ bơi, bể nước', 'Leave the swimming pool and water tanks'), q('Đang ở dưới nước khi có sét rất nguy hiểm.', 'Being in water during a storm is very dangerous.'), true),
             choice(q('Cầm sào kim loại chạy ngoài đồng', 'Run outside holding a metal pole'), q('Kim loại dẫn điện rất tốt, đừng cầm khi có sét.', 'Metal conducts electricity well; never carry it in a storm.'))
           ],
           explain: q('Vào nhà, tránh cây cao, tránh kim loại và chỗ ướt.', 'Go indoors, away from tall trees, metal and wet places.') }
@@ -223,7 +223,7 @@
             choice(q('Giấy vẫn nằm im như chưa cọ', 'The paper stays flat as before'), q('Đã quá 3 lần cọ thì thước đã đủ hút giấy.', 'Past 3 rubs the ruler already lifts paper.'))
           ], q('Cọ càng nhiều lần, hút được càng nhiều giấy.', 'The more rubs, the more paper it lifts.'), rubCard)
         ],
-        mission: q('Cùng người lớn cọ một chiếc thước nhựa khô vào áo len, rồi đưa lại gần mẩu giấy vụn. Chỉ dùng thước nhựa, không dùng kéo, và không lại gần ổ điện.', 'With a grown-up, rub a dry plastic ruler on a wool jumper and bring it near scrap paper. Use a ruler, not scissors, and keep away from power sockets.')
+        mission: q('Làm cùng bố mẹ: xé giấy thành mẩu nhỏ bằng tay, cọ một chiếc thước nhựa khô vào áo len, rồi đưa lại gần mẩu giấy. Làm trong nhà, không lại gần ổ điện.', 'Do this with a parent: tear paper into tiny bits by hand, rub a dry plastic ruler on a wool jumper, then bring it near the bits. Stay indoors and away from power sockets.')
       },
       review: { cards: [
         review('rub', q('Cọ xát làm gì cho thước nhựa?', 'What does rubbing do to a plastic ruler?'), q('Làm thước nhiễm điện, nên hút được vật nhẹ như mẩu giấy.', 'It leaves the ruler charged, so it picks up light things like paper bits.')),

@@ -218,7 +218,7 @@
             if (st.okReads.ice) tick('read-ice');
             if (st.okReads.bath) tick('read-bath');
           } else {
-            msg(thMsg, { vi: 'Chưa đúng. Tìm vạch số tròn chục gần mặt chất lỏng, rồi đếm từng vạch nhỏ.', en: 'Not yet. Find the labelled ten nearest the red column, then count the small marks.' });
+            msg(thMsg, { vi: 'Chưa đúng. Tìm vạch số tròn chục ngay dưới đỉnh vạch đỏ, rồi đếm vạch nhỏ: mỗi vạch 5 °C.', en: 'Not yet. Find the numbered mark just below the top of the red column, then count on: each small mark is 5 °C.' });
           }
         }));
       });
@@ -250,7 +250,7 @@
       pane.appendChild(spMsg);
       pane.appendChild(h('div.ht-row', null, [bi({ vi: 'Thìa nào nóng trước?', en: 'Which handle gets hot first?' }, 'span', 'wk-label')]));
       pane.appendChild(spAns);
-      pane.appendChild(h('p.ht-note', null, bi({ vi: 'Mô hình dùng nước ấm 90 °C cho thấy rõ. Ngoài đời con chỉ thử với nước ấm tay chịu được.', en: 'The model shows 90 °C water so the difference is clear. At home, test only water your hand can stand.' })));
+      pane.appendChild(h('p.ht-note', null, bi({ vi: 'Mô hình dùng nước nóng 90 °C cho dễ thấy. Ở nhà, con chỉ thử với nước ấm, cùng bố mẹ.', en: 'The model uses 90 °C water so the difference is clear. At home, test only warm water, with a parent.' })));
     })();
 
     function drawSpoons() {

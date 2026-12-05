@@ -18,8 +18,8 @@
   var KL = root.KL, S = KL.svg;
   var INK = '#1e293b', MUTED = '#64748b', BLUE = '#0369a1', RED = '#be123c', GREEN = '#15803d', AMBER = '#b45309';
   var ICE = '#cfe9f7', ICEL = '#5b9ec4', WATER = '#7dd3fc', WATERL = '#0369a1', STEAM = '#cbd5e1';
-  var H = 268, TOP = 58, BOTTOM = 208, NAMEY = 246;
-  var MIN_T = -15, MAX_T = 120, STEP_T = 25;
+  var H = 280, TOP = 58, BOTTOM = 208, NAMEY = 246;
+  var MIN_T = -15, MAX_T = 100, STEP_T = 25; /* nồi hở: nước sôi giữ ở 100 °C, không nóng hơn */
 
   var STATE_NAME = {
     solid: { vi: 'Rắn (nước đá)', en: 'Solid (ice)' },
@@ -132,7 +132,7 @@
 
   /* ---------- drawing ---------- */
   function thermometer(t) {
-    var top = TOP + 4, bottom = BOTTOM - 24, span = bottom - top;
+    var top = TOP + 32, bottom = BOTTOM - 24, span = bottom - top;   /* chừa chỗ cho nhãn 100 °C dưới dòng tiêu đề */
     var y = Math.round(bottom - (clamp(t, MIN_T, MAX_T) - MIN_T) / (MAX_T - MIN_T) * span);
     var freeze = Math.round(bottom - (0 - MIN_T) / (MAX_T - MIN_T) * span);
     var boil = Math.round(bottom - (100 - MIN_T) / (MAX_T - MIN_T) * span);
@@ -286,7 +286,7 @@
       if (!w.boiled) return { vi: 'Bấm “Nóng hơn” tới 100 °C để nước sôi.', en: 'Press “Hotter” up to 100 °C so the water boils.' };
       if (!w.lidOnSteam) return { vi: 'Bấm “Đậy vung” khi nước đang sôi.', en: 'Press “Put the lid on” while the water boils.' };
       if (w.pours < 2) return { vi: 'Đổ nước ra hai đồ vật khác nhau và xem hình nó đổi.', en: 'Pour the water into two other things and watch its shape change.' };
-      return { vi: 'Năm phép thử đều xong. Đĩa nào cũng còn vết nước: nước chiếm chỗ.', en: 'All five checks are done. Every bowl keeps a wet mark: water takes up room.' };
+      return { vi: 'Năm việc đều xong. Đá giữ hình, nước lỏng theo vật chứa, hơi bay đi.', en: 'All five tasks are done. Ice keeps its shape, liquid water follows its container, vapour drifts away.' };
     }
 
     draw();

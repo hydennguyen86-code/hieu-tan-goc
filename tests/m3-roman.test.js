@@ -35,7 +35,7 @@ const allQuestions = [].concat(
 test('bài qua validator mà không cảnh báo nào', () => {
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.deepEqual(env.warnings, [], 'no registration warnings');
-  assert.equal(lesson.version, 1);
+  assert.equal(lesson.version, 2, 'rà 05/12: bỏ L, C (ngoài chương trình lớp 3) nên lên version 2');
   assert.equal(lesson.owner, 'Qoder-dot9');
 });
 
@@ -187,10 +187,10 @@ test('nhãn tiếng Việt trong mọi SVG của bài >= 22, không có cỡ ch�
 });
 
 /* ============================================================ 5) mô hình số La Mã đúng thật */
-test('toRoman/toNumber đảo nhau với mọi số 1..100', () => {
+test('toRoman/toNumber đảo nhau với mọi số 1..20 (phạm vi lớp 3)', () => {
   assert.equal(m.toRoman(1), 'I');
-  assert.deepEqual([1, 4, 5, 9, 10, 14, 40, 44, 49].map((n) => m.toRoman(n)), ['I', 'IV', 'V', 'IX', 'X', 'XIV', 'XL', 'XLIV', 'XLIX']);
-  for (let n = 1; n <= 100; n++) {
+  assert.deepEqual([1, 4, 5, 9, 10, 14, 15, 19, 20].map((n) => m.toRoman(n)), ['I', 'IV', 'V', 'IX', 'X', 'XIV', 'XV', 'XIX', 'XX']);
+  for (let n = 1; n <= 20; n++) {
     const row = m.toRoman(n);
     assert.equal(m.toNumber(row), n, n + ' -> ' + row);
     assert.ok(m.isStandard(n, row), n + ' chuẩn là ' + row);
@@ -198,28 +198,29 @@ test('toRoman/toNumber đảo nhau với mọi số 1..100', () => {
     row.split('').forEach((ch) => assert.ok(m.SYMBOLS.includes(ch), row + ' dùng dấu ngoài bài'));
   }
   assert.equal(m.toNumber(''), 0);
-  assert.throws(() => m.toRoman(0), /1–100/);
-  assert.throws(() => m.toRoman(101), /1–100/);
-  assert.throws(() => m.toRoman(2.5), /1–100/);
+  assert.throws(() => m.toRoman(0), /1–20/);
+  assert.throws(() => m.toRoman(21), /1–20/);
+  assert.throws(() => m.toRoman(2.5), /1–20/);
 });
 
-test('bài không dạy M và D: không chuỗi La Mã nào trong bài dùng hai dấu ấy', () => {
-  ['M', 'D', 'MM', 'XLIVM', 'm', 'xivM'].forEach((row) => assert.throws(() => m.toNumber(row), /không có trong bài/, row));
-  assert.deepEqual(Object.keys(m.VALUE).sort(), ['C', 'I', 'L', 'V', 'X']);
+test('lớp 3 chỉ học I, V, X (số đến 20): không chuỗi La Mã nào trong bài dùng L, C, D, M', () => {
+  ['L', 'C', 'XL', 'M', 'D', 'MM', 'XLIVM', 'm', 'xivM'].forEach((row) => assert.throws(() => m.toNumber(row), /không có trong bài/, row));
+  assert.deepEqual(Object.keys(m.VALUE).sort(), ['I', 'V', 'X']);
   const rows = (JSON.stringify(lesson).match(/\b[IVXLCDM]{2,6}\b/g) || []);
   assert.ok(rows.length > 10, 'bài có dùng số La Mã: ' + rows.length);
-  assert.deepEqual(rows.filter((r) => /[DM]/.test(r)), []);
+  assert.deepEqual(rows.filter((r) => /[LCDM]/.test(r)), []);
+  rows.filter((r) => r !== 'IIII').forEach((r) => assert.ok(m.toNumber(r) <= 20, r + ' quá 20'));
 });
 
-test('quy tắc trừ: IV = 4, IX = 9, XL = 40; hàng khác vẫn ra đúng giá trị', () => {
-  assert.equal(m.toNumber('IV'), 4); assert.equal(m.toNumber('IX'), 9); assert.equal(m.toNumber('XL'), 40);
-  assert.equal(m.toNumber('VI'), 6); assert.equal(m.toNumber('XI'), 11); assert.equal(m.toNumber('LX'), 60);
+test('quy tắc trừ: IV = 4, IX = 9, XIX = 19; hàng khác vẫn ra đúng giá trị', () => {
+  assert.equal(m.toNumber('IV'), 4); assert.equal(m.toNumber('IX'), 9); assert.equal(m.toNumber('XIX'), 19);
+  assert.equal(m.toNumber('VI'), 6); assert.equal(m.toNumber('XI'), 11); assert.equal(m.toNumber('XX'), 20);
   assert.equal(m.toNumber('IIII'), 4, 'IIII cũng bằng 4 nhưng không phải cách chuẩn');
   assert.equal(m.judge(4, 'IV').kind, 'ok');
   assert.deepEqual({ ...m.judge(4, 'IIII') }, { ok: false, kind: 'other', value: 4 });
   assert.equal(m.judge(4, 'VI').kind, 'high', 'VI là 6, lớn hơn 4');
   assert.equal(m.judge(9, 'VII').kind, 'low', 'VII là 7, bé hơn 9');
-  assert.equal(m.judge(40, 'XXXX').kind, 'other', 'XXXX cũng 40 nhưng người ta viết XL');
+  assert.equal(m.judge(9, 'VIIII').kind, 'other', 'VIIII cũng 9 nhưng người ta viết IX');
   assert.equal(m.judge(14, 'XIV').ok, true);
 });
 
@@ -227,7 +228,7 @@ test('so sánh hai hàng dấu: IX khác XI, XIV bé hơn XIX', () => {
   assert.equal(m.compare('IX', 'XI'), -1);
   assert.equal(m.compare('XI', 'IX'), 1);
   assert.equal(m.compare('XIV', 'XIX'), -1);
-  assert.equal(m.compare('XL', 'LX'), -1);
+  assert.equal(m.compare('XIX', 'XX'), -1);
   assert.equal(m.compare('VII', 'VII'), 0);
   assert.equal(m.toNumber('IX') < m.toNumber('XI'), true);
 });
@@ -244,10 +245,11 @@ test('mặt đồng hồ: 12 nhãn số La Mã, số 4 ghi IIII, không nhãn n�
 });
 
 /* ============================================================ 6) mọi task explore đều tới được bằng mô hình */
-test('4 task xếp dấu tới được: mỗi số đích có hàng dấu ngắn hơn ô, chỉ dùng I V X L C', () => {
+test('4 task xếp dấu tới được: mỗi số đích có hàng dấu ngắn hơn ô, chỉ dùng I V X', () => {
   const taskIds = [].concat(steps.explore.tasks.map((t) => t.id));
-  assert.deepEqual(taskIds, ['four', 'nine', 'fourteen', 'forty', 'clock']);
-  assert.deepEqual([].concat(m.TARGETS), [4, 9, 14, 40]);
+  assert.deepEqual(taskIds, ['four', 'nine', 'fourteen', 'nineteen', 'clock']);
+  assert.deepEqual([].concat(m.TARGETS), [4, 9, 14, 19]);
+  assert.deepEqual([].concat(m.SYMBOLS), ['I', 'V', 'X']);
   m.TARGETS.forEach((n) => {
     const row = m.toRoman(n);
     assert.ok(row.length <= m.MAX_ROW, n + ' cần ' + row.length + ' dấu');
@@ -356,7 +358,7 @@ test('bàn “Xếp dấu”: hàng sai giá trị thì chưa tick, hàng chuẩ
 
 test('bàn “Xếp dấu”: đủ 4 số đích, mỗi số tick đúng một lần, và ô đầy thì chặn', () => {
   const w = mount();
-  [[4, ['I', 'V'], 'four'], [9, ['I', 'X'], 'nine'], [14, ['X', 'I', 'V'], 'fourteen'], [40, ['X', 'L'], 'forty']].forEach(([n, row, task]) => {
+  [[4, ['I', 'V'], 'four'], [9, ['I', 'X'], 'nine'], [14, ['X', 'I', 'V'], 'fourteen'], [19, ['X', 'I', 'X'], 'nineteen']].forEach(([n, row, task]) => {
     w.press('target', n);
     row.forEach((s) => w.press('sym', s));
     assert.ok(m.toRoman(n) === row.join(''), n + ' = ' + row.join(''));
@@ -364,8 +366,8 @@ test('bàn “Xếp dấu”: đủ 4 số đích, mỗi số tick đúng một 
     assert.ok(w.done.includes(task), task + ' chưa tick');
     assert.deepEqual(w.done.filter((x) => x === task).length, 1, task + ' chỉ tick một lần');
   });
-  assert.deepEqual(w.done, ['four', 'nine', 'fourteen', 'forty']);
-  w.press('target', 40);
+  assert.deepEqual(w.done, ['four', 'nine', 'fourteen', 'nineteen']);
+  w.press('target', 19);
   for (let i = 0; i < m.MAX_ROW + 2; i++) w.press('sym', 'I');
   assert.equal(w.text('row').length, m.MAX_ROW, 'chặn ở ' + m.MAX_ROW + ' dấu');
   assert.match(w.text('desk-msg'), /Hàng đã đầy/);
@@ -377,7 +379,7 @@ test('bàn “Đồng hồ”: trả lời sai không tick, đúng hai giờ kh�
   const w = mount();
   w.press('tab-clock');
   assert.ok(/IIII/.test(w.html()), 'mặt đồng hồ ghi IIII ở chỗ số 4');
-  const dialLabels = (w.html().match(/font-size="26"[^>]*>([IVXLC]+)<\/text>/g) || []);
+  const dialLabels = (w.html().match(/font-size="28"[^>]*>([IVX]+)<\/text>/g) || []);
   assert.equal(dialLabels.length, 12, 'đủ 12 nhãn trên mặt số');
   let currentHour = m.HOURS[0];
   const wrongOf = () => {
@@ -407,7 +409,7 @@ test('nhiệm vụ explore khớp từng chữ với những gì widget làm', (
   taskTexts.forEach((t) => assert.ok(t.length > 12 && words(t) <= 24, t));
   assert.match(taskTexts.join(' '), /Xếp dấu/);
   assert.match(taskTexts.join(' '), /Đồng hồ/);
-  assert.match(taskTexts.join(' '), /40/);
+  assert.match(taskTexts.join(' '), /19/);
   assert.deepEqual(w.done, [], 'chỉ đọc nhiệm vụ thì chưa xong');
 });
 
@@ -421,11 +423,11 @@ test('video chỉ dùng tìm kiếm, không bịa link watch', () => {
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));
 });
 
-test('bài không hứa “khớp SGK”, và comment TODO nằm cuối tệp', () => {
+test('bài không hứa “khớp SGK” trong nội dung; vị trí chương trình ghi ở chú thích cuối tệp', () => {
   const fs = require('fs'), path = require('path');
   const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, 'lesson.js'), 'utf8');
   assert.equal(/SGK|sách giáo khoa|Kết nối tri thức|Cánh diều|Chân trời sáng tạo/i.test(JSON.stringify(lesson)), false, 'nội dung không được tuyên bố khớp SGK');
-  assert.match(src, /TODO: đối chiếu SGK Toán 3 \(không có trong máy\)/);
+  assert.match(src, /Toán 3 KNTT tập hai, Bài 47/);
   assert.match(src, /m3-roman/);
 });
 
@@ -447,4 +449,16 @@ test('mở đầu có câu dự đoán với đáp án sai điển hình, kết 
   assert.match(steps.hook.reveal.vi, /5 − 1 = 4/);
   assert.match(steps.hook.reveal.en, /5 - 1 = 4|5 − 1 = 4/);
   assert.ok(words(steps.hook.prompt.vi) <= 12);
+});
+
+test('rà 05/12: hình IX vẽ đúng 10 que (một que bị gạch), p-sum và p-error tính lại bằng mô hình', () => {
+  const ix = steps.why.blocks[1].items[3];
+  assert.match(ix.alt.vi, /10 que/);
+  assert.equal((ix.svg.match(/width="9" height="34"/g) || []).length, 10, 'IX = 10 − 1: phải vẽ 10 que');
+  const sum = KL.lessons[ID].steps.practice.questions.find((x) => x.id === 'p-sum');
+  assert.equal(sum.answer, m.toNumber('XIV') + m.toNumber('VI'));
+  assert.deepEqual([].concat(sum.commonErrors.map((e) => e.value)), [(10 + 1 + 5) + 6, 14 + 4], '22: đọc XIV thành 16; 18: đọc VI thành 4');
+  const err = KL.lessons[ID].steps.practice.questions.find((x) => x.id === 'p-error');
+  assert.equal(m.toNumber('VIIII'), 9, 'VIIII là 9, nên phản hồi phải nói 9 chứ không phải 8');
+  assert.match(err.options[2].feedback.vi, /9/);
 });

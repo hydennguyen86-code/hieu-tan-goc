@@ -34,9 +34,9 @@ const model = KL.widgets[WIDGET].model;
 const TASK_IDS = plain(steps.explore.tasks.map((t) => t.id));
 
 /* ---------- (a) schema, ids, owner ---------- */
-test('lesson registers, is version 2, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
+test('lesson registers, is version 3, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(KL.nodes[ID].grade, 3);
   assert.equal(KL.nodes[ID].subject, 'science');
@@ -373,7 +373,7 @@ test('every chain step, callout, check and key point is a short bilingual pictur
     assert.ok(k.svg && k.alt && k.text, 'key point needs svg, alt and text');
     assert.ok(words(k.text.vi) <= YOUNG.keyPoint, 'key point too long (' + words(k.text.vi) + '): ' + k.text.vi);
   });
-  assert.match(steps.summary.figure.svg, /^<svg viewBox="0 0 400 420"/, 'the summary map is a drawn picture');
+  assert.match(steps.summary.figure.svg, /^<svg viewBox="0 0 400 \d+"/, 'the summary map is a drawn picture');
 });
 
 test('the warning callout covers adults, the boiling lid, glass and warm water only', () => {
@@ -471,9 +471,16 @@ test('SVG figures stay free of scripts, event handlers and outside links', () =>
   });
 });
 
-test('the lesson closes with the SGK caveat and nothing claims a textbook match', () => {
+test('the lesson says where it sits (extension, Khoa học 4) and nothing claims a textbook match', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, 'lesson.js'), 'utf8');
-  assert.match(src, /TODO: đối chiếu SGK TN&XH lớp 3 \(không có trong máy\)/);
+  assert.match(src, /Khoa học 4 \(KNTT\) Bài 2/);
   assert.ok(!/khớp SGK/gi.test(src), 'no "matches the textbook" claim');
   assert.ok(!/^[^]*KHÔNG\b/.test(src), 'no ALL-CAPS emphasis in Vietnamese text');
+});
+
+test('model: open-pot water never goes above 100 °C', () => {
+  let w = model.make();
+  for (let i = 0; i < 10; i++) w = model.heat(w);
+  assert.equal(w.t, 100);
+  assert.equal(model.stateAt(w.t), 'boiling');
 });

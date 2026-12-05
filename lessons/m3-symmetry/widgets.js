@@ -242,7 +242,7 @@
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
     KL.ui.addStyle('m3-symmetry',
       '.sy-pane[hidden]{display:none}.sy-row{display:flex;flex-wrap:wrap;gap:.5rem .7rem;margin-top:.6rem;align-items:center}' +
-      '.sy-row button{min-height:46px;font-weight:800}.sy-grid{display:grid;gap:3px;margin:.6rem auto 0;width:max-content}' +
+      '.sy-row button{min-height:46px;font-weight:800}.sy-row button[aria-pressed="true"]{border-color:var(--subj, var(--primary));background:var(--subj-soft, var(--info-soft));box-shadow:inset 0 0 0 2px var(--subj, var(--primary))}.sy-grid{display:grid;gap:3px;margin:.6rem auto 0;width:max-content}' +
       '.sy-grid button{width:46px;height:46px;border:2px solid #94a3b8;border-radius:8px;background:#fff;padding:0}' +
       '.sy-grid .sy-given{background:#c4b5fd;border-color:#6d28d9}.sy-grid .sy-pick{background:#fde68a;border-color:#c2410c}' +
       '.sy-grid .sy-axv{border-right-width:6px}.sy-grid .sy-axh{border-bottom-width:6px}' +
@@ -300,7 +300,9 @@
         });
         s += num(430, 70, String(Object.keys(st.tried).length ? cands.filter(function (c) { return st.tried[c.id] && c.ok; }).length : 0), GREEN, 60);
         s += S.arrow(330, 130, 380, 130, MUTED);
-        s += num(430, 190, String(model.axesOf(st.shape)), DPURPLE, 60);
+        /* đáp số chỉ hiện khi con đã thử hết các đường (trước đó là dấu ?) */
+        var allTried = cands.every(function (c) { return st.tried[c.id]; });
+        s += num(430, 190, allTried ? String(model.axesOf(st.shape)) : '?', DPURPLE, 60);
         art.innerHTML = frame(640, 260, s);
         count.textContent = Object.keys(st.tried).length ? cands.filter(function (c) { return st.tried[c.id] && c.ok; }).length + ' / ' + cands.length : '—';
         KL.ui.clear(lines);
@@ -418,7 +420,7 @@
         SOLID_IDS.forEach(function (id, k) {
           var lab = model.solidLabel(id);
           picks.appendChild(btn('solid', { vi: (k + 1) + '. ' + lab.vi, en: (k + 1) + '. ' + lab.en },
-            function () { st.picked[id] = !st.picked[id]; draw(); }, { 'data-value': id }));
+            function () { st.picked[id] = !st.picked[id]; draw(); }, { 'data-value': id, 'aria-pressed': st.picked[id] ? 'true' : 'false' }));
         });
         Array.prototype.forEach.call(modeSeg.children, function (b) {
           if (b.getAttribute('data-value')) b.setAttribute('aria-pressed', b.getAttribute('data-value') === st.mode ? 'true' : 'false');
@@ -456,4 +458,4 @@
 
   KL.registerWidget('m3-symmetry/fold-and-build', foldAndBuild);
 })(typeof window !== 'undefined' ? window : globalThis);
-/* TODO: đối chiếu SGK Toán 3 (không có trong máy) */
+/* Đường đối xứng: mở rộng (Toán 6 KNTT Bài 21); khối lập phương, khối hộp chữ nhật: Toán 3 KNTT Bài 21. */

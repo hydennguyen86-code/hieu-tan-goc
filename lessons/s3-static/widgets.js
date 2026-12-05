@@ -153,7 +153,7 @@
       charge: function (k) { return Math.max(0, Math.min(model.storm.DOTS, Math.round(k || 0))); },
       /** The cloud discharges only when all six marks are in it. */
       strikes: function (k) { return model.storm.charge(k) >= model.storm.DOTS; },
-      /** Sound rings out after the flash: loud from four marks up. */
+      /** How many sound rings a cloud with k marks would send out; the lab draws them only after the flash. */
       loud: function (k) { return model.storm.charge(k) >= 4 ? 3 : model.storm.charge(k) >= 2 ? 1 : 0; },
       nextRub: function (k) { return Math.min(model.storm.DOTS, Math.round(k || 0) + 1); }
     },
@@ -242,7 +242,6 @@
       pane.appendChild(h('div.st-row', null, [bRub, bShow]));
       pane.appendChild(pOut);
       pane.appendChild(pMsg);
-      pane.appendChild(h('div.st-row', null, [bi({ vi: 'Số lần cọ thước', en: 'Times the ruler was rubbed' }, 'span', 'wk-label')]));
       pane.appendChild(h('p.st-note', null, bi({ vi: 'Áo len và thước nhựa đều khô. Ngoài trời ẩm, thí nghiệm này khó thành công hơn.', en: 'The jumper and the ruler are dry. On a damp day this test works less well.' })));
     })();
 
@@ -252,8 +251,7 @@
         model.draw.sweater(120, 215, 1.2) + model.draw.ruler(300, 120, 250, 34, -6) +
         (st.rubs > 0 ? model.draw.chargeDots(425, 137, st.rubs, 30) + '<g class="rub-arrow">' + S.arrow(245, 205, 310, 165, '#9d174d', 6) + '</g>' : '') +
         model.draw.table(40, 620, 300) +
-        model.draw.bits(320, 60, up, R.BITS, 172, 262, 40) +
-        '<text x="60" y="60" font-size="28" font-weight="800" fill="#1e293b" text-anchor="start">Cọ: ' + st.rubs + ' / ' + R.LIFT + '</text>');
+        model.draw.bits(320, 60, up, R.BITS, 172, 262, 40));
       bRub.disabled = st.rubs >= R.MAX;
       out(pOut, [
         { vi: 'Đã cọ: ' + st.rubs + ' lần', en: 'Rubbed: ' + st.rubs + ' time' + (st.rubs === 1 ? '' : 's') },
@@ -291,8 +289,7 @@
         model.draw.head(320, 220, 92) +
         model.draw.hair(320, 220, 92, r, H.STRANDS, r >= 4 ? 1.7 : 1.05) +
         model.draw.comb(470, 120, 1.6) +
-        (st.combs > 0 ? '<g class="rub-arrow">' + S.arrow(470, 165, 405, 190, '#3730a3', 6) + '</g>' : '') +
-        '<text x="60" y="60" font-size="28" font-weight="800" fill="#1e293b" text-anchor="start">Chải: ' + st.combs + ' / ' + H.MAX + '</text>');
+        (st.combs > 0 ? '<g class="rub-arrow">' + S.arrow(470, 165, 405, 190, '#3730a3', 6) + '</g>' : ''));
       bComb.disabled = st.combs >= H.MAX;
       out(hOut, [
         { vi: 'Đã chải: ' + st.combs + ' lần', en: 'Comb strokes: ' + st.combs },
@@ -333,9 +330,8 @@
       redraw(sSvg,
         model.draw.cloud(280, 120, 1.5) + model.draw.cloudDots(280, 118, c) +
         (hit ? model.draw.bolt(280, 158, 142) : '') +
-        model.draw.rumble(280, 120, T.loud(c)) +
-        model.draw.ground(40, 600, 300) +
-        '<text x="60" y="60" font-size="28" font-weight="800" fill="#1e293b" text-anchor="start">Tích điện: ' + c + ' / ' + T.DOTS + '</text>');
+        (hit ? model.draw.rumble(280, 120, T.loud(c)) : '') +
+        model.draw.ground(40, 600, 300));
       bStorm.disabled = hit;
       out(sOut, [
         { vi: 'Số dấu tích điện trong mây: ' + c + ' / ' + T.DOTS, en: 'Charge marks in the cloud: ' + c + ' / ' + T.DOTS },

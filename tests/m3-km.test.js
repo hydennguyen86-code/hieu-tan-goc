@@ -47,7 +47,7 @@ const chainOf = (i) => steps.why.blocks.filter((b) => b.type === 'chain')[i].ite
 /* ============================================================ 1) schema và id */
 test('bài đủ 7 bước, qua validator mà không cảnh báo nào', () => {
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 1, 'bài mới, chưa từng phát hành nên vẫn version 1');
+  assert.equal(lesson.version, 2, 'rà 05/12: sửa nội dung nên lên version 2');
   assert.equal(lesson.owner, 'Qoder-dot9');
   same(KL.STEPS, ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
   KL.STEPS.forEach((k) => assert.ok(steps[k], 'thiếu bước ' + k));
@@ -161,14 +161,14 @@ test('không viết IN HOA giữa câu để nhấn mạnh', () => {
 });
 
 /* ============================================================ 4) dấu tiếng Việt và cách viết số */
-test('chuỗi en không chứa dấu tiếng Việt, không phẩy thập phân, không nhóm nghìn kiểu Việt', () => {
+test('chuỗi en không chứa dấu tiếng Việt, không phẩy thập phân, nhóm nghìn bằng dấu cách như cả app', () => {
   const bad = [];
   (function walk(o, path) {
     if (typeof o === 'string') return;
     if (o && typeof o === 'object' && typeof o.vi === 'string' && typeof o.en === 'string') {
       if (VI.test(o.en)) bad.push(path + ': en có dấu Việt — ' + o.en);
       if (/\d+,\d/.test(o.en)) bad.push(path + ': en dùng phẩy thập phân — ' + o.en);
-      if (/\d \d{3}/.test(o.en)) bad.push(path + ': en nhóm nghìn bằng dấu cách — ' + o.en);
+      if (/(^|[^\d#.,])\d{4,}(?![\d.,])/.test(o.en)) bad.push(path + ': en chưa nhóm nghìn (DOT5 §1.4: 1 000, 10 000) — ' + o.en);
       if (o.vi === o.en && VI.test(o.vi)) bad.push(path + ': en chép nguyên văn tiếng Việt');
       Object.keys(o).forEach((k) => { if (k !== 'svg' && k !== 'vi' && k !== 'en') walk(o[k], path + '.' + k); });
       return;
@@ -372,7 +372,7 @@ test('a-way: 2 km + 600 m = 2600 m, tính lại từ đầu', () => {
   const q = find('a-way');
   assert.equal(q.answer, 2 * KM + 600);
   assert.equal(q.answer, inMetres(2, 'km') + inMetres(600, 'm'));
-  same(q.commonErrors.map((c) => c.value), [800, 2060]);
+  same(q.commonErrors.map((c) => c.value), [2 + 600, 2060], '602 = cộng thẳng 2 + 600 khi quên đổi km');
 });
 
 test('p-whatif: 1 km chia đoạn 50 m cần 20 đoạn', () => {
@@ -403,12 +403,13 @@ test('p-yes: từng phát ngôn được kiểm lại bằng qui đổi mét, kh
   assert.equal(q.options.filter((o) => o.correct).length, 3);
 });
 
-test('p-mm: quyển sách dày 20 mm tức 2 cm, không phải 20 m hay 20 km', () => {
+test('p-mm: cục tẩy dày 10 mm tức 1 cm, không phải 10 m hay 10 km', () => {
   const q = find('p-mm');
+  assert.match(q.prompt.vi, /Cục tẩy .* 10\b/);
   assert.equal(rightOf(q)[0], 'mi-li-mét');
-  assert.equal(20 * MM, 0.02, '20 mm = 0,02 m = 2 cm');
-  assert.ok(inMetres(20, 'm') > 5, '20 m thì cao hơn mái nhà, vô lý với quyển sách');
-  assert.ok(inMetres(20, 'km') > 1000, '20 km thì xa hơn tỉnh bên');
+  assert.equal(10 * MM, 0.01, '10 mm = 1 cm');
+  assert.ok(inMetres(10, 'm') > 5, '10 m dài bằng lớp học, vô lý với cục tẩy');
+  assert.ok(inMetres(10, 'km') >= 1000, '10 km là cả quãng đường đạp xe');
 });
 
 test('p-unit + a-sign + p-error: khoảng cách giữa hai tỉnh dùng km', () => {
@@ -593,7 +594,7 @@ test('widget không tự tick trước khi con chạm tay vào', () => {
   (w.html().match(/<text([^>]*)>([\s\S]*?)<\/text>/g) || []).forEach((t) => {
     sizes.push([Number((t.match(/font-size="(\d+)"/) || [])[1]), t.replace(/<[^>]+>/g, '').trim()]);
   });
-  assert.ok(sizes.length > 20, 'widget vẽ nhiều chữ, thấy ' + sizes.length);
+  assert.ok(sizes.length > 10, 'widget vẽ nhiều chữ, thấy ' + sizes.length + ' (rà 05/12: bỏ 10 nhãn “100” dính nhau ở bàn mm)');
   same(sizes.filter(([n, body]) => VI.test(body) && !(n >= 26)).map(([n, b]) => b + ' = ' + n), [], 'nhãn tiếng Việt trong widget phải >= 26');
   same(sizes.filter(([n]) => !(n >= 20)).map(([n, b]) => b + ' = ' + n), [], 'dòng phụ tiếng Anh cũng phải >= 20 cho điện thoại');
 });
@@ -689,13 +690,11 @@ test('video chỉ dùng tìm kiếm, không bịa link watch', () => {
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));
 });
 
-test('bài không hứa “khớp SGK”, TODO nằm cuối cả hai tệp', () => {
+test('bài không hứa “khớp SGK” trong nội dung; vị trí chương trình ghi ở chú thích cuối lesson.js', () => {
   const fs = require('fs'), path = require('path');
-  ['lesson.js', 'widgets.js'].forEach((f) => {
-    const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, f), 'utf8');
-    assert.match(src, /TODO: đối chiếu SGK Toán 3 \(không có trong máy\)/, f);
-    assert.match(src, /m3-km/);
-  });
+  const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, 'lesson.js'), 'utf8');
+  assert.match(src, /Toán 3 KNTT Bài 30/);
+  ['lesson.js', 'widgets.js'].forEach((f) => assert.match(fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, f), 'utf8'), /m3-km/));
   assert.equal(/SGK|sách giáo khoa|Kết nối tri thức|Cánh diều|Chân trời sáng tạo/i.test(JSON.stringify(lesson)), false);
 });
 
@@ -716,7 +715,7 @@ test('mở đầu có câu dự đoán với đáp án sai điển hình, kết 
   assert.ok(words(h.prompt.vi) <= 12, h.prompt.vi);
   assert.ok(h.options.some((o, i) => i !== 0 && /1 000 to hơn số 1/.test(o.text.vi)), 'phải có phương án nhầm “số to hơn là dài hơn”');
   assert.match(h.reveal.vi, /1 km = 1 000 m/);
-  assert.match(h.reveal.en, /1 km = 1000 m/);
+  assert.match(h.reveal.en, /1 km = 1 000 m/);
   assert.equal(inMetres(1, 'km'), inMetres(1000, 'm'), 'hai cách đo bằng nhau');
 });
 
@@ -728,4 +727,15 @@ test('thẻ ôn: mỗi thẻ một ý, mặt sau ngắn, có thẻ chống ngộ
   });
   assert.ok(steps.review.cards.some((c) => /Bằng nhau/.test(c.back.vi)), 'phải có thẻ chống ngộ nhận đổi đơn vị');
   assert.ok(steps.summary.links.length >= 2, 'nối sang bài khác');
+});
+
+test('bàn “Đơn vị”: đề không lộ sẵn đơn vị cần chọn; chọn đúng rồi mới hiện', () => {
+  const m = KL.widgets['m3-km/route-lab'].model;
+  m.SCENES.forEach((sc) => {
+    ['vi', 'en'].forEach((l) => {
+      const hidden = m.hideUnit(sc[l]);
+      assert.ok(/\d \?/.test(hidden), sc[l] + ' -> ' + hidden);
+      assert.ok(!/\d (mm|m|km)\b/.test(hidden), 'còn lộ đơn vị: ' + hidden);
+    });
+  });
 });

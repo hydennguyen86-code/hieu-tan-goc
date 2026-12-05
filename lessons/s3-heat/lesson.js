@@ -83,7 +83,8 @@
     read(70, 44, METAL_2 + ' °C', HOT, 26) + read(330, 44, PLASTIC_2 + ' °C', BLUE, 26) +
     D.heatUp(56, 96, 2) + read(200, 106, M.spoons.WATER + ' °C', MUTED, 24, 'water-read') +
     D.spoon(160, 205, 70, 60, 'metal') + D.spoon(240, 205, 330, 60, 'plastic') +
-    D.cup(200, 180, 120, 226, 150) + lbl(200, 254, 'Sau 2 phút trong nước nóng', 'After 2 minutes in hot water'), 288),
+    D.cup(200, 180, 120, 226, 150) + lbl(54, 196, 'kim loại', 'metal') + lbl(346, 196, 'nhựa', 'plastic') +
+    lbl(200, 254, 'Sau 2 phút trong nước nóng', 'After 2 minutes in hot water'), 288),
     q('Thìa kim loại và thìa nhựa cùng nhúng trong cốc nước nóng 90 °C. Tay thìa kim loại 70 °C, tay thìa nhựa 40 °C.',
       'A metal spoon and a plastic spoon lean in a cup of 90 °C water. The metal handle is 70 °C, the plastic handle is 40 °C.'),
     q('Kim loại: ' + METAL_2 + ' °C, nhựa: ' + PLASTIC_2 + ' °C.', 'Metal: ' + METAL_2 + ' °C, plastic: ' + PLASTIC_2 + ' °C.'));
@@ -110,7 +111,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-heat', version: 2, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-heat', version: 3, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Con đọc nhiệt kế °C, thấy nhiệt chạy từ cốc nóng sang cốc lạnh, và biết kim loại dẫn nhiệt tốt còn nhựa, gỗ dẫn nhiệt kém.',
       'Read a thermometer in °C, watch heat move from the hot cup to the cold one, and see that metal conducts heat well while plastic and wood do not.'),
     terms: [
@@ -133,7 +134,7 @@
           { text: q('Hai bát như nhau', 'Both the same') }
         ],
         answer: 0,
-        reveal: q('Bát vừa đun nóng hơn rất nhiều. Đây là lúc nhiệt kế nói chính xác nhất.', 'The freshly boiled bowl is much hotter. This is where a thermometer tells you exactly.')
+        reveal: q('Bát vừa đun nóng hơn rất nhiều. Muốn biết nóng bao nhiêu độ, ta dùng nhiệt kế.', 'The freshly boiled bowl is much hotter. To know exactly how hot, we use a thermometer.')
       },
       explore: {
         widget: 's3-heat/thermo-lab',
@@ -158,7 +159,7 @@
           ], q('Nhiệt đi từ vật nóng sang vật lạnh cho đến khi bằng nhau.', 'Heat travels from the hotter thing to the colder thing until they match.'), pairEnd) },
         { type: 'chain', title: q('Vật nào dẫn nhiệt tốt?', 'Which materials conduct heat well?'), items: [spoonCard, woodCard] },
         { type: 'callout', kind: 'warning', text: q('Nước sôi 100 °C gây bỏng rất nhanh. Con không tự sờ, tự đo; hãy nhờ người lớn.', 'Boiling water at 100 °C burns fast. Never touch or measure it yourself – ask a grown-up.') },
-        { type: 'callout', kind: 'tip', text: q('Khuấy nồi nước sôi bằng muôi cán gỗ hoặc nhựa thì tay con an toàn hơn muôi kim loại.', 'Stir a boiling pot with a wooden or plastic handle, not a metal one, to keep your hand safe.') }
+        { type: 'callout', kind: 'tip', text: q('Vì thế quai nồi, cán muôi thường làm bằng gỗ hoặc nhựa: tay người nấu không bị bỏng.', 'That is why pot and ladle handles are often wood or plastic: the cook’s hand stays safe.') }
       ] },
       summary: {
         figure: picture(pairStart),
@@ -197,7 +198,7 @@
         ], q('Kim loại dẫn nhiệt tốt, nhựa và gỗ dẫn nhiệt kém.', 'Metal is a good conductor; plastic and wood are poor ones.')),
         question('p-safe', 'real-world', q('Mẹ đang đun nồi nước sôi. Việc nào an toàn nhất?', 'Mum is boiling a pot of water. What is the safest thing for you to do?'), [
           choice(q('Sờ tay vào thành nồi xem đã nóng chưa', 'Touch the side of the pot to see if it is hot'), q('Nồi sôi làm bỏng tay con rất nhanh.', 'A boiling pot burns a child’s hand very fast.')),
-          choice(q('Đứng xa, nhờ người lớn kiểm tra', 'Stand back and ask a grown-up to check'), q('Người lớn đo bằng nhiệt kế hoặc sờ quai nồi.', 'A grown-up uses a thermometer or checks the handle.'), true),
+          choice(q('Đứng xa, nhờ người lớn kiểm tra', 'Stand back and ask a grown-up to check'), q('Đứng xa thì nước sôi không bắn vào con được.', 'Standing back keeps boiling splashes off you.'), true),
           choice(q('Tự con rót nước sôi vào cốc của mình', 'Pour the boiling water into your own cup by yourself'), q('Việc gần nước sôi cần người lớn làm.', 'Anything near boiling water needs a grown-up.'))
         ], q('Con chỉ đọc số trên nhiệt kế, không tự đụng nước sôi.', 'Children read the numbers; grown-ups handle the boiling water.'), potCard),
         { id: 'p-jobs', type: 'multi', kind: 'connect',
@@ -205,7 +206,7 @@
           options: [
             choice(q('Xem nước tắm ấm chưa', 'Checking whether bath water is warm'), q('Nhiệt kế cho biết số °C của nước tắm.', 'A thermometer shows the bath water’s °C number.'), true),
             choice(q('Đo chiều cao của con', 'Measuring how tall you are'), q('Chiều cao dùng thước, không dùng nhiệt kế.', 'Height needs a ruler, not a thermometer.')),
-            choice(q('Xem nước sôi chưa', 'Checking whether the water has boiled'), q('Nước sôi khoảng 100 °C, người lớn đọc giúp con.', 'Boiling water is near 100 °C; a grown-up reads it for you.'), true),
+            choice(q('Xem con có bị sốt không', 'Checking whether you have a fever'), q('Bố mẹ dùng nhiệt kế đo thân nhiệt khi con ốm.', 'A parent uses a thermometer when you feel ill.'), true),
             choice(q('Cân túi gạo 5 ki-lô-gam', 'Weighing a 5 kg bag of rice'), q('Khối lượng dùng cân, không dùng nhiệt kế.', 'Mass needs a scale, not a thermometer.'))
           ],
           explain: q('Nhiệt kế dùng cho những việc liên quan độ nóng lạnh.', 'A thermometer belongs to jobs about hot and cold.') }
@@ -230,7 +231,7 @@
             choice(q('Hai cốc nóng tay như nhau', 'Both warm the hand the same'), q('Cùng nước nóng nhưng vỏ cốc khác vật liệu nên khác độ nóng.', 'Same water, but the cup walls are different materials, so they feel different.'))
           ], q('Vật liệu làm vỏ quyết định tay con thấy nóng nhanh hay chậm.', 'The material of the wall decides how fast a hand feels the heat.'))
         ],
-        mission: q('Cùng người lớn chuẩn bị một bát nước ấm tay chịu được. Nhúng thìa nhựa và thìa kim loại 2 phút, rồi sờ nhẹ cán. Nhờ người lớn đọc nhiệt kế đo nước. Không dùng nước sôi.', 'With a grown-up, prepare a bowl of water your hand can stand. Rest a plastic and a metal spoon in it for 2 minutes, then touch the handles lightly. Ask the grown-up to read the thermometer. Never use boiling water.')
+        mission: q('Làm cùng bố mẹ: pha một bát nước ấm, tay nhúng vào thấy dễ chịu. Đặt thìa nhựa và thìa kim loại vào 2 phút, rồi sờ nhẹ hai cán. Không dùng nước sôi, không nghịch nhiệt kế thuỷ ngân.', 'Do this with a parent: make a bowl of warm water that feels nice on your hand. Rest a plastic and a metal spoon in it for 2 minutes, then touch both handles lightly. No boiling water, and never play with a mercury thermometer.')
       },
       review: { cards: [
         review('read', q('Nhiệt kế đo gì?', 'What does a thermometer measure?'), q('Nhiệt kế đo nhiệt độ, tính bằng độ C (°C).', 'A thermometer measures temperature in degrees Celsius (°C).')),

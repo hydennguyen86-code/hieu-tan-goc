@@ -48,7 +48,8 @@
   var RES = {
     push: {
       hard: { res: { vi: 'Cứng, bấm không lún', en: 'Hard: no dent' }, why: { vi: 'Gỗ, nhựa, kim loại, thuỷ tinh đều cứng.', en: 'Wood, plastic, metal and glass are all hard.' } },
-      soft: { res: { vi: 'Mềm, bấm thì lún', en: 'Soft: it dents' }, why: { vi: 'Giấy gập được, cao su bóp lún rồi bật lại.', en: 'Paper folds; rubber sinks under a finger and springs back.' } }
+      soft: { res: { vi: 'Mềm, bấm thì lún', en: 'Soft: it dents' }, why: { vi: 'Cao su bóp lún rồi bật lại.', en: 'Rubber dents under a finger and springs back.' } },
+      bend: { res: { vi: 'Mềm, uốn cong được', en: 'Soft: it bends' }, why: { vi: 'Giấy mỏng, bấm thì cong, gập được.', en: 'Paper is thin: it bends and folds.' } }
     },
     look: {
       yes: { res: { vi: 'Nhìn xuyên qua được', en: 'You can see through it' }, why: { vi: 'Ánh sáng đi qua nên còn thấy chữ.', en: 'Light passes through, so the letter still shows.' } },
@@ -59,8 +60,8 @@
       no: { res: { vi: 'Chìm xuống đáy', en: 'It sinks to the bottom' }, why: { vi: 'Mẫu này nặng hơn nước cùng kích thước.', en: 'This sample is heavier than the same bulk of water.' } }
     },
     warm: {
-      fast: { res: { vi: 'Nóng nhanh, dẫn nhiệt tốt', en: 'Hot fast: heat travels well' }, why: { vi: 'Kim loại đưa nhiệt đi nhanh nên tay thấy nóng.', en: 'Metal carries heat along quickly, so the hand feels it.' } },
-      slow: { res: { vi: 'Chậm nóng, dẫn nhiệt kém', en: 'Stays cool: heat travels poorly' }, why: { vi: 'Nhiệt qua mẫu này chậm hơn qua thìa inox.', en: 'Heat moves through this sample more slowly than through the metal spoon.' } }
+      fast: { res: { vi: 'Ấm lên nhanh, dẫn nhiệt tốt', en: 'Warms fast: heat travels well' }, why: { vi: 'Kim loại đưa nhiệt đi nhanh nên tay thấy ấm.', en: 'Metal carries heat along quickly, so the hand feels it.' } },
+      slow: { res: { vi: 'Chậm ấm, dẫn nhiệt kém', en: 'Stays cool: heat travels poorly' }, why: { vi: 'Nhiệt qua mẫu này chậm hơn qua thìa inox.', en: 'Heat moves through this sample more slowly than through the metal spoon.' } }
     }
   };
   var NEED = {
@@ -131,10 +132,10 @@
   /* ---------- the four scenes ---------- */
   function pushScene(item) {
     var soft = HARD[item] === 'soft', it = byKey(item);
-    return title('push') + thumb(200, 76) +
-      at(item, 200, 154, { squash: soft, bend: soft, r: soft ? 32 : undefined, w: 92, h: 56 }) +
+    return title('push') + thumb(200, 104) +
+      at(item, 200, 170, { squash: soft, bend: soft, r: soft ? 32 : undefined, w: 92, h: 56 }) +
       lbl(200, NAMEY, it.name.vi, it.name.en, INK) +
-      (soft ? lbl(84, 150, 'lún', 'dents', AMBER) : lbl(84, 150, 'không lún', 'no dent', GREEN));
+      (soft ? (item === 'paper' ? lbl(84, 150, 'cong', 'bends', AMBER) : lbl(84, 150, 'lún', 'dents', AMBER)) : lbl(84, 150, 'không lún', 'no dent', GREEN));
   }
   function lookScene(item) {
     var see = CLEAR[item], c = COLOR[item], it = byKey(item);
@@ -165,7 +166,7 @@
       '<path d="M140,' + TOP + ' q11,-13 0,-26 M200,' + n1(TOP + 3) + ' q11,-13 0,-26 M260,' + TOP + ' q11,-13 0,-26" fill="none" stroke="' + AMBER + '" stroke-width="4" stroke-linecap="round"/>' +
       at(item, 200, 150, { r: 22, w: 76, h: 46, rot: 16 });
     return s + lbl(200, NAMEY, it.name.vi, it.name.en, INK) +
-      lbl(84, TOP + 44, fast ? 'nóng tay' : 'mát tay', fast ? 'hot' : 'cool', fast ? RED : GREEN);
+      lbl(84, TOP + 44, fast ? 'ấm tay' : 'mát tay', fast ? 'warm' : 'cool', fast ? RED : GREEN);
   }
   function scene(test, item, dropped) {
     if (test === 'push') return pushScene(item);
@@ -189,7 +190,7 @@
     heatsFast: function (k) { return !!FAST[k]; },
     run: function (item, test) {
       var r, ok;
-      if (test === 'push') { ok = HARD[item] === 'hard'; r = RES.push[ok ? 'hard' : 'soft']; }
+      if (test === 'push') { ok = HARD[item] === 'hard'; r = RES.push[ok ? 'hard' : (item === 'paper' ? 'bend' : 'soft')]; }
       else if (test === 'look') { ok = !!CLEAR[item]; r = RES.look[ok ? 'yes' : 'no']; }
       else if (test === 'drop') { ok = !!FLOAT[item]; r = RES.drop[ok ? 'yes' : 'no']; }
       else { ok = !!FAST[item]; r = RES.warm[ok ? 'fast' : 'slow']; }

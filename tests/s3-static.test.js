@@ -45,7 +45,7 @@ const chains = () => steps.why.blocks.filter((b) => b.type === 'chain');
 /* ---------- (a) schema ---------- */
 test('lesson registers once, is version 3, grade 3 science, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 3, 'option-text edit bumped version to 3');
+  assert.equal(lesson.version, 4, 'review fixes bumped version to 4');
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(lesson.minutes, 20);
   assert.equal(KL.nodes[ID].grade, 3);
@@ -681,7 +681,7 @@ test('the safety callout covers lightning and sockets, and the home mission keep
   assert.match(warn[0].text.vi, /vào nhà/, 'a flash means go indoors');
   assert.match(warn[0].text.vi, /cây cao/, 'never shelter under a tall tree');
   assert.match(warn[0].text.vi, /ổ điện/, 'and never touch a socket');
-  assert.match(steps.apply.mission.vi, /người lớn/, 'the at-home mission asks for a grown-up');
+  assert.match(steps.apply.mission.vi, /bố mẹ|người lớn/, 'the at-home mission asks for a grown-up');
   assert.match(steps.apply.mission.vi, /thước nhựa/, 'it uses a plastic ruler only');
   assert.match(steps.apply.mission.vi, /không dùng kéo|không lại gần ổ điện/, 'and rules out the dangerous things');
   const model = steps.why.blocks.filter((b) => b.type === 'callout' && b.kind === 'model');
@@ -711,4 +711,20 @@ test('terms and summary are short and bilingual; the SGK caveat stays at the end
   assert.match(src, /TODO: đối chiếu SGK TN&XH lớp 3 \(không có trong máy\)/, 'the lesson admits it was written without the textbook');
   assert.ok(!/khớp SGK/gi.test(src), 'no "matches the textbook" claim');
   assert.ok(/không phải số đo thật|là ví dụ/.test(src), 'the illustrative numbers are flagged in the source too');
+});
+
+/* ---------- review fixes (s3b) ---------- */
+test('review: thunder is never drawn before the flash, and 2 km is called close, not far', () => {
+  const w = mount();
+  w.press('tab-storm');
+  for (let k = 1; k < model.storm.DOTS; k++) {
+    w.press('storm-rub');
+    assert.equal(count(w.svgOf('storm'), 'rumble'), 0, k + ' marks: no thunder without lightning');
+  }
+  const q = steps.practice.questions.find((x) => x.id === 'p-thunder');
+  const right = q.options.find((o) => o.correct);
+  assert.match(right.feedback.vi, /rất gần/);
+  assert.doesNotMatch(right.feedback.vi + right.feedback.en, /xa|far/);
+  assert.equal(count(steps.hook.figure.svg, 'paper up'), 0, 'the hook picture does not show the answer');
+  assert.equal(count(steps.hook.figure.svg, 'paper flat'), model.rub.BITS);
 });

@@ -1,5 +1,5 @@
 /* [Qoder-dot9] m3-roman widgets — "numeral-desk": hai bàn.
- *  1) bàn "Xếp dấu": bấm các dấu I V X L C để xếp ra số La Mã của một số cho trước, rồi bấm Kiểm tra
+ *  1) bàn "Xếp dấu": bấm các dấu I V X (lớp 3: số đến 20) để xếp ra số La Mã của một số cho trước, rồi bấm Kiểm tra
  *  2) bàn "Đồng hồ": mặt đồng hồ ghi số La Mã, đọc giờ mà kim ngắn đang chỉ
  * Pure model: KL.widgets['m3-roman/numeral-desk'].model — các số đều đúng thật, không phải số minh hoạ.
  */
@@ -8,16 +8,18 @@
   var KL = root.KL;
   var INK = '#1e293b', PURPLE = '#7c3aed', ORANGE = '#c2410c', MUTED = '#64748b';
 
-  var VALUE = { I: 1, V: 5, X: 10, L: 50, C: 100 };
-  var ROMAN = [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  /* Lớp 3 (Toán 3 KNTT Bài 47): chỉ I, V, X và các số 1–20. L, C, D, M là nội dung lớp 6. */
+  var VALUE = { I: 1, V: 5, X: 10 };
+  var ROMAN = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  var MAX_N = 20;
 
   var model = {
     VALUE: VALUE,
-    SYMBOLS: ['I', 'V', 'X', 'L', 'C'],
-    TARGETS: [4, 9, 14, 40],
+    SYMBOLS: ['I', 'V', 'X'],   /* lớp 3 chỉ dùng I, V, X (Toán 3 KNTT Bài 47) */
+    TARGETS: [4, 9, 14, 19],
     HOURS: [7, 11, 2, 4],
     MAX_ROW: 6,
-    /** Hàng dấu -> số. Hàng rỗng là 0. Dấu lạ (M, D…) thì báo lỗi, vì bài này chỉ dạy I V X L C. */
+    /** Hàng dấu -> số. Hàng rỗng là 0. Dấu lạ (L, C, D, M…) thì báo lỗi, vì lớp 3 chỉ học I V X. */
     toNumber: function (row) {
       var s = String(row == null ? '' : row).toUpperCase(), n = 0, i, ch, next;
       for (i = 0; i < s.length; i++) {
@@ -28,9 +30,9 @@
       }
       return n;
     },
-    /** Số 1–100 -> cách viết thường dùng nhất */
+    /** Số 1–20 -> cách viết thường dùng nhất */
     toRoman: function (n) {
-      if (typeof n !== 'number' || !isFinite(n) || Math.floor(n) !== n || n < 1 || n > 100) throw new Error('số ngoài 1–100: ' + n);
+      if (typeof n !== 'number' || !isFinite(n) || Math.floor(n) !== n || n < 1 || n > MAX_N) throw new Error('số ngoài 1–20: ' + n);
       var s = '', i;
       for (i = 0; i < ROMAN.length; i++) while (n >= ROMAN[i][0]) { s += ROMAN[i][1]; n -= ROMAN[i][0]; }
       return s;
@@ -130,11 +132,11 @@
       function draw() {
         var s = '<rect x="40" y="80" width="130" height="92" rx="16" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
           '<text x="105" y="146" text-anchor="middle" font-size="54" font-weight="800" fill="' + INK + '">' + st.target + '</text>' +
-          S.t(105, 44, 'số cần được', 'make this number', { size: 26, weight: 800, fill: PURPLE }) +
+          S.t(105, 44, 'số cần được', 'make this number', { size: 28, weight: 800, fill: PURPLE }) +
           S.arrow(196, 126, 244, 126, MUTED) +
           '<rect x="262" y="80" width="338" height="92" rx="16" fill="#ffffff" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="10 8"/>' +
           '<text x="431" y="148" text-anchor="middle" font-size="52" font-weight="800" fill="' + PURPLE + '">' + (st.row || '—') + '</text>' +
-          S.t(431, 44, 'dấu con xếp', 'signs you placed', { size: 26, weight: 800, fill: INK });
+          S.t(431, 44, 'dấu con xếp', 'signs you placed', { size: 28, weight: 800, fill: INK });
         art.innerHTML = frame(640, 200, s);
         rowBox.textContent = st.row || '—';
         renderTargets();
@@ -148,7 +150,7 @@
           if (st.target === 4) ctx.done('four');
           if (st.target === 9) ctx.done('nine');
           if (st.target === 14) ctx.done('fourteen');
-          if (st.target === 40) ctx.done('forty');
+          if (st.target === 19) ctx.done('nineteen');
         } else if (r.kind === 'other') {
           setMsg({ vi: st.row + ' cũng bằng ' + st.target + ', nhưng người ta viết ' + std + ' cho gọn.\nMẹo: đặt dấu nhỏ **trước** dấu to là trừ đi.', en: st.row + ' does make ' + st.target + ', but ' + std + ' is the usual way.\nTip: a small sign **before** a big one means subtract.' });
         } else if (r.kind === 'low') {
@@ -181,7 +183,7 @@
           p = S.onCircle(cx, cy, R - 4, i * 30); q = S.onCircle(cx, cy, R - 22, i * 30);
           s += '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + q.x + '" y2="' + q.y + '" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
           p = S.onCircle(cx, cy, R - 48, i * 30);
-          s += '<text x="' + p.x + '" y="' + (p.y + 9) + '" text-anchor="middle" font-size="26" font-weight="800" fill="' + INK + '">' + model.faceLabel(i) + '</text>';
+          s += '<text x="' + p.x + '" y="' + (p.y + 9) + '" text-anchor="middle" font-size="28" font-weight="800" fill="' + INK + '">' + model.faceLabel(i) + '</text>';
         }
         p = S.onCircle(cx, cy, R * 0.55, st.hour * 30);
         s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x + '" y2="' + p.y + '" stroke="' + ORANGE + '" stroke-width="10" stroke-linecap="round"/>';
@@ -216,4 +218,4 @@
 
   KL.registerWidget('m3-roman/numeral-desk', numeralDesk);
 })(typeof window !== 'undefined' ? window : globalThis);
-/* TODO: đối chiếu SGK Toán 3 (không có trong máy) */
+

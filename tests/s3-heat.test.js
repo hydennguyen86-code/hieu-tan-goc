@@ -44,7 +44,7 @@ test('the lesson registers cleanly and passes the schema validator', () => {
   assert.deepEqual(env.warnings, [], 'no KL.warn while loading widgets + lesson');
   assert.ok(lesson, 'KL.lessons["s3-heat"] exists');
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 2, 'option-text edit bumped version to 2');
+  assert.equal(lesson.version, 3, 'review fixes bumped version to 3');
   assert.equal(lesson.owner, 'Qoder-dot9');
   // validate runs inside the sandbox realm, so compare its message list rather than the array object
   const errs = KL.validate.lesson(lesson);
@@ -135,7 +135,7 @@ test('safety: a warning callout says boiling water burns and a grown-up must han
   assert.match(warn[0].text.en, /burn/i);
   assert.match(warn[0].text.en, /grown-up/i);
   // the lab and the take-home mission keep the same rule
-  assert.match(steps.apply.mission.vi, /người lớn/);
+  assert.match(steps.apply.mission.vi, /bố mẹ|người lớn/);
   assert.match(steps.apply.mission.vi, /[Kk]hông dùng nước sôi/);
 });
 

@@ -34,9 +34,9 @@ const model = KL.widgets[WIDGET].model;
 const TASK_IDS = steps.explore.tasks.map((t) => t.id);
 
 /* ---------- (a) schema, ids, owner ---------- */
-test('lesson registers, is version 2, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
+test('lesson registers, is version 3, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(KL.nodes[ID].grade, 3);
   assert.equal(KL.nodes[ID].subject, 'science');
@@ -249,14 +249,14 @@ test('widget: the water test counts four floats and two sinks once all six sampl
   assert.match(w.text('tally'), /Dropped 6 samples in water: 4 float, 2 sink/);
 });
 
-test('widget: the warm-water test says metal is hot and wood stays cool', () => {
+test('widget: the warm-water test says metal warms fast and wood stays cool', () => {
   const w = mount();
   w.press('test', 'warm');
   w.press('item', 'metal'); w.press('run');
-  assert.match(w.text('out'), /thìa inox: Nóng nhanh, dẫn nhiệt tốt/);
+  assert.match(w.text('out'), /thìa inox: Ấm lên nhanh, dẫn nhiệt tốt/);
   w.press('item', 'wood'); w.press('run');
   assert.deepEqual(w.done, ['warm']);
-  assert.match(w.text('out'), /muỗng gỗ: Chậm nóng, dẫn nhiệt kém/);
+  assert.match(w.text('out'), /muỗng gỗ: Chậm ấm, dẫn nhiệt kém/);
 });
 
 test('widget: the light test shows the letter A through glass only', () => {
@@ -436,4 +436,12 @@ test('SVG figures stay free of scripts, event handlers and outside links', () =>
   everyFigureSvg().forEach(([where, svg]) => {
     assert.ok(!/<script|\son\w+=|javascript:|<foreignObject|<image|href=/i.test(svg), where + ' is plain SVG');
   });
+});
+
+test('widget: paper in the press test bends instead of denting', () => {
+  const r = model.run('paper', 'push');
+  assert.equal(r.ok, false);
+  assert.match(r.res.vi, /uốn cong/);
+  assert.match(r.res.en, /bends/);
+  assert.match(model.scene('push', 'paper'), /cong/);
 });

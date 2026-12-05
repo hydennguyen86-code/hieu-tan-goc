@@ -59,6 +59,8 @@
     niceMetres: function (metres) { return Math.round(metres); },
     /** nhóm nghìn bằng dấu cách theo kiểu Toán 3: 1500 -> "1 500" */
     group: function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); },
+    /** "Con kiến dài 8 mm" -> "Con kiến dài 8 ?" (en: "An ant is 8 ? long"): câu hỏi không được lộ sẵn đơn vị cần chọn */
+    hideUnit: function (text) { return String(text).replace(/(\d) (mm|m|km)\b/, '$1 ?'); },
     judgeScene: function (scene, unit) { return { ok: unit === scene.unit, want: scene.unit }; },
     /** đường: giữ số mét trong khoảng 0..3000 và làm tròn theo bước 100 m */
     clampRoad: function (metres) { return Math.max(0, Math.min(model.ROAD_MAX, Math.round(metres))); },
@@ -135,8 +137,9 @@
         draw();
       }
       function draw() {
-        art.innerHTML = frame(640, 210, scene(st.scene.id, 320, 116) +
-          S.t(320, 40, st.scene.vi, st.scene.en, { size: 26, weight: 800, fill: INK }) +
+        var done = !!st.ok[st.scene.id];
+        art.innerHTML = frame(640, 210, scene(st.scene.id, 320, 116, done) +
+          S.t(320, 40, done ? st.scene.vi : model.hideUnit(st.scene.vi), done ? st.scene.en : model.hideUnit(st.scene.en), { size: 28, weight: 800, fill: INK }) +
           (st.ok[st.scene.id] ? '<circle cx="596" cy="46" r="20" fill="' + GREEN + '"/><path d="M586,46 L594,55 L608,38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>' : ''));
       }
       draw();
@@ -164,11 +167,11 @@
       function move(d) {
         st.m = model.addRoad(st.m, d);
         draw();
-        if (st.m === 1000 && !st.got.km1) { st.got.km1 = true; ctx.done('road-1km'); say({ vi: '10 đoạn 100 m liền nhau: 1 000 m tức là 1 km.', en: 'Ten 100 m stretches in a row: 1000 m is 1 km.' }); return; }
-        if (st.m === 1500 && !st.got.km15) { st.got.km15 = true; ctx.done('road-1500'); say({ vi: '1 km rồi thêm 500 m nữa, tức 1 500 m.', en: '1 km then 500 m more, that is 1500 m.' }); return; }
-        if (st.m >= model.ROAD_MAX) say({ vi: 'Hết đường rồi! Con đi được 3 km, tức 3 000 m.', en: 'End of the road! 3 km means 3000 m.' });
+        if (st.m === 1000 && !st.got.km1) { st.got.km1 = true; ctx.done('road-1km'); say({ vi: '10 đoạn 100 m liền nhau: 1 000 m tức là 1 km.', en: 'Ten 100 m stretches in a row: 1 000 m is 1 km.' }); return; }
+        if (st.m === 1500 && !st.got.km15) { st.got.km15 = true; ctx.done('road-1500'); say({ vi: '1 km rồi thêm 500 m nữa, tức 1 500 m.', en: '1 km then 500 m more, that is 1 500 m.' }); return; }
+        if (st.m >= model.ROAD_MAX) say({ vi: 'Hết đường rồi! Con đi được 3 km, tức 3 000 m.', en: 'End of the road! 3 km means 3 000 m.' });
         else if (!st.m) say({ vi: 'Thêm đoạn nào. Gợi ý: 1 km = 10 đoạn 100 m.', en: 'Add a stretch. Hint: 1 km = 10 stretches of 100 m.' });
-        else say({ vi: 'Đang là ' + model.label(st.m) + ' = ' + model.group(st.m) + ' m.', en: 'Now ' + model.label(st.m) + ' = ' + st.m + ' m.' });
+        else say({ vi: 'Đang là ' + model.label(st.m) + ' = ' + model.group(st.m) + ' m.', en: 'Now ' + model.label(st.m) + ' = ' + model.group(st.m) + ' m.' });
       }
       function draw() {
         var x0 = 40, x1 = 600, y = 150, w = x1 - x0, s = '';
@@ -177,12 +180,12 @@
         for (var i = 0; i <= model.POSTS; i++) {
           var px = x0 + w * i / model.POSTS, lit = i <= model.posts(st.m);
           s += '<line x1="' + px + '" y1="' + (y - 4) + '" x2="' + px + '" y2="' + (y - 46) + '" stroke="' + (lit ? ORANGE : '#cbd5e1') + '" stroke-width="' + (i % 10 === 0 ? 6 : 3) + '" stroke-linecap="round"/>';
-          if (i % 10 === 0 && i) s += S.t(px, y - 62, i / 10 + ' km', i / 10 + ' km', { size: 26, weight: 800, fill: DBLUE });
+          if (i % 10 === 0 && i) s += S.t(px, y - 62, i / 10 + ' km', i / 10 + ' km', { size: 28, weight: 800, fill: DBLUE });
           if (i % 10 === 0) s += '<circle cx="' + px + '" cy="' + (y - 52) + '" r="7" fill="' + (lit ? ORANGE : '#cbd5e1') + '"/>';
         }
         var car = x0 + w * st.m / model.ROAD_MAX;
         s += '<g transform="translate(' + (car - 18) + ' ' + (y + 12) + ')"><rect width="36" height="16" rx="6" fill="' + BLUE + '"/><path d="M8,0 L12,-9 L24,-9 L28,0 Z" fill="' + BLUE + '"/><circle cx="9" cy="17" r="5" fill="' + INK + '"/><circle cx="27" cy="17" r="5" fill="' + INK + '"/></g>';
-        s += S.t(x0 + 4, y + 56, 'nhà (0 m)', 'home (0 m)', { size: 26, weight: 700, fill: MUTED, anchor: 'start' });
+        s += S.t(x0 + 4, y + 56, 'nhà (0 m)', 'home (0 m)', { size: 28, weight: 700, fill: MUTED, anchor: 'start' });
         s += S.t(320, 40, 'Cung đường 3 km', 'A 3 km road', { size: 28, weight: 800, fill: INK });
         art.innerHTML = frame(640, 240, s);
         read.textContent = model.group(st.m) + ' m';
@@ -208,20 +211,20 @@
       pane.appendChild(h('div.kk-row', null, [bi({ vi: 'Đã đổ', en: 'Filled' }, 'span', 'wk-label'), read]));
       pane.appendChild(row);
       pane.appendChild(msg);
-      pane.appendChild(h('p.kk-note', null, bi({ vi: '1 m gồm 1 000 mm. Đổ đầy thang thì được đúng 1 m.', en: '1 m holds 1000 mm. Fill the strip to get exactly 1 m.' })));
+      pane.appendChild(h('p.kk-note', null, bi({ vi: '1 m gồm 1 000 mm. Đổ đầy thang thì được đúng 1 m.', en: '1 m holds 1 000 mm. Fill the strip to get exactly 1 m.' })));
       function say(m) { KL.ui.clear(msg); if (m) msg.appendChild(bi(m)); }
       function move(d) {
         st.v = model.addMm(st.v, d);
         draw();
         if (st.v === model.M_MM && !st.got) {
           st.got = true; ctx.done('mm-1000');
-          say({ vi: 'Đầy rồi! 1 000 mi-li-mét vừa đúng bằng 1 mét.', en: 'Full! 1000 millimetres are exactly 1 metre.' });
+          say({ vi: 'Đầy rồi! 1 000 mi-li-mét vừa đúng bằng 1 mét.', en: 'Full! 1 000 millimetres are exactly 1 metre.' });
         } else if (st.v >= model.M_MM) {
-          say({ vi: 'Thang đã đầy đúng 1 000 mm, không đổ thêm được nữa.', en: 'The strip is full at 1000 mm, nothing more fits.' });
+          say({ vi: 'Thang đã đầy đúng 1 000 mm, không đổ thêm được nữa.', en: 'The strip is full at 1 000 mm, nothing more fits.' });
         } else if (st.v > model.M_MM - 10 && st.v < model.M_MM) {
           say({ vi: 'Còn ' + (model.M_MM - st.v) + ' mm nữa là đầy 1 m.', en: (model.M_MM - st.v) + ' mm more fills 1 m.' });
         } else if (!st.v) say({ vi: 'Bấm +100 mm để đổ nhanh.', en: 'Press +100 mm to fill fast.' });
-        else say({ vi: st.v + ' mm còn lâu mới đầy 1 m.', en: st.v + ' mm is far from a full metre.' });
+        else say({ vi: model.group(st.v) + ' mm còn lâu mới đầy 1 m.', en: model.group(st.v) + ' mm is far from a full metre.' });
       }
       function draw() {
         var x0 = 40, y = 96, cell = 52, s = '';
@@ -231,20 +234,21 @@
           s += '<rect x="' + cx + '" y="' + y + '" width="' + (cell - 4) + '" height="70" rx="6" fill="#ffffff" stroke="' + MUTED + '" stroke-width="2"/>';
           if (full) s += '<rect x="' + (cx + 2) + '" y="' + (y + 2) + '" width="' + (cell - 8) + '" height="66" rx="5" fill="' + BLUE + '"/>';
           else if (part) s += '<rect x="' + (cx + 2) + '" y="' + (y + 66 - 66 * part / 100) + '" width="' + (cell - 8) + '" height="' + (66 * part / 100) + '" rx="4" fill="' + BLUE + '" opacity="0.7"/>';
-          s += S.t(cx + (cell - 4) / 2, y + 92, '100', '100', { size: 26, weight: 700, fill: full ? BLUE : MUTED });
+          /* chỉ ghi nhãn ở ô đầu: mười nhãn "100" liền nhau dính thành một dãy số khó đọc trên điện thoại */
+          if (i === 0) s += S.t(x0, y + 96, 'mỗi ô 100 mm', 'each box 100 mm', { size: 28, weight: 700, fill: full ? BLUE : MUTED, anchor: 'start' });
         }
         s += '<rect x="' + x0 + '" y="' + (y - 22) + '" width="' + (10 * cell - 4) + '" height="14" rx="7" fill="' + (st.v >= model.M_MM ? GREEN : '#e2e8f0') + '"/>';
         s += S.t(560, 60, '1 m', '1 m', { size: 30, weight: 800, fill: st.v >= model.M_MM ? GREEN : INK });
         /* kính lúp: 1 đoạn 10 mm */
-        s += '<circle cx="150" cy="212" r="44" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/><line x1="182" y1="244" x2="206" y2="268" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>';
-        for (var k = 0; k <= 10; k++) s += '<line x1="' + (114 + k * 7.2) + '" y1="212" x2="' + (114 + k * 7.2) + '" y2="' + (k % 5 === 0 ? 194 : 202) + '" stroke="' + (k === 10 ? BLUE : INK) + '" stroke-width="3"/>';
-        s += S.t(330, 200, 'mỗi vạch nhỏ là 1 mm', 'each tick is 1 mm', { size: 26, weight: 700, fill: MUTED, anchor: 'start' });
-        s += S.t(330, 236, '10 khoảng vạch là 10 mm', 'ten gaps are 10 mm', { size: 26, weight: 700, fill: INK, anchor: 'start' });
-        art.innerHTML = frame(640, 286, s);
+        s += '<circle cx="96" cy="270" r="44" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/><line x1="128" y1="302" x2="150" y2="324" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>';
+        for (var k = 0; k <= 10; k++) s += '<line x1="' + (60 + k * 7.2) + '" y1="280" x2="' + (60 + k * 7.2) + '" y2="' + (k % 5 === 0 ? 256 : 266) + '" stroke="' + (k === 10 ? BLUE : INK) + '" stroke-width="3"/>';
+        s += S.t(176, 256, 'mỗi vạch nhỏ là 1 mm', 'each tick is 1 mm', { size: 28, weight: 700, fill: MUTED, anchor: 'start' });
+        s += S.t(176, 314, '10 khoảng vạch là 10 mm', 'ten gaps are 10 mm', { size: 28, weight: 700, fill: INK, anchor: 'start' });
+        art.innerHTML = frame(640, 350, s);
         read.textContent = model.group(st.v) + ' mm';
       }
       draw();
-      say({ vi: 'Đổ cho tới khi thang đầy đúng 1 000 mm.', en: 'Fill the strip until it holds exactly 1000 mm.' });
+      say({ vi: 'Đổ cho tới khi thang đầy đúng 1 000 mm.', en: 'Fill the strip until it holds exactly 1 000 mm.' });
     })();
 
     showTab('unit');
@@ -252,14 +256,15 @@
   }
 
   /* hình vẽ nhỏ cho từng tình huống (vẽ bằng path, không dùng ảnh) */
-  function scene(id, cx, cy) {
+  function scene(id, cx, cy, done) {
     var s = '';
+    function u(label) { return done ? label : model.hideUnit(label); }
     function span(w, label) {
       var y = cy + 54;
       return '<line x1="' + (cx - w / 2) + '" y1="' + y + '" x2="' + (cx + w / 2) + '" y2="' + y + '" stroke="' + ORANGE + '" stroke-width="4"/>' +
         '<path d="M' + (cx - w / 2) + ',' + y + ' l10,-6 v12 Z" fill="' + ORANGE + '"/>' +
         '<path d="M' + (cx + w / 2) + ',' + y + ' l-10,-6 v12 Z" fill="' + ORANGE + '"/>' +
-        KL.svg.t(cx, y + 30, label[0], label[1], { size: 26, weight: 800, fill: ORANGE });
+        KL.svg.t(cx, y + 30, label[0], label[1], { size: 28, weight: 800, fill: ORANGE });
     }
     if (id === 'ant') {
       s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="14" ry="10" fill="' + INK + '"/><ellipse cx="' + (cx - 22) + '" cy="' + cy + '" rx="9" ry="8" fill="' + INK + '"/><ellipse cx="' + (cx + 24) + '" cy="' + (cy - 2) + '" rx="11" ry="9" fill="' + INK + '"/>';
@@ -279,21 +284,21 @@
       s += '<line x1="' + (cx + 60) + '" y1="' + (cy - 40) + '" x2="' + (cx + 60) + '" y2="' + (cy + 46) + '" stroke="' + GREEN + '" stroke-width="3"/>';
       s += '<circle cx="' + cx + '" cy="' + (cy + 3) + '" r="20" fill="none" stroke="' + GREEN + '" stroke-width="3"/>';
       s += '<line x1="' + (cx - 120) + '" y1="' + (cy - 54) + '" x2="' + (cx - 120) + '" y2="' + (cy - 96) + '" stroke="' + INK + '" stroke-width="4"/><path d="M' + (cx - 118) + ',' + (cy - 96) + ' l34,10 l-34,12 Z" fill="' + RED + '"/>';
-      return s + span(240, ['150 m', '150 m']);
+      return s + span(240, [u('150 m'), u('150 m')]);
     }
     if (id === 'board') {
       s += '<rect x="' + (cx - 130) + '" y="' + (cy - 46) + '" width="260" height="96" rx="6" fill="#14532d" stroke="' + INK + '" stroke-width="4"/>';
       s += '<line x1="' + (cx - 104) + '" y1="' + (cy - 16) + '" x2="' + (cx + 90) + '" y2="' + (cy - 16) + '" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>';
       s += '<line x1="' + (cx - 104) + '" y1="' + (cy + 10) + '" x2="' + (cx + 50) + '" y2="' + (cy + 10) + '" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>';
       s += '<rect x="' + (cx - 130) + '" y="' + (cy + 52) + '" width="260" height="10" rx="5" fill="#a16207"/>';
-      return s + span(260, ['3 m', '3 m']);
+      return s + span(260, [u('3 m'), u('3 m')]);
     }
     if (id === 'school') {
       s += '<rect x="' + (cx - 150) + '" y="' + (cy - 34) + '" width="76" height="66" rx="6" fill="' + BLUE + '"/><path d="M' + (cx - 156) + ',' + (cy - 34) + ' l38,-28 l38,28 Z" fill="' + ORANGE + '"/>';
       s += '<rect x="' + (cx + 78) + '" y="' + (cy - 46) + '" width="82" height="78" rx="6" fill="' + DBLUE + '"/><path d="M' + (cx + 72) + ',' + (cy - 46) + ' l41,-26 l41,26 Z" fill="' + GREEN + '"/>';
       s += '<path d="M' + (cx - 74) + ',' + (cy + 26) + ' q74,-56 152,0" fill="none" stroke="' + MUTED + '" stroke-width="12" stroke-linecap="round"/>';
       s += '<path d="M' + (cx - 74) + ',' + (cy + 26) + ' q74,-56 152,0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="12 12"/>';
-      return s + span(240, ['2 km', '2 km']);
+      return s + span(240, [u('2 km'), u('2 km')]);
     }
     /* city */
     s += '<rect x="' + (cx - 150) + '" y="' + (cy - 20) + '" width="34" height="56" fill="' + BLUE + '"/><rect x="' + (cx - 112) + '" y="' + (cy - 44) + '" width="26" height="80" fill="' + DBLUE + '"/>';
@@ -301,10 +306,10 @@
     s += '<path d="M' + (cx - 80) + ',' + (cy + 30) + ' q50,-40 90,0 q40,40 80,0" fill="none" stroke="' + MUTED + '" stroke-width="10" stroke-linecap="round"/>';
     s += '<rect x="' + (cx - 30) + '" y="' + (cy - 60) + '" width="70" height="34" rx="6" fill="#ffffff" stroke="' + INK + '" stroke-width="3"/><line x1="' + (cx + 5) + '" y1="' + (cy - 26) + '" x2="' + (cx + 5) + '" y2="' + (cy + 30) + '" stroke="' + INK + '" stroke-width="4"/>';
     s += '<text x="' + (cx + 5) + '" y="' + (cy - 38) + '" text-anchor="middle" font-size="24" font-weight="800" fill="' + INK + '">110</text>';
-    return s + span(300, ['110 km', '110 km']);
+    return s + span(300, [u('110 km'), u('110 km')]);
   }
 
   routeLab.model = model;
   KL.registerWidget('m3-km/route-lab', routeLab);
 })(typeof window !== 'undefined' ? window : globalThis);
-/* TODO: đối chiếu SGK Toán 3 (không có trong máy) */
+

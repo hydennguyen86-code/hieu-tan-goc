@@ -1,4 +1,5 @@
-/* [Qoder-dot9] s3-materials — Một số vật liệu phổ biến (lớp 3, Tự nhiên và Xã hội).
+/* [Qoder-dot9] s3-materials — Một số vật liệu phổ biến. Mở rộng cho lớp 3: TNXH 3 (CT 2018) không có chủ đề vật liệu;
+ * nội dung gần nhất là KHTN 6 Bài 12 "Một số vật liệu" và Khoa học 4 (KNTT) Bài 13 "Vật dẫn nhiệt tốt và vật dẫn nhiệt kém".
  * Sáu mẫu vật trong bếp: gỗ, nhựa, kim loại, thuỷ tinh, giấy, cao su. Bốn phép thử trẻ tự làm được:
  * bấm thử, soi ánh sáng, thả vào nước, chạm nước ấm. Mọi hình tự vẽ, mọi câu tự viết.
  * Hình trước, chữ sau (SPEC §21): nhãn Việt trong khung 400 cỡ 22 trở lên, chữ thấp nhất là 22.
@@ -77,7 +78,7 @@
 
   /* ---------- card 1: press test (cứng – mềm) ---------- */
   var cardPush = art(card(
-    thumb(112, 92) + at(spoon(WOOD, WOODL), 112, 168) +
+    thumb(112, 92) + at(spoon(WOOD, WOODL), 112, 160, 0.85) +
     thumb(292, 92) + at(ball(RUB, RUBL, 30, true), 292, 168) +
     lbl(112, 226, 'Gỗ', 'Wood', WOODL) + lbl(292, 226, 'Cao su', 'Rubber', RUBL) +
     lbl(200, 32, 'Bấm thử', 'Press test', BLUE), 250),
@@ -109,7 +110,7 @@
     tank(46, 56, 308, 150, 126) +
     at(spoon(WOOD, WOODL), 92, 120, 0.62, -8) + at(cap(PLAST, PLASTL), 162, 120, 0.62) +
     at(sheet('#ffffff', '#94a3b8', 44, 20, true), 232, 122) + at(ball(RUB, RUBL, 18), 302, 114) +
-    at(spoon(STEEL, STEELL), 132, 190, 0.62, 10) + at(marble(GLASSF, GLASSL, 17), 262, 188) +
+    at(spoon(STEEL, STEELL), 132, 176, 0.62, 10) + at(marble(GLASSF, GLASSL, 17), 262, 188) +
     lbl(52, 226, '4 mẫu nổi', '4 float', GREEN, 'start') + lbl(348, 226, '2 mẫu chìm', '2 sink', RED, 'end'), 250),
   q('Bốn mẫu nổi sát mặt nước: muỗng gỗ, nắp nhựa, mảnh giấy, quả bóng. Thìa inox và viên bi kính nằm dưới đáy.',
     'Four samples float at the surface: wooden spoon, plastic cap, paper, rubber ball. The metal spoon and glass marble rest on the bottom.'),
@@ -124,10 +125,10 @@
     wave(150, 92) + wave(200, 88) + wave(250, 92) +
     at(spoon(STEEL, STEELL), 160, 132, 0.9, 22) + at(spoon(WOOD, WOODL), 250, 132, 0.9, -22) +
     arrow(128, 84, 148, 104, RED, 5) + arrow(112, 96, 132, 112, RED, 5) +
-    lbl(96, 226, 'Inox nóng tay', 'Metal feels hot', RED) + lbl(304, 226, 'Gỗ vẫn mát', 'Wood stays cool', GREEN), 250),
-  q('Cùng nhúng trong bát nước ấm: cán thìa inox đã nóng, cán muỗng gỗ còn mát.',
-    'Both spoons sit in the same warm bowl: the metal handle is already hot, the wooden handle is still cool.'),
-  q('Thìa inox nóng trước. Kim loại dẫn nhiệt tốt hơn gỗ.',
+    lbl(96, 226, 'Inox ấm lên', 'Metal warms up', RED) + lbl(304, 226, 'Gỗ vẫn mát', 'Wood stays cool', GREEN), 250),
+  q('Cùng nhúng trong bát nước ấm: cán thìa inox đã ấm lên, cán muỗng gỗ còn mát.',
+    'Both spoons sit in the same warm bowl: the metal handle is already warm, the wooden handle is still cool.'),
+  q('Thìa inox ấm lên trước. Kim loại dẫn nhiệt tốt hơn gỗ.',
     'The metal spoon warms first. Metal carries heat better than wood.'));
 
   /* ---------- card 5: pot (vì sao chọn kim loại + nhựa) ---------- */
@@ -138,7 +139,7 @@
     '<rect x="258" y="96" width="96" height="18" rx="9" fill="' + PLAST + '" stroke="' + PLASTL + '" stroke-width="4"/>' +
     wave(150, 96, MUTED) + wave(200, 92, MUTED) +
     '<path d="M104,214 q72,16 144,0" fill="none" stroke="' + AMBER + '" stroke-width="5"/>' +
-    lbl(170, 244, 'Thân: kim loại', 'Body: metal', STEELL) + lbl(318, 76, 'Cán: nhựa', 'Handle: plastic', PLASTL), 262),
+    lbl(170, 244, 'Thân: kim loại', 'Body: metal', STEELL) + lbl(328, 150, 'Cán: nhựa', 'Handle: plastic', PLASTL), 262),
   q('Đáy xoong bằng kim loại để nhiệt đi nhanh vào canh. Cán xoong bằng nhựa để tay con không bỏng.',
     'The pot body is metal so heat reaches the soup fast. The handle is plastic so your hand stays safe.'),
   q('Người ta chọn vật liệu vì tính chất, không vì hình dáng bên ngoài.',
@@ -181,25 +182,24 @@
   /* ---------- summary map ---------- */
   var figMap = (function () {
     function cell(x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>'; }
-    var s = '<svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="350" rx="16" fill="#f8fafc"/>' +
+    var s = '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="400" rx="16" fill="#f8fafc"/>' +
       lbl(200, 30, 'Vật liệu làm gì?', 'What is it for?', BLUE) +
-      cell(16, 64, 180, 92, '#ffffff', MUTED) + thumb(70, 104) + at(ball(RUB, RUBL, 16), 140, 116) +
+      cell(16, 58, 180, 124, '#ffffff', MUTED) + thumb(70, 98) + at(ball(RUB, RUBL, 16), 140, 100) +
       lbl(106, 146, 'cứng – mềm', 'hard - soft', INK) +
-      cell(204, 64, 180, 92, '#ffffff', MUTED) +
-      '<rect x="232" y="80" width="52" height="52" rx="8" fill="' + GLASSF + '" fill-opacity="0.3" stroke="' + GLASSL + '" stroke-width="3"/>' +
-      '<text x="258" y="124" font-size="44" font-weight="800" text-anchor="middle" fill="' + INK + '">A</text>' +
-      '<rect x="304" y="80" width="52" height="52" rx="8" fill="' + WOOD + '" stroke="' + WOODL + '" stroke-width="3"/>' +
+      cell(204, 58, 180, 124, '#ffffff', MUTED) +
+      '<rect x="232" y="70" width="52" height="52" rx="8" fill="' + GLASSF + '" fill-opacity="0.3" stroke="' + GLASSL + '" stroke-width="3"/>' +
+      '<text x="258" y="114" font-size="44" font-weight="800" text-anchor="middle" fill="' + INK + '">A</text>' +
+      '<rect x="304" y="70" width="52" height="52" rx="8" fill="' + WOOD + '" stroke="' + WOODL + '" stroke-width="3"/>' +
       lbl(294, 146, 'trong – đục', 'clear - opaque', INK) +
-      cell(16, 180, 180, 92, '#ffffff', MUTED) + tank(30, 190, 152, 62, 218) +
-      at(spoon(WOOD, WOODL), 62, 214, 0.42, -6) + at(spoon(STEEL, STEELL), 128, 238, 0.42, 8) +
-      lbl(106, 264, 'nổi – chìm', 'floats - sinks', INK) +
-      cell(204, 180, 180, 92, '#ffffff', MUTED) +
-      '<path d="M226,200 L330,200 L322,242 L234,242 Z" fill="' + WATER + '" stroke="' + MUTED + '" stroke-width="3"/>' +
-      at(spoon(STEEL, STEELL), 262, 214, 0.5, 20) + at(spoon(WOOD, WOODL), 306, 214, 0.5, -20) +
-      wave(284, 198, RED) +
-      lbl(294, 264, 'nhanh – chậm nóng', 'heats fast - slow', INK) +
-      arrow(40, 160, 40, 178, MUTED, 4) + arrow(228, 160, 228, 178, MUTED, 4) +
-      lbl(200, 312, 'Chọn theo tính chất', 'Choose by properties', BLUE) + '</svg>';
+      cell(16, 198, 180, 124, '#ffffff', MUTED) + tank(30, 208, 152, 62, 232) +
+      at(spoon(WOOD, WOODL), 62, 230, 0.42, -6) + at(spoon(STEEL, STEELL), 128, 250, 0.42, 8) +
+      lbl(106, 290, 'nổi – chìm', 'floats - sinks', INK) +
+      cell(204, 198, 180, 124, '#ffffff', MUTED) +
+      '<path d="M226,216 L330,216 L322,262 L234,262 Z" fill="' + WATER + '" stroke="' + MUTED + '" stroke-width="3"/>' +
+      at(spoon(STEEL, STEELL), 262, 232, 0.5, 20) + at(spoon(WOOD, WOODL), 306, 232, 0.5, -20) +
+      wave(284, 214, RED) +
+      lbl(294, 290, 'dẫn nhiệt', 'carries heat', INK) +
+      lbl(200, 362, 'Chọn theo tính chất', 'Choose by properties', BLUE) + '</svg>';
     return s;
   })();
 
@@ -214,7 +214,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-materials', version: 2, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-materials', version: 3, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Sáu đồ vật trong bếp, bốn phép thử con tự làm: bấm, soi, thả nước, chạm thìa ấm.',
       'Six kitchen objects and four tests you can do yourself: press, hold to the light, drop in water, touch in warm water.'),
     terms: [
@@ -228,7 +228,7 @@
       { vi: 'đàn hồi', en: 'elastic', note: q('kéo giãn rồi trở lại hình cũ', 'stretches and returns to its old shape') }
     ],
     videos: [
-      search('vi', q('Một số vật liệu phổ biến lớp 3', 'Common materials in Vietnamese'), 'Tự nhiên và Xã hội 3 một số vật liệu phổ biến gỗ nhựa kim loại thuỷ tinh'),
+      search('vi', q('Tính chất của vật liệu quanh em', 'Common materials in Vietnamese'), 'tính chất vật liệu gỗ nhựa kim loại thuỷ tinh cho trẻ em'),
       search('en', q('Thí nghiệm nổi và chìm', 'Floating and sinking'), 'floating and sinking experiment for kids materials properties')
     ],
     steps: {
@@ -254,7 +254,7 @@
           { id: 'push', auto: true, text: q('Bấm thử muỗng gỗ và quả bóng cao su. Cái nào lún?', 'Press the wooden spoon and the rubber ball. Which one dents?') },
           { id: 'look', auto: true, text: q('Soi viên bi kính và muỗng gỗ. Mẫu nào còn thấy chữ?', 'Test the glass marble and the spoon. Which one still shows the letter?') },
           { id: 'drop', auto: true, text: q('Thả cả sáu mẫu vào nước. Đếm xem có mấy mẫu nổi?', 'Drop all six samples in water. How many float?') },
-          { id: 'warm', auto: true, text: q('Nhúng thìa inox và muỗng gỗ vào nước ấm. Cái nào nóng tay?', 'Put the metal and wooden spoons in warm water. Which feels hot?') }
+          { id: 'warm', auto: true, text: q('Nhúng thìa inox và muỗng gỗ vào nước ấm. Cán nào ấm tay trước?', 'Put the metal and wooden spoons in warm water. Which handle feels warm first?') }
         ]
       },
       why: { blocks: [
@@ -263,7 +263,7 @@
           '“Heavy things sink.” A huge iron ship still floats because its hull is hollow and full of air.') },
         { type: 'check', question: question('c-floats', 'explain',
           q('Những thứ nào thường nổi khi thả vào nước? Chọn tất cả ý đúng.', 'Which of these usually float in water? Choose all that are right.'), [
-            choice(q('Mảnh gỗ', 'A wood block'), q('Gỗ nhẹ hơn nước nên nổi.', 'Wood is lighter than the same bulk of water.'), true),
+            choice(q('Mảnh gỗ', 'A wood block'), q('Gỗ nhẹ hơn nước cùng cỡ nên nổi.', 'Wood is lighter than the same bulk of water.'), true),
             choice(q('Thìa inox', 'A metal spoon'), q('Thìa inox chìm xuống đáy cốc.', 'A metal spoon drops to the bottom.')),
             choice(q('Nắp chai nhựa', 'A plastic cap'), q('Nắp nhựa rỗng và nhẹ nên nổi.', 'A plastic cap is light and floats.'), true),
             choice(q('Viên bi kính', 'A glass marble'), q('Viên kính nhỏ nhưng nặng hơn nước cùng cỡ.', 'The marble is small but heavier than the same bulk of water.')),
@@ -298,7 +298,7 @@
       },
       practice: { questions: [
         { id: 'p-sort', type: 'classify', kind: 'explain',
-          prompt: q('Phân loại sáu mẫu theo phép bấm thử.', 'Sort the six samples by the press test.'),
+          prompt: q('Phân loại sáu mẫu: cứng hay mềm? Bấm và uốn thử.', 'Sort the six samples: hard or soft? Press and bend them.'),
           buckets: [{ id: 'hard', label: q('Cứng', 'Hard') }, { id: 'soft', label: q('Mềm', 'Soft') }],
           items: [
             { text: q('Muỗng gỗ', 'Wooden spoon'), bucket: 'hard', feedback: q('Bấm không lún nên xếp vào cứng.', 'No dent under a finger, so it is hard.') },
@@ -309,16 +309,16 @@
             { text: q('Viên bi kính', 'Glass marble'), bucket: 'hard', feedback: q('Kính rất cứng nhưng giòn, rơi là vỡ.', 'Glass is hard but brittle; it breaks if dropped.') }
           ],
           explain: q('Bốn mẫu cứng, hai mẫu mềm. Thuỷ tinh cứng nhưng dễ vỡ.', 'Four samples are hard, two are soft. Glass is hard but breaks easily.') },
-        question('p-pot', 'explain', q('Vì sao người ta nấu xoong bằng kim loại mà không bằng thuỷ tinh?',
+        question('p-pot', 'explain', q('Vì sao người ta làm xoong bằng kim loại mà không bằng thuỷ tinh?',
           'Why is a pot made of metal rather than glass?'), [
           choice(q('Vì kim loại dẫn nhiệt tốt và chịu được lửa', 'Metal conducts heat and survives the flame'), q('Kim loại đưa nhiệt vào canh nhanh và không nứt vì lửa.', 'Metal sends heat into the soup quickly and does not crack from the fire.'), true),
           choice(q('Vì kim loại trong suốt nên nhìn thấy canh trong xoong', 'Because metal is clear so you see the soup inside'), q('Kim loại không nhìn xuyên qua được. Muốn nhìn thì dùng vung kính.', 'Metal is not transparent; a glass lid is what lets you look.')),
           choice(q('Vì kim loại nhẹ hơn thuỷ tinh nên cầm một tay khoẻ', 'Because metal is lighter than glass, so one hand lifts it'), q('Nhiều kim loại nặng hơn thuỷ tinh cùng cỡ. Cái chính là nhiệt đi qua nhanh.', 'Metal of the same size is often heavier. The key point is how fast heat travels.'))
         ], q('Xoong cần dẫn nhiệt tốt; cán cần dẫn nhiệt kém.', 'A pot body needs to carry heat; a handle needs to block it.')),
-        question('p-error', 'find-error', q('Bảo nói: “Thìa nhựa cũng nóng nhanh như thìa sắt, vì đều là thìa.” Con sửa thế nào?',
+        question('p-error', 'find-error', q('Bảo nói: “Thìa nhựa cũng nóng nhanh như thìa inox, vì đều là thìa.” Con sửa thế nào?',
           'Bao says: “A plastic spoon heats as fast as a metal one, since both are spoons.” What is wrong?'), [
           choice(q('Nói đúng, hai thìa giống nhau nên nóng như nhau', 'That is right: two spoons are the same, so they heat the same'), q('Cùng hình dạng nhưng khác chất liệu thì dẫn nhiệt khác nhau.', 'Same shape, different material, different heat flow.')),
-          choice(q('Nhựa dẫn nhiệt chậm hơn nên nóng lâu hơn', 'Plastic carries heat slowly, so it warms later'), q('Thử nước ấm cho thấy thìa sắt nóng trước.', 'The warm-water test shows the metal spoon heats first.'), true),
+          choice(q('Nhựa dẫn nhiệt chậm hơn nên nóng lâu hơn', 'Plastic carries heat slowly, so it warms later'), q('Thử nước ấm cho thấy thìa inox ấm lên trước.', 'The warm-water test shows the metal spoon warms first.'), true),
           choice(q('Nhựa nổi nên không chạm nước, vì thế không nóng', 'Plastic floats, so it never touches the water and stays cool'), q('Nổi hay chìm không quyết chuyện nóng nhanh. Nhựa vẫn nóng, nhưng chậm.', 'Floating does not decide heating speed. Plastic does warm up, just slowly.'))
         ], q('Hình cái thìa không quan trọng bằng chất liệu làm ra nó.', 'What a spoon is made of matters more than its shape.')),
         question('p-paper', 'what-if', q('Thả mảnh giấy khô vào bát nước rồi để đó. Chuyện gì xảy ra?',
@@ -349,10 +349,10 @@
             choice(q('Vì kính chắc hơn gỗ, khó vỡ', 'Because glass is stronger than wood and hard to break'), q('Kính giòn, rơi hay va mạnh là vỡ. Người ta dùng kính vì nó trong.', 'Glass is brittle. It is used because it is clear, not because it is tough.')),
             choice(q('Vì kính nhẹ hơn gỗ nên dễ treo', 'Because glass is lighter than wood, so it hangs easily'), q('Kính thường nặng hơn gỗ cùng cỡ. Cái cần ở cửa sổ là nhìn ra ngoài.', 'Glass is usually heavier. A window is there so you can see out.'))
           ], q('Cửa sổ cần tính chất trong suốt của kính.', 'A window needs glass for its transparency.')),
-          question('a-box', 'predict', q('Con đậy nắp chai nhựa rồi thả vào xô nước. Chiếc chai sẽ thế nào?', 'You cap an empty plastic bottle and place it in a bucket of water. What happens?'), [
-            choice(q('Chai chìm vì nhựa nặng hơn nước cùng kích thước', 'It sinks because plastic is heavier than the same bulk of water'), q('Nhựa cùng kích thước nhẹ hơn nước, nhất là khi chai chứa đầy khí.', 'Plastic is lighter than water, especially when the bottle is full of air.')),
+          question('a-box', 'predict', q('Con đậy nắp một chai nhựa rỗng rồi thả vào xô nước. Chiếc chai sẽ thế nào?', 'You cap an empty plastic bottle and place it in a bucket of water. What happens?'), [
+            choice(q('Chai chìm vì nhựa nặng hơn nước cùng kích thước', 'It sinks because plastic is heavier than the same bulk of water'), q('Vỏ chai mỏng, bên trong toàn không khí, nên cả chai nhẹ hơn nước cùng cỡ.', 'The bottle wall is thin and the inside is all air, so the whole bottle is lighter than the same bulk of water.')),
             choice(q('Chai nổi vì trong chai chứa đầy không khí', 'It floats because the bottle is full of air'), q('Chai rỗng nhẹ nên nổi; đổ đầy nước thì nó chìm dần.', 'An empty bottle floats; fill it with water and it sinks lower.'), true),
-            choice(q('Chai lơ lửng giữa xô vì nhựa không dẫn nhiệt', 'It hangs in the middle because plastic conducts no heat'), q('Lơ lửng là trường hợp chai chỉ còn ít khí. Chai đậy kín đầy khí thì nổi.', 'That happens with little air left; a full-air sealed bottle floats.'))
+            choice(q('Chai lơ lửng giữa xô vì nhựa không dẫn nhiệt', 'It hangs in the middle because plastic conducts no heat'), q('Dẫn nhiệt không liên quan tới nổi hay chìm. Chai rỗng đậy kín đầy khí nên nổi.', 'Heat has nothing to do with floating. A sealed empty bottle full of air floats.'))
           ], q('Đổi lượng khí bên trong thì kết quả thả nước đổi theo.', 'Change the air inside and the float test changes.'))
         ],
         mission: q('Cùng người lớn chọn năm đồ vật trong bếp. Đoán trước: cái nào cứng, cái nào nổi. Sau đó thử: bấm tay, thả vào bát nước ấm. Ghi lại xem có mấy lần con đoán đúng.',
@@ -365,7 +365,7 @@
           q('Thuỷ tinh, và một số nhựa trong như vỏ chai.', 'Glass, and some clear plastics like a bottle.')),
         review('r-float', q('Trong sáu mẫu, những mẫu nào chìm?', 'Which of the six samples sink?'),
           q('Thìa inox và viên bi kính. Bốn mẫu còn lại nổi.', 'The metal spoon and the glass marble. The other four float.')),
-        review('r-heat', q('Vật liệu nào dẫn nhiệt tốt nhất?', 'Which material conducts heat best?'),
+        review('r-heat', q('Trong sáu mẫu, vật liệu nào dẫn nhiệt tốt nhất?', 'Of the six samples, which material conducts heat best?'),
           q('Kim loại. Xoong làm bằng kim loại, cán làm bằng nhựa.', 'Metal. Pots are metal; handles are plastic.')),
         review('r-myth', q('Một chiếc tàu sắt rất nặng, vì sao vẫn nổi?', 'A steel ship is very heavy. Why does it still float?'),
           q('Vì thân tàu rỗng, chứa nhiều không khí nên nhẹ hơn lượng nước nó chiếm chỗ.', 'The hull is hollow and holds air, so it is lighter than the water it pushes aside.')),
@@ -378,4 +378,4 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
-/* TODO: đối chiếu SGK TN&XH lớp 3 (không có trong máy) */
+/* Đã rà (2026-12): TNXH 3 KNTT không có bài vật liệu, nên đây là bài mở rộng. */

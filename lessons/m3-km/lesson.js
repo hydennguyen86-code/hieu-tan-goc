@@ -17,7 +17,8 @@
     for (i = 0; i <= gaps; i++) {
       var px = x0 + len * i / gaps;
       s += '<line x1="' + px + '" y1="' + (y - 14) + '" x2="' + px + '" y2="' + (y + 14) + '" stroke="' + (i === 0 || i === gaps ? INK : color || TEAL) + '" stroke-width="4" stroke-linecap="round"/>';
-      if (i && i < gaps && len / gaps >= 46) s += NUM(px, y - 26, label, 22, MUTED);
+      /* nhãn độ dài đặt ở GIỮA mỗi khoảng (không đặt trên cột: đặt trên cột thì đọc thành vị trí 1 km, 1 km…) */
+      if (i < gaps && label && len / gaps >= 46) s += NUM(px + len / gaps / 2, y - 26, label, 22, MUTED);
     }
     return s;
   }
@@ -74,8 +75,8 @@
       for (i = 0; i < 10; i++) s += '<rect x="' + (26 + i * 36) + '" y="86" width="32" height="56" rx="5" fill="' + (i % 2 ? '#dbeafe' : '#eff6ff') + '" stroke="' + BLUE + '" stroke-width="2"/>';
       return s;
     })() +
-    '<rect x="26" y="72" width="372" height="8" rx="4" fill="' + BLUE + '"/>' +
-    NUM(372, 66, '1 m', 26, BLUE) +
+    '<rect x="26" y="72" width="356" height="8" rx="4" fill="' + BLUE + '"/>' +
+    NUM(354, 62, '1 m', 26, BLUE) +
     NUM(42, 166, '100 mm', 22, MUTED) +
     BIG(200, 198, '10 ô × 100 mm = 1 000 mm', BLUE));
 
@@ -84,24 +85,23 @@
     '<line x1="174" y1="160" x2="202" y2="184" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/>' +
     (function () {
       var s = '', i;
-      for (i = 0; i <= 10; i++) s += '<line x1="' + (66 + i * 11) + '" y1="130" x2="' + (66 + i * 11) + '" y2="' + (i % 5 === 0 ? 92 : 106) + '" stroke="' + (i === 10 ? BLUE : INK) + '" stroke-width="3"/>';
+      for (i = 0; i <= 10; i++) s += '<line x1="' + (70 + i * 10) + '" y1="118" x2="' + (70 + i * 10) + '" y2="' + (i % 5 === 0 ? 80 : 94) + '" stroke="' + (i === 10 ? BLUE : INK) + '" stroke-width="3"/>';
       return s;
-    })() + NUM(66, 144, '0', 22, INK) + NUM(176, 144, '10', 24, BLUE) +
+    })() + '<line x1="70" y1="118" x2="170" y2="118" stroke="' + INK + '" stroke-width="2"/>' + NUM(70, 144, '0', 22, INK) + NUM(170, 144, '10', 24, BLUE) +
     T(200, 216, 'mỗi vạch nhỏ là 1 mm', 'each small mark is 1 mm', { size: 22, weight: 700, fill: MUTED }) +
     T(200, 260, 'từ 0 đến 10 là 10 mm', 'from 0 to 10 is 10 mm', { size: 22, weight: 700, fill: INK }), 292);
 
   /* 1 m = 100 cm, 1 cm = 10 mm, suy ra 1 m = 1 000 mm */
-  var picChain = pic(BIG(60, 60, '1 m', BLUE) + NUM(60, 104, '= 100 cm', 24, INK) +
-    AR(112, 52, 152, 52, MUTED) + BIG(190, 60, '1 cm', GREEN) + NUM(190, 104, '= 10 mm', 24, INK) +
-    AR(240, 52, 280, 52, MUTED) + BIG(330, 60, '1 m', TEAL) + NUM(330, 104, '= 1 000 mm', 24, TEAL) +
-    BIG(200, 190, '100 × 10 = 1 000 mm', TEAL));
+  var picChain = pic(BIG(200, 52, '1 m = 100 cm', BLUE) + BIG(200, 100, '1 cm = 10 mm', GREEN) +
+    '<line x1="80" y1="122" x2="320" y2="122" stroke="' + MUTED + '" stroke-width="3"/>' +
+    NUM(200, 158, '100 × 10 = 1 000 mm', 24, INK) + BIG(200, 200, '1 m = 1 000 mm', TEAL));
 
   /* chọn đơn vị: ba cỡ việc */
   var picUnits = pic((function () {
     var s = '', rows = [
       [52, 'mm', RED, 'con kiến', 'an ant'],
       [118, 'm', GREEN, 'sân trường', 'the school yard'],
-      [184, 'km', BLUE, 'hai tỉnh', 'two cities']
+      [184, 'km', BLUE, 'hai tỉnh', 'two provinces']
     ];
     rows.forEach(function (r) {
       s += '<rect x="20" y="' + (r[0] - 30) + '" width="70" height="44" rx="10" fill="' + r[2] + '"/>' +
@@ -118,7 +118,7 @@
     T(200, 176, 'biển báo ven đường', 'a roadside sign', { size: 22, weight: 700, fill: MUTED }));
 
   /* 3000 m vẫn là 3 km */
-  var picSame = pic(road(24, 66, 352, 3, '1 km', TEAL) + road(24, 150, 352, 4, '750', BLUE) +
+  var picSame = pic(road(24, 66, 352, 3, '1 km', TEAL) + road(24, 150, 352, 4, '750 m', BLUE) +
     BIG(200, 198, '3 km = 3 000 m', ORANGE));
 
   /* ---------- sơ đồ tổng kết ---------- */
@@ -129,21 +129,20 @@
   }
   var figMap = (function () {
     var s = '<svg viewBox="0 0 660 440" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="440" fill="#f8fafc"/>';
-    s += cell(20, 16, road(20, 76, 210, 10, '', TEAL) + NUM(125, 118, '10 × 100 m', 24, TEAL), ['1 km = 1 000 m', '1 km = 1000 m'], '#f0fdfa', TEAL);
+    s += cell(20, 16, road(20, 76, 210, 10, '', TEAL) + NUM(125, 118, '10 × 100 m', 24, TEAL), ['1 km = 1 000 m', '1 km = 1 000 m'], '#f0fdfa', TEAL);
     s += cell(390, 16, (function () {
       var i, r = '<rect x="20" y="54" width="210" height="44" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="3"/>';
       for (i = 0; i < 10; i++) r += '<rect x="' + (24 + i * 21) + '" y="58" width="17" height="36" rx="4" fill="' + (i % 2 ? '#dbeafe' : '#bfdbfe') + '"/>';
       return r + NUM(125, 116, '10 × 100 mm', 24, BLUE);
-    })(), ['1 m = 1 000 mm', '1 m = 1000 mm'], '#eff6ff', BLUE);
-    s += cell(20, 254, NUM(60, 86, 'mm', 32, RED) + NUM(125, 86, 'm', 32, GREEN) + NUM(190, 86, 'km', 32, BLUE) +
-      AR(80, 76, 105, 76, MUTED) + AR(145, 76, 170, 76, MUTED) +
-      NUM(125, 118, 'mm < m < km', 26, INK), ['chọn cỡ cho đúng việc', 'match the unit to the job'], '#fef2f2', RED);
+    })(), ['1 m = 1 000 mm', '1 m = 1 000 mm'], '#eff6ff', BLUE);
+    s += cell(20, 254, NUM(50, 86, 'mm', 32, RED) + NUM(125, 86, 'm', 32, GREEN) + NUM(200, 86, 'km', 32, BLUE) +
+      AR(78, 75, 108, 75, MUTED) + AR(140, 75, 172, 75, MUTED) +
+      NUM(125, 118, 'mm &lt; m &lt; km', 26, INK), ['chọn cỡ cho đúng việc', 'match the unit to the job'], '#fef2f2', RED);
     s += cell(390, 254, (function () {
       var s2 = '<circle cx="70" cy="76" r="40" fill="#fff" stroke="' + INK + '" stroke-width="4"/>';
       s2 += '<line x1="70" y1="76" x2="100" y2="76" stroke="' + ORANGE + '" stroke-width="6" stroke-linecap="round"/>';
-      s2 += '<line x1="70" y1="76" x2="70" y2="52" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round"/>';
-      return s2 + AR(120, 76, 156, 76, MUTED) + road(164, 76, 66, 1, '', TEAL) + NUM(197, 118, '15 phút', 24, ORANGE);
-    })(), ['1 km đi bộ ~ 15 phút', 'a 1 km walk ~ 15 min'], '#fff7ed', ORANGE);
+      return s2 + AR(120, 76, 156, 76, MUTED) + road(164, 76, 66, 1, '', TEAL) + NUM(197, 112, '1 km', 24, TEAL);
+    })(), ['đi bộ 1 km: 15 phút', 'walk 1 km: 15 min'], '#fff7ed', ORANGE);
     s += '<rect x="205" y="188" width="250" height="66" rx="33" fill="' + TEAL + '"/>' +
       T(330, 216, 'BA ĐƠN VỊ DÀI', 'THREE LENGTH UNITS', { size: 24, weight: 800, fill: '#ffffff' });
     return s + '</svg>';
@@ -159,14 +158,14 @@
 
   KL.registerLesson({
     id: 'm3-km',
-    version: 1,
+    version: 2,
     owner: 'Qoder-dot9',
     minutes: 20,
-    summary: q('1 km dài 1 000 m, 1 m dài 1 000 mm. Con học chọn đơn vị, đổi đơn vị và ước lượng quãng đường đi.', 'A kilometre is 1000 metres, a metre is 1000 millimetres. Choose units, convert them and estimate journeys.'),
+    summary: q('1 km dài 1 000 m, 1 m dài 1 000 mm. Con học chọn đơn vị, đổi đơn vị và ước lượng quãng đường đi.', 'A kilometre is 1 000 metres, a metre is 1 000 millimetres. Choose units, convert them and estimate journeys.'),
 
     terms: [
-      { vi: 'ki-lô-mét', en: 'kilometre', note: q('viết tắt là km, dài 1 000 m', 'short km, as long as 1000 m') },
-      { vi: 'mi-li-mét', en: 'millimetre', note: q('viết tắt là mm, 1 000 mm mới bằng 1 m', 'short mm; 1000 of them make 1 m') },
+      { vi: 'ki-lô-mét', en: 'kilometre', note: q('viết tắt là km, dài 1 000 m', 'short km, as long as 1 000 m') },
+      { vi: 'mi-li-mét', en: 'millimetre', note: q('viết tắt là mm, 1 000 mm mới bằng 1 m', 'short mm; 1 000 of them make 1 m') },
       { vi: 'đổi đơn vị', en: 'changing units', note: q('viết lại độ dài bằng đơn vị khác', 'say the same length in another unit') },
       { vi: 'ước lượng', en: 'estimate', note: q('đoán độ dài mà không cần đo', 'guess a length without measuring') },
       { vi: 'khoảng cách', en: 'distance', note: q('độ dài đường đi giữa hai nơi', 'the length of the way between two places') }
@@ -180,16 +179,16 @@
 
     steps: {
       hook: {
-        scenario: q('Nhà Na cách bến sông 1 km. Tú đo lại đúng quãng ấy, được 1 000 m. Na nói: “Tớ xa sông hơn, vì km to hơn m.”', 'Na\'s house is 1 km from the river. Tu measures the very same stretch and gets 1000 m. Na says: “I am farther, because a km is bigger than a m.”'),
-        figure: { svg: picHook, alt: q('Ngôi nhà bên trái nối với dòng sông bên phải bằng một con đường; dưới đường ghi 1 km = 1 000 m.', 'A house on the left joins the river on the right by one road; under it reads 1 km = 1000 m.'), caption: q('Hai nhãn, một quãng đường.', 'Two labels, one road.') },
+        scenario: q('Nhà Na cách bến sông 1 km. Tú đo lại đúng quãng ấy, được 1 000 m. Na nói: “Tớ xa sông hơn, vì km to hơn m.”', 'Na\'s house is 1 km from the river. Tu measures the very same stretch and gets 1 000 m. Na says: “I am farther, because a km is bigger than a m.”'),
+        figure: { svg: picHook, alt: q('Ngôi nhà bên trái nối với dòng sông bên phải bằng một con đường; dưới đường ghi 1 km = 1 000 m.', 'A house on the left joins the river on the right by one road; under it reads 1 km = 1 000 m.'), caption: q('Hai nhãn, một quãng đường.', 'Two labels, one road.') },
         prompt: q('Ai đo được quãng đường dài hơn?', 'Whose measurement is the longer one?'),
         options: [
           { text: q('Hai bạn đo bằng nhau', 'Both measured the same') },
           { text: q('Na, vì 1 km dài hơn', 'Na, because 1 km is longer') },
-          { text: q('Tú, vì số 1 000 to hơn số 1', 'Tu, because 1000 is a bigger number than 1') }
+          { text: q('Tú, vì số 1 000 to hơn số 1', 'Tu, because 1 000 is a bigger number than 1') }
         ],
         answer: 0,
-        reveal: q('Bằng nhau. **1 km = 1 000 m** là hai cách nói cùng một độ dài. Đơn vị to thì số nhỏ.', 'They are equal. **1 km = 1000 m** is two ways to say one length. A bigger unit gives a smaller number.')
+        reveal: q('Bằng nhau. **1 km = 1 000 m** là hai cách nói cùng một độ dài. Đơn vị to thì số nhỏ.', 'They are equal. **1 km = 1 000 m** is two ways to say one length. A bigger unit gives a smaller number.')
       },
 
       explore: {
@@ -199,26 +198,26 @@
           { id: 'unit', auto: true, text: q('Ở bàn “Đơn vị”, chọn đúng đơn vị cho ba tình huống.', 'At the Unit bench, choose the right unit in three scenes.') },
           { id: 'road-1km', auto: true, text: q('Sang bàn “Cung đường”, xếp cho đúng 1 km.', 'At the Road bench, reach exactly 1 km.') },
           { id: 'road-1500', auto: true, text: q('Tiếp tục xếp tới đúng 1 km 500 m.', 'Keep going until it shows 1 km 500 m.') },
-          { id: 'mm-1000', auto: true, text: q('Bàn “Mi-li-mét”: đổ cho đầy thang 1 000 mm.', 'Millimetre bench: fill the whole 1000 mm strip.') }
+          { id: 'mm-1000', auto: true, text: q('Bàn “Mi-li-mét”: đổ cho đầy thang 1 000 mm.', 'Millimetre bench: fill the whole 1 000 mm strip.') }
         ]
       },
 
       why: {
         blocks: [
-          { type: 'text', text: q('Ki-lô-mét viết tắt là **km**, **1 km = 1 000 m**. Mi-li-mét là **mm**, **1 m = 1 000 mm**.', 'A kilometre is short for **km**, and **1 km = 1000 m**. A millimetre is **mm**, and **1 m = 1000 mm**.') },
+          { type: 'text', text: q('Ki-lô-mét viết tắt là **km**, **1 km = 1 000 m**. Mi-li-mét là **mm**, **1 m = 1 000 mm**.', 'A kilometre is short for **km**, and **1 km = 1 000 m**. A millimetre is **mm**, and **1 m = 1 000 mm**.') },
           { type: 'chain', title: q('1 km dài nhường nào?', 'How long is a kilometre?'), items: [
-            { svg: picRoad, alt: q('Con đường với 11 cột đèn cách đều, mỗi khoảng ghi 100.', 'A road with 11 lampposts at equal gaps, each gap marked 100.'),
+            { svg: picRoad, alt: q('Con đường với 11 cột đèn cách đều, tức 10 khoảng; khoảng đầu ghi 100 m.', 'A road with 11 lampposts at equal gaps, so 10 gaps; the first gap is marked 100 m.'),
               text: q('Mười khoảng cột đèn 100 m là 1 km.', 'Ten 100 m lamppost gaps make 1 km.') },
-            { svg: picSteps, alt: q('Mười dấu chân so le nhau trên đường; dưới ghi 2 000 bước ≈ 1 km.', 'Ten footprints in two alternating rows; under them reads 2000 steps = 1 km.'),
-              text: q('Con bước 2 000 lần thì được 1 km.', 'You need 2000 steps to walk 1 km.') },
-            { svg: picWalk, alt: q('Đồng hồ chỉ 15 phút bên cạnh đoạn đường 1 km.', 'A clock showing 15 minutes beside a 1 km road.'),
+            { svg: picSteps, alt: q('Mười dấu chân so le nhau trên đường; dưới ghi 2 000 bước ≈ 1 km.', 'Ten footprints in two alternating rows; under them reads 2 000 steps ≈ 1 km.'),
+              text: q('Con bước 2 000 lần thì được 1 km.', 'You need 2 000 steps to walk 1 km.') },
+            { svg: picWalk, alt: q('Đồng hồ có kim phút chỉ số 3, tức 15 phút, bên cạnh đoạn đường 1 km.', 'A clock whose minute hand points at the 3, that is 15 minutes, beside a 1 km road.'),
               text: q('Đi bộ 1 km mất chừng 15 phút.', 'Walking 1 km takes about 15 minutes.') }
           ] },
           { type: 'check', question: question('c-km-m', 'mcq', 'explain', q('4 km bằng bao nhiêu mét?', 'How many metres are 4 km?'), {
             options: [
-              choice(q('4 000 m', '4000 m'), q('Đúng: 4 × 1 000 = 4 000.', 'Right: 4 × 1000 = 4000.'), true),
+              choice(q('4 000 m', '4 000 m'), q('Đúng: 4 × 1 000 = 4 000.', 'Right: 4 × 1 000 = 4 000.'), true),
               choice(q('400 m', '400 m'), q('400 m thiếu mất một chữ 0, chưa tới nửa km.', '400 m drops one zero, less than half a km.')),
-              choice(q('40 m', '40 m'), q('40 m là 4 đoạn 10 m, quá ngắn.', '40 m is only four 10 m stretches.'))
+              choice(q('40 m', '40 m'), q('40 m thiếu hai chữ số 0. 4 km phải là 4 000 m.', '40 m drops two zeros. 4 km is 4 000 m.'))
             ],
             explain: q('Đổi km ra m thì thêm ba chữ số 0.', 'Km to m: add three zeros.') }) },
           { type: 'chain', title: q('Còn mi-li-mét thì sao?', 'And the millimetre?'), items: [
@@ -226,31 +225,31 @@
               text: q('Thanh 1 m gồm 10 ô, mỗi ô 100 mm.', 'The 1 m strip has ten boxes of 100 mm.') },
             { svg: picMmZoom, alt: q('Kính lúp soi thước từ vạch 0 đến vạch 10, có 11 vạch tất cả.', 'A magnifier over the ruler from mark 0 to mark 10, eleven marks in all.'),
               text: q('Giữa hai vạch là 1 mm.', 'Two marks stand 1 mm apart.') },
-            { svg: picChain, alt: q('Ba thẻ: 1 m bằng 100 cm, 1 cm bằng 10 mm, suy ra 1 m bằng 1 000 mm.', 'Three cards: 1 m is 100 cm, 1 cm is 10 mm, so 1 m is 1000 mm.'),
-              text: q('100 cm × 10 = 1 000 mm trong 1 m.', '100 cm × 10 = 1000 mm in 1 m.') }
+            { svg: picChain, alt: q('Ba thẻ: 1 m bằng 100 cm, 1 cm bằng 10 mm, suy ra 1 m bằng 1 000 mm.', 'Three cards: 1 m is 100 cm, 1 cm is 10 mm, so 1 m is 1 000 mm.'),
+              text: q('100 cm × 10 = 1 000 mm trong 1 m.', '100 cm × 10 = 1 000 mm in 1 m.') }
           ] },
           { type: 'check', question: question('c-mm', 'mcq', 'explain', q('2 m bằng bao nhiêu mi-li-mét?', 'How many millimetres are 2 m?'), {
             options: [
-              choice(q('2 000 mm', '2000 mm'), q('Đúng! 2 × 1 000 = 2 000.', 'Yes! 2 × 1000 = 2000.'), true),
+              choice(q('2 000 mm', '2 000 mm'), q('Đúng! 2 × 1 000 = 2 000.', 'Yes! 2 × 1 000 = 2 000.'), true),
               choice(q('200 mm', '200 mm'), q('200 mm mới bằng 20 cm.', '200 mm is only 20 cm.')),
               choice(q('20 mm', '20 mm'), q('20 mm bằng 2 cm, bé hơn nhiều.', '20 mm is 2 cm, far smaller.'))
             ],
-            explain: q('Một mét có 1 000 vạch mi-li-mét.', 'One metre holds 1000 millimetre ticks.') }) },
-          { type: 'callout', kind: 'myth', text: q('**“1 km dài hơn 1 000 m.”** Sai. Hai cách viết chỉ cùng một độ dài: 1 km = 1 000 m. Đơn vị to hơn thì số nhỏ hơn.', '“**1 km is longer than 1000 m**.” Wrong. Both say one length: 1 km = 1000 m. A bigger unit gives a smaller number.') },
-          { type: 'callout', kind: 'myth', text: q('**“1 m dài 100 mm.”** Sai. 1 m có 100 cm, mà mỗi cm lại dài 10 mm, nên 1 m có 1 000 mm.', '“**1 m is 100 mm long**.” Wrong. A metre holds 100 cm and each cm is 10 mm, so a metre is 1000 mm.') },
+            explain: q('Một mét có 1 000 vạch mi-li-mét.', 'One metre holds 1 000 millimetre ticks.') }) },
+          { type: 'callout', kind: 'myth', text: q('**“1 km dài hơn 1 000 m.”** Sai. Hai cách viết chỉ cùng một độ dài: 1 km = 1 000 m. Đơn vị to hơn thì số nhỏ hơn.', '“**1 km is longer than 1 000 m**.” Wrong. Both say one length: 1 km = 1 000 m. A bigger unit gives a smaller number.') },
+          { type: 'callout', kind: 'myth', text: q('**“1 m dài 100 mm.”** Sai. 1 m có 100 cm, mà mỗi cm lại dài 10 mm, nên 1 m có 1 000 mm.', '“**1 m is 100 mm long**.” Wrong. A metre holds 100 cm and each cm is 10 mm, so a metre is 1 000 mm.') },
           { type: 'chain', title: q('Lúc nào dùng đơn vị nào?', 'When do we use which unit?'), items: [
-            { svg: picUnits, alt: q('Ba dòng: mm đo con kiến, m đo sân trường, km đo quãng đường hai tỉnh.', 'Three lines: mm for an ant, m for the school yard, km for the road between two cities.'),
+            { svg: picUnits, alt: q('Ba dòng: mm đo con kiến, m đo sân trường, km đo quãng đường hai tỉnh.', 'Three lines: mm for an ant, m for the school yard, km for the road between two provinces.'),
               text: q('Vật bé dùng mm, phòng sân dùng m, đường xa dùng km.', 'Tiny things use mm, rooms use m, long roads use km.') },
             { svg: picSign, alt: q('Biển báo xanh ghi “Hà Nội 24 km” trên cột.', 'A blue road sign reading “Hanoi 24 km” on a post.'),
               text: q('Biển báo đường xa lúc nào cũng ghi km.', 'Road signs always use km.') },
             { svg: picSame, alt: q('Hai đoạn đường dài bằng nhau: trên chia 3 khoảng 1 km, dưới chia 4 khoảng 750 m.', 'Two equal roads: the top split into three 1 km parts, the bottom into four 750 m parts.'),
-              text: q('3 km và 3 000 m dài bằng nhau.', '3 km and 3000 m are the same length.') }
+              text: q('3 km và 3 000 m dài bằng nhau.', '3 km and 3 000 m are the same length.') }
           ] },
           { type: 'check', question: question('c-order', 'order', 'explain', q('Xếp ba độ dài từ ngắn nhất đến dài nhất.', 'Sort the three lengths, shortest first.'), {
             items: [ { text: q('1 mm', '1 mm') }, { text: q('1 m', '1 m') }, { text: q('1 km', '1 km') } ],
             wrongFeedback: q('So sánh thế này: 1 mm bé hơn đốt tay, 1 m cao tới ngực con, 1 km dài gấp nghìn lần 1 m.', 'Compare like this: 1 mm is under a fingertip, 1 m reaches your chest, and 1 km is a thousand metres long.'),
             explain: q('1 mm ngắn nhất, rồi 1 m, rồi 1 km.', '1 mm is shortest, then 1 m, then 1 km.') }) },
-          { type: 'callout', kind: 'model', text: q('Bài lớp 3 chỉ đổi giữa mm, m, km và giữ số tròn. 1 500 m con viết là 1 km 500 m, chưa cần số thập phân.', 'Grade 3 swaps only mm, m and km with whole numbers. Write 1500 m as 1 km 500 m; no decimal point yet.') },
+          { type: 'callout', kind: 'model', text: q('Bài lớp 3 chỉ đổi giữa mm, m, km và giữ số tròn. 1 500 m con viết là 1 km 500 m, chưa cần số thập phân.', 'Grade 3 swaps only mm, m and km with whole numbers. Write 1 500 m as 1 km 500 m; no decimal point yet.') },
           { type: 'callout', kind: 'real', text: q('Ngoài đường, quãng giữa hai tỉnh ghi bằng km, sân bóng và cái bảng ghi bằng m, đồng xu và viên thuốc ghi bằng mm.', 'On the road, intercity distances are written in km, fields and blackboards in m, coins and tablets in mm.') },
           { type: 'callout', kind: 'tip', text: q('Muốn đổi km ra m, thêm ba chữ số 0. Muốn đổi m ra mm, cũng thêm ba chữ số 0. Làm ngược thì bỏ ba chữ 0.', 'Km to m: add three zeros. Metres to millimetres: also three zeros. Going the other way, take three zeros off.') }
         ]
@@ -261,15 +260,15 @@
           alt: q('Sơ đồ bốn ô: 10 khoảng 100 m thành 1 km; 10 ô 100 mm thành 1 m; ba đơn vị mm, m, km cho ba cỡ việc; đoạn 1 km đi bộ hết 15 phút. Giữa sơ đồ ghi “Ba đơn vị dài”.', 'A four-cell map: ten 100 m gaps make 1 km; ten 100 mm boxes make 1 m; mm, m and km for three sizes of job; a 1 km walk takes 15 minutes. The middle pill says “Three length units”.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          { svg: picRoad, alt: q('Con đường 10 khoảng cột đèn.', 'A road of ten lamppost gaps.'), text: q('1 km bằng 1 000 m.', 'A km is 1000 m.') },
-          { svg: picMmBar, alt: q('Thanh 1 m chia 10 ô 100 mm.', 'A 1 m strip of ten 100 mm boxes.'), text: q('1 m bằng 1 000 mm.', 'A metre is 1000 mm.') },
+          { svg: picRoad, alt: q('Con đường 10 khoảng cột đèn.', 'A road of ten lamppost gaps.'), text: q('1 km bằng 1 000 m.', 'A km is 1 000 m.') },
+          { svg: picMmBar, alt: q('Thanh 1 m chia 10 ô 100 mm.', 'A 1 m strip of ten 100 mm boxes.'), text: q('1 m bằng 1 000 mm.', 'A metre is 1 000 mm.') },
           { svg: picSign, alt: q('Biển báo xanh ghi số km.', 'A blue sign showing kilometres.'), text: q('Đường xa thì dùng km.', 'Long roads use km.') },
           { svg: picMmZoom, alt: q('Kính lúp soi vạch mm.', 'A magnifier over millimetre ticks.'), text: q('Vật bé thì dùng mm.', 'Tiny things use mm.') },
-          { svg: picSame, alt: q('Hai đoạn bằng nhau ghi 3 km và 3 000 m.', 'Two equal roads labelled 3 km and 3000 m.'), text: q('Đổi đơn vị, dài không đổi.', 'Change units, length stays.') }
+          { svg: picSame, alt: q('Hai đoạn bằng nhau ghi 3 km và 3 000 m.', 'Two equal roads labelled 3 km and 3 000 m.'), text: q('Đổi đơn vị, dài không đổi.', 'Change units, length stays.') }
         ],
         links: [
-          { lesson: 'm3-measure', note: q('Bài đó đã học mm, cm, m; bài này nối thêm 1 km = 1 000 m.', 'That lesson taught mm, cm and m; this one adds 1 km = 1000 m.') },
-          { lesson: 'm3-mul-div', note: q('Đổi km ra m chính là nhân với 1 000.', 'Km to m is multiplying by 1000.') },
+          { lesson: 'm3-measure', note: q('Bài đó đã học mm, cm, m; bài này nối thêm 1 km = 1 000 m.', 'That lesson taught mm, cm and m; this one adds 1 km = 1 000 m.') },
+          { lesson: 'm3-mul-div', note: q('Đổi km ra m chính là nhân với 1 000.', 'Km to m is multiplying by 1 000.') },
           { lesson: 'm3-clock', note: q('Đi 1 km hết 15 phút: dùng đồng hồ để ước lượng quãng đường.', 'A 1 km walk takes 15 minutes: use the clock to guess distances.') }
         ]
       },
@@ -279,23 +278,23 @@
           question('p-km-m', 'numeric', 'compute', q('5 km bằng bao nhiêu mét?', 'How many metres are 5 km?'), {
             answer: 5000, tolerance: 0, unit: q('m', 'm'),
             commonErrors: [
-              { value: 500, feedback: q('500 thiếu mất một chữ 0. Mỗi km có 1 000 m.', '500 drops a zero. Each km holds 1000 m.') },
-              { value: 50, feedback: q('50 m chỉ bằng nửa sân trường.', '50 m is half a school yard.') }
+              { value: 500, feedback: q('500 thiếu mất một chữ 0. Mỗi km có 1 000 m.', '500 drops a zero. Each km holds 1 000 m.') },
+              { value: 50, feedback: q('50 thiếu hai chữ số 0. 5 km là 5 000 m.', '50 drops two zeros. 5 km is 5 000 m.') }
             ],
-            wrongFeedback: q('Lấy số km nhân với 1 000.', 'Multiply the kilometres by 1000.'),
-            explain: q('5 × 1 000 = 5 000 m.', '5 × 1000 = 5000 m.') }),
+            wrongFeedback: q('Lấy số km nhân với 1 000.', 'Multiply the kilometres by 1 000.'),
+            explain: q('5 × 1 000 = 5 000 m.', '5 × 1 000 = 5 000 m.') }),
 
-          question('p-error', 'mcq', 'find-error', q('Bạn Bi viết: “1 km > 1 000 m”. Bi sai ở đâu?', 'Bi wrote: “1 km > 1000 m”. What is wrong?'), {
+          question('p-error', 'mcq', 'find-error', q('Bạn Bi viết: “1 km > 1 000 m”. Bi sai ở đâu?', 'Bi wrote: “1 km > 1 000 m”. What is wrong?'), {
             options: [
-              choice(q('Hai độ dài bằng nhau, phải dùng dấu =', 'The lengths are equal, so use ='), q('Đúng! 1 km = 1 000 m.', 'Right! 1 km = 1000 m.'), true),
-              choice(q('Sai ở số 0: 1 km = 100 m', 'The zeros are wrong: 1 km = 100 m'), q('1 km có ba chữ số 0, tức 1 000 m.', 'A km has three zeros, so 1000 m.')),
+              choice(q('Hai độ dài bằng nhau, phải dùng dấu =', 'The lengths are equal, so use ='), q('Đúng! 1 km = 1 000 m.', 'Right! 1 km = 1 000 m.'), true),
+              choice(q('Sai ở số 0: 1 km = 100 m', 'The zeros are wrong: 1 km = 100 m'), q('1 km có ba chữ số 0, tức 1 000 m.', 'A km has three zeros, so 1 000 m.')),
               choice(q('Không sai: km luôn dài hơn m', 'Nothing wrong: a km is always longer'), q('Đơn vị to hơn không làm quãng đường dài hơn.', 'A bigger unit does not make the road longer.'))
             ],
             explain: q('So sánh độ dài phải đổi về cùng một đơn vị.', 'To compare lengths, put them in one unit.') }),
 
           question('p-unit', 'mcq', 'real-world', q('Muốn nói quãng đường Hà Nội – Hải Phòng, dùng đơn vị nào?', 'Which unit names the road from Hanoi to Hai Phong?'), {
             options: [
-              choice(q('ki-lô-mét', 'kilometre'), q('Đúng: đường giữa hai tỉnh dài hàng chục km.', 'Yes: intercity roads run to tens of km.'), true),
+              choice(q('ki-lô-mét', 'kilometre'), q('Đúng: đường Hà Nội – Hải Phòng dài hơn 100 km.', 'Yes: the Hanoi – Hai Phong road is over 100 km long.'), true),
               choice(q('mi-li-mét', 'millimetre'), q('mm đo vật bé như đồng xu.', 'mm is for tiny things like a coin.')),
               choice(q('mét', 'metre'), q('Viết ra mét thì số dài dằng dai, người ta dùng km.', 'In metres the number gets long, so people use km.'))
             ],
@@ -303,7 +302,7 @@
 
           question('p-whatif', 'mcq', 'what-if', q('Nếu mỗi đoạn đường dài 50 m thay vì 100 m thì 1 km cần bao nhiêu đoạn?', 'If each stretch were 50 m instead of 100 m, how many make 1 km?'), {
             options: [
-              choice(q('20 đoạn', '20 stretches'), q('Đúng: 20 × 50 = 1 000.', 'Right: 20 × 50 = 1000.'), true),
+              choice(q('20 đoạn', '20 stretches'), q('Đúng: 20 × 50 = 1 000.', 'Right: 20 × 50 = 1 000.'), true),
               choice(q('10 đoạn', '10 stretches'), q('10 đoạn 50 m mới được 500 m.', 'Ten 50 m stretches are only 500 m.')),
               choice(q('5 đoạn', '5 stretches'), q('5 × 50 = 250 m, còn thiếu nhiều.', '5 × 50 = 250 m, still far short.'))
             ],
@@ -311,19 +310,19 @@
 
           question('p-yes', 'multi', 'real-world', q('Những câu nào **đúng**?', 'Which statements are **correct**?'), {
             options: [
-              choice(q('1 km = 1 000 m', '1 km = 1000 m'), q('Đúng, đây là quy tắc chính.', 'Yes, that is the main rule.'), true),
-              choice(q('1 m = 1 000 mm', '1 m = 1000 mm'), q('Đúng, bằng số vạch trên thanh 1 m.', 'Yes, the ticks on the 1 m strip.'), true),
-              choice(q('3 000 m = 3 km', '3000 m = 3 km'), q('Đúng: bỏ ba chữ 0 là ra km.', 'Right: drop three zeros to get km.'), true),
-              choice(q('1 km = 1 000 mm', '1 km = 1000 mm'), q('1 000 mm mới được 1 m, chưa tới 1 km.', '1000 mm is only 1 m, not a km.')),
+              choice(q('1 km = 1 000 m', '1 km = 1 000 m'), q('Đúng, đây là quy tắc chính.', 'Yes, that is the main rule.'), true),
+              choice(q('1 m = 1 000 mm', '1 m = 1 000 mm'), q('Đúng, bằng số vạch trên thanh 1 m.', 'Yes, the ticks on the 1 m strip.'), true),
+              choice(q('3 000 m = 3 km', '3 000 m = 3 km'), q('Đúng: bỏ ba chữ 0 là ra km.', 'Right: drop three zeros to get km.'), true),
+              choice(q('1 km = 1 000 mm', '1 km = 1 000 mm'), q('1 000 mm mới được 1 m, chưa tới 1 km.', '1 000 mm is only 1 m, not a km.')),
               choice(q('2 m = 20 mm', '2 m = 20 mm'), q('2 m dài gấp trăm lần 20 mm.', '2 m is a hundred times longer than 20 mm.'))
             ],
-            explain: q('Cặp km–m và cặp m–mm hơn nhau đúng 1 000 lần.', 'The km–m pair and the m–mm pair each differ by 1000.') }),
+            explain: q('Cặp km–m và cặp m–mm hơn nhau đúng 1 000 lần.', 'The km–m pair and the m–mm pair each differ by 1 000.') }),
 
-          question('p-mm', 'mcq', 'explain', q('Quyển Toán của con dày chừng 20. Đơn vị nào hợp lý?', 'The Maths book is about 20 thick. Which unit fits?'), {
+          question('p-mm', 'mcq', 'explain', q('Cục tẩy của con dày chừng 10. Đơn vị nào hợp lý?', 'Your eraser is about 10 thick. Which unit fits?'), {
             options: [
-              choice(q('mi-li-mét', 'millimetres'), q('Đúng: 20 mm bằng 2 cm, vừa bằng bề dày quyển vở.', 'Yes: 20 mm is 2 cm, about an exercise-book thickness.'), true),
-              choice(q('mét', 'metres'), q('20 m dài bằng hai lớp học, không phải quyển sách.', '20 m is two classrooms long, not a book.')),
-              choice(q('ki-lô-mét', 'kilometres'), q('20 km là cả một quãng đường đi xe đạp.', '20 km is a whole cycling trip.'))
+              choice(q('mi-li-mét', 'millimetres'), q('Đúng: 10 mm bằng 1 cm, vừa bề dày cục tẩy.', 'Yes: 10 mm is 1 cm, just an eraser’s thickness.'), true),
+              choice(q('mét', 'metres'), q('10 m dài bằng cả lớp học, không phải cục tẩy.', '10 m is as long as a classroom, not an eraser.')),
+              choice(q('ki-lô-mét', 'kilometres'), q('10 km là cả một quãng đường đi xe đạp.', '10 km is a whole cycling trip.'))
             ],
             explain: q('Nhìn đồ vật trước, rồi chọn đơn vị cho ra số dễ đọc.', 'Look at the object first, then pick the unit that gives a friendly number.') }),
 
@@ -331,7 +330,7 @@
             options: [
               choice(q('30 phút', '30 minutes'), q('Đúng: 15 + 15 = 30.', 'Right: 15 + 15 = 30.'), true),
               choice(q('15 phút', '15 minutes'), q('15 phút mới đi được 1 km.', '15 minutes only covers 1 km.')),
-              choice(q('2 giờ', '2 hours'), q('2 giờ là gần 8 km, xa hơn nhiều.', 'Two hours is nearly 8 km, much farther.'))
+              choice(q('2 giờ', '2 hours'), q('2 giờ là 120 phút, đủ đi 8 km.', 'Two hours is 120 minutes, enough for 8 km.'))
             ],
             explain: q('Quãng đường gấp đôi thì thời gian cũng gấp đôi.', 'Double the distance and the time doubles too.') })
         ]
@@ -353,18 +352,18 @@
             options: [
               choice(q('4 km', '4 km'), q('Đúng: 15 phút cho mỗi km, 4 km là 60 phút.', 'Yes: 15 minutes per km, so 4 km is 60 minutes.'), true),
               choice(q('400 m', '400 m'), q('400 m chỉ hết khoảng 6 phút.', '400 m takes about 6 minutes.')),
-              choice(q('40 km', '40 km'), q('40 km là đi xe đạp mất hơn một giờ.', '40 km is a long cycle, over an hour.'))
+              choice(q('40 km', '40 km'), q('40 km đi bộ hết 40 × 15 = 600 phút, tức 10 giờ.', '40 km on foot takes 40 × 15 = 600 minutes, that is 10 hours.'))
             ],
             explain: q('Ước lượng: nhân số km với 15 phút.', 'Estimate by multiplying the kilometres by 15 minutes.') }),
 
           question('a-way', 'numeric', 'compute', q('Nhà tới chợ 2 km, chợ tới bưu điện 600 m. Quãng cả hai đoạn dài bao nhiêu mét?', 'Home to the market is 2 km, market to the post office 600 m. How many metres in all?'), {
             answer: 2600, tolerance: 0, unit: q('m', 'm'),
             commonErrors: [
-              { value: 800, feedback: q('800 là 2 + 600. Con phải đổi 2 km thành 2 000 m trước.', '800 came from 2 + 600. Change 2 km into 2000 m first.') },
-              { value: 2060, feedback: q('600 m thêm vào 2 000 m là 2 600 m, không phải 2 060.', '2000 m plus 600 m is 2600 m, not 2060.') }
+              { value: 602, feedback: q('602 là 2 + 600. Con phải đổi 2 km thành 2 000 m trước.', '602 came from 2 + 600. Change 2 km into 2 000 m first.') },
+              { value: 2060, feedback: q('600 m thêm vào 2 000 m là 2 600 m, không phải 2 060.', '2 000 m plus 600 m is 2 600 m, not 2 060.') }
             ],
             wrongFeedback: q('Đổi tất cả ra mét rồi mới cộng.', 'Convert everything to metres, then add.'),
-            explain: q('2 000 + 600 = 2 600 m, tức 2 km 600 m.', '2000 + 600 = 2600 m, which is 2 km 600 m.') }),
+            explain: q('2 000 + 600 = 2 600 m, tức 2 km 600 m.', '2 000 + 600 = 2 600 m, which is 2 km 600 m.') }),
 
           question('a-sort', 'classify', 'real-world', q('Ghép mỗi việc đo vào đơn vị hợp lý nhất.', 'Put each measuring job in the most useful unit.'), {
             buckets: [
@@ -387,12 +386,12 @@
 
       review: {
         cards: [
-          { id: 'r-km', front: q('1 km bằng bao nhiêu mét?', 'How many metres in 1 km?'), back: q('1 000 m. Mười khoảng cột đèn 100 m.', '1000 m. Ten 100 m lamppost gaps.'), figure: { svg: picRoad, alt: q('Con đường 10 khoảng 100 m.', 'A road of ten 100 m gaps.') } },
-          { id: 'r-mm', front: q('1 m bằng bao nhiêu mi-li-mét?', 'How many millimetres in 1 m?'), back: q('1 000 mm, tức 10 ô 100 mm.', '1000 mm, ten boxes of 100 mm.') },
-          { id: 'r-equal', front: q('2 km và 2 000 m, số nào dài hơn?', '2 km or 2000 m: which is longer?'), back: q('Bằng nhau. Đổi đơn vị không làm độ dài thay đổi.', 'Equal. Changing units never changes the length.') },
-          { id: 'r-choose', front: q('Đo quãng đường hai tỉnh thì dùng đơn vị nào?', 'Which unit measures the road between two provinces?'), back: q('km, vì số sẽ gọn: 110 km thay vì 110 000 m.', 'km, so the number stays small: 110 km instead of 110000 m.') },
+          { id: 'r-km', front: q('1 km bằng bao nhiêu mét?', 'How many metres in 1 km?'), back: q('1 000 m. Mười khoảng cột đèn 100 m.', '1 000 m. Ten 100 m lamppost gaps.'), figure: { svg: picRoad, alt: q('Con đường 10 khoảng 100 m.', 'A road of ten 100 m gaps.') } },
+          { id: 'r-mm', front: q('1 m bằng bao nhiêu mi-li-mét?', 'How many millimetres in 1 m?'), back: q('1 000 mm, tức 10 ô 100 mm.', '1 000 mm, ten boxes of 100 mm.') },
+          { id: 'r-equal', front: q('2 km và 2 000 m, số nào dài hơn?', '2 km or 2 000 m: which is longer?'), back: q('Bằng nhau. Đổi đơn vị không làm độ dài thay đổi.', 'Equal. Changing units never changes the length.') },
+          { id: 'r-choose', front: q('Đo quãng đường hai tỉnh thì dùng đơn vị nào?', 'Which unit measures the road between two provinces?'), back: q('km, vì số sẽ gọn: 110 km thay vì 110 000 m.', 'km, so the number stays small: 110 km instead of 110 000 m.') },
           { id: 'r-zero', front: q('Mẹo đổi km ra m là gì?', 'What is the trick to turn km into m?'), back: q('Thêm ba chữ số 0. Ngược lại thì bỏ ba chữ 0.', 'Add three zeros; going back, remove three.') },
-          { id: 'r-1500', front: q('1 500 m đọc theo km thế nào?', 'How do you say 1500 m in km?'), back: q('1 km 500 m.', '1 km 500 m.') },
+          { id: 'r-1500', front: q('1 500 m đọc theo km thế nào?', 'How do you say 1 500 m in km?'), back: q('1 km 500 m.', '1 km 500 m.') },
           { id: 'r-step', front: q('Vì sao 1 km đi bộ hết khoảng 15 phút?', 'Why does a 1 km walk take about 15 minutes?'), back: q('Mỗi phút đi được chừng 65–70 m, nên 1 km hết 15 phút.', 'A minute of walking covers roughly 65–70 m, so 1 km needs 15 minutes.') },
           { id: 'r-small', front: q('Đồ vật nào nên đo bằng mm?', 'Which things should you measure in mm?'), back: q('Vật mỏng hoặc ngắn chưa tới 1 cm: đồng xu, kiến, nét chì.', 'Thin or short things under 1 cm: coins, ants, pencil lines.'), figure: { svg: picMmZoom, alt: q('Kính lúp soi thước từ vạch 0 đến vạch 10.', 'A magnifier over the ruler from mark 0 to mark 10.') } }
         ]
@@ -400,4 +399,4 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
-/* TODO: đối chiếu SGK Toán 3 (không có trong máy) */
+/* Vị trí trong chương trình (rà 05/12/2026): km = Toán 2 KNTT Bài 55 (ôn lại); mm = Toán 3 KNTT Bài 30 (tập một). */

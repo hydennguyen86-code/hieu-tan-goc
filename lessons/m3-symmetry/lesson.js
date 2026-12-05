@@ -99,10 +99,14 @@
     s += T(320, 158, 'đường', 'lines', { size: 24, weight: 800, fill: MUTED });
     return pic(s);
   }
+  /** góc (độ) của đường đi từ tâm hình tới đỉnh thứ i: dùng để vẽ đúng đường chéo / đường qua đỉnh đáy */
+  function toVertex(shape, i) { var V = verts(shape), c = centroid(V); return ((Math.atan2(V[i][1] - c[1], V[i][0] - c[0]) * 180 / Math.PI) % 180 + 180) % 180; }
   var picSquare = shapeCard('square', {});
-  var picRect = shapeCard('rectangle', { k: 1.42, ox: 26, wrong: [45, 135] });
+  /* đường đỏ của hình chữ nhật là HAI ĐƯỜNG CHÉO thật (qua 4 góc), không phải đường 45° */
+  var picRect = shapeCard('rectangle', { k: 1.42, ox: 26, wrong: [toVertex('rectangle', 0), toVertex('rectangle', 1)] });
   var picTriEqu = shapeCard('tri-equ', { k: 1.5, oy: 22 });
-  var picTriIso = shapeCard('tri-iso', { k: 1.45, ox: 38, wrong: [45, 135] });
+  /* tam giác cân: hai đường đỏ đi qua hai đỉnh đáy (gấp thử, không khít) */
+  var picTriIso = shapeCard('tri-iso', { k: 1.45, ox: 38, wrong: [toVertex('tri-iso', 1), toVertex('tri-iso', 2)] });
   var picPara = shapeCard('parallelogram', { k: 1.5, ox: 30, wrong: [0, 45, 90, 135] });
 
   /* vuông to và vuông nhỏ: cùng 4 đường (chống ngộ nhận "hình to nhiều đường hơn") */
@@ -118,7 +122,7 @@
   /* ba hình cỡ khác nhau, mỗi hình vẽ kèm đường đối xứng thật của nó */
   var picThree = (function () {
     var s = '';
-    [['rectangle', 12, 66, 1.5], ['tri-equ', 178, 54, 1.1], ['square', 292, 86, 0.8]].forEach(function (row) {
+    [['rectangle', 18, 76, 1.2], ['tri-equ', 172, 58, 1.0], ['square', 296, 82, 0.8]].forEach(function (row) {
       var V = verts(row[0]);
       s += '<polygon points="' + P(map(V, row[1], row[2], row[3])) + '" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="5" stroke-linejoin="round"/>' +
         lines(V, row[1], row[2], row[3], axisAngles(V), 'ax', GREEN);
@@ -268,8 +272,8 @@
     s += cell(20, 16, miniShape('square', 46, 16, 1.15) + num(200, 78, '4', DPURPLE, 46), ['vuông: 4 đường', 'square: 4 lines'], DPURPLE);
     s += cell(390, 16, miniShape('rectangle', 52, 28, 1.2) + num(222, 84, '2', DPURPLE, 46), ['chữ nhật: 2 đường', 'rectangle: 2 lines'], BLUE);
     s += cell(20, 264, miniShape('tri-equ', 60, 20, 1.05) + num(216, 60, '3', DPURPLE, 46) + num(214, 112, '0', RED, 34) +
-      '<polygon points="' + P(map(verts('parallelogram'), 146, 64, 0.45)) + '" fill="#fee2e2" stroke="' + RED + '" stroke-width="3.5"/>', ['tam giác đều: 3, bình hành: 0', 'equilateral: 3, parallelogram: 0'], GREEN);
-    s += cell(390, 264, solid('cylinder', 70, 84, 74) + solid('sphere', 176, 84, 74) + T(125, 40, 'lăn được', 'rolls', { size: 22, weight: 800, fill: GREEN }), ['trụ và cầu: lăn', 'cylinder and sphere roll'], ORANGE);
+      '<polygon points="' + P(map(verts('parallelogram'), 146, 64, 0.45)) + '" fill="#fee2e2" stroke="' + RED + '" stroke-width="3.5"/>', ['3 đường và 0 đường', '3 lines and 0 lines'], GREEN);
+    s += cell(390, 264, solid('cylinder', 70, 96, 70) + solid('sphere', 176, 96, 70) + T(125, 30, 'lăn được', 'rolls', { size: 22, weight: 800, fill: GREEN }), ['trụ và cầu: lăn', 'cylinder and sphere roll'], ORANGE);
     s += '<rect x="206" y="190" width="248" height="74" rx="37" fill="' + PURPLE + '"/>' +
       T(330, 214, 'Đường đối xứng', 'Line of symmetry', { size: 24, weight: 800, fill: '#ffffff' });
     return s + '</svg>';
@@ -285,7 +289,7 @@
 
   KL.registerLesson({
     id: 'm3-symmetry',
-    version: 1,
+    version: 2,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('Gấp giấy mà hai nửa đè khít thì đường kẻ đó là đường đối xứng. Hình vuông có 4 đường, hình bình hành không có đường nào.', 'If folded paper lands shut, that crease is a line of symmetry. A square has 4, a plain parallelogram has none.'),
@@ -294,7 +298,8 @@
       { vi: 'đường đối xứng', en: 'line of symmetry', note: q('đường gấp để hai nửa đè khít', 'the fold line where both halves match') },
       { vi: 'gấp khít', en: 'fold shut', note: q('hai nửa nằm đúng lên nhau', 'the halves sit exactly on each other') },
       { vi: 'nửa còn lại', en: 'the other half', note: q('phần ta phải tô thêm cho đối xứng', 'the part you add to make it symmetrical') },
-      { vi: 'khối lập phương', en: 'cube', note: q('6 mặt đều là hình vuông', 'six faces, all squares') },
+      { vi: 'khối lập phương', en: 'cube', note: q('6 mặt đều là hình vuông, 12 cạnh, 8 đỉnh', 'six square faces, 12 edges, 8 corners') },
+      { vi: 'khối hộp chữ nhật', en: 'cuboid', note: q('6 mặt là hình chữ nhật, 12 cạnh, 8 đỉnh', 'six rectangle faces, 12 edges, 8 corners') },
       { vi: 'khối trụ', en: 'cylinder', note: q('hai mặt phẳng tròn, một mặt cong', 'two flat round ends and one curved side') },
       { vi: 'khối cầu', en: 'sphere', note: q('chỉ có mặt cong, lăn mọi hướng', 'only a curved surface, rolls any way') }
     ],
@@ -348,7 +353,7 @@
             ],
             explain: q('Đếm đường gấp khít, đừng nhìn hình to hay nhỏ.', 'Count the folds that shut, ignore the size.') }) },
           { type: 'chain', title: q('Còn mấy hình kia thì sao?', 'What about the other shapes?'), items: [
-            { svg: picTriIso, alt: q('Tam giác cân có 1 đường xanh đứng, hai đường chéo đỏ gạch.', 'An isosceles triangle with 1 green vertical line, the diagonals crossed out.'), text: q('Tam giác cân có đúng 1 đường.', 'An isosceles triangle has exactly 1 line.') },
+            { svg: picTriIso, alt: q('Tam giác cân có 1 đường xanh đứng; hai đường đỏ qua hai đỉnh đáy thì gấp không khít.', 'An isosceles triangle with 1 green upright line; two red lines through the base corners do not fold shut.'), text: q('Tam giác cân có đúng 1 đường.', 'An isosceles triangle has exactly 1 line.') },
             { svg: picPara, alt: q('Hình bình hành với 4 đường đỏ đứt, không đường nào gấp khít.', 'A parallelogram with 4 red dashed lines, none of which folds shut.'), text: q('Hình bình hành: không đường nào.', 'A plain parallelogram: none at all.') },
             { svg: picLetters, alt: q('Chữ A, chữ V, chữ M, mỗi chữ có một đường kẻ dọc.', 'Letters A, V and M, each with one vertical line.'), text: q('Chữ A, V, M: mỗi chữ 1 đường.', 'Letters A, V, M: 1 line each.') },
             { svg: picEight, alt: q('Số 8 vẽ bằng hai vòng tròn bằng nhau, có 2 đường kẻ.', 'The digit 8 drawn as two equal loops, with 2 lines.'), text: q('Số 8 viết khối có 2 đường.', 'A block-digit 8 has 2 lines.') }
@@ -362,7 +367,7 @@
           { type: 'callout', kind: 'tip', text: q('Đếm ô: ô đã tô cách đường kẻ bao nhiêu ô thì bên kia tô cách đúng bấy nhiêu ô.', 'Count cells: a filled cell so many cells from the line means the same number on the far side.') },
           { type: 'chain', title: q('Bốn khối quanh nhà', 'Four shapes at home'), items: [
             { svg: picCube, alt: q('Khối lập phương vẽ nghiêng, bên cạnh ghi 6 mặt vuông.', 'A cube drawn tilted, with the note 6 square faces.'), text: q('Xúc xắc: 6 mặt đều hình vuông.', 'A dice has 6 square faces.') },
-            { svg: picCuboid, alt: q('Khối hộp chữ nhật vẽ nghiêng, mặt trên dài.', 'A cuboid drawn tilted with a long top face.'), text: q('Hộp sữa: hộp chữ nhật, 6 mặt.', 'A milk carton: cuboid, 6 faces.') },
+            { svg: picCuboid, alt: q('Khối hộp chữ nhật vẽ nghiêng, mặt trên dài.', 'A cuboid drawn tilted with a long top face.'), text: q('Hộp sữa: khối hộp chữ nhật, 6 mặt.', 'A milk carton: cuboid, 6 faces.') },
             { svg: picCylinder, alt: q('Khối trụ đứng, hai đáy tròn.', 'An upright cylinder with two round ends.'), text: q('Lon nước: khối trụ, lăn được.', 'A can is a cylinder, it rolls.') },
             { svg: picSphere, alt: q('Khối cầu vẽ thành hình tròn có đường ngang cong.', 'A sphere drawn as a circle with a curved line across.'), text: q('Quả bóng: khối cầu, lăn mọi hướng.', 'A ball is a sphere, it rolls anywhere.') }
           ] },
@@ -438,7 +443,7 @@
             answer: 9, tolerance: 0,
             commonErrors: [
               { value: 8, feedback: q('8 là tính tam giác đều 2 đường. Nó có 3: 4 + 2 + 3 = 9.', '8 counts the triangle as 2. It has 3: 4 + 2 + 3 = 9.') },
-              { value: 10, feedback: q('10 là đếm thêm đường chéo chữ nhật. Đường chéo không gấp khít.', '10 adds the rectangle’s diagonals, which never fold shut.') }
+              { value: 11, feedback: q('11 là đếm thêm 2 đường chéo chữ nhật: 4 + 4 + 3. Đường chéo không gấp khít.', '11 adds the rectangle’s 2 diagonals: 4 + 4 + 3. Diagonals never fold shut.') }
             ],
             wrongFeedback: q('Đếm từng hình trước: vuông 4, chữ nhật 2, tam giác đều 3.', 'Count each shape first: square 4, rectangle 2, triangle 3.'),
             explain: q('4 + 2 + 3 = 9 đường.', '4 + 2 + 3 = 9 lines.') }),
@@ -446,19 +451,29 @@
           question('p-solid', 'classify', 'real-world', q('Ghép mỗi đồ vật vào đúng khối.', 'Put each object in the right block.'), {
             buckets: [
               { id: 'cube', label: q('khối lập phương', 'cube') },
-              { id: 'cuboid', label: q('hộp chữ nhật', 'cuboid') },
+              { id: 'cuboid', label: q('khối hộp chữ nhật', 'cuboid') },
               { id: 'cylinder', label: q('khối trụ', 'cylinder') },
               { id: 'sphere', label: q('khối cầu', 'sphere') }
             ],
             items: [
               { text: q('Xúc xắc', 'A dice'), bucket: 'cube', feedback: q('Xúc xắc có 6 mặt đều là hình vuông.', 'A dice has 6 square faces.') },
-              { text: q('Hộp sữa', 'A milk carton'), bucket: 'cuboid', feedback: q('Hộp sữa cao hơn ngang: hộp chữ nhật.', 'It is taller than wide: a cuboid.') },
+              { text: q('Hộp sữa', 'A milk carton'), bucket: 'cuboid', feedback: q('Hộp sữa cao hơn ngang: khối hộp chữ nhật.', 'It is taller than wide: a cuboid.') },
               { text: q('Lon nước', 'A drink can'), bucket: 'cylinder', feedback: q('Lon có hai đáy tròn và một mặt cong.', 'A can has two round ends and a curved side.') },
               { text: q('Quả bóng', 'A ball'), bucket: 'sphere', feedback: q('Bóng tròn xoe, chỉ có mặt cong.', 'A ball is round with one curved surface.') },
               { text: q('Viên bi', 'A marble'), bucket: 'sphere', feedback: q('Viên bi nhỏ nhưng vẫn là khối cầu.', 'A marble is small but still a sphere.') },
               { text: q('Hộp bút', 'A pencil case'), bucket: 'cuboid', feedback: q('Hộp bút dài, các mặt là hình chữ nhật.', 'It is long and its faces are rectangles.') }
             ],
             explain: q('Nhìn hình dạng đồ vật, đừng nhìn nó làm bằng gì.', 'Look at the shape of the thing, not what it is made of.') }),
+
+          question('p-corners', 'numeric', 'compute', q('Con xúc xắc là khối lập phương. Nó có mấy đỉnh?', 'A dice is a cube. How many corners (vertices) does it have?'), {
+            figure: { svg: picCube, alt: q('Khối lập phương vẽ nghiêng, thấy cả các cạnh khuất nét đứt.', 'A tilted cube with its hidden edges dashed.') },
+            answer: 8, tolerance: 0,
+            commonErrors: [
+              { value: 6, feedback: q('6 là số mặt. Đỉnh là chỗ các cạnh gặp nhau: 4 ở trên, 4 ở dưới.', '6 is the number of faces. Corners are where edges meet: 4 on top, 4 below.') },
+              { value: 12, feedback: q('12 là số cạnh. Đếm góc nhọn thôi: 4 ở trên, 4 ở dưới.', '12 is the number of edges. Count only the corners: 4 on top, 4 below.') }
+            ],
+            wrongFeedback: q('Đếm 4 đỉnh của mặt trên rồi 4 đỉnh của mặt dưới.', 'Count the 4 corners of the top face, then the 4 of the bottom.'),
+            explain: q('4 + 4 = 8 đỉnh. Khối lập phương có 8 đỉnh, 12 cạnh, 6 mặt.', '4 + 4 = 8 corners. A cube has 8 corners, 12 edges and 6 faces.') }),
 
           question('p-grid', 'mcq', 'connect', q('Bài chu vi dùng lưới ô vuông. Một ô cách đường kẻ 2 ô thì ô đối xứng cách đường kẻ mấy ô?', 'The perimeter lesson used a cell grid. A cell 2 cells from the line: how far is its twin?'), {
             options: [
@@ -510,6 +525,7 @@
           { id: 'r-para', front: q('Hình bình hành thường có mấy đường đối xứng?', 'How many lines has a plain parallelogram?'), back: q('Không đường nào. Gấp đường nào cũng lệch.', 'None. Every fold lands off.'), figure: { svg: picPara, alt: q('Hình bình hành với toàn đường đỏ.', 'A parallelogram with only red lines.') } },
           { id: 'r-tri', front: q('Tam giác đều và tam giác cân khác nhau thế nào?', 'How do the two triangles differ?'), back: q('Đều có 3 đường vì 3 cạnh bằng nhau; cân có 1.', 'Equilateral has 3 because all sides match; isosceles has 1.') },
           { id: 'r-grid', front: q('Trên lưới ô, tìm nửa còn lại bằng cách nào?', 'How do you find the missing half on a grid?'), back: q('Đếm ô cách đường kẻ rồi tô số ô bằng nhau ở bên kia.', 'Count cells from the line, then fill the same number on the far side.'), figure: { svg: picMirrorHalf, alt: q('Lưới ô thiếu nửa phải.', 'A grid missing its right half.') } },
+          { id: 'r-cube', front: q('Khối lập phương có mấy mặt, mấy cạnh, mấy đỉnh?', 'How many faces, edges and corners has a cube?'), back: q('6 mặt, 12 cạnh, 8 đỉnh. Khối hộp chữ nhật cũng thế.', '6 faces, 12 edges, 8 corners. A cuboid has the same.'), figure: { svg: picCube, alt: q('Khối lập phương vẽ nghiêng.', 'A tilted cube.') } },
           { id: 'r-roll', front: q('Những khối nào lăn được?', 'Which blocks roll?'), back: q('Khối cầu và khối trụ, vì chúng có mặt cong.', 'The sphere and the cylinder, because they have a curved surface.') },
           { id: 'r-stack', front: q('Vì sao khối trụ xếp được mà khối cầu không?', 'Why can cylinders stack but spheres not?'), back: q('Trụ có 2 mặt phẳng để đứng; cầu chỉ có mặt cong.', 'A cylinder has 2 flat ends to rest on; a sphere is all curve.') }
         ]
@@ -517,4 +533,5 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
-/* TODO: đối chiếu SGK Toán 3 (không có trong máy) */
+/* Vị trí trong chương trình (rà 05/12/2026): khối lập phương, khối hộp chữ nhật = Toán 3 KNTT Bài 21 (tập một).
+ * Đường/trục đối xứng KHÔNG có trong Toán 3 KNTT: là Toán 6 KNTT tập một, Bài 21 “Hình có trục đối xứng” (mở rộng). */
