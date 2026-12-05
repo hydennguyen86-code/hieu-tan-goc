@@ -87,7 +87,7 @@
     s += cell(410, 300, (function () {   // the 'take' story, drawn again to fit the box: 48 000 in all, 15 000 sold, the rest is "?"
       var x0 = 440, W = 270, w1 = 15000 * W / 48000, by = 368;
       return '<path d="M' + x0 + ',' + (by - 8) + ' q0,-12 12,-12 H' + (x0 + W / 2 - 10) + ' l10,-12 l10,12 H' + (x0 + W - 12) + ' q12,0 12,12" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
-        num(x0 + W / 2, by - 40, '48 000', 26, INK) +
+        num(x0 + W / 2, by - 44, '48 000', 26, INK) +
         '<rect class="bar" data-role="part1" data-value="15000" x="' + x0 + '" y="' + by + '" width="' + w1.toFixed(1) + '" height="44" rx="4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>' +
         '<rect class="bar" data-role="part2" data-value="33000" x="' + (x0 + w1).toFixed(1) + '" y="' + by + '" width="' + (W - w1).toFixed(1) + '" height="44" rx="4" fill="#fff" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 6"/>' +
         num(x0 + w1 / 2, by + 30, '15 000', 22, '#1d4ed8') + num(x0 + w1 + (W - w1) / 2, by + 34, '?', 34, RED);

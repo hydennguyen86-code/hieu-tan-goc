@@ -41,7 +41,8 @@
 
   /* ---------- the two written calculations ---------- */
 
-  /** a + b, column by column from the right. Each step: { col, top, bottom (null = no digit), carryIn, total, write, carryOut, say }. */
+  /** a + b, column by column from the right. The leftmost column writes its whole total, as children write it (99 999 + 1: "9 thêm 1 bằng 10, viết 10"),
+   *  so it never carries. Each step: { col, top, bottom (null = no digit), carryIn, total, write, carryOut, say }. */
   function addSteps(a, b) {
     if (!isN(a) || !isN(b) || a + b > MAX) fail('addSteps needs whole numbers with a + b <= 100 000');
     var da = digitsOf(a), db = digitsOf(b), n = Math.max(da.length, db.length), c = 0, steps = [];
@@ -248,9 +249,9 @@
       if (st.kind === 'join') {
         s += txt(x0 + w1 / 2, by + 28, fmt(A), 22, BLUE_S) + txt(x0 + w1 + w2 / 2, by + 28, fmt(B), 22, YEL_S);
         s += lbl(x0 + w1 / 2, by + 66, p[0].vi, p[0].en, 20, BLUE_S) + lbl(x0 + w1 + w2 / 2, by + 66, p[1].vi, p[1].en, 20, YEL_S);
-        s += brace(x0, x0 + w1 + w2, by - 8, true, 'whole') + txt(x0 + (w1 + w2) / 2, by - 30, Q, 30, qFill, 'q-mark');
+        s += brace(x0, x0 + w1 + w2, by - 8, true, 'whole') + txt(x0 + (w1 + w2) / 2, by - 38, Q, 30, qFill, 'q-mark');
       } else {   // take / part: the whole is known (brace above with its number), one part is known, the other is "?"
-        s += brace(x0, x0 + w1 + w2, by - 8, true, 'whole-known').replace(RED, INK) + txt(x0 + (w1 + w2) / 2, by - 30, fmt(A), 24, INK);
+        s += brace(x0, x0 + w1 + w2, by - 8, true, 'whole-known').replace(RED, INK) + txt(x0 + (w1 + w2) / 2, by - 38, fmt(A), 24, INK);
         s += txt(x0 + w1 / 2, by + 28, fmt(B), 22, BLUE_S) + txt(x0 + w1 + w2 / 2, by + 30, Q, 28, qFill, 'q-mark');
         s += lbl(x0 + w1 / 2, by + 66, p[0].vi, p[0].en, 20, BLUE_S) + lbl(x0 + w1 + w2 / 2, by + 66, p[1].vi, p[1].en, 20, st.kind === 'take' ? MUTED : YEL_S);
       }
@@ -276,7 +277,7 @@
   /* examples offered by the widget (each one shows something: carries in a row, a 0 on top, 100 000) */
   var EXAMPLES = {
     '+': [[47386, 25748], [38527, 24365], [52345, 4120], [64999, 35001]],
-    '-': [[50000, 18735], [80000, 34672], [63482, 21350], [40205, 17638]]
+    '-': [[50000, 18735], [80000, 34672], [63482, 21765], [40205, 17638]]
   };
 
   /** Is the pair allowed in the widget (everything stays within 100 000)? null when fine, else the reason { vi, en }. */
