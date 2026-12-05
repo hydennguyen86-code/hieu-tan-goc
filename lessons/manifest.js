@@ -304,6 +304,7 @@ KL.defineManifest({
       ref: { vi: 'Toán 3 · Phép tính trong phạm vi 10 000', en: 'Maths 3 · Operations within 10 000' },
       prerequisites: ['m3-numbers-10000'], related: ['m3-mul-div'] },
     { id: 'm3-numbers-100000', grade: 3, subject: 'math', owner: 'Opus', title: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, ref: { vi: 'Toán 3 · Chủ đề 11 · Bài 59–62', en: 'Maths 3 · Topic 11 · Lessons 59–62' }, prerequisites: ['m3-numbers-10000'], related: ['m4-big-numbers'] },
+    { id: 'm3-ops-100000', grade: 3, subject: 'math', owner: 'Opus', title: { vi: 'Cộng, trừ trong phạm vi 100 000', en: 'Adding and subtracting within 100 000' }, ref: { vi: 'Toán 3 · Chủ đề 12 · Bài 63–65', en: 'Maths 3 · Topic 12 · Lessons 63–65' }, prerequisites: ['m3-numbers-100000', 'm3-ops-10000'], related: [] },
     { id: 's3-animal-parts', grade: 3, subject: 'science', owner: 'Opus',
       title: { vi: 'Bộ phận của động vật', en: 'Parts of animals' },
       ref: { vi: 'TNXH 3 · Thực vật và động vật', en: 'Nature & Society 3 · Plants and animals' },

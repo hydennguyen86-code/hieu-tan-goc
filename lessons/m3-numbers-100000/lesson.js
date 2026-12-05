@@ -325,7 +325,8 @@
           alt: q('Sơ đồ quanh số 100 000. Bốn ô: 10 thẻ 1 000 đổi 1 thẻ 10 000; số 42 357 mỗi hàng một chữ số; 67 409 < 67 490 so từ bên trái; 46 700 làm tròn lên 47 000.', 'A map around 100 000. Four boxes: ten 1 000 cards trade for one 10 000 card; 42 357 with one digit per place; 67 409 < 67 490, compare from the left; 46 700 rounds up to 47 000.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         links: [
-          { lesson: 'm3-numbers-10000', note: q('Bài trước con đếm đến 10 000. Bài này thêm hàng chục nghìn, vẫn theo cách mười đổi một.', 'Last lesson you counted to 10 000. This one adds the ten thousands, still ten make one.') }
+          { lesson: 'm3-numbers-10000', note: q('Bài trước con đếm đến 10 000. Bài này thêm hàng chục nghìn, vẫn theo cách mười đổi một.', 'Last lesson you counted to 10 000. This one adds the ten thousands, still ten make one.') },
+          { lesson: 'm3-ops-100000', note: q('Bài sau con cộng, trừ số có năm chữ số. Nhớ 1 chính là đổi 10 thẻ nhỏ lấy 1 thẻ lớn.', 'Next you add and subtract five-digit numbers. Carrying 1 is trading 10 small cards for 1 big one.') }
         ],
         keyPoints: [
           { svg: picTen1000, alt: q('10 thẻ 1 000 thành 1 thẻ 10 000.', '10 cards of 1 000 make 1 card of 10 000.'), text: q('10 thẻ nhỏ đổi 1 thẻ lớn.', '10 small cards make 1 big one.') },

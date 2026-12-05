@@ -55,10 +55,43 @@ async function exploreNumbers(page) {
   await L.shot(page, 'toan3-100000-widget-round');
 }
 
+async function exploreOps(page) {
+  const out = async () => (await page.textContent('[data-role="calc-pane"] [data-role="out"]')).replace(/\s+/g, ' ');
+  // 47 386 + 25 748 step by step: four carries
+  for (let i = 0; i < 8 && await page.isEnabled('[data-role="step"]'); i++) await tap(page, '[data-role="step"]');
+  await check(/73 134/.test((await out()).replace(/\u00a0/g, ' ')), '47 386 + 25 748 = 73 134, got ' + await out());
+  await tap(page, '[data-role="check"]');
+  await check(/Thử lại: 73 134 − 25 748 = 47 386/.test(await page.textContent('[data-role="calc-pane"] [data-role="msg"]')), 'check line for the sum');
+  await L.shot(page, 'toan3-100000-widget-add');
+  // a digit wheel changes the number and starts the calculation again
+  await tap(page, '[data-role="a-up-0"]');
+  await check(/47 387/.test((await out()).replace(/\u00a0/g, ' ')), 'wheel: 47 386 -> 47 387');
+  // 50 000 − 18 735: a 0 on top in four places
+  await tap(page, '[data-role="op"] button[data-value="-"]');
+  await tap(page, '[data-role="all"]');
+  await check(/50 000 − 18 735 = 31 265/.test((await out()).replace(/\u00a0/g, ' ')), '50 000 − 18 735 = 31 265, got ' + await out());
+  await L.shot(page, 'toan3-100000-widget-sub');
+  // choose the operation: a wrong pick first on the tricky "more than" problem
+  await tap(page, '[data-role="view"] button[data-value="story"]');
+  await tap(page, '[data-role="story"] button[data-value="tricky"]');
+  await tap(page, '[data-role="pick-plus"]');
+  await check(/Chưa đúng/.test(await page.textContent('[data-role="story-msg"]')), 'a wrong pick is explained');
+  await tap(page, '[data-role="pick-minus"]');
+  await check(/30 000 − 8 000 = 22 000/.test((await page.textContent('[data-role="story-out"]')).replace(/\u00a0/g, ' ')), 'tricky story answer');
+  for (const [id, op] of [['join', 'plus'], ['take', 'minus']]) {
+    await tap(page, '[data-role="story"] button[data-value="' + id + '"]');
+    await tap(page, '[data-role="pick-' + op + '"]');
+  }
+  await L.shot(page, 'toan3-100000-widget-story');
+}
+
 const LESSONS = [
   { id: 'm3-numbers-100000', prereq: 'm3-numbers-10000', explore: exploreNumbers,
     tasks: ['trade', 'build-30050', 'hundred-thousand', 'compare', 'round-46700'],
-    wrong: ['c-trade', 'p-expand', 'p-round-sort', 'a-crowd'], variant: { q: 'p-expand', text: '60 000 + 3 000 + 70' } }
+    wrong: ['c-trade', 'p-expand', 'p-round-sort', 'a-crowd'], variant: { q: 'p-expand', text: '60 000 + 3 000 + 70' } },
+  { id: 'm3-ops-100000', prereq: ['m3-numbers-10000', 'm3-numbers-100000', 'm3-ops-10000'], explore: exploreOps,
+    tasks: ['add', 'check', 'sub-zero', 'story'],
+    wrong: ['c-zero', 'p-sub-error', 'p-choose-sort', 'a-tickets'], variant: { q: 'p-sub-error', text: '70 400 − 28 150' } }
 ];
 if (process.env.ONLY) LESSONS.splice(0, LESSONS.length, ...LESSONS.filter((x) => x.id === process.env.ONLY));
 
@@ -75,10 +108,12 @@ if (process.env.ONLY) LESSONS.splice(0, LESSONS.length, ...LESSONS.filter((x) =>
     // 1. the Toán 3 subject page lists the lesson; locked until its prerequisites are passed
     await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/subject/toan3');
     await page.waitForSelector('[data-view="subject"][data-course="toan3"] [data-lesson="' + cfg.id + '"]');
-    for (const pre of [].concat(cfg.prereq || [])) {
-      if (done.has(pre)) continue;
+    const todo = [].concat(cfg.prereq || []).filter((pre) => !done.has(pre));
+    if (todo.length) {
       await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/lesson/' + cfg.id + '/hook');
       await page.waitForSelector('[data-view="lesson-locked"]');
+    }
+    for (const pre of todo) {
       await L.runLesson(page, pre, {});
       done.add(pre);
       console.log('prerequisite ' + pre + ' done');
