@@ -2,7 +2,7 @@
 
 Mỗi tháng một đề có tính giờ cho 4 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
 
-Lượt này đã có **đề tháng 1** của cả 4 môn. Các tháng sau hiện "Đề đang được soạn".
+Đã có **đề tháng 1 và tháng 2** của cả 4 môn. Tháng 3–5 hiện "Đề đang được soạn".
 
 ## Lịch chia chương theo tháng
 
@@ -22,7 +22,9 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 
 Đề của một tháng chỉ hỏi phần trong ô tương ứng. Nếu trường dạy nhanh hơn hoặc chậm hơn, nhờ agent soạn đề tháng sau theo lịch mới.
 
-## Đề tháng 1 đã có
+## Đề đã có
+
+### Tháng 1
 
 | Đề | Số câu | Thời gian | Điểm |
 |---|---|---|---|
@@ -30,6 +32,17 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 | Tự nhiên và Xã hội 3 | 18 câu trắc nghiệm, 11 câu có hình; 3 câu mượn từ bài "Bộ phận của cây" | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 23 câu trắc nghiệm + 3 bài tự luận có lời giải từng bước | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm (5 câu mượn từ bài Nam châm, Nam châm điện) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+
+### Tháng 2
+
+| Đề | Số câu | Thời gian | Điểm |
+|---|---|---|---|
+| Toán 3 | 18 câu trắc nghiệm, 11 câu có hình (tam giác, tứ giác, hình chữ nhật, hình vuông vẽ đúng tỉ lệ số đo; lưới ô vuông 1 cm²; ba xe tải) | 30 phút | 10 điểm trắc nghiệm |
+| Tự nhiên và Xã hội 3 | 18 câu trắc nghiệm, 9 câu có hình (sơ đồ cơ quan tiêu hoá đánh số 1–6, cây và bàn gỗ, áo len, rắn, bạn nghỉ sau bữa ăn, rửa tay) | 30 phút | 10 điểm trắc nghiệm |
+| Toán 7 | 22 câu trắc nghiệm + 3 bài tự luận (cộng và tính giá trị đa thức, nhân đa thức, chia đa thức tìm chiều dài hình chữ nhật) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| KHTN 7 | 22 câu trắc nghiệm, 6 câu có hình (đồ thị nhiệt độ, thí nghiệm tinh bột, khí oxygen, nước vôi trong, nhiệt kế) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+
+Đề tháng 2 không mượn câu từ bài học (app chưa có bài cho các chương này). Tên bài SGK tháng 2 đã đối chiếu: TNXH 3 Bài 16 Sử dụng hợp lí thực vật và động vật, Bài 17 Ôn tập chủ đề Thực vật và động vật, Bài 18 Cơ quan tiêu hoá, Bài 19 Chăm sóc và bảo vệ cơ quan tiêu hoá; KHTN 7 Bài 23 Một số yếu tố ảnh hưởng đến quang hợp, Bài 24 Thực hành chứng minh quang hợp ở cây xanh, Bài 25 Hô hấp tế bào, Bài 26 Một số yếu tố ảnh hưởng đến hô hấp tế bào, Bài 27 Thực hành hô hấp tế bào ở thực vật.
 
 Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đúng tên lỗi đó (ví dụ: "Con cộng 1 + 1 + 500 mà quên đổi 1 kg thành 1 000 g").
 
@@ -56,12 +69,17 @@ Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đún
 - **Tự nhiên và Xã hội 3:** một số trường dạy Bài 13–14 từ cuối học kỳ 1. Chưa đối chiếu được SGK xem Bài 13–14 có dạy **hoa, quả và hạt** hay chỉ rễ, thân, lá. Nếu chỉ rễ, thân, lá thì hai câu `n3-flower` (hoa thành quả) và `n3-seed` (hạt nảy mầm) vượt phạm vi tháng 1; bố mẹ mở SGK của con xem rồi báo để bỏ hoặc thay hai câu này.
 - **Toán 3:** câu tờ tiền (5 000 + 2 000 + 2 000) và câu cân (1 000 g + 1 000 g + 500 g) dùng phép cộng số tròn nghìn, tròn trăm. Bé nhẩm được theo cấu tạo số của Bài 45, nhưng phép cộng trong phạm vi 10 000 là Bài 54 (tháng 2) và tờ tiền 2 000, 5 000 đồng là Bài 68.
 - **Toán 7:** nếu Chương V (Thu thập và biểu diễn dữ liệu) chưa dạy xong ở học kỳ 1, tháng 1 nên thêm phần đó.
+- **Tháng 2, Toán 3** có 9 bài SGK (50–58), nhiều nhất trong 5 tháng. Phần lớn là luyện tính nên vẫn hợp lí, nhưng nếu lớp chưa học xong Bài 56–57 (nhân, chia số có bốn chữ số) thì 4 câu cuối đề vượt phạm vi. Lịch chưa đổi. Đề cố ý không dùng tiền (Tiền Việt Nam là Bài 68, tháng 4).
+- **Tháng 2, TNXH 3:** chưa đối chiếu SGK Bài 18 có dạy **tuyến tiêu hoá** (gan, tuỵ, tuyến nước bọt) hay không, nên đề không hỏi phần này. Phương án sai "Khí quản" (câu `n3-gullet`) dựa vào cơ quan hô hấp đã học ở lớp 2.
+- **Tháng 2, KHTN 7:** chưa đối chiếu hình SGK. Ví dụ cây ưa bóng (lá lốt), cách bố trí thí nghiệm Bài 27 (cốc nước vôi trong đặt trong bình kín) và bước "để cây trong tối khoảng 2 ngày" ở thí nghiệm tinh bột theo cách làm quen thuộc; nếu SGK làm khác, các câu vẫn đúng về khoa học nhưng nên sửa cho giống sách. Đồ thị nhiệt độ cố ý không ghi số.
+- **Tháng 2, tiếng Việt:** Gemini chưa rà được (agy báo tài khoản cần xác minh), phần tiếng Việt là bản của Opus tự đọc lại.
 - Số bài SGK đã đối chiếu với mục lục trên các trang giải bài tập công khai (VietJack, Lời Giải Hay, Hoc24). Tên bài của KHTN 7 Bài 33–42 chỉ ghi theo chương, chưa ghi tên từng bài.
 
 ## Cho người soạn đề các tháng sau
 
 - Một đề = một tệp `exams/<môn>-t<tháng>.js` gọi `KL.mockExams.register({...})`, thêm tên tệp vào `FILES` trong `js/mock-exams.js`. Cấu trúc ở `docs/SPEC.md` §22.
 - Lớp 3: 15–20 câu trắc nghiệm 3–4 phương án, ít nhất 1/3 số câu có hình (câu đếm, đo, xem giờ, xem tiền thì bắt buộc có hình). Lớp 7: 20–25 câu và 2–3 bài tự luận có lời giải từng bước.
-- `npm test` chạy `KL.mockExams.validate` cho mọi đề. Thêm test tính lại đáp án như `tests/exams-t1.test.js`.
-- Soát hình: `node tools/render-figures.js exam:<id> both`. Sửa tiếng Việt qua tệp trung gian: `node tools/vi-roundtrip.js export exam:<id>` rồi `apply exam:<id>`.
-- Chạy thử trong Chrome: `tests/e2e/mock-exams.js` (hồ sơ giả lớp 3 và lớp 7 làm hết đề tháng 1).
+- `npm test` chạy `KL.mockExams.validate` cho mọi đề. Thêm test tính lại đáp án như `tests/exams-t1.test.js` và `tests/exams-t2.test.js` (tháng 2 có sẵn bộ tính đa thức, đo tỉ lệ cạnh hình, đếm ô và chu vi trên lưới).
+- Thang tự chấm lớp 7 ghi đủ ba mức theo đúng chữ trên nút: Đúng hết / Đúng một phần / Chưa đúng (tiếng Anh: All right / Partly right / Not yet right).
+- Soát hình: `node tools/render-figures.js exam:<id> both`. Sửa tiếng Việt qua tệp trung gian: `node tools/vi-roundtrip.js export exam:<id>` rồi `apply exam:<id>`. `tools/gemini-vi.js` hiện chỉ nhận id bài học, chưa nhận `exam:<id>`.
+- Chạy thử trong Chrome: `tests/e2e/mock-exams.js` (hồ sơ giả lớp 3 và lớp 7 làm hết đề tháng 1, rồi bố mẹ bật "Mở sớm" và bé làm hết đề tháng 2).

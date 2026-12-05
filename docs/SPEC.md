@@ -383,4 +383,4 @@ KL.mockExams.register({
 - Huy chương Vàng (`KL.quickGold.award`, `KL.mockExams.goldKey`): câu của đề khoá `exam:<id>|q|<qid>`; câu mượn dùng chung khoá của bài gốc `<lesson>|q|<qid>` nên chỉ được Vàng một lần dù làm ở bài hay ở đề; `exam:<id>|done|1..5` (+5, một lần, khi đã chọn ít nhất nửa số câu). Một màn chúc mừng gộp (`KL.quickGold.celebrate`).
 - Đồng bộ gia đình: `mock` có trong `PROGRESS_FIELDS` (js/gold-sync.js) và `PROFILE_FIELDS` (serve-learning.py); máy chủ phục vụ `exams/*.js`. `tests/serve_learning_test.py` so hai danh sách và kiểm mọi tệp đề được phục vụ.
 - Route `#/mock/<id>` (trang đề), `#/mock/<id>/<n>` (xem lại lượt n). Trang môn học có mục "Thi thử học kỳ 2" với 5 tháng; thẻ môn ở trang chủ có nút tới đề đang mở chưa làm.
-- Test: `tests/mock-exams.test.js` (khung), `tests/exams-t1.test.js` (đáp án, tính lại phép tính, đếm hình), `tests/e2e/mock-exams.js` (Chrome thật).
+- Test: `tests/mock-exams.test.js` (khung), `tests/exams-t1.test.js`, `tests/exams-t2.test.js` (đáp án, tính lại phép tính, đếm hình), `tests/e2e/mock-exams.js` (Chrome thật).

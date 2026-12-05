@@ -45,17 +45,20 @@ function allRight(M, exam) {
   return picks;
 }
 
-test('the four January exams are registered, valid, and listed by month for their course', () => {
+test('the January and February exams are registered, valid, and listed by month for their course', () => {
   const { M } = setup();
-  ['toan3-t1', 'tnxh3-t1', 'toan7-t1', 'khtn7-t1'].forEach((id) => {
-    const exam = M.get(id);
-    assert.ok(exam, id);
-    same(M.validate(exam), [], id);
-    const rows = M.forCourse(exam.course);
+  ['toan3', 'tnxh3', 'toan7', 'khtn7'].forEach((course) => {
+    const rows = M.forCourse(course);
     same(rows.map((r) => r.month), [1, 2, 3, 4, 5]);
-    assert.equal(rows[0].exam, exam);
     assert.ok(rows.every((r) => r.scope && r.scope.vi && r.scope.en), 'every month has a planned scope');
-    assert.ok(rows.slice(1).every((r) => r.exam === null), 'later months are not written yet');
+    [1, 2].forEach((month) => {
+      const exam = M.get(course + '-t' + month);
+      assert.ok(exam, course + '-t' + month);
+      same(M.validate(exam), [], exam.id);
+      assert.equal(exam.month, month);
+      assert.equal(rows[month - 1].exam, exam);
+    });
+    assert.ok(rows.slice(2).every((r) => r.exam === null), 'months 3–5 are not written yet');
   });
   same(Object.keys(M.PLAN).sort(), ['khtn7', 'tnxh3', 'toan3', 'toan7']);
 });
