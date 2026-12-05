@@ -111,15 +111,23 @@
         { title: { vi: 'Chương VI · Phân số', en: 'Chapter VI · Fractions' }, ids: ['m6-fractions'] },
         { title: { vi: 'Chương VII · Số thập phân', en: 'Chapter VII · Decimals' }, ids: ['m6-percent'] }
       ] },
-    { id: 'khtn6', grade: 6, subjects: ['physics', 'chemistry', 'biology'], color: '#0d9488', soft: '#ccfbf1', icon: 'physics',
-      title: { vi: 'Khoa học tự nhiên', en: 'Science' }, full: { vi: 'Khoa học tự nhiên 6', en: 'Grade 6 science' },
+    { id: 'vatly6', grade: 6, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
+      title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 6', en: 'Grade 6 physics' },
       chapters: [
         { title: { vi: 'Chương I · Các phép đo', en: 'Chapter I · Measurement' }, ids: ['p6-measuring'] },
-        { title: { vi: 'Chương II · Chất quanh ta', en: 'Chapter II · Substances around us' }, ids: ['c6-states', 'c6-oxygen-air'] },
-        { title: { vi: 'Chương V · Tế bào', en: 'Chapter V · Cells' }, ids: ['b6-cells', 'b6-cell-division'] },
-        { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification'] },
         { title: { vi: 'Chương VIII · Lực trong đời sống', en: 'Chapter VIII · Forces in everyday life' }, ids: ['p6-spring'] },
         { title: { vi: 'Chương X · Trái Đất và bầu trời', en: 'Chapter X · The Earth and the sky' }, ids: ['p6-moon'] }
+      ] },
+    { id: 'hoahoc6', grade: 6, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
+      title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 6', en: 'Grade 6 chemistry' },
+      chapters: [
+        { title: { vi: 'Chương II · Chất quanh ta', en: 'Chapter II · Substances around us' }, ids: ['c6-states', 'c6-oxygen-air'] }
+      ] },
+    { id: 'sinhhoc6', grade: 6, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
+      title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 6', en: 'Grade 6 biology' },
+      chapters: [
+        { title: { vi: 'Chương V · Tế bào', en: 'Chapter V · Cells' }, ids: ['b6-cells', 'b6-cell-division'] },
+        { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification'] }
       ] },
     { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },
