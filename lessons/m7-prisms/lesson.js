@@ -33,7 +33,7 @@
     function path(points, extra) { return '<polyline points="' + points.join(' ') + '" fill="none" stroke="' + BLUE + '" stroke-width="3"' + (extra || '') + '/>'; }
     return path([a, b, c, top[2], top[3], top[0], a]) + path([top[0], top[1], top[2]]) + path([top[1], b]) +
       path([a, d, c], ' stroke-dasharray="5 4"') + path([d, top[3]], ' stroke-dasharray="5 4"') +
-      '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + top[2][0] + '" y2="' + top[2][1] + '" stroke="#b45309" stroke-width="4" stroke-dasharray="9 4"/>' +
+      '<line x1="' + b[0] + '" y1="' + b[1] + '" x2="' + top[3][0] + '" y2="' + top[3][1] + '" stroke="#b45309" stroke-width="4" stroke-dasharray="9 4"/>' +
       vertices.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#0369a1"/>'; }).join('') +
       label(200, 200, '8 đỉnh · 12 cạnh', '8 vertices · 12 edges');
   })(), 240);
@@ -48,12 +48,12 @@
     label(85, 195, 'Hai đáy', 'Two bases', 16, GOLD) +
     label(200, 195, 'Mặt bên', 'Side faces', 16, BLUE) +
     label(315, 195, 'Các lớp', 'Layers', 16, BLUE) +
-    label(200, 245, 'Sxq = C × h     V = Sđáy × h', 'Lateral area = P × h   Volume = B × h', 17),
+    label(200, 245, 'Sxq = C × h · V = Sđáy × h', 'Lateral area = P × h · Volume = B × h', 17),
     281
   );
 
   KL.registerLesson({
-    id: 'm7-prisms', version: 2, minutes: 36,
+    id: 'm7-prisms', version: 3, minutes: 36,
     summary: q('Bọc giấy quanh hộp và xếp kín lòng hộp cần hai phép tính khác nhau. Con thử trải mặt bên và xếp các lớp để biết vì sao.', 'Wrapping a box and filling it use different calculations. Unfold the sides and stack layers to see why.'),
     terms: [
       q('hình hộp chữ nhật', 'rectangular prism'), q('hình lập phương', 'cube'), q('hình lăng trụ đứng tam giác', 'right triangular prism'),
@@ -115,7 +115,7 @@
       summary: {
         figure: pic(figMap, 'Sơ đồ lăng trụ đứng gồm hai đáy, dải mặt bên, các lớp và hai công thức.', 'Right prism map: two bases, side strip, layers and two formulas.'),
         keyPoints: [
-          tile(figTrapBase, 'Mặt đáy hình thang có hai cạnh song song dài 6 cm và 3 cm.', 'Trapezium base with parallel sides of 6 cm and 3 cm.', 'Hai đáy bằng nhau và song song.', 'The two bases are equal and parallel.'),
+          tile(figTrapBase, 'Mặt đáy hình thang có hai cạnh song song dài 6 cm và 3 cm.', 'Trapezium base with parallel sides of 6 cm and 3 cm.', 'Hai mặt đáy của lăng trụ bằng nhau và song song.', 'The prism’s two bases are equal and parallel.'),
           tile(figNet, 'Các hình chữ nhật nối thành một dải.', 'Rectangular side faces unfold into a strip.', 'Diện tích xung quanh = chu vi đáy × chiều cao.', 'Lateral area = base perimeter × height.'),
           tile(figLayers, 'Bốn lớp bằng nhau chồng lên nhau.', 'Four equal layers sit on top of each other.', 'Thể tích = diện tích đáy × chiều cao.', 'Volume = base area × height.'),
           tile(figCube, 'Hình lập phương cạnh 3 cm.', 'Cube with 3 cm edges.', 'Lập phương cạnh a có thể tích a³.', 'A cube with edge a has volume a³.')

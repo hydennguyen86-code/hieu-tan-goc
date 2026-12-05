@@ -41,9 +41,9 @@
 
   var network = art(S.card(
     '<path d="M27 102 H123 M123 102 C155 102 155 56 200 56 S245 102 276 102 H373 M123 102 C155 102 155 148 200 148 S245 102 276 102 M123 102 H276" fill="none" stroke="#be123c" stroke-width="5" stroke-linecap="round"/>' +
-    '<circle cx="155" cy="33" r="9" fill="#0ea5e9"/><circle cx="232" cy="130" r="9" fill="#0ea5e9"/><circle cx="205" cy="185" r="9" fill="#0ea5e9"/>' +
+    '<circle cx="155" cy="33" r="9" fill="#0ea5e9"/><circle cx="232" cy="130" r="9" fill="#0ea5e9"/><circle cx="205" cy="168" r="9" fill="#0ea5e9"/>' +
     label(200, 208, 'Mao mạch', 'Capillaries'), 242),
-  q('Các mạch nhỏ nối đường máu đi với đường máu về. Chấm xanh là khí ô-xi đi sang mô.', 'Tiny vessels join the outgoing and returning paths. Blue dots are oxygen moving into the nearby tissue.'),
+  q('Các mạch nhỏ nối đường máu đi với đường máu về. Chấm xanh là ô-xi đi từ mạch nhỏ vào cơ thể.', 'Tiny vessels join the outgoing and returning paths. Blue dots are oxygen moving into the nearby tissue.'),
   q('Tại mao mạch, máu đưa ô-xi và chất dinh dưỡng tới cơ thể.', 'At capillaries, blood delivers oxygen and nutrients to the body.'));
 
   var cycle = art(S.card(
@@ -87,7 +87,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-circulation', version: 2, minutes: 20,
+    id: 's3-circulation', version: 3, minutes: 20,
     summary: q('Con lần theo đường đi của máu, rồi so sánh mạch lúc ngồi yên và sau khi chạy.', 'Follow the path of blood, then compare the pulse when sitting and after running.'),
     terms: [
       q('tim', 'heart'), q('máu', 'blood'), q('mạch máu', 'blood vessel'), q('động mạch', 'artery'),
@@ -144,7 +144,7 @@
       practice: { questions: [
         question('p-out', 'explain', q('Mạch đưa máu ra khỏi tim gọi là gì?', 'What is a vessel that takes blood away from the heart called?'), [
           choice(q('Tĩnh mạch', 'Vein'), q('Tĩnh mạch đưa máu về tim.', 'A vein carries blood toward the heart.')),
-          choice(q('Mao mạch', 'Capillary'), q('Mao mạch là nơi trao đổi chất với cơ thể.', 'A capillary is a tiny vessel where materials pass to and from the body.')),
+          choice(q('Mao mạch', 'Capillary'), q('Mao mạch là mạch rất nhỏ, nơi máu đưa ô-xi tới cơ thể.', 'A capillary is a tiny vessel where materials pass to and from the body.')),
           choice(q('Động mạch', 'Artery'), q('Động mạch dẫn máu ra khỏi tim.', 'An artery carries blood away from the heart.'), true)
         ], q('Dựa vào chiều máu đi để phân biệt động mạch với tĩnh mạch.', 'The direction of flow tells an artery from a vein.')),
         question('p-vein', 'find-error', q('Mai bảo tĩnh mạch đưa máu ra khỏi tim. Con sửa lại thế nào?', 'Mai says veins take blood away from the heart. What should she say?'), [
@@ -178,7 +178,7 @@
             choice(q('Thức khuya để chơi thêm', 'Stay up late to play more'), q('Cơ thể cần ngủ đủ để nghỉ ngơi.', 'Your body needs enough sleep to rest.'))
           ], q('Vận động vừa sức và ngủ đủ đều giúp con chăm sóc tim.', 'Active play at your own pace and enough sleep help care for your heart.'))
         ],
-        mission: q('Cùng người lớn đặt nhẹ ngón trỏ và ngón giữa lên cổ tay. Đếm mạch 10 giây lúc ngồi yên, rồi đếm 10 giây sau khi chạy nhẹ ở nơi an toàn. So sánh hai lần.', 'With a grown-up, place two fingers lightly on your wrist. Count beats for 10 seconds at rest and again for 10 seconds after an easy run in a safe place. Compare your counts.')
+        mission: q('Cùng người lớn đặt nhẹ ngón trỏ và ngón giữa lên cổ tay. Đếm mạch 10 giây lúc ngồi yên. Chạy nhẹ ở nơi an toàn, rồi đếm thêm 10 giây. So sánh hai lần.', 'With a grown-up, place two fingers lightly on your wrist. Count beats for 10 seconds at rest and again for 10 seconds after an easy run in a safe place. Compare your counts.')
       },
       review: { cards: [
         review('pump', q('Tim làm gì?', 'What does the heart do?'), q('Tim co bóp để bơm máu.', 'The heart squeezes to pump blood.')),

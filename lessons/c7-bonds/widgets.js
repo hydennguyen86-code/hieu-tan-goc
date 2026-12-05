@@ -73,7 +73,7 @@
         pane.appendChild(S.biText(cx, 97, { vi: symbol, en: symbol }, { size: 24, fill: '#1e293b', weight: 800 }));
         var local = snapshot.sharedPairs ? (atom.symbol === 'O' ? 4 : 0) : atom.outer;
         for (var e = 0; e < local; e++) {
-          var pos = S.onCircle(cx, 90, 39, -90 + e * 360 / local);
+          var pos = S.onCircle(cx, 90, 39, snapshot.sharedPairs && local === 4 ? [-105, -75, 75, 105][e] : -90 + e * 360 / local);   // O in H₂O: lone pairs above and below, clear of the bonds
           dot(pos.x, pos.y, false);
         }
       });

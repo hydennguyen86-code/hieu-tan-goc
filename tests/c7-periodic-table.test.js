@@ -31,7 +31,7 @@ test('a shared row and a shared column are distinct comparisons', () => {
 
 test('pictures show the actual sodium cell and the correct third period sequence', () => {
   const [cell, row, column, kinds] = lesson.steps.summary.keyPoints.map((item) => item.svg);
-  assert.match(cell, />11<.*>Na<.*>Sodium<.*>≈ 23</s);
+  assert.match(cell, />11<.*>Na<.*>sodium<.*>≈ 23</s);
   assert.match(row, />11<.*>Na<.*>12<.*>Mg<.*>13<.*>Al<.*>18<.*>Ar</s);
   assert.match(column, />3<.*>Li<.*>11<.*>Na<.*>19<.*>K</s);
   assert.match(kinds, />11<.*>Na<.*>17<.*>Cl<.*>18<.*>Ar</s);

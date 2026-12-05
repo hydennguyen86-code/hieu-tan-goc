@@ -74,8 +74,8 @@
   var figASA = pair(EXACT, EXACT, 170, EVIDENCE.asa);
   var figCounter = S.card((function () {
     var pair = m.shapes.swing;
-    return draw(pair.left, [100, 100], 29, 0, 'ABC', [[0, 1], []]) +
-      draw(pair.right, [290, 100], 29, 0, 'DEF', [[0, 1], []], true) +
+    return draw(pair.left, [100, 100], 29, 0, 'ABC', [[0, 1], [0]]) +
+      draw(pair.right, [290, 100], 29, 0, 'DEF', [[0, 1], [0]], true) +
       label(200, 182, '∠A = ∠D');
   })());
   var figMap = S.card(label(200, 33, 'Tam giác bằng nhau', 'Congruent triangles', 22) +
@@ -99,7 +99,7 @@
   }
 
   KL.registerLesson({
-    id: 'm7-congruent-triangles', version: 2, minutes: 35,
+    id: 'm7-congruent-triangles', version: 3, minutes: 35,
     summary: q('Xoay hai miếng bìa hình tam giác. Khi nào chúng chồng khít lên nhau? Vì sao chỉ cần kiểm tra ba yếu tố?', 'Turn two triangle cutouts. When do they fit exactly? Why can three facts be enough to tell?'),
     terms: [
       q('góc trong', 'interior angle'), q('hai tam giác bằng nhau', 'congruent triangles'),
@@ -115,7 +115,7 @@
       hook: {
         scenario: q('Hai bạn cắt miếng bìa để làm cờ tam giác. Một bạn quay miếng cờ thứ hai cho mũi cờ chỉ sang hướng khác.', 'Two friends cut cardboard into triangle flags. One turns the second flag to point in a different direction.'),
         figure: pic(figHook, 'Hai miếng cờ tam giác cùng cỡ đặt theo hai hướng khác nhau.', 'Two same-size triangle flags pointing in different directions.'),
-        prompt: q('Xoay một miếng cờ sang hướng khác thì hai miếng còn chồng khít được không?', 'Does pointing in a different direction stop the flags from fitting exactly?'),
+        prompt: q('Chỉ xoay một miếng cờ sang hướng khác thì hai miếng có hết chồng khít không?', 'Does pointing in a different direction stop the flags from fitting exactly?'),
         options: [{ text: q('Có, vì hướng đã đổi.', 'Yes, because its direction changed.') }, { text: q('Không, xoay lại là được.', 'No, turn it back.') }],
         answer: 1,
         reveal: q('Xoay miếng cờ không làm đổi độ dài cạnh hay số đo góc. Đưa các đỉnh tương ứng về cùng chỗ thì hai miếng chồng khít.', 'Turning a flag leaves its side lengths and angle measures unchanged. Match corresponding corners and the pieces fit exactly.')

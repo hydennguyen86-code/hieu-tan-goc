@@ -17,7 +17,7 @@
       label(x + 27.5, y + 46, symbol, symbol, stroke, 22);
   }
   var cell = card(rect(124, 15, 152, 150, '#ecfeff', TEAL) + label(200, 45, '11', '11', TEAL) +
-    label(200, 88, 'Na', 'Na', TEAL, 33) + label(200, 120, 'Sodium', 'Sodium', TEAL) +
+    label(200, 88, 'Na', 'Na', TEAL, 33) + label(200, 120, 'sodium', 'sodium', TEAL) +
     label(200, 150, '≈ 23', '≈ 23', TEAL, 16) + label(200, 193, 'Ô nguyên tố', 'Element cell'), 230);
 
   var row = card(label(200, 28, 'Chu kì 3', 'Period 3', TEAL) +
@@ -65,7 +65,7 @@
   }
 
   KL.registerLesson({
-    id: 'c7-periodic-table', version: 2, minutes: 20,
+    id: 'c7-periodic-table', version: 3, minutes: 20,
     summary: q('Mỗi nguyên tố có một địa chỉ. Con thử tìm sodium rồi đọc hàng và cột của nó.', 'Every element has an address. Find sodium and read its row and column.'),
     terms: [
       q('ô nguyên tố', 'element cell'), q('số hiệu nguyên tử', 'atomic number'),
@@ -151,7 +151,7 @@
         questions: [
           mc('a-label', 'real-world', q('Trên nhãn thực phẩm có kí hiệu Na. Con tìm tên nguyên tố ở đâu?', 'A food label shows Na. Where can you look up the element name?'),
             q('Trong ô có kí hiệu Na', 'In the cell with symbol Na'), [
-              [q('Ở đầu chu kì 3', 'At the start of the period label'), q('Số chu kì là số thứ tự của cả hàng ngang.', 'A period number labels a whole row.')],
+              [q('Ở số chu kì ghi bên lề bảng', 'At the period number beside the table'), q('Số chu kì là số thứ tự của cả hàng ngang.', 'A period number labels a whole row.')],
               [q('Ở đầu nhóm IA', 'At the top of group IA'), q('Tên nhóm dùng cho cả cột, gồm nhiều nguyên tố.', 'The group label stands for a column of several elements.')]
             ], q('Ô Na ghi kí hiệu và tên sodium.', 'The Na cell lists the symbol and the name sodium.')),
           mc('a-balloon', 'real-world', q('Bóng bay có thể chứa helium. Kí hiệu He nằm ở vùng nào?', 'A balloon may contain helium. Where is the symbol He?'),
