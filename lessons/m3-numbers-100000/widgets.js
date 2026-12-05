@@ -32,6 +32,8 @@
   ];
   var BY_ID = {};
   PLACES.forEach(function (p, i) { p.index = i; BY_ID[p.id] = p; });
+  /* the sixth place, only for the 1 of 100 000 (compare pictures); not a card place */
+  var HT = { id: 'hundredThousands', size: 100000, vi: 'trăm nghìn', en: 'hundred thousands', ink: '#b45309', fill: '#fef3c7' };
 
   var U_VI = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
   var ONES_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
@@ -177,10 +179,10 @@
      *  (all places when equal). Different numbers of digits: one step { place: 'digits', la, lb, rel }. */
     compareSteps: function (a, b) {
       check(a); check(b);
-      var sa = String(a), sb = String(b), out = [];
+      var sa = String(a), sb = String(b), out = [], cols = sa.length > 5 ? [HT].concat(PLACES) : PLACES;
       if (sa.length !== sb.length) return [{ place: 'digits', la: sa.length, lb: sb.length, rel: sa.length < sb.length ? '<' : '>' }];
       for (var i = 0; i < sa.length; i++) {
-        var p = PLACES[5 - sa.length + i].id, da = +sa[i], db = +sb[i];
+        var p = cols[cols.length - sa.length + i].id, da = +sa[i], db = +sb[i];
         out.push({ place: p, da: da, db: db, rel: da < db ? '<' : da > db ? '>' : '=' });
         if (da !== db) break;
       }
@@ -296,14 +298,16 @@
       o = o || {};
       var y = o.y || 0, steps = model.compareSteps(a, b), upto = o.upto == null ? steps.length : o.upto, s = '';
       var sa = String(a), sb = String(b), state = {};
+      /* 100 000 has six digits: then a sixth, narrower column is added on the left (the widget never offers it) */
+      var cols = Math.max(sa.length, sb.length) > 5 ? [HT].concat(PLACES) : PLACES, n = cols.length, w = (400 - 2 * COL.x0) / n;
       steps.slice(0, upto).forEach(function (st) { if (st.place !== 'digits') state[st.place] = st.rel === '=' ? 'same' : 'diff'; });
-      PLACES.forEach(function (p, i) {
-        var x = colX(i), cx = colC(i);
-        s += '<rect x="' + f1(x) + '" y="' + y + '" width="' + COL.w + '" height="38" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>' + num(cx, y + 26, format(p.size), 20, p.ink);
+      cols.forEach(function (p, i) {
+        var x = COL.x0 + i * w, cx = x + w / 2;
+        s += '<rect x="' + f1(x) + '" y="' + y + '" width="' + f1(w) + '" height="38" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>' + num(cx, y + 26, format(p.size), n > 5 ? 16 : 20, p.ink);
         [[sa, y + 38], [sb, y + 92]].forEach(function (r) {
-          var k = i - (5 - r[0].length), has = k >= 0, st = has ? state[p.id] || 'todo' : 'none';
+          var k = i - (n - r[0].length), has = k >= 0, st = has ? state[p.id] || 'todo' : 'none';
           var fill = st === 'diff' ? HI : st === 'same' ? '#dcfce7' : '#ffffff';
-          s += '<rect class="cmp-cell" data-place="' + p.id + '" data-state="' + st + '" x="' + f1(x) + '" y="' + r[1] + '" width="' + COL.w + '" height="54" fill="' + fill + '" stroke="' + p.ink + '" stroke-width="3"/>';
+          s += '<rect class="cmp-cell" data-place="' + p.id + '" data-state="' + st + '" x="' + f1(x) + '" y="' + r[1] + '" width="' + f1(w) + '" height="54" fill="' + fill + '" stroke="' + p.ink + '" stroke-width="3"/>';
           if (has) s += num(cx, r[1] + 40, r[0][k], 36, INK);
         });
         var done = steps.slice(0, upto).filter(function (st) { return st.place === p.id; })[0];
