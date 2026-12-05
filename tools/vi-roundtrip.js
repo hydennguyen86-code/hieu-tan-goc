@@ -27,7 +27,10 @@
  * The JSON is a list of { key, where, vi, en, maxWords }. Edit only `vi`. Keys look like "lesson.js#17" (17th
  * bilingual pair in that file); a sidecar <id>.orig.json keeps the original text so `apply` can check every change.
  * `apply` / `apply-md` REFUSE a line (and keep the old text) when it:
- *   - changes a number, a unit, a maths sign or name (AB, ∠C, <, =, ·, a minus sign…) or a **bold** part, or `en` or the key;
+ *   - changes a number, a unit, a maths sign or name (AB, ∠C, <, =, ·, a minus sign…) or a **bold** part, or `en` or the key
+ *     (a division colon "12 : 3" is a maths sign; a colon joining two ideas, "thêm 1: 99 999 + 1", may be dropped);
+ *   - (apply-md) has no readable `vi:` line but other text in its section (the field line broke, e.g. "vi Câu…"),
+ *     or two `vi:` lines;
  *   - has more words than maxWords, or (6+ word lines) loses more than 40% of its words, which usually means a dropped idea;
  *   - is text inside an SVG picture and is more than 10% longer (in characters) than before.
  * Refused lines are printed with the reason and written to <base>.rejected.json / .rejected.md (plus `reason`), ready to resend.
@@ -55,11 +58,19 @@ function encode(s) { return s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replac
 const words = (s) => s.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
 const numbers = (s) => (s.match(/\d+(?:[.,]\d+)*(?:\/\d+)?/g) || []).sort();
 const bolds = (s) => (s.match(/\*\*[\s\S]*?\*\*/g) || []);
-const units = (s) => s.split(/[^\p{L}\p{N}°²%/]+/u).filter((w) => UNITS.indexOf(w) >= 0).sort();
+/** Units written as Vietnamese words count the same at the start of a sentence ("Giờ" = "giờ"); symbols keep their case (N, m). */
+const WORD_UNITS = ['lít', 'đồng', 'giờ', 'phút', 'giây', 'ngày', 'tuần', 'tháng', 'năm'];
+const units = (s) => s.split(/[^\p{L}\p{N}°²%/]+/u).map((w) => (WORD_UNITS.indexOf(w.toLowerCase()) >= 0 ? w.toLowerCase() : w))
+  .filter((w) => UNITS.indexOf(w) >= 0).sort();
 /** Maths in order: capital-letter names standing alone (AB, ∠C, MP, P(…)), relation and operation signs, and the minus
- *  sign of a negative number ("-" or "−" before a digit). ":" and "/" count only between numbers/names, so prose colons can go;
+ *  sign of a negative number ("-" or "−" before a digit). "/" counts only between numbers/names. ":" is division or a ratio
+ *  whenever a space stands before it, whatever the operands ("12 : 3", "v = s : t", "120 m : 40 s", "8x³ : 4x", "80° : 2",
+ *  "a : b = c : d", "Na⁺ : Cl⁻"): Vietnamese prose never puts a space before a colon. Written tight it counts only between
+ *  numbers/names ("14:00", "3:4"). A colon stuck to the word before it and followed by a space ("thêm 1: 99 999 + 1",
+ *  "(50 phút): 8 giờ") joins two ideas in prose, and Gemini may drop it (docs/VIET-STYLE.md asks to avoid that colon).
+ *  So the app always writes division with a space on both sides: "12 : 3", never "12: 3".
  *  "·" only between short Latin/number operands (a · a, 2 · 3), not as the separator in "20 câu · khoảng 30 phút". */
-const MATH = /(?<![\p{L}\p{N}])[A-Z]{1,4}(?!\p{L})|[<>=≤≥≠⊥∥∠×+]|(?<=(?:^|[\s(])[A-Za-z0-9]{1,3}\s?)·(?=\s?[A-Za-z0-9(])|−|(?<![\p{L}\p{N}])-(?=\s?\d)|(?<=[\d)A-Z]\s?)[:/](?=\s?[\d(A-Z])/gu;
+const MATH = /(?<![\p{L}\p{N}])[A-Z]{1,4}(?!\p{L})|[<>=≤≥≠⊥∥∠×+]|(?<=(?:^|[\s(])[A-Za-z0-9]{1,3}\s?)·(?=\s?[A-Za-z0-9(])|−|(?<![\p{L}\p{N}])-(?=\s?\d)|(?<=[\d)A-Z]\s?)\/(?=\s?[\d(A-Z])|(?<=\s):|(?<=[\d)A-Z]):(?=[\d(A-Z])/gu;
 const maths = (s) => (s.match(MATH) || []).map((m) => (m === '-' ? '−' : m));
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
@@ -236,6 +247,8 @@ function applyItems(id, origList, proposed) {
     if (!o) { rejected.push(Object.assign({}, p, { reason: 'key lạ' })); return; }
     if (seen.has(o.key)) { rejected.push({ key: o.key, where: o.where, vi: p.vi, en: o.en, maxWords: o.maxWords, old: o.vi, reason: 'key lặp' }); return; }
     seen.add(o.key);
+    if (p.broken) { rejected.push({ key: o.key, where: o.where, vi: p.vi, en: o.en, maxWords: o.maxWords, old: o.vi, reason: 'không thấy dòng "vi:" (dòng trường bị hỏng, ví dụ mất dấu hai chấm sau vi)' }); return; }
+    if (p.twoVi) { rejected.push({ key: o.key, where: o.where, vi: p.vi, en: o.en, maxWords: o.maxWords, old: o.vi, reason: 'có hai dòng "vi:" trong một mục, không rõ chọn dòng nào' }); return; }
     if (p.stray) { rejected.push({ key: o.key, where: o.where, vi: p.vi, en: o.en, maxWords: o.maxWords, old: o.vi, reason: 'vi có thêm đoạn chữ sau một dòng trống, không rõ câu hết ở đâu' }); return; }
     if (p.vi === o.vi) { unchanged++; return; }   // nothing to write, whatever the en line says
     const why = check(o, p);
@@ -312,7 +325,8 @@ function mdHead(id, grade, count) {
 }
 
 function mdItem(x, extra) {
-  return ['---', '', '### ' + x.key, '', 'where: ' + mdLine(x.where), 'maxWords: ' + x.maxWords, 'en: ' + mdLine(x.en)]
+  const v = (s) => (s === undefined || s === null ? '' : mdLine(s));   // an unknown key has no where/maxWords: blank, not "undefined"
+  return ['---', '', '### ' + x.key, '', 'where: ' + v(x.where), 'maxWords: ' + v(x.maxWords), 'en: ' + v(x.en)]
     .concat(extra || []).concat(['vi: ' + mdLine(x.vi), '']).join('\n');
 }
 
@@ -326,10 +340,13 @@ const MD_VI = MD_FIELD('vi'), MD_EN = MD_FIELD('en');
 const MD_OTHER = ['where', 'maxWords', 'lý do bị từ chối', 'bản cũ'].map(MD_FIELD);
 const MD_STOP = /^\s*(?:-{3,}|\*{3,}|_{3,}|```.*|<!--.*)\s*$/;   // item rule, code fence, comment
 
-/** Parse an edited .md: { id, items: [{ key, vi, en, viLines?, stray? }] }. Lines outside "### key" sections (the head) are ignored.
+/** Parse an edited .md: { id, items: [{ key, vi, en, viLines?, stray?, broken?, twoVi? }] }. Lines outside "### key" sections (the head) are ignored.
  *  Gemini desktop often wraps a long `vi:` line: the lines right under it (up to a blank line, a field, a rule or a fence)
  *  belong to vi and are kept with "\n" between them (viLines > 1); apply-md joins them with spaces unless the original had
- *  line breaks. More text after a blank line inside the same item is marked `stray` and the item is refused, never cut. */
+ *  line breaks. More text after a blank line inside the same item is marked `stray` and the item is refused, never cut.
+ *  A section with no `vi:` line but with other text (the field line broke: "vi Câu…", "vi - Câu…", "Câu…" with no label)
+ *  is marked `broken` (its text kept in vi) and refused, never silently left unchanged. A second `vi:` line in the same
+ *  section (Gemini offering two versions) marks it `twoVi` and it is refused too: the tool never picks one. */
 function parseMarkdown(text) {
   const idm = text.match(/<!--\s*vi-roundtrip id=(\S+)/);
   const items = [];
@@ -342,11 +359,16 @@ function parseMarkdown(text) {
     if (MD_STOP.test(line)) { open = false; return; }
     if (cur.vi === undefined && (m = line.match(MD_VI))) { cur.vi = mdUnline(m[1].replace(/\s+$/, '')); cur.viLines = 1; open = true; return; }
     if (cur.en === undefined && (m = line.match(MD_EN))) { cur.en = mdUnline(m[1].replace(/\s+$/, '')); open = false; return; }
-    if (MD_OTHER.some((re) => re.test(line)) || MD_VI.test(line) || MD_EN.test(line)) { open = false; return; }
+    if (cur.vi !== undefined && MD_VI.test(line)) { cur.twoVi = true; open = false; return; }   // two answers: never pick one
+    if (MD_OTHER.some((re) => re.test(line)) || MD_EN.test(line)) { open = false; return; }
     if (!line.trim()) { open = false; return; }
-    if (cur.vi === undefined) return;                 // notes before the vi line
+    if (cur.vi === undefined) { cur.loose = (cur.loose ? cur.loose + '\n' : '') + line.trim(); return; }   // notes, or a broken vi line
     if (open) { cur.vi = (cur.vi ? cur.vi + '\n' : '') + mdUnline(line.trim()); cur.viLines++; }
     else cur.stray = true;
+  });
+  items.forEach((x) => {
+    if (x.vi === undefined && x.loose) { x.vi = x.loose; x.broken = true; }
+    delete x.loose;
   });
   return { id: idm ? idm[1] : null, items };
 }
@@ -392,9 +414,9 @@ function applyMarkdown(id, mdFile) {
   // A vi wrapped over several lines is joined with spaces (or kept on its lines when the original had line breaks).
   const proposed = parsed.items.map((p) => {
     const o = byKey.get(p.key);
-    let vi = p.vi === undefined && o ? o.vi : p.vi;
+    let vi = p.vi === undefined && o ? o.vi : p.vi;   // (a broken item keeps its loose text in vi, to show in .rejected.md)
     if (p.viLines > 1 && !(o && o.vi.indexOf('\n') >= 0)) vi = vi.replace(/\s*\n\s*/g, ' ');
-    return { key: p.key, vi: vi, en: p.en === undefined && o ? o.en : p.en, stray: p.stray };
+    return { key: p.key, vi: vi, en: p.en === undefined && o ? o.en : p.en, stray: p.stray, broken: p.broken, twoVi: p.twoVi };
   });
   const r = applyItems(id, origList, proposed);
   const out = path.join(dir, base + '.rejected.md');
