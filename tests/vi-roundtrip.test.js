@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { load, ROOT } = require('./helpers');
-const { scan, check, decode, encode } = require('../tools/vi-roundtrip');
+const { scan, check, decode, encode, maths, units } = require('../tools/vi-roundtrip');
 
 test('check accepts a rewrite that preserves the number, unit, bold text and English', () => {
   const orig = { vi: 'Con vẽ **đoạn thẳng** dài 3 cm.', en: 'Draw a **line segment** 3 cm long.', maxWords: 7, svg: false };
@@ -150,7 +150,7 @@ test('markdown: tolerates a code fence, bullets and bold field labels, keeps ** 
   const answer = [
     '```markdown', '# Sửa tiếng Việt · x', '<!-- vi-roundtrip id=semester:science7 · đừng xoá dòng này -->',
     'Luật: vi: không phải một mục', '---', '### `semester-review.js#7`', '- where: intro[1]', '- **en:** Keep this.',
-    '- **vi:** **Quang hợp** là gì?   ', '### semester-review.js#8', '**vi**: Câu khác', 'vi: dòng vi thứ hai bị bỏ qua', '```'
+    '- **vi:** **Quang hợp** là gì?   ', '### semester-review.js#8', '**vi**: Câu khác', '```'
   ].join('\n');
   assert.deepEqual(parseMarkdown(answer), { id: 'semester:science7', items: [
     { key: 'semester-review.js#7', en: 'Keep this.', vi: '**Quang hợp** là gì?', viLines: 1 },
@@ -290,4 +290,137 @@ test('check refuses changed maths: names, relation and operation signs, minus si
     ['Cạnh AB đối diện với ∠C = 40°.', 'Cạnh AB nằm đối diện ∠C = 40°.']
   ];
   for (const [vi, next] of fine) assert.equal(C(vi, next), null, vi + ' -> ' + next);
+});
+
+/* ---------- Gemini drops the colon that joins two ideas (mock exams, months 3–5) ---------- */
+// The three lines Gemini desktop rewrote in exam-toan3-t3/t4 that apply-md refused as "đổi kí hiệu toán" (and one more it
+// still must refuse). docs/VIET-STYLE.md asks to avoid a colon joining two ideas, so Gemini drops it very often.
+const GEMINI_T3_5 = {
+  dropped: [
+    ['Số liền sau thì thêm 1: 99 999 + 1 = 100 000.', 'Số liền sau thì thêm 1, nên 99 999 + 1 = 100 000.'],                        // toan3-t3.js#41
+    ['Kim dài chỉ số 10 (50 phút): 8 giờ 50 phút.', 'Kim dài chỉ số 10 (50 phút), tức 8 giờ 50 phút.'],                                 // toan3-t4.js#16
+    ['Con lấy 19 − 10. Giờ buổi chiều, tối thì trừ 12: 19 − 12 = 7.', 'Con lấy 19 − 10 rồi. Đổi giờ buổi chiều, tối thì trừ 12, tức 19 − 12 = 7.']   // toan3-t4.js#22
+  ],
+  // toan3-t4.js#88: "=" and "−" written as words. That is a real change of maths signs, refused on purpose.
+  signsAsWords: ['Tiền trả lại = tiền đưa − giá tiền: 50 000 − 28 000 = 22 000 (đồng).', 'Tiền trả lại bằng tiền đưa trừ giá tiền: 50 000 − 28 000 = 22 000 (đồng).']
+};
+
+test('check accepts a dropped colon that joined two ideas (Gemini, mock exams months 3–5)', () => {
+  const C = (vi, next) => check({ vi, en: 'e', maxWords: 40, svg: false }, { vi: next, en: 'e' });
+  for (const [vi, next] of GEMINI_T3_5.dropped) assert.equal(C(vi, next), null, vi + ' -> ' + next);
+  assert.match(C(...GEMINI_T3_5.signsAsWords) || '', /đổi kí hiệu toán/);
+  // the prose colon is not a maths sign, the division colon is
+  assert.deepEqual(maths('Trừ 12: 19 − 12 = 7.'), ['−', '=']);
+  assert.deepEqual(maths('Con chia 12 : 3 = 4, tỉ lệ 3 : 4 = 3/4, lúc 14:00.'), [':', '=', ':', '=', '/', ':']);
+  assert.deepEqual(maths('v = s : t, 120 m : 40 s, 80° : 2, x⁵ : x²'), ['=', ':', ':', ':', ':']);
+});
+
+test('check still refuses a division colon that is changed or dropped', () => {
+  const C = (vi, next) => check({ vi, en: 'e', maxWords: 40, svg: false }, { vi: next, en: 'e' });
+  const refused = [
+    ['Con chia 12 : 3 = 4.', 'Con chia 12 cho 3 = 4.'],
+    ['Con chia 12 : 3 = 4.', 'Con chia 12 / 3 = 4.'],
+    ['Con chia 12 : 3 = 4.', 'Con chia 12: 3 = 4.'],               // now reads as prose: a sign is gone
+    ['Tỉ lệ 3 : 4 = 3/4.', 'Tỉ lệ 3 trên 4 = 3/4.'],
+    ['Mỗi khoảng là (36 000 − 30 000) : 6 = 1 000.', 'Mỗi khoảng là (36 000 − 30 000), chia 6 = 1 000.'],
+    ['Đồng hồ số ghi 14:00.', 'Đồng hồ số ghi 14 00.'],
+    ['Đếm thẻ: 3 thẻ.', 'Đếm thẻ 12 : 4 rồi 3 thẻ.'],                // a division sign added is refused too (and a number)
+    // operands that are lowercase letters, units, powers, degrees or ions (p7-speed, m7-proportion, m8-poly-ops, m7-angles, c7-molecules)
+    ['Công thức v = s : t.', 'Công thức v = s nhân t.'],
+    ['Công thức v = s : t.', 'Công thức v = s, t.'],
+    ['Tốc độ 120 m : 40 s = 3 m/s.', 'Tốc độ 120 m và 40 s = 3 m/s.'],
+    ['Tìm x, biết x : 2 = 5.', 'Tìm x, biết x chia 2 = 5.'],
+    ['Tỉ lệ thức a : b = c : d.', 'Tỉ lệ thức a: b = c: d.'],
+    ['Tỉ lệ thức a : b = c : d.', 'Tỉ lệ thức a : b = c, d.'],
+    ['Chia 8x³ : 4x = 2x².', 'Chia 8x³ cho 4x = 2x².'],
+    ['Góc 80° : 2 = 40°.', 'Góc 80° chia đôi = 40°.'],
+    ['Tỉ lệ Na⁺ : Cl⁻ = 1 : 1.', 'Tỉ lệ Na⁺ với Cl⁻ = 1 : 1.']
+  ];
+  for (const [vi, next] of refused) assert.match(C(vi, next) || '', /đổi (kí hiệu toán|số)/, vi + ' -> ' + next);
+  // rewording around a division that keeps it is fine
+  assert.equal(C('Công thức v = s : t.', 'Con nhớ công thức v = s : t.'), null);
+  assert.equal(C('Tốc độ 120 m : 40 s = 3 m/s.', 'Tốc độ là 120 m : 40 s = 3 m/s.'), null);
+});
+
+test('check: the old rules still run next to the colon fix', () => {
+  const orig = { vi: 'Con vẽ **đoạn thẳng** dài 3 cm, rồi đo lại lần 2: AB = 3 cm.', en: 'e', maxWords: 18, svg: false };
+  const C = (vi) => check(orig, { vi, en: 'e' });
+  assert.equal(C('Con vẽ **đoạn thẳng** dài 3 cm, rồi đo lại lần 2 thì AB = 3 cm.'), null, 'prose colon dropped');
+  const refused = [
+    ['đổi số', 'Con vẽ **đoạn thẳng** dài 4 cm, rồi đo lại lần 2 thì AB = 4 cm.'],
+    ['đổi đơn vị', 'Con vẽ **đoạn thẳng** dài 3 cm, rồi đo lại lần 2 thì AB = 3 dm.'],
+    ['đổi phần \\*\\*đậm\\*\\*', 'Con vẽ đoạn thẳng dài 3 cm, rồi đo lại lần 2 thì AB = 3 cm.'],
+    ['đổi kí hiệu toán', 'Con vẽ **đoạn thẳng** dài 3 cm, rồi đo lại lần 2 thì AC = 3 cm.'],
+    ['đổi kí hiệu toán', 'Con vẽ **đoạn thẳng** dài 3 cm, rồi đo lại lần 2 thì AB < 3 cm.'],
+    ['quá 18 từ', 'Con hãy vẽ một **đoạn thẳng** dài 3 cm, rồi con đo lại thật kĩ lần 2 thì thấy AB = 3 cm.'],
+    ['bỏ bớt ý', '**đoạn thẳng** 3 cm, 2 AB = 3 cm.'],
+    ['vi rỗng', ' '],
+    ['đổi en', null]
+  ];
+  for (const [why, vi] of refused) assert.match((vi === null ? check(orig, { vi: orig.vi + ' ', en: 'x' }) : C(vi)) || '', new RegExp(why), why);
+  // vi on several lines (Gemini wrapped it) is checked as a whole: dropping the joining colon there is fine too
+  assert.equal(C('Con vẽ **đoạn thẳng** dài 3 cm,\nrồi đo lại lần 2 thì AB = 3 cm.'), null);
+  // a word unit at the start of a sentence counts the same as in the middle ("Giờ" = "giờ"); symbols keep their case
+  assert.deepEqual(units('Giờ buổi chiều trừ 12 giờ.'), ['giờ', 'giờ']);
+  assert.deepEqual(units('Lực 5 N kéo vật 2 m.'), ['N', 'm']);
+});
+
+test('markdown: a broken vi: field line is flagged, not silently skipped', () => {
+  const md = ['### a.js#1', 'en: One.', 'vi Câu một mất dấu hai chấm.', '---',
+    '### a.js#2', 'en: Two.', '- **vi** - Câu hai sai nhãn.', '---',
+    '### a.js#3', 'en: Three.', 'Câu ba không còn nhãn vi.', '---',
+    '### a.js#4', 'en: Four.', '---',
+    '### a.js#5', 'where: x', 'Ghi chú của Gemini.', 'vi: Câu năm vẫn đúng.'].join('\n');
+  const items = parseMarkdown(md).items;
+  assert.deepEqual(items.slice(0, 3).map((x) => [x.vi, x.broken]), [
+    ['vi Câu một mất dấu hai chấm.', true], ['- **vi** - Câu hai sai nhãn.', true], ['Câu ba không còn nhãn vi.', true]]);
+  assert.deepEqual(items[3], { key: 'a.js#4', en: 'Four.' }, 'no vi line and nothing else: left unchanged as before');
+  assert.deepEqual(items[4], { key: 'a.js#5', vi: 'Câu năm vẫn đúng.', viLines: 1 }, 'a note before a good vi line is still ignored');
+});
+
+test('markdown: two vi: lines in one item (two versions) are flagged, never one picked silently', () => {
+  const items = parseMarkdown(['### a.js#1', 'en: One.', 'vi: Bản một.', 'vi: Bản hai.', '---', '### a.js#2', '- **vi:** Câu hai.'].join('\n')).items;
+  assert.equal(items[0].vi, 'Bản một.');
+  assert.equal(items[0].twoVi, true);
+  assert.ok(!items[1].twoVi);
+});
+
+test('apply-md on a mock exam: a dropped joining colon is accepted; division, broken vi line, two vi lines, wrong key, too long are refused', (t) => {
+  const { dir, run, outside } = sandbox(t);
+  const out = outside();
+  run('export-md', 'exam:toan3-t3', out);
+  const mdFile = path.join(out, 'exam-toan3-t3.md');
+  let md = fs.readFileSync(mdFile, 'utf8');
+  const keyOf = (vi) => { const m = md.match(new RegExp('### (\\S+)\\n(?:(?!### )[\\s\\S])*?\\nvi: ' + vi.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\n')); assert.ok(m, vi); return m[1]; };
+  const swap = (from, to) => { assert.ok(md.includes(from), from); md = md.replace(from, to); };
+  const colon = 'Đúng rồi. Tuần 2: 12 500 + 2 300 = 14 800. Cả hai tuần: 12 500 + 14 800 = 27 300.';
+  const colonFixed = 'Đúng rồi. Tuần 2 có 12 500 + 2 300 = 14 800. Cả hai tuần có 12 500 + 14 800 = 27 300.';
+  const division = 'Mỗi khoảng là (36 000 − 30 000) : 6 = 1 000. Mũi tên cách 30 000 bốn khoảng, nên chỉ 34 000.';
+  const broken = 'Các thẻ số trong hình tạo thành số nào?';
+  const wrongKey = 'Con đổi chỗ hàng chục và hàng đơn vị. Có 5 thẻ 1 nên hàng đơn vị là 5, còn hàng chục là 0.';
+  const tooLong = 'Ba thẻ 10 000, bốn thẻ 1 000, hai thẻ 100 và năm thẻ 1.';
+  const twoVi = 'Con quên viết số 0 ở hàng chục. Không có thẻ 10 nào thì hàng chục vẫn phải ghi 0, số có đủ năm chữ số.';
+  const keys = [colon, division, broken, wrongKey, tooLong, twoVi].map(keyOf);
+  swap('vi: ' + colon + '\n', 'vi: Đúng rồi. Tuần 2 có 12 500 + 2 300 = 14 800.\nCả hai tuần có 12 500 + 14 800 = 27 300.\n');   // wrapped, as Gemini does
+  swap('vi: ' + division + '\n', 'vi: Mỗi khoảng là (36 000 − 30 000) chia 6 = 1 000. Mũi tên cách 30 000 bốn khoảng, nên chỉ 34 000.\n');
+  swap('vi: ' + broken + '\n', 'vi Các thẻ số trong hình ghép thành số nào?\n');
+  swap('### ' + keys[3] + '\n', '### toan3-t3-sua.js#' + keys[3].split('#')[1] + '\n');
+  swap('vi: ' + tooLong + '\n', 'vi: Con thấy có ba thẻ 10 000, có bốn thẻ 1 000, lại có hai thẻ 100 và cuối cùng là năm thẻ 1 nữa đó con, nhìn kĩ nhé.\n');
+  swap('vi: ' + twoVi + '\n', 'vi: ' + twoVi + '\nvi: Con quên ghi số 0 ở hàng chục. Không có thẻ 10 thì hàng chục vẫn ghi 0, đủ năm chữ số.\n');
+  fs.writeFileSync(path.join(out, 'exam-toan3-t3-da-sua.md'), '```markdown\n' + md + '```\n');
+
+  const log = run('apply-md', path.join(out, 'exam-toan3-t3-da-sua.md'));
+  assert.match(log, /accepted 1, unchanged \d+, rejected 5/);
+  assert.match(log, new RegExp('missing from the answer \\(kept\\) 1: ' + keys[3].replace('.', '\\.')));
+  const src = fs.readFileSync(path.join(dir, 'exams', 'toan3-t3.js'), 'utf8');
+  assert.ok(src.includes("'" + colonFixed + "'"), 'the line without the joining colon is written');
+  for (const old of [division, broken, wrongKey, tooLong]) assert.ok(src.includes("'" + old + "'"), 'refused line keeps the old text: ' + old);
+  const rejected = fs.readFileSync(path.join(out, 'exam-toan3-t3.rejected.md'), 'utf8');
+  const reasons = Object.fromEntries(parseMarkdown(rejected).items.map((x) => [x.key, (rejected.split('### ' + x.key + '\n')[1].match(/lý do bị từ chối: (.*)/) || [])[1]]));
+  assert.match(reasons[keys[1]], /^đổi kí hiệu toán: \[− : =\] -> \[− =\]/);
+  assert.match(reasons[keys[2]], /không thấy dòng "vi:"/);
+  assert.match(reasons['toan3-t3-sua.js#' + keys[3].split('#')[1]], /key lạ/);
+  assert.match(reasons[keys[4]], /^quá \d+ từ/);
+  assert.match(reasons[keys[5]], /hai dòng "vi:"/);
+  assert.ok(!rejected.includes('undefined'), 'an unknown key is written with blank where/maxWords, not "undefined"');
 });
