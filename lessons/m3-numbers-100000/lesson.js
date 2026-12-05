@@ -234,7 +234,7 @@
           { id: 'trade', auto: true, text: q('Chọn cột nghìn, thêm đến 10 thẻ 1 000. Rồi bấm “Đổi 10 thẻ 1 000 lấy 1 thẻ 10 000”. Số có đổi không?', 'Choose the thousands column and add cards up to ten 1 000 cards. Then trade them for one 10 000 card. Does the number change?') },
           { id: 'build-30050', auto: true, text: q('Xếp thẻ để được số 30 050. Những phòng nào ghi 0? Đọc số ra sao?', 'Build the number 30 050. Which rooms show 0? How is it read?') },
           { id: 'hundred-thousand', auto: true, text: q('Bấm “99 999” rồi thêm 1 thẻ 1. Đổi liền mấy lần để được 100 000?', 'Press “99 999”, then add one 1 card. How many trades in a row until you reach 100 000?') },
-          { id: 'compare', auto: true, text: q('Ở chế độ “So sánh”, chọn hai số rồi bấm “So hàng tiếp” đến khi có dấu.', 'In “Compare”, pick two numbers and press “Next place” until the sign appears.') },
+          { id: 'compare', auto: true, text: q('Ở chế độ “So sánh”, chọn hai số rồi bấm “So hàng tiếp” đến khi hiện dấu so sánh.', 'In “Compare”, pick two numbers and press “Next place” until the sign appears.') },
           { id: 'round-46700', auto: true, text: q('Ở chế độ “Làm tròn”, chọn 46 700 và “Đến hàng chục nghìn”, rồi bấm “Làm tròn”. Được số nào?', 'In “Rounding”, pick 46 700 and “To the nearest ten thousand”, then press “Round it”. What do you get?') }
         ]
       },
@@ -381,7 +381,7 @@
             prompt: q('Trong số 46 135, chữ số 6 có giá trị bao nhiêu?', 'In 46 135, what is the digit 6 worth?'),
             answer: 6000, tolerance: 0,
             commonErrors: [
-              { value: 6, feedback: q('Con chỉ ghi chữ số. Số 6 đứng ở hàng nghìn nên có giá trị 6 000.', 'You wrote the digit only. The 6 is in the thousands, so it is worth 6 000.') },
+              { value: 6, feedback: q('Con mới ghi chữ số, chưa ghi giá trị. Số 6 đứng ở hàng nghìn nên có giá trị 6 000.', 'You wrote the digit only. The 6 is in the thousands, so it is worth 6 000.') },
               { value: 60000, feedback: q('Hàng chục nghìn là chữ số 4. Chữ số 6 ở hàng nghìn.', 'The ten thousands digit is 4. The 6 is in the thousands.') },
               { value: 600, feedback: q('Hàng trăm là chữ số 1. Đếm lại từ phải: đơn vị 5, chục 3, trăm 1, nghìn 6.', 'The hundreds digit is 1. Count from the right: ones 5, tens 3, hundreds 1, thousands 6.') }
             ],
@@ -515,7 +515,7 @@
               { value: 40000, feedback: q('40 000 là làm tròn đến hàng chục nghìn. Hàng nghìn thì 38 460 nằm giữa 38 000 và 39 000.', '40 000 is rounding to ten thousands. For thousands, 38 460 is between 38 000 and 39 000.') }
             ],
             wrongFeedback: q('38 460 nằm giữa 38 000 và 39 000. Con nhìn chữ số hàng trăm.', '38 460 is between 38 000 and 39 000. Look at the hundreds digit.'),
-            explain: q('Hàng trăm là 4, bé hơn 5, nên làm tròn xuống: khoảng 38 000 người.', 'The hundreds digit is 4, less than 5, so round down: about 38 000 people.') },
+            explain: q('Hàng trăm là 4, bé hơn 5, nên làm tròn xuống thành khoảng 38 000 người.', 'The hundreds digit is 4, less than 5, so round down: about 38 000 people.') },
 
           { id: 'a-library', type: 'numeric', kind: 'real-world',
             prompt: q('Thư viện thành phố có 65 200 cuốn sách. Làm tròn đến hàng chục nghìn thì khoảng bao nhiêu cuốn?', 'The city library has 65 200 books. Rounded to the nearest ten thousand, about how many is that?'),
@@ -526,7 +526,7 @@
               { value: 65000, feedback: q('65 000 là làm tròn đến hàng nghìn. Câu này hỏi hàng chục nghìn.', '65 000 is rounding to the nearest thousand. This asks for ten thousands.') }
             ],
             wrongFeedback: q('65 200 nằm giữa 60 000 và 70 000. Con nhìn chữ số hàng nghìn.', '65 200 is between 60 000 and 70 000. Look at the thousands digit.'),
-            explain: q('Hàng nghìn là 5 nên làm tròn lên: khoảng 70 000 cuốn sách.', 'The thousands digit is 5, so round up: about 70 000 books.') }
+            explain: q('Hàng nghìn là 5 nên làm tròn lên thành khoảng 70 000 cuốn sách.', 'The thousands digit is 5, so round up: about 70 000 books.') }
         ],
         mission: q('Con tìm 2 số có năm chữ số (trên báo, hoá đơn, đồng hồ công tơ điện). Đọc to cho bố mẹ nghe, rồi làm tròn đến hàng nghìn.', 'Find 2 five-digit numbers (in a newspaper, on a bill, on the electricity meter). Read them aloud to your parents, then round to the nearest thousand.')
       },

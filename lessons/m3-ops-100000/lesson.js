@@ -148,7 +148,7 @@
           { text: q('37 650 kg', '37 650 kg') }
         ],
         answer: 1,
-        reveal: q('Còn 27 650 kg. Minh thấy 0 không trừ được 5 nên lấy 5 − 0, như thế là sai.\nPhải lấy 10 − 5 = 5 rồi nhớ 1. Thử lại: 27 650 + 12 350 = 40 000.', 'There are 27 650 kg left. Minh saw 0 minus 5 and did 5 − 0 instead, which is wrong.\nTake 10 − 5 = 5 and carry 1. Check: 27 650 + 12 350 = 40 000.')
+        reveal: q('Còn 27 650 kg. Minh thấy 0 không trừ được 5 nên lấy 5 − 0, như thế là sai.\nPhải lấy 10 − 5 = 5 rồi nhớ 1. Thử lại thấy 27 650 + 12 350 = 40 000.', 'There are 27 650 kg left. Minh saw 0 minus 5 and did 5 − 0 instead, which is wrong.\nTake 10 − 5 = 5 and carry 1. Check: 27 650 + 12 350 = 40 000.')
       },
 
       explore: {
@@ -168,15 +168,15 @@
           { type: 'text', text: q('Số có năm chữ số cũng đặt thẳng cột, tính từ phải sang trái như số có bốn chữ số.', 'Five-digit numbers also line up by place, and we work from right to left, as with four digits.') },
           { type: 'chain', title: q('Cộng có nhớ: 47 386 + 25 748', 'Adding with carries: 47 386 + 25 748'), items: [
             { svg: picAlign, alt: q('47 386 + 25 748 đặt thẳng cột, năm cột màu: chục nghìn, nghìn, trăm, chục, đơn vị.', '47 386 + 25 748 in columns, five coloured places: ten thousands, thousands, hundreds, tens, ones.'),
-              text: q('Đặt thẳng cột: đơn vị thẳng đơn vị, chục thẳng chục.', 'Line up: ones under ones, tens under tens.') },
+              text: q('Đặt thẳng cột, đơn vị thẳng đơn vị, chục thẳng chục.', 'Line up: ones under ones, tens under tens.') },
             { svg: picAddOnes, alt: q('Hàng đơn vị: 6 + 8 = 14, viết 4, nhớ 1 màu đỏ trên hàng chục.', 'Ones: 6 + 8 = 14, write 4, a red carried 1 above the tens.'),
               text: q('6 + 8 = 14, viết 4, nhớ 1 sang hàng chục.', '6 + 8 = 14: write 4, carry 1 to the tens.') },
             { svg: picAddTens, alt: q('Hàng chục: 8 + 4 = 12, thêm 1 bằng 13, viết 3, nhớ 1.', 'Tens: 8 + 4 = 12, plus 1 is 13, write 3, carry 1.'),
               text: q('8 + 4 = 12, thêm 1 nhớ là 13, viết 3, nhớ 1.', '8 + 4 = 12, plus the carried 1 is 13: write 3, carry 1.') },
             { svg: picAddDone, alt: q('Phép cộng xong: 47 386 + 25 748 = 73 134, có bốn lần nhớ.', 'The finished sum: 47 386 + 25 748 = 73 134, with four carries.'),
               text: q('Làm tiếp như vậy, được 73 134.', 'Keep going the same way: 73 134.') },
-            { svg: picAddCheck, alt: q('Thử lại: 73 134 − 25 748 = 47 386, đúng bằng số hạng thứ nhất.', 'Check: 73 134 − 25 748 = 47 386, the first number again.'),
-              text: q('Thử lại: 73 134 − 25 748 = 47 386. Đúng!', 'Check: 73 134 − 25 748 = 47 386. Right!') }
+            { svg: picAddCheck, alt: q('Thử lại thấy 73 134 − 25 748 = 47 386, đúng bằng số hạng thứ nhất.', 'Check: 73 134 − 25 748 = 47 386, the first number again.'),
+              text: q('Thử lại thấy 73 134 − 25 748 = 47 386. Đúng!', 'Check: 73 134 − 25 748 = 47 386. Right!') }
           ] },
           { type: 'check', question: { id: 'c-carry', type: 'mcq',
             prompt: q('38 527 + 24 365 = ?', '38 527 + 24 365 = ?'),
@@ -203,8 +203,8 @@
               text: q('3 thêm 1 bằng 4. Lấy 10 − 4 = 6, lại nhớ 1.', '3 plus 1 is 4. Take 10 − 4 = 6, carry 1 again.') },
             { svg: picSubDone, alt: q('Phép trừ xong: 50 000 − 18 735 = 31 265.', 'The finished subtraction: 50 000 − 18 735 = 31 265.'),
               text: q('Hàng nào cũng làm vậy, được 31 265.', 'Every place works the same way: 31 265.') },
-            { svg: picSubCheck, alt: q('Thử lại: 31 265 + 18 735 = 50 000, đúng bằng số bị trừ.', 'Check: 31 265 + 18 735 = 50 000, the number we started with.'),
-              text: q('Thử lại: 31 265 + 18 735 = 50 000. Đúng!', 'Check: 31 265 + 18 735 = 50 000. Right!') }
+            { svg: picSubCheck, alt: q('Thử lại thấy 31 265 + 18 735 = 50 000, đúng bằng số bị trừ.', 'Check: 31 265 + 18 735 = 50 000, the number we started with.'),
+              text: q('Thử lại thấy 31 265 + 18 735 = 50 000. Đúng!', 'Check: 31 265 + 18 735 = 50 000. Right!') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“0 không trừ được 5 thì lấy 5 − 0.”** Sai. Đổi chỗ là sai phép tính. Lấy 10 − 5 = 5, rồi nhớ 1 sang hàng bên trái.', '**“0 minus 5 does not work, so do 5 − 0.”** No. Swapping changes the sum. Take 10 − 5 = 5, then carry 1 to the left.') },
           { type: 'check', question: { id: 'c-zero', type: 'mcq',
@@ -214,7 +214,7 @@
               opt('54 672', 'Con lấy chữ số dưới trừ số 0 ở trên. 0 không trừ được 2 thì lấy 10 − 2 = 8, nhớ 1.', 'You took the top 0 from the bottom digit. 0 minus 2 does not work: take 10 − 2 = 8, carry 1.'),
               opt('56 438', 'Con có lấy 10 trừ nhưng quên nhớ 1 sang hàng bên trái. Hàng chục phải là 10 − 8.', 'You took 10 each time but never carried 1 on. The tens should be 10 − 8.')
             ],
-            explain: q('Gặp chữ số 0 ở trên: lấy 10 trừ, rồi nhớ 1 cộng vào chữ số dưới của hàng bên trái.', 'A 0 on top: take 10 minus, then add the carried 1 to the next digit below.') } },
+            explain: q('Gặp chữ số 0 ở trên thì lấy 10 trừ, rồi nhớ 1 cộng vào chữ số dưới của hàng bên trái.', 'A 0 on top: take 10 minus, then add the carried 1 to the next digit below.') } },
           { type: 'chain', title: q('Tính nhẩm số tròn nghìn', 'Mental maths with round thousands'), items: [
             { svg: picMentalAdd, alt: q('3 thẻ 10 000 và 6 thẻ 1 000, thêm 8 thẻ 1 000. 36 000 + 8 000 = 44 000.', '3 cards of 10 000 and 6 of 1 000, plus 8 more of 1 000. 36 000 + 8 000 = 44 000.'),
               text: q('36 nghìn + 8 nghìn = 44 nghìn, viết 44 000.', '36 thousand + 8 thousand = 44 thousand: 44 000.') },
@@ -239,7 +239,7 @@
             { svg: picBarPart, alt: q('Cả đoạn 60 000 gồm ngày đầu 35 000 và ngày sau có dấu hỏi.', 'The whole bar 60 000 is day 1, 35 000, and day 2 with a question mark.'),
               text: q('Biết cả đoạn và một phần, tìm phần kia: phép trừ.', 'Know the whole and one part, find the other: subtract.') },
             { svg: picBarMissing, alt: q('Cả đoạn 30 000 gồm phần nhập thêm 12 400 và phần lúc đầu có dấu hỏi.', 'The whole bar 30 000 is the 12 400 that arrived and the part at first, with a question mark.'),
-              text: q('? + 12 400 = 30 000: lấy 30 000 − 12 400.', '? + 12 400 = 30 000: work out 30 000 − 12 400.') }
+              text: q('? + 12 400 = 30 000 nên lấy 30 000 − 12 400.', '? + 12 400 = 30 000: work out 30 000 − 12 400.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Thấy chữ ‘nhiều hơn’ là làm phép cộng.”** Sai. Tổ A trồng 30 000 cây, nhiều hơn tổ B 8 000 cây. Vậy tổ B ít hơn: 30 000 − 8 000.', '**“‘More than’ always means add.”** No. Team A plants 30 000 trees, 8 000 more than team B. So team B has fewer: 30 000 − 8 000.') },
           { type: 'check', question: { id: 'c-story', type: 'mcq',
@@ -282,7 +282,7 @@
               { value: 56242, feedback: q('Con quên nhớ 1 vào hàng chục nghìn. 9 + 6 + 1 = 16, nhớ 1, nên hàng chục nghìn là 2 + 3 + 1 = 6.', 'You forgot the last carry. 9 + 6 + 1 = 16, carry 1, so the ten thousands are 2 + 3 + 1 = 6.') }
             ],
             wrongFeedback: q('Cộng từ hàng đơn vị. Hàng nào được 10 trở lên thì nhớ 1 sang hàng bên trái.', 'Start at the ones. Any place with 10 or more carries 1 to the left.'),
-            explain: q('29 458 + 36 784 = 66 242, có bốn lần nhớ. Thử lại: 66 242 − 36 784 = 29 458.', '29 458 + 36 784 = 66 242, with four carries. Check: 66 242 − 36 784 = 29 458.') },
+            explain: q('29 458 + 36 784 = 66 242, có bốn lần nhớ. Thử lại thấy 66 242 − 36 784 = 29 458.', '29 458 + 36 784 = 66 242, with four carries. Check: 66 242 − 36 784 = 29 458.') },
 
           { id: 'p-add-error', type: 'mcq', kind: 'find-error',
             figure: { svg: card(T(46, 40, 'Lan', 'Lan', { size: 24, weight: 800, fill: '#be185d' }) + calc('+', 56789, 27456, { cx: 222, y: 12, wrong: M.addNoCarry(56789, 27456) }), 214),
@@ -305,7 +305,7 @@
               { value: 42655, feedback: q('Con quên lần nhớ cuối. Hàng chục nghìn: 2 thêm 1 bằng 3, rồi 6 − 3 = 3.', 'You forgot the last carry. Ten thousands: 2 plus 1 is 3, then 6 − 3 = 3.') }
             ],
             wrongFeedback: q('Bắt đầu ở hàng đơn vị. Gặp 0 ở trên thì lấy 10 trừ và nhớ 1.', 'Start at the ones. A 0 on top: take 10 minus, and carry 1.'),
-            explain: q('60 000 − 27 345 = 32 655. Thử lại: 32 655 + 27 345 = 60 000.', '60 000 − 27 345 = 32 655. Check: 32 655 + 27 345 = 60 000.') },
+            explain: q('60 000 − 27 345 = 32 655. Thử lại thấy 32 655 + 27 345 = 60 000.', '60 000 − 27 345 = 32 655. Check: 32 655 + 27 345 = 60 000.') },
 
           { id: 'p-sub-error', type: 'mcq', kind: 'find-error',
             prompt: q('Hà tính 40 200 − 15 860 = 35 660. Hà sai ở đâu?', 'Ha works out 40 200 − 15 860 = 35 660. What went wrong?'),
@@ -411,8 +411,8 @@
               { value: M.subNoCarry(50000, 23640), feedback: q('Con lấy 10 trừ nhưng quên nhớ 1 sang hàng bên trái.', 'You took 10 but never carried 1 to the left.') },
               { value: 73640, feedback: q('Con làm phép cộng. Bán đi rồi thì số vé còn lại phải ít hơn 50 000.', 'You added. Tickets sold are gone, so fewer than 50 000 are left.') }
             ],
-            wrongFeedback: q('Còn lại thì làm phép trừ: 50 000 − 23 640. Gặp 0 ở trên thì lấy 10 trừ, nhớ 1.', 'Left over means subtract: 50 000 − 23 640. A 0 on top: take 10 minus, carry 1.'),
-            explain: q('50 000 − 23 640 = 26 360 (vé). Thử lại: 26 360 + 23 640 = 50 000.', '50 000 − 23 640 = 26 360 tickets. Check: 26 360 + 23 640 = 50 000.') },
+            wrongFeedback: q('Tìm phần còn lại thì làm phép trừ 50 000 − 23 640. Gặp 0 ở trên thì lấy 10 trừ, nhớ 1.', 'Left over means subtract: 50 000 − 23 640. A 0 on top: take 10 minus, carry 1.'),
+            explain: q('50 000 − 23 640 = 26 360 (vé). Thử lại thấy 26 360 + 23 640 = 50 000.', '50 000 − 23 640 = 26 360 tickets. Check: 26 360 + 23 640 = 50 000.') },
 
           { id: 'a-two-step', type: 'numeric', kind: 'real-world',
             prompt: q('Tuần 1 cửa hàng bán 23 500 kg gạo. Tuần 2 bán ít hơn tuần 1 là 4 800 kg. Cả hai tuần bán bao nhiêu ki-lô-gam gạo?', 'In week 1 a shop sells 23 500 kg of rice. Week 2 sells 4 800 kg less. How much rice in both weeks?'),
@@ -436,7 +436,7 @@
               { value: M.subNoCarry(30000, 12400), feedback: q('Con lấy 10 trừ nhưng quên nhớ 1 sang hàng bên trái.', 'You took 10 but never carried 1 to the left.') }
             ],
             wrongFeedback: q('Lúc đầu + 12 400 = 30 000. Muốn tìm số hạng chưa biết, lấy tổng trừ số hạng kia.', 'At first + 12 400 = 30 000. To find a missing addend, take the other addend from the total.'),
-            explain: q('? + 12 400 = 30 000, nên lúc đầu có 30 000 − 12 400 = 17 600 (bao). Thử lại: 17 600 + 12 400 = 30 000.', '? + 12 400 = 30 000, so at first there were 30 000 − 12 400 = 17 600 sacks. Check: 17 600 + 12 400 = 30 000.') },
+            explain: q('? + 12 400 = 30 000, nên lúc đầu có 30 000 − 12 400 = 17 600 (bao). Thử lại thấy 17 600 + 12 400 = 30 000.', '? + 12 400 = 30 000, so at first there were 30 000 − 12 400 = 17 600 sacks. Check: 17 600 + 12 400 = 30 000.') },
 
           { id: 'a-check', type: 'mcq', kind: 'real-world',
             prompt: q('Mẹ tính 52 380 − 17 640 = 34 740. Con thử lại thế nào?', 'Mum works out 52 380 − 17 640 = 34 740. How do you check it?'),
@@ -445,7 +445,7 @@
               opt('52 380 + 17 640', 'Cộng hai số này thì được một số lớn hơn, không cho biết phép trừ đúng hay sai.', 'Adding these gives a bigger number; it does not check the subtraction.'),
               opt('34 740 − 17 640', 'Phép trừ thì thử lại bằng phép cộng, không trừ thêm lần nữa.', 'Check a subtraction with an addition, not another subtraction.')
             ],
-            explain: q('Thử lại phép trừ: lấy hiệu cộng số trừ, được số bị trừ là đúng.', 'To check a subtraction: difference + number taken away = starting number.') }
+            explain: q('Thử lại phép trừ bằng cách lấy hiệu cộng số trừ, được số bị trừ là đúng.', 'To check a subtraction: difference + number taken away = starting number.') }
         ],
         mission: q('Con nhờ bố mẹ đọc hai số có năm chữ số (trên hoá đơn, công tơ điện). Con cộng hoặc trừ ra giấy, rồi thử lại.', 'Ask your parents to read you two five-digit numbers (from a bill or the electricity meter). Add or subtract them on paper, then check.')
       },
@@ -463,7 +463,7 @@
           { id: 'align', front: q('Đặt 52 345 + 4 120 thế nào cho đúng?', 'How do you line up 52 345 + 4 120?'),
             back: q('Thẳng hàng đơn vị: số 0 của 4 120 nằm dưới số 5. Tổng là 56 465.', 'Line up the ones: the 0 of 4 120 goes under the 5. The sum is 56 465.') },
           { id: 'check-sub', front: q('Thử lại phép trừ 50 000 − 18 735 = 31 265 thế nào?', 'How do you check 50 000 − 18 735 = 31 265?'),
-            back: q('Cộng hiệu với số trừ: 31 265 + 18 735 = 50 000, bằng số bị trừ là đúng.', 'Add the difference and the number taken away: 31 265 + 18 735 = 50 000. Right!') },
+            back: q('Cộng hiệu với số trừ, ta có 31 265 + 18 735 = 50 000, bằng số bị trừ là đúng.', 'Add the difference and the number taken away: 31 265 + 18 735 = 50 000. Right!') },
           { id: 'missing-addend', front: q('? + 12 400 = 30 000. Tìm dấu ? thế nào?', '? + 12 400 = 30 000. How do you find the question mark?'),
             back: q('Lấy tổng trừ số hạng đã biết: 30 000 − 12 400 = 17 600.', 'Take the known addend from the total: 30 000 − 12 400 = 17 600.'),
             figure: { svg: picBarMissing, alt: q('Cả đoạn 30 000, phần đã biết 12 400, phần còn lại có dấu hỏi.', 'The whole bar 30 000, the known part 12 400, the other part a question mark.') } },
