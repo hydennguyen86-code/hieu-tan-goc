@@ -171,7 +171,7 @@ Lớp CSS dùng lại trong widget: `.wk-controls .wk-group .wk-label .wk-seg .w
 
 - Token ở đầu `css/app.css`: nền kem `--bg`, chữ `--ink`, xanh chính `--primary`, đúng `--ok`, sai `--no`. Màu môn: Lý xanh dương `#2563eb`, Hoá xanh ngọc `#0d9488`, Toán tím `#7c3aed`, TN&XH xanh lá `#3f8f29` (trong bài dùng `var(--subj)`/`var(--subj-soft)`).
 - Cỡ chữ gốc 18px (lớp 3: 20px). Vùng bấm ≥44px. Bo góc 16px. Font hệ thống (không tải font).
-- Hình: SVG tự vẽ, `viewBox` rộng 640–760; chữ trong SVG ≥ 13 đơn vị (≥15 với nhãn chính); nét ≥ 2.5; không dựa chỉ vào màu (thêm nhãn/hình dạng). Quy ước mũi tên lực: lực tác dụng xanh `#2563eb`, lực cản/ma sát đỏ `#dc2626`, hướng chuyển động xanh lá.
+- Hình: SVG tự vẽ, `viewBox` rộng 640–760; cỡ chữ trong SVG theo `AGENTS.md` mục "Chữ trong hình quá nhỏ" (chữ thật trên điện thoại ≥ 14px; khung 400: lớp 3–5 ≥ 22, lớp 6–9 ≥ 18; widget khung 640 ≥ 30); nét ≥ 2.5; không dựa chỉ vào màu (thêm nhãn/hình dạng). Quy ước mũi tên lực: lực tác dụng xanh `#2563eb`, lực cản/ma sát đỏ `#dc2626`, hướng chuyển động xanh lá.
 - Không emoji trong nội dung (hiển thị khác nhau giữa máy) — vẽ SVG. Không ảnh bitmap, không nhân vật có bản quyền.
 - Không cuộn ngang ở 1280×800 và 390×844. Widget phải co theo bề rộng `host`.
 - Không gọi mạng ngoài PhET (iframe theo yêu cầu của bé) và link YouTube.

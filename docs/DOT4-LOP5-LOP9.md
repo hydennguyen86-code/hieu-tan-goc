@@ -1,5 +1,10 @@
 # Đợt 4: lớp 5 và lớp 9, đặc tả giao việc (Opus, 04/12/2026)
 
+> **Cập nhật 05/12/2026.** Tệp này ghi lại đặc tả lúc giao việc; các bài đã viết xong. Ba điểm đã khác:
+> - Cỡ chữ trong hình lớp 9: mốc ≥ 16 ở §1.1 quá nhỏ (chỉ ra khoảng 13px trên điện thoại). Mốc mới là ≥ 18 trong khung 400, widget khung 640 ≥ 30 (`AGENTS.md`, mục "Chữ trong hình quá nhỏ"). Bốn bài lớp 9 chưa được nâng cỡ chữ.
+> - Khoá `khtn9` đã tách thành `vatly9` (và các khoá Hoá, Sinh khi có bài), xem PR #15.
+> - Đường dẫn `scratchpad/books/txt/…` ở §1.3 là thư mục tạm của một phiên cũ, nay không còn.
+
 Nhánh: `lop5-lop9-dot4` (tách từ `sinh-lop7-lop8`). Lớp 5 và lớp 9 lần đầu có bài. Khoá học mới trong `js/courses.js`: `toan5`, `khoahoc5` (môn `natsci`), `toan9`, `khtn9`.
 
 **Phân vai, luật chung, quy trình kiểm trước khi báo:** giống `docs/DOT1-LOP4-LOP8.md` §1–§3, cộng các bổ sung ở `docs/DOT2-LOP4-LOP8.md` §1. Đọc cả hai trước. Phần dưới chỉ ghi những điều mới.
@@ -10,7 +15,7 @@ Dòng manifest, khoá học và tệp giữ chỗ đã có. Agent **thay toàn b
 
 1. **Hai mức tuổi:**
    - **Lớp 5** (10 tuổi) là bậc tiểu học: giới hạn chữ, cỡ chữ trong hình và giọng văn giống lớp 4. Chữ trong hình cỡ ≥ 22 trong khung 400 (tuyệt đối ≥ 18). Tiếng Anh mức A2.
-   - **Lớp 9** (14 tuổi): giới hạn chữ giống lớp 7–8, chữ trong hình ≥ 16. Tiếng Anh mức B1. Được dùng kí hiệu, công thức, lập luận nhiều bước, nhưng vẫn hình trước, chữ sau.
+   - **Lớp 9** (14 tuổi): giới hạn chữ giống lớp 7–8, chữ trong hình ≥ 16 (mốc cũ, nay là ≥ 18: xem ghi chú đầu tệp). Tiếng Anh mức B1. Được dùng kí hiệu, công thức, lập luận nhiều bước, nhưng vẫn hình trước, chữ sau.
 2. **Bài mẫu để đọc trước khi viết:**
    - Kiểu hình và widget: `lessons/m3-mul-div/`, `lessons/p7-friction/`.
    - Lớp 5 Toán: `lessons/m4-fractions/`, `lessons/m4-big-numbers/` (bảng hàng, `readVi`), `lessons/m3-perimeter-area/`.

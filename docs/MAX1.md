@@ -47,7 +47,7 @@ Chỉ khi bố mẹ bấm tổng hợp, máy chủ mới gửi số liệu bảy
 
 LaunchAgent chạy `serve-learning.py --family`. Hai file người dùng sửa bằng TextEdit, nằm trong `~/Smartlearn/`:
 
-- `MA-PIN.txt`: mỗi dòng `Tên | lớp | PIN` (lớp 3 hoặc 7; dòng `Bố mẹ | bố mẹ | PIN` cho bố mẹ). Thêm bạn học = thêm một dòng rồi lưu, không cần khởi động lại. Đổi PIN của ai thì các máy của người đó phải nhập lại. Xoá dòng thì người đó bị đăng xuất. Đổi tên một người được coi là người mới (tiến độ cũ vẫn giữ trên máy chủ theo tên cũ).
+- `MA-PIN.txt`: mỗi dòng `Tên | lớp | PIN` (lớp từ 3 đến 9; dòng `Bố mẹ | bố mẹ | PIN` cho bố mẹ). Thêm bạn học = thêm một dòng rồi lưu, không cần khởi động lại. Đổi PIN của ai thì các máy của người đó phải nhập lại. Xoá dòng thì người đó bị đăng xuất. Đổi tên một người được coi là người mới (tiến độ cũ vẫn giữ trên máy chủ theo tên cũ).
 - `API-KEY.txt`: dán key Claude (`sk-ant-…`) rồi lưu. Key chỉ nằm trên máy chủ; mọi lời gọi AI đi qua `/api/ai`, giới hạn 80 lượt/ngày.
 
 Mỗi máy nhập PIN của bé **một lần**; sau đó tiến độ tự đồng bộ. Trang Bố mẹ hỏi PIN bố mẹ mỗi lần vào và cho xem tiến độ của mọi bé (chỉ đọc). Sai PIN 5 lần thì khoá 15 phút. Dữ liệu máy chủ: `~/.config/hieu-tan-goc/` (`learners.json`, `sessions.json`, `gold-relay.json.progress`). Kali = `p7`, Soda = `p3`; bạn mới nhận mã `u1`, `u2`…
