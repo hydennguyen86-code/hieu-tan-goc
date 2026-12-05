@@ -367,7 +367,7 @@ test('length x 10, area x 100: the figure has a ruler of 10 dm and a square of 1
   const f = figures[0].svg;
   assert.equal(count(f, cls('seg-dm')), 10);
   assert.equal(count(f, cls('cell-dm2')), 100);
-  assert.match(figures[0].caption.vi, /Độ dài: nhân 10\. Diện tích: nhân 100\./);
+  assert.match(figures[0].caption.vi, /Độ dài thì nhân 10, còn diện tích thì nhân 100\./);
 });
 
 test('1 ha is a square of side 100 m: 100 squares of side 10 m, each 100 m², together 10 000 m²', () => {
@@ -432,7 +432,7 @@ test('the ladder has 6 rungs (km², ha, …, m², dm², cm²) and 5 "x 100" arro
   assert.equal(labels.length - 1, 5);
   assert.equal(m.RANK.m2 - m.RANK.ha, 2);
   assert.equal(m.RANK.cm2, 5);
-  assert.match(figures[1].caption.vi, /từ ha xuống m² là 2 bậc: × 10 000/);
+  assert.match(figures[1].caption.vi, /từ ha xuống m² đi 2 bậc, nhân 10 000/);
 });
 
 test('the field 300 m x 200 m is drawn as 3 x 2 = 6 squares of 100 m, and the picture has the right proportions', () => {
@@ -825,7 +825,7 @@ test('widget: zooming in goes 1 km² -> 1 ha -> 100 m² -> 1 m² -> 1 dm², and 
 test('widget: the messages at each level state the true facts (1 ha = 10 000 m², 1 m² = 100 dm², 1 km² = 1 000 000 m²)', () => {
   const w = mount();
   w.click('zoom-in');
-  assert.match(w.text('zoom-msg'), /Đây là 1 ha: hình vuông cạnh 100 m/);
+  assert.match(w.text('zoom-msg'), /Đây là 1 ha, tức hình vuông cạnh 100 m/);
   assert.match(w.text('zoom-msg'), /10 × 10 = 100 m²\. 100 ô × 100 m² = 10 000 m², nên 1 ha = 10 000 m²/);
   w.click('zoom-in');
   assert.match(w.text('zoom-msg'), /Hình vuông cạnh 10 m có 100 ô 1 m², tức là 100 m²/);

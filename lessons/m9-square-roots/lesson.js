@@ -294,12 +294,12 @@
           { type: 'text', text: { vi: 'Ở bước 2, diện tích 9 cho cạnh đúng bằng 3, còn diện tích 2 cho cạnh không phải số nguyên. Ta bắt đầu từ câu hỏi: số nào bình phương lên bằng 9?', en: 'In step 2, an area of 9 gave a side of exactly 3, but an area of 2 gave a side that is not a whole number. Start with the question: which number squared gives 9?' } },
           { type: 'chain', title: { vi: 'Từ hình vuông đến căn bậc hai', en: 'From a square to square roots' }, items: [
             { svg: pic9, alt: { vi: 'Hình vuông 3 × 3 ô, diện tích 9, cạnh 3. Bên cạnh: x · x = 9, x² = 9, x = 3.', en: 'A 3 × 3 square of 9 cells, side 3. Beside it: x · x = 9, x² = 9, x = 3.' },
-              text: { vi: 'Hình vuông diện tích 9 có cạnh 3, vì 3² = 9. Tìm cạnh tức là tìm số x có x² = 9.', en: 'A square of area 9 has side 3, because 3² = 9. Finding the side means finding x with x² = 9.' } },
+              text: { vi: 'Hình vuông diện tích 9 có cạnh 3, vì 3² = 9. Tìm cạnh tức là tìm số x sao cho x² = 9.', en: 'A square of area 9 has side 3, because 3² = 9. Finding the side means finding x with x² = 9.' } },
             { svg: picParab, alt: { vi: 'Đồ thị y = x². Hai điểm (−3; 9) và (3; 9) nằm trên cùng đường ngang y = 9: (−3)² = 9 và 3² = 9.', en: 'The graph of y = x². The points (−3, 9) and (3, 9) lie on the same horizontal line y = 9: (−3)² = 9 and 3² = 9.' },
-              text: { vi: '(−3)² cũng bằng 9. **Căn bậc hai** của a là số x có x² = a, nên 9 có hai căn: 3 và −3.', en: '(−3)² is also 9. A **square root** of a is a number x with x² = a, so 9 has two roots: 3 and −3.' } },
+              text: { vi: '(−3)² cũng bằng 9. **Căn bậc hai** của a là số x mà x² = a, nên 9 có hai căn 3 và −3.', en: '(−3)² is also 9. A **square root** of a is a number x with x² = a, so 9 has two roots: 3 and −3.' } },
             { svg: picLines, alt: { vi: 'Đồ thị y = x² và ba đường ngang: y = 4 cắt đồ thị tại hai điểm x = −2 và x = 2; y = 0 chạm tại một điểm; y = −3 không cắt.', en: 'The graph of y = x² and three horizontal lines: y = 4 meets it at x = −2 and x = 2; y = 0 touches it at one point; y = −3 never meets it.' },
               text: { vi: 'Số dương có hai căn bậc hai đối nhau. Số 0 chỉ có một là 0. Số âm thì không có căn nào.', en: 'A positive number has two opposite square roots. 0 has just one, 0 itself. A negative number has none.' } },
-            { svg: picNeg, alt: { vi: '√(−4) = −2 bị gạch đỏ, vì (−2)² = +4. Bình phương không bao giờ âm: x² ≥ 0.', en: '√(−4) = −2 crossed out in red, because (−2)² = +4. A square is never negative: x² ≥ 0.' },
+            { svg: picNeg, alt: { vi: '√(−4) = −2 bị gạch đỏ vì (−2)² = +4. Bình phương không bao giờ âm, luôn có x² ≥ 0.', en: '√(−4) = −2 crossed out in red, because (−2)² = +4. A square is never negative: x² ≥ 0.' },
               text: { vi: 'Viết √(−4) = −2 là sai, vì (−2)² = 4. Mọi bình phương đều không âm.', en: 'Writing √(−4) = −2 is wrong, because (−2)² = 4. Every square is non-negative.' } },
             { svg: picArith, alt: { vi: 'Trục số từ −4 đến 4: điểm 3 ghi √9 = 3, điểm −3 ghi −√9 = −3. Dưới cùng, √9 = ±3 bị gạch.', en: 'A number line from −4 to 4: the point 3 is √9 = 3, the point −3 is −√9 = −3. At the bottom, √9 = ±3 is crossed out.' },
               text: { vi: 'Kí hiệu √a chỉ căn không âm, gọi là **căn bậc hai số học** của a. Căn âm viết là −√a.', en: 'The sign √a means only the root that is not negative, the **principal square root** of a. The negative root is written −√a.' } }
@@ -310,13 +310,13 @@
               { text: { vi: 'Có hai căn bậc hai 4 và −4; √16 = 4', en: 'It has two square roots, 4 and −4; √16 = 4' }, correct: true, feedback: { vi: 'Đúng rồi. Vì 4² = (−4)² = 16 nên 16 có hai căn bậc hai, còn kí hiệu √16 chỉ lấy căn không âm là 4.', en: 'Right. 4² = (−4)² = 16, so 16 has two square roots, and the sign √16 takes only the non-negative one, 4.' } },
               { text: { vi: 'Có hai căn bậc hai 4 và −4; √16 = ±4', en: 'It has two square roots, 4 and −4; √16 = ±4' }, feedback: { vi: 'Nửa đầu đúng, nhưng √16 là một số không âm, bằng 4. Muốn nói cả hai căn thì viết 4 và −√16 = −4.', en: 'The first half is right, but √16 is one non-negative number, 4. For both roots, write 4 and −√16 = −4.' } },
               { text: { vi: 'Chỉ có một căn bậc hai là 4', en: 'It has only one square root, 4' }, feedback: { vi: 'Con quên mất số âm rồi. Vì (−4)² = 16 nên −4 cũng là một căn bậc hai của 16.', en: 'You forgot the negative number. (−4)² = 16, so −4 is also a square root of 16.' } },
-              { text: { vi: 'Có hai căn bậc hai 8 và −8', en: 'It has two square roots, 8 and −8' }, feedback: { vi: 'Con đã chia đôi 16. Căn bậc hai là số nhân với chính nó: 8 · 8 = 64, không phải 16.', en: 'You halved 16. A square root is multiplied by itself: 8 · 8 = 64, not 16.' } }
+              { text: { vi: 'Có hai căn bậc hai 8 và −8', en: 'It has two square roots, 8 and −8' }, feedback: { vi: 'Con đã chia đôi 16. Căn bậc hai là số nhân với chính nó, mà 8 · 8 = 64 chứ không phải 16.', en: 'You halved 16. A square root is multiplied by itself: 8 · 8 = 64, not 16.' } }
             ],
             explain: { vi: 'Số dương a có hai căn bậc hai là √a và −√a; kí hiệu √a luôn chỉ căn không âm.', en: 'A positive number a has two square roots, √a and −√a; the sign √a always means the non-negative one.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**Ngộ nhận:** √9 = ±3. Thật ra kí hiệu √9 chỉ là một số không âm, bằng 3. Câu đúng là: 9 có hai căn bậc hai, đó là √9 = 3 và −√9 = −3.', en: '**Myth:** √9 = ±3. In fact the sign √9 is one non-negative number: 3. The correct sentence is: 9 has two square roots, √9 = 3 and −√9 = −3.' } },
           { type: 'chain', title: { vi: 'Khi số không phải số chính phương', en: 'When the number is not a perfect square' }, items: [
-            { svg: picDiag, alt: { vi: 'Hình vuông 2 × 2 ô. Nối trung điểm bốn cạnh được hình vuông xoay màu tím gồm 4 nửa ô, diện tích 2; cạnh của nó là đường chéo một ô, ghi √2.', en: 'A 2 × 2 square. Joining the midpoints of its sides gives a purple tilted square of 4 half cells, area 2; its side is the diagonal of one cell, marked √2.' },
-              text: { vi: 'Hình vuông xoay gồm 4 nửa ô nên có diện tích 2. Cạnh của nó là đường chéo của một ô, dài √2.', en: 'The tilted square is made of 4 half cells, so its area is 2. Its side is the diagonal of one cell: √2 long.' } },
+            { svg: picDiag, alt: { vi: 'Hình vuông 2 × 2 ô. Nối trung điểm bốn cạnh được hình vuông xoay màu tím gồm 4 nửa ô, diện tích 2; mỗi cạnh là đường chéo một ô, ghi √2.', en: 'A 2 × 2 square. Joining the midpoints of its sides gives a purple tilted square of 4 half cells, area 2; its side is the diagonal of one cell, marked √2.' },
+              text: { vi: 'Hình vuông xoay gồm 4 nửa ô nên có diện tích 2. Mỗi cạnh là đường chéo của một ô, dài √2.', en: 'The tilted square is made of 4 half cells, so its area is 2. Its side is the diagonal of one cell: √2 long.' } },
             { svg: picNested, alt: { vi: 'Ba hình vuông vẽ cùng tỉ lệ: cạnh 1 (diện tích 1), cạnh √2 (diện tích 2), cạnh 2 (diện tích 4). Bên phải: 1,4² = 1,96; 1,5² = 2,25; √2 ≈ 1,41.', en: 'Three squares to the same scale: side 1 (area 1), side √2 (area 2), side 2 (area 4). On the right: 1.4² = 1.96; 1.5² = 2.25; √2 ≈ 1.41.' },
               text: { vi: '1 < 2 < 4 nên 1 < √2 < 2. Thử 1,4² = 1,96 và 1,5² = 2,25, nên √2 ≈ 1,41.', en: 'Since 1 < 2 < 4, we get 1 < √2 < 2. Then 1.4² = 1.96 and 1.5² = 2.25 give √2 ≈ 1.41.' } },
             { svg: picSqrt7, alt: { vi: 'Trục số từ 0 đến 4; đoạn từ 2 đến 3 tô xanh; điểm √7 ≈ 2,65 nằm trong đoạn đó. Trên cùng: 2² = 4 < 7 < 9 = 3².', en: 'A number line from 0 to 4; the part from 2 to 3 is green; the point √7 ≈ 2.65 lies inside it. At the top: 2² = 4 < 7 < 9 = 3².' },
@@ -324,7 +324,7 @@
             { svg: picLine, alt: { vi: 'Hình vuông cạnh 1 trên trục số; đường chéo dài √2 quay xuống trục số tới điểm √2. Các điểm √2, √3 và √4 = 2 đặt đúng vị trí.', en: 'A square of side 1 on the number line; its diagonal √2 swings down to the point √2. The points √2, √3 and √4 = 2 are placed exactly.' },
               text: { vi: 'Quay đường chéo xuống trục số được điểm √2. Các số √2 ≈ 1,41 và √3 ≈ 1,73 là số vô tỉ.', en: 'Swing the diagonal down to the number line to get the point √2. √2 ≈ 1.41 and √3 ≈ 1.73 are irrational numbers.' } }
           ] },
-          { type: 'callout', kind: 'tip', text: { vi: 'Máy tính bỏ túi chỉ hiện số đã làm tròn. Ví dụ 1,41² = 1,9881, chưa bằng 2. Vì √2 là số vô tỉ nên mọi cách viết thập phân của nó chỉ là giá trị gần đúng.', en: 'A calculator only shows a rounded number. For example 1.41² = 1.9881, not quite 2. Since √2 is irrational, any decimal you write for it is only an approximation.' } },
+          { type: 'callout', kind: 'tip', text: { vi: 'Máy tính bỏ túi chỉ hiện số đã làm tròn. Ví dụ 1,41² = 1,9881, chưa bằng 2. Vì √2 là số vô tỉ nên mọi số thập phân viết ra chỉ là giá trị gần đúng.', en: 'A calculator only shows a rounded number. For example 1.41² = 1.9881, not quite 2. Since √2 is irrational, any decimal you write for it is only an approximation.' } },
           { type: 'check', question: { id: 'c-bound', type: 'mcq',
             prompt: { vi: '√40 nằm giữa hai số nguyên liên tiếp nào?', en: 'Between which two consecutive whole numbers does √40 lie?' },
             options: [
@@ -351,7 +351,7 @@
             { svg: picDom1, alt: { vi: '√(x − 2), biểu thức dưới dấu căn là x − 2. Với x = 6 được √4 = 2; với x = 2 được √0 = 0; với x = 1 phải tính √(−1), bị gạch đỏ.', en: '√(x − 2), the expression under the root is x − 2. x = 6 gives √4 = 2; x = 2 gives √0 = 0; x = 1 would need √(−1), crossed out in red.' },
               text: { vi: '√(x − 2) là một **căn thức bậc hai**. Với x = 1 phải tính √(−1), mà số âm không có căn bậc hai.', en: '√(x − 2) is a **square root expression**. For x = 1 we would need √(−1), and a negative number has no square root.' } },
             { svg: picDom2, alt: { vi: 'Trục số từ −1 đến 7: phần x ≥ 2 tô xanh, ghi xác định; phần x < 2 nét đứt đỏ, ghi không xác định. Dưới: x − 2 ≥ 0 ⇔ x ≥ 2.', en: 'A number line from −1 to 7: the part x ≥ 2 is green, marked defined; the part x < 2 is dashed red, marked not defined. Below: x − 2 ≥ 0 ⇔ x ≥ 2.' },
-              text: { vi: '√(x − 2) xác định khi x − 2 ≥ 0, tức x ≥ 2. Tổng quát: √A xác định khi A ≥ 0.', en: 'So √(x − 2) is defined when x − 2 ≥ 0, that is x ≥ 2. In general, √A is defined when A ≥ 0.' } }
+              text: { vi: '√(x − 2) xác định khi x − 2 ≥ 0, tức x ≥ 2. Tổng quát, √A xác định khi A ≥ 0.', en: 'So √(x − 2) is defined when x − 2 ≥ 0, that is x ≥ 2. In general, √A is defined when A ≥ 0.' } }
           ] },
           { type: 'check', question: { id: 'c-domain', type: 'mcq',
             prompt: { vi: 'Căn thức √(3 − x) xác định khi nào?', en: 'When is √(3 − x) defined?' },
@@ -361,7 +361,7 @@
               { text: { vi: 'x ≥ 0', en: 'x ≥ 0' }, feedback: { vi: 'Phải xét cả biểu thức dưới dấu căn là 3 − x, không chỉ xét x. Thử x = 10 thì 3 − 10 = −7.', en: 'Look at the whole expression under the root, 3 − x, not just x. Try x = 10: 3 − 10 = −7.' } },
               { text: { vi: 'Với mọi x', en: 'For every x' }, feedback: { vi: 'Có những x làm 3 − x âm, ví dụ x = 5. Khi đó căn thức không xác định.', en: 'Some x make 3 − x negative, for example x = 5. Then the expression is not defined.' } }
             ],
-            explain: { vi: 'Căn thức √A xác định khi biểu thức dưới dấu căn không âm: A ≥ 0.', en: '√A is defined when the expression under the root is not negative: A ≥ 0.' } } }
+            explain: { vi: 'Căn thức √A xác định khi biểu thức dưới dấu căn không âm, tức A ≥ 0.', en: '√A is defined when the expression under the root is not negative: A ≥ 0.' } } }
         ]
       },
 
@@ -385,8 +385,8 @@
             text: { vi: 'Đừng viết √9 = ±3 hay √(a + b) = √a + √b.', en: 'Never write √9 = ±3 or √(a + b) = √a + √b.' } }
         ],
         links: [
-          { lesson: 'm7-rational', note: { vi: 'Ở lớp 7, con đã đặt các số hữu tỉ lên trục số. √2 cũng có một điểm đúng chỗ trên trục số nhưng không viết được thành phân số, nên nó là số vô tỉ.', en: 'In grade 7 you placed rational numbers on the number line. √2 also has its exact point on the line, but it cannot be written as a fraction, so it is irrational.' } },
-          { lesson: 'm8-identities', note: { vi: 'Ở lớp 8, con thấy (a + b)² ≠ a² + b². Bài này có lỗi giống hệt theo chiều ngược lại: √(a + b) ≠ √a + √b.', en: 'In grade 8 you saw that (a + b)² ≠ a² + b². This lesson has the same trap the other way round: √(a + b) ≠ √a + √b.' } }
+          { lesson: 'm7-rational', note: { vi: 'Ở lớp 7, con đã đặt các số hữu tỉ lên trục số. √2 cũng có đúng một điểm trên trục số nhưng không viết được thành phân số, nên √2 là số vô tỉ.', en: 'In grade 7 you placed rational numbers on the number line. √2 also has its exact point on the line, but it cannot be written as a fraction, so it is irrational.' } },
+          { lesson: 'm8-identities', note: { vi: 'Ở lớp 8, con thấy (a + b)² ≠ a² + b². Bài này có bẫy giống hệt theo chiều ngược lại, đó là √(a + b) ≠ √a + √b.', en: 'In grade 8 you saw that (a + b)² ≠ a² + b². This lesson has the same trap the other way round: √(a + b) ≠ √a + √b.' } }
         ]
       },
 
@@ -399,7 +399,7 @@
               { text: { vi: '√9 chỉ là căn không âm, tức là 3', en: '√9 is only the non-negative root: 3' }, correct: true, feedback: { vi: 'Chính xác. 9 đúng là có hai căn bậc hai, nhưng kí hiệu √9 chỉ lấy căn không âm. Căn âm phải viết là −√9.', en: 'Exactly. 9 does have two square roots, but the sign √9 takes only the non-negative one. The negative root is written −√9.' } },
               { text: { vi: 'Không sai, vì 9 có hai căn bậc hai', en: 'Nothing, since 9 has two square roots' }, feedback: { vi: '9 có hai căn bậc hai là đúng, nhưng √9 chỉ là một số không âm. Nếu √9 = ±3 thì √9 sẽ là hai số cùng lúc.', en: 'It is true that 9 has two square roots, but √9 is one non-negative number. If √9 = ±3, it would be two numbers at once.' } },
               { text: { vi: 'Phải viết √9 = −3 mới đúng', en: 'He should write √9 = −3' }, feedback: { vi: '−3 là căn âm, viết là −√9. Còn √9 luôn không âm.', en: '−3 is the negative root, written −√9. √9 itself is never negative.' } },
-              { text: { vi: 'Phải viết √9 = 4,5 vì 9 : 2 = 4,5', en: 'It is √9 = 4.5, as 9 : 2 = 4.5' }, feedback: { vi: 'Lấy căn không phải chia đôi. Thử lại: 4,5² = 20,25, không phải 9.', en: 'Taking a root is not halving. Check: 4.5² = 20.25, not 9.' } }
+              { text: { vi: 'Phải viết √9 = 4,5 vì 9 : 2 = 4,5', en: 'It is √9 = 4.5, as 9 : 2 = 4.5' }, feedback: { vi: 'Lấy căn không phải chia đôi. Thử lại thấy 4,5² = 20,25, không phải 9.', en: 'Taking a root is not halving. Check: 4.5² = 20.25, not 9.' } }
             ],
             explain: { vi: '"Căn bậc hai của 9" là hai số 3 và −3; còn "√9" là một số, bằng 3.', en: '"The square roots of 9" are two numbers, 3 and −3; "√9" is one number, 3.' } },
 
@@ -426,7 +426,7 @@
               { text: { vi: '2', en: '2' }, bucket: 'two', feedback: { vi: '2 không chính phương nhưng vẫn dương, nên vẫn có hai căn là √2 và −√2.', en: '2 is not a perfect square but it is positive, so it still has two roots: √2 and −√2.' } },
               { text: { vi: '0', en: '0' }, bucket: 'one', feedback: { vi: 'Chỉ có 0² = 0, nên 0 có đúng một căn bậc hai là 0.', en: 'Only 0² = 0, so 0 has exactly one square root: 0.' } },
               { text: { vi: '−9', en: '−9' }, bucket: 'none', feedback: { vi: 'Không có số nào bình phương lên ra −9, vì bình phương luôn không âm. Cả 3² và (−3)² đều bằng +9.', en: 'No number squared gives −9, because squares are never negative. Both 3² and (−3)² are +9.' } },
-              { text: { vi: '−1', en: '−1' }, bucket: 'none', feedback: { vi: 'Số âm không có căn bậc hai: 1² = (−1)² = 1, không bằng −1.', en: 'A negative number has no square root: 1² = (−1)² = 1, not −1.' } }
+              { text: { vi: '−1', en: '−1' }, bucket: 'none', feedback: { vi: 'Số âm không có căn bậc hai, vì 1² = (−1)² = 1 chứ không bằng −1.', en: 'A negative number has no square root: 1² = (−1)² = 1, not −1.' } }
             ],
             explain: { vi: 'Số dương có hai căn bậc hai đối nhau, số 0 có một, số âm không có.', en: 'A positive number has two opposite square roots, 0 has one, a negative number has none.' } },
 
@@ -438,7 +438,7 @@
               { text: { vi: 'x²', en: 'x²' }, feedback: { vi: 'Lấy căn làm ngược phép bình phương, nên kết quả không thể vẫn là x². Thử x = −3 sẽ được 3, không phải 9.', en: 'Taking the root undoes squaring, so the result cannot still be x². With x = −3 you get 3, not 9.' } },
               { text: { vi: 'Không xác định', en: 'Not defined' }, feedback: { vi: 'x âm nhưng x² dương, nên √(x²) vẫn xác định. Chỉ cần biểu thức dưới dấu căn không âm.', en: 'x is negative but x² is positive, so √(x²) is defined. Only the expression under the root must be non-negative.' } }
             ],
-            explain: { vi: '√(A²) = |A|: bằng A khi A ≥ 0 và bằng −A khi A < 0.', en: '√(A²) = |A|: it is A when A ≥ 0 and −A when A < 0.' } },
+            explain: { vi: '√(A²) = |A|, tức bằng A khi A ≥ 0 và bằng −A khi A < 0.', en: '√(A²) = |A|: it is A when A ≥ 0 and −A when A < 0.' } },
 
           { id: 'p-bound', type: 'numeric', kind: 'compute',
             prompt: { vi: '√53 nằm giữa hai số nguyên liên tiếp. Số nhỏ hơn là số nào?', en: '√53 lies between two consecutive whole numbers. What is the smaller one?' },
@@ -479,7 +479,7 @@
             answer: 7, tolerance: 0,
             commonErrors: [
               { value: -7, feedback: { vi: 'Căn bậc hai số học không bao giờ âm. (−7)² = 49, mà √49 = 7.', en: 'A principal square root is never negative. (−7)² = 49 and √49 = 7.' } },
-              { value: 49, feedback: { vi: 'Con mới bình phương thôi, còn phải lấy căn nữa: √49 = 7.', en: 'You only squared. Now take the root: √49 = 7.' } }
+              { value: 49, feedback: { vi: 'Con mới bình phương thôi, còn phải lấy căn nữa, được √49 = 7.', en: 'You only squared. Now take the root: √49 = 7.' } }
             ],
             wrongFeedback: { vi: 'Bình phương trước: (−7)² = 49. Sau đó lấy căn: √49 = ?', en: 'Square first: (−7)² = 49. Then take the root: √49 = ?' },
             explain: { vi: '√((−7)²) = |−7| = 7.', en: '√((−7)²) = |−7| = 7.' } }
@@ -505,7 +505,7 @@
             prompt: { vi: 'Bỏ qua sức cản không khí, quãng đường một vật rơi được sau t giây gần bằng h = 5t² (mét). Một hòn đá rơi từ vách núi cao 80 m thì sau bao nhiêu giây chạm đất?', en: 'Ignoring air resistance, an object falls about h = 5t² metres in t seconds. A stone falls from an 80 m cliff. After how many seconds does it reach the ground?' },
             answer: 4, tolerance: 0, unit: { vi: 'giây', en: 'seconds' },
             commonErrors: [
-              { value: 16, feedback: { vi: 'Con mới tìm được t² = 16. Còn phải lấy căn: t = √16.', en: 'You found t² = 16. Now take the root: t = √16.' } },
+              { value: 16, feedback: { vi: 'Con mới tìm được t² = 16. Còn phải lấy căn nữa, t = √16.', en: 'You found t² = 16. Now take the root: t = √16.' } },
               { value: -4, feedback: { vi: '−4 cũng là một căn bậc hai của 16, nhưng thời gian không thể âm, nên chỉ lấy căn không âm.', en: '−4 is also a square root of 16, but time cannot be negative, so take the non-negative root.' } },
               { value: 400, feedback: { vi: 'Con đã nhân 80 với 5. Phải chia: t² = 80 : 5 = 16.', en: 'You multiplied 80 by 5. Divide instead: t² = 80 : 5 = 16.' } }
             ],
@@ -542,8 +542,8 @@
             back: { vi: 'Khi x + 1 ≥ 0, tức là x ≥ −1.', en: 'When x + 1 ≥ 0, that is x ≥ −1.' } },
           { id: 'sr-sum', front: { vi: 'Vì sao √(9 + 16) không bằng √9 + √16?', en: 'Why is √(9 + 16) not √9 + √16?' },
             back: { vi: '√(9 + 16) = √25 = 5, còn √9 + √16 = 7. Cộng diện tích hai hình vuông không làm cạnh cộng lại.', en: '√(9 + 16) = √25 = 5, but √9 + √16 = 7. Adding the areas of two squares does not add their sides.' } },
-          { id: 'sr-irrational', front: { vi: 'Nối với lớp 7: √2 là số gì, nằm ở đâu trên trục số?', en: 'Link to grade 7: what kind of number is √2, and where is it on the number line?' },
-            back: { vi: '√2 là số vô tỉ, khoảng 1,41. Nó là điểm cuối khi quay đường chéo hình vuông cạnh 1 xuống trục số.', en: '√2 is irrational, about 1.41. It is where the diagonal of a unit square lands when swung down to the number line.' } }
+          { id: 'sr-irrational', front: { vi: 'Liên hệ lớp 7, √2 là số gì và nằm ở đâu trên trục số?', en: 'Link to grade 7: what kind of number is √2, and where is it on the number line?' },
+            back: { vi: '√2 là số vô tỉ, khoảng 1,41. Điểm √2 chính là chỗ đường chéo hình vuông cạnh 1 chạm vào trục số khi quay xuống.', en: '√2 is irrational, about 1.41. It is where the diagonal of a unit square lands when swung down to the number line.' } }
         ]
       }
     }

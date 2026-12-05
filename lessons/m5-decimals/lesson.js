@@ -243,16 +243,16 @@
               text: q('Chia hình vuông thành 10 cột. Tô 3 cột là 3/10, viết 0,3.', 'Cut the square into 10 columns. 3 columns are 3/10, written 0.3.') },
             { svg: picHundredths, alt: q('Hình vuông chia 100 ô, tô 25 ô: 2 cột và 5 ô. 25/100 = 0,25.', 'A square cut into 100 cells, 25 coloured: 2 columns and 5 cells. 25/100 = 0.25.'),
               text: q('Chia thành 100 ô. Tô 25 ô là 25/100, viết 0,25.', 'Cut it into 100 cells. 25 cells are 25/100, written 0.25.') },
-            { svg: picThousandths, alt: q('Một ô của hình vuông được phóng to và chia 10 phần, tô 7 phần. 7/1000 = 0,007.', 'One cell of the square, zoomed in and cut into 10 slices, 7 coloured. 7/1000 = 0.007.'),
-              text: q('Chia mỗi ô thành 10 phần: 7 phần là 7/1000, viết 0,007.', 'Cut each cell into 10 slices: 7 slices are 7/1000, written 0.007.') },
+            { svg: picThousandths, alt: q('Phóng to một ô của hình vuông rồi chia thành 10 phần, tô 7 phần. 7/1000 = 0,007.', 'One cell of the square, zoomed in and cut into 10 slices, 7 coloured. 7/1000 = 0.007.'),
+              text: q('Chia mỗi ô thành 10 phần thì 7 phần là 7/1000, viết 0,007.', 'Cut each cell into 10 slices: 7 slices are 7/1000, written 0.007.') },
             { svg: picZeros, alt: q('3/10 = 0,3; 25/100 = 0,25; 7/1000 = 0,007. Các chữ số 0 ở mẫu và các chữ số sau dấu phẩy tô đỏ.', '3/10 = 0.3; 25/100 = 0.25; 7/1000 = 0.007. The zeros of the denominator and the digits after the point are red.'),
               text: q('Mẫu có mấy chữ số 0 thì sau dấu phẩy có mấy chữ số.', 'As many zeros in the denominator, as many digits after the point.') }
           ] },
           { type: 'chain', title: q('Trên thước 1 mét', 'On a 1-metre ruler'), items: [
             { svg: picMeter, alt: q('Thước 1 m chia 10 phần bằng nhau, phần đầu tô vàng là 1 dm. 1 dm = 0,1 m.', 'A 1 m ruler in 10 equal parts; the first, yellow, is 1 dm. 1 dm = 0.1 m.'),
-              text: q('Chia 1 m thành 10 phần: mỗi phần 1 dm = 0,1 m.', 'Split 1 m into 10 parts: each part is 1 dm = 0.1 m.') },
+              text: q('Chia 1 m thành 10 phần, mỗi phần là 1 dm = 0,1 m.', 'Split 1 m into 10 parts: each part is 1 dm = 0.1 m.') },
             { svg: picDm, alt: q('Phóng to 1 dm thành 10 phần, phần đầu tô cam là 1 cm. 1 cm = 0,01 m.', '1 dm zoomed in: 10 parts, the first, orange, is 1 cm. 1 cm = 0.01 m.'),
-              text: q('Chia 1 dm thành 10 phần: mỗi phần 1 cm = 0,01 m.', 'Split 1 dm into 10 parts: each part is 1 cm = 0.01 m.') },
+              text: q('Chia 1 dm thành 10 phần, mỗi phần là 1 cm = 0,01 m.', 'Split 1 dm into 10 parts: each part is 1 cm = 0.01 m.') },
             { svg: picTwoM, alt: q('2 m 45 cm đặt vào bảng: cột m là 2, cột dm là 4, cột cm là 5. Bằng 2,45 m.', '2 m 45 cm in the table: 2 in the m column, 4 in dm, 5 in cm. That is 2.45 m.'),
               text: q('2 m 45 cm là 2 m, 4 dm, 5 cm, viết 2,45 m.', '2 m 45 cm is 2 m, 4 dm and 5 cm: 2.45 m.') }
           ] },
@@ -260,7 +260,7 @@
             prompt: q('Phân số 7/100 viết thành số thập phân là số nào?', 'Which decimal is 7/100?'),
             figure: { svg: picSeven, alt: q('Hình vuông 100 ô tô 7 ô, bên cạnh là phân số 7/100.', 'A 100-square with 7 cells coloured, next to the fraction 7/100.') },
             options: [
-              { text: q('0,07', '0.07'), correct: true, feedback: q('Đúng rồi. Mẫu 100 có hai chữ số 0, nên sau dấu phẩy có hai chữ số: 0,07.', 'Yes! 100 has two zeros, so there are two digits after the point: 0.07.') },
+              { text: q('0,07', '0.07'), correct: true, feedback: q('Đúng rồi. Mẫu 100 có hai chữ số 0, nên sau dấu phẩy có hai chữ số, viết là 0,07.', 'Yes! 100 has two zeros, so there are two digits after the point: 0.07.') },
               { text: q('0,7', '0.7'), feedback: q('0,7 là 7/10, tức 7 cột. Hình chỉ tô 7 ô trong 100 ô thôi.', '0.7 is 7/10: 7 whole columns. The picture has only 7 cells out of 100.') },
               { text: q('0,007', '0.007'), feedback: q('0,007 là 7/1000, nhỏ hơn cả một ô. Mẫu 100 chỉ có hai chữ số 0.', '0.007 is 7/1000, smaller than one cell. 100 has only two zeros.') }
             ],
@@ -272,7 +272,7 @@
               text: q('Sau dấu phẩy là hàng phần mười, phần trăm, phần nghìn.', 'After the point come the tenths, hundredths and thousandths places.') },
             { svg: picTimes10, alt: q('Đầu bảng hàng: 10, 1, 1/10, 1/100, 1/1000. Mũi tên ×10 đi từ mỗi hàng sang hàng bên trái.', 'Table headings: 10, 1, 1/10, 1/100, 1/1000. A ×10 arrow goes from each place to the place on its left.'),
               text: q('Mỗi đơn vị của một hàng bằng 10 đơn vị của hàng liền sau.', '1 of each place equals 10 of the next place to the right.') },
-            { svg: picRead, alt: q('2,45 đọc là: hai, phẩy, bốn mươi lăm.', '2.45 is read: two, point, four five.'),
+            { svg: picRead, alt: q('2,45 đọc là hai phẩy bốn mươi lăm.', '2.45 is read: two, point, four five.'),
               text: q('Đọc phần nguyên, đọc “phẩy”, rồi đọc phần thập phân.', 'Read the whole part, say “point”, then read the decimal part.') }
           ] },
           { type: 'check', question: { id: 'c-read', type: 'mcq',
@@ -288,11 +288,11 @@
             alt: q('Bên trái: hình vuông tô 5 cột, ghi 0,5. Bên phải: hình vuông tô 50 ô, ghi 0,50. Phần tô bằng nhau.', 'Left: 5 columns coloured, 0.5. Right: 50 cells coloured, 0.50. The same amount is coloured.') },
           { type: 'chain', title: q('So sánh hai số thập phân', 'Comparing two decimals'), items: [
             { svg: picWholeFirst, alt: q('9,125 < 12,5. Trên trục số từ 8 đến 13, chấm đỏ ở 9,125 nằm bên trái chấm xanh ở 12,5.', '9.125 < 12.5. On a number line from 8 to 13, the red dot at 9.125 is left of the blue dot at 12.5.'),
-              text: q('So phần nguyên trước: 9 < 12, nên 9,125 < 12,5.', 'Compare the whole parts first: 9 < 12, so 9.125 < 12.5.') },
+              text: q('So phần nguyên trước, thấy 9 < 12 nên 9,125 < 12,5.', 'Compare the whole parts first: 9 < 12, so 9.125 < 12.5.') },
             { svg: picTenthsCmp, alt: q('0,25 và 0,30 viết thẳng cột trong bảng hàng. Cột phần mười tô vàng: 2 < 3.', '0.25 and 0.30 lined up in the table. The tenths column is yellow: 2 < 3.'),
-              text: q('Phần nguyên bằng nhau thì so hàng phần mười: 2 < 3.', 'Same whole part? Compare the tenths: 2 < 3.') },
+              text: q('Phần nguyên bằng nhau thì so hàng phần mười, thấy 2 < 3.', 'Same whole part? Compare the tenths: 2 < 3.') },
             { svg: picGridsCmp, alt: q('Hình vuông 0,25 tô 25 ô, hình vuông 0,3 tô 30 ô.', 'The 0.25 square has 25 cells coloured, the 0.3 square has 30.'),
-              text: q('Nhìn hình: 0,3 tô 30 ô, nhiều hơn 25 ô của 0,25.', 'Look: 0.3 colours 30 cells, more than the 25 of 0.25.') },
+              text: q('Nhìn hình sẽ thấy 0,3 tô 30 ô, nhiều hơn 25 ô của 0,25.', 'Look: 0.3 colours 30 cells, more than the 25 of 0.25.') },
             { svg: picLine01, alt: q('Trục số từ 0 đến 1 chia 10 phần bằng nhau. Chấm đỏ 0,25 nằm giữa 0,2 và 0,3; chấm xanh ở 0,3.', 'A number line from 0 to 1 in 10 equal parts. The red dot 0.25 is halfway between 0.2 and 0.3; the blue dot is at 0.3.'),
               text: q('Trên trục số, 0,3 nằm bên phải 0,25 nên lớn hơn.', 'On the number line 0.3 is to the right of 0.25, so it is bigger.') }
           ] },
@@ -300,12 +300,12 @@
             prompt: q('Hai số 0,7 và 0,65, số nào lớn hơn?', 'Which is bigger, 0.7 or 0.65?'),
             options: [
               { text: q('0,7', '0.7'), correct: true, feedback: q('Giỏi lắm. Phần nguyên đều là 0, hàng phần mười 7 > 6, nên 0,7 lớn hơn.', 'Well done! Both whole parts are 0, and in the tenths 7 > 6, so 0.7 is bigger.') },
-              { text: q('0,65', '0.65'), feedback: q('Con đang so 65 với 7 như số tự nhiên. Phải so hàng phần mười trước: 6 < 7.', 'You compared 65 with 7 like whole numbers. Compare the tenths first: 6 < 7.') },
+              { text: q('0,65', '0.65'), feedback: q('Con đang so 65 với 7 như số tự nhiên. Phải so hàng phần mười trước, thấy 6 < 7.', 'You compared 65 with 7 like whole numbers. Compare the tenths first: 6 < 7.') },
               { text: q('Hai số bằng nhau', 'They are equal'), feedback: q('Hai số có phần nguyên bằng nhau, nhưng hàng phần mười khác nhau: 7 và 6.', 'The whole parts are equal, but the tenths differ: 7 and 6.') }
             ],
             explain: q('So phần nguyên, rồi so lần lượt hàng phần mười, phần trăm…', 'Compare the whole parts, then the tenths, then the hundredths...') } },
-          { type: 'callout', kind: 'myth', text: q('**“0,25 lớn hơn 0,3 vì 25 lớn hơn 3.”** Sai rồi. Phần nguyên bằng nhau thì so hàng phần mười trước: 2 < 3, nên 0,25 < 0,3.', '**“0.25 is bigger than 0.3 because 25 is bigger than 3.”** Wrong. With the same whole part, compare the tenths first: 2 < 3, so 0.25 < 0.3.') },
-          { type: 'callout', kind: 'tip', text: q('Mẹo: thêm chữ số 0 vào cuối để hai số có cùng số chữ số sau dấu phẩy, như 0,30 và 0,25. Lúc đó 30 > 25.', 'Tip: add zeros at the end so both numbers have the same number of digits after the point, like 0.30 and 0.25. Then 30 > 25.') },
+          { type: 'callout', kind: 'myth', text: q('**“0,25 lớn hơn 0,3 vì 25 lớn hơn 3.”** Sai rồi. Phần nguyên bằng nhau thì so hàng phần mười trước, thấy 2 < 3 nên 0,25 < 0,3.', '**“0.25 is bigger than 0.3 because 25 is bigger than 3.”** Wrong. With the same whole part, compare the tenths first: 2 < 3, so 0.25 < 0.3.') },
+          { type: 'callout', kind: 'tip', text: q('Có một mẹo nhỏ là thêm chữ số 0 vào cuối cho cùng số chữ số sau dấu phẩy, như 0,30 và 0,25. Lúc đó 30 > 25.', 'Tip: add zeros at the end so both numbers have the same number of digits after the point, like 0.30 and 0.25. Then 30 > 25.') },
           { type: 'callout', kind: 'myth', text: q('**“Số nào nhiều chữ số hơn thì lớn hơn.”** Điều này chỉ đúng với số tự nhiên. 0,125 có nhiều chữ số hơn nhưng vẫn bé hơn 0,3.', '**“The number with more digits is bigger.”** That only works for whole numbers. 0.125 has more digits but is still smaller than 0.3.') },
           { type: 'figure', svg: picDigits,
             alt: q('Hình vuông 0,125 tô 12 ô và 5 lát mỏng; hình vuông 0,3 tô 30 ô. 0,125 < 0,3.', 'The 0.125 square has 12 cells and 5 thin slices coloured; the 0.3 square has 30 cells. 0.125 < 0.3.') }
@@ -321,12 +321,12 @@
           { svg: picTable, alt: q('Bảng hàng của 2,45.', 'The place-value table for 2.45.'), text: q('Phần nguyên, dấu phẩy, rồi phần thập phân.', 'Whole part, point, then the decimal part.') },
           { svg: picTimes10, alt: q('Mỗi hàng gấp 10 lần hàng bên phải.', 'Each place is 10 times the place on its right.'), text: q('Mỗi hàng gấp 10 lần hàng liền sau.', 'Each place is 10 times the next one.') },
           { svg: picRead, alt: q('2,45 đọc là hai phẩy bốn mươi lăm.', '2.45 is read two point four five.'), text: q('Đọc: hai phẩy bốn mươi lăm.', 'Say: two point four five.') },
-          { svg: picHalf, alt: q('0,5 = 0,50: cùng nửa hình vuông.', '0.5 = 0.50: the same half square.'), text: q('Thêm 0 ở cuối, giá trị không đổi.', 'Zeros at the end change nothing.') },
+          { svg: picHalf, alt: q('0,5 = 0,50 vì cùng là nửa hình vuông.', '0.5 = 0.50: the same half square.'), text: q('Thêm 0 ở cuối, giá trị không đổi.', 'Zeros at the end change nothing.') },
           { svg: picTenthsCmp, alt: q('0,25 < 0,3 vì ở hàng phần mười 2 < 3.', '0.25 < 0.3 because 2 < 3 in the tenths.'), text: q('So phần nguyên, rồi so từng hàng.', 'Compare whole parts, then place by place.') }
         ],
         links: [
-          { lesson: 'm4-fractions', note: q('Ở lớp 4 con đã học phân số. Phân số có mẫu 10, 100, 1000 là phân số thập phân, viết gọn được bằng số thập phân: 1/2 = 5/10 = 0,5.', 'In grade 4 you learned fractions. Fractions over 10, 100, 1000 are decimal fractions and can be written as decimals: 1/2 = 5/10 = 0.5.') },
-          { lesson: 'm4-big-numbers', note: q('Bảng hàng ở lớp 4 nay kéo dài sang bên phải dấu phẩy: vẫn là 10 đơn vị của một hàng bằng 1 đơn vị của hàng liền trước.', 'The grade 4 place-value table now goes on past the point: 10 of a place still make 1 of the place on its left.') }
+          { lesson: 'm4-fractions', note: q('Ở lớp 4 con đã học phân số. Phân số có mẫu 10, 100, 1000 là phân số thập phân, viết gọn thành số thập phân được, ví dụ 1/2 = 5/10 = 0,5.', 'In grade 4 you learned fractions. Fractions over 10, 100, 1000 are decimal fractions and can be written as decimals: 1/2 = 5/10 = 0.5.') },
+          { lesson: 'm4-big-numbers', note: q('Bảng hàng ở lớp 4 nay kéo dài sang bên phải dấu phẩy. Vẫn như cũ, 10 đơn vị của một hàng bằng 1 đơn vị của hàng liền trước.', 'The grade 4 place-value table now goes on past the point: 10 of a place still make 1 of the place on its left.') }
         ]
       },
 
@@ -335,7 +335,7 @@
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Nam nói: “0,25 lớn hơn 0,3 vì 25 lớn hơn 3.” Nam sai ở đâu?', 'Nam says: “0.25 is bigger than 0.3 because 25 is bigger than 3.” What is wrong?'),
             options: [
-              { text: q('Nam so 25 với 3, quên so từng hàng', 'Nam compared 25 with 3, not place by place'), correct: true, feedback: q('Đúng. Phải so hàng phần mười trước: 2 < 3, nên 0,25 < 0,3.', 'Yes! Compare the tenths first: 2 < 3, so 0.25 < 0.3.') },
+              { text: q('Nam so 25 với 3, quên so từng hàng', 'Nam compared 25 with 3, not place by place'), correct: true, feedback: q('Đúng. Phải so hàng phần mười trước, thấy 2 < 3 nên 0,25 < 0,3.', 'Yes! Compare the tenths first: 2 < 3, so 0.25 < 0.3.') },
               { text: q('Nam đúng, vì 25 lớn hơn 3', 'Nam is right: 25 is bigger than 3'), feedback: q('25 > 3 chỉ đúng với số tự nhiên. Chữ số 2 trong 0,25 là 2 phần mười, còn 3 trong 0,3 là 3 phần mười.', '25 > 3 is true for whole numbers. The 2 in 0.25 means 2 tenths; the 3 in 0.3 means 3 tenths.') },
               { text: q('Hai số bằng nhau vì phần nguyên đều là 0', 'They are equal: both whole parts are 0'), feedback: q('Phần nguyên bằng nhau mới là bước đầu. Còn phải so tiếp hàng phần mười.', 'Equal whole parts are only the first step. Next, compare the tenths.') }
             ],
@@ -344,7 +344,7 @@
           { id: 'p-zero-end', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu viết thêm chữ số 0 vào cuối 4,7 để được 4,70 thì giá trị thay đổi thế nào?', 'If you write a 0 at the end of 4.7 to get 4.70, how does the value change?'),
             options: [
-              { text: q('Không đổi', 'It stays the same'), correct: true, feedback: q('Chuẩn. 4,70 là 4 và 70 phần trăm, mà 70 phần trăm bằng 7 phần mười.', 'Right. 4.70 is 4 and 70 hundredths, and 70 hundredths are 7 tenths.') },
+              { text: q('Không đổi', 'It stays the same'), correct: true, feedback: q('Đúng rồi. 4,70 là 4 và 70 phần trăm, mà 70 phần trăm bằng 7 phần mười.', 'Right. 4.70 is 4 and 70 hundredths, and 70 hundredths are 7 tenths.') },
               { text: q('Gấp 10 lần', '10 times bigger'), feedback: q('Thêm 0 vào cuối số tự nhiên mới gấp 10 lần, như 47 thành 470. Ở phần thập phân thì không.', 'A 0 at the end of a whole number makes it 10 times bigger, like 47 to 470. Not in the decimal part.') },
               { text: q('Lớn hơn một chút', 'A little bigger'), feedback: q('Chữ số 0 thêm vào là 0 phần trăm, nên không thêm được chút nào.', 'The new 0 is 0 hundredths: it adds nothing at all.') }
             ],
@@ -355,14 +355,14 @@
             options: [
               { text: q('Bé đi 10 lần', '10 times smaller'), correct: true, feedback: q('Đúng. 0,5 là 5 phần mười, còn 0,05 chỉ là 5 phần trăm.', 'Yes! 0.5 is 5 tenths, but 0.05 is only 5 hundredths.') },
               { text: q('Không đổi, vì chỉ thêm số 0', 'Same: only a 0 was added'), feedback: q('Chữ số 0 chen vào giữa đẩy chữ số 5 sang hàng phần trăm. Chỉ chữ số 0 ở tận cùng bên phải mới không làm đổi giá trị.', 'This 0 pushes the 5 into the hundredths place. Only zeros at the right end keep the value.') },
-              { text: q('Lớn gấp 10 lần', '10 times bigger'), feedback: q('Chữ số 5 bị đẩy sang hàng thấp hơn, nên số bé đi chứ không lớn lên.', 'The 5 moved to a lower place, so the number got smaller, not bigger.') }
+              { text: q('Lớn gấp 10 lần', '10 times bigger'), feedback: q('Chữ số 5 lùi sang hàng nhỏ hơn, nên số bé đi chứ không lớn lên.', 'The 5 moved to a lower place, so the number got smaller, not bigger.') }
             ],
             explain: q('Giá trị của chữ số phụ thuộc vào hàng. Đổi hàng là đổi giá trị.', 'The value of a digit depends on its place. Change the place, change the value.') },
 
           { id: 'p-place', type: 'mcq', kind: 'explain',
             prompt: q('Trong số 8,163, chữ số 6 ở hàng nào?', 'In 8.163, which place is the digit 6 in?'),
             options: [
-              { text: q('hàng phần trăm', 'hundredths'), correct: true, feedback: q('Chính xác. Sau dấu phẩy: 1 ở hàng phần mười, 6 ở hàng phần trăm, 3 ở hàng phần nghìn.', 'Yes! After the point: 1 tenth, 6 hundredths, 3 thousandths.') },
+              { text: q('hàng phần trăm', 'hundredths'), correct: true, feedback: q('Chính xác. Sau dấu phẩy có 1 ở hàng phần mười, 6 ở hàng phần trăm, 3 ở hàng phần nghìn.', 'Yes! After the point: 1 tenth, 6 hundredths, 3 thousandths.') },
               { text: q('hàng phần mười', 'tenths'), feedback: q('Hàng phần mười là chữ số đầu tiên sau dấu phẩy, tức chữ số 1.', 'The tenths place is the first digit after the point: the 1.') },
               { text: q('hàng phần nghìn', 'thousandths'), feedback: q('Hàng phần nghìn là chữ số thứ ba sau dấu phẩy, tức chữ số 3.', 'The thousandths place is the third digit after the point: the 3.') },
               { text: q('hàng chục', 'tens'), feedback: q('Hàng chục nằm trước dấu phẩy. Số 8,163 chỉ có một chữ số ở phần nguyên.', 'The tens place is before the point. 8.163 has only one digit in its whole part.') }
@@ -402,7 +402,7 @@
               { text: q('5/100', '5/100'), bucket: 'diff', feedback: q('5/100 = 0,05, không phải 0,5.', '5/100 = 0.05, not 0.5.') },
               { text: q('0,005', '0.005'), bucket: 'diff', feedback: q('0,005 là 5 phần nghìn, nhỏ hơn cả một ô.', '0.005 is 5 thousandths, less than one cell.') }
             ],
-            explain: q('Chỉ chữ số 0 ở cuối mới không làm đổi giá trị. Chữ số 0 chen vào sau dấu phẩy thì có.', 'Only zeros at the end keep the value. A 0 squeezed in after the point changes it.') },
+            explain: q('Chỉ chữ số 0 ở cuối mới không làm đổi giá trị. Chữ số 0 chen ngay sau dấu phẩy thì làm đổi giá trị.', 'Only zeros at the end keep the value. A 0 squeezed in after the point changes it.') },
 
           { id: 'p-convert', type: 'numeric', kind: 'compute',
             prompt: q('Viết phân số 45/1000 thành số thập phân.', 'Write the fraction 45/1000 as a decimal.'),
@@ -424,7 +424,7 @@
             prompt: q('Quả dưa hấu nặng 2,4 kg, quả bí nặng 2,35 kg. Quả nào nặng hơn?', 'A watermelon weighs 2.4 kg and a pumpkin 2.35 kg. Which is heavier?'),
             options: [
               { text: q('Quả dưa hấu', 'The watermelon'), correct: true, feedback: q('Đúng. Phần nguyên đều là 2, hàng phần mười 4 > 3, nên 2,4 kg nặng hơn.', 'Yes! Both whole parts are 2, and in the tenths 4 > 3, so 2.4 kg is heavier.') },
-              { text: q('Quả bí', 'The pumpkin'), feedback: q('Con so 35 với 4 như số tự nhiên. Hãy so hàng phần mười: 3 < 4.', 'You compared 35 with 4 like whole numbers. Compare the tenths: 3 < 4.') },
+              { text: q('Quả bí', 'The pumpkin'), feedback: q('Con đang so 35 với 4 như số tự nhiên. Phải so hàng phần mười trước, thấy 3 < 4.', 'You compared 35 with 4 like whole numbers. Compare the tenths: 3 < 4.') },
               { text: q('Hai quả nặng bằng nhau', 'They weigh the same'), feedback: q('Phần nguyên bằng nhau, nhưng hàng phần mười khác nhau: 4 và 3.', 'The whole parts match, but the tenths differ: 4 and 3.') }
             ],
             explain: q('2,4 = 2,40 > 2,35.', '2.4 = 2.40 > 2.35.') },
@@ -433,7 +433,7 @@
             prompt: q('Bạn Hà cao 1 m 35 cm. Viết chiều cao đó bằng mét.', 'Ha is 1 m 35 cm tall. Write that height in metres.'),
             answer: 1.35, tolerance: 0, unit: q('m', 'm'),
             commonErrors: [
-              { value: 1.035, feedback: q('35 cm là 35 phần trăm mét, chỉ cần hai chữ số sau dấu phẩy: 1,35.', '35 cm is 35 hundredths of a metre: two digits after the point, 1.35.') },
+              { value: 1.035, feedback: q('35 cm là 35 phần trăm mét, nên sau dấu phẩy chỉ có hai chữ số là 1,35.', '35 cm is 35 hundredths of a metre: two digits after the point, 1.35.') },
               { value: 13.5, feedback: q('Dấu phẩy phải đứng ngay sau số mét. Bạn Hà cao hơn 1 m một chút, không phải 13 m.', 'The point goes right after the metres. Ha is a bit over 1 m, not 13 m.') },
               { value: 135, feedback: q('135 là số xăng-ti-mét. Đề bài hỏi đơn vị mét.', '135 is the number of centimetres. The question asks for metres.') }
             ],
@@ -454,7 +454,7 @@
             options: [
               { text: q('An', 'An'), correct: true, feedback: q('Chính xác. 9,8 < 10,2 vì phần nguyên 9 < 10. An chạy ít thời gian hơn nên nhanh hơn.', 'Yes! 9.8 < 10.2 because 9 < 10. An took less time, so An is faster.') },
               { text: q('Bình', 'Binh'), feedback: q('10,2 giây là nhiều thời gian hơn. Chạy cùng quãng đường, ai tốn ít thời gian hơn thì nhanh hơn.', '10.2 seconds is more time. On the same track, less time means faster.') },
-              { text: q('Không biết, vì 8 lớn hơn 2', 'Cannot tell: 8 is bigger than 2'), feedback: q('So phần nguyên trước: 9 < 10. Phần nguyên khác nhau thì không cần nhìn phần thập phân.', 'Compare the whole parts first: 9 < 10. If they differ, the decimal part does not matter.') }
+              { text: q('Không biết, vì 8 lớn hơn 2', 'Cannot tell: 8 is bigger than 2'), feedback: q('So phần nguyên trước, thấy 9 < 10. Phần nguyên đã khác nhau thì không cần nhìn phần thập phân.', 'Compare the whole parts first: 9 < 10. If they differ, the decimal part does not matter.') }
             ],
             explain: q('Phần nguyên khác nhau thì số nào có phần nguyên lớn hơn là số lớn hơn.', 'If the whole parts differ, the bigger whole part wins.') }
         ],
@@ -473,10 +473,10 @@
           { id: 'read-245', front: q('Số 2,45 đọc thế nào bằng tiếng Việt và tiếng Anh?', 'How do you read 2,45 in Vietnamese and in English?'),
             back: q('Hai phẩy bốn mươi lăm. Tiếng Anh viết 2.45 và đọc two point four five.', 'Hai phay bon muoi lam. In English it is written 2.45: two point four five.') },
           { id: 'zeros-end', front: q('Vì sao 0,5 = 0,50?', 'Why is 0.5 = 0.50?'),
-            back: q('5 phần mười bằng 50 phần trăm: cả hai đều tô nửa hình vuông.', '5 tenths equal 50 hundredths: both colour half the square.'),
+            back: q('5 phần mười bằng 50 phần trăm, cả hai đều tô nửa hình vuông.', '5 tenths equal 50 hundredths: both colour half the square.'),
             figure: { svg: picHalf, alt: q('5 cột và 50 ô tô bằng nhau.', '5 columns and 50 cells cover the same area.') } },
           { id: 'compare-myth', front: q('0,25 và 0,3, số nào lớn hơn? Vì sao?', 'Which is bigger, 0.25 or 0.3? Why?'),
-            back: q('0,3 lớn hơn. Phần nguyên bằng nhau thì so hàng phần mười: 2 < 3.', '0.3 is bigger. The whole parts are equal, so compare the tenths: 2 < 3.'),
+            back: q('0,3 lớn hơn. Phần nguyên bằng nhau thì so hàng phần mười, thấy 2 < 3.', '0.3 is bigger. The whole parts are equal, so compare the tenths: 2 < 3.'),
             figure: { svg: picGridsCmp, alt: q('25 ô so với 30 ô.', '25 cells next to 30 cells.') } },
           { id: 'half-decimal', front: q('Phân số 1/2 viết thành số thập phân thế nào? Cho ví dụ.', 'How do you write 1/2 as a decimal? Give an example.'),
             back: q('1/2 = 5/10 = 0,5. Ví dụ nửa mét là 0,5 m, tức 5 dm.', '1/2 = 5/10 = 0.5. For example half a metre is 0.5 m, that is 5 dm.') }

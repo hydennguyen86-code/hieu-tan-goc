@@ -218,7 +218,7 @@
         en: 'A square with 1 km sides has an area of 1 km². The 1 km = 1 000 m side is cut into 10 pieces of 100 m. Each square with 100 m sides is 1 hectare, so 1 km² = 100 ha.' };
       else if (st.level === 1) m = st.pitch
         ? { vi: 'Sân bóng đá 105 m × 68 m = 7 140 m², khoảng 0,7 ha. Sân dài hơn 100 m một chút nhưng hẹp hơn nhiều, nên nhỏ hơn 1 ha.', en: 'A 105 m × 68 m football pitch is 7 140 m², about 0.7 ha. It is a little longer than 100 m but much narrower, so it is smaller than 1 ha.' }
-        : { vi: 'Đây là 1 ha: hình vuông cạnh 100 m. Mỗi ô nhỏ cạnh 10 m có diện tích 10 × 10 = 100 m². 100 ô × 100 m² = 10 000 m², nên 1 ha = 10 000 m².',
+        : { vi: 'Đây là 1 ha, tức hình vuông cạnh 100 m. Mỗi ô nhỏ cạnh 10 m có diện tích 10 × 10 = 100 m². 100 ô × 100 m² = 10 000 m², nên 1 ha = 10 000 m².',
           en: 'This is 1 ha: a square with 100 m sides. Each small square has 10 m sides, so its area is 10 × 10 = 100 m². 100 squares × 100 m² = 10 000 m², so 1 ha = 10 000 m².' };
       else if (st.level === 2) m = { vi: 'Hình vuông cạnh 10 m có 100 ô 1 m², tức là 100 m². Mỗi lần phóng to, cạnh nhỏ đi 10 lần nhưng diện tích nhỏ đi 100 lần.', en: 'A square with 10 m sides holds 100 squares of 1 m², that is 100 m². Each zoom makes the side 10 times smaller but the area 100 times smaller.' };
       else if (st.level === 3) m = { vi: 'Đây là 1 m². Cạnh 1 m = 10 dm, nên có 10 × 10 = 100 ô 1 dm². Vậy 1 m² = 100 dm². Phủ kín 1 km² cần 1 000 000 ô 1 m², nên 1 km² = 1 000 000 m².',

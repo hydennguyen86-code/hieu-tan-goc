@@ -271,7 +271,7 @@
     steps: {
       hook: {
         scenario: q('Con cho một thìa đất vườn vào lọ nước, đậy nắp, lắc thật kĩ. Rồi con để lọ yên đến hôm sau.', 'You put a spoon of garden soil into a jar of water, close the lid and shake it hard. Then you leave the jar alone until the next day.'),
-        figure: { svg: picHook, alt: q('Lọ nước có đất ở đáy, lọ được lắc thành nước đục, và lọ thứ ba bị che bằng dấu hỏi.', 'A jar of water with soil at the bottom, the same jar shaken into muddy water, and a third jar hidden behind a question mark.') },
+        figure: { svg: picHook, alt: q('Lọ nước có đất ở đáy, lọ đã lắc thành nước đục, và lọ thứ ba che bằng dấu hỏi.', 'A jar of water with soil at the bottom, the same jar shaken into muddy water, and a third jar hidden behind a question mark.') },
         prompt: q('Hôm sau, lọ đất trông thế nào?', 'What does the jar look like the next day?'),
         options: [
           { text: q('Nước vẫn đục mãi như lúc lắc', 'Still muddy, just like after shaking') },
@@ -311,7 +311,7 @@
             figure: { svg: picBubblesPlain, alt: q('Hòn đất khô ở đáy cốc nước, bọt khí nổi lên.', 'Dry soil at the bottom of a glass of water, with bubbles rising.') },
             options: [
               { text: q('Khe đất có không khí', 'The gaps in soil hold air'), correct: true, feedback: q('Đúng rồi. Nước chui vào các khe nhỏ trong đất, đẩy không khí ra thành bọt.', 'Yes. Water gets into the tiny gaps in the soil and pushes the air out as bubbles.') },
-              { text: q('Trong đất có rất nhiều nước', 'The soil is full of water'), feedback: q('Đất này khô mà. Bọt khí là không khí bị nước đẩy ra, không phải nước.', 'This soil is dry. The bubbles are air pushed out by the water, not water.') },
+              { text: q('Trong đất có rất nhiều nước', 'The soil is full of water'), feedback: q('Đất này khô mà. Bọt khí là không khí do nước đẩy ra, không phải nước.', 'This soil is dry. The bubbles are air pushed out by the water, not water.') },
               { text: q('Đất gặp nước thì tan thành khí', 'Soil turns into gas in water'), feedback: q('Hòn đất vẫn nằm nguyên ở đáy cốc. Bọt là không khí vốn có sẵn trong đất.', 'The lump is still at the bottom. The bubbles are air that was already in the soil.') }
             ],
             explain: q('Giữa các hạt đất có khe nhỏ chứa không khí. Nước vào chiếm chỗ thì không khí thoát ra.', 'Between the bits of soil are tiny gaps full of air. When water takes their place, the air comes out.') } },
@@ -329,7 +329,7 @@
           { type: 'callout', kind: 'model', text: q('Lọ đất là một mô hình. Độ dày các lớp trong bài chỉ là số minh hoạ. Đất mỗi nơi có thành phần khác nhau.', 'The soil jar is a model. The layer sizes in this lesson are made-up numbers. Real soil is different from place to place.') },
           { type: 'chain', title: q('Mùn từ đâu ra?', 'Where does humus come from?'), items: [
             { svg: picHumus, alt: q('Lá rụng trên mặt đất, mũi tên chỉ sang đống mùn màu sẫm có giun và vi khuẩn.', 'Fallen leaves on the ground, an arrow to a dark heap of humus with an earthworm and bacteria.'),
-              text: q('Lá rụng, xác con vật bị giun, vi khuẩn phân huỷ thành mùn.', 'Worms and bacteria break down dead leaves and animals into humus.') },
+              text: q('Giun và vi khuẩn phân huỷ lá rụng, xác con vật thành mùn.', 'Worms and bacteria break down dead leaves and animals into humus.') },
             { svg: picDarkPale, alt: q('Hai đống đất: đống bên trái màu sẫm, nhiều hạt vụn tơi; đống bên phải màu nhạt, chặt.', 'Two heaps of soil: the left one is dark and crumbly; the right one is pale and packed.'),
               text: q('Đất có nhiều mùn thường màu sẫm và tơi xốp hơn.', 'Soil with lots of humus is usually darker and more crumbly.') }
           ] },
@@ -341,7 +341,7 @@
               text: q('Rễ hút nước và chất khoáng hoà tan trong nước để nuôi cây.', 'Roots take up water and the minerals dissolved in it to feed the plant.') },
             { svg: picRootsAir, alt: q('Hai chậu cây: chậu đất tơi có cây tươi; chậu ngập nước có cây héo.', 'Two pots: the one with loose soil has a fresh plant; the flooded one has a wilted plant.'),
               text: q('Rễ cũng cần không khí. Đất ngập nước lâu, cây héo.', 'Roots need air too. In soil flooded for long, the plant wilts.') },
-            { svg: picSandPot, alt: q('Hai chậu cây được tưới như nhau: chậu chỉ có cát có cây nhỏ, lá vàng; chậu đất mùn có cây xanh tốt.', 'Two pots watered the same: the sand-only pot has a small yellow plant; the humus-rich pot has a big green one.'),
+            { svg: picSandPot, alt: q('Hai chậu cây tưới nước như nhau: chậu chỉ có cát thì cây nhỏ, lá vàng; chậu đất mùn thì cây xanh tốt.', 'Two pots watered the same: the sand-only pot has a small yellow plant; the humus-rich pot has a big green one.'),
               text: q('Cây ở chậu đất mùn tốt hơn ở chậu chỉ có cát.', 'A plant grows better in humus-rich soil than in sand alone.') }
           ] },
           { type: 'check', question: { id: 'c-flood', type: 'mcq',
@@ -375,7 +375,7 @@
         ],
         links: [
           { lesson: 's3-plant-parts', note: q('Ở lớp 3 con đã học rễ hút nước và giữ cây. Bài này cho thấy rễ lấy những thứ ấy từ đất.', 'In grade 3 you learned that roots take in water and hold the plant. This lesson shows they get them from the soil.') },
-          { lesson: 's4-air', note: q('Ở lớp 4 con thấy hòn đất sủi bọt trong bài về không khí: đó là không khí trong khe đất.', 'In grade 4 you saw soil bubbling in the lesson on air: that is the air in the gaps of the soil.') },
+          { lesson: 's4-air', note: q('Ở lớp 4 con thấy hòn đất sủi bọt trong bài về không khí, đó chính là không khí trong khe đất.', 'In grade 4 you saw soil bubbling in the lesson on air: that is the air in the gaps of the soil.') },
           { lesson: 's5-mixtures', note: q('Bài sau con học hỗn hợp. Lọ đất lắc với nước cũng là một hỗn hợp, để lắng thì tách ra.', 'Next you learn about mixtures. Soil shaken with water is a mixture too, and settling separates it.') }
         ]
       },
@@ -386,7 +386,7 @@
             prompt: q('Mỗi thí nghiệm cho con biết trong đất có gì?', 'What does each test show is in soil?'),
             buckets: [ { id: 'air', label: q('Không khí', 'Air') }, { id: 'water', label: q('Nước', 'Water') }, { id: 'solid', label: q('Chất khoáng, mùn', 'Minerals, humus') } ],
             items: [
-              { text: q('Hòn đất khô thả vào nước sủi bọt', 'Dry soil bubbles in water'), bucket: 'air', feedback: q('Bọt là không khí trong khe đất bị nước đẩy ra.', 'The bubbles are air pushed out of the gaps by water.') },
+              { text: q('Hòn đất khô thả vào nước sủi bọt', 'Dry soil bubbles in water'), bucket: 'air', feedback: q('Bọt là không khí trong khe đất do nước đẩy ra.', 'The bubbles are air pushed out of the gaps by water.') },
               { text: q('Nắm đất ẩm làm ướt tờ giấy', 'Damp soil wets a sheet of paper'), bucket: 'water', feedback: q('Giấy ướt vì trong đất có nước.', 'The paper gets wet because the soil holds water.') },
               { text: q('Sỏi, cát lắng dưới đáy lọ', 'Gravel and sand settle at the bottom'), bucket: 'solid', feedback: q('Sỏi, cát là chất khoáng trong đất.', 'Gravel and sand are minerals in soil.') },
               { text: q('Vụn màu sẫm nổi trên mặt nước', 'Dark bits float on the water'), bucket: 'solid', feedback: q('Vụn sẫm nổi lên là mùn, phần do xác lá, xác con vật tạo ra.', 'The dark floating bits are humus, made from dead leaves and animals.') },
@@ -429,7 +429,7 @@
             figure: { svg: picSettledPlain, alt: q('Lọ đất vườn đã lắng: ba lớp ở đáy, nước ở giữa, một lớp sẫm ở trên cùng.', 'A settled jar of garden soil: three layers at the bottom, water in the middle, a dark layer on top.') },
             answer: 3, tolerance: 0, unit: q('lớp', 'layers'),
             commonErrors: [
-              { value: 4, feedback: q('Lớp sẫm trên cùng là mùn, nó nổi trên mặt nước chứ không nằm ở đáy.', 'The dark top layer is humus. It floats on the water; it is not at the bottom.') },
+              { value: 4, feedback: q('Lớp sẫm trên cùng là mùn. Mùn nổi trên mặt nước chứ không nằm ở đáy.', 'The dark top layer is humus. It floats on the water; it is not at the bottom.') },
               { value: 5, feedback: q('Nước và mùn không nằm ở đáy. Con chỉ đếm các lớp dưới nước thôi.', 'Water and humus are not at the bottom. Count only the layers under the water.') }
             ],
             wrongFeedback: q('Con đếm từ đáy lọ lên đến chỗ nước bắt đầu: sỏi, cát, sét.', 'Count from the bottom up to where the water starts: gravel, sand, clay.'),
@@ -449,7 +449,7 @@
             prompt: q('Rễ cây lấy những gì từ đất? Con chọn tất cả ý đúng.', 'What do roots take from the soil? Choose all that are right.'),
             options: [
               { text: q('Nước', 'Water'), correct: true, feedback: q('Đúng, rễ hút nước từ đất.', 'Yes, roots take up water from the soil.') },
-              { text: q('Chất khoáng', 'Minerals'), correct: true, feedback: q('Đúng, chất khoáng hoà tan trong nước được rễ hút lên.', 'Yes, minerals dissolved in water are taken up by the roots.') },
+              { text: q('Chất khoáng', 'Minerals'), correct: true, feedback: q('Đúng, rễ hút chất khoáng hoà tan trong nước.', 'Yes, minerals dissolved in water are taken up by the roots.') },
               { text: q('Không khí', 'Air'), correct: true, feedback: q('Đúng, rễ cần không khí trong khe đất để thở.', 'Yes, roots need the air in the gaps of the soil to breathe.') },
               { text: q('Ánh nắng', 'Sunlight'), feedback: q('Ánh nắng chiếu vào lá, không ở trong đất.', 'Sunlight falls on the leaves; it is not in the soil.') },
               { text: q('Chính đất để ăn', 'The soil itself, as food'), feedback: q('Cây không ăn đất. Đất trong chậu gần như không vơi đi.', 'Plants do not eat soil. The soil in a pot hardly goes down.') }
@@ -476,7 +476,7 @@
           { id: 'a-loosen', type: 'mcq', kind: 'real-world',
             prompt: q('Vì sao bố mẹ hay xới đất quanh gốc cây trong vườn?', 'Why do parents often loosen the soil around garden plants?'),
             options: [
-              { text: q('Để đất tơi, có thêm không khí', 'To make it loose, with more air'), correct: true, feedback: q('Chuẩn luôn. Xới đất làm đất tơi xốp, có thêm khe chứa không khí và nước cho rễ.', 'Yes. Loosening makes the soil crumbly, with more gaps for air and water for the roots.') },
+              { text: q('Để đất tơi, có thêm không khí', 'To make it loose, with more air'), correct: true, feedback: q('Đúng rồi. Xới đất làm đất tơi xốp, có thêm khe chứa không khí và nước cho rễ.', 'Yes. Loosening makes the soil crumbly, with more gaps for air and water for the roots.') },
               { text: q('Để đất nén chặt, giữ cây hơn', 'To pack it hard, to hold the plant'), feedback: q('Đất nén chặt thì hết khe chứa không khí và nước. Xới là để đất tơi ra.', 'Packed soil has no gaps for air and water. Loosening does the opposite.') },
               { text: q('Để đất khô, bỏ bớt nước đi', 'To dry it out and remove water'), feedback: q('Rễ vẫn cần nước. Xới đất là để có chỗ cho cả nước và không khí.', 'Roots still need water. Loosening makes room for both water and air.') }
             ],
@@ -505,10 +505,10 @@
             back: q('Hạt sỏi to và nặng nên chìm xuống trước tiên. Sét mịn lắng sau cùng.', 'Gravel is big and heavy, so it sinks first. Fine clay settles last.'),
             figure: { svg: picSettle1, alt: q('Sỏi đã chìm xuống đáy, mùn nổi lên trên.', 'Gravel has sunk to the bottom; humus floats on top.') } },
           { id: 'soil-humus', front: q('Mùn từ đâu mà có?', 'Where does humus come from?'),
-            back: q('Từ lá rụng, xác con vật bị giun và vi khuẩn phân huỷ.', 'From dead leaves and animals broken down by worms and bacteria.') },
+            back: q('Từ lá rụng, xác con vật do giun và vi khuẩn phân huỷ.', 'From dead leaves and animals broken down by worms and bacteria.') },
           { id: 'soil-dark', front: q('Nhìn đất, làm sao đoán đất nào nhiều mùn?', 'How can you guess which soil has more humus?'),
             back: q('Đất nhiều mùn thường màu sẫm và tơi xốp hơn.', 'Humus-rich soil is usually darker and more crumbly.') },
-          { id: 'soil-roots', front: q('Ở lớp 3 con học rễ làm gì. Đất giúp rễ thế nào?', 'In grade 3 you learned what roots do. How does soil help them?'),
+          { id: 'soil-roots', front: q('Ở lớp 3 con đã học rễ cây làm gì. Vậy đất giúp rễ thế nào?', 'In grade 3 you learned what roots do. How does soil help them?'),
             back: q('Đất cho rễ chỗ bám để cây đứng vững, và cho rễ nước, chất khoáng, không khí.', 'Soil gives roots something to grip, and gives them water, minerals and air.') },
           { id: 'soil-eat', front: q('Bạn nói: “Cây ăn đất nên lớn lên.” Đúng không?', 'A friend says: “Plants eat soil to grow.” Right?'),
             back: q('Chưa đúng. Rễ lấy nước và chất khoáng từ đất. Lá tự làm ra chất nuôi cây.', 'No. Roots take water and minerals from soil. Leaves make the plant\'s food.') },
