@@ -3,7 +3,7 @@
   'use strict';
   root.KL.registerLesson({
     "id": "m5-speed",
-    "version": 1,
+    "version": 2,
     "minutes": 25,
     "summary": {
       "vi": "Cùng đi một giờ, xe nào đi được xa hơn?",
@@ -195,7 +195,7 @@
             "type": "callout",
             "kind": "myth",
             "text": {
-              "vi": "Đi lâu gấp đôi thì quãng đường mới gấp đôi, nếu giữ đều vận tốc.",
+              "vi": "Nếu giữ đều vận tốc, đi lâu gấp đôi thì quãng đường cũng gấp đôi.",
               "en": "At a steady speed, doubling the time doubles the distance."
             }
           },
@@ -363,7 +363,7 @@
             "type": "mcq",
             "kind": "find-error",
             "prompt": {
-              "vi": "Bạn đổi 12 km/giờ thành 12 m/phút. Sai ở đâu?",
+              "vi": "Một bạn đổi 12 km/giờ thành 12 m/phút. Bạn ấy sai ở đâu?",
               "en": "A friend rewrites 12 km/h as 12 m/min. What went wrong?"
             },
             "explain": {
@@ -444,7 +444,7 @@
                   "en": "48 hours"
                 },
                 "feedback": {
-                  "vi": "Cộng vận tốc với quãng đường không cho thời gian.",
+                  "vi": "Cộng vận tốc với quãng đường không ra thời gian.",
                   "en": "Adding speed and distance cannot give time."
                 }
               }
@@ -455,7 +455,7 @@
             "type": "mcq",
             "kind": "explain",
             "prompt": {
-              "vi": "Dùng km/giờ thì thời gian cần ghi theo gì?",
+              "vi": "Khi dùng đơn vị km/giờ, thời gian cần tính theo gì?",
               "en": "What unit of time goes with km/h?"
             },
             "explain": {
@@ -480,7 +480,7 @@
                   "en": "Minutes"
                 },
                 "feedback": {
-                  "vi": "Nếu đề cho phút, đổi sang giờ trước khi nhân.",
+                  "vi": "Nếu đề cho phút, con đổi sang giờ trước khi nhân.",
                   "en": "Convert minutes to hours before multiplying."
                 }
               },
@@ -513,7 +513,7 @@
               "en": "Two bikes ride towards each other at 18 and 12 km/h. How much closer do they get in one hour?"
             },
             "explain": {
-              "vi": "Mỗi xe bớt một đoạn khỏi khoảng cách. Cộng 18 và 12.",
+              "vi": "Mỗi xe rút ngắn một đoạn của khoảng cách, nên con cộng 18 và 12.",
               "en": "Each bike covers part of the gap. Add 18 and 12."
             },
             "options": [
@@ -523,7 +523,7 @@
                   "en": "30 km"
                 },
                 "feedback": {
-                  "vi": "Mỗi xe bớt một đoạn khỏi khoảng cách. Cộng 18 và 12.",
+                  "vi": "Mỗi xe rút ngắn một đoạn của khoảng cách, nên con cộng 18 và 12.",
                   "en": "Each bike covers part of the gap. Add 18 and 12."
                 },
                 "correct": true
@@ -590,7 +590,7 @@
                   "en": "18 km"
                 },
                 "feedback": {
-                  "vi": "Xe trước cũng đi nên cần trừ đoạn xe trước đi.",
+                  "vi": "Xe trước cũng chạy tiếp nên con phải trừ quãng đường xe trước đi.",
                   "en": "The front bike moves too, so subtract its distance."
                 }
               }
@@ -640,7 +640,7 @@
               "en": "What if two bikes approach each other?"
             },
             "back": {
-              "vi": "Cộng vận tốc để tìm mức giảm khoảng cách mỗi giờ.",
+              "vi": "Cộng hai vận tốc để tìm xem mỗi giờ hai xe gần nhau thêm bao nhiêu.",
               "en": "Add the speeds to find how much the gap shrinks each hour."
             }
           },
@@ -651,7 +651,7 @@
               "en": "What if a faster bike follows a slower one?"
             },
             "back": {
-              "vi": "Lấy hiệu hai vận tốc để biết khoảng cách giảm.",
+              "vi": "Lấy hiệu hai vận tốc để biết hai xe gần nhau nhanh đến mức nào.",
               "en": "Subtract the speeds to find how quickly the gap shrinks."
             }
           }

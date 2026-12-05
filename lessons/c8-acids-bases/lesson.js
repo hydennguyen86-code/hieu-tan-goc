@@ -58,7 +58,7 @@
   }
 
   KL.registerLesson({
-    id: 'c8-acids-bases', version: 1, minutes: 22,
+    id: 'c8-acids-bases', version: 2, minutes: 22,
     summary: q('Giấy quỳ đổi màu thế nào trong nước chanh? Con dùng màu và pH để phân loại dung dịch.',
       'How does litmus change in lemon juice? Use colour and pH to classify solutions.'),
     terms: [q('acid', 'acid'), q('base', 'base'), q('kiềm', 'alkali'), q('giấy quỳ tím', 'purple litmus paper'),
@@ -71,7 +71,7 @@
     ],
     steps: {
       hook: {
-        scenario: q('Con có cốc nước chanh và cốc nước xà phòng. Có hai mẩu giấy quỳ tím giống nhau.',
+        scenario: q('Con có cốc nước chanh, cốc nước xà phòng và hai mẩu giấy quỳ tím giống nhau.',
           'You have lemon juice and soapy water. You also have two identical pieces of purple litmus.'),
         prompt: q('Mẩu quỳ trong nước chanh sẽ đổi sang màu gì?', 'What colour will the litmus in lemon juice turn?'),
         options: [{ text: q('Đỏ', 'Red') }, { text: q('Xanh', 'Blue') }, { text: q('Vẫn tím', 'Still purple') }],
@@ -79,7 +79,7 @@
         reveal: q('Nước chanh có tính acid nên làm quỳ tím chuyển đỏ.', 'Lemon juice is acidic, so it turns purple litmus red.')
       },
       explore: {
-        intro: q('Con bấm tên dung dịch để quan sát pH minh hoạ và màu giấy quỳ.', 'Select a solution to see its illustrative pH and litmus colour.'),
+        intro: q('Con chọn một dung dịch để xem pH minh hoạ và màu giấy quỳ.', 'Select a solution to see its illustrative pH and litmus colour.'),
         widget: 'c8-acids-bases/ph-lab',
         tasks: [
           { id: 'acid', auto: true, text: q('Chọn nước chanh hoặc giấm. pH nằm phía nào của số 7?', 'Select lemon juice or vinegar. Which side of 7 is its pH on?') },
@@ -93,13 +93,13 @@
           { type: 'chain', title: q('Đọc pH và giải thích trung hoà', 'Read pH and explain neutralisation'), items: [figScale, figNeutral] },
           { type: 'text', text: q('Kiềm là base tan trong nước. Acid có thể phản ứng với magnesium hoặc zinc, giải phóng hydrogen. Acid và base phản ứng tạo muối và nước.',
             'An alkali is a water-soluble base. Acids can react with magnesium or zinc and release hydrogen. An acid and a base react to form a salt and water.') },
-          { type: 'callout', kind: 'myth', text: q('pH càng thấp, dung dịch càng có tính acid. pH cao hơn 7 cho biết dung dịch có tính base.',
+          { type: 'callout', kind: 'myth', text: q('Dung dịch có pH dưới 7 có tính acid. pH cao hơn 7 cho biết dung dịch có tính base.',
             'A lower pH means a more acidic solution. A pH above 7 means the solution is basic.') },
           { type: 'callout', kind: 'myth', text: q('Màu quỳ cho biết dung dịch có tính acid hay base. Muốn ước lượng pH, con dùng giấy pH và bảng màu đi kèm.',
             'Litmus shows whether a solution is acidic or basic. To estimate pH, use pH paper and its matching colour chart.') },
           { type: 'callout', kind: 'warning', text: q('Con chỉ quan sát mô phỏng ở nhà. Thí nghiệm với acid hay kiềm phải làm cùng bố mẹ hoặc thầy cô. Không nếm hoặc tự pha chất tẩy rửa.',
             'Use the simulation at home. Do acid or alkali experiments with a parent or teacher. Do not taste or mix cleaning products.') },
-          { type: 'callout', kind: 'model', text: q('pH mô phỏng là giá trị gần đúng. Nhãn hàng hoặc cách pha có thể làm kết quả đổi. Màu quỳ gần pH 7 khó phân biệt.',
+          { type: 'callout', kind: 'model', text: q('pH trong mô phỏng là giá trị gần đúng. Nhãn hàng hoặc cách pha có thể làm kết quả khác đi. Màu quỳ gần pH 7 cũng khó phân biệt.',
             'Simulated pH values are approximate. Brands and dilutions can change the result. Litmus colours near pH 7 can be hard to distinguish.') },
           { type: 'check', question: mc('check-ph', 'explain', q('Dung dịch có pH 4 thuộc loại nào?', 'What type of solution has pH 4?'),
             q('Acid', 'Acidic'), [
@@ -119,12 +119,12 @@
       },
       practice: {
         questions: [
-          mc('p-ph-order', 'find-error', q('Bạn nói dung dịch pH 3 ít acid hơn dung dịch pH 5. Con sửa thế nào?',
+          mc('p-ph-order', 'find-error', q('Một bạn nói dung dịch pH 3 ít acid hơn dung dịch pH 5. Con sửa lại thế nào?',
             'A friend says a pH 3 solution is less acidic than a pH 5 solution. How would you correct this?'),
             q('pH 3 có tính acid hơn', 'pH 3 is more acidic'), [
               [q('Cả hai có tính base', 'Both are basic'), q('Cả hai giá trị đều thấp hơn 7.', 'Both values are below 7.')],
               [q('Hai dung dịch có độ acid bằng nhau', 'Both are equally acidic'), q('Thang pH phân biệt được 3 và 5.', 'The pH scale distinguishes 3 from 5.')]
-            ], q('Trong hai dung dịch, pH thấp hơn biểu thị tính acid cao hơn.', 'Of these two solutions, lower pH means more acidic.')),
+            ], q('Trong hai dung dịch này, mẫu có pH thấp hơn có tính acid rõ hơn.', 'Of these two solutions, lower pH means more acidic.')),
           mc('p-base', 'what-if', q('Nếu đổi nước chanh thành dung dịch base rõ rệt, màu quỳ sẽ ngả sang đâu?',
             'If you replace lemon juice with a clearly basic solution, which colour will litmus shift towards?'),
             q('Ngả xanh', 'Towards blue'), [
@@ -147,7 +147,7 @@
       apply: {
         intro: q('Con đọc kết quả đo để phân loại vài dung dịch quanh nhà.', 'Read measurements to classify some solutions around the home.'),
         questions: [
-          mc('a-garden', 'real-world', q('Mẫu nước từ đất có pH 6. Mẫu có tính gì?', 'Water from a soil sample has pH 6. How do you classify it?'),
+          mc('a-garden', 'real-world', q('Mẫu nước lấy từ đất có pH 6. Mẫu này có tính gì?', 'Water from a soil sample has pH 6. How do you classify it?'),
             q('Có tính acid', 'It is acidic'), [
               [q('Có tính base', 'It is basic'), q('Dung dịch base có pH lớn hơn 7.', 'A basic solution has a pH greater than 7.')],
               [q('Là dung dịch trung tính', 'It is a neutral solution'), q('Trung tính ứng với pH 7 ở nhiệt độ phòng.', 'Neutral pH is 7 at room temperature.')]
@@ -155,7 +155,7 @@
           mc('a-paper', 'real-world', q('Con muốn biết dung dịch có pH gần 5 hay 7. Con chọn dụng cụ nào?',
             'You want to tell whether a solution is closer to pH 5 or pH 7. Which tool should you choose?'),
             q('Giấy pH và bảng màu', 'pH paper and its colour chart'), [
-              [q('Giấy quỳ tím đơn lẻ', 'Purple litmus on its own'), q('Quỳ cho biết xu hướng acid hay base, khó đọc được số pH.', 'Litmus indicates acidity or basicity, but it is hard to read a pH number from it.')],
+              [q('Giấy quỳ tím đơn lẻ', 'Purple litmus on its own'), q('Giấy quỳ cho biết tính acid hay base. Muốn đọc số pH, con cần dụng cụ đo phù hợp.', 'Litmus indicates acidity or basicity, but it is hard to read a pH number from it.')],
               [q('Nhiệt kế để đo dung dịch', 'A thermometer to test the solution'), q('Nhiệt kế đo nhiệt độ.', 'A thermometer measures temperature.')]
             ], q('Giấy pH có bảng màu đối chiếu từng khoảng pH.', 'pH paper has a colour chart for different pH ranges.'))
         ]

@@ -3,7 +3,7 @@
   'use strict';
   root.KL.registerLesson({
     "id": "m9-inscribed-angles",
-    "version": 1,
+    "version": 2,
     "minutes": 25,
     "summary": {
       "vi": "Đứng ở đâu trên mép vòng tròn để nhìn một đường kính dưới góc vuông?",
@@ -173,7 +173,7 @@
             "type": "callout",
             "kind": "myth",
             "text": {
-              "vi": "Để tìm cung bị chắn, chọn cung nối hai đầu dây mà không đi qua đỉnh góc.",
+              "vi": "Để tìm cung bị chắn, con chọn cung nối hai đầu dây mà không đi qua đỉnh góc.",
               "en": "The intercepted arc joins the chord endpoints without passing through the vertex."
             }
           },
@@ -379,11 +379,11 @@
             "type": "mcq",
             "kind": "find-error",
             "prompt": {
-              "vi": "Bạn nói góc nội tiếp bằng số đo cung bị chắn. Cần sửa gì?",
+              "vi": "Một bạn nói góc nội tiếp bằng số đo cung bị chắn. Cần sửa lại thế nào?",
               "en": "A friend says an inscribed angle equals its arc measure. What needs fixing?"
             },
             "explain": {
-              "vi": "Định lí góc nội tiếp cho hệ số một phần hai.",
+              "vi": "Theo định lí góc nội tiếp, số đo góc bằng một nửa số đo cung.",
               "en": "The inscribed angle theorem gives a factor of one half."
             },
             "options": [
@@ -393,7 +393,7 @@
                   "en": "The angle is half the arc measure"
                 },
                 "feedback": {
-                  "vi": "Định lí góc nội tiếp cho hệ số một phần hai.",
+                  "vi": "Theo định lí góc nội tiếp, số đo góc bằng một nửa số đo cung.",
                   "en": "The inscribed angle theorem gives a factor of one half."
                 },
                 "correct": true
@@ -560,7 +560,7 @@
                   "en": "55°"
                 },
                 "feedback": {
-                  "vi": "Muốn tìm cung từ góc thì nhân hai.",
+                  "vi": "Muốn tìm số đo cung từ góc nội tiếp thì nhân đôi.",
                   "en": "Double the angle to get the arc measure."
                 }
               }
@@ -606,7 +606,7 @@
           {
             "id": "half",
             "front": {
-              "vi": "Góc nội tiếp bằng bao nhiêu phần số đo cung?",
+              "vi": "Góc nội tiếp bằng bao nhiêu phần số đo cung bị chắn?",
               "en": "How does an inscribed angle compare with its arc?"
             },
             "back": {

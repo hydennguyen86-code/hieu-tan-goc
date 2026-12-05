@@ -58,8 +58,8 @@
     label(110, 254, 'M = F × d') + label(289, 254, 'F₁d₁ = F₂d₂'), 278);
 
   KL.registerLesson({
-    id: 'p8-lever', version: 1, minutes: 33,
-    summary: q('Vì sao tay nắm cửa nằm xa bản lề? Dùng mô hình để xem lực và khoảng cách cùng làm vật quay thế nào.', 'Why is a door handle far from its hinges? Use a model to see how force and distance work together to turn things.'),
+    id: 'p8-lever', version: 2, minutes: 33,
+    summary: q('Vì sao tay nắm cửa nằm xa bản lề? Con dùng mô hình để xem lực và khoảng cách cùng làm vật quay thế nào.', 'Why is a door handle far from its hinges? Use a model to see how force and distance work together to turn things.'),
     terms: [
       q('trục quay', 'axis of rotation'), q('điểm tựa', 'fulcrum'), q('giá của lực', 'line of action'),
       q('cánh tay đòn', 'lever arm'), q('moment lực', 'moment of a force'), q('đòn bẩy', 'lever')
@@ -99,7 +99,7 @@
           tile(figLevel, '6 N cách O 0,2 m, 4 N cách O 0,3 m, hai lực hướng xuống.', '6 N at 0.2 m and 4 N at 0.3 m from O, acting downwards.', 'Một bên 6 × 0,2, bên kia 4 × 0,3. Hai moment đều bằng 1,2 N·m.', '6 × 0.2 on one side, 4 × 0.3 on the other. Both moments equal 1.2 N·m.')
         ] },
         { type: 'callout', kind: 'model', text: q('Mô hình giữ thanh nằm ngang để so moment. Bỏ qua trọng lượng thanh và ma sát ở điểm tựa. Khi hai moment ngược chiều cân bằng thì F₁d₁ = F₂d₂.', 'The model holds the bar horizontal to compare moments. It ignores the bar’s weight and friction at the pivot. Opposite moments balance when F₁d₁ = F₂d₂.') },
-        { type: 'callout', kind: 'myth', text: q('**Bên có lực lớn hơn luôn hạ xuống.** Hãy so moment F × d. Với cánh tay đòn dài, lực nhỏ vẫn có thể cân bằng lực lớn.', '**The larger force always moves down.** Compare F × d. A smaller force on a longer arm can balance a larger one.') },
+        { type: 'callout', kind: 'myth', text: q('**Bên có lực lớn hơn luôn hạ xuống.** Con hãy so moment F × d. Với cánh tay đòn dài, lực nhỏ vẫn có thể cân bằng lực lớn.', '**The larger force always moves down.** Compare F × d. A smaller force on a longer arm can balance a larger one.') },
         { type: 'chain', title: q('Vị trí điểm tựa, vật và chỗ đặt lực', 'Positions of pivot, load and effort'), items: [
           tile(figClass1, 'Điểm tựa O ở giữa hai chỗ đặt lực. Hai lực cùng hướng xuống.', 'Pivot O lies between the two forces. Both forces point down.', 'Bập bênh có điểm tựa ở giữa. Ấn một đầu làm đầu kia đi lên.', 'A seesaw has its pivot in the middle. Pushing down at one end lifts the other.'),
           tile(figClass2, 'O ở ngoài, tải F₁ gần O hơn lực nâng F₂.', 'O is outside the force pair. Load F₁ is closer to it than effort F₂.', 'Xe cút kít đặt vật gần trục bánh xe hơn tay nâng nên có thể dùng lực nhỏ hơn.', 'A wheelbarrow puts the load closer to the wheel axle than the handles, so a smaller upward force can lift it.'),
@@ -120,7 +120,7 @@
         ]
       },
       practice: { questions: [
-        mcq('p-through', 'find-error', 'Bạn nói ấn ngay tại O vẫn làm thanh quay nếu ấn mạnh. Vì sao bạn nhầm?', 'A friend says a strong push at O still turns the bar. What is wrong?', [
+        mcq('p-through', 'find-error', 'Một bạn nói ấn ngay tại O vẫn làm thanh quay nếu ấn mạnh. Vì sao bạn ấy nhầm?', 'A friend says a strong push at O still turns the bar. What is wrong?', [
           o('Cánh tay đòn bằng 0.', 'The lever arm is zero.', 'Giá của lực đi qua O, nên moment bằng 0.', 'The line of action crosses O, so its moment is zero.', true),
           o('Lực tại O luôn hướng lên.', 'A force at O always points up.', 'Con vẫn có thể ấn xuống tại O. Chính khoảng cách bằng 0 làm moment bằng 0.', 'You can push down at O. The zero distance makes the moment zero.'),
           o('Chỉ kéo mới tạo moment lực.', 'Only a pull produces a moment.', 'Đẩy cũng làm quay khi giá lực không qua trục.', 'A push also turns an object if its line does not pass through the pivot.')
@@ -142,7 +142,7 @@
         ], 'So hai moment theo hai chiều. Moment lớn hơn quyết định chiều quay.', 'Compare moments in the two directions. The larger one determines the turning tendency.')
       ] },
       apply: {
-        intro: q('Tìm điểm tựa trước. Sau đó nhìn theo đường tác dụng của lực để tìm khoảng cách vuông góc.', 'Find the pivot first. Then follow the line of action and look for the perpendicular distance.'),
+        intro: q('Con tìm điểm tựa trước. Sau đó nhìn theo giá của lực để tìm khoảng cách vuông góc.', 'Find the pivot first. Then follow the line of action and look for the perpendicular distance.'),
         questions: [
           mcq('a-door', 'real-world', 'Cùng một vị trí xa bản lề, con đẩy cửa theo hướng nào để lực làm quay mạnh nhất?', 'At a fixed spot far from the hinge, which direction gives your push the largest moment?', [
             o('Vuông góc với mặt cửa.', 'Perpendicular to the door.', 'Nhìn từ trên, khoảng cách vuông góc đến giá lực dài nhất.', 'In a top view, this gives the largest perpendicular distance to the force line.', true),
@@ -155,10 +155,10 @@
             o('Chỗ nào cũng như nhau.', 'Anywhere in the tray.', 'Trọng lượng giữ nguyên nhưng moment đổi theo vị trí.', 'The weight stays the same but its moment changes with position.')
           ], 'Trục bánh xe là điểm tựa. Đặt tải gần trục làm giảm cánh tay đòn của tải.', 'The wheel axle is the fulcrum. Putting the load closer shortens the load arm.')
         ],
-        mission: q('Quan sát tay nắm và bản lề của một cánh cửa. Chỉ ra điểm tựa và vẽ mũi tên đẩy cửa nhìn từ trên.', 'Look at a door handle and its hinges. Point out the pivot and sketch a push arrow as seen from above.')
+        mission: q('Con quan sát tay nắm và bản lề của một cánh cửa. Chỉ ra điểm tựa rồi vẽ mũi tên đẩy cửa nhìn từ trên.', 'Look at a door handle and its hinges. Point out the pivot and sketch a push arrow as seen from above.')
       },
       review: { cards: [
-        { id: 'pivot', front: q('Điểm tựa của đòn bẩy là gì?', 'What is a lever’s fulcrum?'), back: q('Đó là điểm trên trục quay dùng để xác định cánh tay đòn.', 'It is the point on the axis used to find the lever arms.') },
+        { id: 'pivot', front: q('Điểm tựa của đòn bẩy là gì?', 'What is a lever’s fulcrum?'), back: q('Đó là điểm trên trục quay, dùng để đo cánh tay đòn.', 'It is the point on the axis used to find the lever arms.') },
         { id: 'distance', front: q('Đo cánh tay đòn như thế nào?', 'How do you measure a lever arm?'), back: q('Đo khoảng cách vuông góc từ điểm tựa tới giá của lực.', 'Measure the perpendicular distance from the pivot to the force line.') },
         { id: 'zero', front: q('Vì sao lực qua O có moment bằng 0?', 'Why does a force through O have zero moment?'), back: q('Cánh tay đòn bằng 0 nên tích F × d bằng 0.', 'The lever arm is zero, so F × d is zero.') },
         { id: 'balance', front: q('Khi nào hai lực làm đòn bẩy cân bằng?', 'When do two forces balance a lever?'), back: q('Khi chúng gây quay ngược chiều và có hai moment bằng nhau.', 'When they give equal moments in opposite directions.') },

@@ -84,7 +84,7 @@
         } else {
           var next = advance(stage, action);
           if (next === stage) {
-            message(stage === 'flower' ? { vi: 'Cánh hoa không có bao phấn. Con thử nhị hoa.', en: 'Petals have no anthers. Try the stamen.' } :
+            message(stage === 'flower' ? { vi: 'Cánh hoa không có bao phấn. Con thử chọn nhị hoa.', en: 'Petals have no anthers. Try the stamen.' } :
               { vi: 'Hạt phấn cần tới đầu nhụy. Con thử chỗ khác.', en: 'Pollen needs to reach the stigma. Try another place.' });
             return;
           }

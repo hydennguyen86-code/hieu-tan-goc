@@ -77,8 +77,8 @@
   }
 
   KL.registerLesson({
-    id: 's5-flowers', version: 1, minutes: 20,
-    summary: q('Theo dấu hạt phấn từ hoa này đến hoa khác, rồi xem hoa tạo quả và hạt thế nào.', 'Follow pollen from flower to flower, then find out how fruits and seeds grow.'),
+    id: 's5-flowers', version: 2, minutes: 20,
+    summary: q('Con theo dấu hạt phấn từ hoa này đến hoa khác, rồi xem hoa tạo quả và hạt thế nào.', 'Follow pollen from flower to flower, then find out how fruits and seeds grow.'),
     terms: [
       q('nhị hoa', 'stamen'), q('nhụy hoa', 'pistil'), q('bao phấn', 'anther'), q('đầu nhụy', 'stigma'),
       q('bầu nhụy', 'ovary'), q('noãn', 'ovule'), q('thụ phấn', 'pollination'), q('thụ tinh', 'fertilisation')
@@ -129,12 +129,12 @@
         ]
       },
       practice: { questions: [
-        question('p-stage', 'find-error', q('Mai nói hạt phấn tới đầu nhụy là thụ tinh. Sửa thế nào?', 'Mai calls pollen landing on the stigma fertilisation. What is the right word?'), [
-          choice(q('Đó là lúc quả lớn', 'That is fruit starting to grow'), q('Quả phát triển sau đó trong vòng đời đang xét.', 'Fruit grows later in this life cycle.')),
+        question('p-stage', 'find-error', q('Mai nói hạt phấn tới đầu nhụy là thụ tinh. Con sửa lại thế nào?', 'Mai calls pollen landing on the stigma fertilisation. What is the right word?'), [
+          choice(q('Đó là lúc quả lớn', 'That is fruit starting to grow'), q('Quả chỉ lớn lên ở bước sau đó.', 'Fruit grows later in this life cycle.')),
           choice(q('Đó là lúc hạt nảy mầm', 'That is a seed starting to grow'), q('Lúc này chưa có hạt để nảy mầm.', 'There are no seeds yet.')),
           choice(q('Đó là thụ phấn', 'That is pollination'), q('Hạt phấn tới đầu nhụy là thụ phấn.', 'Pollination is pollen reaching the stigma.'), true)
         ], q('Thụ phấn xảy ra trước thụ tinh.', 'Pollination comes before fertilisation.')),
-        question('p-petal', 'what-if', q('Ong để hạt phấn trên cánh hoa. Hạt phấn ấy còn cần tới đâu?', 'A bee leaves pollen on a petal. Where does it still need to go?'), [
+        question('p-petal', 'what-if', q('Ong làm rơi hạt phấn lên cánh hoa. Hạt phấn ấy còn cần tới đâu?', 'A bee leaves pollen on a petal. Where does it still need to go?'), [
           choice(q('Lá ở gần hoa', 'A leaf near the flower'), q('Lá không nhận phấn để sinh sản.', 'Leaves do not receive pollen for reproduction.')),
           choice(q('Đầu nhụy', 'The stigma'), q('Hoa được thụ phấn khi hạt phấn đến đầu nhụy.', 'A flower is pollinated when pollen reaches its stigma.'), true),
           choice(q('Gốc của cánh hoa', 'The base of the petal'), q('Cánh hoa không phải chỗ nhận hạt phấn.', 'Petals are not where pollen needs to land.'))
@@ -153,12 +153,12 @@
       apply: {
         intro: q('Con theo dấu hạt phấn và quả trong vườn.', 'Follow pollen and fruit in a garden.'),
         questions: [
-          question('a-pumpkin', 'real-world', q('Ong ghé hoa bí đực rồi hoa bí cái. Ong có thể chuyển gì?', 'A bee visits a male pumpkin flower, then a female one. What can the bee carry between them?'), [
+          question('a-pumpkin', 'real-world', q('Ong ghé hoa bí đực rồi sang hoa bí cái. Ong có thể mang theo gì?', 'A bee visits a male pumpkin flower, then a female one. What can the bee carry between them?'), [
             choice(q('Noãn của hoa', 'The flower’s ovules'), q('Noãn ở trong bầu nhụy hoa cái.', 'Ovules are inside the ovary of the female flower.')),
             choice(q('Hạt phấn', 'Pollen'), q('Hạt phấn có thể bám vào ong rồi rơi lên đầu nhụy.', 'Pollen can stick to the bee and later land on the stigma.'), true),
             choice(q('Hạt đã nảy mầm', 'A seed that has sprouted'), q('Hạt phát triển sau thụ tinh, trong quả.', 'Seeds develop in the fruit after fertilisation.'))
           ], q('Ong có thể đưa phấn từ hoa đực tới hoa cái cùng loài.', 'A bee can transfer pollen from a male flower to a female flower of the same kind.')),
-          question('a-fruit', 'real-world', q('Một quả bí non lớn lên từ phần nào của hoa cái?', 'Which part of the female flower grows into a small pumpkin?'), [
+          question('a-fruit', 'real-world', q('Quả bí non lớn lên từ bộ phận nào của hoa cái?', 'Which part of the female flower grows into a small pumpkin?'), [
             choice(q('Cánh hoa đã héo', 'The wilted petals'), q('Cánh hoa héo dần khi quả lớn.', 'Petals wilt as the fruit grows.')),
             choice(q('Đầu nhụy nhận phấn', 'The stigma that receives pollen'), q('Đầu nhụy nhận hạt phấn. Quả lớn lên ở gốc nhụy.', 'The stigma receives pollen. The fruit grows at the base of the pistil.')),
             choice(q('Bầu nhụy', 'The ovary'), q('Bầu nhụy ở gốc nhụy sẽ lớn thành quả.', 'The ovary at the base of the pistil grows into the fruit.'), true)

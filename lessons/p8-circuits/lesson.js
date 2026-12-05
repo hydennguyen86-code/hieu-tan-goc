@@ -45,7 +45,7 @@
   var directionTile = tile(reverse, 'Đổi cực pin. Mũi tên trong mạch ngoài đảo chiều.',
     'Reverse the cell. All arrows in the external circuit reverse.',
     'Dòng điện quy ước đi từ cực dương đến cực âm ở mạch ngoài.', 'Conventional current goes from positive to negative in the external circuit.');
-  var symbolTile = tile(symbols, 'Ba kí hiệu, lần lượt là pin, công tắc và bóng đèn.',
+  var symbolTile = tile(symbols, 'Ba kí hiệu lần lượt là pin, công tắc và bóng đèn.',
     'Three symbols, for a cell, a switch and a lamp.',
     'Sơ đồ dùng kí hiệu cho từng bộ phận.', 'Circuit diagrams use symbols for their parts.');
   var check = mcq('check-path', 'explain', 'Công tắc đã đóng mà dây bị đứt. Đèn thế nào?', 'The switch is closed but a wire is broken. What does the lamp do?', [
@@ -54,7 +54,7 @@
     option('Đèn sáng hơn.', 'It gets brighter.', 'Không có dòng điện chạy qua đèn khi mạch bị hở.', 'An open loop carries no current through the lamp.')
   ]);
   KL.registerLesson({
-    id: 'p8-circuits', version: 1, minutes: 28,
+    id: 'p8-circuits', version: 2, minutes: 28,
     summary: q('Vì sao đèn pin tắt khi chỉ hở một chỗ? Con thử đóng, ngắt và đổi cực pin trong mô phỏng.',
       'Why does one break turn a torch off? Try closing, breaking and reversing a simple circuit.'),
     terms: [q('dòng điện', 'electric current'), q('nguồn điện', 'power source'), q('mạch kín', 'closed circuit'),
@@ -72,7 +72,7 @@
         prompt: q('Nếu lò xo chạm lại vào pin, đèn sẽ thế nào?', 'What happens if the spring touches the cell again?'),
         options: [{ text: q('Đèn có thể sáng.', 'It can light.') }, { text: q('Đèn vẫn tắt.', 'It stays off.') }],
         answer: 0,
-        reveal: q('Chạm lại làm đường dẫn kín. Nếu pin và bóng tốt, dòng điện chạy qua đèn.', 'Contact completes the loop. With a working cell and bulb, current passes through the lamp.')
+        reveal: q('Khi lò xo chạm lại, mạch trở nên kín. Nếu pin và bóng còn tốt, dòng điện chạy qua đèn.', 'Contact completes the loop. With a working cell and bulb, current passes through the lamp.')
       },
       explore: {
         widget: 'p8-circuits/circuit-lab',
@@ -100,7 +100,7 @@
           'Closing the switch completes just one part. A break elsewhere still keeps the lamp off.') },
         { type: 'callout', kind: 'model', text: q('Mô hình dùng pin và bóng đèn sợi đốt lí tưởng. Khi đảo pin, bóng vẫn sáng. Một số thiết bị như đèn LED chỉ làm việc theo một chiều.',
           'The model uses an ideal cell and filament lamp. Reversing the cell leaves the lamp lit. Some devices, such as LEDs, only work in one direction.') },
-        { type: 'callout', kind: 'warning', text: q('Nếu lắp mạch pin thật, hãy làm cùng bố mẹ hoặc thầy cô. Không dùng điện lưới và không nối tắt hai cực pin.',
+        { type: 'callout', kind: 'warning', text: q('Nếu lắp mạch pin thật, con nhớ làm cùng bố mẹ hoặc thầy cô. Không dùng điện lưới và không nối tắt hai cực pin.',
           'Build a real battery circuit only with an adult or teacher. Never use mains electricity or connect the cell terminals directly.') },
         { type: 'check', question: check }
       ] },
@@ -110,7 +110,7 @@
         keyPoints: [symbolTile, closeTile, cutTile, directionTile]
       },
       practice: { questions: [
-        mcq('one-contact', 'find-error', 'Bạn nối một đầu bóng với pin rồi mong bóng sáng. Bạn thiếu gì?', 'A friend connects one lamp terminal to the cell. What is missing?', [
+        mcq('one-contact', 'find-error', 'Một bạn nối một đầu bóng đèn với pin rồi mong đèn sáng. Bạn ấy thiếu gì?', 'A friend connects one lamp terminal to the cell. What is missing?', [
           option('Đường nối về cực kia.', 'A path back to the other terminal.', 'Hai đầu đèn phải nằm trên một đường dẫn kín qua nguồn.', 'Both lamp terminals must be part of a complete loop through the source.', true),
           option('Một dây nữa về cùng cực.', 'Another wire to the same terminal.', 'Hai dây về cùng một cực không tạo đường qua pin.', 'Two wires to the same terminal do not form a loop through the cell.'),
           option('Một công tắc đang mở.', 'An open switch.', 'Công tắc mở sẽ tạo thêm chỗ hở.', 'An open switch would add a break.')
@@ -121,8 +121,8 @@
           option('Mũi tên biến mất.', 'They disappear.', 'Mạch vẫn kín, nên đèn sợi đốt vẫn có dòng điện qua.', 'The loop remains closed, so the filament still carries current.')
         ]),
         mcq('symbol', 'explain', 'Vạch dài trong kí hiệu pin chỉ cực nào?', 'Which terminal is the longer line in a cell symbol?', [
-          option('Cực dương của pin.', 'The positive terminal.', 'Vạch dài biểu diễn cực dương.', 'The long line is the positive terminal.', true),
-          option('Cực âm của pin.', 'The negative terminal.', 'Vạch ngắn mới biểu diễn cực âm.', 'The short line is the negative terminal.'),
+          option('Cực dương của pin.', 'The positive terminal.', 'Vạch dài chỉ cực dương.', 'The long line is the positive terminal.', true),
+          option('Cực âm của pin.', 'The negative terminal.', 'Vạch ngắn mới chỉ cực âm.', 'The short line is the negative terminal.'),
           option('Tiếp điểm công tắc.', 'A switch contact.', 'Công tắc có các tiếp điểm và cần gạt riêng.', 'A switch has separate contacts and a moving arm.')
         ]),
         mcq('electrons', 'explain', 'Trong dây kim loại, electron dịch chuyển so với chiều dòng điện quy ước thế nào?', 'In a metal wire, how does electron drift compare with conventional current?', [
@@ -136,7 +136,7 @@
         questions: [
           mcq('torch', 'real-world', 'Trong mô hình đèn pin, công tắc đang mở. Muốn đèn sáng, con làm gì?',
             'The switch in a torch model is open. How can you light the lamp?', [
-              option('Đóng công tắc.', 'Close the switch.', 'Đóng công tắc nối hai tiếp điểm để hoàn thành đường dẫn.', 'Closing the switch joins its contacts and completes the loop.', true),
+              option('Đóng công tắc.', 'Close the switch.', 'Đóng công tắc giúp nối hai tiếp điểm, làm mạch kín lại.', 'Closing the switch joins its contacts and completes the loop.', true),
               option('Rút pin khỏi mạch.', 'Remove the cell.', 'Không có nguồn điện thì mạch này không hoạt động.', 'This circuit needs its source.'),
               option('Ngắt thêm một dây.', 'Disconnect another wire.', 'Thêm chỗ hở vẫn làm đèn tắt.', 'Another break keeps the lamp off.')
             ]),
@@ -151,7 +151,7 @@
       review: { cards: [
         { id: 'current', front: q('Dòng điện là gì?', 'What is electric current?'), back: q('Dòng chuyển dời có hướng của các hạt mang điện.', 'Directed motion of charged particles.') },
         { id: 'path', front: q('Khi nào đèn sợi đốt sáng trong mô hình?', 'When does the filament lamp light in the model?'), back: q('Khi có pin và đường nối kín qua đèn.', 'When a cell powers a complete loop through the lamp.') },
-        { id: 'switch', front: q('Mở công tắc thay đổi gì?', 'What changes when a switch opens?'), back: q('Hai tiếp điểm tách ra, làm hở đường dẫn.', 'Its contacts separate and open the path.') },
+        { id: 'switch', front: q('Mở công tắc làm thay đổi gì?', 'What changes when a switch opens?'), back: q('Hai tiếp điểm tách ra, làm hở đường dẫn.', 'Its contacts separate and open the path.') },
         { id: 'symbol', front: q('Vạch dài của kí hiệu pin chỉ gì?', 'What does the long line in a cell symbol represent?'), back: q('Vạch dài chỉ cực dương.', 'It represents the positive terminal.') },
         { id: 'direction', front: q('Dòng điện quy ước có chiều nào ở mạch ngoài?', 'Which way does conventional current go in the external circuit?'), back: q('Từ cực dương qua các bộ phận rồi về cực âm.', 'From the positive terminal through the circuit to the negative terminal.') }
       ] }

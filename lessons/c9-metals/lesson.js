@@ -59,10 +59,10 @@
       label(332, 362, 'Fe đẩy Cu', 'Fe displaces Cu', GREEN, 15);
   })(), 405);
 
-  var figPhysical = { svg: physical, alt: q('Một đoạn dây có vỏ bọc và lõi đồng lộ ra trong hình cắt.', 'A cutaway of a wire shows the insulation and the copper core.'),
+  var figPhysical = { svg: physical, alt: q('Hình cắt một đoạn dây điện cho thấy lớp vỏ bọc và lõi đồng bên trong.', 'A cutaway of a wire shows the insulation and the copper core.'),
     text: q('Đồng dẫn điện. Kim loại thường dẫn nhiệt, dễ dát mỏng hoặc kéo sợi và có ánh kim.',
       'Copper conducts electricity. Metals generally conduct heat, can be shaped or drawn into wire, and have a metallic shine.') };
-  var figOxide = { svg: oxide, alt: q('Tấm đồng màu cam chuyển thành lớp copper(II) oxide sẫm màu. Phương trình 2Cu + O₂ → 2CuO.',
+  var figOxide = { svg: oxide, alt: q('Tấm đồng màu cam phủ lớp copper(II) oxide sẫm màu. Phương trình là 2Cu + O₂ → 2CuO.',
     'An orange copper plate develops a dark copper(II) oxide coating. Equation: 2Cu + O₂ → 2CuO.'),
     text: q('Nhiều kim loại phản ứng với oxygen tạo oxide. Khi đun nóng trong oxygen, đồng tạo CuO.',
       'Many metals react with oxygen to form oxides. When heated in oxygen, copper forms CuO.') };
@@ -85,7 +85,7 @@
   }
 
   KL.registerLesson({
-    id: 'c9-metals', version: 1, minutes: 25,
+    id: 'c9-metals', version: 2, minutes: 25,
     summary: q('Vì sao sắt đẩy được đồng ra khỏi dung dịch muối đồng? Dãy hoạt động hoá học giúp con dự đoán.',
       'Why can iron displace copper from a copper salt solution? Use the activity series to predict it.'),
     terms: [q('ánh kim', 'metallic lustre'), q('tính dẻo', 'malleability'), q('oxide kim loại', 'metal oxide'),
@@ -128,7 +128,7 @@
             'The series is ordered by chemical reactivity. Copper conducts electricity well even though it is below iron in the series.') },
           { type: 'callout', kind: 'myth', text: q('H là mốc so sánh. Kim loại đứng trước H có thể giải phóng H₂ trong HCl loãng. Kim loại đứng sau H như Cu không làm được vậy.',
             'H is a reference point. Metals before H can release H₂ in dilute HCl. Metals after H, such as Cu, do not.') },
-          { type: 'callout', kind: 'warning', text: q('Chỉ quan sát mô phỏng ở nhà. Thí nghiệm với acid hay nhiệt phải làm cùng bố mẹ hoặc thầy cô. Không thử với lửa hoặc điện lưới.',
+          { type: 'callout', kind: 'warning', text: q('Con chỉ quan sát mô phỏng ở nhà. Thí nghiệm với acid hay nhiệt phải làm cùng bố mẹ hoặc thầy cô. Không thử với lửa hoặc điện lưới.',
             'Use only the simulation at home. Acid or heat experiments must be done with a parent or teacher. Do not use fire or wall power.') },
           { type: 'callout', kind: 'model', text: q('Mô phỏng cho thấy có phản ứng hay không. Tốc độ thật còn phụ thuộc nhiệt độ, nồng độ và lớp phủ trên kim loại.',
             'The model shows whether a reaction happens. The real rate also depends on temperature, concentration and coatings on the metal.') },
@@ -157,10 +157,10 @@
               [q('Đồng, Cu', 'Copper, Cu'), q('Cu nằm ngay sau H.', 'Cu is directly after H.')],
               [q('Bạc, Ag', 'Silver, Ag'), q('Ag đứng sau cả H và Cu.', 'Ag is after both H and Cu.')]
             ], q('Fe đứng trước H. Cu và Ag đều đứng sau.', 'Fe is before H. Cu and Ag are after it.')),
-          mc('p-mistake', 'find-error', q('Bạn nói Cu dẫn điện tốt nên đẩy được Fe khỏi FeSO₄. Bạn lẫn hai tính chất nào?',
+          mc('p-mistake', 'find-error', q('Một bạn nói Cu dẫn điện tốt nên đẩy được Fe khỏi FeSO₄. Bạn ấy nhầm hai tính chất nào?',
             'A friend says Cu conducts so well that it displaces Fe from FeSO₄. Which properties did they confuse?'),
             q('Dẫn điện và hoạt động hoá học', 'Conductivity and chemical reactivity'), [
-              [q('Dẫn nhiệt và khả năng kéo sợi', 'Heat conduction and ductility'), q('Bạn dùng khả năng dẫn điện để đoán một phản ứng.', 'Your friend used electrical conductivity to predict a reaction.')],
+              [q('Dẫn nhiệt và khả năng kéo sợi', 'Heat conduction and ductility'), q('Bạn ấy dùng khả năng dẫn điện để đoán một phản ứng hoá học.', 'Your friend used electrical conductivity to predict a reaction.')],
               [q('Ánh kim và tính dẫn nhiệt', 'Lustre and heat conduction'), q('Hai tính chất này không phải căn cứ để dự đoán phản ứng thế.', 'Neither of these properties predicts displacement.')]
             ], q('Cu dẫn điện tốt nhưng đứng sau Fe. Dùng dãy hoạt động để dự đoán phản ứng thế.',
               'Cu conducts electricity well but is below Fe. Use the activity series to predict displacement.')),
@@ -170,7 +170,7 @@
               [q('Nhiều bọt hơn Zn', 'More bubbles than with Zn'), q('Ag nằm sau H, không giải phóng H₂ với HCl loãng.', 'Ag is after H and does not release H₂ with dilute HCl.')],
               [q('Vẫn xuất hiện như Zn', 'The same as with Zn'), q('Zn và Ag nằm về hai phía của H.', 'Zn and Ag are on opposite sides of H.')]
             ], q('Ag đứng sau H nên không giải phóng H₂ trong HCl loãng.', 'Ag is after H, so it does not release H₂ in dilute HCl.')),
-          mc('p-oxide', 'explain', q('Lớp màu đen tạo khi đồng phản ứng với oxygen trong ví dụ là gì?',
+          mc('p-oxide', 'explain', q('Lớp màu đen tạo thành khi đồng phản ứng với oxygen trong ví dụ là gì?',
             'What is the dark layer that forms when copper reacts with oxygen in the example?'),
             q('Copper(II) oxide', 'Copper(II) oxide'), [
               [q('Copper(II) sulfate', 'Copper(II) sulfate'), q('Trong ví dụ chỉ có đồng và oxygen, không có nguồn sulfate.', 'The example contains only copper and oxygen, with no source of sulfate.')],
@@ -179,9 +179,9 @@
         ]
       },
       apply: {
-        intro: q('Tách câu hỏi về công dụng khỏi câu hỏi về phản ứng.', 'Separate questions about uses from questions about chemical reactions.'),
+        intro: q('Con tách riêng câu hỏi về công dụng với câu hỏi về phản ứng.', 'Separate questions about uses from questions about chemical reactions.'),
         questions: [
-          mc('a-wire', 'real-world', q('Tính chất nào của đồng giúp lõi dây dẫn điện làm việc?', 'Which property makes copper work as the core of an electrical wire?'),
+          mc('a-wire', 'real-world', q('Tính chất nào giúp đồng làm tốt vai trò lõi dây dẫn điện?', 'Which property makes copper work as the core of an electrical wire?'),
             q('Dẫn điện tốt', 'Good electrical conductivity'), [
               [q('Có bề mặt ánh kim', 'A shiny metallic surface'), q('Độ sáng không quyết định dòng điện chạy qua lõi.', 'Shininess does not determine current through the core.')],
               [q('Đứng trước H trong dãy', 'Being before H in the series'), q('Cu đứng sau H. Dãy dự đoán phản ứng, không đo khả năng dẫn điện.', 'Cu is after H. The series predicts reactions, not conductivity.')]

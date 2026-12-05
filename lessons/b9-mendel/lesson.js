@@ -3,10 +3,10 @@
   'use strict';
   root.KL.registerLesson({
     "id": "b9-mendel",
-    "version": 1,
+    "version": 2,
     "minutes": 25,
     "summary": {
-      "vi": "Khi hai cây đều cho hạt vàng, đời sau vẫn có thể có hạt xanh. Hãy thử phép lai một tính trạng.",
+      "vi": "Khi hai cây đều cho hạt vàng, đời sau vẫn có thể có hạt xanh. Con thử phép lai một tính trạng.",
       "en": "Two yellow-seed parents can produce green seeds. Explore a single-trait cross."
     },
     "terms": [
@@ -94,7 +94,7 @@
       },
       "explore": {
         "intro": {
-          "vi": "Chọn kiểu gene của hai cây. Xem giao tử ghép thành từng cặp và đếm kiểu hình.",
+          "vi": "Con chọn kiểu gene của hai cây. Xem giao tử ghép thành từng cặp rồi đếm kiểu hình.",
           "en": "Choose the parent genotypes. See how gametes pair and count the phenotypes."
         },
         "widget": "b9-mendel/cross-lab",
@@ -251,7 +251,7 @@
       "summary": {
         "figure": {
           "alt": {
-            "vi": "Khi hai cây đều cho hạt vàng, đời sau vẫn có thể có hạt xanh. Hãy thử phép lai một tính trạng.",
+            "vi": "Khi hai cây đều cho hạt vàng, đời sau vẫn có thể có hạt xanh. Con thử phép lai một tính trạng.",
             "en": "Two yellow-seed parents can produce green seeds. Explore a single-trait cross."
           },
           "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"13\" width=\"152\" height=\"42\" rx=\"12\" fill=\"#ddd6fe\"/><text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"21\" font-weight=\"700\">Mendel</text><path d=\"M200 54 V75 H68 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"6\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(10 96) scale(.29)\"><circle cx=\"113\" cy=\"49\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"287\" cy=\"49\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M200 71 V111 l-8 -9 m8 9 l8 -9\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"155\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/></g><text x=\"68\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">F₁</text><path d=\"M200 54 V75 H200 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"138\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(142 96) scale(.29)\"><path d=\"M110 74 H290 V200 H110 Z M200 74 V200 M110 139 H290\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"109\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"109\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"169\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"169\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/></g><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Kiểu gene</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Genotype</text><path d=\"M200 54 V75 H332 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"270\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(274 96) scale(.29)\"><circle cx=\"86\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"238\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"314\" cy=\"113\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/></g><text class=\"vi\" x=\"332\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Kiểu hình</text><text class=\"en\" x=\"332\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Phenotype</text></svg>"
@@ -345,7 +345,7 @@
             "type": "mcq",
             "kind": "find-error",
             "prompt": {
-              "vi": "Bạn nói hạt vàng Aa đã mất allele a. Sai ở đâu?",
+              "vi": "Một bạn nói hạt vàng Aa đã mất allele a. Bạn ấy sai ở đâu?",
               "en": "A friend says an Aa yellow seed has lost allele a. What is wrong?"
             },
             "explain": {
@@ -441,7 +441,7 @@
               "en": "Why do both AA and Aa give yellow seeds?"
             },
             "explain": {
-              "vi": "Chỉ cần có A thì kiểu hình vàng xuất hiện trong ví dụ này.",
+              "vi": "Trong ví dụ này, chỉ cần có A thì kiểu hình vàng đã xuất hiện.",
               "en": "One copy of A is enough to give yellow in this example."
             },
             "options": [
@@ -451,7 +451,7 @@
                   "en": "A is completely dominant over a"
                 },
                 "feedback": {
-                  "vi": "Chỉ cần có A thì kiểu hình vàng xuất hiện trong ví dụ này.",
+                  "vi": "Trong ví dụ này, chỉ cần có A thì kiểu hình vàng đã xuất hiện.",
                   "en": "One copy of A is enough to give yellow in this example."
                 },
                 "correct": true
@@ -462,7 +462,7 @@
                   "en": "a is lost from the Aa plant"
                 },
                 "feedback": {
-                  "vi": "Cây Aa vẫn mang allele a và có thể truyền nó.",
+                  "vi": "Cây Aa vẫn mang allele a và có thể truyền cho đời sau.",
                   "en": "An Aa plant still carries a and can pass it on."
                 }
               },
@@ -562,7 +562,7 @@
                   "en": "Yes, every four includes one green"
                 },
                 "feedback": {
-                  "vi": "Các kết quả trong bảng biểu thị khả năng, không phải thứ tự hạt.",
+                  "vi": "Các ô trong bảng chỉ cho biết khả năng, không phải thứ tự hạt.",
                   "en": "The boxes show possibilities, not the order of the seeds."
                 }
               },
