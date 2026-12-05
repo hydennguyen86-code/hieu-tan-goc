@@ -138,7 +138,7 @@
     id: 's3-digestion',
     version: 1,
     minutes: 22,
-    summary: q('Con nuốt miếng cơm. Nó rơi thẳng xuống bụng, hay đi một chuyến dài qua nhiều chặng?', 'You swallow a bite of rice. Does it drop straight into your tummy, or take a long trip with many stops?'),
+    summary: q('Con nuốt miếng cơm. Miếng cơm rơi thẳng xuống bụng, hay đi một chuyến dài qua nhiều chặng?', 'You swallow a bite of rice. Does it drop straight into your tummy, or take a long trip with many stops?'),
 
     terms: [
       { vi: 'cơ quan tiêu hoá', en: 'digestive system', note: q('các bộ phận biến thức ăn thành chất bổ dưỡng và thải cặn bã', 'the parts that turn food into nutrients and get rid of waste') },
@@ -199,7 +199,7 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: q('Miếng cơm không rơi thẳng xuống bụng. Nó đi qua một đường ống dài, qua 6 chặng.',
+          { type: 'text', text: q('Miếng cơm không rơi thẳng xuống bụng, mà đi qua một đường ống dài gồm 6 chặng.',
             'The rice does not drop straight into the tummy. It travels through a long tube with 6 stops.') },
           { type: 'figure', svg: picTract,
             alt: q('Cơ thể nhìn từ phía trước. Ống tiêu hoá đánh số: 1 miệng, 2 thực quản, 3 dạ dày, 4 ruột non cuộn ở giữa bụng, 5 ruột già bao quanh, 6 hậu môn. Mũi tên nhỏ chỉ chiều đi của thức ăn.',
@@ -208,7 +208,7 @@
           { type: 'chain', title: q('Miếng cơm đi qua từng chặng', 'The rice, stop by stop'), items: [
             { svg: STOP.mouth, alt: q('Chặng 1, miệng: răng nghiền miếng cơm thành mẩu nhỏ, có giọt nước bọt.', 'Stop 1, mouth: teeth grind the rice into small bits, with drops of saliva.'),
               text: q('Ở **miệng**, răng nghiền nhỏ cơm. Nước bọt làm cơm mềm, ướt.', 'In the **mouth**, teeth grind the rice. Saliva makes it soft and wet.') },
-            { svg: STOP.esophagus, alt: q('Chặng 2, thực quản: ống bóp lại phía trên viên cơm, đẩy nó xuống.', 'Stop 2, oesophagus: the tube squeezes above the ball of rice and pushes it down.'),
+            { svg: STOP.esophagus, alt: q('Chặng 2, thực quản: ống bóp lại phía trên viên cơm rồi đẩy xuống.', 'Stop 2, oesophagus: the tube squeezes above the ball of rice and pushes it down.'),
               text: q('**Thực quản** bóp từng đợt, đẩy cơm xuống dạ dày.', 'The **oesophagus** squeezes in waves and pushes the rice down to the stomach.') },
             { svg: STOP.stomach, alt: q('Chặng 3, dạ dày: túi cong hình chữ J, bên trong cơm đã nhuyễn.', 'Stop 3, stomach: a J-shaped bag; inside, the rice is now mushy.'),
               text: q('**Dạ dày** co bóp, nhào cơm nhuyễn như cháo.', 'The **stomach** squeezes and churns the rice into mush, like porridge.') },
@@ -217,7 +217,7 @@
             { svg: STOP.large, alt: q('Chặng 5, ruột già: ống to, nước đi ra ngoài ống, còn lại cục bã màu nâu.', 'Stop 5, large intestine: a wide tube; water leaves it, and brown lumps of waste are left.'),
               text: q('Cặn bã xuống **ruột già**. Ruột già hút bớt nước, cặn bã thành phân.', 'Waste goes to the **large intestine**. It takes back water, and the waste becomes poo.') },
             { svg: STOP.anus, alt: q('Chặng 6, hậu môn: cục phân đi ra ngoài, bên cạnh là cái bồn cầu.', 'Stop 6, anus: the poo leaves the body; a toilet is next to it.'),
-              text: q('Phân được thải ra ngoài qua **hậu môn**.', 'The poo leaves the body through the **anus**.') }
+              text: q('Phân thải ra ngoài qua **hậu môn**.', 'The poo leaves the body through the **anus**.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Thức ăn rơi thẳng xuống bụng.”** Chưa đúng. Thực quản bóp, đẩy thức ăn đi xuống. Nhờ vậy, phi hành gia ở trạm vũ trụ vẫn nuốt được.',
             '**“Food just falls into your tummy.”** Not true. The oesophagus squeezes and pushes food down. That is why astronauts in a space station can still swallow.') },
@@ -230,7 +230,7 @@
             ],
             explain: q('Miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn.', 'Mouth, oesophagus, stomach, small intestine, large intestine, anus.') } },
           { type: 'figure', svg: picGlands,
-            alt: q('Cùng cơ thể, ống tiêu hoá vẽ mờ. Nổi rõ: tuyến nước bọt cạnh miệng, gan to ở bụng trên bên phải cơ thể, tuỵ nằm dưới dạ dày.', 'The same body with the tract drawn faint. Standing out: salivary glands by the mouth, the big liver in the upper right of the body, the pancreas under the stomach.'),
+            alt: q('Vẫn hình cơ thể ấy, ống tiêu hoá vẽ mờ. Nổi rõ tuyến nước bọt cạnh miệng, gan to ở bụng trên bên phải và tuỵ nằm dưới dạ dày.', 'The same body with the tract drawn faint. Standing out: salivary glands by the mouth, the big liver in the upper right of the body, the pancreas under the stomach.'),
             caption: q('Tuyến tiêu hoá nằm ngoài ống. Chúng tiết dịch giúp biến đổi thức ăn.', 'Digestive glands sit outside the tube. Their juices help change the food.') },
           { type: 'chain', title: q('Ăn để làm gì?', 'Why do we eat?'), items: [
             { svg: picUse, alt: q('Bát cơm, một mũi tên tới bạn nhỏ (nuôi cơ thể), một mũi tên tới bồn cầu (thải cặn bã).', 'A bowl of rice; one arrow goes to a child (feeds the body), one to a toilet (removes waste).'),
@@ -318,7 +318,7 @@
               { text: q('Hậu môn', 'Anus') }
             ],
             wrongFeedback: q('Con nhớ lại trò chơi: cơm vào miệng trước, ra ở hậu môn sau cùng. Dạ dày ở giữa thực quản và ruột non.', 'Think of the game: the rice goes into the mouth first and leaves at the anus last. The stomach is between the oesophagus and the small intestine.'),
-            explain: q('Miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn: một đường ống liền.', 'Mouth, oesophagus, stomach, small intestine, large intestine, anus: one long tube.') },
+            explain: q('Miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn nối thành một đường ống liền.', 'Mouth, oesophagus, stomach, small intestine, large intestine, anus: one long tube.') },
 
           { id: 'p-jobs', type: 'classify', kind: 'explain',
             prompt: q('Việc này diễn ra ở đâu?', 'Where does this happen?'),
@@ -326,7 +326,7 @@
             items: [
               { text: q('Răng nghiền nhỏ thức ăn', 'Teeth grind the food'), bucket: 'mouth', feedback: q('Răng ở trong miệng. Nhai là việc đầu tiên.', 'Teeth are in the mouth. Chewing is the first job.') },
               { text: q('Nước bọt làm thức ăn mềm, ướt', 'Saliva makes food soft and wet'), bucket: 'mouth', feedback: q('Nước bọt chảy vào miệng, giúp cơm dễ nuốt.', 'Saliva flows into the mouth and makes the rice easy to swallow.') },
-              { text: q('Co bóp, nhào thức ăn nhuyễn', 'Churns food into mush'), bucket: 'stomach', feedback: q('Dạ dày như một cái túi biết bóp, nhào thức ăn như cháo.', 'The stomach is like a bag that squeezes food into porridge.') },
+              { text: q('Co bóp, nhào thức ăn nhuyễn', 'Churns food into mush'), bucket: 'stomach', feedback: q('Dạ dày như một cái túi, co bóp rồi nhào thức ăn nhuyễn như cháo.', 'The stomach is like a bag that squeezes food into porridge.') },
               { text: q('Chất bổ dưỡng thấm vào máu', 'Nutrients pass into the blood'), bucket: 'small', feedback: q('Chất bổ dưỡng thấm qua thành ruột non vào máu.', 'Nutrients pass through the wall of the small intestine into the blood.') },
               { text: q('Gan, tuỵ đổ dịch vào đây', 'The liver and pancreas pour juices in here'), bucket: 'small', feedback: q('Dịch của gan và tuỵ chảy vào ruột non.', 'Juices from the liver and pancreas flow into the small intestine.') },
               { text: q('Hút bớt nước, cặn bã thành phân', 'Takes back water, waste becomes poo'), bucket: 'large', feedback: q('Ruột già hút nước từ cặn bã, tạo thành phân.', 'The large intestine takes water from the waste and makes poo.') }
@@ -338,7 +338,7 @@
             options: [
               { text: q('Dạ dày không có răng để nghiền', 'The stomach has no teeth to grind'), correct: true, feedback: q('Đúng. Chỉ răng mới nghiền nhỏ được. Miếng to làm dạ dày vất vả, lại dễ hóc.', 'Yes. Only teeth can grind food small. Big bites make the stomach work hard, and you may choke.') },
               { text: q('Na đúng, dạ dày nghiền được hết', 'Na is right, the stomach grinds it all'), feedback: q('Dạ dày chỉ co bóp, nhào trộn, không có răng. Ăn vội còn dễ hóc, sặc.', 'The stomach only squeezes and churns; it has no teeth. Eating fast can also make you choke.') },
-              { text: q('Na sai vì ăn nhanh hại răng', 'Na is wrong, eating fast hurts teeth'), feedback: q('Ăn nhanh không làm hỏng răng ngay. Cái hại là miếng chưa nhai kĩ, khó tiêu và dễ hóc.', 'Eating fast does not break your teeth. The problem is unchewed bites: hard to digest and easy to choke on.') }
+              { text: q('Na sai vì ăn nhanh hại răng', 'Na is wrong, eating fast hurts teeth'), feedback: q('Ăn nhanh không làm hỏng răng ngay. Chỗ hại là miếng cơm chưa nhai kĩ nên khó tiêu và dễ hóc.', 'Eating fast does not break your teeth. The problem is unchewed bites: hard to digest and easy to choke on.') }
             ],
             explain: q('Răng nghiền, dạ dày nhào. Ăn chậm, nhai kĩ.', 'Teeth grind, the stomach churns. Eat slowly and chew well.') },
 
@@ -347,7 +347,7 @@
             buckets: [{ id: 'tube', label: q('Có, thức ăn đi qua', 'Yes, food passes through') }, { id: 'gland', label: q('Không, đó là tuyến tiêu hoá', 'No, it is a digestive gland') }],
             items: [
               { text: q('Miệng', 'Mouth'), bucket: 'tube', feedback: q('Miệng là chặng đầu tiên của đường ống.', 'The mouth is the first stop of the tube.') },
-              { text: q('Dạ dày', 'Stomach'), bucket: 'tube', feedback: q('Thức ăn nằm trong dạ dày để được nhào nhuyễn.', 'Food stays in the stomach to be churned.') },
+              { text: q('Dạ dày', 'Stomach'), bucket: 'tube', feedback: q('Thức ăn vào dạ dày để dạ dày co bóp, nhào nhuyễn.', 'Food stays in the stomach to be churned.') },
               { text: q('Ruột già', 'Large intestine'), bucket: 'tube', feedback: q('Cặn bã đi qua ruột già rồi mới ra ngoài.', 'Waste passes through the large intestine before it leaves.') },
               { text: q('Tuyến nước bọt', 'Salivary glands'), bucket: 'gland', feedback: q('Tuyến nước bọt ở cạnh miệng, chỉ đưa nước bọt vào miệng.', 'Salivary glands sit by the mouth and only send saliva into it.') },
               { text: q('Gan', 'Liver'), bucket: 'gland', feedback: q('Gan nằm ngoài ống. Thức ăn không đi qua gan, chỉ dịch của gan chảy vào ruột non.', 'The liver is outside the tube. Food never passes through it; only its juice flows into the small intestine.') },
@@ -360,7 +360,7 @@
             options: [
               { text: q('Phân lỏng như nước', 'The poo is runny like water'), feedback: q('Ngược lại. Ruột già hút nước đi, nên thiếu nước thì phân càng khô.', 'The opposite. The large intestine takes water away, so with too little water the poo gets drier.') },
               { text: q('Phân khô, cứng, khó đi ngoài', 'The poo is dry, hard to push out'), correct: true, feedback: q('Đúng. Thiếu nước, phân khô và cứng. Nên uống đủ nước, ăn rau.', 'Yes. Without enough water, poo is dry and hard. Drink enough water and eat vegetables.') },
-              { text: q('Cơ thể nhận nhiều chất bổ hơn', 'The body gets more nutrients'), feedback: q('Chất bổ dưỡng vào máu ở ruột non, không ở ruột già. Uống ít nước không làm có thêm chất bổ.', 'Nutrients enter the blood in the small intestine, not the large one. Less water does not mean more nutrients.') }
+              { text: q('Cơ thể nhận nhiều chất bổ hơn', 'The body gets more nutrients'), feedback: q('Chất bổ dưỡng vào máu ở ruột non, không phải ruột già. Uống ít nước không tạo thêm chất bổ.', 'Nutrients enter the blood in the small intestine, not the large one. Less water does not mean more nutrients.') }
             ],
             explain: q('Ruột già hút bớt nước. Uống đủ nước để phân mềm.', 'The large intestine takes back water. Drink enough to keep poo soft.') },
 
@@ -369,7 +369,7 @@
             options: [
               { text: q('Ruột già', 'Large intestine'), feedback: q('Ruột già to hơn nên trông có vẻ dài. Kéo thẳng ra, ruột non dài hơn nhiều.', 'The large intestine is wider, so it looks long. Stretched out, the small intestine is much longer.') },
               { text: q('Ruột non', 'Small intestine'), correct: true, feedback: q('Đúng. Ruột non nhỏ nhưng rất dài, phải cuộn nhiều vòng mới vừa bụng.', 'Yes. The small intestine is thin but very long, so it coils up to fit in the belly.') },
-              { text: q('Dài bằng nhau', 'They are the same'), feedback: q('Không bằng nhau. Nhìn hình hai ống kéo thẳng: ruột non dài hơn nhiều.', 'They are not the same. Look at the two stretched tubes: the small intestine is much longer.') }
+              { text: q('Dài bằng nhau', 'They are the same'), feedback: q('Không bằng nhau. Nhìn hình hai ống kéo thẳng, con thấy ruột non dài hơn nhiều.', 'They are not the same. Look at the two stretched tubes: the small intestine is much longer.') }
             ],
             explain: q('“Non” và “già” không nói về độ dài. Ruột non nhỏ mà dài, ruột già to mà ngắn.', '“Small” and “large” tell the width, not the length. The small one is thin and long; the large one is wide and short.') },
 
@@ -430,7 +430,7 @@
             ],
             explain: q('Thức ăn cho cơ thể chất để lớn và làm lành vết thương.', 'Food gives the body what it needs to grow and to heal.') }
         ],
-        mission: q('**Thử ở nhà:**\n1. Ăn một thìa cơm trắng, nhai thật lâu, khoảng 30 lần. Cơm có ngọt dần không?\n2. Đặt nhẹ tay lên cổ rồi nuốt một ngụm nước. Cổ con nhích lên khi nuốt. Sau đó thực quản đẩy nước xuống dạ dày.\n3. Đặt tay lên bụng trên, bên trái, dưới xương sườn: dạ dày ở đó. Rốn thì thấp hơn.\nNgồi yên khi ăn uống, đừng vừa ăn vừa cười đùa.',
+        mission: q('**Thử ở nhà:**\n1. Con ăn một thìa cơm trắng, nhai thật lâu, khoảng 30 lần. Cơm có ngọt dần không?\n2. Đặt nhẹ tay lên cổ rồi nuốt một ngụm nước. Cổ con nhích lên khi nuốt, sau đó thực quản đẩy nước xuống dạ dày.\n3. Đặt tay lên bụng trên, bên trái, dưới xương sườn, dạ dày nằm ở đó, còn rốn ở thấp hơn.\nNgồi yên khi ăn uống, đừng vừa ăn vừa cười đùa.',
           '**Try at home:**\n1. Eat a spoonful of plain rice and chew it for a long time, about 30 times. Does it get sweeter?\n2. Put your hand gently on your throat and swallow some water. Your throat moves up as you swallow. Then the oesophagus pushes the water down to the stomach.\n3. Put your hand on your upper belly, on the left, under the ribs: your stomach is there. The belly button is lower.\nSit still while you eat and drink; do not laugh and play with food in your mouth.')
       },
 
@@ -450,7 +450,7 @@
           { id: 'glands', front: q('Tuyến tiêu hoá gồm những gì? Thức ăn có đi qua không?', 'What are the digestive glands? Does food pass through them?'),
             back: q('Tuyến nước bọt, gan, tuỵ. Chúng nằm ngoài ống, chỉ gửi dịch vào. Thức ăn không đi qua.', 'Salivary glands, liver, pancreas. They sit outside the tube and only send juices in. Food does not pass through.') },
           { id: 'why-eat', front: q('Vì sao con cần ăn?', 'Why do you need to eat?'),
-            back: q('Thức ăn cho con sức để chạy, học, chơi. Nó giúp con lớn, lành vết xước và giữ ấm.', 'Food gives you energy to run, learn and play. It helps you grow, heal scrapes and stay warm.') },
+            back: q('Thức ăn cho con sức để chạy, học, chơi, lại giúp con lớn lên, mau lành vết xước và giữ ấm.', 'Food gives you energy to run, learn and play. It helps you grow, heal scrapes and stay warm.') },
           { id: 'chew', front: q('Vì sao nên ăn chậm, nhai kĩ?', 'Why should you eat slowly and chew well?'),
             back: q('Thức ăn nhỏ, mềm, dạ dày đỡ vất vả. Ăn vội dễ hóc.', 'The food is small and soft, so the stomach works less. Eating fast can make you choke.') },
           { id: 'after-meal', front: q('Ăn xong có nên chạy nhảy ngay không? Vì sao?', 'Should you run and jump right after eating? Why?'),

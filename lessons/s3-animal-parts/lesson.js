@@ -180,7 +180,7 @@
 
     terms: [
       { vi: 'đầu, mình', en: 'head, body' },
-      { vi: 'cơ quan di chuyển', en: 'body parts for moving', note: q('chân, cánh, vây, đuôi: giúp con vật đi lại', 'legs, wings, fins, tail: they help an animal get around') },
+      { vi: 'cơ quan di chuyển', en: 'body parts for moving', note: q('chân, cánh, vây, đuôi giúp con vật đi lại', 'legs, wings, fins, tail: they help an animal get around') },
       { vi: 'lông mao', en: 'fur (hair)', note: q('lông mềm, mảnh như sợi chỉ, ở mèo, chó', 'soft thin hair, on cats and dogs') },
       { vi: 'lông vũ', en: 'feathers', note: q('lông có cuống ở giữa, ở gà, chim', 'hair with a stalk in the middle, on hens and birds') },
       { vi: 'vảy', en: 'scales', note: q('miếng nhỏ, cứng, xếp lớp như ngói', 'small hard pieces in rows, like roof tiles') },
@@ -226,11 +226,11 @@
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: q('Bấm từng con vật để xem nó phóng to dưới kính lúp. Rồi xếp các con vật vào nhóm: theo **lớp bao phủ**, hoặc theo **cách di chuyển**.',
+        intro: q('Bấm vào từng con vật để xem phóng to dưới kính lúp. Rồi xếp các con vật vào nhóm theo **lớp bao phủ** hoặc theo **cách di chuyển**.',
           'Tap each animal to see it up close in the magnifier. Then sort the animals into groups: by **body covering**, or by **way of moving**.'),
         widget: 's3-animal-parts/animal-sort',
         tasks: [
-          { id: 'look', auto: true, text: q('Bấm ít nhất 4 con vật. Nhìn kính lúp: lông, vảy, mai hay da?', 'Tap at least 4 animals. Look in the magnifier: fur, scales, shell or skin?') },
+          { id: 'look', auto: true, text: q('Bấm ít nhất 4 con vật rồi nhìn kính lúp xem là lông, vảy, mai hay da.', 'Tap at least 4 animals. Look in the magnifier: fur, scales, shell or skin?') },
           { id: 'snake', auto: true, text: q('Bấm con rắn. Mình rắn có gì che phủ?', 'Tap the snake. What covers its body?') },
           { id: 'sort-cover', auto: true, text: q('Xếp đủ 10 con vật theo lớp bao phủ.', 'Sort all 10 animals by body covering.') },
           { id: 'sort-move', auto: true, text: q('Đổi sang “Cách di chuyển” và xếp lại. Con nào không có chân?', 'Switch to “Way of moving” and sort again. Which ones have no legs?') }
@@ -270,7 +270,7 @@
             { svg: picShell, alt: q('Con rùa, con cua và kính lúp: những tấm cứng ghép lại.', 'A turtle, a crab and a magnifier: hard plates fitted together.'),
               text: q('Rùa có **mai**, cua có **vỏ cứng**, như cái khiên.', 'A turtle and a crab have a **hard shell**, like a shield.') },
             { svg: picSkin, alt: q('Con ếch và kính lúp: da trơn, ướt, có giọt nước.', 'A frog and a magnifier: smooth, wet skin with drops of water.'),
-              text: q('Ếch có **da trần**: không lông, không vảy. Da ếch luôn ẩm.', 'A frog has **bare skin**: no fur, no scales. It is always damp.') }
+              text: q('Ếch có **da trần**, không lông, không vảy. Da ếch luôn ẩm.', 'A frog has **bare skin**: no fur, no scales. It is always damp.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Rắn không có lớp bao phủ.”** Chưa đúng. Rắn có vảy khô xếp lớp. Lớn lên, rắn còn lột bỏ lớp da cũ.',
             '**“Snakes have no body covering.”** Not true. A snake has dry scales in rows. As it grows, it even sheds its old skin.') },
@@ -331,7 +331,7 @@
             text: q('Ếch có da trần, luôn ẩm.', 'A frog has bare skin, always damp.') },
           { svg: picMoveTrio, alt: q('Mèo đi bằng chân, chim én bay bằng cánh, cá bơi bằng vây.', 'A cat walks on legs, a swallow flies with wings, a fish swims with fins.'),
             text: q('Chân đi, cánh bay, vây bơi.', 'Legs walk, wings fly, fins swim.') },
-          { svg: picNoLegs, alt: q('Con cá, con giun đất và con rắn: không con nào có chân.', 'A fish, an earthworm and a snake: none of them has legs.'),
+          { svg: picNoLegs, alt: q('Con cá, con giun đất và con rắn đều không có chân.', 'A fish, an earthworm and a snake: none of them has legs.'),
             text: q('Cá, rắn, giun không có chân.', 'Fish, snakes and worms have no legs.') }
         ],
         links: [
@@ -343,7 +343,7 @@
       practice: {
         questions: [
           { id: 'p-cover', type: 'classify', kind: 'explain',
-            prompt: q('Cơ thể con vật này được phủ bằng gì?', 'What covers this animal’s body?'),
+            prompt: q('Cơ thể con vật này có lớp gì che phủ?', 'What covers this animal’s body?'),
             buckets: [{ id: 'fur', label: q('Lông mao', 'Fur') }, { id: 'feathers', label: q('Lông vũ', 'Feathers') }, { id: 'scales', label: q('Vảy', 'Scales') }, { id: 'shell', label: q('Mai, vỏ cứng', 'Hard shell') }],
             items: [
               { text: q('Con trâu', 'Buffalo'), bucket: 'fur', feedback: q('Trâu có lông mao thưa, ngắn, màu đen xám.', 'A buffalo has short, thin, dark grey fur.') },
@@ -370,16 +370,16 @@
               { text: q('Con rắn', 'Snake'), bucket: 'crawl', feedback: q('Rắn không có chân, trườn bằng cả thân.', 'A snake has no legs; it slithers with its whole body.') },
               { text: q('Giun đất', 'Earthworm'), bucket: 'crawl', feedback: q('Giun không có chân, bò bằng cả thân.', 'An earthworm has no legs; it crawls with its whole body.') }
             ],
-            explain: q('Xem con vật có gì: chân để đi, cánh để bay, vây để bơi. Không có chân thì bò, trườn.', 'See what it has: legs to walk, wings to fly, fins to swim. With no legs, it crawls or slithers.') },
+            explain: q('Con xem con vật có gì: chân để đi, cánh để bay, vây để bơi. Không có chân thì bò hoặc trườn.', 'See what it has: legs to walk, wings to fly, fins to swim. With no legs, it crawls or slithers.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Tí nói: “Giun đất không có chân, nên giun không đi lại được.” Tí sai ở đâu?', 'Ti says: “An earthworm has no legs, so it cannot get around.” What is wrong?'),
             options: [
               { text: q('Giun bò bằng cả thân', 'It crawls with its whole body'), correct: true, feedback: q('Đúng. Giun co duỗi thân để bò, như rắn trườn. Không có chân vẫn đi lại được.', 'Yes. It stretches and squeezes its body to crawl, like a snake slithers. No legs, but it still moves.') },
               { text: q('Giun có nhiều chân rất nhỏ', 'It has many tiny legs'), feedback: q('Giun đất không có chân nào cả. Con vật nhiều chân là con rết.', 'An earthworm has no legs at all. The animal with many legs is the centipede.') },
-              { text: q('Tí đúng, giun chỉ nằm yên', 'Ti is right, worms stay still'), feedback: q('Con thử xem giun sau cơn mưa: giun bò khắp mặt đất. Giun đi lại bằng cả thân.', 'Look at worms after the rain: they crawl all over the ground, using the whole body.') }
+              { text: q('Tí đúng, giun chỉ nằm yên', 'Ti is right, worms stay still'), feedback: q('Con thử xem giun sau cơn mưa, giun bò khắp mặt đất. Giun đi lại bằng cả thân.', 'Look at worms after the rain: they crawl all over the ground, using the whole body.') }
             ],
-            explain: q('Không có chân, con vật vẫn đi lại bằng cách khác: trườn, bò, bơi.', 'With no legs, an animal still moves another way: slithering, crawling, swimming.') },
+            explain: q('Không có chân, con vật vẫn đi lại bằng cách trườn, bò hoặc bơi.', 'With no legs, an animal still moves another way: slithering, crawling, swimming.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu con rùa không có mai thì sao?', 'What if a turtle had no shell?'),
@@ -388,7 +388,7 @@
               { text: q('Rùa dễ bị con khác cắn', 'Other animals could bite it easily'), correct: true, feedback: q('Đúng. Mai cứng như cái khiên. Mất mai, thân mềm của rùa dễ bị cắn.', 'Yes. The shell is like a shield. Without it, the turtle’s soft body is easy to bite.') },
               { text: q('Rùa sẽ mọc lông để thay mai', 'It would grow fur instead of a shell'), feedback: q('Con vật không tự mọc lớp bao phủ mới khi cần. Rùa sinh ra đã có mai.', 'Animals do not grow a new covering when they need one. A turtle is born with its shell.') }
             ],
-            explain: q('Lớp bao phủ giúp con vật sống sót: giữ ấm, che chở, bảo vệ.', 'A body covering helps an animal survive: it keeps it warm, shields and protects it.') },
+            explain: q('Lớp bao phủ giúp con vật sống sót nhờ giữ ấm và che chở cơ thể.', 'A body covering helps an animal survive: it keeps it warm, shields and protects it.') },
 
           { id: 'p-legs', type: 'numeric', kind: 'compute',
             figure: { svg: figLegs, alt: q('Hai con gà và một con mèo đứng trên cỏ.', 'Two hens and a cat standing on the grass.') },
@@ -397,7 +397,7 @@
             commonErrors: [
               { value: 12, feedback: q('Gà chỉ có 2 chân thôi, không phải 4. Hai cánh của gà không phải là chân.', 'A hen has only 2 legs, not 4. Its two wings are not legs.') },
               { value: 6, feedback: q('Mèo có 4 chân, không phải 2. Đếm lại chân mèo trong hình nhé.', 'A cat has 4 legs, not 2. Count the cat’s legs in the picture again.') },
-              { value: 3, feedback: q('3 là số con vật. Câu hỏi đếm số chân của cả ba con.', '3 is the number of animals. The question asks for all their legs.') }
+              { value: 3, feedback: q('3 là số con vật. Câu này hỏi tổng số chân của cả ba con.', '3 is the number of animals. The question asks for all their legs.') }
             ],
             wrongFeedback: q('Mỗi con gà 2 chân, con mèo 4 chân. Cộng lại: 2 + 2 + 4.', 'Each hen has 2 legs, the cat has 4. Add them: 2 + 2 + 4.'),
             explain: q('2 + 2 + 4 = 8 chân.', '2 + 2 + 4 = 8 legs.') },
@@ -459,7 +459,7 @@
             ],
             explain: q('Không phải con vật nào cũng có chân.', 'Not every animal has legs.') }
         ],
-        mission: q('**Thử ở nhà:** quan sát 3 con vật quanh nhà hoặc trong sách tranh (gà, mèo, cá cảnh...). Vẽ mỗi con. Ghi hai điều: lớp bao phủ, và con vật đi lại bằng gì.\nChỉ nhìn, không chạm vào chó, mèo lạ. Chạm vào con vật xong thì rửa tay bằng xà phòng.',
+        mission: q('**Thử ở nhà:** con quan sát 3 con vật quanh nhà hoặc trong sách tranh (gà, mèo, cá cảnh...) rồi vẽ lại từng con. Ghi hai điều: lớp bao phủ là gì và con vật đi lại bằng gì.\nChỉ nhìn, không chạm vào chó, mèo lạ. Chạm vào con vật xong nhớ rửa tay bằng xà phòng.',
           '**Try at home:** watch 3 animals near your home or in a picture book (hens, cats, pet fish...). Draw each one. Write two things: its body covering, and how it gets around.\nJust look; do not touch dogs or cats you do not know. After touching an animal, wash your hands with soap.')
       },
 
@@ -483,7 +483,7 @@
           { id: 'frog-skin', front: q('Da ếch có gì đặc biệt?', 'What is special about a frog’s skin?'),
             back: q('Ếch có da trần, không lông, không vảy. Da ếch cần luôn ẩm.', 'A frog has bare skin, with no fur or scales. It must stay damp.') },
           { id: 'survive', front: q('Kể một bộ phận giúp con vật thoát nguy.', 'Name a body part that helps an animal escape danger.'),
-            back: q('Mai rùa: rùa rụt đầu vào mai. Lông nhọn của nhím: con khác không dám cắn.', 'A turtle’s shell: it pulls its head inside. A porcupine’s quills: others dare not bite.') },
+            back: q('Rùa rụt đầu vào mai cứng. Nhím xù lông nhọn nên con khác không dám cắn.', 'A turtle’s shell: it pulls its head inside. A porcupine’s quills: others dare not bite.') },
           { id: 'plant-animal', front: q('Cây và con vật khác nhau ở chỗ nào?', 'How are plants and animals different?'),
             back: q('Cây đứng yên, tự làm thức ăn nhờ lá. Con vật đi lại để tìm thức ăn. Xem lại bài bộ phận của cây.', 'Plants stay put and make food in their leaves. Animals move to find food. See the plant parts lesson.') }
         ]

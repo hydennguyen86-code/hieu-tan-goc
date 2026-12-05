@@ -63,7 +63,7 @@
   ];
   /* extra clue when a child puts an animal in a tempting wrong box */
   var SPECIAL = {
-    'snake:skin': { vi: 'Da rắn trông bóng nhưng khô. Nhìn kính lúp: rắn có vảy nhỏ xếp lớp.', en: 'A snake looks shiny but it is dry. Look in the magnifier: it has small scales in rows.' },
+    'snake:skin': { vi: 'Da rắn trông bóng nhưng khô. Nhìn qua kính lúp sẽ thấy rắn có vảy nhỏ xếp lớp.', en: 'A snake looks shiny but it is dry. Look in the magnifier: it has small scales in rows.' },
     'worm:scales': { vi: 'Giun đất không có vảy. Da giun trơn và ẩm.', en: 'An earthworm has no scales. Its skin is smooth and wet.' },
     'crab:scales': { vi: 'Cua không có vảy. Lưng cua là một tấm mai cứng.', en: 'A crab has no scales. Its back is one hard shell.' },
     'turtle:scales': { vi: 'Lưng rùa là một cái mai to, cứng như cái khiên.', en: 'A turtle’s back is one big hard shell, like a shield.' }
@@ -478,7 +478,7 @@
     }
 
     /* big picture: the animal on the left, the magnifier on the right (no words inside the picture) */
-    var big = S.create(400, 230, { class: 'ap-big', alt: { vi: 'Con vật được chọn, và kính lúp phóng to lớp bao phủ cơ thể của nó', en: 'The chosen animal, and a magnifier showing its body covering up close' } });
+    var big = S.create(400, 230, { class: 'ap-big', alt: { vi: 'Con vật con vừa chọn và kính lúp phóng to lớp bao phủ cơ thể.', en: 'The chosen animal, and a magnifier showing its body covering up close' } });
     big.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 230, rx: 16, fill: '#f0f9ff' }));
     var bigG = el('g');
     big.appendChild(bigG);
@@ -509,8 +509,8 @@
 
     function startMsg() {
       return st.by === 'moves'
-        ? { vi: 'Bấm một con vật, rồi bấm nhóm cách di chuyển của nó.', en: 'Tap an animal, then tap the way it moves.' }
-        : { vi: 'Bấm một con vật, rồi bấm nhóm lớp bao phủ của nó.', en: 'Tap an animal, then tap its body covering.' };
+        ? { vi: 'Bấm một con vật, rồi bấm vào nhóm cách di chuyển đúng.', en: 'Tap an animal, then tap the way it moves.' }
+        : { vi: 'Bấm một con vật, rồi bấm vào nhóm lớp bao phủ đúng.', en: 'Tap an animal, then tap its body covering.' };
     }
     var gBtns = {};
     function drawGroups() {
@@ -551,14 +551,14 @@
     function pick(id) {
       st.sel = id; st.seen[id] = true;
       drawBig(); refresh();
-      say(msg, st.placed[st.by][id] ? { vi: 'Con này đã ở đúng nhóm rồi. Chọn con khác nhé.', en: 'This one is already in the right group. Pick another.' }
+      say(msg, st.placed[st.by][id] ? { vi: 'Con này đã ở đúng nhóm rồi. Con chọn con khác.', en: 'This one is already in the right group. Pick another.' }
         : { vi: 'Con chọn ' + model.name(id).vi.toLowerCase() + '. Giờ bấm vào nhóm đúng của nó.', en: 'You picked the ' + model.name(id).en.toLowerCase() + '. Now tap its group.' });
       if (Object.keys(st.seen).length >= 4) ctx.done('look');
       if (id === 'snake') ctx.done('snake');
     }
     function drop(gid) {
-      if (!st.sel) { say(msg, { vi: 'Con bấm một con vật trước nhé.', en: 'Tap an animal first.' }); return; }
-      if (st.placed[st.by][st.sel]) { say(msg, { vi: 'Con này đã xếp xong. Chọn con khác nhé.', en: 'This one is done. Pick another.' }); return; }
+      if (!st.sel) { say(msg, { vi: 'Con bấm chọn một con vật trước.', en: 'Tap an animal first.' }); return; }
+      if (st.placed[st.by][st.sel]) { say(msg, { vi: 'Con này đã xếp xong. Con chọn con khác.', en: 'This one is done. Pick another.' }); return; }
       var r = model.check(st.sel, st.by, gid);
       say(msg, r.msg);
       Object.keys(gBtns).forEach(function (k) { gBtns[k].removeAttribute('data-flash'); });

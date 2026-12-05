@@ -260,7 +260,7 @@
       },
 
       explore: {
-        intro: q('Có hai chế độ. **Khối đếm**: con thêm, bớt và đổi khối, rồi xem số và cách đọc. **Làm tròn**: con đưa số lên tia số. Bấm các nút to nhé.', 'There are two views. **Blocks**: add, take away and trade blocks, then watch the number and how it is read. **Rounding**: put a number on the number line. Press the big buttons.'),
+        intro: q('Có hai chế độ. Ở **Khối đếm**, con thêm, bớt, đổi khối để xem số và cách đọc. Ở **Làm tròn**, con đưa số lên tia số. Bấm các nút to nhé.', 'There are two views. **Blocks**: add, take away and trade blocks, then watch the number and how it is read. **Rounding**: put a number on the number line. Press the big buttons.'),
         widget: 'm3-numbers-10000/block-lab',
         tasks: [
           { id: 'trade', auto: true, text: q('Chọn cột đơn vị, thêm đến 10 khối. Rồi bấm “Đổi 10 đơn vị lấy 1 chục”. Số có đổi không?', 'Choose the ones column and add blocks up to 10. Then press “Trade 10 ones for 1 ten”. Does the number change?') },
@@ -288,14 +288,14 @@
             options: [
               { text: q('1 khối', '1 cube'), correct: true, feedback: q('Đúng rồi. 10 trăm là 1 nghìn, như 10 chục là 1 trăm.', 'Yes. 10 hundreds make 1 thousand, just like 10 tens make 1 hundred.') },
               { text: q('10 khối', '10 cubes'), feedback: q('10 khối nghìn là 10 000, nhiều gấp 10 lần. Mười tấm trăm chỉ đủ 1 khối.', '10 thousand cubes is 10 000, ten times too many. Ten flats make just 1 cube.') },
-              { text: q('100 khối', '100 cubes'), feedback: q('Mỗi khối nghìn đã cần cả 10 tấm trăm. Nên chỉ được 1 khối thôi.', 'One thousand cube already uses all 10 flats. So you get just 1 cube.') }
+              { text: q('100 khối', '100 cubes'), feedback: q('Mỗi khối nghìn đã dùng hết cả 10 tấm trăm, nên chỉ đổi được 1 khối thôi.', 'One thousand cube already uses all 10 flats. So you get just 1 cube.') }
             ],
             explain: q('Mười khối của một hàng đổi được một khối của hàng liền trên.', 'Ten blocks of one place trade for one block of the next place up.') } },
           { type: 'chain', title: q('Xây số 5 327', 'Building 5 327'), items: [
             { svg: picBlocks5327, alt: q('5 khối nghìn, 3 tấm trăm, 2 thanh chục, 7 khối đơn vị.', '5 thousand cubes, 3 hundred flats, 2 ten rods, 7 one-cubes.'),
               text: q('5 nghìn, 3 trăm, 2 chục, 7 đơn vị.', '5 thousands, 3 hundreds, 2 tens, 7 ones.') },
             { svg: picHouse5327, alt: q('Ngôi nhà 4 phòng: nghìn 5, trăm 3, chục 2, đơn vị 7. Số 5 327.', 'A house with 4 rooms: thousands 5, hundreds 3, tens 2, ones 7. The number 5 327.'),
-              text: q('Mỗi hàng ghi một chữ số: 5 327.', 'Each place holds one digit: 5 327.') },
+              text: q('Mỗi hàng ghi một chữ số, thành số 5 327.', 'Each place holds one digit: 5 327.') },
             { svg: picRead5327, alt: q('5 đọc là năm nghìn, 3 là ba trăm, 27 là hai mươi bảy.', '5 is read five thousand, 3 is three hundred, 27 is twenty-seven.'),
               text: q('Đọc từ trái sang: **năm nghìn ba trăm hai mươi bảy**.', 'Read from the left: **five thousand three hundred twenty-seven**.') },
             { svg: picExpand, alt: q('5 327 = 5 000 + 300 + 20 + 7, mỗi số một màu theo hàng.', '5 327 = 5 000 + 300 + 20 + 7, each part in its place colour.'),
@@ -305,11 +305,11 @@
             { svg: picBlocks2005, alt: q('2 khối nghìn, không có tấm trăm, không có thanh chục, 5 khối đơn vị.', '2 thousand cubes, no hundred flats, no ten rods, 5 one-cubes.'),
               text: q('Không có tấm trăm, không có thanh chục.', 'No hundred flats and no ten rods.') },
             { svg: picHouse2005, alt: q('Ngôi nhà: nghìn 2, trăm 0, chục 0, đơn vị 5. Số 2 005.', 'The house: thousands 2, hundreds 0, tens 0, ones 5. The number 2 005.'),
-              text: q('Phòng trống vẫn ghi 0: 2 005.', 'Empty rooms still get a 0: 2 005.') },
+              text: q('Phòng trống vẫn ghi số 0, thành 2 005.', 'Empty rooms still get a 0: 2 005.') },
             { svg: picRead2005, alt: q('2 đọc là hai nghìn, 0 đọc là không trăm, 05 đọc là linh năm.', '2 is read two thousand; the 0 hundreds is said in Vietnamese; 05 is five.'),
               text: q('Đọc “không trăm”, rồi “linh năm”.', 'In Vietnamese we say “zero hundreds”, then “and five”.') },
             { svg: picThreeCards, alt: q('205 có 3 chữ số (sai), 2 005 có 4 chữ số (đúng), 20 005 có 5 chữ số (sai).', '205 has 3 digits (wrong), 2 005 has 4 digits (right), 20 005 has 5 digits (wrong).'),
-              text: q('Số nghìn có 4 chữ số: 2 005.', 'A thousands number has 4 digits: 2 005.') }
+              text: q('Số có hàng nghìn thì có 4 chữ số: 2 005.', 'A thousands number has 4 digits: 2 005.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Hàng trăm là 0 thì khỏi đọc.”** Sai. 1 015 đọc là “một nghìn không trăm mười lăm”.', '**“A 0 in the hundreds is not read.”** In Vietnamese it is: 1 015 is “one thousand, zero hundreds, fifteen”.') },
           { type: 'callout', kind: 'tip', text: q('Nhớ cách đọc: 21 là “hai mươi **mốt**”, 15 là “mười **lăm**”, 305 là “ba trăm **linh** năm”.', 'Reading tips in Vietnamese: 21 ends in “mot”, 15 ends in “lam”, and 305 uses “linh” for the empty tens.') },
@@ -317,16 +317,16 @@
             { svg: picDigitsCount, alt: q('999 có 3 chữ số, 1 000 có 4 chữ số. 999 < 1 000.', '999 has 3 digits, 1 000 has 4 digits. 999 < 1 000.'),
               text: q('Số nhiều chữ số hơn thì lớn hơn.', 'More digits means a bigger number.') },
             { svg: picColumns, alt: q('5 099 và 5 100 xếp theo hàng. Hàng nghìn 5 = 5, hàng trăm 0 < 1.', '5 099 and 5 100 in place columns. Thousands 5 = 5, hundreds 0 < 1.'),
-              text: q('Cùng 4 chữ số: so từ hàng nghìn sang phải.', 'Same number of digits: compare from the thousands, left to right.') },
+              text: q('Cùng 4 chữ số thì so từ hàng nghìn sang phải.', 'Same number of digits: compare from the thousands, left to right.') },
             { svg: picBlocksCompare, alt: q('9 thanh chục và 9 khối đơn vị là 99, ít hơn 1 tấm trăm là 100.', '9 ten rods and 9 ones make 99, less than 1 hundred flat, 100.'),
               text: q('Nhiều số 9 vẫn ít hơn 1 trăm.', 'Lots of nines are still less than 1 hundred.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“5 099 lớn hơn 5 100 vì có nhiều chữ số 9.”** Sai. Hàng nghìn bằng nhau, hàng trăm 0 < 1, nên 5 099 < 5 100.', '**“5 099 is bigger than 5 100 because it has more nines.”** No. The thousands are equal, and in the hundreds 0 < 1, so 5 099 < 5 100.') },
           { type: 'check', question: { id: 'c-compare', type: 'mcq',
-            prompt: q('Số nào lớn hơn: 3 870 hay 3 807?', 'Which is bigger: 3 870 or 3 807?'),
+            prompt: q('3 870 và 3 807, số nào lớn hơn?', 'Which is bigger: 3 870 or 3 807?'),
             options: [
               { text: q('3 870', '3 870'), correct: true, feedback: q('Đúng. Hàng nghìn, hàng trăm bằng nhau. Hàng chục 7 > 0.', 'Right. Thousands and hundreds are equal. In the tens, 7 > 0.') },
-              { text: q('3 807', '3 807'), feedback: q('Chữ số 7 ở cuối chỉ là 7 đơn vị. Con so hàng chục trước: 7 chục lớn hơn 0 chục.', 'The 7 at the end is only 7 ones. Compare the tens first: 7 tens beat 0 tens.') },
+              { text: q('3 807', '3 807'), feedback: q('Chữ số 7 ở cuối chỉ là 7 đơn vị. Con so hàng chục trước, 7 chục lớn hơn 0 chục.', 'The 7 at the end is only 7 ones. Compare the tens first: 7 tens beat 0 tens.') },
               { text: q('Bằng nhau', 'They are equal'), feedback: q('Cùng các chữ số nhưng đứng ở hàng khác nhau, nên giá trị khác nhau.', 'Same digits, but in different places, so the values are different.') }
             ],
             explain: q('So từ trái sang phải. Hàng đầu tiên khác nhau quyết định số nào lớn hơn.', 'Compare from left to right. The first place that differs decides.') } },
@@ -334,15 +334,15 @@
             { svg: picFullLine, alt: q('Tia số từ 0 đến 10 000 có vạch mỗi nghìn. 4 350 nằm giữa 4 000 và 5 000.', 'A number line from 0 to 10 000 with a mark at every thousand. 4 350 is between 4 000 and 5 000.'),
               text: q('4 350 nằm giữa 4 000 và 5 000.', '4 350 is between 4 000 and 5 000.') },
             { svg: picZoom, alt: q('Phóng to đoạn 4 300 đến 4 400. 4 350 nằm đúng vạch giữa.', 'Zoom in on 4 300 to 4 400. 4 350 is right on the middle mark.'),
-              text: q('Phóng to: 4 350 ở chính giữa 4 300 và 4 400.', 'Zoom in: 4 350 is exactly halfway between 4 300 and 4 400.') },
+              text: q('Phóng to lên, 4 350 ở chính giữa 4 300 và 4 400.', 'Zoom in: 4 350 is exactly halfway between 4 300 and 4 400.') },
             { svg: picRoundUp, alt: q('Mũi tên từ 4 350 sang 4 400. Ở giữa thì làm tròn lên.', 'An arrow from 4 350 to 4 400. Halfway rounds up.'),
-              text: q('Ở giữa thì làm tròn lên: 4 400.', 'Halfway rounds up: 4 400.') },
-            { svg: picRule, alt: q('Số 4 350, chữ số hàng chục là 5. Chữ số 0 đến 4: làm tròn xuống. 5 đến 9: làm tròn lên.', 'In 4 350 the tens digit is 5. Digits 0 to 4 round down; 5 to 9 round up.'),
+              text: q('Ở chính giữa thì làm tròn lên thành 4 400.', 'Halfway rounds up: 4 400.') },
+            { svg: picRule, alt: q('Ở số 4 350, chữ số hàng chục là 5. Từ 0 đến 4 thì làm tròn xuống, từ 5 đến 9 thì làm tròn lên.', 'In 4 350 the tens digit is 5. Digits 0 to 4 round down; 5 to 9 round up.'),
               text: q('Chữ số hàng chục từ 5 trở lên thì làm tròn lên.', 'A tens digit of 5 or more rounds up.') },
-            { svg: picTens, alt: q('Làm tròn đến hàng chục: 4 347 ở giữa 4 340 và 4 350, gần 4 350 hơn.', 'Rounding to tens: 4 347 is between 4 340 and 4 350, nearer to 4 350.'),
-              text: q('Đến hàng chục thì nhìn hàng đơn vị: 4 347 thành 4 350.', 'For tens, look at the ones: 4 347 becomes 4 350.') }
+            { svg: picTens, alt: q('Khi làm tròn đến hàng chục, 4 347 nằm giữa 4 340 và 4 350, gần 4 350 hơn.', 'Rounding to tens: 4 347 is between 4 340 and 4 350, nearer to 4 350.'),
+              text: q('Đến hàng chục thì nhìn hàng đơn vị, 4 347 thành 4 350.', 'For tens, look at the ones: 4 347 becomes 4 350.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Làm tròn 4 350 đến hàng trăm được 4 300.”** Sai. Chữ số hàng chục là 5, nên làm tròn lên: 4 400.', '**“4 350 rounded to the nearest hundred is 4 300.”** No. The tens digit is 5, so it rounds up: 4 400.') },
+          { type: 'callout', kind: 'myth', text: q('**“Làm tròn 4 350 đến hàng trăm được 4 300.”** Sai. Chữ số hàng chục là 5 nên phải làm tròn lên thành 4 400.', '**“4 350 rounded to the nearest hundred is 4 300.”** No. The tens digit is 5, so it rounds up: 4 400.') },
           { type: 'check', question: { id: 'c-round', type: 'mcq',
             prompt: q('Làm tròn 2 961 đến hàng trăm thì được số nào?', 'Round 2 961 to the nearest hundred. What do you get?'),
             options: [
@@ -350,7 +350,7 @@
               { text: q('2 900', '2 900'), feedback: q('Hàng chục là 6, từ 5 trở lên phải làm tròn lên, không phải xuống.', 'The tens digit is 6. 5 or more rounds up, not down.') },
               { text: q('2 960', '2 960'), feedback: q('2 960 là làm tròn đến hàng chục. Câu này hỏi đến hàng trăm.', '2 960 is rounding to the nearest ten. This asks for the nearest hundred.') }
             ],
-            explain: q('Làm tròn đến hàng trăm: nhìn chữ số hàng chục. Từ 5 trở lên thì lên, bé hơn 5 thì xuống.', 'To the nearest hundred: look at the tens digit. 5 or more goes up, less than 5 goes down.') } }
+            explain: q('Làm tròn đến hàng trăm thì nhìn chữ số hàng chục. Từ 5 trở lên làm tròn lên, bé hơn 5 làm tròn xuống.', 'To the nearest hundred: look at the tens digit. 5 or more goes up, less than 5 goes down.') } }
         ]
       },
 
@@ -359,15 +359,15 @@
           alt: q('Sơ đồ quanh số 10 000. Bốn ô: 10 thanh chục đổi 1 tấm trăm; số 5 327 mỗi hàng một chữ số; 5 099 < 5 100 so từ hàng nghìn; 4 350 làm tròn lên 4 400.', 'A map around 10 000. Four boxes: 10 ten rods trade for 1 hundred flat; 5 327 with one digit per place; 5 099 < 5 100, compare from the left; 4 350 rounds up to 4 400.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         links: [
-          { lesson: 'm3-ops-10000', note: q('Bài sau: cộng, trừ có nhớ chính là đổi 10 khối nhỏ lấy 1 khối lớn.', 'Next lesson: carrying when you add is trading 10 small blocks for 1 big one.') },
-          { lesson: 'm4-big-numbers', note: q('Lớp 4: thêm hàng chục nghìn, trăm nghìn, vẫn là mười đổi một.', 'Grade 4: more places (ten thousands, hundred thousands), still ten make one.') }
+          { lesson: 'm3-ops-10000', note: q('Ở bài sau, cộng trừ có nhớ chính là đổi 10 khối nhỏ lấy 1 khối lớn.', 'Next lesson: carrying when you add is trading 10 small blocks for 1 big one.') },
+          { lesson: 'm4-big-numbers', note: q('Lên lớp 4, con học thêm hàng chục nghìn, trăm nghìn, vẫn theo cách mười đổi một.', 'Grade 4: more places (ten thousands, hundred thousands), still ten make one.') }
         ],
         keyPoints: [
           { svg: picTenTens, alt: q('10 thanh chục thành 1 tấm trăm.', '10 ten rods make 1 hundred flat.'), text: q('10 khối nhỏ đổi 1 khối lớn.', '10 small blocks make 1 big one.') },
           { svg: picHouse5327, alt: q('Ngôi nhà 4 phòng ghi 5 327.', 'The 4-room house showing 5 327.'), text: q('Mỗi hàng ghi một chữ số.', 'Each place holds one digit.') },
           { svg: picHouse2005, alt: q('Ngôi nhà ghi 2 005, hai phòng giữa là 0.', 'The house showing 2 005, with 0 in the two middle rooms.'), text: q('Hàng trống vẫn ghi 0.', 'An empty place still gets a 0.') },
           { svg: picColumns, alt: q('5 099 và 5 100 so theo cột, hàng trăm 0 < 1.', '5 099 and 5 100 compared by columns, hundreds 0 < 1.'), text: q('So từ hàng nghìn sang phải.', 'Compare from the thousands, left to right.') },
-          { svg: picRoundUp, alt: q('4 350 làm tròn lên 4 400.', '4 350 rounds up to 4 400.'), text: q('Từ 5 trở lên: làm tròn lên.', '5 or more: round up.') }
+          { svg: picRoundUp, alt: q('4 350 làm tròn lên 4 400.', '4 350 rounds up to 4 400.'), text: q('Từ 5 trở lên thì làm tròn lên.', '5 or more: round up.') }
         ]
       },
 
@@ -380,12 +380,12 @@
               { text: q('một nghìn mười lăm', 'one thousand fifteen (no hundreds said)'), feedback: q('Thiếu “không trăm”. Sau “nghìn”, hàng trăm là 0 vẫn phải đọc.', '“Zero hundreds” is missing. After “thousand”, a 0 hundreds must still be said in Vietnamese.') },
               { text: q('một nghìn không trăm mười năm', 'one thousand, zero hundreds, ten five'), feedback: q('Số 5 đứng sau “mười” đọc là “lăm”: mười lăm.', 'In Vietnamese, a 5 after “ten” is said “lam”: “muoi lam”.') }
             ],
-            explain: q('Số có bốn chữ số: đọc nghìn, rồi trăm (kể cả “không trăm”), rồi chục và đơn vị.', 'A four-digit number: read the thousands, then the hundreds (even zero hundreds), then tens and ones.') },
+            explain: q('Đọc số có bốn chữ số từ hàng nghìn, rồi hàng trăm (kể cả “không trăm”), đến hàng chục và đơn vị.', 'A four-digit number: read the thousands, then the hundreds (even zero hundreds), then tens and ones.') },
 
           { id: 'p-write', type: 'mcq', kind: 'find-error',
             prompt: q('Lan nghe “hai nghìn không trăm linh năm” và viết 205. Lan sai ở đâu?', 'Lan hears “two thousand five” and writes 205. What went wrong?'),
             options: [
-              { text: q('Chữ số 2 phải ở hàng nghìn: 2 005', 'The 2 must be in the thousands: 2 005'), correct: true, feedback: q('Đúng. 205 là “hai trăm linh năm”. Số nghìn cần 4 chữ số, nên hàng trăm, hàng chục ghi 0.', 'Yes. 205 is two hundred five. A thousands number needs 4 digits, so the hundreds and tens get 0.') },
+              { text: q('Chữ số 2 phải ở hàng nghìn, viết là 2 005', 'The 2 must be in the thousands: 2 005'), correct: true, feedback: q('Đúng. 205 là “hai trăm linh năm”. Số nghìn cần 4 chữ số, nên hàng trăm, hàng chục ghi 0.', 'Yes. 205 is two hundred five. A thousands number needs 4 digits, so the hundreds and tens get 0.') },
               { text: q('Lan đúng, vì chữ số 0 không cần viết', 'Lan is right: zeros need not be written'), feedback: q('Bỏ chữ số 0 thì số 2 tụt xuống hàng trăm. 205 chỉ là hai trăm linh năm.', 'Drop the zeros and the 2 slides down to the hundreds. 205 is just two hundred five.') },
               { text: q('Phải viết 20 005 cho đủ các số 0', 'It should be 20 005, with all the zeros'), feedback: q('20 005 có 5 chữ số, là hai mươi nghìn. Hai nghìn chỉ có 4 chữ số.', '20 005 has 5 digits: twenty thousand. Two thousand has only 4 digits.') }
             ],
@@ -403,9 +403,9 @@
           { id: 'p-compare', type: 'mcq', kind: 'explain',
             prompt: q('Nam nói: “5 099 > 5 100 vì có nhiều chữ số 9”. Con thấy sao?', 'Nam says: “5 099 > 5 100 because it has more nines.” What do you think?'),
             options: [
-              { text: q('Sai, vì hàng trăm 0 < 1', 'Wrong, because in the hundreds 0 < 1'), correct: true, feedback: q('Đúng. Hàng nghìn bằng nhau. Sang hàng trăm: 0 < 1, nên 5 099 < 5 100.', 'Right. The thousands are equal. In the hundreds 0 < 1, so 5 099 < 5 100.') },
+              { text: q('Sai, vì hàng trăm 0 < 1', 'Wrong, because in the hundreds 0 < 1'), correct: true, feedback: q('Đúng. Hàng nghìn bằng nhau, còn hàng trăm 0 < 1 nên 5 099 < 5 100.', 'Right. The thousands are equal. In the hundreds 0 < 1, so 5 099 < 5 100.') },
               { text: q('Đúng, vì 9 lớn hơn 1', 'Right, because 9 is bigger than 1'), feedback: q('Chữ số 9 ở hàng chục, đơn vị. Con phải so hàng trăm trước.', 'The nines are in the tens and ones. The hundreds must be compared first.') },
-              { text: q('Sai, vì 5 100 nhiều chữ số hơn', 'Wrong, because 5 100 has more digits'), feedback: q('Hai số đều có 4 chữ số. Lý do thật nằm ở hàng trăm: 0 < 1.', 'Both have 4 digits. The real reason is in the hundreds: 0 < 1.') }
+              { text: q('Sai, vì 5 100 nhiều chữ số hơn', 'Wrong, because 5 100 has more digits'), feedback: q('Hai số đều có 4 chữ số. Khác nhau là ở hàng trăm, vì 0 < 1.', 'Both have 4 digits. The real reason is in the hundreds: 0 < 1.') }
             ],
             explain: q('Cùng số chữ số thì so từng hàng từ trái sang phải.', 'Same number of digits: compare place by place from the left.') },
 
@@ -425,20 +425,20 @@
             prompt: q('Làm tròn đến hàng trăm, mỗi số thành số nào?', 'Round to the nearest hundred. Where does each number go?'),
             buckets: [ { id: 'down', label: q('4 300', '4 300') }, { id: 'up', label: q('4 400', '4 400') } ],
             items: [
-              { text: q('4 320', '4 320'), bucket: 'down', feedback: q('Hàng chục là 2, bé hơn 5: làm tròn xuống 4 300.', 'Tens digit 2 is less than 5: round down to 4 300.') },
-              { text: q('4 349', '4 349'), bucket: 'down', feedback: q('Hàng chục là 4, bé hơn 5: làm tròn xuống 4 300. Số 9 ở hàng đơn vị không tính.', 'Tens digit 4 is less than 5: round down to 4 300. The 9 in the ones does not count here.') },
-              { text: q('4 350', '4 350'), bucket: 'up', feedback: q('Hàng chục là 5, đúng chính giữa: làm tròn lên 4 400.', 'Tens digit 5, exactly halfway: round up to 4 400.') },
-              { text: q('4 381', '4 381'), bucket: 'up', feedback: q('Hàng chục là 8: làm tròn lên 4 400.', 'Tens digit 8: round up to 4 400.') },
-              { text: q('4 301', '4 301'), bucket: 'down', feedback: q('Hàng chục là 0: gần 4 300 hơn.', 'Tens digit 0: nearer to 4 300.') },
-              { text: q('4 399', '4 399'), bucket: 'up', feedback: q('Hàng chục là 9: làm tròn lên 4 400.', 'Tens digit 9: round up to 4 400.') }
+              { text: q('4 320', '4 320'), bucket: 'down', feedback: q('Hàng chục là 2, bé hơn 5 nên làm tròn xuống 4 300.', 'Tens digit 2 is less than 5: round down to 4 300.') },
+              { text: q('4 349', '4 349'), bucket: 'down', feedback: q('Hàng chục là 4, bé hơn 5 nên làm tròn xuống 4 300. Không xét chữ số 9 ở hàng đơn vị.', 'Tens digit 4 is less than 5: round down to 4 300. The 9 in the ones does not count here.') },
+              { text: q('4 350', '4 350'), bucket: 'up', feedback: q('Hàng chục là 5, đúng chính giữa nên làm tròn lên 4 400.', 'Tens digit 5, exactly halfway: round up to 4 400.') },
+              { text: q('4 381', '4 381'), bucket: 'up', feedback: q('Hàng chục là 8 nên làm tròn lên 4 400.', 'Tens digit 8: round up to 4 400.') },
+              { text: q('4 301', '4 301'), bucket: 'down', feedback: q('Hàng chục là 0 nên gần 4 300 hơn.', 'Tens digit 0: nearer to 4 300.') },
+              { text: q('4 399', '4 399'), bucket: 'up', feedback: q('Hàng chục là 9 nên làm tròn lên 4 400.', 'Tens digit 9: round up to 4 400.') }
             ],
-            explain: q('Làm tròn đến hàng trăm chỉ nhìn chữ số hàng chục: 0 đến 4 thì xuống, 5 đến 9 thì lên.', 'Rounding to hundreds looks only at the tens digit: 0 to 4 go down, 5 to 9 go up.') },
+            explain: q('Làm tròn đến hàng trăm thì chỉ nhìn chữ số hàng chục, từ 0 đến 4 làm tròn xuống, từ 5 đến 9 làm tròn lên.', 'Rounding to hundreds looks only at the tens digit: 0 to 4 go down, 5 to 9 go up.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Có 3 999. Nếu thêm 1 đơn vị nữa thì được số nào?', 'You have 3 999. What if you add 1 more one?'),
             options: [
               { text: q('4 000', '4 000'), correct: true, feedback: q('Đúng. Đơn vị đủ 10 đổi 1 chục, chục đủ 10 đổi 1 trăm, trăm đủ 10 đổi 1 nghìn.', 'Yes. 10 ones make a ten, 10 tens make a hundred, 10 hundreds make a thousand.') },
-              { text: q('3 990', '3 990'), feedback: q('Hàng đơn vị thành 0 nhưng quên đổi 10 đơn vị lên hàng chục. Số không thể nhỏ đi khi thêm.', 'The ones became 0, but the 10 ones were not traded up. Adding cannot make a number smaller.') },
+              { text: q('3 990', '3 990'), feedback: q('Hàng đơn vị thành 0 nhưng quên đổi 10 đơn vị lên hàng chục. Thêm vào thì số không thể nhỏ đi.', 'The ones became 0, but the 10 ones were not traded up. Adding cannot make a number smaller.') },
               { text: q('10 000', '10 000'), feedback: q('10 000 là 9 999 thêm 1. Còn 3 999 thêm 1 chỉ là 4 000.', '10 000 is 9 999 plus 1. 3 999 plus 1 is only 4 000.') }
             ],
             explain: q('Hàng nào đủ 10 thì đổi lên hàng trên. Có thể đổi liền mấy lần.', 'Any place that reaches 10 trades up. It can happen several times in a row.') },
@@ -484,12 +484,12 @@
             answer: 1800, tolerance: 0,
             unit: q('học sinh', 'pupils'),
             commonErrors: [
-              { value: 1900, feedback: q('Con nhìn số 7 ở hàng đơn vị. Làm tròn đến hàng trăm phải nhìn hàng chục: 4, bé hơn 5.', 'You looked at the 7 in the ones. For hundreds, look at the tens: 4, less than 5.') },
+              { value: 1900, feedback: q('Con đang nhìn số 7 ở hàng đơn vị. Làm tròn đến hàng trăm phải nhìn hàng chục là 4, bé hơn 5.', 'You looked at the 7 in the ones. For hundreds, look at the tens: 4, less than 5.') },
               { value: 1850, feedback: q('1 850 là làm tròn đến hàng chục. Câu này hỏi đến hàng trăm.', '1 850 is rounding to the nearest ten. This asks for the nearest hundred.') },
               { value: 2000, feedback: q('2 000 là làm tròn đến hàng nghìn. Hàng trăm thì 1 847 ở giữa 1 800 và 1 900.', '2 000 is rounding to thousands. For hundreds, 1 847 is between 1 800 and 1 900.') }
             ],
             wrongFeedback: q('1 847 nằm giữa 1 800 và 1 900. Con nhìn chữ số hàng chục.', '1 847 is between 1 800 and 1 900. Look at the tens digit.'),
-            explain: q('Hàng chục là 4, bé hơn 5, nên làm tròn xuống: khoảng 1 800 học sinh.', 'The tens digit is 4, less than 5, so round down: about 1 800 pupils.') }
+            explain: q('Hàng chục là 4, bé hơn 5 nên làm tròn xuống còn khoảng 1 800 học sinh.', 'The tens digit is 4, less than 5, so round down: about 1 800 pupils.') }
         ],
         mission: q('Con tìm 3 số có bốn chữ số ở nhà (trên lịch, hoá đơn, vỏ hộp). Đọc to từng số cho bố mẹ nghe, rồi làm tròn đến hàng trăm.', 'Find 3 four-digit numbers at home (on a calendar, a bill, a box). Read each one aloud to your parents, then round it to the nearest hundred.')
       },

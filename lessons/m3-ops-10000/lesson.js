@@ -214,7 +214,7 @@
         widget: 'm3-ops-10000/column-calc',
         tasks: [
           { id: 'add', auto: true, text: q('Chọn 2 456 + 1 372 và bấm “Bước tiếp” đến hết. Hàng nào phải nhớ 1?', 'Choose 2 456 + 1 372 and press “Next step” to the end. Which place has to carry 1?') },
-          { id: 'sub', auto: true, text: q('Chọn phép trừ 7 352 − 2 816. Số nhớ màu đỏ được thêm vào đâu?', 'Choose the subtraction 7 352 − 2 816. Where does the red carry go?') },
+          { id: 'sub', auto: true, text: q('Chọn phép trừ 7 352 − 2 816. Con thấy số nhớ màu đỏ thêm vào đâu?', 'Choose the subtraction 7 352 − 2 816. Where does the red carry go?') },
           { id: 'mul', auto: true, text: q('Chọn 1 427 × 3. Con thấy nhớ 2 ở hàng nào?', 'Choose 1 427 × 3. In which place do you carry 2?') },
           { id: 'div', auto: true, text: q('Chọn 2 416 : 4. Vì sao thương có chữ số 0?', 'Choose 2 416 ÷ 4. Why is there a 0 in the answer?') },
           { id: 'check', auto: true, text: q('Làm xong một phép tính, bấm “Thử lại”.', 'Finish a calculation, then press “Check it”.') }
@@ -227,7 +227,7 @@
           { type: 'chain', title: q('Cộng có nhớ: 2 456 + 1 372', 'Adding with a carry: 2 456 + 1 372'), items: [
             { svg: picAlign, alt: q('Phép cộng 2 456 + 1 372 đặt thẳng cột. Bốn cột màu: nghìn, trăm, chục, đơn vị.', '2 456 + 1 372 written in columns. Four coloured columns: thousands, hundreds, tens, ones.'),
               text: q('Đặt tính: chữ số cùng hàng thẳng cột với nhau.', 'Write it in columns: digits of the same place line up.') },
-            { svg: picAddOnes, alt: q('Cột đơn vị được khoanh: 6 + 2 = 8, viết 8.', 'The ones column is ringed: 6 + 2 = 8, write 8.'),
+            { svg: picAddOnes, alt: q('Cột đơn vị có vòng khoanh: 6 + 2 = 8, viết 8.', 'The ones column is ringed: 6 + 2 = 8, write 8.'),
               text: q('Cộng từ phải sang trái. Hàng đơn vị: 6 + 2 = 8.', 'Add from right to left. Ones: 6 + 2 = 8.') },
             { svg: picTenRods, alt: q('12 thanh chục. 10 thanh đổi thành 1 tấm trăm, còn 2 thanh.', '12 tens rods. 10 rods are swapped for 1 hundreds flat, 2 rods stay.'),
               text: q('5 chục + 7 chục = 12 chục = 1 trăm 2 chục.', '5 tens + 7 tens = 12 tens = 1 hundred 2 tens.') },
@@ -238,15 +238,15 @@
             figure: { svg: figMisalign, alt: q('Nam viết 2 345 + 52 với 52 nằm dưới 23, ra 7 545.', 'Nam writes 2 345 + 52 with 52 under the 23 and gets 7 545.') },
             prompt: q('Nam đặt tính 2 345 + 52 như hình. Nam làm đúng không?', 'Nam writes 2 345 + 52 like this. Is it right?'),
             options: [
-              { text: q('Sai: 52 phải thẳng cột với 45', 'Wrong: 52 must line up under 45'), correct: true, feedback: q('Đúng! 2 là đơn vị nên phải nằm dưới 5. Tổng đúng là 2 397.', 'Yes! The 2 is ones, so it goes under the 5. The right sum is 2 397.') },
-              { text: q('Đúng: Nam cộng ra 7 545', 'Right: Nam gets 7 545'), feedback: q('Thêm 52 mà tổng tăng hơn 5 000? Vì 52 bị viết lệch thành 5 200.', 'Adding 52 makes it grow by over 5 000? The 52 was shifted and became 5 200.') },
-              { text: q('Sai: phải viết số bé ở trên trước', 'Wrong: the smaller number goes on top'), feedback: q('Số nào ở trên cũng được. Cái sai là 52 bị lệch sang trái.', 'Either number can go on top. The mistake is that 52 moved to the left.') }
+              { text: q('Sai, 52 phải thẳng cột với 45', 'Wrong: 52 must line up under 45'), correct: true, feedback: q('Đúng! 2 là đơn vị nên phải nằm dưới 5. Tổng đúng là 2 397.', 'Yes! The 2 is ones, so it goes under the 5. The right sum is 2 397.') },
+              { text: q('Đúng, Nam cộng ra 7 545', 'Right: Nam gets 7 545'), feedback: q('Thêm 52 mà tổng tăng hơn 5 000 sao? Vì Nam viết lệch 52 thành 5 200.', 'Adding 52 makes it grow by over 5 000? The 52 was shifted and became 5 200.') },
+              { text: q('Sai, phải viết số bé ở trên trước', 'Wrong: the smaller number goes on top'), feedback: q('Số nào ở trên cũng được. Nam sai vì viết 52 lệch sang trái.', 'Either number can go on top. The mistake is that 52 moved to the left.') }
             ],
-            explain: q('Đơn vị thẳng đơn vị, chục thẳng chục: 2 345 + 52 = 2 397.', 'Ones under ones, tens under tens: 2 345 + 52 = 2 397.') } },
+            explain: q('Đơn vị thẳng đơn vị, chục thẳng chục, nên 2 345 + 52 = 2 397.', 'Ones under ones, tens under tens: 2 345 + 52 = 2 397.') } },
           { type: 'callout', kind: 'myth', text: q('**“Quên nhớ cũng không sao.”** Sai! 2 456 + 1 372 mà quên nhớ thì ra 3 728, thiếu hẳn 1 trăm.', '**“Forgetting the carry is no big deal.”** Wrong! 2 456 + 1 372 without the carry gives 3 728, a whole hundred short.') },
           { type: 'chain', title: q('Trừ có nhớ: 7 352 − 2 816', 'Subtracting with a carry: 7 352 − 2 816'), items: [
             { svg: picSubOnes, alt: q('Hàng đơn vị: 2 không trừ được 6, lấy 12 − 6 = 6. Số 1 đỏ cạnh số 2, số +1 đỏ dưới hàng chục của số trừ.', 'Ones: 2 is less than 6, so 12 − 6 = 6. A red 1 by the 2, and a red +1 under the tens of the bottom number.'),
-              text: q('2 không trừ được 6: lấy 12 − 6 = 6, nhớ 1.', '2 is less than 6: take 12 − 6 = 6, carry 1.') },
+              text: q('2 không trừ được 6, lấy 12 − 6 = 6, nhớ 1.', '2 is less than 6: take 12 − 6 = 6, carry 1.') },
             { svg: picSubTens, alt: q('Hàng chục: 1 thêm 1 bằng 2, 5 − 2 = 3.', 'Tens: 1 plus 1 is 2, 5 − 2 = 3.'),
               text: q('1 thêm 1 bằng 2. Hàng chục: 5 − 2 = 3.', '1 plus 1 is 2. Tens: 5 − 2 = 3.') },
             { svg: picSubDone, alt: q('Phép trừ xong: 7 352 − 2 816 = 4 536.', 'The finished subtraction: 7 352 − 2 816 = 4 536.'),
@@ -269,7 +269,7 @@
             { svg: picDiv1, alt: q('Phép chia 2 416 : 4. Khoanh 24. 24 : 4 = 6, viết 6 vào thương.', '2 416 ÷ 4 written out. 24 is ringed. 24 ÷ 4 = 6, write 6 in the answer.'),
               text: q('Chia từ trái: 2 bé hơn 4, lấy 24 : 4 = 6.', 'Divide from the left: 2 is less than 4, so 24 ÷ 4 = 6.') },
             { svg: picDiv2, alt: q('Hạ 1, được 01. 1 : 4 được 0, viết 0 vào thương.', 'Bring down 1 to make 01. 1 ÷ 4 is 0, write 0 in the answer.'),
-              text: q('Hạ 1. 1 bé hơn 4: được 0, viết 0 vào thương.', 'Bring down 1. 1 is less than 4: write 0 in the answer.') },
+              text: q('Hạ 1, 1 bé hơn 4 nên được 0, viết 0 vào thương.', 'Bring down 1. 1 is less than 4: write 0 in the answer.') },
             { svg: picDiv3, alt: q('Hạ 6, được 16. 16 : 4 = 4. Thương là 604, số dư 0.', 'Bring down 6 to make 16. 16 ÷ 4 = 4. The answer is 604, remainder 0.'),
               text: q('Hạ 6, được 16. 16 : 4 = 4. Thương là 604.', 'Bring down 6: 16. 16 ÷ 4 = 4. The answer is 604.') }
           ] },
@@ -305,13 +305,13 @@
           alt: q('Sơ đồ bốn phép tính đặt theo cột. Cộng 2 456 + 1 372 = 3 828 có nhớ 1. Trừ 7 352 − 2 816 = 4 536. Nhân 1 427 × 3 = 4 281. Chia 1 250 : 4 = 312, dư 2, số dư bé hơn số chia.', 'A map of the four written calculations. Add 2 456 + 1 372 = 3 828 with a carry. Subtract 7 352 − 2 816 = 4 536. Multiply 1 427 × 3 = 4 281. Divide 1 250 ÷ 4 = 312 remainder 2, the remainder is less than the divisor.'),
           caption: q('Bốn phép tính trong một hình.', 'The four operations in one picture.') },
         links: [
-          { lesson: 'm3-numbers-10000', note: q('Bài trước: 10 đơn vị = 1 chục, 10 chục = 1 trăm, 10 trăm = 1 nghìn. Khi cộng, “nhớ 1” chính là đổi 10 ở một hàng thành 1 ở hàng bên trái.', 'Last lesson: 10 ones = 1 ten, 10 tens = 1 hundred, 10 hundreds = 1 thousand. When adding, “carry 1” is swapping 10 in one place for 1 in the place on its left.') },
-          { lesson: 'm3-mul-div', note: q('Bài nhân, chia: số dư luôn bé hơn số chia. Điều đó vẫn đúng với số lớn.', 'Multiplying and dividing: the remainder is always less than the divisor. That stays true for big numbers.') }
+          { lesson: 'm3-numbers-10000', note: q('Ở bài trước, con đã biết 10 đơn vị = 1 chục, 10 chục = 1 trăm, 10 trăm = 1 nghìn. Khi cộng, “nhớ 1” là đổi 10 ở một hàng thành 1 ở hàng bên trái.', 'Last lesson: 10 ones = 1 ten, 10 tens = 1 hundred, 10 hundreds = 1 thousand. When adding, “carry 1” is swapping 10 in one place for 1 in the place on its left.') },
+          { lesson: 'm3-mul-div', note: q('Ở bài nhân chia, số dư luôn bé hơn số chia. Quy tắc đó vẫn đúng với số lớn.', 'Multiplying and dividing: the remainder is always less than the divisor. That stays true for big numbers.') }
         ],
         keyPoints: [
           { svg: picKpAlign, alt: q('Phép cộng đặt thẳng cột, mũi tên đỏ từ phải sang trái.', 'A sum in columns, a red arrow from right to left.'), text: q('Thẳng cột, tính từ phải sang trái.', 'Line up, work right to left.') },
           { svg: picTenRods, alt: q('10 thanh chục đổi thành 1 tấm trăm.', '10 tens rods swapped for 1 hundreds flat.'), text: q('Đủ 10 thì nhớ 1 sang trái.', 'Ten or more: carry 1 left.') },
-          { svg: picSubOnes, alt: q('2 không trừ được 6, lấy 12 − 6 rồi nhớ 1.', '2 is less than 6, so 12 − 6 and carry 1.'), text: q('Không trừ được: thêm 10, rồi nhớ 1.', 'Too small: add 10, then carry 1.') },
+          { svg: picSubOnes, alt: q('2 không trừ được 6, lấy 12 − 6 rồi nhớ 1.', '2 is less than 6, so 12 − 6 and carry 1.'), text: q('Không trừ được thì thêm 10, nhớ 1.', 'Too small: add 10, then carry 1.') },
           { svg: picDiv2, alt: q('Hạ 1, 1 bé hơn 4, viết 0 vào thương.', 'Bring down 1, 1 is less than 4, write 0 in the answer.'), text: q('Chia từ trái, không quên số 0.', 'Divide from the left, keep the 0s.') },
           { svg: picCandy, alt: q('10 kẹo chia 4 đĩa, dư 2.', '10 candies on 4 plates, 2 left over.'), text: q('Số dư bé hơn số chia.', 'Remainder is less than the divisor.') },
           { svg: picSubCheck, alt: q('Thử lại phép trừ bằng phép cộng.', 'Checking a subtraction with an addition.'), text: q('Thử lại bằng phép tính ngược.', 'Check with the opposite operation.') }
@@ -326,7 +326,7 @@
             prompt: q('Hà tính 5 231 − 1 457 = 4 226. Hà sai ở đâu?', 'Ha works out 5 231 − 1 457 = 4 226. What went wrong?'),
             options: [
               { text: q('Hà lấy số dưới trừ số trên', 'Ha took the top digit from the bottom one'), correct: true, feedback: q('Đúng! 1 không trừ được 7 thì phải lấy 11 − 7 = 4, nhớ 1. Hà lại lấy 7 − 1 = 6.', 'Yes! 1 minus 7 does not work, so take 11 − 7 = 4 and carry 1. Ha did 7 − 1 = 6.') },
-              { text: q('Hà đặt tính lệch hàng', 'Ha did not line up the places'), feedback: q('Các chữ số thẳng cột rồi. Con nhìn hàng đơn vị: 1 − 7, Hà đã làm gì?', 'The digits are lined up. Look at the ones: 1 − 7, what did Ha do?') },
+              { text: q('Hà đặt tính lệch hàng', 'Ha did not line up the places'), feedback: q('Các chữ số đã thẳng cột rồi. Con nhìn hàng đơn vị xem, gặp 1 − 7, Hà đã làm gì?', 'The digits are lined up. Look at the ones: 1 − 7, what did Ha do?') },
               { text: q('Hà phải tính từ trái sang phải', 'Ha should work from left to right'), feedback: q('Phép trừ tính từ phải sang trái, vì số nhớ đi sang hàng bên trái.', 'Subtraction goes right to left, because the carry moves to the place on the left.') }
             ],
             explain: q('Đúng là 5 231 − 1 457 = 3 774. Thử lại: 3 774 + 1 457 = 5 231.', 'The right answer is 5 231 − 1 457 = 3 774. Check: 3 774 + 1 457 = 5 231.') },
@@ -335,7 +335,7 @@
             prompt: q('Vì sao 5 chục + 7 chục lại nhớ 1 sang hàng trăm?', 'Why do 5 tens + 7 tens carry 1 to the hundreds?'),
             options: [
               { text: q('Vì 10 chục là 1 trăm', 'Because 10 tens is 1 hundred'), correct: true, feedback: q('Đúng! 12 chục là 1 trăm và 2 chục. Viết 2, nhớ 1.', 'Yes! 12 tens is 1 hundred and 2 tens. Write 2, carry 1.') },
-              { text: q('Vì hàng trăm luôn phải thêm 1', 'Because the hundreds always get 1 more'), feedback: q('Không phải luôn luôn. 6 + 2 = 8 ở hàng đơn vị thì không nhớ gì.', 'Not always. 6 + 2 = 8 in the ones carries nothing.') },
+              { text: q('Vì hàng trăm luôn phải thêm 1', 'Because the hundreds always get 1 more'), feedback: q('Không phải lúc nào cũng vậy. 6 + 2 = 8 ở hàng đơn vị thì không nhớ gì.', 'Not always. 6 + 2 = 8 in the ones carries nothing.') },
               { text: q('Vì phép cộng nào cũng phải nhớ', 'Because every sum needs a carry'), feedback: q('Chỉ khi một hàng được 10 trở lên thì mới nhớ.', 'You carry only when one place reaches 10 or more.') }
             ],
             explain: q('Đủ 10 ở một hàng thì đổi thành 1 ở hàng bên trái.', 'Ten in one place swaps for 1 in the place on its left.') },
@@ -345,11 +345,11 @@
             buckets: [ { id: 'right', label: q('Đúng', 'Right') }, { id: 'wrong', label: q('Sai', 'Wrong') } ],
             items: [
               { text: q('2 416 : 4 = 604', '2 416 ÷ 4 = 604'), bucket: 'right', feedback: q('Thử lại: 604 × 4 = 2 416. Đúng.', 'Check: 604 × 4 = 2 416. Right.') },
-              { text: q('2 416 : 4 = 64', '2 416 ÷ 4 = 64'), bucket: 'wrong', feedback: q('Quên số 0: 64 × 4 chỉ bằng 256.', 'The 0 is missing: 64 × 4 is only 256.') },
+              { text: q('2 416 : 4 = 64', '2 416 ÷ 4 = 64'), bucket: 'wrong', feedback: q('Quên chữ số 0 rồi, 64 × 4 chỉ bằng 256.', 'The 0 is missing: 64 × 4 is only 256.') },
               { text: q('1 250 : 4 = 312 (dư 2)', '1 250 ÷ 4 = 312 r 2'), bucket: 'right', feedback: q('312 × 4 + 2 = 1 250, và 2 bé hơn 4. Đúng.', '312 × 4 + 2 = 1 250, and 2 is less than 4. Right.') },
               { text: q('1 250 : 4 = 311 (dư 6)', '1 250 ÷ 4 = 311 r 6'), bucket: 'wrong', feedback: q('Số dư 6 lớn hơn số chia 4, còn chia tiếp được.', 'The remainder 6 is more than 4, so you can divide again.') },
               { text: q('4 812 : 4 = 1 203', '4 812 ÷ 4 = 1 203'), bucket: 'right', feedback: q('Thử lại: 1 203 × 4 = 4 812. Đúng.', 'Check: 1 203 × 4 = 4 812. Right.') },
-              { text: q('4 812 : 4 = 123', '4 812 ÷ 4 = 123'), bucket: 'wrong', feedback: q('Quên số 0 khi hạ 1 (1 bé hơn 4): 123 × 4 = 492.', 'The 0 is missing when 1 is brought down: 123 × 4 = 492.') }
+              { text: q('4 812 : 4 = 123', '4 812 ÷ 4 = 123'), bucket: 'wrong', feedback: q('Quên số 0 khi hạ 1 vì 1 bé hơn 4, còn 123 × 4 chỉ bằng 492.', 'The 0 is missing when 1 is brought down: 123 × 4 = 492.') }
             ],
             explain: q('Thử lại bằng phép nhân, và nhớ số dư phải bé hơn số chia.', 'Check with multiplication, and remember the remainder must be less than the divisor.') },
 
@@ -357,10 +357,10 @@
             prompt: q('1 250 : 4 = 312 (dư 2). Nếu số bị chia là 1 252 thì sao?', '1 250 ÷ 4 = 312 remainder 2. What if we divide 1 252 instead?'),
             options: [
               { text: q('Được 313, không còn dư', '313, nothing left over'), correct: true, feedback: q('Đúng! 2 dư cũ thêm 2 mới là 4, đủ chia thêm một lần nữa.', 'Yes! The old 2 left plus 2 more makes 4, enough for one more share.') },
-              { text: q('Được 312, còn dư 4', '312, remainder 4'), feedback: q('Dư 4 thì bằng số chia, vẫn chia tiếp được. Số dư phải bé hơn 4.', 'A remainder of 4 equals the divisor, so you can still divide. It must be less than 4.') },
+              { text: q('Được 312, còn dư 4', '312, remainder 4'), feedback: q('Dư 4 bằng số chia nên vẫn chia tiếp được. Số dư phải bé hơn 4.', 'A remainder of 4 equals the divisor, so you can still divide. It must be less than 4.') },
               { text: q('Vẫn được 312, dư 2 như cũ', 'Still 312, remainder 2'), feedback: q('Số bị chia thêm 2 thì số dư cũng đổi. Con thử lại: 312 × 4 + 2 = 1 250, không phải 1 252.', 'Two more changes the remainder. Check: 312 × 4 + 2 = 1 250, not 1 252.') }
             ],
-            explain: q('Khi dư cộng thêm đủ bằng số chia, thương tăng 1 và dư về 0.', 'When the remainder grows to the divisor, the answer goes up by 1 and the remainder goes back to 0.') },
+            explain: q('Khi số dư thêm đủ bằng số chia, thương tăng thêm 1 và số dư về 0.', 'When the remainder grows to the divisor, the answer goes up by 1 and the remainder goes back to 0.') },
 
           { id: 'p-order', type: 'order', kind: 'explain',
             prompt: q('Xếp các bước tính 1 425 × 4 theo đúng thứ tự.', 'Put the steps of 1 425 × 4 in the right order.'),
@@ -387,7 +387,7 @@
             prompt: q('Tính nhẩm: 6 000 : 3 = ?', 'Mental maths: 6 000 ÷ 3 = ?'),
             answer: 2000, tolerance: 0,
             commonErrors: [
-              { value: 2, feedback: q('6 nghìn : 3 = 2 nghìn. Con quên chữ “nghìn”: phải viết 2 000.', '6 thousands ÷ 3 = 2 thousands. You dropped the “thousands”: write 2 000.') },
+              { value: 2, feedback: q('6 nghìn : 3 = 2 nghìn. Con quên chữ “nghìn” rồi, phải viết 2 000.', '6 thousands ÷ 3 = 2 thousands. You dropped the “thousands”: write 2 000.') },
               { value: 3000, feedback: q('3 000 là 6 000 − 3 000. Đây là phép chia, không phải phép trừ.', '3 000 is 6 000 − 3 000. This is dividing, not subtracting.') }
             ],
             wrongFeedback: q('Nghĩ 6 000 là 6 nghìn, rồi chia 6 cho 3.', 'Think of 6 000 as 6 thousands, then divide 6 by 3.'),
@@ -396,7 +396,7 @@
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: q('Bài trước con đã viết 5 327 = 5 000 + 300 + 20 + 7. Vậy 5 327 + 1 000 bằng bao nhiêu?', 'Last lesson you wrote 5 327 = 5 000 + 300 + 20 + 7. So what is 5 327 + 1 000?'),
             options: [
-              { text: q('6 327', '6 327'), correct: true, feedback: q('Đúng! Thêm 1 nghìn thì chỉ chữ số hàng nghìn tăng 1: 5 thành 6.', 'Yes! One more thousand only changes the thousands digit: 5 becomes 6.') },
+              { text: q('6 327', '6 327'), correct: true, feedback: q('Đúng! Thêm 1 nghìn thì chỉ chữ số hàng nghìn tăng thêm 1, từ 5 thành 6.', 'Yes! One more thousand only changes the thousands digit: 5 becomes 6.') },
               { text: q('5 337', '5 337'), feedback: q('Con cộng 1 vào hàng chục. 1 000 là 1 nghìn, phải cộng vào hàng nghìn.', 'You added 1 to the tens. 1 000 is 1 thousand, so it goes in the thousands.') },
               { text: q('15 327', '15 327'), feedback: q('Viết thêm số 1 ở đầu là sai. Thêm 1 nghìn vào 5 nghìn được 6 nghìn.', 'Writing a 1 in front is wrong. 5 thousands plus 1 thousand is 6 thousands.') }
             ],
@@ -417,7 +417,7 @@
               { text: q('7 500 đồng', '7 500 dong'), feedback: q('Con quên nhớ 1 ở hàng nghìn. Thử lại: 7 500 + 3 500 = 11 000, nhiều hơn 10 000.', 'You forgot to carry 1 in the thousands. Check: 7 500 + 3 500 = 11 000, more than 10 000.') },
               { text: q('13 500 đồng', '13 500 dong'), feedback: q('Mua đồ thì tiền ít đi. Con phải trừ chứ không cộng.', 'Buying something leaves less money. Subtract, do not add.') }
             ],
-            explain: q('Còn lại thì làm phép trừ: 10 000 − 3 500 = 6 500.', 'What is left is a subtraction: 10 000 − 3 500 = 6 500.') },
+            explain: q('Tìm số tiền còn lại thì làm phép trừ: 10 000 − 3 500 = 6 500.', 'What is left is a subtraction: 10 000 − 3 500 = 6 500.') },
 
           { id: 'a-boxes', type: 'mcq', kind: 'real-world',
             prompt: q('Có 1 250 cái bánh, xếp vào hộp, mỗi hộp 4 cái. Cần ít nhất mấy hộp để xếp hết?', '1 250 cakes go into boxes of 4. How many boxes are needed to pack them all?'),
@@ -432,19 +432,19 @@
             prompt: q('Mỗi ngày tiệm bánh làm 2 106 cái bánh. 4 ngày làm được bao nhiêu cái?', 'A bakery makes 2 106 cakes a day. How many in 4 days?'),
             options: [
               { text: q('8 424 cái', '8 424 cakes'), correct: true, feedback: q('Đúng! 4 × 6 = 24, viết 4, nhớ 2. 4 × 0 = 0, thêm 2 là 2.', 'Right! 4 × 6 = 24, write 4, carry 2. 4 × 0 = 0, plus 2 is 2.') },
-              { text: q('8 404 cái', '8 404 cakes'), feedback: q('Con quên số nhớ 2 ở hàng chục: 4 × 0 = 0, thêm 2 nhớ là 2.', 'You forgot the carried 2 in the tens: 4 × 0 = 0, plus 2 is 2.') },
+              { text: q('8 404 cái', '8 404 cakes'), feedback: q('Con quên cộng nhớ 2 ở hàng chục rồi, 4 × 0 = 0, thêm 2 là 2.', 'You forgot the carried 2 in the tens: 4 × 0 = 0, plus 2 is 2.') },
               { text: q('2 110 cái', '2 110 cakes'), feedback: q('2 110 là 2 106 + 4. 4 ngày, mỗi ngày 2 106 cái thì phải nhân.', '2 110 is 2 106 + 4. Four days of 2 106 each means multiplying.') }
             ],
-            explain: q('2 106 lấy 4 lần: 2 106 × 4 = 8 424.', '2 106 taken 4 times: 2 106 × 4 = 8 424.') },
+            explain: q('Lấy 2 106 gấp lên 4 lần: 2 106 × 4 = 8 424.', '2 106 taken 4 times: 2 106 × 4 = 8 424.') },
 
           { id: 'a-check', type: 'mcq', kind: 'explain',
             prompt: q('Lan tính 9 000 − 4 750 = 4 250. Thử lại bằng phép tính nào?', 'Lan works out 9 000 − 4 750 = 4 250. Which sum checks it?'),
             options: [
-              { text: q('4 250 + 4 750', '4 250 + 4 750'), correct: true, feedback: q('Đúng! Hiệu cộng số trừ phải được số bị trừ: 4 250 + 4 750 = 9 000.', 'Yes! The difference plus the number taken away gives the start: 4 250 + 4 750 = 9 000.') },
+              { text: q('4 250 + 4 750', '4 250 + 4 750'), correct: true, feedback: q('Đúng! Lấy hiệu cộng số trừ sẽ ra số bị trừ: 4 250 + 4 750 = 9 000.', 'Yes! The difference plus the number taken away gives the start: 4 250 + 4 750 = 9 000.') },
               { text: q('9 000 + 4 750', '9 000 + 4 750'), feedback: q('Phép này không dùng kết quả 4 250 của Lan, nên không thử lại được.', 'This does not use Lan\'s answer 4 250, so it checks nothing.') },
               { text: q('4 250 − 4 750', '4 250 − 4 750'), feedback: q('Phép ngược của phép trừ là phép cộng, không phải phép trừ.', 'The opposite of subtracting is adding, not subtracting again.') }
             ],
-            explain: q('Thử lại phép trừ: lấy hiệu cộng với số trừ.', 'To check a subtraction, add the difference and the number taken away.') }
+            explain: q('Muốn thử lại phép trừ, con lấy hiệu cộng với số trừ.', 'To check a subtraction, add the difference and the number taken away.') }
         ],
         mission: q('Con nhờ bố mẹ đọc giá hai món đồ ở hoá đơn đi chợ. Con đặt tính cộng hai giá tiền, rồi thử lại bằng phép trừ.', 'Ask your parents for the prices of two things on a shopping receipt. Add them in columns, then check with a subtraction.')
       },
@@ -461,13 +461,13 @@
           { id: 'zero', front: q('Vì sao 2 416 : 4 = 604 có số 0?', 'Why is there a 0 in 2 416 ÷ 4 = 604?'),
             back: q('Hạ 1 thì 1 bé hơn 4, được 0. Phải viết 0 vào thương.', 'When 1 is brought down, 1 is less than 4, so it gives 0. The 0 must be written.'),
             figure: { svg: picDiv2, alt: q('Hạ 1, viết 0 vào thương.', 'Bring down 1, write 0 in the answer.') } },
-          { id: 'remainder', front: q('Số dư 6 khi chia cho 4 có được không? Vì sao?', 'Can the remainder be 6 when dividing by 4? Why?'),
+          { id: 'remainder', front: q('Chia cho 4 mà dư 6 có được không? Vì sao?', 'Can the remainder be 6 when dividing by 4? Why?'),
             back: q('Không. Còn 6 thì chia tiếp được. Số dư luôn bé hơn số chia.', 'No. With 6 left you can divide again. The remainder is always less than the divisor.') },
           { id: 'check-div', front: q('Thử lại phép chia 1 250 : 4 = 312 (dư 2) thế nào?', 'How do you check 1 250 ÷ 4 = 312 remainder 2?'),
             back: q('Lấy thương nhân số chia, cộng số dư: 312 × 4 + 2 = 1 250.', 'Multiply the answer by the divisor and add the remainder: 312 × 4 + 2 = 1 250.') },
           { id: 'mental', front: q('Nhẩm 3 000 + 4 000 thế nào cho nhanh?', 'How can you work out 3 000 + 4 000 in your head?'),
             back: q('3 nghìn + 4 nghìn = 7 nghìn, tức là 7 000.', '3 thousands + 4 thousands = 7 thousands, that is 7 000.') },
-          { id: 'link-place', front: q('Bài trước con học 10 chục = 1 trăm. Phép cộng dùng điều đó ở đâu?', 'Last lesson: 10 tens = 1 hundred. Where does adding use that?'),
+          { id: 'link-place', front: q('Ở bài trước con đã học 10 chục = 1 trăm. Phép cộng dùng điều đó ở đâu?', 'Last lesson: 10 tens = 1 hundred. Where does adding use that?'),
             back: q('Ở chỗ nhớ: 12 chục viết 2, nhớ 1 sang hàng trăm.', 'In carrying: 12 tens, write 2 and carry 1 to the hundreds.') }
         ]
       }

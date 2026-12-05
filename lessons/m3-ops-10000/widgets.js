@@ -279,9 +279,9 @@
   function invalid(op, a, b) {
     var o = opOf(op);
     if (o === '+' && a + b > MAX) return { vi: 'Tổng lớn hơn 10 000. Con bớt một số đi nhé.', en: 'The sum is more than 10 000. Make a number smaller.' };
-    if (o === '-' && b > a) return { vi: 'Số trừ lớn hơn số bị trừ. Con đổi lại nhé.', en: 'The number taken away is bigger. Change it.' };
+    if (o === '-' && b > a) return { vi: 'Số trừ đang lớn hơn số bị trừ. Con đổi lại số khác.', en: 'The number taken away is bigger. Change it.' };
     if (o === ':' && !b) return { vi: 'Không chia được cho 0. Con chọn số chia khác nhé.', en: 'You cannot divide by 0. Pick another divisor.' };
-    if (o === 'x' && a * b > MAX) return { vi: 'Tích lớn hơn 10 000. Con bớt số đi nhé.', en: 'The product is more than 10 000. Use a smaller number.' };
+    if (o === 'x' && a * b > MAX) return { vi: 'Tích lớn hơn 10 000. Con chọn số nhỏ hơn.', en: 'The product is more than 10 000. Use a smaller number.' };
     return null;
   }
 

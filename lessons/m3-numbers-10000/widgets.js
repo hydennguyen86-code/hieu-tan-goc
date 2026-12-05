@@ -433,7 +433,7 @@
         if (R === 'top') return { vi: '10 nghìn là mười nghìn, viết 10 000.', en: '10 thousands is ten thousand, written 10 000.' };
         return { vi: 'Chưa làm được. Con thử nút khác nhé.', en: 'That does not work here. Try another button.' };
       }
-      if (n === MAX && tidy) return { vi: '10 khối nghìn là mười nghìn: 10 000. Số này có 5 chữ số.', en: '10 thousand cubes make ten thousand: 10 000. It has 5 digits.' };
+      if (n === MAX && tidy) return { vi: '10 khối nghìn là mười nghìn, viết là 10 000. Số này có 5 chữ số.', en: '10 thousand cubes make ten thousand: 10 000. It has 5 digits.' };
       if (full) {
         var fa = PLACES[full.index - 1];
         if (L && L.r.ok && L.kind === 'up') return { vi: 'Đổi xong! Giờ cột ' + full.vi + ' lại đủ 10 khối. Bấm “Đổi 10 ' + full.vi + ' lấy 1 ' + fa.vi + '”.',

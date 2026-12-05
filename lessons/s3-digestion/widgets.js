@@ -435,11 +435,11 @@
     stomach: { vi: 'Dạ dày co bóp, nhào trộn cơm thật nhuyễn, giống như cháo.', en: 'The stomach squeezes and churns the rice into a soft mush, like rice porridge.' },
     small: { vi: 'Ruột non rất dài, cuộn nhiều vòng. Ở đây, thức ăn thành chất bổ dưỡng, thấm vào máu, đi nuôi cơ thể.', en: 'The small intestine is very long and coiled. Here the food becomes nutrients, which pass into the blood and feed the body.' },
     large: { vi: 'Phần còn lại là cặn bã. Ruột già hút bớt nước, cặn bã thành phân.', en: 'What is left is waste. The large intestine takes back water, and the waste becomes poo.' },
-    anus: { vi: 'Phân được thải ra ngoài qua hậu môn. Hết đường rồi!', en: 'The poo leaves the body through the anus. End of the trip!' }
+    anus: { vi: 'Phân thải ra ngoài qua hậu môn. Hết chuyến đi rồi!', en: 'The poo leaves the body through the anus. End of the trip!' }
   };
   var GLAND_MSG = {
     mouth: { vi: 'Tuyến nước bọt tiết nước bọt vào miệng.', en: 'The salivary glands pour saliva into the mouth.' },
-    small: { vi: 'Gan và tuỵ nằm ngoài ống. Dịch của chúng chảy vào ruột non, giúp biến đổi thức ăn.', en: 'The liver and pancreas sit outside the tube. Their juices flow into the small intestine and help change the food.' }
+    small: { vi: 'Gan và tuỵ nằm ngoài ống. Dịch của gan và tuỵ chảy vào ruột non, giúp biến đổi thức ăn.', en: 'The liver and pancreas sit outside the tube. Their juices flow into the small intestine and help change the food.' }
   };
 
   function riceTrip(host, ctx) {
