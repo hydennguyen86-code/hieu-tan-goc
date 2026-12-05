@@ -164,7 +164,7 @@
     T(300, 34, 'Khi hô hấp', 'In respiration', { size: 18, weight: 800, fill: ORANGE }) +
     gasPanel(100, 'CO₂', CO2, 'O₂', O2) + gasPanel(300, 'O₂', O2, 'CO₂', CO2) +
     T(100, 246, 'cần ánh sáng', 'needs light', { size: 16, weight: 700, fill: MUTED }) +
-    T(300, 246, 'ban ngày', 'by day', { size: 16, weight: 700, fill: MUTED }), 272);
+    T(300, 246, 'cả ngày lẫn đêm', 'day and night', { size: 16, weight: 700, fill: MUTED }), 272);
 
   /* Chain B3: open (swollen with water, in light) and closed (limp, short of water) */
   var picOpenClose = pic(
@@ -613,7 +613,7 @@
             prompt: q('Nếu trời tối hẳn, ở hầu hết các cây, khí khổng và dòng nước đi lên trong thân sẽ thế nào?', 'If it gets fully dark, what happens to the stomata and the upward stream of water in most plants?'),
             options: [
               { text: q('Khí khổng mở to hơn để lấy CO₂', 'The stomata open wider to take in CO₂'),
-                feedback: q('Không có ánh sáng thì lá không quang hợp, không cần lấy CO₂. Ở hầu hết các cây, khí khổng đóng lại khi tối.', 'Without light the leaf does not photosynthesise, so it does not need CO₂. In most plants the stomata close in the dark.') },
+                feedback: q('Không có ánh sáng thì lá không quang hợp, không cần lấy CO₂. Ở đa số cây, khí khổng thường đóng vào ban đêm.', 'Without light the leaf does not photosynthesise, so it does not need CO₂. In most plants the stomata usually close at night.') },
               { text: q('Khí khổng đóng, dòng nước chậm hẳn lại', 'The stomata close; the stream slows right down'), correct: true,
                 feedback: q('Đúng. Khí khổng đóng thì hơi nước gần như không thoát ra, mất lực kéo ở lá nên dòng nước đi lên chậm hẳn.', 'Right. With the stomata shut, almost no vapour leaves, so the pull at the leaves is lost and the upward stream slows right down.') },
               { text: q('Không đổi, vì rễ vẫn đang hút nước', 'No change, because the roots still take in water'),
@@ -641,7 +641,7 @@
               { text: q('Sáng sớm nồm ẩm, lặng gió', 'A damp, still early morning'),
                 feedback: q('Không khí ẩm đã nhiều hơi nước nên hơi nước từ lá thoát ra chậm. Lặng gió cũng làm chậm hơn.', 'Humid air already holds lots of vapour, so vapour leaves the leaf slowly. Still air slows it too.') },
               { text: q('Nửa đêm mát trời, lặng gió', 'A cool, still midnight'),
-                feedback: q('Ban đêm ở hầu hết các cây, khí khổng đóng nên hơi nước gần như không thoát ra.', 'At night the stomata of most plants are closed, so almost no vapour leaves.') }
+                feedback: q('Ở đa số cây, khí khổng thường đóng vào ban đêm nên hơi nước gần như không thoát ra.', 'In most plants the stomata usually close at night, so almost no vapour leaves.') }
             ],
             explain: q('Ánh sáng mở khí khổng. Không khí càng khô, gió càng mạnh thì thoát hơi nước càng mạnh.', 'Light opens the stomata. The drier the air and the stronger the wind, the more vapour leaves.') },
 
