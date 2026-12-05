@@ -259,12 +259,12 @@
           { text: q('Ngọt như nhau', 'Just as sweet') }
         ],
         answer: 2,
-        reveal: q('Ngọt như nhau. Bình của mẹ đúng bằng hai bình của Lan gộp lại: đường gấp đôi, nước cũng gấp đôi.\nTỉ số đường : nước không đổi: 2 : 3 = 4 : 6. Một đẳng thức như vậy gọi là **tỉ lệ thức**.', 'Just as sweet. Mum\'s jug is exactly two of Lan\'s jugs put together: twice the sugar and twice the water.\nThe sugar : water ratio stays the same: 2 : 3 = 4 : 6. An equation like this is called a **proportion**.')
+        reveal: q('Ngọt như nhau. Bình của mẹ đúng bằng hai bình của Lan gộp lại, đường gấp đôi và nước cũng gấp đôi.\nTỉ số đường : nước không đổi, 2 : 3 = 4 : 6. Một đẳng thức như vậy gọi là **tỉ lệ thức**.', 'Just as sweet. Mum\'s jug is exactly two of Lan\'s jugs put together: twice the sugar and twice the water.\nThe sugar : water ratio stays the same: 2 : 3 = 4 : 6. An equation like this is called a **proportion**.')
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: q('Máy này có hai việc. **Chia theo tỉ lệ**: chọn tổng và tỉ lệ, thanh tự chia thành các phần bằng nhau. **Kiểm tỉ lệ thức**: chọn bốn số, xem hai tích chéo có bằng nhau không.', 'This lab does two jobs. **Split in a ratio**: choose a total and a ratio, and the bar is cut into equal parts. **Check a proportion**: choose four numbers and see whether the two cross products are equal.'),
+        intro: q('Máy này có hai chế độ. Ở **Chia theo tỉ lệ**, con chọn tổng và tỉ lệ, thanh sẽ tự chia thành các phần bằng nhau. Ở **Kiểm tỉ lệ thức**, con chọn bốn số để xem hai tích chéo có bằng nhau không.', 'This lab does two jobs. **Split in a ratio**: choose a total and a ratio, and the bar is cut into equal parts. **Check a proportion**: choose four numbers and see whether the two cross products are equal.'),
         widget: 'm7-proportion/ratio-lab',
         tasks: [
           { id: 'split', auto: true, text: q('Chọn tổng 120 và tỉ lệ 3 : 5. Một phần là bao nhiêu? An được bao nhiêu quyển vở?', 'Choose the total 120 and the ratio 3 : 5. How much is one part? How many notebooks does An get?') },
@@ -293,7 +293,7 @@
               { text: q('Không, vì 15 − 10 khác 6 − 4', 'No, because 15 − 10 is not 6 − 4'), feedback: q('Tỉ số so sánh bằng phép chia, không bằng phép trừ. Rút gọn cả hai rồi so sánh.', 'A ratio compares by dividing, not subtracting. Simplify both and compare.') },
               { text: q('Không, vì 10 và 4 khác nhau', 'No, because 10 and 4 are different'), feedback: q('Các số khác nhau vẫn có thể cho tỉ số bằng nhau, như 2 : 3 và 4 : 6 của hai bình nước chanh.', 'Different numbers can still give equal ratios, like 2 : 3 and 4 : 6 in the two jugs.') }
             ],
-            explain: q('Muốn biết hai tỉ số có lập thành tỉ lệ thức không, rút gọn chúng rồi so sánh.', 'To see whether two ratios form a proportion, simplify them and compare.') } },
+            explain: q('Muốn biết hai tỉ số có lập thành tỉ lệ thức không, con rút gọn cả hai rồi so sánh.', 'To see whether two ratios form a proportion, simplify them and compare.') } },
           { type: 'chain', title: q('Tính chất: hai tích chéo bằng nhau', 'Property: the cross products are equal'), items: [
             { svg: picCross, alt: q('Tỉ lệ thức 2/3 = 4/6. Hai dải màu nối 2 với 6 và 3 với 4. 2 · 6 = 12 và 3 · 4 = 12.', 'The proportion 2/3 = 4/6. Two coloured bands join 2 with 6 and 3 with 4. 2 · 6 = 12 and 3 · 4 = 12.'),
               text: q('Nhân chéo: 2 · 6 = 12 và 3 · 4 = 12. Hai **tích chéo** bằng nhau.', 'Multiply across: 2 · 6 = 12 and 3 · 4 = 12. The two **cross products** are equal.') },
@@ -302,19 +302,19 @@
             { svg: picFour, alt: q('Từ 2 · 6 = 3 · 4 lập được bốn tỉ lệ thức: 2/3 = 4/6; 2/4 = 3/6; 6/3 = 4/2; 6/4 = 3/2.', 'From 2 · 6 = 3 · 4 we get four proportions: 2/3 = 4/6; 2/4 = 3/6; 6/3 = 4/2; 6/4 = 3/2.'),
               text: q('Ngược lại, nếu a · d = b · c (cả bốn số khác 0) thì lập được bốn tỉ lệ thức.', 'Conversely, if a · d = b · c (all four not 0), we can write four proportions.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Tích chéo là a · b và c · d.”** Sai. Tích chéo nối hai số nằm chéo nhau: a với d (hai số ngoài cùng, còn gọi là ngoại tỉ), b với c (hai số ở giữa, trung tỉ).', '**“The cross products are a · b and c · d.”** Wrong. A cross product joins two numbers lying across from each other: a with d (the outer pair, the extremes) and b with c (the inner pair, the means).') },
+          { type: 'callout', kind: 'myth', text: q('**“Tích chéo là a · b và c · d.”** Sai. Tích chéo nối hai số nằm chéo nhau là a với d (hai số ngoài cùng, gọi là ngoại tỉ) và b với c (hai số ở giữa, gọi là trung tỉ).', '**“The cross products are a · b and c · d.”** Wrong. A cross product joins two numbers lying across from each other: a with d (the outer pair, the extremes) and b with c (the inner pair, the means).') },
           { type: 'chain', title: q('Tìm số hạng chưa biết: x/4 = 6/8', 'Find the unknown term: x/4 = 6/8'), items: [
             { svg: picBarsX, alt: q('Thanh 8 ô tô 6 ô dài bằng thanh 4 ô tô 3 ô. Vậy x = 3.', 'A bar of 8 cells with 6 shaded is as long as a bar of 4 cells with 3 shaded. So x = 3.'),
               text: q('Tô 6 trong 8 ô dài bằng tô 3 trong 4 ô. Hình gợi ý x = 3.', 'Shading 6 of 8 cells covers as much as 3 of 4 cells. The picture suggests x = 3.') },
             { svg: picCrossX, alt: q('Nhân chéo x/4 = 6/8: x · 8 = 4 · 6 = 24.', 'Cross products of x/4 = 6/8: x · 8 = 4 · 6 = 24.'),
-              text: q('Dùng tích chéo: x · 8 = 4 · 6, tức là x · 8 = 24.', 'Use the cross products: x · 8 = 4 · 6, so x · 8 = 24.') },
+              text: q('Dùng tích chéo ta có x · 8 = 4 · 6, tức là x · 8 = 24.', 'Use the cross products: x · 8 = 4 · 6, so x · 8 = 24.') },
             { svg: picSolveX, alt: q('x = 24 : 8 = 3. Thử lại 3/4 = 6/8 vì 3 · 8 = 4 · 6 = 24.', 'x = 24 ÷ 8 = 3. Check: 3/4 = 6/8 because 3 · 8 = 4 · 6 = 24.'),
-              text: q('x = 24 : 8 = 3. Thử lại: hai tích chéo đều bằng 24.', 'x = 24 ÷ 8 = 3. Check: both cross products are 24.') }
+              text: q('x = 24 : 8 = 3. Thử lại thấy hai tích chéo đều bằng 24.', 'x = 24 ÷ 8 = 3. Check: both cross products are 24.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“x/4 = 6/8 thì x = 2, vì 8 − 6 = 2 nên x = 4 − 2.”** Sai. Tỉ số dùng phép chia: 2/4 = 1/2, còn 6/8 = 3/4. Phải dùng tích chéo: x = 4 · 6 : 8 = 3.', '**“x/4 = 6/8 gives x = 2, because 8 − 6 = 2 so x = 4 − 2.”** Wrong. Ratios use division: 2/4 = 1/2 but 6/8 = 3/4. Use the cross products: x = 4 · 6 ÷ 8 = 3.') },
+          { type: 'callout', kind: 'myth', text: q('**“x/4 = 6/8 thì x = 2, vì 8 − 6 = 2 nên x = 4 − 2.”** Sai. Tỉ số dùng phép chia: 2/4 = 1/2 khác 6/8 = 3/4. Dùng tích chéo: x = 4 · 6 : 8 = 3.', '**“x/4 = 6/8 gives x = 2, because 8 − 6 = 2 so x = 4 − 2.”** Wrong. Ratios use division: 2/4 = 1/2 but 6/8 = 3/4. Use the cross products: x = 4 · 6 ÷ 8 = 3.') },
           { type: 'chain', title: q('Dãy tỉ số bằng nhau: đổ chung hai bình', 'Equal ratios: pour the two jugs together'), items: [
             { svg: picMerge, alt: q('Bình 2 : 3 đổ chung với bình 4 : 6 được bình 6 : 9. (2 + 4)/(3 + 6) = 6/9 = 2/3.', 'A 2 : 3 jug poured together with a 4 : 6 jug gives a 6 : 9 jug. (2 + 4)/(3 + 6) = 6/9 = 2/3.'),
-              text: q('Đổ chung hai bình: 6 thìa với 9 cốc, vẫn ngọt như cũ. (2 + 4)/(3 + 6) = 2/3.', 'Pour both jugs together: 6 spoons with 9 cups, just as sweet. (2 + 4)/(3 + 6) = 2/3.') },
+              text: q('Đổ chung hai bình được 6 thìa với 9 cốc, vẫn ngọt như cũ: (2 + 4)/(3 + 6) = 2/3.', 'Pour both jugs together: 6 spoons with 9 cups, just as sweet. (2 + 4)/(3 + 6) = 2/3.') },
             { svg: picSub, alt: q('Bình 4 : 6 rót ra một phần 2 : 3, phần còn lại là 2 : 3. (4 − 2)/(6 − 3) = 2/3.', 'From a 4 : 6 jug pour out a 2 : 3 batch; the rest is 2 : 3. (4 − 2)/(6 − 3) = 2/3.'),
               text: q('Rót bớt ra một phần 2 : 3, phần còn lại vẫn là 2 : 3.', 'Pour out a 2 : 3 batch, and what is left is still 2 : 3.') },
             { svg: picRule, alt: q('a/b = c/d = (a + c)/(b + d) = (a − c)/(b − d). Với ba tỉ số: a/b = c/d = e/f = (a + c + e)/(b + d + f).', 'a/b = c/d = (a + c)/(b + d) = (a − c)/(b − d). With three ratios: a/b = c/d = e/f = (a + c + e)/(b + d + f).'),
@@ -325,7 +325,7 @@
             { svg: picParts8, alt: q('Thanh 120 quyển vở chia thành 8 ô bằng nhau: 3 ô xanh của An, 5 ô cam của Bình.', 'A bar of 120 notebooks cut into 8 equal cells: 3 blue cells for An, 5 orange cells for Binh.'),
               text: q('Tỉ lệ 3 : 5 nghĩa là An 3 phần, Bình 5 phần, các phần bằng nhau.', 'The ratio 3 : 5 means An gets 3 parts and Binh 5 parts, all parts equal.') },
             { svg: picUnit, alt: q('3 + 5 = 8 phần. 120 : 8 = 15, mỗi ô ghi 15.', '3 + 5 = 8 parts. 120 ÷ 8 = 15, each cell shows 15.'),
-              text: q('Có 3 + 5 = 8 phần. Mỗi phần: 120 : 8 = 15 quyển.', 'There are 3 + 5 = 8 parts. One part: 120 ÷ 8 = 15 notebooks.') },
+              text: q('Có 3 + 5 = 8 phần, nên mỗi phần là 120 : 8 = 15 quyển.', 'There are 3 + 5 = 8 parts. One part: 120 ÷ 8 = 15 notebooks.') },
             { svg: picShares, alt: q('An: 3 · 15 = 45. Bình: 5 · 15 = 75. 45 + 75 = 120.', 'An: 3 · 15 = 45. Binh: 5 · 15 = 75. 45 + 75 = 120.'),
               text: q('An 3 · 15 = 45, Bình 5 · 15 = 75. Đó chính là x/3 = y/5 = (x + y)/8 = 15.', 'An 3 · 15 = 45, Binh 5 · 15 = 75. That is exactly x/3 = y/5 = (x + y)/8 = 15.') }
           ] },
@@ -338,7 +338,7 @@
               { text: q('18 cái', '18 sweets'), feedback: q('18 là chia đều 54 cho 3 bạn. Theo tỉ lệ thì bạn 4 phần nhận nhiều hơn.', '18 is 54 shared equally among 3 friends. In the ratio, the friend with 4 parts gets more.') },
               { text: q('13,5 cái', '13.5 sweets'), feedback: q('54 : 4 = 13,5 là chia cho số 4. Phải chia 54 cho tổng số phần 9 trước.', '54 ÷ 4 = 13.5 divides by the 4. First divide 54 by the total number of parts, 9.') }
             ],
-            explain: q('Chia theo tỉ lệ: cộng các số trong tỉ lệ để có số phần, tìm một phần, rồi nhân.', 'To share in a ratio: add the ratio numbers to get the parts, find one part, then multiply.') } },
+            explain: q('Khi chia theo tỉ lệ, con cộng các số trong tỉ lệ để có tổng số phần, tìm một phần rồi nhân lên.', 'To share in a ratio: add the ratio numbers to get the parts, find one part, then multiply.') } },
           { type: 'callout', kind: 'real', text: q('Lá quốc kì Việt Nam to hay nhỏ đều có chiều rộng : chiều dài = 2 : 3. Nhờ tỉ lệ thức, lá cờ nào cũng cân đối như nhau.', 'Every Vietnamese national flag, big or small, has width : length = 2 : 3. Thanks to proportions, every flag has the same shape.') }
         ]
       },
@@ -369,8 +369,8 @@
             prompt: q('Từ tỉ lệ thức 3/5 = 6/10, đẳng thức nào đúng?', 'From the proportion 3/5 = 6/10, which equation is true?'),
             options: [
               { text: q('3 · 10 = 5 · 6', '3 · 10 = 5 · 6'), correct: true, feedback: q('Đúng. Nhân chéo: 3 · 10 = 30 và 5 · 6 = 30.', 'Right. Across: 3 · 10 = 30 and 5 · 6 = 30.') },
-              { text: q('3 · 5 = 6 · 10', '3 · 5 = 6 · 10'), feedback: q('Đây là nhân tử với mẫu của cùng một tỉ số: 15 và 60, không bằng nhau. Tích chéo nối hai số nằm chéo nhau.', 'This multiplies top and bottom of the same ratio: 15 and 60, not equal. A cross product joins numbers lying across from each other.') },
-              { text: q('3 · 6 = 5 · 10', '3 · 6 = 5 · 10'), feedback: q('Đây là nhân hai tử với nhau và hai mẫu với nhau: 18 và 50, không bằng nhau.', 'This multiplies the two tops and the two bottoms: 18 and 50, not equal.') }
+              { text: q('3 · 5 = 6 · 10', '3 · 5 = 6 · 10'), feedback: q('Đây là nhân tử với mẫu của cùng một tỉ số, ra 15 và 60, không bằng nhau. Tích chéo nối hai số nằm chéo nhau.', 'This multiplies top and bottom of the same ratio: 15 and 60, not equal. A cross product joins numbers lying across from each other.') },
+              { text: q('3 · 6 = 5 · 10', '3 · 6 = 5 · 10'), feedback: q('Đây là nhân hai tử với nhau và hai mẫu với nhau, ra 18 và 50, không bằng nhau.', 'This multiplies the two tops and the two bottoms: 18 and 50, not equal.') }
             ],
             explain: q('Trong a/b = c/d, hai tích chéo a · d và b · c bằng nhau.', 'In a/b = c/d the cross products a · d and b · c are equal.') },
 
@@ -379,7 +379,7 @@
             options: [
               { text: q('Tỉ số dùng phép chia, phải lấy x = 4 · 6 : 8', 'Ratios use division: x = 4 · 6 ÷ 8'), correct: true, feedback: q('Đúng. Tích chéo cho x · 8 = 24, nên x = 3. Còn 2/4 = 1/2 thì khác 6/8 = 3/4.', 'Right. Cross products give x · 8 = 24, so x = 3. And 2/4 = 1/2 is not 6/8 = 3/4.') },
               { text: q('Minh làm đúng, hai tỉ số hơn kém đều nhau', 'Minh is right, the gaps are the same'), feedback: q('Hai tỉ số bằng nhau khi thương bằng nhau, không phải khi hiệu bằng nhau. Thử lại: 2/4 = 0,5 còn 6/8 = 0,75.', 'Two ratios are equal when the quotients match, not the differences. Check: 2/4 = 0.5 but 6/8 = 0.75.') },
-              { text: q('Minh phải cộng: x = 4 + 2 = 6', 'Minh should add: x = 4 + 2 = 6'), feedback: q('Cộng hay trừ đều sai hướng. 6/4 lớn hơn 1, còn 6/8 bé hơn 1. Hãy dùng tích chéo.', 'Adding or subtracting both go the wrong way. 6/4 is more than 1, but 6/8 is less than 1. Use the cross products.') }
+              { text: q('Minh phải cộng: x = 4 + 2 = 6', 'Minh should add: x = 4 + 2 = 6'), feedback: q('Cộng hay trừ đều sai hướng. 6/4 lớn hơn 1, còn 6/8 bé hơn 1. Con dùng tích chéo nhé.', 'Adding or subtracting both go the wrong way. 6/4 is more than 1, but 6/8 is less than 1. Use the cross products.') }
             ],
             explain: q('Tìm số hạng chưa biết bằng tích chéo: x = 4 · 6 : 8 = 3. Thử lại bằng hai tích chéo.', 'Find an unknown term with cross products: x = 4 · 6 ÷ 8 = 3. Check with the two cross products.') },
 
@@ -387,7 +387,7 @@
             prompt: q('Hà viết: “1/2 = 3/6 nên (1 + 3)/(2 + 6) = 1/2 + 3/6 = 1.” Kết quả đúng của (1 + 3)/(2 + 6) là bao nhiêu?', 'Ha writes: “1/2 = 3/6, so (1 + 3)/(2 + 6) = 1/2 + 3/6 = 1.” What does (1 + 3)/(2 + 6) really equal?'),
             options: [
               { text: q('4/8 = 1/2', '4/8 = 1/2'), correct: true, feedback: q('Đúng. Theo dãy tỉ số bằng nhau, (1 + 3)/(2 + 6) bằng chính 1/2.', 'Right. By the equal ratios property, (1 + 3)/(2 + 6) equals 1/2 itself.') },
-              { text: q('1, như Hà tính', '1, as Ha says'), feedback: q('Hà đã cộng hai phân số. Cộng tử với tử, mẫu với mẫu là việc khác: 4/8 = 1/2.', 'Ha added the two fractions. Adding tops and bottoms separately is different: 4/8 = 1/2.') },
+              { text: q('1, như Hà tính', '1, as Ha says'), feedback: q('Hà đã cộng hai phân số. Còn cộng tử với tử, mẫu với mẫu là việc khác, ra 4/8 = 1/2.', 'Ha added the two fractions. Adding tops and bottoms separately is different: 4/8 = 1/2.') },
               { text: q('4/12 = 1/3', '4/12 = 1/3'), feedback: q('2 + 6 = 8, không phải 12. Mẫu là 8 nên được 4/8.', '2 + 6 is 8, not 12. The bottom is 8, giving 4/8.') }
             ],
             explain: q('(a + c)/(b + d) bằng a/b, không bằng a/b + c/d.', '(a + c)/(b + d) equals a/b, not a/b + c/d.') },
@@ -396,7 +396,7 @@
             prompt: q('Có tỉ lệ thức 2/3 = 4/6. Nếu đổi chỗ 2 và 6 cho nhau thì sao?', 'Take the proportion 2/3 = 4/6. What if we swap 2 and 6?'),
             options: [
               { text: q('Vẫn là tỉ lệ thức: 6/3 = 4/2', 'Still a proportion: 6/3 = 4/2'), correct: true, feedback: q('Đúng. Tích chéo vẫn là 6 · 2 và 3 · 4, cùng bằng 12. Cả hai tỉ số đều bằng 2.', 'Right. The cross products are still 6 · 2 and 3 · 4, both 12. Both ratios equal 2.') },
-              { text: q('Không còn là tỉ lệ thức', 'It is no longer a proportion'), feedback: q('Thử tính: 6/3 = 2 và 4/2 = 2. Đổi chỗ hai số chéo nhau không làm thay đổi tích chéo.', 'Try it: 6/3 = 2 and 4/2 = 2. Swapping two numbers that lie across does not change the cross products.') },
+              { text: q('Không còn là tỉ lệ thức', 'It is no longer a proportion'), feedback: q('Thử tính thấy 6/3 = 2 và 4/2 = 2. Đổi chỗ hai số chéo nhau không làm thay đổi tích chéo.', 'Try it: 6/3 = 2 and 4/2 = 2. Swapping two numbers that lie across does not change the cross products.') },
               { text: q('Chỉ đúng khi đổi cả 3 và 4', 'Only if 3 and 4 swap too'), feedback: q('Đổi cả hai cặp cũng được (6/4 = 3/2), nhưng đổi riêng 2 với 6 cũng đã đúng.', 'Swapping both pairs also works (6/4 = 3/2), but swapping only 2 and 6 is already fine.') }
             ],
             explain: q('Trong a/b = c/d, đổi chỗ a với d, hoặc b với c, vẫn được tỉ lệ thức vì tích chéo không đổi.', 'In a/b = c/d, swapping a with d, or b with c, still gives a proportion because the cross products stay the same.') },
@@ -412,13 +412,13 @@
               { text: q('2/6 = 3/4', '2/6 = 3/4'), bucket: 'no', feedback: q('Tích chéo 2 · 4 = 8 và 6 · 3 = 18 khác nhau. 2 và 6 phải nằm chéo nhau.', 'Cross products 2 · 4 = 8 and 6 · 3 = 18 differ. 2 and 6 must lie across from each other.') },
               { text: q('3/2 = 4/6', '3/2 = 4/6'), bucket: 'no', feedback: q('Tích chéo 3 · 6 = 18 và 2 · 4 = 8 khác nhau.', 'Cross products 3 · 6 = 18 and 2 · 4 = 8 differ.') }
             ],
-            explain: q('Từ a · d = b · c chỉ lập được bốn tỉ lệ thức: a và d luôn nằm chéo nhau, b và c cũng vậy.', 'From a · d = b · c there are exactly four proportions: a and d always lie across from each other, and so do b and c.') },
+            explain: q('Từ a · d = b · c chỉ lập được bốn tỉ lệ thức, trong đó a và d luôn nằm chéo nhau, b và c cũng vậy.', 'From a · d = b · c there are exactly four proportions: a and d always lie across from each other, and so do b and c.') },
 
           { id: 'p-x', type: 'numeric', kind: 'compute',
             prompt: q('Tìm x biết 6/x = 9/12.', 'Find x if 6/x = 9/12.'),
             answer: 8, tolerance: 0,
             commonErrors: [
-              { value: 9, feedback: q('Có vẻ con lấy 12 − 9 = 3 rồi 6 + 3 = 9. Tỉ số không dùng phép trừ. Hãy nhân chéo: 6 · 12 = 9 · x.', 'It looks like you did 12 − 9 = 3 and 6 + 3 = 9. Ratios do not use subtraction. Cross-multiply: 6 · 12 = 9 · x.') },
+              { value: 9, feedback: q('Có vẻ con lấy 12 − 9 = 3 rồi 6 + 3 = 9. Tỉ số không dùng phép trừ, con cần nhân chéo: 6 · 12 = 9 · x.', 'It looks like you did 12 − 9 = 3 and 6 + 3 = 9. Ratios do not use subtraction. Cross-multiply: 6 · 12 = 9 · x.') },
               { value: 4.5, feedback: q('6 · 9 : 12 = 4,5 là nhân nhầm cặp. Tích chéo đúng là 6 · 12 = 9 · x.', '6 · 9 ÷ 12 = 4.5 pairs the wrong numbers. The right cross products are 6 · 12 = 9 · x.') },
               { value: 18, feedback: q('9 · 12 : 6 = 18 là nhân nhầm cặp. x nằm chéo với 9, nên 9 · x = 6 · 12.', '9 · 12 ÷ 6 = 18 pairs the wrong numbers. x lies across from 9, so 9 · x = 6 · 12.') }
             ],
@@ -442,7 +442,7 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: q('Tỉ lệ thức có mặt khi con pha nước, phóng to ảnh, may cờ hay chia phần thưởng. Mỗi lần, hãy tìm hai tỉ số bằng nhau.', 'Proportions turn up when you mix drinks, enlarge photos, make flags or share prizes. Each time, look for two equal ratios.'),
+        intro: q('Tỉ lệ thức có mặt khi con pha nước, phóng to ảnh, may cờ hay chia phần thưởng. Mỗi lần như vậy, con tìm hai tỉ số bằng nhau.', 'Proportions turn up when you mix drinks, enlarge photos, make flags or share prizes. Each time, look for two equal ratios.'),
         figure: { svg: figFlag,
           alt: q('Lá cờ đỏ sao vàng rộng 20 cm, chiều dài chưa biết, tỉ lệ rộng : dài = 2 : 3.', 'A red flag with a yellow star, 20 cm wide, length unknown, width : length = 2 : 3.'),
           caption: q('Quốc kì: chiều rộng : chiều dài = 2 : 3.', 'National flag: width : length = 2 : 3.') },

@@ -243,11 +243,11 @@
       { vi: 'biến (biến số)', en: 'variable', note: q('chữ đứng thay cho một số nào đó, như x trong 3x + 2', 'a letter standing for some number, like x in 3x + 2') },
       { vi: 'giá trị của biểu thức', en: 'value of an expression', note: q('số tính được khi thay biến bằng một số cho trước', 'the number you get when the variable is replaced by a given number') },
       { vi: 'đơn thức một biến', en: 'monomial in one variable', note: q('tích của một số với một luỹ thừa của biến, như 4x³', 'a number times a power of the variable, like 4x³') },
-      { vi: 'hệ số', en: 'coefficient', note: q('số đứng trước luỹ thừa của biến: 4 trong 4x³', 'the number in front of the power: 4 in 4x³') },
+      { vi: 'hệ số', en: 'coefficient', note: q('số đứng trước luỹ thừa của biến, như số 4 trong 4x³', 'the number in front of the power: 4 in 4x³') },
       { vi: 'đa thức một biến', en: 'polynomial in one variable', note: q('tổng của những đơn thức của cùng một biến', 'a sum of monomials in the same variable') },
       { vi: 'hạng tử', en: 'term', note: q('mỗi đơn thức trong tổng', 'each monomial in the sum') },
       { vi: 'đa thức thu gọn', en: 'collected polynomial', note: q('đa thức không có hai đơn thức nào cùng bậc', 'no two terms have the same degree') },
-      { vi: 'bậc của đa thức', en: 'degree of a polynomial', note: q('bậc của hạng tử có bậc cao nhất, trong dạng thu gọn', 'the degree of its highest term, in the collected form') },
+      { vi: 'bậc của đa thức', en: 'degree of a polynomial', note: q('bậc của hạng tử có bậc cao nhất ở dạng thu gọn', 'the degree of its highest term, in the collected form') },
       { vi: 'hệ số cao nhất', en: 'leading coefficient', note: q('hệ số của hạng tử có bậc cao nhất', 'the coefficient of the highest-degree term') },
       { vi: 'hệ số tự do', en: 'constant term', note: q('hệ số của hạng tử bậc 0, tức là hạng tử không chứa biến', 'the coefficient of the degree-0 term, the term with no variable') },
       { vi: 'nghiệm của đa thức', en: 'root of a polynomial', note: q('số a làm cho P(a) = 0', 'a number a that makes P(a) = 0') }
@@ -272,7 +272,7 @@
       hook: {
         scenario: q('Minh muốn viết cho gọn nên ghi 2x + 3x² = 5x³. Bạn ấy thử x = 1 thì vế trái ra 2 + 3 = 5, vế phải ra 5 · 1 = 5. Khớp nhau!',
           'Minh wants a shorter form and writes 2x + 3x² = 5x³. Trying x = 1, the left side is 2 + 3 = 5 and the right side is 5 · 1 = 5. They match!'),
-        figure: { svg: picHook, alt: q('2 thẻ x và 3 thẻ x² vuông, bên cạnh ghi “= 5x³ ?”. Dưới hình: với x = 1 thì 2 + 3 = 5 và 5 · 1 = 5.', 'Two x tiles and three square x² tiles, next to “= 5x³ ?”. Below: at x = 1, 2 + 3 = 5 and 5 · 1 = 5.') },
+        figure: { svg: picHook, alt: q('2 thẻ x và 3 thẻ vuông x², bên cạnh ghi “= 5x³ ?”. Bên dưới ghi: với x = 1 thì 2 + 3 = 5 và 5 · 1 = 5.', 'Two x tiles and three square x² tiles, next to “= 5x³ ?”. Below: at x = 1, 2 + 3 = 5 and 5 · 1 = 5.') },
         prompt: q('Vậy 2x + 3x² = 5x³ có đúng với mọi x không?', 'So is 2x + 3x² = 5x³ true for every x?'),
         options: [
           { text: q('Đúng, vì thử x = 1 thấy khớp', 'Yes, x = 1 shows it works') },
@@ -299,7 +299,7 @@
       why: {
         blocks: [
           { type: 'chain', title: q('Dùng chữ thay cho số', 'Letters standing for numbers'), items: [
-            { svg: picKinds, alt: q('Bên trái: 3 · 4 + 2, chỉ có số, là biểu thức số. Bên phải: 3x + 2, x là biến, là biểu thức đại số.', 'Left: 3 · 4 + 2, numbers only, a numerical expression. Right: 3x + 2, x is a variable, an algebraic expression.'),
+            { svg: picKinds, alt: q('Bên trái là 3 · 4 + 2, chỉ có số nên là biểu thức số. Bên phải là 3x + 2, có biến x nên là biểu thức đại số.', 'Left: 3 · 4 + 2, numbers only, a numerical expression. Right: 3x + 2, x is a variable, an algebraic expression.'),
               text: q('Biểu thức không chứa chữ là biểu thức số. Biểu thức có chữ là biểu thức đại số, chữ đó gọi là biến.', 'An expression with no letters is a numerical expression. With letters it is an algebraic expression; each letter is a variable.') },
             { svg: picRect, alt: q('Hình chữ nhật rộng x, dài x + 2, ghép từ 1 thẻ x² và 2 thẻ x. Diện tích x(x + 2) = x² + 2x, chu vi 2(x + x + 2) = 4x + 4.', 'A rectangle x wide and x + 2 long, made of one x² tile and two x tiles. Area x(x + 2) = x² + 2x, perimeter 2(x + x + 2) = 4x + 4.'),
               text: q('Chưa biết chiều rộng thì gọi là x. Ta vẫn viết được diện tích x² + 2x và chu vi 4x + 4.', 'If the width is unknown, call it x. You can still write the area x² + 2x and the perimeter 4x + 4.') },
@@ -316,7 +316,7 @@
             explain: q('Thay số âm vào biến thì luôn đặt số đó trong ngoặc, rồi mới tính luỹ thừa và dấu.', 'When you put in a negative number, always use brackets, then work out powers and signs.') } },
           { type: 'chain', title: q('Đơn thức một biến', 'Monomials in one variable'), items: [
             { svg: picFour, alt: q('Bốn thẻ: khối lập phương x³ cạnh x, hình vuông x² cạnh x, thanh x dài x rộng 1, ô vuông 1. Thêm một thẻ −x² màu đỏ.', 'Four tiles: an x³ cube of edge x, an x² square of side x, an x strip x by 1, a unit square. Plus a red −x² tile.'),
-              text: q('Mỗi thẻ là một đơn thức: một số nhân với một luỹ thừa của x. Thẻ đỏ mang dấu trừ.', 'Each tile is a monomial: a number times a power of x. Red tiles carry a minus sign.') },
+              text: q('Mỗi thẻ là một đơn thức, gồm một số nhân với một luỹ thừa của x. Thẻ đỏ mang dấu trừ.', 'Each tile is a monomial: a number times a power of x. Red tiles carry a minus sign.') },
             { svg: picMono, alt: q('Trong 4x³, số 4 là hệ số, số mũ 3 là bậc. −x có hệ số −1, bậc 1.', 'In 4x³, 4 is the coefficient and the exponent 3 is the degree. −x has coefficient −1 and degree 1.'),
               text: q('Trong 4x³, số 4 là hệ số, số mũ 3 là bậc. Viết −x thì hệ số là −1.', 'In 4x³, 4 is the coefficient and the exponent 3 is the degree. In −x the coefficient is −1.') },
             { svg: picConst, alt: q('7 = 7x⁰ có bậc 0, vẽ bằng 7 ô vuông đơn vị. Số 0 không có bậc.', '7 = 7x⁰ has degree 0, drawn as 7 unit squares. The number 0 has no degree.'),
@@ -324,10 +324,10 @@
           ] },
           { type: 'chain', title: q('Cộng đơn thức cùng bậc, thu gọn đa thức', 'Add monomials of the same degree, collect'), items: [
             { svg: picLike, alt: q('2 thẻ x² cộng 3 thẻ x² bằng 5 thẻ x².', '2 x² tiles plus 3 x² tiles make 5 x² tiles.'),
-              text: q('Hai đơn thức cùng bậc thì cộng hệ số, giữ nguyên luỹ thừa: 2x² + 3x² = 5x².', 'Monomials of the same degree: add the coefficients, keep the power. 2x² + 3x² = 5x².') },
+              text: q('Hai đơn thức cùng bậc thì cộng hệ số, giữ nguyên luỹ thừa, như 2x² + 3x² = 5x².', 'Monomials of the same degree: add the coefficients, keep the power. 2x² + 3x² = 5x².') },
             { svg: picUnlike, alt: q('2 thẻ x và 3 thẻ x² không gộp được thành 5x³. Với x = 2: 4 + 12 = 16, còn 5 · 8 = 40.', '2 x tiles and 3 x² tiles do not make 5x³. At x = 2: 4 + 12 = 16, but 5 · 8 = 40.'),
               text: q('2x và 3x² khác bậc nên để nguyên. Thử x = 2 thì 16 khác 40.', '2x and 3x² have different degrees, so they stay apart. At x = 2, 16 is not 40.') },
-            { svg: picCollect, alt: q('Các thẻ x², x, x, 1, −x, x² gom lại thành 2 thẻ x², 1 thẻ x, 1 thẻ 1. Một thẻ x và thẻ −x bị gạch bỏ vì bằng 0.', 'Tiles x², x, x, 1, −x, x² are gathered into 2 x² tiles, 1 x tile and 1 unit tile. One x tile and the −x tile are crossed out: they make 0.'),
+            { svg: picCollect, alt: q('Các thẻ x², x, x, 1, −x, x² gom lại thành 2 thẻ x², 1 thẻ x và 1 thẻ 1. Một thẻ x và thẻ −x gạch bỏ vì tổng bằng 0.', 'Tiles x², x, x, 1, −x, x² are gathered into 2 x² tiles, 1 x tile and 1 unit tile. One x tile and the −x tile are crossed out: they make 0.'),
               text: q('Thu gọn là gom các đơn thức cùng bậc. Thẻ x và thẻ −x khử nhau, còn 2x² + x + 1.', 'Collecting gathers monomials of the same degree. An x and a −x cancel, leaving 2x² + x + 1.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“2x + 3x² = 5x³.”** Sai rồi. 2x và 3x² khác bậc nên không cộng thành một đơn thức. Thử x = 1 thấy khớp chỉ là tình cờ, vì thử x = 2 thì 16 khác 40.',
@@ -340,7 +340,7 @@
             { svg: picDegCoef, alt: q('Trong −x³ + 4x + 2: bậc 3, hệ số cao nhất −1, hệ số tự do 2.', 'In −x³ + 4x + 2: degree 3, leading coefficient −1, constant term 2.'),
               text: q('Hạng tử đầu cho bậc 3 và hệ số cao nhất −1. Hạng tử bậc 0 cho hệ số tự do 2.', 'The first term gives degree 3 and leading coefficient −1. The degree-0 term gives the constant term 2.') },
             { svg: picFirst, alt: q('x³ + 2x − x³ thu gọn còn 2x, có bậc 1, không phải bậc 3.', 'x³ + 2x − x³ collects to 2x: degree 1, not degree 3.'),
-              text: q('Phải thu gọn rồi mới tìm bậc: x³ + 2x − x³ = 2x nên có bậc 1.', 'Collect before finding the degree: x³ + 2x − x³ = 2x, so the degree is 1.') }
+              text: q('Phải thu gọn rồi mới tìm bậc, vì x³ + 2x − x³ = 2x nên bậc là 1.', 'Collect before finding the degree: x³ + 2x − x³ = 2x, so the degree is 1.') }
           ] },
           { type: 'check', question: { id: 'c-degree', type: 'mcq',
             prompt: q('Đa thức 2x² − 3x + 2x³ − 2x³ + 5 có bậc là bao nhiêu?', 'What is the degree of 2x² − 3x + 2x³ − 2x³ + 5?'),
@@ -356,10 +356,10 @@
             { svg: picTable, alt: q('Bảng giá trị của P(x) = x² − x − 2: tại x = −2, −1, 0, 1, 2, 3 được 4, 0, −2, −2, 0, 4. Hai ô bằng 0 tô xanh.', 'Table of P(x) = x² − x − 2: at x = −2, −1, 0, 1, 2, 3 the values are 4, 0, −2, −2, 0, 4. The two zeros are green.'),
               text: q('Thay lần lượt từng số vào x để lập bảng giá trị. P(x) bằng 0 tại x = −1 và x = 2.', 'Put each number in for x to make a table of values. P(x) is 0 at x = −1 and x = 2.') },
             { svg: picBars, alt: q('Cột giá trị vẽ đúng tỉ lệ: cột xanh cao 4 ở x = −2 và x = 3, cột đỏ sâu 2 ở x = 0 và x = 1, chấm xanh lá ở x = −1 và x = 2.', 'Value bars to scale: blue bars of height 4 at x = −2 and x = 3, red bars of depth 2 at x = 0 and x = 1, green dots at x = −1 and x = 2.'),
-              text: q('Nếu P(a) = 0 thì x = a là một nghiệm của P(x). Đa thức này có hai nghiệm: −1 và 2.', 'If P(a) = 0, then x = a is a root of P(x). This polynomial has two roots: −1 and 2.') },
+              text: q('Nếu P(a) = 0 thì x = a là một nghiệm của P(x). Đa thức này có hai nghiệm là −1 và 2.', 'If P(a) = 0, then x = a is a root of P(x). This polynomial has two roots: −1 and 2.') },
             { svg: picBracket, alt: q('P(−1) = (−1)² − (−1) − 2 = 1 + 1 − 2 = 0, đúng. Viết −1² − (−1) − 2 = −2 là sai vì thiếu ngoặc.', 'P(−1) = (−1)² − (−1) − 2 = 1 + 1 − 2 = 0, correct. Writing −1² − (−1) − 2 = −2 is wrong: brackets missing.'),
               text: q('Thay số âm thì giữ ngoặc: (−1)² = 1, còn −1² = −1. Thiếu ngoặc là tính sai ngay.', 'Keep brackets for negative numbers: (−1)² = 1, but −1² = −1. Without brackets the answer is wrong.') },
-            { svg: picRootVal, alt: q('P(2) = 0: số 2 là nghiệm, số 0 là giá trị của đa thức.', 'P(2) = 0: 2 is the root, 0 is the value of the polynomial.'),
+            { svg: picRootVal, alt: q('Với P(2) = 0, số 2 là nghiệm, còn số 0 là giá trị của đa thức.', 'P(2) = 0: 2 is the root, 0 is the value of the polynomial.'),
               text: q('Nghiệm là số thay cho x, còn giá trị là kết quả tính ra. Ở đây 2 là nghiệm, 0 là giá trị.', 'The root is the number put in for x; the value is the result. Here 2 is the root and 0 is the value.') }
           ] },
           { type: 'check', question: { id: 'c-root', type: 'mcq',
@@ -367,7 +367,7 @@
             options: [
               { text: q('x = 3 là nghiệm của R(x)', 'x = 3 is a root of R(x)'), correct: true, feedback: q('Đúng. Thay x = 3 thì R(3) = 9 − 9 = 0, nên 3 là một nghiệm.', 'Yes. R(3) = 9 − 9 = 0, so 3 is a root.') },
               { text: q('0 là nghiệm, vì R(3) = 0', '0 is a root, since R(3) = 0'), feedback: q('0 ở đây là giá trị của đa thức. Thử x = 0 thì R(0) = −9, khác 0.', '0 here is the value of the polynomial. At x = 0, R(0) = −9, which is not 0.') },
-              { text: q('R(x) chỉ có một nghiệm là 3', 'R(x) has only one root, 3'), feedback: q('Thử x = −3: (−3)² − 9 = 0. Vậy −3 cũng là nghiệm.', 'Try x = −3: (−3)² − 9 = 0. So −3 is a root too.') }
+              { text: q('R(x) chỉ có một nghiệm là 3', 'R(x) has only one root, 3'), feedback: q('Thử x = −3 thì (−3)² − 9 = 0. Vậy −3 cũng là nghiệm.', 'Try x = −3: (−3)² − 9 = 0. So −3 is a root too.') }
             ],
             explain: q('Nghiệm là số a làm cho R(a) = 0. Một đa thức có thể có nhiều nghiệm.', 'A root is a number a that makes R(a) = 0. A polynomial can have several roots.') } },
           { type: 'callout', kind: 'myth', text: q('**“Thay x = −2 thì x² = −2² = −4.”** Sai. −2² nghĩa là −(2²) = −4, còn (−2)² = 4. Thay số âm vào biến thì luôn đặt trong ngoặc.',
@@ -434,7 +434,7 @@
             prompt: q('Q(x) = x² − 3x có Q(1) = −2. Lan nói: “−2 là một nghiệm của Q(x)”. Ý nào đúng?', 'Q(x) = x² − 3x has Q(1) = −2. Lan says: “−2 is a root of Q(x)”. Which is right?'),
             options: [
               { text: q('Lan sai, −2 chỉ là giá trị Q(1)', 'Lan is wrong: −2 is just the value Q(1)'), correct: true, feedback: q('Đúng. Nghiệm là số x làm Q(x) = 0. Q(−2) = 4 + 6 = 10, khác 0.', 'Right. A root is a number x that makes Q(x) = 0. Q(−2) = 4 + 6 = 10, not 0.') },
-              { text: q('Lan đúng, vì Q(1) ra −2', 'Lan is right, because Q(1) gives −2'), feedback: q('Con đang lẫn giá trị với nghiệm. Muốn biết −2 có là nghiệm thì phải tính Q(−2).', 'You are mixing up value and root. To test −2 you must work out Q(−2).') },
+              { text: q('Lan đúng, vì Q(1) ra −2', 'Lan is right, because Q(1) gives −2'), feedback: q('Con đang lẫn giá trị với nghiệm. Muốn biết −2 có phải nghiệm không thì phải tính Q(−2).', 'You are mixing up value and root. To test −2 you must work out Q(−2).') },
               { text: q('Lan sai, x = 1 mới là nghiệm', 'Lan is wrong: x = 1 is the root'), feedback: q('Q(1) = −2, khác 0, nên 1 không phải nghiệm. Hai nghiệm của Q(x) là 0 và 3.', 'Q(1) = −2, not 0, so 1 is not a root. The roots of Q(x) are 0 and 3.') }
             ],
             explain: q('Nghiệm là số thay cho x làm đa thức bằng 0, còn giá trị là kết quả tính được.', 'A root is the number put in for x that makes the polynomial 0; the value is the result you get.') },
@@ -458,7 +458,7 @@
               { text: q('7', '7') }
             ],
             wrongFeedback: q('Con nhìn số mũ của x, không nhìn hệ số. Số mũ lần lượt là 3, 2, 1, 0.', 'Look at the power of x, not the coefficient. The powers go 3, 2, 1, 0.'),
-            explain: q('P(x) = −2x³ + x² + 5x + 7. Dấu trừ đi theo hạng tử của nó.', 'P(x) = −2x³ + x² + 5x + 7. Each minus sign moves with its term.') },
+            explain: q('P(x) = −2x³ + x² + 5x + 7. Mỗi dấu trừ phải đi kèm với hạng tử ngay sau đó.', 'P(x) = −2x³ + x² + 5x + 7. Each minus sign moves with its term.') },
 
           { id: 'p-constant', type: 'mcq', kind: 'explain',
             prompt: q('Thu gọn P(x) = 3x − x³ + 5 + 2x³ − 4. Hệ số tự do của P(x) là bao nhiêu?', 'Collect P(x) = 3x − x³ + 5 + 2x³ − 4. What is its constant term?'),
@@ -501,11 +501,11 @@
             prompt: q('Con có 40 nghìn đồng, mua 5 cây bút, mỗi cây giá x nghìn đồng. Số tiền còn lại là 40 − 5x. Nếu mua xong vừa hết tiền thì mỗi cây bút giá bao nhiêu nghìn đồng?', 'You have 40 thousand dong and buy 5 pens at x thousand dong each. The money left is 40 − 5x. If the money runs out exactly, how much is each pen, in thousand dong?'),
             answer: 8, tolerance: 0, unit: q('nghìn đồng', 'thousand dong'),
             commonErrors: [
-              { value: 35, feedback: q('Con lấy 40 − 5. Đây là giá mỗi cây bút x, làm cho 40 − 5x = 0.', 'You did 40 − 5. You need the price x that makes 40 − 5x = 0.') },
+              { value: 35, feedback: q('Con đang lấy 40 − 5. Ta cần tìm giá mỗi cây bút x sao cho 40 − 5x = 0.', 'You did 40 − 5. You need the price x that makes 40 − 5x = 0.') },
               { value: 200, feedback: q('200 là 40 · 5. Năm cây bút hết 40 nghìn thì mỗi cây phải rẻ hơn 40.', '200 is 40 · 5. Five pens cost 40 thousand, so each must cost less than 40.') }
             ],
             wrongFeedback: q('Hết tiền nghĩa là 40 − 5x = 0. Con tìm nghiệm của đa thức này.', 'Running out means 40 − 5x = 0. Find the root of this polynomial.'),
-            explain: q('40 − 5 · 8 = 0, nên x = 8 là nghiệm: mỗi cây bút giá 8 nghìn đồng.', '40 − 5 · 8 = 0, so x = 8 is the root: each pen costs 8 thousand dong.') }
+            explain: q('40 − 5 · 8 = 0, nên x = 8 là nghiệm, tức mỗi cây bút giá 8 nghìn đồng.', '40 − 5 · 8 = 0, so x = 8 is the root: each pen costs 8 thousand dong.') }
         ],
         mission: q('Trên giấy kẻ ô, con vẽ hình chữ nhật rộng x ô, dài x + 2 ô với x = 2, 3, 4. Đếm số ô trong mỗi hình rồi so với x² + 2x.',
           'On squared paper, draw rectangles x squares wide and x + 2 squares long for x = 2, 3, 4. Count the squares in each and compare with x² + 2x.')
@@ -520,9 +520,9 @@
             back: q('Vì (−2)² = 4 còn −2² = −(2²) = −4. Thiếu ngoặc là ra sai dấu.', 'Because (−2)² = 4 but −2² = −(2²) = −4. Without brackets the sign comes out wrong.') },
           { id: 'myth-5x3', front: q('Vì sao 2x + 3x² không bằng 5x³, dù thử x = 1 thấy khớp?', 'Why is 2x + 3x² not 5x³, even though x = 1 matches?'),
             back: q('Vì 2x và 3x² khác bậc nên không cộng được. Thử x = 2 thì 16 khác 40.', '2x and 3x² have different degrees, so they cannot be added. At x = 2, 16 is not 40.'),
-            figure: { svg: picUnlike, alt: q('2x + 3x² khác 5x³: với x = 2 thì 16 khác 40.', '2x + 3x² is not 5x³: at x = 2, 16 is not 40.') } },
+            figure: { svg: picUnlike, alt: q('2x + 3x² khác 5x³, vì với x = 2 thì 16 khác 40.', '2x + 3x² is not 5x³: at x = 2, 16 is not 40.') } },
           { id: 'collect-first', front: q('Tìm bậc của x³ + 2x − x³ thế nào?', 'How do you find the degree of x³ + 2x − x³?'),
-            back: q('Thu gọn trước: còn 2x, nên bậc là 1, không phải 3.', 'Collect first: 2x is left, so the degree is 1, not 3.'),
+            back: q('Thu gọn trước thì còn 2x, nên bậc là 1, không phải 3.', 'Collect first: 2x is left, so the degree is 1, not 3.'),
             figure: { svg: picFirst, alt: q('x³ + 2x − x³ = 2x có bậc 1.', 'x³ + 2x − x³ = 2x has degree 1.') } },
           { id: 'coefs', front: q('Trong −x³ + 4x + 2, đâu là bậc, hệ số cao nhất, hệ số tự do?', 'In −x³ + 4x + 2, what are the degree, the leading coefficient and the constant term?'),
             back: q('Bậc 3, hệ số cao nhất −1, hệ số tự do 2.', 'Degree 3, leading coefficient −1, constant term 2.') },

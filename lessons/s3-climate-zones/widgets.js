@@ -473,7 +473,7 @@
       } else if (st.mode === 'vietnam') {
         if (!st.vnHemi) { st.msg = { ok: false, vi: 'Trước hết, con chọn bán cầu ở nút bên dưới nhé.', en: 'First choose the hemisphere with the buttons below.' }; }
         else if (id === model.vietnamZone()) { st.vnDone = true; st.msg = { ok: true, vi: 'Đúng! Việt Nam nằm trong đới nóng, ở bán cầu Bắc. Vì vậy nước ta nóng nhiều tháng trong năm.', en: 'Yes! Viet Nam is in the hot zone, in the Northern Hemisphere. That is why it is warm for most of the year.' }; ctx.done('vietnam'); }
-        else st.msg = { ok: false, vi: 'Chưa đúng. Nhìn hình đỏ của Việt Nam: nó nằm trong dải màu cam ở giữa, gần xích đạo.', en: 'Not yet. Look at the red shape of Viet Nam: it sits in the orange band in the middle, near the equator.' };
+        else st.msg = { ok: false, vi: 'Chưa đúng. Con nhìn hình đỏ của Việt Nam, phần đó nằm trong dải màu cam ở giữa, gần xích đạo.', en: 'Not yet. Look at the red shape of Viet Nam: it sits in the orange band in the middle, near the equator.' };
       }
       render();
     }
@@ -535,8 +535,8 @@
         }
         out.appendChild(bi({ vi: 'Đã về nhà: ' + Object.keys(st.placed).length + '/' + ANIMAL_ORDER.length, en: 'Home: ' + Object.keys(st.placed).length + '/' + ANIMAL_ORDER.length }, 'span', 'wk-value'));
         extra.appendChild(h('button.wk-btn', { type: 'button', 'data-role': 'again', onclick: function () { st.placed = {}; st.animal = 0; st.msg = null; render(); } }, bi({ vi: 'Chơi lại', en: 'Play again' })));
-        m = st.msg || (a ? { vi: 'Đưa từng con vật về đúng đới của nó.', en: 'Take each animal back to its own zone.' }
-          : { vi: 'Cả 5 con vật đã về nhà. Gấu trắng ở tận phía bắc, chim cánh cụt ở tận phía nam: chúng không bao giờ gặp nhau.', en: 'All 5 animals are home. The polar bear is far in the north and the penguin far in the south: they never meet.' });
+        m = st.msg || (a ? { vi: 'Đưa từng con vật về đúng đới khí hậu.', en: 'Take each animal back to its own zone.' }
+          : { vi: 'Cả 5 con vật đã về nhà. Gấu trắng ở tận phía bắc, chim cánh cụt ở tận phía nam nên không bao giờ gặp nhau.', en: 'All 5 animals are home. The polar bear is far in the north and the penguin far in the south: they never meet.' });
       } else {
         extra.appendChild(seg({ vi: 'Việt Nam ở bán cầu nào?', en: 'Which hemisphere is Viet Nam in?' }, [
           { value: 'north', label: { vi: 'Bán cầu Bắc', en: 'Northern Hemisphere' } },

@@ -472,13 +472,13 @@
             { svg: picLink, alt: q('Bên trái: cây đậu lớn tốt, đã ra hoa. Bên phải: cây đậu còi cọc, lá vàng, chưa ra hoa.', 'Left: a bean plant that grew well and has flowered. Right: a stunted plant with yellow leaves and no flowers.'),
               text: q('Cây còi cọc thì chậm ra hoa. Sinh trưởng gắn với phát triển, phát triển dựa trên sinh trưởng.', 'A stunted plant is slow to flower. Growth goes with development, and development is built on growth.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Sinh trưởng và phát triển là một.”** Chưa đúng. Sinh trưởng chỉ là to ra, nặng thêm. Phát triển rộng hơn: gồm sinh trưởng, cộng thêm tế bào phân hoá và cơ quan mới xuất hiện, như hoa, quả, chân ếch.',
+          { type: 'callout', kind: 'myth', text: q('**“Sinh trưởng và phát triển là một.”** Chưa đúng. Sinh trưởng chỉ là to ra, nặng thêm. Phát triển rộng hơn, gồm sinh trưởng, cộng thêm tế bào phân hoá và cơ quan mới xuất hiện như hoa, quả, chân ếch.',
             '**“Growth and development are the same thing.”** Not quite. Growth is just getting bigger and heavier. Development is wider: it includes growth, plus cells differentiating and new organs appearing, like flowers, fruit or a frog\'s legs.') },
           { type: 'check', question: { id: 'c-develop', type: 'mcq', kind: 'explain',
             prompt: q('Việc nào cho thấy cây cam đang **phát triển**, chứ không chỉ sinh trưởng?', 'Which change shows an orange tree is **developing**, not just growing?'),
             options: [
               { text: q('Cây ra những bông hoa đầu tiên', 'It opens its first flowers'), correct: true,
-                feedback: q('Hoa là cơ quan mới, tế bào đã phân hoá để tạo ra nó. Đó là dấu hiệu phát triển.', 'A flower is a new organ made by cells that have differentiated. That is a sign of development.') },
+                feedback: q('Hoa là cơ quan mới do tế bào phân hoá tạo thành. Đó là dấu hiệu phát triển.', 'A flower is a new organ made by cells that have differentiated. That is a sign of development.') },
               { text: q('Thân cây to thêm và nặng hơn trước', 'Its trunk gets wider and heavier'),
                 feedback: q('Thân to thêm chỉ là tăng kích thước, tức là sinh trưởng. Chưa có cơ quan mới nào.', 'A wider trunk is only an increase in size, which is growth. No new organ has appeared.') },
               { text: q('Lá cây rộng ra, dày và xanh hơn', 'Its leaves get larger, thicker, greener'),
@@ -492,7 +492,7 @@
             { svg: picApical, alt: q('Cây đậu và rễ trong đất. Ba chỗ khoanh tròn màu cam: chồi đỉnh ở ngọn, chồi nách ở gốc lá, đỉnh rễ ở đầu rễ. Mũi tên chỉ ngọn và rễ dài ra.', 'A bean plant with its roots in the soil. Three orange circles: the apical bud at the top, an axillary bud where a leaf joins the stem, and the root tip. Arrows show the shoot and root getting longer.'),
               text: q('**Mô phân sinh** gồm tế bào chưa phân hoá, còn phân chia. **Mô phân sinh đỉnh** ở chồi, đỉnh rễ giúp cây dài ra.', 'A **meristem** is made of unspecialised cells that can still divide. The **apical meristem**, in buds and root tips, makes the plant longer.') },
             { svg: picLateral, alt: q('Lát cắt ngang thân cây: ngoài cùng là vỏ, rồi mạch rây, vòng mô phân sinh bên màu xanh, bên trong là mạch gỗ. Mũi tên xanh chỉ ra ngoài.', 'A cross-section of a stem: bark outside, then phloem, a green ring of lateral meristem, and xylem inside. Green arrows point outward.'),
-              text: q('**Mô phân sinh bên** là một vòng nằm giữa mạch gỗ và mạch rây. Nó làm thân, cành, rễ **to ra** theo chiều ngang.', 'The **lateral meristem** is a ring between the xylem and the phloem. It makes stems, branches and roots **wider**.') },
+              text: q('**Mô phân sinh bên** là một vòng nằm giữa mạch gỗ và mạch rây, làm thân, cành, rễ **to ra** theo chiều ngang.', 'The **lateral meristem** is a ring between the xylem and the phloem. It makes stems, branches and roots **wider**.') },
             { svg: picBamboo, alt: q('Hai thân tre: lúc non các lóng ngắn, lúc lớn các lóng dài hơn. Ngay trên mỗi mắt có dải vàng là mô phân sinh lóng.', 'Two bamboo stems: when young the internodes are short, when older they are longer. Just above each node a yellow band marks the intercalary meristem.'),
               text: q('Tre, lúa, mía (cây một lá mầm) có thêm **mô phân sinh lóng** ở các mắt, làm lóng dài ra.', 'Bamboo, rice and sugar cane (monocots) also have an **intercalary meristem** at the nodes, which lengthens each internode.') }
           ] },
@@ -514,7 +514,7 @@
             { svg: picButterfly, alt: q('Vòng đời bướm theo chiều kim đồng hồ: trứng trên lá, ấu trùng là con sâu, nhộng treo trên cành, bướm trưởng thành, rồi lại trứng.', 'The butterfly life cycle, clockwise: an egg on a leaf, the larva (a caterpillar), the pupa hanging from a twig, the adult butterfly, then eggs again.'),
               text: q('Bướm qua bốn giai đoạn: trứng, ấu trùng (sâu), nhộng, bướm trưởng thành. Sâu khác hẳn bướm về hình dạng và cách sống.', 'A butterfly goes through four stages: egg, larva (caterpillar), pupa, adult. The caterpillar looks and lives completely differently from the butterfly.') },
             { svg: picFrog, alt: q('Vòng đời ếch theo chiều kim đồng hồ: trứng đã thụ tinh, nòng nọc có đuôi, ếch con có chân và đuôi ngắn, ếch trưởng thành.', 'The frog life cycle, clockwise: fertilised eggs, a tadpole with a tail, a froglet with legs and a short tail, the adult frog.'),
-              text: q('Ếch: trứng đã thụ tinh nở ra nòng nọc (ấu trùng) có đuôi, sống dưới nước. Nòng nọc mọc chân, mất đuôi, thành ếch.', 'Frog: fertilised eggs hatch into tadpoles (larvae) with tails that live in water. The tadpole grows legs, loses its tail and becomes a frog.') },
+              text: q('Trứng ếch thụ tinh nở thành nòng nọc (ấu trùng) có đuôi, sống dưới nước. Nòng nọc mọc chân, mất đuôi thành ếch.', 'Frog: fertilised eggs hatch into tadpoles (larvae) with tails that live in water. The tadpole grows legs, loses its tail and becomes a frog.') },
             { svg: picHuman, alt: q('Bốn người cao dần: em bé, trẻ nhỏ, thiếu niên, người lớn. Hình dạng giống nhau, chỉ khác kích thước và tỉ lệ đầu.', 'Four people of increasing height: baby, child, teenager, adult. The body plan is the same; only the size and head proportion change.'),
               text: q('Ở người và gà, con non đã gần giống con trưởng thành, chủ yếu chỉ lớn lên về kích thước.', 'In humans and chickens, the young already look much like the adults; they mainly grow in size.') }
           ] },
@@ -522,13 +522,13 @@
             '**“The young always look like the adults, only smaller.”** True for chickens, dogs and people, but wrong for butterflies, mosquitoes and frogs. A caterpillar does not look like a butterfly, and a tadpole does not look like a frog.') },
 
           { type: 'chain', title: q('Nhân tố ảnh hưởng', 'What affects growth'), items: [
-            { svg: picFish, alt: q('Đồ thị mức sinh trưởng của cá rô phi theo nhiệt độ: bằng 0 ở 5,6 °C và 42 °C, cao nhất ở 30 °C, khoảng thuận lợi từ 23 đến 37 °C được tô xanh.', 'Graph of tilapia growth against temperature: zero at 5.6 °C and 42 °C, highest at 30 °C, with the favourable range 23 to 37 °C shaded green.'),
+            { svg: picFish, alt: q('Đồ thị mức sinh trưởng của cá rô phi theo nhiệt độ: bằng 0 ở 5,6 °C và 42 °C, cao nhất ở 30 °C, khoảng thuận lợi từ 23 đến 37 °C tô màu xanh.', 'Graph of tilapia growth against temperature: zero at 5.6 °C and 42 °C, highest at 30 °C, with the favourable range 23 to 37 °C shaded green.'),
               text: q('Cá rô phi lớn nhanh nhất ở 30 °C, gọi là **nhiệt độ cực thuận**. Dưới 5,6 °C hay trên 42 °C, cá chết.', 'Tilapia grow fastest at 30 °C, the **optimum temperature**. Below 5.6 °C or above 42 °C, they die.') },
-            { svg: picTemp, alt: q('Hai chậu đậu sau 3 tuần. Chậu lạnh: cây nhỏ, thấp. Chậu ấm vừa: cây cao, nhiều lá, đã ra hoa.', 'Two bean pots after 3 weeks. The cold pot: a small, short plant. The mild pot: a tall leafy plant that has flowered.'),
+            { svg: picTemp, alt: q('Hai chậu đậu sau 3 tuần: chậu để lạnh cây nhỏ, thấp; chậu ấm vừa cây cao, nhiều lá, đã ra hoa.', 'Two bean pots after 3 weeks. The cold pot: a small, short plant. The mild pot: a tall leafy plant that has flowered.'),
               text: q('Cùng 3 tuần, cây để chỗ lạnh lớn chậm hơn hẳn cây để chỗ ấm vừa.', 'Over the same 3 weeks, the plant kept in the cold grows much more slowly than the one kept mild.') },
             { svg: picWater, alt: q('Ba chậu đậu sau 3 tuần: thiếu nước thì cây héo rũ; vừa đủ thì cây cao, ra hoa; ngập úng thì cây thấp, lá vàng.', 'Three bean pots after 3 weeks: too little water, the plant wilts; just right, it is tall and flowering; flooded, it is short with yellow leaves.'),
               text: q('Nước tham gia trao đổi chất. Thiếu nước cây héo, nhưng ngập úng thì rễ thiếu oxygen, cây cũng chậm lớn.', 'Water takes part in metabolism. Too little and the plant wilts, but when flooded the roots lack oxygen and growth slows too.') },
-            { svg: picLight, alt: q('Hai chậu đậu sau 3 tuần. Thiếu sáng: thân dài nhưng mảnh, lá nhỏ, nhạt màu. Đủ sáng: cây xanh, khoẻ, ra hoa.', 'Two bean pots after 3 weeks. Too dim: a long but thin stem with small pale leaves. Enough light: a green, sturdy plant with flowers.'),
+            { svg: picLight, alt: q('Hai chậu đậu sau 3 tuần: chậu thiếu sáng thân dài nhưng mảnh, lá nhỏ và nhạt màu; chậu đủ sáng cây xanh, khoẻ, ra hoa.', 'Two bean pots after 3 weeks. Too dim: a long but thin stem with small pale leaves. Enough light: a green, sturdy plant with flowers.'),
               text: q('Thiếu sáng, cây vươn dài nhưng yếu. Ở người và động vật, nắng nhẹ giúp tạo vitamin D cho xương chắc.', 'In dim light a plant stretches but stays weak. In people and animals, gentle sunlight helps make vitamin D for strong bones.') },
             { svg: picNutrient, alt: q('Ba chậu đậu: không bón phân thì cây nhỏ, lá vàng; bón vừa đủ thì cây cao, ra hoa; bón quá nhiều thì lá cháy, cây nhỏ.', 'Three bean pots: no fertiliser, a small plant with yellow leaves; just enough, a tall plant with flowers; too much, scorched leaves and a small plant.'),
               text: q('Thiếu chất dinh dưỡng, nhất là nitrogen, cây chậm lớn. Thừa chất dinh dưỡng cũng có hại.', 'Without enough nutrients, especially nitrogen, a plant grows slowly. Too many nutrients also do harm.') }
@@ -542,8 +542,8 @@
             { svg: picHormone, alt: q('Bên trái: cây quất trong chậu có rất nhiều quả. Bên phải: ba củ tỏi không nảy mầm.', 'Left: a potted kumquat tree with lots of fruit. Right: three garlic bulbs that have not sprouted.'),
               text: q('Chất kích thích nhân tạo giúp cây ra hoa, tạo quả. Chất ức chế giữ tỏi, hành, khoai không nảy mầm khi bảo quản.', 'Artificial stimulants help plants flower and fruit. Inhibitors stop garlic, onions and potatoes sprouting in storage.') },
             { svg: picCoop, alt: q('Chuồng gà sạch có đèn sưởi ấm, gà mẹ, hai gà con, máng thức ăn có thóc.', 'A clean hen house with a warming lamp, a hen, two chicks and a feeder with grain.'),
-              text: q('Trong chăn nuôi: cho ăn đủ chất, giữ chuồng sạch, chống nóng, chống rét để vật nuôi lớn nhanh, khoẻ.', 'In animal farming: enough good food, a clean pen, and protection from heat and cold help animals grow fast and healthy.') },
-            { svg: picMosquito, alt: q('Vòng đời muỗi: trứng, bọ gậy, cung quăng, muỗi. Dấu chéo đỏ cắt mũi tên từ bọ gậy sang cung quăng. Bên phải: chum nước bị đổ đi.', 'The mosquito life cycle: eggs, wriggler, tumbler, mosquito. A red cross cuts the arrow from wriggler to tumbler. Right: a jar of water being emptied.'),
+              text: q('Trong chăn nuôi, cho ăn đủ chất, giữ chuồng sạch, chống nóng và chống rét giúp vật nuôi lớn nhanh, khoẻ.', 'In animal farming: enough good food, a clean pen, and protection from heat and cold help animals grow fast and healthy.') },
+            { svg: picMosquito, alt: q('Vòng đời muỗi gồm trứng, bọ gậy, cung quăng, muỗi. Dấu chéo đỏ cắt mũi tên từ bọ gậy sang cung quăng. Bên phải là chum nước đang đổ đi.', 'The mosquito life cycle: eggs, wriggler, tumbler, mosquito. A red cross cuts the arrow from wriggler to tumbler. Right: a jar of water being emptied.'),
               text: q('Trứng, bọ gậy, cung quăng của muỗi sống trong nước đọng. Đổ nước đọng, diệt bọ gậy là cắt đứt vòng đời muỗi.', 'Mosquito eggs, wrigglers and tumblers live in still water. Emptying still water and killing wrigglers breaks the mosquito life cycle.') }
           ] },
           { type: 'check', question: { id: 'c-mosquito', type: 'mcq', kind: 'real-world',
@@ -554,10 +554,10 @@
               { text: q('Muỗi trưởng thành, vì chúng đốt người', 'Adults, because they bite people'),
                 feedback: q('Muỗi trưởng thành bay khắp nơi, rất khó diệt hết. Diệt ở giai đoạn trong nước dễ hơn nhiều.', 'Adult mosquitoes fly everywhere and are hard to wipe out. The water stages are far easier to target.') },
               { text: q('Giai đoạn nào cũng khó như nhau', 'Every stage is equally hard'),
-                feedback: q('Không như nhau. Ba giai đoạn đầu bị “nhốt” trong vũng nước nhỏ nên dễ tác động nhất.', 'Not equal. The first three stages are trapped in small pools of water, so they are the easiest to reach.') }
+                feedback: q('Không như nhau. Ba giai đoạn đầu chỉ sống trong vũng nước nhỏ nên dễ tiêu diệt nhất.', 'Not equal. The first three stages are trapped in small pools of water, so they are the easiest to reach.') }
             ],
-            explain: q('Hiểu vòng đời sinh vật gây hại, ta chọn được giai đoạn dễ tác động nhất để phòng trừ.', 'Knowing a pest\'s life cycle lets us pick the stage that is easiest to tackle.') } },
-          { type: 'callout', kind: 'model', text: q('Vườn ươm là **mô hình**. Số cm và phần trăm chỉ để minh hoạ. Cây thật còn tuỳ giống cây, đất và phân bón. Điều cần nhớ: mỗi nhân tố đều có mức vừa phải là tốt nhất.',
+            explain: q('Hiểu vòng đời sinh vật gây hại, ta chọn được giai đoạn dễ xử lí nhất để phòng trừ.', 'Knowing a pest\'s life cycle lets us pick the stage that is easiest to tackle.') } },
+          { type: 'callout', kind: 'model', text: q('Vườn ươm là **mô hình**, nên số cm và phần trăm chỉ để minh hoạ. Cây thật còn tuỳ giống cây, đất và phân bón. Điều cần nhớ là mỗi nhân tố đều tốt nhất ở mức vừa phải.',
             'The nursery is a **model**. The centimetres and percentages are only illustrations. Real plants also depend on the variety, the soil and the fertiliser. What to remember: each factor works best at a moderate level.') },
           { type: 'callout', kind: 'warning', text: q('Cắt chai nhựa làm chậu thì nhờ bố mẹ cầm dao, kéo. Nước ấm ngâm hạt (35–40 °C) để bố mẹ pha, không dùng nước sôi. Rửa tay sau khi làm đất.',
             'Ask a parent to use the knife or scissors when cutting a plastic bottle into a pot. Let a parent make the warm water for soaking seeds (35–40 °C), never boiling water. Wash your hands after handling soil.') }
@@ -576,12 +576,12 @@
           { svg: picDevelop, alt: q('Hạt nảy mầm, cây con, cây ra hoa, cây tạo quả.', 'A sprouting seed, a seedling, a flowering plant, a plant with pods.'),
             text: q('Phát triển gồm sinh trưởng, phân hoá tế bào, phát sinh hình thái.', 'Development is growth plus cell differentiation and new organs and shape.') },
           { svg: picMeristems, alt: q('Bên trái: cây có mô phân sinh ở ngọn và đỉnh rễ, mũi tên chỉ dài ra. Bên phải: lát cắt thân có vòng mô phân sinh bên, mũi tên chỉ to ra.', 'Left: a plant with meristems at the shoot tip and root tip, arrows showing it gets longer. Right: a stem section with the lateral meristem ring, arrows showing it gets wider.'),
-            text: q('Mô phân sinh đỉnh: cây dài ra. Mô phân sinh bên: cây to ra.', 'Apical meristem: the plant gets longer. Lateral meristem: it gets wider.') },
+            text: q('Mô phân sinh đỉnh làm cây dài ra, bên làm cây to ra.', 'Apical meristem: the plant gets longer. Lateral meristem: it gets wider.') },
           { svg: picButterfly, alt: q('Vòng đời bướm: trứng, sâu, nhộng, bướm.', 'Butterfly life cycle: egg, caterpillar, pupa, butterfly.'),
             text: q('Vòng đời bướm: trứng, ấu trùng, nhộng, bướm; sâu khác hẳn bướm.', 'Butterfly: egg, larva, pupa, adult; the caterpillar looks nothing like the butterfly.') },
           { svg: picWater, alt: q('Ba chậu: thiếu nước, vừa đủ, ngập úng; chỉ chậu vừa đủ lớn tốt.', 'Three pots: too little water, just right, flooded; only the middle one grows well.'),
             text: q('Nhiệt độ, ánh sáng, nước, dinh dưỡng đều có mức vừa phải tốt nhất.', 'Temperature, light, water and nutrients each work best at a moderate level.') },
-          { svg: picMosquito, alt: q('Vòng đời muỗi bị cắt ở giai đoạn bọ gậy; chum nước đọng bị đổ đi.', 'The mosquito life cycle cut at the wriggler stage; a jar of still water being emptied.'),
+          { svg: picMosquito, alt: q('Vòng đời muỗi bị cắt ở giai đoạn bọ gậy, kèm hình đổ chum nước đọng.', 'The mosquito life cycle cut at the wriggler stage; a jar of still water being emptied.'),
             text: q('Ứng dụng: điều khiển môi trường, dùng chất kích thích, diệt bọ gậy.', 'Uses: controlling the surroundings, using growth regulators, killing wrigglers.') }
         ],
         links: [
@@ -626,12 +626,12 @@
             explain: q('Ếch đổi hình dạng rất nhiều: từ nòng nọc bơi bằng đuôi thành ếch nhảy bằng chân.', 'A frog changes shape a lot: from a tadpole that swims with its tail to a frog that jumps on its legs.') },
 
           { id: 'p-even-growth', type: 'mcq', kind: 'find-error',
-            prompt: q('Lan nói: “Cây lớn đều ở mọi chỗ, nên vài năm nữa chiếc xích đu buộc ở cành thấp sẽ được nâng cao lên.” Lan sai ở đâu?', 'Lan says: “A tree grows evenly everywhere, so in a few years the swing tied to a low branch will be lifted higher.” Where is Lan wrong?'),
+            prompt: q('Lan nói: “Cây lớn đều ở mọi chỗ, nên vài năm nữa chiếc xích đu buộc ở cành thấp sẽ lên cao hơn.” Lan sai ở đâu?', 'Lan says: “A tree grows evenly everywhere, so in a few years the swing tied to a low branch will be lifted higher.” Where is Lan wrong?'),
             options: [
               { text: q('Thân chỉ dài ở ngọn, cành thấp vẫn ở chỗ cũ', 'Stems lengthen only at the tip; low branches stay put'), correct: true,
                 feedback: q('Mô phân sinh đỉnh ở ngọn làm cây cao thêm. Phần thân bên dưới chỉ to ra nên cành thấp vẫn ở chỗ cũ.', 'The apical meristem at the top makes the tree taller. The trunk below only gets wider, so the low branch stays where it is.') },
-              { text: q('Lan đúng, mọi cành đều được nâng lên đều nhau', 'Lan is right: every branch rises evenly'),
-                feedback: q('Nhớ lại cái đinh trên thân xoài: cây cao gấp đôi mà đinh vẫn ở 1 m.', 'Remember the nail in the mango tree: the tree doubled in height but the nail stayed at 1 m.') },
+              { text: q('Lan đúng, mọi cành đều cao lên đều nhau', 'Lan is right: every branch rises evenly'),
+                feedback: q('Con nhớ lại cái đinh trên thân xoài, cây cao gấp đôi mà đinh vẫn ở 1 m.', 'Remember the nail in the mango tree: the tree doubled in height but the nail stayed at 1 m.') },
               { text: q('Cây lớn ở gốc nên cành thấp bị đẩy xuống', 'Trees grow at the base, so low branches go down'),
                 feedback: q('Cây không mọc thêm ở gốc rồi đẩy cành xuống. Cành thấp giữ nguyên độ cao.', 'A tree does not add length at the base and push branches down. Low branches keep their height.') },
               { text: q('Cây chỉ to ra, không bao giờ cao thêm', 'Trees only get wider, never taller'),
@@ -661,7 +661,7 @@
               { text: q('Lớn nhanh nhất, vì cây được uống thoả thích', 'Fastest growth, as it can drink all it wants'),
                 feedback: q('Nước cần nhưng có giới hạn. Ở vườn ươm, mức sinh trưởng khi ngập úng chỉ còn 30 %.', 'Water is needed, but within limits. In the nursery, flooding cuts the growth rate to 30 %.') },
               { text: q('Như mức vừa đủ, vì nước thừa tự chảy đi', 'Same as just right: extra water drains away'),
-                feedback: q('Khi đã ngập úng, nước không kịp thoát đi. Rễ bị ngâm lâu trong nước sẽ thiếu oxygen.', 'When the pot is flooded, the water cannot drain fast enough. Roots soaking for long lack oxygen.') }
+                feedback: q('Khi đã ngập úng, nước không kịp thoát. Rễ ngâm lâu trong nước sẽ thiếu oxygen.', 'When the pot is flooded, the water cannot drain fast enough. Roots soaking for long lack oxygen.') }
             ],
             explain: q('Mỗi nhân tố có một mức thích hợp. Nhiều quá cũng có hại như ít quá.', 'Each factor has a right level. Too much harms as well as too little.') },
 
@@ -719,7 +719,7 @@
               { text: q('Trồng dày để cây che nhau, đỡ phải tưới', 'Planting close saves watering by shading'),
                 feedback: q('Mục đích chính không phải đỡ tưới, mà là điều khiển cây cao lên trước, to ra sau.', 'The main aim is not saving water but making the trees grow tall first and wide later.') },
               { text: q('Mọc dày để thân to ra, tỉa thưa để cây cao thêm lên', 'Crowding widens trunks; thinning makes them taller'),
-                feedback: q('Ngược rồi. Thiếu sáng khi mọc dày làm cây vươn cao; được tỉa thưa thì thân mới to ra.', 'That is the wrong way round. Shade from crowding makes trees stretch up; thinning lets the trunks widen.') }
+                feedback: q('Ngược rồi. Thiếu sáng khi mọc dày làm cây vươn cao, còn khi tỉa thưa thì thân mới to ra.', 'That is the wrong way round. Shade from crowding makes trees stretch up; thinning lets the trunks widen.') }
             ],
             explain: q('Con người điều khiển ánh sáng, khoảng cách để cây sinh trưởng theo ý muốn.', 'People control light and spacing to steer how trees grow.') },
 
@@ -727,7 +727,7 @@
             prompt: q('Tỏi, hành để lâu hay nảy mầm, nhanh hỏng. Người ta có thể dùng chất nào để bảo quản chúng lâu hơn?', 'Stored garlic and onions often sprout and spoil. What kind of substance can keep them longer?'),
             options: [
               { text: q('Chất ức chế sinh trưởng', 'A growth inhibitor'), correct: true,
-                feedback: q('Chất ức chế kìm hãm sự nảy mầm của hạt và củ, nên tỏi, hành để được lâu.', 'Inhibitors hold back the sprouting of seeds and bulbs, so garlic and onions keep longer.') },
+                feedback: q('Chất ức chế kìm hãm hạt và củ nảy mầm, nên tỏi, hành để được lâu.', 'Inhibitors hold back the sprouting of seeds and bulbs, so garlic and onions keep longer.') },
               { text: q('Chất kích thích sinh trưởng', 'A growth stimulant'),
                 feedback: q('Chất kích thích làm củ nảy mầm nhanh hơn, tức là hỏng nhanh hơn.', 'A stimulant makes bulbs sprout sooner, so they spoil sooner.') },
               { text: q('Phân đạm bón cho củ', 'Nitrogen fertiliser'),
@@ -743,7 +743,7 @@
               { text: q('Nắng trưa mới tạo nhiều vitamin D nhất', 'Midday sun makes the most vitamin D'),
                 feedback: q('Nắng trưa quá gắt, dễ làm bỏng da và mất nước, nhất là với em bé.', 'Midday sun is too harsh: it can burn the skin and dry the body out, especially in babies.') },
               { text: q('Nắng làm em bé cao lên ngay sau khi tắm', 'The sun makes babies taller straight away'),
-                feedback: q('Ánh sáng không làm cao lên ngay. Nó giúp cơ thể tạo vitamin D, hỗ trợ xương phát triển lâu dài.', 'Sunlight does not make anyone taller at once. It helps the body make vitamin D, which supports bone growth over time.') }
+                feedback: q('Ánh sáng không làm bé cao lên ngay, mà giúp cơ thể tạo vitamin D, hỗ trợ xương phát triển lâu dài.', 'Sunlight does not make anyone taller at once. It helps the body make vitamin D, which supports bone growth over time.') }
             ],
             explain: q('Ánh sáng ảnh hưởng tới sinh trưởng ở cả thực vật, động vật và người, nhưng cũng cần ở mức vừa phải.', 'Light affects growth in plants, animals and people, but it too is best in moderation.') }
         ],
@@ -755,11 +755,11 @@
       review: {
         cards: [
           { id: 'growth', front: q('Sinh trưởng là gì? Vì sao cơ thể lớn lên được?', 'What is growth? How does a body get bigger?'),
-            back: q('Là sự tăng kích thước và khối lượng cơ thể, nhờ tế bào tăng số lượng và kích thước.', 'It is the body increasing in size and mass, because its cells increase in number and size.') },
+            back: q('Sinh trưởng là cơ thể tăng kích thước và khối lượng, nhờ tế bào tăng số lượng và kích thước.', 'It is the body increasing in size and mass, because its cells increase in number and size.') },
           { id: 'development', front: q('Phát triển gồm những gì? Cho một ví dụ.', 'What does development include? Give an example.'),
             back: q('Gồm sinh trưởng, phân hoá tế bào, phát sinh hình thái cơ quan và cơ thể. Ví dụ: cây cam ra hoa, kết quả.', 'Growth, cell differentiation, and the forming of organs and body shape. Example: an orange tree flowering and fruiting.') },
           { id: 'link', front: q('Sinh trưởng và phát triển liên quan với nhau thế nào?', 'How are growth and development linked?'),
-            back: q('Chúng đan xen nhau: phát triển dựa trên sinh trưởng, không có sinh trưởng thì không có phát triển và ngược lại.', 'They go hand in hand: development is built on growth; without growth there is no development, and the other way round.') },
+            back: q('Hai quá trình đan xen nhau: phát triển dựa trên sinh trưởng, không có sinh trưởng thì không có phát triển và ngược lại.', 'They go hand in hand: development is built on growth; without growth there is no development, and the other way round.') },
           { id: 'meristems', front: q('Mô phân sinh đỉnh và mô phân sinh bên khác nhau thế nào?', 'How do the apical and lateral meristems differ?'),
             back: q('Mô phân sinh đỉnh ở chồi, đỉnh rễ, làm cây dài ra. Mô phân sinh bên ở thân, làm cây to ra.', 'The apical meristem, in buds and root tips, makes the plant longer. The lateral meristem, in the stem, makes it wider.'),
             figure: { svg: picMeristems, alt: q('Mô phân sinh ở ngọn và đỉnh rễ làm cây dài ra; vòng mô phân sinh bên trong thân làm cây to ra.', 'Meristems at the shoot and root tips make the plant longer; the lateral meristem ring in the stem makes it wider.') } },
@@ -768,7 +768,7 @@
           { id: 'young-adult', front: q('Con non có luôn giống con trưởng thành không? Cho ví dụ.', 'Do the young always look like the adults? Give examples.'),
             back: q('Không. Gà con giống gà mẹ, nhưng sâu khác hẳn bướm, nòng nọc khác hẳn ếch.', 'No. A chick looks like a hen, but a caterpillar is nothing like a butterfly and a tadpole is nothing like a frog.') },
           { id: 'factors', front: q('Kể bốn nhân tố chủ yếu ảnh hưởng tới sinh trưởng. Có phải càng nhiều càng tốt?', 'Name the four main factors that affect growth. Is more always better?'),
-            back: q('Nhiệt độ, ánh sáng, nước, chất dinh dưỡng. Không phải: mỗi nhân tố có mức thích hợp, quá ít hay quá nhiều đều có hại.', 'Temperature, light, water and nutrients. No: each has a right level, and too little or too much both do harm.') },
+            back: q('Nhiệt độ, ánh sáng, nước, chất dinh dưỡng. Không phải càng nhiều càng tốt, vì mỗi nhân tố có mức thích hợp, quá ít hay quá nhiều đều có hại.', 'Temperature, light, water and nutrients. No: each has a right level, and too little or too much both do harm.') },
           { id: 'mosquito', front: q('Vì sao diệt muỗi ở giai đoạn bọ gậy lại hiệu quả?', 'Why is killing mosquitoes at the wriggler stage effective?'),
             back: q('Bọ gậy chỉ sống trong nước đọng, không bay được. Đổ nước đọng là diệt được cả lứa, cắt đứt vòng đời.', 'Wrigglers live only in still water and cannot fly. Emptying the water kills a whole batch and breaks the cycle.') },
           { id: 'to-photosynthesis', front: q('Vì sao cây thiếu ánh sáng thì sinh trưởng kém?', 'Why does a plant grow poorly without enough light?'),

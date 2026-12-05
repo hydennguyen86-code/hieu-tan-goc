@@ -257,7 +257,7 @@
       },
 
       explore: {
-        intro: q('Con chơi với túi bi và vòng quay. Mỗi lần rút xong, viên bi được bỏ lại vào túi rồi lắc đều. Từng lần thì không đoán trước được, nhưng rút thật nhiều lần con sẽ thấy một quy luật.', 'Play with a bag of balls and a spinner. After each draw the ball goes back into the bag and the bag is shaken. You cannot predict one draw, but after very many draws a pattern appears.'),
+        intro: q('Con chơi với túi bi và vòng quay. Mỗi lần rút xong, ta bỏ lại viên bi vào túi rồi lắc đều. Từng lần thì không đoán trước được, nhưng rút thật nhiều lần con sẽ thấy một quy luật.', 'Play with a bag of balls and a spinner. After each draw the ball goes back into the bag and the bag is shaken. You cannot predict one draw, but after very many draws a pattern appears.'),
         widget: 'm7-probability/bag-spinner',
         tasks: [
           { id: 'one', auto: true, text: q('Ở “Túi bi”, bấm “Rút 1 lần” vài lần. Con có đoán trước được viên tiếp theo màu gì không?', 'In “Bag of balls”, press “Draw once” a few times. Can you tell the colour of the next ball?') },
@@ -271,12 +271,12 @@
         blocks: [
           { type: 'text', text: q('Mỗi sự kiện, hiện tượng như “rút được bi đỏ” hay “ngày mai trời mưa” gọi chung là **biến cố**. Có biến cố ta biết trước, có biến cố thì không.', 'Things that may happen, like “draw a red ball” or “it rains tomorrow”, are called **events**. Some we can know in advance, some we cannot.') },
           { type: 'chain', title: q('Ba loại biến cố', 'Three kinds of event'), items: [
-            { svg: picCertain, alt: q('Túi có 3 bi đỏ, 2 bi xanh. Viên nào rút ra cũng là đỏ hoặc xanh: cả 5 viên đều có dấu tích.', 'A bag with 3 red and 2 blue balls. Every ball is red or blue: all 5 balls are ticked.'),
-              text: q('Túi có 3 bi đỏ, 2 bi xanh. “Rút được bi đỏ hoặc xanh” luôn xảy ra: **biến cố chắc chắn**.', 'The bag holds 3 red and 2 blue balls. “Draw a red or blue ball” always happens: a **certain event**.') },
-            { svg: picImpossible, alt: q('Cùng túi đó không có bi vàng: viên bi vàng bị gạch chéo.', 'The same bag has no yellow ball: the yellow ball is crossed out.'),
-              text: q('“Rút được bi vàng” không bao giờ xảy ra: **biến cố không thể**.', '“Draw a yellow ball” never happens: an **impossible event**.') },
+            { svg: picCertain, alt: q('Túi có 3 bi đỏ, 2 bi xanh. Viên nào rút ra cũng là đỏ hoặc xanh nên cả 5 viên đều có dấu tích.', 'A bag with 3 red and 2 blue balls. Every ball is red or blue: all 5 balls are ticked.'),
+              text: q('Túi có 3 bi đỏ, 2 bi xanh. “Rút được bi đỏ hoặc xanh” luôn xảy ra, đó là **biến cố chắc chắn**.', 'The bag holds 3 red and 2 blue balls. “Draw a red or blue ball” always happens: a **certain event**.') },
+            { svg: picImpossible, alt: q('Vẫn túi đó nhưng không có bi vàng nên viên bi vàng bị gạch chéo.', 'The same bag has no yellow ball: the yellow ball is crossed out.'),
+              text: q('“Rút được bi vàng” không bao giờ xảy ra, đó là **biến cố không thể**.', '“Draw a yellow ball” never happens: an **impossible event**.') },
             { svg: picRandom, alt: q('Ba bi đỏ có dấu tích, hai bi xanh bị gạch: có lúc rút được đỏ, có lúc không.', 'The 3 red balls are ticked and the 2 blue ones crossed: sometimes red, sometimes not.'),
-              text: q('“Rút được bi đỏ” có thể xảy ra, có thể không. Không biết trước: **biến cố ngẫu nhiên**.', '“Draw a red ball” may or may not happen. We cannot know in advance: a **random event**.') },
+              text: q('“Rút được bi đỏ” có thể xảy ra, có thể không. Không biết trước nên là **biến cố ngẫu nhiên**.', '“Draw a red ball” may or may not happen. We cannot know in advance: a **random event**.') },
             { svg: picRare, alt: q('Hai con xúc xắc cùng ra 6 chấm: hiếm nhưng có thể xảy ra.', 'Two dice both showing six: rare but possible.'),
               text: q('Gieo hai con xúc xắc, cả hai cùng ra 6 chấm rất hiếm, nhưng vẫn có thể. Đó là biến cố ngẫu nhiên.', 'Rolling two dice and getting two sixes is rare, but it can happen. It is a random event.') }
           ] },
@@ -286,13 +286,13 @@
             prompt: q('Hộp có 4 tấm thẻ ghi 1, 3, 5, 7. Rút ngẫu nhiên một thẻ. “Rút được thẻ ghi số lẻ” là biến cố gì?', 'A box holds 4 cards showing 1, 3, 5 and 7. Draw one at random. What kind of event is “draw an odd number”?'),
             options: [
               { text: q('Biến cố chắc chắn', 'A certain event'), correct: true, feedback: q('Cả bốn số 1, 3, 5, 7 đều lẻ. Rút thẻ nào cũng được số lẻ, nên biến cố luôn xảy ra.', 'All four numbers 1, 3, 5, 7 are odd. Every card gives an odd number, so the event always happens.') },
-              { text: q('Biến cố ngẫu nhiên', 'A random event'), feedback: q('Rút thẻ thì ngẫu nhiên, nhưng biến cố này thì không. Thẻ nào cũng ghi số lẻ, nên ta biết trước nó luôn xảy ra.', 'The draw is random, but this event is not: every card is odd, so we know in advance it always happens.') },
-              { text: q('Biến cố không thể', 'An impossible event'), feedback: q('Ngược lại: không có thẻ nào ghi số chẵn. Số lẻ thì lần nào cũng rút được.', 'The opposite: there is no even card. An odd number comes out every time.') }
+              { text: q('Biến cố ngẫu nhiên', 'A random event'), feedback: q('Rút thẻ thì ngẫu nhiên, nhưng biến cố này thì không. Thẻ nào cũng ghi số lẻ nên ta biết trước biến cố luôn xảy ra.', 'The draw is random, but this event is not: every card is odd, so we know in advance it always happens.') },
+              { text: q('Biến cố không thể', 'An impossible event'), feedback: q('Ngược lại, không có thẻ nào ghi số chẵn. Số lẻ thì lần nào cũng rút được.', 'The opposite: there is no even card. An odd number comes out every time.') }
             ],
-            explain: q('Xét mọi kết quả có thể: tất cả làm biến cố xảy ra thì chắc chắn; không kết quả nào thì không thể; có kết quả có, có kết quả không thì ngẫu nhiên.', 'Check every possible result: all of them make it happen, certain; none of them, impossible; some yes and some no, random.') } },
+            explain: q('Con xét mọi kết quả có thể: tất cả đều làm biến cố xảy ra là chắc chắn; không kết quả nào là không thể; lúc có lúc không là ngẫu nhiên.', 'Check every possible result: all of them make it happen, certain; none of them, impossible; some yes and some no, random.') } },
           { type: 'chain', title: q('Đo khả năng bằng một con số', 'Measuring how likely with a number'), items: [
             { svg: picScale, alt: q('Thang từ 0 đến 1. Ở 0 ghi không thể, ở 1 ghi chắc chắn.', 'A scale from 0 to 1. Impossible is at 0, certain is at 1.'),
-              text: q('Khả năng xảy ra của biến cố được đo bằng một số từ 0 đến 1, gọi là **xác suất** của biến cố.', 'How likely an event is, is measured by a number from 0 to 1 called its **probability**.') },
+              text: q('Ta đo khả năng xảy ra của biến cố bằng một số từ 0 đến 1, gọi là **xác suất** của biến cố.', 'How likely an event is, is measured by a number from 0 to 1 called its **probability**.') },
             { svg: picMoreLess, alt: q('Mũi tên về phía 0: ít khả năng. Mũi tên về phía 1: nhiều khả năng.', 'Arrow towards 0: less likely. Arrow towards 1: more likely.'),
               text: q('Xác suất càng gần 1, biến cố càng nhiều khả năng xảy ra. Càng gần 0 thì càng ít khả năng.', 'The closer to 1, the more likely the event. The closer to 0, the less likely.') },
             { svg: picKinds, alt: q('Không thể ở 0, chắc chắn ở 1, ngẫu nhiên nằm ở giữa.', 'Impossible at 0, certain at 1, random in between.'),
@@ -303,12 +303,12 @@
           { type: 'callout', kind: 'myth', text: q('**“Xác suất có thể lớn hơn 1.”** Không thể. Luôn xảy ra là mức cao nhất, ứng với xác suất 1 (100%). Các số như 1,2 hay 120% không phải là xác suất.', '**“A probability can be more than 1.”** It cannot. Always happening is the top, which is probability 1 (100%). Numbers like 1.2 or 120% are not probabilities.') },
           { type: 'chain', title: q('Khi các kết quả có khả năng như nhau', 'When the results are equally likely'), items: [
             { svg: picCoins, alt: q('Hai mặt của đồng xu: mặt sấp và mặt ngửa, mỗi mặt 1/2.', 'The two sides of a coin, tails and heads, each 1/2.'),
-              text: q('Đồng xu cân đối: mặt sấp và mặt ngửa có khả năng như nhau. Ta nói hai biến cố này **đồng khả năng**.', 'A fair coin: tails and heads are just as likely. We say the two events are **equally likely**.') },
+              text: q('Với đồng xu cân đối, mặt sấp và mặt ngửa có khả năng như nhau. Ta nói hai biến cố này **đồng khả năng**.', 'A fair coin: tails and heads are just as likely. We say the two events are **equally likely**.') },
             { svg: picWheel4, alt: q('Vòng quay chia 4 phần bằng nhau, mỗi phần 90°, ghi số 1 đến 4.', 'A spinner with 4 equal parts of 90°, numbered 1 to 4.'),
               text: q('Vòng quay 4 phần bằng nhau. Mỗi lần quay luôn dừng ở đúng một phần, nên mỗi số có xác suất 1/4.', 'A spinner with 4 equal parts. Each spin stops on exactly one part, so each number has probability 1/4.') },
             { svg: picDie6, alt: q('Sáu mặt xúc xắc từ 1 đến 6 chấm, mỗi mặt 1/6.', 'The six faces of a die, 1 to 6 dots, each 1/6.'),
               text: q('Xúc xắc cân đối có 6 mặt đồng khả năng và luôn ra đúng một mặt. Mỗi mặt có xác suất 1/6.', 'A fair die has 6 equally likely faces and always shows exactly one. Each face has probability 1/6.') },
-            { svg: picRule, alt: q('Một thanh chia 5 ô bằng nhau, mỗi ô 1/5: k biến cố đồng khả năng thì mỗi cái 1/k.', 'A bar cut into 5 equal cells of 1/5 each: k equally likely events, each 1/k.'),
+            { svg: picRule, alt: q('Một thanh chia 5 ô bằng nhau, mỗi ô 1/5: có k biến cố đồng khả năng thì mỗi biến cố là 1/k.', 'A bar cut into 5 equal cells of 1/5 each: k equally likely events, each 1/k.'),
               text: q('Có **k** biến cố đồng khả năng và luôn xảy ra duy nhất một biến cố thì xác suất mỗi biến cố là **1/k**.', 'If **k** events are equally likely and exactly one of them always happens, each has probability **1/k**.') }
           ] },
           { type: 'figure', svg: picTwoColours,
@@ -321,14 +321,14 @@
             prompt: q('Vòng quay chia 8 phần bằng nhau, ghi số 1 đến 8. Xác suất mũi tên dừng ở số 5 là bao nhiêu?', 'A spinner has 8 equal parts numbered 1 to 8. What is the probability that it stops on 5?'),
             options: [
               { text: q('1/8', '1/8'), correct: true, feedback: q('8 phần bằng nhau nên 8 biến cố đồng khả năng, luôn dừng ở đúng một phần. Mỗi phần có xác suất 1/8.', '8 equal parts give 8 equally likely events, and it always stops on exactly one. Each has probability 1/8.') },
-              { text: q('1/2', '1/2'), feedback: q('“Dừng ở 5 hoặc không” là hai khả năng, nhưng hai khả năng ấy không đồng khả năng: phần số 5 chỉ là 1 trong 8 phần.', '“Stops on 5 or not” are two outcomes, but they are not equally likely: part 5 is only 1 of 8 parts.') },
+              { text: q('1/2', '1/2'), feedback: q('“Dừng ở 5 hoặc không” là hai khả năng, nhưng không đồng khả năng vì phần số 5 chỉ là 1 trong 8 phần.', '“Stops on 5 or not” are two outcomes, but they are not equally likely: part 5 is only 1 of 8 parts.') },
               { text: q('1/5', '1/5'), feedback: q('Số 5 chỉ là tên của một phần. Mẫu số là số phần bằng nhau của vòng quay, tức là 8.', '5 is just the name of one part. The bottom number is how many equal parts there are: 8.') }
             ],
             explain: q('Đếm số biến cố đồng khả năng k, rồi lấy 1/k. Đừng dùng con số ghi trên ô.', 'Count the k equally likely events and take 1/k. Do not use the number written on the part.') } },
           { type: 'chain', title: q('Xác suất không hứa trước điều gì', 'A probability is not a promise'), items: [
             { svg: picTwoTosses, alt: q('Tung đồng xu hai lần, cả hai lần đều ra mặt sấp.', 'A coin tossed twice comes up tails both times.'),
               text: q('Xác suất ra mặt sấp là 1/2, nhưng tung 2 lần vẫn có thể ra sấp cả 2 lần.', 'The probability of tails is 1/2, yet two tosses can give tails both times.') },
-            { svg: picNoMemory, alt: q('Năm con xúc xắc không có mặt 6, rồi đến lần 6 có dấu hỏi: vẫn 1/6.', 'Five dice with no six, then roll 6 with a question mark: still 1/6.'),
+            { svg: picNoMemory, alt: q('Năm con xúc xắc đầu không có mặt 6, lần thứ 6 có dấu hỏi, xác suất vẫn 1/6.', 'Five dice with no six, then roll 6 with a question mark: still 1/6.'),
               text: q('Xúc xắc không nhớ các lần trước. Lần gieo nào, xác suất ra mặt 6 chấm cũng là 1/6.', 'A die has no memory. On every roll, the probability of a six is 1/6.') },
             { svg: picMany, alt: q('Tỉ lệ số lần ra mặt sấp khi tung 10, 100 và 1 000 lần: ' + TOSSES.n10 + '/10, ' + TOSSES.n100 + '/100, ' + TOSSES.n1000 + '/1 000, ngày càng gần vạch 1/2.', 'Share of tails in 10, 100 and 1 000 tosses: ' + TOSSES.n10 + '/10, ' + TOSSES.n100 + '/100, ' + TOSSES.n1000 + '/1 000, getting closer to the 1/2 line.'),
               text: q('Một lần thử trên máy: tung càng nhiều lần, tỉ lệ số lần ra mặt sấp càng gần 1/2.', 'One computer trial: the more tosses, the closer the share of tails gets to 1/2.') }
@@ -354,8 +354,8 @@
           { svg: picImpossible, alt: q('Không có bi vàng trong túi.', 'There is no yellow ball in the bag.'), text: q('Không thể: không bao giờ xảy ra, xác suất bằng 0.', 'Impossible: never happens, probability 0.') },
           { svg: picRandom, alt: q('Có lúc rút được đỏ, có lúc không.', 'Sometimes red, sometimes not.'), text: q('Ngẫu nhiên: không biết trước. Hiếm vẫn là ngẫu nhiên.', 'Random: cannot know in advance. Rare is still random.') },
           { svg: picScale, alt: q('Thang xác suất từ 0 đến 1.', 'A probability scale from 0 to 1.'), text: q('Xác suất là số từ 0 đến 1, không bao giờ lớn hơn 1.', 'A probability is from 0 to 1, never more than 1.') },
-          { svg: picDie6, alt: q('Sáu mặt xúc xắc, mỗi mặt 1/6.', 'Six faces of a die, each 1/6.'), text: q('k biến cố đồng khả năng, luôn xảy ra một: mỗi cái 1/k.', 'k equally likely events, exactly one happens: each 1/k.') },
-          { svg: picNoMemory, alt: q('Xúc xắc không nhớ lần trước.', 'A die has no memory.'), text: q('Xúc xắc không nhớ: lần nào ra 6 cũng là 1/6.', 'A die has no memory: a six is always 1/6.') }
+          { svg: picDie6, alt: q('Sáu mặt xúc xắc, mỗi mặt 1/6.', 'Six faces of a die, each 1/6.'), text: q('k biến cố đồng khả năng, luôn xảy ra một, mỗi cái 1/k.', 'k equally likely events, exactly one happens: each 1/k.') },
+          { svg: picNoMemory, alt: q('Xúc xắc không nhớ lần trước.', 'A die has no memory.'), text: q('Xúc xắc không nhớ, lần nào ra mặt 6 cũng là 1/6.', 'A die has no memory: a six is always 1/6.') }
         ]
       },
 
@@ -379,7 +379,7 @@
             prompt: q('An gieo xúc xắc cân đối 8 lần chưa ra mặt 1 chấm. An nói: “Lần sau xác suất ra mặt 1 chấm phải lớn hơn 1/6.” An sai ở đâu?', 'An rolls a fair die 8 times without a one. An says: “Next time the probability of a one must be more than 1/6.” What is wrong?'),
             options: [
               { text: q('Xúc xắc không nhớ, lần sau vẫn là 1/6', 'The die has no memory; it is still 1/6'), correct: true, feedback: q('Đúng. Lần gieo nào cũng có 6 mặt đồng khả năng, các lần trước không làm thay đổi điều đó.', 'Right. Every roll has 6 equally likely faces; earlier rolls do not change that.') },
-              { text: q('An đúng, mặt 1 chấm đã “đến lượt”', 'An is right: a one is “due”'), feedback: q('Xúc xắc không biết nó đã ra gì trước đó. Ở vòng quay 6 phần, con đã thấy có lúc rất nhiều lần liền không ra số 6.', 'The die does not know what came before. On the 6-part spinner you saw long runs with no 6.') },
+              { text: q('An đúng, mặt 1 chấm đã “đến lượt”', 'An is right: a one is “due”'), feedback: q('Xúc xắc không biết các lần trước đã ra mặt nào. Ở vòng quay 6 phần, con đã thấy có lúc nhiều lần liền không ra số 6.', 'The die does not know what came before. On the 6-part spinner you saw long runs with no 6.') },
               { text: q('Xác suất ra mặt 1 chấm phải nhỏ hơn 1/6', 'The probability of a one must now be below 1/6'), feedback: q('Cũng không đúng. Xúc xắc cân đối thì các mặt luôn đồng khả năng, không mặt nào bị “ghét”.', 'Not right either. On a fair die the faces stay equally likely; no face is “unlucky”.') }
             ],
             explain: q('Với xúc xắc cân đối, xác suất ra mỗi mặt luôn là 1/6, dù trước đó đã ra những gì.', 'With a fair die, each face always has probability 1/6, whatever came before.') },
@@ -398,7 +398,7 @@
             prompt: q('Túi có 3 bi đỏ và 2 bi xanh. Bình nói: “Chỉ có 2 màu nên xác suất rút được bi đỏ là 1/2.” Bình sai ở đâu?', 'A bag holds 3 red and 2 blue balls. Binh says: “There are only 2 colours, so red has probability 1/2.” What is wrong?'),
             options: [
               { text: q('Đỏ và xanh không đồng khả năng', 'Red and blue are not equally likely'), correct: true, feedback: q('Đúng. Bi đỏ nhiều hơn nên dễ rút hơn. Chỉ dùng 1/k khi các biến cố đồng khả năng.', 'Right. There are more red balls, so red is easier to draw. Use 1/k only for equally likely events.') },
-              { text: q('Bình đúng, 2 màu thì mỗi màu 1/2', 'Binh is right: 2 colours, 1/2 each'), feedback: q('Thử ở chế độ Túi bi: rút nhiều lần thì thanh đỏ dài hơn hẳn thanh xanh, không phải mỗi màu một nửa.', 'Try the bag game: after many draws the red bar is clearly longer than the blue one, not half and half.') },
+              { text: q('Bình đúng, 2 màu thì mỗi màu 1/2', 'Binh is right: 2 colours, 1/2 each'), feedback: q('Ở chế độ Túi bi, rút nhiều lần thì thanh đỏ dài hơn hẳn thanh xanh, không phải mỗi màu một nửa.', 'Try the bag game: after many draws the red bar is clearly longer than the blue one, not half and half.') },
               { text: q('Phải là 1/3 vì có 3 bi đỏ', 'It should be 1/3, because there are 3 red'), feedback: q('3 là số bi đỏ, không phải số biến cố đồng khả năng. Rút đỏ còn dễ hơn rút xanh nên không thể nhỏ như 1/3.', '3 is the number of red balls, not a count of equally likely events. Red is more likely than blue, so it cannot be as small as 1/3.') }
             ],
             explain: q('Trước khi dùng 1/k, hãy hỏi: các biến cố có đồng khả năng không?', 'Before using 1/k, ask: are the events equally likely?') },
@@ -413,14 +413,14 @@
               { text: q('Gieo xúc xắc ra số chấm nhỏ hơn 7', 'A die shows fewer than 7 dots') }
             ],
             wrongFeedback: q('Tìm xác suất từng biến cố: 0, 1/6, 1/4, 1/2, 1. Phân số có tử bằng 1, mẫu càng lớn thì càng nhỏ.', 'Find each probability: 0, 1/6, 1/4, 1/2, 1. With 1 on top, a bigger bottom number means a smaller fraction.'),
-            explain: q('0 < 1/6 < 1/4 < 1/2 < 1: từ biến cố không thể đến biến cố chắc chắn.', '0 < 1/6 < 1/4 < 1/2 < 1: from impossible to certain.') },
+            explain: q('0 < 1/6 < 1/4 < 1/2 < 1, đi từ biến cố không thể đến biến cố chắc chắn.', '0 < 1/6 < 1/4 < 1/2 < 1: from impossible to certain.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Vòng quay đang chia 4 phần bằng nhau. Nếu chia lại thành 8 phần bằng nhau, xác suất dừng ở một phần thay đổi thế nào?', 'A spinner has 4 equal parts. If it is redrawn with 8 equal parts, how does the probability of one part change?'),
             options: [
               { text: q('Giảm từ 1/4 xuống 1/8', 'It drops from 1/4 to 1/8'), correct: true, feedback: q('Đúng. Có 8 biến cố đồng khả năng nên mỗi phần 1/8, bằng một nửa 1/4.', 'Right. 8 equally likely events give 1/8 each, half of 1/4.') },
-              { text: q('Tăng từ 1/4 lên 1/8', 'It rises from 1/4 to 1/8'), feedback: q('Mẫu số lớn hơn thì phân số nhỏ hơn: 1/8 < 1/4. Phần nhỏ đi thì khó dừng vào hơn.', 'A bigger bottom number means a smaller fraction: 1/8 < 1/4. A smaller part is harder to land on.') },
-              { text: q('Không đổi, vẫn là 1/4', 'No change, still 1/4'), feedback: q('Mỗi phần giờ chỉ còn 45° thay vì 90°, nên khả năng dừng vào nó giảm.', 'Each part is now 45° instead of 90°, so it is less likely to stop there.') }
+              { text: q('Tăng từ 1/4 lên 1/8', 'It rises from 1/4 to 1/8'), feedback: q('Mẫu số lớn hơn thì phân số nhỏ hơn, nên 1/8 < 1/4. Phần nhỏ đi thì mũi tên khó dừng vào hơn.', 'A bigger bottom number means a smaller fraction: 1/8 < 1/4. A smaller part is harder to land on.') },
+              { text: q('Không đổi, vẫn là 1/4', 'No change, still 1/4'), feedback: q('Mỗi phần giờ chỉ còn 45° thay vì 90°, nên khả năng mũi tên dừng vào phần đó giảm đi.', 'Each part is now 45° instead of 90°, so it is less likely to stop there.') }
             ],
             explain: q('k phần bằng nhau thì mỗi phần 1/k. Càng nhiều phần, mỗi phần càng ít khả năng.', 'k equal parts give 1/k each. More parts, each part less likely.') },
 
@@ -438,7 +438,7 @@
       },
 
       apply: {
-        intro: q('Xác suất có trong bản tin thời tiết, trong bốc thăm và trong trò chơi. Hãy dùng nó để biết trò chơi có công bằng không.', 'Probability shows up in weather reports, in drawing lots and in games. Use it to check whether a game is fair.'),
+        intro: q('Xác suất có trong bản tin thời tiết, bốc thăm và trò chơi. Con có thể dùng xác suất để xem trò chơi có công bằng không.', 'Probability shows up in weather reports, in drawing lots and in games. Use it to check whether a game is fair.'),
         figure: { svg: figFair,
           alt: q('Vòng quay 8 phần bằng nhau. Bốn phần 1, 2, 3, 4 màu xanh của An, bốn phần 5, 6, 7, 8 màu cam của Bình.', 'A spinner with 8 equal parts. Parts 1, 2, 3, 4 are blue for An; parts 5, 6, 7, 8 are orange for Binh.'),
           caption: q('An thắng khi ra 1, 2, 3, 4. Bình thắng khi ra 5, 6, 7, 8.', 'An wins on 1, 2, 3, 4. Binh wins on 5, 6, 7, 8.') },
@@ -448,7 +448,7 @@
             options: [
               { text: q('Công bằng, mỗi bạn có xác suất 1/2', 'Fair: each has probability 1/2'), correct: true, feedback: q('Phần của An và phần của Bình bằng nhau (mỗi bạn nửa vòng), nên “An thắng” và “Bình thắng” đồng khả năng, luôn xảy ra một. Mỗi bạn 1/2.', 'Each owns half the wheel, so “An wins” and “Binh wins” are equally likely and one always happens. 1/2 each.') },
               { text: q('Không công bằng, Bình có số lớn hơn', 'Unfair: Binh has bigger numbers'), feedback: q('Số ghi trên ô chỉ là tên. Điều quan trọng là phần của mỗi bạn rộng bao nhiêu.', 'The numbers are only names. What matters is how much of the wheel each player owns.') },
-              { text: q('Không biết được, vì quay là ngẫu nhiên', 'Cannot tell, because spins are random'), feedback: q('Từng lần quay là ngẫu nhiên, nhưng ta vẫn so được khả năng: hai phần bằng nhau thì xác suất bằng nhau.', 'Each spin is random, but we can still compare chances: equal parts mean equal probabilities.') }
+              { text: q('Không biết được, vì quay là ngẫu nhiên', 'Cannot tell, because spins are random'), feedback: q('Từng lần quay là ngẫu nhiên, nhưng ta vẫn so được khả năng, vì hai phần bằng nhau thì xác suất bằng nhau.', 'Each spin is random, but we can still compare chances: equal parts mean equal probabilities.') }
             ],
             explain: q('Trò chơi công bằng khi mọi người chơi có xác suất thắng bằng nhau.', 'A game is fair when every player has the same probability of winning.') },
 
@@ -457,14 +457,14 @@
             options: [
               { text: q('1/4', '1/4'), correct: true, feedback: q('4 lá thăm giống nhau nên 4 biến cố đồng khả năng, luôn bốc được đúng một lá. Mỗi lá 1/4.', '4 identical lots give 4 equally likely events and exactly one is drawn. 1/4 each.') },
               { text: q('1', '1'), feedback: q('1 là xác suất của biến cố chắc chắn. Tổ 1 có thể bốc phải số khác, nên không chắc chắn.', '1 is for a certain event. Group 1 could draw another number, so it is not certain.') },
-              { text: q('1/2', '1/2'), feedback: q('“Được số 1 hoặc không” không đồng khả năng: số 1 chỉ là 1 trong 4 lá.', '“Number 1 or not” are not equally likely: number 1 is only 1 of 4 lots.') }
+              { text: q('1/2', '1/2'), feedback: q('“Được số 1 hoặc không” không đồng khả năng, vì số 1 chỉ là 1 trong 4 lá.', '“Number 1 or not” are not equally likely: number 1 is only 1 of 4 lots.') }
             ],
             explain: q('Thăm giống nhau, bốc ngẫu nhiên thì mỗi lá đồng khả năng.', 'Identical lots drawn at random are equally likely.') },
 
           { id: 'a-weather', type: 'mcq', kind: 'real-world',
             prompt: q('Bản tin ghi: khả năng có mưa ngày mai là 20%. Câu nào đúng?', 'A forecast says the chance of rain tomorrow is 20%. Which sentence is right?'),
             options: [
-              { text: q('Ít khả năng mưa, nhưng vẫn có thể mưa', 'Rain is unlikely, but it can still rain'), correct: true, feedback: q('20% = 0,2, gần 0 hơn gần 1: ít khả năng nhưng không phải 0. Vẫn nên mang áo mưa nếu cần đi xa.', '20% = 0.2 is nearer 0 than 1: unlikely, but not 0. Packing a raincoat for a long trip is still wise.') },
+              { text: q('Ít khả năng mưa, nhưng vẫn có thể mưa', 'Rain is unlikely, but it can still rain'), correct: true, feedback: q('20% = 0,2, gần 0 hơn gần 1 nên ít khả năng, nhưng không phải 0. Vẫn nên mang áo mưa nếu cần đi xa.', '20% = 0.2 is nearer 0 than 1: unlikely, but not 0. Packing a raincoat for a long trip is still wise.') },
               { text: q('Chắc chắn ngày mai trời không mưa', 'It certainly will not rain tomorrow'), feedback: q('Chỉ xác suất 0 mới là không thể. 20% vẫn có thể mưa.', 'Only probability 0 means impossible. With 20% it can still rain.') },
               { text: q('Ngày mai chỉ mưa trong 20% thời gian', 'It will rain for 20% of the day'), feedback: q('20% nói về khả năng có mưa, không nói mưa bao lâu.', '20% is about how likely rain is, not how long it lasts.') }
             ],
@@ -481,7 +481,7 @@
           { id: 'zero-one', front: q('Biến cố chắc chắn và biến cố không thể có xác suất bao nhiêu? Vì sao?', 'What are the probabilities of a certain and of an impossible event? Why?'),
             back: q('Chắc chắn là 1 (100%), vì luôn xảy ra. Không thể là 0, vì không bao giờ xảy ra.', 'Certain: 1 (100%), it always happens. Impossible: 0, it never happens.') },
           { id: 'rare', front: q('Hai con xúc xắc cùng ra 6 chấm rất hiếm. Đó có phải biến cố không thể không?', 'Two dice both showing six is very rare. Is it an impossible event?'),
-            back: q('Không. Nó vẫn có thể xảy ra, nên là biến cố ngẫu nhiên.', 'No. It can still happen, so it is a random event.'),
+            back: q('Không. Biến cố đó vẫn có thể xảy ra, nên là biến cố ngẫu nhiên.', 'No. It can still happen, so it is a random event.'),
             figure: { svg: picRare, alt: q('Hai con xúc xắc cùng ra 6 chấm.', 'Two dice both showing six.') } },
           { id: 'one-over-k', front: q('Khi nào xác suất của mỗi biến cố bằng 1/k?', 'When does each event have probability 1/k?'),
             back: q('Khi có k biến cố đồng khả năng và luôn xảy ra duy nhất một trong số đó.', 'When k events are equally likely and exactly one of them always happens.') },

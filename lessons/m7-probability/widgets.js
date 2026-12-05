@@ -337,7 +337,7 @@
         en: 'You cannot tell which colour comes next. Each colour here is a random event. Press “Draw 20 times” a few times and watch.' };
       var eq = model.equallyLikely(st.bag), p = model.probability(1, used.length);
       var tail = eq ? { vi: ' Các màu có số bi bằng nhau nên đồng khả năng: xác suất mỗi màu là ' + p.text + '.', en: ' The colours have equal numbers of balls, so they are equally likely: each has probability ' + p.text + '.' }
-        : { vi: ' Số bi các màu khác nhau nên các màu không đồng khả năng: màu nhiều bi hơn ra nhiều hơn.', en: ' The colours have different numbers of balls, so they are not equally likely: the colour with more balls comes out more often.' };
+        : { vi: ' Số bi các màu khác nhau nên không đồng khả năng, màu nhiều bi hơn sẽ ra nhiều hơn.', en: ' The colours have different numbers of balls, so they are not equally likely: the colour with more balls comes out more often.' };
       return { vi: 'Đã rút ' + n + ' lần. Rút càng nhiều, mỗi thanh màu càng gần vạch đen, là tỉ lệ bi màu đó trong túi.' + tail.vi,
         en: n + ' draws so far. The more you draw, the closer each bar gets to its black mark: the share of that colour in the bag.' + tail.en };
     }
@@ -421,8 +421,8 @@
     };
     function why(e, k) {
       var hits = e.outcomes.filter(e.test).length, all = e.outcomes.length;
-      if (k === 'certain') return { vi: 'Mọi kết quả có thể đều làm biến cố này xảy ra, nên nó luôn xảy ra: biến cố chắc chắn, xác suất bằng 1.', en: 'Every possible result makes this event happen, so it always happens: a certain event, probability 1.' };
-      if (k === 'impossible') return { vi: 'Không kết quả nào làm biến cố này xảy ra, nên nó không bao giờ xảy ra: biến cố không thể, xác suất bằng 0.', en: 'No possible result makes this event happen, so it never happens: an impossible event, probability 0.' };
+      if (k === 'certain') return { vi: 'Mọi kết quả có thể đều làm biến cố này xảy ra, nên biến cố luôn xảy ra. Đó là biến cố chắc chắn, xác suất bằng 1.', en: 'Every possible result makes this event happen, so it always happens: a certain event, probability 1.' };
+      if (k === 'impossible') return { vi: 'Không kết quả nào làm biến cố này xảy ra, nên biến cố không bao giờ xảy ra. Đó là biến cố không thể, xác suất bằng 0.', en: 'No possible result makes this event happen, so it never happens: an impossible event, probability 0.' };
       return { vi: 'Có kết quả làm biến cố xảy ra, có kết quả thì không (' + hits + ' trong ' + all + ' kết quả). Ta không biết trước: biến cố ngẫu nhiên.' + (hits * 10 < all ? ' Hiếm nhưng vẫn có thể xảy ra.' : ''),
         en: 'Some results make it happen and some do not (' + hits + ' of ' + all + ' results). We cannot know in advance: a random event.' + (hits * 10 < all ? ' Rare, but it can still happen.' : '') };
     }

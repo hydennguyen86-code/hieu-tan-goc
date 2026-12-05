@@ -205,7 +205,7 @@
           { text: { vi: 'Mặt Trời không chiếu tới hai cực.', en: 'The Sun never shines on the poles.' } }
         ],
         answer: 1,
-        reveal: { vi: 'Mặt Trời ở rất xa, nên xích đạo và hai cực cách Mặt Trời gần như bằng nhau. Gần cực, nắng chiếu xiên. Cùng một chùm nắng phải trải ra chỗ rộng hơn, nên mỗi chỗ ấm ít. Vì vậy gần cực lạnh.', en: 'The Sun is very far away, so the equator and the poles are almost the same distance from it. Near the poles, sunlight comes in slanted. The same beam of sunshine spreads over a bigger piece of ground, so each spot gets less warmth. That is why the poles are cold.' }
+        reveal: { vi: 'Mặt Trời ở rất xa, nên xích đạo và hai cực cách Mặt Trời gần như bằng nhau. Gần cực, nắng chiếu xiên. Cùng một chùm nắng trải ra chỗ rộng hơn, nên mỗi chỗ ít ấm hơn. Vì vậy gần cực rất lạnh.', en: 'The Sun is very far away, so the equator and the poles are almost the same distance from it. Near the poles, sunlight comes in slanted. The same beam of sunshine spreads over a bigger piece of ground, so each spot gets less warmth. That is why the poles are cold.' }
       },
 
       /* 2 ---------------------------------------------------------------- */
@@ -230,7 +230,7 @@
             { svg: picEquator, alt: { vi: 'Trái Đất có cực Bắc ở trên, cực Nam ở dưới. Đường đỏ nét đứt ở giữa là xích đạo.', en: 'The Earth with the North Pole at the top and the South Pole at the bottom. The red dashed line around the middle is the equator.' },
               text: { vi: 'Xích đạo là đường tưởng tượng ở giữa, cách đều hai cực.', en: 'The equator is an imaginary line around the middle, halfway between the poles.' } },
             { svg: picHalves, alt: { vi: 'Nửa trên Trái Đất tô xanh là bán cầu Bắc. Nửa dưới tô vàng là bán cầu Nam. Xích đạo ở giữa.', en: 'The top half of the Earth, in blue, is the Northern Hemisphere. The bottom half, in yellow, is the Southern Hemisphere. The equator is between them.' },
-              text: { vi: 'Xích đạo chia đôi Trái Đất: bán cầu Bắc và bán cầu Nam.', en: 'The equator splits the Earth in two: the Northern and the Southern Hemisphere.' } }
+              text: { vi: 'Xích đạo chia đôi Trái Đất thành bán cầu Bắc và bán cầu Nam.', en: 'The equator splits the Earth in two: the Northern and the Southern Hemisphere.' } }
           ] },
           { type: 'check', question: { id: 'c-equator', type: 'mcq',
             prompt: { vi: 'Đường xích đạo nằm ở đâu trên quả địa cầu?', en: 'Where is the equator on a globe?' },
@@ -245,7 +245,7 @@
               text: { vi: 'Chiếu thẳng, 3 tia nắng dồn vào chỗ nhỏ. Chiếu xiên, chúng trải rộng.', en: 'Shining straight down, 3 sunbeams crowd into a small spot. Slanted, they spread out.' } },
             { svg: picBeams, alt: { vi: 'Mặt Trời bên trái. Chùm nắng ở xích đạo chiếu gần như thẳng, vệt nắng ngắn. Chùm nắng giống hệt ở gần cực Bắc chiếu xiên, vệt nắng dài.', en: 'The Sun on the left. At the equator a beam of sunshine hits almost straight on: a short patch. The same beam near the North Pole hits at a slant: a long patch.' },
               text: { vi: 'Ở xích đạo nắng chiếu gần như thẳng. Gần hai cực, nắng chiếu xiên.', en: 'At the equator sunlight hits almost straight on. Near the poles it comes in slanted.' } },
-            { svg: picThermos, alt: { vi: 'Trái Đất có ba nhiệt kế. Ở cực Bắc và cực Nam nhiệt kế chỉ thấp: lạnh. Ở xích đạo nhiệt kế chỉ cao: nóng.', en: 'The Earth with three thermometers. At the North and South Poles they read low: cold. At the equator it reads high: hot.' },
+            { svg: picThermos, alt: { vi: 'Trái Đất có ba nhiệt kế. Ở cực Bắc và cực Nam, nhiệt kế chỉ thấp vì lạnh. Ở xích đạo, nhiệt kế chỉ cao vì nóng.', en: 'The Earth with three thermometers. At the North and South Poles they read low: cold. At the equator it reads high: hot.' },
               text: { vi: 'Càng gần xích đạo càng nóng. Càng gần hai cực càng lạnh.', en: 'The closer to the equator, the hotter. The closer to the poles, the colder.' } }
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"Hai cực lạnh vì ở xa Mặt Trời."** Chưa đúng. Mặt Trời rất xa, xích đạo và hai cực cách Mặt Trời gần bằng nhau. Lạnh vì nắng chiếu xiên.', en: '**"The poles are cold because they are far from the Sun."** Not true. The Sun is so far away that the equator and the poles are almost the same distance from it. They are cold because sunlight comes in slanted.' } },
@@ -255,11 +255,11 @@
             { svg: picHot, alt: { vi: 'Dải giữa quả địa cầu tô màu cam là đới nóng. Bên cạnh có cây dừa và con voi.', en: 'The middle band of the globe, in orange, is the hot zone. Next to it are a coconut palm and an elephant.' },
               text: { vi: 'Đới nóng ở giữa, quanh xích đạo. Ở đó nóng quanh năm.', en: 'The hot zone is in the middle, around the equator. It is hot all year.' } },
             { svg: picTemp, alt: { vi: 'Hai dải màu xanh lá trên quả địa cầu là hai đới ôn hoà. Bên cạnh là bốn ô: hoa mùa xuân, nắng mùa hạ, lá đỏ mùa thu, bông tuyết mùa đông.', en: 'The two green bands on the globe are the temperate zones. Next to them are four boxes: spring flowers, summer sun, red autumn leaves, winter snow.' },
-              text: { vi: 'Hai đới ôn hoà: không quá nóng, không quá lạnh, có bốn mùa.', en: 'Two temperate zones: not too hot, not too cold, with four seasons.' } },
+              text: { vi: 'Hai đới ôn hoà không quá nóng, không quá lạnh và có bốn mùa.', en: 'Two temperate zones: not too hot, not too cold, with four seasons.' } },
             { svg: picCold, alt: { vi: 'Hai chỏm trên cùng và dưới cùng của quả địa cầu là hai đới lạnh. Bên cạnh là tảng băng, bông tuyết và nhiệt kế chỉ rất thấp.', en: 'The top and bottom caps of the globe are the two cold zones. Next to them are ice, snowflakes and a thermometer reading very low.' },
               text: { vi: 'Hai đới lạnh ở quanh hai cực. Băng tuyết gần như quanh năm.', en: 'The two cold zones are around the poles. Ice and snow almost all year.' } },
             { svg: picCount, alt: { vi: 'Năm thanh màu xếp chồng: đới lạnh, đới ôn hoà, đới nóng, đới ôn hoà, đới lạnh. Ngoặc gộp lại thành 5 đới.', en: 'Five coloured bars stacked: cold, temperate, hot, temperate, cold. A bracket groups them into 5 zones.' },
-              text: { vi: '1 đới nóng, 2 đới ôn hoà, 2 đới lạnh: tất cả 5 đới.', en: '1 hot zone, 2 temperate zones, 2 cold zones: 5 zones in all.' } }
+              text: { vi: '1 đới nóng, 2 đới ôn hoà, 2 đới lạnh, tất cả 5 đới.', en: '1 hot zone, 2 temperate zones, 2 cold zones: 5 zones in all.' } }
           ] },
           { type: 'check', question: { id: 'c-count', type: 'mcq',
             prompt: { vi: 'Trên Trái Đất có mấy đới khí hậu?', en: 'How many climate zones are there on the Earth?' },
@@ -271,9 +271,9 @@
             explain: { vi: '1 đới nóng + 2 đới ôn hoà + 2 đới lạnh = 5 đới.', en: '1 hot zone + 2 temperate zones + 2 cold zones = 5 zones.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Chỉ có 3 đới: nóng, ôn hoà, lạnh."** Chưa đủ. Đó là 3 loại. Mỗi bán cầu có một đới ôn hoà, một đới lạnh, nên tất cả là 5 đới.', en: '**"There are only 3 zones: hot, temperate, cold."** Not quite. Those are 3 kinds. Each hemisphere has its own temperate zone and its own cold zone, so there are 5 zones.' } },
           { type: 'chain', title: { vi: 'Con vật, cây cối và Việt Nam', en: 'Animals, plants and Viet Nam' }, items: [
-            { svg: picBear, alt: { vi: 'Chỏm trên cùng của quả địa cầu được tô màu. Mũi tên chỉ tới gấu trắng đứng trên tảng băng quanh Bắc Cực.', en: 'The top cap of the globe is coloured. An arrow points to a polar bear standing on ice around the North Pole.' },
+            { svg: picBear, alt: { vi: 'Chỏm trên cùng của quả địa cầu có tô màu. Mũi tên chỉ tới gấu trắng đứng trên tảng băng quanh Bắc Cực.', en: 'The top cap of the globe is coloured. An arrow points to a polar bear standing on ice around the North Pole.' },
               text: { vi: 'Gấu trắng sống ở đới lạnh phía bắc, quanh Bắc Cực.', en: 'Polar bears live in the northern cold zone, around the North Pole.' } },
-            { svg: picPenguin, alt: { vi: 'Chỏm dưới cùng của quả địa cầu được tô màu. Mũi tên chỉ tới hai chú chim cánh cụt trên băng quanh Nam Cực.', en: 'The bottom cap of the globe is coloured. An arrow points to two penguins on ice around the South Pole.' },
+            { svg: picPenguin, alt: { vi: 'Chỏm dưới cùng của quả địa cầu có tô màu. Mũi tên chỉ tới hai chú chim cánh cụt trên băng quanh Nam Cực.', en: 'The bottom cap of the globe is coloured. An arrow points to two penguins on ice around the South Pole.' },
               text: { vi: 'Chim cánh cụt sống ở phía nam, nhiều nhất quanh Nam Cực.', en: 'Penguins live in the south, most of them around the South Pole.' } },
             { svg: picVN, alt: { vi: 'Quả địa cầu tô 5 đới. Việt Nam tô đỏ, có vòng tròn đánh dấu, nằm trong dải màu cam của đới nóng, phía trên xích đạo.', en: 'A globe in 5 zones. Viet Nam is red, circled, inside the orange band of the hot zone, above the equator.' },
               text: { vi: 'Việt Nam nằm trong đới nóng, ở bán cầu Bắc.', en: 'Viet Nam is in the hot zone, in the Northern Hemisphere.' } },
@@ -288,7 +288,7 @@
               { text: { vi: 'Đới nóng, vì gần xích đạo.', en: 'The hot zone, as it is near the equator.' }, correct: true, feedback: { vi: 'Đúng. Trên quả địa cầu, Việt Nam nằm trong dải đới nóng, phía trên xích đạo.', en: 'Yes. On the globe Viet Nam lies in the hot band, just above the equator.' } },
               { text: { vi: 'Đới ôn hoà, vì có ngày rét.', en: 'The temperate zone, as it has cold days.' }, feedback: { vi: 'Vài ngày rét chưa đổi được khí hậu. Khí hậu là thời tiết thường gặp trong nhiều năm, và Việt Nam nóng ấm phần lớn thời gian.', en: 'A few cold days do not change the climate. Climate is the usual weather over many years, and Viet Nam is warm most of the time.' } }
             ],
-            explain: { vi: 'Khí hậu là thời tiết thường gặp trong nhiều năm. Việt Nam nóng ấm phần lớn năm: đới nóng.', en: 'Climate is the usual weather over many years. Viet Nam is warm for most of the year: the hot zone.' } } },
+            explain: { vi: 'Khí hậu là thời tiết thường gặp trong nhiều năm. Việt Nam nóng ấm phần lớn năm nên thuộc đới nóng.', en: 'Climate is the usual weather over many years. Viet Nam is warm for most of the year: the hot zone.' } } },
           { type: 'callout', kind: 'model', text: { vi: 'Hình chỉ là mô hình, không đúng tỉ lệ. Ranh giới các đới là đường tưởng tượng. Trong mỗi đới, núi cao vẫn lạnh hơn đồng bằng.', en: 'The pictures are a model, not to scale. The borders between zones are imaginary lines. Inside each zone, high mountains are still colder than the lowlands.' } }
         ]
       },
@@ -324,14 +324,14 @@
               { text: { vi: 'Đới ôn hoà phía nam', en: 'Southern temperate zone' } },
               { text: { vi: 'Đới lạnh phía nam', en: 'Southern cold zone' } }
             ],
-            wrongFeedback: { vi: 'Con nhìn lại quả địa cầu: đới nóng ở giữa. Đi ra mỗi phía là đới ôn hoà, rồi đới lạnh ở hai cực.', en: 'Look at the globe again: the hot zone is in the middle. Going out each way you meet a temperate zone, then a cold zone at the pole.' },
-            explain: { vi: 'Lạnh, ôn hoà, nóng, ôn hoà, lạnh: hai nửa giống nhau như soi gương.', en: 'Cold, temperate, hot, temperate, cold: the two halves match like a mirror.' } },
+            wrongFeedback: { vi: 'Con nhìn lại quả địa cầu xem, đới nóng ở giữa. Đi ra mỗi phía là đới ôn hoà, rồi đến đới lạnh ở hai cực.', en: 'Look at the globe again: the hot zone is in the middle. Going out each way you meet a temperate zone, then a cold zone at the pole.' },
+            explain: { vi: 'Lạnh, ôn hoà, nóng, ôn hoà, lạnh — hai nửa giống nhau như soi gương.', en: 'Cold, temperate, hot, temperate, cold: the two halves match like a mirror.' } },
 
           { id: 'p-count', type: 'numeric', kind: 'explain',
             prompt: { vi: 'Trái Đất có tất cả bao nhiêu đới khí hậu?', en: 'How many climate zones does the Earth have in all?' },
             answer: 5, unit: { vi: 'đới', en: 'zones' },
             commonErrors: [
-              { value: 3, feedback: { vi: 'Con mới đếm 3 loại: nóng, ôn hoà, lạnh. Nhưng đới ôn hoà có 2, đới lạnh có 2.', en: 'You counted 3 kinds: hot, temperate, cold. But there are 2 temperate zones and 2 cold zones.' } },
+              { value: 3, feedback: { vi: 'Con mới đếm 3 loại là nóng, ôn hoà, lạnh. Nhưng đới ôn hoà có 2 đới, đới lạnh cũng có 2 đới.', en: 'You counted 3 kinds: hot, temperate, cold. But there are 2 temperate zones and 2 cold zones.' } },
               { value: 4, feedback: { vi: 'Con quên đới nóng ở giữa rồi. 2 đới lạnh, 2 đới ôn hoà và 1 đới nóng.', en: 'You forgot the hot zone in the middle: 2 cold, 2 temperate and 1 hot.' } }
             ],
             wrongFeedback: { vi: 'Đếm từng dải màu trên quả địa cầu, từ trên xuống dưới.', en: 'Count each coloured band on the globe, from top to bottom.' },
@@ -350,7 +350,7 @@
             prompt: { vi: 'Nam vẽ gấu trắng và chim cánh cụt chơi chung trên một tảng băng. Nam sai ở đâu?', en: 'Nam draws a polar bear and a penguin playing on the same ice. What is wrong?' },
             options: [
               { text: { vi: 'Chúng sống ở hai cực khác nhau.', en: 'They live at different poles.' }, correct: true, feedback: { vi: 'Đúng. Gấu trắng ở quanh Bắc Cực, chim cánh cụt ở phía nam. Ngoài tự nhiên chúng không gặp nhau.', en: 'Yes. Polar bears live around the North Pole, penguins in the south. In the wild they never meet.' } },
-              { text: { vi: 'Gấu trắng sống ở đới nóng.', en: 'Polar bears live in the hot zone.' }, feedback: { vi: 'Gấu trắng cần băng tuyết, nên sống ở đới lạnh phía bắc. Lỗi của Nam là đặt hai con ở cùng một chỗ.', en: 'Polar bears need ice and snow, so they live in the northern cold zone. Nam\'s mistake is putting the two animals in one place.' } },
+              { text: { vi: 'Gấu trắng sống ở đới nóng.', en: 'Polar bears live in the hot zone.' }, feedback: { vi: 'Gấu trắng cần băng tuyết nên sống ở đới lạnh phía bắc. Nam sai khi vẽ hai con ở cùng một chỗ.', en: 'Polar bears need ice and snow, so they live in the northern cold zone. Nam\'s mistake is putting the two animals in one place.' } },
               { text: { vi: 'Không sai, băng nào cũng như nhau.', en: 'Nothing, all ice is the same.' }, feedback: { vi: 'Băng có ở cả hai cực, nhưng hai cực ở hai đầu Trái Đất. Gấu trắng ở đầu bắc, chim cánh cụt ở đầu nam.', en: 'There is ice at both poles, but the poles are at opposite ends of the Earth. Polar bears are at the north end, penguins at the south end.' } }
             ],
             explain: { vi: 'Hai đới lạnh ở hai đầu Trái Đất. Mỗi nơi có con vật riêng.', en: 'The two cold zones are at opposite ends of the Earth. Each has its own animals.' } },
@@ -367,11 +367,11 @@
           { id: 'p-south', type: 'mcq', kind: 'predict',
             prompt: { vi: 'Ở bán cầu Nam, đi từ xích đạo xuống cực Nam, con lần lượt gặp những đới nào?', en: 'In the Southern Hemisphere, going from the equator to the South Pole, which zones do you meet in turn?' },
             options: [
-              { text: { vi: 'Nóng, rồi lạnh, rồi ôn hoà.', en: 'Hot, then cold, then temperate.' }, feedback: { vi: 'Đới lạnh ở sát cực, nên phải gặp nó sau cùng. Đới ôn hoà nằm giữa đới nóng và đới lạnh.', en: 'The cold zone is right at the pole, so you meet it last. The temperate zone sits between the hot and the cold zones.' } },
+              { text: { vi: 'Nóng, rồi lạnh, rồi ôn hoà.', en: 'Hot, then cold, then temperate.' }, feedback: { vi: 'Đới lạnh ở sát cực nên sẽ gặp sau cùng. Đới ôn hoà nằm giữa đới nóng và đới lạnh.', en: 'The cold zone is right at the pole, so you meet it last. The temperate zone sits between the hot and the cold zones.' } },
               { text: { vi: 'Nóng, rồi ôn hoà, rồi lạnh.', en: 'Hot, then temperate, then cold.' }, correct: true, feedback: { vi: 'Đúng. Giống hệt bán cầu Bắc, như soi gương qua xích đạo.', en: 'Yes. Just like the Northern Hemisphere, a mirror image across the equator.' } },
               { text: { vi: 'Lạnh, rồi ôn hoà, rồi nóng.', en: 'Cold, then temperate, then hot.' }, feedback: { vi: 'Con đi ngược rồi. Xuất phát ở xích đạo là đang ở đới nóng, nên phải gặp đới nóng trước.', en: 'That is backwards. Starting at the equator you are in the hot zone, so you meet it first.' } }
             ],
-            explain: { vi: 'Hai bán cầu giống nhau: từ xích đạo ra cực là nóng, ôn hoà, lạnh.', en: 'Both hemispheres match: from the equator to a pole it is hot, temperate, cold.' } },
+            explain: { vi: 'Hai bán cầu giống nhau, đi từ xích đạo ra cực đều gặp nóng, ôn hoà, lạnh.', en: 'Both hemispheres match: from the equator to a pole it is hot, temperate, cold.' } },
 
           { id: 'p-sort', type: 'classify', kind: 'explain',
             prompt: { vi: 'Con vật hay cây này quen thuộc ở đới nào?', en: 'Which zone is each animal or plant usually found in?' },
@@ -431,15 +431,15 @@
       review: {
         cards: [
           { id: 'globe', front: { vi: 'Quả địa cầu là gì?', en: 'What is a globe?' },
-            back: { vi: 'Là mô hình thu nhỏ của Trái Đất. Trái Đất có dạng hình cầu như nó.', en: 'A small model of the Earth. The Earth is shaped like a ball, just like it.' },
+            back: { vi: 'Là mô hình thu nhỏ của Trái Đất. Trái Đất có dạng hình cầu giống quả địa cầu.', en: 'A small model of the Earth. The Earth is shaped like a ball, just like it.' },
             figure: { svg: picGlobeModel, alt: { vi: 'Trái Đất và quả địa cầu thu nhỏ.', en: 'The Earth and a small globe.' } } },
-          { id: 'equator', front: { vi: 'Xích đạo ở đâu? Nó chia Trái Đất thế nào?', en: 'Where is the equator? How does it split the Earth?' },
-            back: { vi: 'Ở giữa, cách đều hai cực. Nó chia Trái Đất thành bán cầu Bắc và bán cầu Nam.', en: 'Around the middle, halfway between the poles. It splits the Earth into the Northern and Southern Hemispheres.' } },
+          { id: 'equator', front: { vi: 'Xích đạo ở đâu? Đường xích đạo chia Trái Đất thế nào?', en: 'Where is the equator? How does it split the Earth?' },
+            back: { vi: 'Ở giữa, cách đều hai cực. Đường xích đạo chia Trái Đất thành bán cầu Bắc và bán cầu Nam.', en: 'Around the middle, halfway between the poles. It splits the Earth into the Northern and Southern Hemispheres.' } },
           { id: 'five', front: { vi: 'Kể tên 5 đới khí hậu từ bắc xuống nam.', en: 'Name the 5 climate zones from north to south.' },
             back: { vi: 'Đới lạnh, đới ôn hoà, đới nóng, đới ôn hoà, đới lạnh.', en: 'Cold, temperate, hot, temperate, cold.' },
             figure: { svg: picZones, alt: { vi: 'Năm đới khí hậu trên quả địa cầu.', en: 'The five climate zones on a globe.' } } },
           { id: 'slant', front: { vi: 'Vì sao gần hai cực lại lạnh?', en: 'Why is it cold near the poles?' },
-            back: { vi: 'Vì nắng chiếu xiên. Cùng một chùm nắng trải ra chỗ rộng hơn, nên mỗi chỗ ấm ít.', en: 'Because sunlight comes in slanted. The same beam spreads over more ground, so each spot gets less warmth.' } },
+            back: { vi: 'Vì nắng chiếu xiên. Cùng một chùm nắng trải ra chỗ rộng hơn, nên mỗi chỗ ít ấm hơn.', en: 'Because sunlight comes in slanted. The same beam spreads over more ground, so each spot gets less warmth.' } },
           { id: 'not-far', front: { vi: 'Có bạn nói: "Hai cực lạnh vì xa Mặt Trời." Đúng hay sai?', en: '"The poles are cold because they are far from the Sun." True or false?' },
             back: { vi: 'Sai. Mặt Trời rất xa, cực và xích đạo cách Mặt Trời gần như bằng nhau.', en: 'False. The Sun is so far away that the poles and the equator are almost the same distance from it.' } },
           { id: 'vn', front: { vi: 'Việt Nam ở bán cầu nào, đới nào?', en: 'Which hemisphere and which zone is Viet Nam in?' },

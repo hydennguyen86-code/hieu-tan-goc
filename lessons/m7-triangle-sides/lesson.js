@@ -439,7 +439,7 @@
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Con chỉnh độ dài ba que a, b, c (từ 1 đến 12) bằng nút + và −, hoặc bấm một bộ que có sẵn. Nếu ghép được, máy vẽ tam giác **đúng tỉ lệ** theo ba cạnh. Cạnh dài nhất và góc đối diện nó tô cam, cạnh ngắn nhất và góc đối diện nó tô xanh. Nếu không ghép được, con sẽ thấy hai que hở nhau hoặc nằm thẳng hàng.', en: 'Set the lengths of sticks a, b, c (1 to 12) with + and −, or press a ready-made set. If they fit, the triangle is drawn **to scale** from its three sides. The longest side and the angle opposite it are orange; the shortest side and its opposite angle are blue. If they do not fit, you will see a gap or three sticks lying in a line.' },
+        intro: { vi: 'Con chỉnh độ dài ba que a, b, c (từ 1 đến 12) bằng nút + và −, hoặc bấm một bộ que có sẵn. Nếu ghép được, máy vẽ tam giác **đúng tỉ lệ** theo ba cạnh. Cạnh dài nhất và góc đối diện tô cam, cạnh ngắn nhất và góc đối diện tô xanh. Nếu không ghép được, con sẽ thấy hai que hở nhau hoặc nằm thẳng hàng.', en: 'Set the lengths of sticks a, b, c (1 to 12) with + and −, or press a ready-made set. If they fit, the triangle is drawn **to scale** from its three sides. The longest side and the angle opposite it are orange; the shortest side and its opposite angle are blue. If they do not fit, you will see a gap or three sticks lying in a line.' },
         widget: 'm7-triangle-sides/sticks',
         tasks: [
           { id: 'gap', auto: true, text: { vi: 'Bấm bộ 6, 3, 2. Hai que ngắn có chạm nhau không? Chúng hở bao nhiêu?', en: 'Press the set 6, 3, 2. Do the two short sticks touch? How big is the gap?' } },
@@ -456,7 +456,7 @@
           { type: 'chain', title: { vi: 'Vì sao bộ 2, 3, 6 không ghép được?', en: 'Why does the set 2, 3, 6 not fit?' }, items: [
             { svg: picHinge, alt: { vi: 'Que 6 nằm ngang làm đáy BC. Que 2 gắn ở B, que 3 gắn ở C, cả hai dựng lên, hai đầu còn lại cách xa nhau.', en: 'Stick 6 lies flat as base BC. Stick 2 is fixed at B and stick 3 at C, both standing up; their free ends are far apart.' },
               text: { vi: 'Đặt que dài nhất 6 làm đáy. Gắn que 2 ở B, que 3 ở C. Hai đầu tự do phải gặp nhau.', en: 'Lay the longest stick, 6, as the base. Fix stick 2 at B and stick 3 at C. Their free ends must meet.' } },
-            { svg: picLower, alt: { vi: 'Hai que được hạ thấp xuống, mũi tên chỉ chiều hạ; hai đầu tự do gần nhau hơn nhưng chưa chạm.', en: 'The two sticks are lowered (arrows show the turn); their free ends get closer but do not touch.' },
+            { svg: picLower, alt: { vi: 'Hai que hạ thấp xuống theo chiều mũi tên; hai đầu tự do gần nhau hơn nhưng vẫn chưa chạm.', en: 'The two sticks are lowered (arrows show the turn); their free ends get closer but do not touch.' },
               text: { vi: 'Hạ hai que xuống thấp dần, hai đầu tự do lại gần nhau hơn nhưng vẫn chưa chạm.', en: 'Lower the two sticks: their free ends come closer, but they still do not touch.' } },
             { svg: picGap, alt: { vi: 'Hai que 2 và 3 nằm sát trên que 6, giữa hai đầu que còn một khoảng hở dài 1 tô đỏ. Ghi 2 + 3 = 5 < 6.', en: 'Sticks 2 and 3 lie flat on stick 6 with a red gap of 1 between their ends. It reads 2 + 3 = 5 < 6.' },
               text: { vi: 'Nằm sát đáy là lúc hai que với xa nhất. Nhưng 2 + 3 = 5 < 6, vẫn hở 1.', en: 'Lying flat is as far as they can reach. But 2 + 3 = 5 < 6: still a gap of 1.' } },
@@ -478,7 +478,7 @@
             { svg: picDiff, alt: { vi: 'Hai que 4 và 6. Trục số từ 0 đến 12, đoạn từ 2 đến 10 tô xanh, hai đầu 2 và 10 là chấm rỗng (không lấy). Ghi 6 − 4 < a < 6 + 4.', en: 'Sticks 4 and 6. A number line from 0 to 12 with the part from 2 to 10 in green; the ends 2 and 10 are open dots (not included). It reads 6 − 4 < a < 6 + 4.' },
               text: { vi: 'Mỗi cạnh còn lớn hơn **hiệu** hai cạnh kia. Hai cạnh 4 và 6 thì cạnh thứ ba nằm giữa 2 và 10.', en: 'Each side is also greater than the **difference** of the other two. With sides 4 and 6, the third side is between 2 and 10.' } },
             { svg: picQuick, alt: { vi: 'Bộ 4, 5, 8 vẽ đúng tỉ lệ. Ghi 8 < 4 + 5 = 9, có dấu đúng. Hai bất đẳng thức 4 < 5 + 8 và 5 < 4 + 8 ghi mờ, tự đúng.', en: 'The set 4, 5, 8 to scale. It reads 8 < 4 + 5 = 9 with a tick. The inequalities 4 < 5 + 8 and 5 < 4 + 8 are greyed: automatically true.' },
-              text: { vi: 'Kiểm nhanh: chỉ cần cạnh lớn nhất nhỏ hơn tổng hai cạnh kia. Hai bất đẳng thức còn lại tự đúng.', en: 'Quick check: only the longest side must be less than the sum of the other two. The other two inequalities hold by themselves.' } }
+              text: { vi: 'Cách kiểm nhanh là chỉ cần cạnh lớn nhất nhỏ hơn tổng hai cạnh kia, hai bất đẳng thức còn lại tự đúng.', en: 'Quick check: only the longest side must be less than the sum of the other two. The other two inequalities hold by themselves.' } }
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"Chỉ cần kiểm một cạnh bất kì."** Không đủ. Với 1, 2, 4, kiểm cạnh 2 thì 2 < 1 + 4 đúng, nhưng cạnh lớn nhất 4 lại lớn hơn 1 + 2. Phải kiểm **cạnh lớn nhất**.', en: '**"Checking any one side is enough."** Not enough. For 1, 2, 4, checking side 2 gives 2 < 1 + 4, true, but the longest side 4 is greater than 1 + 2. Always check **the longest side**.' } },
           { type: 'check', question: { id: 'c-bamboo', type: 'mcq',
@@ -486,7 +486,7 @@
             options: [
               { text: { vi: 'Không, vì 4 + 5 = 9 < 10.', en: 'No, because 4 + 5 = 9 < 10.' }, correct: true, feedback: { vi: 'Cạnh lớn nhất 10 không nhỏ hơn tổng hai thanh kia, nên hai thanh ngắn hở nhau 1 cm.', en: 'The longest stick, 10, is not less than the sum of the other two, so the short sticks leave a 1 cm gap.' } },
               { text: { vi: 'Được, vì 4 < 5 + 10.', en: 'Yes, because 4 < 5 + 10.' }, feedback: { vi: 'Con mới kiểm thanh ngắn nhất. Thanh ngắn thì luôn nhỏ hơn tổng hai thanh kia, nên phép kiểm này không nói được gì.', en: 'You checked the shortest stick. A short stick is always less than the other two together, so this check tells you nothing.' } },
-              { text: { vi: 'Được, que thẳng nào cũng ghép được.', en: 'Yes, straight sticks always fit.' }, feedback: { vi: 'Con thử với bộ 2, 3, 6 ở bước trước: hai que ngắn hở nhau, không chạm được.', en: 'Remember the set 2, 3, 6: the short sticks left a gap and could not touch.' } }
+              { text: { vi: 'Được, que thẳng nào cũng ghép được.', en: 'Yes, straight sticks always fit.' }, feedback: { vi: 'Con nhớ lại bộ 2, 3, 6 ở bước trước, hai que ngắn hở nhau nên không chạm được.', en: 'Remember the set 2, 3, 6: the short sticks left a gap and could not touch.' } }
             ],
             explain: { vi: 'So cạnh lớn nhất với tổng hai cạnh kia: 10 > 4 + 5, nên không có tam giác.', en: 'Compare the longest side with the sum of the other two: 10 > 4 + 5, so no triangle.' } } },
           { type: 'chain', title: { vi: 'Cạnh lớn hơn thì góc đối diện lớn hơn', en: 'A longer side faces a larger angle' }, items: [
@@ -505,7 +505,7 @@
             prompt: { vi: 'Tam giác DEF có DE = 4 cm, EF = 7 cm, DF = 6 cm. Góc nào lớn nhất?', en: 'Triangle DEF has DE = 4 cm, EF = 7 cm, DF = 6 cm. Which angle is the largest?' },
             options: [
               { text: { vi: '∠D', en: '∠D' }, correct: true, feedback: { vi: 'EF = 7 là cạnh lớn nhất, và đỉnh D không nằm trên EF, nên ∠D đối diện EF và lớn nhất.', en: 'EF = 7 is the longest side and D is not on EF, so ∠D is opposite EF and is the largest.' } },
-              { text: { vi: '∠E', en: '∠E' }, feedback: { vi: 'E là một đầu của cạnh EF. Góc ở đầu cạnh dài nhất không phải góc đối diện nó.', en: 'E is an end of side EF. An angle at an end of the longest side is not the angle opposite it.' } },
+              { text: { vi: '∠E', en: '∠E' }, feedback: { vi: 'E là một đầu của cạnh EF. Góc ở đầu cạnh dài nhất không phải góc đối diện cạnh đó.', en: 'E is an end of side EF. An angle at an end of the longest side is not the angle opposite it.' } },
               { text: { vi: '∠F', en: '∠F' }, feedback: { vi: 'F cũng nằm trên cạnh EF. Con tìm đỉnh **không** nằm trên cạnh dài nhất.', en: 'F is on side EF too. Look for the corner that is **not** on the longest side.' } }
             ],
             explain: { vi: 'Tìm cạnh lớn nhất, rồi lấy góc ở đỉnh không nằm trên cạnh đó.', en: 'Find the longest side, then take the angle at the corner that is not on it.' } } }
@@ -532,7 +532,7 @@
             text: { vi: 'Từ A đến d, đường vuông góc AH ngắn hơn mọi đường xiên.', en: 'From A to d, the perpendicular AH is shorter than every oblique segment.' } }
         ],
         links: [
-          { lesson: 'm7-angles', note: { vi: 'Khi ba que nằm thẳng hàng (2, 3, 5), tại chỗ hai que ngắn gặp nhau chúng tạo thành góc bẹt 180°, như ở bài Góc. Vì vậy không còn tam giác.', en: 'When the sticks lie in a line (2, 3, 5), the two short sticks make a straight angle of 180° where they meet, as in the angles lesson. So there is no triangle left.' } }
+          { lesson: 'm7-angles', note: { vi: 'Khi ba que nằm thẳng hàng (2, 3, 5), chỗ hai que ngắn gặp nhau tạo thành góc bẹt 180°, như ở bài Góc. Vì vậy không còn tam giác.', en: 'When the sticks lie in a line (2, 3, 5), the two short sticks make a straight angle of 180° where they meet, as in the angles lesson. So there is no triangle left.' } }
         ]
       },
 
@@ -552,11 +552,11 @@
           { id: 'p-one-side', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Lan kiểm bộ 2 cm, 3 cm, 7 cm và viết: "3 < 2 + 7, vậy ghép được tam giác." Lan sai ở đâu?', en: 'Lan checks the set 2 cm, 3 cm, 7 cm and writes: "3 < 2 + 7, so it makes a triangle." Where is her mistake?' },
             options: [
-              { text: { vi: 'Lan phải kiểm cạnh lớn nhất: 7 > 2 + 3.', en: 'She should check the longest side: 7 > 2 + 3.' }, correct: true, feedback: { vi: 'Cạnh 7 lớn hơn tổng 2 + 3 = 5, nên hai que ngắn hở nhau 2 cm. Một bất đẳng thức đúng chưa đủ.', en: 'Side 7 is more than 2 + 3 = 5, so the short sticks are 2 cm apart. One true inequality is not enough.' } },
-              { text: { vi: 'Lan đúng, chỉ cần một bất đẳng thức đúng là đủ.', en: 'Lan is right: one true inequality is enough.' }, feedback: { vi: 'Cần cả ba bất đẳng thức đúng. Bất đẳng thức của cạnh 7 lại sai: 7 < 2 + 3 là sai.', en: 'All three inequalities must hold. The one for side 7 fails: 7 < 2 + 3 is false.' } },
+              { text: { vi: 'Lan phải kiểm cạnh lớn nhất: 7 > 2 + 3.', en: 'She should check the longest side: 7 > 2 + 3.' }, correct: true, feedback: { vi: 'Cạnh 7 lớn hơn tổng 2 + 3 = 5 nên hai que ngắn hở nhau 2 cm. Chỉ một bất đẳng thức đúng là chưa đủ.', en: 'Side 7 is more than 2 + 3 = 5, so the short sticks are 2 cm apart. One true inequality is not enough.' } },
+              { text: { vi: 'Lan đúng, chỉ cần một bất đẳng thức đúng là đủ.', en: 'Lan is right: one true inequality is enough.' }, feedback: { vi: 'Cần cả ba bất đẳng thức cùng đúng. Ở đây bất đẳng thức của cạnh 7 lại sai vì 7 < 2 + 3 là sai.', en: 'All three inequalities must hold. The one for side 7 fails: 7 < 2 + 3 is false.' } },
               { text: { vi: 'Lan sai vì que 2 cm quá ngắn, que ngắn không ghép được.', en: 'She is wrong because 2 cm is too short; short sticks never fit.' }, feedback: { vi: 'Que ngắn vẫn ghép được nếu hai que kia hợp, ví dụ 2, 3, 4 có 4 < 2 + 3. Vấn đề ở đây là que 7.', en: 'Short sticks can fit when the others suit them, e.g. 2, 3, 4 since 4 < 2 + 3. The problem here is the 7.' } }
             ],
-            explain: { vi: 'Cạnh lớn nhất mới quyết định. Kiểm cạnh nhỏ thì bao giờ cũng đúng, nên chẳng nói lên điều gì.', en: 'The longest side decides. Checking a short side is always true, so it proves nothing.' } },
+            explain: { vi: 'Cạnh lớn nhất mới quyết định. Kiểm cạnh nhỏ thì lúc nào cũng đúng, nên không chứng minh được gì.', en: 'The longest side decides. Checking a short side is always true, so it proves nothing.' } },
 
           { id: 'p-whatif-flat', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Giữ hai que 4 cm và 6 cm. Nếu que thứ ba dài đúng 10 cm thì sao?', en: 'Keep sticks of 4 cm and 6 cm. What if the third stick is exactly 10 cm?' },
@@ -565,7 +565,7 @@
               { text: { vi: 'Được một tam giác rất dẹt nhưng vẫn là tam giác.', en: 'A very flat triangle, but still a triangle.' }, feedback: { vi: 'Dẹt hẳn thì ba đỉnh nằm trên một đường thẳng. Tam giác cần ba đỉnh không thẳng hàng.', en: 'Completely flat means the three corners are on one line. A triangle needs corners that are not in a line.' } },
               { text: { vi: 'Được một tam giác vuông, vì 10 là cạnh lớn nhất.', en: 'A right triangle, because 10 is the longest side.' }, feedback: { vi: 'Cạnh lớn nhất không có nghĩa là có góc vuông. Ở đây ba que còn không ghép thành tam giác.', en: 'Being longest does not mean there is a right angle. Here the sticks do not even form a triangle.' } }
             ],
-            explain: { vi: 'Khi cạnh lớn nhất **bằng** tổng hai cạnh kia, hình bị dẹt thành đoạn thẳng. Phải nhỏ hơn hẳn mới có tam giác.', en: 'When the longest side **equals** the sum of the other two, the shape collapses into a segment. It must be strictly less.' } },
+            explain: { vi: 'Khi cạnh lớn nhất **bằng** tổng hai cạnh kia, hình dẹt hẳn thành đoạn thẳng. Phải nhỏ hơn hẳn mới tạo thành tam giác.', en: 'When the longest side **equals** the sum of the other two, the shape collapses into a segment. It must be strictly less.' } },
 
           { id: 'p-count', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Một tam giác có hai cạnh dài 2 cm và 9 cm. Cạnh thứ ba là một số nguyên (cm). Cạnh thứ ba có thể nhận bao nhiêu giá trị?', en: 'A triangle has two sides of 2 cm and 9 cm. The third side is a whole number of cm. How many values can it take?' },
@@ -582,14 +582,14 @@
             figure: { svg: picOrder, alt: { vi: 'Tam giác ABC vẽ đúng tỉ lệ với AB = 5 cm, BC = 7 cm, CA = 9 cm.', en: 'Triangle ABC drawn to scale with AB = 5 cm, BC = 7 cm, CA = 9 cm.' } },
             prompt: { vi: 'Tam giác ABC có AB = 5 cm, BC = 7 cm, CA = 9 cm. Xếp ba góc theo thứ tự từ bé đến lớn.', en: 'Triangle ABC has AB = 5 cm, BC = 7 cm, CA = 9 cm. Put the three angles in order from smallest to largest.' },
             items: [{ text: { vi: '∠C', en: '∠C' } }, { text: { vi: '∠A', en: '∠A' } }, { text: { vi: '∠B', en: '∠B' } }],
-            wrongFeedback: { vi: 'Mỗi góc đi với cạnh đối diện nó: ∠C đối diện AB = 5, ∠A đối diện BC = 7, ∠B đối diện CA = 9. Cạnh càng dài, góc đối diện càng lớn.', en: 'Each angle goes with its opposite side: ∠C faces AB = 5, ∠A faces BC = 7, ∠B faces CA = 9. The longer the side, the larger the opposite angle.' },
+            wrongFeedback: { vi: 'Mỗi góc đi với cạnh đối diện: ∠C đối diện AB = 5, ∠A đối diện BC = 7, ∠B đối diện CA = 9. Cạnh càng dài thì góc đối diện càng lớn.', en: 'Each angle goes with its opposite side: ∠C faces AB = 5, ∠A faces BC = 7, ∠B faces CA = 9. The longer the side, the larger the opposite angle.' },
             explain: { vi: 'AB < BC < CA nên ∠C < ∠A < ∠B (định lí 1).', en: 'AB < BC < CA, so ∠C < ∠A < ∠B (theorem 1).' } },
 
           { id: 'p-opposite', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bình nói: "Cạnh BC dài nhất, nên hai góc ở hai đầu cạnh BC là ∠B và ∠C phải lớn nhất." Bình sai ở đâu?', en: 'Binh says: "BC is the longest side, so the angles at its ends, ∠B and ∠C, must be the largest." What is wrong?' },
             options: [
-              { text: { vi: 'Góc lớn nhất là ∠A, góc đối diện BC.', en: 'The largest angle is ∠A, the one opposite BC.' }, correct: true, feedback: { vi: 'Cạnh lớn nhất đi với góc ở đỉnh không nằm trên nó. A không nằm trên BC, nên ∠A lớn nhất.', en: 'The longest side goes with the angle at the corner not on it. A is not on BC, so ∠A is the largest.' } },
-              { text: { vi: 'Bình đúng: góc nằm sát cạnh dài thì to hơn góc khác.', en: 'Binh is right: angles next to a long side are bigger.' }, feedback: { vi: 'Nhìn tam giác 4, 5, 6: hai góc ở hai đầu cạnh 6 khoảng 56° và 41°, còn góc đối diện khoảng 83°.', en: 'Look at triangle 4, 5, 6: the angles at the ends of side 6 are about 56° and 41°, the opposite one about 83°.' } },
+              { text: { vi: 'Góc lớn nhất là ∠A, góc đối diện BC.', en: 'The largest angle is ∠A, the one opposite BC.' }, correct: true, feedback: { vi: 'Cạnh lớn nhất đi với góc ở đỉnh không nằm trên cạnh đó. A không nằm trên BC nên ∠A lớn nhất.', en: 'The longest side goes with the angle at the corner not on it. A is not on BC, so ∠A is the largest.' } },
+              { text: { vi: 'Bình đúng: góc nằm sát cạnh dài thì to hơn góc khác.', en: 'Binh is right: angles next to a long side are bigger.' }, feedback: { vi: 'Nhìn tam giác 4, 5, 6, hai góc ở hai đầu cạnh 6 khoảng 56° và 41°, còn góc đối diện khoảng 83°.', en: 'Look at triangle 4, 5, 6: the angles at the ends of side 6 are about 56° and 41°, the opposite one about 83°.' } },
               { text: { vi: 'Góc lớn nhất là góc vuông, tam giác nào cũng có một góc vuông.', en: 'The largest angle is the right angle; every triangle has one.' }, feedback: { vi: 'Không phải tam giác nào cũng có góc vuông. Tam giác 4, 5, 6 có ba góc đều nhọn.', en: 'Not every triangle has a right angle. Triangle 4, 5, 6 has three acute angles.' } }
             ],
             explain: { vi: 'Cạnh và góc **đối diện** đi thành cặp: cạnh lớn nhất đối diện góc lớn nhất.', en: 'A side and its **opposite** angle go together: the longest side faces the largest angle.' } },
@@ -601,7 +601,7 @@
               { text: { vi: 'Cạnh BC', en: 'Side BC' }, correct: true, feedback: { vi: 'Góc tù lớn hơn 90°, hai góc kia cộng lại chưa tới 90°, nên ∠A lớn nhất. Cạnh đối diện ∠A là BC.', en: 'An obtuse angle is over 90° and the other two add to less than 90°, so ∠A is the largest. The side opposite ∠A is BC.' } },
               { text: { vi: 'Cạnh AB', en: 'Side AB' }, feedback: { vi: 'AB đối diện ∠C, mà ∠C nhỏ hơn ∠A. Vậy AB ngắn hơn BC.', en: 'AB faces ∠C, which is smaller than ∠A. So AB is shorter than BC.' } },
               { text: { vi: 'Cạnh AC', en: 'Side AC' }, feedback: { vi: 'AC đối diện ∠B, mà ∠B nhỏ hơn ∠A. Vậy AC ngắn hơn BC.', en: 'AC faces ∠B, which is smaller than ∠A. So AC is shorter than BC.' } },
-              { text: { vi: 'Chưa biết, phải đo', en: 'Cannot tell without measuring' }, feedback: { vi: 'Định lí 2 cho ta so sánh cạnh mà không cần đo: góc lớn nhất là ∠A thì cạnh đối diện BC lớn nhất.', en: 'Theorem 2 compares sides without measuring: ∠A is the largest angle, so its opposite side BC is the longest.' } }
+              { text: { vi: 'Chưa biết, phải đo', en: 'Cannot tell without measuring' }, feedback: { vi: 'Định lí 2 cho ta so sánh cạnh mà không cần đo: góc lớn nhất là ∠A nên cạnh đối diện BC lớn nhất.', en: 'Theorem 2 compares sides without measuring: ∠A is the largest angle, so its opposite side BC is the longest.' } }
             ],
             explain: { vi: 'Trong tam giác tù, cạnh đối diện góc tù là cạnh lớn nhất. Trong tam giác vuông, đó là cạnh huyền.', en: 'In an obtuse triangle, the side opposite the obtuse angle is the longest. In a right triangle, it is the hypotenuse.' } },
 
@@ -636,9 +636,9 @@
             prompt: { vi: 'Bố có hai thanh gỗ dài 30 cm và 50 cm, muốn cưa thanh thứ ba để đóng một khung tam giác. Thanh thứ ba dài nhất là bao nhiêu xăng-ti-mét, nếu là số nguyên?', en: 'Dad has two wooden bars, 30 cm and 50 cm, and wants to cut a third bar to make a triangular frame. What is the longest the third bar can be, as a whole number of cm?' },
             answer: 79, tolerance: 0, unit: { vi: 'cm', en: 'cm' },
             commonErrors: [
-              { value: 80, feedback: { vi: '80 = 30 + 50: ba thanh nằm thẳng hàng, khung bị dẹt. Phải nhỏ hơn 80.', en: '80 = 30 + 50: the bars lie in a line and the frame is flat. It must be less than 80.' } },
-              { value: 20, feedback: { vi: '20 là hiệu 50 − 30, giới hạn **dưới**. Câu hỏi hỏi thanh dài nhất có thể.', en: '20 = 50 − 30 is the **lower** limit. The question asks for the longest possible bar.' } },
-              { value: 21, feedback: { vi: '21 là thanh **ngắn** nhất có thể. Câu hỏi hỏi thanh dài nhất.', en: '21 is the **shortest** possible bar. The question asks for the longest.' } }
+              { value: 80, feedback: { vi: '80 = 30 + 50 nên ba thanh nằm thẳng hàng, khung bị dẹt. Thanh thứ ba phải nhỏ hơn 80.', en: '80 = 30 + 50: the bars lie in a line and the frame is flat. It must be less than 80.' } },
+              { value: 20, feedback: { vi: '20 là hiệu 50 − 30, tức giới hạn **dưới**. Câu này hỏi thanh dài nhất có thể.', en: '20 = 50 − 30 is the **lower** limit. The question asks for the longest possible bar.' } },
+              { value: 21, feedback: { vi: '21 là thanh **ngắn** nhất có thể. Câu này hỏi thanh dài nhất.', en: '21 is the **shortest** possible bar. The question asks for the longest.' } }
             ],
             wrongFeedback: { vi: 'Thanh thứ ba x phải thoả 50 − 30 < x < 50 + 30, tức 20 < x < 80.', en: 'The third bar x must satisfy 50 − 30 < x < 50 + 30, that is 20 < x < 80.' },
             explain: { vi: '20 < x < 80, số nguyên lớn nhất là 79 cm.', en: '20 < x < 80; the largest whole number is 79 cm.' } },
@@ -660,7 +660,7 @@
       review: {
         cards: [
           { id: 'rule', front: { vi: 'Làm sao biết nhanh ba độ dài có là ba cạnh của một tam giác không?', en: 'How can you quickly tell whether three lengths are the sides of a triangle?' }, back: { vi: 'So độ dài lớn nhất với tổng hai độ dài kia. Nhỏ hơn thì được; bằng hoặc lớn hơn thì không.', en: 'Compare the longest with the sum of the other two. Less: yes. Equal or more: no.' } },
-          { id: 'why-gap', front: { vi: 'Vì sao bộ 2, 3, 6 không ghép được tam giác?', en: 'Why can 2, 3, 6 not make a triangle?' }, back: { vi: 'Hạ hai que ngắn sát que 6 là lúc chúng với xa nhất: 2 + 3 = 5 < 6, vẫn hở 1.', en: 'Lying flat on the 6 is as far as they reach: 2 + 3 = 5 < 6, still a gap of 1.' } },
+          { id: 'why-gap', front: { vi: 'Vì sao bộ 2, 3, 6 không ghép được tam giác?', en: 'Why can 2, 3, 6 not make a triangle?' }, back: { vi: 'Hạ hai que ngắn sát que 6 là lúc hai que với xa nhất, mà 2 + 3 = 5 < 6 nên vẫn hở 1.', en: 'Lying flat on the 6 is as far as they reach: 2 + 3 = 5 < 6, still a gap of 1.' } },
           { id: 'flat', front: { vi: 'Ba độ dài 2, 3, 5 thì sao?', en: 'What about 2, 3, 5?' }, back: { vi: '2 + 3 = 5: hai que nằm thẳng trên que 5, ba điểm thẳng hàng, không thành tam giác.', en: '2 + 3 = 5: the two sticks lie flat on the 5, three points in a line, no triangle.' } },
           { id: 'inequality', front: { vi: 'Phát biểu bất đẳng thức tam giác và hệ quả về hiệu.', en: 'State the triangle inequality and its "difference" form.' }, back: { vi: 'Mỗi cạnh nhỏ hơn tổng hai cạnh kia và lớn hơn hiệu của chúng: |b − c| < a < b + c.', en: 'Each side is less than the sum of the other two and more than their difference: |b − c| < a < b + c.' } },
           { id: 'range', front: { vi: 'Tam giác có hai cạnh 3 và 8. Cạnh thứ ba nằm trong khoảng nào? Cho một ví dụ.', en: 'A triangle has sides 3 and 8. Where must the third side lie? Give an example.' }, back: { vi: '8 − 3 < x < 8 + 3, tức 5 < x < 11. Ví dụ x = 6.', en: '8 − 3 < x < 8 + 3, that is 5 < x < 11. For example x = 6.' } },

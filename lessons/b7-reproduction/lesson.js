@@ -411,7 +411,7 @@
 
     terms: [
       { vi: 'sinh sản', en: 'reproduction', note: q('quá trình tạo ra cá thể mới, giúp loài phát triển liên tục', 'making new individuals, so the species carries on') },
-      { vi: 'sinh sản vô tính', en: 'asexual reproduction', note: q('không có kết hợp giao tử đực và giao tử cái; con tạo thành từ một phần cơ thể mẹ', 'no joining of male and female gametes; the young form from a part of the mother') },
+      { vi: 'sinh sản vô tính', en: 'asexual reproduction', note: q('không có giao tử đực và giao tử cái kết hợp; con tạo thành từ một phần cơ thể mẹ', 'no joining of male and female gametes; the young form from a part of the mother') },
       { vi: 'sinh sản hữu tính', en: 'sexual reproduction', note: q('giao tử đực kết hợp giao tử cái tạo hợp tử, hợp tử phát triển thành cơ thể mới', 'a male and a female gamete join into a zygote, which grows into a new individual') },
       { vi: 'giao tử', en: 'gamete', note: q('tế bào sinh dục: giao tử đực, giao tử cái', 'a sex cell: male gamete or female gamete') },
       { vi: 'hợp tử', en: 'zygote' },
@@ -436,7 +436,7 @@
       hook: {
         scenario: q('Cây bưởi nhà ông cho quả rất ngọt. Con muốn trồng ở nhà mình một cây bưởi y hệt như thế.',
           'Grandpa\'s pomelo tree gives very sweet fruit. You want to grow a tree exactly like it at home.'),
-        figure: { svg: picHook, alt: q('Cây bưởi của ông ở bên trái. Hai mũi tên chỉ sang phải: một tới hạt gieo trong đất, một tới cành chiết có bầu đất. Cây sẽ mọc ra chưa biết, có dấu hỏi.', 'Grandpa\'s pomelo tree on the left. Two arrows point right: one to a seed sown in soil, one to a branch with a ball of soil wrapped round it. The new trees are question marks.') },
+        figure: { svg: picHook, alt: q('Cây bưởi của ông ở bên trái. Hai mũi tên chỉ sang phải: một tới hạt gieo trong đất, một tới cành chiết có bầu đất. Cây mọc ra thế nào chưa biết, có dấu hỏi.', 'Grandpa\'s pomelo tree on the left. Two arrows point right: one to a seed sown in soil, one to a branch with a ball of soil wrapped round it. The new trees are question marks.') },
         prompt: q('Cách nào chắc chắn cho cây bưởi giống hệt cây của ông?', 'Which way surely gives a tree exactly like Grandpa\'s?'),
         options: [
           { text: q('Gieo hạt lấy từ quả bưởi ngọt', 'Sow a seed from a sweet pomelo') },
@@ -468,15 +468,15 @@
             'In the game, cuttings, layered and grafted plants were all identical to the mother, but plants from seed were not. Let us look at each way of reproducing to see why.') },
           { type: 'chain', title: q('Cây mới mọc từ một phần cây mẹ', 'New plants from a part of the mother'), items: [
             { svg: picVeg, alt: q('Ba ô. Củ khoai lang (rễ củ) nảy hai mầm. Củ khoai tây (thân củ) mọc mầm từ các mắt. Lá bỏng đặt trên đất ẩm, mép lá mọc ra 3 cây con nhỏ.', 'Three panels. A sweet potato (a storage root) with two shoots. A potato (a stem tuber) with shoots growing from its eyes. A kalanchoe leaf on damp soil with 3 tiny plants along its edge.'),
-              text: q('Khoai lang, khoai tây nảy mầm; mép lá bỏng mọc cây con. Cây mới mọc từ rễ, thân, lá: **sinh sản sinh dưỡng**.', 'Sweet potatoes and potatoes sprout; tiny plants grow on a kalanchoe leaf. New plants from a root, stem or leaf: **vegetative reproduction**.') },
+              text: q('Khoai lang, khoai tây nảy mầm; mép lá bỏng mọc cây con. Cây mới mọc từ rễ, thân, lá là **sinh sản sinh dưỡng**.', 'Sweet potatoes and potatoes sprout; tiny plants grow on a kalanchoe leaf. New plants from a root, stem or leaf: **vegetative reproduction**.') },
             { svg: picCutting, alt: q('Ba bước giâm cành sắn: cây sắn mẹ có hai vạch cắt; đoạn cành có 3 mắt; đoạn cành cắm nghiêng xuống đất ẩm, dưới ra rễ, trên nảy chồi.', 'Three steps of a cassava cutting: the mother plant with two cut marks; the cut piece with 3 buds; the piece pushed into damp soil at a slant, with roots below and a shoot on top.'),
               text: q('**Giâm cành**: cắt một đoạn cành sắn có đủ mắt, chồi, cắm xuống đất ẩm. Đoạn cành ra rễ, thành cây mới.', '**Cuttings**: cut a piece of cassava stem with buds and push it into damp soil. It grows roots and becomes a new plant.') },
             { svg: picLayering, alt: q('Ba bước chiết cành: bóc một khoanh vỏ trên cành; bó bầu đất quanh chỗ bóc vỏ, buộc hai đầu; cành ra rễ thì cắt xuống đem trồng.', 'Three steps of air layering: strip a ring of bark from a branch; wrap a ball of soil round it and tie both ends; once roots grow, cut the branch off and plant it.'),
               text: q('**Chiết cành**: bóc một khoanh vỏ, bó bầu đất. Cành ra rễ ngay trên cây rồi mới cắt đem trồng.', '**Air layering**: strip a ring of bark and wrap it in soil. The branch grows roots while still on the tree, then is cut and planted.') },
-            { svg: picGraftTissue, alt: q('Bên trái: cành ghép màu xanh gắn trên gốc ghép màu nâu, chỗ nối được buộc chặt. Bên phải: ba ống nghiệm, mỗi ống có một cây con nhỏ trên môi trường dinh dưỡng.', 'Left: a green scion joined onto a brown rootstock, the joint tied tight. Right: three test tubes, each with a tiny plant on a growing jelly.'),
+            { svg: picGraftTissue, alt: q('Bên trái: cành ghép màu xanh gắn trên gốc ghép màu nâu, chỗ nối buộc chặt. Bên phải: ba ống nghiệm, mỗi ống có một cây con nhỏ trên môi trường dinh dưỡng.', 'Left: a green scion joined onto a brown rootstock, the joint tied tight. Right: three test tubes, each with a tiny plant on a growing jelly.'),
               text: q('**Ghép**: gắn mắt, chồi hay cành vào gốc ghép. **Nuôi cấy mô** tạo rất nhiều cây con sạch bệnh trong ống nghiệm.', '**Grafting** joins a bud or branch onto a rootstock. **Tissue culture** makes many disease-free young plants in test tubes.') },
             { svg: picAsexual, alt: q('Một cây cúc mẹ hoa vàng ở trên. Mũi tên và hình giâm cành chỉ xuống ba cây con, cả ba đều hoa vàng giống hệt mẹ.', 'A mother chrysanthemum with yellow flowers at the top. An arrow and a cutting icon point down to three young plants, all with yellow flowers, identical to the mother.'),
-              text: q('Không có giao tử đực kết hợp giao tử cái, con tạo từ một phần mẹ nên giống hệt mẹ: **sinh sản vô tính**.', 'No male and female gametes join; the young come from part of the mother, so they are identical to her: **asexual reproduction**.') }
+              text: q('Không có giao tử đực, cái kết hợp; con tạo từ một phần mẹ nên giống hệt mẹ, đó là **sinh sản vô tính**.', 'No male and female gametes join; the young come from part of the mother, so they are identical to her: **asexual reproduction**.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Cây nào cũng mọc từ hạt.”** Không đúng. Củ khoai lang, củ khoai tây, lá bỏng, đoạn cành sắn đều mọc thành cây mới mà không cần hạt.',
             '**“Every plant grows from a seed.”** Not true. Sweet potatoes, potatoes, kalanchoe leaves and pieces of cassava stem all grow into new plants with no seed.') },
@@ -487,7 +487,7 @@
               text: q('Thuỷ tức mọc một chồi trên thân. Chồi lớn dần rồi tách ra thành con mới. Đó là **nảy chồi**.', 'A hydra grows a bud on its body. The bud grows and breaks off as a new hydra. This is **budding**.') },
             { svg: picStar, alt: q('Một con sao biển 5 cánh bị đứt thành hai mảnh: một mảnh 2 cánh, một mảnh 3 cánh. Mũi tên chỉ sang 2 con sao biển mới, phần cánh mọc lại vẽ màu nhạt.', 'A five-armed starfish broken into two pieces: one with 2 arms and one with 3 arms. An arrow points to 2 new starfish; the arms growing back are pale.'),
               text: q('Sao biển bị đứt thành mảnh, mỗi mảnh mọc lại đủ phần thành một con mới. Đó là **phân mảnh**.', 'When a starfish breaks apart, each piece grows the missing parts and becomes a new starfish. This is **fragmentation**.') },
-            { svg: picBeeParth, alt: q('Ong chúa đẻ trứng. Hàng trên, khung cam: trứng không thụ tinh nở thành ong đực. Hàng dưới: trứng được thụ tinh nở thành ong thợ.', 'A queen bee lays eggs. Top row, in an orange frame: an unfertilised egg hatches into a drone. Bottom row: a fertilised egg hatches into a worker bee.'),
+            { svg: picBeeParth, alt: q('Ong chúa đẻ trứng. Hàng trên, khung cam: trứng không thụ tinh nở thành ong đực. Hàng dưới: trứng đã thụ tinh nở thành ong thợ.', 'A queen bee lays eggs. Top row, in an orange frame: an unfertilised egg hatches into a drone. Bottom row: a fertilised egg hatches into a worker bee.'),
               text: q('Ở ong mật, trứng **không thụ tinh** vẫn nở thành ong đực. Đó là **trinh sản**.', 'In honeybees, an egg that is **not fertilised** still hatches, into a drone. This is **parthenogenesis**.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Sinh sản vô tính chỉ có ở thực vật.”** Không phải. Thuỷ tức nảy chồi, sao biển phân mảnh, ong đực nở từ trứng không thụ tinh. Đó đều là sinh sản vô tính ở động vật.',
@@ -507,15 +507,15 @@
             { svg: picFlower, alt: q('Hoa cắt dọc có ghi tên. Nhị (màu vàng cam) gồm bao phấn và chỉ nhị. Nhuỵ (màu xanh) gồm đầu nhuỵ, vòi nhuỵ, bầu nhuỵ chứa noãn. Bên ngoài là tràng hoa, lá đài, đế hoa.', 'A labelled flower cut lengthwise. The stamens (amber) have an anther and a filament. The pistil (green) has a stigma, a style and an ovary holding ovules. Outside are the petals, sepals and receptacle.'),
               text: q('Hoa là cơ quan sinh sản. Nhị có bao phấn chứa hạt phấn; nhuỵ có bầu nhuỵ chứa noãn.', 'A flower is a reproductive organ. Stamens have anthers holding pollen; the pistil has an ovary holding ovules.') },
             { svg: picSexes, alt: q('Ba hoa cắt dọc. Hoa lưỡng tính có cả nhị và nhuỵ. Hai hoa đơn tính: hoa đực chỉ có nhị, hoa cái chỉ có nhuỵ.', 'Three flowers cut lengthwise. A bisexual flower has both stamens and a pistil. Two unisexual flowers: the male flower has only stamens, the female flower only a pistil.'),
-              text: q('Hoa hồng có cả nhị và nhuỵ: **hoa lưỡng tính**. Hoa bí, hoa mướp chỉ có nhị hoặc nhuỵ: **hoa đơn tính**.', 'A rose has both stamens and a pistil: a **bisexual flower**. Pumpkin and luffa flowers have one or the other: **unisexual flowers**.') },
+              text: q('Hoa hồng có cả nhị và nhuỵ là **hoa lưỡng tính**. Hoa bí, hoa mướp chỉ có nhị hoặc nhuỵ là **hoa đơn tính**.', 'A rose has both stamens and a pistil: a **bisexual flower**. Pumpkin and luffa flowers have one or the other: **unisexual flowers**.') },
             { svg: picPollinate, alt: q('Con ong bay từ hoa bên trái sang hoa bên phải, chân dính hạt phấn vàng. Đường chấm chỉ đường bay. Hạt phấn rơi lên đầu nhuỵ của hoa bên phải.', 'A bee flies from the left flower to the right one with yellow pollen on its legs. A dotted line shows its path. Pollen lands on the stigma of the right flower.'),
               text: q('Ong hút mật, mang hạt phấn đến đầu nhuỵ. **Thụ phấn** nhờ gió, côn trùng hoặc con người.', 'Bees visit for nectar and carry pollen to a stigma. **Pollination** happens by wind, insects or people.') },
             { svg: picFertilise, alt: q('Bên trái: hạt phấn trên đầu nhuỵ nảy mầm thành ống phấn chạy dọc vòi nhuỵ xuống noãn trong bầu nhuỵ. Bên phải: giao tử đực cộng giao tử cái thành hợp tử.', 'Left: a pollen grain on the stigma grows a pollen tube down the style to an ovule in the ovary. Right: a male gamete plus a female gamete make a zygote.'),
-              text: q('Hạt phấn nảy mầm thành ống phấn, đưa giao tử đực xuống noãn, kết hợp giao tử cái thành hợp tử: **thụ tinh**.', 'The pollen grain grows a tube that takes the male gamete to the ovule; it joins the female gamete to make a zygote: **fertilisation**.') },
+              text: q('Hạt phấn mọc ống phấn đưa giao tử đực xuống noãn, kết hợp giao tử cái thành hợp tử, đó là **thụ tinh**.', 'The pollen grain grows a tube that takes the male gamete to the ovule; it joins the female gamete to make a zygote: **fertilisation**.') },
             { svg: picFruit, alt: q('Bên trái: cánh hoa đã rụng, bầu nhuỵ còn lại có 3 noãn. Mũi tên sang phải: quả cắt đôi có 3 hạt, mỗi hạt có phôi.', 'Left: the petals have fallen; the ovary with 3 ovules remains. An arrow to the right: a fruit cut open with 3 seeds, each with an embryo.'),
               text: q('Hợp tử phát triển thành phôi nằm trong hạt. Mỗi noãn được thụ tinh thành một hạt; bầu nhuỵ thành quả.', 'The zygote grows into an embryo inside a seed. Each fertilised ovule becomes one seed; the ovary becomes the fruit.') },
             { svg: picSexual, alt: q('Cây cúc mẹ hoa vàng và cây cúc bố hoa tím ở trên. Mũi tên và hình gieo hạt chỉ xuống ba cây con, mỗi cây có cả hoa vàng và hoa tím, mỗi cây một khác.', 'A mother chrysanthemum with yellow flowers and a father with purple flowers at the top. An arrow and a seed icon point down to three young plants, each with both yellow and purple flowers, each one different.'),
-              text: q('Giao tử đực kết hợp giao tử cái tạo hợp tử, con mang đặc điểm của cả bố và mẹ: **sinh sản hữu tính**.', 'A male and a female gamete join into a zygote; the young carry traits of both parents: **sexual reproduction**.') }
+              text: q('Giao tử đực kết hợp giao tử cái tạo hợp tử, con mang đặc điểm bố mẹ, đó là **sinh sản hữu tính**.', 'A male and a female gamete join into a zygote; the young carry traits of both parents: **sexual reproduction**.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Hoa chỉ để làm đẹp.”** Hoa là cơ quan sinh sản của cây. Màu sắc, hương thơm thu hút ong bướm đến thụ phấn. Không có hoa, cây có hoa không tạo được quả và hạt.',
             '**“Flowers are just for show.”** A flower is the plant\'s reproductive organ. Its colour and scent bring bees and butterflies to pollinate it. Without flowers, flowering plants make no fruit or seeds.') },
@@ -532,7 +532,7 @@
             explain: q('Noãn thành hạt, bầu nhuỵ thành quả. Đếm hạt là biết số noãn đã được thụ tinh.', 'Ovules become seeds and the ovary becomes the fruit. Count the seeds to know how many ovules were fertilised.') } },
           { type: 'chain', title: q('Sinh sản hữu tính ở động vật', 'Sexual reproduction in animals'), items: [
             { svg: picFishEggs, alt: q('Dưới nước có cá chép cái, cá chép đực và một đám 12 trứng nhỏ bám trên rong. Trứng thụ tinh ngay trong nước.', 'Under water: a female carp, a male carp and a cluster of 12 small eggs stuck to water weed. The eggs are fertilised in the water.'),
-              text: q('Cá chép, ếch đẻ trứng vào nước. Tinh trùng gặp trứng ở ngoài cơ thể con cái: **thụ tinh ngoài**.', 'Carp and frogs lay eggs in water. Sperm meet the eggs outside the female\'s body: **external fertilisation**.') },
+              text: q('Cá chép, ếch đẻ trứng vào nước. Tinh trùng gặp trứng ngoài cơ thể con cái, gọi là **thụ tinh ngoài**.', 'Carp and frogs lay eggs in water. Sperm meet the eggs outside the female\'s body: **external fertilisation**.') },
             { svg: picHenRabbit, alt: q('Bên trái: gà mái, quả trứng và gà con vừa nở. Bên phải: thỏ mẹ và 3 thỏ con.', 'Left: a hen, an egg and a newly hatched chick. Right: a mother rabbit and 3 baby rabbits.'),
               text: q('Gà, thỏ **thụ tinh trong**. Gà đẻ trứng rồi ấp, phôi lớn trong trứng. Phôi thỏ lớn trong bụng mẹ, thỏ đẻ con.', 'Hens and rabbits use **internal fertilisation**. A hen lays and sits on eggs; the embryo grows in the egg. A rabbit embryo grows inside the mother, who gives birth.') }
           ] },
@@ -543,7 +543,7 @@
               text: q('Thanh long thường ra hoa vào mùa hè. Thắp đèn ban đêm vào mùa đông, cây ra hoa trái vụ.', 'Dragon fruit usually flowers in summer. With lamps lit at night in winter, it flowers out of season.') },
             { svg: picHelp, alt: q('Bên trái: chiếc chổi lông chấm hạt phấn lên đầu nhuỵ. Bên phải: hai con ong bay quanh hai bông hoa.', 'Left: a small brush dabs pollen onto a stigma. Right: two bees fly round two flowers.'),
               text: q('Người ta thụ phấn nhân tạo và bảo vệ ong, giúp hoa được thụ phấn nhiều, cây đậu nhiều quả, hạt.', 'People pollinate flowers by hand and protect bees, so more flowers are pollinated and plants set more fruit and seeds.') },
-            { svg: picSeedless, alt: q('Hai nửa quả dưa hấu. Bên trái có 8 hạt đen: hoa đã được thụ tinh. Bên phải không có hạt: hoa không được thụ tinh.', 'Two halves of a watermelon. Left: 8 black seeds, the flower was fertilised. Right: no seeds, the flower was not fertilised.'),
+            { svg: picSeedless, alt: q('Hai nửa quả dưa hấu. Bên trái có 8 hạt đen vì hoa đã thụ tinh. Bên phải không có hạt vì hoa không thụ tinh.', 'Two halves of a watermelon. Left: 8 black seeds, the flower was fertilised. Right: no seeds, the flower was not fertilised.'),
               text: q('Ngăn hoa thụ phấn rồi kích thích bầu nhuỵ lớn lên, ta được **quả không hạt** như nho, dưa hấu không hạt.', 'Stop the flower being pollinated and make the ovary grow anyway, and you get **seedless fruit** such as seedless grapes and watermelons.') }
           ] },
           { type: 'callout', kind: 'model', text: q('Trong máy nhân giống, **màu** hoa, quả chỉ là **mô hình** cho “đặc điểm”. Cây thật có rất nhiều đặc điểm khác. Mốc 15 °C lấy từ SGK; hai mức 12 °C và 22 °C chỉ là ví dụ.',
@@ -559,9 +559,9 @@
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picAsexual, alt: q('Cây mẹ hoa vàng và ba cây con giâm cành đều hoa vàng.', 'A yellow-flowered mother and three cuttings, all yellow-flowered.'),
-            text: q('Vô tính: không kết hợp giao tử, con giống hệt mẹ.', 'Asexual: no gametes join; young are identical to the mother.') },
+            text: q('Sinh sản vô tính: không kết hợp giao tử, con giống hệt mẹ.', 'Asexual: no gametes join; young are identical to the mother.') },
           { svg: picVeg, alt: q('Khoai lang, khoai tây, lá bỏng mọc thành cây mới.', 'Sweet potato, potato and kalanchoe leaf growing new plants.'),
-            text: q('Cây mọc từ rễ, thân, lá: sinh sản sinh dưỡng.', 'New plants from roots, stems, leaves: vegetative reproduction.') },
+            text: q('Cây mới mọc từ rễ, thân, lá là sinh sản sinh dưỡng.', 'New plants from roots, stems, leaves: vegetative reproduction.') },
           { svg: picHydra, alt: q('Thuỷ tức nảy chồi.', 'A hydra budding.'),
             text: q('Động vật vô tính: nảy chồi, phân mảnh, trinh sản.', 'Asexual animals: budding, fragmentation, parthenogenesis.') },
           { svg: picSexual, alt: q('Cây mẹ hoa vàng, cây bố hoa tím, ba cây con có cả hai màu.', 'Yellow mother, purple father, three young plants with both colours.'),
@@ -572,7 +572,7 @@
             text: q('Con người điều khiển sinh sản: thắp đèn, thụ phấn, bảo vệ ong.', 'People control reproduction: lamps, hand pollination, protecting bees.') }
         ],
         links: [
-          { lesson: 'b7-growth', note: q('Hợp tử phân chia, lớn lên thành phôi rồi thành cơ thể mới: đó là sinh trưởng và phát triển. Cây con giâm, chiết cũng sinh trưởng nhờ mô phân sinh.', 'A zygote divides and grows into an embryo and then a new individual: that is growth and development. Young plants from cuttings and layering also grow thanks to their meristems.') }
+          { lesson: 'b7-growth', note: q('Hợp tử phân chia, lớn lên thành phôi rồi thành cơ thể mới, đó là sinh trưởng và phát triển. Cây con giâm, chiết cũng lớn lên nhờ mô phân sinh.', 'A zygote divides and grows into an embryo and then a new individual: that is growth and development. Young plants from cuttings and layering also grow thanks to their meristems.') }
         ]
       },
 
@@ -589,22 +589,22 @@
               { text: q('Giâm cành sắn thành cây mới', 'A cassava cutting grows into a new plant'), bucket: 'asexual',
                 feedback: q('Cây mới mọc từ một đoạn thân của cây mẹ, không có giao tử kết hợp.', 'The new plant grows from a piece of the mother\'s stem; no gametes join.') },
               { text: q('Thuỷ tức mọc chồi rồi chồi tách ra', 'A hydra grows a bud that breaks off'), bucket: 'asexual',
-                feedback: q('Nảy chồi: con mới mọc ra từ cơ thể mẹ.', 'Budding: the young grows out of the mother\'s body.') },
+                feedback: q('Nảy chồi là khi con mới mọc ra từ cơ thể mẹ.', 'Budding: the young grows out of the mother\'s body.') },
               { text: q('Nuôi cấy mô tạo hàng nghìn cây lan', 'Tissue culture makes thousands of orchids'), bucket: 'asexual',
                 feedback: q('Cây con tạo từ mô của cây mẹ, giống hệt mẹ.', 'The young plants come from the mother\'s tissue and are identical to her.') },
               { text: q('Ong đực nở từ trứng không thụ tinh', 'A drone hatches from an unfertilised egg'), bucket: 'asexual',
-                feedback: q('Trứng không thụ tinh mà vẫn phát triển thành con: trinh sản, một kiểu vô tính.', 'An egg develops without fertilisation: parthenogenesis, a kind of asexual reproduction.') },
+                feedback: q('Trứng không thụ tinh mà vẫn phát triển thành con là trinh sản, một kiểu sinh sản vô tính.', 'An egg develops without fertilisation: parthenogenesis, a kind of asexual reproduction.') },
               { text: q('Gieo hạt lúa thành cây lúa con', 'Rice seeds grow into rice seedlings'), bucket: 'sexual',
                 feedback: q('Hạt có từ thụ phấn và thụ tinh ở hoa lúa.', 'The seed comes from pollination and fertilisation in the rice flower.') },
               { text: q('Trứng cá chép thụ tinh trong nước nở thành cá con', 'Carp eggs fertilised in water hatch into fry'), bucket: 'sexual',
-                feedback: q('Trứng kết hợp với tinh trùng: thụ tinh ngoài, là sinh sản hữu tính.', 'The eggs join with sperm: external fertilisation, which is sexual reproduction.') },
+                feedback: q('Trứng kết hợp với tinh trùng theo kiểu thụ tinh ngoài, nên là sinh sản hữu tính.', 'The eggs join with sperm: external fertilisation, which is sexual reproduction.') },
               { text: q('Gà con nở từ trứng đã thụ tinh', 'A chick hatches from a fertilised egg'), bucket: 'sexual',
                 feedback: q('Có giao tử đực kết hợp giao tử cái tạo hợp tử, nên là hữu tính.', 'A male and a female gamete joined into a zygote, so it is sexual.') }
             ],
-            explain: q('Hỏi một câu: có giao tử đực kết hợp giao tử cái không? Có là hữu tính, không là vô tính.', 'Ask one question: did a male gamete join a female gamete? Yes means sexual; no means asexual.') },
+            explain: q('Con chỉ cần hỏi: có giao tử đực kết hợp giao tử cái không? Có là hữu tính, không là vô tính.', 'Ask one question: did a male gamete join a female gamete? Yes means sexual; no means asexual.') },
 
           { id: 'p-cutting-colour', type: 'mcq', kind: 'find-error',
-            prompt: q('Nam nói: “Cây con giâm từ cành hoa hồng đỏ có thể ra hoa trắng, vì nó là một cây mới.” Nam sai ở đâu?', 'Nam says: “A cutting from a red rose may have white flowers, because it is a new plant.” Where is Nam wrong?'),
+            prompt: q('Nam nói: “Cây con giâm từ cành hoa hồng đỏ có thể ra hoa trắng, vì đó là một cây mới.” Nam sai ở đâu?', 'Nam says: “A cutting from a red rose may have white flowers, because it is a new plant.” Where is Nam wrong?'),
             options: [
               { text: q('Giâm cành là vô tính, con giống hệt mẹ', 'A cutting is asexual: identical to the mother'), correct: true,
                 feedback: q('Cây giâm mọc từ một phần cây mẹ, không có giao tử kết hợp, nên vẫn ra hoa đỏ.', 'A cutting grows from part of the mother with no gametes joining, so it still has red flowers.') },
@@ -615,27 +615,27 @@
               { text: q('Cây giâm sẽ ra hoa màu hồng nhạt', 'The cutting will have pale pink flowers'),
                 feedback: q('Không có lí do gì để hoa nhạt đi. Cây giâm mang đúng đặc điểm của cây mẹ hoa đỏ.', 'There is no reason for paler flowers. The cutting has exactly the traits of its red-flowered mother.') }
             ],
-            explain: q('Sinh sản vô tính giữ nguyên đặc điểm của cây mẹ, nên nhà vườn dùng nó để giữ giống tốt.', 'Asexual reproduction keeps the mother\'s traits, which is why growers use it to keep good varieties.') },
+            explain: q('Sinh sản vô tính giữ nguyên đặc điểm của cây mẹ, nên nhà vườn dùng cách này để giữ giống tốt.', 'Asexual reproduction keeps the mother\'s traits, which is why growers use it to keep good varieties.') },
 
           { id: 'p-animal-asexual', type: 'mcq', kind: 'find-error',
             prompt: q('Hà nói: “Động vật nào cũng cần cả bố và mẹ mới sinh ra con.” Ví dụ nào cho thấy Hà sai?', 'Ha says: “Every animal needs a father and a mother to have young.” Which example shows Ha is wrong?'),
             options: [
               { text: q('Sao biển đứt ra, mỗi mảnh thành một con', 'A broken starfish: each piece becomes one'), correct: true,
-                feedback: q('Phân mảnh là sinh sản vô tính: chỉ một con mẹ, không có giao tử kết hợp.', 'Fragmentation is asexual: one parent, no gametes joining.') },
+                feedback: q('Phân mảnh là sinh sản vô tính, chỉ từ một cơ thể mẹ, không có giao tử kết hợp.', 'Fragmentation is asexual: one parent, no gametes joining.') },
               { text: q('Gà mái đẻ trứng rồi ấp nở ra gà con', 'A hen lays eggs and hatches chicks'),
                 feedback: q('Gà con nở từ trứng đã thụ tinh, có cả gà trống và gà mái. Ví dụ này đúng với lời Hà.', 'The chicks hatch from fertilised eggs, so a cock and a hen were both involved. This fits what Ha said.') },
               { text: q('Thỏ mẹ mang thai rồi đẻ ra thỏ con', 'A mother rabbit carries and gives birth'),
-                feedback: q('Thỏ thụ tinh trong, có cả bố và mẹ. Ví dụ này không chống lại lời Hà.', 'Rabbits use internal fertilisation with two parents. This does not disprove Ha.') },
+                feedback: q('Thỏ thụ tinh trong, có cả bố và mẹ. Ví dụ này vẫn khớp với lời Hà.', 'Rabbits use internal fertilisation with two parents. This does not disprove Ha.') },
               { text: q('Cá chép đẻ trứng thụ tinh trong nước', 'Carp eggs are fertilised in water'),
                 feedback: q('Trứng cá chép gặp tinh trùng của cá đực mới phát triển, vẫn cần cả bố và mẹ.', 'Carp eggs develop only after meeting the male\'s sperm, so two parents are still needed.') }
             ],
-            explain: q('Nảy chồi, phân mảnh, trinh sản là sinh sản vô tính ở động vật: con sinh ra chỉ từ một cơ thể mẹ.', 'Budding, fragmentation and parthenogenesis are asexual reproduction in animals: the young come from one parent only.') },
+            explain: q('Nảy chồi, phân mảnh, trinh sản là sinh sản vô tính ở động vật, con sinh ra chỉ từ một cơ thể mẹ.', 'Budding, fragmentation and parthenogenesis are asexual reproduction in animals: the young come from one parent only.') },
 
           { id: 'p-no-bees', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu một vườn nhãn không còn ong, bướm đến thăm hoa thì sao?', 'What if no bees or butterflies visited a longan orchard any more?'),
             options: [
               { text: q('Ít hoa được thụ phấn nên ít quả hơn', 'Fewer flowers get pollinated, so less fruit'), correct: true,
-                feedback: q('Côn trùng mang hạt phấn đến đầu nhuỵ. Thiếu chúng, nhiều hoa không thụ phấn, không thụ tinh, nên không đậu quả.', 'Insects carry pollen to the stigmas. Without them many flowers are not pollinated or fertilised, so they set no fruit.') },
+                feedback: q('Côn trùng mang hạt phấn đến đầu nhuỵ. Thiếu ong bướm, nhiều hoa không thụ phấn và thụ tinh được, nên không đậu quả.', 'Insects carry pollen to the stigmas. Without them many flowers are not pollinated or fertilised, so they set no fruit.') },
               { text: q('Nhiều quả hơn vì hoa không bị ong làm hỏng', 'More fruit, as bees no longer damage flowers'),
                 feedback: q('Ong không làm hỏng hoa mà giúp hoa thụ phấn. Mất ong, năng suất giảm chứ không tăng.', 'Bees do not damage flowers; they pollinate them. Losing bees lowers the harvest.') },
               { text: q('Không ảnh hưởng, hoa vẫn tự thành quả', 'No change: flowers become fruit anyway'),
@@ -654,7 +654,7 @@
               { text: q('Hình thành quả và hạt', 'Fruit and seeds form') }
             ],
             wrongFeedback: q('Phải có giao tử trước. Hạt phấn phải đến đầu nhuỵ thì mới mọc ống phấn đi thụ tinh. Có hợp tử rồi mới có hạt và quả.', 'Gametes come first. Pollen must reach the stigma before a tube can grow down for fertilisation. Seeds and fruit come only after the zygote.'),
-            explain: q('Tạo giao tử, thụ phấn, thụ tinh, hình thành quả và hạt: mỗi bước cần bước trước.', 'Gametes, pollination, fertilisation, fruit and seeds: each step needs the one before.') },
+            explain: q('Tạo giao tử, thụ phấn, thụ tinh rồi hình thành quả và hạt, mỗi bước đều cần bước trước.', 'Gametes, pollination, fertilisation, fruit and seeds: each step needs the one before.') },
 
           { id: 'p-fruit-from', type: 'mcq', kind: 'explain',
             prompt: q('Sau khi thụ tinh, quả do bộ phận nào của hoa phát triển thành?', 'After fertilisation, which part of the flower grows into the fruit?'),
@@ -755,7 +755,7 @@
               { text: q('Có, cá đẻ quanh năm như nhau', 'Yes, carp spawn the same all year'),
                 feedback: q('Nhiệt độ ảnh hưởng đến sinh sản. Nước quá lạnh làm cá chép không đẻ.', 'Temperature affects reproduction. Water that is too cold stops carp spawning.') },
               { text: q('Có, nước lạnh làm cá đẻ nhiều hơn', 'Yes, cold water makes them spawn more'),
-                feedback: q('Ngược lại: nhiệt độ quá thấp làm giảm việc sinh trứng, cá chép cần nước trên 15 °C.', 'The opposite: too low a temperature reduces egg production; carp need water above 15 °C.') }
+                feedback: q('Ngược lại, nhiệt độ quá thấp làm cá khó đẻ trứng; cá chép cần nước trên 15 °C.', 'The opposite: too low a temperature reduces egg production; carp need water above 15 °C.') }
             ],
             explain: q('Nhiệt độ, ánh sáng, độ ẩm, thức ăn đều ảnh hưởng đến sinh sản. Nắm được điều đó, người nuôi chủ động cho vật nuôi sinh sản đúng lúc.', 'Temperature, light, humidity and food all affect reproduction. Knowing this, farmers can get their animals to breed at the right time.') },
 
@@ -783,7 +783,7 @@
           { id: 'sexual', front: q('Sinh sản hữu tính là gì? Vì sao con không giống hệt mẹ?', 'What is sexual reproduction? Why are the young not identical to the mother?'),
             back: q('Giao tử đực kết hợp giao tử cái tạo hợp tử, hợp tử phát triển thành cơ thể mới. Con mang đặc điểm của cả bố và mẹ.', 'A male and a female gamete join into a zygote, which grows into a new individual. The young carry traits of both parents.') },
           { id: 'seed-myth', front: q('Có phải cây nào cũng mọc từ hạt?', 'Does every plant grow from a seed?'),
-            back: q('Không. Khoai lang mọc từ rễ, khoai tây từ thân, lá bỏng từ lá: đó là sinh sản sinh dưỡng.', 'No. Sweet potatoes grow from roots, potatoes from stems, kalanchoe from leaves: vegetative reproduction.'),
+            back: q('Không. Khoai lang mọc từ rễ, khoai tây từ thân, lá bỏng từ lá — đó là sinh sản sinh dưỡng.', 'No. Sweet potatoes grow from roots, potatoes from stems, kalanchoe from leaves: vegetative reproduction.'),
             figure: { svg: picVeg, alt: q('Khoai lang, khoai tây, lá bỏng mọc cây mới.', 'Sweet potato, potato and kalanchoe making new plants.') } },
           { id: 'methods', front: q('Kể bốn cách nhân giống vô tính con người hay dùng.', 'Name four ways people propagate plants asexually.'),
             back: q('Giâm cành, chiết cành, ghép, nuôi cấy tế bào và mô. Cây con đều giữ đặc điểm của cây mẹ.', 'Cuttings, air layering, grafting, and cell and tissue culture. The young plants all keep the mother\'s traits.') },
@@ -793,13 +793,13 @@
             back: q('Hoa là cơ quan sinh sản. Nhị chứa hạt phấn, nhuỵ có bầu nhuỵ chứa noãn.', 'A flower is the reproductive organ. Stamens hold pollen; the pistil\'s ovary holds ovules.'),
             figure: { svg: picFlower, alt: q('Hoa cắt dọc có ghi tên các bộ phận.', 'A labelled flower cut lengthwise.') } },
           { id: 'pollination-fertilisation', front: q('Thụ phấn khác thụ tinh thế nào?', 'How is pollination different from fertilisation?'),
-            back: q('Thụ phấn: hạt phấn đến đầu nhuỵ. Thụ tinh: giao tử đực kết hợp giao tử cái trong noãn, tạo hợp tử.', 'Pollination: pollen reaches the stigma. Fertilisation: the male gamete joins the female gamete in the ovule, making a zygote.') },
+            back: q('Thụ phấn là hạt phấn đến đầu nhuỵ. Thụ tinh là giao tử đực kết hợp giao tử cái trong noãn, tạo hợp tử.', 'Pollination: pollen reaches the stigma. Fertilisation: the male gamete joins the female gamete in the ovule, making a zygote.') },
           { id: 'fruit-seed', front: q('Quả và hạt do bộ phận nào của hoa tạo thành?', 'Which flower parts become the fruit and the seeds?'),
             back: q('Noãn được thụ tinh thành hạt (có phôi bên trong). Bầu nhuỵ lớn lên thành quả.', 'Fertilised ovules become seeds (with an embryo inside). The ovary grows into the fruit.') },
           { id: 'control', front: q('Con người điều khiển sinh sản ở cây trồng bằng những cách nào?', 'How do people control reproduction in crops?'),
             back: q('Thắp đèn cho cây ra hoa trái vụ, thụ phấn nhân tạo, bảo vệ côn trùng thụ phấn, tạo quả không hạt.', 'Lamps for out-of-season flowering, hand pollination, protecting pollinating insects, making seedless fruit.') },
           { id: 'to-growth', front: q('Sau khi thụ tinh, hợp tử trở thành cơ thể mới như thế nào?', 'After fertilisation, how does a zygote become a new individual?'),
-            back: q('Hợp tử phân chia, lớn lên thành phôi, rồi phát triển thành cơ thể mới: đó là sinh trưởng và phát triển.', 'The zygote divides and grows into an embryo, then develops into a new individual: growth and development.') }
+            back: q('Hợp tử phân chia, lớn lên thành phôi rồi phát triển thành cơ thể mới — đó là sinh trưởng và phát triển.', 'The zygote divides and grows into an embryo, then develops into a new individual: growth and development.') }
         ]
       }
     }

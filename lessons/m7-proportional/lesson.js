@@ -330,7 +330,7 @@
           { text: { vi: '6 ngày, vì bức tường vẫn như cũ.', en: '6 days, because the wall is the same.' } }
         ],
         answer: 1,
-        reveal: { vi: 'Đúng là 3 ngày. Bức tường cần 4 × 6 = 24 "ngày công". Có 8 người thì 8 × 3 = 24, nên chỉ mất 3 ngày. Số người gấp 2 thì số ngày giảm 2 lần. Đó là hai **đại lượng tỉ lệ nghịch**. Còn số vở mua và số tiền trả thì cùng gấp 2: đó là **tỉ lệ thuận**. Hôm nay con học cách nhận ra hai kiểu này.', en: 'It is 3 days. The wall needs 4 × 6 = 24 "person-days". With 8 people, 8 × 3 = 24, so 3 days. Twice the people means half the days: the two quantities are **inversely proportional**. Notebooks bought and money paid double together: that is **direct proportion**. Today you learn to tell the two apart.' }
+        reveal: { vi: 'Đúng là 3 ngày. Bức tường cần 4 × 6 = 24 "ngày công". Có 8 người thì 8 × 3 = 24, nên chỉ mất 3 ngày. Số người gấp 2 thì số ngày giảm 2 lần, đó là hai **đại lượng tỉ lệ nghịch**. Còn số vở mua và số tiền trả thì cùng gấp 2, đó là **tỉ lệ thuận**. Hôm nay con học cách nhận ra hai kiểu này.', en: 'It is 3 days. The wall needs 4 × 6 = 24 "person-days". With 8 people, 8 × 3 = 24, so 3 days. Twice the people means half the days: the two quantities are **inversely proportional**. Notebooks bought and money paid double together: that is **direct proportion**. Today you learn to tell the two apart.' }
       },
 
       /* 2 ---------------------------------------------------------------- */
@@ -363,7 +363,7 @@
             prompt: { vi: 'y tỉ lệ thuận với x. Khi x = 4 thì y = 10. Hệ số tỉ lệ a trong y = ax là bao nhiêu?', en: 'y is directly proportional to x. When x = 4, y = 10. What is the constant a in y = ax?' },
             options: [
               { text: { vi: 'a = 2,5', en: 'a = 2.5' }, correct: true, feedback: { vi: 'Từ y = ax suy ra a = y/x = 10/4 = 2,5. Thử lại: 2,5 · 4 = 10.', en: 'From y = ax, a = y/x = 10/4 = 2.5. Check: 2.5 · 4 = 10.' } },
-              { text: { vi: 'a = 0,4', en: 'a = 0.4' }, feedback: { vi: 'Con lấy x chia y: 4/10 = 0,4. Đó là hệ số khi đổi vai, tức x = 0,4y. Trong y = ax thì a = y/x.', en: 'You divided x by y: 4/10 = 0.4. That is the constant with the roles swapped, x = 0.4y. In y = ax, a = y/x.' } },
+              { text: { vi: 'a = 0,4', en: 'a = 0.4' }, feedback: { vi: 'Con đang lấy x chia y là 4/10 = 0,4. Đó là hệ số khi đổi vai, tức x = 0,4y. Trong y = ax thì a = y/x.', en: 'You divided x by y: 4/10 = 0.4. That is the constant with the roles swapped, x = 0.4y. In y = ax, a = y/x.' } },
               { text: { vi: 'a = 40', en: 'a = 40' }, feedback: { vi: 'Con nhân 4 · 10. Nhưng a phải thoả 10 = a · 4, nên a = 10 : 4, không phải 10 · 4.', en: 'You multiplied 4 · 10. But a must satisfy 10 = a · 4, so a = 10 : 4, not 10 · 4.' } }
             ],
             explain: { vi: 'Hệ số tỉ lệ thuận của y theo x là a = y/x. Nếu đổi vai thì hệ số của x theo y là nghịch đảo 1/a.', en: 'The constant of y with respect to x is a = y/x. With the roles swapped, the constant of x with respect to y is the reciprocal 1/a.' } } },
@@ -377,8 +377,8 @@
             { svg: picInvDef, alt: { vi: 'y = a/x với a ≠ 0, hay x · y = a. Mũi tên xuống: x = a/y, vẫn hệ số a. Ví dụ y = 12/x thì xy = 12.', en: 'y = a/x with a ≠ 0, or x · y = a. Arrow down: x = a/y, still constant a. Example: y = 12/x means xy = 12.' },
               text: { vi: 'Khi **y = a/x** (a ≠ 0), y **tỉ lệ nghịch** với x theo hệ số a. Đổi vai, hệ số vẫn là a.', en: 'When **y = a/x** (a ≠ 0), y is **inversely proportional** to x with constant a. Swap the roles and the constant is still a.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Hai đại lượng cùng tăng là tỉ lệ thuận."** Sai. Tuổi và chiều cao cùng tăng, nhưng 14 tuổi không cao gấp đôi lúc 7 tuổi. Phải kiểm y/x có luôn bằng nhau không.', en: '**"Two quantities that grow together are directly proportional."** Wrong. Age and height both grow, but at 14 you are not twice as tall as at 7. Check whether y/x always stays the same.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Một đại lượng tăng, đại lượng kia giảm là tỉ lệ nghịch."** Sai. Một cuốn sách 10 trang: đọc x trang thì còn y = 10 − x trang. Nhưng 1 · 9 = 9, 2 · 8 = 16: tích không giữ nguyên.', en: '**"One goes up while the other goes down, so it is inverse proportion."** Wrong. A 10-page book: read x pages and y = 10 - x are left. But 1 · 9 = 9 and 2 · 8 = 16: the product does not stay the same.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Hai đại lượng cùng tăng là tỉ lệ thuận."** Sai. Tuổi và chiều cao cùng tăng, nhưng 14 tuổi không cao gấp đôi lúc 7 tuổi. Con phải kiểm tra xem y/x có luôn bằng nhau không.', en: '**"Two quantities that grow together are directly proportional."** Wrong. Age and height both grow, but at 14 you are not twice as tall as at 7. Check whether y/x always stays the same.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Một đại lượng tăng, đại lượng kia giảm là tỉ lệ nghịch."** Sai. Với cuốn sách 10 trang, đọc x trang thì còn y = 10 − x trang. Nhưng 1 · 9 = 9 còn 2 · 8 = 16, tích không giữ nguyên.', en: '**"One goes up while the other goes down, so it is inverse proportion."** Wrong. A 10-page book: read x pages and y = 10 - x are left. But 1 · 9 = 9 and 2 · 8 = 16: the product does not stay the same.' } },
           { type: 'check', question: { id: 'c-neither', type: 'mcq',
             figure: { svg: figNeither, alt: { vi: 'Bảng: x = 1, 2, 3, 4; y = 9, 8, 7, 6. Mũi tên xanh: x tăng. Mũi tên đỏ: y giảm.', en: 'Table: x = 1, 2, 3, 4; y = 9, 8, 7, 6. Green arrow: x goes up. Red arrow: y goes down.' } },
             prompt: { vi: 'Nhìn bảng, x và y là hai đại lượng tỉ lệ thuận, tỉ lệ nghịch, hay không phải cả hai?', en: 'From the table, are x and y directly proportional, inversely proportional, or neither?' },
@@ -387,7 +387,7 @@
               { text: { vi: 'Tỉ lệ nghịch', en: 'Inversely proportional' }, feedback: { vi: 'Con chỉ nhìn "x tăng, y giảm". Tỉ lệ nghịch đòi hỏi tích x · y không đổi, mà ở đây 1 · 9 = 9 còn 2 · 8 = 16.', en: 'You only saw "x up, y down". Inverse proportion needs x · y to stay the same, but 1 · 9 = 9 while 2 · 8 = 16.' } },
               { text: { vi: 'Tỉ lệ thuận', en: 'Directly proportional' }, feedback: { vi: 'Tỉ lệ thuận thì x gấp 2 thì y cũng gấp 2. Ở đây x từ 1 lên 2 mà y lại giảm từ 9 xuống 8.', en: 'In direct proportion, doubling x doubles y. Here x goes from 1 to 2 but y drops from 9 to 8.' } }
             ],
-            explain: { vi: 'Muốn biết kiểu nào, con tính từng cột: y/x không đổi là thuận, x · y không đổi là nghịch. Không cái nào không đổi thì không phải cả hai.', en: 'To decide, compute each column: constant y/x means direct, constant x · y means inverse. If neither stays the same, it is neither.' } } },
+            explain: { vi: 'Muốn biết kiểu nào, con tính từng cột: y/x không đổi là tỉ lệ thuận, x · y không đổi là tỉ lệ nghịch. Cả hai đều đổi thì không phải cả hai.', en: 'To decide, compute each column: constant y/x means direct, constant x · y means inverse. If neither stays the same, it is neither.' } } },
           { type: 'chain', title: { vi: 'Giải toán: biết ba số, tìm số thứ tư', en: 'Solving problems: know three numbers, find the fourth' }, items: [
             { svg: picSolveDir, alt: { vi: 'Bảng x = 5, 8; y = 30, ?. Tỉ lệ thức 30/5 = y/8 với hai đường nhân chéo. Ra 5 · y = 30 · 8, y = 48.', en: 'Table x = 5, 8; y = 30, ?. The proportion 30/5 = y/8 with two cross-multiplying lines. So 5 · y = 30 · 8, y = 48.' },
               text: { vi: 'Thuận: 5 quyển giá 30 nghìn, 8 quyển giá y nghìn. y/x không đổi nên 30/5 = y/8, nhân chéo ra y = 48.', en: 'Direct: 5 books cost 30 thousand, 8 books cost y. Since y/x is constant, 30/5 = y/8; cross-multiply to get y = 48.' } },
@@ -403,9 +403,9 @@
           { type: 'check', question: { id: 'c-speed', type: 'mcq',
             prompt: { vi: 'Một xe đi một quãng đường với vận tốc 40 km/h hết 3 giờ. Trên cùng quãng đường đó, đi với vận tốc 60 km/h thì hết bao lâu?', en: 'A car covers a road at 40 km/h in 3 hours. On the same road at 60 km/h, how long does it take?' },
             options: [
-              { text: { vi: '2 giờ', en: '2 hours' }, correct: true, feedback: { vi: 'Cùng quãng đường thì vận tốc và thời gian tỉ lệ nghịch: 40 · 3 = 60 · t, nên t = 120 : 60 = 2 giờ.', en: 'On the same road, speed and time are inversely proportional: 40 · 3 = 60 · t, so t = 120 : 60 = 2 hours.' } },
+              { text: { vi: '2 giờ', en: '2 hours' }, correct: true, feedback: { vi: 'Cùng quãng đường thì vận tốc và thời gian tỉ lệ nghịch, nên 40 · 3 = 60 · t, suy ra t = 120 : 60 = 2 giờ.', en: 'On the same road, speed and time are inversely proportional: 40 · 3 = 60 · t, so t = 120 : 60 = 2 hours.' } },
               { text: { vi: '4,5 giờ', en: '4.5 hours' }, feedback: { vi: 'Con dùng cách tính tỉ lệ thuận: 3 · 60/40 = 4,5. Nhưng đi nhanh hơn thì phải tới sớm hơn, không thể lâu hơn.', en: 'You used the direct rule: 3 · 60/40 = 4.5. But going faster must get you there sooner, not later.' } },
-              { text: { vi: '1 giờ', en: '1 hour' }, feedback: { vi: 'Con thấy vận tốc tăng 20 nên bớt thời gian theo kiểu trừ. Tỉ lệ nghịch đi theo phép nhân: 40 · 3 = 60 · t.', en: 'You saw the speed rise by 20 and took time away by subtracting. Inverse proportion works by multiplying: 40 · 3 = 60 · t.' } }
+              { text: { vi: '1 giờ', en: '1 hour' }, feedback: { vi: 'Con thấy vận tốc tăng 20 nên bớt thời gian bằng phép trừ. Tỉ lệ nghịch đi theo phép nhân, nên 40 · 3 = 60 · t.', en: 'You saw the speed rise by 20 and took time away by subtracting. Inverse proportion works by multiplying: 40 · 3 = 60 · t.' } }
             ],
             explain: { vi: 'Trên cùng một quãng đường s, vận tốc và thời gian tỉ lệ nghịch với hệ số s: v · t = s.', en: 'On the same distance s, speed and time are inversely proportional with constant s: v · t = s.' } } }
         ]
@@ -429,7 +429,7 @@
             text: { vi: 'Giải toán: lập tỉ lệ thức (thuận) hoặc đẳng thức tích (nghịch).', en: 'To solve: write a proportion (direct) or an equal-products equation (inverse).' } }
         ],
         links: [
-          { lesson: 'm7-proportion', note: { vi: 'Bài trước con học tỉ lệ thức a/b = c/d thì ad = bc, và dãy tỉ số bằng nhau. Bài này dùng chính chúng để tìm số chưa biết và chia một số theo tỉ lệ.', en: 'Last lesson you learnt that a/b = c/d gives ad = bc, and chains of equal ratios. This lesson uses exactly those to find missing values and to share a number in a ratio.' } }
+          { lesson: 'm7-proportion', note: { vi: 'Ở bài trước, con đã học tỉ lệ thức a/b = c/d thì ad = bc, và dãy tỉ số bằng nhau. Bài này dùng chính hai công cụ đó để tìm số chưa biết và chia một số theo tỉ lệ.', en: 'Last lesson you learnt that a/b = c/d gives ad = bc, and chains of equal ratios. This lesson uses exactly those to find missing values and to share a number in a ratio.' } }
         ]
       },
 
@@ -448,7 +448,7 @@
               { text: { vi: 'Chu vi hình vuông và độ dài cạnh', en: 'The perimeter of a square and its side length' }, bucket: 'direct', feedback: { vi: 'P = 4 · cạnh, nên chu vi tỉ lệ thuận với cạnh theo hệ số 4.', en: 'P = 4 · side, so the perimeter is directly proportional to the side with constant 4.' } },
               { text: { vi: 'Vận tốc và thời gian đi hết cùng một quãng đường', en: 'Speed and time to cover the same distance' }, bucket: 'inverse', feedback: { vi: 'v · t = quãng đường, không đổi. Tích không đổi nên tỉ lệ nghịch.', en: 'v · t = distance, which is fixed. A constant product means inverse.' } },
               { text: { vi: 'Số người và số ngày làm xong một việc (năng suất như nhau)', en: 'People and days to finish a job (equal work rates)' }, bucket: 'inverse', feedback: { vi: 'Số người × số ngày = số ngày công cần làm, không đổi.', en: 'People × days = the person-days the job needs, which is fixed.' } },
-              { text: { vi: 'Tuổi và chiều cao của một bạn', en: 'A child\'s age and height' }, bucket: 'neither', feedback: { vi: 'Cùng tăng nhưng không theo y = ax: gấp đôi tuổi không gấp đôi chiều cao.', en: 'Both grow, but not as y = ax: double the age does not mean double the height.' } },
+              { text: { vi: 'Tuổi và chiều cao của một bạn', en: 'A child\'s age and height' }, bucket: 'neither', feedback: { vi: 'Cùng tăng nhưng không theo dạng y = ax, vì gấp đôi tuổi không gấp đôi chiều cao.', en: 'Both grow, but not as y = ax: double the age does not mean double the height.' } },
               { text: { vi: 'Số trang đã đọc và số trang còn lại của một cuốn sách', en: 'Pages read and pages left in a book' }, bucket: 'neither', feedback: { vi: 'Tổng hai số không đổi (y = 10 − x nếu sách 10 trang), chứ không phải tích không đổi.', en: 'Their sum is fixed (y = 10 - x for a 10-page book), not their product.' } }
             ],
             explain: { vi: 'Con tìm công thức nối hai đại lượng. Dạng y = ax là thuận, dạng xy = a là nghịch. Tổng không đổi hay "cùng tăng" chưa đủ.', en: 'Find the formula linking the two quantities. y = ax is direct, xy = a is inverse. A fixed sum or "growing together" is not enough.' } },
@@ -460,23 +460,23 @@
               { text: { vi: 'Minh đúng, vì số máy gấp đôi thì giờ gấp đôi', en: 'Minh is right: double the pumps, double the hours' }, feedback: { vi: 'Đây chính là lỗi dùng tỉ lệ thuận cho bài tỉ lệ nghịch. Thêm máy mà lại hút lâu hơn là vô lí.', en: 'That is exactly the error of using the direct rule on an inverse problem. More pumps taking longer makes no sense.' } },
               { text: { vi: 'Phải cộng thêm: 8 + 3 = 11 giờ', en: 'You add instead: 8 + 3 = 11 hours' }, feedback: { vi: 'Thêm 3 máy không có nghĩa là thêm 3 giờ. Hai đại lượng tỉ lệ đi theo phép nhân, không theo phép cộng.', en: 'Adding 3 pumps does not mean adding 3 hours. Proportional quantities work by multiplying, not adding.' } }
             ],
-            explain: { vi: 'Trước khi tính, hỏi: x gấp 2 thì y gấp 2 hay giảm 2 lần? Ở đây máy gấp 2 thì giờ giảm 2 lần.', en: 'Before computing, ask: when x doubles, does y double or halve? Here double the pumps halves the hours.' } },
+            explain: { vi: 'Trước khi tính, con hỏi xem x gấp 2 thì y gấp 2 hay giảm 2 lần. Ở đây máy gấp 2 nên giờ giảm 2 lần.', en: 'Before computing, ask: when x doubles, does y double or halve? Here double the pumps halves the hours.' } },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'y tỉ lệ nghịch với x. Nếu x tăng gấp 3 lần thì y thay đổi thế nào?', en: 'y is inversely proportional to x. If x is multiplied by 3, what happens to y?' },
             options: [
               { text: { vi: 'y giảm 3 lần', en: 'y is divided by 3' }, correct: true, feedback: { vi: 'Tích xy giữ nguyên bằng a. x gấp 3 thì y phải bằng một phần ba lúc trước.', en: 'The product xy stays equal to a. If x is tripled, y must become a third of what it was.' } },
               { text: { vi: 'y tăng gấp 3 lần', en: 'y is multiplied by 3' }, feedback: { vi: 'Đó là tỉ lệ thuận. Với tỉ lệ nghịch, y gấp 3 thì tích xy gấp 9, không còn bằng a.', en: 'That is direct proportion. In inverse proportion, tripling y too would make xy nine times bigger, no longer a.' } },
-              { text: { vi: 'y giảm đi 3 đơn vị', en: 'y goes down by 3' }, feedback: { vi: 'Tỉ lệ nghịch đi theo phép chia, không theo phép trừ. Ví dụ y = 12/x: x từ 1 lên 3 thì y từ 12 xuống 4, giảm 3 lần.', en: 'Inverse proportion divides, it does not subtract. With y = 12/x, x from 1 to 3 takes y from 12 to 4: divided by 3.' } }
+              { text: { vi: 'y giảm đi 3 đơn vị', en: 'y goes down by 3' }, feedback: { vi: 'Tỉ lệ nghịch đi theo phép chia, không theo phép trừ. Ví dụ y = 12/x, khi x từ 1 lên 3 thì y từ 12 xuống 4, giảm 3 lần.', en: 'Inverse proportion divides, it does not subtract. With y = 12/x, x from 1 to 3 takes y from 12 to 4: divided by 3.' } }
             ],
             explain: { vi: 'Tỉ lệ nghịch: x gấp k lần thì y giảm k lần, vì xy luôn bằng a.', en: 'Inverse proportion: x times k means y divided by k, because xy always equals a.' } },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Ở bài tỉ lệ thức, con biết a/b = c/d thì ad = bc. y tỉ lệ thuận với x; x = 3 thì y = 12. Lập phép tính nào để tìm y khi x = 5?', en: 'From the proportions lesson, a/b = c/d gives ad = bc. y is directly proportional to x; when x = 3, y = 12. Which working finds y when x = 5?' },
             options: [
-              { text: { vi: '12/3 = y/5 nên 3y = 60, y = 20', en: '12/3 = y/5, so 3y = 60, y = 20' }, correct: true, feedback: { vi: 'Tỉ lệ thuận nên y/x không đổi: 12/3 = y/5. Đó là một tỉ lệ thức, nhân chéo được 3 · y = 12 · 5.', en: 'Direct, so y/x is constant: 12/3 = y/5. That is a proportion; cross-multiply to get 3 · y = 12 · 5.' } },
-              { text: { vi: '3 · 12 = 5 · y nên y = 7,2', en: '3 · 12 = 5 · y, so y = 7.2' }, feedback: { vi: 'Đẳng thức tích x₁y₁ = x₂y₂ là của tỉ lệ nghịch. Bài này tỉ lệ thuận: x tăng thì y phải tăng.', en: 'The equal-products equation x₁y₁ = x₂y₂ belongs to inverse proportion. This is direct: y must grow when x grows.' } },
-              { text: { vi: '12/3 = 5/y nên 12y = 15', en: '12/3 = 5/y, so 12y = 15' }, feedback: { vi: 'Con đặt nhầm vị trí: bên trái là y/x thì bên phải cũng phải là y/x, tức y/5, không phải 5/y.', en: 'Wrong positions: if the left side is y/x, the right side must also be y/x, which is y/5, not 5/y.' } }
+              { text: { vi: '12/3 = y/5 nên 3y = 60, y = 20', en: '12/3 = y/5, so 3y = 60, y = 20' }, correct: true, feedback: { vi: 'Vì tỉ lệ thuận nên y/x không đổi, ta có 12/3 = y/5. Đó là một tỉ lệ thức, nhân chéo được 3 · y = 12 · 5.', en: 'Direct, so y/x is constant: 12/3 = y/5. That is a proportion; cross-multiply to get 3 · y = 12 · 5.' } },
+              { text: { vi: '3 · 12 = 5 · y nên y = 7,2', en: '3 · 12 = 5 · y, so y = 7.2' }, feedback: { vi: 'Đẳng thức tích x₁y₁ = x₂y₂ là của tỉ lệ nghịch. Bài này tỉ lệ thuận nên x tăng thì y phải tăng.', en: 'The equal-products equation x₁y₁ = x₂y₂ belongs to inverse proportion. This is direct: y must grow when x grows.' } },
+              { text: { vi: '12/3 = 5/y nên 12y = 15', en: '12/3 = 5/y, so 12y = 15' }, feedback: { vi: 'Con đặt nhầm vị trí rồi. Bên trái là y/x thì bên phải cũng phải là y/x, tức y/5, không phải 5/y.', en: 'Wrong positions: if the left side is y/x, the right side must also be y/x, which is y/5, not 5/y.' } }
             ],
             explain: { vi: 'Bài toán tỉ lệ thuận quy về một tỉ lệ thức y₁/x₁ = y₂/x₂. Tìm số hạng chưa biết như ở bài trước.', en: 'A direct-proportion problem turns into the proportion y₁/x₁ = y₂/x₂. Find the missing term as in the previous lesson.' } },
 
@@ -484,7 +484,7 @@
             prompt: { vi: 'Chia 90 cái kẹo cho hai nhóm tỉ lệ thuận với số bạn của mỗi nhóm: nhóm A có 4 bạn, nhóm B có 5 bạn. Nhóm B được bao nhiêu cái kẹo?', en: 'Share 90 sweets between two groups in direct proportion to their sizes: group A has 4 children, group B has 5. How many sweets does group B get?' },
             answer: 50, tolerance: 0, unit: { vi: 'cái', en: 'sweets' },
             commonErrors: [
-              { value: 40, feedback: { vi: 'Đó là phần của nhóm A (4 · 10). Câu hỏi là nhóm B có 5 bạn.', en: 'That is group A\'s share (4 · 10). The question asks about group B, with 5 children.' } },
+              { value: 40, feedback: { vi: 'Đó là phần của nhóm A (4 · 10). Câu này hỏi nhóm B có 5 bạn.', en: 'That is group A\'s share (4 · 10). The question asks about group B, with 5 children.' } },
               { value: 45, feedback: { vi: 'Con chia đều 90 : 2. Nhưng hai nhóm đông khác nhau nên phải chia theo tỉ lệ 4 : 5.', en: 'You split 90 : 2 evenly. The groups differ in size, so share in the ratio 4 : 5.' } },
               { value: 10, feedback: { vi: '10 là giá trị một phần (90 : 9). Nhóm B có 5 phần nên được 5 · 10.', en: '10 is the value of one part (90 : 9). Group B has 5 parts, so 5 · 10.' } }
             ],
@@ -542,7 +542,7 @@
             options: [
               { text: { vi: '15 phút', en: '15 minutes' }, correct: true, feedback: { vi: 'Vận tốc gấp 3 lần (4 lên 12) nên thời gian giảm 3 lần: 45 : 3 = 15 phút.', en: 'The speed is 3 times as much (4 to 12), so the time is a third: 45 : 3 = 15 minutes.' } },
               { text: { vi: '135 phút', en: '135 minutes' }, feedback: { vi: 'Con nhân 45 · 3 như tỉ lệ thuận. Đi xe đạp nhanh hơn thì tới sớm hơn, không thể mất hơn 2 giờ.', en: 'You did 45 · 3 as if it were direct. Cycling faster gets there sooner, it cannot take over 2 hours.' } },
-              { text: { vi: '37 phút', en: '37 minutes' }, feedback: { vi: 'Con thấy vận tốc tăng 8 nên bớt 8 phút. Tỉ lệ nghịch đi theo phép chia: vận tốc gấp 3 thì thời gian giảm 3 lần.', en: 'You saw the speed rise by 8 and took off 8 minutes. Inverse proportion divides: 3 times the speed, a third of the time.' } }
+              { text: { vi: '37 phút', en: '37 minutes' }, feedback: { vi: 'Con thấy vận tốc tăng 8 nên bớt 8 phút. Tỉ lệ nghịch đi theo phép chia, vận tốc gấp 3 thì thời gian giảm 3 lần.', en: 'You saw the speed rise by 8 and took off 8 minutes. Inverse proportion divides: 3 times the speed, a third of the time.' } }
             ],
             explain: { vi: 'Cùng quãng đường thì vận tốc và thời gian tỉ lệ nghịch: vận tốc gấp k lần thì thời gian giảm k lần.', en: 'For the same distance, speed and time are inversely proportional: k times the speed means the time divided by k.' } },
 
@@ -584,7 +584,7 @@
           { id: 'myth-workers', front: { vi: 'Vì sao "4 người làm 6 ngày thì 8 người làm 12 ngày" là sai?', en: 'Why is "4 people take 6 days, so 8 people take 12 days" wrong?' },
             back: { vi: 'Số người và số ngày tỉ lệ nghịch: 4 · 6 = 8 · y, nên 8 người chỉ mất 3 ngày.', en: 'People and days are inversely proportional: 4 · 6 = 8 · y, so 8 people take only 3 days.' } },
           { id: 'check-table', front: { vi: 'Cho một bảng giá trị, làm sao biết thuận, nghịch hay không phải?', en: 'Given a table of values, how do you tell direct, inverse or neither?' },
-            back: { vi: 'Tính y/x và x · y ở mọi cột. Cái nào không đổi thì cho biết kiểu; không cái nào không đổi là không phải cả hai.', en: 'Compute y/x and x · y in every column. Whichever stays the same gives the type; if neither does, it is neither.' } },
+            back: { vi: 'Tính y/x và x · y ở mọi cột. Giá trị nào không đổi thì cho biết kiểu tỉ lệ; cả hai đều đổi thì không phải cả hai.', en: 'Compute y/x and x · y in every column. Whichever stays the same gives the type; if neither does, it is neither.' } },
           { id: 'link-proportion', front: { vi: 'Tỉ lệ thức và dãy tỉ số bằng nhau giúp gì ở bài này?', en: 'How do proportions and equal-ratio chains help in this lesson?' },
             back: { vi: 'Tỉ lệ thuận cho tỉ lệ thức y₁/x₁ = y₂/x₂ để tìm số chưa biết. Chia theo tỉ lệ dùng dãy tỉ số bằng nhau.', en: 'Direct proportion gives the proportion y₁/x₁ = y₂/x₂ to find a missing value. Sharing in a ratio uses equal-ratio chains.' } }
         ]

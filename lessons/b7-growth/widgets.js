@@ -45,7 +45,7 @@
              high: { vi: 'Trời quá nóng, cây mất nhiều nước và lớn chậm.', en: 'It is too hot: the plant loses water and grows slowly.' } },
     water: { low: { vi: 'Thiếu nước nên cây héo rũ.', en: 'Too little water, so the plant wilts.' },
              high: { vi: 'Đất ngập nước, rễ thiếu oxygen nên lá vàng.', en: 'The soil is flooded: the roots lack oxygen and the leaves turn yellow.' } },
-    light: { low: { vi: 'Thiếu sáng: thân vươn dài nhưng mảnh, lá nhỏ và nhạt màu.', en: 'Too little light: the stem stretches but stays thin, with small pale leaves.' },
+    light: { low: { vi: 'Thiếu sáng nên thân vươn dài nhưng mảnh, lá nhỏ và nhạt màu.', en: 'Too little light: the stem stretches but stays thin, with small pale leaves.' },
              high: { vi: 'Nắng gắt cả ngày làm lá cháy mép, cây lớn chậm hơn.', en: 'Harsh sun all day scorches the leaf edges and slows growth.' } }
   };
 

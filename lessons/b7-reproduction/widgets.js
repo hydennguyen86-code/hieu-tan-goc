@@ -425,13 +425,13 @@
       }
       chosen = null;
       say(fMsg, solvedCount() === PARTS.length ? { vi: 'Con đã ghép đúng cả ' + PARTS.length + ' bộ phận.', en: 'You have matched all ' + PARTS.length + ' parts.' }
-        : { vi: 'Đọc chức năng ở trên rồi bấm tên bộ phận. Phần con chọn sẽ được tô cam trên hình.', en: 'Read the job above, then press the part. Your choice is outlined in orange.' });
+        : { vi: 'Đọc chức năng ở trên rồi bấm tên bộ phận. Phần con chọn sẽ hiện viền cam trên hình.', en: 'Read the job above, then press the part. Your choice is outlined in orange.' });
       drawFlower();
     }
 
     function show() { growPane.hidden = st.mode !== 'grow'; flPane.hidden = st.mode !== 'flower'; }
     render();
-    say(fMsg, { vi: 'Đọc chức năng ở trên rồi bấm tên bộ phận. Phần con chọn sẽ được tô cam trên hình.', en: 'Read the job above, then press the part. Your choice is outlined in orange.' });
+    say(fMsg, { vi: 'Đọc chức năng ở trên rồi bấm tên bộ phận. Phần con chọn sẽ hiện viền cam trên hình.', en: 'Read the job above, then press the part. Your choice is outlined in orange.' });
     drawFlower();
     show();
     return { destroy: function () {} };

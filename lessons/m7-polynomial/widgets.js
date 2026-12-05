@@ -372,9 +372,9 @@
       out.appendChild(bi({ vi: head.vi + poly.vi, en: head.en + poly.en }, 'span', 'wk-value pl7-poly'));
       var ready = st.view !== 'raw' || model.isCollected(terms);
       if (!st.tiles.length) {
-        out.appendChild(bi({ vi: 'Đa thức không: không có bậc', en: 'The zero polynomial has no degree' }, 'span', 'wk-value'));
+        out.appendChild(bi({ vi: 'Đa thức không thì không có bậc', en: 'The zero polynomial has no degree' }, 'span', 'wk-value'));
       } else if (!ready) {
-        out.appendChild(bi({ vi: 'Bậc: bấm Thu gọn trước đã', en: 'Degree: collect like terms first' }, 'span', 'wk-value'));
+        out.appendChild(bi({ vi: 'Muốn xem bậc, bấm Thu gọn trước', en: 'Degree: collect like terms first' }, 'span', 'wk-value'));
       } else {
         out.appendChild(bi({ vi: 'Bậc: ' + deg, en: 'Degree: ' + deg }, 'span', 'wk-value'));
         out.appendChild(bi({ vi: 'Hệ số cao nhất: ' + num(model.leading(terms)), en: 'Leading coefficient: ' + num(model.leading(terms), 'en') }, 'span', 'wk-value'));
