@@ -111,3 +111,108 @@ test('export writes bilingual items with unique keys and the fractions lesson wo
   for (const { where, maxWords } of chainTexts) assert.equal(maxWords, 14, where);
   for (const { where, maxWords } of keyPointTexts) assert.equal(maxWords, 8, where);
 });
+
+/* ---------- Markdown round trip (export-md / apply-md) ---------- */
+const { toMarkdown, parseMarkdown } = require('../tools/vi-roundtrip');
+
+/** A throwaway copy of the app (apply-md writes into source files, so never run it on the real tree). */
+function sandbox(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vi-md-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  ['js', 'lessons', 'vendor', 'exams', 'tools'].forEach((d) => fs.cpSync(path.join(ROOT, d), path.join(dir, d), { recursive: true }));
+  fs.mkdirSync(path.join(dir, 'tests'));
+  fs.copyFileSync(path.join(ROOT, 'tests', 'helpers.js'), path.join(dir, 'tests', 'helpers.js'));
+  const run = (...args) => execFileSync(process.execPath, [path.join(dir, 'tools', 'vi-roundtrip.js'), ...args], { cwd: dir, encoding: 'utf8' });
+  return { dir, run };
+}
+
+test('markdown: every item has a fixed key heading, en, maxWords and a vi line, and parses back unchanged', () => {
+  const items = [
+    { key: 'lesson.js#3', where: 'steps.why.blocks[0].text', vi: 'Lá cây **hấp thụ** 2 thứ.\nDòng hai', en: 'Leaves **absorb** 2 things.', maxWords: 9 },
+    { key: 'khtn7-t1.js#12', where: 'questions[0].prompt', vi: '**Quang hợp** cần gì?', en: 'What does **photosynthesis** need?', maxWords: 6 }
+  ];
+  const md = toMarkdown('b7-photosynthesis', items, 7);
+  assert.match(md, /<!-- vi-roundtrip id=b7-photosynthesis/);
+  assert.match(md, /maxWords/);
+  assert.match(md, /```markdown/, 'tells Gemini to answer inside one markdown code block');
+  for (const x of items) {
+    assert.ok(md.includes('### ' + x.key + '\n'), x.key);
+    assert.ok(md.includes('maxWords: ' + x.maxWords + '\n'), x.key);
+  }
+  const back = parseMarkdown(md);
+  assert.equal(back.id, 'b7-photosynthesis');
+  assert.deepEqual(back.items, items.map(({ key, vi, en }) => ({ key, vi, en })));
+});
+
+test('markdown: tolerates a code fence, bullets and bold field labels, keeps ** inside the text', () => {
+  const answer = [
+    '```markdown', '# Sửa tiếng Việt · x', '<!-- vi-roundtrip id=semester:science7 · đừng xoá dòng này -->',
+    'Luật: vi: không phải một mục', '---', '### `semester-review.js#7`', '- where: intro[1]', '- **en:** Keep this.',
+    '- **vi:** **Quang hợp** là gì?   ', '### semester-review.js#8', '**vi**: Câu khác', 'vi: dòng vi thứ hai bị bỏ qua', '```'
+  ].join('\n');
+  assert.deepEqual(parseMarkdown(answer), { id: 'semester:science7', items: [
+    { key: 'semester-review.js#7', en: 'Keep this.', vi: '**Quang hợp** là gì?' },
+    { key: 'semester-review.js#8', vi: 'Câu khác' }
+  ] });
+});
+
+test('export-md -> Gemini answer -> apply-md writes good lines and refuses the rest with a resendable .md', (t) => {
+  const { dir, run } = sandbox(t);
+  const out = path.join(dir, 'gemini', 'dot-thu');
+  run('export-md', 'semester:science7', out);
+  const mdFile = path.join(out, 'semester-science7.md');
+  assert.ok(fs.existsSync(path.join(out, '.vi-roundtrip', 'semester-science7.orig.json')), 'sidecar kept next to the .md, hidden');
+  const md = fs.readFileSync(mdFile, 'utf8');
+  const exported = parseMarkdown(md).items;
+  assert.ok(exported.length >= 5, 'title, entry, intro and labels are exported');
+  assert.ok(!md.includes('Nộp bài và xem lời giải'), 'page buttons are not part of the exam text');
+  assert.ok(!md.includes('Hiện tượng nào'), 'questions borrowed from lessons are not exported');
+  const find = (where) => {
+    const m = md.match(new RegExp('### (\\S+)\\n\\nwhere: ' + where.replace(/[[\]]/g, '\\$&') + '\\n'));
+    assert.ok(m, where);
+    return m[1];
+  };
+  const edits = {
+    [find('intro[0]')]: '20 câu, làm trong khoảng 30 phút. Nộp bài xong con xem lời giải và điểm từng phần.',   // fine
+    [find('entry')]: 'Làm đề ôn · 25 câu',                                                                         // number changed
+    [find('title')]: 'Đề ôn học kỳ 1 · Khoa học tự nhiên 7 · bản dài hơn rất nhiều so với giới hạn số từ cho phép ở đây nhé con'  // too long
+  };
+  let answer = '```markdown\n' + md.replace(/### (\S+)\n([\s\S]*?)\nvi: [^\n]*/g, (all, key, mid) => edits[key] ? '### ' + key + '\n' + mid + '\nvi: ' + edits[key] : all) + '```\n';
+  answer = answer.replace(/en: Add 3 magnetism questions if on your syllabus\nvi: [^\n]*/, 'en: Add 3 magnet questions\nvi: Thêm 3 câu về nam châm');   // en changed
+  fs.writeFileSync(mdFile, answer);
+
+  const log = run('apply-md', mdFile);
+  assert.match(log, /accepted 1, unchanged \d+, rejected 3/);
+  const src = fs.readFileSync(path.join(dir, 'js', 'semester-review.js'), 'utf8');
+  assert.ok(src.includes("vi: '20 câu, làm trong khoảng 30 phút."), 'accepted line written');
+  assert.ok(src.includes("vi: 'Làm đề ôn · 20 câu'"), 'refused line keeps the old text');
+  const rejected = fs.readFileSync(path.join(out, 'semester-science7.rejected.md'), 'utf8');
+  assert.match(rejected, /lý do bị từ chối: đổi số/);
+  assert.match(rejected, /lý do bị từ chối: quá \d+ từ/);
+  assert.match(rejected, /lý do bị từ chối: đổi en/);
+  assert.equal(parseMarkdown(rejected).items.length, 3, 'the refused lines can be sent again as they are');
+});
+
+test('export-md --new-since only lists text that is new since a git ref', (t) => {
+  const { dir, run } = sandbox(t);
+  const git = (...a) => execFileSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.invalid', ...a], { cwd: dir, stdio: 'ignore' });
+  git('init', '-q'); git('add', 'js'); git('commit', '-qm', 'base');
+  const file = path.join(dir, 'js', 'semester-review.js');
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace("vi: 'Làm đề ôn · 20 câu'", "vi: 'Bắt đầu làm đề ôn · 20 câu'"));
+  run('export-md', 'semester:science7', path.join(dir, 'out'), '--new-since', 'HEAD');
+  const items = parseMarkdown(fs.readFileSync(path.join(dir, 'out', 'semester-science7.md'), 'utf8')).items;
+  assert.deepEqual(items.map((x) => x.vi), ['Bắt đầu làm đề ôn · 20 câu']);
+});
+
+test('export-md works for lessons and monthly exams too (one .md each)', (t) => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'vi-md-out-'));
+  t.after(() => fs.rmSync(out, { recursive: true, force: true }));
+  execFileSync(process.execPath, ['tools/vi-roundtrip.js', 'export-md', 'b7-respiration', out], { cwd: ROOT });
+  execFileSync(process.execPath, ['tools/vi-roundtrip.js', 'export-md', 'exam:khtn7-t1', out], { cwd: ROOT });
+  for (const f of ['b7-respiration.md', 'exam-khtn7-t1.md']) {
+    const { id, items } = parseMarkdown(fs.readFileSync(path.join(out, f), 'utf8'));
+    assert.equal(id, f === 'b7-respiration.md' ? 'b7-respiration' : 'exam:khtn7-t1');
+    assert.ok(items.length > 20, f);
+    assert.ok(items.every((x) => x.vi && x.en), f);
+  }
+});
