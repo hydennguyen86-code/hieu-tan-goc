@@ -226,6 +226,42 @@ KL.defineManifest({
     { id: 'b8-ecosystem', grade: 8, subject: 'biology', owner: 'Opus',
       title: { vi: 'Hệ sinh thái và chuỗi thức ăn', en: 'Ecosystems and food chains' },
       ref: { vi: 'KHTN 8 · Chương VIII Sinh vật và môi trường', en: 'Science 8 · Chapter VIII Living things and the environment' },
-      prerequisites: [], related: ['b7-photosynthesis'] }
+      prerequisites: [], related: ['b7-photosynthesis'] },
+
+    /* ---------- Grade 5 (đợt 4) ---------- */
+    { id: 'm5-decimals', grade: 5, subject: 'math', owner: 'Opus',
+      title: { vi: 'Số thập phân', en: 'Decimals' },
+      ref: { vi: 'Toán 5 · Số thập phân', en: 'Maths 5 · Decimals' },
+      prerequisites: [], related: ['m4-fractions'] },
+    { id: 'm5-area-units', grade: 5, subject: 'math', owner: 'Opus',
+      title: { vi: 'Ki-lô-mét vuông. Héc-ta', en: 'Square kilometres and hectares' },
+      ref: { vi: 'Toán 5 · Đơn vị đo diện tích', en: 'Maths 5 · Units of area' },
+      prerequisites: [], related: ['m3-perimeter-area'] },
+    { id: 's5-soil', grade: 5, subject: 'natsci', owner: 'Opus',
+      title: { vi: 'Thành phần và vai trò của đất đối với cây trồng', en: 'What soil is made of and why plants need it' },
+      ref: { vi: 'Khoa học 5 · Chủ đề Chất', en: 'Science 5 · Matter' },
+      prerequisites: [], related: ['s3-plant-parts'] },
+    { id: 's5-mixtures', grade: 5, subject: 'natsci', owner: 'Opus',
+      title: { vi: 'Hỗn hợp và dung dịch', en: 'Mixtures and solutions' },
+      ref: { vi: 'Khoa học 5 · Chủ đề Chất', en: 'Science 5 · Matter' },
+      prerequisites: [], related: ['s4-water'] },
+
+    /* ---------- Grade 9 (đợt 4) ---------- */
+    { id: 'm9-linear-systems', grade: 9, subject: 'math', owner: 'Opus',
+      title: { vi: 'Hệ hai phương trình bậc nhất hai ẩn', en: 'Systems of two linear equations in two unknowns' },
+      ref: { vi: 'Toán 9 · Chương I', en: 'Maths 9 · Chapter I' },
+      prerequisites: [], related: ['m8-polynomials'] },
+    { id: 'm9-square-roots', grade: 9, subject: 'math', owner: 'Opus',
+      title: { vi: 'Căn bậc hai và căn thức bậc hai', en: 'Square roots and radical expressions' },
+      ref: { vi: 'Toán 9 · Chương III', en: 'Maths 9 · Chapter III' },
+      prerequisites: [], related: ['m7-rational'] },
+    { id: 'p9-mechanical-energy', grade: 9, subject: 'physics', owner: 'Opus',
+      title: { vi: 'Động năng, thế năng và cơ năng', en: 'Kinetic, potential and mechanical energy' },
+      ref: { vi: 'KHTN 9 · Chương I Năng lượng cơ học', en: 'Science 9 · Chapter I Mechanical energy' },
+      prerequisites: [], related: ['p7-speed'] },
+    { id: 'p9-refraction', grade: 9, subject: 'physics', owner: 'Opus',
+      title: { vi: 'Khúc xạ ánh sáng', en: 'Refraction of light' },
+      ref: { vi: 'KHTN 9 · Chương II Ánh sáng', en: 'Science 9 · Chapter II Light' },
+      prerequisites: [], related: ['p7-reflection'] }
   ]
 });
