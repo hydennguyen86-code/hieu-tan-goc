@@ -271,7 +271,7 @@ test('validate: broken exams are reported', () => {
     ['grade 7 without written part', () => old(20, 0), /needs 2–3 written/],
     ['written part on a grade 3 test', () => { const e = young(15); e.written = old(20, 1).written; return e; }, /needs 0–0 written/],
     ['grade does not match the course', () => young(15, { grade: 7 }), /course toan3 is grade 3/],
-    ['unknown course', () => young(15, { course: 'toan9' }), /unknown course/],
+    ['unknown course', () => young(15, { course: 'no-such-course' }), /unknown course/],
     ['bad month', () => young(15, { month: 6 }), /month/],
     ['no time limit', () => young(15, { minutes: undefined }), /minutes/],
     ['duplicate question id', () => { const e = young(15); e.groups[1].items[0].id = 'q0'; return e; }, /duplicate id "q0"/],

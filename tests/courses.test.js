@@ -14,6 +14,8 @@ test('each grade has its subjects and every lesson lands in exactly one', () => 
   assert.deepEqual(plain(C.forGrade(3).map((c) => c.id)), ['toan3', 'tnxh3']);
   assert.deepEqual(plain(C.forGrade(4).map((c) => c.id)), ['toan4', 'khoahoc4']);
   assert.deepEqual(plain(C.forGrade(8).map((c) => c.id)), ['toan8', 'khtn8']);
+  assert.deepEqual(plain(C.forGrade(5).map((c) => c.id)), ['toan5', 'khoahoc5']);
+  assert.deepEqual(plain(C.forGrade(9).map((c) => c.id)), ['toan9', 'khtn9']);
   assert.ok(plain(C.lessons(C.get('toan4'))).includes('m4-fractions'));
   for (const id of KL.nodeOrder) {
     const owners = C.list.filter((c) => C.lessons(c).includes(id));
@@ -34,6 +36,6 @@ test('chapters show each lesson once; lessons not yet placed go to "other topics
 
 test('maths and science pages never mix', () => {
   assert.ok(C.lessons(C.get('toan7')).every((id) => KL.nodes[id].subject === 'math'));
-  assert.ok(C.lessons(C.get('khtn7')).every((id) => ['physics', 'chemistry'].includes(KL.nodes[id].subject)));
+  assert.ok(C.lessons(C.get('khtn7')).every((id) => ['physics', 'chemistry', 'biology'].includes(KL.nodes[id].subject)));
   assert.ok(C.lessons(C.get('tnxh3')).every((id) => KL.nodes[id].subject === 'science'));
 });

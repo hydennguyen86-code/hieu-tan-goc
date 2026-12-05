@@ -1,0 +1,713 @@
+/* Leaf-factory model, drawings (counted by class), questions and structure for b7-photosynthesis.
+ * Vietnamese wording is NOT checked (only non-empty). Blocks are found by type / position; `en` only where noted. */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { load } = require('./helpers');
+
+const { KL } = load({ lessons: ['b7-photosynthesis'] });
+const M = KL.widgets['b7-photosynthesis/leaf-factory'].model;
+const lesson = KL.lessons['b7-photosynthesis'];
+const steps = lesson.steps;
+const blocks = steps.why.blocks;
+const chainBlocks = blocks.filter((b) => b.type === 'chain');
+const checks = blocks.filter((b) => b.type === 'check').map((b) => b.question);
+const practice = steps.practice.questions;
+const apply = steps.apply.questions;
+const same = (a, b, msg) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), msg);
+const bi = (x, where) => { assert.ok(x && typeof x.vi === 'string' && x.vi.trim().length > 0 && typeof x.en === 'string' && x.en.trim().length > 0, where + ' bilingual'); };
+const VN = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
+const count = (s, re) => (s.match(re) || []).length;
+const svgOf = (x) => { assert.equal(typeof x?.svg, 'string', 'has an svg'); return x.svg; };
+const widgetSrc = fs.readFileSync(path.join(__dirname, '..', 'lessons', 'b7-photosynthesis', 'widgets.js'), 'utf8');
+
+/* ---------- reading SVG strings ---------- */
+const cls = (svg, name) => count(svg, new RegExp('class="' + name + '"', 'g'));
+const molecules = (svg) => [...svg.matchAll(/<g class="mol mol-(\w+)">(.*?)<\/g>/g)].map((r) => ({
+  kind: r[1],
+  C: count(r[2], /class="atom atom-C"/g), O: count(r[2], /class="atom atom-O"/g), H: count(r[2], /class="atom atom-H"/g),
+  atoms: count(r[2], /class="atom /g)
+}));
+const nMol = (svg, kind) => molecules(svg).filter((m) => m.kind === kind).length;
+const nGlucose = (svg) => cls(svg, 'glucose');
+const nChloro = (svg) => cls(svg, 'chloro');
+const nBubble = (svg) => cls(svg, 'bubble');
+const stomata = (svg) => [...svg.matchAll(/<g class="stoma" data-state="(\w+)">/g)].map((r) => r[1]);
+const nArrow = (svg) => count(svg, /class="arrow"/g);
+const nDrop = (svg) => cls(svg, 'drop');
+const bars = (svg) => {
+  const o = {};
+  [...svg.matchAll(/<rect class="bar bar-(\w+)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="6" fill="[^"]+" stroke="([^"]+)" stroke-width="([\d.]+)"/g)]
+    .forEach((r) => { o[r[1]] = { x: +r[2], y: +r[3], w: +r[4], h: +r[5], stroke: r[6], sw: +r[7] }; });
+  return o;
+};
+const curves = (svg) => [...svg.matchAll(/<path class="curve" d="M([^"]+)"/g)]
+  .map((r) => r[1].split(' L').map((p) => p.split(',').map(Number)));
+
+/* ---------- every figure of the lesson ---------- */
+const figures = [];
+(function walk(o, where) {
+  if (!o || typeof o !== 'object') return;
+  if (typeof o.svg === 'string') figures.push({ where, fig: o });
+  Object.keys(o).forEach((k) => walk(o[k], where + '.' + k));
+})(lesson.steps, 'steps');
+
+const [exchange, energy, inputs, outputs, equation] = chainBlocks[0].items.map(svgOf);
+const [blade, chloroPic, veins, stomaPic] = chainBlocks[1].items.map(svgOf);
+const [lightPic, waterPic, co2Pic, tempPic, limitPic] = chainBlocks[2].items.map(svgOf);
+const [iodinePic, pondweedPic] = chainBlocks[3].items.map(svgOf);
+const hookPic = svgOf(steps.hook.figure);
+const mapPic = svgOf(steps.summary.figure);
+const tankPic = svgOf(steps.apply.figure);
+const woodPic = svgOf(checks[0].figure);
+const cactusPic = svgOf(practice.find((q) => q.id === 'p-cactus').figure);
+const kp = steps.summary.keyPoints.map(svgOf);
+
+/* ================= 1. the pure model ================= */
+test('the lesson validates, has the expected id, version and structure', () => {
+  same([...KL.validate.lesson(lesson)], []);
+  assert.equal(lesson.id, 'b7-photosynthesis');
+  assert.equal(lesson.version, 1);
+  same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
+    'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'callout:myth', 'chain', 'callout:warning', 'callout:model']);
+  assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
+  same(chainBlocks.map((c) => c.items.length), [5, 4, 5, 2]);
+  assert.equal(checks.length, 2);
+});
+
+test('manifest: grade 7 biology, no prerequisites', () => {
+  const n = KL.nodes['b7-photosynthesis'];
+  assert.ok(n, 'in the manifest');
+  assert.equal(n.grade, 7);
+  same(n.prerequisites, []);
+});
+
+test('the model constants are the ones the lesson describes', () => {
+  same(M.LIGHT, [0, 0.3, 0.7, 1]);
+  same(M.WATER, [0.25, 0.65, 1]);
+  same(M.CO2, [0.2, 0.55, 1]);
+  same(M.DEFAULT, { light: 2, water: 2, co2: 1, temp: 30 });
+});
+
+test('norm: fills the defaults and clamps levels to the allowed range', () => {
+  same(M.norm(), M.DEFAULT);
+  same(M.norm({}), M.DEFAULT);
+  same(M.norm({ light: 9, water: -3, co2: 7 }), { light: 3, water: 0, co2: 2, temp: 30 });
+  same(M.norm({ light: 1.4, temp: 12 }), { light: 1, water: 2, co2: 1, temp: 12 });
+  same(M.norm({ light: 'x' }).light, 0);
+});
+
+test('tempFactor: the listed values, and exactly 1 only between 25 and 35 degrees', () => {
+  const want = { 0: 0, 5: 0.1, 10: 0.2, 15: 0.47, 20: 0.73, 25: 1, 30: 1, 35: 1, 40: 0.5, 45: 0.15, 50: 0 };
+  Object.keys(want).forEach((t) => assert.equal(M.tempFactor(+t), want[t], t + ' °C'));
+  for (let t = -10; t <= 60; t += 0.5) {
+    const f = M.tempFactor(t);
+    assert.ok(f >= 0 && f <= 1, t);
+    assert.equal(f === 1, t >= 25 && t <= 35, 'factor 1 only in 25..35, at ' + t);
+  }
+  assert.equal(M.tempFactor(-5), 0);
+  assert.equal(M.tempFactor(60), 0);
+});
+
+test('tempFactor rises up to 25, stays flat to 35, then falls', () => {
+  for (let t = 0; t < 25; t += 1) assert.ok(M.tempFactor(t + 1) >= M.tempFactor(t), 'rising ' + t);
+  for (let t = 35; t < 50; t += 1) assert.ok(M.tempFactor(t + 1) <= M.tempFactor(t), 'falling ' + t);
+});
+
+test('factors: the four numbers behind a state', () => {
+  same(M.factors(M.DEFAULT), { light: 0.7, water: 1, co2: 0.55, temp: 1 });
+  same(M.factors({ light: 3, water: 0, co2: 2, temp: 40 }), { light: 1, water: 0.25, co2: 1, temp: 0.5 });
+});
+
+/* every combination the widget offers: light 0-3, water 0-2, CO2 0-2, temperature 0..50 step 5 */
+const ALL = [];
+for (let light = 0; light <= 3; light++) for (let water = 0; water <= 2; water++) for (let co2 = 0; co2 <= 2; co2++) for (let temp = 0; temp <= 50; temp += 5) ALL.push({ light, water, co2, temp });
+
+test('rate = min(light, water, CO2) x temperature, rounded to 2 decimals, for all 396 states', () => {
+  assert.equal(ALL.length, 396);
+  ALL.forEach((s) => {
+    const ref = Math.round(Math.min(M.LIGHT[s.light], M.WATER[s.water], M.CO2[s.co2]) * M.tempFactor(s.temp) * 100) / 100;
+    assert.equal(M.rate(s), ref, JSON.stringify(s));
+    assert.ok(M.rate(s) >= 0 && M.rate(s) <= 1);
+  });
+});
+
+test('the default state: rate .55, limited by CO2, 4 bubbles', () => {
+  assert.equal(M.rate(M.DEFAULT), 0.55);
+  assert.equal(M.limiting(M.DEFAULT), 'co2');
+  assert.equal(M.bubbles(M.DEFAULT), 4);
+  assert.equal(M.rate(), 0.55);
+});
+
+test('saturation: strong light (3) is no faster than medium light while CO2 is short', () => {
+  const s3 = Object.assign({}, M.DEFAULT, { light: 3 });
+  assert.equal(M.rate(s3), 0.55);
+  assert.equal(M.rate(s3), M.rate(M.DEFAULT));
+  assert.equal(M.limiting(s3), 'co2');
+});
+
+test('strong light + extra CO2: rate 1, nothing is short, 8 bubbles', () => {
+  const s = { light: 3, water: 2, co2: 2, temp: 30 };
+  assert.equal(M.rate(s), 1);
+  assert.equal(M.limiting(s), null);
+  assert.equal(M.bubbles(s), 8);
+});
+
+test('darkness: rate 0 and no bubbles at any water, CO2 and temperature', () => {
+  ALL.filter((s) => s.light === 0).forEach((s) => {
+    assert.equal(M.rate(s), 0, JSON.stringify(s));
+    assert.equal(M.bubbles(s), 0);
+    assert.equal(M.glucose(s, 5), 0);
+  });
+});
+
+test('medium light + no water: rate .25, 2 bubbles, closed stomata', () => {
+  const s = { light: 2, water: 0, co2: 1, temp: 30 };
+  assert.equal(M.rate(s), 0.25);
+  assert.equal(M.bubbles(s), 2);
+  assert.equal(M.stomata(s), 'closed');
+  assert.equal(M.limiting(s), 'water');
+});
+
+test('rate never goes down when light, water or CO2 goes up (any temperature)', () => {
+  ALL.forEach((s) => {
+    ['light', 'water', 'co2'].forEach((k) => {
+      const max = { light: 3, water: 2, co2: 2 }[k];
+      if (s[k] < max) {
+        const up = Object.assign({}, s, { [k]: s[k] + 1 });
+        assert.ok(M.rate(up) >= M.rate(s), k + ' up from ' + JSON.stringify(s));
+      }
+    });
+  });
+});
+
+test('rate is biggest in 25-35 degrees: no other temperature beats it, and 25..35 are equal', () => {
+  for (let light = 0; light <= 3; light++) for (let water = 0; water <= 2; water++) for (let co2 = 0; co2 <= 2; co2++) {
+    const at = (temp) => M.rate({ light, water, co2, temp });
+    const best = at(30);
+    [25, 30, 35].forEach((t) => assert.equal(at(t), best));
+    for (let t = 0; t <= 50; t += 5) assert.ok(at(t) <= best, light + water + co2 + ' at ' + t);
+    for (let t = 0; t <= 50; t += 5) if (t < 25 || t > 35) assert.ok(best === 0 || at(t) < best, 'outside range is slower at ' + t);
+  }
+});
+
+test('limiting: the smallest factor (ties go light, water, CO2, temperature); null exactly when rate is 1', () => {
+  ALL.forEach((s) => {
+    const f = M.factors(s), lim = M.limiting(s);
+    assert.equal(lim === null, M.rate(s) === 1, JSON.stringify(s));
+    if (lim !== null) {
+      assert.equal(f[lim], Math.min(f.light, f.water, f.co2, f.temp), JSON.stringify(s));
+      const order = ['light', 'water', 'co2', 'temp'];
+      assert.equal(order.find((k) => f[k] === f[lim]), lim, 'first of the tied factors: ' + JSON.stringify(s));
+    }
+  });
+  assert.equal(M.limiting({ light: 0, water: 2, co2: 2, temp: 0 }), 'light', 'tie at 0: light first');
+  assert.equal(M.limiting({ light: 3, water: 0, co2: 2, temp: 30 }), 'water');
+  assert.equal(M.limiting({ light: 3, water: 2, co2: 2, temp: 45 }), 'temp');
+  assert.equal(M.limiting({ light: 1, water: 2, co2: 2, temp: 30 }), 'light');
+});
+
+test('stomata follows the water level; bubbles = round(rate x 8); glucose = rate x 10 x hours', () => {
+  same([0, 1, 2].map((water) => M.stomata({ water })), ['closed', 'half', 'open']);
+  ALL.forEach((s) => assert.equal(M.bubbles(s), Math.round(M.rate(s) * 8), JSON.stringify(s)));
+  assert.equal(M.glucose(M.DEFAULT, 1), 5.5);
+  assert.equal(M.glucose(M.DEFAULT, 2), 11);
+  assert.equal(M.glucose(M.DEFAULT), 5.5, 'default 1 hour');
+  assert.equal(M.glucose(M.DEFAULT, 0), 0);
+  assert.equal(M.glucose({ light: 3, water: 2, co2: 2, temp: 30 }, 6), 60);
+  ALL.forEach((s) => assert.equal(M.glucose(s, 3), Math.round(M.rate(s) * 10 * 3 * 10) / 10, JSON.stringify(s)));
+});
+
+test('equation: water + carbon dioxide -> glucose + oxygen, with light and chlorophyll', () => {
+  const e = M.equation();
+  assert.equal(e.en, 'Water + Carbon dioxide → Glucose + Oxygen');
+  assert.ok(e.vi.trim().length > 0);
+  same(e.inputs, ['water', 'carbon dioxide']);
+  same(e.outputs, ['glucose', 'oxygen']);
+  same(e.needs, ['light', 'chlorophyll']);
+  same(e.energy, { from: 'light', to: 'chemical' });
+});
+
+test('iodine: the whole truth table of the starch test (8 combinations)', () => {
+  const rows = [
+    /* dark cover sun -> open covered proves */
+    [false, false, false, 'blue', 'blue', false],
+    [false, false, true, 'blue', 'blue', false],
+    [false, true, false, 'blue', 'blue', false],
+    [false, true, true, 'blue', 'blue', false],
+    [true, false, false, 'pale', 'pale', false],
+    [true, false, true, 'blue', 'blue', false],
+    [true, true, false, 'pale', 'pale', false],
+    [true, true, true, 'blue', 'pale', true]
+  ];
+  rows.forEach(([dark, cover, sun, open, covered, proves]) => {
+    same(M.iodine({ dark, cover, sun }), { open, covered, proves }, JSON.stringify({ dark, cover, sun }));
+  });
+  [false, true].forEach((dark) => [false, true].forEach((cover) => [false, true].forEach((sun) => {
+    const r = M.iodine({ dark, cover, sun });
+    assert.equal(r.open, !dark || sun ? 'blue' : 'pale');
+    assert.equal(r.covered, !dark || (sun && !cover) ? 'blue' : 'pale');
+    assert.equal(r.proves, dark && cover && sun);
+  })));
+  assert.equal(M.iodine().proves, false);
+  assert.equal(M.iodine({}).open, 'blue');
+});
+
+/* ================= 2. drawings ================= */
+test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, no Vietnamese in en', () => {
+  assert.equal(figures.length, 28, 'found ' + figures.length + ' figures');
+  figures.forEach(({ where, fig }) => {
+    const s = fig.svg;
+    assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
+    assert.ok(!/NaN|undefined|Infinity|\[object/.test(s), where + ' has a bad number');
+    assert.equal(count(s, /<text[ >]/g), count(s, /<\/text>/g), where + ' <text> balanced');
+    assert.equal(count(s, /<g[ >]/g), count(s, /<\/g>/g), where + ' <g> balanced');
+    assert.ok(fig.alt && fig.alt.vi.trim().length > 0 && fig.alt.en.trim().length > 0, where + ' alt');
+    assert.ok(!VN.test(fig.alt.en), where + ' alt.en');
+    const texts = [...s.matchAll(/<text[^>]*>(.*?)<\/text>/g)];
+    texts.forEach((t) => assert.ok(t[1].trim().length > 0, where + ' empty <text>'));
+    [...s.matchAll(/<text[^>]*class="en"[^>]*>(.*?)<\/text>/g)].forEach((t) => assert.ok(!VN.test(t[1]), where + ' en label: ' + t[1]));
+  });
+});
+
+test('every molecule model counts its atoms: CO2 = 1 C + 2 O, O2 = 2 O, H2O = 1 O + 2 H', () => {
+  const D = M.draw;
+  const want = { co2: { C: 1, O: 2, H: 0 }, o2: { C: 0, O: 2, H: 0 }, h2o: { C: 0, O: 1, H: 2 } };
+  let seen = 0;
+  const check = (svg, where) => {
+    molecules(svg).forEach((m) => {
+      assert.ok(want[m.kind], where + ' unknown molecule ' + m.kind);
+      same({ C: m.C, O: m.O, H: m.H }, want[m.kind], where + ' ' + m.kind);
+      assert.equal(m.atoms, m.C + m.O + m.H);
+      seen++;
+    });
+    /* every atom sits inside a molecule */
+    assert.equal(count(svg, /class="atom /g), molecules(svg).reduce((n, m) => n + m.atoms, 0), where + ' loose atoms');
+  };
+  [D.co2(50, 50, 10), D.o2(50, 50, 10), D.h2o(50, 50, 10), D.co2(0, 0), D.o2(0, 0), D.h2o(0, 0)].forEach((s, i) => { check(s, 'draw ' + i); });
+  figures.forEach(({ where, fig }) => check(fig.svg, where));
+  for (let light = 0; light <= 3; light++) check(M.factorySvg({ light }), 'factory light ' + light);
+  assert.ok(seen > 20, 'checked ' + seen + ' molecules');
+});
+
+test('molecule counts per picture: equation, map, exchange, outputs, energy', () => {
+  assert.equal(nMol(equation, 'h2o'), 1); assert.equal(nMol(equation, 'co2'), 1); assert.equal(nMol(equation, 'o2'), 1); assert.equal(nGlucose(equation), 1);
+  assert.equal(nMol(mapPic, 'h2o'), 1); assert.equal(nMol(mapPic, 'co2'), 2, 'map: raw materials + factors');
+  assert.equal(nMol(mapPic, 'o2'), 2, 'map: products + meaning'); assert.equal(nGlucose(mapPic), 2);
+  assert.equal(nMol(exchange, 'co2'), 1); assert.equal(nMol(exchange, 'o2'), 1); assert.equal(nDrop(exchange), 1);
+  assert.equal(nMol(inputs, 'co2'), 1); assert.equal(nDrop(inputs), 2);
+  assert.equal(nMol(outputs, 'o2'), 1);
+  assert.equal(nMol(stomaPic, 'co2'), 1); assert.equal(nMol(stomaPic, 'o2'), 1);
+  assert.equal(nMol(waterPic, 'co2'), 2);
+  assert.equal(nGlucose(energy), 2);
+  assert.equal(kp[0], equation, 'the summary reuses the equation picture');
+});
+
+test('starch is a chain of 5 glucose units (4 links); the outputs picture has 3 loose glucose + 5 in the chain', () => {
+  const chain = M.draw.starch(0, 0, 5);
+  assert.equal(nGlucose(chain), 5);
+  assert.equal(count(chain, /<line /g), 4);
+  [1, 2, 7].forEach((n) => assert.equal(nGlucose(M.draw.starch(0, 0, n)), n));
+  assert.equal(nGlucose(outputs), 8);
+  assert.ok(outputs.includes(M.draw.starch(100, 196, 5, 11)), 'the chain is in the picture');
+});
+
+test('chloroplasts: the zoomed cell has 8 around 1 nucleus; the factory leaf has 6; the leaf-parts picture 3', () => {
+  assert.equal(nChloro(chloroPic), 8);
+  assert.equal(count(chloroPic, /fill="#c4b5fd"/g), 1, 'one nucleus');
+  assert.match(chainBlocks[1].items[1].alt.en, /8 green chloroplasts/);
+  assert.equal(nChloro(M.factorySvg(M.DEFAULT)), 6);
+  for (let light = 0; light <= 3; light++) assert.equal(nChloro(M.factorySvg({ light })), 6, 'light ' + light);
+  assert.equal(nChloro(kp[2]), 3);
+  assert.equal(nChloro(mapPic), 2);
+});
+
+test('stomata pictures: state classes match what the text says', () => {
+  same(stomata(stomaPic), ['open']);
+  same(stomata(waterPic), ['open', 'closed']);
+  same(stomata(kp[2]), ['open']);
+  same(stomata(M.draw.stoma(0, 0, 1, 'half')), ['half']);
+  same(stomata(M.draw.stoma(0, 0, 1)), ['open']);
+  /* the pore is narrower the less water there is: read the gap from the dark ellipse */
+  const pore = (st) => +/<ellipse cx="[\d.-]+" cy="[\d.-]+" rx="([\d.]+)"/.exec(M.draw.stoma(0, 0, 1, st))[1];
+  assert.ok(pore('open') > pore('half') && pore('half') > pore('closed'));
+});
+
+test('water picture: left has 3 drops and an open stoma, right a closed stoma with a cross', () => {
+  assert.equal(nDrop(waterPic), 3);
+  assert.equal(cls(waterPic, 'cross'), 1);
+  const open = waterPic.indexOf('data-state="open"'), closed = waterPic.indexOf('data-state="closed"');
+  assert.ok(open > -1 && closed > open);
+  const cx = (i) => +/<ellipse cx="([\d.]+)"/.exec(waterPic.slice(i))[1];
+  assert.ok(cx(open) < 200 && cx(closed) > 200, 'open on the left half, closed on the right half');
+  assert.ok(+/<path class="cross" d="M([\d.]+)/.exec(waterPic)[1] > 200, 'the cross is on the closed side');
+});
+
+test('leaf-count pictures: blade has 1 leaf and 5 light arrows; veins 2 arrows; energy 1 leaf and 2 arrows', () => {
+  assert.equal(count(blade, /class="leaf"/g), 1); assert.equal(nArrow(blade), 5);
+  assert.equal(nArrow(veins), 2);
+  assert.equal(count(energy, /class="leaf"/g), 1); assert.equal(count(energy, /class="sun"/g), 1); assert.equal(nArrow(energy), 2);
+});
+
+test('limit picture: bars light 1, water 1, CO2 .55 (red outline), temperature 1; rate bar .55 = rate(DEFAULT)', () => {
+  const b = bars(limitPic), H = 130, base = 170;
+  same(Object.keys(b).sort(), ['co2', 'light', 'rate', 'temp', 'water']);
+  const f = M.factors({ light: 3, water: 2, co2: 1, temp: 30 });
+  same(f, { light: 1, water: 1, co2: 0.55, temp: 1 });
+  ['light', 'water', 'co2', 'temp'].forEach((k) => {
+    assert.ok(Math.abs(b[k].h - f[k] * H) < 0.06, k + ' height ' + b[k].h);
+    assert.ok(Math.abs(b[k].y + b[k].h - base) < 0.06, k + ' stands on the baseline');
+  });
+  assert.ok(Math.abs(b.rate.h - 0.55 * H) < 0.06);
+  assert.equal(0.55, M.rate(M.DEFAULT), 'the picture rate is the default rate');
+  assert.equal(b.rate.h, b.co2.h, 'rate bar is as tall as the lowest bar');
+  assert.ok(b.co2.h < b.light.h);
+  ['light', 'water', 'temp', 'rate'].forEach((k) => assert.notEqual(b[k].stroke, '#dc2626', k + ' not red'));
+  assert.equal(b.co2.stroke, '#dc2626');
+  assert.ok(b.co2.sw > b.light.sw, 'red outline is thicker');
+  assert.equal(count(limitPic, /stroke="#dc2626" stroke-width="4"/g), 1, 'exactly one red outline');
+  assert.equal(kp[3], limitPic, 'the summary reuses the limit picture');
+  assert.equal(count(limitPic, /class="thermo"/g), 1);
+});
+
+test('graph pictures: light and CO2 rise then flatten/fall, temperature follows tempFactor point by point', () => {
+  const lc = curves(lightPic);
+  assert.equal(lc.length, 2);
+  lc[0].slice(1).forEach((p, i) => assert.ok(p[1] <= lc[0][i][1] + 0.001, 'light curve rises (y goes up the page) at ' + i));
+  lc[1].slice(1).forEach((p, i) => assert.ok(p[1] >= lc[1][i][1] - 0.001, 'harsh-light end falls at ' + i));
+  assert.deepEqual(lc[0][lc[0].length - 1], lc[1][0], 'the two parts join');
+  assert.ok(lc[0][0][1] === 170 && lc[1][lc[1].length - 1][1] > lc[1][0][1]);
+  const cc = curves(co2Pic);
+  assert.equal(cc.length, 2);
+  assert.equal(cc[0][0][1], 170, 'no photosynthesis at the start');
+  cc[0].slice(1).forEach((p, i) => assert.ok(p[1] <= cc[0][i][1] + 0.001, 'CO2 curve rises at ' + i));
+  cc[1].slice(1).forEach((p, i) => assert.ok(p[1] >= cc[1][i][1] - 0.001, 'poisoned end falls at ' + i));
+  assert.deepEqual(cc[0][cc[0].length - 1], cc[1][0]);
+  assert.equal(count(co2Pic, /fill="#fee2e2"/g), 1, 'red zone');
+  const tc = curves(tempPic);
+  assert.equal(tc.length, 1);
+  assert.equal(tc[0].length, 11);
+  tc[0].forEach((p, i) => {
+    const c = i * 5;
+    assert.ok(Math.abs(p[0] - (50 + 320 * c / 50)) < 0.06, 'x at ' + c);
+    assert.ok(Math.abs(p[1] - (170 - 112 * M.tempFactor(c))) < 0.06, 'y at ' + c + ' °C');
+  });
+  const top = Math.min(...tc[0].map((p) => p[1]));
+  same(tc[0].filter((p) => p[1] === top).map((p) => p[0]), [210, 242, 274], 'the peak covers 25, 30 and 35 degrees');
+  const band = /<rect x="([\d.]+)" y="[\d.-]+" width="([\d.]+)" height="[\d.]+" fill="#dcfce7"/.exec(tempPic);
+  assert.ok(band && Math.abs(+band[1] - 210) < 0.06 && Math.abs(+band[1] + +band[2] - 274) < 0.06, 'green band spans 25..35');
+});
+
+test('iodine picture: lit leaf blue-violet, covered strip pale', () => {
+  assert.equal(count(iodinePic, /starch-blue/g), 1);
+  assert.equal(count(iodinePic, /starch-pale/g), 1);
+  assert.ok(iodinePic.indexOf('starch-blue') < iodinePic.indexOf('starch-pale'), 'strip is drawn over the leaf');
+  assert.equal(M.draw.colors.starch, '#3730a3');
+  assert.ok(iodinePic.includes('fill="' + M.draw.colors.starch + '"') && iodinePic.includes('fill="' + M.draw.colors.pale + '"'));
+});
+
+test('pondweed picture: glass A (dark) has 0 bubbles, glass B (sun) 3 bubbles and the gas in the tube', () => {
+  assert.equal(nBubble(pondweedPic), 3);
+  [...pondweedPic.matchAll(/class="bubble" cx="([\d.]+)"/g)].forEach((r) => assert.ok(+r[1] > 200, 'bubble on the sunny side, x ' + r[1]));
+  assert.equal(cls(pondweedPic, 'gas'), 1);
+  assert.ok(+/class="gas" x="([\d.]+)"/.exec(pondweedPic)[1] > 200, 'gas only in the sunny tube');
+  assert.equal(count(pondweedPic, /class="moon"/g), 1);
+  assert.equal(count(pondweedPic, /class="sun"/g), 1);
+  assert.ok(pondweedPic.indexOf('class="moon"') < pondweedPic.indexOf('class="sun"'));
+});
+
+test('fish tank: 6 bubbles, 3 sprigs of weed, 2 fish, and the alt says the same in English', () => {
+  assert.equal(nBubble(tankPic), 6);
+  assert.equal(count(tankPic, /<path d="M\d+,182 Q[^"]*" fill="none" stroke="#15803d" stroke-width="4"/g), 3, '3 stems');
+  assert.equal(count(tankPic, /<ellipse /g), 12, '3 stems x 4 leaves');
+  assert.equal(count(tankPic, /<path d="M\d+,\d+ q[^"]*Z[^"]*" fill="#(?:fb923c|facc15)"/g), 2, '2 fish');
+  assert.equal(count(tankPic, /class="sun"/g), 1);
+  const en = steps.apply.figure.alt.en;
+  assert.match(en, /three sprigs/); assert.match(en, /6 small bubbles/); assert.match(en, /two fish/);
+});
+
+test('hook, wood, cactus, meaning and map pictures have their key parts', () => {
+  assert.match(hookPic, /^<svg viewBox="0 0 400 250"/);
+  assert.match(woodPic, /^<svg viewBox="0 0 400 240"/);
+  assert.match(cactusPic, /^<svg viewBox="0 0 400 230"/);
+  assert.match(mapPic, /^<svg viewBox="0 0 400 494"/);
+  assert.equal(count(cactusPic, /class="sun"/g), 1);
+  assert.equal(nMol(kp[4], 'o2'), 1);
+  assert.equal(count(kp[4], /fill="#f97316"/g), 2, 'two fruits');
+  assert.equal(count(mapPic, /class="sun"/g), 2, 'sun in the centre and in the factors box');
+  assert.equal(count(mapPic, /class="thermo"/g), 1);
+  assert.equal(nChloro(mapPic), 2);
+});
+
+/* ---------- the lab's own drawing ---------- */
+test('factorySvg: viewBox, no NaN, balanced, for all 396 states', () => {
+  ALL.forEach((s) => {
+    const svg = M.factorySvg(s);
+    assert.match(svg, /^<svg viewBox="0 0 400 300"/);
+    assert.ok(!/NaN|undefined|Infinity/.test(svg), JSON.stringify(s));
+    assert.equal(count(svg, /<text[ >]/g), count(svg, /<\/text>/g));
+    assert.equal(count(svg, /<g[ >]/g), count(svg, /<\/g>/g));
+    [...svg.matchAll(/<text[^>]*class="en"[^>]*>(.*?)<\/text>/g)].forEach((t) => assert.ok(!VN.test(t[1]), t[1]));
+  });
+});
+
+test('factorySvg draws what the model says: bubbles, stoma, drops, moon or sun, glucose flow, cross', () => {
+  ALL.forEach((s) => {
+    const svg = M.factorySvg(s), key = JSON.stringify(s);
+    assert.equal(nBubble(svg), M.bubbles(s), 'bubbles ' + key);
+    same(stomata(svg), [M.stomata(s)]);
+    assert.equal(nDrop(svg), [0, 2, 4][s.water], 'soil drops ' + key);
+    assert.equal(count(svg, /class="moon"/g), s.light === 0 ? 1 : 0, 'moon ' + key);
+    assert.equal(count(svg, /class="sun"/g), s.light === 0 ? 0 : 1, 'sun ' + key);
+    assert.equal(count(svg, /class="glucose-flow"/g), M.rate(s) > 0 ? 1 : 0, 'glucose flow ' + key);
+    assert.equal(cls(svg, 'cross'), s.water === 0 ? 1 : 0, 'cross ' + key);
+    assert.equal(count(svg, /class="leaf"/g), 1);
+    assert.equal(count(svg, /class="thermo"/g), 1);
+    assert.equal(count(svg, /class="mol mol-co2"/g), 1);
+  });
+  assert.equal(stomata(M.factorySvg(M.DEFAULT, { inset: false })).length, 0, 'no inset, no zoomed stoma');
+});
+
+test('factorySvg: the thermometer mercury rises with the temperature', () => {
+  const level = (temp) => +/<rect x="[\d.]+" y="([\d.]+)" width="7"/.exec(M.factorySvg({ temp }))[1];
+  for (let t = 0; t < 50; t += 5) assert.ok(level(t + 5) < level(t), 'mercury rises ' + t);
+});
+
+test('iodineSvg: draws the plant preparation, then the result colours from the model', () => {
+  [false, true].forEach((dark) => [false, true].forEach((cover) => [false, true].forEach((sun) => {
+    const st = { dark, cover, sun }, key = JSON.stringify(st);
+    const before = M.iodineSvg(st);
+    assert.match(before, /^<svg viewBox="0 0 400 230"/);
+    assert.ok(!/NaN|undefined/.test(before));
+    assert.equal(count(before, /class="leaf"/g), 1, key);
+    assert.equal(count(before, /class="paper"/g), cover ? 1 : 0, 'paper ' + key);
+    assert.equal(count(before, /class="moon"/g), dark ? 1 : 0, 'moon ' + key);
+    assert.equal(count(before, /class="sun"/g), sun ? 1 : 0, 'sun ' + key);
+    assert.equal(count(before, /starch-/g), 0);
+    const after = M.iodineSvg(Object.assign({ tested: true }, st)), r = M.iodine(st);
+    assert.ok(!/NaN|undefined/.test(after));
+    assert.equal(count(after, /class="paper"/g), 0, 'paper is off for the test ' + key);
+    assert.equal(count(after, new RegExp('class="leaf starch-' + r.open + '"', 'g')), 1, 'leaf colour ' + key);
+    const other = r.open === 'blue' ? 'pale' : 'blue';
+    assert.equal(count(after, new RegExp('class="starch-' + (cover ? r.covered : 'none') + '"', 'g')), cover ? 1 : 0, 'covered strip ' + key);
+    assert.equal(count(after, new RegExp('starch-' + other, 'g')), cover && r.covered === other ? 1 : 0, 'no stray colour ' + key);
+  })));
+});
+
+/* ================= 3. questions ================= */
+const allMcq = checks.concat(practice, apply).filter((q) => q.type === 'mcq');
+
+test('every mcq has exactly one correct option, and every option has bilingual text and feedback', () => {
+  assert.equal(allMcq.length, 10);
+  allMcq.forEach((q) => {
+    bi(q.prompt, q.id + ' prompt'); bi(q.explain, q.id + ' explain');
+    assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' one correct');
+    q.options.forEach((o, i) => { bi(o.text, q.id + ' option ' + i); bi(o.feedback, q.id + ' feedback ' + i); });
+  });
+});
+
+test('option counts per question', () => {
+  const n = {};
+  allMcq.forEach((q) => { n[q.id] = q.options.length; });
+  same(n, { 'c-wood': 4, 'c-greenhouse': 3, 'p-soil-error': 4, 'p-lamp': 3, 'p-saturate': 3, 'p-cactus': 4, 'a-fishtank': 3, 'a-shade': 4, 'a-density': 3, 'a-indoor': 3 });
+});
+
+test('hook: three options, the answer is index 1 and the reveal is bilingual', () => {
+  const h = steps.hook;
+  assert.equal(h.options.length, 3);
+  assert.equal(h.answer, 1);
+  assert.match(h.options[1].text.en, /water and carbon dioxide/);
+  bi(h.scenario, 'scenario'); bi(h.prompt, 'prompt'); bi(h.reveal, 'reveal');
+  h.options.forEach((o, i) => bi(o.text, 'hook option ' + i));
+  assert.equal(h.figure.alt.en.length > 0, true);
+});
+
+test('correct answers by position: a-indoor is the second option, the rest the first', () => {
+  allMcq.forEach((q) => {
+    const want = q.id === 'a-indoor' ? 1 : 0;
+    assert.equal(q.options.findIndex((o) => o.correct), want, q.id);
+  });
+});
+
+test('question kinds are valid and spread', () => {
+  const kinds = new Set(['explain', 'what-if', 'find-error', 'compute', 'real-world', 'predict', 'connect']);
+  practice.concat(apply).forEach((q) => assert.ok(kinds.has(q.kind), q.id + ' kind ' + q.kind));
+  same(practice.map((q) => q.id), ['p-sort', 'p-soil-error', 'p-lamp', 'p-saturate', 'p-water-path', 'p-cactus', 'p-stomata-count']);
+  same(apply.map((q) => q.id), ['a-fishtank', 'a-shade', 'a-density', 'a-indoor']);
+  assert.ok(apply.every((q) => q.kind === 'real-world'));
+  assert.equal(new Set(practice.concat(apply).map((q) => q.kind)).size >= 5, true);
+});
+
+test('p-sort: 6 cards into raw material / product / condition, found by their English text', () => {
+  const q = practice.find((x) => x.id === 'p-sort');
+  assert.equal(q.type, 'classify');
+  same(q.buckets.map((b) => b.id), ['in', 'out', 'need']);
+  q.buckets.forEach((b) => bi(b.label, 'bucket ' + b.id));
+  assert.equal(q.items.length, 6);
+  const bucketOf = (en) => q.items.find((i) => i.text.en === en).bucket;
+  assert.equal(bucketOf('Water'), 'in');
+  assert.equal(bucketOf('Carbon dioxide'), 'in');
+  assert.equal(bucketOf('Glucose'), 'out');
+  assert.equal(bucketOf('Oxygen'), 'out');
+  assert.equal(bucketOf('Light'), 'need');
+  assert.equal(bucketOf('Chlorophyll'), 'need');
+  /* the cards agree with the model's equation */
+  const e = M.equation();
+  e.inputs.forEach((x) => assert.equal(bucketOf(x[0].toUpperCase() + x.slice(1)), 'in', x));
+  e.outputs.forEach((x) => assert.equal(bucketOf(x[0].toUpperCase() + x.slice(1)), 'out', x));
+  e.needs.forEach((x) => assert.equal(bucketOf(x[0].toUpperCase() + x.slice(1)), 'need', x));
+  q.items.forEach((i) => { bi(i.text, 'item'); bi(i.feedback, 'item feedback'); assert.ok(q.buckets.some((b) => b.id === i.bucket)); });
+  bi(q.prompt, 'prompt'); bi(q.explain, 'explain');
+  assert.equal(new Set(q.items.map((i) => i.bucket)).size, 3);
+});
+
+test('p-water-path: the five stations in the order soil, roots, stem, leaf veins, chloroplasts', () => {
+  const q = practice.find((x) => x.id === 'p-water-path');
+  assert.equal(q.type, 'order');
+  same(q.items.map((i) => i.text.en), ['Soil', 'Roots', 'Stem', 'Leaf veins', 'Chloroplasts in leaf cells']);
+  q.items.forEach((i, k) => bi(i.text, 'item ' + k));
+  bi(q.wrongFeedback, 'wrongFeedback'); bi(q.explain, 'explain'); bi(q.prompt, 'prompt');
+});
+
+test('p-stomata-count: 30 000 x 4 = 120 000, traps 7 500, 30 004 and 12 000 are wrong and have feedback', () => {
+  const q = practice.find((x) => x.id === 'p-stomata-count');
+  assert.equal(q.type, 'numeric');
+  assert.equal(q.answer, 30000 * 4);
+  assert.equal(q.answer, 120000);
+  assert.equal(q.tolerance, 0);
+  bi(q.unit, 'unit');
+  same(q.commonErrors.map((e) => e.value).sort((a, b) => a - b), [7500, 12000, 30004]);
+  same(q.commonErrors.map((e) => e.value).sort((a, b) => a - b), [30000 / 4, 30000 * 4 / 10, 30000 + 4].sort((a, b) => a - b));
+  q.commonErrors.forEach((e) => { bi(e.feedback, 'trap ' + e.value); assert.ok(Math.abs(e.value - q.answer) > q.tolerance); });
+  assert.equal(new Set(q.commonErrors.map((e) => e.value)).size, 3);
+  [0, 12000, 7500, 30004, 119999, 120001, 1200000].forEach((v) => assert.ok(Math.abs(v - q.answer) > q.tolerance, String(v)));
+  bi(q.wrongFeedback, 'wrongFeedback'); bi(q.explain, 'explain'); bi(q.prompt, 'prompt');
+  assert.match(q.prompt.en, /30 000/); assert.match(q.prompt.en, /4 cm/);
+  assert.match(q.explain.en, /120 000/);
+});
+
+test('questions agree with the model: greenhouse, saturation, temperature, lamp', () => {
+  /* c-greenhouse: strong light, enough water, 30 C, little CO2 -> more lamps change (almost) nothing */
+  const gh = { light: 3, water: 2, co2: 1, temp: 30 };
+  assert.equal(M.limiting(gh), 'co2');
+  assert.equal(M.rate(gh), M.rate({ light: 2, water: 2, co2: 1, temp: 30 }));
+  assert.ok(M.rate({ light: 3, water: 2, co2: 2, temp: 30 }) > M.rate(gh), 'adding CO2 does help');
+  assert.ok(M.rate(gh) > 0, 'photosynthesis does not stop');
+  /* p-saturate: more CO2 raises the rate */
+  assert.ok(M.rate({ light: 3, water: 2, co2: 2, temp: 30 }) > M.rate({ light: 3, water: 2, co2: 1, temp: 30 }));
+  /* p-lamp: less light, fewer bubbles (when light is the shortest factor) */
+  const room = { water: 2, co2: 2, temp: 30 };
+  assert.ok(M.bubbles(Object.assign({ light: 1 }, room)) < M.bubbles(Object.assign({ light: 2 }, room)));
+  assert.ok(M.bubbles(Object.assign({ light: 2 }, room)) < M.bubbles(Object.assign({ light: 3 }, room)));
+  /* a-shade: too hot or too cold is slower than 25-35 */
+  [5, 10, 40, 45].forEach((t) => assert.ok(M.rate({ light: 3, water: 2, co2: 2, temp: t }) < M.rate({ light: 3, water: 2, co2: 2, temp: 30 }), t + ' °C'));
+});
+
+test('review cards: 9 unique ids with front and back; the equation and limit cards carry the same pictures', () => {
+  const c = steps.review.cards;
+  assert.equal(c.length, 9);
+  c.forEach((x) => { bi(x.front, x.id + ' front'); bi(x.back, x.id + ' back'); });
+  same(c.filter((x) => x.figure).map((x) => x.id), ['equation', 'limiting']);
+  assert.equal(c.find((x) => x.id === 'equation').figure.svg, equation);
+  assert.equal(c.find((x) => x.id === 'limiting').figure.svg, limitPic);
+  assert.match(c.find((x) => x.id === 'equation').back.en, /Water \+ Carbon dioxide → Glucose \+ Oxygen/);
+});
+
+test('why step: chain items and key points have a picture and a bilingual line; callouts and texts are bilingual', () => {
+  chainBlocks.forEach((c, i) => {
+    bi(c.title, 'chain ' + i + ' title');
+    c.items.forEach((it, j) => { bi(it.alt, 'chain ' + i + '.' + j + ' alt'); bi(it.text, 'chain ' + i + '.' + j + ' text'); });
+  });
+  steps.summary.keyPoints.forEach((k, i) => { bi(k.alt, 'keypoint ' + i + ' alt'); bi(k.text, 'keypoint ' + i); });
+  assert.equal(steps.summary.keyPoints.length, 5);
+  blocks.filter((b) => b.type === 'callout' || b.type === 'text').forEach((b) => bi(b.text, b.type));
+  same(blocks.filter((b) => b.type === 'callout').map((b) => b.kind), ['myth', 'model', 'myth', 'warning', 'model']);
+  bi(steps.summary.figure.alt, 'map alt'); bi(steps.summary.figure.caption, 'map caption');
+});
+
+test('summary link, apply intro / mission and terms / videos are bilingual', () => {
+  same(steps.summary.links.map((l) => l.lesson), ['p7-light-shadow']);
+  steps.summary.links.forEach((l) => { bi(l.note, 'link note'); assert.ok(KL.nodes[l.lesson], 'linked lesson exists'); });
+  bi(steps.apply.intro, 'apply intro'); bi(steps.apply.mission, 'mission'); bi(steps.explore.intro, 'explore intro');
+  bi(lesson.summary, 'summary');
+  assert.ok(lesson.terms.length >= 10);
+  lesson.terms.forEach((t) => { assert.ok(t.vi.trim() && t.en.trim(), 'term'); assert.ok(!VN.test(t.en), t.en); if (t.note) bi(t.note, 'term note'); });
+  assert.equal(lesson.videos.length, 4);
+  lesson.videos.forEach((v) => { bi(v.title, 'video title'); assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/); assert.equal(v.kind, 'search'); });
+});
+
+/* ================= 4. ids, text, explore ================= */
+test('every question, card and task id is unique', () => {
+  const ids = [].concat(checks.map((q) => q.id), practice.map((q) => q.id), apply.map((q) => q.id), steps.review.cards.map((c) => c.id), steps.explore.tasks.map((t) => t.id));
+  assert.equal(new Set(ids).size, ids.length, 'duplicate ids: ' + ids);
+});
+
+test('every {vi, en} pair in the lesson is non-empty, and en has no Vietnamese letters', () => {
+  let n = 0;
+  (function walk(o, where) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.vi === 'string' || typeof o.en === 'string') {
+      n++;
+      assert.ok(typeof o.vi === 'string' && o.vi.trim() && typeof o.en === 'string' && o.en.trim(), where + ' vi and en');
+      assert.ok(!VN.test(o.en), where + ' en has Vietnamese letters: ' + o.en);
+      return;
+    }
+    Object.keys(o).forEach((k) => walk(o[k], where + '.' + k));
+  })(lesson, 'lesson');
+  assert.ok(n > 150, 'checked ' + n + ' pairs');
+});
+
+test('the model and widget strings in en carry no Vietnamese letters', () => {
+  const e = M.equation();
+  assert.ok(!VN.test(e.en));
+  assert.ok(M.equation().vi.trim().length > 0);
+  const strings = widgetSrc.match(/en: '(?:[^'\\]|\\.)*'/g) || [];
+  assert.ok(strings.length > 40, 'found ' + strings.length + ' English strings');
+  strings.forEach((s) => assert.ok(!VN.test(s), s));
+});
+
+test('explore: the widget is registered and its five tasks match the ctx.done calls in widgets.js exactly', () => {
+  assert.equal(steps.explore.widget, 'b7-photosynthesis/leaf-factory');
+  assert.equal(typeof KL.widgets['b7-photosynthesis/leaf-factory'], 'function');
+  const done = new Set([...widgetSrc.matchAll(/ctx\.done\('([\w-]+)'\)/g)].map((r) => r[1]));
+  const ids = steps.explore.tasks.map((t) => t.id);
+  same(ids, ['dark', 'saturate', 'dry', 'temp', 'iodine']);
+  same([...done].sort(), [...ids].sort());
+  ids.forEach((id) => assert.ok(done.has(id), id + ' is reported by the widget'));
+  steps.explore.tasks.forEach((t) => { assert.equal(t.auto, true); bi(t.text, t.id); });
+});
+
+test('the done conditions in the widget are the ones the tasks need', () => {
+  assert.match(widgetSrc, /if \(s\.light === 0\) ctx\.done\('dark'\)/);
+  assert.match(widgetSrc, /if \(s\.light === 3 && r > 0 && model\.rate\(Object\.assign\(\{\}, s, \{ light: 2 \}\)\) === r\) ctx\.done\('saturate'\)/);
+  assert.match(widgetSrc, /if \(s\.water === 0 && s\.light > 0\) ctx\.done\('dry'\)/);
+  assert.match(widgetSrc, /if \(\(s\.temp >= 40 \|\| s\.temp <= 10\) && s\.light > 0\) ctx\.done\('temp'\)/);
+  assert.match(widgetSrc, /if \(io\.tested && model\.iodine\(io\)\.proves\) ctx\.done\('iodine'\)/);
+});
+
+test('each explore condition can be reached with the buttons the widget offers (read from the model)', () => {
+  const clampTemp = (t) => Math.max(0, Math.min(50, t));
+  /* dark: light level 0 exists */
+  assert.ok(M.LIGHT.length === 4 && M.LIGHT[0] === 0);
+  /* saturate: from the default (light Medium), Strong gives the same positive rate */
+  const s0 = Object.assign({}, M.DEFAULT), s1 = Object.assign({}, s0, { light: 3 });
+  assert.ok(M.rate(s1) > 0 && M.rate(Object.assign({}, s1, { light: 2 })) === M.rate(s1));
+  /* dry: water level 0 with light on */
+  const dry = Object.assign({}, s0, { water: 0 });
+  assert.ok(dry.light > 0 && M.stomata(dry) === 'closed' && M.rate(dry) > 0);
+  /* temp: from 30 in steps of -5 / +5 the widget reaches 10 and 40 with light on and a positive rate */
+  let t = 30; while (t > 10) t = clampTemp(t - 5);
+  assert.equal(t, 10);
+  assert.ok(M.rate(Object.assign({}, s0, { temp: 10 })) > 0);
+  t = 10; while (t < 40) t = clampTemp(t + 5);
+  assert.equal(t, 40);
+  assert.ok(M.rate(Object.assign({}, s0, { temp: 40 })) > 0);
+  /* iodine: dark + cover + sun + test proves it */
+  assert.equal(M.iodine({ dark: true, cover: true, sun: true }).proves, true);
+  /* and only that one combination does */
+  let proving = 0;
+  [false, true].forEach((a) => [false, true].forEach((b) => [false, true].forEach((c) => { if (M.iodine({ dark: a, cover: b, sun: c }).proves) proving++; })));
+  assert.equal(proving, 1);
+});
