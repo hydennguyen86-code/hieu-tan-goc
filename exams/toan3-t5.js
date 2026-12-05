@@ -110,8 +110,8 @@
       borrow('p-apple'),
       q('t3-trees-most', 'explain', 'Xem bảng số liệu. Lớp nào trồng được nhiều cây nhất?', 'Look at the table. Which class planted the most trees?', [
         o('Lớp 3B', 'Class 3B', 'Đúng rồi. 32 lớn hơn 30, 28 và 25.', 'Right. 32 is more than 30, 28 and 25.', true),
-        o('Lớp 3C', 'Class 3C', 'Con so chữ số hàng đơn vị (8 lớn nhất). Phải so hàng chục trước: 3 chục lớn hơn 2 chục.', 'You compared the ones digit (8 is biggest). Compare tens first: 3 tens beat 2 tens.'),
-        o('Lớp 3D', 'Class 3D', 'Con chọn lớp ở cột cuối bảng. Phải so các số: 32 lớn hơn 30.', 'You picked the last column. Compare the numbers: 32 is more than 30.')
+        o('Lớp 3C', 'Class 3C', 'Con so chữ số hàng đơn vị (8 lớn nhất). Phải so hàng chục trước, thấy 3 chục lớn hơn 2 chục.', 'You compared the ones digit (8 is biggest). Compare tens first: 3 tens beat 2 tens.'),
+        o('Lớp 3D', 'Class 3D', 'Con chọn lớp ở cột cuối bảng. Phải so các số, thấy 32 lớn hơn 30.', 'You picked the last column. Compare the numbers: 32 is more than 30.')
       ], 'So bốn số 25, 32, 28, 30. Số lớn nhất là 32, của lớp 3B.', 'Compare 25, 32, 28 and 30. The largest is 32, class 3B.', treesFig),
       q('t3-trees-total', 'compute', 'Xem bảng số liệu. Cả bốn lớp trồng được bao nhiêu cây?', 'Look at the table. How many trees did the four classes plant altogether?', [
         o('115 cây', '115 trees', 'Đúng rồi. 25 + 32 + 28 + 30 = 115.', 'Right. 25 + 32 + 28 + 30 = 115.', true),
@@ -124,7 +124,7 @@
         o('13 cây', '13 trees', 'Ở hàng đơn vị con lấy 5 − 2 = 3. 2 không trừ được 5 thì lấy 12 − 5 = 7, rồi nhớ 1.', 'In the ones you did 5 − 2 = 3. 2 − 5 does not work, so do 12 − 5 = 7 and borrow 1.')
       ], 'Lấy số cây lớp 3B trừ số cây lớp 3A: 32 − 25 = 7 (cây).', '3B minus 3A: 32 − 25 = 7 trees.', treesFig),
       q('t3-tally', 'compute', 'Bạn Mai ghi vạch kiểm đếm màu các bạn thích. Mỗi nhóm có vạch chéo đỏ là 5. Có bao nhiêu bạn thích màu xanh?', 'Mai made tally marks for favourite colours. Each group with a red slash is 5. How many children like blue?', [
-        o('8 bạn', '8 children', 'Đúng rồi. Một nhóm 5 vạch và 3 vạch lẻ: 5 + 3 = 8.', 'Right. One group of 5 and 3 more: 5 + 3 = 8.', true),
+        o('8 bạn', '8 children', 'Đúng rồi. Một nhóm 5 vạch và 3 vạch lẻ là 5 + 3 = 8.', 'Right. One group of 5 and 3 more: 5 + 3 = 8.', true),
         o('7 bạn', '7 children', 'Con chỉ đếm vạch đứng, quên vạch chéo. Mỗi nhóm có vạch chéo là 5 vạch.', 'You counted only the upright marks. A group with a slash is 5.'),
         o('2 bạn', '2 children', 'Con đếm số nhóm vạch. Phải đếm số vạch, mỗi vạch là một bạn.', 'You counted the groups. Count the marks: one mark is one child.')
       ], 'Hàng Xanh có một nhóm 5 và 3 vạch nữa, vậy là 8 bạn.', 'The Blue row has a group of 5 and 3 more: 8 children.',
@@ -137,19 +137,19 @@
         fig(figToys, 'Mười đồ chơi: 3 quả bóng đỏ, 2 quả bóng xanh, 1 khối vuông đỏ và 4 khối vuông xanh.', 'Ten toys: 3 red balls, 2 blue balls, 1 red cube and 4 blue cubes.'))
     ] },
     { title: { vi: 'Phần 2 · Khả năng xảy ra của một sự kiện (Bài 74)', en: 'Part 2 · How likely is an event? (Lesson 74)' }, items: [
-      q('t3-certain', 'explain', 'Hộp có 5 viên bi đỏ như hình. Không nhìn, con lấy ra 1 viên. Việc "lấy được viên bi đỏ" là thế nào?', 'The box has 5 red marbles. Without looking, you take 1. "You get a red marble" is…', [
+      q('t3-certain', 'explain', 'Hộp có 5 viên bi đỏ như hình. Không nhìn, con lấy ra 1 viên. Khả năng lấy được viên bi đỏ là thế nào?', 'The box has 5 red marbles. Without looking, you take 1. "You get a red marble" is…', [
         o('Chắc chắn', 'Certain', 'Đúng rồi. Trong hộp chỉ có bi đỏ, viên nào lấy ra cũng màu đỏ.', 'Right. There are only red marbles, so any one you take is red.', true),
         o('Có thể', 'Possible', '"Có thể" là lúc xảy ra, lúc không. Ở đây lần nào cũng ra bi đỏ, nên là chắc chắn.', '"Possible" means it may or may not happen. Here it happens every time: certain.'),
         o('Không thể', 'Impossible', 'Hộp toàn bi đỏ thì không thể lấy ra màu khác. Lấy được bi đỏ là chắc chắn.', 'The box is all red, so you can only get red. That is certain.')
       ], 'Mọi viên trong hộp đều đỏ, nên lấy được bi đỏ là chắc chắn.', 'Every marble is red, so getting red is certain.',
         fig(figAllRed, 'Hộp có 5 viên bi, cả 5 viên đều màu đỏ.', 'A box with 5 marbles, all red.')),
-      q('t3-impossible', 'explain', 'Hộp có 3 viên bi đỏ và 2 viên bi xanh như hình. Không nhìn, con lấy ra 1 viên. Việc "lấy được viên bi vàng" là thế nào?', 'The box has 3 red and 2 blue marbles. Without looking, you take 1. "You get a yellow marble" is…', [
+      q('t3-impossible', 'explain', 'Hộp có 3 viên bi đỏ và 2 viên bi xanh như hình. Không nhìn, con lấy ra 1 viên. Khả năng lấy được viên bi vàng là thế nào?', 'The box has 3 red and 2 blue marbles. Without looking, you take 1. "You get a yellow marble" is…', [
         o('Không thể', 'Impossible', 'Đúng rồi. Trong hộp không có viên bi vàng nào.', 'Right. There is no yellow marble in the box.', true),
         o('Có thể', 'Possible', 'Con nghĩ lấy ngẫu nhiên thì màu gì cũng có thể ra. Nhưng hộp không có bi vàng.', 'Picking blindly cannot give a colour that is not there. No yellow marbles.'),
         o('Chắc chắn', 'Certain', 'Trong hộp chỉ có bi đỏ và bi xanh. Bi vàng không bao giờ lấy được.', 'The box has only red and blue. Yellow can never come out.')
       ], 'Hộp không có bi vàng, nên lấy được bi vàng là không thể.', 'No yellow marbles, so getting yellow is impossible.',
         fig(figMixed, mixedAlt[0], mixedAlt[1])),
-      q('t3-possible', 'explain', 'Hộp có 3 viên bi đỏ và 2 viên bi xanh như hình. Không nhìn, con lấy ra 1 viên. Việc "lấy được viên bi xanh" là thế nào?', 'The box has 3 red and 2 blue marbles. Without looking, you take 1. "You get a blue marble" is…', [
+      q('t3-possible', 'explain', 'Hộp có 3 viên bi đỏ và 2 viên bi xanh như hình. Không nhìn, con lấy ra 1 viên. Khả năng lấy được viên bi xanh là thế nào?', 'The box has 3 red and 2 blue marbles. Without looking, you take 1. "You get a blue marble" is…', [
         o('Có thể', 'Possible', 'Đúng rồi. Có bi xanh nên có thể lấy được, nhưng cũng có thể ra bi đỏ.', 'Right. There are blue ones, so it may happen, but you may get red.', true),
         o('Không thể', 'Impossible', 'Bi xanh ít hơn bi đỏ nhưng vẫn có 2 viên. Ít hơn không có nghĩa là không thể.', 'There are fewer blue marbles, but there are still 2. Fewer does not mean impossible.'),
         o('Chắc chắn', 'Certain', 'Trong hộp còn có bi đỏ, nên không chắc chắn lấy được bi xanh.', 'There are red marbles too, so blue is not certain.')
@@ -160,20 +160,20 @@
       q('t3-read-num', 'explain', 'Số 70 605 đọc là gì?', 'How do you read 70,605?', [
         o('Bảy mươi nghìn sáu trăm linh năm', 'Seventy thousand six hundred and five', 'Đúng rồi. 70 nghìn, 6 trăm, 0 chục, 5 đơn vị.', 'Right. 70 thousand, 6 hundreds, 0 tens, 5 ones.', true),
         o('Bảy mươi nghìn sáu trăm năm mươi', 'Seventy thousand six hundred and fifty', 'Con đọc 5 thành năm mươi. Chữ số 5 ở hàng đơn vị, hàng chục là 0 nên đọc "linh năm".', 'You read the 5 as fifty. It is in the ones, with 0 tens: "and five".'),
-        o('Bảy nghìn sáu trăm linh năm', 'Seven thousand six hundred and five', 'Con bỏ mất chữ số 0 ở hàng nghìn. 70 605 có năm chữ số: bảy mươi nghìn.', 'You lost the 0 in the thousands. 70,605 has five digits: seventy thousand.')
+        o('Bảy nghìn sáu trăm linh năm', 'Seven thousand six hundred and five', 'Con bỏ mất chữ số 0 ở hàng nghìn. 70 605 có năm chữ số nên đọc là bảy mươi nghìn.', 'You lost the 0 in the thousands. 70,605 has five digits: seventy thousand.')
       ], 'Tách lớp nghìn: 70 | 605. Đọc "bảy mươi nghìn" rồi "sáu trăm linh năm".', 'Split as 70 | 605: "seventy thousand", then "six hundred and five".'),
       q('t3-prev', 'compute', 'Số liền trước của 60 000 là số nào?', 'What number comes just before 60,000?', [
         o('59 999', '59,999', 'Đúng rồi. 60 000 − 1 = 59 999.', 'Right. 60,000 − 1 = 59,999.', true),
         o('60 001', '60,001', 'Đó là số liền sau (thêm 1). Số liền trước là bớt 1.', 'That is the number after (plus 1). The number before is minus 1.'),
         o('59 000', '59,000', 'Con bớt 1 ở hàng nghìn, tức là bớt 1 000. Số liền trước chỉ bớt 1 đơn vị.', 'You took 1 from the thousands, which is 1,000. The number before is just 1 less.')
-      ], 'Số liền trước bé hơn 1 đơn vị: 60 000 − 1 = 59 999.', 'The number before is 1 less: 59,999.'),
+      ], 'Số liền trước bé hơn 1 đơn vị, nên 60 000 − 1 = 59 999.', 'The number before is 1 less: 59,999.'),
       q('t3-order5', 'explain', 'Dãy nào xếp các số 45 678; 45 768; 45 687 theo thứ tự từ bé đến lớn?', 'Which list puts 45,678; 45,768; 45,687 in order from smallest to largest?', [
         o('45 678; 45 687; 45 768', '45,678; 45,687; 45,768', 'Đúng rồi. Cùng 45 nghìn; so hàng trăm rồi hàng chục.', 'Right. All are 45 thousand; compare hundreds, then tens.', true),
         o('45 768; 45 687; 45 678', '45,768; 45,687; 45,678', 'Con xếp từ lớn đến bé. Đề hỏi từ bé đến lớn.', 'That is largest to smallest. The question asks smallest first.'),
-        o('45 687; 45 678; 45 768', '45,687; 45,678; 45,768', 'Con so hàng đơn vị trước (7 < 8). Phải so hàng chục trước: 45 678 có 7 chục, 45 687 có 8 chục.', 'You compared ones first. Compare tens first: 45,678 has 7 tens, 45,687 has 8.')
+        o('45 687; 45 678; 45 768', '45,687; 45,678; 45,768', 'Con so hàng đơn vị trước (7 < 8). Phải so hàng chục trước, 45 678 có 7 chục còn 45 687 có 8 chục.', 'You compared ones first. Compare tens first: 45,678 has 7 tens, 45,687 has 8.')
       ], 'So từ trái sang phải. Hàng trăm: 6, 7, 6. Hai số có 6 trăm thì so hàng chục: 7 < 8.', 'Compare from the left. Hundreds: 6, 7, 6. For the two with 6 hundreds, compare tens: 7 < 8.'),
       q('t3-expr', 'compute', 'Tính giá trị của biểu thức: 2 000 + 3 000 × 2.', 'Work out 2,000 + 3,000 × 2.', [
-        o('8 000', '8,000', 'Đúng rồi. Nhân trước: 3 000 × 2 = 6 000, rồi 2 000 + 6 000 = 8 000.', 'Right. Multiply first: 6,000, then 2,000 + 6,000 = 8,000.', true),
+        o('8 000', '8,000', 'Đúng rồi. Con nhân trước được 3 000 × 2 = 6 000, rồi cộng 2 000 + 6 000 = 8 000.', 'Right. Multiply first: 6,000, then 2,000 + 6,000 = 8,000.', true),
         o('10 000', '10,000', 'Con tính từ trái sang phải. Biểu thức có cộng và nhân thì nhân trước, cộng sau.', 'You worked left to right. With + and ×, multiply first.'),
         o('6 000', '6,000', 'Con mới tính 3 000 × 2 mà quên cộng 2 000.', 'You did 3,000 × 2 but forgot to add 2,000.')
       ], 'Nhân, chia trước; cộng, trừ sau: 2 000 + 6 000 = 8 000.', 'Multiply first, then add: 2,000 + 6,000 = 8,000.'),
@@ -198,7 +198,7 @@
         o('1 500 ml', '1,500 ml', 'Đúng rồi. Có 3 chai nên 500 × 3 = 1 500.', 'Right. 3 bottles: 500 × 3 = 1,500.', true),
         o('503 ml', '503 ml', 'Con cộng 3 vào 500. Có 3 chai, mỗi chai 500 ml, phải nhân 500 × 3.', 'You added 3. There are 3 bottles of 500 ml: 500 × 3.'),
         o('15 000 ml', '15,000 ml', 'Con viết thừa một chữ số 0. 5 trăm × 3 = 15 trăm, tức 1 500.', 'One 0 too many. 5 hundreds × 3 = 15 hundreds, which is 1,500.')
-      ], 'Đếm được 3 chai, mỗi chai 500 ml: 500 × 3 = 1 500 (ml).', 'There are 3 bottles of 500 ml: 500 × 3 = 1,500 ml.',
+      ], 'Đếm được 3 chai, mỗi chai 500 ml nên 500 × 3 = 1 500 (ml).', 'There are 3 bottles of 500 ml: 500 × 3 = 1,500 ml.',
         fig(figBottles, 'Ba chai đầy nước, dưới mỗi chai ghi 500 ml.', 'Three full bottles of water, each labelled 500 ml.'))
     ] }
   ];

@@ -129,13 +129,13 @@
         fig(figHeartArrow, 'Hình người có quả tim màu đỏ trong lồng ngực, mũi tên đỏ có dấu hỏi chỉ vào quả tim.', 'A body with a red heart in the chest; a red arrow with a question mark points at it.')),
       q('n3-heart-job', 'explain', 'Tim có nhiệm vụ gì?', 'What does the heart do?', [
         o('Co bóp, đẩy máu đi khắp cơ thể', 'It squeezes to push blood round the body', 'Đúng rồi. Tim co bóp liên tục, đẩy máu vào mạch máu.', 'Right. The heart squeezes non-stop, pushing blood into the vessels.', true),
-        o('Giúp ta hít vào, thở ra', 'It helps us breathe in and out', 'Hít thở là việc của cơ quan hô hấp (mũi, khí quản, phổi). Tim đẩy máu đi.', 'Breathing is done by the nose, windpipe and lungs. The heart pushes blood.'),
-        o('Nghiền nhỏ thức ăn', 'It grinds up food', 'Biến đổi thức ăn là việc của cơ quan tiêu hoá. Tim đẩy máu đi khắp cơ thể.', 'Breaking down food is digestion. The heart pushes blood round the body.')
+        o('Giúp ta hít vào, thở ra', 'It helps us breathe in and out', 'Hít thở là nhiệm vụ của cơ quan hô hấp (mũi, khí quản, phổi). Tim đẩy máu đi.', 'Breathing is done by the nose, windpipe and lungs. The heart pushes blood.'),
+        o('Nghiền nhỏ thức ăn', 'It grinds up food', 'Biến đổi thức ăn là nhiệm vụ của cơ quan tiêu hoá. Tim đẩy máu đi khắp cơ thể.', 'Breaking down food is digestion. The heart pushes blood round the body.')
       ], 'Tim co bóp, đẩy máu đi khắp cơ thể. Máu mang chất bổ và khí cần cho sự sống tới mọi nơi.', 'The heart squeezes to push blood round. Blood carries food and air the body needs everywhere.'),
       q('n3-pulse', 'explain', 'Bạn đặt hai ngón tay lên cổ tay như hình để làm gì?', 'Why is the child pressing two fingers on the wrist like this?', [
         o('Để đếm nhịp đập của mạch', 'To count the pulse', 'Đúng rồi. Mỗi lần tim đập, mạch ở cổ tay đập theo, ta đếm được.', 'Right. Each heartbeat makes the wrist pulse beat, so we can count it.', true),
         o('Để đo nhiệt độ cơ thể', 'To take the body temperature', 'Đo nhiệt độ thì dùng nhiệt kế. Ngón tay đặt ở cổ tay để đếm mạch.', 'You take temperature with a thermometer. Fingers on the wrist count the pulse.'),
-        o('Để xem cổ tay dài bao nhiêu', 'To see how long the wrist is', 'Đo dài thì dùng thước. Ngón tay ấn nhẹ ở cổ tay để cảm thấy mạch đập.', 'You measure length with a ruler. Fingers press the wrist to feel the pulse.')
+        o('Để xem cổ tay dài bao nhiêu', 'To see how long the wrist is', 'Đo độ dài thì dùng thước. Ngón tay ấn nhẹ ở cổ tay để cảm nhận mạch đập.', 'You measure length with a ruler. Fingers press the wrist to feel the pulse.')
       ], 'Ấn nhẹ hai ngón tay lên cổ tay, con sẽ thấy mạch đập theo nhịp tim.', 'Press two fingers gently on the wrist and you feel the pulse, in time with the heart.',
         fig(figPulse, 'Một cánh tay ngửa, hai ngón tay của bàn tay kia ấn nhẹ lên cổ tay. Phía trên có đường nhịp đập màu đỏ.', 'An arm palm up; two fingers of the other hand press gently on the wrist. A red pulse line is above.')),
       q('n3-run', 'predict', 'Bạn nhỏ vừa chạy nhanh mấy vòng sân. Lúc này tim bạn đập thế nào so với lúc ngồi yên?', 'The child has just run fast round the yard. How is the heart beating now, compared with sitting still?', [
@@ -153,8 +153,8 @@
       ], 'Vận động vừa sức, ăn uống hợp lí và nghỉ ngơi đủ giúp cơ quan tuần hoàn khoẻ mạnh.', 'Exercise that suits you, sensible food and enough rest keep the system healthy.'),
       q('n3-tight', 'explain', 'Vì sao không nên mặc quần áo, đi giày dép quá chật?', 'Why should we not wear clothes and shoes that are too tight?', [
         o('Vì máu khó đi qua các mạch máu', 'Blood cannot flow easily in the vessels', 'Đúng rồi. Đồ quá chật bó chặt, làm máu khó lưu thông.', 'Right. Tight things squeeze, so blood cannot flow well.', true),
-        o('Vì quần áo chật nhanh rách', 'Because tight clothes tear faster', 'Đồ chật có thể nhanh rách, nhưng điều quan trọng hơn là nó bó chặt, làm máu khó lưu thông.', 'Tight clothes may tear, but more importantly they squeeze and slow the blood.'),
-        o('Vì làm tim ngừng đập', 'Because it stops the heart', 'Đồ chật không làm tim ngừng đập. Nó bó chặt chỗ tay, chân, làm máu ở đó khó đi qua.', 'Tight clothes do not stop the heart. They squeeze arms and legs so blood flows badly there.')
+        o('Vì quần áo chật nhanh rách', 'Because tight clothes tear faster', 'Đồ chật có thể nhanh rách, nhưng quan trọng hơn là đồ chật bó chặt, làm máu khó lưu thông.', 'Tight clothes may tear, but more importantly they squeeze and slow the blood.'),
+        o('Vì làm tim ngừng đập', 'Because it stops the heart', 'Đồ chật không làm tim ngừng đập. Đồ chật bó chặt chỗ tay, chân, làm máu ở đó khó đi qua.', 'Tight clothes do not stop the heart. They squeeze arms and legs so blood flows badly there.')
       ], 'Quần áo, giày dép vừa vặn giúp máu lưu thông dễ dàng.', 'Clothes and shoes that fit let the blood flow easily.')
     ] },
     { title: { vi: 'Phần 3 · Cơ quan thần kinh (Bài 22)', en: 'Part 3 · The nervous system (Lesson 22)' }, items: [
@@ -171,9 +171,9 @@
       ], 'Cơ quan thần kinh gồm não, tuỷ sống và các dây thần kinh.', 'The nervous system: brain, spinal cord and nerves.'),
       q('n3-brain-safe', 'explain', 'Bộ phận nào của cơ thể che chở cho não?', 'Which part of the body protects the brain?', [
         o('Hộp sọ', 'The skull', 'Đúng rồi. Não nằm trong hộp sọ cứng.', 'Right. The brain sits inside the hard skull.', true),
-        o('Cột sống', 'The backbone', 'Cột sống che chở cho tuỷ sống. Não được hộp sọ che chở.', 'The backbone protects the spinal cord. The skull protects the brain.'),
+        o('Cột sống', 'The backbone', 'Cột sống che chở cho tuỷ sống. Hộp sọ mới che chở cho não.', 'The backbone protects the spinal cord. The skull protects the brain.'),
         o('Lồng ngực', 'The ribcage', 'Lồng ngực che chở tim và phổi. Não nằm trong hộp sọ.', 'The ribcage protects the heart and lungs. The brain is in the skull.')
-      ], 'Não nằm trong hộp sọ, tuỷ sống nằm trong cột sống. Xương cứng che chở cho chúng.', 'The brain is in the skull and the spinal cord in the backbone; hard bone protects them.'),
+      ], 'Não nằm trong hộp sọ, tuỷ sống nằm trong cột sống. Xương cứng che chở cho não và tuỷ sống.', 'The brain is in the skull and the spinal cord in the backbone; hard bone protects them.'),
       q('n3-hot-cup', 'explain', 'Lỡ chạm tay vào cốc nước nóng, con rụt tay lại ngay. Cơ quan nào điều khiển việc rụt tay?', 'You touch a hot cup by mistake and pull your hand back at once. Which system controls that?', [
         o('Cơ quan thần kinh', 'The nervous system', 'Đúng rồi. Dây thần kinh báo về, tuỷ sống và não ra lệnh cho tay rụt lại.', 'Right. Nerves send the message; the spinal cord and brain tell the hand to pull back.', true),
         o('Cơ quan tuần hoàn', 'The circulatory system', 'Tim và mạch máu chở máu, không ra lệnh cho tay. Việc điều khiển là của cơ quan thần kinh.', 'The heart and vessels carry blood; they do not give orders. Control is the nervous system.'),
@@ -193,7 +193,7 @@
         o('Cả hai bạn như nhau', 'Both are the same', 'Bạn B thức khuya nhìn màn hình, não không được nghỉ. Bạn A ngủ đúng giờ mới tốt.', 'B stays up with a screen and the brain gets no rest. A is doing it right.')
       ], 'Ngủ đủ giấc, đúng giờ là cách quan trọng để bảo vệ cơ quan thần kinh.', 'Going to bed on time and sleeping enough protects the nervous system.',
         fig(figNight, 'Ban đêm. Bạn A nằm ngủ trên giường, có chữ Z z. Bạn B ngồi trên giường, cầm điện thoại đang sáng.', 'Night time. Child A is asleep in bed (Z z). Child B sits on the bed holding a glowing phone.')),
-      q('n3-helmet', 'explain', 'Bạn nhỏ đội mũ bảo hiểm khi đi xe đạp. Việc đó giúp gì?', 'The child wears a helmet on the bike. How does that help?', [
+      q('n3-helmet', 'explain', 'Bạn nhỏ đội mũ bảo hiểm khi đi xe đạp. Đội mũ bảo hiểm giúp gì?', 'The child wears a helmet on the bike. How does that help?', [
         o('Che chở đầu và não khi bị ngã', 'It protects the head and brain in a fall', 'Đúng rồi. Va đập vào đầu có thể làm não bị thương.', 'Right. A knock on the head can hurt the brain.', true),
         o('Chỉ để che nắng cho đỡ nóng', 'It is only to keep off the sun', 'Mũ có thể che nắng, nhưng việc chính là che chở đầu và não khi bị ngã.', 'A helmet may shade you, but its main job is to protect the head and brain.'),
         o('Giúp xe đạp đi nhanh hơn', 'It makes the bike go faster', 'Mũ không làm xe đi nhanh hơn. Mũ che chở đầu và não khi bị ngã.', 'A helmet does not make you faster. It protects the head and brain.')

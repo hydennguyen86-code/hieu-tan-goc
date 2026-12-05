@@ -93,18 +93,18 @@
         o('9 giờ kém 10 phút', '10 minutes to 9', 'Đúng rồi. Kim dài chỉ số 10 là 50 phút; còn 10 phút nữa là 9 giờ.', 'Right. The long hand on 10 means 50 minutes; 10 more minutes to 9 o’clock.', true),
         o('8 giờ kém 10 phút', '10 minutes to 8', 'Kim ngắn đã qua số 8, gần tới số 9. Sắp tới 9 giờ nên đọc là 9 giờ kém 10 phút.', 'The short hand is past 8, nearly at 9. It is nearly 9 o’clock, so it is 10 minutes to 9.'),
         o('9 giờ 10 phút', '10 minutes past 9', 'Kim dài chỉ số 10 nghĩa là 50 phút, chứ không phải 10 phút. Còn thiếu 10 phút mới tới 9 giờ, nên đọc là "kém".', 'The long hand on 10 means 50 minutes, not 10. It is 10 minutes before 9, so say "to".')
-      ], 'Kim ngắn giữa số 8 và số 9, kim dài chỉ số 10 (50 phút): 8 giờ 50 phút, hay 9 giờ kém 10 phút.', 'Short hand between 8 and 9, long hand on 10 (50 min): 8:50, or 10 minutes to 9.',
+      ], 'Kim ngắn giữa số 8 và số 9, kim dài chỉ số 10 (50 phút), tức 8 giờ 50 phút hay 9 giờ kém 10 phút.', 'Short hand between 8 and 9, long hand on 10 (50 min): 8:50, or 10 minutes to 9.',
         fig(figKem, 'Đồng hồ có kim ngắn màu xanh nằm giữa số 8 và số 9, gần số 9. Kim dài màu đỏ chỉ số 10.', 'A clock: the blue short hand is between 8 and 9, close to 9. The red long hand points at 10.')),
       q('t3-clock-digital', 'compute', 'Đồng hồ điện tử chỉ 19:45. Đó là mấy giờ?', 'The digital clock shows 19:45. What time is that?', [
         o('7 giờ 45 phút tối', '7:45 in the evening', 'Đúng rồi. 19 − 12 = 7, nên 19 giờ là 7 giờ tối.', 'Right. 19 − 12 = 7, so 19:00 is 7 in the evening.', true),
-        o('9 giờ 45 phút tối', '9:45 in the evening', 'Con lấy 19 − 10. Giờ buổi chiều, tối thì trừ 12: 19 − 12 = 7.', 'You did 19 − 10. For afternoon and evening times subtract 12: 19 − 12 = 7.'),
+        o('9 giờ 45 phút tối', '9:45 in the evening', 'Con lấy 19 − 10 rồi. Đổi giờ buổi chiều, tối thì trừ 12, tức 19 − 12 = 7.', 'You did 19 − 10. For afternoon and evening times subtract 12: 19 − 12 = 7.'),
         o('7 giờ 45 phút sáng', '7:45 in the morning', 'Con đổi đúng số giờ nhưng nhầm buổi. Số giờ lớn hơn 12 là buổi chiều hoặc tối.', 'Right hour, wrong part of the day. Hours over 12 are afternoon or evening.')
       ], 'Một ngày có 24 giờ. 19 giờ 45 phút là 7 giờ 45 phút tối (19 − 12 = 7).', 'A day has 24 hours. 19:45 is 7:45 pm (19 − 12 = 7).',
         fig(figDigital, 'Đồng hồ điện tử hiện 19:45.', 'A digital clock showing 19:45.')),
       q('t3-clock-duration', 'real-world', 'Hai đồng hồ cho biết lúc An bắt đầu và lúc An làm xong bài tập buổi chiều. An làm bài trong bao lâu?', 'The two clocks show when An starts and finishes her afternoon homework. How long does she take?', [
         o('35 phút', '35 minutes', 'Đúng rồi. Từ 3 giờ 10 phút đến 3 giờ 45 phút là 45 − 10 = 35 phút.', 'Right. From 3:10 to 3:45 is 45 − 10 = 35 minutes.', true),
         o('45 phút', '45 minutes', 'Con đọc số phút của đồng hồ lúc xong. Phải lấy giờ xong trừ giờ bắt đầu.', 'You read the minutes of the finish clock. Subtract the start time from the finish time.'),
-        o('55 phút', '55 minutes', 'Con cộng 10 + 45. Thời gian làm bài là hiệu: 45 − 10.', 'You added 10 + 45. The time taken is the difference: 45 − 10.')
+        o('55 phút', '55 minutes', 'Con cộng 10 + 45 rồi. Thời gian làm bài là hiệu 45 − 10.', 'You added 10 + 45. The time taken is the difference: 45 − 10.')
       ], 'Bắt đầu 3 giờ 10 phút, xong 3 giờ 45 phút. Cùng 3 giờ nên chỉ cần lấy 45 − 10 = 35 (phút).', 'Start 3:10, finish 3:45. Same hour, so 45 − 10 = 35 minutes.',
         fig(figStartEnd, 'Đồng hồ thứ nhất ghi Bắt đầu: kim ngắn vừa qua số 3, kim dài chỉ số 2 (3 giờ 10 phút). Đồng hồ thứ hai ghi Xong: kim ngắn giữa số 3 và 4, kim dài chỉ số 9 (3 giờ 45 phút).', 'First clock, Start: short hand just past 3, long hand on 2 (3:10). Second clock, Finish: short hand between 3 and 4, long hand on 9 (3:45).')),
       borrow('a-film')
@@ -114,7 +114,7 @@
         o('Thứ Hai', 'Monday', 'Đúng rồi. Số 8 nằm ở cột T2.', 'Right. The 8 is in the T2 (Monday) column.', true),
         o('Chủ nhật', 'Sunday', 'Con dò nhầm sang cột bên trái. Từ số 8 dò thẳng lên hàng đầu là T2.', 'You slid into the column on the left. Straight up from 8 is T2 (Monday).'),
         o('Thứ Ba', 'Tuesday', 'Con dò nhầm sang cột bên phải. Từ số 8 dò thẳng lên hàng đầu là T2.', 'You slid into the column on the right. Straight up from 8 is T2 (Monday).')
-      ], 'Tìm số 8 trên tờ lịch rồi dò thẳng lên hàng tên thứ: T2, tức Thứ Hai.', 'Find 8 and look straight up to the day row: T2, which is Monday.', calFig),
+      ], 'Tìm số 8 trên tờ lịch rồi dò thẳng lên hàng tên thứ sẽ thấy T2, tức Thứ Hai.', 'Find 8 and look straight up to the day row: T2, which is Monday.', calFig),
       q('t3-cal-apr', 'compute', 'Tờ lịch là tháng 3 năm 2027. Tháng 3 có 31 ngày. Ngày 1 tháng 4 năm 2027 là thứ mấy?', 'The calendar shows March 2027, which has 31 days. What day is 1 April 2027?', [
         o('Thứ Năm', 'Thursday', 'Đúng rồi. Ngày 31 tháng 3 là Thứ Tư, hôm sau là Thứ Năm.', 'Right. 31 March is a Wednesday, so the next day is Thursday.', true),
         o('Thứ Tư', 'Wednesday', 'Thứ Tư là ngày 31 tháng 3. Ngày 1 tháng 4 là hôm sau đó.', 'Wednesday is 31 March. 1 April is the day after.'),
@@ -141,9 +141,9 @@
       q('t3-change', 'real-world', 'Con mua con gấu bông có giá như hình và đưa cô bán hàng tờ 50 000 đồng. Cô trả lại con bao nhiêu tiền?', 'You buy the teddy at the price shown and pay with a 50,000 dong note. How much change do you get?', [
         o('22 000 đồng', '22,000 dong', 'Đúng rồi. 50 000 − 28 000 = 22 000.', 'Right. 50,000 − 28,000 = 22,000.', true),
         o('78 000 đồng', '78,000 dong', 'Con cộng giá gấu với tờ tiền. Tiền trả lại là phần thừa ra, phải làm phép trừ.', 'You added. Change is what is left over: subtract.'),
-        o('32 000 đồng', '32,000 dong', 'Con lấy 10 − 8 = 2 nhưng quên nhớ 1 sang hàng chục nghìn: phải là 5 − 3 = 2, không phải 5 − 2.', 'You did 10 − 8 = 2 but forgot to borrow from the ten-thousands: 5 − 3, not 5 − 2.'),
+        o('32 000 đồng', '32,000 dong', 'Con lấy 10 − 8 = 2 nhưng quên nhớ 1 sang hàng chục nghìn, nên phải là 5 − 3 = 2 chứ không phải 5 − 2.', 'You did 10 − 8 = 2 but forgot to borrow from the ten-thousands: 5 − 3, not 5 − 2.'),
         o('38 000 đồng', '38,000 dong', 'Ở hàng nghìn con lấy 8 − 0. 0 không trừ được 8 thì lấy 10 − 8, rồi nhớ 1.', 'In the thousands you did 8 − 0. 0 − 8 does not work, so do 10 − 8 and borrow 1.')
-      ], 'Tiền trả lại = tiền đưa − giá tiền: 50 000 − 28 000 = 22 000 (đồng).', 'Change = money given − price: 50,000 − 28,000 = 22,000 dong.',
+      ], 'Tiền trả lại bằng tiền đưa trừ giá tiền: 50 000 − 28 000 = 22 000 (đồng).', 'Change = money given − price: 50,000 − 28,000 = 22,000 dong.',
         fig(figChange, 'Con gấu bông gắn nhãn giá 28 000. Mũi tên chỉ sang tờ tiền 50 000 đồng.', 'A teddy bear with a price tag of 28,000. An arrow points to a 50,000 dong note.')),
       q('t3-tickets', 'real-world', 'Mỗi vé xem xiếc giá 30 000 đồng. Mua 3 vé thì hết bao nhiêu tiền?', 'A circus ticket costs 30,000 dong. How much do 3 tickets cost?', [
         o('90 000 đồng', '90,000 dong', 'Đúng rồi. 30 000 × 3 = 90 000.', 'Right. 30,000 × 3 = 90,000.', true),
@@ -177,12 +177,12 @@
         o('3 120 cây', '3,120 seedlings', 'Đúng rồi. 12 480 : 4 = 3 120.', 'Right. 12,480 ÷ 4 = 3,120.', true),
         o('312 cây', '312 seedlings', 'Con quên chữ số 0 cuối cùng. Hạ 0 xuống, 0 : 4 = 0, vẫn phải viết 0 vào thương.', 'You dropped the last 0. Bring down 0: 0 ÷ 4 = 0, and that 0 goes in the answer.'),
         o('12 476 cây', '12,476 seedlings', 'Con trừ đi 4. Chia đều cho 4 xã là phép chia cho 4.', 'You subtracted 4. Sharing among 4 villages means dividing by 4.')
-      ], 'Chia đều thì làm phép chia: 12 480 : 4 = 3 120 (cây). Thử lại: 3 120 × 4 = 12 480.', 'Sharing equally means dividing: 12,480 ÷ 4 = 3,120. Check: 3,120 × 4 = 12,480.'),
+      ], 'Chia đều thì làm phép chia, ta có 12 480 : 4 = 3 120 (cây). Thử lại: 3 120 × 4 = 12 480.', 'Sharing equally means dividing: 12,480 ÷ 4 = 3,120. Check: 3,120 × 4 = 12,480.'),
       q('t3-check-div', 'explain', 'Bạn Minh tính 21 035 : 5 = 4 207. Phép tính nào giúp Minh thử lại?', 'Minh works out 21,035 ÷ 5 = 4,207. Which calculation checks it?', [
-        o('4 207 × 5', '4,207 × 5', 'Đúng rồi. Thương nhân với số chia phải bằng số bị chia: 4 207 × 5 = 21 035.', 'Right. Answer × divisor must give back the number: 4,207 × 5 = 21,035.', true),
+        o('4 207 × 5', '4,207 × 5', 'Đúng rồi. Thương nhân với số chia phải bằng số bị chia, tức 4 207 × 5 = 21 035.', 'Right. Answer × divisor must give back the number: 4,207 × 5 = 21,035.', true),
         o('4 207 + 5', '4,207 + 5', 'Phép chia thử lại bằng phép nhân, không phải phép cộng.', 'Check a division with a multiplication, not an addition.'),
         o('21 035 × 5', '21,035 × 5', 'Con nhân số bị chia với 5. Phải lấy thương (4 207) nhân với số chia (5).', 'You multiplied the big number by 5. Multiply the answer (4,207) by 5.')
-      ], 'Thử lại phép chia: lấy thương nhân với số chia, được số bị chia. 4 207 × 5 = 21 035, vậy Minh tính đúng.', 'To check a division, multiply the answer by the divisor: 4,207 × 5 = 21,035, so Minh is right.')
+      ], 'Muốn thử lại phép chia, con lấy thương nhân với số chia xem có bằng số bị chia không. 4 207 × 5 = 21 035, vậy Minh tính đúng.', 'To check a division, multiply the answer by the divisor: 4,207 × 5 = 21,035, so Minh is right.')
     ] }
   ];
 

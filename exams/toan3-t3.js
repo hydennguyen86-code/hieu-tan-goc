@@ -104,40 +104,40 @@
         o('42 070', '42,070', '"Linh bảy" là 0 chục và 7 đơn vị. Con viết 7 vào hàng chục, thành bảy mươi.', '"And seven" means 0 tens and 7 ones. You put 7 in the tens, which is seventy.'),
         o('4 207', '4,207', 'Con bỏ mất chữ số 0 ở hàng trăm nên số chỉ còn bốn chữ số. Bốn mươi hai nghìn phải có năm chữ số.', 'You dropped the 0 hundreds, so only four digits are left. Forty-two thousand needs five digits.'),
         o('42 700', '42,700', 'Con viết 7 vào hàng trăm. Đề nói "không trăm" nên hàng trăm là 0.', 'You put 7 in the hundreds. "No hundreds" means the hundreds digit is 0.')
-      ], 'Bốn mươi hai nghìn là 42, không trăm là 0, linh bảy là 0 chục 7 đơn vị: 42 007.', 'Forty-two thousand, 0 hundreds, 0 tens, 7 ones: 42,007.'),
+      ], 'Bốn mươi hai nghìn là 42, không trăm là 0, linh bảy là 0 chục 7 đơn vị, viết là 42 007.', 'Forty-two thousand, 0 hundreds, 0 tens, 7 ones: 42,007.'),
       q('t3-digit', 'explain', 'Trong số 58 316, chữ số 8 có giá trị là bao nhiêu?', 'In 58,316, what is the value of the digit 8?', [
         o('8 000', '8,000', 'Đúng rồi. Chữ số 8 ở hàng nghìn nên có giá trị 8 000.', 'Right. The 8 is in the thousands place, so it is worth 8,000.', true),
-        o('8', '8', 'Con chỉ đọc chữ số mà quên xem nó đứng ở hàng nào. Số 8 ở hàng nghìn.', 'You read the digit but not its place. The 8 is in the thousands.'),
+        o('8', '8', 'Con chỉ đọc chữ số mà quên xem chữ số đó đứng ở hàng nào. Số 8 ở hàng nghìn.', 'You read the digit but not its place. The 8 is in the thousands.'),
         o('80 000', '80,000', 'Con đếm nhầm hàng. Hàng chục nghìn là chữ số 5, còn 8 ở hàng nghìn.', 'Wrong place. The ten-thousands digit is 5; the 8 is in the thousands.')
       ], 'Đếm hàng từ phải sang: đơn vị 6, chục 1, trăm 3, nghìn 8, chục nghìn 5. Chữ số 8 có giá trị 8 000.', 'From the right: ones 6, tens 1, hundreds 3, thousands 8, ten-thousands 5. So 8 is worth 8,000.'),
       q('t3-expand5', 'explain', 'Số 65 040 viết thành tổng nào?', 'Which sum equals 65,040?', [
         o('60 000 + 5 000 + 40', '60,000 + 5,000 + 40', 'Đúng rồi. 6 chục nghìn, 5 nghìn, 0 trăm, 4 chục, 0 đơn vị.', 'Right. 6 ten-thousands, 5 thousands, 0 hundreds, 4 tens, 0 ones.', true),
-        o('60 000 + 5 000 + 400', '60,000 + 5,000 + 400', 'Chữ số 4 ở hàng chục, giá trị là 40. Con đặt nhầm nó vào hàng trăm.', 'The 4 is in the tens place, worth 40. You put it in the hundreds.'),
+        o('60 000 + 5 000 + 400', '60,000 + 5,000 + 400', 'Chữ số 4 ở hàng chục, giá trị là 40. Con đặt nhầm vào hàng trăm.', 'The 4 is in the tens place, worth 40. You put it in the hundreds.'),
         o('6 000 + 500 + 40', '6,000 + 500 + 40', 'Con đọc số như có bốn chữ số. 65 040 có năm chữ số, chữ số 6 ở hàng chục nghìn.', 'You read it as a four-digit number. 65,040 has five digits; the 6 is ten-thousands.')
       ], '65 040 = 60 000 + 5 000 + 40 (hàng trăm và hàng đơn vị là 0).', '65,040 = 60,000 + 5,000 + 40 (0 hundreds and 0 ones).'),
       q('t3-line5', 'compute', 'Các vạch trên tia số cách đều nhau. Mũi tên đỏ chỉ số nào?', 'The marks on the number line are evenly spaced. Which number does the red arrow show?', [
         o('34 000', '34,000', 'Đúng rồi. Từ 30 000 đến 36 000 có 6 khoảng, mỗi khoảng 1 000. Mũi tên ở vạch thứ tư sau 30 000.', 'Right. 30,000 to 36,000 has 6 gaps of 1,000. The arrow is 4 marks after 30,000.', true),
         o('30 400', '30,400', 'Con nghĩ mỗi khoảng là 100. Có 6 khoảng chia đều từ 30 000 đến 36 000, nên mỗi khoảng là 1 000.', 'You took each gap as 100. Six equal gaps cover 30,000 to 36,000, so each gap is 1,000.'),
-        o('35 000', '35,000', 'Con đếm cả vạch 30 000 là vạch thứ nhất. Phải đếm số khoảng: mũi tên cách 30 000 đúng 4 khoảng.', 'You counted the 30,000 mark as the first. Count gaps: the arrow is 4 gaps after 30,000.')
+        o('35 000', '35,000', 'Con đếm cả vạch 30 000 là vạch thứ nhất. Phải đếm số khoảng, mũi tên cách 30 000 đúng 4 khoảng.', 'You counted the 30,000 mark as the first. Count gaps: the arrow is 4 gaps after 30,000.')
       ], 'Mỗi khoảng là (36 000 − 30 000) : 6 = 1 000. Mũi tên cách 30 000 bốn khoảng, nên chỉ 34 000.', 'Each gap is (36,000 − 30,000) ÷ 6 = 1,000. Four gaps after 30,000 is 34,000.',
         fig(figLine, 'Tia số có 7 vạch cách đều, vạch đầu ghi 30 000, vạch cuối ghi 36 000. Mũi tên đỏ có dấu hỏi chỉ vào vạch thứ năm tính từ trái.', 'A number line with 7 evenly spaced marks from 30,000 to 36,000. A red arrow with a question mark points at the fifth mark from the left.')),
       q('t3-next', 'compute', 'Số liền sau của 99 999 là số nào?', 'What number comes right after 99,999?', [
         o('100 000', '100,000', 'Đúng rồi. 99 999 thêm 1 được 100 000, một trăm nghìn.', 'Right. 99,999 plus 1 is 100,000, one hundred thousand.', true),
         o('99 998', '99,998', 'Đó là số liền trước (bớt 1). Số liền sau là thêm 1.', 'That is the number before (minus 1). The next number is plus 1.'),
-        o('10 000', '10,000', 'Con viết thiếu một chữ số 0. Một trăm nghìn có sáu chữ số: 100 000.', 'You are one 0 short. One hundred thousand has six digits: 100,000.')
-      ], 'Số liền sau thì thêm 1: 99 999 + 1 = 100 000.', 'The next number is one more: 99,999 + 1 = 100,000.')
+        o('10 000', '10,000', 'Con viết thiếu một chữ số 0. Một trăm nghìn có sáu chữ số, viết là 100 000.', 'You are one 0 short. One hundred thousand has six digits: 100,000.')
+      ], 'Số liền sau thì thêm 1, nên 99 999 + 1 = 100 000.', 'The next number is one more: 99,999 + 1 = 100,000.')
     ] },
     { title: { vi: 'Phần 2 · So sánh, làm tròn số (Bài 60–62)', en: 'Part 2 · Comparing and rounding (Lessons 60–62)' }, items: [
       q('t3-compare5', 'explain', 'Dấu nào điền vào chỗ chấm: 47 589 … 47 598?', 'Which sign goes in the gap: 47,589 … 47,598?', [
         o('<', '<', 'Đúng rồi. Hàng chục nghìn, nghìn, trăm bằng nhau; hàng chục 8 < 9.', 'Right. Ten-thousands, thousands and hundreds match; in the tens, 8 < 9.', true),
-        o('>', '>', 'Con so hàng đơn vị trước (9 > 8). Phải so từ hàng cao nhất bên trái: tới hàng chục thì 8 < 9.', 'You compared the ones first (9 > 8). Compare from the left: at the tens, 8 < 9.'),
+        o('>', '>', 'Con so hàng đơn vị trước (9 > 8). Phải so từ hàng cao nhất bên trái, tới hàng chục thì 8 < 9.', 'You compared the ones first (9 > 8). Compare from the left: at the tens, 8 < 9.'),
         o('=', '=', 'Hai số có cùng các chữ số nhưng xếp khác nhau nên không bằng nhau.', 'Same digits in a different order do not make equal numbers.')
-      ], 'So từ trái sang phải. Chữ số đầu tiên khác nhau là hàng chục: 8 < 9, nên 47 589 < 47 598.', 'Compare left to right. The first different digit is in the tens: 8 < 9, so 47,589 < 47,598.'),
+      ], 'So từ trái sang phải. Chữ số đầu tiên khác nhau ở hàng chục, thấy 8 < 9 nên 47 589 < 47 598.', 'Compare left to right. The first different digit is in the tens: 8 < 9, so 47,589 < 47,598.'),
       q('t3-largest', 'explain', 'Số nào lớn nhất: 70 999; 79 009; 79 090; 9 999?', 'Which is the largest: 70,999; 79,009; 79,090; 9,999?', [
         o('79 090', '79,090', 'Đúng rồi. 79 090 và 79 009 hơn hai số kia; so tới hàng chục thì 9 > 0.', 'Right. 79,090 and 79,009 beat the others; at the tens, 9 > 0.', true),
         o('9 999', '9,999', 'Số này nhiều chữ số 9 nhất nhưng chỉ có bốn chữ số, nên bé hơn mọi số có năm chữ số.', 'It has the most 9s but only four digits, so it is less than any five-digit number.'),
-        o('70 999', '70,999', 'Con nhìn ba chữ số 9 ở cuối. Phải so từ trái: hàng nghìn 0 < 9, nên 70 999 bé hơn 79 090.', 'You looked at the 9s at the end. Compare from the left: in the thousands, 0 < 9.'),
-        o('79 009', '79,009', 'Con so hàng đơn vị (9 > 0). Phải so hàng chục trước: 79 009 có 0 chục, 79 090 có 9 chục.', 'You compared the ones. Compare tens first: 79,009 has 0 tens, 79,090 has 9.')
+        o('70 999', '70,999', 'Con nhìn ba chữ số 9 ở cuối. Phải so từ trái, hàng nghìn 0 < 9 nên 70 999 bé hơn 79 090.', 'You looked at the 9s at the end. Compare from the left: in the thousands, 0 < 9.'),
+        o('79 009', '79,009', 'Con so hàng đơn vị (9 > 0). Phải so hàng chục trước, 79 009 có 0 chục còn 79 090 có 9 chục.', 'You compared the ones. Compare tens first: 79,009 has 0 tens, 79,090 has 9.')
       ], 'Số có nhiều chữ số hơn thì lớn hơn. Cùng năm chữ số thì so từ trái sang phải.', 'More digits means larger. With the same number of digits, compare from the left.'),
       q('t3-round1000', 'compute', 'Làm tròn số 38 720 đến hàng nghìn thì được số nào?', 'Round 38,720 to the nearest thousand.', [
         o('39 000', '39,000', 'Đúng rồi. Chữ số hàng trăm là 7 (lớn hơn 5) nên làm tròn lên 39 000.', 'Right. The hundreds digit is 7 (5 or more), so round up to 39,000.', true),
@@ -154,8 +154,8 @@
         fig(figRound2, 'Tia số có ba vạch 60 000, 65 000 và 70 000. Chấm đỏ ghi 63 800 nằm giữa 60 000 và 65 000.', 'A number line with marks 60,000, 65,000 and 70,000. A red dot labelled 63,800 lies between 60,000 and 65,000.')),
       q('t3-stores', 'real-world', 'Ba kho hàng ghi số thùng hàng như hình. Kho nào có nhiều thùng hàng nhất?', 'Three stores show how many boxes they hold. Which store has the most boxes?', [
         o('Kho B', 'Store B', 'Đúng rồi. 45 320 > 45 230 > 44 950.', 'Right. 45,320 > 45,230 > 44,950.', true),
-        o('Kho A', 'Store A', 'Kho A và kho B cùng 45 nghìn. So tiếp hàng trăm: 2 < 3, nên kho B nhiều hơn.', 'A and B both have 45 thousand. Next, the hundreds: 2 < 3, so B has more.'),
-        o('Kho C', 'Store C', 'Con nhìn chữ số 9 và 5 ở cuối. Phải so từ hàng nghìn: 44 nghìn ít hơn 45 nghìn.', 'You looked at the 9 and 5. Compare from the left: 44 thousand is less than 45 thousand.')
+        o('Kho A', 'Store A', 'Kho A và kho B cùng 45 nghìn. So tiếp hàng trăm thấy 2 < 3 nên kho B nhiều hơn.', 'A and B both have 45 thousand. Next, the hundreds: 2 < 3, so B has more.'),
+        o('Kho C', 'Store C', 'Con nhìn chữ số 9 và 5 ở cuối. Phải so từ hàng nghìn, 44 nghìn ít hơn 45 nghìn.', 'You looked at the 9 and 5. Compare from the left: 44 thousand is less than 45 thousand.')
       ], 'So từ hàng chục nghìn, rồi hàng nghìn, rồi hàng trăm: 45 320 là số lớn nhất.', 'Compare ten-thousands, then thousands, then hundreds: 45,320 is the largest.',
         fig(figStores, 'Ba kho hàng. Kho A ghi 45 230, kho B ghi 45 320, kho C ghi 44 950.', 'Three stores: A shows 45,230, B shows 45,320, C shows 44,950.'))
     ] },
@@ -188,13 +188,13 @@
         fig(figWeeks, 'Sơ đồ: đoạn tuần 1 ghi 12 500. Đoạn tuần 2 dài bằng tuần 1 và thêm một đoạn vàng ghi 2 300. Ngoặc đỏ gộp cả hai đoạn, có dấu hỏi.', 'Diagram: the week 1 bar shows 12,500. The week 2 bar is as long plus a yellow part marked 2,300. A red bracket joins both bars with a question mark.')),
       q('t3-rice', 'real-world', 'Kho có 65 000 kg thóc. Xe chở đi 28 500 kg. Kho còn lại bao nhiêu ki-lô-gam thóc?', 'A store has 65,000 kg of rice. A lorry takes 28,500 kg. How much rice is left?', [
         o('36 500 kg', '36,500 kg', 'Đúng rồi. 65 000 − 28 500 = 36 500.', 'Right. 65,000 − 28,500 = 36,500.', true),
-        o('93 500 kg', '93,500 kg', 'Con làm phép cộng. Thóc bị chở đi thì bớt đi, phải làm phép trừ.', 'You added. Rice taken away means subtract.'),
+        o('93 500 kg', '93,500 kg', 'Con làm phép cộng rồi. Xe chở thóc đi thì kho bớt đi, phải làm phép trừ.', 'You added. Rice taken away means subtract.'),
         o('47 500 kg', '47,500 kg', 'Con quên nhớ 1 hai lần: sau 10 − 5 ở hàng trăm và sau 15 − 8 ở hàng nghìn.', 'You forgot to borrow twice: after 10 − 5 in the hundreds and after 15 − 8 in the thousands.')
       ], 'Số thóc còn lại là 65 000 − 28 500 = 36 500 (kg). Thử lại: 36 500 + 28 500 = 65 000.', '65,000 − 28,500 = 36,500 kg. Check: 36,500 + 28,500 = 65,000.',
         fig(figRice, 'Kho thóc ghi 65 000 kg. Mũi tên chỉ sang xe tải ghi 28 500 kg.', 'A rice store marked 65,000 kg. An arrow points to a lorry marked 28,500 kg.')),
       q('t3-sign-sum', 'explain', 'Dấu nào điền vào chỗ chấm: 25 000 + 5 000 … 30 000?', 'Which sign goes in the gap: 25,000 + 5,000 … 30,000?', [
         o('=', '=', 'Đúng rồi. 25 000 + 5 000 = 30 000.', 'Right. 25,000 + 5,000 = 30,000.', true),
-        o('>', '>', 'Con thấy bên trái có hai số nên nghĩ nó lớn hơn. Phải tính tổng trước rồi mới so.', 'Two numbers on the left does not make it bigger. Work out the sum first.'),
+        o('>', '>', 'Con thấy bên trái có hai số nên nghĩ vế trái lớn hơn. Phải tính tổng trước rồi mới so.', 'Two numbers on the left does not make it bigger. Work out the sum first.'),
         o('<', '<', 'Con so 25 000 với 30 000 mà quên cộng thêm 5 000.', 'You compared 25,000 with 30,000 and forgot to add the 5,000.')
       ], 'Tính vế trái: 25 nghìn + 5 nghìn = 30 nghìn. Hai vế bằng nhau.', 'The left side is 30 thousand, the same as the right.')
     ] }

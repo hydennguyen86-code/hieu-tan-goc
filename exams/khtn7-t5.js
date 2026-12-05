@@ -76,14 +76,14 @@
         q('k7-bean-table', 'compute', 'Bạn Mai đo chiều cao cây đậu và ghi vào bảng như hình. Từ ngày 2 đến ngày 6, cây cao thêm bao nhiêu?', 'Mai measured her bean plant and recorded it in the table. How much did it grow from day 2 to day 6?', [
           ok('9 cm', '9 cm'),
           o('12 cm', '12 cm', 'Đó là chiều cao vào ngày 6. Phần cao thêm là 12 − 3.', 'That is the height on day 6. The increase is 12 − 3.'),
-          o('15 cm', '15 cm', 'Con cộng 3 + 12. Cao thêm là hiệu: 12 − 3.', 'You added 3 + 12. The increase is the difference: 12 − 3.')
+          o('15 cm', '15 cm', 'Con cộng 3 + 12 rồi. Phần cao thêm là hiệu 12 − 3.', 'You added 3 + 12. The increase is the difference: 12 − 3.')
         ], 'Cây cao thêm 12 − 3 = 9 (cm) trong 4 ngày. Đo đều đặn, cách vài ngày một lần, là cách theo dõi sinh trưởng.', 'It grew 12 − 3 = 9 cm in 4 days. Measuring at regular intervals tracks growth.',
           fig(figBean, 'Bảng "Chiều cao cây đậu": ngày 2 cao 3 cm, ngày 4 cao 7 cm, ngày 6 cao 12 cm.', 'Table "Bean plant height": day 2, 3 cm; day 4, 7 cm; day 6, 12 cm.')),
         q('k7-fair-test', 'explain', 'Muốn tìm hiểu ánh sáng ảnh hưởng thế nào đến sinh trưởng của cây đậu, hai chậu thí nghiệm cần như thế nào?', 'To find out how light affects bean growth, how should the two test pots be set up?', [
           ok('Giống nhau mọi thứ, chỉ khác ánh sáng', 'The same in every way except light'),
           o('Khác nhau càng nhiều điều càng tốt', 'As different as possible', 'Nếu khác nhiều điều, con không biết cây lớn khác nhau là do ánh sáng hay do điều khác.', 'With many differences you cannot tell which one caused the result.'),
           o('Chỉ cần gieo hạt cùng một ngày', 'Just sow them on the same day', 'Cùng ngày gieo chưa đủ. Giống cây, đất, lượng nước cũng phải như nhau, chỉ ánh sáng khác.', 'Same day is not enough. Seeds, soil and water must match too; only light differs.')
-        ], 'Thí nghiệm công bằng: chỉ thay đổi một yếu tố cần tìm hiểu, giữ nguyên các yếu tố khác.', 'A fair test changes only the factor being studied.')
+        ], 'Để so sánh đúng, con chỉ thay đổi một yếu tố cần tìm hiểu và giữ nguyên các yếu tố khác.', 'A fair test changes only the factor being studied.')
       ] },
     { title: { vi: 'Phần 2 · Sinh sản vô tính (Bài 39)', en: 'Part 2 · Asexual reproduction (Lesson 39)' },
       recap: [
@@ -93,7 +93,7 @@
         q('k7-asexual', 'explain', 'Đặc điểm nào là của sinh sản vô tính?', 'Which is a feature of asexual reproduction?', [
           ok('Không có kết hợp giao tử đực và cái', 'No joining of male and female gametes'),
           o('Giao tử đực kết hợp với giao tử cái', 'A male gamete joins a female gamete', 'Đó là sinh sản hữu tính. Sinh sản vô tính không có sự kết hợp giao tử.', 'That is sexual reproduction. Asexual reproduction has no joining of gametes.'),
-          o('Chỉ xảy ra ở thực vật, không có ở động vật', 'Only in plants, never in animals', 'Động vật cũng sinh sản vô tính: thuỷ tức nảy chồi, sao biển phân mảnh.', 'Animals do it too: hydra bud, starfish fragment.')
+          o('Chỉ xảy ra ở thực vật, không có ở động vật', 'Only in plants, never in animals', 'Động vật cũng sinh sản vô tính, như thuỷ tức nảy chồi hay sao biển phân mảnh.', 'Animals do it too: hydra bud, starfish fragment.')
         ], 'Trong sinh sản vô tính, con tạo ra từ một phần cơ thể mẹ, không qua kết hợp giao tử, nên giống hệt mẹ.', 'Offspring come from part of one parent with no gametes joining, so they are identical.'),
         q('k7-kalanchoe', 'explain', 'Lá bỏng rụng xuống đất ẩm, các cây con mọc ra từ mép lá như hình. Đây là hình thức sinh sản nào?', 'A kalanchoe leaf falls on damp soil and plantlets grow from its edge. What kind of reproduction is this?', [
           ok('Sinh sản sinh dưỡng', 'Vegetative reproduction'),
@@ -121,7 +121,7 @@
           ok('Giâm đoạn thân có mắt xuống đất', 'Planting stem pieces with buds'),
           o('Gieo hạt sắn', 'Sowing cassava seeds', 'Sắn rất ít khi trồng bằng hạt. Giâm đoạn thân nhanh, cây giống hệt mẹ.', 'Cassava is rarely grown from seed. Stem cuttings are quick and true to type.'),
           o('Thụ phấn nhân tạo cho hoa sắn', 'Hand-pollinating cassava flowers', 'Thụ phấn tạo ra hạt (hữu tính). Người trồng sắn chỉ cần giâm đoạn thân.', 'Pollination makes seeds (sexual). Farmers simply plant stem cuttings.')
-        ], 'Giâm cành: cắm đoạn thân có đủ mắt, chồi xuống đất ẩm, đoạn thân ra rễ thành cây mới.', 'A stem piece with buds in damp soil roots and grows into a new plant.'),
+        ], 'Khi giâm cành, người ta cắm đoạn thân có mắt, chồi xuống đất ẩm để nó ra rễ thành cây mới.', 'A stem piece with buds in damp soil roots and grows into a new plant.'),
         q('k7-keep-variety', 'real-world', 'Vườn có cây cam rất ngọt. Muốn có thêm nhiều cây giữ đúng giống cam ngọt ấy, nên làm thế nào?', 'A garden has a very sweet orange tree. How can you get more trees exactly like it?', [
           ok('Chiết cành hoặc ghép', 'Layering or grafting'),
           o('Gieo hạt của quả cam ngọt', 'Sowing seeds from the sweet oranges', 'Hạt có được nhờ thụ phấn, thụ tinh; cây con mang đặc điểm của cả bố và mẹ, có thể không ngọt bằng.', 'Seeds come from pollination; seedlings mix both parents and may be less sweet.'),
@@ -178,15 +178,15 @@
         ], 'Ánh sáng là yếu tố bên ngoài ảnh hưởng đến sinh sản; con người điều chỉnh nó để cây ra hoa theo ý muốn.', 'Light affects reproduction; people adjust it to make plants flower when they want.'),
         q('k7-carp', 'predict', 'Cá chép chỉ đẻ trứng khi nhiệt độ nước trên 15 °C. Mùa xuân, nước ao 20 °C. Cá chép trong ao có thể đẻ trứng không?', 'Carp only spawn when the water is above 15 °C. In spring the pond is 20 °C. Can the carp spawn?', [
           ok('Có thể, vì nước đã trên 15 °C', 'Yes, the water is above 15 °C'),
-          o('Không, cá chỉ đẻ khi nước rất lạnh', 'No, carp only spawn in very cold water', 'Ngược lại: nước dưới 15 °C thì cá chưa đẻ. 20 °C đã đủ ấm.', 'The opposite: below 15 °C they do not spawn. 20 °C is warm enough.'),
-          o('Không, vì nhiệt độ không ảnh hưởng đến việc cá đẻ', 'No, temperature does not affect spawning', 'Nhiệt độ ảnh hưởng rõ đến sinh sản của cá chép: phải trên 15 °C.', 'Temperature clearly matters: it must be above 15 °C.')
+          o('Không, cá chỉ đẻ khi nước rất lạnh', 'No, carp only spawn in very cold water', 'Ngược lại, nước dưới 15 °C thì cá chưa đẻ. Nước 20 °C đã đủ ấm rồi.', 'The opposite: below 15 °C they do not spawn. 20 °C is warm enough.'),
+          o('Không, vì nhiệt độ không ảnh hưởng đến việc cá đẻ', 'No, temperature does not affect spawning', 'Nhiệt độ ảnh hưởng rõ đến sinh sản của cá chép, nước phải trên 15 °C.', 'Temperature clearly matters: it must be above 15 °C.')
         ], 'Nhiệt độ ảnh hưởng đến sinh sản; người nuôi dựa vào đó để cho cá đẻ đúng lúc.', 'Temperature affects reproduction; farmers use this to time spawning.'),
         q('k7-spray', 'real-world', 'Vì sao không nên phun thuốc trừ sâu lúc cây ăn quả đang ra hoa rộ?', 'Why should fruit trees not be sprayed with insecticide while in full flower?', [
           ok('Để không giết ong, bướm thụ phấn', 'To avoid killing the bees that pollinate'),
           o('Để hoa không bị đổi màu', 'So the flowers keep their colour', 'Lí do chính không phải màu hoa. Thuốc giết côn trùng thụ phấn, hoa ít được thụ phấn, ít quả.', 'Colour is not the reason. Spray kills pollinators, so fewer flowers set fruit.'),
           o('Vì lúc ra hoa cây không có sâu', 'Because there are no pests at flowering', 'Lúc ra hoa vẫn có thể có sâu. Không phun để bảo vệ ong, bướm đang thụ phấn.', 'There may still be pests. The point is to protect the pollinators.')
         ], 'Ong, bướm giúp thụ phấn; bảo vệ chúng thì cây đậu nhiều quả hơn.', 'Bees and butterflies pollinate; protecting them gives more fruit.'),
-        q('k7-hand-pollinate', 'real-world', 'Người trồng bí, ngô thường thụ phấn bổ sung bằng tay. Việc này nhằm gì?', 'Squash and maize growers often add pollen by hand. Why?', [
+        q('k7-hand-pollinate', 'real-world', 'Người trồng bí, ngô thường thụ phấn bổ sung bằng tay để làm gì?', 'Squash and maize growers often add pollen by hand. Why?', [
           ok('Tăng số hoa được thụ phấn, được nhiều quả, hạt', 'More flowers pollinated, more fruit and seeds'),
           o('Để quả không có hạt', 'To make seedless fruit', 'Thụ phấn giúp tạo hạt; muốn quả không hạt thì phải ngăn thụ phấn.', 'Pollination produces seeds; seedless fruit needs pollination prevented.'),
           o('Để cây không cần tưới nước', 'So the plants need no water', 'Thụ phấn không thay thế được nước. Cây vẫn cần tưới.', 'Pollination does not replace water.')
@@ -195,12 +195,12 @@
           ok('Các cơ quan phối hợp cùng hoạt động', 'The organs work together'),
           o('Chỉ có cơ chân làm việc', 'Only the leg muscles are working', 'Cơ chân cần thêm oxygen và chất dinh dưỡng, nên tim, phổi, da cùng làm việc mạnh hơn.', 'Leg muscles need more oxygen and food, so heart, lungs and skin all work harder.'),
           o('Mỗi cơ quan hoạt động riêng, không liên quan', 'Each organ works on its own', 'Tim, phổi, da cùng thay đổi một lúc là vì chúng phối hợp với nhau dưới sự điều khiển của thần kinh.', 'They change together because they are coordinated by the nervous system.')
-        ], 'Cơ thể là một thể thống nhất: các cơ quan liên hệ, phối hợp với nhau.', 'The body is a unified whole: organs are linked and coordinated.'),
+        ], 'Cơ thể là một thể thống nhất, các cơ quan luôn liên hệ và phối hợp với nhau.', 'The body is a unified whole: organs are linked and coordinated.'),
         q('k7-drought', 'predict', 'Cây ăn quả bị thiếu nước kéo dài nhiều tuần. Điều gì có thể xảy ra?', 'A fruit tree goes short of water for several weeks. What may happen?', [
           ok('Cây chậm lớn, ít hoa, ít quả', 'Slow growth, fewer flowers and fruit'),
           o('Chỉ lá héo, hoa và quả không ảnh hưởng', 'Only the leaves wilt; flowers and fruit are fine', 'Thiếu nước làm quang hợp giảm, cây thiếu chất hữu cơ, ảnh hưởng cả sinh trưởng và sinh sản.', 'Less water means less photosynthesis, which affects growth and reproduction too.'),
           o('Cây ra nhiều hoa hơn bình thường', 'More flowers than usual', 'Cây thiếu nước yếu đi, thường ít hoa, ít quả chứ không nhiều hơn.', 'A thirsty tree weakens and usually flowers less, not more.')
-        ], 'Trao đổi chất, sinh trưởng, sinh sản liên quan với nhau: thiếu nước làm cả cơ thể bị ảnh hưởng.', 'Metabolism, growth and reproduction are linked: lack of water affects the whole plant.')
+        ], 'Trao đổi chất, sinh trưởng và sinh sản liên quan chặt với nhau, nên thiếu nước làm cả cơ thể bị ảnh hưởng.', 'Metabolism, growth and reproduction are linked: lack of water affects the whole plant.')
       ] }
   ];
 

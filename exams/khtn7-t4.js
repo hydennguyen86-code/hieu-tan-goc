@@ -104,7 +104,7 @@
         q('k7-tendril', 'explain', 'Tua cuốn của cây mướp chạm vào cọc thì quấn chặt quanh cọc như hình. Đây là hiện tượng gì?', 'A tendril of a luffa vine touches a stake and coils tightly round it. What is this?', [
           ok('Tính hướng tiếp xúc', 'Thigmotropism'),
           o('Tính hướng sáng', 'Phototropism', 'Tua cuốn quấn vì chạm vào cọc, không phải vì ánh sáng.', 'The tendril coils because it touched the stake, not because of light.'),
-          o('Sinh trưởng bình thường', 'Just ordinary growth', 'Tua cuốn chỉ quấn khi chạm vào vật: đó là phản ứng với kích thích tiếp xúc, tức cảm ứng.', 'It coils only when it touches something: a response to touch.')
+          o('Sinh trưởng bình thường', 'Just ordinary growth', 'Tua cuốn chỉ quấn khi chạm vào vật. Đó là phản ứng với kích thích tiếp xúc, tức là cảm ứng.', 'It coils only when it touches something: a response to touch.')
         ], 'Tua cuốn phản ứng với kích thích tiếp xúc, đó là tính hướng tiếp xúc. Nhờ vậy cây leo lên cao, đón ánh sáng.', 'The tendril responds to touch, helping the vine climb to the light.',
           fig(figTendril, 'Thân cây mướp vươn tới một cái cọc gỗ; tua cuốn quấn nhiều vòng quanh cọc.', 'A luffa vine reaches a wooden stake; a tendril coils several times round it.')),
         q('k7-mimosa', 'explain', 'Chạm nhẹ vào lá cây trinh nữ (xấu hổ), lá cụp lại sau vài giây. Hiện tượng này là gì?', 'Touch a sensitive plant (mimosa) and its leaves fold within seconds. What is this?', [
@@ -119,12 +119,12 @@
         ], 'Thực vật có cảm ứng (hướng sáng, hướng nước, hướng tiếp xúc) dù không có hệ thần kinh; phản ứng thường chậm.', 'Plants respond without nerves, usually slowly.'),
         q('k7-innate', 'explain', 'Ví dụ nào dưới đây là tập tính bẩm sinh?', 'Which is an example of innate behaviour?', [
           ok('Nhện tự chăng tơ bắt mồi', 'A spider spinning a web'),
-          o('Chó ngồi xuống khi nghe lệnh', 'A dog sitting on command', 'Chó phải được dạy nhiều lần mới ngồi theo lệnh: đó là tập tính học được.', 'The dog had to be trained: learned behaviour.'),
-          o('Con vẹt nói được tiếng người', 'A parrot saying words', 'Vẹt phải nghe và tập nhiều lần mới nói được: đó là tập tính học được.', 'The parrot learned by hearing and practising: learned behaviour.')
+          o('Chó ngồi xuống khi nghe lệnh', 'A dog sitting on command', 'Chó phải tập nhiều lần mới ngồi theo lệnh, nên đó là tập tính học được.', 'The dog had to be trained: learned behaviour.'),
+          o('Con vẹt nói được tiếng người', 'A parrot saying words', 'Vẹt phải nghe và tập nhiều lần mới nói được, nên đó là tập tính học được.', 'The parrot learned by hearing and practising: learned behaviour.')
         ], 'Nhện mới nở đã biết chăng tơ, không cần ai dạy, nên đó là tập tính bẩm sinh.', 'Spiders spin webs without being taught: innate.'),
         q('k7-learned', 'explain', 'Ví dụ nào dưới đây là tập tính học được?', 'Which is an example of learned behaviour?', [
           ok('Cá nghe tiếng vỗ tay thì bơi lại', 'Fish swimming over when hands clap'),
-          o('Gà con mới nở đã biết mổ thóc', 'A newly hatched chick pecking grain', 'Gà con vừa nở chưa ai dạy đã biết mổ: đó là tập tính bẩm sinh.', 'Nobody taught the chick: innate behaviour.'),
+          o('Gà con mới nở đã biết mổ thóc', 'A newly hatched chick pecking grain', 'Gà con vừa nở chưa ai dạy đã biết mổ, nên đó là tập tính bẩm sinh.', 'Nobody taught the chick: innate behaviour.'),
           o('Chim én bay về phương nam khi trời lạnh', 'Swallows flying south in the cold', 'Di cư là tập tính có sẵn của loài, không phải do học.', 'Migration is built into the species, not learned.')
         ], 'Người nuôi vỗ tay mỗi lần cho ăn. Lặp lại nhiều lần thì cá học được, đó là tập tính học được.', 'Clapping before every feed, repeated many times: learned behaviour.'),
         q('k7-light-trap', 'real-world', 'Người ta đặt đèn bẫy ở ruộng vào ban đêm để diệt sâu hại. Cách làm này dựa vào điều gì?', 'Farmers set light traps in fields at night to catch pests. What is this based on?', [
@@ -148,7 +148,7 @@
           ok('Cây lúa trổ bông', 'A rice plant forming ears'),
           o('Lợn con tăng từ 5 kg lên 20 kg', 'A piglet going from 5 kg to 20 kg', 'Tăng khối lượng chỉ là sinh trưởng. Phát triển phải có cơ quan mới hoặc hình dạng mới.', 'Gaining mass is just growth. Development needs a new organ or shape.'),
           o('Thân cây bàng to thêm mỗi năm', 'A tree trunk getting thicker each year', 'Thân to ra là sinh trưởng. Trổ bông là có cơ quan mới.', 'A thicker trunk is growth. Forming ears is a new organ.')
-        ], 'Trổ bông là xuất hiện cơ quan mới (hoa): dấu hiệu của phát triển.', 'Forming ears means new organs: development.'),
+        ], 'Trổ bông là xuất hiện cơ quan mới (hoa), đó là dấu hiệu của phát triển.', 'Forming ears means new organs: development.'),
         q('k7-apical', 'explain', 'Mô phân sinh đỉnh có vai trò gì?', 'What do apical meristems do?', [
           ok('Làm thân và rễ dài ra', 'Make stems and roots longer'),
           o('Làm thân, cành và rễ to ra', 'Make stems, branches and roots thicker', 'Thân, cành to ra nhờ mô phân sinh bên. Mô phân sinh đỉnh ở chồi ngọn, đỉnh rễ, làm cây dài ra.', 'Thickening is the lateral meristem’s job. Apical meristems at tips make the plant longer.'),
@@ -202,7 +202,7 @@
           o('Nam đúng, càng nhiều nước cây càng lớn', 'Nam is right: more water, more growth', 'Mỗi nhân tố có mức thích hợp. Nước quá nhiều cũng có hại như quá ít.', 'Each factor has a best level. Too much water harms like too little.'),
           o('Vì nước làm trôi hết phân bón', 'The water washes away all the fertiliser', 'Nước có thể làm trôi một ít phân, nhưng lí do chính là đất ngập úng thiếu oxygen cho rễ.', 'Some fertiliser may wash out, but the main reason is roots lack oxygen.')
         ], 'Đất ngập úng thiếu không khí, rễ không hô hấp được, cây chậm lớn, lá vàng.', 'Waterlogged soil lacks air; roots cannot respire and the plant suffers.'),
-        q('k7-cover', 'real-world', 'Những ngày rét đậm, nhà nông che nylon cho mạ non. Việc này nhằm gì?', 'On very cold days farmers cover young rice seedlings with plastic. Why?', [
+        q('k7-cover', 'real-world', 'Những ngày rét đậm, nhà nông che nylon cho mạ non để làm gì?', 'On very cold days farmers cover young rice seedlings with plastic. Why?', [
           ok('Giữ ấm để mạ không chậm lớn, chết rét', 'Keeping them warm so they keep growing'),
           o('Giữ cho mạ không bị ánh sáng chiếu vào', 'Keeping light off the seedlings', 'Nylon trong suốt vẫn cho ánh sáng đi qua; mục đích là giữ ấm.', 'Clear plastic lets light through; the point is warmth.'),
           o('Để mạ không cần tưới nước', 'So the seedlings need no watering', 'Mạ vẫn cần nước. Che nylon là để chống rét, vì nhiệt độ quá thấp làm mạ chậm lớn, có thể chết.', 'Seedlings still need water. The cover keeps out the cold, which slows or kills them.')
@@ -232,7 +232,7 @@
   var written = [
     { id: 'w1', points: 1.5,
       prompt: { vi: '**Bài 1** (1,5 điểm).\na) Tập tính bẩm sinh và tập tính học được khác nhau thế nào? Mỗi loại cho một ví dụ.\nb) Người nuôi cá vỗ tay mỗi lần cho cá ăn. Sau một thời gian, chỉ cần nghe tiếng vỗ tay là cá bơi đến. Đây là loại tập tính nào? Giải thích.', en: '**Problem 1** (1.5 points).\na) How do innate and learned behaviour differ? Give one example of each.\nb) A fish farmer claps every time he feeds the fish. After a while the fish swim over as soon as they hear clapping. Which kind of behaviour is this? Explain.' },
-      solution: { vi: 'a) **Tập tính bẩm sinh** có sẵn từ khi sinh ra, đặc trưng cho loài, không cần học (ví dụ: nhện chăng tơ, gà con mới nở biết mổ thóc).\n**Tập tính học được** hình thành trong đời sống, qua học tập và rút kinh nghiệm (ví dụ: chó ngồi theo lệnh, vẹt nói tiếng người).\nb) Đây là **tập tính học được**: lúc đầu cá không phản ứng với tiếng vỗ tay; vì tiếng vỗ tay được lặp lại nhiều lần cùng với thức ăn, cá hình thành phản ứng mới.\nTự chấm:\n• Đúng hết: a) phân biệt đúng và có hai ví dụ đúng; b) nói tập tính học được và giải thích nhờ lặp lại nhiều lần cùng thức ăn.\n• Đúng một phần: a) đúng nhưng b) chỉ gọi tên mà không giải thích; hoặc b) đúng nhưng a) thiếu hay sai một ví dụ.\n• Chưa đúng: cho rằng b) là tập tính bẩm sinh, hoặc lẫn hai loại tập tính.',
+      solution: { vi: 'a) **Tập tính bẩm sinh** có sẵn từ khi sinh ra, đặc trưng cho loài, không cần học (ví dụ: nhện chăng tơ, gà con mới nở biết mổ thóc).\n**Tập tính học được** hình thành trong đời sống, qua học tập và rút kinh nghiệm (ví dụ: chó ngồi theo lệnh, vẹt nói tiếng người).\nb) Đây là **tập tính học được**. Lúc đầu cá không phản ứng với tiếng vỗ tay, nhưng vì tiếng vỗ tay lặp lại nhiều lần cùng với thức ăn nên cá hình thành phản ứng mới.\nTự chấm:\n• Đúng hết: a) phân biệt đúng và có hai ví dụ đúng; b) nói tập tính học được và giải thích nhờ lặp lại nhiều lần cùng thức ăn.\n• Đúng một phần: a) đúng nhưng b) chỉ gọi tên mà không giải thích; hoặc b) đúng nhưng a) thiếu hay sai một ví dụ.\n• Chưa đúng: cho rằng b) là tập tính bẩm sinh, hoặc lẫn hai loại tập tính.',
         en: 'a) **Innate** behaviour is there from birth, typical of the species (a spider spinning a web, a new chick pecking). **Learned** behaviour comes from experience (a dog sitting on command, a parrot talking).\nb) **Learned**: at first the fish ignore clapping; because clapping comes with food many times, they learn a new response.\nSelf-marking:\n• All right: both kinds distinguished with correct examples; b) named and explained by repetition with food.\n• Partly right: a) right but b) only named; or b) right but an example in a) missing or wrong.\n• Not yet right: b) called innate, or the two kinds mixed up.' } },
     { id: 'w2', points: 1.5,
       prompt: { vi: '**Bài 2** (1,5 điểm).\na) Phân biệt sinh trưởng và phát triển, mỗi khái niệm cho một ví dụ ở thực vật.\nb) Vòng đời của muỗi gồm: trứng → bọ gậy (ấu trùng) → cung quăng (nhộng) → muỗi trưởng thành. Vì sao diệt bọ gậy là cách phòng muỗi hiệu quả? Nêu hai việc con làm được ở nhà.', en: '**Problem 2** (1.5 points).\na) Distinguish growth from development, with one plant example of each.\nb) A mosquito’s life cycle is egg → larva → pupa → adult. Why is killing larvae an effective way to control mosquitoes? Name two things you can do at home.' },

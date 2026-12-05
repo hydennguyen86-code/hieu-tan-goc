@@ -113,7 +113,7 @@
       q('n3-smoke-heart', 'find-error', 'Nam nói: "Hút thuốc lá chỉ hại phổi, không hại tim." Nam sai ở đâu?', 'Nam says: "Smoking only harms the lungs, not the heart." What is wrong?', [
         o('Khói thuốc hại cả tim và mạch máu', 'Smoke harms the heart and vessels too', 'Đúng rồi. Chất độc trong khói thuốc vào máu, đi tới tim và khắp cơ thể.', 'Right. Poisons in the smoke get into the blood and reach the heart and the whole body.', true),
         o('Nam đúng, thuốc lá chỉ hại phổi', 'Nam is right: only the lungs', 'Khói thuốc vào phổi rồi vào máu. Máu đưa chất độc tới tim, mạch máu, não.', 'Smoke goes from the lungs into the blood, which carries poison to the heart, vessels and brain.'),
-        o('Thuốc lá chỉ hại dạ dày', 'Smoking only harms the stomach', 'Khói thuốc hít vào phổi, không vào dạ dày. Nó hại phổi, tim, mạch máu và thần kinh.', 'Smoke is breathed into the lungs, not swallowed. It harms the lungs, heart, vessels and nerves.')
+        o('Thuốc lá chỉ hại dạ dày', 'Smoking only harms the stomach', 'Khói thuốc hít vào phổi, không vào dạ dày. Khói thuốc hại phổi, tim, mạch máu và thần kinh.', 'Smoke is breathed into the lungs, not swallowed. It harms the lungs, heart, vessels and nerves.')
       ], 'Thuốc lá có hại cho cả cơ quan hô hấp, tuần hoàn và thần kinh.', 'Smoking harms breathing, circulation and the nervous system.'),
       q('n3-passive', 'real-world', 'Bác trong hình hút thuốc lá ngay cạnh bạn nhỏ. Bạn nhỏ không hút. Bạn có bị hại không?', 'The man in the picture smokes right next to the child. The child does not smoke. Is the child harmed?', [
         o('Có, vì hít phải khói thuốc', 'Yes, by breathing in the smoke', 'Đúng rồi. Hít khói thuốc của người khác cũng có hại.', 'Right. Breathing other people’s smoke is harmful too.', true),
@@ -123,7 +123,7 @@
         fig(figSmoke, 'Một người lớn đang hút thuốc lá, khói thuốc màu xám bay sang phía bạn nhỏ đứng bên cạnh.', 'An adult is smoking; grey smoke drifts over to a child standing nearby.')),
       q('n3-alcohol', 'explain', 'Rượu, bia có hại cho những cơ quan nào?', 'Which body systems do alcohol and beer harm?', [
         o('Tiêu hoá, tuần hoàn và thần kinh', 'Digestion, circulation and nerves', 'Đúng rồi. Rượu bia hại dạ dày, tim mạch và não.', 'Right. Alcohol harms the stomach, the heart and vessels, and the brain.', true),
-        o('Chỉ hại dạ dày', 'Only the stomach', 'Rượu bia vào dạ dày rồi vào máu, đi tới tim và não. Nó hại cả ba cơ quan.', 'Alcohol goes from the stomach into the blood, to the heart and brain. It harms all three.'),
+        o('Chỉ hại dạ dày', 'Only the stomach', 'Rượu bia vào dạ dày rồi vào máu, đi tới tim và não. Rượu bia hại cả ba cơ quan.', 'Alcohol goes from the stomach into the blood, to the heart and brain. It harms all three.'),
         o('Không hại gì nếu uống ít', 'No harm if you drink a little', 'Uống ít cũng có hại, nhất là với trẻ em. Trẻ em không được uống rượu, bia.', 'Even a little is harmful, especially for children. Children must not drink alcohol.')
       ], 'Rượu, bia có hại cho cơ quan tiêu hoá, tuần hoàn và thần kinh. Trẻ em không được uống.', 'Alcohol harms digestion, circulation and the nervous system. Children must not drink it.'),
       q('n3-stranger', 'real-world', 'Một người lạ mời con thử một gói chất bột lạ, nói là "uống vào sẽ vui". Con nên làm gì?', 'A stranger offers you a packet of strange powder and says "it will make you happy". What should you do?', [
@@ -139,7 +139,7 @@
         o('Hình C', 'Picture C', 'Hình C là não, thuộc cơ quan thần kinh.', 'C is the brain, part of the nervous system.')
       ], 'Tim (B) thuộc cơ quan tuần hoàn, dạ dày (A) thuộc cơ quan tiêu hoá, não (C) thuộc cơ quan thần kinh.', 'Heart (B): circulation; stomach (A): digestion; brain (C): nervous system.',
         fig(figOrgans, 'Ba hình: A là dạ dày màu cam, B là quả tim màu đỏ, C là bộ não màu hồng.', 'Three pictures: A is an orange stomach, B a red heart, C a pink brain.')),
-      q('n3-blood-food', 'connect', 'Chất bổ từ thức ăn được đưa đi nuôi khắp cơ thể nhờ gì?', 'How does goodness from food get to every part of the body?', [
+      q('n3-blood-food', 'connect', 'Nhờ gì mà chất bổ từ thức ăn đi nuôi khắp cơ thể?', 'How does goodness from food get to every part of the body?', [
         o('Nhờ máu chảy trong mạch máu', 'Blood carries it in the blood vessels', 'Đúng rồi. Chất bổ dưỡng thấm vào máu ở ruột non, rồi máu đưa đi khắp nơi.', 'Right. It goes into the blood in the small intestine, and blood carries it everywhere.', true),
         o('Nhờ các dây thần kinh', 'The nerves carry it', 'Dây thần kinh truyền tin, không chở chất bổ. Máu chở chất bổ.', 'Nerves carry messages, not food. Blood carries the goodness.'),
         o('Nhờ thực quản', 'The gullet carries it', 'Thực quản chỉ đưa thức ăn từ miệng xuống dạ dày. Máu mới đưa chất bổ đi khắp cơ thể.', 'The gullet only takes food down to the stomach. Blood carries goodness round the body.')
@@ -162,7 +162,7 @@
         o('Phương Bắc', 'North', 'Đúng rồi. Đầu kim đỏ của la bàn luôn chỉ phương Bắc.', 'Right. The red end of a compass needle always points north.', true),
         o('Phương Nam', 'South', 'Phương Nam là phía đầu kim kia (màu xám). Đầu kim đỏ chỉ phương Bắc.', 'South is the other (grey) end. The red end points north.'),
         o('Phía Mặt Trời mọc', 'Towards the sunrise', 'Kim la bàn không chỉ theo Mặt Trời. Đầu kim đỏ luôn chỉ phương Bắc, kể cả ban đêm.', 'A compass needle does not follow the Sun. The red end always points north, even at night.')
-      ], 'Đặt la bàn nằm ngang, chờ kim đứng yên: đầu kim đỏ chỉ phương Bắc. Xoay la bàn cho chữ B trùng đầu kim đỏ là biết các phương còn lại.', 'Hold the compass flat and wait: the red end points north. Turn the compass so N matches the red end to find the rest.',
+      ], 'Đặt la bàn nằm ngang, chờ kim đứng yên sẽ thấy đầu kim đỏ chỉ phương Bắc. Xoay la bàn cho chữ B trùng đầu kim đỏ là biết các phương còn lại.', 'Hold the compass flat and wait: the red end points north. Turn the compass so N matches the red end to find the rest.',
         fig(figCompass, 'Chiếc la bàn chưa ghi chữ. Kim có đầu màu đỏ chỉ lên trên, có dấu hỏi; đầu kia màu xám.', 'A compass with no letters. The red end of the needle points up, with a question mark; the other end is grey.')),
       q('n3-map', 'explain', 'Trên sơ đồ, mũi tên chữ B chỉ phương Bắc. Chợ ở phía nào của nhà?', 'On the plan, the arrow marked N points north. Which side of the home is the market?', [
         o('Phía Đông', 'East', 'Đúng rồi. Bắc ở trên thì bên phải là Đông.', 'Right. With north at the top, the right side is east.', true),
@@ -179,8 +179,8 @@
     { title: { vi: 'Phần 4 · Trái Đất và các đới khí hậu (Bài 27)', en: 'Part 4 · The Earth and its climate zones (Lesson 27)' }, items: [
       q('n3-globe', 'explain', 'Quả địa cầu là gì?', 'What is a globe?', [
         o('Mô hình thu nhỏ của Trái Đất', 'A small model of the Earth', 'Đúng rồi. Quả địa cầu tròn như Trái Đất nhưng nhỏ hơn rất nhiều.', 'Right. It is round like the Earth but much smaller.', true),
-        o('Một hành tinh khác ở xa', 'Another planet far away', 'Quả địa cầu không phải một hành tinh. Nó là đồ dùng học tập, làm giống Trái Đất.', 'A globe is not a planet. It is a school model made to look like the Earth.'),
-        o('Mô hình thu nhỏ của Mặt Trăng', 'A small model of the Moon', 'Quả địa cầu có biển, đất liền của Trái Đất. Nó là mô hình của Trái Đất.', 'A globe shows the Earth’s seas and land. It is a model of the Earth.')
+        o('Một hành tinh khác ở xa', 'Another planet far away', 'Quả địa cầu không phải một hành tinh. Đó là đồ dùng học tập, làm giống Trái Đất.', 'A globe is not a planet. It is a school model made to look like the Earth.'),
+        o('Mô hình thu nhỏ của Mặt Trăng', 'A small model of the Moon', 'Quả địa cầu có biển, đất liền của Trái Đất. Đó là mô hình của Trái Đất.', 'A globe shows the Earth’s seas and land. It is a model of the Earth.')
       ], 'Trái Đất có dạng hình cầu. Quả địa cầu là mô hình thu nhỏ của Trái Đất.', 'The Earth is shaped like a ball. A globe is a small model of it.'),
       q('n3-equator', 'explain', 'Đường nét đứt màu đỏ mà mũi tên chỉ vào là đường gì?', 'What is the dashed red line the arrow points to?', [
         o('Đường xích đạo', 'The equator', 'Đúng rồi. Xích đạo là đường tưởng tượng ở giữa, cách đều hai cực.', 'Right. The equator is an imaginary line in the middle, halfway between the poles.', true),
@@ -188,9 +188,9 @@
         o('Một con sông lớn', 'A big river', 'Xích đạo là đường tưởng tượng, không có thật trên mặt đất như sông.', 'The equator is imaginary; it is not on the ground like a river.')
       ], 'Xích đạo chia Trái Đất thành bán cầu Bắc và bán cầu Nam.', 'The equator divides the Earth into the Northern and Southern Hemispheres.',
         fig(figEquator, 'Quả địa cầu, phía trên ghi cực Bắc. Ở giữa có đường nét đứt màu đỏ vòng ngang, mũi tên đỏ có dấu hỏi chỉ vào đường đó.', 'A globe with the North Pole marked at the top. A dashed red line goes round the middle; a red arrow with a question mark points at it.')),
-      q('n3-zones', 'compute', 'Quả địa cầu trong hình được tô màu các đới khí hậu. Trái Đất có mấy đới khí hậu?', 'The globe is coloured by climate zones. How many climate zones does the Earth have?', [
+      q('n3-zones', 'compute', 'Quả địa cầu trong hình tô màu các đới khí hậu. Trái Đất có mấy đới khí hậu?', 'The globe is coloured by climate zones. How many climate zones does the Earth have?', [
         o('5 đới', '5 zones', 'Đúng rồi. 1 đới nóng, 2 đới ôn hoà, 2 đới lạnh.', 'Right. 1 hot zone, 2 temperate zones, 2 cold zones.', true),
-        o('3 đới', '3 zones', 'Con mới đếm 3 loại: nóng, ôn hoà, lạnh. Đới ôn hoà và đới lạnh mỗi loại có 2.', 'You counted 3 kinds. There are 2 temperate and 2 cold zones.'),
+        o('3 đới', '3 zones', 'Con mới đếm 3 loại là nóng, ôn hoà, lạnh. Đới ôn hoà và đới lạnh mỗi loại có 2.', 'You counted 3 kinds. There are 2 temperate and 2 cold zones.'),
         o('4 đới', '4 zones', 'Con quên đới nóng ở giữa, quanh xích đạo. Đếm lại từng dải màu từ trên xuống.', 'You missed the hot zone round the middle. Count each band from the top.')
       ], 'Từ bắc xuống nam: đới lạnh, đới ôn hoà, đới nóng, đới ôn hoà, đới lạnh, tất cả 5 đới.', 'From north to south: cold, temperate, hot, temperate, cold: 5 zones.',
         fig(figZones, 'Quả địa cầu tô 5 dải màu từ trên xuống: xanh nhạt, xanh lá, cam, xanh lá, xanh nhạt. Đường xích đạo đỏ nét đứt ở giữa dải cam.', 'A globe with 5 bands from top to bottom: pale blue, green, orange, green, pale blue. The dashed red equator is in the orange band.')),
@@ -212,7 +212,7 @@
       ], 'Càng gần xích đạo nắng càng chiếu thẳng, càng nóng. Càng gần hai cực nắng càng chiếu xiên, càng lạnh.', 'Near the equator the sun shines straight down; near the poles it slants, so it is colder.'),
       q('n3-bear', 'explain', 'Con vật trong hình sống ở đới khí hậu nào?', 'Which climate zone does the animal in the picture live in?', [
         o('Đới lạnh', 'A cold zone', 'Đúng rồi. Gấu trắng sống trên băng quanh Bắc Cực.', 'Right. The polar bear lives on the ice round the North Pole.', true),
-        o('Đới nóng', 'The hot zone', 'Gấu trắng có lông dày để chịu rét. Ở đới nóng nó sẽ bị quá nóng.', 'The polar bear’s thick fur is for the cold. It would be far too hot in the hot zone.'),
+        o('Đới nóng', 'The hot zone', 'Gấu trắng có lông dày để chịu rét. Ở đới nóng, gấu trắng sẽ bị quá nóng.', 'The polar bear’s thick fur is for the cold. It would be far too hot in the hot zone.'),
         o('Đới ôn hoà', 'A temperate zone', 'Gấu trắng cần băng tuyết gần như quanh năm, chỉ có ở đới lạnh.', 'The polar bear needs ice nearly all year, found only in the cold zones.')
       ], 'Mỗi đới có con vật hợp với độ nóng, lạnh ở đó. Gấu trắng ở đới lạnh phía bắc.', 'Each zone has animals suited to its heat or cold. Polar bears live in the northern cold zone.',
         fig(figBear, 'Con gấu lông trắng đứng trên tảng băng giữa biển, có bông tuyết bay.', 'A white bear standing on an ice floe in the sea, with snowflakes.'))

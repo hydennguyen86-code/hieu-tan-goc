@@ -68,7 +68,7 @@
         { vi: 'Động vật trao đổi khí qua da (giun đất), mang (cá), hệ thống ống khí (côn trùng), phổi (chim, thú, người).', en: 'Animals exchange gases through skin (earthworm), gills (fish), tracheae (insects) or lungs (birds, mammals, humans).' }
       ],
       items: [
-        q('k7-stoma', 'explain', 'Cấu tạo được mũi tên chỉ trong hình (hai tế bào hình hạt đậu áp sát nhau trên biểu bì lá) là gì?', 'What is the structure the arrow points to (two bean-shaped cells side by side on a leaf surface)?', [
+        q('k7-stoma', 'explain', 'Mũi tên trong hình chỉ vào cấu tạo nào (hai tế bào hình hạt đậu áp sát nhau trên biểu bì lá)?', 'What is the structure the arrow points to (two bean-shaped cells side by side on a leaf surface)?', [
           ok('Khí khổng', 'A stoma'),
           o('Lông hút của rễ', 'A root hair', 'Lông hút nằm ở rễ, là phần kéo dài của tế bào biểu bì rễ. Hai tế bào hình hạt đậu trên lá là khí khổng.', 'Root hairs are on roots. Two bean-shaped cells on a leaf form a stoma.'),
           o('Lục lạp', 'A chloroplast', 'Lục lạp là bào quan nhỏ nằm trong tế bào (các chấm xanh trong hình). Cả cấu tạo có khe ở giữa là khí khổng.', 'Chloroplasts are the small green dots inside cells. The whole slit structure is a stoma.')
@@ -76,9 +76,9 @@
           fig(figStoma, 'Hai tế bào hình hạt đậu màu xanh áp sát nhau, ở giữa có một khe hẹp; bên trong có các chấm xanh. Mũi tên đỏ có dấu hỏi chỉ vào khe.', 'Two green bean-shaped cells side by side with a narrow slit between them, green dots inside. A red arrow with a question mark points at the slit.')),
         q('k7-co2-in', 'explain', 'Khi cây quang hợp, khí nào từ không khí đi vào lá qua khí khổng?', 'During photosynthesis, which gas enters the leaf through the stomata?', [
           ok('Carbon dioxide', 'Carbon dioxide'),
-          o('Oxygen', 'Oxygen', 'Khi quang hợp, oxygen được tạo ra và đi ra khỏi lá. Khí đi vào là carbon dioxide.', 'Photosynthesis makes oxygen, which leaves the leaf. Carbon dioxide goes in.'),
+          o('Oxygen', 'Oxygen', 'Khi quang hợp, cây tạo ra oxygen rồi thải ra ngoài. Khí đi vào lá là carbon dioxide.', 'Photosynthesis makes oxygen, which leaves the leaf. Carbon dioxide goes in.'),
           o('Hơi nước', 'Water vapour', 'Hơi nước đi ra khỏi lá (thoát hơi nước). Khí đi vào để quang hợp là carbon dioxide.', 'Water vapour goes out (transpiration). Carbon dioxide goes in for photosynthesis.')
-        ], 'Quang hợp: carbon dioxide vào lá, oxygen ra khỏi lá. Hô hấp thì ngược lại.', 'Photosynthesis: CO₂ in, O₂ out. Respiration: the reverse.'),
+        ], 'Khi quang hợp, carbon dioxide vào lá còn oxygen đi ra. Hô hấp thì ngược lại.', 'Photosynthesis: CO₂ in, O₂ out. Respiration: the reverse.'),
         q('k7-stoma-close', 'explain', 'Ở hầu hết các cây, khí khổng khép lại khi nào?', 'In most plants, when do the stomata close?', [
           ok('Khi cây thiếu nước', 'When the plant is short of water'),
           o('Khi có ánh sáng và đủ nước', 'When there is light and enough water', 'Có ánh sáng và đủ nước thì tế bào khí khổng trương lên, khí khổng mở.', 'With light and enough water the guard cells swell and the stoma opens.'),
@@ -129,7 +129,7 @@
         { vi: 'Phần lớn nước cây hút vào thoát ra ngoài qua khí khổng ở lá (thoát hơi nước).', en: 'Most of the water a plant takes up leaves through the stomata (transpiration).' }
       ],
       items: [
-        q('k7-root-hair', 'explain', 'Bộ phận được mũi tên chỉ trong hình, mọc ra từ rễ cây, là gì?', 'What is the part of the root the arrow points to?', [
+        q('k7-root-hair', 'explain', 'Mũi tên trong hình chỉ vào bộ phận nào mọc ra từ rễ cây?', 'What is the part of the root the arrow points to?', [
           ok('Lông hút', 'A root hair'),
           o('Mạch gỗ', 'Xylem vessels', 'Mạch gỗ nằm bên trong rễ, thân, không nhìn thấy từ ngoài. Các sợi nhỏ mọc ra từ rễ là lông hút.', 'Xylem is inside the root and stem. The fine threads growing out are root hairs.'),
           o('Khí khổng', 'A stoma', 'Khí khổng ở lá, không ở rễ.', 'Stomata are on leaves, not roots.')
@@ -149,18 +149,18 @@
           ok('Có các chấm đỏ ở chỗ mạch gỗ', 'Red dots where the xylem is'),
           o('Đỏ đều khắp mặt cắt', 'Red all over evenly', 'Nước màu không thấm đều khắp thân mà đi trong các mạch gỗ, nên chỉ thấy các chấm đỏ.', 'The dye does not soak the whole stem; it travels in the xylem, so you see red dots.'),
           o('Không có màu, nước chỉ ở đáy cốc', 'No colour; the water stays at the bottom', 'Thân vận chuyển nước lên trên, nên nước màu đi lên theo mạch gỗ, lá cũng ngả màu.', 'The stem carries water up, so the dye rises in the xylem and even the leaves change colour.')
-        ], 'Nước màu đi lên theo mạch gỗ, nên mặt cắt có các chấm đỏ và lá ngả màu: thân vận chuyển nước.', 'The dye rises in the xylem: red dots and coloured leaves show the stem carries water.',
+        ], 'Nước màu đi lên theo mạch gỗ, làm mặt cắt có chấm đỏ và lá ngả màu. Điều đó cho thấy thân vận chuyển nước.', 'The dye rises in the xylem: red dots and coloured leaves show the stem carries water.',
           fig(figCelery, 'Cành cần tây cắm trong cốc nước màu đỏ, lá đã ngả đỏ. Mũi tên chỉ sang mặt cắt ngang thân có sáu chấm đỏ.', 'A celery stalk in a cup of red water, leaves turning red. An arrow points to a cross-section with six red dots.')),
         q('k7-bags', 'explain', 'Hai chậu cây trùm túi nylon, để ngoài nắng: chậu A còn lá, chậu B đã ngắt hết lá. Sau vài giờ, túi A có nhiều giọt nước, túi B gần như khô. Thí nghiệm chứng minh điều gì?', 'Two potted plants are covered with plastic bags in the sun: A has leaves, B has had all its leaves removed. After a few hours bag A is covered in drops; bag B is almost dry. What does this show?', [
           ok('Lá thoát hơi nước', 'Leaves give off water vapour'),
           o('Rễ hút hơi nước từ không khí', 'Roots take water vapour from the air', 'Hai chậu đều có rễ mà chỉ túi A có nước. Điều khác nhau là lá, nên nước thoát ra từ lá.', 'Both have roots but only A has drops. The difference is the leaves.'),
           o('Túi nylon tự tạo ra nước', 'The plastic bag makes water', 'Hai túi giống nhau mà túi B gần như khô, nên nước không do túi tạo ra.', 'The bags are the same but B is dry, so the bag does not make water.')
-        ], 'Chỉ khác nhau ở lá: chậu còn lá có hơi nước đọng lại. Vậy lá thoát hơi nước.', 'Only the leaves differ: the plant with leaves gives off vapour.',
+        ], 'Hai chậu chỉ khác nhau ở lá, mà chậu còn lá có hơi nước đọng lại. Vậy lá thoát hơi nước.', 'Only the leaves differ: the plant with leaves gives off vapour.',
           fig(figBags, 'Hai chậu cây trùm túi nylon trong suốt, có Mặt Trời. Chậu A còn lá, trong túi có nhiều giọt nước xanh. Chậu B chỉ còn thân, túi khô.', 'Two potted plants under clear plastic bags in the sun. A has leaves and many blue drops in its bag. B is a bare stem; its bag is dry.')),
         q('k7-transpire', 'explain', 'Thoát hơi nước có vai trò gì đối với cây?', 'What does transpiration do for the plant?', [
           ok('Kéo nước lên và làm mát lá', 'Pulls water up and cools the leaves'),
           o('Chỉ làm cây mất nước vô ích', 'It only wastes water', 'Thoát hơi nước tạo lực kéo nước và chất khoáng từ rễ lên lá, và giúp lá không quá nóng.', 'Transpiration pulls water and minerals up and keeps leaves from overheating.'),
-          o('Giúp rễ lấy oxygen trong đất', 'It helps roots get oxygen from soil', 'Thoát hơi nước diễn ra ở lá, không liên quan tới việc rễ lấy oxygen.', 'Transpiration happens at the leaves; it is not how roots get oxygen.')
+          o('Giúp rễ lấy oxygen trong đất', 'It helps roots get oxygen from soil', 'Thoát hơi nước diễn ra ở lá, không giúp rễ lấy oxygen trong đất.', 'Transpiration happens at the leaves; it is not how roots get oxygen.')
         ], 'Hơi nước thoát ra ở lá kéo cột nước trong mạch gỗ đi lên và mang theo nhiệt, làm mát lá.', 'Vapour leaving the leaves pulls the water column up and carries heat away.'),
         q('k7-dry-day', 'real-world', 'Lúc nào cây thoát hơi nước mạnh, cần tưới nhiều nước hơn?', 'When does a plant lose water fastest and need more watering?', [
           ok('Trời nắng, khô hanh, có gió', 'Sunny, dry and windy weather'),
@@ -174,7 +174,7 @@
           ok('Ruột non', 'The small intestine'),
           o('Dạ dày', 'The stomach', 'Dạ dày co bóp, biến đổi một phần thức ăn. Phần lớn chất dinh dưỡng được hấp thụ ở ruột non.', 'The stomach churns and breaks down some food. Most nutrients are absorbed in the small intestine.'),
           o('Ruột già', 'The large intestine', 'Ruột già chủ yếu hấp thụ lại nước. Chất dinh dưỡng được hấp thụ chủ yếu ở ruột non.', 'The large intestine mainly takes back water. Nutrients are absorbed in the small intestine.')
-        ], 'Thức ăn được tiêu hoá thành các chất đơn giản, được hấp thụ chủ yếu ở ruột non vào máu.', 'Digested food is absorbed into the blood mainly in the small intestine.'),
+        ], 'Thức ăn tiêu hoá thành các chất đơn giản rồi hấp thụ chủ yếu ở ruột non để vào máu.', 'Digested food is absorbed into the blood mainly in the small intestine.'),
         q('k7-carry', 'explain', 'Sau khi được hấp thụ, chất dinh dưỡng được đưa tới các tế bào nhờ gì?', 'After absorption, how do nutrients reach the cells?', [
           ok('Máu trong hệ tuần hoàn', 'Blood in the vessels'),
           o('Các dây thần kinh khắp cơ thể', 'Nerves all over the body', 'Dây thần kinh truyền tin, không chở chất dinh dưỡng.', 'Nerves carry signals, not nutrients.'),
@@ -188,7 +188,7 @@
         q('k7-urine', 'predict', 'Bạn An uống rất ít nước cả ngày, nước tiểu có màu vàng sẫm. Điều này cho biết gì?', 'An has drunk very little all day and his urine is dark yellow. What does this suggest?', [
           ok('An đang thiếu nước', 'An is short of water'),
           o('An đang uống thừa nước', 'An has had too much water', 'Thừa nước thì nước tiểu nhạt màu và nhiều. Nước tiểu sẫm màu là dấu hiệu thiếu nước.', 'Too much water makes pale, plentiful urine. Dark urine is a sign of too little.'),
-          o('Hoàn toàn bình thường', 'It is completely normal', 'An uống ít mà nước tiểu sẫm màu: cơ thể đang giữ nước vì thiếu. An nên uống thêm nước.', 'Little to drink and dark urine means the body is saving water. An should drink more.')
+          o('Hoàn toàn bình thường', 'It is completely normal', 'An uống ít mà nước tiểu sẫm màu vì cơ thể đang thiếu nước. An nên uống thêm nước.', 'Little to drink and dark urine means the body is saving water. An should drink more.')
         ], 'Khi thiếu nước, cơ thể thải ít nước tiểu và nước tiểu đậm màu.', 'Short of water, the body makes less, darker urine.'),
         q('k7-colon', 'explain', 'Ruột già có vai trò chủ yếu nào trong trao đổi nước?', 'What is the main role of the large intestine in water exchange?', [
           ok('Hấp thụ lại nước', 'Taking back water'),

@@ -119,10 +119,10 @@
       items: [
         q('m7-ineq-which', 'explain', 'Bộ ba độ dài nào dưới đây là độ dài ba cạnh của một tam giác?', 'Which set of lengths can be the sides of a triangle?', [
           ok('4 cm, 5 cm, 7 cm', '4 cm, 5 cm, 7 cm'),
-          o('2 cm, 3 cm, 6 cm', '2 cm, 3 cm, 6 cm', '2 + 3 = 5 < 6: hai đoạn ngắn nối lại vẫn ngắn hơn đoạn dài nhất.', '2 + 3 = 5 < 6: the two short ones cannot reach.'),
+          o('2 cm, 3 cm, 6 cm', '2 cm, 3 cm, 6 cm', '2 + 3 = 5 < 6, hai đoạn ngắn nối lại vẫn ngắn hơn đoạn dài nhất.', '2 + 3 = 5 < 6: the two short ones cannot reach.'),
           o('3 cm, 4 cm, 8 cm', '3 cm, 4 cm, 8 cm', '3 + 4 = 7 < 8, không ghép được tam giác.', '3 + 4 = 7 < 8: no triangle.'),
           o('3 cm, 3 cm, 6 cm', '3 cm, 3 cm, 6 cm', '3 + 3 = 6 bằng cạnh lớn nhất nên ba điểm thẳng hàng. Phải nhỏ hơn hẳn mới được.', '3 + 3 = 6 equals the longest: the points are in a line. It must be strictly less.')
-        ], 'So cạnh lớn nhất với tổng hai cạnh kia: chỉ có 7 < 4 + 5 = 9.', 'Compare the longest with the sum of the others: only 7 < 4 + 5 = 9 works.'),
+        ], 'So cạnh lớn nhất với tổng hai cạnh kia, chỉ có 7 < 4 + 5 = 9.', 'Compare the longest with the sum of the others: only 7 < 4 + 5 = 9 works.'),
         q('m7-ineq-third', 'compute', 'Một tam giác có hai cạnh dài 3 cm và 7 cm. Cạnh thứ ba có thể dài bao nhiêu?', 'A triangle has two sides of 3 cm and 7 cm. What could the third side be?', [
           ok('8 cm', '8 cm'),
           o('4 cm', '4 cm', '4 = 7 − 3, bằng hiệu hai cạnh. Cạnh thứ ba phải lớn hơn hẳn hiệu.', '4 = 7 − 3, equal to the difference. It must be strictly greater.'),
@@ -133,16 +133,16 @@
           ok('3 giá trị', '3 values'),
           o('5 giá trị', '5 values', 'Con lấy cả hai đầu 4 và 8. Cạnh thứ ba phải lớn hơn hẳn 4 và nhỏ hơn hẳn 8.', 'You included 4 and 8. The third side must be strictly between them.'),
           o('2 giá trị', '2 values', 'Con bỏ số 6 vì nghĩ cạnh thứ ba phải khác hai cạnh kia. 2, 6, 6 vẫn là một tam giác (tam giác cân).', 'You left out 6, thinking it must differ. 2, 6, 6 is a fine (isosceles) triangle.')
-        ], '6 − 2 < x < 6 + 2, tức 4 < x < 8, nên x là 5, 6 hoặc 7: có 3 giá trị.', '4 < x < 8, so x is 5, 6 or 7: 3 values.'),
+        ], '6 − 2 < x < 6 + 2, tức 4 < x < 8, nên x là 5, 6 hoặc 7. Vậy có 3 giá trị.', '4 < x < 8, so x is 5, 6 or 7: 3 values.'),
         q('m7-ineq-iso', 'compute', 'Một tam giác cân có hai cạnh dài 2 cm và 5 cm. Chu vi tam giác là bao nhiêu?', 'An isosceles triangle has sides of 2 cm and 5 cm. What is its perimeter?', [
           ok('12 cm', '12 cm'),
-          o('9 cm', '9 cm', 'Con lấy hai cạnh bằng nhau là 2 cm: 2, 2, 5. Nhưng 2 + 2 = 4 < 5, không thành tam giác.', 'You used 2, 2, 5. But 2 + 2 = 4 < 5: no triangle.'),
+          o('9 cm', '9 cm', 'Con lấy hai cạnh bằng nhau là 2 cm (bộ 2, 2, 5). Nhưng 2 + 2 = 4 < 5, không thành tam giác.', 'You used 2, 2, 5. But 2 + 2 = 4 < 5: no triangle.'),
           o('9 cm hoặc 12 cm', '9 cm or 12 cm', 'Phải thử cả hai trường hợp rồi loại trường hợp sai. Bộ 2, 2, 5 vi phạm bất đẳng thức tam giác.', 'Try both cases, then reject the bad one: 2, 2, 5 breaks the triangle inequality.')
         ], 'Hai khả năng: 2, 2, 5 (loại vì 2 + 2 < 5) hoặc 2, 5, 5 (được). Chu vi 2 + 5 + 5 = 12 (cm).', 'Either 2, 2, 5 (rejected) or 2, 5, 5 (fine): perimeter 12 cm.'),
         q('m7-ineq-towns', 'real-world', 'Ba điểm dân cư A, B, C không thẳng hàng như hình, AB = 30 km, BC = 50 km. Khoảng cách AC có thể là bao nhiêu?', 'Three villages A, B, C (not in a line) have AB = 30 km, BC = 50 km. What could AC be?', [
           ok('60 km', '60 km'),
-          o('80 km', '80 km', '80 = 30 + 50: khi đó B nằm trên đoạn AC, ba điểm thẳng hàng. Đề cho ba điểm không thẳng hàng.', '80 = 30 + 50 puts B on AC, in a line. The villages are not in a line.'),
-          o('20 km', '20 km', '20 = 50 − 30: khi đó A nằm trên đoạn BC, ba điểm thẳng hàng.', '20 = 50 − 30 puts A on BC, in a line.'),
+          o('80 km', '80 km', '80 = 30 + 50, khi đó B nằm trên đoạn AC nên ba điểm thẳng hàng. Đề cho ba điểm không thẳng hàng.', '80 = 30 + 50 puts B on AC, in a line. The villages are not in a line.'),
+          o('20 km', '20 km', '20 = 50 − 30, khi đó A nằm trên đoạn BC nên ba điểm thẳng hàng.', '20 = 50 − 30 puts A on BC, in a line.'),
           o('90 km', '90 km', '90 > 30 + 50 = 80. Đi thẳng từ A đến C không thể xa hơn đi vòng qua B.', '90 > 80. Going straight from A to C cannot be longer than going via B.')
         ], 'Ba điểm tạo thành tam giác, nên 50 − 30 < AC < 50 + 30, tức 20 km < AC < 80 km.', 'They form a triangle: 20 km < AC < 80 km.',
           fig(figTowns, 'Ba điểm A, B, C. Đoạn AB ghi 30 km, đoạn BC ghi 50 km, đoạn AC vẽ nét đứt màu đỏ có dấu hỏi.', 'Points A, B, C. AB is marked 30 km, BC 50 km, and AC is a dashed red line with a question mark.')),
@@ -167,7 +167,7 @@
           ok('Trọng tâm của tam giác', 'The centroid'),
           o('Trực tâm của tam giác', 'The orthocentre', 'Trực tâm là giao điểm ba đường cao (vuông góc với cạnh). Các đoạn trong hình nối đỉnh với trung điểm, đó là trung tuyến.', 'The orthocentre is where the altitudes meet. These segments join vertices to midpoints: medians.'),
           o('Điểm cách đều ba cạnh', 'The point equally far from the sides', 'Điểm cách đều ba cạnh là giao ba đường phân giác. G là giao ba đường trung tuyến.', 'That is where the angle bisectors meet. G is where the medians meet.')
-        ], 'AM, BN, CP nối mỗi đỉnh với trung điểm cạnh đối diện: đó là ba đường trung tuyến, cắt nhau tại trọng tâm G.', 'AM, BN, CP are medians, meeting at the centroid G.', medFig),
+        ], 'AM, BN, CP nối mỗi đỉnh với trung điểm cạnh đối diện. Đó là ba đường trung tuyến, cắt nhau tại trọng tâm G.', 'AM, BN, CP are medians, meeting at the centroid G.', medFig),
         q('m7-centroid-ag', 'compute', 'G là trọng tâm tam giác ABC, AM là đường trung tuyến, AM = 12 cm. Tính AG.', 'G is the centroid of ABC, AM is a median, AM = 12 cm. Find AG.', [
           ok('8 cm', '8 cm'),
           o('6 cm', '6 cm', 'Con nghĩ G là trung điểm của AM. Thật ra AG = 2/3 AM.', 'You took G as the midpoint of AM. In fact AG = 2/3 AM.'),
@@ -203,7 +203,7 @@
     { title: { vi: 'Phần 3 · Ba đường trung trực, ba đường cao (Bài 35)', en: 'Part 3 · Perpendicular bisectors and altitudes (Lesson 35)' },
       recap: [
         { vi: 'Ba đường trung trực của tam giác cùng đi qua một điểm, điểm này cách đều ba đỉnh.', en: 'The three perpendicular bisectors meet at a point equally far from the three vertices.' },
-        { vi: 'Ba đường cao cùng đi qua một điểm gọi là **trực tâm**. Tam giác vuông: trực tâm là đỉnh góc vuông. Tam giác tù: trực tâm nằm ngoài tam giác.', en: 'The three altitudes meet at the **orthocentre**: at the right-angle vertex of a right triangle, outside an obtuse triangle.' }
+        { vi: 'Ba đường cao cùng đi qua một điểm gọi là **trực tâm**. Ở tam giác vuông, trực tâm là đỉnh góc vuông. Ở tam giác tù, trực tâm nằm ngoài tam giác.', en: 'The three altitudes meet at the **orthocentre**: at the right-angle vertex of a right triangle, outside an obtuse triangle.' }
       ],
       items: [
         q('m7-well', 'real-world', 'Ba ngôi nhà A, B, C không thẳng hàng như hình. Muốn đào một cái giếng cách đều ba ngôi nhà thì đặt giếng ở đâu?', 'Three houses A, B, C are not in a line. Where should a well go so it is equally far from all three?', [
@@ -214,7 +214,7 @@
           fig(figWell, 'Ba ngôi nhà A, B, C không thẳng hàng. Cái giếng có dấu hỏi nằm ở chỗ cách đều ba nhà: ba đoạn nét đứt từ giếng tới ba nhà dài bằng nhau.', 'Three houses A, B, C, not in a line. A well with a question mark stands equally far from all three: the three dashed lines to the houses are the same length.')),
         q('m7-circum-dist', 'compute', 'O là giao điểm ba đường trung trực của tam giác ABC, OA = 5 cm. Tính OC.', 'O is where the perpendicular bisectors of ABC meet, OA = 5 cm. Find OC.', [
           ok('5 cm', '5 cm'),
-          o('10 cm', '10 cm', 'Con nhân đôi như với trọng tâm. Giao ba trung trực cách đều ba đỉnh: OA = OB = OC.', 'You doubled it as with a centroid. This point is equally far from the vertices: OA = OB = OC.'),
+          o('10 cm', '10 cm', 'Con nhân đôi như với trọng tâm rồi. Giao ba đường trung trực cách đều ba đỉnh nên OA = OB = OC.', 'You doubled it as with a centroid. This point is equally far from the vertices: OA = OB = OC.'),
           o('2,5 cm', '2.5 cm', 'Con chia đôi OA. O cách đều ba đỉnh nên OC = OA.', 'You halved OA. O is equally far from the vertices, so OC = OA.')
         ], 'O cách đều ba đỉnh nên OA = OB = OC = 5 cm.', 'OA = OB = OC = 5 cm.'),
         q('m7-alt-def', 'explain', 'Đường cao kẻ từ đỉnh A của tam giác ABC là đoạn thẳng nào?', 'The altitude from vertex A of triangle ABC is which segment?', [
@@ -231,18 +231,18 @@
           ok('Nằm ngoài tam giác', 'Outside the triangle'),
           o('Nằm trong tam giác', 'Inside the triangle', 'Trực tâm nằm trong khi cả ba góc đều nhọn. Tam giác này có góc tù.', 'It is inside only when all angles are acute. This triangle is obtuse.'),
           o('Nằm trên cạnh BC', 'On side BC', 'Trực tâm nằm trên tam giác (ở một đỉnh) khi tam giác vuông. Tam giác có góc tù thì trực tâm ở ngoài.', 'It lies on the triangle (at a vertex) for a right triangle. For an obtuse one it is outside.')
-        ], 'Tam giác nhọn: trực tâm ở trong; tam giác vuông: ở đỉnh góc vuông; tam giác tù: ở ngoài.', 'Acute: inside; right: at the right angle; obtuse: outside.'),
+        ], 'Tam giác nhọn có trực tâm ở trong, tam giác vuông ở đỉnh góc vuông, tam giác tù ở ngoài.', 'Acute: inside; right: at the right angle; obtuse: outside.'),
         q('m7-alt-concur', 'explain', 'Trong hình, AD và BE là hai đường cao của tam giác ABC, cắt nhau tại H. Đường thẳng CH có quan hệ gì với AB?', 'AD and BE are altitudes of triangle ABC meeting at H. How is line CH related to AB?', [
           ok('CH vuông góc với AB', 'CH is perpendicular to AB'),
           o('CH đi qua trung điểm của AB', 'CH passes through the midpoint of AB', 'Đó là tính chất của trung tuyến. H là giao các đường cao, nên CH là đường cao thứ ba.', 'That is the median’s property. H is where the altitudes meet, so CH is the third altitude.'),
           o('CH là phân giác của góc C', 'CH bisects angle C', 'Phân giác chia đôi góc. Ba đường cao đồng quy, nên CH là đường cao, vuông góc với AB.', 'A bisector halves the angle. The altitudes are concurrent, so CH is an altitude.')
-        ], 'Ba đường cao cùng đi qua trực tâm H, nên đường thẳng CH là đường cao thứ ba: CH ⊥ AB.', 'All three altitudes pass through H, so CH is the third altitude: CH ⊥ AB.',
+        ], 'Ba đường cao cùng đi qua trực tâm H, nên đường thẳng CH là đường cao thứ ba, tức CH ⊥ AB.', 'All three altitudes pass through H, so CH is the third altitude: CH ⊥ AB.',
           fig(figAltitudes, 'Tam giác ABC. Đường cao AD vuông góc với BC tại D và đường cao BE vuông góc với CA tại E, màu đỏ, cắt nhau tại H. Đường thẳng nét đứt đi từ C qua H tới cạnh AB.', 'Triangle ABC. Red altitudes AD (⊥ BC at D) and BE (⊥ CA at E) meet at H. A dashed line runs from C through H to side AB.')),
         q('m7-equilateral', 'explain', 'Trong một tam giác đều, trọng tâm, trực tâm, giao ba đường phân giác và giao ba đường trung trực có vị trí thế nào?', 'In an equilateral triangle, how do the centroid, orthocentre, bisector point and perpendicular-bisector point compare?', [
           ok('Trùng nhau tại một điểm', 'They are the same point'),
           o('Là bốn điểm khác nhau', 'Four different points', 'Trong tam giác đều, mỗi đường trung tuyến cũng là đường cao, phân giác và trung trực, nên bốn điểm trùng nhau.', 'In an equilateral triangle each median is also an altitude, bisector and perpendicular bisector.'),
-          o('Chỉ trọng tâm và trực tâm trùng nhau', 'Only centroid and orthocentre coincide', 'Không chỉ hai điểm đó: cả bốn đường cùng là một đường thẳng, nên cả bốn điểm trùng nhau.', 'Not just two: all four lines are the same line, so all four points coincide.')
-        ], 'Tam giác đều có tính đối xứng: từ mỗi đỉnh, trung tuyến, đường cao, phân giác, trung trực trùng nhau.', 'By symmetry, from each vertex the median, altitude, bisector and perpendicular bisector coincide.'),
+          o('Chỉ trọng tâm và trực tâm trùng nhau', 'Only centroid and orthocentre coincide', 'Không chỉ hai điểm đó. Cả bốn đường cùng là một đường thẳng, nên cả bốn điểm trùng nhau.', 'Not just two: all four lines are the same line, so all four points coincide.')
+        ], 'Tam giác đều có tính đối xứng. Từ mỗi đỉnh, trung tuyến, đường cao, phân giác và trung trực trùng nhau.', 'By symmetry, from each vertex the median, altitude, bisector and perpendicular bisector coincide.'),
         q('m7-inside', 'explain', 'Điểm nào dưới đây luôn nằm bên trong tam giác, dù tam giác nhọn, vuông hay tù?', 'Which point always lies inside the triangle, whether acute, right or obtuse?', [
           ok('Trọng tâm', 'The centroid'),
           o('Trực tâm', 'The orthocentre', 'Trực tâm nằm ngoài khi tam giác tù, nằm ở đỉnh khi tam giác vuông.', 'The orthocentre is outside an obtuse triangle and at a vertex of a right one.'),

@@ -82,14 +82,14 @@
     { title: { vi: 'Phần 1 · Bề mặt Trái Đất (Bài 28)', en: 'Part 1 · The Earth’s surface (Lesson 28)' }, items: [
       q('n3-land-water', 'explain', 'Nhìn Trái Đất từ vũ trụ như hình. Trên bề mặt Trái Đất, phần nào rộng hơn?', 'This is the Earth seen from space. Which covers more of its surface?', [
         o('Biển và đại dương', 'Seas and oceans', 'Đúng rồi. Phần nước rộng hơn đất liền rất nhiều.', 'Right. Water covers far more than land.', true),
-        o('Đất liền', 'Land', 'Con sống trên đất liền nên nghĩ đất nhiều hơn. Nhìn hình: màu xanh nước biển chiếm phần lớn.', 'You live on land, so it seems bigger. In the picture, blue sea covers most of it.'),
+        o('Đất liền', 'Land', 'Con sống trên đất liền nên nghĩ đất nhiều hơn. Nhìn hình thấy màu xanh nước biển chiếm phần lớn.', 'You live on land, so it seems bigger. In the picture, blue sea covers most of it.'),
         o('Bằng nhau', 'About the same', 'Hai phần không bằng nhau. Biển và đại dương rộng hơn đất liền nhiều.', 'They are not equal. Seas and oceans cover much more than land.')
       ], 'Bề mặt Trái Đất có lục địa (đất liền) và đại dương; đại dương rộng hơn lục địa.', 'The Earth’s surface has continents and oceans; the oceans are bigger.',
         fig(figOcean, 'Trái Đất nhìn từ vũ trụ: phần lớn màu xanh nước biển, chỉ có vài mảng đất liền màu xanh lá.', 'The Earth from space: mostly blue sea with a few green patches of land.')),
       q('n3-landform-2', 'explain', 'Trong hình, số 2 chỉ dạng địa hình nào?', 'In the picture, which landform is number 2?', [
         o('Đồi', 'A hill', 'Đúng rồi. Đồi thấp hơn núi, đỉnh tròn, sườn thoải.', 'Right. A hill is lower than a mountain, with a round top and gentle slopes.', true),
-        o('Núi', 'A mountain', 'Núi là số 1: cao, đỉnh nhọn, sườn dốc. Số 2 thấp, đỉnh tròn.', 'The mountain is number 1: high, pointed, steep. Number 2 is low and round.'),
-        o('Đồng bằng', 'A plain', 'Đồng bằng là số 3: bằng phẳng, có ruộng lúa. Số 2 nhô lên, đỉnh tròn.', 'The plain is number 3: flat, with rice fields. Number 2 rises up with a round top.')
+        o('Núi', 'A mountain', 'Núi là số 1 vì cao, đỉnh nhọn, sườn dốc. Số 2 thấp, đỉnh tròn.', 'The mountain is number 1: high, pointed, steep. Number 2 is low and round.'),
+        o('Đồng bằng', 'A plain', 'Đồng bằng là số 3 vì bằng phẳng, có ruộng lúa. Số 2 nhô lên, đỉnh tròn.', 'The plain is number 3: flat, with rice fields. Number 2 rises up with a round top.')
       ], 'Số 1 là núi (cao, đỉnh nhọn, sườn dốc), số 2 là đồi (thấp, đỉnh tròn, sườn thoải), số 3 là đồng bằng (bằng phẳng).', '1 is a mountain (high, pointed, steep), 2 a hill (low, round, gentle), 3 a plain (flat).',
         fig(figLandforms, 'Hình có ba dạng địa hình: số 1 là khối cao, đỉnh nhọn phủ tuyết, sườn dốc; số 2 là khối thấp, đỉnh tròn màu xanh; số 3 là vùng đất phẳng có ruộng lúa.', 'Three landforms: 1 is high with a pointed snowy top and steep sides; 2 is low and round and green; 3 is flat land with rice.')),
       q('n3-mountain', 'explain', 'Núi khác đồi ở điểm nào?', 'How is a mountain different from a hill?', [
@@ -103,7 +103,7 @@
         o('Núi', 'A mountain', 'Núi cao, đỉnh nhọn, sườn dốc. Ở đây không có chỗ nào nhô cao.', 'A mountain is high and pointed. Nothing rises up here.')
       ], 'Đồng bằng bằng phẳng, rộng lớn, thuận lợi cho trồng lúa.', 'A plain is flat and wide, good for rice.',
         fig(figPlain, 'Cánh đồng lúa phẳng, kéo dài tới chân trời, có Mặt Trời trên cao.', 'A flat rice field stretching to the horizon, with the Sun above.')),
-      q('n3-plateau', 'explain', 'Cao nguyên và đồng bằng đều khá bằng phẳng. Chúng khác nhau ở điểm nào?', 'Plateaus and plains are both fairly flat. How are they different?', [
+      q('n3-plateau', 'explain', 'Cao nguyên và đồng bằng đều khá bằng phẳng. Hai dạng địa hình này khác nhau ở điểm nào?', 'Plateaus and plains are both fairly flat. How are they different?', [
         o('Cao nguyên ở cao hơn nhiều', 'A plateau is much higher up', 'Đúng rồi. Cao nguyên là vùng đất bằng phẳng nằm trên cao.', 'Right. A plateau is flat land high up.', true),
         o('Cao nguyên có đỉnh nhọn', 'A plateau has a pointed top', 'Đỉnh nhọn, sườn dốc là núi. Mặt cao nguyên bằng phẳng.', 'A pointed top and steep sides is a mountain. A plateau’s top is flat.'),
         o('Cao nguyên là một vùng nước', 'A plateau is a stretch of water', 'Vùng nước là sông, hồ, biển. Cao nguyên là đất liền.', 'Stretches of water are rivers, lakes and seas. A plateau is land.')
@@ -137,10 +137,10 @@
         o('Từ tây sang đông', 'From west to east', 'Đúng rồi. Vì vậy ta thấy Mặt Trời mọc ở phương Đông.', 'Right. That is why we see the Sun rise in the east.', true),
         o('Từ đông sang tây', 'From east to west', 'Đó là hướng Mặt Trời như đang chạy trên bầu trời. Trái Đất quay theo hướng ngược lại, từ tây sang đông.', 'That is how the Sun seems to move. The Earth turns the other way, west to east.'),
         o('Từ bắc xuống nam', 'From north to south', 'Trái Đất quay quanh trục nối hai cực, nên quay theo chiều tây – đông, không theo chiều bắc – nam.', 'The Earth turns about the line through the poles, so it turns west–east, not north–south.')
-      ], 'Trái Đất quay từ tây sang đông, nên mỗi sáng phía đông quay tới chỗ có nắng trước: Mặt Trời mọc ở phương Đông.', 'The Earth turns west to east, so the east side reaches the sunlight first: the Sun rises in the east.'),
+      ], 'Trái Đất quay từ tây sang đông, nên mỗi sáng phía đông quay tới chỗ có nắng trước, vì vậy Mặt Trời mọc ở phương Đông.', 'The Earth turns west to east, so the east side reaches the sunlight first: the Sun rises in the east.'),
       q('n3-moon', 'explain', 'Mặt Trăng chuyển động thế nào?', 'How does the Moon move?', [
         o('Quay quanh Trái Đất', 'It goes round the Earth', 'Đúng rồi. Mặt Trăng là vệ tinh của Trái Đất.', 'Right. The Moon is the Earth’s satellite.', true),
-        o('Đứng yên một chỗ trên trời', 'It stays still in the sky', 'Mặt Trăng luôn chuyển động quanh Trái Đất. Mỗi đêm con thấy nó ở chỗ khác, hình dạng khác.', 'The Moon is always moving round the Earth. You see it in a different place and shape each night.'),
+        o('Đứng yên một chỗ trên trời', 'It stays still in the sky', 'Mặt Trăng luôn chuyển động quanh Trái Đất. Mỗi đêm con thấy Mặt Trăng ở chỗ khác, hình dạng khác.', 'The Moon is always moving round the Earth. You see it in a different place and shape each night.'),
         o('Trái Đất quay quanh Mặt Trăng', 'The Earth goes round the Moon', 'Ngược rồi. Mặt Trăng nhỏ hơn và quay quanh Trái Đất.', 'The wrong way round. The smaller Moon goes round the Earth.')
       ], 'Mặt Trăng chuyển động quanh Trái Đất; Trái Đất chuyển động quanh Mặt Trời.', 'The Moon goes round the Earth; the Earth goes round the Sun.'),
       borrow('p-cause'),
@@ -152,7 +152,7 @@
         o('Lạnh, rồi ôn hoà, rồi nóng', 'Cold, then temperate, then hot', 'Đúng rồi. Càng gần xích đạo càng nóng.', 'Right. The nearer the equator, the hotter.', true),
         o('Nóng, rồi ôn hoà, rồi lạnh', 'Hot, then temperate, then cold', 'Con đi ngược rồi. Xuất phát ở cực Bắc là đang ở đới lạnh.', 'That is backwards. Starting at the North Pole you are in the cold zone.'),
         o('Lạnh, rồi nóng, rồi ôn hoà', 'Cold, then hot, then temperate', 'Đới ôn hoà nằm giữa đới lạnh và đới nóng. Đới nóng ở quanh xích đạo, gặp sau cùng.', 'The temperate zone lies between cold and hot. The hot zone is round the equator, so it comes last.')
-      ], 'Từ cực Bắc về xích đạo: đới lạnh, đới ôn hoà, đới nóng.', 'From the North Pole to the equator: cold, temperate, hot.'),
+      ], 'Từ cực Bắc về xích đạo lần lượt có đới lạnh, đới ôn hoà, đới nóng.', 'From the North Pole to the equator: cold, temperate, hot.'),
       q('n3-back-sun', 'explain', 'Buổi sáng, con đứng quay lưng về phía Mặt Trời mọc. Trước mặt con là phương nào?', 'In the morning you stand with your back to the rising Sun. Which direction are you facing?', [
         o('Phương Tây', 'West', 'Đúng rồi. Sau lưng là phương Đông thì trước mặt là phương Tây.', 'Right. East is behind you, so you face west.', true),
         o('Phương Đông', 'East', 'Phương Đông ở sau lưng con, phía Mặt Trời mọc. Trước mặt là phía ngược lại.', 'East is behind you, where the Sun rises. You face the opposite way.'),

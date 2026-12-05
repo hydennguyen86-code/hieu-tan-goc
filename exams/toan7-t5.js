@@ -64,7 +64,7 @@
       items: [
         q('m7-box-volume', 'compute', 'Tính thể tích hình hộp chữ nhật trong hình.', 'Find the volume of the cuboid.', [
           ok('60 cm³', '60 cm³'),
-          o('12 cm³', '12 cm³', 'Con cộng ba kích thước 5 + 3 + 4. Thể tích là tích: 5 · 3 · 4.', 'You added the dimensions. Volume is their product: 5 · 3 · 4.'),
+          o('12 cm³', '12 cm³', 'Con cộng ba kích thước 5 + 3 + 4 rồi. Thể tích là tích ba kích thước: 5 · 3 · 4.', 'You added the dimensions. Volume is their product: 5 · 3 · 4.'),
           o('94 cm³', '94 cm³', 'Con tính tổng diện tích sáu mặt (94 cm²). Thể tích là dài · rộng · cao.', 'You found the area of the six faces (94 cm²). Volume is length · width · height.'),
           o('64 cm³', '64 cm³', 'Con tính diện tích xung quanh 2(5 + 3) · 4 = 64. Đó là diện tích, đơn vị cm².', 'You found the lateral area 2(5 + 3) · 4 = 64, an area in cm².')
         ], 'V = 5 · 3 · 4 = 60 (cm³).', 'V = 5 · 3 · 4 = 60 cm³.', boxFig),
@@ -76,7 +76,7 @@
         ], 'S_xq = chu vi đáy · chiều cao = 2(5 + 3) · 4 = 64 (cm²).', 'Lateral area = base perimeter · height = 2(5 + 3) · 4 = 64 cm².', boxFig),
         q('m7-box-edges', 'explain', 'Hình hộp chữ nhật có bao nhiêu cạnh?', 'How many edges does a cuboid have?', [
           ok('12 cạnh', '12 edges'),
-          o('8 cạnh', '8 edges', '8 là số đỉnh. Mỗi mặt đáy có 4 cạnh, cộng 4 cạnh bên: 4 + 4 + 4 = 12.', '8 is the number of vertices. Each base has 4 edges, plus 4 side edges: 12.'),
+          o('8 cạnh', '8 edges', '8 là số đỉnh. Mỗi mặt đáy có 4 cạnh, cộng thêm 4 cạnh bên nên có 4 + 4 + 4 = 12 cạnh.', '8 is the number of vertices. Each base has 4 edges, plus 4 side edges: 12.'),
           o('6 cạnh', '6 edges', '6 là số mặt. Hình hộp chữ nhật có 12 cạnh.', '6 is the number of faces. A cuboid has 12 edges.')
         ], 'Hình hộp chữ nhật có 6 mặt, 8 đỉnh, 12 cạnh.', 'A cuboid: 6 faces, 8 vertices, 12 edges.'),
         q('m7-cube-volume', 'compute', 'Thể tích của hình lập phương cạnh 3 cm là bao nhiêu?', 'What is the volume of a cube with edge 3 cm?', [
@@ -86,7 +86,7 @@
         ], 'V = a³ = 3³ = 27 (cm³).', 'V = 3³ = 27 cm³.'),
         q('m7-cube-lateral', 'compute', 'Diện tích xung quanh của hình lập phương cạnh 5 cm là bao nhiêu?', 'What is the lateral surface area of a cube with edge 5 cm?', [
           ok('100 cm²', '100 cm²'),
-          o('150 cm²', '150 cm²', 'Con tính cả sáu mặt. Diện tích xung quanh chỉ gồm bốn mặt bên: 4 · 5².', 'You counted all six faces. Lateral area is the four sides: 4 · 5².'),
+          o('150 cm²', '150 cm²', 'Con tính cả sáu mặt rồi. Diện tích xung quanh chỉ gồm bốn mặt bên, tức 4 · 5².', 'You counted all six faces. Lateral area is the four sides: 4 · 5².'),
           o('25 cm²', '25 cm²', 'Đó là diện tích một mặt. Có bốn mặt bên.', 'That is one face. There are four side faces.'),
           o('125 cm²', '125 cm²', 'Con tính 5³, đó là thể tích (cm³).', 'You did 5³, which is the volume (cm³).')
         ], 'S_xq = 4a² = 4 · 25 = 100 (cm²).', 'Lateral area = 4 · 25 = 100 cm².'),
@@ -99,8 +99,8 @@
         q('m7-cube-double', 'what-if', 'Nếu cạnh của một hình lập phương tăng gấp 2 lần thì thể tích tăng bao nhiêu lần?', 'If the edge of a cube is doubled, how many times bigger is the volume?', [
           ok('8 lần', '8 times'),
           o('2 lần', '2 times', 'Thể tích là a · a · a; cả ba thừa số đều gấp đôi, nên tăng 2 · 2 · 2 lần.', 'Volume is a · a · a; all three double, so it grows 2 · 2 · 2 times.'),
-          o('4 lần', '4 times', 'Gấp 4 lần là diện tích một mặt. Thể tích có ba chiều: 2³ = 8.', '4 times is for the area of a face. Volume has three dimensions: 2³ = 8.')
-        ], '(2a)³ = 8a³: thể tích tăng 8 lần.', '(2a)³ = 8a³: 8 times.')
+          o('4 lần', '4 times', 'Gấp 4 lần là diện tích một mặt. Thể tích có ba chiều nên gấp 2³ = 8 lần.', '4 times is for the area of a face. Volume has three dimensions: 2³ = 8.')
+        ], '(2a)³ = 8a³, nên thể tích tăng 8 lần.', '(2a)³ = 8a³: 8 times.')
       ] },
     { title: { vi: 'Phần 2 · Hình lăng trụ đứng tam giác, tứ giác (Bài 37)', en: 'Part 2 · Right prisms (Lesson 37)' },
       recap: [
@@ -110,13 +110,13 @@
       items: [
         q('m7-prism-faces', 'explain', 'Hình lăng trụ đứng tam giác có bao nhiêu mặt?', 'How many faces does a right triangular prism have?', [
           ok('5 mặt', '5 faces'),
-          o('6 mặt', '6 faces', 'Con nghĩ giống hình hộp. Lăng trụ tam giác có 2 đáy và 3 mặt bên: 5 mặt.', 'You thought of a cuboid. A triangular prism has 2 bases and 3 sides: 5 faces.'),
+          o('6 mặt', '6 faces', 'Con nghĩ giống hình hộp rồi. Lăng trụ tam giác có 2 đáy và 3 mặt bên, tất cả là 5 mặt.', 'You thought of a cuboid. A triangular prism has 2 bases and 3 sides: 5 faces.'),
           o('3 mặt', '3 faces', 'Con chỉ đếm ba mặt bên, quên hai mặt đáy hình tam giác.', 'You counted only the three sides and forgot the two triangle bases.')
         ], '2 mặt đáy tam giác + 3 mặt bên hình chữ nhật = 5 mặt.', '2 triangle bases + 3 rectangle sides = 5 faces.', prismFig),
         q('m7-prism-side', 'explain', 'Mỗi mặt bên của hình lăng trụ đứng là hình gì?', 'What shape is each side face of a right prism?', [
           ok('Hình chữ nhật', 'A rectangle'),
           o('Hình tam giác', 'A triangle', 'Hình tam giác là mặt đáy của lăng trụ đứng tam giác. Mặt bên là hình chữ nhật.', 'Triangles are the bases of a triangular prism. The sides are rectangles.'),
-          o('Hình bình hành không có góc vuông', 'A parallelogram with no right angle', 'Lăng trụ đứng có cạnh bên vuông góc với đáy, nên mặt bên có góc vuông: hình chữ nhật.', 'In a right prism the side edges are perpendicular to the base, so side faces are rectangles.')
+          o('Hình bình hành không có góc vuông', 'A parallelogram with no right angle', 'Lăng trụ đứng có cạnh bên vuông góc với đáy, nên các mặt bên có góc vuông, là hình chữ nhật.', 'In a right prism the side edges are perpendicular to the base, so side faces are rectangles.')
         ], 'Cạnh bên của lăng trụ đứng vuông góc với hai đáy, nên các mặt bên là hình chữ nhật.', 'Side edges are perpendicular to the bases, so side faces are rectangles.'),
         q('m7-prism-lateral', 'compute', 'Tính diện tích xung quanh của hình lăng trụ đứng tam giác trong hình.', 'Find the lateral surface area of the triangular prism.', [
           ok('120 cm²', '120 cm²'),
@@ -127,12 +127,12 @@
         q('m7-prism-volume', 'compute', 'Tính thể tích của hình lăng trụ đứng tam giác trong hình.', 'Find the volume of the triangular prism.', [
           ok('60 cm³', '60 cm³'),
           o('120 cm³', '120 cm³', 'Con lấy 3 · 4 làm diện tích đáy. Đáy là tam giác vuông nên diện tích là 3 · 4 : 2 = 6 cm².', 'You used 3 · 4 as the base area. It is a right triangle: 3 · 4 ÷ 2 = 6 cm².'),
-          o('600 cm³', '600 cm³', 'Con nhân cả ba cạnh đáy 3 · 4 · 5. Diện tích đáy chỉ dùng hai cạnh góc vuông: 3 · 4 : 2.', 'You multiplied all three base sides. The base area uses the two legs: 3 · 4 ÷ 2.')
+          o('600 cm³', '600 cm³', 'Con nhân cả ba cạnh đáy 3 · 4 · 5 rồi. Diện tích đáy chỉ dùng hai cạnh góc vuông, tức 3 · 4 : 2.', 'You multiplied all three base sides. The base area uses the two legs: 3 · 4 ÷ 2.')
         ], 'S_đáy = 3 · 4 : 2 = 6 cm²; V = 6 · 10 = 60 (cm³).', 'Base area 6 cm²; V = 6 · 10 = 60 cm³.', prismFig),
         q('m7-quad-prism', 'compute', 'Hình lăng trụ đứng tứ giác có đáy là hình chữ nhật 4 cm × 2 cm, chiều cao 5 cm. Thể tích là bao nhiêu?', 'A right prism has a 4 cm × 2 cm rectangle base and height 5 cm. What is its volume?', [
           ok('40 cm³', '40 cm³'),
           o('60 cm³', '60 cm³', 'Con tính diện tích xung quanh (4 + 2) · 2 · 5 = 60. Thể tích là diện tích đáy · chiều cao.', 'You found the lateral area (4 + 2) · 2 · 5 = 60. Volume is base area · height.'),
-          o('11 cm³', '11 cm³', 'Con cộng 4 + 2 + 5. Thể tích phải nhân: 4 · 2 · 5.', 'You added 4 + 2 + 5. Volume multiplies: 4 · 2 · 5.')
+          o('11 cm³', '11 cm³', 'Con cộng 4 + 2 + 5 rồi. Tính thể tích phải nhân: 4 · 2 · 5.', 'You added 4 + 2 + 5. Volume multiplies: 4 · 2 · 5.')
         ], 'V = (4 · 2) · 5 = 40 (cm³).', 'V = (4 · 2) · 5 = 40 cm³.'),
         q('m7-tent', 'real-world', 'Một cái lều có dạng hình lăng trụ đứng tam giác. Đáy là tam giác có cạnh đáy 2 m, chiều cao tương ứng 1,5 m; lều dài 3 m. Thể tích khoảng không bên trong lều là bao nhiêu?', 'A tent is a right triangular prism. The triangle has base 2 m and height 1.5 m; the tent is 3 m long. What is the volume inside?', [
           ok('4,5 m³', '4.5 m³'),
@@ -147,7 +147,7 @@
       items: [
         q('m7-rv-prop', 'compute', 'Tìm x, biết x/4 = 15/6.', 'Find x if x/4 = 15/6.', [
           ok('x = 10', 'x = 10'),
-          o('x = 1,6', 'x = 1.6', 'Con nhân chéo sai: tính 4 · 6 : 15. Đúng là x = 4 · 15 : 6.', 'Wrong cross-multiplication: you did 4 · 6 ÷ 15. It is x = 4 · 15 ÷ 6.'),
+          o('x = 1,6', 'x = 1.6', 'Con nhân chéo sai rồi, con tính 4 · 6 : 15. Đúng phải là x = 4 · 15 : 6.', 'Wrong cross-multiplication: you did 4 · 6 ÷ 15. It is x = 4 · 15 ÷ 6.'),
           o('x = 22,5', 'x = 22.5', 'Con tính 15 · 6 : 4. Từ x/4 = 15/6 ta có x · 6 = 4 · 15.', 'You did 15 · 6 ÷ 4. From x/4 = 15/6: x · 6 = 4 · 15.')
         ], 'x · 6 = 4 · 15 = 60, nên x = 10.', '6x = 60, so x = 10.'),
         q('m7-rv-direct', 'compute', 'Đại lượng y tỉ lệ thuận với đại lượng x theo công thức y = kx. Khi x = 3 thì y = 12. Hệ số tỉ lệ k bằng bao nhiêu?', 'y is directly proportional to x: y = kx. When x = 3, y = 12. Find k.', [
@@ -157,9 +157,9 @@
         ], 'k = y : x = 12 : 3 = 4.', 'k = 12 ÷ 3 = 4.'),
         q('m7-rv-inverse', 'real-world', '4 người cùng làm thì cắt xong một bãi cỏ trong 6 giờ. Nếu chỉ có 3 người (năng suất như nhau) thì cắt xong trong bao lâu?', '4 people mow a field in 6 hours. How long would 3 people (working at the same rate) take?', [
           ok('8 giờ', '8 hours'),
-          o('4,5 giờ', '4.5 hours', 'Con tính như tỉ lệ thuận. Ít người hơn thì phải làm lâu hơn: số người và thời gian tỉ lệ nghịch.', 'You treated it as direct proportion. Fewer people take longer: it is inverse.'),
+          o('4,5 giờ', '4.5 hours', 'Con tính như tỉ lệ thuận rồi. Ít người hơn thì phải làm lâu hơn, vì số người và thời gian tỉ lệ nghịch.', 'You treated it as direct proportion. Fewer people take longer: it is inverse.'),
           o('7 giờ', '7 hours', 'Bớt 1 người không có nghĩa là thêm 1 giờ. Số người · thời gian = 4 · 6 = 24 không đổi.', 'One fewer person is not one more hour. People × hours = 24 stays fixed.')
-        ], 'Số người và thời gian tỉ lệ nghịch: 4 · 6 = 3 · t, nên t = 24 : 3 = 8 (giờ).', 'Inverse proportion: 4 · 6 = 3t, so t = 8 hours.'),
+        ], 'Số người và thời gian tỉ lệ nghịch nên 4 · 6 = 3 · t, suy ra t = 24 : 3 = 8 (giờ).', 'Inverse proportion: 4 · 6 = 3t, so t = 8 hours.'),
         q('m7-rv-share', 'real-world', 'Lan và Huệ chia 45 viên bi theo tỉ lệ 2 : 3 (Lan được 2 phần, Huệ được 3 phần). Mỗi bạn được bao nhiêu viên?', 'Lan and Hue share 45 marbles in the ratio 2 : 3 (Lan 2 parts, Hue 3 parts). How many does each get?', [
           ok('Lan 18, Huệ 27', 'Lan 18, Hue 27'),
           o('Lan 27, Huệ 18', 'Lan 27, Hue 18', 'Con đảo tỉ lệ. Lan được 2 phần, ít hơn Huệ.', 'You swapped the ratio. Lan gets 2 parts, fewer than Hue.'),
@@ -167,7 +167,7 @@
         ], 'Tổng 2 + 3 = 5 phần, mỗi phần 45 : 5 = 9 viên. Lan 2 · 9 = 18, Huệ 3 · 9 = 27.', '5 parts of 9: Lan 18, Hue 27.'),
         q('m7-rv-value', 'compute', 'Tính giá trị của đa thức P(x) = x² − 3x + 2 tại x = −1.', 'Evaluate P(x) = x² − 3x + 2 at x = −1.', [
           ok('6', '6'),
-          o('4', '4', 'Con tính (−1)² = −1. Bình phương của số âm là số dương: (−1)² = 1.', 'You took (−1)² as −1. It is +1.'),
+          o('4', '4', 'Con tính (−1)² = −1 rồi. Bình phương của số âm là số dương, nên (−1)² = 1.', 'You took (−1)² as −1. It is +1.'),
           o('0', '0', 'Con thay x = 1 thay vì x = −1. P(1) = 0, còn P(−1) = 1 + 3 + 2.', 'You used x = 1. P(1) = 0, but P(−1) = 1 + 3 + 2.')
         ], 'P(−1) = (−1)² − 3 · (−1) + 2 = 1 + 3 + 2 = 6.', 'P(−1) = 1 + 3 + 2 = 6.'),
         q('m7-rv-collect', 'compute', 'Thu gọn đa thức 3x² − 2x + 5 − x² + 4x.', 'Simplify 3x² − 2x + 5 − x² + 4x.', [
@@ -178,7 +178,7 @@
         q('m7-rv-prob', 'compute', 'Hộp có 10 tấm thẻ giống nhau ghi các số 1, 2, …, 10. Rút ngẫu nhiên một thẻ. Xác suất rút được thẻ ghi số 7 là bao nhiêu?', 'A box has 10 identical cards numbered 1 to 10. One is drawn at random. What is the probability of drawing 7?', [
           ok('1/10', '1/10'),
           o('7/10', '7/10', 'Con lấy số ghi trên thẻ (7) làm tử số. Thẻ số 7 chỉ là một trong 10 thẻ đồng khả năng.', 'You used the number 7 as the top. Card 7 is one of 10 equally likely cards.'),
-          o('1/7', '1/7', 'Con lấy số 7 làm mẫu số. Mẫu số là số thẻ: 10.', 'You used 7 as the bottom. The bottom is the number of cards: 10.')
+          o('1/7', '1/7', 'Con lấy số 7 làm mẫu số rồi. Mẫu số phải là tổng số thẻ, tức là 10.', 'You used 7 as the bottom. The bottom is the number of cards: 10.')
         ], '10 thẻ đồng khả năng nên mỗi thẻ có xác suất 1/10.', '10 equally likely cards: 1/10 each.'),
         q('m7-rv-angle', 'explain', 'Tam giác ABC có AB < AC < BC. Góc nào nhỏ nhất?', 'Triangle ABC has AB < AC < BC. Which angle is smallest?', [
           ok('∠C', '∠C'),

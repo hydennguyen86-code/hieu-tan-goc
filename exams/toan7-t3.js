@@ -72,7 +72,7 @@
     { title: { vi: 'Phần 1 · Làm quen với biến cố (Bài 29)', en: 'Part 1 · Events (Lesson 29)' },
       recap: [
         { vi: '**Biến cố chắc chắn** luôn xảy ra; **biến cố không thể** không bao giờ xảy ra; **biến cố ngẫu nhiên** có thể xảy ra, có thể không, không biết trước.', en: 'A **certain event** always happens; an **impossible event** never happens; a **random event** may or may not happen.' },
-        { vi: 'Xét mọi kết quả có thể: tất cả làm biến cố xảy ra thì chắc chắn, không kết quả nào thì không thể, còn lại là ngẫu nhiên.', en: 'Check every possible outcome: all of them → certain; none → impossible; some → random.' }
+        { vi: 'Xét mọi kết quả có thể. Nếu tất cả làm biến cố xảy ra thì là chắc chắn, không kết quả nào thì không thể, còn lại là ngẫu nhiên.', en: 'Check every possible outcome: all of them → certain; none → impossible; some → random.' }
       ],
       items: [
         q('m7-ev-sure', 'explain', 'Hộp có 5 tấm thẻ ghi 2, 4, 6, 8, 10. Rút ngẫu nhiên một thẻ. Biến cố "Rút được thẻ ghi số chẵn" là biến cố gì?', 'A box has 5 cards: 2, 4, 6, 8, 10. One is drawn at random. What kind of event is "the card shows an even number"?', [
@@ -99,7 +99,7 @@
           ok('Biến cố không thể', 'Impossible'),
           o('Biến cố ngẫu nhiên', 'Random', 'Vòng quay chỉ có các số 1 đến 5. Không ô nào lớn hơn 5, nên không bao giờ xảy ra.', 'The spinner only has 1 to 5. No part is greater than 5, so it never happens.'),
           o('Biến cố chắc chắn', 'Certain', 'Con nhầm "lớn hơn 5" với "không lớn hơn 5". Không ô nào ghi số lớn hơn 5.', 'You mixed up "greater than 5" with "not greater than 5". No part is greater than 5.')
-        ], 'Các ô ghi 1, 2, 3, 4, 5; không ô nào lớn hơn 5: biến cố không thể.', 'The parts are 1 to 5; none is greater than 5: impossible.', spinFig)
+        ], 'Các ô ghi 1, 2, 3, 4, 5, không ô nào lớn hơn 5, nên đây là biến cố không thể.', 'The parts are 1 to 5; none is greater than 5: impossible.', spinFig)
       ] },
     { title: { vi: 'Phần 2 · Làm quen với xác suất của biến cố (Bài 30)', en: 'Part 2 · Probability of an event (Lesson 30)' },
       recap: [
@@ -121,7 +121,7 @@
           ok('1/2', '1/2'),
           o('Lớn hơn 1/2', 'More than 1/2', 'Con nghĩ mặt ngửa "đến lượt". Đồng xu không nhớ các lần trước; lần nào hai mặt cũng đồng khả năng.', 'You thought heads is "due". A coin has no memory; each toss is still 50–50.'),
           o('1/4', '1/4', 'Con chia cho 4 vì đây là lần tung thứ tư. Mỗi lần tung chỉ có 2 mặt đồng khả năng.', 'You divided by 4 for the fourth toss. Each toss has just 2 equally likely sides.')
-        ], 'Mỗi lần tung là một phép thử mới: hai mặt đồng khả năng, xác suất mặt ngửa vẫn là 1/2.', 'Each toss is new: two equally likely sides, so heads is still 1/2.'),
+        ], 'Mỗi lần tung là một phép thử mới. Hai mặt đồng khả năng nên xác suất mặt ngửa vẫn là 1/2.', 'Each toss is new: two equally likely sides, so heads is still 1/2.'),
         q('m7-p-not', 'explain', 'Số nào dưới đây **không thể** là xác suất của một biến cố?', 'Which number **cannot** be the probability of an event?', [
           ok('4/3', '4/3', 'Đúng. 4/3 lớn hơn 1, mà xác suất không bao giờ lớn hơn 1.', 'Correct. 4/3 is more than 1, and a probability is never more than 1.'),
           o('0', '0', 'Xác suất 0 là của biến cố không thể. Số 0 vẫn là một xác suất.', '0 is the probability of an impossible event. It is a valid probability.'),
@@ -131,7 +131,7 @@
         q('m7-p-even', 'compute', 'Gieo một con xúc xắc cân đối. Xác suất của biến cố "Số chấm xuất hiện là số chẵn" là bao nhiêu?', 'A fair dice is rolled. What is the probability that the number of dots is even?', [
           ok('1/2', '1/2'),
           o('1/6', '1/6', 'Con tính như cho một mặt. Biến cố này gồm ba mặt 2, 4, 6.', 'That is for one face. This event covers three faces: 2, 4, 6.'),
-          o('1/3', '1/3', 'Con đếm được 3 mặt chẵn rồi lấy 1/3. Phải so "chẵn" với "lẻ": hai biến cố đồng khả năng.', 'You counted 3 even faces and took 1/3. Compare "even" with "odd": two equally likely events.')
+          o('1/3', '1/3', 'Con đếm được 3 mặt chẵn rồi lấy 1/3. Phải so "chẵn" với "lẻ", hai biến cố này đồng khả năng.', 'You counted 3 even faces and took 1/3. Compare "even" with "odd": two equally likely events.')
         ], '"Chẵn" và "lẻ" đồng khả năng (mỗi loại 3 mặt), luôn xảy ra đúng một. Vậy mỗi biến cố có xác suất 1/2.', '"Even" and "odd" are equally likely (3 faces each) and one always happens: 1/2 each.'),
         q('m7-p-marbles', 'explain', 'Hộp có các viên bi cùng cỡ như hình. Lấy ngẫu nhiên một viên. Biến cố nào có nhiều khả năng xảy ra hơn?', 'The box holds the same-sized marbles shown. One is taken at random. Which event is more likely?', [
           ok('Lấy được bi đỏ', 'Getting a red marble'),
@@ -174,7 +174,7 @@
         ], 'Góc vuông là góc lớn nhất (hai góc kia nhọn), nên cạnh huyền BC đối diện nó là cạnh lớn nhất.', 'The right angle is the largest (the others are acute), so the hypotenuse BC is the longest.'),
         q('m7-tri-order', 'compute', 'Tam giác DEF có DE = 7 cm, EF = 5 cm, DF = 9 cm. Dãy nào xếp ba góc từ bé đến lớn?', 'Triangle DEF has DE = 7 cm, EF = 5 cm, DF = 9 cm. Which list orders the angles from smallest to largest?', [
           ok('∠D < ∠F < ∠E', '∠D < ∠F < ∠E'),
-          o('∠E < ∠F < ∠D', '∠E < ∠F < ∠D', 'Con xếp ngược: góc đối diện cạnh lớn lại cho là góc nhỏ. Cạnh lớn hơn thì góc đối diện lớn hơn.', 'Backwards: a longer side has a larger opposite angle, not a smaller one.'),
+          o('∠E < ∠F < ∠D', '∠E < ∠F < ∠D', 'Con xếp ngược rồi, góc đối diện cạnh lớn lại xếp là góc nhỏ. Cạnh lớn hơn thì góc đối diện lớn hơn.', 'Backwards: a longer side has a larger opposite angle, not a smaller one.'),
           o('∠F < ∠D < ∠E', '∠F < ∠D < ∠E', 'Con ghép nhầm góc với cạnh. ∠D đối diện EF = 5 cm, cạnh nhỏ nhất, nên ∠D nhỏ nhất.', 'You paired angles with the wrong sides. ∠D is opposite EF = 5 cm, the shortest, so ∠D is smallest.')
         ], '∠D đối diện EF = 5, ∠F đối diện DE = 7, ∠E đối diện DF = 9. Vì 5 < 7 < 9 nên ∠D < ∠F < ∠E.', '∠D faces 5, ∠F faces 7, ∠E faces 9; so ∠D < ∠F < ∠E.'),
         q('m7-tri-iso', 'compute', 'Tam giác ABC có ∠B = ∠C = 40°. So sánh AB và BC.', 'Triangle ABC has ∠B = ∠C = 40°. Compare AB and BC.', [
@@ -185,7 +185,7 @@
       ] },
     { title: { vi: 'Phần 4 · Đường vuông góc và đường xiên (Bài 32)', en: 'Part 4 · Perpendiculars and obliques (Lesson 32)' },
       recap: [
-        { vi: 'Từ điểm A nằm ngoài đường thẳng d, kẻ AH ⊥ d (H ∈ d) và đường xiên AM (M ∈ d, M ≠ H) thì AH < AM: đường vuông góc ngắn hơn mọi đường xiên.', en: 'From A not on line d, with AH ⊥ d and any oblique AM (M ≠ H): AH < AM. The perpendicular is shorter than every oblique.' },
+        { vi: 'Từ điểm A nằm ngoài đường thẳng d, kẻ AH ⊥ d (H ∈ d) và đường xiên AM (M ∈ d, M ≠ H) thì AH < AM. Đường vuông góc ngắn hơn mọi đường xiên.', en: 'From A not on line d, with AH ⊥ d and any oblique AM (M ≠ H): AH < AM. The perpendicular is shorter than every oblique.' },
         { vi: 'Độ dài AH gọi là **khoảng cách** từ điểm A đến đường thẳng d.', en: 'The length AH is the **distance** from A to line d.' }
       ],
       items: [
@@ -197,7 +197,7 @@
         q('m7-distance', 'explain', 'Khoảng cách từ điểm A đến đường thẳng d (A không nằm trên d) là gì?', 'What is the distance from a point A to a line d (A not on d)?', [
           ok('Độ dài đoạn vuông góc AH kẻ từ A đến d', 'The length of the perpendicular AH from A to d'),
           o('Độ dài một đường xiên bất kì kẻ từ A', 'The length of any oblique from A', 'Mỗi đường xiên dài một khác, nên không dùng làm khoảng cách được. Khoảng cách là độ dài đường vuông góc.', 'Obliques all have different lengths. The distance is the length of the perpendicular.'),
-          o('Độ dài đường xiên ngắn nhất kẻ từ A', 'The length of the shortest oblique from A', 'Không có đường xiên nào ngắn nhất: đường xiên nào cũng còn dài hơn đường vuông góc AH.', 'There is no shortest oblique: every oblique is longer than the perpendicular AH.')
+          o('Độ dài đường xiên ngắn nhất kẻ từ A', 'The length of the shortest oblique from A', 'Không có đường xiên nào ngắn nhất. Đường xiên nào cũng dài hơn đường vuông góc AH.', 'There is no shortest oblique: every oblique is longer than the perpendicular AH.')
         ], 'Đường vuông góc AH ngắn hơn mọi đường xiên; độ dài AH là khoảng cách từ A đến d.', 'AH is shorter than every oblique; its length is the distance from A to d.'),
         q('m7-canal', 'real-world', 'An đứng ở điểm A, muốn đi thẳng ra bờ kênh d theo đường ngắn nhất. An nên đi theo đường nào trong hình?', 'An stands at A and wants to walk straight to the canal bank d by the shortest path. Which path in the picture?', [
           ok('Đường AH', 'Path AH'),

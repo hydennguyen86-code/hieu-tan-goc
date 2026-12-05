@@ -122,8 +122,10 @@ function sandbox(t) {
   ['js', 'lessons', 'vendor', 'exams', 'tools'].forEach((d) => fs.cpSync(path.join(ROOT, d), path.join(dir, d), { recursive: true }));
   fs.mkdirSync(path.join(dir, 'tests'));
   fs.copyFileSync(path.join(ROOT, 'tests', 'helpers.js'), path.join(dir, 'tests', 'helpers.js'));
-  const run = (...args) => execFileSync(process.execPath, [path.join(dir, 'tools', 'vi-roundtrip.js'), ...args], { cwd: dir, encoding: 'utf8' });
-  return { dir, run };
+  const run = (...args) => execFileSync(process.execPath, [path.join(dir, 'tools', 'vi-roundtrip.js'), ...args], { cwd: dir, encoding: 'utf8', stdio: 'pipe' });
+  /** A folder for the .md outside the copied repo, like the owner's "Gemini sua tieng Viet/<đợt>". */
+  const outside = () => { const o = fs.mkdtempSync(path.join(os.tmpdir(), 'vi-md-out-')); t.after(() => fs.rmSync(o, { recursive: true, force: true })); return o; };
+  return { dir, run, outside };
 }
 
 test('markdown: every item has a fixed key heading, en, maxWords and a vi line, and parses back unchanged', () => {
@@ -141,7 +143,7 @@ test('markdown: every item has a fixed key heading, en, maxWords and a vi line, 
   }
   const back = parseMarkdown(md);
   assert.equal(back.id, 'b7-photosynthesis');
-  assert.deepEqual(back.items, items.map(({ key, vi, en }) => ({ key, vi, en })));
+  assert.deepEqual(back.items, items.map(({ key, vi, en }) => ({ key, vi, en, viLines: 1 })));
 });
 
 test('markdown: tolerates a code fence, bullets and bold field labels, keeps ** inside the text', () => {
@@ -151,14 +153,14 @@ test('markdown: tolerates a code fence, bullets and bold field labels, keeps ** 
     '- **vi:** **Quang hợp** là gì?   ', '### semester-review.js#8', '**vi**: Câu khác', 'vi: dòng vi thứ hai bị bỏ qua', '```'
   ].join('\n');
   assert.deepEqual(parseMarkdown(answer), { id: 'semester:science7', items: [
-    { key: 'semester-review.js#7', en: 'Keep this.', vi: '**Quang hợp** là gì?' },
-    { key: 'semester-review.js#8', vi: 'Câu khác' }
+    { key: 'semester-review.js#7', en: 'Keep this.', vi: '**Quang hợp** là gì?', viLines: 1 },
+    { key: 'semester-review.js#8', vi: 'Câu khác', viLines: 1 }
   ] });
 });
 
 test('export-md -> Gemini answer -> apply-md writes good lines and refuses the rest with a resendable .md', (t) => {
-  const { dir, run } = sandbox(t);
-  const out = path.join(dir, 'gemini', 'dot-thu');
+  const { dir, run, outside } = sandbox(t);
+  const out = outside();
   run('export-md', 'semester:science7', out);
   const mdFile = path.join(out, 'semester-science7.md');
   assert.ok(fs.existsSync(path.join(out, '.vi-roundtrip', 'semester-science7.orig.json')), 'sidecar kept next to the .md, hidden');
@@ -166,7 +168,7 @@ test('export-md -> Gemini answer -> apply-md writes good lines and refuses the r
   const exported = parseMarkdown(md).items;
   assert.ok(exported.length >= 5, 'title, entry, intro and labels are exported');
   assert.ok(!md.includes('Nộp bài và xem lời giải'), 'page buttons are not part of the exam text');
-  assert.ok(!md.includes('Hiện tượng nào'), 'questions borrowed from lessons are not exported');
+  assert.ok(!md.includes('Hô hấp tế bào diễn ra ở đâu?'), 'questions borrowed from lessons are not exported');
   const find = (where) => {
     const m = md.match(new RegExp('### (\\S+)\\n\\nwhere: ' + where.replace(/[[\]]/g, '\\$&') + '\\n'));
     assert.ok(m, where);
@@ -175,7 +177,7 @@ test('export-md -> Gemini answer -> apply-md writes good lines and refuses the r
   const edits = {
     [find('intro[0]')]: '20 câu, làm trong khoảng 30 phút. Nộp bài xong con xem lời giải và điểm từng phần.',   // fine
     [find('entry')]: 'Làm đề ôn · 25 câu',                                                                         // number changed
-    [find('title')]: 'Đề ôn học kỳ 1 · Khoa học tự nhiên 7 · bản dài hơn rất nhiều so với giới hạn số từ cho phép ở đây nhé con'  // too long
+    [find('title')]: 'Đề ôn học kỳ 1 · Khoa học tự nhiên 7, bản dài hơn rất nhiều so với giới hạn số từ cho phép ở đây nhé con'  // too long
   };
   let answer = '```markdown\n' + md.replace(/### (\S+)\n([\s\S]*?)\nvi: [^\n]*/g, (all, key, mid) => edits[key] ? '### ' + key + '\n' + mid + '\nvi: ' + edits[key] : all) + '```\n';
   answer = answer.replace(/en: Add 3 magnetism questions if on your syllabus\nvi: [^\n]*/, 'en: Add 3 magnet questions\nvi: Thêm 3 câu về nam châm');   // en changed
@@ -194,14 +196,22 @@ test('export-md -> Gemini answer -> apply-md writes good lines and refuses the r
 });
 
 test('export-md --new-since only lists text that is new since a git ref', (t) => {
-  const { dir, run } = sandbox(t);
+  const { dir, run, outside } = sandbox(t);
   const git = (...a) => execFileSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.invalid', ...a], { cwd: dir, stdio: 'ignore' });
   git('init', '-q'); git('add', 'js'); git('commit', '-qm', 'base');
   const file = path.join(dir, 'js', 'semester-review.js');
   fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace("vi: 'Làm đề ôn · 20 câu'", "vi: 'Bắt đầu làm đề ôn · 20 câu'"));
-  run('export-md', 'semester:science7', path.join(dir, 'out'), '--new-since', 'HEAD');
-  const items = parseMarkdown(fs.readFileSync(path.join(dir, 'out', 'semester-science7.md'), 'utf8')).items;
+  const out = outside();
+  run('export-md', 'semester:science7', out, '--new-since', 'HEAD');
+  const items = parseMarkdown(fs.readFileSync(path.join(out, 'semester-science7.md'), 'utf8')).items;
   assert.deepEqual(items.map((x) => x.vi), ['Bắt đầu làm đề ôn · 20 câu']);
+  // a typo in the ref, or no ref at all, must stop the export instead of quietly exporting every string
+  for (const bad of [['--new-since', 'HEADD'], ['--new-since']]) {
+    assert.throws(() => run('export-md', 'semester:science7', outside(), ...bad), (e) => /--new-since/.test(String(e.stderr)), bad.join(' '));
+  }
+  // inside the repo, only a git-ignored folder may hold the .md and its sidecar
+  assert.throws(() => run('export-md', 'semester:science7', path.join(dir, 'js', 'tmp-md')), (e) => /not git-ignored/.test(String(e.stderr)));
+  assert.ok(!fs.existsSync(path.join(dir, 'js', 'tmp-md')));
 });
 
 test('export-md works for lessons and monthly exams too (one .md each)', (t) => {
@@ -215,4 +225,69 @@ test('export-md works for lessons and monthly exams too (one .md each)', (t) => 
     assert.ok(items.length > 20, f);
     assert.ok(items.every((x) => x.vi && x.en), f);
   }
+});
+
+test('markdown: a vi wrapped over several lines is read in full; text after a blank line is flagged, not dropped', () => {
+  const md = ['### lesson.js#1', 'en: One.', 'vi: Dòng đầu của câu', '  và phần sau của câu.', '', '---',
+    '### lesson.js#2', 'vi: Câu thứ hai.', '', 'Gemini thêm một đoạn nữa.', '---', '### lesson.js#3', 'vi: Câu ba.', '', '```'].join('\n');
+  const items = parseMarkdown(md).items;
+  assert.equal(items[0].vi, 'Dòng đầu của câu\nvà phần sau của câu.');
+  assert.equal(items[0].viLines, 2);
+  assert.equal(items[1].stray, true);
+  assert.ok(!items[2].stray, 'blank line, fence and rule after the last line are fine');
+});
+
+test('check refuses a line that lost a large part of its words', () => {
+  const orig = { vi: 'Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Năng lượng đến từ đâu?', en: 'x', maxWords: 30, svg: false };
+  assert.match(check(orig, { vi: 'Hạt đậu nảy mầm làm nước vôi trong đục.', en: 'x' }), /bỏ bớt ý/);
+  assert.equal(check(orig, { vi: 'Hạt đậu nảy mầm trong hộp kín làm nước vôi trong đục. Năng lượng từ đâu ra?', en: 'x' }), null);
+});
+
+test('apply-md on b7-respiration: Gemini wrapping a long vi: line no longer cuts the sentence', (t) => {
+  const { dir, run, outside } = sandbox(t);
+  const out = outside();
+  run('export-md', 'b7-respiration', out);
+  const mdFile = path.join(out, 'b7-respiration.md');
+  let md = fs.readFileSync(mdFile, 'utf8');
+  const summary = 'Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Phải chăng cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?';
+  const scenario = 'Con ngâm một nắm hạt đậu xanh cho nảy mầm, rồi đặt đĩa hạt vào một chuông thuỷ tinh kín cùng một cốc nước vôi trong. Nước vôi trong gặp khí carbon dioxide sẽ vẩn đục.';
+  assert.ok(md.includes('### lesson.js#66\n') && md.includes('vi: ' + summary + '\n'), 'summary is lesson.js#66');
+  assert.ok(md.includes('### lesson.js#89\n') && md.includes('vi: ' + scenario + '\n'), 'scenario is lesson.js#89');
+  // exactly what Gemini desktop returned in the review: the same summary wrapped, and an edited scenario wrapped
+  md = md.replace('vi: ' + summary + '\n', 'vi: Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục.\nPhải chăng cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?\n');
+  const edited = 'Con ngâm một nắm đậu xanh cho nảy mầm, rồi đặt đĩa hạt vào chuông thuỷ tinh kín cùng một cốc nước vôi trong. Nước vôi trong gặp khí carbon dioxide sẽ vẩn đục.';
+  md = md.replace('vi: ' + scenario + '\n', 'vi: Con ngâm một nắm đậu xanh cho nảy mầm, rồi đặt đĩa hạt vào chuông thuỷ tinh kín\ncùng một cốc nước vôi trong.\nNước vôi trong gặp khí carbon dioxide sẽ vẩn đục.\n');
+  fs.writeFileSync(path.join(out, 'b7-respiration-da-sua.md'), '```markdown\n' + md + '```\n');
+  const log = run('apply-md', path.join(out, 'b7-respiration-da-sua.md'));
+  assert.match(log, /accepted 1, unchanged \d+, rejected 0/);
+  const src = fs.readFileSync(path.join(dir, 'lessons', 'b7-respiration', 'lesson.js'), 'utf8');
+  assert.ok(src.includes(summary), 'the wrapped but unchanged summary keeps both questions');
+  assert.ok(src.includes(edited), 'the edited scenario is written in full, last sentence included');
+  // the answer must belong to the exported file
+  fs.writeFileSync(path.join(out, 'b7-photosynthesis.md'), md);
+  assert.throws(() => run('apply-md', 'b7-respiration', path.join(out, 'b7-photosynthesis.md')), (e) => /does not look like/.test(String(e.stderr)));
+});
+
+test('check refuses changed maths: names, relation and operation signs, minus signs, cubic units', () => {
+  const C = (vi, next) => check({ vi, en: 'e', maxWords: 40, svg: false }, { vi: next, en: 'e' });
+  const refused = [
+    ['Cạnh AB đối diện với ∠C = 40°.', 'Cạnh AB đối diện với ∠B = 40°.'],
+    ['Vì AB < BC nên góc nào lớn hơn?', 'Vì AB > BC nên góc nào lớn hơn?'],
+    ['Con tìm được x = 10.', 'Con tìm được x = −10.'],
+    ['Con tìm được x = 10.', 'Con tìm được x = -10.'],
+    ['Viết a · a · a gọn lại.', 'Viết a + a + a gọn lại.'],
+    ['Tính giá trị P(−1).', 'Tính giá trị P(1).'],
+    ['Hộp có thể tích 8 cm³.', 'Hộp có thể tích 8 dm³.'],
+    ['Đường thẳng MP ⊥ AB.', 'Đường thẳng MN ⊥ AB.'],
+    ['Con chia 12 : 3 nhé.', 'Con chia 12 / 3 nhé.']
+  ];
+  for (const [vi, next] of refused) assert.match(C(vi, next) || '', /đổi (kí hiệu toán|đơn vị)/, vi + ' -> ' + next);
+  // ordinary prose edits stay allowed: a colon used as punctuation, Vietnamese capitals, ranges with an en dash
+  const fine = [
+    ['Lý do: con quên nhân với 2.', 'Lý do là con quên nhân với 2.'],
+    ['Bước 2: Đo lại chiều dài.', 'Bước 2, con đo lại chiều dài.'],
+    ['Ở Hà Nội, trời 25–35 °C.', 'Trời Hà Nội khoảng 25–35 °C.'],
+    ['Cạnh AB đối diện với ∠C = 40°.', 'Cạnh AB nằm đối diện ∠C = 40°.']
+  ];
+  for (const [vi, next] of fine) assert.equal(C(vi, next), null, vi + ' -> ' + next);
 });
