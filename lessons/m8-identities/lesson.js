@@ -58,7 +58,7 @@
     if (labels) {
       var z = size || 20;
       s += F(r1(x0 + a * u / 2), r1(y0 + a * u / 2 + z * 0.35), labels[0], BLUE, z + 4) + F(r1(x0 + (a + b / 2) * u), r1(y0 + a * u / 2 + z * 0.35), labels[1], ORANGE, z) +
-        F(r1(x0 + a * u / 2), r1(y0 + (a + b / 2) * u + z * 0.35), labels[2], ORANGE, z) + F(r1(x0 + (a + b / 2) * u), r1(y0 + (a + b / 2) * u + z * 0.35), labels[3], GREEN, z - 2);
+        F(r1(x0 + a * u / 2), r1(y0 + (a + b / 2) * u + z * 0.35), labels[2], ORANGE, z) + F(r1(x0 + (a + b / 2) * u), r1(y0 + (a + b / 2) * u + z * 0.35), labels[3], GREEN, z);
     }
     return s;
   }
@@ -238,15 +238,15 @@
 
   KL.registerLesson({
     id: 'm8-identities',
-    version: 1,
+    version: 2,
     minutes: 32,
     summary: { vi: 'Vì sao (a + b)² không bằng a² + b², và cách tính nhẩm 101² hay 49 · 51 chỉ trong vài giây.', en: 'Why (a + b)² is not a² + b², and how to work out 101² or 49 · 51 in your head in seconds.' },
 
     terms: [
       { vi: 'hằng đẳng thức', en: 'identity', note: { vi: 'đẳng thức mà hai vế luôn bằng nhau với mọi giá trị của biến', en: 'an equation whose two sides are equal for every value of the variables' } },
       { vi: 'bình phương của một tổng', en: 'square of a sum', note: { vi: '(a + b)² = a² + 2ab + b²', en: '(a + b)² = a² + 2ab + b²' } },
-      { vi: 'bình phương của một hiệu', en: 'square of a difference', note: { vi: '(a − b)² = a² − 2ab + b²', en: '(a - b)² = a² - 2ab + b²' } },
-      { vi: 'hiệu hai bình phương', en: 'difference of two squares', note: { vi: 'a² − b² = (a + b)(a − b)', en: 'a² - b² = (a + b)(a - b)' } },
+      { vi: 'bình phương của một hiệu', en: 'square of a difference', note: { vi: '(a − b)² = a² − 2ab + b²', en: '(a − b)² = a² − 2ab + b²' } },
+      { vi: 'hiệu hai bình phương', en: 'difference of two squares', note: { vi: 'a² − b² = (a + b)(a − b)', en: 'a² − b² = (a + b)(a − b)' } },
       { vi: 'khai triển', en: 'expand', note: { vi: 'viết một tích hay một luỹ thừa thành tổng các hạng tử', en: 'write a product or a power as a sum of terms' } },
       { vi: 'đơn thức đồng dạng', en: 'like terms', note: { vi: 'các đơn thức có cùng phần biến, như ab và ba', en: 'monomials with the same variable part, like ab and ba' } },
       { vi: 'hạng tử', en: 'term' },
@@ -333,9 +333,9 @@
           { type: 'check', question: { id: 'c-minus', type: 'mcq',
             prompt: { vi: 'Khai triển (x − 3)² được biểu thức nào?', en: 'What do you get when you expand (x − 3)²?' },
             options: [
-              { text: { vi: 'x² − 6x + 9', en: 'x² - 6x + 9' }, correct: true, feedback: { vi: 'Chính xác. Với a = x, b = 3, ta trừ 2ab = 6x và cộng b² = 9.', en: 'Right. a = x, b = 3: minus 2ab = 6x, plus b² = 9.' } },
-              { text: { vi: 'x² − 6x − 9', en: 'x² - 6x - 9' }, feedback: { vi: 'Con nhầm dấu của b² rồi. Vì (−3) · (−3) = +9 và góc b² bị bỏ hai lần nên phải cộng lại.', en: 'The sign of b² is wrong. (−3) · (−3) = +9; the corner b² was removed twice, so it is added back.' } },
-              { text: { vi: 'x² − 9', en: 'x² - 9' }, feedback: { vi: 'x² − 9 là hiệu hai bình phương, bằng (x + 3)(x − 3). Thử x = 0 sẽ thấy (0 − 3)² = 9, còn 0 − 9 = −9.', en: 'x² − 9 is a difference of two squares, equal to (x + 3)(x − 3). Try x = 0: (0 − 3)² = 9, but 0 − 9 = −9.' } },
+              { text: { vi: 'x² − 6x + 9', en: 'x² − 6x + 9' }, correct: true, feedback: { vi: 'Chính xác. Với a = x, b = 3, ta trừ 2ab = 6x và cộng b² = 9.', en: 'Right. a = x, b = 3: minus 2ab = 6x, plus b² = 9.' } },
+              { text: { vi: 'x² − 6x − 9', en: 'x² − 6x − 9' }, feedback: { vi: 'Con nhầm dấu của b² rồi. Vì (−3) · (−3) = +9 và góc b² bị bỏ hai lần nên phải cộng lại.', en: 'The sign of b² is wrong. (−3) · (−3) = +9; the corner b² was removed twice, so it is added back.' } },
+              { text: { vi: 'x² − 9', en: 'x² − 9' }, feedback: { vi: 'x² − 9 là hiệu hai bình phương, bằng (x + 3)(x − 3). Thử x = 0 sẽ thấy (0 − 3)² = 9, còn 0 − 9 = −9.', en: 'x² − 9 is a difference of two squares, equal to (x + 3)(x − 3). Try x = 0: (0 − 3)² = 9, but 0 − 9 = −9.' } },
               { text: { vi: 'x² + 6x + 9', en: 'x² + 6x + 9' }, feedback: { vi: 'Đó là (x + 3)². Với (x − 3)², hạng tử 2ab mang dấu trừ.', en: 'That is (x + 3)². In (x − 3)² the 2ab term has a minus sign.' } }
             ],
             explain: { vi: 'Trong (a − b)² = a² − 2ab + b², chỉ có hạng tử giữa mang dấu trừ.', en: '(a − b)² = a² − 2ab + b²: only the middle term has a minus sign.' } } },
@@ -361,9 +361,9 @@
           { type: 'check', question: { id: 'c-mental', type: 'mcq',
             prompt: { vi: 'Cách tính nhẩm nào cho đúng 98²?', en: 'Which mental calculation gives 98² correctly?' },
             options: [
-              { text: { vi: '10 000 − 400 + 4 = 9 604', en: '10 000 - 400 + 4 = 9 604' }, correct: true, feedback: { vi: 'Chuẩn rồi. Với 98 = 100 − 2, ta có a² = 10 000, 2ab = 400, b² = 4.', en: 'Right. 98 = 100 − 2: a² = 10 000, 2ab = 400, b² = 4.' } },
-              { text: { vi: '10 000 − 4 = 9 996', en: '10 000 - 4 = 9 996' }, feedback: { vi: 'Đây là lỗi viết (a − b)² = a² − b², quên mất −2ab = −400.', en: 'This is the mistake (a − b)² = a² − b²: it forgets −2ab = −400.' } },
-              { text: { vi: '10 000 − 400 − 4 = 9 596', en: '10 000 - 400 - 4 = 9 596' }, feedback: { vi: 'Con nhầm dấu của b² rồi, vì (−2)² = +4 nên phải cộng 4.', en: 'The sign of b² is wrong: (−2)² = +4, so add 4.' } }
+              { text: { vi: '10 000 − 400 + 4 = 9 604', en: '10 000 − 400 + 4 = 9 604' }, correct: true, feedback: { vi: 'Chuẩn rồi. Với 98 = 100 − 2, ta có a² = 10 000, 2ab = 400, b² = 4.', en: 'Right. 98 = 100 − 2: a² = 10 000, 2ab = 400, b² = 4.' } },
+              { text: { vi: '10 000 − 4 = 9 996', en: '10 000 − 4 = 9 996' }, feedback: { vi: 'Đây là lỗi viết (a − b)² = a² − b², quên mất −2ab = −400.', en: 'This is the mistake (a − b)² = a² − b²: it forgets −2ab = −400.' } },
+              { text: { vi: '10 000 − 400 − 4 = 9 596', en: '10 000 − 400 − 4 = 9 596' }, feedback: { vi: 'Con nhầm dấu của b² rồi, vì (−2)² = +4 nên phải cộng 4.', en: 'The sign of b² is wrong: (−2)² = +4, so add 4.' } }
             ],
             explain: { vi: 'Gặp số kém số tròn một chút, con dùng (a − b)² để trừ 2ab rồi cộng b².', en: 'For a number a little below a round number, use (a − b)²: minus 2ab, plus b².' } } },
           { type: 'callout', kind: 'tip', text: { vi: 'Hằng đẳng thức dùng được hai chiều. Từ trái sang phải là khai triển: (x + 3)² = x² + 6x + 9. Từ phải sang trái là viết gọn: x² + 6x + 9 = (x + 3)².', en: 'Identities work both ways. Left to right is expanding: (x + 3)² = x² + 6x + 9. Right to left is writing it compactly: x² + 6x + 9 = (x + 3)².' } }
@@ -402,17 +402,17 @@
               { text: { vi: 'Quên 2 · x · 3; đúng là x² + 6x + 9', en: 'She forgot 2 · x · 3; it is x² + 6x + 9' }, correct: true, feedback: { vi: 'Đúng rồi. Hình vuông cạnh x + 3 có hai mảnh x · 3 mà Lan bỏ sót. Thử x = 1 sẽ thấy 16 khác 10.', en: 'Right. The square of side x + 3 has two x · 3 pieces that Lan left out. Try x = 1: 16 is not 10.' } },
               { text: { vi: 'Không sai, bình phương từng số rồi cộng lại', en: 'Nothing: square each number, then add' }, feedback: { vi: 'Bình phương từng số thì chỉ lấy hai mảnh ở góc thôi. Thử x = 1 sẽ thấy (1 + 3)² = 16 nhưng 1 + 9 = 10.', en: 'Squaring each number only takes the two corner pieces. Try x = 1: (1 + 3)² = 16 but 1 + 9 = 10.' } },
               { text: { vi: 'Thiếu 3x; đúng là x² + 3x + 9', en: 'She left out 3x; it is x² + 3x + 9' }, feedback: { vi: 'Con mới cộng thêm một mảnh x · 3. Hình vuông có hai mảnh như thế nên phải là 6x.', en: 'You added only one x · 3 piece. The square has two of them, so it is 6x.' } },
-              { text: { vi: 'Sai dấu; đúng là x² − 9', en: 'Wrong sign; it is x² - 9' }, feedback: { vi: 'x² − 9 là hiệu hai bình phương, bằng (x + 3)(x − 3), không phải (x + 3)².', en: 'x² − 9 is a difference of two squares, (x + 3)(x − 3), not (x + 3)².' } }
+              { text: { vi: 'Sai dấu; đúng là x² − 9', en: 'Wrong sign; it is x² − 9' }, feedback: { vi: 'x² − 9 là hiệu hai bình phương, bằng (x + 3)(x − 3), không phải (x + 3)².', en: 'x² − 9 is a difference of two squares, (x + 3)(x − 3), not (x + 3)².' } }
             ],
             explain: { vi: '(a + b)² có ba hạng tử a², 2ab, b². Viết thiếu 2ab là lỗi hay gặp nhất.', en: '(a + b)² has three terms: a², 2ab, b². Leaving out 2ab is the most common mistake.' } },
 
           { id: 'p-minus', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Khai triển (2x − 1)² được biểu thức nào?', en: 'What do you get when you expand (2x − 1)²?' },
             options: [
-              { text: { vi: '4x² − 4x + 1', en: '4x² - 4x + 1' }, correct: true, feedback: { vi: 'Chính xác. Với a = 2x, b = 1, ta có a² = 4x², 2ab = 4x, b² = 1 và chỉ 2ab mang dấu trừ.', en: 'Right. a = 2x, b = 1: a² = 4x², 2ab = 4x, b² = 1. Only 2ab has a minus sign.' } },
-              { text: { vi: '4x² − 1', en: '4x² - 1' }, feedback: { vi: 'Đây là a² − b², tức (2x + 1)(2x − 1). Con đã quên hạng tử −2ab = −4x.', en: 'That is a² − b², which is (2x + 1)(2x − 1). You forgot the term −2ab = −4x.' } },
-              { text: { vi: '4x² − 4x − 1', en: '4x² - 4x - 1' }, feedback: { vi: 'Vì (−1) · (−1) = +1 nên b² luôn mang dấu cộng.', en: '(−1) · (−1) = +1, so b² always has a plus sign.' } },
-              { text: { vi: '2x² − 4x + 1', en: '2x² - 4x + 1' }, feedback: { vi: 'Bình phương của 2x là 2x · 2x = 4x². Con nhớ bình phương cả hệ số 2 nhé.', en: 'The square of 2x is 2x · 2x = 4x². The coefficient 2 must be squared too.' } }
+              { text: { vi: '4x² − 4x + 1', en: '4x² − 4x + 1' }, correct: true, feedback: { vi: 'Chính xác. Với a = 2x, b = 1, ta có a² = 4x², 2ab = 4x, b² = 1 và chỉ 2ab mang dấu trừ.', en: 'Right. a = 2x, b = 1: a² = 4x², 2ab = 4x, b² = 1. Only 2ab has a minus sign.' } },
+              { text: { vi: '4x² − 1', en: '4x² − 1' }, feedback: { vi: 'Đây là a² − b², tức (2x + 1)(2x − 1). Con đã quên hạng tử −2ab = −4x.', en: 'That is a² − b², which is (2x + 1)(2x − 1). You forgot the term −2ab = −4x.' } },
+              { text: { vi: '4x² − 4x − 1', en: '4x² − 4x − 1' }, feedback: { vi: 'Vì (−1) · (−1) = +1 nên b² luôn mang dấu cộng.', en: '(−1) · (−1) = +1, so b² always has a plus sign.' } },
+              { text: { vi: '2x² − 4x + 1', en: '2x² − 4x + 1' }, feedback: { vi: 'Bình phương của 2x là 2x · 2x = 4x². Con nhớ bình phương cả hệ số 2 nhé.', en: 'The square of 2x is 2x · 2x = 4x². The coefficient 2 must be squared too.' } }
             ],
             explain: { vi: 'Ta có (a − b)² = a² − 2ab + b². Khi a có hệ số thì bình phương cả hệ số, nên (2x)² = 4x².', en: '(a − b)² = a² − 2ab + b². When a has a coefficient, square it too: (2x)² = 4x².' } },
 
@@ -420,26 +420,26 @@
             prompt: { vi: 'Xếp mỗi biểu thức vào ô có giá trị bằng nhau.', en: 'Put each expression in the box it is equal to.' },
             buckets: [
               { id: 'plus', label: { vi: '(a + b)²', en: '(a + b)²' } },
-              { id: 'minus', label: { vi: '(a − b)²', en: '(a - b)²' } },
-              { id: 'diff', label: { vi: 'a² − b²', en: 'a² - b²' } }
+              { id: 'minus', label: { vi: '(a − b)²', en: '(a − b)²' } },
+              { id: 'diff', label: { vi: 'a² − b²', en: 'a² − b²' } }
             ],
             items: [
               { text: { vi: 'a² + 2ab + b²', en: 'a² + 2ab + b²' }, bucket: 'plus', feedback: { vi: 'Cộng 2ab rồi cộng b², đây đúng dạng bình phương của một tổng.', en: 'Plus 2ab, plus b²: the square of a sum.' } },
               { text: { vi: '(b + a)²', en: '(b + a)²' }, bucket: 'plus', feedback: { vi: 'b + a = a + b, nên (b + a)² cũng là (a + b)².', en: 'b + a = a + b, so (b + a)² is also (a + b)².' } },
-              { text: { vi: 'a² − 2ab + b²', en: 'a² - 2ab + b²' }, bucket: 'minus', feedback: { vi: 'Trừ 2ab rồi cộng b², đây là dạng bình phương của một hiệu.', en: 'Minus 2ab, plus b²: the square of a difference.' } },
-              { text: { vi: '(b − a)²', en: '(b - a)²' }, bucket: 'minus', feedback: { vi: 'Vì b − a và a − b là hai số đối mà hai số đối có cùng bình phương, nên (b − a)² = (a − b)².', en: 'b − a and a − b are opposites, and opposites have the same square. So (b − a)² = (a − b)².' } },
-              { text: { vi: '(a + b)(a − b)', en: '(a + b)(a - b)' }, bucket: 'diff', feedback: { vi: 'Tổng nhân hiệu bằng hiệu hai bình phương.', en: 'The sum times the difference is the difference of two squares.' } },
-              { text: { vi: '(a − b)(b + a)', en: '(a - b)(b + a)' }, bucket: 'diff', feedback: { vi: 'Đổi chỗ hai thừa số, hay viết b + a thành a + b, đều không đổi giá trị. Vẫn là (a + b)(a − b).', en: 'Swapping the factors, or writing b + a as a + b, does not change the value. It is still (a + b)(a − b).' } }
+              { text: { vi: 'a² − 2ab + b²', en: 'a² − 2ab + b²' }, bucket: 'minus', feedback: { vi: 'Trừ 2ab rồi cộng b², đây là dạng bình phương của một hiệu.', en: 'Minus 2ab, plus b²: the square of a difference.' } },
+              { text: { vi: '(b − a)²', en: '(b − a)²' }, bucket: 'minus', feedback: { vi: 'Vì b − a và a − b là hai số đối mà hai số đối có cùng bình phương, nên (b − a)² = (a − b)².', en: 'b − a and a − b are opposites, and opposites have the same square. So (b − a)² = (a − b)².' } },
+              { text: { vi: '(a + b)(a − b)', en: '(a + b)(a − b)' }, bucket: 'diff', feedback: { vi: 'Tổng nhân hiệu bằng hiệu hai bình phương.', en: 'The sum times the difference is the difference of two squares.' } },
+              { text: { vi: '(a − b)(b + a)', en: '(a − b)(b + a)' }, bucket: 'diff', feedback: { vi: 'Đổi chỗ hai thừa số, hay viết b + a thành a + b, đều không đổi giá trị. Vẫn là (a + b)(a − b).', en: 'Swapping the factors, or writing b + a as a + b, does not change the value. It is still (a + b)(a − b).' } }
             ],
             explain: { vi: 'Có hạng tử 2ab là bình phương của một tổng hay một hiệu. Tích của tổng với hiệu là a² − b².', en: 'A 2ab term means the square of a sum or of a difference. The sum times the difference is a² − b².' } },
 
           { id: 'p-negative', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Nếu a = 2 và b = 5, tức b lớn hơn a, thì (a − b)² bằng bao nhiêu?', en: 'If a = 2 and b = 5, so b is bigger than a, what is (a − b)²?' },
             options: [
-              { text: { vi: '9, vì (−3)² = 9', en: '9, because (-3)² = 9' }, correct: true, feedback: { vi: 'Đúng thế. Ta có a − b = −3 và (−3)² = 9. Dùng hằng đẳng thức cũng ra 4 − 20 + 25 = 9.', en: 'Right. a − b = −3 and (−3)² = 9. The identity also gives 4 − 20 + 25 = 9.' } },
-              { text: { vi: '−9, vì a − b là số âm', en: '-9, because a - b is negative' }, feedback: { vi: 'Bình phương của mọi số đều không âm, vì (−3) · (−3) = +9.', en: 'The square of any number is never negative: (−3) · (−3) = +9.' } },
+              { text: { vi: '9, vì (−3)² = 9', en: '9, because (−3)² = 9' }, correct: true, feedback: { vi: 'Đúng thế. Ta có a − b = −3 và (−3)² = 9. Dùng hằng đẳng thức cũng ra 4 − 20 + 25 = 9.', en: 'Right. a − b = −3 and (−3)² = 9. The identity also gives 4 − 20 + 25 = 9.' } },
+              { text: { vi: '−9, vì a − b là số âm', en: '−9, because a − b is negative' }, feedback: { vi: 'Bình phương của mọi số đều không âm, vì (−3) · (−3) = +9.', en: 'The square of any number is never negative: (−3) · (−3) = +9.' } },
               { text: { vi: 'Không tính được, vì không vẽ được hình', en: 'It cannot be done: there is no picture' }, feedback: { vi: 'Hình vẽ chỉ giúp nhìn rõ khi b < a, còn phép nhân thì đúng với mọi số nên vẫn tính được.', en: 'The picture only helps when b < a. Multiplication works for every number, so it can still be done.' } },
-              { text: { vi: '21, vì b² − a² = 25 − 4', en: '21, because b² - a² = 25 - 4' }, feedback: { vi: 'Con nhầm sang hiệu hai bình phương rồi. Trong (a − b)² còn có hạng tử −2ab nữa.', en: 'You switched to a difference of two squares. (a − b)² also has the term −2ab.' } }
+              { text: { vi: '21, vì b² − a² = 25 − 4', en: '21, because b² − a² = 25 − 4' }, feedback: { vi: 'Con nhầm sang hiệu hai bình phương rồi. Trong (a − b)² còn có hạng tử −2ab nữa.', en: 'You switched to a difference of two squares. (a − b)² also has the term −2ab.' } }
             ],
             explain: { vi: '(a − b)² không bao giờ âm, và (a − b)² = (b − a)². Hằng đẳng thức đúng với mọi số, kể cả khi không vẽ được hình.', en: '(a − b)² is never negative, and (a − b)² = (b − a)². An identity holds for all numbers, even when no picture can be drawn.' } },
 
@@ -499,8 +499,8 @@
             figure: { svg: figPond, alt: { vi: 'Sân hình vuông cạnh 12 m, giữa sân là bể nước hình vuông cạnh 8 m, lối đi rộng 2 m bao quanh, vẽ đúng tỉ lệ.', en: 'A square yard of side 12 m with a square pond of side 8 m in the middle and a 2 m path all round, drawn to scale.' } },
             prompt: { vi: 'Bể nước hình vuông cạnh 8 m nằm giữa sân hình vuông cạnh 12 m. Phép tính nào cho đúng diện tích phần sân quanh bể?', en: 'A square pond of side 8 m sits in the middle of a square yard of side 12 m. Which calculation gives the area of the yard around the pond?' },
             options: [
-              { text: { vi: '(12 + 8)(12 − 8) = 80 m²', en: '(12 + 8)(12 - 8) = 80 m²' }, correct: true, feedback: { vi: 'Đúng rồi. Phần sân là 12² − 8², mà hiệu hai bình phương bằng tổng nhân hiệu nên là 20 · 4 = 80.', en: 'Right. The yard is 12² − 8², and a difference of two squares is the sum times the difference: 20 · 4 = 80.' } },
-              { text: { vi: '(12 − 8)² = 16 m²', en: '(12 - 8)² = 16 m²' }, feedback: { vi: '(12 − 8)² là hình vuông cạnh 4 m, không phải phần sân. Con nhầm a² − b² với (a − b)².', en: '(12 − 8)² is a square of side 4 m, not the yard. You mixed up a² − b² with (a − b)².' } },
+              { text: { vi: '(12 + 8)(12 − 8) = 80 m²', en: '(12 + 8)(12 − 8) = 80 m²' }, correct: true, feedback: { vi: 'Đúng rồi. Phần sân là 12² − 8², mà hiệu hai bình phương bằng tổng nhân hiệu nên là 20 · 4 = 80.', en: 'Right. The yard is 12² − 8², and a difference of two squares is the sum times the difference: 20 · 4 = 80.' } },
+              { text: { vi: '(12 − 8)² = 16 m²', en: '(12 − 8)² = 16 m²' }, feedback: { vi: '(12 − 8)² là hình vuông cạnh 4 m, không phải phần sân. Con nhầm a² − b² với (a − b)².', en: '(12 − 8)² is a square of side 4 m, not the yard. You mixed up a² − b² with (a − b)².' } },
               { text: { vi: '12² + 8² = 208 m²', en: '12² + 8² = 208 m²' }, feedback: { vi: 'Phần sân là cả sân bớt đi bể nước nên con phải trừ, tức 144 − 64.', en: 'The yard part is the whole yard minus the pond, so subtract: 144 − 64.' } },
               { text: { vi: '4 · 12 · 2 = 96 m²', en: '4 · 12 · 2 = 96 m²' }, feedback: { vi: 'Bốn dải 12 × 2 chồng lên nhau ở bốn góc, mỗi góc 4 m² bị tính hai lần nên thừa 16 m².', en: 'The four 12 × 2 strips overlap at the four corners; each 4 m² corner is counted twice. That is 16 m² too many.' } }
             ],

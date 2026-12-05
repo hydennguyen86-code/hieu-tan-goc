@@ -143,8 +143,9 @@
     '<path d="M226,42 L234,42 L234,126 L226,126 M226,132 L234,132 L234,198 L226,198" stroke="' + INK + '" stroke-width="2.5" fill="none"/>' +
     lab(312, 82, 'huyết tương', 'plasma', '#a16207', 17) + lab(312, 118, '55%', '55%', '#a16207', 18) +
     lab(312, 160, 'tế bào máu', 'blood cells', '#b91c1c', 17) + lab(312, 196, '45%', '45%', '#b91c1c', 18) +
-    lab(80, 112, 'lớp mỏng:', 'thin layer:', MUTED, 15) + lab(80, 146, 'bạch cầu, tiểu cầu', 'white cells, platelets', MUTED, 15) + arrow(140, 130, 162, 130, MUTED, 2.5) +
-    lab(80, 194, 'hồng cầu', 'red cells', '#b91c1c', 15) + arrow(124, 186, 162, 176, '#b91c1c', 2.5), 228);
+    lab(78, 62, 'lớp mỏng:', 'thin layer:', MUTED, 18) + lab(78, 108, 'bạch cầu,', 'white cells,', MUTED, 18) + lab(78, 150, 'tiểu cầu', 'platelets', MUTED, 18) +
+    arrow(126, 130, 162, 130, MUTED, 2.5) +
+    lab(78, 204, 'hồng cầu', 'red cells', '#b91c1c', 18) + arrow(124, 196, 162, 180, '#b91c1c', 2.5), 240);
 
   var picRbc = (function () {
     var s = rbc(100, 96, 24);
@@ -239,7 +240,7 @@
 
   KL.registerLesson({
     id: 'b8-circulation',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: { vi: 'Máu nghèo oxygen từ chân chảy về tim. Từ tim, máu đi thẳng lên não hay phải đi đâu đó trước đã?', en: 'O₂-poor blood flows from your legs back to the heart. Does it then go straight to the brain, or somewhere else first?' },
 

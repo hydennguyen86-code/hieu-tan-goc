@@ -62,7 +62,7 @@
 
   /* ---------------- hook ---------------- */
   var picHook = pic(
-    icon('salt-dissolve', 4, 14, 0.48) + icon('sugar-caramel', 200, 14, 0.48) +
+    icon('sugar-dissolve', 4, 14, 0.48) + icon('sugar-caramel', 200, 14, 0.48) +
     '<line x1="200" y1="16" x2="200" y2="196" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6"/>' +
     lab(100, 150, 'Đường + nước', 'Sugar + water', INK, 19) +
     lab(300, 150, 'Đường + chảo nóng', 'Sugar + hot pan', INK, 19) +
@@ -228,7 +228,7 @@
 
   KL.registerLesson({
     id: 'c8-reactions',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: { vi: 'Đường khuấy vào nước thì biến mất, đường đun trên chảo thì hoá nâu. Lần nào đường thật sự biến thành chất khác?', en: 'Sugar stirred into water vanishes; sugar heated in a pan turns brown. Which time does it really become something else?' },
 

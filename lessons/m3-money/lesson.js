@@ -161,7 +161,7 @@
 
   KL.registerLesson({
     id: 'm3-money',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: q('Một tờ 50 000 đồng nhiều tiền hơn năm tờ 1 000 đồng. Con học đọc tiền, trả đúng giá và tính tiền thối.', 'One 50,000 dong note is worth more than five 1,000 dong notes. Learn to read money, pay the price and work out change.'),
 
@@ -200,7 +200,7 @@
           { text: q('Hai bạn có bằng nhau', 'They have the same') }
         ],
         answer: 1,
-        reveal: q('Mai nhiều tiền hơn. 5 tờ 1 000 chỉ là 5 000 đồng. Tờ 50 000 gấp 10 lần thế.\nCon đọc SỐ trên tờ, đừng đếm số tờ.', 'Mai has more. Five 1,000 notes make only 5,000 dong. The 50,000 note is 10 times as much.\nRead the NUMBER on each note. Do not count the notes.')
+        reveal: q('Mai nhiều tiền hơn. 5 tờ 1 000 chỉ là 5 000 đồng. Tờ 50 000 gấp 10 lần thế.\nCon đọc **số** trên tờ, đừng đếm số tờ.', 'Mai has more. Five 1,000 notes make only 5,000 dong. The 50,000 note is 10 times as much.\nRead the **number** on each note. Do not count the notes.')
       },
 
       explore: {
@@ -210,17 +210,17 @@
           { id: 'fewest', auto: true, text: q('Chọn “Hộp bút màu” (35 000 đồng). Trả đúng 35 000 đồng bằng ít tờ nhất. Con cần mấy tờ?', 'Choose “Box of colour pencils” (35,000 dong). Pay exactly 35,000 with the FEWEST notes. How many do you need?') },
           { id: 'two-ways', auto: true, text: q('Chọn một món. Trả đúng giá bằng hai cách khác nhau. Cách nào ít tờ hơn?', 'Choose any item. Pay the exact price in two DIFFERENT ways. Which way uses fewer notes?') },
           { id: 'change', auto: true, text: q('Chọn “Bánh mì và vở” (27 000 đồng). Đưa một tờ 50 000 đồng. Tiền thối là bao nhiêu? Quầy trả lại con những tờ nào?', 'Choose “Bread roll and notebook” (27,000 dong). Hand over one 50,000 note. How much is the change? Which notes does the shop give back?') },
-          { id: 'exchange', auto: true, text: q('Chuyển sang “Đổi tiền”. Đổi tờ 10 000 ra tờ 1 000, rồi đổi tờ 50 000 ra tờ 10 000. Mỗi lần được mấy tờ?', 'Switch to “Exchange”. Swap a 10,000 note for 1,000 notes, then a 50,000 note for 10,000 notes. How many notes each time?') }
+          { id: 'exchange', auto: true, text: q('Mở “Đổi tiền”. Chọn tờ 10 000 rồi bấm tờ 1 000. Chọn tờ 50 000 rồi bấm tờ 10 000. Mỗi lần được mấy tờ?', 'Open “Exchange”. Choose 10,000 and tap 1,000. Then choose 50,000 and tap 10,000. How many notes each time?') }
         ]
       },
 
       why: {
         blocks: [
-          { type: 'text', text: q('Mỗi tờ tiền có một SỐ lớn. Số ấy gọi là **mệnh giá**. Có 7 tờ con cần biết.', 'Every note has a big NUMBER. It is called the **denomination**. There are 7 notes to know.') },
+          { type: 'text', text: q('Mỗi tờ tiền có một **số** lớn. Số ấy gọi là **mệnh giá**. Có 7 tờ con cần biết.', 'Every note has a big **number**. It is called the **denomination**. There are 7 notes to know.') },
           { type: 'figure', svg: figDenoms,
             alt: q('Bảy tờ tiền vẽ bằng hình chữ nhật màu, mỗi tờ có số lớn: 1 000, 2 000, 5 000, 10 000, 20 000, 50 000, 100 000. Dưới mỗi tờ là cách đọc: một nghìn, hai nghìn...', 'Seven notes drawn as coloured rectangles, each with a big number: 1,000, 2,000, 5,000, 10,000, 20,000, 50,000, 100,000. Under each note is how to say it: one thousand, two thousand...'),
             caption: q('Bảy tờ tiền, từ nhỏ đến lớn.', 'The seven notes, from smallest to biggest.') },
-          { type: 'callout', kind: 'model', text: q('Tờ tiền ở đây chỉ là hình chữ nhật, màu gần giống tờ thật. Đừng nhận tiền bằng màu: 5 000 và 20 000 đều hơi xanh. Hãy đọc SỐ.', 'The notes here are just rectangles with roughly the real colours. Do not go by colour: 5,000 and 20,000 are both bluish. Read the NUMBER.') },
+          { type: 'callout', kind: 'model', text: q('Tờ tiền ở đây chỉ là hình chữ nhật, màu gần giống tờ thật. Đừng nhận tiền bằng màu: 5 000 và 20 000 đều hơi xanh. Hãy đọc **số**.', 'The notes here are just rectangles with roughly the real colours. Do not go by colour: 5,000 and 20,000 are both bluish. Read the **number**.') },
           { type: 'chain', title: q('Vì sao 1 tờ 10 000 bằng 10 tờ 1 000?', 'Why is one 10,000 note worth ten 1,000 notes?'), items: [
             { svg: picTwo, alt: q('Hai tờ 1 000 đồng. 1 000 + 1 000 = 2 000.', 'Two 1,000 dong notes. 1,000 + 1,000 = 2,000.'),
               text: q('Hai tờ 1 000 là 2 000 đồng.', 'Two 1,000 notes make 2,000 dong.') },
@@ -289,7 +289,7 @@
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picCompare, alt: q('5 tờ 1 000 và 1 tờ 50 000. 5 000 < 50 000.', 'Five 1,000 notes and one 50,000 note. 5,000 < 50,000.'),
-            text: q('Đọc SỐ trên tờ, đừng đếm tờ.', 'Read the NUMBER, do not count notes.') },
+            text: q('Đọc **số** trên tờ, đừng đếm tờ.', 'Read the **number**, do not count notes.') },
           { svg: picSeven, alt: q('Bảy tờ tiền: 1 000, 2 000, 5 000, 10 000, 20 000, 50 000, 100 000.', 'Seven notes: 1,000, 2,000, 5,000, 10,000, 20,000, 50,000, 100,000.'),
             text: q('Có 7 loại tờ. Màu chỉ giúp nhớ.', 'There are 7 notes. Colour only helps you remember.') },
           { svg: picStack, alt: q('10 tờ 1 000 bằng 1 tờ 10 000.', 'Ten 1,000 notes equal one 10,000 note.'),
@@ -410,7 +410,7 @@
       review: {
         cards: [
           { id: 'read-number', front: q('Muốn biết tờ tiền đáng bao nhiêu, con nhìn gì?', 'How do you know what a note is worth?'),
-            back: q('Con nhìn số lớn ghi trên tờ (mệnh giá). Màu chỉ giúp nhớ, vì có hai tờ cùng hơi xanh.', 'Look at the big NUMBER on it (the denomination). Colour only helps memory, since some notes are both bluish.'),
+            back: q('Con nhìn số lớn ghi trên tờ (mệnh giá). Màu chỉ giúp nhớ, vì có hai tờ cùng hơi xanh.', 'Look at the big **number** on it (the denomination). Colour only helps memory, since some notes are both bluish.'),
             figure: { svg: figDenoms, alt: q('Bảy tờ tiền với số lớn.', 'Seven notes with big numbers.') } },
           { id: 'myth-more', front: q('Nhiều tờ hơn thì có nhiều tiền hơn. Câu này đúng hay sai? Con cho ví dụ.', 'True or false: more notes means more money? Give an example.'),
             back: q('Sai. 13 tờ 2 000 chỉ là 26 000, còn 1 tờ 50 000 nhiều hơn. Phải cộng giá trị các tờ.', 'False. Thirteen 2,000 notes are only 26,000, but one 50,000 note is worth more. Add up the values.'),

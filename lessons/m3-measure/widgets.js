@@ -329,7 +329,7 @@
     /* ---------------- 4) THERMOMETER (reading only) ---------------- */
     (function () {
       var pane = panes.thermo, T = model.thermo, st = { sc: T.scenarios[0], okIds: {}, last: null };
-      var svg = S.create(640, 360, { alt: { vi: 'Nhiệt kế có vạch °C', en: 'A thermometer with °C marks' } });
+      var svg = S.create(640, 380, { alt: { vi: 'Nhiệt kế có vạch °C', en: 'A thermometer with °C marks' } });
       var dyn = el('g'); svg.appendChild(dyn);
       var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'thermo-msg' });
       var optBox = h('div.ms-row', { 'data-role': 'thermo-options' });

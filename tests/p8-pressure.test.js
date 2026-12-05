@@ -521,3 +521,16 @@ test('lesson shape: id, 35 minutes, review cards each with a front and a back in
   cards.forEach((c) => { assert.ok(c.id); assert.ok(c.front.vi && c.front.en && c.back.vi && c.back.en, c.id); });
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
 });
+
+test('the pressing arrows end at the top of the table in both figures', () => {
+  const pressFigure = blocks.flatMap(b => b.items || []).find(item => item.alt.vi.includes('20 N') && item.svg.includes('F = 20 N'));
+  assert.ok(pressFigure);
+  for (const svg of [pressFigure.svg, steps.summary.figure.svg]) {
+    const table = [...svg.matchAll(/<rect\b[^>]+>/g)].find(([tag]) =>
+      attr(tag, 'stroke') === '#78350f' && +attr(tag, 'width') >= 148);
+    const surface = Number(attr(table[0], 'y'));
+    const arrow = svg.match(/<path d="M[\d.]+,([\d.]+) L[\d.]+,[\d.]+ L[\d.]+,[\d.]+ Z" fill="#dc2626"/);
+    assert.ok(arrow, 'the pressing arrow has a red arrowhead');
+    assert.equal(Number(arrow[1]), surface);
+  }
+});
