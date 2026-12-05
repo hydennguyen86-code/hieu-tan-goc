@@ -2,6 +2,8 @@
 
 Nhánh: `lop7-dot8` (tách từ `qoder-noi-dung` sau khi gộp đợt 7). 11 bài: 6 bài Toán 7, 1 bài Vật lý 7 (mở đầu KHTN), 4 bài Sinh học 7. Hoá học 7 trong SGK chỉ có 2 chương (Bài 2–7) và đã có đủ 6 bài, nên đợt này không thêm.
 
+> **Cập nhật 06/12 (sau khi rà bản Qwen):** Qwen làm 8 bài, không theo đủ id ở dưới. Đã có: `m7-powers` (chỉ Bài 3), `m7-real`, `m7-data`, `m7-right-triangle-congruence` (Bài 15), `m7-polynomial-operations` (Bài 26–27), `m7-triangle-medians-bisectors` (Bài 34), `p7-methods`, `b7-water-nutrients`. **Chưa làm:** Bài 4 (thứ tự phép tính, chuyển vế), Bài 16 (tam giác cân, trung trực), Bài 28 (chia đa thức), Bài 35 (trung trực, đường cao), `b7-metabolism`, `b7-animal-exchange`, `b7-whole-body`. Các id giữ chỗ tương ứng đã bỏ khỏi manifest; khi làm tiếp thì khai lại.
+
 **Phân vai, luật chung, quy trình kiểm trước khi báo:** giống `docs/DOT1-LOP4-LOP8.md` §1–§3, các bổ sung ở `docs/DOT2-LOP4-LOP8.md` §1 và luật cỡ chữ mới nhất trong `AGENTS.md`. Đọc cả ba trước. Phần dưới chỉ ghi những điều mới.
 
 Dòng manifest, chỗ trong khoá học (`toan7`, `vatly7`, `sinhhoc7`) và tệp giữ chỗ đã có. Mỗi agent:

@@ -1,1 +1,608 @@
-/* [Opus] b7-water-nutrients: tệp giữ chỗ, agent soạn bài sẽ thay toàn bộ. */
+/* [dot9] b7-water-nutrients · Vai trò của nước và chất dinh dưỡng đối với sinh vật
+ * Nguồn: KHTN 7 Bài 29 (k7 123-127, sách in tr.122-126). Không có tiền đề trong manifest. Liên hệ: b7-photosynthesis, b7-plant-transport.
+ * Ngoài SGK (ghi rõ trong bài là mở rộng): góc liên kết 104,5°; mililít trong widget là số minh hoạ.
+ * Hình vẽ tính toạ độ thật, nhãn Việt cỡ 22 trở lên trong khung 400 (SPEC §21 + quy định cỡ chữ đợt 9).
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, S = KL.svg;
+
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
+  function pic(inner, h) { return S.card(inner, h); }
+
+  var INK = '#1e293b', MUTED = '#64748b', LINE = '#cbd5e1';
+  var BLUE = '#2563eb', AQUA = '#93c5fd', LEAF = '#22c55e', LEAF_D = '#15803d', RED = '#dc2626';
+  var ORANGE = '#ea580c', PURPLE = '#7c3aed', TEAL = '#0d9488', AMBER = '#f59e0b', YELLOW = '#eab308';
+  var SOIL = '#d6a76c', SOIL_D = '#92400e', GLASS = '#0284c7';
+
+  function T(x, y, vi, en, o) { return S.t(x, y, vi, en, Object.assign({ size: 22, weight: 700, fill: INK }, o || {})); }
+  function rect(x, y, w, h, fill, stroke, rx, sw) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (rx ? ' rx="' + rx + '"' : '') +
+      ' fill="' + (fill || 'none') + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2.5) + '"' : '') + '/>';
+  }
+  function circ(cx, cy, r, fill, stroke, sw) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + (fill || 'none') + '"' +
+      (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2.5) + '"' : '') + '/>';
+  }
+  function ell(cx, cy, rx, ry, fill, stroke, rot, sw) {
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + (fill || 'none') + '"' +
+      (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2) + '"' : '') + (rot ? ' transform="rotate(' + rot + ' ' + cx + ' ' + cy + ')"' : '') + '/>';
+  }
+  function line(x1, y1, x2, y2, stroke, sw, dash) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="' + (sw || 2) + '"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>';
+  }
+  function path(d, fill, stroke, sw) {
+    return '<path d="' + d + '" fill="' + (fill || 'none') + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round"' : '') + '/>';
+  }
+  function arr(x1, y1, x2, y2, color, w) { return S.arrow(x1, y1, x2, y2, color || MUTED, w || 4); }
+  function chev(x, y, dir, color) { return path('M' + (x - 7 * dir) + ',' + (y - 8) + ' L' + (x + 7 * dir) + ',' + y + ' L' + (x - 7 * dir) + ',' + (y + 8), null, color, 3.5); }
+  /** A water molecule: O at (ox,oy), the two bonds 104,5 apart (52,25 each side of straight down), rotated by phi degrees. */
+  function mol(ox, oy, k, phi, charges) {
+    var base = 52.25 * Math.PI / 180, rot = (phi || 0) * Math.PI / 180, L = 66 * k, s = '';
+    var ux = [Math.sin(base + rot), Math.cos(base + rot)], vx = [Math.sin(-base + rot), Math.cos(-base + rot)];
+    var h1 = [+(ox + L * ux[0]).toFixed(1), +(oy + L * ux[1]).toFixed(1)], h2 = [+(ox + L * vx[0]).toFixed(1), +(oy + L * vx[1]).toFixed(1)];
+    s += line(ox, oy, h1[0], h1[1], '#94a3b8', 9 * k) + line(ox, oy, h2[0], h2[1], '#94a3b8', 9 * k);
+    s += circ(h1[0], h1[1], 12 * k, '#ffffff', '#475569', 2) + circ(h2[0], h2[1], 12 * k, '#ffffff', '#475569', 2);
+    s += circ(ox, oy, 22 * k, RED, '#7f1d1d', 2.5);
+    if (k > 0.8) s += T(ox, oy + 9 * k, 'O', 'O', { size: Math.round(30 * k), weight: 800, fill: '#fff' });
+    if (charges) {
+      s += T(ox, oy - 30 * k, '\u2212', '\u2212', { size: Math.round(30 * k), weight: 800, fill: BLUE });
+      s += T(h1[0] + 22 * k, h1[1] - 8, '+', '+', { size: Math.round(30 * k), weight: 800, fill: ORANGE, anchor: 'start' });
+      s += T(h2[0] - 22 * k, h2[1] - 8, '+', '+', { size: Math.round(30 * k), weight: 800, fill: ORANGE, anchor: 'end' });
+    }
+    return s;
+  }
+
+  /* ---------------------------------------------------------------- 1. hook: two glasses of water */
+  function glass(x, ok) {
+    var s = rect(x, 150, 100, 120, '#e0f2fe', GLASS, 8, 3);
+    s += line(x, 176, x + 100, 176, GLASS, 2.5);
+    if (ok) [0, 1, 2, 3, 4].forEach(function (i) { s += circ(x + 18 + i * 17, 200 + (i % 3) * 18, 4, LEAF, null, 0); });
+    return s;
+  }
+  function sprig(cx, top, ok) {
+    var s = line(cx, 176, cx, top, ok ? LEAF_D : '#a3a34a', ok ? 5 : 4);
+    if (ok) {
+      s += ell(cx - 20, top + 26, 19, 9, LEAF, LEAF_D, -22) + ell(cx + 20, top + 16, 19, 9, LEAF, LEAF_D, 22) + ell(cx, top + 2, 13, 8, LEAF, LEAF_D, 0);
+    } else {
+      s += ell(cx - 15, top + 18, 13, 6, YELLOW, '#a16207', -24) + ell(cx + 15, top + 26, 13, 6, '#fde68a', '#a16207', 24);
+    }
+    return s;
+  }
+  var figHook = pic(
+    T(200, 34, 'Sau một tuần', 'After one week', { weight: 800 }) +
+    glass(46, false) + sprig(96, 104, false) +
+    glass(254, true) + sprig(304, 84, true) +
+    T(96, 300, 'Cốc A: nước sạch', 'Glass A: plain water', { weight: 800 }) +
+    T(304, 300, 'Cốc B: có khoáng', 'B: with minerals', { weight: 800 }), 340);
+
+  /* ---------------------------------------------------------------- 2. the water molecule */
+  var figMolecule = (function () {
+    var ox = 200, oy = 112, k = 1, phi = 0;
+    var a = 52.25 * Math.PI / 180, L = 66, R = 58;
+    var h1x = +(ox + L * Math.sin(a)).toFixed(1), hy = +(oy + L * Math.cos(a)).toFixed(1), h2x = +(ox - L * Math.sin(a)).toFixed(1);
+    var s = mol(ox, oy, k, phi, true);
+    s += path('M' + +(ox + R * Math.sin(a)).toFixed(1) + ',' + +(oy + R * Math.cos(a)).toFixed(1) + ' A' + R + ',' + R + ' 0 0 1 ' + +(ox - R * Math.sin(a)).toFixed(1) + ',' + +(oy + R * Math.cos(a)).toFixed(1), null, TEAL, 3);
+    s += T(ox, 210, '104,5° (mở rộng)', '104.5° (extra)', { weight: 800, fill: TEAL });
+    s += T(ox, 268, 'Hai đầu nhiễm điện trái dấu', 'Two ends, opposite charges', { weight: 800 });
+    return pic(s + '', 300);
+  })();
+
+  /* ---------------------------------------------------------------- 3. chain: why water dissolves things */
+  /* rot 90: both H atoms sit to the right of O. Molecule 1's H (+) ends face molecule 2's O (−) end. */
+  var DIP = (function () {
+    var k = 0.85, L = 66 * k, a = 52.25 * Math.PI / 180, dx = +(L * Math.cos(a)).toFixed(1), dy = +(L * Math.sin(a)).toFixed(1);
+    return { k: k, dx: dx, dy: dy, o1: [84, 104], o2: [250, 104] };
+  })();
+  var figDipole = pic((function () {
+    var s = mol(DIP.o1[0], DIP.o1[1], DIP.k, 90, false) + mol(DIP.o2[0], DIP.o2[1], DIP.k, 90, false);
+    var hx = DIP.o1[0] + DIP.dx, oR = 22 * DIP.k;
+    s += line(hx + 10, DIP.o1[1] - DIP.dy + 4, DIP.o2[0] - oR - 2, DIP.o2[1] - 6, BLUE, 3, '7 6') +
+      line(hx + 10, DIP.o1[1] + DIP.dy - 4, DIP.o2[0] - oR - 2, DIP.o2[1] + 6, BLUE, 3, '7 6');
+    [DIP.o1, DIP.o2].forEach(function (o) {
+      s += T(o[0], o[1] - oR - 8, '\u2212', '\u2212', { size: 30, weight: 800, fill: BLUE });
+      s += T(o[0] + DIP.dx, o[1] - DIP.dy - 16, '+', '+', { size: 30, weight: 800, fill: ORANGE });
+      s += T(o[0] + DIP.dx, o[1] + DIP.dy + 38, '+', '+', { size: 30, weight: 800, fill: ORANGE });
+    });
+    return s + T(200, 218, 'Đầu dương hút đầu âm', 'Opposite ends pull together', { weight: 800 });
+  })(), 250);
+
+  var figSalt = pic(
+    rect(28, 46, 150, 120, '#e0f2fe', GLASS, 6, 3) + line(28, 66, 178, 66, GLASS, 2.5) +
+    rect(48, 128, 40, 30, '#e2e8f0', '#64748b', 4, 2) +
+    [0, 1, 2, 3, 4, 5].map(function (i) { return circ(96 + i * 15, 120 - i * 12, 6, i % 2 ? RED : BLUE, null, 0); }).join('') +
+    arr(186, 106, 226, 106, MUTED, 4) +
+    circ(286, 74, 26, '#fecaca', RED, 2.5) + circ(352, 128, 26, '#bfdbfe', BLUE, 2.5) +
+    T(286, 82, 'Na', 'Na', { size: 24, weight: 800, fill: '#7f1d1d' }) + T(352, 136, 'Cl', 'Cl', { size: 24, weight: 800, fill: '#1e3a8a' }) +
+    circ(252, 62, 9, AQUA, BLUE, 1.5) + circ(262, 108, 9, AQUA, BLUE, 1.5) + circ(322, 116, 9, AQUA, BLUE, 1.5) + circ(382, 148, 9, AQUA, BLUE, 1.5) +
+    T(200, 196, 'Muối tách ra, tan đều trong nước', 'Salt spreads out in the water', { weight: 800 }), 226);
+
+  var figSpread = pic(
+    T(200, 40, 'Ống dẫn trong cơ thể', 'A vessel inside the body', { weight: 800 }) +
+    rect(24, 78, 352, 56, '#dbeafe', BLUE, 28, 3) +
+    [0, 1, 2, 3, 4, 5, 6].map(function (i) { return circ(52 + i * 48, 100 + (i % 3) * 9 - 9, 8, [RED, AMBER, PURPLE][i % 3], '#fff', 1.5); }).join('') +
+    chev(124, 106, 1, BLUE) + chev(220, 106, 1, BLUE) + chev(316, 106, 1, BLUE) +
+    T(200, 170, 'Chất đã hoà tan đi theo dòng nước', 'Dissolved things ride the water', { weight: 800 }), 204);
+
+  /* ---------------------------------------------------------------- 4. four roles of water */
+  function roleIcon(kind, x, y) {
+    if (kind === 'cell') return circ(x, y, 19, '#dcfce7', LEAF_D, 2.5) + circ(x, y, 7, LEAF_D, null, 0);
+    if (kind === 'dissolve') return rect(x - 16, y - 18, 32, 36, '#e0f2fe', GLASS, 4, 2.5) + circ(x - 6, y + 6, 4, BLUE, null, 0) + circ(x + 6, y - 4, 4, BLUE, null, 0) + circ(x + 2, y + 12, 3, BLUE, null, 0);
+    if (kind === 'carry') return rect(x - 20, y - 10, 40, 20, '#dbeafe', BLUE, 10, 2.5) + circ(x - 8, y, 4, PURPLE, null, 0) + circ(x + 4, y, 4, RED, null, 0) + chev(x + 16, y, 1, BLUE);
+    if (kind === 'leaf') return ell(x, y, 20, 11, LEAF, LEAF_D, -30) + line(x - 14, y + 8, x + 14, y - 8, LEAF_D, 2);
+    return rect(x - 5, y - 20, 10, 30, '#f8fafc', RED, 5, 2.5) + circ(x, y + 15, 10, RED, null, 0) + line(x - 10, y - 12, x - 6, y - 12, RED, 2) + line(x - 10, y - 4, x - 6, y - 4, RED, 2);
+  }
+  var ROLE_ROWS = [
+    { k: 'cell', vi: 'Tạo nên tế bào', en: 'Builds up cells' },
+    { k: 'dissolve', vi: 'Hoà tan chất', en: 'Dissolves substances' },
+    { k: 'carry', vi: 'Chở chất đi khắp', en: 'Carries them around' },
+    { k: 'leaf', vi: 'Nguyên liệu quang hợp', en: 'Raw material of photosynthesis' },
+    { k: 'heat', vi: 'Điều hoà nhiệt độ', en: 'Keeps temperature steady' }
+  ];
+  var figRoles = pic(ROLE_ROWS.map(function (r, i) {
+    var y = 76 + i * 70;
+    return roleIcon(r.k, 52, y - 8) + T(92, y, r.vi, r.en, { anchor: 'start', weight: 800 }) + line(28, y + 26, 372, y + 26, '#e2e8f0', 2);
+  }).join(''), 390);
+
+  /* ---------------------------------------------------------------- 5. how much water: bars drawn to scale */
+  var PCT = [
+    { vi: 'Sứa biển', en: 'Jellyfish', p: 95, label: '≈ 95%', color: '#60a5fa' },
+    { vi: 'Vài loài sống dưới nước', en: 'Some water species', p: 90, label: '> 90%', color: BLUE },
+    { vi: 'Người', en: 'Humans', p: 70, label: '≈ 70%', color: TEAL }
+  ];
+  var figPercent = (function () {
+    var s = T(200, 34, 'Phần nước trong cơ thể', 'Share of water in the body', { weight: 800 });
+    PCT.forEach(function (r, i) {
+      var y = 88 + i * 108, w = Math.round(360 * r.p / 100);
+      s += T(20, y, r.vi, r.en, { anchor: 'start', weight: 800 });
+      s += rect(20, y + 30, 360, 36, '#e2e8f0', null, 12, 0) + rect(20, y + 30, w, 36, r.color, null, 12, 0);
+      s += T(20 + w - 10, y + 56, r.label, r.label, { anchor: 'end', size: 26, weight: 800, fill: '#fff' });
+    });
+    return pic(s, 400);
+  })();
+
+  /* ---------------------------------------------------------------- 6. the five food groups */
+  var FOOD_ROWS = [
+    { vi: 'Chất đạm', en: 'Protein', ex: 'thịt, cá, trứng', exEn: 'meat, fish, egg', color: RED },
+    { vi: 'Chất bột đường', en: 'Carbohydrates', ex: 'cơm, khoai', exEn: 'rice, potato', color: AMBER },
+    { vi: 'Chất béo', en: 'Fats', ex: 'dầu, mỡ', exEn: 'oil, lard', color: PURPLE },
+    { vi: 'Vitamin', en: 'Vitamins', ex: 'rau, quả chín', exEn: 'veg, ripe fruit', color: TEAL },
+    { vi: 'Chất khoáng', en: 'Minerals', ex: 'sữa, rau', exEn: 'milk, greens', color: BLUE }
+  ];
+  var figFoods = pic(
+    T(200, 38, 'Năm nhóm chất dinh dưỡng', 'The five nutrient groups', { weight: 800 }) +
+    FOOD_ROWS.map(function (r, i) {
+      var y = 116 + i * 72;
+      return circ(44, y - 8, 14, r.color, null, 0) + T(72, y, r.vi, r.en, { anchor: 'start', weight: 800 }) + T(384, y, r.ex, r.exEn, { anchor: 'end' });
+    }).join(''), 442);
+
+  /* ---------------------------------------------------------------- 7. minerals for a plant */
+  var figMinerals = pic(
+    rect(8, 92, 184, 2, LINE, null, 0, 0) +
+    line(100, 150, 100, 60, LEAF_D, 5) + ell(78, 78, 22, 10, LEAF, LEAF_D, -25) + ell(122, 66, 22, 10, LEAF, LEAF_D, 25) +
+    path('M100,150 L74,186 M100,150 L100,190 M100,150 L126,186', null, SOIL_D, 4) +
+    rect(30, 150, 140, 46, SOIL, SOIL_D, 6, 2) +
+    circ(56, 172, 15, RED, null, 0) + circ(100, 178, 15, AMBER, null, 0) + circ(144, 172, 15, BLUE, null, 0) +
+    T(56, 179, 'N', 'N', { size: 22, weight: 800, fill: '#fff' }) + T(100, 185, 'P', 'P', { size: 22, weight: 800, fill: '#fff' }) + T(144, 179, 'K', 'K', { size: 22, weight: 800, fill: '#fff' }) +
+    arr(60, 156, 88, 128, BLUE, 3.5) + arr(104, 162, 102, 138, BLUE, 3.5) + arr(142, 156, 116, 130, BLUE, 3.5) +
+    T(286, 52, 'Rễ hút khoáng', 'Roots take minerals', { weight: 800 }) +
+    line(200, 96, 200, 300, LINE, 2) +
+    ell(100, 232, 58, 26, LEAF, LEAF_D, -8) + path('M48,244 L152,222', null, LEAF_D, 2) + ell(128, 228, 26, 15, '#fde047', '#a16207', -8) +
+    T(296, 216, 'Thiếu khoáng', 'Too few minerals', { weight: 800 }) +
+    T(296, 274, 'Chậm lớn', 'Stunted', { weight: 800 }) +
+    line(200, 300, 200, 412, LINE, 2) +
+    path('M40,350 L150,350', null, SOIL_D, 6) + circ(62, 336, 11, '#a3e635', SOIL_D, 2) + circ(92, 366, 11, '#a3e635', SOIL_D, 2) + circ(126, 340, 11, '#a3e635', SOIL_D, 2) +
+    T(286, 340, 'Nốt sần rễ đậu', 'Bean root nodules', { weight: 800 }) +
+    T(298, 392, 'Thêm đạm cho đất', 'Add nitrogen to soil', { weight: 800 }), 430);
+
+  /* ---------------------------------------------------------------- 8. summary map (block diagram, computed) */
+  var SUM_ROWS = [
+    { vi: 'Nước, thức ăn bên ngoài', en: 'Water and food outside', color: MUTED },
+    { vi: 'Cây và động vật lấy vào', en: 'Plants and animals take it in', color: TEAL },
+    { vi: 'Nước chở chất tới tế bào', en: 'Water carries it to the cells', color: BLUE },
+    { vi: 'Tế bào hoạt động, lớn lên', en: 'Cells work and grow', color: LEAF_D },
+    { vi: 'Trả chất thải ra ngoài', en: 'Waste goes back out', color: ORANGE }
+  ];
+  var figSummary = (function () {
+    var s = '<svg viewBox="0 0 400 528" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="528" rx="16" fill="#f8fafc"/>';
+    SUM_ROWS.forEach(function (r, i) {
+      var y = 60 + i * 96;
+      s += rect(16, y, 344, 64, '#ffffff', r.color, 16, 3) + circ(46, y + 32, 13, r.color, null, 0) + T(74, y + 30, r.vi, r.en, { anchor: 'start', weight: 800 });
+      if (i < SUM_ROWS.length - 1) s += arr(200, y + 68, 200, y + 92, r.color, 4);
+    });
+    /* the return path: waste goes back to the environment, drawn outside the boxes */
+    s += line(364, 468, 388, 468, MUTED, 3, '8 6') + line(388, 468, 388, 84, MUTED, 3, '8 6') + arr(388, 84, 366, 84, MUTED, 4);
+    return s + '</svg>';
+  })();
+
+  /* ---------------------------------------------------------------- practice figures */
+  var PLATES = [
+    { id: 'A', items: [AMBER, AMBER, AMBER], note: 'một nhóm', noteEn: 'one group' },
+    { id: 'B', items: [AMBER, RED, LEAF, PURPLE], note: 'đủ nhóm', noteEn: 'all groups' },
+    { id: 'C', items: [RED, PURPLE, PURPLE], note: 'đạm, béo', noteEn: 'protein, fat' }
+  ];
+  var figPlates = pic(PLATES.map(function (p, i) {
+    var cx = 72 + i * 128;
+    var s = circ(cx, 92, 54, '#ffffff', '#94a3b8', 3);
+    /* one food = one dot, in a row across the plate */
+    p.items.forEach(function (col, k) {
+      s += circ(cx - (p.items.length - 1) * 12 + k * 24, 92, 11, col, '#ffffff', 1.5);
+    });
+    s += T(cx, 30, p.id, p.id, { size: 26, weight: 800, fill: INK });
+    return s + T(cx, 172, p.note, p.noteEn, { weight: 800 });
+  }).join(''), 210);
+
+  var figPots = pic(
+    rect(18, 40, 160, 150, '#e0f2fe', GLASS, 10, 3) + rect(222, 40, 160, 150, '#e0f2fe', GLASS, 10, 3) +
+    line(18, 70, 178, 70, GLASS, 2.5) + line(222, 70, 382, 70, GLASS, 2.5) +
+    line(98, 150, 98, 84, LEAF_D, 5) + ell(78, 100, 20, 9, LEAF, LEAF_D, -22) + ell(118, 92, 20, 9, LEAF, LEAF_D, 22) +
+    line(302, 150, 302, 116, LEAF_D, 4) + ell(286, 128, 14, 6, LEAF, LEAF_D, -24) + ell(318, 124, 14, 6, LEAF, LEAF_D, 24) +
+    T(98, 224, 'Đủ khoáng', 'All minerals', { weight: 800 }) + T(302, 224, 'Thiếu kali', 'Too little K', { weight: 800 }), 266);
+
+  var figApply = (function () {
+    var s = T(200, 34, 'Một ngày uống nước', 'A day of drinking water', { weight: 800 }) + line(28, 200, 372, 200, MUTED, 2.5);
+    [[70, 'Sáng', 'Morning', 2], [200, 'Trưa', 'Noon', 2], [330, 'Chiều', 'Evening', 2]].forEach(function (c) {
+      for (var i = 0; i < c[3]; i++) {
+        var x = c[0] - 18 + i * 34;
+        s += path('M' + (x - 13) + ',' + (142 - i * 4) + ' L' + (x + 13) + ',' + (142 - i * 4) + ' L' + (x + 10) + ',' + 198 + ' L' + (x - 10) + ',' + 198 + ' Z', '#dbeafe', GLASS, 2.5);
+        s += rect(x - 10, 168 - i * 4, 20, 30 + i * 4, AQUA, null, 3, 0);
+      }
+      s += T(c[0], 232, c[1], c[2], { weight: 800 });
+    });
+    return pic(s, 274);
+  })();
+
+  KL.registerLesson({
+    id: 'b7-water-nutrients',
+    version: 2,
+    owner: 'Qoder-dot9',
+    minutes: 40,
+    summary: q('Cành rau trong cốc nước sạch vẫn vàng dù đủ nắng. Nước làm được gì cho cơ thể, và chất dinh dưỡng góp phần nào?',
+      'The water-spinach stick in plain water still turned yellow, with plenty of light. What does water do for a living body, and what do nutrients add?'),
+
+    terms: [
+      { vi: 'nước', en: 'water', note: q('thành phần chủ yếu của tế bào và cơ thể', 'the main part of cells and of the body') },
+      { vi: 'phân cực', en: 'polar', note: q('một đầu nhiễm điện âm, một đầu nhiễm điện dương', 'one end charged negative, the other positive') },
+      { vi: 'liên kết cộng hoá trị', en: 'covalent bond', note: q('hai nguyên tử góp chung cặp electron để gắn nhau', 'two atoms share a pair of electrons to stay joined') },
+      { vi: 'dung môi', en: 'solvent', note: q('chất hoà tan chất khác, ở đây là nước', 'the substance that dissolves another one; here, water') },
+      { vi: 'chất dinh dưỡng', en: 'nutrient', note: q('chất trong thức ăn cung cấp nguyên liệu và năng lượng', 'what food supplies as material and energy') },
+      { vi: 'chất đạm', en: 'protein', note: q('nguyên liệu cấu tạo tế bào, giúp trao đổi chất thuận lợi', 'builds cells and helps the chemistry of life run') },
+      { vi: 'chất bột đường', en: 'carbohydrate', note: q('nguồn cung cấp năng lượng chủ yếu', 'the main energy supply') },
+      { vi: 'chất béo', en: 'lipid', note: q('dự trữ năng lượng, chống mất nhiệt, hoà tan một số vitamin', 'stores energy, resists heat loss, dissolves some vitamins') },
+      { vi: 'chất khoáng', en: 'mineral', note: q('như N, P, K; cây hút từ đất khi tan trong nước', 'such as N, P, K; a plant takes them from soil dissolved in water') },
+      { vi: 'nốt sần', en: 'root nodule', note: q('u trên rễ cây họ Đậu, có vi khuẩn biến khí nitrogen thành dạng cây hấp thụ được', 'a lump on bean roots whose bacteria turn nitrogen gas into a form the plant can absorb') }
+    ],
+
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Vai trò của nước và chất dinh dưỡng ở sinh vật (KHTN 7)', 'The role of water and nutrients in living things (Vietnamese)'),
+        url: search('vai trò của nước và chất dinh dưỡng đối với sinh vật KHTN 7') },
+      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Trồng cây thủy canh và dấu hiệu thiếu khoáng', 'Hydroponics and the signs of mineral shortage (Vietnamese)'),
+        url: search('trồng cây thủy canh thiếu chất khoáng dấu hiệu vàng lá') },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Phân tử nước và tính phân cực', 'The water molecule and polarity (English)'),
+        url: search('water molecule polarity explained for students') },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Các nhóm chất dinh dưỡng trong bữa ăn', 'The nutrient groups in a meal (English)'),
+        url: search('nutrients in food protein carbohydrate fat vitamins minerals') }
+    ],
+
+    steps: {
+      /* 1 ---------------------------------------------------------------- */
+      hook: {
+        scenario: q('Con cắm hai cành rau muống giống nhau vào hai cốc. Cốc A chỉ có nước sạch, cốc B có nước pha thêm chất khoáng. Hai cốc để cạnh nhau, cùng chỗ có nắng.',
+          'You put two identical water-spinach sticks into two glasses. Glass A holds plain water, glass B water with added minerals. Both stand in the same light.'),
+        figure: { svg: figHook,
+          alt: q('Hai cốc nước có cành rau muống cắm trong đó. Cốc A bên trái lá vàng, nhỏ. Cốc B bên phải lá xanh, cao hơn, trong nước có chấm xanh của khoáng.',
+            'Two glasses with a spinach stick each. The left glass A has a small yellowing stick. The right glass B has a taller green stick, with green dots of minerals in the water.') },
+        prompt: q('Sau một tuần, cành nào lớn tốt hơn?', 'After one week, which stick grows better?'),
+        options: [
+          { text: q('Cành ở cốc A, vì nước sạch tinh khiết tốt hơn', 'The one in glass A, pure water is better') },
+          { text: q('Cành ở cốc B vì có thêm chất khoáng', 'The one in glass B, it gets minerals too') },
+          { text: q('Hai cành lớn như nhau vì cùng có nước', 'Both the same, since both have water') }
+        ],
+        answer: 1,
+        reveal: q('Cành B xanh và nhú lá non, cành A vàng đi. Nước vẫn cần cho cả hai cốc, nhưng chỉ nước thì chưa đủ: cây cần chất khoáng hoà tan trong nước. Vì thế người ta trồng được rau trong cốc nước, miễn là nước pha đủ khoáng.',
+          'Stick B stays green and starts a new leaf, while stick A yellows. Both glasses needed water, but water alone is not enough: a plant needs minerals dissolved in it. That is why vegetables can grow in water, as long as the water holds the right minerals.')
+      },
+
+      /* 2 ---------------------------------------------------------------- */
+      explore: {
+        intro: q('Widget có hai chế độ. Chế độ Đĩa ăn xếp món con chọn vào khay và đếm điểm của năm nhóm chất. Chế độ Nước trong ngày cho con thêm bớt lượng nước vào và ra.',
+          'The widget has two modes. "My plate" puts the foods you choose on a tray and counts the five nutrient groups. "Water in a day" lets you add and remove water in and out.'),
+        widget: 'b7-water-nutrients/nutrient-lab',
+        tasks: [
+          { id: 'plate-full', auto: true, text: q('Xếp món vào khay cho đủ cả năm nhóm chất.', 'Fill the tray so all five nutrient groups have points.') },
+          { id: 'fat-role', auto: true, text: q('Chọn một món giàu chất béo và đọc vai trò của chất béo.', 'Choose a fatty food and read what fat is for.') },
+          { id: 'water-even', auto: true, text: q('Chỉnh để lượng nước vào đúng bằng lượng nước ra.', 'Set the water so that intake equals loss.') }
+        ]
+      },
+
+      /* 3 ---------------------------------------------------------------- */
+      why: {
+        blocks: [
+          { type: 'text', text: q('Nước là thành phần chủ yếu của tế bào và cơ thể. Thiếu nước, các quá trình sống bị rối loạn, dù con có ăn đủ.',
+            'Water is the main part of every cell and body. Short of water, life processes go wrong, even if you eat well.') },
+          { type: 'figure', svg: figMolecule,
+            alt: q('Mô hình phân tử nước: quả cầu oxygen đỏ ở giữa, hai quả cầu hydrogen trắng nối xuống dưới tạo góc 104,5 độ (số mở rộng, SGK không nêu). Đầu oxygen ghi dấu âm, hai đầu hydrogen ghi dấu dương.',
+              'A water molecule: the red oxygen ball in the middle, two white hydrogen balls joined below it at an angle of 104.5 degrees (an extra fact, not in the book). The oxygen end is marked negative, the hydrogen ends positive.'),
+            caption: q('1 oxygen, 2 hydrogen, nối bằng liên kết cộng hoá trị. Đầu oxygen âm, đầu hydrogen dương. Góc 104,5° là kiến thức mở rộng.', '1 oxygen, 2 hydrogen, joined by covalent bonds. Oxygen end negative, hydrogen ends positive. The 104.5° angle is extra, beyond the book.') },
+          { type: 'chain', title: q('Vì sao nước hoà tan được nhiều chất', 'Why water dissolves so many things'), items: [
+            { svg: figDipole,
+              alt: q('Hai phân tử nước cạnh nhau. Các mũi tên nét đứt xanh nối đầu dương của phân tử này với đầu âm của phân tử kia.',
+                'Two water molecules side by side. Blue dashed lines join the positive end of one to the negative end of the other.'),
+              text: q('Hai đầu phân tử nước nhiễm điện trái dấu, nên phân tử này hút phân tử kia.',
+                'A water molecule is charged at opposite ends, so one molecule pulls on the next.') },
+            { svg: figSalt,
+              alt: q('Cốc nước có khối muối dưới đáy, các chấm đỏ và xanh tách ra đi lên. Vòng bên phải phóng to hai hạt muối đã tách rời.',
+                'A glass with a salt block at the bottom; red and blue dots drift upward away from it. The right panel zooms in on two salt particles that have split apart.'),
+              text: q('Nước vây quanh các hạt muối và kéo chúng tách ra, tan đều trong cốc.',
+                'Water crowds around the salt particles and pulls them apart until they spread through the glass.') },
+            { svg: figSpread,
+              alt: q('Ống nằm ngang màu xanh, bên trong các chấm màu đỏ, cam, tím nằm rải rác, ba mũi tên chỉ sang phải.',
+                'A horizontal blue tube. Inside, red, orange and purple dots sit scattered, with three arrows pointing right.'),
+              text: q('Chất đã tan nằm đều trong nước và được dòng nước chở đi khắp cơ thể.',
+                'The dissolved stuff is spread evenly in the water and carried around the body by the stream.') }
+          ] },
+          { type: 'check', question: { id: 'c-solvent', type: 'mcq',
+            prompt: q('Vì sao nước hoà tan được nhiều chất dinh dưỡng?', 'Why does water dissolve so many nutrients?'),
+            options: [
+              { text: q('Vì nước nặng hơn các chất đó', 'Because water is heavier than they are'),
+                feedback: q('Nặng hay nhẹ không quyết định. Đường vẫn tan dù nhẹ hay nặng.', 'Weight decides nothing here. Sugar dissolves whatever it weighs.') },
+              { text: q('Vì phân tử nước bị phân cực', 'Because a water molecule is polar'), correct: true,
+                feedback: q('Đúng. Hai đầu trái dấu của nước hút các phân tử chất tan và kéo chúng tách ra.', 'Right. The two opposite ends of water pull at the solute particles and separate them.') },
+              { text: q('Vì nước lúc nào cũng ấm', 'Because water is always warm'),
+                feedback: q('Nước lạnh vẫn pha được đường. Nhiệt độ chỉ làm tan nhanh hơn thôi.', 'Cold water still dissolves sugar. Warmth only makes it faster.') }
+            ],
+            explain: q('Nhờ tính phân cực, nước hút và tách nhiều chất ra khỏi nhau, nên được gọi là dung môi.', 'Because it is polar, water pulls many substances apart, so we call it a solvent.') } },
+          { type: 'figure', svg: figRoles,
+            alt: q('Năm hàng, mỗi hàng một biểu tượng và một dòng chữ: tạo nên tế bào, hoà tan chất, chở chất đi khắp, nguyên liệu quang hợp, điều hoà nhiệt độ.',
+              'Five rows, each with an icon and a line of text: builds cells, dissolves substances, carries them around, raw material of photosynthesis, keeps the temperature steady.'),
+            caption: q('Năm việc chính của nước (SGK tr.123).', 'The five main jobs of water.') },
+          { type: 'callout', kind: 'myth', text: q('**“Chỉ khát mới cần uống nước.”** Sai. Cơ thể mất nước liên tục qua hơi thở, mồ hôi và nước tiểu. Cảm giác khát đến muộn, lúc ấy cơ thể đã thiếu nước rồi.',
+            '"You only need to drink when you are thirsty." Wrong. The body loses water all the time through breathing, sweat and urine. Thirst arrives late, when water is already short.') },
+          { type: 'figure', svg: figPercent,
+            alt: q('Ba thanh nằm ngang cùng thang: sứa biển khoảng 95 phần trăm, vài loài sống dưới nước hơn 90 phần trăm, người khoảng 70 phần trăm. Thanh dài nhất là sứa biển.',
+              'Three horizontal bars on one scale: jellyfish about 95 per cent, some water species over 90 per cent, humans about 70 per cent. The longest bar is the jellyfish.'),
+            caption: q('Số theo SGK tr.123. Thanh giữa vẽ ở mốc 90 %, thật ra là hơn 90 %.', 'Numbers from the book. The middle bar is drawn at 90 per cent; the book says over 90.') },
+          { type: 'text', text: q('Ngoài nước, cơ thể còn cần chất dinh dưỡng. Có năm nhóm lớn: chất đạm, chất bột đường, chất béo, vitamin và chất khoáng.',
+            'Besides water, a body needs nutrients. There are five large groups: protein, carbohydrate, lipid, vitamins and minerals.') },
+          { type: 'figure', svg: figFoods,
+            alt: q('Năm hàng: chất đạm kèm thịt cá trứng, chất bột đường kèm cơm khoai, chất béo kèm dầu mỡ, vitamin kèm rau quả chín, chất khoáng kèm sữa rau.',
+              'Five rows: protein with meat, fish, egg; starches with rice and potato; fats with oil and lard; vitamins with vegetables and ripe fruit; minerals with milk and greens.'),
+            caption: q('Mỗi nhóm có việc riêng.', 'Each group has its own job.') },
+          { type: 'callout', kind: 'myth', text: q('**“Chất béo chỉ có hại.”** Sai. Chất béo dự trữ năng lượng, chống mất nhiệt và hoà tan một số vitamin. Chỉ khi ăn thừa quá mức mới gây béo phì.',
+            '"Fat is only harmful." Wrong. Fat stores energy, slows heat loss and dissolves some vitamins. Trouble starts only when there is far too much of it.') },
+          { type: 'callout', kind: 'myth', text: q('**“Uống nhiều vitamin là có năng lượng.”** Sai. Vitamin không cung cấp năng lượng; nó tham gia các hoạt động trao đổi chất. Thiếu hay thừa đều làm cơ thể bất thường.',
+            '"Lots of vitamins give you energy." Wrong. Vitamins supply no energy; they take part in the chemistry of the body. Too little or too much both disturb growth.') },
+          { type: 'figure', svg: figMinerals,
+            alt: q('Bảng ba ô. Trên: cây non trong đất, ba viên N, P, K cạnh rễ với mũi tên chỉ lên rễ. Giữa: chiếc lá vàng một nửa kèm chữ thiếu khoáng lá vàng. Dưới: đoạn rễ có các u nhỏ, ghi nốt sần rễ đậu.',
+              'A three-panel board. Top: a young plant in soil with three pellets N, P, K beside its roots and arrows pointing into them. Middle: a half-yellow leaf, "few minerals: yellow leaf". Bottom: a root with small lumps, labelled bean root nodules.'),
+            caption: q('Cây cần khoáng, kể cả loại chỉ cần rất ít.', 'Plants need minerals, even the ones needed only in tiny amounts.') },
+          { type: 'callout', kind: 'model', text: q('Hình và điểm nhóm chất trong bài là mô hình đơn giản. SGK ghi tỉ lệ nước “khoảng” 70 %, còn mililít trong widget là số minh hoạ.',
+            'The pictures and the group points are simplified models. The book says water is "about" 70 per cent, and the millilitres in the widget are sample numbers.') },
+          { type: 'callout', kind: 'warning', text: q('Thử trồng rau trong nước có khoáng thì làm cùng bố mẹ hoặc thầy cô: phân bón do người lớn pha, con không nếm, không uống nước đó. Rửa tay sau khi làm.',
+            'Growing a plant in mineral water is done with a parent or teacher: an adult mixes the fertiliser, you never taste or drink that water. Wash your hands afterwards.') }
+        ]
+      },
+
+      /* 4 ---------------------------------------------------------------- */
+      summary: {
+        figure: { svg: figSummary,
+          alt: q('Sơ đồ khối năm ô nối nhau bằng mũi tên xuống: môi trường cung cấp nước và thức ăn; cây và động vật lấy vào; nước chở chất tới tế bào; tế bào hoạt động và lớn lên; chất thải trả ra ngoài. Một mũi tên nét đứt vòng bên phải từ ô cuối về ô đầu.',
+            'A block diagram of five boxes joined by downward arrows: the environment gives water and food; plants and animals take it in; water carries it to the cells; the cells work and grow; waste goes back out. A dashed arrow on the right returns from the last box to the first.') },
+        keyPoints: [
+          { svg: figMolecule, alt: q('Phân tử nước với hai đầu trái dấu.', 'A water molecule with two opposite ends.'),
+            text: q('Phân tử nước phân cực nên hoà tan được nhiều chất.', 'A polar water molecule dissolves many substances.') },
+          { svg: figRoles, alt: q('Năm việc của nước.', 'The five jobs of water.'),
+            text: q('Nước tạo tế bào, hoà tan, chở chất, điều hoà nhiệt.', 'Water builds cells, dissolves, carries, steadies heat.') },
+          { svg: figPercent, alt: q('Thanh nước ở sứa biển dài hơn ở người.', 'The jellyfish water bar is longer than the human one.'),
+            text: q('Nước chiếm khoảng 70 % khối lượng cơ thể người.', 'Water is about 70 per cent of human body mass.') },
+          { svg: figFoods, alt: q('Năm nhóm chất dinh dưỡng.', 'The five nutrient groups.'),
+            text: q('Năm nhóm: đạm, chất bột đường, béo, vitamin, khoáng.', 'Five groups: protein, starch, fat, vitamins, minerals.') },
+          { svg: figMinerals, alt: q('Cây thiếu khoáng vàng lá, nốt sần thêm đạm cho đất.', 'A mineral-short plant yellows; nodules add nitrogen to the soil.'),
+            text: q('Thiếu hay thừa chất, cây và con đều lớn lệch.', 'Too little or too much, growth goes crooked.') }
+        ],
+        links: [
+          { lesson: 'b7-photosynthesis', note: q('Bài Quang hợp cho thấy nước và carbon dioxide là nguyên liệu để lá tạo chất hữu cơ. Đó chính là vai trò "nguyên liệu" của nước trong bài này.',
+            'The photosynthesis lesson shows water and carbon dioxide as the raw materials a leaf turns into organic matter. That is the "raw material" job of water in this lesson.') },
+          { lesson: 'b7-plant-transport', note: q('Bài Vận chuyển ở cây cho biết nước và chất khoáng theo mạch gỗ từ rễ lên lá, còn hơi nước thoát ra qua khí khổng.',
+            'The plant transport lesson shows water and minerals climbing from root to leaf in the xylem, and vapour leaving through the stomata.') }
+        ]
+      },
+
+      /* 5 ---------------------------------------------------------------- */
+      practice: {
+        questions: [
+          { id: 'p-sweat', type: 'mcq', kind: 'explain',
+            prompt: q('Giờ thể dục xong, áo con ướt đẫm mồ hôi. Nước trong mồ hôi bay hơi mang theo thứ gì?',
+              'After PE your shirt is soaked with sweat. When that water evaporates, what does it take with it?'),
+            options: [
+              { text: q('Nhiệt thừa của cơ thể', 'Surplus body heat'), correct: true,
+                feedback: q('Đúng. Nước bay hơi mang nhiệt đi nên da mát dần.', 'Right. Evaporating water carries heat off the skin.') },
+              { text: q('Chất béo dưới da', 'Fat under the skin'),
+                feedback: q('Mồ hôi là nước và một ít muối, không mang chất béo đi.', 'Sweat is water with a little salt; it does not remove fat.') },
+              { text: q('Khí oxygen vừa hít vào', 'The oxygen just breathed in'),
+                feedback: q('Oxygen vào phổi, còn mồ hôi ra qua tuyến mồ hôi trên da.', 'Oxygen goes into the lungs; sweat leaves through glands in the skin.') },
+              { text: q('Chất đạm trong cơ', 'The protein in muscle'),
+                feedback: q('Cơ thể không mất chất đạm qua mồ hôi. Đạm bị mất khi thương tổn hoặc bệnh.', 'Muscle protein is not lost in sweat.') }
+            ],
+            explain: q('Bay hơi nước là cách cơ thể thải nhiệt, nên ngày nắng con cần uống bù nhiều hơn.', 'Evaporating water is how the body dumps heat, so on hot days you must drink more.') },
+
+          { id: 'p-plate', type: 'mcq', kind: 'real-world',
+            figure: { svg: figPlates,
+              alt: q('Ba chiếc đĩa gắn nhãn A, B, C. Đĩa A ba chấm màu cam. Đĩa B bốn chấm đỏ, cam, xanh lá, tím. Đĩa C một chấm đỏ và hai chấm tím.',
+                'Three plates labelled A, B and C. Plate A has three orange dots. Plate B has red, orange, green and purple dots. Plate C has one red and two purple dots.') },
+            prompt: q('Bữa nào trong ba bữa dưới đây đủ cả năm nhóm chất nhất?', 'Which of the three meals covers all five nutrient groups best?'),
+            options: [
+              { text: q('Bữa A: cơm, khoai, bánh mì', 'Meal A: rice, potato, bread'),
+                feedback: q('Cả ba món đều thuộc nhóm chất bột đường, bữa A thiếu đạm, béo, vitamin, khoáng.', 'All three are starches: meal A lacks protein, fat, vitamins and minerals.') },
+              { text: q('Bữa B: cơm, cá, rau, dầu', 'Meal B: rice, fish, greens, oil'), correct: true,
+                feedback: q('Đúng. Cơm cho chất bột đường, cá cho đạm, rau cho vitamin và khoáng, dầu cho chất béo.', 'Right. Rice gives starch, fish protein, greens vitamins and minerals, oil the fat.') },
+              { text: q('Bữa C: thịt, bơ, phô mai', 'Meal C: meat, butter, cheese'),
+                feedback: q('Bữa C giàu đạm và béo nhưng không có cơm, rau: thiếu chất bột đường và vitamin. Thiếu nhóm thì chưa cân đối.', 'Meal C is rich in protein and fat but has no rice or greens: it lacks carbohydrate and vitamins.') }
+            ],
+            explain: q('Bữa ăn cân đối là bữa có mặt cả năm nhóm chất, không nhất thiết nhóm nào cũng nhiều.', 'A balanced meal contains all five groups; no group has to dominate.') },
+
+          { id: 'p-error', type: 'mcq', kind: 'find-error',
+            prompt: q('Bạn Ngân nói: “Không khát thì cơ thể không mất nước, khỏi uống.” Ngân sai ở đâu?',
+              'Ngan said: "If I am not thirsty my body loses no water, so I need not drink." Where is Ngan wrong?'),
+            options: [
+              { text: q('Vẫn mất nước khi thở và toát mồ hôi', 'Breathing and sweat take water out'), correct: true,
+                feedback: q('Đúng. Ngay khi ngồi yên, hơi thở và da vẫn làm mất nước.', 'Right. Even sitting still, breathing and skin keep losing water.') },
+              { text: q('Không khát tức là thật sự chưa mất nước', 'No thirst really means no water has been lost'),
+                feedback: q('Nhầm. Khát là tín hiệu muộn, xuất hiện khi cơ thể đã thiếu nước.', 'No. Thirst is a late signal that arrives after water is already short.') },
+              { text: q('Chỉ khi chạy hoặc trời nắng mới mất nước', 'Only running or hot sun loses water'),
+                feedback: q('Chạy và nắng làm mất nhiều hơn, nhưng mất nước xảy ra suốt ngày.', 'Running and sun lose more, but water leaves the body all day long.') }
+            ],
+            explain: q('Cơ thể mất nước liên tục, nên cần uống đều chứ không đợi khát.', 'The body loses water constantly, so drink regularly instead of waiting for thirst.') },
+
+          { id: 'p-lowfat', type: 'mcq', kind: 'what-if',
+            prompt: q('Một bạn cắt bỏ hoàn toàn chất béo khỏi bữa ăn suốt nhiều tháng. Chuyện gì có thể xảy ra?',
+              'A student removes all fat from meals for months. What is likely to happen?'),
+            options: [
+              { text: q('Hấp thụ một số vitamin kém đi', 'Some vitamins are absorbed poorly'), correct: true,
+                feedback: q('Đúng. Vitamin tan trong chất béo cần chút dầu mỡ để đi vào cơ thể.', 'Right. Fat-soluble vitamins need some fat to be taken up.') },
+              { text: q('Không sao vì chất béo chẳng có vai trò gì', 'Nothing, since fat has no job at all'),
+                feedback: q('Chất béo dự trữ năng lượng và chống mất nhiệt, bỏ hết sẽ thiếu cả hai.', 'Fat stores energy and slows heat loss; cutting it removes both.') },
+              { text: q('Xương chắc hơn vì ít mỡ', 'Bones get stronger with less fat'),
+                feedback: q('Xương cần chất khoáng và vitamin, không phải do bỏ béo mà chắc hơn.', 'Bones need minerals and vitamins; dropping fat does not strengthen them.') }
+            ],
+            explain: q('Ăn quá ít chất béo làm mất năng lượng dự trữ, giảm giữ nhiệt và hạn chế hấp thụ một số vitamin.', 'Very little fat costs stored energy, warmth and the uptake of some vitamins.') },
+
+          { id: 'p-connect', type: 'mcq', kind: 'connect',
+            prompt: q('Bài Quang hợp: lá dùng nước và carbon dioxide để tạo chất hữu cơ. Ở đó nước đóng vai trò nào?',
+              'In the photosynthesis lesson a leaf uses water and carbon dioxide to make organic matter. Which job does water do there?'),
+            options: [
+              { text: q('Là nguyên liệu của quá trình sống', 'A raw material of a life process'), correct: true,
+                feedback: q('Đúng. SGK nêu nước là nguyên liệu của quang hợp ở thực vật.', 'Right. The book names water as a raw material of photosynthesis.') },
+              { text: q('Là chất thải của lá thải ra', 'A waste product the leaf gets rid of'),
+                feedback: q('Trong quang hợp, nước được lá lấy vào để dùng, không phải thứ lá thải ra.', 'In photosynthesis the leaf takes water in and uses it; it is not what the leaf throws out.') },
+              { text: q('Chỉ để làm mát cho lá', 'Only to cool the leaf down'),
+                feedback: q('Điều hoà nhiệt độ là một vai trò khác của nước. Câu hỏi này nói về nước bị dùng để tạo chất.', 'Cooling is a different job of water. This question is about water used up to make matter.') }
+            ],
+            explain: q('Nước vừa là nguyên liệu, vừa là môi trường của nhiều quá trình sống: quang hợp ở cây, tiêu hoá và hấp thụ ở động vật.', 'Water is both a raw material and the setting of many life processes: photosynthesis in plants, digestion and absorption in animals.') },
+
+          { id: 'p-bodywater', type: 'numeric', kind: 'compute',
+            prompt: q('Một bạn nặng 40 kg, nước chiếm khoảng 70 % khối lượng cơ thể. Bạn đó có bao nhiêu ki-lô-gam nước?',
+              'A student weighs 40 kg and water is about 70 per cent of body mass. How many kilograms of water is that?'),
+            answer: 28, tolerance: 1, unit: q('kg', 'kg'),
+            wrongFeedback: q('Lấy 70 % của 40 kg, tức 40 nhân với 0,7.', 'Take 70 per cent of 40 kg, that is 40 times 0.7.'),
+            commonErrors: [
+              { value: 40, feedback: q('40 kg là cả cơ thể, còn nước chỉ chiếm khoảng 70 % thôi.', '40 kg is the whole body; water is only about 70 per cent of it.') },
+              { value: 2800, feedback: q('Con nhân 70 với 40 mà quên 70 % tức là 0,7.', 'You multiplied by 70 instead of by 0.7.') },
+              { value: 12, feedback: q('Đó là 30 % của 40 kg, tức phần còn lại gần đúng của cơ thể.', 'That is 30 per cent of 40 kg, the non-water part.') }
+            ],
+            explain: q('40 × 0,7 = 28 kg nước. Vì vậy cơ thể mất vài lít nước là đã ảnh hưởng rõ rệt.', '40 × 0.7 = 28 kg of water, so losing a few litres is already serious.') },
+
+          { id: 'p-hydro', type: 'mcq', kind: 'predict',
+            figure: { svg: figPots,
+              alt: q('Hai hộp nước trong suốt có cây cắm xuống. Hộp bên trái cây cao, lá xanh. Hộp bên phải thiếu kali, cây nhỏ hơn hẳn (như hình thuỷ canh trong SGK).',
+                'Two clear tanks with a plant in each. The left tank plant is tall with green leaves. The right tank lacks potassium and its plant is much smaller (as in the book, Fig. 29.4).') },
+            prompt: q('Chậu B trong thí nghiệm thủy canh không được cung cấp kali. Sau vài tuần, chậu B thế nào?',
+              'Tank B in the hydroponic experiment gets no potassium. After a few weeks, how does it look?'),
+            options: [
+              { text: q('Cây nhỏ, chậm lớn hơn chậu A', 'Smaller, slower than tank A'), correct: true,
+                feedback: q('Đúng. Thiếu một chất khoáng thôi cũng làm cây rối loạn, dù nước vẫn đủ.', 'Right. One missing mineral is enough to trouble a plant, even with plenty of water.') },
+              { text: q('Lớn nhanh hơn chậu A', 'Grows faster than tank A'),
+                feedback: q('Thiếu khoáng thì cây không thể tốt hơn chậu đủ khoáng.', 'Short of a mineral it cannot beat the complete tank.') },
+              { text: q('Không đổi vì đã đủ nước', 'No change, it has enough water'),
+                feedback: q('Nước chỉ là dung môi và thành phần. Cây cần cả chất khoáng hoà tan trong nước.', 'Water is the solvent and the material. A plant also needs minerals dissolved in it.') }
+            ],
+            explain: q('Dung dịch thủy canh phải đủ khoáng; thiếu một nguyên tố, cây vẫn héo vàng dù ngập nước.', 'Hydroponic solution must contain minerals; without one element a plant yellows even while soaked.') }
+        ]
+      },
+
+      /* 6 ---------------------------------------------------------------- */
+      apply: {
+        intro: q('Hôm nay con để ý bữa ăn và cốc nước của cả nhà. Mỗi lần thấy một nhóm chất, hoặc một chỗ cơ thể đang mất nước, con ghi lại.',
+          'Today watch the family meals and the water glasses. Each time you spot a nutrient group, or a place where the body is losing water, write it down.'),
+        figure: { svg: figApply,
+          alt: q('Trục thời gian với ba nhóm cốc: sáng hai cốc, trưa hai cốc, chiều hai cốc. Mỗi cốc có mực nước xanh.',
+            'A timeline with three groups of glasses: two in the morning, two at noon, two in the evening. Each glass holds a blue water level.') },
+        questions: [
+          { id: 'a-thirst', type: 'mcq', kind: 'real-world',
+            prompt: q('Em con mải chơi cả buổi chiều, tối mới chịu uống nước. Cách nào hợp lí nhất?',
+              'Your little brother plays all afternoon and only drinks at night. What is the best plan?'),
+            options: [
+              { text: q('Nhắc em uống vài ngụm suốt buổi chơi', 'A few sips during play each time'), correct: true,
+                feedback: q('Đúng. Uống rải ra trong ngày bù dần lượng mất liên tục.', 'Right. Sipping through the day replaces what is lost all the time.') },
+              { text: q('Đợi em khát rồi cho uống thật no một lúc', 'Wait until he is thirsty, then a big drink'),
+                feedback: q('Khát đến muộn và uống một lúc quá nhiều làm bụng khó chịu.', 'Thirst is late, and one very big drink upsets the stomach.') },
+              { text: q('Cho em uống nước ngọt thay nước lọc', 'Give fizzy drink instead of water'),
+                feedback: q('Nước ngọt nhiều đường, thừa năng lượng và dễ sâu răng.', 'Fizzy drinks carry lots of sugar, extra energy and tooth decay.') }
+            ],
+            explain: q('Uống đều trong ngày giúp nước vào bù lượng mất qua thở, mồ hôi và nước tiểu.', 'Drinking through the day replaces what breathing, sweat and urine take out.') },
+
+          { id: 'a-group', type: 'classify', kind: 'explain',
+            prompt: q('Mỗi món dưới đây thuộc nhóm chất dinh dưỡng nào?', 'Which nutrient group does each food belong to?'),
+            buckets: [
+              { id: 'dam', label: q('Chất đạm', 'Protein') },
+              { id: 'duong', label: q('Chất bột đường', 'Carbohydrates') },
+              { id: 'beo', label: q('Chất béo', 'Fats') },
+              { id: 'vitamin', label: q('Vitamin, khoáng', 'Vitamins, minerals') }
+            ],
+            items: [
+              { text: q('Con cá', 'A fish'), bucket: 'dam', feedback: q('Thịt cá giàu đạm, dùng để xây tế bào và cơ.', 'Fish flesh is rich in protein, used to build cells and muscle.') },
+              { text: q('Củ khoai lang', 'A sweet potato'), bucket: 'duong', feedback: q('Khoai chứa nhiều tinh bột, tức nhóm chất bột đường.', 'Potato is mostly starch: the carbohydrate group.') },
+              { text: q('Thìa dầu ăn', 'A spoon of cooking oil'), bucket: 'beo', feedback: q('Dầu là chất béo, dự trữ năng lượng và hoà tan một số vitamin.', 'Oil is lipid: it stores energy and dissolves some vitamins.') },
+              { text: q('Bó rau cải', 'A bunch of greens'), bucket: 'vitamin', feedback: q('Rau xanh thuộc nhóm thức ăn giàu vitamin và chất khoáng.', 'Green vegetables belong to the vitamin and mineral group.') },
+              { text: q('Quả cà chua', 'A tomato'), bucket: 'vitamin', feedback: q('Cà chua giàu vitamin và khoáng, ít đạm và béo.', 'Tomatoes give vitamins and minerals, little protein or fat.') },
+              { text: q('Miếng thịt nạc', 'A piece of lean meat'), bucket: 'dam', feedback: q('Thịt nạc giàu chất đạm (protein), ít mỡ.', 'Lean meat is rich in protein and low in fat.') }
+            ],
+            explain: q('Mỗi món thường có vài nhóm, nhưng luôn có một nhóm nổi bật nhất.', 'Foods usually mix groups, but one group dominates.') },
+
+          { id: 'a-breakfast', type: 'mcq', kind: 'what-if',
+            prompt: q('Bữa sáng của con chỉ có một ổ bánh mì. Thêm thứ nào hợp lí nhất để bữa ăn đủ nhóm?',
+              'Breakfast is one loaf of bread only. What best completes it?'),
+            options: [
+              { text: q('Thêm hai ổ bánh mì nữa cho thật no', 'Two more loaves to feel full'),
+                feedback: q('Chỉ thêm chất bột đường, bữa ăn vẫn thiếu đạm, béo, vitamin và khoáng.', 'That only adds starch; protein, fat, vitamins and minerals are still missing.') },
+              { text: q('Một ít trứng và vài lát chuối', 'Some egg and banana slices'), correct: true,
+                feedback: q('Đúng. Trứng bù đạm, chuối bù vitamin và khoáng, lòng đỏ trứng có chút chất béo.', 'Right. Egg brings protein, banana vitamins and minerals, and the egg yolk a little fat.') },
+              { text: q('Kẹo và một cốc nước ngọt', 'Sweets and a fizzy drink'),
+                feedback: q('Kẹo và nước ngọt chỉ thêm đường, thừa năng lượng mà vẫn thiếu chất.', 'Sweets and soda add only sugar: extra energy, still short of nutrients.') }
+            ],
+            explain: q('Bữa ăn đủ nhóm cần thêm món thuộc nhóm đang thiếu, không phải thêm cùng loại cho no.', 'A balanced meal adds the missing groups, not more of the same to feel full.') }
+        ],
+        mission: q('Trong ba ngày, con đếm số cốc nước mình uống và ghi theo buổi: sáng, trưa, chiều, tối. Ngày nào buổi nào cũng có uống thì đánh dấu một sao. Cùng bố mẹ xem lại bữa ăn xem hôm nào thiếu nhóm chất nào. Chỉ uống nước đun sôi để nguội, không uống nước ở bình lạ hoặc ngoài ao hồ.',
+          'For three days count the glasses of water you drink, by morning, noon, afternoon and night, and mark a star on every day with water at every part of the day. With a parent, check which nutrient group was missing from each meal. Drink only boiled, cooled water, never water from an unknown container or from a pond.')
+      },
+
+      /* 7 ---------------------------------------------------------------- */
+      review: {
+        cards: [
+          { id: 'molecule', front: q('Một phân tử nước gồm những gì?', 'What is one water molecule made of?'),
+            back: q('Một nguyên tử oxygen và hai nguyên tử hydrogen nối nhau bằng liên kết cộng hoá trị. (Mở rộng, SGK không nêu: góc giữa hai liên kết khoảng 104,5°.)',
+              'One oxygen atom and two hydrogen atoms joined by covalent bonds, (Extra, not in the book: about 104.5 degrees between the bonds.)') },
+          { id: 'polar', front: q('Vì sao nói nước có tính phân cực?', 'Why do we say water is polar?'),
+            back: q('Vì cặp electron chung lệch về phía oxygen: đầu oxygen nhiễm điện âm, hai đầu hydrogen nhiễm điện dương.',
+              'The shared electrons sit nearer the oxygen, so the oxygen end is negative and the hydrogen ends positive.') },
+          { id: 'solvent', front: q('Tính phân cực đem lại ích lợi gì cho cơ thể?', 'What does polarity do for a living body?'),
+            back: q('Các phân tử nước hút nhau và hút nhiều chất khác, nên nước hoà tan và vận chuyển được chất dinh dưỡng, chất thải.',
+              'Water molecules attract each other and many other substances, so water dissolves and moves nutrients and waste.') },
+          { id: 'roles', front: q('Bốn vai trò chính của nước?', 'The four main jobs of water?'),
+            back: q('Là thành phần chủ yếu của tế bào và cơ thể; là dung môi; là môi trường và nguyên liệu cho các quá trình sống; giúp điều hoà nhiệt độ.',
+              'Main part of cells and body; a solvent; medium and raw material of life processes; it helps control temperature.') },
+          { id: 'percent', front: q('Nước chiếm bao nhiêu phần trăm khối lượng cơ thể người?', 'What share of human body mass is water?'),
+            back: q('Khoảng 70 %. Nhiều sinh vật dưới nước còn cao hơn: sứa biển khoảng 95 %.',
+              'About 70 per cent. Many water creatures are higher: jellyfish about 95 per cent.') },
+          { id: 'groups', front: q('Năm nhóm chất dinh dưỡng chính?', 'The five nutrient groups?'),
+            back: q('Chất đạm, chất bột đường, chất béo, vitamin và chất khoáng. Thiếu hoặc thừa đều làm cơ thể sinh trưởng bất thường.',
+              'Protein, carbohydrate, lipid, vitamins and minerals. Too little or too much both disturb growth.') },
+          { id: 'energy', front: q('Nhóm nào cung cấp năng lượng chủ yếu?', 'Which group is the main energy supply?'),
+            back: q('Chất bột đường. Chất béo dự trữ năng lượng, còn vitamin và chất khoáng tham gia cấu tạo enzyme, xương, răng và các hoạt động trao đổi chất.',
+              'Carbohydrate. Fat stores energy, while vitamins and minerals help build enzymes, bones and teeth and take part in the chemistry of the body.') },
+          { id: 'fat', front: q('Vì sao không nên cắt hết chất béo?', 'Why not cut out all fat?'),
+            back: q('Vì chất béo dự trữ năng lượng, chống mất nhiệt và hoà tan một số vitamin. Ăn thừa mới gây béo phì.',
+              'Fat stores energy, slows heat loss and dissolves some vitamins. Only eating too much causes obesity.') },
+          { id: 'minerals', front: q('Cây lấy chất dinh dưỡng từ đâu?', 'Where does a plant get its nutrients?'),
+            back: q('Từ đất: các chất khoáng như N, P, K, S, B, Mo tan trong nước và vào rễ. Thiếu khoáng, cây chậm lớn và lá vàng.',
+              'From the soil: minerals such as N, P, K, S, B and Mo dissolve in water and enter the roots. Short of them a plant grows slowly and yellows.') },
+          { id: 'nodules', front: q('Nốt sần ở rễ cây họ Đậu có gì hay?', 'What is special about bean root nodules?'),
+            back: q('Trong nốt sần có vi khuẩn biến đổi đạm trong không khí thành chất cây hút được, nên đất giàu đạm hơn.',
+              'Their bacteria turn airborne nitrogen into a form roots can absorb, so the soil gains nitrogen.') }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);

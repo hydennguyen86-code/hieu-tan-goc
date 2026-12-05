@@ -1,1 +1,533 @@
-/* [Opus] m7-powers: tệp giữ chỗ, agent soạn bài sẽ thay toàn bộ. */
+/* [Qoder-dot10] m7-powers - lesson: powers with a natural exponent of a rational number
+ * (Toan 7 tap 1, KNTT Bai 3 only). Original wording and figures; the textbook is used only
+ * for scope, order and terminology.
+ * Colour code: RED = negative base, BLUE = positive base / first power, GREEN = result,
+ * ORANGE = the version without brackets, PURPLE = rule or note.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, T = KL.svg.t;
+  var INK = '#1e293b', BLUE = '#2563eb', ORANGE = '#ea580c', GREEN = '#15803d', MUTED = '#64748b', RED = '#dc2626', PURPLE = '#7c3aed';
+  var M = '\u2212';
+
+  function ln(x1, y1, x2, y2, color, w, dash) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+  }
+  function dot(x, y, r, color) { return '<circle cx="' + x + '" cy="' + y + '" r="' + (r || 5) + '" fill="' + (color || INK) + '"/>'; }
+  function L(x, y, s, color, size, anchor) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 22) + '" font-weight="800" fill="' + (color || INK) + '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + s + '</text>';
+  }
+  function box(x, y, w, h, fill, stroke) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
+  }
+  function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function toks(list, y, size) { return list.map(function (t) { return L(t[1], y, t[0], t[2] || INK, size); }).join(''); }
+  function check(x, y, color) { return '<path d="M' + x + ',' + y + ' l10,12 l20,-24" fill="none" stroke="' + (color || GREEN) + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function cross(x, y, color) { return '<path d="M' + x + ',' + y + ' l20,20 M' + (x + 20) + ',' + y + ' l-20,20" stroke="' + (color || RED) + '" stroke-width="5" stroke-linecap="round"/>'; }
+  function arrowR(x1, y1, x2, y2, color) {
+    var a = Math.atan2(y2 - y1, x2 - x1), h = function (d) { return (x2 - 14 * Math.cos(a + d)).toFixed(1) + ',' + (y2 - 14 * Math.sin(a + d)).toFixed(1); };
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + h(0.5) + ' L' + x2 + ',' + y2 + ' L' + h(-0.5) + '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  /** n little squares in a row, each holding one label (draws exactly n of them) */
+  function row(x0, y, n, cw, ch, gap, label, fill, stroke) {
+    var s = '';
+    for (var i = 0; i < n; i++) {
+      var x = x0 + i * (cw + gap);
+      s += box(x, y, cw, ch, fill, stroke) + L(x + cw / 2, y + ch / 2 + 8, label, INK, 22);
+    }
+    return s;
+  }
+  /** rows of k dots each, drawn as a tidy heap of exactly rows*k dots */
+  function dots(rows, per, cx, top, gy, color) {
+    var s = '';
+    for (var r = 0; r < rows; r++) {
+      var x0 = cx - (per - 1) * 15;
+      for (var i = 0; i < per; i++) s += dot(x0 + i * 30, top + r * gy, 9, color);
+    }
+    return s;
+  }
+
+  /* ---------- hook figure: a yeast cell dividing once an hour ---------- */
+  var figDivide = (function () {
+    /* 1 -> 2 -> 4 cells, then a question mark: the hook asks for the 3-hour count, so it is not drawn */
+    var s = '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" rx="16" fill="#f8fafc"/>';
+    function cell(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#fde68a" stroke="' + INK + '" stroke-width="2.5"/>'; }
+    var cols = [40, 120, 206, 330], counts = [1, 2, 4], G = 26;
+    counts.forEach(function (k, i) {
+      var per = Math.min(k, 2), rows = Math.ceil(k / per);
+      for (var j = 0; j < k; j++) s += cell(cols[i] + ((j % per) - (per - 1) / 2) * G, 118 + (Math.floor(j / per) - (rows - 1) / 2) * G);
+      s += L(cols[i], 178, String(k), INK, 26);
+    });
+    s += L(cols[3], 130, '?', RED, 40) + L(cols[3], 178, '?', RED, 26);
+    [[52, 88], [150, 178], [238, 304]].forEach(function (a) { s += arrowR(a[0], 118, a[1], 118, PURPLE) + L((a[0] + a[1]) / 2, 98, '\u00d72', PURPLE, 20); });
+    s += T(200, 34, 'mỗi giờ mỗi tế bào chia đôi', 'every hour each cell splits in two', { size: 22, weight: 800, fill: PURPLE });
+    s += T(200, 214, 'số tế bào sau 0, 1, 2, 3 giờ', 'cells after 0, 1, 2, 3 hours', { size: 20, weight: 700, fill: MUTED });
+    return s + '</svg>';
+  })();
+
+  /* ---------- chain 1: a power is a product of equal factors ---------- */
+  var picDef = (function () {
+    var s = row(14, 40, 4, 52, 46, 12, '2', '#eff6ff', BLUE) + toks([['\u00b7', 72], ['\u00b7', 136], ['\u00b7', 200]], 72, 26) +
+      L(296, 72, '= 2\u2074', INK, 26) + L(364, 72, '= 16', GREEN, 26);
+    s += ln(40, 96, 40, 116, BLUE, 3) + ln(222, 96, 222, 116, BLUE, 3) + ln(40, 110, 222, 110, BLUE, 3);
+    s += T(131, 140, 'cơ số 2', 'base 2', { size: 22, weight: 800, fill: BLUE });
+    s += T(330, 122, 'số mũ 4', 'exponent 4', { size: 22, weight: 800, fill: ORANGE });
+    s += box(30, 172, 340, 54, '#ffffff', PURPLE) + T(200, 195, 'x\u207f = x\u00b7x\u00b7\u2026\u00b7x (n thừa số)', 'x\u207f = x\u00b7x\u2026x (n factors)', { size: 22, weight: 800, fill: PURPLE });
+    return pic(s, 240);
+  })();
+  var picDoubling = (function () {
+    var s = '', xs = [36, 116, 204, 324], counts = [1, 2, 4, 8];
+    counts.forEach(function (k, i) {
+      var cols = k <= 2 ? k : (k === 4 ? 2 : 4), rows = Math.ceil(k / cols);
+      for (var j = 0; j < k; j++) s += dot(xs[i] + ((j % cols) - (cols - 1) / 2) * 24, 96 + (Math.floor(j / cols) - (rows - 1) / 2) * 24, 9, i === 3 ? GREEN : BLUE);
+      s += L(xs[i], 160, String(k), INK, 24);
+    });
+    [[52, 92], [138, 176], [232, 270]].forEach(function (a) { s += arrowR(a[0], 96, a[1], 96, MUTED); });
+    s += L(200, 200, '1 \u2192 2 \u2192 4 \u2192 8 = 2\u00b3', INK, 24);
+    s += L(200, 44, '2\u00b72\u00b72 = 2\u00b3 = 8', GREEN, 24);
+    return pic(s, 220);
+  })();
+  var picFracSq = (function () {
+    var s = '', x = 60, y = 56, cw = 36;
+    for (var i = 0; i <= 3; i++) { s += ln(x, y + i * cw, x + 3 * cw, y + i * cw, INK, 2.5) + ln(x + i * cw, y, x + i * cw, y + 3 * cw, INK, 2.5); }
+    s += '<rect x="' + x + '" y="' + y + '" width="' + (2 * cw) + '" height="' + (2 * cw) + '" fill="' + GREEN + '" fill-opacity="0.55"/>';
+    s += T(114, 28, 'cạnh 2/3', 'side 2/3', { size: 22, weight: 800, fill: BLUE });
+    s += L(290, 76, '(2/3)\u00b2', INK, 26) + L(290, 112, '= 2\u00b2/3\u00b2', INK, 24) + L(290, 148, '= 4/9', GREEN, 26);
+    s += T(200, 194, '9 ô bằng nhau, tô 4 ô', '9 equal cells, 4 shaded', { size: 22, weight: 800, fill: INK });
+    return pic(s, 228);
+  })();
+  var picConv = (function () {
+    var s = box(24, 26, 160, 88, '#eff6ff', BLUE) + L(104, 60, '(\u22123)\u2070 = 1', INK, 24) + T(104, 88, 'mũ 0', 'exponent 0', { size: 22, weight: 800, fill: BLUE });
+    s += box(216, 26, 160, 88, '#eff6ff', BLUE) + L(296, 60, 'x\u00b9 = x', INK, 24) + T(296, 88, 'mũ 1', 'exponent 1', { size: 22, weight: 800, fill: BLUE });
+    s += box(24, 126, 352, 58, '#ffffff', PURPLE) + T(200, 152, 'quy ước: x\u2070 = 1 (x \u2260 0)', 'convention: x\u2070 = 1 (x \u2260 0)', { size: 22, weight: 800, fill: PURPLE });
+    s += L(110, 214, '(2/3)\u00b9 = 2/3', INK, 24) + L(290, 214, '(\u22125)\u2070 = 1', INK, 24);
+    return pic(s, 230);
+  })();
+
+  /* ---------- chain 2: brackets decide the sign ---------- */
+  var picParenEven = (function () {
+    var s = row(24, 30, 4, 56, 44, 10, '\u22122', '#fef2f2', RED);
+    s += L(356, 60, '= 16', GREEN, 26) + L(200, 108, '(\u22122)\u2074 = 16', INK, 26);
+    var s2 = row(24, 128, 4, 56, 44, 10, '2', '#fff7ed', ORANGE);
+    s += s2 + L(356, 156, M + '16', RED, 26) + L(200, 200, M + '2\u2074 = ' + M + '16', INK, 26);
+    return pic(s, 216);
+  })();
+  var picParenOdd = (function () {
+    var s = row(24, 30, 3, 60, 44, 12, '\u22122', '#fef2f2', RED) + L(352, 60, M + '8', RED, 26);
+    s += L(200, 108, '(\u22122)\u00b3 = ' + M + '8', INK, 26);
+    s += row(24, 128, 3, 60, 44, 12, '2', '#fff7ed', ORANGE) + L(352, 158, M + '8', RED, 26);
+    s += L(140, 200, M + '2\u00b3 = ' + M + '8', INK, 24) + T(300, 184, 'bằng nhau', 'equal', { size: 22, weight: 800, fill: GREEN });
+    return pic(s, 216);
+  })();
+  var picFracParen = (function () {
+    var s = L(190, 50, '(\u22122/3)\u00b2 = 4/9', INK, 26) + check(320, 32, GREEN);
+    s += ln(40, 74, 360, 74, '#cbd5e1', 2.5, '6 5');
+    s += L(190, 118, M + '(2/3)\u00b2 = ' + M + '4/9', INK, 26) + cross(320, 100, RED);
+    s += box(30, 146, 340, 60, '#ffffff', PURPLE);
+    s += T(200, 172, 'có ngoặc: dấu trừ bị nâng mũ', 'in brackets the minus is raised', { size: 22, weight: 800, fill: PURPLE });
+    return pic(s, 220);
+  })();
+  var picSignTable = (function () {
+    var s = L(200, 32, '(\u22121)\u207f', INK, 24), vals = [M + '1', '1', M + '1', '1', M + '1', '1'];
+    for (var i = 0; i < 6; i++) {
+      var x = 26 + (i % 3) * 120, y = 46 + Math.floor(i / 3) * 66;
+      s += box(x, y, 108, 58, vals[i] === '1' ? '#dcfce7' : '#fee2e2', vals[i] === '1' ? GREEN : RED) +
+        L(x + 54, y + 24, 'n = ' + (i + 1), MUTED, 22) + L(x + 54, y + 50, vals[i], INK, 24);
+    }
+    s += T(200, 202, 'mũ chẵn cho +, mũ lẻ cho \u2212', 'even exponent: +, odd exponent: \u2212', { size: 22, weight: 800, fill: PURPLE });
+    return pic(s, 234);
+  })();
+
+  /* ---------- chain 3: same base: multiply and divide ---------- */
+  var picMulSame = (function () {
+    var s = row(16, 34, 2, 62, 40, 8, '\u22123', '#fef2f2', RED) + L(164, 62, '\u00d7', INK, 24) + row(180, 34, 4, 48, 40, 6, '\u22123', '#fef2f2', RED);
+    s += T(200, 104, '2 + 4 = 6 thừa số', '2 + 4 = 6 factors', { size: 22, weight: 800, fill: INK });
+    s += box(30, 130, 340, 40, '#ffffff', PURPLE) + L(200, 158, '(\u22123)\u00b2 \u00b7 (\u22123)\u2074 = (\u22123)\u2076', INK, 24);
+    s += L(200, 204, '(\u22123)\u2076 = 729   (9 \u00b7 81)', GREEN, 24);
+    return pic(s, 220);
+  })();
+  var picDivSame = (function () {
+    var s = row(20, 30, 5, 62, 40, 8, '\u22125', '#fef2f2', RED);
+    s += L(200, 92, '(\u22125)\u2075 : (\u22125)\u2075', INK, 24);
+    var s2 = '';
+    for (var i = 0; i < 5; i++) s2 += cross(24 + i * 70, 108, MUTED);
+    s += s2 + box(30, 134, 340, 40, '#ffffff', PURPLE) + L(200, 162, '5 \u2212 5 = 0 \u2192 (\u22125)\u2070 = 1', INK, 24);
+    s += T(200, 202, 'hết thừa số thì còn 1', 'no factors left, 1 remains', { size: 22, weight: 800, fill: MUTED });
+    return pic(s, 232);
+  })();
+  var picFracSame = (function () {
+    var s = L(200, 46, '(2/3)\u2074 \u00b7 (2/3)\u2074', INK, 26) + arrowR(200, 62, 200, 92, MUTED) +
+      L(200, 124, '= (2/3)\u2078', INK, 26) + L(200, 162, '= 2\u2078/3\u2078 = 256/6561', INK, 24);
+    s += T(200, 200, '4 + 4 = 8 thừa số 2/3', '4 + 4 = 8 factors of 2/3', { size: 22, weight: 800, fill: PURPLE });
+    return pic(s, 228);
+  })();
+
+  /* ---------- chain 4: power of a power, power of a product ---------- */
+  var picNested = (function () {
+    var s = '';
+    for (var g = 0; g < 3; g++) {
+      s += box(24 + g * 124, 30, 108, 96, '#ffffff', BLUE);
+      for (var d = 0; d < 2; d++) s += box(34 + g * 124 + d * 46, 56, 40, 44, '#eff6ff', BLUE) + L(54 + g * 124 + d * 46, 86, '2', INK, 24);
+      s += L(78 + g * 124, 146, '2\u00b2', INK, 24);
+    }
+    s += L(200, 182, '(2\u00b2)\u00b3 = 2\u00b2\u00b72\u00b2\u00b72\u00b2 = 2\u2076', INK, 22);
+    s += L(200, 212, '6 thừa số 2: 2\u2076 = 64', GREEN, 22);
+    return pic(s, 226);
+  })();
+  var picExpRule = (function () {
+    var s = box(24, 22, 352, 72, '#eff6ff', BLUE) + T(200, 54, '(x\u1d50)\u207f = x\u1d50\u00b7\u207f', '(x\u1d50)\u207f = x\u1d50\u00b7\u207f: multiply', { size: 24, weight: 800, fill: INK });
+    s += L(200, 128, '[(\u22125)\u00b3]\u2077 = (\u22125)\u00b3\u00b7\u2077', INK, 24) + L(200, 162, '= (\u22125)\u00b2\u00b9', GREEN, 24);
+    s += L(110, 204, '3 \u00b7 7 = 21', PURPLE, 24) + L(290, 204, '3 + 7 = 10', RED, 24) + cross(358, 186, RED);
+    return pic(s, 224);
+  })();
+  var picProdPow = (function () {
+    var s = L(200, 44, '(x \u00b7 y)\u207f = x\u207f \u00b7 y\u207f', INK, 24) + L(200, 84, '2\u00b2 \u00d7 3\u00b2 = 4 \u00d7 9 = 36', INK, 22) +
+      L(200, 118, '= (2 \u00d7 3)\u00b2 = 6\u00b2', GREEN, 22);
+    s += ln(40, 140, 360, 140, '#cbd5e1', 2.5, '6 5');
+    s += L(200, 174, '(x/y)\u207f = x\u207f/y\u207f   (y \u2260 0)', INK, 24) + L(200, 208, '(1/3)\u2074 = 1/81', INK, 22);
+    return pic(s, 224);
+  })();
+
+  /* ---------- check figures ---------- */
+  var figCubes = (function () {
+    var s = '';
+    for (var i = 0; i < 8; i++) {
+      var x = 26 + (i % 4) * 62, y = 40 + Math.floor(i / 4) * 62;
+      s += box(x, y, 54, 54, i === 0 ? GREEN : '#ffffff', i === 0 ? GREEN : MUTED);
+    }
+    s += L(310, 76, '(1/2)\u00b3', INK, 26, 'start') + L(310, 112, '= ?', RED, 26, 'start');
+    s += T(200, 184, 'tám phần bằng nhau, tô 1', 'eight equal parts, one shaded', { size: 22, weight: 800, fill: PURPLE });
+    return pic(s, 214);
+  })();
+  var figMinus16 = (function () {
+    var s = box(24, 34, 168, 60, '#fef2f2', RED) + L(108, 74, '(\u22122)\u2074 = ?', INK, 26);
+    s += box(208, 34, 168, 60, '#fff7ed', ORANGE) + L(292, 74, M + '2\u2074 = ?', INK, 26);
+    s += box(24, 118, 168, 60, '#eff6ff', BLUE) + L(108, 158, '(\u22124)\u00b2 = ?', INK, 26);
+    s += T(292, 140, 'dấu trừ có', 'is the minus', { size: 22, weight: 800, fill: PURPLE }) + T(292, 186, 'bị nâng mũ?', 'raised too?', { size: 22, weight: 800, fill: PURPLE });
+    return pic(s, 226);
+  })();
+
+  /* ---------- summary map ---------- */
+  var figMap = (function () {
+    var s = '<svg viewBox="0 0 400 510" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="510" rx="16" fill="#f8fafc"/>';
+    function cell(x, y, stroke, vi, en, l1, l2) {
+      return '<rect x="' + x + '" y="' + y + '" width="185" height="170" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' +
+        T(x + 92, y + 30, vi, en, { size: 20, weight: 800, fill: stroke }) + L(x + 92, y + 98, l1, INK, 22) + L(x + 92, y + 140, l2, INK, 22);
+    }
+    s += '<rect x="70" y="12" width="260" height="64" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
+      T(200, 40, 'LUỸ THỪA: n thừa số x', 'POWER: n factors of x', { size: 22, weight: 800, fill: '#4c1d95' });
+    s += cell(10, 88, RED, 'Ngoặc và dấu trừ', 'Brackets, minus', '(\u22122)\u2074 = 16', M + '2\u2074 = ' + M + '16');
+    s += cell(205, 88, BLUE, 'Dấu theo số mũ', 'Sign by exponent', '(\u22121)\u2074 = 1', '(\u22121)\u2075 = ' + M + '1');
+    s += cell(10, 270, ORANGE, 'Cùng cơ số', 'Same base', 'x\u1d50\u00b7x\u207f = x\u1d50\u207a\u207f', 'x\u1d50 : x\u207f = x\u1d50\u207b\u207f');
+    s += cell(205, 270, PURPLE, 'Mũ của mũ', 'Power of a power', '(x\u1d50)\u207f = x\u1d50\u00b7\u207f', '(2\u00b2)\u00b3 = 2\u2076 = 64');
+    s += '<rect x="10" y="452" width="380" height="48" rx="14" fill="#fff" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+      L(110, 484, 'x\u2070 = 1 (x \u2260 0)', INK, 22) + L(296, 484, 'x\u00b2\u00b7x\u00b3 = x\u2075', INK, 22);
+    return s + '</svg>';
+  })();
+
+  /* ---------- apply figure: paper folded in half ---------- */
+  var figFold = (function () {
+    var s = '<svg viewBox="0 0 400 270" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="270" rx="16" fill="#f8fafc"/>';
+    var folds = [0, 1, 2, 3, 6], counts = [1, 2, 4, 8, 64], sups = ['\u2070', '\u00b9', '\u00b2', '\u00b3', '\u2076'];
+    folds.forEach(function (f, i) {
+      var x = 22 + i * 74, layers = counts[i], draw = Math.min(layers, 8);
+      for (var j = 0; j < draw; j++) s += '<rect x="' + (x + j * 3) + '" y="' + (108 - j * 3) + '" width="44" height="44" rx="5" fill="#dbeafe" stroke="' + INK + '" stroke-width="2"/>';
+      s += L(x + 32, 56, '2' + sups[i], BLUE, 24) + L(x + 32, 184, String(layers), INK, 26);
+    });
+    s += T(200, 218, 'số lớp sau 0, 1, 2, 3, 6 lần gấp', 'layers after 0, 1, 2, 3, 6 folds', { size: 20, weight: 700, fill: MUTED });
+    return s + '</svg>';
+  })();
+
+  KL.registerLesson({
+    id: 'm7-powers',
+    version: 2,
+    minutes: 30,
+    summary: { vi: 'Vì sao (−2)⁴ = 16 mà −2⁴ = −16, và vì sao 2³ không phải là 6.', en: 'Why (-2)^4 = 16 but -2^4 = -16, and why 2^3 is not 6.' },
+
+    terms: [
+      { vi: 'luỹ thừa', en: 'power (exponentiation)', note: { vi: 'xⁿ là tích của n thừa số x', en: 'x\u207f is the product of n factors equal to x' } },
+      { vi: 'cơ số', en: 'base', note: { vi: 'số được lặp lại trong tích', en: 'the factor that is repeated' } },
+      { vi: 'số mũ', en: 'exponent', note: { vi: 'số lượng thừa số bằng nhau', en: 'how many equal factors there are' } },
+      { vi: 'luỹ thừa bậc n của x', en: 'the n-th power of x', note: { vi: 'đọc là "x mũ n"', en: 'read as "x to the power n"' } },
+      { vi: 'mũ chẵn', en: 'even exponent', note: { vi: 'chia hết cho 2: 0, 2, 4, 6…', en: 'divisible by 2: 0, 2, 4, 6…' } },
+      { vi: 'mũ lẻ', en: 'odd exponent', note: { vi: 'không chia hết cho 2: 1, 3, 5…', en: 'not divisible by 2: 1, 3, 5…' } },
+      { vi: 'khai triển luỹ thừa', en: 'expanding a power', note: { vi: 'viết lại thành tích các thừa số bằng nhau', en: 'rewriting it as a product of equal factors' } },
+      { vi: 'số hữu tỉ', en: 'rational number', note: { vi: 'số viết được dạng a/b, b khác 0', en: 'a number writable as a/b, b not 0' } }
+    ],
+
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: { vi: 'Bài giảng Toán 7 Bài 3: luỹ thừa với số mũ tự nhiên của một số hữu tỉ', en: 'Vietnamese Math 7 Lesson 3: powers with a natural exponent' },
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('luỹ thừa với số mũ tự nhiên của một số hữu tỉ toán 7 bài 3 kết nối tri thức') },
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: { vi: 'Nhân và chia hai luỹ thừa cùng cơ số, luỹ thừa của luỹ thừa', en: 'Multiplying and dividing powers with the same base' },
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('nhân chia hai luỹ thừa cùng cơ số luỹ thừa của luỹ thừa toán 7') },
+      { kind: 'search', lang: 'en', source: 'YouTube',
+        title: { vi: 'Luỹ thừa của số âm và vai trò dấu ngoặc (tiếng Anh)', en: 'Negative bases and why brackets matter' },
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('negative base exponent parentheses order of operations') }
+    ],
+
+    steps: {
+      /* 1 ---------------------------------------------------------------- */
+      hook: {
+        scenario: { vi: 'Trong một lọ nước đường có 1 tế bào nấm men. Mỗi giờ tế bào chia đôi: một thành hai, hai thành bốn. Bạn Bảo đoán sau 3 giờ chỉ có 6 tế bào vì "hai nhân ba bằng sáu".', en: 'A jar of sugar water holds one yeast cell. Every hour each cell splits in two: one becomes two, two become four. Bao guesses there are only 6 cells after 3 hours because "two times three is six".' },
+        figure: { svg: figDivide, alt: { vi: 'Số tế bào sau 0, 1, 2 giờ: 1, 2, 4; mỗi mũi tên ghi ×2. Sau 3 giờ là dấu hỏi.', en: 'Cell counts after 0, 1, 2 hours: 1, 2, 4, each arrow marked ×2. After 3 hours there is a question mark.' } },
+        prompt: { vi: 'Sau 3 giờ, trong lọ có bao nhiêu tế bào nấm men?', en: 'How many yeast cells are in the jar after 3 hours?' },
+        options: [
+          { text: { vi: '6 tế bào, vì 2 nhân 3 bằng 6', en: '6 cells, because 2 times 3 is 6' } },
+          { text: { vi: '8 tế bào, vì 2 nhân đôi 3 lần', en: '8 cells, because 2 doubles 3 times' } },
+          { text: { vi: '9 tế bào, vì 3 nhân 3 bằng 9', en: '9 cells, because 3 times 3 is 9' } }
+        ],
+        answer: 1,
+        reveal: { vi: 'Đúng là 8 tế bào. Giờ 1 có 2, giờ 2 có 4, giờ 3 có 8, tức là 2·2·2 = **2³**. Số mũ 3 cho biết có bao nhiêu thừa số 2, chứ không phải một số để nhân. Hôm nay con sẽ học cách viết gọn tích các thừa số bằng nhau, và gặp một bất ngờ: (−2)⁴ và −2⁴ viết gần giống nhau mà cho hai số khác nhau.', en: 'It is 8 cells: hour 1 gives 2, hour 2 gives 4, hour 3 gives 8, that is 2·2·2 = **2³**. The exponent tells how many factors there are, it is not a number to multiply by. Today you will write repeated products shortly, and meet a surprise: (-2)⁴ and -2⁴ look almost the same but give two different numbers.' }
+      },
+
+      /* 2 ---------------------------------------------------------------- */
+      explore: {
+        intro: { vi: 'Đây là máy luỹ thừa. Con **chọn cơ số** (có cả phân số âm như −2/3), rồi bấm **Thêm mũ / Bớt mũ** để xem tích dài ra hay ngắn lại. Dòng dưới hình ghi đúng số thừa số. Bấm **So sánh dấu ngoặc** để đặt (−a)ⁿ cạnh −aⁿ.', en: 'This is the power machine. **Pick a base** (including negative fractions such as -2/3), then press **More / Less** to watch the product grow or shrink. The line under the picture shows exactly that many factors. Press **Compare brackets** to put (−a)ⁿ next to −aⁿ.' },
+        widget: 'm7-powers/machine',
+        tasks: [
+          { id: 'expand', auto: true, text: { vi: 'Chọn cơ số là phân số (−2/3 hoặc 2/3), đặt số mũ bằng 3. Đếm xem hình vẽ mấy ô thừa số.', en: 'Pick a fraction base (-2/3 or 2/3) and set the exponent to 3. Count how many factor boxes the picture draws.' } },
+          { id: 'even-sign', auto: true, text: { vi: 'Chọn cơ số âm, đặt số mũ chẵn (2, 4 hoặc 6). Kết quả mang dấu gì?', en: 'Choose a negative base and an even exponent (2, 4 or 6). What sign does the result have?' } },
+          { id: 'odd-sign', auto: true, text: { vi: 'Vẫn cơ số âm đó, đổi số mũ thành lẻ. Dấu kết quả đổi theo không?', en: 'Keep that negative base and switch to an odd exponent. Does the sign flip?' } },
+          { id: 'brackets', auto: true, text: { vi: 'Bấm "So sánh dấu ngoặc" với cơ số âm và số mũ chẵn. Hai kết quả bằng nhau hay khác nhau?', en: 'Press "Compare brackets" with a negative base and an even exponent. Are the two results equal or different?' } }
+        ]
+      },
+
+      /* 3 ---------------------------------------------------------------- */
+      why: {
+        blocks: [
+          { type: 'text', text: { vi: 'Lớp 6 con đã viết 2·2·2·2 = 2⁴. Với số hữu tỉ, cách viết này vẫn dùng được, kể cả khi cơ số mang dấu trừ. Câu hỏi đầu tiên: số mũ đếm cái gì?', en: 'In grade 6 you wrote 2·2·2·2 = 2⁴. The same shorthand works for rationals, even with a negative base. First question: what does the exponent count?' } },
+          { type: 'chain', title: { vi: 'Luỹ thừa là tích các thừa số bằng nhau', en: 'A power is a product of equal factors' }, items: [
+            { svg: picDef, alt: { vi: 'Bốn ô số 2 nhân nhau bằng 2 mũ 4 bằng 16; ngoặc chỉ cơ số và số mũ.', en: 'Four boxes with 2 multiplied give 2⁴ = 16; labels point at the base and the exponent.' },
+              text: { vi: '2·2·2·2 = **2⁴ = 16**. Số 2 lặp lại 4 lần: 2 là **cơ số**, 4 là **số mũ**.', en: '2·2·2·2 = **2⁴ = 16**. The 2 repeats 4 times: 2 is the **base**, 4 is the **exponent**.' } },
+            { svg: picDoubling, alt: { vi: 'Bốn cụm chấm: 1, 2, 4, 8 chấm; mũi tên nối; dòng 2³ = 8.', en: 'Four dot groups: 1, 2, 4, 8 dots with arrows; the line 2³ = 8.' },
+              text: { vi: 'Số mũ không phải một thừa số. 2³ nghĩa là nhân 2 cho chính nó **ba lần**, được 8 chứ không phải 6.', en: 'The exponent is not a factor. 2³ means multiplying 2 by itself **three times**, giving 8, not 6.' } },
+            { svg: picFracSq, alt: { vi: 'Hình vuông cạnh 2/3 chia 3×3 = 9 ô, tô 4 ô: diện tích 4/9.', en: 'A square of side 2/3 cut into 3×3 = 9 cells with 4 shaded: area 4/9.' },
+              text: { vi: 'Cơ số là phân số: tử và mẫu cùng nâng mũ. (2/3)² = 4/9 vì tô 2×2 = 4 ô trong 9 ô.', en: 'Fraction base: raise top and bottom. (2/3)² = 4/9, since 3×3 = 9 cells and 2×2 = 4 are shaded.' } },
+            { svg: picConv, alt: { vi: 'Hai thẻ: (−3)⁰ = 1 và x¹ = x; dòng quy ước x⁰ = 1 với x khác 0.', en: 'Two cards: (-3)⁰ = 1 and x¹ = x; the convention line x⁰ = 1 for x not 0.' },
+              text: { vi: 'Quy ước: **x⁰ = 1** (với x ≠ 0) và **x¹ = x**. Vậy (−5)⁰ = 1, còn 2/3 mũ 1 vẫn là 2/3.', en: 'Convention: **x⁰ = 1** (x ≠ 0) and **x¹ = x**. So (-5)⁰ = 1, while (2/3)¹ stays 2/3.' } }
+          ] },
+          { type: 'check', question: { id: 'c-power', type: 'mcq',
+            figure: { svg: figCubes, alt: { vi: 'Tám ô vuông bằng nhau, tô 1 ô; bên cạnh ghi (1/2)³ = ?', en: 'Eight equal squares with one shaded; next to them (1/2)³ = ?' } },
+            prompt: { vi: 'Tính (1/2)³. Kết quả nào đúng?', en: 'Compute (1/2)³. Which answer is right?' },
+            options: [
+              { text: { vi: '1/8, vì 2·2·2 = 8', en: '1/8, because 2·2·2 = 8' }, correct: true, feedback: { vi: 'Đúng. Ba thừa số 1/2: tử 1·1·1 = 1, mẫu 2·2·2 = 8, nên được 1/8.', en: 'Right. Three factors of 1/2: top 1·1·1 = 1, bottom 2·2·2 = 8, so 1/8.' } },
+              { text: { vi: '1/6, vì lấy 2 nhân 3', en: '1/6, because 2 times 3' }, feedback: { vi: 'Số mũ 3 không phải một thừa số để nhân. Mẫu phải là 2·2·2 = 8, không phải 2·3 = 6.', en: 'The exponent 3 is not a factor to multiply. The bottom is 2·2·2 = 8, not 2·3 = 6.' } },
+              { text: { vi: '3/2, vì đổi 1/2 thành 2 rồi nhân 3', en: '3/2, because flipping 1/2 gives 2 times 3' }, feedback: { vi: 'Đó là phép chia cho 1/2, không phải nâng lên mũ 3. Nâng mũ vẫn giữ nguyên phân số rồi nhân lặp lại.', en: 'That is dividing by 1/2, not cubing. A power keeps the fraction and repeats it as a factor.' } }
+            ],
+            explain: { vi: '(a/b)ⁿ = aⁿ/bⁿ (b ≠ 0). Số mũ lặp cả tử lẫn mẫu đúng n lần.', en: '(a/b)ⁿ = aⁿ/bⁿ (b ≠ 0). The exponent repeats both top and bottom exactly n times.' } } },
+          { type: 'chain', title: { vi: 'Dấu ngoặc quyết định tất cả', en: 'Brackets decide everything' }, items: [
+            { svg: picParenEven, alt: { vi: 'Hàng bốn ô −2 nhân nhau bằng 16; hàng bốn ô 2 nhân nhau rồi lấy số đối bằng −16.', en: 'Row of four (−2) boxes gives 16; row of four 2 boxes then negated gives −16.' },
+              text: { vi: '(**−2**)⁴ = (−2)·(−2)·(−2)·(−2) = **16**. Còn −2⁴ = −(2·2·2·2) = **−16**. Hai số khác nhau.', en: '(**−2**)⁴ = (−2)·(−2)·(−2)·(−2) = **16**. But −2⁴ = −(2·2·2·2) = **−16**. Two different numbers.' } },
+            { svg: picParenOdd, alt: { vi: 'Ba ô −2 cho −8; ba ô 2 rồi lấy đối cũng cho −8.', en: 'Three (−2) boxes give −8; three 2 boxes negated also give −8.' },
+              text: { vi: 'Với mũ lẻ thì trùng nhau: (−2)³ = −8 và −2³ = −8. Ba dấu trừ không triệt tiêu hết.', en: 'With an odd exponent they agree: (−2)³ = −8 and −2³ = −8. Three minus signs do not cancel out.' } },
+            { svg: picFracParen, alt: { vi: '−2/3 bình phương bằng 4/9 được tích; −(2/3)² bằng −4/9 bị gạch.', en: '(−2/3)² = 4/9 is ticked; −(2/3)² = −4/9 is crossed.' },
+              text: { vi: '(−2/3)² = 4/9, vì hai số âm nhân nhau ra số dương. Viết −(2/3)² mới cho −4/9.', en: '(−2/3)² = 4/9, since two negatives multiply to a positive. Only −(2/3)² gives −4/9.' } },
+            { svg: picSignTable, alt: { vi: 'Sáu ô (−1) mũ n với n từ 1 đến 6: xen kẽ −1 và +1.', en: 'Six boxes (−1)ⁿ for n from 1 to 6: alternating −1 and +1.' },
+              text: { vi: 'Đếm dấu trừ: chẵn thì **dương**, lẻ thì **âm**. Bảng (−1)ⁿ lặp đều: −1, 1, −1, 1…', en: 'Count the minus signs: even means **positive**, odd means **negative**. The (−1)ⁿ table alternates: −1, 1, −1, 1…' } }
+          ] },
+          { type: 'callout', kind: 'myth', text: { vi: '**"(−3)² = −9" và "(−2)⁴ = −2⁴".** Sai. (−3)² = (−3)·(−3) = 9, vì dấu trừ nằm **trong** ngoặc nên cũng được nhân lên. Chỉ −3² mới bằng −9: bình phương chỉ áp cho số 3.', en: '**"(−3)² = −9" and "(−2)⁴ = −2⁴."** Wrong. (−3)² = (−3)·(−3) = 9: the minus sits **inside** the brackets so it is squared too. Only −3² equals −9, because the square hits just the number 3.' } },
+          { type: 'check', question: { id: 'c-sign', type: 'mcq',
+            figure: { svg: figMinus16, alt: { vi: 'Ba thẻ (−2)⁴, −2⁴, (−4)², mỗi thẻ ghi = ?, và câu hỏi: dấu trừ có bị nâng mũ không?', en: 'Three cards (-2)⁴, -2⁴, (-4)², each with = ?, and the question: is the minus raised too?' } },
+            prompt: { vi: 'Biểu thức nào có giá trị bằng −16?', en: 'Which expression equals −16?' },
+            options: [
+              { text: { vi: '−2⁴', en: '-2⁴' }, correct: true, feedback: { vi: 'Đúng. 2⁴ = 16 rồi lấy số đối: −16. Dấu trừ đứng ngoài nên không được nâng lên mũ.', en: 'Right. 2⁴ = 16, then negate: −16. The minus stands outside, so it is never raised to the power.' } },
+              { text: { vi: '(−2)⁴', en: '(-2)⁴' }, feedback: { vi: '(−2)⁴ = (−2)·(−2)·(−2)·(−2) = 16, dương. Mũ chẵn ghép hết các dấu trừ thành cặp.', en: '(-2)⁴ = (-2)·(-2)·(-2)·(-2) = 16, positive. An even exponent pairs every minus.' } },
+              { text: { vi: '(−4)²', en: '(-4)²' }, feedback: { vi: '(−4)² = 16, cũng dương vì mũ chẵn. Cơ số khác nhưng dấu vẫn do số mũ quyết định.', en: '(-4)² = 16, also positive since the exponent is even. Different base, same sign rule.' } }
+            ],
+            explain: { vi: 'Có ngoặc: cả dấu trừ nằm trong luỹ thừa. Không ngoặc: chỉ số bên cạnh bị nâng mũ, rồi mới lấy số đối.', en: 'With brackets the minus is inside the power. Without them only the adjacent number is raised, then negated.' } } },
+          { type: 'chain', title: { vi: 'Nhân và chia hai luỹ thừa cùng cơ số', en: 'Multiplying and dividing powers of one base' }, items: [
+            { svg: picMulSame, alt: { vi: 'Hai ô −3 nhân bốn ô −3: tổng 6 ô, ghi (−3)⁶ = 729.', en: 'Two (−3) boxes times four (−3) boxes: six in total, written (−3)⁶ = 729.' },
+              text: { vi: '(−3)²·(−3)⁴ có 2 + 4 = 6 thừa số −3, tức (−3)⁶ = **729**. Giữ cơ số, **cộng** số mũ.', en: '(−3)²·(−3)⁴ has 2 + 4 = 6 factors of −3, so (−3)⁶ = **729**. Keep the base, **add** exponents.' } },
+            { svg: picDivSame, alt: { vi: 'Năm ô −5 chia năm ô −5 gạch bỏ hết, còn (−5)⁰ = 1.', en: 'Five (−5) boxes divided by five crossed out boxes, leaving (−5)⁰ = 1.' },
+              text: { vi: '(−5)⁵ : (−5)⁵: năm thừa số bị triệt tiêu, còn **(−5)⁰ = 1**. Khi chia thì **trừ** số mũ.', en: '(−5)⁵ : (−5)⁵: five factors cancel, leaving **(−5)⁰ = 1**. Division **subtracts** exponents.' } },
+            { svg: picFracSame, alt: { vi: '(2/3)⁴ nhân (2/3)⁴ bằng (2/3)⁸ = 256/6561.', en: '(2/3)⁴ times (2/3)⁴ equals (2/3)⁸ = 256/6561.' },
+              text: { vi: 'Cơ số là phân số vẫn vậy: (2/3)⁴·(2/3)⁴ = (2/3)⁸ = 256/6561, vì 2⁸ = 256 và 3⁸ = 6561.', en: 'Same with a fraction base: (2/3)⁴·(2/3)⁴ = (2/3)⁸ = 256/6561, since 2⁸ = 256 and 3⁸ = 6561.' } }
+          ] },
+          { type: 'callout', kind: 'myth', text: { vi: '**"x²·x³ = x⁶" rồi "(x³)² = x⁵".** Ngược cả hai. Nhân hai luỹ thừa cùng cơ số là **cộng** mũ: x²·x³ = x⁵. Nâng một luỹ thừa lên mũ nữa là **nhân** mũ: (x³)² = x⁶. Hai quy tắc hay bị đảo cho nhau.', en: '**"x²·x³ = x⁶" and "(x³)² = x⁵."** Both are backwards. Multiplying same-base powers **adds** exponents: x²·x³ = x⁵. Raising a power to another power **multiplies** them: (x³)² = x⁶. The two rules get swapped.' } },
+          { type: 'check', question: { id: 'c-samebase', type: 'mcq',
+            prompt: { vi: '(1/2)⁵ : (1/2)³ bằng bao nhiêu?', en: 'What is (1/2)⁵ : (1/2)³?' },
+            options: [
+              { text: { vi: '1/4', en: '1/4' }, correct: true, feedback: { vi: 'Trừ số mũ: 5 − 3 = 2, nên (1/2)² = 1/4. Kiểm: 1/32 : 1/8 = 8/32 = 1/4.', en: 'Subtract exponents: 5 − 3 = 2, so (1/2)² = 1/4. Check: 1/32 ÷ 1/8 = 8/32 = 1/4.' } },
+              { text: { vi: '1/256', en: '1/256' }, feedback: { vi: 'Đó là (1/2)⁸, tức là **cộng** hai số mũ. Cộng mũ dùng khi **nhân**, còn đây là chia.', en: 'That is (1/2)⁸, i.e. **adding** exponents. Adding belongs to multiplication; this is division.' } },
+              { text: { vi: '1, vì hai luỹ thừa giống nhau', en: '1, since the two powers look alike' }, feedback: { vi: 'Chỉ bằng 1 khi số mũ **bằng nhau** (5 − 5 = 0). Ở đây 5 − 3 = 2 nên còn (1/2)².', en: 'It equals 1 only when the exponents match (5 − 5 = 0). Here 5 − 3 = 2, so (1/2)² remains.' } }
+            ],
+            explain: { vi: 'xᵐ : xⁿ = xᵐ⁻ⁿ (x ≠ 0, m ≥ n). Giữ cơ số, lấy hiệu hai số mũ.', en: 'xᵐ ÷ xⁿ = xᵐ⁻ⁿ (x ≠ 0, m ≥ n). Keep the base, take the difference of exponents.' } } },
+          { type: 'chain', title: { vi: 'Luỹ thừa của luỹ thừa, luỹ thừa của một tích', en: 'A power of a power, a power of a product' }, items: [
+            { svg: picNested, alt: { vi: 'Ba khung 2², mỗi khung hai ô số 2: tổng cộng 6 thừa số 2; ghi (2²)³ = 2⁶ = 64.', en: 'Three 2² frames, each with two boxes of 2: six factors of 2 in all; the note (2²)³ = 2⁶ = 64.' },
+              text: { vi: '(2²)³ = 2²·2²·2²: ba nhóm, mỗi nhóm hai thừa số 2. Tất cả 2·3 = 6 thừa số, được 2⁶ = 64.', en: '(2²)³ = 2²·2²·2²: three groups, each with two factors of 2. That is 2·3 = 6 factors, giving 2⁶ = 64.' } },
+            { svg: picExpRule, alt: { vi: 'Công thức (xᵐ)ⁿ = xᵐⁿ; ví dụ [(−5)³]⁷ = (−5)²¹; ghi 3×7 = 21 đúng, 3+7 sai.', en: 'The rule (xᵐ)ⁿ = xᵐⁿ; example [(−5)³]⁷ = (−5)²¹; 3×7 = 21 right, 3+7 wrong.' },
+              text: { vi: '**(xᵐ)ⁿ = xᵐ·ⁿ**. Ví dụ SGK: [(−5)³]⁷ = (−5)³·⁷ = (−5)²¹. Ở đây ta **nhân** hai số mũ.', en: '**(xᵐ)ⁿ = xᵐ·ⁿ**. Textbook example: [(−5)³]⁷ = (−5)³·⁷ = (−5)²¹. Here you **multiply** exponents.' } },
+            { svg: picProdPow, alt: { vi: '(x·y)ⁿ = xⁿyⁿ với 2²×3² = 36 = 6²; (x/y)ⁿ = xⁿ/yⁿ với (1/3)⁴ = 1/81.', en: '(x·y)ⁿ = xⁿyⁿ with 2²×3² = 36 = 6²; (x/y)ⁿ = xⁿ/yⁿ with (1/3)⁴ = 1/81.' },
+              text: { vi: 'Muốn nhân hai luỹ thừa **cùng số mũ**: gộp cơ số rồi nâng mũ. (xy)ⁿ = xⁿyⁿ và (x/y)ⁿ = xⁿ/yⁿ (y ≠ 0).', en: 'To multiply powers with the **same exponent**: combine the bases first. (xy)ⁿ = xⁿyⁿ and (x/y)ⁿ = xⁿ/yⁿ (y ≠ 0).' } }
+          ] },
+          { type: 'check', question: { id: 'c-powpow', type: 'mcq',
+            prompt: { vi: 'Giá trị của [(−1/2)²]³ là bao nhiêu?', en: 'What is the value of [(−1/2)²]³?' },
+            options: [
+              { text: { vi: '1/64', en: '1/64' }, correct: true, feedback: { vi: 'Nhân số mũ: 2·3 = 6, được (−1/2)⁶ = 1/64. Mũ chẵn nên kết quả dương. Kiểm: (1/4)³ = 1/64.', en: 'Multiply exponents: 2·3 = 6, giving (−1/2)⁶ = 1/64. Even exponent, so positive. Check: (1/4)³ = 1/64.' } },
+              { text: { vi: '−1/64', en: '-1/64' }, feedback: { vi: 'Con mang dấu trừ từ (−1/2)². Nhưng (−1/2)² = 1/4 đã dương, nên mọi luỹ thừa tiếp theo của nó đều dương.', en: 'You carried the minus out of (−1/2)². But (−1/2)² = 1/4 is already positive, so every later power stays positive.' } },
+              { text: { vi: '1/12', en: '1/12' }, feedback: { vi: 'Đó là lấy 4·3 ở mẫu, tức coi số mũ như thừa số. Số mũ lặp cả tử lẫn mẫu: 2⁶ = 64.', en: 'That multiplies the bottom by 3, treating the exponent as a factor. The exponent repeats top and bottom: 2⁶ = 64.' } }
+            ],
+            explain: { vi: '[(xᵐ)ⁿ] = xᵐ·ⁿ, rồi xét dấu bằng số mũ cuối cùng: chẵn thì dương.', en: '(xᵐ)ⁿ = xᵐ·ⁿ, then read the sign from the final exponent: even means positive.' } } },
+          { type: 'callout', kind: 'real', text: { vi: 'Trái Đất cách Mặt Trời cỡ 1,5·10⁸ km, Mộc tinh cách Mặt Trời cỡ 7,78·10⁸ km. Tỉ số thì 10⁸ triệt tiêu, còn 7,78 : 1,5 ≈ **5,2 lần**. Luỹ thừa của 10 giúp so sánh nhanh, khỏi chép tám số 0.', en: 'Earth is about 1.5·10⁸ km from the Sun, Jupiter about 7.78·10⁸ km. In the ratio the 10⁸ cancels and 7.78 ÷ 1.5 ≈ **5.2 times**. Powers of 10 let you compare fast without writing eight zeros.' } }
+        ]
+      },
+
+      /* 4 ---------------------------------------------------------------- */
+      summary: {
+        figure: { svg: figMap,
+          alt: { vi: 'Sơ đồ: trên cùng là LUỸ THỪA, n thừa số x. Bốn ô: ngoặc và dấu trừ ((−2)⁴ = 16, −2⁴ = −16); dấu theo số mũ ((−1)⁴ = 1, (−1)⁵ = −1); cùng cơ số (xᵐ·xⁿ = xᵐ⁺ⁿ, xᵐ : xⁿ = xᵐ⁻ⁿ); luỹ thừa của luỹ thừa ((xᵐ)ⁿ = xᵐ·ⁿ, (2²)³ = 64). Dải dưới: x⁰ = 1 (x ≠ 0) và x²·x³ = x⁵.', en: 'Map: on top POWER, n factors of x. Four boxes: brackets and the minus ((−2)⁴ = 16, −2⁴ = −16); the sign follows the exponent ((−1)⁴ = 1, (−1)⁵ = −1); same base (xᵐ·xⁿ = xᵐ⁺ⁿ, xᵐ ÷ xⁿ = xᵐ⁻ⁿ); power of a power ((xᵐ)ⁿ = xᵐⁿ, (2²)³ = 64). Bottom strip: x⁰ = 1 (x ≠ 0) and x²·x³ = x⁵.' },
+          caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
+        keyPoints: [
+          { svg: picDef, alt: { vi: '2·2·2·2 = 2⁴ = 16 với cơ số và số mũ.', en: '2·2·2·2 = 2⁴ = 16 with base and exponent.' },
+            text: { vi: 'xⁿ = tích n thừa số x.', en: 'xⁿ = a product of n factors x.' } },
+          { svg: picSignTable, alt: { vi: 'Bảng (−1)ⁿ xen kẽ −1 và 1.', en: 'The (−1)ⁿ table alternating −1 and 1.' },
+            text: { vi: 'Cơ số âm: mũ chẵn cho kết quả dương.', en: 'Negative base: an even exponent gives positive.' } },
+          { svg: picFracParen, alt: { vi: '(−2/3)² = 4/9 còn −(2/3)² = −4/9.', en: '(−2/3)² = 4/9 while −(2/3)² = −4/9.' },
+            text: { vi: 'Có ngoặc thì dấu trừ cũng được nâng mũ.', en: 'Inside brackets the minus is raised too.' } },
+          { svg: picMulSame, alt: { vi: '(−3)²·(−3)⁴ = (−3)⁶ = 729.', en: '(−3)²·(−3)⁴ = (−3)⁶ = 729.' },
+            text: { vi: 'Cùng cơ số: nhân thì cộng mũ, chia thì trừ mũ.', en: 'Same base: add on ×, subtract on ÷.' } },
+          { svg: picExpRule, alt: { vi: '(xᵐ)ⁿ = xᵐⁿ, ví dụ [(−5)³]⁷ = (−5)²¹.', en: '(xᵐ)ⁿ = xᵐⁿ, e.g. [(−5)³]⁷ = (−5)²¹.' },
+            text: { vi: 'Luỹ thừa của luỹ thừa: nhân hai số mũ.', en: 'Power of a power: multiply exponents.' } },
+          { svg: picConv, alt: { vi: 'Quy ước x⁰ = 1 và x¹ = x.', en: 'The conventions x⁰ = 1 and x¹ = x.' },
+            text: { vi: 'Quy ước: x⁰ = 1 (x ≠ 0), x¹ = x.', en: 'Convention: x⁰ = 1 (x ≠ 0), x¹ = x.' } }
+        ],
+        links: [
+          { lesson: 'm7-rational', note: { vi: 'Luỹ thừa chỉ là phép nhân số hữu tỉ lặp lại: quy tắc dấu (âm·âm = dương) và nhân phân số tử×tử, mẫu×mẫu con học ở bài trước.', en: 'A power is repeated rational multiplication: the sign rule (negative × negative = positive) and top×top, bottom×bottom come from the previous lesson.' } },
+          { lesson: 'm7-real', note: { vi: 'Bài sau dùng luỹ thừa để viết số thập phân vô hạn và căn bậc hai: √2 cũng liên quan tới mũ 2.', en: 'The next lesson uses powers for repeating decimals and square roots: √2 is tied to exponent 2.' } }
+        ]
+      },
+
+      /* 5 ---------------------------------------------------------------- */
+      practice: {
+        questions: [
+          { id: 'p-paren', type: 'mcq', kind: 'find-error',
+            prompt: { vi: 'Bạn Đức viết: "(−2/3)² = −4/9, vì số âm bình phương vẫn âm." Đức sai ở đâu?', en: 'Duc writes: "(−2/3)² = −4/9, because squaring a negative stays negative." Where is Duc wrong?' },
+            options: [
+              { text: { vi: 'Âm nhân âm ra dương, nên phải là 4/9', en: 'Negative times negative is positive, so 4/9' }, correct: true, feedback: { vi: 'Đúng. (−2/3)² = (−2/3)·(−2/3): hai số cùng dấu nên tích dương, độ lớn 2·2/(3·3) = 4/9.', en: 'Right. (−2/3)² = (−2/3)·(−2/3): same signs give a positive product, size 2·2/(3·3) = 4/9.' } },
+              { text: { vi: 'Đức đúng, luỹ thừa giữ nguyên dấu cơ số', en: 'Duc is right, a power keeps the base sign' }, feedback: { vi: 'Chỉ mũ **lẻ** mới giữ dấu. Mũ chẵn ghép các cặp số âm thành số dương. Hãy xem bảng (−1)ⁿ ở bước 3.', en: 'Only an **odd** exponent keeps the sign. Even exponents pair the negatives into positives. Look at the (−1)ⁿ table in step 3.' } },
+              { text: { vi: 'Sai ở độ lớn: phải là 4/6 chứ không phải 4/9', en: 'The size is wrong: it should be 4/6, not 4/9' }, feedback: { vi: 'Mẫu phải nhân lặp: 3·3 = 9. Lấy 3·2 = 6 là coi số mũ như thừa số, tức ngộ nhận 2³ = 6.', en: 'The bottom repeats: 3·3 = 9. Using 3·2 = 6 treats the exponent as a factor, the 2³ = 6 mistake.' } },
+              { text: { vi: 'Sai vì phải viết (−2/3)² = −2²/3²', en: 'Wrong because (−2/3)² = −2²/3²' }, feedback: { vi: 'Đề nghị đó cho −4/9, tức lại âm. Dấu trừ nằm trong ngoặc thì nó cũng được bình phương.', en: 'That suggestion gives −4/9, still negative. A minus inside brackets is squared as well.' } }
+            ],
+            explain: { vi: 'Dấu của luỹ thừa cơ số âm do **tính chẵn lẻ của số mũ** quyết định, không do cơ số.', en: 'The sign of a power with a negative base is set by whether the **exponent is even or odd**.' } },
+
+          { id: 'p-classify', type: 'classify', kind: 'explain',
+            prompt: { vi: 'Xếp mỗi biểu thức vào nhóm giá trị đúng của nó.', en: 'Put each expression into the group of its value.' },
+            buckets: [
+              { id: 'pos', label: { vi: 'Bằng 16', en: 'Equals 16' } },
+              { id: 'neg', label: { vi: 'Bằng −16', en: 'Equals −16' } },
+              { id: 'one', label: { vi: 'Bằng 1', en: 'Equals 1' } }
+            ],
+            items: [
+              { text: { vi: '(−2)⁴', en: '(-2)⁴' }, bucket: 'pos', feedback: { vi: 'Bốn thừa số −2: (−2)·(−2)·(−2)·(−2) = 16, mũ chẵn nên dương.', en: 'Four factors of −2: (−2)⁴ = 16, positive because the exponent is even.' } },
+              { text: { vi: '−2⁴', en: '-2⁴' }, bucket: 'neg', feedback: { vi: 'Số mũ chỉ áp cho 2: 2⁴ = 16 rồi lấy số đối, được −16.', en: 'The power hits only 2: 2⁴ = 16, then negate to get −16.' } },
+              { text: { vi: '(−2)⁰', en: '(-2)⁰' }, bucket: 'one', feedback: { vi: 'Quy ước x⁰ = 1 với mọi x ≠ 0, nên (−2)⁰ = 1.', en: 'The convention x⁰ = 1 holds for every nonzero x, so (−2)⁰ = 1.' } },
+              { text: { vi: '(−1)¹⁰', en: '(-1)¹⁰' }, bucket: 'one', feedback: { vi: 'Mũ chẵn: mười dấu trừ ghép thành năm cặp dương, kết quả 1.', en: 'Even exponent: ten minus signs pair into five positives, giving 1.' } },
+              { text: { vi: '−(−2)⁴', en: '-(-2)⁴' }, bucket: 'neg', feedback: { vi: 'Trong ngoặc đã bằng 16, dấu trừ ngoài lấy số đối: −16.', en: 'The bracket is 16; the minus outside negates it: −16.' } },
+              { text: { vi: '(−4)²', en: '(-4)²' }, bucket: 'pos', feedback: { vi: '(−4)·(−4) = 16. Cơ số khác nhưng mũ chẵn vẫn cho số dương.', en: '(−4)·(−4) = 16. A different base, but an even exponent is still positive.' } }
+            ],
+            explain: { vi: 'Hãy trả lời hai câu: dấu trừ có nằm trong ngoặc không? số mũ chẵn hay lẻ? Rồi mới tính độ lớn.', en: 'Answer two questions first: is the minus inside brackets, and is the exponent even or odd? Then compute the size.' } },
+
+          { id: 'p-order', type: 'order', kind: 'explain',
+            prompt: { vi: 'Sắp các bước tính (−3)² · (−3)⁴ theo **thứ tự hợp lí**.', en: 'Order the steps for (−3)² · (−3)⁴ from FIRST to LAST.' },
+            items: [
+              { text: { vi: 'Nhận ra hai luỹ thừa có cùng cơ số −3', en: 'Notice both powers share the base −3' } },
+              { text: { vi: 'Cộng hai số mũ: 2 + 4 = 6', en: 'Add the exponents: 2 + 4 = 6' } },
+              { text: { vi: 'Viết (−3)⁶ và thấy mũ chẵn nên kết quả dương', en: 'Write (−3)⁶ and see the even exponent makes it positive' } },
+              { text: { vi: 'Tính độ lớn 3⁶ = 729, kết quả 729', en: 'Compute 3⁶ = 729, giving +729' } }
+            ],
+            wrongFeedback: { vi: 'Bước đầu là nhìn cơ số có giống nhau không. Sau đó mới cộng số mũ, rồi hãy tính ra số. Ai nhảy thẳng vào 9 · 81 vẫn đúng nhưng dài hơn.', en: 'Start by checking whether the bases match. Then add the exponents, and only then turn it into a number. Jumping straight to 9 × 81 still works but takes longer.' } ,
+            explain: { vi: 'xᵐ · xⁿ = xᵐ⁺ⁿ: giữ cơ số, cộng số mũ, cuối cùng mới tính giá trị và xét dấu.', en: 'xᵐ · xⁿ = xᵐ⁺ⁿ: keep the base, add exponents, and only at the end compute the value and the sign.' } },
+
+          { id: 'p-whatif', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Con biết (−2)⁶ = 64. Nếu tăng số mũ thêm 1 thành (−2)⁷, kết quả đổi thế nào?', en: 'You know (−2)⁶ = 64. If the exponent grows by 1 to (−2)⁷, what happens to the result?' },
+            options: [
+              { text: { vi: 'Thành −128: gấp đôi độ lớn và đổi sang âm', en: 'It becomes −128: double the size and flip to negative' }, correct: true, feedback: { vi: 'Đúng. (−2)⁷ = (−2)⁶ · (−2) = 64 · (−2) = −128. Thêm một thừa số âm làm dấu đổi.', en: 'Right. (−2)⁷ = (−2)⁶ · (−2) = 64 · (−2) = −128. One more negative factor flips the sign.' } },
+              { text: { vi: 'Thành 128, vì độ lớn vẫn gấp đôi như mọi lần', en: 'It becomes 128, since the size doubles as always' }, feedback: { vi: 'Độ lớn đúng là gấp đôi, nhưng nhân thêm một số âm thì dấu phải đổi. Mũ 7 là mũ lẻ nên kết quả âm.', en: 'The size does double, but multiplying by a negative flips the sign. Exponent 7 is odd, so the result is negative.' } },
+              { text: { vi: 'Thành 65, vì cộng thêm 1 vào kết quả', en: 'It becomes 65, because you add 1 to the result' }, feedback: { vi: 'Tăng số mũ không cộng vào kết quả: nó **nhân thêm một lần cơ số**. 64 · (−2) = −128.', en: 'Raising the exponent does not add to the result: it **multiplies by the base once more**. 64 × (−2) = −128.' } }
+            ],
+            explain: { vi: 'Thêm một đơn vị vào số mũ là nhân thêm đúng một cơ số. Với cơ số âm, mỗi bước như vậy lật dấu.', en: 'One more in the exponent means one more factor. With a negative base each such step flips the sign.' } },
+
+          { id: 'p-val', type: 'numeric', kind: 'compute',
+            prompt: { vi: 'Tính giá trị của (−0,5)³. Trả lời bằng số thập phân.', en: 'Compute (−0,5)³. Answer with a decimal.' },
+            answer: -0.125, tolerance: 0.0001,
+            commonErrors: [
+              { value: 0.125, feedback: { vi: 'Độ lớn đúng (0,5·0,5·0,5 = 0,125) nhưng con quên dấu. Số mũ 3 là lẻ nên kết quả âm.', en: 'The size is right (0.5 × 0.5 × 0.5 = 0.125) but you dropped the sign. Exponent 3 is odd, so it is negative.' } },
+              { value: -1.5, feedback: { vi: 'Con lấy 0,5 · 3 = 1,5 rồi thêm dấu. Số mũ là lặp thừa số: 0,5·0,5·0,5 = 0,125.', en: 'You did 0.5 × 3 = 1.5 and added the minus. An exponent repeats factors: 0.5 × 0.5 × 0.5 = 0.125.' } }
+            ],
+            wrongFeedback: { vi: 'Khai triển: (−0,5)·(−0,5)·(−0,5). Hai thừa số đầu cho 0,25, nhân thừa số âm cuối cho −0,125.', en: 'Expand: (−0.5)·(−0.5)·(−0.5). The first two give 0.25; times the last negative gives −0.125.' },
+            explain: { vi: '(−0,5)³ = −0,125. Cơ số âm, mũ lẻ nên kết quả âm; độ lớn 0,5³ = 0,125.', en: '(−0.5)³ = −0.125: negative base with an odd exponent, size 0.5³ = 0.125.' } },
+
+          { id: 'p-connect', type: 'mcq', kind: 'connect',
+            prompt: { vi: 'Bài trước con học "hai số âm nhân nhau được số dương". Điều đó giải thích gì cho (−2)⁴ = 16?', en: 'Last lesson you learned "two negatives multiply to a positive". What does that explain about (−2)⁴ = 16?' },
+            options: [
+              { text: { vi: 'Bốn thừa số −2 ghép thành hai cặp dương', en: 'Four factors of −2 pair into two positives' }, correct: true, feedback: { vi: 'Đúng. (−2)·(−2) = 4 và (−2)·(−2) = 4, rồi 4·4 = 16. Dấu của luỹ thừa suy ra từ quy tắc dấu khi nhân.', en: 'Right. (−2)·(−2) = 4 twice, then 4·4 = 16. The sign of a power follows the multiplication sign rule.' } },
+              { text: { vi: 'Số mũ 4 lớn hơn 2 nên kết quả lớn hơn', en: 'The exponent 4 is bigger than 2 so the result is bigger' }, feedback: { vi: 'So sánh độ lớn không giải thích được **dấu**. Chính quy tắc dấu của phép nhân mới cho biết vì sao tích dương.', en: 'Comparing sizes never explains the **sign**. Only the sign rule for multiplication says why the product is positive.' } },
+              { text: { vi: 'Luỹ thừa là phép cộng nên 4 dấu trừ triệt tiêu', en: 'A power is addition, so four minuses cancel' }, feedback: { vi: 'Luỹ thừa là phép **nhân** lặp. Dấu triệt theo cặp: 2 cặp cho tích dương, không phải vì cộng.', en: 'A power is repeated **multiplication**. Minuses cancel in pairs: two pairs give a positive, not any summing.' } }
+            ],
+            explain: { vi: 'Luỹ thừa kế thừa toàn bộ quy tắc dấu của phép nhân số hữu tỉ: chẵn số lần nhân âm thì dương.', en: 'Powers inherit the sign rules of rational multiplication: an even number of negative factors gives positive.' } }
+        ]
+      },
+
+      /* 6 ---------------------------------------------------------------- */
+      apply: {
+        intro: { vi: 'Gấp giấy, xếp khối, tế bào chia đôi, số khách du lịch viết gọn theo 10 mũ: chỗ nào có "nhân lên theo cấp số" là chỗ đó có luỹ thừa. Con hãy tính bằng cách đếm thừa số thay vì bấm máy.', en: 'Folding paper, stacking cubes, dividing cells, tourist counts written with powers of 10: anywhere things grow by repeated multiplication, a power is hiding. Work by counting factors instead of reaching for a calculator.' },
+        figure: { svg: figFold, alt: { vi: 'Năm chồng giấy sau 0, 1, 2, 3, 6 lần gấp: 1, 2, 4, 8 và 64 lớp (chồng cuối chỉ vẽ 8 tờ); phía trên là 2⁰, 2¹, 2², 2³, 2⁶.', en: 'Five paper stacks after 0, 1, 2, 3, 6 folds: 1, 2, 4, 8 and 64 layers (the last stack shows only 8 sheets); above them 2⁰, 2¹, 2², 2³, 2⁶.' },
+          caption: { vi: 'Mỗi lần gấp đôi: số lớp nhân 2.', en: 'Each fold doubles the layer count.' } },
+        questions: [
+          { id: 'a-bacteria', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Một chủng vi khuẩn trong lọ chia đôi mỗi 20 phút. Từ 1 vi khuẩn, sau 2 giờ có bao nhiêu con?', en: 'A bacterium in a jar divides every 20 minutes. Starting from one, how many are there after 2 hours?' },
+            options: [
+              { text: { vi: '64, vì 2 giờ = 6 lần chia đôi nên 2⁶', en: '64, since 2 hours = 6 doublings, so 2⁶' }, correct: true, feedback: { vi: 'Đúng. 2 giờ = 120 phút = 6 khoảng 20 phút, số lượng là 2⁶ = 64. Khai triển: 2·2·2·2·2·2.', en: 'Right. 2 hours = 120 minutes = six 20-minute slots, so 2⁶ = 64. Expanded: 2·2·2·2·2·2.' } },
+              { text: { vi: '12, vì 2 nhân 6', en: '12, because 2 times 6' }, feedback: { vi: 'Con biến số mũ thành thừa số. 6 ở đây là **số lần nhân**, không phải số để nhân: 2⁶ = 64.', en: 'You turned the exponent into a factor. The 6 counts **how many times you multiply**: 2⁶ = 64.' } },
+              { text: { vi: '36, vì 6 lần chia đôi nên lấy 6 bình phương', en: '36, because 6 doublings means 6 squared' }, feedback: { vi: 'Con đổi chỗ cơ số và số mũ. Cơ số là 2 (mỗi lần nhân đôi), số mũ là 6 (số lần chia): 2⁶ = 64, không phải 6² = 36.', en: 'You swapped base and exponent. The base is 2 (each doubling) and the exponent is 6 (how many splits): 2⁶ = 64, not 6² = 36.' } }
+            ],
+            explain: { vi: 'Đếm số lần chia đôi để lấy số mũ, cơ số là 2. Sau 2 giờ: 2⁶ = 64 vi khuẩn.', en: 'Count the doublings for the exponent; the base is 2. After 2 hours: 2⁶ = 64 bacteria.' } },
+
+          { id: 'a-jar', type: 'numeric', kind: 'compute',
+            prompt: { vi: 'Một hộp sữa dạng hình lập phương có cạnh 5 cm. Thể tích hộp là bao nhiêu xăng-ti-mét khối?', en: 'A milk carton is a cube with a 5 cm edge. What is its volume in cubic centimetres?' },
+            answer: 125, tolerance: 0, unit: { vi: 'cm³', en: 'cm³' },
+            commonErrors: [
+              { value: 15, feedback: { vi: 'Con lấy 5·3. Số mũ 3 nghĩa là nhân cạnh cho chính nó ba lần: 5·5·5.', en: 'You did 5 × 3. The exponent 3 means multiplying the edge by itself three times: 5·5·5.' } },
+              { value: 25, feedback: { vi: '25 = 5² là diện tích một mặt. Thể tích cần ba thừa số: 5³ = 125.', en: '25 = 5² is the area of one face. Volume needs three factors: 5³ = 125.' } }
+            ],
+            wrongFeedback: { vi: 'Thể tích hình lập phương cạnh a là a³. Với a = 5: 5³ = 5·5·5 = 125.', en: 'A cube of edge a has volume a³. With a = 5: 5³ = 5·5·5 = 125.' },
+            explain: { vi: 'V = a³ = 5³ = 125 cm³. SGK cũng dùng luỹ thừa để viết gọn công thức thể tích hình lập phương.', en: 'V = a³ = 5³ = 125 cm³. The textbook uses exactly this to shorten the volume formula with a power.' } },
+
+          { id: 'a-sign', type: 'mcq', kind: 'explain',
+            prompt: { vi: 'Không tính hết, số nào lớn hơn trong hai số (−1)¹⁰⁰ và (−1)¹⁰¹?', en: 'Without full computation, which is greater: (−1)¹⁰⁰ or (−1)¹⁰¹?' },
+            options: [
+              { text: { vi: '(−1)¹⁰⁰, vì nó bằng 1', en: '(−1)¹⁰⁰, because it equals 1' }, correct: true, feedback: { vi: 'Đúng. 100 là số chẵn nên (−1)¹⁰⁰ = 1, còn 101 lẻ nên (−1)¹⁰¹ = −1. Số dương lớn hơn số âm.', en: 'Right. 100 is even so (−1)¹⁰⁰ = 1, while 101 is odd so (−1)¹⁰¹ = −1. A positive beats a negative.' } },
+              { text: { vi: '(−1)¹⁰¹, vì mũ lớn hơn thì số lớn hơn', en: '(−1)¹⁰¹, because a bigger exponent gives a bigger number' }, feedback: { vi: 'Với cơ số −1, số mũ chỉ đổi **dấu**, không đổi độ lớn. Mũ lẻ cho −1, nhỏ hơn 1.', en: 'With base −1 the exponent only changes the **sign**, not the size. An odd exponent gives −1, which is smaller than 1.' } },
+              { text: { vi: 'Hai số bằng nhau vì cùng cơ số', en: 'They are equal because the base is the same' }, feedback: { vi: 'Cùng cơ số nhưng số mũ khác tính chẵn lẻ thì kết quả khác nhau: 1 và −1.', en: 'Same base, but exponents of different parity give different results: 1 and −1.' } }
+            ],
+            explain: { vi: 'Với cơ số −1: mũ chẵn cho 1, mũ lẻ cho −1. Chỉ cần nhìn chữ số tận cùng của số mũ.', en: 'For base −1: even exponent gives 1, odd gives −1. Only the last digit of the exponent matters.' } }
+        ],
+        mission: { vi: 'Lấy một tờ giấy A4, gấp đôi liên tiếp và đếm số lớp sau mỗi lần gấp: 1, 2, 4, 8… Con ghi lại tới lần gấp thứ 5 hoặc thứ 6 rồi viết mỗi kết quả dưới dạng luỹ thừa của 2. Gấp 6 lần là 2⁶ = 64 lớp; giấy dày gần 1 cm thì con hết gấp nổi – đó là lúc luỹ thừa "thắng" tờ giấy. Nhờ bố mẹ đo bề dày rồi tính mỗi lớp giấy dày bao nhiêu milimét.', en: 'Take one A4 sheet and keep folding it in half, counting the layers after each fold: 1, 2, 4, 8… Write each result as a power of 2 up to the 5th or 6th fold. Six folds give 2⁶ = 64 layers; when the stack is about 1 cm thick you cannot fold further – that is when a power beats the paper. Ask a parent to measure the stack and work out how thick one layer is in millimetres.' }
+      },
+
+      /* 7 ---------------------------------------------------------------- */
+      review: {
+        cards: [
+          { id: 'def', front: { vi: 'xⁿ là gì? Chỉ ra cơ số và số mũ của (−2/3)⁴.', en: 'What is xⁿ? Name the base and exponent of (−2/3)⁴.' },
+            back: { vi: 'xⁿ là tích của n thừa số x. Trong (−2/3)⁴, cơ số là −2/3, số mũ là 4.', en: 'xⁿ is the product of n factors x. In (−2/3)⁴ the base is −2/3 and the exponent is 4.' } },
+          { id: 'conv', front: { vi: 'Vì sao x⁰ = 1 (x ≠ 0)? Lấy ví dụ với cơ số âm.', en: 'Why is x⁰ = 1 (x ≠ 0)? Give a negative-base example.' },
+            back: { vi: 'Vì xᵐ : xᵐ = xᵐ⁻ᵐ = x⁰ mà một số chia cho chính nó bằng 1. Ví dụ (−5)⁰ = 1.', en: 'Because xᵐ ÷ xᵐ = xᵐ⁻ᵐ = x⁰, and any nonzero number divided by itself is 1. Example: (−5)⁰ = 1.' } },
+          { id: 'myth-paren', front: { vi: 'Đúng hay sai? "(−2)⁴ và −2⁴ là một."', en: 'True or false: "(-2)⁴ and -2⁴ are the same number."' },
+            back: { vi: 'Sai. (−2)⁴ = 16 vì dấu trừ nằm trong ngoặc được nhân bốn lần; −2⁴ = −16 vì chỉ 2 bị nâng mũ.', en: 'False. (−2)⁴ = 16 since the minus inside brackets is multiplied four times; −2⁴ = −16 since only 2 is raised.' } },
+          { id: 'sign-rule', front: { vi: 'Dấu của luỹ thừa có cơ số âm phụ thuộc vào điều gì?', en: 'What decides the sign of a power with a negative base?' },
+            back: { vi: 'Vào tính chẵn lẻ của số mũ: mũ chẵn cho số dương, mũ lẻ cho số âm. (−2)⁵ = −32, (−4)² = 16.', en: 'The parity of the exponent: even gives positive, odd gives negative. (−2)⁵ = −32, (−4)² = 16.' } },
+          { id: 'same-base', front: { vi: 'Viết (−3)²·(−3)⁴ dưới dạng một luỹ thừa rồi tính.', en: 'Write (−3)²·(−3)⁴ as one power and evaluate it.' },
+            back: { vi: 'Giữ cơ số, cộng số mũ: (−3)⁶ = 729 (mũ chẵn nên dương).', en: 'Keep the base, add exponents: (−3)⁶ = 729 (even, so positive).' } },
+          { id: 'quotient', front: { vi: '(1/2)⁵ : (1/2)³ bằng bao nhiêu?', en: 'What is (1/2)⁵ ÷ (1/2)³?' },
+            back: { vi: 'Trừ số mũ: (1/2)² = 1/4. Điều kiện: cơ số khác 0.', en: 'Subtract exponents: (1/2)² = 1/4. The base must be nonzero.' } },
+          { id: 'power-power', front: { vi: '(2²)³ bằng 2 mũ mấy? Vì sao không phải 2⁵?', en: 'Is (2²)³ equal to 2 to what power? Why not 2⁵?' },
+            back: { vi: '(2²)³ = 2²·2²·2² = 2⁶ = 64. Với luỹ thừa của luỹ thừa thì **nhân** mũ, còn 2⁵ là kết quả của 2²·2³.', en: '(2²)³ = 2²·2²·2² = 2⁶ = 64. A power of a power **multiplies** exponents; 2⁵ comes from 2²·2³.' } },
+          { id: 'link', front: { vi: 'Quy tắc dấu của phép nhân số hữu tỉ giúp gì khi tính (−2)⁴?', en: 'How does the sign rule for rational multiplication help with (−2)⁴?' },
+            back: { vi: 'Luỹ thừa là phép nhân lặp, nên ghép (−2)·(−2) = 4 hai lần rồi nhân: 4·4 = 16.', en: 'A power is repeated multiplication, so pair (−2)·(−2) = 4 twice: 4·4 = 16.' } }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
