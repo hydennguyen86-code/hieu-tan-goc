@@ -74,10 +74,10 @@
     ant(80, 40) + badge(130, 20, '1') + badge(206, 94, '2') + badge(112, 170, '3') + badge(18, 94, '4') +
     T(305, 92, '4 cạnh', '4 sides', BIGO) + T(305, 168, '1 vòng', '1 lap', { size: 26, weight: 800, fill: INK }));
   /* 2 equal long sides (orange) and 2 equal short sides (blue) */
-  var picPairs = pic('<rect x="110" y="55" width="180" height="90" fill="#fff7ed"/>' +
-    line(110, 55, 290, 55, ORANGE) + line(110, 145, 290, 145, ORANGE) + line(110, 55, 110, 145, BLUE) + line(290, 55, 290, 145, BLUE) +
-    T(200, 40, '4 cm', '4 cm', { size: 22, weight: 800, fill: DORANGE }) + T(200, 178, '4 cm', '4 cm', { size: 22, weight: 800, fill: DORANGE }) +
-    T(68, 108, '3 cm', '3 cm', { size: 22, weight: 800, fill: BLUE }) + T(332, 108, '3 cm', '3 cm', { size: 22, weight: 800, fill: BLUE }));
+  var picPairs = pic('<rect x="110" y="55" width="180" height="135" fill="#fff7ed"/>' +
+    line(110, 55, 290, 55, ORANGE) + line(110, 190, 290, 190, ORANGE) + line(110, 55, 110, 190, BLUE) + line(290, 55, 290, 190, BLUE) +
+    T(200, 40, '4 cm', '4 cm', { size: 22, weight: 800, fill: DORANGE }) + T(200, 216, '4 cm', '4 cm', { size: 22, weight: 800, fill: DORANGE }) +
+    T(68, 130, '3 cm', '3 cm', { size: 22, weight: 800, fill: BLUE }) + T(332, 130, '3 cm', '3 cm', { size: 22, weight: 800, fill: BLUE }), 232);
   /* the 4 sides laid in a row: 4 + 3 + 4 + 3 = (4 + 3) × 2 (unit = 24 px) */
   var picSum = pic(line(36, 62, 124, 62, ORANGE, 14) + line(132, 62, 196, 62, BLUE, 14) + line(204, 62, 292, 62, ORANGE, 14) + line(300, 62, 364, 62, BLUE, 14) +
     T(80, 40, '4', '4', { size: 22, weight: 800, fill: DORANGE }) + T(164, 40, '3', '3', { size: 22, weight: 800, fill: BLUE }) +
@@ -169,8 +169,8 @@
       T(575, 320, '3', '3', { size: 18, weight: 800, fill: DORANGE }) + T(575, 424, '3', '3', { size: 18, weight: 800, fill: DORANGE }) +
       T(522, 371, '3', '3', { size: 18, weight: 800, fill: DORANGE }) + T(628, 371, '3', '3', { size: 18, weight: 800, fill: DORANGE }),
       ['HÌNH VUÔNG', 'SQUARE'], ['4 cạnh bằng nhau', '4 equal sides'], MUTED, DORANGE);
-    s += '<circle cx="380" cy="280" r="44" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      '<rect x="356" y="264" width="48" height="32" fill="#ddd6fe" stroke="' + ORANGE + '" stroke-width="5"/>';
+    s += '<circle cx="380" cy="280" r="27" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
+      '<rect x="366" y="270" width="28" height="20" fill="#ddd6fe" stroke="' + ORANGE + '" stroke-width="5"/>';
     return s + '</svg>';
   })();
 
@@ -179,7 +179,7 @@
 
   KL.registerLesson({
     id: 'm3-perimeter-area',
-    version: 3,
+    version: 4,
     minutes: 20,
     summary: q('Hai mảnh vườn cùng dùng 12 m hàng rào, mảnh nào trồng được nhiều rau hơn? Chu vi và diện tích khác nhau thế nào?', 'Two gardens use 12 m of fence each. Which grows more veggies? How do perimeter and area differ?'),
 

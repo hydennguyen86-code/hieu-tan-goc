@@ -541,4 +541,8 @@ test('force arrows on the table and the floor mark their point of action with a 
     assert.ok(dot, 'a point-of-action dot');
     assert.equal(+dot[2], surface, 'the dot sits on the surface line');
   });
+  // summary card: same convention (SGK KHTN 6: the arrow starts at the point of action on the body that is pressed)
+  const sum = steps.summary.figure.svg.match(/<circle cx="(\d+)" cy="(\d+)"[^>]*data-role="point"/);
+  assert.ok(sum, 'summary figure marks the point of action');
+  assert.equal(+sum[2], 200, 'summary dot sits on the table top');
 });

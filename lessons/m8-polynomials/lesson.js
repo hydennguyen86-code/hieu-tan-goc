@@ -189,7 +189,7 @@
 
   KL.registerLesson({
     id: 'm8-polynomials',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Vì sao 2x + 3x = 5x mà 2x + 3y lại không bằng 5xy? Con sẽ dùng thẻ đại số để gom các thẻ cùng loại, thu gọn và tìm bậc của đa thức.',
       'Why is 2x + 3x = 5x, but 2x + 3y is not 5xy? Use algebra tiles to gather like terms, simplify, and find the degree.'),
@@ -404,7 +404,8 @@
             answer: 4, tolerance: 0,
             commonErrors: [
               { value: 64, feedback: q('Con cộng 2xy mất rồi, đúng ra phải trừ vì hạng tử đó là −2xy = −30.', 'You added 2xy instead of subtracting it. That term is −2xy = −30.') },
-              { value: -14, feedback: q('Con tính nhầm x² thành 2 · 5 rồi. Đúng ra x² = 5 · 5 = 25, còn y² = 3 · 3 = 9.', 'You worked out x² as 2 · 5. Really x² = 5 · 5 = 25 and y² = 3 · 3 = 9.') }
+              { value: -11, feedback: q('Nếu con tính x² bằng 2 · 5, hãy thử lại. Bình phương 5 là 5 · 5 = 25.', 'If you treated x² as 2 · 5, try again. Squaring 5 gives 5 · 5 = 25.') },
+              { value: -14, feedback: q('Nếu con nhân đôi cả x và y, hãy thử bình phương từng số. x² = 5 · 5 = 25, y² = 3 · 3 = 9.', 'If you doubled both x and y, square each number instead. x² = 5 · 5 = 25 and y² = 3 · 3 = 9.') }
             ],
             wrongFeedback: q('Con thay số vào từng hạng tử 5², 2 · 5 · 3 và 3², nhớ giữ đúng dấu khi tính.', 'Put the numbers into each term: 5², 2 · 5 · 3 and 3², and keep the signs.'),
             explain: q('25 − 30 + 9 = 4. Thay số vào từng hạng tử, giữ đúng dấu.', '25 − 30 + 9 = 4. Put the numbers into each term and keep the signs.') },
