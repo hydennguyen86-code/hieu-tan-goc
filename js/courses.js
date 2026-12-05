@@ -101,6 +101,26 @@
       chapters: [
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures'] }
       ] },
+    { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
+      title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 6', en: 'Grade 6 maths' },
+      chapters: [
+        { title: { vi: 'Chương I · Tập hợp các số tự nhiên', en: 'Chapter I · Natural numbers' }, ids: ['m6-powers'] },
+        { title: { vi: 'Chương II · Tính chia hết trong tập hợp các số tự nhiên', en: 'Chapter II · Divisibility' }, ids: ['m6-divisibility', 'm6-primes', 'm6-gcd-lcm'] },
+        { title: { vi: 'Chương III · Số nguyên', en: 'Chapter III · Integers' }, ids: ['m6-integers'] },
+        { title: { vi: 'Chương V · Tính đối xứng của hình phẳng trong tự nhiên', en: 'Chapter V · Symmetry in nature' }, ids: ['m6-symmetry'] },
+        { title: { vi: 'Chương VI · Phân số', en: 'Chapter VI · Fractions' }, ids: ['m6-fractions'] },
+        { title: { vi: 'Chương VII · Số thập phân', en: 'Chapter VII · Decimals' }, ids: ['m6-percent'] }
+      ] },
+    { id: 'khtn6', grade: 6, subjects: ['physics', 'chemistry', 'biology'], color: '#0d9488', soft: '#ccfbf1', icon: 'physics',
+      title: { vi: 'Khoa học tự nhiên', en: 'Science' }, full: { vi: 'Khoa học tự nhiên 6', en: 'Grade 6 science' },
+      chapters: [
+        { title: { vi: 'Chương I · Các phép đo', en: 'Chapter I · Measurement' }, ids: ['p6-measuring'] },
+        { title: { vi: 'Chương II · Chất quanh ta', en: 'Chapter II · Substances around us' }, ids: ['c6-states', 'c6-oxygen-air'] },
+        { title: { vi: 'Chương V · Tế bào', en: 'Chapter V · Cells' }, ids: ['b6-cells', 'b6-cell-division'] },
+        { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification'] },
+        { title: { vi: 'Chương VIII · Lực trong đời sống', en: 'Chapter VIII · Forces in everyday life' }, ids: ['p6-spring'] },
+        { title: { vi: 'Chương X · Trái Đất và bầu trời', en: 'Chapter X · The Earth and the sky' }, ids: ['p6-moon'] }
+      ] },
     { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },
       chapters: [
