@@ -160,6 +160,9 @@ async function main() {
     await friend.click('[data-act="switch-profile"]');
     await friend.click('[data-act="family-new-learner"]');
     await friend.waitForSelector('[data-view="family-pin"][data-who="parent"]');
+    const gateText = await friend.textContent('[data-view="family-pin"][data-who="parent"]');
+    assert.match(gateText, /Nhập mã PIN của Bố mẹ/, 'the create-learner gate says it wants the parent PIN');
+    assert.match(gateText, /Bước 2: đặt tên, lớp và mã PIN mới cho bé/, 'and that the child PIN comes next');
     await enterPin(friend, '9999');
     await friend.fill('#family-new-name', 'Minh');
     await friend.selectOption('#family-new-grade', '7');
