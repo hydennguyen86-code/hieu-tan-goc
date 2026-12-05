@@ -196,4 +196,35 @@ D['p9-refraction'] = async function (page) {
   await waitAll(page, 'p9-refraction', ['less', 'zero', 'glass', 'reverse', 'tir']);
 };
 
+/* Toán 8 wave 1 (PR #29). Factor-block board: for each pair, clear, then tap the factors of the smallest common
+ * denominator (read from the widget's own model, the clicks are real). */
+D['m8-fractions-alg-ops'] = async function (page) {
+  const pairs = await page.evaluate(() => { const m = KL.widgets['m8-fractions-alg-ops/mtc-board'].model; return m.PAIRS.map((p) => ({ id: p.id, least: m.mtc(p.den1, p.den2) })); });
+  for (const p of pairs) {
+    await tap(page, '[data-pair="' + p.id + '"]');
+    await tap(page, '[data-role="clear"]');
+    for (const f of p.least) await tap(page, '[data-add="' + f + '"]');
+  }
+  await waitAll(page, 'm8-fractions-alg-ops', ['build', 'extra', 'repeat']);
+};
+
+/* Two-pan balance: x2 then :2; try x values until the beam is level; then move chips (numbers left -> right,
+ * x-chips right -> left), collect, divide by a, until only x is left. */
+D['m8-linear-eq'] = async function (page) {
+  await tap(page, '[data-role="scale-x2"]'); await tap(page, '[data-role="scale-:2"]');
+  const xs = await page.locator(EX + '[data-role="xval"] [data-value]').count();
+  for (let i = 0; i < xs && !(await checked(page, 'level-check')); i++) await page.locator(EX + '[data-role="xval"] [data-value]').nth(i).click();
+  for (let k = 0; k < 16 && !(await checked(page, 'solve-x')); k++) {
+    const chips = await page.$$eval(EX + 'svg [data-term]', (gs) => gs.map((g) => ({ side: g.getAttribute('data-side'), i: g.getAttribute('data-i'), x: /x/.test(g.textContent) })));
+    const c = chips.find((t) => t.side === 'left' && !t.x) || chips.find((t) => t.side === 'right' && t.x);
+    const enabled = async (r) => page.locator(EX + '[data-role="' + r + '"]').isEnabled();
+    if (c) { await page.locator(EX + 'svg [data-term][data-side="' + c.side + '"][data-i="' + c.i + '"]').click(); await tap(page, '[data-role="move"]'); }
+    else if (await enabled('gather')) await tap(page, '[data-role="gather"]');
+    else if (await enabled('clear')) await tap(page, '[data-role="clear"]');
+    else if (await enabled('divide')) await tap(page, '[data-role="divide"]');
+    else break;
+  }
+  await waitAll(page, 'm8-linear-eq', ['move-term', 'scale-both', 'level-check', 'solve-x']);
+};
+
 module.exports = D;
