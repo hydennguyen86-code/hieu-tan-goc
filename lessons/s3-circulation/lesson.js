@@ -48,7 +48,7 @@
 
   var cycle = art(S.card(
     lungs(200, 48) + label(200, 106, 'Phổi', 'Lungs', BLUE) +
-    heart(200, 186, .76) + label(200, 188, 'Tim', 'Heart', '#fff') +
+    heart(200, 186, .76) + label(200, 223, 'Tim', 'Heart', RED) +
     body(200, 297, .70) + label(200, 366, 'Cơ thể', 'Body', BLUE) +
     arrow(115, 174, 115, 55) + arrow(285, 55, 285, 174) +
     arrow(285, 223, 285, 324) + arrow(115, 324, 115, 223) +
