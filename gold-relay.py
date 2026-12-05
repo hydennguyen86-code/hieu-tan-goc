@@ -15,7 +15,7 @@ from pathlib import Path
 
 PROFILES = ("p3", "p7")
 ROLES = ("parent", *PROFILES)
-LESSON_PREFIXES = {"p3": ("m3-", "s3-"), "p7": ("p7-", "c7-", "m7-")}
+LESSON_PREFIXES = {"p3": ("m3-", "s3-"), "p7": ("p7-", "c7-", "m7-", "b7-")}
 SUMMARY_PATH = "/api/gold"
 PROFILE_PATHS = {f"{SUMMARY_PATH}/{profile}": profile for profile in PROFILES}
 MAX_BODY = 128 * 1024

@@ -77,8 +77,8 @@
     return { vi: 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.', en: 'Cannot reach the server. Check the connection and try again.' };
   }
 
-  /** A PIN card. who: learner id or 'parent'. onDone runs after a successful sign-in. */
-  fam.pinCard = function (main, who, title, onDone, onBack) {
+  /** A PIN card. who: learner id or 'parent'. onDone runs after a successful sign-in. note: optional extra line. */
+  fam.pinCard = function (main, who, title, onDone, onBack, note) {
     lazy();
     var input = h('input.text-input.pin-input', { type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: 6,
       'aria-label': 'PIN', 'data-role': 'family-pin' });
@@ -99,7 +99,10 @@
     }
     var form = h('form.card.center-col.gate', { 'data-view': 'family-pin', 'data-who': who, onsubmit: submit }, [
       ui.icon('lock', 40), h('h1', { text: title }),
-      bi({ vi: 'Nhập mã PIN (chỉ cần một lần trên máy này).', en: 'Enter the PIN (only once on this device).' }, 'p'),
+      bi(who === 'parent'
+        ? { vi: 'Nhập mã PIN của Bố mẹ.', en: 'Enter the parents’ PIN.' }
+        : { vi: 'Nhập mã PIN của ' + title + ' (chỉ cần một lần trên máy này).', en: 'Enter ' + title + '’s PIN (only once on this device).' }, 'p'),
+      note ? bi(note, 'p.small') : null,
       input, msg,
       h('div.row', null, [
         h('button.btn.btn-primary', { type: 'submit', 'data-act': 'family-pin-go' }, bi({ vi: 'Vào', en: 'Enter' }, 'span')),
@@ -176,7 +179,8 @@
       if (!fam.hosted) return;
       var col = main.querySelector('.center-col') || main;
       var create = ui.button(KL.t('learnerCreate'), { kind: 'primary', act: 'family-new-learner', onClick: function () {
-        fam.pinCard(main, 'parent', KL.i18n.plain(KL.t('learnerCreate')), function () { createLearner(main); }, function () { KL.app.route(); });
+        fam.pinCard(main, 'parent', KL.i18n.plain(KL.t('learnerCreate')), function () { createLearner(main); }, function () { KL.app.route(); },
+          { vi: 'Bước 1: Bố mẹ nhập mã của mình. Bước 2: đặt tên, lớp và mã PIN mới cho bé.', en: 'Step 1: the parent enters their PIN. Step 2: choose the child’s name, grade and new PIN.' });
       } });
       col.appendChild(create);
       col.appendChild(h('div.row.family-parent', null, h('button.btn', { type: 'button', 'data-act': 'family-parent', onclick: function () {

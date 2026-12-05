@@ -89,9 +89,16 @@ class FamilyMode(unittest.TestCase):
         people, problems = family.parse_pins(PINS + "Tư | lớp 4 | 4444\nNăm | 5 | 5555\nChín | 9 | 6666\n")
         self.assertEqual((problems, {p["name"]: p["grade"] for p in people.values() if p["grade"] not in (3, 7, None)}),
                          ([], {"Tư": 4, "Năm": 5, "Chín": 9}))
-        self.assertEqual(family.GRADE_PREFIXES[4], ("m3-", "s3-", "m4-", "s4-", "p4-", "c4-"), "grade 4 keeps grade-3 medals")
+        self.assertEqual(family.GRADE_PREFIXES[4], ("m3-", "s3-", "m4-", "s4-", "p4-", "c4-", "b4-"), "grade 4 keeps grade-3 medals")
         self.assertEqual(family.GRADE_PREFIXES[3], ("m3-", "s3-"), "grade 3 keeps its exact lesson prefixes")
         self.assertTrue({"p7-", "c7-", "m7-", "m3-", "m4-"} <= set(family.GRADE_PREFIXES[8]), "grade 8 keeps every lower grade")
+        self.assertIn("b7-", family.GRADE_PREFIXES[7], "grade 7 Sinh medals (b7-) are accepted")
+        self.assertTrue({"b7-", "b8-"} <= set(family.GRADE_PREFIXES[8]), "grade 8 accepts Sinh 7 and Sinh 8 medals")
+        import os, pathlib
+        ids = {d.name.split("-")[0] for d in pathlib.Path(__file__).resolve().parent.parent.joinpath("lessons").iterdir() if d.is_dir()}
+        for lesson_prefix in ids:
+            grade = int(lesson_prefix[-1])
+            self.assertIn(lesson_prefix + "-", family.GRADE_PREFIXES[grade], f"every lesson folder prefix is accepted for its grade: {lesson_prefix}")
         self.assertEqual(self.fam.learners(), [{"id": "p7", "name": "Kali", "grade": 7}, {"id": "p3", "name": "Soda", "grade": 3}])
         self.pin_file.write_text(PINS + "Minh Anh | 7 | 3333\n", encoding="utf-8")
         self.fam._mtime = None

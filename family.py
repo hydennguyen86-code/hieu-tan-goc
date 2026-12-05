@@ -27,8 +27,8 @@ DEFAULT_KEY_FILE = HOME / "Smartlearn" / "API-KEY.txt"
 DEFAULT_STATE_DIR = HOME / ".config" / "hieu-tan-goc"
 GRADES = range(3, 10)   # lớp 3 đến lớp 9
 # Lesson-id prefixes of each grade's own lessons ("m4-fractions" belongs to grade 4).
-_OWN = {grade: tuple(f"{subject}{grade}-" for subject in "mspc") for grade in GRADES}
-_OWN.update({3: ("m3-", "s3-"), 7: ("p7-", "c7-", "m7-")})
+_OWN = {grade: tuple(f"{subject}{grade}-" for subject in "mspcb") for grade in GRADES}   # b = Sinh học
+_OWN.update({3: ("m3-", "s3-"), 7: ("p7-", "c7-", "m7-", "b7-")})
 # A learner keeps the medals of earlier grades: moving from 3 to 4 in MA-PIN.txt must not make old m3- medals fail the sync.
 GRADE_PREFIXES = {grade: tuple(p for lower in GRADES if lower <= grade for p in _OWN[lower]) for grade in GRADES}
 PARENT = "parent"
