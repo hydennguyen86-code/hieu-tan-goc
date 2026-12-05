@@ -65,7 +65,7 @@
   }
 
   KL.registerLesson({
-    id: 'c7-periodic-table', version: 1, minutes: 20,
+    id: 'c7-periodic-table', version: 2, minutes: 20,
     summary: q('Mỗi nguyên tố có một địa chỉ. Con thử tìm sodium rồi đọc hàng và cột của nó.', 'Every element has an address. Find sodium and read its row and column.'),
     terms: [
       q('ô nguyên tố', 'element cell'), q('số hiệu nguyên tử', 'atomic number'),
@@ -101,7 +101,7 @@
           { type: 'chain', title: q('Đọc cột rồi tìm loại', 'Read a column, then find the type'), items: [cardColumn, cardKinds] },
           { type: 'text', text: q('Đa số phi kim nằm ở phía trên bên phải. Hydrogen là phi kim ở bên trái. Khí hiếm nằm ở cột ngoài cùng bên phải.',
             'Most nonmetals are towards the upper right. Hydrogen is a nonmetal on the left. Noble gases sit in the far-right column.') },
-          { type: 'text', text: q('Cùng nhóm A thường có số electron lớp ngoài cùng bằng nhau. Riêng He có 2 electron, còn Ne và Ar có 8.',
+          { type: 'text', text: q('Các nguyên tố cùng nhóm A thường có số electron lớp ngoài cùng bằng nhau. Riêng He có 2 electron, còn Ne và Ar có 8.',
             'Elements in the same main group usually have the same outer electron count. He is an exception with 2 electrons; Ne and Ar have 8.') },
           { type: 'callout', kind: 'myth', text: q('Số 11 trong ô Na cho biết số proton. Khối lượng nguyên tử của Na xấp xỉ 23 amu.',
             'The number 11 in the Na cell gives the proton count. Its atomic mass is about 23 amu.') },
@@ -129,7 +129,7 @@
               [q('Ô 3', 'Cell 3'), q('Số 3 chỉ chu kì của Mg.', 'The number 3 is the period of Mg.')],
               [q('Ô 24', 'Cell 24'), q('24 gần bằng khối lượng nguyên tử của Mg.', '24 is close to the atomic mass of Mg.')]
             ], q('Số ô bằng số proton, nên Mg ở ô 12.', 'The cell number equals the proton count, so Mg is in cell 12.')),
-          mc('p-error', 'find-error', q('Bạn nói Li và Na cùng chu kì vì chung cột. Bạn nhầm ở đâu?', 'A friend says Li and Na share a period because they share a column. Where is the mistake?'),
+          mc('p-error', 'find-error', q('Một bạn nói Li và Na cùng chu kì vì chung cột. Bạn ấy nhầm ở đâu?', 'A friend says Li and Na share a period because they share a column. Where is the mistake?'),
             q('Cột cho biết nhóm', 'A column gives the group'), [
               [q('Li và Na chung hàng', 'Li and Na share a row'), q('Li ở chu kì 2, Na ở chu kì 3.', 'Li is in period 2 and Na is in period 3.')],
               [q('Cột cho biết số proton', 'A column gives the proton count'), q('Số proton đọc ở ô riêng của mỗi nguyên tố.', 'Read the proton count from each individual element cell.')]
@@ -139,19 +139,19 @@
               [q('Kim loại', 'Metal'), q('Đa số kim loại ở phía trái và giữa.', 'Most metals are on the left and in the centre.')],
               [q('Phi kim như Cl', 'Nonmetal such as Cl'), q('Cl nằm ngay trước cột khí hiếm.', 'Cl is immediately before the noble gas column.')]
             ], q('Ô bên phải Cl là Ar. Ar thuộc cột khí hiếm.', 'Ar is to the right of Cl. Ar is in the noble gas column.')),
-          mc('p-shell', 'explain', q('Na và Cl cùng chu kì 3. Mỗi nguyên tử có bao nhiêu lớp electron đang chứa electron?', 'Na and Cl are in period 3. How many occupied electron shells does each atom have?'),
+          mc('p-shell', 'explain', q('Na và Cl cùng ở chu kì 3. Mỗi nguyên tử có mấy lớp electron?', 'Na and Cl are in period 3. How many occupied electron shells does each atom have?'),
             q('Ba lớp', 'Three shells'), [
-              [q('Một lớp', 'One shell'), q('Số lớp có electron đọc theo số chu kì.', 'Read the occupied shell count from the period number.')],
+              [q('Một lớp', 'One shell'), q('Số lớp electron đọc theo số chu kì.', 'Read the occupied shell count from the period number.')],
               [q('Bảy lớp', 'Seven shells'), q('VIIA là nhóm của Cl, còn Cl ở chu kì 3.', 'VIIA is the group of Cl. Its period is 3.')]
-            ], q('Số chu kì bằng số lớp đang chứa electron.', 'The period number equals the number of occupied electron shells.'))
+            ], q('Số chu kì bằng số lớp electron.', 'The period number equals the number of occupied electron shells.'))
         ]
       },
       apply: {
-        intro: q('Dùng bảng để kiểm tra kí hiệu gặp ngoài đời.', 'Use the table to check symbols you see in daily life.'),
+        intro: q('Con dùng bảng để tra các kí hiệu gặp ngoài đời.', 'Use the table to check symbols you see in daily life.'),
         questions: [
           mc('a-label', 'real-world', q('Trên nhãn thực phẩm có kí hiệu Na. Con tìm tên nguyên tố ở đâu?', 'A food label shows Na. Where can you look up the element name?'),
             q('Trong ô có kí hiệu Na', 'In the cell with symbol Na'), [
-              [q('Ở đầu chu kì 3', 'At the start of the period label'), q('Số chu kì chỉ hàng và dùng chung cho cả hàng.', 'A period number labels a whole row.')],
+              [q('Ở đầu chu kì 3', 'At the start of the period label'), q('Số chu kì là số thứ tự của cả hàng ngang.', 'A period number labels a whole row.')],
               [q('Ở đầu nhóm IA', 'At the top of group IA'), q('Tên nhóm dùng cho cả cột, gồm nhiều nguyên tố.', 'The group label stands for a column of several elements.')]
             ], q('Ô Na ghi kí hiệu và tên sodium.', 'The Na cell lists the symbol and the name sodium.')),
           mc('a-balloon', 'real-world', q('Bóng bay có thể chứa helium. Kí hiệu He nằm ở vùng nào?', 'A balloon may contain helium. Where is the symbol He?'),

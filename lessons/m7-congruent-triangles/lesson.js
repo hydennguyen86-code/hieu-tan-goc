@@ -99,8 +99,8 @@
   }
 
   KL.registerLesson({
-    id: 'm7-congruent-triangles', version: 1, minutes: 35,
-    summary: q('Xoay hai miếng bìa hình tam giác. Khi nào chúng chồng khít? Vì sao chỉ cần kiểm ba yếu tố?', 'Turn two triangle cutouts. When do they fit exactly? Why can three facts be enough to tell?'),
+    id: 'm7-congruent-triangles', version: 2, minutes: 35,
+    summary: q('Xoay hai miếng bìa hình tam giác. Khi nào chúng chồng khít lên nhau? Vì sao chỉ cần kiểm tra ba yếu tố?', 'Turn two triangle cutouts. When do they fit exactly? Why can three facts be enough to tell?'),
     terms: [
       q('góc trong', 'interior angle'), q('hai tam giác bằng nhau', 'congruent triangles'),
       q('cạnh tương ứng', 'corresponding side'), q('góc xen giữa', 'included angle'), q('góc kề với cạnh', 'angle at an end of a side'),
@@ -115,13 +115,13 @@
       hook: {
         scenario: q('Hai bạn cắt miếng bìa để làm cờ tam giác. Một bạn quay miếng cờ thứ hai cho mũi cờ chỉ sang hướng khác.', 'Two friends cut cardboard into triangle flags. One turns the second flag to point in a different direction.'),
         figure: pic(figHook, 'Hai miếng cờ tam giác cùng cỡ đặt theo hai hướng khác nhau.', 'Two same-size triangle flags pointing in different directions.'),
-        prompt: q('Chỉ vì quay khác hướng, hai miếng cờ có mất khả năng chồng khít không?', 'Does pointing in a different direction stop the flags from fitting exactly?'),
+        prompt: q('Xoay một miếng cờ sang hướng khác thì hai miếng còn chồng khít được không?', 'Does pointing in a different direction stop the flags from fitting exactly?'),
         options: [{ text: q('Có, vì hướng đã đổi.', 'Yes, because its direction changed.') }, { text: q('Không, xoay lại là được.', 'No, turn it back.') }],
         answer: 1,
         reveal: q('Xoay miếng cờ không làm đổi độ dài cạnh hay số đo góc. Đưa các đỉnh tương ứng về cùng chỗ thì hai miếng chồng khít.', 'Turning a flag leaves its side lengths and angle measures unchanged. Match corresponding corners and the pieces fit exactly.')
       },
       explore: {
-        intro: q('Chọn một cặp miếng bìa rồi bấm Đặt chồng. Nét xanh liền và nét cam đứt giúp con nhìn chỗ trùng, chỗ lệch. Sau đó ghép ba góc của một tam giác.', 'Choose a pair of cutouts and press Overlay. The solid blue outline and dashed orange outline make matches and gaps visible. Then join the corners of a triangle.'),
+        intro: q('Con chọn một cặp miếng bìa rồi bấm Đặt chồng. Nét xanh liền và nét cam đứt giúp con thấy chỗ trùng, chỗ lệch. Sau đó con ghép ba góc của một tam giác.', 'Choose a pair of cutouts and press Overlay. The solid blue outline and dashed orange outline make matches and gaps visible. Then join the corners of a triangle.'),
         widget: 'm7-congruent-triangles/overlay',
         tasks: [
           { id: 'turn', auto: true, text: q('Chọn Xoay miếng bìa. Đặt chồng và xem các cạnh có trùng khít không.', 'Select Turn the cutout. Overlay it and see if the edges match.') },
@@ -169,11 +169,11 @@
           option('115°', '115°', 'Đây là tổng hai góc đã cho.', 'That is the sum of the two given angles.'),
           option('25°', '25°', '180° là tổng ba góc. Chỉ tam giác vuông mới có hai góc nhọn cộng thành 90°.', 'The three angles total 180°. Only the acute angles of a right triangle total 90°.')
         ], '42° + 73° = 115°, nên góc còn lại bằng 180° − 115° = 65°.', '42° + 73° = 115°, so the third angle is 180° − 115° = 65°.'),
-        ask('p-scale', 'find-error', 'Mai nói hai tam giác cùng ba góc thì bằng nhau. Vì sao lập luận này chưa đủ?', 'Mai says triangles with three matching angles are congruent. Why is that not enough?', [
+        ask('p-scale', 'find-error', 'Mai nói hai tam giác có ba góc bằng nhau thì bằng nhau. Vì sao như vậy chưa đủ?', 'Mai says triangles with three matching angles are congruent. Why is that not enough?', [
           option('Các cạnh có thể khác độ dài.', 'Their sides can have different lengths.', 'Phóng to giữ góc nhưng làm dài cạnh.', 'Enlargement keeps angles but makes sides longer.', true),
           option('Các góc có thể có tổng khác nhau.', 'Their angle sums can differ.', 'Tổng trong mỗi tam giác đều bằng 180°.', 'Both angle sums are 180°.'),
           option('Các đỉnh có thể đặt tên khác nhau.', 'Their vertices can have different names.', 'Đổi tên đỉnh không làm đổi hình.', 'Renaming vertices does not change a shape.')
-        ], 'Muốn chồng khít, các cạnh tương ứng cũng phải có cùng độ dài.', 'To fit exactly, corresponding sides must have the same lengths too.', pic(figGrow, 'Hai tam giác cùng góc. Tam giác bên phải dài hơn.', 'Same angles, with longer sides on the right.')),
+        ], 'Muốn chồng khít, các cạnh tương ứng cũng phải có cùng độ dài.', 'To fit exactly, corresponding sides must have the same lengths too.', pic(figGrow, 'Hai tam giác có cùng các góc. Tam giác bên phải có các cạnh dài hơn.', 'Same angles, with longer sides on the right.')),
         ask('p-ssa', 'what-if', 'Biết AB = DE và BC = EF. Nếu thay dữ kiện góc B = góc E bằng góc A = góc D thì c.g.c còn áp dụng được không?', 'AB = DE and BC = EF. If angle A equals angle D instead of angle B equalling angle E, does SAS still apply?', [
           option('Không, A không nằm giữa hai cạnh đã cho.', 'No. A is not where the given sides meet.', 'AB và BC gặp nhau ở B.', 'AB and BC meet at B.', true),
           option('Có, vì vẫn có hai cạnh và một góc.', 'Yes, because we still have two sides and an angle.', 'Điều kiện c.g.c đòi hỏi đúng góc xen giữa.', 'SAS requires the included angle.'),
@@ -197,11 +197,11 @@
             option('So ba cặp thanh cùng độ dài.', 'Match all three side lengths.', 'Ba cặp cạnh bằng nhau cho trường hợp c.c.c.', 'Three equal side pairs give SSS.', true),
             option('So chu vi của hai khung.', 'Compare their perimeters.', 'Cùng chu vi có thể chia thành ba cạnh với độ dài khác.', 'The same total can be split into different side lengths.'),
             option('So hướng đặt của hai khung.', 'Compare which way the frames point.', 'Xoay khung không làm các thanh dài ra hay ngắn đi.', 'Turning a frame does not change its side lengths.')
-          ], 'Ba độ dài 6 cm, 8 cm, 10 cm xác định hình dạng và kích thước khung tam giác.', 'The three lengths, 6 cm, 8 cm and 10 cm, fix the triangle’s size and shape.'),
+          ], 'Ba độ dài 6 cm, 8 cm, 10 cm đã cố định hình dạng và kích thước khung tam giác.', 'The three lengths, 6 cm, 8 cm and 10 cm, fix the triangle’s size and shape.'),
           ask('a-hinge', 'real-world', 'Mỗi khung cờ có hai thanh 4 cm, 7 cm. Thợ giữ góc giữa hai thanh là 60°. Khi nối hai đầu tự do ở mỗi khung, hai tam giác có bằng nhau không?', 'Each flag frame starts with 4 cm and 7 cm sticks. A maker fixes the angle between them at 60°. After joining the free ends, are the triangles congruent?', [
             option('Có, theo c.g.c.', 'Yes, by SAS.', 'Hai cạnh và góc xen giữa tương ứng bằng nhau.', 'Both sides and their included angle match.', true),
             option('Có, theo g.c.g.', 'Yes, by ASA.', 'Ta chưa dùng hai góc kề một cạnh.', 'We have not used two angles at the ends of a side.'),
-            option('Chưa đủ, phải đo cạnh thứ ba.', 'Not enough. We need the third side.', 'Khi đã khóa góc xen giữa, khoảng cách hai đầu tự do cố định.', 'Fixing the included angle fixes the distance between the free ends.')
+            option('Chưa đủ, phải đo cạnh thứ ba.', 'Not enough. We need the third side.', 'Khi đã cố định góc xen giữa thì khoảng cách hai đầu tự do không đổi.', 'Fixing the included angle fixes the distance between the free ends.')
           ], 'Hai thanh dài bằng nhau theo từng cặp và tạo cùng góc 60°, nên hai tam giác bằng nhau theo c.g.c.', 'The two pairs of sticks and the 60° included angle match, so the triangles are congruent by SAS.')
         ],
         mission: q('Vẽ một tam giác trên giấy và đồ lại trên tờ giấy khác. Xoay tờ thứ hai rồi đưa các đỉnh tương ứng về cùng chỗ.', 'Trace a triangle onto a second sheet. Turn that sheet, then line up corresponding corners.')

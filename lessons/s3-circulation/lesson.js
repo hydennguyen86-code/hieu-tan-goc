@@ -53,7 +53,7 @@
     arrow(115, 174, 115, 55) + arrow(285, 55, 285, 174) +
     arrow(285, 223, 285, 324) + arrow(115, 324, 115, 223) +
     '<path d="M115 174 H154 M115 55 H148 M252 55 H285 M246 174 H285 M246 223 H285 M230 324 H285 M115 324 H170 M115 223 H154" stroke="#be123c" stroke-width="4" fill="none"/>', 404),
-  q('Vòng trên: tim, phổi, rồi về tim. Vòng dưới: tim, cơ thể, rồi về tim.', 'Upper loop: heart, lungs, back to heart. Lower loop: heart, body, back to heart.'),
+  q('Vòng trên đi từ tim tới phổi rồi về tim. Vòng dưới đi từ tim tới cơ thể rồi về tim.', 'Upper loop: heart, lungs, back to heart. Lower loop: heart, body, back to heart.'),
   q('Máu đi qua phổi lấy ô-xi, rồi về tim.', 'Blood gets oxygen in the lungs, then returns to the heart.'));
 
   function pulseDots(count, y) {
@@ -87,7 +87,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-circulation', version: 1, minutes: 20,
+    id: 's3-circulation', version: 2, minutes: 20,
     summary: q('Con lần theo đường đi của máu, rồi so sánh mạch lúc ngồi yên và sau khi chạy.', 'Follow the path of blood, then compare the pulse when sitting and after running.'),
     terms: [
       q('tim', 'heart'), q('máu', 'blood'), q('mạch máu', 'blood vessel'), q('động mạch', 'artery'),
@@ -101,7 +101,7 @@
       hook: {
         scenario: q('Vừa chạy một vòng sân, con đặt tay lên ngực.', 'After running around the yard, you put a hand on your chest.'),
         figure: picture(pump),
-        prompt: q('So với lúc ngồi yên, tim thường đập thế nào?', 'How does your heart usually beat compared with when you sit still?'),
+        prompt: q('So với lúc ngồi yên, tim con thường đập thế nào?', 'How does your heart usually beat compared with when you sit still?'),
         options: [
           { text: q('Chậm hơn', 'Slower') }, { text: q('Nhanh hơn', 'Faster') }, { text: q('Vẫn như cũ', 'About the same') }
         ],
@@ -119,7 +119,7 @@
         ]
       },
       why: { blocks: [
-        { type: 'chain', title: q('Ai đưa máu đi?', 'What moves blood?'), items: [pump, vessels, network] },
+        { type: 'chain', title: q('Bộ phận nào đẩy máu đi?', 'What moves blood?'), items: [pump, vessels, network] },
         { type: 'callout', kind: 'myth', text: q('“Máu chỉ ở trong tim.” Máu còn đi trong mạch khắp cơ thể, rồi trở về tim.', '“Blood stays in the heart.” Blood also flows through vessels around the body and returns to the heart.') },
         { type: 'check', question: question('c-pump', 'explain',
           q('Bộ phận nào co bóp để đẩy máu đi?', 'Which part squeezes to pump blood?'), [
@@ -147,7 +147,7 @@
           choice(q('Mao mạch', 'Capillary'), q('Mao mạch là nơi trao đổi chất với cơ thể.', 'A capillary is a tiny vessel where materials pass to and from the body.')),
           choice(q('Động mạch', 'Artery'), q('Động mạch dẫn máu ra khỏi tim.', 'An artery carries blood away from the heart.'), true)
         ], q('Dựa vào chiều máu đi để phân biệt động mạch với tĩnh mạch.', 'The direction of flow tells an artery from a vein.')),
-        question('p-vein', 'find-error', q('Mai bảo tĩnh mạch đưa máu rời tim. Sửa thế nào?', 'Mai says veins take blood away from the heart. What should she say?'), [
+        question('p-vein', 'find-error', q('Mai bảo tĩnh mạch đưa máu ra khỏi tim. Con sửa lại thế nào?', 'Mai says veins take blood away from the heart. What should she say?'), [
           choice(q('Tĩnh mạch đưa máu về tim', 'Veins bring blood back to the heart'), q('Mũi tên từ cơ thể về tim là đường tĩnh mạch.', 'The arrow from the body back to the heart shows a vein.'), true),
           choice(q('Tĩnh mạch tạo ra máu', 'Veins make new blood cells'), q('Tĩnh mạch là đường máu đi, không phải nơi tạo tế bào máu.', 'Veins carry blood. They do not make blood cells.')),
           choice(q('Tĩnh mạch chặn máu về tim', 'Veins stop blood returning to the heart'), q('Máu chảy qua tĩnh mạch để trở về tim.', 'Blood flows through veins back to the heart.'))
@@ -159,7 +159,7 @@
         ], q('Cơ quan tuần hoàn làm việc cả lúc nghỉ.', 'The circulatory system keeps working at rest.')),
         question('p-lung', 'explain', q('Máu đi qua phổi để nhận khí gì?', 'Which gas does blood pick up in the lungs?'), [
           choice(q('Khí các-bô-níc', 'Carbon dioxide'), q('Máu đưa khí các-bô-níc đến phổi để con thở ra.', 'Blood brings carbon dioxide to the lungs for you to breathe out.')),
-          choice(q('Khí ni-tơ', 'Nitrogen'), q('Chất cơ thể cần từ phổi để hoạt động là ô-xi.', 'Oxygen is the gas your body needs from the lungs.')),
+          choice(q('Khí ni-tơ', 'Nitrogen'), q('Khí cơ thể cần lấy từ phổi để hoạt động là ô-xi.', 'Oxygen is the gas your body needs from the lungs.')),
           choice(q('Khí ô-xi', 'Oxygen'), q('Ô-xi từ không khí trong phổi đi vào máu.', 'Oxygen in the air in your lungs enters the blood.'), true)
         ], q('Máu lấy ô-xi ở phổi, rồi qua tim đến các phần cơ thể.', 'Blood picks up oxygen at the lungs, then goes through the heart to the body.'))
       ] },
@@ -168,12 +168,12 @@
         figure: picture(compare),
         questions: [
           question('a-compare', 'real-world', q('Vì sao cần đếm mạch cùng số giây ở cả hai lần?', 'Why should you count for the same number of seconds each time?'), [
-            choice(q('Để so sánh hai lần', 'To compare the counts fairly'), q('Cùng thời gian đếm, bên nhiều nhịp hơn có mạch nhanh hơn.', 'Over equal times, the higher count means a faster pulse.'), true),
+            choice(q('Để so sánh hai lần cho công bằng', 'To compare the counts fairly'), q('Cùng thời gian đếm, lần nào nhiều nhịp hơn thì mạch đập nhanh hơn.', 'Over equal times, the higher count means a faster pulse.'), true),
             choice(q('Để mạch đập đều hơn', 'To make the pulse beat more evenly'), q('Thời gian đếm không làm mạch đều hơn.', 'The counting time does not change the pulse.')),
             choice(q('Để hai kết quả bằng nhau', 'To make both counts the same'), q('Lúc nghỉ và sau vận động, nhịp mạch thường khác nhau.', 'The pulse usually differs at rest and after activity.'))
           ], q('Đếm trong hai khoảng thời gian bằng nhau để so sánh nhịp mạch.', 'Count for equal amounts of time to compare pulse rates.')),
-          question('a-habit', 'real-world', q('Việc nào giúp con chăm sóc tim mỗi ngày?', 'Which daily habit helps take care of your heart?'), [
-            choice(q('Chạy đến khi kiệt sức', 'Run until you are worn out'), q('Con chọn trò vận động vừa sức.', 'Choose active games at a level that feels right.')),
+          question('a-habit', 'real-world', q('Thói quen nào giúp con chăm sóc tim mỗi ngày?', 'Which daily habit helps take care of your heart?'), [
+            choice(q('Chạy đến khi kiệt sức', 'Run until you are worn out'), q('Con nên chọn trò vận động vừa sức.', 'Choose active games at a level that feels right.')),
             choice(q('Chơi vận động vừa sức', 'Play active games at your own pace'), q('Vận động đều đặn, vừa sức là thói quen tốt cho tim.', 'Regular activity at a comfortable pace is good for the heart.'), true),
             choice(q('Thức khuya để chơi thêm', 'Stay up late to play more'), q('Cơ thể cần ngủ đủ để nghỉ ngơi.', 'Your body needs enough sleep to rest.'))
           ], q('Vận động vừa sức và ngủ đủ đều giúp con chăm sóc tim.', 'Active play at your own pace and enough sleep help care for your heart.'))
@@ -185,7 +185,7 @@
         review('artery', q('Động mạch đưa máu đi đâu?', 'Where do arteries take blood?'), q('Động mạch dẫn máu ra khỏi tim.', 'Arteries carry blood away from the heart.')),
         review('vein', q('Tĩnh mạch đưa máu đi đâu?', 'Where do veins take blood?'), q('Tĩnh mạch dẫn máu về tim.', 'Veins carry blood back to the heart.')),
         review('oxygen', q('Máu nhận ô-xi ở đâu?', 'Where does blood get oxygen?'), q('Máu lấy ô-xi khi đi qua phổi.', 'Blood picks up oxygen as it passes through the lungs.')),
-        review('pulse', q('Sau khi chạy, nhịp mạch thường đổi ra sao?', 'How does the pulse usually change after running?'), q('Mạch thường nhanh hơn lúc ngồi yên.', 'The pulse is usually faster than at rest.')),
+        review('pulse', q('Sau khi chạy, nhịp mạch thường thay đổi thế nào?', 'How does the pulse usually change after running?'), q('Mạch thường nhanh hơn lúc ngồi yên.', 'The pulse is usually faster than at rest.')),
         review('rest', q('Khi ngồi yên, máu có lưu thông không?', 'Does blood flow when you sit still?'), q('Có. Tim vẫn bơm máu khi con nghỉ.', 'Yes. The heart keeps pumping at rest.'))
       ] }
     }

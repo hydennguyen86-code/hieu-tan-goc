@@ -53,8 +53,8 @@
   );
 
   KL.registerLesson({
-    id: 'm7-prisms', version: 1, minutes: 36,
-    summary: q('Bọc giấy quanh hộp và xếp kín lòng hộp cần hai phép tính khác nhau. Hãy mở mặt bên và xếp các lớp để biết vì sao.', 'Wrapping a box and filling it use different calculations. Unfold the sides and stack layers to see why.'),
+    id: 'm7-prisms', version: 2, minutes: 36,
+    summary: q('Bọc giấy quanh hộp và xếp kín lòng hộp cần hai phép tính khác nhau. Con thử trải mặt bên và xếp các lớp để biết vì sao.', 'Wrapping a box and filling it use different calculations. Unfold the sides and stack layers to see why.'),
     terms: [
       q('hình hộp chữ nhật', 'rectangular prism'), q('hình lập phương', 'cube'), q('hình lăng trụ đứng tam giác', 'right triangular prism'),
       q('hình lăng trụ đứng tứ giác', 'right quadrilateral prism'), q('mặt đáy', 'base face'), q('cạnh bên', 'lateral edge'),
@@ -79,7 +79,7 @@
       },
       explore: {
         widget: 'm7-prisms/net-lab',
-        intro: q('Chọn hình và đổi chiều cao. Bấm Trải mặt bên để nhìn dải hình chữ nhật hoặc bấm Chia lớp để nhìn các lớp cao 1 cm.', 'Pick a shape and change its height. Press Unfold side faces to see a strip of rectangles or Show layers to see slices 1 cm high.'),
+        intro: q('Con chọn hình và đổi chiều cao. Bấm Trải mặt bên để xem dải hình chữ nhật, hoặc bấm Chia lớp để xem các lớp cao 1 cm.', 'Pick a shape and change its height. Press Unfold side faces to see a strip of rectangles or Show layers to see slices 1 cm high.'),
         tasks: [
           { id: 'net', auto: true, text: q('Chọn Đáy tam giác và Trải mặt bên. Dải có mấy hình chữ nhật?', 'Pick Triangle base and Unfold side faces. How many rectangles are in the strip?') },
           { id: 'layers', auto: true, text: q('Chọn Đáy hình thang rồi bấm Chia lớp. Vì sao các lớp có cùng thể tích?', 'Pick Trapezium base, then Show layers. Why do the layers all have equal volumes?') },
@@ -103,8 +103,8 @@
           tile(figLayers, 'Lăng trụ đáy tam giác chia bốn lớp. Mỗi lớp cao 1 cm.', 'Triangular prism split into four layers, each 1 cm high.', 'Mỗi lớp 1 cm có thể tích 6 cm³. Bốn lớp chiếm 24 cm³.', 'Each 1 cm layer has volume 6 cm³. Four layers take up 24 cm³.')
         ] },
         { type: 'text', text: q('Gọi C là chu vi một đáy, Sđáy là diện tích một đáy và h là chiều cao. Khi đó Sxq = C × h, còn V = Sđáy × h.', 'Let P be one base perimeter, B one base area and h the prism height. Then lateral area = P × h, and volume = B × h.') },
-        { type: 'text', text: q('Hộp đáy a × b, cao h: Sxq = 2(a + b)h, V = abh. Lập phương cạnh a: Sxq = 4a², V = a³.', 'For a box with a × b base and height h, its lateral area is 2(a + b) × h and volume is a × b × h. For a cube of edge a, lateral area is 4a² and volume is a³.') },
-        { type: 'callout', kind: 'myth', text: q('**Diện tích xung quanh gồm mọi mặt.** Diện tích xung quanh chỉ tính các mặt bên. Muốn bọc kín khối, cộng thêm diện tích hai đáy.', '**Lateral area includes all faces.** Lateral area counts the side faces. To cover the solid completely, add both base areas.') },
+        { type: 'text', text: q('Hình hộp chữ nhật đáy a × b, cao h có Sxq = 2(a + b)h và V = abh. Hình lập phương cạnh a có Sxq = 4a² và V = a³.', 'For a box with a × b base and height h, its lateral area is 2(a + b) × h and volume is a × b × h. For a cube of edge a, lateral area is 4a² and volume is a³.') },
+        { type: 'callout', kind: 'myth', text: q('**Diện tích xung quanh gồm mọi mặt.** Diện tích xung quanh chỉ tính các mặt bên. Muốn bọc kín khối, con cộng thêm diện tích hai đáy.', '**Lateral area includes all faces.** Lateral area counts the side faces. To cover the solid completely, add both base areas.') },
         { type: 'callout', kind: 'myth', text: q('**Thể tích bằng chu vi đáy nhân chiều cao.** Chu vi đo viền đáy, dùng cho dải mặt bên. Thể tích dùng diện tích của một đáy.', '**Volume is base perimeter times height.** The perimeter measures the base outline and gives the side strip. For volume, use the area of one base.') },
         { type: 'check', question: ask('c-count', 'explain', 'Lăng trụ đứng có đáy là hình thang thì có mấy mặt bên?', 'How many side faces does a right prism with a trapezium base have?', [
           option('4 mặt bên', '4 side faces', 'Mỗi cạnh của hình thang ứng với một mặt bên.', 'Each trapezium edge corresponds to one side face.', true),
@@ -113,7 +113,7 @@
         ], 'Đếm các cạnh của một đáy để biết số mặt bên.', 'Count the edges of one base to find the number of side faces.') }
       ] },
       summary: {
-        figure: pic(figMap, 'Sơ đồ lăng trụ đứng: hai đáy, dải mặt bên, các lớp và hai công thức.', 'Right prism map: two bases, side strip, layers and two formulas.'),
+        figure: pic(figMap, 'Sơ đồ lăng trụ đứng gồm hai đáy, dải mặt bên, các lớp và hai công thức.', 'Right prism map: two bases, side strip, layers and two formulas.'),
         keyPoints: [
           tile(figTrapBase, 'Mặt đáy hình thang có hai cạnh song song dài 6 cm và 3 cm.', 'Trapezium base with parallel sides of 6 cm and 3 cm.', 'Hai đáy bằng nhau và song song.', 'The two bases are equal and parallel.'),
           tile(figNet, 'Các hình chữ nhật nối thành một dải.', 'Rectangular side faces unfold into a strip.', 'Diện tích xung quanh = chu vi đáy × chiều cao.', 'Lateral area = base perimeter × height.'),
@@ -134,7 +134,7 @@
         ], 'Chu vi và diện tích đáy giữ nguyên. Cả Sxq và V tỉ lệ thuận với h.', 'Base perimeter and base area stay fixed. Both lateral area and volume are proportional to height.'),
         ask('p-net', 'explain', 'Vì sao chiều dài của dải mặt bên bằng chu vi đáy?', 'Why is the side strip as long as the base perimeter?', [
           option('Mỗi đoạn của dải ứng với một cạnh đáy.', 'Each part of the strip matches a base edge.', 'Cộng các cạnh của một đáy là tính chu vi đáy.', 'Adding the base edge lengths gives the base perimeter.', true),
-          option('Mỗi đoạn bằng chiều cao của lăng trụ.', 'Every part is as long as the prism is tall.', 'Chiều cao lăng trụ là kích thước chung vuông góc với chiều dài dải.', 'The prism height is shared by all faces across the strip, perpendicular to its length.'),
+          option('Mỗi đoạn bằng chiều cao của lăng trụ.', 'Every part is as long as the prism is tall.', 'Chiều cao lăng trụ là chiều rộng của dải, vuông góc với chiều dài dải.', 'The prism height is shared by all faces across the strip, perpendicular to its length.'),
           option('Phải cộng cả các cạnh của hai đáy.', 'We need to add the edges of both bases.', 'Một đáy đã có đủ một cạnh cho mỗi mặt bên.', 'One base already has one edge for each side face.')
         ], 'Mỗi hình chữ nhật trong dải nằm trên một cạnh khác nhau của cùng một đáy.', 'Each rectangle in the strip sits along a different edge of the same base.', pic(figNet, 'Ba mặt bên của lăng trụ đáy tam giác mở thành dải.', 'Three side faces of a triangular prism open into a strip.')),
         ask('p-cube-volume', 'compute', 'Hình lập phương có cạnh 3 cm. Thể tích bằng bao nhiêu?', 'A cube has edge 3 cm. What is its volume?', [
@@ -144,20 +144,20 @@
         ], 'V = 3 × 3 × 3 = 27 cm³.', 'V = 3 × 3 × 3 = 27 cm³.', pic(figCubeLayers, 'Khối lập phương cạnh 3 cm chia làm ba lớp bằng nhau.', 'A 3 cm cube split into three equal layers.'))
       ] },
       apply: {
-        intro: q('Muốn mua giấy bọc, hãy chọn đúng các mặt. Muốn biết hộp chứa được bao nhiêu, hãy tính phần không gian trong lòng hộp.', 'To buy wrapping paper, decide which faces need covering. To find how much a box holds, calculate the space inside.'),
+        intro: q('Muốn mua giấy bọc, con chọn đúng các mặt cần bọc. Muốn biết hộp chứa được bao nhiêu, con tính phần không gian trong lòng hộp.', 'To buy wrapping paper, decide which faces need covering. To find how much a box holds, calculate the space inside.'),
         questions: [
           ask('a-cover', 'real-world', 'Con dán giấy kín sáu mặt một hộp quà. Cần cộng gì vào diện tích xung quanh?', 'You cover all six faces of a gift box. What should you add to the lateral area?', [
             option('Diện tích hai mặt đáy.', 'The area of both bases.', 'Dải mặt bên còn thiếu đúng hai đáy.', 'Only the two bases are missing from the side strip.', true),
             option('Diện tích một mặt đáy.', 'The area of one base.', 'Bọc kín thì cả hai đáy đều cần giấy.', 'Covering the whole box requires paper for both bases.'),
-            option('Thể tích của chiếc hộp.', 'The volume of the box.', 'Thể tích và diện tích có đơn vị khác nhau. Không cộng được.', 'Volume and area have different units and cannot be added.')
+            option('Thể tích của chiếc hộp.', 'The volume of the box.', 'Thể tích và diện tích có đơn vị khác nhau nên không cộng được.', 'Volume and area have different units and cannot be added.')
           ], 'Diện tích toàn phần bằng diện tích xung quanh cộng hai lần diện tích một đáy.', 'The total surface area is the lateral area plus twice the area of one base.', pic(figBox, 'Hộp chữ nhật có một đáy tô vàng ở trên.', 'Rectangular box with its top base coloured yellow.')),
           ask('a-trapezium', 'real-world', 'Hộp đặc có đáy hình thang với hai cạnh song song 6 cm và 3 cm, cách nhau 4 cm. Chiều cao lăng trụ là 5 cm. Thể tích hộp là bao nhiêu?', 'A solid prism has a trapezium base with parallel edges 6 cm and 3 cm, 4 cm apart. The prism is 5 cm high. What is its volume?', [
             option('90 cm³', '90 cm³', 'Diện tích đáy là (6 + 3) × 4 : 2 = 18 cm². Nhân 18 với 5.', 'The base area is (6 + 3) × 4 ÷ 2 = 18 cm². Multiply 18 by 5.', true),
             option('72 cm³', '72 cm³', '4 cm là chiều cao của hình thang đáy. Cạnh bên của khối dài 5 cm.', 'The 4 cm is the trapezium’s height. The solid’s lateral edges measure 5 cm.'),
             option('180 cm³', '180 cm³', 'Diện tích hình thang cần chia 2. Thể tích chỉ lấy diện tích một đáy nhân chiều cao.', 'The trapezium area needs division by 2. Volume uses the area of only one base.')
-          ], 'Một đáy rộng 18 cm². Xếp dọc chiều cao 5 cm thì V = 18 × 5 = 90 cm³.', 'One base has area 18 cm². Along the height of 5 cm, V = 18 × 5 = 90 cm³.', pic(figTrapBase, 'Hình thang vuông có hai cạnh song song 6 cm và 3 cm, cách nhau 4 cm.', 'Right trapezium with parallel sides of 6 cm and 3 cm, 4 cm apart.'))
+          ], 'Một đáy có diện tích 18 cm². Nhân với chiều cao 5 cm thì V = 18 × 5 = 90 cm³.', 'One base has area 18 cm². Along the height of 5 cm, V = 18 × 5 = 90 cm³.', pic(figTrapBase, 'Hình thang vuông có hai cạnh song song 6 cm và 3 cm, cách nhau 4 cm.', 'Right trapezium with parallel sides of 6 cm and 3 cm, 4 cm apart.'))
         ],
-        mission: q('Tìm một hộp giấy trong nhà. Chỉ ra hai mặt con chọn làm đáy, rồi dùng ngón tay lần theo các mặt bên.', 'Find a cardboard box. Point to your chosen pair of bases, then trace the side faces with your finger.')
+        mission: q('Con tìm một hộp giấy trong nhà. Chỉ ra hai mặt con chọn làm đáy, rồi dùng ngón tay lần theo các mặt bên.', 'Find a cardboard box. Point to your chosen pair of bases, then trace the side faces with your finger.')
       },
       review: { cards: [
         { id: 'box', front: q('Hình hộp chữ nhật có bao nhiêu đỉnh và cạnh?', 'How many vertices and edges are on a rectangular prism?'), back: q('8 đỉnh và 12 cạnh.', '8 vertices and 12 edges.') },
