@@ -165,7 +165,9 @@ async function main() {
     assert.match(gateText, /Bước 2: đặt tên, lớp và mã PIN mới cho bé/, 'and that the child PIN comes next');
     await enterPin(friend, '9999');
     await friend.fill('#family-new-name', 'Minh');
-    await friend.selectOption('#family-new-grade', '7');
+    const gradeOptions = await friend.$$eval('#family-new-grade option', os => os.map(o => o.value).filter(Boolean));
+    assert.deepEqual(gradeOptions, ['3', '4', '5', '6', '7', '8', '9'], 'the parent can create a learner in any grade 3 to 9');
+    await friend.selectOption('#family-new-grade', '9');
     await friend.fill('#family-new-pin', '6688');
     await friend.click('[data-view="family-create"] button[type="submit"]');
     const minh = friend.locator('.profile-card').filter({ hasText: 'Minh' });
@@ -173,7 +175,9 @@ async function main() {
     await minh.click();
     await enterPin(friend, '6688');
     await friend.waitForSelector('.home');
-    assert.equal(await friend.evaluate(() => KL.store.active().grade), 7);
+    assert.equal(await friend.evaluate(() => KL.store.active().grade), 9);
+    const homeText = await friend.textContent('.home');
+    assert.match(homeText, /Toán 9/, 'a grade 9 learner sees the grade 9 courses');
 
     assert.deepEqual(pages.map(p => p.errors).flat(), []);
     console.log('Family mode passed: PIN sign-in, cross-device sync, parent read-only view, server key status, PIN change sign-out, new friend, parent-created learner.');

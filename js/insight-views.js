@@ -8,6 +8,13 @@
   var ui = KL.ui, h = ui.h, bi = ui.bi, t = KL.t, I = KL.i18n, G = KL.guard, S = KL.svg;
   var views = KL.views = KL.views || {};
   var COLORS = { p7: '#2563eb', p3: '#ea580c' };
+  var EXTRA = ['#16a34a', '#9333ea', '#db2777', '#0891b2', '#ca8a04', '#4f46e5'];
+  /** Kali and Soda keep their colours; every other learner gets the next free colour of the list. */
+  function colorOf(p) {
+    if (COLORS[p.id]) return COLORS[p.id];
+    var others = KL.store.profiles().filter(function (q) { return !COLORS[q.id]; }).map(function (q) { return q.id; });
+    return EXTRA[Math.max(0, others.indexOf(p.id)) % EXTRA.length];
+  }
 
   var TIPS = {
     concept: { vi: 'Mở lại bước "Sơ đồ" của các bài đã học và tự kể lại bằng lời của con.', en: 'Reopen the "Big picture" step of past lessons and retell it in your own words.' },
@@ -57,7 +64,7 @@
     var skill = weak ? G.SKILLS.filter(function (s) { return s.id === weak; })[0] : null;
     return h('section.card', { 'data-view': 'skills-card' }, [
       h('div.card-head', null, [ui.icon('star', 24), bi(t('skills'), 'h2')]),
-      radar([{ label: p.name, color: COLORS[p.id] || '#2563eb', data: data }]),
+      radar([{ label: p.name, color: colorOf(p), data: data }]),
       !any ? bi(t('skillsEmpty'), 'p', 'muted') : null,
       skill ? h('div.fb.fb-info', { 'data-skill-tip': weak }, [ui.icon('bulb', 20), bi({ vi: I.fmt(t('skillTip'), { s: skill.vi, tip: TIPS[weak].vi }).vi, en: I.fmt(t('skillTip'), { s: skill.en, tip: TIPS[weak].en }).en })]) : null
     ]);
@@ -169,10 +176,10 @@
   };
   views.parentInsights = function () {
     var ps = KL.store.profiles();
-    var radars = ps.map(function (p) { return { id: p.id, label: p.name, color: COLORS[p.id], data: G.radar(p) }; });
+    var radars = ps.map(function (p) { return { id: p.id, label: p.name, color: colorOf(p), data: G.radar(p) }; });
     var common = G.SKILLS.filter(function (s) { return radars.every(function (r) { return r.data[s.id].score != null && r.data[s.id].score < 0.6; }); });
     var cols = ps.map(function (p) {
-      var sm = G.summary(p), groups = G.groups(p).slice(0, 5), key = h('span.radar-key'); key.style.background = COLORS[p.id];
+      var sm = G.summary(p), groups = G.groups(p).slice(0, 5), key = h('span.radar-key'); key.style.background = colorOf(p);
       return h('div', { 'data-insight': p.id }, [
         h('h3', null, [key, doc.createTextNode(p.name)]),
         bi(t('effort'), 'div', 'link-col-title'),

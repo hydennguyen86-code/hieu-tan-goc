@@ -182,3 +182,14 @@ test('AI never decides the radar numbers', async () => {
   assert.equal(r.skillsPercent, undefined);
   assert.equal(JSON.stringify(KL.guard.radar(p)), before);
 });
+
+test('achievement code works for every learner id the app makes, not only Kali and Soda', () => {
+  const a = load({ now: NOW, lessons: ['p7-friction'] });
+  const p7 = a.KL.store.profile('p7');
+  ['2026-11-23T09:00:00'].forEach((d) => study(a.KL, p7, d)); at(a.KL, NOW);
+  for (const id of ['u1', 'u12', 'learnerm4k2abcd1234']) {
+    const code = a.KL.rewards.makeCode(Object.assign({}, p7, { id }));
+    assert.equal(a.KL.rewards.readCode(code).profileId, id, id + ' round-trips');
+  }
+  for (const id of ['P7', '1abc', 'u-1', '', 'a'.repeat(33)]) assert.equal(a.KL.rewards.codeId(id), false, JSON.stringify(id) + ' is not a learner id');
+});
