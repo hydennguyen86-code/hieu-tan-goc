@@ -314,6 +314,32 @@ KL.defineManifest({
     { id: 's3-climate-zones', grade: 3, subject: 'science', owner: 'Opus',
       title: { vi: 'Trái Đất và các đới khí hậu', en: 'The Earth and its climate zones' },
       ref: { vi: 'TNXH 3 · Trái Đất và bầu trời', en: 'Nature & Society 3 · Earth and sky' },
-      prerequisites: [], related: ['s3-day-night'] }
+      prerequisites: [], related: ['s3-day-night'] },
+
+    /* ---------- Đợt 7 (GPT) ---------- */
+    { id: 'c7-periodic-table', grade: 7, subject: 'chemistry', owner: 'GPT',
+      title: { vi: 'Sơ lược về bảng tuần hoàn các nguyên tố hoá học', en: 'The periodic table' },
+      ref: { vi: 'KHTN 7 · Bài 4', en: 'Science 7 · Lesson 4' },
+      prerequisites: ['c7-elements'], related: [] },
+    { id: 'c7-bonds', grade: 7, subject: 'chemistry', owner: 'GPT',
+      title: { vi: 'Giới thiệu về liên kết hoá học', en: 'Introduction to chemical bonds' },
+      ref: { vi: 'KHTN 7 · Bài 6', en: 'Science 7 · Lesson 6' },
+      prerequisites: ['c7-molecules'], related: ['c7-periodic-table'] },
+    { id: 'm7-congruent-triangles', grade: 7, subject: 'math', owner: 'GPT',
+      title: { vi: 'Tổng các góc trong tam giác và hai tam giác bằng nhau', en: 'Triangle angles and congruence' },
+      ref: { vi: 'Toán 7 · Chương IV, Bài 12–14', en: 'Maths 7 · Chapter IV, Lessons 12–14' },
+      prerequisites: [], related: ['m7-parallel'] },
+    { id: 'm7-prisms', grade: 7, subject: 'math', owner: 'GPT',
+      title: { vi: 'Một số hình khối trong thực tiễn', en: 'Prisms and solid shapes' },
+      ref: { vi: 'Toán 7 · Chương X, Bài 36–37', en: 'Maths 7 · Chapter X, Lessons 36–37' },
+      prerequisites: [], related: [] },
+    { id: 's3-circulation', grade: 3, subject: 'science', owner: 'GPT',
+      title: { vi: 'Cơ quan tuần hoàn', en: 'The circulatory system' },
+      ref: { vi: 'TNXH 3 · Bài 20–21', en: 'Nature & Society 3 · Lessons 20–21' },
+      prerequisites: [], related: [] },
+    { id: 's3-landforms', grade: 3, subject: 'science', owner: 'GPT',
+      title: { vi: 'Bề mặt Trái Đất', en: 'Earth’s surface' },
+      ref: { vi: 'TNXH 3 · Bài 28', en: 'Nature & Society 3 · Lesson 28' },
+      prerequisites: [], related: ['s3-climate-zones'] }
   ]
 });

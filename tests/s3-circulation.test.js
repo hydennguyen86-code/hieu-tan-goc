@@ -1,0 +1,65 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load } = require('./helpers');
+
+const { KL } = load({ lessons: ['s3-circulation'] });
+const lesson = KL.lessons['s3-circulation'];
+const steps = lesson.steps;
+const model = KL.widgets['s3-circulation/pulse-lab'].model;
+
+test('pulse lab visits the stages of both circulatory loops in order', () => {
+  let stage = -1;
+  const visited = [];
+  for (let i = 0; i < 8; i++) {
+    stage = model.nextStage(stage);
+    visited.push(stage);
+  }
+  assert.deepEqual(visited, [0, 1, 2, 3, 0, 1, 2, 3]);
+});
+
+test('pulse samples count complete beats for the same ten-second window', () => {
+  for (const [mode, interval] of [['rest', 60 / 72], ['run', 60 / 108]]) {
+    for (let seconds = 0; seconds <= 10; seconds++) {
+      let beats = 0;
+      for (let t = interval; t <= seconds + 1e-9; t += interval) beats++;
+      assert.equal(model.pulseCount(mode, seconds), beats);
+    }
+    assert.equal(model.pulseCount(mode, -1), 0);
+    assert.equal(model.pulseCount(mode, 11), model.pulseCount(mode, 10));
+  }
+  assert.ok(model.pulseCount('run', 10) > model.pulseCount('rest', 10));
+});
+
+test('pulse figure has exactly 12 sitting marks and 18 after-running marks', () => {
+  const figures = steps.why.blocks.filter((b) => b.type === 'chain').flatMap((b) => Array.from(b.items));
+  const compare = figures.find((f) => f.svg.includes('class="pulse-dot"'));
+  const rows = Object.groupBy([...compare.svg.matchAll(/class="pulse-dot" cx="(\d+)" cy="(\d+)"/g)], (m) => m[2]);
+  const counts = Object.entries(rows).sort(([a], [b]) => Number(a) - Number(b)).map(([, dots]) => dots.length);
+  assert.deepEqual(counts, [12, 18]);
+  for (const direction of ['M115,174 L115,55', 'M285,55 L285,174', 'M285,223 L285,324', 'M115,324 L115,223']) {
+    assert.ok(steps.summary.figure.svg.includes(direction), direction);
+  }
+});
+
+test('circulation lesson is bilingual and all answer keys agree with the science', () => {
+  assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
+  assert.equal(steps.hook.options[steps.hook.answer].text.vi, 'Nhanh hơn');
+  const answers = {
+    'c-pump': 'Tim',
+    'p-out': 'Động mạch',
+    'p-vein': 'Tĩnh mạch đưa máu về tim',
+    'p-rest': 'Máu vẫn đi khắp cơ thể',
+    'p-lung': 'Khí ô-xi',
+    'a-compare': 'Để so sánh hai lần cho công bằng',
+    'a-habit': 'Chơi vận động vừa sức'
+  };
+  const qs = [...steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question),
+    ...steps.practice.questions, ...steps.apply.questions];
+  assert.equal(qs.length, Object.keys(answers).length);
+  for (const question of qs) {
+    const correct = question.options.filter((option) => option.correct);
+    assert.equal(correct.length, 1, question.id);
+    assert.equal(correct[0].text.vi, answers[question.id], question.id);
+  }
+});
