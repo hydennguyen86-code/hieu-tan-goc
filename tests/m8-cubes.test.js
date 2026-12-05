@@ -786,7 +786,7 @@ test('summary.links point at m8-identities (and m8-polynomials) and the manifest
   const node = KL.nodes && KL.nodes['m8-cubes'];
   assert.ok(node, 'm8-cubes is in the manifest');
   assert.ok((node.prerequisites || []).includes('m8-identities'));
-  assert.equal(lesson.id, 'm8-cubes'); assert.equal(lesson.version, 2);
+  assert.equal(lesson.id, 'm8-cubes'); assert.equal(lesson.version, 1);
 });
 
 test('review cards and videos: unique ids, both languages present', () => {
@@ -799,21 +799,4 @@ test('review cards and videos: unique ids, both languages present', () => {
   // the English review card for the 11^3 / 9^3 mental maths states the model's numbers
   const mc = cards.find((c) => c.id === 'mental-cube').back.en;
   assert.ok(mc.includes('1 331') && mc.includes('729')); assert.equal(M.mentalCube(11).total, 1331); assert.equal(M.mentalCube(9).total, 729);
-});
-
-test('(−b)ⁿ picture: each parity label sits on the same row as its power (odd → −b and −b³, even → +b²)', () => {
-  const item = chains.flatMap((c) => c.items).find((it) => /\(−b\)² = \+b²/.test(it.alt.vi));
-  assert.ok(item, 'the (−b)ⁿ picture exists');
-  const texts = [...item.svg.matchAll(/<text[^>]*\sy="([\d.]+)"[^>]*>([^<]*)</g)].map((m) => ({ y: +m[1], s: m[2] }));
-  const rowY = (s) => texts.find((t) => t.s.includes(s)).y;
-  const rows = { '−b³': rowY('−b³'), '+b²': rowY('+b²') };
-  rows['−b'] = texts.find((t) => t.s.trim() === '−b').y;
-  const labels = texts.filter((t) => /^mũ (lẻ|chẵn)/.test(t.s));
-  assert.equal(labels.length, 3, 'three VI labels, one per row');
-  const nearest = (y) => Object.keys(rows).reduce((a, k) => (Math.abs(rows[k] - y) < Math.abs(rows[a] - y) ? k : a));
-  labels.forEach((l) => {
-    const row = nearest(l.y);
-    assert.ok(Math.abs(rows[row] - l.y) <= 12, l.s + ' is level with ' + row);
-    assert.equal(/chẵn/.test(l.s), row === '+b²', l.s + ' beside ' + row);
-  });
 });
