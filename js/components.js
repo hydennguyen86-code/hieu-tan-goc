@@ -240,7 +240,7 @@
       var entry = null;
       if (track) {
         G.noteAnswer(prof, ok);
-        if (!ok) entry = G.logMistake(prof, { lesson: track.lessonId, step: track.step, q: q.id, opt: optIdx, type: q.type });
+        if (!ok) entry = G.logMistake(prof, { lesson: track.lessonId, step: track.step, q: q.id, opt: optIdx, type: q.type, variant: variant });   // variant: which wording was on screen
       }
       report();
       if (!ok) showStuck();

@@ -75,8 +75,8 @@
 
   function groupItem(p, g, withActions) {
     var hit = G.findQuestion(g.lesson, g.q);
-    var picked = hit.q && hit.q.options ? Object.keys(g.opts).filter(function (i) { return hit.q.options[i]; }).map(function (i) {
-      return h('div.mist-picked', null, [bi(t('youPicked'), 'span'), doc.createTextNode(' '), bi(hit.q.options[i].text, 'span'), doc.createTextNode(' (' + g.opts[i] + '×)')]);
+    var picked = hit.q && hit.q.options ? Object.keys(g.opts).filter(function (i) { return G.optionOf(hit.q, i); }).map(function (i) {
+      return h('div.mist-picked', null, [bi(t('youPicked'), 'span'), doc.createTextNode(' '), bi(G.optionOf(hit.q, i).text, 'span'), doc.createTextNode(' (' + g.opts[i] + '×)')]);
     }) : [];
     return h('div.mist-item' + (g.open ? '.mist-item-open' : '.mist-item-fixed'), { 'data-mistake': g.lesson + ':' + g.q }, [
       h('div.lesson-meta', null, [bi(t('timesWrong', { n: g.count }), 'span', 'chip st-needs-work'), bi(t('step_' + g.step), 'span', 'chip chip-plain'),
@@ -170,7 +170,7 @@
       return { grade: p.grade, effort: sm, skills: rd, mistakes: G.groups(p).slice(0, 40).map(function (g) {
         var hit = G.findQuestion(g.lesson, g.q);
         return { lesson: g.lesson, lessonTitle: KL.sourceNode(g.lesson).title.vi, step: g.step, question: g.q, prompt: promptOf(hit).vi, timesWrong: g.count, notFixed: g.open, blindClicks: g.fast, last: g.last,
-          wrongChoices: hit.q && hit.q.options ? Object.keys(g.opts).filter(function (i) { return hit.q.options[i]; }).map(function (i) { return { text: hit.q.options[i].text.vi, times: g.opts[i] }; }) : [] };
+          wrongChoices: hit.q && hit.q.options ? Object.keys(g.opts).filter(function (i) { return G.optionOf(hit.q, i); }).map(function (i) { return { text: G.optionOf(hit.q, i).text.vi, times: g.opts[i] }; }) : [] };
       }) };
     }) };
   };
