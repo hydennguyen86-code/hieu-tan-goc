@@ -17,7 +17,7 @@ async function check(cond, msg) { if (!cond) throw new Error(msg); }
     await page.click('[data-act="new-learner"]');
     await page.waitForSelector('[data-view="profile-create"]');
     const grades = await page.$$eval('#learner-grade option', (os) => os.map((o) => o.value).filter(Boolean));
-    await check(grades.join(',') === '3,4,5,6,7,8,9', 'grade choices: ' + grades);
+    await check(grades.join(',') === '1,2,3,4,5,6,7,8,9', 'grade choices: ' + grades);
     await page.fill('#learner-name', 'Be Thu Lop 4');
     await page.selectOption('#learner-grade', '4');
     await page.click('[data-view="profile-create"] button[type="submit"]');
@@ -71,17 +71,17 @@ async function check(cond, msg) { if (!cond) throw new Error(msg); }
   {   // a grade without lessons yet: marked "coming soon" in the form, and home says lessons are on the way (not "you finished everything")
     const { browser, page, errors } = await L.open();
     await page.click('[data-act="new-learner"]');
-    const label = await page.$eval('#learner-grade option[value="5"]', (o) => o.textContent);
+    const label = await page.$eval('#learner-grade option[value="2"]', (o) => o.textContent);
     await check(/\(sắp có\)/.test(label) && !/sắp có/.test(await page.$eval('#learner-grade option[value="4"]', (o) => o.textContent)), 'grade labels: ' + label);
-    await page.fill('#learner-name', 'Be Thu Lop 5');
-    await page.selectOption('#learner-grade', '5');
+    await page.fill('#learner-name', 'Be Thu Lop 2');
+    await page.selectOption('#learner-grade', '2');
     await page.click('[data-view="profile-create"] button[type="submit"]');
     await page.waitForSelector('.home');
     const text = await page.textContent('.home');
-    await check(/đang được soạn bài/.test(text) && !/học hết các bài/.test(text), 'grade 5 home message');
+    await check(/đang được soạn bài/.test(text) && !/học hết các bài/.test(text), 'grade 2 home message');
     await check(!errors.length, 'errors: ' + errors.join(' | '));
     await browser.close();
-    console.log('grade 5: coming soon');
+    console.log('grade 2 (no lessons yet): coming soon');
   }
   console.log('grade4 e2e OK');
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -1,0 +1,230 @@
+/* Grades 1–2 end to end (docs/LOP1-LOP2.md): create a grade-1 learner, open each sample lesson from its subject page,
+ * walk all 7 steps by tapping only (no typing), and check the progress is saved and survives a reload.
+ * Speech runs on a FAKE engine (window.speechSynthesis replaced before the app loads), one run per situation:
+ *   sound   - a Vietnamese voice; "Listen again" and the auto-read after a tap must speak Vietnamese without symbols
+ *   muted   - the child turns the sound off on the first screen: nothing more is spoken, the lesson still works
+ *   novoice - the device has only an English voice: a plain note, the speak button is disabled, the lesson still works
+ *   noengine- the browser has no speechSynthesis at all
+ *   error   - every utterance fails: a note says the sound is broken, the lesson still works
+ *   hang    - the engine never says "end" (seen on Safari): the app gives up by itself, the lesson still works
+ * Real voices (Linh on macOS) are checked by tests/e2e/early-real-voice.js.
+ *   node tests/e2e/early.js                 (Chromium)    BROWSER=webkit node tests/e2e/early.js
+ *   MODES=sound,muted node tests/e2e/early.js     SHOTS=<dir> to keep screenshots
+ */
+'use strict';
+const assert = require('assert');
+const path = require('path');
+const L = require('./lib');
+
+const LESSONS = [{ id: 'm1-numbers-10', course: 'toan1' }, { id: 's1-senses', course: 'tnxh1' }];
+const MODES = (process.env.MODES || 'sound,muted,novoice,noengine,error,hang').split(',');
+const VIEW = { phone: { width: 390, height: 844 }, ipad: { width: 820, height: 1180 }, desktop: { width: 1280, height: 800 } };
+
+function fakeSpeech(mode) {
+  window.__TTS = { log: [], mode: mode };
+  window.__KL_SPEECH_TIMEOUT_SCALE = 0.02;   // "hang": give up quickly instead of after a real voice's few seconds
+  if (mode === 'noengine') { try { Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true }); } catch (e) { /* ignore */ } return; }
+  const voices = mode === 'novoice'
+    ? [{ name: 'Samantha', lang: 'en-US', localService: true, default: true }]
+    : [{ name: 'Linh', lang: 'vi-VN', localService: true, default: false }, { name: 'Samantha', lang: 'en-US', localService: true, default: true }];
+  const fake = {
+    getVoices() { return voices; },
+    speak(u) {
+      if (String(u.text).trim()) window.__TTS.log.push({ text: u.text, lang: u.lang, voice: u.voice && u.voice.name });
+      if (mode === 'hang') return;
+      setTimeout(() => { if (mode === 'error') { if (u.onerror) u.onerror({ error: 'synthesis-failed' }); } else if (u.onend) u.onend({}); }, 15);
+    },
+    cancel() {}, pause() {}, resume() {}, addEventListener() {}
+  };
+  Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
+  window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+}
+
+async function spoken(page) { return page.evaluate(() => (window.__TTS ? window.__TTS.log.map((x) => x.text) : [])); }
+
+async function createGrade1(page) {
+  await page.click('[data-act="new-learner"]');
+  await page.fill('#learner-name', 'Bin');
+  await page.selectOption('#learner-grade', '1');
+  await page.click('form[data-view="profile-create"] button[type="submit"]');
+  await page.waitForSelector('.home');
+  assert.equal(await page.getAttribute('html', 'data-grade'), '1');
+  assert.equal(await page.getAttribute('html', 'data-lang'), 'vi', 'grade 1 starts in Vietnamese only');
+}
+
+/** One mcq with two big picture buttons; wrongFirst: a wrong tap, the read-aloud analysis, "Try again", then the right one. */
+async function answerEarly(page, box, q, wrongFirst) {
+  const right = q.options.findIndex((o) => o.correct);
+  assert.equal(q.options.length, 2, q.id + ' grade 1 has two answers');
+  assert.equal(await box.locator('.opt.opt-big').count(), 2, q.id + ' shows two big buttons');
+  assert.equal(await box.locator('input, textarea').count(), 0, q.id + ' asks for no typing');
+  if (wrongFirst) {
+    for (let i = 0; i < 6 && !(await box.locator('[data-analysis]').count()); i++) {   // a too-quick tap is not marked: tap again, like a child
+      await page.waitForTimeout(60);
+      await box.locator('.opt[data-opt="' + (1 - right) + '"]').click();
+    }
+    await box.locator('[data-analysis]').waitFor();
+    assert.equal(await box.locator('[data-gate]').count(), 0, 'grade 1 has no written gate');
+    await box.locator('[data-act="retry"]').click({ timeout: 8000 });
+  }
+  for (let i = 0; i < 6; i++) {
+    await page.waitForTimeout(40);
+    await box.locator('.opt[data-opt="' + right + '"]').click();
+    if ((await box.getAttribute('data-done')) === '1') return;
+  }
+  throw new Error(q.id + ' never accepted the right answer');
+}
+
+async function explore(page, id) {
+  if (id === 'm1-numbers-10') {
+    await page.click('[data-role="view-count"]');
+    const n = await page.locator('[data-role="tc-board"] .tc-apple').count();
+    for (let i = 0; i < n; i++) await page.click('[data-role="tc-board"] [data-apple="' + i + '"]');
+    await page.click('[data-role="tc-board"] [data-apple="0"]');   // counted twice: the widget says so, the count stays
+    await page.click('[data-role="shuffle"]');
+    for (let i = 0; i < n; i++) await page.click('[data-role="tc-board"] [data-apple="' + i + '"]');
+    await page.click('[data-role="view-frame"]');
+    for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-plus"]')) await page.click('[data-role="frame-plus"]');
+    for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-minus"]')) await page.click('[data-role="frame-minus"]');
+  } else {
+    await page.click('[data-role="view-room"]');
+    await page.click('[data-role="light"]');
+    assert.equal(await page.getAttribute('[data-role="dr-room"]', 'data-seen'), '', 'light off: nothing can be seen');
+    await page.click('[data-role="torch"]');
+    await page.click('[data-role="aim-right"]');
+    assert.equal(await page.getAttribute('[data-role="dr-room"]', 'data-seen'), 'ball');
+    await page.click('[data-role="view-drum"]');
+    await page.click('[data-role="hit-soft"]');
+    await page.click('[data-role="hit-strong"]');
+  }
+  const tasks = await page.locator('[data-task]').count();
+  for (let i = 0; i < tasks; i++) assert.ok(await page.locator('[data-task]').nth(i).isChecked(), id + ': every explore task ticks itself from the widget');
+}
+
+async function runEarly(page, id, mode, shots) {
+  const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
+  const shot = async (name) => { if (shots) await L.shot(page, shots + '-' + name); };
+
+  await L.waitStep(page, 'hook');
+  await page.locator('[data-role="speak-bar"]').waitFor();
+  const note = page.locator('[data-role="speak-note"]');
+  if (mode === 'muted') {   // the switch is remembered per learner: the second lesson starts muted already
+    if ((await note.getAttribute('data-state')) !== 'muted') await page.click('[data-act="sound-toggle"]');
+    await page.evaluate(() => { if (window.__TTS.mark == null) window.__TTS.mark = window.__TTS.log.length; });   // read before the tap on "Sound off" is fine
+    assert.equal(await note.getAttribute('data-state'), 'muted');
+  }
+  if (mode === 'novoice') { assert.equal(await note.getAttribute('data-state'), 'no-voice'); assert.ok(await page.isDisabled('[data-act="speak-again"]'), 'no voice: the big speak button is off'); }
+  if (mode === 'noengine') assert.equal(await note.getAttribute('data-state'), 'no-engine');
+  const before = (await spoken(page)).length;
+  if (mode === 'sound' || mode === 'error' || mode === 'hang') await page.click('[data-act="speak-again"]');
+  if (mode === 'sound') {
+    // sentences are read one after another: wait until the question itself has been read after the tap
+    await page.waitForFunction((a) => window.__TTS.log.slice(a.n).some((x) => x.text.indexOf(a.q) >= 0), { n: before, q: lesson.steps.hook.prompt.vi.slice(0, 12) }, { timeout: 5000 });
+    const log = await page.evaluate(() => window.__TTS.log);
+    assert.ok(log.every((x) => x.lang === 'vi-VN' && x.voice === 'Linh'), 'Vietnamese voice is used');
+  }
+  if (mode === 'error') await page.waitForSelector('[data-role="speak-note"][data-state="error"]');
+  await shot('hook');
+  await page.click('.step-body[data-step="hook"] .opt[data-opt="' + (lesson.steps.hook.answer || 0) + '"]');
+  await L.next(page);
+
+  await L.waitStep(page, 'explore');
+  if (mode === 'sound') await page.waitForFunction((t) => window.__TTS.log.some((x) => x.text.indexOf(t) >= 0), lesson.steps.explore.intro.vi.slice(0, 10), { timeout: 5000 });   // a new screen reads itself after the tap on Next
+  await explore(page, id);
+  await shot('explore');
+  await L.next(page);
+
+  await L.waitStep(page, 'why');
+  let wrongDone = false;
+  for (let guard = 0; guard < 60; guard++) {
+    const more = page.locator('[data-act="chain-next"]:visible');
+    if (await more.count()) { await more.first().click(); continue; }
+    const qid = await page.evaluate(() => { const el = [...document.querySelectorAll('.step-body .question[data-done="0"]')].find((e) => e.offsetParent !== null); return el ? el.getAttribute('data-qid') : null; });
+    if (qid) {
+      const q = lesson.steps.why.blocks.find((b) => b.type === 'check' && b.question.id === qid).question;
+      await answerEarly(page, page.locator('.step-body .question[data-qid="' + qid + '"]'), q, !wrongDone);
+      wrongDone = true;
+      continue;
+    }
+    break;
+  }
+  await shot('why');
+  await L.next(page);
+  await L.waitStep(page, 'summary');
+  if (await page.locator('.terms-fold, .terms').count()) throw new Error('grade 1 hides the word table');
+  await shot('summary');
+  await L.next(page);
+
+  for (const step of ['practice', 'apply']) {
+    await L.waitStep(page, step);
+    const qs = lesson.steps[step].questions;
+    for (let i = 0; i < qs.length; i++) {
+      const wrap = page.locator('.q-wrap[data-q-index="' + i + '"]');
+      assert.ok(await wrap.isVisible(), step + ' question ' + (i + 1) + ' is on screen');
+      assert.equal(await page.locator('.step-body .q-wrap:visible').count(), 1, 'one question per screen');
+      await answerEarly(page, wrap.locator('.question'), qs[i], step === 'practice' && i === 0);
+      if (i === 0) await shot(step);
+      if (i < qs.length - 1) await wrap.locator('[data-act="q-next"]').click();
+    }
+    await L.next(page);
+  }
+
+  await L.waitStep(page, 'review');
+  for (let i = 0; i < lesson.steps.review.cards.length; i++) {
+    await page.click('.review-stage [data-act="flip"]');
+    assert.equal(await page.locator('.review-stage [data-rate]').count(), 2, 'two big rating buttons');
+    if (i === 0) await shot('review');
+    await page.click('.review-stage [data-rate="good"]');
+  }
+  await page.waitForSelector('[data-cards-done="1"]');
+  await L.next(page);
+  await page.waitForSelector('[data-view="lesson-done"]');
+  await shot('done');
+  return lesson;
+}
+
+async function main() {
+  const shotsDir = process.env.SHOTS || '';
+  const results = [];
+  for (const mode of MODES) {
+    for (const view of (mode === 'sound' ? ['phone', 'ipad', 'desktop'] : ['phone'])) {
+      const { browser, context, page, errors } = await L.open({ context: { viewport: VIEW[view] } });
+      await context.addInitScript(fakeSpeech, mode);
+      await page.reload(); await page.waitForSelector('html[data-ready="1"]');
+      try {
+        await createGrade1(page);
+        for (const { id, course } of LESSONS) {
+          await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/home');
+          await page.click('[data-subject-tab="' + course + '"]');
+          await page.click('.course-page a.lesson-card[data-lesson="' + id + '"]');
+          await runEarly(page, id, mode, shotsDir && view !== 'desktop' ? path.join(shotsDir, view + '-' + mode + '-' + id) : '');
+          await L.assertNoHScroll(page, id + ' ' + mode + ' ' + view);
+          const saved = await page.evaluate((x) => { const s = JSON.parse(localStorage.getItem('kl.v1')); const p = Object.values(s.profiles).find((q) => q.name === 'Bin'); return p.lessons[x]; }, id);
+          assert.equal(saved.status, 'done', id + ' saved as done'); assert.ok(saved.passed, id + ' passed');
+        }
+        if (mode === 'muted') {
+          const n = await page.evaluate(() => window.__TTS.log.length - window.__TTS.mark);
+          assert.equal(n, 0, 'muted: nothing was spoken after "Sound off" (' + n + ')');
+        }
+        if (mode === 'sound') {
+          const said = await spoken(page);
+          assert.ok(said.length > 20, 'many screens were read aloud');
+          const bad = said.filter((s) => /[=<>+*_]/.test(s));
+          assert.deepEqual(bad, [], 'spoken text has no symbols');
+        }
+        await page.reload(); await page.waitForSelector('html[data-ready="1"]');
+        const after = await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('kl.v1')); const p = Object.values(s.profiles).find((q) => q.name === 'Bin'); return ['m1-numbers-10', 's1-senses'].map((x) => p.lessons[x] && p.lessons[x].passed); });
+        assert.deepEqual(after, [true, true], 'progress survives a reload');
+        if (errors.length) throw new Error(errors.join('\n'));
+        results.push(mode + '/' + view + ': ok');
+      } catch (e) {
+        results.push(mode + '/' + view + ': FAIL ' + e.message);
+        if (shotsDir) await page.screenshot({ path: path.join(shotsDir, 'fail-' + mode + '-' + view + '.png'), fullPage: true });
+      } finally { await browser.close(); }
+    }
+  }
+  console.log((process.env.BROWSER || 'chromium') + '\n' + results.join('\n'));
+  if (results.some((r) => r.indexOf('FAIL') >= 0)) process.exit(1);
+}
+module.exports = { runEarly, createGrade1, answerEarly };
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

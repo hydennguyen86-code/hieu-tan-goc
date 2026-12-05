@@ -119,9 +119,17 @@ function placesOf(id) {
   const { KL } = load({ lessons: [id] });
   const lesson = KL.lessons[id];
   if (!lesson) throw new Error('unknown lesson ' + id);
-  const young = KL.nodes[id].grade <= 5;
-  const L = young ? { chain: 14, text: 20, callout: 32, check: 22, keyPoint: 8 } : { chain: 24, text: 40, callout: 45, check: 35, keyPoint: 14 };
+  const grade = KL.nodes[id].grade, young = grade <= 5;
+  // grades 1–2: docs/LOP1-LOP2.md §2.1 (also checked by tests/visual-first.test.js)
+  const EARLY = { 1: { chain: 8, text: 12, callout: 20, check: 12, keyPoint: 5, prompt: 12, option: 4, feedback: 20 },
+    2: { chain: 10, text: 15, callout: 24, check: 15, keyPoint: 6, prompt: 15, option: 6, feedback: 25 } };
+  const L = EARLY[grade] || (young ? { chain: 14, text: 20, callout: 32, check: 22, keyPoint: 8 } : { chain: 24, text: 40, callout: 45, check: 35, keyPoint: 14 });
   function limitFor(p, parent) {
+    if (EARLY[grade]) {
+      if (/^steps\.(hook|practice\.questions\[\d+\]|apply\.questions\[\d+\])\.prompt$/.test(p)) return L.prompt;
+      if (/options\[\d+\]\.text$/.test(p)) return L.option;
+      if (/(options\[\d+\]\.feedback|\.explain)$/.test(p)) return L.feedback;
+    }
     if (/^steps\.why\.blocks\[\d+\]\.items\[\d+\]\.text$/.test(p)) return L.chain;
     if (/^steps\.why\.blocks\[\d+\]\.text$/.test(p)) return parent && parent.type === 'callout' ? L.callout : L.text;
     if (/^steps\.why\.blocks\[\d+\]\.question\.prompt$/.test(p)) return L.check;

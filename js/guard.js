@@ -52,6 +52,9 @@
       return Math.round(clamp(chars * config.fastMsPerChar, config.fastMin, config.fastMax) * config.timeScale);
     },
 
+    /** Grades 1–2 hear the question instead of reading it: only the fixed minimum counts as a blind click. */
+    fastThresholdEarly: function () { return Math.round(config.fastMin * config.timeScale); },
+
     /** Gate for a wrong mcq choice: "why was YOUR choice wrong?" Built from the feedback the lesson already has.
      *  Authors may override per option with option.gate = { prompt: Bi, options: [{ text: Bi, correct? }] }.
      *  The correct option's feedback is never used (it would give the answer away). */

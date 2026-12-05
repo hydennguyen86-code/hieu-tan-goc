@@ -118,7 +118,7 @@
     var name = h('input.text-input', { id: 'family-new-name', maxlength: 24, required: true });
     var grade = h('select.text-input', { id: 'family-new-grade', required: true }, [
       h('option', { value: '', text: plain(t('learnerChooseGrade')) })
-    ].concat(KL.GRADES.map(function (g) {   // every grade 3 to 9; grades without lessons yet are marked "coming soon"
+    ].concat(KL.GRADES.map(function (g) {   // every grade 1 to 9; grades without lessons yet are marked "coming soon"
       var soon = KL.graph.forGrade(g).length ? '' : ' (' + plain(t('gradeSoonTag')) + ')';
       return h('option', { value: String(g), text: plain(t('grade', { n: g })) + soon });
     })));

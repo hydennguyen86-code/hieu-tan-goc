@@ -280,6 +280,25 @@
     if (KL.store.recovered) page.appendChild(h('div.fb.fb-no', { 'data-recovered': '1' }, [bi(t('recoveredWarn')), ui.button(t('save'), { kind: 'small', onClick: function () { KL.store.ackRecovered(); rerender(); } })]));
     function rerender() { ui.clear(main); views.parent(main); if (KL.app) KL.app.refreshHeader(); }
 
+    // Read-aloud check (grades 1–2): which Vietnamese voice this device has, a test button, how to add one.
+    if (KL.speak && KL.store.profiles().some(function (p) { return KL.isEarly(p.grade); })) page.appendChild(voiceCard());
+    function voiceCard() {
+      var line = h('p', { 'data-role': 'voice-status' }), result = h('p.muted.small', { 'data-role': 'voice-result', 'aria-live': 'polite' });
+      function draw() {
+        ui.clear(line);
+        var name = KL.speak.voiceName('vi');
+        line.appendChild(bi(!KL.speak.supported() ? t('voiceNoEngine') : name ? t('voiceOk', { name: name }) : t('voiceNone')));
+        line.setAttribute('data-voice', name || '');
+      }
+      draw();
+      var off = KL.speak.onChange(function () { if (line.isConnected) draw(); else off(); });
+      return h('section.card', { 'data-view': 'parent-voice' }, [h('div.card-head', null, bi(t('voiceTitle'), 'h2')), line,
+        h('div.row', null, ui.button(t('voiceTest'), { kind: 'primary', icon: 'sound', act: 'voice-test', onClick: function () {
+          ui.clear(result);
+          KL.speak.say(t('voiceSample'), { lang: 'vi', force: true, onend: function (r) { ui.clear(result).appendChild(bi(t('voiceTestDone', { r: r }))); } });
+        } })), result, bi(t('voiceHelp'), 'p', 'muted small')]);
+    }
+
     KL.store.profiles().forEach(function (p) {
       var ids = KL.graph.forGrade(p.grade);
       var passed = ids.filter(function (id) { return KL.mastery.isPassed(p, id); }).length;

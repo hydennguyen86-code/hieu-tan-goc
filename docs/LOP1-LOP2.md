@@ -626,3 +626,41 @@ Test phải xanh: `npm test`, `python3 tests/family_test.py`, `tests/e2e/family.
 - Readium, "SpeechSynthesis in browsers and OSes": https://readium.org/speech/docs/WebSpeech.html
 - WebKit Bugzilla 223473 (iOS cần cú chạm để `speechSynthesis` phát tiếng): https://bugs.webkit.org/show_bug.cgi?id=223473
 - Chromium blink-dev, "Intent to Remove: speechSynthesis.speak without user activation": https://groups.google.com/a/chromium.org/g/blink-dev/c/WsnBm53M4Pc
+
+---
+
+## 9. Làm thử hai bài mẫu (06/12/2026, chủ đã duyệt thiết kế)
+
+Chủ duyệt: giọng máy tiếng Việt làm chính; chỉ phát sau một cú chạm; có Nghe lại và Tắt tiếng; bé vẫn trả lời được khi tiếng lỗi, bị tắt hay máy thiếu giọng; mặc định tiếng Việt cho lớp 1–2; lớp 1 dùng hai nút trả lời lớn, bỏ bước gõ; mỗi màn một việc chính. Làm thử `m1-numbers-10` và `s1-senses` trước. "Các mùa" là ứng viên TN&XH 2, chờ đối chiếu SGK. Tạm hoãn đổi font và các bài còn lại.
+
+### 9.1 Đã làm trong lõi (dùng chung)
+- `js/kl.js`: lớp 1–9, `KL.isEarly(g)` (g ≤ 2).
+- `js/speak.js` (mới): `KL.speak.say / stop / status / textFor / setMuted / tappedRecently`. Chọn giọng `vi` trên máy (ưu tiên giọng chạy offline), đọc từng câu, tốc độ 0,85 (lớp 1) hoặc 0,95 (lớp 2). Mọi lần đọc đều kết thúc, kể cả khi tắt tiếng, không có giọng, giọng lỗi hay giọng không báo "xong" (tự bỏ sau một thời gian ước tính). Lần chạm đầu tiên đọc một câu rỗng không tiếng (cách iPad cần).
+- `js/lesson-view.js`: lớp 1–2 có thanh "Nghe lại" và "Tắt tiếng / Bật tiếng" ở đầu mỗi bước. Màn mới chỉ tự đọc khi bé vừa chạm (bấm Tiếp tục, bấm bài). Bước 3 hiện từng phần một. Bước 5 và 6 hiện **một câu mỗi màn**, có nút "Câu tiếp". Lớp 1 ẩn bảng "Từ mới".
+- `js/components.js`: đáp án dạng thẻ hình (`{ text, svg, alt }`), nút loa nhỏ cạnh đề và từng đáp án. Lớp 1–2 trả lời sai thì không có cổng chữ "vì sao sai". Lời giải thích được đọc to, nút "Thử lại" hiện khi đã hết thời gian chờ **và** máy đọc xong (tắt tiếng thì chỉ chờ thời gian). Chấm thẻ ôn có hai nút: "Chưa nhớ", "Nhớ rồi".
+- `js/guard.js`: ngưỡng bấm bừa của lớp 1–2 chỉ là mức tối thiểu cố định, vì bé nghe chứ không đọc.
+- `js/store.js`: lớp 1–2 mặc định chế độ VI (vẫn đổi được). Công tắc tiếng nhớ riêng cho từng bé, giữ qua tải lại trang và sao lưu.
+- `js/validate.js`: lớp 1 chỉ có `mcq` đúng 2 đáp án, hook 2 lựa chọn. Lớp 2 cho phép 2–5 đáp án. Hình của đáp án được kiểm như mọi SVG. Trường `say` (lời đọc khác chữ hiện) phải song ngữ.
+- Trang Bố mẹ: mục "Giọng đọc cho lớp 1–2" (tên giọng tiếng Việt của máy, nút "Thử giọng", cách thêm giọng). Chỉ hiện khi có bé lớp 1–2.
+- `css/app.css`: chữ gốc 22 px (điện thoại 20 px), nút cao ≥ 56 px, lưới hai đáp án lớn.
+- `family.py`: lớp 1–9 trong MA-PIN.txt, huy chương `m1-`, `s1-`, `m2-`, `s2-`.
+- `tools/vi-roundtrip.js`: giới hạn số từ lớp 1–2. `tools/render-figures.js`: chụp cả hình của từng đáp án.
+
+### 9.2 Hai bài mẫu
+| Bài | Tên | Widget | Nguồn | Chờ đối chiếu SGK |
+|---|---|---|---|---|
+| `m1-numbers-10` | Đếm đến 10 | Chạm để đếm (mỗi quả một số, chạm lại thì báo "đếm rồi", Xếp lại) và khung mười ô (+1, −1, 0, 10) | Chương trình Toán 1 (GDPT 2018) | Tên bài, số bài, chủ đề "Các số từ 0 đến 10", cách gọi "khung mười ô" |
+| `s1-senses` | Năm giác quan | Phòng tối (tắt đèn, đèn pin soi tìm quả bóng) và cái trống (gõ nhẹ, gõ mạnh, hạt gạo nảy) | Chương trình TN&XH 1, ý từ CK-12 1st Grade 1.3.1, 1.3.2 (CC BY-NC, không chép) | Tên bài, số bài, chủ đề "Con người và sức khoẻ", cách gọi "giác quan" |
+
+Dòng `ref` của hai bài trong manifest ghi "(chờ đối chiếu SGK)", hiện ngay trên đầu bài. Đầu tệp `lesson.js` cũng ghi rõ. Chỉ bỏ nhãn này sau khi đã đối chiếu sách thật.
+
+### 9.3 Cách mở hai bài
+1. Mở app: nhấp đúp `index.html` (chạy qua `file://`), hoặc `python3 serve-learning.py` rồi mở địa chỉ nó in ra.
+2. Trang "Hôm nay ai học nào?": bấm "Tạo hồ sơ người học", đặt tên, chọn **Lớp 1**, bấm "Tạo hồ sơ người học". Ở chế độ gia đình (máy chủ PIN): bấm "Tạo hồ sơ người học", nhập mã PIN của bố mẹ, rồi đặt tên, chọn Lớp 1 và mã PIN cho bé. Hoặc thêm dòng `Tên | 1 | PIN` vào MA-PIN.txt.
+3. Trên thanh môn học bấm **Toán**, chọn "Đếm đến 10". Hoặc bấm **Tự nhiên và Xã hội**, chọn "Năm giác quan".
+4. Bấm vào bài: bước 1 tự đọc. Bấm "Nghe lại" để nghe lần nữa, "Tắt tiếng" để tắt.
+
+### 9.4 Kiểm thử
+- `npm test`; `python3 -m unittest discover -s tests -p '*_test.py'`; `npm run test:e2e`; `node tests/e2e/family.js`; `node tests/e2e/grade4.js` (gồm luồng lớp 3 và lớp 7).
+- `node tests/e2e/early.js` (và `BROWSER=webkit`): bộ đọc giả lập, sáu tình huống (có tiếng, tắt tiếng, thiếu giọng tiếng Việt, không có bộ đọc, lỗi, giọng không báo xong). Mỗi tình huống: tạo bé lớp 1, mở hai bài từ trang môn, đi hết 7 bước chỉ bằng chạm, kiểm lưu tiến độ và tải lại trang.
+- `node tests/e2e/early-real-voice.js`: giọng thật của máy (Mac: Linh), đi hết hai bài, rồi tắt tiếng.

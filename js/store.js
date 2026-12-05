@@ -27,7 +27,7 @@
     (store.roster || DEFAULT_ROSTER).forEach(function (r) { profiles[r.id] = newProfile(r.id, r.name, r.grade, r.avatar || KL.gradeAvatar(r.grade)); });
     return {
       app: 'kid-learning', schema: SCHEMA, createdAt: nowIso(), updatedAt: nowIso(),
-      settings: { lang: 'both', activeProfile: null, langBy: {} }, rivals: {},
+      settings: { lang: 'both', activeProfile: null, langBy: {}, soundBy: {} }, rivals: {},
       profiles: profiles
     };
   }
@@ -46,7 +46,7 @@
     var base = defaultState();
     var out = { app: 'kid-learning', schema: SCHEMA,
       createdAt: data.createdAt || base.createdAt, updatedAt: data.updatedAt || base.updatedAt,
-      settings: { lang: 'both', activeProfile: null, langBy: {} }, profiles: {} };
+      settings: { lang: 'both', activeProfile: null, langBy: {}, soundBy: {} }, profiles: {} };
     var s = data.settings || {};
     if (['vi', 'both', 'en'].indexOf(s.lang) >= 0) out.settings.lang = s.lang;
     if (!data.profiles || typeof data.profiles !== 'object') throw new Error('missing profiles');
@@ -90,6 +90,10 @@
     // Each learner keeps their own language mode (grade 3 starts with Vietnamese only: less to read).
     if (s.langBy && typeof s.langBy === 'object') Object.keys(out.profiles).forEach(function (pid) {
       if (['vi', 'both', 'en'].indexOf(s.langBy[pid]) >= 0) out.settings.langBy[pid] = s.langBy[pid];
+    });
+    // Read-aloud on/off per learner (js/speak.js); only "off" is stored, sound is on by default.
+    if (s.soundBy && typeof s.soundBy === 'object') Object.keys(out.profiles).forEach(function (pid) {
+      if (s.soundBy[pid] === false) out.settings.soundBy[pid] = false;
     });
     out.rivals = {};   // sibling contest codes imported from the other computer (never touches progress)
     if (data.rivals && typeof data.rivals === 'object') Object.keys(out.profiles).forEach(function (pid) { var r = data.rivals[pid]; if (r && typeof r.week === 'string' && typeof r.total === 'number' && r.raw) out.rivals[pid] = r; });
@@ -179,10 +183,25 @@
       if (p) { settings.langBy = settings.langBy || {}; settings.langBy[p.id] = lang; }
       store.save();
     },
-    /** Language mode for a learner: their own last choice, else the device setting (bilingual by default). */
+    /** Language mode for a learner: their own last choice, else the device setting (bilingual by default).
+     *  Grades 1–2 start in Vietnamese only (they cannot read yet; two lines of text are just noise), still switchable. */
     langFor: function (profile) {
       var settings = store.state.settings, own = settings.langBy && profile && settings.langBy[profile.id];
-      return own || settings.lang;
+      if (own) return own;
+      if (profile && KL.isEarly && KL.isEarly(profile.grade)) return 'vi';
+      return settings.lang;
+    },
+    /** Read-aloud switch of a learner (on unless turned off). */
+    soundOn: function (profile) {
+      var by = store.state.settings.soundBy;
+      return !(profile && by && by[profile.id] === false);
+    },
+    setSound: function (profile, on) {
+      if (!profile) return;
+      var settings = store.state.settings;
+      settings.soundBy = settings.soundBy || {};
+      if (on) delete settings.soundBy[profile.id]; else settings.soundBy[profile.id] = false;
+      store.save();
     },
 
     /** Lesson progress record for a profile (created on demand). */

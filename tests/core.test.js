@@ -204,7 +204,7 @@ test('local learner profiles retain class and progress through reload, backup an
   const storage = memoryStorage();
   const { KL } = load({ storage });
   assert.equal(KL.store.createProfile('  ', 3), null);
-  assert.equal(KL.store.createProfile('Minh', 2), null);
+  assert.equal(KL.store.createProfile('Minh', 0), null);
   assert.equal(KL.store.createProfile('Minh', 10), null);
   assert.equal(KL.store.createProfile('Minh', '4'), null);
   const p = KL.store.createProfile('  Minh  ', 3);
@@ -233,10 +233,12 @@ test('local learner profiles retain class and progress through reload, backup an
   assert.equal(fresh.store.profile(p.id), null);
 });
 
-test('grades 3 to 9 are open: primary grades (<= 5) look and read like grade 3, the others like grade 7', () => {
+test('grades 1 to 9 are open: primary grades (<= 5) look and read like grade 3, the others like grade 7', () => {
   const { KL } = load();
-  assert.deepEqual([...KL.GRADES], [3, 4, 5, 6, 7, 8, 9]);
-  [3, 4, 5].forEach((g) => { assert.equal(KL.gradeTone(g), 'p3'); assert.equal(KL.gradeAvatar(g), 'star'); assert.ok(KL.isPrimary(g)); });
+  assert.deepEqual([...KL.GRADES], [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  [1, 2, 3, 4, 5].forEach((g) => { assert.equal(KL.gradeTone(g), 'p3'); assert.equal(KL.gradeAvatar(g), 'star'); assert.ok(KL.isPrimary(g)); });
+  [1, 2].forEach((g) => assert.ok(KL.isEarly(g), 'grade ' + g + ' is an early grade (read-aloud, big buttons)'));
+  [3, 4, 5, 6, 7, 8, 9].forEach((g) => assert.ok(!KL.isEarly(g)));
   [6, 7, 8, 9].forEach((g) => { assert.equal(KL.gradeTone(g), 'p7'); assert.equal(KL.gradeAvatar(g), 'rocket'); assert.ok(!KL.isPrimary(g)); });
   KL.GRADES.forEach((g) => { const p = KL.store.createProfile('Lop ' + g, g); assert.ok(p, 'grade ' + g); assert.equal(p.grade, g); });
   const four = KL.store.createProfile('Tu', 4);
