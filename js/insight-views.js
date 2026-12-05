@@ -142,7 +142,10 @@
             sess[g.q] = { first: r.first, tries: r.tries, done: r.done };
             if (!r.done || counted) { KL.store.save(); return; }
             counted = true; pending--;
-            if (r.first && G.markFixed(p, id, g.q)) fixedNow++;   // only a genuine first try of this session repairs the mistake
+            if (r.first && G.markFixed(p, id, g.q)) {   // only a genuine first try of this session repairs the mistake
+              fixedNow++;
+              if (KL.today) KL.today.noteFixed(p, id, g.q);   // Toán 7 pilot: ask another question of the same skill a few days later
+            }
             KL.store.save(); finished();
           } })]));
       } else {

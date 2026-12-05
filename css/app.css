@@ -86,6 +86,9 @@ html[data-lang="en"] .brand-name > .en { display: inline !important; }
 .home-hello { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; } .home-hello h1 { margin: 0; }
 .home-top { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; }
 .card-review { background: #fffbeb; border-color: #fde68a; }
+.card-today { background: #f5f3ff; border-color: #ddd6fe; margin-bottom: 1rem; }
+.card-today .today-reason { font-size: 1.1rem; font-weight: 700; margin: .25rem 0 .75rem; }
+.today-parent { margin-top: .75rem; } .today-skills { margin: .25rem 0 0; padding-left: 1.1rem; } .today-skills li { margin: .2rem 0; }
 .big-number-line { font-size: 1.25rem; font-weight: 800; }
 .subject-block { margin: 1rem 0; } .lesson-list { display: grid; gap: .6rem; margin-top: .5rem; }
 .lesson-card { display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; border-radius: var(--radius); background: var(--paper); border: 2px solid var(--line); border-left: 8px solid var(--subj); text-decoration: none; color: var(--ink); }

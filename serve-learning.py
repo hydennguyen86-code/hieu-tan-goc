@@ -41,6 +41,7 @@ PROFILE_FIELDS = {
     "unlockAll": bool, "lessons": dict, "cards": dict, "days": dict, "log": list,
     "guard": dict, "mistakes": list, "badges": dict, "pending": dict, "drill": dict,
     "mock": dict,   # monthly mock exams (js/mock-exams.js); must match PROGRESS_FIELDS in js/gold-sync.js
+    "today": dict,  # "Hôm nay học gì?" follow-ups (js/today.js)
 }
 PROGRESS_LIMIT = 1024 * 1024
 
