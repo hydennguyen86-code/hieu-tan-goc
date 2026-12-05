@@ -1,0 +1,209 @@
+/* KHTN 9, Bài 18–19. Compare observable properties and virtual reactions. */
+(function (root) {
+  'use strict';
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var INK = '#1e293b', COPPER = '#b45309', BLUE = '#1d4ed8', GREEN = '#0f766e', RED = '#b91c1c', MUTED = '#475569';
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function label(x, y, vi, en, fill, size) {
+    return T(x, y, vi, en, { fill: fill || INK, size: size || 21, weight: 800 });
+  }
+  function rect(x, y, w, h, fill, stroke) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
+      '" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
+  }
+  function beaker(cx, solution, metal, bubbles) {
+    var x = cx - 64;
+    var s = '<path d="M' + x + ' 87h128v49a12 12 0 0 1-12 12h-104a12 12 0 0 1-12-12z" fill="' + solution + '"/>' +
+      '<path d="M' + x + ' 55v81a12 12 0 0 0 12 12h104a12 12 0 0 0 12-12V55" fill="none" stroke="' + MUTED + '" stroke-width="3"/>' +
+      rect(cx - 16, 123, 32, 13, metal, MUTED);
+    if (bubbles) {
+      [[-4, 115, 4], [10, 100, 5], [-6, 92, 6], [4, 72, 7]].forEach(function (b) {
+        s += '<circle class="hydrogen-bubble" cx="' + (cx + b[0]) + '" cy="' + b[1] + '" r="' + b[2] +
+          '" fill="#fff" stroke="' + BLUE + '" stroke-width="2"/>';
+      });
+    }
+    return s;
+  }
+  var physical = card('<path d="M60 117H156C182 117 192 98 192 83" fill="none" stroke="#475569" stroke-width="27" stroke-linecap="round"/>' +
+    '<path d="M152 117C182 117 192 98 192 83" fill="none" stroke="#d97706" stroke-width="13" stroke-linecap="round"/>' +
+    '<path d="M219 119H339" stroke="#b45309" stroke-width="4"/>' + label(200, 36, 'Lõi đồng', 'Copper core', COPPER) +
+    label(200, 169, 'Dẫn điện', 'Conducts electricity', GREEN), 209);
+  var oxide = card(rect(49, 66, 114, 76, '#fdba74', COPPER) + KL.svg.arrow(179, 104, 219, 104, GREEN) +
+    rect(236, 66, 114, 76, '#334155', INK) + label(106, 113, 'Cu', 'Cu', COPPER) +
+    label(293, 113, 'CuO', 'CuO', '#ffffff') + label(200, 181, '2Cu + O₂ → 2CuO', '2Cu + O₂ → 2CuO', INK), 211);
+  var acid = card(beaker(105, '#eff6ff', '#94a3b8', true) + beaker(295, '#eff6ff', '#b45309', false) +
+    label(105, 38, 'Zn + HCl', 'Zn + HCl', BLUE) + label(295, 38, 'Cu + HCl', 'Cu + HCl', COPPER) +
+    label(105, 181, 'Có H₂', 'H₂ forms', BLUE) + label(295, 181, 'Yên', 'No reaction', MUTED), 221);
+  var displacement = card(beaker(105, '#bfdbfe', '#94a3b8', false) + beaker(295, '#dcfce7', '#b45309', false) +
+    KL.svg.arrow(171, 106, 226, 106, GREEN) + label(105, 38, 'Fe + CuSO₄', 'Fe + CuSO₄', BLUE) +
+    label(295, 38, 'FeSO₄ + Cu', 'FeSO₄ + Cu', GREEN) + label(200, 180, 'Đồng bám trên sắt', 'Copper coats the iron', COPPER), 221);
+
+  var series = card((function () {
+    var symbols = ['K', 'Na', 'Ca', 'Mg', 'Al', 'Zn', 'Fe', 'Pb', 'H', 'Cu', 'Ag', 'Au'];
+    var s = label(200, 31, 'Dãy hoạt động hoá học', 'Metal activity series', GREEN);
+    symbols.forEach(function (symbol, index) {
+      var x = 16 + (index % 6) * 62;
+      var y = index < 6 ? 80 : 160;
+      var fill = symbol === 'H' ? '#fef3c7' : index < 8 ? '#dbeafe' : '#f1f5f9';
+      var ink = symbol === 'H' ? COPPER : index < 8 ? BLUE : MUTED;
+      s += '<g data-series="' + symbol + '">' + rect(x, y, 56, 44, fill, ink) +
+        label(x + 28, y + 29, symbol, symbol, ink, 20) + '</g>';
+    });
+    return s + KL.svg.arrow(22, 138, 375, 138, GREEN) + KL.svg.arrow(22, 220, 375, 220, GREEN) +
+      label(200, 253, 'Hoạt động giảm dần', 'Activity decreases', GREEN, 18) +
+      rect(10, 295, 119, 92, '#f1f5f9', MUTED) + label(69, 325, 'Oxygen', 'Oxygen', MUTED, 17) +
+      label(69, 352, 'Cu → CuO', 'Cu → CuO', MUTED, 16) +
+      rect(141, 295, 119, 92, '#eff6ff', BLUE) + label(200, 325, 'HCl', 'HCl', BLUE, 17) +
+      label(200, 352, 'Zn → H₂', 'Zn → H₂', BLUE, 16) +
+      rect(272, 295, 119, 92, '#ecfdf5', GREEN) + label(332, 325, 'Muối', 'Salt', GREEN, 17) +
+      label(332, 362, 'Fe đẩy Cu', 'Fe displaces Cu', GREEN, 15);
+  })(), 405);
+
+  var figPhysical = { svg: physical, alt: q('Một đoạn dây có vỏ bọc và lõi đồng lộ ra trong hình cắt.', 'A cutaway of a wire shows the insulation and the copper core.'),
+    text: q('Đồng dẫn điện. Kim loại thường dẫn nhiệt, dễ dát mỏng hoặc kéo sợi và có ánh kim.',
+      'Copper conducts electricity. Metals generally conduct heat, can be shaped or drawn into wire, and have a metallic shine.') };
+  var figOxide = { svg: oxide, alt: q('Tấm đồng màu cam chuyển thành lớp copper(II) oxide sẫm màu. Phương trình 2Cu + O₂ → 2CuO.',
+    'An orange copper plate develops a dark copper(II) oxide coating. Equation: 2Cu + O₂ → 2CuO.'),
+    text: q('Nhiều kim loại phản ứng với oxygen tạo oxide. Khi đun nóng trong oxygen, đồng tạo CuO.',
+      'Many metals react with oxygen to form oxides. When heated in oxygen, copper forms CuO.') };
+  var figAcid = { svg: acid, alt: q('Cốc Zn trong HCl có bọt H₂. Cốc Cu trong HCl không có bọt.',
+    'The Zn beaker in HCl has H₂ bubbles. The Cu beaker in HCl has no bubbles.'),
+    text: q('Zn đứng trước H nên giải phóng H₂ trong HCl loãng. Cu đứng sau H.',
+      'Zn is before H, so it releases H₂ in dilute HCl. Cu is after H.') };
+  var figSalt = { svg: displacement, alt: q('Sắt trong dung dịch CuSO₄ màu xanh. Sau phản ứng, đồng nâu đỏ bám vào sắt.',
+    'Iron sits in blue CuSO₄ solution. After reaction, reddish-brown copper coats the iron.'),
+    text: q('Fe hoạt động mạnh hơn Cu. Fe đẩy Cu ra khỏi dung dịch copper(II) sulfate.',
+      'Fe is more reactive than Cu. Fe displaces Cu from copper(II) sulfate solution.') };
+
+  function mc(id, kind, prompt, correct, distractors, explain) {
+    return {
+      id: id, type: 'mcq', kind: kind, prompt: prompt, explain: explain,
+      options: [{ text: correct, correct: true, feedback: explain }].concat(distractors.map(function (option) {
+        return { text: option[0], feedback: option[1] };
+      }))
+    };
+  }
+
+  KL.registerLesson({
+    id: 'c9-metals', version: 1, minutes: 25,
+    summary: q('Vì sao sắt đẩy được đồng ra khỏi dung dịch muối đồng? Dãy hoạt động hoá học giúp con dự đoán.',
+      'Why can iron displace copper from a copper salt solution? Use the activity series to predict it.'),
+    terms: [q('ánh kim', 'metallic lustre'), q('tính dẻo', 'malleability'), q('oxide kim loại', 'metal oxide'),
+      q('dãy hoạt động hoá học', 'metal activity series'), q('phản ứng thế', 'displacement reaction')],
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Tính chất và dãy hoạt động của kim loại', 'Metals and the activity series in Vietnamese'),
+        url: 'https://www.youtube.com/results?search_query=KHTN+9+tinh+chat+kim+loai+day+hoat+dong+hoa+hoc' },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Kim loại đẩy nhau khỏi dung dịch muối', 'Metal displacement from salt solutions'),
+        url: 'https://www.youtube.com/results?search_query=metal+reactivity+series+iron+copper+displacement' }
+    ],
+    steps: {
+      hook: {
+        scenario: q('Một chiếc đinh sắt nằm trong dung dịch muối đồng màu xanh. Con đoán mặt đinh sẽ thay đổi thế nào?',
+          'An iron nail sits in a blue copper salt solution. What change do you predict on its surface?'),
+        prompt: q('Chất gì có thể bám trên đinh?', 'What might coat the nail?'),
+        options: [{ text: q('Đồng', 'Copper') }, { text: q('Sắt mới', 'More iron') }, { text: q('Không có lớp mới', 'No new coating') }],
+        answer: 0,
+        reveal: q('Fe đẩy Cu ra khỏi dung dịch. Đồng tạo thành lớp màu nâu đỏ trên đinh.', 'Fe displaces Cu from the solution. Copper forms a reddish-brown layer on the nail.')
+      },
+      explore: {
+        intro: q('Con chọn từng cặp chất và quan sát cốc mô phỏng. So sánh hai kết quả trong mỗi nhóm.',
+          'Choose each pair and look at the virtual beaker. Compare the two results in each group.'),
+        widget: 'c9-metals/metal-lab',
+        tasks: [
+          { id: 'zinc-acid', auto: true, text: q('Chọn Zn + HCl. Mô hình có bọt khí không?', 'Choose Zn + HCl. Does the model show bubbles?') },
+          { id: 'copper-acid', auto: true, text: q('Chọn Cu + HCl. Kết quả có giống Zn không?', 'Choose Cu + HCl. Is the outcome the same as for Zn?') },
+          { id: 'iron-salt', auto: true, text: q('Chọn Fe + CuSO₄. Chất nào bám trên sắt?', 'Choose Fe + CuSO₄. What coats the iron?') },
+          { id: 'copper-salt', auto: true, text: q('Chọn Cu + FeSO₄. Cu có đẩy Fe ra không?', 'Choose Cu + FeSO₄. Does Cu displace Fe?') }
+        ]
+      },
+      why: {
+        blocks: [
+          { type: 'chain', title: q('Từ dây đồng đến lớp oxide', 'From copper wire to a layer of oxide'), items: [figPhysical, figOxide] },
+          { type: 'chain', title: q('Dựa vào dãy để dự đoán', 'Use the series to predict'), items: [figAcid, figSalt] },
+          { type: 'figure', svg: series, alt: q('Đọc hàng trên rồi hàng dưới từ trái qua phải. Dãy K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.',
+            'Read the top row, then the bottom row, from left to right: K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.') },
+          { type: 'text', text: q('K, Na, Ca phản ứng với nước ở nhiệt độ thường. Trong dung dịch muối, các kim loại này có thể phản ứng với nước. Vì vậy, con cần xét riêng chúng.',
+            'K, Na and Ca react with water at room temperature. They can react with water in salt solutions, so treat them as separate cases.') },
+          { type: 'callout', kind: 'myth', text: q('Dãy này xếp theo mức hoạt động hoá học. Kim loại dẫn điện tốt như Cu vẫn có thể đứng sau Fe.',
+            'The series is ordered by chemical reactivity. Copper conducts electricity well even though it is below iron in the series.') },
+          { type: 'callout', kind: 'myth', text: q('H là mốc so sánh. Kim loại đứng trước H có thể giải phóng H₂ trong HCl loãng. Kim loại đứng sau H như Cu không làm được vậy.',
+            'H is a reference point. Metals before H can release H₂ in dilute HCl. Metals after H, such as Cu, do not.') },
+          { type: 'callout', kind: 'warning', text: q('Chỉ quan sát mô phỏng ở nhà. Thí nghiệm với acid hay nhiệt phải làm cùng bố mẹ hoặc thầy cô. Không thử với lửa hoặc điện lưới.',
+            'Use only the simulation at home. Acid or heat experiments must be done with a parent or teacher. Do not use fire or wall power.') },
+          { type: 'callout', kind: 'model', text: q('Mô phỏng cho thấy có phản ứng hay không. Tốc độ thật còn phụ thuộc nhiệt độ, nồng độ và lớp phủ trên kim loại.',
+            'The model shows whether a reaction happens. The real rate also depends on temperature, concentration and coatings on the metal.') },
+          { type: 'check', question: mc('check-salt', 'explain', q('Fe đứng trước Cu. Khi Fe gặp dung dịch CuSO₄, chất gì bám vào Fe?',
+            'Fe is before Cu. What coats Fe when it meets CuSO₄ solution?'),
+            q('Đồng', 'Copper'), [
+              [q('Kẽm', 'Zinc'), q('Dung dịch ban đầu chứa ion đồng, không chứa kẽm.', 'The starting solution contains copper ions, not zinc ions.')],
+              [q('Bạc', 'Silver'), q('Chỉ các ion đồng có sẵn có thể tạo đồng ở đây.', 'Copper ions already in the solution are what form copper here.')]
+            ], q('Fe đẩy Cu ra. Đồng bám trên sắt.', 'Fe displaces Cu. Copper coats the iron.')) }
+        ]
+      },
+      summary: {
+        figure: { svg: series, alt: q('Dãy hoạt động giảm dần gồm K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au. H là mốc. Ba ô dưới nêu ví dụ với oxygen, HCl và muối đồng.',
+          'Decreasing activity: K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au. H is a reference. Examples below show reactions with oxygen, HCl and a copper salt.') },
+        keyPoints: [
+          { svg: physical, alt: figPhysical.alt, text: q('Đồng dẫn điện và kéo được thành sợi.', 'Copper conducts electricity and can be drawn into wire.') },
+          { svg: oxide, alt: figOxide.alt, text: q('Nhiều kim loại tạo oxide khi phản ứng với oxygen.', 'Many metals form oxides when they react with oxygen.') },
+          { svg: acid, alt: figAcid.alt, text: q('Zn đẩy được hydrogen khỏi HCl loãng.', 'Zn releases hydrogen from dilute HCl.') },
+          { svg: displacement, alt: figSalt.alt, text: q('Fe đẩy Cu ra khỏi dung dịch CuSO₄.', 'Fe displaces Cu from CuSO₄ solution.') }
+        ]
+      },
+      practice: {
+        questions: [
+          mc('p-series', 'explain', q('Trong ba kim loại Fe, Cu, Ag, kim loại nào đứng trước H?', 'Which of Fe, Cu and Ag is before H?'),
+            q('Sắt, Fe', 'Iron, Fe'), [
+              [q('Đồng, Cu', 'Copper, Cu'), q('Cu nằm ngay sau H.', 'Cu is directly after H.')],
+              [q('Bạc, Ag', 'Silver, Ag'), q('Ag đứng sau cả H và Cu.', 'Ag is after both H and Cu.')]
+            ], q('Fe đứng trước H. Cu và Ag đều đứng sau.', 'Fe is before H. Cu and Ag are after it.')),
+          mc('p-mistake', 'find-error', q('Bạn nói Cu dẫn điện tốt nên đẩy được Fe khỏi FeSO₄. Bạn lẫn hai tính chất nào?',
+            'A friend says Cu conducts so well that it displaces Fe from FeSO₄. Which properties did they confuse?'),
+            q('Dẫn điện và hoạt động hoá học', 'Conductivity and chemical reactivity'), [
+              [q('Dẫn nhiệt và khả năng kéo sợi', 'Heat conduction and ductility'), q('Bạn dùng khả năng dẫn điện để đoán một phản ứng.', 'Your friend used electrical conductivity to predict a reaction.')],
+              [q('Ánh kim và tính dẫn nhiệt', 'Lustre and heat conduction'), q('Hai tính chất này không phải căn cứ để dự đoán phản ứng thế.', 'Neither of these properties predicts displacement.')]
+            ], q('Cu dẫn điện tốt nhưng đứng sau Fe. Dùng dãy hoạt động để dự đoán phản ứng thế.',
+              'Cu conducts electricity well but is below Fe. Use the activity series to predict displacement.')),
+          mc('p-replace', 'what-if', q('Nếu đổi Zn thành Ag trong mô phỏng với HCl loãng, bọt hydrogen sẽ thế nào?',
+            'If you replace Zn with Ag in the dilute HCl model, what happens to the hydrogen bubbles?'),
+            q('Không xuất hiện', 'They do not appear'), [
+              [q('Nhiều bọt hơn Zn', 'More bubbles than with Zn'), q('Ag nằm sau H, không giải phóng H₂ với HCl loãng.', 'Ag is after H and does not release H₂ with dilute HCl.')],
+              [q('Vẫn xuất hiện như Zn', 'The same as with Zn'), q('Zn và Ag nằm về hai phía của H.', 'Zn and Ag are on opposite sides of H.')]
+            ], q('Ag đứng sau H nên không giải phóng H₂ trong HCl loãng.', 'Ag is after H, so it does not release H₂ in dilute HCl.')),
+          mc('p-oxide', 'explain', q('Lớp màu đen tạo khi đồng phản ứng với oxygen trong ví dụ là gì?',
+            'What is the dark layer that forms when copper reacts with oxygen in the example?'),
+            q('Copper(II) oxide', 'Copper(II) oxide'), [
+              [q('Copper(II) sulfate', 'Copper(II) sulfate'), q('Trong ví dụ chỉ có đồng và oxygen, không có nguồn sulfate.', 'The example contains only copper and oxygen, with no source of sulfate.')],
+              [q('Sodium chloride', 'Sodium chloride'), q('Đồng và oxygen tạo oxide của đồng.', 'Copper and oxygen form an oxide of copper.')]
+            ], q('Đồng phản ứng với oxygen tạo CuO, là copper(II) oxide.', 'Copper reacts with oxygen to form CuO, which is copper(II) oxide.'))
+        ]
+      },
+      apply: {
+        intro: q('Tách câu hỏi về công dụng khỏi câu hỏi về phản ứng.', 'Separate questions about uses from questions about chemical reactions.'),
+        questions: [
+          mc('a-wire', 'real-world', q('Tính chất nào của đồng giúp lõi dây dẫn điện làm việc?', 'Which property makes copper work as the core of an electrical wire?'),
+            q('Dẫn điện tốt', 'Good electrical conductivity'), [
+              [q('Có bề mặt ánh kim', 'A shiny metallic surface'), q('Độ sáng không quyết định dòng điện chạy qua lõi.', 'Shininess does not determine current through the core.')],
+              [q('Đứng trước H trong dãy', 'Being before H in the series'), q('Cu đứng sau H. Dãy dự đoán phản ứng, không đo khả năng dẫn điện.', 'Cu is after H. The series predicts reactions, not conductivity.')]
+            ], q('Lõi đồng cho dòng điện đi qua dễ dàng.', 'The copper core lets electric current flow easily.')),
+          mc('a-copper', 'real-world', q('Một tấm sắt tiếp xúc với dung dịch CuSO₄ trong phòng học. Lớp nâu đỏ mới có thể là gì?',
+            'An iron plate meets CuSO₄ solution in a classroom. What might the new reddish-brown coating be?'),
+            q('Đồng kim loại', 'Copper metal'), [
+              [q('Bạc kim loại', 'Silver metal'), q('Dung dịch này chứa ion đồng.', 'This solution contains copper ions.')],
+              [q('Một lớp CuSO₄ xanh', 'A layer of blue CuSO₄'), q('Đồng kim loại có màu nâu đỏ. Dung dịch ban đầu có màu xanh.', 'Copper metal is reddish-brown. The starting solution is blue.')]
+            ], q('Fe đẩy Cu ra khỏi dung dịch, tạo đồng kim loại trên tấm sắt.', 'Fe displaces Cu from the solution and deposits copper metal on the plate.'))
+        ]
+      },
+      review: {
+        cards: [
+          { id: 'use', front: q('Vì sao dùng đồng làm lõi dây điện?', 'Why use copper for a wire core?'), back: q('Đồng dẫn điện tốt và kéo được thành sợi.', 'It conducts electricity well and can be drawn into wire.') },
+          { id: 'oxygen', front: q('Nhiều kim loại phản ứng với oxygen tạo gì?', 'What do many metals form with oxygen?'), back: q('Oxide kim loại.', 'Metal oxides.') },
+          { id: 'h', front: q('H có vai trò gì trong dãy hoạt động?', 'What is the role of H in the activity series?'), back: q('H là mốc dự đoán khả năng giải phóng hydrogen khỏi acid loãng.', 'It is the reference for predicting hydrogen release from dilute acids.') },
+          { id: 'salt', front: q('Vì sao Fe đẩy Cu khỏi CuSO₄?', 'Why does Fe displace Cu from CuSO₄?'), back: q('Fe hoạt động hoá học mạnh hơn Cu.', 'Fe is chemically more reactive than Cu.') },
+          { id: 'water', front: q('Vì sao cần xét riêng Na trong dung dịch muối?', 'Why do we treat Na separately in a salt solution?'),
+            back: q('Na có thể phản ứng ngay với nước trong dung dịch.', 'Na can react directly with the water in the solution.') }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -15,7 +15,7 @@ test('each grade has its subjects and every lesson lands in exactly one', () => 
   assert.deepEqual(plain(C.forGrade(4).map((c) => c.id)), ['toan4', 'khoahoc4']);
   assert.deepEqual(plain(C.forGrade(8).map((c) => c.id)), ['toan8', 'vatly8', 'hoahoc8', 'sinhhoc8']);
   assert.deepEqual(plain(C.forGrade(5).map((c) => c.id)), ['toan5', 'khoahoc5']);
-  assert.deepEqual(plain(C.forGrade(9).map((c) => c.id)), ['toan9', 'vatly9']);
+  assert.deepEqual(plain(C.forGrade(9).map((c) => c.id)), ['toan9', 'vatly9', 'hoahoc9', 'sinhhoc9']);
   assert.ok(plain(C.lessons(C.get('toan4'))).includes('m4-fractions'));
   for (const id of KL.nodeOrder) {
     const owners = C.list.filter((c) => C.lessons(c).includes(id));

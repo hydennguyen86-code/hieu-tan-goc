@@ -1,0 +1,632 @@
+/* [GPT] Đợt 7. Hình và câu hỏi tự soạn. */
+(function (root) {
+  'use strict';
+  root.KL.registerLesson({
+    "id": "m8-pythagoras",
+    "version": 1,
+    "minutes": 25,
+    "summary": {
+      "vi": "Một chiếc thang tạo góc gì với tường và mặt đất? Từ hai cạnh, con có thể tìm cạnh thứ ba.",
+      "en": "A ladder, a wall and the ground form a triangle. Find the third side."
+    },
+    "terms": [
+      {
+        "vi": "cạnh huyền",
+        "en": "hypotenuse"
+      },
+      {
+        "vi": "cạnh góc vuông",
+        "en": "leg"
+      },
+      {
+        "vi": "định lí đảo",
+        "en": "converse"
+      }
+    ],
+    "videos": [
+      {
+        "kind": "search",
+        "lang": "vi",
+        "source": "YouTube",
+        "title": {
+          "vi": "Định lí Pythagore và ứng dụng",
+          "en": "Pythagoras’ theorem"
+        },
+        "url": "https://www.youtube.com/results?search_query=%C4%90%E1%BB%8Bnh%20l%C3%AD%20Pythagore%20v%C3%A0%20%E1%BB%A9ng%20d%E1%BB%A5ng"
+      },
+      {
+        "kind": "search",
+        "lang": "en",
+        "source": "YouTube",
+        "title": {
+          "vi": "Định lí Pythagore và ứng dụng",
+          "en": "Pythagoras’ theorem"
+        },
+        "url": "https://www.youtube.com/results?search_query=Pythagoras%E2%80%99%20theorem"
+      }
+    ],
+    "steps": {
+      "hook": {
+        "scenario": {
+          "vi": "Một chiếc thang tựa tường. Tường và mặt đất tạo góc vuông.",
+          "en": "A ladder leans against a wall. The wall is at right angles to the ground."
+        },
+        "prompt": {
+          "vi": "Trong tam giác vuông, cạnh nào là cạnh huyền?",
+          "en": "Which side is the hypotenuse?"
+        },
+        "figure": {
+          "alt": {
+            "vi": "Cạnh đối diện góc vuông là cạnh huyền.",
+            "en": "The side opposite the right angle is the hypotenuse."
+          },
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"102\" y=\"103.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">3</text><text x=\"148.0\" y=\"143\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">4</text><text x=\"158.0\" y=\"85.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">5</text></svg>"
+        },
+        "options": [
+          {
+            "text": {
+              "vi": "Cạnh đối diện góc vuông",
+              "en": "The side opposite the right angle"
+            }
+          },
+          {
+            "text": {
+              "vi": "Cạnh thẳng đứng trên hình",
+              "en": "The vertical side of the diagram"
+            }
+          },
+          {
+            "text": {
+              "vi": "Một trong hai cạnh góc vuông",
+              "en": "Either side forming the right angle"
+            }
+          }
+        ],
+        "answer": 0,
+        "reveal": {
+          "vi": "Cạnh huyền nằm đối diện góc 90°.",
+          "en": "The hypotenuse is opposite the 90° angle."
+        }
+      },
+      "explore": {
+        "intro": {
+          "vi": "Con đổi độ dài hai cạnh góc vuông. Rồi thử xem ba cạnh cho sẵn có tạo góc vuông không.",
+          "en": "Change the two legs. Then test whether three given lengths make a right angle."
+        },
+        "widget": "m8-pythagoras/triangle-lab",
+        "tasks": [
+          {
+            "id": "change",
+            "text": {
+              "vi": "Tăng một cạnh góc vuông.",
+              "en": "Increase one leg."
+            },
+            "auto": true
+          },
+          {
+            "id": "converse",
+            "text": {
+              "vi": "Thử bộ cạnh 4, 5, 6.",
+              "en": "Test lengths 4, 5 and 6."
+            },
+            "auto": true
+          }
+        ]
+      },
+      "why": {
+        "blocks": [
+          {
+            "type": "chain",
+            "items": [
+              {
+                "text": {
+                  "vi": "Cạnh đối diện góc vuông là cạnh huyền.",
+                  "en": "The side opposite the right angle is the hypotenuse."
+                },
+                "alt": {
+                  "vi": "Cạnh đối diện góc vuông là cạnh huyền.",
+                  "en": "The side opposite the right angle is the hypotenuse."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"102\" y=\"103.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">3</text><text x=\"148.0\" y=\"143\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">4</text><text x=\"158.0\" y=\"85.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">5</text></svg>"
+              },
+              {
+                "text": {
+                  "vi": "Hai ô vuông nhỏ có tổng diện tích bằng ô vuông lớn.",
+                  "en": "The two smaller squares have the same total area as the large square."
+                },
+                "alt": {
+                  "vi": "Hai ô vuông nhỏ có tổng diện tích bằng ô vuông lớn.",
+                  "en": "The two smaller squares have the same total area as the large square."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/><text x=\"106.0\" y=\"103.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">9</text><text x=\"148.0\" y=\"145.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">16</text><text x=\"166.0\" y=\"79.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">25</text></svg>"
+              }
+            ]
+          },
+          {
+            "type": "chain",
+            "items": [
+              {
+                "text": {
+                  "vi": "Nếu ba cạnh thoả hệ thức thì tam giác vuông.",
+                  "en": "If the sides satisfy this equation, the triangle is right-angled."
+                },
+                "alt": {
+                  "vi": "Nếu ba cạnh thoả hệ thức thì tam giác vuông.",
+                  "en": "If the sides satisfy this equation, the triangle is right-angled."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><text x=\"200\" y=\"90\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">3² + 4² = 5²</text><text x=\"200\" y=\"148\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">9 + 16 = 25</text></svg>"
+              },
+              {
+                "text": {
+                  "vi": "Ba cạnh này tạo tam giác, nhưng không tạo góc vuông.",
+                  "en": "These sides form a triangle, but they do not form a right angle."
+                },
+                "alt": {
+                  "vi": "Ba cạnh này tạo tam giác, nhưng không tạo góc vuông.",
+                  "en": "These sides form a triangle, but they do not form a right angle."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><text x=\"200\" y=\"90\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">4² + 5² ≠ 6²</text><text x=\"200\" y=\"148\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">16 + 25 ≠ 36</text></svg>"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "kind": "myth",
+            "text": {
+              "vi": "Cộng hai bình phương cạnh góc vuông, rồi mới lấy căn bậc hai.",
+              "en": "Add the squares of the legs and then take the square root."
+            }
+          },
+          {
+            "type": "callout",
+            "kind": "myth",
+            "text": {
+              "vi": "Muốn kiểm tra một tam giác có vuông không, hãy bình phương cạnh dài nhất trước.",
+              "en": "To test whether a triangle is right-angled, square its longest side first."
+            }
+          },
+          {
+            "type": "check",
+            "question": {
+              "id": "check-hypotenuse",
+              "type": "mcq",
+              "kind": "explain",
+              "prompt": {
+                "vi": "Trong tam giác vuông, cạnh nào là cạnh huyền?",
+                "en": "Which side is the hypotenuse?"
+              },
+              "explain": {
+                "vi": "Cạnh huyền nằm đối diện góc 90°.",
+                "en": "The hypotenuse is opposite the 90° angle."
+              },
+              "options": [
+                {
+                  "text": {
+                    "vi": "Cạnh đối diện góc vuông",
+                    "en": "The side opposite the right angle"
+                  },
+                  "feedback": {
+                    "vi": "Cạnh huyền nằm đối diện góc 90°.",
+                    "en": "The hypotenuse is opposite the 90° angle."
+                  },
+                  "correct": true
+                },
+                {
+                  "text": {
+                    "vi": "Cạnh thẳng đứng trên hình",
+                    "en": "The vertical side of the diagram"
+                  },
+                  "feedback": {
+                    "vi": "Xoay hình không đổi cạnh huyền.",
+                    "en": "Turning the triangle does not change its hypotenuse."
+                  }
+                },
+                {
+                  "text": {
+                    "vi": "Một trong hai cạnh góc vuông",
+                    "en": "Either side forming the right angle"
+                  },
+                  "feedback": {
+                    "vi": "Hai cạnh tạo góc vuông là hai cạnh góc vuông.",
+                    "en": "The two sides forming the right angle are the legs."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "summary": {
+        "figure": {
+          "alt": {
+            "vi": "Một chiếc thang tạo góc gì với tường và mặt đất? Từ hai cạnh, con có thể tìm cạnh thứ ba.",
+            "en": "A ladder, a wall and the ground form a triangle. Find the third side."
+          },
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"13\" width=\"152\" height=\"42\" rx=\"12\" fill=\"#ddd6fe\"/><text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"21\" font-weight=\"700\">Pythagore</text><path d=\"M200 54 V75 H68 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"6\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(10 96) scale(.29)\"><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/></g><text class=\"vi\" x=\"68\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Cạnh huyền</text><text class=\"en\" x=\"68\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Hypotenuse</text><path d=\"M200 54 V75 H200 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"138\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(142 96) scale(.29)\"><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/></g><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Diện tích</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Areas</text><path d=\"M200 54 V75 H332 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"270\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(274 96) scale(.29)\"><text x=\"200\" y=\"135\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"54\" font-weight=\"700\">a²+b²=c²</text></g><text class=\"vi\" x=\"332\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Định lí đảo</text><text class=\"en\" x=\"332\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Converse</text></svg>"
+        },
+        "keyPoints": [
+          {
+            "text": {
+              "vi": "Cạnh đối diện góc vuông là cạnh huyền.",
+              "en": "The side opposite the right angle is the hypotenuse."
+            },
+            "alt": {
+              "vi": "Cạnh đối diện góc vuông là cạnh huyền.",
+              "en": "The side opposite the right angle is the hypotenuse."
+            },
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"102\" y=\"103.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">3</text><text x=\"148.0\" y=\"143\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">4</text><text x=\"158.0\" y=\"85.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">5</text></svg>"
+          },
+          {
+            "text": {
+              "vi": "Hai ô vuông nhỏ có tổng diện tích bằng ô vuông lớn.",
+              "en": "The two smaller squares have the same total area as the large square."
+            },
+            "alt": {
+              "vi": "Hai ô vuông nhỏ có tổng diện tích bằng ô vuông lớn.",
+              "en": "The two smaller squares have the same total area as the large square."
+            },
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/><text x=\"106.0\" y=\"103.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">9</text><text x=\"148.0\" y=\"145.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">16</text><text x=\"166.0\" y=\"79.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">25</text></svg>"
+          },
+          {
+            "text": {
+              "vi": "Nếu ba cạnh thoả hệ thức thì tam giác vuông.",
+              "en": "If the sides satisfy this equation, the triangle is right-angled."
+            },
+            "alt": {
+              "vi": "Nếu ba cạnh thoả hệ thức thì tam giác vuông.",
+              "en": "If the sides satisfy this equation, the triangle is right-angled."
+            },
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><text x=\"200\" y=\"90\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">3² + 4² = 5²</text><text x=\"200\" y=\"148\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">9 + 16 = 25</text></svg>"
+          }
+        ]
+      },
+      "practice": {
+        "questions": [
+          {
+            "id": "hypotenuse",
+            "type": "mcq",
+            "kind": "explain",
+            "prompt": {
+              "vi": "Trong tam giác vuông, cạnh nào là cạnh huyền?",
+              "en": "Which side is the hypotenuse?"
+            },
+            "explain": {
+              "vi": "Cạnh huyền nằm đối diện góc 90°.",
+              "en": "The hypotenuse is opposite the 90° angle."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Cạnh đối diện góc vuông",
+                  "en": "The side opposite the right angle"
+                },
+                "feedback": {
+                  "vi": "Cạnh huyền nằm đối diện góc 90°.",
+                  "en": "The hypotenuse is opposite the 90° angle."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Cạnh thẳng đứng trên hình",
+                  "en": "The vertical side of the diagram"
+                },
+                "feedback": {
+                  "vi": "Xoay hình không đổi cạnh huyền.",
+                  "en": "Turning the triangle does not change its hypotenuse."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Một trong hai cạnh góc vuông",
+                  "en": "Either side forming the right angle"
+                },
+                "feedback": {
+                  "vi": "Hai cạnh tạo góc vuông là hai cạnh góc vuông.",
+                  "en": "The two sides forming the right angle are the legs."
+                }
+              }
+            ]
+          },
+          {
+            "id": "sum",
+            "type": "mcq",
+            "kind": "find-error",
+            "prompt": {
+              "vi": "Bạn cộng hai cạnh góc vuông để tìm cạnh huyền. Sai ở đâu?",
+              "en": "A friend adds the two legs to find the hypotenuse. What is the mistake?"
+            },
+            "explain": {
+              "vi": "Cộng hai bình phương, rồi lấy căn bậc hai.",
+              "en": "Add the two squared lengths, then take the square root."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Phải cộng hai bình phương",
+                  "en": "Add the two squared lengths"
+                },
+                "feedback": {
+                  "vi": "Cộng hai bình phương, rồi lấy căn bậc hai.",
+                  "en": "Add the two squared lengths, then take the square root."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Phải cộng cả ba cạnh",
+                  "en": "Add all three side lengths"
+                },
+                "feedback": {
+                  "vi": "Cộng ba cạnh cho chu vi.",
+                  "en": "Adding all sides gives the perimeter."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Phải lấy hiệu hai cạnh",
+                  "en": "Subtract one leg from the other"
+                },
+                "feedback": {
+                  "vi": "Cạnh huyền dài hơn mỗi cạnh góc vuông.",
+                  "en": "The hypotenuse is longer than either leg."
+                }
+              }
+            ]
+          },
+          {
+            "id": "double",
+            "type": "mcq",
+            "kind": "what-if",
+            "prompt": {
+              "vi": "Nếu hai cạnh góc vuông cùng gấp đôi thì cạnh huyền thế nào?",
+              "en": "What happens to the hypotenuse if both legs double?"
+            },
+            "explain": {
+              "vi": "Tổng bình phương gấp bốn, nên căn bậc hai gấp đôi.",
+              "en": "The sum of squares quadruples, so its square root doubles."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Cũng gấp đôi",
+                  "en": "The hypotenuse also doubles"
+                },
+                "feedback": {
+                  "vi": "Tổng bình phương gấp bốn, nên căn bậc hai gấp đôi.",
+                  "en": "The sum of squares quadruples, so its square root doubles."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Cạnh huyền gấp bốn",
+                  "en": "The hypotenuse quadruples"
+                },
+                "feedback": {
+                  "vi": "Bình phương cạnh huyền mới gấp bốn.",
+                  "en": "It is the squared hypotenuse that quadruples."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Cạnh huyền giữ nguyên",
+                  "en": "The hypotenuse stays the same"
+                },
+                "feedback": {
+                  "vi": "Cả hai cạnh góc vuông tăng nên cạnh huyền tăng.",
+                  "en": "Both legs grow, so the hypotenuse grows as well."
+                }
+              }
+            ]
+          },
+          {
+            "id": "converse",
+            "type": "mcq",
+            "kind": "explain",
+            "prompt": {
+              "vi": "Muốn dùng định lí đảo, con so sánh những gì?",
+              "en": "What do you compare when using the converse?"
+            },
+            "explain": {
+              "vi": "Nếu bằng nhau thì góc đối diện cạnh dài nhất là góc vuông.",
+              "en": "If they match, the angle opposite the longest side is right."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Bình phương cạnh dài nhất với tổng bình phương hai cạnh kia",
+                  "en": "Square of the longest side and sum of the other two squares"
+                },
+                "feedback": {
+                  "vi": "Nếu bằng nhau thì góc đối diện cạnh dài nhất là góc vuông.",
+                  "en": "If they match, the angle opposite the longest side is right."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Bình phương cạnh ngắn nhất với bình phương cạnh dài nhất",
+                  "en": "Square of the shortest side and square of the longest side"
+                },
+                "feedback": {
+                  "vi": "Cần dùng cả ba cạnh trong phép kiểm.",
+                  "en": "The check uses all three sides."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Chu vi với tổng độ dài hai cạnh ngắn hơn",
+                  "en": "Perimeter and sum of the shorter side lengths"
+                },
+                "feedback": {
+                  "vi": "Chu vi chỉ là tổng độ dài các cạnh.",
+                  "en": "Perimeter simply adds the side lengths."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "intro": {
+          "vi": "Con thử dùng điều vừa học trong các tình huống sau.",
+          "en": "Use what you learned in these situations."
+        },
+        "questions": [
+          {
+            "id": "ladder",
+            "type": "mcq",
+            "kind": "compute",
+            "prompt": {
+              "vi": "Chân thang cách tường 1,5 m. Đầu thang cao 2 m. Thang dài bao nhiêu?",
+              "en": "A ladder reaches 2 m up a wall and stands 1.5 m from it. How long is it?"
+            },
+            "explain": {
+              "vi": "Với tường vuông góc mặt đất, căn của 1,5² + 2² là 2,5.",
+              "en": "With a right angle at the wall, the square root of 1.5² + 2² is 2.5."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "2,5 m",
+                  "en": "2.5 m"
+                },
+                "feedback": {
+                  "vi": "Với tường vuông góc mặt đất, căn của 1,5² + 2² là 2,5.",
+                  "en": "With a right angle at the wall, the square root of 1.5² + 2² is 2.5."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "3,5 m",
+                  "en": "3.5 m"
+                },
+                "feedback": {
+                  "vi": "Đường đi dọc tường rồi dọc đất dài hơn chiếc thang.",
+                  "en": "The path along the wall and ground is longer than the ladder."
+                }
+              },
+              {
+                "text": {
+                  "vi": "6,25 m",
+                  "en": "6.25 m"
+                },
+                "feedback": {
+                  "vi": "6,25 là bình phương chiều dài thang.",
+                  "en": "6.25 is the square of the ladder length."
+                }
+              }
+            ]
+          },
+          {
+            "id": "screen",
+            "type": "mcq",
+            "kind": "compute",
+            "prompt": {
+              "vi": "Màn hình rộng 48 cm, cao 36 cm. Đường chéo dài bao nhiêu?",
+              "en": "A screen is 48 cm wide and 36 cm tall. How long is its diagonal?"
+            },
+            "explain": {
+              "vi": "Căn bậc hai của 48² + 36² bằng 60.",
+              "en": "The square root of 48² + 36² is 60."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "60 cm",
+                  "en": "60 cm"
+                },
+                "feedback": {
+                  "vi": "Căn bậc hai của 48² + 36² bằng 60.",
+                  "en": "The square root of 48² + 36² is 60."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "84 cm",
+                  "en": "84 cm"
+                },
+                "feedback": {
+                  "vi": "Đường chéo không đi theo hai cạnh.",
+                  "en": "The diagonal does not follow the two edges."
+                }
+              },
+              {
+                "text": {
+                  "vi": "12 cm",
+                  "en": "12 cm"
+                },
+                "feedback": {
+                  "vi": "Hiệu hai cạnh không cho độ dài đường chéo.",
+                  "en": "The difference of the two edges does not give the diagonal."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review": {
+        "cards": [
+          {
+            "id": "hyp",
+            "front": {
+              "vi": "Cạnh huyền nằm ở đâu?",
+              "en": "Where is the hypotenuse?"
+            },
+            "back": {
+              "vi": "Nó đối diện góc 90°.",
+              "en": "It is opposite the 90° angle."
+            }
+          },
+          {
+            "id": "formula",
+            "front": {
+              "vi": "Ba cạnh tam giác vuông liên hệ thế nào?",
+              "en": "How are the three sides related?"
+            },
+            "back": {
+              "vi": "Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.",
+              "en": "The square of the hypotenuse equals the sum of the squares of the legs."
+            }
+          },
+          {
+            "id": "reverse",
+            "front": {
+              "vi": "Kiểm góc vuông từ ba cạnh thế nào?",
+              "en": "How can three sides reveal a right angle?"
+            },
+            "back": {
+              "vi": "So bình phương cạnh dài nhất với tổng hai bình phương còn lại.",
+              "en": "Compare the longest side squared with the sum of the other two squares."
+            }
+          },
+          {
+            "id": "check",
+            "front": {
+              "vi": "Vì sao 4, 5, 6 không tạo tam giác vuông?",
+              "en": "Why do 4, 5 and 6 not form a right triangle?"
+            },
+            "back": {
+              "vi": "Vì 4² + 5² = 41, khác 6² = 36.",
+              "en": "Because 4² + 5² = 41, but 6² = 36."
+            }
+          },
+          {
+            "id": "screen",
+            "front": {
+              "vi": "Tìm đường chéo hình chữ nhật thế nào?",
+              "en": "How do you find a rectangle’s diagonal?"
+            },
+            "back": {
+              "vi": "Xem hai cạnh kề là hai cạnh góc vuông rồi dùng định lí Pythagore.",
+              "en": "Use the adjacent edges as the legs in Pythagoras’ theorem."
+            }
+          }
+        ]
+      }
+    }
+  });
+})(typeof window === 'undefined' ? globalThis : window);

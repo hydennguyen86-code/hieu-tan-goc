@@ -73,17 +73,21 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 8', en: 'Grade 8 maths' },
       chapters: [
         { title: { vi: 'Chương I · Đa thức', en: 'Chapter I · Polynomials' }, ids: ['m8-polynomials', 'm8-poly-ops'] },
-        { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities', 'm8-cubes'] }
+        { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities', 'm8-cubes'] },
+        { title: { vi: 'Chương IX · Tam giác đồng dạng', en: 'Chapter IX · Similar triangles' }, ids: ['m8-pythagoras'] }
       ] },
     { id: 'vatly8', grade: 8, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 8', en: 'Grade 8 physics' },
       chapters: [
-        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure'] }
+        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure'] },
+        { title: { vi: 'Chương IV · Tác dụng làm quay của lực', en: 'Chapter IV · Turning effects of forces' }, ids: ['p8-lever'] },
+        { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-circuits'] }
       ] },
     { id: 'hoahoc8', grade: 8, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 8', en: 'Grade 8 chemistry' },
       chapters: [
-        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-mole'] }
+        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-mole'] },
+        { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases'] }
       ] },
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
@@ -95,24 +99,38 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
       chapters: [
         { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals'] },
-        { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] }
+        { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
+        { title: { vi: 'Chuyển động đều', en: 'Steady motion' }, ids: ['m5-speed'] }
       ] },
     { id: 'khoahoc5', grade: 5, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 5', en: 'Grade 5 science' },
       chapters: [
-        { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures'] }
+        { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures'] },
+        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers'] }
       ] },
     { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },
       chapters: [
         { title: { vi: 'Chương I · Phương trình và hệ hai phương trình bậc nhất hai ẩn', en: 'Chapter I · Linear equations and systems in two unknowns' }, ids: ['m9-linear-systems'] },
-        { title: { vi: 'Chương III · Căn bậc hai và căn bậc ba', en: 'Chapter III · Square roots and cube roots' }, ids: ['m9-square-roots'] }
+        { title: { vi: 'Chương III · Căn bậc hai và căn bậc ba', en: 'Chapter III · Square roots and cube roots' }, ids: ['m9-square-roots'] },
+        { title: { vi: 'Đường tròn · Góc ở tâm và góc nội tiếp', en: 'Circles · Central and inscribed angles' }, ids: ['m9-inscribed-angles'] },
+        { title: { vi: 'Chương VI · Phương trình bậc hai một ẩn', en: 'Chapter VI · Quadratic equations' }, ids: ['m9-quadratic'] }
       ] },
     { id: 'vatly9', grade: 9, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 9', en: 'Grade 9 physics' },
       chapters: [
         { title: { vi: 'Chương I · Năng lượng cơ học', en: 'Chapter I · Mechanical energy' }, ids: ['p9-mechanical-energy'] },
         { title: { vi: 'Chương II · Ánh sáng', en: 'Chapter II · Light' }, ids: ['p9-refraction'] }
+      ] },
+    { id: 'hoahoc9', grade: 9, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
+      title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 9', en: 'Grade 9 chemistry' },
+      chapters: [
+        { title: { vi: 'Chương VI · Kim loại và phi kim', en: 'Chapter VI · Metals and nonmetals' }, ids: ['c9-metals'] }
+      ] },
+    { id: 'sinhhoc9', grade: 9, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
+      title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 9', en: 'Grade 9 biology' },
+      chapters: [
+        { title: { vi: 'Chương XI · Di truyền học Mendel', en: 'Chapter XI · Mendelian genetics' }, ids: ['b9-mendel'] }
       ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },

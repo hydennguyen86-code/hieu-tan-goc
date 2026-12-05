@@ -1,0 +1,662 @@
+/* [GPT] Đợt 7. Hình và câu hỏi tự soạn. */
+(function (root) {
+  'use strict';
+  root.KL.registerLesson({
+    "id": "m5-speed",
+    "version": 1,
+    "minutes": 25,
+    "summary": {
+      "vi": "Cùng đi một giờ, xe nào đi được xa hơn?",
+      "en": "Which bike travels farther in one hour?"
+    },
+    "terms": [
+      {
+        "vi": "vận tốc",
+        "en": "speed"
+      },
+      {
+        "vi": "quãng đường",
+        "en": "distance"
+      },
+      {
+        "vi": "thời gian",
+        "en": "time"
+      }
+    ],
+    "videos": [
+      {
+        "kind": "search",
+        "lang": "vi",
+        "source": "YouTube",
+        "title": {
+          "vi": "Vận tốc, quãng đường, thời gian",
+          "en": "Speed, distance and time"
+        },
+        "url": "https://www.youtube.com/results?search_query=V%E1%BA%ADn%20t%E1%BB%91c%2C%20qu%C3%A3ng%20%C4%91%C6%B0%E1%BB%9Dng%2C%20th%E1%BB%9Di%20gian"
+      },
+      {
+        "kind": "search",
+        "lang": "en",
+        "source": "YouTube",
+        "title": {
+          "vi": "Vận tốc, quãng đường, thời gian",
+          "en": "Speed, distance and time"
+        },
+        "url": "https://www.youtube.com/results?search_query=Speed%2C%20distance%20and%20time"
+      }
+    ],
+    "steps": {
+      "hook": {
+        "scenario": {
+          "vi": "Hai bạn đạp xe một giờ trên đường làng.",
+          "en": "Two friends cycle for one hour."
+        },
+        "prompt": {
+          "vi": "Cùng đạp một giờ, xe nào đi xa hơn?",
+          "en": "Both cycle for one hour. Which bike travels farther?"
+        },
+        "figure": {
+          "alt": {
+            "vi": "Cùng thời gian, xe nhanh đi xa hơn.",
+            "en": "The faster bike travels farther in the same time."
+          },
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M38 89 H362 M38 139 H362\" stroke=\"#94a3b8\" stroke-width=\"4\"/><circle cx=\"57\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"92\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"127\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"162\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"197\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"232\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"57\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"92\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"127\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"162\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><text x=\"200\" y=\"191\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">1 h</text></svg>"
+        },
+        "options": [
+          {
+            "text": {
+              "vi": "Xe chạy nhanh hơn",
+              "en": "The faster bike"
+            }
+          },
+          {
+            "text": {
+              "vi": "Xe chạy chậm hơn",
+              "en": "The slower bike"
+            }
+          },
+          {
+            "text": {
+              "vi": "Hai xe đi bằng nhau",
+              "en": "The two bikes tie"
+            }
+          }
+        ],
+        "answer": 0,
+        "reveal": {
+          "vi": "Trong cùng thời gian, vận tốc lớn hơn cho quãng đường dài hơn.",
+          "en": "At the same travel time, greater speed gives more distance."
+        }
+      },
+      "explore": {
+        "intro": {
+          "vi": "Con đổi số giờ rồi đổi hướng của hai xe. Nhìn khoảng cách sau mỗi giờ.",
+          "en": "Change the time, then change the bikes’ directions. Watch the gap."
+        },
+        "widget": "m5-speed/travel-lab",
+        "tasks": [
+          {
+            "id": "longer",
+            "text": {
+              "vi": "Cho xe đi hai giờ.",
+              "en": "Let the bikes travel for two hours."
+            },
+            "auto": true
+          },
+          {
+            "id": "follow",
+            "text": {
+              "vi": "Cho xe nhanh đuổi theo xe chậm.",
+              "en": "Make the faster bike follow the slower one."
+            },
+            "auto": true
+          }
+        ]
+      },
+      "why": {
+        "blocks": [
+          {
+            "type": "chain",
+            "items": [
+              {
+                "text": {
+                  "vi": "Cùng thời gian, xe nhanh đi xa hơn.",
+                  "en": "The faster bike travels farther in the same time."
+                },
+                "alt": {
+                  "vi": "Cùng thời gian, xe nhanh đi xa hơn.",
+                  "en": "The faster bike travels farther in the same time."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M38 89 H362 M38 139 H362\" stroke=\"#94a3b8\" stroke-width=\"4\"/><circle cx=\"57\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"92\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"127\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"162\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"197\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"232\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"57\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"92\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"127\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"162\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><text x=\"200\" y=\"191\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">1 h</text></svg>"
+              },
+              {
+                "text": {
+                  "vi": "Chia quãng đường cho thời gian.",
+                  "en": "Divide distance by time."
+                },
+                "alt": {
+                  "vi": "Chia quãng đường cho thời gian.",
+                  "en": "Divide distance by time."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"72\" y=\"76\" width=\"256\" height=\"34\" rx=\"8\" fill=\"#dbeafe\"/><path d=\"M200 76 V110\" stroke=\"#0369a1\" stroke-width=\"3\"/><text x=\"136\" y=\"101\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">12 km</text><text x=\"264\" y=\"101\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">12 km</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">24 : 2 = 12</text></svg>"
+              },
+              {
+                "text": {
+                  "vi": "Nhân vận tốc với thời gian.",
+                  "en": "Multiply speed by time."
+                },
+                "alt": {
+                  "vi": "Nhân vận tốc với thời gian.",
+                  "en": "Multiply speed by time."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"72\" y=\"76\" width=\"256\" height=\"34\" rx=\"8\" fill=\"#dbeafe\"/><path d=\"M200 76 V110\" stroke=\"#0369a1\" stroke-width=\"3\"/><text x=\"136\" y=\"101\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">12 km</text><text x=\"264\" y=\"101\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">12 km</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">12 × 2 = 24</text></svg>"
+              },
+              {
+                "text": {
+                  "vi": "Chia quãng đường cho vận tốc.",
+                  "en": "Divide distance by speed."
+                },
+                "alt": {
+                  "vi": "Chia quãng đường cho vận tốc.",
+                  "en": "Divide distance by speed."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"72\" y=\"76\" width=\"256\" height=\"34\" rx=\"8\" fill=\"#dbeafe\"/><path d=\"M200 76 V110\" stroke=\"#0369a1\" stroke-width=\"3\"/><text x=\"136\" y=\"101\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">12 km</text><text x=\"264\" y=\"101\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">12 km</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">24 : 12 = 2</text></svg>"
+              }
+            ]
+          },
+          {
+            "type": "chain",
+            "items": [
+              {
+                "text": {
+                  "vi": "Đi về phía nhau, cộng hai vận tốc.",
+                  "en": "Add the speeds when moving towards each other."
+                },
+                "alt": {
+                  "vi": "Đi về phía nhau, cộng hai vận tốc.",
+                  "en": "Add the speeds when moving towards each other."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M85 100 H175 L161 89 M303 100 H243 L257 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/><text x=\"200\" y=\"165\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">18 + 12 = 30</text></svg>"
+              },
+              {
+                "text": {
+                  "vi": "Đi cùng chiều, lấy hiệu hai vận tốc.",
+                  "en": "Subtract the speeds when the faster vehicle follows the slower one."
+                },
+                "alt": {
+                  "vi": "Đi cùng chiều, lấy hiệu hai vận tốc.",
+                  "en": "Subtract the speeds when the faster vehicle follows the slower one."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M70 100 H160 L146 89 M237 100 H297 L283 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/><text x=\"200\" y=\"165\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">18 − 12 = 6</text></svg>"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "kind": "myth",
+            "text": {
+              "vi": "Đi lâu gấp đôi thì quãng đường mới gấp đôi, nếu giữ đều vận tốc.",
+              "en": "At a steady speed, doubling the time doubles the distance."
+            }
+          },
+          {
+            "type": "callout",
+            "kind": "myth",
+            "text": {
+              "vi": "Hai xe cùng chiều thì phải xem xe nào ở phía sau. Xe nhanh ở sau mới thu hẹp khoảng cách.",
+              "en": "Check which bike is behind. The gap shrinks when the faster bike is behind."
+            }
+          },
+          {
+            "type": "callout",
+            "kind": "model",
+            "text": {
+              "vi": "Mô hình cho xe đi đều trên đường thẳng. Xe thật có lúc nhanh, lúc chậm.",
+              "en": "The bikes move at steady speeds on a straight road. Real bikes can change speed."
+            }
+          },
+          {
+            "type": "check",
+            "question": {
+              "id": "check-speed",
+              "type": "mcq",
+              "kind": "explain",
+              "prompt": {
+                "vi": "Vận tốc 12 km/giờ cho biết gì?",
+                "en": "What does a speed of 12 km/h tell you?"
+              },
+              "explain": {
+                "vi": "Mỗi giờ đi được 12 km nếu giữ đều vận tốc.",
+                "en": "It covers 12 km each hour at that steady speed."
+              },
+              "options": [
+                {
+                  "text": {
+                    "vi": "Đi 12 km trong một giờ",
+                    "en": "It covers 12 km in one hour"
+                  },
+                  "feedback": {
+                    "vi": "Mỗi giờ đi được 12 km nếu giữ đều vận tốc.",
+                    "en": "It covers 12 km each hour at that steady speed."
+                  },
+                  "correct": true
+                },
+                {
+                  "text": {
+                    "vi": "Đi hết 12 giờ mỗi lượt",
+                    "en": "It travels 12 hours each trip"
+                  },
+                  "feedback": {
+                    "vi": "12 km là quãng đường trong một giờ.",
+                    "en": "The 12 km is a distance covered in an hour."
+                  }
+                },
+                {
+                  "text": {
+                    "vi": "Đi cả chuyến đúng 12 km",
+                    "en": "The whole trip is exactly 12 km"
+                  },
+                  "feedback": {
+                    "vi": "Cả chuyến dài bao nhiêu còn tuỳ số giờ đi.",
+                    "en": "The whole distance depends on the travel time."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "summary": {
+        "figure": {
+          "alt": {
+            "vi": "Cùng đi một giờ, xe nào đi được xa hơn?",
+            "en": "Which bike travels farther in one hour?"
+          },
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"13\" width=\"152\" height=\"42\" rx=\"12\" fill=\"#ddd6fe\"/><text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"21\" font-weight=\"700\">s = v × t</text><path d=\"M200 54 V75 H68 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"6\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(10 96) scale(.29)\"><rect x=\"72\" y=\"76\" width=\"256\" height=\"34\" rx=\"8\" fill=\"#dbeafe\"/><path d=\"M200 76 V110\" stroke=\"#0369a1\" stroke-width=\"3\"/></g><text class=\"vi\" x=\"68\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">Đường đi</text><text class=\"en\" x=\"68\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Distance</text><path d=\"M200 54 V75 H200 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"138\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(142 96) scale(.29)\"><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M85 100 H175 L161 89 M303 100 H243 L257 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/></g><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">Gặp nhau</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Meeting</text><path d=\"M200 54 V75 H332 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"270\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(274 96) scale(.29)\"><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M70 100 H160 L146 89 M237 100 H297 L283 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/></g><text class=\"vi\" x=\"332\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">Đuổi kịp</text><text class=\"en\" x=\"332\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Catching up</text></svg>"
+        },
+        "keyPoints": [
+          {
+            "text": {
+              "vi": "Nhân vận tốc với thời gian.",
+              "en": "Multiply speed by time."
+            },
+            "alt": {
+              "vi": "Nhân vận tốc với thời gian.",
+              "en": "Multiply speed by time."
+            },
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"72\" y=\"76\" width=\"256\" height=\"34\" rx=\"8\" fill=\"#dbeafe\"/><path d=\"M200 76 V110\" stroke=\"#0369a1\" stroke-width=\"3\"/><text x=\"136\" y=\"101\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">12 km</text><text x=\"264\" y=\"101\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">12 km</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">12 × 2 = 24</text></svg>"
+          },
+          {
+            "text": {
+              "vi": "Đi về phía nhau, cộng hai vận tốc.",
+              "en": "Add the speeds when moving towards each other."
+            },
+            "alt": {
+              "vi": "Đi về phía nhau, cộng hai vận tốc.",
+              "en": "Add the speeds when moving towards each other."
+            },
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M85 100 H175 L161 89 M303 100 H243 L257 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/><text x=\"200\" y=\"165\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">18 + 12 = 30</text></svg>"
+          },
+          {
+            "text": {
+              "vi": "Đi cùng chiều, lấy hiệu hai vận tốc.",
+              "en": "Subtract the speeds when the faster vehicle follows the slower one."
+            },
+            "alt": {
+              "vi": "Đi cùng chiều, lấy hiệu hai vận tốc.",
+              "en": "Subtract the speeds when the faster vehicle follows the slower one."
+            },
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M70 100 H160 L146 89 M237 100 H297 L283 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/><text x=\"200\" y=\"165\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">18 − 12 = 6</text></svg>"
+          }
+        ]
+      },
+      "practice": {
+        "questions": [
+          {
+            "id": "double",
+            "type": "mcq",
+            "kind": "what-if",
+            "prompt": {
+              "vi": "Giữ vận tốc, đi lâu gấp đôi thì sao?",
+              "en": "At the same speed, what if you travel twice as long?"
+            },
+            "explain": {
+              "vi": "Mỗi giờ đi thêm một đoạn dài như nhau.",
+              "en": "Each hour adds the same distance."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Quãng đường gấp đôi",
+                  "en": "Twice the distance"
+                },
+                "feedback": {
+                  "vi": "Mỗi giờ đi thêm một đoạn dài như nhau.",
+                  "en": "Each hour adds the same distance."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Quãng đường giảm một nửa",
+                  "en": "Half the distance"
+                },
+                "feedback": {
+                  "vi": "Đi thêm giờ thì quãng đường tăng thêm.",
+                  "en": "More time adds more distance."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Quãng đường giữ nguyên",
+                  "en": "The same distance"
+                },
+                "feedback": {
+                  "vi": "Vận tốc giữ nguyên, còn quãng đường tăng.",
+                  "en": "Speed stays the same while distance increases."
+                }
+              }
+            ]
+          },
+          {
+            "id": "units",
+            "type": "mcq",
+            "kind": "find-error",
+            "prompt": {
+              "vi": "Bạn đổi 12 km/giờ thành 12 m/phút. Sai ở đâu?",
+              "en": "A friend rewrites 12 km/h as 12 m/min. What went wrong?"
+            },
+            "explain": {
+              "vi": "12 km là 12 000 m. Chia cho 60 phút được 200 m/phút.",
+              "en": "12 km is 12 000 m. Divide by 60 min to get 200 m/min."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Phải đổi cả km lẫn giờ",
+                  "en": "Convert both kilometres and hours"
+                },
+                "feedback": {
+                  "vi": "12 km là 12 000 m. Chia cho 60 phút được 200 m/phút.",
+                  "en": "12 km is 12 000 m. Divide by 60 min to get 200 m/min."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Chỉ cần đổi đơn vị giờ",
+                  "en": "Only change the unit of time"
+                },
+                "feedback": {
+                  "vi": "Đổi sang m thì phải đổi cả quãng đường.",
+                  "en": "Changing to metres also requires converting the distance."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Chỉ cần đổi đơn vị km",
+                  "en": "Only change the unit of distance"
+                },
+                "feedback": {
+                  "vi": "Mỗi phút là một phần sáu mươi giờ.",
+                  "en": "Each minute is one sixtieth of an hour."
+                }
+              }
+            ]
+          },
+          {
+            "id": "time",
+            "type": "mcq",
+            "kind": "compute",
+            "prompt": {
+              "vi": "Xe đi 36 km với vận tốc 12 km/giờ mất bao lâu?",
+              "en": "How long does it take to travel 36 km at 12 km/h?"
+            },
+            "explain": {
+              "vi": "Lấy 36 chia 12, được 3 giờ.",
+              "en": "Divide 36 by 12 to get 3 hours."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "3 giờ",
+                  "en": "3 hours"
+                },
+                "feedback": {
+                  "vi": "Lấy 36 chia 12, được 3 giờ.",
+                  "en": "Divide 36 by 12 to get 3 hours."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "24 giờ",
+                  "en": "24 hours"
+                },
+                "feedback": {
+                  "vi": "Lấy quãng đường chia vận tốc.",
+                  "en": "Divide distance by speed."
+                }
+              },
+              {
+                "text": {
+                  "vi": "48 giờ",
+                  "en": "48 hours"
+                },
+                "feedback": {
+                  "vi": "Cộng vận tốc với quãng đường không cho thời gian.",
+                  "en": "Adding speed and distance cannot give time."
+                }
+              }
+            ]
+          },
+          {
+            "id": "hours",
+            "type": "mcq",
+            "kind": "explain",
+            "prompt": {
+              "vi": "Dùng km/giờ thì thời gian cần ghi theo gì?",
+              "en": "What unit of time goes with km/h?"
+            },
+            "explain": {
+              "vi": "Mỗi giờ ứng với số ki-lô-mét trong vận tốc.",
+              "en": "The speed tells you the kilometres per hour."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Theo giờ",
+                  "en": "Hours"
+                },
+                "feedback": {
+                  "vi": "Mỗi giờ ứng với số ki-lô-mét trong vận tốc.",
+                  "en": "The speed tells you the kilometres per hour."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Theo phút",
+                  "en": "Minutes"
+                },
+                "feedback": {
+                  "vi": "Nếu đề cho phút, đổi sang giờ trước khi nhân.",
+                  "en": "Convert minutes to hours before multiplying."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Theo giây",
+                  "en": "Seconds"
+                },
+                "feedback": {
+                  "vi": "Giây phải đổi sang giờ nếu vẫn dùng km/giờ.",
+                  "en": "Convert seconds to hours when using kilometres per hour."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "intro": {
+          "vi": "Con thử dùng điều vừa học trong các tình huống sau.",
+          "en": "Use what you learned in these situations."
+        },
+        "questions": [
+          {
+            "id": "meet",
+            "type": "mcq",
+            "kind": "real-world",
+            "prompt": {
+              "vi": "Hai xe chạy về phía nhau với 18 và 12 km/giờ. Mỗi giờ khoảng cách giảm bao nhiêu?",
+              "en": "Two bikes ride towards each other at 18 and 12 km/h. How much closer do they get in one hour?"
+            },
+            "explain": {
+              "vi": "Mỗi xe bớt một đoạn khỏi khoảng cách. Cộng 18 và 12.",
+              "en": "Each bike covers part of the gap. Add 18 and 12."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "30 km",
+                  "en": "30 km"
+                },
+                "feedback": {
+                  "vi": "Mỗi xe bớt một đoạn khỏi khoảng cách. Cộng 18 và 12.",
+                  "en": "Each bike covers part of the gap. Add 18 and 12."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "6 km",
+                  "en": "6 km"
+                },
+                "feedback": {
+                  "vi": "Cả hai đang tiến về nhau nên hai quãng đường cộng lại.",
+                  "en": "Both ride towards each other, so add the distances."
+                }
+              },
+              {
+                "text": {
+                  "vi": "18 km",
+                  "en": "18 km"
+                },
+                "feedback": {
+                  "vi": "Xe chậm cũng làm khoảng cách giảm 12 km.",
+                  "en": "The slower bike closes the gap by 12 km too."
+                }
+              }
+            ]
+          },
+          {
+            "id": "catch",
+            "type": "mcq",
+            "kind": "real-world",
+            "prompt": {
+              "vi": "Xe 18 km/giờ đuổi theo xe 12 km/giờ. Mỗi giờ khoảng cách giảm bao nhiêu?",
+              "en": "An 18 km/h bike follows a 12 km/h bike. How much does the gap shrink in one hour?"
+            },
+            "explain": {
+              "vi": "Xe sau đi thêm 18 km, xe trước đi xa thêm 12 km. Hiệu là 6 km.",
+              "en": "The rear bike covers 18 km and the front bike covers 12 km. The gap shrinks by 6 km."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "6 km",
+                  "en": "6 km"
+                },
+                "feedback": {
+                  "vi": "Xe sau đi thêm 18 km, xe trước đi xa thêm 12 km. Hiệu là 6 km.",
+                  "en": "The rear bike covers 18 km and the front bike covers 12 km. The gap shrinks by 6 km."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "30 km",
+                  "en": "30 km"
+                },
+                "feedback": {
+                  "vi": "Cả hai đi cùng chiều. Xe trước vẫn đi xa thêm.",
+                  "en": "Both ride the same way. The front bike keeps moving away."
+                }
+              },
+              {
+                "text": {
+                  "vi": "18 km",
+                  "en": "18 km"
+                },
+                "feedback": {
+                  "vi": "Xe trước cũng đi nên cần trừ đoạn xe trước đi.",
+                  "en": "The front bike moves too, so subtract its distance."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review": {
+        "cards": [
+          {
+            "id": "speed",
+            "front": {
+              "vi": "Tìm vận tốc thế nào?",
+              "en": "How do you find speed?"
+            },
+            "back": {
+              "vi": "Lấy quãng đường chia thời gian.",
+              "en": "Divide distance by time."
+            }
+          },
+          {
+            "id": "dist",
+            "front": {
+              "vi": "Tìm quãng đường thế nào?",
+              "en": "How do you find distance?"
+            },
+            "back": {
+              "vi": "Lấy vận tốc nhân thời gian.",
+              "en": "Multiply speed by time."
+            }
+          },
+          {
+            "id": "time",
+            "front": {
+              "vi": "Tìm thời gian thế nào?",
+              "en": "How do you find time?"
+            },
+            "back": {
+              "vi": "Lấy quãng đường chia vận tốc.",
+              "en": "Divide distance by speed."
+            }
+          },
+          {
+            "id": "meet",
+            "front": {
+              "vi": "Hai xe tiến về nhau thì làm gì?",
+              "en": "What if two bikes approach each other?"
+            },
+            "back": {
+              "vi": "Cộng vận tốc để tìm mức giảm khoảng cách mỗi giờ.",
+              "en": "Add the speeds to find how much the gap shrinks each hour."
+            }
+          },
+          {
+            "id": "follow",
+            "front": {
+              "vi": "Xe nhanh đuổi xe chậm thì sao?",
+              "en": "What if a faster bike follows a slower one?"
+            },
+            "back": {
+              "vi": "Lấy hiệu hai vận tốc để biết khoảng cách giảm.",
+              "en": "Subtract the speeds to find how quickly the gap shrinks."
+            }
+          }
+        ]
+      }
+    }
+  });
+})(typeof window === 'undefined' ? globalThis : window);
