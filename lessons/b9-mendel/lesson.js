@@ -1,0 +1,644 @@
+/* [GPT] Đợt 7. Hình và câu hỏi tự soạn. */
+(function (root) {
+  'use strict';
+  root.KL.registerLesson({
+    "id": "b9-mendel",
+    "version": 3,
+    "minutes": 25,
+    "summary": {
+      "vi": "Khi hai cây đều cho hạt vàng, đời sau vẫn có thể có hạt xanh. Con thử phép lai một tính trạng.",
+      "en": "Two yellow-seed parents can produce green seeds. Explore a single-trait cross."
+    },
+    "terms": [
+      {
+        "vi": "allele",
+        "en": "allele"
+      },
+      {
+        "vi": "kiểu gene",
+        "en": "genotype"
+      },
+      {
+        "vi": "kiểu hình",
+        "en": "phenotype"
+      },
+      {
+        "vi": "phân li",
+        "en": "segregation"
+      }
+    ],
+    "videos": [
+      {
+        "kind": "search",
+        "lang": "vi",
+        "source": "YouTube",
+        "title": {
+          "vi": "Các quy luật di truyền của Mendel",
+          "en": "Mendelian inheritance"
+        },
+        "url": "https://www.youtube.com/results?search_query=C%C3%A1c%20quy%20lu%E1%BA%ADt%20di%20truy%E1%BB%81n%20c%E1%BB%A7a%20Mendel"
+      },
+      {
+        "kind": "search",
+        "lang": "en",
+        "source": "YouTube",
+        "title": {
+          "vi": "Các quy luật di truyền của Mendel",
+          "en": "Mendelian inheritance"
+        },
+        "url": "https://www.youtube.com/results?search_query=Mendelian%20inheritance"
+      }
+    ],
+    "steps": {
+      "hook": {
+        "scenario": {
+          "vi": "Hai cây đậu Hà Lan đều cho hạt vàng và đều có kiểu gene Aa.",
+          "en": "Two pea plants have yellow seeds and genotype Aa."
+        },
+        "prompt": {
+          "vi": "Trong phép lai Aa × Aa, vì sao có thể gặp hạt xanh?",
+          "en": "Why can green seeds appear in an Aa × Aa cross?"
+        },
+        "figure": {
+          "alt": {
+            "vi": "Hai cây đều cho hạt vàng và cùng có kiểu gene Aa.",
+            "en": "Both parents give yellow seeds and have genotype Aa."
+          },
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><circle cx=\"115\" cy=\"100\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"115\" y=\"106\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><text x=\"200\" y=\"107\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">×</text><circle cx=\"285\" cy=\"100\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"285\" y=\"106\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text></svg>"
+        },
+        "options": [
+          {
+            "text": {
+              "vi": "Đời con nhận a từ cả bố và mẹ",
+              "en": "The offspring receives a from each parent"
+            }
+          },
+          {
+            "text": {
+              "vi": "Hạt vàng đổi màu khi lớn",
+              "en": "Yellow seeds change as they grow"
+            }
+          },
+          {
+            "text": {
+              "vi": "Đời con chỉ nhận gene từ một bên",
+              "en": "The offspring gets the gene from one parent"
+            }
+          }
+        ],
+        "answer": 0,
+        "reveal": {
+          "vi": "Hai allele a tạo kiểu gene aa, cho hạt xanh.",
+          "en": "Two a alleles form aa and give a green seed."
+        }
+      },
+      "explore": {
+        "intro": {
+          "vi": "Con chọn kiểu gene của hai cây. Xem giao tử ghép thành từng cặp rồi đếm kiểu hình.",
+          "en": "Choose the parent genotypes. See how gametes pair and count the phenotypes."
+        },
+        "widget": "b9-mendel/cross-lab",
+        "tasks": [
+          {
+            "id": "first",
+            "text": {
+              "vi": "Lai AA với aa để xem F₁.",
+              "en": "Cross AA with aa to see the F₁."
+            },
+            "auto": true
+          },
+          {
+            "id": "second",
+            "text": {
+              "vi": "Lai Aa với Aa để xem F₂.",
+              "en": "Cross Aa with Aa to see the F₂."
+            },
+            "auto": true
+          }
+        ]
+      },
+      "why": {
+        "blocks": [
+          {
+            "type": "chain",
+            "items": [
+              {
+                "text": {
+                  "vi": "Cây AA lai với cây aa cho F₁ đều Aa.",
+                  "en": "Crossing AA with aa gives only Aa in the F₁ generation."
+                },
+                "alt": {
+                  "vi": "Cây AA lai với cây aa cho F₁ đều Aa.",
+                  "en": "Crossing AA with aa gives only Aa in the F₁ generation."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><circle cx=\"113\" cy=\"49\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"113\" y=\"55\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">AA</text><text x=\"200\" y=\"55\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">×</text><circle cx=\"287\" cy=\"49\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"287\" y=\"55\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">aa</text><path d=\"M200 71 V111 l-8 -9 m8 9 l8 -9\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"155\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"200\" y=\"161\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text></svg>"
+              },
+              {
+                "text": {
+                  "vi": "Khi tạo giao tử, hai allele phân li. Mỗi giao tử nhận một allele.",
+                  "en": "When gametes form, the two alleles separate. Each gamete gets one allele."
+                },
+                "alt": {
+                  "vi": "Khi tạo giao tử, hai allele phân li. Mỗi giao tử nhận một allele.",
+                  "en": "When gametes form, the two alleles separate. Each gamete gets one allele."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"50\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"200\" y=\"56\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><path d=\"M200 80 V104 M116 135 V104 H284 V135\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\"/><circle cx=\"116\" cy=\"161\" r=\"24\" fill=\"#e0f2fe\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"116\" y=\"167\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">A</text><circle cx=\"284\" cy=\"161\" r=\"24\" fill=\"#e0f2fe\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"284\" y=\"167\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">a</text></svg>"
+              }
+            ]
+          },
+          {
+            "type": "chain",
+            "items": [
+              {
+                "text": {
+                  "vi": "Cho F₁ (Aa) giao phấn, F₂ có tỉ lệ kiểu gene 1 AA : 2 Aa : 1 aa.",
+                  "en": "Crossing F₁ (Aa) plants gives an F₂ genotype ratio of 1 AA : 2 Aa : 1 aa."
+                },
+                "alt": {
+                  "vi": "Cho F₁ (Aa) giao phấn, F₂ có tỉ lệ kiểu gene 1 AA : 2 Aa : 1 aa.",
+                  "en": "Crossing F₁ (Aa) plants gives an F₂ genotype ratio of 1 AA : 2 Aa : 1 aa."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M110 74 H290 V200 H110 Z M200 74 V200 M110 139 H290\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"155\" y=\"62\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">A</text><text x=\"245\" y=\"62\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">a</text><text x=\"91\" y=\"111\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">A</text><text x=\"91\" y=\"171\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">a</text><circle cx=\"155\" cy=\"109\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"155\" y=\"115\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">AA</text><circle cx=\"245\" cy=\"109\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"245\" y=\"115\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"155\" cy=\"169\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"155\" y=\"175\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"245\" cy=\"169\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"245\" y=\"175\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">aa</text></svg>"
+              },
+              {
+                "text": {
+                  "vi": "Vì A trội hoàn toàn, kiểu hình dự kiến là ba vàng, một xanh.",
+                  "en": "With complete dominance, the expected phenotype ratio is three yellow to one green."
+                },
+                "alt": {
+                  "vi": "Vì A trội hoàn toàn, kiểu hình dự kiến là ba vàng, một xanh.",
+                  "en": "With complete dominance, the expected phenotype ratio is three yellow to one green."
+                },
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"86\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">AA</text><circle cx=\"162\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"162\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"238\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"238\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"314\" cy=\"113\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"314\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">aa</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">3 : 1</text></svg>"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "kind": "myth",
+            "text": {
+              "vi": "Allele lặn vẫn có thể truyền sang đời sau, ngay cả khi tính trạng lặn không biểu hiện.",
+              "en": "A recessive allele can pass to offspring even when its trait is hidden."
+            }
+          },
+          {
+            "type": "callout",
+            "kind": "myth",
+            "text": {
+              "vi": "Tỉ lệ 3 : 1 là tỉ lệ dự kiến. Mỗi nhóm bốn hạt không nhất thiết có đúng một hạt xanh.",
+              "en": "The 3 : 1 ratio is an expectation. Each set of four seeds need not contain exactly one green seed."
+            }
+          },
+          {
+            "type": "callout",
+            "kind": "model",
+            "text": {
+              "vi": "Mô hình xét một gene với hai allele và trội hoàn toàn. Nhiều tính trạng thực tế phức tạp hơn.",
+              "en": "The model considers one gene with two alleles and complete dominance. Many real traits are more complex."
+            }
+          },
+          {
+            "type": "check",
+            "question": {
+              "id": "check-gamete",
+              "type": "mcq",
+              "kind": "explain",
+              "prompt": {
+                "vi": "Mỗi giao tử của cây Aa nhận gì?",
+                "en": "What does each gamete from an Aa plant receive?"
+              },
+              "explain": {
+                "vi": "Hai allele phân li khi tạo giao tử.",
+                "en": "The two alleles separate when gametes form."
+              },
+              "options": [
+                {
+                  "text": {
+                    "vi": "Một allele A hoặc a",
+                    "en": "One allele, A or a"
+                  },
+                  "feedback": {
+                    "vi": "Hai allele phân li khi tạo giao tử.",
+                    "en": "The two alleles separate when gametes form."
+                  },
+                  "correct": true
+                },
+                {
+                  "text": {
+                    "vi": "Cả hai allele A và a",
+                    "en": "Both alleles A and a"
+                  },
+                  "feedback": {
+                    "vi": "Mỗi giao tử chỉ mang một allele của cặp đang xét.",
+                    "en": "Each gamete carries just one allele of the pair."
+                  }
+                },
+                {
+                  "text": {
+                    "vi": "Chỉ allele trội A",
+                    "en": "Only the dominant allele A"
+                  },
+                  "feedback": {
+                    "vi": "Cả A và a đều có thể đi vào giao tử.",
+                    "en": "Either A or a can go into a gamete."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "summary": {
+        "figure": {
+          "alt": {
+            "vi": "Khi hai cây đều cho hạt vàng, đời sau vẫn có thể có hạt xanh. Con thử phép lai một tính trạng.",
+            "en": "Two yellow-seed parents can produce green seeds. Explore a single-trait cross."
+          },
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"13\" width=\"152\" height=\"42\" rx=\"12\" fill=\"#ddd6fe\"/><text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"21\" font-weight=\"700\">Mendel</text><path d=\"M200 54 V75 H68 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"6\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(10 96) scale(.29)\"><circle cx=\"113\" cy=\"49\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"287\" cy=\"49\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M200 71 V111 l-8 -9 m8 9 l8 -9\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"155\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/></g><text x=\"68\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">F₁</text><path d=\"M200 54 V75 H200 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"138\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(142 96) scale(.29)\"><path d=\"M110 74 H290 V200 H110 Z M200 74 V200 M110 139 H290\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"109\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"109\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"169\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"169\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/></g><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Kiểu gene</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Genotype</text><path d=\"M200 54 V75 H332 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"270\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(274 96) scale(.29)\"><circle cx=\"86\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"238\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"314\" cy=\"113\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/></g><text class=\"vi\" x=\"332\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Kiểu hình</text><text class=\"en\" x=\"332\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Phenotype</text></svg>"
+        },
+        "keyPoints": [
+          {
+            "text": {
+              "vi": "Cây AA lai với cây aa cho F₁ đều Aa.",
+              "en": "Crossing AA with aa gives only Aa in the F₁ generation."
+            },
+            "alt": {
+              "vi": "Cây AA lai với cây aa cho F₁ đều Aa.",
+              "en": "Crossing AA with aa gives only Aa in the F₁ generation."
+            },
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><circle cx=\"113\" cy=\"49\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"113\" y=\"55\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">AA</text><text x=\"200\" y=\"55\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">×</text><circle cx=\"287\" cy=\"49\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"287\" y=\"55\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">aa</text><path d=\"M200 71 V111 l-8 -9 m8 9 l8 -9\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"155\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"200\" y=\"161\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text></svg>"
+          },
+          {
+            "text": {
+              "vi": "Kiểu gene F₂ có tỉ lệ 1 : 2 : 1.",
+              "en": "The F₂ genotype ratio is 1 : 2 : 1."
+            },
+            "alt": {
+              "vi": "Cho F₁ (Aa) giao phấn, F₂ có tỉ lệ kiểu gene 1 AA : 2 Aa : 1 aa.",
+              "en": "Crossing F₁ (Aa) plants gives an F₂ genotype ratio of 1 AA : 2 Aa : 1 aa."
+            },
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M110 74 H290 V200 H110 Z M200 74 V200 M110 139 H290\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"155\" y=\"62\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">A</text><text x=\"245\" y=\"62\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">a</text><text x=\"91\" y=\"111\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">A</text><text x=\"91\" y=\"171\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">a</text><circle cx=\"155\" cy=\"109\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"155\" y=\"115\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">AA</text><circle cx=\"245\" cy=\"109\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"245\" y=\"115\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"155\" cy=\"169\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"155\" y=\"175\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"245\" cy=\"169\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"245\" y=\"175\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">aa</text></svg>"
+          },
+          {
+            "text": {
+              "vi": "Vì A trội hoàn toàn, kiểu hình dự kiến là ba vàng, một xanh.",
+              "en": "With complete dominance, the expected phenotype ratio is three yellow to one green."
+            },
+            "alt": {
+              "vi": "Vì A trội hoàn toàn, kiểu hình dự kiến là ba vàng, một xanh.",
+              "en": "With complete dominance, the expected phenotype ratio is three yellow to one green."
+            },
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"86\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">AA</text><circle cx=\"162\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"162\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"238\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"238\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"314\" cy=\"113\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"314\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">aa</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">3 : 1</text></svg>"
+          }
+        ]
+      },
+      "practice": {
+        "questions": [
+          {
+            "id": "unknown-yellow",
+            "type": "mcq",
+            "kind": "explain",
+            "prompt": {
+              "vi": "Cây hạt vàng chưa biết kiểu gene lai với cây aa. Đời con 100% hạt vàng. Cây hạt vàng có kiểu gene gì?",
+              "en": "A yellow-seeded plant of unknown genotype is crossed with an aa plant. All offspring have yellow seeds. What is the yellow plant's genotype?"
+            },
+            "explain": {
+              "vi": "Đây là phép lai phân tích. Cây aa chỉ cho giao tử a, nên đời con toàn vàng khi cây kia chỉ cho giao tử A.",
+              "en": "This is a test cross. The aa plant only gives a gametes, so all offspring are yellow only if the other plant only gives A gametes."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "AA (đồng hợp)",
+                  "en": "AA (homozygous)"
+                },
+                "feedback": {
+                  "vi": "Cây AA chỉ cho giao tử A, nên mọi cây con là Aa, hạt vàng.",
+                  "en": "An AA plant only gives A gametes, so every offspring is Aa with yellow seeds."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Aa (dị hợp)",
+                  "en": "Aa (heterozygous)"
+                },
+                "feedback": {
+                  "vi": "Cây Aa lai với aa sẽ cho khoảng 1 vàng : 1 xanh.",
+                  "en": "Aa crossed with aa gives about 1 yellow : 1 green."
+                }
+              },
+              {
+                "text": {
+                  "vi": "aa (đồng hợp lặn)",
+                  "en": "aa (homozygous recessive)"
+                },
+                "feedback": {
+                  "vi": "Cây aa có hạt xanh, không phải hạt vàng.",
+                  "en": "An aa plant has green seeds, not yellow ones."
+                }
+              }
+            ]
+          },
+          {
+            "id": "hidden",
+            "type": "mcq",
+            "kind": "find-error",
+            "prompt": {
+              "vi": "Một bạn nói hạt vàng Aa đã mất allele a. Bạn ấy sai ở đâu?",
+              "en": "A friend says an Aa yellow seed has lost allele a. What is wrong?"
+            },
+            "explain": {
+              "vi": "Tính trạng lặn không biểu hiện ở Aa, nhưng allele a vẫn có mặt.",
+              "en": "The recessive trait is hidden in Aa, but allele a remains."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Aa vẫn mang allele a",
+                  "en": "Aa still carries allele a"
+                },
+                "feedback": {
+                  "vi": "Tính trạng lặn không biểu hiện ở Aa, nhưng allele a vẫn có mặt.",
+                  "en": "The recessive trait is hidden in Aa, but allele a remains."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Aa chỉ còn allele A",
+                  "en": "Aa only has allele A left"
+                },
+                "feedback": {
+                  "vi": "Kí hiệu Aa ghi cả allele A và allele a.",
+                  "en": "The notation Aa lists both allele A and allele a."
+                }
+              },
+              {
+                "text": {
+                  "vi": "a biến thành allele A",
+                  "en": "a turns into allele A"
+                },
+                "feedback": {
+                  "vi": "Trội hoàn toàn mô tả kiểu hình, không làm allele này biến thành allele kia.",
+                  "en": "Complete dominance describes the phenotype. It does not change one allele into another."
+                }
+              }
+            ]
+          },
+          {
+            "id": "test-cross",
+            "type": "mcq",
+            "kind": "what-if",
+            "prompt": {
+              "vi": "Nếu lai cây Aa với cây aa thì kiểu hình có tỉ lệ dự kiến nào?",
+              "en": "What phenotype ratio is expected when Aa is crossed with aa?"
+            },
+            "explain": {
+              "vi": "Cây aa cho giao tử a. Cây Aa cho A hoặc a, nên đời con là Aa hoặc aa.",
+              "en": "The aa parent gives a. The Aa parent gives A or a, so the offspring are Aa or aa."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Một vàng, một xanh",
+                  "en": "One yellow to one green"
+                },
+                "feedback": {
+                  "vi": "Cây aa cho giao tử a. Cây Aa cho A hoặc a, nên đời con là Aa hoặc aa.",
+                  "en": "The aa parent gives a. The Aa parent gives A or a, so the offspring are Aa or aa."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Ba vàng, một xanh",
+                  "en": "Three yellow to one green"
+                },
+                "feedback": {
+                  "vi": "Tỉ lệ đó ứng với hai bố mẹ đều Aa trong mô hình này.",
+                  "en": "That ratio requires two Aa parents in this model."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Chỉ có hạt vàng",
+                  "en": "Only yellow seeds"
+                },
+                "feedback": {
+                  "vi": "Khi hai giao tử đều mang a, con có kiểu gene aa và hạt xanh.",
+                  "en": "Two a gametes produce aa, which gives green seeds."
+                }
+              }
+            ]
+          },
+          {
+            "id": "ratio",
+            "type": "mcq",
+            "kind": "explain",
+            "prompt": {
+              "vi": "Vì sao cả AA và Aa đều cho hạt vàng?",
+              "en": "Why do both AA and Aa give yellow seeds?"
+            },
+            "explain": {
+              "vi": "Trong ví dụ này, chỉ cần có A thì kiểu hình vàng đã xuất hiện.",
+              "en": "One copy of A is enough to give yellow in this example."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "A trội hoàn toàn so với a",
+                  "en": "A is completely dominant over a"
+                },
+                "feedback": {
+                  "vi": "Trong ví dụ này, chỉ cần có A thì kiểu hình vàng đã xuất hiện.",
+                  "en": "One copy of A is enough to give yellow in this example."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "a bị loại khỏi cây Aa",
+                  "en": "a is lost from the Aa plant"
+                },
+                "feedback": {
+                  "vi": "Cây Aa vẫn mang allele a và có thể truyền cho đời sau.",
+                  "en": "An Aa plant still carries a and can pass it on."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Màu hạt theo cây mẹ",
+                  "en": "Colour comes from the mother"
+                },
+                "feedback": {
+                  "vi": "Con nhận một allele từ mỗi cây bố mẹ.",
+                  "en": "Offspring receive one allele from each parent."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "intro": {
+          "vi": "Con thử dùng điều vừa học trong các tình huống sau.",
+          "en": "Use what you learned in these situations."
+        },
+        "questions": [
+          {
+            "id": "green",
+            "type": "mcq",
+            "kind": "real-world",
+            "prompt": {
+              "vi": "Trong phép lai Aa × Aa, vì sao có thể gặp hạt xanh?",
+              "en": "Why can green seeds appear in an Aa × Aa cross?"
+            },
+            "explain": {
+              "vi": "Hai allele a tạo kiểu gene aa, cho hạt xanh.",
+              "en": "Two a alleles form aa and give a green seed."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Đời con nhận a từ cả bố và mẹ",
+                  "en": "The offspring receives a from each parent"
+                },
+                "feedback": {
+                  "vi": "Hai allele a tạo kiểu gene aa, cho hạt xanh.",
+                  "en": "Two a alleles form aa and give a green seed."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Hạt vàng đổi màu khi lớn",
+                  "en": "Yellow seeds change as they grow"
+                },
+                "feedback": {
+                  "vi": "Màu hạt xanh ở đây do kiểu gene aa.",
+                  "en": "The green colour here comes from genotype aa."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Đời con chỉ nhận gene từ một bên",
+                  "en": "The offspring gets the gene from one parent"
+                },
+                "feedback": {
+                  "vi": "Mỗi bên góp một allele vào cặp.",
+                  "en": "Each parent contributes one allele to the pair."
+                }
+              }
+            ]
+          },
+          {
+            "id": "sample",
+            "type": "mcq",
+            "kind": "real-world",
+            "prompt": {
+              "vi": "Gieo bốn hạt từ phép lai Aa × Aa, có chắc gặp đúng một hạt xanh không?",
+              "en": "Are exactly one in four seeds guaranteed to be green after an Aa × Aa cross?"
+            },
+            "explain": {
+              "vi": "Với mẫu nhỏ, số hạt xanh có thể khác tỉ lệ dự kiến.",
+              "en": "Small samples can differ from the expected ratio."
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Không, đó là tỉ lệ dự kiến",
+                  "en": "No, it is an expected ratio"
+                },
+                "feedback": {
+                  "vi": "Với mẫu nhỏ, số hạt xanh có thể khác tỉ lệ dự kiến.",
+                  "en": "Small samples can differ from the expected ratio."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Có, cứ bốn hạt là một xanh",
+                  "en": "Yes, every four includes one green"
+                },
+                "feedback": {
+                  "vi": "Các ô trong bảng chỉ cho biết khả năng, không phải thứ tự hạt.",
+                  "en": "The boxes show possibilities, not the order of the seeds."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Không, tất cả đều vàng",
+                  "en": "No, every seed will be yellow"
+                },
+                "feedback": {
+                  "vi": "Cả hai cây đều có thể góp allele a, tạo hạt xanh.",
+                  "en": "Both plants may contribute a, giving green seeds."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review": {
+        "cards": [
+          {
+            "id": "first",
+            "front": {
+              "vi": "AA lai aa cho đời con nào?",
+              "en": "What offspring does AA crossed with aa give?"
+            },
+            "back": {
+              "vi": "F₁ đều Aa. Nếu A trội hoàn toàn, mọi cây F₁ biểu hiện tính trạng trội.",
+              "en": "All F₁ are Aa. If A is completely dominant, they all show the dominant trait."
+            }
+          },
+          {
+            "id": "sep",
+            "front": {
+              "vi": "Hai allele phân li khi nào?",
+              "en": "When do the two alleles segregate?"
+            },
+            "back": {
+              "vi": "Khi tạo giao tử, mỗi giao tử nhận một allele của cặp.",
+              "en": "During gamete formation, each gamete gets one allele of the pair."
+            }
+          },
+          {
+            "id": "geno",
+            "front": {
+              "vi": "Aa × Aa cho tỉ lệ kiểu gene nào?",
+              "en": "What genotype ratio comes from Aa × Aa?"
+            },
+            "back": {
+              "vi": "Tỉ lệ dự kiến là 1 AA : 2 Aa : 1 aa.",
+              "en": "The expected ratio is 1 AA : 2 Aa : 1 aa."
+            }
+          },
+          {
+            "id": "pheno",
+            "front": {
+              "vi": "Vì sao tỉ lệ kiểu hình là 3 : 1?",
+              "en": "Why is the phenotype ratio 3 : 1?"
+            },
+            "back": {
+              "vi": "AA và Aa biểu hiện kiểu hình trội. Chỉ aa biểu hiện kiểu hình lặn.",
+              "en": "AA and Aa show the dominant phenotype. Only aa shows the recessive phenotype."
+            }
+          },
+          {
+            "id": "sample",
+            "front": {
+              "vi": "Tỉ lệ dự kiến có đúng cho từng nhóm bốn hạt không?",
+              "en": "Does the expected ratio hold for each group of four seeds?"
+            },
+            "back": {
+              "vi": "Số hạt xanh trong một nhóm nhỏ có thể khác dự kiến.",
+              "en": "The number of green seeds in a small group may differ from the expectation."
+            }
+          }
+        ]
+      }
+    }
+  });
+})(typeof window === 'undefined' ? globalThis : window);
