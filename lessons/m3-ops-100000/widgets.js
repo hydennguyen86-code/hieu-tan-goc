@@ -291,7 +291,28 @@
     return null;
   }
 
-  var model = { MAX: MAX, PLACES: PLACES, EXAMPLES: EXAMPLES, STORIES: STORIES, fmt: fmt, digitsOf: digitsOf,
+  /** "Con tự làm": the child writes the digit of column `col` (from the right). Returns null when right, else what went wrong:
+   *  { kind: 'forgot-carry' | 'wrote-tens' | 'reversed' | 'other', vi, en }. Kinds (the usual mistakes):
+   *  + forgot-carry: wrote (x + y) without the carried 1; wrote-tens: wrote the tens digit of the column sum;
+   *  − reversed: did (bottom − top) instead of taking 10; forgot-carry: took the bottom digit without the carried 1. */
+  function diagnose(op, a, b, col, digit) {
+    var o = opOf(op), all = stepsFor(o, a, b).steps;
+    if (typeof col !== 'number' || Math.floor(col) !== col || col < 0 || col >= all.length) fail('diagnose: no column ' + col);
+    var s = all[col];
+    if (digit === s.write) return null;
+    var x = s.top || 0, y = s.bottom || 0, c = s.carryIn;
+    if (o === '+') {
+      if (c && digit === (x + y) % 10) return { kind: 'forgot-carry', vi: 'Con quên cộng 1 đã nhớ từ hàng bên phải: ' + x + ' + ' + y + ' + 1 = ' + s.total + '.', en: 'You forgot the 1 carried from the right: ' + x + ' + ' + y + ' + 1 = ' + s.total + '.' };
+      if (s.total >= 10 && col < all.length - 1 && digit === Math.floor(s.total / 10)) return { kind: 'wrote-tens', vi: 'Con viết chữ số hàng chục của ' + s.total + '. Chỉ viết chữ số hàng đơn vị, còn 1 thì nhớ sang trái.', en: 'You wrote the tens digit of ' + s.total + '. Write only its ones digit and carry the 1 to the left.' };
+      return { kind: 'other', vi: 'Chưa đúng. Con cộng lại: ' + x + ' + ' + y + (c ? ' + 1 (nhớ)' : '') + '.', en: 'Not yet. Add again: ' + x + ' + ' + y + (c ? ' + 1 (carried)' : '') + '.' };
+    }
+    if (s.borrow && (digit === s.under - x || (y > x && digit === y - x))) return { kind: 'reversed', vi: 'Con lấy số dưới trừ số trên. ' + x + ' không trừ được ' + s.under + ' thì lấy ' + (x + 10) + ' − ' + s.under + ', rồi nhớ 1.', en: 'You took the top from the bottom. ' + x + ' is less than ' + s.under + ', so take ' + (x + 10) + ' − ' + s.under + ' and carry 1.' };
+    if (c && digit === (x >= y ? x - y : x + 10 - y)) return { kind: 'forgot-carry', vi: 'Con quên thêm 1 đã nhớ vào số dưới: ' + y + ' thêm 1 bằng ' + s.under + ', rồi mới trừ.', en: 'You forgot to add the carried 1 below: ' + y + ' plus 1 is ' + s.under + ', then subtract.' };
+    return { kind: 'other', vi: 'Chưa đúng. ' + (s.borrow ? x + ' không trừ được ' + s.under + ', lấy ' + (x + 10) + ' − ' + s.under + '.' : 'Con trừ lại: ' + x + ' − ' + s.under + '.'),
+      en: 'Not yet. ' + (s.borrow ? x + ' is less than ' + s.under + ': take ' + (x + 10) + ' − ' + s.under + '.' : 'Subtract again: ' + x + ' − ' + s.under + '.') };
+  }
+
+  var model = { MAX: MAX, diagnose: diagnose, PLACES: PLACES, EXAMPLES: EXAMPLES, STORIES: STORIES, fmt: fmt, digitsOf: digitsOf,
     addSteps: addSteps, subSteps: subSteps, stepsFor: stepsFor, check: check, inverse: inverse, invalid: invalid,
     carries: carries, zeroBorrows: zeroBorrows, addNoCarry: addNoCarry, subReversed: subReversed, subNoCarry: subNoCarry,
     storyOp: storyOp, storyAnswer: storyAnswer, story: story, barSvg: barSvg,
@@ -306,8 +327,8 @@
       '.oc5-wheel button{min-width:44px;min-height:40px;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:800;font-size:1rem;cursor:pointer}' +
       '.oc5-dg{min-width:44px;text-align:center;font-size:1.5rem;font-weight:800;border-radius:10px;padding:.1rem 0}' +
       '.oc5-sign{font-size:1.6rem;font-weight:800;padding:0 .3rem}.oc5-svg{max-width:440px;margin:0 auto;display:block}' +
-      '.oc5-lab .wk-seg{flex-wrap:wrap}.oc5-story{font-weight:700;line-height:1.45}.oc5-row.oc5-ops{align-items:stretch}.oc5-ops .wk-btn{min-height:54px;font-size:1rem;flex:1 1 8rem;white-space:nowrap}');
-    var st = { view: 'calc', op: '+', a: 47386, b: 25748, k: 0, checked: false, story: 'join', picked: null, solved: {} };
+      '.oc5-lab .wk-seg{flex-wrap:wrap}.oc5-story{font-weight:700;line-height:1.45}.oc5-row.oc5-ops{align-items:stretch}.oc5-ops .wk-btn{min-height:54px;font-size:1rem;flex:1 1 8rem;white-space:nowrap}.oc5-pad[hidden]{display:none}.oc5-pad .wk-btn{flex:1 1 2.6rem;min-width:44px;min-height:48px;font-size:1.2rem;font-weight:800}.oc5-pad-q{flex:1 1 100%}');
+    var st = { view: 'calc', op: '+', a: 47386, b: 25748, k: 0, checked: false, self: false, oops: null, story: 'join', picked: null, solved: {} };
     var wrap = h('div.oc5-lab');
     host.appendChild(wrap);
 
@@ -366,33 +387,55 @@
       h('div.wk-group', null, [bi({ vi: 'Số thứ hai', en: 'Second number' }, 'span', 'wk-label'), h('div.oc5-num', null, [signBox, bWheels.node])])]));
     var svgBox = h('div', { 'data-role': 'calc' });
     cPane.appendChild(svgBox);
+    var whoSeg = seg({ vi: 'Ai tính?', en: 'Who works it out?' }, 'who', function () {
+      return [{ value: 'machine', label: { vi: 'Máy làm', en: 'The machine' } }, { value: 'self', label: { vi: 'Con tự làm', en: 'You do it' } }];
+    }, function () { return st.self ? 'self' : 'machine'; }, function (v) { st.self = v === 'self'; st.k = 0; st.checked = false; st.oops = null; draw(); });
+    cPane.insertBefore(h('div.wk-controls', null, [whoSeg.node]), svgBox);
+    /* "Con tự làm": a digit pad writes the digit of the current column; a wrong digit is named (forgot the carry, swapped the digits...) */
+    var pad = h('div.oc5-row.oc5-pad', { 'data-role': 'pad' });
+    function tapDigit(d) {
+      var calc = stepsFor(st.op, st.a, st.b);
+      if (st.k >= calc.steps.length) return;
+      var why = diagnose(st.op, st.a, st.b, st.k, d);
+      if (why) { st.oops = why; draw(); return; }
+      st.oops = null; st.k++;
+      skipUnwritten(calc);
+      draw();
+      if (st.k >= calc.steps.length) finished(true);
+    }
+    function skipUnwritten(calc) { while (st.op === '-' && st.k < calc.steps.length && !calc.steps[st.k].written) st.k++; }   // a 0 at the front is not written
+    function finished(self) {
+      if (st.op === '+' && carries('+', st.a, st.b) >= 2) ctx.done('add');
+      if (st.op === '-' && zeroBorrows(st.a, st.b).length) ctx.done('sub-zero');
+      if (self) ctx.done('self');
+    }
     var stepBtn = h('button.wk-btn.oc5-big', { type: 'button', 'data-role': 'step', onclick: function () { go(1); } }, bi({ vi: 'Bước tiếp', en: 'Next step' }));
     var allBtn = h('button.wk-btn.oc5-big', { type: 'button', 'data-role': 'all', onclick: function () { go(99); } }, bi({ vi: 'Hiện hết', en: 'Show all' }));
-    var resetBtn = h('button.wk-btn.oc5-big', { type: 'button', 'data-role': 'reset', onclick: function () { st.k = 0; st.checked = false; draw(); } }, bi({ vi: 'Làm lại', en: 'Start again' }));
+    var resetBtn = h('button.wk-btn.oc5-big', { type: 'button', 'data-role': 'reset', onclick: function () { st.k = 0; st.checked = false; st.oops = null; draw(); } }, bi({ vi: 'Làm lại', en: 'Start again' }));
     var checkBtn = h('button.wk-btn.oc5-big', { type: 'button', 'data-role': 'check', onclick: function () { st.checked = true; ctx.done('check'); draw(); } }, bi({ vi: 'Thử lại', en: 'Check it' }));
+    cPane.appendChild(pad);
     cPane.appendChild(h('div.oc5-row', null, [stepBtn, allBtn, resetBtn, checkBtn]));
     var out = h('div.wk-readout', { 'data-role': 'out' });
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
     cPane.appendChild(out);
     cPane.appendChild(msg);
 
-    function fresh() { st.k = 0; st.checked = false; aWheels.draw(); bWheels.draw(); exSeg.draw(); draw(); }
-    function changed() { st.k = 0; st.checked = false; exSeg.draw(); draw(); }
+    function fresh() { st.k = 0; st.checked = false; st.oops = null; aWheels.draw(); bWheels.draw(); exSeg.draw(); draw(); }
+    function changed() { st.k = 0; st.checked = false; st.oops = null; exSeg.draw(); draw(); }
     function go(n) {
       if (invalid(st.op, st.a, st.b)) return;
       var calc = stepsFor(st.op, st.a, st.b);
       st.k = Math.min(calc.steps.length, st.k + n);
       draw();
-      if (st.k === calc.steps.length) {
-        if (st.op === '+' && carries('+', st.a, st.b) >= 2) ctx.done('add');
-        if (st.op === '-' && zeroBorrows(st.a, st.b).length) ctx.done('sub-zero');
-      }
+      if (st.k === calc.steps.length) finished(false);
     }
     function draw() {
       KL.ui.clear(svgBox); KL.ui.clear(out); KL.ui.clear(msg);
       signBox.textContent = st.op === '-' ? '−' : '+';
       var bad = invalid(st.op, st.a, st.b);
       [stepBtn, allBtn, resetBtn, checkBtn].forEach(function (b) { b.disabled = !!bad; });
+      stepBtn.hidden = allBtn.hidden = st.self;
+      KL.ui.clear(pad); pad.hidden = !st.self;
       if (bad) { msg.appendChild(bi(bad)); return; }
       var calc = stepsFor(st.op, st.a, st.b), n = calc.steps.length, done = st.k >= n, H = columnHeight(st.op) + 16;
       var svg = S.create(400, H, { class: 'oc5-svg', alt: { vi: 'Phép tính đặt theo cột', en: 'The calculation written in columns' } });
@@ -400,11 +443,20 @@
       svgBox.appendChild(svg);
       var sign = st.op === '-' ? ' − ' : ' + ', eq = fmt(st.a) + sign + fmt(st.b) + ' = ' + (done ? fmt(calc.result) : '?');
       out.appendChild(bi({ vi: eq, en: eq }, 'span', 'wk-value'));
-      stepBtn.disabled = done; allBtn.disabled = done; checkBtn.disabled = !done; resetBtn.disabled = st.k === 0;
-      var m;
-      if (st.k === 0) m = { vi: 'Đặt thẳng cột, tính từ phải sang trái, bắt đầu ở hàng đơn vị. Bấm “Bước tiếp”.', en: 'Line up the places and work from right to left, starting with the ones. Press “Next step”.' };
-      else { var s = calc.steps[st.k - 1], P = PLACES[s.col]; m = { vi: P.vi.charAt(0).toUpperCase() + P.vi.slice(1) + ': ' + s.say.vi, en: P.en.charAt(0).toUpperCase() + P.en.slice(1) + ': ' + s.say.en }; }
-      msg.appendChild(bi(m));
+      stepBtn.disabled = done; allBtn.disabled = done; checkBtn.disabled = !done; resetBtn.disabled = st.k === 0 && !st.oops;
+      if (st.self && !done) {
+        var cur = calc.steps[st.k], Pc = PLACES[cur.col], digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].concat(cur.write >= 10 ? [cur.write] : []);
+        pad.appendChild(bi({ vi: Pc.vi.charAt(0).toUpperCase() + Pc.vi.slice(1) + ' viết số mấy?', en: 'What do you write in the ' + Pc.en + '?' }, 'div', 'wk-label oc5-pad-q'));
+        digits.forEach(function (d) { pad.appendChild(h('button.wk-btn', { type: 'button', 'data-digit': String(d), onclick: function () { tapDigit(d); } }, h('span', { text: String(d) }))); });
+      }
+      var m, sa = String(st.a).length, sb = String(st.b).length;
+      if (st.oops) m = st.oops;
+      else if (st.k === 0) m = sa !== sb
+        ? { vi: 'Đặt thẳng cột: ' + fmt(sa < sb ? st.a : st.b) + ' có ít chữ số hơn nên lùi sang phải, chữ số cuối thẳng hàng đơn vị. ' + (st.self ? 'Con viết từ hàng đơn vị.' : 'Bấm “Bước tiếp”.'),
+            en: 'Line up the places: ' + fmt(sa < sb ? st.a : st.b) + ' has fewer digits, so it sits further right, its last digit under the ones. ' + (st.self ? 'Start with the ones.' : 'Press “Next step”.') }
+        : { vi: 'Đặt thẳng cột, tính từ phải sang trái, bắt đầu ở hàng đơn vị. ' + (st.self ? 'Con chọn chữ số cần viết.' : 'Bấm “Bước tiếp”.'), en: 'Line up the places and work from right to left, starting with the ones. ' + (st.self ? 'Choose the digit to write.' : 'Press “Next step”.') };
+      else { var s = calc.steps[st.k - 1], P = PLACES[s.col]; m = { vi: (st.self ? 'Đúng rồi! ' : '') + P.vi.charAt(0).toUpperCase() + P.vi.slice(1) + ': ' + s.say.vi, en: (st.self ? 'Right! ' : '') + P.en.charAt(0).toUpperCase() + P.en.slice(1) + ': ' + s.say.en }; }
+      msg.appendChild(h('div', { 'data-oops': st.oops ? st.oops.kind : null }, bi(m)));
       if (done && st.checked) {
         var inv = inverse(st.op, st.a, st.b, calc.result), first = st.op === '+' ? { vi: 'được số hạng thứ nhất', en: 'gives the first number back' } : { vi: 'được số bị trừ', en: 'gives the starting number back' };
         msg.appendChild(bi({ vi: 'Thử lại: ' + inv.vi + ', ' + first.vi + '. Đúng rồi!', en: 'Check: ' + inv.en + ', ' + first.en + '. Correct!' }, 'div'));

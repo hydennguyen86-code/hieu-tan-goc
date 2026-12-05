@@ -163,6 +163,16 @@
   })();
 
   /* ---------- apply: a stadium board (plain drawing) ---------- */
+  /* check: number cards, no counts written (the child counts): 4 × 10 000, 2 × 100, 6 × 1 = 40 206 */
+  var figCards40206 = card(M.cardsSvg(M.cards(40206), { y: 6, step: 24 }), 182);   // spread out so each card can be counted
+  /* apply: a number line from 20 000 to 25 000 in 5 equal gaps, only the two ends written; red arrow at the third gap */
+  var figLine23000 = card((function () {
+    var y = 104, x0 = 50, step = 60, s = '<line x1="34" y1="' + y + '" x2="372" y2="' + y + '" stroke="' + INK + '" stroke-width="3"/><path d="M372,' + (y - 7) + ' L384,' + y + ' L372,' + (y + 7) + ' Z" fill="' + INK + '"/>';
+    for (var i = 0; i <= 5; i++) s += '<line class="tick" data-value="' + (20000 + i * 1000) + '" x1="' + (x0 + i * step) + '" y1="' + (y - 12) + '" x2="' + (x0 + i * step) + '" y2="' + (y + 12) + '" stroke="' + INK + '" stroke-width="3"/>';
+    s += num(x0, y + 40, '20 000', 22, INK) + num(x0 + 5 * step, y + 40, '25 000', 22, INK);
+    return s + arrow(x0 + 3 * step, 36, x0 + 3 * step, y - 18, RED) + num(x0 + 3 * step + 24, 46, '?', 30, RED);
+  })(), 164);
+
   var figBoard = card(rect(20, 14, 360, 150, '#0f172a', '#334155', 4, 14) + '<line x1="200" y1="30" x2="200" y2="148" stroke="#334155" stroke-width="3"/>' +
     T(110, 56, 'Trận 1', 'Match 1', { size: 22, weight: 800, fill: '#e2e8f0' }) + num(110, 130, '38 460', 34, '#fde047') +
     T(290, 56, 'Trận 2', 'Match 2', { size: 22, weight: 800, fill: '#e2e8f0' }) + num(290, 130, '38 604', 34, '#86efac') +
@@ -231,7 +241,6 @@
 
       why: {
         blocks: [
-          { type: 'text', text: q('Thẻ số cũng như khối đếm: cứ **10 thẻ nhỏ** đổi được **1 thẻ lớn**.', 'Number cards work like blocks: **10 small cards** trade for **1 bigger card**.') },
           { type: 'chain', title: q('Mười đổi một', 'Ten make one'), items: [
             { svg: picTen1000, alt: q('10 thẻ 1 000 đổi được 1 thẻ 10 000.', '10 cards of 1 000 trade for 1 card of 10 000.'),
               text: q('10 nghìn là 1 chục nghìn, viết 10 000.', '10 thousands make 1 ten thousand: 10 000.') },
@@ -258,6 +267,15 @@
             { svg: picExpand, alt: q('42 357 = 40 000 + 2 000 + 300 + 50 + 7, mỗi số một màu theo hàng.', '42 357 = 40 000 + 2 000 + 300 + 50 + 7, each part in its place colour.'),
               text: q('Viết thành tổng: 40 000 + 2 000 + 300 + 50 + 7.', 'As a sum: 40 000 + 2 000 + 300 + 50 + 7.') }
           ] },
+          { type: 'check', question: { id: 'c-cards', type: 'mcq',
+            figure: { svg: figCards40206, alt: q('Thẻ số theo cột: 4 thẻ 10 000, không có thẻ 1 000, 2 thẻ 100, không có thẻ 10, 6 thẻ 1.', 'Cards in columns: four 10 000 cards, no 1 000 cards, two 100 cards, no 10 cards, six 1 cards.') },
+            prompt: q('Các thẻ trong hình tạo thành số nào?', 'Which number do the cards make?'),
+            options: [
+              opt('40 206', 'Đúng rồi. 4 chục nghìn, 0 nghìn, 2 trăm, 0 chục, 6 đơn vị.', 'Right. 4 ten thousands, 0 thousands, 2 hundreds, 0 tens, 6 ones.', true),
+              opt('4 206', 'Con quên ghi 0 ở hàng nghìn. Có thẻ 10 000 thì số phải có năm chữ số.', 'You left out the 0 thousands. With 10 000 cards the number has five digits.'),
+              opt('40 260', 'Con đổi chỗ hàng chục và hàng đơn vị. Có 6 thẻ 1 nên hàng đơn vị là 6, hàng chục là 0.', 'You swapped tens and ones. Six 1 cards make 6 ones; the tens digit is 0.')
+            ],
+            explain: q('Đếm thẻ từng cột, cột nào trống thì ghi 0.', 'Count the cards in each column; an empty column gets a 0.') } },
           { type: 'chain', title: q('Hàng trống thì ghi 0', 'An empty place is written 0'), items: [
             { svg: picCards30050, alt: q('3 thẻ 10 000 và 5 thẻ 10. Không có thẻ 1 000, thẻ 100, thẻ 1.', '3 cards of 10 000 and 5 cards of 10. No 1 000, 100 or 1 cards.'),
               text: q('Không có thẻ 1 000, thẻ 100 và thẻ 1.', 'No 1 000 cards, no 100 cards, no 1 cards.') },
@@ -457,7 +475,26 @@
               opt('10 001', '10 000 đã có năm chữ số và bé hơn 10 001.', '10 000 already has five digits and is smaller than 10 001.'),
               opt('99 999', '99 999 là số lớn nhất có năm chữ số, không phải bé nhất.', '99 999 is the biggest five-digit number, not the smallest.')
             ],
+            variants: [
+              { prompt: q('Số liền sau của 99 999 là số nào?', 'What number comes right after 99 999?'),
+                options: [
+                  opt('100 000', 'Đúng. 99 999 thêm 1 là 100 000, một trăm nghìn.', 'Right. 99 999 plus 1 is 100 000, one hundred thousand.', true),
+                  opt('99 998', 'Đó là số liền trước, bớt 1. Số liền sau thì thêm 1.', 'That is the number before (minus 1). The next number is plus 1.'),
+                  opt('10 000', 'Con viết thiếu một chữ số 0. Một trăm nghìn có sáu chữ số.', 'One 0 is missing. One hundred thousand has six digits.')
+                ],
+                explain: q('Số liền sau thì thêm 1: 99 999 + 1 = 100 000.', 'The next number is one more: 99 999 + 1 = 100 000.') }
+            ],
             explain: q('Số liền sau 9 999 là 10 000. Đó là số bé nhất có năm chữ số.', 'Right after 9 999 comes 10 000, the smallest five-digit number.') },
+
+          { id: 'a-line', type: 'mcq', kind: 'explain',
+            figure: { svg: figLine23000, alt: q('Tia số có 6 vạch cách đều, vạch đầu ghi 20 000, vạch cuối ghi 25 000. Mũi tên đỏ chỉ vạch thứ tư tính từ trái.', 'A number line with 6 evenly spaced marks from 20 000 to 25 000. A red arrow points at the fourth mark from the left.') },
+            prompt: q('Các vạch cách đều nhau. Mũi tên đỏ chỉ số nào?', 'The marks are evenly spaced. Which number does the red arrow show?'),
+            options: [
+              opt('23 000', 'Đúng. Từ 20 000 đến 25 000 có 5 khoảng, mỗi khoảng 1 000. Mũi tên cách 20 000 ba khoảng.', 'Right. 20 000 to 25 000 is 5 gaps of 1 000. The arrow is 3 gaps after 20 000.', true),
+              opt('20 300', 'Con nghĩ mỗi khoảng là 100. Có 5 khoảng đều nhau từ 20 000 đến 25 000, nên mỗi khoảng là 1 000.', 'You took each gap as 100. Five equal gaps cover 20 000 to 25 000, so each gap is 1 000.'),
+              opt('22 000', 'Con đếm vạch 20 000 là vạch thứ nhất. Phải đếm số khoảng: mũi tên cách 20 000 ba khoảng.', 'You counted the 20 000 mark as the first. Count gaps: the arrow is 3 gaps after 20 000.')
+            ],
+            explain: q('Tìm mỗi khoảng trước: (25 000 − 20 000) : 5 = 1 000. Rồi đếm số khoảng từ vạch đầu.', 'Find one gap first: (25 000 − 20 000) ÷ 5 = 1 000. Then count the gaps from the first mark.') },
 
           { id: 'a-stadium', type: 'mcq', kind: 'real-world',
             prompt: q('Trận 1 có 38 460 khán giả, trận 2 có 38 604 khán giả. Trận nào đông hơn?', 'Match 1 had 38 460 fans, match 2 had 38 604. Which match had more?'),

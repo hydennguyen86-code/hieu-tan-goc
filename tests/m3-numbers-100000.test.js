@@ -487,7 +487,7 @@ test('the lesson comparison and rounding pictures preserve their worked examples
 });
 
 test('question ids are unique and MCQs and their variants have one correct, distinct choice', () => {
-  assert.equal(questions.length, 16);
+  assert.equal(questions.length, 18);
   assert.ok(questions.every((q) => typeof q.id === 'string' && q.id.length > 0));
   assert.equal(new Set(questions.map((q) => q.id)).size, questions.length);
   for (const q of questions) {
@@ -510,6 +510,13 @@ test('question ids are unique and MCQs and their variants have one correct, dist
 
 function assertRightNumber(q, value) {
   for (const lang of LANGS) assert.equal(correctOf(q)[lang], format(value), q.id + ' ' + lang);
+}
+
+function assertWrongNumbers(q, values) {
+  for (const lang of LANGS) {
+    const wrong = Array.from(q.options.filter((o) => !o.correct), (o) => o.text[lang]);
+    assert.deepEqual(wrong.sort(), values.map(format).sort(), lang + ' distractors');
+  }
 }
 
 function assertPromptNumbers(q, values) {
@@ -540,6 +547,26 @@ test('the check answers follow the card value, place value, comparison and round
   const round = questionOf('c-round');
   assertPromptNumbers(round, [81499]);
   assertRightNumber(round, m.round(81499, 10000));
+});
+
+test('c-cards spreads the cards of 40 206 and leaves the counts for the child', () => {
+  assert.equal(blocks[0].type, 'chain');
+  const q = checks.find((q) => q.id === 'c-cards');
+  const { svg } = q.figure;
+  assertCards(svg, { tenThousands: 4, thousands: 0, hundreds: 2, tens: 0, ones: 6 });
+
+  const cardGroup = /(<g class="card"[^>]*>)([\s\S]*?)<\/g>/g;
+  const rowsByPlace = new Map(PLACE_IDS.map((p) => [p, []]));
+  for (const [, tag, contents] of svg.matchAll(cardGroup)) {
+    const rect = contents.match(/<rect\b[^>]*>/)[0];
+    rowsByPlace.get(attr(tag, 'data-place')).push(Number(attr(rect, 'y')));
+  }
+  for (const [p, rows] of rowsByPlace) {
+    assert.deepEqual(rows, rows.map((_, i) => rows[0] + 24 * i), p + ' card spacing');
+  }
+  assert.deepEqual(texts(svg.replace(cardGroup, '')).filter((s) => /^\d$/.test(s.trim())), [], 'no count digits outside the cards');
+  assertRightNumber(q, m.value(m.cards(40206)));
+  assertWrongNumbers(q, [4206, 40260]);
 });
 
 test('practice tests reading and writing the right numbers and the value of the 6', () => {
@@ -627,6 +654,40 @@ test('application answers follow from the next number, stadium comparison and ro
   const library = questionOf('a-library');
   assertPromptNumbers(library, [65200]);
   assertNumericAnswer(library, m.round(65200, 10000));
+});
+
+test('a-connect retries with the successor of 99 999 at the base answer index', () => {
+  const base = questionOf('a-connect');
+  assert.equal(base.variants.length, 1);
+  const [variant] = base.variants;
+  assertPromptNumbers(variant, [99999]);
+  assert.match(variant.prompt.vi, /liền sau/i);
+  assertRightNumber(variant, 99999 + 1);
+  assert.equal(variant.options.findIndex((o) => o.correct), base.options.findIndex((o) => o.correct));
+  assertWrongNumbers(variant, [99998, 10000]);
+});
+
+test('a-line marks six equally spaced values and points to the fourth tick', () => {
+  const q = steps.apply.questions.find((q) => q.id === 'a-line');
+  assert.equal(q.type, 'mcq');
+  const { svg } = q.figure;
+  const values = dataValues(svg, 'line', 'tick');
+  assert.deepEqual(values, [20000, 21000, 22000, 23000, 24000, 25000]);
+  const ticks = tagsOf(svg, 'line', 'tick');
+  const xs = ticks.map((tag) => Number(attr(tag, 'x1')));
+  const gap = (xs.at(-1) - xs[0]) / (ticks.length - 1);
+  assert.ok(gap > 0, 'values increase to the right');
+  assert.deepEqual(xs, ticks.map((_, i) => xs[0] + i * gap));
+  assert.deepEqual(ticks.map((tag) => Number(attr(tag, 'x2'))), xs, 'vertical ticks');
+  assert.deepEqual(texts(svg).filter((s) => /^\d/.test(s)), [format(values[0]), format(values.at(-1))]);
+
+  const arrows = tagsOf(svg, 'path', undefined).filter((tag) => /^(red|#dc2626)$/i.test(attr(tag, 'stroke')));
+  assert.equal(arrows.length, 1, 'one red arrow');
+  const [, fromX, tipX] = attr(arrows[0], 'd').match(/^M([\d.]+),[\d.]+ L([\d.]+),/);
+  assert.equal(Number(fromX), Number(tipX), 'vertical arrow');
+  assert.equal(Number(tipX), xs[values.indexOf(23000)], 'tip aligned with the 23 000 tick');
+  assertRightNumber(q, values[3]);
+  assertWrongNumbers(q, [20000 + 3 * 100, 20000 + 2 * 1000]);
 });
 
 test('practice is ordered from reading and writing to place value, comparison and rounding', () => {

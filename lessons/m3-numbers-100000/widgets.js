@@ -260,7 +260,7 @@
     colC: colC,
     COL: COL,
     /** Card piles of c in five coloured columns across a 400-wide frame, from y; height 168. Up to 10 cards per place.
-     *  Columns: <rect class="col" data-place>. o: { y=0, hi: place id to outline }. */
+     *  Columns: <rect class="col" data-place>. o: { y=0, hi: place id to outline, step=13 (shift between stacked cards; up to 14 keeps 10 cards inside) }. */
     cardsSvg: function (c, o) {
       o = o || {};
       var y = o.y || 0, s = '';
@@ -268,7 +268,7 @@
         var on = o.hi === p.id;
         s += '<rect class="col" data-place="' + p.id + '" x="' + f1(colX(i) + 1.5) + '" y="' + y + '" width="' + f1(COL.w - 3) + '" height="168" rx="10" fill="' + p.fill +
           '" stroke="' + (on ? '#ca8a04' : p.ink) + '" stroke-width="' + (on ? 5 : 2) + '"' + (on ? '' : ' stroke-opacity=".45"') + '/>';
-        s += pile(colC(i), y + 10, p.id, c[p.id], { w: 66, h: 30, step: 13 });
+        s += pile(colC(i), y + 10, p.id, c[p.id], { w: 66, h: 30, step: o.step || 13 });
       });
       return s;
     },

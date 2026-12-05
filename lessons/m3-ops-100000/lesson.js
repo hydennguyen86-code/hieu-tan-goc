@@ -152,12 +152,13 @@
       },
 
       explore: {
-        intro: q('Có hai chế độ. **Đặt tính**: máy làm từng bước như con viết vào vở. **Chọn phép tính**: nhìn sơ đồ rồi chọn cộng hay trừ.', 'There are two views. **Columns**: the machine works step by step, like your notebook. **Pick the operation**: look at the bar diagram, then choose add or subtract.'),
+        intro: q('Có hai chế độ. **Đặt tính**: máy làm từng bước như con viết vào vở, hoặc con tự viết. **Chọn phép tính**: nhìn sơ đồ rồi chọn cộng hay trừ.', 'There are two views. **Columns**: the machine works step by step, like your notebook, or you write it yourself. **Pick the operation**: look at the bar diagram, then choose add or subtract.'),
         widget: 'm3-ops-100000/column-lab',
         tasks: [
           { id: 'add', auto: true, text: q('Chọn 47 386 + 25 748, bấm “Bước tiếp” đến hết. Có mấy lần nhớ 1?', 'Choose 47 386 + 25 748 and press “Next step” to the end. How many times do you carry 1?') },
           { id: 'sub-zero', auto: true, text: q('Chọn phép trừ 50 000 − 18 735. Gặp chữ số 0 ở trên thì máy làm gì?', 'Choose 50 000 − 18 735. What does the machine do with a 0 on top?') },
           { id: 'check', auto: true, text: q('Làm xong một phép tính, bấm “Thử lại”.', 'Finish a calculation, then press “Check it”.') },
+          { id: 'self', auto: true, text: q('Chọn “Con tự làm” và tự viết từng chữ số. Viết sai thì máy nói con sai ở đâu.', 'Choose “You do it” and write each digit yourself. A wrong digit tells you what went wrong.') },
           { id: 'story', auto: true, text: q('Ở chế độ “Chọn phép tính”, chọn đúng phép tính cho 3 bài toán.', 'In “Pick the operation”, choose the right operation for 3 problems.') }
         ]
       },
@@ -220,6 +221,14 @@
             { svg: picMentalSub, alt: q('9 thẻ 10 000, gạch đi 3 thẻ, còn 6 thẻ. 90 000 − 30 000 = 60 000.', '9 cards of 10 000, 3 crossed out, 6 left. 90 000 − 30 000 = 60 000.'),
               text: q('9 chục nghìn − 3 chục nghìn = 6 chục nghìn.', '9 ten thousands − 3 ten thousands = 6 ten thousands.') }
           ] },
+          { type: 'check', question: { id: 'c-sign', type: 'mcq',
+            prompt: q('Dấu nào điền vào chỗ chấm: 36 000 + 8 000 … 45 000?', 'Which sign goes in the gap: 36 000 + 8 000 … 45 000?'),
+            options: [
+              opt('<', 'Đúng! Vế trái là 36 nghìn + 8 nghìn = 44 nghìn, bé hơn 45 nghìn.', 'Yes! The left side is 36 thousand + 8 thousand = 44 thousand, less than 45 thousand.', true),
+              opt('>', 'Bên trái có hai số nhưng chưa chắc lớn hơn. Tính tổng trước: 44 000 < 45 000.', 'Two numbers on the left do not make it bigger. Work out the sum first: 44 000 < 45 000.'),
+              opt('=', 'Con cộng nhầm 36 + 8 thành 45. Đếm lại: 36 nghìn thêm 8 nghìn là 44 nghìn.', 'You made 36 + 8 into 45. Count again: 36 thousand plus 8 thousand is 44 thousand.')
+            ],
+            explain: q('Có phép tính ở một vế thì tính ra số trước, rồi mới so sánh.', 'When one side has a sum, work it out first, then compare.') } },
           { type: 'chain', title: q('Chọn phép tính', 'Picking the operation'), items: [
             { svg: picBarJoin, alt: q('Sơ đồ: đoạn kho A 32 000 nối với đoạn kho B 25 000. Ngoặc đỏ trên cả đoạn, có dấu hỏi.', 'Bar diagram: store A 32 000 joined to store B 25 000. A red brace over the whole bar with a question mark.'),
               text: q('Tìm cả đoạn gồm hai phần thì làm phép cộng.', 'Finding a whole made of two parts: add.') },

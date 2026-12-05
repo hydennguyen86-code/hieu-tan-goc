@@ -22,6 +22,7 @@ const correctOf = (q) => q.options.find((o) => o.correct === true);
 
 const MAX = 100000;
 const LANGS = ['vi', 'en'];
+const VI_DIACRITICS = /[đĐ]|[aeiouy][\u0300\u0301\u0303\u0309\u0323\u0302\u0306\u031b]/iu;
 const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'tenThousands', 'hundredThousands'];
 const format = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
 const numberTokens = (s) => s.match(/\d+(?:[\s,.]\d{3}(?!\d))*/g) || [];
@@ -199,6 +200,72 @@ test('mistake models equal independent digitwise references and go wrong wheneve
     assert.equal(reversed === a - b, !needsBorrow, label);
     assert.equal(noCarry === a - b, !needsBorrow, label);
   }
+});
+
+test('diagnose identifies the tens mistakes in the two worked examples', () => {
+  assert.equal(m.diagnose('+', 47386, 25748, 1, 2).kind, 'forgot-carry');
+  assert.equal(m.diagnose('+', 47386, 25748, 1, 1).kind, 'wrote-tens');
+  assert.equal(m.diagnose('+', 47386, 25748, 1, 3), null);
+  assert.equal(m.diagnose('−', 50000, 18735, 1, 4).kind, 'reversed');
+  assert.equal(m.diagnose('−', 50000, 18735, 1, 7).kind, 'forgot-carry');
+  assert.equal(m.diagnose('−', 50000, 18735, 1, 6), null);
+});
+
+test('diagnose accepts exactly the written value and explains every wrong digit over the seeded pairs', () => {
+  for (const [op, pairs] of [['+', ADD_PAIRS], ['-', SUB_PAIRS]]) {
+    for (const [a, b] of pairs) {
+      const top = digitsFromRight(a), bottom = digitsFromRight(b);
+      const columns = op === '+' ? Math.max(top.length, bottom.length) : top.length;
+      const result = op === '+' ? a + b : a - b;
+      const carry = transfers(op, a, b);
+      for (let col = 0; col < columns; col++) {
+        const where = a + ' ' + op + ' ' + b + ', column ' + col;
+        const leftmost = col === columns - 1;
+        const remaining = Math.floor(result / 10 ** col);
+        const right = leftmost ? remaining : remaining % 10;
+        assert.equal(m.diagnose(op, a, b, col, right), null, where);
+
+        const x = top[col] ?? 0, y = bottom[col] ?? 0;
+        const carryIn = carry[col - 1] || 0;
+        const mistakes = [];
+        // When two mistakes give the same digit, the first explanation wins.
+        if (op === '+') {
+          const total = x + y + carryIn;
+          if (carryIn) mistakes.push([(x + y) % 10, 'forgot-carry']);
+          if (!leftmost && total >= 10) mistakes.push([Math.floor(total / 10), 'wrote-tens']);
+        } else {
+          if (carry[col]) mistakes.push([y + carryIn - x, 'reversed']);
+          if (carry[col] && y > x) mistakes.push([y - x, 'reversed']);
+          if (carryIn) mistakes.push([(10 + x - y) % 10, 'forgot-carry']);
+        }
+
+        for (let digit = 0; digit <= 9; digit++) {
+          if (digit === right) continue;
+          const label = where + ', wrote ' + digit;
+          const expected = mistakes.find(([wrong]) => wrong === digit)?.[1] ?? 'other';
+          const feedback = m.diagnose(op, a, b, col, digit);
+          assert.equal(feedback?.kind, expected, label);
+          for (const lang of LANGS) {
+            assert.equal(typeof feedback[lang], 'string', label + ' ' + lang);
+            assert.ok(feedback[lang].trim(), label + ' ' + lang);
+          }
+          assert.doesNotMatch(feedback.en.normalize('NFD'), VI_DIACRITICS, label + ' en');
+        }
+      }
+    }
+  }
+});
+
+test('diagnose throws for out-of-range and fractional column indices', () => {
+  for (const [op, a, b] of [['+', 47386, 25748], ['-', 50000, 18735]]) {
+    for (const col of [-1, 5, 1.5]) {
+      assert.throws(() => m.diagnose(op, a, b, col, 0), op + ' column ' + col);
+    }
+  }
+});
+
+test('diagnose rejects the array length property as a nonexistent column', () => {
+  assert.throws(() => m.diagnose('+', 47386, 25748, 'length', 2));
 });
 
 const attr = (tag, name) => new RegExp('\\s' + name + '="([^"]*)"').exec(tag)?.[1];
@@ -443,6 +510,20 @@ test('c-zero uses the real difference and both incorrect digitwise differences',
   assertWrongOptions(q, [m.subReversed(a, b), m.subNoCarry(a, b)]);
 });
 
+test('c-sign compares the sum of 36 000 and 8 000 with 45 000', () => {
+  const q = why.blocks.find((b) => b.type === 'check' && b.question.id === 'c-sign').question;
+  assert.equal(q.type, 'mcq');
+  const a = 36000, b = 8000, target = 45000;
+  const sum = a + b;
+  const sign = sum < target ? '<' : sum > target ? '>' : '=';
+  for (const lang of LANGS) {
+    assert.ok(q.prompt[lang].includes(format(a) + ' + ' + format(b) + ' … ' + format(target)), lang);
+    assert.equal(correctOf(q).text[lang], sign, lang);
+    const wrong = Array.from(q.options.filter((o) => !o.correct), (o) => o.text[lang]);
+    assert.deepEqual(wrong.sort(), ['>', '='].sort(), lang);
+  }
+});
+
 test('c-story asks for the smaller quantity and uses the tricky story’s difference', () => {
   const q = questionOf('c-story'), story = m.story('tricky');
   assertMentions(q.prompt, story.a, story.b);
@@ -612,8 +693,6 @@ test('the lesson validates and is listed in the grade 3 maths manifest and toan3
   assert.ok(KL.courses.get('toan3').chapters.some((chapter) => chapter.ids.includes(id)));
 });
 
-const VI_DIACRITICS = /[đĐ]|[aeiouy][\u0300\u0301\u0303\u0309\u0323\u0302\u0306\u031b]/iu;
-
 function assertSpaceGroups(text, where) {
   for (const token of numberTokens(text)) {
     if (token.replace(/\D/g, '').length >= 4) assert.match(token, /^\d{1,3}( \d{3})+$/, where + ' groups ' + token);
@@ -663,6 +742,12 @@ test('column-lab registers valid examples of carries, borrows and borrowing thro
     }
   }
   assert.ok(m.EXAMPLES['-'].some(([a, b]) => m.zeroBorrows(a, b).length > 0));
+});
+
+test('all five explore tasks are automatic, including self', () => {
+  assert.equal(explore.tasks.length, 5);
+  assert.equal(explore.tasks.filter((task) => task.id === 'self').length, 1);
+  assert.ok(explore.tasks.every((task) => task.auto === true));
 });
 
 test('every subtraction preset demonstrates a borrow', () => {

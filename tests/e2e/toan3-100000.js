@@ -93,6 +93,33 @@ async function exploreOps(page) {
   await tap(page, '[data-role="all"]');
   await check(/50 000 − 18 735 = 31 265/.test((await out()).replace(/\u00a0/g, ' ')), '50 000 − 18 735 = 31 265, got ' + await out());
   await L.shot(page, 'toan3-100000-widget-sub');
+  // "Con tự làm": the child writes each digit; wrong digits are named (forgot the carry, wrote 13, swapped the digits)
+  const pad = async (d) => tap(page, '[data-role="pad"] button[data-digit="' + d + '"]');
+  const oops = async () => page.getAttribute('[data-role="calc-pane"] [data-role="msg"] [data-oops]', 'data-oops');
+  await tap(page, '[data-role="op"] button[data-value="+"]');
+  await tap(page, '[data-role="who"] button[data-value="self"]');
+  await check(!(await page.isVisible('[data-role="step"]')), 'self mode hides "Next step"');
+  await pad(4);                                                     // ones 6 + 8 = 14: write 4
+  await pad(2);                                                     // tens 8 + 4 = 12 without the carried 1
+  await check((await oops()) === 'forgot-carry' && /quên cộng 1 đã nhớ/.test(await page.textContent('[data-role="calc-pane"] [data-role="msg"]')), 'forgot carry is named');
+  await pad(1);                                                     // the tens digit of 13
+  await check((await oops()) === 'wrote-tens', 'writing the tens digit of 13 is named');
+  for (const d of [3, 1, 3, 7]) await pad(d);                       // 73 134
+  await check(/73 134/.test((await out()).replace(/\u00a0/g, ' ')), 'self mode: 73 134 written by the child');
+  await L.shot(page, 'toan3-100000-widget-self-add');
+  await tap(page, '[data-role="op"] button[data-value="-"]');       // 50 000 − 18 735
+  await pad(5);
+  await pad(4);                                                     // tens: 4 − 0 instead of 10 − 4
+  await check((await oops()) === 'reversed' && /lấy số dưới trừ số trên/.test(await page.textContent('[data-role="calc-pane"] [data-role="msg"]')), 'reversed digits are named');
+  await pad(7);                                                     // 10 − 3: forgot to add the carried 1 to the 3
+  await check((await oops()) === 'forgot-carry', 'forgetting the +1 below is named');
+  for (const d of [6, 2, 1, 3]) await pad(d);                       // 31 265
+  await check(/31 265/.test((await out()).replace(/\u00a0/g, ' ')), 'self mode: 31 265 written by the child');
+  // a four-digit number under a five-digit one: the machine says where it goes
+  await tap(page, '[data-role="who"] button[data-value="machine"]');
+  await tap(page, '[data-role="op"] button[data-value="+"]');
+  await tap(page, '[data-role="example"] button[data-value="2"]');
+  await check(/4 120 có ít chữ số hơn nên lùi sang phải/.test((await page.textContent('[data-role="calc-pane"] [data-role="msg"]')).replace(/\u00a0/g, ' ')), 'misalignment hint for 52 345 + 4 120');
   // choose the operation: a wrong pick first on the tricky "more than" problem
   await tap(page, '[data-role="view"] button[data-value="story"]');
   await tap(page, '[data-role="story"] button[data-value="tricky"]');
@@ -112,13 +139,14 @@ const LESSONS = [
     tasks: ['trade', 'build-30050', 'hundred-thousand', 'compare', 'round-46700'],
     wrong: ['c-trade', 'p-expand', 'p-round-sort', 'a-crowd'], variant: { q: 'p-expand', text: '60 000 + 3 000 + 70' } },
   { id: 'm3-ops-100000', prereq: ['m3-numbers-10000', 'm3-numbers-100000', 'm3-ops-10000'], explore: exploreOps,
-    tasks: ['add', 'check', 'sub-zero', 'story'],
+    tasks: ['add', 'check', 'sub-zero', 'self', 'story'],
     wrong: ['c-zero', 'p-sub-error', 'p-choose-sort', 'a-tickets'], variant: { q: 'p-sub-error', text: '70 400 − 28 150' } }
 ];
 if (process.env.ONLY) LESSONS.splice(0, LESSONS.length, ...LESSONS.filter((x) => x.id === process.env.ONLY));
 
 (async () => {
-  const { browser, page, errors } = await L.open({ viewport: 'phone' });
+  const VIEW = process.env.VIEWPORT || 'phone';   // VIEWPORT=desktop runs the same script at 1280 × 800
+  const { browser, page, errors } = await L.open({ viewport: VIEW });
   await page.click('[data-act="new-learner"]');
   await page.waitForSelector('[data-view="profile-create"]');
   await page.fill('#learner-name', 'Be Thu Lop 3');
@@ -155,7 +183,7 @@ if (process.env.ONLY) LESSONS.splice(0, LESSONS.length, ...LESSONS.filter((x) =>
       onStep: async (step) => {
         await L.assertNoHScroll(page, cfg.id + ' ' + step);
         const small = await page.$$eval('.step-body svg text:not(.en)', (ts) => ts.map((t) => ({ s: t.textContent.trim(), h: t.getBoundingClientRect().height })));
-        const bad = small.filter((t) => t.h > 0 && t.s && t.h < 14).map((t) => t.s + ' ' + t.h.toFixed(1) + 'px');
+        const bad = small.filter((t) => t.h > 0 && t.s && t.h < 14 && VIEW === 'phone').map((t) => t.s + ' ' + t.h.toFixed(1) + 'px');
         await check(!bad.length, cfg.id + ' ' + step + ': labels under 14px: ' + bad.join(', '));
         if (step === 'practice' && cfg.variant) {
           const box = page.locator('.question[data-qid="' + cfg.variant.q + '"]');
