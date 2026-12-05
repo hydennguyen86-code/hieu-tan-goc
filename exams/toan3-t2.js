@@ -128,7 +128,7 @@
       q('t3-per-quad', 'compute', 'Chu vi hình tứ giác là bao nhiêu?', 'What is the perimeter of the quadrilateral?', [
         o('22 cm', '22 cm', 'Đúng rồi. 7 + 5 + 6 + 4 = 22.', 'Right. 7 + 5 + 6 + 4 = 22.', true),
         o('18 cm', '18 cm', 'Con quên cộng cạnh 4 cm. Tứ giác có bốn cạnh.', 'You forgot the 4 cm side. A quadrilateral has four sides.'),
-        o('24 cm', '24 cm', 'Con tính như hình chữ nhật: (7 + 5) × 2. Tứ giác này bốn cạnh dài khác nhau, phải cộng cả bốn cạnh.', 'You used the rectangle rule (7 + 5) × 2. These four sides are all different, so add all four.')
+        o('24 cm', '24 cm', 'Con tính như hình chữ nhật là (7 + 5) × 2. Tứ giác này bốn cạnh dài khác nhau, phải cộng cả bốn cạnh.', 'You used the rectangle rule (7 + 5) × 2. These four sides are all different, so add all four.')
       ], 'Cộng độ dài bốn cạnh, ta được 7 + 5 + 6 + 4 = 22 (cm).', 'Add the four sides: 7 + 5 + 6 + 4 = 22 cm.',
         fig(figQuad, 'Hình tứ giác có bốn cạnh dài 7 cm, 5 cm, 6 cm và 4 cm.', 'A quadrilateral with sides 7 cm, 5 cm, 6 cm and 4 cm.')),
       q('t3-per-rect', 'compute', 'Chu vi hình chữ nhật là bao nhiêu?', 'What is the perimeter of the rectangle?', [
@@ -191,29 +191,29 @@
         o('6 142', '6,142', 'Đúng rồi. Con nhớ đúng cả ba lần.', 'Right. You carried all three times.', true),
         o('5 032', '5,032', 'Con quên nhớ cả ba lần. 7 + 5 = 12, viết 2 nhớ 1 sang hàng chục.', 'You never carried. 7 + 5 = 12: write 2, carry 1 to the tens.'),
         o('6 132', '6,132', 'Con quên nhớ 1 từ hàng đơn vị (7 + 5 = 12) sang hàng chục.', 'You forgot to carry 1 from the ones (7 + 5 = 12) to the tens.')
-      ], 'Cộng từ phải sang trái và nhớ sang hàng bên trái: 3 657 + 2 485 = 6 142.', 'Add right to left and carry: 3,657 + 2,485 = 6,142.'),
+      ], 'Con cộng từ phải sang trái và nhớ sang hàng bên trái, được 3 657 + 2 485 = 6 142.', 'Add right to left and carry: 3,657 + 2,485 = 6,142.'),
       q('t3-sub', 'compute', '7 205 − 2 638 = ?', '7,205 − 2,638 = ?', [
-        o('4 567', '4,567', 'Đúng rồi. Thử lại: 4 567 + 2 638 = 7 205.', 'Right. Check: 4,567 + 2,638 = 7,205.', true),
+        o('4 567', '4,567', 'Đúng rồi. Thử lại thấy 4 567 + 2 638 = 7 205.', 'Right. Check: 4,567 + 2,638 = 7,205.', true),
         o('5 433', '5,433', 'Con lấy số lớn trừ số bé ở mỗi hàng (8 − 5, 3 − 0). 5 không trừ được 8 thì lấy 15 − 8, rồi nhớ 1 sang hàng bên trái.', 'You took the smaller digit from the bigger in each place (8 − 5, 3 − 0). 5 − 8 does not work, so do 15 − 8 and borrow 1 from the next place.'),
         o('5 677', '5,677', 'Con đã lấy 15 − 8 nhưng quên nhớ 1 sang hàng bên trái.', 'You did 15 − 8 but forgot to pay back the 1 you borrowed.')
       ], '5 không trừ được 8, lấy 15 − 8 = 7, viết 7 nhớ 1. 3 thêm 1 là 4; 0 không trừ được 4, lấy 10 − 4 = 6, viết 6 nhớ 1. 6 thêm 1 là 7; 2 không trừ được 7, lấy 12 − 7 = 5, viết 5 nhớ 1. 2 thêm 1 là 3; 7 − 3 = 4.', 'Right to left, borrowing each time: 15 − 8 = 7; 10 − 4 = 6; 12 − 7 = 5; 7 − 3 = 4.'),
       q('t3-library', 'real-world', 'Thư viện có 4 500 quyển sách. Các bạn mượn đi 1 250 quyển. Thư viện còn lại bao nhiêu quyển?', 'A library has 4,500 books. Children borrow 1,250. How many books are left?', [
         o('3 250 quyển', '3,250 books', 'Đúng rồi. 4 500 − 1 250 = 3 250.', 'Right. 4,500 − 1,250 = 3,250.', true),
-        o('5 750 quyển', '5,750 books', 'Con làm phép cộng. Sách bị mượn đi thì bớt đi, phải làm phép trừ.', 'You added. Books taken away means subtract.'),
+        o('5 750 quyển', '5,750 books', 'Con làm phép cộng. Sách mượn đi thì số sách bớt đi, phải làm phép trừ.', 'You added. Books taken away means subtract.'),
         o('3 350 quyển', '3,350 books', 'Ở hàng chục, 0 không trừ được 5, con lại lấy 5 − 0. Phải lấy 10 − 5 = 5, viết 5 nhớ 1 sang hàng trăm.', 'In the tens, 0 − 5 does not work, so you did 5 − 0. Do 10 − 5 = 5 and borrow 1 from the hundreds.')
       ], 'Số sách còn lại là 4 500 − 1 250 = 3 250 (quyển).', 'Books left: 4,500 − 1,250 = 3,250.'),
       q('t3-missing', 'compute', '? − 1 800 = 2 700. Số ở dấu ? là số nào?', '? − 1,800 = 2,700. What number is the question mark?', [
         o('4 500', '4,500', 'Đúng rồi. Số bị trừ = hiệu + số trừ = 2 700 + 1 800.', 'Right. The first number = 2,700 + 1,800.', true),
         o('900', '900', 'Con lấy 2 700 − 1 800. Muốn tìm số bị trừ thì lấy hiệu cộng với số trừ.', 'You did 2,700 − 1,800. To find the number we subtract from, add: 2,700 + 1,800.'),
         o('3 500', '3,500', 'Con cộng đúng cách nhưng quên nhớ. 7 + 8 = 15, viết 5 nhớ 1 sang hàng nghìn.', 'Right idea, but you forgot to carry: 7 + 8 = 15, write 5, carry 1.')
-      ], 'Muốn tìm số bị trừ, ta lấy hiệu cộng với số trừ: 2 700 + 1 800 = 4 500. Thử lại: 4 500 − 1 800 = 2 700.', 'Add back: 2,700 + 1,800 = 4,500. Check: 4,500 − 1,800 = 2,700.')
+      ], 'Muốn tìm số bị trừ, ta lấy hiệu cộng với số trừ, tức 2 700 + 1 800 = 4 500. Thử lại thấy 4 500 − 1 800 = 2 700.', 'Add back: 2,700 + 1,800 = 4,500. Check: 4,500 − 1,800 = 2,700.')
     ] },
     { title: { vi: 'Phần 4 · Nhân, chia (Bài 56–58)', en: 'Part 4 · Multiplying and dividing (Lessons 56–58)' }, items: [
       q('t3-mul', 'compute', '1 207 × 4 = ?', '1,207 × 4 = ?', [
         o('4 828', '4,828', 'Đúng rồi. 7 × 4 = 28, viết 8 nhớ 2.', 'Right. 7 × 4 = 28: write 8, carry 2.', true),
         o('4 808', '4,808', 'Con quên nhớ 2 từ 7 × 4 = 28 sang hàng chục. 0 × 4 thêm 2 bằng 2.', 'You forgot to carry the 2 from 7 × 4 = 28. 0 × 4 plus 2 is 2.'),
         o('1 211', '1,211', 'Con cộng 4 vào 1 207. Đề bài là phép nhân.', 'You added 4. The question is a multiplication.')
-      ], 'Nhân từ phải sang trái: 1 207 × 4 = 4 828.', 'Multiply right to left: 1,207 × 4 = 4,828.'),
+      ], 'Nhân từ phải sang trái, ta được 1 207 × 4 = 4 828.', 'Multiply right to left: 1,207 × 4 = 4,828.'),
       q('t3-trucks', 'real-world', 'Mỗi xe chở 1 250 kg gạo. Các xe trong hình chở tất cả bao nhiêu ki-lô-gam gạo?', 'Each truck carries 1,250 kg of rice. How much do all the trucks in the picture carry?', [
         o('3 750 kg', '3,750 kg', 'Đúng rồi. Có 3 xe nên 1 250 × 3 = 3 750.', 'Right. 3 trucks: 1,250 × 3 = 3,750.', true),
         o('1 253 kg', '1,253 kg', 'Con cộng 3 vào 1 250. Có 3 xe, mỗi xe 1 250 kg, phải nhân 1 250 × 3.', 'You added 3. There are 3 trucks of 1,250 kg each: 1,250 × 3.'),
@@ -224,12 +224,12 @@
         o('408', '408', 'Đúng rồi. 28 : 7 = 4. Hạ 5, 5 bé hơn 7 nên viết 0. Hạ 6 được 56, 56 : 7 = 8.', 'Right. 28 ÷ 7 = 4; 5 ÷ 7 is 0; 56 ÷ 7 = 8.', true),
         o('48', '48', 'Con quên viết 0 ở thương. Hạ 5 xuống, 5 bé hơn 7 nên viết 0.', 'You left out the 0. Bring down 5: it is less than 7, so write 0.'),
         o('2 849', '2,849', 'Con trừ đi 7. Đề bài là phép chia cho 7.', 'You subtracted 7. The question divides by 7.')
-      ], '2 856 : 7 = 408. Thử lại: 408 × 7 = 2 856.', '2,856 ÷ 7 = 408. Check: 408 × 7 = 2,856.'),
+      ], '2 856 : 7 = 408. Thử lại thấy 408 × 7 = 2 856.', '2,856 ÷ 7 = 408. Check: 408 × 7 = 2,856.'),
       q('t3-div-rem', 'compute', '1 250 : 4 = ?', '1,250 ÷ 4 = ?', [
         o('312 dư 2', '312 r 2', 'Đúng rồi. 4 × 312 = 1 248, còn dư 2.', 'Right. 4 × 312 = 1,248, remainder 2.', true),
         o('312', '312', 'Con quên số dư. 4 × 312 = 1 248, còn thừa 2.', 'You forgot the remainder. 4 × 312 = 1,248, so 2 is left.'),
         o('311 dư 6', '311 r 6', 'Số dư 6 lớn hơn số chia 4 nên còn chia tiếp được. Số dư phải bé hơn số chia.', 'A remainder of 6 is more than 4, so you can still divide. The remainder must be less than 4.')
-      ], '1 250 : 4 = 312 dư 2. Thử lại: 312 × 4 + 2 = 1 250.', '1,250 ÷ 4 = 312 r 2. Check: 312 × 4 + 2 = 1,250.')
+      ], '1 250 : 4 = 312 dư 2. Thử lại thấy 312 × 4 + 2 = 1 250.', '1,250 ÷ 4 = 312 r 2. Check: 312 × 4 + 2 = 1,250.')
     ] }
   ];
 

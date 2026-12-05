@@ -188,7 +188,7 @@
         ], 'Ong, bướm giúp thụ phấn; bảo vệ chúng thì cây đậu nhiều quả hơn.', 'Bees and butterflies pollinate; protecting them gives more fruit.'),
         q('k7-hand-pollinate', 'real-world', 'Người trồng bí, ngô thường thụ phấn bổ sung bằng tay để làm gì?', 'Squash and maize growers often add pollen by hand. Why?', [
           ok('Tăng số hoa được thụ phấn, được nhiều quả, hạt', 'More flowers pollinated, more fruit and seeds'),
-          o('Để quả không có hạt', 'To make seedless fruit', 'Thụ phấn giúp tạo hạt; muốn quả không hạt thì phải ngăn thụ phấn.', 'Pollination produces seeds; seedless fruit needs pollination prevented.'),
+          o('Để quả không có hạt', 'To make seedless fruit', 'Thụ phấn bổ sung giúp nhiều hoa đậu quả, hạt hơn. Nó không làm quả mất hạt.', 'Extra pollen helps more flowers set fruit and seeds. It does not make fruit seedless.'),
           o('Để cây không cần tưới nước', 'So the plants need no water', 'Thụ phấn không thay thế được nước. Cây vẫn cần tưới.', 'Pollination does not replace water.')
         ], 'Thụ phấn nhân tạo giúp nhiều hoa được thụ phấn, tăng năng suất quả và hạt.', 'Hand pollination raises fruit and seed yield.'),
         q('k7-run', 'explain', 'Khi con chạy nhanh, tim đập nhanh, thở nhanh, ra nhiều mồ hôi. Điều này cho thấy gì?', 'When you run fast, your heart beats faster, you breathe faster and you sweat. What does this show?', [
