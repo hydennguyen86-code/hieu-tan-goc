@@ -293,5 +293,5 @@ async function main() {
   console.log((process.env.BROWSER || 'chromium') + '\n' + results.join('\n'));
   if (results.some((r) => r.indexOf('FAIL') >= 0)) process.exit(1);
 }
-module.exports = { runEarly, createGrade1, answerEarly };
+module.exports = { runEarly, createGrade1, answerEarly, explore, listen, fakeSpeech, setPace: (ms) => { PACE = ms; } };
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

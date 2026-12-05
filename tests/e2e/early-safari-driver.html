@@ -1,0 +1,126 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tự chạy hai bài lớp 1</title>
+<!-- Real-browser check of the two grade-1 sample lessons (PR #28) where Playwright cannot drive the browser
+     (Safari without "Allow remote automation", later an iPad). Serve the repo over http and open this page:
+       npm run serve (python3 -m http.server 8080, repo root)  ->  http://<address>:8080/tests/e2e/early-safari-driver.html  -> tap "Bắt đầu"
+     (serve-learning.py only serves the app's own files, not tests/.)
+     It drives the app in the frame below with JavaScript clicks and the device's REAL voice, prints each step,
+     then deletes the test learner it created. (On file:// the browser blocks reading the frame.) -->
+<body style="margin:0;font:14px system-ui"><button id="go" style="font:700 20px system-ui;padding:12px 20px;margin:6px">Bắt đầu</button>
+<pre id="o" style="height:160px;overflow:auto;margin:0;padding:6px;background:#111;color:#0f0"></pre>
+<iframe id="f" src="../../index.html#/" style="width:820px;height:900px;border:0;max-width:100%"></iframe>
+<script>
+var F = document.getElementById('f'), out = [], W, D;
+var RUN = (location.search.match(/[?&]r=([\w-]+)/) || [0, Math.random().toString(36).slice(2, 6)])[1];
+function log(s) { s = '[' + RUN + '] ' + s; out.push(s); document.getElementById('o').textContent = out.join('\n'); try { fetch('/progress', { method: 'POST', body: s }).catch(function () {}); } catch (e) { /* no collector: the page shows it */ } }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function until(fn, ms, what) { var t0 = Date.now(); while (Date.now() - t0 < (ms || 20000)) { try { var v = fn(); if (v) return v; } catch (e) {} await sleep(100); } throw new Error('timeout: ' + what); }
+function $(s) { return D.querySelector(s); }
+function vis(el) { return el && el.offsetParent !== null; }
+async function ready() { await until(function () { W = F.contentWindow; D = F.contentDocument; return D && D.documentElement.getAttribute('data-ready') === '1'; }, 30000, 'app ready'); }
+async function quiet() { await until(function () { return !W.KL.speak.speaking(); }, 60000, 'voice ends'); }
+async function voice(what) {   // the voice starts and ends by itself
+  await until(function () { return W.KL.speak.speaking(); }, 5000, what + ' starts').catch(function () {});
+  await quiet();
+  var r = W.KL.speak.lastReason(); if (r !== 'end') throw new Error(what + ': reading ended with ' + r);
+}
+async function click(sel) { var el = await until(function () { var e = $(sel); return vis(e) && !e.disabled ? e : null; }, 20000, sel); el.click(); await sleep(80); }
+async function step(name) { await until(function () { return $('.step-body[data-step="' + name + '"]'); }, 20000, 'step ' + name); }
+async function next() { await click('[data-act="step-next"]'); }
+async function answer(box, q, wrong) {
+  var right = q.options.findIndex(function (o) { return o.correct; });
+  if (wrong) {
+    await quiet(); await sleep(1500);
+    box.querySelector('.opt[data-opt="' + (1 - right) + '"]').click();
+    await until(function () { return box.querySelector('[data-analysis]'); }, 5000, 'analysis');
+    await voice('explanation');
+    var rb = await until(function () { return box.querySelector('[data-act="retry"]'); }, 15000, 'retry button'); rb.click();
+  }
+  for (var i = 0; i < 6; i++) { await quiet(); await sleep(1500); box.querySelector('.opt[data-opt="' + right + '"]').click(); await sleep(150); if (box.getAttribute('data-done') === '1') return; }
+  throw new Error(q.id + ' not accepted');
+}
+async function explore(id) {
+  if (id === 'm1-numbers-10') {
+    await click('[data-role="view-count"]');
+    var n = D.querySelectorAll('[data-role="tc-board"] .tc-apple').length;
+    for (var i = 0; i < n; i++) { D.querySelector('[data-apple="' + i + '"]').dispatchEvent(new W.MouseEvent('click', { bubbles: true })); await sleep(200); }
+    await click('[data-role="shuffle"]');
+    for (i = 0; i < n; i++) { D.querySelector('[data-apple="' + i + '"]').dispatchEvent(new W.MouseEvent('click', { bubbles: true })); await sleep(200); }
+    await click('[data-role="view-frame"]');
+    for (i = 0; i < 10; i++) { if (!$('[data-role="frame-plus"]').disabled) { $('[data-role="frame-plus"]').click(); await sleep(150); } }
+    for (i = 0; i < 10; i++) { if (!$('[data-role="frame-minus"]').disabled) { $('[data-role="frame-minus"]').click(); await sleep(150); } }
+  } else {
+    await click('[data-role="view-room"]'); await click('[data-role="light"]'); await click('[data-role="torch"]'); await click('[data-role="aim-right"]');
+    await click('[data-role="view-drum"]'); await click('[data-role="hit-strong"]');
+  }
+  var all = [].every.call(D.querySelectorAll('[data-task]'), function (c) { return c.checked; });
+  if (!all) throw new Error('explore tasks not ticked');
+}
+async function lesson(id) {
+  var L = JSON.parse(JSON.stringify(W.KL.lessons[id])), hk = L.steps.hook;
+  W.location.hash = '#/home'; await until(function () { return $('.home'); }, 10000, 'home');
+  await click('.home a[href="#/lesson/' + id + '"]'); await step('hook');
+  await until(function () { return W.KL.speak.status() === 'ok'; }, 8000, 'Vietnamese voice');
+  log(id + ': mở bài từ trang chủ; giọng: ' + W.KL.speak.voiceName('vi'));
+  D.querySelectorAll('.step-body [data-act="speak-opt"]')[1].click(); await voice('speaker of an answer'); log(id + ': chạm loa cạnh đáp án: đọc xong (end)');
+  await click('[data-act="speak-again"]'); await voice('Nghe lại'); log(id + ': Nghe lại: đọc xong (end)');
+  await click('[data-act="sound-toggle"]');
+  if ($('[data-role="speak-note"]').getAttribute('data-state') !== 'muted') throw new Error('not muted');
+  D.querySelectorAll('.step-body [data-act="speak-opt"]')[0].click(); await sleep(400);
+  if (W.KL.speak.speaking() || W.KL.speak.lastReason() !== 'muted') throw new Error('muted but speaking');
+  await click('.step-body[data-step="hook"] .opt[data-opt="' + (hk.answer || 0) + '"]');
+  await click('[data-act="sound-toggle"]'); log(id + ': Tắt tiếng: im lặng, vẫn chọn được; bật lại');
+  await next(); await step('explore'); await quiet(); await explore(id); await next();
+  await step('why'); var wrongDone = false;
+  for (var g = 0; g < 60; g++) {
+    await quiet();
+    var more = [].filter.call(D.querySelectorAll('[data-act="chain-next"]'), vis)[0];
+    if (more) { more.click(); await sleep(150); continue; }
+    var box = [].filter.call(D.querySelectorAll('.step-body .question[data-done="0"]'), vis)[0];
+    if (!box) break;
+    var q = L.steps.why.blocks.filter(function (b) { return b.type === 'check' && b.question.id === box.getAttribute('data-qid'); })[0].question;
+    await answer(box, q, !wrongDone);
+    if (!wrongDone) log(id + ': trả lời sai: nghe lời giải thích, Thử lại, chọn đúng');
+    wrongDone = true;
+  }
+  await next(); await step('summary'); await next(); await step('practice');
+  var pq = L.steps.practice.questions;
+  await answer(D.querySelector('.q-wrap[data-q-index="0"] .question'), pq[0], false);
+  F.contentWindow.location.reload(); await sleep(500); await ready(); await step('practice');
+  var r = W.KL.store.active().lessons[id];
+  if (!vis(D.querySelector('.q-wrap[data-q-index="1"]')) || !(r.answers[pq[0].id] && r.answers[pq[0].id].done)) throw new Error('progress lost after reload');
+  log(id + ': tải lại giữa bước 5: vẫn đúng bước, câu 1 vẫn đã làm');
+  for (var i = 1; i < pq.length; i++) { var w = D.querySelector('.q-wrap[data-q-index="' + i + '"]'); await answer(w.querySelector('.question'), pq[i], false); if (i < pq.length - 1) w.querySelector('[data-act="q-next"]').click(); }
+  await next(); await step('apply');
+  var aq = L.steps.apply.questions;
+  for (i = 0; i < aq.length; i++) { w = D.querySelector('.q-wrap[data-q-index="' + i + '"]'); await answer(w.querySelector('.question'), aq[i], false); if (i < aq.length - 1) w.querySelector('[data-act="q-next"]').click(); }
+  await next(); await step('review');
+  for (i = 0; i < L.steps.review.cards.length; i++) { await click('.review-stage [data-act="flip"]'); await click('.review-stage [data-rate="good"]'); }
+  await until(function () { return $('[data-cards-done="1"]'); }, 10000, 'cards done');
+  await next(); await until(function () { return $('[data-view="lesson-done"]'); }, 10000, 'done screen');
+  F.contentWindow.location.reload(); await sleep(500); await ready();
+  r = W.KL.store.active().lessons[id];
+  if (r.status !== 'done' || !r.passed) throw new Error('not done after reload');
+  log(id + ': xong 7 bước; tải lại vẫn đã xong (điểm ' + Math.round(r.best * 100) + '%)');
+}
+async function run() {
+  var p = null, before = null;
+  try {
+    await ready();
+    log('UA: ' + navigator.userAgent);
+    before = W.KL.store.state.settings.activeProfile;
+    p = W.KL.store.createProfile('Thu tu dong', 1); W.KL.store.setActive(p.id);
+    await lesson('m1-numbers-10'); await lesson('s1-senses');
+    log('DONE OK');
+  } catch (e) { log('FAIL ' + e.message); }
+  finally {   // remove the test learner so the real family list stays as it was
+    try { if (p) { delete W.KL.store.state.profiles[p.id]; W.KL.store.state.settings.activeProfile = before && W.KL.store.state.profiles[before] ? before : null; W.KL.store.save(); log('test learner removed'); } } catch (e) { /* ignore */ }
+  }
+}
+// iPad needs a real tap before any sound: the run starts from the button (and unlocks speech inside that tap).
+document.getElementById('go').addEventListener('click', function () {
+  this.disabled = true;
+  try { var u = new F.contentWindow.SpeechSynthesisUtterance(' '); u.volume = 0; F.contentWindow.speechSynthesis.speak(u); } catch (e) { /* ignore */ }
+  run();
+});
+if (/[?&]auto=1/.test(location.search)) run();   // Mac Safari: no tap needed
+</script></body>
