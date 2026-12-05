@@ -211,6 +211,29 @@ test('diagnose identifies the tens mistakes in the two worked examples', () => {
   assert.equal(m.diagnose('−', 50000, 18735, 1, 6), null);
 });
 
+test('diagnose names the usual mistake first when two mistakes give the same digit, and never gives the digit away', () => {
+  // 40 000 − 20 505, hundreds: 10 − 6 = 4. Writing 5 (10 − 5) is "forgot the +1", not "bottom − top".
+  assert.equal(m.diagnose('-', 40000, 20505, 2, 4), null);
+  assert.equal(m.diagnose('-', 40000, 20505, 2, 5).kind, 'forgot-carry');
+  assert.equal(m.diagnose('-', 40000, 20505, 2, 6).kind, 'reversed');
+  // 64 999 + 35 001, last column 6 + 3 + 1 = 10: one digit only, or the 1 forgotten.
+  assert.equal(m.diagnose('+', 64999, 35001, 4, 10), null);
+  assert.equal(m.diagnose('+', 64999, 35001, 4, 0).kind, 'whole-last');
+  assert.equal(m.diagnose('+', 64999, 35001, 4, 1).kind, 'whole-last');
+  assert.equal(m.diagnose('+', 64999, 35001, 4, 9).kind, 'forgot-carry');
+  // 95 + 95: the last column writes 19; forgetting the 1 writes 18.
+  assert.equal(m.diagnose('+', 95, 95, 1, 19), null);
+  assert.equal(m.diagnose('+', 95, 95, 1, 18).kind, 'forgot-carry');
+  // the forgot-carry message asks for the sum again instead of giving it
+  const tens = m.diagnose('+', 47386, 25748, 1, 2);
+  assert.match(tens.vi, /8 \+ 4 \+ 1/);
+  assert.doesNotMatch(tens.vi, /13/);
+  // a column where only one number has a digit says "5 + 1", not "5 + 0 + 1"
+  const short = m.diagnose('+', 85345, 4720, 4, 3);
+  assert.equal(short.kind, 'other');
+  assert.match(short.vi, /cộng lại: 8 \+ 1 \(nhớ\)/);
+});
+
 test('diagnose accepts exactly the written value and explains every wrong digit over the seeded pairs', () => {
   for (const [op, pairs] of [['+', ADD_PAIRS], ['-', SUB_PAIRS]]) {
     for (const [a, b] of pairs) {
@@ -231,15 +254,20 @@ test('diagnose accepts exactly the written value and explains every wrong digit 
         // When two mistakes give the same digit, the first explanation wins.
         if (op === '+') {
           const total = x + y + carryIn;
-          if (carryIn) mistakes.push([(x + y) % 10, 'forgot-carry']);
+          // In the leftmost column the child writes the whole total, so forgetting the 1 writes the whole x + y.
+          if (carryIn) mistakes.push([leftmost ? x + y : (x + y) % 10, 'forgot-carry']);
           if (!leftmost && total >= 10) mistakes.push([Math.floor(total / 10), 'wrote-tens']);
+          if (leftmost && total >= 10) mistakes.push([total % 10, 'whole-last'], [Math.floor(total / 10), 'whole-last']);
         } else {
+          // "Forgot the +1" is checked before "bottom − top without the +1", which is two mistakes at once.
           if (carry[col]) mistakes.push([y + carryIn - x, 'reversed']);
-          if (carry[col] && y > x) mistakes.push([y - x, 'reversed']);
           if (carryIn) mistakes.push([(10 + x - y) % 10, 'forgot-carry']);
+          if (carry[col] && y > x) mistakes.push([y - x, 'reversed']);
         }
 
-        for (let digit = 0; digit <= 9; digit++) {
+        // The pad of the leftmost column of a sum also offers 10 … x + y + 1 (from the visible digits only).
+        const maxDigit = op === '+' && leftmost ? Math.max(9, x + y + 1) : 9;
+        for (let digit = 0; digit <= maxDigit; digit++) {
           if (digit === right) continue;
           const label = where + ', wrote ' + digit;
           const expected = mistakes.find(([wrong]) => wrong === digit)?.[1] ?? 'other';

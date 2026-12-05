@@ -292,22 +292,29 @@
   }
 
   /** "Con tự làm": the child writes the digit of column `col` (from the right). Returns null when right, else what went wrong:
-   *  { kind: 'forgot-carry' | 'wrote-tens' | 'reversed' | 'other', vi, en }. Kinds (the usual mistakes):
+   *  { kind: 'forgot-carry' | 'wrote-tens' | 'whole-last' | 'reversed' | 'other', vi, en }. Kinds (the usual mistakes):
    *  + forgot-carry: wrote (x + y) without the carried 1; wrote-tens: wrote the tens digit of the column sum;
-   *  − reversed: did (bottom − top) instead of taking 10; forgot-carry: took the bottom digit without the carried 1. */
+   *    whole-last: in the leftmost column wrote only one digit of a total of 10 or more (nothing is left to carry to);
+   *  − reversed: did (bottom − top) instead of taking 10; forgot-carry: took the bottom digit without the carried 1
+   *    (checked before "bottom − top without the 1", which is two mistakes at once). Messages never give the digit to write. */
   function diagnose(op, a, b, col, digit) {
     var o = opOf(op), all = stepsFor(o, a, b).steps;
     if (typeof col !== 'number' || Math.floor(col) !== col || col < 0 || col >= all.length) fail('diagnose: no column ' + col);
     var s = all[col];
     if (digit === s.write) return null;
-    var x = s.top || 0, y = s.bottom || 0, c = s.carryIn;
+    var x = s.top || 0, y = s.bottom || 0, c = s.carryIn, last = col === all.length - 1;
     if (o === '+') {
-      if (c && digit === (x + y) % 10) return { kind: 'forgot-carry', vi: 'Con quên cộng 1 đã nhớ từ hàng bên phải: ' + x + ' + ' + y + ' + 1 = ' + s.total + '.', en: 'You forgot the 1 carried from the right: ' + x + ' + ' + y + ' + 1 = ' + s.total + '.' };
-      if (s.total >= 10 && col < all.length - 1 && digit === Math.floor(s.total / 10)) return { kind: 'wrote-tens', vi: 'Con viết chữ số hàng chục của ' + s.total + '. Chỉ viết chữ số hàng đơn vị, còn 1 thì nhớ sang trái.', en: 'You wrote the tens digit of ' + s.total + '. Write only its ones digit and carry the 1 to the left.' };
-      return { kind: 'other', vi: 'Chưa đúng. Con cộng lại: ' + x + ' + ' + y + (c ? ' + 1 (nhớ)' : '') + '.', en: 'Not yet. Add again: ' + x + ' + ' + y + (c ? ' + 1 (carried)' : '') + '.' };
+      /* only the digits that are there: "5 + 1", not "5 + 0 + 1" when the second number is shorter */
+      var sum = [s.top, s.bottom].filter(function (v) { return v !== null; }).join(' + ');
+      if (c && digit === (last ? x + y : (x + y) % 10)) return { kind: 'forgot-carry', vi: 'Con quên cộng 1 đã nhớ từ hàng bên phải. Con tính lại ' + sum + ' + 1.', en: 'You forgot the 1 carried from the right. Work out ' + sum + ' + 1 again.' };
+      if (s.total >= 10 && !last && digit === Math.floor(s.total / 10)) return { kind: 'wrote-tens', vi: 'Con viết chữ số hàng chục của ' + s.total + '. Chỉ viết chữ số hàng đơn vị, còn 1 thì nhớ sang trái.', en: 'You wrote the tens digit of ' + s.total + '. Write only its ones digit and carry the 1 to the left.' };
+      if (s.total >= 10 && last && (digit === s.total % 10 || digit === Math.floor(s.total / 10))) return { kind: 'whole-last', vi: 'Đây là hàng cuối cùng, bên trái không còn hàng nào để nhớ sang. Con viết cả hai chữ số.', en: 'This is the last column: there is nothing on the left to carry to. Write both digits.' };
+      return { kind: 'other', vi: 'Chưa đúng. Con cộng lại: ' + sum + (c ? ' + 1 (nhớ)' : '') + '.', en: 'Not yet. Add again: ' + sum + (c ? ' + 1 (carried)' : '') + '.' };
     }
-    if (s.borrow && (digit === s.under - x || (y > x && digit === y - x))) return { kind: 'reversed', vi: 'Con lấy số dưới trừ số trên. ' + x + ' không trừ được ' + s.under + ' thì lấy ' + (x + 10) + ' − ' + s.under + ', rồi nhớ 1.', en: 'You took the top from the bottom. ' + x + ' is less than ' + s.under + ', so take ' + (x + 10) + ' − ' + s.under + ' and carry 1.' };
+    if (s.borrow && digit === s.under - x) return reversed();
     if (c && digit === (x >= y ? x - y : x + 10 - y)) return { kind: 'forgot-carry', vi: 'Con quên thêm 1 đã nhớ vào số dưới: ' + y + ' thêm 1 bằng ' + s.under + ', rồi mới trừ.', en: 'You forgot to add the carried 1 below: ' + y + ' plus 1 is ' + s.under + ', then subtract.' };
+    if (s.borrow && y > x && digit === y - x) return reversed();
+    function reversed() { return { kind: 'reversed', vi: 'Con lấy số dưới trừ số trên. ' + x + ' không trừ được ' + s.under + ' thì lấy ' + (x + 10) + ' − ' + s.under + ', rồi nhớ 1.', en: 'You took the top from the bottom. ' + x + ' is less than ' + s.under + ', so take ' + (x + 10) + ' − ' + s.under + ' and carry 1.' }; }
     return { kind: 'other', vi: 'Chưa đúng. ' + (s.borrow ? x + ' không trừ được ' + s.under + ', lấy ' + (x + 10) + ' − ' + s.under + '.' : 'Con trừ lại: ' + x + ' − ' + s.under + '.'),
       en: 'Not yet. ' + (s.borrow ? x + ' is less than ' + s.under + ': take ' + (x + 10) + ' − ' + s.under + '.' : 'Subtract again: ' + x + ' − ' + s.under + '.') };
   }
@@ -439,13 +446,15 @@
       if (bad) { msg.appendChild(bi(bad)); return; }
       var calc = stepsFor(st.op, st.a, st.b), n = calc.steps.length, done = st.k >= n, H = columnHeight(st.op) + 16;
       var svg = S.create(400, H, { class: 'oc5-svg', alt: { vi: 'Phép tính đặt theo cột', en: 'The calculation written in columns' } });
-      svg.innerHTML = '<rect width="400" height="' + H + '" rx="16" fill="#f8fafc"/>' + columnSvg(st.op, st.a, st.b, { y: 8, upto: st.k, hi: st.k > 0 && !done ? st.k - 1 : null });
+      svg.innerHTML = '<rect width="400" height="' + H + '" rx="16" fill="#f8fafc"/>' + columnSvg(st.op, st.a, st.b, { y: 8, upto: st.k, hi: done ? null : st.self ? st.k : st.k > 0 ? st.k - 1 : null });
       svgBox.appendChild(svg);
       var sign = st.op === '-' ? ' − ' : ' + ', eq = fmt(st.a) + sign + fmt(st.b) + ' = ' + (done ? fmt(calc.result) : '?');
       out.appendChild(bi({ vi: eq, en: eq }, 'span', 'wk-value'));
       stepBtn.disabled = done; allBtn.disabled = done; checkBtn.disabled = !done; resetBtn.disabled = st.k === 0 && !st.oops;
       if (st.self && !done) {
-        var cur = calc.steps[st.k], Pc = PLACES[cur.col], digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].concat(cur.write >= 10 ? [cur.write] : []);
+        var cur = calc.steps[st.k], Pc = PLACES[cur.col], digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        /* the leftmost column of a sum writes its whole total: offer 10 … top + bottom + 1 from the digits the child can see, so no extra button gives the answer away */
+        if (st.op === '+' && st.k === n - 1) for (var d2 = 10; d2 <= (cur.top || 0) + (cur.bottom || 0) + 1; d2++) digits.push(d2);
         pad.appendChild(bi({ vi: Pc.vi.charAt(0).toUpperCase() + Pc.vi.slice(1) + ' viết số mấy?', en: 'What do you write in the ' + Pc.en + '?' }, 'div', 'wk-label oc5-pad-q'));
         digits.forEach(function (d) { pad.appendChild(h('button.wk-btn', { type: 'button', 'data-digit': String(d), onclick: function () { tapDigit(d); } }, h('span', { text: String(d) }))); });
       }

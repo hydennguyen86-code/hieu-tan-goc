@@ -99,14 +99,27 @@ async function exploreOps(page) {
   await tap(page, '[data-role="op"] button[data-value="+"]');
   await tap(page, '[data-role="who"] button[data-value="self"]');
   await check(!(await page.isVisible('[data-role="step"]')), 'self mode hides "Next step"');
+  const ringed = async () => page.getAttribute('[data-role="calc"] rect.band[stroke]', 'data-col');
+  await check((await ringed()) === '0', 'self mode rings the ones, the column being asked');
   await pad(4);                                                     // ones 6 + 8 = 14: write 4
+  await check((await ringed()) === '1', 'after the ones, the ring moves to the tens (asked next), got ' + await ringed());
   await pad(2);                                                     // tens 8 + 4 = 12 without the carried 1
   await check((await oops()) === 'forgot-carry' && /quên cộng 1 đã nhớ/.test(await page.textContent('[data-role="calc-pane"] [data-role="msg"]')), 'forgot carry is named');
   await pad(1);                                                     // the tens digit of 13
   await check((await oops()) === 'wrote-tens', 'writing the tens digit of 13 is named');
-  for (const d of [3, 1, 3, 7]) await pad(d);                       // 73 134
+  for (const d of [3, 1, 3]) await pad(d);
+  await check(!(await page.$('[data-role="pad"] button[data-digit="10"]')), 'last column 4 + 2 + 1: no 10 on the pad');
+  await pad(7);                                                     // 73 134
   await check(/73 134/.test((await out()).replace(/\u00a0/g, ' ')), 'self mode: 73 134 written by the child');
   await L.shot(page, 'toan3-100000-widget-self-add');
+  // 64 999 + 35 001: the last column writes 10; the 10 button is there because 6 + 3 + 1 can reach 10, and one digit alone is named
+  await tap(page, '[data-role="example"] button[data-value="3"]');
+  for (const d of [0, 0, 0, 0]) await pad(d);
+  await check(!!(await page.$('[data-role="pad"] button[data-digit="10"]')), 'last column 6 + 3 (+ 1): the pad offers 10');
+  await pad(0);
+  await check((await oops()) === 'whole-last', 'writing only 0 in the last column is named');
+  await pad(10);
+  await check(/100 000/.test((await out()).replace(/\u00a0/g, ' ')), 'self mode: 64 999 + 35 001 = 100 000');
   await tap(page, '[data-role="op"] button[data-value="-"]');       // 50 000 − 18 735
   await pad(5);
   await pad(4);                                                     // tens: 4 − 0 instead of 10 − 4

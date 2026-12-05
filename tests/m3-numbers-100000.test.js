@@ -687,7 +687,7 @@ test('a-line marks six equally spaced values and points to the fourth tick', () 
   assert.equal(Number(fromX), Number(tipX), 'vertical arrow');
   assert.equal(Number(tipX), xs[values.indexOf(23000)], 'tip aligned with the 23 000 tick');
   assertRightNumber(q, values[3]);
-  assertWrongNumbers(q, [20000 + 3 * 100, 20000 + 2 * 1000]);
+  assertWrongNumbers(q, [20000 + 3 * 100, 20000 + 4 * 1000]);   // each gap 100; counting the four marks instead of three gaps
 });
 
 test('practice is ordered from reading and writing to place value, comparison and rounding', () => {

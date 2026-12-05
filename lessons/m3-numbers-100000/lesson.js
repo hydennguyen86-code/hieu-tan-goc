@@ -492,7 +492,7 @@
             options: [
               opt('23 000', 'Đúng. Từ 20 000 đến 25 000 có 5 khoảng, mỗi khoảng 1 000. Mũi tên cách 20 000 ba khoảng.', 'Right. 20 000 to 25 000 is 5 gaps of 1 000. The arrow is 3 gaps after 20 000.', true),
               opt('20 300', 'Con nghĩ mỗi khoảng là 100. Có 5 khoảng đều nhau từ 20 000 đến 25 000, nên mỗi khoảng là 1 000.', 'You took each gap as 100. Five equal gaps cover 20 000 to 25 000, so each gap is 1 000.'),
-              opt('22 000', 'Con đếm vạch 20 000 là vạch thứ nhất. Phải đếm số khoảng: mũi tên cách 20 000 ba khoảng.', 'You counted the 20 000 mark as the first. Count gaps: the arrow is 3 gaps after 20 000.')
+              opt('24 000', 'Con đếm vạch chứ không đếm khoảng. Mũi tên ở vạch thứ tư nhưng chỉ cách 20 000 ba khoảng.', 'You counted marks, not gaps. The arrow is on the fourth mark, only 3 gaps after 20 000.')
             ],
             explain: q('Tìm mỗi khoảng trước: (25 000 − 20 000) : 5 = 1 000. Rồi đếm số khoảng từ vạch đầu.', 'Find one gap first: (25 000 − 20 000) ÷ 5 = 1 000. Then count the gaps from the first mark.') },
 
