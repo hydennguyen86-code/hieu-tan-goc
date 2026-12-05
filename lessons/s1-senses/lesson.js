@@ -114,7 +114,7 @@
     id: 's1-senses',
     version: 1,
     minutes: 15,
-    summary: q('Trong phòng tối om, mắt con có thấy gì không? Mình cùng thử nhé.', 'In a pitch-dark room, can your eyes see anything? Let us try.'),
+    summary: q('Trong phòng tối om, mắt con có thấy gì không? Con thử xem nhé.', 'In a pitch-dark room, can your eyes see anything? Let us try.'),
     terms: [
       { vi: 'giác quan', en: 'sense' },
       { vi: 'nhìn', en: 'see' },
@@ -144,7 +144,7 @@
         widget: 's1-senses/dark-room',
         tasks: [
           { id: 'dark', text: q('Bấm "Tắt đèn". Con thấy gì?', 'Press "Light off". What can you see?'), auto: true },
-          { id: 'torch', text: q('Bấm "Đèn pin" và soi tìm quả bóng.', 'Press "Torch" and shine it to find the ball.'), auto: true },
+          { id: 'torch', text: q('Bấm "Đèn pin" rồi soi tìm quả bóng.', 'Press "Torch" and shine it to find the ball.'), auto: true },
           { id: 'drum', text: q('Mở "Cái trống" và bấm "Gõ mạnh".', 'Open "The drum" and press "Hit hard".'), auto: true }
         ]
       },
@@ -172,7 +172,7 @@
             { text: q('Gõ trống, mặt trống rung.', 'Hit the drum: its skin shakes.'), svg: chainHit, alt: q('Dùi gõ vào trống, hạt gạo nảy lên, có vạch rung.', 'A stick hits the drum, rice grains jump, shaking lines.') },
             { text: q('Trống đứng yên thì không kêu.', 'A still drum makes no sound.'), svg: chainStill, alt: q('Cái trống đứng yên và cái tai bị gạch chéo.', 'A still drum and a crossed-out ear.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ cố nhìn sẽ thấy trong bóng tối. Không có ánh sáng thì mắt không thấy.', 'Some think staring hard helps in the dark. Without light, eyes cannot see.') },
+          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ nhìn kĩ sẽ thấy trong bóng tối. Nhưng không có ánh sáng thì mắt không thấy được.', 'Some think staring hard helps in the dark. Without light, eyes cannot see.') },
           { type: 'callout', kind: 'warning', text: q('Không nhìn thẳng Mặt Trời. Không nhét đồ vào tai, mũi. Không nếm thứ lạ. Tránh tiếng quá to.', 'Never look straight at the Sun. Never put things in your ears or nose. Never taste strange things. Keep away from very loud noise.') },
           { type: 'check', question: {
             id: 'w-still', type: 'mcq', prompt: q('Mặt trống đứng yên. Trống có kêu không?', 'The drum skin is still. Does the drum make a sound?'),
@@ -198,7 +198,7 @@
       practice: {
         questions: [
           { id: 'p-blocked-nose', type: 'mcq', kind: 'find-error',
-            prompt: q('Na nói: ngạt mũi vẫn ngửi rõ. Na đúng không?', 'Na says: a blocked nose still smells well. Is Na right?'),
+            prompt: q('Na nói ngạt mũi vẫn ngửi rõ. Na nói đúng không?', 'Na says: a blocked nose still smells well. Is Na right?'),
             figure: { svg: figNoseBlocked, alt: q('Cái mũi bị bịt, bên cạnh là bánh mì thơm.', 'A blocked nose next to warm bread.') },
             options: [
               { text: q('Na sai', 'Na is wrong'), svg: pic(nose(60, 60, 1.1) + smell(104, 84) + cross(112, 62, 22, GREY)), alt: q('Cái mũi, hơi thơm bị gạch chéo: ngửi kém đi.', 'A nose, and the smell crossed out: smelling less.'), correct: true, feedback: q('Đúng. Mũi bị tắc thì mùi khó vào, nên ngửi kém đi.', 'Yes. A blocked nose lets little smell in, so you smell less.') },
@@ -251,7 +251,7 @@
             ],
             explain: q('Mắt cần ánh sáng, nhưng ánh sáng quá mạnh làm hỏng mắt.', 'Eyes need light, but light that is too strong hurts them.') }
         ],
-        mission: q('Con nhắm mắt, nghe và đoán ba tiếng động trong nhà.', 'Close your eyes, listen and guess three sounds at home.')
+        mission: q('Con nhắm mắt lại, nghe rồi đoán ba tiếng động trong nhà nhé.', 'Close your eyes, listen and guess three sounds at home.')
       },
       review: {
         cards: [

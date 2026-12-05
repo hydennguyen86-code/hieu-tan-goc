@@ -159,8 +159,8 @@
           if (k >= 1 && stopAnim) { stopAnim(); stopAnim = null; drawDrum(0, 0); }
         });
       }
-      if (strength === 'strong') { say({ vi: 'Gõ mạnh: mặt trống rung mạnh, hạt gạo nảy cao, tiếng to.', en: 'Hit hard: the skin shakes a lot, the rice jumps high, the sound is loud.' }); ctx.done('drum'); }
-      else say({ vi: 'Gõ nhẹ: mặt trống rung ít, hạt gạo nảy thấp, tiếng nhỏ.', en: 'Tap softly: the skin shakes a little, the rice hops low, the sound is quiet.' });
+      if (strength === 'strong') { say({ vi: 'Gõ mạnh thì mặt trống rung mạnh, hạt gạo nảy cao, tiếng kêu to.', en: 'Hit hard: the skin shakes a lot, the rice jumps high, the sound is loud.' }); ctx.done('drum'); }
+      else say({ vi: 'Gõ nhẹ thì mặt trống rung ít, hạt gạo nảy thấp, tiếng kêu nhỏ.', en: 'Tap softly: the skin shakes a little, the rice hops low, the sound is quiet.' });
     }
     soft.addEventListener('click', function () { hit('soft'); });
     strong.addEventListener('click', function () { hit('strong'); });

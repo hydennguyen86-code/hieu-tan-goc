@@ -163,9 +163,9 @@
         intro: q('Con chạm vào từng quả táo để đếm.', 'Tap each apple to count it.'),
         widget: 'm1-numbers-10/tap-count',
         tasks: [
-          { id: 'count', text: q('Chạm đếm hết số táo.', 'Tap and count all the apples.'), auto: true },
+          { id: 'count', text: q('Chạm để đếm hết số táo.', 'Tap and count all the apples.'), auto: true },
           { id: 'shuffle', text: q('Bấm "Xếp lại", rồi đếm lại.', 'Press "Mix up", then count again.'), auto: true },
-          { id: 'ten', text: q('Làm đầy khung mười ô.', 'Fill the ten frame.'), auto: true },
+          { id: 'ten', text: q('Thêm chấm cho đầy khung mười ô.', 'Fill the ten frame.'), auto: true },
           { id: 'zero', text: q('Bớt hết chấm để được số 0.', 'Take all the dots away to get 0.'), auto: true }
         ]
       },
@@ -188,7 +188,7 @@
           } },
           { type: 'chain', title: q('Số 0 và số 10', 'Zero and ten'), items: [
             { text: q('Đĩa trống, không có quả nào: số 0.', 'An empty plate, no apples: 0.'), svg: chainZero, alt: q('Một cái đĩa trống và số 0.', 'An empty plate and the number 0.') },
-            { text: q('Khung mười ô đầy chấm: số 10.', 'A full ten frame: 10.'), svg: chainTen, alt: q('Khung mười ô có đủ mười chấm và số 10.', 'A ten frame with all ten dots and the number 10.') }
+            { text: q('Khung mười ô đầy chấm là số 10.', 'A full ten frame: 10.'), svg: chainTen, alt: q('Khung mười ô có đủ mười chấm và số 10.', 'A ten frame with all ten dots and the number 10.') }
           ] },
           { type: 'callout', kind: 'tip', text: q('Số 6 có vòng ở dưới. Số 9 có vòng ở trên.', 'A 6 has its loop at the bottom. A 9 has its loop at the top.') },
           { type: 'check', question: {
@@ -198,7 +198,7 @@
               { text: q('8 chấm', '8 dots'), svg: numPic(8), alt: q('Số 8 và tám chấm.', 'The number 8 and eight dots.'), correct: true, feedback: q('Đúng. Hàng trên đếm đến 5, hàng dưới đếm tiếp 6, 7, 8.', 'Yes. Count to 5 on top, then on below: 6, 7, 8.') },
               { text: q('7 chấm', '7 dots'), svg: numPic(7), alt: q('Số 7 và bảy chấm.', 'The number 7 and seven dots.'), feedback: q('Con đếm lại từng chấm. Hết hàng trên là 5, đếm tiếp 6, 7, 8.', 'Count each dot again. The top row ends at 5, then 6, 7, 8.') }
             ],
-            explain: q('Khung mười ô: hàng trên đủ là 5, rồi đếm tiếp hàng dưới.', 'In a ten frame, a full top row is 5; then count on below.')
+            explain: q('Khung mười ô có hàng trên đủ 5 chấm, rồi đếm tiếp hàng dưới.', 'In a ten frame, a full top row is 5; then count on below.')
           } }
         ]
       },
@@ -219,7 +219,7 @@
             figure: { svg: starsTwice, alt: q('Năm ngôi sao. Ngôi sao giữa bị đếm hai lần: 3 và 4.', 'Five stars. The middle star was counted twice: 3 and 4.') },
             options: [
               { text: q('Sai, có 5 sao', 'No, 5 stars'), svg: pic(row(5, 24, 28, 44, function (x, y) { return star(x, y, 12); }) + num(80, 104, 5, 36, INK)), alt: q('Năm ngôi sao và số 5.', 'Five stars and the number 5.'), correct: true, feedback: q('Đúng. Ngôi sao giữa bị đếm hai lần. Thật ra có 5 sao.', 'Yes. The middle star got two numbers. There are really 5.') },
-              { text: q('Đúng, có 6 sao', 'Yes, 6 stars'), svg: pic(row(6, 20, 24, 44, function (x, y) { return star(x, y, 10); }) + num(80, 104, 6, 36, INK)), alt: q('Sáu ngôi sao và số 6.', 'Six stars and the number 6.'), feedback: q('Nhìn ngôi sao giữa: nó có hai số, 3 và 4. Mỗi sao chỉ được một số.', 'Look at the middle star: it has two numbers, 3 and 4. Each star gets one number.') }
+              { text: q('Đúng, có 6 sao', 'Yes, 6 stars'), svg: pic(row(6, 20, 24, 44, function (x, y) { return star(x, y, 10); }) + num(80, 104, 6, 36, INK)), alt: q('Sáu ngôi sao và số 6.', 'Six stars and the number 6.'), feedback: q('Nhìn ngôi sao ở giữa, nó có hai số 3 và 4. Mỗi sao chỉ một số.', 'Look at the middle star: it has two numbers, 3 and 4. Each star gets one number.') }
             ],
             explain: q('Mỗi vật chỉ được một số. Đếm hai lần là ra số sai.', 'Each thing gets one number. Counting one twice gives a wrong answer.') },
           { id: 'p-plus-one', type: 'mcq', kind: 'what-if',
@@ -235,7 +235,7 @@
             figure: { svg: emptyPlate, alt: q('Một cái đĩa trống.', 'An empty plate.') },
             options: [
               { text: q('0 cái', '0 cakes'), svg: pic(plate(60, 76, 42) + num(128, 86, 0, 48, INK)), alt: q('Đĩa trống và số 0.', 'An empty plate and the number 0.'), correct: true, feedback: q('Đúng. Không có cái bánh nào, ta nói có 0 cái.', 'Yes. No cakes at all: we say 0 cakes.') },
-              { text: q('1 cái', '1 cake'), svg: pic(plate(60, 80, 42) + cake(60, 76) + num(128, 86, 1, 48, INK)), alt: q('Đĩa có một cái bánh và số 1.', 'A plate with one cake and the number 1.'), feedback: q('Nhìn kĩ đĩa: không có bánh nào cả. Không có gì là số 0.', 'Look at the plate: there is no cake. Nothing at all is 0.') }
+              { text: q('1 cái', '1 cake'), svg: pic(plate(60, 80, 42) + cake(60, 76) + num(128, 86, 1, 48, INK)), alt: q('Đĩa có một cái bánh và số 1.', 'A plate with one cake and the number 1.'), feedback: q('Nhìn kĩ đĩa xem, không có bánh nào cả. Không có gì là số 0.', 'Look at the plate: there is no cake. Nothing at all is 0.') }
             ],
             explain: q('Số 0 cho biết không có vật nào.', 'Zero means there is nothing there.') },
           { id: 'p-long-row', type: 'mcq', kind: 'explain',
@@ -243,7 +243,7 @@
             figure: { svg: twoRows, alt: q('Hàng trên: 6 bông hoa cách xa nhau. Hàng dưới: 7 bông hoa đứng sát nhau.', 'Top row: 6 flowers far apart. Bottom row: 7 flowers close together.') },
             options: [
               { text: q('Hàng ngắn', 'The short row'), svg: pic(row(7, 26, 18, 60, smallFlower)), alt: q('Hàng ngắn: các bông hoa đứng sát nhau.', 'The short row: flowers standing close together.'), correct: true, feedback: q('Đúng. Hàng ngắn có 7 bông, chỉ là đứng sát nhau.', 'Yes. The short row has 7; they just stand close.') },
-              { text: q('Hàng dài', 'The long row'), svg: pic(row(6, 12, 27, 60, smallFlower)), alt: q('Hàng dài: các bông hoa cách xa nhau.', 'The long row: flowers far apart.'), feedback: q('Hàng dài chỉ có 6 bông. Dài hơn không có nghĩa là nhiều hơn. Phải đếm.', 'The long row has only 6. Longer does not mean more. Count them.') }
+              { text: q('Hàng dài', 'The long row'), svg: pic(row(6, 12, 27, 60, smallFlower)), alt: q('Hàng dài: các bông hoa cách xa nhau.', 'The long row: flowers far apart.'), feedback: q('Hàng dài chỉ có 6 bông. Xếp dài hơn chưa chắc nhiều hơn. Con phải đếm.', 'The long row has only 6. Longer does not mean more. Count them.') }
             ],
             explain: q('Muốn biết bao nhiêu thì đếm, đừng nhìn hàng dài hay ngắn.', 'To know how many, count. Do not judge by how long a row is.') }
         ]
@@ -258,7 +258,7 @@
               { text: q('Đủ 4 cái', 'Yes, 4 spoons'), svg: pic(row(4, 20, 28, 58, spoon) + num(138, 74, 4, 34, INK)), alt: q('Bốn cái thìa và số 4.', 'Four spoons and the number 4.'), correct: true, feedback: q('Đúng. Thìa nằm lộn xộn nhưng đếm vẫn ra 4.', 'Yes. The spoons are messy, but there are still 4.') },
               { text: q('Thiếu 1 cái', 'One is missing'), svg: pic(row(3, 26, 32, 58, spoon) + num(138, 74, 3, 34, INK)), alt: q('Ba cái thìa và số 3.', 'Three spoons and the number 3.'), feedback: q('Đếm lại từng cái thìa, mỗi cái một lần: 1, 2, 3, 4. Đủ rồi.', 'Count each spoon once more: 1, 2, 3, 4. There are enough.') }
             ],
-            explain: q('Đồ vật để lộn xộn vẫn đếm được: mỗi cái một lần.', 'Messy things can still be counted: each one once.') },
+            explain: q('Đồ vật để lộn xộn vẫn đếm được, mỗi cái một lần.', 'Messy things can still be counted: each one once.') },
           { id: 'a-fingers', type: 'mcq', kind: 'real-world',
             prompt: q('Hai bàn tay giơ mấy ngón?', 'How many fingers are up on both hands?'),
             figure: { svg: twoHands, alt: q('Bàn tay trái giơ 5 ngón, bàn tay phải giơ 3 ngón.', 'The left hand shows 5 fingers, the right hand shows 3.') },
@@ -268,7 +268,7 @@
             ],
             explain: q('Biết một tay là 5, ta đếm tiếp cho nhanh.', 'A full hand is 5, so you can count on from there.') }
         ],
-        mission: q('Con đếm số đôi dép ở cửa nhà mình.', 'Count the pairs of shoes at your front door.')
+        mission: q('Con hãy đếm xem ở cửa nhà mình có mấy đôi dép.', 'Count the pairs of shoes at your front door.')
       },
       review: {
         cards: [
