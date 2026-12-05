@@ -20,21 +20,32 @@
         { title: { vi: 'Chương VIII · Làm quen với biến cố và xác suất của biến cố', en: 'Chapter VIII · Events and probability' }, ids: ['m7-probability'] },
         { title: { vi: 'Chương IX · Quan hệ giữa các yếu tố trong một tam giác', en: 'Chapter IX · Relations inside a triangle' }, ids: ['m7-triangle-sides'] }
       ] },
-    { id: 'khtn7', grade: 7, subjects: ['physics', 'chemistry', 'biology'], color: '#0d9488', soft: '#ccfbf1', icon: 'physics', exam: '',
-      title: { vi: 'Khoa học tự nhiên', en: 'Science' }, full: { vi: 'Khoa học tự nhiên 7', en: 'Grade 7 science' },
+    { id: 'vatly7', grade: 7, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
+      title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 7', en: 'Grade 7 physics' },
       chapters: [
-        { title: { vi: 'Chương I · Nguyên tử. Bảng tuần hoàn', en: 'Chapter I · Atoms. The periodic table' }, ids: ['c7-atom', 'c7-elements'] },
-        { title: { vi: 'Chương II · Phân tử. Liên kết hoá học', en: 'Chapter II · Molecules. Chemical bonds' }, ids: ['c7-molecules', 'c7-valence'] },
         { title: { vi: 'Chương III · Tốc độ', en: 'Chapter III · Speed' }, ids: ['p7-speed', 'p7-braking'] },
         { title: { vi: 'Chương IV · Âm thanh', en: 'Chapter IV · Sound' }, ids: ['p7-sound', 'p7-sound-reflection'] },
         { title: { vi: 'Chương V · Ánh sáng', en: 'Chapter V · Light' }, ids: ['p7-light-shadow', 'p7-reflection'] },
         { title: { vi: 'Chương VI · Từ', en: 'Chapter VI · Magnetism' }, ids: ['p7-magnet', 'p7-electromagnet'] },
+        { title: { vi: 'Nền tảng từ lớp 6', en: 'Grade 6 foundations' }, ids: ['p7-friction'] }
+      ] },
+    { id: 'hoahoc7', grade: 7, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
+      title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 7', en: 'Grade 7 chemistry' },
+      chapters: [
+        { title: { vi: 'Chương I · Nguyên tử. Bảng tuần hoàn', en: 'Chapter I · Atoms. The periodic table' }, ids: ['c7-atom', 'c7-elements'] },
+        { title: { vi: 'Chương II · Phân tử. Liên kết hoá học', en: 'Chapter II · Molecules. Chemical bonds' }, ids: ['c7-molecules', 'c7-valence'] }
+      ] },
+    { id: 'sinhhoc7', grade: 7, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
+      title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 7', en: 'Grade 7 biology' },
+      chapters: [
         { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-photosynthesis', 'b7-respiration', 'b7-plant-transport'] },
         { title: { vi: 'Chương VIII · Cảm ứng ở sinh vật', en: 'Chapter VIII · Responses in living things' }, ids: ['b7-responses'] },
         { title: { vi: 'Chương IX · Sinh trưởng và phát triển ở sinh vật', en: 'Chapter IX · Growth and development' }, ids: ['b7-growth'] },
-        { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction'] },
-        { title: { vi: 'Nền tảng từ lớp 6', en: 'Grade 6 foundations' }, ids: ['p7-friction'] }
+        { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction'] }
       ] },
+    { id: 'khtn7', grade: 7, subjects: ['physics', 'chemistry', 'biology'], examOnly: true, color: '#0d9488', soft: '#ccfbf1', icon: 'science', exam: '',
+      title: { vi: 'Ôn thi KHTN', en: 'Science exams' }, full: { vi: 'Ôn thi Khoa học tự nhiên 7', en: 'Grade 7 science exams' },
+      chapters: [] },
     { id: 'toan3', grade: 3, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 3', en: 'Grade 3 maths' },
       chapters: [
@@ -63,11 +74,19 @@
         { title: { vi: 'Chương I · Đa thức', en: 'Chapter I · Polynomials' }, ids: ['m8-polynomials', 'm8-poly-ops'] },
         { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities', 'm8-cubes'] }
       ] },
-    { id: 'khtn8', grade: 8, subjects: ['physics', 'chemistry', 'biology'], color: '#0d9488', soft: '#ccfbf1', icon: 'physics',
-      title: { vi: 'Khoa học tự nhiên', en: 'Science' }, full: { vi: 'Khoa học tự nhiên 8', en: 'Grade 8 science' },
+    { id: 'vatly8', grade: 8, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
+      title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 8', en: 'Grade 8 physics' },
       chapters: [
-        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-mole'] },
-        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure'] },
+        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure'] }
+      ] },
+    { id: 'hoahoc8', grade: 8, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
+      title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 8', en: 'Grade 8 chemistry' },
+      chapters: [
+        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-mole'] }
+      ] },
+    { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
+      title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
+      chapters: [
         { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-digestion', 'b8-circulation', 'b8-breathing'] },
         { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecosystem'] }
       ] },
@@ -88,8 +107,8 @@
         { title: { vi: 'Chương I · Phương trình và hệ hai phương trình bậc nhất hai ẩn', en: 'Chapter I · Linear equations and systems in two unknowns' }, ids: ['m9-linear-systems'] },
         { title: { vi: 'Chương III · Căn bậc hai và căn bậc ba', en: 'Chapter III · Square roots and cube roots' }, ids: ['m9-square-roots'] }
       ] },
-    { id: 'khtn9', grade: 9, subjects: ['physics', 'chemistry', 'biology'], color: '#0d9488', soft: '#ccfbf1', icon: 'physics',
-      title: { vi: 'Khoa học tự nhiên', en: 'Science' }, full: { vi: 'Khoa học tự nhiên 9', en: 'Grade 9 science' },
+    { id: 'vatly9', grade: 9, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
+      title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 9', en: 'Grade 9 physics' },
       chapters: [
         { title: { vi: 'Chương I · Năng lượng cơ học', en: 'Chapter I · Mechanical energy' }, ids: ['p9-mechanical-energy'] },
         { title: { vi: 'Chương II · Ánh sáng', en: 'Chapter II · Light' }, ids: ['p9-refraction'] }
@@ -111,10 +130,11 @@
     ofLesson: function (lessonId) {
       var n = KL.nodes[lessonId];
       if (!n) return null;
-      return COURSES.filter(function (c) { return c.grade === n.grade && c.subjects.indexOf(n.subject) >= 0; })[0] || null;
+      return COURSES.filter(function (c) { return !c.examOnly && c.grade === n.grade && c.subjects.indexOf(n.subject) >= 0; })[0] || null;
     },
     /** Lesson ids of a course that exist in the manifest, in manifest order. */
     lessons: function (course) {
+      if (course.examOnly) return [];   // "Ôn thi KHTN": the combined school exams; lessons live in Vật lý / Hoá học / Sinh học
       return KL.graph.forGrade(course.grade).filter(function (id) { return course.subjects.indexOf(KL.nodes[id].subject) >= 0; });
     },
     /** Chapters with only the lessons that exist; lessons not placed in any chapter go to a final "other" group. */
@@ -157,6 +177,7 @@
     return h('a.btn.btn-primary', { href: '#/semester-review' + (exam.id ? '/' + exam.id : ''), 'data-view': 'semester-entry', 'data-exam': exam.id || 'science' }, bi(exam.entry, 'span'));
   }
   function progressBar(s, course) {
+    if (course.examOnly) return text('Đề ở trường gồm cả Vật lý, Hoá học và Sinh học. Bài học của từng phần nằm ở trang môn đó.', 'School tests mix physics, chemistry and biology. The lessons for each part are on that subject\'s page.', 'p', 'muted small');
     var bar = h('div.progress', { 'aria-hidden': 'true' }, h('div.progress-bar', { style: 'width:' + Math.round(100 * s.passed / Math.max(1, s.total)) + '%;background:' + course.color }));
     return h('div.course-progress', null, [bar, text(s.passed + '/' + s.total + ' bài đã vững', s.passed + '/' + s.total + ' lessons solid', 'span', 'muted small')]);
   }
@@ -171,7 +192,7 @@
     if (!p) return;
     var r = (root.location.hash || '').replace(/^#\/?/, '').split('/');
     var current = r[0] === 'subject' || r[0] === 'review' || r[0] === 'mistakes' ? r[1] : r[0] === 'lesson' && r[1] && C.ofLesson(r[1]) ? C.ofLesson(r[1]).id
-      : r[0] === 'semester-review' ? (C.forGrade(p.grade).filter(function (c) { return (c.exam || '') === (r[1] || ''); })[0] || {}).id
+      : r[0] === 'semester-review' ? (C.forGrade(p.grade).filter(function (c) { return c.exam != null && c.exam === (r[1] || ''); })[0] || {}).id
       : r[0] === 'mock' && KL.mockExams && KL.mockExams.get(r[1]) ? KL.mockExams.get(r[1]).course : null;
     C.forGrade(p.grade).forEach(function (c) {
       var on = c.id === current;
@@ -228,7 +249,7 @@
         progressBar(s, course),
         s.next ? h('div.course-next', null, [text('Bài tiếp theo', 'Next lesson', 'span', 'muted small'), h('a', { href: '#/lesson/' + s.next }, [bi(KL.nodes[s.next].title, 'span'), ui.icon('next', 16)])]) : null,
         h('div.course-home-actions', null, [
-          h('a.btn', { href: '#/subject/' + course.id, 'data-act': 'open-course' }, [text('Vào môn ' + course.title.vi, 'Open ' + course.title.en, 'span'), ui.icon('next', 17)]),
+          h('a.btn', { href: '#/subject/' + course.id, 'data-act': 'open-course' }, [course.examOnly ? text('Vào trang ôn thi', 'Open the exam page', 'span') : text('Vào môn ' + course.title.vi, 'Open ' + course.title.en, 'span'), ui.icon('next', 17)]),
           exam ? examLink(course, exam) : null
         ])
       ]);
