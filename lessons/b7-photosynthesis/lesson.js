@@ -1,0 +1,642 @@
+/* [Opus] b7-photosynthesis - Quang hợp ở thực vật (KHTN 7, Bài 21–24). Original text and drawings (no textbook text or pictures).
+ * Scope follows SGK KHTN 7 Kết nối tri thức: Bài 21 (trao đổi chất, chuyển hoá năng lượng, short), Bài 22 (quang hợp, vai trò của lá),
+ * Bài 23 (yếu tố ảnh hưởng, vận dụng), Bài 24 (thực hành: tinh bột, oxygen).
+ * Picture conventions (tests count them; most come from the lab's helpers in lessons/b7-photosynthesis/widgets.js):
+ *   class="atom atom-C|O|H"  one atom          class="mol mol-co2|o2|h2o"  one molecule
+ *   class="glucose"  one glucose unit (hexagon; starch = a chain of them)   class="bubble"  one oxygen bubble
+ *   class="chloro"   one chloroplast            class="stoma"  one stoma (data-state open|half|closed)
+ *   class="drop"     one drop of water          class="leaf"   one leaf      class="arrow"  one arrow
+ *   class="starch-blue" / "starch-pale"  leaf part after the iodine test     class="curve"  the line of a graph
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var M = KL.widgets['b7-photosynthesis/leaf-factory'].model, D = M.draw, C = D.colors;
+  var INK = '#1e293b', MUTED = '#64748b', GREEN = '#15803d', BLUE = '#0369a1', ORANGE = '#c2410c', RED = '#dc2626', SOIL = '#a16207';
+  var arrow = D.arrow, leaf = D.leaf, glucose = D.glucose, co2 = D.co2, o2 = D.o2, h2o = D.h2o, drop = D.drop, sun = D.sun, chloro = D.chloro, stoma = D.stoma;
+
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK, anchor: anchor }); }
+  function n1(v) { return +(+v).toFixed(1); }
+  function mirror(cx, inner) { return '<g transform="translate(' + (2 * cx) + ',0) scale(-1,1)">' + inner + '</g>'; }
+
+  /* ---------- small drawing helpers ---------- */
+  function soil(y, h, w) {
+    w = w || 400;
+    return '<path d="M0,' + y + ' H' + w + ' V' + (y + h - 16) + ' Q' + w + ',' + (y + h) + ' ' + (w - 16) + ',' + (y + h) + ' H16 Q0,' + (y + h) + ' 0,' + (y + h - 16) + ' Z" fill="#ead6ae"/>' +
+      '<line x1="0" y1="' + y + '" x2="' + w + '" y2="' + y + '" stroke="' + SOIL + '" stroke-width="3"/>';
+  }
+  function tree(x, ground, k) {
+    var s = '<rect x="' + n1(x - 5 * k) + '" y="' + n1(ground - 52 * k) + '" width="' + n1(10 * k) + '" height="' + n1(52 * k) + '" fill="#92400e"/>';
+    [[-14, -56, 18], [14, -56, 18], [0, -72, 20], [0, -50, 16]].forEach(function (c) {
+      s += '<circle cx="' + n1(x + c[0] * k) + '" cy="' + n1(ground + c[1] * k) + '" r="' + n1(c[2] * k) + '" fill="#22c55e" stroke="' + GREEN + '" stroke-width="2.5"/>';
+    });
+    return s;
+  }
+  function plant(x, ground, k) {   // a small plant: stem, two leaves, roots
+    k = k || 1;
+    return '<path d="M' + x + ',' + ground + ' L' + x + ',' + n1(ground - 110 * k) + '" stroke="#65a30d" stroke-width="' + n1(7 * k) + '" stroke-linecap="round"/>' +
+      leaf(x, n1(ground - 92 * k), n1(84 * k), n1(24 * k), { veins: false }) + mirror(x, leaf(x, n1(ground - 62 * k), n1(84 * k), n1(24 * k), { veins: false })) +
+      '<path d="M' + x + ',' + ground + ' l-16,24 M' + x + ',' + ground + ' l14,26 M' + x + ',' + ground + ' l0,30" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>';
+  }
+  function kid(cx, cy) {
+    return '<path d="M' + (cx - 28) + ',' + (cy + 88) + ' Q' + (cx - 28) + ',' + (cy + 30) + ' ' + cx + ',' + (cy + 30) + ' Q' + (cx + 28) + ',' + (cy + 30) + ' ' + (cx + 28) + ',' + (cy + 88) + ' Z" fill="#60a5fa" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="24" fill="#fcd9b6" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M' + (cx - 24) + ',' + (cy - 4) + ' Q' + (cx - 20) + ',' + (cy - 28) + ' ' + cx + ',' + (cy - 25) + ' Q' + (cx + 22) + ',' + (cy - 28) + ' ' + (cx + 24) + ',' + (cy - 4) + ' Q' + cx + ',' + (cy - 15) + ' ' + (cx - 24) + ',' + (cy - 4) + ' Z" fill="' + INK + '"/>' +
+      '<circle cx="' + (cx - 8) + '" cy="' + (cy + 2) + '" r="3" fill="' + INK + '"/><circle cx="' + (cx + 8) + '" cy="' + (cy + 2) + '" r="3" fill="' + INK + '"/>' +
+      '<path d="M' + (cx - 8) + ',' + (cy + 10) + ' Q' + cx + ',' + (cy + 17) + ' ' + (cx + 8) + ',' + (cy + 10) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+  }
+  function miniThermo(x, y) {
+    return '<g class="thermo"><rect x="' + (x - 6) + '" y="' + (y - 24) + '" width="12" height="28" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="' + (x - 2) + '" y="' + (y - 14) + '" width="4" height="16" fill="#fb923c"/><circle cx="' + x + '" cy="' + (y + 8) + '" r="8" fill="#fb923c" stroke="' + INK + '" stroke-width="2.5"/></g>';
+  }
+  /* graph: axes with origin (x0,y0), width w, height h; curve(fn) samples fn(t) for t in [a,b] (0..1 each) */
+  function axes(x0, y0, w, h) {
+    return '<path d="M' + x0 + ',' + (y0 - h - 10) + ' L' + x0 + ',' + y0 + ' L' + (x0 + w + 10) + ',' + y0 + '" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M' + (x0 - 6) + ',' + (y0 - h - 2) + ' L' + x0 + ',' + (y0 - h - 12) + ' L' + (x0 + 6) + ',' + (y0 - h - 2) + ' M' + (x0 + w + 2) + ',' + (y0 - 6) + ' L' + (x0 + w + 12) + ',' + y0 + ' L' + (x0 + w + 2) + ',' + (y0 + 6) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  function curve(x0, y0, w, h, fn, a, b, color, dash) {
+    var p = [], N = 60;
+    for (var i = 0; i <= N; i++) { var t = a + (b - a) * i / N; p.push(n1(x0 + w * t) + ',' + n1(y0 - h * fn(t))); }
+    return '<path class="curve" d="M' + p.join(' L') + '" fill="none" stroke="' + (color || GREEN) + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+  }
+
+  /* ---------- hook ---------- */
+  var figHook = card(
+    soil(178, 72) +
+    tree(90, 178, 0.75) + tree(290, 178, 1.7) +
+    arrow(140, 120, 196, 120, MUTED, 4) + T(168, 100, '?', '?', { size: 34, weight: 800, fill: RED }) +
+    lab(90, 210, 'cây con', 'young tree', '#78350f', 18) + lab(290, 210, 'vài năm sau', 'a few years later', '#78350f', 18), 250);
+
+  /* ---------- why: chain 1 (what goes in, what comes out) ---------- */
+  var picExchange = card(
+    soil(186, 64) + sun(40, 40, 18, 10, 10) +
+    plant(200, 186, 1) +
+    arrow(66, 54, 150, 92, '#eab308', 3, '6 5') +
+    co2(52, 128, 8) + arrow(78, 128, 112, 128, BLUE, 4) + lab(52, 160, 'CO₂', 'CO₂', BLUE, 18) +
+    drop(150, 216, 7) + arrow(162, 212, 188, 200, BLUE, 4) + lab(100, 212, 'nước', 'water', '#78350f', 18) +
+    arrow(288, 92, 322, 72, ORANGE, 4) + o2(350, 62, 9) + lab(350, 96, 'O₂', 'O₂', ORANGE, 18) +
+    lab(130, 28, 'lấy vào', 'taken in', BLUE, 18) + lab(360, 26, 'thải ra', 'given out', ORANGE, 18), 250);
+
+  var picEnergy = card(
+    sun(56, 74, 26, 12, 12) +
+    arrow(100, 74, 136, 74, '#eab308', 5) +
+    leaf(144, 74, 120, 34) +
+    arrow(270, 74, 300, 74, ORANGE, 5) +
+    glucose(330, 62, 18) + glucose(354, 86, 14) +
+    lab(56, 146, 'quang năng', 'light energy', '#a16207', 18) + lab(204, 146, 'lá', 'leaf', GREEN, 18) + lab(340, 146, 'hoá năng', 'chemical energy', ORANGE, 18) +
+    lab(200, 200, 'năng lượng đổi dạng', 'energy changes form', INK, 18), 230);
+
+  var picInputs = (function () {
+    var L = { x0: 120, y0: 78, len: 240, half: 44 }, ux = 236, uy = L.y0 + D.leafW((ux - L.x0) / L.len, L.half);
+    return card(
+      soil(200, 50) +
+      '<path d="M120,78 L120,204" stroke="#65a30d" stroke-width="8" stroke-linecap="round"/>' +
+      '<path d="M120,204 l-16,26 M120,204 l14,28 M120,204 l0,32" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>' +
+      leaf(L.x0, L.y0, L.len, L.half) +
+      drop(60, 226, 7) + drop(176, 228, 7) +
+      arrow(104, 196, 104, 104, BLUE, 5) + arrow(140, 70, 236, 70, BLUE, 4) +
+      lab(66, 150, 'nước', 'water', BLUE, 18) +
+      co2(ux, 172, 9) + arrow(ux, 156, ux, n1(uy + 6), '#334155', 4) + lab(ux - 30, 180, 'CO₂', 'CO₂', '#334155', 20, 'end') +
+      '<line x1="' + (ux + 6) + '" y1="' + n1(uy + 2) + '" x2="300" y2="144" stroke="' + MUTED + '" stroke-width="2"/>' +
+      lab(334, 162, 'khí khổng', 'stoma', MUTED, 16), 250);
+  })();
+
+  var picOutputs = card(
+    leaf(40, 92, 250, 52) +
+    glucose(130, 92, 13) + glucose(180, 92, 13) + glucose(230, 92, 11) +
+    arrow(150, 140, 150, 172, ORANGE, 5) + D.starch(100, 196, 5, 11) +
+    lab(300, 196, 'tinh bột', 'starch', ORANGE, 18) + lab(66, 160, 'glucose', 'glucose', ORANGE, 18) +
+    arrow(272, 62, 316, 40, BLUE, 4) + o2(346, 34, 10) + lab(350, 70, 'O₂', 'O₂', BLUE, 20), 230);
+
+  var picEquation = card(
+    lab(92, 22, 'nguyên liệu', 'raw materials', BLUE, 16) + lab(318, 22, 'sản phẩm', 'products', ORANGE, 16) +
+    h2o(92, 58, 12) + lab(92, 100, 'Nước', 'Water', BLUE, 18) +
+    lab(92, 154, '+', '+', INK, 24) +
+    co2(92, 176, 9) + lab(92, 210, 'Carbon dioxide', 'Carbon dioxide', '#334155', 17) +
+    arrow(172, 146, 244, 146, INK, 4) +
+    lab(208, 118, 'ánh sáng', 'light', '#a16207', 16) + lab(208, 174, 'diệp lục', 'chlorophyll', GREEN, 16) +
+    glucose(318, 60, 16) + lab(318, 102, 'Glucose', 'Glucose', ORANGE, 18) +
+    lab(318, 154, '+', '+', INK, 24) +
+    o2(318, 176, 10) + lab(318, 210, 'Oxygen', 'Oxygen', BLUE, 18), 226);
+
+  var picWood = card(
+    tree(80, 200, 1.6) +
+    arrow(150, 110, 196, 110, MUTED, 4) +
+    '<rect x="210" y="40" width="170" height="140" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>' +
+    T(295, 120, '?', '?', { size: 64, weight: 800, fill: RED }) +
+    lab(295, 210, 'gỗ, lá, quả', 'wood, leaves, fruit', INK, 18), 240);
+
+  /* ---------- why: chain 2 (the leaf) ---------- */
+  var picBlade = card(
+    leaf(50, 120, 300, 70) + '<path d="M50,120 L18,150" stroke="' + GREEN + '" stroke-width="5" stroke-linecap="round"/>' +
+    [100, 150, 200, 250, 300].map(function (x) { return arrow(x - 30, 10, x, n1(120 - D.leafW((x - 50) / 300, 70) - 6), '#eab308', 3, '6 5'); }).join('') +
+    lab(200, 218, 'phiến lá rộng, mỏng', 'wide, thin leaf blade', GREEN, 18), 244);
+
+  var picChloro = card(
+    leaf(16, 112, 130, 36, { veins: false }) +
+    '<circle cx="96" cy="108" r="13" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+    '<path d="M104,98 L206,30 M104,118 L206,186" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="5 5"/>' +
+    '<circle cx="280" cy="108" r="94" fill="#f0fdf4" stroke="' + INK + '" stroke-width="3"/>' +
+    '<rect x="212" y="54" width="136" height="108" rx="16" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' +
+    [[236, 74, 0], [278, 70, 10], [322, 76, -10], [334, 112, 80], [322, 146, 10], [278, 148, -5], [234, 142, 15], [226, 108, 90]].map(function (p) { return chloro(p[0], p[1], 1, p[2]); }).join('') +
+    '<circle cx="282" cy="110" r="16" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2.5"/>' +
+    lab(280, 226, 'lục lạp chứa diệp lục', 'chloroplasts with chlorophyll', GREEN, 18), 252);
+
+  var picVeins = card(
+    leaf(60, 104, 300, 66) + '<path d="M60,104 L44,160" stroke="' + GREEN + '" stroke-width="5" stroke-linecap="round"/>' +
+    arrow(34, 92, 250, 92, BLUE, 5) + arrow(250, 116, 34, 116, ORANGE, 5) +
+    lab(110, 200, 'nước đi vào', 'water comes in', BLUE, 18) + lab(296, 200, 'chất hữu cơ đi ra', 'food goes out', ORANGE, 18), 230);
+
+  var picStoma = card(
+    '<rect x="100" y="20" width="200" height="176" rx="20" fill="#f0fdf4" stroke="#86efac" stroke-width="2.5"/>' +
+    stoma(200, 108, 2.2, 'open') +
+    co2(52, 62, 9) + arrow(80, 72, 192, 102, '#334155', 4) + lab(52, 100, 'CO₂ vào', 'CO₂ in', '#334155', 18) +
+    arrow(208, 116, 318, 150, BLUE, 4) + o2(348, 158, 10) + lab(348, 194, 'O₂ ra', 'O₂ out', BLUE, 18) +
+    lab(200, 222, 'khí khổng', 'stoma', GREEN, 18), 246);
+
+  /* ---------- why: chain 3 (factors) ---------- */
+  var G = { x0: 50, y0: 170, w: 320, h: 112 };
+  var lightFn = function (t) { return (1 - Math.exp(-5 * t)) / (1 - Math.exp(-4)); };
+  var picLight = card(
+    axes(G.x0, G.y0, G.w, G.h) +
+    curve(G.x0, G.y0, G.w, G.h, function (t) { return Math.min(1, lightFn(t)); }, 0, 0.8) +
+    curve(G.x0, G.y0, G.w, G.h, function (t) { return 1 - 1.6 * (t - 0.8) * (t - 0.8) / 0.04 * 0.1; }, 0.8, 1, RED, '7 6') +
+    lab(58, 24, 'quang hợp', 'photosynthesis', GREEN, 16, 'start') +
+    lab(232, 98, 'không tăng nữa', 'stops rising', GREEN, 16) + lab(348, 112, 'quá gắt', 'too strong', RED, 16) +
+    lab(210, 196, 'ánh sáng mạnh dần', 'light gets stronger', INK, 16), 226);
+
+  var picWater = card(
+    '<line x1="200" y1="14" x2="200" y2="226" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6"/>' +
+    lab(100, 28, 'đủ nước', 'enough water', BLUE, 18) + lab(300, 28, 'thiếu nước', 'short of water', ORANGE, 18) +
+    drop(76, 70, 6) + drop(100, 70, 6) + drop(124, 70, 6) +
+    stoma(100, 122, 1.15, 'open') + stoma(300, 122, 1.15, 'closed') +
+    co2(100, 206, 8) + arrow(100, 192, 100, 158, '#334155', 4) +
+    co2(300, 206, 8) + arrow(300, 194, 300, 180, '#334155', 4, '4 4') + D.cross(300, 166, 1) +
+    lab(160, 122, 'mở', 'open', GREEN, 16) + lab(360, 122, 'đóng', 'closed', RED, 16), 236);
+
+  var co2Fn = function (t) { return t < 0.1 ? 0 : (1 - Math.exp(-5 * (t - 0.1))) / (1 - Math.exp(-5 * 0.72)); };
+  var picCO2 = card(
+    '<rect x="' + n1(G.x0 + G.w * 0.82) + '" y="' + (G.y0 - G.h - 6) + '" width="' + n1(G.w * 0.18 + 8) + '" height="' + (G.h + 6) + '" fill="#fee2e2"/>' +
+    axes(G.x0, G.y0, G.w, G.h) +
+    curve(G.x0, G.y0, G.w, G.h, co2Fn, 0, 0.82) +
+    curve(G.x0, G.y0, G.w, G.h, function (t) { return co2Fn(0.82) * (1 - (t - 0.82) / 0.18); }, 0.82, 1, RED, '7 6') +
+    lab(58, 24, 'quang hợp', 'photosynthesis', GREEN, 16, 'start') +
+    '<line x1="80" y1="104" x2="68" y2="162" stroke="' + MUTED + '" stroke-width="2"/>' +
+    lab(86, 82, 'quá ít', 'too little', MUTED, 16) + lab(342, 34, 'ngộ độc', 'poisoned', RED, 16) +
+    lab(210, 196, 'khí carbon dioxide tăng dần', 'more carbon dioxide', INK, 16), 226);
+
+  var picTemp = (function () {
+    var x = function (c) { return n1(G.x0 + G.w * c / 50); }, s = '';
+    s += '<rect x="' + x(25) + '" y="' + (G.y0 - G.h - 6) + '" width="' + n1(x(35) - x(25)) + '" height="' + (G.h + 6) + '" fill="#dcfce7"/>';
+    s += axes(G.x0, G.y0, G.w, G.h) + '<path class="curve" d="M' + [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map(function (c) { return n1(G.x0 + G.w * c / 50) + ',' + n1(G.y0 - G.h * M.tempFactor(c)); }).join(' L') + '" fill="none" stroke="' + GREEN + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    [10, 25, 35, 40].forEach(function (c) {
+      s += '<line x1="' + x(c) + '" y1="' + G.y0 + '" x2="' + x(c) + '" y2="' + (G.y0 + 7) + '" stroke="' + INK + '" stroke-width="2.5"/>' + T(x(c), G.y0 + 26, String(c), String(c), { size: 16, weight: 800, fill: INK });
+    });
+    s += T(388, G.y0 + 26, '°C', '°C', { size: 16, weight: 800, fill: INK, anchor: 'end' });
+    s += lab(58, 24, 'quang hợp', 'photosynthesis', GREEN, 16, 'start') + lab(n1((+x(25) + +x(35)) / 2), 24, 'thuận lợi nhất', 'best range', GREEN, 16);
+    s += lab(86, 120, 'quá lạnh', 'too cold', '#2563eb', 16) + lab(392, 96, 'quá nóng', 'too hot', RED, 16, 'end');
+    return card(s, 206);
+  })();
+
+  /* the factor in shortest supply sets the rate: strong light, enough water, outdoor-air CO2, 30 °C */
+  var LIM = { light: 3, water: 2, co2: 1, temp: 30 };
+  var picLimit = (function () {
+    var f = M.factors(LIM), r = M.rate(LIM), base = 170, H = 130, s = '';
+    var cols = [['light', 52, '#facc15'], ['water', 122, '#38bdf8'], ['co2', 192, '#94a3b8'], ['temp', 262, '#fb923c']];
+    cols.forEach(function (c) {
+      var v = f[c[0]], hgt = n1(v * H), low = c[0] === M.limiting(LIM);
+      s += '<rect class="bar bar-' + c[0] + '" x="' + (c[1] - 20) + '" y="' + n1(base - hgt) + '" width="40" height="' + hgt + '" rx="6" fill="' + c[2] + '" stroke="' + (low ? RED : INK) + '" stroke-width="' + (low ? 4 : 2) + '"/>';
+    });
+    s += sun(52, 204, 10, 8, 5) + drop(122, 210, 7) + co2(192, 204, 7) + miniThermo(262, 206);
+    s += '<line x1="20" y1="' + base + '" x2="380" y2="' + base + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    var rh = n1(r * H);
+    s += '<line x1="212" y1="' + n1(base - rh) + '" x2="320" y2="' + n1(base - rh) + '" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
+    s += '<rect class="bar bar-rate" x="320" y="' + n1(base - rh) + '" width="48" height="' + rh + '" rx="6" fill="#16a34a" stroke="' + INK + '" stroke-width="2"/>';
+    s += lab(344, 210, 'tốc độ', 'rate', GREEN, 18);
+    s += lab(192, 22, 'thiếu nhất', 'shortest', RED, 16);
+    return card(s, 240);
+  })();
+
+  /* ---------- why: chain 4 (evidence from the practical) ---------- */
+  var IL = { x0: 30, y0: 100, len: 340, half: 74, ta: D.IL.ta, tb: D.IL.tb };
+  var picIodine = card(
+    leaf(IL.x0, IL.y0, IL.len, IL.half, { fill: C.starch, stroke: '#78350f', veins: false, cls: 'leaf starch-blue' }) +
+    D.band(IL.x0, IL.y0, IL.len, IL.half, IL.ta, IL.tb, C.pale, 'starch-pale') +
+    D.veins(IL.x0, IL.y0, IL.len, IL.half, '#a5b4fc') +
+    '<line x1="' + n1(IL.x0 + IL.len * 0.25) + '" y1="150" x2="96" y2="192" stroke="' + MUTED + '" stroke-width="2"/>' +
+    '<line x1="' + n1(IL.x0 + IL.len * 0.51) + '" y1="160" x2="290" y2="192" stroke="' + MUTED + '" stroke-width="2"/>' +
+    lab(96, 212, 'được chiếu sáng', 'got light', C.starch, 18) + lab(290, 212, 'bị bịt giấy đen', 'under black paper', '#a16207', 18), 240);
+
+  function beaker(cx, lit) {
+    var s = '';
+    s += '<rect x="' + (cx - 62) + '" y="78" width="124" height="112" rx="6" fill="#e0f2fe" stroke="#475569" stroke-width="3"/>';
+    s += '<rect x="' + (cx - 59) + '" y="78" width="118" height="12" fill="#f8fafc"/>';
+    s += '<rect x="' + (cx - 15) + '" y="36" width="30" height="140" rx="12" fill="#bae6fd" stroke="#475569" stroke-width="3"/>';
+    if (lit) s += '<rect class="gas" x="' + (cx - 12) + '" y="39" width="24" height="36" rx="10" fill="#f8fafc"/>';
+    s += '<path d="M' + cx + ',170 Q' + (cx - 8) + ',150 ' + cx + ',132 Q' + (cx + 8) + ',114 ' + cx + ',96" fill="none" stroke="#15803d" stroke-width="4"/>';
+    [[-7, 160], [7, 146], [-7, 128], [7, 112]].forEach(function (p) { s += '<ellipse cx="' + (cx + p[0]) + '" cy="' + p[1] + '" rx="7" ry="3.5" fill="#22c55e"/>'; });
+    if (lit) [[cx - 4, 104], [cx + 5, 90], [cx - 3, 80]].forEach(function (p) { s += D.bubble(p[0], p[1], 3.5); });
+    return s;
+  }
+  var picPondweed = card(
+    '<rect x="14" y="14" width="172" height="186" rx="14" fill="#334155"/>' + D.moon(36, 36, 13) +
+    beaker(100, false) + beaker(296, true) + sun(372, 24, 11, 8, 6) +
+    '<line x1="312" y1="50" x2="342" y2="56" stroke="' + MUTED + '" stroke-width="2"/>' + lab(368, 66, 'oxygen', 'oxygen', BLUE, 16) +
+    lab(100, 222, 'cốc A: trong tối', 'glass A: dark', INK, 17) + lab(296, 222, 'cốc B: ngoài nắng', 'glass B: in the sun', INK, 17), 250);
+
+  /* ---------- summary ---------- */
+  var picLeafParts = card(
+    leaf(20, 120, 230, 66) + '<path d="M20,120 L4,140" stroke="' + GREEN + '" stroke-width="5" stroke-linecap="round"/>' +
+    '<circle cx="150" cy="92" r="10" fill="none" stroke="' + INK + '" stroke-width="2.5"/><circle cx="170" cy="146" r="10" fill="none" stroke="' + INK + '" stroke-width="2.5"/>' +
+    '<path d="M160,88 L292,58 M180,148 L292,186" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="4 4"/>' +
+    '<circle cx="330" cy="58" r="38" fill="#f0fdf4" stroke="' + INK + '" stroke-width="2.5"/>' + chloro(318, 46, 0.9, 10) + chloro(342, 70, 0.9, -20) + chloro(316, 74, 0.9, 30) +
+    '<circle cx="330" cy="188" r="38" fill="#f0fdf4" stroke="' + INK + '" stroke-width="2.5"/>' + stoma(330, 188, 0.95, 'open') +
+    lab(330, 116, 'lục lạp', 'chloroplasts', GREEN, 16) + lab(330, 246, 'khí khổng', 'stomata', GREEN, 16) +
+    lab(120, 214, 'phiến lá', 'leaf blade', GREEN, 18), 270);
+
+  var picMeaning = card(
+    soil(196, 34) + tree(90, 196, 1.9) + kid(300, 100) +
+    arrow(150, 62, 266, 62, BLUE, 4) + o2(208, 40, 9) +
+    '<circle cx="108" cy="104" r="9" fill="#f97316" stroke="#9a3412" stroke-width="2"/><circle cx="70" cy="120" r="9" fill="#f97316" stroke="#9a3412" stroke-width="2"/>' +
+    arrow(150, 128, 266, 150, ORANGE, 4) +
+    lab(208, 92, 'oxygen', 'oxygen', BLUE, 16) + lab(208, 166, 'thức ăn', 'food', ORANGE, 16), 230);
+
+  var mapPic = (function () {
+    var s = '<svg viewBox="0 0 400 494" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="494" rx="16" fill="#f8fafc"/>';
+    function box(x, y, w, h, color) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16" fill="#fff" stroke="' + color + '" stroke-width="3"/>'; }
+    s += '<path d="M200,236 L200,414" stroke="#94a3b8" stroke-width="3"/>';
+    s += '<path d="M130,236 L100,262 M270,236 L300,262" stroke="#94a3b8" stroke-width="3"/>';
+    s += arrow(100, 150, 134, 176, BLUE, 4) + arrow(266, 176, 300, 150, ORANGE, 4);
+    /* top left: raw materials */
+    s += box(8, 10, 184, 140, '#93c5fd') + h2o(60, 56, 15) + T(100, 62, '+', '+', { size: 22, weight: 800, fill: INK }) + co2(146, 56, 11) +
+      T(100, 100, 'H₂O + CO₂', 'H₂O + CO₂', { size: 18, weight: 800, fill: INK }) + lab(100, 128, 'Nguyên liệu', 'Raw materials', BLUE, 18);
+    /* top right: products */
+    s += box(208, 10, 184, 140, '#fdba74') + glucose(256, 56, 18) + T(300, 62, '+', '+', { size: 22, weight: 800, fill: INK }) + o2(346, 56, 12) +
+      T(300, 100, 'glucose + O₂', 'glucose + O₂', { size: 18, weight: 800, fill: INK }) + lab(300, 128, 'Sản phẩm', 'Products', ORANGE, 18);
+    /* centre: light energy in, chemical energy out */
+    s += sun(40, 194, 14, 8, 7) + arrow(66, 200, 102, 200, '#eab308', 4) + lab(48, 238, 'quang năng', 'light energy', '#a16207', 16);
+    s += '<rect x="108" y="178" width="184" height="58" rx="18" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="4"/>' +
+      T(200, 203, 'QUANG HỢP', 'PHOTOSYNTHESIS', { size: 20, weight: 800, fill: '#14532d' });
+    s += lab(346, 204, 'hoá năng', 'chemical energy', ORANGE, 15);
+    /* bottom left: where */
+    s += box(8, 262, 184, 140, '#86efac') + leaf(22, 312, 110, 34, { veins: false }) + chloro(158, 302, 1.1, 10) + chloro(160, 332, 1.1, -15) +
+      lab(100, 370, 'Lá, lục lạp, diệp lục', 'Leaf, chlorophyll', GREEN, 17);
+    /* bottom right: factors */
+    s += box(208, 262, 184, 140, '#fca5a5') + sun(236, 312, 11, 8, 5) + drop(276, 316, 8) + co2(320, 312, 7) + D.thermo(366, 284, 30, 0.6, '#fb923c') +
+      lab(300, 370, 'Yếu tố ảnh hưởng', 'What affects it', RED, 17);
+    /* bottom: meaning */
+    s += box(8, 414, 384, 70, '#c4b5fd') + glucose(32, 449, 13) + o2(70, 449, 9) + arrow(90, 449, 120, 449, '#6d28d9', 4) +
+      lab(262, 446, 'Thức ăn, oxygen cho sinh vật', 'Food and oxygen for life', '#6d28d9', 16);
+    return s + '</svg>';
+  })();
+
+  /* ---------- practice / apply ---------- */
+  var picCactus = card(
+    soil(196, 34) +
+    '<path d="M180,198 L180,70 Q180,46 200,46 Q220,46 220,70 L220,198 Z" fill="#4ade80" stroke="' + GREEN + '" stroke-width="3"/>' +
+    '<path d="M180,140 L148,140 Q134,140 134,126 L134,96 Q134,84 146,84 Q158,84 158,96 L158,118 L180,118 Z" fill="#4ade80" stroke="' + GREEN + '" stroke-width="3"/>' +
+    '<path d="M220,124 L250,124 Q264,124 264,110 L264,84 Q264,72 252,72 Q240,72 240,84 L240,102 L220,102 Z" fill="#4ade80" stroke="' + GREEN + '" stroke-width="3"/>' +
+    [[180, 90], [180, 130], [180, 170], [220, 80], [220, 150], [220, 182], [134, 104], [264, 92], [200, 46]].map(function (p) {
+      var dx = p[0] === 180 || p[0] === 134 ? -10 : p[0] === 200 ? 0 : 10, dy = p[0] === 200 ? -10 : -3;
+      return '<path d="M' + p[0] + ',' + p[1] + ' l' + dx + ',' + dy + ' M' + p[0] + ',' + p[1] + ' l' + dx + ',' + (dy + 7) + '" stroke="#a16207" stroke-width="2" stroke-linecap="round"/>';
+    }).join('') + sun(52, 50, 18, 10, 9), 230);
+
+  var picTank = (function () {
+    var s = '<rect x="24" y="40" width="304" height="160" rx="10" fill="#bae6fd" stroke="#475569" stroke-width="4"/>' +
+      '<rect x="28" y="42" width="296" height="16" fill="#f8fafc"/>' + '<rect x="28" y="182" width="296" height="14" fill="#d6b36a"/>' + sun(366, 36, 14, 8, 7);
+    [[100, 182], [150, 182], [270, 182]].forEach(function (b) {
+      s += '<path d="M' + b[0] + ',' + b[1] + ' Q' + (b[0] - 10) + ',' + (b[1] - 30) + ' ' + b[0] + ',' + (b[1] - 60) + ' Q' + (b[0] + 10) + ',' + (b[1] - 90) + ' ' + b[0] + ',' + (b[1] - 110) + '" fill="none" stroke="#15803d" stroke-width="4"/>';
+      for (var i = 0; i < 4; i++) s += '<ellipse cx="' + (b[0] + (i % 2 ? 8 : -8)) + '" cy="' + (b[1] - 20 - i * 24) + '" rx="9" ry="4" fill="#22c55e"/>';
+    });
+    [[108, 60], [114, 84], [158, 66], [278, 62], [272, 90], [150, 96]].forEach(function (p) { s += D.bubble(p[0], p[1], 5); });
+    s += '<path d="M206,120 q20,-16 40,0 q-20,16 -40,0 Z M246,120 l12,-9 l0,18 Z" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>';
+    s += '<path d="M182,156 q18,-14 36,0 q-18,14 -36,0 Z M218,156 l11,-8 l0,16 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>';
+    return card(s, 220);
+  })();
+
+  KL.registerLesson({
+    id: 'b7-photosynthesis',
+    version: 1,
+    minutes: 35,
+    summary: q('Cây xoài lớn thành cây to mà đất quanh gốc không vơi đi. Vậy chất làm nên cây từ đâu ra?',
+      'A mango tree grows huge, yet the soil around it does not go down. So where does the stuff of a tree come from?'),
+
+    terms: [
+      { vi: 'quang hợp', en: 'photosynthesis', note: q('lá dùng nước và khí carbon dioxide, nhờ ánh sáng tạo ra chất hữu cơ và oxygen', 'leaves use water and carbon dioxide and, with light, make food and oxygen') },
+      { vi: 'trao đổi chất', en: 'metabolism (exchange of substances)', note: q('lấy chất từ môi trường, biến đổi rồi thải bỏ chất thừa ra ngoài', 'taking substances in, changing them, giving waste out') },
+      { vi: 'chuyển hoá năng lượng', en: 'energy conversion', note: q('năng lượng đổi từ dạng này sang dạng khác', 'energy changing from one form to another') },
+      { vi: 'quang năng / hoá năng', en: 'light energy / chemical energy' },
+      { vi: 'lục lạp', en: 'chloroplast', note: q('bào quan trong tế bào lá, nơi tạo ra chất hữu cơ', 'the part of a leaf cell where food is made') },
+      { vi: 'diệp lục', en: 'chlorophyll', note: q('chất màu xanh hấp thụ ánh sáng', 'the green substance that absorbs light') },
+      { vi: 'khí khổng', en: 'stoma (plural: stomata)', note: q('lỗ nhỏ trên mặt lá, cho khí đi vào và đi ra', 'a tiny opening in the leaf surface for gases') },
+      { vi: 'phiến lá / gân lá', en: 'leaf blade / leaf vein' },
+      { vi: 'glucose / tinh bột', en: 'glucose / starch', note: q('tinh bột gồm nhiều phân tử glucose nối lại', 'starch is many glucose units joined together') },
+      { vi: 'chất hữu cơ', en: 'organic matter (food made by the plant)' },
+      { vi: 'cây ưa sáng / cây ưa bóng', en: 'sun-loving plant / shade-loving plant' }
+    ],
+
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: q('Quang hợp ở thực vật (KHTN 7)', 'Photosynthesis in plants (Science 7, Vietnamese)'),
+        url: search('quang hợp ở thực vật KHTN 7 kết nối tri thức') },
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: q('Thí nghiệm chứng minh quang hợp (KHTN 7, Bài 24)', 'The photosynthesis practical (Science 7, Vietnamese)'),
+        url: search('thực hành chứng minh quang hợp ở cây xanh KHTN 7') },
+      { kind: 'search', lang: 'en', source: 'YouTube',
+        title: q('Quang hợp (tiếng Anh)', 'Photosynthesis explained (English)'),
+        url: search('photosynthesis explained for students') },
+      { kind: 'search', lang: 'en', source: 'YouTube',
+        title: q('Rong nhả bọt oxygen dưới ánh đèn (tiếng Anh)', 'Pondweed oxygen bubbles and light (English)'),
+        url: search('elodea pondweed oxygen bubbles light intensity experiment') }
+    ],
+
+    steps: {
+      /* 1 ---------------------------------------------------------------- */
+      hook: {
+        scenario: q('Cây xoài con trồng trong sân, vài năm sau đã thành cây to, nặng hơn trước rất nhiều. Vậy mà đất quanh gốc không hề lõm xuống thành hố.',
+          'A young mango tree is planted in the yard. A few years later it is a big tree, far heavier than before. Yet the soil around it has not sunk into a hole.'),
+        figure: { svg: figHook, alt: q('Bên trái là cây xoài con, bên phải là cây xoài to vài năm sau. Mặt đất ở hai bên vẫn bằng nhau. Ở giữa có dấu hỏi.', 'Left: a young mango tree. Right: the same tree, big, a few years later. The ground is at the same level. A question mark in between.') },
+        prompt: q('Chất làm nên thân, cành, lá của cây chủ yếu lấy từ đâu?', 'Where does most of the stuff in the trunk, branches and leaves come from?'),
+        options: [
+          { text: q('Từ đất, rễ hút dần đất lên thân', 'From the soil: the roots slowly suck soil up') },
+          { text: q('Từ nước và khí carbon dioxide trong không khí', 'From water and carbon dioxide in the air') },
+          { text: q('Từ phân bón người ta bón vào gốc', 'From the fertiliser people put on the roots') }
+        ],
+        answer: 1,
+        reveal: q('Khoảng năm 1640, nhà khoa học Van Helmont trồng một cây liễu trong chậu đất đã cân. 5 năm sau, cây nặng thêm hơn 70 kg mà đất chỉ hụt chưa tới 100 g. Chất làm nên cây chủ yếu do **lá** tạo ra từ **nước** và **khí carbon dioxide**, nhờ ánh sáng. Đó là **quang hợp**. Đất chỉ cho cây nước và muối khoáng.',
+          'Around 1640, the scientist Van Helmont grew a willow in a pot of weighed soil. After 5 years the tree was over 70 kg heavier, but the soil had lost less than 100 g. Most of a tree is made by its **leaves** from **water** and **carbon dioxide**, using light. That is **photosynthesis**. The soil only gives water and mineral salts.')
+      },
+
+      /* 2 ---------------------------------------------------------------- */
+      explore: {
+        intro: q('**Trò 1:** chiếc lá là một nhà máy. Con bấm nút đổi ánh sáng, nước, khí carbon dioxide, nhiệt độ rồi xem bọt oxygen và dòng glucose. Số trên màn hình là đơn vị tương đối, không phải số đo thật. **Trò 2:** con làm lại thí nghiệm thử tinh bột bằng iodine.',
+          '**Game 1:** the leaf is a factory. Press the buttons to change light, water, carbon dioxide and temperature, and watch the oxygen bubbles and the glucose flow. The numbers are relative units, not real measurements. **Game 2:** redo the iodine starch test.'),
+        widget: 'b7-photosynthesis/leaf-factory',
+        tasks: [
+          { id: 'dark', auto: true, text: q('Ở trò 1, con chọn ánh sáng **Tối**. Nhà máy lá còn chạy không?', 'In game 1, choose **Dark** light. Does the leaf factory still work?') },
+          { id: 'saturate', auto: true, text: q('Từ ánh sáng **Vừa**, con tăng lên **Mạnh**. Tốc độ có tăng mãi không? Yếu tố nào đang thiếu nhất?', 'From **Medium** light, go up to **Strong**. Does the rate keep rising? Which factor is shortest?') },
+          { id: 'dry', auto: true, text: q('Con chọn nước **Thiếu**. Khí khổng lúc này ra sao, khí carbon dioxide còn vào lá được không?', 'Choose **Short** of water. What happens to the stomata? Can carbon dioxide still get in?') },
+          { id: 'temp', auto: true, text: q('Con hạ nhiệt độ xuống 10 °C, rồi tăng lên 40 °C. Quang hợp thay đổi thế nào?', 'Lower the temperature to 10 °C, then raise it to 40 °C. How does photosynthesis change?') },
+          { id: 'iodine', auto: true, text: q('Ở trò 2, con chuẩn bị đủ ba bước rồi thử iodine. Phần lá nào có tinh bột?', 'In game 2, do all three steps, then the iodine test. Which part of the leaf has starch?') }
+        ]
+      },
+
+      /* 3 ---------------------------------------------------------------- */
+      why: {
+        blocks: [
+          { type: 'text', text: q('Ở nhà máy lá, tắt ánh sáng là lá ngừng nhả oxygen và ngừng tạo glucose. Vậy lá lấy gì vào, làm ra gì, và vì sao cần ánh sáng?',
+            'In the leaf factory, with no light the leaf stops giving off oxygen and stops making glucose. So what does the leaf take in, what does it make, and why does it need light?') },
+          { type: 'chain', title: q('Lá lấy gì vào, làm ra gì?', 'What goes in, what comes out?'), items: [
+            { svg: picExchange, alt: q('Hình một cây nhỏ có khí carbon dioxide từ không khí vào lá, nước từ đất vào rễ, ánh sáng chiếu lên lá và oxygen từ lá thoát ra.', 'A small plant: carbon dioxide from the air goes into a leaf, water from the soil into the roots, light falls on the leaf, oxygen comes out of the leaf.'),
+              text: q('Cây lấy chất từ môi trường, biến đổi thành chất cần cho cơ thể, rồi thải chất khác ra. Đó là **trao đổi chất**.', 'A plant takes substances from its surroundings, turns them into what its body needs and gives other substances out. That is **metabolism**.') },
+            { svg: picEnergy, alt: q('Mặt trời (quang năng) chiếu vào lá, lá tạo ra glucose chứa hoá năng.', 'The sun (light energy) shines on a leaf; the leaf makes glucose that holds chemical energy.'),
+              text: q('Năng lượng cũng đổi dạng, lá biến **quang năng** thành **hoá năng** tích trong glucose. Đó là chuyển hoá năng lượng.', 'Energy changes form too: the leaf turns **light energy** into **chemical energy** stored in glucose. That is energy conversion.') },
+            { svg: picInputs, alt: q('Nước từ đất đi lên thân rồi vào lá. Khí carbon dioxide từ không khí đi vào lá qua khí khổng ở mặt dưới lá.', 'Water goes from the soil up the stem into the leaf. Carbon dioxide from the air enters through a stoma on the underside of the leaf.'),
+              text: q('Nguyên liệu gồm **nước** do rễ hút từ đất đưa lên lá và **khí carbon dioxide** từ không khí vào lá qua khí khổng.', 'Raw materials: **water**, taken up by the roots and carried to the leaf, and **carbon dioxide** from the air, entering through the stomata.') },
+            { svg: picOutputs, alt: q('Trong lá có các phân tử glucose. Glucose nối với nhau thành chuỗi tinh bột. Oxygen thoát ra khỏi lá.', 'Glucose units in the leaf join into a chain of starch. Oxygen leaves the leaf.'),
+              text: q('Sản phẩm gồm **glucose** nuôi cây (nhiều glucose nối thành **tinh bột** dự trữ) và **oxygen** thoát ra không khí.', 'Products: **glucose**, which feeds the plant (many glucose units join into **starch** for storage), and **oxygen**, which goes into the air.') },
+            { svg: picEquation, alt: q('Nước cộng carbon dioxide, mũi tên có ghi ánh sáng và diệp lục, ra glucose cộng oxygen.', 'Water plus carbon dioxide, an arrow marked light and chlorophyll, gives glucose plus oxygen.'),
+              text: q('Phương trình chữ là **Nước + Carbon dioxide → Glucose + Oxygen**, cần ánh sáng và diệp lục.', 'Word equation: **Water + Carbon dioxide → Glucose + Oxygen**, with light and chlorophyll.') }
+          ] },
+          { type: 'check', question: { id: 'c-wood', type: 'mcq',
+            prompt: q('Gỗ, lá, quả của cây chủ yếu do cây tạo ra từ những chất nào lấy vào?', 'The wood, leaves and fruit of a tree are mostly made from which substances it takes in?'),
+            figure: { svg: picWood, alt: q('Một cái cây và một ô có dấu hỏi: gỗ, lá, quả làm từ gì?', 'A tree and a box with a question mark: what are wood, leaves and fruit made of?') },
+            options: [
+              { text: q('Nước và khí carbon dioxide', 'Water and carbon dioxide'), correct: true, feedback: q('Lá dùng nước và khí carbon dioxide, nhờ ánh sáng tạo ra glucose. Từ glucose, cây làm ra gỗ, lá, quả.', 'The leaf uses water and carbon dioxide and, with light, makes glucose. From glucose the tree builds wood, leaves and fruit.') },
+              { text: q('Đất do rễ hút dần lên', 'Soil sucked up by the roots'), feedback: q('Nếu cây ăn đất thì đất trong chậu phải vơi đi nhiều. Thí nghiệm của Van Helmont cho thấy đất gần như không hụt.', 'If trees ate soil, the soil in the pot would go down a lot. Van Helmont found it hardly changed.') },
+              { text: q('Oxygen mà lá hút từ không khí', 'Oxygen the leaves take from the air'), feedback: q('Oxygen là sản phẩm lá thải ra khi quang hợp, không phải nguyên liệu.', 'Oxygen is what the leaf gives out in photosynthesis, not what it uses.') },
+              { text: q('Muối khoáng có trong phân bón', 'Minerals in the fertiliser'), feedback: q('Muối khoáng cần cho cây nhưng chỉ chiếm phần rất nhỏ. Phần lớn chất của cây là chất hữu cơ do lá tạo ra.', 'Minerals are needed, but only in tiny amounts. Most of a plant is organic matter made by its leaves.') }
+            ],
+            explain: q('Chất hữu cơ của cây do lá tạo ra bằng quang hợp, từ nước và khí carbon dioxide.', 'A plant\'s organic matter is made by its leaves through photosynthesis, from water and carbon dioxide.') } },
+          { type: 'callout', kind: 'myth', text: q('**“Cây lấy thức ăn từ đất.”** Rễ chỉ hút nước và muối khoáng. Chất hữu cơ làm nên thân, lá, quả là do lá tự tạo ra bằng quang hợp.',
+            '**“Plants get their food from the soil.”** Roots only take up water and mineral salts. The organic matter of stems, leaves and fruit is made by the leaves themselves, by photosynthesis.') },
+          { type: 'chain', title: q('Vì sao lá làm được việc này?', 'Why can leaves do this?'), items: [
+            { svg: picBlade, alt: q('Một phiến lá rộng, mỏng, nhiều tia nắng chiếu xuống.', 'A wide, thin leaf blade with many rays of sunlight falling on it.'),
+              text: q('**Phiến lá** rộng và mỏng nên hứng được nhiều ánh sáng; khí cũng dễ đi tới từng tế bào bên trong.', 'The **leaf blade** is wide and thin, so it catches a lot of light, and gases easily reach every cell inside.') },
+            { svg: picChloro, alt: q('Phóng to một chỗ trên lá: một tế bào có 8 lục lạp màu xanh nằm quanh nhân.', 'Zooming into the leaf: one cell with 8 green chloroplasts around the nucleus.'),
+              text: q('Tế bào lá có nhiều **lục lạp**. **Diệp lục** trong lục lạp hấp thụ ánh sáng, giúp lá tạo chất hữu cơ tại đó.', 'Leaf cells have many **chloroplasts**. The **chlorophyll** inside them absorbs light, and organic matter is made there.') },
+            { svg: picVeins, alt: q('Lá có gân: mũi tên xanh dương đưa nước vào lá, mũi tên cam đưa chất hữu cơ ra khỏi lá.', 'A leaf with veins: a blue arrow brings water in, an orange arrow carries organic matter out.'),
+              text: q('**Gân lá** dẫn nước tới các tế bào và đưa chất hữu cơ đi nuôi các bộ phận khác.', '**Leaf veins** bring water to the cells and carry organic matter away to other parts.') },
+            { svg: picStoma, alt: q('Một khí khổng phóng to gồm hai tế bào hình hạt đậu. Khí carbon dioxide đi vào, oxygen đi ra.', 'A zoomed-in stoma made of two bean-shaped cells. Carbon dioxide goes in, oxygen comes out.'),
+              text: q('**Khí khổng** là cửa cho khí carbon dioxide vào, oxygen ra. Đa số cây có nhiều khí khổng ở mặt dưới lá hơn.', '**Stomata** are the doors: carbon dioxide goes in, oxygen comes out. Most plants have more of them on the underside of the leaf.') }
+          ] },
+          { type: 'callout', kind: 'model', text: q('Hình lục lạp, khí khổng là sơ đồ phóng to, không đúng tỉ lệ. Phương trình chữ chỉ ghi chất đầu và chất cuối; trong lục lạp, quá trình diễn ra qua nhiều bước.',
+            'The chloroplasts and stomata are enlarged sketches, not to scale. The word equation only shows the start and end substances; inside the chloroplast it happens in many steps.') },
+          { type: 'chain', title: q('Điều gì làm quang hợp nhanh hay chậm?', 'What makes photosynthesis faster or slower?'), items: [
+            { svg: picLight, alt: q('Đồ thị cho thấy ánh sáng mạnh dần thì quang hợp tăng, rồi không tăng nữa. Đoạn cuối nét đứt đỏ đi xuống vì nắng quá gắt.', 'Graph: as light gets stronger, photosynthesis rises, then stops rising. A red dashed end goes down: light too strong.'),
+              text: q('Ánh sáng mạnh dần thì quang hợp tăng, tới một mức thì không tăng nữa. Nắng quá gắt làm lá nóng, quang hợp giảm.', 'Stronger light raises photosynthesis, but only up to a point. Very harsh sun overheats the leaf and photosynthesis drops.') },
+            { svg: picWater, alt: q('Bên trái đủ nước nên khí khổng mở, khí carbon dioxide đi vào. Bên phải thiếu nước nên khí khổng đóng, chặn khí carbon dioxide lại.', 'Left: enough water, the stoma is open and carbon dioxide gets in. Right: short of water, the stoma is closed and carbon dioxide is blocked.'),
+              text: q('Nước vừa là nguyên liệu vừa giữ khí khổng mở. Thiếu nước, khí khổng đóng, khí carbon dioxide khó vào lá.', 'Water is a raw material and also keeps the stomata open. Short of water, they close and carbon dioxide can hardly get in.') },
+            { svg: picCO2, alt: q('Đồ thị cho thấy quá ít khí carbon dioxide thì cây không quang hợp, thêm khí thì quang hợp tăng, còn vùng đỏ ở cuối là quá nhiều khiến cây ngộ độc.', 'Graph: too little carbon dioxide, no photosynthesis; more carbon dioxide, more photosynthesis; the red zone at the end is too much, the plant is poisoned.'),
+              text: q('Thêm khí carbon dioxide thì quang hợp tăng. Quá ít thì cây không quang hợp được; quá nhiều (khoảng 0,2%) cây bị ngộ độc.', 'More carbon dioxide raises photosynthesis. Too little and it cannot happen; too much (about 0.2%) poisons the plant.') },
+            { svg: picTemp, alt: q('Đồ thị nhiệt độ cho thấy quang hợp mạnh nhất từ 25 °C đến 35 °C, rồi giảm mạnh dưới 10 °C và trên 40 °C.', 'Temperature graph: photosynthesis is highest from 25 °C to 35 °C and drops sharply below 10 °C and above 40 °C.'),
+              text: q('Hầu hết cây quang hợp tốt nhất ở 25–35 °C. Dưới 10 °C hay trên 40 °C, quang hợp giảm hoặc ngừng hẳn.', 'Most plants work best at 25–35 °C. Below 10 °C or above 40 °C, photosynthesis slows down or stops.') },
+            { svg: picLimit, alt: q('Trong bốn cột, ánh sáng, nước và nhiệt độ đều đủ, chỉ cột khí carbon dioxide thấp nhất và có viền đỏ. Cột tốc độ cao đúng bằng cột thấp nhất.', 'Four bars: light, water and temperature are all full; the carbon dioxide bar is lowest, outlined in red. The rate bar is exactly as high as the lowest bar.'),
+              text: q('Yếu tố thiếu nhất quyết định tốc độ. Lúc đó thêm các yếu tố khác cũng không làm quang hợp nhanh hơn.', 'The factor in shortest supply sets the rate. Adding more of the others then does not speed it up.') }
+          ] },
+          { type: 'check', question: { id: 'c-greenhouse', type: 'mcq',
+            prompt: q('Nhà kính đã có đèn sáng mạnh, đủ nước, 30 °C, nhưng khí carbon dioxide còn ít. Bật thêm đèn thì quang hợp sẽ thế nào?', 'A greenhouse already has strong light, enough water and 30 °C, but little carbon dioxide. What happens if more lamps are switched on?'),
+            options: [
+              { text: q('Hầu như không nhanh hơn', 'Hardly any faster'), correct: true, feedback: q('Khí carbon dioxide đang thiếu nhất nên quyết định tốc độ quang hợp. Phải thêm khí carbon dioxide thì quang hợp mới tăng.', 'Carbon dioxide is shortest, so it sets the rate. Only more carbon dioxide will speed things up.') },
+              { text: q('Nhanh gấp đôi, vì thêm ánh sáng', 'Twice as fast, because of more light'), feedback: q('Ở nhà máy lá, dù ánh sáng mạnh nhưng tốc độ vẫn không tăng khi thiếu khí carbon dioxide. Ánh sáng không bù được nguyên liệu còn thiếu.', 'In the leaf factory, Strong light did not raise the rate while carbon dioxide was short. Light cannot make up for a missing raw material.') },
+              { text: q('Dừng hẳn, vì đèn làm lá quá nóng', 'It stops, because the lamps overheat the leaves'), feedback: q('Nhà kính đang ở 30 °C, vẫn trong khoảng thuận lợi. Thêm đèn không làm quang hợp dừng hẳn.', 'The greenhouse is at 30 °C, still in the best range. More lamps do not stop photosynthesis.') }
+            ],
+            explain: q('Muốn quang hợp nhanh hơn, phải tăng đúng yếu tố đang thiếu nhất.', 'To speed photosynthesis up, raise the factor that is in shortest supply.') } },
+          { type: 'callout', kind: 'myth', text: q('**“Ánh sáng càng mạnh, quang hợp càng tăng mãi.”** Không đúng. Tới một mức, quang hợp không tăng nữa vì yếu tố khác thiếu. Nắng quá gắt còn làm lá nóng, quang hợp giảm.',
+            '**“The stronger the light, the more photosynthesis, for ever.”** Not true. At some point it stops rising because something else is short. Very harsh sun even overheats the leaf and lowers it.') },
+          { type: 'chain', title: q('Bằng chứng từ phòng thí nghiệm', 'Evidence from the lab'), items: [
+            { svg: picIodine, alt: q('Chiếc lá sau khi nhỏ iodine có phần được chiếu sáng chuyển màu xanh tím, còn dải bịt giấy đen có màu vàng nhạt.', 'The leaf after iodine: the part that got light is blue-black, the strip under black paper is pale yellow.'),
+              text: q('Bịt giấy đen một phần lá rồi phơi nắng. Khi nhỏ iodine, phần có ánh sáng chứa tinh bột nên chuyển xanh tím.', 'Cover part of a leaf with black paper and put it in the sun. With iodine, the lit part has starch and turns blue-black.') },
+            { svg: picPondweed, alt: q('Hai cốc nước có cành rong trong ống nghiệm úp ngược. Cốc A trong tối không có khí. Cốc B ngoài nắng có bọt khí và khí oxygen tụ ở đáy ống.', 'Two glasses with pondweed in upside-down test tubes. Glass A in the dark: no gas. Glass B in the sun: bubbles, and oxygen collects at the top of the tube.'),
+              text: q('Cành rong đuôi chó ngoài nắng nhả bọt khí. Đưa que đóm tàn đỏ vào thì que bùng cháy, đó chính là **oxygen**.', 'Pondweed in the sun gives off bubbles. A glowing splint put into the gas bursts into flame: it is **oxygen**.') }
+          ] },
+          { type: 'callout', kind: 'warning', text: q('Thí nghiệm thật dùng đèn công suất lớn, cồn đun sôi và que đóm có lửa. Con chỉ làm ở lớp, cùng thầy cô. Ở nhà không đun cồn, không nếm hay nghịch dung dịch iodine.',
+            'The real practical uses a powerful lamp, boiling alcohol and a glowing splint. Do it only at school, with your teacher. At home, never heat alcohol, and never taste or play with iodine solution.') },
+          { type: 'callout', kind: 'model', text: q('Cây cũng hô hấp suốt ngày đêm và thải ra khí carbon dioxide. Ban ngày quang hợp mạnh hơn nên cây nhả ra nhiều oxygen hơn. Con sẽ học ở bài Hô hấp tế bào.',
+            'Plants also respire day and night, giving out carbon dioxide. In daylight photosynthesis is stronger, so the plant gives out more oxygen. You will learn this in Cellular respiration.') }
+        ]
+      },
+
+      /* 4 ---------------------------------------------------------------- */
+      summary: {
+        figure: { svg: mapPic,
+          alt: q('Sơ đồ: ở giữa là quang hợp, có mặt trời chiếu vào. Trên trái: nguyên liệu H₂O và CO₂. Trên phải: sản phẩm glucose và O₂. Bên phải: quang năng thành hoá năng. Dưới trái: lá, lục lạp, diệp lục. Dưới phải: ánh sáng, nước, CO₂, nhiệt độ. Dưới cùng: thức ăn và oxygen cho sinh vật.',
+            'Map: photosynthesis in the centre, with the sun shining on it. Top left: raw materials H₂O and CO₂. Top right: products glucose and O₂. Right: light energy to chemical energy. Bottom left: leaf, chloroplasts, chlorophyll. Bottom right: light, water, CO₂, temperature. Bottom: food and oxygen for living things.'),
+          caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
+        keyPoints: [
+          { svg: picEquation, alt: q('Nước + Carbon dioxide → Glucose + Oxygen, cần ánh sáng và diệp lục.', 'Water + Carbon dioxide → Glucose + Oxygen, with light and chlorophyll.'),
+            text: q('Nước + carbon dioxide → glucose + oxygen, cần ánh sáng, diệp lục.', 'Water + carbon dioxide → glucose + oxygen, with light and chlorophyll.') },
+          { svg: picEnergy, alt: q('Quang năng của mặt trời thành hoá năng trong glucose.', 'Light energy from the sun becomes chemical energy in glucose.'),
+            text: q('Quang hợp biến quang năng thành hoá năng cất trong chất hữu cơ.', 'Photosynthesis turns light energy into chemical energy stored in food.') },
+          { svg: picLeafParts, alt: q('Chiếc lá với hai chỗ phóng to: lục lạp và khí khổng.', 'A leaf with two close-ups: chloroplasts and a stoma.'),
+            text: q('Lá quang hợp chính nhờ phiến rộng, nhiều lục lạp, có khí khổng.', 'Leaves do most photosynthesis: wide blades, many chloroplasts, stomata.') },
+          { svg: picLimit, alt: q('Bốn cột yếu tố, cột thấp nhất quyết định chiều cao cột tốc độ.', 'Four factor bars; the lowest one sets the height of the rate bar.'),
+            text: q('Ánh sáng, nước, CO₂, nhiệt độ, yếu tố thiếu nhất quyết định tốc độ.', 'Light, water, CO₂, temperature: the one in shortest supply sets the rate.') },
+          { svg: picMeaning, alt: q('Cái cây cho một bạn nhỏ oxygen và quả để ăn.', 'A tree gives a child oxygen and fruit to eat.'),
+            text: q('Quang hợp tạo thức ăn và oxygen cho con người và nhiều sinh vật.', 'Photosynthesis makes food and oxygen for people and many other living things.') }
+        ],
+        links: [
+          { lesson: 'p7-light-shadow', note: q('Ánh sáng mang năng lượng. Chỗ bóng râm nhận ít ánh sáng, nên cây ưa bóng như lá lốt, trầu không sống tốt ở đó.', 'Light carries energy. Shady places get little light, so shade-loving plants such as wild betel live well there.') }
+        ]
+      },
+
+      /* 5 ---------------------------------------------------------------- */
+      practice: {
+        questions: [
+          { id: 'p-sort', type: 'classify', kind: 'explain',
+            prompt: q('Xếp mỗi thứ vào đúng nhóm của quá trình quang hợp.', 'Put each item in the right group for photosynthesis.'),
+            buckets: [
+              { id: 'in', label: q('Nguyên liệu', 'Raw material') },
+              { id: 'out', label: q('Sản phẩm', 'Product') },
+              { id: 'need', label: q('Điều kiện', 'Condition') }
+            ],
+            items: [
+              { text: q('Nước', 'Water'), bucket: 'in', feedback: q('Rễ hút nước từ đất, nước đi lên lá làm nguyên liệu.', 'Roots take up water; it goes up to the leaf as a raw material.') },
+              { text: q('Khí carbon dioxide', 'Carbon dioxide'), bucket: 'in', feedback: q('Khí carbon dioxide đi vào lá qua khí khổng.', 'Carbon dioxide enters the leaf through the stomata.') },
+              { text: q('Glucose', 'Glucose'), bucket: 'out', feedback: q('Glucose là chất hữu cơ lá tạo ra, sau đó ghép lại thành tinh bột.', 'Glucose is the food the leaf makes; it then joins into starch.') },
+              { text: q('Oxygen', 'Oxygen'), bucket: 'out', feedback: q('Lá tạo ra oxygen, rồi khí này thoát ra ngoài qua khí khổng.', 'Oxygen is made and leaves through the stomata.') },
+              { text: q('Ánh sáng', 'Light'), bucket: 'need', feedback: q('Ánh sáng cung cấp năng lượng, không phải chất mà cây lấy vào.', 'Light gives the energy; it is not a substance taken in.') },
+              { text: q('Diệp lục', 'Chlorophyll'), bucket: 'need', feedback: q('Diệp lục hấp thụ ánh sáng và không bị dùng hết như nguyên liệu.', 'Chlorophyll absorbs the light; it is not used up like a raw material.') }
+            ],
+            explain: q('Nguyên liệu là chất cây lấy vào, sản phẩm là chất lá tạo ra. Ánh sáng và diệp lục là điều kiện, ghi trên mũi tên.', 'Raw materials are taken in, products are made. Light and chlorophyll are conditions, written on the arrow.') },
+
+          { id: 'p-soil-error', type: 'mcq', kind: 'find-error',
+            prompt: q('Bạn Minh nói: “Cây lớn được là nhờ hút đất qua rễ, nên trồng lâu thì đất trong chậu vơi dần.” Minh sai ở đâu?', 'Minh says: “Plants grow by sucking up soil through their roots, so over time the soil in the pot goes down.” What is wrong?'),
+            options: [
+              { text: q('Rễ chỉ hút nước, muối khoáng; chất hữu cơ do lá tạo', 'Roots only take water and minerals; leaves make the food'), correct: true, feedback: q('Con chỉ đúng chỗ sai rồi. Chất làm nên cây chủ yếu do lá tạo ra từ nước và khí carbon dioxide, nên đất gần như không hụt.', 'Exactly. Most of the plant is made by the leaves from water and carbon dioxide, so the soil hardly goes down.') },
+              { text: q('Rễ không hút gì, cây sống chỉ nhờ không khí thôi', 'Roots take nothing; plants live on air alone'), feedback: q('Rễ có hút nước và muối khoáng. Nước là nguyên liệu của quang hợp, thiếu nước cây héo.', 'Roots do take up water and minerals. Water is a raw material; without it the plant wilts.') },
+              { text: q('Đất vơi đi thật, nhưng là do nước mưa cuốn đi', 'The soil does go down, but rain washes it away'), feedback: q('Trong thí nghiệm với chậu đất cân sẵn, đất gần như không hụt dù cây lớn hơn rất nhiều.', 'In the weighed-pot experiment the soil hardly changed, though the tree grew a lot.') },
+              { text: q('Minh nói đúng, đất là thức ăn chính của cây', 'Minh is right: soil is the main food of plants'), feedback: q('Nếu vậy, chậu đất phải hụt đi gần bằng số cân cây nặng thêm. Thực tế không phải thế.', 'Then the soil would lose about as much as the tree gained. That is not what happens.') }
+            ],
+            explain: q('Đất cho cây nước và muối khoáng; chất hữu cơ làm nên cây do lá tạo ra bằng quang hợp.', 'Soil gives water and minerals; the organic matter of a plant is made by its leaves through photosynthesis.') },
+
+          { id: 'p-lamp', type: 'mcq', kind: 'what-if',
+            prompt: q('Đèn chiếu vào cành rong trong cốc nước, rong nhả bọt khí đều đều. Nếu dời đèn ra xa dần thì số bọt khí mỗi phút sẽ thế nào?', 'A lamp shines on pondweed in a glass of water and it gives off a steady stream of bubbles. If the lamp is moved further and further away, what happens to the bubbles per minute?'),
+            options: [
+              { text: q('Ít dần, vì lá nhận ít ánh sáng hơn', 'Fewer, because the leaves get less light'), correct: true, feedback: q('Đèn càng xa, ánh sáng tới lá càng yếu nên quang hợp chậm lại và ít oxygen hơn.', 'The further the lamp, the weaker the light on the leaves, so photosynthesis slows and less oxygen forms.') },
+              { text: q('Nhiều hơn, vì rong không bị đèn làm nóng', 'More, because the lamp no longer heats it'), feedback: q('Cốc nước ở nhiệt độ phòng thì ánh sáng đang là yếu tố thiếu. Bớt ánh sáng thì quang hợp chậm lại.', 'At room temperature, light is the factor in short supply. Less light means slower photosynthesis.') },
+              { text: q('Không đổi, vì rong vẫn có đủ nước', 'No change, because the pondweed still has water'), feedback: q('Chỉ đủ nước thôi chưa đủ. Ở nhà máy lá, giảm ánh sáng thì số bọt giảm ngay dù nước vẫn đủ.', 'Water alone is not enough. In the leaf factory, less light meant fewer bubbles even with enough water.') }
+            ],
+            explain: q('Khi ánh sáng là yếu tố thiếu nhất, ánh sáng càng yếu thì quang hợp càng chậm.', 'When light is the factor in shortest supply, weaker light means slower photosynthesis.') },
+
+          { id: 'p-saturate', type: 'mcq', kind: 'what-if',
+            prompt: q('Một chậu cây đủ nước, ở 30 °C, đặt ngoài nắng mạnh. Nếu tăng thêm khí carbon dioxide quanh lá (chưa tới mức gây ngộ độc) thì sao?', 'A well-watered plant at 30 °C stands in strong sun. What if more carbon dioxide is added around the leaves (not enough to poison it)?'),
+            options: [
+              { text: q('Quang hợp tăng, vì khí carbon dioxide đang thiếu', 'Photosynthesis rises: carbon dioxide was short'), correct: true, feedback: q('Ngoài trời, khi nắng đã mạnh thì khí carbon dioxide thường thiếu nhất. Thêm khí carbon dioxide thì quang hợp tăng.', 'Outdoors in strong sun, carbon dioxide is often the shortest factor. Adding it raises photosynthesis.') },
+              { text: q('Cây ngộ độc ngay, vì khí đó là khí thải', 'The plant is poisoned at once, as it is a waste gas'), feedback: q('Khí carbon dioxide là nguyên liệu của quang hợp. Chỉ khi quá cao (khoảng 0,2%) cây mới bị ngộ độc.', 'Carbon dioxide is a raw material. Only at very high levels (about 0.2%) does it poison the plant.') },
+              { text: q('Không đổi, vì cây chỉ cần ánh sáng là đủ', 'No change: light is all a plant needs'), feedback: q('Ánh sáng chỉ cho năng lượng. Lá phải tạo glucose từ nước và khí carbon dioxide.', 'Light only gives energy. Glucose must be built from water and carbon dioxide.') }
+            ],
+            explain: q('Người trồng rau trong nhà kính có thể tăng khí carbon dioxide vừa phải để cây quang hợp mạnh hơn.', 'Greenhouse growers can add a moderate amount of carbon dioxide so plants photosynthesise faster.') },
+
+          { id: 'p-water-path', type: 'order', kind: 'explain',
+            prompt: q('Xếp đường đi của nước từ ngoài đất tới nơi quang hợp trong lá.', 'Put in order the path of water from the soil to where photosynthesis happens.'),
+            items: [
+              { text: q('Đất', 'Soil') },
+              { text: q('Rễ', 'Roots') },
+              { text: q('Thân', 'Stem') },
+              { text: q('Gân lá', 'Leaf veins') },
+              { text: q('Lục lạp trong tế bào lá', 'Chloroplasts in leaf cells') }
+            ],
+            wrongFeedback: q('Nước luôn đi từ dưới lên, rễ hút từ đất rồi qua thân, theo gân lá tới tế bào lá.', 'Water always goes upwards: roots take it from the soil, up the stem, along the veins to the leaf cells.'),
+            explain: q('Rễ hút nước, thân dẫn lên, gân lá chia nước tới từng tế bào có lục lạp.', 'Roots take water in, the stem carries it up, the veins share it out to cells with chloroplasts.') },
+
+          { id: 'p-cactus', type: 'mcq', kind: 'predict',
+            prompt: q('Lá xương rồng đã biến thành gai. Bộ phận nào của cây xương rồng quang hợp?', 'A cactus\'s leaves have turned into spines. Which part of the cactus does the photosynthesis?'),
+            figure: { svg: picCactus, alt: q('Cây xương rồng thân xanh, mọng nước, có nhiều gai nhỏ, đứng dưới nắng.', 'A cactus with a fat green stem and many small spines, standing in the sun.') },
+            options: [
+              { text: q('Thân xanh, vì thân có diệp lục', 'The green stem, because it has chlorophyll'), correct: true, feedback: q('Thân xương rồng màu xanh vì có diệp lục, nên thân làm thay việc của lá.', 'The cactus stem is green because it has chlorophyll, so it does the leaf\'s job.') },
+              { text: q('Các gai, vì gai vốn là lá biến đổi', 'The spines, because they used to be leaves'), feedback: q('Gai nhỏ, cứng, không màu xanh nên gần như không có diệp lục để quang hợp.', 'Spines are small, hard and not green, so they have almost no chlorophyll.') },
+              { text: q('Rễ, vì rễ hút được nhiều nước', 'The roots, because they take up water'), feedback: q('Rễ nằm trong đất tối, không có ánh sáng nên không quang hợp được.', 'Roots are in the dark soil, with no light, so they cannot photosynthesise.') },
+              { text: q('Không bộ phận nào, cây sống nhờ nước dự trữ', 'None: the plant lives on stored water'), feedback: q('Nước dự trữ không phải thức ăn. Cây vẫn phải tạo chất hữu cơ bằng quang hợp.', 'Stored water is not food. The plant must still make food by photosynthesis.') }
+            ],
+            explain: q('Bộ phận nào màu xanh, có diệp lục và nhận ánh sáng thì đều quang hợp được.', 'Any part that is green, has chlorophyll and gets light can photosynthesise.') },
+
+          { id: 'p-stomata-count', type: 'numeric', kind: 'compute',
+            prompt: q('Cứ 1 cm² mặt lá có khoảng 30 000 khí khổng. Một mảnh lá rộng 4 cm² có khoảng bao nhiêu khí khổng?', 'About 30 000 stomata are found on each 1 cm² of leaf surface. About how many stomata are on a piece of leaf 4 cm² in area?'),
+            answer: 120000, tolerance: 0, unit: q('khí khổng', 'stomata'),
+            commonErrors: [
+              { value: 7500, feedback: q('Con đã chia 30 000 cho 4. Mảnh lá rộng hơn 1 cm² thì phải có nhiều khí khổng hơn, nên phải nhân.', 'You divided 30 000 by 4. A bigger piece has more stomata, so multiply.') },
+              { value: 30004, feedback: q('Con đã cộng thêm 4. Mỗi cm² có 30 000, có 4 cm² thì lấy 30 000 nhân 4.', 'You added 4. Each cm² has 30 000; there are 4 cm², so multiply by 4.') },
+              { value: 12000, feedback: q('Con nhân đúng nhưng thiếu một chữ số 0. Con kiểm tra lại 30 000 × 4 nhé.', 'Right idea, but a zero is missing. Check 30 000 × 4 again.') }
+            ],
+            wrongFeedback: q('Số khí khổng của 1 cm² nhân với số cm².', 'Stomata in 1 cm², times the number of cm².'),
+            explain: q('30 000 × 4 = 120 000 khí khổng. Rất nhiều cửa nhỏ giúp khí đi vào, đi ra khắp lá.', '30 000 × 4 = 120 000 stomata. Lots of tiny doors let gases in and out all over the leaf.') }
+        ]
+      },
+
+      /* 6 ---------------------------------------------------------------- */
+      apply: {
+        intro: q('Người trồng rau, người nuôi cá, người làm vườn đều dùng hiểu biết về quang hợp mỗi ngày.', 'Vegetable growers, fish keepers and gardeners all use what they know about photosynthesis every day.'),
+        figure: { svg: picTank, alt: q('Bể cá cảnh có ba cành rong ngoài nắng, 6 bọt khí nhỏ bám quanh rong và hai con cá.', 'A fish tank in the sun with three sprigs of pondweed, 6 small bubbles around them, and two fish.') },
+        questions: [
+          { id: 'a-fishtank', type: 'mcq', kind: 'real-world',
+            prompt: q('Vì sao người nuôi cá cảnh thường thả rong vào bể kính để chỗ có ánh sáng?', 'Why do people often put pondweed in a fish tank kept in the light?'),
+            options: [
+              { text: q('Rong quang hợp, nhả oxygen vào nước cho cá', 'The weed photosynthesises and adds oxygen for the fish'), correct: true, feedback: q('Có ánh sáng, rong quang hợp và nhả oxygen hoà vào nước, cá dùng oxygen đó để thở.', 'In light, the weed photosynthesises and gives oxygen into the water; the fish breathe it.') },
+              { text: q('Rong hút bớt oxygen để nước trong hơn', 'The weed takes oxygen out to clear the water'), feedback: q('Khi quang hợp, rong thải oxygen ra chứ không hút oxygen vào. Cá cần oxygen để thở.', 'When photosynthesising, the weed gives oxygen out, not in. Fish need that oxygen.') },
+              { text: q('Rong chỉ để trang trí, không giúp gì cho cá', 'Only for decoration; it does nothing for the fish'), feedback: q('Rong còn nhả oxygen. Trong thí nghiệm của bài, cành rong ngoài nắng đã tạo ra khí oxygen.', 'The weed also gives off oxygen. In the practical, the pondweed in the sun collected oxygen.') }
+            ],
+            explain: q('Cây thuỷ sinh trong bể quang hợp khi có ánh sáng, bổ sung oxygen cho nước.', 'Water plants in a tank photosynthesise in light and add oxygen to the water.') },
+
+          { id: 'a-shade', type: 'mcq', kind: 'real-world',
+            prompt: q('Ngày nắng nóng, người làm vườn che lưới cho rau; ngày rét đậm thì ủ ấm gốc cây. Họ làm vậy để làm gì?', 'On scorching days gardeners shade their vegetables; on bitter cold days they cover the base of plants to keep them warm. What is the aim?'),
+            options: [
+              { text: q('Giữ nhiệt độ gần mức thuận lợi cho quang hợp', 'Keep the temperature near the best range'), correct: true, feedback: q('Trên 40 °C hay dưới 10 °C, quang hợp giảm hoặc ngừng. Che nắng, ủ ấm giúp cây ở gần mức 25–35 °C hơn.', 'Above 40 °C or below 10 °C photosynthesis slows or stops. Shading and warming keep plants closer to 25–35 °C.') },
+              { text: q('Để cây bớt cần nước và khí carbon dioxide', 'So the plant needs less water and carbon dioxide'), feedback: q('Che lưới hay ủ gốc không làm cây bớt cần nguyên liệu, mà chỉ giúp giữ nhiệt độ phù hợp.', 'Shading or covering does not change what the plant needs. It adjusts the temperature.') },
+              { text: q('Vì cây không cần ánh sáng, càng tối càng tốt', 'Plants do not need light; darker is better'), feedback: q('Không có ánh sáng thì không có quang hợp. Lưới chỉ làm dịu nắng gắt, không che tối hẳn.', 'No light, no photosynthesis. The net only softens harsh sun; it does not block it.') },
+              { text: q('Để cây hút được nhiều đất hơn qua rễ', 'So the roots can suck up more soil'), feedback: q('Cây không ăn đất. Rễ lấy nước và muối khoáng, còn chất hữu cơ do lá tạo ra.', 'Plants do not eat soil. Roots take water and minerals; leaves make the food.') }
+            ],
+            explain: q('Nhiệt độ quá cao hay quá thấp làm quang hợp giảm, nên người trồng tìm cách giữ cây ở nhiệt độ vừa phải.', 'Too hot or too cold slows photosynthesis, so growers try to keep plants at a moderate temperature.') },
+
+          { id: 'a-density', type: 'mcq', kind: 'real-world',
+            prompt: q('Vì sao không nên gieo rau quá dày?', 'Why should vegetables not be sown too close together?'),
+            options: [
+              { text: q('Lá che lấp nhau nên lá dưới thiếu ánh sáng', 'Leaves shade each other, so lower ones lack light'), correct: true, feedback: q('Cây mọc dày, lá chồng lên nhau. Lá ở dưới bị che nên quang hợp kém, cây yếu.', 'Crowded plants overlap; the lower leaves are shaded, photosynthesise poorly, and the plants grow weak.') },
+              { text: q('Cây ở gần nhau sẽ ăn hết đất của nhau', 'Close plants eat up each other\'s soil'), feedback: q('Cây không ăn đất. Gieo dày làm cây tranh nhau ánh sáng, nước và muối khoáng.', 'Plants do not eat soil. Crowding makes them compete for light, water and minerals.') },
+              { text: q('Lá nhả quá nhiều oxygen làm cây bên cạnh chết', 'Too much oxygen from the leaves kills neighbours'), feedback: q('Oxygen do lá nhả ra không làm hại cây bên cạnh. Vấn đề là thiếu ánh sáng.', 'The oxygen leaves give off does not harm neighbours. The problem is too little light.') }
+            ],
+            explain: q('Trồng đúng mật độ giúp mọi lá đều nhận đủ ánh sáng để quang hợp.', 'Planting at the right spacing lets every leaf get enough light.') },
+
+          { id: 'a-indoor', type: 'mcq', kind: 'real-world',
+            prompt: q('Nhiều cây trồng trong phòng khách vẫn sống khoẻ dù không có nắng chiếu trực tiếp. Vì sao?', 'Many living-room plants stay healthy without direct sunlight. Why?'),
+            options: [
+              { text: q('Cây hút đủ thức ăn từ chậu đất', 'They get enough food from the potting soil'), feedback: q('Đất chỉ cho nước và muối khoáng. Không có chút ánh sáng nào thì cây vẫn chết đói.', 'Soil only gives water and minerals. With no light at all, the plant would starve.') },
+              { text: q('Đó thường là cây ưa bóng, cần ít ánh sáng', 'They are usually shade plants that need little light'), correct: true, feedback: q('Cây ưa bóng quang hợp được với ánh sáng yếu từ cửa sổ hay bóng đèn.', 'Shade plants can photosynthesise with the weak light from a window or a lamp.') },
+              { text: q('Cây trong nhà không cần quang hợp nữa', 'Indoor plants no longer need to photosynthesise'), feedback: q('Cây xanh nào cũng phải quang hợp để tạo chất hữu cơ, kể cả cây trong nhà.', 'Every green plant must photosynthesise to make food, indoors too.') }
+            ],
+            explain: q('Mỗi loài cây cần lượng ánh sáng khác nhau, cây ưa sáng cần nắng mạnh còn cây ưa bóng sống được nơi ít ánh sáng.', 'Each kind of plant needs a different amount of light: sun plants need strong sun, shade plants manage with little light.') }
+        ],
+        mission: q('Xin bố mẹ một cành rong ở bể cá (hoặc ở cửa hàng cá cảnh), thả vào cốc nước trong. Để cốc chỗ có nắng khoảng 30 phút, nhìn kĩ mặt lá rong xem có bọt khí nhỏ không. Rồi đem cốc vào góc tối và so sánh số bọt. Không cần đun hay dùng hoá chất gì.',
+          'Ask a parent for a sprig of pondweed from a fish tank (or a fish shop) and put it in a glass of clear water. Leave it in the sun for about 30 minutes and look closely for tiny bubbles on the leaves. Then move it to a dark corner and compare the bubbles. No heating or chemicals needed.')
+      },
+
+      /* 7 ---------------------------------------------------------------- */
+      review: {
+        cards: [
+          { id: 'equation', front: q('Viết phương trình chữ của quang hợp. Điều kiện ghi ở đâu?', 'Write the word equation for photosynthesis. Where do the conditions go?'),
+            back: q('Nước + Carbon dioxide → Glucose + Oxygen. Ánh sáng và diệp lục ghi trên, dưới mũi tên.', 'Water + Carbon dioxide → Glucose + Oxygen. Light and chlorophyll go above and below the arrow.'),
+            figure: { svg: picEquation, alt: q('Phương trình chữ của quang hợp.', 'The word equation for photosynthesis.') } },
+          { id: 'soil-myth', front: q('Vì sao nói “cây lấy thức ăn từ đất” là sai?', 'Why is “plants get their food from the soil” wrong?'),
+            back: q('Rễ chỉ hút nước và muối khoáng. Chất hữu cơ của cây do lá tạo ra bằng quang hợp.', 'Roots only take up water and minerals. A plant\'s organic matter is made by its leaves through photosynthesis.') },
+          { id: 'energy', front: q('Trong quang hợp, năng lượng chuyển từ dạng nào sang dạng nào?', 'In photosynthesis, energy changes from which form to which?'),
+            back: q('Từ quang năng của ánh sáng sang hoá năng tích trong chất hữu cơ như glucose, tinh bột.', 'From light energy to chemical energy stored in food such as glucose and starch.') },
+          { id: 'leaf-parts', front: q('Phiến lá, lục lạp, khí khổng giúp lá quang hợp như thế nào?', 'How do the blade, chloroplasts and stomata help a leaf photosynthesise?'),
+            back: q('Phiến rộng, mỏng hứng nhiều ánh sáng; lục lạp có diệp lục hấp thụ ánh sáng; khí khổng cho CO₂ vào, O₂ ra.', 'The wide, thin blade catches light; chloroplasts hold chlorophyll that absorbs it; stomata let CO₂ in and O₂ out.') },
+          { id: 'limiting', front: q('Đủ nắng, đủ nước, 30 °C mà quang hợp vẫn chậm. Vì sao có thể như vậy?', 'Plenty of sun, enough water, 30 °C, yet photosynthesis is slow. How can that be?'),
+            back: q('Có thể khí carbon dioxide đang thiếu. Yếu tố thiếu nhất quyết định tốc độ quang hợp.', 'Carbon dioxide may be short. The factor in shortest supply sets the rate.'),
+            figure: { svg: picLimit, alt: q('Bốn cột yếu tố, cột khí carbon dioxide thấp nhất.', 'Four factor bars; the carbon dioxide bar is lowest.') } },
+          { id: 'light-myth', front: q('Ánh sáng càng mạnh thì quang hợp có càng tăng mãi không?', 'Does photosynthesis keep rising as light gets stronger?'),
+            back: q('Không. Tới một mức thì không tăng nữa; nắng quá gắt còn làm lá nóng, quang hợp giảm.', 'No. It stops rising at some point; very harsh sun even overheats the leaf and lowers it.') },
+          { id: 'iodine-dark', front: q('Vì sao phải để chậu cây trong tối 2 ngày trước khi làm thí nghiệm tinh bột?', 'Why keep the plant in the dark for 2 days before the starch test?'),
+            back: q('Để lá dùng hết tinh bột cũ. Nhờ vậy, tinh bột thấy được sau đó chắc chắn là mới tạo ra khi có ánh sáng.', 'So the leaf uses up its old starch. Then any starch found must have been made in the light.') },
+          { id: 'to-respiration', front: q('Cây có bao giờ thải khí carbon dioxide không? Bài học tiếp theo là bài nào?', 'Do plants ever give out carbon dioxide? Which lesson comes next?'),
+            back: q('Có. Cây hô hấp suốt ngày đêm và thải khí carbon dioxide; con học ở bài Hô hấp tế bào.', 'Yes. Plants respire day and night and give out carbon dioxide; you learn this in Cellular respiration.') },
+          { id: 'shade-plants', front: q('Cho ví dụ cây ưa sáng và cây ưa bóng.', 'Give examples of sun-loving and shade-loving plants.'),
+            back: q('Ưa sáng: phi lao, thông, ngô, dừa. Ưa bóng: lá lốt, trầu không.', 'Sun-loving: casuarina, pine, maize, coconut. Shade-loving: wild betel, betel.') }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -34,6 +34,6 @@ test('chapters show each lesson once; lessons not yet placed go to "other topics
 
 test('maths and science pages never mix', () => {
   assert.ok(C.lessons(C.get('toan7')).every((id) => KL.nodes[id].subject === 'math'));
-  assert.ok(C.lessons(C.get('khtn7')).every((id) => ['physics', 'chemistry'].includes(KL.nodes[id].subject)));
+  assert.ok(C.lessons(C.get('khtn7')).every((id) => ['physics', 'chemistry', 'biology'].includes(KL.nodes[id].subject)));
   assert.ok(C.lessons(C.get('tnxh3')).every((id) => KL.nodes[id].subject === 'science'));
 });
