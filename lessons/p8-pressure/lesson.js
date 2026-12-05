@@ -111,6 +111,8 @@
     rect(40, 140, 320, 16, WOOD, '#78350f', 3) + rect(62, 156, 14, 72, WOOD, '#78350f', 2) + rect(324, 156, 14, 72, WOOD, '#78350f', 2) +
     bricks(120, 140, FACE.big, 7, 1, '2 kg') +
     arr(190, 141, 190, 222, RED, 6) +
+    '<circle cx="190" cy="140" r="7" fill="' + RED + '" stroke="#fff" stroke-width="3" data-role="point"/>' +
+    T(128, 192, 'điểm đặt', 'point of action', { size: 16, weight: 800, fill: RED }) + arr(150, 176, 184, 149, RED, 3) +
     '<path d="M203,140 L203,153 L190,153" fill="none" stroke="#fff" stroke-width="2.5"/>' +
     T(204, 184, 'áp lực', 'pressing force', { size: 18, weight: 800, fill: RED, anchor: 'start' }) +
     T(204, 226, 'F = 20 N', 'F = 20 N', { size: 18, weight: 800, fill: RED, anchor: 'start' }), 240);
@@ -133,6 +135,7 @@
     arr(190, 135, 330, 135, GREEN, 6) +
     T(286, 96, 'lực kéo, song song với sàn', 'pull, parallel to the floor', { size: 16, weight: 800, fill: GREEN }) +
     arr(135, 171, 135, 236, RED, 6) +
+    '<circle cx="135" cy="170" r="7" fill="' + RED + '" stroke="#fff" stroke-width="3" data-role="point"/>' +
     T(152, 218, 'áp lực lên sàn', 'pressing force on the floor', { size: 17, weight: 800, fill: RED, anchor: 'start' }), 256);
 
   /* Chain B1: the brick sunk into sand three ways, same F = 20 N; depths 10, 20, 40 px (1000, 2000, 4000 Pa) */
@@ -277,7 +280,7 @@
 
   KL.registerLesson({
     id: 'p8-pressure',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Cùng một viên gạch, sao đặt kiểu này lún sâu, kiểu kia lún nông? Vì sao dao sắc dễ cắt, còn ván trượt lại giúp đi trên tuyết không bị lún?',
       'The same brick sinks deep one way and only a little another way. Why? Why does a sharp knife cut easily, and why do skis keep you on top of snow?'),
@@ -330,6 +333,7 @@
         widget: 'p8-pressure/sand',
         tasks: [
           { id: 'faces', auto: true, text: q('Thử đủ ba mặt với 1 viên gạch. Mặt nào làm gạch lún sâu nhất?', 'Try all three faces with 1 brick. Which face makes it sink deepest?') },
+          { id: 'explain', auto: true, text: q('Đoán trước mặt nào lún sâu nhất, xoay gạch kiểm tra, rồi chọn lời giải thích đúng.', 'Guess which face sinks deepest, turn the brick to check, then pick the right reason.') },
           { id: 'stack', auto: true, text: q('Chồng thêm gạch nhưng giữ nguyên mặt đặt. Lực ép và vết lún thay đổi thế nào?', 'Stack more bricks but keep the same face down. How do the force and the dent change?') },
           { id: 'same-p', auto: true, text: q('Tìm hai cách đặt khác nhau mà gạch lún sâu bằng nhau. Vì sao lại bằng nhau?', 'Find two different setups that sink just as deep. Why are they equal?') },
           { id: 'deepest', auto: true, text: q('Tìm cách làm gạch lún sâu nhất trong khay.', 'Find the setup that sinks deepest in the tray.') }
@@ -343,7 +347,7 @@
             'In step 2 the same brick made deep dents and shallow ones. First let us see which force makes it sink, then find the number that tells how deep.') },
           { type: 'chain', title: q('Áp lực là gì?', 'What is a pressing force?'), items: [
             { svg: picPressDown,
-              alt: q('Viên gạch 2 kg nằm trên mặt bàn. Mũi tên đỏ chỉ thẳng xuống, vuông góc với mặt bàn: áp lực F = 20 N.', 'A 2 kg brick lies on a table. A red arrow points straight down, at right angles to the table top: pressing force F = 20 N.'),
+              alt: q('Viên gạch 2 kg nằm trên mặt bàn. Mũi tên đỏ chỉ thẳng xuống, vuông góc với mặt bàn: áp lực F = 20 N. Chấm đỏ trên mặt bàn là điểm đặt của lực.', 'A 2 kg brick lies on a table. A red arrow points straight down, at right angles to the table top: pressing force F = 20 N. A red dot on the table top marks where the force acts.'),
               text: q('Viên gạch ép lên mặt bàn một lực 20 N vuông góc với mặt bàn. Lực ép như thế gọi là **áp lực**.', 'The brick presses on the table with 20 N, at right angles to the table top. Such a force is called a **pressing force**.') },
             { svg: picThumb,
               alt: q('Ngón tay ấn đinh ghim vào bức tường đứng. Mũi tên đỏ nằm ngang, vuông góc với mặt tường.', 'A thumb pushes a drawing pin into an upright wall. A red arrow points sideways, at right angles to the wall.'),
