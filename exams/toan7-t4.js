@@ -239,6 +239,19 @@
     ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    'm7-triangle-sides': 'm7-ineq-which m7-ineq-third m7-ineq-count m7-ineq-iso m7-ineq-towns m7-ineq-quick m7-ineq-flat'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('toan7-t4: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   var written = [
     { id: 'w1', points: 1,
       prompt: { vi: '**Bài 1** (1 điểm). Tam giác ABC có AB = 1 cm, BC = 5 cm và độ dài AC là một số nguyên (cm).\na) Tìm AC.\nb) Tam giác ABC là tam giác gì? Tính chu vi của nó.', en: '**Problem 1** (1 point). Triangle ABC has AB = 1 cm, BC = 5 cm and AC is a whole number of cm.\na) Find AC.\nb) What kind of triangle is ABC? Find its perimeter.' },

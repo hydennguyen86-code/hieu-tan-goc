@@ -193,6 +193,23 @@
       ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    'm7-proportion': 'm7-rv-prop',
+    'm7-proportional': 'm7-rv-direct m7-rv-inverse m7-rv-share',
+    'm7-polynomial': 'm7-rv-value m7-rv-collect',
+    'm7-probability': 'm7-rv-prob',
+    'm7-triangle-sides': 'm7-rv-angle'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('toan7-t5: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   var written = [
     { id: 'w1', points: 1,
       prompt: { vi: '**Bài 1** (1 điểm). Một hộp sữa có dạng hình hộp chữ nhật dài 6 cm, rộng 4 cm, cao 10 cm.\na) Tính thể tích hộp sữa.\nb) Tính diện tích giấy cần để bọc kín cả sáu mặt hộp (không tính mép dán).', en: '**Problem 1** (1 point). A milk carton is a cuboid 6 cm long, 4 cm wide and 10 cm high.\na) Find its volume.\nb) Find the area of paper needed to cover all six faces (ignore overlaps).' },

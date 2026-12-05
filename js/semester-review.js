@@ -79,8 +79,9 @@
       if (selected && selected.choice.feedback) row.feedback.appendChild(h('div.semester-why', null, [text('Lựa chọn của con', 'Your choice', 'strong'), bi(selected.choice.feedback, 'p')]));
     }
     row.feedback.appendChild(bi(row.item.question.explain, 'p'));
-    if (row.item.lesson && KL.nodes[row.item.lesson]) row.feedback.appendChild(h('a', { href: '#/lesson/' + row.item.lesson },
-      bi(KL.nodes[row.item.lesson].title, 'span')));
+    var lessonId = row.item.lesson || row.item.review;   // review: own mock-exam question linked to its lesson (js/mock-exams.js)
+    if (lessonId && KL.nodes[lessonId]) row.feedback.appendChild(h('a', { href: '#/lesson/' + lessonId, 'data-act': 'review-lesson', 'data-lesson': lessonId },
+      row.item.lesson ? bi(KL.nodes[lessonId].title, 'span') : [text('Xem lại bài: ', 'Review the lesson: ', 'span'), bi(KL.nodes[lessonId].title, 'span')]));
   }
   KL.semesterReview.ui = { questionField: questionField, showFeedback: showFeedback };
 

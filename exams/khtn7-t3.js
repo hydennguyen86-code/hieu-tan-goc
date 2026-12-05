@@ -198,6 +198,19 @@
       ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    'b7-plant-transport': 'k7-stoma k7-co2-in k7-stoma-close k7-nitrogen k7-root-hair k7-xylem k7-phloem k7-celery k7-bags k7-transpire k7-dry-day'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('khtn7-t3: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   var written = [
     { id: 'w1', points: 1.5,
       prompt: { vi: '**Bài 1** (1,5 điểm).\na) Nêu con đường đi của nước từ đất vào cây, lên lá rồi ra ngoài không khí (kể tên các bộ phận nước đi qua).\nb) Cây trồng bị ngập úng lâu ngày dễ bị chết. Giải thích vì sao.', en: '**Problem 1** (1.5 points).\na) Describe the path of water from the soil into the plant, up to the leaves and out into the air (name the parts it passes).\nb) Crops left waterlogged for a long time often die. Explain why.' },

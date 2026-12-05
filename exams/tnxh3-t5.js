@@ -161,6 +161,20 @@
     ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    's3-climate-zones': 'n3-north-to-eq',
+    's3-day-night': 'n3-earth-moves n3-spin-dir'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('tnxh3-t5: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   KL.mockExams.register({
     id: 'tnxh3-t5', course: 'tnxh3', grade: 3, month: 5, minutes: 30,
     title: { vi: 'Thi thử tháng 5 · Tự nhiên và Xã hội 3', en: 'May practice test · Grade 3 nature and society' },

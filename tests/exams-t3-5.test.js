@@ -1810,3 +1810,29 @@ test('khtn7-t5: all flower leaders end on the parts described in the alt text', 
   ];
   assert.deepEqual(checks.filter(([, hits]) => !hits).map(([name]) => `leader ${name} misses its flower part`), []);
 });
+
+/* Xem lại bài (added by Opus with the review links): every link opens a lesson of the same grade and subject area,
+ * and the new lessons for these chapters are linked from the questions that use them. */
+const SUBJECTS = { toan3: ['math'], toan7: ['math'], tnxh3: ['science'], khtn7: ['biology', 'physics', 'chemistry', 'science'] };
+const EXPECTED_LINKS = {
+  'toan3-t3': ['m3-numbers-10000', 'm3-ops-10000'], 'toan3-t4': ['m3-ops-10000', 'm3-clock', 'm3-money'],
+  'toan3-t5': ['m3-numbers-10000', 'm3-ops-10000', 'm3-data-tables', 'm3-perimeter-area'],
+  'tnxh3-t3': [], 'tnxh3-t4': ['s3-climate-zones', 's3-digestion'], 'tnxh3-t5': ['s3-climate-zones', 's3-day-night'],
+  'toan7-t3': ['m7-probability', 'm7-triangle-sides'], 'toan7-t4': ['m7-triangle-sides'],
+  'toan7-t5': ['m7-proportion', 'm7-proportional', 'm7-polynomial', 'm7-probability', 'm7-triangle-sides'],
+  'khtn7-t3': ['b7-plant-transport'], 'khtn7-t4': ['b7-responses', 'b7-growth'], 'khtn7-t5': ['b7-growth', 'b7-reproduction']
+};
+for (const [id] of exams) {
+  test(`${id}: "Xem lại bài" links open lessons of the same grade and subject`, () => {
+    const exam = get(id);
+    const own = items(exam).filter(({ lesson, review }) => !lesson && review);
+    for (const { key, review } of own) {
+      const node = KL.nodes[review];
+      assert.ok(node && KL.lessons[review], `${key} links to a missing lesson ${review}`);
+      assert.equal(node.grade, exam.grade, `${key} → ${review}`);
+      assert.ok(SUBJECTS[exam.course].includes(node.subject), `${key} → ${review} is ${node.subject}`);
+    }
+    const linked = [...new Set(own.map(({ review }) => review))].sort();
+    assert.deepEqual(linked, [...EXPECTED_LINKS[id]].sort());
+  });
+}

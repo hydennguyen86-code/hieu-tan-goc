@@ -3,7 +3,8 @@
  *  2. "Đi tới" 15/1/2027 (đồng hồ của app được dời, thời gian vẫn chạy): đề mở, bé bấm Bắt đầu, làm hết đề
  *     (cố ý sai 2 câu), nộp, thấy điểm thang 10; câu sai vào "Lỗi hay sai"; Huy chương Vàng tăng.
  *  3. Lớp 7: một đề làm quá 45 phút -> kết quả ghi "quá giờ"; tự chấm phần tự luận làm điểm thay đổi.
- *  4. Tháng 2–5 vẫn khóa vào 15/1; bố mẹ bật "Mở sớm" thì các đề mở, bé làm hết đề tháng 2, 3, 4, 5 của cả hai môn và thấy điểm.
+ *  4. Tháng 2–5 vẫn khóa vào 15/1; bố mẹ bật "Mở sớm" thì các đề mở, bé làm hết đề tháng 2, 3, 4, 5 của cả hai môn và thấy điểm;
+ *     câu có bài học liên quan hiện link "Xem lại bài", bấm vào thì mở đúng bài.
  *  Desktop 1280×800 và điện thoại 390×844: không lỗi console, không cuộn ngang.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/mock-exams.js
  * Ảnh chụp: $SHOTS (mặc định docs/screenshots, không đưa vào git).
@@ -80,6 +81,9 @@ async function takeExam(page, viewport, examId, opts) {
   check(score.split('\n')[0].trim() === String(expected).replace('.', ',') + '/10', examId + ': score ' + JSON.stringify(score) + ' expected ' + expected);
   check(await page.locator('.mock-wrong').count() === 2, examId + ': two wrong questions are marked');
   check(await page.locator('.semester-feedback:visible').count() >= n, examId + ': every question shows its solution');
+  // "Xem lại bài": every question linked to a lesson (own `review` or borrowed) shows a link to it after grading
+  const links = await page.evaluate((id) => window.KL.mockExams.items(window.KL.mockExams.get(id)).filter((it) => it.review && window.KL.nodes[it.review]).length, examId);
+  check(await page.locator('form [data-act="review-lesson"]').count() === links, examId + ': ' + links + ' review-the-lesson links');
   const over = await page.locator('[data-role="mock-overtime"]').count();
   check(over === (opts.overtime ? 1 : 0), examId + ': over-time tag ' + over);
   const goldAfter = await page.evaluate(() => window.KL.quickGold.today(window.KL.store.active()));
@@ -160,6 +164,13 @@ async function takeExam(page, viewport, examId, opts) {
         await page.waitForSelector('[data-mock-month="' + m + '"][data-mock-status="done"] [data-mock-best]');
       }
       if (shots) await L.shot(page, 'mock-subject-all-done-' + kid.grade + '-' + viewport);
+      // a review link opens its lesson
+      await page.goto(page.url().replace(/#.*$/, '') + '#/mock/' + kid.courses[0] + '-t3/1');
+      const link = page.locator('form [data-act="review-lesson"]').first();
+      const target = await link.getAttribute('data-lesson');
+      await link.click();
+      await page.waitForFunction((id) => location.hash.indexOf('#/lesson/' + id) === 0, target);
+      console.log(viewport + ' ' + kid.name + ': review link opens #/lesson/' + target);
       check(errors.length === 0, 'console errors: ' + errors.join(' | '));
       await browser.close();
     }

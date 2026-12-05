@@ -71,7 +71,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 | Toán 7 | 22 câu trắc nghiệm (13 câu hình khối, 9 câu ôn tập cuối năm) + 3 bài tự luận (hộp sữa, khối gỗ lăng trụ, chia theo tỉ lệ 3 : 4 : 5) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (bảng chiều cao cây đậu, lá bỏng, thuỷ tức nảy chồi, hoa cắt dọc đánh số) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 
-Đề tháng 3–5 dùng đúng thuật ngữ, ví dụ và kiểu hình của các bài học mới cùng chương (Biến cố và xác suất; Quan hệ giữa góc và cạnh, ba cạnh của một tam giác; Trái Đất và các đới khí hậu; Trao đổi nước và chất dinh dưỡng ở thực vật; Cảm ứng; Sinh trưởng và phát triển; Sinh sản ở sinh vật), nhưng chưa nối link sang các bài đó vì chúng chưa được gộp vào nhánh chính. Mọi câu đều tự đứng được khi tách riêng ra mục **Lỗi hay sai**.
+Đề tháng 3–5 dùng đúng thuật ngữ, ví dụ và kiểu hình của các bài học mới cùng chương (Biến cố và xác suất; Quan hệ giữa góc và cạnh, ba cạnh của một tam giác; Trái Đất và các đới khí hậu; Trao đổi nước và chất dinh dưỡng ở thực vật; Cảm ứng; Sinh trưởng và phát triển; Sinh sản ở sinh vật), và có link **Xem lại bài** tới đúng bài đó (hiện trong lời giải sau khi chấm). Mọi câu đều tự đứng được khi tách riêng ra mục **Lỗi hay sai**.
 
 Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đúng tên lỗi đó (ví dụ: "Con cộng 1 + 1 + 500 mà quên đổi 1 kg thành 1 000 g").
 
@@ -82,7 +82,7 @@ Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đún
 3. Hết giờ, thanh chuyển đỏ "Quá giờ 1:05" và nhắc: con cứ làm tiếp cho xong, kết quả sẽ ghi là quá giờ.
 4. Bài làm được lưu ngay khi chọn. Tắt máy hay chuyển trang rồi quay lại vẫn làm tiếp được, đồng hồ vẫn tính từ lúc bắt đầu.
 5. Nộp bài: nếu còn câu chưa chọn, app nhắc một lần; bấm Nộp lần nữa thì nộp luôn (câu bỏ trống tính sai).
-6. Kết quả: điểm thang 10, "Đúng giờ" hoặc "Quá giờ", số câu đúng từng phần, và từng câu có đáp án đúng, lý do lựa chọn của con sai, lời giải.
+6. Kết quả: điểm thang 10, "Đúng giờ" hoặc "Quá giờ", số câu đúng từng phần, và từng câu có đáp án đúng, lý do lựa chọn của con sai, lời giải. Câu nào có bài học trong app thì lời giải có link **Xem lại bài** mở đúng bài đó.
 7. Lớp 7: lời giải tự luận hiện ra, bé bấm **Đúng hết / Đúng một phần / Chưa đúng** cho từng bài (được cả điểm, nửa điểm, 0 điểm), điểm tổng cập nhật ngay. Cuối mỗi lời giải có dòng "Tự chấm" nói rõ thế nào là đúng một phần. Bố mẹ nên xem giấy nháp cùng con.
 8. Câu sai vào mục **Lỗi hay sai** của môn đó, bấm **Luyện lại** được như câu của bài học. Câu mượn từ bài học thì vào đúng bài đó.
 9. Các lần làm được lưu, xem lại bài làm cũ ở trang đề.
@@ -120,4 +120,4 @@ Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đún
 - Soát hình: `node tools/render-figures.js exam:<id> both`. Sửa tiếng Việt qua tệp trung gian: `node tools/vi-roundtrip.js export exam:<id>` rồi `apply exam:<id>`. `tools/gemini-vi.js` hiện chỉ nhận id bài học, chưa nhận `exam:<id>`.
 - Chạy thử trong Chrome: `tests/e2e/mock-exams.js` (hồ sơ giả lớp 3 và lớp 7 làm hết đề tháng 1, rồi bố mẹ bật "Mở sớm" và bé làm hết đề tháng 2 đến tháng 5).
 - Test tính lại đáp án tháng 3–5: `tests/exams-t3-5.test.js` (đo kim đồng hồ, kiểm tờ lịch theo lịch thật, đếm thẻ số, vạch kiểm đếm, đồ chơi, bi; kiểm trọng tâm, giao ba phân giác, trực tâm bằng toạ độ; tính lại mọi phép tính và bài tự luận).
-- Danh sách câu nên có link "xem lại bài" sang các bài học mới (khi bài đã gộp): ghi trong mô tả PR của đề tháng 3–5.
+- Link **Xem lại bài**: thêm `review: '<id bài>'` cho câu của đề (bài cùng lớp). Đề tháng 3–5 gom các link vào bảng `REVIEW` ở cuối mỗi tệp đề; ghi sai id câu thì tệp báo lỗi ngay khi nạp, ghi sai id bài thì `validate` báo lỗi. Tháng 1–2 chưa có link (chưa đổi đề cũ).

@@ -215,6 +215,20 @@
       ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    'b7-responses': 'k7-response k7-phototropism k7-hydrotropism k7-tendril k7-mimosa k7-no-nerves k7-innate k7-learned k7-light-trap',
+    'b7-growth': 'k7-growth-def k7-development k7-apical k7-lateral k7-intercalary k7-nail k7-pupa k7-unlike k7-tilapia k7-dark k7-flood k7-cover k7-mosquito'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('khtn7-t4: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   var written = [
     { id: 'w1', points: 1.5,
       prompt: { vi: '**Bài 1** (1,5 điểm).\na) Tập tính bẩm sinh và tập tính học được khác nhau thế nào? Mỗi loại cho một ví dụ.\nb) Người nuôi cá vỗ tay mỗi lần cho cá ăn. Sau một thời gian, chỉ cần nghe tiếng vỗ tay là cá bơi đến. Đây là loại tập tính nào? Giải thích.', en: '**Problem 1** (1.5 points).\na) How do innate and learned behaviour differ? Give one example of each.\nb) A fish farmer claps every time he feeds the fish. After a while the fish swim over as soon as they hear clapping. Which kind of behaviour is this? Explain.' },

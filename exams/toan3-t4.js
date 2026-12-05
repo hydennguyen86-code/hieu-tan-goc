@@ -186,6 +186,21 @@
     ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    'm3-ops-10000': 't3-mul5 t3-tanks t3-div5 t3-div-rem5 t3-seedlings t3-check-div t3-tickets',
+    'm3-clock': 't3-clock-kem t3-clock-digital t3-clock-duration t3-cal-8 t3-cal-apr t3-month30 t3-august',
+    'm3-money': 't3-wallet t3-change'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('toan3-t4: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   KL.mockExams.register({
     id: 'toan3-t4', course: 'toan3', grade: 3, month: 4, minutes: 30,
     title: { vi: 'Thi thử tháng 4 · Toán 3', en: 'April practice test · Grade 3 maths' },

@@ -213,6 +213,20 @@
       ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    'm7-probability': 'm7-ev-sure m7-ev-seven m7-ev-twelve m7-ev-which m7-ev-spinner m7-p-die m7-p-spinner m7-p-streak m7-p-not m7-p-even m7-p-marbles m7-p-groups m7-p-sure',
+    'm7-triangle-sides': 'm7-tri-angle m7-tri-side m7-tri-right m7-tri-order m7-tri-iso m7-perp m7-distance m7-canal m7-oblique'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('toan7-t3: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   var written = [
     { id: 'w1', points: 1,
       prompt: { vi: '**Bài 1** (1 điểm). Một hộp có 5 quả bóng cùng cỡ, mỗi quả một màu: xanh, đỏ, vàng, tím, trắng. Lấy ngẫu nhiên một quả.\na) Mỗi biến cố sau là biến cố chắc chắn, không thể hay ngẫu nhiên? A: "Lấy được bóng màu đen"; B: "Lấy được bóng màu đỏ"; C: "Lấy được bóng có màu trong năm màu trên".\nb) Tìm xác suất của mỗi biến cố A, B, C.', en: '**Problem 1** (1 point). A box has 5 same-sized balls, one each of blue, red, yellow, purple and white. One is taken at random.\na) Is each event certain, impossible or random? A: "a black ball"; B: "a red ball"; C: "a ball of one of the five colours".\nb) Find the probability of A, B and C.' },

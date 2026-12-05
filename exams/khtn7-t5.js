@@ -204,6 +204,20 @@
       ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    'b7-growth': 'k7-bean-table k7-fair-test',
+    'b7-reproduction': 'k7-asexual k7-kalanchoe k7-hydra k7-starfish k7-drone k7-cassava k7-keep-variety k7-flower-3 k7-ovule k7-fruit k7-pollination k7-bisexual k7-internal k7-sexual-adv k7-dragonfruit k7-carp k7-spray k7-hand-pollinate'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('khtn7-t5: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   var written = [
     { id: 'w1', points: 1.5,
       prompt: { vi: '**Bài 1** (1,5 điểm).\na) So sánh sinh sản vô tính và sinh sản hữu tính theo hai ý: có hay không có sự kết hợp giao tử; con sinh ra giống mẹ hay mang đặc điểm của cả bố và mẹ. Mỗi loại cho một ví dụ.\nb) Vì sao nhà vườn thường nhân giống cây ăn quả bằng chiết cành hoặc ghép, mà không gieo hạt?', en: '**Problem 1** (1.5 points).\na) Compare asexual and sexual reproduction: do gametes join; are offspring like the mother or a mix of both parents? Give one example of each.\nb) Why do growers propagate fruit trees by layering or grafting rather than from seed?' },
