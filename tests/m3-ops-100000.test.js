@@ -668,3 +668,18 @@ test('column-lab registers valid examples of carries, borrows and borrowing thro
 test('every subtraction preset demonstrates a borrow', () => {
   assert.deepEqual(Array.from(m.EXAMPLES['-'].filter(([a, b]) => m.carries('-', a, b) === 0), (pair) => [...pair]), []);
 });
+
+/* Added by Opus after the PR #26 review: the missing-addend problem that exam question t3-missing5 links to. */
+test('a-missing finds the missing addend 17 600 = 30 000 − 12 400, drawn as the "missing" bar story', () => {
+  const q = questionOf('a-missing'), story = m.story('missing');
+  assert.equal(q.type, 'numeric');
+  assert.equal(story.kind, 'part');
+  assert.equal(m.storyOp(story), '-');
+  assert.equal(m.storyAnswer(story), 17600);
+  assert.equal(q.answer, 30000 - 12400);
+  assert.equal(q.answer + 12400, 30000, 'thử lại');
+  assertMentions(q.prompt, 12400, 30000);
+  assertCommonErrors(q, [30000 + 12400, m.subReversed(30000, 12400), m.subNoCarry(30000, 12400)]);
+  const chain = chainOf('Chọn phép tính');
+  assert.ok(chain.some((it) => it.text.vi.includes('? + 12 400 = 30 000')), 'the reasoning chain shows the missing addend');
+});

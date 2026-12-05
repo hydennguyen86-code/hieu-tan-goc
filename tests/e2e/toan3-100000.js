@@ -40,6 +40,28 @@ async function exploreNumbers(page) {
   await tap(page, w + ' [data-role="plus"]');
   for (let i = 0; i < 4; i++) await tap(page, w + ' [data-role="trade-up"]');
   await check((await page.textContent(w + ' [data-role="number"]')).replace(/\s/g, '') === '100000', '99 999 + 1 = 100 000');
+  // review of PR #26: 42 357, take away 4 hundreds -> "break a 1 000 first"; break it -> "done, now take one away"
+  // (never "trade 10 hundreds back for 1 000", which would undo what the child just did); then the take-away works
+  await tap(page, w + ' [data-role="preset"] button[data-value="42357"]');
+  await tap(page, '[data-role="place"] button[data-value="hundreds"]');
+  for (let i = 0; i < 4; i++) await tap(page, w + ' [data-role="minus"]');
+  await check(/hết thẻ rồi.*Đổi 1 thẻ 1 000 lấy 10 thẻ 100|hết thẻ rồi.*đổi 1 thẻ 1 000 lấy 10 thẻ 100/.test(await page.textContent(w + ' [data-role="msg"]')), 'no hundreds left: break a 1 000 card first');
+  await tap(page, '[data-role="place"] button[data-value="thousands"]');
+  await tap(page, w + ' [data-role="trade-down"]');
+  const broke = await page.textContent(w + ' [data-role="msg"]');
+  await check(/Đổi xong! 1 thẻ 1 000 thành 10 thẻ 100/.test(broke) && /bớt thẻ 100 được rồi/.test(broke), 'after the break the widget says it is done: ' + broke);
+  await check(!/Đổi 10 thẻ 100 lấy 1 thẻ 1 000/.test(broke), 'after the break the widget must not ask to trade back: ' + broke);
+  await check((await page.getAttribute('[data-role="place"] button[data-value="hundreds"]', 'aria-pressed')) === 'true', 'the hundreds are chosen after the break');
+  await tap(page, w + ' [data-role="minus"]');
+  await check((await page.textContent(w + ' [data-role="number"]')).replace(/\s/g, '') === '41957', '42 057 − 100 = 41 957');
+  // the same at 100 000: break one 10 000 card
+  await tap(page, w + ' [data-role="preset"] button[data-value="99999"]');
+  await tap(page, '[data-role="place"] button[data-value="ones"]');
+  await tap(page, w + ' [data-role="plus"]');
+  for (let i = 0; i < 4; i++) await tap(page, w + ' [data-role="trade-up"]');
+  await tap(page, '[data-role="place"] button[data-value="tenThousands"]');
+  await tap(page, w + ' [data-role="trade-down"]');
+  await check(/Đổi xong! 1 thẻ 10 000 thành 10 thẻ 1 000/.test(await page.textContent(w + ' [data-role="msg"]')), 'break a 10 000 card of 100 000');
   // compare
   await tap(page, '[data-role="view"] button[data-value="compare"]');
   await tap(page, '[data-role="pair"] button[data-value="0"]');

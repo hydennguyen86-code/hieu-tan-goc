@@ -207,6 +207,9 @@
     { id: 'part', kind: 'part', a: 60000, b: 35000, unit: { vi: 'kg', en: 'kg' },
       text: { vi: 'Hai ngày xe chở được 60 000 kg hàng. Ngày đầu chở 35 000 kg. Ngày sau chở bao nhiêu ki-lô-gam?', en: 'In two days a lorry carries 60 000 kg. On day 1 it carries 35 000 kg. How much on day 2?' },
       parts: [{ vi: 'ngày đầu', en: 'day 1' }, { vi: 'ngày sau', en: 'day 2' }] },
+    { id: 'missing', kind: 'part', a: 30000, b: 12400, unit: { vi: 'bao', en: 'sacks' },
+      text: { vi: 'Kho có một số bao gạo. Nhập thêm 12 400 bao thì kho có 30 000 bao. Lúc đầu kho có bao nhiêu bao gạo?', en: 'A store has some sacks of rice. After 12 400 more arrive it has 30 000. How many sacks were there at first?' },
+      parts: [{ vi: 'nhập thêm', en: 'arrived' }, { vi: 'lúc đầu', en: 'at first' }] },
     { id: 'tricky', kind: 'less', a: 30000, b: 8000, unit: { vi: 'cây', en: 'trees' },
       text: { vi: 'Tổ A trồng 30 000 cây, nhiều hơn tổ B 8 000 cây. Tổ B trồng bao nhiêu cây?', en: 'Team A plants 30 000 trees, 8 000 more than team B. How many trees does team B plant?' },
       rows: [{ vi: 'Tổ A', en: 'Team A' }, { vi: 'Tổ B', en: 'Team B' }] }
@@ -244,7 +247,7 @@
       x0 = 30; K = 340 / whole;
       var w1 = first * K, w2 = second * K, by = y + 96;
       s += bar(x0, by, w1, 40, 'part1', first, BLUE_F, BLUE_S) + bar(x0 + w1, by, w2, 40, 'part2', second, st.kind === 'take' ? '#fff' : YEL_F, st.kind === 'take' ? MUTED : YEL_S, st.kind === 'take');
-      if (st.kind === 'take') s += '<path d="M' + f1(x0 + 6) + ',' + (by + 6) + ' L' + f1(x0 + w1 - 6) + ',' + (by + 34) + ' M' + f1(x0 + w1 - 6) + ',' + (by + 6) + ' L' + f1(x0 + 6) + ',' + (by + 34) + '" stroke="' + RED + '" stroke-width="3" opacity=".35"/>';
+      if (st.kind === 'take') s += '<path d="M' + f1(x0 + 6) + ',' + (by + 6) + ' L' + f1(x0 + w1 - 6) + ',' + (by + 34) + ' M' + f1(x0 + w1 - 6) + ',' + (by + 6) + ' L' + f1(x0 + 6) + ',' + (by + 34) + '" stroke="' + RED + '" stroke-width="2" opacity=".3"/>';
       var p = st.parts;
       if (st.kind === 'join') {
         s += txt(x0 + w1 / 2, by + 28, fmt(A), 22, BLUE_S) + txt(x0 + w1 + w2 / 2, by + 28, fmt(B), 22, YEL_S);
@@ -358,8 +361,9 @@
     var aWheels = wheels('a', function () { return st.a; }, function (v) { st.a = v; changed(); });
     var bWheels = wheels('b', function () { return st.b; }, function (v) { st.b = v; changed(); });
     var signBox = h('div.oc5-sign', { 'data-role': 'sign' });
-    cPane.appendChild(h('div.oc5-row', null, [h('div.wk-group', null, [bi({ vi: 'Số thứ nhất', en: 'First number' }, 'span', 'wk-label'), aWheels.node]), signBox,
-      h('div.wk-group', null, [bi({ vi: 'Số thứ hai', en: 'Second number' }, 'span', 'wk-label'), bWheels.node])]));
+    /* the sign stands in front of the second number, so it stays with it when the row wraps on a phone */
+    cPane.appendChild(h('div.oc5-row', null, [h('div.wk-group', null, [bi({ vi: 'Số thứ nhất', en: 'First number' }, 'span', 'wk-label'), aWheels.node]),
+      h('div.wk-group', null, [bi({ vi: 'Số thứ hai', en: 'Second number' }, 'span', 'wk-label'), h('div.oc5-num', null, [signBox, bWheels.node])])]));
     var svgBox = h('div', { 'data-role': 'calc' });
     cPane.appendChild(svgBox);
     var stepBtn = h('button.wk-btn.oc5-big', { type: 'button', 'data-role': 'step', onclick: function () { go(1); } }, bi({ vi: 'Bước tiếp', en: 'Next step' }));

@@ -244,7 +244,7 @@
             prompt: q('Con có 10 thẻ 10 000. Gộp lại là số nào?', 'You have ten 10 000 cards. What number do they make together?'),
             options: [
               opt('100 000', 'Đúng rồi. 10 chục nghìn là một trăm nghìn, như 10 nghìn là 1 chục nghìn.', 'Yes. 10 ten thousands make one hundred thousand, just like 10 thousands make 1 ten thousand.', true),
-              opt('1 000 000', 'Con viết thừa một chữ số 0. Một trăm nghìn chỉ có 6 chữ số: 100 000.', 'One 0 too many. One hundred thousand has 6 digits: 100 000.'),
+              opt('90 000', 'Con đếm thiếu một thẻ. Mười thẻ 10 000 là 100 000, nhiều hơn 9 thẻ.', 'You counted one card short. Ten cards of 10 000 make 100 000, one more than 9 cards.'),
               opt('10 000', '10 000 chỉ là một thẻ thôi. Mười thẻ như vậy gộp lại lớn gấp 10 lần.', '10 000 is just one card. Ten of them make ten times as much.')
             ],
             explain: q('Mười thẻ của một hàng đổi được một thẻ của hàng liền trên.', 'Ten cards of one place trade for one card of the next place up.') } },
@@ -343,8 +343,8 @@
           { id: 'p-read', type: 'mcq', kind: 'explain',
             prompt: q('Số 15 024 đọc là gì?', 'How is 15 024 read in Vietnamese?'),
             options: [
-              { text: q(M.readVi(15024), 'fifteen thousand, zero hundreds, twenty-four'), correct: true, feedback: q('Đúng. Hàng trăm là 0 vẫn đọc “không trăm”, và 24 đọc là “hai mươi tư”.', 'Right. A 0 hundreds is still said, and 24 ends in “tu”.') },
-              { text: q('mười năm nghìn hai mươi bốn', 'fifteen thousand twenty-four (no hundreds said)'), feedback: q('Thiếu “không trăm”. Và 15 đọc là “mười lăm”, không phải “mười năm”.', '“Zero hundreds” is missing. And in Vietnamese 15 is “muoi lam”, not “muoi nam”.') },
+              { text: q(M.readVi(15024), 'fifteen thousand, zero hundreds, twenty-four'), correct: true, feedback: q('Đúng. Hàng trăm là 0 vẫn đọc “không trăm”, rồi mới đọc hai mươi tư.', 'Right. In Vietnamese a 0 in the hundreds is still said, then the twenty-four.') },
+              { text: q('mười lăm nghìn hai mươi tư', 'fifteen thousand twenty-four (no hundreds said)'), feedback: q('Thiếu “không trăm”. Sau “nghìn”, hàng trăm là 0 vẫn phải đọc.', '“Zero hundreds” is missing. After “thousand”, a 0 hundreds must still be said in Vietnamese.') },
               { text: q('mười lăm nghìn hai trăm linh tư', 'fifteen thousand two hundred four'), feedback: q('Đó là số 15 204. Chữ số 2 ở hàng chục, không phải hàng trăm.', 'That is 15 204. The 2 is in the tens, not the hundreds.') }
             ],
             explain: q('Đọc phần nghìn trước (mười lăm nghìn), rồi đọc ba chữ số còn lại, kể cả “không trăm”.', 'Read the thousands first, then the last three digits, even zero hundreds.') },
@@ -397,10 +397,10 @@
               { text: q('Sai, vì hai số bằng nhau', 'Wrong, the numbers are equal'), feedback: q('Cùng các chữ số nhưng xếp khác hàng, nên hai số khác nhau.', 'Same digits in different places make different numbers.') }
             ],
             variants: [
-              { prompt: q('Hà nói: “41 352 > 41 523 vì 3 chữ số cuối có số 2.” Con thấy sao?', 'Ha says: “41 352 > 41 523 because of the 2 at the end.” What do you think?'),
+              { prompt: q('Hà nói: “41 352 > 41 523 vì hàng chục 5 > 2.” Con thấy sao?', 'Ha says: “41 352 > 41 523 because in the tens 5 > 2.” What do you think?'),
                 options: [
                   { text: q('Sai, vì hàng trăm 3 < 5', 'Wrong: in the hundreds, 3 < 5'), correct: true, feedback: q('Đúng. Hàng chục nghìn, nghìn bằng nhau. Hàng trăm 3 < 5, nên 41 352 < 41 523.', 'Right. Ten thousands and thousands match. In the hundreds 3 < 5, so 41 352 < 41 523.') },
-                  { text: q('Đúng, vì 2 ở cuối', 'Right, because of the 2 at the end'), feedback: q('Chữ số cuối chỉ là hàng đơn vị. Phải so từ hàng bên trái trước.', 'The last digit is just the ones. Compare from the left first.') },
+                  { text: q('Đúng, vì hàng chục 5 > 2', 'Right, because in the tens 5 > 2'), feedback: q('Hàng trăm đứng trước hàng chục. Phải so hàng trăm trước, mà 3 < 5.', 'The hundreds come before the tens. Compare the hundreds first: 3 < 5.') },
                   { text: q('Sai, vì hai số bằng nhau', 'Wrong, the numbers are equal'), feedback: q('Cùng các chữ số nhưng xếp khác hàng, nên hai số khác nhau.', 'Same digits in different places make different numbers.') }
                 ],
                 explain: q('So cùng một hàng, từ trái sang phải. Hàng đầu tiên khác nhau quyết định.', 'Compare the same place, from the left. The first different place decides.') }

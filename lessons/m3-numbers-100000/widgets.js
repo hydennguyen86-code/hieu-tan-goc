@@ -22,7 +22,7 @@
   'use strict';
   var KL = root.KL;
 
-  var MAX = 100000, CAP = 10;
+  var MAX = 100000, CAP = 10, ROUND_MIN = 1000;   // the rounding buttons stop at 1 000: rounding 100 to 0 is right but strange in grade 3
   var PLACES = [
     { id: 'tenThousands', size: 10000, vi: 'chục nghìn', en: 'ten thousands', one: { vi: 'thẻ 10 000', en: '10 000 card' }, ink: '#be123c', fill: '#ffe4e6', block: '#fda4af' },
     { id: 'thousands', size: 1000, vi: 'nghìn', en: 'thousands', one: { vi: 'thẻ 1 000', en: '1 000 card' }, ink: '#6d28d9', fill: '#ede9fe', block: '#c4b5fd' },
@@ -428,6 +428,7 @@
       var r = kind === 'add' ? model.add(st.c, st.place, d) : kind === 'up' ? model.tradeUp(st.c, st.place) : model.tradeDown(st.c, st.place);
       st.last = { kind: kind, d: d, r: r, place: st.place };
       if (r.ok) st.c = r.c;
+      if (r.ok && kind === 'down') st.place = r.to;   // the place below now has 10 cards: taking one away is one press away
       if (r.ok && kind === 'up') {
         ctx.done('trade');
         if (r.to !== 'tenThousands' && st.c[r.to] >= CAP) st.place = r.to;   // the place above is full now: the next trade is one press away
@@ -476,16 +477,18 @@
         if (R === 'lowerNotEmpty') return { vi: 'Cột ' + qb.vi + ' còn thẻ. Con bớt hết thẻ ở cột ' + qb.vi + ' rồi mới đổi.', en: 'The ' + qb.en + ' column is not empty. Take those cards away first, then break.' };
         return { vi: 'Chưa làm được. Con thử nút khác nhé.', en: 'That does not work here. Try another button.' };
       }
+      /* a break always leaves 10 cards in the place below, so say what just happened before the "10 cards" advice (that advice would undo it) */
+      if (L && L.r.ok && L.kind === 'down') return { vi: 'Đổi xong! 1 ' + model.place(L.place).one.vi + ' thành 10 ' + model.place(L.r.to).one.vi + '. Số vẫn là ' + fmt(n) + '. Giờ con bớt ' + model.place(L.r.to).one.vi + ' được rồi.',
+        en: 'Done! One ' + model.place(L.place).one.en + ' became ten ' + model.place(L.r.to).one.en + 's. The number is still ' + fmt(n) + '. Now you can take a ' + model.place(L.r.to).one.en + ' away.' };
       if (n === MAX && tidy) return { vi: '10 chục nghìn là một trăm nghìn, viết là 100 000. Số này có 6 chữ số.', en: '10 ten thousands make one hundred thousand: 100 000. It has 6 digits.' };
       if (full) {
         var fa = PLACES[full.index - 1];
         if (L && L.r.ok && L.kind === 'up') return { vi: 'Đổi xong! Giờ cột ' + full.vi + ' lại đủ 10 thẻ. Bấm “Đổi 10 ' + full.one.vi + ' lấy 1 ' + fa.one.vi + '”.',
           en: 'Traded! Now the ' + full.en + ' column has 10 cards too. Press “Trade ten ' + full.one.en + 's for one ' + fa.one.en + '”.' };
-        return { vi: 'Cột ' + full.vi + ' có 10 thẻ, mà một phòng chỉ ghi một chữ số. Đổi 10 ' + full.one.vi + ' lấy 1 ' + fa.one.vi + '.',
-          en: 'The ' + full.en + ' column has 10 cards, but a room holds one digit. Trade ten ' + full.one.en + 's for one ' + fa.one.en + '.' };
+        return { vi: 'Cột ' + full.vi + ' có 10 thẻ, mà một phòng chỉ ghi một chữ số. Con bớt đi một thẻ, hoặc đổi 10 ' + full.one.vi + ' lấy 1 ' + fa.one.vi + '.',
+          en: 'The ' + full.en + ' column has 10 cards, but a room holds one digit. Take one away, or trade ten ' + full.one.en + 's for one ' + fa.one.en + '.' };
       }
       if (L && L.r.ok && L.kind === 'up') return { vi: 'Đổi xong! 10 ' + model.place(L.place).one.vi + ' thành 1 ' + model.place(L.r.to).one.vi + '. Số vẫn là ' + fmt(n) + '.', en: 'Traded! Ten ' + model.place(L.place).one.en + 's became one ' + model.place(L.r.to).one.en + '. The number is still ' + fmt(n) + '.' };
-      if (L && L.r.ok && L.kind === 'down') return { vi: 'Đổi xong! 1 ' + model.place(L.place).one.vi + ' thành 10 ' + model.place(L.r.to).one.vi + '. Số vẫn là ' + fmt(n) + '.', en: 'Done! One ' + model.place(L.place).one.en + ' became ten ' + model.place(L.r.to).one.en + 's. The number is still ' + fmt(n) + '.' };
       var zero = PLACES.filter(function (q) { return n >= q.size * 10 && st.c[q.id] === 0 && q.id !== 'tenThousands'; })[0];
       if (n >= 10000 && zero) return { vi: 'Hàng ' + zero.vi + ' không có thẻ nào, nên phòng ' + fmt(zero.size) + ' ghi 0.', en: 'There are no ' + zero.en + ', so the ' + fmt(zero.size) + ' room shows 0.' };
       if (n === 0) return { vi: 'Con chạm vào một cột để chọn hàng, rồi bấm “Thêm 1”.', en: 'Tap a column to choose a place, then press “Add 1”.' };
@@ -546,7 +549,7 @@
     var steps = h('div.nb5-row.nb5-steps', { 'data-role': 'steps' });
     [-10000, -1000, -100, 100, 1000, 10000].forEach(function (d) {
       steps.appendChild(h('button.wk-btn', { type: 'button', 'data-value': String(d), onclick: function () {
-        st.n = Math.max(0, Math.min(MAX, st.n + d)); st.rounded = false; drawRound();
+        st.n = Math.max(ROUND_MIN, Math.min(MAX, st.n + d)); st.rounded = false; drawRound();
       } }, h('span', { text: (d > 0 ? '+' : '−') + fmt(Math.abs(d)) })));
     });
     var roundBtn = h('button.wk-btn', { type: 'button', 'data-role': 'round', onclick: function () {

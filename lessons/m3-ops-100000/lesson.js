@@ -71,7 +71,7 @@
 
   /* ---------- chain 4: choosing the operation from a bar diagram ---------- */
   function barCard(id, o) { return card(M.barSvg(M.story(id), o), 220); }
-  var picBarJoin = barCard('join'), picBarTake = barCard('take'), picBarMore = barCard('more'), picBarPart = barCard('part'), picBarTricky = barCard('tricky');
+  var picBarJoin = barCard('join'), picBarTake = barCard('take'), picBarMore = barCard('more'), picBarPart = barCard('part'), picBarMissing = barCard('missing'), picBarTricky = barCard('tricky');
 
   /* ---------- summary map ---------- */
   var figMap = (function () {
@@ -194,7 +194,7 @@
               { text: q('Đúng, Nam cộng ra 93 545', 'Right: Nam gets 93 545'), feedback: q('Thêm 4 120 mà tổng tăng hơn 40 000 sao? Nam viết lệch nên 4 120 thành 41 200.', 'Adding 4 120 makes it grow by over 40 000? The shift turned 4 120 into 41 200.') },
               { text: q('Sai, phải viết số bé ở trên', 'Wrong: the smaller number goes on top'), feedback: q('Số nào ở trên cũng được. Nam sai vì viết 4 120 lệch sang trái.', 'Either number can go on top. The mistake is that 4 120 moved left.') }
             ],
-            explain: q('Số có bốn chữ số đặt dưới số có năm chữ số thì thẳng hàng đơn vị, nên lùi vào một cột bên trái.', 'A four-digit number under a five-digit one lines up at the ones, so it starts one column in.') } },
+            explain: q('Số có bốn chữ số đặt dưới số có năm chữ số thì thẳng hàng đơn vị, nên bắt đầu lùi sang phải một cột.', 'A four-digit number under a five-digit one lines up at the ones, so it starts one column to the right.') } },
           { type: 'chain', title: q('Trừ qua chữ số 0: 50 000 − 18 735', 'Subtracting across zeros: 50 000 − 18 735'), items: [
             { svg: picSubOnes, alt: q('Hàng đơn vị: 0 không trừ được 5, lấy 10 − 5 = 5. Số 1 đỏ cạnh số 0, số +1 đỏ dưới hàng chục.', 'Ones: 0 is less than 5, so 10 − 5 = 5. A red 1 by the 0, a red +1 under the tens.'),
               text: q('0 không trừ được 5, lấy 10 − 5 = 5, nhớ 1.', '0 is less than 5: take 10 − 5 = 5, carry 1.') },
@@ -209,7 +209,7 @@
           { type: 'check', question: { id: 'c-zero', type: 'mcq',
             prompt: q('80 000 − 34 672 = ?', '80 000 − 34 672 = ?'),
             options: [
-              opt('45 328', 'Đúng! Bốn hàng đầu đều lấy 10 trừ rồi nhớ 1. Thử lại: 45 328 + 34 672 = 80 000.', 'Yes! The first four places each take 10 and carry 1. Check: 45 328 + 34 672 = 80 000.', true),
+              opt('45 328', 'Đúng! Bốn hàng bên phải (từ đơn vị đến nghìn) đều lấy 10 trừ rồi nhớ 1. Thử lại: 45 328 + 34 672 = 80 000.', 'Yes! The four places on the right (ones to thousands) each take 10 and carry 1. Check: 45 328 + 34 672 = 80 000.', true),
               opt('54 672', 'Con lấy chữ số dưới trừ số 0 ở trên. 0 không trừ được 2 thì lấy 10 − 2 = 8, nhớ 1.', 'You took the top 0 from the bottom digit. 0 minus 2 does not work: take 10 − 2 = 8, carry 1.'),
               opt('56 438', 'Con có lấy 10 trừ nhưng quên nhớ 1 sang hàng bên trái. Hàng chục phải là 10 − 8.', 'You took 10 each time but never carried 1 on. The tens should be 10 − 8.')
             ],
@@ -228,7 +228,9 @@
             { svg: picBarTake, alt: q('Cả đoạn 48 000. Phần đã bán 15 000 bị gạch. Phần còn lại có dấu hỏi.', 'The whole bar is 48 000. The sold part, 15 000, is crossed out. The part left has a question mark.'),
               text: q('Bớt đi, tìm phần còn lại thì làm phép trừ.', 'Taking away, finding what is left: subtract.') },
             { svg: picBarPart, alt: q('Cả đoạn 60 000 gồm ngày đầu 35 000 và ngày sau có dấu hỏi.', 'The whole bar 60 000 is day 1, 35 000, and day 2 with a question mark.'),
-              text: q('Biết cả đoạn và một phần, tìm phần kia: phép trừ.', 'Know the whole and one part, find the other: subtract.') }
+              text: q('Biết cả đoạn và một phần, tìm phần kia: phép trừ.', 'Know the whole and one part, find the other: subtract.') },
+            { svg: picBarMissing, alt: q('Cả đoạn 30 000 gồm phần nhập thêm 12 400 và phần lúc đầu có dấu hỏi.', 'The whole bar 30 000 is the 12 400 that arrived and the part at first, with a question mark.'),
+              text: q('? + 12 400 = 30 000: lấy 30 000 − 12 400.', '? + 12 400 = 30 000: work out 30 000 − 12 400.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Thấy chữ ‘nhiều hơn’ là làm phép cộng.”** Sai. Tổ A trồng 30 000 cây, nhiều hơn tổ B 8 000 cây. Vậy tổ B ít hơn: 30 000 − 8 000.', '**“‘More than’ always means add.”** No. Team A plants 30 000 trees, 8 000 more than team B. So team B has fewer: 30 000 − 8 000.') },
           { type: 'check', question: { id: 'c-story', type: 'mcq',
@@ -301,14 +303,14 @@
             options: [
               { text: q('Hà lấy 6 − 0 thay cho 10 − 6', 'Ha did 6 − 0 instead of 10 − 6'), correct: true, feedback: q('Đúng! Ở trên là 0 thì phải lấy 10 − 6 = 4, nhớ 1. Kết quả đúng là 24 340.', 'Yes! With 0 on top, take 10 − 6 = 4 and carry 1. The right answer is 24 340.') },
               { text: q('Hà đặt tính lệch hàng', 'Ha did not line up the places'), feedback: q('Hai số đều có năm chữ số nên thẳng cột rồi. Lỗi ở chỗ gặp số 0 ở trên.', 'Both numbers have five digits, so they line up. The mistake is with the 0 on top.') },
-              { text: q('Hà quên viết số 0 ở cuối', 'Ha forgot the 0 at the end'), feedback: q('Hà có viết số 0 ở hàng đơn vị. Con xem hàng chục: 0 − 6 thì Hà đã làm gì?', 'Ha did write the 0 in the ones. Look at the tens: 0 − 6, what did Ha do?') }
+              { text: q('Hà lấy 10 trừ nhưng quên nhớ 1', 'Ha took 10 but forgot to carry 1'), feedback: q('Nếu chỉ quên nhớ thì hàng chục phải là 10 − 6 = 4. Hà lại viết 6, tức là đã lấy 6 − 0.', 'If Ha had only forgotten the carry, the tens would be 10 − 6 = 4. Ha wrote 6, so Ha did 6 − 0.') }
             ],
             variants: [
               { prompt: q('Tú tính 70 400 − 28 150 = 52 350. Tú sai ở đâu?', 'Tu works out 70 400 − 28 150 = 52 350. What went wrong?'),
                 options: [
                   { text: q('Tú lấy 10 trừ nhưng quên nhớ 1', 'Tu took 10 but forgot to carry 1'), correct: true, feedback: q('Đúng! Sau 10 − 5 phải nhớ 1, nên hàng trăm là 4 − (1 + 1) = 2. Kết quả đúng là 42 250.', 'Yes! After 10 − 5, carry 1, so the hundreds are 4 − 2 = 2. The right answer is 42 250.') },
                   { text: q('Tú đặt tính lệch hàng', 'Tu did not line up the places'), feedback: q('Hai số đều có năm chữ số nên thẳng cột rồi. Lỗi ở chỗ số nhớ.', 'Both numbers have five digits, so they line up. The mistake is the carry.') },
-                  { text: q('Tú quên viết số 0 ở cuối', 'Tu forgot the 0 at the end'), feedback: q('Tú có viết số 0 ở hàng đơn vị. Con xem số nhớ sau hàng chục.', 'Tu did write the 0 in the ones. Look at the carry after the tens.') }
+                  { text: q('Tú lấy số lớn trừ số bé', 'Tu took the smaller digit from the bigger'), feedback: q('Nếu vậy thì hàng nghìn là 8 − 0 = 8. Tú viết 2, tức là có lấy 10 − 8 nhưng quên nhớ 1.', 'Then the thousands would be 8 − 0 = 8. Tu wrote 2, so Tu did take 10 − 8 but forgot to carry 1.') }
                 ],
                 explain: q('Mỗi lần lấy 10 trừ thì phải nhớ 1 cộng vào chữ số dưới của hàng bên trái.', 'Every time you take 10, carry 1 onto the next digit below.') }
             ],
@@ -367,10 +369,10 @@
             items: [
               { text: q('Có 12 000 quyển sách, mua thêm 3 000 quyển. Có tất cả bao nhiêu?', 'There are 12 000 books; 3 000 more are bought. How many in all?'), bucket: 'add', feedback: q('Mua thêm, hỏi tất cả: gộp hai phần, làm phép cộng.', 'More bought, asking for all: join the parts, add.') },
               { text: q('Có 12 000 quyển sách, cho đi 3 000 quyển. Còn lại bao nhiêu?', 'There are 12 000 books; 3 000 are given away. How many are left?'), bucket: 'sub', feedback: q('Cho đi, hỏi còn lại: bớt đi, làm phép trừ.', 'Given away, asking what is left: subtract.') },
-              { text: q('Tổ A trồng 5 000 cây, tổ B trồng nhiều hơn tổ A 1 200 cây. Tổ B?', 'Team A plants 5 000 trees, team B plants 1 200 more than A. Team B?'), bucket: 'add', feedback: q('Tổ B nhiều hơn, hỏi tổ B: số lớn hơn, làm phép cộng.', 'Team B has more and we want team B: the bigger number, add.') },
-              { text: q('Tổ A trồng 5 000 cây, tổ B trồng ít hơn tổ A 1 200 cây. Tổ B?', 'Team A plants 5 000 trees, team B plants 1 200 fewer. Team B?'), bucket: 'sub', feedback: q('Tổ B ít hơn: số bé hơn, làm phép trừ.', 'Team B has fewer: the smaller number, subtract.') },
-              { text: q('Hai ngày bán 30 000 kg, ngày đầu bán 14 000 kg. Ngày sau?', 'Two days sell 30 000 kg; day 1 sells 14 000 kg. Day 2?'), bucket: 'sub', feedback: q('Biết cả hai ngày và một ngày, tìm ngày kia: phép trừ.', 'Know both days and one day, find the other: subtract.') },
-              { text: q('Tổ A trồng 5 000 cây, nhiều hơn tổ B 1 200 cây. Tổ B?', 'Team A plants 5 000 trees, 1 200 more than team B. Team B?'), bucket: 'sub', feedback: q('Có chữ “nhiều hơn” nhưng người nhiều hơn là tổ A. Tổ B ít hơn: phép trừ.', 'It says “more”, but team A is the one with more. Team B has fewer: subtract.') }
+              { text: q('Tổ A trồng 5 000 cây, tổ B trồng nhiều hơn tổ A 1 200 cây. Tổ B trồng bao nhiêu cây?', 'Team A plants 5 000 trees, team B plants 1 200 more than A. Team B?'), bucket: 'add', feedback: q('Tổ B nhiều hơn, hỏi tổ B: số lớn hơn, làm phép cộng.', 'Team B has more and we want team B: the bigger number, add.') },
+              { text: q('Tổ A trồng 5 000 cây, tổ B trồng ít hơn tổ A 1 200 cây. Tổ B trồng bao nhiêu cây?', 'Team A plants 5 000 trees, team B plants 1 200 fewer. Team B?'), bucket: 'sub', feedback: q('Tổ B ít hơn: số bé hơn, làm phép trừ.', 'Team B has fewer: the smaller number, subtract.') },
+              { text: q('Hai ngày bán 30 000 kg, ngày đầu bán 14 000 kg. Ngày sau bán bao nhiêu?', 'Two days sell 30 000 kg; day 1 sells 14 000 kg. Day 2?'), bucket: 'sub', feedback: q('Biết cả hai ngày và một ngày, tìm ngày kia: phép trừ.', 'Know both days and one day, find the other: subtract.') },
+              { text: q('Tổ A trồng 5 000 cây, nhiều hơn tổ B 1 200 cây. Tổ B trồng bao nhiêu cây?', 'Team A plants 5 000 trees, 1 200 more than team B. Team B?'), bucket: 'sub', feedback: q('Có chữ “nhiều hơn” nhưng người nhiều hơn là tổ A. Tổ B ít hơn: phép trừ.', 'It says “more”, but team A is the one with more. Team B has fewer: subtract.') }
             ],
             explain: q('Tìm cả đoạn hay số lớn hơn thì cộng. Tìm một phần hay số bé hơn thì trừ.', 'Finding a whole or the bigger number: add. Finding a part or the smaller number: subtract.') }
         ]
@@ -415,6 +417,18 @@
             wrongFeedback: q('Bài toán hai bước: tìm tuần 2 trước, rồi cộng cả hai tuần.', 'Two steps: find week 2 first, then add both weeks.'),
             explain: q('Tuần 2: 23 500 − 4 800 = 18 700 (kg). Cả hai tuần: 23 500 + 18 700 = 42 200 (kg).', 'Week 2: 23 500 − 4 800 = 18 700 kg. Both weeks: 23 500 + 18 700 = 42 200 kg.') },
 
+          { id: 'a-missing', type: 'numeric', kind: 'real-world',
+            prompt: q('Kho có một số bao gạo. Nhập thêm 12 400 bao thì kho có 30 000 bao. Lúc đầu kho có bao nhiêu bao?', 'A store has some sacks of rice. After 12 400 more arrive it has 30 000. How many sacks were there at first?'),
+            answer: 17600, tolerance: 0,
+            unit: q('bao', 'sacks'),
+            commonErrors: [
+              { value: 42400, feedback: q('Con cộng 30 000 với 12 400. Nhưng 30 000 đã là số bao sau khi nhập thêm, nên phải trừ đi phần nhập thêm.', 'You added. 30 000 is already the total after the new sacks came, so take the new sacks away.') },
+              { value: M.subReversed(30000, 12400), feedback: q('Con lấy chữ số dưới trừ số 0 ở trên. 0 không trừ được 4 thì lấy 10 − 4 = 6, nhớ 1.', 'You took the top 0 from the bottom digit. 0 minus 4 does not work: take 10 − 4 = 6, carry 1.') },
+              { value: M.subNoCarry(30000, 12400), feedback: q('Con lấy 10 trừ nhưng quên nhớ 1 sang hàng bên trái.', 'You took 10 but never carried 1 to the left.') }
+            ],
+            wrongFeedback: q('Lúc đầu + 12 400 = 30 000. Muốn tìm số hạng chưa biết, lấy tổng trừ số hạng kia.', 'At first + 12 400 = 30 000. To find a missing addend, take the other addend from the total.'),
+            explain: q('? + 12 400 = 30 000, nên lúc đầu có 30 000 − 12 400 = 17 600 (bao). Thử lại: 17 600 + 12 400 = 30 000.', '? + 12 400 = 30 000, so at first there were 30 000 − 12 400 = 17 600 sacks. Check: 17 600 + 12 400 = 30 000.') },
+
           { id: 'a-check', type: 'mcq', kind: 'real-world',
             prompt: q('Mẹ tính 52 380 − 17 640 = 34 740. Con thử lại thế nào?', 'Mum works out 52 380 − 17 640 = 34 740. How do you check it?'),
             options: [
@@ -441,6 +455,9 @@
             back: q('Thẳng hàng đơn vị: số 0 của 4 120 nằm dưới số 5. Tổng là 56 465.', 'Line up the ones: the 0 of 4 120 goes under the 5. The sum is 56 465.') },
           { id: 'check-sub', front: q('Thử lại phép trừ 50 000 − 18 735 = 31 265 thế nào?', 'How do you check 50 000 − 18 735 = 31 265?'),
             back: q('Cộng hiệu với số trừ: 31 265 + 18 735 = 50 000, bằng số bị trừ là đúng.', 'Add the difference and the number taken away: 31 265 + 18 735 = 50 000. Right!') },
+          { id: 'missing-addend', front: q('? + 12 400 = 30 000. Tìm dấu ? thế nào?', '? + 12 400 = 30 000. How do you find the question mark?'),
+            back: q('Lấy tổng trừ số hạng đã biết: 30 000 − 12 400 = 17 600.', 'Take the known addend from the total: 30 000 − 12 400 = 17 600.'),
+            figure: { svg: picBarMissing, alt: q('Cả đoạn 30 000, phần đã biết 12 400, phần còn lại có dấu hỏi.', 'The whole bar 30 000, the known part 12 400, the other part a question mark.') } },
           { id: 'pick-op', front: q('“Tổ A nhiều hơn tổ B 8 000 cây.” Tìm tổ B thì cộng hay trừ?', '“Team A has 8 000 more trees than team B.” To find team B, add or subtract?'),
             back: q('Trừ. Tổ A nhiều hơn nên tổ B ít hơn. Vẽ sơ đồ sẽ thấy đoạn tổ B ngắn hơn.', 'Subtract. Team A has more, so team B has fewer. A bar diagram shows team B is shorter.'),
             figure: { svg: picBarTricky, alt: q('Đoạn tổ B ngắn hơn đoạn tổ A 8 000.', 'Team B\'s bar is 8 000 shorter than team A\'s.') } }
