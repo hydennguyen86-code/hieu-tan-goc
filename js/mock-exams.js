@@ -23,7 +23,9 @@
     old: { mcq: [20, 25], written: [2, 3], options: [3, 5], minutes: 45 }      // lớp 6–9
   };
   /* Đề đã soạn (exams/<tên>.js). app.js và tests/helpers.js nạp đúng danh sách này. */
-  var FILES = ['toan3-t1', 'tnxh3-t1', 'toan7-t1', 'khtn7-t1', 'toan3-t2', 'tnxh3-t2', 'toan7-t2', 'khtn7-t2'];
+  var FILES = ['toan3-t1', 'tnxh3-t1', 'toan7-t1', 'khtn7-t1', 'toan3-t2', 'tnxh3-t2', 'toan7-t2', 'khtn7-t2',
+    'toan3-t3', 'tnxh3-t3', 'toan7-t3', 'khtn7-t3', 'toan3-t4', 'tnxh3-t4', 'toan7-t4', 'khtn7-t4',
+    'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5'];
 
   /* Lịch chia chương theo tháng: theo thứ tự SGK Kết nối tri thức, gần đều số bài mỗi tháng (tháng 1 nhẹ hơn vì học kỳ 2
    * thường bắt đầu giữa tháng 1). Trường dạy nhanh hoặc chậm hơn thì sửa ở đây và ở docs/THI-THU-HK2.md. */
@@ -65,7 +67,8 @@
   function round(v, digits) { var f = Math.pow(10, digits); return Math.round(v * f + 1e-9) / f; }
   function nodeId(id) { return 'exam:' + id; }
 
-  /** Every question of an exam in order: { key, lesson, question, group }. Borrowed items { lesson, ref } point at a lesson's mcq. */
+  /** Every question of an exam in order: { key, lesson, question, group, review }. Borrowed items { lesson, ref } point at a lesson's mcq.
+   *  review: the lesson to open after grading ("Xem lại bài"): the borrowed question's lesson, or an own question's optional `review` id. */
   function items(exam) {
     var out = [];
     (exam.groups || []).forEach(function (g, gi) {
@@ -73,8 +76,8 @@
         if (it && it.ref) {
           var l = KL.lessons && KL.lessons[it.lesson], s = l && l.steps;
           var q = s ? [].concat(s.practice.questions, s.apply.questions).filter(function (x) { return x.id === it.ref; })[0] : null;
-          out.push({ key: it.lesson + '/' + it.ref, lesson: it.lesson, question: q || null, group: gi, ref: it.ref });
-        } else out.push({ key: it && it.id, lesson: null, question: it, group: gi });
+          out.push({ key: it.lesson + '/' + it.ref, lesson: it.lesson, question: q || null, group: gi, ref: it.ref, review: it.lesson });
+        } else out.push({ key: it && it.id, lesson: null, question: it, group: gi, review: (it && it.review) || null });
       });
     });
     return out;
@@ -285,6 +288,10 @@
         if (typeof q.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(q.id)) err(p + '.id', 'must be a kebab-case string');
         else { if (keys[q.id]) err(p + '.id', 'duplicate id "' + q.id + '"'); keys[q.id] = true; }
         if (q.type !== 'mcq') err(p + '.type', 'mock exam questions are mcq');
+        if (q.review !== undefined) {   // optional link "Xem lại bài" to the lesson that teaches this question
+          if (typeof q.review !== 'string' || (KL.nodes && !KL.nodes[q.review])) err(p + '.review', 'unknown lesson "' + q.review + '"');
+          else if (KL.nodes && KL.nodes[q.review].grade !== exam.grade) err(p + '.review', 'lesson ' + q.review + ' is not grade ' + exam.grade);
+        }
         bi(q.prompt, p + '.prompt');
         bi(q.explain, p + '.explain');
         if (q.figure !== undefined) { figure(q.figure, p + '.figure'); withFig++; }

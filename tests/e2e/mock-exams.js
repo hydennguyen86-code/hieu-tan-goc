@@ -1,9 +1,10 @@
 /* Thi thử học kỳ 2 trong app thật (file://). Hai hồ sơ GIẢ (lớp 3 và lớp 7) được tạo qua form; không dùng dữ liệu thật.
- *  1. Trang môn học: đề tháng 1 và tháng 2 bị khóa khi chưa tới tháng (hôm nay là 12/2026), tháng 3–5 "đang soạn".
+ *  1. Trang môn học: đề cả 5 tháng đều đã có và bị khóa khi chưa tới tháng (hôm nay là 12/2026), không còn tháng "đang soạn".
  *  2. "Đi tới" 15/1/2027 (đồng hồ của app được dời, thời gian vẫn chạy): đề mở, bé bấm Bắt đầu, làm hết đề
  *     (cố ý sai 2 câu), nộp, thấy điểm thang 10; câu sai vào "Lỗi hay sai"; Huy chương Vàng tăng.
  *  3. Lớp 7: một đề làm quá 45 phút -> kết quả ghi "quá giờ"; tự chấm phần tự luận làm điểm thay đổi.
- *  4. Tháng 2 vẫn khóa vào 15/1; bố mẹ bật "Mở sớm" thì đề tháng 2 mở, bé làm hết hai đề tháng 2 và thấy điểm.
+ *  4. Tháng 2–5 vẫn khóa vào 15/1; bố mẹ bật "Mở sớm" thì các đề mở, bé làm hết đề tháng 2, 3, 4, 5 của cả hai môn và thấy điểm;
+ *     câu có bài học liên quan hiện link "Xem lại bài", bấm vào thì mở đúng bài.
  *  Desktop 1280×800 và điện thoại 390×844: không lỗi console, không cuộn ngang.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/mock-exams.js
  * Ảnh chụp: $SHOTS (mặc định docs/screenshots, không đưa vào git).
@@ -80,6 +81,9 @@ async function takeExam(page, viewport, examId, opts) {
   check(score.split('\n')[0].trim() === String(expected).replace('.', ',') + '/10', examId + ': score ' + JSON.stringify(score) + ' expected ' + expected);
   check(await page.locator('.mock-wrong').count() === 2, examId + ': two wrong questions are marked');
   check(await page.locator('.semester-feedback:visible').count() >= n, examId + ': every question shows its solution');
+  // "Xem lại bài": every question linked to a lesson (own `review` or borrowed) shows a link to it after grading
+  const links = await page.evaluate((id) => window.KL.mockExams.items(window.KL.mockExams.get(id)).filter((it) => it.review && window.KL.nodes[it.review]).length, examId);
+  check(await page.locator('form [data-act="review-lesson"]').count() === links, examId + ': ' + links + ' review-the-lesson links');
   const over = await page.locator('[data-role="mock-overtime"]').count();
   check(over === (opts.overtime ? 1 : 0), examId + ': over-time tag ' + over);
   const goldAfter = await page.evaluate(() => window.KL.quickGold.today(window.KL.store.active()));
@@ -103,8 +107,9 @@ async function takeExam(page, viewport, examId, opts) {
 (async () => {
   for (const viewport of ['desktop', 'phone']) {
     const shots = true;
-    for (const kid of [{ name: 'Be Thu Lop 3', grade: 3, exams: [['toan3', 'toan3-t1'], ['tnxh3', 'tnxh3-t1']], feb: [['toan3', 'toan3-t2'], ['tnxh3', 'tnxh3-t2']] },
-                       { name: 'Be Thu Lop 7', grade: 7, exams: [['toan7', 'toan7-t1'], ['khtn7', 'khtn7-t1']], feb: [['toan7', 'toan7-t2'], ['khtn7', 'khtn7-t2']] }]) {
+    for (const kid of [{ name: 'Be Thu Lop 3', grade: 3, courses: ['toan3', 'tnxh3'] }, { name: 'Be Thu Lop 7', grade: 7, courses: ['toan7', 'khtn7'] }]) {
+      kid.exams = kid.courses.map((c) => [c, c + '-t1']);
+      kid.later = [2, 3, 4, 5].flatMap((m) => kid.courses.map((c) => [c, c + '-t' + m, m]));   // opened early by the parent
       const { browser, page, errors } = await L.open({ viewport });
       await newLearner(page, kid.name, kid.grade);
       // 1. December 2026: January test locked, later months planned
@@ -113,14 +118,14 @@ async function takeExam(page, viewport, examId, opts) {
       await page.waitForSelector('[data-view="mock-list"]');
       check(await page.locator('[data-mock-month="1"][data-mock-status="locked"]').count() === 1, 'January is locked in December');
       check(/Mở từ ngày 1\/1\/2027/.test(await page.locator('[data-mock-month="1"]').innerText()), 'locked row tells the opening date');
-      check(await page.locator('.mock-row-planned').count() === 3, 'months 3–5 still being written');
-      check(await page.locator('[data-mock-month="2"][data-mock-status="locked"]').count() === 1, 'February is locked in December');
+      check(await page.locator('.mock-row-planned').count() === 0, 'every month has its test written');
+      for (const m of [2, 3, 4, 5]) check(await page.locator('[data-mock-month="' + m + '"][data-mock-status="locked"]').count() === 1, 'month ' + m + ' is locked in December');
       if (shots) await L.shot(page, 'mock-subject-locked-' + kid.grade + '-' + viewport);
       // 2. January 15th 2027: open, take both tests of this grade
       await travel(page, JAN15);
       await page.waitForSelector('[data-mock-month="1"][data-mock-status="new"]');
       if (shots) await L.shot(page, 'mock-subject-open-' + kid.grade + '-' + viewport);
-      check(await page.locator('[data-mock-month="2"][data-mock-status="locked"]').count() === 1, 'February is still locked on January 15th');
+      for (const m of [2, 3, 4, 5]) check(await page.locator('[data-mock-month="' + m + '"][data-mock-status="locked"]').count() === 1, 'month ' + m + ' is still locked on January 15th');
       for (const [c, id] of kid.exams) {
         const n = await takeExam(page, viewport, id, { shots, overtime: id === 'khtn7-t1' ? 46 : 0 });
         console.log(viewport + ' ' + kid.name + ' ' + id + ': ' + n + ' questions answered, score shown');
@@ -148,16 +153,24 @@ async function takeExam(page, viewport, examId, opts) {
       const kidId = await page.evaluate(() => { const st = window.KL.store, me = st.active(); return Object.keys(st.state.profiles).find((k) => st.state.profiles[k] === me); });
       await page.locator('.parent-profile[data-profile="' + kidId + '"] [data-act="mock-early"]').check();
       check(await page.evaluate(() => { const p = window.KL.store.active(); return !!(p.mock && p.mock.early === true); }), 'early switch is saved for this learner');
-      // 5. "Mở sớm" is on: the February tests open before February 1st; take both and see the score
-      for (const [c, id] of kid.feb) {
+      // 5. "Mở sớm" is on: the tests of February to May open before their month; take them all and see the score
+      for (const [c, id, m] of kid.later) {
         await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + c);
-        await page.waitForSelector('[data-mock-month="2"][data-mock-status="new"]');
-        if (shots && c === kid.feb[0][0]) await L.shot(page, 'mock-subject-early-' + kid.grade + '-' + viewport);
-        const n = await takeExam(page, viewport, id, { shots });
+        await page.waitForSelector('[data-mock-month="' + m + '"][data-mock-status="new"]');
+        if (shots && m === 2 && c === kid.courses[0]) await L.shot(page, 'mock-subject-early-' + kid.grade + '-' + viewport);
+        const n = await takeExam(page, viewport, id, { shots: shots && m >= 3 });
         console.log(viewport + ' ' + kid.name + ' ' + id + ' (opened early): ' + n + ' questions answered, score shown');
         await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + c);
-        await page.waitForSelector('[data-mock-month="2"][data-mock-status="done"] [data-mock-best]');
+        await page.waitForSelector('[data-mock-month="' + m + '"][data-mock-status="done"] [data-mock-best]');
       }
+      if (shots) await L.shot(page, 'mock-subject-all-done-' + kid.grade + '-' + viewport);
+      // a review link opens its lesson
+      await page.goto(page.url().replace(/#.*$/, '') + '#/mock/' + kid.courses[0] + '-t3/1');
+      const link = page.locator('form [data-act="review-lesson"]').first();
+      const target = await link.getAttribute('data-lesson');
+      await link.click();
+      await page.waitForFunction((id) => location.hash.indexOf('#/lesson/' + id) === 0, target);
+      console.log(viewport + ' ' + kid.name + ': review link opens #/lesson/' + target);
       check(errors.length === 0, 'console errors: ' + errors.join(' | '));
       await browser.close();
     }

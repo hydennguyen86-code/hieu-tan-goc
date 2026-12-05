@@ -45,20 +45,19 @@ function allRight(M, exam) {
   return picks;
 }
 
-test('the January and February exams are registered, valid, and listed by month for their course', () => {
+test('the exams for all five months are registered, valid, and listed by month for their course', () => {
   const { M } = setup();
   ['toan3', 'tnxh3', 'toan7', 'khtn7'].forEach((course) => {
     const rows = M.forCourse(course);
     same(rows.map((r) => r.month), [1, 2, 3, 4, 5]);
     assert.ok(rows.every((r) => r.scope && r.scope.vi && r.scope.en), 'every month has a planned scope');
-    [1, 2].forEach((month) => {
+    [1, 2, 3, 4, 5].forEach((month) => {
       const exam = M.get(course + '-t' + month);
       assert.ok(exam, course + '-t' + month);
       same(M.validate(exam), [], exam.id);
       assert.equal(exam.month, month);
       assert.equal(rows[month - 1].exam, exam);
     });
-    assert.ok(rows.slice(2).every((r) => r.exam === null), 'months 3–5 are not written yet');
   });
   same(Object.keys(M.PLAN).sort(), ['khtn7', 'tnxh3', 'toan3', 'toan7']);
 });
@@ -284,10 +283,25 @@ test('validate: broken exams are reported', () => {
     ['borrowed question that does not exist', () => { const e = young(15); e.groups[0].items[0] = { lesson: 'm3-clock', ref: 'no-such-question' }; return e; }, /has no practice\/apply question/],
     ['borrowed question that is not mcq', () => { const e = young(15); e.groups[0].items[0] = { lesson: 'm3-clock', ref: 'p-order' }; return e; }, /must be mcq/],
     ['written points leave too little for multiple choice', () => { const e = old(20, 2); e.written[0].points = 5; return e; }, /written points/],
-    ['two options read the same', () => { const e = young(15); e.groups[0].items[0].options[1].text = bi('Một', 'One again'); return e; }, /two options read the same/]
+    ['two options read the same', () => { const e = young(15); e.groups[0].items[0].options[1].text = bi('Một', 'One again'); return e; }, /two options read the same/],
+    ['review link to an unknown lesson', () => { const e = young(15); e.groups[0].items[0].review = 'no-such-lesson'; return e; }, /review: unknown lesson "no-such-lesson"/],
+    ['review link to a lesson of another grade', () => { const e = young(15); e.groups[0].items[0].review = 'm7-probability'; return e; }, /lesson m7-probability is not grade 3/]
   ];
   cases.forEach(([label, make, re]) => {
     const errs = M.validate(make());
     assert.ok(errs.some((x) => re.test(x)), label + ': ' + JSON.stringify(errs));
   });
+});
+
+test('review links: own questions point at their lesson, borrowed ones at the lesson they come from', () => {
+  const { M } = setup();
+  const e = young(15);
+  e.groups[0].items[0].review = 'm3-numbers-10000';
+  e.groups[0].items[1] = { lesson: 'm3-clock', ref: 'p-read' };
+  same(M.validate(e), []);
+  const list = M.items(e);
+  assert.equal(list[0].review, 'm3-numbers-10000');
+  assert.equal(list[0].lesson, null, 'a review link does not move the question into the lesson (mistakes and gold stay with the test)');
+  assert.equal(list[1].review, 'm3-clock');
+  assert.equal(list[2].review, null);
 });
