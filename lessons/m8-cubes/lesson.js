@@ -114,8 +114,10 @@
     F(92, 62, '(−b)¹ = ', INK, 26) + F(172, 62, '−b', RED, 28, 'start') +
     F(92, 116, '(−b)² = ', INK, 26) + F(172, 116, '+b²', GREEN, 28, 'start') +
     F(92, 170, '(−b)³ = ', INK, 26) + F(172, 170, '−b³', RED, 28, 'start') +
-    T(310, 72, 'mũ lẻ: dấu −', 'odd power: minus', { size: 19, weight: 800, fill: RED }) +
-    T(310, 150, 'mũ chẵn: dấu +', 'even power: plus', { size: 19, weight: 800, fill: GREEN }), 220);
+    /* one label beside each row: odd powers (rows 1 and 3) minus, even power (row 2) plus */
+    T(316, 56, 'mũ lẻ: dấu −', 'odd: minus', { size: 19, weight: 800, fill: RED }) +
+    T(316, 110, 'mũ chẵn: dấu +', 'even: plus', { size: 19, weight: 800, fill: GREEN }) +
+    T(316, 164, 'mũ lẻ: dấu −', 'odd: minus', { size: 19, weight: 800, fill: RED }), 220);
   var picMinusNum = (function () {
     var sc = scene([{ k: 'a3', x: 0, y: 0, z: 0, w: 2, d: 2, h: 2, grid: true }], { x: 26, y: 40, w: 120, h: 120 });
     return card(sc.svg + F(86, 192, '2³ = 8', BLUE, 22) +
@@ -256,7 +258,7 @@
 
   KL.registerLesson({
     id: 'm8-cubes',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: { vi: 'Cắt khối lập phương thành 8 khối để thấy vì sao (a + b)³ không bằng a³ + b³, cùng tổng, hiệu hai lập phương và cách nhẩm 11³.', en: 'Why (a + b)³ is not a³ + b³: cut a cube into 8 blocks. Plus the sum and difference of two cubes, and working out 11³ in your head.' },
 

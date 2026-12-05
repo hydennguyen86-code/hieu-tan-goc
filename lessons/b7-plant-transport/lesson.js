@@ -164,7 +164,7 @@
     T(300, 34, 'Khi hô hấp', 'In respiration', { size: 18, weight: 800, fill: ORANGE }) +
     gasPanel(100, 'CO₂', CO2, 'O₂', O2) + gasPanel(300, 'O₂', O2, 'CO₂', CO2) +
     T(100, 246, 'cần ánh sáng', 'needs light', { size: 16, weight: 700, fill: MUTED }) +
-    T(300, 246, 'cả ngày lẫn đêm', 'day and night', { size: 16, weight: 700, fill: MUTED }), 272);
+    T(300, 246, 'ban ngày', 'by day', { size: 16, weight: 700, fill: MUTED }), 272);
 
   /* Chain B3: open (swollen with water, in light) and closed (limp, short of water) */
   var picOpenClose = pic(
@@ -309,9 +309,10 @@
     s += T(200, 160, 'không khí khô', 'dry air', { size: 16, weight: 800, fill: INK });
     s += path('M290,96 q25,-12 50,0 q20,10 34,-2', null, MUTED, 4) + path('M286,114 q30,-12 60,0 q16,8 26,-2', null, MUTED, 4) + path('M296,132 q22,-10 44,0', null, MUTED, 4);
     s += T(330, 160, 'có gió', 'windy', { size: 17, weight: 800, fill: INK });
-    s += rect(10, 204, 380, 70, '#fee2e2', RED, 14);
-    s += T(200, 234, 'Trời tối hoặc đất khô: khí khổng đóng', 'Dark, or dry soil: the stomata close', { size: 16, weight: 800, fill: RED });
-    return pic(s, 286);
+    s += rect(10, 204, 380, 108, '#fee2e2', RED, 14);
+    s += T(200, 232, 'Đa số cây: ban đêm hoặc đất khô', 'Most plants: at night or in dry soil', { size: 16, weight: 800, fill: RED });
+    s += T(200, 276, 'khí khổng thường đóng', 'the stomata usually close', { size: 16, weight: 800, fill: RED });
+    return pic(s, 324);
   })();
 
   /* Summary map: the whole lesson in one picture (400 wide so labels stay readable on a phone) */
@@ -352,7 +353,7 @@
 
   KL.registerLesson({
     id: 'b7-plant-transport',
-    version: 1,
+    version: 2,
     minutes: 40,
     summary: q('Cây không có tim, vậy sao nước từ đất leo được lên tận ngọn? Lá “thở” qua đâu, và đường do lá làm ra đi xuống củ bằng cách nào?',
       'A plant has no heart, so how does water from the soil climb to the very top? How does a leaf "breathe", and how does the sugar it makes get down to a tuber?'),
@@ -441,8 +442,8 @@
               text: q('Khí khổng gồm hai tế bào hình hạt đậu nằm áp sát nhau. Thành trong dày, thành ngoài mỏng.',
                 'A stoma is made of two bean-shaped guard cells pressed together. Their inner wall is thick and their outer wall is thin.') },
             { svg: picGas,
-              alt: q('Hai khí khổng. Khi quang hợp (cần ánh sáng), CO₂ đi vào và O₂ đi ra. Khi hô hấp (cả ngày lẫn đêm), O₂ đi vào và CO₂ đi ra.',
-                'Two stomata. In photosynthesis (needs light): CO₂ goes in, O₂ comes out. In respiration (day and night): O₂ goes in, CO₂ comes out.'),
+              alt: q('Hai khí khổng. Khi quang hợp (cần ánh sáng), CO₂ đi vào và O₂ đi ra. Khi hô hấp, O₂ đi vào và CO₂ đi ra. Cây hô hấp cả ngày lẫn đêm, nhưng ở đa số cây, khí khổng thường đóng vào ban đêm.',
+                'Two stomata. In photosynthesis (needs light): CO₂ goes in, O₂ comes out. In respiration: O₂ goes in, CO₂ comes out. A plant respires day and night, but in most plants the stomata usually close at night.'),
               text: q('Khi quang hợp, CO₂ vào lá còn O₂ ra. Khi hô hấp thì ngược lại. Các khí đi qua khí khổng bằng khuếch tán.',
                 'In photosynthesis CO₂ goes into the leaf and O₂ comes out. In respiration it is the other way round. The gases pass through the stomata by diffusion.') },
             { svg: picOpenClose,
@@ -451,8 +452,8 @@
               text: q('Đủ nước và có ánh sáng, tế bào khí khổng trương lên, khí khổng mở. Thiếu nước, tế bào xẹp, khí khổng khép lại.',
                 'With enough water and light, the guard cells swell and the stoma opens. Short of water, the cells go limp and the stoma closes.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Khí khổng lúc nào cũng mở.”** Sai. Ở hầu hết các cây, khí khổng mở khi có ánh sáng và đủ nước. Thiếu nước thì khí khổng khép bớt lại, còn chiều tối thì khí khổng mở nhỏ nhất.',
-            '**"Stomata are always open."** Wrong. In most plants the stomata open in light when there is enough water. Short of water, they partly close, and in the evening they are open least of all.') },
+          { type: 'callout', kind: 'myth', text: q('**“Khí khổng lúc nào cũng mở.”** Sai. Ở hầu hết các cây, khí khổng mở khi có ánh sáng và đủ nước. Thiếu nước thì khí khổng khép lại. Ở đa số cây, khí khổng thường đóng vào ban đêm.',
+            '**"Stomata are always open."** Wrong. In most plants the stomata open in light when there is enough water. Short of water, they close. In most plants the stomata usually close at night.') },
           { type: 'check', question: { id: 'c-noon', type: 'mcq',
             prompt: q('Chậu cây để ngoài nắng nhưng ba ngày chưa tưới, đất khô nứt. Khí khổng ở lá cây lúc này thế nào?',
               'A potted plant stands in the sun but has not been watered for three days, and the soil is cracked. What are its stomata like?'),
@@ -520,8 +521,8 @@
               text: q('Hơi nước thoát ra mang theo nhiệt, giúp lá không bị quá nóng trong ngày nắng. Khí khổng mở còn cho CO₂ vào lá.',
                 'Vapour leaving the leaf carries heat away, so the leaf does not overheat on a sunny day. Open stomata also let CO₂ into the leaf.') },
             { svg: picFactors,
-              alt: q('Ba ô nắng, không khí khô và có gió đều làm lá thoát hơi nước mạnh hơn. Ô đỏ dưới cùng cho thấy trời tối hoặc đất khô thì khí khổng đóng.',
-                'Three boxes: sunny, dry air and windy all make leaves give off more vapour. A red box below: in the dark, or in dry soil, the stomata close.'),
+              alt: q('Ba ô nắng, không khí khô và có gió đều làm lá thoát hơi nước mạnh hơn. Ô đỏ dưới cùng cho thấy ở đa số cây, khí khổng thường đóng vào ban đêm hoặc khi đất khô.',
+                'Three boxes: sunny, dry air and windy all make leaves give off more vapour. A red box below: in most plants the stomata usually close at night or in dry soil.'),
               text: q('Trời nắng, không khí khô, có gió thì lá thoát hơi nước mạnh, nên những ngày khô hanh cần tưới nhiều nước cho cây.',
                 'Sun, dry air and wind make leaves give off a lot of vapour, so on hot, dry days plants need more water.') }
           ] },
@@ -557,8 +558,8 @@
         links: [
           { lesson: 'b7-photosynthesis', note: q('Ở bài Quang hợp, lá cần nước và carbon dioxide để tạo ra glucose và oxygen. Bài này cho thấy nước từ rễ theo mạch gỗ lên lá, CO₂ vào lá qua khí khổng, còn chất hữu cơ lá làm ra theo mạch rây đi nuôi cả cây.',
             'In the Photosynthesis lesson, a leaf needs water and carbon dioxide to make glucose and oxygen. This lesson shows how water comes up from the root in the xylem, CO₂ gets in through the stomata, and the organic matter the leaf makes travels in the phloem to feed the whole plant.') },
-          { lesson: 'b7-respiration', note: q('Khi hô hấp, cây lấy O₂ vào và thải CO₂ ra cũng qua khí khổng, cả ngày lẫn đêm.',
-            'In respiration a plant also takes O₂ in and gives CO₂ out through its stomata, day and night.') }
+          { lesson: 'b7-respiration', note: q('Cây hô hấp cả ngày lẫn đêm, lấy O₂ vào và thải CO₂ ra. Ban ngày khí đi qua khí khổng. Ở đa số cây, khí khổng thường đóng vào ban đêm.',
+            'A plant respires day and night, taking O₂ in and giving CO₂ out. By day the gases pass through the stomata. In most plants the stomata usually close at night.') }
         ]
       },
 
@@ -734,7 +735,7 @@
           { id: 'myth-waste', front: q('Thoát hơi nước có phải là phí nước không? Vì sao?', 'Is transpiration a waste of water? Why?'),
             back: q('Không. Thoát hơi nước kéo nước và chất khoáng từ rễ lên lá, làm mát lá, và khí khổng mở thì CO₂ mới vào được.', 'No. Transpiration pulls water and minerals from the root to the leaves and cools the leaves, and only open stomata let CO₂ in.') },
           { id: 'factors', front: q('Kể những điều kiện làm lá thoát hơi nước mạnh hơn.', 'Name the conditions that make leaves give off more vapour.'),
-            back: q('Nắng, đất đủ nước, không khí khô, có gió. Trời tối hoặc đất khô thì khí khổng đóng, thoát hơi nước giảm hẳn.', 'Sun, well-watered soil, dry air, wind. In the dark, or in dry soil, the stomata close and transpiration drops sharply.') },
+            back: q('Nắng, đất đủ nước, không khí khô, có gió. Ở đa số cây, ban đêm hoặc khi đất khô, khí khổng thường đóng, thoát hơi nước giảm hẳn.', 'Sun, well-watered soil, dry air, wind. In most plants the stomata usually close at night or in dry soil, and transpiration drops sharply.') },
           { id: 'minerals', front: q('Vì sao bón phân xong cần giữ cho đất đủ ẩm?', 'Why must the soil stay damp after fertilising?'),
             back: q('Cây chỉ hút được chất khoáng đã hoà tan trong nước. Đất khô thì rễ hút được rất ít.', 'Plants can only take up minerals dissolved in water. In dry soil the roots take up very little.') },
           { id: 'link-photo', front: q('Bài này nối với bài Quang hợp thế nào?', 'How does this lesson link to Photosynthesis?'),
