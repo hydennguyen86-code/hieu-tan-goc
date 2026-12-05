@@ -10,7 +10,7 @@
   var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow, onCircle = KL.svg.onCircle;
   var INK = '#1e293b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#2563eb';
 
-  function B(vi, en) { return { vi: vi, en: en }; }
+  function q(vi, en) { return { vi: vi, en: en }; }
   function searchUrl(s) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s); }
 
   /* ---------- drawing kit (strings) ---------- */
@@ -136,7 +136,7 @@
     id: 'm1-numbers-10',
     version: 1,
     minutes: 15,
-    summary: B('Dồn táo lại thì số táo có ít đi không? Con đếm thử nhé.', 'If you pile the apples up, are there fewer? Count and see.'),
+    summary: q('Dồn táo lại thì số táo có ít đi không? Con đếm thử nhé.', 'If you pile the apples up, are there fewer? Count and see.'),
     terms: [
       { vi: 'đếm', en: 'count' },
       { vi: 'số', en: 'number' },
@@ -144,139 +144,139 @@
       { vi: 'khung mười ô', en: 'ten frame' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: B('Bé học đếm từ 1 đến 10', 'Counting from 1 to 10 (Vietnamese)'), url: searchUrl('dạy bé đếm số từ 1 đến 10') },
-      { kind: 'search', lang: 'en', source: 'YouTube', title: B('Đếm đến 10 bằng tiếng Anh', 'Counting to 10 for kids'), url: searchUrl('counting to 10 for kids') }
+      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Bé học đếm từ 1 đến 10', 'Counting from 1 to 10 (Vietnamese)'), url: searchUrl('dạy bé đếm số từ 1 đến 10') },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Đếm đến 10 bằng tiếng Anh', 'Counting to 10 for kids'), url: searchUrl('counting to 10 for kids') }
     ],
     steps: {
       hook: {
-        scenario: B('Bin xếp 5 quả táo thành hàng. Rồi Bin dồn táo lại.', 'Bin puts 5 apples in a row. Then Bin piles them up.'),
-        figure: { svg: figHook, alt: B('Năm quả táo xếp hàng, mũi tên, rồi năm quả táo dồn thành đống.', 'Five apples in a row, an arrow, then the same five apples in a pile.') },
-        prompt: B('Dồn lại rồi, có mấy quả táo?', 'Now that they are piled up, how many apples are there?'),
+        scenario: q('Bin xếp 5 quả táo thành hàng. Rồi Bin dồn táo lại.', 'Bin puts 5 apples in a row. Then Bin piles them up.'),
+        figure: { svg: figHook, alt: q('Năm quả táo xếp hàng, mũi tên, rồi năm quả táo dồn thành đống.', 'Five apples in a row, an arrow, then the same five apples in a pile.') },
+        prompt: q('Dồn lại rồi, có mấy quả táo?', 'Now that they are piled up, how many apples are there?'),
         options: [
-          { text: B('Vẫn 5 quả', 'Still 5'), svg: pic(pile(80, 96, 5, 16) + num(136, 50, 5, 36, INK)), alt: B('Đống táo có 5 quả, số 5.', 'A pile of 5 apples, the number 5.') },
-          { text: B('Ít hơn 5 quả', 'Fewer than 5'), svg: pic(pile(80, 96, 4, 16) + num(136, 50, 4, 36, INK)), alt: B('Đống táo có 4 quả, số 4.', 'A pile of 4 apples, the number 4.') }
+          { text: q('Vẫn 5 quả', 'Still 5'), svg: pic(pile(80, 96, 5, 16) + num(136, 50, 5, 36, INK)), alt: q('Đống táo có 5 quả, số 5.', 'A pile of 5 apples, the number 5.') },
+          { text: q('Ít hơn 5 quả', 'Fewer than 5'), svg: pic(pile(80, 96, 4, 16) + num(136, 50, 4, 36, INK)), alt: q('Đống táo có 4 quả, số 4.', 'A pile of 4 apples, the number 4.') }
         ],
         answer: 0,
-        reveal: B('Vẫn 5 quả. Dồn lại hay xếp hàng, đếm vẫn ra 5.', 'Still 5. In a pile or in a row, you still count 5.')
+        reveal: q('Vẫn 5 quả. Dồn lại hay xếp hàng, đếm vẫn ra 5.', 'Still 5. In a pile or in a row, you still count 5.')
       },
       explore: {
-        intro: B('Con chạm vào từng quả táo để đếm.', 'Tap each apple to count it.'),
+        intro: q('Con chạm vào từng quả táo để đếm.', 'Tap each apple to count it.'),
         widget: 'm1-numbers-10/tap-count',
         tasks: [
-          { id: 'count', text: B('Chạm đếm hết số táo.', 'Tap and count all the apples.'), auto: true },
-          { id: 'shuffle', text: B('Bấm "Xếp lại", rồi đếm lại.', 'Press "Mix up", then count again.'), auto: true },
-          { id: 'ten', text: B('Làm đầy khung mười ô.', 'Fill the ten frame.'), auto: true },
-          { id: 'zero', text: B('Bớt hết chấm để được số 0.', 'Take all the dots away to get 0.'), auto: true }
+          { id: 'count', text: q('Chạm đếm hết số táo.', 'Tap and count all the apples.'), auto: true },
+          { id: 'shuffle', text: q('Bấm "Xếp lại", rồi đếm lại.', 'Press "Mix up", then count again.'), auto: true },
+          { id: 'ten', text: q('Làm đầy khung mười ô.', 'Fill the ten frame.'), auto: true },
+          { id: 'zero', text: q('Bớt hết chấm để được số 0.', 'Take all the dots away to get 0.'), auto: true }
         ]
       },
       why: {
         blocks: [
-          { type: 'chain', title: B('Đếm thế nào cho đúng?', 'How do we count right?'), items: [
-            { text: B('Chạm mỗi quả đúng một lần.', 'Touch each apple only once.'), svg: chainTap, alt: B('Bốn quả táo, ba quả đã có số 1, 2, 3, mũi tên chỉ quả thứ ba.', 'Four apples, three numbered 1, 2, 3, an arrow points at the third.') },
-            { text: B('Số cuối cùng là số quả.', 'The last number tells how many.'), svg: chainLast, alt: B('Bốn quả táo có số 1 đến 4, số 4 được khoanh tròn: 4 quả táo.', 'Four apples numbered 1 to 4, the 4 is circled: 4 apples.') },
-            { text: B('Đổi chỗ, đếm lại vẫn là 4.', 'Move them, count again: still 4.'), svg: chainMove, alt: B('Bốn quả táo xếp hình thoi, đếm 1, 2, 3, 4, vẫn là 4.', 'Four apples in a diamond, counted 1, 2, 3, 4: still 4.') }
+          { type: 'chain', title: q('Đếm thế nào cho đúng?', 'How do we count right?'), items: [
+            { text: q('Chạm mỗi quả đúng một lần.', 'Touch each apple only once.'), svg: chainTap, alt: q('Bốn quả táo, ba quả đã có số 1, 2, 3, mũi tên chỉ quả thứ ba.', 'Four apples, three numbered 1, 2, 3, an arrow points at the third.') },
+            { text: q('Số cuối cùng là số quả.', 'The last number tells how many.'), svg: chainLast, alt: q('Bốn quả táo có số 1 đến 4, số 4 được khoanh tròn: 4 quả táo.', 'Four apples numbered 1 to 4, the 4 is circled: 4 apples.') },
+            { text: q('Đổi chỗ, đếm lại vẫn là 4.', 'Move them, count again: still 4.'), svg: chainMove, alt: q('Bốn quả táo xếp hình thoi, đếm 1, 2, 3, 4, vẫn là 4.', 'Four apples in a diamond, counted 1, 2, 3, 4: still 4.') }
           ] },
-          { type: 'callout', kind: 'myth', text: B('Dồn táo lại trông ít hơn. Đếm lại vẫn đủ 5 quả.', 'Piled apples look like fewer. Count again: still 5.') },
+          { type: 'callout', kind: 'myth', text: q('Dồn táo lại trông ít hơn. Đếm lại vẫn đủ 5 quả.', 'Piled apples look like fewer. Count again: still 5.') },
           { type: 'check', question: {
-            id: 'w-six', type: 'mcq', prompt: B('Có mấy quả táo?', 'How many apples are there?'),
-            figure: { svg: circleSix, alt: B('Sáu quả táo xếp thành vòng tròn.', 'Six apples in a circle.') },
+            id: 'w-six', type: 'mcq', prompt: q('Có mấy quả táo?', 'How many apples are there?'),
+            figure: { svg: circleSix, alt: q('Sáu quả táo xếp thành vòng tròn.', 'Six apples in a circle.') },
             options: [
-              { text: B('6 quả', '6 apples'), svg: numPic(6), alt: B('Số 6 và sáu chấm.', 'The number 6 and six dots.'), correct: true, feedback: B('Đúng. Đếm vòng quanh, mỗi quả một lần, ra 6.', 'Yes. Go round once, each apple once: 6.') },
-              { text: B('5 quả', '5 apples'), svg: numPic(5), alt: B('Số 5 và năm chấm.', 'The number 5 and five dots.'), feedback: B('Con bỏ sót một quả. Đánh dấu quả đầu tiên rồi đếm vòng quanh.', 'You missed one. Mark the first apple, then count all the way round.') }
+              { text: q('6 quả', '6 apples'), svg: numPic(6), alt: q('Số 6 và sáu chấm.', 'The number 6 and six dots.'), correct: true, feedback: q('Đúng. Đếm vòng quanh, mỗi quả một lần, ra 6.', 'Yes. Go round once, each apple once: 6.') },
+              { text: q('5 quả', '5 apples'), svg: numPic(5), alt: q('Số 5 và năm chấm.', 'The number 5 and five dots.'), feedback: q('Con bỏ sót một quả. Đánh dấu quả đầu tiên rồi đếm vòng quanh.', 'You missed one. Mark the first apple, then count all the way round.') }
             ],
-            explain: B('Đếm vòng tròn thì nhớ quả bắt đầu, đừng đếm sót.', 'When things are in a circle, remember where you started.')
+            explain: q('Đếm vòng tròn thì nhớ quả bắt đầu, đừng đếm sót.', 'When things are in a circle, remember where you started.')
           } },
-          { type: 'chain', title: B('Số 0 và số 10', 'Zero and ten'), items: [
-            { text: B('Đĩa trống, không có quả nào: số 0.', 'An empty plate, no apples: 0.'), svg: chainZero, alt: B('Một cái đĩa trống và số 0.', 'An empty plate and the number 0.') },
-            { text: B('Khung mười ô đầy chấm: số 10.', 'A full ten frame: 10.'), svg: chainTen, alt: B('Khung mười ô có đủ mười chấm và số 10.', 'A ten frame with all ten dots and the number 10.') }
+          { type: 'chain', title: q('Số 0 và số 10', 'Zero and ten'), items: [
+            { text: q('Đĩa trống, không có quả nào: số 0.', 'An empty plate, no apples: 0.'), svg: chainZero, alt: q('Một cái đĩa trống và số 0.', 'An empty plate and the number 0.') },
+            { text: q('Khung mười ô đầy chấm: số 10.', 'A full ten frame: 10.'), svg: chainTen, alt: q('Khung mười ô có đủ mười chấm và số 10.', 'A ten frame with all ten dots and the number 10.') }
           ] },
-          { type: 'callout', kind: 'tip', text: B('Số 6 có vòng ở dưới. Số 9 có vòng ở trên.', 'A 6 has its loop at the bottom. A 9 has its loop at the top.') },
+          { type: 'callout', kind: 'tip', text: q('Số 6 có vòng ở dưới. Số 9 có vòng ở trên.', 'A 6 has its loop at the bottom. A 9 has its loop at the top.') },
           { type: 'check', question: {
-            id: 'w-eight', type: 'mcq', prompt: B('Khung có mấy chấm?', 'How many dots are in the frame?'),
-            figure: { svg: figEight, alt: B('Khung mười ô có tám chấm, còn hai ô trống.', 'A ten frame with eight dots and two empty cells.') },
+            id: 'w-eight', type: 'mcq', prompt: q('Khung có mấy chấm?', 'How many dots are in the frame?'),
+            figure: { svg: figEight, alt: q('Khung mười ô có tám chấm, còn hai ô trống.', 'A ten frame with eight dots and two empty cells.') },
             options: [
-              { text: B('8 chấm', '8 dots'), svg: numPic(8), alt: B('Số 8 và tám chấm.', 'The number 8 and eight dots.'), correct: true, feedback: B('Đúng. Hàng trên 5, hàng dưới 3, tất cả là 8.', 'Yes. 5 on top, 3 below: 8 in all.') },
-              { text: B('7 chấm', '7 dots'), svg: numPic(7), alt: B('Số 7 và bảy chấm.', 'The number 7 and seven dots.'), feedback: B('Còn 2 ô trống thôi. Khung có 10 ô, nên có 8 chấm.', 'Only 2 cells are empty. The frame has 10 cells, so there are 8 dots.') }
+              { text: q('8 chấm', '8 dots'), svg: numPic(8), alt: q('Số 8 và tám chấm.', 'The number 8 and eight dots.'), correct: true, feedback: q('Đúng. Hàng trên 5, hàng dưới 3, tất cả là 8.', 'Yes. 5 on top, 3 below: 8 in all.') },
+              { text: q('7 chấm', '7 dots'), svg: numPic(7), alt: q('Số 7 và bảy chấm.', 'The number 7 and seven dots.'), feedback: q('Còn 2 ô trống thôi. Khung có 10 ô, nên có 8 chấm.', 'Only 2 cells are empty. The frame has 10 cells, so there are 8 dots.') }
             ],
-            explain: B('Khung mười ô: đếm ô trống cũng biết có mấy chấm.', 'In a ten frame, the empty cells also tell you how many dots.')
+            explain: q('Khung mười ô: đếm ô trống cũng biết có mấy chấm.', 'In a ten frame, the empty cells also tell you how many dots.')
           } }
         ]
       },
       summary: {
-        figure: { svg: figSummary, alt: B('Số 5 ở giữa. Xung quanh: 5 chấm xếp hàng, khung mười ô có 5 chấm, bàn tay giơ 5 ngón, đống 5 quả táo.', 'The number 5 in the middle. Around it: 5 dots in a row, a ten frame with 5 dots, a hand with 5 fingers up, a pile of 5 apples.') },
+        figure: { svg: figSummary, alt: q('Số 5 ở giữa. Xung quanh: 5 chấm xếp hàng, khung mười ô có 5 chấm, bàn tay giơ 5 ngón, đống 5 quả táo.', 'The number 5 in the middle. Around it: 5 dots in a row, a ten frame with 5 dots, a hand with 5 fingers up, a pile of 5 apples.') },
         keyPoints: [
-          { text: B('Mỗi vật đếm một lần.', 'Count each thing once.'), svg: kpOnce, alt: B('Ba quả táo có số 1, 2, 3.', 'Three apples numbered 1, 2, 3.') },
-          { text: B('Số cuối là số vật.', 'The last number is how many.'), svg: kpLast, alt: B('Ba quả táo, số 3 được khoanh tròn.', 'Three apples, the 3 is circled.') },
-          { text: B('Đổi chỗ, số không đổi.', 'Moving them does not change it.'), svg: kpMove, alt: B('Ba quả táo xếp hàng và ba quả táo dồn lại.', 'Three apples in a row and the same three in a pile.') },
-          { text: B('Không có gì là 0.', 'Nothing at all is 0.'), svg: kpZero, alt: B('Đĩa trống và số 0.', 'An empty plate and the number 0.') },
-          { text: B('Đầy khung là 10.', 'A full frame is 10.'), svg: kpTen, alt: B('Khung mười ô đầy và số 10.', 'A full ten frame and the number 10.') }
+          { text: q('Mỗi vật đếm một lần.', 'Count each thing once.'), svg: kpOnce, alt: q('Ba quả táo có số 1, 2, 3.', 'Three apples numbered 1, 2, 3.') },
+          { text: q('Số cuối là số vật.', 'The last number is how many.'), svg: kpLast, alt: q('Ba quả táo, số 3 được khoanh tròn.', 'Three apples, the 3 is circled.') },
+          { text: q('Đổi chỗ, số không đổi.', 'Moving them does not change it.'), svg: kpMove, alt: q('Ba quả táo xếp hàng và ba quả táo dồn lại.', 'Three apples in a row and the same three in a pile.') },
+          { text: q('Không có gì là 0.', 'Nothing at all is 0.'), svg: kpZero, alt: q('Đĩa trống và số 0.', 'An empty plate and the number 0.') },
+          { text: q('Đầy khung là 10.', 'A full frame is 10.'), svg: kpTen, alt: q('Khung mười ô đầy và số 10.', 'A full ten frame and the number 10.') }
         ]
       },
       practice: {
         questions: [
           { id: 'p-stars', type: 'mcq', kind: 'find-error',
-            prompt: B('Bin đếm được 6 ngôi sao. Bin đúng không?', 'Bin counted 6 stars. Is Bin right?'),
-            figure: { svg: starsTwice, alt: B('Năm ngôi sao. Ngôi sao giữa bị đếm hai lần: 3 và 4.', 'Five stars. The middle star was counted twice: 3 and 4.') },
+            prompt: q('Bin đếm được 6 ngôi sao. Bin đúng không?', 'Bin counted 6 stars. Is Bin right?'),
+            figure: { svg: starsTwice, alt: q('Năm ngôi sao. Ngôi sao giữa bị đếm hai lần: 3 và 4.', 'Five stars. The middle star was counted twice: 3 and 4.') },
             options: [
-              { text: B('Sai, có 5 sao', 'No, 5 stars'), svg: pic(row(5, 24, 28, 44, function (x, y) { return star(x, y, 12); }) + num(80, 104, 5, 36, INK)), alt: B('Năm ngôi sao và số 5.', 'Five stars and the number 5.'), correct: true, feedback: B('Đúng. Ngôi sao giữa bị đếm hai lần. Thật ra có 5 sao.', 'Yes. The middle star got two numbers. There are really 5.') },
-              { text: B('Đúng, có 6 sao', 'Yes, 6 stars'), svg: pic(row(6, 20, 24, 44, function (x, y) { return star(x, y, 10); }) + num(80, 104, 6, 36, INK)), alt: B('Sáu ngôi sao và số 6.', 'Six stars and the number 6.'), feedback: B('Nhìn ngôi sao giữa: nó có hai số, 3 và 4. Mỗi sao chỉ được một số.', 'Look at the middle star: it has two numbers, 3 and 4. Each star gets one number.') }
+              { text: q('Sai, có 5 sao', 'No, 5 stars'), svg: pic(row(5, 24, 28, 44, function (x, y) { return star(x, y, 12); }) + num(80, 104, 5, 36, INK)), alt: q('Năm ngôi sao và số 5.', 'Five stars and the number 5.'), correct: true, feedback: q('Đúng. Ngôi sao giữa bị đếm hai lần. Thật ra có 5 sao.', 'Yes. The middle star got two numbers. There are really 5.') },
+              { text: q('Đúng, có 6 sao', 'Yes, 6 stars'), svg: pic(row(6, 20, 24, 44, function (x, y) { return star(x, y, 10); }) + num(80, 104, 6, 36, INK)), alt: q('Sáu ngôi sao và số 6.', 'Six stars and the number 6.'), feedback: q('Nhìn ngôi sao giữa: nó có hai số, 3 và 4. Mỗi sao chỉ được một số.', 'Look at the middle star: it has two numbers, 3 and 4. Each star gets one number.') }
             ],
-            explain: B('Mỗi vật chỉ được một số. Đếm hai lần là ra số sai.', 'Each thing gets one number. Counting one twice gives a wrong answer.') },
+            explain: q('Mỗi vật chỉ được một số. Đếm hai lần là ra số sai.', 'Each thing gets one number. Counting one twice gives a wrong answer.') },
           { id: 'p-plus-one', type: 'mcq', kind: 'what-if',
-            prompt: B('Có 9 quả, thêm 1 quả nữa. Giờ có mấy quả?', 'There are 9 apples. Add 1 more. How many now?'),
-            figure: { svg: nineApples, alt: B('Chín quả táo: hàng trên 5 quả, hàng dưới 4 quả, và chữ cộng 1.', 'Nine apples: 5 on top, 4 below, and plus 1.') },
+            prompt: q('Có 9 quả, thêm 1 quả nữa. Giờ có mấy quả?', 'There are 9 apples. Add 1 more. How many now?'),
+            figure: { svg: nineApples, alt: q('Chín quả táo: hàng trên 5 quả, hàng dưới 4 quả, và chữ cộng 1.', 'Nine apples: 5 on top, 4 below, and plus 1.') },
             options: [
-              { text: B('10 quả', '10 apples'), svg: numPic(10), alt: B('Số 10 và khung đầy mười chấm.', 'The number 10 and a full frame.'), correct: true, feedback: B('Đúng. Sau 9 là 10. Khung mười ô đầy.', 'Yes. After 9 comes 10. The ten frame is full.') },
-              { text: B('9 quả', '9 apples'), svg: numPic(9), alt: B('Số 9 và chín chấm.', 'The number 9 and nine dots.'), feedback: B('Thêm 1 quả thì nhiều hơn. Đếm tiếp sau 9 là 10.', 'Adding one makes more. Count on: after 9 comes 10.') }
+              { text: q('10 quả', '10 apples'), svg: numPic(10), alt: q('Số 10 và khung đầy mười chấm.', 'The number 10 and a full frame.'), correct: true, feedback: q('Đúng. Sau 9 là 10. Khung mười ô đầy.', 'Yes. After 9 comes 10. The ten frame is full.') },
+              { text: q('9 quả', '9 apples'), svg: numPic(9), alt: q('Số 9 và chín chấm.', 'The number 9 and nine dots.'), feedback: q('Thêm 1 quả thì nhiều hơn. Đếm tiếp sau 9 là 10.', 'Adding one makes more. Count on: after 9 comes 10.') }
             ],
-            explain: B('Thêm 1 thì đếm tiếp một số: 9 rồi 10.', 'Adding 1 means counting on one more: 9, then 10.') },
+            explain: q('Thêm 1 thì đếm tiếp một số: 9 rồi 10.', 'Adding 1 means counting on one more: 9, then 10.') },
           { id: 'p-zero', type: 'mcq', kind: 'explain',
-            prompt: B('Đĩa này có mấy cái bánh?', 'How many cakes are on this plate?'),
-            figure: { svg: emptyPlate, alt: B('Một cái đĩa trống.', 'An empty plate.') },
+            prompt: q('Đĩa này có mấy cái bánh?', 'How many cakes are on this plate?'),
+            figure: { svg: emptyPlate, alt: q('Một cái đĩa trống.', 'An empty plate.') },
             options: [
-              { text: B('0 cái', '0 cakes'), svg: pic(plate(60, 76, 42) + num(128, 86, 0, 48, INK)), alt: B('Đĩa trống và số 0.', 'An empty plate and the number 0.'), correct: true, feedback: B('Đúng. Không có cái bánh nào, ta nói có 0 cái.', 'Yes. No cakes at all: we say 0 cakes.') },
-              { text: B('1 cái', '1 cake'), svg: pic(plate(60, 80, 42) + cake(60, 76) + num(128, 86, 1, 48, INK)), alt: B('Đĩa có một cái bánh và số 1.', 'A plate with one cake and the number 1.'), feedback: B('Nhìn kĩ đĩa: không có bánh nào cả. Không có gì là số 0.', 'Look at the plate: there is no cake. Nothing at all is 0.') }
+              { text: q('0 cái', '0 cakes'), svg: pic(plate(60, 76, 42) + num(128, 86, 0, 48, INK)), alt: q('Đĩa trống và số 0.', 'An empty plate and the number 0.'), correct: true, feedback: q('Đúng. Không có cái bánh nào, ta nói có 0 cái.', 'Yes. No cakes at all: we say 0 cakes.') },
+              { text: q('1 cái', '1 cake'), svg: pic(plate(60, 80, 42) + cake(60, 76) + num(128, 86, 1, 48, INK)), alt: q('Đĩa có một cái bánh và số 1.', 'A plate with one cake and the number 1.'), feedback: q('Nhìn kĩ đĩa: không có bánh nào cả. Không có gì là số 0.', 'Look at the plate: there is no cake. Nothing at all is 0.') }
             ],
-            explain: B('Số 0 cho biết không có vật nào.', 'Zero means there is nothing there.') },
+            explain: q('Số 0 cho biết không có vật nào.', 'Zero means there is nothing there.') },
           { id: 'p-long-row', type: 'mcq', kind: 'explain',
-            prompt: B('Hàng nào có 7 bông hoa?', 'Which row has 7 flowers?'),
-            figure: { svg: twoRows, alt: B('Hàng trên: 6 bông hoa cách xa nhau. Hàng dưới: 7 bông hoa đứng sát nhau.', 'Top row: 6 flowers far apart. Bottom row: 7 flowers close together.') },
+            prompt: q('Hàng nào có 7 bông hoa?', 'Which row has 7 flowers?'),
+            figure: { svg: twoRows, alt: q('Hàng trên: 6 bông hoa cách xa nhau. Hàng dưới: 7 bông hoa đứng sát nhau.', 'Top row: 6 flowers far apart. Bottom row: 7 flowers close together.') },
             options: [
-              { text: B('Hàng ngắn', 'The short row'), svg: pic(row(7, 38, 14, 50, smallFlower) + num(80, 108, 7, 30, INK)), alt: B('Bảy bông hoa sát nhau, số 7.', 'Seven flowers close together, the number 7.'), correct: true, feedback: B('Đúng. Hàng ngắn có 7 bông, chỉ là đứng sát nhau.', 'Yes. The short row has 7; they just stand close.') },
-              { text: B('Hàng dài', 'The long row'), svg: pic(row(6, 15, 26, 50, smallFlower) + num(80, 108, 6, 30, INK)), alt: B('Sáu bông hoa cách xa nhau, số 6.', 'Six flowers far apart, the number 6.'), feedback: B('Hàng dài chỉ có 6 bông. Dài hơn không có nghĩa là nhiều hơn. Phải đếm.', 'The long row has only 6. Longer does not mean more. Count them.') }
+              { text: q('Hàng ngắn', 'The short row'), svg: pic(row(7, 38, 14, 50, smallFlower) + num(80, 108, 7, 30, INK)), alt: q('Bảy bông hoa sát nhau, số 7.', 'Seven flowers close together, the number 7.'), correct: true, feedback: q('Đúng. Hàng ngắn có 7 bông, chỉ là đứng sát nhau.', 'Yes. The short row has 7; they just stand close.') },
+              { text: q('Hàng dài', 'The long row'), svg: pic(row(6, 15, 26, 50, smallFlower) + num(80, 108, 6, 30, INK)), alt: q('Sáu bông hoa cách xa nhau, số 6.', 'Six flowers far apart, the number 6.'), feedback: q('Hàng dài chỉ có 6 bông. Dài hơn không có nghĩa là nhiều hơn. Phải đếm.', 'The long row has only 6. Longer does not mean more. Count them.') }
             ],
-            explain: B('Muốn biết bao nhiêu thì đếm, đừng nhìn hàng dài hay ngắn.', 'To know how many, count. Do not judge by how long a row is.') }
+            explain: q('Muốn biết bao nhiêu thì đếm, đừng nhìn hàng dài hay ngắn.', 'To know how many, count. Do not judge by how long a row is.') }
         ]
       },
       apply: {
-        intro: B('Đếm đồ vật trong nhà nào.', 'Let us count things at home.'),
+        intro: q('Đếm đồ vật trong nhà nào.', 'Let us count things at home.'),
         questions: [
           { id: 'a-spoons', type: 'mcq', kind: 'real-world',
-            prompt: B('Nhà có 4 người ăn. Có đủ 4 cái thìa không?', 'Four people are eating. Are there 4 spoons?'),
-            figure: { svg: spoonsTable, alt: B('Bàn ăn có 4 cái bát. Bốn cái thìa nằm lộn xộn.', 'A table with 4 bowls. Four spoons lie here and there.') },
+            prompt: q('Nhà có 4 người ăn. Có đủ 4 cái thìa không?', 'Four people are eating. Are there 4 spoons?'),
+            figure: { svg: spoonsTable, alt: q('Bàn ăn có 4 cái bát. Bốn cái thìa nằm lộn xộn.', 'A table with 4 bowls. Four spoons lie here and there.') },
             options: [
-              { text: B('Đủ 4 cái', 'Yes, 4 spoons'), svg: pic(row(4, 20, 28, 58, spoon) + num(138, 74, 4, 34, INK)), alt: B('Bốn cái thìa và số 4.', 'Four spoons and the number 4.'), correct: true, feedback: B('Đúng. Thìa nằm lộn xộn nhưng đếm vẫn ra 4.', 'Yes. The spoons are messy, but there are still 4.') },
-              { text: B('Thiếu 1 cái', 'One is missing'), svg: pic(row(3, 26, 32, 58, spoon) + num(138, 74, 3, 34, INK)), alt: B('Ba cái thìa và số 3.', 'Three spoons and the number 3.'), feedback: B('Đếm lại từng cái thìa, mỗi cái một lần: 1, 2, 3, 4. Đủ rồi.', 'Count each spoon once more: 1, 2, 3, 4. There are enough.') }
+              { text: q('Đủ 4 cái', 'Yes, 4 spoons'), svg: pic(row(4, 20, 28, 58, spoon) + num(138, 74, 4, 34, INK)), alt: q('Bốn cái thìa và số 4.', 'Four spoons and the number 4.'), correct: true, feedback: q('Đúng. Thìa nằm lộn xộn nhưng đếm vẫn ra 4.', 'Yes. The spoons are messy, but there are still 4.') },
+              { text: q('Thiếu 1 cái', 'One is missing'), svg: pic(row(3, 26, 32, 58, spoon) + num(138, 74, 3, 34, INK)), alt: q('Ba cái thìa và số 3.', 'Three spoons and the number 3.'), feedback: q('Đếm lại từng cái thìa, mỗi cái một lần: 1, 2, 3, 4. Đủ rồi.', 'Count each spoon once more: 1, 2, 3, 4. There are enough.') }
             ],
-            explain: B('Đồ vật để lộn xộn vẫn đếm được: mỗi cái một lần.', 'Messy things can still be counted: each one once.') },
+            explain: q('Đồ vật để lộn xộn vẫn đếm được: mỗi cái một lần.', 'Messy things can still be counted: each one once.') },
           { id: 'a-fingers', type: 'mcq', kind: 'real-world',
-            prompt: B('Hai bàn tay giơ mấy ngón?', 'How many fingers are up on both hands?'),
-            figure: { svg: twoHands, alt: B('Bàn tay trái giơ 5 ngón, bàn tay phải giơ 3 ngón.', 'The left hand shows 5 fingers, the right hand shows 3.') },
+            prompt: q('Hai bàn tay giơ mấy ngón?', 'How many fingers are up on both hands?'),
+            figure: { svg: twoHands, alt: q('Bàn tay trái giơ 5 ngón, bàn tay phải giơ 3 ngón.', 'The left hand shows 5 fingers, the right hand shows 3.') },
             options: [
-              { text: B('8 ngón', '8 fingers'), svg: numPic(8), alt: B('Số 8 và tám chấm.', 'The number 8 and eight dots.'), correct: true, feedback: B('Đúng. Một tay 5 ngón, đếm tiếp 6, 7, 8.', 'Yes. One hand is 5, then count on 6, 7, 8.') },
-              { text: B('7 ngón', '7 fingers'), svg: numPic(7), alt: B('Số 7 và bảy chấm.', 'The number 7 and seven dots.'), feedback: B('Tay phải giơ 3 ngón. Từ 5 đếm tiếp 6, 7, 8.', 'The right hand shows 3. From 5, count on 6, 7, 8.') }
+              { text: q('8 ngón', '8 fingers'), svg: numPic(8), alt: q('Số 8 và tám chấm.', 'The number 8 and eight dots.'), correct: true, feedback: q('Đúng. Một tay 5 ngón, đếm tiếp 6, 7, 8.', 'Yes. One hand is 5, then count on 6, 7, 8.') },
+              { text: q('7 ngón', '7 fingers'), svg: numPic(7), alt: q('Số 7 và bảy chấm.', 'The number 7 and seven dots.'), feedback: q('Tay phải giơ 3 ngón. Từ 5 đếm tiếp 6, 7, 8.', 'The right hand shows 3. From 5, count on 6, 7, 8.') }
             ],
-            explain: B('Biết một tay là 5, ta đếm tiếp cho nhanh.', 'A full hand is 5, so you can count on from there.') }
+            explain: q('Biết một tay là 5, ta đếm tiếp cho nhanh.', 'A full hand is 5, so you can count on from there.') }
         ],
-        mission: B('Con đếm số đôi dép ở cửa nhà mình.', 'Count the pairs of shoes at your front door.')
+        mission: q('Con đếm số đôi dép ở cửa nhà mình.', 'Count the pairs of shoes at your front door.')
       },
       review: {
         cards: [
-          { id: 'c-once', front: B('Đếm mỗi vật mấy lần?', 'How many times do you count each thing?'), back: B('Một lần thôi.', 'Only once.'), figure: { svg: kpOnce, alt: B('Ba quả táo có số 1, 2, 3.', 'Three apples numbered 1, 2, 3.') } },
-          { id: 'c-last', front: B('Số cuối con đọc cho biết gì?', 'What does the last number you say tell you?'), back: B('Có tất cả bao nhiêu vật.', 'How many there are in all.') },
-          { id: 'c-pile', front: B('Dồn táo lại thì có ít đi không?', 'If you pile the apples up, are there fewer?'), back: B('Không. Số táo vẫn vậy.', 'No. The number stays the same.'), figure: { svg: kpMove, alt: B('Ba quả táo xếp hàng và ba quả táo dồn lại.', 'Three apples in a row and the same three in a pile.') } },
-          { id: 'c-zero', front: B('Đĩa trống có mấy quả?', 'How many apples on an empty plate?'), back: B('0 quả. Đó là số 0.', '0 apples. That is zero.') },
-          { id: 'c-ten', front: B('Khung mười ô đầy là số mấy?', 'What number is a full ten frame?'), back: B('Số 10.', 'Ten.') }
+          { id: 'c-once', front: q('Đếm mỗi vật mấy lần?', 'How many times do you count each thing?'), back: q('Một lần thôi.', 'Only once.'), figure: { svg: kpOnce, alt: q('Ba quả táo có số 1, 2, 3.', 'Three apples numbered 1, 2, 3.') } },
+          { id: 'c-last', front: q('Số cuối con đọc cho biết gì?', 'What does the last number you say tell you?'), back: q('Có tất cả bao nhiêu vật.', 'How many there are in all.') },
+          { id: 'c-pile', front: q('Dồn táo lại thì có ít đi không?', 'If you pile the apples up, are there fewer?'), back: q('Không. Số táo vẫn vậy.', 'No. The number stays the same.'), figure: { svg: kpMove, alt: q('Ba quả táo xếp hàng và ba quả táo dồn lại.', 'Three apples in a row and the same three in a pile.') } },
+          { id: 'c-zero', front: q('Đĩa trống có mấy quả?', 'How many apples on an empty plate?'), back: q('0 quả. Đó là số 0.', '0 apples. That is zero.') },
+          { id: 'c-ten', front: q('Khung mười ô đầy là số mấy?', 'What number is a full ten frame?'), back: q('Số 10.', 'Ten.') }
         ]
       }
     }

@@ -914,4 +914,6 @@ html[data-grade="1"] .step-nav .btn, html[data-grade="2"] .step-nav .btn { min-h
 html[data-grade="1"] .q-wrap, html[data-grade="2"] .q-wrap { flex-wrap: wrap; } .q-wrap > .question { flex: 1 1 0; min-width: 0; }
 .q-wrap > .q-next-row { flex-basis: 100%; }
 .fb .speak-btn, .q-head .speak-btn { align-self: flex-start; }
-.lesson-titlebar .chip-plain { border-radius: 12px; }
+.lesson-titlebar .chip { border-radius: 12px; }
+html[data-speech="muted"] .speak-btn:not(.speak-big), html[data-speech="no-voice"] .speak-btn:not(.speak-big), html[data-speech="no-engine"] .speak-btn:not(.speak-big) { opacity: .35; }
+.fb .speak-btn { width: auto; justify-self: start; }

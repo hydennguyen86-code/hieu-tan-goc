@@ -197,7 +197,7 @@ async function main() {
           await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/home');
           await page.click('[data-subject-tab="' + course + '"]');
           await page.click('.course-page a.lesson-card[data-lesson="' + id + '"]');
-          await runEarly(page, id, mode, shotsDir && view !== 'desktop' ? path.join(shotsDir, view + '-' + mode + '-' + id) : '');
+          await runEarly(page, id, mode, shotsDir && view !== 'desktop' ? view + '-' + mode + '-' + id : '');
           await L.assertNoHScroll(page, id + ' ' + mode + ' ' + view);
           const saved = await page.evaluate((x) => { const s = JSON.parse(localStorage.getItem('kl.v1')); const p = Object.values(s.profiles).find((q) => q.name === 'Bin'); return p.lessons[x]; }, id);
           assert.equal(saved.status, 'done', id + ' saved as done'); assert.ok(saved.passed, id + ' passed');

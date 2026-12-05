@@ -308,7 +308,9 @@ const mdUnline = (s) => s.replace(/\\n/g, '\n');
 
 function mdHead(id, grade, count) {
   const who = grade ? 'học sinh lớp ' + grade + ' (' + (grade + 5) + ' tuổi)' : 'học sinh lớp 3 đến lớp 9';
-  const len = grade && grade <= 5 ? 15 : 25;
+  const len = grade && grade <= 2 ? 10 : grade && grade <= 5 ? 15 : 25;
+  // grades 1–2 cannot read yet: the app reads every line aloud with the device voice (docs/LOP1-LOP2.md)
+  const how = grade && grade <= 2 ? ', chưa tự đọc được: app đọc to từng câu bằng giọng máy, nên câu phải nghe rõ, dễ hiểu khi nghe' : ', tự đọc một mình trên máy';
   return [
     '# Sửa tiếng Việt · ' + id,
     '',
@@ -316,7 +318,7 @@ function mdHead(id, grade, count) {
     '',
     '## Hướng dẫn cho Gemini',
     '',
-    'Bạn là biên tập viên tiếng Việt cho app học song ngữ Việt–Anh theo SGK Kết nối tri thức. Người đọc là ' + who + ', tự đọc một mình trên máy. Tệp có ' + count + ' mục, mỗi mục là một câu trong app. Hãy sửa dòng `vi:` cho tự nhiên, như bố mẹ Việt Nam kiên nhẫn nói với con, không giọng dịch từ tiếng Anh.',
+    'Bạn là biên tập viên tiếng Việt cho app học song ngữ Việt–Anh theo SGK Kết nối tri thức. Người đọc là ' + who + how + '. Tệp có ' + count + ' mục, mỗi mục là một câu trong app. Hãy sửa dòng `vi:` cho tự nhiên, như bố mẹ Việt Nam kiên nhẫn nói với con, không giọng dịch từ tiếng Anh.',
     '',
     'Luật bắt buộc:',
     '1. Chỉ sửa phần chữ sau `vi:`. Không đổi dòng `### …` (key), không đổi các dòng `where:`, `maxWords:`, `en:`. Không thêm, bớt hay đổi thứ tự mục.',

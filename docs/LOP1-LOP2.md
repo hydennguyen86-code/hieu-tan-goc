@@ -664,3 +664,14 @@ Dòng `ref` của hai bài trong manifest ghi "(chờ đối chiếu SGK)", hi�
 - `npm test`; `python3 -m unittest discover -s tests -p '*_test.py'`; `npm run test:e2e`; `node tests/e2e/family.js`; `node tests/e2e/grade4.js` (gồm luồng lớp 3 và lớp 7).
 - `node tests/e2e/early.js` (và `BROWSER=webkit`): bộ đọc giả lập, sáu tình huống (có tiếng, tắt tiếng, thiếu giọng tiếng Việt, không có bộ đọc, lỗi, giọng không báo xong). Mỗi tình huống: tạo bé lớp 1, mở hai bài từ trang môn, đi hết 7 bước chỉ bằng chạm, kiểm lưu tiến độ và tải lại trang.
 - `node tests/e2e/early-real-voice.js`: giọng thật của máy (Mac: Linh), đi hết hai bài, rồi tắt tiếng.
+
+### 9.5 Kết quả theo thiết bị (06/12/2026)
+| Thiết bị, trình duyệt | Có tiếng | Tắt tiếng | Thiếu giọng / lỗi / treo | Đã thử thế nào |
+|---|---|---|---|---|
+| Mac, Google Chrome 158 (thật) | Đạt: giọng Linh đọc thật, "Nghe lại" đọc bước 1 trong 8–10 giây, kết thúc "end"; đi hết 7 bước cả hai bài | Đạt: im lặng, vẫn trả lời được | Giả lập trên Chromium: đạt cả 4 tình huống | `early-real-voice.js` với Chrome thật; `early.js` |
+| Mac, Safari 27.2 (thật) | Đạt phần giọng: trang thử giọng thấy "Linh vi-VN", đọc xong câu thử ("end", 4,3 giây), không cần chạm trên Mac | Chưa thử trên Safari thật | Chưa thử trên Safari thật | Không điều khiển tự động được Safari (máy chưa bật "Allow remote automation"), nên chưa đi hết bài trên Safari thật |
+| Mac, WebKit 27.2 (Playwright, cùng nhân với Safari) | Đạt: giọng Linh đọc thật, đi hết 7 bước cả hai bài | Đạt | Giả lập: đạt cả 4 tình huống | `early-real-voice.js`, `early.js` với `BROWSER=webkit` |
+| iPad | Chưa thử (không có máy thật) | Chưa thử | Chưa thử | Giao diện khổ iPad 820×1180 đã thử trên Chromium và WebKit |
+| Android | Chưa thử (không có máy thật) | Chưa thử | Chưa thử | Chưa có tài liệu chính thức xác nhận giọng tiếng Việt |
+
+Khi có iPad hoặc Android: tạo bé lớp 1, vào trang Bố mẹ, mục "Giọng đọc cho lớp 1–2", bấm "Thử giọng", ghi lại tên giọng và kết quả hiện ra (`end` là đọc xong; `no-voice` là máy thiếu giọng tiếng Việt). Sau đó mở hai bài, bấm "Nghe lại" ở bước 1.

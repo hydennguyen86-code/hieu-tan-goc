@@ -309,6 +309,7 @@
         var key = off ? 'speakMuted' : st === 'no-engine' ? 'speakNoEngine' : st === 'no-voice' ? 'speakNoVoice' : bad ? 'speakError' : null;
         if (key) note.appendChild(bi(t(key), 'p', 'muted small'));
         note.setAttribute('data-state', off ? 'muted' : bad ? 'error' : st);
+        root.document.documentElement.setAttribute('data-speech', off ? 'muted' : st);   // dims the small loudspeakers too
       }
       toggle.addEventListener('click', function () { KL.speak.setMuted(KL.store.soundOn(p)); draw(); });
       draw();
