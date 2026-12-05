@@ -1822,6 +1822,8 @@ const EXPECTED_LINKS = {
   'toan7-t5': ['m7-proportion', 'm7-proportional', 'm7-polynomial', 'm7-probability', 'm7-triangle-sides'],
   'khtn7-t3': ['b7-plant-transport'], 'khtn7-t4': ['b7-responses', 'b7-growth'], 'khtn7-t5': ['b7-growth', 'b7-reproduction']
 };
+/* Toán 3 tháng 4: Phần 4 (Bài 70–72) now links to the lesson "Nhân, chia trong phạm vi 100 000" (own line, so other PRs editing the table above do not clash). */
+EXPECTED_LINKS['toan3-t4'] = ['m3-muldiv-100000', 'm3-clock', 'm3-money'];
 for (const [id] of exams) {
   test(`${id}: "Xem lại bài" links open lessons of the same grade and subject`, () => {
     const exam = get(id);
