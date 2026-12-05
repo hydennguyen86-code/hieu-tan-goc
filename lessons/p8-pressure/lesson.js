@@ -109,11 +109,11 @@
   var picPressDown = pic(
     T(200, 30, 'Viên gạch nằm trên mặt bàn', 'A brick lying on a table', { size: 18, weight: 800, fill: INK }) +
     rect(40, 140, 320, 16, WOOD, '#78350f', 3) + rect(62, 156, 14, 72, WOOD, '#78350f', 2) + rect(324, 156, 14, 72, WOOD, '#78350f', 2) +
-    bricks(120, 140, FACE.big, 7, 1, '2 kg') +
-    arr(190, 141, 190, 222, RED, 6) +
-    '<path d="M203,140 L203,153 L190,153" fill="none" stroke="#fff" stroke-width="2.5"/>' +
-    T(204, 184, 'áp lực', 'pressing force', { size: 18, weight: 800, fill: RED, anchor: 'start' }) +
-    T(204, 226, 'F = 20 N', 'F = 20 N', { size: 18, weight: 800, fill: RED, anchor: 'start' }), 240);
+    bricks(109, 140, FACE.big, 5, 1) +
+    arr(159, 80, 159, 140, RED, 6) +
+    '<path d="M173,140 L173,127 L159,127" fill="none" stroke="#fff" stroke-width="2.5"/>' +
+    T(244, 88, 'áp lực', 'pressing force', { size: 18, weight: 800, fill: RED, anchor: 'start' }) +
+    T(244, 133, 'F = 20 N', 'F = 20 N', { size: 18, weight: 800, fill: RED, anchor: 'start' }), 240);
 
   /* Chain A2: a thumb pushes a drawing pin into a wall: the force is horizontal, at right angles to the wall */
   var picThumb = pic(
@@ -131,9 +131,9 @@
     rect(20, 170, 360, 14, '#d6d3d1', EDGE, 2) +
     rect(80, 100, 110, 70, '#fdba74', '#9a3412', 6) + line(80, 135, 190, 135, '#9a3412', 2) +
     arr(190, 135, 330, 135, GREEN, 6) +
-    T(286, 96, 'lực kéo, song song với sàn', 'pull, parallel to the floor', { size: 16, weight: 800, fill: GREEN }) +
-    arr(135, 171, 135, 236, RED, 6) +
-    T(152, 218, 'áp lực lên sàn', 'pressing force on the floor', { size: 17, weight: 800, fill: RED, anchor: 'start' }), 256);
+    T(281, 92, 'lực kéo song song sàn', 'pull parallel to floor', { size: 18, weight: 800, fill: GREEN }) +
+    arr(135, 126, 135, 170, RED, 6) +
+    T(135, 217, 'áp lực lên sàn', 'pressing force on the floor', { size: 18, weight: 800, fill: RED, anchor: 'start' }), 256);
 
   /* Chain B1: the brick sunk into sand three ways, same F = 20 N; depths 10, 20, 40 px (1000, 2000, 4000 Pa) */
   var picSink3 = pic(
@@ -251,7 +251,7 @@
     var s = '<svg viewBox="0 0 400 660" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="660" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,112 L100,130"/><path d="M200,112 L300,130"/><path d="M200,112 L200,502"/></g>';
     /* 1: pressing force at right angles (brick on a table, 4 px per cm) */
-    s += cell(8, 130, 184, 170, rect(26, 200, 148, 10, WOOD, '#78350f', 2) + bricks(50, 200, FACE.big, 4, 1) + arr(90, 202, 90, 244, RED, 5),
+    s += cell(8, 130, 184, 170, rect(26, 200, 148, 10, WOOD, '#78350f', 2) + bricks(50, 200, FACE.big, 4, 1) + arr(90, 160, 90, 200, RED, 5),
       'Lực ép vuông góc', 'Force at right angles', RED);
     /* 2: small S, deeper dent (3 px per cm; depths 6 and 24 px for 1000 and 4000 Pa) */
     s += cell(208, 130, 184, 170, tray(222, 362, 196, 244, 8) + sunk(238, 196, FACE.big, 3, 1, pa(20, 200)) + sunk(322, 196, FACE.small, 3, 1, pa(20, 50)),
@@ -277,7 +277,7 @@
 
   KL.registerLesson({
     id: 'p8-pressure',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Cùng một viên gạch, sao đặt kiểu này lún sâu, kiểu kia lún nông? Vì sao dao sắc dễ cắt, còn ván trượt lại giúp đi trên tuyết không bị lún?',
       'The same brick sinks deep one way and only a little another way. Why? Why does a sharp knife cut easily, and why do skis keep you on top of snow?'),

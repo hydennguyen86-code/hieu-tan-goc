@@ -150,7 +150,7 @@
     T(382, 82, '≠', '≠', { size: 44, weight: 800, fill: RED }));
   var picSplit = pic(bracket(50, 80, 38) + T(65, 28, '1 mm', '1 mm', { size: 18, weight: 800, fill: BLUE }) + ruler(50, 50, 30, 0, 10, true, 50) +
     '<rect x="51" y="51" width="28" height="22" fill="#7dd3fc" opacity="0.6"/>' + T(200, 196, '1 cm = 10 mm', '1 cm = 10 mm', BIG));
-  var picRead42 = pic(eraser(0, 232, 44, 36) + dashV(232, 44, 96) + dashV(200, 34, 96, BLUE) + bracket(200, 232, 30) +
+  var picRead42 = pic('<path d="M40 44H226Q232 44 232 50V74Q232 80 226 80H40L46 71L40 62L46 53Z" fill="#fb7185" stroke="#7f1d1d" stroke-width="3"/>' + dashV(232, 44, 96) + dashV(200, 34, 96, BLUE) + bracket(200, 232, 30) +
     T(216, 22, '2 mm', '2 mm', { size: 18, weight: 800, fill: BLUE }) + ruler(40, 96, 16, 30, 50, true, 40) +
     T(200, 206, '4 cm + 2 mm = 42 mm', '4 cm + 2 mm = 42 mm', { size: 24, weight: 800, fill: DPURPLE }));
   var picZero = pic(T(200, 32, 'bắt đầu ở vạch 1', 'starts at the 1 mark', { size: 20, weight: 800, fill: RED }) +
@@ -162,16 +162,16 @@
   var picSweets = pic(candyBag(120, 104, 1.2) + T(300, 100, '≈ 100 g', '≈ 100 g', { size: 34, weight: 800, fill: '#9d174d' }) +
     T(300, 152, 'nhẹ', 'light', { size: 24, weight: 800, fill: INK }));
   var picRice = pic(sack(110, 120, 1.05) + T(110, 150, '5 kg', '5 kg', { size: 30, weight: 800, fill: '#92400e' }) +
-    T(290, 96, '= 5000 g', '= 5000 g', { size: 34, weight: 800, fill: RED }) + T(290, 148, 'số dài quá!', 'too long!', { size: 22, weight: 800, fill: INK }));
+    T(290, 96, '= 5 000 g', '= 5,000 g', { size: 34, weight: 800, fill: RED }) + T(290, 148, 'số dài quá!', 'too long!', { size: 22, weight: 800, fill: INK }));
   var picKg = pic(kgBalance(true) + T(320, 150, '10 × 100 g', '10 × 100 g', { size: 20, weight: 800, fill: INK }) +
-    T(200, 208, '1 kg = 1000 g', '1 kg = 1000 g', { size: 26, weight: 800, fill: GREEN }));
+    T(200, 208, '1 kg = 1 000 g', '1 kg = 1,000 g', { size: 26, weight: 800, fill: GREEN }));
   var picPick = pic('<line x1="200" y1="24" x2="200" y2="196" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>' +
     candyBag(100, 80, 0.95) + T(100, 190, 'g', 'g', { size: 48, weight: 800, fill: '#9d174d' }) +
     sack(300, 84, 0.72) + T(300, 190, 'kg', 'kg', { size: 48, weight: 800, fill: '#92400e' }));
 
   /* why · chain 3: millilitres and litres */
   var picSpoon = pic(spoon(80, 96, 1) + T(300, 100, 'vài ml', 'a few ml', { size: 32, weight: 800, fill: '#c2410c' }));
-  var picLitre = pic(bottle(60, 46, 100, 150) + T(280, 86, '1000 ml', '1000 ml', { size: 32, weight: 800, fill: BLUE }) +
+  var picLitre = pic(bottle(60, 46, 100, 150) + T(280, 86, '1 000 ml', '1,000 ml', { size: 32, weight: 800, fill: BLUE }) +
     T(280, 146, '= 1 lít', '= 1 litre', { size: 32, weight: 800, fill: DPURPLE }));
   var picHalf = pic(bottle(22, 66, 56, 84) + T(105, 120, '+', '+', { size: 36, weight: 800, fill: INK }) + bottle(132, 66, 56, 84) +
     T(220, 120, '=', '=', { size: 36, weight: 800, fill: INK }) + bottle(254, 36, 92, 114) +
@@ -188,8 +188,8 @@
     '<rect x="300" y="96" width="40" height="40" rx="3" fill="#475569" stroke="#1e293b" stroke-width="3"/>' +
     T(80, 140, 'to, nhẹ', 'big, light', { size: 20, weight: 800, fill: '#be185d' }) + T(320, 176, 'nhỏ, nặng', 'small, heavy', { size: 20, weight: 800, fill: '#334155' }));
   var picConvert = pic(T(200, 62, '1 cm = 10 mm', '1 cm = 10 mm', { size: 28, weight: 800, fill: '#c2410c' }) +
-    T(200, 116, '1 kg = 1000 g', '1 kg = 1000 g', { size: 28, weight: 800, fill: GREEN }) +
-    T(200, 170, '1 lít = 1000 ml', '1 litre = 1000 ml', { size: 28, weight: 800, fill: BLUE }));
+    T(200, 116, '1 kg = 1 000 g', '1 kg = 1,000 g', { size: 28, weight: 800, fill: GREEN }) +
+    T(200, 170, '1 lít = 1 000 ml', '1 litre = 1,000 ml', { size: 28, weight: 800, fill: BLUE }));
   var picThermo = pic('<rect x="62" y="34" width="36" height="36" rx="6" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>' +
     '<circle cx="180" cy="52" r="20" fill="#fde68a" stroke="#92400e" stroke-width="3"/><circle cx="173" cy="47" r="2.5" fill="#92400e"/><circle cx="187" cy="47" r="2.5" fill="#92400e"/><path d="M171,58 Q180,65 189,58" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>' +
     '<path d="M330,70 L370,70 L366,48 L334,48 Z" fill="#94a3b8" stroke="#334155" stroke-width="3"/><path d="M340,42 q-6,-8 0,-16 M352,42 q-6,-8 0,-16 M364,42 q-6,-8 0,-16" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>' +
@@ -205,8 +205,8 @@
     }
     var s = '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>';
     s += cell(20, 20, ruler(60, 92, 25, 0, 10, true, 30), ['ĐỘ DÀI', 'LENGTH'], ['1 cm = 10 mm', '1 cm = 10 mm'], '#fff7ed', '#c2410c');
-    s += cell(410, 20, '<g transform="translate(435 66) scale(0.7)">' + kgBalance(false) + '</g>', ['KHỐI LƯỢNG', 'MASS'], ['1 kg = 1000 g', '1 kg = 1000 g'], '#f0fdf4', GREEN);
-    s += cell(20, 330, spoon(90, 450, 0.7) + bottle(220, 420, 70, 90), ['THỂ TÍCH', 'VOLUME'], ['1 lít = 1000 ml', '1 litre = 1000 ml'], '#f0f9ff', BLUE);
+    s += cell(410, 20, '<g transform="translate(435 66) scale(0.7)">' + kgBalance(false) + '</g>', ['KHỐI LƯỢNG', 'MASS'], ['1 kg = 1 000 g', '1 kg = 1,000 g'], '#f0fdf4', GREEN);
+    s += cell(20, 330, spoon(90, 450, 0.7) + bottle(220, 420, 70, 90), ['THỂ TÍCH', 'VOLUME'], ['1 lít = 1 000 ml', '1 litre = 1,000 ml'], '#f0f9ff', BLUE);
     s += cell(410, 330, '<g transform="translate(391 350) scale(0.9)">' + thermoH(80, 100) + '</g>' +
       T(463, 484, '0', '0', { size: 22, weight: 800, fill: BLUE }) + T(553, 484, '37', '37', { size: 22, weight: 800, fill: GREEN }) + T(706, 484, '100', '100', { size: 22, weight: 800, fill: RED }),
       ['NHIỆT ĐỘ', 'TEMPERATURE'], ['°C', '°C'], '#fef2f2', RED);
@@ -220,7 +220,7 @@
 
   KL.registerLesson({
     id: 'm3-measure',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Hai cục tẩy đều “khoảng 4 cm” mà vẫn khác nhau. Con sẽ chọn đúng đơn vị: mm, cm, g, kg, ml, lít, °C.', 'Two erasers are both “about 4 cm” yet different. Pick the right unit: mm, cm, g, kg, ml, litre, °C.'),
 
@@ -228,9 +228,9 @@
       { vi: 'mi-li-mét (mm)', en: 'millimetre (mm)', note: q('đơn vị đo độ dài rất nhỏ, 1 cm = 10 mm', 'a tiny unit of length: 1 cm = 10 mm') },
       { vi: 'xăng-ti-mét (cm)', en: 'centimetre (cm)', note: q('đo độ dài vật nhỏ, như cây bút', 'measures small things, like a pen') },
       { vi: 'gam (g)', en: 'gram (g)', note: q('đo khối lượng vật nhẹ, như gói kẹo', 'measures light things, like a bag of sweets') },
-      { vi: 'ki-lô-gam (kg)', en: 'kilogram (kg)', note: q('1 kg = 1000 g', '1 kg = 1000 g') },
+      { vi: 'ki-lô-gam (kg)', en: 'kilogram (kg)', note: q('1 kg = 1 000 g', '1 kg = 1,000 g') },
       { vi: 'mi-li-lít (ml)', en: 'millilitre (ml)', note: q('đo lượng nước ít, như một thìa thuốc', 'measures a little water, like a spoon of medicine') },
-      { vi: 'lít (l)', en: 'litre (l)', note: q('1 lít = 1000 ml', '1 litre = 1000 ml') },
+      { vi: 'lít (l)', en: 'litre (l)', note: q('1 lít = 1 000 ml', '1 litre = 1,000 ml') },
       { vi: 'độ C (°C)', en: 'degree Celsius (°C)', note: q('đơn vị đo nhiệt độ', 'the unit of temperature') },
       { vi: 'cân đĩa, ca đong, nhiệt kế', en: 'pan balance, measuring jug, thermometer', note: q('dụng cụ đo khối lượng, nước và nhiệt độ', 'tools for mass, water and temperature') },
       { vi: 'vạch chia', en: 'scale mark', note: q('những vạch nhỏ trên thước, ca đong, nhiệt kế', 'the small lines on a ruler, jug or thermometer') }
@@ -305,21 +305,21 @@
           { type: 'chain', title: q('Vì sao có cả gam và ki-lô-gam?', 'Why do we have both grams and kilograms?'), items: [
             { svg: picSweets, alt: q('Một gói kẹo nhẹ, khoảng 100 g.', 'A light bag of sweets, about 100 g.'),
               text: q('Gói kẹo nhẹ, khoảng 100 g. Đo bằng gam là vừa.', 'A bag of sweets is light, about 100 g. Grams fit well.') },
-            { svg: picRice, alt: q('Bao gạo 5 kg. Viết ra gam là 5000 g, số dài quá.', 'A 5 kg bag of rice. In grams it is 5000 g, a long number.'),
-              text: q('Bao gạo 5 kg. Viết ra gam là 5000 g: số dài quá!', 'A bag of rice is 5 kg. In grams that is 5000 g: too long!') },
-            { svg: picKg, alt: q('Cân đĩa thăng bằng: quả cân 1 kg ở một bên, 10 quả cân 100 g ở bên kia. 1 kg = 1000 g.', 'A level pan balance: a 1 kg weight on one side, ten 100 g weights on the other. 1 kg = 1000 g.'),
-              text: q('Vật nặng dùng đơn vị lớn hơn: 1 kg = 1000 g.', 'Heavy things use a bigger unit: 1 kg = 1000 g.') },
+            { svg: picRice, alt: q('Bao gạo 5 kg. Viết ra gam là 5 000 g, số dài quá.', 'A 5 kg bag of rice. In grams it is 5,000 g, a long number.'),
+              text: q('Bao gạo 5 kg. Viết ra gam là 5 000 g: số dài quá!', 'A bag of rice is 5 kg. In grams that is 5,000 g: too long!') },
+            { svg: picKg, alt: q('Cân đĩa thăng bằng: quả cân 1 kg ở một bên, 10 quả cân 100 g ở bên kia. 1 kg = 1 000 g.', 'A level pan balance: a 1 kg weight on one side, ten 100 g weights on the other. 1 kg = 1,000 g.'),
+              text: q('Vật nặng dùng đơn vị lớn hơn: 1 kg = 1 000 g.', 'Heavy things use a bigger unit: 1 kg = 1,000 g.') },
             { svg: picPick, alt: q('Gói kẹo đi với gam. Bao gạo đi với ki-lô-gam.', 'Sweets go with grams. Rice goes with kilograms.'),
               text: q('Kẹo cân bằng g, gạo cân bằng kg. Cái nào vừa thì dùng.', 'Sweets in g, rice in kg. Use whichever fits.') }
           ] },
           { type: 'check', question: { id: 'c-kg', type: 'mcq',
             prompt: q('Bao gạo nặng 5 kg. Bao gạo nặng bao nhiêu gam?', 'A bag of rice weighs 5 kg. How many grams is that?'),
             options: [
-              { text: q('5000 g', '5000 g'), correct: true, feedback: q('Đúng! 1 kg = 1000 g, nên 5 kg = 5 × 1000 = 5000 g.', 'Yes! 1 kg = 1000 g, so 5 kg = 5 × 1000 = 5000 g.') },
-              { text: q('500 g', '500 g'), feedback: q('500 g mới là nửa ki-lô-gam. 1 kg có tới 1000 g, không phải 100 g.', '500 g is only half a kilogram. 1 kg is 1000 g, not 100 g.') },
-              { text: q('1005 g', '1005 g'), feedback: q('Con cộng 1000 với 5. Nhưng 5 kg là 5 lần 1000 g, nên phải nhân.', 'You added 1000 and 5. But 5 kg is 5 times 1000 g, so we multiply.') }
+              { text: q('5 000 g', '5,000 g'), correct: true, feedback: q('Đúng! 1 kg = 1 000 g, nên 5 kg = 5 × 1 000 = 5 000 g.', 'Yes! 1 kg = 1,000 g, so 5 kg = 5 × 1,000 = 5,000 g.') },
+              { text: q('500 g', '500 g'), feedback: q('500 g mới là nửa ki-lô-gam. 1 kg có tới 1 000 g, không phải 100 g.', '500 g is only half a kilogram. 1 kg is 1,000 g, not 100 g.') },
+              { text: q('1 005 g', '1,005 g'), feedback: q('Con cộng 1 000 với 5. Nhưng 5 kg là 5 lần 1 000 g, nên phải nhân.', 'You added 1,000 and 5. But 5 kg is 5 times 1,000 g, so we multiply.') }
             ],
-            explain: q('Muốn đổi kg sang g, con nhân với 1000.', 'kg to g: multiply by 1000.') } },
+            explain: q('Muốn đổi kg sang g, con nhân với 1 000.', 'kg to g: multiply by 1,000.') } },
           { type: 'figure', svg: figPillow,
             alt: q('Cân đĩa nghiêng. Cục sắt nhỏ nặng 800 g ở đĩa phải chúi xuống, gối bông to nặng 300 g ở đĩa trái bay lên. Đây là số minh hoạ.', 'A tilted balance: the small iron block of 800 g on the right sinks, the big pillow of 300 g on the left rises. Illustrative numbers.'),
             caption: q('To không có nghĩa là nặng.', 'Big does not mean heavy.') },
@@ -327,21 +327,21 @@
           { type: 'chain', title: q('Vì sao có mi-li-lít và lít?', 'Why do we have millilitres and litres?'), items: [
             { svg: picSpoon, alt: q('Một thìa thuốc ho, chỉ vài ml.', 'A spoon of cough medicine, only a few ml.'),
               text: q('Thìa thuốc ho chỉ vài ml. Lít thì to quá, ml là vừa.', 'A spoon of cough medicine is a few ml. A litre is too big; ml fits.') },
-            { svg: picLitre, alt: q('Chai nước to chứa 1000 ml, tức là 1 lít.', 'A big bottle holds 1000 ml, which is 1 litre.'),
-              text: q('Chai to chứa 1000 ml. Nói gọn hơn: 1 lít.', 'A big bottle holds 1000 ml. Say it shorter: 1 litre.') },
+            { svg: picLitre, alt: q('Chai nước to chứa 1 000 ml, tức là 1 lít.', 'A big bottle holds 1,000 ml, which is 1 litre.'),
+              text: q('Chai to chứa 1 000 ml. Nói gọn hơn: 1 lít.', 'A big bottle holds 1,000 ml. Say it shorter: 1 litre.') },
             { svg: picHalf, alt: q('Hai chai 500 ml đổ vào được đầy một chai 1 lít.', 'Two 500 ml bottles fill one 1 litre bottle.'),
-              text: q('1 lít = 1000 ml. Chai 500 ml là nửa lít.', '1 litre = 1000 ml. A 500 ml bottle is half a litre.') },
+              text: q('1 lít = 1 000 ml. Chai 500 ml là nửa lít.', '1 litre = 1,000 ml. A 500 ml bottle is half a litre.') },
             { svg: picUnits, alt: q('Đơn vị lớn cho số gọn: cm, kg, lít. Đơn vị nhỏ cho số chính xác: mm, g, ml.', 'Big units keep numbers short: cm, kg, litre. Small units are exact: mm, g, ml.'),
               text: q('Đơn vị lớn thì gọn. Đơn vị nhỏ thì chính xác.', 'A big unit is short. A small unit is exact.') }
           ] },
           { type: 'check', question: { id: 'c-ml', type: 'mcq',
             prompt: q('Một chai nước 1 lít rót đầy các ly, mỗi ly 250 ml. Rót được mấy ly?', 'A 1 litre bottle fills cups of 250 ml. How many cups?'),
             options: [
-              { text: q('4 ly', '4 cups'), correct: true, feedback: q('Đúng! 1 lít = 1000 ml. 250 ml được lấy 4 lần là 1000 ml.', 'Yes! 1 litre = 1000 ml. 250 ml taken 4 times makes 1000 ml.') },
+              { text: q('4 ly', '4 cups'), correct: true, feedback: q('Đúng! 1 lít = 1 000 ml. 250 ml được lấy 4 lần là 1 000 ml.', 'Yes! 1 litre = 1,000 ml. 250 ml taken 4 times makes 1,000 ml.') },
               { text: q('2 ly', '2 cups'), feedback: q('2 ly mới được 500 ml, là nửa chai. Còn 500 ml nữa.', '2 cups is only 500 ml, half the bottle. 500 ml is left.') },
-              { text: q('250 ly', '250 cups'), feedback: q('Con lấy số 250 làm số ly. Hãy xem 250 ml nhân mấy thì được 1000 ml.', 'You used 250 as the number of cups. Ask: 250 ml times what makes 1000 ml?') }
+              { text: q('250 ly', '250 cups'), feedback: q('Con lấy số 250 làm số ly. Hãy xem 250 ml nhân mấy thì được 1 000 ml.', 'You used 250 as the number of cups. Ask: 250 ml times what makes 1,000 ml?') }
             ],
-            explain: q('1000 ml chia cho 250 ml là 4 ly.', '1000 ml shared into 250 ml cups is 4 cups.') } },
+            explain: q('1 000 ml chia cho 250 ml là 4 ly.', '1,000 ml shared into 250 ml cups is 4 cups.') } },
           { type: 'figure', svg: picThermo,
             alt: q('Nhiệt kế từ 0 đến 100 °C. Nước đá tan là 0 °C. Người khoẻ khoảng 37 °C. Nước sôi là 100 °C.', 'A thermometer from 0 to 100 °C. Melting ice is 0 °C. A healthy body is about 37 °C. Boiling water is 100 °C.'),
             caption: q('Ba mốc nên nhớ.', 'Three landmarks to remember.') },
@@ -351,12 +351,12 @@
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ: chọn đơn vị vừa với vật. Độ dài: thước có vạch mm, 1 cm = 10 mm. Khối lượng: cân đĩa, 1 kg = 1000 g. Thể tích: thìa và chai, 1 lít = 1000 ml. Nhiệt độ: nhiệt kế, 0, 37, 100 °C.', 'Diagram: pick the unit that fits. Length: a ruler with mm marks, 1 cm = 10 mm. Mass: a pan balance, 1 kg = 1000 g. Volume: a spoon and a bottle, 1 litre = 1000 ml. Temperature: a thermometer, 0, 37, 100 °C.'),
+          alt: q('Sơ đồ: chọn đơn vị vừa với vật. Độ dài: thước có vạch mm, 1 cm = 10 mm. Khối lượng: cân đĩa, 1 kg = 1 000 g. Thể tích: thìa và chai, 1 lít = 1 000 ml. Nhiệt độ: nhiệt kế, 0, 37, 100 °C.', 'Diagram: pick the unit that fits. Length: a ruler with mm marks, 1 cm = 10 mm. Mass: a pan balance, 1 kg = 1,000 g. Volume: a spoon and a bottle, 1 litre = 1,000 ml. Temperature: a thermometer, 0, 37, 100 °C.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picRead42, alt: q('Thước có vạch mm, cục tẩy dài 42 mm.', 'A ruler with mm marks; the eraser is 42 mm.'),
             text: q('Đồ nhỏ thì dùng đơn vị nhỏ.', 'Small things need a small unit.') },
-          { svg: picConvert, alt: q('1 cm = 10 mm. 1 kg = 1000 g. 1 lít = 1000 ml.', '1 cm = 10 mm. 1 kg = 1000 g. 1 litre = 1000 ml.'),
+          { svg: picConvert, alt: q('1 cm = 10 mm. 1 kg = 1 000 g. 1 lít = 1 000 ml.', '1 cm = 10 mm. 1 kg = 1,000 g. 1 litre = 1,000 ml.'),
             text: q('Nhớ ba phép đổi này.', 'Remember these three.') },
           { svg: picZero, alt: q('Bút đặt từ vạch 1 đến vạch 5: dài 4 cm.', 'A pencil from the 1 mark to the 5 mark: 4 cm long.'),
             text: q('Đo từ vạch 0, hoặc trừ vạch đầu.', 'Start at 0, or take away the start mark.') },
@@ -430,11 +430,11 @@
             items: [
               { text: q('800 g', '800 g') },
               { text: q('1 kg', '1 kg') },
-              { text: q('1100 g', '1100 g') },
+              { text: q('1 100 g', '1,100 g') },
               { text: q('2 kg', '2 kg') }
             ],
-            wrongFeedback: q('Con hãy đổi hết về gam: 1 kg = 1000 g, 2 kg = 2000 g. Rồi so sánh.', 'Put them all in grams: 1 kg = 1000 g, 2 kg = 2000 g. Then compare.'),
-            explain: q('800 g, 1000 g, 1100 g, 2000 g. Đổi về cùng đơn vị rồi so sánh.', '800 g, 1000 g, 1100 g, 2000 g. Change to the same unit, then compare.') },
+            wrongFeedback: q('Con hãy đổi hết về gam: 1 kg = 1 000 g, 2 kg = 2 000 g. Rồi so sánh.', 'Put them all in grams: 1 kg = 1,000 g, 2 kg = 2,000 g. Then compare.'),
+            explain: q('800 g, 1 000 g, 1 100 g, 2 000 g. Đổi về cùng đơn vị rồi so sánh.', '800 g, 1,000 g, 1,100 g, 2,000 g. Change to the same unit, then compare.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: q('Đổi 5 cm sang mm. Phép tính nào đúng?', 'Change 5 cm to mm. Which sum is right?'),
@@ -485,11 +485,11 @@
             prompt: q('Mẹ mua 2 kg gạo. Mẹ nấu cơm hết 500 g. Còn lại bao nhiêu gam?', 'Mum buys 2 kg of rice. Cooking uses 500 g. How many grams are left?'),
             answer: 1500, tolerance: 0, unit: q('g', 'g'),
             commonErrors: [
-              { value: 1000, feedback: q('Con đã đổi 2 kg ra 2000 g, nhưng lại trừ nhầm 1000. Mẹ chỉ nấu hết 500 g.', 'You changed 2 kg to 2000 g but took away 1000. Cooking used only 500 g.') },
-              { value: 2500, feedback: q('2500 là 2000 + 500, con đã cộng. Mẹ nấu hết 500 g thì con phải trừ đi.', '2500 is 2000 + 500: you added. Cooking used up 500 g, so subtract.') }
+              { value: 1000, feedback: q('Con đã đổi 2 kg ra 2 000 g, nhưng lại trừ nhầm 1 000. Mẹ chỉ nấu hết 500 g.', 'You changed 2 kg to 2,000 g but took away 1,000. Cooking used only 500 g.') },
+              { value: 2500, feedback: q('2 500 là 2 000 + 500, con đã cộng. Mẹ nấu hết 500 g thì con phải trừ đi.', '2,500 is 2,000 + 500: you added. Cooking used up 500 g, so subtract.') }
             ],
-            wrongFeedback: q('Con hãy đổi 2 kg ra gam, được 2000 g. Rồi trừ đi 500 g.', 'Change 2 kg to grams: 2000 g. Then take away 500 g.'),
-            explain: q('2000 g − 500 g = 1500 g.', '2000 g − 500 g = 1500 g.') }
+            wrongFeedback: q('Con hãy đổi 2 kg ra gam, được 2 000 g. Rồi trừ đi 500 g.', 'Change 2 kg to grams: 2,000 g. Then take away 500 g.'),
+            explain: q('2 000 g − 500 g = 1 500 g.', '2,000 g − 500 g = 1,500 g.') }
         ],
         mission: q('Cùng bố mẹ đọc số cân in trên bao gạo, gói mì. Rồi đo 3 món trong cặp, ghi bằng mm. Đặt đầu vật ở vạch 0. Không đụng vào nước nóng.', 'With a parent, read the mass printed on a rice bag and a noodle packet. Then measure 3 things in your school bag, in mm. Start each thing at 0. Do not touch hot water.')
       },
@@ -500,9 +500,9 @@
             back: q('1 cm = 10 mm. Đồ nhỏ cần đơn vị nhỏ để đo chính xác.', '1 cm = 10 mm. Small things need a small unit to be exact.'),
             figure: { svg: figRuler, alt: q('Thước có vạch mm, cục tẩy dài 42 mm.', 'A ruler with mm marks; the eraser is 42 mm.') } },
           { id: 'kg-g', front: q('1 kg bằng mấy g? Khi nào dùng kg?', '1 kg equals how many g? When do we use kg?'),
-            back: q('1 kg = 1000 g. Vật nặng như bao gạo dùng kg cho gọn.', '1 kg = 1000 g. Heavy things like rice use kg to stay short.') },
+            back: q('1 kg = 1 000 g. Vật nặng như bao gạo dùng kg cho gọn.', '1 kg = 1,000 g. Heavy things like rice use kg to stay short.') },
           { id: 'l-ml', front: q('1 lít bằng mấy ml? Cho ví dụ dùng ml.', '1 litre equals how many ml? Give an example for ml.'),
-            back: q('1 lít = 1000 ml. Một thìa thuốc ho chỉ vài ml.', '1 litre = 1000 ml. A spoon of cough medicine is a few ml.') },
+            back: q('1 lít = 1 000 ml. Một thìa thuốc ho chỉ vài ml.', '1 litre = 1,000 ml. A spoon of cough medicine is a few ml.') },
           { id: 'ruler-zero', front: q('Vật đặt ở vạch 1 cm, đầu kia ở 9 cm. Dài bao nhiêu?', 'An object starts at 1 cm and ends at 9 cm. How long?'),
             back: q('9 − 1 = 8 cm. Lấy số đầu phải trừ số đầu trái, hoặc đặt vật ở vạch 0.', '9 − 1 = 8 cm. Right number minus left number, or start at 0.') },
           { id: 'big-heavy', front: q('Vật to có luôn nặng hơn không? Cho ví dụ.', 'Is a bigger thing always heavier? Give an example.'),
