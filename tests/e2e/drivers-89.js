@@ -227,4 +227,110 @@ D['m8-linear-eq'] = async function (page) {
   await waitAll(page, 'm8-linear-eq', ['move-term', 'scale-both', 'level-check', 'solve-x']);
 };
 
+/* ---- Toán 8 wave 2: shared SVG pointer helpers. Geometry (viewBox -> screen) is read from the page; every action is
+ * a real mouse event at that screen point. The point must be the topmost element there, else it is reported. ---- */
+/** Scroll the explore-step SVG with this viewBox to the middle of the screen (as a child would) and return it. */
+async function svgOf(page, viewBox) {
+  const loc = page.locator(EX + 'svg[viewBox="' + viewBox + '"]').first();
+  await loc.waitFor({ state: 'visible' });
+  await loc.evaluate((s) => s.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(50);
+  return loc;
+}
+/** Screen point of viewBox point (x, y) of svg; throws if something else covers it or it is off-screen. */
+async function svgXY(svg, x, y, what) {
+  const r = await svg.evaluate((s, p) => {
+    const m = s.getScreenCTM(), sx = m.a * p.x + m.c * p.y + m.e, sy = m.b * p.x + m.d * p.y + m.f;
+    const top = document.elementFromPoint(sx, sy);
+    return { x: sx, y: sy, inside: !!top && (top === s || s.contains(top)), vw: innerWidth, vh: innerHeight };
+  }, { x, y });
+  if (r.x < 0 || r.y < 0 || r.x > r.vw || r.y > r.vh) throw new Error((what || 'point') + ' is off-screen at ' + Math.round(r.x) + ',' + Math.round(r.y));
+  if (!r.inside) throw new Error((what || 'point') + ' is covered by another element at ' + Math.round(r.x) + ',' + Math.round(r.y));
+  return r;
+}
+async function svgTap(page, svg, x, y, what) { const p = await svgXY(svg, x, y, what); await page.mouse.click(p.x, p.y); }
+async function svgDrag(page, svg, from, to, what) {
+  const a = await svgXY(svg, from.x, from.y, what), b = await svgXY(svg, to.x, to.y, what + ' target');
+  await page.mouse.move(a.x, a.y); await page.mouse.down();
+  await page.mouse.move(b.x, b.y, { steps: 12 }); await page.mouse.up();
+}
+/** Range input: tap its thumb, then arrow keys until it shows `target` (each key press is a real input event). */
+async function slideTo(page, range, target) {
+  await range.scrollIntoViewIfNeeded();
+  const f = await range.evaluate((r) => (r.value - r.min) / (r.max - r.min));
+  const box = await range.boundingBox();
+  await page.mouse.click(box.x + 8 + f * (box.width - 16), box.y + box.height / 2);
+  for (let k = 0; k < 60; k++) {
+    const v = +(await range.inputValue());
+    if (v === target) return;
+    await range.press(v < target ? 'ArrowRight' : 'ArrowLeft');
+  }
+  throw new Error('slider never reached ' + target);
+}
+
+/* Word problems: car delay slider 1 -> 2; drag the two right distance chips (ids from the widget's pure tray model)
+ * into their q cells; Interest tab, money slider to the amount the model's solveInterest gives (350). */
+D['m8-word-problems'] = async function (page) {
+  const ranges = page.locator(EX + 'input.wk-range');
+  await slideTo(page, ranges.nth(0), 2);
+  await waitTask(page, 'delay');
+  const vCar = +(await ranges.nth(1).inputValue());
+  const svg = await svgOf(page, '0 0 400 300');
+  const placed = {};
+  for (const want of ['bike', 'car']) {
+    const g = await page.evaluate((a) => {
+      const m = KL.widgets['m8-word-problems/table-lab'].model;
+      const left = m.tray(2, a.vCar).filter((e) => !a.placed.includes(e.id));
+      return { chips: m.chipBoxes(left), slots: m.slots() };
+    }, { vCar, placed: Object.keys(placed) });
+    const c = g.chips.find((r) => r.id === want), s = g.slots.find((r) => r.name === want);
+    await svgDrag(page, svg, { x: c.x + c.w / 2, y: c.y + c.h / 2 }, { x: s.x + s.w / 2, y: s.y + s.h / 2 }, 'chip ' + want);
+    placed[want] = 1;
+  }
+  await waitTask(page, 'fill');
+  await page.locator(EX + '.wk-controls').first().locator('button').nth(1).click();
+  const want = await page.evaluate(() => { const m = KL.widgets['m8-word-problems/table-lab'].model; return m.solveInterest(m.WANT, m.RA, m.RB, m.TOTAL); });
+  await slideTo(page, ranges.nth(2), want);
+  await waitAll(page, 'm8-word-problems', ['delay', 'fill', 'interest']);
+};
+
+/* Point lab: tap lattice points (1;0), (−1;0) on y = x² − 1, then (1;2) in the same column but off the graph;
+ * Table mode: tap the value the model predicts, "Another one", tap it again. */
+D['m8-functions-graphs'] = async function (page) {
+  const svg = await svgOf(page, '0 0 400 252');
+  const fr = await page.evaluate(() => { const m = KL.widgets['m8-functions-graphs/point-lab'].model, f = m.planeFrame();
+    return [[1, 0], [-1, 0], [1, 2]].map((p) => ({ x: f.X(p[0]), y: f.Y(p[1]) })); });
+  for (const p of fr) await svgTap(page, svg, p.x, p.y, 'plane point');
+  await waitAll(page, 'm8-functions-graphs', ['place', 'on', 'same-x']);
+  await pick(page, 'mode', 'table');
+  const y = await page.evaluate(() => KL.widgets['m8-functions-graphs/point-lab'].model.predict('sq').y);
+  await pick(page, 'options', String(y));
+  await tap(page, '[data-role="next"]');
+  await pick(page, 'options', String(y));
+  await waitAll(page, 'm8-functions-graphs', ['place', 'on', 'same-x', 'predict']);
+};
+
+/* Line lab: drag the orange handle Q (tilts the line) onto the row of P, so a = 0; then tap test point A. */
+D['m8-linear-function'] = async function (page) {
+  const svg = await svgOf(page, '0 0 400 330');
+  const q = await page.locator(EX + '[data-role="handle-a"]').evaluate((c) => ({ x: +c.getAttribute('cx'), y: +c.getAttribute('cy') }));
+  const pY = +(await page.locator(EX + '[data-role="handle-b"]').getAttribute('cy'));
+  await svgDrag(page, svg, q, { x: q.x, y: q.y + 50 }, 'handle Q');        // tilt first (a changes)
+  await waitTask(page, 'drag-line');
+  const q2 = await page.locator(EX + '[data-role="handle-a"]').evaluate((c) => ({ x: +c.getAttribute('cx'), y: +c.getAttribute('cy') }));
+  await svgDrag(page, svg, q2, { x: q2.x, y: pY }, 'handle Q');           // same height as P -> flat
+  await waitTask(page, 'flat-line');
+  await tap(page, '[data-test="A"]');
+  await waitAll(page, 'm8-linear-function', ['drag-line', 'flat-line', 'test-point']);
+};
+
+/* Slope lab (A(−3;−1) fixed): drag B to (1;−2) falls, to (1;−1) flat, to (−2;3) a = 4 steeper than slide B. */
+D['m8-slope'] = async function (page) {
+  const svg = await svgOf(page, '0 0 400 230');
+  const pos = (x, y) => ({ x: 40 + (x + 4) * 30, y: 16 + (4 - y) * 30 });   // the widget's own grid: u = 30, X0 = 40, Y0 = 16
+  const B = () => page.locator(EX + '[data-role="handle-b"]').evaluate((c) => ({ x: +c.getAttribute('cx'), y: +c.getAttribute('cy') }));
+  for (const t of [[1, -2], [1, -1], [-2, 3]]) await svgDrag(page, svg, await B(), pos(t[0], t[1]), 'point B');
+  await waitAll(page, 'm8-slope', ['drag', 'down', 'flat', 'steep']);
+};
+
 module.exports = D;
