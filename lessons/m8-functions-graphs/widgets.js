@@ -508,7 +508,7 @@
       st.order.forEach(function (k) {
         var v = p.options[k];
         if (v == null) return;
-        var cls = 'wk-btn' + (st.answered != null && near(v, p.y) ? ' ok' : '');
+        var cls = '.wk-btn' + (st.answered != null && near(v, p.y) ? '.ok' : '');
         optRow.appendChild(h('button' + cls, { type: 'button', 'data-value': String(v), disabled: st.answered != null ? true : null,
           onclick: function () {
             st.answered = v;
