@@ -56,7 +56,7 @@
   var figMedians = card(tri(MED.A, MED.B, MED.C, '#dbeafe') + seg(MED.A, MED.M, RED, 3, '', 'median') + seg(MED.B, MED.N, RED, 3, '', 'median') + seg(MED.C, MED.P, RED, 3, '', 'median') +
     dot(MED.M) + dot(MED.N) + dot(MED.P) + dot(MED.G, RED) +
     T(150, 22, 'A', '', LBL) + T(26, 214, 'B', '', LBL) + T(374, 214, 'C', '', LBL) + T(MED.M[0], 222, 'M', '', LBL) + T(MED.N[0] + 18, MED.N[1] - 6, 'N', '', LBL) + T(MED.P[0] - 18, MED.P[1] - 6, 'P', '', LBL) +
-    T(MED.G[0] + 18, MED.G[1] + 22, 'G', '', { size: 20, weight: 900, fill: RED }) +
+    T(r2(MED.G[0] + 13), r2(MED.G[1] - 19), 'G', '', { size: 20, weight: 900, fill: RED }) +
     '<path d="M' + (MED.M[0] - 50) + ',192 l0,16 M' + (MED.M[0] - 46) + ',192 l0,16 M' + (MED.M[0] + 46) + ',192 l0,16 M' + (MED.M[0] + 50) + ',192 l0,16" stroke="' + INK + '" stroke-width="2"/>', 232);
   var medFig = fig(figMedians, 'Tam giác ABC. Ba đoạn màu đỏ nối A với trung điểm M của BC, B với trung điểm N của CA, C với trung điểm P của AB; ba đoạn cắt nhau tại G.', 'Triangle ABC. Three red segments join A to the midpoint M of BC, B to the midpoint N of CA, C to the midpoint P of AB; they meet at G.');
 
@@ -74,14 +74,26 @@
     dot(BIS.I, RED) + T(BIS.I[0] + 14, BIS.I[1] + 20, 'I', '', { size: 20, weight: 900, fill: RED }) +
     T(120, 22, 'A', '', LBL) + T(26, 214, 'B', '', LBL) + T(374, 214, 'C', '', LBL) + T(BIS.D[0], 222, 'D', '', LBL) + T(BIS.E[0] + 16, BIS.E[1] - 4, 'E', '', LBL) + T(BIS.F[0] - 16, BIS.F[1] - 4, 'F', '', LBL), 232);
 
-  /* ---------- hình: ba ngôi nhà A, B, C và cái giếng chưa biết đặt ở đâu ---------- */
-  function house(p, letter) {
+  /* ---------- hình: ba ngôi nhà A, B, C (tam giác nhọn) và cái giếng đặt đúng ở giao ba đường trung trực ---------- */
+  /** Nhà vẽ quanh điểm p (giữa thân nhà); chữ ghi dưới nhà. */
+  function house(p, letter, side) {
     var x = p[0], y = p[1];
-    return '<path d="M' + (x - 24) + ',' + y + ' L' + x + ',' + (y - 22) + ' L' + (x + 24) + ',' + y + ' Z" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/><rect x="' + (x - 18) + '" y="' + y + '" width="36" height="28" fill="#fef3c7" stroke="#92400e" stroke-width="2.5"/>' +
-      T(x, y + 52, letter, '', LBL);
+    return '<path d="M' + (x - 24) + ',' + (y - 14) + ' L' + x + ',' + (y - 36) + ' L' + (x + 24) + ',' + (y - 14) + ' Z" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/>' +
+      '<rect class="house" data-name="' + letter + '" x="' + (x - 18) + '" y="' + (y - 14) + '" width="36" height="28" fill="#fef3c7" stroke="#92400e" stroke-width="2.5"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="3" fill="#92400e"/>' + (side ? T(x + 40, y + 8, letter, '', LBL) : T(x, y + 38, letter, '', LBL));
   }
-  var figWell = card('<rect x="0" y="0" width="400" height="230" rx="16" fill="#f0fdf4"/>' + house([80, 40], 'A') + house([320, 60], 'B') + house([180, 160], 'C') +
-    '<circle cx="200" cy="96" r="18" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>' + T(200, 104, '?', '', { size: 22, weight: 900, fill: RED }), 230);
+  /** Tâm đường tròn qua ba điểm (giao ba đường trung trực), tính bằng toạ độ. */
+  function circumcentre(A, B, C) {
+    var d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1]));
+    var a2 = A[0] * A[0] + A[1] * A[1], b2 = B[0] * B[0] + B[1] * B[1], c2 = C[0] * C[0] + C[1] * C[1];
+    return [r2((a2 * (B[1] - C[1]) + b2 * (C[1] - A[1]) + c2 * (A[1] - B[1])) / d), r2((a2 * (C[0] - B[0]) + b2 * (A[0] - C[0]) + c2 * (B[0] - A[0])) / d)];
+  }
+  var WELL = { A: [90, 60], B: [310, 70], C: [190, 200] };   // ba góc đều nhọn nên giếng nằm trong tam giác
+  WELL.O = circumcentre(WELL.A, WELL.B, WELL.C);
+  var figWell = card('<rect x="0" y="0" width="400" height="230" rx="16" fill="#f0fdf4"/>' +
+    seg(WELL.O, WELL.A, '#94a3b8', 2, '6 5', 'to-house') + seg(WELL.O, WELL.B, '#94a3b8', 2, '6 5', 'to-house') + seg(WELL.O, WELL.C, '#94a3b8', 2, '6 5', 'to-house') +
+    house(WELL.A, 'A') + house(WELL.B, 'B') + house(WELL.C, 'C', true) +
+    '<circle class="well" cx="' + WELL.O[0] + '" cy="' + WELL.O[1] + '" r="17" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>' + T(WELL.O[0], WELL.O[1] + 8, '?', '', { size: 22, weight: 900, fill: RED }), 230);
 
   /* ---------- hình: hai đường cao AD, BE cắt nhau tại H; đường CH kéo dài (nét đứt) ---------- */
   var ALT = { A: [140, 30], B: [70, 200], C: [310, 200] };
@@ -199,7 +211,7 @@
           o('Giao điểm ba đường trung tuyến của tam giác ABC', 'Where the medians of ABC meet', 'Trọng tâm nói chung không cách đều ba đỉnh. Điểm cách đều ba đỉnh là giao ba đường trung trực.', 'The centroid is not usually equally far from the vertices.'),
           o('Giao điểm ba đường phân giác của tam giác ABC', 'Where the angle bisectors of ABC meet', 'Giao ba phân giác cách đều ba cạnh, không phải ba đỉnh.', 'That point is equally far from the sides, not the vertices.')
         ], 'Mỗi điểm trên trung trực của AB cách đều A và B. Giao ba đường trung trực cách đều cả A, B, C.', 'Points on the perpendicular bisector of AB are equally far from A and B; the meeting point is equally far from A, B, C.',
-          fig(figWell, 'Ba ngôi nhà A, B, C nằm ở ba chỗ khác nhau, không thẳng hàng. Ở giữa có cái giếng với dấu hỏi.', 'Three houses A, B, C, not in a line, with a well marked with a question mark between them.')),
+          fig(figWell, 'Ba ngôi nhà A, B, C không thẳng hàng. Cái giếng có dấu hỏi nằm ở chỗ cách đều ba nhà: ba đoạn nét đứt từ giếng tới ba nhà dài bằng nhau.', 'Three houses A, B, C, not in a line. A well with a question mark stands equally far from all three: the three dashed lines to the houses are the same length.')),
         q('m7-circum-dist', 'compute', 'O là giao điểm ba đường trung trực của tam giác ABC, OA = 5 cm. Tính OC.', 'O is where the perpendicular bisectors of ABC meet, OA = 5 cm. Find OC.', [
           ok('5 cm', '5 cm'),
           o('10 cm', '10 cm', 'Con nhân đôi như với trọng tâm. Giao ba trung trực cách đều ba đỉnh: OA = OB = OC.', 'You doubled it as with a centroid. This point is equally far from the vertices: OA = OB = OC.'),

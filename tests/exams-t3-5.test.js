@@ -1666,7 +1666,7 @@ test('khtn7-t4: answers match responses, plant growth, and development concepts'
     ['k7-nail', /^Vẫn ở khoảng 1,5 m$/i, /^Still at about 1\.5 m$/i],
     ['k7-pupa', /^Nhộng$/i, /^Pupa$/i],
     ['k7-unlike', /nòng nọc khác hẳn ếch/i, /tadpole is unlike a frog/i],
-    ['k7-tilapia', /sống được nhưng lớn chậm hơn ở 30 °C/i, /live but grow slower than at 30 °C/i],
+    ['k7-tilapia', /sống được nhưng lớn chậm hơn so với ở 30 °C/i, /live but grow slower than they do at 30 °C/i],
     ['k7-dark', /thân dài, mảnh, lá vàng nhạt/i, /long, thin stems with pale yellow leaves/i],
     ['k7-flood', /rễ thiếu oxygen.*chậm lớn/i, /starves roots of oxygen/i],
     ['k7-cover', /giữ ấm/i, /keeping them warm/i],
@@ -1836,3 +1836,25 @@ for (const [id] of exams) {
     assert.deepEqual(linked, [...EXPECTED_LINKS[id]].sort());
   });
 }
+
+/* Review of PR #12: the well must be drawn where the three perpendicular bisectors meet, inside an acute triangle. */
+test('toan7-t4: the well is equally far from the three houses, inside an acute triangle', () => {
+  const svg = svgOf(math74('m7-well'));
+  const houses = svgElements(svg, 'rect').filter((rect) => rect.class === 'house')
+    .map((rect) => [Number(rect.x) + Number(rect.width) / 2, Number(rect.y) + Number(rect.height) / 2]);
+  assert.equal(houses.length, 3);
+  const well = only(svgElements(svg, 'circle').filter((circle) => circle.class === 'well'), 'the well');
+  const O = [Number(well.cx), Number(well.cy)];
+  const d = houses.map(([x, y]) => Math.hypot(x - O[0], y - O[1]));
+  assert.ok(Math.max(...d) - Math.min(...d) < 0.5, 'distances ' + d.map((v) => v.toFixed(2)).join(', '));
+  houses.forEach((P, i) => {
+    const Q = houses[(i + 1) % 3], R = houses[(i + 2) % 3];
+    assert.ok((Q[0] - P[0]) * (R[0] - P[0]) + (Q[1] - P[1]) * (R[1] - P[1]) > 0, 'angle at house ' + i + ' is acute');
+  });
+  // inside: same side of every edge as the opposite vertex
+  const side = (P, Q, X) => Math.sign((Q[0] - P[0]) * (X[1] - P[1]) - (Q[1] - P[1]) * (X[0] - P[0]));
+  houses.forEach((P, i) => {
+    const Q = houses[(i + 1) % 3], R = houses[(i + 2) % 3];
+    assert.equal(side(P, Q, O), side(P, Q, R), 'the well is inside the triangle');
+  });
+});

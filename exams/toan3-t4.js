@@ -31,13 +31,13 @@
       var a = onCircle(cx, cy, r - 3, i * 6), b = onCircle(cx, cy, r - (i % 5 ? 8 : 14), i * 6);
       s += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + INK + '" stroke-width="' + (i % 5 ? 1.5 : 3) + '"/>';
     }
-    var hp = onCircle(cx, cy, r * 0.5, (h % 12) * 30 + m * 0.5), mp = onCircle(cx, cy, r * 0.8, m * 6);
+    (numbers || [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]).forEach(function (n) {   // số vẽ trước, kim vẽ sau nên không che kim
+      var p = onCircle(cx, cy, r - 30, n * 30);
+      s += T(p.x, p.y + 8, String(n), '', { size: 22, weight: 800, fill: INK });
+    });
+    var hp = onCircle(cx, cy, r * 0.5, (h % 12) * 30 + m * 0.5), mp = onCircle(cx, cy, r - 12, m * 6);   // kim phút dài tới vòng vạch
     s += '<line class="hand-hour" x1="' + cx + '" y1="' + cy + '" x2="' + hp.x + '" y2="' + hp.y + '" stroke="' + BLUE + '" stroke-width="8" stroke-linecap="round"/>';
     s += '<line class="hand-minute" x1="' + cx + '" y1="' + cy + '" x2="' + mp.x + '" y2="' + mp.y + '" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>';
-    (numbers || [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]).forEach(function (n) {
-      var p = onCircle(cx, cy, r - 30, n * 30);
-      s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="13" fill="#fff" opacity="0.85"/>' + T(p.x, p.y + 8, String(n), '', { size: 22, weight: 800, fill: INK });
-    });
     return s + '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="' + INK + '"/>';
   }
   var figKem = card(clock(200, 116, 100, 8, 50), 232);
@@ -50,16 +50,16 @@
   /* ---------- hình: tờ lịch tháng 3 năm 2027 (ngày 1/3/2027 là Thứ Hai) ---------- */
   var CAL_FIRST = 0, CAL_DAYS = 31;   // cột 0 = Thứ Hai
   var figCalendar = (function () {
-    var x0 = 18, w = 52, y0 = 94, hgt = 38, s = '<rect x="10" y="10" width="380" height="306" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="3"/>';
-    s += '<rect x="10" y="10" width="380" height="58" rx="12" fill="' + RED + '"/>' + T(200, 36, 'Tháng 3 năm 2027', 'March 2027', { size: 22, weight: 900, fill: '#fff' });
+    var x0 = 18, w = 52, y0 = 112, hgt = 38, s = '<rect x="10" y="10" width="380" height="316" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<path d="M10,22 a12,12 0 0 1 12,-12 h356 a12,12 0 0 1 12,12 v6 h-380 Z" fill="' + RED + '"/>' + T(200, 54, 'Tháng 3 năm 2027', 'March 2027', { size: 22, weight: 900, fill: '#b91c1c' });   // dòng tiếng Anh nằm dưới, trên nền trắng
     ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach(function (d, i) { s += T(x0 + w * i + w / 2, y0 - 2, d, '', { size: 22, weight: 900, fill: i === 6 ? RED : BLUE }); });
     for (var d = 1; d <= CAL_DAYS; d++) {
       var cell = CAL_FIRST + d - 1, c = cell % 7, r = Math.floor(cell / 7);
       s += T(x0 + w * c + w / 2, y0 + 36 + r * hgt, String(d), '', { size: 22, weight: 800, fill: c === 6 ? RED : INK });
     }
-    return card(s, 326);
+    return card(s, 336);
   })();
-  var calFig = fig(figCalendar, 'Tờ lịch tháng 3 năm 2027. Hàng đầu ghi T2, T3, T4, T5, T6, T7, CN. Ngày 1 nằm ở cột T2, ngày 31 nằm ở cột T4.', 'A calendar for March 2027. Columns are Mon to Sun. The 1st is in the Monday column, the 31st in the Wednesday column.');
+  var calFig = fig(figCalendar, 'Tờ lịch tháng 3 năm 2027. Hàng đầu ghi T2, T3, T4, T5, T6, T7, CN. Ngày 1 nằm ở cột T2, ngày 31 nằm ở cột T4.', 'A calendar for March 2027. The columns are T2 (Monday) to CN (Sunday). The 1st is in the T2 (Monday) column, the 31st in the T4 (Wednesday) column.');
 
   /* ---------- hình: tiền ---------- */
   var NOTE = { '20 000': '#93c5fd', '10 000': '#fcd34d', '5 000': '#a5b4fc', '2 000': '#d6b98c', '50 000': '#f9a8d4' };
@@ -111,19 +111,19 @@
     ] },
     { title: { vi: 'Phần 2 · Tháng – năm (Bài 66–67)', en: 'Part 2 · Months and years (Lessons 66–67)' }, items: [
       q('t3-cal-8', 'compute', 'Xem tờ lịch. Ngày 8 tháng 3 năm 2027 là thứ mấy?', 'Look at the calendar. What day of the week is 8 March 2027?', [
-        o('Thứ Hai', 'Monday', 'Đúng rồi. Số 8 nằm ở cột T2.', 'Right. The 8 is in the Mon column.', true),
-        o('Chủ nhật', 'Sunday', 'Con dò nhầm sang cột bên trái. Từ số 8 dò thẳng lên hàng đầu là T2.', 'You slid into the column on the left. Straight up from 8 is Mon.'),
-        o('Thứ Ba', 'Tuesday', 'Con dò nhầm sang cột bên phải. Từ số 8 dò thẳng lên hàng đầu là T2.', 'You slid into the column on the right. Straight up from 8 is Mon.')
-      ], 'Tìm số 8 trên tờ lịch rồi dò thẳng lên hàng tên thứ: T2, tức Thứ Hai.', 'Find 8 and look straight up to the day row: Mon.', calFig),
+        o('Thứ Hai', 'Monday', 'Đúng rồi. Số 8 nằm ở cột T2.', 'Right. The 8 is in the T2 (Monday) column.', true),
+        o('Chủ nhật', 'Sunday', 'Con dò nhầm sang cột bên trái. Từ số 8 dò thẳng lên hàng đầu là T2.', 'You slid into the column on the left. Straight up from 8 is T2 (Monday).'),
+        o('Thứ Ba', 'Tuesday', 'Con dò nhầm sang cột bên phải. Từ số 8 dò thẳng lên hàng đầu là T2.', 'You slid into the column on the right. Straight up from 8 is T2 (Monday).')
+      ], 'Tìm số 8 trên tờ lịch rồi dò thẳng lên hàng tên thứ: T2, tức Thứ Hai.', 'Find 8 and look straight up to the day row: T2, which is Monday.', calFig),
       q('t3-cal-apr', 'compute', 'Tờ lịch là tháng 3 năm 2027. Tháng 3 có 31 ngày. Ngày 1 tháng 4 năm 2027 là thứ mấy?', 'The calendar shows March 2027, which has 31 days. What day is 1 April 2027?', [
         o('Thứ Năm', 'Thursday', 'Đúng rồi. Ngày 31 tháng 3 là Thứ Tư, hôm sau là Thứ Năm.', 'Right. 31 March is a Wednesday, so the next day is Thursday.', true),
         o('Thứ Tư', 'Wednesday', 'Thứ Tư là ngày 31 tháng 3. Ngày 1 tháng 4 là hôm sau đó.', 'Wednesday is 31 March. 1 April is the day after.'),
         o('Thứ Hai', 'Monday', 'Con nghĩ tháng mới luôn bắt đầu từ Thứ Hai. Ngày 1 của mỗi tháng có thể rơi vào bất kì thứ nào.', 'A new month does not always start on Monday. The 1st can be any day.')
-      ], 'Ngày 31 nằm ở cột T4 (Thứ Tư). Ngày tiếp theo, 1 tháng 4, là Thứ Năm.', 'The 31st is in the Wed column, so 1 April is Thursday.', calFig),
+      ], 'Ngày 31 nằm ở cột T4 (Thứ Tư). Ngày tiếp theo, 1 tháng 4, là Thứ Năm.', 'The 31st is in the T4 (Wednesday) column, so 1 April is Thursday.', calFig),
       q('t3-month30', 'explain', 'Trong một năm, có mấy tháng có 30 ngày?', 'How many months of the year have 30 days?', [
         o('4 tháng', '4 months', 'Đúng rồi. Tháng 4, tháng 6, tháng 9 và tháng 11.', 'Right. April, June, September and November.', true),
         o('5 tháng', '5 months', 'Con tính cả tháng 2. Tháng 2 chỉ có 28 hoặc 29 ngày.', 'You counted February. February has only 28 or 29 days.'),
-        o('6 tháng', '6 months', 'Con nghĩ mọi tháng chẵn đều có 30 ngày. Tháng 8 và tháng 12 có 31 ngày, tháng 2 có 28 hoặc 29 ngày.', 'You thought every even month has 30 days. August and December have 31, February 28 or 29.')
+        o('6 tháng', '6 months', 'Con nghĩ mọi tháng chẵn đều có 30 ngày. Tháng 8, tháng 10 và tháng 12 có 31 ngày, tháng 2 có 28 hoặc 29 ngày.', 'You thought every even month has 30 days. August, October and December have 31, February 28 or 29.')
       ], 'Các tháng có 30 ngày: tháng 4, 6, 9, 11. Tháng 2 có 28 hoặc 29 ngày, các tháng còn lại có 31 ngày.', '30 days: April, June, September, November. February has 28 or 29; the rest have 31.'),
       q('t3-august', 'explain', 'Tháng 8 có bao nhiêu ngày?', 'How many days are there in August?', [
         o('31 ngày', '31 days', 'Đúng rồi. Tháng 7 và tháng 8 đứng liền nhau, đều có 31 ngày.', 'Right. July and August are next to each other and both have 31 days.', true),

@@ -36,11 +36,11 @@
       s += '<path class="sector" d="M' + cx + ',' + cy + ' L' + a.x + ',' + a.y + ' A' + r + ',' + r + ' 0 0 1 ' + b.x + ',' + b.y + ' Z" fill="' + SPIN_FILL[i] + '" stroke="' + INK + '" stroke-width="2.5"/>' +
         T(m.x, m.y + 9, String(i + 1), '', { size: 26, weight: 900, fill: INK });
     }
-    var tip = onCircle(cx, cy, r * 0.78, 250);
-    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + tip.x + '" y2="' + tip.y + '" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="9" fill="' + INK + '"/>';
+    var tip = onCircle(cx, cy, r * 0.8, 230);   // kim chỉ vào giữa ô số 4 nhưng lệch khỏi chữ số, có đầu mũi tên
+    s += arrow(cx, cy, tip.x, tip.y, INK, 6) + '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="' + INK + '"/>';
     return card(s, 224);
   })();
-  var spinFig = fig(figSpinner, 'Vòng quay hình tròn chia 5 phần bằng nhau, ghi các số 1, 2, 3, 4, 5. Ở tâm có mũi tên quay được.', 'A spinner split into 5 equal parts numbered 1 to 5, with an arrow at the centre.');
+  var spinFig = fig(figSpinner, 'Vòng quay hình tròn chia 5 phần bằng nhau, ghi các số 1, 2, 3, 4, 5. Ở tâm có mũi tên quay được, đang chỉ vào ô số 4.', 'A spinner split into 5 equal parts numbered 1 to 5, with an arrow at the centre, now pointing into part 4.');
 
   /* ---------- hình: hộp 4 bi đỏ, 1 bi xanh ---------- */
   var MARBLES = ['red', 'red', 'blue', 'red', 'red'];

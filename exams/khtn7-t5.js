@@ -77,7 +77,7 @@
           ok('9 cm', '9 cm'),
           o('12 cm', '12 cm', 'Đó là chiều cao vào ngày 6. Phần cao thêm là 12 − 3.', 'That is the height on day 6. The increase is 12 − 3.'),
           o('15 cm', '15 cm', 'Con cộng 3 + 12. Cao thêm là hiệu: 12 − 3.', 'You added 3 + 12. The increase is the difference: 12 − 3.')
-        ], 'Cây cao thêm 12 − 3 = 9 (cm) trong 4 ngày. Đo đều đặn mỗi ngày là cách theo dõi sinh trưởng.', 'It grew 12 − 3 = 9 cm in 4 days. Measuring regularly tracks growth.',
+        ], 'Cây cao thêm 12 − 3 = 9 (cm) trong 4 ngày. Đo đều đặn, cách vài ngày một lần, là cách theo dõi sinh trưởng.', 'It grew 12 − 3 = 9 cm in 4 days. Measuring at regular intervals tracks growth.',
           fig(figBean, 'Bảng "Chiều cao cây đậu": ngày 2 cao 3 cm, ngày 4 cao 7 cm, ngày 6 cao 12 cm.', 'Table "Bean plant height": day 2, 3 cm; day 4, 7 cm; day 6, 12 cm.')),
         q('k7-fair-test', 'explain', 'Muốn tìm hiểu ánh sáng ảnh hưởng thế nào đến sinh trưởng của cây đậu, hai chậu thí nghiệm cần như thế nào?', 'To find out how light affects bean growth, how should the two test pots be set up?', [
           ok('Giống nhau mọi thứ, chỉ khác ánh sáng', 'The same in every way except light'),
@@ -165,8 +165,8 @@
         ], 'Gà, thỏ thụ tinh trong cơ thể con cái; cá chép, ếch thụ tinh ngoài, trong nước.', 'Chickens and rabbits fertilise internally; carp and frogs externally.'),
         q('k7-sexual-adv', 'explain', 'Con sinh ra từ sinh sản hữu tính có đặc điểm gì?', 'What is true of offspring from sexual reproduction?', [
           ok('Mang đặc điểm của cả bố và mẹ', 'They have traits of both parents'),
-          o('Giống hệt cây mẹ', 'They are identical to the mother', 'Giống hệt mẹ là con của sinh sản vô tính. Hữu tính thì con nhận đặc điểm từ cả bố và mẹ.', 'Identical offspring come from asexual reproduction.'),
-          o('Chỉ giống cây bố', 'They are like the father only', 'Hợp tử có giao tử của cả bố và mẹ, nên con mang đặc điểm của cả hai.', 'The zygote has gametes from both, so offspring take after both.')
+          o('Giống hệt mẹ', 'They are identical to the mother', 'Giống hệt mẹ là con của sinh sản vô tính. Hữu tính thì con nhận đặc điểm từ cả bố và mẹ.', 'Identical offspring come from asexual reproduction.'),
+          o('Chỉ giống bố', 'They are like the father only', 'Hợp tử có giao tử của cả bố và mẹ, nên con mang đặc điểm của cả hai.', 'The zygote has gametes from both, so offspring take after both.')
         ], 'Hữu tính tạo ra con đa dạng, mang đặc điểm của cả bố và mẹ; nhờ đó người ta lai tạo giống mới.', 'Sexual reproduction makes varied offspring with traits of both parents, useful for breeding new varieties.')
       ] },
     { title: { vi: 'Phần 4 · Điều khiển sinh sản (Bài 41) và cơ thể là một thể thống nhất (Bài 42)', en: 'Part 4 · Controlling reproduction (Lesson 41) and the organism as a whole (Lesson 42)' },
@@ -179,7 +179,7 @@
         q('k7-carp', 'predict', 'Cá chép chỉ đẻ trứng khi nhiệt độ nước trên 15 °C. Mùa xuân, nước ao 20 °C. Cá chép trong ao có thể đẻ trứng không?', 'Carp only spawn when the water is above 15 °C. In spring the pond is 20 °C. Can the carp spawn?', [
           ok('Có thể, vì nước đã trên 15 °C', 'Yes, the water is above 15 °C'),
           o('Không, cá chỉ đẻ khi nước rất lạnh', 'No, carp only spawn in very cold water', 'Ngược lại: nước dưới 15 °C thì cá chưa đẻ. 20 °C đã đủ ấm.', 'The opposite: below 15 °C they do not spawn. 20 °C is warm enough.'),
-          o('Không biết, nhiệt độ không ảnh hưởng', 'Cannot say; temperature has no effect', 'Nhiệt độ ảnh hưởng rõ đến sinh sản của cá chép: phải trên 15 °C.', 'Temperature clearly matters: it must be above 15 °C.')
+          o('Không, vì nhiệt độ không ảnh hưởng đến việc cá đẻ', 'No, temperature does not affect spawning', 'Nhiệt độ ảnh hưởng rõ đến sinh sản của cá chép: phải trên 15 °C.', 'Temperature clearly matters: it must be above 15 °C.')
         ], 'Nhiệt độ ảnh hưởng đến sinh sản; người nuôi dựa vào đó để cho cá đẻ đúng lúc.', 'Temperature affects reproduction; farmers use this to time spawning.'),
         q('k7-spray', 'real-world', 'Vì sao không nên phun thuốc trừ sâu lúc cây ăn quả đang ra hoa rộ?', 'Why should fruit trees not be sprayed with insecticide while in full flower?', [
           ok('Để không giết ong, bướm thụ phấn', 'To avoid killing the bees that pollinate'),

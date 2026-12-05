@@ -113,7 +113,7 @@
           o('Lá đang sinh trưởng', 'The leaves growing', 'Sinh trưởng là to ra, nặng thêm. Cụp lá là phản ứng với va chạm.', 'Growth is getting bigger. Folding is a reaction to touch.')
         ], 'Lá trinh nữ cụp lại khi bị chạm, đó là cảm ứng của thực vật.', 'Mimosa leaves fold when touched: a plant response.'),
         q('k7-no-nerves', 'find-error', 'Bình nói: "Cây không có hệ thần kinh nên không có cảm ứng." Bình sai ở đâu?', 'Binh says: "Plants have no nerves, so they cannot respond." What is wrong?', [
-          ok('Cây vẫn có cảm ứng, chỉ là phản ứng chậm', 'Plants do respond, just slowly'),
+          ok('Cây vẫn có cảm ứng, thường chậm hơn động vật', 'Plants do respond, usually more slowly than animals'),
           o('Bình đúng, cảm ứng cần có hệ thần kinh', 'Binh is right: responses need nerves', 'Cây vẫn hướng về ánh sáng, nước, va chạm. Cây có cảm ứng, chỉ thường chậm, mất nhiều giờ, nhiều ngày.', 'Plants turn to light, water and touch. They respond, but usually over hours or days.'),
           o('Cây có hệ thần kinh nằm trong rễ', 'Plants have nerves in their roots', 'Cây không có hệ thần kinh ở đâu cả. Cây vẫn có cảm ứng theo cách khác động vật.', 'Plants have no nerves anywhere. They respond in a different way from animals.')
         ], 'Thực vật có cảm ứng (hướng sáng, hướng nước, hướng tiếp xúc) dù không có hệ thần kinh; phản ứng thường chậm.', 'Plants respond without nerves, usually slowly.'),
@@ -187,7 +187,7 @@
       ],
       items: [
         q('k7-tilapia', 'explain', 'Đồ thị cho biết tốc độ lớn của cá rô phi theo nhiệt độ nước. Nuôi cá trong nước 38 °C thì sao?', 'The graph shows how fast tilapia grow at different water temperatures. What happens at 38 °C?', [
-          ok('Cá sống được nhưng lớn chậm hơn ở 30 °C', 'They live but grow slower than at 30 °C'),
+          ok('Cá sống được nhưng lớn chậm hơn so với ở 30 °C', 'They live but grow slower than they do at 30 °C'),
           o('Cá lớn nhanh hơn vì nước ấm hơn', 'They grow faster because it is warmer', 'Nóng hơn không có nghĩa là tốt hơn. Đỉnh đồ thị ở 30 °C; qua mức đó cá lớn chậm lại.', 'Warmer is not always better. The peak is at 30 °C; above it growth slows.'),
           o('Cá chết ngay', 'They die at once', 'Cá chỉ chết khi nước trên 42 °C (hoặc dưới 5,6 °C). 38 °C vẫn nằm trong khoảng cá sống được.', 'They die only above 42 °C (or below 5.6 °C). 38 °C is still within their range.')
         ], 'Cá rô phi lớn nhanh nhất ở 30 °C (nhiệt độ cực thuận); từ 5,6 °C đến 42 °C cá sống được, càng xa 30 °C càng lớn chậm.', 'Tilapia grow fastest at 30 °C; they live between 5.6 °C and 42 °C, growing slower further from 30 °C.',
@@ -196,7 +196,7 @@
           ok('Thân dài, mảnh, lá vàng nhạt', 'Long, thin stems with pale yellow leaves'),
           o('Thân thấp, to, lá xanh đậm', 'Short, thick stems with dark green leaves', 'Thiếu ánh sáng cây không mập lên mà vươn dài, yếu, lá không xanh.', 'In the dark plants do not get sturdy; they stretch, weak and pale.'),
           o('Mọc giống hệt cây để ngoài sáng', 'Just like plants kept in the light', 'Ánh sáng ảnh hưởng tới sinh trưởng. Cây trong tối vươn dài, yếu ớt, lá vàng.', 'Light affects growth. Plants in the dark grow tall, weak and yellow.')
-        ], 'Thiếu ánh sáng, cây vươn dài nhưng yếu, lá vàng nhạt vì không quang hợp được.', 'Without light, seedlings stretch, weak and pale, as they cannot photosynthesise.'),
+        ], 'Thiếu ánh sáng, cây vươn dài nhưng yếu. Lá vàng nhạt vì thiếu ánh sáng, lá không tạo được chất diệp lục.', 'Without light, seedlings stretch and grow weak. The leaves are pale because without light they cannot make chlorophyll.'),
         q('k7-flood', 'real-world', 'Nam nghĩ: "Tưới thật đẫm, ngập cả chậu thì cây lớn nhanh nhất." Vì sao Nam sai?', 'Nam thinks: "Flooding the pot every day makes the plant grow fastest." Why is he wrong?', [
           ok('Ngập úng làm rễ thiếu oxygen, cây chậm lớn', 'Waterlogging starves roots of oxygen'),
           o('Nam đúng, càng nhiều nước cây càng lớn', 'Nam is right: more water, more growth', 'Mỗi nhân tố có mức thích hợp. Nước quá nhiều cũng có hại như quá ít.', 'Each factor has a best level. Too much water harms like too little.'),

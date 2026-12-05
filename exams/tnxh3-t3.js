@@ -153,7 +153,7 @@
       ], 'Vận động vừa sức, ăn uống hợp lí và nghỉ ngơi đủ giúp cơ quan tuần hoàn khoẻ mạnh.', 'Exercise that suits you, sensible food and enough rest keep the system healthy.'),
       q('n3-tight', 'explain', 'Vì sao không nên mặc quần áo, đi giày dép quá chật?', 'Why should we not wear clothes and shoes that are too tight?', [
         o('Vì máu khó đi qua các mạch máu', 'Blood cannot flow easily in the vessels', 'Đúng rồi. Đồ quá chật bó chặt, làm máu khó lưu thông.', 'Right. Tight things squeeze, so blood cannot flow well.', true),
-        o('Vì chỉ làm quần áo nhanh rách', 'Only because the clothes tear faster', 'Đồ chật có thể nhanh rách, nhưng điều quan trọng hơn là nó bó chặt, làm máu khó lưu thông.', 'Tight clothes may tear, but more importantly they squeeze and slow the blood.'),
+        o('Vì quần áo chật nhanh rách', 'Because tight clothes tear faster', 'Đồ chật có thể nhanh rách, nhưng điều quan trọng hơn là nó bó chặt, làm máu khó lưu thông.', 'Tight clothes may tear, but more importantly they squeeze and slow the blood.'),
         o('Vì làm tim ngừng đập', 'Because it stops the heart', 'Đồ chật không làm tim ngừng đập. Nó bó chặt chỗ tay, chân, làm máu ở đó khó đi qua.', 'Tight clothes do not stop the heart. They squeeze arms and legs so blood flows badly there.')
       ], 'Quần áo, giày dép vừa vặn giúp máu lưu thông dễ dàng.', 'Clothes and shoes that fit let the blood flow easily.')
     ] },

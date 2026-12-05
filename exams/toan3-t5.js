@@ -52,7 +52,7 @@
     return s;
   }
   var figTally = (function () {
-    var s = T(200, 32, 'Màu con thích', 'Favourite colour', { size: 22, weight: 900, fill: BLUE });
+    var s = T(200, 32, 'Màu các bạn thích', 'Favourite colours', { size: 22, weight: 900, fill: BLUE });
     TALLY.forEach(function (r, i) {
       var y = 86 + i * 56;
       s += '<circle cx="34" cy="' + y + '" r="12" fill="' + r[3] + '" stroke="' + INK + '" stroke-width="2"/>' + T(96, y + 8, r[0], r[1], LBL);
@@ -100,7 +100,7 @@
   })();
   function bottle(x) {
     return '<path class="bottle" d="M' + (x + 16) + ',40 h20 v18 q22,10 22,34 v86 q0,8 -8,8 h-48 q-8,0 -8,-8 v-86 q0,-24 22,-34 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>' +
-      '<rect x="' + (x + 2) + '" y="110" width="48" height="66" fill="#7dd3fc"/>' + T(x + 26, 210, '500 ml', '', { size: 22, weight: 900, fill: INK });
+      '<path class="water" d="M' + (x - 3) + ',94 q2,-20 20,-30 h18 q18,10 20,30 v84 q0,5 -5,5 h-48 q-5,0 -5,-5 Z" fill="#7dd3fc"/>' + T(x + 26, 210, '500 ml', '', { size: 22, weight: 900, fill: INK });
   }
   var figBottles = card(bottle(54) + bottle(174) + bottle(294), 226);
 
@@ -128,7 +128,7 @@
         o('7 bạn', '7 children', 'Con chỉ đếm vạch đứng, quên vạch chéo. Mỗi nhóm có vạch chéo là 5 vạch.', 'You counted only the upright marks. A group with a slash is 5.'),
         o('2 bạn', '2 children', 'Con đếm số nhóm vạch. Phải đếm số vạch, mỗi vạch là một bạn.', 'You counted the groups. Count the marks: one mark is one child.')
       ], 'Hàng Xanh có một nhóm 5 và 3 vạch nữa, vậy là 8 bạn.', 'The Blue row has a group of 5 and 3 more: 8 children.',
-        fig(figTally, 'Bảng kiểm đếm "Màu con thích". Hàng Đỏ: một nhóm 5 vạch và 1 vạch. Hàng Xanh: một nhóm 5 vạch và 3 vạch. Hàng Vàng: 4 vạch. Mỗi nhóm 5 gồm 4 vạch đứng và 1 vạch chéo đỏ.', 'Tally chart "Favourite colour". Red: a group of 5 and 1 more. Blue: a group of 5 and 3 more. Yellow: 4 marks. Each group of 5 is 4 upright marks and a red slash.')),
+        fig(figTally, 'Bảng kiểm đếm "Màu các bạn thích". Hàng Đỏ: một nhóm 5 vạch và 1 vạch. Hàng Xanh: một nhóm 5 vạch và 3 vạch. Hàng Vàng: 4 vạch. Mỗi nhóm 5 gồm 4 vạch đứng và 1 vạch chéo đỏ.', 'Tally chart "Favourite colours". Red: a group of 5 and 1 more. Blue: a group of 5 and 3 more. Yellow: 4 marks. Each group of 5 is 4 upright marks and a red slash.')),
       q('t3-toys', 'compute', 'Trong hình có bao nhiêu đồ chơi màu xanh?', 'How many blue toys are in the picture?', [
         o('6', '6', 'Đúng rồi. 2 quả bóng xanh và 4 khối vuông xanh.', 'Right. 2 blue balls and 4 blue cubes.', true),
         o('4', '4', 'Con chỉ đếm khối vuông xanh. Còn 2 quả bóng xanh nữa.', 'You counted only the blue cubes. There are 2 blue balls too.'),
@@ -194,19 +194,19 @@
         o('625 cm', '625 cm', 'Con tính 25 × 25. Đó là cách tính diện tích, không phải chu vi.', 'You did 25 × 25. That is how to find area, not perimeter.')
       ], 'Chu vi hình vuông bằng cạnh × 4, ta có 25 × 4 = 100 (cm).', 'Perimeter of a square = side × 4 = 25 × 4 = 100 cm.',
         fig(figSquare, 'Hình vuông cạnh 25 cm, bốn cạnh có vạch đỏ cho biết dài bằng nhau.', 'A square with side 25 cm; red marks show the four sides are equal.')),
-      q('t3-bottles', 'real-world', 'Mẹ đổ hết nước ở các chai trong hình vào một cái bình. Bình có bao nhiêu mi-li-lít nước?', 'Mum pours all the bottles in the picture into a jug. How many millilitres are in the jug?', [
+      q('t3-bottles', 'real-world', 'Mỗi chai trong hình có 500 ml nước. Mẹ đổ hết nước ở các chai vào một cái bình. Bình có bao nhiêu mi-li-lít nước?', 'Each bottle in the picture holds 500 ml of water. Mum pours them all into a jug. How many millilitres are in the jug?', [
         o('1 500 ml', '1,500 ml', 'Đúng rồi. Có 3 chai nên 500 × 3 = 1 500.', 'Right. 3 bottles: 500 × 3 = 1,500.', true),
         o('503 ml', '503 ml', 'Con cộng 3 vào 500. Có 3 chai, mỗi chai 500 ml, phải nhân 500 × 3.', 'You added 3. There are 3 bottles of 500 ml: 500 × 3.'),
         o('15 000 ml', '15,000 ml', 'Con viết thừa một chữ số 0. 5 trăm × 3 = 15 trăm, tức 1 500.', 'One 0 too many. 5 hundreds × 3 = 15 hundreds, which is 1,500.')
       ], 'Đếm được 3 chai, mỗi chai 500 ml: 500 × 3 = 1 500 (ml).', 'There are 3 bottles of 500 ml: 500 × 3 = 1,500 ml.',
-        fig(figBottles, 'Ba chai nước, dưới mỗi chai ghi 500 ml.', 'Three bottles, each labelled 500 ml.'))
+        fig(figBottles, 'Ba chai đầy nước, dưới mỗi chai ghi 500 ml.', 'Three full bottles of water, each labelled 500 ml.'))
     ] }
   ];
 
   /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
   var REVIEW = {
     'm3-numbers-10000': 't3-read-num t3-prev t3-order5',
-    'm3-ops-10000': 't3-expr t3-notebooks',
+    'm3-ops-10000': 't3-notebooks',
     'm3-data-tables': 't3-trees-most t3-trees-total t3-trees-diff t3-tally t3-toys',
     'm3-perimeter-area': 't3-area-review t3-square-review'
   };

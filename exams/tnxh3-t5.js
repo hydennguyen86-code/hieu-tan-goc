@@ -48,7 +48,7 @@
   var figRiverLake = card('<rect x="0" y="0" width="400" height="220" rx="16" fill="#dcfce7"/>' +
     '<path class="river" d="M20,20 C80,60 40,110 100,140 C150,166 120,200 170,214" stroke="#3b82f6" stroke-width="22" fill="none" stroke-linecap="round"/>' +
     '<ellipse class="lake" cx="290" cy="110" rx="80" ry="52" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>' +
-    T(150, 100, 'A', '', { size: 26, weight: 900, fill: INK }) + T(290, 120, 'B', '', { size: 26, weight: 900, fill: '#fff' }), 220);
+    T(98, 92, 'A', '', { size: 26, weight: 900, fill: INK }) + T(290, 120, 'B', '', { size: 26, weight: 900, fill: '#fff' }), 220);
 
   /* ---------- hình: hệ Mặt Trời (không đúng tỉ lệ) ---------- */
   var PLANETS = [[7, '#a8a29e'], [10, '#fcd34d'], [11, '#3b82f6'], [8, '#ef4444'], [17, '#fb923c'], [15, '#fde68a'], [12, '#67e8f9'], [12, '#2563eb']];
@@ -75,7 +75,7 @@
     '<circle cx="342" cy="78" r="18" fill="#3b82f6" stroke="#bfdbfe" stroke-width="2"/>' +
     spin(342, 78, 30) +
     '<path d="M140,190 q40,6 90,4" stroke="#f9a8d4" stroke-width="4" fill="none"/><path d="M244,193 l-14,-8 l0,16 Z" fill="#f9a8d4"/>' +
-    T(342, 140, 'Trái Đất', 'Earth', { size: 22, weight: 800, fill: '#bfdbfe' }), 230);
+    '<line x1="336" y1="184" x2="340" y2="98" stroke="#bfdbfe" stroke-width="1.5"/>' + T(330, 204, 'Trái Đất', 'Earth', { size: 22, weight: 800, fill: '#bfdbfe' }), 230);
 
   /* ---------- câu hỏi ---------- */
   var groups = [
@@ -113,7 +113,7 @@
         o('Chỗ A', 'A', 'Chỗ A là sông, một dòng nước dài chảy mãi về một phía.', 'A is a river: a long stream of flowing water.'),
         o('Cả hai đều là biển', 'Both are seas', 'Biển rộng mênh mông, nước mặn. Hai chỗ trong hình là sông (A) và hồ (B).', 'A sea is huge and salty. These are a river (A) and a lake (B).')
       ], 'Sông là dòng nước chảy dài; hồ là vùng nước đọng trong chỗ trũng, có bờ bao quanh.', 'A river is a long flowing stream; a lake is still water in a hollow with land round it.',
-        fig(figRiverLake, 'Đồng cỏ xanh. Chỗ A là dải nước dài uốn khúc. Chỗ B là vùng nước tròn, xung quanh là đất.', 'Green grassland. A is a long winding strip of water. B is a round patch of water with land all round.'))
+        fig(figRiverLake, 'Đồng cỏ xanh. Chữ A ghi ngay cạnh một dải nước dài uốn khúc. Chữ B ghi trên vùng nước tròn, xung quanh là đất.', 'Green grassland. A is written next to a long winding strip of water. B is on a round patch of water with land all round.'))
     ] },
     { title: { vi: 'Phần 2 · Mặt Trời, Trái Đất, Mặt Trăng (Bài 29)', en: 'Part 2 · The Sun, the Earth and the Moon (Lesson 29)' }, items: [
       q('n3-planet', 'explain', 'Trong hệ Mặt Trời, Trái Đất là gì?', 'In the Solar System, what is the Earth?', [

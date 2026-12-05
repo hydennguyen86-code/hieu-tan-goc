@@ -92,7 +92,7 @@
   var VN = [226, G.cy - 0.27 * G.r];   // Việt Nam: phía trên xích đạo, trong đới nóng
   var figEquator = card('<circle cx="' + G.cx + '" cy="' + G.cy + '" r="' + G.r + '" fill="#bfdbfe" stroke="' + INK + '" stroke-width="3"/>' +
     '<path d="M150,70 q20,-14 40,-4 q14,10 2,30 q-20,10 -36,-4 Z M220,140 q24,-6 30,14 q-4,26 -24,22 q-14,-12 -6,-36 Z" fill="#86efac" stroke="#15803d" stroke-width="2"/>' +
-    equator() + T(84, 40, 'cực Bắc', 'North Pole', { size: 22, weight: 800, fill: INK }) + arrow(120, 40, G.cx - 8, G.cy - G.r + 2, INK, 3) +
+    equator() + T(64, 32, 'cực Bắc', 'North Pole', { size: 22, weight: 800, fill: INK }) + arrow(116, 26, G.cx - 8, G.cy - G.r + 2, INK, 3) +
     arrow(360, 186, 296, G.cy + 6, RED, 5) + T(370, 214, '?', '', { size: 34, weight: 900, fill: RED }), 246);
   var figZones = card(zones() + '<circle cx="' + G.cx + '" cy="' + G.cy + '" r="' + G.r + '" fill="none" stroke="' + INK + '" stroke-width="3"/>' + equator(), 236);
   var figVietnam = card(zones() + '<circle cx="' + G.cx + '" cy="' + G.cy + '" r="' + G.r + '" fill="none" stroke="' + INK + '" stroke-width="3"/>' + equator() +
@@ -140,10 +140,10 @@
       ], 'Tim (B) thuộc cơ quan tuần hoàn, dạ dày (A) thuộc cơ quan tiêu hoá, não (C) thuộc cơ quan thần kinh.', 'Heart (B): circulation; stomach (A): digestion; brain (C): nervous system.',
         fig(figOrgans, 'Ba hình: A là dạ dày màu cam, B là quả tim màu đỏ, C là bộ não màu hồng.', 'Three pictures: A is an orange stomach, B a red heart, C a pink brain.')),
       q('n3-blood-food', 'connect', 'Chất bổ từ thức ăn được đưa đi nuôi khắp cơ thể nhờ gì?', 'How does goodness from food get to every part of the body?', [
-        o('Nhờ máu chảy trong mạch máu', 'Blood carries it in the blood vessels', 'Đúng rồi. Chất bổ ngấm vào máu ở ruột non, rồi máu đưa đi khắp nơi.', 'Right. It goes into the blood in the small intestine, and blood carries it everywhere.', true),
+        o('Nhờ máu chảy trong mạch máu', 'Blood carries it in the blood vessels', 'Đúng rồi. Chất bổ dưỡng thấm vào máu ở ruột non, rồi máu đưa đi khắp nơi.', 'Right. It goes into the blood in the small intestine, and blood carries it everywhere.', true),
         o('Nhờ các dây thần kinh', 'The nerves carry it', 'Dây thần kinh truyền tin, không chở chất bổ. Máu chở chất bổ.', 'Nerves carry messages, not food. Blood carries the goodness.'),
         o('Nhờ thực quản', 'The gullet carries it', 'Thực quản chỉ đưa thức ăn từ miệng xuống dạ dày. Máu mới đưa chất bổ đi khắp cơ thể.', 'The gullet only takes food down to the stomach. Blood carries goodness round the body.')
-      ], 'Cơ quan tiêu hoá biến đổi thức ăn; chất bổ ngấm vào máu; cơ quan tuần hoàn đưa máu đi nuôi cơ thể.', 'Digestion breaks food down; goodness goes into the blood; circulation carries it round.')
+      ], 'Cơ quan tiêu hoá biến đổi thức ăn; chất bổ dưỡng thấm vào máu; cơ quan tuần hoàn đưa máu đi nuôi cơ thể.', 'Digestion breaks food down; goodness goes into the blood; circulation carries it round.')
     ] },
     { title: { vi: 'Phần 3 · Xác định các phương (Bài 26)', en: 'Part 3 · Finding directions (Lesson 26)' }, items: [
       q('n3-sunrise', 'explain', 'Buổi sáng sớm, Mặt Trời mọc ở phía chân trời như hình. Đó là phương nào?', 'Early in the morning, the Sun rises over the horizon as shown. Which direction is that?', [
