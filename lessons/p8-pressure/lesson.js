@@ -123,9 +123,10 @@
     rect(300, 64, 44, 160, '#e2e8f0', '#94a3b8', 0) + line(300, 104, 344, 104, '#cbd5e1', 2) + line(300, 144, 344, 144, '#cbd5e1', 2) + line(300, 184, 344, 184, '#cbd5e1', 2) +
     rect(70, 86, 150, 48, SKIN, '#c2410c', 24) + rect(186, 92, 26, 34, '#fde7d6', '#c2410c', 9) +
     rect(220, 80, 12, 60, BLUE, NAVY, 4) + line(232, 110, 300, 110, MUTED, 4) + poly([[300, 106], [316, 110], [300, 114]], MUTED) +
-    arr(160, 178, 297, 178, RED, 6) +
-    '<path d="M300,165 L287,165 L287,178" fill="none" stroke="' + INK + '" stroke-width="2.5"/>' +
-    T(180, 214, 'áp lực lên tường', 'pressing force on the wall', { size: 17, weight: 800, fill: RED }), 244);
+    arr(301, 178, 392, 178, RED, 6) +
+    '<circle cx="300" cy="178" r="7" fill="' + RED + '" stroke="#fff" stroke-width="3" data-role="point"/>' +
+    '<path d="M300,165 L313,165 L313,178" fill="none" stroke="' + INK + '" stroke-width="2.5"/>' +
+    T(170, 184, 'áp lực lên tường', 'pressing force on the wall', { size: 18, weight: 800, fill: RED }), 244);
 
   /* Chain A3: pulling a box along the floor: the pull is parallel to the floor, only the downward press is a pressing force */
   var picPull = pic(
@@ -351,7 +352,7 @@
               alt: q('Viên gạch 2 kg nằm trên mặt bàn. Mũi tên đỏ chỉ thẳng xuống, vuông góc với mặt bàn: áp lực F = 20 N. Chấm đỏ trên mặt bàn là điểm đặt của lực.', 'A 2 kg brick lies on a table. A red arrow points straight down, at right angles to the table top: pressing force F = 20 N. A red dot on the table top marks where the force acts.'),
               text: q('Viên gạch ép lên mặt bàn một lực 20 N vuông góc với mặt bàn. Lực ép như thế gọi là **áp lực**.', 'The brick presses on the table with 20 N, at right angles to the table top. Such a force is called a **pressing force**.') },
             { svg: picThumb,
-              alt: q('Ngón tay ấn đinh ghim vào bức tường đứng. Mũi tên đỏ nằm ngang, vuông góc với mặt tường.', 'A thumb pushes a drawing pin into an upright wall. A red arrow points sideways, at right angles to the wall.'),
+              alt: q('Ngón tay ấn đinh ghim vào bức tường đứng. Mũi tên đỏ áp lực có gốc ở mặt tường, nằm ngang, vuông góc với mặt tường.', 'A thumb pushes a drawing pin into an upright wall. The red pressing-force arrow starts on the wall surface and points sideways, at right angles to the wall.'),
               text: q('Áp lực không phải lúc nào cũng hướng xuống. Ngón tay ấn đinh ghim thì lực ép vuông góc với mặt tường.', 'A pressing force does not always point down. When a thumb pushes a pin, the force is at right angles to the wall.') },
             { svg: picPull,
               alt: q('Kéo thùng hàng bằng dây. Mũi tên xanh lá nằm ngang là lực kéo, song song với sàn. Mũi tên đỏ chỉ xuống là áp lực lên sàn.', 'Pulling a box with a rope. A green arrow along the floor is the pull, parallel to the floor. A red arrow pointing down is the pressing force on the floor.'),

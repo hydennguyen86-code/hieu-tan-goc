@@ -541,6 +541,10 @@ test('force arrows on the table and the floor mark their point of action with a 
     assert.ok(dot, 'a point-of-action dot');
     assert.equal(+dot[2], surface, 'the dot sits on the surface line');
   });
+  // the drawing pin: the arrow starts on the wall surface (x = 300) and points into the wall
+  const pin = items.find((it) => /đinh ghim/.test(it.alt.vi));
+  const pdot = pin.svg.match(/<circle cx="(\d+)" cy="(\d+)"[^>]*data-role="point"/);
+  assert.ok(pdot && +pdot[1] === 300, 'the pin figure marks the point of action on the wall');
   // summary card: same convention (SGK KHTN 6: the arrow starts at the point of action on the body that is pressed)
   const sum = steps.summary.figure.svg.match(/<circle cx="(\d+)" cy="(\d+)"[^>]*data-role="point"/);
   assert.ok(sum, 'summary figure marks the point of action');
