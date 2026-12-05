@@ -18,15 +18,17 @@
  *   One .md per lesson/exam. Each string is one "### <key>" section with fixed lines where:, maxWords:, en: and the vi: line
  *   Gemini rewrites. The head of the file tells Gemini the rules and to answer with the whole file inside one ```markdown block
  *   (so the ** marks survive copying). apply-md reads the original text and maxWords from the hidden sidecar, never from the .md.
+ *   A vi: wrapped over several lines (Gemini desktop does that) is read in full and joined; extra text after a blank line in the
+ *   same item is refused, never cut. export-md refuses an output folder inside the repo unless git ignores it (scratchpad/).
  *
  * --new-since <ref>: export only strings that are new or changed compared with that git ref (e.g. origin/qoder-noi-dung),
- *   so Gemini only sees the text written in this batch. <base> is the id with ":" replaced by "-" (exam-toan3-t1, semester-science7).
+ *   so Gemini only sees the text written in this batch. A missing or unknown ref is an error (never a silent full export). <base> is the id with ":" replaced by "-" (exam-toan3-t1, semester-science7).
  *
  * The JSON is a list of { key, where, vi, en, maxWords }. Edit only `vi`. Keys look like "lesson.js#17" (17th
  * bilingual pair in that file); a sidecar <id>.orig.json keeps the original text so `apply` can check every change.
  * `apply` / `apply-md` REFUSE a line (and keep the old text) when it:
- *   - changes a number, a unit or a **bold** part, or changes `en` or the key;
- *   - has more words than maxWords;
+ *   - changes a number, a unit, a maths sign or name (AB, ∠C, <, =, ·, a minus sign…) or a **bold** part, or `en` or the key;
+ *   - has more words than maxWords, or (6+ word lines) loses more than 40% of its words, which usually means a dropped idea;
  *   - is text inside an SVG picture and is more than 10% longer (in characters) than before.
  * Refused lines are printed with the reason and written to <base>.rejected.json / .rejected.md (plus `reason`), ready to resend.
  * Pairs picked up: q('vi', 'en') · { vi: '…', en: '…' } · T(x, y, 'vi', 'en', …) · ['vi', 'en'] (SVG titles). Text built by
@@ -46,7 +48,7 @@ const PATTERNS = [
   { svg: true, viOnly: true, re: new RegExp('\\[\\s*' + STR + ',\\s*' + STR + '\\s*\\]', 'g') }
 ];
 const VI_CHARS = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
-const UNITS = ['mm', 'cm', 'dm', 'm', 'km', 'cm²', 'm²', 'dm²', 'km²', 'g', 'kg', 'mg', 'ml', 'l', 'lít', 'N', 'kN', '°', '°C', '%', 'đồng', 'giờ', 'phút', 'giây', 'ngày', 'tuần', 'tháng', 'năm', 'Hz', 'dB', 'm/s', 'km/h'];
+const UNITS = ['mm', 'cm', 'dm', 'm', 'km', 'cm²', 'm²', 'dm²', 'km²', 'mm³', 'cm³', 'dm³', 'm³', 'g', 'kg', 'mg', 'ml', 'l', 'lít', 'N', 'kN', '°', '°C', '%', 'đồng', 'giờ', 'phút', 'giây', 'ngày', 'tuần', 'tháng', 'năm', 'Hz', 'dB', 'm/s', 'km/h'];
 
 function decode(s) { return s.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (m, c) => c[0] === 'u' && c.length === 5 ? String.fromCharCode(parseInt(c.slice(1), 16)) : c === 'n' ? '\n' : c === 't' ? '\t' : c); }
 function encode(s) { return s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n'); }
@@ -54,6 +56,11 @@ const words = (s) => s.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
 const numbers = (s) => (s.match(/\d+(?:[.,]\d+)*(?:\/\d+)?/g) || []).sort();
 const bolds = (s) => (s.match(/\*\*[\s\S]*?\*\*/g) || []);
 const units = (s) => s.split(/[^\p{L}\p{N}°²%/]+/u).filter((w) => UNITS.indexOf(w) >= 0).sort();
+/** Maths in order: capital-letter names standing alone (AB, ∠C, MP, P(…)), relation and operation signs, and the minus
+ *  sign of a negative number ("-" or "−" before a digit). ":" and "/" count only between numbers/names, so prose colons can go;
+ *  "·" only between short Latin/number operands (a · a, 2 · 3), not as the separator in "20 câu · khoảng 30 phút". */
+const MATH = /(?<![\p{L}\p{N}])[A-Z]{1,4}(?!\p{L})|[<>=≤≥≠⊥∥∠×+]|(?<=(?:^|[\s(])[A-Za-z0-9]{1,3}\s?)·(?=\s?[A-Za-z0-9(])|−|(?<![\p{L}\p{N}])-(?=\s?\d)|(?<=[\d)A-Z]\s?)[:/](?=\s?[\d(A-Z])/gu;
+const maths = (s) => (s.match(MATH) || []).map((m) => (m === '-' ? '−' : m));
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /** All bilingual literal pairs of one source file, in order, with their position of the vi literal. */
@@ -155,7 +162,14 @@ function gradeOf(id) {
   } catch (e) { return null; }
 }
 
-/** The vi/en pairs a file had at a git ref (empty when the file did not exist there). */
+/** A --new-since ref must name a commit: a typo must stop the export, not quietly export every string. */
+function checkRef(ref) {
+  if (!ref || /^-/.test(ref)) throw new Error('--new-since needs a git ref, e.g. --new-since origin/qoder-noi-dung');
+  try { execFileSync('git', ['rev-parse', '--verify', '--quiet', ref + '^{commit}'], { cwd: ROOT, stdio: 'ignore' }); }
+  catch (e) { throw new Error('--new-since: "' + ref + '" is not a commit in this repo (git fetch first?)'); }
+}
+
+/** The vi/en pairs a file had at a (checked) git ref; empty when the file did not exist there yet. */
 function pairsAt(ref, file, id) {
   let src;
   try { src = execFileSync('git', ['show', ref + ':' + path.relative(ROOT, file).split(path.sep).join('/')], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); }
@@ -166,6 +180,7 @@ function pairsAt(ref, file, id) {
 /** The strings worth polishing, with their key and limits. opts.newSince: only pairs not present at that git ref. */
 function collect(id, opts) {
   opts = opts || {};
+  if ('newSince' in opts) checkRef(opts.newSince);
   const places = placesOf(id), items = [];
   const ownOnly = id.indexOf('semester:') === 0;   // a semester file also holds the page's buttons and messages
   files(id).forEach((f) => {
@@ -202,9 +217,11 @@ function check(orig, next) {
   if (typeof next.vi !== 'string' || !next.vi.trim()) return 'vi rỗng';
   if (next.en !== orig.en) return 'đổi en';
   if (!same(numbers(next.vi), numbers(orig.vi))) return 'đổi số: [' + numbers(orig.vi).join(' ') + '] -> [' + numbers(next.vi).join(' ') + ']';
+  if (!same(maths(next.vi), maths(orig.vi))) return 'đổi kí hiệu toán: [' + maths(orig.vi).join(' ') + '] -> [' + maths(next.vi).join(' ') + ']';
   if (!same(units(next.vi), units(orig.vi))) return 'đổi đơn vị: [' + units(orig.vi).join(' ') + '] -> [' + units(next.vi).join(' ') + ']';
   if (!same(bolds(next.vi), bolds(orig.vi))) return 'đổi phần **đậm**: ' + JSON.stringify(bolds(orig.vi)) + ' -> ' + JSON.stringify(bolds(next.vi));
   if (words(next.vi) > orig.maxWords) return 'quá ' + orig.maxWords + ' từ (' + words(next.vi) + ')';
+  if (words(orig.vi) >= 6 && words(next.vi) < words(orig.vi) * 0.6) return 'ngắn hơn bản cũ quá nhiều, có thể bỏ bớt ý (' + words(orig.vi) + ' -> ' + words(next.vi) + ' từ)';
   if (orig.svg && next.vi.length > orig.vi.length * 1.1) return 'chữ trong hình dài hơn bản cũ quá 10% (' + orig.vi.length + ' -> ' + next.vi.length + ' ký tự)';
   return null;
 }
@@ -219,6 +236,7 @@ function applyItems(id, origList, proposed) {
     if (!o) { rejected.push(Object.assign({}, p, { reason: 'key lạ' })); return; }
     if (seen.has(o.key)) { rejected.push({ key: o.key, where: o.where, vi: p.vi, en: o.en, maxWords: o.maxWords, old: o.vi, reason: 'key lặp' }); return; }
     seen.add(o.key);
+    if (p.stray) { rejected.push({ key: o.key, where: o.where, vi: p.vi, en: o.en, maxWords: o.maxWords, old: o.vi, reason: 'vi có thêm đoạn chữ sau một dòng trống, không rõ câu hết ở đâu' }); return; }
     if (p.vi === o.vi) { unchanged++; return; }   // nothing to write, whatever the en line says
     const why = check(o, p);
     if (why) rejected.push({ key: o.key, where: o.where, vi: p.vi, en: o.en, maxWords: o.maxWords, old: o.vi, reason: why });
@@ -305,24 +323,50 @@ function toMarkdown(id, items, grade) {
 const MD_KEY = /^\s{0,3}#{1,6}\s+`?([A-Za-z0-9_.\-]+\.js#\d+)`?\s*$/;
 const MD_FIELD = (name) => new RegExp('^\\s*(?:[-*+]\\s+)?(?:\\*\\*' + name + ':\\*\\*|\\*\\*' + name + '\\*\\*:|' + name + ':)[ \\t]?(.*)$');
 const MD_VI = MD_FIELD('vi'), MD_EN = MD_FIELD('en');
+const MD_OTHER = ['where', 'maxWords', 'lý do bị từ chối', 'bản cũ'].map(MD_FIELD);
+const MD_STOP = /^\s*(?:-{3,}|\*{3,}|_{3,}|```.*|<!--.*)\s*$/;   // item rule, code fence, comment
 
-/** Parse an edited .md: { id, items: [{ key, vi, en }] }. Lines outside "### key" sections (the head, code fences) are ignored. */
+/** Parse an edited .md: { id, items: [{ key, vi, en, viLines?, stray? }] }. Lines outside "### key" sections (the head) are ignored.
+ *  Gemini desktop often wraps a long `vi:` line: the lines right under it (up to a blank line, a field, a rule or a fence)
+ *  belong to vi and are kept with "\n" between them (viLines > 1); apply-md joins them with spaces unless the original had
+ *  line breaks. More text after a blank line inside the same item is marked `stray` and the item is refused, never cut. */
 function parseMarkdown(text) {
   const idm = text.match(/<!--\s*vi-roundtrip id=(\S+)/);
   const items = [];
-  let cur = null;
+  let cur = null, open = false;
   text.split(/\r?\n/).forEach((line) => {
     const k = line.match(MD_KEY);
-    if (k) { cur = { key: k[1] }; items.push(cur); return; }
+    if (k) { cur = { key: k[1] }; items.push(cur); open = false; return; }
     if (!cur) return;
     let m;
-    if (cur.vi === undefined && (m = line.match(MD_VI))) cur.vi = mdUnline(m[1].replace(/\s+$/, ''));
-    else if (cur.en === undefined && (m = line.match(MD_EN))) cur.en = mdUnline(m[1].replace(/\s+$/, ''));
+    if (MD_STOP.test(line)) { open = false; return; }
+    if (cur.vi === undefined && (m = line.match(MD_VI))) { cur.vi = mdUnline(m[1].replace(/\s+$/, '')); cur.viLines = 1; open = true; return; }
+    if (cur.en === undefined && (m = line.match(MD_EN))) { cur.en = mdUnline(m[1].replace(/\s+$/, '')); open = false; return; }
+    if (MD_OTHER.some((re) => re.test(line)) || MD_VI.test(line) || MD_EN.test(line)) { open = false; return; }
+    if (!line.trim()) { open = false; return; }
+    if (cur.vi === undefined) return;                 // notes before the vi line
+    if (open) { cur.vi = (cur.vi ? cur.vi + '\n' : '') + mdUnline(line.trim()); cur.viLines++; }
+    else cur.stray = true;
   });
   return { id: idm ? idm[1] : null, items };
 }
 
+/** The .md and its sidecar must never end up in git: inside the repo only an ignored folder (scratchpad/) is allowed. */
+function realish(p) {   // realpath of a folder that may not exist yet (/var -> /private/var on macOS)
+  p = path.resolve(p);
+  let head = p, tail = '';
+  while (!fs.existsSync(head) && path.dirname(head) !== head) { tail = path.join(path.basename(head), tail); head = path.dirname(head); }
+  return path.join(fs.realpathSync(head), tail);
+}
+function checkOutDir(outDir) {
+  const rel = path.relative(realish(ROOT), realish(outDir));
+  if (rel.startsWith('..') || path.isAbsolute(rel)) return;
+  try { execFileSync('git', ['check-ignore', '-q', path.join(rel, 'x.md')], { cwd: ROOT, stdio: 'ignore' }); }
+  catch (e) { throw new Error(outDir + ' is inside the repo and not git-ignored: put the .md outside the repo (or in scratchpad/)'); }
+}
+
 function exportMarkdown(id, outDir, opts) {
+  checkOutDir(outDir);
   const items = collect(id, opts);
   const base = fileBase(id);
   fs.mkdirSync(path.join(outDir, MD_SIDECAR), { recursive: true });
@@ -339,12 +383,18 @@ function applyMarkdown(id, mdFile) {
   if (!id) throw new Error(mdFile + ': no "vi-roundtrip id=" line, pass the id: apply-md <id> <file.md>');
   if (parsed.id && parsed.id !== id) throw new Error(mdFile + ' is for ' + parsed.id + ', not ' + id);
   const base = fileBase(id);
+  // the answer may be saved under another name (semester-science7-da-sua.md), but it must start with the exported name
+  const own = path.basename(mdFile);
+  if (own.indexOf(base) !== 0 || !/^[.\-_ ]/.test(own.slice(base.length))) throw new Error(mdFile + ' does not look like the file for ' + id + ' (expected ' + base + '….md)');
   const origList = JSON.parse(fs.readFileSync(path.join(dir, MD_SIDECAR, base + '.orig.json'), 'utf8'));
   const byKey = new Map(origList.map((o) => [o.key, o]));
-  // a section without an en: line keeps the original English; without a vi: line it is left unchanged
+  // a section without an en: line keeps the original English; without a vi: line it is left unchanged.
+  // A vi wrapped over several lines is joined with spaces (or kept on its lines when the original had line breaks).
   const proposed = parsed.items.map((p) => {
     const o = byKey.get(p.key);
-    return { key: p.key, vi: p.vi === undefined && o ? o.vi : p.vi, en: p.en === undefined && o ? o.en : p.en };
+    let vi = p.vi === undefined && o ? o.vi : p.vi;
+    if (p.viLines > 1 && !(o && o.vi.indexOf('\n') >= 0)) vi = vi.replace(/\s*\n\s*/g, ' ');
+    return { key: p.key, vi: vi, en: p.en === undefined && o ? o.en : p.en, stray: p.stray };
   });
   const r = applyItems(id, origList, proposed);
   const out = path.join(dir, base + '.rejected.md');
@@ -359,20 +409,22 @@ function applyMarkdown(id, mdFile) {
 if (require.main === module) {
   const argv = process.argv.slice(2);
   const flag = argv.indexOf('--new-since');
-  const opts = flag >= 0 ? { newSince: argv[flag + 1] } : {};
+  const opts = flag >= 0 ? { newSince: argv[flag + 1] } : {};   // checked in collect(): missing or unknown ref is an error
   const [cmd, id, arg] = flag >= 0 ? argv.slice(0, flag).concat(argv.slice(flag + 2)) : argv;
   const dir = path.join(ROOT, 'scratchpad', 'vi');
-  if (cmd === 'export' && id) exportLesson(id, path.resolve(arg || dir), opts);
-  else if (cmd === 'apply' && id) applyLesson(id, path.resolve(arg || path.join(dir, fileBase(id) + '.json')));
-  else if (cmd === 'export-md' && id && arg) exportMarkdown(id, path.resolve(arg), opts);
-  else if (cmd === 'apply-md' && id) arg ? applyMarkdown(id, path.resolve(arg)) : applyMarkdown(null, path.resolve(id));
-  else {
-    console.error('usage: node tools/vi-roundtrip.js export|apply <id> [dir|file] [--new-since <ref>]\n' +
-      '       node tools/vi-roundtrip.js export-md <id> <dir> [--new-since <ref>]\n' +
-      '       node tools/vi-roundtrip.js apply-md [<id>] <file.md>\n' +
-      '  <id>: lesson id, exam:<name> or semester:<key>');
-    process.exit(2);
-  }
+  try {
+    if (cmd === 'export' && id) exportLesson(id, path.resolve(arg || dir), opts);
+    else if (cmd === 'apply' && id) applyLesson(id, path.resolve(arg || path.join(dir, fileBase(id) + '.json')));
+    else if (cmd === 'export-md' && id && arg) exportMarkdown(id, path.resolve(arg), opts);
+    else if (cmd === 'apply-md' && id) arg ? applyMarkdown(id, path.resolve(arg)) : applyMarkdown(null, path.resolve(id));
+    else {
+      console.error('usage: node tools/vi-roundtrip.js export|apply <id> [dir|file] [--new-since <ref>]\n' +
+        '       node tools/vi-roundtrip.js export-md <id> <dir> [--new-since <ref>]\n' +
+        '       node tools/vi-roundtrip.js apply-md [<id>] <file.md>\n' +
+        '  <id>: lesson id, exam:<name> or semester:<key>');
+      process.exit(2);
+    }
+  } catch (e) { console.error('vi-roundtrip: ' + e.message); process.exit(1); }
 }
 
-module.exports = { scan, check, decode, encode, words, numbers, units, bolds, collect, toMarkdown, parseMarkdown, exportMarkdown, applyMarkdown, fileBase };
+module.exports = { scan, check, decode, encode, words, numbers, units, bolds, maths, collect, toMarkdown, parseMarkdown, exportMarkdown, applyMarkdown, fileBase };
