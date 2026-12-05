@@ -75,7 +75,7 @@
       KL.ui.clear(output).appendChild(bi(data, 'div', 'wk-value'));
       output.appendChild(bi(STATUS[state.turn]));
       if (distance === 0) ctx.done('zero');
-      if (distance > 0.2 && force === 4) ctx.done('far');
+      if (distance === 0.4 && force === 4) ctx.done('far');
       if (state.turn === 'level') ctx.done('balance');
     }
     host.appendChild(scene);

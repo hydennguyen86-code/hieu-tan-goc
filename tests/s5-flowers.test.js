@@ -55,11 +55,11 @@ test('flower lesson is bilingual and every answer matches the reproductive stage
   const answers = {
     'c-pollen': 'Bao phấn',
     'p-stage': 'Đó là thụ phấn',
-    'p-petal': 'Đầu nhụy',
+    'p-petal': 'Đầu nhuỵ',
     'p-seed': 'Hạt',
     'p-both': 'Hoa lưỡng tính',
     'a-pumpkin': 'Hạt phấn',
-    'a-fruit': 'Bầu nhụy'
+    'a-fruit': 'Bầu nhuỵ'
   };
   const questions = [...steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question),
     ...steps.practice.questions, ...steps.apply.questions];

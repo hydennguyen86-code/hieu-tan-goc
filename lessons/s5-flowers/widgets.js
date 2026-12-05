@@ -72,9 +72,9 @@
     var stageText = {
       flower: { vi: 'Ong đến lấy mật. Con chọn chỗ ong chạm để dính hạt phấn.', en: 'The bee comes for nectar. Choose where it can pick up pollen.' },
       bee: { vi: 'Ong đang mang hạt phấn. Con đưa hạt phấn đến hoa cùng loài.', en: 'The bee is carrying pollen. Deliver it to a flower of the same species.' },
-      stigma: { vi: 'Hạt phấn đã tới đầu nhụy. Hoa vừa được thụ phấn.', en: 'The pollen has reached the stigma. The flower has been pollinated.' },
+      stigma: { vi: 'Hạt phấn đã tới đầu nhuỵ. Hoa vừa được thụ phấn.', en: 'The pollen has reached the stigma. The flower has been pollinated.' },
       fertilised: { vi: 'Ống phấn đưa tế bào đực tới noãn. Tế bào đực kết hợp với tế bào trứng.', en: 'A pollen tube takes a male cell to the ovule. The male cell joins the egg cell.' },
-      fruit: { vi: 'Bầu nhụy lớn thành quả. Noãn đã thụ tinh phát triển thành hạt.', en: 'The ovary grows into fruit. Fertilised ovules grow into seeds.' }
+      fruit: { vi: 'Bầu nhuỵ lớn thành quả. Noãn đã thụ tinh phát triển thành hạt.', en: 'The ovary grows into fruit. Fertilised ovules grow into seeds.' }
     };
 
     function addButton(label, action) {
@@ -85,7 +85,7 @@
           var next = advance(stage, action);
           if (next === stage) {
             message(stage === 'flower' ? { vi: 'Cánh hoa không có bao phấn. Con thử chọn nhị hoa.', en: 'Petals have no anthers. Try the stamen.' } :
-              { vi: 'Hạt phấn cần tới đầu nhụy. Con thử chỗ khác.', en: 'Pollen needs to reach the stigma. Try another place.' });
+              { vi: 'Hạt phấn cần tới đầu nhuỵ. Con thử chỗ khác.', en: 'Pollen needs to reach the stigma. Try another place.' });
             return;
           }
           stage = next;
@@ -120,7 +120,7 @@
         addButton({ vi: 'Nhị hoa', en: 'Stamen' }, 'stamen');
       } else if (stage === 'bee') {
         addButton({ vi: 'Cánh hoa', en: 'Petal' }, 'petal');
-        addButton({ vi: 'Đầu nhụy', en: 'Stigma' }, 'stigma');
+        addButton({ vi: 'Đầu nhuỵ', en: 'Stigma' }, 'stigma');
       } else if (stage === 'stigma') {
         addButton({ vi: 'Xem thụ tinh', en: 'See fertilisation' }, 'fertilise');
       } else if (stage === 'fertilised') {

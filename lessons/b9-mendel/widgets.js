@@ -35,7 +35,7 @@
       }
       KL.ui.clear(report);
       report.appendChild(bi({ vi: result.yellow + ' ô hạt vàng · ' + result.green + ' ô hạt xanh',
-        en: result.yellow + ' yellow boxes · ' + result.green + ' green boxes' }));
+        en: result.yellow + ' yellow · ' + result.green + ' green (of 4 boxes)' }));
       if (parents.includes('AA') && parents.includes('aa')) ctx.done('first');
       if (parents[0] === 'Aa' && parents[1] === 'Aa') ctx.done('second');
     }

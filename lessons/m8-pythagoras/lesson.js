@@ -3,7 +3,7 @@
   'use strict';
   root.KL.registerLesson({
     "id": "m8-pythagoras",
-    "version": 2,
+    "version": 3,
     "minutes": 25,
     "summary": {
       "vi": "Chiếc thang, bức tường và mặt đất tạo thành một tam giác. Từ hai cạnh đã biết, con có thể tìm cạnh thứ ba.",
@@ -173,16 +173,16 @@
             "type": "callout",
             "kind": "myth",
             "text": {
-              "vi": "Cộng hai bình phương cạnh góc vuông, rồi mới lấy căn bậc hai.",
-              "en": "Add the squares of the legs and then take the square root."
+              "vi": "**Cộng hai cạnh góc vuông là ra cạnh huyền.** Sai. Phải cộng hai bình phương rồi mới lấy căn bậc hai.",
+              "en": "**Adding the two legs gives the hypotenuse.** Wrong. Add the squares of the legs, then take the square root."
             }
           },
           {
             "type": "callout",
             "kind": "myth",
             "text": {
-              "vi": "Muốn kiểm tra một tam giác có vuông không, con bình phương cạnh dài nhất trước.",
-              "en": "To test whether a triangle is right-angled, square its longest side first."
+              "vi": "**Lấy cạnh nào làm cạnh huyền cũng được.** Sai. Muốn kiểm tra tam giác có vuông không, con lấy cạnh dài nhất.",
+              "en": "**Any side can be the hypotenuse.** Wrong. To test for a right angle, use the longest side."
             }
           },
           {
@@ -239,8 +239,8 @@
       "summary": {
         "figure": {
           "alt": {
-            "vi": "Chiếc thang, bức tường và mặt đất tạo thành một tam giác. Từ hai cạnh đã biết, con có thể tìm cạnh thứ ba.",
-            "en": "A ladder, a wall and the ground form a triangle. Find the third side."
+            "vi": "Sơ đồ: cạnh huyền, diện tích ba hình vuông, định lí đảo.",
+            "en": "Map: the hypotenuse, the three square areas, the converse."
           },
           "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"13\" width=\"152\" height=\"42\" rx=\"12\" fill=\"#ddd6fe\"/><text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"21\" font-weight=\"700\">Pythagore</text><path d=\"M200 54 V75 H68 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"6\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(10 96) scale(.29)\"><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/></g><text class=\"vi\" x=\"68\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Cạnh huyền</text><text class=\"en\" x=\"68\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Hypotenuse</text><path d=\"M200 54 V75 H200 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"138\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(142 96) scale(.29)\"><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/></g><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Diện tích</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Areas</text><path d=\"M200 54 V75 H332 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"270\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(274 96) scale(.29)\"><text x=\"200\" y=\"135\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"54\" font-weight=\"700\">a²+b²=c²</text></g><text class=\"vi\" x=\"332\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Định lí đảo</text><text class=\"en\" x=\"332\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Converse</text></svg>"
         },

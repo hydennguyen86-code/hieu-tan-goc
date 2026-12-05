@@ -58,7 +58,7 @@
   }
 
   KL.registerLesson({
-    id: 'c8-acids-bases', version: 2, minutes: 22,
+    id: 'c8-acids-bases', version: 3, minutes: 22,
     summary: q('Giấy quỳ đổi màu thế nào trong nước chanh? Con dùng màu và pH để phân loại dung dịch.',
       'How does litmus change in lemon juice? Use colour and pH to classify solutions.'),
     terms: [q('acid', 'acid'), q('base', 'base'), q('kiềm', 'alkali'), q('giấy quỳ tím', 'purple litmus paper'),
@@ -91,10 +91,10 @@
         blocks: [
           { type: 'chain', title: q('Đọc màu quỳ', 'Read the litmus colours'), items: [figAcid, figBase] },
           { type: 'chain', title: q('Đọc pH và giải thích trung hoà', 'Read pH and explain neutralisation'), items: [figScale, figNeutral] },
-          { type: 'text', text: q('Kiềm là base tan trong nước. Acid có thể phản ứng với magnesium hoặc zinc, giải phóng hydrogen. Acid và base phản ứng tạo muối và nước.',
+          { type: 'text', text: q('Kiềm là base tan trong nước. Acid có thể phản ứng với magnesium hoặc kẽm, giải phóng hydrogen. Acid và base phản ứng tạo muối và nước.',
             'An alkali is a water-soluble base. Acids can react with magnesium or zinc and release hydrogen. An acid and a base react to form a salt and water.') },
-          { type: 'callout', kind: 'myth', text: q('Dung dịch có pH dưới 7 có tính acid. pH cao hơn 7 cho biết dung dịch có tính base.',
-            'A lower pH means a more acidic solution. A pH above 7 means the solution is basic.') },
+          { type: 'callout', kind: 'myth', text: q('**Số pH càng lớn càng có tính acid.** Thật ra pH càng thấp, dung dịch càng có tính acid. pH cao hơn 7 cho biết dung dịch có tính base.',
+            '**A bigger pH number means more acidic.** In fact a lower pH means a more acidic solution. A pH above 7 means the solution is basic.') },
           { type: 'callout', kind: 'myth', text: q('Màu quỳ cho biết dung dịch có tính acid hay base. Muốn ước lượng pH, con dùng giấy pH và bảng màu đi kèm.',
             'Litmus shows whether a solution is acidic or basic. To estimate pH, use pH paper and its matching colour chart.') },
           { type: 'callout', kind: 'warning', text: q('Con chỉ quan sát mô phỏng ở nhà. Thí nghiệm với acid hay kiềm phải làm cùng bố mẹ hoặc thầy cô. Không nếm hoặc tự pha chất tẩy rửa.',
@@ -155,7 +155,7 @@
           mc('a-paper', 'real-world', q('Con muốn biết dung dịch có pH gần 5 hay 7. Con chọn dụng cụ nào?',
             'You want to tell whether a solution is closer to pH 5 or pH 7. Which tool should you choose?'),
             q('Giấy pH và bảng màu', 'pH paper and its colour chart'), [
-              [q('Giấy quỳ tím đơn lẻ', 'Purple litmus on its own'), q('Giấy quỳ cho biết tính acid hay base. Muốn đọc số pH, con cần dụng cụ đo phù hợp.', 'Litmus indicates acidity or basicity, but it is hard to read a pH number from it.')],
+              [q('Giấy quỳ tím đơn lẻ', 'Purple litmus on its own'), q('Giấy quỳ cho biết tính acid hay base. Nhưng khó đọc ra số pH từ giấy quỳ.', 'Litmus indicates acidity or basicity, but it is hard to read a pH number from it.')],
               [q('Nhiệt kế để đo dung dịch', 'A thermometer to test the solution'), q('Nhiệt kế đo nhiệt độ.', 'A thermometer measures temperature.')]
             ], q('Giấy pH có bảng màu đối chiếu từng khoảng pH.', 'pH paper has a colour chart for different pH ranges.'))
         ]

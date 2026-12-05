@@ -3,7 +3,7 @@
   'use strict';
   root.KL.registerLesson({
     "id": "m5-speed",
-    "version": 2,
+    "version": 3,
     "minutes": 25,
     "summary": {
       "vi": "Cùng đi một giờ, xe nào đi được xa hơn?",
@@ -60,7 +60,7 @@
             "vi": "Cùng thời gian, xe nhanh đi xa hơn.",
             "en": "The faster bike travels farther in the same time."
           },
-          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M38 89 H362 M38 139 H362\" stroke=\"#94a3b8\" stroke-width=\"4\"/><circle cx=\"57\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"92\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"127\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"162\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"197\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"232\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"57\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"92\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"127\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"162\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><text x=\"200\" y=\"191\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">1 h</text></svg>"
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M38 89 H362 M38 139 H362\" stroke=\"#94a3b8\" stroke-width=\"4\"/><circle cx=\"57\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"92\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"127\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"162\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"197\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"232\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"57\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"92\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"127\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"162\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><text class=\"vi\" x=\"200\" y=\"191\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">1 giờ</text><text class=\"en\" x=\"200\" y=\"212\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">1 h</text></svg>"
         },
         "options": [
           {
@@ -127,7 +127,7 @@
                   "vi": "Cùng thời gian, xe nhanh đi xa hơn.",
                   "en": "The faster bike travels farther in the same time."
                 },
-                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M38 89 H362 M38 139 H362\" stroke=\"#94a3b8\" stroke-width=\"4\"/><circle cx=\"57\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"92\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"127\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"162\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"197\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"232\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"57\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"92\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"127\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"162\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><text x=\"200\" y=\"191\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">1 h</text></svg>"
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M38 89 H362 M38 139 H362\" stroke=\"#94a3b8\" stroke-width=\"4\"/><circle cx=\"57\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"92\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"127\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"162\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"197\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"232\" cy=\"89\" r=\"8\" fill=\"#0369a1\"/><circle cx=\"57\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"92\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"127\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><circle cx=\"162\" cy=\"139\" r=\"8\" fill=\"#b45309\"/><text class=\"vi\" x=\"200\" y=\"191\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">1 giờ</text><text class=\"en\" x=\"200\" y=\"212\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">1 h</text></svg>"
               },
               {
                 "text": {
@@ -180,11 +180,11 @@
               },
               {
                 "text": {
-                  "vi": "Đi cùng chiều, lấy hiệu hai vận tốc.",
+                  "vi": "Xe nhanh đuổi theo xe chậm, lấy hiệu hai vận tốc.",
                   "en": "Subtract the speeds when the faster vehicle follows the slower one."
                 },
                 "alt": {
-                  "vi": "Đi cùng chiều, lấy hiệu hai vận tốc.",
+                  "vi": "Xe nhanh đuổi theo xe chậm, lấy hiệu hai vận tốc.",
                   "en": "Subtract the speeds when the faster vehicle follows the slower one."
                 },
                 "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M70 100 H160 L146 89 M237 100 H297 L283 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/><text x=\"200\" y=\"165\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">18 − 12 = 6</text></svg>"
@@ -272,7 +272,7 @@
             "vi": "Cùng đi một giờ, xe nào đi được xa hơn?",
             "en": "Which bike travels farther in one hour?"
           },
-          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"13\" width=\"152\" height=\"42\" rx=\"12\" fill=\"#ddd6fe\"/><text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"21\" font-weight=\"700\">s = v × t</text><path d=\"M200 54 V75 H68 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"6\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(10 96) scale(.29)\"><rect x=\"72\" y=\"76\" width=\"256\" height=\"34\" rx=\"8\" fill=\"#dbeafe\"/><path d=\"M200 76 V110\" stroke=\"#0369a1\" stroke-width=\"3\"/></g><text class=\"vi\" x=\"68\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">Đường đi</text><text class=\"en\" x=\"68\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Distance</text><path d=\"M200 54 V75 H200 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"138\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(142 96) scale(.29)\"><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M85 100 H175 L161 89 M303 100 H243 L257 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/></g><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">Gặp nhau</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Meeting</text><path d=\"M200 54 V75 H332 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"270\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(274 96) scale(.29)\"><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M70 100 H160 L146 89 M237 100 H297 L283 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/></g><text class=\"vi\" x=\"332\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">Đuổi kịp</text><text class=\"en\" x=\"332\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Catching up</text></svg>"
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"13\" width=\"152\" height=\"42\" rx=\"12\" fill=\"#ddd6fe\"/><text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"21\" font-weight=\"700\">s = v × t</text><path d=\"M200 54 V75 H68 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"6\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(10 96) scale(.29)\"><rect x=\"72\" y=\"76\" width=\"256\" height=\"34\" rx=\"8\" fill=\"#dbeafe\"/><path d=\"M200 76 V110\" stroke=\"#0369a1\" stroke-width=\"3\"/></g><text class=\"vi\" x=\"68\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">Quãng đường</text><text class=\"en\" x=\"68\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Distance</text><path d=\"M200 54 V75 H200 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"138\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(142 96) scale(.29)\"><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M85 100 H175 L161 89 M303 100 H243 L257 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/></g><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">Gặp nhau</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Meeting</text><path d=\"M200 54 V75 H332 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"270\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(274 96) scale(.29)\"><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M70 100 H160 L146 89 M237 100 H297 L283 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/></g><text class=\"vi\" x=\"332\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">Đuổi kịp</text><text class=\"en\" x=\"332\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Catching up</text></svg>"
         },
         "keyPoints": [
           {
@@ -299,11 +299,11 @@
           },
           {
             "text": {
-              "vi": "Đi cùng chiều, lấy hiệu hai vận tốc.",
+              "vi": "Đuổi theo nhau thì lấy hiệu vận tốc.",
               "en": "Subtract the speeds when the faster vehicle follows the slower one."
             },
             "alt": {
-              "vi": "Đi cùng chiều, lấy hiệu hai vận tốc.",
+              "vi": "Đuổi theo nhau thì lấy hiệu vận tốc.",
               "en": "Subtract the speeds when the faster vehicle follows the slower one."
             },
             "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M70 100 H160 L146 89 M237 100 H297 L283 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/><text x=\"200\" y=\"165\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">18 − 12 = 6</text></svg>"

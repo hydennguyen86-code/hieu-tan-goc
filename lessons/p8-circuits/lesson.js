@@ -54,7 +54,7 @@
     option('Đèn sáng hơn.', 'It gets brighter.', 'Không có dòng điện chạy qua đèn khi mạch bị hở.', 'An open loop carries no current through the lamp.')
   ]);
   KL.registerLesson({
-    id: 'p8-circuits', version: 2, minutes: 28,
+    id: 'p8-circuits', version: 3, minutes: 28,
     summary: q('Vì sao đèn pin tắt khi chỉ hở một chỗ? Con thử đóng, ngắt và đổi cực pin trong mô phỏng.',
       'Why does one break turn a torch off? Try closing, breaking and reversing a simple circuit.'),
     terms: [q('dòng điện', 'electric current'), q('nguồn điện', 'power source'), q('mạch kín', 'closed circuit'),
@@ -140,8 +140,8 @@
               option('Rút pin khỏi mạch.', 'Remove the cell.', 'Không có nguồn điện thì mạch này không hoạt động.', 'This circuit needs its source.'),
               option('Ngắt thêm một dây.', 'Disconnect another wire.', 'Thêm chỗ hở vẫn làm đèn tắt.', 'Another break keeps the lamp off.')
             ]),
-          mcq('power', 'real-world', 'Mô hình có dây, đèn và công tắc đã đóng, nhưng thiếu pin. Bộ phận nào còn thiếu?',
-            'The model has wires, a lamp and a closed switch, but no cell. What is missing?', [
+          mcq('power', 'real-world', 'Mô hình chỉ có dây nối, bóng đèn và công tắc đã đóng. Muốn đèn sáng, mạch còn thiếu bộ phận nào?',
+            'A model has only wires, a lamp and a closed switch. What part is still needed to light the lamp?', [
               option('Nguồn điện.', 'The power source.', 'Pin cung cấp năng lượng để duy trì dòng điện trong mạch.', 'The cell supplies energy to maintain current in the circuit.', true),
               option('Bóng đèn.', 'The lamp.', 'Bóng đèn nhận năng lượng, còn nguồn cung cấp năng lượng.', 'The lamp receives energy. The source supplies it.'),
               option('Công tắc.', 'The switch.', 'Công tắc chỉ đóng hoặc ngắt đường dẫn.', 'A switch only opens or closes the path.')

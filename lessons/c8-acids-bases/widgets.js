@@ -6,13 +6,13 @@
     { value: 2, name: { vi: 'Nước chanh', en: 'Lemon juice' } },
     { value: 3, name: { vi: 'Giấm', en: 'Vinegar' } },
     { value: 7, name: { vi: 'Nước tinh khiết', en: 'Pure water' } },
-    { value: 8, name: { vi: 'Dung dịch baking soda', en: 'Baking soda solution' } },
+    { value: 12, name: { vi: 'Nước vôi trong', en: 'Limewater' } },
     { value: 10, name: { vi: 'Nước xà phòng', en: 'Soapy water' } }
   ];
   var kinds = {
-    acid: { name: { vi: 'Acid', en: 'Acidic' }, color: { vi: 'Đỏ', en: 'Red' }, fill: '#dc2626' },
+    acid: { name: { vi: 'Tính acid', en: 'Acidic' }, color: { vi: 'Đỏ', en: 'Red' }, fill: '#dc2626' },
     neutral: { name: { vi: 'Trung tính', en: 'Neutral' }, color: { vi: 'Tím', en: 'Purple' }, fill: '#7c3aed' },
-    base: { name: { vi: 'Base', en: 'Basic' }, color: { vi: 'Xanh', en: 'Blue' }, fill: '#2563eb' }
+    base: { name: { vi: 'Tính base', en: 'Basic' }, color: { vi: 'Xanh', en: 'Blue' }, fill: '#2563eb' }
   };
 
   function classify(ph) {

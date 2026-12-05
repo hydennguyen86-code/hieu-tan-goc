@@ -3,7 +3,7 @@
   'use strict';
   root.KL.registerLesson({
     "id": "m9-quadratic",
-    "version": 2,
+    "version": 3,
     "minutes": 25,
     "summary": {
       "vi": "Con nhìn biệt thức để biết phương trình có hai, một hay không có nghiệm thực.",
@@ -48,8 +48,8 @@
     "steps": {
       "hook": {
         "scenario": {
-          "vi": "Đồ thị y = x² + 1 nằm trên trục hoành.",
-          "en": "The graph of y = x² + 1 lies above the x-axis."
+          "vi": "Con nhìn đồ thị y = x² + 1 và trục hoành.",
+          "en": "Look at the graph of y = x² + 1 and the x-axis."
         },
         "prompt": {
           "vi": "Đồ thị cắt trục hoành mấy lần?",
@@ -60,7 +60,7 @@
             "vi": "Δ âm thì phương trình vô nghiệm thực.",
             "en": "A negative discriminant gives no real roots."
           },
-          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 16 L124 25.75 L128 35 L132 43.75 L136 52 L140 59.75 L144 67 L148 73.75 L152 80 L156 85.75 L160 91 L164 95.75 L168 100 L172 103.75 L176 107 L180 109.75 L184 112 L188 113.75 L192 115 L196 115.75 L200 116 L204 115.75 L208 115 L212 113.75 L216 112 L220 109.75 L224 107 L228 103.75 L232 100 L236 95.75 L240 91 L244 85.75 L248 80 L252 73.75 L256 67 L260 59.75 L264 52 L268 43.75 L272 35 L276 25.75 L280 16\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"200\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">x² + 1 = 0</text></svg>"
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 16 L124 25.75 L128 35 L132 43.75 L136 52 L140 59.75 L144 67 L148 73.75 L152 80 L156 85.75 L160 91 L164 95.75 L168 100 L172 103.75 L176 107 L180 109.75 L184 112 L188 113.75 L192 115 L196 115.75 L200 116 L204 115.75 L208 115 L212 113.75 L216 112 L220 109.75 L224 107 L228 103.75 L232 100 L236 95.75 L240 91 L244 85.75 L248 80 L252 73.75 L256 67 L260 59.75 L264 52 L268 43.75 L272 35 L276 25.75 L280 16\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"310\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">y = x² + 1</text></svg>"
         },
         "options": [
           {
@@ -154,7 +154,7 @@
                   "vi": "Δ dương thì phương trình có hai nghiệm phân biệt.",
                   "en": "A positive discriminant gives two distinct roots."
                 },
-                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 48 L124 57.75 L128 67 L132 75.75 L136 84 L140 91.75 L144 99 L148 105.75 L152 112 L156 117.75 L160 123 L164 127.75 L168 132 L172 135.75 L176 139 L180 141.75 L184 144 L188 145.75 L192 147 L196 147.75 L200 148 L204 147.75 L208 147 L212 145.75 L216 144 L220 141.75 L224 139 L228 135.75 L232 132 L236 127.75 L240 123 L244 117.75 L248 112 L252 105.75 L256 99 L260 91.75 L264 84 L268 75.75 L272 67 L276 57.75 L280 48\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"200\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">x² − 1 = 0</text></svg>"
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 48 L124 57.75 L128 67 L132 75.75 L136 84 L140 91.75 L144 99 L148 105.75 L152 112 L156 117.75 L160 123 L164 127.75 L168 132 L172 135.75 L176 139 L180 141.75 L184 144 L188 145.75 L192 147 L196 147.75 L200 148 L204 147.75 L208 147 L212 145.75 L216 144 L220 141.75 L224 139 L228 135.75 L232 132 L236 127.75 L240 123 L244 117.75 L248 112 L252 105.75 L256 99 L260 91.75 L264 84 L268 75.75 L272 67 L276 57.75 L280 48\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"310\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">y = x² − 1</text></svg>"
               },
               {
                 "text": {
@@ -165,7 +165,7 @@
                   "vi": "Δ bằng 0 thì phương trình có một nghiệm kép.",
                   "en": "A zero discriminant gives one repeated root."
                 },
-                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 32 L124 41.75 L128 51 L132 59.75 L136 68 L140 75.75 L144 83 L148 89.75 L152 96 L156 101.75 L160 107 L164 111.75 L168 116 L172 119.75 L176 123 L180 125.75 L184 128 L188 129.75 L192 131 L196 131.75 L200 132 L204 131.75 L208 131 L212 129.75 L216 128 L220 125.75 L224 123 L228 119.75 L232 116 L236 111.75 L240 107 L244 101.75 L248 96 L252 89.75 L256 83 L260 75.75 L264 68 L268 59.75 L272 51 L276 41.75 L280 32\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"200\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">x² = 0</text></svg>"
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 32 L124 41.75 L128 51 L132 59.75 L136 68 L140 75.75 L144 83 L148 89.75 L152 96 L156 101.75 L160 107 L164 111.75 L168 116 L172 119.75 L176 123 L180 125.75 L184 128 L188 129.75 L192 131 L196 131.75 L200 132 L204 131.75 L208 131 L212 129.75 L216 128 L220 125.75 L224 123 L228 119.75 L232 116 L236 111.75 L240 107 L244 101.75 L248 96 L252 89.75 L256 83 L260 75.75 L264 68 L268 59.75 L272 51 L276 41.75 L280 32\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"310\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">y = x²</text></svg>"
               },
               {
                 "text": {
@@ -176,7 +176,7 @@
                   "vi": "Δ âm thì phương trình vô nghiệm thực.",
                   "en": "A negative discriminant gives no real roots."
                 },
-                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 16 L124 25.75 L128 35 L132 43.75 L136 52 L140 59.75 L144 67 L148 73.75 L152 80 L156 85.75 L160 91 L164 95.75 L168 100 L172 103.75 L176 107 L180 109.75 L184 112 L188 113.75 L192 115 L196 115.75 L200 116 L204 115.75 L208 115 L212 113.75 L216 112 L220 109.75 L224 107 L228 103.75 L232 100 L236 95.75 L240 91 L244 85.75 L248 80 L252 73.75 L256 67 L260 59.75 L264 52 L268 43.75 L272 35 L276 25.75 L280 16\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"200\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">x² + 1 = 0</text></svg>"
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 16 L124 25.75 L128 35 L132 43.75 L136 52 L140 59.75 L144 67 L148 73.75 L152 80 L156 85.75 L160 91 L164 95.75 L168 100 L172 103.75 L176 107 L180 109.75 L184 112 L188 113.75 L192 115 L196 115.75 L200 116 L204 115.75 L208 115 L212 113.75 L216 112 L220 109.75 L224 107 L228 103.75 L232 100 L236 95.75 L240 91 L244 85.75 L248 80 L252 73.75 L256 67 L260 59.75 L264 52 L268 43.75 L272 35 L276 25.75 L280 16\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"310\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">y = x² + 1</text></svg>"
               }
             ]
           },
@@ -265,7 +265,7 @@
               "vi": "Δ dương thì phương trình có hai nghiệm phân biệt.",
               "en": "A positive discriminant gives two distinct roots."
             },
-            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 48 L124 57.75 L128 67 L132 75.75 L136 84 L140 91.75 L144 99 L148 105.75 L152 112 L156 117.75 L160 123 L164 127.75 L168 132 L172 135.75 L176 139 L180 141.75 L184 144 L188 145.75 L192 147 L196 147.75 L200 148 L204 147.75 L208 147 L212 145.75 L216 144 L220 141.75 L224 139 L228 135.75 L232 132 L236 127.75 L240 123 L244 117.75 L248 112 L252 105.75 L256 99 L260 91.75 L264 84 L268 75.75 L272 67 L276 57.75 L280 48\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"200\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">x² − 1 = 0</text></svg>"
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 48 L124 57.75 L128 67 L132 75.75 L136 84 L140 91.75 L144 99 L148 105.75 L152 112 L156 117.75 L160 123 L164 127.75 L168 132 L172 135.75 L176 139 L180 141.75 L184 144 L188 145.75 L192 147 L196 147.75 L200 148 L204 147.75 L208 147 L212 145.75 L216 144 L220 141.75 L224 139 L228 135.75 L232 132 L236 127.75 L240 123 L244 117.75 L248 112 L252 105.75 L256 99 L260 91.75 L264 84 L268 75.75 L272 67 L276 57.75 L280 48\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"310\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">y = x² − 1</text></svg>"
           },
           {
             "text": {
@@ -276,7 +276,7 @@
               "vi": "Δ bằng 0 thì phương trình có một nghiệm kép.",
               "en": "A zero discriminant gives one repeated root."
             },
-            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 32 L124 41.75 L128 51 L132 59.75 L136 68 L140 75.75 L144 83 L148 89.75 L152 96 L156 101.75 L160 107 L164 111.75 L168 116 L172 119.75 L176 123 L180 125.75 L184 128 L188 129.75 L192 131 L196 131.75 L200 132 L204 131.75 L208 131 L212 129.75 L216 128 L220 125.75 L224 123 L228 119.75 L232 116 L236 111.75 L240 107 L244 101.75 L248 96 L252 89.75 L256 83 L260 75.75 L264 68 L268 59.75 L272 51 L276 41.75 L280 32\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"200\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">x² = 0</text></svg>"
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 32 L124 41.75 L128 51 L132 59.75 L136 68 L140 75.75 L144 83 L148 89.75 L152 96 L156 101.75 L160 107 L164 111.75 L168 116 L172 119.75 L176 123 L180 125.75 L184 128 L188 129.75 L192 131 L196 131.75 L200 132 L204 131.75 L208 131 L212 129.75 L216 128 L220 125.75 L224 123 L228 119.75 L232 116 L236 111.75 L240 107 L244 101.75 L248 96 L252 89.75 L256 83 L260 75.75 L264 68 L268 59.75 L272 51 L276 41.75 L280 32\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"310\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">y = x²</text></svg>"
           },
           {
             "text": {
@@ -287,7 +287,7 @@
               "vi": "Δ âm thì phương trình vô nghiệm thực.",
               "en": "A negative discriminant gives no real roots."
             },
-            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 16 L124 25.75 L128 35 L132 43.75 L136 52 L140 59.75 L144 67 L148 73.75 L152 80 L156 85.75 L160 91 L164 95.75 L168 100 L172 103.75 L176 107 L180 109.75 L184 112 L188 113.75 L192 115 L196 115.75 L200 116 L204 115.75 L208 115 L212 113.75 L216 112 L220 109.75 L224 107 L228 103.75 L232 100 L236 95.75 L240 91 L244 85.75 L248 80 L252 73.75 L256 67 L260 59.75 L264 52 L268 43.75 L272 35 L276 25.75 L280 16\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"200\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">x² + 1 = 0</text></svg>"
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M48 132 H352 M200 196 V20\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M120 16 L124 25.75 L128 35 L132 43.75 L136 52 L140 59.75 L144 67 L148 73.75 L152 80 L156 85.75 L160 91 L164 95.75 L168 100 L172 103.75 L176 107 L180 109.75 L184 112 L188 113.75 L192 115 L196 115.75 L200 116 L204 115.75 L208 115 L212 113.75 L216 112 L220 109.75 L224 107 L228 103.75 L232 100 L236 95.75 L240 91 L244 85.75 L248 80 L252 73.75 L256 67 L260 59.75 L264 52 L268 43.75 L272 35 L276 25.75 L280 16\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"4\"/><text x=\"310\" y=\"208\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">y = x² + 1</text></svg>"
           }
         ]
       },
@@ -344,43 +344,43 @@
             "type": "mcq",
             "kind": "explain",
             "prompt": {
-              "vi": "Trong 2x² − 3x + 1 = 0, hệ số b bằng bao nhiêu?",
-              "en": "In 2x² − 3x + 1 = 0, what is b?"
+              "vi": "Trong x² + 5x − 6 = 0, hệ số c bằng bao nhiêu?",
+              "en": "In x² + 5x − 6 = 0, what is c?"
             },
             "explain": {
-              "vi": "Hệ số của x gồm cả dấu trừ đứng trước.",
-              "en": "The coefficient of x includes the minus sign."
+              "vi": "Hạng tử tự do gồm cả dấu trừ đứng trước.",
+              "en": "The constant term includes the minus sign."
             },
             "options": [
               {
                 "text": {
-                  "vi": "b = −3",
-                  "en": "−3"
+                  "vi": "c = −6",
+                  "en": "−6"
                 },
                 "feedback": {
-                  "vi": "Hệ số của x gồm cả dấu trừ đứng trước.",
-                  "en": "The coefficient of x includes the minus sign."
+                  "vi": "Hạng tử tự do gồm cả dấu trừ đứng trước.",
+                  "en": "The constant term includes the minus sign."
                 },
                 "correct": true
               },
               {
                 "text": {
-                  "vi": "b = 3",
-                  "en": "3"
+                  "vi": "c = 6",
+                  "en": "6"
                 },
                 "feedback": {
-                  "vi": "Cần giữ dấu trừ trước 3.",
-                  "en": "Keep the minus sign before 3."
+                  "vi": "Cần giữ dấu trừ trước 6.",
+                  "en": "Keep the minus sign before 6."
                 }
               },
               {
                 "text": {
-                  "vi": "b = 1",
-                  "en": "1"
+                  "vi": "c = 5",
+                  "en": "5"
                 },
                 "feedback": {
-                  "vi": "Số 1 là hạng tử tự do c.",
-                  "en": "The number 1 is the constant c."
+                  "vi": "Số 5 là hệ số b của x.",
+                  "en": "The number 5 is b, the coefficient of x."
                 }
               }
             ]
@@ -400,7 +400,7 @@
             "options": [
               {
                 "text": {
-                  "vi": "Còn 0 nghiệm",
+                  "vi": "Từ hai xuống không",
                   "en": "From two to zero"
                 },
                 "feedback": {
@@ -411,7 +411,7 @@
               },
               {
                 "text": {
-                  "vi": "Từ hai xuống một",
+                  "vi": "Từ hai xuống còn một",
                   "en": "From two to one"
                 },
                 "feedback": {
@@ -446,7 +446,7 @@
             "options": [
               {
                 "text": {
-                  "vi": "Vì √Δ = 0",
+                  "vi": "Cộng hay trừ 0 như nhau",
                   "en": "Adding or subtracting zero is the same"
                 },
                 "feedback": {
@@ -525,7 +525,7 @@
                   "en": "−7 m"
                 },
                 "feedback": {
-                  "vi": "−7 là nghiệm phương trình nhưng không thể làm độ dài.",
+                  "vi": "−7 là nghiệm phương trình nhưng không thể là độ dài.",
                   "en": "−7 solves the equation but cannot be a length."
                 }
               }

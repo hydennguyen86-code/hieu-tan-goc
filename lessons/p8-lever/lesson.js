@@ -53,12 +53,12 @@
     S.arrow(87, 112, 87, 163, BLUE, 4) +
     '<path d="M166,159H234M166,152v14M234,152v14" fill="none" stroke="#92400e" stroke-width="3"/>' +
     '<path d="M276,147H351M313,150l-11,20h22z" fill="#fde68a" stroke="#475569" stroke-width="3"/>' +
-    label(87, 202, 'Lực F', 'Force F', BLUE, 16) + label(200, 202, 'Cánh tay d', 'Lever arm d', GOLD, 16) +
+    label(87, 202, 'Lực F', 'Force F', BLUE, 16) + label(200, 202, 'Cánh tay đòn d', 'Lever arm d', GOLD, 16) +
     label(313, 202, 'Cân bằng', 'Balance', INK, 16) +
     label(110, 254, 'M = F × d') + label(289, 254, 'F₁d₁ = F₂d₂'), 278);
 
   KL.registerLesson({
-    id: 'p8-lever', version: 2, minutes: 33,
+    id: 'p8-lever', version: 3, minutes: 33,
     summary: q('Vì sao tay nắm cửa nằm xa bản lề? Con dùng mô hình để xem lực và khoảng cách cùng làm vật quay thế nào.', 'Why is a door handle far from its hinges? Use a model to see how force and distance work together to turn things.'),
     terms: [
       q('trục quay', 'axis of rotation'), q('điểm tựa', 'fulcrum'), q('giá của lực', 'line of action'),
@@ -81,7 +81,7 @@
         widget: 'p8-lever/lever-lab',
         intro: q('Bên trái có lực 6 N cách điểm tựa 0,2 m. Con đổi lực bên phải và vị trí ấn. Đọc hai moment để đoán bên nào có xu hướng hạ xuống.', 'The left force is 6 N, applied 0.2 m from the pivot. Change the right force and where it acts. Read the moments to see which side tends to move down.'),
         tasks: [
-          { id: 'zero', auto: true, text: q('Đặt lực bên phải ngay tại O bằng nút 0 m. Moment phải bằng bao nhiêu?', 'Set the right force right at O using the 0 m button. What is its moment?') },
+          { id: 'zero', auto: true, text: q('Đặt lực bên phải ngay tại O bằng nút 0 m. Moment của lực bên phải bằng bao nhiêu?', 'Set the right force right at O using the 0 m button. What is its moment?') },
           { id: 'far', auto: true, text: q('Chọn lực 4 N. So moment tại 0,2 m và 0,4 m.', 'Select 4 N. Compare its moment at 0.2 m and 0.4 m.') },
           { id: 'balance', auto: true, text: q('Giữ lực 4 N, thử tìm cánh tay đòn để hai moment cân bằng.', 'Keep the 4 N force and find an arm length that balances the two moments.') }
         ]
@@ -101,9 +101,9 @@
         { type: 'callout', kind: 'model', text: q('Mô hình giữ thanh nằm ngang để so moment. Bỏ qua trọng lượng thanh và ma sát ở điểm tựa. Khi hai moment ngược chiều cân bằng thì F₁d₁ = F₂d₂.', 'The model holds the bar horizontal to compare moments. It ignores the bar’s weight and friction at the pivot. Opposite moments balance when F₁d₁ = F₂d₂.') },
         { type: 'callout', kind: 'myth', text: q('**Bên có lực lớn hơn luôn hạ xuống.** Con hãy so moment F × d. Với cánh tay đòn dài, lực nhỏ vẫn có thể cân bằng lực lớn.', '**The larger force always moves down.** Compare F × d. A smaller force on a longer arm can balance a larger one.') },
         { type: 'chain', title: q('Vị trí điểm tựa, vật và chỗ đặt lực', 'Positions of pivot, load and effort'), items: [
-          tile(figClass1, 'Điểm tựa O ở giữa hai chỗ đặt lực. Hai lực cùng hướng xuống.', 'Pivot O lies between the two forces. Both forces point down.', 'Bập bênh có điểm tựa ở giữa. Ấn một đầu làm đầu kia đi lên.', 'A seesaw has its pivot in the middle. Pushing down at one end lifts the other.'),
-          tile(figClass2, 'O ở ngoài, tải F₁ gần O hơn lực nâng F₂.', 'O is outside the force pair. Load F₁ is closer to it than effort F₂.', 'Xe cút kít đặt vật gần trục bánh xe hơn tay nâng nên có thể dùng lực nhỏ hơn.', 'A wheelbarrow puts the load closer to the wheel axle than the handles, so a smaller upward force can lift it.'),
-          tile(figClass3, 'O ở ngoài, lực nâng F₂ gần O hơn tải F₁.', 'O is outside the force pair. Effort F₂ is closer to it than load F₁.', 'Khi tay tác dụng lực gần điểm tựa hơn vật, đòn bẩy có thể giúp đầu xa đi nhanh hơn.', 'When effort acts closer to the pivot than the load, the far end can move faster.')
+          tile(figClass1, 'Đòn bẩy loại 1: điểm tựa O ở giữa hai chỗ đặt lực.', 'Type 1 lever: pivot O lies between the two forces.', 'Bập bênh có điểm tựa ở giữa. Ấn một đầu làm đầu kia đi lên.', 'A seesaw has its pivot in the middle. Pushing down at one end lifts the other.'),
+          tile(figClass2, 'Đòn bẩy loại 2, cho lợi về lực: tải F₁ gần O hơn lực nâng F₂.', 'Type 2 lever that gains force: load F₁ is closer to O than effort F₂.', 'Xe cút kít đặt vật gần trục bánh xe hơn tay nâng nên có thể dùng lực nhỏ hơn.', 'A wheelbarrow puts the load closer to the wheel axle than the handles, so a smaller upward force can lift it.'),
+          tile(figClass3, 'Đòn bẩy loại 2, không cho lợi về lực: lực nâng F₂ gần O hơn tải F₁.', 'Type 2 lever with no force gain: effort F₂ is closer to O than load F₁.', 'Khi tay tác dụng lực gần điểm tựa hơn vật, đòn bẩy có thể giúp đầu xa đi nhanh hơn.', 'When effort acts closer to the pivot than the load, the far end can move faster.')
         ] },
         { type: 'check', question: mcq('c-arm', 'explain', 'Khoảng cách nào là cánh tay đòn của lực?', 'Which distance is the lever arm of a force?', [
           o('Từ điểm tựa đến giá lực, theo phương vuông góc.', 'The perpendicular distance from the pivot to the force’s line.', 'Đó là khoảng cách ngắn nhất tới giá của lực.', 'It is the shortest distance to the line of action.', true),

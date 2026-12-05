@@ -22,7 +22,7 @@ test('the roots in the lesson and the x-intercepts in the diagram agree', () => 
   const { steps } = KL.lessons['m9-quadratic'];
   assert.match(steps.summary.keyPoints[0].svg, /L168 132.*L232 132/);
   assert.match(steps.summary.keyPoints[1].svg, /L200 132/);
-  const expected = ['The coefficient of x² is zero', '−3', 'From two to zero',
+  const expected = ['The coefficient of x² is zero', '−6', 'From two to zero',
     'Adding or subtracting zero is the same', '4 m', '2 and 3'];
   assert.equal(4 * (4 + 3), 28);
   assert.equal(2 + 3, 5);

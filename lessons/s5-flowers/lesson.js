@@ -13,8 +13,8 @@
   var flower = art(S.card(
     D.flower(197, 105, 1.35) +
     '<path d="M131 84 H152 M213 61 H266" stroke="#64748b" stroke-width="3" stroke-dasharray="5 5"/>' +
-    label(78, 88, 'Nhị', 'Stamen', GOLD) + label(316, 66, 'Nhụy', 'Pistil', GREEN), 228),
-  q('Mô hình một hoa có hai nhị vàng ở hai bên và một nhụy xanh ở giữa.', 'A model flower has two yellow stamens at the sides and one green pistil in the middle.'),
+    label(78, 88, 'Nhị', 'Stamen', GOLD) + label(316, 66, 'Nhuỵ', 'Pistil', GREEN), 228),
+  q('Mô hình một hoa có hai nhị vàng ở hai bên và một nhuỵ xanh ở giữa.', 'A model flower has two yellow stamens at the sides and one green pistil in the middle.'),
   q('Hoa là cơ quan sinh sản của cây có hoa.', 'Flowers are the parts that help flowering plants reproduce.'));
 
   var stamen = art(S.card(
@@ -27,27 +27,27 @@
   var pistil = art(S.card(
     D.flower(146, 106, 1.25, { kind: 'female' }) +
     '<path d="M163 65 H246 M169 138 H246" stroke="#3f6212" stroke-width="3" stroke-dasharray="5 5"/>' +
-    label(308, 71, 'Đầu nhụy', 'Stigma', GREEN) + label(307, 145, 'Bầu nhụy', 'Ovary', GREEN)),
-  q('Đầu nhụy ở trên. Vòi nhụy nối xuống bầu nhụy. Ba chấm trong bầu là ba noãn.', 'The stigma sits on top. The style leads down to the ovary. The three dots in the ovary are three ovules.'),
-  q('Đầu nhụy nhận phấn. Bầu nhụy chứa noãn.', 'The stigma receives pollen. The ovary holds ovules.'));
+    label(308, 71, 'Đầu nhuỵ', 'Stigma', GREEN) + label(307, 145, 'Bầu nhuỵ', 'Ovary', GREEN)),
+  q('Đầu nhuỵ ở trên. Vòi nhuỵ nối xuống bầu nhuỵ. Ba chấm trong bầu là ba noãn.', 'The stigma sits on top. The style leads down to the ovary. The three dots in the ovary are three ovules.'),
+  q('Đầu nhuỵ nhận phấn. Bầu nhuỵ chứa noãn.', 'The stigma receives pollen. The ovary holds ovules.'));
 
   var separate = art(S.card(
     D.flower(96, 90, 1, { kind: 'male' }) + D.flower(303, 90, 1, { kind: 'female' }) +
     label(96, 196, 'Hoa đực', 'Male flower', GOLD) + label(303, 196, 'Hoa cái', 'Female flower', GREEN), 232),
-  q('Hai hoa đơn tính. Hoa đực chỉ có nhị. Hoa cái chỉ có nhụy.', 'Two flowers with separate roles. The male flower has stamens. The female flower has a pistil.'),
-  q('Hoa đơn tính có nhị hoặc nhụy. Hoa lưỡng tính có cả hai.', 'A unisexual flower has either stamens or a pistil. A bisexual flower has both.'));
+  q('Hai hoa đơn tính. Hoa đực chỉ có nhị. Hoa cái chỉ có nhuỵ.', 'Two flowers with separate roles. The male flower has stamens. The female flower has a pistil.'),
+  q('Hoa đơn tính có nhị hoặc nhuỵ. Hoa lưỡng tính có cả hai.', 'A unisexual flower has either stamens or a pistil. A bisexual flower has both.'));
 
   var flight = art(S.card(
     D.flower(72, 113, .87) + D.bee(200, 62, .90, true) + D.flower(325, 113, .87, { stage: 'stigma' }) +
     S.arrow(230, 68, 288, 76, '#64748b', 4) + label(200, 190, 'Thụ phấn', 'Pollination', GOLD), 225),
-  q('Một con ong mang hạt phấn từ nhị hoa thứ nhất đến đầu nhụy hoa cùng loài.', 'A bee carries pollen from the stamen of one flower to the stigma of another flower of the same species.'),
-  q('Hạt phấn đến đầu nhụy. Đó là thụ phấn.', 'Pollen reaches the stigma. This is pollination.'));
+  q('Một con ong mang hạt phấn từ nhị hoa thứ nhất đến đầu nhuỵ hoa cùng loài.', 'A bee carries pollen from the stamen of one flower to the stigma of another flower of the same species.'),
+  q('Hạt phấn đến đầu nhuỵ. Đó là thụ phấn.', 'Pollen reaches the stigma. This is pollination.'));
 
   var fertilised = art(S.card(
     D.flower(154, 103, 1.28, { stage: 'fertilised' }) +
-    '<path d="M168 97 H250 M176 136 H250" stroke="#64748b" stroke-width="3" stroke-dasharray="5 5"/>' +
+    '<path d="M156 97 H250 M176 136 H250" stroke="#64748b" stroke-width="3" stroke-dasharray="5 5"/>' +
     label(309, 91, 'Ống phấn', 'Pollen tube', GOLD) + label(309, 149, 'Noãn', 'Ovule', GREEN)),
-  q('Từ hạt phấn trên đầu nhụy, ống phấn đi xuống bầu nhụy và đến một noãn.', 'A pollen tube grows from the pollen on the stigma down into the ovary to one ovule.'),
+  q('Từ hạt phấn trên đầu nhuỵ, ống phấn đi xuống bầu nhuỵ và đến một noãn.', 'A pollen tube grows from the pollen on the stigma down into the ovary to one ovule.'),
   q('Tế bào đực kết hợp với tế bào trứng. Đó là thụ tinh.', 'A male cell joins an egg cell. This is fertilisation.'));
 
   var ripe = art(S.card(
@@ -55,7 +55,7 @@
     '<path d="M144 137 H113 M230 127 H277" stroke="#92400e" stroke-width="3" stroke-dasharray="5 5"/>' +
     label(68, 142, 'Quả', 'Fruit', GOLD) + label(324, 133, 'Hạt', 'Seed', GOLD)),
   q('Quả cắt ngang có ba hạt màu nâu bên trong.', 'A cut-open fruit has three brown seeds inside.'),
-  q('Bầu nhụy lớn thành quả. Noãn đã thụ tinh phát triển thành hạt.', 'The ovary grows into fruit. Fertilised ovules develop into seeds.'));
+  q('Bầu nhuỵ lớn thành quả. Noãn đã thụ tinh phát triển thành hạt.', 'The ovary grows into fruit. Fertilised ovules develop into seeds.'));
 
   var map = S.card(
     D.flower(91, 62, .78) + D.bee(302, 62, .95, true) +
@@ -77,11 +77,11 @@
   }
 
   KL.registerLesson({
-    id: 's5-flowers', version: 2, minutes: 20,
+    id: 's5-flowers', version: 3, minutes: 20,
     summary: q('Con theo dấu hạt phấn từ hoa này đến hoa khác, rồi xem hoa tạo quả và hạt thế nào.', 'Follow pollen from flower to flower, then find out how fruits and seeds grow.'),
     terms: [
-      q('nhị hoa', 'stamen'), q('nhụy hoa', 'pistil'), q('bao phấn', 'anther'), q('đầu nhụy', 'stigma'),
-      q('bầu nhụy', 'ovary'), q('noãn', 'ovule'), q('thụ phấn', 'pollination'), q('thụ tinh', 'fertilisation')
+      q('nhị hoa', 'stamen'), q('nhuỵ hoa', 'pistil'), q('bao phấn', 'anther'), q('đầu nhuỵ', 'stigma'),
+      q('bầu nhuỵ', 'ovary'), q('noãn', 'ovule'), q('thụ phấn', 'pollination'), q('thụ tinh', 'fertilisation')
     ],
     videos: [
       search('vi', q('Sinh sản của thực vật có hoa', 'Flowering plant reproduction in Vietnamese'), 'Khoa học 5 Kết nối tri thức Bài 13 Sinh sản của thực vật có hoa'),
@@ -94,7 +94,7 @@
         prompt: q('Ong có thể vô tình mang gì sang hoa kia?', 'What might the bee carry to the next flower by accident?'),
         options: [{ text: q('Hạt phấn', 'Pollen') }, { text: q('Noãn', 'Ovules') }, { text: q('Mảnh vỏ quả', 'Pieces of fruit skin') }],
         answer: 0,
-        reveal: q('Hạt phấn có thể bám vào ong. Khi ong ghé hoa khác, hạt phấn có thể rơi lên đầu nhụy.', 'Pollen can stick to the bee. When it visits another flower, some pollen may land on the stigma.')
+        reveal: q('Hạt phấn có thể bám vào ong. Khi ong ghé hoa khác, hạt phấn có thể rơi lên đầu nhuỵ.', 'Pollen can stick to the bee. When it visits another flower, some pollen may land on the stigma.')
       },
       explore: {
         widget: 's5-flowers/pollen-lab',
@@ -108,70 +108,70 @@
       },
       why: { blocks: [
         { type: 'chain', title: q('Nhìn kỹ bông hoa', 'Look closely at a flower'), items: [flower, stamen, pistil, separate] },
-        { type: 'callout', kind: 'myth', text: q('“Hoa nào cũng có cả nhị và nhụy.” Hoa đực của cây bí chỉ có nhị. Hoa cái chỉ có nhụy.', '“All flowers have both stamens and a pistil.” A male pumpkin flower has stamens. A female flower has a pistil.') },
+        { type: 'callout', kind: 'myth', text: q('“Hoa nào cũng có cả nhị và nhuỵ.” Hoa đực của cây bí chỉ có nhị. Hoa cái chỉ có nhuỵ.', '“All flowers have both stamens and a pistil.” A male pumpkin flower has stamens. A female flower has a pistil.') },
         { type: 'check', question: question('c-pollen', 'explain', q('Trong hoa, bộ phận nào chứa hạt phấn?', 'Which part of a flower holds pollen?'), [
           choice(q('Cánh hoa', 'Petal'), q('Cánh hoa có thể thu hút ong. Hạt phấn nằm trong bao phấn.', 'Petals can attract bees. The anther holds pollen.')),
           choice(q('Bao phấn', 'Anther'), q('Bao phấn nằm ở đầu nhị.', 'The anther is at the top of a stamen.'), true),
-          choice(q('Bầu nhụy', 'Ovary'), q('Bầu nhụy chứa noãn, ở gốc nhụy.', 'The ovary at the base of the pistil contains ovules.'))
+          choice(q('Bầu nhuỵ', 'Ovary'), q('Bầu nhuỵ chứa noãn, ở gốc nhuỵ.', 'The ovary at the base of the pistil contains ovules.'))
         ], q('Tìm bao phấn ở đầu nhị hoa.', 'Look for the anther at the top of a stamen.')) },
         { type: 'chain', title: q('Từ hạt phấn đến quả', 'From pollen to fruit'), items: [flight, fertilised, ripe] },
-        { type: 'callout', kind: 'myth', text: q('“Hạt phấn chạm đầu nhụy là thụ tinh.” Đó là thụ phấn. Thụ tinh xảy ra bên trong noãn.', '“When pollen lands on the stigma, fertilisation happens.” That landing is pollination. Fertilisation happens inside an ovule.') },
-        { type: 'callout', kind: 'real', text: q('Ngoài ong, bướm hoặc gió cũng có thể chuyển hạt phấn. Hạt phấn có thể đến nhụy ngay trong cùng một hoa.', 'Butterflies and wind can also carry pollen. Pollen may reach the stigma of the same flower.') },
+        { type: 'callout', kind: 'myth', text: q('“Hạt phấn chạm đầu nhuỵ là thụ tinh.” Đó là thụ phấn. Thụ tinh xảy ra bên trong noãn.', '“When pollen lands on the stigma, fertilisation happens.” That landing is pollination. Fertilisation happens inside an ovule.') },
+        { type: 'callout', kind: 'real', text: q('Ngoài ong, bướm hoặc gió cũng có thể chuyển hạt phấn. Hạt phấn có thể đến nhuỵ ngay trong cùng một hoa.', 'Butterflies and wind can also carry pollen. Pollen may reach the stigma of the same flower.') },
         { type: 'callout', kind: 'model', text: q('Hình phóng to hạt phấn và noãn. Hình chỉ vẽ một ống phấn. Ba hạt đến từ ba noãn đã thụ tinh.', 'The pictures enlarge pollen and ovules. The diagram shows one pollen tube. Three fertilised ovules produce the three seeds.') }
       ] },
       summary: {
-        figure: { svg: map, alt: q('Từ hoa, ong mang hạt phấn đến đầu nhụy. Sau thụ tinh, quả và hạt phát triển.', 'A bee takes pollen from a flower to a stigma. After fertilisation, fruit and seeds develop.') },
+        figure: { svg: map, alt: q('Từ hoa, ong mang hạt phấn đến đầu nhuỵ. Sau thụ tinh, quả và hạt phát triển.', 'A bee takes pollen from a flower to a stigma. After fertilisation, fruit and seeds develop.') },
         keyPoints: [
           cardText(stamen, q('Nhị tạo hạt phấn.', 'Stamens make pollen.')),
-          cardText(flight, q('Đầu nhụy nhận hạt phấn.', 'The stigma receives pollen.')),
+          cardText(flight, q('Đầu nhuỵ nhận hạt phấn.', 'The stigma receives pollen.')),
           cardText(fertilised, q('Thụ tinh xảy ra trong noãn.', 'Fertilisation happens inside the ovule.')),
           cardText(ripe, q('Bầu thành quả, noãn thành hạt.', 'The ovary becomes fruit. Ovules become seeds.'))
         ]
       },
       practice: { questions: [
-        question('p-stage', 'find-error', q('Mai nói hạt phấn tới đầu nhụy là thụ tinh. Con sửa lại thế nào?', 'Mai calls pollen landing on the stigma fertilisation. What is the right word?'), [
+        question('p-stage', 'find-error', q('Mai nói hạt phấn tới đầu nhuỵ là thụ tinh. Con sửa lại thế nào?', 'Mai calls pollen landing on the stigma fertilisation. What is the right word?'), [
           choice(q('Đó là lúc quả lớn', 'That is fruit starting to grow'), q('Quả chỉ lớn lên ở bước sau đó.', 'Fruit grows later in this life cycle.')),
           choice(q('Đó là lúc hạt nảy mầm', 'That is a seed starting to grow'), q('Lúc này chưa có hạt để nảy mầm.', 'There are no seeds yet.')),
-          choice(q('Đó là thụ phấn', 'That is pollination'), q('Hạt phấn tới đầu nhụy là thụ phấn.', 'Pollination is pollen reaching the stigma.'), true)
+          choice(q('Đó là thụ phấn', 'That is pollination'), q('Hạt phấn tới đầu nhuỵ là thụ phấn.', 'Pollination is pollen reaching the stigma.'), true)
         ], q('Thụ phấn xảy ra trước thụ tinh.', 'Pollination comes before fertilisation.')),
         question('p-petal', 'what-if', q('Ong làm rơi hạt phấn lên cánh hoa. Hạt phấn ấy còn cần tới đâu?', 'A bee leaves pollen on a petal. Where does it still need to go?'), [
           choice(q('Lá ở gần hoa', 'A leaf near the flower'), q('Lá không nhận phấn để sinh sản.', 'Leaves do not receive pollen for reproduction.')),
-          choice(q('Đầu nhụy', 'The stigma'), q('Hoa được thụ phấn khi hạt phấn đến đầu nhụy.', 'A flower is pollinated when pollen reaches its stigma.'), true),
+          choice(q('Đầu nhuỵ', 'The stigma'), q('Hoa được thụ phấn khi hạt phấn đến đầu nhuỵ.', 'A flower is pollinated when pollen reaches its stigma.'), true),
           choice(q('Gốc của cánh hoa', 'The base of the petal'), q('Cánh hoa không phải chỗ nhận hạt phấn.', 'Petals are not where pollen needs to land.'))
-        ], q('Đầu nhụy là nơi nhận hạt phấn.', 'The stigma is the part that receives pollen.')),
+        ], q('Đầu nhuỵ là nơi nhận hạt phấn.', 'The stigma is the part that receives pollen.')),
         question('p-seed', 'explain', q('Sau thụ tinh, noãn phát triển thành gì?', 'After fertilisation, what does an ovule grow into?'), [
           choice(q('Hạt', 'A seed'), q('Noãn đã thụ tinh phát triển thành hạt.', 'A fertilised ovule develops into a seed.'), true),
-          choice(q('Vỏ quả', 'The fruit skin'), q('Bầu nhụy phát triển thành quả. Noãn nằm bên trong.', 'The ovary becomes the fruit. The ovules are inside it.')),
+          choice(q('Vỏ quả', 'The fruit skin'), q('Bầu nhuỵ phát triển thành quả. Noãn nằm bên trong.', 'The ovary becomes the fruit. The ovules are inside it.')),
           choice(q('Hạt phấn', 'A grain of pollen'), q('Hạt phấn do nhị tạo ra trước khi thụ phấn.', 'Stamens make pollen before pollination.'))
-        ], q('Noãn thành hạt, còn bầu nhụy lớn thành quả.', 'The ovule becomes a seed. The ovary grows into the fruit.')),
-        question('p-both', 'explain', q('Hoa có cả nhị và nhụy gọi là hoa gì?', 'What do we call a flower with both stamens and a pistil?'), [
+        ], q('Noãn thành hạt, còn bầu nhuỵ lớn thành quả.', 'The ovule becomes a seed. The ovary grows into the fruit.')),
+        question('p-both', 'explain', q('Hoa có cả nhị và nhuỵ gọi là hoa gì?', 'What do we call a flower with both stamens and a pistil?'), [
           choice(q('Hoa đực của cây', 'A male flower'), q('Hoa đực chỉ có nhị hoạt động.', 'A male flower has working stamens only.')),
-          choice(q('Hoa cái của cây', 'A female flower'), q('Hoa cái chỉ có nhụy hoạt động.', 'A female flower has a working pistil only.')),
-          choice(q('Hoa lưỡng tính', 'A bisexual flower'), q('Hoa lưỡng tính có cả nhị và nhụy.', 'A bisexual flower has both stamens and a pistil.'), true)
+          choice(q('Hoa cái của cây', 'A female flower'), q('Hoa cái chỉ có nhuỵ hoạt động.', 'A female flower has a working pistil only.')),
+          choice(q('Hoa lưỡng tính', 'A bisexual flower'), q('Hoa lưỡng tính có cả nhị và nhuỵ.', 'A bisexual flower has both stamens and a pistil.'), true)
         ], q('Con nhìn xem hoa có một hay cả hai bộ phận sinh sản.', 'Look for one or both kinds of reproductive parts.'))
       ] },
       apply: {
         intro: q('Con theo dấu hạt phấn và quả trong vườn.', 'Follow pollen and fruit in a garden.'),
         questions: [
           question('a-pumpkin', 'real-world', q('Ong ghé hoa bí đực rồi sang hoa bí cái. Ong có thể mang theo gì?', 'A bee visits a male pumpkin flower, then a female one. What can the bee carry between them?'), [
-            choice(q('Noãn của hoa', 'The flower’s ovules'), q('Noãn ở trong bầu nhụy hoa cái.', 'Ovules are inside the ovary of the female flower.')),
-            choice(q('Hạt phấn', 'Pollen'), q('Hạt phấn có thể bám vào ong rồi rơi lên đầu nhụy.', 'Pollen can stick to the bee and later land on the stigma.'), true),
+            choice(q('Noãn của hoa', 'The flower’s ovules'), q('Noãn ở trong bầu nhuỵ hoa cái.', 'Ovules are inside the ovary of the female flower.')),
+            choice(q('Hạt phấn', 'Pollen'), q('Hạt phấn có thể bám vào ong rồi rơi lên đầu nhuỵ.', 'Pollen can stick to the bee and later land on the stigma.'), true),
             choice(q('Hạt đã nảy mầm', 'A seed that has sprouted'), q('Hạt phát triển sau thụ tinh, trong quả.', 'Seeds develop in the fruit after fertilisation.'))
           ], q('Ong có thể đưa phấn từ hoa đực tới hoa cái cùng loài.', 'A bee can transfer pollen from a male flower to a female flower of the same kind.')),
           question('a-fruit', 'real-world', q('Quả bí non lớn lên từ bộ phận nào của hoa cái?', 'Which part of the female flower grows into a small pumpkin?'), [
             choice(q('Cánh hoa đã héo', 'The wilted petals'), q('Cánh hoa héo dần khi quả lớn.', 'Petals wilt as the fruit grows.')),
-            choice(q('Đầu nhụy nhận phấn', 'The stigma that receives pollen'), q('Đầu nhụy nhận hạt phấn. Quả lớn lên ở gốc nhụy.', 'The stigma receives pollen. The fruit grows at the base of the pistil.')),
-            choice(q('Bầu nhụy', 'The ovary'), q('Bầu nhụy ở gốc nhụy sẽ lớn thành quả.', 'The ovary at the base of the pistil grows into the fruit.'), true)
-          ], q('Bầu nhụy phát triển thành quả.', 'The ovary develops into the fruit.'))
+            choice(q('Đầu nhuỵ nhận phấn', 'The stigma that receives pollen'), q('Đầu nhuỵ nhận hạt phấn. Quả lớn lên ở gốc nhuỵ.', 'The stigma receives pollen. The fruit grows at the base of the pistil.')),
+            choice(q('Bầu nhuỵ', 'The ovary'), q('Bầu nhuỵ ở gốc nhuỵ sẽ lớn thành quả.', 'The ovary at the base of the pistil grows into the fruit.'), true)
+          ], q('Bầu nhuỵ phát triển thành quả.', 'The ovary develops into the fruit.'))
         ],
-        mission: q('Con xem ảnh một bông hoa trên cây. Thử chỉ chỗ có nhị, nhụy mà con nhìn rõ.', 'Look at a photo of a flower on a plant. Point out any stamens and pistils you can see.')
+        mission: q('Con xem ảnh một bông hoa trên cây. Thử chỉ chỗ có nhị, nhuỵ mà con nhìn rõ.', 'Look at a photo of a flower on a plant. Point out any stamens and pistils you can see.')
       },
       review: { cards: [
         review('pollen', q('Nhị tạo gì?', 'What do stamens make?'), q('Bao phấn ở đầu nhị tạo hạt phấn.', 'The anther at the top of a stamen makes pollen.')),
-        review('stigma', q('Đầu nhụy làm gì?', 'What does the stigma do?'), q('Đầu nhụy nhận hạt phấn.', 'The stigma receives pollen.')),
-        review('pollination', q('Thụ phấn xảy ra lúc nào?', 'When does pollination happen?'), q('Khi hạt phấn đến đầu nhụy.', 'When pollen reaches the stigma.')),
+        review('stigma', q('Đầu nhuỵ làm gì?', 'What does the stigma do?'), q('Đầu nhuỵ nhận hạt phấn.', 'The stigma receives pollen.')),
+        review('pollination', q('Thụ phấn xảy ra lúc nào?', 'When does pollination happen?'), q('Khi hạt phấn đến đầu nhuỵ.', 'When pollen reaches the stigma.')),
         review('fertilised', q('Thụ tinh diễn ra ở đâu?', 'Where does fertilisation happen?'), q('Tế bào đực kết hợp với tế bào trứng trong noãn.', 'A male cell joins an egg cell inside the ovule.')),
-        review('fruit', q('Bầu nhụy phát triển thành gì?', 'What does the ovary grow into?'), q('Bầu nhụy lớn lên thành quả.', 'The ovary grows into fruit.')),
+        review('fruit', q('Bầu nhuỵ phát triển thành gì?', 'What does the ovary grow into?'), q('Bầu nhuỵ lớn lên thành quả.', 'The ovary grows into fruit.')),
         review('seed', q('Noãn đã thụ tinh phát triển thành gì?', 'What does a fertilised ovule grow into?'), q('Noãn đã thụ tinh phát triển thành hạt.', 'A fertilised ovule grows into a seed.'))
       ] }
     }

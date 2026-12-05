@@ -24,7 +24,7 @@ test('the F₂ artwork shows three yellow seeds and one green and the choices te
   const svg = steps.why.blocks[1].items[1].svg;
   assert.equal((svg.match(/<circle[^>]+fill="#fbbf24"/g) || []).length, 3);
   assert.equal((svg.match(/<circle[^>]+fill="#65a30d"/g) || []).length, 1);
-  const expected = ['One allele, A or a', 'Aa still carries allele a', 'One yellow to one green', 'A is completely dominant over a',
+  const expected = ['AA (homozygous)', 'Aa still carries allele a', 'One yellow to one green', 'A is completely dominant over a',
     'The offspring receives a from each parent', 'No, it is an expected ratio'];
   [...steps.practice.questions, ...steps.apply.questions].forEach((q, i) => {
     assert.equal(q.options.filter(o => o.correct).length, 1, q.id);
