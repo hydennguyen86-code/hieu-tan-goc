@@ -105,7 +105,7 @@ Mọi con số dưới đây đo bằng `node --test`, `node ../svgfit-all.js`, 
 - `node ../svgfit-all.js <id>` cho cả 8 bài → 0 cắt đáy, 0 lệch chữ.
 - `scratchpad/ui-courses.js`: trang **Toán 8** (`#/subject/toan8`) hiện 13 thẻ trong 5 chương, 0 tràn ngang, bấm thẻ vào bài thật (không gõ hash), thẻ đổi `available → started`.
 - Kiểm danh mục: `load({lessons:true})` → 94 bài, **0 cảnh báo**, không `prerequisites`/`related` nào trỏ tới id không tồn tại trên nhánh này.
-- Kiểm vệ sinh repo công khai: không `/Users/admin`, không `Book Source`/OCR/`.pdf`, không PIN/key trong 25 tệp sẽ commit.
+- Kiểm vệ sinh repo công khai: không có đường dẫn tuyệt đối trên máy, không tên tệp ảnh scan/OCR, không PIN hay API key trong 25 tệp sẽ commit.
 
 ### Đã đổi ở tầng dùng chung (cần người duyệt, không phải nội dung bài)
 1. `tests/e2e/lib.js`: thêm `liveVariant(box, q)` và dùng trong `answer()` khi `mode === 'wrong-first'`. Bug cũ: bấm theo index của câu **gốc**, mà qua cửa thì app đổi sang `q.variants[i]` và **tráo lại thứ tự phương án** (`js/components.js:346`) → mọi e2e "sai trước" trên bài có variants sẽ kẹt. 8 bài đợt 11 là những bài đầu dùng variants.
