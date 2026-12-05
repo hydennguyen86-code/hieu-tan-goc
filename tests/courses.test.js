@@ -15,7 +15,7 @@ test('each grade has its subjects and every lesson lands in exactly one', () => 
   assert.deepEqual(plain(C.forGrade(4).map((c) => c.id)), ['toan4', 'khoahoc4']);
   assert.deepEqual(plain(C.forGrade(8).map((c) => c.id)), ['toan8', 'vatly8', 'hoahoc8', 'sinhhoc8']);
   assert.deepEqual(plain(C.forGrade(5).map((c) => c.id)), ['toan5', 'khoahoc5']);
-  assert.deepEqual(plain(C.forGrade(9).map((c) => c.id)), ['toan9', 'vatly9']);
+  assert.deepEqual(plain(C.forGrade(9).map((c) => c.id)), ['toan9', 'vatly9', 'hoahoc9', 'sinhhoc9']);
   assert.deepEqual(plain(C.forGrade(6).map((c) => c.id)), ['toan6', 'vatly6', 'hoahoc6', 'sinhhoc6']);
   assert.ok(plain(C.lessons(C.get('toan4'))).includes('m4-fractions'));
   for (const id of KL.nodeOrder) {
@@ -31,7 +31,7 @@ test('chapters show each lesson once; lessons not yet placed go to "other topics
     assert.deepEqual([...shown].sort(), plain(C.lessons(c)).sort(), c.id);
     assert.equal(new Set(shown).size, shown.length, c.id + ' shows a lesson twice');
   }
-  assert.deepEqual(plain(C.chapters(C.get('hoahoc7'))[0].ids), ['c7-atom', 'c7-elements']);
+  assert.deepEqual(plain(C.chapters(C.get('hoahoc7'))[0].ids), ['c7-atom', 'c7-elements', 'c7-periodic-table']);
   assert.deepEqual(plain(C.chapters(C.get('toan7'))).find((ch) => ch.ids.length).ids, ['m7-rational']);
 });
 
