@@ -21,11 +21,13 @@
       optionalLabel: { vi: 'Thêm 3 câu Nam châm nếu có trong đề cương', en: 'Add 3 magnetism questions if on your syllabus' }, ids: [
       ['p7-magnet', 'p-two-s'], ['p7-magnet', 'p-distance'], ['p7-magnet', 'p-compass-end']
     ] },
-    /* Sinh (chương VII): chỉ những câu tự đứng được, không cần hình hay widget, không dựa vào câu trước. */
+    /* Sinh, chương VII, Bài 22–27 (quang hợp, hô hấp tế bào): phần Sinh mà trường dạy song song hay kịp ở học kỳ 1.
+     * Chỉ lấy câu tự đứng được: không hình, không widget, không dựa vào câu trước, và cả lời phản hồi lẫn lời giải
+     * không nhắc thí nghiệm hay trò chơi riêng của bài (bé có thể chưa học bài đó trong app). */
     { title: { vi: 'Ôn thêm · Sinh: trao đổi chất và chuyển hoá năng lượng', en: 'Optional · Biology: metabolism and energy conversion' }, optional: true,
-      optionalLabel: { vi: 'Thêm 6 câu Sinh (trao đổi chất, chuyển hoá năng lượng) nếu trường đã dạy ở học kỳ 1', en: 'Add 6 biology questions (metabolism and energy) if your school taught them in semester 1' }, ids: [
-      ['b7-photosynthesis', 'p-soil-error'], ['b7-photosynthesis', 'p-lamp'], ['b7-plant-transport', 'p-error'],
-      ['b7-plant-transport', 'a-transplant'], ['b7-respiration', 'p-where'], ['b7-respiration', 'a-bedroom']
+      optionalLabel: { vi: 'Thêm 6 câu Sinh (trao đổi chất và chuyển hoá năng lượng) nếu trường con đã dạy ở học kỳ 1', en: 'Add 6 biology questions (metabolism and energy) if your school taught them in semester 1' }, ids: [
+      ['b7-photosynthesis', 'p-saturate'], ['b7-photosynthesis', 'a-shade'], ['b7-photosynthesis', 'a-density'],
+      ['b7-respiration', 'p-wet'], ['b7-respiration', 'a-bedroom'], ['b7-respiration', 'a-soil']
     ] }
   ];
   var TITLE = { vi: 'Đề ôn học kỳ 1 · Khoa học tự nhiên 7', en: 'Semester 1 practice · Grade 7 science' };
@@ -47,7 +49,7 @@
     id: '', grade: 7, title: TITLE,
     entry: { vi: 'Làm đề ôn · 20 câu', en: 'Start practice · 20 questions' },
     intro: [{ vi: '20 câu · khoảng 30 phút. Làm hết rồi nộp để xem lời giải và điểm từng phần.', en: '20 questions · about 30 minutes. Submit for explanations and a score for each part.' },
-      { vi: 'Đề ôn phần Lý và Hoá. Nếu trường đã dạy phần Sinh ở học kỳ 1, con chọn thêm phần Sinh ở dưới. Phần tự luận thì con ôn theo đề cương của trường.', en: 'This covers physics and chemistry. If your school taught biology in semester 1, add the biology part below. For written questions, follow the school outline.' }],
+      { vi: 'Đề này ôn phần Lý và Hoá. Nếu trường đã dạy phần Sinh ở học kỳ 1, con chọn thêm phần Sinh ở dưới. Phần tự luận thì con ôn theo đề cương của trường.', en: 'This covers physics and chemistry. If your school taught biology in semester 1, add the biology part below. For written questions, follow the school outline.' }],
     groups: function () { return questions().map(function (g, i) { return { title: g.title, optional: !!groups[i].optional, optionalLabel: groups[i].optionalLabel, items: g.items }; }); }
   };
   if (!root.document) return;

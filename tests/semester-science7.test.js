@@ -43,17 +43,28 @@ test('các câu đã có giữ nguyên thứ tự và id', () => {
   ]);
 });
 
-test('nhóm Sinh: câu tự đứng được (không hình, không widget, không nhắc câu hay bài khác)', () => {
+/* Chữ nhắc ngữ cảnh riêng của bài: thí nghiệm, trò chơi, câu trước. Bé chưa học bài trong app sẽ không hiểu. */
+const LESSON_CONTEXT = /câu (trên|trước)|(?<!\p{L})(ở|trong) bài(?!\p{L})|thí nghiệm (của bài|với|trong)|trong chuông|chuông thuỷ tinh|nhà máy lá|ở trò|trò chơi|question above|previous question|in the (jar|practical|lesson|game|experiment)|leaf factory|weighed-pot/iu;
+
+test('nhóm Sinh: Bài 22–27, câu tự đứng được (không hình, không widget, cả đề, phản hồi và lời giải không nhắc ngữ cảnh của bài)', () => {
   const sinh = groups[4];
   assert.match(sinh.title.vi, /^Ôn thêm · Sinh/);
-  assert.deepEqual(pairs(sinh), ['b7-photosynthesis/p-soil-error', 'b7-photosynthesis/p-lamp', 'b7-plant-transport/p-error',
-    'b7-plant-transport/a-transplant', 'b7-respiration/p-where', 'b7-respiration/a-bedroom']);
+  assert.deepEqual(pairs(sinh), ['b7-photosynthesis/p-saturate', 'b7-photosynthesis/a-shade', 'b7-photosynthesis/a-density',
+    'b7-respiration/p-wet', 'b7-respiration/a-bedroom', 'b7-respiration/a-soil']);
   sinh.items.forEach(({ lesson, question }) => {
     assert.equal(question.figure, undefined, question.id);
     assert.equal(question.widget, undefined, question.id);
-    assert.doesNotMatch(question.prompt.vi, /câu trên|câu trước|ở bài|Ở bài/, question.id);
     assert.equal(KL.nodes[lesson].grade, 7);
+    const texts = [question.prompt, question.explain].concat(Array.from(question.options, (o) => o.text), Array.from(question.options, (o) => o.feedback).filter(Boolean));
+    texts.forEach((t) => ['vi', 'en'].forEach((lang) => assert.doesNotMatch(t[lang], LESSON_CONTEXT, question.id + ' ' + lang + ': ' + t[lang])));
   });
+});
+
+test('mẫu chữ ngữ cảnh bắt được đúng các câu đã bị loại khỏi nhóm Sinh', () => {
+  const s = (id) => { const st = KL.lessons[id].steps; return st.practice.questions.concat(st.apply.questions); };
+  const hits = (q) => [q.prompt, q.explain].concat(Array.from(q.options, (o) => o.feedback).filter(Boolean)).some((t) => LESSON_CONTEXT.test(t.vi) || LESSON_CONTEXT.test(t.en));
+  ['p-lamp', 'p-soil-error', 'a-fishtank'].forEach((id) => assert.ok(hits(s('b7-photosynthesis').find((q) => q.id === id)), id));
+  ['p-where', 'p-error', 'p-photo'].forEach((id) => assert.ok(hits(s('b7-respiration').find((q) => q.id === id)), id));
 });
 
 test('mỗi nhóm tuỳ chọn có nhãn riêng, song ngữ; câu giới thiệu nói rõ phần Sinh là tuỳ chọn', () => {
@@ -68,7 +79,7 @@ test('mỗi nhóm tuỳ chọn có nhãn riêng, song ngữ; câu giới thiệu
   assert.match(labels[1].vi, /6 câu Sinh/);
   assert.match(labels[1].en, /6 biology questions/);
   const intro = exam.intro[1];
-  assert.match(intro.vi, /Lý và Hoá/);
+  assert.match(intro.vi, /^Đề này ôn phần Lý và Hoá\./);
   assert.match(intro.vi, /Sinh ở học kỳ 1/);
   assert.match(intro.en, /biology in semester 1/);
   assert.doesNotMatch(intro.en, VI);
