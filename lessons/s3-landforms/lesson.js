@@ -15,7 +15,7 @@
     q('Đại dương chiếm phần lớn bề mặt Trái Đất.', 'The ocean covers most of Earth’s surface.'));
 
   var mountain = art(D.terrain('mountain'),
-    q('Núi cao có sườn dốc và đỉnh nhọn trong hình.', 'The mountain in this picture rises high with steep slopes and a pointed peak.'),
+    q('Ngọn núi trong hình nhô cao, có sườn dốc và đỉnh nhọn.', 'The mountain in this picture rises high with steep slopes and a pointed peak.'),
     q('Núi nhô cao, sườn thường dốc.', 'Mountains rise high and often have steep slopes.'));
 
   var hill = art(D.terrain('hill'),
@@ -62,7 +62,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-landforms', version: 1, minutes: 20,
+    id: 's3-landforms', version: 2, minutes: 20,
     summary: q('Cùng nhìn Trái Đất từ xa, rồi tìm núi, đồi, đồng bằng, cao nguyên, sông, hồ và biển.', 'Look at Earth from far away, then find mountains, hills, plains, plateaus, rivers, lakes, and seas.'),
     terms: [
       q('lục địa', 'continent'), q('đại dương', 'ocean'), q('núi', 'mountain'), q('đồi', 'hill'),
@@ -108,7 +108,7 @@
         { type: 'callout', kind: 'model', text: q('Hình vẽ lược bớt đường bờ. Một số bản đồ gọi vùng nước quanh Nam Cực là Nam Đại Dương.', 'The map simplifies the coastlines. Some maps also name the waters around Antarctica as the Southern Ocean.') }
       ] },
       summary: {
-        figure: { svg: summary, alt: q('Lược đồ Trái Đất chia thành hai nhánh: đất liền hình núi và nước hình sóng.', 'An Earth map branches into land shown with a mountain and water shown with waves.') },
+        figure: { svg: summary, alt: q('Lược đồ Trái Đất chia thành hai nhánh, đất liền vẽ hình núi và nước vẽ hình sóng.', 'An Earth map branches into land shown with a mountain and water shown with waves.') },
         keyPoints: [
           cardText(earth, q('Đại dương rộng hơn đất liền.', 'The ocean covers more area than land.')),
           cardText(mountain, q('Núi cao, sườn thường dốc.', 'Mountains are high and often steep.')),
@@ -118,14 +118,14 @@
         ]
       },
       practice: { questions: [
-        question('p-area', 'find-error', q('Mai bảo đất liền chiếm hơn nửa Trái Đất. Sửa thế nào?', 'Mai says land covers more than half of Earth. How would you correct her?'), [
-          choice(q('Đất bằng đúng một nửa', 'Land covers exactly half'), q('Nhìn thanh: phần xanh biển dài hơn nửa.', 'Look at the bar. The blue part is longer than half.')),
+        question('p-area', 'find-error', q('Mai bảo đất liền chiếm hơn nửa Trái Đất. Con sửa lại thế nào?', 'Mai says land covers more than half of Earth. How would you correct her?'), [
+          choice(q('Đất bằng đúng một nửa', 'Land covers exactly half'), q('Con nhìn thanh bên dưới, phần xanh biển dài hơn một nửa.', 'Look at the bar. The blue part is longer than half.')),
           choice(q('Đại dương rộng hơn', 'The ocean covers more'), q('Phần xanh biển chiếm hơn nửa thanh.', 'The ocean part takes up more than half of the bar.'), true),
           choice(q('Đất phủ kín bề mặt', 'Land covers the whole surface'), q('Trên lược đồ còn có vùng nước rộng.', 'The map shows wide areas of water too.'))
         ], q('Diện tích đại dương lớn hơn diện tích đất liền.', 'Ocean covers more area than land.'), earth),
         question('p-hill', 'explain', q('Hình này là núi, đồi hay đồng bằng?', 'Is this picture a mountain, hill, or plain?'), [
-          choice(q('Đồi', 'Hill'), q('Hình nhô lên với đỉnh tròn và sườn thoải.', 'It rises with a rounded top and gentle slopes.'), true),
-          choice(q('Núi', 'Mountain'), q('Hình này thấp, sườn thoải và có đỉnh tròn.', 'This shape is low and has gentle slopes and a rounded top.')),
+          choice(q('Đồi', 'Hill'), q('Vùng đất nhô lên, đỉnh tròn và sườn thoải.', 'It rises with a rounded top and gentle slopes.'), true),
+          choice(q('Núi', 'Mountain'), q('Vùng đất này thấp, sườn thoải và đỉnh tròn.', 'This shape is low and has gentle slopes and a rounded top.')),
           choice(q('Đồng bằng', 'Plain'), q('Đồng bằng khá phẳng, không nhô tròn ở giữa như hình.', 'A plain is quite flat and does not have a rounded bump like this.'))
         ], q('Đồi thường có đỉnh tròn và sườn thoải.', 'A hill often has a rounded top and gentle slopes.'), {
           svg: D.terrain('hill', false), alt: q('Một vùng đất nhô lên với đỉnh tròn và sườn thoải.', 'Raised land with a rounded top and gentle slopes.')
@@ -146,14 +146,14 @@
       apply: {
         intro: q('Con nhìn hình như đang xem bản đồ trước chuyến đi.', 'Look at these pictures as if you are reading a map for a trip.'),
         questions: [
-          question('a-lake', 'real-world', q('Bản đồ công viên có một vùng nước với đất bao quanh. Đó là gì?', 'A park map shows water with land all around it. What is it?'), [
-            choice(q('Biển', 'Sea'), q('Biển thường nối với đại dương, ngoài bờ biển.', 'A sea usually joins the ocean along a coast.')),
+          question('a-lake', 'real-world', q('Trên bản đồ công viên có một vùng nước được đất bao quanh. Đó là gì?', 'A park map shows water with land all around it. What is it?'), [
+            choice(q('Biển', 'Sea'), q('Biển thường nối với đại dương dọc theo bờ biển.', 'A sea usually joins the ocean along a coast.')),
             choice(q('Đồi', 'Hill'), q('Đồi là đất nhô lên, không phải vùng nước.', 'A hill is raised land.')),
             choice(q('Hồ', 'Lake'), q('Trên hình, đất bao quanh mặt nước hồ.', 'In the picture, land surrounds the lake.'), true)
           ], q('Một vùng nước có đất bao quanh có thể là hồ.', 'A body of water surrounded by land can be a lake.'), {
             svg: lake.svg, alt: q('Một vùng nước xanh có đất bao quanh.', 'A blue area of water is surrounded by land.')
           }),
-          question('a-asia', 'real-world', q('Tìm Việt Nam trên bản đồ thế giới, con nhìn châu nào?', 'Which continent should you look at to find Viet Nam?'), [
+          question('a-asia', 'real-world', q('Muốn tìm Việt Nam trên bản đồ thế giới, con nhìn châu lục nào?', 'Which continent should you look at to find Viet Nam?'), [
             choice(q('Châu Âu', 'Europe'), q('Việt Nam ở Đông Nam Á.', 'Viet Nam is in Southeast Asia.')),
             choice(q('Châu Á', 'Asia'), q('Đông Nam Á là một phần của châu Á.', 'Southeast Asia is part of Asia.'), true),
             choice(q('Châu Phi', 'Africa'), q('Việt Nam nằm ở châu Á, phía đông châu Phi.', 'Viet Nam is in Asia, east of Africa.'))
@@ -163,7 +163,7 @@
       },
       review: { cards: [
         review('area', q('Phần nào rộng hơn trên Trái Đất?', 'Which covers more of Earth?'), q('Đại dương rộng hơn đất liền.', 'Ocean covers more area than land.')),
-        review('hill', q('Đỉnh đồi thường ra sao?', 'What is a hilltop often like?'), q('Đỉnh đồi thường tròn, sườn thoải.', 'A hill often has a round top and gentle slopes.')),
+        review('hill', q('Đỉnh đồi thường thế nào?', 'What is a hilltop often like?'), q('Đỉnh đồi thường tròn, sườn thoải.', 'A hill often has a round top and gentle slopes.')),
         review('plateau', q('Cao nguyên cao hay thấp?', 'Is a plateau high or low?'), q('Cao nguyên nhô cao và có mặt khá phẳng.', 'A plateau rises up and has a fairly flat top.')),
         review('river', q('Con nhận ra sông bằng dấu hiệu gì?', 'How can you recognise a river?'), q('Nước sông chảy theo dòng.', 'A river flows along a channel.')),
         review('lake', q('Quanh hồ thường có gì?', 'What usually surrounds a lake?'), q('Đất bao quanh mặt nước hồ.', 'Land surrounds a lake.')),

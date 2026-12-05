@@ -115,8 +115,8 @@
         svg = draw(pair.left, left, 0, 'ABC', '#0369a1', false) +
           draw(pair.right, right, aligned ? 0 : pair.rotation, aligned ? null : 'DEF', '#b45309', true);
         var matches = aligned && sameSize(pair.left, pair.right);
-        alt = matches ? { vi: 'Hai đường viền, liền và đứt, trùng khít.', en: 'The solid and dashed outlines match exactly.' }
-          : aligned ? { vi: 'Hai đường viền, liền và đứt, lệch nhau.', en: 'The solid and dashed outlines do not match.' }
+        alt = matches ? { vi: 'Đường viền liền và đường viền đứt trùng khít nhau.', en: 'The solid and dashed outlines match exactly.' }
+          : aligned ? { vi: 'Đường viền liền và đường viền đứt không trùng khít.', en: 'The solid and dashed outlines do not match.' }
           : { vi: 'Hai tam giác cùng tỉ lệ vẽ, đường viền liền xanh và đường viền đứt cam.', en: 'Two triangles at a common scale, one solid blue and one dashed orange.' };
         message = aligned ? alt : { vi: 'Bấm Đặt chồng để đưa hai đỉnh A và D về cùng chỗ, cùng hướng cạnh AB và DE.', en: 'Press Overlay to line up A with D and turn AB and DE in the same direction.' };
       }

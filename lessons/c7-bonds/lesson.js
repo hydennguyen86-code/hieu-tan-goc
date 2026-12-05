@@ -76,8 +76,8 @@
   }
 
   KL.registerLesson({
-    id: 'c7-bonds', version: 1, minutes: 23,
-    summary: q('Muối ăn và nước đều có liên kết hoá học. Con thử xem electron đổi chỗ hay được dùng chung.',
+    id: 'c7-bonds', version: 2, minutes: 23,
+    summary: q('Muối ăn và nước đều có liên kết hoá học. Con thử xem electron chuyển đi hay được dùng chung.',
       'Salt and water both have chemical bonds. Explore whether their electrons move or are shared.'),
     terms: [q('electron lớp ngoài cùng', 'outer-shell electron'), q('ion dương', 'positive ion'), q('ion âm', 'negative ion'),
       q('liên kết ion', 'ionic bond'), q('liên kết cộng hoá trị', 'covalent bond')],
@@ -109,7 +109,7 @@
         blocks: [
           { type: 'chain', title: q('Nhường và nhận electron', 'Transfer electrons'), items: [figNoble, figTransfer, figIonic] },
           { type: 'chain', title: q('Dùng chung electron', 'Share electrons'), items: [figH, figWater] },
-          { type: 'text', text: q('Lớp ngoài cùng đầy của các khí hiếm này khá bền. Khi liên kết, các nguyên tử trong hình đạt cách sắp xếp electron tương tự.',
+          { type: 'text', text: q('Lớp electron ngoài cùng đầy của các khí hiếm này rất bền. Khi liên kết, các nguyên tử trong hình đạt cách sắp xếp electron giống vậy.',
             'The full outer shells of these noble gases are stable. When the atoms in the figures bond, they reach similar electron arrangements.') },
           { type: 'text', text: q('Muối rắn là mạng nhiều ion Na⁺ và Cl⁻, theo tỉ lệ 1 : 1. Nước gồm các phân tử H₂O riêng biệt.',
             'Solid salt is a lattice of Na⁺ and Cl⁻ ions in a 1 : 1 ratio. Water consists of separate H₂O molecules.') },
@@ -130,7 +130,7 @@
         figure: { svg: map, alt: q('Sơ đồ tách hai loại liên kết. Nhánh ion có Na⁺ và Cl⁻ hút nhau. Nhánh cộng hoá trị có hai H dùng chung một cặp.',
           'A map of two bond types. The ionic branch shows Na⁺ and Cl⁻ attracting. The covalent branch shows two H atoms sharing one pair.') },
         keyPoints: [figIonic, figH, figWater],
-        links: [{ lesson: 'c7-molecules', note: q('Bài trước đếm nguyên tử trong phân tử. Bài này cho thấy cặp electron giữ các nguyên tử của H₂O với nhau.',
+        links: [{ lesson: 'c7-molecules', note: q('Bài trước đếm nguyên tử trong phân tử. Bài này cho thấy cặp electron giữ các nguyên tử trong H₂O gắn với nhau.',
           'The earlier lesson counts atoms in molecules. This lesson shows how electron pairs hold the atoms in H₂O together.') }]
       },
       practice: {
@@ -139,16 +139,16 @@
             q('Với từng nguyên tử H', 'With each H atom'), [
               [q('Chỉ với một nguyên tử H', 'With just one H atom'), q('Hình H₂O có một cặp chung ở mỗi đoạn nối O và H.', 'The H₂O picture has one shared pair on each O–H connection.')],
               [q('Chỉ giữa hai nguyên tử H', 'Only between the two H atoms'), q('Trong nước, hai H đều liên kết với O.', 'In water, both H atoms bond to O.')]
-            ], q('O cùng mỗi H tạo một cặp electron dùng chung.', 'O shares one electron pair with each H.')),
-          mc('p-error', 'find-error', q('Bạn nói Na nhường electron nên thành Na⁻. Bạn nhầm gì?', 'A friend says Na loses an electron and becomes Na⁻. What went wrong?'),
+            ], q('O dùng chung một cặp electron với mỗi H.', 'O shares one electron pair with each H.')),
+          mc('p-error', 'find-error', q('Một bạn nói Na nhường electron nên thành Na⁻. Bạn ấy nhầm ở đâu?', 'A friend says Na loses an electron and becomes Na⁻. What went wrong?'),
             q('Dấu điện tích của ion', 'The sign of the ion charge'), [
               [q('Chiều chuyển electron', 'The direction of electron transfer'), q('Chiều Na sang Cl là đúng.', 'The transfer from Na to Cl is correct.')],
               [q('Kí hiệu của sodium', 'The symbol for sodium'), q('Na đúng là kí hiệu của sodium.', 'Na is the correct symbol for sodium.')]
-            ], q('Mất electron âm khiến Na có điện tích dương, thành Na⁺.', 'Losing a negative electron gives Na a positive charge, so it becomes Na⁺.')),
+            ], q('Mất electron mang điện âm nên Na mang điện dương, thành Na⁺.', 'Losing a negative electron gives Na a positive charge, so it becomes Na⁺.')),
           mc('p-separated', 'what-if', q('Trong mô hình, nếu Na và Cl chưa chuyển electron thì mỗi nguyên tử mang điện tích gì?', 'In the model, if Na and Cl have not transferred an electron, what charge does each atom have?'),
             q('Cả hai đều trung hoà', 'Both are neutral'), [
               [q('Na dương, Cl âm', 'Na positive, Cl negative'), q('Đó là hai ion hình thành sau khi chuyển electron.', 'Those are the ions formed after the transfer.')],
-              [q('Na âm, Cl dương', 'Na negative, Cl positive'), q('Lúc đầu, số electron và proton bằng nhau trong mỗi nguyên tử.', 'At first, each atom has equal numbers of electrons and protons.')]
+              [q('Na âm, Cl dương', 'Na negative, Cl positive'), q('Lúc đầu, mỗi nguyên tử có số electron bằng số proton.', 'At first, each atom has equal numbers of electrons and protons.')]
             ], q('Mỗi nguyên tử ban đầu có số electron bằng số proton.', 'Each atom starts with equal numbers of electrons and protons.')),
           mc('p-helium', 'explain', q('He đã đầy lớp thứ nhất. Lớp đó có mấy electron?', 'He has a full first shell. How many electrons does it contain?'),
             q('Hai electron', 'Two electrons'), [
@@ -167,7 +167,7 @@
             ], q('Hai ion trái dấu hút nhau. Đó là liên kết ion.', 'The oppositely charged ions attract. This is an ionic bond.')),
           mc('a-water', 'real-world', q('Trong giọt nước, điều gì giữ H liên kết với O bên trong mỗi phân tử?', 'In a drop of water, what holds H to O inside each molecule?'),
             q('Cặp electron dùng chung', 'A shared pair of electrons'), [
-              [q('Một electron chuyển hẳn sang H', 'An electron moved entirely to H'), q('Cặp electron được tính quanh cả H và O.', 'The electron pair counts around both H and O.')],
+              [q('Một electron chuyển hẳn sang H', 'An electron moved entirely to H'), q('Cặp electron dùng chung này tính cho cả H và O.', 'The electron pair counts around both H and O.')],
               [q('Hai nguyên tử H hút nhau', 'Attraction between two H atoms'), q('Mỗi H liên kết với O.', 'Each H bonds to O.')]
             ], q('Mỗi H dùng chung với O một cặp electron. Đó là liên kết cộng hoá trị.', 'Each H shares an electron pair with O. This is a covalent bond.'))
         ]

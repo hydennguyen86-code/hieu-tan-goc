@@ -51,7 +51,7 @@ test('circulation lesson is bilingual and all answer keys agree with the science
     'p-vein': 'Tĩnh mạch đưa máu về tim',
     'p-rest': 'Máu vẫn đi khắp cơ thể',
     'p-lung': 'Khí ô-xi',
-    'a-compare': 'Để so sánh hai lần',
+    'a-compare': 'Để so sánh hai lần cho công bằng',
     'a-habit': 'Chơi vận động vừa sức'
   };
   const qs = [...steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question),
