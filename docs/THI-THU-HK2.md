@@ -108,7 +108,7 @@ Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đún
 - **Tháng 3–5, Toán 3:** câu tờ tiền dùng tờ 2 000, 5 000, 10 000, 20 000, 50 000 đồng (vẽ thành thẻ màu ghi giá trị, không vẽ giống tờ tiền thật). Tờ lịch tháng 3/2027 tính theo lịch thật (ngày 1/3/2027 là Thứ Hai). Đề tháng 5 có 3 câu về "chắc chắn, có thể, không thể" theo Bài 74.
 - **Tháng 4–5, Toán 7:** Bài 34–35 hỏi tính chất trọng tâm (AG = 2/3 AM), giao ba phân giác cách đều ba cạnh, giao ba trung trực cách đều ba đỉnh, trực tâm trong tam giác vuông và tam giác tù; câu "trong tam giác đều bốn điểm trùng nhau" là kiến thức mở rộng nhẹ. Bài tự luận tháng 3 chứng minh BM < BC bằng góc kề bù và góc tù, không dùng định lí góc ngoài. Bài 36 tự luận dùng "diện tích giấy bọc kín sáu mặt" thay cho thuật ngữ diện tích toàn phần.
 - **Tháng 3–5, KHTN 7:** chưa đối chiếu hình SGK. Đồ thị cá rô phi theo các mốc 5,6 °C, 30 °C, 42 °C như bài học "Sinh trưởng và phát triển"; bảng chiều cao cây đậu (Bài 38) là số minh hoạ. Câu "ghép, chiết ra quả sớm hơn gieo hạt" (tự luận tháng 5) là kinh nghiệm nhà vườn quen thuộc.
-- **Tháng 3–5, tiếng Việt:** Gemini vẫn chưa chạy được (agy báo tài khoản cần xác minh). Opus tự rà theo `docs/VIET-STYLE.md`, đã sửa các câu dùng dấu hai chấm để gọi tên khái niệm.
+- **Tháng 3–5, tiếng Việt:** Opus tự rà theo `docs/VIET-STYLE.md` (đã sửa các câu dùng dấu hai chấm để gọi tên khái niệm). Phần vi của 12 đề đã xuất ra tệp .md (`node tools/vi-roundtrip.js export-md exam:<id> …`) để Gemini bản desktop biên tập; chưa nhập lại.
 - Số bài SGK đã đối chiếu với mục lục trên các trang giải bài tập công khai (VietJack, Lời Giải Hay, Hoc24). Tên bài của KHTN 7 Bài 33–42 chỉ ghi theo chương, chưa ghi tên từng bài.
 
 ## Cho người soạn đề các tháng sau

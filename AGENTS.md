@@ -96,7 +96,16 @@ node tools/vi-roundtrip.js apply <id>    # gắn lại; từ chối câu đổi 
 ```
 Câu bị từ chối nằm ở `scratchpad/vi/<id>.rejected.json` kèm lý do, gửi lại được ngay.
 
-Gộp cả vòng trên vào một lệnh, dùng Gemini Neon (qua `agy`, Antigravity CLI, vì `gemini -p` cũ bị Google từ chối):
+**Cách hiện dùng (chủ quyết 12/2026, thay cho `agy`): tệp .md cho Gemini bản desktop.** Chủ tự dán tệp vào Gemini rồi dán câu trả lời đè lại vào chính tệp đó.
+```bash
+# Mỗi bài/đề một tệp .md, để trong thư mục đợt NGOÀI repo (không commit):
+node tools/vi-roundtrip.js export-md <id> "/Users/admin/Documents/Kid learning/Gemini sua tieng Viet/<tên-đợt>" [--new-since origin/qoder-noi-dung]
+# Sau khi chủ báo Gemini sửa xong:
+node tools/vi-roundtrip.js apply-md "/Users/admin/Documents/Kid learning/Gemini sua tieng Viet/<tên-đợt>/<base>.md"
+```
+`<id>` là id bài (`b7-respiration`), đề thi thử (`exam:khtn7-t1`) hoặc đề ôn học kỳ (`semester:science7`, chỉ lấy chữ riêng của đề, không lấy câu mượn từ bài). `--new-since` chỉ xuất các câu mới hoặc đã đổi so với nhánh đó. Câu bị từ chối giữ bản cũ, nằm ở `<base>.rejected.md` (dán lại cho Gemini được ngay). Bản gốc để kiểm nằm ở thư mục ẩn `.vi-roundtrip/` cạnh tệp .md, đừng xoá trước khi apply.
+
+Cách cũ (không dùng nữa, chủ đã thôi `agy`): gộp cả vòng JSON vào một lệnh, dùng Gemini Neon qua `agy`:
 ```bash
 node tools/gemini-vi.js <id>             # export -> Gemini -> apply -> gửi lại câu bị từ chối (2 lần) -> scratchpad/vi/<id>.diff.txt
 ```
