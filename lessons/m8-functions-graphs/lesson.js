@@ -91,7 +91,7 @@
 
   KL.registerLesson({
     id: 'm8-functions-graphs',
-    version: 1,
+    version: 2,
     minutes: 32,
     summary: { vi: 'Vì sao mỗi giá trị của x chỉ được phép có đúng một giá trị y, và làm sao đọc điểm (2; 3) trên đồ thị.', en: 'Why each x may have just one y, and how to read the point (2; 3) off a graph.' },
 
@@ -167,17 +167,12 @@
             figure: { svg: figFuncVs, alt: { vi: 'Hai bảng A, B: bảng A mỗi x một y; bảng B có x = −2 với y = 3 và y = 5.', en: 'Tables A and B: in A each x has one y; in B x = −2 has y = 3 and y = 5.' } },
             prompt: { vi: 'Trong hai bảng A và B, bảng nào cho y là hàm số của x?', en: 'Of tables A and B, which one makes y a function of x?' },
             options: [
-              { text: { vi: 'Bảng A, vì mỗi x chỉ có một y', en: 'Table A, since each x has one y' }, correct: true, feedback: { vi: 'Bảng A: x = −3 và x = −1 cùng cho y = 4 vẫn được, vì quy tắc chỉ buộc **một x** không được ra **hai y**.', en: 'Table A: x = −3 and x = −1 may both give y = 4, because the rule only forbids **one x** giving **two y** values.' },
-                gate: { prompt: { vi: 'Trong bảng A, x nào có hai giá trị y?', en: 'In table A, which x has two y values?' }, options: [
-                  { text: { vi: 'Không có x nào như thế', en: 'No such x' }, correct: true },
-                  { text: { vi: 'x = −3 và x = −1', en: 'x = −3 and x = −1' } },
-                  { text: { vi: 'x = 0', en: 'x = 0' } }
-                ] } },
+              { text: { vi: 'Bảng A, vì mỗi x chỉ có một y', en: 'Table A, since each x has one y' }, correct: true, feedback: { vi: 'Bảng A: x = −3 và x = −1 cùng cho y = 4 vẫn được, vì quy tắc chỉ buộc **một x** không được ra **hai y**.', en: 'Table A: x = −3 and x = −1 may both give y = 4, because the rule only forbids **one x** giving **two y** values.' } },
               { text: { vi: 'Bảng B, vì có đủ năm cột số', en: 'Table B, because it has five columns' }, feedback: { vi: 'Số cột không quan trọng. Bảng B ghi x = −2 hai lần với y = 3 và y = 5, tức một x cho hai giá trị y.', en: 'The number of columns is irrelevant. Table B lists x = −2 twice with y = 3 and y = 5: one x, two values.' },
-                gate: { prompt: { vi: 'Ở bảng B, dòng x có số nào lặp lại?', en: 'In table B, which number repeats in the x row?' }, options: [
-                  { text: { vi: 'Số −2', en: 'The number −2' }, correct: true },
-                  { text: { vi: 'Số 3', en: 'The number 3' } },
-                  { text: { vi: 'Không số nào lặp', en: 'No number repeats' } }
+                gate: { prompt: { vi: 'Muốn biết một bảng có cho hàm số không, con kiểm tra gì?', en: 'To test whether a table gives a function, what do you check?' }, options: [
+                  { text: { vi: 'Có x nào ứng với hai y khác nhau không', en: 'Whether some x has two different y values' }, correct: true },
+                  { text: { vi: 'Bảng có đủ dòng x và dòng y không', en: 'Whether it has an x row and a y row' } },
+                  { text: { vi: 'Có giá trị y nào lặp lại không', en: 'Whether some y value repeats' } }
                 ] } },
               { text: { vi: 'Cả hai bảng, vì đều có dòng x và dòng y', en: 'Both, since both have an x row and a y row' }, feedback: { vi: 'Có đủ hai dòng chưa đủ. Phải kiểm tra từng giá trị của x: bảng B có x = −2 ứng với hai giá trị y khác nhau.', en: 'Two rows are not enough. Check every x value: in table B, x = −2 answers with two different y values.' } }
             ],
@@ -196,10 +191,10 @@
             options: [
               { text: { vi: '8', en: '8' }, correct: true, feedback: { vi: '(−3)² − 1 = 9 − 1 = 8. Bình phương một số âm cho số dương.', en: '(−3)² − 1 = 9 − 1 = 8. Squaring a negative gives a positive.' } },
               { text: { vi: '−10', en: '−10' }, feedback: { vi: 'Con tính −3² − 1 = −9 − 1 = −10, quên rằng bình phương gồm cả dấu. Phải là (−3)² = 9.', en: 'You did −3² − 1 = −9 − 1 = −10 and left the sign out of the square. It is (−3)² = 9.' },
-                gate: { prompt: { vi: '(−3)² bằng bao nhiêu?', en: 'What is (−3)²?' }, options: [
-                  { text: { vi: '9, vì âm nhân âm ra dương', en: '9, since minus times minus is plus' }, correct: true },
-                  { text: { vi: '−9', en: '−9' } },
-                  { text: { vi: '−3', en: '−3' } }
+                gate: { prompt: { vi: 'Thử với số khác: (−5)² − 1 bằng bao nhiêu?', en: 'Try another number: what is (−5)² − 1?' }, options: [
+                  { text: { vi: '24', en: '24' }, correct: true },
+                  { text: { vi: '−26', en: '−26' } },
+                  { text: { vi: '−24', en: '−24' } }
                 ] } },
               { text: { vi: '−8', en: '−8' }, feedback: { vi: 'Con lấy −(3² − 1). Nhưng bình phương tính trước: (−3)² = 9 rồi mới trừ 1, được 8.', en: 'You took −(3² − 1). Square first: (−3)² = 9, then subtract 1 to get 8.' } },
               { text: { vi: '2', en: '2' }, feedback: { vi: 'Con lấy −3 + 1? Ở đây x bị bình phương chứ không cộng: (−3)² − 1 = 8.', en: 'You did −3 + 1? Here x is squared, not increased: (−3)² − 1 = 8.' } }
@@ -230,11 +225,11 @@
             prompt: { vi: 'Nhìn biểu đồ, lúc 18 giờ nhiệt độ là bao nhiêu?', en: 'From the chart, what is the temperature at 18:00?' },
             options: [
               { text: { vi: '20 °C', en: '20 °C' }, correct: true, feedback: { vi: 'Từ điểm của 18 giờ nhìn sang trục đứng, gặp số 20.', en: 'Look across from the 18:00 dot to the vertical axis and read 20.' } },
-              { text: { vi: '22 °C, vì đó là số ngay trước 18', en: '22 °C, the number just before 18' }, feedback: { vi: 'Con lấy số của cột bên trái (10 giờ). Mỗi cột phải đọc thẳng xuống, không sang ngang.', en: 'That is the value of the column on the left (10:00). Go straight down one column, never sideways.' },
-                gate: { prompt: { vi: 'Lúc 18 giờ, cột nào trên bảng nhiệt độ?', en: 'At 18:00, which column of the table is it?' }, options: [
-                  { text: { vi: 'Cột có 18 ở dòng giờ, số dưới là 20', en: 'The column with 18 in the hour row, showing 20 below' }, correct: true },
-                  { text: { vi: 'Cột có 22 ở dòng nhiệt độ', en: 'The column showing 22 in the temperature row' } },
-                  { text: { vi: 'Cột đầu tiên, 2 giờ', en: 'The first column, 2:00' } }
+              { text: { vi: '22 °C, số ngay sau 18 trên trục giờ', en: '22 °C, the label right after 18 on the time axis' }, feedback: { vi: '22 là mốc giờ kế tiếp trên trục ngang, không phải số độ. Nhiệt độ nằm ở trục đứng.', en: '22 is the next hour mark on the horizontal axis, not a temperature. Temperatures sit on the vertical axis.' },
+                gate: { prompt: { vi: 'Trên biểu đồ, đọc nhiệt độ lúc 18 giờ thế nào?', en: 'On the chart, how do you read the temperature at 18:00?' }, options: [
+                  { text: { vi: 'Tìm điểm ngay trên mốc 18 giờ, nhìn ngang sang trục đứng', en: 'Find the dot right above 18:00, then look across to the vertical axis' }, correct: true },
+                  { text: { vi: 'Đọc nhãn ngay cạnh mốc 18 giờ trên trục ngang', en: 'Read the label next to 18:00 on the horizontal axis' } },
+                  { text: { vi: 'Lấy điểm cao nhất trên biểu đồ', en: 'Take the highest dot on the chart' } }
                 ] } },
               { text: { vi: '18 °C', en: '18 °C' }, feedback: { vi: '18 là số giờ, không phải số độ. Con chép nhầm dòng giờ xuống dòng nhiệt độ.', en: '18 is the hour, not the temperature. You copied the hour row instead of the value row.' } },
               { text: { vi: '25 °C, vì đó là giá trị lớn nhất', en: '25 °C, the largest value' }, feedback: { vi: '25 °C là của 14 giờ. Giá trị lớn nhất không phải giá trị của mọi cột.', en: '25 °C belongs to 14:00. The maximum is not the value of every column.' } }
@@ -259,13 +254,13 @@
             figure: { svg: figQuadrants, alt: { vi: 'Mặt phẳng Oxy với N ở góc phần tư II, tung độ dương, hoành độ âm.', en: 'The plane Oxy with N in quadrant II: positive y, negative x.' } },
             prompt: { vi: 'Điểm N nằm ở góc phần tư nào của mặt phẳng toạ độ?', en: 'Which quadrant does the point N lie in?' },
             options: [
-              { text: { vi: 'Góc phần tư thứ II', en: 'Quadrant II' }, correct: true, feedback: { vi: 'N(−3; 2): hoành độ âm, tung độ dương, nên N ở phía trên bên trái, tức góc phần tư II.', en: 'N is (−3; 2): x negative, y positive, so N is upper-left, in quadrant II.' },
-                gate: { prompt: { vi: 'Điểm ở phía trên bên trái gốc O có dấu toạ độ thế nào?', en: 'What signs does a point above and left of O have?' }, options: [
-                  { text: { vi: 'Hoành độ âm, tung độ dương', en: 'x negative, y positive' }, correct: true },
-                  { text: { vi: 'Cả hai đều âm', en: 'Both negative' } },
-                  { text: { vi: 'Cả hai đều dương', en: 'Both positive' } }
+              { text: { vi: 'Góc phần tư thứ II', en: 'Quadrant II' }, correct: true, feedback: { vi: 'N(−3; 2): hoành độ âm, tung độ dương, nên N ở phía trên bên trái, tức góc phần tư II.', en: 'N is (−3; 2): x negative, y positive, so N is upper-left, in quadrant II.' } },
+              { text: { vi: 'Góc phần tư thứ I, vì tung độ của N bằng 2', en: 'Quadrant I, since N has y-coordinate 2' }, feedback: { vi: 'Còn phải nhìn hoành độ nữa. N có hoành độ −3, nên N nằm bên trái trục Oy.', en: 'You also need the x-coordinate. N has x = −3, so it stands left of the axis Oy.' },
+                gate: { prompt: { vi: 'Một điểm ở góc phần tư I phải có dấu toạ độ thế nào?', en: 'What signs must a point in quadrant I have?' }, options: [
+                  { text: { vi: 'Hoành độ và tung độ đều dương', en: 'x and y both positive' }, correct: true },
+                  { text: { vi: 'Chỉ cần tung độ dương', en: 'Only y has to be positive' } },
+                  { text: { vi: 'Hoành độ âm, tung độ dương', en: 'x negative, y positive' } }
                 ] } },
-              { text: { vi: 'Góc phần tư thứ I, vì tung độ của N bằng 2', en: 'Quadrant I, since N has y-coordinate 2' }, feedback: { vi: 'Còn phải nhìn hoành độ nữa. N có hoành độ −3, nên N nằm bên trái trục Oy.', en: 'You also need the x-coordinate. N has x = −3, so it stands left of the axis Oy.' } },
               { text: { vi: 'Góc phần tư thứ III, vì hoành độ của N âm', en: 'Quadrant III, since N has a negative x-coordinate' }, feedback: { vi: 'Góc phần tư III cần cả hai số đều âm. Tung độ của N là 2, tức N vẫn ở phía trên Ox.', en: 'Quadrant III needs both numbers negative. N has y = 2, so it is still above Ox.' } },
               { text: { vi: 'Không xác định được vì thiếu trục', en: 'Cannot tell, the axes are missing' }, feedback: { vi: 'Hình có đủ trục hoành Ox, trục tung Oy và lưới ô vuông nên xác định được ngay.', en: 'The picture has Ox, Oy and the square grid, so the quadrant is fixed.' } }
             ],
@@ -314,16 +309,16 @@
         questions: [
           { id: 'p-func-table', type: 'mcq', kind: 'explain', skills: ['concept'],
             figure: { svg: figFuncVs, alt: { vi: 'Hai bảng A, B cạnh nhau, bảng B có x = −2 hai lần.', en: 'Tables A and B, with x = −2 twice in table B.' } },
-            prompt: { vi: 'Một bạn nói: "Bảng B không phải hàm số vì hai cột cuối của B có cùng y." Bạn ấy đúng hay sai?', en: 'A classmate says: "Table B is not a function because its last two columns share the same y." Right or wrong?' },
+            prompt: { vi: 'Một bạn nói: "Bảng A không phải hàm số vì hai cột đầu của A có cùng y = 4." Bạn ấy đúng hay sai?', en: 'A classmate says: "Table A is not a function because its first two columns share y = 4." Right or wrong?' },
             options: [
-              { text: { vi: 'Sai, lý do đúng là x = −2 có hai giá trị y', en: 'Wrong: the real reason is that x = −2 has two y values' }, correct: true, feedback: { vi: 'Hai cột khác x mà cùng y thì vẫn là hàm số. Bảng B hỏng vì x = −2 ứng với cả y = 3 lẫn y = 5.', en: 'Two different x values giving the same y is fine. Table B fails because x = −2 answers with both y = 3 and y = 5.' } },
-              { text: { vi: 'Đúng, vì hai cột cuối trùng số ở dòng y', en: 'Right, because the last two columns match in the y row' }, feedback: { vi: 'Trùng giá trị y không bị cấm. Điều bị cấm là một x cho hai y khác nhau.', en: 'Repeated y values are not forbidden. What is forbidden is one x giving two different y values.' },
-                gate: { prompt: { vi: 'Quy tắc của hàm số buộc điều gì?', en: 'What exactly does the function rule require?' }, options: [
-                  { text: { vi: 'Mỗi x chỉ được một giá trị y', en: 'Each x may have only one y value' }, correct: true },
-                  { text: { vi: 'Mỗi y chỉ được một giá trị x', en: 'Each y may have only one x value' } },
-                  { text: { vi: 'Các giá trị y phải đôi một khác nhau', en: 'All y values must be different from each other' } }
+              { text: { vi: 'Sai, hai x khác nhau cùng ra y = 4 vẫn được', en: 'Wrong: two different x giving y = 4 is fine' }, correct: true, feedback: { vi: 'x = −3 và x = −1 cùng cho y = 4, mỗi x vẫn chỉ một y, nên bảng A là hàm số. Bảng B mới hỏng: x = −2 ứng với cả y = 3 lẫn y = 5.', en: 'x = −3 and x = −1 both give y = 4, but each x still has one y, so table A is a function. Table B is the broken one: x = −2 gives both y = 3 and y = 5.' } },
+              { text: { vi: 'Đúng, vì hai cột đầu trùng số ở dòng y', en: 'Right, because the first two columns match in the y row' }, feedback: { vi: 'Trùng giá trị y không bị cấm. Điều bị cấm là một x cho hai y khác nhau.', en: 'Repeated y values are not forbidden. What is forbidden is one x giving two different y values.' },
+                gate: { prompt: { vi: 'Bảng nào dưới đây cho y là hàm số của x?', en: 'Which table below makes y a function of x?' }, options: [
+                  { text: { vi: 'x: 1, 2, 3 và y: 5, 5, 5', en: 'x: 1, 2, 3 and y: 5, 5, 5' }, correct: true },
+                  { text: { vi: 'x: 1, 1, 2 và y: 5, 6, 7', en: 'x: 1, 1, 2 and y: 5, 6, 7' } },
+                  { text: { vi: 'x: 2, 2, 3 và y: 4, 0, 4', en: 'x: 2, 2, 3 and y: 4, 0, 4' } }
                 ] } },
-              { text: { vi: 'Đúng, vì bảng B có đủ năm cột số', en: 'Right, because table B has five columns' }, feedback: { vi: 'Số cột chẳng liên quan. Phải so sánh các giá trị ở dòng x với nhau xem có chữ nào lặp không.', en: 'The number of columns says nothing. Compare the entries in the x row and see whether one repeats.' } }
+              { text: { vi: 'Sai, vì bảng A có x = −2 hai lần', en: 'Wrong, because table A has x = −2 twice' }, feedback: { vi: 'Bảng A không có x = −2. Giá trị x lặp lại là ở bảng B; bảng A mỗi x chỉ một y.', en: 'Table A has no x = −2. The repeated x is in table B; in table A each x has one y.' } }
             ],
             explain: { vi: 'Khi xét hàm số, nhìn **dòng x** trước: có giá trị x nào xuất hiện hai lần với hai y khác nhau không.', en: 'To test a function, look at the **x row** first: does any x appear twice with two different y values?' } },
 
@@ -354,17 +349,12 @@
             figure: { svg: figAxes, alt: { vi: 'Mặt phẳng Oxy: A(0; −2) trên trục Oy, B(−3; 0) trên trục Ox.', en: 'The plane Oxy: A(0; −2) on Oy, B(−3; 0) on Ox.' } },
             prompt: { vi: 'Một điểm có hoành độ 4 và tung độ −2. Viết cặp số của điểm đó.', en: 'A point has x-coordinate 4 and y-coordinate −2. Write its pair of numbers.' },
             options: [
-              { text: { vi: '(4; −2)', en: '(4; −2)' }, correct: true, feedback: { vi: 'Hoành độ viết trước, tung độ viết sau, nên điểm là (4; −2) và nằm ở góc phần tư IV.', en: 'The x-coordinate comes first, so the point is (4; −2), in quadrant IV.' },
-                gate: { prompt: { vi: 'Trong cặp (4; −2), số nào cho biết độ cao so với trục hoành?', en: 'In the pair (4; −2), which number gives the height above the horizontal axis?' }, options: [
-                  { text: { vi: 'Số −2, vì đó là tung độ', en: '−2, it is the y-coordinate' }, correct: true },
-                  { text: { vi: 'Số 4, vì đó là hoành độ', en: '4, it is the x-coordinate' } },
-                  { text: { vi: 'Cả hai số cùng cho độ cao', en: 'Both give the height' } }
-                ] } },
+              { text: { vi: '(4; −2)', en: '(4; −2)' }, correct: true, feedback: { vi: 'Hoành độ viết trước, tung độ viết sau, nên điểm là (4; −2) và nằm ở góc phần tư IV.', en: 'The x-coordinate comes first, so the point is (4; −2), in quadrant IV.' } },
               { text: { vi: '(−2; 4)', en: '(−2; 4)' }, feedback: { vi: 'Con đảo chỗ hai số. Cặp toạ độ luôn viết (hoành độ; tung độ), tức (4; −2).', en: 'You swapped the two numbers. A pair is always (x-coordinate; y-coordinate), so (4; −2).' },
-                gate: { prompt: { vi: 'Chỗ đầu tiên trong cặp toạ độ dành cho đại lượng nào?', en: 'The first place in a coordinate pair holds which quantity?' }, options: [
-                  { text: { vi: 'Hoành độ, số đo theo trục hoành Ox', en: 'The x-coordinate, measured along Ox' }, correct: true },
-                  { text: { vi: 'Tung độ, số đo theo trục tung Oy', en: 'The y-coordinate, measured along Oy' } },
-                  { text: { vi: 'Số đo góc phần tư', en: 'The quadrant number' } }
+                gate: { prompt: { vi: '(−2; 4) và (4; −2) có phải cùng một điểm không?', en: 'Are (−2; 4) and (4; −2) the same point?' }, options: [
+                  { text: { vi: 'Không: (−2; 4) ở góc II, (4; −2) ở góc IV', en: 'No: (−2; 4) is in quadrant II, (4; −2) in quadrant IV' }, correct: true },
+                  { text: { vi: 'Có, vì cùng dùng hai số −2 và 4', en: 'Yes, they use the same two numbers −2 and 4' } },
+                  { text: { vi: 'Không, nhưng cả hai đều ở góc IV', en: 'No, but both are in quadrant IV' } }
                 ] } },
               { text: { vi: '(4; 2)', en: '(4; 2)' }, feedback: { vi: 'Đúng hoành độ nhưng đánh mất dấu trừ. Tung độ −2 nghĩa là điểm nằm dưới trục hoành.', en: 'Right x, but the minus sign is lost. A y-coordinate of −2 puts the point below the horizontal axis.' } }
             ],

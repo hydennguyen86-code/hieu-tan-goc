@@ -8,7 +8,7 @@
  *   C2 "Tìm hệ số góc từ bảng giá trị hoặc hai điểm"    — compute, visual      : two-points, table-slope
  *   C3 "Nhận ra a trong y = ax + b và viết phương trình"— concept, apply       : formula-a, write-equation
  *   C4 "Giải thích hệ số góc trong tình huống thật"     — reason, apply        : taxi, ramp, bus-down
- *   C5 "Liên hệ a với góc α và vị trí hai đường thẳng"  — reason, concept      : angle-sign, pairs-classify, predict-flatten
+ *   C5 "Liên hệ a với góc α và vị trí hai đường thẳng"  — reason, concept      : angle-sign, pairs-classify, predict-flatten, parallel-m
  *   Nối bài trước (m8-linear-function): shift-b
  * Widget: "slope-lab" (kéo hai điểm, chạy rise/run + a + α + phương trình) và "line-compare" (4 thanh trượt a, b của hai đường).
  */
@@ -231,15 +231,15 @@
   /* ======================= NỘI DUNG ======================= */
   root.KL.registerLesson({
     id: 'm8-slope',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Hệ số góc a nói độ dốc: đi ngang một ô thì lên (hay xuống) bao nhiêu ô. a dương thì đường đi lên, a âm thì đi xuống.',
       'The slope a tells the steepness: how many squares up or down for each square across. Positive a climbs, negative a falls.'),
 
     terms: [
-      { vi: 'hệ số góc', en: 'slope', note: q('số a trong y = ax + b, bằng số ô lên chia số ô ngang', 'the number a in y = ax + b: rise divided by run') },
+      { vi: 'hệ số góc', en: 'slope', note: q('số a trong y = ax + b (a ≠ 0); trên lưới, a bằng số ô lên chia số ô sang', 'the number a in y = ax + b (a ≠ 0); on a grid it is rise divided by run') },
       { vi: 'tung độ gốc', en: 'y-intercept', note: q('số b, nơi đồ thị cắt trục tung', 'the number b, where the graph meets the vertical axis') },
-      { vi: 'góc tạo bởi đường thẳng và trục Ox', en: 'angle between a line and the x-axis', note: q('kí hiệu α, luôn từ 0° đến 180°', 'written α, always between 0° and 180°') },
+      { vi: 'góc tạo bởi đường thẳng và trục Ox', en: 'angle between a line and the x-axis', note: q('kí hiệu α, luôn lớn hơn 0° và nhỏ hơn 180°', 'written α, always more than 0° and less than 180°') },
       { vi: 'độ dốc', en: 'steepness', note: q('đường dốc hơn nghĩa là |a| lớn hơn', 'a steeper line has a bigger |a|') },
       { vi: 'hai đường thẳng song song', en: 'parallel lines', note: q('a bằng nhau, b khác nhau', 'same a, different b') }
     ],
@@ -292,13 +292,15 @@
           { type: 'callout', kind: 'warning', text: q('Đọc từ trái sang phải. Lấy sang chia cho lên sẽ ra số nghịch đảo, ví dụ 2 thay vì 1/2.',
             'Always read left to right. Dividing the run by the rise gives the flip, for example 2 instead of 1/2.') },
           { type: 'figure', svg: picForm, alt: q('Công thức y = 2x + 1 với mũi tên chỉ a = 2 là độ dốc và b = 1 là tung độ gốc.', 'The formula y = 2x + 1 with arrows marking a = 2 as the steepness and b = 1 as the y-intercept.') },
+          { type: 'text', text: q('SGK gọi số a trong y = ax + b (a ≠ 0) là hệ số góc. Đếm "lên : sang" là cách nhìn ra a trên lưới.',
+            'The textbook calls the a in y = ax + b (a ≠ 0) the slope. Counting "rise : run" is how you see a on a grid.') },
           { type: 'chain', title: q('Góc α và dấu của a', 'The angle α and the sign of a'), items: [
-            { text: q('Đường cắt trục Ox tại A. Góc α giữa tia Ax và đường, đo phía trên.', 'The line meets the x-axis at A. Angle α opens from ray Ax, above the axis.'), svg: picAng1, alt: q('Đường y = x + 1 cắt trục hoành tại A(−1; 0), cung tròn chỉ góc α = 45°.', 'The line y = x + 1 crossing the x-axis at A(−1, 0), with an arc marking α = 45°.') },
+            { text: q('Đường cắt Ox tại A. Lấy điểm T trên đường, ở phía trên Ox. α là góc giữa tia Ax và tia AT.', 'The line meets the x-axis at A. Take a point T on the line above the axis. α is the angle between ray Ax and ray AT.'), svg: picAng1, alt: q('Đường y = x + 1 cắt trục hoành tại A(−1; 0), cung tròn chỉ góc α = 45°.', 'The line y = x + 1 crossing the x-axis at A(−1, 0), with an arc marking α = 45°.') },
             { text: q('a = −1: đường đi xuống, α = 135°, là góc tù.', 'With a = −1 the line falls, α = 135°, an obtuse angle.'), svg: picAng2, alt: q('Đường y = −x + 2 đi xuống, cung tròn chỉ góc α = 135° ở phía trái điểm A.', 'The falling line y = −x + 2, with an arc showing α = 135° on the left of point A.') },
-            { text: q('a = 1/2 cho α = 27°; a = 2 cho α = 63°. a lớn hơn thì dốc hơn.', 'a = 1/2 gives α = 27°; a = 2 gives α = 63°. Bigger a, steeper line.'), svg: picAng3, alt: q('Hai đường qua gốc O: y = (1/2)x có α = 27°, y = 2x có α = 63°.', 'Two lines through the origin: y = (1/2)x with α = 27° and y = 2x with α = 63°.') }
+            { text: q('a = 1/2 cho α = 27°; a = 2 cho α = 63°. Với a dương, a lớn hơn thì đường dốc hơn.', 'a = 1/2 gives α = 27°; a = 2 gives α = 63°. For positive a, a bigger a means a steeper line.'), svg: picAng3, alt: q('Hai đường qua gốc O: y = (1/2)x có α = 27°, y = 2x có α = 63°.', 'Two lines through the origin: y = (1/2)x with α = 27° and y = 2x with α = 63°.') }
           ] },
-          { type: 'callout', kind: 'tip', text: q('a > 0 thì α nhọn. a < 0 thì α tù. a = 0 thì α = 0°, đường nằm ngang.',
-            'If a > 0 then α is acute. If a < 0 then α is obtuse. If a = 0 then α = 0° and the line is flat.') },
+          { type: 'callout', kind: 'tip', text: q('a > 0 thì α nhọn. a < 0 thì α tù. Góc α chỉ có khi a ≠ 0, và luôn lớn hơn 0°, nhỏ hơn 180°. Đường nằm ngang y = b không có góc α.',
+            'If a > 0, α is acute. If a < 0, α is obtuse. α exists only when a ≠ 0, and it is always more than 0° and less than 180°. A flat line y = b has no angle α.') },
           { type: 'chain', title: q('Hai đường thẳng: song song, trùng hay cắt', 'Two lines: parallel, same or crossing'), items: [
             { text: q('a bằng nhau, b khác nhau: hai đường song song, không bao giờ gặp nhau.', 'Same a, different b: the lines are parallel and never meet.'), svg: picPar, alt: q('Hai đường y = 2x + 1 và y = 2x − 3 chạy song song trên lưới.', 'The lines y = 2x + 1 and y = 2x − 3 running parallel on the grid.') },
             { text: q('a bằng nhau và b cũng bằng nhau: hai đường trùng nhau, chỉ là một.', 'Same a and same b: the two lines are really one line.'), svg: picSame, alt: q('Đường y = 2x + 1 vẽ chồng nét đứt lên chính nó, nên hai đường trùng nhau.', 'The line y = 2x + 1 drawn dashed on top of itself, so the two lines coincide.') },
@@ -314,11 +316,11 @@
               { text: q('3', '3'), feedback: q('Lên 3 ô trên sang 1 ô, nên a = 3. Đường này cắt trục tung tại −3.', 'It rises 3 squares over 1 across, so a = 3. This line meets the vertical axis at −3.'), correct: true },
               { text: q('1/3', '1/3'), feedback: q('Con lấy sang chia cho lên. Độ dốc là lên : sang, không phải ngược lại.', 'You divided the run by the rise. Slope is rise : run, not the other way round.'),
                 gate: {
-                  prompt: q('Vì sao "sang 1, lên 3" không thể cho a = 1/3?', 'Why can "1 across, 3 up" not give a = 1/3?'),
+                  prompt: q('Từ A sang B: sang 1 ô, lên 3 ô. Phép chia nào cho ra a?', 'From A to B: 1 square across, 3 up. Which division gives a?'),
                   options: [
-                    { text: q('Vì a = lên : sang = 3 : 1', 'Because a = rise : run = 3 : 1'), correct: true },
-                    { text: q('Vì 1 là tung độ gốc', 'Because 1 is the y-intercept') },
-                    { text: q('Vì đường đi xuống nên a nhỏ hơn 1', 'Because the line falls, so a is below 1') }
+                    { text: q('3 : 1 = 3', '3 : 1 = 3'), correct: true },
+                    { text: q('1 : 3 = 1/3', '1 : 3 = 1/3') },
+                    { text: q('3 − 1 = 2', '3 − 1 = 2') }
                   ]
                 } },
               { text: q('−3', MIN + '3'), feedback: q('Đường đi lên khi đọc từ trái sang phải, nên a dương.', 'The line climbs from left to right, so a is positive.') }
@@ -332,7 +334,7 @@
         keyPoints: [
           { text: q('a = số ô lên chia số ô ngang.', 'a = squares up divided by squares across.'), svg: picKp1, alt: q('Tam giác độ dốc ngang 4 ô lên 2 ô trên một đường thẳng.', 'A slope triangle 4 squares across and 2 up on a line.') },
           { text: q('a đứng cạnh x, b đứng một mình.', 'a sits with x, b stands alone.'), svg: picKp2, alt: q('Công thức y = ax + b, khung quanh chữ a chỉ hệ số góc.', 'The formula y = ax + b with a box around a marking the slope.') },
-          { text: q('a dương: α nhọn. a âm: α tù.', 'Positive a: acute α. Negative a: obtuse α.'), svg: picKp3, alt: q('Hai đường qua gốc O, một thoải lên góc nhọn, một dốc xuống góc tù.', 'Two lines through the origin, one rising with an acute angle, one falling with an obtuse angle.') },
+          { text: q('a dương: α nhọn. a âm: α tù.', 'Positive a: acute α. Negative a: obtuse α.'), svg: picKp3, alt: q('Hai đường thẳng: y = x + 4 đi lên, góc nhọn; y = −x + 3 đi xuống, góc tù.', 'Two lines: y = x + 4 rises with an acute angle; y = −x + 3 falls with an obtuse angle.') },
           { text: q('a bằng, b khác: hai đường song song.', 'Same a, different b: parallel lines.'), svg: picKp4, alt: q('Hai đường thẳng song song y = 2x + 1 và y = 2x − 2.', 'Two parallel lines y = 2x + 1 and y = 2x − 2.') }
         ],
         links: [
@@ -352,15 +354,15 @@
               { text: q('1/2', '1/2'), feedback: q('Lên 2 trên sang 4, rút gọn thành 1/2. Đúng.', '2 up over 4 across, which is 1/2. Correct.'), correct: true },
               { text: q('2', '2'), feedback: q('Con lấy 4 ô ngang chia 2 ô lên. Phải là lên chia cho sang.', 'You divided the 4 squares across by the 2 up. It must be rise over run.'),
                 gate: {
-                  prompt: q('Tam giác vẽ "lên 2, sang 4". Vì sao a không thể bằng 2?', 'The triangle shows "2 up, 4 across". Why can a not be 2?'),
+                  prompt: q('Tam giác vẽ lên 2 ô, sang 4 ô. Phép chia nào cho ra a?', 'The triangle shows 2 squares up, 4 across. Which division gives a?'),
                   options: [
-                    { text: q('Vì a = lên : sang = 2 : 4', 'Because a = rise : run = 2 : 4'), correct: true },
-                    { text: q('Vì 4 là tung độ gốc', 'Because 4 is the y-intercept') },
-                    { text: q('Vì đường đi xuống', 'Because the line goes down') }
+                    { text: q('2 : 4 = 1/2', '2 : 4 = 1/2'), correct: true },
+                    { text: q('4 : 2 = 2', '4 : 2 = 2') },
+                    { text: q('4 − 2 = 2', '4 − 2 = 2') }
                   ]
                 } },
               { text: q('−1/2', MIN + '1/2'), feedback: q('Dấu trừ dành cho đường đi xuống. Đường này leo từ trái sang phải.', 'The minus is for a falling line. This one climbs from left to right.') },
-              { text: q('1', '1'), feedback: q('1 là hiệu hoành độ trừ hiệu tung độ. Hãy chia 2 ô lên cho 4 ô ngang.', 'That comes from mixing the two differences. Divide 2 squares up by 4 across.') }
+              { text: q('1', '1'), feedback: q('1 không phải lên : sang. Hãy chia 2 ô lên cho 4 ô ngang.', '1 is not rise : run. Divide 2 squares up by 4 across.') }
             ],
             variants: [
               { prompt: q('Bảng giá trị của cùng đường thẳng: x = −2, 0, 2; y = 0, 1, 2. Số a bằng bao nhiêu?', 'A value table for the same line: x = −2, 0, 2; y = 0, 1, 2. What is a?'),
@@ -379,7 +381,7 @@
                       prompt: q('Số nào là "lên", số nào là "sang" trong câu này?', 'Which number is the rise and which is the run here?'),
                       options: [
                         { text: q('y thêm 1 là lên; x thêm 2 là sang', 'y gains 1 is the rise; x gains 2 is the run'), correct: true },
-                        { text: q('x thêm 2 là lên; y thêm 1 là sang', 'x gaining 2 is the run; y gaining 1 is the rise') },
+                        { text: q('x thêm 2 là lên; y thêm 1 là sang', 'x gaining 2 is the rise; y gaining 1 is the run') },
                         { text: q('Cả hai đều là lên vì y tăng', 'Both are rises because y grows') }
                       ]
                     } },
@@ -448,11 +450,11 @@
               { text: q('Bạn ấy quên rằng cả 3x còn bị chia 3', 'Hoan forgot that 3x is still divided by 3'), feedback: q('(3x)/3 = x nên hệ số thật của x là 1.', 'Because (3x)/3 = x, the real coefficient of x is 1.'), correct: true },
               { text: q('Bạn ấy đúng, 3 đứng ngay cạnh x', 'Hoan is right, 3 sits next to x'), feedback: q('Số cạnh x chưa chắc là a; ở đây nó còn nằm dưới dấu gạch chia.', 'The number beside x is not automatically a; here it also sits under the division bar.'),
                 gate: {
-                  prompt: q('Vì sao số đứng cạnh x ở đây chưa phải hệ số góc?', 'Why is the number next to x here not yet the slope?'),
+                  prompt: q('Chia cả tử cho 3 thì (3x + 5)/3 bằng gì?', 'Dividing the whole top by 3, what is (3x + 5)/3?'),
                   options: [
-                    { text: q('Vì cả biểu thức còn chia cho 3', 'Because the whole expression is divided by 3'), correct: true },
-                    { text: q('Vì hệ số góc luôn là số nguyên', 'Because a slope is always a whole number') },
-                    { text: q('Vì x đứng sau dấu bằng', 'Because x stands after the equals sign') }
+                    { text: q('x + 5/3', 'x + 5/3'), correct: true },
+                    { text: q('3x + 5/3', '3x + 5/3') },
+                    { text: q('x + 5', 'x + 5') }
                   ]
                 } },
               { text: q('Sai ở 5/3, nên a = 5/3', 'The 5/3 is wrong, so a = 5/3'), feedback: q('5/3 là phần tung độ gốc b, không đi kèm x.', '5/3 is the intercept b, the part without x.') }
@@ -467,11 +469,11 @@
               { text: q('y = 3x − 1', 'y = 3x − 1'), feedback: q('Thử lại x = 2: 3 · 2 − 1 = 5. Đúng.', 'Check x = 2: 3 · 2 − 1 = 5. Correct.'), correct: true },
               { text: q('y = 3x + 5', 'y = 3x + 5'), feedback: q('Với x = 2 công thức cho y = 11, không phải 5. Con lấy tung độ của điểm làm b.', 'At x = 2 that gives y = 11, not 5. You used the point height as b.'),
                 gate: {
-                  prompt: q('Vì sao b không thể là 5?', 'Why can b not be 5?'),
+                  prompt: q('Đã biết a = 3. Muốn tìm b, con làm gì?', 'You know a = 3. How do you find b?'),
                   options: [
-                    { text: q('b là giá trị y khi x = 0, chưa chắc bằng 5', 'b is the y value when x = 0, not necessarily 5'), correct: true },
-                    { text: q('Vì 5 là hoành độ của điểm', 'Because 5 is the x-coordinate of the point') },
-                    { text: q('Vì b luôn bằng 0', 'Because b is always 0') }
+                    { text: q('Thay (2; 5) vào: 3 · 2 + b = 5', 'Put (2, 5) in: 3 · 2 + b = 5'), correct: true },
+                    { text: q('Lấy b bằng tung độ 5 của điểm', 'Take b = 5, the y-coordinate of the point') },
+                    { text: q('Lấy b bằng hoành độ 2 của điểm', 'Take b = 2, the x-coordinate of the point') }
                   ]
                 } },
               { text: q('y = 5x + 3', 'y = 5x + 3'), feedback: q('Con đổi chỗ cho nhau: 5 là tung độ, 3 mới là hệ số góc.', 'You swapped them: 5 is a height, 3 is the slope.') },
@@ -484,10 +486,10 @@
             explain: q('a = 2 cho α = 63° (nhọn); a = −2 cho α = 117° (tù).', 'a = 2 gives α = 63° (acute); a = −2 gives α = 117° (obtuse).'),
             hint: q('Vẽ đường mới trên lưới ô vuông rồi xem góc với trục Ox lớn hay nhỏ hơn 90°.', 'Draw the new line on the grid, then check whether its angle with the x-axis is above or below 90°.'),
             options: [
-              { text: q('Chuyển từ góc nhọn thành góc tù', 'It turns from acute into obtuse'), feedback: q('Đường dựng đứng hơn vẫn đúng, nhưng α vượt quá 90°.', 'The line is just as steep, but now α passes 90°.'), correct: true },
+              { text: q('Chuyển từ góc nhọn thành góc tù', 'It turns from acute into obtuse'), feedback: q('Đường vẫn dốc như cũ, nhưng nghiêng sang phía kia nên α vượt quá 90°.', 'The line is just as steep, but it tilts the other way, so α passes 90°.'), correct: true },
               { text: q('Vẫn là góc nhọn, đường chỉ đổi chiều', 'Still acute, the line just turns around'), feedback: q('Góc nhọn là của a dương. a âm thì α lớn hơn 90°.', 'Acute belongs to positive a. With a negative a, α is above 90°.') },
               { text: q('α thành đúng 90° vì đường dốc nhất', 'α becomes exactly 90°, the steepest case'), feedback: q('90° là của đường thẳng đứng, lúc đó không viết được y = ax + b.', '90° is a vertical line, which has no formula y = ax + b.') },
-              { text: q('α giữ nguyên vì 2 và −2 hơn nhau', 'α stays the same since 2 and −2 are equal in size'), feedback: q('Độ lớn bằng nhau nhưng dấu khác nên đường nghiêng về phía kia.', 'Same steepness, opposite sign, so it tilts the other way.') }
+              { text: q('α giữ nguyên vì 2 và −2 có cùng độ lớn', 'α stays the same since 2 and −2 are equal in size'), feedback: q('Độ lớn bằng nhau nhưng dấu khác nên đường nghiêng về phía kia.', 'Same steepness, opposite sign, so it tilts the other way.') }
             ],
             variants: [
               { prompt: q('Đường thẳng nào tạo với trục Ox một góc tù?', 'Which line makes an obtuse angle with the x-axis?'),
@@ -511,7 +513,7 @@
             prompt: q('Đường thẳng có a = 3. Cho a giảm dần về 0 thì con đoán hình vẽ thay đổi thế nào?', 'A line has a = 3. As a shrinks toward 0, what do you predict happens to the picture?'),
             explain: q('a nhỏ dần nghĩa là mỗi ô ngang đường lên ít ô hơn, đến a = 0 thì nằm ngang.', 'A smaller a means fewer squares up per square across; at a = 0 the line is flat.'),
             options: [
-              { text: q('Thoải dần rồi thành đường ngang', 'It flattens and becomes a horizontal line'), feedback: q('α cũng nhỏ dần về 0°.', 'The angle α shrinks toward 0° too.'), correct: true },
+              { text: q('Thoải dần rồi thành đường ngang', 'It flattens and becomes a horizontal line'), feedback: q('α nhỏ dần, càng gần 0°. Đến a = 0 thì đường nằm ngang, không còn góc α.', 'α keeps shrinking, closer and closer to 0°. At a = 0 the line is flat and has no angle α.'), correct: true },
               { text: q('Dốc dần rồi dựng đứng', 'It steepens and turns vertical'), feedback: q('Dốc lên xảy ra khi a lớn thêm, còn đây a đang nhỏ đi.', 'Lines steepen when a grows; here a is shrinking.') },
               { text: q('Đường trượt lên trên vì số nhỏ hơn', 'The line slides up because the number is smaller'), feedback: q('Trượt lên xuống là việc của b; a chỉ độ nghiêng.', 'Sliding up and down is b\'s job; a only tilts the line.') },
               { text: q('Đường đổi thành đi xuống', 'The line starts going down'), feedback: q('Cần a âm mới đi xuống; a dương nhỏ vẫn đi lên.', 'A falling line needs a negative a; a small positive a still climbs.') }
@@ -580,6 +582,28 @@
             ]
           },
           {
+            id: 'parallel-m', type: 'mcq', kind: 'explain', skills: ['reason', 'concept'],
+            prompt: q('Hai hàm số bậc nhất y = (m − 1)x + 3 và y = (m² − 1)x − 2. Tìm m để hai đồ thị song song.',
+              'Two linear functions: y = (m − 1)x + 3 and y = (m² − 1)x − 2. Find m so that the two graphs are parallel.'),
+            explain: q('Cần m − 1 = m² − 1, tức m(m − 1) = 0, nên m = 0 hoặc m = 1. Hàm bậc nhất cần a ≠ 0, tức m ≠ 1, nên chỉ nhận m = 0. Hai b là 3 và −2, khác nhau.',
+              'We need m − 1 = m² − 1, so m(m − 1) = 0: m = 0 or m = 1. A linear function needs a ≠ 0, so m ≠ 1, and only m = 0 works. The two b values, 3 and −2, differ.'),
+            hint: q('Cho hai hệ số góc bằng nhau, rồi nhớ điều kiện a ≠ 0.', 'Set the two slopes equal, then remember the condition a ≠ 0.'),
+            options: [
+              { text: q('m = 0', 'm = 0'), feedback: q('m = 0 cho y = −x + 3 và y = −x − 2: cùng a = −1, b khác nhau.', 'm = 0 gives y = −x + 3 and y = −x − 2: same a = −1, different b.'), correct: true },
+              { text: q('m = 0 hoặc m = 1', 'm = 0 or m = 1'), feedback: q('m = 1 làm a = 0, khi đó y = 3 không còn là hàm số bậc nhất. Phải loại m = 1.', 'm = 1 makes a = 0, and then y = 3 is no longer a linear function. Drop m = 1.'),
+                gate: {
+                  prompt: q('Hàm số y = (m − 1)x + 3 là hàm số bậc nhất khi nào?', 'When is y = (m − 1)x + 3 a linear function?'),
+                  options: [
+                    { text: q('Khi m ≠ 1', 'When m ≠ 1'), correct: true },
+                    { text: q('Khi m ≠ 0', 'When m ≠ 0') },
+                    { text: q('Với mọi m', 'For every m') }
+                  ]
+                } },
+              { text: q('m = 1', 'm = 1'), feedback: q('m = 1 làm cả hai a bằng 0: đó không phải hàm số bậc nhất.', 'm = 1 makes both a equal 0: those are not linear functions.') },
+              { text: q('m = −1', 'm = −1'), feedback: q('m = −1 cho a = −2 và a = 0: hai a khác nhau.', 'm = −1 gives a = −2 and a = 0: the slopes differ.') }
+            ]
+          },
+          {
             id: 'shift-b', type: 'mcq', kind: 'connect', skills: ['concept', 'visual'],
             prompt: q('Bài Hàm số bậc nhất nói b là tung độ gốc. Giữ a = 2 và tăng b từ 1 lên 4 thì đồ thị đổi thế nào?', 'The linear-function lesson says b is the y-intercept. Keep a = 2 and raise b from 1 to 4. How does the graph change?'),
             explain: q('a không đổi nên độ dốc giữ nguyên; cả đường đi lên cao thêm 3 ô, vẫn song song.', 'a is unchanged so the tilt stays; the whole line lifts by 3 squares and stays parallel.'),
@@ -600,7 +624,7 @@
           { id: 'rise-run', front: q('Viết công thức tính a từ hai điểm A và B.', 'Write the rule for a from two points A and B.'), back: q('a = (tung độ B − tung độ A) : (hoành độ B − hoành độ A). Lên chia cho sang, đọc từ trái sang phải.', 'a = (y of B − y of A) : (x of B − x of A). Rise over run, read from left to right.') },
           { id: 'flip-error', figure: { alt: q('Tam giác độ dốc ngang 4 ô lên 2 ô, ghi a = 1/2.', 'A slope triangle 4 squares across and 2 up, labelled a = 1/2.'), svg: picKp1 }, front: q('Vì sao "a = 2" sai với tam giác ngang 4 ô, lên 2 ô?', 'Why is "a = 2" wrong for a triangle 4 across and 2 up?'), back: q('Vì a = lên : sang = 2 : 4 = 1/2. Lấy sang chia lên cho nghịch đảo, hay gặp khi vội.', 'Because a = rise : run = 2 : 4 = 1/2. Run over rise gives the reciprocal, a common hurry-up slip.') },
           { id: 'negative-steep', front: q('Đường a = −4 và đường a = 1/2: đường nào dốc hơn?', 'Between a = −4 and a = 1/2, which line is steeper?'), back: q('Đường a = −4, vì |−4| = 4 lớn hơn 1/2. Dấu chỉ hướng nghiêng, độ lớn mới nói độ dốc.', 'The line with a = −4, since |−4| = 4 beats 1/2. The sign gives direction, size gives steepness.') },
-          { id: 'angle-obtuse', figure: { alt: q('Đường y = −x + 2 và cung góc α = 135° tại điểm A(2; 0).', 'The line y = −x + 2 with an arc showing α = 135° at A(2, 0).'), svg: picAng2 }, front: q('Khi nào α tạo bởi đường thẳng và trục Ox là góc tù?', 'When is the angle α between a line and the x-axis obtuse?'), back: q('Khi a âm: đường đi xuống nên α lớn hơn 90° và nhỏ hơn 180°. SGK Toán 8 tr. 51.', 'When a is negative: the line falls, so α is above 90° and below 180°. Maths 8 p. 51.') },
+          { id: 'angle-obtuse', figure: { alt: q('Đường y = −x + 2 và cung góc α = 135° tại điểm A(2; 0).', 'The line y = −x + 2 with an arc showing α = 135° at A(2, 0).'), svg: picAng2 }, front: q('Khi nào α tạo bởi đường thẳng và trục Ox là góc tù?', 'When is the angle α between a line and the x-axis obtuse?'), back: q('Khi a âm: đường đi xuống nên α lớn hơn 90° và nhỏ hơn 180°. SGK Toán 8 tr. 51–52.', 'When a is negative: the line falls, so α is above 90° and below 180°. Maths 8 pp. 51–52.') },
           { id: 'parallel-or-same', figure: { alt: q('Hai đường song song y = 2x + 1 và y = 2x − 3 trên lưới.', 'Two parallel lines y = 2x + 1 and y = 2x − 3 on a grid.'), svg: picPar }, front: q('Phân biệt hai đường song song và hai đường trùng nhau.', 'Tell parallel lines and coinciding lines apart.'), back: q('a bằng nhau, b khác nhau: song song. a và b cùng bằng nhau: trùng nhau, chỉ là một đường.', 'Same a, different b: parallel. Same a and same b: the same single line.') },
           { id: 'opposite-not-parallel', front: q('y = 2x + 1 và y = −2x + 5 có song song không?', 'Are y = 2x + 1 and y = −2x + 5 parallel?'), back: q('Không. Song song đòi a bằng nhau, còn đây hai a đối nhau nên hai đường cắt nhau.', 'No. Parallel needs equal a; here the a values are opposites, so the lines cross.') },
           { id: 'b-not-a', front: q('Trong y = (3x + 5)/3, vì sao a = 1 chứ không phải 3?', 'In y = (3x + 5)/3, why is a = 1 rather than 3?'), back: q('Vì phải chia từng số hạng: y = x + 5/3. Đọc a chỉ đúng sau khi đưa về dạng y = ax + b.', 'Because every term is divided: y = x + 5/3. Read a only after the formula is in the form y = ax + b.') }

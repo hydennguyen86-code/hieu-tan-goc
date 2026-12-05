@@ -204,7 +204,7 @@
   /* ================= BÀI ================= */
   KL.registerLesson({
     id: 'm8-linear-function',
-    version: 1,
+    version: 2,
     minutes: 24,
     summary: q(
       'Hàm số bậc nhất có dạng y = ax + b với a khác 0. Con đọc được a và b, tính giá trị, vẽ đường thẳng qua hai điểm và dùng nó tính tiền taxi.',
@@ -357,7 +357,7 @@
                   options: [
                     { text: q('Vì định nghĩa bắt buộc a ≠ 0.', 'Because the definition requires a ≠ 0.'), correct: true },
                     { text: q('Vì số 9 đứng một mình.', 'Because the number 9 stands alone.') },
-                    { text: q('Vì thiếu dấu cộng giữa các hạng tử.', 'Because a plus sign is missing between terms.') }
+                    { text: q('Vì b = 9 khác 0.', 'Because b = 9 is not 0.') }
                   ]
                 } },
               { text: q('y = 9', 'y = 9'), feedback: q('Không còn x nữa, nên không có hệ số a khác 0.', 'There is no x left, so there is no non-zero a.') }
@@ -374,7 +374,7 @@
                 options: [
                   { text: q('a = 2 500, b = 30 000', 'a = 2500, b = 30000'), feedback: q('Phần đổi theo số điện là a, phần giữ nguyên là b.', 'The part that changes with the reading is a, the fixed part is b.'), correct: true },
                   { text: q('a = 30 000, b = 2 500', 'a = 30000, b = 2500'), feedback: q('30 000 không đổi theo số điện, nên nó là b.', '30 000 does not change with the reading, so it is b.') },
-                  { text: q('a = 2 500, b = 0', 'a = 2500, b = 0'), feedback: q('Bạn bỏ quên 30 000 đồng cố định.', 'You dropped the fixed 30 000.') }
+                  { text: q('a = 2 500, b = 0', 'a = 2500, b = 0'), feedback: q('Con bỏ quên 30 000 đồng cố định.', 'You dropped the fixed 30 000.') }
                 ]
               },
               {
@@ -389,7 +389,7 @@
             ],
             options: [
               { text: q('a = −3, b = 1', 'a = −3, b = 1'), feedback: q('a đi cùng x, b đứng một mình.', 'a travels with x, b stands alone.'), correct: true },
-              { text: q('a = 1, b = −3', 'a = 1, b = −3'), feedback: q('Bạn lấy số viết đầu làm a, nhưng 1 không nhân với x.', 'You took the first number as a, but 1 does not multiply x.'),
+              { text: q('a = 1, b = −3', 'a = 1, b = −3'), feedback: q('Con lấy số viết đầu làm a, nhưng 1 không nhân với x.', 'You took the first number as a, but 1 does not multiply x.'),
                 gate: {
                   prompt: q('Muốn tìm a, con nhìn vào chỗ nào của công thức?', 'To find a, which part of the formula do you look at?'),
                   options: [
@@ -411,8 +411,8 @@
                 explain: q('f(4) = −2 · 4 + 5 = −8 + 5 = −3.', 'f(4) = −2 · 4 + 5 = −8 + 5 = −3.'),
                 options: [
                   { text: q('−3', '−3'), feedback: q('Nhân trước, cộng sau nên kết quả âm.', 'Multiply first, then add, so the answer is negative.'), correct: true },
-                  { text: q('13', '13'), feedback: q('Bạn bỏ dấu trừ trước 2 · 4.', 'You dropped the minus in front of 2 · 4.') },
-                  { text: q('−13', '−13'), feedback: q('Bạn trừ 5 thay vì cộng 5.', 'You subtracted 5 instead of adding it.') },
+                  { text: q('13', '13'), feedback: q('Con bỏ dấu trừ trước 2 · 4.', 'You dropped the minus in front of 2 · 4.') },
+                  { text: q('−13', '−13'), feedback: q('Con trừ 5 thay vì cộng 5.', 'You subtracted 5 instead of adding it.') },
                   { text: q('3', '3'), feedback: q('−8 + 5 là −3, không phải 3.', '−8 + 5 is −3, not 3.') }
                 ]
               },
@@ -421,24 +421,24 @@
                 explain: q('a = 3, b = 4 nên f(2) = 3 · 2 + 4 = 10.', 'a = 3 and b = 4, so f(2) = 3 · 2 + 4 = 10.'),
                 options: [
                   { text: q('10', '10'), feedback: q('Từ 4 bước hai lần, mỗi lần thêm 3.', 'Two steps from 4, each step adds 3.'), correct: true },
-                  { text: q('14', '14'), feedback: q('Bạn cộng 4 hai lần.', 'You added 4 twice.') },
-                  { text: q('6', '6'), feedback: q('Bạn chỉ tính 3 · 2, quên cộng b = 4.', 'You did only 3 · 2 and forgot b = 4.') },
+                  { text: q('14', '14'), feedback: q('Con cộng 4 hai lần.', 'You added 4 twice.') },
+                  { text: q('6', '6'), feedback: q('Con chỉ tính 3 · 2, quên cộng b = 4.', 'You did only 3 · 2 and forgot b = 4.') },
                   { text: q('7', '7'), feedback: q('f(1) = 7 rồi còn phải thêm 3 nữa.', 'f(1) = 7, and one more step of 3 is still needed.') }
                 ]
               }
             ],
             options: [
               { text: q('11', '11'), feedback: q('Hai số âm nhân nhau thành số dương.', 'Two negatives multiply to a positive.'), correct: true },
-              { text: q('−1', '−1'), feedback: q('Bạn nhân −2 với 3, bỏ mất dấu trừ của −3.', 'You multiplied −2 by 3 and lost the minus of −3.'),
+              { text: q('−1', '−1'), feedback: q('Con nhân −2 với 3, bỏ mất dấu trừ của −3.', 'You multiplied −2 by 3 and lost the minus of −3.'),
                 gate: {
                   prompt: q('Khi thay x = −3 vào −2x + 5, con phải làm gì trước?', 'To put x = −3 into −2x + 5, what must you do first?'),
                   options: [
                     { text: q('Đặt −3 trong ngoặc rồi nhân với −2.', 'Put −3 in brackets and multiply by −2.'), correct: true },
                     { text: q('Cộng −3 với 5 trước.', 'Add −3 to 5 first.') },
-                    { text: q('Bỏ dấu trừ rồi tính cho nhanh.', 'Drop the minus sign to go faster.') }
+                    { text: q('Nhân −2 với 3 được −6, rồi cộng 5.', 'Multiply −2 by 3 to get −6, then add 5.') }
                   ]
                 } },
-              { text: q('1', '1'), feedback: q('Công thức cộng 5, bạn lại trừ 5.', 'The formula adds 5 but you subtracted it.') }
+              { text: q('1', '1'), feedback: q('Công thức cộng 5, con lại trừ 5.', 'The formula adds 5 but you subtracted it.') }
             ]
           },
           {
@@ -501,11 +501,11 @@
               { text: q('y = 13 500x + 11 000', 'y = 13500x + 11000'), feedback: q('Đi 0 km vẫn trả 11 000, đúng vai trò của b.', 'With 0 km you still pay 11 000, which is what b does.'), correct: true },
               { text: q('y = 11 000x + 13 500', 'y = 11000x + 13500'), feedback: q('11 000 không đổi theo quãng đường nên không nhân với x.', '11 000 does not change with distance, so it must not multiply x.'),
                 gate: {
-                  prompt: q('Vì sao 11 000 không nhân với x?', 'Why is 11 000 not multiplied by x?'),
+                  prompt: q('Đi 2 km thì tiền mở cửa 11 000 đồng bị tính mấy lần?', 'On a 2 km ride, how many times is the 11 000 starting fee charged?'),
                   options: [
-                    { text: q('Vì nó trả một lần, không phụ thuộc quãng đường.', 'Because you pay it once, whatever the distance.'), correct: true },
-                    { text: q('Vì nó là số nhỏ nhất trong đề.', 'Because it is the smallest number in the problem.') },
-                    { text: q('Vì x chỉ dùng cho tiền mỗi kilômét.', 'Because x is only for the per-kilometre money.') }
+                    { text: q('Một lần', 'Once'), correct: true },
+                    { text: q('Hai lần, mỗi kilômét một lần', 'Twice, once per kilometre') },
+                    { text: q('Không lần nào, vì đã tính trong 13 500', 'Never, since it is inside the 13 500') }
                   ]
                 } },
               { text: q('y = (13 500 + 11 000)x', 'y = (13500 + 11000)x'), feedback: q('Như vậy tiền mở cửa cũng tăng theo từng kilômét, vô lí.', 'That makes the door fee grow every kilometre, which is nonsense.') }
@@ -517,7 +517,7 @@
             explain: q('d = 7 + 60 · 3 = 7 + 180 = 187 km.', 'd = 7 + 60 · 3 = 7 + 180 = 187 km.'),
             options: [
               { text: q('187 km', '187 km'), feedback: q('Bảng ở đầu bài cũng cho ô t = 3 là 187.', 'The opening table also gives 187 when t = 3.'), correct: true },
-              { text: q('180 km', '180 km'), feedback: q('Bạn quên 7 km từ trung tâm ra bến.', 'You forgot the 7 km from the centre to the station.') },
+              { text: q('180 km', '180 km'), feedback: q('Con quên 7 km từ trung tâm ra bến.', 'You forgot the 7 km from the centre to the station.') },
               { text: q('201 km', '201 km'), feedback: q('7 không nhân với t; chỉ 60 nhân với 3.', 'The 7 does not grow; only 60 multiplies by 3.') }
             ]
           },
@@ -532,14 +532,14 @@
                 options: [
                   { text: q('3 áo', '3 shirts'), feedback: q('Trừ tiền khuôn trước rồi mới chia.', 'Subtract the stencil cost first, then divide.'), correct: true },
                   { text: q('14 áo', '14 shirts'), feedback: q('635 000 : 45 000 là 14, nhưng chưa trừ tiền khuôn.', '635 000 : 45 000 is 14, but the stencil cost is still inside.') },
-                  { text: q('25 áo', '25 shirts'), feedback: q('Bạn chia 1 135 000 cho 45 000, tức là cộng nhầm tiền khuôn.', 'You divided 1 135 000 by 45 000, adding the stencil cost by mistake.') }
+                  { text: q('25 áo', '25 shirts'), feedback: q('Con chia 1 135 000 cho 45 000, tức là cộng nhầm tiền khuôn.', 'You divided 1 135 000 by 45 000, adding the stencil cost by mistake.') }
                 ]
               }
             ],
             options: [
               { text: q('860 000 đồng', '860 000 dong'), feedback: q('Tiền mỗi áo nhân với 8 rồi cộng tiền khuôn.', 'Multiply the per-shirt cost by 8, then add the stencil.'), correct: true },
-              { text: q('360 000 đồng', '360 000 dong'), feedback: q('Bạn quên 500 000 đồng tiền khuôn.', 'You left out the 500 000 stencil cost.') },
-              { text: q('4 360 000 đồng', '4 360 000 dong'), feedback: q('Bạn nhân cả tiền khuôn với 8, nhưng khuôn chỉ làm một lần.', 'You multiplied the stencil cost by 8 too, but it is paid once.') }
+              { text: q('360 000 đồng', '360 000 dong'), feedback: q('Con quên 500 000 đồng tiền khuôn.', 'You left out the 500 000 stencil cost.') },
+              { text: q('4 360 000 đồng', '4 360 000 dong'), feedback: q('Con nhân cả tiền khuôn với 8, nhưng khuôn chỉ làm một lần.', 'You multiplied the stencil cost by 8 too, but it is paid once.') }
             ]
           },
           {
@@ -549,7 +549,7 @@
             options: [
               { text: q('90 phút', '90 minutes'), feedback: q('Trừ phần cố định trước khi chia cho 800.', 'Take off the fixed part before dividing by 800.'), correct: true },
               { text: q('115 phút', '115 minutes'), feedback: q('92 000 : 800 = 115, nhưng chưa trừ 20 000 đồng.', '92 000 : 800 = 115, but the fixed 20 000 is still inside.') },
-              { text: q('140 phút', '140 minutes'), feedback: q('Bạn cộng 20 000 với 92 000 thay vì trừ.', 'You added 20 000 to 92 000 instead of subtracting.') }
+              { text: q('140 phút', '140 minutes'), feedback: q('Con cộng 20 000 với 92 000 thay vì trừ.', 'You added 20 000 to 92 000 instead of subtracting.') }
             ]
           },
           {
@@ -559,7 +559,7 @@
             options: [
               { text: q('(2; 127)', '(2; 127)'), feedback: q('Cặp số đầu là thời gian, cặp sau là khoảng cách.', 'The first number is the time, the second is the distance.'), correct: true },
               { text: q('(2; 120)', '(2; 120)'), feedback: q('120 là quãng đường đi được, thiếu 7 km đầu.', '120 is only the road covered, without the first 7 km.') },
-              { text: q('(7; 60)', '(7; 60)'), feedback: q('Bạn lấy 7 và 60 đặt cạnh nhau; thay t = 7 được 427.', 'You just put 7 and 60 side by side; t = 7 gives 427.') }
+              { text: q('(7; 60)', '(7; 60)'), feedback: q('Con lấy 7 và 60 đặt cạnh nhau; thay t = 7 được 427.', 'You just put 7 and 60 side by side; t = 7 gives 427.') }
             ]
           }
         ]

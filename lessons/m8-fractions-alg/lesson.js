@@ -239,7 +239,7 @@
 
   KL.registerLesson({
     id: 'm8-fractions-alg',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Vì sao 36/v là một phân thức, và vì sao không được cắt x trong (x + 4)/(x + 2)? Con học tử thức, mẫu thức, điều kiện xác định và tính chất cơ bản.',
       'Why is 36/v an algebraic fraction, and why must you not cross x in (x + 4)/(x + 2)? Learn tops, bottoms, the domain, and the basic property.'),
@@ -351,7 +351,7 @@
                 options: [
                   { text: q('Bằng 0 nên phép tính dừng lại', 'It is 0, so the computation stops'), correct: true },
                   { text: q('Bằng 0 thì coi như 7/0 = 7', 'If it is 0, read 7/0 as 7') },
-                  { text: q('Bằng 0 thì đổi sang x khác tùy ý', 'If it is 0, swap in any other x') }
+                  { text: q('Bằng 0, nên giá trị phân thức là 0', 'It is 0, so the fraction’s value is 0') }
                 ] } },
               { text: q('Bằng 0', 'It is 0'), feedback: q('Tử tại x = 3 bằng 7, khác 0. Vấn đề nằm ở mẫu.', 'The top is 7 there, not 0. The trouble is the bottom.') }
             ],
@@ -392,10 +392,11 @@
             options: [
               { text: q('x là hạng tử, không phải nhân tử chung của cả tử', 'x is a term, not a common factor of the whole top'), correct: true, feedback: q('Đúng. Muốn cắt, tử phải viết thành x(...). Ở đây 4 không chia hết cho x nên không có gì để cắt.', 'Right. To cross, the top must become x(...). Here 4 has no factor x, so nothing can be crossed.') },
               { text: q('Cắt đúng, nhưng phải viết kết quả 2/x', 'The crossing is fine; the answer is 2/x'), feedback: q('Nếu cắt đúng thì giá trị không đổi. Hãy thử một số.', 'A legal cross never changes values. Test a number.'), gate: {
-                prompt: q('Thử x = 6: phân thức (x + 4)/(x + 2) bằng bao nhiêu?', 'Try x = 6: what is (x + 4)/(x + 2)?'),
+                prompt: q('Thử x = 6: (x + 4)/(x + 2) = 10/8 = 5/4. Còn 2/x tại x = 6 bằng bao nhiêu?', 'Try x = 6: (x + 4)/(x + 2) = 10/8 = 5/4. What is 2/x at x = 6?'),
                 options: [
-                  { text: q('Bằng 10/8 = 5/4, khác 2', 'It is 10/8 = 5/4, not 2'), correct: true },
-                  { text: q('Bằng 2 như Việt viết', 'It is 2, exactly as Viet wrote') }
+                  { text: q('1/3, khác 5/4, nên 2/x sai', '1/3, not 5/4, so 2/x is wrong'), correct: true },
+                  { text: q('5/4, nên 2/x đúng', '5/4, so 2/x is right') },
+                  { text: q('3, khác 5/4, nên 2/x sai', '3, not 5/4, so 2/x is wrong') }
                 ] } },
               { text: q('Việt quên điều kiện x ≠ −2 của mẫu', 'Viet forgot the condition x ≠ −2'), feedback: q('Điều kiện đó thiếu thật, nhưng nó chỉ quyết định tính được hay không; đẳng thức 2 vẫn sai dù x ≠ −2.', 'That condition is indeed missing, but it only decides whether values exist; the claim 2 is wrong for every allowed x.') }
             ],
@@ -473,7 +474,8 @@
                 prompt: q('Hai phân thức bằng nhau thì cùng giá trị với những x nào?', 'For which x do equal fractions share their value?'),
                 options: [
                   { text: q('Với mọi x làm cả hai mẫu khác 0', 'For every x where both bottoms are nonzero'), correct: true },
-                  { text: q('Với mọi x, kể cả làm mẫu bằng 0', 'For all x, even zeroes of the bottom') }
+                  { text: q('Với mọi x, kể cả làm mẫu bằng 0', 'For all x, even zeroes of the bottom') },
+                  { text: q('Với mọi x làm mẫu của phân thức đã rút gọn khác 0', 'For every x where the reduced fraction’s bottom is nonzero') }
                 ] } },
               { text: q('Đúng, vì x + 1 tại x = 1 bằng 2', 'Right, since x + 1 equals 2 at x = 1'), feedback: q('x + 1 thì vậy, nhưng câu hỏi hỏi phân thức ban đầu, mà mẫu của nó bằng 0 tại x = 1.', 'x + 1 gives 2, but the question is about the original fraction, whose bottom is 0 there.') }
             ],
@@ -507,12 +509,12 @@
             prompt: q('Rút gọn phân thức (6x² + 3x)/(9x) được?', 'Reduce the fraction (6x² + 3x)/(9x).'),
             options: [
               { text: q('(2x + 1)/3', '(2x + 1)/3'), correct: true, feedback: q('Tử = 3x(2x + 1), mẫu = 3x·3. Cắt 3, cắt x, còn (2x + 1)/3.', 'Top = 3x(2x + 1), bottom = 3x·3. Cross 3 and x, left with (2x + 1)/3.') },
-              { text: q('(2x + 1)/(9x)', '(2x + 1)/(9x)'), feedback: q('Mẫu bị cắt nhiều hơn tử. Hãy tính xem tử mất bao nhiêu.', 'The bottom lost more than the top. Check how much the top lost.'), gate: {
-                prompt: q('Mẫu 9x vừa chia 3 vừa chia x. Tử 6x² + 3x chia cho 3x được mấy?', 'The bottom lost a factor 3 and x. What is (6x² + 3x) : 3x?'),
+              { text: q('(2x + 1)/(9x)', '(2x + 1)/(9x)'), feedback: q('Tử đã chia cho 3x nhưng mẫu chưa chia.', 'The top was divided by 3x but the bottom was not.'), gate: {
+                prompt: q('Tử đã chia 3x thành 2x + 1. Mẫu 9x cũng chia cho 3x thì còn gì?', 'The top was divided by 3x into 2x + 1. Divide the bottom 9x by 3x too: what is left?'),
                 options: [
-                  { text: q('2x + 1', '2x + 1'), correct: true },
-                  { text: q('6x + 3', '6x + 3') },
-                  { text: q('2x − 1', '2x − 1') }
+                  { text: q('3', '3'), correct: true },
+                  { text: q('9x', '9x') },
+                  { text: q('3x', '3x') }
                 ] } },
               { text: q('2x/3', '2x/3'), feedback: q('Quên hạng tử 3x: tử còn 2x + 1 sau khi cắt.', 'The term 3x was dropped: after crossing, the top is 2x + 1.') }
             ],

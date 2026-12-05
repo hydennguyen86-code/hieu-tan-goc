@@ -323,7 +323,7 @@
 
   KL.registerLesson({
     id: 'm8-factoring',
-    version: 1,
+    version: 2,
     minutes: 34,
     owner: 'Qoder-dot11',
     title: { vi: 'Phân tích đa thức thành nhân tử', en: 'Factoring a polynomial into factors' },
@@ -448,11 +448,11 @@
                 feedback: { vi: 'Hai vế bằng nhau thật, nhưng đây là khai triển vì vế phải mới là tổng.', en: 'The sides are equal, but this is expanding: the sum is on the right now.' } },
               { text: { vi: 'x² + 3 = x' + DOT + 'x + 3', en: 'x² + 3 = x' + DOT + 'x + 3' },
                 gate: {
-                  prompt: { vi: 'Vì sao x' + DOT + 'x + 3 vẫn chưa phải là một tích?', en: 'Why is x' + DOT + 'x + 3 still not a product?' },
+                  prompt: { vi: 'Trong x' + DOT + 'x + 3, phép tính làm cuối cùng là gì?', en: 'In x' + DOT + 'x + 3, which operation is done last?' },
                   options: [
-                    { text: { vi: 'Vì còn dấu cộng nằm ngoài tích, biểu thức vẫn là một tổng', en: 'A plus sign is still outside, so it stays a sum' }, correct: true },
-                    { text: { vi: 'Vì x' + DOT + 'x không bằng x²', en: 'Because x' + DOT + 'x is not x²' } },
-                    { text: { vi: 'Vì 3 không phải là một đa thức', en: 'Because 3 is not a polynomial' } }
+                    { text: { vi: 'Phép cộng, nên nó là một tổng', en: 'Addition, so it is a sum' }, correct: true },
+                    { text: { vi: 'Phép nhân x' + DOT + 'x, nên nó là một tích', en: 'The multiplication x' + DOT + 'x, so it is a product' } },
+                    { text: { vi: 'Phép cộng, nhưng có x' + DOT + 'x nên vẫn là tích', en: 'Addition, but it contains x' + DOT + 'x, so it is a product' } }
                   ]
                 },
                 feedback: { vi: 'Dấu cộng cuối cùng đứng ngoài nên vế phải chưa phải là tích.', en: 'The last plus sits outside, so the right side is not a product.' } },
@@ -582,11 +582,11 @@
                 feedback: { vi: '4(' + MI + 'x ' + MI + ' 2) = ' + MI + '4(x + 2), nên nhân tử thứ hai là 3x ' + MI + ' 4.', en: '4(' + MI + 'x ' + MI + ' 2) = ' + MI + '4(x + 2), so the other factor is 3x ' + MI + ' 4.' } },
               { text: { vi: 'Không sai, hai ngoặc sau giống nhau rồi', en: 'Nothing wrong, the two brackets already match' },
                 gate: {
-                  prompt: { vi: 'Hai ngoặc (x + 2) và (' + MI + 'x ' + MI + ' 2) có bằng nhau không?', en: 'Are (x + 2) and (' + MI + 'x ' + MI + ' 2) equal?' },
+                  prompt: { vi: 'Muốn hai ngoặc trùng nhau, viết 4(' + MI + 'x ' + MI + ' 2) thành gì?', en: 'To make the brackets match, how do you rewrite 4(' + MI + 'x ' + MI + ' 2)?' },
                   options: [
-                    { text: { vi: 'Không, chúng đối nhau vì (' + MI + 'x ' + MI + ' 2) = ' + MI + '(x + 2)', en: 'No, they are opposites since (' + MI + 'x ' + MI + ' 2) = ' + MI + '(x + 2)' }, correct: true },
-                    { text: { vi: 'Có, vì đều có x và số 2', en: 'Yes, both contain x and the number 2' } },
-                    { text: { vi: 'Không, vì ' + MI + 'x ' + MI + ' 2 luôn âm', en: 'No, because ' + MI + 'x ' + MI + ' 2 is always negative' } }
+                    { text: { vi: MI + '4(x + 2)', en: MI + '4(x + 2)' }, correct: true },
+                    { text: { vi: '4(x + 2)', en: '4(x + 2)' } },
+                    { text: { vi: MI + '4(x ' + MI + ' 2)', en: MI + '4(x ' + MI + ' 2)' } }
                   ]
                 },
                 feedback: { vi: 'Hai ngoặc chỉ đối nhau, chưa trùng nhau nên chưa đặt chung được.', en: 'The brackets are opposites, not the same, so they cannot be shared yet.' } },
@@ -784,11 +784,11 @@
                 feedback: { vi: 'Cả hai hạng tử đều chứa nguyên ngoặc (x ' + MI + ' y).', en: 'Both terms contain the whole bracket (x ' + MI + ' y).' } },
               { text: { vi: '4 ' + MI + ' 3x', en: '4 ' + MI + ' 3x' },
                 gate: {
-                  prompt: { vi: '4 ' + MI + ' 3x là gì trong phép phân tích này?', en: 'What is 4 ' + MI + ' 3x in this factoring?' },
+                  prompt: { vi: 'Hạng tử 4(x ' + MI + ' y) có chứa nhân tử 4 ' + MI + ' 3x không?', en: 'Does the term 4(x ' + MI + ' y) contain the factor 4 ' + MI + ' 3x?' },
                   options: [
-                    { text: { vi: 'Là ngoặc còn lại sau khi rút (x ' + MI + ' y)', en: 'It is the bracket left after (x ' + MI + ' y) comes out' }, correct: true },
-                    { text: { vi: 'Là nhân tử chung của hai hạng tử', en: 'It is the common factor of the two terms' } },
-                    { text: { vi: 'Là đa thức ban đầu', en: 'It is the original polynomial' } }
+                    { text: { vi: 'Không, nên 4 ' + MI + ' 3x không là nhân tử chung', en: 'No, so 4 ' + MI + ' 3x is not a common factor' }, correct: true },
+                    { text: { vi: 'Có, vì số 4 có trong 4 ' + MI + ' 3x', en: 'Yes, since the 4 appears in 4 ' + MI + ' 3x' } },
+                    { text: { vi: 'Không, nhưng 4 ' + MI + ' 3x vẫn là nhân tử chung vì đứng ngoài ngoặc', en: 'No, but 4 ' + MI + ' 3x is still the common factor since it sits outside the bracket' } }
                   ]
                 },
                 feedback: { vi: 'Đó là phần còn lại, không phải phần chung của hai hạng tử.', en: 'That is what is left over, not what the terms share.' } },
@@ -942,11 +942,11 @@
                 feedback: { vi: 'Tại t = 4, h = 20' + DOT + '4 = 80 m, bóng ở trên cao chứ chưa rơi.', en: 'At t = 4, h = 20' + DOT + '4 = 80 m, so the ball is still up in the air.' } },
               { text: { vi: 'Còn, vì 20t là tích nên có thừa số bằng 0', en: 'Yes, because 20t is a product and one factor can be zero' },
                 gate: {
-                  prompt: { vi: 'Tích 20t bằng 0 tại mấy giá trị của t?', en: 'For how many values of t is the product 20t zero?' },
+                  prompt: { vi: '20t = 0 chỉ tại t = 0. Thời điểm t = 0 là lúc nào?', en: '20t = 0 only at t = 0. What moment is t = 0?' },
                   options: [
-                    { text: { vi: 'Một giá trị, t = 0, vì 20 không bao giờ bằng 0', en: 'One, t = 0, because 20 is never zero' }, correct: true },
-                    { text: { vi: 'Hai giá trị, t = 0 và t = 20', en: 'Two, t = 0 and t = 20' } },
-                    { text: { vi: 'Mọi giá trị, vì t là biến', en: 'Every value, since t is the variable' } }
+                    { text: { vi: 'Lúc vừa ném bóng lên', en: 'The moment the ball is thrown' }, correct: true },
+                    { text: { vi: 'Lúc bóng rơi chạm đất', en: 'The moment the ball lands' } },
+                    { text: { vi: 'Lúc bóng lên cao nhất', en: 'The moment the ball is highest' } }
                   ]
                 },
                 feedback: { vi: '20t = 0 chỉ khi t = 0, vì thừa số 20 không bao giờ bằng 0.', en: '20t = 0 only when t = 0, because the factor 20 is never zero.' } },

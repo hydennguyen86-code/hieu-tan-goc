@@ -482,8 +482,10 @@ test('angle-sign: α của a = 2 và a = −2, và biến thể chọn đường
   assert.ok(Q['angle-sign'].variants[1].options.find((o) => o.correct).text.vi.includes('90'));
 });
 test('predict-flatten: a tiến về 0 thì đường nằm ngang', () => {
-  [3, 1.5, 0.5, 0.1, 0].forEach((a0) => assert.ok(m.angleOf(a0) < 90, 'a = ' + a0 + ' still climbs'));
-  assert.equal(m.angleRound(0), 0);
+  [3, 1.5, 0.5, 0.1].forEach((a0) => assert.ok(m.angleOf(a0) > 0 && m.angleOf(a0) < 90, 'a = ' + a0 + ' still climbs'));
+  assert.equal(m.angleOf(0), null, 'SGK: α is defined only for a ≠ 0, so a flat line has no α (never "α = 0°")');
+  assert.equal(m.angleRound(0), null);
+  assert.deepEqual(JSON.parse(JSON.stringify(m.angleStr('α', 0))), { vi: 'α: không có', en: 'α: none' });
   assert.equal(m.angleKind(m.frac(0, 1)), 'flat');
 });
 test('pairs-classify: sáu cặp được phân loại lại độc lập đều khớp', () => {
@@ -644,6 +646,7 @@ test('slope-lab: đủ ba trạng thái dốc xuống, nằm ngang, dốc đứn
   for (let i = 0; i < 3; i++) b.key('ArrowDown');                // B(1;-1) cùng độ cao với A(-3;-1)
   assert.equal(valuesOf(host)[0], 'lên 0 · sang 4');
   assert.equal(valuesOf(host)[1], 'a = 0');
+  assert.equal(valuesOf(host)[2], 'α: không có', 'a flat line shows no angle α, never α = 0°');
   assert.ok(done.includes('flat'), 'flat task ticked');
   assert.ok(langText(byRole(host, 'msg'), 'vi').includes('nằm ngang'));
   b.key('ArrowDown');                                            // B(1;-2): xuống 1 trên 4 ngang
@@ -732,4 +735,16 @@ test('cả hai widget được dùng trong bài, một để khám phá một đ
   assert.equal(steps.explore.widget, LESSON + '/slope-lab');
   assert.ok(steps.why.blocks.some((b) => b.type === 'widget' && b.widget === LESSON + '/line-compare'), 'line-compare sits in the why step');
   assert.equal(steps.explore.tasks.length, 4);
+});
+test('parallel-m: song song cần a bằng nhau, b khác nhau, và a ≠ 0 (SGK tr. 53)', () => {
+  const q = Q['parallel-m'];
+  const ok = [];
+  for (let mm = -5; mm <= 5; mm++) {
+    const a1 = mm - 1, a2 = mm * mm - 1;
+    if (a1 === a2 && a1 !== 0 && 3 !== -2) ok.push(mm);
+  }
+  assert.deepEqual(ok, [0], 'only m = 0 gives two parallel linear functions');
+  assert.equal(q.options.find((o) => o.correct).text.vi, 'm = ' + ok[0]);
+  const trap = q.options.find((o) => o.gate);
+  assert.ok(trap && /m = 1/.test(trap.text.vi), 'the gate sits on the option that forgets a ≠ 0');
 });

@@ -65,14 +65,20 @@
     if (dy === 0) return { kind: 'flat', run: dx, rise: 0, a: { n: 0, d: 1 } };
     return { kind: 'ok', run: dx, rise: dy, a: frac(dy, dx) };
   }
-  /** Góc α tạo bởi đường thẳng có hệ số góc a và trục Ox: 0° ≤ α < 180° (tan α = a). */
+  /** Góc α tạo bởi đường thẳng y = ax + b (a ≠ 0) và trục Ox: 0° < α < 180° (tan α = a).
+   *  SGK chỉ định nghĩa α khi a ≠ 0, nên đường nằm ngang (a = 0) trả null: không có góc α. */
   function angleOf(a) {
     var v = value(a);
-    if (v === 0) return 0;
+    if (v === 0) return null;
     var d = Math.atan(v) * 180 / Math.PI;
     return d < 0 ? 180 + d : d;
   }
-  function angleRound(a) { return Math.round(angleOf(a)); }
+  function angleRound(a) { var d = angleOf(a); return d === null ? null : Math.round(d); }
+  /** chữ hiện trong ô số: "α = 63°", hoặc "α: không có" khi a = 0 */
+  function angleStr(name, a) {
+    var d = angleRound(a);
+    return d === null ? { vi: name + ': không có', en: name + ': none' } : { vi: name + ' = ' + d + '°', en: name + ' = ' + d + '°' };
+  }
   /** 'acute' (α nhọn, a > 0) · 'obtuse' (α tù, a < 0) · 'flat' (đường nằm ngang) */
   function angleKind(a) { var v = value(a); return v > 0 ? 'acute' : v < 0 ? 'obtuse' : 'flat'; }
   /** Vị trí tương đối của hai đường y = ax + b và y = cx + d: 'parallel' | 'same' | 'cut'. */
@@ -244,7 +250,7 @@
     LAB: LAB, CMP: CMP, INK: INK, BLUE: BLUE, ORANGE: ORANGE, PURPLE: PURPLE, RED: RED, GREEN: GREEN, MUTED: MUTED,
     gcd: gcd, frac: frac, value: value, num: num, fracStr: fracStr, toFrac: toFrac,
     slopeOf: slopeOf, lineOf: lineOf, slopeFromTable: slopeFromTable,
-    angleOf: angleOf, angleRound: angleRound, angleKind: angleKind,
+    angleOf: angleOf, angleRound: angleRound, angleStr: angleStr, angleKind: angleKind,
     positionOf: positionOf, intersection: intersection, eqStr: eqStr,
     view: view, F: F, linePts: linePts, svgGrid: svgGrid, svgLine: svgLine, svgSeg: svgSeg,
     svgDot: svgDot, svgSlope: svgSlope, svgAngle: svgAngle, panel: panel, svgTable: svgTable
@@ -299,7 +305,7 @@
       } else {
         out.appendChild(bi({ vi: 'lên ' + num(sp.rise) + ' · sang ' + sp.run, en: 'rise ' + num(sp.rise) + ' · run ' + sp.run }, 'span', 'wk-value'));
         out.appendChild(bi({ vi: 'a = ' + fracStr(sp.a), en: 'a = ' + fracStr(sp.a) }, 'span', 'wk-value'));
-        out.appendChild(bi({ vi: 'α = ' + model.angleRound(sp.a) + '°', en: 'α = ' + model.angleRound(sp.a) + '°' }, 'span', 'wk-value'));
+        out.appendChild(bi(angleStr('α', sp.a), 'span', 'wk-value'));
         out.appendChild(bi({ vi: eqStr(ln), en: eqStr(ln) }, 'span', 'wk-value'));
       }
       var a = sp.a ? value(sp.a) : null;
@@ -310,7 +316,7 @@
           ? { vi: 'Đường đi lên từ trái sang phải: a dương, góc α nhỏ hơn 90°.', en: 'The line climbs from left to right: a is positive and α is below 90°.' }
           : a < 0
             ? { vi: 'Đường đi xuống từ trái sang phải: a âm, góc α lớn hơn 90°.', en: 'The line falls from left to right: a is negative and α is above 90°.' }
-            : { vi: 'Hai điểm cao bằng nhau: đường nằm ngang, a = 0 và không tạo góc với trục Ox.', en: 'Both points sit at the same height: a flat line, a = 0, no angle with the x-axis.' }));
+            : { vi: 'Hai điểm cao bằng nhau: đường nằm ngang, a = 0. Góc α chỉ có khi a ≠ 0, nên ở đây không có α.', en: 'Both points sit at the same height: a flat line, a = 0. The angle α exists only when a ≠ 0, so there is none here.' }));
       if (a !== null) {
         if (a < 0) tickTask('down');
         if (a === 0) tickTask('flat');
@@ -369,8 +375,8 @@
       svg.innerHTML = s;
       KL.ui.clear(out);
       [eqStr(l1), eqStr(l2)].forEach(function (e, i) { out.appendChild(bi({ vi: e, en: e }, 'span', 'wk-value')); });
-      out.appendChild(bi({ vi: 'α = ' + model.angleRound(l1.a) + '°', en: 'α = ' + model.angleRound(l1.a) + '°' }, 'span', 'wk-value'));
-      out.appendChild(bi({ vi: 'β = ' + model.angleRound(l2.a) + '°', en: 'β = ' + model.angleRound(l2.a) + '°' }, 'span', 'wk-value'));
+      out.appendChild(bi(angleStr('α', l1.a), 'span', 'wk-value'));
+      out.appendChild(bi(angleStr('β', l2.a), 'span', 'wk-value'));
       KL.ui.clear(msg);
       var r2 = kind === 'cut' ? model.intersection(l1, l2) : null;
       msg.appendChild(bi(kind === 'parallel'

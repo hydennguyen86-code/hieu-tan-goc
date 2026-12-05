@@ -68,7 +68,7 @@ test('loads with no warnings and passes the schema validator', () => {
 test('metadata matches the manifest row', () => {
   const node = KL.nodes['m8-fractions-alg'];
   assert.equal(L.id, 'm8-fractions-alg');
-  assert.equal(L.version, 1);
+  assert.equal(L.version, 2);   // v2: gate review (a-reduce feedback/gate, p-error gate on 2/x)
   assert.equal(node.grade, 8);
   assert.equal(node.owner, 'Qoder-dot11');
   assert.ok(node.title.vi.includes('Phân thức') && node.title.en.length > 4);
@@ -349,6 +349,9 @@ test('the gate probes compute exactly what their options claim', () => {
   assert.equal(Math.pow(1, 2) - 1, 0);
   assert.equal(2 * 3 + 1, 7);                               // c-value: the tempting numerator
   assert.equal(3 - 3, 0);
+  assert.equal(2 / 6, 1 / 3, 'p-error gate: 2/x at x = 6 is 1/3');
+  assert.notEqual(1 / 3, 1.25, 'and that differs from (6 + 4)/(6 + 2) = 5/4');
+  assert.equal((9 * 1) / 3, 3, 'a-reduce gate: 9x divided by 3x leaves 3');
   assert.equal((6 * 9 + 3 * 3) / (9 * 3), (2 * 3 + 1) / 3, 'a-reduce keeps the value at x = 3');
   assert.equal((6 * 4 + 3 * 2) / (9 * 2), (2 * 2 + 1) / 3, 'and at x = 2');
 });

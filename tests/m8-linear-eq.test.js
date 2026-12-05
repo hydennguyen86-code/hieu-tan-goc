@@ -94,7 +94,7 @@ test('loads with no warnings and passes the schema validator', () => {
 test('metadata matches the manifest row for Bài 25', () => {
   const node = KL.nodes['m8-linear-eq'];
   assert.equal(L.id, 'm8-linear-eq');
-  assert.equal(L.version, 1);
+  assert.equal(L.version, 2);   // v2: c-transpose and p-error gates now test the error
   assert.equal(node.grade, 8);
   assert.equal(node.subject, 'math');
   assert.equal(node.owner, 'Qoder-dot11');
@@ -235,6 +235,14 @@ test('at least three questions carry variants and every variant is a full, singl
   });
 });
 
+/** what makes two gate options "the same": a leading number ("6, khác 12 …"), a whole equation in x
+ *  ("x + 2 = 5" vs "x + 8 = 5" differ), otherwise the numeric value ("x = 9/5" equals "x = 1,8") */
+function gateKey(s) {
+  const lead = /^\s*([−-]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?/.exec(s);
+  if (lead) { const v = +lead[1].replace('−', '-').replace(',', '.'); return lead[2] ? v / +lead[2] : v; }
+  if (s.includes('=') && /[a-z]\s*[+−-]/i.test(s.split('=')[0])) return s.replace(/\s+/g, ' ').trim();
+  return gateVal(s);
+}
 /** numeric value of a gate option such as "x = 9/5", "x + 8 = 5" or "14 triệu" */
 function gateVal(s) {
   const tail = s.includes('=') ? s.split('=').pop() : s;
@@ -255,7 +263,7 @@ test('authored gates sit on wrong options, have one correct answer and pairwise 
     assert.ok(g.options.length >= 2 && g.options.length <= 4, q.id + ' gate options ' + g.options.length);
     assert.equal(g.options.filter((x) => x.correct).length, 1, q.id + ' gate needs exactly one correct');
     g.options.forEach((x) => assert.ok(x.text.vi && x.text.en, q.id + ' gate option bilingual'));
-    const vals = g.options.map((x) => gateVal(x.text.vi));
+    const vals = g.options.map((x) => gateKey(x.text.vi));
     assert.equal(vals.filter((v, k) => vals.indexOf(v) !== k).length, 0,
       q.id + ' gate options repeat a value: ' + g.options.map((x) => x.text.vi).join(' / '));
   });
@@ -455,7 +463,7 @@ test('p-sol: at x = −1 the sides are −3 and −7, and gathering gives x = �
   assert.equal(5 - 3, 2); assert.equal(2 + 4, 6);
 });
 
-test('p-error: dropping the term 8 really lands on x = −3, the true root is 3, the gate asks x + 8 = 5', () => {
+test('p-error: dropping the term 8 really lands on x = −3, the true root is 3, the gate asks for x + 2 = 5', () => {
   sol('4x + 8 = 20', 3);
   assert.equal(4 * 3 + 8, 20);
   assert.equal(4 * -3 + 8, -4);
@@ -467,6 +475,8 @@ test('p-error: dropping the term 8 really lands on x = −3, the true root is 3,
   const g = plain(q.options[1].gate);
   assert.equal(g.options.findIndex((o) => o.correct), 0);
   assert.equal(gateVal(g.options[0].text.vi), 5);
+  sol('x + 2 = 5', 3, 'dividing every term by 4 keeps the root 3');
+  sol('x + 8 = 5', -3, 'the skipped-8 line is a distractor');
   assert.equal(20, 20); assert.notEqual(20 / 4, 20);
   const v = plain(q.variants);
   assert.equal(v.length, 2);
@@ -546,7 +556,7 @@ test('p-connect: −2 · (−3) = +6 explains the sign, and the bracketed line s
   assert.match(q.options[2].text.vi, /chỉ nhân hạng tử đầu/, 'the trap is the one-term slip');
 });
 
-test('c-transpose: −3 crosses to +3 so x = 3, and the gate value 9/5 is what the wrong line gives', () => {
+test('c-transpose: −3 crosses to +3 so x = 3, and the gate checks the wrong root 9/5 back in 5x − 3', () => {
   sol('5x − 3 = 12', 3);
   assert.equal(5 * 3 - 3, 12);
   assert.equal(12 + 3, 15); assert.equal(15 / 5, 3);
@@ -555,10 +565,12 @@ test('c-transpose: −3 crosses to +3 so x = 3, and the gate value 9/5 is what t
   assert.match(q.options[0].text.vi, /12 \+ 3/);
   const g = plain(q.options[1].gate);
   sol('5x = 12 − 3', 9 / 5, 'the wrong line gives 9/5');
-  assert.equal(gateVal(g.options[0].text.vi), 9 / 5);
+  assert.ok(Math.abs(5 * (9 / 5) - 3 - 6) < 1e-12, 'x = 9/5 gives 5x − 3 = 6, not 12');
+  assert.equal(gateKey(g.options[0].text.vi), 6);
+  assert.equal(gateKey(g.options[1].text.vi), 12); assert.equal(gateKey(g.options[2].text.vi), 9);
   assert.equal(g.options.findIndex((o) => o.correct), 0);
   assert.equal(12 - 3, 9);
-  assert.notEqual(gateVal(g.options[2].text.vi), gateVal(g.options[1].text.vi), 'the third option is not a disguised copy');
+  assert.notEqual(gateKey(g.options[2].text.vi), gateKey(g.options[1].text.vi), 'the third option is not a disguised copy');
 });
 
 test('apply: 7% of 200 is 14 so the payout is 214; the rate as a decimal is 0,07', () => {

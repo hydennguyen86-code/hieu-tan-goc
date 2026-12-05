@@ -117,6 +117,8 @@ test('the answers are algebraically right and the distractors really differ', ()
   assert.ok(!same('(2x − 1)(x − 1)', '2x² − 3x − 1', [{ x: 7 }]));
   // Cụm 5: tính nhanh nhờ tính chất
   assert.ok(Math.abs(value('1/(1·2) + 1/(2·3) + 1/(3·4)', {}) - 0.75) < 1e-12, 'the telescoping sum is 3/4');
+  assert.ok(same('x/y · (x − 1)/(x + 1) · y/x', '(x − 1)/(x + 1)', [{ x: 7, y: 3 }, { x: 4, y: -5 }]), 'p-fast variant: x/y · y/x = 1 leaves (x − 1)/(x + 1)');
+  assert.ok(!same('x/y · (x − 1)/(x + 1) · y/x', '1', [{ x: 7, y: 3 }]), 'and the answer 1 is a real slip');
   assert.ok(same('(x² − 8x + 16)/(16 − x²) + (3x + 12)/(x + 4)', '(2x + 16)/(x + 4)', [{ x: 12 }, { x: 7 }]));
   assert.equal(Math.round(value('(2x + 16)/(x + 4)', { x: 12 }) * 100) / 100, 2.5);
   assert.equal(value('12/(8 + x) + 12/(8 − x)', { x: 4 }), 4, 'the river trip at x = 4 takes 4 hours');

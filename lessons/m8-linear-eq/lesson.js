@@ -261,7 +261,7 @@
 
   KL.registerLesson({
     id: 'm8-linear-eq',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Vì sao 3x − 9 = 0 cho x = 3? Con hiểu phương trình bậc nhất một ẩn, nghiệm là gì, hai quy tắc biến đổi và cách khử mẫu.',
       'Why does 3x − 9 = 0 give x = 3? Understand linear equations in one unknown, what a solution is, the two transformation rules and clearing denominators.'),
@@ -405,10 +405,10 @@
             options: [
               { text: q('5x = 12 + 3', '5x = 12 + 3'), correct: true, feedback: q('Đúng: −3 sang vế kia thành +3, nên 5x = 15 và x = 3.', 'Right: −3 becomes +3 across the equals sign, so 5x = 15 and x = 3.') },
               { text: q('5x = 12 − 3', '5x = 12 − 3'), feedback: q('Dấu − còn nguyên, tức là con quên đổi dấu khi chuyển vế.', 'The minus stayed put, so the sign was not changed when crossing.'),
-                gate: { prompt: q('Nếu viết 5x = 12 − 3 thì x bằng bao nhiêu?', 'If you write 5x = 12 − 3, what is x?'), options: [
-                  { text: q('x = 9/5', 'x = 9/5'), correct: true },
-                  { text: q('x = 3', 'x = 3') },
-                  { text: q('x = 5/9', 'x = 5/9') }
+                gate: { prompt: q('Từ 5x = 12 − 3 được x = 9/5. Thay x = 9/5 vào 5x − 3 thì được bao nhiêu?', '5x = 12 − 3 gives x = 9/5. Put x = 9/5 into 5x − 3: what do you get?'), options: [
+                  { text: q('6, khác 12 nên chuyển vế sai', '6, not 12, so the move was wrong'), correct: true },
+                  { text: q('12, nên x = 9/5 đúng', '12, so x = 9/5 is right') },
+                  { text: q('9, nên x = 9/5 đúng', '9, so x = 9/5 is right') }
                 ] } },
               { text: q('5x = −12 − 3', '5x = −12 − 3'), feedback: q('Chỉ hạng tử sang vế mới đổi dấu; 12 ở lại vế phải nên giữ nguyên.', 'Only the crossing term changes sign; 12 stays on the right as it is.') },
               { text: q('5x = 12 : 3', '5x = 12 : 3'), feedback: q('Dấu − trước 3 hoá thành +3, chứ không biến thành phép chia.', 'The minus in front of 3 turns into plus, not into a division.') }
@@ -500,10 +500,10 @@
             options: [
               { text: q('Chia mà bỏ sót hạng tử 8', 'Divided but skipped the term 8'), correct: true, feedback: q('Đúng rồi. Nhân ngược lại: 4 · 3 + 8 = 20, còn nghiệm −3 cho 4 · (−3) + 8 = −4. Phải chia cả 8 cho 4.', 'Right. Multiply back: 4 · 3 + 8 = 20, while x = −3 gives 4 · (−3) + 8 = −4. The 8 must be divided by 4 too.') },
               { text: q('Tính −3 đúng ra phải là 3', '−3 should have come out as 3'), feedback: q('5 − 8 = −3 là tính đúng. Sai nằm ở bước chia, không ở bước trừ.', '5 − 8 = −3 is a correct subtraction. The slip is in the division, not the subtraction.'),
-                gate: { prompt: q('Từ 4x : 4 + 8 = 20 : 4 thì x + 8 bằng bao nhiêu?', 'From 4x : 4 + 8 = 20 : 4, what does x + 8 equal?'), options: [
-                  { text: q('x + 8 = 5', 'x + 8 = 5'), correct: true },
-                  { text: q('x + 8 = 20', 'x + 8 = 20') },
-                  { text: q('x + 8 = 4', 'x + 8 = 4') }
+                gate: { prompt: q('Chia đúng cả hai vế cho 4 thì 4x + 8 = 20 thành gì?', 'Dividing both sides by 4 correctly, what does 4x + 8 = 20 become?'), options: [
+                  { text: q('x + 2 = 5', 'x + 2 = 5'), correct: true },
+                  { text: q('x + 8 = 5', 'x + 8 = 5') },
+                  { text: q('x + 8 = 20', 'x + 8 = 20') }
                 ] } },
               { text: q('Phải nhân hai vế với 4', 'Should multiply both sides by 4'), feedback: q('Nhân với 4 thì 8 thành 32, càng xa x hơn. Chia mới hạ được hệ số 4.', 'Times 4 turns 8 into 32 and moves further from x. Dividing removes the coefficient 4.') },
               { text: q('Kết luận đúng, không sai chỗ nào', 'The answer is fine, nothing wrong'), feedback: q('Thử lại x = −3: 4 · (−3) + 8 = −4 ≠ 20, nên nghiệm sai.', 'Check x = −3: 4 · (−3) + 8 = −4, not 20, so the value fails.') }

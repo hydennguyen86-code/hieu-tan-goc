@@ -52,7 +52,7 @@
 
   root.KL.registerLesson({
     id: 'm8-word-problems',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: {
       vi: 'Ba bước: chọn ẩn và đặt điều kiện, điền bảng để viết phương trình, giải rồi kiểm tra nghiệm. Con làm bài hai xe và bài tiền lãi.',
@@ -329,11 +329,11 @@
                   text: { vi: 'Vì x là số triệu đồng nên phải là số nguyên dương', en: 'Because x counts millions, so it must be a whole positive number' },
                   feedback: { vi: 'Tiền có thể là 350,5 triệu, không cần số nguyên. Cái cần chặn là phía trên.', en: 'Money can be 350.5 million, so wholeness is not the point. The upper bound is.' },
                   gate: {
-                    prompt: { vi: 'Điều kiện của ẩn đến từ đâu?', en: 'Where does the condition on the unknown come from?' },
+                    prompt: { vi: 'Số nào sau đây KHÔNG thể là x?', en: 'Which of these can NOT be x?' },
                     options: [
-                      { text: { vi: 'Từ một chỗ khác của đề bài', en: 'From another line of the problem' }, correct: true },
-                      { text: { vi: 'Từ quy ước mọi ẩn đều dương', en: 'From a rule that every unknown is positive' } },
-                      { text: { vi: 'Từ con số lãi suất 8%', en: 'From the 8% interest figure' } }
+                      { text: { vi: 'x = 520', en: 'x = 520' }, correct: true },
+                      { text: { vi: 'x = 350,5', en: 'x = 350.5' } },
+                      { text: { vi: 'x = 0', en: 'x = 0' } }
                     ]
                   }
                 },
@@ -372,11 +372,11 @@
                   text: { vi: 'Hàng ô tô ghi quãng đường là 60x', en: 'The car row gives the distance as 60x' },
                   feedback: { vi: 'Dòng đó đúng. Ô tô chạy x giờ với 60 km/h nên đi được 60x.', en: 'That row is right. The car runs x hours at 60 km/h, so it covers 60x.' },
                   gate: {
-                    prompt: { vi: 'Dòng đó đúng vì điều gì?', en: 'Why is that row correct?' },
+                    prompt: { vi: 'Ô tô chạy x giờ, xe máy đi trước 1 giờ. Thời gian xe máy chạy là gì?', en: 'The car runs x hours and the bike left 1 hour earlier. What is the bike time?' },
                     options: [
-                      { text: { vi: 'Vì ô tô chạy đúng x giờ', en: 'Because the car runs exactly x hours' }, correct: true },
-                      { text: { vi: 'Vì 60 lớn hơn 40', en: 'Because 60 is bigger than 40' } },
-                      { text: { vi: 'Vì quãng đường luôn bằng vận tốc', en: 'Because distance always equals speed' } }
+                      { text: { vi: 'x + 1, vì xe máy chạy lâu hơn', en: 'x + 1, since the bike runs longer' }, correct: true },
+                      { text: { vi: 'x − 1, vì xe máy đi trước', en: 'x − 1, since the bike left earlier' } },
+                      { text: { vi: 'x, vì hai xe gặp nhau cùng lúc', en: 'x, since they meet at the same moment' } }
                     ]
                   }
                 },
@@ -477,11 +477,11 @@
                 text: { vi: 'Cần ghi thêm điều kiện x là số nguyên', en: 'A condition that x must be a whole number' },
                 feedback: { vi: 'Tiền không cần nguyên. Điều kiện thiếu là x ≤ 500.', en: 'Money need not be whole. What is missing is x ≤ 500.' },
                 gate: {
-                  prompt: { vi: 'Số tiền có bắt buộc là số nguyên không?', en: 'Must an amount of money be a whole number?' },
+                  prompt: { vi: 'Nếu x = 600 thì khoản còn lại 500 − x bằng bao nhiêu?', en: 'If x = 600, what is the other part 500 − x?' },
                   options: [
-                    { text: { vi: 'Không, 350,5 triệu vẫn được', en: 'No, 350.5 million is fine' }, correct: true },
-                    { text: { vi: 'Có, vì tiền chỉ đếm theo triệu', en: 'Yes, money is counted only in millions' } },
-                    { text: { vi: 'Có, vì ẩn luôn là số nguyên', en: 'Yes, an unknown is always whole' } }
+                    { text: { vi: '−100 triệu, vô lí, nên cần x ≤ 500', en: '−100 million, impossible, so x ≤ 500 is needed' }, correct: true },
+                    { text: { vi: '100 triệu, vẫn được', en: '100 million, that is fine' } },
+                    { text: { vi: '−100 triệu, vẫn được vì x > 0', en: '−100 million, still fine since x > 0' } }
                   ]
                 }
               }
@@ -499,11 +499,11 @@
                 text: { vi: 'x + 20', en: 'x + 20' },
                 feedback: { vi: '20 ở đây là phút, còn x tính bằng giờ. Hai số khác đơn vị không cộng được.', en: 'The 20 is minutes while x is hours. Different units cannot be added.' },
                 gate: {
-                  prompt: { vi: 'Vì sao không cộng thẳng 20 vào x?', en: 'Why cannot 20 be added straight to x?' },
+                  prompt: { vi: '20 phút bằng bao nhiêu giờ?', en: '20 minutes is how many hours?' },
                   options: [
-                    { text: { vi: 'Vì x đang tính bằng giờ', en: 'Because x is measured in hours' }, correct: true },
-                    { text: { vi: 'Vì 20 phút lớn hơn 1 giờ', en: 'Because 20 minutes is more than an hour' } },
-                    { text: { vi: 'Vì x chưa có đơn vị', en: 'Because x has no unit yet' } }
+                    { text: { vi: '1/3 giờ', en: '1/3 hour' }, correct: true },
+                    { text: { vi: '0,2 giờ', en: '0.2 hour' } },
+                    { text: { vi: '1/20 giờ', en: '1/20 hour' } }
                   ]
                 }
               },
@@ -516,11 +516,11 @@
                 text: { vi: 'x − 1/3', en: 'x − 1/3' },
                 feedback: { vi: 'Đổi đơn vị đúng, nhưng ngược chiều: xe đi trước chạy lâu hơn.', en: 'The unit is right, the direction is not: the earlier vehicle runs longer.' },
                 gate: {
-                  prompt: { vi: 'Dấu trừ sai vì điều gì?', en: 'Why is the minus sign wrong?' },
+                  prompt: { vi: 'Ô tô chạy x giờ. Thời gian xe máy chạy so với ô tô thế nào?', en: 'The car runs x hours. How long does the bike run compared with the car?' },
                   options: [
-                    { text: { vi: 'Vì xe máy khởi hành trước', en: 'Because the bike started first' }, correct: true },
-                    { text: { vi: 'Vì 1/3 nhỏ hơn 1', en: 'Because 1/3 is less than 1' } },
-                    { text: { vi: 'Vì dấu trừ chỉ dùng cho số âm', en: 'Because minus is only for negatives' } }
+                    { text: { vi: 'Lâu hơn 1/3 giờ', en: '1/3 hour longer' }, correct: true },
+                    { text: { vi: 'Ít hơn 1/3 giờ', en: '1/3 hour less' } },
+                    { text: { vi: 'Bằng ô tô, vì hai xe gặp nhau', en: 'The same, since they meet' } }
                   ]
                 }
               }
@@ -615,11 +615,11 @@
                 text: { vi: '0,08x + 0,05 · 500 − x', en: '0.08x + 0.05 · 500 − x' },
                 feedback: { vi: 'Thiếu ngoặc: 0,05 phải nhân với cả hiệu 500 − x.', en: 'Brackets missing: 0.05 multiplies the whole difference 500 − x.' },
                 gate: {
-                  prompt: { vi: 'Lỗi này thuộc bước nào trong ba bước?', en: 'Which of the three steps is this error in?' },
+                  prompt: { vi: 'Sổ thứ hai có 500 − x triệu, lãi 5%. Tiền lãi của sổ này viết thế nào?', en: 'The second account holds 500 − x million at 5%. How is its interest written?' },
                   options: [
-                    { text: { vi: 'Bước 1, viết đại lượng theo ẩn', en: 'Step 1, writing quantities in x' }, correct: true },
-                    { text: { vi: 'Bước 2, giải phương trình', en: 'Step 2, solving the equation' } },
-                    { text: { vi: 'Bước 3, đối chiếu điều kiện', en: 'Step 3, checking the condition' } }
+                    { text: { vi: '0,05(500 − x)', en: '0.05(500 − x)' }, correct: true },
+                    { text: { vi: '0,05 · 500 − x', en: '0.05 · 500 − x' } },
+                    { text: { vi: '5(500 − x)', en: '5(500 − x)' } }
                   ]
                 }
               },
@@ -659,11 +659,11 @@
                 text: { vi: 'Quên đổi đơn vị: phải viết 2 giờ thành 120 phút trước khi cộng', en: 'Units were not converted: 2 hours must become 120 minutes first' },
                 feedback: { vi: 'Mọi đại lượng ở đây đã tính theo giờ nên không cần đổi. Lỗi nằm ở mốc giờ.', en: 'Everything here is already in hours, so no conversion is needed. The clock is the issue.' },
                 gate: {
-                  prompt: { vi: 'Bài này có cần đổi giờ ra phút không?', en: 'Does this problem need hours turned into minutes?' },
+                  prompt: { vi: 'Ô tô xuất phát lúc mấy giờ, và đuổi kịp lúc mấy giờ?', en: 'When does the car leave, and when does it catch up?' },
                   options: [
-                    { text: { vi: 'Không, hai đại lượng cùng đơn vị giờ', en: 'No, both quantities are already in hours' }, correct: true },
-                    { text: { vi: 'Có, vì vận tốc ghi theo phút', en: 'Yes, the speed is given per minute' } },
-                    { text: { vi: 'Có, vì 8 giờ phải viết là 480 phút', en: 'Yes, 8:00 has to be written as 480 minutes' } }
+                    { text: { vi: 'Đi lúc 7 giờ, kịp lúc 9 giờ', en: 'Leaves at 7:00, catches up at 9:00' }, correct: true },
+                    { text: { vi: 'Đi lúc 6 giờ, kịp lúc 8 giờ', en: 'Leaves at 6:00, catches up at 8:00' } },
+                    { text: { vi: 'Đi lúc 7 giờ, kịp lúc 8 giờ', en: 'Leaves at 7:00, catches up at 8:00' } }
                   ]
                 }
               },
@@ -739,11 +739,11 @@
                 text: { vi: 'Số km, vì phương trình không có phân số', en: 'Kilometres, since the equation then has no fraction' },
                 feedback: { vi: 'Có phân số thì nhân hai vế với 3 là hết. Bù lại phải tính thêm một bước để đổi ra giờ.', en: 'A fraction vanishes after multiplying both sides by 3. The cost is one extra step back to hours.' },
                 gate: {
-                  prompt: { vi: 'Gặp phân số trong phương trình thì làm gì?', en: 'What do you do when the equation has a fraction?' },
+                  prompt: { vi: 'Chọn x là số km xe máy đi thì phương trình còn phân số không?', en: 'With x as the kilometres the bike covers, does the equation still have fractions?' },
                   options: [
-                    { text: { vi: 'Nhân hai vế với mẫu số', en: 'Multiply both sides by the denominator' }, correct: true },
-                    { text: { vi: 'Bỏ mẫu số, chỉ giữ tử', en: 'Drop the denominator, keep the top' } },
-                    { text: { vi: 'Đổi hết ra số thập phân', en: 'Convert everything to decimals' } }
+                    { text: { vi: 'Còn, ví dụ x/40 là thời gian xe máy', en: 'Yes, for example x/40 is the bike time' }, correct: true },
+                    { text: { vi: 'Không còn, chỉ có số nguyên', en: 'No, only whole numbers are left' } },
+                    { text: { vi: 'Không còn, vì số km luôn là số nguyên', en: 'No, since kilometres are always whole' } }
                   ]
                 }
               }
@@ -766,11 +766,11 @@
                 text: { vi: 'Nhận vì 620 là số dương và lớn hơn 0', en: 'Accept it, since 620 is positive' },
                 feedback: { vi: 'Dương mới là chặn dưới. Chặn trên 500 mới quyết định.', en: 'Being positive only clears the lower bound. The upper bound of 500 decides.' },
                 gate: {
-                  prompt: { vi: 'Số dương đã đủ để nhận một nghiệm chưa?', en: 'Is being positive enough to accept a root?' },
+                  prompt: { vi: 'Với x = 620, khoản còn lại 500 − x bằng bao nhiêu?', en: 'With x = 620, what is the other part 500 − x?' },
                   options: [
-                    { text: { vi: 'Chưa, còn phải thoả điều kiện', en: 'No, the condition must hold too' }, correct: true },
-                    { text: { vi: 'Đã đủ, mọi số dương đều nhận', en: 'Enough, every positive number is accepted' } },
-                    { text: { vi: 'Đã đủ, vì đề không ghi gì thêm', en: 'Enough, since the problem says nothing else' } }
+                    { text: { vi: '−120 triệu, vô lí nên loại', en: '−120 million, impossible, so reject' }, correct: true },
+                    { text: { vi: '120 triệu, vẫn nhận', en: '120 million, so accept' } },
+                    { text: { vi: '−120 triệu, vẫn nhận vì x dương', en: '−120 million, still accept since x is positive' } }
                   ]
                 }
               },
@@ -791,11 +791,11 @@
               { text: { vi: '20 triệu', en: '20 million' }, feedback: { vi: 'Đúng. Kiểm tra: 12 · 20 + 2,5 · 20 = 240 + 50 = 290.', en: 'Right. Check: 12 · 20 + 2.5 · 20 = 240 + 50 = 290.' }, correct: true },
               { text: { vi: '24,2 triệu', en: '24.2 million' }, feedback: { vi: '24,2 là 290 : 12, tức là bỏ hẳn khoản thưởng Tết.', en: '24.2 comes from 290 : 12, which drops the bonus entirely.' },
                 gate: {
-                  prompt: { vi: 'Vì sao không chia 290 cho 12?', en: 'Why not divide 290 by 12?' },
+                  prompt: { vi: '290 triệu ứng với bao nhiêu tháng lương?', en: '290 million is how many months of pay?' },
                   options: [
-                    { text: { vi: 'Vì 290 gồm cả tiền thưởng', en: 'Because 290 includes the bonus' }, correct: true },
-                    { text: { vi: 'Vì một năm có hơn 12 tháng', en: 'Because a year has more than 12 months' } },
-                    { text: { vi: 'Vì lương tháng phải là số tròn', en: 'Because a monthly wage must be round' } }
+                    { text: { vi: '14,5 tháng (12 + 2,5)', en: '14.5 months (12 + 2.5)' }, correct: true },
+                    { text: { vi: '12 tháng', en: '12 months' } },
+                    { text: { vi: '2,5 tháng', en: '2.5 months' } }
                   ]
                 }
               },

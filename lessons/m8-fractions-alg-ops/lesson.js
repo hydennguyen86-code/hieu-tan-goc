@@ -4,7 +4,7 @@
  * Năm cụm kỹ năng kiểu IXL, mỗi câu có q.skills + notes ghi tên cụm:
  *   K1 Cộng, trừ hai phân thức cùng mẫu          | K2 Quy đồng rồi cộng, trừ        | K3 Dấu trừ và quy tắc dấu ngoặc
  *   K4 Nhân và chia hai phân thức                | K5 Tính nhanh nhờ tính chất
- * Cơ chế dùng sẵn: q.skills (mọi câu), q.variants (5 câu), o.gate tự soạn (4 câu), ctx.done trong widget khám phá.
+ * Cơ chế dùng sẵn: q.skills (mọi câu), q.variants (6 câu), o.gate tự soạn (4 câu), ctx.done trong widget khám phá.
  */
 (function (root) {
   'use strict';
@@ -207,7 +207,7 @@
 
   root.KL.registerLesson({
     id: 'm8-fractions-alg-ops',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: B('Bốn phép tính với phân thức: cùng mẫu thì cộng tử, khác mẫu thì quy đồng trước; nhân thì cắt, chia thì lật; bỏ ngoặc có dấu trừ thì đổi dấu.',
       'Four operations on algebraic fractions: add tops over a shared bottom, find a common bottom first, cancel before multiplying, flip to divide.'),
@@ -215,9 +215,9 @@
       { vi: 'mẫu thức chung', en: 'common denominator', note: B('Mẫu chia hết cho từng mẫu thức của hai phân thức.', 'A bottom divisible by each of the two denominators.') },
       { vi: 'nhân tử phụ', en: 'extra factor', note: B('Nhân tử phải nhân thêm vào cả tử lẫn mẫu khi quy đồng.', 'What a top and bottom must both be multiplied by.') },
       { vi: 'phân thức đối', en: 'opposite fraction', note: B('A/B và −A/B; tổng của chúng bằng 0.', 'A/B and −A/B; their sum is 0.') },
-      { vi: 'phân thức nghịch đảo', en: 'reciprocal fraction', note: B('Nghịch đảo của A/B là B/A, với A ≠ 0.', 'The reciprocal of A/B is B/A, with A ≠ 0.') },
+      { vi: 'phân thức nghịch đảo', en: 'reciprocal fraction', note: B('Nghịch đảo của A/B (A ≠ 0) là B/A, vì A/B · B/A = 1.', 'The reciprocal of A/B (A ≠ 0) is B/A, because A/B · B/A = 1.') },
       { vi: 'quy tắc dấu ngoặc', en: 'bracket rule', note: B('Trước ngoặc có dấu trừ thì đổi dấu mọi hạng tử trong ngoặc.', 'A minus before a bracket flips every term inside.') },
-      { vi: 'điều kiện xác định', en: 'defined condition', note: B('Giá trị của biến để mọi mẫu thức đều khác 0.', 'Values of the variable that keep every bottom nonzero.') },
+      { vi: 'điều kiện xác định', en: 'condition for the fraction to be defined', note: B('Giá trị của biến để mọi mẫu thức đều khác 0.', 'Values of the variable that keep every bottom nonzero.') },
       { vi: 'rút gọn phân thức', en: 'simplify a fraction', note: B('Chia cả tử lẫn mẫu cho cùng một nhân tử chung.', 'Divide top and bottom by the same common factor.') }
     ],
     videos: [
@@ -241,13 +241,13 @@
         options: [{ text: B('Đúng, P = 0', 'Right, P = 0') }, { text: B('Sai rồi, P = x/(x + 1)', 'Wrong, P = x/(x + 1)') },
           { text: B('Sai rồi, P = 1/(x − 1)', 'Wrong, P = 1/(x − 1)') }],
         answer: 0,
-        reveal: B('Trong ngoặc có 1/(x − 1) rồi trừ chính nó, hai phân thức ấy triệt tiêu, nên ngoặc vuông còn lại đúng bằng x/(x + 1). Lấy x/(x + 1) trừ đi chính nó thì được 0, với x ≠ 1 và x ≠ −1. Cả biểu thức dài đến thế mà giá trị không đổi dù con chọn x là số nào.',
-          'The bracket adds 1/(x − 1) and then subtracts it, so they cancel and the bracket is exactly x/(x + 1). A fraction minus itself is 0, for x ≠ 1 and x ≠ −1. The whole expression has the same value whatever x is.')
+        reveal: B('Trong ngoặc có 1/(x − 1) rồi trừ chính nó, hai phân thức ấy triệt tiêu, nên ngoặc vuông còn lại đúng bằng x/(x + 1). Lấy x/(x + 1) trừ đi chính nó thì được 0, với x ≠ 1 và x ≠ −1. Cả biểu thức dài đến thế mà giá trị luôn bằng 0, miễn là x ≠ 1 và x ≠ −1.',
+          'The bracket adds 1/(x − 1) and then subtracts it, so they cancel and the bracket is exactly x/(x + 1). A fraction minus itself is 0, for x ≠ 1 and x ≠ −1. The whole long expression is always 0, as long as x ≠ 1 and x ≠ −1.')
       },
       /* ---------- 2. KHÁM PHÁ ---------- */
       explore: {
         intro: B('Muốn cộng hai phân thức, con cần một mẫu chung. Con hãy ghép mẫu chung từ các nhân tử, rồi xem mỗi phân thức còn thiếu nhân tử nào.',
-          'To add two fractions con needs one common bottom. Build it from the factors, then see which factor each fraction is missing.'),
+          'To add two fractions, you need one common bottom. Build it from the factors, then see which factor each fraction is missing.'),
         widget: 'm8-fractions-alg-ops/mtc-board',
         tasks: [
           { id: 'build', text: B('Ghép mẫu chung gọn nhất cho Cặp 1.', 'Build the smallest common bottom for Pair 1.'), auto: true },
@@ -262,8 +262,8 @@
             { svg: c1a, alt: B('Ba thanh dài bằng nhau, mỗi thanh chia 7 ô: thanh thứ nhất tô 2 ô, thanh thứ hai tô 3 ô, thanh thứ ba tô 5 ô.',
                 'Three equal bars each split into 7 cells: 2 shaded, then 3 shaded, giving 5 shaded.'),
               text: B('Hai thanh cùng chia 7 ô nên đếm được: 2 ô rồi thêm 3 ô là 5 ô.', 'Both bars are split into 7 cells, so counting works: 2 cells then 3 more make 5.') },
-            { svg: c1b, alt: B('Phân thức 2x/(x − 5) cộng phân thức 10 − 2x/(x − 5) bằng 10/(x − 5).',
-                'The fraction 2x/(x − 5) plus the fraction 10 − 2x/(x − 5) equals 10/(x − 5).'),
+            { svg: c1b, alt: B('Phân thức 2x/(x − 5) cộng phân thức (10 − 2x)/(x − 5) bằng 10/(x − 5).',
+                'The fraction 2x/(x − 5) plus the fraction (10 − 2x)/(x − 5) equals 10/(x − 5).'),
               text: B('Với phân thức cũng vậy: cộng hai tử, giữ nguyên mẫu vì mẫu chỉ cỡ ô.', 'Fractions behave the same way: add the tops and keep the bottom, which only fixes the cell size.') },
             { svg: c1c, alt: B('Phân thức 4x + 8 trên x + 2 viết thành 4(x + 2) trên x + 2 rồi cắt đi, còn 4.',
                 'The fraction 4x + 8 over x + 2 is written as 4(x + 2) over x + 2, then cancelled, leaving 4.'),
@@ -367,8 +367,8 @@
               { text: B('Cả hai phân thức đều bị lật ngược', 'Both fractions get flipped'),
                 feedback: B('Lật cả hai thì tích không đổi giá trị, tức là con đang làm phép nhân.', 'Flipping both keeps the product the same, so that is a multiplication.') }
             ],
-            explain: B('A/B : C/D = A/B · D/C, với C/D ≠ 0. Nghịch đảo của C/D là D/C.',
-              'A/B : C/D = A/B · D/C, with C/D ≠ 0. The reciprocal of C/D is D/C.') } },
+            explain: B('A/B : C/D = A/B · D/C, với C/D ≠ 0 (tức là C ≠ 0 và D ≠ 0). Nghịch đảo của C/D là D/C vì tích của chúng bằng 1.',
+              'A/B : C/D = A/B · D/C, with C/D ≠ 0 (so C ≠ 0 and D ≠ 0). D/C is the reciprocal of C/D because their product is 1.') } },
           { type: 'check', question: {
             id: 'check-fast', type: 'mcq', kind: 'predict', skills: ['reason', 'compute'],
             notes: notes('Cụm 5 · Tính nhanh nhờ tính chất · kiểm tra hiểu', 'Cluster 5 · quick working with properties · understanding check'),
@@ -421,14 +421,14 @@
             { text: B('10/(x − 5)', '10/(x − 5)'), correct: true,
               feedback: B('Tử cộng tử: 2x + 10 − 2x = 10, mẫu giữ nguyên x − 5.', 'Tops add: 2x + 10 − 2x = 10, the bottom stays x − 5.') },
             { text: B('10/(2x − 10)', '10/(2x − 10)'),
-              feedback: B('Con cộng cả hai mẫu: (x − 5) + (x − 5) = 2x − 10. Mẫu là cỡ ô, không đổi.', 'Con added the bottoms as well: (x − 5) + (x − 5) = 2x − 10. The bottom is the cell size.'),
+              feedback: B('Con cộng cả hai mẫu: (x − 5) + (x − 5) = 2x − 10. Mẫu là cỡ ô, không đổi.', 'You added the bottoms as well: (x − 5) + (x − 5) = 2x − 10. The bottom is the cell size.'),
               gate: { prompt: B('Mẫu của tổng này nên là gì?', 'What should the bottom of this sum be?'), options: [
                 { text: B('x − 5, vì hai phân thức đã cùng mẫu', 'x − 5, both fractions already share it'), correct: true },
                 { text: B('2x − 10, vì cộng hai mẫu lại', '2x − 10, adding the two bottoms'), feedback: B('Cộng mẫu làm cỡ ô thay đổi, tức là đổi luôn đơn vị đếm.', 'Adding bottoms changes the cell size, so the unit of counting changes.') },
                 { text: B('10, vì tử cộng ra 10', '10, since the tops add to 10'), feedback: B('10 là tử, không phải mẫu.', '10 is the top, not the bottom.') }
               ] } },
             { text: B('(4x − 10)/(x − 5)', '(4x − 10)/(x − 5)'),
-              feedback: B('Con lấy 2x − (10 − 2x). Dấu giữa hai phân thức là dấu cộng.', 'Con computed 2x − (10 − 2x). The sign between them is a plus.') },
+              feedback: B('Con lấy 2x − (10 − 2x). Dấu giữa hai phân thức là dấu cộng.', 'You computed 2x − (10 − 2x). The sign between them is a plus.') },
             { text: B('(12 − 2x)/(x − 5)', '(12 − 2x)/(x − 5)'),
               feedback: B('2x + 10 − 2x triệt tiêu 2x, không còn 12 − 2x đâu.', 'In 2x + 10 − 2x the 2x cancels, so 12 − 2x does not survive.') }
           ],
@@ -439,14 +439,14 @@
               options: [
                 { text: B('(2x − 5)/(2x + 1)', '(2x − 5)/(2x + 1)'), correct: true, feedback: B('3 − 8 = −5, x + x = 2x.', '3 − 8 = −5 and x + x = 2x.') },
                 { text: B('(2x − 5)/(4x + 2)', '(2x − 5)/(4x + 2)'), feedback: B('Mẫu không cộng; 2(2x + 1) làm đáp số nhỏ đi.', 'Bottoms do not add; 2(2x + 1) shrinks the answer.') },
-                { text: B('−5/(2x + 1)', '−5/(2x + 1)'), feedback: B('Con bỏ quên x + x ở tử.', 'Con dropped x + x from the top.') }
+                { text: B('−5/(2x + 1)', '−5/(2x + 1)'), feedback: B('Con bỏ quên x + x ở tử.', 'You dropped x + x from the top.') }
               ],
               explain: B('Tử là (x + 3) + (x − 8) = 2x − 5, mẫu giữ nguyên 2x + 1.', 'The top is (x + 3) + (x − 8) = 2x − 5; the bottom stays 2x + 1.') },
             { prompt: B('Bảng ô tô màu 3/9 ô và 4/9 ô. Tổng số ô đã tô?', 'A table shows 3/9 cells shaded and 4/9 shaded. Total shaded?'),
               options: [
                 { text: B('7/9', '7/9'), correct: true, feedback: B('Cùng cỡ ô nên 3 + 4 = 7 ô chín.', 'Same cell size, so 3 + 4 = 7 cells of nine.') },
-                { text: B('7/18', '7/18'), feedback: B('Con cộng hai mẫu 9 + 9 = 18; cỡ ô không đổi.', 'Con added 9 + 9 = 18; the cell size does not change.') },
-                { text: B('12/9', '12/9'), feedback: B('Con nhân hai tử thay vì cộng.', 'Con multiplied the tops instead of adding.') }
+                { text: B('7/18', '7/18'), feedback: B('Con cộng hai mẫu 9 + 9 = 18; cỡ ô không đổi.', 'You added 9 + 9 = 18; the cell size does not change.') },
+                { text: B('12/9', '12/9'), feedback: B('Con nhân hai tử thay vì cộng.', 'You multiplied the tops instead of adding.') }
               ],
               explain: B('Bảng có chín ô bằng nhau: tô 3 ô rồi tô 4 ô, tất cả 7/9.', 'The table has nine equal cells: 3 shaded then 4 more, so 7/9.') },
             { prompt: B('Hoa viết (3x + 1)/(x − 2) − (x − 5)/(x − 2) = (3x + 1 − x − 5)/(x − 2). Hoa sai ở đâu?',
@@ -471,7 +471,7 @@
             { text: B('(x − 3)(x + 3)(x + 2)', '(x − 3)(x + 3)(x + 2)'), correct: true,
               feedback: B('x² − 9 = (x − 3)(x + 3) và x² + 5x + 6 = (x + 2)(x + 3); lấy mỗi nhân tử một lần.', 'x² − 9 = (x − 3)(x + 3) and x² + 5x + 6 = (x + 2)(x + 3); take each factor once.') },
             { text: B('(x − 3)(x + 3)(x + 2)(x + 3)', '(x − 3)(x + 3)(x + 2)(x + 3)'),
-              feedback: B('Con lấy (x + 3) hai lần. Nó chỉ xuất hiện nhiều nhất một lần ở mỗi mẫu.', 'Con took (x + 3) twice. It appears at most once in either bottom.') },
+              feedback: B('Con lấy (x + 3) hai lần. Nó chỉ xuất hiện nhiều nhất một lần ở mỗi mẫu.', 'You took (x + 3) twice. It appears at most once in either bottom.') },
             { text: B('(x − 3)(x + 2)', '(x − 3)(x + 2)'),
               feedback: B('Thiếu (x + 3), nên 1/(x² − 9) không đổi về mẫu này được.', 'It misses (x + 3), so 1/(x² − 9) cannot be rewritten over it.') },
             { text: B('(x + 3)', '(x + 3)'),
@@ -496,16 +496,16 @@
             { text: B('(5x + 2)/(x(x + 1))', '(5x + 2)/(x(x + 1))'), correct: true,
               feedback: B('Nhân tử phụ là (x + 1) và x: 2(x + 1) + 3x = 5x + 2.', 'Extra factors (x + 1) and x: 2(x + 1) + 3x = 5x + 2.') },
             { text: B('(3x + 2)/(x(x + 1))', '(3x + 2)/(x(x + 1))'),
-              feedback: B('Tử đầu phải là 2(x + 1) = 2x + 2; con quên nhân 2 với x.', 'The first top is 2(x + 1) = 2x + 2; con forgot to multiply by x.') },
+              feedback: B('Tử đầu phải là 2(x + 1) = 2x + 2; con quên nhân 2 với x.', 'The first top is 2(x + 1) = 2x + 2; you forgot to multiply 2 by x.') },
             { text: B('5/(2x + 1)', '5/(2x + 1)'),
-              feedback: B('Con cộng tử với tử và mẫu với mẫu. Mẫu phải nhân nhau.', 'Con added tops and bottoms together. The bottoms multiply here.'),
+              feedback: B('Con cộng tử với tử và mẫu với mẫu. Mẫu phải nhân nhau.', 'You added tops and bottoms together. The bottoms multiply here.'),
               gate: { prompt: B('Mẫu chung của hai phân thức này là gì?', 'What is the common bottom here?'), options: [
                 { text: B('x(x + 1), vì hai mẫu rời nhau', 'x(x + 1), since the two bottoms share nothing'), correct: true },
                 { text: B('2x + 1, vì cộng hai mẫu', '2x + 1, adding the bottoms'), feedback: B('Cộng mẫu làm thay đổi cỡ ô đang đếm.', 'Adding bottoms changes the cell size being counted.') },
                 { text: B('x + 1, vì mẫu nào to hơn thì lấy', 'x + 1, the bigger bottom wins'), feedback: B('Mẫu chung phải chia hết cho cả x lẫn x + 1.', 'A common bottom must divide by both x and x + 1.') }
               ] } },
             { text: B('(5x + 5)/(x(x + 1))', '(5x + 5)/(x(x + 1))'),
-              feedback: B('Con nhân cả 3 với (x + 1), nhưng 3/(x + 1) đã có mẫu ấy rồi.', 'Con multiplied the 3 by (x + 1) too, though that top already sits over x + 1.') }
+              feedback: B('Con nhân cả 3 với (x + 1), nhưng 3/(x + 1) đã có mẫu ấy rồi.', 'You multiplied the 3 by (x + 1) too, though that top already sits over x + 1.') }
           ],
           explain: B('Mẫu chung x(x + 1). Tử mới là 2(x + 1) + 3·x = 5x + 2, nên tổng là (5x + 2)/(x(x + 1)).',
             'Common bottom x(x + 1). The new top is 2(x + 1) + 3·x = 5x + 2, so the sum is (5x + 2)/(x(x + 1)).'),
@@ -513,7 +513,7 @@
             { prompt: B('Tính 1/(x + 2) − 1/x, với x ≠ 0 và x ≠ −2.', 'Work out 1/(x + 2) − 1/x, for x ≠ 0 and x ≠ −2.'),
               options: [
                 { text: B('−2/(x(x + 2))', '−2/(x(x + 2))'), correct: true, feedback: B('x − (x + 2) = −2.', 'x − (x + 2) = −2.') },
-                { text: B('2/(x(x + 2))', '2/(x(x + 2))'), feedback: B('Con lấy (x + 2) − x; tử phải là x − (x + 2).', 'Con did (x + 2) − x; the top must be x − (x + 2).') },
+                { text: B('2/(x(x + 2))', '2/(x(x + 2))'), feedback: B('Con lấy (x + 2) − x; tử phải là x − (x + 2).', 'You did (x + 2) − x; the top must be x − (x + 2).') },
                 { text: B('0', '0'), feedback: B('Tử khác 0 nên hiệu khác 0; hai mẫu chưa bằng nhau.', 'The tops differ, so the result is not 0; the bottoms differ too.') }
               ],
               explain: B('Tử là x − (x + 2) = −2 nên kết quả −2/(x(x + 2)).', 'The top is x − (x + 2) = −2, giving −2/(x(x + 2)).') },
@@ -551,14 +551,14 @@
             { text: B('4', '4'), correct: true,
               feedback: B('Tử thành 5x − 3x + 2x + 4 = 4x + 4 = 4(x + 1), cắt mẫu còn 4.', 'The top becomes 5x − 3x + 2x + 4 = 4x + 4 = 4(x + 1), which cancels to 4.') },
             { text: B('−4/(x + 1)', '−4/(x + 1)'),
-              feedback: B('Con bỏ ngoặc mà không đổi dấu: 5x − 3x − 2x − 4 = −4.', 'Con dropped the bracket without flipping signs: 5x − 3x − 2x − 4 = −4.'),
+              feedback: B('Con bỏ ngoặc mà không đổi dấu: 5x − 3x − 2x − 4 = −4.', 'You dropped the bracket without flipping signs: 5x − 3x − 2x − 4 = −4.'),
               gate: { prompt: B('Dấu trừ đứng trước ngoặc vuông làm gì với hạng tử cuối?', 'What does the minus before the square bracket do to the last term?'), options: [
                 { text: B('Đổi −(2x + 4) thành +(2x + 4)', 'It turns −(2x + 4) into +(2x + 4)'), correct: true },
                 { text: B('Giữ nguyên vì nó ở cuối ngoặc', 'Nothing, because it is last in the bracket'), feedback: B('Mọi hạng tử trong ngoặc đều đổi dấu.', 'Every term inside the bracket flips.') },
                 { text: B('Đổi dấu riêng hạng tử đầu tiên', 'Only the first term flips'), feedback: B('Chỉ đổi đầu tiên là sót hạng tử sau.', 'Flipping only the first leaves the rest wrong.') }
               ] } },
             { text: B('4/(x + 1)', '4/(x + 1)'),
-              feedback: B('Con đổi dấu một hạng tử, quên hạng tử kia: 5x − 3x − 2x + 4 = 4.', 'Con flipped one term and missed the other: 5x − 3x − 2x + 4 = 4.') },
+              feedback: B('Con đổi dấu một hạng tử, quên hạng tử kia: 5x − 3x − 2x + 4 = 4.', 'You flipped one term and missed the other: 5x − 3x − 2x + 4 = 4.') },
             { text: B('(4x + 4)/(x + 1)', '(4x + 4)/(x + 1)'),
               feedback: B('Đúng tử nhưng chưa rút gọn; 4x + 4 = 4(x + 1) thì cắt được mẫu.', 'Right top but not simplified: 4x + 4 = 4(x + 1) cancels the bottom.') }
           ],
@@ -569,7 +569,7 @@
               'Simplify P = 2/(3x + 1) + [4/(5x − 2) − (4/(5x − 2) + 2/(3x + 1))].'),
               options: [
                 { text: B('P = 0', 'P = 0'), correct: true, feedback: B('Mỗi mẫu xuất hiện một lần cộng, một lần trừ.', 'Each bottom is added once and subtracted once.') },
-                { text: B('4/(3x + 1)', '4/(3x + 1)'), feedback: B('Con quên đổi dấu trong ngoặc tròn nên 2/(3x + 1) không triệt tiêu.', 'Con left the round bracket signs alone, so 2/(3x + 1) never cancelled.') },
+                { text: B('4/(3x + 1)', '4/(3x + 1)'), feedback: B('Con quên đổi dấu trong ngoặc tròn nên 2/(3x + 1) không triệt tiêu.', 'You left the round bracket signs alone, so 2/(3x + 1) never cancelled.') },
                 { text: B('4/(5x − 2)', '4/(5x − 2)'), feedback: B('Nhóm 4/(5x − 2) có cả cộng lẫn trừ nên bằng 0.', 'The 4/(5x − 2) pair adds and subtracts, so it is 0.') }
               ],
               explain: B('Dấu trừ lật ngoặc tròn, mỗi phân thức có một lượt cộng và một lượt trừ nên P = 0.',
@@ -582,7 +582,7 @@
           options: [
             { text: B('Chưa lật phân thức sau dấu chia', 'The divisor was not turned over'), correct: true,
               feedback: B('Đúng. Phải nhân với (x − 1)/(x + 2), kết quả (x − 1)/3.', 'Right. Multiply by (x − 1)/(x + 2), giving (x − 1)/3.') },
-            { text: B('Quên rút gọn nhân tử x + 2 trước khi tính', 'Con cancelled x + 2 too late, before simplifying'),
+            { text: B('Quên rút gọn nhân tử x + 2 trước khi tính', 'Forgot to cancel the factor x + 2 before computing'),
               feedback: B('Cắt nhân tử chung thì vẫn đúng; lỗi nằm ở chỗ chưa lật phân thức chia.', 'Cancelling is fine; the slip is that the divisor was not flipped.') },
             { text: B('Phải lật phân thức trước dấu chia mới đúng', 'The fraction before the division sign is the one to flip'),
               feedback: B('Lật phân thức bị chia thì ra một tích khác hẳn.', 'Flipping the dividend gives a quite different product.') }
@@ -625,7 +625,18 @@
               feedback: B('Mẫu ở đây là 2, 6, 12 chứ không phải ba mẫu bằng nhau.', 'The bottoms are 2, 6, 12, not three equal ones.') }
           ],
           explain: B('Tổng = 1 − 1/2 + 1/2 − 1/3 + 1/3 − 1/4 = 1 − 1/4 = 3/4; tính chất kết hợp cho phép bỏ hết số hạng giữa.',
-            'The sum is 1 − 1/2 + 1/2 − 1/3 + 1/3 − 1/4 = 1 − 1/4 = 3/4; associativity drops all middle terms.') }
+            'The sum is 1 − 1/2 + 1/2 − 1/3 + 1/3 − 1/4 = 1 − 1/4 = 3/4; associativity drops all middle terms.'),
+          variants: [
+            { prompt: B('Dùng tính chất của phép nhân, tính nhanh x/y · (x − 1)/(x + 1) · y/x (với x ≠ 0, y ≠ 0, x ≠ −1).',
+                'Use the properties of multiplication to work out x/y · (x − 1)/(x + 1) · y/x quickly (for x ≠ 0, y ≠ 0, x ≠ −1).'),
+              options: [
+                { text: B('(x − 1)/(x + 1)', '(x − 1)/(x + 1)'), correct: true, feedback: B('Đổi chỗ để ghép x/y · y/x = 1 trước, còn lại (x − 1)/(x + 1).', 'Swap the order to pair x/y · y/x = 1 first; (x − 1)/(x + 1) is left.') },
+                { text: B('1', '1'), feedback: B('x/y · y/x = 1 đúng, nhưng còn thừa số (x − 1)/(x + 1). Nhân với 1 thì nó giữ nguyên.', 'x/y · y/x = 1 is right, but (x − 1)/(x + 1) is still there. Times 1 it stays the same.') },
+                { text: B('−1', '−1'), feedback: B('x − 1 và x + 1 không đối nhau, nên không cắt thành −1 được.', 'x − 1 and x + 1 are not opposites, so they do not cancel to −1.') }
+              ],
+              explain: B('Giao hoán rồi kết hợp: (x/y · y/x) · (x − 1)/(x + 1) = 1 · (x − 1)/(x + 1) = (x − 1)/(x + 1).',
+                'Commute, then group: (x/y · y/x) · (x − 1)/(x + 1) = 1 · (x − 1)/(x + 1) = (x − 1)/(x + 1).') }
+          ] }
       ] },
       /* ---------- 6. VẬN DỤNG ---------- */
       apply: {
@@ -635,8 +646,8 @@
           'Two water lanes: 12 km downstream at speed 8 + x, 12 km upstream at speed 8 − x.') },
         questions: [
           { id: 'a-boat', type: 'mcq', kind: 'real-world', skills: ['apply', 'reason'],
-            notes: notes('Cụm 2 · Quy đồng rồi cộng, trừ · bài toán dòng nước (SGK tr. 17 = PDF 18)',
-              'Cluster 2 · common bottom · river problem (SGK p. 17 = PDF 18)'),
+            notes: notes('Cụm 2 · Quy đồng rồi cộng, trừ · bài toán dòng nước (SGK tr. 19 = PDF 20)',
+              'Cluster 2 · common bottom · river problem (SGK p. 19 = PDF 20)'),
             prompt: B('Canô chạy 12 km xuôi dòng rồi 12 km ngược dòng về chỗ cũ. Vận tốc canô khi nước lặng là 8 km/h, vận tốc dòng nước là x km/h với 0 < x < 8. Phân thức nào là tổng thời gian?',
               'A boat runs 12 km downstream then 12 km back upstream. Its still-water speed is 8 km/h and the current is x km/h, with 0 < x < 8. Which expression gives the total time?'),
             options: [
@@ -645,7 +656,7 @@
               { text: B('12/(8 + x) + 12/(8 + x)', '12/(8 + x) + 12/(8 + x)'),
                 feedback: B('Ngược dòng thì nước cản lại nên vận tốc chỉ còn 8 − x.', 'Upstream the current slows the boat to 8 − x.') },
               { text: B('24/8', '24/8'),
-                feedback: B('Con gộp 24 km rồi chia cho 8 km/h; hai chặng có vận tốc khác nhau.', 'Con merged 24 km and divided by 8; the two legs have different speeds.') },
+                feedback: B('Con gộp 24 km rồi chia cho 8 km/h; hai chặng có vận tốc khác nhau.', 'You merged 24 km and divided by 8; the two legs have different speeds.') },
               { text: B('12/(8 − x) − 12/(8 + x)', '12/(8 − x) − 12/(8 + x)'),
                 feedback: B('Tổng thời gian thì cộng hai chặng, không trừ.', 'Total time adds the two legs, it does not subtract them.') }
             ],
@@ -655,8 +666,8 @@
               { prompt: B('Tại x = 4 km/h, tổng thời gian hai chặng là bao nhiêu?', 'At x = 4 km/h, how long is the whole trip?'),
                 options: [
                   { text: B('4 giờ', '4 hours'), correct: true, feedback: B('12/12 + 12/4 = 1 + 3 = 4.', '12/12 + 12/4 = 1 + 3 = 4.') },
-                  { text: B('3 giờ', '3 hours'), feedback: B('Con lấy 12/8 + 12/8, tức là bỏ qua dòng nước.', 'Con used 12/8 + 12/8, ignoring the current.') },
-                  { text: B('2 giờ', '2 hours'), feedback: B('Con lấy 12/12 + 12/12, tức là cả hai chặng đều xuôi.', 'Con used 12/12 + 12/12, i.e. both legs downstream.') }
+                  { text: B('3 giờ', '3 hours'), feedback: B('Con lấy 12/8 + 12/8, tức là bỏ qua dòng nước.', 'You used 12/8 + 12/8, ignoring the current.') },
+                  { text: B('2 giờ', '2 hours'), feedback: B('Con lấy 12/12 + 12/12, tức là cả hai chặng đều xuôi.', 'You used 12/12 + 12/12, i.e. both legs downstream.') }
                 ],
                 explain: B('Xuôi 12/12 = 1 giờ, ngược 12/4 = 3 giờ, tổng 4 giờ.', 'Downstream 12/12 = 1 h, upstream 12/4 = 3 h, total 4 h.') }
             ] },
@@ -685,10 +696,10 @@
                 feedback: B('Biểu thức ban đầu không xác định tại x = 4 nên không có giá trị để tính.', 'The original expression is undefined at x = 4, so there is no value to compute.') },
               { text: B('Rút gọn xong chỉ cần x + 4 ≠ 0 nên x = 4 dùng được', 'After simplifying only x + 4 ≠ 0 matters, so 4 is fine'),
                 feedback: B('Điều kiện lấy theo mẫu ban đầu, trước khi rút gọn.', 'The condition comes from the original bottoms, before cancelling.'),
-                gate: { prompt: B('Điều kiện xác định lấy theo mẫu nào?', 'Which bottoms decide the condition?'), options: [
-                  { text: B('Mẫu của biểu thức lúc đầu', 'The bottoms in the original expression'), correct: true },
-                  { text: B('Mẫu sau khi đã rút gọn', 'The bottoms after cancelling'), feedback: B('Rút gọn đã bỏ mất nhân tử x − 4.', 'Cancelling threw away the factor x − 4.') },
-                  { text: B('Không cần lấy vì tử đơn giản hơn', 'None, since the tops are simpler'), feedback: B('Mẫu bằng 0 thì phép chia không có nghĩa.', 'A zero bottom makes the division meaningless.') }
+                gate: { prompt: B('Ngoài x ≠ −4, biểu thức ban đầu còn cần điều kiện gì?', 'Besides x ≠ −4, what else does the original expression need?'), options: [
+                  { text: B('x ≠ 4, vì 16 − x² = (4 − x)(4 + x)', 'x ≠ 4, since 16 − x² = (4 − x)(4 + x)'), correct: true },
+                  { text: B('Không cần thêm gì', 'Nothing else'), feedback: B('Mẫu 16 − x² còn có nhân tử 4 − x.', 'The bottom 16 − x² also has the factor 4 − x.') },
+                  { text: B('x ≠ 16', 'x ≠ 16'), feedback: B('16 − x² = 0 khi x² = 16, tức x = 4 hoặc x = −4.', '16 − x² = 0 when x² = 16, so x = 4 or x = −4.') }
                 ] } },
               { text: B('Giá trị đúng phải là 3,5 vì con tính nhầm tử', 'The value should be 3.5, from a slip in the top'),
                 feedback: B('Tử 2x + 16 tại x = 4 bằng 24, chia 8 được 3; lỗi không ở phép tính.', '2x + 16 is 24 at x = 4, so 3 is the arithmetic; the fault is elsewhere.') }
@@ -718,8 +729,8 @@
             wrongFeedback: B('Tử chung là 2x + 16; tại x = 12 được 40 chia 16 bằng 2,5.',
               'The shared top is 2x + 16; at x = 12 that is 40 over 16, so 2.5.'),
             commonErrors: [
-              { value: 6, feedback: B('Con cắt từng hạng tử: 2x/x + 16/4. Chỉ được cắt nhân tử chung của cả tử.', 'Con cancelled term by term: 2x/x + 16/4. Only a whole-top factor may be cancelled.') },
-              { value: 3, feedback: B('Con mới tính phân thức thứ hai, bỏ sót phân thức đầu.', 'Con took only the second fraction and dropped the first.') }
+              { value: 6, feedback: B('Con cắt từng hạng tử: 2x/x + 16/4. Chỉ được cắt nhân tử chung của cả tử.', 'You cancelled term by term: 2x/x + 16/4. Only a whole-top factor may be cancelled.') },
+              { value: 3, feedback: B('Con mới tính phân thức thứ hai, bỏ sót phân thức đầu.', 'You took only the second fraction and dropped the first.') }
             ],
             explain: B('(x² − 8x + 16)/(16 − x²) = (4 − x)/(x + 4) nên tổng là (2x + 16)/(x + 4); x = 12 cho 40/16 = 2,5.',
               '(x² − 8x + 16)/(16 − x²) = (4 − x)/(x + 4), so the sum is (2x + 16)/(x + 4), and x = 12 gives 40/16 = 2.5.') }
