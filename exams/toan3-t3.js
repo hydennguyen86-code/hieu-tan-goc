@@ -88,7 +88,7 @@
   var figRice = card('<path d="M30,90 L100,40 L170,90 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="3"/><rect x="40" y="90" width="120" height="90" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>' +
     T(100, 145, '65 000 kg', '', LBL) + arrow(176, 136, 218, 136, '#64748b', 5) +
     '<rect x="226" y="104" width="120" height="56" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/><path d="M348,160 v-40 h20 l16,20 v20 Z" fill="#60a5fa" stroke="' + INK + '" stroke-width="3"/>' +
-    '<circle cx="256" cy="168" r="10" fill="' + INK + '"/><circle cx="356" cy="168" r="10" fill="' + INK + '"/>' + T(286, 141, '28 500 kg', '', { size: 20, weight: 900, fill: INK }), 200);
+    '<circle cx="256" cy="168" r="10" fill="' + INK + '"/><circle cx="356" cy="168" r="10" fill="' + INK + '"/>' + T(286, 141, '28 500 kg', '', { size: 22, weight: 900, fill: INK }), 200);
 
   /* ---------- câu hỏi ---------- */
   var groups = [

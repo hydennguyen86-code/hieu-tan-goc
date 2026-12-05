@@ -94,10 +94,10 @@
           ok('Không có kết hợp giao tử đực và cái', 'No joining of male and female gametes'),
           o('Giao tử đực kết hợp với giao tử cái', 'A male gamete joins a female gamete', 'Đó là sinh sản hữu tính. Sinh sản vô tính không có sự kết hợp giao tử.', 'That is sexual reproduction. Asexual reproduction has no joining of gametes.'),
           o('Chỉ xảy ra ở thực vật, không có ở động vật', 'Only in plants, never in animals', 'Động vật cũng sinh sản vô tính: thuỷ tức nảy chồi, sao biển phân mảnh.', 'Animals do it too: hydra bud, starfish fragment.')
-        ], 'Sinh sản vô tính: con tạo ra từ một phần cơ thể mẹ, không qua kết hợp giao tử, nên giống hệt mẹ.', 'Offspring come from part of one parent with no gametes joining, so they are identical.'),
+        ], 'Trong sinh sản vô tính, con tạo ra từ một phần cơ thể mẹ, không qua kết hợp giao tử, nên giống hệt mẹ.', 'Offspring come from part of one parent with no gametes joining, so they are identical.'),
         q('k7-kalanchoe', 'explain', 'Lá bỏng rụng xuống đất ẩm, các cây con mọc ra từ mép lá như hình. Đây là hình thức sinh sản nào?', 'A kalanchoe leaf falls on damp soil and plantlets grow from its edge. What kind of reproduction is this?', [
           ok('Sinh sản sinh dưỡng', 'Vegetative reproduction'),
-          o('Sinh sản hữu tính', 'Sexual reproduction', 'Không có hoa, không có thụ phấn, thụ tinh. Cây mới mọc từ lá: sinh sản vô tính.', 'No flowers, no pollination or fertilisation. A new plant from a leaf is asexual.'),
+          o('Sinh sản hữu tính', 'Sexual reproduction', 'Không có hoa, không có thụ phấn, thụ tinh. Cây mới mọc từ lá là sinh sản vô tính.', 'No flowers, no pollination or fertilisation. A new plant from a leaf is asexual.'),
           o('Sinh sản bằng hạt', 'Reproduction by seeds', 'Không có hạt nào cả. Cây con mọc trực tiếp từ mép lá.', 'There are no seeds. The plantlets grow straight from the leaf edge.')
         ], 'Cây mới mọc từ rễ, thân hoặc lá của cây mẹ là sinh sản sinh dưỡng, một kiểu sinh sản vô tính.', 'A new plant from a root, stem or leaf is vegetative reproduction, a kind of asexual reproduction.',
           fig(figKalanchoe, 'Một chiếc lá bỏng nằm trên đất; dọc mép lá có nhiều cây con nhỏ, mỗi cây có hai lá non và rễ nhỏ.', 'A kalanchoe leaf on soil; many tiny plantlets with two leaves and small roots grow along its edge.')),
@@ -110,13 +110,13 @@
         q('k7-starfish', 'explain', 'Sao biển bị đứt thành nhiều mảnh, mỗi mảnh mọc lại đủ phần thành một con mới. Đây là hình thức nào?', 'A starfish breaks into pieces and each piece regrows into a new starfish. What is this?', [
           ok('Phân mảnh', 'Fragmentation'),
           o('Nảy chồi', 'Budding', 'Nảy chồi là mọc ra một chồi rồi tách ra, như thuỷ tức. Ở sao biển, cơ thể đứt thành mảnh.', 'Budding is growing a bud that breaks off, like hydra. Here the body breaks apart.'),
-          o('Sinh sản hữu tính', 'Sexual reproduction', 'Không có giao tử kết hợp, mỗi mảnh tự mọc thành con: sinh sản vô tính.', 'No gametes join; each piece regrows: asexual.')
+          o('Sinh sản hữu tính', 'Sexual reproduction', 'Không có giao tử kết hợp, mỗi mảnh tự mọc thành con, nên đây là sinh sản vô tính.', 'No gametes join; each piece regrows: asexual.')
         ], 'Sao biển có thể sinh sản vô tính bằng phân mảnh.', 'Starfish can reproduce asexually by fragmentation.'),
         q('k7-drone', 'explain', 'Ở ong mật, trứng không được thụ tinh vẫn nở thành ong đực. Đây là hình thức nào?', 'In honeybees, unfertilised eggs still hatch into male bees. What is this?', [
           ok('Trinh sản', 'Parthenogenesis'),
           o('Sinh sản hữu tính', 'Sexual reproduction', 'Trứng không được thụ tinh, không có giao tử đực kết hợp, nên đây là sinh sản vô tính.', 'The egg is not fertilised, so no gametes join: asexual.'),
           o('Phân mảnh', 'Fragmentation', 'Phân mảnh là cơ thể đứt thành mảnh. Ở đây con mới nở từ trứng không thụ tinh.', 'Fragmentation is a body breaking up. Here a new bee hatches from an unfertilised egg.')
-        ], 'Trứng không thụ tinh phát triển thành cơ thể mới: trinh sản.', 'An unfertilised egg developing into a new animal: parthenogenesis.'),
+        ], 'Trứng không thụ tinh phát triển thành cơ thể mới, đó là trinh sản.', 'An unfertilised egg developing into a new animal: parthenogenesis.'),
         q('k7-cassava', 'real-world', 'Người trồng sắn (khoai mì) thường nhân giống bằng cách nào?', 'How do farmers usually propagate cassava?', [
           ok('Giâm đoạn thân có mắt xuống đất', 'Planting stem pieces with buds'),
           o('Gieo hạt sắn', 'Sowing cassava seeds', 'Sắn rất ít khi trồng bằng hạt. Giâm đoạn thân nhanh, cây giống hệt mẹ.', 'Cassava is rarely grown from seed. Stem cuttings are quick and true to type.'),
@@ -160,7 +160,7 @@
         ], 'Hoa lưỡng tính có cả nhị và nhuỵ (hoa hồng, hoa bưởi); hoa đơn tính chỉ có nhị hoặc nhuỵ.', 'Bisexual flowers have both; unisexual flowers have only one.'),
         q('k7-internal', 'explain', 'Loài nào dưới đây thụ tinh trong?', 'Which of these has internal fertilisation?', [
           ok('Gà', 'Chicken'),
-          o('Cá chép', 'Carp', 'Cá chép đẻ trứng vào nước, tinh trùng gặp trứng ngoài cơ thể: thụ tinh ngoài.', 'Carp lay eggs in water and sperm meet them outside: external.'),
+          o('Cá chép', 'Carp', 'Cá chép đẻ trứng vào nước, tinh trùng gặp trứng ngoài cơ thể, đó là thụ tinh ngoài.', 'Carp lay eggs in water and sperm meet them outside: external.'),
           o('Ếch', 'Frog', 'Ếch cũng thụ tinh ngoài, trong nước.', 'Frogs also fertilise externally, in water.')
         ], 'Gà, thỏ thụ tinh trong cơ thể con cái; cá chép, ếch thụ tinh ngoài, trong nước.', 'Chickens and rabbits fertilise internally; carp and frogs externally.'),
         q('k7-sexual-adv', 'explain', 'Con sinh ra từ sinh sản hữu tính có đặc điểm gì?', 'What is true of offspring from sexual reproduction?', [

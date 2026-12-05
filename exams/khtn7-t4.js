@@ -94,24 +94,24 @@
           ok('Tính hướng sáng', 'Phototropism (towards light)'),
           o('Tính hướng nước', 'Hydrotropism (towards water)', 'Hướng nước là rễ mọc về phía có nước. Ngọn cây cong về phía cửa sổ có ánh sáng.', 'Hydrotropism is roots growing towards water. The shoot bends to the light.'),
           o('Tính hướng tiếp xúc', 'Thigmotropism (towards touch)', 'Hướng tiếp xúc là tua cuốn quấn vào vật nó chạm. Ở đây ngọn cong về nguồn sáng.', 'Thigmotropism is tendrils coiling round what they touch. Here the shoot bends to light.')
-        ], 'Ngọn cây cong về phía có ánh sáng: tính hướng sáng.', 'The shoot bends towards light: phototropism.',
+        ], 'Ngọn cây cong về phía có ánh sáng, đó là tính hướng sáng.', 'The shoot bends towards light: phototropism.',
           fig(figWindow, 'Chậu cây trong phòng, thân và ngọn cong hẳn về phía cửa sổ có nắng chiếu vào.', 'A pot plant indoors; its stem and tip bend towards a sunny window.')),
         q('k7-hydrotropism', 'explain', 'Nước chỉ thấm ra ở một bên chậu. Sau một thời gian, rễ cây mọc dài về phía đó. Đây là hiện tượng gì?', 'Water seeps out on only one side of a pot. After a while the roots grow towards that side. What is this?', [
           ok('Tính hướng nước', 'Hydrotropism'),
           o('Tính hướng sáng', 'Phototropism', 'Rễ ở trong đất tối, không mọc theo ánh sáng. Rễ mọc về phía có nước.', 'Roots are in dark soil; they are not following light but water.'),
           o('Rễ bị nước đẩy đi', 'The water pushes the roots', 'Nước không đẩy được rễ. Rễ tự mọc dài về phía có nước, đó là cảm ứng.', 'Water does not push roots. The roots grow towards water: a response.')
-        ], 'Rễ mọc về phía có nước: tính hướng nước.', 'Roots growing towards water: hydrotropism.'),
+        ], 'Rễ mọc về phía có nước, đó là tính hướng nước.', 'Roots growing towards water: hydrotropism.'),
         q('k7-tendril', 'explain', 'Tua cuốn của cây mướp chạm vào cọc thì quấn chặt quanh cọc như hình. Đây là hiện tượng gì?', 'A tendril of a luffa vine touches a stake and coils tightly round it. What is this?', [
           ok('Tính hướng tiếp xúc', 'Thigmotropism'),
           o('Tính hướng sáng', 'Phototropism', 'Tua cuốn quấn vì chạm vào cọc, không phải vì ánh sáng.', 'The tendril coils because it touched the stake, not because of light.'),
           o('Sinh trưởng bình thường', 'Just ordinary growth', 'Tua cuốn chỉ quấn khi chạm vào vật: đó là phản ứng với kích thích tiếp xúc, tức cảm ứng.', 'It coils only when it touches something: a response to touch.')
-        ], 'Tua cuốn phản ứng với kích thích tiếp xúc: tính hướng tiếp xúc, giúp cây leo lên cao đón ánh sáng.', 'The tendril responds to touch, helping the vine climb to the light.',
+        ], 'Tua cuốn phản ứng với kích thích tiếp xúc, đó là tính hướng tiếp xúc. Nhờ vậy cây leo lên cao, đón ánh sáng.', 'The tendril responds to touch, helping the vine climb to the light.',
           fig(figTendril, 'Thân cây mướp vươn tới một cái cọc gỗ; tua cuốn quấn nhiều vòng quanh cọc.', 'A luffa vine reaches a wooden stake; a tendril coils several times round it.')),
         q('k7-mimosa', 'explain', 'Chạm nhẹ vào lá cây trinh nữ (xấu hổ), lá cụp lại sau vài giây. Hiện tượng này là gì?', 'Touch a sensitive plant (mimosa) and its leaves fold within seconds. What is this?', [
           ok('Cảm ứng của cây với va chạm', 'The plant responding to touch'),
           o('Lá bị héo vì cây đang thiếu nước', 'The leaves wilting from lack of water', 'Lá héo thì không xoè lại nhanh. Lá trinh nữ cụp lại vì va chạm, rồi lại xoè ra.', 'Wilted leaves do not open again quickly. These fold because of the touch, then reopen.'),
           o('Lá đang sinh trưởng', 'The leaves growing', 'Sinh trưởng là to ra, nặng thêm. Cụp lá là phản ứng với va chạm.', 'Growth is getting bigger. Folding is a reaction to touch.')
-        ], 'Lá trinh nữ cụp lại khi bị chạm: cảm ứng của thực vật.', 'Mimosa leaves fold when touched: a plant response.'),
+        ], 'Lá trinh nữ cụp lại khi bị chạm, đó là cảm ứng của thực vật.', 'Mimosa leaves fold when touched: a plant response.'),
         q('k7-no-nerves', 'find-error', 'Bình nói: "Cây không có hệ thần kinh nên không có cảm ứng." Bình sai ở đâu?', 'Binh says: "Plants have no nerves, so they cannot respond." What is wrong?', [
           ok('Cây vẫn có cảm ứng, chỉ là phản ứng chậm', 'Plants do respond, just slowly'),
           o('Bình đúng, cảm ứng cần có hệ thần kinh', 'Binh is right: responses need nerves', 'Cây vẫn hướng về ánh sáng, nước, va chạm. Cây có cảm ứng, chỉ thường chậm, mất nhiều giờ, nhiều ngày.', 'Plants turn to light, water and touch. They respond, but usually over hours or days.'),
@@ -121,12 +121,12 @@
           ok('Nhện tự chăng tơ bắt mồi', 'A spider spinning a web'),
           o('Chó ngồi xuống khi nghe lệnh', 'A dog sitting on command', 'Chó phải được dạy nhiều lần mới ngồi theo lệnh: đó là tập tính học được.', 'The dog had to be trained: learned behaviour.'),
           o('Con vẹt nói được tiếng người', 'A parrot saying words', 'Vẹt phải nghe và tập nhiều lần mới nói được: đó là tập tính học được.', 'The parrot learned by hearing and practising: learned behaviour.')
-        ], 'Nhện mới nở đã biết chăng tơ, không cần học: tập tính bẩm sinh.', 'Spiders spin webs without being taught: innate.'),
+        ], 'Nhện mới nở đã biết chăng tơ, không cần ai dạy, nên đó là tập tính bẩm sinh.', 'Spiders spin webs without being taught: innate.'),
         q('k7-learned', 'explain', 'Ví dụ nào dưới đây là tập tính học được?', 'Which is an example of learned behaviour?', [
           ok('Cá nghe tiếng vỗ tay thì bơi lại', 'Fish swimming over when hands clap'),
           o('Gà con mới nở đã biết mổ thóc', 'A newly hatched chick pecking grain', 'Gà con vừa nở chưa ai dạy đã biết mổ: đó là tập tính bẩm sinh.', 'Nobody taught the chick: innate behaviour.'),
           o('Chim én bay về phương nam khi trời lạnh', 'Swallows flying south in the cold', 'Di cư là tập tính có sẵn của loài, không phải do học.', 'Migration is built into the species, not learned.')
-        ], 'Người nuôi vỗ tay mỗi lần cho ăn; lặp lại nhiều lần, cá học được: tập tính học được.', 'Clapping before every feed, repeated many times: learned behaviour.'),
+        ], 'Người nuôi vỗ tay mỗi lần cho ăn. Lặp lại nhiều lần thì cá học được, đó là tập tính học được.', 'Clapping before every feed, repeated many times: learned behaviour.'),
         q('k7-light-trap', 'real-world', 'Người ta đặt đèn bẫy ở ruộng vào ban đêm để diệt sâu hại. Cách làm này dựa vào điều gì?', 'Farmers set light traps in fields at night to catch pests. What is this based on?', [
           ok('Côn trùng hại cây bay về phía ánh đèn', 'Many pests fly towards light'),
           o('Tính hướng sáng của cây lúa', 'Rice plants growing towards light', 'Tính hướng sáng là của cây, không làm sâu bay vào bẫy. Bẫy dựa vào tập tính của côn trùng.', 'Phototropism is about plants. The trap uses the insects’ behaviour.'),
@@ -143,7 +143,7 @@
           ok('Sự tăng kích thước và khối lượng cơ thể', 'An increase in body size and mass'),
           o('Sự xuất hiện các cơ quan mới như hoa, quả', 'New organs such as flowers appearing', 'Có cơ quan mới, hình dạng mới là dấu hiệu của phát triển, không chỉ là sinh trưởng.', 'New organs and shapes are signs of development, not just growth.'),
           o('Sự sinh ra cá thể mới', 'Making new individuals', 'Sinh ra cá thể mới là sinh sản.', 'Making new individuals is reproduction.')
-        ], 'Sinh trưởng: to ra, nặng thêm nhờ tế bào tăng số lượng và kích thước.', 'Growth: bigger and heavier, as cells multiply and enlarge.'),
+        ], 'Sinh trưởng là to ra, nặng thêm nhờ tế bào tăng số lượng và kích thước.', 'Growth: bigger and heavier, as cells multiply and enlarge.'),
         q('k7-development', 'explain', 'Biến đổi nào dưới đây cho thấy sinh vật đang **phát triển**, không chỉ sinh trưởng?', 'Which change shows **development**, not just growth?', [
           ok('Cây lúa trổ bông', 'A rice plant forming ears'),
           o('Lợn con tăng từ 5 kg lên 20 kg', 'A piglet going from 5 kg to 20 kg', 'Tăng khối lượng chỉ là sinh trưởng. Phát triển phải có cơ quan mới hoặc hình dạng mới.', 'Gaining mass is just growth. Development needs a new organ or shape.'),

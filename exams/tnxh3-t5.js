@@ -38,7 +38,7 @@
     '<rect class="plain" x="0" y="196" width="400" height="34" fill="#bef264" stroke="#4d7c0f" stroke-width="2"/>' +
     [300, 324, 348, 372].map(function (x) { return '<path d="M' + x + ',214 l-6,-12 M' + x + ',214 l0,-14 M' + x + ',214 l6,-12" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>'; }).join('') +
     badge(1, 150, 60) + '<line x1="133" y1="64" x2="104" y2="70" stroke="' + INK + '" stroke-width="2"/>' +
-    badge(2, 300, 102) + '<line x1="283" y1="108" x2="256" y2="132" stroke="' + INK + '" stroke-width="2"/>' +
+    badge(2, 300, 102) + '<line x1="283" y1="108" x2="256.1" y2="142.3" stroke="' + INK + '" stroke-width="2"/>' +
     badge(3, 360, 160) + '<line x1="360" y1="177" x2="352" y2="200" stroke="' + INK + '" stroke-width="2"/>', 230);
   /** Đồng bằng: ruộng lúa thẳng tít tắp, mặt đất phẳng. */
   var figPlain = card('<rect x="0" y="0" width="400" height="230" rx="16" fill="#e0f2fe"/><rect x="0" y="110" width="400" height="120" fill="#bef264"/><line x1="0" y1="110" x2="400" y2="110" stroke="#4d7c0f" stroke-width="3"/>' +
@@ -60,7 +60,7 @@
       s += '<circle class="planet" data-order="' + (i + 1) + '" cx="' + x + '" cy="100" r="' + p[0] + '" fill="' + p[1] + '"/>';
     });
     s += arrow(172, 36, 172, 80, RED, 5) + T(172, 30, '?', '', { size: 30, weight: 900, fill: RED });
-    return card(s + T(84, 182, 'Mặt Trời', 'Sun', { size: 20, weight: 800, fill: '#fde68a' }), 210);
+    return card(s + T(84, 182, 'Mặt Trời', 'Sun', { size: 22, weight: 800, fill: '#fde68a' }), 210);
   })();
   /** Mũi tên tròn quanh Trái Đất, ngược chiều kim đồng hồ (nhìn từ phía cực Bắc): từ góc 200° giảm dần 290°. */
   function spin(cx, cy, r) {
@@ -71,11 +71,11 @@
   /** Mặt Trời ở giữa, Trái Đất trên quỹ đạo, mũi tên tròn quanh Trái Đất (tự quay) và mũi tên trên quỹ đạo. */
   var figMotion = card('<rect x="0" y="0" width="400" height="230" rx="16" fill="#0f172a"/>' +
     '<ellipse cx="200" cy="115" rx="160" ry="80" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>' +
-    '<circle cx="200" cy="115" r="36" fill="#fbbf24"/>' + T(200, 122, 'Mặt Trời', 'Sun', { size: 18, weight: 900, fill: '#7c2d12' }) +
+    '<circle cx="200" cy="115" r="28" fill="#fbbf24"/>' + T(200, 60, 'Mặt Trời', 'Sun', { size: 22, weight: 900, fill: '#fde68a' }) +
     '<circle cx="342" cy="78" r="18" fill="#3b82f6" stroke="#bfdbfe" stroke-width="2"/>' +
     spin(342, 78, 30) +
     '<path d="M140,190 q40,6 90,4" stroke="#f9a8d4" stroke-width="4" fill="none"/><path d="M244,193 l-14,-8 l0,16 Z" fill="#f9a8d4"/>' +
-    T(342, 140, 'Trái Đất', 'Earth', { size: 20, weight: 800, fill: '#bfdbfe' }), 230);
+    T(342, 140, 'Trái Đất', 'Earth', { size: 22, weight: 800, fill: '#bfdbfe' }), 230);
 
   /* ---------- câu hỏi ---------- */
   var groups = [
@@ -110,7 +110,7 @@
       ], 'Đồng bằng và cao nguyên đều bằng phẳng, nhưng cao nguyên ở cao hơn nhiều so với mặt biển.', 'Both are flat, but a plateau is much higher above the sea.'),
       q('n3-river-lake', 'explain', 'Trong hình, chỗ nào là hồ?', 'In the picture, which one is a lake?', [
         o('Chỗ B', 'B', 'Đúng rồi. Hồ là vùng nước nằm trong chỗ trũng, có bờ bao quanh.', 'Right. A lake is water lying in a hollow, with land all round.', true),
-        o('Chỗ A', 'A', 'Chỗ A là sông: dòng nước dài, chảy mãi về một phía.', 'A is a river: a long stream of flowing water.'),
+        o('Chỗ A', 'A', 'Chỗ A là sông, một dòng nước dài chảy mãi về một phía.', 'A is a river: a long stream of flowing water.'),
         o('Cả hai đều là biển', 'Both are seas', 'Biển rộng mênh mông, nước mặn. Hai chỗ trong hình là sông (A) và hồ (B).', 'A sea is huge and salty. These are a river (A) and a lake (B).')
       ], 'Sông là dòng nước chảy dài; hồ là vùng nước đọng trong chỗ trũng, có bờ bao quanh.', 'A river is a long flowing stream; a lake is still water in a hollow with land round it.',
         fig(figRiverLake, 'Đồng cỏ xanh. Chỗ A là dải nước dài uốn khúc. Chỗ B là vùng nước tròn, xung quanh là đất.', 'Green grassland. A is a long winding strip of water. B is a round patch of water with land all round.'))

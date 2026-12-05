@@ -46,7 +46,7 @@
       '<path class="vessel" d="M198,122 C196,100 196,84 196,30 M206,136 C180,140 140,130 104,212 M226,136 C252,140 270,140 296,212 M204,148 C196,190 182,220 166,320 M226,148 C232,190 236,220 238,320' + blue;
   }
   var figCirculation = card(bodyOutline() + vessels() + heart(HEART[0], HEART[1], 1.1) +
-    badge(1, 340, 110, HEART[0] + 14, HEART[1]) + badge(2, 50, 170, 124, 190), 340);
+    badge(1, 340, 110, HEART[0] + 14, HEART[1]) + badge(2, 50, 170, 135.5, 177.8), 340);   // điểm cuối nằm trên mạch máu đỏ (Bézier t = 0,8)
   var figHeartArrow = card(bodyOutline() + heart(HEART[0], HEART[1], 1.1) + arrow(350, 70, HEART[0] + 22, HEART[1] - 6, RED, 6) + T(366, 66, '?', '', { size: 34, weight: 900, fill: RED }), 340);
 
   /** Cơ quan thần kinh: não trong đầu, tuỷ sống chạy dọc lưng, dây thần kinh toả ra tay chân. */

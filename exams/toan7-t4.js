@@ -109,7 +109,7 @@
           ok('4 cm, 5 cm, 7 cm', '4 cm, 5 cm, 7 cm'),
           o('2 cm, 3 cm, 6 cm', '2 cm, 3 cm, 6 cm', '2 + 3 = 5 < 6: hai đoạn ngắn nối lại vẫn ngắn hơn đoạn dài nhất.', '2 + 3 = 5 < 6: the two short ones cannot reach.'),
           o('3 cm, 4 cm, 8 cm', '3 cm, 4 cm, 8 cm', '3 + 4 = 7 < 8, không ghép được tam giác.', '3 + 4 = 7 < 8: no triangle.'),
-          o('3 cm, 3 cm, 6 cm', '3 cm, 3 cm, 6 cm', '3 + 3 = 6 bằng cạnh lớn nhất: ba điểm thẳng hàng. Phải nhỏ hơn hẳn mới được.', '3 + 3 = 6 equals the longest: the points are in a line. It must be strictly less.')
+          o('3 cm, 3 cm, 6 cm', '3 cm, 3 cm, 6 cm', '3 + 3 = 6 bằng cạnh lớn nhất nên ba điểm thẳng hàng. Phải nhỏ hơn hẳn mới được.', '3 + 3 = 6 equals the longest: the points are in a line. It must be strictly less.')
         ], 'So cạnh lớn nhất với tổng hai cạnh kia: chỉ có 7 < 4 + 5 = 9.', 'Compare the longest with the sum of the others: only 7 < 4 + 5 = 9 works.'),
         q('m7-ineq-third', 'compute', 'Một tam giác có hai cạnh dài 3 cm và 7 cm. Cạnh thứ ba có thể dài bao nhiêu?', 'A triangle has two sides of 3 cm and 7 cm. What could the third side be?', [
           ok('8 cm', '8 cm'),

@@ -60,7 +60,7 @@
   var figCompass = card('<circle cx="200" cy="112" r="92" fill="#e2e8f0" stroke="' + INK + '" stroke-width="5"/><circle cx="200" cy="112" r="78" fill="#fff" stroke="#94a3b8" stroke-width="2"/>' +
     [0, 45, 90, 135, 180, 225, 270, 315].map(function (d) { var a = (d - 90) * Math.PI / 180; return '<line x1="' + r2(200 + Math.cos(a) * 66) + '" y1="' + r2(112 + Math.sin(a) * 66) + '" x2="' + r2(200 + Math.cos(a) * 76) + '" y2="' + r2(112 + Math.sin(a) * 76) + '" stroke="#94a3b8" stroke-width="3"/>'; }).join('') +
     '<path class="needle-red" d="M200,46 L214,112 L186,112 Z" fill="' + RED + '"/><path d="M200,178 L214,112 L186,112 Z" fill="#475569"/><circle cx="200" cy="112" r="7" fill="' + INK + '"/>' +
-    T(250, 52, '?', '', { size: 34, weight: 900, fill: RED }), 224);
+    T(228, 66, '?', '', { size: 30, weight: 900, fill: RED }), 224);
   /** Sơ đồ: nhà ở giữa, trường ở trên, chợ ở bên phải; hoa gió ghi B ở phía trên. */
   function house(x, y, fill) {
     return '<path d="M' + (x - 30) + ',' + y + ' L' + x + ',' + (y - 26) + ' L' + (x + 30) + ',' + y + ' Z" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/><rect x="' + (x - 24) + '" y="' + y + '" width="48" height="34" fill="' + fill + '" stroke="#92400e" stroke-width="2.5"/>';
@@ -92,7 +92,7 @@
   var VN = [226, G.cy - 0.27 * G.r];   // Việt Nam: phía trên xích đạo, trong đới nóng
   var figEquator = card('<circle cx="' + G.cx + '" cy="' + G.cy + '" r="' + G.r + '" fill="#bfdbfe" stroke="' + INK + '" stroke-width="3"/>' +
     '<path d="M150,70 q20,-14 40,-4 q14,10 2,30 q-20,10 -36,-4 Z M220,140 q24,-6 30,14 q-4,26 -24,22 q-14,-12 -6,-36 Z" fill="#86efac" stroke="#15803d" stroke-width="2"/>' +
-    equator() + T(84, 40, 'cực Bắc', 'North Pole', { size: 20, weight: 800, fill: INK }) + arrow(120, 40, G.cx - 8, G.cy - G.r + 2, INK, 3) +
+    equator() + T(84, 40, 'cực Bắc', 'North Pole', { size: 22, weight: 800, fill: INK }) + arrow(120, 40, G.cx - 8, G.cy - G.r + 2, INK, 3) +
     arrow(360, 186, 296, G.cy + 6, RED, 5) + T(370, 214, '?', '', { size: 34, weight: 900, fill: RED }), 246);
   var figZones = card(zones() + '<circle cx="' + G.cx + '" cy="' + G.cy + '" r="' + G.r + '" fill="none" stroke="' + INK + '" stroke-width="3"/>' + equator(), 236);
   var figVietnam = card(zones() + '<circle cx="' + G.cx + '" cy="' + G.cy + '" r="' + G.r + '" fill="none" stroke="' + INK + '" stroke-width="3"/>' + equator() +

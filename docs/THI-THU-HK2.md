@@ -2,7 +2,7 @@
 
 Mỗi tháng một đề có tính giờ cho 4 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
 
-Đã có **đề tháng 1 và tháng 2** của cả 4 môn. Tháng 3–5 hiện "Đề đang được soạn".
+Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 4 môn.
 
 ## Lịch chia chương theo tháng
 
@@ -44,6 +44,35 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 
 Đề tháng 2 không mượn câu từ bài học (app chưa có bài cho các chương này). Tên bài SGK tháng 2 đã đối chiếu: TNXH 3 Bài 16 Sử dụng hợp lí thực vật và động vật, Bài 17 Ôn tập chủ đề Thực vật và động vật, Bài 18 Cơ quan tiêu hoá, Bài 19 Chăm sóc và bảo vệ cơ quan tiêu hoá; KHTN 7 Bài 23 Một số yếu tố ảnh hưởng đến quang hợp, Bài 24 Thực hành chứng minh quang hợp ở cây xanh, Bài 25 Hô hấp tế bào, Bài 26 Một số yếu tố ảnh hưởng đến hô hấp tế bào, Bài 27 Thực hành hô hấp tế bào ở thực vật.
 
+### Tháng 3
+
+| Đề | Số câu | Thời gian | Điểm |
+|---|---|---|---|
+| Toán 3 | 18 câu trắc nghiệm, 7 câu có hình (thẻ số 10 000/1 000/100/1, tia số chia vạch đều, tia số làm tròn, ba kho hàng, sơ đồ đoạn thẳng đúng tỉ lệ, kho thóc) | 30 phút | 10 điểm trắc nghiệm |
+| Tự nhiên và Xã hội 3 | 17 câu trắc nghiệm, 9 câu có hình (sơ đồ cơ quan tuần hoàn đánh số 1–2, sơ đồ cơ quan thần kinh đánh số 1–3, đếm mạch, chạy, cốc nước nóng, đi ngủ, mũ bảo hiểm) | 30 phút | 10 điểm trắc nghiệm |
+| Toán 7 | 22 câu trắc nghiệm + 3 bài tự luận (xác suất của biến cố, so sánh cạnh khi biết hai góc, đường vuông góc và đường xiên) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (khí khổng, lông hút, cành cần tây trong nước màu, hai chậu cây trùm túi) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+
+### Tháng 4
+
+| Đề | Số câu | Thời gian | Điểm |
+|---|---|---|---|
+| Toán 3 | 18 câu trắc nghiệm (2 câu mượn từ bài "Xem đồng hồ, tháng – năm"), 9 câu có hình (đồng hồ kim đặt đúng giờ phút, đồng hồ điện tử, tờ lịch tháng 3/2027 đúng thứ, tờ tiền, bốn bể nước) | 30 phút | 10 điểm trắc nghiệm |
+| Tự nhiên và Xã hội 3 | 18 câu trắc nghiệm, 10 câu có hình (khói thuốc, ba bộ phận A/B/C, Mặt Trời mọc, giang tay, la bàn, sơ đồ có phương Bắc, quả địa cầu: xích đạo, 5 đới, Việt Nam, gấu trắng) | 30 phút | 10 điểm trắc nghiệm |
+| Toán 7 | 22 câu trắc nghiệm + 3 bài tự luận (bất đẳng thức tam giác tìm cạnh nguyên, trọng tâm, trực tâm và góc) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (cây hướng sáng, tua cuốn, vòng đời bướm, đồ thị cá rô phi) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+
+### Tháng 5
+
+| Đề | Số câu | Thời gian | Điểm |
+|---|---|---|---|
+| Toán 3 | 17 câu trắc nghiệm (1 câu mượn từ bài "Thu thập, đọc và so sánh số liệu"), 12 câu có hình (bảng số liệu, vạch kiểm đếm, đồ chơi, hộp bi, hình chữ nhật, hình vuông, chai nước) | 30 phút | 10 điểm trắc nghiệm |
+| Tự nhiên và Xã hội 3 | 16 câu trắc nghiệm (3 câu mượn từ bài "Ngày và đêm"), 6 câu có hình (Trái Đất từ vũ trụ, núi – đồi – đồng bằng, ruộng lúa, sông và hồ, tám hành tinh, Trái Đất quay) | 30 phút | 10 điểm trắc nghiệm |
+| Toán 7 | 22 câu trắc nghiệm (13 câu hình khối, 9 câu ôn tập cuối năm) + 3 bài tự luận (hộp sữa, khối gỗ lăng trụ, chia theo tỉ lệ 3 : 4 : 5) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (bảng chiều cao cây đậu, lá bỏng, thuỷ tức nảy chồi, hoa cắt dọc đánh số) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+
+Đề tháng 3–5 dùng đúng thuật ngữ, ví dụ và kiểu hình của các bài học mới cùng chương (Biến cố và xác suất; Quan hệ giữa góc và cạnh, ba cạnh của một tam giác; Trái Đất và các đới khí hậu; Trao đổi nước và chất dinh dưỡng ở thực vật; Cảm ứng; Sinh trưởng và phát triển; Sinh sản ở sinh vật), nhưng chưa nối link sang các bài đó vì chúng chưa được gộp vào nhánh chính. Mọi câu đều tự đứng được khi tách riêng ra mục **Lỗi hay sai**.
+
 Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đúng tên lỗi đó (ví dụ: "Con cộng 1 + 1 + 500 mà quên đổi 1 kg thành 1 000 g").
 
 ## Bé làm đề thế nào
@@ -70,16 +99,25 @@ Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đún
 - **Toán 3:** câu tờ tiền (5 000 + 2 000 + 2 000) và câu cân (1 000 g + 1 000 g + 500 g) dùng phép cộng số tròn nghìn, tròn trăm. Bé nhẩm được theo cấu tạo số của Bài 45, nhưng phép cộng trong phạm vi 10 000 là Bài 54 (tháng 2) và tờ tiền 2 000, 5 000 đồng là Bài 68.
 - **Toán 7:** nếu Chương V (Thu thập và biểu diễn dữ liệu) chưa dạy xong ở học kỳ 1, tháng 1 nên thêm phần đó.
 - **Tháng 2, Toán 3** có 9 bài SGK (50–58), nhiều nhất trong 5 tháng. Phần lớn là luyện tính nên vẫn hợp lí, nhưng nếu lớp chưa học xong Bài 56–57 (nhân, chia số có bốn chữ số) thì 4 câu cuối đề vượt phạm vi. Lịch chưa đổi. Đề cố ý không dùng tiền (Tiền Việt Nam là Bài 68, tháng 4).
-- **Tháng 2, TNXH 3:** chưa đối chiếu SGK Bài 18 có dạy **tuyến tiêu hoá** (gan, tuỵ, tuyến nước bọt) hay không, nên đề không hỏi phần này. Phương án sai "Khí quản" (câu `n3-gullet`) dựa vào cơ quan hô hấp đã học ở lớp 2.
+- **Tháng 2, TNXH 3:** chưa đối chiếu SGK Bài 18 có dạy **tuyến tiêu hoá** (gan, tuỵ, tuyến nước bọt) hay không, nên đề không hỏi phần này. Bài học mới "Cơ quan tiêu hoá" (đợt 5) có dạy tuyến nước bọt, gan, tuỵ; nếu bài ấy đúng theo SGK thì đề tháng 2 có thể thêm một câu về tuyến tiêu hoá (đề tháng 2 chưa đổi). Phương án sai "Khí quản" (câu `n3-gullet`) dựa vào cơ quan hô hấp đã học ở lớp 2.
 - **Tháng 2, KHTN 7:** chưa đối chiếu hình SGK. Ví dụ cây ưa bóng (lá lốt), cách bố trí thí nghiệm Bài 27 (cốc nước vôi trong đặt trong bình kín) và bước "để cây trong tối khoảng 2 ngày" ở thí nghiệm tinh bột theo cách làm quen thuộc; nếu SGK làm khác, các câu vẫn đúng về khoa học nhưng nên sửa cho giống sách. Đồ thị nhiệt độ cố ý không ghi số.
 - **Tháng 2, tiếng Việt:** Gemini chưa rà được (agy báo tài khoản cần xác minh), phần tiếng Việt là bản của Opus tự đọc lại.
+- **Lịch tháng 3–5 so với các bài học mới:** bài "Quan hệ giữa góc và cạnh, ba cạnh của một tam giác" gộp Bài 31–33, còn lịch chia Bài 31–32 vào tháng 3 và Bài 33 vào tháng 4. Đề tháng 3 chỉ hỏi Bài 31–32, đề tháng 4 hỏi Bài 33; lịch chưa đổi. Các bài khác khớp lịch: Biến cố và xác suất (Bài 29–30, tháng 3), Trao đổi nước và chất dinh dưỡng ở thực vật (Bài 28–30, tháng 3), Cảm ứng (Bài 33–34, tháng 4), Sinh trưởng và phát triển (Bài 36–37, tháng 4), Trái Đất và các đới khí hậu (Bài 27, tháng 4), Sinh sản ở sinh vật (Bài 39–41, tháng 5). Chưa có bài học cho Toán 3 tháng 3–5 (số đến 100 000), TNXH 3 tháng 3 (tuần hoàn, thần kinh), Toán 7 Bài 34–37, KHTN 7 Bài 31 và Bài 42.
+- **Tháng 3–5, TNXH 3:** tên bài SGK đã đối chiếu trên các trang giải bài tập: Bài 26 Xác định các phương trong không gian (có la bàn, kim đỏ chỉ hướng Bắc), Bài 27 Trái Đất và các đới khí hậu, Bài 28 Bề mặt Trái Đất (núi, đồi, cao nguyên, đồng bằng, sông, hồ, biển), Bài 29 Mặt Trời, Trái Đất, Mặt Trăng (Trái Đất là hành tinh thứ ba, quay từ tây sang đông), Bài 30 Ôn tập. Chưa đối chiếu được SGK Bài 28 có nêu số châu lục, số đại dương hay không, nên đề không hỏi số châu lục. Câu "Trên bề mặt Trái Đất, phần nào rộng hơn?" dựa vào ý "lục địa nhỏ hơn đại dương" của vở bài tập. Bài 20–25 chỉ đối chiếu theo tên chủ đề; câu sơ đồ tim vẽ tim hơi lệch về bên trái cơ thể như hình quen thuộc.
+- **Tháng 4, TNXH 3 Bài 24:** đề hỏi rượu, bia, thuốc lá, chất lạ (ma tuý) và thức khuya, theo nội dung quen thuộc của bài "chất và hoạt động có hại"; chưa đối chiếu danh sách chất cụ thể trong SGK.
+- **Tháng 3–5, Toán 3:** câu tờ tiền dùng tờ 2 000, 5 000, 10 000, 20 000, 50 000 đồng (vẽ thành thẻ màu ghi giá trị, không vẽ giống tờ tiền thật). Tờ lịch tháng 3/2027 tính theo lịch thật (ngày 1/3/2027 là Thứ Hai). Đề tháng 5 có 3 câu về "chắc chắn, có thể, không thể" theo Bài 74.
+- **Tháng 4–5, Toán 7:** Bài 34–35 hỏi tính chất trọng tâm (AG = 2/3 AM), giao ba phân giác cách đều ba cạnh, giao ba trung trực cách đều ba đỉnh, trực tâm trong tam giác vuông và tam giác tù; câu "trong tam giác đều bốn điểm trùng nhau" là kiến thức mở rộng nhẹ. Bài tự luận tháng 3 chứng minh BM < BC bằng góc kề bù và góc tù, không dùng định lí góc ngoài. Bài 36 tự luận dùng "diện tích giấy bọc kín sáu mặt" thay cho thuật ngữ diện tích toàn phần.
+- **Tháng 3–5, KHTN 7:** chưa đối chiếu hình SGK. Đồ thị cá rô phi theo các mốc 5,6 °C, 30 °C, 42 °C như bài học "Sinh trưởng và phát triển"; bảng chiều cao cây đậu (Bài 38) là số minh hoạ. Câu "ghép, chiết ra quả sớm hơn gieo hạt" (tự luận tháng 5) là kinh nghiệm nhà vườn quen thuộc.
+- **Tháng 3–5, tiếng Việt:** Gemini vẫn chưa chạy được (agy báo tài khoản cần xác minh). Opus tự rà theo `docs/VIET-STYLE.md`, đã sửa các câu dùng dấu hai chấm để gọi tên khái niệm.
 - Số bài SGK đã đối chiếu với mục lục trên các trang giải bài tập công khai (VietJack, Lời Giải Hay, Hoc24). Tên bài của KHTN 7 Bài 33–42 chỉ ghi theo chương, chưa ghi tên từng bài.
 
 ## Cho người soạn đề các tháng sau
 
 - Một đề = một tệp `exams/<môn>-t<tháng>.js` gọi `KL.mockExams.register({...})`, thêm tên tệp vào `FILES` trong `js/mock-exams.js`. Cấu trúc ở `docs/SPEC.md` §22.
 - Lớp 3: 15–20 câu trắc nghiệm 3–4 phương án, ít nhất 1/3 số câu có hình (câu đếm, đo, xem giờ, xem tiền thì bắt buộc có hình). Lớp 7: 20–25 câu và 2–3 bài tự luận có lời giải từng bước.
-- `npm test` chạy `KL.mockExams.validate` cho mọi đề. Thêm test tính lại đáp án như `tests/exams-t1.test.js` và `tests/exams-t2.test.js` (tháng 2 có sẵn bộ tính đa thức, đo tỉ lệ cạnh hình, đếm ô và chu vi trên lưới).
+- `npm test` chạy `KL.mockExams.validate` cho mọi đề. Thêm test tính lại đáp án như `tests/exams-t1.test.js`, `tests/exams-t2.test.js`, `tests/exams-t3-5.test.js` (tháng 2 có sẵn bộ tính đa thức, đo tỉ lệ cạnh hình, đếm ô và chu vi trên lưới).
 - Thang tự chấm lớp 7 ghi đủ ba mức theo đúng chữ trên nút: Đúng hết / Đúng một phần / Chưa đúng (tiếng Anh: All right / Partly right / Not yet right).
 - Soát hình: `node tools/render-figures.js exam:<id> both`. Sửa tiếng Việt qua tệp trung gian: `node tools/vi-roundtrip.js export exam:<id>` rồi `apply exam:<id>`. `tools/gemini-vi.js` hiện chỉ nhận id bài học, chưa nhận `exam:<id>`.
-- Chạy thử trong Chrome: `tests/e2e/mock-exams.js` (hồ sơ giả lớp 3 và lớp 7 làm hết đề tháng 1, rồi bố mẹ bật "Mở sớm" và bé làm hết đề tháng 2).
+- Chạy thử trong Chrome: `tests/e2e/mock-exams.js` (hồ sơ giả lớp 3 và lớp 7 làm hết đề tháng 1, rồi bố mẹ bật "Mở sớm" và bé làm hết đề tháng 2 đến tháng 5).
+- Test tính lại đáp án tháng 3–5: `tests/exams-t3-5.test.js` (đo kim đồng hồ, kiểm tờ lịch theo lịch thật, đếm thẻ số, vạch kiểm đếm, đồ chơi, bi; kiểm trọng tâm, giao ba phân giác, trực tâm bằng toạ độ; tính lại mọi phép tính và bài tự luận).
+- Danh sách câu nên có link "xem lại bài" sang các bài học mới (khi bài đã gộp): ghi trong mô tả PR của đề tháng 3–5.

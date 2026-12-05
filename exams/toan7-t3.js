@@ -84,7 +84,7 @@
           ok('Biến cố không thể', 'Impossible'),
           o('Biến cố ngẫu nhiên', 'Random', 'Con nghĩ biến cố này chỉ hiếm. Thật ra xúc xắc chỉ có mặt 1 đến 6 chấm, nên nó không bao giờ xảy ra.', 'You thought it is just rare. A dice only has 1 to 6 dots, so it never happens.'),
           o('Biến cố chắc chắn', 'Certain', 'Không mặt nào có 7 chấm, nên biến cố không bao giờ xảy ra.', 'No face has 7 dots, so it never happens.')
-        ], 'Không kết quả nào làm biến cố xảy ra: biến cố không thể.', 'No outcome makes it happen: an impossible event.'),
+        ], 'Không kết quả nào làm biến cố xảy ra, nên đây là biến cố không thể.', 'No outcome makes it happen: an impossible event.'),
         q('m7-ev-twelve', 'explain', 'Gieo hai con xúc xắc. Biến cố "Tổng số chấm bằng 12" là biến cố gì?', 'Two dice are rolled. What kind of event is "the total is 12"?', [
           ok('Biến cố ngẫu nhiên', 'Random'),
           o('Biến cố không thể', 'Impossible', 'Hiếm khi xảy ra không có nghĩa là không thể. Hai mặt 6 chấm cho tổng 12, vẫn có lúc xảy ra.', 'Rare is not impossible. Two sixes make 12, and that does happen sometimes.'),
@@ -92,9 +92,9 @@
         ], 'Có kết quả cho tổng 12 (6 và 6), có kết quả không. Đó là biến cố ngẫu nhiên.', 'Some outcomes give 12 (6 and 6), others do not: a random event.'),
         q('m7-ev-which', 'explain', 'Biến cố nào dưới đây là biến cố ngẫu nhiên?', 'Which of these is a random event?', [
           ok('Tung đồng xu được mặt ngửa', 'A coin lands heads'),
-          o('Gieo xúc xắc được số chấm nhỏ hơn 7', 'A dice shows fewer than 7 dots', 'Mặt nào cũng có ít hơn 7 chấm, nên biến cố này luôn xảy ra: chắc chắn.', 'Every face has fewer than 7 dots, so it always happens: certain.'),
-          o('Hộp toàn bi xanh, lấy được bi đỏ', 'From a box of only blue marbles, you get red', 'Hộp không có bi đỏ, nên biến cố này không bao giờ xảy ra: không thể.', 'There is no red marble, so it never happens: impossible.')
-        ], 'Tung đồng xu có thể ra ngửa, có thể ra sấp, không biết trước: biến cố ngẫu nhiên.', 'A coin may land heads or tails, we cannot know: random.'),
+          o('Gieo xúc xắc được số chấm nhỏ hơn 7', 'A dice shows fewer than 7 dots', 'Mặt nào cũng có ít hơn 7 chấm, nên biến cố này luôn xảy ra, tức là biến cố chắc chắn.', 'Every face has fewer than 7 dots, so it always happens: certain.'),
+          o('Hộp toàn bi xanh, lấy được bi đỏ', 'From a box of only blue marbles, you get red', 'Hộp không có bi đỏ, nên biến cố này không bao giờ xảy ra, tức là biến cố không thể.', 'There is no red marble, so it never happens: impossible.')
+        ], 'Tung đồng xu có thể ra ngửa, có thể ra sấp, không biết trước, nên đây là biến cố ngẫu nhiên.', 'A coin may land heads or tails, we cannot know: random.'),
         q('m7-ev-spinner', 'explain', 'Quay mũi tên của vòng quay trong hình. Biến cố "Mũi tên dừng ở ô ghi số lớn hơn 5" là biến cố gì?', 'Spin the arrow on the spinner shown. What kind of event is "it stops on a number greater than 5"?', [
           ok('Biến cố không thể', 'Impossible'),
           o('Biến cố ngẫu nhiên', 'Random', 'Vòng quay chỉ có các số 1 đến 5. Không ô nào lớn hơn 5, nên không bao giờ xảy ra.', 'The spinner only has 1 to 5. No part is greater than 5, so it never happens.'),
@@ -116,7 +116,7 @@
           ok('1/5', '1/5'),
           o('2/5', '2/5', 'Con lấy số ghi trên ô (2) làm tử số. Ô số 2 chỉ là một trong 5 phần bằng nhau.', 'You used the number on the part as the top. Part 2 is just one of 5 equal parts.'),
           o('1/2', '1/2', 'Con nghĩ "dừng ở 2 hoặc không" nên là 1/2. Hai khả năng đó không đồng khả năng.', 'You thought "2 or not 2" gives 1/2. Those two are not equally likely.')
-        ], 'Năm phần bằng nhau, đồng khả năng: mỗi phần có xác suất 1/5. Đừng dùng con số ghi trên ô.', 'Five equal parts, equally likely: 1/5 each. Ignore the number written on the part.', spinFig),
+        ], 'Năm phần bằng nhau, đồng khả năng, nên mỗi phần có xác suất 1/5. Đừng dùng con số ghi trên ô.', 'Five equal parts, equally likely: 1/5 each. Ignore the number written on the part.', spinFig),
         q('m7-p-streak', 'what-if', 'Tung một đồng xu cân đối 3 lần liền đều được mặt sấp. Ở lần tung thứ tư, xác suất được mặt ngửa là bao nhiêu?', 'A fair coin lands tails 3 times in a row. On the fourth toss, what is the probability of heads?', [
           ok('1/2', '1/2'),
           o('Lớn hơn 1/2', 'More than 1/2', 'Con nghĩ mặt ngửa "đến lượt". Đồng xu không nhớ các lần trước; lần nào hai mặt cũng đồng khả năng.', 'You thought heads is "due". A coin has no memory; each toss is still 50–50.'),
@@ -143,7 +143,7 @@
           ok('1/3', '1/3'),
           o('2/3', '2/3', 'Con lấy số thứ tự của tổ (2) làm tử số. Tổ 2 chỉ là một trong 3 lá thăm.', 'You used the group number 2 as the top. Group 2 is just one of 3 slips.'),
           o('1/2', '1/2', 'Con nghĩ "được chọn hoặc không" nên là 1/2. Hai khả năng đó không đồng khả năng.', '"Chosen or not" are not equally likely, so it is not 1/2.')
-        ], 'Ba lá thăm giống nhau nên đồng khả năng: mỗi tổ có xác suất 1/3.', 'Three identical slips are equally likely: 1/3 each.'),
+        ], 'Ba lá thăm giống nhau nên đồng khả năng, mỗi tổ có xác suất 1/3.', 'Three identical slips are equally likely: 1/3 each.'),
         q('m7-p-sure', 'explain', 'Xác suất của một biến cố chắc chắn bằng bao nhiêu?', 'What is the probability of a certain event?', [
           ok('1', '1'),
           o('0', '0', 'Xác suất 0 là của biến cố không thể. Biến cố chắc chắn có xác suất cao nhất là 1.', '0 is for an impossible event. A certain event has the highest value, 1.'),
