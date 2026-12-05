@@ -2,7 +2,8 @@
  * with a "Con tự làm" mode (the child writes each digit and a wrong digit is named) and a "Chọn phép tính" view (× or :).
  * The pure model is KL.widgets['m3-muldiv-100000/muldiv-lab'].model (no DOM), also used by the lesson pictures:
  *   mulSteps(a, d), divSteps(a, d) -> { op, a, b, result, steps: [...] }; check / inverse (thử lại);
- *   diagnoseMul(a, d, col, digit), diagnoseDiv(a, d, step, digit) -> null when right, else { kind, vi, en } (the usual mistakes);
+ *   diagnoseMul(a, d, col, digit), diagnoseDiv(a, d, step, digit) -> null when right, else { kind, vi, en } (the usual mistakes;
+ *   the last column of × takes the whole total, which can have two digits: the widget lets the child tap one or two digits there);
  *   columnSvg(a, d, opts), divSvg(a, d, opts) -> SVG STRINGS of the written calculation as in a Vietnamese grade 3 exercise book;
  *   STORIES + storyOp + barSvg(story) -> word problems drawn as bar diagrams.
  * Same written methods as m3-ops-10000 (multiply from the right: "3 nhân 7 bằng 21, viết 1, nhớ 2"; divide from the left: the
@@ -135,9 +136,10 @@
     if (typeof col !== 'number' || Math.floor(col) !== col || col < 0 || col >= all.length) fail('diagnoseMul: no column ' + col);
     var s = all[col], x = s.digit, c = s.carryIn, last = col === all.length - 1;
     if (digit === s.write) return null;
-    if (c && digit === (last ? s.product : s.product % 10)) return { kind: 'forgot-carry', vi: 'Con quên cộng ' + c + ' đã nhớ: ' + d + ' × ' + x + ' = ' + s.product + ', thêm ' + c + ' bằng ' + s.total + '.', en: 'You forgot the carried ' + c + ': ' + d + ' × ' + x + ' = ' + s.product + ', plus ' + c + ' is ' + s.total + '.' };
+    if (c && digit === (last ? s.product : s.product % 10)) return { kind: 'forgot-carry', vi: 'Con quên cộng ' + c + ' đã nhớ. ' + d + ' × ' + x + ' = ' + s.product + ', rồi thêm ' + c + '.', en: 'You forgot the carried ' + c + '. ' + d + ' × ' + x + ' = ' + s.product + ', then add ' + c + '.' };
     if (c && digit === (last ? (x + c) * d : ((x + c) * d) % 10)) return { kind: 'carry-first', vi: 'Con cộng số nhớ trước rồi mới nhân. Phải nhân trước: ' + d + ' × ' + x + ' = ' + s.product + ', rồi mới thêm ' + c + '.', en: 'You added the carry before multiplying. Multiply first: ' + d + ' × ' + x + ' = ' + s.product + ', then add ' + c + '.' };
     if (!last && s.total >= 10 && digit === Math.floor(s.total / 10)) return { kind: 'wrote-tens', vi: 'Con viết chữ số hàng chục của ' + s.total + '. Chỉ viết chữ số hàng đơn vị, còn ' + Math.floor(s.total / 10) + ' thì nhớ sang trái.', en: 'You wrote the tens digit of ' + s.total + '. Write only its ones digit and carry ' + Math.floor(s.total / 10) + ' to the left.' };
+    if (last && s.total >= 10 && digit === s.total % 10) return { kind: 'last-ones', vi: 'Đây là hàng cuối, không còn hàng nào để nhớ sang. Con viết cả hai chữ số.', en: 'This is the last place, so there is nowhere to carry to. Write both digits.' };
     return { kind: 'other', vi: 'Chưa đúng. Con tính lại: ' + d + ' × ' + x + (c ? ', rồi thêm ' + c + ' đã nhớ' : '') + '.', en: 'Not yet. Work it out again: ' + d + ' × ' + x + (c ? ', then add the carried ' + c : '') + '.' };
   }
   /** : : the child writes the quotient digit of division step k. null when right. */
@@ -146,8 +148,9 @@
     if (typeof k !== 'number' || Math.floor(k) !== k || k < 0 || k >= all.length) fail('diagnoseDiv: no step ' + k);
     var s = all[k];
     if (digit === s.q) return null;
-    if (digit * d > s.partial) return { kind: 'too-big', vi: digit + ' × ' + d + ' = ' + digit * d + ', lớn hơn ' + s.partial + '. Con chọn số bé hơn.', en: digit + ' × ' + d + ' = ' + digit * d + ', more than ' + s.partial + '. Choose a smaller number.' };
+    // a bring-down smaller than the divisor: any digit but 0 is the "forgot the 0" mistake, named before too-big
     if (s.partial < d) return { kind: 'zero', vi: s.partial + ' bé hơn ' + d + ' nên không chia được, viết 0 vào thương.', en: s.partial + ' is less than ' + d + ', so write 0 in the answer.' };
+    if (digit * d > s.partial) return { kind: 'too-big', vi: digit + ' × ' + d + ' = ' + digit * d + ', lớn hơn ' + s.partial + '. Con chọn số bé hơn.', en: digit + ' × ' + d + ' = ' + digit * d + ', more than ' + s.partial + '. Choose a smaller number.' };
     return { kind: 'too-small', vi: 'Còn dư ' + (s.partial - digit * d) + ', không bé hơn ' + d + ' nên vẫn chia tiếp được. Con chọn số lớn hơn.', en: (s.partial - digit * d) + ' would be left, which is not less than ' + d + ', so you can divide more. Choose a bigger number.' };
   }
 
@@ -196,7 +199,8 @@
   }
 
   /** Division written the Vietnamese way, as an SVG string.
-   *  opts: x (left edge of the dividend, 30), y (6), cell (36), size (32), upto (steps shown), hi (step to ring), wrongQ (a quotient to show
+   *  opts: x (left edge of the dividend, 30), y (6), cell (36), size (32), upto (steps shown), hi (step to ring; hi === upto also
+   *  writes that step's brought-down line, without its quotient digit: the number the child is dividing now), wrongQ (a quotient to show
    *  instead, remainders hidden), rows (shorten the vertical bar). */
   function divSvg(a, d, opts) {
     opts = opts || {};
@@ -207,7 +211,7 @@
     function cx(i) { return x0 + i * cell + cell / 2; }
     function base(r) { return y0 + size + r * rowH; }
     var s = '<g class="div-calc">';
-    if (hi != null && hi < upto) {
+    if (hi != null && hi <= upto && hi < steps.length) {
       var st = steps[hi], from = hi === 0 ? 0 : st.end - st.line.text.length + 1, r0 = hi === 0 ? 0 : hi;
       s += '<rect class="hi" x="' + f1(cx(from) - cell / 2 + 2) + '" y="' + (base(r0) - size + 2) + '" width="' + ((st.end - from + 1) * cell - 4) + '" height="' + (size + 8) +
         '" rx="10" fill="#fef9c3" stroke="' + HI + '" stroke-width="4"/>';
@@ -227,6 +231,8 @@
       if (t.line) t.line.text.split('').forEach(function (ch, i, arr) { s += txt(cx(t.end - arr.length + 1 + i), base(k), ch, size, INK, 'dg-line'); });
       if (k === steps.length - 1) s += txt(cx(calc.remLine.end), base(k + 1), calc.remLine.text, size, calc.remainder ? RED : INK, 'dg-rem');
     }
+    var now = hi != null && hi === upto && hi < steps.length ? steps[hi] : null;
+    if (now && now.line) now.line.text.split('').forEach(function (ch, i, arr) { s += txt(cx(now.end - arr.length + 1 + i), base(hi), ch, size, INK, 'dg-line'); });
     return s + '</g>';
   }
   function divHeight(a, d, opts) {
@@ -248,8 +254,8 @@
     { id: 'gap', kind: 'gap', a: 12000, b: 3, unit: { vi: 'cây', en: 'trees' },
       text: { vi: 'Tháng 1 trồng 12 000 cây. Tháng 2 trồng gấp 3 lần tháng 1. Tháng 2 trồng bao nhiêu cây?', en: 'In January 12 000 trees are planted. February plants 3 times as many. How many trees in February?' },
       rows: [{ vi: 'Tháng 1', en: 'Jan' }, { vi: 'Tháng 2', en: 'Feb' }] },
-    { id: 'reduce', kind: 'reduce', a: 48000, b: 4, unit: { vi: 'l', en: 'l' },
-      text: { vi: 'Bể to chứa 48 000 l nước. Số nước ở bể nhỏ bằng số nước ở bể to giảm đi 4 lần. Bể nhỏ chứa bao nhiêu lít nước?', en: 'The big tank holds 48 000 l. The small tank holds the big tank\'s amount made 4 times smaller. How much does the small tank hold?' },
+    { id: 'reduce', kind: 'reduce', a: 24000, b: 4, unit: { vi: 'l', en: 'l' },
+      text: { vi: 'Bể to chứa 24 000 l nước. Số nước ở bể nhỏ bằng số nước ở bể to giảm đi 4 lần. Bể nhỏ chứa bao nhiêu lít nước?', en: 'The big tank holds 24 000 l. The small tank holds the big tank\'s amount made 4 times smaller. How much does the small tank hold?' },
       rows: [{ vi: 'Bể to', en: 'Big' }, { vi: 'Bể nhỏ', en: 'Small' }] }
   ];
   function storyOp(st) { return st.kind === 'times' || st.kind === 'gap' ? 'x' : ':'; }
@@ -259,7 +265,7 @@
   function lbl(x, y, vi, en, size, fill, cls) {
     var a = ' x="' + f1(x) + '" text-anchor="middle" fill="' + (fill || INK) + '" font-weight="800"';
     return '<g class="bi-svg' + (cls ? ' ' + cls : '') + '"><text class="vi"' + a + ' y="' + f1(y) + '" font-size="' + size + '">' + esc(vi) + '</text>' +
-      '<text class="en"' + a + ' y="' + f1(y + Math.round(size * 1.05)) + '" font-size="' + Math.round(size * 0.8) + '">' + esc(en) + '</text></g>';
+      '<text class="en"' + a + ' y="' + f1(y + Math.round(size * 1.05)) + '" font-size="' + Math.round(size * 0.9) + '">' + esc(en) + '</text></g>';
   }
   function bar(x, y, w, h, role, value, fill, stroke, dash) {
     return '<rect class="bar" data-role="' + role + '" data-value="' + value + '" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + h +
@@ -334,8 +340,9 @@
       '.md5-dg{min-width:44px;text-align:center;font-size:1.5rem;font-weight:800;border-radius:10px;padding:.1rem 0}' +
       '.md5-sign{font-size:1.6rem;font-weight:800;padding:0 .3rem}.md5-svg{max-width:440px;margin:0 auto;display:block}' +
       '.md5-lab .wk-seg{flex-wrap:wrap}.md5-story{font-weight:700;line-height:1.45}.md5-row.md5-ops{align-items:stretch}.md5-ops .wk-btn{min-height:54px;font-size:1rem;flex:1 1 8rem;white-space:nowrap}' +
+      '.md5-entry{flex:1 1 4rem;min-width:4rem;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;letter-spacing:.1em;border:2px dashed var(--line);border-radius:10px;background:#fff}' +
       '.md5-pad[hidden]{display:none}.md5-pad .wk-btn{flex:1 1 2.6rem;min-width:44px;min-height:48px;font-size:1.2rem;font-weight:800}.md5-pad-q{flex:1 1 100%}');
-    var st = { view: 'calc', op: 'x', a: 21427, d: 3, k: 0, checked: false, self: false, oops: null, story: 'times', picked: null, solved: {} };
+    var st = { view: 'calc', op: 'x', a: 21427, d: 3, k: 0, entry: '', checked: false, self: false, oops: null, story: 'times', picked: null, solved: {} };
     var wrap = h('div.md5-lab');
     host.appendChild(wrap);
     function nb(t) { return t.replace(/(\d) (\d{3})/g, '$1 $2'); }   // never break a number across lines
@@ -390,7 +397,7 @@
     cPane.appendChild(h('div.md5-row', null, [h('div.wk-group', null, [bi({ vi: 'Số có năm chữ số', en: 'Five-digit number' }, 'span', 'wk-label'), aBox]), h('div.md5-num', null, [signBox, dSeg.node])]));
     var whoSeg = seg({ vi: 'Ai tính?', en: 'Who works it out?' }, 'who', function () {
       return [{ value: 'machine', label: { vi: 'Máy làm', en: 'The machine' } }, { value: 'self', label: { vi: 'Con tự làm', en: 'You do it' } }];
-    }, function () { return st.self ? 'self' : 'machine'; }, function (v) { st.self = v === 'self'; st.k = 0; st.checked = false; st.oops = null; draw(); });
+    }, function () { return st.self ? 'self' : 'machine'; }, function (v) { st.self = v === 'self'; st.k = 0; st.entry = ''; st.checked = false; st.oops = null; draw(); });
     cPane.appendChild(h('div.wk-controls', null, [whoSeg.node]));
     var svgBox = h('div', { 'data-role': 'calc' });
     cPane.appendChild(svgBox);
@@ -398,7 +405,7 @@
     cPane.appendChild(pad);
     var stepBtn = h('button.wk-btn.md5-big', { type: 'button', 'data-role': 'step', onclick: function () { go(1); } }, bi({ vi: 'Bước tiếp', en: 'Next step' }));
     var allBtn = h('button.wk-btn.md5-big', { type: 'button', 'data-role': 'all', onclick: function () { go(99); } }, bi({ vi: 'Hiện hết', en: 'Show all' }));
-    var resetBtn = h('button.wk-btn.md5-big', { type: 'button', 'data-role': 'reset', onclick: function () { st.k = 0; st.checked = false; st.oops = null; draw(); } }, bi({ vi: 'Làm lại', en: 'Start again' }));
+    var resetBtn = h('button.wk-btn.md5-big', { type: 'button', 'data-role': 'reset', onclick: function () { st.k = 0; st.entry = ''; st.checked = false; st.oops = null; draw(); } }, bi({ vi: 'Làm lại', en: 'Start again' }));
     var checkBtn = h('button.wk-btn.md5-big', { type: 'button', 'data-role': 'check', onclick: function () { st.checked = true; ctx.done('check'); draw(); } }, bi({ vi: 'Thử lại', en: 'Check it' }));
     cPane.appendChild(h('div.md5-row', null, [stepBtn, allBtn, resetBtn, checkBtn]));
     var out = h('div.wk-readout', { 'data-role': 'out' });
@@ -407,8 +414,8 @@
     cPane.appendChild(msg);
 
     function calcNow() { return st.op === 'x' ? mulSteps(st.a, st.d) : divSteps(st.a, st.d); }
-    function fresh() { st.k = 0; st.checked = false; st.oops = null; drawWheels(); dSeg.draw(); exSeg.draw(); draw(); }
-    function changed() { st.k = 0; st.checked = false; st.oops = null; drawWheels(); dSeg.draw(); exSeg.draw(); draw(); }
+    function fresh() { st.k = 0; st.entry = ''; st.checked = false; st.oops = null; drawWheels(); dSeg.draw(); exSeg.draw(); draw(); }
+    function changed() { st.k = 0; st.entry = ''; st.checked = false; st.oops = null; drawWheels(); dSeg.draw(); exSeg.draw(); draw(); }
     function finished(self) {
       var c = calcNow();
       if (st.op === 'x' && carries(st.a, st.d) >= 2) ctx.done('mul');
@@ -423,9 +430,19 @@
       draw();
       if (st.k === c.steps.length) finished(false);
     }
+    /* the last column of × writes its whole total (maybe two digits): the child taps one or two digits, then "Viết".
+     * Every other place takes a single tap. The keypad is the same whatever the answer, so it never gives the answer away. */
+    function lastMulCol() { return st.op === 'x' && st.k === calcNow().steps.length - 1; }
+    function tapPad(dg) {
+      if (!lastMulCol()) { tapDigit(dg); return; }
+      if (st.entry.length < 2) st.entry += String(dg);
+      st.oops = null;
+      draw();
+    }
     function tapDigit(dg) {
       var c = calcNow();
       if (st.k >= c.steps.length) return;
+      st.entry = '';
       var why = st.op === 'x' ? diagnoseMul(st.a, st.d, st.k, dg) : diagnoseDiv(st.a, st.d, st.k, dg);
       if (why) { st.oops = why; draw(); return; }
       st.oops = null; st.k++;
@@ -440,7 +457,7 @@
       stepBtn.hidden = allBtn.hidden = st.self; pad.hidden = !st.self;
       if (bad) { msg.appendChild(bi(bad)); return; }
       var c = calcNow(), n = c.steps.length, done = st.k >= n, H, markup;
-      if (st.op === 'x') { H = columnHeight() + 16; markup = columnSvg(st.a, st.d, { y: 8, upto: st.k, hi: st.k > 0 && !done ? st.k - 1 : (st.self && !done ? st.k : null) }); }
+      if (st.op === 'x') { H = columnHeight() + 16; markup = columnSvg(st.a, st.d, { y: 8, upto: st.k, hi: done ? null : st.self ? st.k : st.k > 0 ? st.k - 1 : null }); }
       else {
         H = divHeight(st.a, st.d) + 10;
         var x0 = Math.round(200 - (String(st.a).length * 36 + 10 + 18 + Math.max(2, String(c.quotient).length) * 20) / 2);
@@ -458,9 +475,14 @@
           ? (function () { var P = PLACES[cur.col]; return { vi: P.vi.charAt(0).toUpperCase() + P.vi.slice(1) + ' viết số mấy?', en: 'What do you write in the ' + P.en + '?' }; })()
           : { vi: cur.partial + ' chia ' + st.d + ' được mấy?', en: 'How many times does ' + st.d + ' go into ' + cur.partial + '?' };
         pad.appendChild(bi(ask, 'div', 'wk-label md5-pad-q'));
-        var digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-        if (st.op === 'x' && cur.write >= 10) digits.push(cur.write);
-        digits.forEach(function (x) { pad.appendChild(h('button.wk-btn', { type: 'button', 'data-digit': String(x), onclick: function () { tapDigit(x); } }, h('span', { text: String(x) }))); });
+        var last = lastMulCol();
+        if (last) pad.appendChild(bi({ vi: 'Đây là hàng cuối. Con viết cả kết quả (một hay hai chữ số) rồi bấm “Viết”.', en: 'This is the last place. Write the whole result (one or two digits), then press “Write”.' }, 'div', 'wk-label md5-pad-q'));
+        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(function (x) { pad.appendChild(h('button.wk-btn', { type: 'button', 'data-digit': String(x), onclick: function () { tapPad(x); } }, h('span', { text: String(x) }))); });
+        if (last) {
+          pad.appendChild(h('div.md5-entry', { 'data-role': 'entry', 'aria-live': 'polite' }, st.entry || '_'));
+          pad.appendChild(h('button.wk-btn', { type: 'button', 'data-role': 'pad-clear', disabled: !st.entry, onclick: function () { st.entry = ''; draw(); } }, bi({ vi: 'Xoá', en: 'Clear' })));
+          pad.appendChild(h('button.wk-btn', { type: 'button', 'data-role': 'pad-write', disabled: !st.entry, onclick: function () { tapDigit(Number(st.entry)); } }, bi({ vi: 'Viết', en: 'Write' })));
+        }
       }
       var m;
       if (st.oops) m = st.oops;

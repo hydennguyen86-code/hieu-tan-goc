@@ -181,8 +181,14 @@ test('mistake models match hand-worked products and quotients', () => {
 
 /* ---------- self-practice diagnostics ---------- */
 
-test('diagnoseMul distinguishes the right write, forgot-carry, carry-first, wrote-tens and other', () => {
+test('diagnoseMul distinguishes the right write, forgot-carry, carry-first, wrote-tens, last-ones and other', () => {
   assert.equal(m.diagnoseMul(21427, 3, 1, 6).kind, 'forgot-carry');
+  // the forgot-carry hint names the product and the carry, not the total the child must write
+  assert.doesNotMatch(m.diagnoseMul(21427, 3, 1, 6).vi, /\b8\b/);
+  // 3 052 × 6: the last column writes 18; writing only 8 is the "last column" mistake
+  assert.equal(m.diagnoseMul(3052, 6, 3, 18), null);
+  assert.equal(m.diagnoseMul(3052, 6, 3, 8).kind, 'last-ones');
+  assert.doesNotMatch(m.diagnoseMul(3052, 6, 3, 8).vi, /18/);
   assert.equal(m.diagnoseMul(21427, 3, 1, 8), null);
   const kinds = new Set();
   for (const [a, d] of sampleCases('x', 20261210, 20)) {
@@ -203,17 +209,25 @@ test('diagnoseMul distinguishes the right write, forgot-carry, carry-first, wrot
         if (carryIn && entry === forgot) kind = 'forgot-carry';
         else if (carryIn && entry === first) kind = 'carry-first';
         else if (!leftmost && total >= 10 && entry === Math.floor(total / 10)) kind = 'wrote-tens';
+        else if (leftmost && total >= 10 && entry === total % 10) kind = 'last-ones';
         assert.equal(actual?.kind, kind, label);
         kinds.add(kind);
       }
     }
   }
-  assert.deepEqual(kinds, new Set(['forgot-carry', 'carry-first', 'wrote-tens', 'other']));
+  assert.deepEqual(kinds, new Set(['forgot-carry', 'carry-first', 'wrote-tens', 'last-ones', 'other']));
 });
 
-test('diagnoseDiv distinguishes the right digit, too-big, zero and too-small in that order', () => {
-  assert.equal(m.diagnoseDiv(36248, 4, 1, 1).kind, 'too-big');
+test('diagnoseDiv distinguishes the right digit, zero, too-big and too-small in that order', () => {
+  // 36 248 : 4, step 2 divides 2 by 4: writing 6 (the next quotient digit) or 1 is the forgotten 0, named as such
+  for (const digit of [1, 6, 9]) {
+    const why = m.diagnoseDiv(36248, 4, 1, digit);
+    assert.equal(why.kind, 'zero', `2 : 4, entry ${digit}`);
+    assert.match(why.vi, /2 bé hơn 4 .*viết 0 vào thương/);
+  }
+  assert.equal(m.diagnoseDiv(36248, 4, 2, 7).kind, 'too-big');
   assert.equal(m.diagnoseDiv(36248, 4, 0, 8).kind, 'too-small');
+  const kinds = new Set();
   for (const [a, d] of sampleCases(':', 20261211, 20)) {
     const quotient = String(Math.floor(a / d));
     const dividend = String(a);
@@ -224,18 +238,18 @@ test('diagnoseDiv distinguishes the right digit, too-big, zero and too-small in 
       const partial = (k === 0 ? prefix : prefix % d) * 10 + Number(dividend[end]);
       for (let digit = 0; digit <= 9; digit++) {
         const diagnosis = m.diagnoseDiv(a, d, k, digit);
+        if (diagnosis) kinds.add(diagnosis.kind);
         const label = `${a} : ${d}, step ${k}, entry ${digit}`;
         if (digit === Number(quotient[k])) {
           assert.equal(diagnosis, null, label);
         } else {
-          const expected = digit * d > partial ? 'too-big' : partial < d ? 'zero' : 'too-small';
+          const expected = partial < d ? 'zero' : digit * d > partial ? 'too-big' : 'too-small';
           assert.equal(diagnosis?.kind, expected, label);
         }
       }
     }
   }
-  // At partial 2, every incorrect keypad digit is too big. A negative trial reaches the zero branch.
-  assert.equal(m.diagnoseDiv(36248, 4, 1, -1).kind, 'zero');
+  assert.ok(kinds.has('zero') && kinds.has('too-big') && kinds.has('too-small'), [...kinds].join(', '));
 });
 
 test('diagnoses reject nonexistent columns and steps', () => {
@@ -305,6 +319,25 @@ test('divSvg shows one dg-q mark per quotient digit and only the rows already re
   assert.deepEqual(digitsOfSvg(wrong, 'dg-q'), ['3', '1', '2']);
   assert.equal(marksOf(wrong, 'dg-line').length, 0);
   assert.equal(marksOf(wrong, 'dg-rem').length, 0);
+});
+
+test('divSvg with hi === upto ("Con tự làm") shows the number being divided now, ringed, but not its quotient digit', () => {
+  for (const [a, d] of [[36248, 4], [17435, 4], [35140, 7], [1, 9]]) {
+    const calc = m.divSteps(a, d);
+    for (let k = 0; k < calc.steps.length; k++) {
+      const svg = m.divSvg(a, d, { upto: k, hi: k });
+      assert.deepEqual(digitsOfSvg(svg, 'dg-q'), [...String(calc.quotient).slice(0, k)], `${a} : ${d}, step ${k}`);
+      const lines = Array.from(calc.steps.slice(1, k + 1), (step) => step.line.text).join('');
+      assert.equal(marksOf(svg, 'dg-line').sort((p, q) => p.y - q.y || p.x - q.x).map((mark) => mark.text).join(''), lines, `${a} : ${d}, step ${k}`);
+      assert.equal((svg.match(/class="hi"/g) || []).length, 1, `${a} : ${d}, step ${k} is ringed`);
+      // the ringed line reads as the partial dividend the keypad asks about (02 is 2)
+      if (k > 0) assert.equal(Number(calc.steps[k].line.text), calc.steps[k].partial);
+    }
+  }
+  // 36 248 : 4 at step 3: "24" is on the page, as the keypad asks "24 chia 4 được mấy?"
+  assert.equal(marksOf(m.divSvg(36248, 4, { upto: 2, hi: 2 }), 'dg-line').map((mark) => mark.text).join(''), '0224');
+  // no ring once every step is written
+  assert.equal((m.divSvg(36248, 4, { upto: 4, hi: 4 }).match(/class="hi"/g) || []).length, 0);
 });
 
 /* ---------- stories and lesson pictures ---------- */
@@ -491,15 +524,19 @@ test('c-zero gives 9 042, with dropped and misplaced zero distractors', () => {
   mcqAnswers(q, quotient, [noZero, noZero * 10]);
 });
 
-test('c-mental gives 20 000 and c-story gives 12 000', () => {
+test('c-mental gives 20 000 and c-story gives 6 000', () => {
   const mental = question('c-mental'), story = question('c-story');
   const mentalAnswer = m.divSteps(60000, 3).quotient;
-  const storyAnswer = m.divSteps(48000, 4).quotient;
-  assert.deepEqual([mentalAnswer, storyAnswer], [20000, 12000]);
+  const storyAnswer = m.divSteps(24000, 4).quotient;
+  assert.deepEqual([mentalAnswer, storyAnswer], [20000, 6000]);
   mentions(mental.prompt, 60000, 3);
-  mentions(story.prompt, 48000, 4);
+  mentions(story.prompt, 24000, 4);
   mcqAnswers(mental, mentalAnswer, [mentalAnswer / 10, 60000 / 2]);
-  mcqAnswers(story, storyAnswer, [48000 - 4000, 48000 - 4]);
+  // "giảm đi 4 lần" mixed up with "gấp lên 4 lần" (× 4, still within 100 000) and with "bớt đi 4"
+  mcqAnswers(story, storyAnswer, [24000 * 4, 24000 - 4]);
+  assert.ok(24000 * 4 <= limit);
+  // the picture is the widget's own "reduce" story with the same numbers
+  assert.deepEqual([m.story('reduce').a, m.story('reduce').b], [24000, 4]);
 });
 
 test('p-mul gives 73 521 and p-mul-error shows the no-carry result and explains 64 952', () => {

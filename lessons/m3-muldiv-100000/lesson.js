@@ -66,7 +66,7 @@
   var picMentalDiv = card((function () {
     var s = '<path d="M30,52 q0,-12 12,-12 H190 l10,-12 l10,12 H358 q12,0 12,12" fill="none" stroke="' + INK + '" stroke-width="3"/>' + num(200, 22, '36 000', 22, INK);
     for (var i = 0; i < 6; i++) s += '<rect class="bar" data-role="part" data-value="6000" x="' + (30 + i * 56.7).toFixed(1) + '" y="60" width="56.7" height="40" rx="4" fill="' + (i === 0 ? '#fde68a' : '#bfdbfe') + '" stroke="' + (i === 0 ? '#b45309' : '#1d4ed8') + '" stroke-width="3"/>' +
-      num((30 + i * 56.7 + 28.3).toFixed(1), 87, '6 000', 17, INK);
+      num((30 + i * 56.7 + 28.3).toFixed(1), 87, '6 000', 18, INK);
     return s + num(200, 148, '36 000 : 6 = 6 000', 30, INK) + T(200, 186, '36 nghìn : 6 = 6 nghìn', '36 thousand ÷ 6 = 6 thousand', { size: 20, weight: 800, fill: '#6d28d9' });
   })(), 214);
 
@@ -225,12 +225,12 @@
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Thấy chữ ‘mỗi’ là làm phép nhân.”** Sai. “24 800 quyển sách chia đều cho 4 thư viện, mỗi thư viện bao nhiêu?” phải làm phép chia.', '**“‘Each’ always means multiply.”** No. “24 800 books shared among 4 libraries: how many each?” needs a division.') },
           { type: 'check', question: { id: 'c-story', type: 'mcq',
-            figure: { svg: picBarReduce, alt: q('Bể to là 4 đoạn bằng nhau, tổng 48 000. Bể nhỏ là một đoạn, có dấu hỏi.', 'The big tank is 4 equal bars, 48 000 in all. The small tank is one bar, with a question mark.') },
-            prompt: q('Bể to chứa 48 000 l. Bể nhỏ chứa bằng bể to giảm đi 4 lần. Bể nhỏ chứa bao nhiêu lít?', 'The big tank holds 48 000 l. The small tank holds that amount made 4 times smaller. How much does it hold?'),
+            figure: { svg: picBarReduce, alt: q('Bể to là 4 đoạn bằng nhau, tổng 24 000. Bể nhỏ là một đoạn, có dấu hỏi.', 'The big tank is 4 equal bars, 24 000 in all. The small tank is one bar, with a question mark.') },
+            prompt: q('Bể to có 24 000 l. Số lít bể nhỏ bằng bể to giảm đi 4 lần. Bể nhỏ chứa bao nhiêu?', 'The big tank holds 24 000 l. The small tank holds that amount made 4 times smaller. How much does it hold?'),
             options: [
-              opt('12 000 l', 'Đúng! Giảm đi 4 lần là chia cho 4: 48 000 : 4 = 12 000.', 'Yes! 4 times smaller means ÷ 4: 48 000 ÷ 4 = 12 000.', true),
-              opt('44 000 l', 'Con trừ đi 4 000. “Giảm đi 4 lần” là chia cho 4, không phải bớt đi 4.', 'You took 4 000 away. “4 times smaller” means ÷ 4, not minus 4.'),
-              opt('47 996 l', 'Con bớt đi 4. “Giảm đi 4 lần” là chia cho 4, không phải trừ đi 4.', 'You took 4 away. “4 times smaller” means ÷ 4, not minus 4.')
+              opt('6 000 l', 'Đúng! Giảm đi 4 lần là chia cho 4: 24 000 : 4 = 6 000.', 'Yes! 4 times smaller means ÷ 4: 24 000 ÷ 4 = 6 000.', true),
+              opt('96 000 l', 'Con nhân 4, tức là gấp lên 4 lần. “Giảm đi 4 lần” thì chia cho 4.', 'You multiplied by 4, which is 4 times as many. “4 times smaller” means ÷ 4.'),
+              opt('23 996 l', 'Con bớt đi 4. “Giảm đi 4 lần” là chia cho 4, không phải trừ đi 4.', 'You took 4 away. “4 times smaller” means ÷ 4, not minus 4.')
             ],
             explain: q('Gấp lên một số lần thì nhân, giảm đi một số lần thì chia.', '“Times as many” means multiply; “times smaller” means divide.') } }
         ]
@@ -292,14 +292,14 @@
             prompt: q('Hà tính 42 168 : 6 = 728. Hà sai ở đâu?', 'Ha works out 42 168 ÷ 6 = 728. What went wrong?'),
             options: [
               opt(['Hà quên viết 0 vào thương', 'Ha left a 0 out of the answer'], 'Đúng! Hạ 1, 1 bé hơn 6 nên phải viết 0. Thương đúng là 7 028.', 'Yes! Bring down 1: less than 6, so write 0. The right answer is 7 028.', true),
-              opt(['Hà nhân nhầm khi thử lại', 'Ha checked with the wrong sum'], 'Thử lại 728 × 6 = 4 368, khác xa 42 168, nên thương sai thật. Lỗi là thiếu số 0.', 'Checking gives 728 × 6 = 4 368, far from 42 168, so the answer is wrong. A 0 is missing.'),
+              opt(['Hà nhân nhầm khi thử lại', 'Ha made a mistake in the check'], 'Thử lại 728 × 6 = 4 368, khác xa 42 168, nên thương sai thật. Lỗi là thiếu số 0.', 'Checking gives 728 × 6 = 4 368, far from 42 168, so the answer is wrong. A 0 is missing.'),
               opt(['Hà chia từ phải sang trái', 'Ha divided from right to left'], 'Các chữ số 7, 2, 8 đều đúng thứ tự. Chỉ thiếu một số 0 sau số 7.', 'The digits 7, 2, 8 are in order. Only a 0 after the 7 is missing.')
             ],
             variants: [
               { prompt: q('Tú tính 27 045 : 9 = 35. Tú sai ở đâu?', 'Tu works out 27 045 ÷ 9 = 35. What went wrong?'),
                 options: [
                   opt(['Tú quên viết 0 vào thương', 'Tu left 0s out of the answer'], 'Đúng! Hạ 0 và hạ 4 đều bé hơn 9 nên mỗi lần viết 0. Thương đúng là 3 005.', 'Yes! Bringing down 0 and then 4 both give less than 9, so write 0 each time. The right answer is 3 005.', true),
-                  opt(['Tú nhân nhầm khi thử lại', 'Tu checked with the wrong sum'], 'Thử lại 35 × 9 = 315, khác xa 27 045, nên thương sai thật. Lỗi là thiếu các số 0.', 'Checking gives 35 × 9 = 315, far from 27 045. The 0s are missing.'),
+                  opt(['Tú nhân nhầm khi thử lại', 'Tu made a mistake in the check'], 'Thử lại 35 × 9 = 315, khác xa 27 045, nên thương sai thật. Lỗi là thiếu các số 0.', 'Checking gives 35 × 9 = 315, far from 27 045. The 0s are missing.'),
                   opt(['Tú chia từ phải sang trái', 'Tu divided from right to left'], 'Các chữ số 3, 5 đúng thứ tự. Chỉ thiếu hai số 0 ở giữa.', 'The digits 3, 5 are in order. Two 0s in the middle are missing.')
                 ],
                 explain: q('Mỗi lần hạ mà chưa chia được thì viết 0 vào thương.', 'Each time a bring-down is too small to divide, write 0 in the answer.') }

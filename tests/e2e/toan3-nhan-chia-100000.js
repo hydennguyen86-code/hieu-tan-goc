@@ -22,6 +22,8 @@ async function exploreMulDiv(page) {
   const msg = async () => page.textContent('[data-role="calc-pane"] [data-role="msg"]');
   const pad = async (d) => tap(page, '[data-role="pad"] button[data-digit="' + d + '"]');
   const oops = async () => page.getAttribute('[data-role="calc-pane"] [data-role="msg"] [data-oops]', 'data-oops');
+  const ringed = async () => page.$$eval('[data-role="calc"] rect.band[stroke]', (rs) => rs.map((r) => r.getAttribute('data-col')));
+  const lineNow = async () => page.$$eval('[data-role="calc"] text.dg-line', (ts) => ts.map((t) => t.textContent).join(''));
   // the machine: 21 427 × 3 step by step, then "Thử lại"
   for (let i = 0; i < 8 && await page.isEnabled('[data-role="step"]'); i++) await tap(page, '[data-role="step"]');
   await check(/21 427 × 3 = 64 281/.test(await out()), '21 427 × 3 = 64 281, got ' + await out());
@@ -30,20 +32,44 @@ async function exploreMulDiv(page) {
   // "Con tự làm": × with a forgotten carry
   await tap(page, '[data-role="who"] button[data-value="self"]');
   await check(!(await page.isVisible('[data-role="step"]')), 'self mode hides "Next step"');
+  await check((await ringed()).join() === '0', 'self mode rings the ones, the place asked about: ' + await ringed());
   await pad(1);                                                     // 3 × 7 = 21: write 1
+  await check((await ringed()).join() === '1', 'self mode rings the tens after the ones: ' + await ringed());
   await pad(6);                                                     // 3 × 2 = 6 without the carried 2
   await check((await oops()) === 'forgot-carry' && /quên cộng 2 đã nhớ/.test(await msg()), 'forgot carry is named');
-  for (const d of [8, 2, 4, 6]) await pad(d);                       // 64 281
+  for (const d of [8, 2, 4]) await pad(d);
+  // the last place (2 × 3 = 6) takes one or two digits, then "Viết"
+  await check(await page.isVisible('[data-role="pad"] [data-role="pad-write"]') && await page.isDisabled('[data-role="pad"] [data-role="pad-write"]'), 'last place: "Viết" shown, off until a digit is tapped');
+  await pad(6);
+  await tap(page, '[data-role="pad"] [data-role="pad-write"]');
   await check(/= 64 281/.test(await out()), 'self mode: 64 281 written by the child');
+  // a two-digit last place does not give itself away: 3 052 × 6 = 18 312 (wheel 1 -> 0 on 13 052)
+  await tap(page, '[data-role="example"] button[data-value="1"]');  // 13 052 × 6
+  await tap(page, '[data-role="a-down-4"]');                        // 03 052
+  for (const d of [2, 1, 3]) await pad(d);                          // 12 -> 2, 31 -> 1, 3
+  await check(!(await page.$('[data-role="pad"] button[data-digit="18"]')), 'no "18" key on the pad gives the answer away');
+  await check((await page.$$('[data-role="pad"] button[data-digit]')).length === 10, 'the last place shows the same ten digit keys');
+  await pad(8);
+  await tap(page, '[data-role="pad"] [data-role="pad-write"]');     // only the ones digit of 18
+  await check((await oops()) === 'last-ones' && /viết cả hai chữ số/.test(await msg()), 'writing only 8 of 18 is named');
+  await pad(1); await pad(8);
+  await check((await page.textContent('[data-role="pad"] [data-role="entry"]')).trim() === '18', 'the entry shows 18');
+  await tap(page, '[data-role="pad"] [data-role="pad-write"]');
+  await check(/3 052 × 6 = 18 312/.test(await out()), 'self mode: 18 312 written by the child, got ' + await out());
   await L.shot(page, 'toan3-nhan-chia-widget-self-mul');
   // "Con tự làm": ÷ with a too small and a too big quotient digit, and the 0
   await tap(page, '[data-role="op"] button[data-value=":"]');      // 36 248 : 4
   await pad(8);                                                     // 36 : 4, 8 is too small
   await check((await oops()) === 'too-small', 'a too small quotient digit is named');
   await pad(9);
-  await pad(1);                                                     // 2 : 4, 1 × 4 = 4 > 2
-  await check((await oops()) === 'too-big', 'a too big quotient digit is named');
+  // 2 : 4: the picture shows the number being divided ("02", ringed), as the pad asks "2 chia 4"
+  await check((await lineNow()) === '02' && (await page.$$('[data-role="calc"] rect.hi')).length === 1, 'the picture shows 02 ringed, got ' + await lineNow());
+  await pad(6);                                                     // 2 : 4, the 0 forgotten: 6 belongs to 24 : 4
+  await check((await oops()) === 'zero' && /2 bé hơn 4 nên không chia được, viết 0 vào thương/.test((await msg()).replace(/\u00a0/g, ' ')), 'the forgotten 0 is named, got ' + await oops());
   await pad(0);
+  await check((await lineNow()) === '0224', 'the picture shows 24 under the dividend, got ' + await lineNow());
+  await pad(7);                                                     // 24 : 4, 7 × 4 = 28 > 24
+  await check((await oops()) === 'too-big', 'a too big quotient digit is named');
   for (const d of [6, 2]) await pad(d);
   await check(/36 248 : 4 = 9 062/.test(await out()), 'self mode: 9 062 written by the child, got ' + await out());
   await L.shot(page, 'toan3-nhan-chia-widget-self-div');
