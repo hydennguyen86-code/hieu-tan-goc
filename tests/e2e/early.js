@@ -27,20 +27,46 @@ function fakeSpeech(mode) {
   const voices = mode === 'novoice'
     ? [{ name: 'Samantha', lang: 'en-US', localService: true, default: true }]
     : [{ name: 'Linh', lang: 'vi-VN', localService: true, default: false }, { name: 'Samantha', lang: 'en-US', localService: true, default: true }];
+  // Like a real engine: one utterance at a time, cancel() cuts it (no "end"). Each log entry says whether it was
+  // read to the end (done) or cut (cancelled), so the test can tell "heard" from "started then cut".
+  let current = null;
+  window.__TTS.cancels = 0;
   const fake = {
     getVoices() { return voices; },
     speak(u) {
-      if (String(u.text).trim()) window.__TTS.log.push({ text: u.text, lang: u.lang, voice: u.voice && u.voice.name });
+      window.__TTS.calls = (window.__TTS.calls || 0) + 1;   // every call, the silent unlock included
+      const entry = { text: u.text, lang: u.lang, voice: u.voice && u.voice.name, done: false, cancelled: false, started: false };
+      setTimeout(() => { if (!entry.cancelled) entry.started = true; }, 5);
+      if (String(u.text).trim()) window.__TTS.log.push(entry);
+      current = entry;
       if (mode === 'hang') return;
-      setTimeout(() => { if (mode === 'error') { if (u.onerror) u.onerror({ error: 'synthesis-failed' }); } else if (u.onend) u.onend({}); }, 15);
+      setTimeout(() => {
+        if (entry.cancelled) return;
+        if (mode === 'error') { if (u.onerror) u.onerror({ error: 'synthesis-failed' }); return; }
+        entry.done = true;
+        if (u.onend) u.onend({});
+      }, mode === 'sound' ? 50 : 15);   // "sound": slow enough that a tap can land while the question is still being read
     },
-    cancel() {}, pause() {}, resume() {}, addEventListener() {}
+    // A real Chrome on Mac can stop speaking for the rest of the page once an utterance is cut before it has even
+    // started (found with tests/e2e/early-real-voice.js): the app must never do that. The test taps like a child
+    // (after listening, not 5 ms after a reading began), so every such cut comes from the app itself.
+    cancel() {
+      window.__TTS.cancels++;
+      if (!current || current.done || current.cancelled) return;
+      if (!current.started && String(current.text).trim()) {
+        (window.__TTS.stalls = window.__TTS.stalls || []).push(location.hash + ' ' + String(current.text).slice(0, 24));
+      }
+      current.cancelled = true;
+    },
+    pause() {}, resume() {}, addEventListener() {}
   };
   Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
   window.SpeechSynthesisUtterance = function (text) { this.text = text; };
 }
 
 async function spoken(page) { return page.evaluate(() => (window.__TTS ? window.__TTS.log.map((x) => x.text) : [])); }
+/** A child who listens: wait until the app has finished reading (real or fake voice; muted ends at once). */
+async function listen(page) { await page.waitForFunction(() => !window.KL || !KL.speak || !KL.speak.speaking(), null, { timeout: 60000 }); }
 
 async function createGrade1(page) {
   await page.click('[data-act="new-learner"]');
@@ -60,6 +86,7 @@ async function answerEarly(page, box, q, wrongFirst) {
   assert.equal(await box.locator('input, textarea').count(), 0, q.id + ' asks for no typing');
   if (wrongFirst) {
     for (let i = 0; i < 6 && !(await box.locator('[data-analysis]').count()); i++) {   // a too-quick tap is not marked: tap again, like a child
+      await listen(page);
       await page.waitForTimeout(60);
       await box.locator('.opt[data-opt="' + (1 - right) + '"]').click();
     }
@@ -68,6 +95,7 @@ async function answerEarly(page, box, q, wrongFirst) {
     await box.locator('[data-act="retry"]').click({ timeout: 8000 });
   }
   for (let i = 0; i < 6; i++) {
+    await listen(page);
     await page.waitForTimeout(40);
     await box.locator('.opt[data-opt="' + right + '"]').click();
     if ((await box.getAttribute('data-done')) === '1') return;
@@ -75,33 +103,38 @@ async function answerEarly(page, box, q, wrongFirst) {
   throw new Error(q.id + ' never accepted the right answer');
 }
 
+/** A child's tap: never within a few ms of the previous one (sound mode only; other modes stay fast). */
+let PACE = 0;
+async function tap(page, sel) { await page.click(sel); if (PACE) await page.waitForTimeout(PACE); }
+
 async function explore(page, id) {
   if (id === 'm1-numbers-10') {
     await page.click('[data-role="view-count"]');
     const n = await page.locator('[data-role="tc-board"] .tc-apple').count();
-    for (let i = 0; i < n; i++) await page.click('[data-role="tc-board"] [data-apple="' + i + '"]');
-    await page.click('[data-role="tc-board"] [data-apple="0"]');   // counted twice: the widget says so, the count stays
-    await page.click('[data-role="shuffle"]');
-    for (let i = 0; i < n; i++) await page.click('[data-role="tc-board"] [data-apple="' + i + '"]');
-    await page.click('[data-role="view-frame"]');
-    for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-plus"]')) await page.click('[data-role="frame-plus"]');
-    for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-minus"]')) await page.click('[data-role="frame-minus"]');
+    for (let i = 0; i < n; i++) await tap(page, '[data-role="tc-board"] [data-apple="' + i + '"]');
+    await tap(page, '[data-role="tc-board"] [data-apple="0"]');   // counted twice: the widget says so, the count stays
+    await tap(page, '[data-role="shuffle"]');
+    for (let i = 0; i < n; i++) await tap(page, '[data-role="tc-board"] [data-apple="' + i + '"]');
+    await tap(page, '[data-role="view-frame"]');
+    for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-plus"]')) await tap(page, '[data-role="frame-plus"]');
+    for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-minus"]')) await tap(page, '[data-role="frame-minus"]');
   } else {
-    await page.click('[data-role="view-room"]');
-    await page.click('[data-role="light"]');
+    await tap(page, '[data-role="view-room"]');
+    await tap(page, '[data-role="light"]');
     assert.equal(await page.getAttribute('[data-role="dr-room"]', 'data-seen'), '', 'light off: nothing can be seen');
-    await page.click('[data-role="torch"]');
-    await page.click('[data-role="aim-right"]');
+    await tap(page, '[data-role="torch"]');
+    await tap(page, '[data-role="aim-right"]');
     assert.equal(await page.getAttribute('[data-role="dr-room"]', 'data-seen'), 'ball');
-    await page.click('[data-role="view-drum"]');
-    await page.click('[data-role="hit-soft"]');
-    await page.click('[data-role="hit-strong"]');
+    await tap(page, '[data-role="view-drum"]');
+    await tap(page, '[data-role="hit-soft"]');
+    await tap(page, '[data-role="hit-strong"]');
   }
   const tasks = await page.locator('[data-task]').count();
   for (let i = 0; i < tasks; i++) assert.ok(await page.locator('[data-task]').nth(i).isChecked(), id + ': every explore task ticks itself from the widget');
 }
 
 async function runEarly(page, id, mode, shots) {
+  PACE = mode === 'sound' || mode === 'real' ? 150 : 0;
   const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
   const shot = async (name) => { if (shots) await L.shot(page, shots + '-' + name); };
 
@@ -125,7 +158,9 @@ async function runEarly(page, id, mode, shots) {
   }
   if (mode === 'error') await page.waitForSelector('[data-role="speak-note"][data-state="error"]');
   await shot('hook');
+  await listen(page);
   await page.click('.step-body[data-step="hook"] .opt[data-opt="' + (lesson.steps.hook.answer || 0) + '"]');
+  await listen(page);
   await L.next(page);
 
   await L.waitStep(page, 'explore');
@@ -137,8 +172,9 @@ async function runEarly(page, id, mode, shots) {
   await L.waitStep(page, 'why');
   let wrongDone = false;
   for (let guard = 0; guard < 60; guard++) {
+    await listen(page);
     const more = page.locator('[data-act="chain-next"]:visible');
-    if (await more.count()) { await more.first().click(); continue; }
+    if (await more.count()) { await more.first().click(); await listen(page); continue; }
     const qid = await page.evaluate(() => { const el = [...document.querySelectorAll('.step-body .question[data-done="0"]')].find((e) => e.offsetParent !== null); return el ? el.getAttribute('data-qid') : null; });
     if (qid) {
       const q = lesson.steps.why.blocks.find((b) => b.type === 'check' && b.question.id === qid).question;
@@ -149,6 +185,15 @@ async function runEarly(page, id, mode, shots) {
     break;
   }
   await shot('why');
+  if (mode === 'sound') {   // the closing line of every chain and every callout was HEARD (read to the end, not cut by the next reading)
+    const heard = await page.evaluate(() => window.__TTS.log.filter((x) => x.done).map((x) => x.text).join(' | '));
+    const must = [];
+    lesson.steps.why.blocks.forEach((b) => {
+      if (b.type === 'chain') must.push(b.items[b.items.length - 1].text.vi);
+      if (b.type === 'callout') must.push(b.text.vi);
+    });
+    must.forEach((t) => assert.ok(heard.indexOf(t.replace(/\*\*/g, '').slice(0, 14)) >= 0, id + ': "' + t + '" was not heard to the end'));
+  }
   await L.next(page);
   await L.waitStep(page, 'summary');
   if (await page.locator('.terms-fold, .terms').count()) throw new Error('grade 1 hides the word table');
@@ -161,6 +206,12 @@ async function runEarly(page, id, mode, shots) {
     for (let i = 0; i < qs.length; i++) {
       const wrap = page.locator('.q-wrap[data-q-index="' + i + '"]');
       assert.ok(await wrap.isVisible(), step + ' question ' + (i + 1) + ' is on screen');
+      if (mode === 'sound' && step === 'practice' && i === 0) {   // a tap while the question is still being read is not marked
+        await page.waitForFunction((t) => KL.speak.readingTag() === t, 'q:' + qs[0].id, { timeout: 5000 });
+        await wrap.locator('.opt[data-opt="' + qs[0].options.findIndex((o) => o.correct) + '"]').click();
+        await wrap.locator('[data-fast]').waitFor();
+        assert.equal(await wrap.locator('.question').getAttribute('data-done'), '0', 'tapping before the question was heard is not marked');
+      }
       assert.equal(await page.locator('.step-body .q-wrap:visible').count(), 1, 'one question per screen');
       await answerEarly(page, wrap.locator('.question'), qs[i], step === 'practice' && i === 0);
       if (i === 0) await shot(step);
@@ -209,6 +260,8 @@ async function main() {
         if (mode === 'sound') {
           const said = await spoken(page);
           assert.ok(said.length > 20, 'many screens were read aloud');
+          const stalls = await page.evaluate(() => window.__TTS.stalls || []);
+          assert.deepEqual(stalls, [], 'readings cut before they started (stalls Chrome on Mac): ' + stalls.join(' | '));
           const bad = said.filter((s) => /[=<>+*_]/.test(s));
           assert.deepEqual(bad, [], 'spoken text has no symbols');
         }
@@ -222,6 +275,20 @@ async function main() {
         if (shotsDir) await page.screenshot({ path: path.join(shotsDir, 'fail-' + mode + '-' + view + '.png'), fullPage: true });
       } finally { await browser.close(); }
     }
+  }
+  {   // grades 3–9: no read-aloud at all, not even the silent unlock on the first tap
+    const { browser, context, page, errors } = await L.open({ context: { viewport: VIEW.phone } });
+    await context.addInitScript(fakeSpeech, 'sound');
+    await page.reload(); await page.waitForSelector('html[data-ready="1"]');
+    try {
+      await L.pickProfile(page, 'p3');
+      await L.runLesson(page, 'm3-mul-div');
+      const calls = await page.evaluate(() => window.__TTS.calls || 0);
+      assert.equal(calls, 0, 'grade 3: the speech engine was called ' + calls + ' times');
+      assert.equal(await page.locator('[data-role="speak-bar"], .speak-btn').count(), 0, 'grade 3: no loudspeaker on screen');
+      if (errors.length) throw new Error(errors.join('\n'));
+      results.push('grade 3 (m3-mul-div): no speech at all: ok');
+    } catch (e) { results.push('grade 3: FAIL ' + e.message); } finally { await browser.close(); }
   }
   console.log((process.env.BROWSER || 'chromium') + '\n' + results.join('\n'));
   if (results.some((r) => r.indexOf('FAIL') >= 0)) process.exit(1);

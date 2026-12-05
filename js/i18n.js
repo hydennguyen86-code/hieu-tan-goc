@@ -305,7 +305,14 @@
     voiceNone:      { vi: 'Máy này chưa có giọng tiếng Việt. Bài lớp 1–2 vẫn học được nếu bố mẹ đọc cùng.', en: 'This device has no Vietnamese voice. Grade 1–2 lessons still work if a parent reads along.' },
     voiceNoEngine:  { vi: 'Trình duyệt này không có chức năng đọc thành tiếng.', en: 'This browser cannot read aloud.' },
     voiceTest:      { vi: 'Thử giọng', en: 'Test the voice' },
-    voiceTestDone:  { vi: 'Kết quả: {r}', en: 'Result: {r}' },
+    voiceTestDone:  { vi: '{plain} (mã: {r})', en: '{plain} (code: {r})' },
+    voiceR_end:     { vi: 'Đã đọc xong câu thử.', en: 'The test sentence was read to the end.' },
+    voiceR_muted:   { vi: 'Bé đang chọn tắt tiếng.', en: 'The learner has the sound turned off.' },
+    voiceR_novoice: { vi: 'Máy chưa có giọng tiếng Việt.', en: 'This device has no Vietnamese voice.' },
+    voiceR_noengine: { vi: 'Trình duyệt này không đọc thành tiếng được.', en: 'This browser cannot read aloud.' },
+    voiceR_error:   { vi: 'Giọng đọc báo lỗi.', en: 'The voice reported an error.' },
+    voiceR_timeout: { vi: 'Giọng đọc không báo đã đọc xong; app tự bỏ qua.', en: 'The voice never said it had finished; the app moved on.' },
+    voiceR_stopped: { vi: 'Lần đọc bị ngắt.', en: 'The reading was cut off.' },
     voiceSample:    { vi: 'Con đếm xem có mấy quả táo. Một, hai, ba. Có ba quả táo.', en: 'Let us count the apples. One, two, three. There are three apples.' },
     voiceHelp:      { vi: 'Cách thêm giọng tiếng Việt: trên iPad và iPhone vào Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói, Tiếng Việt. Trên Android vào Cài đặt, tìm "Chuyển văn bản thành giọng nói", chọn bộ đọc của Google và tải dữ liệu tiếng Việt (chưa thử trên máy Android thật). Trên Mac có sẵn giọng Linh.', en: 'To add a Vietnamese voice: on iPad and iPhone open Settings, Accessibility, Spoken Content, Voices, Vietnamese. On Android open Settings, search "Text-to-speech", choose the Google engine and download Vietnamese (not yet tried on a real Android device). Macs already have the voice Linh.' }
   };

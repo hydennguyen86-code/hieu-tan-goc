@@ -112,7 +112,7 @@ Nút đồ thị (manifest, chỉ Fable sửa): `{ id, title: Bi, grade: 3–9 (
 
 ```js
 { app: 'kid-learning', schema: 1, createdAt, updatedAt,
-  settings: { lang: 'vi'|'both'|'en', activeProfile: 'p7'|'p3'|null },
+  settings: { lang: 'vi'|'both'|'en', activeProfile: 'p7'|'p3'|null, langBy: { [profileId]: lang }, soundBy: { [profileId]: false } /* bé lớp 1–2 tắt đọc thành tiếng; chỉ lưu false */ },
   profiles: { p7: Profile, p3: Profile } }
 Profile = { id, name, grade, avatar, createdAt, unlockAll: bool,
   lessons: { [lessonId]: { status: 'new'|'started'|'done', stepsDone: [tên bước], hook: {choice}|null,
@@ -353,6 +353,8 @@ Trẻ lớp 3 lười đọc khi màn hình nhiều chữ. Từ nay mọi bài m
 4. Sơ đồ tổng kết: mỗi ô là một HÌNH (đồ vật, số, phép tính) kèm nhãn ≤ 5 từ. Không viết câu trong sơ đồ.
 5. Chữ trong hình chủ yếu là số và phép tính; nhãn chữ ≤ 5 từ, cỡ ≥ 18 trong khung 400×220.
 6. Song ngữ là thế mạnh của app: mặc định vẫn Việt + Anh, bé tự chọn VI / VI+EN / EN (mỗi bé nhớ lựa chọn riêng). Lớp 3 thì bảng "Từ mới" gập lại.
+
+**Lớp 1–2:** chặt hơn lớp 3, thêm giới hạn cho đề, đáp án và phản hồi; lớp 1 chỉ có câu hai đáp án có hình. Chi tiết ở `docs/LOP1-LOP2.md` §2 và §9 (`tests/visual-first.test.js` kiểm).
 
 **Lớp 7 (bắt buộc như lớp 3, giới hạn rộng hơn):** mọi mắt xích `chain` là thẻ hình, chữ ≤ 24 từ; khối `text` ≤ 40 từ; `callout` ≤ 45 từ; đề `check` ≤ 35 từ; ý chính 3–6 thẻ hình, mỗi thẻ ≤ 14 từ; sơ đồ tổng kết là hình có nhãn ngắn (≤ 6 từ mỗi nhãn), được dùng ký hiệu, công thức, mũi tên, trục, đồ thị.
 

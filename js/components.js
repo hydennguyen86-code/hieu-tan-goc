@@ -88,7 +88,7 @@
       e.preventDefault(); e.stopPropagation();
       if (!KL.speak) return;
       b.classList.add('speak-on');
-      KL.speak.say(typeof what === 'function' ? what() : what, { onend: function () { b.classList.remove('speak-on'); } });
+      KL.speak.say(typeof what === 'function' ? what() : what, { tag: typeof opts.tag === 'function' ? opts.tag() : opts.tag, onend: function () { b.classList.remove('speak-on'); } });
     });
     return b;
   }
@@ -231,7 +231,9 @@
   function question(q, opts) {
     opts = opts || {};
     var G = KL.guard, track = opts.track || null, prof = track ? track.profile : {};
-    var early = !!(opts.ctx && KL.isEarly && KL.isEarly(opts.ctx.grade));   // grades 1–2: read aloud, big buttons, no written gate
+    var early = !!(opts.ctx && KL.isEarly && KL.isEarly(opts.ctx.grade));   // grades 1–2: read aloud, big buttons
+    var noGate = early && opts.ctx.grade === 1;   // grade 1 cannot read: no written "why was it wrong?" gate (grade 2 keeps it, read aloud)
+    var tag = 'q:' + (q.id || '');               // names the reading of this question (KL.speak), for the anti-guessing clock
     var saved = opts.saved || null;
     var tries = saved ? saved.tries : 0;
     var first = saved ? saved.first : null;
@@ -248,7 +250,7 @@
     var promptHost = h('div.q-prompt-host', null, bi(q.prompt, 'p', 'q-prompt'));
     function script() { return [cur.prompt].concat(cur.options ? cur.options.map(function (o) { return o.text; }) : []); }
     var root_ = h('div.question.q-' + q.type + (early ? '.q-early' : ''), { 'data-qid': q.id || '', 'data-done': done ? '1' : '0', 'data-locked': '0' }, [
-      h('div.q-head', null, [q.kind && !early ? bi(t('kind_' + q.kind), 'span', 'chip chip-kind') : null, promptHost, early ? speakBtn(script, { act: 'speak-q' }) : null]),
+      h('div.q-head', null, [q.kind && !early ? bi(t('kind_' + q.kind), 'span', 'chip chip-kind') : null, promptHost, early ? speakBtn(script, { act: 'speak-q', tag: tag }) : null]),
       q.figure ? figure(q.figure, opts.ctx) : null,
       body, out, extra
     ]);
@@ -289,6 +291,12 @@
       clear(extra);
     }
     root_.klScript = script;   // the lesson runner reads this aloud ("Nghe lại", auto-read after a tap)
+    root_.klTag = tag;
+    /** Grades 1–2 hear the question: a tap while it is still being read, or right after, is a blind click. */
+    function tooFastEarly() {
+      if (!KL.speak) return Date.now() - shownAt < G.fastThresholdEarly();
+      return KL.speak.readingTag() === tag || Date.now() - Math.max(shownAt, KL.speak.endedAt(tag)) < G.fastThresholdEarly();
+    }
     /** Timed reading bar; calls next() when the minimum reading time has passed. */
     function readBar(text, next) {
       var ms = G.readTime(text), fill = h('span'), bar = h('div.readbar', { 'data-readbar': '1', role: 'progressbar', 'aria-label': I.plain(t('readFirst')) }, fill);
@@ -343,22 +351,25 @@
         function choose(idx, b) {
           if (done || locked || b.disabled) return;
           var o = cur.options[idx];
-          if (track && tries === 0 && Date.now() - shownAt < (early ? G.fastThresholdEarly() : G.fastThreshold(cur))) {   // blind click: not evaluated at all
+          if (track && tries === 0 && (early ? tooFastEarly() : Date.now() - shownAt < G.fastThreshold(cur))) {   // blind click: not evaluated at all
             G.noteFast(prof);
             G.logMistake(prof, { lesson: track.lessonId, step: track.step, q: q.id, opt: null, type: 'mcq', fast: true });
             persist();
             var fastMsg = early ? t('earlyListenFirst') : t(G.needConfidence(prof) ? 'fastAgain' : 'fastNote');
             clear(out).appendChild(h('div.fb.fb-info', { 'data-fast': '1' }, [icon('clock', 20), bi(fastMsg)]));
-            if (early && KL.speak) KL.speak.say(fastMsg);
+            if (early && KL.speak) KL.speak.say([fastMsg].concat(script()), { tag: tag });   // "listen first", then the question again
             draw();
             return;
           }
           if (o.correct) {
             b.classList.add('opt-right');
+            // only ONE reading: the lesson runner may read "right!" together with what the answer unlocks
+            root_.klLastSaid = [t('earlyRight'), o.feedback];
+            root_.klSpoken = false;              // the runner sets it when it reads "right!" together with what comes next
             attempt(true, idx);
+            if (early && KL.speak && !root_.klSpoken) KL.speak.say(root_.klLastSaid);
             btns.forEach(function (x) { x.disabled = true; });
             finish([bi(o.feedback, 'div')], [t('earlyRight'), o.feedback]);
-            if (early && KL.speak) KL.speak.say([t('earlyRight'), o.feedback]);
             return;
           }
           b.classList.add('opt-wrong');
@@ -366,7 +377,7 @@
           setLocked(true);
           var entry = attempt(false, idx);
           if (track) { G.setPending(prof, pkey, { type: 'mcq', opt: idx, variant: variant }); persist(); }
-          if (early) earlyAnalysis(idx, true); else analysis(idx, entry);
+          if (noGate) earlyAnalysis(idx, true); else analysis(idx, entry, early);
         }
         /** Grades 1–2: no written gate. The analysis is read aloud; "Try again" wakes up when BOTH the minimum
          *  pause has passed and the voice has finished (muted / no voice / error: the pause alone). */
@@ -382,21 +393,23 @@
               variant = (variant + 1) % variants.length; cur = variants[variant];
               clear(out);
               draw();
-              if (KL.speak) KL.speak.say(script());
+              if (KL.speak) KL.speak.say(script(), { tag: tag });
             } }));
           }
           slot.appendChild(readBar(o.feedback, function () { clear(slot); timeUp = true; ready(); }));
           if (speakNow && KL.speak) KL.speak.say([t('earlyNotYet'), o.feedback], { onend: function () { voiceDone = true; if (root_.isConnected) ready(); } });
         }
-        function analysis(idx, entry) {
+        function analysis(idx, entry, speakNow) {
           var o = cur.options[idx], slot = h('div');
           clear(out).appendChild(h('div', { 'data-analysis': '1' }, fb(false, [bi(t('yourChoice'), 'div', 'muted small'), bi(o.text, 'div', 'chosen-text'),
-            bi(o.feedback, 'div', 'analysis-text'), bi(t('firstOnly'), 'div', 'muted small'), slot])));
+            bi(o.feedback, 'div', 'analysis-text'), early ? speakBtn([t('earlyNotYet'), o.feedback]) : null, bi(t('firstOnly'), 'div', 'muted small'), slot])));
           slot.appendChild(readBar(o.feedback, function () { gate(idx, entry); }));
+          if (early && speakNow && KL.speak) KL.speak.say([t('earlyNotYet'), o.feedback]);   // grade 2: the analysis is also read aloud
         }
         function gate(idx, entry) {
           var g = G.buildGate(cur, idx), correctIndex = -1;
-          var box = h('div.gate', { 'data-gate': '1' }, [bi(t('gateTitle'), 'strong'), bi(g.prompt, 'p', 'gate-prompt')]);
+          var box = h('div.gate', { 'data-gate': '1' }, [bi(t('gateTitle'), 'strong'), bi(g.prompt, 'p', 'gate-prompt'),
+            early ? speakBtn([g.prompt].concat(g.options.map(function (x) { return x.text; })), { act: 'speak-gate' }) : null]);
           g.options.forEach(function (go, gi) {
             if (go.correct) correctIndex = gi;
             box.appendChild(h('button.opt.gate-opt', { type: 'button', 'data-g': gi, onclick: function () {
@@ -410,10 +423,11 @@
               } else {
                 if (track) { G.noteGate(prof, false); if (entry) entry.gate = 'fail'; persist(); }
                 root_.klGate = null;
-                analysis(idx, entry);
+                analysis(idx, entry, early);
                 out.insertBefore(h('div.fb.fb-info', { 'data-gate-fail': '1' }, [icon('bulb', 20), bi(t('gateFailed'))]), out.firstChild);
               }
             } }, [h('span.opt-mark'), bi(go.text)]));
+            if (early) box.appendChild(speakBtn(go.text, { act: 'speak-gate-opt' }));   // grade 2: each reason can be heard
           });
           if (KL.ai && KL.ai.configured() && KL.ai.settings().gradeExplain) {   // optional: explain in your own words, AI comments (never replaces the gate)
             var ta = h('textarea.text-input.explain-own', { rows: 2, maxlength: 400, 'data-role': 'explain-own', 'aria-label': I.plain(t('explainOwn')) }), aiOut = h('div', { 'aria-live': 'polite' });
@@ -427,7 +441,7 @@
           }
           root_.klGate = { correctIndex: correctIndex };
           clear(out).appendChild(box);   // the analysis is hidden now: the child answers from what they read
-          box.appendChild(h('button.btn.btn-ghost.btn-small', { type: 'button', 'data-act': 'gate-reread', onclick: function () { root_.klGate = null; analysis(idx, entry); } }, bi(t('gateReread'))));
+          box.appendChild(h('button.btn.btn-ghost.btn-small', { type: 'button', 'data-act': 'gate-reread', onclick: function () { root_.klGate = null; analysis(idx, entry, early); } }, bi(t('gateReread'))));
         }
         if (pending && pending.type === 'mcq' && variants[pending.variant || 0] && variants[pending.variant || 0].options[pending.opt]) {
           variant = pending.variant || 0; cur = variants[variant];
@@ -439,7 +453,7 @@
         } else if (pending && pending.type === 'mcq') {   // came back (reload, Home then Back...) while still owing the gate: stay locked
           btns.forEach(function (b) { b.disabled = true; if (+b.getAttribute('data-opt') === pending.opt) b.classList.add('opt-wrong'); });
           setLocked(true); root_.setAttribute('data-resumed', '1');
-          if (early) earlyAnalysis(pending.opt, false); else analysis(pending.opt, lastEntry());
+          if (noGate) earlyAnalysis(pending.opt, false); else analysis(pending.opt, lastEntry(), false);
         }
       },
 

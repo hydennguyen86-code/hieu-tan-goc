@@ -112,3 +112,38 @@ test('grades 3–9 keep three to five answers', () => {
   mcq.options = mcq.options.filter((o) => o.correct).concat(mcq.options.filter((o) => !o.correct).slice(0, 1));
   assert.match(KL.validate.lesson(l).join('\n'), /at least 3/);
 });
+
+test('a tagged reading tells when the question has been read out (anti-guessing clock starts there)', async () => {
+  const { KL, ctx } = load({ manifest: false });
+  ctx.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  let pending = null;
+  ctx.speechSynthesis = { getVoices: () => [{ name: 'Linh', lang: 'vi-VN' }], cancel() {}, speak(u) { pending = u; } };
+  assert.equal(KL.speak.endedAt('q:a'), 0);
+  const done = new Promise((resolve) => KL.speak.say('Có mấy quả?', { tag: 'q:a', onend: resolve }));
+  assert.equal(KL.speak.readingTag(), 'q:a', 'while the question is read, its tag is current');
+  await new Promise((r) => setTimeout(r, 120));   // say() waits a moment before talking to the engine
+  pending.onend();
+  assert.equal(await done, 'end');
+  assert.equal(KL.speak.readingTag(), null);
+  assert.ok(KL.speak.endedAt('q:a') > 0, 'the end time is kept');
+  const late = pending;   // an engine that reports "end" late for a cut reading must not disturb the new one
+  const second = new Promise((resolve) => KL.speak.say('Câu khác.', { tag: 'q:b', onend: resolve }));
+  await new Promise((r) => setTimeout(r, 120));
+  late.onend();
+  assert.equal(KL.speak.readingTag(), 'q:b');
+  KL.speak.stop();
+  assert.equal(await second, 'stopped');
+  assert.ok(KL.speak.endedAt('q:b') > 0, 'a cut reading also counts as ended');
+});
+
+test('readings asked for in quick succession reach the engine as one (Chrome stalls on cancel-before-start)', async () => {
+  const { KL, ctx } = load({ manifest: false });
+  ctx.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  const spoken = [];
+  ctx.speechSynthesis = { getVoices: () => [{ name: 'Linh', lang: 'vi-VN' }], cancel() {}, speak(u) { spoken.push(u.text); setTimeout(() => u.onend(), 1); } };
+  KL.speak.say('Đúng rồi!');
+  KL.speak.say('Một lần nữa.');
+  const last = new Promise((resolve) => KL.speak.say(['Đúng rồi!', 'Câu tiếp theo.'], { onend: resolve }));
+  assert.equal(await last, 'end');
+  assert.deepEqual(spoken, ['Đúng rồi!', 'Câu tiếp theo.'], 'only the last reading was sent to the engine');
+});

@@ -15,7 +15,9 @@
   function q(vi, en) { return { vi: vi, en: en }; }
   function searchUrl(s) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s); }
   function pic(inner) { return '<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="120" rx="14" fill="#f8fafc"/>' + inner + '</svg>'; }
-  function cross(x, y, r) { return '<path d="M' + (x - r) + ',' + (y - r) + ' L' + (x + r) + ',' + (y + r) + ' M' + (x + r) + ',' + (y - r) + ' L' + (x - r) + ',' + (y + r) + '" stroke="' + RED + '" stroke-width="7" stroke-linecap="round"/>'; }
+  /** "no / not" mark. In answer pictures it is grey, never red: red would look like "this answer is wrong". */
+  function cross(x, y, r, color) { return '<path d="M' + (x - r) + ',' + (y - r) + ' L' + (x + r) + ',' + (y + r) + ' M' + (x + r) + ',' + (y - r) + ' L' + (x - r) + ',' + (y + r) + '" stroke="' + (color || RED) + '" stroke-width="7" stroke-linecap="round"/>'; }
+  var GREY = '#475569';
 
   /* ---------- drawing kit (strings): every part centred on (x, y), s = scale ---------- */
   function g(x, y, s, inner) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">' + inner + '</g>'; }
@@ -128,10 +130,10 @@
     steps: {
       hook: {
         scenario: q('Bin vào nhà kho tối om để tìm quả bóng.', 'Bin goes into a pitch-dark shed to find a ball.'),
-        figure: { svg: figHook, alt: q('Nhà kho tối om, cửa mở hé, không thấy gì.', 'A pitch-dark shed, the door a little open, nothing to see.') },
+        figure: { svg: figHook, alt: q('Nhà kho tối om, cửa đóng kín, không thấy gì.', 'A pitch-dark shed, the door shut, nothing to see.') },
         prompt: q('Tối om như vậy, Bin có thấy quả bóng không?', 'In the pitch dark, can Bin see the ball?'),
         options: [
-          { text: q('Không thấy', 'No'), svg: pic(darkBox(eye(80, 60, 1) + cross(80, 60, 30))), alt: q('Hộp tối om, con mắt bị gạch chéo.', 'A dark box and a crossed-out eye.') },
+          { text: q('Không thấy', 'No'), svg: pic(darkBox(eye(80, 60, 1) + cross(80, 60, 30, '#94a3b8'))), alt: q('Hộp tối om, con mắt bị gạch chéo.', 'A dark box and a crossed-out eye.') },
           { text: q('Vẫn thấy', 'Yes'), svg: pic(darkBox(ball(80, 66, 30))), alt: q('Hộp tối, vẫn có quả bóng đỏ.', 'A dark box with a red ball in it.') }
         ],
         answer: 0,
@@ -171,13 +173,13 @@
             { text: q('Trống đứng yên thì không kêu.', 'A still drum makes no sound.'), svg: chainStill, alt: q('Cái trống đứng yên và cái tai bị gạch chéo.', 'A still drum and a crossed-out ear.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ cố nhìn sẽ thấy trong bóng tối. Không có ánh sáng thì mắt không thấy.', 'Some think staring hard helps in the dark. Without light, eyes cannot see.') },
-          { type: 'callout', kind: 'warning', text: q('Không nhìn thẳng Mặt Trời. Không nhét đồ vào tai, mũi. Không nếm thứ lạ.', 'Never look straight at the Sun. Never put things in your ears or nose. Never taste strange things.') },
+          { type: 'callout', kind: 'warning', text: q('Không nhìn thẳng Mặt Trời. Không nhét đồ vào tai, mũi. Không nếm thứ lạ. Tránh tiếng quá to.', 'Never look straight at the Sun. Never put things in your ears or nose. Never taste strange things. Keep away from very loud noise.') },
           { type: 'check', question: {
             id: 'w-still', type: 'mcq', prompt: q('Mặt trống đứng yên. Trống có kêu không?', 'The drum skin is still. Does the drum make a sound?'),
             figure: { svg: card(drum(200, 96, 1.5, false), 220), alt: q('Cái trống đứng yên, hạt gạo nằm yên.', 'A still drum, the rice grains lying still.') },
             options: [
-              { text: q('Không kêu', 'No sound'), svg: pic(drum(80, 44, 0.85, false)), alt: q('Trống đứng yên.', 'A still drum.'), correct: true, feedback: q('Đúng. Mặt trống không rung thì không có tiếng.', 'Yes. The skin is not shaking, so there is no sound.') },
-              { text: q('Có kêu', 'It makes a sound'), svg: pic(drum(66, 60, 0.75, true)), alt: q('Trống có vạch rung.', 'A drum with shaking lines.'), feedback: q('Tiếng trống chỉ có khi mặt trống rung. Trống đứng yên thì im lặng.', 'A drum only sounds while its skin shakes. A still drum is quiet.') }
+              { text: q('Không kêu', 'No sound'), svg: pic(ear(80, 60, 1.2) + cross(80, 60, 34, GREY)), alt: q('Cái tai bị gạch chéo: không nghe thấy gì.', 'A crossed-out ear: nothing to hear.'), correct: true, feedback: q('Đúng. Mặt trống không rung thì không có tiếng.', 'Yes. The skin is not shaking, so there is no sound.') },
+              { text: q('Có kêu', 'It makes a sound'), svg: pic(ear(56, 60, 1.2) + waves(96, 60, 3, 1)), alt: q('Cái tai và các vạch tiếng.', 'An ear and sound lines.'), feedback: q('Tiếng trống chỉ có khi mặt trống rung. Trống đứng yên thì im lặng.', 'A drum only sounds while its skin shakes. A still drum is quiet.') }
             ],
             explain: q('Vật rung thì phát ra tiếng. Không rung thì không có tiếng.', 'Shaking things make sound. No shaking, no sound.')
           } }
@@ -199,7 +201,7 @@
             prompt: q('Na nói: ngạt mũi vẫn ngửi rõ. Na đúng không?', 'Na says: a blocked nose still smells well. Is Na right?'),
             figure: { svg: figNoseBlocked, alt: q('Cái mũi bị bịt, bên cạnh là bánh mì thơm.', 'A blocked nose next to warm bread.') },
             options: [
-              { text: q('Na sai', 'Na is wrong'), svg: pic(nose(80, 56, 1.1) + '<rect x="56" y="74" width="48" height="10" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>'), alt: q('Mũi bị bịt.', 'A blocked nose.'), correct: true, feedback: q('Đúng. Mũi bị tắc thì mùi khó vào, nên ngửi kém đi.', 'Yes. A blocked nose lets little smell in, so you smell less.') },
+              { text: q('Na sai', 'Na is wrong'), svg: pic(nose(60, 60, 1.1) + smell(104, 84) + cross(112, 62, 22, GREY)), alt: q('Cái mũi, hơi thơm bị gạch chéo: ngửi kém đi.', 'A nose, and the smell crossed out: smelling less.'), correct: true, feedback: q('Đúng. Mũi bị tắc thì mùi khó vào, nên ngửi kém đi.', 'Yes. A blocked nose lets little smell in, so you smell less.') },
               { text: q('Na đúng', 'Na is right'), svg: pic(nose(70, 60, 1.1) + smell(110, 70)), alt: q('Mũi ngửi thấy mùi.', 'A nose smelling.'), feedback: q('Khi bị cảm, mũi tắc, con thấy đồ ăn kém thơm. Mũi cần thông mới ngửi rõ.', 'When you have a cold, food smells weaker. A nose must be clear to smell well.') }
             ],
             explain: q('Mũi thông thì mới ngửi rõ mùi.', 'A clear nose smells best.') },

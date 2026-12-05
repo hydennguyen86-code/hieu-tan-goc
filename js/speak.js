@@ -6,8 +6,12 @@
  *    screen only when the child tapped within the last moment (KL.speak.tappedRecently).
  *  - textFor() turns symbols into words ("7 + 2 = ?" -> "7 cộng 2 bằng mấy?") so the voice reads maths right.
  *    A Bi may carry say: { vi, en } when the spoken words must differ from the shown text.
- * Pure parts (textFor, sentences, pickVoice) are unit-tested in tests/speak.test.js; the browser parts are
- * exercised by tests/e2e/early.js with a fake speech engine and by hand with the real one.
+ *  - One reading at a time: a new say() cuts the old one. Callers that reveal several things at once read them in
+ *    ONE say([...]) call (the lesson runner does), otherwise only the last thing would be heard.
+ *  - say(…, { tag }) names what is read ('q:<id>' for a question); KL.speak.readingTag() / endedAt(tag) let the
+ *    anti-guessing clock start when the question has been read out, not when it appeared.
+ * Pure parts (textFor, sentences, pickVoice) are unit-tested in tests/early-grades.test.js; the browser parts are
+ * exercised by tests/e2e/early.js with a fake speech engine and by tests/e2e/early-real-voice.js with the real one.
  */
 (function (root) {
   'use strict';
@@ -69,7 +73,7 @@
   }
 
   /* ---------- browser engine ---------- */
-  var st = { token: 0, speaking: false, timer: null, pendingEnd: null, lastTap: 0, unlocked: false, listeners: [], voicesSeen: false };
+  var st = { token: 0, speaking: false, timer: null, pendingEnd: null, lastTap: 0, unlocked: false, listeners: [], voicesSeen: false, tag: null, ended: {} };
 
   function engine() {
     try { return root.speechSynthesis && typeof root.SpeechSynthesisUtterance === 'function' ? root.speechSynthesis : null; }
@@ -77,6 +81,7 @@
   }
   function voices() { var e = engine(); if (!e) return []; try { return e.getVoices() || []; } catch (x) { return []; } }
   // Give-up timer for voices that never say "end". Tests shrink it with window.__KL_SPEECH_TIMEOUT_SCALE (or config).
+  var SETTLE_MS = 60;
   var config = { timeoutScale: typeof root.__KL_SPEECH_TIMEOUT_SCALE === 'number' ? root.__KL_SPEECH_TIMEOUT_SCALE : 1 };
   function scale() { return config.timeoutScale; }
   function notify() { st.listeners.slice().forEach(function (fn) { try { fn(st.speaking); } catch (e) { /* ignore */ } }); }
@@ -98,6 +103,8 @@
     if (token !== st.token) return;
     root.clearTimeout(st.timer); st.timer = null;
     st.speaking = false;
+    if (st.tag) st.ended[st.tag] = Date.now();
+    st.tag = null;
     if (reason !== 'empty') st.lastReason = reason;
     var cb = st.pendingEnd; st.pendingEnd = null;
     notify();
@@ -112,6 +119,8 @@
     var cb = st.pendingEnd; st.pendingEnd = null;
     root.clearTimeout(st.timer); st.timer = null;
     var was = st.speaking; st.speaking = false;
+    if (st.tag) st.ended[st.tag] = Date.now();
+    st.tag = null;
     if (was) notify();
     if (cb) { try { cb('stopped'); } catch (x) { /* ignore */ } }
     void token;
@@ -126,11 +135,15 @@
     var text = list.map(function (b) { var s = textFor(b, lang); return s && !/[.!?…]$/.test(s) ? s + '.' : s; }).filter(Boolean).join(' ');
     var token = ++st.token;
     st.pendingEnd = opts.onend || null;
+    st.tag = opts.tag || null;
     var why = !text ? 'empty' : status(lang);
     if (why === 'muted' && opts.force) why = 'ok';   // the parent's "test the voice" button ignores a child's mute
     if (why !== 'ok') { root.setTimeout(function () { finish(token, why); }, 0); return token; }
     var e = engine(), voice = pickVoice(voices(), lang), chunks = sentences(text), i = 0;
     st.speaking = true; notify();
+    // Wait a moment before talking to the engine: readings asked for in quick succession (two taps, or "right!"
+    // followed at once by more) then reach the engine as ONE speak. Chrome on Mac stops speaking for the rest of the
+    // page when an utterance is cancelled again and again before it has even started (seen in tests/e2e/early-real-voice.js).
     function next() {
       if (token !== st.token) return;
       if (i >= chunks.length) { finish(token, 'end'); return; }
@@ -139,14 +152,14 @@
       u.lang = lang === 'en' ? (voice && voice.lang ? voice.lang.replace('_', '-') : 'en-US') : 'vi-VN';
       if (voice) u.voice = voice;
       u.rate = opts.rate || rateFor();
-      u.onend = function () { root.clearTimeout(st.timer); next(); };
+      u.onend = function () { if (token !== st.token) return; root.clearTimeout(st.timer); next(); };   // a late "end" of a cut reading is ignored
       u.onerror = function (ev) { finish(token, ev && (ev.error === 'interrupted' || ev.error === 'canceled') ? 'stopped' : 'error'); };
       // Some engines never fire "end" (seen on Safari): give up after a generous estimate instead of hanging.
       root.clearTimeout(st.timer);
       st.timer = root.setTimeout(function () { try { e.cancel(); } catch (x) { /* ignore */ } finish(token, 'timeout'); }, Math.round((2500 + chunk.length * 140 / u.rate) * scale()));
       try { e.speak(u); } catch (x) { finish(token, 'error'); }
     }
-    next();
+    root.setTimeout(next, SETTLE_MS);
     return token;
   }
 
@@ -160,7 +173,8 @@
   }
 
   if (root.document && root.addEventListener) {
-    var onTap = function () { st.lastTap = Date.now(); unlock(); };
+    // Only a grade 1–2 learner gets the silent unlock: grades 3–9 never touch the speech engine (no read-aloud there).
+    var onTap = function () { st.lastTap = Date.now(); var p = activeProfile(); if (p && KL.isEarly && KL.isEarly(p.grade)) unlock(); };
     root.addEventListener('pointerdown', onTap, true);
     root.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') onTap(); }, true);
     var e0 = engine();
@@ -176,6 +190,9 @@
     voiceName: function (lang) { var v = pickVoice(voices(), lang || 'vi'); return v ? v.name : ''; },
     setMuted: function (on) { var p = activeProfile(); if (!p) return; KL.store.setSound(p, !on); if (on) stop(); notify(); },
     speaking: function () { return st.speaking; },
+    /** Tag of what is being read now (null when silent), and when a tagged reading last ended (ms, 0 = never). */
+    readingTag: function () { return st.speaking ? st.tag : null; },
+    endedAt: function (tag) { return st.ended[tag] || 0; },
     /** How the last reading ended: 'end' | 'error' | 'timeout' | 'stopped' | 'muted' | 'no-voice' | 'no-engine' | null. */
     lastReason: function () { return st.lastReason || null; },
     /** true when the child touched the screen within ms (default 1.5 s): only then may a new screen read itself. */

@@ -40,7 +40,7 @@ AI_MAX_BODY = 48 * 1024
 KEY_PATTERN = re.compile(r"sk-ant-[A-Za-z0-9_\-]{20,}")
 
 PIN_TEMPLATE = """# Hiểu Tận Gốc · danh sách người học và mã PIN
-# Mỗi dòng: Tên | lớp (3 đến 9) | mã PIN (4 đến 6 chữ số)
+# Mỗi dòng: Tên | lớp (1 đến 9) | mã PIN (4 đến 6 chữ số)
 # Muốn thêm bạn học: thêm một dòng mới rồi lưu (Cmd+S). Không cần khởi động lại gì.
 # Đổi PIN của ai thì các máy của người đó phải nhập lại PIN mới.
 # Dòng "Bố mẹ" mở trang Bố mẹ và xem kết quả của tất cả các bé.
@@ -110,7 +110,7 @@ def parse_pins(text):
         elif re.fullmatch(r"(lop )?[1-9]", grade_key):
             grade = int(grade_key[-1])
         else:
-            problems.append(f"Dòng {number}: lớp phải từ 3 đến 9 (hoặc bố mẹ)")
+            problems.append(f"Dòng {number}: lớp phải từ 1 đến 9 (hoặc bố mẹ)")
             continue
         if key in people:
             problems.append(f"Dòng {number}: tên {name} bị trùng")

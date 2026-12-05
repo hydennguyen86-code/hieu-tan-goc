@@ -13,7 +13,21 @@ const { runEarly, createGrade1 } = require('./early');
 
 async function main() {
   const out = [];
-  const { browser, page, errors } = await L.open({ timeScale: 0.02, context: { viewport: { width: 820, height: 1180 } } });
+  const { browser, context, page, errors } = await L.open({ timeScale: 0.02, context: { viewport: { width: 820, height: 1180 } } });
+  // keep a log of what the real engine did (printed only when a check fails)
+  await context.addInitScript(() => {
+    window.__speechLog = []; const T = () => performance.now().toFixed(0), log = (x) => { window.__speechLog.push(T() + ' ' + x); if (window.__speechLog.length > 2000) window.__speechLog.shift(); };
+    const ss = window.speechSynthesis; if (!ss) return;
+    const sp = ss.speak.bind(ss), cc = ss.cancel.bind(ss);
+    ss.speak = (u) => { log('speak "' + String(u.text).slice(0, 18) + '" speaking=' + ss.speaking + ' pending=' + ss.pending);
+      setTimeout(() => { const oe = u.onerror, on = u.onend, os = u.onstart;
+        u.onstart = (e) => { log('start "' + String(u.text).slice(0, 12)); if (os) os(e); };
+        u.onerror = (e) => { log('error ' + e.error + ' "' + String(u.text).slice(0, 12)); if (oe) oe(e); };
+        u.onend = (e) => { log('end "' + String(u.text).slice(0, 12)); if (on) on(e); }; }, 0);
+      sp(u); };
+    ss.cancel = () => { log('cancel'); cc(); };
+  });
+  await page.reload(); await page.waitForSelector('html[data-ready="1"]');
   try {
     await createGrade1(page);
     for (const [id, course] of [['m1-numbers-10', 'toan1'], ['s1-senses', 'tnxh1']]) {
@@ -30,7 +44,8 @@ async function main() {
       await page.waitForFunction(() => KL.speak.speaking(), null, { timeout: 5000 });
       await page.waitForFunction(() => !KL.speak.speaking(), null, { timeout: 30000 });
       const reason = await page.evaluate(() => KL.speak.lastReason());
-      assert.equal(reason, 'end', 'the real voice finished by itself (' + reason + ')');
+      if (reason !== 'end') console.log((await page.evaluate(() => window.__speechLog)).slice(-2000).join('\n'));
+      assert.equal(reason, 'end', id + ': the real voice finished by itself (' + reason + ')');
       out.push(id + ': voice ' + voice[1] + ', "Nghe lại" read the hook in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, ended with "' + reason + '"');
       await runEarly(page, id, 'real', '');
       out.push(id + ': walked all 7 steps with the real voice');

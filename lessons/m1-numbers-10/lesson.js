@@ -107,10 +107,10 @@
     var L = function (x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>'; };
     var s = L(170, 160, 135, 130) + L(230, 160, 270, 140) + L(170, 200, 150, 215) + L(230, 200, 265, 220);
     s += '<circle cx="200" cy="180" r="40" fill="#fde68a" stroke="#a16207" stroke-width="4"/>' + num(200, 202, 5, 60, INK);
-    s += row(5, 40, 32, 40, function (x, y) { return '<circle class="obj-dot" cx="' + x + '" cy="' + y + '" r="12" fill="' + BLUE + '"/>'; }) + T(104, 86, 'xếp hàng', 'in a row', { size: 24, weight: 800, fill: INK });
-    s += frame(250, 24, 5, 26) + T(315, 110, 'khung mười ô', 'ten frame', { size: 24, weight: 800, fill: INK });
-    s += hand(100, 300, 5) + T(100, 332, 'bàn tay', 'a hand', { size: 24, weight: 800, fill: INK });
-    s += pile(310, 284, 5, 18) + T(310, 332, 'dồn lại', 'piled up', { size: 24, weight: 800, fill: INK });
+    s += row(5, 40, 32, 40, function (x, y) { return '<circle class="obj-dot" cx="' + x + '" cy="' + y + '" r="12" fill="' + BLUE + '"/>'; }) + T(104, 86, 'xếp hàng', 'in a row', { size: 26, weight: 800, fill: INK });
+    s += frame(250, 24, 5, 26) + T(300, 110, 'khung mười ô', 'ten frame', { size: 26, weight: 800, fill: INK });
+    s += hand(100, 300, 5) + T(100, 332, 'bàn tay', 'a hand', { size: 26, weight: 800, fill: INK });
+    s += pile(310, 284, 5, 18) + T(310, 332, 'dồn lại', 'piled up', { size: 26, weight: 800, fill: INK });
     return card(s, 365);
   })();
 
@@ -125,12 +125,12 @@
   var starsTwice = card(row(5, 50, 75, 130, function (x, y) { return star(x, y, 28); }) +
     num(50, 78, 1, 26, BLUE) + num(125, 78, 2, 26, BLUE) + T(200, 78, '3, 4', '3, 4', { size: 26, weight: 800, fill: RED }) + num(275, 78, 5, 26, BLUE) + num(350, 78, 6, 26, BLUE), 200);
   var nineApples = card((function () { var s = ''; for (var i = 0; i < 9; i++) s += apple(60 + (i % 5) * 70, 70 + Math.floor(i / 5) * 80, 26); return s; })() +
-    T(340, 170, '+ 1', '+ 1', { size: 34, weight: 800, fill: GREEN }), 220);
+    apple(350, 150, 26).replace('obj-apple', 'obj-apple-new') + arrow(350, 196, 350, 180, GREEN, 5) + '<circle cx="350" cy="150" r="34" fill="none" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="6 5"/>', 220);
   var emptyPlate = card(plate(200, 120, 110), 200);
   var twoRows = card(row(6, 40, 64, 40, flower) + '<line x1="20" y1="104" x2="380" y2="104" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' + row(7, 80, 40, 136, flower), 200);
   var spoonsTable = card('<rect x="20" y="120" width="360" height="16" rx="6" fill="#d6a77a"/>' + row(4, 70, 87, 104, bowl) +
-    spoon(60, 190) + spoon(150, 176) + spoon(250, 196) + spoon(345, 180), 220);
-  var twoHands = card(hand(120, 200, 5) + hand(290, 200, 3), 220);
+    spoon(60, 186) + spoon(150, 176) + spoon(250, 188) + spoon(345, 180), 220);
+  var twoHands = card(hand(120, 200, 5) + '<g transform="translate(580 0) scale(-1 1)">' + hand(290, 200, 3) + '</g>', 220);   // right hand mirrored: thumbs face each other
 
   var lesson = {
     id: 'm1-numbers-10',
@@ -195,10 +195,10 @@
             id: 'w-eight', type: 'mcq', prompt: q('Khung có mấy chấm?', 'How many dots are in the frame?'),
             figure: { svg: figEight, alt: q('Khung mười ô có tám chấm, còn hai ô trống.', 'A ten frame with eight dots and two empty cells.') },
             options: [
-              { text: q('8 chấm', '8 dots'), svg: numPic(8), alt: q('Số 8 và tám chấm.', 'The number 8 and eight dots.'), correct: true, feedback: q('Đúng. Hàng trên 5, hàng dưới 3, tất cả là 8.', 'Yes. 5 on top, 3 below: 8 in all.') },
-              { text: q('7 chấm', '7 dots'), svg: numPic(7), alt: q('Số 7 và bảy chấm.', 'The number 7 and seven dots.'), feedback: q('Còn 2 ô trống thôi. Khung có 10 ô, nên có 8 chấm.', 'Only 2 cells are empty. The frame has 10 cells, so there are 8 dots.') }
+              { text: q('8 chấm', '8 dots'), svg: numPic(8), alt: q('Số 8 và tám chấm.', 'The number 8 and eight dots.'), correct: true, feedback: q('Đúng. Hàng trên đếm đến 5, hàng dưới đếm tiếp 6, 7, 8.', 'Yes. Count to 5 on top, then on below: 6, 7, 8.') },
+              { text: q('7 chấm', '7 dots'), svg: numPic(7), alt: q('Số 7 và bảy chấm.', 'The number 7 and seven dots.'), feedback: q('Con đếm lại từng chấm. Hết hàng trên là 5, đếm tiếp 6, 7, 8.', 'Count each dot again. The top row ends at 5, then 6, 7, 8.') }
             ],
-            explain: q('Khung mười ô: đếm ô trống cũng biết có mấy chấm.', 'In a ten frame, the empty cells also tell you how many dots.')
+            explain: q('Khung mười ô: hàng trên đủ là 5, rồi đếm tiếp hàng dưới.', 'In a ten frame, a full top row is 5; then count on below.')
           } }
         ]
       },
@@ -224,7 +224,7 @@
             explain: q('Mỗi vật chỉ được một số. Đếm hai lần là ra số sai.', 'Each thing gets one number. Counting one twice gives a wrong answer.') },
           { id: 'p-plus-one', type: 'mcq', kind: 'what-if',
             prompt: q('Có 9 quả, thêm 1 quả nữa. Giờ có mấy quả?', 'There are 9 apples. Add 1 more. How many now?'),
-            figure: { svg: nineApples, alt: q('Chín quả táo: hàng trên 5 quả, hàng dưới 4 quả, và chữ cộng 1.', 'Nine apples: 5 on top, 4 below, and plus 1.') },
+            figure: { svg: nineApples, alt: q('Chín quả táo: hàng trên 5 quả, hàng dưới 4 quả. Một quả nữa được khoanh, sắp thêm vào.', 'Nine apples: 5 on top, 4 below. One more apple, circled, is being added.') },
             options: [
               { text: q('10 quả', '10 apples'), svg: numPic(10), alt: q('Số 10 và khung đầy mười chấm.', 'The number 10 and a full frame.'), correct: true, feedback: q('Đúng. Sau 9 là 10. Khung mười ô đầy.', 'Yes. After 9 comes 10. The ten frame is full.') },
               { text: q('9 quả', '9 apples'), svg: numPic(9), alt: q('Số 9 và chín chấm.', 'The number 9 and nine dots.'), feedback: q('Thêm 1 quả thì nhiều hơn. Đếm tiếp sau 9 là 10.', 'Adding one makes more. Count on: after 9 comes 10.') }
@@ -242,8 +242,8 @@
             prompt: q('Hàng nào có 7 bông hoa?', 'Which row has 7 flowers?'),
             figure: { svg: twoRows, alt: q('Hàng trên: 6 bông hoa cách xa nhau. Hàng dưới: 7 bông hoa đứng sát nhau.', 'Top row: 6 flowers far apart. Bottom row: 7 flowers close together.') },
             options: [
-              { text: q('Hàng ngắn', 'The short row'), svg: pic(row(7, 38, 14, 50, smallFlower) + num(80, 108, 7, 30, INK)), alt: q('Bảy bông hoa sát nhau, số 7.', 'Seven flowers close together, the number 7.'), correct: true, feedback: q('Đúng. Hàng ngắn có 7 bông, chỉ là đứng sát nhau.', 'Yes. The short row has 7; they just stand close.') },
-              { text: q('Hàng dài', 'The long row'), svg: pic(row(6, 15, 26, 50, smallFlower) + num(80, 108, 6, 30, INK)), alt: q('Sáu bông hoa cách xa nhau, số 6.', 'Six flowers far apart, the number 6.'), feedback: q('Hàng dài chỉ có 6 bông. Dài hơn không có nghĩa là nhiều hơn. Phải đếm.', 'The long row has only 6. Longer does not mean more. Count them.') }
+              { text: q('Hàng ngắn', 'The short row'), svg: pic(row(7, 26, 18, 60, smallFlower)), alt: q('Hàng ngắn: các bông hoa đứng sát nhau.', 'The short row: flowers standing close together.'), correct: true, feedback: q('Đúng. Hàng ngắn có 7 bông, chỉ là đứng sát nhau.', 'Yes. The short row has 7; they just stand close.') },
+              { text: q('Hàng dài', 'The long row'), svg: pic(row(6, 12, 27, 60, smallFlower)), alt: q('Hàng dài: các bông hoa cách xa nhau.', 'The long row: flowers far apart.'), feedback: q('Hàng dài chỉ có 6 bông. Dài hơn không có nghĩa là nhiều hơn. Phải đếm.', 'The long row has only 6. Longer does not mean more. Count them.') }
             ],
             explain: q('Muốn biết bao nhiêu thì đếm, đừng nhìn hàng dài hay ngắn.', 'To know how many, count. Do not judge by how long a row is.') }
         ]

@@ -44,7 +44,7 @@ Script kiểm nằm ở scratchpad, ngoài repo, chạy bằng `playwright` có 
 Những phần **chưa thử thật**:
 - **Ứng dụng Safari trên Mac.** Mới thử nhân WebKit qua Playwright, chưa mở Safari thật.
 - **Đọc khi chưa chạm màn hình.** Playwright vẫn đọc được trước khi có cú chạm. Kết quả này không đáng tin, vì Playwright có thể đã tắt luật chặn tự phát âm. Thiết kế vẫn coi như phải có một cú chạm đầu tiên (§1.3).
-- **Tai người nghe giọng Linh.** Chưa ai nghe Linh đọc số, dấu thanh và từ cho trẻ có đúng không. Tệp mẫu để chủ nghe: `/private/tmp/claude-501/-Users-admin-orca-workspaces-Ban-hoc-thu-29-11-lop1-lop2/abfe1948-cc9a-4157-a826-7cf9849521dc/scratchpad/tts/mau-giong-Linh.aiff` (câu: "Con đếm xem trong hình có mấy quả táo? Bảy cộng hai bằng chín. Cây cần nước và ánh sáng."). Scratchpad có thể bị xoá. Nếu mất, chạy lại: `say -v Linh -o ~/Desktop/mau.aiff "…"`.
+- **Tai người nghe giọng Linh.** Chưa ai nghe Linh đọc số, dấu thanh và từ cho trẻ có đúng không. Muốn nghe thử trên Mac: `say -v Linh -o ~/Desktop/mau.aiff "Con đếm xem trong hình có mấy quả táo? Bảy cộng hai bằng chín."`, rồi mở tệp `mau.aiff`.
 
 **iPad (dựa vào tài liệu, chưa thử):**
 - Theo trang "Languages supported by VoiceOver" và trang tính năng iOS/iPadOS 26 của Apple, iPad có tiếng Việt cho VoiceOver và Spoken Content (Nội dung được đọc).
@@ -102,7 +102,7 @@ Không đổi gì thì giọng máy có thể đọc sai "7 + 2 = ?", "8 > 5" ha
   - Bỏ `**` và `*`; `\n` đọc thành chỗ ngắt.
 - Đơn vị: `kg` đọc là "ki-lô-gam", `l` đứng sau số đọc là "lít", `cm` đọc là "xăng-ti-mét".
 - Câu cần đọc khác chữ hiện trên màn hình thì dùng trường `say` tuỳ chọn, đặt cạnh `vi`/`en`: `{ vi: '8 > 5', en: '8 > 5', say: { vi: 'Tám lớn hơn năm', en: 'Eight is greater than five' } }`. Validator cho phép `say` và kiểm `say` song ngữ đủ.
-- Test (`tests/speak.test.js`): mọi chuỗi của bài lớp 1–2, sau khi đổi, không còn kí hiệu nào ngoài chữ, số và dấu câu thường.
+- Test: `tests/early-grades.test.js` (cách đổi), `tests/visual-first.test.js` (mọi chuỗi của bài lớp 1–2, sau khi đổi, không còn kí hiệu nào ngoài chữ, số và dấu câu thường).
 
 ### 1.5 Dự phòng (chỉ làm khi thử iPad/Android thất bại)
 
@@ -124,6 +124,12 @@ Bộ chống đoán mò (SPEC §12) đang tính "thời gian đọc" theo số k
 | Ô tự giải thích có AI (gõ chữ) | Ẩn |
 
 Vẫn giữ: chọn sai thì khoá câu, và chỉ lần trả lời đầu tiên tính điểm.
+
+**Đã làm đúng như bảng trên (06/12/2026, sau bản rà PR #28):**
+- Thời gian chờ sau khi sai: nút "Thử lại" (lớp 1) hay cổng (lớp 2) chỉ mở khi đã hết thời gian đọc tính theo ký tự **và** máy đã đọc xong lời giải thích. Tắt tiếng hoặc thiếu giọng thì chỉ chờ phần thời gian.
+- Bấm bừa: tính từ lúc máy **đọc xong** đề và các lựa chọn, ngưỡng 1,2 giây. Bấm khi máy còn đang đọc đề thì không được chấm. App nói "Con nghe hết câu hỏi rồi hãy chọn nhé", rồi đọc lại câu hỏi. Tắt tiếng hoặc thiếu giọng thì đếm 1,2 giây từ lúc câu hiện ra.
+- Cổng hiểu lỗi: **lớp 1 bỏ cổng**. **Lớp 2 giữ cổng**: lời giải thích được đọc to, đề cổng và từng lí do có nút loa.
+- Tầng "con chắc đến mức nào?": lớp 1–2 **chưa dùng** (bỏ hẳn, chưa vẽ ba khuôn mặt).
 
 ---
 
@@ -580,7 +586,7 @@ Test phải xanh: `npm test`, `python3 tests/family_test.py`, `tests/e2e/family.
 - `tests/core.test.js`: lớp 1–9, tông màu lớp 1–2.
 - `tests/visual-first.test.js`: cột G1, G2. Test ngôn ngữ mặc định chỉ áp dụng từ lớp 3 (nếu duyệt §2.4).
 - `tests/family_test.py`: lớp ngoài 1–9 bị từ chối; `GRADE_PREFIXES[3]` nay gồm cả `m1-`, `s1-`, `m2-`, `s2-`, nên phải sửa test "grade 3 keeps its exact lesson prefixes".
-- `tests/speak.test.js` (mới): giả lập `speechSynthesis` trong `vm`. Kiểm chọn giọng vi, xử lý khi không có giọng, đổi kí hiệu thành lời, dừng khi đổi trang.
+- `tests/early-grades.test.js` (mới): giả lập `speechSynthesis` trong `vm`. Kiểm chọn giọng vi, xử lý khi không có giọng, đổi kí hiệu thành lời, dừng khi đổi trang.
 - `tests/e2e/grade1.js` (mới): tạo bé lớp 1, đo chữ ≥ 18 px trên khổ 390, bấm loa thì `speechSynthesis.speak` được gọi (dùng bản giả), không cuộn ngang.
 
 Ở giai đoạn 2, lớp 1–2 chưa có bài, nên khi chọn sẽ hiện "sắp có". Validator đã cho phép điều này.
@@ -594,7 +600,7 @@ Test phải xanh: `npm test`, `python3 tests/family_test.py`, `tests/e2e/family.
 - Rebase lên `qoder-noi-dung` sau khi PR lớp 6 đã merge. Sau đó thêm 12 dòng vào manifest (hoặc 2 dòng nếu làm thử trước) và 4 khoá học vào `js/courses.js`.
 - **Một agent viết bài, một agent khác viết test** (test đếm hình, test `model`). Người rà mở từng ảnh `node tools/render-figures.js <id> both` và `vi`.
 - Thêm một lượt rà riêng cho lớp 1–2: **nghe** mọi chuỗi qua `KL.speak.textFor`. Ví dụ in ra tệp, rồi dùng `say -v Linh` đọc thử các câu có số và kí hiệu.
-- Tiếng Việt: `node tools/vi-roundtrip.js export-md <id> "/Users/admin/Documents/Kid learning/Gemini sua tieng Viet/lop1-lop2/"` để chủ dán vào Gemini desktop. Dặn Gemini viết để đọc to cho bé 6–7 tuổi nghe.
+- Tiếng Việt: `node tools/vi-roundtrip.js export-md <id> "<thư mục Gemini của chủ>/lop1-lop2/"` để chủ dán vào Gemini desktop. Dặn Gemini viết để đọc to cho bé 6–7 tuổi nghe.
 - Video: `kind: 'search'` trừ khi đã kiểm bằng oEmbed.
 
 ---
@@ -637,8 +643,14 @@ Chủ duyệt: giọng máy tiếng Việt làm chính; chỉ phát sau một c�
 - `js/kl.js`: lớp 1–9, `KL.isEarly(g)` (g ≤ 2).
 - `js/speak.js` (mới): `KL.speak.say / stop / status / textFor / setMuted / tappedRecently`. Chọn giọng `vi` trên máy (ưu tiên giọng chạy offline), đọc từng câu, tốc độ 0,85 (lớp 1) hoặc 0,95 (lớp 2). Mọi lần đọc đều kết thúc, kể cả khi tắt tiếng, không có giọng, giọng lỗi hay giọng không báo "xong" (tự bỏ sau một thời gian ước tính). Lần chạm đầu tiên đọc một câu rỗng không tiếng (cách iPad cần).
 - `js/lesson-view.js`: lớp 1–2 có thanh "Nghe lại" và "Tắt tiếng / Bật tiếng" ở đầu mỗi bước. Màn mới chỉ tự đọc khi bé vừa chạm (bấm Tiếp tục, bấm bài). Bước 3 hiện từng phần một. Bước 5 và 6 hiện **một câu mỗi màn**, có nút "Câu tiếp". Lớp 1 ẩn bảng "Từ mới".
-- `js/components.js`: đáp án dạng thẻ hình (`{ text, svg, alt }`), nút loa nhỏ cạnh đề và từng đáp án. Lớp 1–2 trả lời sai thì không có cổng chữ "vì sao sai". Lời giải thích được đọc to, nút "Thử lại" hiện khi đã hết thời gian chờ **và** máy đọc xong (tắt tiếng thì chỉ chờ thời gian). Chấm thẻ ôn có hai nút: "Chưa nhớ", "Nhớ rồi".
-- `js/guard.js`: ngưỡng bấm bừa của lớp 1–2 chỉ là mức tối thiểu cố định, vì bé nghe chứ không đọc.
+- `js/components.js`: đáp án dạng thẻ hình (`{ text, svg, alt }`), nút loa nhỏ cạnh đề và từng đáp án. Lớp 1 trả lời sai thì không có cổng chữ "vì sao sai": lời giải thích được đọc to, nút "Thử lại" hiện khi đã hết thời gian chờ **và** máy đọc xong (tắt tiếng thì chỉ chờ thời gian). Lớp 2 giữ cổng, có loa (§1.6). Chấm thẻ ôn có hai nút: "Chưa nhớ", "Nhớ rồi".
+- `js/guard.js` + `js/components.js`: bấm bừa ở lớp 1–2 tính từ lúc máy đọc xong câu hỏi (§1.6).
+- Bước 3: những gì hiện ra cùng lúc (mắt xích vừa mở, khối ngộ nhận, câu hỏi kế tiếp) được đọc **gộp một lần**, vì mỗi lần đọc mới sẽ cắt lần trước. Mỗi mắt xích và khối chữ có nút loa riêng. "Nghe lại" đọc mọi thứ đã hiện kể từ việc vừa làm xong, gồm cả khối ngộ nhận.
+- Lần chạm đầu tiên chỉ "mở khoá tiếng" (câu rỗng không tiếng) khi bé đang học là lớp 1–2. Lớp 3–9 không bao giờ gọi tới bộ đọc.
+- **Chrome trên Mac có thể "câm" cho tới khi tải lại trang**, nếu một câu bị huỷ khi chưa kịp bắt đầu đọc. Lỗi này tìm ra bằng `early-real-voice.js` khi đang sửa theo bản rà: bé trả lời đúng ở bước 3, app đọc "Đúng rồi!" rồi 4 ms sau lại đọc bản gộp. Từ đó app tránh như sau:
+  - mỗi việc chỉ do **một** nơi đọc;
+  - `KL.speak.say` chờ 60 ms trước khi gửi câu tới máy, nên các yêu cầu đọc sát nhau chỉ gửi đi một lần;
+  - bộ đọc giả trong `early.js` báo lỗi nếu có câu nào bị cắt trước khi bắt đầu.
 - `js/store.js`: lớp 1–2 mặc định chế độ VI (vẫn đổi được). Công tắc tiếng nhớ riêng cho từng bé, giữ qua tải lại trang và sao lưu.
 - `js/validate.js`: lớp 1 chỉ có `mcq` đúng 2 đáp án, hook 2 lựa chọn. Lớp 2 cho phép 2–5 đáp án. Hình của đáp án được kiểm như mọi SVG. Trường `say` (lời đọc khác chữ hiện) phải song ngữ.
 - Trang Bố mẹ: mục "Giọng đọc cho lớp 1–2" (tên giọng tiếng Việt của máy, nút "Thử giọng", cách thêm giọng). Chỉ hiện khi có bé lớp 1–2.
@@ -670,7 +682,7 @@ Dòng `ref` của hai bài trong manifest ghi "(chờ đối chiếu SGK)", hi�
 |---|---|---|---|---|
 | Mac, Google Chrome 158 (thật) | Đạt: giọng Linh đọc thật, "Nghe lại" đọc bước 1 trong 8–10 giây, kết thúc "end"; đi hết 7 bước cả hai bài | Đạt: im lặng, vẫn trả lời được | Giả lập trên Chromium: đạt cả 4 tình huống | `early-real-voice.js` với Chrome thật; `early.js` |
 | Mac, Safari 27.2 (thật) | Đạt phần giọng: trang thử giọng thấy "Linh vi-VN", đọc xong câu thử ("end", 4,3 giây), không cần chạm trên Mac | Chưa thử trên Safari thật | Chưa thử trên Safari thật | Không điều khiển tự động được Safari (máy chưa bật "Allow remote automation"), nên chưa đi hết bài trên Safari thật |
-| Mac, WebKit 27.2 (Playwright, cùng nhân với Safari) | Đạt: giọng Linh đọc thật, đi hết 7 bước cả hai bài | Đạt | Giả lập: đạt cả 4 tình huống | `early-real-voice.js`, `early.js` với `BROWSER=webkit` |
+| Mac, WebKit 27.2 (Playwright, cùng nhân với Safari) | Đạt: giọng Linh đọc thật, đi hết 7 bước cả hai bài | Đạt | Giả lập: đạt cả 4 tình huống | `early-real-voice.js`, `early.js` với `BROWSER=webkit`, trên bản 2c7dc1a. **Chưa chạy lại sau bản rà**, vì máy đang khoá màn hình: khi khoá, WebKit của Playwright không nhận cú bấm, kể cả trên một trang trắng chỉ có một nút. |
 | iPad | Chưa thử (không có máy thật) | Chưa thử | Chưa thử | Giao diện khổ iPad 820×1180 đã thử trên Chromium và WebKit |
 | Android | Chưa thử (không có máy thật) | Chưa thử | Chưa thử | Chưa có tài liệu chính thức xác nhận giọng tiếng Việt |
 

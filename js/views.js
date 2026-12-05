@@ -295,7 +295,10 @@
       return h('section.card', { 'data-view': 'parent-voice' }, [h('div.card-head', null, bi(t('voiceTitle'), 'h2')), line,
         h('div.row', null, ui.button(t('voiceTest'), { kind: 'primary', icon: 'sound', act: 'voice-test', onClick: function () {
           ui.clear(result);
-          KL.speak.say(t('voiceSample'), { lang: 'vi', force: true, onend: function (r) { ui.clear(result).appendChild(bi(t('voiceTestDone', { r: r }))); } });
+          KL.speak.say(t('voiceSample'), { lang: 'vi', force: true, onend: function (r) {
+            var key = 'voiceR_' + String(r).replace('-', ''), plain = KL.i18n.strings[key] ? t(key) : { vi: '', en: '' };
+            ui.clear(result).appendChild(bi({ vi: I.fmt(t('voiceTestDone'), { r: r, plain: plain.vi }).vi, en: I.fmt(t('voiceTestDone'), { r: r, plain: plain.en }).en }));
+          } });
         } })), result, bi(t('voiceHelp'), 'p', 'muted small')]);
     }
 
