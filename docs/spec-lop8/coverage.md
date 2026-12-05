@@ -1,7 +1,7 @@
 # Bảng phủ chương trình lớp 8 · Đợt 11
 
 Chủ đợt: Qoder · Nhánh `dot11-lop8` · Gốc `2262fa6` (nhánh tích hợp `qoder-noi-dung`, đã gồm PR #23)
-Ngày rà: 05/12/2026. SGK: **Kết nối tri thức với cuộc sống** — `Book Source/08-sgk-toan-8-tap-mot.pdf` (126 trang PDF), `08-sgk-toan-8-tap-hai.pdf`, `08-sgk-khoa-hoc-tu-nhien-8.pdf`.
+Ngày rà: 05/12/2026. SGK: **Kết nối tri thức với cuộc sống** — ba bản scan trên máy chủ đợt: Toán 8 tập một (126 trang PDF), Toán 8 tập hai, KHTN 8. Ảnh scan có bản quyền nên **không** vào repo; mọi ánh xạ trang dưới đây ghi theo số trang in + số trang PDF của bản scan đó.
 Quy ước ánh xạ trang đã xác minh trên cả hai cuốn Toán 8: **số trang in = số trang PDF − 1** (mục lục in trang 3 = PDF trang 4; Bài 21 in trang 4 = PDF trang 5).
 
 Cách đọc bảng: "bài app" là một bài trong `lessons/manifest.js`; "kỹ năng đã có" lấy từ nội dung thật của bài (đã mở `lesson.js`), không lấy từ tên bài. Một bài app có thể phủ nhiều bài SGK, và ngược lại.

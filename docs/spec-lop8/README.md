@@ -78,8 +78,8 @@ Hai điểm phải biết khi đọc số của runner:
 
 ## 5. Nguồn SGK của đợt này
 
-Toán 8 tập hai, `Book Source/08-sgk-toan-8-tap-hai.pdf` (trang in = trang PDF − 1). Toán 8 tập một cho Bài 9: `Book Source/08-sgk-toan-8-tap-mot.pdf`.
-Sách là ảnh scan, không có lớp văn bản (`pdftotext` trả về rỗng), nên mở bằng Read với tham số `pages`. Tệp OCR chỉ có một phần (`Book Source/ocr/txt/t8b` = tập hai trang PDF 2–5 và 87–102; `t8b` không phủ các trang của đợt này) — **không dùng OCR cho đợt 11**, đọc trực tiếp trang scan.
+Nguồn là ba bản scan **Kết nối tri thức** trên máy của chủ đợt (Toán 8 tập hai cho Bài 21–29, Toán 8 tập một cho Bài 9); ảnh scan có bản quyền nên không vào repo — ai rà cần mở sách giấy hoặc bản được phép trên máy mình. Quy ước ánh xạ: trang in = trang PDF − 1.
+Sách là ảnh scan, không có lớp văn bản (`pdftotext` trả về rỗng), nên mở bằng Read với tham số `pages`. Tệp OCR trên máy chỉ có một phần và không phủ các trang của đợt này — **không dùng OCR cho đợt 11**, đọc trực tiếp trang scan.
 
 ## 6. Bàn giao đợt 11 — số do chủ đợt đo lại (không lấy số từ báo cáo agent)
 
