@@ -117,10 +117,11 @@
     var t = KL.t, plain = KL.i18n.plain;
     var name = h('input.text-input', { id: 'family-new-name', maxlength: 24, required: true });
     var grade = h('select.text-input', { id: 'family-new-grade', required: true }, [
-      h('option', { value: '', text: plain(t('learnerChooseGrade')) }),
-      h('option', { value: '3', text: plain(t('grade', { n: 3 })) }),
-      h('option', { value: '7', text: plain(t('grade', { n: 7 })) })
-    ]);
+      h('option', { value: '', text: plain(t('learnerChooseGrade')) })
+    ].concat(KL.GRADES.map(function (g) {   // every grade 3 to 9; grades without lessons yet are marked "coming soon"
+      var soon = KL.graph.forGrade(g).length ? '' : ' (' + plain(t('gradeSoonTag')) + ')';
+      return h('option', { value: String(g), text: plain(t('grade', { n: g })) + soon });
+    })));
     var pin = h('input.text-input', { id: 'family-new-pin', type: 'password', required: true, pattern: '[0-9]{4,6}', maxlength: 6, inputmode: 'numeric', autocomplete: 'new-password' });
     var feedback = h('p.small', { role: 'alert' });
     var submit = h('button.btn.btn-primary', { type: 'submit' }, bi(t('learnerCreate')));

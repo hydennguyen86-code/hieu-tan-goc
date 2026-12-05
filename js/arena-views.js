@@ -26,7 +26,7 @@
 
     /* weekly contest */
     var board = R.board(state), mine = R.week(p), top = Math.max(1, board[0].total);
-    var codeOut = (p.id === 'p7' || p.id === 'p3') ? h('input.text-input.code-input', { type: 'text', readonly: true, value: R.makeCode(p), 'data-role': 'my-code', 'aria-label': I.plain(t('myCode')) }) : null;
+    var codeOut = R.codeId(p.id) ? h('input.text-input.code-input', { type: 'text', readonly: true, value: R.makeCode(p), 'data-role': 'my-code', 'aria-label': I.plain(t('myCode')) }) : null;
     var codeIn = h('input.text-input.code-input', { type: 'text', placeholder: 'KL-…', 'data-role': 'rival-code', 'aria-label': I.plain(t('rivalCode')) });
     var codeMsg = h('div', { 'aria-live': 'polite' });
     page.appendChild(h('section.card', { 'data-view': 'board' }, [

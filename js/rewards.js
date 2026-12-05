@@ -82,6 +82,8 @@
     /* ---------- achievement code (two computers, no server) ---------- */
     checksum: function (str) { var h = 7; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 46656; return ('00' + h.toString(36)).slice(-3); },
     /** Short text a child copies to the sibling's computer. Carries ONLY this week's contest numbers. */
+    /** Any learner id the app makes (p3, p7, u1… from the family server, learner… on one device) can go in a code. */
+    codeId: function (id) { return typeof id === 'string' && /^[a-z][a-z0-9]{0,31}$/.test(id); },
     makeCode: function (profile, now) {
       var w = rewards.week(profile, now), r = w.raw;
       var body = [1, profile.id, w.week.replace(/-/g, ''), w.total, r.days, r.solid, r.reviews, r.fixed, r.understood, r.blind, w.challenges.filter(function (c) { return c.done; }).length].join('.');
@@ -93,7 +95,7 @@
       if (!m) throw new Error('format');
       if (rewards.checksum(m[1]) !== m[2]) throw new Error('checksum');
       var f = m[1].split('.');
-      if (f.length !== 11 || f[0] !== '1' || ['p7', 'p3'].indexOf(f[1]) < 0 || !/^\d{8}$/.test(f[2])) throw new Error('format');
+      if (f.length !== 11 || f[0] !== '1' || !rewards.codeId(f[1]) || !/^\d{8}$/.test(f[2])) throw new Error('format');
       var n = f.slice(3).map(Number);
       if (n.some(function (x) { return !isFinite(x) || x < 0 || x > 9999; })) throw new Error('format');
       return { profileId: f[1], week: f[2].slice(0, 4) + '-' + f[2].slice(4, 6) + '-' + f[2].slice(6), total: n[0], raw: { days: n[1], solid: n[2], reviews: n[3], fixed: n[4], understood: n[5], blind: n[6] }, challengesDone: n[7] };
