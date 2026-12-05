@@ -370,7 +370,7 @@ Lịch chia chương, cách bé làm đề và chỗ chưa chắc: `docs/THI-THU
 KL.mockExams.register({
   id: 'toan3-t1', course: 'toan3', grade: 3, month: 1 /*1–5*/, year?: 2027, minutes: 30 /*lớp 3 ~30, lớp 7 ~45*/,
   title: Bi, scope: Bi, intro?: [Bi],
-  groups: [ { title: Bi, recap?: [Bi], items: [ Question(mcq) | { lesson: '<id bài>', ref: '<id câu mcq của bước 5/6>' } ] } ],
+  groups: [ { title: Bi, recap?: [Bi], items: [ Question(mcq) & { review?: '<id bài>' } | { lesson: '<id bài>', ref: '<id câu mcq của bước 5/6>' } ] } ],
   written?: [ { id, points, prompt: Bi, solution: Bi } ]   // lớp 6–9: 2–3 bài; tổng điểm để lại 5–9,5 điểm cho trắc nghiệm
 });
 ```
@@ -379,8 +379,9 @@ KL.mockExams.register({
 - Đồng hồ: tính từ lúc bấm Bắt đầu (`attempt.started`), không dừng khi rời trang. Quá `minutes` thì vẫn làm và nộp được, lượt làm ghi `over: true`.
 - Khóa: mở từ 0 giờ ngày 1 của tháng (`year`, `month`); `profile.mock.early` (Bố mẹ bật) hoặc `profile.unlockAll` mở sớm.
 - Lưu: `profile.mock = { early, exams: { <id>: { current: { started, seed, picks: { key: chỉ số phương án gốc } } | null, attempts: [ { started, submitted, seconds, limit, over, seed, picks, right, total, score10, marks } ] } } }` (tối đa 20 lượt; đi theo sao lưu JSON và đồng bộ gia đình). Thứ tự phương án xáo theo `seed`, giữ nguyên khi tải lại trang.
+- Xem lại bài: câu của đề có thể ghi `review: '<id bài>'` (bài cùng lớp, `validate` kiểm). Chấm xong, lời giải của câu hiện link "Xem lại bài: <tên bài>" (`data-act="review-lesson"`); câu mượn tự có link tới bài gốc. `review` không đổi chỗ ghi lỗi sai và Huy chương Vàng (vẫn thuộc đề).
 - Câu sai: `KL.guard.logMistake` với `step: 'exam'`; câu của đề ghi `lesson: 'exam:<id>'` (`KL.examNodes`, `KL.sourceNode`, `guard.findQuestion` hiểu id này), câu mượn ghi vào bài gốc. Trang "Lỗi hay sai" và phiên luyện lại dùng chung.
 - Huy chương Vàng (`KL.quickGold.award`, `KL.mockExams.goldKey`): câu của đề khoá `exam:<id>|q|<qid>`; câu mượn dùng chung khoá của bài gốc `<lesson>|q|<qid>` nên chỉ được Vàng một lần dù làm ở bài hay ở đề; `exam:<id>|done|1..5` (+5, một lần, khi đã chọn ít nhất nửa số câu). Một màn chúc mừng gộp (`KL.quickGold.celebrate`).
 - Đồng bộ gia đình: `mock` có trong `PROGRESS_FIELDS` (js/gold-sync.js) và `PROFILE_FIELDS` (serve-learning.py); máy chủ phục vụ `exams/*.js`. `tests/serve_learning_test.py` so hai danh sách và kiểm mọi tệp đề được phục vụ.
 - Route `#/mock/<id>` (trang đề), `#/mock/<id>/<n>` (xem lại lượt n). Trang môn học có mục "Thi thử học kỳ 2" với 5 tháng; thẻ môn ở trang chủ có nút tới đề đang mở chưa làm.
-- Test: `tests/mock-exams.test.js` (khung), `tests/exams-t1.test.js`, `tests/exams-t2.test.js` (đáp án, tính lại phép tính, đếm hình), `tests/e2e/mock-exams.js` (Chrome thật).
+- Test: `tests/mock-exams.test.js` (khung), `tests/exams-t1.test.js`, `tests/exams-t2.test.js`, `tests/exams-t3-5.test.js` (đáp án, tính lại phép tính, đếm hình), `tests/e2e/mock-exams.js` (Chrome thật, làm hết đề cả 5 tháng).
