@@ -76,7 +76,7 @@
   }
 
   KL.registerLesson({
-    id: 'c7-bonds', version: 2, minutes: 23,
+    id: 'c7-bonds', version: 3, minutes: 23,
     summary: q('Muối ăn và nước đều có liên kết hoá học. Con thử xem electron chuyển đi hay được dùng chung.',
       'Salt and water both have chemical bonds. Explore whether their electrons move or are shared.'),
     terms: [q('electron lớp ngoài cùng', 'outer-shell electron'), q('ion dương', 'positive ion'), q('ion âm', 'negative ion'),

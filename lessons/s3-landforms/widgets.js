@@ -77,7 +77,8 @@
     var path = '<path data-part="water" d="' + feature.path + '" ' +
       (feature.flowing ? 'fill="none" stroke="#0284c7" stroke-width="26"' : 'fill="#0284c7"') + '/>';
     var arrow = feature.flowing ? S.arrow(221, 115, 215, 132, '#fff', 3) : '';
-    return S.card('<rect width="400" height="220" rx="16" fill="#d9f1aa"/>' + path + arrow);
+    return S.card('<defs><clipPath id="s3-landforms-clip"><rect width="400" height="220" rx="16"/></clipPath></defs>' +
+      '<g clip-path="url(#s3-landforms-clip)"><rect width="400" height="220" rx="16" fill="#d9f1aa"/>' + path + arrow + '</g>');
   }
 
   function world() {

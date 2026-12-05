@@ -73,10 +73,10 @@
         drawing += S.arrow(points[0], points[1], points[2], points[3], index === stage ? '#be123c' : '#64748b', index === stage ? 8 : 3);
       });
       drawing += '<path d="M200 142 C137 100 164 70 200 92 C236 70 263 100 200 142Z" fill="#e11d48"/>' +
-        S.t(200, 121, 'Tim', 'Heart', { size: 23, fill: '#fff', weight: 800 }) +
+        S.t(200, 168, 'Tim', 'Heart', { size: 22, fill: '#be123c', weight: 800 }) +
         S.t(200, 29, 'Phổi', 'Lungs', { size: 22, fill: '#1e293b', weight: 800 }) +
-        S.t(200, 204, 'Cơ thể', 'Body', { size: 22, fill: '#1e293b', weight: 800 });
-      art.innerHTML = S.card(drawing, 238);
+        S.t(200, 222, 'Cơ thể', 'Body', { size: 22, fill: '#1e293b', weight: 800 });
+      art.innerHTML = S.card(drawing, 256);
       var svg = art.firstElementChild;
       svg.setAttribute('aria-hidden', 'true');
       KL.ui.clear(route);

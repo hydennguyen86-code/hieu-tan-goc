@@ -39,7 +39,7 @@
     q('Quanh hồ là đất.', 'Land surrounds a lake.'));
 
   var sea = art(D.water('sea'),
-    q('Biển ở phía phải, tiếp giáp với đất và mở ra vùng nước rộng.', 'The sea on the right meets the land and opens out into a wide area of water.'),
+    q('Biển ở bên phải, tiếp giáp với đất và mở ra vùng nước rộng.', 'The sea on the right meets the land and opens out into a wide area of water.'),
     q('Biển có nước mặn.', 'Sea water is salty.'));
 
   var summary = S.card(
@@ -62,10 +62,10 @@
   }
 
   KL.registerLesson({
-    id: 's3-landforms', version: 2, minutes: 20,
+    id: 's3-landforms', version: 3, minutes: 20,
     summary: q('Cùng nhìn Trái Đất từ xa, rồi tìm núi, đồi, đồng bằng, cao nguyên, sông, hồ và biển.', 'Look at Earth from far away, then find mountains, hills, plains, plateaus, rivers, lakes, and seas.'),
     terms: [
-      q('lục địa', 'continent'), q('đại dương', 'ocean'), q('núi', 'mountain'), q('đồi', 'hill'),
+      q('châu lục', 'continent'), q('đại dương', 'ocean'), q('núi', 'mountain'), q('đồi', 'hill'),
       q('đồng bằng', 'plain'), q('cao nguyên', 'plateau'), q('sông', 'river'), q('hồ', 'lake'), q('biển', 'sea')
     ],
     videos: [
@@ -103,8 +103,8 @@
           ], q('Nhìn cả độ cao và hình dạng mặt đất.', 'Look at the height as well as the shape of the ground.')) },
         { type: 'chain', title: q('Nước có ở đâu?', 'Where is the water?'), items: [river, lake, sea] },
         { type: 'callout', kind: 'myth', text: q('“Sông nào cũng chảy thẳng.” Sông có thể uốn quanh nhiều đoạn.', '“Every river flows straight.” A river can have many bends.') },
-        { type: 'callout', kind: 'real', text: q('Sách chia thành sáu châu lục: Á, Âu, Phi, Mỹ, Đại Dương và Nam Cực. Việt Nam ở châu Á.', 'The Vietnamese textbook groups land into six continents: Asia, Europe, Africa, America, Oceania, and Antarctica. Viet Nam is in Asia.') },
-        { type: 'callout', kind: 'real', text: q('Sách ghi bốn đại dương: Thái Bình Dương, Đại Tây Dương, Ấn Độ Dương và Bắc Băng Dương.', 'The Vietnamese textbook names four oceans: Pacific, Atlantic, Indian, and Arctic.') },
+        { type: 'callout', kind: 'real', text: q('SGK chia thành sáu châu lục: Á, Âu, Phi, Mỹ, Đại Dương và Nam Cực. Việt Nam ở châu Á.', 'The Vietnamese textbook groups land into six continents: Asia, Europe, Africa, America, Oceania, and Antarctica. Viet Nam is in Asia.') },
+        { type: 'callout', kind: 'real', text: q('SGK ghi bốn đại dương: Thái Bình Dương, Đại Tây Dương, Ấn Độ Dương và Bắc Băng Dương.', 'The Vietnamese textbook names four oceans: Pacific, Atlantic, Indian, and Arctic.') },
         { type: 'callout', kind: 'model', text: q('Hình vẽ lược bớt đường bờ. Một số bản đồ gọi vùng nước quanh Nam Cực là Nam Đại Dương.', 'The map simplifies the coastlines. Some maps also name the waters around Antarctica as the Southern Ocean.') }
       ] },
       summary: {
