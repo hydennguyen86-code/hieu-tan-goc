@@ -15,8 +15,15 @@ async function semesterFlow(viewport) {
     assert.equal(await feedback.count(), 0);
     await submit.click();
     assert.match(await page.locator('.semester [role=status]').innerText(), /20 câu/);
-    await page.locator('[data-act="semester-optional"]').check();
-    assert.equal(await rows.count(), 23);
+    // one checkbox per optional part, each with its own label: magnets (3), then biology (6)
+    const toggles = page.locator('[data-act="semester-optional"]');
+    assert.equal(await toggles.count(), 2);
+    assert.match(await page.locator('.semester-intro').innerText(), /3 câu Nam châm[\s\S]*6 câu Sinh/);
+    await toggles.nth(1).check();
+    assert.equal(await rows.count(), 26, 'biology alone adds 6');
+    assert.match(await page.locator('.semester-part:visible h2').last().innerText(), /Sinh/);
+    await toggles.nth(0).check();
+    assert.equal(await rows.count(), 29);
 
     const before = await page.evaluate(() => KL.store.exportJSON());
     const answers = await page.evaluate(() => KL.semesterReview.questions().flatMap(group => group.items).map(({ question }, i) => {
@@ -36,9 +43,11 @@ async function semesterFlow(viewport) {
     await submit.click();
     const result = page.locator('[data-role="semester-result"]');
     assert.match(await result.innerText(), /19\/20/);
-    assert.match(await result.innerText(), /3\/3/);
+    assert.match(await result.innerText(), /Nam châm[^/]*· 3\/3/);
+    assert.match(await result.innerText(), /Sinh[^/]*· 6\/6/);
     assert.match(await feedback.first().innerText(), /Đáp án đúng/);
-    assert.equal(await feedback.count(), 23);
+    assert.equal(await feedback.count(), 29);
+    assert.equal(await toggles.nth(1).isDisabled(), true, 'optional parts are locked after submitting');
     assert.equal(await page.evaluate(() => KL.store.exportJSON()), before, 'practice does not change lesson progress');
     await L.assertNoHScroll(page, 'semester ' + viewport);
     assert.deepEqual(errors, []);

@@ -17,8 +17,15 @@
       ['p7-light-shadow', 'p-energy'], ['p7-light-shadow', 'p-dark'], ['p7-reflection', 'p-straight'],
       ['p7-reflection', 'p-diffuse-law']
     ] },
-    { title: { vi: 'Ôn thêm · Nam châm và từ trường', en: 'Optional · Magnets and magnetic fields' }, ids: [
+    { title: { vi: 'Ôn thêm · Nam châm và từ trường', en: 'Optional · Magnets and magnetic fields' }, optional: true,
+      optionalLabel: { vi: 'Thêm 3 câu Nam châm nếu có trong đề cương', en: 'Add 3 magnetism questions if on your syllabus' }, ids: [
       ['p7-magnet', 'p-two-s'], ['p7-magnet', 'p-distance'], ['p7-magnet', 'p-compass-end']
+    ] },
+    /* Sinh (chương VII): chỉ những câu tự đứng được, không cần hình hay widget, không dựa vào câu trước. */
+    { title: { vi: 'Ôn thêm · Sinh: trao đổi chất và chuyển hoá năng lượng', en: 'Optional · Biology: metabolism and energy conversion' }, optional: true,
+      optionalLabel: { vi: 'Thêm 6 câu Sinh (trao đổi chất, chuyển hoá năng lượng) nếu trường đã dạy ở học kỳ 1', en: 'Add 6 biology questions (metabolism and energy) if your school taught them in semester 1' }, ids: [
+      ['b7-photosynthesis', 'p-soil-error'], ['b7-photosynthesis', 'p-lamp'], ['b7-plant-transport', 'p-error'],
+      ['b7-plant-transport', 'a-transplant'], ['b7-respiration', 'p-where'], ['b7-respiration', 'a-bedroom']
     ] }
   ];
   var TITLE = { vi: 'Đề ôn học kỳ 1 · Khoa học tự nhiên 7', en: 'Semester 1 practice · Grade 7 science' };
@@ -40,9 +47,8 @@
     id: '', grade: 7, title: TITLE,
     entry: { vi: 'Làm đề ôn · 20 câu', en: 'Start practice · 20 questions' },
     intro: [{ vi: '20 câu · khoảng 30 phút. Làm hết rồi nộp để xem lời giải và điểm từng phần.', en: '20 questions · about 30 minutes. Submit for explanations and a score for each part.' },
-      { vi: 'Đề này ôn phần Lý và Hoá có trong app. Nếu đề cương của trường có thêm phần Sinh hoặc tự luận, con nhớ ôn thêm nhé.', en: 'This covers the app’s physics and chemistry topics. Check the school outline for biology or written questions.' }],
-    optionalLabel: { vi: 'Thêm 3 câu Nam châm nếu có trong đề cương', en: 'Add 3 magnetism questions if on your syllabus' },
-    groups: function () { return questions().map(function (g, i) { return { title: g.title, optional: i === 3, items: g.items }; }); }
+      { vi: 'Đề ôn phần Lý và Hoá. Nếu trường đã dạy phần Sinh ở học kỳ 1, con chọn thêm phần Sinh ở dưới. Phần tự luận thì con ôn theo đề cương của trường.', en: 'This covers physics and chemistry. If your school taught biology in semester 1, add the biology part below. For written questions, follow the school outline.' }],
+    groups: function () { return questions().map(function (g, i) { return { title: g.title, optional: !!groups[i].optional, optionalLabel: groups[i].optionalLabel, items: g.items }; }); }
   };
   if (!root.document) return;
 
@@ -93,17 +99,16 @@
     var exam = examFor(examId);
     if (!exam || KL.store.active().grade !== exam.grade) { root.location.hash = '#/home'; return; }
     var parts = (typeof exam.groups === 'function' ? exam.groups() : exam.groups).map(function (g) {
-      return { title: g.title, recap: g.recap, optional: g.optional, items: g.items.map(function (it) { return it.question ? it : { lesson: it.lesson, question: it }; }) };
+      return { title: g.title, recap: g.recap, optional: g.optional, optionalLabel: g.optionalLabel, items: g.items.map(function (it) { return it.question ? it : { lesson: it.lesson, question: it }; }) };
     });
     var page = h('article.semester', { 'data-view': 'semester-review', 'data-exam': exam.id || 'science' });
     var status = h('div', { role: 'status', tabindex: '-1' });
     var result = h('section.card', { hidden: true, tabindex: '-1', 'data-role': 'semester-result' });
-    var optional = h('input', { type: 'checkbox', 'data-act': 'semester-optional' });
     var questionsHost = h('div');
     var writtenHost = h('div');
     var form = h('form', { onsubmit: grade }, [questionsHost, writtenHost, status,
       h('button.btn.btn-primary', { type: 'submit', 'data-act': 'semester-submit' }, text('Nộp bài và xem lời giải', 'Submit and see explanations', 'span')), result]);
-    var extras = [], rows = [], solutions = [];
+    var toggles = [], rows = [], solutions = [];   // toggles: one checkbox per optional part, with that part's own label
 
     function question(item, index, groupIndex) {
       var order = KL.util.shuffle(item.question.options.map(function (o, i) { return i; }));
@@ -115,7 +120,7 @@
     function grade(event) {
       event.preventDefault();
       if (!result.hidden) return;
-      var active = rows.filter(function (row) { return !row.optional || optional.checked; });
+      var active = rows.filter(function (row) { return !row.optional || parts[row.group].toggle.checked; });
       var missing = active.filter(function (row) { return !row.inputs.some(function (entry) { return entry.input.checked; }); });
       ui.clear(status);
       if (missing.length) {
@@ -132,7 +137,7 @@
         showFeedback(row, selected);
       });
       solutions.forEach(function (box) { box.hidden = false; });
-      optional.disabled = true;
+      toggles.forEach(function (t) { t.input.disabled = true; });
       form.querySelector('[data-act="semester-submit"]').disabled = true;
       result.hidden = false;
       var main_ = 0, total = 0;
@@ -155,7 +160,12 @@
         return question(item, ++number, i);
       })]);
       questionsHost.appendChild(section);
-      if (part.optional) { extras.push(section); section.hidden = true; }
+      if (part.optional) {
+        section.hidden = true;
+        part.toggle = h('input', { type: 'checkbox', 'data-act': 'semester-optional', 'data-part': String(i) });
+        part.toggle.addEventListener('change', function () { section.hidden = !part.toggle.checked; });
+        toggles.push({ input: part.toggle, label: part.optionalLabel || exam.optionalLabel });
+      }
     });
     if (exam.written && exam.written.length) {
       writtenHost.appendChild(text('Phần tự luận, con làm ra giấy', 'Written part · on paper', 'h2'));
@@ -165,12 +175,11 @@
         writtenHost.appendChild(h('section.card.semester-question', { 'data-written': w.id }, [bi(w.prompt, 'p'), sol]));
       });
     }
-    optional.addEventListener('change', function () { extras.forEach(function (x) { x.hidden = !optional.checked; }); });
     page.appendChild(ui.pageBanner(exam.title, 'cards', null,
       h('a.btn', { href: '#/home' }, [ui.icon('home', 17), text('Về trang chủ', 'Back to home', 'span')])));
     page.appendChild(h('section.card.semester-intro', null, [
       (exam.intro || []).map(function (line) { return bi(line, 'p'); }),
-      extras.length ? h('label.semester-option', null, [optional, bi(exam.optionalLabel, 'span')]) : null
+      toggles.map(function (t) { return h('label.semester-option', null, [t.input, bi(t.label, 'span')]); })
     ]));
     page.appendChild(form);
     main.appendChild(page);
