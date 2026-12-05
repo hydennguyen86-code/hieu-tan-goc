@@ -166,7 +166,7 @@ test('export-md -> Gemini answer -> apply-md writes good lines and refuses the r
   const exported = parseMarkdown(md).items;
   assert.ok(exported.length >= 5, 'title, entry, intro and labels are exported');
   assert.ok(!md.includes('Nộp bài và xem lời giải'), 'page buttons are not part of the exam text');
-  assert.ok(!md.includes('Hiện tượng nào'), 'questions borrowed from lessons are not exported');
+  assert.ok(!md.includes('Hô hấp tế bào diễn ra ở đâu?'), 'questions borrowed from lessons are not exported');
   const find = (where) => {
     const m = md.match(new RegExp('### (\\S+)\\n\\nwhere: ' + where.replace(/[[\]]/g, '\\$&') + '\\n'));
     assert.ok(m, where);
