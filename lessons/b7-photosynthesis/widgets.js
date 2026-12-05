@@ -310,7 +310,7 @@
 
   function factoryMsg(s, prevLight) {
     var lim = model.limiting(s), r = model.rate(s);
-    if (s.light === 0) return { vi: 'Trong tối, diệp lục không có ánh sáng để hấp thụ nên quang hợp dừng hẳn: không có bọt oxygen, không có glucose.', en: 'In the dark, chlorophyll has no light to absorb, so photosynthesis stops: no oxygen bubbles, no glucose.' };
+    if (s.light === 0) return { vi: 'Trong tối, diệp lục không có ánh sáng để hấp thụ nên quang hợp dừng hẳn, không có bọt oxygen cũng không có glucose.', en: 'In the dark, chlorophyll has no light to absorb, so photosynthesis stops: no oxygen bubbles, no glucose.' };
     if (r === 0) return { vi: 'Ở nhiệt độ này cây không quang hợp được nữa.', en: 'At this temperature the plant cannot photosynthesise any more.' };
     var plateau = s.light === 3 && prevLight === 2 && model.rate(Object.assign({}, s, { light: 2 })) === r;
     var head = plateau ? { vi: 'Ánh sáng đã mạnh hơn mà tốc độ không tăng! ', en: 'More light, but the rate did not go up! ' } : { vi: '', en: '' };
@@ -327,10 +327,10 @@
   function iodineMsg(st) {
     if (!st.tested) return { vi: 'Con chọn cách chuẩn bị chậu cây ở ba hàng trên, rồi bấm “Thử iodine”.', en: 'Choose how to prepare the plant in the three rows above, then press “Iodine test”.' };
     var r = model.iodine(st);
-    if (r.proves) return { vi: 'Phần lá được chiếu sáng chuyển màu xanh tím: có tinh bột. Phần bị bịt giấy đen không đổi màu: không có ánh sáng thì lá không tạo ra tinh bột.', en: 'The part of the leaf that got light turns blue-black: it has starch. The covered part does not: without light the leaf makes no starch.' };
-    if (!st.dark) return { vi: 'Cả lá đều xanh tím, kể cả chỗ bịt giấy đen. Vì cây chưa được để trong tối nên lá còn tinh bột cũ. Phải để cây trong tối 2 ngày cho hết tinh bột cũ đã.', en: 'The whole leaf turns blue-black, even under the paper. The plant was not kept in the dark, so the leaf still had old starch. Keep it in the dark for 2 days first.' };
-    if (!st.sun) return { vi: 'Cả lá không đổi màu: không được chiếu sáng thì lá không tạo ra tinh bột.', en: 'No part of the leaf changes colour: without light the leaf makes no starch.' };
-    return { vi: 'Cả lá xanh tím: lá đã tạo tinh bột. Nhưng không có phần nào để so sánh. Con bịt giấy đen một phần lá để thấy rõ vai trò của ánh sáng.', en: 'The whole leaf turns blue-black: it made starch. But there is nothing to compare with. Cover part of the leaf to see what light does.' };
+    if (r.proves) return { vi: 'Phần lá có ánh sáng chuyển màu xanh tím vì có tinh bột. Phần bịt giấy đen không đổi màu vì không có ánh sáng nên lá không tạo tinh bột.', en: 'The part of the leaf that got light turns blue-black: it has starch. The covered part does not: without light the leaf makes no starch.' };
+    if (!st.dark) return { vi: 'Cả lá đều xanh tím, kể cả chỗ bịt giấy đen, vì cây chưa để trong tối nên lá vẫn còn tinh bột cũ. Con cần để cây trong tối 2 ngày cho hết tinh bột cũ trước.', en: 'The whole leaf turns blue-black, even under the paper. The plant was not kept in the dark, so the leaf still had old starch. Keep it in the dark for 2 days first.' };
+    if (!st.sun) return { vi: 'Cả lá không đổi màu vì không có ánh sáng nên lá không tạo ra tinh bột.', en: 'No part of the leaf changes colour: without light the leaf makes no starch.' };
+    return { vi: 'Cả lá đều xanh tím vì lá đã tạo tinh bột, nhưng lại không có phần nào để so sánh. Con bịt giấy đen một phần lá để thấy rõ vai trò của ánh sáng.', en: 'The whole leaf turns blue-black: it made starch. But there is nothing to compare with. Cover part of the leaf to see what light does.' };
   }
 
   function leafFactory(host, ctx) {

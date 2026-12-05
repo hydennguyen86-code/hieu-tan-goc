@@ -366,7 +366,7 @@
       { vi: 'mạch gỗ', en: 'xylem', note: q('dẫn nước và chất khoáng từ rễ lên thân, lá (dòng đi lên)', 'carries water and minerals from the root up to the stem and leaves (the upward stream)') },
       { vi: 'mạch rây', en: 'phloem', note: q('dẫn chất hữu cơ từ lá tới nơi cần dùng hoặc dự trữ (dòng đi xuống)', 'carries organic matter from the leaves to where it is used or stored (the downward stream)') },
       { vi: 'thoát hơi nước', en: 'transpiration', note: q('nước ra khỏi lá ở dạng hơi, chủ yếu qua khí khổng', 'water leaving the leaves as vapour, mostly through the stomata') },
-      { vi: 'chất khoáng', en: 'mineral nutrients', note: q('như N, P, K; cây hút từ đất khi chúng hoà tan trong nước', 'such as N, P, K; a plant takes them from the soil when they are dissolved in water') },
+      { vi: 'chất khoáng', en: 'mineral nutrients', note: q('như N, P, K, cây hút từ đất khi chất khoáng hoà tan trong nước', 'such as N, P, K; a plant takes them from the soil when they are dissolved in water') },
       { vi: 'chất hữu cơ', en: 'organic matter', note: q('chất do lá tạo ra khi quang hợp, như glucose', 'what the leaves make in photosynthesis, such as glucose') },
       { vi: 'trương nước', en: 'swollen with water (turgid)' }
     ],
@@ -390,13 +390,13 @@
         scenario: q('Con lấy một túi nylon trong suốt, trùm kín một cành nhiều lá của chậu cây, buộc chặt miệng túi rồi để chậu cây ngoài nắng.',
           'You put a clear plastic bag over a leafy branch of a potted plant, tie the bag tightly shut and leave the plant in the sun.'),
         figure: { svg: figHook,
-          alt: q('Chậu cây có một cành lá được trùm kín trong túi nylon trong suốt, buộc miệng túi. Mặt trời chiếu. Bên cạnh ghi: 30 phút sau, dấu hỏi.',
+          alt: q('Chậu cây có một cành lá trùm kín trong túi nylon trong suốt, buộc chặt miệng túi dưới nắng. Bên cạnh ghi 30 phút sau và dấu hỏi.',
             'A potted plant with a leafy branch sealed inside a clear plastic bag, tied at the bottom. The sun is shining. Beside it: 30 minutes later, a question mark.') },
         prompt: q('Khoảng 30 phút sau, mặt trong của túi sẽ thế nào?', 'About 30 minutes later, what will the inside of the bag look like?'),
         options: [
           { text: q('Vẫn khô, vì nước chỉ có ở rễ và thân', 'Still dry, because water stays in the root and stem') },
           { text: q('Mờ đi và đọng nhiều giọt nước nhỏ', 'Misty, with lots of tiny drops of water') },
-          { text: q('Phồng to lên vì lá thả ra rất nhiều khí', 'Puffed up, because the leaves give off lots of gas') }
+          { text: q('Phồng to lên vì lá thải ra rất nhiều khí', 'Puffed up, because the leaves give off lots of gas') }
         ],
         answer: 1,
         reveal: q('Mặt trong túi mờ đi và đọng nước. Nước ấy đi từ đất vào rễ, theo thân lên lá, rồi ra khỏi lá ở dạng hơi qua những lỗ rất nhỏ gọi là **khí khổng**. Hơi nước gặp túi thì ngưng tụ thành giọt.',
@@ -424,7 +424,7 @@
             'In step 2 you saw water go from the soil into the root, up the stem to the leaf, then out through the stomata. Now let us see what a plant needs water for, and which way the water travels.') },
           { type: 'chain', title: q('Cây cần nước và chất khoáng để làm gì?', 'What does a plant need water and minerals for?'), items: [
             { svg: picWaterRole,
-              alt: q('Bốn ô: tế bào chứa đầy nước; chiếc lá dưới nắng cần nước để quang hợp; giọt nước hoà tan các hạt chất và chở đi; lá toả hơi nước mang nhiệt đi.',
+              alt: q('Bốn ô gồm tế bào chứa đầy nước, chiếc lá dưới nắng cần nước để quang hợp, giọt nước hoà tan rồi chở các hạt chất đi, và lá toả hơi nước mang nhiệt đi.',
                 'Four rows: a cell full of water; a leaf in the sun that needs water for photosynthesis; a drop of water with dissolved specks being carried along; a leaf giving off vapour that carries heat away.'),
               text: q('Nước tạo nên phần lớn tế bào, là nguyên liệu quang hợp, hoà tan và chở các chất, giúp điều hoà nhiệt độ.',
                 'Water makes up most of every cell, is a raw material of photosynthesis, dissolves and carries substances, and helps keep the temperature right.') },
@@ -434,19 +434,19 @@
               text: q('Cây lấy chất khoáng như N, P, K từ đất. Thiếu nitrogen, cây chậm lớn và lá vàng, nên người ta bón phân.',
                 'A plant takes minerals such as N, P and K from the soil. Without enough nitrogen it grows slowly and its leaves turn yellow, so farmers add fertiliser.') }
           ] },
-          { type: 'chain', title: q('Khí khổng: cửa ra vào của lá', 'Stomata: the doors of a leaf'), items: [
+          { type: 'chain', title: q('Khí khổng là cửa ra vào của lá', 'Stomata: the doors of a leaf'), items: [
             { svg: picStoma,
-              alt: q('Một khí khổng phóng to: hai tế bào khí khổng hình hạt đậu áp sát nhau, giữa là lỗ khí. Thành trong dày, thành ngoài mỏng.',
+              alt: q('Hình phóng to một khí khổng gồm hai tế bào hình hạt đậu áp sát nhau, ở giữa là lỗ khí. Thành trong dày, thành ngoài mỏng.',
                 'One stoma, zoomed in: two bean-shaped guard cells pressed together with a pore between them. The inner wall is thick, the outer wall is thin.'),
               text: q('Khí khổng gồm hai tế bào hình hạt đậu nằm áp sát nhau. Thành trong dày, thành ngoài mỏng.',
                 'A stoma is made of two bean-shaped guard cells pressed together. Their inner wall is thick and their outer wall is thin.') },
             { svg: picGas,
-              alt: q('Hai khí khổng. Khi quang hợp (cần ánh sáng): CO₂ đi vào, O₂ đi ra. Khi hô hấp (cả ngày lẫn đêm): O₂ đi vào, CO₂ đi ra.',
+              alt: q('Hai khí khổng. Khi quang hợp (cần ánh sáng), CO₂ đi vào và O₂ đi ra. Khi hô hấp (cả ngày lẫn đêm), O₂ đi vào và CO₂ đi ra.',
                 'Two stomata. In photosynthesis (needs light): CO₂ goes in, O₂ comes out. In respiration (day and night): O₂ goes in, CO₂ comes out.'),
               text: q('Khi quang hợp, CO₂ vào lá còn O₂ ra. Khi hô hấp thì ngược lại. Các khí đi qua khí khổng bằng khuếch tán.',
                 'In photosynthesis CO₂ goes into the leaf and O₂ comes out. In respiration it is the other way round. The gases pass through the stomata by diffusion.') },
             { svg: picOpenClose,
-              alt: q('Bên trái, khí khổng có giọt nước quanh: hai tế bào trương lên, lỗ khí mở. Bên phải, hai tế bào xẹp, lỗ khí khép lại.',
+              alt: q('Bên trái, khí khổng có nước bao quanh nên hai tế bào trương lên, lỗ khí mở. Bên phải, hai tế bào xẹp xuống nên lỗ khí khép lại.',
                 'Left: a stoma with water drops around it; the two cells are swollen and the pore is open. Right: the two cells are limp and the pore is shut.'),
               text: q('Đủ nước và có ánh sáng, tế bào khí khổng trương lên, khí khổng mở. Thiếu nước, tế bào xẹp, khí khổng khép lại.',
                 'With enough water and light, the guard cells swell and the stoma opens. Short of water, the cells go limp and the stoma closes.') }
@@ -454,7 +454,7 @@
           { type: 'callout', kind: 'myth', text: q('**“Khí khổng lúc nào cũng mở.”** Sai. Ở hầu hết các cây, khí khổng mở khi có ánh sáng và đủ nước. Thiếu nước thì khí khổng khép bớt lại, còn chiều tối thì khí khổng mở nhỏ nhất.',
             '**"Stomata are always open."** Wrong. In most plants the stomata open in light when there is enough water. Short of water, they partly close, and in the evening they are open least of all.') },
           { type: 'check', question: { id: 'c-noon', type: 'mcq',
-            prompt: q('Chậu cây để ngoài nắng nhưng ba ngày không được tưới, đất khô nứt. Khí khổng ở lá cây thế nào?',
+            prompt: q('Chậu cây để ngoài nắng nhưng ba ngày chưa tưới, đất khô nứt. Khí khổng ở lá cây lúc này thế nào?',
               'A potted plant stands in the sun but has not been watered for three days, and the soil is cracked. What are its stomata like?'),
             options: [
               { text: q('Mở rộng để lấy hơi nước từ không khí', 'Wide open, to take water vapour from the air'),
@@ -472,12 +472,12 @@
               text: q('Nước và chất khoáng hoà tan trong đất vào lông hút, qua vỏ rễ rồi tới mạch gỗ của rễ.',
                 'Water and minerals dissolved in the soil go into the root hairs, across the root cortex and into the xylem of the root.') },
             { svg: picXylemUp,
-              alt: q('Một cây: mạch gỗ màu xanh chạy liền từ rễ qua thân lên lá, các mũi tên trong mạch gỗ đều chỉ lên.',
+              alt: q('Hình một cây có mạch gỗ màu xanh chạy liền từ rễ qua thân lên lá, các mũi tên bên trong đều chỉ lên.',
                 'A plant: the blue xylem runs all the way from the root through the stem to the leaves, and the arrows inside it all point up.'),
               text: q('Mạch gỗ nối liền từ rễ qua thân lên lá. Nước và chất khoáng đi lên theo mạch gỗ, gọi là dòng đi lên.',
                 'The xylem runs from the root through the stem to the leaves. Water and minerals go up it: this is the upward stream.') },
             { svg: picPull,
-              alt: q('Cột giọt nước nối nhau trong mạch gỗ từ đất lên lá. Ở lá, hơi nước bay ra. Mũi tên đỏ chỉ lên: kéo lên.',
+              alt: q('Cột giọt nước nối nhau trong mạch gỗ từ đất lên lá. Ở lá, hơi nước bay ra, còn mũi tên đỏ chỉ lên cho thấy nước bị kéo lên.',
                 'A column of linked water drops in the xylem from the soil to a leaf. At the leaf, vapour floats away. A red arrow points up: pulled up.'),
               text: q('Cây không có tim. Hơi nước thoát ra ở lá kéo cột nước trong mạch gỗ đi lên, như khi con hút ống hút.',
                 'A plant has no heart. Vapour leaving the leaves pulls the column of water up the xylem, like when you suck on a straw.') }
@@ -489,7 +489,7 @@
               text: q('Chất hữu cơ do lá tạo ra đi theo mạch rây tới nơi cần dùng hay nơi dự trữ (củ, quả, hạt).',
                 'The organic matter made by the leaves travels in the phloem to where it is used or stored (tubers, fruits, seeds).') },
             { svg: picCelery,
-              alt: q('Cần tây cắm trong cốc nước pha màu đỏ, gân lá ngả đỏ. Sau 30–60 phút, mặt cắt ngang cuống có các chấm đỏ: mạch gỗ.',
+              alt: q('Cần tây cắm trong cốc nước pha màu đỏ khiến gân lá ngả đỏ. Sau 30–60 phút, mặt cắt ngang cuống hiện các chấm đỏ, đó là mạch gỗ.',
                 'Celery standing in red-coloured water; the leaf veins turn red. After 30–60 minutes, the cut end of the stalk shows red dots: the xylem.'),
               text: q('Cắm cần tây vào nước pha màu. Sau 30–60 phút, lá ngả màu, mặt cắt có chấm màu, đó là mạch gỗ chở nước.',
                 'Stand celery in coloured water. After 30–60 minutes the leaves change colour and the cut end shows coloured dots: the xylem carrying water.') }
@@ -507,7 +507,7 @@
               { text: q('Từ lá, theo mạch gỗ đi xuống củ', 'From the leaves, down through the xylem'),
                 feedback: q('Đúng là từ lá, nhưng mạch gỗ chỉ chở nước và chất khoáng đi lên. Đi xuống là mạch rây.', 'It does come from the leaves, but the xylem only carries water and minerals up. Going down is the phloem.') }
             ],
-            explain: q('Mạch gỗ: nước, chất khoáng đi lên. Mạch rây: chất hữu cơ từ lá đi tới nơi dùng, nơi dự trữ.', 'Xylem: water and minerals going up. Phloem: organic matter from the leaves to where it is used or stored.') } },
+            explain: q('Mạch gỗ chở nước và chất khoáng đi lên. Mạch rây chở chất hữu cơ từ lá tới nơi dùng hoặc dự trữ.', 'Xylem: water and minerals going up. Phloem: organic matter from the leaves to where it is used or stored.') } },
           { type: 'chain', title: q('Thoát hơi nước có ích gì?', 'What is transpiration good for?'), items: [
             { svg: picBag,
               alt: q('Hai chậu cây trùm túi nylon ngoài nắng. Chậu A đã ngắt hết lá, túi gần như khô. Chậu B còn lá, túi đọng nhiều giọt nước.',
@@ -520,7 +520,7 @@
               text: q('Hơi nước thoát ra mang theo nhiệt, giúp lá không bị quá nóng trong ngày nắng. Khí khổng mở còn cho CO₂ vào lá.',
                 'Vapour leaving the leaf carries heat away, so the leaf does not overheat on a sunny day. Open stomata also let CO₂ into the leaf.') },
             { svg: picFactors,
-              alt: q('Ba ô: nắng, không khí khô, có gió làm lá thoát hơi nước mạnh hơn. Ô đỏ dưới cùng: trời tối hoặc đất khô thì khí khổng đóng.',
+              alt: q('Ba ô nắng, không khí khô và có gió đều làm lá thoát hơi nước mạnh hơn. Ô đỏ dưới cùng cho thấy trời tối hoặc đất khô thì khí khổng đóng.',
                 'Three boxes: sunny, dry air and windy all make leaves give off more vapour. A red box below: in the dark, or in dry soil, the stomata close.'),
               text: q('Trời nắng, không khí khô, có gió thì lá thoát hơi nước mạnh, nên những ngày khô hanh cần tưới nhiều nước cho cây.',
                 'Sun, dry air and wind make leaves give off a lot of vapour, so on hot, dry days plants need more water.') }
@@ -543,11 +543,11 @@
         keyPoints: [
           { svg: picGas, alt: q('Quang hợp: CO₂ vào, O₂ ra. Hô hấp: O₂ vào, CO₂ ra.', 'Photosynthesis: CO₂ in, O₂ out. Respiration: O₂ in, CO₂ out.'),
             text: q('Khí khổng là cửa cho CO₂, O₂ và hơi nước ra vào lá.', 'Stomata are the doors for CO₂, O₂ and water vapour.') },
-          { svg: picOpenClose, alt: q('Đủ nước: khí khổng mở. Thiếu nước: khí khổng đóng.', 'Enough water: stomata open. Too little water: stomata shut.'),
+          { svg: picOpenClose, alt: q('Đủ nước thì khí khổng mở. Thiếu nước thì khí khổng đóng.', 'Enough water: stomata open. Too little water: stomata shut.'),
             text: q('Khí khổng mở khi có ánh sáng và đủ nước, đóng khi thiếu nước.', 'Stomata open with light and enough water, and close when water is short.') },
           { svg: picRootHair, alt: q('Đất → lông hút → vỏ rễ → mạch gỗ.', 'Soil → root hair → cortex → xylem.'),
             text: q('Lông hút hút nước và chất khoáng hoà tan từ đất vào rễ.', 'Root hairs take water and dissolved minerals from the soil into the root.') },
-          { svg: picTwoFlows, alt: q('Mạch gỗ: mũi tên xanh đi lên. Mạch rây: mũi tên cam đi xuống củ.', 'Xylem: blue arrows going up. Phloem: orange arrows going down to the tuber.'),
+          { svg: picTwoFlows, alt: q('Mạch gỗ có mũi tên xanh đi lên. Mạch rây có mũi tên cam đi xuống củ.', 'Xylem: blue arrows going up. Phloem: orange arrows going down to the tuber.'),
             text: q('Mạch gỗ đưa nước lên, mạch rây đưa chất hữu cơ từ lá đi.', 'The xylem carries water up; the phloem carries organic matter from the leaves.') },
           { svg: picPull, alt: q('Hơi nước ra khỏi lá kéo cột nước đi lên.', 'Vapour leaving the leaf pulls the water column up.'),
             text: q('Thoát hơi nước kéo dòng nước đi lên và làm mát lá.', 'Transpiration pulls the water up and cools the leaves.') },
@@ -602,11 +602,11 @@
               { text: q('Nam đổi chỗ hai loại mạch cho nhau', 'Nam swapped the two kinds of vessel'), correct: true,
                 feedback: q('Đúng vậy. Nước và chất khoáng đi trong mạch gỗ, chất hữu cơ đi trong mạch rây. Nam viết ngược.', 'Yes. Water and minerals travel in the xylem, organic matter in the phloem. Nam has them the wrong way round.') },
               { text: q('Nước phải đi xuống, chất hữu cơ đi lên', 'Water should go down, organic matter up'),
-                feedback: q('Chiều đi Nam viết đúng: nước từ rễ đi lên. Chỗ sai là tên mạch dẫn.', 'Nam has the directions right: water goes up from the root. The mistake is the names of the vessels.') },
+                feedback: q('Nam viết đúng chiều đi là nước từ rễ đi lên, nhưng nhầm tên hai loại mạch dẫn.', 'Nam has the directions right: water goes up from the root. The mistake is the names of the vessels.') },
               { text: q('Chất khoáng không đi qua thân cây', 'Minerals do not go through the stem'),
                 feedback: q('Chất khoáng hoà tan trong nước nên đi cùng nước lên thân, lên lá.', 'Minerals are dissolved in the water, so they go up the stem to the leaves with it.') }
             ],
-            explain: q('Nhớ cặp: mạch **gỗ** chở nước đi lên, mạch **rây** chở chất hữu cơ từ lá đi.', 'Remember the pairs: the **xylem** carries water up, the **phloem** carries organic matter from the leaves.') },
+            explain: q('Con nhớ cặp này nhé, mạch **gỗ** chở nước đi lên, còn mạch **rây** chở chất hữu cơ từ lá đi.', 'Remember the pairs: the **xylem** carries water up, the **phloem** carries organic matter from the leaves.') },
 
           { id: 'p-night', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu trời tối hẳn, ở hầu hết các cây, khí khổng và dòng nước đi lên trong thân sẽ thế nào?', 'If it gets fully dark, what happens to the stomata and the upward stream of water in most plants?'),
@@ -625,7 +625,7 @@
             options: [
               { text: q('Đúng, cây nên giữ hết nước lại trong lá', 'Right, the plant should keep all its water in the leaves'),
                 feedback: q('Nếu giữ hết nước, lá mất lực kéo, nước và chất khoáng khó lên lá, lá lại dễ bị nóng.', 'If it kept all its water, the leaves would lose their pull, water and minerals would struggle to get up, and the leaves would overheat.') },
-              { text: q('Sai, nó kéo nước lên và làm mát lá', 'Wrong: it pulls water up and cools the leaves'), correct: true,
+              { text: q('Sai, thoát hơi nước kéo nước lên và làm mát lá', 'Wrong: it pulls water up and cools the leaves'), correct: true,
                 feedback: q('Chính xác. Thoát hơi nước kéo nước, chất khoáng lên lá và làm mát lá. Khí khổng mở còn cho CO₂ vào.', 'Exactly. Transpiration pulls water and minerals up to the leaves and cools them. Open stomata also let CO₂ in.') },
               { text: q('Đúng, hơi nước chỉ thoát ra khi cây bị bệnh', 'Right, vapour only leaves when a plant is ill'),
                 feedback: q('Cây khoẻ nào cũng thoát hơi nước mỗi ngày, như thí nghiệm túi nylon đã cho thấy.', 'Every healthy plant gives off vapour every day, as the plastic bag experiment showed.') }
@@ -653,7 +653,7 @@
               { text: q('Vẫn như cũ, vì lá vẫn nhận đủ ánh sáng', 'No change, because the leaf still gets light'),
                 feedback: q('Ánh sáng chỉ là một điều kiện. Quang hợp còn cần CO₂ và nước, mà CO₂ phải vào qua khí khổng.', 'Light is only one condition. Photosynthesis also needs CO₂ and water, and CO₂ must come in through the stomata.') },
               { text: q('Tăng lên, vì lá giữ lại được nhiều nước', 'It rises, because the leaf keeps more water'),
-                feedback: q('Lá giữ được ít nước thoát ra, nhưng CO₂ lại không vào được, nên glucose không thể tạo ra nhiều.', 'The leaf loses less vapour, but CO₂ cannot get in, so it cannot make much glucose.') }
+                feedback: q('Lá bớt mất nước thật, nhưng CO₂ lại không vào được nên lá không tạo ra nhiều glucose.', 'The leaf loses less vapour, but CO₂ cannot get in, so it cannot make much glucose.') }
             ],
             explain: q('Nước (qua mạch gỗ) và CO₂ (qua khí khổng) đều là nguyên liệu quang hợp. Thiếu một thứ, quang hợp giảm.', 'Water (through the xylem) and CO₂ (through the stomata) are both raw materials of photosynthesis. Short of either, photosynthesis drops.') }
         ]
@@ -686,13 +686,13 @@
               { text: q('Đất khô làm phân bay hết lên trời', 'Dry soil makes the fertiliser fly away into the air'),
                 feedback: q('Phân không tự bay đi. Phân vẫn nằm trong đất nhưng chưa hoà tan nên rễ không hút được.', 'The fertiliser does not fly away. It is still in the soil, but it is not dissolved, so the roots cannot take it up.') }
             ],
-            explain: q('Cây chỉ hút được chất khoáng khi chúng hoà tan trong nước, nên bón phân phải kèm giữ đất đủ ẩm.', 'Plants can only take up minerals dissolved in water, so fertilising must go with keeping the soil damp.') },
+            explain: q('Cây chỉ hút được chất khoáng đã hoà tan trong nước, nên bón phân phải kèm giữ đất đủ ẩm.', 'Plants can only take up minerals dissolved in water, so fertilising must go with keeping the soil damp.') },
 
           { id: 'a-shade', type: 'mcq', kind: 'real-world',
             prompt: q('Trưa hè, đứng dưới bóng cây thấy mát hơn đứng dưới mái tôn. Ngoài việc che nắng, cây còn làm mát nhờ đâu?', 'On a summer noon, standing under a tree feels cooler than under a metal roof. Apart from the shade, how else does the tree cool things?'),
             options: [
               { text: q('Lá hút hết hơi nóng vào trong thân cây', 'The leaves suck all the heat down into the trunk'),
-                feedback: q('Cây không cất hơi nóng vào thân. Nhiệt được hơi nước mang đi khỏi lá.', 'A tree does not store heat in its trunk. Heat is carried away from the leaves by water vapour.') },
+                feedback: q('Cây không tích hơi nóng vào thân, mà hơi nước bay ra sẽ mang bớt nhiệt khỏi lá.', 'A tree does not store heat in its trunk. Heat is carried away from the leaves by water vapour.') },
               { text: q('Lá thoát hơi nước, mang bớt nhiệt đi', 'The leaves give off vapour that carries heat away'), correct: true,
                 feedback: q('Đúng. Hơi nước thoát ra ở lá mang theo nhiệt, làm lá và không khí quanh cây mát hơn.', 'Right. Vapour leaving the leaves carries heat with it, cooling the leaves and the air around the tree.') },
               { text: q('Lá thải nhiều CO₂ làm không khí mát đi', 'The leaves give off lots of CO₂ that cools the air'),
@@ -723,7 +723,7 @@
             back: q('Gồm hai tế bào hình hạt đậu nằm áp sát nhau, thành trong dày, thành ngoài mỏng. Giữa hai tế bào là lỗ khí.', 'Two bean-shaped guard cells pressed together, with a thick inner wall and a thin outer wall. Between them is the pore.'),
             figure: { svg: picStoma, alt: q('Hai tế bào khí khổng và lỗ khí.', 'Two guard cells and the pore.') } },
           { id: 'gases', front: q('Khi quang hợp và khi hô hấp, khí nào vào lá, khí nào ra?', 'In photosynthesis and in respiration, which gas goes into the leaf and which comes out?'),
-            back: q('Quang hợp: CO₂ vào, O₂ ra. Hô hấp thì ngược lại: O₂ vào, CO₂ ra. Cả hai đều qua khí khổng.', 'Photosynthesis: CO₂ in, O₂ out. Respiration is the other way round: O₂ in, CO₂ out. Both go through the stomata.') },
+            back: q('Khi quang hợp, CO₂ vào và O₂ ra. Khi hô hấp thì ngược lại, O₂ vào và CO₂ ra. Cả hai đều qua khí khổng.', 'Photosynthesis: CO₂ in, O₂ out. Respiration is the other way round: O₂ in, CO₂ out. Both go through the stomata.') },
           { id: 'open-close', front: q('Vì sao khí khổng mở hay đóng?', 'Why do stomata open or close?'),
             back: q('Có ánh sáng và đủ nước, tế bào khí khổng trương lên, khí khổng mở. Thiếu nước, tế bào xẹp xuống, khí khổng khép lại.', 'With light and enough water, the guard cells swell and the stoma opens. Short of water, the cells go limp and the stoma closes.') },
           { id: 'path', front: q('Nước đi từ đất lên lá theo đường nào?', 'Which way does water travel from the soil to the leaves?'),
@@ -736,7 +736,7 @@
           { id: 'factors', front: q('Kể những điều kiện làm lá thoát hơi nước mạnh hơn.', 'Name the conditions that make leaves give off more vapour.'),
             back: q('Nắng, đất đủ nước, không khí khô, có gió. Trời tối hoặc đất khô thì khí khổng đóng, thoát hơi nước giảm hẳn.', 'Sun, well-watered soil, dry air, wind. In the dark, or in dry soil, the stomata close and transpiration drops sharply.') },
           { id: 'minerals', front: q('Vì sao bón phân xong cần giữ cho đất đủ ẩm?', 'Why must the soil stay damp after fertilising?'),
-            back: q('Cây chỉ hút được chất khoáng khi chúng hoà tan trong nước. Đất khô thì rễ hút được rất ít.', 'Plants can only take up minerals dissolved in water. In dry soil the roots take up very little.') },
+            back: q('Cây chỉ hút được chất khoáng đã hoà tan trong nước. Đất khô thì rễ hút được rất ít.', 'Plants can only take up minerals dissolved in water. In dry soil the roots take up very little.') },
           { id: 'link-photo', front: q('Bài này nối với bài Quang hợp thế nào?', 'How does this lesson link to Photosynthesis?'),
             back: q('Quang hợp cần nước và CO₂. Nước theo mạch gỗ lên lá, CO₂ vào qua khí khổng; chất hữu cơ làm ra theo mạch rây đi nuôi cây.', 'Photosynthesis needs water and CO₂. Water comes up the xylem, CO₂ enters through the stomata, and the organic matter made goes through the phloem to feed the plant.') },
           { id: 'bag', front: q('Thí nghiệm trùm túi nylon cho thấy điều gì?', 'What does the plastic bag experiment show?'),

@@ -286,7 +286,7 @@
     id: 'b7-respiration',
     version: 1,
     minutes: 35,
-    summary: q('Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?',
+    summary: q('Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Phải chăng cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?',
       'Sprouting beans in a closed box turn limewater cloudy. Do plants also "breathe out" carbon dioxide? Where does every living cell get its energy?'),
 
     terms: [
@@ -328,7 +328,7 @@
           { text: q('Vẫn trong, vì cây chỉ hút carbon dioxide vào', 'Still clear: plants only take carbon dioxide in') }
         ],
         answer: 1,
-        reveal: q('Nước vôi vẩn đục. Hạt đang nảy mầm là những tế bào sống. Chúng phân giải chất dự trữ để lấy năng lượng lớn lên, và thải ra carbon dioxide. Quá trình đó gọi là **hô hấp tế bào**, diễn ra ở mọi tế bào sống.',
+        reveal: q('Nước vôi vẩn đục. Hạt đang nảy mầm gồm các tế bào sống, phân giải chất dự trữ để lấy năng lượng lớn lên và thải ra carbon dioxide. Quá trình đó gọi là **hô hấp tế bào**, diễn ra ở mọi tế bào sống.',
           'The limewater turns cloudy. Sprouting seeds are living cells. They break down their stored food to get energy to grow, and give out carbon dioxide. This is called **cellular respiration**, and it happens in every living cell.')
       },
 
@@ -358,14 +358,14 @@
                 'In a living cell, **mitochondria** use oxygen to break glucose down into carbon dioxide and water, and release energy at the same time.') },
             { svg: picEquation,
               alt: q('Phương trình: Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP). Nơi diễn ra: ti thể.', 'The equation: Glucose + Oxygen → Carbon dioxide + Water + Energy (ATP). Where: in mitochondria.'),
-              text: q('Đó là **hô hấp tế bào**: Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP).',
+              text: q('Đó là **hô hấp tế bào**, với phương trình Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP).',
                 'This is **cellular respiration**: Glucose + Oxygen → Carbon dioxide + Water + Energy (ATP).') },
             { svg: picSource,
-              alt: q('Bên trái: lá cây dưới nắng quang hợp tạo ra glucose. Bên phải: bát cơm, thức ăn tiêu hoá cho ra glucose. Cả hai mũi tên đi tới một tế bào.', 'Left: a leaf in the sun makes glucose by photosynthesis. Right: a bowl of rice; digested food gives glucose. Both arrows go to a cell.'),
+              alt: q('Bên trái là lá cây dưới nắng quang hợp tạo ra glucose. Bên phải là bát cơm, thức ăn tiêu hoá tạo ra glucose. Cả hai mũi tên đều dẫn tới một tế bào.', 'Left: a leaf in the sun makes glucose by photosynthesis. Right: a bowl of rice; digested food gives glucose. Both arrows go to a cell.'),
               text: q('Ở thực vật, glucose do quang hợp tạo ra. Ở động vật, glucose lấy từ thức ăn đã tiêu hoá.',
                 'In plants, glucose is made by photosynthesis. In animals, glucose comes from digested food.') },
             { svg: picATP,
-              alt: q('ATP ở giữa, ba mũi tên tới: cây non lớn lên, người đang chạy, một tế bào đang chia đôi.', 'ATP in the middle with three arrows to: a seedling growing, a person running, a cell splitting in two.'),
+              alt: q('ATP nằm ở giữa với ba mũi tên chỉ tới cây non đang lớn, người đang chạy và một tế bào đang chia đôi.', 'ATP in the middle with three arrows to: a seedling growing, a person running, a cell splitting in two.'),
               text: q('Năng lượng ATP dùng cho các hoạt động sống của tế bào: lớn lên, vận động, sinh sản.',
                 'ATP energy powers the life activities of the cell: growing, moving, reproducing.') }
           ] },
@@ -381,15 +381,15 @@
               { text: q('Oxygen, nước và năng lượng ATP', 'Oxygen, water and ATP energy'),
                 feedback: q('Oxygen bị dùng hết trong hô hấp chứ không sinh ra. Chất khí thải ra là carbon dioxide, như trong chuông thuỷ tinh.', 'Oxygen is used up in respiration, not made. The gas given out is carbon dioxide, as in the bell jar.') }
             ],
-            explain: q('Nguyên liệu: glucose, oxygen. Sản phẩm: carbon dioxide, nước, năng lượng (ATP).', 'In: glucose, oxygen. Out: carbon dioxide, water, energy (ATP).') } },
+            explain: q('Nguyên liệu gồm glucose và oxygen. Sản phẩm gồm carbon dioxide, nước và năng lượng (ATP).', 'In: glucose, oxygen. Out: carbon dioxide, water, energy (ATP).') } },
           { type: 'chain', title: q('Cây hô hấp cả ngày lẫn đêm', 'Plants respire day and night'), items: [
             { svg: picDay,
-              alt: q('Ban ngày, có mặt trời. Bên trái, mũi tên xanh đậm: CO₂ vào lá, O₂ ra (quang hợp). Bên phải, mũi tên cam mảnh: O₂ vào, CO₂ ra (hô hấp).', 'Daytime with the sun. Left, thick green arrows: CO₂ into the leaves, O₂ out (photosynthesis). Right, thin orange arrows: O₂ in, CO₂ out (respiration).'),
+              alt: q('Ban ngày có mặt trời. Bên trái là mũi tên xanh đậm chỉ CO₂ vào lá, O₂ ra (quang hợp). Bên phải là mũi tên cam mảnh chỉ O₂ vào, CO₂ ra (hô hấp).', 'Daytime with the sun. Left, thick green arrows: CO₂ into the leaves, O₂ out (photosynthesis). Right, thin orange arrows: O₂ in, CO₂ out (respiration).'),
               text: q('Ban ngày, lá vừa quang hợp vừa hô hấp. Quang hợp mạnh hơn nên cây thải ra nhiều oxygen hơn lượng lấy vào.',
                 'By day, leaves both photosynthesise and respire. Photosynthesis is stronger, so the plant gives out more oxygen than it takes in.') },
             { svg: picNight,
-              alt: q('Ban đêm, có mặt trăng. Bên trái ghi không quang hợp. Bên phải vẫn có mũi tên cam: O₂ vào, CO₂ ra (hô hấp).', 'Night with the moon. Left: no photosynthesis. Right: the orange arrows are still there: O₂ in, CO₂ out (respiration).'),
-              text: q('Ban đêm không có ánh sáng nên cây ngừng quang hợp. Cây vẫn hô hấp: lấy oxygen vào, thải carbon dioxide ra.',
+              alt: q('Ban đêm có mặt trăng. Bên trái ghi không quang hợp. Bên phải vẫn có mũi tên cam chỉ O₂ vào, CO₂ ra (hô hấp).', 'Night with the moon. Left: no photosynthesis. Right: the orange arrows are still there: O₂ in, CO₂ out (respiration).'),
+              text: q('Ban đêm không có ánh sáng nên cây ngừng quang hợp, nhưng vẫn hô hấp bằng cách lấy oxygen và thải carbon dioxide.',
                 'At night there is no light, so photosynthesis stops. The plant still respires: oxygen in, carbon dioxide out.') },
             { svg: picRoot,
               alt: q('Hai khoảnh đất. Đất tơi xốp có khe khí chứa O₂ quanh rễ. Đất ngập úng có nước tràn mặt và lấp đầy các khe, rễ thiếu O₂.', 'Two patches of soil. Loose soil has air gaps with O₂ around the roots. Flooded soil has water on top and in every gap, so the roots lack O₂.'),
@@ -400,12 +400,12 @@
             '**"Plants only respire at night."** Wrong. Plants respire day and night, like the seeds in the jar with the lamp on or off. By day photosynthesis is stronger, so we only notice the oxygen coming out.') },
           { type: 'chain', title: q('Hai quá trình ngược chiều', 'Two opposite processes'), items: [
             { svg: picCycle,
-              alt: q('Hàng trên: CO₂ + H₂O, mũi tên xanh sang phải, ra Glucose + O₂ (quang hợp, tích năng lượng). Hàng dưới: Glucose + O₂, mũi tên cam sang trái, ra CO₂ + H₂O và ATP (hô hấp, giải phóng năng lượng).',
+              alt: q('Hàng trên có CO₂ + H₂O, mũi tên xanh sang phải tạo Glucose + O₂ (quang hợp, tích năng lượng). Hàng dưới có Glucose + O₂, mũi tên cam sang trái tạo CO₂ + H₂O và ATP (hô hấp, giải phóng năng lượng).',
                 'Top row: CO₂ + H₂O, a green arrow to the right, giving Glucose + O₂ (photosynthesis, stores energy). Bottom row: Glucose + O₂, an orange arrow to the left, giving CO₂ + H₂O and ATP (respiration, releases energy).'),
               text: q('Glucose và oxygen do quang hợp tạo ra lại là nguyên liệu của hô hấp. Hai quá trình ngược chiều nhưng phụ thuộc nhau.',
                 'The glucose and oxygen made by photosynthesis are what respiration uses. The two processes run in opposite directions but depend on each other.') },
             { svg: picBurn,
-              alt: q('Bên trái: ngọn lửa lớn, nhiệt toả ra ồ ạt, hiệu suất dưới 25%. Bên phải: cầu thang 4 bậc, mỗi bậc một đồng ATP, hiệu suất khoảng 40%.', 'Left: a big flame, heat pouring out all at once, efficiency below 25%. Right: a staircase of 4 steps with one ATP coin on each, efficiency about 40%.'),
+              alt: q('Bên trái là ngọn lửa lớn toả nhiệt ồ ạt, hiệu suất dưới 25%. Bên phải là cầu thang 4 bậc, mỗi bậc có một đồng ATP, hiệu suất khoảng 40%.', 'Left: a big flame, heat pouring out all at once, efficiency below 25%. Right: a staircase of 4 steps with one ATP coin on each, efficiency about 40%.'),
               text: q('Đốt nhiên liệu toả năng lượng ồ ạt thành nhiệt. Hô hấp giải phóng từ từ, phần lớn tích vào ATP.',
                 'Burning fuel gives out its energy as heat all at once. Respiration releases it bit by bit, keeping most of it in ATP.') }
           ] },
@@ -413,25 +413,25 @@
             prompt: q('Vì sao nói quang hợp và hô hấp tế bào phụ thuộc lẫn nhau?', 'Why do we say photosynthesis and cellular respiration depend on each other?'),
             options: [
               { text: q('Cả hai đều chỉ xảy ra khi có ánh sáng', 'Both happen only when there is light'),
-                feedback: q('Hô hấp không cần ánh sáng: hạt trong chuông vẫn thải carbon dioxide khi tắt đèn.', 'Respiration does not need light: the seeds in the jar still gave out carbon dioxide with the lamp off.') },
+                feedback: q('Hô hấp không cần ánh sáng, bằng chứng là hạt trong chuông vẫn thải carbon dioxide khi tắt đèn.', 'Respiration does not need light: the seeds in the jar still gave out carbon dioxide with the lamp off.') },
               { text: q('Chất do quá trình này tạo ra, quá trình kia dùng', 'What one process makes, the other uses'), correct: true,
                 feedback: q('Chính xác. Quang hợp tạo glucose và oxygen cho hô hấp; hô hấp trả lại carbon dioxide và nước cho quang hợp.', 'Exactly. Photosynthesis makes glucose and oxygen for respiration; respiration gives back carbon dioxide and water for photosynthesis.') },
               { text: q('Cả hai đều diễn ra trong lục lạp của lá', 'Both take place in the chloroplasts of leaves'),
                 feedback: q('Quang hợp ở lục lạp, còn hô hấp ở ti thể. Hô hấp có cả ở tế bào rễ, hạt và động vật, nơi không có lục lạp.', 'Photosynthesis is in chloroplasts, respiration in mitochondria. Respiration also happens in roots, seeds and animals, which have no chloroplasts.') }
             ],
-            explain: q('Hai quá trình ngược chiều: quang hợp tích năng lượng, hô hấp giải phóng năng lượng, và chất của bên này là nguyên liệu của bên kia.', 'Opposite directions: photosynthesis stores energy, respiration releases it, and each one\'s products are the other\'s raw materials.') } },
+            explain: q('Hai quá trình ngược chiều nhau, quang hợp tích năng lượng còn hô hấp giải phóng năng lượng, và sản phẩm của bên này là nguyên liệu của bên kia.', 'Opposite directions: photosynthesis stores energy, respiration releases it, and each one\'s products are the other\'s raw materials.') } },
           { type: 'chain', title: q('Điều gì làm hô hấp nhanh hay chậm?', 'What makes respiration faster or slower?'), items: [
             { svg: picWater,
               alt: q('Ba thanh ngang. Hạt lúa 11–12% nước: thanh ngắn, 1,5 mg CO₂ mỗi kg mỗi giờ. 14–15% nước: thanh dài gấp 4,5 lần. 30–35% nước: thanh rất dài, bị cắt, gấp hàng nghìn lần.', 'Three bars. Rice grains with 11–12% water: a short bar, 1.5 mg CO₂ per kg per hour. 14–15% water: a bar 4.5 times as long. 30–35% water: a very long, broken bar, thousands of times more.'),
               text: q('Hạt lúa 14–15% nước hô hấp mạnh gấp 4–5 lần hạt 11–12% nước; hạt 30–35% nước thì gấp hàng nghìn lần.',
                 'Rice grains with 14–15% water respire 4–5 times faster than at 11–12%; at 30–35% water, thousands of times faster.') },
             { svg: picTemp,
-              alt: q('Đồ thị: tốc độ hô hấp thấp khi lạnh, tăng dần khi ấm, rồi giảm mạnh khi quá nóng.', 'A graph: respiration rate is low when cold, rises as it gets warmer, then drops sharply when too hot.'),
+              alt: q('Đồ thị cho thấy tốc độ hô hấp thấp khi lạnh, tăng dần khi ấm, rồi giảm mạnh khi quá nóng.', 'A graph: respiration rate is low when cold, rises as it gets warmer, then drops sharply when too hot.'),
               text: q('Lạnh thì hô hấp chậm, ấm hơn thì mạnh hơn. Quá nóng, như thân nhiệt người trên 40 °C, hô hấp gặp khó khăn.',
                 'Cold slows respiration and warmth speeds it up. When it is too hot, as with a body temperature above 40 °C, respiration struggles.') },
             { svg: picGas,
-              alt: q('Hai bình có củ khoai. Bình trái ít O₂ (dưới 5%): hô hấp giảm. Bình phải nhiều CO₂ (từ 3% đến 5%): hô hấp bị ức chế.', 'Two jars with a potato each. Left jar, little O₂ (below 5%): respiration slows. Right jar, lots of CO₂ (3% to 5%): respiration is held back.'),
-              text: q('Oxygen là nguyên liệu: dưới 5% thì hô hấp giảm. Carbon dioxide là sản phẩm: từ 3% đến 5% đã ức chế hô hấp.',
+              alt: q('Hai bình đều có củ khoai. Bình trái ít O₂ (dưới 5%) nên hô hấp giảm. Bình phải nhiều CO₂ (từ 3% đến 5%) nên hô hấp bị ức chế.', 'Two jars with a potato each. Left jar, little O₂ (below 5%): respiration slows. Right jar, lots of CO₂ (3% to 5%): respiration is held back.'),
+              text: q('Oxygen là nguyên liệu, dưới 5% thì hô hấp giảm. Carbon dioxide là sản phẩm, từ 3% đến 5% đã ức chế hô hấp.',
                 'Oxygen is a raw material: below 5%, respiration slows. Carbon dioxide is a product: at 3% to 5% it already holds respiration back.') }
           ] },
           { type: 'chain', title: q('Bảo quản nông sản', 'Storing farm produce'), items: [
@@ -450,9 +450,9 @@
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Rau quả để càng lạnh càng tốt, kể cả trong ngăn đá.”** Sai. Mỗi loại rau quả có một nhiệt độ bảo quản thích hợp. Dưới 0 °C, đá làm rách tế bào và rau quả hỏng.',
             '**"The colder the better for fruit and vegetables, even in the freezer."** Wrong. Each kind has its own best storage temperature. Below 0 °C, ice tears the cells and the produce spoils.') },
-          { type: 'callout', kind: 'warning', text: q('Thí nghiệm hạt nảy mầm cần ngâm hạt trong nước ấm khoảng 40 °C: nhờ bố mẹ pha nước để tránh bỏng. Không vào kho kín có nhiều carbon dioxide: ở trong đó dễ bị thiếu oxygen, rất nguy hiểm.',
+          { type: 'callout', kind: 'warning', text: q('Thí nghiệm hạt nảy mầm cần ngâm hạt trong nước ấm khoảng 40 °C, con nhớ nhờ bố mẹ pha nước để tránh bỏng. Không vào kho kín có nhiều carbon dioxide vì ở trong đó dễ thiếu oxygen, rất nguy hiểm.',
             'The sprouting-seed experiment needs warm water at about 40 °C: ask a parent to make it so you do not get burnt. Never go into a sealed store full of carbon dioxide: you can run short of oxygen, which is very dangerous.') },
-          { type: 'callout', kind: 'model', text: q('Phương trình chữ chỉ là bản tóm tắt: trong tế bào, glucose được phân giải qua nhiều bước nhỏ. Các số trong kho nông sản ở bước 2 là đơn vị tương đối, không phải số đo thật.',
+          { type: 'callout', kind: 'model', text: q('Phương trình chữ chỉ là bản tóm tắt vì trong tế bào, ti thể phân giải glucose qua nhiều bước nhỏ. Các số trong kho nông sản ở bước 2 là đơn vị tương đối, không phải số đo thật.',
             'The word equation is only a summary: in the cell, glucose is broken down in many small steps. The numbers in the produce store in step 2 are relative units, not real measurements.') },
           { type: 'check', question: { id: 'c-peanuts', type: 'mcq',
             prompt: q('Bà gửi một bao lạc vừa nhổ, hạt còn ướt. Muốn giữ hạt lạc được lâu, việc đầu tiên con nên làm là gì?', 'Grandma sends a bag of freshly pulled peanuts; the nuts are still wet. To keep them a long time, what should you do first?'),
@@ -484,9 +484,9 @@
           { svg: picCycle, alt: q('Quang hợp và hô hấp là hai chiều ngược nhau.', 'Photosynthesis and respiration run in opposite directions.'),
             text: q('Quang hợp tích năng lượng, hô hấp giải phóng năng lượng.', 'Photosynthesis stores energy; respiration releases it.') },
           { svg: picMethods, alt: q('Bảo quản khô, lạnh, nhiều CO₂.', 'Dry, cold and high-CO₂ storage.'),
-            text: q('Giữ hô hấp ở mức tối thiểu: phơi khô, để lạnh, tăng CO₂.', 'Keep respiration at a minimum: dry, cool, add CO₂.') },
+            text: q('Giữ hô hấp tối thiểu bằng cách phơi khô, để lạnh, tăng CO₂.', 'Keep respiration at a minimum: dry, cool, add CO₂.') },
           { svg: picFreeze, alt: q('Đá làm rách tế bào rau quả trong ngăn đá.', 'In the freezer, ice tears the cells of fresh produce.'),
-            text: q('Rau quả tươi không để dưới 0 °C: đá làm rách tế bào.', 'Never keep fresh produce below 0 °C: ice tears the cells.') }
+            text: q('Rau quả tươi không để dưới 0 °C vì đá làm rách tế bào.', 'Never keep fresh produce below 0 °C: ice tears the cells.') }
         ],
         links: [
           { lesson: 'b7-photosynthesis', note: q('Ở bài Quang hợp, lá dùng nước, carbon dioxide và ánh sáng để tạo ra glucose và oxygen. Hô hấp tế bào dùng chính glucose và oxygen ấy để giải phóng năng lượng ATP, và trả lại carbon dioxide, nước. Hai quá trình ngược chiều nhưng phụ thuộc nhau.',
@@ -506,7 +506,7 @@
             items: [
               { text: q('Glucose', 'Glucose'), bucket: 'in', feedback: q('Glucose là chất hữu cơ bị phân giải để lấy năng lượng.', 'Glucose is the food that is broken down for energy.') },
               { text: q('Oxygen', 'Oxygen'), bucket: 'in', feedback: q('Oxygen cần cho ti thể phân giải glucose, nên bị dùng đi.', 'Oxygen is needed by mitochondria to break down glucose, so it is used up.') },
-              { text: q('Carbon dioxide', 'Carbon dioxide'), bucket: 'out', feedback: q('Carbon dioxide được thải ra; chính nó làm nước vôi trong vẩn đục.', 'Carbon dioxide is given out; it is what turned the limewater cloudy.') },
+              { text: q('Carbon dioxide', 'Carbon dioxide'), bucket: 'out', feedback: q('Tế bào thải ra carbon dioxide, chính khí này làm nước vôi trong vẩn đục.', 'Carbon dioxide is given out; it is what turned the limewater cloudy.') },
               { text: q('Nước', 'Water'), bucket: 'out', feedback: q('Nước là một sản phẩm của hô hấp tế bào, cùng với carbon dioxide.', 'Water is a product of cellular respiration, along with carbon dioxide.') },
               { text: q('Năng lượng ATP', 'ATP energy'), bucket: 'out', feedback: q('ATP là năng lượng giải phóng ra, tế bào dùng cho các hoạt động sống.', 'ATP is the energy released, which the cell uses for its life activities.') }
             ],
@@ -516,7 +516,7 @@
             prompt: q('Hô hấp tế bào diễn ra ở đâu?', 'Where does cellular respiration happen?'),
             options: [
               { text: q('Ở phổi của người và động vật', 'In the lungs of people and animals'),
-                feedback: q('Phổi chỉ trao đổi khí với môi trường. Oxygen phải theo máu tới từng tế bào, rồi mới được dùng trong ti thể.', 'Lungs only swap gases with the air. Oxygen travels in the blood to every cell, and is used in the mitochondria there.') },
+                feedback: q('Phổi chỉ trao đổi khí với môi trường. Oxygen phải theo máu tới từng tế bào để ti thể sử dụng.', 'Lungs only swap gases with the air. Oxygen travels in the blood to every cell, and is used in the mitochondria there.') },
               { text: q('Ở ti thể trong mọi tế bào sống', 'In the mitochondria of every living cell'), correct: true,
                 feedback: q('Đúng. Tế bào lá, rễ, hạt, tế bào cơ của con đều có ti thể và đều hô hấp.', 'Right. Leaf, root and seed cells, and your muscle cells, all have mitochondria and all respire.') },
               { text: q('Ở lục lạp trong tế bào lá cây', 'In the chloroplasts of leaf cells'),
@@ -545,7 +545,7 @@
               { text: q('Hạt hô hấp rất mạnh, nóng lên và hao chất', 'The grains respire very fast, heat up and lose food'), correct: true,
                 feedback: q('Đúng. Hạt 30–35% nước hô hấp mạnh gấp hàng nghìn lần hạt khô, nóng lên, mất chất dự trữ, dễ nảy mầm và mốc.', 'Right. Grains with 30–35% water respire thousands of times faster than dry ones; they heat up, lose their stores, sprout and go mouldy.') },
               { text: q('Không khác gì, vì nước không ảnh hưởng hô hấp', 'No difference: water does not affect respiration'),
-                feedback: q('Nước ảnh hưởng rất mạnh: hạt 14–15% nước đã hô hấp gấp 4–5 lần hạt 11–12% nước.', 'Water matters a lot: grains at 14–15% water already respire 4–5 times faster than at 11–12%.') }
+                feedback: q('Nước ảnh hưởng rất mạnh, hạt 14–15% nước đã hô hấp gấp 4–5 lần hạt 11–12% nước.', 'Water matters a lot: grains at 14–15% water already respire 4–5 times faster than at 11–12%.') }
             ],
             explain: q('Càng nhiều nước, hạt hô hấp càng mạnh. Vì thế phải phơi, sấy khô hạt trước khi cất.', 'The more water, the faster grains respire. That is why grains are dried before storing.') },
 
@@ -558,7 +558,7 @@
               { text: q('Ti thể phân giải glucose, giải phóng ATP', 'Mitochondria break down glucose and release ATP') },
               { text: q('Tế bào cơ dùng ATP để con chạy nhảy', 'Muscle cells use ATP so you can run and jump') }
             ],
-            wrongFeedback: q('Năng lượng phải được tích vào glucose (quang hợp) trước, rồi mới được giải phóng ra ATP (hô hấp) và đem dùng.', 'Energy must first be stored in glucose (photosynthesis), then released as ATP (respiration), then used.'),
+            wrongFeedback: q('Năng lượng tích vào glucose (quang hợp) trước, rồi mới giải phóng thành ATP (hô hấp) để cơ thể dùng.', 'Energy must first be stored in glucose (photosynthesis), then released as ATP (respiration), then used.'),
             explain: q('Quang hợp tích năng lượng ánh sáng vào glucose; hô hấp tế bào giải phóng năng lượng đó thành ATP cho cơ thể dùng.', 'Photosynthesis stores light energy in glucose; cellular respiration releases it as ATP for the body to use.') },
 
           { id: 'p-co2', type: 'numeric', kind: 'compute',
@@ -567,8 +567,8 @@
             answer: 30, tolerance: 0.01, unit: q('mg', 'mg'),
             commonErrors: [
               { value: 1.5, feedback: q('1,5 mg là của 1 kg hạt. Bao có 20 kg nên phải nhân với 20.', '1.5 mg is for 1 kg of grain. The sack holds 20 kg, so multiply by 20.') },
-              { value: 21.5, feedback: q('Con cộng 20 với 1,5 rồi. Mỗi kg thải 1,5 mg, có 20 kg thì nhân: 20 × 1,5.', 'You added 20 and 1.5. Each kg gives 1.5 mg; with 20 kg, multiply: 20 × 1.5.') },
-              { value: 300, feedback: q('Con nhân 20 với 15 rồi, quên dấu phẩy: 1,5 chứ không phải 15.', 'You multiplied 20 by 15 and lost the decimal point: it is 1.5, not 15.') }
+              { value: 21.5, feedback: q('Con cộng 20 với 1,5 rồi. Mỗi kg thải 1,5 mg, có 20 kg thì con nhân 20 × 1,5.', 'You added 20 and 1.5. Each kg gives 1.5 mg; with 20 kg, multiply: 20 × 1.5.') },
+              { value: 300, feedback: q('Con nhân 20 với 15 nên quên dấu phẩy rồi, đây là 1,5 chứ không phải 15.', 'You multiplied 20 by 15 and lost the decimal point: it is 1.5, not 15.') }
             ],
             wrongFeedback: q('Mỗi kg hạt thải 1,5 mg trong 1 giờ. Có 20 kg thì lấy 20 × 1,5.', 'Each kg gives 1.5 mg in 1 hour. For 20 kg, work out 20 × 1.5.'),
             explain: q('20 × 1,5 = 30 mg. Nếu hạt có 14–15% nước, con số này tăng gấp 4–5 lần.', '20 × 1.5 = 30 mg. If the grains had 14–15% water, this would be 4–5 times bigger.') },
@@ -577,11 +577,11 @@
             prompt: q('Ở bài Quang hợp, con biết lá tạo ra glucose và oxygen. Hai chất này liên quan gì đến hô hấp tế bào?',
               'In the Photosynthesis lesson you learnt that leaves make glucose and oxygen. How are these two linked to cellular respiration?'),
             options: [
-              { text: q('Chúng là sản phẩm thải ra của hô hấp tế bào', 'They are the waste products of cellular respiration'),
+              { text: q('Hai chất này là sản phẩm thải ra của hô hấp tế bào', 'They are the waste products of cellular respiration'),
                 feedback: q('Hô hấp thải ra carbon dioxide và nước, không thải glucose hay oxygen.', 'Respiration gives out carbon dioxide and water, not glucose or oxygen.') },
-              { text: q('Chúng là nguyên liệu mà hô hấp tế bào sử dụng', 'They are the raw materials respiration uses'), correct: true,
+              { text: q('Hai chất này là nguyên liệu của hô hấp tế bào', 'They are the raw materials respiration uses'), correct: true,
                 feedback: q('Đúng. Sản phẩm của quang hợp là nguyên liệu của hô hấp. Hai quá trình phụ thuộc lẫn nhau.', 'Right. The products of photosynthesis are the raw materials of respiration. The two processes depend on each other.') },
-              { text: q('Chúng không liên quan, hai quá trình tách rời', 'Not linked at all: the two processes are separate'),
+              { text: q('Không liên quan gì, hai quá trình tách rời nhau', 'Not linked at all: the two processes are separate'),
                 feedback: q('Không có glucose do quang hợp tạo ra thì tế bào cây không có gì để hô hấp.', 'Without the glucose made by photosynthesis, plant cells would have nothing to respire.') }
             ],
             explain: q('Quang hợp: Nước + Carbon dioxide → Glucose + Oxygen. Hô hấp dùng lại Glucose + Oxygen và trả về Carbon dioxide + Nước.', 'Photosynthesis: Water + Carbon dioxide → Glucose + Oxygen. Respiration uses Glucose + Oxygen and gives back Carbon dioxide + Water.') }
@@ -599,9 +599,9 @@
               { text: q('Ban đêm cây quang hợp mạnh, thải quá nhiều oxygen', 'At night plants photosynthesise hard and give out too much oxygen'),
                 feedback: q('Ban đêm không có ánh sáng nên cây không quang hợp. Lúc đó cây chỉ hô hấp.', 'There is no light at night, so there is no photosynthesis. The plants only respire then.') },
               { text: q('Ban đêm cây hô hấp, lấy bớt oxygen trong phòng', 'At night plants respire and use up oxygen in the room'), correct: true,
-                feedback: q('Đúng. Ban đêm cây chỉ hô hấp: lấy oxygen và thải carbon dioxide, tranh oxygen với người ngủ trong phòng kín.', 'Right. At night plants only respire: they take in oxygen and give out carbon dioxide, competing with the sleepers in a closed room.') },
+                feedback: q('Đúng. Ban đêm cây chỉ hô hấp, lấy oxygen và thải carbon dioxide nên tranh oxygen với người ngủ trong phòng kín.', 'Right. At night plants only respire: they take in oxygen and give out carbon dioxide, competing with the sleepers in a closed room.') },
               { text: q('Cây xanh toả ra nhiều hơi nóng làm phòng nóng lên', 'Plants give off so much heat that the room warms up'),
-                feedback: q('Cây toả rất ít nhiệt. Vấn đề là khí: cây lấy oxygen và thải carbon dioxide khi hô hấp.', 'Plants give off very little heat. The problem is the gases: when respiring, plants take oxygen and give out carbon dioxide.') }
+                feedback: q('Cây toả rất ít nhiệt. Vấn đề nằm ở không khí, vì khi hô hấp cây lấy oxygen và thải carbon dioxide.', 'Plants give off very little heat. The problem is the gases: when respiring, plants take oxygen and give out carbon dioxide.') }
             ],
             explain: q('Ban đêm cây chỉ hô hấp, lấy oxygen và thải carbon dioxide, nên phòng ngủ kín không nên có nhiều cây.', 'At night plants only respire, taking in oxygen and giving out carbon dioxide, so a closed bedroom should not be full of plants.') },
 
@@ -665,7 +665,7 @@
           { id: 'myth-breath', front: q('Hô hấp tế bào khác hít thở thế nào?', 'How is cellular respiration different from breathing?'),
             back: q('Hít thở đưa oxygen vào và carbon dioxide ra khỏi cơ thể. Hô hấp tế bào là ti thể dùng oxygen phân giải glucose trong từng tế bào.', 'Breathing moves oxygen in and carbon dioxide out of the body. Cellular respiration is mitochondria using oxygen to break down glucose in each cell.') },
           { id: 'photo-link', front: q('Quang hợp và hô hấp tế bào liên quan với nhau thế nào?', 'How are photosynthesis and cellular respiration linked?'),
-            back: q('Ngược chiều nhưng phụ thuộc nhau: quang hợp tạo glucose, oxygen cho hô hấp; hô hấp trả lại carbon dioxide, nước cho quang hợp.', 'Opposite but dependent: photosynthesis makes glucose and oxygen for respiration; respiration gives back carbon dioxide and water.'),
+            back: q('Hai quá trình ngược chiều nhưng phụ thuộc nhau, quang hợp tạo glucose và oxygen cho hô hấp, còn hô hấp trả lại carbon dioxide và nước cho quang hợp.', 'Opposite but dependent: photosynthesis makes glucose and oxygen for respiration; respiration gives back carbon dioxide and water.'),
             figure: { svg: picCycle, alt: q('Hai chiều: quang hợp và hô hấp.', 'Two directions: photosynthesis and respiration.') } },
           { id: 'burn', front: q('Hô hấp tế bào khác đốt cháy nhiên liệu ở điểm nào?', 'How is cellular respiration different from burning fuel?'),
             back: q('Đốt cháy toả hết năng lượng thành nhiệt một lúc (hiệu suất dưới 25%). Hô hấp giải phóng từ từ, phần lớn giữ lại thành ATP (khoảng 40%).', 'Burning releases all its energy as heat at once (efficiency below 25%). Respiration releases it step by step, keeping most as ATP (about 40%).') },

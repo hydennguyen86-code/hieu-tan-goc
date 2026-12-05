@@ -362,18 +362,18 @@
   /* ---------------------------------------------------------------- widget */
   var DO = {
     mouth: { vi: 'Răng cắn, nghiền thức ăn; lưỡi đảo trộn với nước bọt (cơ học). Enzyme trong nước bọt bắt đầu biến tinh bột chín thành đường.', en: 'Teeth bite and grind the food; the tongue mixes it with saliva (mechanical). An enzyme in saliva starts turning cooked starch into sugar.' },
-    pharynx: { vi: 'Con nuốt: viên thức ăn đi qua hầu vào thực quản. Ở đây không có enzyme tiêu hoá.', en: 'You swallow: the ball of food passes through the pharynx into the oesophagus. No digestive enzymes here.' },
+    pharynx: { vi: 'Khi con nuốt, viên thức ăn đi qua hầu vào thực quản. Ở đây không có enzyme tiêu hoá.', en: 'You swallow: the ball of food passes through the pharynx into the oesophagus. No digestive enzymes here.' },
     esophagus: { vi: 'Cơ thực quản co bóp từng đợt, đẩy thức ăn xuống dạ dày. Thực quản không tiết enzyme tiêu hoá.', en: 'The muscles of the oesophagus squeeze in waves and push the food down to the stomach. It makes no digestive enzymes.' },
     stomach: { vi: 'Dạ dày co bóp, nhào trộn thức ăn với dịch vị. Enzyme trong dịch vị bắt đầu cắt protein; acid trong dịch vị diệt bớt vi khuẩn.', en: 'The stomach churns the food with gastric juice. An enzyme in it starts cutting proteins; the acid kills many germs.' },
-    small: { vi: 'Dịch tuỵ, dịch ruột và dịch mật đổ vào. Tinh bột, protein, lipid được biến đổi thành chất đơn giản, rồi thấm qua lông ruột vào máu và bạch huyết.', en: 'Pancreatic juice, intestinal juice and bile pour in. Starch, protein and lipid become simple substances that pass through the villi into the blood and lymph.' },
+    small: { vi: 'Dịch tuỵ, dịch ruột và dịch mật đổ vào, biến tinh bột, protein, lipid thành chất đơn giản, rồi thấm qua lông ruột vào máu và bạch huyết.', en: 'Pancreatic juice, intestinal juice and bile pour in. Starch, protein and lipid become simple substances that pass through the villi into the blood and lymph.' },
     large: { vi: 'Ruột già hấp thụ thêm nước. Phần không tiêu hoá được, như chất xơ, tạo thành phân.', en: 'The large intestine takes back more water. What could not be digested, like fibre, becomes faeces.' },
-    anus: { vi: 'Phân được thải ra ngoài qua hậu môn.', en: 'The faeces leave the body through the anus.' }
+    anus: { vi: 'Phân thải ra ngoài qua hậu môn.', en: 'The faeces leave the body through the anus.' }
   };
   function foodMsg(food, place) {
     var n = food.nutrient, st = model.stateAt(n, place);
     var M = {
       rice: {
-        whole: { vi: 'Cơm có nhiều tinh bột: một chuỗi dài gồm nhiều đơn vị glucose nối nhau.', en: 'Rice is rich in starch: a long chain of many glucose units joined together.' },
+        whole: { vi: 'Cơm có nhiều tinh bột, là chuỗi dài gồm nhiều đơn vị glucose nối nhau.', en: 'Rice is rich in starch: a long chain of many glucose units joined together.' },
         partial: place === 'mouth'
           ? { vi: 'Một phần tinh bột đã bị cắt thành đường đôi (2 đơn vị). Vì thế nhai cơm lâu thấy ngọt.', en: 'Part of the starch has been cut into a double sugar (2 units). That is why rice tastes sweet if you chew it long.' }
           : { vi: 'Ở đây tinh bột không bị cắt thêm. Phần lớn vẫn là chuỗi dài, chờ tới ruột non.', en: 'Here the starch is not cut any further. Most of it is still a long chain, waiting for the small intestine.' },
@@ -382,24 +382,24 @@
       },
       meat: {
         whole: place === 'plate'
-          ? { vi: 'Thịt nạc có nhiều protein: một chuỗi dài gồm nhiều amino acid.', en: 'Lean meat is rich in protein: a long chain of many amino acids.' }
+          ? { vi: 'Thịt nạc có nhiều protein, là chuỗi dài gồm nhiều amino acid.', en: 'Lean meat is rich in protein: a long chain of many amino acids.' }
           : { vi: 'Thịt mới bị nghiền nhỏ (cơ học). Protein chưa bị cắt (hoá học).', en: 'The meat is only ground into small bits (mechanical). The protein is not cut yet (chemical).' },
         partial: { vi: 'Enzyme của dịch vị cắt protein thành những chuỗi ngắn hơn.', en: 'The enzyme in gastric juice cuts the protein into shorter chains.' },
         small: { vi: 'Enzyme của dịch tuỵ và dịch ruột cắt tiếp thành từng amino acid. Amino acid thấm vào máu.', en: 'Enzymes in pancreatic and intestinal juice cut them into single amino acids, which pass into the blood.' },
-        absorbed: { vi: 'Amino acid đã vào máu. Cơ thể dùng chúng để xây tế bào mới.', en: 'The amino acids are in the blood. The body uses them to build new cells.' }
+        absorbed: { vi: 'Amino acid đã vào máu để cơ thể xây tế bào mới.', en: 'The amino acids are in the blood. The body uses them to build new cells.' }
       },
       oil: {
         whole: place === 'plate'
           ? { vi: 'Dầu ăn là lipid. Mỗi phân tử lipid gồm glycerol nối với 3 acid béo.', en: 'Cooking oil is a lipid. Each lipid molecule is glycerol joined to 3 fatty acids.' }
-          : { vi: 'Lipid chưa bị biến đổi hoá học. Nó chờ dịch mật và dịch tuỵ ở ruột non.', en: 'The lipid is not changed chemically yet. It waits for bile and pancreatic juice in the small intestine.' },
+          : { vi: 'Lipid chưa biến đổi hoá học, vẫn chờ dịch mật và dịch tuỵ ở ruột non.', en: 'The lipid is not changed chemically yet. It waits for bile and pancreatic juice in the small intestine.' },
         small: { vi: 'Dịch mật chia giọt dầu to thành giọt nhỏ. Enzyme cắt lipid thành glycerol và acid béo.', en: 'Bile breaks the big oil drop into small droplets. Enzymes cut the lipid into glycerol and fatty acids.' },
         absorbed: { vi: 'Glycerol và acid béo đã được hấp thụ, phần lớn đi vào mạch bạch huyết.', en: 'The glycerol and fatty acids have been absorbed, mostly into the lymph vessels.' }
       },
       veg: {
         whole: place === 'large'
-          ? { vi: 'Chất xơ tới ruột già vẫn nguyên. Nó giúp tạo phân mềm, đi ngoài dễ.', en: 'The fibre reaches the large intestine whole. It helps make soft faeces that pass easily.' }
+          ? { vi: 'Chất xơ tới ruột già vẫn nguyên vẹn, giúp tạo phân mềm để đi ngoài dễ hơn.', en: 'The fibre reaches the large intestine whole. It helps make soft faeces that pass easily.' }
           : place === 'small'
-            ? { vi: 'Enzyme của người không cắt được chất xơ. Vitamin và chất khoáng trong rau được hấp thụ thẳng, không cần cắt.', en: 'Human enzymes cannot cut fibre. The vitamins and minerals in the greens are absorbed as they are, without cutting.' }
+            ? { vi: 'Enzyme của người không cắt được chất xơ. Cơ thể hấp thụ thẳng vitamin và chất khoáng trong rau, không cần cắt.', en: 'Human enzymes cannot cut fibre. The vitamins and minerals in the greens are absorbed as they are, without cutting.' }
             : place === 'anus'
               ? { vi: 'Chất xơ ra ngoài cùng với phân.', en: 'The fibre leaves the body with the faeces.' }
               : { vi: 'Rau có nhiều chất xơ. Chất xơ chỉ bị nghiền nhỏ, không bị enzyme cắt.', en: 'Greens are full of fibre. Fibre is only ground up; no enzyme cuts it.' }

@@ -77,7 +77,7 @@
     chuot: { vi: 'Chuột ăn thóc lúa, lấy chất hữu cơ từ cây.', en: 'A rat eats rice grain, taking organic matter from the plant.' },
     ech: { vi: 'Ếch ăn sâu bọ, lấy chất hữu cơ từ con mồi.', en: 'A frog eats insects, taking organic matter from its prey.' },
     ran: { vi: 'Rắn ăn ếch và chuột, nên là sinh vật tiêu thụ.', en: 'A snake eats frogs and rats, so it is a consumer.' },
-    'dai-bang': { vi: 'Đại bàng ăn rắn và chuột. Nó đứng cuối chuỗi nhưng vẫn là sinh vật tiêu thụ.', en: 'An eagle eats snakes and rats. It is at the end of the chain but it is still a consumer.' },
+    'dai-bang': { vi: 'Đại bàng ăn rắn và chuột. Dù đứng cuối chuỗi nhưng đại bàng vẫn là sinh vật tiêu thụ.', en: 'An eagle eats snakes and rats. It is at the end of the chain but it is still a consumer.' },
     nam: { vi: 'Nấm không có diệp lục. Nấm phân giải xác và rơm rạ thành chất vô cơ trả lại đất.', en: 'Fungi have no chlorophyll. They break down dead remains and straw into inorganic matter for the soil.' },
     'vi-khuan': { vi: 'Vi khuẩn trong đất phân giải xác, chất thải thành chất vô cơ cho cây dùng lại.', en: 'Soil bacteria break down dead remains and waste into inorganic matter that plants use again.' }
   };

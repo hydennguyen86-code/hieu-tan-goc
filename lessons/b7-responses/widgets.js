@@ -55,13 +55,13 @@
       why: { vi: 'Ong nào cũng xây ô sáu cạnh giống nhau, không cần học. Đó là tập tính đặc trưng cho loài.', en: 'Every honeybee builds the same six-sided cells without learning. The behaviour belongs to the species.' } },
     { id: 'dog-sit', kind: 'learned',
       label: { vi: 'Chó nghe lệnh "Ngồi!" thì ngồi xuống', en: 'A dog sits when it hears "Sit!"' },
-      why: { vi: 'Chó phải được dạy nhiều lần, làm đúng thì được thưởng. Chó chưa dạy thì không biết.', en: 'The dog was taught many times and rewarded when it got it right. An untrained dog does not do it.' } },
+      why: { vi: 'Chó phải học nhiều lần, làm đúng thì có thưởng. Chó chưa học thì không biết.', en: 'The dog was taught many times and rewarded when it got it right. An untrained dog does not do it.' } },
     { id: 'fish-clap', kind: 'learned',
       label: { vi: 'Cá bơi lại khi nghe tiếng vỗ tay', en: 'Fish swim over when they hear clapping' },
-      why: { vi: 'Người nuôi vừa vỗ tay vừa cho ăn nhiều lần, cá dần nhớ: có tiếng vỗ tay là có thức ăn.', en: 'The keeper clapped at every feeding, so the fish slowly learned: clapping means food.' } },
+      why: { vi: 'Người nuôi vừa vỗ tay vừa cho ăn nhiều lần, nên cá dần nhớ cứ có tiếng vỗ tay là có thức ăn.', en: 'The keeper clapped at every feeding, so the fish slowly learned: clapping means food.' } },
     { id: 'parrot-talk', kind: 'learned',
       label: { vi: 'Vẹt nói được "Xin chào"', en: 'A parrot says "Hello"' },
-      why: { vi: 'Vẹt chỉ nói được những từ nó nghe đi nghe lại nhiều lần. Vẹt hoang không nói tiếng người.', en: 'A parrot only says words it has heard again and again. Wild parrots do not speak human words.' } },
+      why: { vi: 'Vẹt chỉ nói được những từ nghe đi nghe lại nhiều lần. Vẹt hoang không nói tiếng người.', en: 'A parrot only says words it has heard again and again. Wild parrots do not speak human words.' } },
     { id: 'red-light', kind: 'learned',
       label: { vi: 'Bạn nhỏ dừng xe khi gặp đèn đỏ', en: 'A child stops the bike at a red light' },
       why: { vi: 'Không ai sinh ra đã biết luật giao thông. Thói quen dừng ở đèn đỏ hình thành nhờ học và lặp lại.', en: 'Nobody is born knowing traffic rules. Stopping at red lights is a habit built by learning and repeating.' } }
@@ -99,7 +99,7 @@
     /** What the child sees after `day` days, as one bilingual message. */
     describe: function (st, day) {
       st = norm(st); day = clampDay(day);
-      if (day === 0) return { vi: 'Ngày 0: cây non vừa mọc thẳng. Con đặt đèn, nước, cọc rồi bấm "Cho 1 ngày trôi qua".', en: 'Day 0: the young plant is straight. Place the light, water and stake, then press "One day passes".' };
+      if (day === 0) return { vi: 'Ở ngày 0, cây non vừa mọc thẳng. Con đặt đèn, nước, cọc rồi bấm "Cho 1 ngày trôi qua".', en: 'Day 0: the young plant is straight. Place the light, water and stake, then press "One day passes".' };
       var vi = [], en = [];
       if (st.light === 'none') { vi.push('Trong tối, cây mọc vống lên, thân mảnh, lá vàng nhạt.'); en.push('In the dark the plant grows tall and thin, with pale yellow leaves.'); }
       else if (st.light === 'top') { vi.push('Ánh sáng chiếu từ trên xuống nên ngọn mọc thẳng lên.'); en.push('The light comes from above, so the shoot grows straight up.'); }

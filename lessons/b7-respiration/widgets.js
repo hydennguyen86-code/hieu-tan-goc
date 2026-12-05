@@ -390,7 +390,7 @@
     sprouting: { vi: 'Nước vôi vẩn đục dần. Hạt đang nảy mầm là tế bào sống, chúng hô hấp và thải ra khí carbon dioxide.', en: 'The limewater turns cloudy. Sprouting seeds are living cells: they respire and give out carbon dioxide.' },
     sproutingDark: { vi: 'Tắt đèn mà nước vôi vẫn vẩn đục. Hạt hô hấp cả khi sáng lẫn khi tối.', en: 'The lamp is off, yet the limewater still turns cloudy. Seeds respire in light and in the dark.' },
     boiled: { vi: 'Nước vôi vẫn trong. Hạt luộc chín đã chết, tế bào chết không hô hấp nên không thải carbon dioxide.', en: 'The limewater stays clear. Boiled seeds are dead; dead cells do not respire, so no carbon dioxide comes out.' },
-    empty: { vi: 'Nước vôi vẫn trong. Chuông này để so sánh: không có hạt thì không có carbon dioxide mới.', en: 'The limewater stays clear. This jar is for comparison: no seeds, no new carbon dioxide.' },
+    empty: { vi: 'Nước vôi vẫn trong. Chuông này dùng để so sánh, không có hạt thì không có thêm carbon dioxide.', en: 'The limewater stays clear. This jar is for comparison: no seeds, no new carbon dioxide.' },
     full: { vi: 'Đã đủ 3 giờ. Con bấm “Làm lại” hoặc đổi thứ trong đĩa.', en: 'That is 3 hours. Press “Start again” or change what is in the dish.' }
   };
   function storeMsg(pid, st) {

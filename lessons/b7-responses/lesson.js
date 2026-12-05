@@ -336,7 +336,7 @@
 
     terms: [
       { vi: 'cảm ứng', en: 'response (to a stimulus)', note: q('phản ứng của sinh vật với kích thích từ môi trường', 'how a living thing reacts to a stimulus from its surroundings') },
-      { vi: 'kích thích', en: 'stimulus', note: q('thay đổi của môi trường mà sinh vật nhận biết được: ánh sáng, nước, va chạm…', 'a change around a living thing that it can sense: light, water, touch…') },
+      { vi: 'kích thích', en: 'stimulus', note: q('thay đổi của môi trường mà sinh vật nhận biết được như ánh sáng, nước, va chạm…', 'a change around a living thing that it can sense: light, water, touch…') },
       { vi: 'tính hướng sáng', en: 'phototropism' },
       { vi: 'tính hướng nước', en: 'hydrotropism' },
       { vi: 'tính hướng tiếp xúc', en: 'thigmotropism', note: q('mọc, quấn theo vật mà cây chạm vào', 'growing or coiling round something the plant touches') },
@@ -393,11 +393,11 @@
           { type: 'chain', title: q('Cây cũng phản ứng với môi trường', 'Plants respond to their surroundings too'), items: [
             { svg: picLight, alt: q('Mặt trời ở bên trái chiếu tia sáng vào chậu cây. Sau 5 ngày, ngọn cây cong hẳn sang trái, về phía ánh sáng.', 'The sun on the left shines on a pot. After 5 days the shoot bends clearly to the left, toward the light.'),
               text: q('Ánh sáng chiếu từ một phía. Sau vài ngày, ngọn cây cong về phía có ánh sáng. Đó là **tính hướng sáng**.', 'Light comes from one side. After a few days the shoot bends toward the light. This is **phototropism**.') },
-            { svg: picWater, alt: q('Hai chậu cắt dọc. Chậu tưới đều: rễ mọc thẳng xuống. Chậu có bình nước nhỏ giọt ở bên phải: rễ mọc lệch về bên phải, phía đất ướt.', 'Two cut-away pots. Watered evenly: the roots grow straight down. A dripping water jar on the right: the roots grow to the right, toward the wet soil.'),
+            { svg: picWater, alt: q('Hai chậu cắt dọc. Ở chậu tưới đều, rễ mọc thẳng xuống. Ở chậu có bình nước nhỏ giọt bên phải, rễ mọc lệch sang phải về phía đất ướt.', 'Two cut-away pots. Watered evenly: the roots grow straight down. A dripping water jar on the right: the roots grow to the right, toward the wet soil.'),
               text: q('Nước chỉ thấm ra ở một bên chậu. Rễ mọc dài về phía có nước. Đó là **tính hướng nước**.', 'Water seeps out on one side of the pot only. The roots grow toward the water. This is **hydrotropism**.') },
-            { svg: picTendril, alt: q('Thân mướp có tua cuốn. Bên trái: tua cuốn vươn ra, chưa chạm cọc tre. Bên phải: tua cuốn chạm cọc và quấn nhiều vòng quanh cọc.', 'A luffa stem with a tendril. Left: the tendril reaches out, not yet touching a bamboo stake. Right: it touches the stake and coils round it several times.'),
+            { svg: picTendril, alt: q('Thân mướp có tua cuốn. Bên trái, tua cuốn vươn ra nhưng chưa chạm cọc tre. Bên phải, tua cuốn chạm vào cọc và quấn nhiều vòng quanh cọc.', 'A luffa stem with a tendril. Left: the tendril reaches out, not yet touching a bamboo stake. Right: it touches the stake and coils round it several times.'),
               text: q('Tua cuốn của mướp chạm vào cọc thì quấn chặt quanh cọc, giúp cây leo lên. Đó là **tính hướng tiếp xúc**.', 'When a luffa tendril touches a stake, it coils tightly round it and helps the plant climb. This is **thigmotropism**.') },
-            { svg: picMimosa, alt: q('Lá cây trinh nữ. Trước khi chạm: các lá chét xoè rộng. Sau khi ngón tay chạm: lá chét khép lại, cuống lá rủ xuống.', 'A sensitive plant leaf. Before the touch: the leaflets are spread wide. After a finger touches it: the leaflets fold up and the leaf stalk droops.'),
+            { svg: picMimosa, alt: q('Lá cây trinh nữ. Trước khi chạm, các lá chét xoè rộng. Sau khi ngón tay chạm vào, lá chét khép lại và cuống lá rủ xuống.', 'A sensitive plant leaf. Before the touch: the leaflets are spread wide. After a finger touches it: the leaflets fold up and the leaf stalk droops.'),
               text: q('Chạm vào lá cây trinh nữ (xấu hổ), lá cụp lại chỉ sau vài giây. Một lúc sau, lá lại xoè ra.', 'Touch a leaf of the sensitive plant (mimosa) and it folds up within seconds. After a while it opens again.') },
             { svg: picDefine, alt: q('Bảng hai cột. Kích thích ánh sáng làm ngọn cong; kích thích nước làm rễ mọc tới; kích thích va chạm làm lá cụp.', 'A two-column table. Light makes the shoot bend; water makes the root grow toward it; a touch makes the leaf fold.'),
               text: q('Cả bốn đều là phản ứng với kích thích từ môi trường. Đó là **cảm ứng** ở sinh vật.', 'All four are reactions to a stimulus from the surroundings. This is called a **response** in living things.') }
@@ -411,19 +411,19 @@
               { text: q('Bên trái, vì rễ mọc về phía có nước', 'On the left, because roots grow toward water'), correct: true,
                 feedback: q('Rễ có tính hướng nước nên mọc dài về phía đất ẩm, giống thí nghiệm với bình nước nhỏ giọt.', 'Roots show hydrotropism, so they grow toward damp soil, as in the dripping-jar test.') },
               { text: q('Bên phải, vì rễ mọc tránh xa chỗ ướt', 'On the right, because roots avoid wet places'),
-                feedback: q('Rễ cần nước nên mọc về phía có nước, không tránh nó. Trong hộp kích thích, rễ luôn mọc về phía bình nước.', 'Roots need water, so they grow toward it, not away. In the stimulus box the root always grew toward the jar.') },
+                feedback: q('Rễ cần nước nên mọc về phía có nước chứ không tránh đi. Trong hộp kích thích, rễ luôn mọc về phía bình nước.', 'Roots need water, so they grow toward it, not away. In the stimulus box the root always grew toward the jar.') },
               { text: q('Không biết được, rễ mọc lệch là ngẫu nhiên', 'No way to tell: roots grow crooked by chance'),
                 feedback: q('Rễ không mọc lệch ngẫu nhiên. Ở chậu tưới đều, rễ mọc thẳng xuống; chỉ khi nước ở một bên, rễ mới lệch về phía đó.', 'Roots do not bend by chance. With even watering they grow straight down; they only bend when water is on one side.') }
             ],
-            explain: q('Hướng mọc của rễ cho ta biết kích thích nằm ở đâu: rễ mọc về phía có nước.', 'The way a root grows tells us where the stimulus is: roots grow toward water.') } },
+            explain: q('Hướng mọc của rễ cho ta biết kích thích nằm ở đâu, vì rễ luôn mọc về phía có nước.', 'The way a root grows tells us where the stimulus is: roots grow toward water.') } },
           { type: 'chain', title: q('Động vật phản ứng nhanh hơn', 'Animals respond faster'), items: [
             { svg: picHotHand, alt: q('Cốc nước nóng bốc hơi. Bàn tay vừa chạm vào cốc đã rụt lại ngay, mũi tên đỏ chỉ tay rút ra xa.', 'A steaming hot mug. A hand that touched it pulls back at once; a red arrow shows the hand moving away.'),
               text: q('Lỡ chạm tay vào cốc nước nóng, con rụt tay lại ngay, chưa kịp nghĩ gì. Người cũng có cảm ứng.', 'If you touch a hot mug by accident, you pull your hand back before you even think. People respond too.') },
             { svg: picChicks, alt: q('Gà mẹ kêu cục cục, 3 gà con chạy về phía gà mẹ.', 'A hen clucks, and 3 chicks run toward her.'),
               text: q('Gà mẹ kêu “cục cục”, đàn gà con nghe thấy liền chạy về phía mẹ.', 'The hen clucks, and her chicks hear it and run straight to her.') },
-            { svg: picSpeed, alt: q('Hàng trên: cây non cần 3 đến 5 ngày mới cong về phía ánh sáng. Hàng dưới: tay người rụt khỏi cốc nóng trong chớp mắt.', 'Top row: a young plant needs 3 to 5 days to bend toward the light. Bottom row: a hand pulls away from a hot mug in a blink.'),
+            { svg: picSpeed, alt: q('Hàng trên là cây non cần 3 đến 5 ngày mới cong về phía ánh sáng. Hàng dưới là tay người rụt khỏi cốc nóng trong chớp mắt.', 'Top row: a young plant needs 3 to 5 days to bend toward the light. Bottom row: a hand pulls away from a hot mug in a blink.'),
               text: q('Cây thường cần nhiều giờ, nhiều ngày mới phản ứng xong. Động vật phản ứng nhanh hơn nhiều, thường chỉ trong chớp mắt.', 'Plants usually take hours or days to respond. Animals respond much faster, often in a blink.') },
-            { svg: picRole, alt: q('Bên trái: ngọn cây cong về phía ánh sáng để lá đón nắng. Bên phải: gà con chạy về nép cạnh gà mẹ.', 'Left: a shoot bends toward the light so the leaves catch the sun. Right: chicks run to shelter beside the hen.'),
+            { svg: picRole, alt: q('Bên trái là ngọn cây cong về phía ánh sáng để lá đón nắng. Bên phải là gà con chạy về nép cạnh gà mẹ.', 'Left: a shoot bends toward the light so the leaves catch the sun. Right: chicks run to shelter beside the hen.'),
               text: q('Cây đón thêm ánh sáng, gà con chạy về chỗ an toàn. Cảm ứng giúp sinh vật thích ứng để tồn tại, phát triển.', 'The plant catches more light; the chicks get to safety. Responses help living things adapt, survive and grow.') }
           ] },
           { type: 'chain', title: q('Tập tính ở động vật', 'Animal behaviour'), items: [
@@ -432,7 +432,7 @@
             { svg: picChickPeck, alt: q('Vỏ trứng vỡ, bên cạnh là gà con vừa nở đang cúi xuống mổ hạt thóc.', 'A broken eggshell, and next to it a newly hatched chick bending down to peck at grains.'),
               text: q('Gà con vừa nở đã biết mổ hạt dù chưa ai dạy. Đó là **tập tính bẩm sinh**, có sẵn từ khi sinh ra.', 'A newly hatched chick pecks at grains though nobody taught it. This is **innate behaviour**: it is there from birth.') },
             { svg: picDog, alt: q('Một người nói “Ngồi!”, tay cầm phần thưởng. Con chó ngồi xuống trước mặt người.', 'A person says “Sit!” holding a treat. The dog sits down in front of them.'),
-              text: q('Chó được dạy nhiều lần, làm đúng thì được thưởng, nên nghe “Ngồi!” là ngồi. Đó là **tập tính học được**.', 'The dog was taught many times and rewarded when right, so it sits when it hears “Sit!”. This is **learned behaviour**.') }
+              text: q('Người ta dạy chó nhiều lần, làm đúng thì thưởng, nên nghe “Ngồi!” là chó ngồi. Đó là **tập tính học được**.', 'The dog was taught many times and rewarded when right, so it sits when it hears “Sit!”. This is **learned behaviour**.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Mọi tập tính đều có sẵn từ lúc sinh.”** Không phải vậy. Chó không tự biết ngồi theo lệnh, vẹt hoang không nói tiếng người. Những tập tính đó phải học qua nhiều lần lặp lại và rút kinh nghiệm.',
             '**“All behaviour is there from birth.”** Not so. A dog does not sit on command by itself, and wild parrots do not speak human words. Such behaviour is learned through repetition and experience.') },
@@ -450,11 +450,11 @@
           { type: 'chain', title: q('Con người vận dụng cảm ứng và tập tính', 'How people use responses and behaviour'), items: [
             { svg: picTrellis, alt: q('Giàn tre có dây mướp leo lên, tua cuốn quấn quanh thanh giàn, hai quả mướp dài treo bên dưới.', 'A bamboo trellis with a luffa vine climbing it, tendrils coiled round the bar and two long luffas hanging below.'),
               text: q('Mướp, bầu, bí có tua cuốn. Làm giàn cho tua bám vào, cây leo cao, đón nhiều ánh sáng và cho nhiều quả.', 'Luffa, gourds and squash have tendrils. A trellis gives them something to hold, so they climb high, get more light and bear more fruit.') },
-            { svg: picLampScare, alt: q('Bên trái: ban đêm, côn trùng bay về phía bóng đèn treo trên chậu nước. Bên phải: bù nhìn đội nón lá giữa ruộng, chim bay đi.', 'Left: at night, insects fly toward a lamp hanging over a basin of water. Right: a scarecrow in a conical hat in the field, birds flying away.'),
+            { svg: picLampScare, alt: q('Bên trái là ban đêm, côn trùng bay về phía bóng đèn treo trên chậu nước. Bên phải là bù nhìn đội nón lá giữa ruộng khiến chim bay đi.', 'Left: at night, insects fly toward a lamp hanging over a basin of water. Right: a scarecrow in a conical hat in the field, birds flying away.'),
               text: q('Nhiều côn trùng hại cây bay về phía ánh đèn, nên người ta đặt đèn bẫy. Bù nhìn đuổi chim khỏi ruộng.', 'Many crop pests fly toward lamps, so farmers set light traps. A scarecrow keeps birds off the field.') },
             { svg: picFish, alt: q('Hai bàn tay vỗ vào nhau bên bờ ao, ba con cá bơi lại gần.', 'Two hands clapping at the edge of a pond, and three fish swimming over.'),
               text: q('Người nuôi vỗ tay mỗi lần cho cá ăn. Lâu dần, cá nghe tiếng vỗ tay là bơi lại, đỡ công chăm sóc.', 'The keeper claps at every feeding. In time the fish swim over at the sound, which saves work.') },
-            { svg: picHabit, alt: q('Đồng hồ báo thức chỉ 6 giờ, bên cạnh là 7 ô ngày đều được đánh dấu tích.', 'An alarm clock showing 6 o\'clock, next to 7 day boxes, each with a tick.'),
+            { svg: picHabit, alt: q('Đồng hồ báo thức chỉ 6 giờ, bên cạnh là 7 ô ngày đều có dấu tích.', 'An alarm clock showing 6 o\'clock, next to 7 day boxes, each with a tick.'),
               text: q('Ôn bài, dậy sớm cũng là tập tính học được. Lặp lại đều đặn mỗi ngày thì thành thói quen tốt.', 'Revising and getting up early are learned behaviour too. Repeat them every day and they become good habits.') }
           ] },
           { type: 'callout', kind: 'model', text: q('Hộp kích thích là **mô hình**. Số ngày và độ cong của ngọn, rễ chỉ là minh hoạ. Với hạt đậu thật, thí nghiệm thường cần khoảng 3 đến 5 ngày mới thấy rõ.',
@@ -478,11 +478,11 @@
           { svg: picSpeed, alt: q('Cây cần 3 đến 5 ngày để cong; tay người rụt lại trong chớp mắt.', 'A plant needs 3 to 5 days to bend; a hand pulls back in a blink.'),
             text: q('Thực vật phản ứng chậm, động vật phản ứng nhanh.', 'Plants respond slowly; animals respond fast.') },
           { svg: picChickPeck, alt: q('Gà con vừa nở mổ hạt thóc.', 'A newly hatched chick pecking at grains.'),
-            text: q('Tập tính bẩm sinh: sinh ra đã có, đặc trưng cho loài.', 'Innate behaviour: present from birth, typical of the species.') },
+            text: q('Tập tính bẩm sinh có sẵn từ khi sinh, đặc trưng cho loài.', 'Innate behaviour: present from birth, typical of the species.') },
           { svg: picDog, alt: q('Chó ngồi xuống khi nghe lệnh.', 'A dog sits on command.'),
-            text: q('Tập tính học được: hình thành qua học tập và rút kinh nghiệm.', 'Learned behaviour: built up by learning and experience.') },
+            text: q('Tập tính học được hình thành qua học tập và rút kinh nghiệm.', 'Learned behaviour: built up by learning and experience.') },
           { svg: picTrellis, alt: q('Giàn mướp có tua cuốn quấn quanh thanh giàn.', 'A luffa trellis with tendrils coiled round the bar.'),
-            text: q('Vận dụng: làm giàn, đèn bẫy, huấn luyện vật nuôi, tạo thói quen.', 'Uses: trellises, light traps, training animals, building habits.') }
+            text: q('Ta vận dụng làm giàn, bẫy đèn, huấn luyện vật nuôi, tạo thói quen.', 'Uses: trellises, light traps, training animals, building habits.') }
         ],
         links: [
           { lesson: 'b7-photosynthesis', note: q('Ngọn cây hướng về ánh sáng giúp lá nhận nhiều ánh sáng hơn để quang hợp, tạo chất hữu cơ nuôi cây.', 'Bending toward the light gives the leaves more light for photosynthesis, which makes the food the plant lives on.') }
@@ -509,11 +509,11 @@
               { text: q('Rễ cây xanh luồn tới chỗ ống nước bị rò', 'Tree roots reach a leaking water pipe'), bucket: 'water',
                 feedback: q('Chỗ ống rò, đất luôn ẩm nên rễ mọc về đó. Vì vậy người ta không trồng cây to sát đường ống.', 'The soil by a leak is always damp, so roots grow there. That is why big trees are not planted right next to pipes.') },
               { text: q('Tua cuốn của cây bí quấn quanh sợi dây', 'A squash tendril coils round a string'), bucket: 'touch',
-                feedback: q('Tua cuốn chạm vào sợi dây thì quấn quanh nó, đó là hướng tiếp xúc.', 'The tendril touches the string and coils round it: a response to touch.') },
+                feedback: q('Tua cuốn chạm vào sợi dây rồi quấn quanh sợi dây, đó là hướng tiếp xúc.', 'The tendril touches the string and coils round it: a response to touch.') },
               { text: q('Cây hồ tiêu bám quanh trụ để leo lên', 'A pepper vine clings round its post to climb'), bucket: 'touch',
-                feedback: q('Cây hồ tiêu bám vào trụ mà nó chạm phải. Người trồng làm trụ để cây leo cao, cho nhiều quả.', 'The pepper vine holds on to the post it touches. Growers set up posts so it climbs high and bears more fruit.') }
+                feedback: q('Cây hồ tiêu bám vào trụ khi chạm vào. Người trồng dựng trụ để cây leo cao, cho nhiều quả.', 'The pepper vine holds on to the post it touches. Growers set up posts so it climbs high and bears more fruit.') }
             ],
-            explain: q('Hãy hỏi xem kích thích là gì: ánh sáng thì hướng sáng, nước thì hướng nước, vật chạm vào thì hướng tiếp xúc.', 'Ask what the stimulus is: light means phototropism, water means hydrotropism, something touched means thigmotropism.') },
+            explain: q('Con hãy hỏi xem kích thích là gì, nếu là ánh sáng thì hướng sáng, nước thì hướng nước, còn vật chạm vào thì hướng tiếp xúc.', 'Ask what the stimulus is: light means phototropism, water means hydrotropism, something touched means thigmotropism.') },
 
           { id: 'p-behaviour', type: 'classify', kind: 'real-world',
             prompt: q('Xếp mỗi tập tính vào đúng nhóm.', 'Put each behaviour in the right group.'),
@@ -529,9 +529,9 @@
               { text: q('Ếch đực kêu vào mùa sinh sản', 'Male frogs croak in the breeding season'), bucket: 'innate',
                 feedback: q('Tiếng kêu ấy đặc trưng cho loài, ếch đực nào đến mùa cũng kêu.', 'The call is typical of the species; every male croaks when the season comes.') },
               { text: q('Khỉ làm xiếc biết đạp xe', 'A circus monkey rides a bike'), bucket: 'learned',
-                feedback: q('Khỉ ngoài rừng không biết đạp xe. Con khỉ này được huấn luyện rất nhiều lần.', 'Wild monkeys cannot ride bikes. This one was trained again and again.') },
+                feedback: q('Khỉ ngoài rừng không biết đạp xe. Người ta phải huấn luyện con khỉ này rất nhiều lần.', 'Wild monkeys cannot ride bikes. This one was trained again and again.') },
               { text: q('Mèo nghe tiếng mở tủ lạnh là chạy tới', 'A cat runs over at the sound of the fridge opening'), bucket: 'learned',
-                feedback: q('Mèo đã nhiều lần được cho ăn sau tiếng tủ lạnh, nên học được rằng tiếng đó báo có thức ăn.', 'The cat was often fed after that sound, so it learned that the sound means food.') },
+                feedback: q('Mèo nhiều lần có thức ăn sau tiếng mở tủ lạnh, nên nhớ ra tiếng đó báo sắp có đồ ăn.', 'The cat was often fed after that sound, so it learned that the sound means food.') },
               { text: q('Con rửa tay trước khi ăn', 'You wash your hands before eating'), bucket: 'learned',
                 feedback: q('Đây là thói quen tốt con được dạy và lặp lại mỗi ngày.', 'It is a good habit you were taught and repeat every day.') }
             ],
@@ -569,7 +569,7 @@
             prompt: q('Trong hộp kích thích, đèn đặt bên trái, nước đặt bên phải. Sau 5 ngày, ngọn và rễ mọc về đâu?', 'In the stimulus box, the light is on the left and the water on the right. After 5 days, where do the shoot and root go?'),
             options: [
               { text: q('Ngọn sang trái, rễ sang phải', 'Shoot left, root right'), correct: true,
-                feedback: q('Mỗi bộ phận phản ứng với kích thích riêng: ngọn theo ánh sáng, rễ theo nước.', 'Each part reacts to its own stimulus: the shoot follows light, the root follows water.') },
+                feedback: q('Mỗi bộ phận phản ứng với kích thích riêng, ngọn theo ánh sáng còn rễ theo nước.', 'Each part reacts to its own stimulus: the shoot follows light, the root follows water.') },
               { text: q('Cả ngọn và rễ cùng sang trái', 'Shoot and root both left'),
                 feedback: q('Rễ không mọc theo ánh sáng mà mọc về phía có nước, tức là bên phải.', 'The root does not follow the light; it grows toward the water, on the right.') },
               { text: q('Cả ngọn và rễ cùng sang phải', 'Shoot and root both right'),
@@ -591,7 +591,7 @@
             explain: q('Hộp có lỗ một bên làm ánh sáng chỉ chiếu từ một phía, nhờ đó ta thấy rõ ngọn cong về phía lỗ.', 'The box lets light in from one side only, so you can clearly see the shoots bend toward the hole.') },
 
           { id: 'p-shade', type: 'mcq', kind: 'what-if',
-            prompt: q('Một cây non mọc dưới tán cây to. Nếu ngọn của nó không biết hướng về phía ánh sáng thì sao?', 'A seedling grows under a big tree. What if its shoot could not turn toward the light?'),
+            prompt: q('Một cây non mọc dưới tán cây to. Nếu ngọn cây không biết hướng về phía ánh sáng thì sao?', 'A seedling grows under a big tree. What if its shoot could not turn toward the light?'),
             options: [
               { text: q('Lá nhận ít ánh sáng nên cây yếu dần', 'Its leaves get little light, so it weakens'), correct: true,
                 feedback: q('Lá cần ánh sáng để quang hợp, tạo chất nuôi cây. Thiếu sáng thì cây yếu dần.', 'Leaves need light for photosynthesis, which makes the plant\'s food. Without enough light it weakens.') },
@@ -609,7 +609,7 @@
       /* 6 ---------------------------------------------------------------- */
       apply: {
         intro: q('Nhà nông, người nuôi vật và cả con đều đang dùng hiểu biết về cảm ứng, tập tính mỗi ngày.', 'Farmers, animal keepers and you yourself use what we know about responses and behaviour every day.'),
-        figure: { svg: picLampScare, alt: q('Bên trái: đèn bẫy côn trùng ban đêm, côn trùng bay về phía đèn. Bên phải: bù nhìn giữa ruộng, chim bay đi.', 'Left: an insect light trap at night, insects flying to the lamp. Right: a scarecrow in the field, birds flying away.') },
+        figure: { svg: picLampScare, alt: q('Bên trái là đèn bẫy côn trùng ban đêm, côn trùng bay về phía đèn. Bên phải là bù nhìn giữa ruộng, chim bay đi.', 'Left: an insect light trap at night, insects flying to the lamp. Right: a scarecrow in the field, birds flying away.') },
         questions: [
           { id: 'a-trellis', type: 'mcq', kind: 'real-world',
             prompt: q('Vì sao trồng mướp, bầu, bí người ta phải làm giàn?', 'Why do people build trellises for luffa, gourds and squash?'),
@@ -677,10 +677,10 @@
           { id: 'three', front: q('Kể ba kiểu cảm ứng ở thực vật, mỗi kiểu một ví dụ.', 'Name three kinds of plant response, with an example of each.'),
             back: q('Hướng sáng: ngọn cong về cửa sổ. Hướng nước: rễ mọc về chỗ ẩm. Hướng tiếp xúc: tua mướp quấn giàn.', 'To light: shoots bend to a window. To water: roots grow to damp soil. To touch: luffa tendrils coil round a trellis.'),
             figure: { svg: picTropisms, alt: q('Ba chậu cây: hướng sáng, hướng nước, hướng tiếp xúc.', 'Three pots: to light, to water, to touch.') } },
-          { id: 'mimosa', front: q('Vì sao lá trinh nữ cụp lại khi bị chạm được gọi là cảm ứng?', 'Why is a mimosa leaf folding when touched called a response?'),
+          { id: 'mimosa', front: q('Vì sao lá trinh nữ cụp lại khi ta chạm vào gọi là cảm ứng?', 'Why is a mimosa leaf folding when touched called a response?'),
             back: q('Cái chạm là kích thích từ môi trường, lá cụp lại là phản ứng của cây với kích thích đó.', 'The touch is a stimulus from outside, and the folding is the plant\'s reaction to it.') },
           { id: 'innate-learned', front: q('Tập tính bẩm sinh và tập tính học được khác nhau thế nào?', 'How is innate behaviour different from learned behaviour?'),
-            back: q('Bẩm sinh: sinh ra đã có, cả loài giống nhau (gà con mổ hạt). Học được: hình thành qua học tập, kinh nghiệm (chó ngồi theo lệnh).', 'Innate: present from birth, the same in the whole species (a chick pecking). Learned: built up by learning and experience (a dog sitting on command).') },
+            back: q('Tập tính bẩm sinh có sẵn từ lúc sinh, cả loài giống nhau (gà con mổ hạt). Tập tính học được hình thành qua học tập, kinh nghiệm (chó ngồi theo lệnh).', 'Innate: present from birth, the same in the whole species (a chick pecking). Learned: built up by learning and experience (a dog sitting on command).') },
           { id: 'all-innate-myth', front: q('Có phải mọi tập tính của động vật đều có từ lúc sinh ra?', 'Is all animal behaviour there from birth?'),
             back: q('Không. Nhiều tập tính phải học, như chó ngồi theo lệnh, cá nghe vỗ tay bơi lại, chim hết sợ bù nhìn.', 'No. Much behaviour is learned, like a dog sitting on command, fish coming at a clap, birds losing their fear of a scarecrow.') },
           { id: 'habit', front: q('Làm sao để tạo một thói quen tốt?', 'How do you build a good habit?'),
