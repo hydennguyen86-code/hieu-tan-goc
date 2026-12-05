@@ -239,7 +239,7 @@
         mm = { vi: 'Góc tới lớn hơn khoảng ' + N(s.critical, 1).vi + '° nên không có tia khúc xạ: ánh sáng bị hắt lại hết vào trong ' + med.vi + '. Đó là phản xạ toàn phần, con sẽ học ở bài sau.',
           en: 'The angle of incidence is above about ' + N(s.critical, 1).en + '°, so there is no refracted ray: all the light bounces back into the ' + med.en + '. That is total internal reflection, the next lesson.' };
       } else if (i === 0) {
-        mm = { vi: 'Chiếu vuông góc với mặt phân cách (i = 0°) thì tia sáng đi thẳng, không bị gãy: r = 0°.', en: 'Shining at right angles to the boundary (i = 0°), the ray goes straight on without bending: r = 0°.' };
+        mm = { vi: 'Chiếu vuông góc với mặt phân cách (i = 0°) thì tia sáng đi thẳng, không bị gãy, nên r = 0°.', en: 'Shining at right angles to the boundary (i = 0°), the ray goes straight on without bending: r = 0°.' };
       } else if (inDir) {
         mm = { vi: 'Từ không khí vào ' + med.vi + ': r nhỏ hơn i, tia khúc xạ lệch lại gần pháp tuyến. Tia mờ màu cam là phần nhỏ ánh sáng bị phản xạ.',
           en: 'From air into ' + med.en + ': r is smaller than i, the refracted ray bends towards the normal. The faint orange ray is the little light that is reflected.' };

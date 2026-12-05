@@ -492,7 +492,7 @@
       KL.ui.add(out, row({ vi: 'Số B', en: 'B' }, nb(B.vi) + '   (' + nb(B.en) + ')', 'dc5-num'));
       KL.ui.add(out, row({ vi: 'Kết quả', en: 'Result' }, nb(A.vi + ' ' + sign + ' ' + B.vi), 'dc5-num'));
       var why;
-      if (!d) why = { vi: 'Hai số bằng nhau: mọi hàng đều có chữ số giống nhau.', en: 'The two numbers are equal: every place has the same digit.' };
+      if (!d) why = { vi: 'Hai số bằng nhau vì mọi hàng đều có chữ số giống nhau.', en: 'The two numbers are equal: every place has the same digit.' };
       else if (d.pow >= 0) why = { vi: 'Phần nguyên khác nhau: ' + wa + ' ' + (wa < wb ? '<' : '>') + ' ' + wb + '. Không cần nhìn phần thập phân nữa.',
         en: 'The whole parts differ: ' + wa + ' ' + (wa < wb ? '<' : '>') + ' ' + wb + '. No need to look at the decimal part.' };
       else {

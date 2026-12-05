@@ -369,16 +369,16 @@
         say(!inside(BOX, r.x, r.y)
           ? { vi: 'Hai đường cắt nhau tại một điểm nằm ngoài khung hình. Hệ vẫn có đúng một nghiệm ' + pairStr(r.x, r.y, 'vi') + '.', en: 'The lines cross at a point outside the picture. The system still has exactly one solution ' + pairStr(r.x, r.y, 'en') + '.' }
           : whole
-            ? { vi: 'Hai đường cắt nhau tại đúng một điểm. Đọc toạ độ theo hai đường nét đứt, rồi thế vào cả hai phương trình: đều đúng.', en: 'The lines cross at exactly one point. Read its coordinates along the dashed lines, then put them into both equations: both are true.' }
+            ? { vi: 'Hai đường cắt nhau tại đúng một điểm. Con đọc toạ độ theo hai đường nét đứt rồi thế vào cả hai phương trình sẽ thấy đều đúng.', en: 'The lines cross at exactly one point. Read its coordinates along the dashed lines, then put them into both equations: both are true.' }
             : { vi: 'Giao điểm không nằm đúng nút lưới, nên khó đọc chính xác từ hình. Giải bằng phép thế hay phép cộng mới ra số đúng.', en: 'The crossing point is not on a grid corner, so it is hard to read exactly from the picture. Substitution or elimination gives the exact numbers.' });
         if (st.changedC) ctx.done('cross');
       } else if (r.kind === 'none') {
         values(list.concat([{ vi: 'Hệ vô nghiệm', en: 'No solution' }]));
-        say({ vi: 'Hai đường song song, không bao giờ gặp nhau. Không có cặp (x; y) nào đúng với cả hai phương trình: hệ vô nghiệm.', en: 'The lines are parallel and never meet. No pair (x, y) makes both equations true: the system has no solution.' });
+        say({ vi: 'Hai đường song song, không bao giờ gặp nhau. Không có cặp (x; y) nào đúng với cả hai phương trình nên hệ vô nghiệm.', en: 'The lines are parallel and never meet. No pair (x, y) makes both equations true: the system has no solution.' });
         ctx.done('parallel');
       } else {
         values(list.concat([{ vi: 'Hệ có vô số nghiệm', en: 'Infinitely many solutions' }]));
-        say({ vi: 'Hai phương trình cho cùng một đường thẳng (đường cam nét đứt nằm đè lên đường xanh). Mọi điểm trên đường đều là nghiệm: hệ có vô số nghiệm.', en: 'Both equations give the same line (the dashed orange line lies on the blue one). Every point on it is a solution: infinitely many solutions.' });
+        say({ vi: 'Hai phương trình cho cùng một đường thẳng (đường cam nét đứt nằm đè lên đường xanh). Mọi điểm trên đường đều là nghiệm nên hệ có vô số nghiệm.', en: 'Both equations give the same line (the dashed orange line lies on the blue one). Every point on it is a solution: infinitely many solutions.' });
         ctx.done('same');
       }
     }
@@ -415,7 +415,7 @@
       if (red.left === 'none') {
         values(list.concat([same(formatEq(st.sum))]));
         say(red.truth
-          ? { vi: 'Cả hai ẩn đều mất và còn 0 = 0, luôn đúng. Hai phương trình là một đường thẳng: hệ có vô số nghiệm.', en: 'Both unknowns are gone and 0 = 0 is left, which is always true. The two equations are one line: infinitely many solutions.' }
+          ? { vi: 'Cả hai ẩn đều mất và còn 0 = 0, luôn đúng. Hai phương trình vẽ ra cùng một đường thẳng nên hệ có vô số nghiệm.', en: 'Both unknowns are gone and 0 = 0 is left, which is always true. The two equations are one line: infinitely many solutions.' }
           : { vi: 'Cả hai ẩn đều mất và còn ' + formatEq(st.sum) + ', vô lí. Hai đường song song: hệ vô nghiệm.', en: 'Both unknowns are gone and ' + formatEq(st.sum) + ' is left, which is impossible. The lines are parallel: no solution.' });
         return;
       }

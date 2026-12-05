@@ -312,7 +312,7 @@
             'Two identical slides, 2 m tall. A 20 kg child sits at the top of the left one, a 40 kg child at the top of the right one. At the bottom of each slide: v = ?') },
         prompt: q('Ở chân cầu trượt, bạn nào có tốc độ lớn hơn?', 'At the bottom of the slide, who is moving faster?'),
         options: [
-          { text: q('Bạn 40 kg, vì nặng hơn nên lao nhanh hơn', 'The 40 kg child: heavier, so faster') },
+          { text: q('Bạn 40 kg, vì nặng hơn nên trượt nhanh hơn', 'The 40 kg child: heavier, so faster') },
           { text: q('Bạn 20 kg, vì nhẹ hơn nên dễ tăng tốc', 'The 20 kg child: lighter, so easier to speed up') },
           { text: q('Như nhau, vì cùng trượt từ độ cao 2 m', 'Both the same, since both start from 2 m') }
         ],
@@ -323,7 +323,7 @@
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: q('Cầu trượt năng lượng: con chọn khối lượng bạn nhỏ, độ cao cầu trượt, bật hoặc tắt ma sát, rồi bấm cho bạn nhỏ trượt xuống từng bước. Thanh xanh là thế năng Wt, thanh cam là động năng Wđ, thanh W là tổng của chúng. Khung nét đứt là cơ năng lúc ở đỉnh.',
+        intro: q('Cầu trượt năng lượng: con chọn khối lượng bạn nhỏ, độ cao cầu trượt, bật hoặc tắt ma sát, rồi bấm cho bạn nhỏ trượt xuống từng bước. Thanh xanh là thế năng Wt, thanh cam là động năng Wđ, thanh W là tổng hai thanh đó. Khung nét đứt là cơ năng lúc ở đỉnh.',
           'The energy slide: choose the child\'s mass, the height of the slide and friction on or off, then make the child slide down one step at a time. The blue bar is the potential energy PE, the orange bar the kinetic energy KE, and the W bar is their sum. The dashed frame is the mechanical energy at the top.'),
         widget: 'p9-mechanical-energy/slide',
         tasks: [
@@ -337,7 +337,7 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: q('Ở bước 2, thanh Wt ngắn dần còn thanh Wđ dài dần. Ta tìm hiểu từng loại năng lượng: động năng, thế năng, rồi tới tổng của chúng là cơ năng.',
+          { type: 'text', text: q('Ở bước 2, thanh Wt ngắn dần còn thanh Wđ dài dần. Ta cùng xem từng loại năng lượng: động năng, thế năng, rồi tới tổng của hai loại này là cơ năng.',
             'In step 2 the PE bar got shorter while the KE bar got longer. Let us look at each kind of energy: kinetic, potential, and then their sum, the mechanical energy.') },
           { type: 'chain', title: q('Động năng', 'Kinetic energy'), items: [
             { svg: picPush,
@@ -351,17 +351,17 @@
               text: q('Cùng chạy 10 m/s, xe tải 2000 kg có động năng gấp đôi ô tô 1000 kg.', 'Both at 10 m/s, the 2000 kg truck has twice the kinetic energy of the 1000 kg car.') },
             { svg: picSpeed,
               alt: q('Hai ô tô cùng 1000 kg, một xe chạy 10 m/s, một xe chạy 20 m/s. Thanh động năng: 50 000 J và 200 000 J, thanh dưới dài gấp bốn.', 'Two 1000 kg cars, one at 10 m/s and one at 20 m/s. Kinetic energy bars: 50 000 J and 200 000 J; the lower bar is four times as long.'),
-              text: q('Cùng khối lượng, xe chạy 20 m/s có động năng gấp **bốn** xe chạy 10 m/s, vì tốc độ được bình phương.', 'With the same mass, the car at 20 m/s has **four** times the kinetic energy of the car at 10 m/s, because the speed is squared.') }
+              text: q('Cùng khối lượng, xe chạy 20 m/s có động năng gấp **bốn** xe chạy 10 m/s, vì trong công thức có v bình phương.', 'With the same mass, the car at 20 m/s has **four** times the kinetic energy of the car at 10 m/s, because the speed is squared.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Tốc độ gấp đôi thì động năng gấp đôi.”** Sai. Trong Wđ = ½·m·v², tốc độ được bình phương. Tốc độ gấp 2 thì v² gấp 2 · 2 = 4 lần, nên động năng gấp 4.',
+          { type: 'callout', kind: 'myth', text: q('**“Tốc độ gấp đôi thì động năng gấp đôi.”** Sai. Trong Wđ = ½·m·v², ta bình phương tốc độ. Tốc độ gấp 2 thì v² gấp 2 · 2 = 4 lần, nên động năng gấp 4.',
             '**"Twice the speed means twice the kinetic energy."** Wrong. In KE = ½·m·v² the speed is squared. Double the speed and v² becomes 2 × 2 = 4 times bigger, so the kinetic energy is 4 times bigger.') },
           { type: 'check', question: { id: 'c-speed', type: 'mcq',
             prompt: q('Một xe máy đang chạy 10 m/s thì tăng tốc lên 30 m/s. Động năng của xe tăng lên bao nhiêu lần?', 'A motorbike speeds up from 10 m/s to 30 m/s. How many times bigger does its kinetic energy get?'),
             options: [
               { text: q('3 lần', '3 times'),
-                feedback: q('Con đang nghĩ động năng tăng theo tốc độ. Nhưng v được bình phương, nên tốc độ gấp 3 thì động năng gấp 3 · 3 = 9 lần.', 'You thought the energy grows like the speed. But v is squared, so 3 times the speed gives 3 × 3 = 9 times the energy.') },
+                feedback: q('Con đang nghĩ động năng tăng theo tốc độ. Nhưng ta phải bình phương v, nên tốc độ gấp 3 thì động năng gấp 3 · 3 = 9 lần.', 'You thought the energy grows like the speed. But v is squared, so 3 times the speed gives 3 × 3 = 9 times the energy.') },
               { text: q('6 lần', '6 times'),
-                feedback: q('Con lấy 3 nhân 2 rồi. Bình phương là nhân số đó với chính nó: 3² = 3 · 3 = 9.', 'You did 3 × 2. Squaring means multiplying a number by itself: 3² = 3 × 3 = 9.') },
+                feedback: q('Con lấy 3 nhân 2 rồi. Bình phương là nhân một số với chính số đó, nên 3² = 3 · 3 = 9.', 'You did 3 × 2. Squaring means multiplying a number by itself: 3² = 3 × 3 = 9.') },
               { text: q('9 lần', '9 times'), correct: true,
                 feedback: q('Chính xác. Khối lượng giữ nguyên, tốc độ gấp 3 nên v² gấp 9, động năng cũng gấp 9.', 'Exactly. The mass stays the same; the speed is 3 times bigger, so v² and the kinetic energy are 9 times bigger.') }
             ],
@@ -407,7 +407,7 @@
               { text: q('25 J', '25 J'),
                 feedback: q('25 J là cơ năng, tức là cả thế năng lẫn động năng. Bóng chưa chạm đất nên vẫn còn 16 J thế năng.', '25 J is the mechanical energy: potential and kinetic together. The ball has not landed yet, so 16 J is still potential energy.') },
               { text: q('41 J', '41 J'),
-                feedback: q('Con cộng 25 với 16 rồi. Năng lượng không tự sinh thêm khi rơi: tổng Wđ + Wt vẫn là 25 J.', 'You added 25 and 16. Falling does not create extra energy: KE + PE is still 25 J.') }
+                feedback: q('Con cộng 25 với 16 rồi. Năng lượng không tự sinh thêm khi rơi, tổng Wđ + Wt vẫn là 25 J.', 'You added 25 and 16. Falling does not create extra energy: KE + PE is still 25 J.') }
             ],
             explain: q('Bỏ qua sức cản thì Wđ + Wt luôn bằng cơ năng lúc thả, nên Wđ = W − Wt.', 'With no air resistance KE + PE always equals the energy at the start, so KE = W − PE.') } },
           { type: 'chain', title: q('Khi có ma sát', 'When there is friction'), items: [
@@ -441,7 +441,7 @@
         links: [
           { lesson: 'p7-speed', note: q('Ở bài Tốc độ lớp 7, con đã tính v = s/t và đổi km/h ra m/s. Muốn tính động năng Wđ = ½·m·v², con phải đổi tốc độ ra m/s trước.',
             'In the grade 7 Speed lesson you worked out v = s/t and changed km/h into m/s. To work out KE = ½·m·v², change the speed into m/s first.') },
-          { lesson: 'p7-friction', note: q('Ở bài Lực ma sát, xoa hai tay vào nhau thì tay nóng lên. Trên cầu trượt cũng vậy: ma sát biến một phần cơ năng thành nhiệt.',
+          { lesson: 'p7-friction', note: q('Ở bài Lực ma sát, xoa hai tay vào nhau thì tay nóng lên. Trên cầu trượt cũng vậy, ma sát biến một phần cơ năng thành nhiệt.',
             'In the Friction lesson, rubbing your hands together made them warm. The slide is the same: friction turns part of the mechanical energy into heat.') }
         ]
       },
@@ -459,7 +459,7 @@
             ],
             items: [
               { text: q('Xe đạp đang chạy trên đường bằng', 'A bike riding along a flat road'), bucket: 'kinetic', feedback: q('Xe đang chuyển động nên có động năng, nhưng nằm sát mặt đất nên h = 0, không có thế năng.', 'It is moving, so it has kinetic energy, but it is on the ground (h = 0), so it has no potential energy.') },
-              { text: q('Quả bóng lăn trên sân', 'A ball rolling across the yard'), bucket: 'kinetic', feedback: q('Bóng đang lăn nên có động năng; nó nằm trên mặt đất nên thế năng bằng 0.', 'The ball is rolling, so it has kinetic energy; it is on the ground, so its potential energy is 0.') },
+              { text: q('Quả bóng lăn trên sân', 'A ball rolling across the yard'), bucket: 'kinetic', feedback: q('Bóng đang lăn nên có động năng, còn nằm trên mặt đất nên thế năng bằng 0.', 'The ball is rolling, so it has kinetic energy; it is on the ground, so its potential energy is 0.') },
               { text: q('Quả táo treo trên cành', 'An apple hanging on a branch'), bucket: 'potential', feedback: q('Quả táo đứng yên nên không có động năng, nhưng ở trên cao nên có thế năng.', 'The apple is not moving, so no kinetic energy, but it is up high, so it has potential energy.') },
               { text: q('Nước đứng yên trong hồ trên núi', 'Still water in a lake up a mountain'), bucket: 'potential', feedback: q('Nước đứng yên nhưng ở trên cao, nên có thế năng. Nhà máy thuỷ điện dùng chính thế năng này.', 'The water is still but high up, so it has potential energy. Hydroelectric power stations use exactly this.') },
               { text: q('Máy bay đang bay', 'A plane in flight'), bucket: 'both', feedback: q('Máy bay vừa chuyển động vừa ở trên cao, nên có cả động năng lẫn thế năng.', 'The plane is moving and high up, so it has both kinetic and potential energy.') },
@@ -474,7 +474,7 @@
               { text: q('Còn một phần tư', 'It drops to a quarter'), correct: true,
                 feedback: q('Đúng. Tốc độ còn một nửa thì v² còn ½ · ½ = ¼, nên động năng còn một phần tư.', 'Right. Half the speed makes v² ½ × ½ = ¼ as big, so the kinetic energy drops to a quarter.') },
               { text: q('Còn một nửa', 'It drops to half'),
-                feedback: q('Động năng không giảm theo đúng tỉ lệ tốc độ, vì v được bình phương. Tốc độ còn ½ thì động năng còn ¼.', 'Kinetic energy does not fall in step with the speed, because v is squared. Half the speed gives a quarter of the energy.') },
+                feedback: q('Động năng không giảm theo đúng tỉ lệ tốc độ vì trong công thức có v². Tốc độ còn ½ thì động năng còn ¼.', 'Kinetic energy does not fall in step with the speed, because v is squared. Half the speed gives a quarter of the energy.') },
               { text: q('Không đổi, vì xe vẫn đang chạy', 'No change: the car is still moving'),
                 feedback: q('Xe còn chạy thì còn động năng, nhưng động năng phụ thuộc tốc độ. Chạy chậm hơn thì động năng nhỏ hơn.', 'A moving car still has kinetic energy, but how much depends on the speed. Slower means less kinetic energy.') }
             ],
@@ -555,7 +555,7 @@
               { text: q('Vì động năng gấp bốn, phanh phải triệt tiêu hết', 'KE is four times bigger and the brakes must remove it all'), correct: true,
                 feedback: q('Đúng. Lực phanh gần như không đổi, nên muốn triệt tiêu động năng gấp bốn thì xe phải đi quãng đường dài gấp bốn.', 'Right. The braking force is about the same, so removing four times the kinetic energy takes about four times the distance.') },
               { text: q('Vì khi chạy nhanh, khối lượng của xe tăng gấp bốn lần', 'When it goes fast, the car\'s mass becomes four times bigger'),
-                feedback: q('Khối lượng của xe không đổi khi chạy nhanh. Động năng gấp bốn là do tốc độ được bình phương.', 'The car\'s mass does not change with speed. The kinetic energy is four times bigger because the speed is squared.') },
+                feedback: q('Khối lượng của xe không đổi khi chạy nhanh. Động năng gấp bốn là vì trong công thức có v bình phương.', 'The car\'s mass does not change with speed. The kinetic energy is four times bigger because the speed is squared.') },
               { text: q('Vì khi xe chạy nhanh, phanh yếu đi chỉ còn một phần tư', 'At high speed the brakes get weaker, down to a quarter'),
                 feedback: q('Phanh không yếu đi. Xe phải phanh lâu hơn vì có nhiều động năng hơn hẳn.', 'The brakes do not get weaker. The car brakes longer because it has much more kinetic energy.') }
             ],
@@ -568,7 +568,7 @@
               { text: q('Nước càng cao thì thế năng càng lớn', 'The higher the water, the more PE it has'), correct: true,
                 feedback: q('Đúng. Wt = 10·m·h, nên h lớn thì mỗi kg nước có nhiều thế năng hơn. Khi chảy xuống, thế năng thành động năng để quay tua bin.', 'Right. PE = 10·m·h, so a bigger h gives each kg of water more PE. Flowing down, it becomes kinetic energy that turns the turbines.') },
               { text: q('Nước ở trên cao thì lạnh hơn, chảy mạnh hơn', 'Water up high is colder, so it flows harder'),
-                feedback: q('Độ lạnh không phải lý do. Nước chảy mạnh vì thế năng ở trên cao chuyển hoá thành động năng.', 'Coldness is not the reason. The water rushes down because its PE turns into kinetic energy.') },
+                feedback: q('Nước lạnh hay không không liên quan. Nước chảy mạnh vì thế năng ở trên cao chuyển hoá thành động năng.', 'Coldness is not the reason. The water rushes down because its PE turns into kinetic energy.') },
               { text: q('Giữ nước đứng yên để nước có nhiều động năng', 'Keeping water still gives it more KE'),
                 feedback: q('Nước đứng yên thì động năng bằng 0. Thứ nước tích được khi ở trên cao là thế năng.', 'Still water has zero kinetic energy. What the water stores up high is potential energy.') }
             ],
@@ -595,7 +595,7 @@
               { text: q('50 000 J', '50 000 J'), correct: true,
                 feedback: q('Đúng. 36 km/h = 10 m/s, nên Wđ = ½ · 1000 · 10² = 50 000 J.', 'Right. 36 km/h = 10 m/s, so KE = ½ × 1000 × 10² = 50 000 J.') },
               { text: q('18 000 J', '18 000 J'),
-                feedback: q('Con lấy ½ · 1000 · 36: vừa chưa đổi đơn vị, vừa quên bình phương tốc độ.', 'You did ½ × 1000 × 36: the speed is not in m/s and it is not squared.') }
+                feedback: q('Con lấy ½ · 1000 · 36 là vừa chưa đổi đơn vị, vừa quên bình phương tốc độ.', 'You did ½ × 1000 × 36: the speed is not in m/s and it is not squared.') }
             ],
             explain: q('Trước khi tính Wđ = ½·m·v², đổi tốc độ ra m/s (chia km/h cho 3,6).', 'Before using KE = ½·m·v², change the speed into m/s (divide km/h by 3.6).') },
 
@@ -609,7 +609,7 @@
               { text: q('Trọng lượng người ngồi tăng dần lên', 'The rider\'s weight slowly grows'),
                 feedback: q('Trọng lượng của con không đổi khi ngồi xích đu. Xích đu dừng vì cơ năng chuyển dần thành nhiệt.', 'Your weight does not change on a swing. It stops because its mechanical energy slowly turns into heat.') }
             ],
-            explain: q('Trong thực tế luôn có ma sát và sức cản, nên cơ năng giảm dần. Muốn xích đu chạy mãi thì phải đẩy thêm năng lượng vào.', 'Real life always has friction and drag, so mechanical energy runs down. To keep a swing going, someone must add energy.') }
+            explain: q('Trong thực tế luôn có ma sát và sức cản, nên cơ năng giảm dần. Muốn xích đu đung đưa mãi thì phải đẩy thêm để bổ sung năng lượng.', 'Real life always has friction and drag, so mechanical energy runs down. To keep a swing going, someone must add energy.') }
         ],
         mission: q('Con làm cùng bố mẹ nhé. Đứng trên sàn, thả một quả bóng mềm từ độ cao ngang vai xuống sàn cứng. Nhờ bố mẹ dán băng dính đánh dấu lên tường chỗ thả và chỗ bóng nảy lên cao nhất. Bóng có nảy lại tới chỗ thả không? Con giải thích bằng cơ năng và nhiệt.',
           'Do this with a parent. Standing on the floor, drop a soft ball from shoulder height onto a hard floor. Ask your parent to mark on the wall, with tape, where you let go and the highest point of the bounce. Does the ball come back up to where you let go? Explain using mechanical energy and heat.')
@@ -626,7 +626,7 @@
             back: q('Cơ năng W = Wđ + Wt. Khi bỏ qua ma sát và sức cản, cơ năng không đổi.', 'Mechanical energy W = KE + PE. With no friction or air resistance, it stays the same.'),
             figure: { svg: picBall3, alt: q('Bóng rơi: thế năng thành động năng, tổng luôn 25 J.', 'Falling ball: PE becomes KE, the total stays 25 J.') } },
           { id: 'double-speed', front: q('Tốc độ gấp đôi thì động năng gấp mấy lần? Vì sao?', 'Twice the speed gives how many times the kinetic energy? Why?'),
-            back: q('Gấp bốn lần, vì tốc độ được bình phương: 2² = 4.', 'Four times, because the speed is squared: 2² = 4.') },
+            back: q('Gấp bốn lần, vì trong công thức có v², tức 2² = 4.', 'Four times, because the speed is squared: 2² = 4.') },
           { id: 'lowest', front: q('Ở điểm thấp nhất của con lắc, cơ năng có bằng 0 không?', 'At the lowest point of a pendulum, is the mechanical energy 0?'),
             back: q('Không. Ở đó thế năng bằng 0 nhưng động năng lớn nhất, nên cơ năng vẫn như lúc ở biên.', 'No. The PE is 0 there, but the KE is at its biggest, so W is the same as at the ends.') },
           { id: 'zero-level', front: q('Vì sao cùng một quyển sách lại có thể có thế năng 8 J hoặc 0 J?', 'Why can the same book have 8 J or 0 J of potential energy?'),

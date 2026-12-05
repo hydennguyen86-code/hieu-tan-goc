@@ -345,7 +345,7 @@
           { text: q('Không thấy, vì nước làm ánh sáng yếu đi nên đồng xu càng khuất.', 'No: water weakens the light, so the coin is even harder to see.') }
         ],
         answer: 1,
-        reveal: q('Đồng xu hiện ra. Ánh sáng từ đồng xu đi lên, tới mặt nước thì bị gãy khúc, ngả thấp xuống, vượt qua miệng bát và vào mắt con. Mắt tưởng ánh sáng đi thẳng, nên thấy đồng xu như được nâng lên. Tia sáng gãy khúc ở mặt nước như vậy gọi là **hiện tượng khúc xạ ánh sáng**.',
+        reveal: q('Đồng xu hiện ra. Ánh sáng từ đồng xu đi lên, tới mặt nước thì gãy khúc, ngả thấp xuống, vượt qua miệng bát rồi vào mắt con. Mắt tưởng ánh sáng đi thẳng, nên thấy đồng xu như nổi cao lên. Tia sáng gãy khúc ở mặt nước như vậy gọi là **hiện tượng khúc xạ ánh sáng**.',
           'The coin appears. Light from the coin travels up, bends at the water surface, tilts lower, clears the rim and enters your eye. Your eye assumes light travels straight, so the coin seems to be lifted up. A ray bending at the water surface like this is called **refraction of light**.')
       },
 
@@ -378,7 +378,7 @@
             { svg: picAir, alt: q('Đèn pin chiếu một tia sáng thẳng tới bức tường.', 'A torch shines a straight ray onto a wall.'),
               text: q('Trong không khí, ánh sáng đi theo đường thẳng. Con đã học điều này ở lớp 7.', 'In air, light travels in a straight line. You learned this in grade 7.') },
             { svg: picBend, alt: q('Đèn pin chiếu xiên xuống mặt nước. Tia sáng gãy khúc tại mặt nước; nét đứt xám chỉ đường tia sẽ đi nếu không gãy.', 'A torch shines at a slant onto water. The ray bends at the surface; a grey dashed line shows where it would go if it did not bend.'),
-              text: q('Chiếu xiên từ không khí vào nước, tia sáng bị **gãy khúc** ngay tại mặt nước, rồi lại đi thẳng trong nước.', 'Shining at a slant from air into water, the ray **bends** right at the surface, then goes straight again in the water.') },
+              text: q('Chiếu xiên từ không khí vào nước, tia sáng **gãy khúc** ngay tại mặt nước, rồi lại đi thẳng trong nước.', 'Shining at a slant from air into water, the ray **bends** right at the surface, then goes straight again in the water.') },
             { svg: picPerp, alt: q('Đèn pin chiếu thẳng đứng xuống nước. Tia sáng đi thẳng, không gãy: góc tới 0°, góc khúc xạ 0°.', 'A torch shines straight down into water. The ray goes straight on: angle of incidence 0°, angle of refraction 0°.'),
               text: q('Tia gãy khúc ở mặt phân cách gọi là **hiện tượng khúc xạ ánh sáng**. Chiếu vuông góc thì tia đi thẳng, không gãy.', 'A ray bending at the boundary is called **refraction of light**. Shine straight in, at right angles, and the ray does not bend.') }
           ] },
@@ -390,7 +390,7 @@
             { svg: picAngles, alt: q('Góc i giữa tia tới và pháp tuyến bằng 45°. Góc r giữa tia khúc xạ và pháp tuyến khoảng 32°.', 'Angle i between the incident ray and the normal is 45°. Angle r between the refracted ray and the normal is about 32°.'),
               text: q('**Góc tới** i nằm giữa tia tới và pháp tuyến. **Góc khúc xạ** r nằm giữa tia khúc xạ và pháp tuyến.', 'The **angle of incidence** i is between the incident ray and the normal. The **angle of refraction** r is between the refracted ray and the normal.') },
             { svg: picCompare, alt: q('Ba tia tới 20°, 45°, 70° cho ba tia khúc xạ khoảng 15°, 32°, 45°, đều gần pháp tuyến hơn tia tới.', 'Incident rays at 20°, 45° and 70° give refracted rays at about 15°, 32° and 45°, all closer to the normal.'),
-              text: q('Từ không khí vào nước, r luôn nhỏ hơn i: tia khúc xạ lệch lại gần pháp tuyến. i tăng thì r cũng tăng.', 'From air into water, r is always smaller than i: the refracted ray bends towards the normal. When i grows, r grows too.') },
+              text: q('Từ không khí vào nước, r luôn nhỏ hơn i, tia khúc xạ lệch gần pháp tuyến. i tăng thì r cũng tăng.', 'From air into water, r is always smaller than i: the refracted ray bends towards the normal. When i grows, r grows too.') },
             { svg: picReverse, alt: q('Tia sáng đi từ nước ra không khí với góc tới khoảng 32°, ló ra với góc khúc xạ 45°, lệch xa pháp tuyến.', 'A ray goes from water into air with an angle of incidence of about 32° and leaves at 45°, bending away from the normal.'),
               text: q('Cho ánh sáng đi ngược từ nước ra không khí, tia đi đúng đường cũ. Lúc này r lớn hơn i.', 'Send the light back from water into air and it follows the same path. Now r is bigger than i.') }
           ] },
@@ -402,14 +402,14 @@
             options: [
               { text: q('40°', '40°'), correct: true, feedback: q('Góc tới đo từ pháp tuyến, mà pháp tuyến vuông góc với mặt nước, nên i = 90° − 50° = 40°.', 'The angle of incidence is measured from the normal, which is at right angles to the surface: i = 90° − 50° = 40°.') },
               { text: q('50°', '50°'), feedback: q('50° là góc với mặt nước. Góc tới phải đo từ pháp tuyến (nét đứt dọc).', '50° is the angle with the surface. The angle of incidence is measured from the normal (the dashed upright line).') },
-              { text: q('≈ 29°', '≈ 29°'), feedback: q('Khoảng 29° là góc khúc xạ r trong nước. Câu hỏi hỏi góc tới i, ở phía không khí.', 'About 29° is the angle of refraction r in the water. The question asks for the angle of incidence i, on the air side.') }
+              { text: q('≈ 29°', '≈ 29°'), feedback: q('Khoảng 29° là góc khúc xạ r trong nước. Đề hỏi góc tới i ở phía không khí.', 'About 29° is the angle of refraction r in the water. The question asks for the angle of incidence i, on the air side.') }
             ],
             explain: q('Luôn tìm pháp tuyến trước, rồi mới đo góc tới và góc khúc xạ.', 'Always find the normal first, then measure the angles of incidence and refraction.') } },
           { type: 'chain', title: q('Vì sao tia sáng bị gãy?', 'Why does the ray bend?'), items: [
             { svg: picSpeed, alt: q('Ba thanh dài theo tỉ lệ: tốc độ ánh sáng trong không khí khoảng 300 000 km/s, trong nước khoảng 225 000 km/s, trong thuỷ tinh khoảng 200 000 km/s.', 'Three bars to scale: light travels at about 300,000 km/s in air, 225,000 km/s in water and 200,000 km/s in glass.'),
               text: q('Ánh sáng đi trong nước và thuỷ tinh chậm hơn trong không khí. Tốc độ thay đổi ngay ở mặt phân cách.', 'Light travels more slowly in water and glass than in air. The speed changes right at the boundary.') },
             { svg: picCart, alt: q('Xe đồ chơi lăn xiên từ sàn nhẵn vào thảm. Bánh bên trái chạm thảm trước, chậm lại, nên xe quay về phía pháp tuyến.', 'A toy cart rolls at a slant from a smooth floor onto a carpet. The left wheel reaches the carpet first and slows down, so the cart turns towards the normal.'),
-              text: q('Giống xe đồ chơi lăn xiên từ sàn nhẵn vào thảm: bánh chạm thảm trước bị chậm lại, nên xe đổi hướng.', 'Like a toy cart rolling at a slant from a smooth floor onto a carpet: the wheel that reaches the carpet first slows down, so the cart turns.') },
+              text: q('Giống xe đồ chơi lăn xiên từ sàn nhẵn vào thảm, bánh chạm thảm trước chậm lại nên xe đổi hướng.', 'Like a toy cart rolling at a slant from a smooth floor onto a carpet: the wheel that reaches the carpet first slows down, so the cart turns.') },
             { svg: picIndex, alt: q('Công thức n = c / v. Không khí n khoảng 1, nước khoảng 1,33, thuỷ tinh khoảng 1,5.', 'The formula n = c / v. Air n is about 1, water about 1.33, glass about 1.5.'),
               text: q('**Chiết suất** n = c/v cho biết ánh sáng chậm đi mấy lần. n càng lớn, tia càng lệch gần pháp tuyến.', 'The **refractive index** n = c/v tells how many times slower light goes. The bigger n, the more the ray bends towards the normal.') },
             { svg: picRatio, alt: q('Bảng: góc tới 20°, 45°, 70° cho góc khúc xạ 14,9°, 32,1°, 45,0°; sin i / sin r đều bằng 1,33.', 'Table: angles of incidence 20°, 45°, 70° give angles of refraction 14.9°, 32.1°, 45.0°; sin i / sin r is 1.33 every time.'),
@@ -452,7 +452,7 @@
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picBend, alt: q('Tia sáng gãy khúc tại mặt nước.', 'A ray bends at the water surface.'),
-            text: q('Đi xiên qua mặt phân cách, tia sáng bị gãy: đó là khúc xạ.', 'Crossing a boundary at a slant, a ray bends: that is refraction.') },
+            text: q('Đi xiên qua mặt phân cách, tia sáng bị gãy, đó là khúc xạ.', 'Crossing a boundary at a slant, a ray bends: that is refraction.') },
           { svg: picAngles, alt: q('Góc i và góc r đo từ pháp tuyến.', 'Angles i and r are measured from the normal.'),
             text: q('Góc tới i và góc khúc xạ r đều đo từ pháp tuyến.', 'Both i and r are measured from the normal.') },
           { svg: picCompare, alt: q('Ba tia từ không khí vào nước, tia khúc xạ gần pháp tuyến hơn.', 'Three rays from air into water; the refracted rays are closer to the normal.'),
@@ -467,7 +467,7 @@
         links: [
           { lesson: 'p7-reflection', note: q('Pháp tuyến và cách đo góc giống hệt bài phản xạ. Khác ở chỗ phản xạ thì góc phản xạ bằng góc tới, còn khúc xạ thì r khác i (trừ khi i = 0°).',
             'The normal and the way we measure angles are exactly as in the reflection lesson. The difference: in reflection the two angles are equal, in refraction r differs from i (unless i = 0°).') },
-          { lesson: 'p7-light-shadow', note: q('Ánh sáng đi thẳng trong một môi trường đồng tính, như ở bài tia sáng và vùng tối. Nó chỉ gãy khi đi xiên qua mặt phân cách.',
+          { lesson: 'p7-light-shadow', note: q('Ánh sáng đi thẳng trong một môi trường đồng tính, như ở bài tia sáng và vùng tối. Tia sáng chỉ gãy khi đi xiên qua mặt phân cách.',
             'Light travels straight inside one uniform material, as in the lesson on rays and shadows. It only bends when it crosses a boundary at a slant.') }
         ]
       },
@@ -504,9 +504,9 @@
             prompt: q('Góc tới vẫn là 45°, nhưng con đổi nước (n = 1,33) thành thuỷ tinh (n = 1,5). Góc khúc xạ thay đổi thế nào?', 'The angle of incidence stays at 45°, but you swap the water (n = 1.33) for glass (n = 1.5). How does the angle of refraction change?'),
             options: [
               { text: q('Nhỏ hơn: khoảng 28° thay vì 32°', 'Smaller: about 28° instead of 32°'), correct: true,
-                feedback: q('Thuỷ tinh có chiết suất lớn hơn, ánh sáng chậm hơn nhiều hơn, nên tia lệch gần pháp tuyến hơn: sin r = 0,707 : 1,5 ≈ 0,47, r ≈ 28°.', 'Glass has a bigger index and slows light more, so the ray bends closer to the normal: sin r = 0.707 / 1.5 ≈ 0.47, r ≈ 28°.') },
+                feedback: q('Thuỷ tinh có chiết suất lớn hơn, ánh sáng đi chậm hơn nữa, nên tia lệch gần pháp tuyến hơn: sin r = 0,707 : 1,5 ≈ 0,47, r ≈ 28°.', 'Glass has a bigger index and slows light more, so the ray bends closer to the normal: sin r = 0.707 / 1.5 ≈ 0.47, r ≈ 28°.') },
               { text: q('Lớn hơn, vì thuỷ tinh đặc hơn nên đẩy tia ra xa', 'Bigger, because glass is denser and pushes the ray away'),
-                feedback: q('Chiết suất lớn hơn làm tia lệch **lại gần** pháp tuyến, không phải ra xa. Thử ở bàn tia sáng: đổi sang thuỷ tinh, r giảm.', 'A bigger index bends the ray **towards** the normal, not away. Try it on the ray table: switch to glass and r goes down.') },
+                feedback: q('Chiết suất lớn hơn làm tia lệch **lại gần** pháp tuyến, không phải ra xa. Con thử ở bàn tia sáng, đổi sang thuỷ tinh sẽ thấy r giảm.', 'A bigger index bends the ray **towards** the normal, not away. Try it on the ray table: switch to glass and r goes down.') },
               { text: q('Không đổi, vì góc tới vẫn là 45°', 'No change, because i is still 45°'),
                 feedback: q('Góc khúc xạ phụ thuộc cả góc tới lẫn chiết suất. Đổi môi trường là đổi n, nên r đổi.', 'The angle of refraction depends on both i and the index. A new material means a new n, so r changes.') }
             ],
@@ -517,8 +517,8 @@
               'Light travels through a kind of glass at about 200,000 km/s. In a vacuum its speed is c = 300,000 km/s. What is the refractive index of this glass?'),
             answer: 1.5, tolerance: 0.01,
             commonErrors: [
-              { value: 0.67, feedback: q('0,67 là v : c, chia ngược. Chiết suất n = c : v, luôn lớn hơn 1 vì ánh sáng trong môi trường chậm hơn trong chân không.', '0.67 is v / c, upside down. n = c / v, always more than 1, because light is slower in a material than in a vacuum.') },
-              { value: 100000, feedback: q('100 000 là hiệu hai tốc độ. Chiết suất là thương: c chia cho v.', '100,000 is the difference of the two speeds. The index is a quotient: c divided by v.') }
+              { value: 0.67, feedback: q('0,67 là v : c, con chia ngược rồi. Chiết suất n = c : v, luôn lớn hơn 1 vì ánh sáng trong môi trường đi chậm hơn trong chân không.', '0.67 is v / c, upside down. n = c / v, always more than 1, because light is slower in a material than in a vacuum.') },
+              { value: 100000, feedback: q('100 000 là hiệu hai tốc độ. Chiết suất phải là thương của c chia cho v.', '100,000 is the difference of the two speeds. The index is a quotient: c divided by v.') }
             ],
             wrongFeedback: q('Dùng n = c : v với c = 300 000 km/s và v = 200 000 km/s.', 'Use n = c / v with c = 300,000 km/s and v = 200,000 km/s.'),
             explain: q('n = c : v = 300 000 : 200 000 = 1,5. Ánh sáng trong thuỷ tinh này chậm hơn trong chân không 1,5 lần.', 'n = c / v = 300,000 / 200,000 = 1.5. Light in this glass is 1.5 times slower than in a vacuum.') },
@@ -531,12 +531,12 @@
               { id: 'none', label: q('Không gãy', 'No bending') }
             ],
             items: [
-              { text: q('Từ không khí vào nước, i = 40°', 'Air into water, i = 40°'), bucket: 'toward', feedback: q('Vào môi trường ánh sáng đi chậm hơn thì lệch gần pháp tuyến: r ≈ 29°.', 'Into a slower material, the ray bends towards the normal: r ≈ 29°.') },
-              { text: q('Từ không khí vào thuỷ tinh, i = 60°', 'Air into glass, i = 60°'), bucket: 'toward', feedback: q('Thuỷ tinh có n = 1,5 lớn hơn của không khí: r ≈ 35°.', 'Glass has n = 1.5, more than air: r ≈ 35°.') },
-              { text: q('Từ nước ra không khí, i = 30°', 'Water into air, i = 30°'), bucket: 'away', feedback: q('Ra môi trường ánh sáng đi nhanh hơn thì lệch xa pháp tuyến: r ≈ 42°.', 'Into a faster material, the ray bends away from the normal: r ≈ 42°.') },
-              { text: q('Từ thuỷ tinh ra không khí, i = 20°', 'Glass into air, i = 20°'), bucket: 'away', feedback: q('Ra không khí thì r > i: r ≈ 31°.', 'Out into air, r > i: r ≈ 31°.') },
+              { text: q('Từ không khí vào nước, i = 40°', 'Air into water, i = 40°'), bucket: 'toward', feedback: q('Vào môi trường ánh sáng đi chậm hơn thì tia lệch gần pháp tuyến, r ≈ 29°.', 'Into a slower material, the ray bends towards the normal: r ≈ 29°.') },
+              { text: q('Từ không khí vào thuỷ tinh, i = 60°', 'Air into glass, i = 60°'), bucket: 'toward', feedback: q('Thuỷ tinh có chiết suất n = 1,5 lớn hơn không khí nên r ≈ 35°.', 'Glass has n = 1.5, more than air: r ≈ 35°.') },
+              { text: q('Từ nước ra không khí, i = 30°', 'Water into air, i = 30°'), bucket: 'away', feedback: q('Ra môi trường ánh sáng đi nhanh hơn thì tia lệch xa pháp tuyến, r ≈ 42°.', 'Into a faster material, the ray bends away from the normal: r ≈ 42°.') },
+              { text: q('Từ thuỷ tinh ra không khí, i = 20°', 'Glass into air, i = 20°'), bucket: 'away', feedback: q('Ra không khí thì r > i, tính được r ≈ 31°.', 'Out into air, r > i: r ≈ 31°.') },
               { text: q('Từ không khí vào nước, i = 0°', 'Air into water, i = 0°'), bucket: 'none', feedback: q('Chiếu vuông góc thì r = 0°, tia đi thẳng.', 'Straight in, r = 0°: the ray goes straight on.') },
-              { text: q('Từ nước vào thuỷ tinh, i = 40°', 'Water into glass, i = 40°'), bucket: 'toward', feedback: q('Thuỷ tinh (1,5) có chiết suất lớn hơn nước (1,33), nên tia vẫn lệch gần pháp tuyến: r ≈ 35°.', 'Glass (1.5) has a bigger index than water (1.33), so the ray still bends towards the normal: r ≈ 35°.') }
+              { text: q('Từ nước vào thuỷ tinh, i = 40°', 'Water into glass, i = 40°'), bucket: 'toward', feedback: q('Thuỷ tinh (1,5) có chiết suất lớn hơn nước (1,33), nên tia vẫn lệch gần pháp tuyến, r ≈ 35°.', 'Glass (1.5) has a bigger index than water (1.33), so the ray still bends towards the normal: r ≈ 35°.') }
             ],
             explain: q('Đi vào môi trường có chiết suất lớn hơn thì r < i; vào môi trường có chiết suất nhỏ hơn thì r > i; i = 0° thì không gãy.', 'Into a material with a bigger index, r < i; into a smaller index, r > i; at i = 0° there is no bending.') },
 
@@ -547,23 +547,23 @@
                 feedback: q('Tốc độ đổi ở mặt phân cách. Phần chùm sáng vào nước trước bị chậm lại trước, nên cả chùm đổi hướng, như xe đồ chơi lăn vào thảm.', 'The speed changes at the boundary. The side of the beam that enters first slows first, so the whole beam turns, like the toy cart on the carpet.') },
               { text: q('Vì nước nặng hơn không khí nên kéo tia sáng chúi xuống', 'Because water is heavier than air and pulls the ray down'),
                 feedback: q('Nếu nước kéo tia xuống thì tia đi từ nước ra không khí cũng phải chúi xuống. Thực tế tia đó lại lệch xa pháp tuyến, đi theo đúng đường cũ.', 'If water pulled rays down, a ray leaving water would also dip. In fact it bends away from the normal, back along the old path.') },
-              { text: q('Vì mặt nước hút tia sáng về phía nó như nam châm', 'Because the water surface attracts the ray like a magnet'),
+              { text: q('Vì mặt nước hút tia sáng lại gần như nam châm', 'Because the water surface attracts the ray like a magnet'),
                 feedback: q('Nếu mặt nước hút tia thì tia phải lệch về phía mặt nước, tức xa pháp tuyến. Thực tế từ không khí vào nước, tia lệch lại gần pháp tuyến.', 'If the surface attracted the ray, it would bend towards the surface, away from the normal. In fact from air into water it bends towards the normal.') }
             ],
-            explain: q('Ánh sáng bị khúc xạ vì tốc độ của nó thay đổi khi đi từ môi trường này sang môi trường khác.', 'Light refracts because its speed changes as it passes from one material into another.') },
+            explain: q('Ánh sáng bị khúc xạ vì tốc độ ánh sáng thay đổi khi đi từ môi trường này sang môi trường khác.', 'Light refracts because its speed changes as it passes from one material into another.') },
 
           { id: 'p-reverse', type: 'mcq', kind: 'what-if',
             prompt: q('Từ không khí vào nước, tia tới 45° cho tia khúc xạ khoảng 32°. Nếu chiếu ngược từ trong nước, góc tới 32°, thì tia ló ra không khí thế nào?',
               'From air into water, an incident ray at 45° gives a refracted ray at about 32°. If light goes the other way, from the water at 32°, how does it leave into air?'),
             options: [
               { text: q('Đi đúng đường tia tới cũ, r ≈ 45°', 'Back along the old incident ray, r ≈ 45°'), correct: true,
-                feedback: q('Đường đi của ánh sáng đảo chiều được: đi ngược lại thì tia theo đúng đường cũ. Ở bàn tia sáng, chiều từ dưới ra cho r > i.', 'Light paths can be reversed: going back, the ray follows the same path. On the ray table, from below gave r > i.') },
+                feedback: q('Đường đi của ánh sáng đảo chiều được, đi ngược lại thì tia theo đúng đường cũ. Ở bàn tia sáng, chiều từ dưới ra cho r > i.', 'Light paths can be reversed: going back, the ray follows the same path. On the ray table, from below gave r > i.') },
               { text: q('Vẫn lệch gần pháp tuyến, r ≈ 24°', 'Still towards the normal, r ≈ 24°'),
                 feedback: q('Lệch gần pháp tuyến chỉ xảy ra khi đi vào môi trường có chiết suất lớn hơn. Ra không khí thì ngược lại.', 'Bending towards the normal only happens going into a bigger index. Out into air it is the other way.') },
               { text: q('Không gãy nữa, vẫn đi tiếp với r = 32°', 'No bending this time, still at r = 32°'),
                 feedback: q('Tia vẫn đi xiên qua mặt phân cách nên vẫn bị khúc xạ. Chỉ khi i = 0° thì tia mới không gãy.', 'The ray still crosses the boundary at a slant, so it still refracts. Only at i = 0° is there no bending.') }
             ],
-            explain: q('Khi đổi chiều, ánh sáng đi đúng đường cũ: từ nước ra không khí thì r > i.', 'Reversed, light retraces its path: from water into air, r > i.') }
+            explain: q('Khi đổi chiều, ánh sáng đi đúng đường cũ, nên từ nước ra không khí thì r > i.', 'Reversed, light retraces its path: from water into air, r > i.') }
         ]
       },
 
@@ -592,7 +592,7 @@
               { text: q('Đúng chỗ con nhìn thấy viên sỏi, vì mắt không lừa', 'Exactly where you see it, because eyes do not lie'),
                 feedback: q('Mắt lần ngược theo đường thẳng, nhưng ánh sáng đã gãy ở mặt nước. Chỗ con thấy là ảnh, cao hơn viên sỏi thật.', 'The eye traces back in a straight line, but the light bent at the surface. What you see is the image, higher than the real pebble.') },
               { text: q('Cao hơn chỗ con thấy, vì nước đẩy viên sỏi nổi lên', 'Higher than where you see it, because water lifts the pebble'),
-                feedback: q('Viên sỏi vẫn nằm ở đáy. Chính ảnh của nó mới trông cao lên, nên que phải đi thấp hơn chứ không cao hơn.', 'The pebble is still on the bottom. Only its image looks raised, so the stick must go lower, not higher.') }
+                feedback: q('Viên sỏi vẫn nằm ở đáy. Chỉ có ảnh của viên sỏi mới trông cao lên, nên que phải chọc thấp hơn chứ không cao hơn.', 'The pebble is still on the bottom. Only its image looks raised, so the stick must go lower, not higher.') }
             ],
             explain: q('Vật trong nước trông cao hơn chỗ thật, nên phải nhắm thấp hơn chỗ mình nhìn thấy.', 'Things under water look higher than they are, so aim lower than where you see them.') },
 
@@ -602,7 +602,7 @@
               { text: q('Ánh sáng từ chân gãy ở mặt nước nên chân trông nâng lên', 'Light from the legs bends at the surface, so they look raised'), correct: true,
                 feedback: q('Mỗi điểm của chân trong nước đều trông cao lên, bàn chân ở sâu nhất trông nâng lên nhiều nhất, nên cả chân trông ngắn lại.', 'Every point of the legs under water looks raised, the deepest (the feet) most of all, so the legs look shorter.') },
               { text: q('Nước lạnh làm chân co lại thật, lên bờ mới dài ra', 'Cold water really shrinks your legs until you get out'),
-                feedback: q('Chân không co lại, giống cái đũa rút khỏi nước vẫn thẳng. Chỉ có hình mắt nhìn thấy là bị thay đổi.', 'Your legs do not shrink, just as a chopstick out of the water is still straight. Only what the eye sees changes.') },
+                feedback: q('Chân không co lại, giống cái đũa rút khỏi nước vẫn thẳng. Chỉ có hình ảnh mắt nhìn thấy bị thay đổi.', 'Your legs do not shrink, just as a chopstick out of the water is still straight. Only what the eye sees changes.') },
               { text: q('Mặt nước phản xạ như gương nên con chỉ thấy ảnh của chân', 'The surface reflects like a mirror, so you see a reflection'),
                 feedback: q('Ánh sáng từ chân đi **xuyên qua** mặt nước lên mắt con, đó là khúc xạ. Ảnh phản xạ trên mặt nước thì nằm ở phía trên, không phải chân con.', 'Light from your legs goes **through** the surface up to your eyes: that is refraction. A reflection in the surface would show what is above the water, not your legs.') }
             ],
@@ -625,7 +625,7 @@
           { id: 'straight-in', front: q('Chiếu ánh sáng vuông góc với mặt nước thì tia có bị gãy không? Vì sao?', 'If light hits the water at right angles, does it bend? Why?'),
             back: q('Không. Góc tới 0° thì góc khúc xạ cũng 0°, tia đi thẳng.', 'No. With i = 0°, r = 0° too: the ray goes straight on.') },
           { id: 'index', front: q('Chiết suất của nước khoảng 1,33 nghĩa là gì?', 'What does a refractive index of about 1.33 for water mean?'),
-            back: q('n = c/v: ánh sáng trong nước chậm hơn trong chân không khoảng 1,33 lần, chỉ còn khoảng 225 000 km/s.', 'n = c/v: light in water is about 1.33 times slower than in a vacuum, only about 225,000 km/s.') },
+            back: q('Vì n = c/v nên ánh sáng trong nước chậm hơn trong chân không khoảng 1,33 lần, chỉ còn khoảng 225 000 km/s.', 'n = c/v: light in water is about 1.33 times slower than in a vacuum, only about 225,000 km/s.') },
           { id: 'law', front: q('Phát biểu định luật khúc xạ ánh sáng.', 'State the law of refraction.'),
             back: q('Tia khúc xạ nằm trong mặt phẳng tới, ở bên kia pháp tuyến so với tia tới. Với hai môi trường nhất định, sin i / sin r luôn không đổi.', 'The refracted ray lies in the plane of incidence, on the other side of the normal from the incident ray. For two given materials, sin i / sin r is always the same.'),
             figure: { svg: picLaw, alt: q('Tia tới, pháp tuyến, tia khúc xạ và công thức sin i / sin r = n.', 'Incident ray, normal, refracted ray and the formula sin i / sin r = n.') } },

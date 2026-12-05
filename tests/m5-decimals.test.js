@@ -661,7 +661,7 @@ test('the place-value table of 2,45 has the digits 2, 4, 5 and the reading is "h
   assert.equal(count(names.svg, CELL_ON), 1, '1 cell = 0,01');
   assert.equal(count(names.svg, ZTHOU), 1, '1 slice = 0,001');
   assert.equal(count(ladder.svg, /class="head"/g), 5, 'the heads of the five places');
-  assert.equal(reading.alt.vi, 'Số 2,45 đọc là: hai, phẩy, bốn mươi lăm.'.replace('Số 2,45', '2,45').replace(/^/, ''));
+  assert.equal(reading.alt.vi, '2,45 đọc là hai phẩy bốn mươi lăm.');
   assert.equal(m.readVi('2,45'), 'hai phẩy bốn mươi lăm');
   assert.equal(m.readEn('2.45'), 'two point four five');
 });

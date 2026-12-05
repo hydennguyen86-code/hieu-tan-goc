@@ -383,7 +383,7 @@
         figure: { svg: figHook, alt: { vi: 'Chuồng có 36 cái đầu xếp 6 hàng, mỗi hàng 6. Bên cạnh là một con gà và một con chó, dưới mỗi con có dấu hỏi, và phương trình x + y = 36.', en: 'A pen with 36 heads in 6 rows of 6. Beside it a hen and a dog, each with a question mark, and the equation x + y = 36.' } },
         prompt: { vi: 'Chỉ biết 36 cái đầu, con có tìm được số gà và số chó không?', en: 'Knowing only the 36 heads, can you find how many hens and how many dogs?' },
         options: [
-          { text: { vi: 'Được: 18 gà và 18 chó, chia đôi là ra', en: 'Yes: 18 hens and 18 dogs, just split it in half' } },
+          { text: { vi: 'Được, 18 gà và 18 chó, chia đôi là ra', en: 'Yes: 18 hens and 18 dogs, just split it in half' } },
           { text: { vi: 'Chưa được, vì có rất nhiều cách đúng', en: 'Not yet: many different answers fit' } },
           { text: { vi: 'Không bao giờ tìm được, kể cả khi đếm thêm', en: 'Never, even if you count something else' } }
         ],
@@ -393,10 +393,10 @@
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Mỗi phương trình ax + by = c được vẽ thành một đường thẳng, đúng theo phương trình. Con bấm +/− để đổi a, b, c của từng phương trình rồi xem hai đường gặp nhau ở đâu. Chế độ Giải từng bước cho con nhân và cộng hai phương trình để khử bớt một ẩn.', en: 'Each equation ax + by = c is drawn as a straight line, exactly from the equation. Press +/− to change a, b, c of each equation and watch where the two lines meet. In Step by step mode you multiply and add the equations to get rid of one unknown.' },
+        intro: { vi: 'Mỗi phương trình ax + by = c vẽ thành một đường thẳng đúng theo phương trình đó. Con bấm +/− để đổi a, b, c của từng phương trình rồi xem hai đường gặp nhau ở đâu. Ở chế độ Giải từng bước, con nhân và cộng hai phương trình để khử bớt một ẩn.', en: 'Each equation ax + by = c is drawn as a straight line, exactly from the equation. Press +/− to change a, b, c of each equation and watch where the two lines meet. In Step by step mode you multiply and add the equations to get rid of one unknown.' },
         widget: 'm9-linear-systems/line-lab',
         tasks: [
-          { id: 'cross', auto: true, text: { vi: 'Đọc toạ độ giao điểm của hệ ban đầu trên lưới. Sau đó đổi c của một phương trình: giao điểm chạy đi đâu?', en: 'Read the crossing point of the first system on the grid. Then change c of one equation: where does the point go?' } },
+          { id: 'cross', auto: true, text: { vi: 'Con đọc toạ độ giao điểm của hệ ban đầu trên lưới. Sau đó đổi c của một phương trình xem giao điểm chạy đi đâu.', en: 'Read the crossing point of the first system on the grid. Then change c of one equation: where does the point go?' } },
           { id: 'parallel', auto: true, text: { vi: 'Đổi hệ số sao cho hai đường không bao giờ gặp nhau. Hệ còn nghiệm không?', en: 'Change the coefficients so the two lines never meet. Does the system still have a solution?' } },
           { id: 'same', auto: true, text: { vi: 'Làm cho hai phương trình vẽ ra cùng một đường thẳng, ví dụ x + y = 4 và 2x + 2y = 8.', en: 'Make the two equations draw the same line, for example x + y = 4 and 2x + 2y = 8.' } },
           { id: 'steps', auto: true, text: { vi: 'Ở chế độ Giải từng bước, chọn số nhân để một ẩn mất đi, rồi giải xong cả x và y.', en: 'In Step by step mode, choose multipliers so one unknown disappears, then find both x and y.' } }
@@ -419,7 +419,7 @@
           { type: 'chain', title: { vi: 'Hai phương trình: tìm nghiệm chung', en: 'Two equations: find the common solution' }, items: [
             { svg: fig2Cross, alt: { vi: 'Đường xanh x + y = 4 và đường cam x − y = 2 cắt nhau tại điểm đỏ (3; 1); hai đường nét đứt đi từ điểm đó xuống trục x và sang trục y.', en: 'The blue line x + y = 4 and the orange line x − y = 2 cross at the red point (3, 1); dashed lines run from it to the x-axis and the y-axis.' },
               text: { vi: 'Vẽ thêm đường x − y = 2. Hai đường cắt nhau tại đúng một điểm, đọc được là (3; 1).', en: 'Draw the line x − y = 2 as well. The two lines cross at exactly one point, which reads (3, 1).' } },
-            { svg: fig2Check, alt: { vi: 'Thế x = 3, y = 1: 3 + 1 = 4 đúng, 3 − 1 = 2 đúng.', en: 'Put x = 3, y = 1: 3 + 1 = 4 is true, 3 − 1 = 2 is true.' },
+            { svg: fig2Check, alt: { vi: 'Thế x = 3, y = 1 vào thấy 3 + 1 = 4 đúng và 3 − 1 = 2 cũng đúng.', en: 'Put x = 3, y = 1: 3 + 1 = 4 is true, 3 − 1 = 2 is true.' },
               text: { vi: 'Thế x = 3, y = 1 vào cả hai phương trình, cả hai đều đúng. Vậy (3; 1) là nghiệm của hệ.', en: 'Put x = 3, y = 1 into both equations: both are true. So (3, 1) is the solution of the system.' } },
             { svg: fig2Cases, alt: { vi: 'Ba lưới nhỏ: hai đường cắt nhau tại một điểm (1 nghiệm); hai đường song song (vô nghiệm); hai đường trùng nhau (vô số nghiệm).', en: 'Three small grids: two lines crossing at one point (1 solution); two parallel lines (no solution); two lines on top of each other (infinitely many).' },
               text: { vi: 'Hai đường cắt nhau thì hệ có một nghiệm, song song thì vô nghiệm, trùng nhau thì vô số nghiệm.', en: 'Crossing lines give one solution, parallel lines give none, and the same line gives infinitely many.' } }
@@ -428,7 +428,7 @@
             prompt: { vi: 'Hệ gồm x + y = 3 và 2x + 2y = 8 có bao nhiêu nghiệm?', en: 'How many solutions does the system x + y = 3 and 2x + 2y = 8 have?' },
             options: [
               { text: { vi: 'Vô nghiệm', en: 'No solution' }, correct: true, feedback: { vi: 'Đúng rồi. Chia 2x + 2y = 8 cho 2 được x + y = 4. Tổng x + y không thể vừa bằng 3 vừa bằng 4, nên hai đường song song.', en: 'Right. Dividing 2x + 2y = 8 by 2 gives x + y = 4. The sum x + y cannot be 3 and 4 at once, so the lines are parallel.' } },
-              { text: { vi: 'Đúng một nghiệm', en: 'Exactly one' }, feedback: { vi: 'Hệ nào cũng có đúng một nghiệm là ngộ nhận. Chia phương trình sau cho 2 được x + y = 4, mâu thuẫn với x + y = 3.', en: 'Not every system has exactly one solution. Divide the second equation by 2: x + y = 4, which clashes with x + y = 3.' } },
+              { text: { vi: 'Đúng một nghiệm', en: 'Exactly one' }, feedback: { vi: 'Không phải hệ nào cũng có đúng một nghiệm. Chia phương trình sau cho 2 được x + y = 4, mâu thuẫn với x + y = 3.', en: 'Not every system has exactly one solution. Divide the second equation by 2: x + y = 4, which clashes with x + y = 3.' } },
               { text: { vi: 'Vô số nghiệm', en: 'Infinitely many' }, feedback: { vi: 'Vế trái gấp đôi nhưng vế phải 8 không gấp đôi 3. Muốn trùng nhau thì phải là 2x + 2y = 6.', en: 'The left side is doubled, but 8 is not double 3. For the same line it would have to be 2x + 2y = 6.' } },
               { text: { vi: 'Hai nghiệm', en: 'Two solutions' }, feedback: { vi: 'Hai đường thẳng phân biệt gặp nhau nhiều nhất tại một điểm, nên hệ không thể có đúng hai nghiệm.', en: 'Two different straight lines meet at one point at most, so a system cannot have exactly two solutions.' } }
             ],
@@ -437,7 +437,7 @@
             { svg: figBal1, alt: { vi: 'Hai cái cân thăng bằng. Cân trái: một túi y bằng hai hộp x (y = 2x). Cân phải: một hộp x và một túi y bằng 9 quả cân nhỏ (x + y = 9).', en: 'Two level balances. Left: one bag y balances two boxes x (y = 2x). Right: one box x and one bag y balance 9 small weights (x + y = 9).' },
               text: { vi: 'Hệ y = 2x và x + y = 9. Cân thứ nhất cho biết túi y nặng bằng hai hộp x.', en: 'The system y = 2x and x + y = 9. The first balance says bag y weighs as much as two boxes x.' } },
             { svg: figBal2, alt: { vi: 'Cân thăng bằng: ba hộp x (hai hộp viền cam thay cho túi y) bằng 9 quả cân nhỏ. Bên cạnh: 3x = 9, x = 3.', en: 'A level balance: three boxes x (two with orange edges in place of bag y) balance 9 small weights. Beside it: 3x = 9, x = 3.' },
-              text: { vi: 'Thế túi y bằng hai hộp x ở cân thứ hai: ba hộp x nặng bằng 9, nên x = 3.', en: 'Swap bag y for two boxes x on the second balance: three boxes x weigh 9, so x = 3.' } },
+              text: { vi: 'Thế túi y bằng hai hộp x ở cân thứ hai thì ba hộp x nặng bằng 9, nên x = 3.', en: 'Swap bag y for two boxes x on the second balance: three boxes x weigh 9, so x = 3.' } },
             { svg: figBal3, alt: { vi: 'Cân thăng bằng: 3 quả cân xanh và 6 quả cân cam bằng 9 quả cân. Bên cạnh: y = 2 · 3 = 6, nghiệm (3; 6).', en: 'A level balance: 3 blue and 6 orange weights balance 9 weights. Beside it: y = 2 · 3 = 6, solution (3, 6).' },
               text: { vi: 'Đừng dừng ở x. Thế x = 3 vào y = 2x được y = 6. Nghiệm của hệ là (3; 6).', en: 'Do not stop at x. Put x = 3 into y = 2x to get y = 6. The solution is (3, 6).' } },
             { svg: figBracket, alt: { vi: 'Từ x − y = 1 rút x = y + 1, thế vào 2x + 3y = 12 được 2(y + 1) + 3y = 12. 2y + 2 đúng, 2y + 1 sai. Kết quả 5y = 10, y = 2, x = 3.', en: 'From x − y = 1, x = y + 1; put into 2x + 3y = 12: 2(y + 1) + 3y = 12. 2y + 2 is right, 2y + 1 is wrong. Result 5y = 10, y = 2, x = 3.' },
@@ -450,7 +450,7 @@
             { svg: figAddLine, alt: { vi: 'Lưới với hai đường x + y = 4, x − y = 2 và đường tím nét đứt thẳng đứng x = 3 đi qua giao điểm (3; 1).', en: 'A grid with the lines x + y = 4, x − y = 2 and a dashed purple vertical line x = 3 through the crossing point (3, 1).' },
               text: { vi: 'Phương trình mới x = 3 là một đường thẳng đứng đi qua đúng giao điểm cũ, nên không làm mất nghiệm.', en: 'The new equation x = 3 is a vertical line through the same crossing point, so no solution is lost.' } },
             { svg: figNoCancel, alt: { vi: '2x + 3y = 13 cộng x + 2y = 8 được 3x + 5y = 21, bị gạch đỏ: vẫn còn hai ẩn.', en: '2x + 3y = 13 plus x + 2y = 8 gives 3x + 5y = 21, crossed out in red: still two unknowns.' },
-              text: { vi: 'Hệ số chưa đối nhau mà cộng ngay thì vô ích: 3x + 5y = 21 vẫn còn hai ẩn.', en: 'Adding before the coefficients are opposite is useless: 3x + 5y = 21 still has two unknowns.' } },
+              text: { vi: 'Hệ số chưa đối nhau mà cộng ngay thì chưa khử được ẩn nào, 3x + 5y = 21 vẫn còn hai ẩn.', en: 'Adding before the coefficients are opposite is useless: 3x + 5y = 21 still has two unknowns.' } },
             { svg: figTimes, alt: { vi: 'Nhân x + 2y = 8 với −2 được −2x − 4y = −16; 2x và −2x khoanh tím; cộng với 2x + 3y = 13 được −y = −3, y = 3.', en: 'Multiply x + 2y = 8 by −2: −2x − 4y = −16; 2x and −2x circled in purple; adding 2x + 3y = 13 gives −y = −3, y = 3.' },
               text: { vi: 'Nhân phương trình (2) với −2 để có −2x, đối với 2x. Cộng lại được −y = −3, nên y = 3.', en: 'Multiply equation (2) by −2 to get −2x, the opposite of 2x. Adding gives −y = −3, so y = 3.' } },
             { svg: figBack, alt: { vi: 'Thế y = 3 vào x + 2y = 8: x = 8 − 6 = 2. Nghiệm (2; 3).', en: 'Put y = 3 into x + 2y = 8: x = 8 − 6 = 2. Solution (2, 3).' },
@@ -462,7 +462,7 @@
               { text: { vi: '4x = 16', en: '4x = 16' }, correct: true, feedback: { vi: 'Chính xác. 2y và −2y đối nhau nên y mất. Từ 4x = 16 được x = 4, rồi 4 − 2y = 4 cho y = 0.', en: 'Right. 2y and −2y are opposite, so y goes. 4x = 16 gives x = 4, then 4 − 2y = 4 gives y = 0.' } },
               { text: { vi: '4x + 4y = 16', en: '4x + 4y = 16' }, feedback: { vi: 'Con cộng 2y với 2y, quên dấu trừ của −2y. Thật ra 2y + (−2y) = 0.', en: 'You added 2y and 2y and lost the minus sign of −2y. In fact 2y + (−2y) = 0.' } },
               { text: { vi: '2x + 4y = 8', en: '2x + 4y = 8' }, feedback: { vi: 'Đó là phép trừ (1) − (2), không phải phép cộng. Trừ thì y không mất mà còn 4y.', en: 'That is (1) − (2), a subtraction, not an addition. Subtracting keeps 4y instead of removing y.' } },
-              { text: { vi: '4x = 8', en: '4x = 8' }, feedback: { vi: 'Vế phải cũng phải cộng: 12 + 4 = 16, không phải 12 − 4.', en: 'Add the right sides too: 12 + 4 = 16, not 12 − 4.' } }
+              { text: { vi: '4x = 8', en: '4x = 8' }, feedback: { vi: 'Vế phải cũng phải cộng lại, tức 12 + 4 = 16, không phải 12 − 4.', en: 'Add the right sides too: 12 + 4 = 16, not 12 − 4.' } }
             ],
             explain: { vi: 'Cộng từng vế: x với x, y với y, số với số. Hệ số đối nhau thì ẩn đó mất.', en: 'Add side by side: x with x, y with y, numbers with numbers. Opposite coefficients make that unknown disappear.' } } },
           { type: 'chain', title: { vi: 'Bài toán gà và chó: 36 con, 100 chân', en: 'Hens and dogs: 36 animals, 100 legs' }, items: [
@@ -489,7 +489,7 @@
           { svg: kpCross, alt: { vi: 'Hai đường x + y = 4 và x − y = 2 cắt nhau tại (3; 1).', en: 'The lines x + y = 4 and x − y = 2 cross at (3, 1).' },
             text: { vi: 'Nghiệm của hệ là giao điểm của hai đường thẳng.', en: 'The solution of the system is where the two lines cross.' } },
           { svg: kpSubst, alt: { vi: 'Cân thăng bằng: ba hộp x bằng 9. y = 2x, x + 2x = 9, x = 3, y = 6.', en: 'A level balance: three boxes x balance 9. y = 2x, x + 2x = 9, x = 3, y = 6.' },
-            text: { vi: 'Phương pháp thế: rút một ẩn, thế vào phương trình kia, nhớ ngoặc.', en: 'Substitution: write one unknown in terms of the other, put it in, keep brackets.' } },
+            text: { vi: 'Phương pháp thế: rút một ẩn, thế vào phương trình kia, nhớ đặt ngoặc.', en: 'Substitution: write one unknown in terms of the other, put it in, keep brackets.' } },
           { svg: kpElim, alt: { vi: 'x + y = 4 cộng x − y = 2: y và −y mất, còn 2x = 6; x = 3, y = 1.', en: 'x + y = 4 plus x − y = 2: y and −y cancel, 2x = 6 is left; x = 3, y = 1.' },
             text: { vi: 'Phương pháp cộng: làm hệ số một ẩn đối nhau rồi cộng.', en: 'Elimination: make one unknown\'s coefficients opposite, then add.' } },
           { svg: kpCases, alt: { vi: 'Ba trường hợp: cắt nhau 1 nghiệm, song song vô nghiệm, trùng nhau vô số nghiệm.', en: 'Three cases: crossing 1 solution, parallel none, the same line infinitely many.' },
@@ -506,12 +506,12 @@
           { id: 'p-bracket', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'An giải hệ x − y = 1 và 2x + 3y = 12. An rút x = y + 1, thế vào và viết 2y + 1 + 3y = 12. An sai ở đâu?', en: 'An solves x − y = 1 and 2x + 3y = 12. He writes x = y + 1, substitutes, and gets 2y + 1 + 3y = 12. Where is the mistake?' },
             options: [
-              { text: { vi: 'Quên nhân 2 với 1: phải là 2y + 2', en: 'He forgot 2 times 1: it is 2y + 2' }, correct: true, feedback: { vi: 'Đúng rồi. 2x = 2(y + 1) = 2y + 2. Giải tiếp: 5y + 2 = 12, y = 2, x = 3.', en: 'Right. 2x = 2(y + 1) = 2y + 2. Then 5y + 2 = 12, y = 2, x = 3.' } },
+              { text: { vi: 'Quên nhân 2 với 1, phải là 2y + 2', en: 'He forgot 2 times 1: it is 2y + 2' }, correct: true, feedback: { vi: 'Đúng rồi. 2x = 2(y + 1) = 2y + 2. Giải tiếp: 5y + 2 = 12, y = 2, x = 3.', en: 'Right. 2x = 2(y + 1) = 2y + 2. Then 5y + 2 = 12, y = 2, x = 3.' } },
               { text: { vi: 'Rút sai, phải là x = y − 1', en: 'Wrong rearranging: x = y - 1' }, feedback: { vi: 'Từ x − y = 1, chuyển −y sang vế phải thành +y nên x = y + 1 là đúng. Lỗi nằm ở bước nhân.', en: 'From x − y = 1, moving −y across gives +y, so x = y + 1 is right. The mistake is in the multiplying.' } },
               { text: { vi: 'Không sai, cứ giải tiếp là ra nghiệm', en: 'Nothing: keep going and it works' }, feedback: { vi: 'Giải tiếp sẽ ra 5y = 11, y = 11/5, không khớp với cả hai phương trình. Thử thế lại là thấy.', en: 'Going on gives 5y = 11, y = 11/5, which does not fit both equations. Check it and you will see.' } },
               { text: { vi: 'Phải thế vào x − y = 1 mới đúng', en: 'He should substitute into x - y = 1' }, feedback: { vi: 'Thế ngược vào chính phương trình vừa rút chỉ ra 1 = 1, không tìm được gì. Phải thế vào phương trình kia.', en: 'Putting it back into the same equation only gives 1 = 1 and finds nothing. It must go into the other equation.' } }
             ],
-            explain: { vi: 'Thế một biểu thức thì đặt nó trong ngoặc rồi nhân phân phối: 2(y + 1) = 2y + 2.', en: 'When you substitute an expression, put it in brackets and multiply out: 2(y + 1) = 2y + 2.' } },
+            explain: { vi: 'Khi thế một biểu thức, con đặt biểu thức đó trong ngoặc rồi nhân phân phối: 2(y + 1) = 2y + 2.', en: 'When you substitute an expression, put it in brackets and multiply out: 2(y + 1) = 2y + 2.' } },
 
           { id: 'p-pair', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Đâu là một nghiệm của phương trình 2x + y = 7?', en: 'Which is a solution of the equation 2x + y = 7?' },
@@ -529,7 +529,7 @@
               { text: { vi: 'Không có, vì hai đường song song', en: 'None: the lines are parallel' }, correct: true, feedback: { vi: 'Đúng thế. Hai vế trái giống nhau mà vế phải 4 và 6 khác nhau. Tổng x + y không thể vừa bằng 4 vừa bằng 6.', en: 'Right. Same left side, different right sides 4 and 6. The sum x + y cannot be 4 and 6 at once.' } },
               { text: { vi: 'Vẫn là (3; 1), vì x không đổi', en: 'Still (3, 1), because x did not change' }, feedback: { vi: 'Thế thử: 3 + 1 = 4, khác 6. Đổi một phương trình là đổi một đường, nên nghiệm cũ không còn.', en: 'Check: 3 + 1 = 4, not 6. Changing an equation changes a line, so the old solution is gone.' } },
               { text: { vi: 'Vô số, vì vế trái giống hệt nhau', en: 'Infinitely many: the left sides match' }, feedback: { vi: 'Trùng nhau cần giống cả vế phải. Ở đây 4 và 6 khác nhau, nên hai đường song song.', en: 'For the same line the right sides must match too. Here 4 and 6 differ, so the lines are parallel.' } },
-              { text: { vi: 'Một nghiệm, là (3; 3)', en: 'One: (3, 3)' }, feedback: { vi: '3 + 3 = 6 đúng với phương trình mới nhưng 3 + 3 ≠ 4. Không cặp nào đúng cả hai.', en: '3 + 3 = 6 fits the new equation, but 3 + 3 is not 4. No pair fits both.' } }
+              { text: { vi: 'Một nghiệm, là (3; 3)', en: 'One: (3, 3)' }, feedback: { vi: '3 + 3 = 6 đúng với phương trình mới nhưng 3 + 3 ≠ 4. Không có cặp nào đúng cả hai.', en: '3 + 3 = 6 fits the new equation, but 3 + 3 is not 4. No pair fits both.' } }
             ],
             explain: { vi: 'Hai phương trình có vế trái tỉ lệ mà vế phải không cùng tỉ lệ thì hai đường song song, hệ vô nghiệm.', en: 'If the left sides are in proportion but the right sides are not, the lines are parallel and the system has no solution.' } },
 
@@ -543,9 +543,9 @@
             items: [
               { text: { vi: 'x + y = 2 và x − y = 0', en: 'x + y = 2 and x − y = 0' }, bucket: 'one', feedback: { vi: 'Cộng lại được 2x = 2, nên x = 1, y = 1. Hai đường cắt nhau.', en: 'Adding gives 2x = 2, so x = 1, y = 1. The lines cross.' } },
               { text: { vi: 'x = 1 và y = 3', en: 'x = 1 and y = 3' }, bucket: 'one', feedback: { vi: 'Một đường thẳng đứng và một đường nằm ngang cắt nhau tại (1; 3).', en: 'A vertical line and a horizontal line cross at (1, 3).' } },
-              { text: { vi: 'x + y = 2 và x + y = 5', en: 'x + y = 2 and x + y = 5' }, bucket: 'none', feedback: { vi: 'Cùng vế trái mà vế phải khác nhau: hai đường song song.', en: 'Same left side, different right sides: parallel lines.' } },
+              { text: { vi: 'x + y = 2 và x + y = 5', en: 'x + y = 2 and x + y = 5' }, bucket: 'none', feedback: { vi: 'Cùng vế trái mà vế phải khác nhau nên hai đường song song.', en: 'Same left side, different right sides: parallel lines.' } },
               { text: { vi: 'y = 2x và y = 2x + 1', en: 'y = 2x and y = 2x + 1' }, bucket: 'none', feedback: { vi: 'y không thể vừa bằng 2x vừa bằng 2x + 1. Hai đường song song.', en: 'y cannot equal both 2x and 2x + 1. The lines are parallel.' } },
-              { text: { vi: 'x + y = 2 và 3x + 3y = 6', en: 'x + y = 2 and 3x + 3y = 6' }, bucket: 'many', feedback: { vi: 'Chia phương trình sau cho 3 được đúng x + y = 2: một đường thẳng.', en: 'Divide the second by 3 and you get x + y = 2 again: one line.' } },
+              { text: { vi: 'x + y = 2 và 3x + 3y = 6', en: 'x + y = 2 and 3x + 3y = 6' }, bucket: 'many', feedback: { vi: 'Chia phương trình sau cho 3 được đúng x + y = 2, cùng là một đường thẳng.', en: 'Divide the second by 3 and you get x + y = 2 again: one line.' } },
               { text: { vi: 'x − y = 1 và 2x − 2y = 2', en: 'x − y = 1 and 2x − 2y = 2' }, bucket: 'many', feedback: { vi: 'Phương trình sau gấp đôi phương trình đầu, cả hai vế. Hai đường trùng nhau.', en: 'The second is the first doubled, both sides. The lines are the same.' } }
             ],
             explain: { vi: 'Cắt nhau: một nghiệm. Song song (vế trái tỉ lệ, vế phải không): vô nghiệm. Trùng nhau (tỉ lệ cả hai vế): vô số nghiệm.', en: 'Crossing: one solution. Parallel (left sides in proportion, right sides not): none. Same line (both sides in proportion): infinitely many.' } },
@@ -556,8 +556,8 @@
             options: [
               { text: { vi: '(2; 1)', en: '(2, 1)' }, correct: true, feedback: { vi: 'Đúng rồi. Kiểm tra: 2 · 2 + 1 = 5 và 2 − 1 = 1, cả hai đều đúng.', en: 'Right. Check: 2 · 2 + 1 = 5 and 2 − 1 = 1, both true.' } },
               { text: { vi: '(1; 2)', en: '(1, 2)' }, feedback: { vi: 'Con đọc ngược thứ tự. Hoành độ x đọc trên trục ngang trước, tung độ y sau.', en: 'You swapped the order. Read x on the horizontal axis first, then y.' } },
-              { text: { vi: '(0; 5)', en: '(0, 5)' }, feedback: { vi: 'Điểm (0; 5) chỉ nằm trên đường xanh. 0 − 5 = −5, khác 1, nên nó không thuộc đường cam.', en: '(0, 5) is only on the blue line. 0 − 5 = −5, not 1, so it is not on the orange line.' } },
-              { text: { vi: '(1; 0)', en: '(1, 0)' }, feedback: { vi: 'Điểm (1; 0) chỉ nằm trên đường cam: 2 · 1 + 0 = 2, khác 5.', en: '(1, 0) is only on the orange line: 2 · 1 + 0 = 2, not 5.' } }
+              { text: { vi: '(0; 5)', en: '(0, 5)' }, feedback: { vi: 'Điểm (0; 5) chỉ nằm trên đường xanh. Vì 0 − 5 = −5 khác 1 nên điểm này không thuộc đường cam.', en: '(0, 5) is only on the blue line. 0 − 5 = −5, not 1, so it is not on the orange line.' } },
+              { text: { vi: '(1; 0)', en: '(1, 0)' }, feedback: { vi: 'Điểm (1; 0) chỉ nằm trên đường cam vì 2 · 1 + 0 = 2, khác 5.', en: '(1, 0) is only on the orange line: 2 · 1 + 0 = 2, not 5.' } }
             ],
             explain: { vi: 'Nghiệm của hệ phải nằm trên cả hai đường. Đọc toạ độ giao điểm rồi thế vào cả hai phương trình để chắc chắn.', en: 'The solution must lie on both lines. Read the crossing point, then check it in both equations.' } },
 
@@ -565,9 +565,9 @@
             prompt: { vi: 'Bình cộng ngay hai phương trình 2x + 3y = 13 và x + 2y = 8, được 3x + 5y = 21 rồi bế tắc. Vì sao?', en: 'Binh adds 2x + 3y = 13 and x + 2y = 8 straight away, gets 3x + 5y = 21 and is stuck. Why?' },
             options: [
               { text: { vi: 'Hệ số chưa đối nhau nên chưa ẩn nào mất', en: 'No coefficients were opposite, so nothing cancelled' }, correct: true, feedback: { vi: 'Đúng thế. Phải nhân trước, ví dụ nhân (2) với −2 để có −2x đối với 2x, rồi mới cộng.', en: 'Right. Multiply first, for example (2) by −2 to get −2x against 2x, and then add.' } },
-              { text: { vi: 'Hệ này vô nghiệm nên không giải được', en: 'The system has no solution' }, feedback: { vi: 'Hệ có nghiệm (2; 3): 4 + 9 = 13 và 2 + 6 = 8. Bế tắc là do cách cộng, không phải do hệ.', en: 'It has the solution (2, 3): 4 + 9 = 13 and 2 + 6 = 8. The trouble is the way of adding, not the system.' } },
+              { text: { vi: 'Hệ này vô nghiệm nên không giải được', en: 'The system has no solution' }, feedback: { vi: 'Hệ vẫn có nghiệm (2; 3) vì 4 + 9 = 13 và 2 + 6 = 8. Bế tắc là do cách cộng, không phải do hệ.', en: 'It has the solution (2, 3): 4 + 9 = 13 and 2 + 6 = 8. The trouble is the way of adding, not the system.' } },
               { text: { vi: 'Phải trừ chứ không bao giờ được cộng', en: 'You must subtract, never add' }, feedback: { vi: 'Trừ ngay cũng ra x + y = 5, vẫn hai ẩn. Cộng hay trừ đều được, miễn hệ số của một ẩn triệt tiêu.', en: 'Subtracting straight away gives x + y = 5, still two unknowns. Adding or subtracting both work once one unknown cancels.' } },
-              { text: { vi: 'Cộng sai, đúng ra phải là 3x + 5y = 5', en: 'He added wrongly: it is 3x + 5y = 5' }, feedback: { vi: 'Phép cộng của Bình đúng: 13 + 8 = 21. Chỉ là cộng như thế chưa khử được ẩn nào.', en: 'Binh\'s adding is correct: 13 + 8 = 21. It just does not remove any unknown.' } }
+              { text: { vi: 'Cộng sai, đúng ra phải là 3x + 5y = 5', en: 'He added wrongly: it is 3x + 5y = 5' }, feedback: { vi: 'Bình cộng đúng rồi, 13 + 8 = 21. Chỉ là cộng như thế chưa khử được ẩn nào.', en: 'Binh\'s adding is correct: 13 + 8 = 21. It just does not remove any unknown.' } }
             ],
             explain: { vi: 'Cộng đại số chỉ có ích khi hệ số của một ẩn là hai số đối nhau. Chưa đối thì nhân trước.', en: 'Elimination only helps when one unknown has opposite coefficients. If not, multiply first.' } },
 
@@ -575,11 +575,11 @@
             prompt: { vi: 'Giải hệ x + 2y = 7 và 3x − 2y = 5. Giá trị của y là bao nhiêu?', en: 'Solve the system x + 2y = 7 and 3x − 2y = 5. What is y?' },
             answer: 2, tolerance: 0,
             commonErrors: [
-              { value: 3, feedback: { vi: '3 là giá trị của x. Con dừng sớm quá: thế x = 3 vào x + 2y = 7 để tìm y.', en: '3 is the value of x. You stopped too early: put x = 3 into x + 2y = 7 to find y.' } },
-              { value: 4, feedback: { vi: '4 là 2y. Còn phải chia cho 2: y = 2.', en: '4 is 2y. Divide by 2: y = 2.' } },
+              { value: 3, feedback: { vi: '3 là giá trị của x. Con dừng sớm quá, còn phải thế x = 3 vào x + 2y = 7 để tìm y.', en: '3 is the value of x. You stopped too early: put x = 3 into x + 2y = 7 to find y.' } },
+              { value: 4, feedback: { vi: '4 là giá trị của 2y. Con chia cho 2 sẽ được y = 2.', en: '4 is 2y. Divide by 2: y = 2.' } },
               { value: 5, feedback: { vi: 'Con trừ nhầm. Ta có 2y = 7 − 3 = 4, nên y = 2.', en: 'Check the subtraction: 2y = 7 − 3 = 4, so y = 2.' } }
             ],
-            wrongFeedback: { vi: 'Cộng hai phương trình: 2y và −2y mất, còn 4x = 12, x = 3. Thế vào x + 2y = 7 để tìm y.', en: 'Add the equations: 2y and −2y cancel, 4x = 12, x = 3. Put it into x + 2y = 7 to find y.' },
+            wrongFeedback: { vi: 'Cộng hai phương trình thì 2y và −2y mất, còn 4x = 12 nên x = 3. Thế vào x + 2y = 7 để tìm y.', en: 'Add the equations: 2y and −2y cancel, 4x = 12, x = 3. Put it into x + 2y = 7 to find y.' },
             explain: { vi: '4x = 12 nên x = 3; 3 + 2y = 7 nên y = 2. Nghiệm (3; 2).', en: '4x = 12, so x = 3; 3 + 2y = 7, so y = 2. Solution (3, 2).' } },
 
           { id: 'p-order', type: 'order', kind: 'explain',

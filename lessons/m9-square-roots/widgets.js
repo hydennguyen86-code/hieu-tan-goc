@@ -206,7 +206,7 @@
       values(lines);
       if (info.exact && st.S > 0) say({ vi: st.S + ' là số chính phương (' + sq(info.approx) + ' = ' + st.S + '), nên cạnh là số nguyên ' + info.approx + '. Đếm thử số ô trong hình vuông tím nhé.',
         en: st.S + ' is a perfect square (' + sq(info.approx) + ' = ' + st.S + '), so the side is the whole number ' + info.approx + '. Count the cells in the purple square.' });
-      else if (st.S === 0) say({ vi: 'Diện tích 0 thì cạnh bằng 0: hình vuông co lại thành một điểm.', en: 'Area 0 means side 0: the square shrinks to a point.' });
+      else if (st.S === 0) say({ vi: 'Diện tích bằng 0 thì cạnh bằng 0, hình vuông co lại thành một điểm.', en: 'Area 0 means side 0: the square shrinks to a point.' });
       else {
         var sqA = both(info.approx * info.approx, 4);
         say({ vi: st.S + ' nằm giữa hai số chính phương ' + info.low + ' và ' + info.high + ', nên cạnh nằm giữa ' + k + ' và ' + (k + 1) + '. Số ' + A.vi + ' chỉ là gần đúng: ' + A.vi + '² = ' + sqA.vi + ', chưa đúng bằng ' + st.S + '.',
