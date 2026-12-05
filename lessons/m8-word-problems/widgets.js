@@ -88,7 +88,7 @@
   function tableLab(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, sApi = KL.svg, el = sApi.el, bt = sApi.biText, clear = KL.ui.clear;
     var state = { delay: 1, vCar: 60, placed: { bike: null, car: null }, money: 100 };
-    var picked = null, dragged = false, chipRects = [];
+    var picked = null, before = null, swallow = false, chipRects = [];
     var slotRects = slots();
 
     host.appendChild(h('div.wk-controls', null, [
@@ -189,13 +189,15 @@
           stroke: picked === r.id ? '#7c3aed' : '#475569', 'stroke-width': picked === r.id ? 3 : 2 }));
         g.appendChild(bt(r.w / 2, 19, of(r.id).text, { size: 16, weight: 800 }));
         sApi.drag(mCanvas, g, {
-          start: function () { picked = r.id; },
+          start: function () { before = picked; picked = r.id; },
           move: function (pt) { g.setAttribute('transform', 'translate(' + (pt.x - r.w / 2) + ',' + (pt.y - r.h / 2) + ')'); },
           end: function (pt) {
-            dragged = true;
             var where = slotAt(pt);
+            // released on the chip itself: a tap, which selects (or unselects) the chip; then tap a cell to place it
+            var tap = !where && pt.x > r.x && pt.x < r.x + r.w && pt.y > r.y && pt.y < r.y + r.h;
             if (where) place(r.id, where);
-            picked = null;
+            picked = tap ? (before === r.id ? null : r.id) : null;
+            swallow = true;   // the click that may follow this pointerup is already handled here
             drawMotion();
           }
         });
@@ -214,8 +216,10 @@
       chipRects.forEach(function (r) { if (pt.x > r.x && pt.x < r.x + r.w && pt.y > r.y && pt.y < r.y + r.h) hit = r.id; });
       return hit;
     }
+    // a new press starts fresh: if the browser sent no click after the last chip, do not swallow the next one
+    mCanvas.addEventListener('pointerdown', function () { swallow = false; }, true);
     mCanvas.addEventListener('click', function (e) {
-      if (dragged) { dragged = false; return; }
+      if (swallow) { swallow = false; return; }
       var pt = sApi.point(mCanvas, e), hit = chipAt(pt), into = hit ? null : slotAt(pt);
       if (hit) picked = picked === hit ? null : hit;
       else if (picked && into) { place(picked, into); picked = null; }
