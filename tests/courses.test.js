@@ -30,7 +30,7 @@ test('chapters show each lesson once; lessons not yet placed go to "other topics
     assert.deepEqual([...shown].sort(), plain(C.lessons(c)).sort(), c.id);
     assert.equal(new Set(shown).size, shown.length, c.id + ' shows a lesson twice');
   }
-  assert.deepEqual(plain(C.chapters(C.get('hoahoc7'))[0].ids), ['c7-atom', 'c7-elements']);
+  assert.deepEqual(plain(C.chapters(C.get('hoahoc7'))[0].ids), ['c7-atom', 'c7-elements', 'c7-periodic-table']);
   assert.deepEqual(plain(C.chapters(C.get('toan7'))).find((ch) => ch.ids.length).ids, ['m7-rational']);
 });
 

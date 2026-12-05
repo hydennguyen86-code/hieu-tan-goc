@@ -13,12 +13,13 @@
         { title: { vi: 'Chương I · Số hữu tỉ', en: 'Chapter I · Rational numbers' }, ids: ['m7-rational', 'm7-powers'] },
         { title: { vi: 'Chương II · Số thực', en: 'Chapter II · Real numbers' }, ids: ['m7-real'] },
         { title: { vi: 'Chương III · Góc và đường thẳng song song', en: 'Chapter III · Angles and parallel lines' }, ids: ['m7-angles', 'm7-parallel'] },
-        { title: { vi: 'Chương IV · Tam giác bằng nhau', en: 'Chapter IV · Congruent triangles' }, ids: ['m7-triangle', 'm7-isosceles'] },
+        { title: { vi: 'Chương IV · Tam giác bằng nhau', en: 'Chapter IV · Congruent triangles' }, ids: ['m7-triangle', 'm7-isosceles', 'm7-congruent-triangles'] },
         { title: { vi: 'Chương V · Thu thập và biểu diễn dữ liệu', en: 'Chapter V · Collecting and showing data' }, ids: ['m7-data'] },
         { title: { vi: 'Chương VI · Tỉ lệ thức và đại lượng tỉ lệ', en: 'Chapter VI · Proportions' }, ids: ['m7-proportion', 'm7-proportional'] },
         { title: { vi: 'Chương VII · Biểu thức đại số và đa thức một biến', en: 'Chapter VII · Algebraic expressions and polynomials' }, ids: ['m7-polynomial'] },
         { title: { vi: 'Chương VIII · Làm quen với biến cố và xác suất của biến cố', en: 'Chapter VIII · Events and probability' }, ids: ['m7-probability'] },
-        { title: { vi: 'Chương IX · Quan hệ giữa các yếu tố trong một tam giác', en: 'Chapter IX · Relations inside a triangle' }, ids: ['m7-triangle-sides'] }
+        { title: { vi: 'Chương IX · Quan hệ giữa các yếu tố trong một tam giác', en: 'Chapter IX · Relations inside a triangle' }, ids: ['m7-triangle-sides'] },
+        { title: { vi: 'Chương X · Một số hình khối trong thực tiễn', en: 'Chapter X · Solid shapes in everyday life' }, ids: ['m7-prisms'] }
       ] },
     { id: 'vatly7', grade: 7, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 7', en: 'Grade 7 physics' },
@@ -32,8 +33,8 @@
     { id: 'hoahoc7', grade: 7, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 7', en: 'Grade 7 chemistry' },
       chapters: [
-        { title: { vi: 'Chương I · Nguyên tử. Bảng tuần hoàn', en: 'Chapter I · Atoms. The periodic table' }, ids: ['c7-atom', 'c7-elements'] },
-        { title: { vi: 'Chương II · Phân tử. Liên kết hoá học', en: 'Chapter II · Molecules. Chemical bonds' }, ids: ['c7-molecules', 'c7-valence'] }
+        { title: { vi: 'Chương I · Nguyên tử. Bảng tuần hoàn', en: 'Chapter I · Atoms. The periodic table' }, ids: ['c7-atom', 'c7-elements', 'c7-periodic-table'] },
+        { title: { vi: 'Chương II · Phân tử. Liên kết hoá học', en: 'Chapter II · Molecules. Chemical bonds' }, ids: ['c7-molecules', 'c7-bonds', 'c7-valence'] }
       ] },
     { id: 'sinhhoc7', grade: 7, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 7', en: 'Grade 7 biology' },
@@ -117,8 +118,8 @@
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-animal-parts'] },
-        { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion'] },
-        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-day-night', 's3-climate-zones'] }
+        { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-circulation'] },
+        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-day-night', 's3-climate-zones', 's3-landforms'] }
       ] }
   ];
 
