@@ -14,7 +14,11 @@
         { title: { vi: 'Chương II · Số thực', en: 'Chapter II · Real numbers' }, ids: ['m7-real'] },
         { title: { vi: 'Chương III · Góc và đường thẳng song song', en: 'Chapter III · Angles and parallel lines' }, ids: ['m7-angles', 'm7-parallel'] },
         { title: { vi: 'Chương IV · Tam giác bằng nhau', en: 'Chapter IV · Congruent triangles' }, ids: ['m7-triangle', 'm7-isosceles'] },
-        { title: { vi: 'Chương V · Thu thập và biểu diễn dữ liệu', en: 'Chapter V · Collecting and showing data' }, ids: ['m7-data'] }
+        { title: { vi: 'Chương V · Thu thập và biểu diễn dữ liệu', en: 'Chapter V · Collecting and showing data' }, ids: ['m7-data'] },
+        { title: { vi: 'Chương VI · Tỉ lệ thức và đại lượng tỉ lệ', en: 'Chapter VI · Proportions' }, ids: ['m7-proportion', 'm7-proportional'] },
+        { title: { vi: 'Chương VII · Biểu thức đại số và đa thức một biến', en: 'Chapter VII · Algebraic expressions and polynomials' }, ids: ['m7-polynomial'] },
+        { title: { vi: 'Chương VIII · Làm quen với biến cố và xác suất của biến cố', en: 'Chapter VIII · Events and probability' }, ids: ['m7-probability'] },
+        { title: { vi: 'Chương IX · Quan hệ giữa các yếu tố trong một tam giác', en: 'Chapter IX · Relations inside a triangle' }, ids: ['m7-triangle-sides'] }
       ] },
     { id: 'khtn7', grade: 7, subjects: ['physics', 'chemistry', 'biology'], color: '#0d9488', soft: '#ccfbf1', icon: 'physics', exam: '',
       title: { vi: 'Khoa học tự nhiên', en: 'Science' }, full: { vi: 'Khoa học tự nhiên 7', en: 'Grade 7 science' },
@@ -27,12 +31,15 @@
         { title: { vi: 'Chương VI · Từ', en: 'Chapter VI · Magnetism' }, ids: ['p7-magnet', 'p7-electromagnet'] },
         { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-photosynthesis', 'b7-respiration', 'b7-plant-transport'] },
         { title: { vi: 'Chương VIII · Cảm ứng ở sinh vật', en: 'Chapter VIII · Responses in living things' }, ids: ['b7-responses'] },
+        { title: { vi: 'Chương IX · Sinh trưởng và phát triển ở sinh vật', en: 'Chapter IX · Growth and development' }, ids: ['b7-growth'] },
+        { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction'] },
         { title: { vi: 'Nền tảng từ lớp 6', en: 'Grade 6 foundations' }, ids: ['p7-friction'] }
       ] },
     { id: 'toan3', grade: 3, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 3', en: 'Grade 3 maths' },
       chapters: [
         { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-mul-div', 'm3-fractions'] },
+        { title: { vi: 'Các số đến 10 000', en: 'Numbers to 10 000' }, ids: ['m3-numbers-10000', 'm3-ops-10000'] },
         { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-clock', 'm3-money'] },
         { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area'] },
         { title: { vi: 'Thống kê', en: 'Data' }, ids: ['m3-data-tables'] }
@@ -90,8 +97,9 @@
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [
-        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts'] },
-        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-day-night'] }
+        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-animal-parts'] },
+        { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion'] },
+        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-day-night', 's3-climate-zones'] }
       ] }
   ];
 

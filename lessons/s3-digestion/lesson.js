@@ -1,0 +1,464 @@
+/* [Opus] s3-digestion - Cơ quan tiêu hoá (TNXH 3, Con người và sức khoẻ), for an 8 year old.
+ * Knowledge from CK-12 Science for Utah SEEd grade 4 (4.1.1 internal structures such as the stomach support survival,
+ * 4.1.2 body systems work together) and grade 5 (5.3.2 Consuming Food: food gives energy and matter for growth, repair,
+ * motion and body warmth; that energy once came from the Sun). The topic and words follow TNXH 3.
+ * All words, questions and pictures are original. Pictures reuse the drawing kit of the widget
+ * (KL.widgets['s3-digestion/rice-trip'].model.draw), so the body looks the same in the game and in the lesson.
+ * The body is seen FROM THE FRONT: the liver is on the left of the picture, the stomach on the right.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL;
+  var D = KL.widgets['s3-digestion/rice-trip'].model.draw;
+  var T = D.T, icon = D.icon, arrow = D.arrow, g = D.g, card = D.card, kid = D.kid;
+  var INK = '#1e293b', MUTED = '#64748b', GREEN = '#15803d', RED = '#dc2626', BLUE = '#2563eb', PINK = '#be123c', BROWN = '#92400e', ORANGE = '#c2410c', TEAL = '#0f766e', PURPLE = '#6d28d9';
+
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function searchUrl(s) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s); }
+  function box(x, y, w, h, stroke, fill) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + (fill || '#fff') + '" stroke="' + stroke + '" stroke-width="2.5"/>';
+  }
+  function speed(x, y) { return '<path d="M' + x + ',' + y + ' l-24,0 M' + (x + 4) + ',' + (y + 16) + ' l-30,0 M' + x + ',' + (y + 32) + ' l-24,0" stroke="' + MUTED + '" stroke-width="3" stroke-linecap="round"/>'; }
+  /* rice plant standing at (x, b), h tall, with a drooping ear of n grains */
+  function ricePlant(x, b, h, n) {
+    var s = '', i, tx = x, ty = b - h;
+    [[-30, 0.7], [-16, 0.9], [0, 1], [16, 0.88], [30, 0.68]].forEach(function (l) {
+      s += '<path d="M' + x + ',' + b + ' Q' + (x + l[0] * 0.25) + ',' + (b - h * l[1] * 0.6) + ' ' + (x + l[0]) + ',' + (b - h * l[1]) + '" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>';
+    });
+    s += '<path d="M' + tx + ',' + ty + ' Q' + (tx + 22) + ',' + (ty - 8) + ' ' + (tx + 30) + ',' + (ty + 24) + '" fill="none" stroke="#a16207" stroke-width="3"/>';
+    for (i = 0; i < n; i++) {
+      var t = (i + 1) / (n + 1), px = (1 - t) * (1 - t) * tx + 2 * (1 - t) * t * (tx + 22) + t * t * (tx + 30), py = (1 - t) * (1 - t) * ty + 2 * (1 - t) * t * (ty - 8) + t * t * (ty + 24);
+      s += '<ellipse cx="' + (px + (i % 2 ? 5 : -5)).toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="5" ry="3.5" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>';
+    }
+    return s + '<rect x="' + (x - 34) + '" y="' + b + '" width="68" height="8" rx="4" fill="#a9784a"/>';
+  }
+  function vessel(x, y, h) { return '<rect x="' + x + '" y="' + y + '" width="26" height="' + h + '" rx="13" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>'; }
+
+  /* ---------------- hook: where does the rice go? ---------------- */
+  var picHook = (function () {
+    var B = D.placed(290, 8, 0.5), qm = B.M(200, 296);
+    return card(icon('rice', 82, 118, 1.6) + '<path d="M120,48 L76,96 M130,56 L86,102" stroke="#a16207" stroke-width="5" stroke-linecap="round"/>' +
+      T(82, 200, 'bữa trưa', 'lunch') + arrow(140, 118, 200, 118, MUTED, 5) + B.draw({ empty: true }) +
+      '<circle cx="' + qm[0] + '" cy="' + qm[1] + '" r="26" fill="#fff" stroke="' + PURPLE + '" stroke-width="3"/>' + T(qm[0], qm[1] + 12, '?', '?', 34, PURPLE), 236);
+  })();
+
+  /* ---------------- the tract, the stops, the glands ---------------- */
+  var picTract = D.tractSvg({ flow: true });
+  var STOP = {};
+  ['mouth', 'esophagus', 'stomach', 'small', 'large', 'anus'].forEach(function (p) { STOP[p] = D.stopSvg(p, true); });
+  var picGlands = D.glandsSvg();
+
+  /* ---------------- why we eat (CK-12 grade 5, 5.3.2) ---------------- */
+  var picUse = card(icon('rice', 60, 116, 1.2) + arrow(98, 98, 150, 66, GREEN, 4) + arrow(98, 134, 150, 166, BROWN, 4) +
+    kid(196, 112, 0.9, 'stand', '#22c55e') + icon('toilet', 196, 180, 0.8) +
+    T(310, 66, 'nuôi cơ thể', 'feeds the body', 22, GREEN) + T(310, 186, 'thải cặn bã', 'removes waste', 22, BROWN), 230);
+  var picEnergy = card(icon('rice', 70, 112, 1.2) + T(70, 190, 'thức ăn', 'food') + arrow(112, 112, 160, 112, MUTED, 5) +
+    speed(210, 96) + kid(260, 186, 1.5, 'run', '#f97316') +
+    '<circle cx="350" cy="168" r="17" fill="#fde047" stroke="#b45309" stroke-width="3"/><path d="M333,168 Q350,156 367,168 M350,151 Q342,168 350,185" fill="none" stroke="#b45309" stroke-width="2.5"/>', 230);
+  var picGrow = card(kid(110, 176, 0.9, 'stand', '#60a5fa') + arrow(146, 128, 186, 100, GREEN, 4) + kid(230, 176, 1.35, 'stand', '#60a5fa') +
+    '<path d="M74,176 L270,176" stroke="#cbd5e1" stroke-width="3"/>' + icon('bandage', 334, 100, 1.3) +
+    T(170, 210, 'lớn lên', 'grow', 22, GREEN) + T(334, 210, 'mau lành', 'heals fast', 22, ORANGE), 244);
+  var picWarm = card('<g fill="none" stroke="#fb923c" stroke-width="4" stroke-linecap="round">' +
+      '<path d="M150,70 A70,70 0 0 0 150,170"/><path d="M250,70 A70,70 0 0 1 250,170"/><path d="M132,56 A92,92 0 0 0 132,184"/><path d="M268,56 A92,92 0 0 1 268,184"/></g>' +
+    kid(200, 196, 1.45, 'stand', '#a855f7') +
+    '<path d="M180,90 Q200,98 220,90 L220,100 Q200,108 180,100 Z M210,100 L214,122 L222,120 L218,100 Z" fill="' + RED + '" stroke="#991b1b" stroke-width="1.5"/>' +
+    '<g stroke="#93c5fd" stroke-width="4" stroke-linecap="round" fill="none"><path d="M16,92 q20,-12 40,0 t40,0"/><path d="M16,126 q20,-12 40,0 t40,0"/><path d="M304,92 q20,-12 40,0 t40,0"/><path d="M304,126 q20,-12 40,0 t40,0"/></g>' +
+    T(56, 184, 'trời lạnh', 'cold day', 22, BLUE) + T(344, 184, 'vẫn ấm', 'still warm', 22, ORANGE), 220);
+  var picSun = card(icon('sun', 50, 80, 1.4) + arrow(84, 80, 112, 80, '#f59e0b', 4) + ricePlant(152, 140, 96, 7) + arrow(196, 90, 220, 90, MUTED, 4) +
+    icon('rice', 254, 100, 1.1) + arrow(290, 100, 314, 100, MUTED, 4) + kid(350, 150, 1.05, 'stand', '#22c55e') +
+    T(50, 186, 'Mặt Trời', 'Sun', 22, '#b45309') + T(152, 186, 'cây lúa', 'rice plant', 22, GREEN) + T(254, 186, 'cơm', 'rice', 22, INK) + T(350, 186, 'con', 'you', 22, INK), 220);
+
+  /* ---------------- where is the stomach? how long are the intestines? ---------------- */
+  var picNavel = (function () {
+    var B = D.placed(118, 6, 0.78), s = B.draw({ hl: 'stomach', navel: true });
+    s += D.tag(B, 214, 176, D.PIN.stomach, 'dạ dày', 'stomach', PINK, 0, true) +
+      D.tag(B, 214, 258, D.PIN.navel, 'rốn', 'navel', BROWN, 0, true) +
+      D.tag(B, 214, 330, [244, 368], 'ruột', 'intestines', PINK, 0, false);
+    return card(s, 380);
+  })();
+  var picLengths = card(T(20, 40, 'Ruột non', 'Small intestine', 22, PINK, 'start') + T(380, 40, 'dài hơn nhiều', 'much longer', 22, PINK, 'end') +
+    D.tube('M24,90 L376,90', 10, D.C.small, D.C.smallLine, 'organ organ-small') +
+    T(20, 140, 'Ruột già', 'Large intestine', 22, BROWN, 'start') + T(380, 140, 'to hơn, ngắn hơn', 'wider, shorter', 22, BROWN, 'end') +
+    D.tube('M32,190 L118,190', 24, D.C.large, D.C.largeLine, 'organ organ-large'), 220);
+
+  /* ---------------- keeping it healthy ---------------- */
+  var picClean = card(icon('hands', 75, 88, 1.3) + icon('pot', 200, 92, 1.3) + icon('kettle', 325, 92, 1.3) +
+    T(75, 170, 'rửa tay', 'wash hands', 22, BLUE) + T(200, 170, 'ăn chín', 'cooked food', 22, ORANGE) + T(325, 170, 'uống sôi', 'boiled water', 22, TEAL), 210);
+  var picChew = card('<path d="M200,16 L200,204" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>' +
+    icon('tooth', 60, 72, 1.2) + arrow(92, 72, 118, 72, MUTED, 4) + D.crumbs(150, 74) + icon('tick', 104, 130, 1) +
+    D.lump(270, 74, 28) + '<path d="M318,58 L346,58 M322,74 L356,74 M318,90 L346,90" stroke="' + MUTED + '" stroke-width="3" stroke-linecap="round"/>' + icon('cross', 296, 130, 1) +
+    T(104, 180, 'nhai kĩ', 'chew well', 22, GREEN) + T(300, 180, 'nuốt vội', 'gulping', 22, RED), 220);
+  var picMeals = card(icon('sun', 80, 62, 1.1) + icon('rice', 80, 118, 0.9) + icon('sun', 200, 44, 1.1) + icon('rice', 200, 118, 0.9) + icon('moon', 320, 62, 1.1) + icon('rice', 320, 118, 0.9) +
+    T(80, 176, 'sáng', 'morning', 22, '#b45309') + T(200, 176, 'trưa', 'noon', 22, '#b45309') + T(320, 176, 'tối', 'evening', 22, '#4338ca'), 210);
+  var picRest = card('<path d="M200,16 L200,214" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>' +
+    D.chair(92, 168, 1) + kid(92, 168, 1, 'sit', '#22c55e') + icon('tick', 160, 60, 1) +
+    kid(290, 168, 1.05, 'run', '#f97316') + speed(250, 90) + icon('cross', 356, 60, 1) +
+    T(100, 200, 'nghỉ một lát', 'rest a while', 22, GREEN) + T(300, 200, 'chạy ngay', 'run at once', 22, RED), 230);
+  var picWaterVeg = card(icon('glass', 100, 90, 1.5) + icon('greens', 252, 90, 1.4) + icon('banana', 330, 96, 1.3) +
+    T(100, 170, 'uống đủ nước', 'enough water', 22, BLUE) + T(292, 170, 'ăn rau, quả', 'fruit and veg', 22, GREEN), 210);
+  var picHabits = card(icon('hands', 50, 60, 0.9) + T(92, 64, 'rửa tay', 'wash hands', 22, BLUE, 'start') +
+    icon('pot', 240, 62, 0.9) + T(282, 64, 'ăn chín', 'cooked food', 22, ORANGE, 'start') +
+    icon('tooth', 50, 156, 0.9) + T(92, 160, 'nhai kĩ', 'chew well', 22, GREEN, 'start') +
+    icon('clock', 240, 156, 0.9) + T(282, 160, 'đúng giờ', 'on time', 22, PURPLE, 'start'), 210);
+
+  /* ---------------- apply: dinner at Bin's home ---------------- */
+  var picTable = (function () {
+    var s = '<rect x="0" y="226" width="400" height="44" fill="#e7e5e4"/>';
+    /* A washes hands at a basin */
+    s += kid(46, 226, 1.05, 'stand', '#60a5fa') + '<path d="M84,176 L132,176 L124,196 L92,196 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/><path d="M108,196 L108,226" stroke="#94a3b8" stroke-width="6"/>' +
+      icon('hands', 110, 148, 0.85);
+    /* B eats slowly at the table, chopsticks in hand */
+    s += kid(214, 226, 1.0, 'stand', '#22c55e') + '<rect x="156" y="196" width="126" height="12" rx="4" fill="#a16207"/><path d="M166,208 L166,226 M272,208 L272,226" stroke="#a16207" stroke-width="6"/>' +
+      icon('rice', 214, 182, 0.55) + '<path d="M238,150 L222,176 M244,152 L228,178" stroke="#a16207" stroke-width="3.5" stroke-linecap="round"/>' + icon('rice', 262, 182, 0.55);
+    /* C runs off straight after the meal */
+    s += kid(340, 226, 1.05, 'run', '#f97316') + speed(306, 132);
+    [[46, 'A'], [214, 'B'], [340, 'C']].forEach(function (p) {
+      s += '<circle cx="' + p[0] + '" cy="249" r="16" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + T(p[0], 257, p[1], p[1], 22, INK);
+    });
+    return card(g(-18, -120, 1.1, s), 180);
+  })();
+
+  /* ---------------- summary map ---------------- */
+  var mapPic = (function () {
+    var s = '<svg viewBox="0 0 400 644" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="644" rx="16" fill="#f8fafc"/>' +
+      '<g stroke="#94a3b8" stroke-width="4"><path d="M120,72 L102,84 M280,72 L298,84 M102,346 L102,358 M298,346 L298,358 M200,510 L200,522"/></g>';
+    s += '<rect x="60" y="10" width="280" height="62" rx="20" fill="#ffe4e6" stroke="' + PINK + '" stroke-width="4"/>' + T(200, 38, 'CƠ QUAN TIÊU HOÁ', 'THE DIGESTIVE SYSTEM', 24, '#881337');
+    var A = D.placed(102, 92, 0.44), B = D.placed(298, 92, 0.44);
+    s += box(8, 84, 188, 262, PINK) + A.draw({ flow: true }) + T(102, 314, '6 chặng', '6 stops', 22, PINK);
+    s += box(204, 84, 188, 262, PURPLE) + B.draw({ glands: true, fade: true }) + T(298, 314, 'tuyến tiêu hoá', 'digestive glands', 22, PURPLE);
+    s += box(8, 358, 188, 152, GREEN) + icon('rice', 44, 412, 0.8) + arrow(74, 412, 96, 412, MUTED, 3) + kid(134, 446, 0.8, 'run', '#f97316') + T(102, 478, 'nuôi cơ thể', 'feeds the body', 22, GREEN);
+    s += box(204, 358, 188, 152, BROWN) + '<rect x="222" y="398" width="76" height="32" rx="16" fill="' + D.C.large + '" stroke="' + D.C.largeLine + '" stroke-width="2.5"/>' +
+      '<circle cx="262" cy="414" r="7" fill="#a16207"/>' + arrow(304, 414, 324, 414, MUTED, 3) + icon('toilet', 352, 420, 0.8) + T(298, 478, 'thải cặn bã', 'removes waste', 22, BROWN);
+    s += box(8, 522, 384, 114, TEAL) + icon('hands', 60, 562, 0.8) + icon('pot', 152, 564, 0.8) + icon('tooth', 248, 562, 0.8) + icon('clock', 340, 562, 0.8) +
+      T(200, 610, 'thói quen tốt', 'good habits', 22, TEAL);
+    return s + '</svg>';
+  })();
+
+  KL.registerLesson({
+    id: 's3-digestion',
+    version: 1,
+    minutes: 22,
+    summary: q('Con nuốt miếng cơm. Nó rơi thẳng xuống bụng, hay đi một chuyến dài qua nhiều chặng?', 'You swallow a bite of rice. Does it drop straight into your tummy, or take a long trip with many stops?'),
+
+    terms: [
+      { vi: 'cơ quan tiêu hoá', en: 'digestive system', note: q('các bộ phận biến thức ăn thành chất bổ dưỡng và thải cặn bã', 'the parts that turn food into nutrients and get rid of waste') },
+      { vi: 'miệng', en: 'mouth' },
+      { vi: 'thực quản', en: 'oesophagus (food pipe)', note: q('ống nối miệng với dạ dày', 'the tube from the mouth to the stomach') },
+      { vi: 'dạ dày', en: 'stomach' },
+      { vi: 'ruột non', en: 'small intestine', note: q('nhỏ nhưng rất dài, cuộn nhiều vòng', 'thin but very long, coiled up') },
+      { vi: 'ruột già', en: 'large intestine' },
+      { vi: 'hậu môn', en: 'anus' },
+      { vi: 'tuyến tiêu hoá', en: 'digestive glands', note: q('tuyến nước bọt, gan, tuỵ', 'salivary glands, liver, pancreas') },
+      { vi: 'chất bổ dưỡng', en: 'nutrients', note: q('phần thức ăn đi vào máu, nuôi cơ thể', 'the part of food that goes into the blood and feeds the body') },
+      { vi: 'cặn bã', en: 'waste', note: q('phần thức ăn cơ thể không dùng được', 'the part of food the body cannot use') },
+      { vi: 'phân', en: 'faeces (poo)' }
+    ],
+
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: q('Cơ quan tiêu hoá (Tự nhiên và Xã hội 3)', 'The digestive system (Nature and Society 3, Vietnamese)'),
+        url: searchUrl('cơ quan tiêu hoá tự nhiên và xã hội lớp 3') },
+      { kind: 'search', lang: 'vi', source: 'YouTube',
+        title: q('Hành trình của thức ăn trong cơ thể (hoạt hình)', 'The journey of food through the body (cartoon, Vietnamese)'),
+        url: searchUrl('hành trình của thức ăn trong cơ thể hoạt hình cho bé') },
+      { kind: 'search', lang: 'en', source: 'YouTube',
+        title: q('Hệ tiêu hoá cho thiếu nhi (tiếng Anh)', 'The digestive system for kids (English)'),
+        url: searchUrl('digestive system for kids') }
+    ],
+
+    steps: {
+      /* 1 ---------------------------------------------------------------- */
+      hook: {
+        scenario: q('Trưa nay con ăn một bát cơm. Bạn Tí bảo: “Cơm rơi tõm xuống bụng, nằm yên ở đó.”', 'For lunch you eat a bowl of rice. Your friend Ti says: “The rice just drops into your tummy and stays there.”'),
+        figure: { svg: picHook, alt: q('Một bát cơm có đôi đũa. Mũi tên chỉ sang hình một bạn nhỏ, ở bụng có dấu hỏi.', 'A bowl of rice with chopsticks. An arrow points to a child with a question mark on the tummy.') },
+        prompt: q('Theo con, miếng cơm đi trong cơ thể thế nào?', 'What do you think happens to the rice inside your body?'),
+        options: [
+          { text: q('Rơi vào một cái túi ở bụng, nằm yên đó', 'It drops into a bag in the tummy and stays there') },
+          { text: q('Đi qua một đường ống dài, qua nhiều chặng', 'It travels through a long tube, with many stops') },
+          { text: q('Tan ngay trong miệng rồi biến mất', 'It melts in the mouth and disappears') }
+        ],
+        answer: 1,
+        reveal: q('Miếng cơm đi qua một đường ống dài: miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn. Mỗi chặng làm một việc. Chất bổ dưỡng vào máu nuôi cơ thể, cặn bã thải ra ngoài.',
+          'The rice travels through a long tube: mouth, oesophagus, stomach, small intestine, large intestine, anus. Each stop has a job. Nutrients go into the blood to feed the body, and waste leaves the body.')
+      },
+
+      /* 2 ---------------------------------------------------------------- */
+      explore: {
+        intro: q('**Trò 1:** bấm “Đi tiếp” để đưa miếng cơm đi từng chặng. **Trò 2:** xem thẻ, chọn thói quen tốt hay chưa tốt.',
+          '**Game 1:** press “Next stop” to move the rice one stop at a time. **Game 2:** look at each card and say if the habit is good or not.'),
+        widget: 's3-digestion/rice-trip',
+        tasks: [
+          { id: 'stomach', auto: true, text: q('Đưa miếng cơm tới dạ dày. Dạ dày làm gì với cơm?', 'Take the rice to the stomach. What does the stomach do to it?') },
+          { id: 'small', auto: true, text: q('Đi tiếp tới ruột non. Chất bổ dưỡng đi đâu?', 'Go on to the small intestine. Where do the nutrients go?') },
+          { id: 'trip', auto: true, text: q('Đi hết đường, tới hậu môn. Miếng cơm qua mấy chặng?', 'Go all the way to the anus. How many stops does the rice pass?') },
+          { id: 'glands', auto: true, text: q('Bấm “Hiện tuyến tiêu hoá”, rồi đưa cơm tới ruột non. Gan và tuỵ ở đâu?', 'Press “Show digestive glands”, then take the rice to the small intestine. Where are the liver and pancreas?') },
+          { id: 'habits', auto: true, text: q('Ở trò 2, xếp đúng hết 10 thẻ thói quen.', 'In game 2, sort all 10 habit cards correctly.') }
+        ]
+      },
+
+      /* 3 ---------------------------------------------------------------- */
+      why: {
+        blocks: [
+          { type: 'text', text: q('Miếng cơm không rơi thẳng xuống bụng. Nó đi qua một đường ống dài, qua 6 chặng.',
+            'The rice does not drop straight into the tummy. It travels through a long tube with 6 stops.') },
+          { type: 'figure', svg: picTract,
+            alt: q('Cơ thể nhìn từ phía trước. Ống tiêu hoá đánh số: 1 miệng, 2 thực quản, 3 dạ dày, 4 ruột non cuộn ở giữa bụng, 5 ruột già bao quanh, 6 hậu môn. Mũi tên nhỏ chỉ chiều đi của thức ăn.',
+              'A body seen from the front. The digestive tract is numbered: 1 mouth, 2 oesophagus, 3 stomach, 4 small intestine coiled in the middle, 5 large intestine around it, 6 anus. Small arrows show which way the food goes.'),
+            caption: q('Sáu chặng, nối liền thành một đường ống.', 'Six stops, joined into one tube.') },
+          { type: 'chain', title: q('Miếng cơm đi qua từng chặng', 'The rice, stop by stop'), items: [
+            { svg: STOP.mouth, alt: q('Chặng 1, miệng: răng nghiền miếng cơm thành mẩu nhỏ, có giọt nước bọt.', 'Stop 1, mouth: teeth grind the rice into small bits, with drops of saliva.'),
+              text: q('Ở **miệng**, răng nghiền nhỏ cơm. Nước bọt làm cơm mềm, ướt.', 'In the **mouth**, teeth grind the rice. Saliva makes it soft and wet.') },
+            { svg: STOP.esophagus, alt: q('Chặng 2, thực quản: ống bóp lại phía trên viên cơm, đẩy nó xuống.', 'Stop 2, oesophagus: the tube squeezes above the ball of rice and pushes it down.'),
+              text: q('**Thực quản** bóp từng đợt, đẩy cơm xuống dạ dày.', 'The **oesophagus** squeezes in waves and pushes the rice down to the stomach.') },
+            { svg: STOP.stomach, alt: q('Chặng 3, dạ dày: túi cong hình chữ J, bên trong cơm đã nhuyễn.', 'Stop 3, stomach: a J-shaped bag; inside, the rice is now mushy.'),
+              text: q('**Dạ dày** co bóp, nhào cơm nhuyễn như cháo.', 'The **stomach** squeezes and churns the rice into mush, like porridge.') },
+            { svg: STOP.small, alt: q('Chặng 4, ruột non: ống dài cuộn nhiều vòng. Hạt chất bổ dưỡng đi sang mạch máu.', 'Stop 4, small intestine: a long coiled tube. Bits of nutrients move into a blood vessel.'),
+              text: q('Ở **ruột non**, thức ăn thành chất bổ dưỡng, thấm vào máu.', 'In the **small intestine**, food becomes nutrients that pass into the blood.') },
+            { svg: STOP.large, alt: q('Chặng 5, ruột già: ống to, nước đi ra ngoài ống, còn lại cục bã màu nâu.', 'Stop 5, large intestine: a wide tube; water leaves it, and brown lumps of waste are left.'),
+              text: q('Cặn bã xuống **ruột già**. Ruột già hút bớt nước, cặn bã thành phân.', 'Waste goes to the **large intestine**. It takes back water, and the waste becomes poo.') },
+            { svg: STOP.anus, alt: q('Chặng 6, hậu môn: cục phân đi ra ngoài, bên cạnh là cái bồn cầu.', 'Stop 6, anus: the poo leaves the body; a toilet is next to it.'),
+              text: q('Phân được thải ra ngoài qua **hậu môn**.', 'The poo leaves the body through the **anus**.') }
+          ] },
+          { type: 'callout', kind: 'myth', text: q('**“Thức ăn rơi thẳng xuống bụng.”** Chưa đúng. Thực quản bóp, đẩy thức ăn đi xuống. Nhờ vậy, phi hành gia ở trạm vũ trụ vẫn nuốt được.',
+            '**“Food just falls into your tummy.”** Not true. The oesophagus squeezes and pushes food down. That is why astronauts in a space station can still swallow.') },
+          { type: 'check', question: { id: 'c-after-stomach', type: 'mcq', kind: 'explain',
+            prompt: q('Miếng cơm ra khỏi dạ dày thì đi tới đâu?', 'Where does the rice go after the stomach?'),
+            options: [
+              { text: q('Ruột già', 'Large intestine'), feedback: q('Ruột già ở sau ruột non. Cơm phải qua ruột non trước, nơi chất bổ dưỡng vào máu.', 'The large intestine comes after the small one. The rice goes through the small intestine first, where nutrients enter the blood.') },
+              { text: q('Ruột non', 'Small intestine'), correct: true, feedback: q('Đúng. Sau dạ dày là ruột non, chặng số 4.', 'Yes. After the stomach comes the small intestine, stop number 4.') },
+              { text: q('Hậu môn', 'Anus'), feedback: q('Hậu môn là chặng cuối. Ở giữa còn ruột non và ruột già.', 'The anus is the last stop. The small and large intestines come in between.') }
+            ],
+            explain: q('Miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn.', 'Mouth, oesophagus, stomach, small intestine, large intestine, anus.') } },
+          { type: 'figure', svg: picGlands,
+            alt: q('Cùng cơ thể, ống tiêu hoá vẽ mờ. Nổi rõ: tuyến nước bọt cạnh miệng, gan to ở bụng trên bên phải cơ thể, tuỵ nằm dưới dạ dày.', 'The same body with the tract drawn faint. Standing out: salivary glands by the mouth, the big liver in the upper right of the body, the pancreas under the stomach.'),
+            caption: q('Tuyến tiêu hoá nằm ngoài ống. Chúng tiết dịch giúp biến đổi thức ăn.', 'Digestive glands sit outside the tube. Their juices help change the food.') },
+          { type: 'chain', title: q('Ăn để làm gì?', 'Why do we eat?'), items: [
+            { svg: picUse, alt: q('Bát cơm, một mũi tên tới bạn nhỏ (nuôi cơ thể), một mũi tên tới bồn cầu (thải cặn bã).', 'A bowl of rice; one arrow goes to a child (feeds the body), one to a toilet (removes waste).'),
+              text: q('Cơ quan tiêu hoá biến thức ăn thành chất bổ dưỡng, thải cặn bã.', 'The digestive system turns food into nutrients and gets rid of waste.') },
+            { svg: picEnergy, alt: q('Bát cơm, mũi tên tới một bạn nhỏ đang chạy đá bóng.', 'A bowl of rice, an arrow to a child running after a ball.'),
+              text: q('Chất bổ dưỡng cho con sức để chạy, học và chơi.', 'Nutrients give you energy to run, learn and play.') },
+            { svg: picGrow, alt: q('Một bạn nhỏ thấp, mũi tên tới bạn đó cao hơn. Bên cạnh là miếng băng dán vết xước.', 'A short child, an arrow to the same child taller. Next to it, a plaster for a scrape.'),
+              text: q('Chất bổ dưỡng giúp con lớn lên, vết xước mau lành.', 'Nutrients help you grow and help a scrape heal fast.') },
+            { svg: picWarm, alt: q('Trời lạnh, gió thổi. Bạn nhỏ quàng khăn, quanh người có vòng ấm màu cam.', 'A cold, windy day. A child in a scarf, with orange warm rings around the body.'),
+              text: q('Thức ăn còn giúp cơ thể con giữ ấm.', 'Food also helps your body stay warm.') },
+            { svg: picSun, alt: q('Mặt Trời chiếu vào cây lúa, cây lúa cho cơm, cơm cho bạn nhỏ.', 'The Sun shines on a rice plant, the plant gives rice, the rice feeds a child.'),
+              text: q('Sức trong thức ăn lúc đầu đến từ Mặt Trời, qua cây lúa.', 'The energy in food first came from the Sun, through the rice plant.') }
+          ] },
+          { type: 'figure', svg: picNavel,
+            alt: q('Cơ thể nhìn từ phía trước. Dạ dày sáng lên ở bụng trên, lệch về bên trái cơ thể. Rốn nằm thấp hơn, giữa các vòng ruột.', 'A body seen from the front. The stomach is lit in the upper belly, towards the body’s left. The navel is lower down, among the loops of intestine.'),
+            caption: q('Dạ dày ở bụng trên, lệch bên trái. Quanh rốn là ruột.', 'The stomach is in the upper belly, on the left. Around the navel are the intestines.') },
+          { type: 'callout', kind: 'myth', text: q('**“Dạ dày nằm ở rốn.”** Chưa đúng. Dạ dày ở bụng trên, lệch về bên trái, dưới xương sườn. Quanh rốn là ruột non.',
+            '**“The stomach is behind the belly button.”** Not true. It is in the upper belly, on the left, under the ribs. Around the belly button is the small intestine.') },
+          { type: 'figure', svg: picLengths,
+            alt: q('Hai ống kéo thẳng ra. Ruột non nhỏ nhưng dài gần hết khung hình. Ruột già to hơn nhưng ngắn hơn nhiều.', 'Two tubes stretched out. The small intestine is thin but goes almost all the way across. The large intestine is wider but much shorter.'),
+            caption: q('Kéo thẳng ra, ruột non dài hơn ruột già nhiều. Ruột già to hơn nhưng ngắn hơn.', 'Stretched out, the small intestine is much longer. The large intestine is wider but shorter.') },
+          { type: 'chain', title: q('Giữ cơ quan tiêu hoá khoẻ', 'Keep your digestive system healthy'), items: [
+            { svg: picClean, alt: q('Rửa tay dưới vòi nước, nồi thức ăn đang sôi, ấm nước đun sôi.', 'Hands washed under a tap, a pot of food cooking, a kettle of boiling water.'),
+              text: q('Rửa tay, ăn chín, uống sôi để tránh vi khuẩn gây đau bụng.', 'Wash your hands, eat cooked food and drink boiled water to keep out germs.') },
+            { svg: picChew, alt: q('Bên trái: răng nhai cơm thành mẩu nhỏ, dấu đúng. Bên phải: miếng cơm to nuốt vội, dấu sai.', 'Left: a tooth chews rice into small bits, a tick. Right: a big lump swallowed fast, a cross.'),
+              text: q('Nhai kĩ, thức ăn nhỏ và mềm, dạ dày đỡ vất vả.', 'Chew well: the food is small and soft, and the stomach works less hard.') },
+            { svg: picMeals, alt: q('Ba bát cơm dưới Mặt Trời buổi sáng, Mặt Trời buổi trưa và Mặt Trăng buổi tối.', 'Three bowls of rice under the morning Sun, the noon Sun and the evening Moon.'),
+              text: q('Ăn đủ bữa, đúng giờ, không ăn quá no.', 'Eat every meal, on time, and do not overeat.') },
+            { svg: picRest, alt: q('Bên trái: bạn ngồi nghỉ trên ghế, dấu đúng. Bên phải: bạn chạy ngay sau bữa ăn, dấu sai.', 'Left: a child resting on a chair, a tick. Right: a child running straight after a meal, a cross.'),
+              text: q('Ăn xong, nghỉ một lát rồi mới chạy nhảy.', 'After eating, rest a while before you run and jump.') },
+            { svg: picWaterVeg, alt: q('Một cốc nước, bó rau xanh và quả chuối.', 'A glass of water, some greens and a banana.'),
+              text: q('Uống đủ nước, ăn rau, quả để đi ngoài dễ dàng.', 'Drink enough water and eat fruit and vegetables so poo comes out easily.') }
+          ] },
+          { type: 'callout', kind: 'warning', text: q('Ăn chậm, nhai kĩ. Không vừa ăn vừa cười đùa, chạy nhảy, kẻo hóc, sặc. Cá có xương thì nhờ người lớn gỡ.',
+            'Eat slowly and chew well. Do not laugh, play or run while eating, or you may choke. Ask an adult to take the bones out of fish.') },
+          { type: 'check', question: { id: 'c-run', type: 'mcq', kind: 'predict',
+            prompt: q('Ăn trưa xong, Bin chạy ra sân đá bóng ngay. Điều gì dễ xảy ra?', 'Bin finishes lunch and runs out to play football at once. What is likely to happen?'),
+            options: [
+              { text: q('Bin dễ bị đau bụng', 'Bin may get a tummy ache'), correct: true, feedback: q('Đúng. Dạ dày đang co bóp, nhào thức ăn. Nên nghỉ một lát rồi mới chạy.', 'Yes. The stomach is busy churning the food. Rest a while before running.') },
+              { text: q('Cơm tiêu hoá nhanh hơn', 'The rice is digested faster'), feedback: q('Chạy nhảy không làm cơm tiêu nhanh hơn. Dạ dày đang làm việc, chạy ngay dễ đau bụng.', 'Running does not digest food faster. The stomach is busy, and running at once can hurt.') },
+              { text: q('Bin sẽ lớn nhanh hơn', 'Bin will grow faster'), feedback: q('Con lớn nhờ chất bổ dưỡng từ thức ăn, không nhờ chạy ngay sau bữa ăn.', 'You grow from the nutrients in food, not from running straight after a meal.') }
+            ],
+            explain: q('Ăn xong, nghỉ một lát để dạ dày làm việc.', 'After eating, rest a while and let the stomach work.') } },
+          { type: 'callout', kind: 'model', text: q('Hình vẽ đơn giản, như con nhìn bạn đứng đối diện. Ruột thật dài hơn, cuộn nhiều vòng hơn trong hình.',
+            'The pictures are simple, as if you look at a friend facing you. Real intestines are longer, with more loops than in the drawing.') }
+        ]
+      },
+
+      /* 4 ---------------------------------------------------------------- */
+      summary: {
+        figure: { svg: mapPic,
+          alt: q('Sơ đồ cả bài. Giữa là chữ cơ quan tiêu hoá. Bốn ô: ống tiêu hoá 6 chặng; tuyến tiêu hoá; nuôi cơ thể; thải cặn bã. Dưới cùng: thói quen tốt (rửa tay, ăn chín, nhai kĩ, đúng giờ).',
+            'Map of the lesson. In the middle: the digestive system. Four boxes: the tract with 6 stops; digestive glands; feeds the body; removes waste. At the bottom: good habits (wash hands, cooked food, chew well, on time).'),
+          caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
+        keyPoints: [
+          { svg: picTract, alt: q('Ống tiêu hoá 6 chặng, đánh số.', 'The digestive tract, 6 numbered stops.'),
+            text: q('Miếng cơm đi qua 6 chặng nối nhau.', 'The rice passes 6 stops, one after another.') },
+          { svg: picGlands, alt: q('Tuyến nước bọt, gan, tuỵ.', 'Salivary glands, liver, pancreas.'),
+            text: q('Tuyến tiêu hoá: nước bọt, gan, tuỵ.', 'Digestive glands: salivary glands, liver, pancreas.') },
+          { svg: STOP.small, alt: q('Chất bổ dưỡng từ ruột non đi vào máu.', 'Nutrients go from the small intestine into the blood.'),
+            text: q('Ruột non đưa chất bổ dưỡng vào máu.', 'The small intestine sends nutrients into the blood.') },
+          { svg: picUse, alt: q('Thức ăn nuôi cơ thể, cặn bã thải ra.', 'Food feeds the body; waste leaves.'),
+            text: q('Nuôi cơ thể, thải cặn bã ra ngoài.', 'Feeds the body, sends waste out.') },
+          { svg: STOP.large, alt: q('Ruột già hút nước, cặn bã thành phân.', 'The large intestine takes back water; waste becomes poo.'),
+            text: q('Ruột già hút nước, bã thành phân.', 'The large intestine takes water; waste becomes poo.') },
+          { svg: picHabits, alt: q('Rửa tay, ăn chín, nhai kĩ, ăn đúng giờ.', 'Wash hands, cooked food, chew well, eat on time.'),
+            text: q('Rửa tay, ăn chín, nhai kĩ, đúng giờ.', 'Wash hands, eat cooked food, chew well, eat on time.') }
+        ],
+        links: [
+          { lesson: 's3-plant-parts', note: q('Lá cây dùng ánh sáng làm ra thức ăn. Vì thế sức trong bát cơm lúc đầu đến từ Mặt Trời.', 'Leaves use light to make food. That is why the energy in a bowl of rice first came from the Sun.') }
+        ]
+      },
+
+      /* 5 ---------------------------------------------------------------- */
+      practice: {
+        questions: [
+          { id: 'p-order', type: 'order', kind: 'explain',
+            prompt: q('Xếp các bộ phận theo đường đi của miếng cơm, từ đầu đến cuối.', 'Put the parts in the order the rice passes them, from first to last.'),
+            items: [
+              { text: q('Miệng', 'Mouth') },
+              { text: q('Thực quản', 'Oesophagus') },
+              { text: q('Dạ dày', 'Stomach') },
+              { text: q('Ruột non', 'Small intestine') },
+              { text: q('Ruột già', 'Large intestine') },
+              { text: q('Hậu môn', 'Anus') }
+            ],
+            wrongFeedback: q('Con nhớ lại trò chơi: cơm vào miệng trước, ra ở hậu môn sau cùng. Dạ dày ở giữa thực quản và ruột non.', 'Think of the game: the rice goes into the mouth first and leaves at the anus last. The stomach is between the oesophagus and the small intestine.'),
+            explain: q('Miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn: một đường ống liền.', 'Mouth, oesophagus, stomach, small intestine, large intestine, anus: one long tube.') },
+
+          { id: 'p-jobs', type: 'classify', kind: 'explain',
+            prompt: q('Việc này diễn ra ở đâu?', 'Where does this happen?'),
+            buckets: [{ id: 'mouth', label: q('Miệng', 'Mouth') }, { id: 'stomach', label: q('Dạ dày', 'Stomach') }, { id: 'small', label: q('Ruột non', 'Small intestine') }, { id: 'large', label: q('Ruột già', 'Large intestine') }],
+            items: [
+              { text: q('Răng nghiền nhỏ thức ăn', 'Teeth grind the food'), bucket: 'mouth', feedback: q('Răng ở trong miệng. Nhai là việc đầu tiên.', 'Teeth are in the mouth. Chewing is the first job.') },
+              { text: q('Nước bọt làm thức ăn mềm, ướt', 'Saliva makes food soft and wet'), bucket: 'mouth', feedback: q('Nước bọt chảy vào miệng, giúp cơm dễ nuốt.', 'Saliva flows into the mouth and makes the rice easy to swallow.') },
+              { text: q('Co bóp, nhào thức ăn nhuyễn', 'Churns food into mush'), bucket: 'stomach', feedback: q('Dạ dày như một cái túi biết bóp, nhào thức ăn như cháo.', 'The stomach is like a bag that squeezes food into porridge.') },
+              { text: q('Chất bổ dưỡng thấm vào máu', 'Nutrients pass into the blood'), bucket: 'small', feedback: q('Chất bổ dưỡng thấm qua thành ruột non vào máu.', 'Nutrients pass through the wall of the small intestine into the blood.') },
+              { text: q('Gan, tuỵ đổ dịch vào đây', 'The liver and pancreas pour juices in here'), bucket: 'small', feedback: q('Dịch của gan và tuỵ chảy vào ruột non.', 'Juices from the liver and pancreas flow into the small intestine.') },
+              { text: q('Hút bớt nước, cặn bã thành phân', 'Takes back water, waste becomes poo'), bucket: 'large', feedback: q('Ruột già hút nước từ cặn bã, tạo thành phân.', 'The large intestine takes water from the waste and makes poo.') }
+            ],
+            explain: q('Mỗi bộ phận làm một việc. Cả đường ống cùng làm thì thức ăn mới thành chất bổ dưỡng.', 'Each part has its own job. Only all of them together turn food into nutrients.') },
+
+          { id: 'p-gulp', type: 'mcq', kind: 'find-error',
+            prompt: q('Na nói: “Ăn càng nhanh càng tốt, dạ dày sẽ nghiền hộ.” Na sai ở đâu?', 'Na says: “Eat as fast as you can, the stomach will grind it for you.” What is wrong?'),
+            options: [
+              { text: q('Dạ dày không có răng để nghiền', 'The stomach has no teeth to grind'), correct: true, feedback: q('Đúng. Chỉ răng mới nghiền nhỏ được. Miếng to làm dạ dày vất vả, lại dễ hóc.', 'Yes. Only teeth can grind food small. Big bites make the stomach work hard, and you may choke.') },
+              { text: q('Na đúng, dạ dày nghiền được hết', 'Na is right, the stomach grinds it all'), feedback: q('Dạ dày chỉ co bóp, nhào trộn, không có răng. Ăn vội còn dễ hóc, sặc.', 'The stomach only squeezes and churns; it has no teeth. Eating fast can also make you choke.') },
+              { text: q('Na sai vì ăn nhanh hại răng', 'Na is wrong, eating fast hurts teeth'), feedback: q('Ăn nhanh không làm hỏng răng ngay. Cái hại là miếng chưa nhai kĩ, khó tiêu và dễ hóc.', 'Eating fast does not break your teeth. The problem is unchewed bites: hard to digest and easy to choke on.') }
+            ],
+            explain: q('Răng nghiền, dạ dày nhào. Ăn chậm, nhai kĩ.', 'Teeth grind, the stomach churns. Eat slowly and chew well.') },
+
+          { id: 'p-glands', type: 'classify', kind: 'explain',
+            prompt: q('Thức ăn có đi qua bộ phận này không?', 'Does food pass through this part?'),
+            buckets: [{ id: 'tube', label: q('Có, thức ăn đi qua', 'Yes, food passes through') }, { id: 'gland', label: q('Không, đó là tuyến tiêu hoá', 'No, it is a digestive gland') }],
+            items: [
+              { text: q('Miệng', 'Mouth'), bucket: 'tube', feedback: q('Miệng là chặng đầu tiên của đường ống.', 'The mouth is the first stop of the tube.') },
+              { text: q('Dạ dày', 'Stomach'), bucket: 'tube', feedback: q('Thức ăn nằm trong dạ dày để được nhào nhuyễn.', 'Food stays in the stomach to be churned.') },
+              { text: q('Ruột già', 'Large intestine'), bucket: 'tube', feedback: q('Cặn bã đi qua ruột già rồi mới ra ngoài.', 'Waste passes through the large intestine before it leaves.') },
+              { text: q('Tuyến nước bọt', 'Salivary glands'), bucket: 'gland', feedback: q('Tuyến nước bọt ở cạnh miệng, chỉ đưa nước bọt vào miệng.', 'Salivary glands sit by the mouth and only send saliva into it.') },
+              { text: q('Gan', 'Liver'), bucket: 'gland', feedback: q('Gan nằm ngoài ống. Thức ăn không đi qua gan, chỉ dịch của gan chảy vào ruột non.', 'The liver is outside the tube. Food never passes through it; only its juice flows into the small intestine.') },
+              { text: q('Tuỵ', 'Pancreas'), bucket: 'gland', feedback: q('Tuỵ nằm dưới dạ dày, đưa dịch tuỵ vào ruột non.', 'The pancreas sits under the stomach and sends its juice into the small intestine.') }
+            ],
+            explain: q('Thức ăn đi trong ống. Tuyến tiêu hoá ở ngoài ống, chỉ gửi dịch vào.', 'Food travels inside the tube. Digestive glands sit outside and only send juices in.') },
+
+          { id: 'p-water', type: 'mcq', kind: 'what-if',
+            prompt: q('Nếu con uống quá ít nước, cặn bã ở ruột già bị hút khô thì sao?', 'If you drink too little water and the waste in the large intestine dries out, what happens?'),
+            options: [
+              { text: q('Phân lỏng như nước', 'The poo is runny like water'), feedback: q('Ngược lại. Ruột già hút nước đi, nên thiếu nước thì phân càng khô.', 'The opposite. The large intestine takes water away, so with too little water the poo gets drier.') },
+              { text: q('Phân khô, cứng, khó đi ngoài', 'The poo is dry, hard to push out'), correct: true, feedback: q('Đúng. Thiếu nước, phân khô và cứng. Nên uống đủ nước, ăn rau.', 'Yes. Without enough water, poo is dry and hard. Drink enough water and eat vegetables.') },
+              { text: q('Cơ thể nhận nhiều chất bổ hơn', 'The body gets more nutrients'), feedback: q('Chất bổ dưỡng vào máu ở ruột non, không ở ruột già. Uống ít nước không làm có thêm chất bổ.', 'Nutrients enter the blood in the small intestine, not the large one. Less water does not mean more nutrients.') }
+            ],
+            explain: q('Ruột già hút bớt nước. Uống đủ nước để phân mềm.', 'The large intestine takes back water. Drink enough to keep poo soft.') },
+
+          { id: 'p-length', type: 'mcq', kind: 'explain',
+            prompt: q('Kéo thẳng ra, ruột nào dài hơn?', 'Stretched out, which intestine is longer?'),
+            options: [
+              { text: q('Ruột già', 'Large intestine'), feedback: q('Ruột già to hơn nên trông có vẻ dài. Kéo thẳng ra, ruột non dài hơn nhiều.', 'The large intestine is wider, so it looks long. Stretched out, the small intestine is much longer.') },
+              { text: q('Ruột non', 'Small intestine'), correct: true, feedback: q('Đúng. Ruột non nhỏ nhưng rất dài, phải cuộn nhiều vòng mới vừa bụng.', 'Yes. The small intestine is thin but very long, so it coils up to fit in the belly.') },
+              { text: q('Dài bằng nhau', 'They are the same'), feedback: q('Không bằng nhau. Nhìn hình hai ống kéo thẳng: ruột non dài hơn nhiều.', 'They are not the same. Look at the two stretched tubes: the small intestine is much longer.') }
+            ],
+            explain: q('“Non” và “già” không nói về độ dài. Ruột non nhỏ mà dài, ruột già to mà ngắn.', '“Small” and “large” tell the width, not the length. The small one is thin and long; the large one is wide and short.') },
+
+          { id: 'p-navel', type: 'mcq', kind: 'find-error',
+            prompt: q('Tí chỉ vào rốn và nói: “Dạ dày ở đây.” Dạ dày ở đâu?', 'Ti points at his belly button and says: “My stomach is here.” Where is it really?'),
+            options: [
+              { text: q('Ngay sau rốn, như Tí nói', 'Right behind the belly button'), feedback: q('Sau rốn là các vòng ruột non. Dạ dày nằm cao hơn, ở bụng trên.', 'Behind the belly button are loops of small intestine. The stomach is higher up, in the upper belly.') },
+              { text: q('Trong ngực, cạnh tim', 'In the chest, next to the heart'), feedback: q('Trong ngực là tim và phổi. Dạ dày ở thấp hơn, dưới xương sườn.', 'The heart and lungs are in the chest. The stomach is lower, under the ribs.') },
+              { text: q('Bụng trên, lệch bên trái', 'Upper belly, on the left'), correct: true, feedback: q('Đúng. Dạ dày ở bụng trên, lệch trái, dưới xương sườn.', 'Yes. The stomach is in the upper belly, on the left, under the ribs.') }
+            ],
+            explain: q('Dạ dày ở bụng trên, bên trái. Quanh rốn là ruột.', 'The stomach is in the upper left belly. The intestines are around the belly button.') }
+        ]
+      },
+
+      /* 6 ---------------------------------------------------------------- */
+      apply: {
+        intro: q('Nhà Bin đang ăn tối. Con xem các bạn ăn uống thế nào nhé.', 'Bin’s family is having dinner. Look at how the children eat.'),
+        figure: { svg: picTable,
+          alt: q('Ba bạn nhỏ. Bạn A rửa tay trước khi ăn. Bạn B ngồi ăn chậm, nhai kĩ bên bàn. Bạn C vừa ăn xong đã chạy đi.', 'Three children. A washes hands before eating. B sits at the table eating slowly and chewing well. C has just eaten and is running off.') },
+        questions: [
+          { id: 'a-table', type: 'mcq', kind: 'real-world',
+            prompt: q('Trong hình, bạn nào có thói quen chưa tốt?', 'In the picture, who has a habit that is not good?'),
+            options: [
+              { text: q('Bạn A rửa tay trước khi ăn', 'A, washing hands before eating'), feedback: q('Rửa tay trước khi ăn là thói quen tốt. Tay sạch thì vi khuẩn không vào bụng.', 'Washing hands before eating is a good habit. Clean hands keep germs out.') },
+              { text: q('Bạn B ăn chậm, nhai kĩ', 'B, eating slowly and chewing well'), feedback: q('Ăn chậm, nhai kĩ giúp dạ dày đỡ vất vả. Đây là thói quen tốt.', 'Eating slowly and chewing well helps the stomach. This is a good habit.') },
+              { text: q('Bạn C ăn xong chạy ngay', 'C, running straight after eating'), correct: true, feedback: q('Đúng. Vừa ăn xong mà chạy nhảy ngay thì dễ đau bụng.', 'Yes. Running right after a meal can give you a tummy ache.') }
+            ],
+            explain: q('Ăn xong, nghỉ một lát rồi mới chạy nhảy.', 'After eating, rest a while before running.') },
+
+          { id: 'a-sort', type: 'classify', kind: 'real-world',
+            prompt: q('Việc này tốt hay chưa tốt cho cơ quan tiêu hoá?', 'Is this good or not good for the digestive system?'),
+            buckets: [{ id: 'good', label: q('Tốt', 'Good') }, { id: 'bad', label: q('Chưa tốt', 'Not good') }],
+            items: [
+              { text: q('Uống nước đã đun sôi', 'Drink boiled water'), bucket: 'good', feedback: q('Đun sôi giết bớt vi khuẩn trong nước.', 'Boiling kills many germs in the water.') },
+              { text: q('Ăn sáng trước khi đi học', 'Have breakfast before school'), bucket: 'good', feedback: q('Ăn sáng cho con sức để học cả buổi.', 'Breakfast gives you energy for the whole morning.') },
+              { text: q('Ăn rau xanh, uống đủ nước', 'Eat greens, drink enough water'), bucket: 'good', feedback: q('Rau và nước giúp phân mềm, đi ngoài dễ.', 'Vegetables and water keep poo soft.') },
+              { text: q('Bỏ bữa sáng vì dậy muộn', 'Skip breakfast after getting up late'), bucket: 'bad', feedback: q('Bụng đói lâu, con mệt, khó học. Nên ăn đủ bữa.', 'A long empty tummy makes you tired. Eat every meal.') },
+              { text: q('Ăn quá no, căng cả bụng', 'Eat so much your tummy is tight'), bucket: 'bad', feedback: q('Ăn quá no làm dạ dày căng, bụng khó chịu.', 'Too much food stretches the stomach and feels bad.') },
+              { text: q('Ăn quả chưa rửa', 'Eat fruit without washing it'), bucket: 'bad', feedback: q('Vỏ quả chưa rửa có thể dính đất và vi khuẩn.', 'Unwashed fruit may have dirt and germs on it.') }
+            ],
+            explain: q('Ăn sạch, ăn đủ bữa, đúng giờ, không quá no.', 'Eat clean food, every meal, on time, and not too much.') },
+
+          { id: 'a-drink', type: 'mcq', kind: 'real-world',
+            prompt: q('Đi chơi về, con khát. Con nên uống nước nào?', 'You come home thirsty. Which water should you drink?'),
+            options: [
+              { text: q('Nước lã lấy ở vòi', 'Tap water that is not boiled'), feedback: q('Nước lã có thể có vi khuẩn. Nên uống nước đã đun sôi.', 'Unboiled water may have germs. Drink boiled water.') },
+              { text: q('Nước đã đun sôi để nguội', 'Water that was boiled and cooled'), correct: true, feedback: q('Đúng. Đun sôi giết bớt vi khuẩn. Đó là “uống sôi”.', 'Yes. Boiling kills many germs. That is what “drink boiled water” means.') },
+              { text: q('Nước giếng, vì nhìn trong veo', 'Well water, because it looks clear'), feedback: q('Nước trông trong vẫn có thể có vi khuẩn rất nhỏ, mắt không thấy được.', 'Clear-looking water can still have germs too small to see.') }
+            ],
+            explain: q('Uống nước đã đun sôi để nguội.', 'Drink water that has been boiled and cooled.') },
+
+          { id: 'a-heal', type: 'mcq', kind: 'real-world',
+            prompt: q('Bin ngã, xước đầu gối. Vài hôm sau vết xước lành. Cơ thể lấy gì để làm lành?', 'Bin falls and scrapes his knee. A few days later it has healed. What did his body use to heal it?'),
+            options: [
+              { text: q('Chất bổ dưỡng từ thức ăn', 'Nutrients from food'), correct: true, feedback: q('Đúng. Chất bổ dưỡng theo máu tới chỗ xước, giúp làm da mới.', 'Yes. Nutrients travel in the blood to the scrape and help make new skin.') },
+              { text: q('Ánh nắng chiếu vào vết xước', 'Sunlight shining on the scrape'), feedback: q('Nắng không làm ra da mới. Cơ thể dùng chất bổ dưỡng từ thức ăn.', 'Sunlight does not make new skin. The body uses nutrients from food.') },
+              { text: q('Không cần gì, tự lành thôi', 'Nothing, it just heals'), feedback: q('Vết xước lành được là nhờ cơ thể dùng chất bổ dưỡng từ thức ăn để làm da mới.', 'A scrape heals because the body uses nutrients from food to make new skin.') }
+            ],
+            explain: q('Thức ăn cho cơ thể chất để lớn và làm lành vết thương.', 'Food gives the body what it needs to grow and to heal.') }
+        ],
+        mission: q('**Thử ở nhà:**\n1. Ăn một thìa cơm trắng, nhai thật lâu, khoảng 30 lần. Cơm có ngọt dần không?\n2. Đặt nhẹ tay lên cổ rồi nuốt một ngụm nước. Cổ con nhích lên khi nuốt. Sau đó thực quản đẩy nước xuống dạ dày.\n3. Đặt tay lên bụng trên, bên trái, dưới xương sườn: dạ dày ở đó. Rốn thì thấp hơn.\nNgồi yên khi ăn uống, đừng vừa ăn vừa cười đùa.',
+          '**Try at home:**\n1. Eat a spoonful of plain rice and chew it for a long time, about 30 times. Does it get sweeter?\n2. Put your hand gently on your throat and swallow some water. Your throat moves up as you swallow. Then the oesophagus pushes the water down to the stomach.\n3. Put your hand on your upper belly, on the left, under the ribs: your stomach is there. The belly button is lower.\nSit still while you eat and drink; do not laugh and play with food in your mouth.')
+      },
+
+      /* 7 ---------------------------------------------------------------- */
+      review: {
+        cards: [
+          { id: 'path', front: q('Kể 6 chặng của miếng cơm theo thứ tự.', 'Name the 6 stops of the rice in order.'),
+            back: q('Miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn.', 'Mouth, oesophagus, stomach, small intestine, large intestine, anus.') },
+          { id: 'swallow', front: q('Thức ăn đi từ miệng xuống dạ dày như thế nào?', 'How does food get from the mouth to the stomach?'),
+            back: q('Thực quản bóp từng đợt, đẩy thức ăn xuống. Thức ăn không tự rơi.', 'The oesophagus squeezes in waves and pushes it down. It does not just fall.') },
+          { id: 'stomach-where', front: q('Dạ dày có nằm ở rốn không?', 'Is the stomach behind the belly button?'),
+            back: q('Không. Dạ dày ở bụng trên, lệch trái. Quanh rốn là ruột non.', 'No. It is in the upper belly, on the left. The small intestine is around the belly button.') },
+          { id: 'small-job', front: q('Ruột non làm việc gì?', 'What does the small intestine do?'),
+            back: q('Ở ruột non, thức ăn thành chất bổ dưỡng, thấm vào máu đi nuôi cơ thể.', 'There, food becomes nutrients that pass into the blood and feed the body.') },
+          { id: 'large-job', front: q('Ruột già làm việc gì?', 'What does the large intestine do?'),
+            back: q('Ruột già hút bớt nước. Cặn bã thành phân, ra ngoài qua hậu môn.', 'It takes back water. The waste becomes poo and leaves through the anus.') },
+          { id: 'glands', front: q('Tuyến tiêu hoá gồm những gì? Thức ăn có đi qua không?', 'What are the digestive glands? Does food pass through them?'),
+            back: q('Tuyến nước bọt, gan, tuỵ. Chúng nằm ngoài ống, chỉ gửi dịch vào. Thức ăn không đi qua.', 'Salivary glands, liver, pancreas. They sit outside the tube and only send juices in. Food does not pass through.') },
+          { id: 'why-eat', front: q('Vì sao con cần ăn?', 'Why do you need to eat?'),
+            back: q('Thức ăn cho con sức để chạy, học, chơi. Nó giúp con lớn, lành vết xước và giữ ấm.', 'Food gives you energy to run, learn and play. It helps you grow, heal scrapes and stay warm.') },
+          { id: 'chew', front: q('Vì sao nên ăn chậm, nhai kĩ?', 'Why should you eat slowly and chew well?'),
+            back: q('Thức ăn nhỏ, mềm, dạ dày đỡ vất vả. Ăn vội dễ hóc.', 'The food is small and soft, so the stomach works less. Eating fast can make you choke.') },
+          { id: 'after-meal', front: q('Ăn xong có nên chạy nhảy ngay không? Vì sao?', 'Should you run and jump right after eating? Why?'),
+            back: q('Không. Dạ dày đang co bóp, chạy ngay dễ đau bụng. Nghỉ một lát đã.', 'No. The stomach is busy churning; running at once can hurt. Rest a while first.') },
+          { id: 'sun-food', front: q('Sức trong bát cơm từ đâu ra?', 'Where does the energy in a bowl of rice come from?'),
+            back: q('Từ Mặt Trời. Lá lúa dùng ánh sáng làm thức ăn, cất vào hạt gạo. Xem bài các bộ phận của cây.', 'From the Sun. Rice leaves use light to make food and store it in the grains. See the plant parts lesson.') }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
