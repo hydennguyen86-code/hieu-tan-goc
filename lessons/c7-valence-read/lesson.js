@@ -3,7 +3,7 @@
 
   var lesson = {
     "id": "c7-valence-read",
-    "version": 1,
+    "version": 2,
     "minutes": 12,
     "summary": {
       "vi": "Tìm hoá trị từ công thức.",
@@ -243,8 +243,15 @@
           {
             "lesson": "c7-bonds",
             "note": {
-              "vi": "Dùng kiến thức ở bài trước để kiểm tra hai phía của ví dụ mới.",
-              "en": "Apply the previous lesson to check both sides of this example."
+              "vi": "Bài Liên kết giúp con hiểu vì sao nguyên tử kết hợp với nhau. Bài này dùng chỉ số để suy ra hoá trị.",
+              "en": "Bonding explains why atoms combine. This lesson uses their ratio to find valency."
+            }
+          },
+          {
+            "lesson": "c7-formula-write",
+            "note": {
+              "vi": "Đảo chiều sơ đồ. Từ hoá trị đã biết, tìm tỉ lệ rồi viết công thức.",
+              "en": "Reverse the steps: use known valencies to find the ratio and write the formula."
             }
           }
         ]
@@ -534,6 +541,52 @@
                 }
               }
             ]
+          },
+          {
+            "id": "a-bridge",
+            "type": "mcq",
+            "kind": "connect",
+            "prompt": {
+              "vi": "Hai Cl hoá trị I góp tổng 2 trong CaCl₂. Nếu lập công thức Ca với O hoá trị II, con chọn cặp chỉ số nào?",
+              "en": "Two Cl of valency I contribute 2 in CaCl₂. If O has valency II, which subscript pair fits Ca and O?"
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Ca : O = 1 : 1",
+                  "en": "Ca : O = 1 : 1"
+                },
+                "feedback": {
+                  "vi": "Ca có hoá trị II. Mỗi bên chỉ cần một nguyên tử để hai tích cùng bằng 2.",
+                  "en": "Ca has valency II. One atom on each side makes both products 2."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Ca : O = 1 : 2",
+                  "en": "Ca : O = 1 : 2"
+                },
+                "feedback": {
+                  "vi": "Tỉ lệ 1 : 2 hợp với Cl hoá trị I. Hai O hoá trị II góp tổng 4.",
+                  "en": "The ratio 1 : 2 fits Cl of valency I. Two O of valency II contribute 4."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Ca : O = 2 : 2",
+                  "en": "Ca : O = 2 : 2"
+                },
+                "feedback": {
+                  "vi": "Hai tích bằng nhau nhưng vẫn chia được cả hai chỉ số cho 2.",
+                  "en": "The products match, but both subscripts can still be divided by 2."
+                }
+              }
+            ],
+            "explain": {
+              "vi": "Tìm Ca hoá trị II từ CaCl₂ rồi ghép với O hoá trị II theo tỉ lệ 1 : 1.",
+              "en": "Find valency II for Ca from CaCl₂, then match it with O of valency II in a 1 : 1 ratio."
+            }
           }
         ]
       },
@@ -620,7 +673,28 @@
   lesson.steps.hook.figure = { svg: KL.svg.card(T(200, 105, 'Cu₂O     CuO', 'Cu₂O     CuO', { size: 44, weight: 800, fill: '#153054' }), 170),
     alt: { vi: 'Thẻ kí hiệu Cu₂O     CuO', en: 'Symbol card Cu₂O     CuO' } };
   lesson.steps.why.blocks[0].items = points.map(function (_, i) { return diagram(i); });
-  lesson.steps.summary.figure = diagram(2);
+  // The same example and visual order carry through all three short lessons.
+  var bridge = [
+    ['Tìm hoá trị', 'Find valency', 'MgCl₂  →  Mg (II)'],
+    ['Lập công thức', 'Write the formula', 'Mg (II) + Cl (I)  →  MgCl₂'],
+    ['Kiểm tra', 'Check the ratio', '1 × 2 = 2 × 1']
+  ].map(function (row, i) {
+    var y = 12 + 106 * i, active = i === 0;
+    return '<rect x="20" y="' + y + '" width="360" height="89" rx="15" fill="' + (active ? '#cfe3ff' : '#f2f5fa') + '" stroke="' + (active ? '#1e40af' : '#8496b1') + '" stroke-width="2"/>' +
+      T(200, y + 26, row[0], row[1], { size: 20, weight: 700, fill: '#153054' }) +
+      T(200, y + 76, row[2], row[2], { size: 23, weight: 700, fill: '#153054' }) +
+      (i < 2 ? KL.svg.arrow(200, y + 91, 200, y + 103, '#374e69', 2) : '');
+  }).join('');
+  lesson.steps.summary.figure = {
+    svg: KL.svg.card(bridge, 323),
+    alt: {"vi": "MgCl₂: một Mg hoá trị II và hai Cl hoá trị I. Cặp chỉ số 1 và 2 cân hai tích. Kiểm lại từng tích được 2.", "en": "MgCl₂: one Mg of valency II and two Cl of valency I. Subscripts 1 and 2 balance the products. Both products equal 2."},
+    caption: {"vi": "Biết công thức, con tìm hoá trị. Bài sau dùng hoá trị để lập lại công thức.", "en": "Use a formula to find valency. Next, use valency to write the formula."}
+  };
+  lesson.steps.apply.figure = {
+    svg: KL.svg.card(T(200, 62, "CaCl₂", "CaCl₂", { size: 32, weight: 800, fill: '#153054' }) +
+      T(200, 110, "Cl (I)", "Cl (I)", { size: 24, weight: 700, fill: '#153054' }), 145),
+    alt: {"vi": "Thẻ ghi CaCl₂ và Cl hoá trị I.", "en": "Card showing CaCl₂ and Cl of valency I."}
+  };
   lesson.steps.summary.keyPoints = points.map(function (_, i) { return diagram(i); });
   KL.registerLesson(lesson);
 })();
