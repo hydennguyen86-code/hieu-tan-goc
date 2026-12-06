@@ -90,6 +90,17 @@
     var lessonId = row.item.lesson || row.item.review;   // review: own mock-exam question linked to its lesson (js/mock-exams.js)
     if (lessonId && KL.nodes[lessonId]) row.feedback.appendChild(h('a', { href: '#/lesson/' + lessonId, 'data-act': 'review-lesson', 'data-lesson': lessonId },
       row.item.lesson ? bi(KL.nodes[lessonId].title, 'span') : [text('Xem lại bài: ', 'Review the lesson: ', 'span'), bi(KL.nodes[lessonId].title, 'span')]));
+    lockedNote(row.feedback, lessonId);
+  }
+  /** A lesson the learner has not opened yet: say so next to the link, and which lessons open it. */
+  function lockedNote(box, lessonId) {
+    var p = KL.store && KL.store.active && KL.store.active();
+    if (!p || !KL.nodes[lessonId] || !KL.mastery || KL.mastery.isUnlocked(p, lessonId)) return;
+    var need = KL.mastery.missingPrereqs(p, lessonId).map(function (id) { return KL.nodes[id].title; });
+    var vi = need.map(function (t) { return t.vi; }).join(', '), en = need.map(function (t) { return t.en; }).join(', ');
+    box.appendChild(h('p.semester-locked.muted.small', { 'data-role': 'review-locked', 'data-lesson': lessonId }, [ui.icon('lock', 16),
+      bi(need.length ? { vi: ' Bài này mở sau khi con học: ' + vi + '.', en: ' This lesson opens after: ' + en + '.' }
+        : { vi: ' Bài này chưa mở. Nhờ bố mẹ mở giúp.', en: ' This lesson is not open yet. Ask a parent to open it.' })]));
   }
   KL.semesterReview.ui = { questionField: questionField, showFeedback: showFeedback };
 

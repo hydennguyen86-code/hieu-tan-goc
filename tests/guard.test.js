@@ -231,3 +231,19 @@ test('a mistake on a retry wording (variants) keeps which wording it was, and op
   assert.notEqual(G.optionOf(q, '1').text.vi, G.optionOf(q, '1:1').text.vi);
   assert.equal(G.optionOf(q, '9'), null); assert.equal(G.optionOf(q, '5:0'), null); assert.equal(G.optionOf(null, '0'), null);
 });
+
+test('findQuestion: a question wins over a review card that reuses its id; the card is still found when no question has it', () => {
+  const KL = load({ lessons: true }).KL;
+  let clashes = 0;
+  Object.keys(KL.lessons).forEach((id) => {
+    const st = KL.lessons[id].steps;
+    const qs = st.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).concat(st.practice.questions, st.apply.questions);
+    (st.review.cards || []).forEach((c) => {
+      const q = qs.find((x) => x.id === c.id);
+      const hit = KL.guard.findQuestion(id, c.id);
+      if (q) { clashes++; assert.ok(hit && hit.q && hit.q.id === c.id && !hit.card, id + '/' + c.id + ' resolves to the question'); }
+      else assert.ok(hit && hit.card && hit.step === 'review', id + '/' + c.id + ' resolves to the card');
+    });
+  });
+  assert.ok(clashes > 0, 'the app still has lessons that reuse an id (m5-speed, m7-data…): keep this test meaningful');
+});
