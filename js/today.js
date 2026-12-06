@@ -49,7 +49,26 @@
     S('cong-sum', 'm7-congruent-triangles', 'tổng ba góc của tam giác', 'the angle sum of a triangle', 'p-angle'),
     S('cong-case', 'm7-congruent-triangles', 'các trường hợp bằng nhau của tam giác', 'the congruence cases for triangles', 'c-included p-scale p-ssa p-order p-asa a-frames a-hinge'),
     S('prism-faces', 'm7-prisms', 'mặt, cạnh và hình khai triển của lăng trụ', 'faces, edges and nets of prisms', 'c-count p-cube p-net a-cover'),
-    S('prism-volume', 'm7-prisms', 'thể tích hình hộp, lăng trụ', 'volume of boxes and prisms', 'p-double p-cube-volume a-trapezium')
+    S('prism-volume', 'm7-prisms', 'thể tích hình hộp, lăng trụ', 'volume of boxes and prisms', 'p-double p-cube-volume a-trapezium'),
+    /* lessons of the đợt 8 handoff (PR #22) */
+    S('pow-sign', 'm7-powers', 'dấu của luỹ thừa có cơ số âm', 'the sign of a power with a negative base', 'c-sign p-paren p-classify p-whatif p-val p-connect a-sign'),
+    S('pow-rules', 'm7-powers', 'nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa', 'multiplying and dividing powers of one base, and a power of a power', 'c-samebase c-powpow p-order'),
+    S('pow-value', 'm7-powers', 'cách tính giá trị của một luỹ thừa', 'working out the value of a power', 'c-power a-bacteria a-jar'),
+    S('real-sqrt', 'm7-real', 'căn bậc hai số học', 'arithmetic square roots', 'c-sqrt p-sqrt p-between p-err a-gym a-kheops'),
+    S('real-sets', 'm7-real', 'số vô tỉ, số thực và giá trị tuyệt đối', 'irrational numbers, real numbers and absolute value', 'c-cycle p-classify p-abs p-connect'),
+    S('real-line', 'm7-real', 'vị trí số thực trên trục số', 'placing real numbers on the number line', 'c-line a-line'),
+    S('real-round', 'm7-real', 'cách làm tròn số', 'rounding numbers', 'p-round p-whatif'),
+    S('data-kind', 'm7-data', 'loại dữ liệu và cách thu thập cho đại diện', 'kinds of data and collecting a fair sample', 'bus-line classify-rows representative predict connect-grade3'),
+    S('data-pie', 'm7-data', 'cách đọc và vẽ biểu đồ hình quạt tròn', 'reading and drawing pie charts', 'what-sector-means count-not-percent sector-angle two-classes breakfast-angle pie-or-line'),
+    S('data-line', 'm7-data', 'cách đọc biểu đồ đoạn thẳng', 'reading line graphs', 'steepest rain-gap between-points'),
+    S('rt-case', 'm7-right-triangle-congruence', 'các trường hợp bằng nhau của tam giác vuông', 'the congruence cases for right triangles', 'c-hg p-name p-hyp p-role p-connect p-turn a-ladder a-shelf'),
+    S('rt-angle', 'm7-right-triangle-congruence', 'hai góc nhọn của tam giác vuông', 'the two acute angles of a right triangle', 'p-angle'),
+    S('pop-addsub', 'm7-polynomial-operations', 'dấu khi cộng, trừ đa thức', 'signs when adding or subtracting polynomials', 'c-add-like c-sub-sign p-sub-sign p-degdrop p-order a-money'),
+    S('pop-mul', 'm7-polynomial-operations', 'cách nhân đơn thức, đa thức', 'multiplying monomials and polynomials', 'c-area p-mul-missing p-mono-dist p-exp-rule a-path a-age'),
+    S('pop-check', 'm7-polynomial-operations', 'cách thử lại kết quả bằng một số cụ thể', 'checking a result by putting in a number', 'c-check p-check-value'),
+    S('tm-centroid', 'm7-triangle-medians-bisectors', 'trung tuyến và trọng tâm', 'medians and the centroid', 'c-mid q-median-def q-ga q-gn q-board'),
+    S('tm-bisector', 'm7-triangle-medians-bisectors', 'giao điểm ba đường phân giác', 'the point where the three angle bisectors meet', 'q-equal-dist q-paint q-connect-isosceles'),
+    S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count')
   ];
   var BY_Q = {};
   SKILLS.forEach(function (s) { s.qs.forEach(function (q) { BY_Q[s.lesson + '|' + q] = s; }); });

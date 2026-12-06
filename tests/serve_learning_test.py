@@ -32,6 +32,10 @@ class AssetPaths(unittest.TestCase):
         self.assertEqual(origin.asset_path(ROOT, "/css/app.css?v=2"), ROOT / "css/app.css")
         self.assertIsNotNone(origin.asset_path(ROOT, "/lessons/p7-magnet/lesson.js"))
         self.assertIsNotNone(origin.asset_path(ROOT, "/exams/toan3-t1.js"))
+        # every script index.html loads must be served in hosted mode (drills/toan7-skills.js was missing once)
+        import re as _re
+        for src in _re.findall(r'<script src="([^"]+)"', (ROOT / "index.html").read_text(encoding="utf-8")):
+            self.assertIsNotNone(origin.asset_path(ROOT, "/" + src), src)
         for path in (
             "/.git/config", "/docs/BRIEF.md", "/gold-relay.py", "/js/", "/package.json",
             "/tests/core.test.js", "/js/../gold-relay.py", "/js/%2e%2e/gold-relay.py",
