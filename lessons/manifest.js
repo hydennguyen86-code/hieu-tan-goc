@@ -317,6 +317,7 @@ KL.defineManifest({
       title: { vi: 'Trái Đất và các đới khí hậu', en: 'The Earth and its climate zones' },
       ref: { vi: 'TNXH 3 · Trái Đất và bầu trời', en: 'Nature & Society 3 · Earth and sky' },
       prerequisites: [], related: ['s3-day-night'] },
+    { id: 'm3-muldiv-100000', grade: 3, subject: 'math', owner: 'Opus', title: { vi: 'Nhân, chia trong phạm vi 100 000', en: 'Multiplying and dividing within 100 000' }, ref: { vi: 'Toán 3 · Chủ đề 14 · Bài 70–72', en: 'Maths 3 · Topic 14 · Lessons 70–72' }, prerequisites: ['m3-ops-100000', 'm3-ops-10000'], related: ['m3-mul-div'] },
 
     /* ---------- Đợt 7 (GPT) ---------- */
     { id: 'c7-periodic-table', grade: 7, subject: 'chemistry', owner: 'GPT',
@@ -418,6 +419,35 @@ KL.defineManifest({
     { id: 'm7-triangle-medians-bisectors', grade: 7, subject: 'math', owner: 'Qwen',
       title: { vi: 'Ba đường trung tuyến, ba đường phân giác của tam giác', en: 'Medians and angle bisectors of a triangle' },
       ref: { vi: 'Toán 7 · Chương IX Bài 34', en: 'Maths 7 · Chapter IX Lesson 34' },
-      prerequisites: [], related: ['m7-triangle-sides'] }
+      prerequisites: [], related: ['m7-triangle-sides'] },
+    /* ---------- Grade 3 (Qoder đợt 9, rà 06/12) ---------- */
+    { id: 'm3-roman', grade: 3, subject: 'math', owner: 'Qoder',
+      title: { vi: 'Số La Mã', en: 'Roman numerals' },
+      ref: { vi: 'Toán 3 · Bài 47', en: 'Maths 3 · Lesson 47' },
+      prerequisites: [], related: ['m3-clock'] },
+    { id: 'm3-km', grade: 3, subject: 'math', owner: 'Qoder',
+      title: { vi: 'Ki-lô-mét và mi-li-mét', en: 'Kilometres and millimetres' },
+      ref: { vi: 'Toán 3 · Bài 30, ôn km lớp 2', en: 'Maths 3 · Lesson 30, km review' },
+      prerequisites: [], related: ['m3-measure'] },
+    { id: 'm3-symmetry', grade: 3, subject: 'math', owner: 'Qoder',
+      title: { vi: 'Khối hình và hình đối xứng (mở rộng)', en: 'Solids and symmetry (extension)' },
+      ref: { vi: 'Toán 3 · Bài 21; đối xứng: mở rộng', en: 'Maths 3 · Lesson 21; symmetry: extension' },
+      prerequisites: [], related: ['m3-perimeter-area'] },
+    { id: 's3-materials', grade: 3, subject: 'science', owner: 'Qoder',
+      title: { vi: 'Vật liệu quanh em', en: 'Materials around you' },
+      ref: { vi: 'Mở rộng · KHTN 6 Bài 12, Khoa học 4 Bài 13', en: 'Extension · Science 6 L12, Science 4 L13' },
+      prerequisites: [], related: ['s3-states'] },
+    { id: 's3-states', grade: 3, subject: 'science', owner: 'Qoder',
+      title: { vi: 'Ba thể của nước', en: 'The three states of water' },
+      ref: { vi: 'Mở rộng · Khoa học 4 Bài 2', en: 'Extension · Science 4 Lesson 2' },
+      prerequisites: [], related: ['s3-materials'] },
+    { id: 's3-heat', grade: 3, subject: 'science', owner: 'Qoder',
+      title: { vi: 'Nóng và lạnh', en: 'Hot and cold' },
+      ref: { vi: 'Mở rộng · Khoa học 4 Bài 12–13', en: 'Extension · Science 4 Lessons 12–13' },
+      prerequisites: [], related: [] },
+    { id: 's3-static', grade: 3, subject: 'science', owner: 'Qoder',
+      title: { vi: 'Cọ xát làm nhiễm điện', en: 'Rubbing makes things charged' },
+      ref: { vi: 'Mở rộng · KHTN 8 Bài 20', en: 'Extension · Science 8 Lesson 20' },
+      prerequisites: [], related: [] }
   ]
 });
