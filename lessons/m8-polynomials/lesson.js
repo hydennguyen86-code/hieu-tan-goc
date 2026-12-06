@@ -432,21 +432,7 @@
           { id: 'a-area', type: 'numeric', kind: 'connect',
             prompt: q('Nền nhà gồm phòng vuông cạnh x mét và hành lang dài x mét, rộng 2 mét, nên diện tích là x² + 2x. Khi x = 4, diện tích là bao nhiêu?', 'The floor is a square room of side x metres and a hallway x metres long and 2 metres wide, so the area is x² + 2x. When x = 4, what is the area?'),
             figure: {
-              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối diện tích hình ghép với đa thức x² + 2x">' +
-                '<rect x="14" y="18" width="118" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
-                '<text x="73" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Hình học (Lớp 3–7)</text>' +
-                '<text x="73" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Geometry (Gr 3–7)</text>' +
-                '<rect x="30" y="54" width="44" height="44" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>' +
-                '<text x="52" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">x²</text>' +
-                '<rect x="78" y="54" width="38" height="44" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>' +
-                '<text x="97" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">2x</text>' +
-                '<path d="M138 66 H168" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="168,61 178,66 168,71" fill="#64748B"/>' +
-                '<rect x="184" y="24" width="202" height="84" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
-                '<text x="285" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Đa thức biểu diễn diện tích</text>' +
-                '<text x="285" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Polynomial for total area</text>' +
-                '<text x="285" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">S = x² + 2x</text>' +
-                '<text x="285" y="94" text-anchor="middle" font-size="11" fill="#047857" class="vi">Thay x = 4 → tính từng hạng tử</text>' +
-                '<text x="285" y="94" text-anchor="middle" font-size="11" fill="#047857" class="en">Substitute x = 4 → evaluate each term</text></svg>',
+              svg: '<svg viewBox="0 0 400 408" role="img" aria-label="Sơ đồ nối diện tích hình ghép với đa thức x² + 2x"><rect x="14" y="14" width="372" height="176" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#1D4ED8" font-weight="700" y="48" font-size="22">Hình học (Lớp 3–7)</text><text class="en" x="200" text-anchor="middle" fill="#1D4ED8" font-weight="700" y="71" font-size="18">Geometry (Grades 3–7)</text></g><rect x="137" y="94" width="72" height="72" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="173" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#1E3A8A">x²</text><rect x="213" y="94" width="36" height="72" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="231" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#92400E">2x</text><path d="M200,196 L200,224 M193,215 L200,224 L207,215" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="230" width="372" height="164" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#047857" font-weight="700" y="264" font-size="22">Đa thức biểu diễn diện tích</text><text class="en" x="200" text-anchor="middle" fill="#047857" font-weight="700" y="287" font-size="18">Polynomial for the total area</text></g><text x="200" y="321" text-anchor="middle" font-size="24" font-weight="700" fill="#065F46">S = x² + 2x</text><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#047857" y="353" font-size="22">Thay x = 4 vào từng hạng tử</text><text class="en" x="200" text-anchor="middle" fill="#047857" y="376" font-size="18">Put x = 4 into each term</text></g></svg>',
               alt: q('Hai mảnh nền nhà ghép lại thành đa thức x² + 2x; thay x = 4 vào từng hạng tử rồi cộng.', 'The two floor pieces form x² + 2x; put x = 4 into each term and add.')
             },
             answer: 24, tolerance: 0, unit: q('m²', 'm²'),

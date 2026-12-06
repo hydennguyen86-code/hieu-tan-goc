@@ -47,6 +47,15 @@
   var picCards4 = card(M.cardsSvg([2, 5, 8, 9], { y: 50 }), 200);
   var picThreeOne = card(M.boxSvg(THREE_ONE), 220);
   var picFourRed = card(M.boxSvg(make({ red: 4 })), 220);
+  /* connect picture for a-self: earlier lesson (count in the box) -> chance. The box keeps its 4 red balls. */
+  var picSelfConnect = card('<rect x="14" y="14" width="372" height="270" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>' +
+    T(200, 46, 'Bài trước: Đếm trong hộp', 'Earlier: Count in the box', { size: 22, weight: 700, fill: '#1D4ED8' }) +
+    M.boxSvg(make({ red: 4 }), { top: 86 }) +
+    T(200, 244, 'Đỏ: 4 · Xanh: 0', 'Red: 4 · Blue: 0', { size: 24, weight: 800, fill: INK }) +
+    KL.svg.arrow(200, 290, 200, 318, MUTED, 4) +
+    '<rect x="14" y="324" width="372" height="128" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>' +
+    T(200, 358, 'Khả năng xảy ra', 'Chance', { size: 22, weight: 700, fill: '#047857' }) +
+    T(200, 414, 'Không có xanh → không thể', 'No blue → impossible', { size: 22, weight: 700, fill: '#065F46' }), 466);
   var picMixed = card(M.boxSvg(MIXED), 220);
   var picAllRed = card(M.boxSvg(ALL_RED), 220);
   var figFair = card(M.boxSvg(FAIR, { cx: 145 }) + '<circle class="key" cx="300" cy="82" r="16" fill="' + M.COLORS.red.fill + '" stroke="' + M.COLORS.red.ink + '" stroke-width="2.5"/>' +
@@ -366,8 +375,7 @@
           alt: q('Hộp có 4 bóng đỏ và 2 bóng xanh. Bên phải ghi bóng đỏ là kẹo, bóng xanh là bút chì.', 'A box with 4 red and 2 blue balls. On the right, red is a sweet and blue is a pencil.'),
           caption: q('Mỗi lần bốc xong, bóng được bỏ lại vào hộp.', 'After each pick, the ball goes back in.') },
         questions: [
-          { id: 'a-prize', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 426\" role=\"img\" aria-label=\"Sơ đồ nối bảng số liệu trong hộp với khả năng xảy ra khi bốc bóng\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Đếm trong hộp</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Count in the box</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Xem số bóng mỗi màu</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Có cả màu thắng và màu khác</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Check winning and other colours</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"194\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Khả năng xảy ra</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Chance of winning</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">Chắc chắn / Có thể / Không</text><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"339\" font-size=\"24\">thể</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"371\" font-size=\"22\">So sánh số bóng để kết luận</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"394\" font-size=\"18\">Use the counts to decide</text></g></svg>", alt: {"vi":"Đếm số bóng mỗi màu trong hộp giúp xác định khả năng nhận kẹo là chắc chắn, có thể hay không thể.","en":"Counting each ball colour in the box tells whether winning a sweet is certain, possible or impossible."} },
+          { id: 'a-prize', type: 'mcq', kind: 'real-world',
             prompt: q('Hà nhắm mắt bốc 1 quả bóng. Hà nhận được kẹo là thế nào?', 'Ha picks 1 ball with her eyes shut. Winning a sweet is…'),
             options: [
               k3(POSS, 'Đúng rồi! Có 4 bóng đỏ nhưng còn 2 bóng xanh, Hà có thể nhận bút chì.', 'Right! 4 reds, but 2 blues too, so Ha may win a pencil.', true),
@@ -391,8 +399,8 @@
               opt('Bỏ 1 bóng xanh ra', 'Take out 1 blue ball', 'Còn 1 bóng xanh thì vẫn có thể bốc trúng nó.', 'With 1 blue left someone may still pick it.')
             ],
             explain: q('Muốn chắc chắn thì hộp chỉ được có bóng đỏ.', 'For certain, the box may hold only red balls.') },
-          { id: 'a-self', type: 'numeric', kind: 'real-world',
-            figure: { svg: picFourRed, alt: q('Một hộp khác, chỉ có 4 bóng đỏ.', 'Another box, with only 4 red balls.') },
+          { id: 'a-self', type: 'numeric', kind: 'connect',
+            figure: { svg: picSelfConnect, alt: q('Sơ đồ nối bài trước (đếm trong hộp) với khả năng xảy ra. Hộp khác này chỉ có 4 bóng đỏ, chưa có bóng xanh nào.', 'Diagram linking the earlier lesson (count in the box) to chance. This other box has only 4 red balls and no blue balls yet.') },
             prompt: q('Con tự xếp một hộp khác. Hộp này chỉ có 4 bóng đỏ như hình. Thêm ít nhất mấy bóng xanh để bốc được bóng xanh là có thể?', 'Your turn with another box. It has only 4 red balls, as in the picture. At least how many blue balls must you add so that getting blue is possible?'),
             answer: 1, tolerance: 0, unit: q('bóng', 'balls'),
             commonErrors: [

@@ -135,15 +135,17 @@
           option('Theo hai chiều như nhau.', 'Equally in both directions.', 'Khi có dòng điện, electron có một chiều dịch chuyển trung bình.', 'When current flows, electrons drift on average in one direction.')
         ]), {
           figure: figure(S.card(
-            S.t(200, 26, 'Electron (Hoá 7) ↔ Chiều dòng điện quy ước', 'Electrons (Chem 7) ↔ Conventional current', { size: 14, weight: 800, fill: '#0369a1' }) +
-            '<rect x="24" y="54" width="352" height="58" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>' +
-            '<circle cx="110" cy="83" r="14" fill="#1d4ed8"/><text x="110" y="88" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">e⁻</text>' +
-            '<circle cx="200" cy="83" r="14" fill="#1d4ed8"/><text x="200" y="88" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">e⁻</text>' +
-            '<circle cx="290" cy="83" r="14" fill="#1d4ed8"/><text x="290" y="88" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">e⁻</text>' +
-            S.arrow(320, 134, 80, 134, '#1d4ed8', 4) +
-            S.t(200, 158, 'Electron (e⁻) dịch chuyển: cực âm (−) → cực dương (+)', 'Electrons (e⁻) drift: negative (−) → positive (+)', { size: 13, weight: 700, fill: '#1e3a8a' }) +
-            S.arrow(80, 178, 320, 178, '#b91c1c', 4) +
-            S.t(200, 202, 'Dòng điện quy ước: cực dương (+) → cực âm (−)', 'Conventional current: positive (+) → negative (−)', { size: 13, weight: 700, fill: '#991b1b' }), 218),
+            S.t(200, 36, 'Electron (Hoá 7) trong dây', 'Electrons (Chem 7) in a wire', { size: 22, weight: 800, fill: '#0369a1' }) +
+            '<rect x="24" y="76" width="352" height="64" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>' +
+            '<text x="50" y="118" text-anchor="middle" fill="#b91c1c" font-size="30" font-weight="800">+</text>' +
+            '<text x="350" y="118" text-anchor="middle" fill="#1e3a8a" font-size="30" font-weight="800">−</text>' +
+            '<circle cx="130" cy="108" r="20" fill="#1d4ed8"/><text x="130" y="115" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">e<tspan dy="-8" font-size="18">−</tspan></text>' +
+            '<circle cx="200" cy="108" r="20" fill="#1d4ed8"/><text x="200" y="115" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">e<tspan dy="-8" font-size="18">−</tspan></text>' +
+            '<circle cx="270" cy="108" r="20" fill="#1d4ed8"/><text x="270" y="115" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">e<tspan dy="-8" font-size="18">−</tspan></text>' +
+            S.arrow(320, 162, 80, 162, '#1d4ed8', 4) +
+            S.t(200, 196, 'Electron: cực (−) → cực (+)', 'Electrons: (−) → (+)', { size: 22, weight: 700, fill: '#1e3a8a' }) +
+            S.arrow(80, 244, 320, 244, '#b91c1c', 4) +
+            S.t(200, 278, 'Dòng điện quy ước: (+) → (−)', 'Conventional current: (+) → (−)', { size: 22, weight: 700, fill: '#991b1b' }), 316),
             'Sơ đồ nối electron mang điện âm (Hoá 7) với dòng điện trong dây kim loại: electron dịch chuyển từ cực âm sang cực dương, ngược chiều dòng điện quy ước (+ sang −).',
             'Diagram linking negatively charged electrons (Chem 7) to metal-wire circuits: electrons drift from negative to positive, opposite to conventional current (+ to −).')
         })

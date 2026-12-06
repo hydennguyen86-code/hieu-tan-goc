@@ -544,16 +544,19 @@
           { id: 'p-friction', type: 'mcq', kind: 'connect',
             figure: {
               svg: pic(
-                T(200, 26, 'Cùng 1 viên gạch 20 N: nằm ngang vs dựng đứng', 'Same 20 N brick: flat vs standing upright', { size: 15, weight: 800, fill: INK }) +
-                bricks(42, 110, FACE.big, 4.5, 1, '20 N') +
-                bricks(264, 110, FACE.small, 3.6, 1, '20 N') +
-                arr(156, 86, 224, 86, MUTED, 4) +
-                rect(14, 126, 178, 72, '#eff6ff', BLUE, 10) +
-                T(103, 152, 'Ma sát trượt (Lớp 7)', 'Sliding friction (G7)', { size: 14, weight: 800, fill: NAVY }) +
-                T(103, 180, 'F không đổi → f ≈ cũ', 'same F → friction ≈ same', { size: 13, weight: 700, fill: BLUE }) +
-                rect(208, 126, 178, 72, '#fef2f2', RED, 10) +
-                T(297, 152, 'Áp suất p = F / S', 'Pressure p = F / S', { size: 14, weight: 800, fill: RED }) +
-                T(297, 180, 'S nhỏ đi → p tăng lên', 'smaller S → bigger p', { size: 13, weight: 700, fill: RED }), 212),
+                T(200, 36, 'Cùng một viên gạch 20 N', 'The same 20 N brick', { size: 22, weight: 800, fill: INK }) +
+                line(20, 190, 380, 190, EDGE, 3) +
+                bricks(40, 190, FACE.big, 5, 1) +
+                bricks(262, 190, FACE.small, 5, 1) +
+                arr(168, 150, 244, 150, MUTED, 4) +
+                T(95, 222, 'nằm ngang', 'lying flat', { size: 22, weight: 700, fill: INK }) +
+                T(296, 222, 'dựng đứng', 'upright', { size: 22, weight: 700, fill: INK }) +
+                rect(14, 266, 372, 120, '#eff6ff', BLUE, 12) +
+                T(200, 298, 'Ma sát trượt (Lớp 7)', 'Sliding friction (Grade 7)', { size: 22, weight: 800, fill: NAVY }) +
+                T(200, 352, 'Cùng F → ma sát gần như cũ', 'Same F → friction about the same', { size: 22, weight: 700, fill: BLUE }) +
+                rect(14, 396, 372, 120, '#fef2f2', RED, 12) +
+                T(200, 428, 'Áp suất p = F / S', 'Pressure p = F / S', { size: 22, weight: 800, fill: RED }) +
+                T(200, 482, 'S nhỏ đi → p tăng lên', 'Smaller S → bigger p', { size: 22, weight: 700, fill: RED }), 530),
               alt: q('Sơ đồ so sánh dựng đứng viên gạch: ma sát trượt (Lớp 7) gần như không đổi, còn áp suất p = F/S tăng vì S giảm.', 'Diagram comparing standing a brick upright: sliding friction (Grade 7) stays nearly the same, while pressure p = F/S rises as S shrinks.')
             },
             prompt: q('Ở bài Lực ma sát, dựng viên gạch đứng lên thì lực kéo để gạch trượt gần như không đổi. Còn áp suất của gạch lên sàn thì sao?',

@@ -519,16 +519,17 @@
           { id: 'a-connect', type: 'mcq', kind: 'connect',
             figure: {
               svg: pic(
-                rect(14, 18, 174, 112, '#dbeafe', BLUE, 12) +
-                T(101, 46, 'Tốc độ (Lớp 7)', 'Speed (Grade 7)', { size: 15, weight: 800, fill: NAVY }) +
-                T(101, 78, 'v = s / t', 'v = s / t', { size: 22, weight: 800, fill: BLUE }) +
-                T(101, 110, 'đưa về 1 giây', 'bring to 1 second', { size: 14, weight: 700, fill: INK }) +
-                rect(212, 18, 174, 112, '#dcfce7', GREEN, 12) +
-                T(299, 46, 'Khối lượng riêng', 'Density (Grade 8)', { size: 15, weight: 800, fill: GREEN }) +
-                T(299, 78, 'D = m / V', 'D = m / V', { size: 22, weight: 800, fill: GREEN }) +
-                T(299, 110, 'đưa về 1 đơn vị V', 'bring to 1 unit of V', { size: 14, weight: 700, fill: INK }) +
-                arr(190, 74, 210, 74, MUTED, 4) +
-                T(200, 168, 'Cùng cách so: chia để đưa về 1 đơn vị', 'Same idea: divide to compare per 1 unit', { size: 15, weight: 800, fill: PURPLE }), 196),
+                rect(14, 14, 372, 160, '#dbeafe', BLUE, 12) +
+                T(200, 46, 'Tốc độ (Lớp 7)', 'Speed (Grade 7)', { size: 22, weight: 800, fill: NAVY }) +
+                T(200, 102, 'v = s / t', 'v = s / t', { size: 26, weight: 800, fill: BLUE }) +
+                T(200, 136, 'đưa về 1 giây', 'per 1 second', { size: 22, weight: 700, fill: INK }) +
+                arr(200, 180, 200, 210, MUTED, 4) +
+                rect(14, 216, 372, 160, '#dcfce7', GREEN, 12) +
+                T(200, 248, 'Khối lượng riêng (Lớp 8)', 'Density (Grade 8)', { size: 22, weight: 800, fill: GREEN }) +
+                T(200, 304, 'D = m / V', 'D = m / V', { size: 26, weight: 800, fill: GREEN }) +
+                T(200, 338, 'đưa về 1 đơn vị thể tích', 'per 1 unit of volume', { size: 22, weight: 700, fill: INK }) +
+                T(200, 414, 'Cùng một cách so sánh:', 'The same idea:', { size: 22, weight: 800, fill: PURPLE }) +
+                T(200, 462, 'chia để đưa về 1 đơn vị', 'divide to get per 1 unit', { size: 22, weight: 800, fill: PURPLE }), 500),
               alt: q('Sơ đồ nối Tốc độ (v = s/t, đưa về 1 giây) với Khối lượng riêng (D = m/V, đưa về 1 đơn vị thể tích).', 'Diagram linking Speed (v = s/t, per 1 second) to Density (D = m/V, per 1 unit of volume).')
             },
             prompt: q('Ở bài Tốc độ, muốn so ai nhanh hơn ta đưa về cùng 1 giây. Muốn so chất nào “nặng hơn”, ta đưa về cái gì?', 'In the Speed lesson, to compare who is faster we bring both to 1 second. To compare which substance is "heavier", what do we bring them to?'),
