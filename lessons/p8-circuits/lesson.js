@@ -54,7 +54,7 @@
     option('Đèn sáng hơn.', 'It gets brighter.', 'Không có dòng điện chạy qua đèn khi mạch bị hở.', 'An open loop carries no current through the lamp.')
   ]);
   KL.registerLesson({
-    id: 'p8-circuits', version: 3, minutes: 28,
+    id: 'p8-circuits', version: 4, minutes: 28,
     summary: q('Vì sao đèn pin tắt khi chỉ hở một chỗ? Con thử đóng, ngắt và đổi cực pin trong mô phỏng.',
       'Why does one break turn a torch off? Try closing, breaking and reversing a simple circuit.'),
     terms: [q('dòng điện', 'electric current'), q('nguồn điện', 'power source'), q('mạch kín', 'closed circuit'),

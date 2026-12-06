@@ -240,7 +240,7 @@
 
   KL.registerLesson({
     id: 'm7-powers',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: { vi: 'Vì sao (−2)⁴ = 16 mà −2⁴ = −16, và vì sao 2³ không phải là 6.', en: 'Why (-2)^4 = 16 but -2^4 = -16, and why 2^3 is not 6.' },
 

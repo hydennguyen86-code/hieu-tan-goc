@@ -98,7 +98,7 @@ function fig(re) {
 test('bài đăng ký sạch: validator im lặng, không cảnh báo, version/owner đúng', () => {
   deepEq(Array.from(KL.validate.lesson(lesson)), []);
   deepEq(env.warnings, [], 'no registration warnings');
-  assert.equal(lesson.version, 2, 'rà 05/12: sửa nội dung nên lên version 2');
+  assert.equal(lesson.version, 3, 'rà 05/12: sửa nội dung nên lên version 2; 06/12: sơ đồ nối kiến thức (version 3)');
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(lesson.minutes, 20);
 });

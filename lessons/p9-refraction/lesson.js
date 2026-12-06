@@ -302,7 +302,7 @@
 
   KL.registerLesson({
     id: 'p9-refraction',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Đồng xu khuất sau thành bát bỗng hiện ra khi rót nước vào. Ánh sáng đã đi đường nào?', 'A coin hidden by the side of a bowl comes into view when water is poured in. Which way did the light go?'),
 

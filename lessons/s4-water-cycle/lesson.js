@@ -324,7 +324,7 @@
 
   KL.registerLesson({
     id: 's4-water-cycle',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Nước mưa từ đâu mà có? Con theo giọt nước đi một vòng, rồi học cách giữ nước sạch.', 'Where does rain come from? Follow a drop of water around the cycle, then learn to keep water clean.'),
 

@@ -178,7 +178,7 @@
 
   KL.registerLesson({
     id: 'm7-data',
-    version: 2,
+    version: 3,
     minutes: 40,
     summary: q('Biểu đồ quạt ghi 40% nghĩa là bao nhiêu bạn? Con phân loại dữ liệu, xem mẫu có đại diện không, rồi đọc biểu đồ quạt tròn và biểu đồ đoạn thẳng.',
       'A pie chart says 40%: how many students is that? Sort data into kinds, check that a sample is representative, then read pie charts and line graphs.'),

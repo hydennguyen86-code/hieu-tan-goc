@@ -175,7 +175,7 @@
 
   KL.registerLesson({
     id: 's3-animal-parts',
-    version: 3,
+    version: 4,
     minutes: 22,
     summary: q('Rắn không có lông, không có chân. Vậy mình rắn có gì che phủ? Con vật đi lại bằng gì?', 'A snake has no fur and no legs. So what covers its body? How do animals get around?'),
 

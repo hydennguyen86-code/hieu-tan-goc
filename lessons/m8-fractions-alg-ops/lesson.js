@@ -207,7 +207,7 @@
 
   root.KL.registerLesson({
     id: 'm8-fractions-alg-ops',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: B('Bốn phép tính với phân thức: cùng mẫu thì cộng tử, khác mẫu thì quy đồng trước; nhân thì cắt, chia thì lật; bỏ ngoặc có dấu trừ thì đổi dấu.',
       'Four operations on algebraic fractions: add tops over a shared bottom, find a common bottom first, cancel before multiplying, flip to divide.'),

@@ -94,7 +94,7 @@ test('loads with no warnings and passes the schema validator', () => {
 test('metadata matches the manifest row for Bài 25', () => {
   const node = KL.nodes['m8-linear-eq'];
   assert.equal(L.id, 'm8-linear-eq');
-  assert.equal(L.version, 2);   // v2: c-transpose and p-error gates now test the error
+  assert.equal(L.version, 3);   // v2: c-transpose and p-error gates now test the error
   assert.equal(node.grade, 8);
   assert.equal(node.subject, 'math');
   assert.equal(node.owner, 'Qoder-dot11');

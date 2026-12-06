@@ -251,7 +251,7 @@
 
   KL.registerLesson({
     id: 'm6-symmetry',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Vì sao gấp tờ giấy hình chữ nhật theo đường chéo lại không khít, còn chữ N quay ngược đầu vẫn là chữ N?',
       'Why does a rectangle folded along its diagonal not fit, while the letter N turned upside down is still an N?'),

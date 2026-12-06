@@ -180,7 +180,7 @@
 
   KL.registerLesson({
     id: 'm5-decimals',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Vì sao 0,3 lại lớn hơn 0,25, dù 25 lớn hơn 3? Con sẽ hiểu phần mười, phần trăm, phần nghìn và cách so sánh số thập phân.', 'Why is 0.3 bigger than 0.25, even though 25 is bigger than 3? Learn tenths, hundredths, thousandths and how to compare decimals.'),
 

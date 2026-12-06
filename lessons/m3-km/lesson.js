@@ -158,7 +158,7 @@
 
   KL.registerLesson({
     id: 'm3-km',
-    version: 2,
+    version: 3,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('1 km dài 1 000 m, 1 m dài 1 000 mm. Con học chọn đơn vị, đổi đơn vị và ước lượng quãng đường đi.', 'A kilometre is 1 000 metres, a metre is 1 000 millimetres. Choose units, convert them and estimate journeys.'),

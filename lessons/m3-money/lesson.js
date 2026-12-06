@@ -161,7 +161,7 @@
 
   KL.registerLesson({
     id: 'm3-money',
-    version: 4,
+    version: 5,
     minutes: 20,
     summary: q('Một tờ 50 000 đồng nhiều tiền hơn năm tờ 1 000 đồng. Con học đọc tiền, trả đúng giá và tính tiền thối.', 'One 50,000 dong note is worth more than five 1,000 dong notes. Learn to read money, pay the price and work out change.'),
 

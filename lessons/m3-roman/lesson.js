@@ -152,7 +152,7 @@
 
   KL.registerLesson({
     id: 'm3-roman',
-    version: 4,
+    version: 5,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('“Chương IV” là chương 4 chứ không phải 6. Con học đọc, viết và so sánh số La Mã, cả trên mặt đồng hồ.', '“Chapter IV” is chapter 4, not 6. Read, write and compare Roman numerals, even on a clock face.'),

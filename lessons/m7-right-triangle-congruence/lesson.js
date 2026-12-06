@@ -152,7 +152,7 @@
   var figMap = mapFig();
 
   KL.registerLesson({
-    id: 'm7-right-triangle-congruence', version: 3, minutes: 30,
+    id: 'm7-right-triangle-congruence', version: 4, minutes: 30,
     summary: q('Tam giác vuông đã có sẵn một góc 90°, nên chỉ cần hai dữ kiện nữa là kết luận bằng nhau. Bộ nào đủ?',
       'A right triangle already gives a 90° angle, so two more facts can be enough. Which pairs work?'),
     terms: [

@@ -321,7 +321,7 @@
 
   KL.registerLesson({
     id: 'm6-integers',
-    version: 1,
+    version: 2,
     minutes: 32,
     summary: { vi: 'Vì sao −5 lại nhỏ hơn −2, và vì sao 2 − 5 vẫn tính được? Con ếch nhảy trên trục số sẽ chỉ cho con.', en: 'Why is −5 less than −2, and why can you still work out 2 − 5? A frog hopping on the number line shows you.' },
 

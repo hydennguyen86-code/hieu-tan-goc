@@ -147,7 +147,7 @@
 
   KL.registerLesson({
     id: 'm4-angles',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Cái quạt to và cái quạt nhỏ mở rộng như nhau, góc nào lớn hơn? Con sẽ biết đo góc bằng độ và gọi tên bốn loại góc.', 'A big fan and a small fan open the same amount. Which angle is bigger? Learn to measure angles in degrees and name four kinds.'),
 

@@ -191,7 +191,7 @@
 
   KL.registerLesson({
     id: 'p6-moon',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: bi('Mặt Trăng không tự phát sáng, vậy vì sao có đêm Trăng tròn, có đêm chỉ thấy một nửa, có đêm chẳng thấy đâu?',
       'The Moon makes no light of its own, so why is it full on some nights, half on others, and missing on others?'),

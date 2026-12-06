@@ -204,7 +204,7 @@
   /* ================= BÀI ================= */
   KL.registerLesson({
     id: 'm8-linear-function',
-    version: 2,
+    version: 3,
     minutes: 24,
     summary: q(
       'Hàm số bậc nhất có dạng y = ax + b với a khác 0. Con đọc được a và b, tính giá trị, vẽ đường thẳng qua hai điểm và dùng nó tính tiền taxi.',

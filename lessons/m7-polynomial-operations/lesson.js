@@ -274,7 +274,7 @@
 
   KL.registerLesson({
     id: 'm7-polynomial-operations',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Trừ một đa thức là đổi dấu MỌI hạng tử của nó, không chỉ hạng tử đầu. Con dùng cột thẳng bậc, lưới ô nhân và phép thay số để tự kiểm tra.',
       'Subtracting a polynomial flips ALL of its terms, not just the first. Line terms up by degree, use a product grid, then check by putting a number in for x.'),

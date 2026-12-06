@@ -238,7 +238,7 @@
 
   KL.registerLesson({
     id: 'm8-identities',
-    version: 2,
+    version: 3,
     minutes: 32,
     summary: { vi: 'Vì sao (a + b)² không bằng a² + b², và cách tính nhẩm 101² hay 49 · 51 chỉ trong vài giây.', en: 'Why (a + b)² is not a² + b², and how to work out 101² or 49 · 51 in your head in seconds.' },
 

@@ -133,7 +133,7 @@
 
   KL.registerLesson({
     id: 'b6-classification',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Trên Trái Đất có hàng triệu loài sinh vật. Làm sao các nhà khoa học xếp chúng gọn gàng, và làm sao gọi đúng tên một con vật lạ?',
       'There are millions of kinds of living things on Earth. How do scientists sort them neatly, and how can you name an animal you have never seen?'),

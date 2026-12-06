@@ -257,7 +257,7 @@
 
   KL.registerLesson({
     id: 'c6-oxygen-air',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: { vi: 'Úp cốc lên ngọn nến, nến tắt mà cốc vẫn đầy khí. Vậy không khí gồm những gì, và oxygen quan trọng ra sao?', en: 'Cover a candle with a glass: it goes out, yet the glass is still full of gas. So what is air made of, and why does oxygen matter?' },
 

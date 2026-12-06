@@ -213,7 +213,7 @@
 
   KL.registerLesson({
     id: 'm7-probability',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Gieo 5 lần chưa ra mặt 6, lần sau có “đến lượt” ra 6 không? Con sẽ đo khả năng xảy ra của một biến cố bằng một con số.', 'Five rolls and no six: is a six “due” next? Learn to measure how likely an event is with a number.'),
 

@@ -103,7 +103,7 @@
       'A yellow bolt from the cloud to the ground, with three sound rings ringing out on the right of the cloud.'));
 
   KL.registerLesson({
-    id: 's3-static', version: 4, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-static', version: 5, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Cọ xát làm thước nhựa nhiễm điện nên hút mẩu giấy, tóc dựng và xoè ra; tia chớp và tiếng sấm là nhiễm điện rất lớn trong mây.',
       'Rubbing leaves a plastic ruler charged, so it lifts paper and hair stands and fans out; lightning and thunder are a huge charge in the cloud.'),
     terms: [

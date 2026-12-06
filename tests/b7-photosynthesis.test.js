@@ -69,7 +69,7 @@ const kp = steps.summary.keyPoints.map(svgOf);
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b7-photosynthesis');
-  assert.equal(lesson.version, 1);
+  assert.equal(lesson.version, 2);
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'callout:myth', 'chain', 'callout:warning', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');

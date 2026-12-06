@@ -404,7 +404,7 @@
 
   KL.registerLesson({
     id: 'b7-reproduction',
-    version: 2,
+    version: 3,
     minutes: 40,
     summary: q('Củ khoai tây để lâu tự mọc thành cây, chẳng cần hạt. Còn cây gieo từ hạt có khi lại không giống cây mẹ. Vì sao vậy?',
       'A forgotten potato grows into a plant with no seed at all, yet a plant grown from seed may not look like its mother. Why?'),

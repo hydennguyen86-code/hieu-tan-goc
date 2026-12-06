@@ -323,7 +323,7 @@
 
   KL.registerLesson({
     id: 'm8-factoring',
-    version: 2,
+    version: 3,
     minutes: 34,
     owner: 'Qoder-dot11',
     title: { vi: 'Phân tích đa thức thành nhân tử', en: 'Factoring a polynomial into factors' },

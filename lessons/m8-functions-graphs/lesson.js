@@ -91,7 +91,7 @@
 
   KL.registerLesson({
     id: 'm8-functions-graphs',
-    version: 2,
+    version: 3,
     minutes: 32,
     summary: { vi: 'Vì sao mỗi giá trị của x chỉ được phép có đúng một giá trị y, và làm sao đọc điểm (2; 3) trên đồ thị.', en: 'Why each x may have just one y, and how to read the point (2; 3) off a graph.' },
 

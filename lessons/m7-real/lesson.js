@@ -298,7 +298,7 @@
   /* =============================================================== */
   KL.registerLesson({
     id: 'm7-real',
-    version: 2,
+    version: 3,
     owner: 'Qoder-dot10',
     minutes: 38,
     summary: {

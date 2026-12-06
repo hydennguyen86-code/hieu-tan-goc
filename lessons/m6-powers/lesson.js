@@ -257,7 +257,7 @@
 
   KL.registerLesson({
     id: 'm6-powers',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Gấp đôi tờ giấy 3 lần được mấy lớp? Con sẽ viết gọn phép nhân lặp lại bằng luỹ thừa và biết phép tính nào phải làm trước.', 'Fold a sheet in half 3 times: how many layers? Learn to write repeated multiplication as a power, and which operation comes first.'),
 

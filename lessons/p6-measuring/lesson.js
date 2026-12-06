@@ -322,7 +322,7 @@
 
   KL.registerLesson({
     id: 'p6-measuring',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Cùng một bát nước mà ngón tay này thấy ấm, ngón kia thấy lạnh! Muốn biết đúng dài, nặng, nóng bao nhiêu, ta phải đo và đọc đúng dụng cụ.',
       'The same bowl of water feels warm to one finger and cold to the other! To know how long, heavy or hot something is, we must measure and read the tool correctly.'),

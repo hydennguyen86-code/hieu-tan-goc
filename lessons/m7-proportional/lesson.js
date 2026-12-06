@@ -289,7 +289,7 @@
 
   KL.registerLesson({
     id: 'm7-proportional',
-    version: 1,
+    version: 2,
     minutes: 34,
     summary: { vi: 'Vì sao 4 thợ sơn xong tường trong 6 ngày mà 8 thợ lại chỉ mất 3 ngày, chứ không phải 12 ngày.', en: 'Why 4 painters finish a wall in 6 days but 8 painters need only 3 days, not 12.' },
 

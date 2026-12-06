@@ -261,7 +261,7 @@
 
   KL.registerLesson({
     id: 'm8-linear-eq',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Vì sao 3x − 9 = 0 cho x = 3? Con hiểu phương trình bậc nhất một ẩn, nghiệm là gì, hai quy tắc biến đổi và cách khử mẫu.',
       'Why does 3x − 9 = 0 give x = 3? Understand linear equations in one unknown, what a solution is, the two transformation rules and clearing denominators.'),

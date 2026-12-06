@@ -344,7 +344,7 @@
 
   KL.registerLesson({
     id: 'm9-linear-systems',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Một phương trình hai ẩn có vô số nghiệm. Thêm phương trình thứ hai thì hai đường thẳng cắt nhau chốt lại đúng một cặp số.', en: 'One equation in two unknowns has infinitely many solutions. Add a second one, and two crossing lines pin down a single pair.' },
 

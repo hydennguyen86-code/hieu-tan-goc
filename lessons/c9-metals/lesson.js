@@ -85,7 +85,7 @@
   }
 
   KL.registerLesson({
-    id: 'c9-metals', version: 3, minutes: 25,
+    id: 'c9-metals', version: 4, minutes: 25,
     summary: q('Vì sao sắt đẩy được đồng ra khỏi dung dịch muối đồng? Dãy hoạt động hoá học giúp con dự đoán.',
       'Why can iron displace copper from a copper salt solution? Use the activity series to predict it.'),
     terms: [q('ánh kim', 'metallic lustre'), q('tính dẻo', 'malleability'), q('oxide kim loại', 'metal oxide'),

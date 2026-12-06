@@ -239,7 +239,7 @@
 
   KL.registerLesson({
     id: 'b6-cells',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Con voi to hơn con chuột hàng nghìn lần. Vậy tế bào của voi có to hơn tế bào của chuột không?',
       'An elephant is thousands of times bigger than a mouse. So are an elephant\'s cells bigger than a mouse\'s?'),

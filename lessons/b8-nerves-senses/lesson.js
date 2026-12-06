@@ -57,7 +57,7 @@
 
   KL.registerLesson({
     id: 'b8-nerves-senses',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Cơ thể tiếp nhận kích thích, truyền tín hiệu và xử lí phản ứng ra sao? Mắt và tai thu nhận ánh sáng, âm thanh thế nào?',
       'How does your body sense stimuli, send signals and respond? How do eyes and ears receive light and sound?'),

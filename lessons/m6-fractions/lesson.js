@@ -194,7 +194,7 @@
 
   KL.registerLesson({
     id: 'm6-fractions',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Bẻ thanh sô-cô-la thành 3 phần lấy 2, hay thành 6 phần lấy 4: cách nào được nhiều hơn? Con sẽ biết khi nào hai phân số bằng nhau và cách so sánh chúng.',
       'Break a chocolate bar into 3 and take 2, or into 6 and take 4: which gives more? Learn when two fractions are equal and how to compare them.'),

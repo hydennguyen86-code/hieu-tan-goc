@@ -269,7 +269,7 @@
 
   KL.registerLesson({
     id: 'm3-clock',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('Lúc 6 giờ 30, kim ngắn chỉ ở đâu? Đọc đồng hồ đến từng phút, tính thời gian và đọc lịch.', 'At 6:30, where is the short hand? Read a clock to the minute, work out how long things take, and read a calendar.'),
 

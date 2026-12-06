@@ -162,7 +162,7 @@
 
   KL.registerLesson({
     id: 'm3-ops-10000',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Vì sao 2 456 + 1 372 ra 3 828 chứ không phải 3 728? Cùng đặt tính cộng, trừ, nhân, chia đến 10 000.', 'Why is 2 456 + 1 372 equal to 3 828 and not 3 728? Let\'s write sums in columns: add, subtract, multiply and divide up to 10 000.'),
 

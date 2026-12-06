@@ -97,7 +97,7 @@
 
   KL.registerLesson({
     id: 'm3-muldiv-100000',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('12 408 : 4 = ? Lan ra 312. Cùng đặt tính nhân, chia số có năm chữ số và không bỏ quên số 0.', '12 408 ÷ 4 = ? Lan gets 312. Let\'s multiply and divide five-digit numbers in columns and keep every 0.'),
 

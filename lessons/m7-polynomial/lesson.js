@@ -233,7 +233,7 @@
 
   KL.registerLesson({
     id: 'm7-polynomial',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Vì sao 2x + 3x² không bằng 5x³, dù thử x = 1 thấy khớp? Con dùng thẻ đại số để thu gọn, sắp xếp đa thức và tìm nghiệm.',
       'Why is 2x + 3x² not 5x³, even though x = 1 seems to work? Use algebra tiles to collect, sort a polynomial and find its roots.'),

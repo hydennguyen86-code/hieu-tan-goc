@@ -426,7 +426,7 @@
 
   KL.registerLesson({
     id: 'm7-triangle-sides',
-    version: 2,
+    version: 3,
     minutes: 38,
     summary: { vi: 'Vì sao có bộ ba que không ghép được thành tam giác, và vì sao cạnh dài nhất luôn nằm đối diện góc lớn nhất?', en: 'Why do some sets of three sticks refuse to make a triangle, and why is the longest side always opposite the largest angle?' },
 

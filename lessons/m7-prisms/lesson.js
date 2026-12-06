@@ -53,7 +53,7 @@
   );
 
   KL.registerLesson({
-    id: 'm7-prisms', version: 4, minutes: 36,
+    id: 'm7-prisms', version: 5, minutes: 36,
     summary: q('Bọc giấy quanh hộp và xếp kín lòng hộp cần hai phép tính khác nhau. Con thử trải mặt bên và xếp các lớp để biết vì sao.', 'Wrapping a box and filling it use different calculations. Unfold the sides and stack layers to see why.'),
     terms: [
       q('hình hộp chữ nhật', 'rectangular prism'), q('hình lập phương', 'cube'), q('hình lăng trụ đứng tam giác', 'right triangular prism'),

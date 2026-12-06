@@ -249,7 +249,7 @@
   /* =============================================================== lesson */
   KL.registerLesson({
     id: 'b7-whole-body',
-    version: 2,
+    version: 3,
     owner: 'Qoder-dot10',
     minutes: 32,
     summary: q('Con chạy, chỉ đôi chân làm việc. Vậy vì sao tim đập nhanh, phổi thở gấp, da đổ mồ hôi và con buồn tiểu ít hẳn đi?',

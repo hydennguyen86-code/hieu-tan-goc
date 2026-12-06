@@ -84,7 +84,7 @@
 
   KL.registerLesson({
     id: 'm3-chance',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: q('Hộp có 4 bi đỏ, 1 bi xanh. Nhắm mắt lấy 1 viên thì có chắc chắn ra bi đỏ không? Cùng tìm hiểu chắc chắn, có thể, không thể.', 'A box has 4 red marbles and 1 blue. Eyes shut, take 1: is red certain? Learn certain, possible and impossible.'),
 

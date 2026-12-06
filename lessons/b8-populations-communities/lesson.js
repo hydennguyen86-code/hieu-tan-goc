@@ -50,7 +50,7 @@
 
   KL.registerLesson({
     id: 'b8-populations-communities',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Phân biệt quần thể (một loài) với quần xã (nhiều loài) qua tình huống; đọc mật độ cá thể, tháp tuổi, độ đa dạng và loài ưu thế.',
       'Distinguish populations (one species) from communities (many species) in real scenarios; read density, age pyramids, diversity and dominant species.'),

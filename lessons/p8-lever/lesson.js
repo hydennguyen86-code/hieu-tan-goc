@@ -58,7 +58,7 @@
     label(110, 254, 'M = F × d') + label(289, 254, 'F₁d₁ = F₂d₂'), 278);
 
   KL.registerLesson({
-    id: 'p8-lever', version: 3, minutes: 33,
+    id: 'p8-lever', version: 4, minutes: 33,
     summary: q('Vì sao tay nắm cửa nằm xa bản lề? Con dùng mô hình để xem lực và khoảng cách cùng làm vật quay thế nào.', 'Why is a door handle far from its hinges? Use a model to see how force and distance work together to turn things.'),
     terms: [
       q('trục quay', 'axis of rotation'), q('điểm tựa', 'fulcrum'), q('giá của lực', 'line of action'),

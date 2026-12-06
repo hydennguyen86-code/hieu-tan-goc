@@ -270,7 +270,7 @@
 
   KL.registerLesson({
     id: 'p6-spring',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Lực là gì, vẽ một lực thế nào, và vì sao treo nặng gấp đôi thì lò xo không dài gấp đôi.', 'What a force is, how to draw one, and why double the weight does not make a spring twice as long.'),
 

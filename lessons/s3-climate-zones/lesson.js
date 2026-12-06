@@ -166,7 +166,7 @@
 
   KL.registerLesson({
     id: 's3-climate-zones',
-    version: 3,
+    version: 4,
     minutes: 20,
     summary: { vi: 'Cùng một Mặt Trời, sao xích đạo nóng còn hai cực đầy băng? Trái Đất có 5 đới khí hậu.', en: 'Same Sun, so why is the equator hot and the poles icy? The Earth has 5 climate zones.' },
 

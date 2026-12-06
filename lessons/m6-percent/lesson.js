@@ -266,7 +266,7 @@
 
   KL.registerLesson({
     id: 'm6-percent',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Áo giảm 20% rồi tăng lại 20%, giá có về như cũ không? Tỉ số phần trăm sẽ trả lời.', 'A shirt goes 20% down, then 20% up. Is it back to the old price? Percentages give the answer.'),
 

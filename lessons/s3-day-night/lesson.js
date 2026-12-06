@@ -187,7 +187,7 @@
 
   KL.registerLesson({
     id: 's3-day-night',
-    version: 6,
+    version: 7,
     minutes: 18,
     summary: { vi: 'Vì sao nơi này là ngày thì nơi kia là đêm? Vì Trái Đất tròn và đang tự quay.', en: 'Why is it day in one place and night in another? Because the Earth is round and spinning.' },
 

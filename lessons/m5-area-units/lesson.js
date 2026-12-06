@@ -148,7 +148,7 @@
 
   KL.registerLesson({
     id: 'm5-area-units',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('1 km = 1 000 m, vậy 1 km² có phải là 1 000 m² không? Con sẽ phóng to một hình vuông để tự đếm.', '1 km = 1 000 m, so is 1 km² equal to 1 000 m²? Zoom into a square and count for yourself.'),
 

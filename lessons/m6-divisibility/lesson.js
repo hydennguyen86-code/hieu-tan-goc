@@ -213,7 +213,7 @@
 
   KL.registerLesson({
     id: 'm6-divisibility',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('133 tận cùng là 3, vậy có chia hết cho 3 không? Xếp kẹo thành hàng đều để tìm ước, bội và các dấu hiệu chia hết.', '133 ends in 3, so is it divisible by 3? Put candies in equal rows to find divisors, multiples and the divisibility rules.'),
 

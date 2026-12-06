@@ -214,7 +214,7 @@
 
   KL.registerLesson({
     id: 'm3-numbers-10000',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: q('Cô đọc “hai nghìn không trăm linh năm”, con viết thế nào? Cùng xây số bằng khối đếm đến 10 000.', 'The teacher says “two thousand five”. How do you write it? Build numbers up to 10 000 with blocks.'),
 

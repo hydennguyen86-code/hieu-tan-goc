@@ -240,7 +240,7 @@
 
   KL.registerLesson({
     id: 'm7-order-transpose',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: { vi: 'Vì sao 2 + 3·4 bằng 14 chứ không phải 20, và vì sao đẩy một số hạng qua dấu = thì phải đổi dấu nó.', en: 'Why 2 + 3·4 is 14 and not 20, and why a term pushed across the = sign has to change its sign.' },
 

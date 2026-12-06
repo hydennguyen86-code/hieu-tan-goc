@@ -237,7 +237,7 @@
 
   KL.registerLesson({
     id: 's5-soil',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Đất trông chỉ như bụi cát. Lắc đất với nước rồi để yên, con sẽ thấy đất có nhiều lớp.', 'Soil looks like plain dust. Shake it with water, leave it, and you will see it has layers.'),
 

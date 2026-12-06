@@ -225,7 +225,7 @@
 
   KL.registerLesson({
     id: 'c6-states',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: { vi: 'Vì sao đá đang tan thì nhiệt độ đứng yên? Nhìn vào các hạt nhỏ xíu, con sẽ hiểu rắn, lỏng, khí và các lần nước đổi thể.', en: 'Why does the temperature stop rising while ice melts? Look at the tiny particles to understand solid, liquid, gas and how water changes state.' },
 

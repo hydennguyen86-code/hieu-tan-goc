@@ -214,7 +214,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-materials', version: 3, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-materials', version: 4, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Sáu đồ vật trong bếp, bốn phép thử con tự làm: bấm, soi, thả nước, chạm thìa ấm.',
       'Six kitchen objects and four tests you can do yourself: press, hold to the light, drop in water, touch in warm water.'),
     terms: [

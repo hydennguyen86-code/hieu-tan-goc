@@ -141,7 +141,7 @@
   }
 
   KL.registerLesson({
-    id: 'm7-congruent-triangles', version: 4, minutes: 35,
+    id: 'm7-congruent-triangles', version: 5, minutes: 35,
     summary: q('Xoay hai miếng bìa hình tam giác. Khi nào chúng chồng khít lên nhau? Vì sao chỉ cần kiểm tra ba yếu tố?', 'Turn two triangle cutouts. When do they fit exactly? Why can three facts be enough to tell?'),
     terms: [
       q('góc trong', 'interior angle'), q('hai tam giác bằng nhau', 'congruent triangles'),

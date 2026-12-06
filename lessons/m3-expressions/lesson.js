@@ -136,7 +136,7 @@
   /* the hook story pictures are reused in the key points */
   KL.registerLesson({
     id: 'm3-expressions',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: q('2 000 + 3 000 × 2 bằng 8 000 hay 10 000? Cùng học thứ tự tính giá trị của biểu thức.', '2 000 + 3 000 × 2: is it 8 000 or 10 000? Let\'s learn the order of steps in an expression.'),
 

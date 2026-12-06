@@ -183,7 +183,7 @@
 
   KL.registerLesson({
     id: 'm3-numbers-100000',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Cô đọc “ba mươi nghìn không trăm năm mươi”, con viết thế nào? Cùng xếp thẻ số đến 100 000.', 'The teacher says “thirty thousand fifty”. How do you write it? Build numbers up to 100 000 with number cards.'),
 

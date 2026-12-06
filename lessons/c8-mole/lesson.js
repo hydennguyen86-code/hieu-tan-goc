@@ -215,7 +215,7 @@
 
   KL.registerLesson({
     id: 'c8-mole',
-    version: 2,
+    version: 3,
     minutes: 40,
     summary: { vi: 'Nguyên tử nhỏ đến mức không ai đếm từng hạt được. Nhà hoá học đếm theo từng "gói" rất lớn gọi là mol, rồi cân và đo thể tích.', en: 'Atoms are far too small to count one by one. Chemists count them in huge "packets" called moles, then weigh them and measure volumes.' },
 

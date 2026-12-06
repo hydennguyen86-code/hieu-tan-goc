@@ -271,7 +271,7 @@
 
   KL.registerLesson({
     id: 'm7-angles',
-    version: 3,
+    version: 4,
     minutes: 34,
     summary: { vi: 'Vì sao con mở tay cầm kéo ra bao nhiêu thì lưỡi kéo cũng mở ra đúng bấy nhiêu, và vì sao điều đó đúng với mọi cặp đường thẳng cắt nhau.', en: 'Why opening the handles of scissors opens the blades by exactly the same angle, and why that holds for any two crossing lines.' },
 

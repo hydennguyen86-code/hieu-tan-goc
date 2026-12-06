@@ -191,7 +191,7 @@
 
   KL.registerLesson({
     id: 'm4-big-numbers',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Vì sao ba triệu không trăm linh hai nghìn lại viết là 3 002 000? Con sẽ hiểu hàng, lớp và cách đọc số thật lớn.', 'Why is three million two thousand written 3 002 000? Learn places, periods and how to read really big numbers.'),
 

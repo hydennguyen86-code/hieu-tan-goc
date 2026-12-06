@@ -275,7 +275,7 @@
 
   KL.registerLesson({
     id: 'p9-mechanical-energy',
-    version: 2,
+    version: 3,
     minutes: 40,
     summary: q('Vì sao vật ở trên cao rơi xuống lại nhanh dần? Vì sao xe chạy nhanh gấp đôi lại nguy hiểm hơn gấp bốn? Câu trả lời nằm ở động năng và thế năng.',
       'Why does a falling object speed up? Why is a car going twice as fast four times as dangerous? The answer lies in kinetic and potential energy.'),

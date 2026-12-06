@@ -189,7 +189,7 @@
 
   KL.registerLesson({
     id: 'm8-polynomials',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Vì sao 2x + 3x = 5x mà 2x + 3y lại không bằng 5xy? Con sẽ dùng thẻ đại số để gom các thẻ cùng loại, thu gọn và tìm bậc của đa thức.',
       'Why is 2x + 3x = 5x, but 2x + 3y is not 5xy? Use algebra tiles to gather like terms, simplify, and find the degree.'),

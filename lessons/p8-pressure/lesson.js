@@ -282,7 +282,7 @@
 
   KL.registerLesson({
     id: 'p8-pressure',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Cùng một viên gạch, sao đặt kiểu này lún sâu, kiểu kia lún nông? Vì sao dao sắc dễ cắt, còn ván trượt lại giúp đi trên tuyết không bị lún?',
       'The same brick sinks deep one way and only a little another way. Why? Why does a sharp knife cut easily, and why do skis keep you on top of snow?'),

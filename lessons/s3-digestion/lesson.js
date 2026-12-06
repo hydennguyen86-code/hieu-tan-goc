@@ -136,7 +136,7 @@
 
   KL.registerLesson({
     id: 's3-digestion',
-    version: 3,
+    version: 4,
     minutes: 22,
     summary: q('Con nuốt miếng cơm. Miếng cơm rơi thẳng xuống bụng, hay đi một chuyến dài qua nhiều chặng?', 'You swallow a bite of rice. Does it drop straight into your tummy, or take a long trip with many stops?'),
 

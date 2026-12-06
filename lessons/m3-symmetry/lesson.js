@@ -289,7 +289,7 @@
 
   KL.registerLesson({
     id: 'm3-symmetry',
-    version: 2,
+    version: 3,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('Gấp giấy mà hai nửa đè khít thì đường kẻ đó là đường đối xứng. Hình vuông có 4 đường, hình bình hành không có đường nào.', 'If folded paper lands shut, that crease is a line of symmetry. A square has 4, a plain parallelogram has none.'),

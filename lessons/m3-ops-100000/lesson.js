@@ -108,7 +108,7 @@
 
   KL.registerLesson({
     id: 'm3-ops-100000',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('40 000 − 12 350 = ? Minh ra 32 350. Cùng đặt tính cộng, trừ số có năm chữ số và chọn đúng phép tính.', '40 000 − 12 350 = ? Minh gets 32 350. Let\'s add and subtract five-digit numbers in columns and pick the right operation.'),
 

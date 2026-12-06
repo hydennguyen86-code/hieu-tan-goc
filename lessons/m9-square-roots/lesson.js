@@ -231,7 +231,7 @@
 
   KL.registerLesson({
     id: 'm9-square-roots',
-    version: 1,
+    version: 2,
     minutes: 32,
     summary: { vi: 'Vì sao √9 chỉ bằng 3 dù (−3)² cũng bằng 9, và làm sao biết hình vuông 2 m² có cạnh khoảng 1,41 m.', en: 'Why √9 is only 3 even though (−3)² is also 9, and how to see that a 2 m² square has sides of about 1.41 m.' },
 

@@ -220,7 +220,7 @@
 
   KL.registerLesson({
     id: 'p8-density',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Cái nồi nhôm nặng hơn cái đinh sắt, sao người ta vẫn nói “sắt nặng hơn nhôm”? Muốn so các chất nặng nhẹ cho công bằng thì làm thế nào?',
       'An aluminium pot is heavier than an iron nail, so why do people say "iron is heavier than aluminium"? How do we compare substances fairly?'),

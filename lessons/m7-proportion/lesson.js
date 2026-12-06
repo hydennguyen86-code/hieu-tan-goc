@@ -216,7 +216,7 @@
 
   KL.registerLesson({
     id: 'm7-proportion',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Thêm đường, thêm nước mà nước chanh vẫn ngọt như cũ? Bí mật nằm ở tỉ lệ thức và dãy tỉ số bằng nhau.', 'More sugar, more water, yet the lemonade tastes the same? The secret is proportions and equal ratios.'),
 

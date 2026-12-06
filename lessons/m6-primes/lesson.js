@@ -188,7 +188,7 @@
 
   KL.registerLesson({
     id: 'm6-primes',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Vì sao 12 bạn xếp được nhiều kiểu hàng đều nhau, còn 13 bạn thì không? Đếm số ước sẽ trả lời.', 'Why can 12 children stand in equal rows in several ways, but 13 cannot? Counting divisors tells us.'),
 

@@ -125,7 +125,7 @@
 
   KL.registerLesson({
     id: 'm3-mul-div',
-    version: 4,
+    version: 5,
     minutes: 18,
     summary: q('Vì sao 13 bạn đi xe 4 chỗ lại cần 4 xe chứ không phải 3? Cùng tìm hiểu nhân, chia và số dư.', 'Why do 13 children in 4-seat cars need 4 cars, not 3? Let\'s explore multiplying, dividing and remainders.'),
 

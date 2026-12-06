@@ -52,7 +52,7 @@
 
   root.KL.registerLesson({
     id: 'm8-word-problems',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: {
       vi: 'Ba bước: chọn ẩn và đặt điều kiện, điền bảng để viết phương trình, giải rồi kiểm tra nghiệm. Con làm bài hai xe và bài tiền lãi.',

@@ -68,7 +68,7 @@ test('loads with no warnings and passes the schema validator', () => {
 test('metadata matches the manifest row', () => {
   const node = KL.nodes['m8-fractions-alg'];
   assert.equal(L.id, 'm8-fractions-alg');
-  assert.equal(L.version, 2);   // v2: gate review (a-reduce feedback/gate, p-error gate on 2/x)
+  assert.equal(L.version, 3);   // v2: gate review (a-reduce feedback/gate, p-error gate on 2/x)
   assert.equal(node.grade, 8);
   assert.equal(node.owner, 'Qoder-dot11');
   assert.ok(node.title.vi.includes('Phân thức') && node.title.en.length > 4);

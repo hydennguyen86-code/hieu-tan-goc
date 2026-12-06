@@ -228,7 +228,7 @@
 
   KL.registerLesson({
     id: 'c8-reactions',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Đường khuấy vào nước thì biến mất, đường đun trên chảo thì hoá nâu. Lần nào đường thật sự biến thành chất khác?', en: 'Sugar stirred into water vanishes; sugar heated in a pan turns brown. Which time does it really become something else?' },
 

@@ -239,7 +239,7 @@
 
   KL.registerLesson({
     id: 'm8-fractions-alg',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Vì sao 36/v là một phân thức, và vì sao không được cắt x trong (x + 4)/(x + 2)? Con học tử thức, mẫu thức, điều kiện xác định và tính chất cơ bản.',
       'Why is 36/v an algebraic fraction, and why must you not cross x in (x + 4)/(x + 2)? Learn tops, bottoms, the domain, and the basic property.'),

@@ -310,7 +310,7 @@
 
   KL.registerLesson({
     id: 'm7-rational',
-    version: 2,
+    version: 3,
     minutes: 34,
     summary: { vi: 'Vì sao nợ 5 nghìn lại "nhỏ hơn" nợ 2 nghìn, và vì sao cộng 1/2 với 1/3 không thể ra 2/5.', en: 'Why owing 5 thousand is "less" than owing 2 thousand, and why adding 1/2 and 1/3 cannot give 2/5.' },
 

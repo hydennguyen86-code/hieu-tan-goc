@@ -163,7 +163,7 @@
   })();
 
   KL.registerLesson({
-    id: 'm7-isosceles', version: 3, minutes: 30, owner: 'Qoder-dot10',
+    id: 'm7-isosceles', version: 4, minutes: 30, owner: 'Qoder-dot10',
     summary: q('Tam giác cân gấp đôi theo một nếp duy nhất. Vì sao hai góc đáy luôn bằng nhau, và nếp gấp ấy đặc biệt thế nào?',
       'An isosceles triangle folds once, perfectly. Why are the base angles equal, and what is special about that fold line?'),
     terms: [

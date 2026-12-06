@@ -244,7 +244,7 @@
 
   KL.registerLesson({
     id: 'b6-cell-division',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Lúc mới sinh con dài khoảng 50 cm, giờ con cao gần gấp ba. Tế bào trong người con có to gấp ba không, hay có chuyện gì khác?',
       'You were about 50 cm long at birth and now you are almost three times as tall. Did your cells get three times bigger, or did something else happen?'),

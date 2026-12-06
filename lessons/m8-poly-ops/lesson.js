@@ -287,7 +287,7 @@
 
   KL.registerLesson({
     id: 'm8-poly-ops',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Vì sao (x + 2)(x + 3) không bằng x² + 6? Con sẽ nhân đa thức bằng lưới và hình chữ nhật, rồi cộng, trừ, chia đa thức.',
       'Why is (x + 2)(x + 3) not x² + 6? Multiply polynomials with a grid and a rectangle, then add, subtract and divide them.'),

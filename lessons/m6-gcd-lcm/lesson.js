@@ -181,7 +181,7 @@
 
   KL.registerLesson({
     id: 'm6-gcd-lcm',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Hai dây đèn nháy mỗi 4 giây và mỗi 6 giây. Vì sao chúng lại nháy cùng lúc sau 12 giây chứ không phải 24?', 'Two strings of lights blink every 4 and every 6 seconds. Why do they blink together again after 12 seconds, not 24?'),
 

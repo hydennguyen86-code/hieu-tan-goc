@@ -134,7 +134,7 @@
 
   var lesson = {
     id: 'm1-numbers-10',
-    version: 1,
+    version: 2,
     minutes: 15,
     summary: q('Dồn táo lại thì số táo có ít đi không? Con đếm thử nhé.', 'If you pile the apples up, are there fewer? Count and see.'),
     terms: [
