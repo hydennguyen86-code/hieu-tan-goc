@@ -70,6 +70,8 @@ test('all exercise answers, bilingual schema and choice uniqueness', () => {
   assert.equal(answer('p-cube-volume'), 3 ** 3 + ' cm³');
   assert.equal(answer('a-cover'), 'Diện tích hai mặt đáy.');
   assert.equal(answer('a-trapezium'), ((6 + 3) * 4 / 2 * 5) + ' cm³');
+  assert.match(answer('p-box-parts'), /Có 4 đường/);
+  assert.equal(answer('a-box-paper'), 2 * (20 + 10) * 8 + ' cm²');
   assert.equal(steps.hook.answer, 1);
   assert.deepEqual(plain(KL.validate.lesson(lesson)), []);
   for (const q of questions) {

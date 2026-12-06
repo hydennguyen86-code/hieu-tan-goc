@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const { load } = require('./helpers');
 
 const SEEDS = 600;
-const SKILLS = ['ang-pair', 'ang-bisect', 'par-pairs', 'cong-sum', 'rt-angle', 'iso-angle', 'tri-ineq', 'tm-centroid', 'prism-volume', 'prism-faces'];
+const SKILLS = ['ang-pair', 'ang-bisect', 'par-pairs', 'cong-sum', 'rt-angle', 'iso-angle', 'tri-ineq', 'tm-centroid', 'box-cube', 'prism-volume', 'prism-faces'];
 const VN = /[ĂăÂâĐđÊêÔôƠơƯưÀ-ÃÈ-ÊÌÍÒ-ÕÙÚÝà-ãè-êìíò-õùúýĨĩŨũẠ-ỹ]/;
 
 function setup() {
@@ -84,6 +84,15 @@ const SOLVE = {
   't7h-ctr-two': (en) => { const [m, n] = nums(en); assert.equal((m + n) % 3, 0); return (2 * m + 2 * n) / 3; },
   't7h-box-vol': (en) => { const [a, b, c] = nums(en); return a * b * c; },
   't7h-box-height': (en) => { const [v, a, b] = nums(en); assert.equal(v % (a * b), 0); return v / (a * b); },
+  't7h-box-lateral': (en) => { const [a, b, h] = nums(en); return 2 * (a + b) * h; },
+  't7h-cube': (en) => {
+    const [x] = nums(en);
+    if (/Find its volume/.test(en)) return x ** 3;
+    if (/Find its lateral/.test(en)) return 4 * x * x;
+    if (/all six faces/.test(en)) return 6 * x * x;
+    const root = (v, k) => { for (let e = 1; e <= 20; e++) if (e ** k === v) return e; throw new Error('no edge for ' + v); };
+    return /has volume/.test(en) ? root(x, 3) : root(x / 4, 2);
+  },
   't7h-tri-prism': (en) => { const [a, d, h] = nums(en); assert.equal((a * d) % 2, 0); return ((a * d) / 2) * h; },
   't7h-trap-prism': (en) => { const [a, b, d, h] = nums(en); assert.equal(((a + b) * d) % 2, 0); return (((a + b) * d) / 2) * h; },
   't7h-pf-faces': (en) => { const p = prisms(en); return p.a * faces(3) + p.b * faces(4); },
@@ -192,7 +201,7 @@ test('geometry is real: every angle question describes a triangle that exists, w
   }
 });
 
-test('skills: every template belongs to a Toán 7 skill of the same lesson; all ten assigned skills are covered with 2 to 4 templates, levels 1 to 3', () => {
+test('skills: every template belongs to a Toán 7 skill of the same lesson; all eleven assigned skills are covered with 2 to 4 templates, levels 1 to 3', () => {
   const { KL, mine } = setup();
   const SK = KL.today.SKILLS;
   mine.forEach((t) => {

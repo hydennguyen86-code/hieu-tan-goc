@@ -38,13 +38,16 @@ A. câu hỏi sinh theo tham số · B. yêu cầu cần đạt (Chương trình
   - `m7-order-transpose`: mô phỏng "Đẳng thức", màn Phép toán.
   - `m7-polynomial-operations`: mô phỏng "Đại số với mô hình diện tích", màn Biến số.
   - Đã loại: Plinko (xác suất), Đường thẳng số (chỉ có số nguyên), Sân chơi tỷ lệ (không dạy tỉ lệ thức).
+- **T7-HK-1 (Bài 36, hình hộp chữ nhật và hình lập phương).** Bài `m7-prisms` vốn dạy chung Bài 36–37, nhưng chưa kỹ năng nào gắn mã này. Đã tách kỹ năng `box-cube`:
+  - thêm 2 câu bài (đường chéo của hình hộp; diện tích giấy dán bốn mặt bên), bài lên phiên bản 4;
+  - thêm 2 mẫu câu sinh (diện tích xung quanh hình hộp; năm kiểu hỏi về hình lập phương), chuyển 2 mẫu thể tích hình hộp sang kỹ năng này;
+  - 5 câu đề thi thử học kỳ 2 về hình hộp, lập phương gắn sang `box-cube`.
 - **Ô nhập số có nút "±"** cho lớp 6 trở lên. Bàn phím số thập phân của iPhone không có dấu trừ, nên trước đây 4 câu có đáp số âm không gõ được: `m6-integers` p-calc-add, p-calc-sub; `m7-powers` p-val; `m8-factoring` p-roots.
 
 ## 3. Còn lại
 
 **Toán 7**
 - Mã yêu cầu chưa có bài:
-  - T7-HK-1 (hình hộp chữ nhật, hình lập phương): `m7-prisms` chỉ nhắc qua. Cần một bài riêng theo SGK Bài 36.
   - T7-HH-5 (bài toán hình học thực tiễn) và T7-TK-3 (vấn đề từ số liệu, biểu đồ): nên làm thành bước 6 "Thực tế" hoặc bộ luyện tổng hợp.
   - T7-HH-6, T7-XS-2: thực hành phòng máy, không cần làm trong app.
   - T7-DS-1 (biểu thức đại số): có khi PR #51 được gộp.
