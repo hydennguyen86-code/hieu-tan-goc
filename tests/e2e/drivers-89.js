@@ -333,4 +333,34 @@ D['m8-slope'] = async function (page) {
   await waitAll(page, 'm8-slope', ['drag', 'down', 'flat', 'steep']);
 };
 
+D['b8-excretion'] = async function (page) {
+  await pick(page, 'view', 'filter');
+  await tap(page, '[data-role="pred-no"]');
+  await waitTask(page, 'predict');
+  await tap(page, '[data-role="run-filter"]');
+  await waitTask(page, 'filter');
+  await pick(page, 'view', 'pathway');
+  for (const s of ['kidney', 'ureter', 'bladder', 'urethra']) await tap(page, '[data-role="step-' + s + '"]');
+  await waitTask(page, 'pathway');
+  await pick(page, 'view', 'water');
+  await tap(page, '[data-role="water-low"]');
+  await tap(page, '[data-role="water-enough"]');
+  await waitAll(page, 'b8-excretion', ['predict', 'filter', 'pathway', 'water']);
+};
+
+D['b8-nerves-senses'] = async function (page) {
+  await pick(page, 'view', 'signal');
+  await tap(page, '[data-role="pred-cns"]');
+  await waitTask(page, 'predict');
+  await taps(page, '[data-role="sig-next"]', 4);
+  await waitTask(page, 'signal');
+  await pick(page, 'view', 'eye');
+  await tap(page, '[data-role="eye-myopia"]');
+  await tap(page, '[data-role="eye-myopia_fix"]');
+  await waitTask(page, 'eye');
+  await pick(page, 'view', 'ear');
+  for (const s of ['outer', 'middle', 'inner', 'brain']) await tap(page, '[data-role="ear-' + s + '"]');
+  await waitAll(page, 'b8-nerves-senses', ['predict', 'signal', 'eye', 'ear']);
+};
+
 module.exports = D;

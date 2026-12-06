@@ -152,8 +152,20 @@
       { id: 'proportion', name: { vi: 'Tỉ lệ thức và đại lượng tỉ lệ', en: 'Proportions' }, skills: ['prop-cross', 'pq-direct', 'pq-inverse'] },
       { id: 'polynomial', name: { vi: 'Biểu thức đại số và đa thức', en: 'Algebraic expressions and polynomials' }, skills: ['poly-value', 'poly-collect', 'pop-addsub'] }
     ],
-    sinhhoc8: []
+    sinhhoc8: [
+      { id: 'excretion', name: { vi: 'Hệ bài tiết', en: 'Excretory system' }, skills: ['b8-ex-role', 'b8-ex-pathway', 'b8-ex-health'] },
+      { id: 'nerves', name: { vi: 'Hệ thần kinh và giác quan', en: 'Nervous system and senses' }, skills: ['b8-ns-pathway', 'b8-ns-eye-ear', 'b8-ns-protect'] }
+    ]
   };
 
-  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc8: [], tags: tags, clusters: clusters };
+  var sinh8 = [
+    S('b8-ex-role', 'b8-excretion', 'vai trò hệ bài tiết và các cơ quan tham gia', 'role of excretion and organs involved', 'c-organs p-sort-organs p-error a-dialysis'),
+    S('b8-ex-pathway', 'b8-excretion', 'đường đi nước tiểu và phân biệt thận với bóng đái', 'urine pathway and kidneys vs bladder', 'c-kidney-bladder p-path p-whatif p-filter a-circulation'),
+    S('b8-ex-health', 'b8-excretion', 'phòng bệnh sỏi thận và bảo vệ hệ bài tiết', 'preventing kidney stones and protecting kidneys', 'p-stones a-water a-hold-urine'),
+    S('b8-ns-pathway', 'b8-nerves-senses', 'cấu tạo hệ thần kinh và đường truyền tín hiệu', 'nervous system parts and signal pathway', 'c-parts p-order-signal p-sort-ns p-whatif a-hot-pan'),
+    S('b8-ns-eye-ear', 'b8-nerves-senses', 'thu nhận ánh sáng ở mắt và âm thanh ở tai', 'receiving light in the eye and sound in the ear', 'c-eye-path p-myopia p-ear-order a-sound-link'),
+    S('b8-ns-protect', 'b8-nerves-senses', 'bảo vệ hệ thần kinh, giác quan và tránh chất gây nghiện', 'protecting nerves, senses and avoiding addiction', 'p-error a-addict a-eye-care')
+  ];
+
+  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc8: sinh8, tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);
