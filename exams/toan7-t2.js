@@ -41,7 +41,7 @@
     { title: { vi: 'Phần 1 · Biểu thức đại số (Bài 24)', en: 'Part 1 · Algebraic expressions (Lesson 24)' },
       recap: [
         { vi: 'Biểu thức đại số gồm các số và chữ (biến), nối với nhau bởi phép cộng, trừ, nhân, chia, nâng lên luỹ thừa.', en: 'An algebraic expression is built from numbers and letters (variables) with +, −, ×, ÷ and powers.' },
-        { vi: 'Muốn tính giá trị, con thay chữ bằng số rồi tính. Số âm thay vào thì đặt trong ngoặc: x = −2 thì x² = (−2)² = 4.', en: 'To evaluate, replace each letter by its value. Put negatives in brackets: if x = −2 then x² = (−2)² = 4.' }
+        { vi: 'Muốn tính giá trị, con thay chữ bằng số rồi tính. Số âm thay vào thì đặt trong ngoặc, ví dụ x = −2 thì x² = (−2)² = 4.', en: 'To evaluate, replace each letter by its value. Put negatives in brackets: if x = −2 then x² = (−2)² = 4.' }
       ],
       items: [
         q('m7-perimeter-expr', 'explain', 'Biểu thức nào biểu thị chu vi của hình chữ nhật trong hình?', 'Which expression gives the perimeter of the rectangle?', [
@@ -99,12 +99,12 @@
           o('4 và 5', '4 and 5', 'Con lấy số mũ 4 làm hệ số. Hệ số của x⁴ là 1.', 'You took the power 4 as the coefficient. The coefficient of x⁴ is 1.'),
           o('5 và 1', '5 and 1', 'Con lấy số đứng đầu (5) làm hệ số cao nhất. Phải sắp xếp trước, x⁴ đứng đầu.', 'You took the first number written, 5. Order the terms first: x⁴ comes first.'),
           o('1 và −2', '1 and −2', 'Con lấy hạng tử viết cuối (−2x) làm hệ số tự do. Hệ số tự do là hạng tử không có x, tức là 5.', 'You took the last term written (−2x). The constant term has no x: it is 5.')
-        ], 'Sắp xếp lại: Q(x) = x⁴ − 3x² − 2x + 5. Hệ số cao nhất là 1, hệ số tự do là 5.', 'Q(x) = x⁴ − 3x² − 2x + 5: leading coefficient 1, constant term 5.'),
+        ], 'Sắp xếp lại, ta được Q(x) = x⁴ − 3x² − 2x + 5. Hệ số cao nhất là 1, hệ số tự do là 5.', 'Q(x) = x⁴ − 3x² − 2x + 5: leading coefficient 1, constant term 5.'),
         q('m7-arrange', 'explain', 'Sắp xếp 3x − 7 + x³ − 2x² theo luỹ thừa giảm của biến.', 'Write 3x − 7 + x³ − 2x² in decreasing powers of x.', [
           ok('x³ − 2x² + 3x − 7', 'x³ − 2x² + 3x − 7'),
           o('x³ + 2x² + 3x − 7', 'x³ + 2x² + 3x − 7', 'Con làm mất dấu trừ của −2x² khi chuyển chỗ. Khi đổi chỗ, mỗi hạng tử mang theo dấu đứng trước nó.', 'You lost the minus of −2x². A term keeps its sign when it moves.'),
           o('−7 + 3x − 2x² + x³', '−7 + 3x − 2x² + x³', 'Con xếp theo luỹ thừa tăng. Đề hỏi luỹ thừa giảm, số mũ lớn đứng trước.', 'That is increasing order. Decreasing means the biggest power first.')
-        ], 'Số mũ giảm dần 3, 2, 1, 0: x³ − 2x² + 3x − 7.', 'Powers 3, 2, 1, 0: x³ − 2x² + 3x − 7.'),
+        ], 'Xếp theo số mũ giảm dần 3, 2, 1, 0, ta được x³ − 2x² + 3x − 7.', 'Powers 3, 2, 1, 0: x³ − 2x² + 3x − 7.'),
         q('m7-root', 'compute', 'x = 2 là nghiệm của đa thức nào?', 'x = 2 is a root of which polynomial?', [
           ok('3x − 6', '3x − 6'),
           o('x + 2', 'x + 2', 'Thay x = 2 được 4, khác 0. Đa thức x + 2 có nghiệm là −2.', 'At x = 2 it is 4, not 0. The root of x + 2 is −2.'),
@@ -118,7 +118,7 @@
       ] },
     { title: { vi: 'Phần 3 · Cộng, trừ đa thức một biến (Bài 26)', en: 'Part 3 · Adding and subtracting polynomials (Lesson 26)' },
       recap: [
-        { vi: 'Cộng, trừ đa thức: nhóm các hạng tử cùng số mũ rồi cộng, trừ hệ số. Trừ đa thức thì **đổi dấu mọi hạng tử** của đa thức bị trừ.', en: 'Group terms with the same power and add or subtract their coefficients. When subtracting, **change the sign of every term** being subtracted.' }
+        { vi: 'Khi cộng, trừ đa thức, con nhóm các hạng tử cùng số mũ rồi cộng, trừ hệ số. Trừ đa thức thì **đổi dấu mọi hạng tử** của đa thức bị trừ.', en: 'Group terms with the same power and add or subtract their coefficients. When subtracting, **change the sign of every term** being subtracted.' }
       ],
       items: [
         q('m7-add', 'compute', 'Cho P(x) = 2x² − 3x + 1 và Q(x) = −x² + 5x − 4. Tính P(x) + Q(x).', 'P(x) = 2x² − 3x + 1, Q(x) = −x² + 5x − 4. Find P(x) + Q(x).', [
@@ -140,14 +140,14 @@
       ] },
     { title: { vi: 'Phần 4 · Nhân đa thức một biến (Bài 27)', en: 'Part 4 · Multiplying polynomials (Lesson 27)' },
       recap: [
-        { vi: 'axᵐ · bxⁿ = (a · b)xᵐ⁺ⁿ: nhân hệ số, **cộng** số mũ.', en: 'axᵐ · bxⁿ = (a · b)xᵐ⁺ⁿ: multiply the coefficients, **add** the powers.' },
-        { vi: 'Nhân đa thức với đa thức: nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia, rồi cộng lại và thu gọn.', en: 'Multiply every term of one polynomial by every term of the other, then add and simplify.' }
+        { vi: 'Với axᵐ · bxⁿ = (a · b)xᵐ⁺ⁿ, con nhân hệ số và **cộng** số mũ.', en: 'axᵐ · bxⁿ = (a · b)xᵐ⁺ⁿ: multiply the coefficients, **add** the powers.' },
+        { vi: 'Khi nhân hai đa thức, con nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia, rồi cộng lại và thu gọn.', en: 'Multiply every term of one polynomial by every term of the other, then add and simplify.' }
       ],
       items: [
         q('m7-mono-mul', 'compute', '2x³ · (−3x²) = ?', '2x³ · (−3x²) = ?', [
           ok('−6x⁵', '−6x⁵'),
           o('−6x⁶', '−6x⁶', 'Con nhân hai số mũ (3 · 2). Khi nhân hai luỹ thừa cùng cơ số thì **cộng** số mũ.', 'You multiplied the powers. When multiplying, **add** the powers.'),
-          o('−x⁵', '−x⁵', 'Con cộng hai hệ số 2 + (−3). Hệ số phải nhân: 2 · (−3) = −6.', 'You added the coefficients. Multiply them: 2 · (−3) = −6.'),
+          o('−x⁵', '−x⁵', 'Con cộng hai hệ số 2 + (−3). Hệ số phải nhân với nhau, được 2 · (−3) = −6.', 'You added the coefficients. Multiply them: 2 · (−3) = −6.'),
           o('6x⁵', '6x⁵', 'Con quên dấu. Số dương nhân số âm ra số âm.', 'You lost the sign. Positive times negative is negative.')
         ], '2 · (−3) = −6 và x³ · x² = x⁵, nên kết quả là −6x⁵.', '2 · (−3) = −6 and x³ · x² = x⁵: −6x⁵.'),
         q('m7-distribute', 'compute', '−2x(x² − 3x + 1) = ?', '−2x(x² − 3x + 1) = ?', [
@@ -171,30 +171,30 @@
       ] },
     { title: { vi: 'Phần 5 · Chia đa thức một biến (Bài 28)', en: 'Part 5 · Dividing polynomials (Lesson 28)' },
       recap: [
-        { vi: 'axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ (m ≥ n): chia hệ số, **trừ** số mũ.', en: 'axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ (m ≥ n): divide the coefficients, **subtract** the powers.' },
+        { vi: 'Với axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ (m ≥ n), con chia hệ số và **trừ** số mũ.', en: 'axᵐ : bxⁿ = (a : b)xᵐ⁻ⁿ (m ≥ n): divide the coefficients, **subtract** the powers.' },
         { vi: 'Chia A cho B được thương Q và dư R thì A = B · Q + R, bậc của R nhỏ hơn bậc của B. R = 0 thì A chia hết cho B.', en: 'Dividing A by B gives quotient Q and remainder R with A = B · Q + R, deg R < deg B. If R = 0, B divides A exactly.' }
       ],
       items: [
         q('m7-mono-div', 'compute', '12x⁵ : 4x² = ?', '12x⁵ : 4x² = ?', [
           ok('3x³', '3x³'),
-          o('3x⁷', '3x⁷', 'Con cộng số mũ. Khi chia thì **trừ** số mũ: 5 − 2 = 3.', 'You added the powers. When dividing, **subtract**: 5 − 2 = 3.'),
-          o('8x³', '8x³', 'Con trừ hệ số 12 − 4. Hệ số phải chia: 12 : 4 = 3.', 'You subtracted 12 − 4. Divide: 12 : 4 = 3.')
+          o('3x⁷', '3x⁷', 'Con cộng số mũ. Khi chia thì **trừ** số mũ, được 5 − 2 = 3.', 'You added the powers. When dividing, **subtract**: 5 − 2 = 3.'),
+          o('8x³', '8x³', 'Con trừ hệ số 12 − 4. Hệ số phải chia, được 12 : 4 = 3.', 'You subtracted 12 − 4. Divide: 12 : 4 = 3.')
         ], '12 : 4 = 3 và x⁵ : x² = x³, nên kết quả là 3x³.', '12 : 4 = 3 and x⁵ : x² = x³: 3x³.'),
         q('m7-poly-div-mono', 'compute', '(6x⁴ − 9x³ + 3x²) : 3x² = ?', '(6x⁴ − 9x³ + 3x²) : 3x² = ?', [
           ok('2x² − 3x + 1', '2x² − 3x + 1'),
           o('2x² − 3x', '2x² − 3x', 'Con bỏ sót hạng tử cuối. 3x² : 3x² = 1, không phải 0.', 'You left out the last term: 3x² : 3x² = 1, not 0.'),
           o('2x² + 3x + 1', '2x² + 3x + 1', 'Con làm mất dấu trừ. −9x³ : 3x² = −3x.', 'You lost the minus: −9x³ : 3x² = −3x.')
-        ], 'Chia từng hạng tử cho 3x²: 2x² − 3x + 1.', 'Divide each term by 3x²: 2x² − 3x + 1.'),
+        ], 'Chia từng hạng tử cho 3x², ta được 2x² − 3x + 1.', 'Divide each term by 3x²: 2x² − 3x + 1.'),
         q('m7-long-div', 'compute', 'Chia 2x² + 3x − 4 cho x + 2. Thương và dư là gì?', 'Divide 2x² + 3x − 4 by x + 2. What are the quotient and remainder?', [
           ok('2x − 1, dư −2', '2x − 1, r −2'),
           o('2x + 7, dư 10', '2x + 7, r 10', 'Con cộng thay vì trừ ở mỗi bước. Lấy 3x − 4x được −x, rồi −4 − (−2) = −2.', 'You added instead of subtracting at each step: 3x − 4x = −x, then −4 − (−2) = −2.'),
           o('2x − 1, dư 2', '2x − 1, r 2', 'Con sai dấu ở bước trừ cuối. −4 − (−2) = −2.', 'Sign slip in the last subtraction: −4 − (−2) = −2.'),
-          o('2x − 1, dư 0', '2x − 1, r 0', 'Con dừng ở thương mà chưa tính dư. Thử lại: (x + 2)(2x − 1) = 2x² + 3x − 2, còn thiếu −2.', 'You stopped without the remainder. (x + 2)(2x − 1) = 2x² + 3x − 2, so −2 is left.')
+          o('2x − 1, dư 0', '2x − 1, r 0', 'Con dừng ở thương mà chưa tính dư. Thử lại thấy (x + 2)(2x − 1) = 2x² + 3x − 2, còn thiếu −2.', 'You stopped without the remainder. (x + 2)(2x − 1) = 2x² + 3x − 2, so −2 is left.')
         ], '2x² + 3x − 4 = (x + 2)(2x − 1) − 2. Thương là 2x − 1, dư là −2.', '2x² + 3x − 4 = (x + 2)(2x − 1) − 2.'),
         q('m7-divisible', 'compute', 'Tìm a để x² − 3x + a chia hết cho x − 1.', 'Find a so that x − 1 divides x² − 3x + a exactly.', [
           ok('a = 2', 'a = 2'),
           o('a = −2', 'a = −2', 'Phép chia dư a − 2. Con giải a − 2 = 0 bị sai dấu, đúng là a = 2.', 'The remainder is a − 2. Solving a − 2 = 0 gives a = 2, not −2.'),
-          o('a = 0', 'a = 0', 'Con nghĩ hạng tử tự do bằng 0 thì chia hết. Thử lại: x² − 3x chia x − 1 còn dư −2.', 'A zero constant does not make it divide: x² − 3x by x − 1 leaves −2.')
+          o('a = 0', 'a = 0', 'Con nghĩ hạng tử tự do bằng 0 thì chia hết. Thử lại thấy x² − 3x chia x − 1 còn dư −2.', 'A zero constant does not make it divide: x² − 3x by x − 1 leaves −2.')
         ], 'Chia x² − 3x + a cho x − 1 được thương x − 2, dư a − 2. Chia hết khi a − 2 = 0, tức là a = 2.', 'Quotient x − 2, remainder a − 2; it divides exactly when a = 2.')
       ] }
   ];

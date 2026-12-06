@@ -165,7 +165,7 @@
         q('k7-dry-day', 'real-world', 'Lúc nào cây thoát hơi nước mạnh, cần tưới nhiều nước hơn?', 'When does a plant lose water fastest and need more watering?', [
           ok('Trời nắng, khô hanh, có gió', 'Sunny, dry and windy weather'),
           o('Trời mưa phùn, không khí ẩm ướt', 'Damp, drizzly days with moist air', 'Không khí ẩm làm cây thoát hơi nước chậm lại.', 'Moist air slows transpiration down.'),
-          o('Ban đêm mát, lặng gió', 'Cool, still nights', 'Ban đêm khí khổng mở rất nhỏ, trời mát, nên cây thoát hơi nước ít.', 'At night the stomata are nearly closed and it is cool, so little water is lost.')
+          o('Ban đêm mát, lặng gió', 'Cool, still nights', 'Ở đa số cây, khí khổng thường đóng vào ban đêm, trời lại mát, nên cây thoát hơi nước ít.', 'In most plants the stomata usually close at night and it is cool, so little water is lost.')
         ], 'Nắng, không khí khô và gió làm lá thoát hơi nước mạnh, nên những ngày đó cần tưới nhiều hơn.', 'Sun, dry air and wind speed up transpiration, so water more on those days.')
       ] },
     { title: { vi: 'Phần 4 · Trao đổi nước và chất dinh dưỡng ở động vật (Bài 31)', en: 'Part 4 · Water and nutrients in animals (Lesson 31)' },

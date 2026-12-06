@@ -362,7 +362,7 @@
   var picSeedless = pic(
     divider(200, 14, 200) + melon(100, 80, true) + melon(300, 80, false) +
     lab(100, 36, 'có hạt', 'with seeds', INK, 18) + lab(300, 36, 'không hạt', 'seedless', INK, 18) +
-    lab(100, 192, 'hoa được thụ tinh', 'flower fertilised', GREEN, 16) + lab(300, 192, 'không thụ tinh', 'not fertilised', ORANGE, 16), 220);
+    lab(300, 192, 'giống tam bội', 'triploid variety', ORANGE, 16), 220);
 
   /* ---------------- summary map ---------------- */
   var mapPic = (function () {
@@ -404,7 +404,7 @@
 
   KL.registerLesson({
     id: 'b7-reproduction',
-    version: 1,
+    version: 2,
     minutes: 40,
     summary: q('Củ khoai tây để lâu tự mọc thành cây, chẳng cần hạt. Còn cây gieo từ hạt có khi lại không giống cây mẹ. Vì sao vậy?',
       'A forgotten potato grows into a plant with no seed at all, yet a plant grown from seed may not look like its mother. Why?'),
@@ -543,8 +543,8 @@
               text: q('Thanh long thường ra hoa vào mùa hè. Thắp đèn ban đêm vào mùa đông, cây ra hoa trái vụ.', 'Dragon fruit usually flowers in summer. With lamps lit at night in winter, it flowers out of season.') },
             { svg: picHelp, alt: q('Bên trái: chiếc chổi lông chấm hạt phấn lên đầu nhuỵ. Bên phải: hai con ong bay quanh hai bông hoa.', 'Left: a small brush dabs pollen onto a stigma. Right: two bees fly round two flowers.'),
               text: q('Người ta thụ phấn nhân tạo và bảo vệ ong, giúp hoa được thụ phấn nhiều, cây đậu nhiều quả, hạt.', 'People pollinate flowers by hand and protect bees, so more flowers are pollinated and plants set more fruit and seeds.') },
-            { svg: picSeedless, alt: q('Hai nửa quả dưa hấu. Bên trái có 8 hạt đen vì hoa đã thụ tinh. Bên phải không có hạt vì hoa không thụ tinh.', 'Two halves of a watermelon. Left: 8 black seeds, the flower was fertilised. Right: no seeds, the flower was not fertilised.'),
-              text: q('Ngăn hoa thụ phấn rồi kích thích bầu nhuỵ lớn lên, ta được **quả không hạt** như nho, dưa hấu không hạt.', 'Stop the flower being pollinated and make the ovary grow anyway, and you get **seedless fruit** such as seedless grapes and watermelons.') }
+            { svg: picSeedless, alt: q('Hai nửa quả dưa hấu. Bên trái có 8 hạt đen. Bên phải là quả của giống tam bội, không có hạt đen.', 'Two watermelon halves. The left has 8 black seeds. The right is from a triploid variety and has no black seeds.'),
+              text: q('Dưa hấu không hạt thường thuộc giống **tam bội** (có ba bộ nhiễm sắc thể). Hoa vẫn cần thụ phấn để đậu quả.', 'Seedless watermelons are usually **triploid** (they have three sets of chromosomes). Their flowers still need pollination to set fruit.') }
           ] },
           { type: 'callout', kind: 'model', text: q('Trong máy nhân giống, **màu** hoa, quả chỉ là **mô hình** cho “đặc điểm”. Cây thật có rất nhiều đặc điểm khác. Mốc 15 °C lấy từ SGK; hai mức 12 °C và 22 °C chỉ là ví dụ.',
             'In the propagation game, flower and fruit **colour** is just a **model** of a “trait”. Real plants have many more traits. The 15 °C mark is from the textbook; 12 °C and 22 °C are only examples.') }
@@ -641,7 +641,7 @@
               { text: q('Không ảnh hưởng, hoa vẫn tự thành quả', 'No change: flowers become fruit anyway'),
                 feedback: q('Muốn có quả có hạt, hoa phải được thụ phấn, thụ tinh trước. Hoa không tự thành quả có hạt.', 'For fruit with seeds, a flower must first be pollinated and fertilised. It does not turn into fruit by itself.') },
               { text: q('Toàn bộ quả sẽ thành quả không hạt', 'All the fruit will become seedless'),
-                feedback: q('Quả không hạt cần người kích thích bầu nhuỵ. Ở vườn thường, hoa không thụ tinh thường rụng đi.', 'Seedless fruit needs people to stimulate the ovary. In an ordinary orchard, unfertilised flowers usually just drop.') }
+                feedback: q('Khi thiếu ong, nhiều hoa không được thụ phấn nên thường rụng trước khi đậu quả.', 'With too few bees, many flowers go unpollinated and usually drop before setting fruit.') }
             ],
             explain: q('Côn trùng thụ phấn giúp cây đậu quả, hạt. Vì vậy cần bảo vệ ong và hạn chế phun thuốc trừ sâu lúc cây ra hoa.', 'Pollinating insects help plants set fruit and seeds. That is why we protect bees and avoid spraying pesticide while plants flower.') },
 
@@ -760,16 +760,16 @@
             explain: q('Nhiệt độ, ánh sáng, độ ẩm, thức ăn đều ảnh hưởng đến sinh sản. Nắm được điều đó, người nuôi chủ động cho vật nuôi sinh sản đúng lúc.', 'Temperature, light, humidity and food all affect reproduction. Knowing this, farmers can get their animals to breed at the right time.') },
 
           { id: 'a-seedless', type: 'mcq', kind: 'explain',
-            prompt: q('Người ta tạo dưa hấu không hạt dựa trên điều gì?', 'What idea is used to produce seedless watermelons?'),
+            prompt: q('Vì sao dưa hấu tam bội thường không có hạt đen?', 'Why do triploid watermelons usually have no black seeds?'),
             options: [
-              { text: q('Ngăn thụ phấn, kích thích bầu nhuỵ thành quả', 'Block pollination, make the ovary grow'), correct: true,
-                feedback: q('Không thụ phấn thì không thụ tinh, noãn không thành hạt. Bầu nhuỵ được kích thích vẫn lớn lên thành quả không hạt.', 'No pollination means no fertilisation, so no ovule becomes a seed. The stimulated ovary still grows into a seedless fruit.') },
-              { text: q('Bóc hết hạt ra khi quả còn non', 'Pick the seeds out while the fruit is young'),
-                feedback: q('Không ai bóc hạt từng quả được. Quả không hạt vì noãn không được thụ tinh nên không thành hạt.', 'Nobody can pick seeds out of each fruit. It is seedless because the ovules were never fertilised.') },
-              { text: q('Gieo hạt lấy từ quả không hạt', 'Sow seeds taken from a seedless fruit'),
-                feedback: q('Quả không hạt thì không có hạt để gieo. Mỗi vụ, người ta phải tạo quả không hạt lại từ đầu.', 'A seedless fruit has no seeds to sow. Growers must make seedless fruit again each season.') }
+              { text: q('Cây tam bội khó tạo hạt trưởng thành', 'Triploid plants rarely form mature seeds'), correct: true,
+                feedback: q('Ba bộ nhiễm sắc thể khó chia đều khi tạo giao tử. Vì thế, hạt thường không phát triển đến khi chín.', 'Three sets of chromosomes are hard to divide evenly when sex cells form. As a result, seeds usually do not mature.') },
+              { text: q('Người trồng lấy hạt ra khi quả còn non', 'Growers remove seeds from young fruit'),
+                feedback: q('Quả của cây tam bội thường có vỏ hạt trắng, mềm. Đó là phần hạt chưa phát triển hoàn chỉnh.', 'Triploid fruit often has soft, white seed coats. These are the remains of seeds that did not develop fully.') },
+              { text: q('Người trồng ngăn hoa nhận hạt phấn', 'Growers keep pollen away from flowers'),
+                feedback: q('Hoa dưa hấu tam bội vẫn cần hạt phấn từ cây dưa hấu có hạt để đậu quả.', 'Triploid watermelon flowers still need pollen from seeded watermelon plants to set fruit.') }
             ],
-            explain: q('Hạt chỉ có khi noãn được thụ tinh. Quả hình thành không qua thụ tinh là quả không hạt.', 'Seeds form only from fertilised ovules. Fruit that forms without fertilisation is seedless.') }
+            explain: q('Người ta lai cây có bốn bộ nhiễm sắc thể với cây có hai bộ để tạo giống tam bội. Hoa vẫn cần hạt phấn từ cây có hai bộ để đậu quả.', 'Growers cross a plant with four sets of chromosomes with one that has two to get a triploid variety. Its flowers still need pollen from a plant with two sets to set fruit.') }
         ],
         mission: q('**Giâm rau muống (làm cùng bố mẹ):** nhờ bố mẹ cắt 3 đoạn ngọn rau muống, mỗi đoạn có vài mắt lá. Cắm vào cốc nước sạch, đặt chỗ sáng. Mỗi ngày con quan sát, sau 3–5 ngày vẽ lại rễ mọc ra từ đâu. Cây con có giống cây mẹ không?',
           '**Water spinach cuttings (with a parent):** ask a parent to cut 3 water spinach tips, each with a few leaf nodes. Stand them in a glass of clean water in a bright place. Look every day; after 3–5 days, draw where the roots grow from. Do the young plants look like the mother?')

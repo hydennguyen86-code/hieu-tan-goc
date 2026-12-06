@@ -114,7 +114,7 @@
       ],
       items: [
         q('k7-light', 'what-if', 'Cây trồng trong bóng râm của nhà cao tầng có lá nhạt màu, thân mọc vươn dài. Yếu tố nào đang thiếu?', 'Plants in the shade of tall buildings have pale leaves and long thin stems. What are they short of?', [
-          o('Ánh sáng', 'Light', 'Đúng. Thiếu ánh sáng, cây quang hợp yếu nên vươn dài để tìm sáng.', 'Correct. With little light the plant stretches to reach it.', true),
+          o('Ánh sáng', 'Light', 'Đúng. Thiếu ánh sáng, cây quang hợp yếu nên vươn dài để tìm ánh sáng.', 'Correct. With little light the plant stretches to reach it.', true),
           o('Nước', 'Water', 'Con nhầm nguyên nhân. Bóng râm không làm đất khô hơn, cây đang thiếu ánh sáng.', 'Shade does not make the soil drier. The plant lacks light.'),
           o('Carbon dioxide', 'Carbon dioxide', 'Con nhầm rồi. Bóng râm vẫn có không khí chứa carbon dioxide, chỉ thiếu ánh sáng.', 'Shady air still has CO₂. What is missing is light.')
         ], 'Ánh sáng là điều kiện cần cho quang hợp. Thiếu sáng, lá nhạt màu và cây yếu.', 'Light is needed for photosynthesis; without enough, leaves go pale.'),
@@ -128,7 +128,7 @@
           o('Nhiệt độ càng cao, quang hợp càng mạnh', 'The hotter it gets, the faster it goes', 'Con mới nhìn nửa trái đồ thị. Qua đỉnh, nhiệt độ tăng thì quang hợp giảm.', 'You read only the left half. After the peak, more heat slows it.'),
           o('Nhiệt độ không ảnh hưởng gì', 'Temperature has no effect', 'Đường cong lên rồi xuống, tức là quang hợp thay đổi theo nhiệt độ.', 'The curve rises and falls, so temperature does matter.')
         ], 'Quang hợp tăng dần tới một khoảng nhiệt độ thích hợp, sau đó giảm khi nhiệt độ quá cao.', 'It rises to a best temperature range and falls when it gets too hot.',
-          fig(figTemp, 'Đồ thị: trục ngang là nhiệt độ, trục đứng là cường độ quang hợp. Đường cong đi lên, đạt đỉnh ở giữa rồi đi xuống.', 'Graph: temperature across, photosynthesis rate up. The curve rises, peaks in the middle, then falls.')),
+          fig(figTemp, 'Đồ thị có trục ngang là nhiệt độ, trục đứng là cường độ quang hợp. Đường cong đi lên, đạt đỉnh ở giữa rồi đi xuống.', 'Graph: temperature across, photosynthesis rate up. The curve rises, peaks in the middle, then falls.')),
         q('k7-water', 'what-if', 'Trời nắng gắt, thiếu nước, khí khổng của lá đóng lại. Quang hợp sẽ thế nào?', 'On a hot dry day the stomata close. What happens to photosynthesis?', [
           o('Giảm, vì carbon dioxide khó vào lá', 'It slows: less CO₂ gets in', 'Đúng. Khí khổng đóng thì carbon dioxide không vào được lá.', 'Correct. Closed stomata keep CO₂ out.', true),
           o('Tăng, vì nắng to hơn bình thường', 'It speeds up: more sunshine', 'Nắng to nhưng thiếu nước, khí khổng đóng, cây thiếu carbon dioxide nên quang hợp giảm.', 'More sun, but with closed stomata the plant lacks CO₂, so it slows.'),
@@ -138,12 +138,12 @@
           o('Vì lá lốt là cây ưa bóng', 'It is a shade-loving plant', 'Đúng. Cây ưa bóng cần ít ánh sáng hơn cây ưa sáng.', 'Correct. Shade plants need less light than sun plants.', true),
           o('Vì lá lốt không cần quang hợp', 'It does not photosynthesise', 'Con nhầm rồi. Cây xanh nào cũng quang hợp, chỉ là cây ưa bóng cần ít ánh sáng.', 'All green plants photosynthesise; shade plants just need less light.'),
           o('Vì dưới bóng cây không có nắng hại', 'There is no harmful sun there', 'Con nghĩ nắng luôn có hại là chưa đúng. Cây ưa sáng như lúa cần nhiều nắng mới tốt.', 'Sun is not always harmful: sun plants like rice need lots of it.')
-        ], 'Nhu cầu ánh sáng của mỗi loài khác nhau: có cây ưa sáng, có cây ưa bóng.', 'Plants differ: some love sun, some love shade.')
+        ], 'Nhu cầu ánh sáng của mỗi loài khác nhau, có cây ưa sáng, có cây ưa bóng.', 'Plants differ: some love sun, some love shade.')
       ] },
     { title: { vi: 'Phần 2 · Thực hành chứng minh quang hợp (Bài 24)', en: 'Part 2 · Practical: showing photosynthesis (Lesson 24)' },
       recap: [
-        { vi: 'Thí nghiệm tinh bột: che một phần lá bằng giấy đen, để ngoài sáng, rồi tẩy diệp lục trong cồn (đun cách thuỷ) và nhỏ **iodine**. Tinh bột gặp iodine có màu **xanh tím**.', en: 'Starch test: cover part of a leaf, leave it in light, remove chlorophyll in hot alcohol (water bath), add **iodine**. Starch turns **blue-black**.' },
-        { vi: 'Thí nghiệm khí oxygen: cành rong đặt dưới nắng nhả bọt khí. Khí thu được làm que đóm còn tàn đỏ bùng cháy.', en: 'Oxygen test: pondweed in light gives off bubbles; the gas relights a glowing splint.' }
+        { vi: 'Trong thí nghiệm tinh bột, ta che một phần lá bằng giấy đen, để ngoài sáng, rồi tẩy diệp lục trong cồn (đun cách thuỷ) và nhỏ **iodine**. Tinh bột gặp iodine có màu **xanh tím**.', en: 'Starch test: cover part of a leaf, leave it in light, remove chlorophyll in hot alcohol (water bath), add **iodine**. Starch turns **blue-black**.' },
+        { vi: 'Trong thí nghiệm khí oxygen, cành rong đặt dưới nắng nhả bọt khí. Khí thu được làm que đóm còn tàn đỏ bùng cháy.', en: 'Oxygen test: pondweed in light gives off bubbles; the gas relights a glowing splint.' }
       ],
       items: [
         q('k7-starch', 'explain', 'Lá được che một dải giấy đen rồi để ngoài nắng. Tẩy diệp lục, nhỏ iodine, lá có màu như hình bên phải. Phần nào có tinh bột?', 'A leaf had a black strip on it in sunlight. After removing chlorophyll and adding iodine it looks like the right picture. Which part has starch?', [
@@ -151,7 +151,7 @@
           o('Phần A, bị che giấy đen', 'Part A, under the paper', 'Con nhìn ngược màu rồi. Phần A không có ánh sáng nên không tạo tinh bột, không chuyển xanh tím.', 'You read the colours backwards. A had no light, so no starch.'),
           o('Cả hai phần như nhau', 'Both parts the same', 'Hai phần có màu khác nhau. Chỉ phần được chiếu sáng mới tạo tinh bột.', 'The two parts differ. Only the lit part made starch.')
         ], 'Chỉ phần lá được chiếu sáng mới quang hợp tạo tinh bột, nên chuyển xanh tím với iodine.', 'Only the lit part made starch, which turns blue-black with iodine.',
-          fig(figStarch, 'Bên trái: lá xanh có dải giấy đen che ở giữa. Bên phải: lá sau khi nhỏ iodine, dải giữa (A) màu vàng nhạt, phần còn lại (B) màu xanh tím.', 'Left: a green leaf with a black strip across it. Right: after iodine, the strip (A) is pale yellow and the rest (B) is blue-black.')),
+          fig(figStarch, 'Bên trái là lá xanh có dải giấy đen che ở giữa. Bên phải là lá sau khi nhỏ iodine, dải giữa (A) màu vàng nhạt, phần còn lại (B) màu xanh tím.', 'Left: a green leaf with a black strip across it. Right: after iodine, the strip (A) is pale yellow and the rest (B) is blue-black.')),
         q('k7-alcohol', 'explain', 'Vì sao phải đun lá trong cồn (đun cách thuỷ) trước khi nhỏ iodine?', 'Why is the leaf heated in alcohol (in a water bath) before adding iodine?', [
           o('Để tẩy hết màu xanh diệp lục', 'To remove the green chlorophyll', 'Đúng. Lá hết màu xanh thì mới nhìn rõ màu của iodine.', 'Correct. Without the green, the iodine colour is easy to see.', true),
           o('Để tạo ra tinh bột trong lá', 'To make starch in the leaf', 'Con nhầm rồi. Tinh bột do quang hợp tạo ra từ trước, cồn chỉ tẩy màu xanh.', 'Starch was made earlier by photosynthesis; alcohol only removes the green.'),
@@ -205,7 +205,7 @@
     { title: { vi: 'Phần 4 · Yếu tố ảnh hưởng đến hô hấp tế bào (Bài 26)', en: 'Part 4 · What affects cellular respiration (Lesson 26)' },
       recap: [
         { vi: 'Hô hấp tế bào chịu ảnh hưởng của **nhiệt độ, hàm lượng nước, nồng độ oxygen và carbon dioxide**.', en: 'Respiration depends on **temperature, water content, oxygen and carbon dioxide**.' },
-        { vi: 'Bảo quản nông sản là làm hô hấp chậm lại: để lạnh, phơi khô, hoặc giữ trong nơi nhiều carbon dioxide, ít oxygen.', en: 'Storing produce means slowing respiration: keep it cold, dry, or with more CO₂ and less oxygen.' }
+        { vi: 'Bảo quản nông sản là làm hô hấp chậm lại, bằng cách để lạnh, phơi khô, hoặc giữ ở nơi nhiều carbon dioxide, ít oxygen.', en: 'Storing produce means slowing respiration: keep it cold, dry, or with more CO₂ and less oxygen.' }
       ],
       items: [
         q('k7-fridge', 'real-world', 'Vì sao rau, quả cất trong ngăn mát tủ lạnh giữ được lâu hơn?', 'Why do vegetables and fruit keep longer in the fridge?', [
@@ -236,7 +236,7 @@
       ] },
     { title: { vi: 'Phần 5 · Thực hành hô hấp tế bào ở thực vật (Bài 27)', en: 'Part 5 · Practical: respiration in plants (Lesson 27)' },
       recap: [
-        { vi: 'Hạt đang nảy mầm hô hấp mạnh: thải carbon dioxide (làm **nước vôi trong vẩn đục**), dùng oxygen (que đóm đang cháy bị tắt) và toả nhiệt (nhiệt kế tăng).', en: 'Sprouting seeds respire fast: they give out CO₂ (**limewater turns cloudy**), use up oxygen (a burning splint goes out) and give off heat (the thermometer rises).' }
+        { vi: 'Hạt đang nảy mầm hô hấp mạnh, thải carbon dioxide (làm **nước vôi trong vẩn đục**), dùng oxygen (que đóm đang cháy bị tắt) và toả nhiệt (nhiệt kế tăng).', en: 'Sprouting seeds respire fast: they give out CO₂ (**limewater turns cloudy**), use up oxygen (a burning splint goes out) and give off heat (the thermometer rises).' }
       ],
       items: [
         q('k7-limewater', 'predict', 'Hai bình đậy kín, mỗi bình có một cốc nước vôi trong. Vài giờ sau, cốc ở bình nào bị vẩn đục?', 'Two sealed jars each hold a cup of limewater. After a few hours, which cup turns cloudy?', [

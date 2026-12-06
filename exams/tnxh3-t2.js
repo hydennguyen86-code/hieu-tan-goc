@@ -154,7 +154,7 @@
         o('Chặt hết cây rừng lấy gỗ', 'Cut down a whole forest for wood', 'Chặt hết thì mất rừng, đất dễ sạt lở, con vật mất chỗ ở.', 'Then the forest is gone, soil washes away and animals lose their homes.')
       ], 'Dùng cây vừa đủ, trồng thêm cây và chăm sóc cây là sử dụng hợp lí.', 'Use only what we need, plant more and look after plants.'),
       q('n3-protect-animal', 'explain', 'Việc làm nào giúp bảo vệ động vật hoang dã?', 'Which action helps protect wild animals?', [
-        o('Không mua bán con vật rừng', 'Never buy or sell wild animals', 'Đúng rồi. Không ai mua thì người ta thôi bắt con vật rừng.', 'Right. If no one buys, people stop catching them.', true),
+        o('Không mua bán con vật rừng', 'Never buy or sell wild animals', 'Đúng rồi. Không ai mua thì người ta sẽ không bắt con vật rừng.', 'Right. If no one buys, people stop catching them.', true),
         o('Bắt chim non về nhà nuôi', 'Take baby birds home as pets', 'Chim non cần chim bố mẹ chăm. Bắt về nuôi, chim dễ chết.', 'Baby birds need their parents. Taken home, they often die.'),
         o('Đặt bẫy bắt chim ở bìa rừng', 'Set traps for birds near the forest', 'Bẫy làm chim bị thương hoặc chết, chim trong rừng ít dần.', 'Traps hurt or kill birds, so there are fewer and fewer.')
       ], 'Để động vật sống tự do trong rừng, không săn bắt, không mua bán.', 'Let wild animals live free: no hunting, no buying or selling.'),
@@ -232,7 +232,7 @@
       ], 'Rửa tay bằng xà phòng trước khi ăn và sau khi đi vệ sinh để phòng đau bụng, tiêu chảy.', 'Wash with soap before eating and after the toilet to avoid tummy bugs.',
         fig(figWash, 'Hai bàn tay đầy bọt xà phòng dưới vòi nước, bên cạnh có bánh xà phòng.', 'Two soapy hands under a tap, with a bar of soap beside them.')),
       q('n3-good-food', 'explain', 'Thức ăn nào tốt cho cơ quan tiêu hoá?', 'Which food is good for the digestive system?', [
-        o('Rau xanh và quả chín', 'Green vegetables and ripe fruit', 'Đúng rồi. Rau, quả giúp tiêu hoá tốt, đi vệ sinh dễ.', 'Right. Vegetables and fruit help digestion.', true),
+        o('Rau xanh và quả chín', 'Green vegetables and ripe fruit', 'Đúng rồi. Rau, quả giúp tiêu hoá tốt, dễ đi vệ sinh.', 'Right. Vegetables and fruit help digestion.', true),
         o('Đồ ăn đã ôi thiu', 'Food that has gone off', 'Thức ăn ôi thiu có nhiều vi khuẩn, dễ gây đau bụng, tiêu chảy.', 'Spoiled food has many germs and can make you sick.'),
         o('Thật nhiều kẹo và nước ngọt', 'Lots of sweets and fizzy drinks', 'Nhiều đồ ngọt hại răng, không tốt cho tiêu hoá.', 'Lots of sugar hurts teeth and is bad for digestion.')
       ], 'Ăn rau, quả tươi, thức ăn sạch, chín; không ăn đồ ôi thiu.', 'Eat fresh vegetables and fruit and clean, cooked food; never spoiled food.'),

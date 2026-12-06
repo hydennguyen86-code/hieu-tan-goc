@@ -517,7 +517,7 @@ test('seedless watermelon: 8 black seeds in the left half, none in the right hal
   const alt = chains[4].items[3].alt;
   assert.ok(/8 black seeds/.test(alt.en) && /8 hạt/.test(alt.vi));
   const en = labelsOf(seedlessPic).map((l) => l.en);
-  ['with seeds', 'seedless', 'flower fertilised', 'not fertilised'].forEach((t) => assert.ok(en.includes(t), t));
+  ['with seeds', 'seedless', 'triploid variety'].forEach((t) => assert.ok(en.includes(t), t));
 });
 
 test('dragon fruit: three lit bulbs over the post, two open flowers; honeybee picture: queen, drone, worker', () => {
@@ -633,7 +633,7 @@ test('p-stages: the four stages are in the textbook order; p-fruit-from: ovary; 
   assert.ok(/Not yet/.test(q('a-carp').options.find((x) => x.correct).text.en) && /15 °C/.test(q('a-carp').options.find((x) => x.correct).text.en));
   assert.ok(/Tissue culture/.test(q('a-orchid').options.find((x) => x.correct).text.en));
   assert.ok(M.suits('lan', 'tissue'), 'the widget agrees: orchids are propagated by tissue culture');
-  assert.ok(/ovary grow/.test(q('a-seedless').options.find((x) => x.correct).text.en));
+  assert.ok(/Triploid plants rarely form mature seeds/.test(q('a-seedless').options.find((x) => x.correct).text.en));
   assert.ok(/out of season/.test(q('a-dragon').options.find((x) => x.correct).text.en));
 });
 
