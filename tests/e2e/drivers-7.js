@@ -416,4 +416,41 @@ D['b7-respiration'] = async function (page) {
   await waitAll(page, 'b7-respiration', ['sprout', 'control', 'dark', 'freeze', 'best']);
 };
 
+/* Long division: for each problem, read the right quotient term from the pure model and press the matching candidate,
+ * then "multiply" and "subtract" (real taps). exact -> rest -> two x checks on the finished rest division -> gap. */
+D['m7-polynomial-division'] = async function (page) {
+  async function play(id) {
+    await pick(page, 'problem', id);
+    const terms = await page.evaluate((pid) => {
+      const m = KL.widgets['m7-polynomial-division/long-div'].model, p = m.problem(pid);
+      return m.divide(p.A, p.B).steps.map((s) => m.termText(s.term.c, s.term.e, 'vi'));
+    }, id);
+    for (const t of terms) {
+      await page.locator(EX + '[data-role="cand"][data-value="' + t + '"]').first().click();
+      await tap(page, '[data-role="mul"]'); await tap(page, '[data-role="sub"]');
+    }
+  }
+  await play('exact'); await waitTask(page, 'exact');
+  await play('rest'); await waitTask(page, 'rest');
+  await tap(page, '[data-role="xval"][data-x="2"]'); await tap(page, '[data-role="xval"][data-x="-1"]');
+  await waitTask(page, 'check');
+  await play('gap');
+  await waitAll(page, 'm7-polynomial-division', ['exact', 'rest', 'gap', 'check']);
+};
+
+/* Expression lab: in each scene choose a candidate and change a value with +, so the right expression matches the
+ * counted total at two settings; in the ticket scene first try the 80 000(x + y) trap. */
+D['m7-algebraic-expressions'] = async function (page) {
+  await pick(page, 'scene', 'rect');
+  await pick(page, 'cands', '0'); await tap(page, '[data-role="inc"][data-var="a"]');
+  await waitTask(page, 'perim');
+  await pick(page, 'scene', 'tickets');
+  await pick(page, 'cands', '1'); await waitTask(page, 'trap');
+  await pick(page, 'cands', '0'); await tap(page, '[data-role="inc"][data-var="y"]');
+  await waitTask(page, 'tickets');
+  await pick(page, 'scene', 'words');
+  await pick(page, 'cands', '1'); await tap(page, '[data-role="inc"][data-var="x"]');
+  await waitAll(page, 'm7-algebraic-expressions', ['perim', 'trap', 'tickets', 'words']);
+};
+
 module.exports = D;

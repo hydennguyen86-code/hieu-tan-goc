@@ -73,6 +73,9 @@
     S('pop-addsub', 'm7-polynomial-operations', 'dấu khi cộng, trừ đa thức', 'signs when adding or subtracting polynomials', 'c-add-like c-sub-sign p-sub-sign p-degdrop p-order a-money'),
     S('pop-mul', 'm7-polynomial-operations', 'cách nhân đơn thức, đa thức', 'multiplying monomials and polynomials', 'c-area p-mul-missing p-mono-dist p-exp-rule a-path a-age'),
     S('pop-check', 'm7-polynomial-operations', 'cách thử lại kết quả bằng một số cụ thể', 'checking a result by putting in a number', 'c-check p-check-value'),
+    S('pdiv-mono', 'm7-polynomial-division', 'chia đơn thức cho đơn thức, đa thức cho đơn thức', 'dividing a monomial or a polynomial by a monomial', 'c-mono c-poly-mono p-mono-err p-whatif-mono p-poly-terms a-wall'),
+    S('pdiv-long', 'm7-polynomial-division', 'chia đa thức một biến: thương, dư và thử lại', 'long division of polynomials: quotient, remainder and checking', 'c-long-first c-check-div p-long-sub p-stop p-divisible p-connect p-order a-tiles a-candy'),
+    S('aexpr-words', 'm7-algebraic-expressions', 'lập biểu thức đại số từ lời văn, tình huống', 'writing an algebraic expression from words or a situation', 'c-words c-tickets c-perim p-half p-price-up p-match p-shorthand p-walk a-phone a-fence a-age'),
     S('tm-centroid', 'm7-triangle-medians-bisectors', 'trung tuyến và trọng tâm', 'medians and the centroid', 'c-mid q-median-def q-ga q-gn q-board'),
     S('tm-bisector', 'm7-triangle-medians-bisectors', 'giao điểm ba đường phân giác', 'the point where the three angle bisectors meet', 'q-equal-dist q-paint q-connect-isosceles'),
     S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count')
