@@ -504,20 +504,7 @@
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: q('Nhân (2x + 1)(x + 3) được 2x² + 6x + x + 3. Bước tiếp theo con làm gì?', 'Multiplying (2x + 1)(x + 3) gives 2x² + 6x + x + 3. What is the next step?'),
             figure: {
-              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối nhân đa thức với thu gọn đơn thức đồng dạng">' +
-                '<rect x="14" y="18" width="166" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
-                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bước 1: Nhân đa thức</text>' +
-                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Step 1: Multiply</text>' +
-                '<text x="97" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">2x² + 6x + x + 3</text>' +
-                '<rect x="92" y="78" width="56" height="22" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>' +
-                '<text x="120" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">6x + x</text>' +
-                '<path d="M184 66 H212" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="212,61 222,66 212,71" fill="#64748B"/>' +
-                '<rect x="226" y="18" width="160" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
-                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Bước 2: Thu gọn (Bài trước)</text>' +
-                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Step 2: Simplify (Earlier)</text>' +
-                '<text x="306" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">2x² + ? + 3</text>' +
-                '<text x="306" y="94" text-anchor="middle" font-size="11" fill="#047857" class="vi">Gom các hạng tử đồng dạng</text>' +
-                '<text x="306" y="94" text-anchor="middle" font-size="11" fill="#047857" class="en">Combine like terms</text></svg>',
+              svg: "<svg viewBox=\"0 0 400 373\" role=\"img\" aria-label=\"Sơ đồ nối nhân đa thức với thu gọn đơn thức đồng dạng\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"141\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bước 1: Nhân đa thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Step 1: Multiply</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">2x² + 6x + x + 3</text><text x=\"200\" text-anchor=\"middle\" fill=\"#92400E\" font-weight=\"700\" y=\"137\" font-size=\"22\">6x + x</text><path d=\"M200,161 L200,189 M193,180 L200,189 L207,180\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"195\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"229\" font-size=\"22\">Bước 2: Thu gọn (Bài trước)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"18\">Step 2: Simplify (Earlier)</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"286\" font-size=\"24\">2x² + ? + 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"318\" font-size=\"22\">Gom các hạng tử đồng dạng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"18\">Combine like terms</text></g></svg>",
               alt: q('Nhân đa thức xong luôn nối về bước thu gọn đơn thức đồng dạng của bài trước.', 'After multiplying polynomials, always finish by combining like terms from the earlier lesson.')
             },
             options: [

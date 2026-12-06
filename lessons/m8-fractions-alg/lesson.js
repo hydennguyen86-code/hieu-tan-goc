@@ -484,20 +484,7 @@
           { id: 'p-connect', type: 'mcq', kind: 'connect', skills: ['apply'],
             prompt: q('Nhờ (x + 2)(x − 2) = x² − 4 đã học, tử của (x² − 4)/(x + 2) có nhân tử chung với mẫu là gì?', 'Using (x + 2)(x − 2) = x² − 4, which factor of the top of (x² − 4)/(x + 2) is shared with the bottom?'),
             figure: {
-              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối phân tích nhân tử với rút gọn phân thức">' +
-                '<rect x="14" y="18" width="166" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
-                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bài trước: Phân tích nhân tử</text>' +
-                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Earlier: Factoring</text>' +
-                '<text x="97" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">x² − 4 = (x + 2)(x − 2)</text>' +
-                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="vi">Tách tử thành tích</text>' +
-                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="en">Write top as a product</text>' +
-                '<path d="M184 66 H212" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="212,61 222,66 212,71" fill="#64748B"/>' +
-                '<rect x="226" y="18" width="160" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
-                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Rút gọn phân thức</text>' +
-                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Reduce fraction</text>' +
-                '<text x="306" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">(x + 2)(x − 2)</text>' +
-                '<line x1="256" y1="71" x2="356" y2="71" stroke="#065F46" stroke-width="1.5"/>' +
-                '<text x="306" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">x + 2</text></svg>',
+              svg: "<svg viewBox=\"0 0 400 371\" role=\"img\" aria-label=\"Sơ đồ nối phân tích nhân tử với rút gọn phân thức\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phân tích nhân tử</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Factoring</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">x² − 4 = (x + 2)(x − 2)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Tách tử thành tích</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Write top as a product</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"139\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Rút gọn phân thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Reduce fraction</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"307\" font-size=\"22\">(x + 2)(x − 2)</text><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"339\" font-size=\"22\">x + 2</text></svg>",
               alt: q('Phân tích tử thành tích ở bài trước giúp lộ rõ nhân tử chung với mẫu để rút gọn.', 'Factoring the top reveals the common factor shared with the bottom.')
             },
             options: [

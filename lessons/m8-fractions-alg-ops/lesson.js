@@ -677,20 +677,7 @@
             prompt: B('Nhân (2x − 1)/(x + 3) với (x − 1)/(2x) thì tử của tích là đa thức nào?',
               'Multiplying (2x − 1)/(x + 3) by (x − 1)/(2x), which polynomial is the top of the product?'),
             figure: {
-              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối nhân phân thức đại số với nhân đa thức">' +
-                '<rect x="14" y="18" width="166" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
-                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Nhân hai phân thức</text>' +
-                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Multiply two fractions</text>' +
-                '<text x="97" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">(2x − 1) · (x − 1)</text>' +
-                '<line x1="36" y1="71" x2="158" y2="71" stroke="#1E3A8A" stroke-width="1.4"/>' +
-                '<text x="97" y="88" text-anchor="middle" font-size="12" fill="#334155">(x + 3) · 2x</text>' +
-                '<path d="M184 66 H212" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="212,61 222,66 212,71" fill="#64748B"/>' +
-                '<rect x="226" y="18" width="160" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
-                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Bài trước: Nhân đa thức</text>' +
-                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Earlier: Multiply polynomials</text>' +
-                '<text x="306" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">(2x − 1)(x − 1) = ?</text>' +
-                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="vi">Nhân từng hạng tử rồi thu gọn</text>' +
-                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="en">Expand each term and simplify</text></svg>',
+              svg: "<svg viewBox=\"0 0 400 371\" role=\"img\" aria-label=\"Sơ đồ nối nhân phân thức đại số với nhân đa thức\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"139\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Nhân hai phân thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Multiply two fractions</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"103\" font-size=\"22\">(2x − 1) · (x − 1)</text><text x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"135\" font-size=\"22\">(x + 3) · 2x</text><path d=\"M200,159 L200,187 M193,178 L200,187 L207,178\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"193\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"227\" font-size=\"22\">Bài trước: Nhân đa thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"250\" font-size=\"18\">Earlier: Multiply polynomials</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"284\" font-size=\"24\">(2x − 1)(x − 1) = ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"316\" font-size=\"22\">Nhân từng hạng tử rồi thu gọn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"339\" font-size=\"18\">Expand each term and simplify</text></g></svg>",
               alt: B('Tử của tích chính là phép nhân hai đa thức (2x − 1)(x − 1) đã học ở bài trước.', 'The numerator of the product is the polynomial product (2x − 1)(x − 1) from earlier.')
             },
             options: [
