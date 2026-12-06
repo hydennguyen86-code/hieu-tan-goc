@@ -208,6 +208,7 @@
     'm3-numbers-100000': 't3-read-num t3-prev t3-order5',
     'm3-muldiv-100000': 't3-notebooks',
     'm3-data-tables': 't3-trees-most t3-trees-total t3-trees-diff t3-tally t3-toys',
+    'm3-chance': 't3-certain t3-impossible t3-possible',
     'm3-perimeter-area': 't3-area-review t3-square-review'
   };
   Object.keys(REVIEW).forEach(function (lesson) {

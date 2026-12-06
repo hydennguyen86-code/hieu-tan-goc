@@ -46,7 +46,10 @@
     S('c7-bond-share', 'c7-bonds', 'đọc mô hình liên kết cộng hóa trị', 'interpreting covalent bond models', 'p-molecule p-helium a-water'),
     S('c7-valence-read', 'c7-valence', 'xác định hóa trị từ công thức', 'finding valency from a formula', 'c-ph3 p-copper p-sort-valence a-co'),
     S('c7-formula-build', 'c7-valence', 'lập và kiểm tra công thức theo hóa trị', 'writing and checking formulas using valency', 'c-cacl p-cross-error p-iron-ii p-silane p-coef a-peroxide'),
-    S('c7-mass-percent', 'c7-valence', 'đọc thành phần và tính phần trăm khối lượng', 'reading composition and calculating mass percentages', 'c-water-percent p-percent a-urea a-hematite')
+    S('c7-mass-percent', 'c7-valence', 'đọc thành phần và tính phần trăm khối lượng', 'reading composition and calculating mass percentages', 'c-water-percent p-percent a-urea a-hematite'),
+    S('c7-valence-from-formula', 'c7-valence-read', 'tìm hoá trị từ công thức', 'finding valency from a formula', 'c-mgo p-ferric p-copper-change p-aluminium p-sulfur a-rust a-smoke'),
+    S('c7-formula-write-ratio', 'c7-formula-write', 'chọn tỉ lệ chỉ số và lập công thức', 'choosing subscripts and writing a formula', 'c-calcium p-aluminium p-magnesium p-iron p-potassium a-lime a-salt'),
+    S('c7-formula-check-error', 'c7-formula-check', 'kiểm tra và sửa lỗi công thức', 'checking and fixing formula errors', 'c-count p-reduce p-swap p-prefix p-product a-label a-label-salt')
   ];
 
   var toan3 = [
@@ -67,6 +70,8 @@
     S('ms-unit', 'm3-measure', 'chọn đơn vị và đọc dụng cụ đo', 'choosing a unit and reading a measuring tool', 'p-sort p-error p-whatif p-heavy p-order a-balance a-fever a-sort'),
     S('dt-read', 'm3-data-tables', 'tìm đúng ô trong bảng số liệu', 'finding the right cell in a data table', 'c-address p-apple p-swap p-move p-sort p-equal-two p-add a-pick a-limit'),
     S('dt-calc', 'm3-data-tables', 'đếm vạch và tính với số liệu trong bảng', 'counting tallies and working with table data', 'c-tally p-total p-fives a-diff a-total'),
+    S('ch-kind', 'm3-chance', 'chắc chắn, có thể hay không thể', 'certain, possible or impossible', 'c-kind c-spin p-kind p-few p-spin p-cards p-sort a-prize a-yellow'),
+    S('ch-make', 'm3-chance', 'đổi đồ vật để được khả năng cần có', 'changing the box to get the chance you want', 'c-make p-make p-whatif p-remove a-fair a-self'),
     S('n4-read', 'm3-numbers-10000', 'đọc, viết và phân tích số có bốn chữ số', 'reading, writing and splitting four-digit numbers', 'c-trade p-read p-write p-expand p-whatif a-money'),
     S('n4-compare', 'm3-numbers-10000', 'so sánh, sắp xếp số có bốn chữ số', 'comparing and ordering four-digit numbers', 'c-compare p-compare p-order a-steps'),
     S('n4-round', 'm3-numbers-10000', 'làm tròn số đến hàng chục, hàng trăm', 'rounding to the nearest ten or hundred', 'c-round p-round-sort p-round-tens a-school'),
@@ -103,7 +108,8 @@
     'exam:toan3-t4': T({ 'ck-read': 't3-clock-kem t3-clock-digital', 'ck-dur': 't3-clock-duration', 'ck-cal': 't3-cal-8 t3-cal-apr t3-month30 t3-august',
       'mo-count': 't3-wallet t3-tickets', 'mo-change': 't3-change', 'm5-mul': 't3-mul5 t3-tanks', 'm5-div': 't3-div5 t3-div-rem5 t3-seedlings t3-check-div' }),
     'exam:toan3-t5': T({ 'dt-read': 't3-trees-most', 'dt-calc': 't3-trees-total t3-trees-diff t3-tally t3-toys', 'n5-read': 't3-read-num t3-prev',
-      'n5-compare': 't3-order5', 'm5-div': 't3-notebooks', 'pa-area': 't3-area-review', 'pa-peri': 't3-square-review', 'ms-convert': 't3-bottles' }),
+      'n5-compare': 't3-order5', 'm5-div': 't3-notebooks', 'pa-area': 't3-area-review', 'pa-peri': 't3-square-review', 'ms-convert': 't3-bottles',
+      'ch-kind': 't3-certain t3-impossible t3-possible' }),
     'exam:toan7-t1': T({ 'prop-cross': 'm7-is-prop m7-find-x m7-from-product m7-solve-dec m7-lemonade m7-swap', 'prop-share': 'm7-sum m7-diff m7-books m7-chain m7-ages',
       'pq-direct': 'm7-k-direct m7-table m7-oranges m7-cakes m7-iron', 'pq-kind': 'm7-which-direct m7-which-inverse',
       'pq-inverse': 'm7-k-inverse m7-inverse-y m7-workers m7-car m7-gears' }),
@@ -137,7 +143,7 @@
       { id: 'atoms', name: { vi: 'Nguyên tử và nguyên tố', en: 'Atoms and elements' }, skills: ['c7-atom-parts', 'c7-element-id'] },
       { id: 'periodic', name: { vi: 'Bảng tuần hoàn', en: 'Periodic table' }, skills: ['c7-table-layout'] },
       { id: 'bonds', name: { vi: 'Liên kết', en: 'Bonding' }, skills: ['c7-bond-ion', 'c7-bond-share'] },
-      { id: 'formulas', name: { vi: 'Công thức hóa học', en: 'Chemical formulas' }, skills: ['c7-valence-read', 'c7-formula-build'] }
+      { id: 'formulas', name: { vi: 'Công thức hóa học', en: 'Chemical formulas' }, skills: ['c7-valence-from-formula', 'c7-formula-write-ratio', 'c7-formula-check-error', 'c7-valence-read', 'c7-formula-build'] }
     ],
     toan3: [
       { id: 'n100k', name: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, skills: ['n5-read', 'n5-compare', 'n5-round'] },

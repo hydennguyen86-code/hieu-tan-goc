@@ -109,6 +109,10 @@ KL.defineManifest({
       title: { vi: 'Đọc bảng số liệu', en: 'Reading data tables' },
       ref: { vi: 'Toán 3 · Thu thập, đọc và so sánh số liệu', en: 'Math 3 · Collecting, reading and comparing data' },
       prerequisites: [], related: ['m3-mul-div'] },
+    { id: 'm3-chance', grade: 3, subject: 'math', owner: 'Opus',
+      title: { vi: 'Chắc chắn, có thể, không thể', en: 'Certain, possible, impossible' },
+      ref: { vi: 'Toán 3 · Khả năng xảy ra của một sự kiện', en: 'Maths 3 · How likely is an event?' },
+      prerequisites: [], related: ['m3-data-tables'] },
 
     /* ---------- Grade 3 · Nature & Society ---------- */
     { id: 's3-plant-parts', grade: 3, subject: 'science', owner: 'Sonnet-C',
@@ -394,6 +398,18 @@ KL.defineManifest({
       title: { vi: 'Giới thiệu về liên kết hoá học', en: 'Introduction to chemical bonds' },
       ref: { vi: 'KHTN 7 · Bài 6', en: 'Science 7 · Lesson 6' },
       prerequisites: ['c7-molecules'], related: ['c7-periodic-table'] },
+    { id: 'c7-valence-read', grade: 7, subject: 'chemistry', owner: 'Codex',
+      title: { vi: 'Tìm hoá trị từ công thức', en: 'Find valency from a formula' },
+      ref: { vi: 'KHTN 7 · Bài 7', en: 'Science 7 · Lesson 7' },
+      prerequisites: ['c7-bonds'], related: ['c7-valence'] },
+    { id: 'c7-formula-write', grade: 7, subject: 'chemistry', owner: 'Codex',
+      title: { vi: 'Lập công thức theo hoá trị', en: 'Write formulas from valencies' },
+      ref: { vi: 'KHTN 7 · Bài 7', en: 'Science 7 · Lesson 7' },
+      prerequisites: ['c7-valence-read'], related: ['c7-valence'] },
+    { id: 'c7-formula-check', grade: 7, subject: 'chemistry', owner: 'Codex',
+      title: { vi: 'Tìm và sửa lỗi công thức', en: 'Find and fix formula errors' },
+      ref: { vi: 'KHTN 7 · Bài 7', en: 'Science 7 · Lesson 7' },
+      prerequisites: ['c7-formula-write'], related: ['c7-valence'] },
     { id: 'm7-congruent-triangles', grade: 7, subject: 'math', owner: 'GPT',
       title: { vi: 'Tổng các góc trong tam giác và hai tam giác bằng nhau', en: 'Triangle angles and congruence' },
       ref: { vi: 'Toán 7 · Chương IV, Bài 12–14', en: 'Maths 7 · Chapter IV, Lessons 12–14' },
@@ -455,6 +471,10 @@ KL.defineManifest({
     /* Grade 1 sample lessons (docs/LOP1-LOP2.md). ref says "chờ đối chiếu SGK" until the textbook is checked. */
     { id: 'm1-numbers-10', grade: 1, subject: 'math', owner: 'Opus', title: { vi: 'Đếm đến 10', en: 'Counting to 10' }, ref: { vi: 'Toán 1 · Các số từ 0 đến 10 (chờ đối chiếu SGK)', en: 'Maths 1 · Numbers 0 to 10 (textbook check pending)' }, prerequisites: [], related: [] },
     { id: 's1-senses', grade: 1, subject: 'science', owner: 'Opus', title: { vi: 'Năm giác quan', en: 'Our five senses' }, ref: { vi: 'TN&XH 1 · Con người và sức khoẻ (chờ đối chiếu SGK)', en: 'Nature & Society 1 · People and health (textbook check pending)' }, prerequisites: [], related: [] },
+    /* Toán 1, đợt 2 (docs/LOP1-LOP2.md §3.3). ref says "chờ đối chiếu SGK" until the textbook is checked. */
+    { id: 'm1-compare', grade: 1, subject: 'math', owner: 'Opus', title: { vi: 'Nhiều hơn, ít hơn, bằng nhau', en: 'More, fewer, the same' }, ref: { vi: 'Toán 1 · Các số từ 0 đến 10 (chờ đối chiếu SGK)', en: 'Maths 1 · Numbers 0 to 10 (textbook check pending)' }, prerequisites: ['m1-numbers-10'], related: [] },
+    { id: 'm1-part-whole', grade: 1, subject: 'math', owner: 'Opus', title: { vi: 'Mấy và mấy: tách và gộp', en: 'Number bonds: split and join' }, ref: { vi: 'Toán 1 · Các số từ 0 đến 10 (chờ đối chiếu SGK)', en: 'Maths 1 · Numbers 0 to 10 (textbook check pending)' }, prerequisites: ['m1-numbers-10'], related: ['m1-compare'] },
+    { id: 'm1-add-sub-10', grade: 1, subject: 'math', owner: 'Opus', title: { vi: 'Cộng, trừ trong phạm vi 10', en: 'Adding and subtracting within 10' }, ref: { vi: 'Toán 1 · Phép cộng, phép trừ trong phạm vi 10 (chờ đối chiếu SGK)', en: 'Maths 1 · Addition and subtraction within 10 (textbook check pending)' }, prerequisites: ['m1-part-whole'], related: [] },
     /* ---------- Grade 8 · đợt 11 (docs/spec-lop8/coverage.md) ---------- */
     { id: 'm8-factoring', grade: 8, subject: 'math', owner: 'Qoder-dot11',
       title: { vi: 'Phân tích đa thức thành nhân tử', en: 'Factoring a polynomial into factors' },
@@ -550,6 +570,31 @@ KL.defineManifest({
     { id: 's3-static', grade: 3, subject: 'science', owner: 'Qoder',
       title: { vi: 'Cọ xát làm nhiễm điện', en: 'Rubbing makes things charged' },
       ref: { vi: 'Mở rộng · KHTN 8 Bài 20', en: 'Extension · Science 8 Lesson 20' },
-      prerequisites: [], related: [] }
+      prerequisites: [], related: [] },
+
+    { id: 'm7-order-transpose', grade: 7, subject: 'math', owner: 'Qoder-dot10',
+      title: { vi: 'Thứ tự thực hiện các phép tính. Quy tắc chuyển vế', en: 'Order of operations and the transposing rule' },
+      ref: { vi: 'Toán 7 · Chương I Bài 4', en: 'Maths 7 · Chapter I Lesson 4' },
+      prerequisites: ['m7-powers'], related: [] },
+
+    { id: 'm7-isosceles', grade: 7, subject: 'math', owner: 'Qoder-dot10',
+      title: { vi: 'Tam giác cân. Đường trung trực của một đoạn thẳng', en: 'Isosceles triangles and the perpendicular bisector' },
+      ref: { vi: 'Toán 7 · Chương IV Bài 16', en: 'Maths 7 · Chapter IV Lesson 16' },
+      prerequisites: ['m7-congruent-triangles'], related: [] },
+
+    { id: 'm7-triangle-perpendicular-altitudes', grade: 7, subject: 'math', owner: 'Qoder-dot10',
+      title: { vi: 'Ba đường trung trực, ba đường cao trong tam giác tù', en: 'Perpendicular bisectors and altitudes, including obtuse triangles' },
+      ref: { vi: 'Toán 7 · Chương IX Bài 35', en: 'Maths 7 · Chapter IX Lesson 35' },
+      prerequisites: ['m7-triangle-medians-bisectors'], related: ['m7-triangle-sides'] },
+
+    { id: 'b7-animal-exchange', grade: 7, subject: 'biology', owner: 'Opus',
+      title: { vi: 'Trao đổi khí, nước và chất dinh dưỡng ở động vật', en: 'Gas, water and nutrient exchange in animals' },
+      ref: { vi: 'KHTN 7 · Chương VII Bài 28, 31', en: 'Science 7 · Chapter VII Lessons 28, 31' },
+      prerequisites: ['b7-respiration'], related: ['b7-plant-transport', 'b8-breathing'] },
+
+    { id: 'b7-whole-body', grade: 7, subject: 'biology', owner: 'Opus',
+      title: { vi: 'Cơ thể sinh vật là một thể thống nhất', en: 'A living body works as one whole' },
+      ref: { vi: 'KHTN 7 · Chương X Bài 42', en: 'Science 7 · Chapter X Lesson 42' },
+      prerequisites: [], related: ['b7-reproduction'] }
   ]
 });
