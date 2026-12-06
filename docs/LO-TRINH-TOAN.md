@@ -19,7 +19,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Các số đến 10 000 | m3-ops-10000 | `o4-addsub` đặt tính cộng, trừ trong phạm vi 10 000 | 6 | — | t2×4 | 5 |
 | Các số đến 10 000 | m3-ops-10000 | `o4-muldiv` nhân, chia số có bốn chữ số cho số có một chữ số | 8 | — | t2×4 | 7 |
 | Các số đến 10 000 | m3-roman | `ro-read` đọc, viết số La Mã | 9 | — | t1×2 | 8 |
-| Các số đến 10 000 | m3-roman | `ro-clock` số La Mã trên mặt đồng hồ | 2 | — | t1×2 | 1 |
+| Các số đến 10 000 | m3-roman | `ro-clock` số La Mã trên mặt đồng hồ | 5 | — | t1×2 | 4 |
 | Các số đến 100 000 | m3-numbers-100000 | `n5-read` đọc, viết số có năm chữ số và giá trị của từng chữ số | 9 | — | t3×6, t5×2 | 8 |
 | Các số đến 100 000 | m3-numbers-100000 | `n5-compare` so sánh, sắp xếp số có năm chữ số | 4 | — | t3×3, t5×1 | 3 |
 | Các số đến 100 000 | m3-numbers-100000 | `n5-round` làm tròn số đến hàng nghìn, hàng chục nghìn | 5 | — | t3×2 | 4 |
@@ -38,6 +38,8 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-mul` nhân số có năm chữ số với số có một chữ số | 5 | — | t4×2 | 4 |
 | Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-div` chia số có năm chữ số cho số có một chữ số | 8 | — | t4×4, t5×1 | 7 |
 | Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-story` bài toán nhân, chia có hai bước | 3 | — | — | 2 |
+| Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-order` thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau | 6 | — | t5×1 | 5 |
+| Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-left` biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia | 8 | — | — | 7 |
 | Hình học | m3-perimeter-area | `pa-peri` chu vi hình chữ nhật, hình vuông | 5 | — | t2×5, t5×1 | 4 |
 | Hình học | m3-perimeter-area | `pa-area` diện tích hình chữ nhật | 6 | — | t2×5, t5×1 | 5 |
 | Hình học | m3-perimeter-area | `pa-which` khi nào tính chu vi, khi nào tính diện tích | 3 | — | — | 2 |
@@ -46,7 +48,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Thống kê | m3-data-tables | `dt-read` tìm đúng ô trong bảng số liệu | 9 | — | t5×2 | 8 |
 | Thống kê | m3-data-tables | `dt-calc` đếm vạch và tính với số liệu trong bảng | 5 | — | t5×4 | 4 |
 
-37 kỹ năng, 211 câu bài đã gắn kỹ năng.
+39 kỹ năng, 228 câu bài đã gắn kỹ năng.
 
 ### "Con đang ở đâu?" (6 câu)
 
@@ -66,10 +68,10 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 - `fr-equal` (một phần mấy: các phần phải bằng nhau): chưa có câu trong đề thi thử.
 - `fr-compare` (so sánh một phần hai, một phần ba, một phần tư): chưa có câu trong đề thi thử.
 - `fr-of` (tìm một phần mấy của một số): chưa có câu trong đề thi thử.
-- `ro-clock` (số La Mã trên mặt đồng hồ): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `km-convert` (đổi ki-lô-mét, mét, mi-li-mét): chưa có câu trong đề thi thử.
 - `km-unit` (chọn đơn vị đo độ dài cho hợp lý): chưa có câu trong đề thi thử.
 - `m5-story` (bài toán nhân, chia có hai bước): chưa có câu trong đề thi thử.
+- `ex-left` (biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia): chưa có câu trong đề thi thử.
 - `pa-which` (khi nào tính chu vi, khi nào tính diện tích): chưa có câu trong đề thi thử.
 - `sy-axis` (đường đối xứng của một hình): chưa có câu trong đề thi thử.
 - `sy-solid` (khối lập phương, khối hộp, khối trụ, khối cầu): chưa có câu trong đề thi thử.
@@ -77,7 +79,6 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
   - toan3-t5/t3-certain: Hộp có 5 viên bi đỏ như hình. Không nhìn, con lấy ra 1 viên. Khả năng…
   - toan3-t5/t3-impossible: Hộp có 3 viên bi đỏ và 2 viên bi xanh như hình. Không nhìn, con lấy r…
   - toan3-t5/t3-possible: Hộp có 3 viên bi đỏ và 2 viên bi xanh như hình. Không nhìn, con lấy r…
-  - toan3-t5/t3-expr: Tính giá trị của biểu thức: 2 000 + 3 000 × 2.
 
 ## Toán 7
 

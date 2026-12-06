@@ -318,6 +318,10 @@ KL.defineManifest({
       ref: { vi: 'TNXH 3 · Trái Đất và bầu trời', en: 'Nature & Society 3 · Earth and sky' },
       prerequisites: [], related: ['s3-day-night'] },
     { id: 'm3-muldiv-100000', grade: 3, subject: 'math', owner: 'Opus', title: { vi: 'Nhân, chia trong phạm vi 100 000', en: 'Multiplying and dividing within 100 000' }, ref: { vi: 'Toán 3 · Chủ đề 14 · Bài 70–72', en: 'Maths 3 · Topic 14 · Lessons 70–72' }, prerequisites: ['m3-ops-100000', 'm3-ops-10000'], related: ['m3-mul-div'] },
+    { id: 'm3-expressions', grade: 3, subject: 'math', owner: 'Claude',
+      title: { vi: 'Biểu thức số. Tính giá trị của biểu thức số', en: 'Number expressions and their values' },
+      ref: { vi: 'Toán 3 · Biểu thức số. Tính giá trị của biểu thức số', en: 'Maths 3 · Number expressions and the order of operations' },
+      prerequisites: ['m3-ops-100000', 'm3-muldiv-100000'], related: ['m4-expressions', 'm6-powers'] },
 
     /* ---------- Grade 6 (đợt 6) ---------- */
     { id: 'm6-powers', grade: 6, subject: 'math', owner: 'Opus',
