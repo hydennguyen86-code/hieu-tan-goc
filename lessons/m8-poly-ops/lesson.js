@@ -575,7 +575,7 @@
           { id: 'a-cloth', type: 'mcq', kind: 'real-world',
             prompt: q('Tấm vải hình chữ nhật có diện tích 6x² + 3x (dm²), chiều rộng 3x dm. Chiều dài tấm vải là bao nhiêu?', 'A rectangle of cloth has area 6x² + 3x (dm²) and width 3x dm. How long is it?'),
             options: [
-              { text: q('2x + 1 (dm)', '2x + 1 (dm)'), correct: true, feedback: q('Rất tốt, (6x² + 3x) : 3x = 2x + 1. Thử lại thấy 3x(2x + 1) = 6x² + 3x.', 'Right: (6x² + 3x) : 3x = 2x + 1. Check: 3x(2x + 1) = 6x² + 3x.') },
+              { text: q('2x + 1 (dm)', '2x + 1 (dm)'), correct: true, feedback: q('Rất tốt, (6x² + 3x) : 3x = 2x + 1. Thử lại: 3x(2x + 1) = 6x² + 3x.', 'Right: (6x² + 3x) : 3x = 2x + 1. Check: 3x(2x + 1) = 6x² + 3x.') },
               { text: q('2x + 3x (dm)', '2x + 3x (dm)'), feedback: q('Con mới chia 6x² cho 3x thôi. Hạng tử 3x cũng phải chia, được 3x : 3x = 1.', 'You divided only 6x² by 3x. The term 3x must be divided too: 3x : 3x = 1.') },
               { text: q('2x (dm)', '2x (dm)'), feedback: q('3x : 3x = 1, không phải 0. Thiếu 1 thì diện tích chỉ còn 6x².', '3x : 3x = 1, not 0. Without it the area would only be 6x².') }
             ],

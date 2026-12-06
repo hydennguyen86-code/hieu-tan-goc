@@ -309,7 +309,7 @@
             { svg: picCrossX, alt: q('Nhân chéo x/4 = 6/8: x · 8 = 4 · 6 = 24.', 'Cross products of x/4 = 6/8: x · 8 = 4 · 6 = 24.'),
               text: q('Dùng tích chéo ta có x · 8 = 4 · 6, tức là x · 8 = 24.', 'Use the cross products: x · 8 = 4 · 6, so x · 8 = 24.') },
             { svg: picSolveX, alt: q('x = 24 : 8 = 3. Thử lại 3/4 = 6/8 vì 3 · 8 = 4 · 6 = 24.', 'x = 24 ÷ 8 = 3. Check: 3/4 = 6/8 because 3 · 8 = 4 · 6 = 24.'),
-              text: q('x = 24 : 8 = 3. Thử lại thấy hai tích chéo đều bằng 24.', 'x = 24 ÷ 8 = 3. Check: both cross products are 24.') }
+              text: q('x = 24 : 8 = 3. Thử lại: hai tích chéo đều bằng 24.', 'x = 24 ÷ 8 = 3. Check: both cross products are 24.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“x/4 = 6/8 thì x = 2, vì 8 − 6 = 2 nên x = 4 − 2.”** Sai. Tỉ số dùng phép chia: 2/4 = 1/2 khác 6/8 = 3/4. Dùng tích chéo: x = 4 · 6 : 8 = 3.', '**“x/4 = 6/8 gives x = 2, because 8 − 6 = 2 so x = 4 − 2.”** Wrong. Ratios use division: 2/4 = 1/2 but 6/8 = 3/4. Use the cross products: x = 4 · 6 ÷ 8 = 3.') },
           { type: 'chain', title: q('Dãy tỉ số bằng nhau: đổ chung hai bình', 'Equal ratios: pour the two jugs together'), items: [
