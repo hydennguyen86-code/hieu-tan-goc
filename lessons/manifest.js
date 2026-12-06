@@ -109,6 +109,10 @@ KL.defineManifest({
       title: { vi: 'Đọc bảng số liệu', en: 'Reading data tables' },
       ref: { vi: 'Toán 3 · Thu thập, đọc và so sánh số liệu', en: 'Math 3 · Collecting, reading and comparing data' },
       prerequisites: [], related: ['m3-mul-div'] },
+    { id: 'm3-chance', grade: 3, subject: 'math', owner: 'Opus',
+      title: { vi: 'Chắc chắn, có thể, không thể', en: 'Certain, possible, impossible' },
+      ref: { vi: 'Toán 3 · Khả năng xảy ra của một sự kiện', en: 'Maths 3 · How likely is an event?' },
+      prerequisites: [], related: ['m3-data-tables'] },
 
     /* ---------- Grade 3 · Nature & Society ---------- */
     { id: 's3-plant-parts', grade: 3, subject: 'science', owner: 'Sonnet-C',
