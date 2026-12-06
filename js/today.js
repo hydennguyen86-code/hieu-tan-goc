@@ -76,7 +76,14 @@
     S('pop-check', 'm7-polynomial-operations', 'cách thử lại kết quả bằng một số cụ thể', 'checking a result by putting in a number', 'c-check p-check-value'),
     S('tm-centroid', 'm7-triangle-medians-bisectors', 'trung tuyến và trọng tâm', 'medians and the centroid', 'c-mid q-median-def q-ga q-gn q-board'),
     S('tm-bisector', 'm7-triangle-medians-bisectors', 'giao điểm ba đường phân giác', 'the point where the three angle bisectors meet', 'q-equal-dist q-paint q-connect-isosceles'),
-    S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count')
+    S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count'),
+    /* đợt 10 lessons finished in lop7-hoan-tat-dot10 */
+    S('ot-order', 'm7-order-transpose', 'thứ tự thực hiện các phép tính', 'the order of operations', 'c-value p-order-ops p-priority p-steps p-class p-whatif p-connect a-flowers'),
+    S('ot-move', 'm7-order-transpose', 'quy tắc chuyển vế khi tìm x', 'the transposing rule when solving for x', 'c-move p-error p-solve a-banh a-check'),
+    S('iso-angle', 'm7-isosceles', 'góc ở đáy và góc ở đỉnh của tam giác cân', 'base angles and the apex angle of an isosceles triangle', 'w-base p-apex p-base p-eq p-multi p-connect p-myth'),
+    S('iso-axis', 'm7-isosceles', 'trục đối xứng và đường trung trực của tam giác cân', 'the axis of symmetry and perpendicular bisector of an isosceles triangle', 'p-parts a-fold a-missing a-cake a-roof'),
+    S('alt-foot', 'm7-triangle-perpendicular-altitudes', 'đường cao và trực tâm, nhất là trong tam giác tù', 'altitudes and the orthocentre, especially in obtuse triangles', 'c-foot c-where q-alt-def q-count q-foot q-where q-what q-alt-num q-bhc q-set-square'),
+    S('alt-circum', 'm7-triangle-perpendicular-altitudes', 'điểm cách đều ba đỉnh (giao ba đường trung trực)', 'the point equally far from the three vertices (where the perpendicular bisectors meet)', 'q-obis q-well q-connect'),
   ];
   SKILLS.forEach(function (s) { s.course = 'toan7'; });
   ['toan3', 'hoahoc7', 'vatly7'].forEach(function (course) {
