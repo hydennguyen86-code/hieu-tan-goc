@@ -174,7 +174,7 @@
 
   KL.registerLesson({
     id: 's3-animal-parts',
-    version: 1,
+    version: 2,
     minutes: 22,
     summary: q('Rắn không có lông, không có chân. Vậy mình rắn có gì che phủ? Con vật đi lại bằng gì?', 'A snake has no fur and no legs. So what covers its body? How do animals get around?'),
 
@@ -182,7 +182,7 @@
       { vi: 'đầu, mình', en: 'head, body' },
       { vi: 'cơ quan di chuyển', en: 'body parts for moving', note: q('chân, cánh, vây, đuôi giúp con vật đi lại', 'legs, wings, fins, tail: they help an animal get around') },
       { vi: 'lông mao', en: 'fur (hair)', note: q('lông mềm, mảnh như sợi chỉ, ở mèo, chó', 'soft thin hair, on cats and dogs') },
-      { vi: 'lông vũ', en: 'feathers', note: q('lông có cuống ở giữa, ở gà, chim', 'hair with a stalk in the middle, on hens and birds') },
+      { vi: 'lông vũ', en: 'feathers', note: q('lông có cuống ở giữa, ở gà, chim', 'each feather has a stiff shaft down the middle, on hens and birds') },
       { vi: 'vảy', en: 'scales', note: q('miếng nhỏ, cứng, xếp lớp như ngói', 'small hard pieces in rows, like roof tiles') },
       { vi: 'mai, vỏ cứng', en: 'hard shell', note: q('tấm cứng che lưng rùa, cua', 'the hard cover on a turtle or crab') },
       { vi: 'da trần', en: 'bare skin', note: q('da không có lông, không có vảy, như da ếch', 'skin with no hair and no scales, like a frog’s') },

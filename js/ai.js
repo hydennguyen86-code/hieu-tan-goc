@@ -122,7 +122,7 @@
         mistakes: G.groups(profile).slice(0, 12).map(function (g) {
           var hit = G.findQuestion(g.lesson, g.q), q = hit.q;
           return { lessonId: g.lesson, lesson: KL.sourceNode(g.lesson).title.vi, step: g.step, question: (q ? q.prompt : hit.card.front).vi, timesWrong: g.count, notRepaired: g.open, blindClicks: g.fast,
-            wrongChoices: q && q.options ? Object.keys(g.opts).filter(function (i) { return q.options[i]; }).map(function (i) { return q.options[i].text.vi; }) : [] };
+            wrongChoices: q && q.options ? Object.keys(g.opts).filter(function (i) { return G.optionOf(q, i); }).map(function (i) { return G.optionOf(q, i).text.vi; }) : [] };
         }) };
     },
 

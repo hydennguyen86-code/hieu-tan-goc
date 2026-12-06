@@ -1,0 +1,239 @@
+/* [Qoder-dot9] s3-static — Cọ xát làm nhiễm điện (lớp 3, Tự nhiên và Xã hội).
+ * Ba ý: cọ xát làm vật nhiễm điện nên hút vật nhẹ; tóc dựng và xoè ra vì cùng nhiễm điện; sấm sét là nhiễm điện rất lớn trong mây.
+ * Giải thích ở mức "nhiễm điện", không nói chuyện electron. Mọi hình dùng chung bộ vẽ với lessons/s3-static/widgets.js
+ * (KL.widgets['s3-static/static-lab'].model.draw) nên số trong hình và số trong chữ luôn khớp. Hình trước, chữ sau (SPEC §21).
+ * Số lần cọ, số sợi tóc là minh hoạ, không phải số đo thật.
+ * Bản 2 (Qoder-dot9 hoàn thiện): sửa dấu tích điện vẽ lơ lửng -> đặt đúng trên thân thước; tia chớp kéo chạm mặt đất
+ *   (khớp chữ "nối từ mây xuống mặt đất"); nối bài chuyển từ s3-atmosphere (chưa có trong manifest) sang s4-air
+ *   "Không khí quanh ta" đúng như câu hỏi p-storm nhắc; sửa nốt lỗi cú pháp ở widgets.js làm bài không nạp được;
+ *   ba nhãn vẽ trong khung 400 bị cắt hai bên được viết ngắn lại (giữ nguyên cỡ chữ 22): "Tóc cùng nhiễm điện, tránh
+ *   nhau." / "Mây đầy tích điện: chớp xuống." / "Wind rubbing charges the cloud."; câu hỏi dự đoán a-more (cọ 4 lần)
+ *   nay vẽ thẻ "cọ 3 lần" làm mốc so sánh thay vì thẻ "cọ 5 lần" vừa lệch số vừa tiết lộ đáp án.
+ * Bản 3 (Qoder-dot9): bỏ gợi ý đáp án ở 5 câu c-hair, p-cold, p-dry, a-fan, a-sock — đáp án đúng không còn là phương án dài
+ *   nhất. Hướng sửa: viết đủ ý cho phương án sai (mỗi câu vẫn khớp một ngộ nhận thật: tóc ướt nặng, lược kéo tóc, thước
+ *   mềm vì nóng, giấy nhẹ vì lạnh, quạt thổi bụi, nhựa dính, tất rộng), riêng c-hair/a-fan rút đáp án đúng xuống ý chính vì
+ *   phần còn lại đã có trong feedback và explain. Không đổi id, đáp án đúng, số liệu hay hình.
+ *   Qoder nâng version 2→3 theo AGENTS.md (đáp án đổi chữ); tests/s3-static.test.js:48 đã cập nhật theo.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, S = KL.svg;
+  var M = KL.widgets['s3-static/static-lab'].model, D = M.draw;
+  var T = S.t, card = S.card, arrow = S.arrow;
+  var INK = '#1e293b', MUTED = '#64748b', BLUE = '#0369a1', RED = '#be123c', PURPLE = '#7c3aed', AMBER = '#b45309';
+
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function lbl(x, y, vi, en, color, anchor) { return T(x, y, vi, en, { size: 22, weight: 800, fill: color || INK, anchor: anchor || 'middle' }); }
+  function art(svg, alt, text) { return { svg: svg, alt: alt, text: text }; }
+  function picture(c) { return { svg: c.svg, alt: c.alt }; }
+  function cardText(c, text) { return art(c.svg, c.alt, text); }
+  function choice(text, feedback, correct) { return { text: text, feedback: feedback, correct: !!correct }; }
+  function question(id, kind, prompt, options, explain, fig) {
+    var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options, explain: explain };
+    if (fig) o.figure = picture(fig);
+    return o;
+  }
+  function review(id, front, back) { return { id: id, front: front, back: back }; }
+  function search(lang, title, term) {
+    return { kind: 'search', source: 'YouTube', lang: lang, title: title,
+      url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term) };
+  }
+
+  /* ---------- bench 1: rub the ruler, lift the paper ---------- */
+  function paperCard(rubs, capVi, capEn, alt) {
+    var up = M.rub.lifted(rubs);
+    return art(card(
+      (rubs > 0 ? D.sweater(30, 150, 0.8) + '<g class="rub-arrow">' + arrow(120, 168, 154, 142, '#9d174d', 5) + '</g>' : '') +
+      D.ruler(140, 108, 170, 26, -4) + (rubs > 0 ? D.chargeDots(225, 121, rubs, 24) : '') +
+      D.table(128, 372, 236) + D.bits(150, 44, up, M.rub.BITS, 140, 210) +
+      lbl(200, 266, capVi, capEn), 298), alt, q(capVi, capEn));
+  }
+
+  var coldCard = paperCard(0, 'Chưa cọ: giấy nằm im.', 'Not rubbed: the paper stays flat.',
+    q('Chiếc thước nhựa giơ phía trên bàn, bên dưới là năm mẩu giấy nằm phẳng, không có dấu tích điện nào.',
+      'A plastic ruler above the table with five paper bits lying flat under it and no charge marks on it.'));
+
+  var rubCard = paperCard(M.rub.LIFT, 'Cọ 3 lần: 1 mẩu giấy nhảy lên.', 'Three rubs: 1 paper bit jumps up.',
+    q('Chiếc thước nhựa giơ phía trên bàn, áo len ở bên trái, trên thân thước có 3 dấu tích điện. Một mẩu giấy bám dưới thước, bốn mẩu còn lại nằm trên bàn.',
+      'A plastic ruler held over the table with the wool jumper at its left and 3 charge marks along the ruler. One paper bit sticks under it; four still lie on the table.'));
+
+  var hardCard = paperCard(M.rub.MAX, 'Cọ 5 lần: 3 mẩu giấy nhảy lên.', 'Five rubs: 3 paper bits jump up.',
+    q('Chiếc thước nhựa giơ phía trên bàn, áo len ở bên trái, trên thân thước có 5 dấu tích điện. Ba mẩu giấy bám dưới thước, hai mẩu còn nằm trên bàn.',
+      'A plastic ruler held over the table with the wool jumper at its left and 5 charge marks along the ruler. Three paper bits stick under it; two remain on the table.'));
+
+  /* ---------- bench 2: comb dry hair, strands stand up ---------- */
+  function hairCard(combs, spread, capVi, capEn, alt) {
+    var risen = M.hair.risen(combs);
+    return art(card(
+      D.head(200, 160, 56) + D.hair(200, 160, 56, risen, M.hair.STRANDS, spread ? 1.7 : 1.05) +
+      (combs > 0 ? D.comb(300, 84, 0.85) + '<g class="rub-arrow">' + arrow(302, 116, 266, 132, '#3730a3', 5) + '</g>' : '') +
+      lbl(200, 266, capVi, capEn), 298), alt, q(capVi, capEn));
+  }
+
+  var flatCard = hairCard(0, false, 'Chưa chải: tóc nằm phẳng.', 'Not combed: the hair lies flat.',
+    q('Đầu bạn nhỏ với sáu sợi tóc ôm sát theo đầu, chưa có lược.',
+      'A child head with six hairs lying flat along it and no comb yet.'));
+
+  var combCard = hairCard(2, false, 'Chải 2 lần: 4 sợi tóc dựng lên.', 'Two strokes: 4 strands stand up.',
+    q('Chiếc lược nhựa bên cạnh đầu bạn nhỏ. Bốn sợi tóc dựng đứng hướng lên, hai sợi vẫn ôm đầu.',
+      'A plastic comb beside the child head. Four strands stand straight up while two still lie along the head.'));
+
+  var apartCard = hairCard(M.hair.MAX, true, 'Tóc cùng nhiễm điện, tránh nhau.', 'Hair with the same charge pushes apart.',
+    q('Sáu sợi tóc dựng lên và xoè rộng sang hai bên, chiếc lược nhựa nằm cạnh.',
+      'Six strands stand up and fan out to both sides, with the plastic comb next to them.'));
+
+  /* ---------- bench 3: the cloud fills with charge, then lightning ---------- */
+  function stormCard(dots, boltOn, soundOn, capVi, capEn, alt) {
+    return art(card(
+      D.cloud(200, 92, 1) + D.cloudDots(200, 90, dots) +
+      (boltOn ? D.bolt(200, 122, 102) : '') + (soundOn ? D.rumble(200, 92, 3) : '') +
+      D.ground(60, 340, 224) + lbl(200, 266, capVi, capEn), 298), alt, q(capVi, capEn));
+  }
+
+  var cloudCard = stormCard(2, false, false, 'Gió cọ xát: mây tích điện dần.', 'Wind rubbing charges the cloud.',
+    q('Đám mây xám trên cao, bên trong có 2 dấu tích điện, bên dưới là mặt đất, chưa có tia chớp.',
+      'A grey cloud high up holding 2 charge marks, with the ground below and no bolt yet.'));
+
+  var boltCard = stormCard(M.storm.DOTS, true, false, 'Mây đầy tích điện: chớp xuống.', 'A full cloud sends a bolt down.',
+    q('Đám mây có 6 dấu tích điện và một tia chớp vàng nối từ mây xuống mặt đất.',
+      'A cloud with 6 charge marks and a yellow bolt joining the cloud to the ground.'));
+
+  var soundCard = stormCard(M.storm.DOTS, true, true, 'Không khí nổ: con nghe tiếng sấm.', 'The air bursts: you hear thunder.',
+    q('Tia chớp vàng từ mây xuống đất, bên phải đám mây có ba vòng âm thanh đi ra.',
+      'A yellow bolt from the cloud to the ground, with three sound rings ringing out on the right of the cloud.'));
+
+  KL.registerLesson({
+    id: 's3-static', version: 4, minutes: 20, owner: 'Qoder-dot9',
+    summary: q('Cọ xát làm thước nhựa nhiễm điện nên hút mẩu giấy, tóc dựng và xoè ra; tia chớp và tiếng sấm là nhiễm điện rất lớn trong mây.',
+      'Rubbing leaves a plastic ruler charged, so it lifts paper and hair stands and fans out; lightning and thunder are a huge charge in the cloud.'),
+    terms: [
+      q('cọ xát', 'rub'), q('nhiễm điện', 'electrically charged'), q('vật nhẹ', 'light object'),
+      q('hút', 'attract'), q('đẩy', 'push apart'), q('mẩu giấy vụn', 'paper bit'),
+      q('tia chớp', 'lightning flash'), q('tiếng sấm', 'thunder')
+    ],
+    videos: [
+      search('vi', q('Cọ xát gây nhiễm điện – Khoa học lớp 3', 'Rubbing makes things charged – science grade 3'), 'Khoa học lớp 3 cọ xát nhiễm điện vật nào hút được'),
+      search('en', q('Nhiễm điện tĩnh: thí nghiệm thước nhựa', 'Static electricity: the plastic ruler test'), 'static electricity experiments for kids balloon paper bits')
+    ],
+    steps: {
+      hook: {
+        scenario: q('Giờ ra chơi, Việt cọ chiếc thước nhựa vào áo len rồi đưa lại gần những mẩu giấy vụn.', 'At break, Viet rubs a plastic ruler on his wool jumper and brings it near bits of scrap paper.'),
+        figure: picture(coldCard),
+        prompt: q('Theo con, mấy mẩu giấy sẽ thế nào?', 'What will happen to the paper bits?'),
+        options: [
+          { text: q('Giấy nằm im trên bàn', 'The paper stays on the table') },
+          { text: q('Vài mẩu giấy nhảy lên dính thước', 'Some bits jump up onto the ruler') },
+          { text: q('Thước đẩy hết giấy ra xa', 'The ruler pushes every bit away') }
+        ],
+        answer: 1,
+        reveal: q('Cọ xát để lại nhiễm điện trên thước, nên thước hút vật nhẹ như mẩu giấy.', 'Rubbing leaves charge on the ruler, so it picks up light things like paper.')
+      },
+      explore: {
+        widget: 's3-static/static-lab',
+        intro: q('Ba bàn thí nghiệm: thước và giấy, lược và tóc, mây và sét.', 'Three benches: ruler and paper, comb and hair, cloud and lightning.'),
+        tasks: [
+          { id: 'paper-cold', auto: true, text: q('Bàn “Thước và giấy”: bấm “Đưa thước lại gần giấy” khi thước chưa cọ.', 'On Ruler and paper: press “Bring the ruler near the paper” before any rubbing.') },
+          { id: 'rub-paper', auto: true, text: q('Cọ đủ 3 lần, bấm lại nút đưa thước: giấy nhảy lên.', 'Rub three times, press the ruler button again: the paper jumps up.') },
+          { id: 'hair-stands', auto: true, text: q('Bàn “Lược và tóc”: chải 2 lần để tóc dựng lên.', 'On Comb and hair: comb twice until the strands stand up.') },
+          { id: 'lightning', auto: true, text: q('Bàn “Mây và sét”: bấm 6 lần cho mây đầy tích điện.', 'On Cloud and lightning: press six times until the cloud flashes.') }
+        ]
+      },
+      why: { blocks: [
+        { type: 'chain', title: q('Cọ xát làm gì cho thước?', 'What does rubbing do to the ruler?'), items: [coldCard, rubCard, hardCard] },
+        { type: 'callout', kind: 'myth', text: q('“Thước nhựa lúc nào cũng hút giấy.” Không. Lúc chưa cọ xát thì thước chẳng hút được mẩu giấy nào.', '“A plastic ruler always picks paper up.” No. Before rubbing it lifts not a single paper bit.') },
+        { type: 'chain', title: q('Vì sao tóc dựng lên?', 'Why does the hair stand up?'), items: [flatCard, combCard, apartCard] },
+        { type: 'check', question: question('c-hair', 'explain',
+          q('Vì sao các sợi tóc xoè ra chứ không chụm lại với nhau?', 'Why do the hair strands fan out instead of bunching together?'), [
+            choice(q('Vì tóc bạn ấy còn ướt nên nặng và xoè ra', 'Because the hair is still wet and heavy, so it spreads out'), q('Tóc ướt thì nặng, nhiễm điện chạy mất nên tóc không dựng.', 'Wet hair is heavy and loses its charge, so it does not stand up.')),
+            choice(q('Vì các sợi tóc cùng nhiễm điện', 'Because every strand carries the same charge'), q('Nhiễm điện giống nhau thì đẩy nhau, nên tóc xoè ra.', 'Like charges push apart, so the hair spreads out.'), true),
+            choice(q('Vì chiếc lược kéo từng sợi tóc dựng lên', 'Because the comb pulls each strand straight up'), q('Lược chỉ cọ xát; chính nhiễm điện làm tóc dựng.', 'The comb only rubs; the charge is what lifts the hair.'))
+          ], q('Cùng nhiễm điện thì tránh nhau, nên tóc xoè ra.', 'The same charge pushes strands away, so the hair fans out.'), apartCard) },
+        { type: 'chain', title: q('Sấm sét đến từ đâu?', 'Where do thunder and lightning come from?'), items: [cloudCard, boltCard, soundCard] },
+        { type: 'callout', kind: 'model', text: q('Số lần cọ và số sợi tóc trong hình là ví dụ. Ngoài trời ẩm, thí nghiệm khó thành công hơn.', 'The rub counts and the strand counts are examples. On a damp day these tests work much less well.') },
+        { type: 'callout', kind: 'warning', text: q('Sấm sét rất nguy hiểm: thấy chớp thì vào nhà, không trú dưới cây cao. Ở nhà, không sờ vào ổ điện hay cho vật gì vào ổ.', 'Lightning is truly dangerous: go indoors at a flash and never shelter under a tall tree. At home, never touch a socket or put anything into one.') },
+        { type: 'callout', kind: 'tip', text: q('Cởi áo len lúc trời khô, con nghe lách tách và thấy tia lửa nhỏ – đó cũng là nhiễm điện vì cọ xát.', 'On a dry day, taking off a wool jumper crackles and shows tiny sparks – the same rubbing charge.') }
+      ] },
+      summary: {
+        figure: picture(rubCard),
+        keyPoints: [
+          cardText(coldCard, q('Chưa cọ thì không hút giấy.', 'No rubbing, no lifting.')),
+          cardText(rubCard, q('Cọ xát làm thước nhiễm điện.', 'Rubbing charges the ruler.')),
+          cardText(hardCard, q('Cọ càng nhiều, hút càng mạnh.', 'More rubbing, stronger pull.')),
+          cardText(apartCard, q('Tóc cùng nhiễm điện tránh nhau.', 'Same charge pushes hair apart.')),
+          cardText(boltCard, q('Sét là nhiễm điện rất lớn.', 'Lightning is a huge charge.'))
+        ],
+        links: [
+          { lesson: 's4-air', note: q('Mây, gió và không khí quanh ta là nơi sét sinh ra.', 'Clouds, wind and the air around us are where lightning is born.') },
+          { lesson: 'm3-clock', note: q('Đếm giây giữa chớp và sấm để biết sét xa hay gần.', 'Count the seconds between flash and bang to tell how far off it is.') }
+        ]
+      },
+      practice: { questions: [
+        question('p-rub', 'explain', q('Vì sao thước nhựa cọ áo len hút được mẩu giấy?', 'Why does a ruler rubbed on a wool jumper pick up paper bits?'), [
+          choice(q('Vì thước nặng hơn giấy', 'Because the ruler is heavier than the paper'), q('Trọng lượng không làm giấy bay lên.', 'Weight does not lift paper.')),
+          choice(q('Vì thước bị nhiễm điện', 'Because the ruler is now charged'), q('Vật nhiễm điện hút được vật nhẹ như mẩu giấy.', 'A charged thing picks up light objects such as paper bits.'), true),
+          choice(q('Vì thước còn ướt', 'Because the ruler is still wet'), q('Thước khô mới làm được thí nghiệm này.', 'Only a dry ruler works for this test.'))
+        ], q('Cọ xát để lại nhiễm điện trên thước nhựa.', 'Rubbing leaves charge on the plastic ruler.'), rubCard),
+        question('p-cold', 'what-if', q('Đưa thước chưa cọ lại gần mẩu giấy thì chuyện gì xảy ra?', 'What happens if the un-rubbed ruler goes near the paper bits?'), [
+          choice(q('Giấy nhảy lên dính vào mặt dưới thước', 'The paper jumps up and sticks under the ruler'), q('Muốn hút giấy, thước phải được cọ xát trước.', 'To lift paper the ruler must be rubbed first.')),
+          choice(q('Giấy nằm im, không nhúc nhích', 'The paper stays flat and still'), q('Chưa nhiễm điện nên thước không hút giấy.', 'With no charge the ruler cannot pull the paper.'), true),
+          choice(q('Giấy bị thước đẩy ra xa khỏi bàn', 'The ruler pushes the paper away across the table'), q('Thước chưa nhiễm điện thì không hút cũng không đẩy.', 'An uncharged ruler neither pulls nor pushes.'))
+        ], q('Lần thử chưa cọ là để so sánh với lần đã cọ.', 'The un-rubbed try is there to compare with the rubbed one.'), coldCard),
+        question('p-error', 'find-error', q('Hà nói: “Lúc nào thước nhựa cũng hút giấy.” Con sửa thế nào?', 'Ha says: “A plastic ruler always picks paper up.” How do you fix it?'), [
+          choice(q('Phải cọ xát thước trước đã', 'The ruler has to be rubbed first'), q('Chỉ khi nhiễm điện, thước mới hút được giấy.', 'Only when charged can the ruler lift paper.'), true),
+          choice(q('Thước nhựa không bao giờ hút giấy', 'A plastic ruler can never lift paper'), q('Cọ xát xong thì thước hút giấy rõ ràng.', 'After rubbing it clearly does lift paper.')),
+          choice(q('Phải nhúng thước vào nước', 'The ruler must be dipped in water'), q('Nước làm nhiễm điện chạy mất, thí nghiệm hỏng.', 'Water carries the charge away and spoils the test.'))
+        ], q('Nhiễm điện đến từ cọ xát, không có sẵn trong thước.', 'The charge comes from rubbing; it is not already in the ruler.')),
+        question('p-dry', 'real-world', q('Vì sao thí nghiệm này dễ thành công vào trời khô hanh?', 'Why does this test work best on a dry day?'), [
+          choice(q('Trời nóng làm thước mềm ra nên dính giấy', 'Hot weather softens the ruler so it holds paper'), q('Độ cứng của thước không đổi theo thời tiết.', 'How stiff the ruler is does not change with weather.')),
+          choice(q('Trời khô giữ nhiễm điện trên thước', 'Dry air keeps the charge on the ruler'), q('Không khí ẩm kéo nhiễm điện đi mất nên giấy không nhảy.', 'Damp air carries the charge away, so the paper stays flat.'), true),
+          choice(q('Trời lạnh làm mẩu giấy nhẹ hơn, dễ bay lên', 'Cold weather makes each paper bit lighter, so it lifts'), q('Giấy nặng nhẹ như nhau dù trời nóng hay lạnh.', 'Paper weighs the same whether it is cold or hot.'))
+        ], q('Khô hanh giữ nhiễm điện, ẩm ướt làm mất nhiễm điện.', 'Dry air keeps a charge; damp air removes it.')),
+        question('p-thunder', 'compute', q('Con đếm 6 giây giữa tia chớp và tiếng sấm. Mỗi 3 giây ứng với 1 km, vậy tia sét cách con bao nhiêu km?', 'You count 6 seconds between the flash and the bang. Every 3 seconds means 1 km. How far away is the lightning?'), [
+          choice(q('2 km', '2 km'), q('6 : 3 = 2. Sét chỉ cách 2 km, rất gần: vào nhà ngay.', '6 ÷ 3 = 2. The lightning is only 2 km away, very close: go indoors now.'), true),
+          choice(q('6 km', '6 km'), q('Con chia số giây cho 3, không giữ nguyên số giây.', 'Divide the seconds by 3; do not keep the seconds.')),
+          choice(q('18 km', '18 km'), q('18 là 6 nhân 3, ở đây phải chia.', '18 comes from multiplying; here you divide.'))
+        ], q('Tiếng sấm đi chậm hơn ánh sáng rất nhiều.', 'Thunder travels far slower than light.')),
+        { id: 'p-storm', type: 'multi', kind: 'connect',
+          prompt: q('Bài Không khí quanh ta nói về mây và gió. Việc nào nên làm khi thấy tia chớp?', 'The Air around us lesson is about clouds and wind. What should you do when you see a flash?'),
+          options: [
+            choice(q('Đi vào trong nhà ngay', 'Go indoors straight away'), q('Trong nhà an toàn hơn ngoài trời có sét.', 'Indoors is safer than out in a storm.'), true),
+            choice(q('Đứng trú mưa dưới cây cao', 'Shelter from the rain under a tall tree'), q('Cây cao dễ bị sét đánh trúng.', 'Tall trees get struck often.')),
+            choice(q('Rời khỏi hồ bơi, bể nước', 'Leave the swimming pool and water tanks'), q('Đang ở dưới nước khi có sét rất nguy hiểm.', 'Being in water during a storm is very dangerous.'), true),
+            choice(q('Cầm sào kim loại chạy ngoài đồng', 'Run outside holding a metal pole'), q('Kim loại dẫn điện rất tốt, đừng cầm khi có sét.', 'Metal conducts electricity well; never carry it in a storm.'))
+          ],
+          explain: q('Vào nhà, tránh cây cao, tránh kim loại và chỗ ướt.', 'Go indoors, away from tall trees, metal and wet places.') }
+      ] },
+      apply: {
+        intro: q('Con dùng hiểu biết về nhiễm điện để giải thích bốn chuyện trong nhà.', 'Use what you know about charge to explain four things at home.'),
+        figure: picture(apartCard),
+        questions: [
+          question('a-fan', 'what-if', q('Cánh quạt nhựa quay lâu ngày bám nhiều bụi hơn vì sao?', 'Why does a plastic fan blade gather dust after a long run?'), [
+            choice(q('Vì quạt quay mạnh thổi bụi bay ra xa hết', 'Because the fast spinning fan blows all the dust away'), q('Bụi bị giữ trên cánh quạt chứ không bị đẩy hết.', 'Dust sticks to the blade instead of all being blown off.')),
+            choice(q('Vì cánh quạt cọ không khí nên nhiễm điện', 'Because the blade rubs the air and gets charged'), q('Chuyển động trong không khí là cọ xát với không khí.', 'Moving through air is rubbing against air.'), true),
+            choice(q('Vì nhựa dính nên bụi bám lại trên cánh', 'Because plastic is sticky, so dust clings to the blade'), q('Nhựa không dính; chính nhiễm điện giữ bụi.', 'Plastic is not sticky; the charge holds the dust.'))
+          ], q('Cọ với không khí cũng tạo nhiễm điện.', 'Rubbing against air also leaves a charge.')),
+          question('a-sock', 'real-world', q('Trời khô, cởi tất len con nghe lách tách và thấy tia lửa nhỏ. Vì sao?', 'On a dry day your wool socks crackle and show tiny sparks as you take them off. Why?'), [
+            choice(q('Tất cọ xát với quần áo nên nhiễm điện', 'The socks rub against clothes and become charged'), q('Tia lửa nhỏ là nhiễm điện nhảy sang tay con.', 'The little sparks are charge jumping to your hand.'), true),
+            choice(q('Sàn nhà nóng làm đôi tất phát sáng lên', 'A warm floor makes the pair of socks glow'), q('Vải không tự phát sáng vì nóng.', 'Cloth does not glow from warmth.')),
+            choice(q('Tất rộng nên hai lớp vải cọ vào nhau kêu to', 'Loose socks have two cloth layers rubbing noisily'), q('Tiếng lách tách đến từ nhiễm điện, không từ size tất.', 'The crackle comes from charge, not from the size.'))
+          ], q('Cọ xát lúc cởi đồ cũng là nhiễm điện.', 'Rubbing while undressing is charging too.')),
+          question('a-more', 'predict', q('Con cọ thước 4 lần thay vì 3 lần. Điều gì dễ xảy ra hơn?', 'You rub the ruler 4 times instead of 3. What is more likely now?'), [
+            choice(q('Nhiều mẩu giấy nhảy lên hơn', 'More paper bits jump up'), q('Cọ 3 lần hút 1 mẩu, cọ 4 lần hút 2 mẩu.', 'Three rubs lift 1 bit, four rubs lift 2 bits.'), true),
+            choice(q('Thước mất hết nhiễm điện', 'The ruler loses all its charge'), q('Cọ thêm thì nhiễm điện thêm, không mất đi.', 'More rubbing adds charge; it does not remove it.')),
+            choice(q('Giấy vẫn nằm im như chưa cọ', 'The paper stays flat as before'), q('Đã quá 3 lần cọ thì thước đã đủ hút giấy.', 'Past 3 rubs the ruler already lifts paper.'))
+          ], q('Cọ càng nhiều lần, hút được càng nhiều giấy.', 'The more rubs, the more paper it lifts.'), rubCard)
+        ],
+        mission: q('Làm cùng bố mẹ: xé giấy thành mẩu nhỏ bằng tay, cọ một chiếc thước nhựa khô vào áo len, rồi đưa lại gần mẩu giấy. Làm trong nhà, không lại gần ổ điện.', 'Do this with a parent: tear paper into tiny bits by hand, rub a dry plastic ruler on a wool jumper, then bring it near the bits. Stay indoors and away from power sockets.')
+      },
+      review: { cards: [
+        review('rub', q('Cọ xát làm gì cho thước nhựa?', 'What does rubbing do to a plastic ruler?'), q('Làm thước nhiễm điện, nên hút được vật nhẹ như mẩu giấy.', 'It leaves the ruler charged, so it picks up light things like paper bits.')),
+        review('cold', q('Thước chưa cọ có hút giấy không?', 'Does an un-rubbed ruler lift paper?'), q('Không. Phải cọ xát trước đã.', 'No. It has to be rubbed first.')),
+        review('more', q('Cọ nhiều lần hơn thì sao?', 'What if you rub more times?'), q('Thước nhiễm điện nhiều hơn, hút được nhiều mẩu giấy hơn.', 'More charge, so more paper bits jump up.')),
+        review('hair', q('Vì sao tóc dựng và xoè ra khi chải?', 'Why does hair stand up and spread when combed?'), q('Các sợi tóc cùng nhiễm điện nên tránh nhau.', 'The strands share the same charge and push each other away.')),
+        review('light', q('Tia chớp đến từ đâu?', 'Where does a lightning flash come from?'), q('Từ tích điện rất lớn trong mây nhảy xuống đất.', 'From a huge charge in the cloud jumping to the ground.')),
+        review('thunder', q('Tiếng sấm là gì?', 'What is thunder?'), q('Tiếng không khí nổ quanh đường đi của tia chớp.', 'The sound of air bursting along the path of the flash.'))
+      ] }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* TODO: đối chiếu SGK TN&XH lớp 3 (không có trong máy) */

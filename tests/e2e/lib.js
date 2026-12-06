@@ -106,13 +106,23 @@ async function clickOpt(page, box, idx) {
   }
 }
 
+/** Which wording is on screen right now. Passing the understanding gate swaps in the next q.variants[i]
+ *  AND reshuffles, so the correct option index of the base question is no longer valid. */
+async function liveVariant(box, q) {
+  if (q.type !== 'mcq' || !(q.variants || []).length) return q;
+  const plain = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  const p = plain(await box.locator('.q-prompt').first().innerText());
+  const cands = [q].concat(q.variants.map((v) => Object.assign({}, q, v)));
+  return cands.find((c) => p.indexOf(plain(c.prompt.vi)) === 0) || q;
+}
+
 /** Answer one rendered question through the UI. mode 'right' | 'wrong-first' (one wrong try, gate/acknowledge, then right). */
 async function answer(page, lessonId, where, q, mode) {
   const box = page.locator('.question[data-qid="' + q.id + '"]');
   await box.scrollIntoViewIfNeeded();
   if (await box.locator('[data-conf="sure"]').count()) await box.locator('[data-conf="sure"]').click();
   if (q.type === 'mcq') {
-    if (mode === 'wrong-first') { await clickOpt(page, box, q.options.findIndex((o) => !o.correct)); await passGate(page, box); }
+    if (mode === 'wrong-first') { await clickOpt(page, box, q.options.findIndex((o) => !o.correct)); await passGate(page, box); q = await liveVariant(box, q); }
     await clickOpt(page, box, q.options.findIndex((o) => o.correct));
   } else if (q.type === 'multi') {
     if (mode === 'wrong-first') {
@@ -169,7 +179,8 @@ async function runLesson(page, id, opts) {
   const hookFn = async (s) => { if (opts.onStep) await opts.onStep(s); };
   await page.goto('file://' + path.join(ROOT, 'index.html') + '#/lesson/' + id + '/hook');
   await waitStep(page, 'hook');
-  await page.click('.step-body[data-step="hook"] .opt[data-opt="0"]');
+  const hookOpt = page.locator('.step-body[data-step="hook"] .opt[data-opt="0"]');
+  if (await hookOpt.isEnabled()) await hookOpt.click();   // already answered when the learner comes back to a started lesson
   await hookFn('hook'); await next(page);
 
   await waitStep(page, 'explore');
@@ -211,4 +222,4 @@ async function runLesson(page, id, opts) {
   return lesson;
 }
 
-module.exports = { enterParent, passGate, ackRead, clickOpt, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };
+module.exports = { enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };

@@ -638,7 +638,8 @@ test('p-value: x² − 2xy + y² at x = 5, y = 3 is 4; 64 and −14 are the two 
   assert.equal(m.evaluate(P, 5, 3), 25 - 30 + 9);
   assert.equal(m.evaluate([T(1, 2), T(2, 1, 1), T(1, 0, 2)], 5, 3), 64, 'adding 2xy instead of subtracting it');
   assert.equal(2 * 5 - 30 + 2 * 3, -14, 'x² as 2·5 and y² as 2·3');
-  same(q.commonErrors.map((e) => e.value).sort((a, b) => a - b), [-14, 64]);
+  assert.equal(2 * 5 - 30 + 3 ** 2, -11, 'only x² as 2·5');
+  same(q.commonErrors.map((e) => e.value).sort((a, b) => a - b), [-14, -11, 64]);
   // (x − y)² gives the same value
   assert.equal((5 - 3) ** 2, 4);
 });

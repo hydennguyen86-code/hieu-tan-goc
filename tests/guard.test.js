@@ -20,9 +20,9 @@ test('reading time and blind-click threshold scale with text length and stay wit
   assert.ok(G.fastThreshold(q) <= 60);
 });
 
-test('gate: correct reason is the chosen option\'s own feedback; the right answer\'s feedback never appears', () => {
+test('gate: generated gate echoes the feedback, authored gate asks instead of echoing', () => {
   const { KL } = load({ lessons: true });
-  let checked = 0;
+  let checked = 0, authored = 0;
   KL.nodeOrder.filter((id) => KL.lessons[id]).forEach((id) => {   // placeholders (lesson being written) are skipped
     KL.mastery.scoredQuestions(KL.lessons[id]).filter((q) => q.type === 'mcq').forEach((q) => {
       const right = q.options.find((o) => o.correct);
@@ -30,8 +30,18 @@ test('gate: correct reason is the chosen option\'s own feedback; the right answe
         if (o.correct) return;
         const g = KL.guard.buildGate(q, i, KL.util.rng(i + 1));
         assert.ok(g.options.length >= 2 && g.options.length <= 3, id + '/' + q.id);
-        assert.equal(g.options.filter((x) => x.correct).length, 1);
-        assert.equal(g.options.find((x) => x.correct).text.vi, o.feedback.vi);
+        assert.equal(g.options.filter((x) => x.correct).length, 1, id + '/' + q.id);
+        /* The analysis block (js/components.js:334) prints o.feedback verbatim right above the gate, so the
+         * generated gate is a reading check and must match it word for word. An authored gate exists to ask
+         * something the child has to work out (a value, a rule, a unit), so it must NOT be that line. */
+        if (g.authored) {
+          assert.notEqual(g.options.find((x) => x.correct).text.vi, o.feedback.vi,
+            'authored gate just repeats the analysis: ' + id + '/' + q.id);
+          assert.ok(g.prompt && g.prompt.vi && g.prompt.en && g.prompt.vi !== o.feedback.vi, id + '/' + q.id);
+          authored++;
+        } else {
+          assert.equal(g.options.find((x) => x.correct).text.vi, o.feedback.vi, id + '/' + q.id);
+        }
         assert.ok(!g.options.some((x) => x.text.vi === right.feedback.vi), 'gate must not leak the right answer: ' + id + '/' + q.id);
         const texts = g.options.map((x) => x.text.vi);
         assert.equal(new Set(texts).size, texts.length, 'gate options must differ: ' + id + '/' + q.id);
@@ -40,6 +50,7 @@ test('gate: correct reason is the chosen option\'s own feedback; the right answe
     });
   });
   assert.ok(checked > 150);
+  assert.ok(authored >= 20, 'đợt 11 mở đầu cho gate tự soạn, phải có hiện chứng: ' + authored);
 });
 
 test('authored gate overrides the generated one', () => {
@@ -213,4 +224,37 @@ test('parent PIN: stored hashed, wrong tries lock out, recovery by the parents\'
   assert.equal(P.verify('9999'), true);
   KL.store.save();
   assert.ok(!KL.store.exportJSON().includes('answerHash'), 'the PIN record is not in backups');
+});
+
+test('a mistake on a retry wording (variants) keeps which wording it was, and optionOf names the option the child saw', () => {
+  const { KL } = load({ now: T0, lessons: ['m3-numbers-10000', 'm3-numbers-100000'] });
+  const p = KL.store.profile('p3'), G = KL.guard, id = 'm3-numbers-100000';
+  const q = KL.lessons[id].steps.practice.questions.find((x) => x.id === 'p-expand');
+  assert.ok(q.variants && q.variants.length, 'p-expand has a retry wording');
+  G.logMistake(p, { lesson: id, step: 'practice', q: 'p-expand', opt: 1, variant: 0 });
+  G.logMistake(p, { lesson: id, step: 'practice', q: 'p-expand', opt: 1, variant: 1 });
+  assert.equal(p.mistakes[0].variant, undefined, 'the first wording stores no variant (old entries look the same)');
+  assert.equal(p.mistakes[1].variant, 1);
+  const g = plain(G.groups(p)).find((x) => x.q === 'p-expand');
+  assert.deepEqual(g.opts, { 1: 1, '1:1': 1 });
+  assert.equal(G.optionOf(q, '1').text.vi, q.options[1].text.vi);
+  assert.equal(G.optionOf(q, '1:1').text.vi, q.variants[0].options[1].text.vi);
+  assert.notEqual(G.optionOf(q, '1').text.vi, G.optionOf(q, '1:1').text.vi);
+  assert.equal(G.optionOf(q, '9'), null); assert.equal(G.optionOf(q, '5:0'), null); assert.equal(G.optionOf(null, '0'), null);
+});
+
+test('findQuestion: a question wins over a review card that reuses its id; the card is still found when no question has it', () => {
+  const KL = load({ lessons: true }).KL;
+  let clashes = 0;
+  Object.keys(KL.lessons).forEach((id) => {
+    const st = KL.lessons[id].steps;
+    const qs = st.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).concat(st.practice.questions, st.apply.questions);
+    (st.review.cards || []).forEach((c) => {
+      const q = qs.find((x) => x.id === c.id);
+      const hit = KL.guard.findQuestion(id, c.id);
+      if (q) { clashes++; assert.ok(hit && hit.q && hit.q.id === c.id && !hit.card, id + '/' + c.id + ' resolves to the question'); }
+      else assert.ok(hit && hit.card && hit.step === 'review', id + '/' + c.id + ' resolves to the card');
+    });
+  });
+  assert.ok(clashes > 0, 'the app still has lessons that reuse an id (m5-speed, m7-data…): keep this test meaningful');
 });

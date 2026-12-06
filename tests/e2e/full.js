@@ -10,7 +10,9 @@ const path = require('path');
 const cp = require('child_process');
 const L = require('./lib');
 const { semesterFlow } = require('./semester');
-const DRIVERS = require('../../scratchpad/sonnet-e2e/drivers.js');
+const { autoExplore } = require('./explore-auto');
+/* scripted drivers: the original set plus grades 8-9; lessons without one are walked by the generic explorer (explore-auto.js) */
+const DRIVERS = Object.assign({}, require('../../scratchpad/sonnet-e2e/drivers.js'), fs.existsSync(path.join(__dirname, 'drivers-89.js')) ? require('./drivers-89.js') : {});
 const SCRATCH = path.join(L.ROOT, 'scratchpad', 'sonnet-e2e');
 const SHOTS = path.join(L.ROOT, 'docs', 'screenshots');
 fs.mkdirSync(SCRATCH, { recursive: true });
@@ -163,8 +165,12 @@ async function playLesson(s, id, vp, opts) {
       wrong,
       explore: async (pg) => {
         const drv = DRIVERS[id];
-        if (!drv) { find('Minor', id, 'explore', vp, 'no scripted driver for this widget (tasks ticked by hand)'); }
-        else {
+        if (!drv) {
+          const r = await autoExplore(pg, lesson);
+          info.driver = 'auto'; info['auto-' + vp] = { actions: r.actions, kinds: r.kinds };
+          if (r.missing.length) find('Minor', id, 'explore', vp, 'no scripted driver; the generic explorer did not reach: ' + r.missing.join(','));
+        } else {
+          info.driver = 'script';
           try { await drv(pg, vp); } catch (e) { exploreErr = unwrap(e); find('Major', id, 'explore', vp, 'widget driver failed: ' + exploreErr); }
         }
         const missing = [];

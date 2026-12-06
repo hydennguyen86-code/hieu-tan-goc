@@ -136,7 +136,7 @@
 
   KL.registerLesson({
     id: 's3-digestion',
-    version: 1,
+    version: 2,
     minutes: 22,
     summary: q('Con nuốt miếng cơm. Miếng cơm rơi thẳng xuống bụng, hay đi một chuyến dài qua nhiều chặng?', 'You swallow a bite of rice. Does it drop straight into your tummy, or take a long trip with many stops?'),
 
@@ -230,7 +230,7 @@
             ],
             explain: q('Miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn.', 'Mouth, oesophagus, stomach, small intestine, large intestine, anus.') } },
           { type: 'figure', svg: picGlands,
-            alt: q('Vẫn hình cơ thể ấy, ống tiêu hoá vẽ mờ. Nổi rõ tuyến nước bọt cạnh miệng, gan to ở bụng trên bên phải và tuỵ nằm dưới dạ dày.', 'The same body with the tract drawn faint. Standing out: salivary glands by the mouth, the big liver in the upper right of the body, the pancreas under the stomach.'),
+            alt: q('Vẫn hình cơ thể ấy, ống tiêu hoá vẽ mờ. Nổi rõ tuyến nước bọt cạnh miệng, gan to ở bụng trên, về phía tay phải của người trong hình, và tuỵ nằm dưới dạ dày.', 'The same body with the tract drawn faint. Standing out: salivary glands by the mouth, the large liver on the person’s own upper right, the pancreas under the stomach.'),
             caption: q('Tuyến tiêu hoá nằm ngoài ống. Chúng tiết dịch giúp biến đổi thức ăn.', 'Digestive glands sit outside the tube. Their juices help change the food.') },
           { type: 'chain', title: q('Ăn để làm gì?', 'Why do we eat?'), items: [
             { svg: picUse, alt: q('Bát cơm, một mũi tên tới bạn nhỏ (nuôi cơ thể), một mũi tên tới bồn cầu (thải cặn bã).', 'A bowl of rice; one arrow goes to a child (feeds the body), one to a toilet (removes waste).'),
