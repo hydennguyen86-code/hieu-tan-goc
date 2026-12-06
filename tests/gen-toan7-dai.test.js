@@ -178,3 +178,59 @@ test('the typical mistakes are really made by the numbers (spot checks)', () => 
   for (let s = 1; s <= 60; s++) { if (get('t7-pi-workers', s).commonErrors.some((e) => e.code === 'direct')) dir++; }
   assert.ok(dir > 30, 'direct offered in ' + dir + ' of 60');
 });
+
+test('review fixes stay fixed: brackets, no shouting, realistic numbers, error messages match their values', () => {
+  const { G, mine } = setup();
+  const get = (tid, seed) => G.question(null, G.idOf(tid, seed));
+  const texts = (q) => [q.prompt, q.explain, q.wrongFeedback].concat(q.commonErrors.map((e) => e.feedback)).flatMap((t) => [t.vi, t.en]);
+  mine.forEach((t) => {
+    for (let s = 1; s <= 200; s++) {
+      const q = get(t.id, s);
+      if (!q) continue;
+      texts(q).forEach((x) => {
+        // a negative number after a multiplication or division sign is in brackets, and so is a negative first factor
+        assert.ok(!/ [·:÷] −/.test(x), t.id + ' bracket after · or ÷: ' + x);
+        assert.ok(!/(^|[\s(:=])−\d+(,\d+)? · /.test(x), t.id + ' bracket the negative first factor: ' + x);
+        // no capitals for emphasis (use **bold**); a coefficient 1 is not written
+        assert.ok(!/\p{Lu}{3,}/u.test(x.replace(/\b[A-Z]\(x\)/g, '')), t.id + ' capitals: ' + x);
+        assert.ok(!/(^|[^\d,.])1x/.test(x), t.id + ' writes 1x: ' + x);
+      });
+      assert.ok(!/ : /.test(q.prompt.en.replace(/ratio [\d : ]+/, '')), t.id + ' English division uses ÷: ' + q.prompt.en);
+    }
+  });
+  for (let s = 1; s <= 300; s++) {
+    // a class has at most 45 pupils
+    assert.ok(Number(/has (\d+) students/.exec(get('t7-pie-count', s).prompt.en)[1]) <= 45, 'pie-count class size ' + s);
+    // car speeds are realistic
+    (get('t7-pi-speed', s).prompt.en.match(/(\d+) km\/h/g) || []).forEach((v) => { const n = parseInt(v, 10); assert.ok(n >= 30 && n <= 80, 'pi-speed ' + v); });
+    // pq additive mistakes that give nonsense were removed
+    assert.ok(!get('t7-pd-fuel', s).commonErrors.some((e) => e.code === 'additive'), 'pd-fuel additive');
+    assert.ok(!get('t7-pi-workers', s).commonErrors.some((e) => e.code === 'additive'), 'pi-workers additive');
+    assert.ok(!get('t7-chk-binom', s).commonErrors.some((e) => e.code === 'constants'), 'chk-binom constants');
+    // pd-price: the "price of one" mistake is listed first and names the real unit
+    const pr = get('t7-pd-price', s);
+    assert.equal(pr.commonErrors[0].code, 'one-unit', 'pd-price order ' + s);
+    assert.ok(!/một cái/.test(texts(pr).join(' ')) || /cái bút/.test(pr.prompt.vi), 'pd-price unit ' + pr.prompt.vi);
+    // chk-mono: "not distributed" = c·m² + b, and the message names the real monomial and constant
+    const cm = get('t7-chk-mono', s), m1 = rx(/product (−?\d*x) · \(x ([+−]) (\d+)\) at x = (−?\d+)\./, cm.prompt.en);
+    const c = m1[1] === 'x' ? 1 : m1[1] === '−x' ? -1 : num(m1[1].slice(0, -1)), b = (m1[2] === '−' ? -1 : 1) * num(m1[3]), m = num(m1[4]);
+    const nd = cm.commonErrors.find((e) => e.code === 'not-distributed');
+    if (nd) {
+      assert.ok(near(nd.value, c * m * m + b), 'chk-mono value ' + s);
+      assert.ok(nd.feedback.vi.includes('Con chỉ nhân ' + m1[1] + ' với x, còn ' + G.dec(b).vi + ' giữ nguyên'), 'chk-mono message: ' + nd.feedback.vi);
+    }
+    // pb-colours "not colour w": the one-colour mistake is one of the two other colours, never the opposite event
+    const pc = get('t7-pb-colours', s), mc = rx(/has (\d+) (\w+), (\d+) (\w+) and (\d+) (\w+) balls.*picking a ball that is (not )?(\w+)/, pc.prompt.en);
+    const oc = pc.commonErrors.find((e) => e.code === 'one-colour');
+    if (mc[7] && oc) {
+      const tot = num(mc[1]) + num(mc[3]) + num(mc[5]), cnt = { [mc[2]]: num(mc[1]), [mc[4]]: num(mc[3]), [mc[6]]: num(mc[5]) };
+      const named = Object.keys(cnt).find((k) => k !== mc[8] && oc.feedback.en.includes('counted the ' + k + ' balls'));
+      assert.ok(named, 'pb-colours one-colour names another colour: ' + oc.feedback.en);
+      assert.ok(near(oc.value, cnt[named] / tot), 'pb-colours one-colour value ' + s);
+    }
+  }
+  // the first typical mistake of every prob-value question can be typed (the e2e path types it)
+  ['t7-pb-balls', 't7-pb-cards', 't7-pb-colours'].forEach((tid) => {
+    for (let s = 1; s <= 200; s++) { const e = get(tid, s).commonErrors[0]; assert.ok(e && e.value >= 0 && decimals(e.value) <= 3, tid + ' first error ' + s); }
+  });
+});

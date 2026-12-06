@@ -10,7 +10,7 @@
  *   real-sqrt(m7-real)            t7-sqrt-int, t7-sqrt-dec, t7-sqrt-sum                        căn bậc hai số học
  *   real-round(m7-real)           t7-round-dec, t7-round-int, t7-round-div                     làm tròn đến hàng chỉ định
  *   real-sets(m7-real)            t7-abs-basic, t7-abs-sum, t7-abs-diff                        giá trị tuyệt đối
- * Luỹ thừa viết bằng chữ số mũ (2⁴) như bài m7-powers; nhân dùng × (số hữu tỉ) hoặc · (luỹ thừa, thứ tự phép tính), chia dùng dấu hai chấm.
+ * Luỹ thừa viết bằng chữ số mũ (2⁴) như bài m7-powers; nhân dùng × (số hữu tỉ) hoặc · (luỹ thừa, thứ tự phép tính), chia dùng dấu hai chấm (tiếng Anh ÷).
  * Mọi đáp số tự tính bằng JS, thập phân hữu hạn không quá 3 chữ số sau dấu phẩy. tests/gen-toan7-so.test.js kiểm từng mẫu trên 600 seed.
  */
 (function (root) {
@@ -38,6 +38,9 @@
   function sameSide(sa, sb) { return sa * sb > 0; }
   function tries(fn) { for (var i = 0; i < 60; i++) { var o = fn(); if (o) return o; } return null; }
   function pair(list, r) { return r.pick(list); }
+  function dv(L) { return L === 'en' ? ' ÷ ' : ' : '; }   // division sign: vi ":" as in the textbook, en "÷"
+  /** a numerator 1..b−1 that makes a/b a fraction in lowest terms */
+  function coprime(r, b) { var list = []; for (var i = 1; i < b; i++) if (gcd(i, b) === 1) list.push(i); return r.pick(list); }
 
   /** "Tính X." with three wordings, so a child does not meet the same sentence every time. extra: { vi, en } added after the question. */
   function ask(r, ex, extra) {
@@ -68,8 +71,8 @@
       return {
         prompt: ask(r, ex), answer: ans, tolerance: tol(ans),
         errors: [
-          { code: 'sign', value: rd(-ans), feedback: bi(function (L) { return L === 'vi' ? 'Con trừ đúng độ lớn nhưng đặt sai dấu. Dấu của tổng là dấu của số có giá trị tuyệt đối lớn hơn, ở đây là ' + p(big, L) + '.' : 'Your size is right but the sign is wrong. The sign of the sum is the sign of the number with the larger absolute value, here ' + p(big, L) + '.'; }) },
-          { code: 'add-abs', value: rd((first < 0 ? -1 : 1) * (a + b)), feedback: bi(function (L) { return L === 'vi' ? 'Con cộng hai giá trị tuyệt đối. Hai số khác dấu thì phải lấy hiệu: ' + n(bigAbs, L) + ' − ' + n(smallAbs, L) + '.' : 'You added the absolute values. Numbers with different signs need a difference: ' + n(bigAbs, L) + ' − ' + n(smallAbs, L) + '.'; }) }
+          { code: 'sign', value: rd(-ans), feedback: bi(function (L) { return L === 'vi' ? 'Con trừ đúng độ lớn nhưng đặt sai dấu. Dấu của tổng là dấu của số có giá trị tuyệt đối lớn hơn, ở đây là ' + p(big, L) + '.' : 'The size is right but the sign is wrong. The sign of the sum is the sign of the number with the larger absolute value, here ' + p(big, L) + '.'; }) },
+          { code: 'add-abs', value: rd((big < 0 ? -1 : 1) * (a + b)), feedback: bi(function (L) { return L === 'vi' ? 'Con cộng hai giá trị tuyệt đối. Hai số khác dấu thì phải lấy hiệu: ' + n(bigAbs, L) + ' − ' + n(smallAbs, L) + '.' : 'You added the absolute values. Numbers with different signs need a difference: ' + n(bigAbs, L) + ' − ' + n(smallAbs, L) + '.'; }) }
         ],
         wrongFeedback: q('Hai số khác dấu: lấy hiệu hai giá trị tuyệt đối, dấu theo số có giá trị tuyệt đối lớn hơn.', 'Different signs: subtract the absolute values and keep the sign of the larger one.'),
         explain: bi(function (L) { return L === 'vi' ? 'Hai số khác dấu nên lấy hiệu hai giá trị tuyệt đối: ' + n(bigAbs, L) + ' − ' + n(smallAbs, L) + ' = ' + n(rd(bigAbs - smallAbs), L) + ', mang dấu của ' + p(big, L) + '. Vậy ' + ex(L) + ' = ' + n(ans, L) + '.' : 'Different signs, so subtract the absolute values: ' + n(bigAbs, L) + ' − ' + n(smallAbs, L) + ' = ' + n(rd(bigAbs - smallAbs), L) + ', with the sign of ' + p(big, L) + '. So ' + ex(L) + ' = ' + n(ans, L) + '.'; })
@@ -96,10 +99,15 @@
 
   G.define({ id: 't7-rsign-mul', lesson: RAT, skill: 'r-sign', level: 2, num: 'real',
     make: function (r) {
-      var sa = sgn(r), sb = sgn(r), a = r.int(2, 40) / 10, b = r.int(2, 25) / 10;
+      var sa = sgn(r), sb = sgn(r), ai = r.int(2, 40), bi_ = r.int(2, 25);
+      if (ai === 10) ai = 12;   // no factor ±1: too easy
+      if (bi_ === 10) bi_ = 15;
+      var a = ai / 10, b = bi_ / 10;
       var A = sa * a, B = sb * b, ab = rd(a * b), ans = rd(A * B), same = sameSide(sa, sb);
       var ex = function (L) { return p(A, L) + ' × ' + p(B, L); };
-      var errors = [{ code: 'point', value: rd(ans * 10), feedback: q('Hai thừa số đều có 1 chữ số sau dấu phẩy nên tích có 2 chữ số sau dấu phẩy. Con đặt dấu phẩy sai chỗ.', 'Both factors have 1 decimal digit, so the product has 2. You put the decimal point in the wrong place.') }];
+      var errors = [];
+      // the misplaced point only makes sense when both factors really have a decimal digit
+      if (ai % 10 !== 0 && bi_ % 10 !== 0) errors.push({ code: 'point', value: rd(ans * 10), feedback: q('Hai thừa số đều có 1 chữ số sau dấu phẩy nên tích có 2 chữ số sau dấu phẩy. Con đặt dấu phẩy sai chỗ.', 'Both factors have 1 decimal digit, so the product has 2. You put the decimal point in the wrong place.') });
       errors.push({ code: 'sign', value: rd(-ans), feedback: same ? q('Hai số cùng dấu thì tích dương. Con đã cho tích âm.', 'Two numbers with the same sign give a positive product. You made it negative.') : q('Hai số khác dấu thì tích âm. Con đã cho tích dương.', 'Two numbers with different signs give a negative product. You made it positive.') });
       return {
         prompt: ask(r, ex), answer: ans, tolerance: tol(ans), errors: errors,
@@ -112,7 +120,7 @@
     make: function (r) {
       var d = r.pick([0.2, 0.4, 0.5, 1.5, 2.5]), Q = r.int(2, 40) / 10, sa = sgn(r), sb = sgn(r);
       var D = rd(Q * d), A = sa * D, B = sb * d, ans = rd(sa * sb * Q), same = sameSide(sa, sb);
-      var ex = function (L) { return p(A, L) + ' : ' + p(B, L); };
+      var ex = function (L) { return p(A, L) + dv(L) + p(B, L); };
       return {
         prompt: ask(r, ex), answer: ans, tolerance: tol(ans),
         errors: [
@@ -120,7 +128,7 @@
           { code: 'point', value: rd(ans / 10), feedback: q('Con dịch dấu phẩy sai. Nhân cả số bị chia và số chia với 10 (hoặc 100) để số chia thành số nguyên rồi mới chia.', 'You moved the decimal point wrongly. Multiply both numbers by 10 (or 100) so the divisor is whole, then divide.') }
         ],
         wrongFeedback: q('Xét dấu trước, rồi chia hai giá trị tuyệt đối.', 'Sign first, then divide the absolute values.'),
-        explain: bi(function (L) { return L === 'vi' ? 'Hai số ' + (same ? 'cùng dấu nên thương dương' : 'khác dấu nên thương âm') + '. Độ lớn: ' + n(D, L) + ' : ' + n(d, L) + ' = ' + n(Q, L) + '. Vậy ' + ex(L) + ' = ' + n(ans, L) + '.' : 'The signs are ' + (same ? 'the same, so the quotient is positive' : 'different, so the quotient is negative') + '. Size: ' + n(D, L) + ' : ' + n(d, L) + ' = ' + n(Q, L) + '. So ' + ex(L) + ' = ' + n(ans, L) + '.'; })
+        explain: bi(function (L) { return L === 'vi' ? 'Hai số ' + (same ? 'cùng dấu nên thương dương' : 'khác dấu nên thương âm') + '. Độ lớn: ' + n(D, L) + dv(L) + n(d, L) + ' = ' + n(Q, L) + '. Vậy ' + ex(L) + ' = ' + n(ans, L) + '.' : 'The signs are ' + (same ? 'the same, so the quotient is positive' : 'different, so the quotient is negative') + '. Size: ' + n(D, L) + dv(L) + n(d, L) + ' = ' + n(Q, L) + '. So ' + ex(L) + ' = ' + n(ans, L) + '.'; })
       };
     } });
 
@@ -130,7 +138,7 @@
   var DEN = [2, 4, 5, 8, 10];
   G.define({ id: 't7-rfrac-add', lesson: RAT, skill: 'r-frac', level: 1, num: 'real',
     make: function (r) {
-      var b = r.pick(DEN), d = r.pick(DEN.filter(function (x) { return x !== b; })), a = r.int(1, b - 1), c = r.int(1, d - 1);
+      var b = r.pick(DEN), d = r.pick(DEN.filter(function (x) { return x !== b; })), a = coprime(r, b), c = coprime(r, d);
       var ans = rd(a / b + c / d), L0 = lcm(b, d), na = a * (L0 / b), nb = c * (L0 / d);
       var ex = function () { return a + '/' + b + ' + ' + c + '/' + d; };
       return {
@@ -147,7 +155,7 @@
   G.define({ id: 't7-rfrac-sub', lesson: RAT, skill: 'r-frac', level: 2, num: 'real',
     make: function (r) { return tries(function () { return makeSub(r); }); } });
   function makeSub(r) {
-      var b = r.pick(DEN), d = r.pick(DEN.filter(function (x) { return x !== b; })), a = r.int(1, b - 1), c = r.int(1, d - 1);
+      var b = r.pick(DEN), d = r.pick(DEN.filter(function (x) { return x !== b; })), a = coprime(r, b), c = coprime(r, d);
       var sa = sgn(r), sb = sgn(r), plus = r.next() < 0.5;
       if (sa > 0 && sb > 0 && plus) sa = -1;
       var L0 = lcm(b, d), na = sa * a * (L0 / b), nb = sb * c * (L0 / d), N = plus ? na + nb : na - nb;
@@ -171,7 +179,7 @@
     make: function (r) {
       return tries(function () {
         var b = r.pick(DEN2), d = r.pick(DEN2), a = r.int(1, 9), c = r.int(1, 9), sa = sgn(r), sb = sgn(r);
-        if (a % b === 0 || c % d === 0) return null;
+        if (gcd(a, b) !== 1 || gcd(c, d) !== 1) return null;   // fractions in lowest terms (and not whole numbers)
         var N = sa * sb * a * c, M = b * d, ans = rd(N / M);
         if (decs(ans) < 0) return null;
         var ex = function () { return fz(sa, a, b, true) + ' × ' + fz(sb, c, d, true); };
@@ -191,10 +199,11 @@
     make: function (r) {
       return tries(function () {
         var b = r.pick(DEN2), d = r.pick(DEN2), a = r.int(1, 9), c = r.int(1, 9), sa = sgn(r), sb = sgn(r);
-        if (a % b === 0 || c % d === 0) return null;
+        if (gcd(a, b) !== 1 || gcd(c, d) !== 1) return null;   // fractions in lowest terms (and not whole numbers)
         var N = sa * sb * a * d, M = b * c, ans = rd(N / M);
         if (decs(ans) < 0) return null;
-        var ex = function () { return fz(sa, a, b, true) + ' : ' + fz(sb, c, d, true); };
+        var ex = function (L) { return fz(sa, a, b, true) + dv(L) + fz(sb, c, d, true); };
+        var by = fz(sb, c, d), inv = c === 1 ? (sb < 0 ? '(−' + d + ')' : String(d)) : fz(sb, d, c);   // keep the sign of the divisor
         return {
           prompt: ask(r, ex, DEC), answer: ans, tolerance: tol(ans),
           errors: [
@@ -202,7 +211,7 @@
             { code: 'flip-first', value: rd(sa * sb * (b * c) / (a * d)), feedback: q('Con đảo nhầm phân số thứ nhất. Chỉ đảo phân số đứng sau dấu chia.', 'You flipped the first fraction. Flip only the fraction after the division sign.') }
           ],
           wrongFeedback: q('Đổi phép chia thành phép nhân với số nghịch đảo của phân số thứ hai, rồi xét dấu.', 'Turn the division into a multiplication by the inverse of the second fraction, then check the sign.'),
-          explain: bi(function (L) { return L === 'vi' ? 'Chia cho ' + c + '/' + d + ' là nhân với ' + d + '/' + c + ': ' + zs(N) + '/' + M + ' = ' + n(ans, L) + '.' : 'Dividing by ' + c + '/' + d + ' is multiplying by ' + d + '/' + c + ': ' + zs(N) + '/' + M + ' = ' + n(ans, L) + '.'; })
+          explain: bi(function (L) { return L === 'vi' ? 'Chia cho ' + by + ' là nhân với ' + inv + ': ' + zs(N) + '/' + M + ' = ' + n(ans, L) + '.' : 'Dividing by ' + by + ' is multiplying by ' + inv + ': ' + zs(N) + '/' + M + ' = ' + n(ans, L) + '.'; })
         };
       });
     } });
@@ -280,7 +289,7 @@
       return {
         prompt: findN(B(b) + sup(m) + ' · ' + B(b) + sup(k) + ' = ' + B(b) + SUP_N), answer: ans,
         errors: [
-          { code: 'multiply-exp', value: m * k, feedback: q('Con nhân hai số mũ. Nhân hai luỹ thừa cùng cơ số thì giữ cơ số và CỘNG số mũ.', 'You multiplied the exponents. Multiplying powers of one base keeps the base and ADDS the exponents.') },
+          { code: 'multiply-exp', value: m * k, feedback: q('Con nhân hai số mũ. Nhân hai luỹ thừa cùng cơ số thì giữ cơ số và **cộng** số mũ.', 'You multiplied the exponents. Multiplying powers of one base keeps the base and **adds** the exponents.') },
           { code: 'subtract-exp', value: m - k, feedback: q('Con trừ hai số mũ, đó là quy tắc của phép chia. Nhân thì cộng số mũ.', 'You subtracted the exponents, which is the rule for division. Multiplication adds them.') }
         ],
         wrongFeedback: q('Cùng cơ số, nhân hai luỹ thừa: giữ cơ số, cộng hai số mũ.', 'Same base, multiplying: keep the base, add the exponents.'),
@@ -291,11 +300,11 @@
   G.define({ id: 't7-powrules-div', lesson: POW, skill: 'pow-rules', level: 2, num: 'real',
     make: function (r) {
       var b = r.pick(BASES_ALL), m = r.int(3, 12), k = r.int(2, m - 1), ans = m - k, errs = [];
-      errs.push({ code: 'add-exp', value: m + k, feedback: q('Con cộng hai số mũ. Chia hai luỹ thừa cùng cơ số thì giữ cơ số và TRỪ số mũ.', 'You added the exponents. Dividing powers of one base keeps the base and SUBTRACTS the exponents.') });
-      errs.push({ code: 'divide-exp', value: rd(m / k), feedback: q('Con chia số mũ cho số mũ. Phải lấy số mũ ở số bị chia TRỪ đi số mũ ở số chia.', 'You divided the exponents. Take the exponent of the dividend MINUS the exponent of the divisor.') });
+      errs.push({ code: 'add-exp', value: m + k, feedback: q('Con cộng hai số mũ. Chia hai luỹ thừa cùng cơ số thì giữ cơ số và **trừ** số mũ.', 'You added the exponents. Dividing powers of one base keeps the base and **subtracts** the exponents.') });
+      if (m % k === 0) errs.push({ code: 'divide-exp', value: rd(m / k), feedback: q('Con chia số mũ cho số mũ. Phải lấy số mũ ở số bị chia **trừ** đi số mũ ở số chia.', 'You divided the exponents. Take the exponent of the dividend **minus** the exponent of the divisor.') });
       return {
-        prompt: findN(B(b) + sup(m) + ' : ' + B(b) + sup(k) + ' = ' + B(b) + SUP_N), answer: ans, errors: errs,
-        wrongFeedback: q('Cùng cơ số, chia hai luỹ thừa: giữ cơ số, lấy số mũ trên trừ số mũ dưới.', 'Same base, dividing: keep the base, subtract the bottom exponent from the top one.'),
+        prompt: bi(function (L) { return (L === 'vi' ? 'Tìm n biết ' : 'Find n such that ') + B(b) + sup(m) + dv(L) + B(b) + sup(k) + ' = ' + B(b) + SUP_N + '.'; }), answer: ans, errors: errs,
+        wrongFeedback: q('Cùng cơ số, chia hai luỹ thừa: giữ cơ số, lấy số mũ của số bị chia trừ số mũ của số chia.', 'Same base, dividing: keep the base, subtract the exponent of the divisor from the exponent of the dividend.'),
         explain: q('Giữ cơ số, trừ số mũ: ' + m + ' − ' + k + ' = ' + ans + '. Vậy n = ' + ans + '.', 'Keep the base, subtract the exponents: ' + m + ' − ' + k + ' = ' + ans + '. So n = ' + ans + '.')
       };
     } });
@@ -308,7 +317,7 @@
       return {
         prompt: findN('(' + b + sup(m) + ')' + sup(k) + ' = ' + b + SUP_N), answer: ans,
         errors: [
-          { code: 'add-exp', value: m + k, feedback: q('Con cộng hai số mũ. Luỹ thừa của luỹ thừa thì giữ cơ số và NHÂN hai số mũ.', 'You added the exponents. A power of a power keeps the base and MULTIPLIES the exponents.') },
+          { code: 'add-exp', value: m + k, feedback: q('Con cộng hai số mũ. Luỹ thừa của luỹ thừa thì giữ cơ số và **nhân** hai số mũ.', 'You added the exponents. A power of a power keeps the base and **multiplies** the exponents.') },
           { code: 'power-exp', value: Math.pow(m, k), feedback: q('Con nâng số mũ lên luỹ thừa. Chỉ cần nhân hai số mũ với nhau.', 'You raised one exponent to the other. Just multiply the two exponents.') }
         ],
         wrongFeedback: q('Luỹ thừa của luỹ thừa: giữ cơ số, nhân hai số mũ.', 'Power of a power: keep the base, multiply the exponents.'),
@@ -325,7 +334,7 @@
         return {
           prompt: findN('(' + b + sup(m) + ')' + sup(k) + ' · ' + b + sup(j) + ' = ' + b + SUP_N), answer: ans,
           errors: [
-            { code: 'add-all', value: m + k + j, feedback: q('Con cộng cả ba số mũ. Luỹ thừa của luỹ thừa phải NHÂN số mũ trước, rồi mới cộng với số mũ còn lại.', 'You added all three exponents. A power of a power MULTIPLIES first, then you add the other exponent.') },
+            { code: 'add-all', value: m + k + j, feedback: q('Con cộng cả ba số mũ. Luỹ thừa của luỹ thừa phải **nhân** số mũ trước, rồi mới cộng với số mũ còn lại.', 'You added all three exponents. A power of a power **multiplies** first, then you add the other exponent.') },
             { code: 'multiply-all', value: m * k * j, feedback: q('Con nhân cả ba số mũ. Chỉ nhân hai số mũ của luỹ thừa của luỹ thừa; còn nhân hai luỹ thừa thì cộng số mũ.', 'You multiplied all three exponents. Multiply only inside the power of a power; multiplying two powers adds exponents.') }
           ],
           wrongFeedback: q('Làm từng bước: luỹ thừa của luỹ thừa thì nhân số mũ; nhân luỹ thừa cùng cơ số thì cộng số mũ.', 'Step by step: a power of a power multiplies exponents; multiplying powers of one base adds them.'),
@@ -335,10 +344,10 @@
       j = r.int(2, Math.min(9, mk - 1));
       var ans2 = mk - j;
       return {
-        prompt: findN('(' + b + sup(m) + ')' + sup(k) + ' : ' + b + sup(j) + ' = ' + b + SUP_N), answer: ans2,
+        prompt: bi(function (L) { return (L === 'vi' ? 'Tìm n biết ' : 'Find n such that ') + '(' + b + sup(m) + ')' + sup(k) + dv(L) + b + sup(j) + ' = ' + b + SUP_N + '.'; }), answer: ans2,
         errors: [
-          { code: 'add-instead', value: mk + j, feedback: q('Con cộng số mũ. Phép chia hai luỹ thừa cùng cơ số thì TRỪ số mũ.', 'You added the exponents. Dividing powers of one base SUBTRACTS the exponents.') },
-          { code: 'add-all-sub', value: m + k - j, feedback: q('Con cộng hai số mũ trong ngoặc. Luỹ thừa của luỹ thừa phải NHÂN số mũ trước, rồi mới trừ.', 'You added the two exponents in the bracket. A power of a power MULTIPLIES first, then you subtract.') }
+          { code: 'add-instead', value: mk + j, feedback: q('Con cộng số mũ. Phép chia hai luỹ thừa cùng cơ số thì **trừ** số mũ.', 'You added the exponents. Dividing powers of one base **subtracts** the exponents.') },
+          { code: 'add-all-sub', value: m + k - j, feedback: q('Con cộng hai số mũ trong ngoặc. Luỹ thừa của luỹ thừa phải **nhân** số mũ trước, rồi mới trừ.', 'You added the two exponents in the bracket. A power of a power **multiplies** first, then you subtract.') }
         ],
         wrongFeedback: q('Làm từng bước: luỹ thừa của luỹ thừa thì nhân số mũ; chia luỹ thừa cùng cơ số thì trừ số mũ.', 'Step by step: a power of a power multiplies exponents; dividing powers of one base subtracts them.'),
         explain: q('(' + b + sup(m) + ')' + sup(k) + ' = ' + b + sup(mk) + ' (nhân số mũ: ' + m + ' · ' + k + ' = ' + mk + '). Rồi chia cho ' + b + sup(j) + ': trừ số mũ ' + mk + ' − ' + j + ' = ' + ans2 + '. Vậy n = ' + ans2 + '.', '(' + b + sup(m) + ')' + sup(k) + ' = ' + b + sup(mk) + ' (multiply exponents: ' + m + ' · ' + k + ' = ' + mk + '). Then divide by ' + b + sup(j) + ': subtract ' + mk + ' − ' + j + ' = ' + ans2 + '. So n = ' + ans2 + '.')
@@ -411,7 +420,7 @@
    * ===================================================================================================== */
   G.define({ id: 't7-otorder-1', lesson: ORD, skill: 'ot-order', level: 1, num: 'real',
     make: function (r) {
-      var a = r.int(5, 200) / 10, bm = r.int(2, 6), c = r.int(2, 30) / 10, plus = r.next() < 0.5, neg = r.next() < 0.3;
+      var a = r.int(5, 200) / 10, bm = r.int(2, 6), ci = r.int(2, 30), c = (ci === 10 ? 12 : ci) / 10, plus = r.next() < 0.5, neg = r.next() < 0.3;   // never · 1
       var C = neg ? -c : c, P = rd(bm * C), ans = rd(plus ? a + P : a - P);
       if (ans === 0) return null;
       var ex = function (L) { return n(a, L) + (plus ? ' + ' : ' − ') + bm + ' · ' + p(C, L); };
@@ -449,15 +458,15 @@
       if (!plus && x === y) return null;
       var S = rd(plus ? x + y : x - y), N2 = np * np, M = rd(m * S), ans = rd(M / N2);
       if (ans === 0 || decs(ans) < 0) return null;
-      var ex = function (L) { return m + ' · (' + n(x, L) + (plus ? ' + ' : ' − ') + n(y, L) + ') : ' + np + sup(2); };
+      var ex = function (L) { return m + ' · (' + n(x, L) + (plus ? ' + ' : ' − ') + n(y, L) + ')' + dv(L) + np + sup(2); };
       return {
         prompt: ask(r, ex), answer: ans, tolerance: tol(ans),
         errors: [
           { code: 'no-square', value: rd(M / np), feedback: q('Con chia cho ' + np + ' mà quên bình phương: ' + np + sup(2) + ' = ' + N2 + '. Luỹ thừa phải tính trước.', 'You divided by ' + np + ' and forgot the square: ' + np + sup(2) + ' = ' + N2 + '. The power comes first.') },
-          { code: 'skip-bracket', value: rd(m * x + (plus ? y : -y) / N2), feedback: q('Con nhân ' + m + ' với số đầu tiên rồi mới cộng, trừ số còn lại. Phải tính trong ngoặc trước.', 'You multiplied ' + m + ' by the first number only. The bracket must be done first.') }
+          { code: 'skip-bracket', value: rd(m * x + (plus ? y : -y) / N2), feedback: bi(function (L) { return L === 'vi' ? 'Con bỏ qua dấu ngoặc nên chỉ nhân ' + m + ' với ' + n(x, L) + ' và chỉ chia ' + n(y, L) + ' cho ' + N2 + '. Phải tính trong ngoặc trước.' : 'You ignored the bracket, so you multiplied only ' + n(x, L) + ' by ' + m + ' and divided only ' + n(y, L) + ' by ' + N2 + '. Do the bracket first.'; }) }
         ],
         wrongFeedback: q('Thứ tự: ngoặc, luỹ thừa, rồi nhân chia từ trái sang phải.', 'Order: brackets, powers, then multiply and divide from left to right.'),
-        explain: bi(function (L) { return L === 'vi' ? 'Trong ngoặc: ' + n(x, L) + (plus ? ' + ' : ' − ') + n(y, L) + ' = ' + n(S, L) + '. Luỹ thừa: ' + np + sup(2) + ' = ' + N2 + '. Nhân, chia từ trái sang: ' + m + ' · ' + n(S, L) + ' = ' + n(M, L) + ', rồi ' + n(M, L) + ' : ' + N2 + ' = ' + n(ans, L) + '.' : 'In the bracket: ' + n(x, L) + (plus ? ' + ' : ' − ') + n(y, L) + ' = ' + n(S, L) + '. Power: ' + np + sup(2) + ' = ' + N2 + '. Multiply and divide left to right: ' + m + ' · ' + n(S, L) + ' = ' + n(M, L) + ', then ' + n(M, L) + ' : ' + N2 + ' = ' + n(ans, L) + '.'; })
+        explain: bi(function (L) { return L === 'vi' ? 'Trong ngoặc: ' + n(x, L) + (plus ? ' + ' : ' − ') + n(y, L) + ' = ' + n(S, L) + '. Luỹ thừa: ' + np + sup(2) + ' = ' + N2 + '. Nhân, chia từ trái sang: ' + m + ' · ' + p(S, L) + ' = ' + n(M, L) + ', rồi ' + n(M, L) + dv(L) + N2 + ' = ' + n(ans, L) + '.' : 'In the bracket: ' + n(x, L) + (plus ? ' + ' : ' − ') + n(y, L) + ' = ' + n(S, L) + '. Power: ' + np + sup(2) + ' = ' + N2 + '. Multiply and divide left to right: ' + m + ' · ' + p(S, L) + ' = ' + n(M, L) + ', then ' + n(M, L) + dv(L) + N2 + ' = ' + n(ans, L) + '.'; })
       };
     } });
 
@@ -498,7 +507,7 @@
           { code: 'skip-divide', value: c2, feedback: bi(function (L) { return L === 'vi' ? 'Con mới được ' + a + 'x = ' + n(c2, L) + ', chưa chia hai vế cho ' + a + '.' : 'You only reached ' + a + 'x = ' + n(c2, L) + '. Now divide both sides by ' + a + '.'; }) }
         ],
         wrongFeedback: q('Chuyển số hạng tự do sang vế phải (đổi dấu), rồi chia hai vế cho hệ số của x.', 'Move the constant to the right side (flip its sign), then divide both sides by the coefficient of x.'),
-        explain: bi(function (L) { return L === 'vi' ? 'Chuyển ' + (s > 0 ? '+' : '−') + n(b, L) + ' sang vế phải và đổi dấu: ' + a + 'x = ' + n(c, L) + (s > 0 ? ' − ' : ' + ') + n(b, L) + ' = ' + n(c2, L) + '. Chia hai vế cho ' + a + ': x = ' + n(c2, L) + ' : ' + a + ' = ' + n(x0, L) + '.' : 'Move ' + (s > 0 ? '+' : '−') + n(b, L) + ' to the right side and flip the sign: ' + a + 'x = ' + n(c, L) + (s > 0 ? ' − ' : ' + ') + n(b, L) + ' = ' + n(c2, L) + '. Divide both sides by ' + a + ': x = ' + n(c2, L) + ' : ' + a + ' = ' + n(x0, L) + '.'; })
+        explain: bi(function (L) { return L === 'vi' ? 'Chuyển ' + (s > 0 ? '+' : '−') + n(b, L) + ' sang vế phải và đổi dấu: ' + a + 'x = ' + n(c, L) + (s > 0 ? ' − ' : ' + ') + n(b, L) + ' = ' + n(c2, L) + '. Chia hai vế cho ' + a + ': x = ' + n(c2, L) + ' : ' + a + ' = ' + n(x0, L) + '.' : 'Move ' + (s > 0 ? '+' : '−') + n(b, L) + ' to the right side and flip the sign: ' + a + 'x = ' + n(c, L) + (s > 0 ? ' − ' : ' + ') + n(b, L) + ' = ' + n(c2, L) + '. Divide both sides by ' + a + ': x = ' + n(c2, L) + ' ÷ ' + a + ' = ' + n(x0, L) + '.'; })
       };
     } });
 
@@ -530,7 +539,7 @@
         prompt: ask(r, ex), answer: k,
         errors: [
           { code: 'half', value: sq / 2, feedback: q('Con chia ' + sq + ' cho 2. Căn bậc hai không phải là một nửa: cần số không âm mà bình phương ra ' + sq + '.', 'You halved ' + sq + '. A square root is not half: find the non-negative number whose square is ' + sq + '.') },
-          { code: 'negative', value: -k, feedback: q('Con lấy số âm. Căn bậc hai SỐ HỌC chỉ lấy số không âm, nên ' + ex() + ' = ' + k + '.', 'You gave the negative root. The ARITHMETIC square root is the non-negative one, so ' + ex() + ' = ' + k + '.') }
+          { code: 'negative', value: -k, feedback: q('Con lấy số âm. Căn bậc hai **số học** chỉ lấy số không âm, nên ' + ex() + ' = ' + k + '.', 'You gave the negative root. The **arithmetic** square root is the non-negative one, so ' + ex() + ' = ' + k + '.') }
         ],
         wrongFeedback: q('Tìm số không âm mà bình phương lên được số trong dấu căn.', 'Find the non-negative number whose square is the number under the root.'),
         explain: q('Vì ' + k + ' ≥ 0 và ' + k + sup(2) + ' = ' + sq + ' nên ' + ex() + ' = ' + k + '.', 'Since ' + k + ' ≥ 0 and ' + k + sup(2) + ' = ' + sq + ', ' + ex() + ' = ' + k + '.')
@@ -563,7 +572,6 @@
       return {
         prompt: ask(r, ex), answer: ans, tolerance: tol(ans),
         errors: [
-          { code: 'merge', value: rd(Math.round(Math.sqrt(plus ? sq + dv : sq - dv) * 1000) / 1000), feedback: q('Con gộp hai số dưới một dấu căn. Căn của một tổng hay hiệu không bằng tổng hay hiệu các căn. Tính từng căn riêng rồi mới cộng, trừ.', 'You merged both numbers under one root. The root of a sum or difference is not the sum or difference of roots. Take each root first.') },
           { code: 'half', value: rd(plus ? k + dv / 2 : k - dv / 2), feedback: q('Con lấy một nửa số thập phân dưới dấu căn. Hãy tìm số mà bình phương lên được ' + n(dv, 'vi') + '.', 'You halved the decimal under the root. Find the number whose square is ' + n(dv, 'en') + '.') }
         ],
         wrongFeedback: q('Tính riêng từng căn bậc hai số học, rồi cộng hoặc trừ kết quả.', 'Work out each arithmetic square root on its own, then add or subtract.'),
@@ -577,19 +585,21 @@
   var PLACE_DEC = [
     { vi: 'hàng phần mười', en: 'the nearest tenth', short: { vi: 'phần mười', en: 'tenths' } },
     { vi: 'hàng phần trăm', en: 'the nearest hundredth', short: { vi: 'phần trăm', en: 'hundredths' } },
-    { vi: 'hàng phần nghìn', en: 'the nearest thousandth', short: { vi: 'phần nghìn', en: 'thousandths' } }
+    { vi: 'hàng phần nghìn', en: 'the nearest thousandth', short: { vi: 'phần nghìn', en: 'thousandths' } },
+    { vi: 'hàng phần chục nghìn', en: 'the nearest ten-thousandth', short: { vi: 'phần chục nghìn', en: 'ten-thousandths' } }   // only as a wrong place
   ];
   var PLACE_INT = [
     { vi: 'hàng đơn vị', en: 'the nearest whole number', short: { vi: 'hàng đơn vị', en: 'ones' } },
     { vi: 'hàng chục', en: 'the nearest ten', short: { vi: 'hàng chục', en: 'tens' } },
     { vi: 'hàng trăm', en: 'the nearest hundred', short: { vi: 'hàng trăm', en: 'hundreds' } }
   ];
-  /** errors common to every rounding question: only cutting off (next digit >= 5) or rounding up (next digit < 5), and a wrong place */
-  function roundErrors(nd, trunc, ans, unit, wrongPlace, place) {
+  /** errors common to every rounding question: only cutting off (next digit >= 5) or rounding up (next digit < 5), and rounding to a
+   *  neighbouring place `wrong` (value wrongPlace) */
+  function roundErrors(nd, trunc, ans, unit, wrongPlace, place, wrong) {
     var errs = [];
     if (nd >= 5) errs.push({ code: 'truncate', value: trunc, feedback: bi(function (L) { return L === 'vi' ? 'Con chỉ cắt bỏ các chữ số phía sau. Chữ số ngay sau ' + place.short.vi + ' là ' + nd + ' (≥ 5) nên phải tăng chữ số cuối thêm 1.' : 'You only cut the digits off. The digit right after the ' + place.short.en + ' place is ' + nd + ' (5 or more), so the last digit goes up by 1.'; }) });
     else errs.push({ code: 'round-up', value: rd(ans + unit), feedback: bi(function (L) { return L === 'vi' ? 'Con làm tròn lên. Nhưng chữ số ngay sau ' + place.short.vi + ' là ' + nd + ' (< 5) nên chữ số cuối giữ nguyên.' : 'You rounded up. But the digit right after the ' + place.short.en + ' place is ' + nd + ' (less than 5), so the last digit stays.'; }) });
-    errs.push({ code: 'wrong-place', value: wrongPlace, feedback: q('Con làm tròn sai hàng. Đọc kỹ đề: làm tròn đến ' + place.vi + '.', 'You rounded to the wrong place. Read the question again: round to ' + place.en + '.') });
+    errs.push({ code: 'wrong-place', value: wrongPlace, feedback: q('Con làm tròn đến ' + wrong.vi + '. Đọc kỹ đề: phải làm tròn đến ' + place.vi + '.', 'You rounded to ' + wrong.en + '. Read the question again: round to ' + place.en + '.') });
     return errs;
   }
   G.define({ id: 't7-round-dec', lesson: REAL, skill: 'real-round', level: 1, num: 'real',
@@ -603,7 +613,7 @@
       return {
         prompt: bi(function (L) { return L === 'vi' ? 'Làm tròn ' + n(x, L) + ' đến ' + place.vi + '.' : 'Round ' + n(x, L) + ' to ' + place.en + '.'; }),
         answer: ans, tolerance: tol(ans),
-        errors: roundErrors(nd, rd(T / 10000), ans, unitI / 10000, rd(W / 10000), place),
+        errors: roundErrors(nd, rd(T / 10000), ans, unitI / 10000, rd(W / 10000), place, PLACE_DEC[pl > 1 ? pl - 2 : 1]),
         wrongFeedback: q('Giữ đúng số chữ số sau dấu phẩy. Nhìn chữ số ngay sau hàng làm tròn: từ 5 trở lên thì tăng 1, nhỏ hơn 5 thì giữ nguyên.', 'Keep the right number of decimal digits. Look at the digit right after the rounding place: 5 or more goes up, less than 5 stays.'),
         explain: bi(function (L) { return L === 'vi' ? 'Giữ ' + pl + ' chữ số sau dấu phẩy. Chữ số ngay sau là ' + nd + (nd >= 5 ? ' (≥ 5) nên tăng chữ số cuối thêm 1' : ' (< 5) nên giữ nguyên chữ số cuối') + '. Vậy ' + n(x, L) + ' ≈ ' + n(ans, L) + '.' : 'Keep ' + pl + ' decimal digit' + (pl > 1 ? 's' : '') + '. The next digit is ' + nd + (nd >= 5 ? ' (5 or more), so the last digit goes up by 1' : ' (less than 5), so the last digit stays') + '. So ' + n(x, L) + ' ≈ ' + n(ans, L) + '.'; })
       };
@@ -613,13 +623,12 @@
     make: function (r) {
       var Z = r.int(100, 9999), f = r.int(1, 9), X = Z * 10 + f, pl = r.int(0, 2), unitI = ipow(10, pl + 1);
       var R = Math.floor((X + unitI / 2) / unitI) * unitI, T = Math.floor(X / unitI) * unitI, nd = Math.floor(X / ipow(10, pl)) % 10;
-      var W;
-      if (pl === 0) W = X; else { var wu = ipow(10, pl); W = Math.floor((X + wu / 2) / wu) * wu; }
+      var wpl = pl === 1 ? 0 : 1, wu = ipow(10, wpl + 1), W = Math.floor((X + wu / 2) / wu) * wu;   // ones ↔ tens, hundreds → tens
       var x = X / 10, ans = R / 10, place = PLACE_INT[pl];
       return {
         prompt: bi(function (L) { return L === 'vi' ? 'Làm tròn ' + n(x, L) + ' đến ' + place.vi + '.' : 'Round ' + n(x, L) + ' to ' + place.en + '.'; }),
         answer: ans, tolerance: tol(ans),
-        errors: roundErrors(nd, T / 10, ans, unitI / 10, W / 10, place),
+        errors: roundErrors(nd, T / 10, ans, unitI / 10, W / 10, place, PLACE_INT[wpl]),
         wrongFeedback: q('Xác định hàng cần làm tròn, nhìn chữ số ngay bên phải nó: từ 5 trở lên thì tăng 1, nhỏ hơn 5 thì giữ nguyên, các hàng sau thành 0.', 'Find the rounding place and look at the digit right after it: 5 or more goes up, less than 5 stays; the later places become 0.'),
         explain: bi(function (L) { return L === 'vi' ? 'Làm tròn đến ' + place.vi + '. Chữ số ngay sau là ' + nd + (nd >= 5 ? ' (≥ 5) nên tăng thêm 1' : ' (< 5) nên giữ nguyên') + ', các chữ số sau đó bỏ đi. Vậy ' + n(x, L) + ' ≈ ' + n(ans, L) + '.' : 'Round to ' + place.en + '. The next digit is ' + nd + (nd >= 5 ? ' (5 or more), so go up by 1' : ' (less than 5), so it stays') + ', and the later digits are dropped. So ' + n(x, L) + ' ≈ ' + n(ans, L) + '.'; })
       };
@@ -638,11 +647,11 @@
       var wpl = pl + 1, Tw = Math.floor(a * ipow(10, wpl) / b), ndw = Math.floor(a * ipow(10, wpl + 1) / b) % 10, Rw = ndw >= 5 ? Tw + 1 : Tw;
       var ans = rd(R / ipow(10, pl)), place = PLACE_DEC[pl - 1], show = Math.floor(a * ipow(10, pl + 2) / b);
       return {
-        prompt: bi(function (L) { return L === 'vi' ? 'Tính ' + a + ' : ' + b + ' rồi làm tròn kết quả đến ' + place.vi + '.' : 'Work out ' + a + ' : ' + b + ', then round the result to ' + place.en + '.'; }),
+        prompt: bi(function (L) { return L === 'vi' ? 'Tính ' + a + ' : ' + b + ' rồi làm tròn kết quả đến ' + place.vi + '.' : 'Work out ' + a + ' ÷ ' + b + ', then round the result to ' + place.en + '.'; }),
         answer: ans, tolerance: tol(ans),
-        errors: roundErrors(nd, rd(T / ipow(10, pl)), ans, 1 / ipow(10, pl), rd(Rw / ipow(10, wpl)), place),
+        errors: roundErrors(nd, rd(T / ipow(10, pl)), ans, 1 / ipow(10, pl), rd(Rw / ipow(10, wpl)), place, PLACE_DEC[wpl - 1]),
         wrongFeedback: q('Chia đến hết hàng sau hàng làm tròn một chữ số, rồi xét chữ số đó: từ 5 trở lên thì tăng 1, nhỏ hơn 5 thì giữ nguyên.', 'Divide one digit past the rounding place, then look at that digit: 5 or more goes up, less than 5 stays.'),
-        explain: bi(function (L) { return L === 'vi' ? a + ' : ' + b + ' = ' + fixed(show, pl + 2, L) + '… Chữ số ngay sau ' + place.short.vi + ' là ' + nd + (nd >= 5 ? ' (≥ 5) nên tăng chữ số cuối thêm 1' : ' (< 5) nên giữ nguyên chữ số cuối') + '. Vậy ' + a + ' : ' + b + ' ≈ ' + n(ans, L) + '.' : a + ' : ' + b + ' = ' + fixed(show, pl + 2, L) + '... The digit after the ' + place.short.en + ' place is ' + nd + (nd >= 5 ? ' (5 or more), so the last digit goes up by 1' : ' (less than 5), so the last digit stays') + '. So ' + a + ' : ' + b + ' ≈ ' + n(ans, L) + '.'; })
+        explain: bi(function (L) { return L === 'vi' ? a + ' : ' + b + ' = ' + fixed(show, pl + 2, L) + '… Chữ số ngay sau ' + place.short.vi + ' là ' + nd + (nd >= 5 ? ' (≥ 5) nên tăng chữ số cuối thêm 1' : ' (< 5) nên giữ nguyên chữ số cuối') + '. Vậy ' + a + ' : ' + b + ' ≈ ' + n(ans, L) + '.' : a + ' ÷ ' + b + ' = ' + fixed(show, pl + 2, L) + '... The digit after the ' + place.short.en + ' place is ' + nd + (nd >= 5 ? ' (5 or more), so the last digit goes up by 1' : ' (less than 5), so the last digit stays') + '. So ' + a + ' ÷ ' + b + ' ≈ ' + n(ans, L) + '.'; })
       };
     } });
 

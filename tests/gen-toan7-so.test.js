@@ -28,8 +28,8 @@ function exprOf(en) {   // "Compute X." | "What is the value of X?" | "What is X
   assert.ok(m, 'frame: ' + en);
   return m[1];
 }
-function ev(expr) {   // numbers with a dot, "·" "×" ":" operators, superscript powers, √ and |abs|
-  let s = plain(expr).replace(/[×·]/g, '*').replace(/ : /g, ' / ');
+function ev(expr) {   // numbers with a dot, "·" "×" "÷" operators, superscript powers, √ and |abs|
+  let s = plain(expr).replace(/[×·]/g, '*').replace(/÷/g, '/');
   s = s.replace(new RegExp('[' + SUPD + ']+', 'g'), (m) => '**' + [...m].map((c) => SUPD.indexOf(c)).join(''));
   s = s.replace(/√([\d.]+)/g, 'Math.sqrt($1)').replace(/\|([^|]+)\|/g, 'Math.abs($1)');
   assert.match(s, /^[\d\s.+\-*/()Math.sqrtabs]+$/, s);
@@ -61,7 +61,7 @@ function expected(id, en) {
     case 't7-powsign-minus': { m = plain(exprOf(en)).match(new RegExp('^-(\\d+)([' + SUPD + ']+)$')); assert.ok(m, en); return -(Number(m[1]) ** Number([...m[2]].map((c) => SUPD.indexOf(c)).join(''))); }
     case 't7-powrules-mul': case 't7-powrules-div': case 't7-powrules-pow': case 't7-powrules-mix': {
       m = en.match(/^Find n such that (.+) = (.+)ⁿ\.$/); assert.ok(m, en);
-      const big = (e) => Function('"use strict"; return (' + plain(e).replace(new RegExp('[' + SUPD + ']+', 'g'), (x) => '**' + [...x].map((c) => SUPD.indexOf(c)).join('') + '').replace(/(\d+)/g, '$1n').replace(/ : /g, ' / ').replace(/·/g, '*') + ')')();
+      const big = (e) => Function('"use strict"; return (' + plain(e).replace(new RegExp('[' + SUPD + ']+', 'g'), (x) => '**' + [...x].map((c) => SUPD.indexOf(c)).join('') + '').replace(/(\d+)/g, '$1n').replace(/÷/g, '/').replace(/·/g, '*') + ')')();
       const lhs = big(m[1]), base = BigInt(plain(m[2]).replace(/[()]/g, ''));
       let k = 0, v = 1n; while (v !== lhs && k < 60) { v *= base; k++; }
       assert.equal(v, lhs, 'the left side is a power of the base: ' + en);
@@ -81,10 +81,47 @@ function expected(id, en) {
       return Number((X + U / 2n) / U * U) / 10;
     }
     case 't7-round-div': {
-      m = en.match(/^Work out (\d+) : (\d+), then round the result to the nearest (tenth|hundredth|thousandth)\.$/); assert.ok(m, en);
+      m = en.match(/^Work out (\d+) ÷ (\d+), then round the result to the nearest (tenth|hundredth|thousandth)\.$/); assert.ok(m, en);
       return divideRound(m[1], m[2], tenth[m[3]]);
     }
     default: return ev(exprOf(en));
+  }
+}
+/* ---------- checks for issues found in review ---------- */
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+function checkExtra(id, q, where) {
+  const en = q.prompt.en, codes = q.commonErrors.map((e) => e.code);
+  if (/^t7-rfrac-/.test(id)) {   // every fraction in the question is in lowest terms
+    const fr = [...en.matchAll(/(\d+)\/(\d+)/g)];
+    assert.ok(fr.length === 2, where + ' two fractions');
+    fr.forEach((m) => assert.equal(gcd(Number(m[1]), Number(m[2])), 1, where + ' fraction ' + m[0] + ' in lowest terms'));
+  }
+  if (id === 't7-rfrac-div') {   // the explanation keeps the sign of the divisor
+    const neg = /÷ \(−/.test(en);
+    assert.equal(/^Dividing by \(−/.test(q.explain.en), neg, where + ' divisor sign in the explanation: ' + q.explain.en);
+  }
+  if (id === 't7-rsign-mul') {
+    const f = plain(exprOf(en)).replace(/[()]/g, '').split('×');
+    f.forEach((x) => assert.ok(Math.abs(Number(x)) !== 1, where + ' no factor ±1'));
+    const bothDec = f.every((x) => !Number.isInteger(Number(x)));
+    assert.equal(codes.includes('point'), bothDec, where + ' "point" error only when both factors have a decimal digit');
+  }
+  if (id === 't7-otorder-1') assert.ok(!/· \(?−?1\)?(?![\d.])/.test(en), where + ' no "· 1"');
+  if (id === 't7-sqrt-sum') assert.ok(!codes.includes('merge'), where + ' no "merge" error');
+  if (id === 't7-powrules-div') {
+    const m = en.match(/\)?([⁰¹²³⁴⁵⁶⁷⁸⁹]+) ÷ \(?−?\d+\)?([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/), num = (x) => Number([...x].map((c) => SUPD.indexOf(c)).join(''));
+    assert.ok(m, where);
+    assert.equal(codes.includes('divide-exp'), num(m[1]) % num(m[2]) === 0 && num(m[1]) / num(m[2]) !== q.answer, where + ' "divide-exp" only when the exponents divide');
+  }
+  if (/^t7-round-/.test(id)) {
+    const wp = q.commonErrors.find((e) => e.code === 'wrong-place'), m = en.match(/^Round (.+?) to /);
+    if (wp && id !== 't7-round-div') assert.ok(Math.abs(wp.value - Number(m[1].replace(/[^\d.]/g, ''))) > 1e-9, where + ' "wrong-place" is not the number itself');
+    if (wp) assert.ok(!/sai hàng/.test(wp.feedback.vi) && /^Con làm tròn đến hàng/.test(wp.feedback.vi), where + ' wrong-place names the place: ' + wp.feedback.vi);
+  }
+  if (id === 't7-rsign-add') {   // "add-abs" carries the sign of the number with the larger absolute value
+    const nums = plain(exprOf(en)).replace(/[()]/g, '').split('+').map(Number), big = Math.abs(nums[0]) > Math.abs(nums[1]) ? nums[0] : nums[1];
+    const e = q.commonErrors.find((x) => x.code === 'add-abs');
+    if (e) assert.equal(Math.sign(e.value), Math.sign(big), where + ' add-abs sign');
   }
 }
 const numbersIn = (s) => (plain(s).replace(/(\d),(\d)/g, '$1.$2').match(/\d+(?:\.\d+)?/g) || []);
@@ -127,6 +164,14 @@ test('every template: 600 seeds build, right maths (recomputed from the English 
       vals.forEach((v, i) => { assert.ok(Number.isFinite(v), where + ' error finite'); assert.ok(Math.abs(v - q.answer) > 1e-9, where + ' error = answer'); vals.forEach((w, j) => { if (i !== j) assert.ok(Math.abs(v - w) > 1e-9, where + ' errors differ'); }); });
       q.commonErrors.forEach((e) => { assert.ok(e.code && e.feedback.vi.length > 10 && e.feedback.en.length > 10, where + ' error text'); assert.ok(!VI.test(e.feedback.en), where + ' en feedback has Vietnamese: ' + e.feedback.en); });
       ['prompt', 'wrongFeedback', 'explain'].forEach((k) => { assert.ok(q[k].vi && q[k].en && !VI.test(q[k].en), where + ' ' + k + ' en'); assert.ok(!/NaN|undefined|Infinity/.test(q[k].vi + q[k].en + JSON.stringify(q.commonErrors)), where + ' ' + k + ' text'); });
+      // style: division is ÷ in English; a negative number after ×, ·, :, ÷ sits in brackets; no CAPITALS for emphasis
+      const allText = [q.prompt, q.explain, q.wrongFeedback].concat(q.commonErrors.map((e) => e.feedback));
+      assert.ok(!/ : /.test(q.prompt.en + q.explain.en), where + ' en uses ÷, not ":"');
+      allText.forEach((x) => [x.vi, x.en].forEach((s) => {
+        assert.ok(!/[×·÷] −|[\d)⁰¹²³⁴⁵⁶⁷⁸⁹] : −/.test(s), where + ' negative number after an operator needs brackets: ' + s);
+        assert.ok(!/\p{Lu}{3,}/u.test(s.replace(/\*\*/g, '')), where + ' no capitals for emphasis: ' + s);
+      }));
+      checkExtra(t.id, q, where);
       // 5. explanation ends on the answer
       assert.ok(q.explain.vi.endsWith(G.dec(q.answer).vi + '.'), where + ' vi explanation ends: ' + q.explain.vi);
       assert.ok(q.explain.en.endsWith(G.dec(q.answer).en + '.'), where + ' en explanation ends: ' + q.explain.en);

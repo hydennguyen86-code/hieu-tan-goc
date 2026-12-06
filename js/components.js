@@ -538,7 +538,7 @@
         function evaluate(v) {
           var near = function (x, target, extra) { return Math.abs(x - target) <= Math.max(tol, extra || 0) + 1e-9; };
           if (near(v, q.answer)) { attempt(true); input.disabled = true; check.disabled = true; finish([]); return; }
-          var hit = (q.commonErrors || []).filter(function (c) { return near(v, c.value, Math.abs(c.value) * 0.005); })[0];
+          var hit = (q.commonErrors || []).filter(function (c) { return near(v, c.value, Math.max(Math.abs(c.value) * 0.005, c.tolerance || 0)); })[0];
           var text = hit ? hit.feedback : q.wrongFeedback;
           attempt(false);
           input.disabled = true;

@@ -198,7 +198,11 @@
    * ===================================================================== */
   var PQ = 'm7-proportional';
   var GOODS = [
-    { vi: 'quyển vở', en: 'notebooks' }, { vi: 'cái bút', en: 'pens' }, { vi: 'kg gạo', en: 'kg of rice' }, { vi: 'mét vải', en: 'metres of cloth' }, { vi: 'quả cam', en: 'oranges' }
+    { vi: 'quyển vở', en: 'notebooks', one: { vi: 'một quyển vở', en: 'one notebook' } },
+    { vi: 'cái bút', en: 'pens', one: { vi: 'một cái bút', en: 'one pen' } },
+    { vi: 'kg gạo', en: 'kg of rice', one: { vi: '1 kg gạo', en: '1 kg of rice' } },
+    { vi: 'mét vải', en: 'metres of cloth', one: { vi: 'một mét vải', en: 'one metre of cloth' } },
+    { vi: 'quả cam', en: 'oranges', one: { vi: 'một quả cam', en: 'one orange' } }
   ];
   G.define({ id: 't7-pd-price', lesson: PQ, skill: 'pq-direct', level: 1, num: 'real',
     make: function (r) {
@@ -209,13 +213,14 @@
         prompt: T('Mua {0} ' + g.vi + ' hết {1} đồng. Hỏi mua {2} ' + g.vi + ' cùng loại hết bao nhiêu đồng?', 'Buying {0} ' + g.en + ' costs {1} dong. How many dong do {2} ' + g.en + ' of the same kind cost?', [A, P, B]),
         answer: ans,
         unit: { vi: 'đồng', en: 'dong' },
+        // one-unit đứng trước inverse: khi B = A² hai giá trị trùng nhau, bộ sinh giữ lỗi đứng trước (lời nhắn đúng hơn)
         errors: [
+          err('one-unit', u, T('Con mới tìm giá {2}: {0} đồng. Còn phải nhân với {1}.', 'You only found the price of {2}: {0} dong. Now multiply by {1}.', [u, B, g.one])),
           err('inverse', P * A / B, T('Con chia như hai đại lượng tỉ lệ nghịch. Mua nhiều hơn thì tiền nhiều hơn: tiền và số lượng tỉ lệ thuận.', 'You treated them as inversely proportional. Buying more costs more: price and amount are directly proportional.')),
-          err('one-unit', u, T('Con mới tìm giá một ' + g.vi + ': {0} đồng. Còn phải nhân với {1}.', 'You only found the price of one: {0} dong. Now multiply by {1}.', [u, B])),
-          err('no-divide', P * B, T('Con nhân thẳng {0} · {1}. Phải tìm giá một cái trước: {0} : {2}.', 'You multiplied {0} · {1} directly. First find the price of one: {0} ÷ {2}.', [P, B, A]))
+          err('no-divide', P * B, T('Con nhân thẳng {0} · {1}. Phải tìm giá {3} trước: {0} : {2}.', 'You multiplied {0} · {1} directly. First find the price of {3}: {0} ÷ {2}.', [P, B, A, g.one]))
         ],
-        wrongFeedback: T('Tìm giá của một cái trước, rồi nhân với số lượng cần mua.', 'Find the price of one first, then multiply by the amount you want.'),
-        explain: T('Giá một cái: {0} : {1} = {2} đồng. Mua {3}: {2} · {3} = {4}.', 'Price of one: {0} ÷ {1} = {2} dong. Buying {3}: {2} · {3} = {4}.', [P, A, u, B, ans])
+        wrongFeedback: T('Tìm giá {0} trước, rồi nhân với số lượng cần mua.', 'Find the price of {0} first, then multiply by the amount you want.', [g.one]),
+        explain: T('Giá {5}: {0} : {1} = {2} đồng. Mua {3} ' + g.vi + ': {2} · {3} = {4}.', 'Price of {5}: {0} ÷ {1} = {2} dong. Buying {3} ' + g.en + ': {2} · {3} = {4}.', [P, A, u, B, ans, g.one])
       });
     } });
 
@@ -230,8 +235,7 @@
         unit: { vi: 'lít', en: 'litres' },
         errors: [
           err('inverse', L * A / B, T('Con chia như tỉ lệ nghịch. Đi xa hơn thì tốn nhiều xăng hơn: quãng đường và lượng xăng tỉ lệ thuận.', 'You treated them as inversely proportional. Going further uses more petrol: distance and petrol are directly proportional.')),
-          err('no-divide', L * B, T('Con nhân thẳng {0} · {1}. Phải tìm lượng xăng cho 1 km trước: {0} : {2}.', 'You multiplied {0} · {1} directly. First find the petrol for 1 km: {0} ÷ {2}.', [L, B, A])),
-          err('additive', L + B - A, T('Con cộng thêm {0} km vào số lít. Đại lượng tỉ lệ thuận thì nhân cùng một số, không cộng.', 'You added the extra {0} km to the litres. Directly proportional quantities are multiplied by the same number, not added.', [B - A]))
+          err('no-divide', L * B, T('Con nhân thẳng {0} · {1}. Phải tìm lượng xăng cho 1 km trước: {0} : {2}.', 'You multiplied {0} · {1} directly. First find the petrol for 1 km: {0} ÷ {2}.', [L, B, A]))
         ],
         wrongFeedback: T('Tìm xăng cho 1 km trước, rồi nhân với số km cần đi.', 'Find the petrol for 1 km first, then multiply by the km to travel.'),
         explain: T('Xăng cho 1 km: {0} : {1} = {2} lít. Đi {3} km: {2} · {3} = {4}.', 'Petrol for 1 km: {0} ÷ {1} = {2} litres. For {3} km: {2} · {3} = {4}.', [L, A, c, B, ans])
@@ -275,23 +279,23 @@
         unit: { vi: 'ngày', en: 'days' },
         errors: [
           err('direct', D * B / A, T('Con làm như tỉ lệ thuận. Thêm hoặc bớt người thì số ngày đổi ngược lại: số người và số ngày tỉ lệ nghịch.', 'You treated it as direct proportion. More people means fewer days, fewer people means more: workers and days are inversely proportional.')),
-          err('no-divide', W, T('Con mới tính tổng số ngày công: {0} · {1} = {2}. Còn phải chia cho {3} người.', 'You only found the total work: {0} · {1} = {2}. You still have to divide by {3} workers.', [A, D, W, B])),
-          err('additive', D + A - B, T('Con cộng trừ số người với số ngày. Tỉ lệ nghịch thì tích số người · số ngày không đổi.', 'You added and subtracted people and days. In inverse proportion the product workers · days stays the same.'))
+          err('no-divide', W, T('Con mới tính tổng số ngày công: {0} · {1} = {2}. Còn phải chia cho {3} người.', 'You only found the total work: {0} · {1} = {2}. You still have to divide by {3} workers.', [A, D, W, B]))
         ],
         wrongFeedback: T('Tìm cả việc cần bao nhiêu ngày công (số người · số ngày), rồi chia cho số người mới.', 'Find the total work (people · days), then divide by the new number of people.'),
         explain: T('Cả việc cần {0} · {1} = {2} ngày công. Với {3} người: {2} : {3} = {4}.', 'The whole job takes {0} · {1} = {2} person-days. With {3} people: {2} ÷ {3} = {4}.', [A, D, W, B, ans])
       });
     } });
 
-  var TOWNS = [['Hà Nội', 'Vinh', 'Ha Noi', 'Vinh'], ['Huế', 'Quảng Ngãi', 'Hue', 'Quang Ngai'], ['TP. Hồ Chí Minh', 'Cần Thơ', 'Ho Chi Minh City', 'Can Tho'], ['Hải Phòng', 'Thanh Hoá', 'Hai Phong', 'Thanh Hoa']];
-  var PAIRS = [[2, 3], [3, 4], [3, 5], [2, 5], [4, 5], [1, 2], [1, 3], [1, 4], [1, 5]];
+  /* vận tốc ô tô thực tế (30–80 km/h, bội của 5), thời gian là số giờ nguyên; quãng đường "từ A đến B" không gắn tên tỉnh để khỏi sai thực tế */
+  var SPEEDS = [30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80];
   G.define({ id: 't7-pi-speed', lesson: PQ, skill: 'pq-inverse', level: 2, num: 'real',
     make: function (r) {
-      var pr = r.pick(PAIRS), flip = r.int(0, 1), m = r.pick([8, 10, 12, 15]), n = r.int(1, 3), tw = r.pick(TOWNS);
-      var p = flip ? pr[1] : pr[0], q = flip ? pr[0] : pr[1];
-      var v1 = p * m, v2 = q * m, t1 = q * n, t2 = p * n, D = v1 * t1;
+      var v1 = r.pick(SPEEDS), t1 = r.int(2, 6), D = v1 * t1, opts = [];
+      SPEEDS.forEach(function (v) { if (v !== v1 && D % v === 0 && D / v >= 2 && D / v <= 10) opts.push(v); });
+      if (!opts.length) { v1 = r.pick([40, 60]); t1 = r.pick([3, 6]); D = v1 * t1; opts = SPEEDS.filter(function (v) { return v !== v1 && D % v === 0 && D / v <= 10; }); }
+      var v2 = r.pick(opts), t2 = D / v2;
       return done({
-        prompt: T('Một ô tô đi từ ' + tw[0] + ' đến ' + tw[1] + ' với vận tốc {0} km/h thì hết {1} giờ. Nếu đi với vận tốc {2} km/h thì hết mấy giờ?', 'A car drives from ' + tw[2] + ' to ' + tw[3] + ' at {0} km/h and takes {1} hours. At {2} km/h, how many hours would it take?', [v1, t1, v2]),
+        prompt: T('Một ô tô đi từ A đến B với vận tốc {0} km/h thì hết {1} giờ. Nếu đi với vận tốc {2} km/h thì hết mấy giờ?', 'A car drives from A to B at {0} km/h and takes {1} hours. At {2} km/h, how many hours would it take?', [v1, t1, v2]),
         answer: t2,
         unit: { vi: 'giờ', en: 'hours' },
         errors: [
@@ -314,7 +318,7 @@
         errors: [
           err('direct', y1 * x2 / x1, T('Con chia như tỉ lệ thuận (y : x không đổi). Tỉ lệ nghịch thì tích x · y không đổi.', 'You used direct proportion (y ÷ x constant). In inverse proportion the product x · y stays the same.')),
           err('no-divide', k, T('Con mới tính hằng số x · y = {0} · {1} = {2}. Còn phải chia cho x = {3}.', 'You only found the constant x · y = {0} · {1} = {2}. You still have to divide by x = {3}.', [x1, y1, k, x2])),
-          err('additive', y1 + x1 - x2, T('Con cộng trừ x với y. Tỉ lệ nghịch thì tích x · y không đổi, không phải tổng.', 'You added and subtracted x and y. In inverse proportion the product x · y is constant, not the sum.'))
+          err('additive', y1 + x1 - x2 > 0 ? y1 + x1 - x2 : NaN, T('Con cộng trừ x với y. Tỉ lệ nghịch thì tích x · y không đổi, không phải tổng.', 'You added and subtracted x and y. In inverse proportion the product x · y is constant, not the sum.'))
         ],
         wrongFeedback: T('Tìm hằng số a = x · y trước. Rồi y = a : x.', 'Find the constant a = x · y first. Then y = a ÷ x.'),
         explain: T('Hằng số: x · y = {0} · {1} = {2}. Khi x = {3}: y = {2} : {3} = {4}.', 'Constant: x · y = {0} · {1} = {2}. When x = {3}: y = {2} ÷ {3} = {4}.', [x1, y1, k, x2, ans])
@@ -332,7 +336,9 @@
       var c = co[k];
       if (!c) continue;
       var a = Math.abs(c);
-      items.push({ neg: c < 0, body: k === 0 ? String(a) : (a === 1 ? '' : a + ' · ') + ms + SUP[k] });
+      // hạng tử đầu có hệ số âm khác −1 thì đặt hệ số trong ngoặc: "(−4) · (−5)²"
+      if (!items.length && c < 0 && k > 0 && a !== 1) items.push({ neg: false, body: '(−' + a + ') · ' + ms + SUP[k] });
+      else items.push({ neg: c < 0, body: k === 0 ? String(a) : (a === 1 ? '' : a + ' · ') + ms + SUP[k] });
     }
     return joinTerms(items);
   }
@@ -372,7 +378,7 @@
       var a = r.pick([1, 1, 2, 3, -1, -2]), b = nz(r, -6, 6), c = nz(r, -9, 9), n = r.int(1, 5), m = -n;
       return valueQ([c, b, a], m, [
         err('square-sign', -a * n * n + b * m + c, T('Con tính (−{0})² thành −{1}. Bình phương số âm cho số dương: (−{0})² = {1}.', 'You made (−{0})² into −{1}. Squaring a negative number gives a positive one: (−{0})² = {1}.', [n, n * n])),
-        err('linear-sign', a * n * n + b * n + c, T('Con bỏ dấu trừ của x ở hạng tử bậc nhất. Hạng tử đó là {0} · (−{1}), có dấu trừ của x.', 'You dropped the minus of x in the linear term. That term is {0} · (−{1}), and the minus stays.', [b, n]))
+        err('linear-sign', a * n * n + b * n + c, T('Con bỏ dấu trừ của x ở hạng tử bậc nhất. Hạng tử đó là {0} · (−{1}), có dấu trừ của x.', 'You dropped the minus of x in the linear term. That term is {0} · (−{1}), and the minus stays.', [paren(b), n]))
       ], VALUE_FB);
     } });
 
@@ -411,7 +417,7 @@
         answer: ans,
         errors: [
           err('sign', b / a, T('Con chia {0} cho {1} mà quên đổi dấu. Chuyển {0} sang vế phải thì thành {2}.', 'You divided {0} by {1} but forgot to flip the sign. Moving {0} across gives {2}.', [b, a, -b])),
-          err('upside-down', -a / b, T('Con chia ngược. Phải lấy số hạng tự do chia cho hệ số của x: {0} : {1}, không phải {1} : {0}.', 'You divided upside down. Take the constant divided by the coefficient of x: {0} ÷ {1}, not {1} ÷ {0}.', [-b, a])),
+          err('upside-down', -a / b, T('Con chia ngược. Phải lấy số hạng tự do chia cho hệ số của x: {0} : {1}, không phải {1} : {0}.', 'You divided upside down. Take the constant divided by the coefficient of x: {0} ÷ {1}, not {1} ÷ {0}.', [paren(-b), paren(a)])),
           err('no-divide', -b, T('Con mới chuyển vế: ' + at + ' = {0}. Còn phải chia cho {1}.', 'You only moved the term: ' + at + ' = {0}. You still have to divide by {1}.', [-b, a]))
         ],
         wrongFeedback: T('Đặt đa thức = 0, chuyển số hạng tự do sang vế phải (đổi dấu), rồi chia cho hệ số của x.', 'Set the polynomial = 0, move the constant across (flip its sign), then divide by the coefficient of x.'),
@@ -430,7 +436,7 @@
         answer: x0,
         errors: [
           err('forgot-combine', -b / a, T('Con chỉ dùng hai hạng tử đầu. Phải gộp cả hai hạng tử có x ({0}x) và cả hai số tự do ({1}) trước.', 'You only used the first two terms. First combine both x terms ({0}x) and both constants ({1}).', [A, B])),
-          err('sign', B / A, T('Sau khi thu gọn được {0}x + ' + paren(B) + ' = 0. Chuyển {1} sang vế phải thì đổi dấu: {2}x = {3}.', 'After simplifying: {0}x + ' + paren(B) + ' = 0. Moving {1} across flips the sign: {0}x = {3}.', [A, B, A, -B]))
+          err('sign', B / A, T('Sau khi thu gọn được ' + poly([B, A]) + ' = 0. Chuyển {0} sang vế phải thì đổi dấu: {1}x = {2}.', 'After simplifying: ' + poly([B, A]) + ' = 0. Moving {0} across flips the sign: {1}x = {2}.', [B, A, -B]))
         ],
         wrongFeedback: T('Gộp các hạng tử đồng dạng trước, rồi đặt đa thức thu gọn = 0 và giải.', 'Combine like terms first, then set the simplified polynomial = 0 and solve.'),
         explain: T('Thu gọn: ' + terms + ' = ' + poly([B, A]) + '. Cho bằng 0: {0}x = {1}. Vậy x = ' + paren(-B) + ' : {0} = {2}.', 'Simplify: ' + terms + ' = ' + poly([B, A]) + '. Set to 0: {0}x = {1}. So x = ' + paren(-B) + ' ÷ {0} = {2}.', [A, -B, x0])
@@ -505,8 +511,8 @@
         prompt: T('Tìm hệ số của ' + kName(k) + ' trong tích ' + monoS + ' · ' + par([b, a]) + '.', 'Find the coefficient of ' + kName(k) + ' in the product ' + monoS + ' · ' + par([b, a]) + '.'),
         answer: ans,
         errors: [
-          err('add-not-mul', c + plusOne, T('Con cộng hai hệ số. Nhân đơn thức thì nhân hệ số với hệ số: {0} · ' + paren(plusOne) + '.', 'You added the two coefficients. Multiplying monomials multiplies coefficient by coefficient: {0} · ' + paren(plusOne) + '.', [c])),
-          err('wrong-term', other, T('Con lấy hệ số của hạng tử bậc khác. ' + kName(k) + ' do {0}x nhân với ' + (k === 2 ? 'hạng tử có x' : 'số hạng tự do') + ' mà ra.', 'You took the coefficient of a term of a different degree. ' + kName(k) + ' comes from {0}x times ' + (k === 2 ? 'the term with x' : 'the constant') + '.', [c]))
+          err('add-not-mul', c + plusOne, T('Con cộng hai hệ số. Nhân đơn thức thì nhân hệ số với hệ số: {0} · ' + paren(plusOne) + '.', 'You added the two coefficients. Multiplying monomials multiplies coefficient by coefficient: {0} · ' + paren(plusOne) + '.', [paren(c)])),
+          err('wrong-term', other, T('Con lấy hệ số của hạng tử bậc khác. ' + kName(k) + ' do ' + monoS + ' nhân với ' + (k === 2 ? 'hạng tử có x' : 'số hạng tự do') + ' mà ra.', 'You took the coefficient of a term of a different degree. ' + kName(k) + ' comes from ' + monoS + ' times ' + (k === 2 ? 'the term with x' : 'the constant') + '.'))
         ],
         wrongFeedback: T('Nhân đơn thức với từng hạng tử của đa thức: nhân hệ số, cộng số mũ.', 'Multiply the monomial by each term of the polynomial: multiply the coefficients, add the exponents.'),
         explain: T('Nhân từng hạng tử: ' + monoS + ' · ' + par([b, a]) + ' = ' + poly([0, c * b, c * a]) + '. Hệ số của ' + kName(k) + ' là {0}.', 'Multiply term by term: ' + monoS + ' · ' + par([b, a]) + ' = ' + poly([0, c * b, c * a]) + '. The coefficient of ' + kName(k) + ' is {0}.', [ans])
@@ -522,7 +528,7 @@
         prompt: T('Tìm hệ số của x trong tích ' + par([a, p]) + ' · ' + par([b, q]) + '.', 'Find the coefficient of x in the product ' + par([a, p]) + ' · ' + par([b, q]) + '.'),
         answer: ans,
         errors: [
-          err('one-cross', p * b, T('Con mới có một tích chéo: {0} · ' + paren(b) + '. Còn thiếu {1} · ' + paren(a) + ' (hạng tử x của thừa số thứ hai nhân với số hạng tự do của thừa số thứ nhất).', 'You only have one cross product: {0} · ' + paren(b) + '. You are missing {1} · ' + paren(a) + ' (the x term of the second factor times the constant of the first).', [p, q])),
+          err('one-cross', p * b, T('Con mới có một tích chéo: {0} · ' + paren(b) + '. Còn thiếu {1} · ' + paren(a) + ' (hạng tử x của thừa số thứ hai nhân với số hạng tự do của thừa số thứ nhất).', 'You only have one cross product: {0} · ' + paren(b) + '. You are missing {1} · ' + paren(a) + ' (the x term of the second factor times the constant of the first).', [paren(p), paren(q)])),
           err('constants', a * b, T('Con nhân hai số hạng tự do: ' + paren(a) + ' · ' + paren(b) + '. Đó là số hạng tự do của tích, không phải hệ số của x.', 'You multiplied the two constants: ' + paren(a) + ' · ' + paren(b) + '. That is the constant of the product, not the coefficient of x.'))
         ],
         wrongFeedback: T('Nhân từng hạng tử của thừa số này với từng hạng tử của thừa số kia, rồi gộp các hạng tử có x.', 'Multiply each term of one factor by each term of the other, then combine the x terms.'),
@@ -587,12 +593,11 @@
       var u = m + a, v = m + b;
       return checkQ([[a, 1], [b, 1]], m, function () {
         return [
-          err('sum', u + v, T('Con cộng hai giá trị: {0} + ' + paren(v) + '. Đây là phép nhân nên phải nhân: {0} · ' + paren(v) + '.', 'You added the two values: {0} + ' + paren(v) + '. This is a product, so multiply: {0} · ' + paren(v) + '.', [u])),
-          err('one-factor', u, T('Con mới tính một thừa số ({0}). Còn thừa số kia bằng {1}, phải nhân cả hai.', 'You only worked out one factor ({0}). The other one is {1}: multiply both.', [u, v])),
-          err('constants', a * b + m, T('Con nhân hai số tự do rồi cộng x. Phải thay x vào từng ngoặc: ({0}) · ({1}).', 'You multiplied the constants and added x. Put x into each bracket: ({0}) · ({1}).', [u, v]))
+          err('sum', u + v, T('Con cộng hai giá trị: {0} + ' + paren(v) + '. Đây là phép nhân nên phải nhân: {0} · ' + paren(v) + '.', 'You added the two values: {0} + ' + paren(v) + '. This is a product, so multiply: {0} · ' + paren(v) + '.', [paren(u)])),
+          err('one-factor', u, T('Con mới tính một thừa số ({0}). Còn thừa số kia bằng {1}, phải nhân cả hai.', 'You only worked out one factor ({0}). The other one is {1}: multiply both.', [u, v]))
         ];
       }, CHECK_FB, function (ans) {
-        return T('Thay x = {0}: thừa số thứ nhất {0} + ' + paren(a) + ' = {1}, thừa số thứ hai {0} + ' + paren(b) + ' = {2}. Tích: {1} · ' + paren(v) + ' = {3}.', 'Put x = {0}: first factor {0} + ' + paren(a) + ' = {1}, second factor {0} + ' + paren(b) + ' = {2}. Product: {1} · ' + paren(v) + ' = {3}.', [m, u, v, ans]);
+        return T('Thay x = {0}: thừa số thứ nhất {0} + ' + paren(a) + ' = {1}, thừa số thứ hai {0} + ' + paren(b) + ' = {2}. Tích: ' + paren(u) + ' · ' + paren(v) + ' = {3}.', 'Put x = {0}: first factor {0} + ' + paren(a) + ' = {1}, second factor {0} + ' + paren(b) + ' = {2}. Product: ' + paren(u) + ' · ' + paren(v) + ' = {3}.', [m, u, v, ans]);
       });
     } });
 
@@ -601,14 +606,15 @@
       var c = r.pick([2, 3, 4, -2, -3]), b = nz(r, -6, 6), m = r.pick([2, 3, 4, 5, -2, -3]), tries = 0;
       while (m + b === 0 && tries++ < 20) b = nz(r, -6, 6);
       if (m + b === 0) return null;
-      var u = c * m, v = m + b;
+      var u = c * m, v = m + b, mono = poly([0, c]);
       return checkQ([[0, c], [b, 1]], m, function () {
         return [
-          err('not-distributed', c * m * m + b, T('Con nhân {0}x chỉ với x, bỏ qua số hạng tự do. Phải thay x vào cả hai thừa số: {1} · ' + paren(v) + '.', 'You multiplied {0}x with x only and skipped the constant. Put x into both factors: {1} · ' + paren(v) + '.', [c, u])),
-          err('sum', u + v, T('Con cộng hai giá trị: {0} + ' + paren(v) + '. Đây là tích, phải nhân: {0} · ' + paren(v) + '.', 'You added the two values: {0} + ' + paren(v) + '. This is a product, so multiply: {0} · ' + paren(v) + '.', [u]))
+          // con nhân cx với x thành cx², còn số hạng tự do b giữ nguyên: c·m² + b
+          err('not-distributed', c * m * m + b, T('Con chỉ nhân {0} với x, còn {1} giữ nguyên. Phải nhân {0} với cả x và {1}. Cách nhanh: tính từng thừa số rồi nhân: {2} · {3}.', 'You multiplied {0} by x only and left {1} as it was. {0} must multiply both x and {1}. Quick way: work out each factor, then multiply: {2} · {3}.', [mono, dec(b, 'vi'), paren(u), paren(v)])),
+          err('sum', u + v, T('Con cộng hai giá trị: {0} + ' + paren(v) + '. Đây là tích, phải nhân: {0} · ' + paren(v) + '.', 'You added the two values: {0} + ' + paren(v) + '. This is a product, so multiply: {0} · ' + paren(v) + '.', [paren(u)]))
         ];
       }, CHECK_FB, function (ans) {
-        return T('Thay x = {0}: thừa số thứ nhất {1} · ' + paren(m) + ' = {2}, thừa số thứ hai {0} + ' + paren(b) + ' = {3}. Tích: {2} · ' + paren(v) + ' = {4}.', 'Put x = {0}: first factor {1} · ' + paren(m) + ' = {2}, second factor {0} + ' + paren(b) + ' = {3}. Product: {2} · ' + paren(v) + ' = {4}.', [m, c, u, v, ans]);
+        return T('Thay x = {0}: thừa số thứ nhất {1} · ' + paren(m) + ' = {2}, thừa số thứ hai {0} + ' + paren(b) + ' = {3}. Tích: ' + paren(u) + ' · ' + paren(v) + ' = {4}.', 'Put x = {0}: first factor {1} · ' + paren(m) + ' = {2}, second factor {0} + ' + paren(b) + ' = {3}. Product: ' + paren(u) + ' · ' + paren(v) + ' = {4}.', [m, paren(c), u, v, ans]);
       });
     } });
 
@@ -621,7 +627,7 @@
       return checkQ([[a, 1], [c, b, 1]], m, function () {
         return [
           err('square-sign', u * (-n * n + b * m + c), T('Con tính (−{0})² thành −{1}. Bình phương số âm cho số dương: (−{0})² = {1}.', 'You made (−{0})² into −{1}. Squaring a negative number gives a positive one: (−{0})² = {1}.', [n, n * n])),
-          err('linear-sign', u * (n * n + b * n + c), T('Con bỏ dấu trừ của x ở hạng tử bậc nhất. Hạng tử đó là {0} · (−{1}).', 'You dropped the minus of x in the linear term. That term is {0} · (−{1}).', [b, n]))
+          err('linear-sign', u * (n * n + b * n + c), T('Con bỏ dấu trừ của x ở hạng tử bậc nhất. Hạng tử đó là {0} · (−{1}).', 'You dropped the minus of x in the linear term. That term is {0} · (−{1}).', [paren(b), n]))
         ];
       }, CHECK_FB, function (ans) {
         return T('Thay x = {0}: thừa số thứ nhất {0} + ' + paren(a) + ' = {1}, thừa số thứ hai ' + substStr([c, b, 1], m) + ' = {2}. Tích: ' + paren(u) + ' · ' + paren(w) + ' = {3}.', 'Put x = {0}: first factor {0} + ' + paren(a) + ' = {1}, second factor ' + substStr([c, b, 1], m) + ' = {2}. Product: ' + paren(u) + ' · ' + paren(w) + ' = {3}.', [m, u, w, ans]);
@@ -674,7 +680,7 @@
 
   G.define({ id: 't7-pie-count', lesson: PD, skill: 'data-pie', level: 3, num: 'real',
     make: function (r) {
-      var n = r.pick([20, 24, 25, 30, 36, 40, 45, 50, 60, 72]), c = r.int(2, n - 2), cl = r.pick(['7A', '7B', '7C']), pie = r.pick(PIES.slice(0, 3));
+      var n = r.pick([20, 24, 25, 30, 36, 40, 45]), c = r.int(2, n - 2), cl = r.pick(['7A', '7B', '7C']), pie = r.pick(PIES.slice(0, 3));
       var pct = c * 100 / n, ans = rd(c * 360 / n);
       var like = { vi: ['thích bóng đá', 'đi xe đạp đến trường', 'mượn truyện tranh'], en: ['like football', 'cycle to school', 'borrow comics'] };
       var idx = PIES.indexOf(pie), what = { vi: ['bóng đá', 'đi xe đạp', 'truyện tranh'][idx], en: ['football', 'cycling', 'comics'][idx] };
@@ -706,10 +712,10 @@
       if (j >= i) j++;
       var c1 = COLORS[i], c2 = COLORS[j], mine = who ? b : a, other = who ? a : b, cw = who ? c2 : c1, ans = rd(mine / tot);
       return done({
-        prompt: T('Hộp có {0} bi ' + c1[0] + ' và {1} bi ' + c2[0] + ', giống hệt nhau. Lấy ngẫu nhiên 1 bi. Xác suất lấy được bi ' + cw[0] + ' là bao nhiêu? Viết dưới dạng số thập phân.', 'A box has {0} ' + c1[1] + ' balls and {1} ' + c2[1] + ' balls, all identical. Pick 1 ball at random. What is the probability of picking a ' + cw[1] + ' ball? Write it as a decimal.', [a, b]),
+        prompt: T('Hộp có {0} bi ' + c1[0] + ' và {1} bi ' + c2[0] + ', cùng kích thước và khối lượng. Lấy ngẫu nhiên 1 bi. Xác suất lấy được bi ' + cw[0] + ' là bao nhiêu? Viết dưới dạng số thập phân.', 'A box has {0} ' + c1[1] + ' balls and {1} ' + c2[1] + ' balls of the same size and weight. Pick 1 ball at random. What is the probability of picking a ' + cw[1] + ' ball? Write it as a decimal.', [a, b]),
         answer: ans,
         errors: [
-          err('ratio-not-prob', mine / other, T('Con chia số bi ' + cw[0] + ' cho số bi còn lại ({0} : {1}). Phải chia cho TẤT CẢ các bi: {0} : {2}.', 'You divided by the other balls only ({0} ÷ {1}). Divide by ALL the balls: {0} ÷ {2}.', [mine, other, tot])),
+          err('ratio-not-prob', mine / other, T('Con chia số bi ' + cw[0] + ' cho số bi còn lại ({0} : {1}). Phải chia cho **tất cả** các bi: {0} : {2}.', 'You divided by the other balls only ({0} ÷ {1}). Divide by **all** the balls: {0} ÷ {2}.', [mine, other, tot])),
           err('complement', other / tot, T('Con tính xác suất của màu còn lại. Đề hỏi bi ' + cw[0] + ': {0} : {1}.', 'You found the probability of the other colour. The question asks for ' + cw[1] + ': {0} ÷ {1}.', [mine, tot])),
           err('count', mine, T('Con lấy luôn số bi ' + cw[0] + '. Xác suất là {0} chia cho tổng số bi ({1}).', 'You gave the number of ' + cw[1] + ' balls. The probability is {0} divided by the total ({1}).', [mine, tot]))
         ],
@@ -732,11 +738,11 @@
         answer: ans,
         errors: [
           err('count', cnt, T('Con lấy luôn số thẻ thuận lợi ({0}). Xác suất là {0} chia cho tổng số thẻ ({1}).', 'You gave the number of favourable cards ({0}). The probability is {0} divided by the total ({1}).', [cnt, N])),
-          err('ratio-not-prob', cnt / (N - cnt), T('Con chia cho số thẻ không thuận lợi ({0} : {1}). Phải chia cho TẤT CẢ {2} thẻ.', 'You divided by the unfavourable cards ({0} ÷ {1}). Divide by ALL {2} cards.', [cnt, N - cnt, N])),
+          err('ratio-not-prob', cnt / (N - cnt), T('Con chia cho số thẻ không thuận lợi ({0} : {1}). Phải chia cho **tất cả** {2} thẻ.', 'You divided by the unfavourable cards ({0} ÷ {1}). Divide by **all** {2} cards.', [cnt, N - cnt, N])),
           err('complement', (N - cnt) / N, T('Con tính xác suất của biến cố ngược lại. Đề hỏi: ' + evVi + '.', 'You found the probability of the opposite event. The question asks for: ' + evEn + '.'))
         ],
         wrongFeedback: DECIMAL_FB,
-        explain: T('Có {0} thẻ như nhau. Có {1} thẻ ghi ' + evVi + '. Xác suất: {1} : {0} = {2}.', 'There are {0} equally likely cards. {1} of them show ' + evEn + '. Probability: {1} ÷ {0} = {2}.', [N, cnt, ans])
+        explain: T('Có {0} thẻ giống nhau, chỉ khác số. Có {1} thẻ ghi ' + evVi + '. Xác suất: {1} : {0} = {2}.', 'There are {0} cards, the same except for the number. {1} of them show ' + evEn + '. Probability: {1} ÷ {0} = {2}.', [N, cnt, ans])
       });
     } });
 
@@ -745,14 +751,22 @@
       var tot = r.pick([8, 10, 20, 25]), a = r.int(1, tot - 2), b = r.int(1, tot - a - 1), c = tot - a - b;
       var cn = [a, b, c], i0 = r.int(0, COLORS.length - 1), idx = [i0, (i0 + 1) % 4, (i0 + 2) % 4];
       var col = idx.map(function (i) { return COLORS[i]; }), mode = r.int(0, 1), w = r.int(0, 2), cnt, askVi, askEn;
-      if (mode === 0) { cnt = tot - cn[w]; askVi = 'bi không phải màu ' + col[w][0]; askEn = 'a ball that is not ' + col[w][1]; }
-      else { var w2 = (w + 1) % 3; cnt = cn[w] + cn[w2]; askVi = 'bi màu ' + col[w][0] + ' hoặc màu ' + col[w2][0]; askEn = 'a ball that is ' + col[w][1] + ' or ' + col[w2][1]; }
+      // one-colour: con chỉ đếm một trong hai màu thuận lợi. Kiểu "không phải màu w" thì hai màu thuận lợi là hai màu còn lại
+      // (nếu lấy cn[w] thì trùng biến cố ngược, đã có lỗi complement).
+      var one, oneFb, o1 = (w + 1) % 3, o2 = (w + 2) % 3;
+      if (mode === 0) {
+        cnt = tot - cn[w]; askVi = 'bi không phải màu ' + col[w][0]; askEn = 'a ball that is not ' + col[w][1]; one = o1;
+        oneFb = T('Con mới đếm bi ' + col[o1][0] + ' ({0} bi). Bi không phải màu ' + col[w][0] + ' gồm cả bi ' + col[o1][0] + ' và bi ' + col[o2][0] + ': {1} bi, rồi chia cho {2}.', 'You only counted the ' + col[o1][1] + ' balls ({0}). Balls that are not ' + col[w][1] + ' are the ' + col[o1][1] + ' and the ' + col[o2][1] + ' ones: {1} balls, then divide by {2}.', [cn[o1], cnt, tot]);
+      } else {
+        var w2 = o1; cnt = cn[w] + cn[w2]; askVi = 'bi ' + col[w][0] + ' hoặc bi ' + col[w2][0]; askEn = 'a ball that is ' + col[w][1] + ' or ' + col[w2][1]; one = w;
+        oneFb = T('Con mới đếm bi ' + col[w][0] + ' ({0} bi). Phải đếm cả bi ' + col[w][0] + ' và bi ' + col[w2][0] + ': {1} bi, rồi chia cho {2}.', 'You only counted the ' + col[w][1] + ' balls ({0}). Count both the ' + col[w][1] + ' and the ' + col[w2][1] + ' ones: {1} balls, then divide by {2}.', [cn[w], cnt, tot]);
+      }
       var ans = rd(cnt / tot);
       return done({
-        prompt: T('Hộp có {0} bi ' + col[0][0] + ', {1} bi ' + col[1][0] + ' và {2} bi ' + col[2][0] + ', giống hệt nhau. Lấy ngẫu nhiên 1 bi. Xác suất lấy được ' + askVi + ' là bao nhiêu? Viết dưới dạng số thập phân.', 'A box has {0} ' + col[0][1] + ', {1} ' + col[1][1] + ' and {2} ' + col[2][1] + ' balls, all identical. Pick 1 ball at random. What is the probability of picking ' + askEn + '? Write it as a decimal.', cn),
+        prompt: T('Hộp có {0} bi ' + col[0][0] + ', {1} bi ' + col[1][0] + ' và {2} bi ' + col[2][0] + ', cùng kích thước và khối lượng. Lấy ngẫu nhiên 1 bi. Tính xác suất lấy được ' + askVi + '. Viết dưới dạng số thập phân.', 'A box has {0} ' + col[0][1] + ', {1} ' + col[1][1] + ' and {2} ' + col[2][1] + ' balls of the same size and weight. Pick 1 ball at random. What is the probability of picking ' + askEn + '? Write it as a decimal.', cn),
         answer: ans,
         errors: [
-          err('one-colour', cn[w] / tot, T('Con mới tính một màu ({0} bi). Phải đếm tất cả các bi thuận lợi, rồi chia cho {1}.', 'You counted only one colour ({0} balls). Count all the favourable balls, then divide by {1}.', [cn[w], tot])),
+          err('one-colour', cn[one] / tot, oneFb),
           err('complement', (tot - cnt) / tot, T('Con tính xác suất của biến cố ngược lại. Đề hỏi ' + askVi + ': có {0} bi thuận lợi.', 'You found the probability of the opposite event. The question asks for ' + askEn + ': {0} favourable balls.', [cnt])),
           err('count', cnt, T('Con lấy luôn số bi thuận lợi ({0}). Xác suất là {0} chia cho tổng số bi ({1}).', 'You gave the number of favourable balls ({0}). The probability is {0} divided by the total ({1}).', [cnt, tot]))
         ],

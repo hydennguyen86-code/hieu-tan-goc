@@ -86,11 +86,28 @@ const SOLVE = {
   't7h-box-height': (en) => { const [v, a, b] = nums(en); assert.equal(v % (a * b), 0); return v / (a * b); },
   't7h-tri-prism': (en) => { const [a, d, h] = nums(en); assert.equal((a * d) % 2, 0); return ((a * d) / 2) * h; },
   't7h-trap-prism': (en) => { const [a, b, d, h] = nums(en); assert.equal(((a + b) * d) % 2, 0); return (((a + b) * d) / 2) * h; },
-  't7h-pf-faces': (en) => nums(en)[0] + 2,
-  't7h-pf-edges': (en) => countEdges(nums(en)[0]),
-  't7h-pf-vertices': (en) => { const f = nums(en)[0]; return 2 * (f - 2); },
-  't7h-pf-faces-edges': (en) => { const e = nums(en)[0]; assert.equal(e % 3, 0); return e / 3 + 2; }
+  't7h-pf-faces': (en) => { const p = prisms(en); return p.a * faces(3) + p.b * faces(4); },
+  't7h-pf-edges': (en) => { const p = prisms(en); return p.a * countEdges(3) + p.b * countEdges(4); },
+  't7h-pf-vertices': (en) => {
+    const f = en.match(/has (\d+) faces/);
+    if (f) { assert.ok([5, 6].includes(Number(f[1])), 'only triangle or quadrilateral base'); return 2 * (Number(f[1]) - 2); }
+    const p = prisms(en); return p.a * 2 * 3 + p.b * 2 * 4;
+  },
+  't7h-pf-faces-edges': (en) => {
+    const e = en.match(/has (\d+) edges/);
+    if (e) { assert.ok([9, 12].includes(Number(e[1])), 'only triangle or quadrilateral base'); return Number(e[1]) / 3 + 2; }
+    const p = prisms(en); return p.a * 3 + p.b * 4;   // mặt bên = số cạnh đáy
+  }
 };
+/* Chỉ có lăng trụ đứng tam giác và tứ giác (KNTT 7). Đọc đề tiếng Anh: một khối ("base a triangle|quadrilateral") hoặc a + b khối. */
+function prisms(en) {
+  const many = en.match(/You have (\d+) [a-z ]+? shaped like right triangular prisms and (\d+) [a-z ]+? shaped like right quadrilateral prisms/);
+  if (many) { const a = Number(many[1]), b = Number(many[2]); assert.ok(a >= 1 && b >= 1); return { a, b }; }
+  const one = en.match(/base a? ?(?:is a )?(triangle|quadrilateral)\b/);
+  assert.ok(one, 'prism base is a triangle or a quadrilateral: ' + en);
+  return one[1] === 'triangle' ? { a: 1, b: 0 } : { a: 0, b: 1 };
+}
+function faces(n) { return n + 2; }
 function countEdges(n) { let c = 0; for (let i = 0; i < n; i++) c += 3; return c; }   // 2 mỗi đáy n cạnh + n cạnh bên: n + n + n
 function parEq(en) {
   const m = en.match(/∠(\d) = (\d+)°\. Find ∠(\d) \((.+?) to ∠(\d)\)\./);
@@ -137,6 +154,24 @@ test('every template: 600 seeds, answers recomputed independently, bilingual, di
     }
     assert.ok(prompts.size >= 60, t.id + ' gives only ' + prompts.size + ' different questions');
   });
+});
+
+test('prisms: only triangle or quadrilateral bases; ratios in the question are in lowest terms; triangle questions name the triangle', () => {
+  const { G } = setup();
+  const gcd = (x, y) => (y ? gcd(y, x % y) : x);
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    ['t7h-pf-faces', 't7h-pf-edges', 't7h-pf-vertices', 't7h-pf-faces-edges'].forEach((id) => {
+      const q = G.question('m7-prisms', G.idOf(id, seed));
+      assert.ok(!/polygon|\b(5|6|7|8|9|10)-?sided\b/.test(q.prompt.en), q.prompt.en);
+      assert.ok(/triangle|triangular|quadrilateral|has (5|6) faces|has (9|12) edges/.test(q.prompt.en), q.prompt.en);
+    });
+    const r = G.question('m7-right-triangle-congruence', G.idOf('t7h-rt-ratio', seed)), [rb, rc] = nums(r.prompt.en);
+    assert.equal(gcd(rb, rc), 1, 'ratio in lowest terms: ' + r.prompt.en);
+    ['t7h-ti-max', 't7h-ti-min', 't7h-ti-count'].forEach((id) => {
+      const q = G.question('m7-triangle-sides', G.idOf(id, seed));
+      assert.ok(/^Tam giác [A-Z]{3} có /.test(q.prompt.vi) && /^Triangle [A-Z]{3} has /.test(q.prompt.en), q.prompt.vi);
+    });
+  }
 });
 
 test('geometry is real: every angle question describes a triangle that exists, with whole degrees', () => {

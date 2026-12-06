@@ -70,10 +70,16 @@
       seen.push(e.value);
       errors.push({ value: e.value, code: e.code, feedback: e.feedback });
     });
+    // A mistake like 1/3 = 0.333333… is typed rounded (0,33): match it within 0.006 when nothing else is that close.
+    if (real) errors.forEach(function (e) {
+      if (Math.abs(e.value * 1000 - Math.round(e.value * 1000)) < 1e-6) return;
+      var tol = 0.006 + (raw.tolerance || 0);
+      if (seen.every(function (v) { return v === e.value || Math.abs(v - e.value) > 2 * tol; })) e.tolerance = 0.006;
+    });
     return {
       id: idOf(t.id, seed), type: 'numeric', kind: 'compute', gen: true, template: t.id, skill: t.skill, yccd: t.yccd || null, level: t.level || 1,
       prompt: raw.prompt, answer: raw.answer, tolerance: real ? (raw.tolerance || 0) : 0, unit: raw.unit || undefined, num: real ? 'real' : 'whole',
-      commonErrors: errors.map(function (e) { return { value: e.value, code: e.code, feedback: e.feedback }; }),
+      commonErrors: errors.map(function (e) { var c = { value: e.value, code: e.code, feedback: e.feedback }; if (e.tolerance) c.tolerance = e.tolerance; return c; }),
       wrongFeedback: raw.wrongFeedback, explain: raw.explain
     };
   }

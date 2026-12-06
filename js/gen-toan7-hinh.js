@@ -110,7 +110,7 @@
           'Ray ' + s[1] + s[3] + ' bisects ' + xy + '. ' + xz + ' = ' + h + '°. Find ' + xy + '.'),
         answer: ans, unit: DEG,
         errors: [
-          E('forgot-double', h, 'Con mới tìm một nửa. ' + h + '° chỉ là một phần, góc cả bài là hai phần bằng nhau.', 'You gave only one half. ' + h + '° is one part; the whole angle is two equal parts.'),
+          E('forgot-double', h, 'Con mới tìm một nửa. ' + h + '° chỉ là một phần, cả ' + xy + ' gồm hai phần bằng nhau.', 'You gave only one half. ' + h + '° is one part; the whole ' + xy + ' is two equal parts.'),
           E('supplement', 180 - h, 'Con lấy 180° trừ. Ở đây không có góc kề bù, chỉ có tia phân giác, nên nhân đôi.', 'You took it from 180°. There is no linear pair here, only a bisector, so double.')
         ],
         wrongFeedback: q('Phân giác chia góc làm hai phần bằng nhau. Cả góc gấp đôi một phần.', 'A bisector makes two equal parts. The whole angle is twice one part.'),
@@ -284,9 +284,10 @@
       };
     } });
 
+  function gcd(x, y) { return y ? gcd(y, x % y) : x; }
   var RATIOS = (function () {
-    var out = [], sums = [3, 5, 6, 9, 10, 15, 18, 30, 45];
-    sums.forEach(function (s) { for (var p = 1; p < s / 2; p++) out.push([p, s - p, 90 / s]); });
+    var out = [], sums = [3, 5, 6, 9, 10, 15, 18, 30];
+    sums.forEach(function (s) { for (var p = 1; p < s / 2; p++) if (gcd(p, s - p) === 1) out.push([p, s - p, 90 / s]); });
     return out;
   })();
   G.define({ id: 't7h-rt-ratio', lesson: 'm7-right-triangle-congruence', skill: 'rt-angle', level: 3, num: 'real',
@@ -361,14 +362,14 @@
     if (distinct && a === b) b = a < 15 ? a + 1 : a - 1;
     return [a, b];
   }
-  var ABC_SIDES = [['AB', 'AC', 'BC'], ['DE', 'DF', 'EF'], ['MN', 'MP', 'NP']];
+  var ABC_SIDES = [['AB', 'AC', 'BC', 'ABC'], ['DE', 'DF', 'EF', 'DEF'], ['MN', 'MP', 'NP', 'MNP']];
 
   G.define({ id: 't7h-ti-max', lesson: 'm7-triangle-sides', skill: 'tri-ineq', level: 1, num: 'real',
     make: function (r) {
       var s = r.pick(ABC_SIDES), ab = twoSides(r, false), a = ab[0], b = ab[1], ans = a + b - 1;
       return {
-        prompt: q('Tam giác có ' + s[0] + ' = ' + a + ' cm, ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' dài một số nguyên cm. ' + s[2] + ' lớn nhất là bao nhiêu?',
-          'A triangle has ' + s[0] + ' = ' + a + ' cm and ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' is a whole number of cm. What is the largest ' + s[2] + '?'),
+        prompt: q('Tam giác ' + s[3] + ' có ' + s[0] + ' = ' + a + ' cm, ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' dài một số nguyên cm. ' + s[2] + ' lớn nhất là bao nhiêu?',
+          'Triangle ' + s[3] + ' has ' + s[0] + ' = ' + a + ' cm and ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' is a whole number of cm. What is the largest ' + s[2] + '?'),
         answer: ans, unit: CM,
         errors: [
           E('equal-case', a + b, 'Con lấy luôn ' + (a + b) + ' cm. Nhưng ba cạnh phải thoả ' + s[2] + ' < ' + a + ' + ' + b + ' (nhỏ hơn hẳn), nên ' + s[2] + ' bằng ' + (a + b) + ' thì ba điểm thẳng hàng.', 'You gave ' + (a + b) + ' cm. But ' + s[2] + ' must be strictly less than ' + a + ' + ' + b + '; at ' + (a + b) + ' the three points are on a line.'),
@@ -383,8 +384,8 @@
     make: function (r) {
       var s = r.pick(ABC_SIDES), ab = twoSides(r, true), a = ab[0], b = ab[1], dif = Math.abs(a - b), ans = dif + 1;
       return {
-        prompt: q('Tam giác có ' + s[0] + ' = ' + a + ' cm, ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' dài một số nguyên cm. ' + s[2] + ' nhỏ nhất là bao nhiêu?',
-          'A triangle has ' + s[0] + ' = ' + a + ' cm and ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' is a whole number of cm. What is the smallest ' + s[2] + '?'),
+        prompt: q('Tam giác ' + s[3] + ' có ' + s[0] + ' = ' + a + ' cm, ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' dài một số nguyên cm. ' + s[2] + ' nhỏ nhất là bao nhiêu?',
+          'Triangle ' + s[3] + ' has ' + s[0] + ' = ' + a + ' cm and ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' is a whole number of cm. What is the smallest ' + s[2] + '?'),
         answer: ans, unit: CM,
         errors: [
           E('equal-case', dif, 'Con lấy luôn hiệu ' + dif + ' cm. Nhưng ' + s[2] + ' phải lớn hơn hẳn hiệu hai cạnh kia, nên ' + s[2] + ' = ' + dif + ' thì ba điểm thẳng hàng.', 'You gave the difference ' + dif + ' cm. But ' + s[2] + ' must be strictly more than the difference; at ' + dif + ' the three points are on a line.'),
@@ -399,8 +400,8 @@
     make: function (r) {
       var s = r.pick(ABC_SIDES), ab = twoSides(r, false), a = ab[0], b = ab[1], dif = Math.abs(a - b), lo = dif + 1, hi = a + b - 1, ans = hi - lo + 1;
       return {
-        prompt: q('Tam giác có ' + s[0] + ' = ' + a + ' cm, ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' dài một số nguyên cm. ' + s[2] + ' có thể nhận bao nhiêu giá trị?',
-          'A triangle has ' + s[0] + ' = ' + a + ' cm and ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' is a whole number of cm. How many values can ' + s[2] + ' take?'),
+        prompt: q('Tam giác ' + s[3] + ' có ' + s[0] + ' = ' + a + ' cm, ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' dài một số nguyên cm. ' + s[2] + ' có thể nhận bao nhiêu giá trị?',
+          'Triangle ' + s[3] + ' has ' + s[0] + ' = ' + a + ' cm and ' + s[1] + ' = ' + b + ' cm. ' + s[2] + ' is a whole number of cm. How many values can ' + s[2] + ' take?'),
         answer: ans,
         errors: [
           E('no-plus-1', hi - lo, 'Con lấy lớn nhất trừ nhỏ nhất (' + hi + ' − ' + lo + ') mà quên cộng 1. Đếm từ ' + lo + ' đến ' + hi + ' thì có ' + hi + ' − ' + lo + ' + 1 số.', 'You did largest minus smallest (' + hi + ' − ' + lo + ') and forgot the +1. Counting ' + lo + ' to ' + hi + ' gives ' + hi + ' − ' + lo + ' + 1 numbers.'),
@@ -508,7 +509,7 @@
         answer: ans, unit: CM3,
         errors: [
           E('no-half', a * d * h, 'Con dùng diện tích đáy ' + a + ' × ' + d + '. Đáy là tam giác nên diện tích chỉ bằng một nửa tích đó.', 'You used base area ' + a + ' × ' + d + '. The base is a triangle, so its area is half of that product.'),
-          E('add-height', area + h, 'Con cộng diện tích đáy với chiều cao. Thể tích là diện tích đáy NHÂN chiều cao.', 'You added the base area and the height. Volume is base area TIMES height.')
+          E('add-height', area + h, 'Con cộng diện tích đáy với chiều cao. Thể tích là diện tích đáy **nhân** chiều cao.', 'You added the base area and the height. Volume is base area **times** height.')
         ],
         wrongFeedback: q('Thể tích lăng trụ = diện tích đáy × chiều cao. Đáy là tam giác: diện tích = cạnh × đường cao : 2.', 'Prism volume = base area × height. The base is a triangle: area = side × height ÷ 2.'),
         explain: X('Diện tích đáy = ' + a + ' × ' + d + ' : 2 = ' + area + ' cm². V = ' + area + ' × ' + h + ' = ' + ans + ' cm³.', 'Base area = ' + a + ' × ' + d + ' ÷ 2 = ' + area + ' cm². V = ' + area + ' × ' + h + ' = ' + ans + ' cm³.', ans)
@@ -534,74 +535,140 @@
       };
     } });
 
-  /* ====================== prism-faces (m7-prisms) ====================== */
+  /* ====================== prism-faces (m7-prisms) ======================
+   * Chương trình KNTT 7 chỉ có lăng trụ đứng tam giác (n = 3) và tứ giác (n = 4). Đa dạng đề bằng cách hỏi về
+   * một khối hoặc về nhiều khối gộp lại (a khối tam giác và b khối tứ giác). */
   var THING = [
-    ['Một lăng trụ đứng có đáy là đa giác ', ' cạnh', 'A right prism whose base is a polygon with ', ' sides'],
-    ['Một khối gỗ hình lăng trụ đứng, đáy là đa giác ', ' cạnh', 'A wooden block shaped like a right prism, its base a polygon with ', ' sides'],
-    ['Một hộp quà hình lăng trụ đứng, đáy là đa giác ', ' cạnh', 'A gift box shaped like a right prism, its base a polygon with ', ' sides'],
-    ['Một chiếc đèn lồng hình lăng trụ đứng, đáy là đa giác ', ' cạnh', 'A lantern shaped like a right prism, its base a polygon with ', ' sides'],
-    ['Một mô hình lăng trụ đứng có đáy ', ' cạnh', 'A model right prism whose base has ', ' sides']
+    ['Một lăng trụ đứng có đáy là ', '', 'A right prism whose base is a '],
+    ['Một khối gỗ hình lăng trụ đứng, đáy là ', '', 'A wooden block shaped like a right prism, its base a '],
+    ['Một hộp quà hình lăng trụ đứng, đáy là ', '', 'A gift box shaped like a right prism, its base a '],
+    ['Một chiếc đèn lồng hình lăng trụ đứng, đáy là ', '', 'A lantern shaped like a right prism, its base a ']
   ];
-  function thing(r, n) { var t = r.pick(THING); return q(t[0] + n + t[1], t[2] + n + t[3]); }
+  var BASE_NAME = { 3: ['tam giác', 'triangle'], 4: ['tứ giác', 'quadrilateral'] };
+  var OBJS = [['khối gỗ', 'wooden blocks'], ['hộp quà', 'gift boxes'], ['đèn lồng', 'lanterns'], ['mô hình', 'models']];
+  /** Mô tả một khối (n = 3 hoặc 4). */
+  function oneThing(r) {
+    var t = r.pick(THING), n = r.pick([3, 4]);
+    return { n: n, vi: t[0] + BASE_NAME[n][0], en: t[2] + BASE_NAME[n][1] };
+  }
+  /** Mô tả a khối đáy tam giác và b khối đáy tứ giác. */
+  function manyThings(r) {
+    var o = r.pick(OBJS), a = r.int(2, 7), b = r.int(2, 7);
+    return { a: a, b: b,
+      vi: 'Con có ' + a + ' ' + o[0] + ' hình lăng trụ đứng tam giác và ' + b + ' ' + o[0] + ' hình lăng trụ đứng tứ giác',
+      en: 'You have ' + a + ' ' + o[1] + ' shaped like right triangular prisms and ' + b + ' ' + o[1] + ' shaped like right quadrilateral prisms' };
+  }
+  var HAS = [['Một lăng trụ đứng', 'A right prism'], ['Một khối gỗ hình lăng trụ đứng', 'A wooden block shaped like a right prism'], ['Một hộp quà hình lăng trụ đứng', 'A gift box shaped like a right prism']];
 
   G.define({ id: 't7h-pf-faces', lesson: 'm7-prisms', skill: 'prism-faces', level: 1, num: 'real',
     make: function (r) {
-      var n = r.int(3, 20), th = thing(r, n), ans = n + 2;
+      if (r.next() < 0.5) {
+        var t = oneThing(r), n = t.n, ans = n + 2;
+        return {
+          prompt: q(t.vi + '. Có tất cả bao nhiêu mặt?', t.en + '. How many faces does it have in all?'),
+          answer: ans,
+          errors: [
+            E('side-only', n, 'Con mới đếm các mặt bên. Còn hai mặt đáy nữa (trên và dưới).', 'You counted only the side faces. There are two base faces too (top and bottom).'),
+            E('one-base', n + 1, 'Con đếm thiếu một mặt đáy. Lăng trụ có hai mặt đáy, trên và dưới.', 'You missed one base. A prism has two bases, top and bottom.')
+          ],
+          wrongFeedback: q('Đáy có ' + n + ' cạnh thì có ' + n + ' mặt bên. Cộng thêm 2 mặt đáy.', 'A base with ' + n + ' sides gives ' + n + ' side faces. Add the 2 bases.'),
+          explain: X(n + ' mặt bên và 2 mặt đáy: ' + n + ' + 2 = ' + ans + '.', n + ' side faces and 2 bases: ' + n + ' + 2 = ' + ans + '.', ans)
+        };
+      }
+      var m = manyThings(r), a = m.a, b = m.b, ans2 = 5 * a + 6 * b, side = 3 * a + 4 * b;
       return {
-        prompt: q(th.vi + '. Có tất cả bao nhiêu mặt?', th.en + '. How many faces does it have in all?'),
-        answer: ans,
+        prompt: q(m.vi + '. Tất cả có bao nhiêu mặt?', m.en + '. How many faces do they have in all?'),
+        answer: ans2,
         errors: [
-          E('side-only', n, 'Con mới đếm các mặt bên. Còn hai mặt đáy nữa (trên và dưới).', 'You counted only the side faces. There are two base faces too (top and bottom).'),
-          E('one-base', n + 1, 'Con đếm thiếu một mặt đáy. Lăng trụ có hai mặt đáy, trên và dưới.', 'You missed one base. A prism has two bases, top and bottom.')
+          E('side-only', side, 'Con mới đếm các mặt bên (' + side + '). Mỗi khối còn hai mặt đáy nữa.', 'You counted only the side faces (' + side + '). Each solid has two bases too.'),
+          E('one-base', side + a + b, 'Con đếm thiếu một mặt đáy ở mỗi khối. Mỗi lăng trụ có hai mặt đáy.', 'You missed one base on each solid. Every prism has two bases.')
         ],
-        wrongFeedback: q('Đáy có ' + n + ' cạnh thì có ' + n + ' mặt bên. Cộng thêm 2 mặt đáy.', 'A base with ' + n + ' sides gives ' + n + ' side faces. Add the 2 bases.'),
-        explain: X(n + ' mặt bên và 2 mặt đáy: ' + n + ' + 2 = ' + ans + '.', n + ' side faces and 2 bases: ' + n + ' + 2 = ' + ans + '.', ans)
+        wrongFeedback: q('Lăng trụ đáy tam giác có 3 + 2 = 5 mặt, đáy tứ giác có 4 + 2 = 6 mặt. Nhân với số khối rồi cộng lại.', 'A triangular prism has 3 + 2 = 5 faces, a quadrilateral one has 4 + 2 = 6. Multiply by how many of each, then add.'),
+        explain: X('Lăng trụ tam giác có 5 mặt, lăng trụ tứ giác có 6 mặt. Tổng: ' + a + ' × 5 + ' + b + ' × 6 = ' + (5 * a) + ' + ' + (6 * b) + ' = ' + ans2 + '.', 'A triangular prism has 5 faces, a quadrilateral one has 6. Total: ' + a + ' × 5 + ' + b + ' × 6 = ' + (5 * a) + ' + ' + (6 * b) + ' = ' + ans2 + '.', ans2)
       };
     } });
 
   G.define({ id: 't7h-pf-edges', lesson: 'm7-prisms', skill: 'prism-faces', level: 2, num: 'real',
     make: function (r) {
-      var n = r.int(3, 20), th = thing(r, n), ans = 3 * n;
+      if (r.next() < 0.5) {
+        var t = oneThing(r), n = t.n, ans = 3 * n;
+        return {
+          prompt: q(t.vi + '. Có tất cả bao nhiêu cạnh?', t.en + '. How many edges does it have in all?'),
+          answer: ans,
+          errors: [
+            E('no-sides', 2 * n, 'Con đếm cạnh của hai đáy, ' + n + ' + ' + n + ', mà quên các cạnh bên. Có ' + n + ' cạnh bên nữa.', 'You counted the edges of the two bases, ' + n + ' + ' + n + ', and forgot the lateral edges. There are ' + n + ' more.'),
+            E('faces', n + 2, 'Con đếm số mặt (' + n + ' + 2). Đề hỏi số cạnh: hai đáy mỗi đáy ' + n + ' cạnh, cộng ' + n + ' cạnh bên.', 'You counted faces (' + n + ' + 2). The question asks for edges: ' + n + ' on each base, plus ' + n + ' lateral edges.')
+          ],
+          wrongFeedback: q('Mỗi đáy có ' + n + ' cạnh. Thêm ' + n + ' cạnh bên nối hai đáy.', 'Each base has ' + n + ' edges. Add ' + n + ' lateral edges joining the bases.'),
+          explain: X('Hai đáy: ' + n + ' + ' + n + ' = ' + (2 * n) + ' cạnh. Cạnh bên: ' + n + '. Tổng ' + (2 * n) + ' + ' + n + ' = ' + ans + '.', 'Two bases: ' + n + ' + ' + n + ' = ' + (2 * n) + ' edges. Lateral edges: ' + n + '. Total ' + (2 * n) + ' + ' + n + ' = ' + ans + '.', ans)
+        };
+      }
+      var m = manyThings(r), a = m.a, b = m.b, ans2 = 9 * a + 12 * b;
       return {
-        prompt: q(th.vi + '. Có tất cả bao nhiêu cạnh?', th.en + '. How many edges does it have in all?'),
-        answer: ans,
+        prompt: q(m.vi + '. Tất cả có bao nhiêu cạnh?', m.en + '. How many edges do they have in all?'),
+        answer: ans2,
         errors: [
-          E('no-sides', 2 * n, 'Con đếm cạnh của hai đáy, ' + n + ' + ' + n + ', mà quên các cạnh bên. Có ' + n + ' cạnh bên nữa.', 'You counted the edges of the two bases, ' + n + ' + ' + n + ', and forgot the lateral edges. There are ' + n + ' more.'),
-          E('faces', n + 2, 'Con đếm số mặt (' + n + ' + 2). Đề hỏi số cạnh: hai đáy mỗi đáy ' + n + ' cạnh, cộng ' + n + ' cạnh bên.', 'You counted faces (' + n + ' + 2). The question asks for edges: ' + n + ' on each base, plus ' + n + ' lateral edges.')
+          E('no-sides', 6 * a + 8 * b, 'Con mới đếm cạnh của các mặt đáy, quên các cạnh bên. Mỗi khối còn có cạnh bên nối hai đáy.', 'You counted only the base edges and forgot the lateral edges. Each solid also has lateral edges joining its bases.'),
+          E('faces', 5 * a + 6 * b, 'Con đếm số mặt. Đề hỏi số cạnh: lăng trụ tam giác có 9 cạnh, lăng trụ tứ giác có 12 cạnh.', 'You counted faces. The question asks for edges: a triangular prism has 9 and a quadrilateral one has 12.')
         ],
-        wrongFeedback: q('Mỗi đáy có ' + n + ' cạnh. Thêm ' + n + ' cạnh bên nối hai đáy.', 'Each base has ' + n + ' edges. Add ' + n + ' lateral edges joining the bases.'),
-        explain: X('Hai đáy: ' + n + ' + ' + n + ' = ' + (2 * n) + ' cạnh. Cạnh bên: ' + n + '. Tổng ' + (2 * n) + ' + ' + n + ' = ' + ans + '.', 'Two bases: ' + n + ' + ' + n + ' = ' + (2 * n) + ' edges. Lateral edges: ' + n + '. Total ' + (2 * n) + ' + ' + n + ' = ' + ans + '.', ans)
+        wrongFeedback: q('Lăng trụ đáy n cạnh có 3 × n cạnh: tam giác 9 cạnh, tứ giác 12 cạnh. Nhân với số khối rồi cộng lại.', 'A prism with an n-sided base has 3 × n edges: 9 for a triangle base, 12 for a quadrilateral. Multiply by how many of each, then add.'),
+        explain: X('Lăng trụ tam giác có 9 cạnh, lăng trụ tứ giác có 12 cạnh. Tổng: ' + a + ' × 9 + ' + b + ' × 12 = ' + (9 * a) + ' + ' + (12 * b) + ' = ' + ans2 + '.', 'A triangular prism has 9 edges, a quadrilateral one has 12. Total: ' + a + ' × 9 + ' + b + ' × 12 = ' + (9 * a) + ' + ' + (12 * b) + ' = ' + ans2 + '.', ans2)
       };
     } });
 
-  var HAS = [['Một lăng trụ đứng', 'A right prism'], ['Một khối gỗ hình lăng trụ đứng', 'A wooden block shaped like a right prism'], ['Một hộp quà hình lăng trụ đứng', 'A gift box shaped like a right prism']];
   G.define({ id: 't7h-pf-vertices', lesson: 'm7-prisms', skill: 'prism-faces', level: 3, num: 'real',
     make: function (r) {
-      var f = r.int(5, 30), h = r.pick(HAS), n = f - 2, ans = 2 * n;
+      if (r.next() < 0.4) {
+        var f = r.pick([5, 6]), h = r.pick(HAS), n = f - 2, ans = 2 * n;
+        return {
+          prompt: q(h[0] + ' có ' + f + ' mặt. Hỏi nó có bao nhiêu đỉnh?', h[1] + ' has ' + f + ' faces. How many vertices does it have?'),
+          answer: ans,
+          errors: [
+            E('base-sides', n, 'Con tìm ra số cạnh của đáy (' + n + ') rồi dừng. Mỗi đáy có ' + n + ' đỉnh, hai đáy thì gấp đôi.', 'You found the number of sides of the base (' + n + ') and stopped. Each base has ' + n + ' vertices, and there are two bases.'),
+            E('twice-faces', 2 * f, 'Con nhân đôi số mặt. Phải bớt 2 mặt đáy trước để ra số cạnh đáy, rồi mới nhân đôi.', 'You doubled the number of faces. First remove the 2 bases to get the sides of the base, then double.')
+          ],
+          wrongFeedback: q('Số mặt bên = số mặt − 2 = số cạnh của đáy. Số đỉnh = 2 × số cạnh của đáy.', 'Side faces = faces − 2 = number of sides of the base. Vertices = 2 × sides of the base.'),
+          explain: X('Bớt 2 mặt đáy: ' + f + ' − 2 = ' + n + ' mặt bên, nên đáy có ' + n + ' cạnh. Số đỉnh: 2 × ' + n + ' = ' + ans + '.', 'Take off the 2 bases: ' + f + ' − 2 = ' + n + ' side faces, so the base has ' + n + ' sides. Vertices: 2 × ' + n + ' = ' + ans + '.', ans)
+        };
+      }
+      var m = manyThings(r), a = m.a, b = m.b, ans2 = 6 * a + 8 * b;
       return {
-        prompt: q(h[0] + ' có ' + f + ' mặt. Hỏi nó có bao nhiêu đỉnh?', h[1] + ' has ' + f + ' faces. How many vertices does it have?'),
-        answer: ans,
+        prompt: q(m.vi + '. Tất cả có bao nhiêu đỉnh?', m.en + '. How many vertices do they have in all?'),
+        answer: ans2,
         errors: [
-          E('base-sides', n, 'Con tìm ra số cạnh của đáy (' + n + ') rồi dừng. Mỗi đáy có ' + n + ' đỉnh, hai đáy thì gấp đôi.', 'You found the number of sides of the base (' + n + ') and stopped. Each base has ' + n + ' vertices, and there are two bases.'),
-          E('twice-faces', 2 * f, 'Con nhân đôi số mặt. Phải bớt 2 mặt đáy trước để ra số cạnh đáy, rồi mới nhân đôi.', 'You doubled the number of faces. First remove the 2 bases to get the sides of the base, then double.')
+          E('one-base', 3 * a + 4 * b, 'Con mới đếm đỉnh của một mặt đáy ở mỗi khối. Mỗi khối có hai mặt đáy nên số đỉnh gấp đôi.', 'You counted the vertices of only one base on each solid. Each solid has two bases, so double it.'),
+          E('edges', 9 * a + 12 * b, 'Con đếm số cạnh. Đề hỏi số đỉnh: lăng trụ tam giác có 6 đỉnh, lăng trụ tứ giác có 8 đỉnh.', 'You counted edges. The question asks for vertices: a triangular prism has 6 and a quadrilateral one has 8.')
         ],
-        wrongFeedback: q('Số mặt bên = số mặt − 2 = số cạnh của đáy. Số đỉnh = 2 × số cạnh của đáy.', 'Side faces = faces − 2 = number of sides of the base. Vertices = 2 × sides of the base.'),
-        explain: X('Bớt 2 mặt đáy: ' + f + ' − 2 = ' + n + ' mặt bên, nên đáy có ' + n + ' cạnh. Số đỉnh: 2 × ' + n + ' = ' + ans + '.', 'Take off the 2 bases: ' + f + ' − 2 = ' + n + ' side faces, so the base has ' + n + ' sides. Vertices: 2 × ' + n + ' = ' + ans + '.', ans)
+        wrongFeedback: q('Số đỉnh = 2 × số cạnh của đáy: tam giác 6 đỉnh, tứ giác 8 đỉnh. Nhân với số khối rồi cộng lại.', 'Vertices = 2 × sides of the base: 6 for a triangle base, 8 for a quadrilateral. Multiply by how many of each, then add.'),
+        explain: X('Lăng trụ tam giác có 6 đỉnh, lăng trụ tứ giác có 8 đỉnh. Tổng: ' + a + ' × 6 + ' + b + ' × 8 = ' + (6 * a) + ' + ' + (8 * b) + ' = ' + ans2 + '.', 'A triangular prism has 6 vertices, a quadrilateral one has 8. Total: ' + a + ' × 6 + ' + b + ' × 8 = ' + (6 * a) + ' + ' + (8 * b) + ' = ' + ans2 + '.', ans2)
       };
     } });
 
   G.define({ id: 't7h-pf-faces-edges', lesson: 'm7-prisms', skill: 'prism-faces', level: 3, num: 'real',
     make: function (r) {
-      var n = r.int(3, 30), h = r.pick(HAS), e = 3 * n, ans = n + 2;
+      if (r.next() < 0.4) {
+        var n = r.pick([3, 4]), h = r.pick(HAS), e = 3 * n, ans = n + 2;
+        return {
+          prompt: q(h[0] + ' có ' + e + ' cạnh. Hỏi nó có bao nhiêu mặt?', h[1] + ' has ' + e + ' edges. How many faces does it have?'),
+          answer: ans,
+          errors: [
+            E('no-bases', n, 'Con tìm ra ' + n + ' rồi dừng. Đó là số mặt bên. Còn hai mặt đáy nữa.', 'You found ' + n + ' and stopped. That is the number of side faces. There are two bases too.'),
+            E('one-base', n + 1, 'Con đếm thiếu một mặt đáy. Lăng trụ có hai mặt đáy.', 'You missed one base. A prism has two bases.')
+          ],
+          wrongFeedback: q('Số cạnh = 3 × số cạnh của đáy. Chia số cạnh cho 3, rồi cộng 2 mặt đáy.', 'Edges = 3 × sides of the base. Divide the edges by 3, then add the 2 bases.'),
+          explain: X('Số cạnh của đáy: ' + e + ' : 3 = ' + n + ', nên có ' + n + ' mặt bên. Cộng 2 mặt đáy: ' + n + ' + 2 = ' + ans + '.', 'Sides of the base: ' + e + ' ÷ 3 = ' + n + ', so ' + n + ' side faces. Add the 2 bases: ' + n + ' + 2 = ' + ans + '.', ans)
+        };
+      }
+      var m = manyThings(r), a = m.a, b = m.b, ans2 = 3 * a + 4 * b;
       return {
-        prompt: q(h[0] + ' có ' + e + ' cạnh. Hỏi nó có bao nhiêu mặt?', h[1] + ' has ' + e + ' edges. How many faces does it have?'),
-        answer: ans,
+        prompt: q(m.vi + '. Tất cả có bao nhiêu mặt bên?', m.en + '. How many side faces do they have in all?'),
+        answer: ans2,
         errors: [
-          E('no-bases', n, 'Con tìm ra ' + n + ' rồi dừng. Đó là số mặt bên. Còn hai mặt đáy nữa.', 'You found ' + n + ' and stopped. That is the number of side faces. There are two bases too.'),
-          E('one-base', n + 1, 'Con đếm thiếu một mặt đáy. Lăng trụ có hai mặt đáy.', 'You missed one base. A prism has two bases.')
+          E('with-bases', 5 * a + 6 * b, 'Con đếm cả hai mặt đáy của mỗi khối. Đề chỉ hỏi các mặt bên.', 'You counted the two bases of each solid too. The question asks only for side faces.'),
+          E('bases-only', 2 * (a + b), 'Con đếm các mặt đáy (mỗi khối hai mặt). Đề hỏi các mặt bên.', 'You counted the base faces (two per solid). The question asks for the side faces.')
         ],
-        wrongFeedback: q('Số cạnh = 3 × số cạnh của đáy. Chia số cạnh cho 3, rồi cộng 2 mặt đáy.', 'Edges = 3 × sides of the base. Divide the edges by 3, then add the 2 bases.'),
-        explain: X('Số cạnh của đáy: ' + e + ' : 3 = ' + n + ', nên có ' + n + ' mặt bên. Cộng 2 mặt đáy: ' + n + ' + 2 = ' + ans + '.', 'Sides of the base: ' + e + ' ÷ 3 = ' + n + ', so ' + n + ' side faces. Add the 2 bases: ' + n + ' + 2 = ' + ans + '.', ans)
+        wrongFeedback: q('Số mặt bên bằng số cạnh của đáy: lăng trụ tam giác có 3 mặt bên, tứ giác có 4 mặt bên. Nhân với số khối rồi cộng lại.', 'Side faces = sides of the base: 3 for a triangle base, 4 for a quadrilateral. Multiply by how many of each, then add.'),
+        explain: X('Lăng trụ tam giác có 3 mặt bên, lăng trụ tứ giác có 4 mặt bên. Tổng: ' + a + ' × 3 + ' + b + ' × 4 = ' + (3 * a) + ' + ' + (4 * b) + ' = ' + ans2 + '.', 'A triangular prism has 3 side faces, a quadrilateral one has 4. Total: ' + a + ' × 3 + ' + b + ' × 4 = ' + (3 * a) + ' + ' + (4 * b) + ' = ' + ans2 + '.', ans2)
       };
     } });
 })(typeof window !== 'undefined' ? window : globalThis);
