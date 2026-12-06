@@ -76,7 +76,9 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 8', en: 'Grade 8 maths' },
       chapters: [
         { title: { vi: 'Chương I · Đa thức', en: 'Chapter I · Polynomials' }, ids: ['m8-polynomials', 'm8-poly-ops'] },
-        { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities', 'm8-cubes'] },
+        { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities', 'm8-cubes', 'm8-factoring'] },
+        { title: { vi: 'Chương VI · Phân thức đại số', en: 'Chapter VI · Algebraic fractions' }, ids: ['m8-fractions-alg', 'm8-fractions-alg-ops'] },
+        { title: { vi: 'Chương VII · Phương trình bậc nhất và hàm số bậc nhất', en: 'Chapter VII · Linear equations and linear functions' }, ids: ['m8-linear-eq', 'm8-word-problems', 'm8-functions-graphs', 'm8-linear-function', 'm8-slope'] },
         { title: { vi: 'Chương IX · Tam giác đồng dạng', en: 'Chapter IX · Similar triangles' }, ids: ['m8-pythagoras'] }
       ] },
     { id: 'vatly8', grade: 8, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',

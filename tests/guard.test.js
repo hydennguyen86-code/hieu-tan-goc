@@ -20,9 +20,9 @@ test('reading time and blind-click threshold scale with text length and stay wit
   assert.ok(G.fastThreshold(q) <= 60);
 });
 
-test('gate: correct reason is the chosen option\'s own feedback; the right answer\'s feedback never appears', () => {
+test('gate: generated gate echoes the feedback, authored gate asks instead of echoing', () => {
   const { KL } = load({ lessons: true });
-  let checked = 0;
+  let checked = 0, authored = 0;
   KL.nodeOrder.filter((id) => KL.lessons[id]).forEach((id) => {   // placeholders (lesson being written) are skipped
     KL.mastery.scoredQuestions(KL.lessons[id]).filter((q) => q.type === 'mcq').forEach((q) => {
       const right = q.options.find((o) => o.correct);
@@ -30,8 +30,18 @@ test('gate: correct reason is the chosen option\'s own feedback; the right answe
         if (o.correct) return;
         const g = KL.guard.buildGate(q, i, KL.util.rng(i + 1));
         assert.ok(g.options.length >= 2 && g.options.length <= 3, id + '/' + q.id);
-        assert.equal(g.options.filter((x) => x.correct).length, 1);
-        assert.equal(g.options.find((x) => x.correct).text.vi, o.feedback.vi);
+        assert.equal(g.options.filter((x) => x.correct).length, 1, id + '/' + q.id);
+        /* The analysis block (js/components.js:334) prints o.feedback verbatim right above the gate, so the
+         * generated gate is a reading check and must match it word for word. An authored gate exists to ask
+         * something the child has to work out (a value, a rule, a unit), so it must NOT be that line. */
+        if (g.authored) {
+          assert.notEqual(g.options.find((x) => x.correct).text.vi, o.feedback.vi,
+            'authored gate just repeats the analysis: ' + id + '/' + q.id);
+          assert.ok(g.prompt && g.prompt.vi && g.prompt.en && g.prompt.vi !== o.feedback.vi, id + '/' + q.id);
+          authored++;
+        } else {
+          assert.equal(g.options.find((x) => x.correct).text.vi, o.feedback.vi, id + '/' + q.id);
+        }
         assert.ok(!g.options.some((x) => x.text.vi === right.feedback.vi), 'gate must not leak the right answer: ' + id + '/' + q.id);
         const texts = g.options.map((x) => x.text.vi);
         assert.equal(new Set(texts).size, texts.length, 'gate options must differ: ' + id + '/' + q.id);
@@ -40,6 +50,7 @@ test('gate: correct reason is the chosen option\'s own feedback; the right answe
     });
   });
   assert.ok(checked > 150);
+  assert.ok(authored >= 20, 'đợt 11 mở đầu cho gate tự soạn, phải có hiện chứng: ' + authored);
 });
 
 test('authored gate overrides the generated one', () => {
