@@ -415,7 +415,7 @@ test('air drawing: bar lengths follow AIR_MIX, droplets 2 vs 5, focus fades the 
 
 /* ================= 3. figures of the lesson ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, en without Vietnamese letters', () => {
-  assert.equal(figures.length, 30, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 31, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);

@@ -271,9 +271,22 @@
     return s + '</svg>';
   })();
 
+  var picBreathCirc = pic(
+    box(12, 18, 114, 130, TUBE_EDGE, '#e0f2fe') +
+    lab(69, 54, 'Phế nang', 'Alveoli', TUBE_EDGE, 18) +
+    lab(69, 92, 'nhận O₂', 'O₂ in', O2C, 18) +
+    lab(69, 126, 'thải CO₂', 'CO₂ out', CO2C, 18) +
+    box(274, 18, 114, 130, '#ca8a04', '#fef9c3') +
+    lab(331, 54, 'Tế bào', 'Cells', '#a16207', 18) +
+    lab(331, 92, 'dùng O₂', 'use O₂', O2C, 18) +
+    lab(331, 126, 'tạo CO₂', 'make CO₂', CO2C, 18) +
+    arrow(130, 56, 268, 56, RICH, 6) + lab(200, 42, 'Máu giàu O₂', 'O₂-rich blood', RICH, 18) +
+    arrow(268, 116, 130, 116, POOR, 6) + lab(200, 142, 'Máu mang CO₂', 'CO₂-rich blood', POOR, 18) +
+    lab(200, 198, 'Phổi nạp O₂, máu chở hai chiều tới tế bào', 'Lungs load O₂; blood carries gases both ways', INK, 18), 226);
+
   KL.registerLesson({
     id: 'b8-breathing',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Hơi thở ra của con đã đi qua phổi. Trong đó còn oxygen không, và không khí vào phổi bằng cách nào khi phổi chẳng có cơ?',
       'Your breath out has been through your lungs. Is there still oxygen in it, and how does air get into lungs that have no muscle?'),
@@ -533,7 +546,8 @@
         figure: { svg: picStages, alt: q('Ba khâu của hô hấp: thông khí ở phổi, trao đổi khí ở phổi, trao đổi khí ở tế bào.', 'The three stages of respiration: ventilation, gas exchange in the lungs, gas exchange in the cells.') },
         questions: [
           { id: 'a-circulation', type: 'mcq', kind: 'connect',
-            prompt: q('Ở bài máu và tuần hoàn, máu theo động mạch phổi đi tới phổi. Máu này thế nào, và khi rời phổi thì ra sao?', 'In the lesson on blood and circulation, blood reaches the lungs through the pulmonary artery. What is that blood like, and what is it like when it leaves?'),
+            figure: { svg: picBreathCirc, alt: q('Sơ đồ nối hai chiều giữa phế nang ở phổi và tế bào cơ thể: mũi tên đỏ đưa máu giàu O₂ từ phổi tới tế bào, mũi tên tím đưa máu mang CO₂ từ tế bào về phế nang.', 'Two-way diagram between lung alveoli and body cells: a red arrow carries O₂-rich blood to cells, a purple arrow returns CO₂-rich blood to the alveoli.') },
+            prompt: q('Nhìn sơ đồ nối hô hấp và tuần hoàn. Máu theo động mạch phổi tới phổi thế nào, và khi rời phổi thì ra sao?', 'Look at the diagram linking breathing and circulation. What is the blood arriving in the pulmonary artery like, and what is it like when it leaves?'),
             options: [
               { text: q('Nghèo O₂; nhận O₂ ở phế nang, rời phổi giàu O₂', 'Low in O₂; it picks up O₂ in the alveoli and leaves rich in O₂'), correct: true, feedback: q('Động mạch phổi chở máu nghèo O₂ từ tim tới phổi. Qua mao mạch phế nang, máu nhận O₂, thải CO₂, rồi theo tĩnh mạch phổi về tim.', 'The pulmonary artery carries blood low in O₂ from the heart to the lungs. In the capillaries round the alveoli it picks up O₂ and drops CO₂, then returns to the heart in the pulmonary veins.') },
               { text: q('Giàu O₂, vì máu trong mọi động mạch đều giàu O₂', 'Rich in O₂, because blood in arteries is always rich in O₂'), feedback: q('Động mạch phổi là ngoại lệ, chở máu nghèo O₂. Động mạch là mạch đưa máu đi khỏi tim, không phải mạch chở máu giàu O₂.', 'The pulmonary artery is the exception: it carries blood low in O₂. An artery is a vessel taking blood away from the heart, not one that always carries O₂-rich blood.') },

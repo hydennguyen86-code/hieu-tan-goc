@@ -242,15 +242,30 @@
     return s + '</svg>';
   })();
 
-  /* ---------------- apply: Minh's tray ---------------- */
+  /* ---------------- apply: Minh's tray & bridge to circulation ---------------- */
   var picMinh = pic(
     '<rect x="14" y="20" width="372" height="120" rx="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>' +
     icon('rice', 66, 80, 0.95) + icon('meat', 155, 80, 0.95) + icon('friedegg', 244, 80, 1) + icon('soda', 333, 82, 0.95) +
     lab(66, 166, 'cơm', 'rice', INK) + lab(155, 166, 'thịt rang', 'fried pork', INK) + lab(244, 166, 'trứng rán', 'fried egg', INK) + lab(333, 166, 'nước ngọt', 'fizzy drink', INK), 196);
 
+  var picDigestCircCell = pic(
+    box(10, 22, 114, 134, PINK, '#fff1f2') +
+    D.villus(67, 112, 56, 36, false) + D.glu(48, 46, 7) + D.aa(86, 46, 1, 7) +
+    lab(67, 138, 'Ruột non', 'Small gut', PINK, 18) +
+    arrow(128, 86, 152, 86, RED, 5) +
+    box(156, 22, 108, 134, RED, '#fef2f2') +
+    '<rect x="168" y="64" width="84" height="26" rx="13" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' +
+    D.glu(194, 77, 6) + D.aa(224, 77, 1, 6) +
+    lab(210, 138, 'Máu', 'Blood', RED, 18) +
+    arrow(268, 86, 292, 86, RED, 5) +
+    box(296, 22, 94, 134, ORANGE, '#fffbeb') +
+    '<circle cx="343" cy="76" r="24" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/><circle cx="343" cy="76" r="7" fill="#ca8a04"/>' +
+    lab(343, 138, 'Tế bào', 'Cells', ORANGE, 18) +
+    lab(200, 196, 'Tiêu hoá → Tuần hoàn → Tế bào', 'Digestion → Circulation → Cells', INK, 18), 220);
+
   KL.registerLesson({
     id: 'b8-digestion',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Nhai cơm thật lâu, con thấy miệng ngọt dần. Vậy bữa cơm đi qua những đâu, biến thành gì, và vào máu ở chỗ nào?', en: 'Chew rice for a long time and it starts to taste sweet. So where does a meal go, what does it become, and where does it enter the blood?' },
 
@@ -402,7 +417,8 @@
             text: { vi: 'Ăn đủ các nhóm chất, ăn chín uống sôi, rửa tay trước khi ăn.', en: 'Eat every food group, eat cooked food and boiled water, wash hands before eating.' } }
         ],
         links: [
-          { lesson: 'c8-reactions', note: { vi: 'Tiêu hoá hoá học là một biến đổi hoá học vì enzyme cắt tinh bột thành glucose, tạo ra chất mới.', en: 'Chemical digestion is a chemical change: enzymes cut starch into glucose, making a new substance.' } }
+          { lesson: 'c8-reactions', note: { vi: 'Tiêu hoá hoá học là một biến đổi hoá học vì enzyme cắt tinh bột thành glucose, tạo ra chất mới.', en: 'Chemical digestion is a chemical change: enzymes cut starch into glucose, making a new substance.' } },
+          { lesson: 'b8-circulation', note: { vi: 'Lông ruột hấp thụ glucose và amino acid vào mao mạch máu, rồi hệ tuần hoàn chở chất dinh dưỡng tới từng tế bào.', en: 'Villi absorb glucose and amino acids into blood capillaries, and circulation carries them to every cell.' } }
         ]
       },
 
@@ -528,7 +544,17 @@
               { text: { vi: 'Đồ chín luôn nhiều chất dinh dưỡng hơn đồ sống', en: 'Cooked food always has more nutrients than raw' }, feedback: { vi: 'Nấu chín không thêm chất dinh dưỡng, có khi còn làm mất bớt vitamin. Lí do chính là diệt mầm bệnh.', en: 'Cooking adds no nutrients and can even lose some vitamins. The main reason is to kill germs.' } },
               { text: { vi: 'Nước sôi giúp enzyme trong ruột chạy nhanh hơn', en: 'Boiled water makes gut enzymes work faster' }, feedback: { vi: 'Nước nguội rồi mới uống, nên không làm enzyme nhanh hơn. Đun sôi là để diệt mầm bệnh.', en: 'You drink the water once it has cooled, so it does not speed up enzymes. Boiling is to kill germs.' } }
             ],
-            explain: { vi: 'Ăn chín, uống sôi, rửa tay trước khi ăn đều nhằm chặn mầm bệnh vào ống tiêu hoá.', en: 'Cooked food, boiled water and clean hands all stop germs getting into the digestive tract.' } }
+            explain: { vi: 'Ăn chín, uống sôi, rửa tay trước khi ăn đều nhằm chặn mầm bệnh vào ống tiêu hoá.', en: 'Cooked food, boiled water and clean hands all stop germs getting into the digestive tract.' } },
+
+          { id: 'a-to-circulation', type: 'mcq', kind: 'connect',
+            figure: { svg: picDigestCircCell, alt: { vi: 'Sơ đồ nối ba hệ: ruột non có lông ruột hấp thụ glucose và amino acid, mũi tên đỏ đưa sang máu tuần hoàn, rồi mũi tên đỏ đưa tới tế bào cơ thể.', en: 'Bridge diagram: small intestine villi absorb glucose and amino acids, a red arrow leads to circulating blood, and another red arrow leads to body cells.' } },
+            prompt: { vi: 'Nhìn sơ đồ nối tiêu hoá và tuần hoàn. Sau bữa cơm, làm thế nào glucose tới được tế bào cơ ở chân?', en: 'Look at the diagram linking digestion and circulation. After a meal, how does glucose reach muscle cells in your legs?' },
+            options: [
+              { text: { vi: 'Lông ruột hấp thụ vào máu, máu chở tới tế bào', en: 'Villi absorb it into blood, which carries it to cells' }, correct: true, feedback: { vi: 'Ruột non cắt tinh bột thành glucose và hấp thụ qua lông ruột vào mao mạch, rồi hệ tuần hoàn đưa đi khắp cơ thể.', en: 'The small intestine cuts starch into glucose and absorbs it through villi into capillaries, then circulation delivers it.' } },
+              { text: { vi: 'Ruột non tự kéo dài xuống chân để đưa trực tiếp', en: 'The small intestine stretches down to the legs directly' }, feedback: { vi: 'Ruột non cuộn gọn trong ổ bụng. Hệ tuần hoàn mới là mạng lưới vận chuyển chất tới mọi cơ quan.', en: 'The small intestine stays coiled in the belly. Blood circulation is what transports nutrients everywhere.' } },
+              { text: { vi: 'Hạt cơm theo mạch máu đi thẳng từ dạ dày xuống chân', en: 'Bits of rice travel in blood straight from stomach to legs' }, feedback: { vi: 'Mảnh cơm quá to không qua được thành ruột. Tinh bột phải cắt thành glucose ở ruột non rồi mới vào máu.', en: 'Rice bits are too big to cross the gut wall. Starch must become glucose in the small intestine before entering blood.' } }
+            ],
+            explain: { vi: 'Hệ tiêu hoá biến thức ăn thành chất nhỏ và hấp thụ ở ruột non, còn hệ tuần hoàn chở chất đó tới từng tế bào.', en: 'Digestion breaks food down and absorbs it in the small intestine; circulation carries those nutrients to every cell.' } }
         ],
         mission: { vi: 'Rửa tay sạch, rồi lấy một miếng cơm trắng nhỏ, nhai thật kĩ khoảng một phút mới nuốt. Vị cơm thay đổi thế nào? Con giải thích bằng enzyme trong nước bọt. Tối nay, con xem bữa cơm nhà mình đã đủ các tầng của tháp dinh dưỡng chưa.', en: 'Wash your hands, then chew a small mouthful of plain rice for about a minute before swallowing. How does the taste change? Explain it with the enzyme in saliva. Tonight, check whether your family dinner has every level of the food pyramid.' }
       },

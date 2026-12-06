@@ -12,6 +12,7 @@ const FLOWS = [
   ['today-path', 'kiểm tra đầu vào, luyện kỹ năng, hỏi lại, ôn trộn, bài tiêu biểu (lớp 3, lớp 7)'],
   ['today-report', 'nộp đề → luyện phần sai nhiều nhất, báo cáo bố mẹ, hồ sơ mới và cũ'],
   ['hoa7-bai-ngan', 'Hóa trị và công thức: ba bài đủ 7 bước và thao tác widget'],
+  ['science8-path', 'Sinh học 8: đầu vào, luyện, ôn lại và báo cáo'],
   ['science7-path', 'Hóa 7, Vật lý 7 và Sinh 7: đầu vào, đề ôn, luyện, ôn lại và báo cáo'],
   ['gen-path-7', 'câu sinh Toán 7: lỗi sai điển hình, đáp số âm bằng nút ±, số thập phân, hỏi lại bằng câu khác'],
   ['mock-exams', 'đề thi thử: làm, nộp, xem lại'],
