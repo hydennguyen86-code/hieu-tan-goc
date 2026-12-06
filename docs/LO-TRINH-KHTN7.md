@@ -27,6 +27,17 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 
 16 kỹ năng, 88 câu bài đã gắn kỹ năng.
 
+### Yêu cầu cần đạt (Chương trình 2018)
+
+Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt hoahoc7 (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `KL.skillMap.yccd`. Mã chưa đối chiếu nguyên văn: K7-HOATRI-1, K7-HOATRI-2.
+
+| Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
+|---|---|---|---|---|---|---|
+| K7-HOATRI-1 | Phân tử | Hoá trị và công thức | 1 | `c7-valence-from-formula` | 8 | — |
+| K7-HOATRI-2 | Phân tử | Viết công thức | 1 | `c7-formula-write-ratio`, `c7-formula-check-error` | 16 | — |
+
+Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `c7-atom-parts`, `c7-atom-mass`, `c7-element-id`, `c7-element-table`, `c7-table-layout`, `c7-substance`, `c7-bond-model`, `c7-substance-properties`, `c7-bond-ion`, `c7-bond-share`, `c7-valence-read`, `c7-formula-build`, `c7-mass-percent`.
+
 ### "Con đang ở đâu?" (7 câu)
 
 - Nguyên tử và nguyên tố · `c7-atom-parts` · c7-atom/c-count: Một nguyên tử trung hoà có 11 proton và 12 neutron. Nó có bao nhiêu e…
@@ -66,6 +77,18 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 13 | — | — | 12 |
 
 18 kỹ năng, 139 câu bài đã gắn kỹ năng.
+
+### Yêu cầu cần đạt (Chương trình 2018)
+
+Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt vatly7 (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `KL.skillMap.yccd`. Mã chưa đối chiếu nguyên văn: K7-TOCDO-1, K7-TOCDO-2, K7-TOCDO-3.
+
+| Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
+|---|---|---|---|---|---|---|
+| K7-TOCDO-1 | Tốc độ | Đo và tính tốc độ | 1 | `p7-speed-calc` | 8 | — |
+| K7-TOCDO-2 | Tốc độ | Đồ thị quãng đường – thời gian | 1 | `p7-speed-graph` | 6 | — |
+| K7-TOCDO-3 | Tốc độ | An toàn giao thông | 1 | `p7-road-safety` | 15 | — |
+
+Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `p7-method-plan`, `p7-method-data`, `p7-force-friction`, `p7-sound-travel`, `p7-sound-pitch`, `p7-echo`, `p7-noise`, `p7-light-beam`, `p7-shadow`, `p7-reflect-law`, `p7-mirror`, `p7-magnet-poles`, `p7-magnet-field`, `p7-em-design`, `p7-em-poles`.
 
 ### "Con đang ở đâu?" (8 câu)
 
