@@ -9,7 +9,8 @@
  *  - Redo: "Luyện lại câu hỏi" on the done screen clears Practice/Apply and the lesson can be passed again.
  *  - Hint: on a question that has one (p7-electromagnet p-double), the hint shows after the first wrong try.
  *  - Phone 390×844: no horizontal scroll at any step (fails); Vietnamese picture labels under 14px are listed as warnings.
- *   node tests/e2e/grade89.js [--only=phone|desktop] [--grade=8|9] [--lessons=a,b]
+ *   node tests/e2e/grade89.js [--only=phone|desktop] [--grade=8|9|3|7|3,7] [--lessons=a,b]
+ * Grades 3 and 7 use the same rules (drivers in tests/e2e/drivers-3.js and drivers-7.js).
  * Coverage table (lesson, driver, widget kinds driven, question types) -> stdout and $SHOTS/grade89-coverage.json.
  */
 'use strict';
@@ -21,7 +22,10 @@ const { autoExplore } = require('./explore-auto');
 const args = process.argv.slice(2);
 const arg = (k) => (args.find((a) => a.startsWith('--' + k + '=')) || '').split('=')[1];
 const ONLY = arg('only'), GRADE = arg('grade'), LESSONS = arg('lessons') ? arg('lessons').split(',') : null;
-const DRIVERS = Object.assign({}, require('../../scratchpad/sonnet-e2e/drivers.js'), fs.existsSync(path.join(__dirname, 'drivers-89.js')) ? require('./drivers-89.js') : {});
+const DRIVERS = Object.assign({}, require('../../scratchpad/sonnet-e2e/drivers.js'),
+  ...['drivers-89.js', 'drivers-3.js', 'drivers-7.js'].filter((f) => fs.existsSync(path.join(__dirname, f))).map((f) => require('./' + f)));
+/* grades 8 and 9 by default; --grade=3 or --grade=7 (or 3,7) runs those grades the same way */
+const GRADES = GRADE ? GRADE.split(',').map(Number) : [8, 9];
 const OUT = process.env.SHOTS || path.join(L.ROOT, 'docs', 'screenshots');
 const MIN_PX = 14;
 
@@ -91,7 +95,7 @@ async function playLesson(page, id, vp, cov) {
 (async () => {
   const cov = {}, problems = [], warnings = [];
   for (const viewport of ['phone', 'desktop'].filter((v) => !ONLY || v === ONLY)) {
-    for (const grade of [8, 9].filter((g) => !GRADE || String(g) === GRADE)) {
+    for (const grade of GRADES) {
       const { browser, context, page, errors } = await L.open({ viewport });
       await newLearner(page, 'Be Thu Lop ' + grade, grade);
       /* lessons in the order the chain opens them: always take the first available one */
@@ -157,7 +161,7 @@ async function playLesson(page, id, vp, cov) {
     const box = page.locator('.question[data-qid="p-double"]');
     await box.scrollIntoViewIfNeeded();
     check(!/Gợi ý/.test(await box.innerText()), 'hint: hidden before any try');
-    await box.locator('.num-input').fill(String(q.answer + 1 + (q.tolerance || 0)));
+    await box.locator('.num-input').fill(L.wrongNumber(q));
     await box.locator('[data-act="check"]').click();
     await box.locator('.fb-info').first().waitFor();
     check(/Gợi ý/.test(await box.innerText()), 'hint: p7-electromagnet p-double shows its hint after a wrong try');
@@ -170,5 +174,5 @@ async function playLesson(page, id, vp, cov) {
   Object.keys(cov).forEach((id) => { const r = cov[id]; console.log(id.padEnd(24) + (r.driver || '-').padEnd(8) + (r.kinds || (r.driver === 'script' ? 'scripted' : '-')).padEnd(18) + r.types.padEnd(31) + (r['explore-phone'] || '-')); });
   if (warnings.length) console.log('\nWARNINGS (picture labels under ' + MIN_PX + 'px at 390px; reported, not failed):\n - ' + warnings.join('\n - '));
   if (problems.length) { console.log('\nPROBLEMS:\n - ' + problems.join('\n - ')); process.exit(1); }
-  console.log('grade 8-9 e2e OK');
+  console.log('grade ' + GRADES.join(', ') + ' e2e OK');
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -3,6 +3,9 @@
  * then the global install of the build machine.
  */
 'use strict';
+/** A wrong numeric answer outside the tolerance. Rounded to 2 decimals so it never looks like "5.001": one separator
+ *  followed by exactly 3 digits is ambiguous (5001 or 5,001) and the app asks which number was meant instead of grading. */
+function wrongNumber(q) { return String(Math.round((q.answer + 1 + Math.ceil(q.tolerance || 0)) * 100) / 100); }
 const path = require('path');
 const fs = require('fs');
 const ROOT = path.join(__dirname, '..', '..');
@@ -146,7 +149,7 @@ async function answer(page, lessonId, where, q, mode) {
     }
     await box.locator('[data-act="check"]').click();
   } else if (q.type === 'numeric') {
-    if (mode === 'wrong-first') { await box.locator('.num-input').fill(String(q.answer + 1 + (q.tolerance || 0))); await box.locator('[data-act="check"]').click(); await ackRead(box); }
+    if (mode === 'wrong-first') { await box.locator('.num-input').fill(wrongNumber(q)); await box.locator('[data-act="check"]').click(); await ackRead(box); }
     await box.locator('.num-input').fill(String(q.answer).replace('.', ','));
     await box.locator('[data-act="check"]').click();
   } else if (q.type === 'classify') {
@@ -222,4 +225,4 @@ async function runLesson(page, id, opts) {
   return lesson;
 }
 
-module.exports = { enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };
+module.exports = { wrongNumber, enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };
