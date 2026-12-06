@@ -56,9 +56,10 @@
     S('tri-perp', 'm7-triangle-sides', 'đường vuông góc và đường xiên', 'perpendicular and oblique segments', 'p-perp c-perp-short c-perp-far a-wire a-roof'),
     S('cong-sum', 'm7-congruent-triangles', 'tổng ba góc của tam giác', 'the angle sum of a triangle', 'p-angle p-equal-base p-two-obtuse p-sum-error a-plot'),
     S('cong-case', 'm7-congruent-triangles', 'các trường hợp bằng nhau của tam giác', 'the congruence cases for triangles', 'c-included p-scale p-ssa p-order p-asa a-frames a-hinge'),
-    S('prism-faces', 'm7-prisms', 'mặt, cạnh và hình khai triển của lăng trụ', 'faces, edges and nets of prisms', 'c-count p-cube p-net a-cover'),
-    S('prism-volume', 'm7-prisms', 'thể tích hình hộp, lăng trụ', 'volume of boxes and prisms', 'p-double p-cube-volume a-trapezium'),
-    S('prism-lateral', 'm7-prisms', 'diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng', 'lateral area of boxes, cubes and right prisms', 'p-lateral-box p-lateral-err p-lateral-shape a-lateral-prism a-lateral-cube'),
+    S('box-cube', 'm7-prisms', 'hình hộp chữ nhật, hình lập phương: yếu tố và thể tích', 'rectangular prisms and cubes: parts and volume', 'p-cube p-cube-volume p-box-parts'),
+    S('prism-faces', 'm7-prisms', 'mặt, cạnh và hình khai triển của lăng trụ', 'faces, edges and nets of prisms', 'c-count p-net a-cover'),
+    S('prism-volume', 'm7-prisms', 'thể tích lăng trụ đứng', 'volume of right prisms', 'p-double a-trapezium'),
+    S('prism-lateral', 'm7-prisms', 'diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng', 'lateral area of boxes, cubes and right prisms', 'p-lateral-box p-lateral-err p-lateral-shape a-lateral-prism a-lateral-cube a-box-paper'),
     /* lessons of the đợt 8 handoff (PR #22) */
     S('pow-sign', 'm7-powers', 'dấu của luỹ thừa có cơ số âm', 'the sign of a power with a negative base', 'c-sign p-paren p-classify p-whatif p-val p-connect a-sign'),
     S('pow-rules', 'm7-powers', 'nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa', 'multiplying and dividing powers of one base, and a power of a power', 'c-samebase c-powpow p-order'),

@@ -7,7 +7,8 @@
  *   iso-angle (m7-isosceles): góc đáy và góc ở đỉnh của tam giác cân.
  *   tri-ineq (m7-triangle-sides): độ dài cạnh thứ ba (lớn nhất, nhỏ nhất, số giá trị nguyên).
  *   tm-centroid (m7-triangle-medians-bisectors): AG = 2/3 AM, GM = 1/3 AM.
- *   prism-volume, prism-faces (m7-prisms): thể tích hình hộp, lăng trụ đứng; số mặt, cạnh, đỉnh.
+ *   box-cube (m7-prisms, Bài 36): thể tích, diện tích xung quanh hình hộp chữ nhật và hình lập phương.
+ *   prism-volume, prism-faces (m7-prisms, Bài 37): thể tích lăng trụ đứng tam giác, tứ giác; số mặt, cạnh, đỉnh.
  * Số đo góc nguyên độ, tam giác luôn tồn tại thật. Đáp số luôn là số nguyên. Mỗi lỗi sai là một lỗi điển hình của kỹ năng.
  * Cách đánh số góc ∠1 … ∠8 như bài m7-parallel: ∠1–∠4 ở P, ∠5–∠8 ở Q; (3,5), (4,6) so le trong; (k, k+4) đồng vị; (4,5), (3,6) trong cùng phía.
  */
@@ -22,7 +23,7 @@
   function de(x) { return G.dec(x).en; }
   /** Lời giải: các bước, rồi "Đáp số: <số>." (khớp quy ước SPEC: kết thúc bằng đáp số). */
   function X(vi, en, ans) { return q(vi + ' Đáp số: ' + dv(ans) + '.', en + ' Answer: ' + de(ans) + '.'); }
-  var DEG = q('°', '°'), CM = q('cm', 'cm'), CM3 = q('cm³', 'cm³');
+  var DEG = q('°', '°'), CM = q('cm', 'cm'), CM2 = q('cm²', 'cm²'), CM3 = q('cm³', 'cm³');
   function skipRight(a) { return a >= 90 ? a + 1 : a; }   // bỏ 90 để "bằng nhau" và "bù nhau" khác nhau
   var TRI = [['A', 'B', 'C'], ['D', 'E', 'F'], ['M', 'N', 'P'], ['X', 'Y', 'Z']];
 
@@ -465,29 +466,29 @@
       };
     } });
 
-  /* ====================== prism-volume (m7-prisms) ====================== */
-  G.define({ id: 't7h-box-vol', lesson: 'm7-prisms', skill: 'prism-volume', level: 1, num: 'real',
+  /* ====================== box-cube (m7-prisms, Bài 36) ====================== */
+  G.define({ id: 't7h-box-vol', lesson: 'm7-prisms', skill: 'box-cube', level: 1, num: 'real',
     make: function (r) {
       var a = r.int(3, 15), b = r.int(2, 10), c = r.int(2, 9), ans = a * b * c;
       return {
         prompt: q('Hình hộp chữ nhật có chiều dài ' + a + ' cm, chiều rộng ' + b + ' cm, chiều cao ' + c + ' cm. Tính thể tích.',
-          'A cuboid is ' + a + ' cm long, ' + b + ' cm wide and ' + c + ' cm high. Find its volume.'),
+          'A rectangular prism is ' + a + ' cm long, ' + b + ' cm wide and ' + c + ' cm high. Find its volume.'),
         answer: ans, unit: CM3,
         errors: [
           E('surface', 2 * (a * b + b * c + a * c), 'Con tính diện tích toàn phần. Thể tích là dài × rộng × cao.', 'You found the total surface area. Volume is length × width × height.'),
           E('base-only', a * b, 'Con mới tính diện tích đáy ' + a + ' × ' + b + '. Còn phải nhân với chiều cao ' + c + ' cm.', 'You only found the base area ' + a + ' × ' + b + '. Multiply by the height ' + c + ' cm too.')
         ],
-        wrongFeedback: q('Thể tích hình hộp chữ nhật = diện tích đáy × chiều cao.', 'Volume of a cuboid = base area × height.'),
+        wrongFeedback: q('Thể tích hình hộp chữ nhật = diện tích đáy × chiều cao.', 'Volume of a rectangular prism = base area × height.'),
         explain: X('V = ' + a + ' × ' + b + ' × ' + c + ' = ' + (a * b) + ' × ' + c + ' = ' + ans + ' cm³.', 'V = ' + a + ' × ' + b + ' × ' + c + ' = ' + (a * b) + ' × ' + c + ' = ' + ans + ' cm³.', ans)
       };
     } });
 
-  G.define({ id: 't7h-box-height', lesson: 'm7-prisms', skill: 'prism-volume', level: 2, num: 'real',
+  G.define({ id: 't7h-box-height', lesson: 'm7-prisms', skill: 'box-cube', level: 2, num: 'real',
     make: function (r) {
       var a = r.int(3, 12), b = r.int(2, 10), h = r.int(2, 12), v = a * b * h;
       return {
         prompt: q('Hình hộp chữ nhật có thể tích ' + v + ' cm³, đáy là hình chữ nhật ' + a + ' cm × ' + b + ' cm. Tính chiều cao.',
-          'A cuboid has volume ' + v + ' cm³ and a rectangular base ' + a + ' cm × ' + b + ' cm. Find its height.'),
+          'A rectangular prism has volume ' + v + ' cm³ and a rectangular base ' + a + ' cm × ' + b + ' cm. Find its height.'),
         answer: h, unit: CM,
         errors: [
           E('one-divide', v / a, 'Con mới chia thể tích cho ' + a + '. Diện tích đáy là ' + a + ' × ' + b + ', phải chia cho cả hai.', 'You only divided the volume by ' + a + '. The base area is ' + a + ' × ' + b + ', so divide by both.'),
@@ -498,7 +499,77 @@
       };
     } });
 
-  G.define({ id: 't7h-tri-prism', lesson: 'm7-prisms', skill: 'prism-volume', level: 2, num: 'real',
+  G.define({ id: 't7h-box-lateral', lesson: 'm7-prisms', skill: 'box-cube', level: 2, num: 'real',
+    make: function (r) {
+      var a = r.int(3, 15), b = r.int(2, 10), h = r.int(2, 12);
+      if (a === b) b -= 1;   // a rectangle base, not a square one
+      var c = 2 * (a + b), ans = c * h;
+      return {
+        prompt: q('Hình hộp chữ nhật có đáy ' + a + ' cm × ' + b + ' cm, chiều cao ' + h + ' cm. Tính diện tích xung quanh.',
+          'A rectangular prism has a ' + a + ' cm × ' + b + ' cm base and height ' + h + ' cm. Find its lateral surface area.'),
+        answer: ans, unit: CM2,
+        errors: [
+          E('half-perimeter', (a + b) * h, 'Con lấy ' + a + ' + ' + b + ' là nửa chu vi đáy. Chu vi đáy là 2 × (' + a + ' + ' + b + ') = ' + c + ' cm.', 'You used ' + a + ' + ' + b + ', half the base perimeter. The perimeter is 2 × (' + a + ' + ' + b + ') = ' + c + ' cm.'),
+          E('with-bases', ans + 2 * a * b, 'Con cộng cả hai mặt đáy. Diện tích xung quanh chỉ gồm bốn mặt bên.', 'You added the two bases as well. Lateral area counts only the four side faces.'),
+          E('volume', a * b * h, 'Con tính thể tích (dài × rộng × cao). Diện tích xung quanh = chu vi đáy × chiều cao.', 'You found the volume (length × width × height). Lateral area = base perimeter × height.')
+        ],
+        wrongFeedback: q('Diện tích xung quanh = chu vi đáy × chiều cao = 2 × (dài + rộng) × cao.', 'Lateral area = base perimeter × height = 2 × (length + width) × height.'),
+        explain: X('Chu vi đáy = 2 × (' + a + ' + ' + b + ') = ' + c + ' cm. Sxq = ' + c + ' × ' + h + ' = ' + ans + ' cm².', 'Base perimeter = 2 × (' + a + ' + ' + b + ') = ' + c + ' cm. Lateral area = ' + c + ' × ' + h + ' = ' + ans + ' cm².', ans)
+      };
+    } });
+
+  // Hình lập phương: năm kiểu hỏi (thể tích, diện tích xung quanh, diện tích sáu mặt, tìm cạnh từ thể tích hoặc từ Sxq).
+  G.define({ id: 't7h-cube', lesson: 'm7-prisms', skill: 'box-cube', level: 3, num: 'real',
+    make: function (r) {
+      var kind = r.pick(['volume', 'lateral', 'total', 'edge-v', 'edge-l']);
+      if (kind === 'volume') {
+        var a = r.int(2, 12), v = a * a * a;
+        return { prompt: q('Hình lập phương có cạnh ' + a + ' cm. Tính thể tích.', 'A cube has edges of ' + a + ' cm. Find its volume.'),
+          answer: v, unit: CM3,
+          errors: [
+            E('times-three', 3 * a, 'Con lấy ' + a + ' × 3. Thể tích là cạnh × cạnh × cạnh: ' + a + ' × ' + a + ' × ' + a + '.', 'You did ' + a + ' × 3. Volume is edge × edge × edge: ' + a + ' × ' + a + ' × ' + a + '.'),
+            E('base-only', a * a, 'Con mới tính diện tích một mặt ' + a + ' × ' + a + '. Còn phải nhân với cạnh ' + a + ' cm nữa.', 'You only found one face, ' + a + ' × ' + a + '. Multiply by the edge ' + a + ' cm once more.')
+          ],
+          wrongFeedback: q('Thể tích hình lập phương cạnh a là a³ = a × a × a.', 'The volume of a cube with edge a is a³ = a × a × a.'),
+          explain: X('V = ' + a + ' × ' + a + ' × ' + a + ' = ' + v + ' cm³.', 'V = ' + a + ' × ' + a + ' × ' + a + ' = ' + v + ' cm³.', v) };
+      }
+      if (kind === 'lateral' || kind === 'total') {
+        var e = r.int(2, 20), face = e * e, k = kind === 'lateral' ? 4 : 6, s = k * face;
+        return { prompt: kind === 'lateral'
+            ? q('Hình lập phương có cạnh ' + e + ' cm. Tính diện tích xung quanh.', 'A cube has edges of ' + e + ' cm. Find its lateral surface area.')
+            : q('Con dán giấy kín cả sáu mặt một hộp lập phương cạnh ' + e + ' cm. Cần bao nhiêu xăng-ti-mét vuông giấy?', 'You cover all six faces of a cube box with edges of ' + e + ' cm. How many square centimetres of paper do you need?'),
+          answer: s, unit: CM2,
+          errors: kind === 'lateral' ? [
+            E('six-faces', 6 * face, 'Con tính cả sáu mặt. Diện tích xung quanh chỉ gồm bốn mặt bên: 4 × ' + face + '.', 'You counted all six faces. Lateral area is only the four side faces: 4 × ' + face + '.'),
+            E('perimeter', 4 * e, 'Con lấy 4 × ' + e + ' là chu vi đáy. Mỗi mặt bên có diện tích ' + e + ' × ' + e + ' = ' + face + ' cm².', 'You found 4 × ' + e + ', the base perimeter. Each side face has area ' + e + ' × ' + e + ' = ' + face + ' cm².')
+          ] : [
+            E('lateral-only', 4 * face, 'Con mới tính bốn mặt bên. Dán kín thì cộng thêm hai mặt đáy: 6 × ' + face + '.', 'You only counted four side faces. Covering it all adds the two bases: 6 × ' + face + '.'),
+            E('one-face', face, 'Con mới tính một mặt. Hộp lập phương có sáu mặt bằng nhau.', 'You found one face. A cube box has six equal faces.')
+          ],
+          wrongFeedback: q('Mỗi mặt của hình lập phương là hình vuông, diện tích cạnh × cạnh.', 'Each face of a cube is a square with area edge × edge.'),
+          explain: X('Một mặt có diện tích ' + e + ' × ' + e + ' = ' + face + ' cm². ' + k + ' mặt: ' + k + ' × ' + face + ' = ' + s + ' cm².', 'One face has area ' + e + ' × ' + e + ' = ' + face + ' cm². ' + k + ' faces: ' + k + ' × ' + face + ' = ' + s + ' cm².', s) };
+      }
+      var d = r.int(2, kind === 'edge-v' ? 10 : 12);
+      if (kind === 'edge-v') {
+        var vol = d * d * d;
+        return { prompt: q('Hình lập phương có thể tích ' + vol + ' cm³. Cạnh dài bao nhiêu?', 'A cube has volume ' + vol + ' cm³. How long is each edge?'),
+          answer: d, unit: CM,
+          errors: [E('divide-three', vol / 3, 'Con chia thể tích cho 3. Phải tìm số nhân với chính nó ba lần ra ' + vol + '.', 'You divided the volume by 3. Find the number that, multiplied by itself three times, gives ' + vol + '.')],
+          wrongFeedback: q('Thử từng số: số nào nhân với chính nó ba lần thì ra thể tích?', 'Try numbers: which one multiplied by itself three times gives the volume?'),
+          explain: X(d + ' × ' + d + ' × ' + d + ' = ' + vol + ', nên cạnh dài ' + d + ' cm.', d + ' × ' + d + ' × ' + d + ' = ' + vol + ', so each edge is ' + d + ' cm.', d) };
+      }
+      var lat = 4 * d * d;
+      return { prompt: q('Hình lập phương có diện tích xung quanh ' + lat + ' cm². Cạnh dài bao nhiêu?', 'A cube has lateral surface area ' + lat + ' cm². How long is each edge?'),
+        answer: d, unit: CM,
+        errors: [
+          E('face-area', d * d, 'Con mới tìm được diện tích một mặt ' + lat + ' : 4 = ' + (d * d) + ' cm². Cạnh là số nhân với chính nó ra ' + (d * d) + '.', 'You found one face, ' + lat + ' ÷ 4 = ' + (d * d) + ' cm². The edge is the number that times itself gives ' + (d * d) + '.')
+        ],
+        wrongFeedback: q('Chia cho 4 được diện tích một mặt, rồi tìm cạnh của hình vuông đó.', 'Divide by 4 to get one face, then find the side of that square.'),
+        explain: X('Một mặt có diện tích ' + lat + ' : 4 = ' + (d * d) + ' cm². ' + d + ' × ' + d + ' = ' + (d * d) + ', nên cạnh dài ' + d + ' cm.', 'One face has area ' + lat + ' ÷ 4 = ' + (d * d) + ' cm². ' + d + ' × ' + d + ' = ' + (d * d) + ', so each edge is ' + d + ' cm.', d) };
+    } });
+
+  /* ====================== prism-volume (m7-prisms, Bài 37) ====================== */
+  G.define({ id: 't7h-tri-prism', lesson: 'm7-prisms', skill: 'prism-volume', level: 1, num: 'real',
     make: function (r) {
       var a = r.int(3, 14), d = r.int(3, 12), h = r.int(4, 15);
       if ((a * d) % 2 === 1) d += 1;
