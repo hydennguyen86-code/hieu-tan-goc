@@ -127,8 +127,8 @@
     /* ---------------- 1) RULER ---------------- */
     (function () {
       var pane = panes.ruler, st = { obj: 'eraser', start: 0, fine: true, ans: 0, solved: {} };
-      var PX = 3.2, X0 = 32, RY = 88;
-      var svg = S.create(640, 336, { alt: { vi: 'Thước kẻ có vạch cm và mm, vật cần đo và kính lúp', en: 'A ruler with cm and mm marks, an object to measure and a magnifier' } });
+      var PX = 3.2, X0 = 32, RY = 104;
+      var svg = S.create(640, 404, { alt: { vi: 'Thước kẻ có vạch cm và mm, vật cần đo và kính lúp', en: 'A ruler with cm and mm marks, an object to measure and a magnifier' } });
       var dyn = el('g'); svg.appendChild(dyn);
       var out = h('div.wk-readout', { 'data-role': 'ruler-readout' });
       var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'ruler-msg' });
@@ -166,9 +166,11 @@
           if (!st.fine && !f.cm) continue;
           len = f.cm ? (big ? 34 : 26) : (f.half ? (big ? 24 : 18) : (big ? 16 : 11));
           line(dyn, x0 + (mm - from) * px, y, x0 + (mm - from) * px, y + len, '#78350f', f.cm ? 2.5 : 1.6);
-          if (f.cm && (mm / 10) % labelEvery === 0) txt(dyn, x0 + (mm - from) * px, y + len + (big ? 24 : 18), String(mm / 10), big ? 20 : 15, '#78350f', 'middle', 800);
+          if (f.cm && (mm / 10) % labelEvery === 0) txt(dyn, x0 + (mm - from) * px, y + len + 30, String(mm / 10), 30, '#78350f', 'middle', 800);
         }
-        txt(dyn, x0 + (to - from) * px - 4, y + (big ? 70 : 60), 'cm', big ? 15 : 13, '#78350f', 'end', 800);
+        // big labels (30) need room: 'cm' sits under the magnifier ruler, above the right end of the long ruler
+        if (big) txt(dyn, x0 + (to - from) * px + 4, y + 104, 'cm', 30, '#78350f', 'end', 800);
+        else txt(dyn, x0 + (to - from) * px + 4, y - 8, 'cm', 30, '#78350f', 'end', 800);
       }
       function drawObject(x0, px, from, startMm, len, y, hgt) {
         var xl = Math.max(x0, x0 + (startMm - from) * px), xr = x0 + (startMm + len - from) * px, fill = st.obj === 'eraser' ? '#fb7185' : st.obj === 'rice' ? '#fef3c7' : '#facc15';
@@ -178,14 +180,14 @@
       function render() {
         S.clear(dyn);
         var len = model.ruler.objects[st.obj].mm, end = model.ruler.endMark(st.start, len), total = model.ruler.LENGTH_MM;
-        drawRuler(RY, X0, PX, 0, total, 1, false);
+        drawRuler(RY, X0, PX, 0, total, 2, false);   // a label every 2 cm: size-30 numbers do not fit at every cm
         var p = drawObject(X0, PX, 0, st.start, len, RY - 36, 34);
         line(dyn, p.xl, RY - 36, p.xl, RY + 40, '#1d4ed8', 2, { 'stroke-dasharray': '4 4' });
         line(dyn, p.xr, RY - 36, p.xr, RY + 40, '#dc2626', 2, { 'stroke-dasharray': '4 4' });
-        if (st.start > 0) btxt(dyn, p.xl, RY - 62, 'bắt đầu: 1 cm', 'starts at 1 cm', 14, '#1d4ed8', 'start', 800);
+        if (st.start > 0) btxt(dyn, p.xl, RY - 76, 'bắt đầu: 1 cm', 'starts at 1 cm', 30, '#1d4ed8', 'start', 800);
         // magnifier of the right end
-        var w = model.ruler.window(end, total), MPX = 28, MX = 44, MY = 248;
-        btxt(dyn, 320, MY - 62, st.fine ? 'Kính lúp: nhìn gần đầu bên phải' : 'Kính lúp: thước chỉ có vạch cm', st.fine ? 'Magnifier: the right end, close up' : 'Magnifier: a ruler with cm marks only', 14, C.muted, 'middle', 700);
+        var w = model.ruler.window(end, total), MPX = 28, MX = 44, MY = 292;
+        btxt(dyn, 320, MY - 82, st.fine ? 'Kính lúp: nhìn gần đầu bên phải' : 'Kính lúp: thước chỉ có vạch cm', st.fine ? 'Magnifier: the right end, close up' : 'Magnifier: a ruler with cm marks only', 30, C.muted, 'middle', 700);
         // shift ruler vertically for the magnifier drawing: draw with its own origin
         drawRuler(MY, MX, MPX, w.from, w.to, 1, true);
         var q = drawObject(MX, MPX, w.from, st.start, len, MY - 40, 34);
@@ -223,7 +225,7 @@
     /* ---------------- 2) BALANCE ---------------- */
     (function () {
       var pane = panes.balance, B = model.balance, st = { item: 'sugar', list: [], changed: false };
-      var svg = S.create(640, 350, { alt: { vi: 'Cân đĩa: vật ở đĩa trái, quả cân ở đĩa phải', en: 'A pan balance: the object on the left pan, weights on the right pan' } });
+      var svg = S.create(640, 420, { alt: { vi: 'Cân đĩa: vật ở đĩa trái, quả cân ở đĩa phải', en: 'A pan balance: the object on the left pan, weights on the right pan' } });
       var dyn = el('g'); svg.appendChild(dyn);
       var out = h('div.wk-readout', { 'data-role': 'balance-readout' });
       var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'balance-msg' });
@@ -241,18 +243,18 @@
       pane.appendChild(row);
       pane.appendChild(out); pane.appendChild(msg);
       function drawItem(kind, cx, base) {
-        if (kind === 'sugar') { dyn.appendChild(el('rect', { x: cx - 34, y: base - 62, width: 68, height: 62, rx: 8, fill: '#ffffff', stroke: '#475569', 'stroke-width': 3 })); txt(dyn, cx, base - 28, '?', 28, '#475569', 'middle', 800); }
-        else if (kind === 'salt') { dyn.appendChild(el('rect', { x: cx - 26, y: base - 48, width: 52, height: 48, rx: 8, fill: '#e0f2fe', stroke: '#0369a1', 'stroke-width': 3 })); txt(dyn, cx, base - 18, '?', 24, '#0369a1', 'middle', 800); }
-        else if (kind === 'iron') { dyn.appendChild(el('rect', { x: cx - 22, y: base - 44, width: 44, height: 44, rx: 3, fill: '#475569', stroke: '#1e293b', 'stroke-width': 3 })); txt(dyn, cx, base - 14, '?', 22, '#ffffff', 'middle', 800); }
-        else if (kind === 'pillow') { dyn.appendChild(el('rect', { x: cx - 60, y: base - 56, width: 120, height: 56, rx: 26, fill: '#fce7f3', stroke: '#be185d', 'stroke-width': 3 })); txt(dyn, cx, base - 22, '?', 26, '#be185d', 'middle', 800); }
-        else { dyn.appendChild(el('circle', { cx: cx, cy: base - 38, r: 38, fill: '#bef264', stroke: '#4d7c0f', 'stroke-width': 3 })); txt(dyn, cx, base - 28, '?', 26, '#365314', 'middle', 800); }
+        if (kind === 'sugar') { dyn.appendChild(el('rect', { x: cx - 34, y: base - 62, width: 68, height: 62, rx: 8, fill: '#ffffff', stroke: '#475569', 'stroke-width': 3 })); txt(dyn, cx, base - 20, '?', 30, '#475569', 'middle', 800); }
+        else if (kind === 'salt') { dyn.appendChild(el('rect', { x: cx - 26, y: base - 48, width: 52, height: 48, rx: 8, fill: '#e0f2fe', stroke: '#0369a1', 'stroke-width': 3 })); txt(dyn, cx, base - 14, '?', 30, '#0369a1', 'middle', 800); }
+        else if (kind === 'iron') { dyn.appendChild(el('rect', { x: cx - 22, y: base - 44, width: 44, height: 44, rx: 3, fill: '#475569', stroke: '#1e293b', 'stroke-width': 3 })); txt(dyn, cx, base - 12, '?', 30, '#ffffff', 'middle', 800); }
+        else if (kind === 'pillow') { dyn.appendChild(el('rect', { x: cx - 60, y: base - 56, width: 120, height: 56, rx: 26, fill: '#fce7f3', stroke: '#be185d', 'stroke-width': 3 })); txt(dyn, cx, base - 18, '?', 30, '#be185d', 'middle', 800); }
+        else { dyn.appendChild(el('circle', { cx: cx, cy: base - 38, r: 38, fill: '#bef264', stroke: '#4d7c0f', 'stroke-width': 3 })); txt(dyn, cx, base - 28, '?', 30, '#365314', 'middle', 800); }
       }
       function render() {
         S.clear(dyn);
         var mass = B.items[st.item].g, sum = B.sum(st.list), tilt = B.tilt(mass, sum), th = tilt * Math.PI / 180;
-        var PX = 320, PY = 100, L = 200, ex1 = PX - L * Math.cos(th), ey1 = PY + L * Math.sin(th), ex2 = PX + L * Math.cos(th), ey2 = PY - L * Math.sin(th), DROP = 120;
-        dyn.appendChild(el('path', { d: 'M' + PX + ',' + PY + ' L' + (PX - 34) + ',334 L' + (PX + 34) + ',334 Z', fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 3 }));
-        dyn.appendChild(el('rect', { x: PX - 80, y: 332, width: 160, height: 10, rx: 4, fill: '#94a3b8' }));
+        var PX = 320, PY = 140, L = 200, ex1 = PX - L * Math.cos(th), ey1 = PY + L * Math.sin(th), ex2 = PX + L * Math.cos(th), ey2 = PY - L * Math.sin(th), DROP = 120;
+        dyn.appendChild(el('path', { d: 'M' + PX + ',' + PY + ' L' + (PX - 34) + ',374 L' + (PX + 34) + ',374 Z', fill: '#cbd5e1', stroke: '#64748b', 'stroke-width': 3 }));
+        dyn.appendChild(el('rect', { x: PX - 80, y: 372, width: 160, height: 10, rx: 4, fill: '#94a3b8' }));
         [[ex1, ey1], [ex2, ey2]].forEach(function (e) {
           line(dyn, e[0], e[1], e[0] - 52, e[1] + DROP, '#64748b', 2); line(dyn, e[0], e[1], e[0] + 52, e[1] + DROP, '#64748b', 2);
           line(dyn, e[0] - 58, e[1] + DROP, e[0] + 58, e[1] + DROP, '#334155', 7, { 'stroke-linecap': 'round' });
@@ -262,13 +264,14 @@
         drawItem(st.item, ex1, ey1 + DROP - 4);
         var y = ey2 + DROP - 4;
         st.list.forEach(function (w) {
-          var ww = w === 500 ? 100 : w === 200 ? 76 : 56;
-          dyn.appendChild(el('rect', { x: ex2 - ww / 2, y: y - 20, width: ww, height: 19, rx: 4, fill: '#a78bfa', stroke: '#5b21b6', 'stroke-width': 2 }));
-          txt(dyn, ex2, y - 5, w + ' g', 14, '#ffffff', 'middle', 800);
-          y -= 20;
+          var ww = w === 500 ? 116 : w === 200 ? 104 : 92;   // wide enough for a size-28 label
+          dyn.appendChild(el('rect', { x: ex2 - ww / 2, y: y - 30, width: ww, height: 29, rx: 4, fill: '#7c3aed', stroke: '#4c1d95', 'stroke-width': 2 }));
+          txt(dyn, ex2, y - 6, w + ' g', 28, '#ffffff', 'middle', 800);
+          y -= 30;
         });
-        btxt(dyn, 110, 16, NAMES[st.item].vi, NAMES[st.item].en, 16, C.ink, 'middle', 800);
-        btxt(dyn, 530, 16, 'Quả cân', 'Weights', 16, C.ink, 'middle', 800);
+        // names under the pans, clear of the beam whichever way it tips
+        btxt(dyn, 120, 370, NAMES[st.item].vi, NAMES[st.item].en, 30, C.ink, 'middle', 800);
+        btxt(dyn, 520, 370, 'Quả cân', 'Weights', 30, C.ink, 'middle', 800);
         KL.ui.clear(out);
         out.appendChild(bi({ vi: 'Đĩa phải: ' + sum + ' g', en: 'Right pan: ' + sum + ' g' }, 'span', 'wk-value'));
         var m;
@@ -310,10 +313,10 @@
         for (v = 0; v <= J.MAX; v += 10) {
           var yy = BOT - v / J.MAX * H, long = v % 50 === 0;
           line(dyn, JX, yy, JX + (long ? 34 : 16), yy, '#0c4a6e', long ? 2.5 : 1.4);
-          if (v % 100 === 0) txt(dyn, JX - 10, yy + 5, v + ' ml', 15, '#0c4a6e', 'end', 800);
+          if (v % 100 === 0) txt(dyn, JX - 10, yy + 10, v + ' ml', 30, '#0c4a6e', 'end', 800);
         }
-        txt(dyn, JX + JW + 14, TOP + 8, '500 ml', 14, C.muted, 'start', 700);
-        btxt(dyn, JX + JW + 14, TOP + 26, '= nửa lít', '= half a litre', 14, C.muted, 'start', 700);
+        txt(dyn, JX + JW + 14, TOP + 10, '500 ml', 30, C.muted, 'start', 700);
+        btxt(dyn, JX + JW + 14, TOP + 46, '= nửa lít', '= half a litre', 30, C.muted, 'start', 700);
         KL.ui.clear(out);
         out.appendChild(bi({ vi: 'Nước trong ca: ' + st.level + ' ml', en: 'Water in the jug: ' + st.level + ' ml' }, 'span', 'wk-value'));
         var m, b = J.between(st.level);
@@ -342,7 +345,7 @@
       pane.appendChild(h('p.ms-note', null, bi({ vi: 'Con chỉ đọc nhiệt kế. Đừng tự đo nước nóng, vì nước sôi (100 °C) làm bỏng. Chỉ người lớn được đụng vào.', en: 'Reading only. Never measure hot water yourself: boiling water (100 °C) burns. Only adults handle it.' })));
       function render() {
         S.clear(dyn);
-        var X = 320, BOT = 330, PXC = 5, v, y;
+        var X = 440, BOT = 330, PXC = 5, v, y;
         function yOf(t) { return BOT - (t - T.MIN) * PXC; }
         dyn.appendChild(el('rect', { x: X - 14, y: yOf(T.MAX) - 6, width: 28, height: BOT - yOf(T.MAX) + 18, rx: 14, fill: '#ffffff', stroke: '#475569', 'stroke-width': 4 }));
         dyn.appendChild(el('circle', { cx: X, cy: BOT + 16, r: 22, fill: '#ef4444', stroke: '#475569', 'stroke-width': 4 }));
@@ -351,10 +354,10 @@
           y = yOf(v);
           var big = v % 10 === 0, mid = v % 5 === 0;
           line(dyn, X + 14, y, X + 14 + (big ? 24 : mid ? 16 : 9), y, '#334155', big ? 2.5 : 1.4);
-          if (big) txt(dyn, X + 46, y + 5, String(v), 16, '#334155', 'start', 800);
+          if (big) txt(dyn, X + 46, y + 10, String(v), 30, '#334155', 'start', 800);
         }
-        txt(dyn, X + 80, yOf(T.MAX) + 4, '°C', 18, '#334155', 'start', 800);
-        btxt(dyn, 120, 120, st.sc.vi, st.sc.en, 18, C.ink, 'middle', 800);
+        txt(dyn, X + 92, yOf(T.MAX) + 10, '°C', 30, '#334155', 'start', 800);   // beside the top number: reads "50 °C"
+        btxt(dyn, 200, 150, st.sc.vi, st.sc.en, 30, C.ink, 'middle', 800);
         KL.ui.clear(optBox);
         T.options(st.sc.t).forEach(function (o) {
           optBox.appendChild(btn('thermo-opt-' + o, o + ' °C', function () {

@@ -63,7 +63,7 @@
 
     /* ---------- ARRAY pane ---------- */
     var arrPane = h('div.md-pane');
-    var arrSvg = S.create(640, 300, { alt: { vi: 'Các chấm tròn xếp thành hàng và cột', en: 'Dots arranged in rows and columns' } });
+    var arrSvg = S.create(640, 312, { alt: { vi: 'Các chấm tròn xếp thành hàng và cột', en: 'Dots arranged in rows and columns' } });
     var arrOut = h('div.wk-readout', { 'data-role': 'array-out' });
     var arrMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'array-msg' });
     var rowsR = range({ vi: 'Số hàng', en: 'Rows' }, 'rows', 1, model.MAX_SIDE, function () { return st.rows; }, function (v) { st.rows = v; drawArray(); });
@@ -89,10 +89,11 @@
         var rowCol = i % 2 ? '#a78bfa' : '#7c3aed';
         for (var j = 0; j < a.cols; j++) arrSvg.appendChild(el('circle', { cx: x0 + j * cell + cell / 2, cy: y0 + i * cell + cell / 2, r: r, fill: rowCol, stroke: '#4c1d95', 'stroke-width': 2 }));
       }
-      var tx = 450;
-      arrSvg.appendChild(S.biText(tx, 70, { vi: a.rows + ' hàng, mỗi hàng ' + a.cols + ' chấm', en: a.rows + ' rows, ' + a.cols + ' dots in each' }, { size: 22, weight: 800, fill: C.ink }));
-      arrSvg.appendChild(S.biText(tx, 140, { vi: a.cols + ' × ' + a.rows + ' = ' + a.total, en: a.cols + ' × ' + a.rows + ' = ' + a.total }, { size: 48, weight: 800, fill: C.purple }));
-      arrSvg.appendChild(S.biText(tx, 200, { vi: 'Xoay: ' + a.rows + ' × ' + a.cols + ' = ' + a.total, en: 'Turned: ' + a.rows + ' × ' + a.cols + ' = ' + a.total }, { size: 22, weight: 700, fill: C.muted }));
+      var tx = 480;   // right of the widest array (8 columns); size-30 words, so the sentence takes two lines
+      arrSvg.appendChild(S.biText(tx, 38, { vi: a.rows + ' hàng,', en: a.rows + ' rows,' }, { size: 30, weight: 800, fill: C.ink }));
+      arrSvg.appendChild(S.biText(tx, 116, { vi: 'mỗi hàng ' + a.cols + ' chấm', en: a.cols + ' dots in each' }, { size: 30, weight: 800, fill: C.ink }));
+      arrSvg.appendChild(S.biText(tx, 206, { vi: a.cols + ' × ' + a.rows + ' = ' + a.total, en: a.cols + ' × ' + a.rows + ' = ' + a.total }, { size: 48, weight: 800, fill: C.purple }));
+      arrSvg.appendChild(S.biText(tx, 272, { vi: 'Xoay: ' + a.rows + ' × ' + a.cols + ' = ' + a.total, en: 'Turned: ' + a.rows + ' × ' + a.cols + ' = ' + a.total }, { size: 30, weight: 700, fill: C.muted }));
       KL.ui.clear(arrOut);
       arrOut.appendChild(bi({ vi: 'Tất cả: ' + a.total + ' chấm', en: 'In all: ' + a.total + ' dots' }, 'span', 'wk-value'));
       KL.ui.clear(arrMsg).appendChild(bi(turned
@@ -154,13 +155,13 @@
         var cc = isPlate ? 5 : 3, gx = cx + cw / 2 - (Math.min(lay.each, cc) - 1) * 9;
         for (var m = 0; m < lay.each; m++) candy(divSvg, gx + (m % cc) * 18, cy + 22 + Math.floor(m / cc) * 18, false);
       }
-      if (st.mode === 'bags' && n === 0) divSvg.appendChild(S.biText(320, 70, { vi: 'Chưa có túi nào', en: 'No bags yet' }, { size: 18, fill: C.muted, weight: 700 }));
+      if (st.mode === 'bags' && n === 0) divSvg.appendChild(S.biText(320, 70, { vi: 'Chưa có túi nào', en: 'No bags yet' }, { size: 30, fill: C.muted, weight: 700 }));
       // tray with candies not shared yet
       var ty = 196;
       divSvg.appendChild(el('rect', { x: 20, y: ty, width: 600, height: 124, rx: 16, fill: '#f8fafc', stroke: s.finished && s.r > 0 && s.k >= 1 ? C.red : '#94a3b8', 'stroke-width': 3, 'stroke-dasharray': '8 6' }));
       var flagLeft = s.finished && s.r > 0 && s.k >= 1;
-      divSvg.appendChild(S.biText(34, ty + 28, flagLeft ? { vi: 'Còn dư, không chia thêm được:', en: 'Left over, cannot share again:' } : { vi: 'Kẹo chưa chia', en: 'Candies not shared yet' }, { size: 22, anchor: 'start', fill: flagLeft ? C.red : C.muted, weight: 800 }));
-      for (var t = 0; t < s.left; t++) candy(divSvg, 46 + (t % 15) * 38, ty + 66 + Math.floor(t / 15) * 30, flagLeft);
+      divSvg.appendChild(S.biText(34, ty + 28, flagLeft ? { vi: 'Còn dư, không chia thêm được:', en: 'Left over, cannot share again:' } : { vi: 'Kẹo chưa chia', en: 'Candies not shared yet' }, { size: 30, anchor: 'start', fill: flagLeft ? C.red : C.muted, weight: 800 }));
+      for (var t = 0; t < s.left; t++) candy(divSvg, 46 + (t % 15) * 38, ty + 76 + Math.floor(t / 15) * 30, flagLeft);
 
       // readouts
       KL.ui.clear(divOut);

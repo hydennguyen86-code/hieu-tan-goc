@@ -109,6 +109,10 @@ KL.defineManifest({
       title: { vi: 'Đọc bảng số liệu', en: 'Reading data tables' },
       ref: { vi: 'Toán 3 · Thu thập, đọc và so sánh số liệu', en: 'Math 3 · Collecting, reading and comparing data' },
       prerequisites: [], related: ['m3-mul-div'] },
+    { id: 'm3-chance', grade: 3, subject: 'math', owner: 'Opus',
+      title: { vi: 'Chắc chắn, có thể, không thể', en: 'Certain, possible, impossible' },
+      ref: { vi: 'Toán 3 · Khả năng xảy ra của một sự kiện', en: 'Maths 3 · How likely is an event?' },
+      prerequisites: [], related: ['m3-data-tables'] },
 
     /* ---------- Grade 3 · Nature & Society ---------- */
     { id: 's3-plant-parts', grade: 3, subject: 'science', owner: 'Sonnet-C',
@@ -318,6 +322,10 @@ KL.defineManifest({
       ref: { vi: 'TNXH 3 · Trái Đất và bầu trời', en: 'Nature & Society 3 · Earth and sky' },
       prerequisites: [], related: ['s3-day-night'] },
     { id: 'm3-muldiv-100000', grade: 3, subject: 'math', owner: 'Opus', title: { vi: 'Nhân, chia trong phạm vi 100 000', en: 'Multiplying and dividing within 100 000' }, ref: { vi: 'Toán 3 · Chủ đề 14 · Bài 70–72', en: 'Maths 3 · Topic 14 · Lessons 70–72' }, prerequisites: ['m3-ops-100000', 'm3-ops-10000'], related: ['m3-mul-div'] },
+    { id: 'm3-expressions', grade: 3, subject: 'math', owner: 'Claude',
+      title: { vi: 'Biểu thức số. Tính giá trị của biểu thức số', en: 'Number expressions and their values' },
+      ref: { vi: 'Toán 3 · Biểu thức số. Tính giá trị của biểu thức số', en: 'Maths 3 · Number expressions and the order of operations' },
+      prerequisites: ['m3-ops-100000', 'm3-muldiv-100000'], related: ['m4-expressions', 'm6-powers'] },
 
     /* ---------- Grade 6 (đợt 6) ---------- */
     { id: 'm6-powers', grade: 6, subject: 'math', owner: 'Opus',
@@ -467,6 +475,10 @@ KL.defineManifest({
     /* Grade 1 sample lessons (docs/LOP1-LOP2.md). ref says "chờ đối chiếu SGK" until the textbook is checked. */
     { id: 'm1-numbers-10', grade: 1, subject: 'math', owner: 'Opus', title: { vi: 'Đếm đến 10', en: 'Counting to 10' }, ref: { vi: 'Toán 1 · Các số từ 0 đến 10 (chờ đối chiếu SGK)', en: 'Maths 1 · Numbers 0 to 10 (textbook check pending)' }, prerequisites: [], related: [] },
     { id: 's1-senses', grade: 1, subject: 'science', owner: 'Opus', title: { vi: 'Năm giác quan', en: 'Our five senses' }, ref: { vi: 'TN&XH 1 · Con người và sức khoẻ (chờ đối chiếu SGK)', en: 'Nature & Society 1 · People and health (textbook check pending)' }, prerequisites: [], related: [] },
+    /* Toán 1, đợt 2 (docs/LOP1-LOP2.md §3.3). ref says "chờ đối chiếu SGK" until the textbook is checked. */
+    { id: 'm1-compare', grade: 1, subject: 'math', owner: 'Opus', title: { vi: 'Nhiều hơn, ít hơn, bằng nhau', en: 'More, fewer, the same' }, ref: { vi: 'Toán 1 · Các số từ 0 đến 10 (chờ đối chiếu SGK)', en: 'Maths 1 · Numbers 0 to 10 (textbook check pending)' }, prerequisites: ['m1-numbers-10'], related: [] },
+    { id: 'm1-part-whole', grade: 1, subject: 'math', owner: 'Opus', title: { vi: 'Mấy và mấy: tách và gộp', en: 'Number bonds: split and join' }, ref: { vi: 'Toán 1 · Các số từ 0 đến 10 (chờ đối chiếu SGK)', en: 'Maths 1 · Numbers 0 to 10 (textbook check pending)' }, prerequisites: ['m1-numbers-10'], related: ['m1-compare'] },
+    { id: 'm1-add-sub-10', grade: 1, subject: 'math', owner: 'Opus', title: { vi: 'Cộng, trừ trong phạm vi 10', en: 'Adding and subtracting within 10' }, ref: { vi: 'Toán 1 · Phép cộng, phép trừ trong phạm vi 10 (chờ đối chiếu SGK)', en: 'Maths 1 · Addition and subtraction within 10 (textbook check pending)' }, prerequisites: ['m1-part-whole'], related: [] },
     /* ---------- Grade 8 · đợt 11 (docs/spec-lop8/coverage.md) ---------- */
     { id: 'm8-factoring', grade: 8, subject: 'math', owner: 'Qoder-dot11',
       title: { vi: 'Phân tích đa thức thành nhân tử', en: 'Factoring a polynomial into factors' },
@@ -522,6 +534,10 @@ KL.defineManifest({
       title: { vi: 'Vai trò của nước và chất dinh dưỡng', en: 'Why living things need water and nutrients' },
       ref: { vi: 'KHTN 7 · Chương VII Bài 29', en: 'Science 7 · Chapter VII Lesson 29' },
       prerequisites: [], related: ['b7-photosynthesis', 'b7-plant-transport'] },
+    { id: 'b7-metabolism', grade: 7, subject: 'biology', owner: 'Gemini',
+      title: { vi: 'Khái quát về trao đổi chất và chuyển hoá năng lượng', en: 'Overview of metabolism and energy conversion' },
+      ref: { vi: 'KHTN 7 · Chương VII Bài 21', en: 'Science 7 · Chapter VII Lesson 21' },
+      prerequisites: [], related: ['b7-photosynthesis', 'b7-respiration'] },
     { id: 'm7-right-triangle-congruence', grade: 7, subject: 'math', owner: 'Qwen',
       title: { vi: 'Các trường hợp bằng nhau của tam giác vuông', en: 'When two right triangles are congruent' },
       ref: { vi: 'Toán 7 · Chương IV Bài 15', en: 'Maths 7 · Chapter IV Lesson 15' },

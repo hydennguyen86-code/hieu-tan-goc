@@ -162,6 +162,69 @@ D['m3-data-tables'] = async function (page) {
   await waitAll(page, 'm3-data-tables', ['read-cell', 'compare-row', 'total-column', 'tally-morning', 'tally-afternoon']);
 };
 
+/* Predict from the contents of the box, draw six times from a mixed box, then build all three boxes. */
+D['m3-chance'] = async function (page) {
+  async function guess(box, color, kind) {
+    await pick(page, 'box', box);
+    await pick(page, 'color', color);
+    await pick(page, 'guess', kind);
+  }
+  const feedback = (role, marker) => page.locator(EX + '[data-role="' + role + '"] [' + marker + ']');
+  const tweak = (role, color) => tap(page, '[data-role="' + role + '"][data-color="' + color + '"]');
+  const drawOff = () => page.locator(EX + '[data-role="draw"]').isDisabled();
+  const tally = async () => (await page.locator(EX + '[data-role="tally"]').innerText()).replace(/\s+/g, ' ');
+  const SAYS = /chắc chắn|có thể|không thể|không bao giờ|certain|possible|never/i;   // a conclusion about the event
+
+  await pick(page, 'view', 'guess');
+  // predict first (review of PR #45): before a guess "Bốc thử" is off and the tally gives no conclusion
+  await pick(page, 'box', 'B');
+  if (!(await drawOff())) throw new Error('m3-chance: "Bốc thử" must be off before a guess');
+  if (SAYS.test(await tally())) throw new Error('m3-chance: the tally tells the answer before a guess: ' + await tally());
+  for (const [box, color, kind, error] of [
+    ['C', 'blue', 'impossible', 'few'],
+    ['C', 'red', 'certain', 'many'],
+    ['B', 'yellow', 'possible', 'not-there']
+  ]) {
+    await guess(box, color, kind);
+    await feedback('msg', 'data-oops="' + error + '"').waitFor();
+  }
+  // a wrong guess still lets the child test it; a new colour clears the picks and needs a new guess
+  await taps(page, '[data-role="draw"]', 2);
+  if (!/Bốc 2 lần/.test(await tally())) throw new Error('m3-chance: the tally should count the picks, got ' + await tally());
+  await pick(page, 'color', 'blue');
+  if (!(await drawOff())) throw new Error('m3-chance: a new colour must need a new guess before picking');
+  if (SAYS.test(await tally())) throw new Error('m3-chance: after changing colour the old picks still talk: ' + await tally());
+  for (const [box, color, kind] of [
+    ['A', 'red', 'certain'], ['B', 'yellow', 'impossible'], ['C', 'blue', 'possible']
+  ]) {
+    await guess(box, color, kind);
+    await feedback('msg', 'data-right').waitFor();
+    await waitTask(page, kind);
+  }
+  await taps(page, '[data-role="draw"]', 6);
+  await waitTask(page, 'draw');
+  if (!/Bốc 6 lần/.test(await tally())) throw new Error('m3-chance: after 6 picks the tally explains, got ' + await tally());
+
+  // "Con tự xếp hộp": every job starts from a box that does not do it, so "Kiểm tra" right away names the mistake
+  await pick(page, 'view', 'self');
+  const n = async (c) => +(await page.locator(EX + '[data-role="n"][data-color="' + c + '"]').innerText());
+  for (const [job, start, oops, fix] of [
+    ['0', [2, 1, 0], 'others', [['less', 'red'], ['less', 'red']]],
+    ['1', [2, 1, 1], 'has', [['less', 'yellow']]],
+    ['2', [3, 0, 0], 'only', [['more', 'blue']]]
+  ]) {
+    await pick(page, 'job', job);
+    const got = [await n('red'), await n('blue'), await n('yellow')];
+    if (got.join() !== start.join()) throw new Error('m3-chance: job ' + job + ' should start with ' + start + ', got ' + got);
+    await tap(page, '[data-role="check-box"]');
+    await feedback('self-msg', 'data-oops="' + oops + '"').waitFor();
+    for (const [role, color] of fix) await tweak(role, color);
+    await tap(page, '[data-role="check-box"]');
+    await feedback('self-msg', 'data-right').waitFor();
+  }
+  await waitAll(page, 'm3-chance', ['certain', 'impossible', 'possible', 'draw', 'self']);
+};
+
 
 /* ---- Toán 3: numbers and column operations to 100 000 ---- */
 
@@ -247,6 +310,33 @@ D['m3-muldiv-100000'] = async function (page) {
   await waitAll(page, 'm3-muldiv-100000', ['mul', 'div-zero', 'rem', 'self', 'story']);
 };
 
+
+/* Expressions: 2 000 + 3 000 × 2, first a WRONG tap on "+" (the widget shows 10 000), then × and + (8 000: mixed + compare);
+ * 10 000 − 4 000 + 2 000 from the left (left-right); (2 000 + 3 000) × 2, brackets then × (brackets). The operation to tap
+ * is read from the widget's pure model (nextAt), the taps are real clicks on the sign buttons. */
+D['m3-expressions'] = async function (page) {
+  const opAt = (at) => tap(page, '[data-role="board"] [data-role="op"][data-at="' + at + '"]');
+  async function solve(example) {
+    for (let k = 0; k < 6; k++) {
+      const at = await page.evaluate((ex) => {
+        const M = KL.widgets['m3-expressions/order-lab'].model, btns = document.querySelectorAll('.step-body[data-step="explore"] [data-role="board"] [data-role="op"]');
+        if (!btns.length) return -1;
+        return M.nextAt(M.tokenize(document.querySelector('.step-body[data-step="explore"] [data-role="board"]').getAttribute('data-expr')));
+      }, example);
+      if (at < 0) return;
+      await opAt(at);
+    }
+  }
+  await pick(page, 'expr', '0');
+  await opAt(1);                                             // "+" first: the wrong order
+  const shown = await page.locator(EX + '[data-role="wrong"]').getAttribute('data-value');
+  if (shown !== '10000') throw new Error('m3-expressions: the wrong order should show 10 000, got ' + shown);
+  await solve(0);
+  await waitAll(page, 'm3-expressions', ['mixed', 'compare']);
+  await pick(page, 'expr', '2'); await solve(2);
+  await pick(page, 'expr', '4'); await solve(4);
+  await waitAll(page, 'm3-expressions', ['mixed', 'left-right', 'brackets', 'compare']);
+};
 
 /* ---- Khoa học 3 (plants, animals, digestion, climate) and Roman numerals ---- */
 

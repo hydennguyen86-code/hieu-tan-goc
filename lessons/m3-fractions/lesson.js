@@ -183,7 +183,7 @@
 
   KL.registerLesson({
     id: 'm3-fractions',
-    version: 3,
+    version: 4,
     minutes: 18,
     summary: q('Hai cái bánh bằng nhau: cắt 2 phần hay 4 phần thì phần nào to hơn? Hiểu “một phần mấy” từ cái bánh.', 'Two equal cakes: is a piece bigger when cut in 2 or in 4? Understand “one of equal parts” from a cake.'),
 

@@ -111,6 +111,7 @@
 
     /** Find a question (or card) by id anywhere in a lesson. Returns { q, step } or null. */
     findQuestion: function (lessonId, qid) {
+      if (KL.gen && KL.gen.isId(qid)) { var g = KL.gen.question(lessonId, qid); return g ? { q: g, step: 'practice' } : null; }   // 'gen.<template>.<seed>' (js/gen.js)
       var l = KL.lessons[lessonId];
       if (!l) return KL.mockExams && KL.mockExams.findQuestion ? KL.mockExams.findQuestion(lessonId, qid) : null;   // 'exam:<id>' questions
       var s = l.steps, hit = null;

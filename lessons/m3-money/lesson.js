@@ -14,7 +14,7 @@
   function box(x, y, w, h, fill, stroke, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 14) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>'; }
   /* a note: w x w/2 rectangle, inner frame, big number */
   function bill(x, y, w, den) {
-    var l = LOOK[den], h = w / 2, size = Math.round(w * (sp(den).length > 6 ? 0.19 : 0.22));
+    var l = LOOK[den], h = w / 2, size = Math.round(w * [0.30, 0.25, 0.21][Math.min(2, Math.max(0, sp(den).length - 5))]);   // as big as the number fits: about 14px or more on a phone
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="7" fill="' + l.f + '" stroke="' + l.s + '" stroke-width="3"/>' +
       '<rect x="' + (x + w * 0.07) + '" y="' + (y + h * 0.14) + '" width="' + (w * 0.86) + '" height="' + (h * 0.72) + '" rx="4" fill="none" stroke="' + l.t + '" stroke-width="1.5" opacity="0.45"/>' +
       '<text x="' + (x + w / 2) + '" y="' + (y + h * 0.65) + '" text-anchor="middle" font-size="' + size + '" font-weight="800" fill="' + l.t + '">' + sp(den) + '</text>';
@@ -71,7 +71,7 @@
     eq(200, 208, '5 × 10 000 = 50 000', 20, INK));
 
   /* myth: thirteen 2 000 notes against one 50 000 note */
-  var picMyth = pic(grid(14, 16, 52, 2000, 13, 4, 6) + bill(282, 50, 106, 50000) +
+  var picMyth = pic(grid(14, 16, 60, 2000, 13, 4, 6) + bill(282, 50, 106, 50000) +
     eq(200, 196, '26 000 < 50 000', 30, RED));
 
   /* one amount, three ways: 15 000 */
@@ -161,7 +161,7 @@
 
   KL.registerLesson({
     id: 'm3-money',
-    version: 3,
+    version: 4,
     minutes: 20,
     summary: q('Một tờ 50 000 đồng nhiều tiền hơn năm tờ 1 000 đồng. Con học đọc tiền, trả đúng giá và tính tiền thối.', 'One 50,000 dong note is worth more than five 1,000 dong notes. Learn to read money, pay the price and work out change.'),
 

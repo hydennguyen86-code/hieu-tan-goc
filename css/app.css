@@ -76,6 +76,7 @@ html[data-lang="en"] .brand-name > .en { display: inline !important; }
 .switch { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .9rem; cursor: pointer; } .switch input { width: 1.2rem; height: 1.2rem; }
 .text-input, .num-input { border: 2px solid var(--line); border-radius: var(--radius-sm); padding: .45rem .7rem; background: #fff; min-height: 44px; }
 .num-input { width: 7rem; text-align: center; font-weight: 800; font-size: 1.1rem; }
+.num-sign { min-width: 44px; min-height: 44px; font-weight: 800; font-size: 1.2rem; padding: 0 .6rem; }
 
 /* ---------- profiles + home ---------- */
 .hero-title { font-size: 2rem; margin: 2rem 0 1rem; }

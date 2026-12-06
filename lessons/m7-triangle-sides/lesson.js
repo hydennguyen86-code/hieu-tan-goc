@@ -305,6 +305,47 @@
   }
   var picPerp = perpScene(true), picPerpQ = perpScene(false);
 
+  /* Bài 32, more questions (skill tri-perp). All drawn to scale at 42 px per cm, AH vertical so AH ⊥ d exactly. */
+  var PU = 42;
+  /* M and N on the same side of H: HM = 2 cm, HN = 5 cm, AH = 3 cm */
+  var picFarther = (function () {
+    var H = { x: 74, y: 176 }, A = { x: H.x, y: H.y - 3 * PU }, M = { x: H.x + 2 * PU, y: H.y }, N = { x: H.x + 5 * PU, y: H.y }, s = '';
+    s += ln({ x: 24, y: H.y }, { x: 384, y: H.y }, INK, 3) + ln(A, N, '#f59e0b', 5) + ln(A, M, ORANGE, 5) + ln(A, H, GREEN, 7);
+    s += rightMark(H, A, M, 15, GREEN) + dot(A) + dot(H) + dot(M) + dot(N);
+    s += L(A.x - 18, A.y + 6, 'A', INK, 19) + L(H.x, H.y + 28, 'H', INK, 19) + L(M.x, M.y + 28, 'M', INK, 19) + L(N.x, N.y + 28, 'N', INK, 19) + L(378, 166, 'd', INK, 19);
+    s += L(300, 62, 'HM = 2 cm', DARKO, 20) + L(300, 94, 'HN = 5 cm', '#b45309', 20);
+    return pic(s);
+  })();
+  /* AH = 3 cm, AM = 5 cm (so HM = 4 cm, not written) */
+  var picShortest = (function () {
+    var H = { x: 96, y: 176 }, A = { x: H.x, y: H.y - 3 * PU }, M = { x: H.x + 4 * PU, y: H.y }, s = '';
+    s += ln({ x: 24, y: H.y }, { x: 384, y: H.y }, INK, 3) + ln(A, M, ORANGE, 5) + ln(A, H, GREEN, 7);
+    s += rightMark(H, A, M, 15, GREEN) + dot(A) + dot(H) + dot(M);
+    s += L(A.x - 18, A.y + 6, 'A', INK, 19) + L(H.x, H.y + 28, 'H', INK, 19) + L(M.x, M.y + 28, 'M', INK, 19) + L(378, 166, 'd', INK, 19);
+    s += L(H.x - 36, (A.y + H.y) / 2 + 7, '3 cm', GREEN, 19) + L((A.x + M.x) / 2 + 26, (A.y + M.y) / 2 - 8, '5 cm', DARKO, 19);
+    return pic(s);
+  })();
+  /* a house A, a straight power line d with three poles; AH ⊥ d */
+  var picWire = (function () {
+    var y = 180, H = { x: 96, y: y }, A = { x: 96, y: 62 }, M = { x: 210, y: y }, N = { x: 330, y: y }, s = '';
+    s += ln({ x: 24, y: y }, { x: 384, y: y }, '#475569', 4);
+    [H, M, N].forEach(function (p) { s += '<rect x="' + (p.x - 4) + '" y="' + (y - 26) + '" width="8" height="26" fill="#78716c"/>'; });
+    s += ln(A, N, '#f59e0b', 4, '8 6') + ln(A, M, ORANGE, 4, '8 6') + ln(A, H, GREEN, 5, '8 6');
+    s += rightMark(H, A, M, 15, GREEN) + house({ x: A.x, y: A.y - 10 }, '#fde68a');
+    s += L(A.x - 30, A.y + 4, 'A', INK, 19) + L(H.x, y + 28, 'H', INK, 19) + L(M.x, y + 28, 'M', INK, 19) + L(N.x, y + 28, 'N', INK, 19) + L(378, y - 12, 'd', INK, 19);
+    return pic(s, 220);
+  })();
+  /* roof frame: AB = AC, BC horizontal, H the foot of the perpendicular from A (the midpoint), M between H and C */
+  var picRoof = (function () {
+    var B = { x: 60, y: 180 }, C = { x: 340, y: 180 }, A = { x: 200, y: 62 }, H = { x: 200, y: 180 }, M = { x: 280, y: 180 }, s = '';
+    function mark(p, q) { var m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }, u = unit(p, q); return ln({ x: m.x - 8 * u.y, y: m.y + 8 * u.x }, { x: m.x + 8 * u.y, y: m.y - 8 * u.x }, PURPLE, 3); }
+    s += ln(A, B, INK, 5) + ln(A, C, INK, 5) + ln(B, C, WOOD, 8) + mark(A, B) + mark(A, C);
+    s += ln(A, M, ORANGE, 4, '8 6') + ln(A, H, GREEN, 5);
+    s += rightMark(H, A, C, 14, GREEN) + dot(H, 5, GREEN) + dot(M, 5, ORANGE);
+    s += L(A.x, A.y - 14, 'A', INK, 19) + L(B.x - 16, B.y + 7, 'B', INK, 19) + L(C.x + 16, C.y + 7, 'C', INK, 19) + L(H.x, H.y + 28, 'H', INK, 19) + L(M.x, M.y + 28, 'M', INK, 19);
+    return pic(s, 220);
+  })();
+
   /* obtuse triangle: A = 115°, B = 40°, C = 25° (no side lengths shown) */
   var picObtuse = (function () {
     var sd = sidesFromAngles(115, 40, 25, 7), p = triPts(sd.a, sd.b, sd.c, { x: 60, y: 176, u: 40 }), s = '';
@@ -385,7 +426,7 @@
 
   KL.registerLesson({
     id: 'm7-triangle-sides',
-    version: 1,
+    version: 2,
     minutes: 38,
     summary: { vi: 'Vì sao có bộ ba que không ghép được thành tam giác, và vì sao cạnh dài nhất luôn nằm đối diện góc lớn nhất?', en: 'Why do some sets of three sticks refuse to make a triangle, and why is the longest side always opposite the largest angle?' },
 
@@ -508,7 +549,29 @@
               { text: { vi: '∠E', en: '∠E' }, feedback: { vi: 'E là một đầu của cạnh EF. Góc ở đầu cạnh dài nhất không phải góc đối diện cạnh đó.', en: 'E is an end of side EF. An angle at an end of the longest side is not the angle opposite it.' } },
               { text: { vi: '∠F', en: '∠F' }, feedback: { vi: 'F cũng nằm trên cạnh EF. Con tìm đỉnh **không** nằm trên cạnh dài nhất.', en: 'F is on side EF too. Look for the corner that is **not** on the longest side.' } }
             ],
-            explain: { vi: 'Tìm cạnh lớn nhất, rồi lấy góc ở đỉnh không nằm trên cạnh đó.', en: 'Find the longest side, then take the angle at the corner that is not on it.' } } }
+            explain: { vi: 'Tìm cạnh lớn nhất, rồi lấy góc ở đỉnh không nằm trên cạnh đó.', en: 'Find the longest side, then take the angle at the corner that is not on it.' } } },
+
+          { type: 'check', question: { id: 'c-perp-short', type: 'mcq', kind: 'explain',
+            figure: { svg: picShortest, alt: { vi: 'Điểm A ngoài đường thẳng d. AH vuông góc với d, AH = 3 cm. AM là đường xiên, AM = 5 cm.', en: 'Point A off line d. AH is perpendicular to d, AH = 3 cm. AM is oblique, AM = 5 cm.' } },
+            prompt: { vi: 'AH ⊥ d, AH = 3 cm và đường xiên AM = 5 cm. Đoạn thẳng ngắn nhất nối A với một điểm của d dài bao nhiêu?', en: 'AH ⊥ d, AH = 3 cm and the oblique segment AM = 5 cm. How long is the shortest segment from A to a point of d?' },
+            options: [
+              { text: { vi: '3 cm', en: '3 cm' }, correct: true, feedback: { vi: 'AH vuông góc với d nên là đoạn ngắn nhất. Độ dài 3 cm gọi là khoảng cách từ A đến d.', en: 'AH is perpendicular to d, so it is the shortest. Its length, 3 cm, is the distance from A to d.' } },
+              { text: { vi: '5 cm', en: '5 cm' }, feedback: { vi: 'AM là đường xiên. Tam giác AHM có góc vuông ở H nên AM dài hơn AH.', en: 'AM is oblique. Triangle AHM has its right angle at H, so AM is longer than AH.' } },
+              { text: { vi: '2 cm', en: '2 cm' }, feedback: { vi: '2 cm là hiệu 5 − 3, không phải độ dài của đoạn nào nối A với d.', en: '2 cm is the difference 5 − 3, not the length of any segment from A to d.' } },
+              { text: { vi: 'Ngắn hơn 3 cm', en: 'Less than 3 cm' }, feedback: { vi: 'Mọi đoạn khác từ A tới d đều là đường xiên, nên đều dài hơn AH = 3 cm.', en: 'Every other segment from A to d is oblique, so each is longer than AH = 3 cm.' } }
+            ],
+            explain: { vi: 'Đường vuông góc là đường ngắn nhất từ A đến d. Độ dài AH là khoảng cách từ A đến d.', en: 'The perpendicular is the shortest path from A to d. Its length AH is the distance from A to d.' } } },
+
+          { type: 'check', question: { id: 'c-perp-far', type: 'mcq', kind: 'explain',
+            figure: { svg: picFarther, alt: { vi: 'AH vuông góc với d. M và N nằm trên d cùng phía với H, HM = 2 cm, HN = 5 cm. Hai đường xiên AM và AN.', en: 'AH is perpendicular to d. M and N lie on d on the same side of H, HM = 2 cm, HN = 5 cm. Two oblique segments AM and AN.' } },
+            prompt: { vi: 'AH ⊥ d. Hai điểm M, N trên d cùng phía với H, HM = 2 cm, HN = 5 cm. Đường xiên nào dài hơn?', en: 'AH ⊥ d. Points M and N are on d on the same side of H, HM = 2 cm, HN = 5 cm. Which oblique segment is longer?' },
+            options: [
+              { text: { vi: 'AN dài hơn AM', en: 'AN is longer than AM' }, correct: true, feedback: { vi: 'N xa chân H hơn M nên AN dài hơn. Trong tam giác AMN, góc ở M là góc tù nên AN đối diện góc tù.', en: 'N is farther from the foot H than M, so AN is longer. In triangle AMN the angle at M is obtuse, and AN faces it.' } },
+              { text: { vi: 'AM dài hơn AN', en: 'AM is longer than AN' }, feedback: { vi: 'Ngược lại. Điểm trên d càng gần chân H thì đường xiên càng ngắn, mà HM = 2 cm < HN = 5 cm.', en: 'The other way round. The closer a point of d is to the foot H, the shorter the oblique segment, and HM = 2 cm < HN = 5 cm.' } },
+              { text: { vi: 'AM = AN vì cùng đi từ A', en: 'AM = AN since both start at A' }, feedback: { vi: 'Cùng đi từ A chưa đủ. Hai đường xiên chỉ dài bằng nhau khi HM = HN.', en: 'Starting at A is not enough. Two oblique segments are equal only when HM = HN.' } },
+              { text: { vi: 'Chưa so được vì thiếu AH', en: 'Cannot tell without AH' }, feedback: { vi: 'Không cần AH. Góc AMN tù vì kề bù với góc nhọn AMH, nên AN là cạnh lớn nhất của tam giác AMN.', en: 'AH is not needed. Angle AMN is obtuse, being supplementary to the acute angle AMH, so AN is the longest side of triangle AMN.' } }
+            ],
+            explain: { vi: 'Góc AMH nhọn nên góc kề bù AMN là góc tù. Trong tam giác AMN, cạnh AN đối diện góc tù nên AN > AM.', en: 'Angle AMH is acute, so its supplement AMN is obtuse. In triangle AMN the side AN faces the obtuse angle, so AN > AM.' } } }
         ]
       },
 
@@ -619,7 +682,7 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: { vi: 'Bất đẳng thức tam giác có mặt quanh con: đi tắt qua bãi cỏ, đóng khung tam giác bằng gỗ, rào một mảnh vườn hình tam giác.', en: 'The triangle inequality is all around you: cutting across a lawn, building a triangular wooden frame, fencing a triangular garden.' },
+        intro: { vi: 'Bất đẳng thức tam giác có mặt quanh con: đi tắt qua bãi cỏ, đóng khung tam giác bằng gỗ, rào một mảnh vườn hình tam giác. Còn đường vuông góc giúp kéo dây, đặt cây chống sao cho ngắn nhất.', en: 'The triangle inequality is all around you: cutting across a lawn, building a triangular wooden frame, fencing a triangular garden. And the perpendicular gives the shortest wire or prop.' },
         figure: { svg: figRoute, alt: { vi: 'Nhà An, nhà Bình và trường là ba đỉnh của một tam giác. Nhà An đến nhà Bình 500 m, nhà Bình đến trường 400 m, nhà An đến trường chưa biết.', en: "An's home, Binh's home and the school are the corners of a triangle. An to Binh is 500 m, Binh to school is 400 m, An to school is unknown." } },
         questions: [
           { id: 'a-route', type: 'mcq', kind: 'real-world',
@@ -651,7 +714,29 @@
               { text: { vi: '3 m hoặc 7 m', en: '3 m or 7 m' }, feedback: { vi: 'Con thử bất đẳng thức cho cả hai trường hợp: 3, 3, 7 không thành tam giác.', en: 'Test both cases: 3, 3, 7 does not make a triangle.' } },
               { text: { vi: '4 m', en: '4 m' }, feedback: { vi: 'Tam giác cân cần hai cạnh bằng nhau, nên cạnh thứ ba phải là 3 m hoặc 7 m.', en: 'An isosceles triangle needs two equal sides, so the third side must be 3 m or 7 m.' } }
             ],
-            explain: { vi: 'Tam giác cân: thử cả hai khả năng rồi loại khả năng vi phạm bất đẳng thức tam giác.', en: 'Isosceles: try both options, then reject the one that breaks the triangle inequality.' } }
+            explain: { vi: 'Tam giác cân: thử cả hai khả năng rồi loại khả năng vi phạm bất đẳng thức tam giác.', en: 'Isosceles: try both options, then reject the one that breaks the triangle inequality.' } },
+
+          { id: 'a-wire', type: 'mcq', kind: 'real-world',
+            figure: { svg: picWire, alt: { vi: 'Ngôi nhà ở điểm A. Đường dây điện thẳng d có ba cột H, M, N. AH vuông góc với d.', en: 'A house at point A. A straight power line d with three poles H, M and N. AH is perpendicular to d.' } },
+            prompt: { vi: 'Nhà ở điểm A, đường dây điện chạy thẳng theo đường d, AH ⊥ d. Kéo dây từ A tới cột nào thì tốn ít dây nhất?', en: 'A house is at A and a straight power line runs along d, with AH ⊥ d. To which pole is the wire from A shortest?' },
+            options: [
+              { text: { vi: 'Cột H', en: 'Pole H' }, correct: true, feedback: { vi: 'AH vuông góc với d nên AH là đoạn ngắn nhất từ A tới d.', en: 'AH is perpendicular to d, so it is the shortest segment from A to d.' } },
+              { text: { vi: 'Cột M', en: 'Pole M' }, feedback: { vi: 'AM là đường xiên, nên dài hơn đường vuông góc AH.', en: 'AM is oblique, so it is longer than the perpendicular AH.' } },
+              { text: { vi: 'Cột N', en: 'Pole N' }, feedback: { vi: 'N còn xa chân H hơn M, nên AN dài hơn cả AM.', en: 'N is even farther from the foot H than M, so AN is longer than AM too.' } },
+              { text: { vi: 'Cột nào cũng như nhau', en: 'Any pole, all the same' }, feedback: { vi: 'Ba đoạn dây dài khác nhau. Chỉ AH vuông góc với d, hai đoạn kia là đường xiên.', en: 'The three wires differ. Only AH is perpendicular to d; the other two are oblique.' } }
+            ],
+            explain: { vi: 'Trong các đoạn kẻ từ A tới d, đường vuông góc AH ngắn nhất, nên nối tới cột H tốn ít dây nhất.', en: 'Of all segments from A to d the perpendicular AH is the shortest, so the wire to pole H is the shortest.' } },
+
+          { id: 'a-roof', type: 'mcq', kind: 'real-world',
+            figure: { svg: picRoof, alt: { vi: 'Khung mái nhà hình tam giác ABC với AB = AC, xà ngang BC. AH vuông góc với BC tại H; M là một điểm khác trên BC.', en: 'A roof frame, triangle ABC with AB = AC and the beam BC. AH is perpendicular to BC at H; M is another point of BC.' } },
+            prompt: { vi: 'Khung mái nhà hình tam giác ABC có AB = AC. Cần một cây chống từ đỉnh A xuống xà ngang BC, càng ngắn càng tốt. Đặt chân cây chống ở đâu?', en: 'A roof frame is a triangle ABC with AB = AC. A prop must go from the top A down to the beam BC, as short as possible. Where should its foot be?' },
+            options: [
+              { text: { vi: 'Tại H, với AH ⊥ BC', en: 'At H, with AH ⊥ BC' }, correct: true, feedback: { vi: 'AH là đường vuông góc từ A tới BC, ngắn hơn mọi đường xiên.', en: 'AH is the perpendicular from A to BC, shorter than every oblique segment.' } },
+              { text: { vi: 'Tại B, ở đầu xà ngang', en: 'At B, the end of the beam' }, feedback: { vi: 'AB là một đường xiên nên dài hơn AH. Đặt ở đầu xà là cây chống dài nhất.', en: 'AB is oblique, so it is longer than AH. A foot at the end of the beam gives the longest prop.' } },
+              { text: { vi: 'Tại M, điểm giữa H và C', en: 'At M, between H and C' }, feedback: { vi: 'M khác H nên AM là đường xiên, dài hơn AH.', en: 'M is not H, so AM is oblique and longer than AH.' } },
+              { text: { vi: 'Chỗ nào trên BC cũng dài như nhau', en: 'Anywhere on BC, all the same' }, feedback: { vi: 'Cây chống đổi độ dài khi chân dời đi: ngắn nhất tại H, dài nhất ở hai đầu B, C.', en: 'The prop changes length as its foot moves: shortest at H, longest at the ends B and C.' } }
+            ],
+            explain: { vi: 'Đoạn ngắn nhất từ A tới BC là đường vuông góc AH. Vì AB = AC nên H nằm chính giữa BC.', en: 'The shortest segment from A to BC is the perpendicular AH. Because AB = AC, H is the midpoint of BC.' } }
         ],
         mission: { vi: 'Con lấy que tính, hoặc nhờ bố mẹ cắt ống hút thành các đoạn 2, 3, 4, 5, 6 và 7 cm. Con thử ghép nhiều bộ ba, ghi lại bộ nào ghép được, bộ nào hở, bộ nào nằm thẳng hàng. Sau đó kiểm lại bằng quy tắc cạnh lớn nhất.', en: 'Use counting sticks, or ask a parent to cut straws into pieces of 2, 3, 4, 5, 6 and 7 cm. Try many sets of three and note which fit, which leave a gap and which lie in a line. Then check each with the longest-side rule.' }
       },
