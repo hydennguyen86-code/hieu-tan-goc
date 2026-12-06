@@ -52,6 +52,6 @@ test('Cluster 1 lessons: every question belongs to one sinhhoc8 skill and has a 
     assert.ok(T.poolOf(sk).length > T.practiceCount(sk), sk.id + ' needs a separate re-check question');
   }
   const p8 = { grade: 8, lessons: {}, mistakes: [], cards: {} };
-  assert.deepEqual([...T.coursesOf(p8)], ['sinhhoc8']);
+  assert.deepEqual([...T.coursesOf(p8)], ['toan8', 'hoahoc8', 'vatly8', 'sinhhoc8']);
   assert.ok(T.placementPlan('sinhhoc8').length >= 4);
 });
