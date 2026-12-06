@@ -1,0 +1,507 @@
+/* p7-methods: KHTN 7 Bài 1 "Phương pháp và kĩ năng học tập môn Khoa học tự nhiên" (SGK Kết nối tri thức, tr.7–14).
+ * Sources read page by page: Book Source/ocr/txt/k7/007.txt (5 bước + mũi tên quay lại bước 2), 008.txt (thí nghiệm
+ * ma sát trượt với khối gỗ 12 × 6 × 3 cm), 009–011.txt (quan sát, phân loại, liên kết, đo, dự báo; Bảng 1.1),
+ * 011–012.txt (cổng quang D1/D2, đồng hồ đo thời gian hiện số: 9,999 s – 0,001 s và 99,99 s – 0,01 s, MODE A<>B, RESET),
+ * 013.txt (mẫu báo cáo 5 mục + câu hỏi chọn thang đo), 014.txt (4 nội dung tối thiểu khi trình bày).
+ * Picture-first (SPEC §21): every chain item and key point is { svg, alt, text }. Vietnamese labels ≥22 in a 400 frame,
+ * ≥28 in a 640 frame; the loop, pot and stopwatch pictures come from the lab model so the figures match the widget.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, T = KL.svg.t;
+  function bi(vi, en) { return { vi: vi, en: en }; }
+  function option(vi, en, feedVi, feedEn, correct) {
+    return { text: bi(vi, en), feedback: bi(feedVi, feedEn), correct: !!correct };
+  }
+  function q(id, kind, vi, en, options, whyVi, whyEn) {
+    return { id: id, type: 'mcq', kind: kind, prompt: bi(vi, en), options: options, explain: bi(whyVi, whyEn) };
+  }
+  function card(id, askVi, askEn, answerVi, answerEn) {
+    return { id: id, front: bi(askVi, askEn), back: bi(answerVi, answerEn) };
+  }
+  function fig640(inner, h) {
+    return '<svg viewBox="0 0 640 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="' + h + '" rx="12" fill="#f8fafc"/>' + inner + '</svg>';
+  }
+  function pic(inner, h) {
+    return '<svg viewBox="0 0 400 ' + (h || 170) + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + (h || 170) + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  }
+  /* L always gets an explicit size: KL.svg.t defaults to 16, far too small on a phone. */
+  function L(x, y, vi, en, size, color, anchor) {
+    return T(x, y, vi, en, { size: size || 24, weight: 800, fill: color || '#1e293b', anchor: anchor || 'middle' });
+  }
+  var INK = '#1e293b', MUTED = '#64748b', OK = '#15803d', NO = '#b91c1c', BLUE = '#2563eb', AMBER = '#b45309';
+
+  function r(x, y, w, h, fill, stroke, rx, sw) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 8 : rx) + '"' +
+      (fill ? ' fill="' + fill + '"' : ' fill="none"') + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2.5) + '"' : '') + '/>';
+  }
+  function ln(x1, y1, x2, y2, color, w, dash) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 3) + '"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>';
+  }
+  function ar(x1, y1, x2, y2, color, w) {
+    var a = Math.atan2(y2 - y1, x2 - x1), Lh = 14, hw = 8.5, bx = x2 - Lh * Math.cos(a), by = y2 - Lh * Math.sin(a), px = -Math.sin(a) * hw, py = Math.cos(a) * hw;
+    return ln(x1, y1, bx, by, color, w) + '<path d="M' + x2 + ',' + y2 + ' L' + (bx + px).toFixed(1) + ',' + (by + py).toFixed(1) +
+      ' L' + (bx - px).toFixed(1) + ',' + (by - py).toFixed(1) + ' Z" fill="' + color + '"/>';
+  }
+  function box(x, y, w, h, n, lit) {
+    return r(x, y, w, h, lit ? '#dbeafe' : '#ffffff', lit ? BLUE : '#94a3b8', 10, lit ? 3.5 : 2.5) +
+      L(x + w / 2, y + h / 2 + 11, String(n), String(n), lit ? 34 : 30, lit ? BLUE : MUTED);
+  }
+  /* one little pot with a plant; sun = true draws a sun above it */
+  function pot(x, y, sun, tall, dark) {
+    var s = '<path d="M' + (x - 24) + ',' + (y - 22) + ' L' + (x + 24) + ',' + (y - 22) + ' L' + (x + 17) + ',' + y + ' L' + (x - 17) + ',' + y +
+      ' Z" fill="' + (dark ? '#6b4423' : '#d6b37a') + '" stroke="#7c2d12" stroke-width="2.5"/>';
+    s += ln(x, y - 22, x, y - 22 - (tall ? 40 : 22), OK, 5);
+    s += '<ellipse cx="' + (x + 12) + '" cy="' + (y - 22 - (tall ? 38 : 20)) + '" rx="11" ry="6" fill="#4ade80" stroke="' + OK + '" stroke-width="2"/>';
+    if (tall) s += '<ellipse cx="' + (x - 12) + '" cy="' + (y - 22 - 28) + '" rx="11" ry="6" fill="#4ade80" stroke="' + OK + '" stroke-width="2"/>';
+    if (sun) s += '<circle cx="' + x + '" cy="' + (y - 84) + '" r="14" fill="#fbbf24" stroke="#f59e0b" stroke-width="2.5"/>';
+    return s;
+  }
+  function bars(x, y, vals, w, maxH, color) {
+    var s = ln(x - 12, y, x + vals.length * (w + 14) - 2, y, MUTED, 3), hi = Math.max.apply(null, vals);
+    vals.forEach(function (v, i) {
+      var hh = Math.max(10, Math.round(v / hi * maxH));
+      /* the trial number (same in both languages) sits on the bar; the values themselves are in the alt text and the big figure */
+      s += r(x + i * (w + 14), y - hh, w, hh, '#bfdbfe', color, 4) + L(x + i * (w + 14) + w / 2, y - 8, String(i + 1), String(i + 1), 24, color);
+    });
+    return s;
+  }
+  function sheet(x, y, rows) {
+    var s = r(x, y, 150, 30 * rows + 22, '#ffffff', '#94a3b8', 8);
+    for (var i = 0; i < rows; i++) s += L(x + 16, y + 30 + i * 30 - 6, String(i + 1), String(i + 1), 24, BLUE) + ln(x + 34, y + 26 + i * 30, x + 134, y + 26 + i * 30, '#cbd5e1', 5);
+    return s;
+  }
+  function eye(x, y, k) {
+    return '<path d="M' + (x - 30 * k) + ',' + y + ' q' + (30 * k) + ',' + (-24 * k) + ' ' + (60 * k) + ',0 q' + (-30 * k) + ',' + (24 * k) + ' ' + (-60 * k) + ',0 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (9 * k) + '" fill="' + INK + '"/>';
+  }
+  function bulb(x, y, k) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + (17 * k) + '" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>' +
+      r(x - 8 * k, y + 15 * k, 16 * k, 10 * k, '#94a3b8', null, 3) +
+      ln(x - 26 * k, y - 20 * k, x - 16 * k, y - 13 * k, '#f59e0b', 3) + ln(x + 26 * k, y - 20 * k, x + 16 * k, y - 13 * k, '#f59e0b', 3);
+  }
+  function woodBlock(x, y, w, h, tilt) {
+    return '<g transform="rotate(' + (tilt || 0) + ' ' + (x + w / 2) + ' ' + (y + h / 2) + ')">' + r(x, y, w, h, '#e0a96d', '#92400e', 4, 3) + '</g>';
+  }
+
+  var LAB = KL.widgets['p7-methods/lab'].model;
+  var STEPS = LAB.STEPS, SKILLS = LAB.SKILLS, MEASURE_STEPS = LAB.MEASURE_STEPS, REPORT = LAB.REPORT_SECTIONS, TALK = LAB.TALK_PARTS;
+
+  /* ---------- picture cards: art between y 20 and 130, one Vietnamese label at y 150 ---------- */
+  var CH = 192;                                    // chain / key card height (EN line sits at 175)
+  function bot(vi, en) { return L(200, 150, vi, en, 24, INK); }
+
+  function stepPic(i) {
+    if (i === 0) return pic(
+      ln(26, 96, 206, 96, '#94a3b8', 5) + woodBlock(56, 66, 120, 30) + eye(300, 62, 1.0) +
+      L(352, 96, '?', '?', 36, NO) + bot('Quan sát rồi đặt câu hỏi', 'Observe, then ask'), CH);
+    if (i === 1) return pic(
+      bulb(92, 74, 1.3) + L(276, 40, 'Lớn hơn?', 'Bigger?', 24, INK) + L(276, 92, 'Bằng nhau?', 'Equal?', 24, BLUE) +
+      bot('Một dự đoán để mà kiểm tra', 'One guess, made to be tested'), CH);
+    if (i === 2) return pic(
+      pot(110, 118, true, true, true) + pot(285, 118, false, true, true) +
+      '<rect x="238" y="16" width="94" height="90" rx="12" fill="none" stroke="' + NO + '" stroke-width="3" stroke-dasharray="9 6"/>' +
+      bot('Chỉ một ô khác nhau', 'One row differs'), CH);
+    if (i === 3) return pic(
+      '<circle cx="86" cy="74" r="50" fill="#fff" stroke="' + MUTED + '" stroke-width="5"/>' + r(54, 46, 66, 58, '#0f172a', null, 8) +
+      L(87, 70, '5,00 s', '5.00 s', 24, '#fbbf24') +
+      bars(206, 112, [4.8, 5, 5.2], 38, 78, BLUE) + bot('Làm theo kế hoạch và ghi', 'Carry it out and record'), CH);
+    return pic(
+      sheet(46, 12, 3) + ar(212, 58, 254, 58, OK, 5) + '<circle cx="300" cy="56" r="15" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+      '<path d="M278,98 q22,-20 44,0 l6,26h-56z" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+      '<path d="M330,60 q14,10 0,22" fill="none" stroke="' + OK + '" stroke-width="3"/>' +
+      bot('Viết báo cáo rồi trình bày', 'Write it up, then tell'), CH);
+  }
+
+  function measurePic(i) {
+    if (i === 0) return pic(
+      r(36, 44, 150, 72, '#ffffff', '#94a3b8', 10) + L(111, 76, 'ước 12 s', 'guess 12 s', 26, INK) +
+      ar(196, 80, 244, 80, BLUE, 5) + r(252, 44, 122, 72, '#ffffff', BLUE, 10, 3) + L(313, 76, '99,99 s', '99.99 s', 24, BLUE) +
+      bot('Ước lượng trước khi chọn', 'Estimate, then choose'), CH);
+    if (i === 1) return pic(
+      bars(46, 112, [4.8, 5, 5.2], 44, 82, BLUE) + r(262, 44, 116, 68, '#f0fdf4', OK, 10, 3) + L(320, 76, 'một bảng', 'one table', 24, OK) +
+      bot('Ghi đủ cả ba lần', 'Record all three'), CH);
+    if (i === 2) return pic(
+      r(28, 44, 164, 72, '#ffffff', '#94a3b8', 10) + L(110, 76, '0,01 s', '0.01 s', 26, INK) +
+      r(208, 44, 164, 72, '#ffffff', BLUE, 10, 3) + L(290, 76, '0,001 s', '0.001 s', 26, BLUE) +
+      bot('ĐCNN nói chữ số cuối', 'The division sets the last digit'), CH);
+    return pic(
+      bars(46, 112, [4.8, 5, 5.2], 44, 82, BLUE) +
+      '<rect x="40" y="20" width="176" height="96" rx="10" fill="none" stroke="' + NO + '" stroke-width="3" stroke-dasharray="8 5"/>' +
+      r(262, 44, 116, 68, '#fef2f2', NO, 10, 3) + L(320, 76, 'vì sao?', 'why?', 26, NO) +
+      bot('Lệch nhau thì bàn bạc', 'Discuss the gap'), CH);
+  }
+
+  var LOOP_NAMES = ['Vấn đề', 'Dự đoán', 'Kế hoạch', 'Làm + ghi', 'Báo cáo'];
+  var LOOP_NAMES_EN = ['Problem', 'Predict', 'Plan', 'Do + record', 'Report'];
+  /* Năm ô có mũi tên quay lại từ bước 4 sang bước 2 (SGK tr.7). */
+  function loopFig(k, h) {
+    var y = 120, s = '';
+    for (var i = 0; i < 5; i++) {
+      s += box(18 + i * 124, y, 104, 74, i + 1, k === i);
+      if (i < 4) s += ar(122 + i * 124, y + 37, 142 + i * 124, y + 37, MUTED, 4);
+      s += L(70 + i * 124, y + 108, LOOP_NAMES[i], LOOP_NAMES_EN[i], 24, k === i ? BLUE : INK);
+    }
+    /* the return path runs above the boxes so it never crosses the labels under them */
+    s += ln(442, y, 442, y - 26, NO, 3, '9 6') + ln(442, y - 26, 194, y - 26, NO, 3, '9 6') + ar(194, y - 26, 194, y - 4, NO, 3);
+    s += L(318, 44, 'Kết quả không khớp: quay lại bước 2', 'If it does not fit: back to step 2', 24, NO);
+    return fig640(s, y + 152);
+  }
+
+  var hookFig = fig640(
+    ln(30, 168, 610, 168, '#94a3b8', 5) + L(574, 200, 'mặt bàn', 'table', 24, MUTED) +
+    /* one block 12 × 6 × 3 cm at 12 px per cm: lying flat it shows 12 × 3 from the side, on its side 12 × 6 */
+    woodBlock(60, 132, 144, 36) + woodBlock(350, 96, 144, 72) +
+    ar(206, 150, 256, 150, BLUE, 6) + ar(496, 132, 546, 132, BLUE, 6) +
+    r(42, 26, 180, 58, '#ffffff', '#94a3b8', 8) + L(132, 52, 'lực kế F1', 'meter F1', 24, INK) +
+    r(332, 26, 180, 58, '#ffffff', '#94a3b8', 8) + L(422, 52, 'lực kế F2', 'meter F2', 24, INK) +
+    L(150, 260, 'Mặt chạm 12 × 6 cm', 'contact 12 × 6 cm', 24, INK) + L(420, 260, 'Mặt chạm 12 × 3 cm', 'contact 12 × 3 cm', 24, INK), 306);
+
+  /* Năm kĩ năng tiến trình, đúng tên và thứ tự SGK tr.8 (quan sát, phân loại, liên kết, đo, dự báo). */
+  function skillIcon(id, x, y) {
+    if (id === 'observe') return eye(x, y, 0.8);
+    if (id === 'classify') return r(x - 34, y - 6, 28, 26, '#e0f2fe', BLUE, 4, 2.5) + r(x + 6, y - 6, 28, 26, '#fef3c7', AMBER, 4, 2.5) +
+      '<circle cx="' + (x - 20) + '" cy="' + (y - 18) + '" r="6" fill="' + BLUE + '"/><circle cx="' + (x + 20) + '" cy="' + (y - 18) + '" r="6" fill="' + AMBER + '"/>';
+    if (id === 'link') return '<circle cx="' + (x - 22) + '" cy="' + y + '" r="13" fill="#dcfce7" stroke="' + OK + '" stroke-width="3"/>' +
+      '<circle cx="' + (x + 22) + '" cy="' + y + '" r="13" fill="#dcfce7" stroke="' + OK + '" stroke-width="3"/>' + ln(x - 9, y, x + 9, y, OK, 4);
+    if (id === 'measure') {
+      var t = r(x - 40, y - 12, 80, 24, '#fef3c7', AMBER, 3, 2.5);
+      for (var i = 0; i <= 8; i++) t += ln(x - 36 + i * 9, y - 12, x - 36 + i * 9, y - (i % 4 === 0 ? 0 : 5), AMBER, 2);
+      return t;
+    }
+    return ar(x - 36, y + 10, x + 30, y - 8, BLUE, 4) + L(x + 34, y + 10, '?', '?', 28, BLUE, 'start');
+  }
+  var skillsFig = fig640((function () {
+    var s = '';
+    SKILLS.forEach(function (k, i) {
+      var row = i < 3 ? 0 : 1, col = i < 3 ? i : i - 3;
+      var w = 190, gap = 20, x0 = row === 0 ? 20 : 125, x = x0 + col * (w + gap), y = 20 + row * 156;
+      s += r(x, y, w, 136, '#ffffff', '#94a3b8', 12) + L(x + 22, y + 34, String(i + 1), String(i + 1), 26, BLUE, 'middle') +
+        skillIcon(k.id, x + w / 2 + 12, y + 42) + L(x + w / 2, y + 100, k.vi, k.en, 28, INK);
+    });
+    return s;
+  })(), 332);
+
+  var REPORT_SHORT = ['Mục đích', 'Chuẩn bị', 'Các bước', 'Kết quả', 'Trả lời câu hỏi'];
+  var REPORT_SHORT_EN = ['Aim', 'Preparation', 'Steps', 'Results', 'Questions'];
+  var TALK_SHORT = ['Mục đích', 'Các bước', 'Kết quả', 'Kết luận'];
+  var TALK_SHORT_EN = ['Aim', 'Steps', 'Results', 'Conclusion'];
+  /* The report form (SGK tr.12): five numbered parts in two columns, then the four talk parts (SGK tr.13).
+   * Rows are 58 apart so each English sub-line has its own space. */
+  var reportFig = fig640((function () {
+    var s = L(320, 40, 'Mẫu báo cáo thực hành', 'Practical report form', 28, INK);
+    REPORT_SHORT.forEach(function (n, i) {
+      var x = i < 3 ? 40 : 340, y = 108 + (i % 3) * 58;
+      s += '<circle cx="' + (x + 18) + '" cy="' + (y - 9) + '" r="17" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+        L(x + 18, y, String(i + 1), String(i + 1), 24, BLUE) + L(x + 48, y, n, REPORT_SHORT_EN[i], 26, INK, 'start');
+    });
+    s += ln(30, 268, 610, 268, '#cbd5e1', 2) + L(320, 304, 'Khi trình bày: tối thiểu 4 nội dung', 'In the talk: at least 4 parts', 26, INK);
+    TALK_SHORT.forEach(function (n, i) {
+      s += r(30 + i * 148, 340, 136, 92, '#eff6ff', BLUE, 10, 2.5) + L(98 + i * 148, 370, String(i + 1), String(i + 1), 26, BLUE) +
+        L(98 + i * 148, 402, n, TALK_SHORT_EN[i], 24, INK);
+    });
+    return s;
+  })(), 452);
+
+  var mapFig = fig640((function () {
+    var s = r(200, 12, 240, 76, '#eff6ff', BLUE, 12, 3.5) + L(320, 44, 'Tìm hiểu tự nhiên', 'Exploring nature', 26, BLUE);
+    var heads = ['5 bước', '1 yếu tố', 'Đo 3 lần', 'Báo cáo'], headsEn = ['steps', 'one factor', 'trials', 'report'];
+    heads.forEach(function (n, i) {
+      var cx = 105 + i * 145;
+      s += ln(320, 88, cx, 116, '#94a3b8', 3) + r(cx - 68, 116, 136, 64, '#ffffff', '#94a3b8', 10) + L(cx, 144, n, headsEn[i], 26, INK);
+    });
+    s += ln(30, 194, 610, 194, '#cbd5e1', 2);
+    for (var i = 0; i < 5; i++) {
+      s += box(18 + i * 124, 210, 104, 62, i + 1, i === 3);
+      if (i < 4) s += ar(122 + i * 124, 241, 142 + i * 124, 241, MUTED, 4);
+    }
+    s += ln(442, 272, 442, 302, NO, 3, '8 5') + ln(442, 302, 194, 302, NO, 3, '8 5') + ar(194, 302, 194, 276, NO, 3) +
+      L(318, 338, 'Không khớp: về bước 2', 'No fit: back to step 2', 24, NO);
+    s += ln(30, 364, 610, 364, '#cbd5e1', 2);
+    s += pot(80, 470, true, true, true) + pot(180, 470, false, true, true) +
+      '<rect x="54" y="374" width="52" height="46" rx="8" fill="none" stroke="' + NO + '" stroke-width="3" stroke-dasharray="8 5"/>' +
+      L(130, 516, 'chỉ khác ánh sáng', 'light differs', 24, NO);
+    s += bars(250, 480, [4.8, 5, 5.2], 36, 78, BLUE) + L(316, 536, 'TB 5,00 s', 'avg 5.00 s', 24, OK);
+    s += r(420, 400, 190, 74, '#0f172a', '#33455f', 10) + L(515, 442, '99,99 – 0,01 s', '99.99 – 0.01 s', 26, '#fbbf24') +
+      L(515, 512, 'cổng A rồi B', 'gate A then B', 24, INK);
+    return s;
+  })(), 574);
+
+  var keyPics = [
+    pic(box(14, 40, 56, 60, 1, false) + box(90, 40, 56, 60, 2, true) + box(166, 40, 56, 60, 3, false) +
+      box(242, 40, 56, 60, 4, true) + box(318, 40, 56, 60, 5, false) +
+      ar(70, 70, 90, 70, MUTED, 4) + ar(146, 70, 166, 70, MUTED, 4) + ar(222, 70, 242, 70, MUTED, 4) + ar(298, 70, 318, 70, MUTED, 4) +
+      ln(270, 100, 270, 122, NO, 3, '8 5') + ln(270, 122, 118, 122, NO, 3, '8 5') + ar(118, 122, 118, 104, NO, 3) +
+      bot('Năm bước, có vòng quay lại', 'Five steps, one loop back'), CH),
+    pic(pot(110, 112, true, true, true) + pot(285, 112, false, true, true) +
+      '<rect x="238" y="12" width="94" height="88" rx="12" fill="none" stroke="' + NO + '" stroke-width="3" stroke-dasharray="9 6"/>' +
+      bot('Một ô đỏ, còn lại giống nhau', 'One row red, the rest equal'), CH),
+    /* average 5,00 of 4,80 / 5,00 / 5,20: bar heights are v / 5,2 × 80, so the line sits at 112 − 77 = 35 */
+    pic(bars(46, 112, [4.8, 5, 5.2], 44, 80, BLUE) + ln(32, 112 - Math.round(5 / 5.2 * 80), 246, 112 - Math.round(5 / 5.2 * 80), OK, 3, '9 6') + L(320, 52, 'TB', 'avg', 26, OK) +
+      bot('Trung bình là kết quả', 'The average is the result'), CH),
+    pic(r(30, 44, 150, 70, '#ffffff', '#94a3b8', 10) + L(105, 78, 'ước 12 s', 'guess 12 s', 24, INK) +
+      ar(186, 78, 224, 78, BLUE, 5) + r(232, 44, 140, 70, '#0f172a', '#33455f', 10) + L(302, 78, '99,99 s', '99.99 s', 26, '#fbbf24') +
+      bot('Chọn thang đo vừa đủ lớn', 'Pick a range big enough'), CH),
+    pic(sheet(40, 12, 3) + ar(206, 56, 248, 56, OK, 5) + r(256, 22, 116, 76, '#f0fdf4', OK, 10, 3) +
+      L(314, 54, 'bốn ý', 'four points', 24, OK) +
+      bot('Báo cáo rồi mới trình bày', 'Report first, then present'), CH)
+  ];
+
+
+  KL.registerLesson({
+    id: 'p7-methods',
+    version: 2,
+    owner: 'Qoder-dot9',
+    minutes: 35,
+    summary: bi('Bé học cách một nhà khoa học tìm hiểu tự nhiên: năm bước, thí nghiệm chỉ đổi một yếu tố, đo nhiều lần rồi lấy trung bình.', 'A child learns how scientists explore nature: five steps, a fair test that changes one thing, and repeated measuring.'),
+    terms: [
+      { vi: 'phương pháp tìm hiểu tự nhiên', en: 'method of exploring nature', note: bi('Năm bước: đề xuất vấn đề, dự đoán, lập kế hoạch, thực hiện, viết báo cáo.', 'Five steps: problem, prediction, plan, carry out, report.') },
+      { vi: 'dự đoán khoa học', en: 'scientific prediction', note: bi('Dự đoán dựa trên tri thức đã có, có thể sai và kiểm tra được.', 'A guess built on what you already know; it can be wrong and can be tested.') },
+      { vi: 'thí nghiệm công bằng', en: 'fair test', note: bi('Chỉ yếu tố đang kiểm tra thay đổi, mọi yếu tố khác giữ nguyên.', 'Only the factor under test changes; everything else stays the same.') },
+      { vi: 'kĩ năng tiến trình', en: 'process skills', note: bi('Năm kĩ năng theo SGK: quan sát, phân loại, liên kết, đo, dự báo.', 'Five skills in the book: observing, classifying, linking, measuring, forecasting.') },
+      { vi: 'quan sát', en: 'observing' },
+      { vi: 'phân loại', en: 'classifying' },
+      { vi: 'liên kết', en: 'linking' },
+      { vi: 'đo', en: 'measuring' },
+      { vi: 'dự báo', en: 'forecasting' },
+      { vi: 'giới hạn đo (GHĐ) và độ chia nhỏ nhất (ĐCNN)', en: 'measuring range and smallest division' },
+      { vi: 'cổng quang điện', en: 'light gate', note: bi('Gồm bộ phận D1 phát và D2 thu tia hồng ngoại; như công tắc mở, đóng đồng hồ đo thời gian hiện số.', 'D1 sends and D2 receives an infra-red beam; it works as the on/off switch of the digital timer.') },
+      { vi: 'đồng hồ đo thời gian hiện số', en: 'digital timer', note: bi('Như đồng hồ bấm giây nhưng do cổng quang điều khiển; hai thang 9,999 s – 0,001 s và 99,99 s – 0,01 s.', 'Like a stopwatch but run by light gates; two scales, 9.999 s – 0.001 s and 99.99 s – 0.01 s.') }
+    ],
+    videos: [
+      { kind: 'search', lang: 'vi', source: 'YouTube', title: bi('Phương pháp và kĩ năng học môn KHTN 7', 'Grade 7 science method'),
+        url: 'https://www.youtube.com/results?search_query=ph%C6%B0%C6%A1ng+ph%C3%A1p+v%C3%A0+k%C4%A9+n%C4%83ng+h%E1%BB%85c+t%E1%BA%ADp+m%C3%B4n+khoa+h%E1%BB%81c+t%E1%BB%B1+nhi%C3%AAn+7' },
+      { kind: 'search', lang: 'vi', source: 'YouTube', title: bi('Thí nghiệm công bằng: chỉ đổi một yếu tố', 'Fair test: change one factor'),
+        url: 'https://www.youtube.com/results?search_query=th%C3%AD+nghi%E1%BB%87m+c%C3%B4ng+b%E1%BA%B1ng+ki%E1%BB%83m+tra+d%E1%BB%B1+%C4%91o%C3%A1n+khoa+h%E1%BB%8Dc' },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: bi('Kĩ năng tiến trình: quan sát, phân loại, đo', 'Process skills: observe, classify, measure'),
+        url: 'https://www.youtube.com/results?search_query=science+process+skills+observing+classifying+measuring+predicting' },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: bi('Cách dùng đồng hồ đo thời gian hiện số', 'Using a digital timing meter'),
+        url: 'https://www.youtube.com/results?search_query=digital+timer+light+gate+physics+classroom+how+to+use' }
+    ],
+    steps: {
+      hook: {
+        scenario: bi('Hai khối gỗ giống hệt nhau, mỗi khối có cạnh 12 cm, 6 cm và 3 cm (như Hình 1.1 SGK). Khối thứ nhất nằm ngửa, mặt chạm bàn là 12 cm × 6 cm. Khối thứ hai đặt nghiêng cạnh, mặt chạm bàn chỉ 12 cm × 3 cm. Gắn lực kế vào từng khối rồi kéo cho chúng trượt đều trên cùng mặt bàn.',
+          'Two identical wooden blocks, edges 12 cm, 6 cm and 3 cm (as in the book, Figure 1.1). One lies flat, touching the table over 12 cm × 6 cm. The other lies on its side, touching only 12 cm × 3 cm. Hook a force meter to each and pull them at a steady speed over the same table.'),
+        figure: { svg: hookFig, alt: bi('Hai khối gỗ giống nhau trên mặt bàn: một nằm ngửa, mặt chạm 12 × 6 cm; một đặt nghiêng cạnh, mặt chạm 12 × 3 cm; mỗi khối gắn một lực kế.', 'Two identical blocks on a table: one flat, contact 12 × 6 cm; one on its side, contact 12 × 3 cm; each with a force meter.'),
+          caption: bi('Cùng khối gỗ, cùng mặt bàn, chỉ đổi tư thế đặt.', 'Same blocks, same table, only the way they lie changes.') },
+        prompt: bi('Con đoán số chỉ của hai lực kế khác nhau thế nào?', 'How do you think the two meter readings compare?'),
+        options: [
+          { text: bi('Kéo mặt nhỏ thì lực kế chỉ lớn hơn', 'The small face needs a bigger pull') },
+          { text: bi('Hai lực kế chỉ gần như bằng nhau', 'The two readings are nearly equal') },
+          { text: bi('Kéo mặt to thì lực kế chỉ lớn hơn', 'The big face needs a bigger pull') },
+          { text: bi('Cả hai đều không số vì gỗ không trượt', 'Neither shows a number, the wood will not slide') }
+        ],
+        answer: 1,
+        reveal: bi('Làm thật thì hai số chỉ gần như bằng nhau: độ lớn của lực ma sát trượt không phụ thuộc diện tích mặt tiếp xúc. Cảm giác "mặt nhỏ dễ trượt hơn" chỉ là kinh nghiệm hằng ngày, chưa phải kết quả đo. Nhà khoa học thoát khỏi cảm giác đó bằng cách nào? Bằng một kế hoạch kiểm tra.',
+          'When it is really done, the two readings are nearly equal: sliding friction does not depend on the size of the contact area. The feeling that a smaller face slides easier is everyday experience, not a measurement. How do scientists escape that feeling? With a plan to test it.')
+      },
+      explore: {
+        widget: 'p7-methods/lab',
+        intro: bi('Bàn thử có ba chế độ. "Một yếu tố" cho con đặt hai chậu cây; "Đo nhiều lần" cho con bấm giờ xe chạy ba lần; "Cổng quang" cho con chọn thang đo rồi cho xe đi qua hai cổng. Con làm gì cũng được ghi lại, sai cứ bấm tiếp.',
+          'The bench has three modes. One factor lets you set two pots; Measure 3 times lets you time the cart three times; Light gates lets you pick a scale and send the cart through the gates. Everything you try is recorded, so a wrong guess is fine.'),
+        tasks: [
+          { id: 'one-factor', auto: true, text: bi('Ở chế độ Một yếu tố, bấm "Kiểm tra: Ánh sáng", rồi đổi đúng một ô của nhóm B cho tới khi máy báo thí nghiệm công bằng.', 'In One factor mode pick Test: Light, then change exactly one row of group B until the bench says the test is fair.') },
+          { id: 'two-changed', auto: true, text: bi('Vẫn chế độ đó, con đổi hai ô cùng lúc (Ánh sáng và Nước tưới). Đọc xem máy giải thích vì sao mất công bằng.', 'Same mode: change two rows at once (light and water). Read why the bench says the test is no longer fair.') },
+          { id: 'three-trials', auto: true, text: bi('Sang chế độ Đo nhiều lần, bấm đủ ba lần đo. Đọc bảng số liệu và số trung bình ở dòng dưới.', 'Go to Measure 3 times and take three readings. Read the data table and the average line below it.') },
+          { id: 'pick-range', auto: true, text: bi('Ở chế độ Cổng quang: chọn ước lượng 12 giây, bấm cho xe qua hai cổng với thang đang mở, rồi đổi sang thang 99,99 s và bấm lại.', 'In Light gates: pick the 12 second estimate, send the cart on the open scale, then switch to the 99.99 s scale and send it again.') }
+        ]
+      },
+      why: {
+        blocks: [
+          { type: 'chain', title: bi('Năm bước của một tìm hiểu', 'The five steps of an investigation'), items: [
+            { svg: stepPic(0), alt: bi('Con mắt nhìn khối gỗ đặt trên mặt bàn, bên cạnh có dấu hỏi.', 'An eye looks at a wooden block on a table, with a question mark.'),
+              text: bi('Con **quan sát** thấy điều lạ, rồi đề xuất vấn đề: "Ma sát có phụ thuộc diện tích chạm không?"', 'You **observe** something odd and propose the problem: "Does friction depend on contact area?"') },
+            { svg: stepPic(1), alt: bi('Bóng đèn cạnh hai ô chữ: một ô hỏi mặt nhỏ ma sát lớn hơn, một ô hỏi bằng nhau.', 'A bulb beside two boxes: does a small face grip more, or are they equal?'),
+              text: bi('Con **dự đoán** dựa trên điều đã biết. Dự đoán có thể sai, và đó là chuyện bình thường.', 'You **predict** from what you already know. The prediction may be wrong; that is normal.') },
+            { svg: stepPic(2), alt: bi('Hai chậu cây đậu cạnh nhau, chậu gần cửa sổ có mặt trời, chậu kia bị khoanh đỏ.', 'Two bean pots side by side; the one by the window has a sun, the other is ringed in red.'),
+              text: bi('Con **lập kế hoạch**: chọn một yếu tố thay đổi, mọi yếu tố khác giữ nguyên cho hai nhóm.', 'You **plan**: change one factor and keep every other factor the same for both groups.') },
+            { svg: stepPic(3), alt: bi('Đồng hồ bấm chỉ 5,00 giây cạnh ba cột số liệu cao gần bằng nhau.', 'A stopwatch reads 5.00 s next to three bars of nearly equal height.'),
+              text: bi('Con **thực hiện** kế hoạch và ghi kết quả. Nếu kết quả không phù hợp thì quay lại từ bước 2.', 'You **carry out** the plan and record results. If they do not fit, go back to step 2.') },
+            { svg: stepPic(4), alt: bi('Tờ giấy báo cáo có năm dòng đánh số, mũi tên dẫn tới một hình người nói trước lớp.', 'A report sheet with five numbered lines; an arrow leads to someone talking to the class.'),
+              text: bi('Con **viết báo cáo**, thảo luận về số liệu và trình bày khi thầy cô yêu cầu.', 'You **write the report**, discuss the data and present it when your teacher asks.') }
+          ] },
+          { type: 'figure', svg: loopFig(3), alt: bi('Dãy năm ô đánh số 1 đến 5 nối bằng mũi tên; mũi tên đứt đỏ từ ô 4 quay lại ô 2.', 'Five numbered boxes joined by arrows; a red dashed arrow returns from box 4 to box 2.'),
+            caption: bi('Mũi tên đỏ là điểm quan trọng nhất: thí nghiệm không "hỏng" khi kết quả trái dự đoán.', 'The red arrow is the key point: a test is not "broken" when the result contradicts the prediction.') },
+          { type: 'check', question: q('c-back', 'what-if', 'Bốn bước đầu xong, kết quả lại ngược dự đoán. Con làm gì tiếp theo?', 'The first four steps are done and the result is the opposite of your prediction. What next?', [
+            option('Quay lại bước 2, sửa dự đoán rồi lập kế hoạch mới', 'Go back to step 2, revise the prediction, then re-plan', 'SGK viết rõ: "Trường hợp kết quả không phù hợp cần quay lại từ bước 2".', 'The SGK says plainly: if the result does not fit, return to step 2.', true),
+            option('Ghi số liệu thành khớp dự đoán cho xong báo cáo', 'Rewrite the numbers until they match the prediction, to finish', 'Sửa số liệu là gian lận, không phải nghiên cứu; bạn đọc sẽ không lặp lại được thí nghiệm.', 'Changing the data is cheating, not science; nobody could repeat the experiment.'),
+            option('Bỏ luôn đề tài vì dự đoán đã sai', 'Drop the topic entirely because the prediction was wrong', 'Kết quả trái dự đoán vẫn là một câu trả lời: nó loại trừ một khả năng.', 'A surprising result is still an answer: it rules one possibility out.')
+          ], 'Mạch năm bước có vòng lặp: bước 4 đưa con về bước 2, rồi lại lên bước 3 với kế hoạch tốt hơn.', 'The five steps contain a loop: step 4 sends you back to step 2, then on to a better step 3.') },
+          { type: 'callout', kind: 'myth', text: bi('**"Dự đoán sai nghĩa là thí nghiệm hỏng."** Ngược lại: thí nghiệm chỉ hỏng khi kế hoạch không kiểm tra được dự đoán. Kết quả trái dự đoán vẫn là thông tin thật.', '**"A wrong prediction means a failed experiment."** The opposite: an experiment fails only when the plan cannot test the prediction. A surprising result is still real information.') },
+          { type: 'figure', svg: skillsFig, alt: bi('Năm ô đánh số 1 đến 5: quan sát (con mắt), phân loại (hai hộp), liên kết (hai vòng nối nhau), đo (thước), dự báo (mũi tên và dấu hỏi).', 'Five numbered boxes: observing (an eye), classifying (two bins), linking (two joined rings), measuring (a ruler), forecasting (an arrow and a question mark).'),
+            caption: bi('Năm kĩ năng tiến trình theo SGK. Quan sát được chọn ở bước 2, dùng ở bước 4; dự báo giúp đưa ra dự đoán ở bước 2.', 'The five process skills in the book. Observing is chosen in step 2 and used in step 4; forecasting helps make the prediction in step 2.') },
+          { type: 'figure', svg: LAB.planSvg({ light: 0, water: 0, soil: 0, plant: 0 }, { light: 1, water: 0, soil: 0, plant: 0 }),
+            alt: bi('Bảng hai cột Nhóm A và Nhóm B với bốn hàng: ánh sáng, nước tưới, loại đất, cây giống. Chỉ hàng ánh sáng bị khoanh đỏ.', 'A two-column board, Group A and Group B, with four rows: light, water, soil, plant. Only the light row is ringed in red.'),
+            caption: bi('Hai chậu chỉ khác nhau một ô: đó là thí nghiệm công bằng.', 'The pots differ in one row only: that is a fair test.') },
+          { type: 'chain', title: bi('Bốn bước của việc đo', 'The four steps of measuring'), items: [
+            { svg: measurePic(0), alt: bi('Ô chữ "ước 12 giây" nối mũi tên tới một đồng hồ ghi giới hạn 99,99 giây.', 'A box reading "guess 12 s" points to a meter marked with a 99.99 s range.'),
+              text: bi('Bước 1: **ước lượng** độ lớn trước, nhờ đó chọn dụng cụ có giới hạn đo vừa đủ.', 'Step 1: **estimate** the size first, so you pick a tool whose range fits.') },
+            { svg: measurePic(1), alt: bi('Ba cột số liệu 4,80; 5,00; 5,20 giây cạnh ô chữ "một bảng".', 'Three bars 4.80, 5.00, 5.20 s beside a box labelled "one table".'),
+              text: bi('Bước 2: tiến hành phép đo, **ghi và xử lí số liệu** ngay khi làm.', 'Step 2: take the measurement and **record and process the data** as you go.') },
+            { svg: measurePic(2), alt: bi('Hai ô dụng cụ: một ghi độ chia nhỏ nhất 0,01 giây, một ghi 0,001 giây tinh hơn.', 'Two tool boxes: one marked smallest division 0.01 s, the other a finer 0.001 s.'),
+              text: bi('Bước 3: nhận xét **độ chính xác** phụ thuộc loại dụng cụ và cách con đo.', 'Step 3: judge how **exact** the value is, from the tool and the way you measured.') },
+            { svg: measurePic(3), alt: bi('Ba cột đo cao khác nhau được khoanh đỏ, bên cạnh là ô chữ "vì sao?".', 'Three bars of different heights ringed in red, beside a box asking "why?".'),
+              text: bi('Bước 4: **phân tích và thảo luận** vì sao các lần đo lệch nhau.', 'Step 4: **analyse and discuss** why the readings differ.') }
+          ] },
+          { type: 'figure', svg: LAB.watchSvg([4.80, 5.00, 5.20]),
+            alt: bi('Đồng hồ bấm chỉ 5,20 giây và ba cột 4,80; 5,00; 5,20 giây với đường ngang xanh ghi trung bình 5,00 giây.', 'A stopwatch showing 5.20 s and three bars 4.80, 5.00, 5.20 s with a green average line at 5.00 s.'),
+            caption: bi('Bấm giờ ba lần rồi lấy trung bình. Bảng 1.1 SGK làm y như vậy khi cân quyển sách ba lần.', 'Time it three times and average. Table 1.1 in the book does the same, weighing the book three times.') },
+          { type: 'check', question: q('c-avg', 'explain', 'Bảng 1.1 cân quyển sách ba lần rồi tính trung bình. Việc đó giúp gì?', 'Table 1.1 weighs the book three times and takes the average. What does that achieve?', [
+            option('Lọc bớt lệch lạc của từng lần đo', 'It smooths out each single trial', 'Mỗi lần đo lệch một chút; trung bình cộng nằm giữa ba lần nên gần giá trị thật hơn.', 'Each trial is a little off; the mean sits between them, closer to the true value.', true),
+            option('Làm quyển sách nhẹ bớt sau mỗi lần cân', 'It makes the book lighter after each weighing', 'Quyển sách không đổi khối lượng; chính phép đo mới dao động.', 'The book does not change mass; only your measurements wobble.'),
+            option('Giúp con khỏi phải ghi số liệu vào bảng', 'It saves you from writing the numbers into a table', 'Ngược lại: cả ba lần đo đều phải ghi, rồi mới tính trung bình từ chúng.', 'The opposite: all three readings go in the table before any average is taken.')
+          ], 'Ba lần đo cho một dải hẹp; số trung bình là kết quả con ghi vào báo cáo.', 'Three trials give a narrow band; the average is the number you write in the report.') },
+          { type: 'callout', kind: 'model', text: bi('Bàn thử **rút gọn**: câu hỏi chậu cây và các số đo là ví dụ ta đặt ra, không phải số liệu thật. Đồng hồ thật còn có MODE A, MODE B và cổng C cho nam châm điện.', 'This bench is **simplified**: the plant question and the numbers are our own example, not real data. A real meter also has MODE A, MODE B and socket C for an electromagnet.') },
+          { type: 'figure', svg: LAB.gateSvg({ phase: 'end', shown: '2.840', over: false }),
+            alt: bi('Đường ray có hai cổng quang A và B, xe đồ chơi đã qua cổng B, màn hình đồng hồ hiện 2,840.', 'A track with light gates A and B, the toy cart past gate B, the meter screen showing 2.840.'),
+            caption: bi('Cổng D1 phát, D2 thu tia hồng ngoại; dây vừa cấp điện vừa gửi tín hiệu.', 'D1 sends and D2 receives the infra-red beam; one cable carries power and signal.') },
+          { type: 'check', question: q('c-range', 'compute', 'Con ước lượng thời gian xe qua hai cổng là 12 giây. Chọn thang đo nào?', 'You estimate the cart takes 12 seconds between the gates. Which scale do you choose?', [
+            option('Thang 99,99 s – 0,01 s', 'The 99.99 s – 0.01 s scale', 'Giới hạn đo 99,99 s lớn hơn 12 s nên đồng hồ hiển thị được số.', 'Its 99.99 s limit is above 12 s, so the meter can show a number.', true),
+            option('Thang 9,999 s – 0,001 s cho tinh hơn', 'The 9.999 s – 0.001 s scale, since it is finer', 'Thang đó chỉ đo tới 9,999 s; 12 s vượt giới hạn nên màn hình không hiện số.', 'That scale stops at 9.999 s; 12 s is past its range so the screen stays blank.'),
+            option('Không cần chọn, bấm là máy tự hiểu', 'No need to choose, the meter works it out', 'Trước khi đo phải ước lượng rồi chọn thang đo; máy không tự đổi giúp con.', 'Estimating and choosing the scale is part of the skill; the meter will not do it for you.')
+          ], 'Chọn thang đo có giới hạn đo lớn hơn thời gian cần đo, rồi mới đọc tới độ chia nhỏ nhất.', 'Pick a range above the time you must measure, then read down to the smallest division.') },
+          { type: 'figure', svg: reportFig, alt: bi('Bảng mẫu báo cáo năm mục đánh số 1 đến 5, phía dưới là bốn ô nội dung phải nói khi trình bày.', 'A report form of five numbered parts, and below it four boxes for what a talk must cover.'),
+            caption: bi('Viết đủ năm mục; khi trình bày cần tối thiểu bốn nội dung, ưu tiên bảng, tranh ảnh, video.', 'Five parts on paper; at least four contents when you speak, with tables, pictures or video.') },
+          { type: 'callout', kind: 'warning', text: bi('Thí nghiệm thật (kéo khối gỗ, hoà tan chất trong ống nghiệm, nhảy dây đo nhịp tim) thì làm cùng bố mẹ hoặc thầy cô. Không nếm hoá chất, không dùng lửa ở nhà.', 'Real experiments (pulling the block, dissolving things in test tubes, skipping to time your pulse) are done with a parent or teacher. Never taste chemicals, never use flames at home.') }
+        ]
+      },
+      summary: {
+        figure: { svg: mapFig, alt: bi('Sơ đồ cả bài: trên cùng là Tìm hiểu tự nhiên với bốn nhánh năm bước, một yếu tố, đo nhiều lần, báo cáo; bên dưới là dãy năm ô có mũi tên quay lại bước 2, hai chậu cây chỉ khác ánh sáng, ba cột đo với trung bình, đồng hồ thang 99,99 giây và tờ báo cáo năm mục.', 'Lesson map: Exploring nature with four branches; below it five boxes with a return arrow to step 2, two pots differing only in light, three bars with an average, a meter on the 99.99 s scale and a five-part report.') },
+        keyPoints: [
+          { svg: keyPics[0], alt: bi('Năm ô đánh số nối nhau; mũi tên đỏ từ ô 4 quay lại ô 2.', 'Five numbered boxes in a row; a red arrow returns from box 4 to box 2.'),
+            text: bi('Năm bước thành một vòng, sai thì quay lại bước 2.', 'Five steps form a loop; go back to step 2.') },
+          { svg: keyPics[1], alt: bi('Hai chậu cây, hàng ánh sáng bị khoanh đỏ, các hàng khác giống nhau.', 'Two pots; the light row is ringed red, the rest match.'),
+            text: bi('Thí nghiệm công bằng: chỉ một yếu tố thay đổi.', 'A fair test changes one factor only.') },
+          { svg: keyPics[2], alt: bi('Ba cột số liệu gần bằng nhau với đường trung bình nằm giữa.', 'Three close bars with the average line between them.'),
+            text: bi('Đo nhiều lần rồi lấy trung bình.', 'Measure several times, then average.') },
+          { svg: keyPics[3], alt: bi('Đồng hồ ước lượng cạnh màn hình ghi thang 99,99 giây.', 'An estimate box beside a screen set to the 99.99 s scale.'),
+            text: bi('Ước lượng trước khi chọn thang đo.', 'Estimate before choosing the scale.') },
+          { svg: keyPics[4], alt: bi('Tờ báo cáo năm dòng và bốn ô nội dung phải trình bày.', 'A five-line report and four boxes of talk contents.'),
+            text: bi('Báo cáo năm mục, trình bày bốn ý.', 'Five report parts, four talking points.') }
+        ],
+        links: [
+          { lesson: 'p7-friction', note: bi('Bài ma sát dùng đúng kế hoạch này: cùng khối gỗ, cùng mặt bàn, chỉ đổi mặt tiếp xúc, rồi đọc lực kế.', 'The friction lesson uses exactly this plan: same block, same table, only the contact face changes, then read the meter.') },
+          { lesson: 'p7-speed', note: bi('Bài tốc độ đo thời gian bằng cổng quang rồi lấy quãng đường chia thời gian.', 'The speed lesson times the cart with light gates, then divides distance by time.') }
+        ]
+      },
+      practice: {
+        questions: [
+          q('p-error', 'find-error', 'Bạn Hưng nói: "Kiểm tra ánh sáng, mình để chậu A gần cửa sổ, chậu B trong xó tối và tưới A ba lần mỗi ngày, B một lần." Kế hoạch của bạn ấy sai chỗ nào?',
+            'Hung says: "To test light I put pot A by the window and B in a dark corner, and water A three times a day, B once." What is wrong with the plan?', [
+            option('Đổi hai yếu tố cùng lúc nên không rõ do gì', 'Two factors change at once, so nothing is clear', 'Ánh sáng và nước cùng khác thì cây lớn khác đi không thể quy cho riêng yếu tố nào.', 'With light and water both different, any growth gap cannot be blamed on one factor.', true),
+            option('Không được để cây trong xó tối vì cây chết', 'A plant cannot live in a dark corner at all', 'Cây thiếu sáng vẫn sống một thời gian và lớn chậm, nên đó là quan sát được.', 'A plant in the dark survives for a while and grows slowly, so it is observable.'),
+            option('Phải tưới cả hai chậu ba lần mỗi ngày mới đo', 'Both pots must be watered three times a day to be measured', 'Không bắt buộc ba lần; chỉ cần hai chậu tưới như nhau. Lỗi thật của Hưng là đổi cả ánh sáng lẫn nước.', 'Three times is not required; the pots just need equal water. The real mistake of Hung is changing light and water together.')
+          ], 'Chỉ được đổi đúng yếu tố đang kiểm tra; mọi yếu tố khác giữ nguyên giữa hai nhóm.', 'Only the tested factor may change; every other factor stays the same between the two groups.'),
+          q('p-whatif', 'what-if', 'Một phép đo chỉ tốn 2,8 s nhưng con chọn thang 99,99 s – 0,01 s thay vì 9,999 s – 0,001 s. Điều gì xảy ra?',
+            'A measurement takes only 2.8 s, but you pick the 99.99 s – 0.01 s scale instead of 9.999 s – 0.001 s. What happens?', [
+            option('Đồng hồ vẫn hiện số nhưng chỉ tới 0,01 s', 'The meter still shows a number, only to 0.01 s', 'Thời gian nằm trong giới hạn đo nên vẫn đọc được, chỉ mất chữ số thập phân thứ ba.', 'The time is inside the range so it can be read; you just lose the third decimal.', true),
+            option('Màn hình không hiện được số nào', 'The screen cannot show any number', 'Chỉ khi thời gian vượt giới hạn đo 99,99 s mới không đọc được; 2,8 s nhỏ hơn nhiều.', 'Only a time past the 99.99 s limit cannot be read; 2.8 s is far below it.'),
+            option('Số đo trở nên sai hẳn so với thực tế', 'The reading becomes completely wrong', 'Chọn thang lớn không làm sai số đo, chỉ làm nó ít chữ số hơn.', 'A coarser scale does not falsify the value, it just gives fewer digits.')
+          ], 'Giới hạn đo quyết định có đọc được số hay không; độ chia nhỏ nhất quyết định số đó tinh tới đâu.', 'The range decides whether a number appears; the smallest division decides how fine it is.'),
+          { id: 'p-order', type: 'order', kind: 'explain',
+            prompt: bi('Xếp năm bước của phương pháp tìm hiểu tự nhiên theo đúng thứ tự SGK.', 'Put the five steps of exploring nature in the SGK order.'),
+            items: [
+              { text: bi('Đề xuất vấn đề cần tìm hiểu', 'Propose the problem to explore') },
+              { text: bi('Đưa ra dự đoán khoa học để giải quyết vấn đề', 'Make a scientific prediction') },
+              { text: bi('Lập kế hoạch kiểm tra dự đoán', 'Plan a test of the prediction') },
+              { text: bi('Thực hiện kế hoạch kiểm tra dự đoán', 'Carry out the plan') },
+              { text: bi('Viết báo cáo, thảo luận và trình bày', 'Write, discuss and present the report') }
+            ],
+            wrongFeedback: bi('Vấn đề phải có trước dự đoán, dự đoán phải có trước kế hoạch kiểm tra, và báo cáo luôn ở cuối.', 'The problem comes before the prediction, the prediction before the plan, and the report always comes last.'),
+            explain: bi('Năm bước: vấn đề → dự đoán → kế hoạch → thực hiện → báo cáo; bước 4 có thể đưa con về bước 2.', 'Five steps: problem, prediction, plan, carry out, report; step 4 can send you back to step 2.') },
+          { id: 'p-sort', type: 'classify', kind: 'explain',
+            prompt: bi('Mỗi việc sau là quan sát, đo, hay dự báo?', 'Is each action observing, measuring, or forecasting?'),
+            buckets: [
+              { id: 'observe', label: bi('Quan sát', 'Observing') },
+              { id: 'measure', label: bi('Đo', 'Measuring') },
+              { id: 'forecast', label: bi('Dự báo', 'Forecasting') }
+            ],
+            items: [
+              { text: bi('Nhìn lá cây có đốm vàng bằng mắt thường', 'Noticing yellow spots on a leaf with your eyes'), bucket: 'observe',
+                feedback: bi('Dùng giác quan để thu thông tin, không có số: đó là quan sát.', 'A sense gathers the information and no number appears: observing.') },
+              { text: bi('Cân quyển sách trên cân điện tử được 312 g', 'Weighing the book on an electronic balance: 312 g'), bucket: 'measure',
+                feedback: bi('Có dụng cụ và số liệu kèm đơn vị: đó là phép đo.', 'A tool and a number with a unit: that is measuring.') },
+              { text: bi('Nói rằng cây trong xó tối sẽ vàng lá sau một tuần', 'Saying the dark-corner plant will yellow within a week'), bucket: 'forecast',
+                feedback: bi('Đề xuất điều sẽ xảy ra dựa trên suy luận: đó là dự báo, và nó kiểm tra được.', 'Proposing what will happen from reasoning: predicting, and it can be tested.') },
+              { text: bi('Sờ mặt khối gỗ thấy nhám', 'Feeling that the wooden block is rough'), bucket: 'observe',
+                feedback: bi('Xúc giác thu thông tin về kết cấu bề mặt, không có số: đó là quan sát.', 'Touch gathers information about the surface, with no number: observing.') },
+              { text: bi('Dùng kính hiển vi để xem tế bào biểu bì', 'Using a microscope to look at epidermis cells'), bucket: 'observe',
+                feedback: bi('Kính hiển vi là công cụ mở rộng quan sát, vẫn là quan sát.', 'A microscope extends observation; it is still observing.') },
+              { text: bi('Ước lượng 12 s rồi chọn thang đo 99,99 s', 'Estimating 12 s, then choosing the 99.99 s scale'), bucket: 'measure',
+                feedback: bi('Ước lượng để chọn dụng cụ là bước 1 của việc đo.', 'Estimating in order to choose a tool is step 1 of measuring.') }
+            ],
+            explain: bi('Quan sát dùng giác quan, đo cho số liệu có đơn vị, dự báo nói điều sẽ xảy ra; SGK xếp việc ước lượng để chọn dụng cụ vào kĩ năng đo.', 'Observing uses the senses, measuring gives numbers with units, forecasting says what will happen; estimating to pick a tool belongs to measuring.') },
+          { id: 'p-avg', type: 'numeric', kind: 'compute',
+            prompt: bi('Ba lần đo thời gian xe đi hết bàn là 4,80 s; 5,00 s; 5,20 s. Kết quả con ghi vào báo cáo là bao nhiêu giây?', 'Three timings of the cart are 4.80 s, 5.00 s and 5.20 s. What number goes in the report, in seconds?'),
+            answer: 5, tolerance: 0.01, unit: bi('s', 's'),
+            commonErrors: [
+              { value: 4.8, feedback: bi('4,80 s mới là một lần đo. Báo cáo ghi số trung bình của cả ba lần.', '4.80 s is only one trial. The report takes the average of all three.') },
+              { value: 15, feedback: bi('Con cộng ba lần đo rồi. Trung bình là tổng chia 3: 15 chia 3 bằng 5.', 'You added them. The average is the sum divided by 3: 15 ÷ 3 = 5.') },
+              { value: 5.2, feedback: bi('5,20 s là lần đo lớn nhất, không phải kết quả chung.', '5.20 s is the largest trial, not the overall result.') }
+            ],
+            wrongFeedback: bi('Cộng ba số đo rồi chia cho 3. Đừng lấy một lần đo làm kết quả.', 'Add the three readings and divide by 3. Do not report a single trial.'),
+            explain: bi('(4,80 + 5,00 + 5,20) chia 3 bằng 5,00 s; trung bình làm dịu chênh lệch giữa các lần đo.', '(4.80 + 5.00 + 5.20) ÷ 3 = 5.00 s; the average softens the gaps between trials.') },
+          q('p-myth', 'explain', 'Bạn Dung buồn vì dự đoán của mình sai. Con nói gì với bạn ấy?', 'Dung is upset because her prediction was wrong. What do you tell her?', [
+            option('Sai dự đoán vẫn là kết quả đáng ghi', 'A wrong prediction is still a result', 'Nó loại trừ một khả năng và đưa con quay lại bước 2 để sửa dự đoán.', 'It rules one possibility out and sends you back to step 2 to revise it.', true),
+            option('Lần sau đoán xong thì sửa số liệu cho khớp', 'Next time tweak the numbers to match the guess', 'Sửa số liệu là gian lận; người khác không lặp lại được thí nghiệm của con.', 'Editing data is cheating; nobody else could repeat the experiment.'),
+            option('Đừng chọn đề tài nào khó đoán nữa', 'Only pick topics that are easy to guess', 'Để dành đề tài dễ đoán là bỏ mất phần hay nhất của tìm hiểu tự nhiên.', 'Choosing only safe topics throws away the best part of exploring nature.')
+          ], 'Điểm nằm ở kế hoạch và số liệu, không nằm ở việc dự đoán trúng.', 'The credit is in the plan and the data, not in guessing right.')
+        ]
+      },
+      apply: {
+        intro: bi('Bây giờ con dùng năm bước ở nhà. Mỗi việc dưới đây đều có thể làm bằng đồ trong bếp và điện thoại của bố mẹ.', 'Now use the five steps at home. Everything below works with kitchen things and a parent\'s phone.'),
+        questions: [
+          q('a-plan', 'real-world', 'Muốn biết "tưới nhiều nước thì rau muống lớn nhanh hơn không", kế hoạch nào của con là đúng?',
+            'To check whether "more water makes morning glory grow faster", which plan is right?', [
+            option('Hai chậu rau như nhau, cùng sáng, một tưới nhiều', 'Two identical pots, same light, one gets more water', 'Chỉ yếu tố nước khác nhau, các yếu tố khác giữ nguyên nên so sánh được.', 'Only water differs, everything else is held fixed, so the comparison is fair.', true),
+            option('Một chậu ngoài nắng tưới nhiều, một chậu tối tưới ít', 'One sunny pot watered much, one dark pot watered little', 'Hai yếu tố cùng đổi thì không thể biết cây lớn nhanh do nước hay do sáng.', 'Two factors change together, so the fast growth could come from either.'),
+            option('Một chậu duy nhất, tuần đầu tưới ít tuần sau tưới nhiều', 'One single pot, little water first week then plenty', 'Cây lớn lên mỗi tuần nên hai tuần không giống nhau; phải có hai chậu song song.', 'The plant itself grows each week, so the two weeks differ; run two pots side by side.')
+          ], 'Câu hỏi nào thì yếu tố ấy được đổi, mọi thứ khác giữ nguyên.', 'Change only the factor your question is about and keep the rest fixed.'),
+          { id: 'a-talk', type: 'order', kind: 'explain',
+            prompt: bi('Xếp bốn nội dung tối thiểu mà SGK yêu cầu khi trình bày báo cáo.', 'Put the four contents the SGK requires in a talk in order.'),
+            items: [
+              { text: bi('Mục đích báo cáo, thuyết trình', 'The aim of the talk') },
+              { text: bi('Chuẩn bị và các bước tiến hành', 'Preparation and the steps taken') },
+              { text: bi('Kết quả và thảo luận', 'Results and discussion') },
+              { text: bi('Kết luận', 'Conclusion') }
+            ],
+            wrongFeedback: bi('Phải nói mình làm gì trước rồi mới đến kết quả: mục đích, chuẩn bị và các bước, kết quả và thảo luận, kết luận.', 'Say what you set out to do and how, before the results: aim, preparation and steps, results and discussion, conclusion.'),
+            explain: bi('Bốn nội dung ấy cũng chính là thứ tự người nghe cần để tin số liệu của con.', 'That order is also what a listener needs in order to trust your numbers.') },
+          q('a-gate', 'connect', 'Sang bài Tốc độ, con sẽ lấy quãng đường chia cho thời gian đo bằng cổng quang. Vì sao phải ghi cả ĐCNN của đồng hồ vào báo cáo?',
+            'In the Speed lesson you will divide distance by a light-gate time. Why write the meter\'s smallest division in the report?', [
+            option('Để bạn đọc biết kết quả chính xác tới đâu', 'So readers know how exact the result is', 'Tốc độ tính từ thời gian; thời gian đọc tới 0,01 s thì tốc độ không thể tin tới 0,001.', 'Speed comes from that time; a time read to 0.01 s cannot make a speed trustworthy to 0.001.', true),
+            option('Vì thầy cô bắt buộc ghi cho đủ dòng', 'Because the teacher makes you fill that line', 'Ghi cho đủ mà không hiểu thì mất nghĩa; con số ấy nói về độ chính xác.', 'Writing it blindly is pointless; the figure is about precision.'),
+            option('Vì ghi ĐCNN thì phép chia tốc độ dễ hơn', 'Because writing it makes the speed division easier', 'ĐCNN không đổi việc tính toán; nó cho biết kết quả đáng tin tới chữ số nào.', 'The calculation is the same either way; the smallest division tells how far to trust the answer.')
+          ], 'ĐCNN cho biết chữ số cuối cùng đáng tin tới mức nào, nên nó đi theo mọi phép tính từ số đo.', 'The smallest division says how far the last digit is trustworthy, so it follows every calculation.')
+        ],
+        mission: bi('Chọn một câu hỏi ở nhà, ví dụ "Đi bộ hay nhảy dây khiến tim đập nhanh hơn?". Viết kế hoạch: yếu tố nào đổi, yếu tố nào giữ nguyên. Làm cùng bố mẹ, nhảy chậm trên nền phẳng, thấy mệt hay chóng mặt thì dừng. Nhờ người lớn bấm giúp đồng hồ điện thoại ba lần cho mỗi hoạt động, ngồi yên một phút giữa hai lần đo, rồi tính số trung bình. Ghi kết quả vào tờ giấy theo năm mục của báo cáo và trình bày cho cả nhà trong hai phút.',
+          'Pick a question at home, for example "Does walking or skipping make the heart beat faster?" Write the plan: which factor changes, which stay fixed. Do it with a parent, skip gently on a flat floor, and stop if you feel tired or dizzy. Ask an adult to time three trials of each activity on a phone, resting one seated minute between trials, then average. Record it on paper in the five report parts and present it to the family in two minutes.')
+      },
+      review: {
+        cards: [
+          card('r-steps', 'Năm bước của phương pháp tìm hiểu tự nhiên là gì?', 'What are the five steps of exploring nature?',
+            'Đề xuất vấn đề → đưa ra dự đoán → lập kế hoạch kiểm tra → thực hiện kế hoạch → viết báo cáo, thảo luận và trình bày.', 'Propose a problem, predict, plan a test, carry it out, then write the report, discuss and present it.'),
+          card('r-loop', 'Nếu kết quả không phù hợp dự đoán thì làm gì?', 'If the result does not fit the prediction, what do you do?',
+            'Quay lại từ bước 2: sửa dự đoán rồi lập kế hoạch mới. Thí nghiệm không hỏng.', 'Go back to step 2: revise the prediction and re-plan. The experiment is not a failure.'),
+          card('r-fair', 'Thí nghiệm công bằng là gì?', 'What is a fair test?',
+            'Chỉ yếu tố đang kiểm tra thay đổi, mọi yếu tố khác giữ nguyên giữa hai nhóm.', 'Only the factor under test changes; everything else stays the same between the two groups.'),
+          card('r-observe', 'Quan sát khác nhìn thế nào?', 'How is observing different from just looking?',
+            'Quan sát có mục đích, dùng một hay nhiều giác quan và có ghi lại; kính lúp, kính hiển vi mở rộng quan sát.', 'Observing is purposeful, uses one or more senses and is recorded; lenses and microscopes extend it.'),
+          card('r-classify', 'Phân loại ở lớp 7 làm gì?', 'What does classifying mean at grade 7?',
+            'Nhóm các đối tượng, khái niệm, sự kiện thành danh mục theo đặc điểm con chọn.', 'Grouping objects, concepts or events into lists by features you choose.'),
+          card('r-link', 'Cho một ví dụ về liên kết.', 'Give an example of linking.',
+            'Dùng số liệu quan sát và điều đã biết để tìm mối mới, ví dụ nối hơi nước, mưa và sông hồ thành vòng nước.', 'Using observations plus known facts to find a new link, e.g. vapour, rain and rivers as a water cycle.'),
+          card('r-estimate', 'Bước đầu tiên của việc đo là gì?', 'What is the first step of measuring?',
+            'Ước lượng để chọn dụng cụ đo phù hợp.', 'Estimate, then choose a suitable measuring tool.'),
+          card('r-average', 'Vì sao đo nhiều lần rồi lấy trung bình?', 'Why measure several times and average?',
+            'Mỗi lần đo lệch một chút; trung bình gần giá trị thật hơn một phép đo lẻ.', 'Each trial is slightly off; the average is nearer the true value than one lone reading.'),
+          card('r-range', 'Đồng hồ hiện số có hai thang đo nào và chọn theo điều gì?', 'Which two scales does the digital meter have, and how do you choose?',
+            '9,999 s – 0,001 s và 99,99 s – 0,01 s. Chọn thang có giới hạn đo lớn hơn thời gian cần đo.', '9.999 s – 0.001 s and 99.99 s – 0.01 s. Pick the range above the time you must measure.'),
+          card('r-report', 'Báo cáo thực hành gồm mấy mục, những nào?', 'How many parts does a practical report have, and which?',
+            'Năm mục: mục đích, chuẩn bị, các bước tiến hành, kết quả, trả lời câu hỏi.', 'Five: aim, preparation, steps, results, answers to the questions.')
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
