@@ -18,8 +18,8 @@
     S('p7-method-data', 'p7-methods', 'đọc và xử lý số đo', 'reading and processing measurements', 'c-avg c-range p-avg'),
     S('p7-force-friction', 'p7-friction', 'nhận biết và vận dụng lực ma sát', 'recognising and applying friction', 'c-static c-truck p-slope p-error p-double p-area p-number p-order p-sort a-rain a-tread a-lock a-increase'),
     S('p7-speed-calc', 'p7-speed', 'tính tốc độ và đổi đơn vị', 'calculating and converting speed', 'c-who p-fair p-error p-gate p-convert p-average a-sign a-speedo'),
-    S('p7-speed-graph', 'p7-speed', 'đọc đồ thị quãng đường–thời gian', 'reading distance–time graphs', 'c-higher p-shape p-late a-trip a-read-speed'),
-    S('p7-road-safety', 'p7-braking', 'tốc độ và khoảng cách an toàn', 'speed and safe following distance', 'c-react c-four c-phone p-phases p-error p-phone p-sort p-connect p-react p-three a-cross a-school a-seconds a-gap-seconds'),
+    S('p7-speed-graph', 'p7-speed', 'đọc đồ thị quãng đường–thời gian', 'reading distance–time graphs', 'c-higher p-shape p-late a-trip a-read-speed a-graph-reaction'),
+    S('p7-road-safety', 'p7-braking', 'tốc độ và khoảng cách an toàn', 'speed and safe following distance', 'c-react c-four c-phone p-phases p-error p-phone p-sort p-connect p-react p-three a-cross a-school a-seconds a-gap-seconds a-speed-bridge'),
     S('p7-sound-travel', 'p7-sound', 'nguồn âm và sự truyền âm', 'sound sources and transmission', 'c-travel p-wind p-bell p-media p-louder-faster a-thunder a-desk'),
     S('p7-sound-pitch', 'p7-sound', 'phân biệt độ cao và độ to của âm', 'distinguishing pitch and loudness', 'c-loud-speed p-graphs p-sort p-freq a-whistle a-ears'),
     S('p7-echo', 'p7-sound-reflection', 'nhận biết tiếng vang và tính khoảng cách', 'recognising echoes and calculating distance', 'c-delay c-sonar p-farther p-well p-connect p-order a-depth'),
@@ -47,9 +47,9 @@
     S('c7-valence-read', 'c7-valence', 'xác định hóa trị từ công thức', 'finding valency from a formula', 'c-ph3 p-copper p-sort-valence a-co'),
     S('c7-formula-build', 'c7-valence', 'lập và kiểm tra công thức theo hóa trị', 'writing and checking formulas using valency', 'c-cacl p-cross-error p-iron-ii p-silane p-coef a-peroxide'),
     S('c7-mass-percent', 'c7-valence', 'đọc thành phần và tính phần trăm khối lượng', 'reading composition and calculating mass percentages', 'c-water-percent p-percent a-urea a-hematite'),
-    S('c7-valence-from-formula', 'c7-valence-read', 'tìm hoá trị từ công thức', 'finding valency from a formula', 'c-mgo p-ferric p-copper-change p-aluminium p-sulfur a-rust a-smoke'),
-    S('c7-formula-write-ratio', 'c7-formula-write', 'chọn tỉ lệ chỉ số và lập công thức', 'choosing subscripts and writing a formula', 'c-calcium p-aluminium p-magnesium p-iron p-potassium a-lime a-salt'),
-    S('c7-formula-check-error', 'c7-formula-check', 'kiểm tra và sửa lỗi công thức', 'checking and fixing formula errors', 'c-count p-reduce p-swap p-prefix p-product a-label a-label-salt')
+    S('c7-valence-from-formula', 'c7-valence-read', 'tìm hoá trị từ công thức', 'finding valency from a formula', 'c-mgo p-ferric p-copper-change p-aluminium p-sulfur a-rust a-smoke a-bridge'),
+    S('c7-formula-write-ratio', 'c7-formula-write', 'chọn tỉ lệ chỉ số và lập công thức', 'choosing subscripts and writing a formula', 'c-calcium p-aluminium p-magnesium p-iron p-potassium a-lime a-salt a-bridge'),
+    S('c7-formula-check-error', 'c7-formula-check', 'kiểm tra và sửa lỗi công thức', 'checking and fixing formula errors', 'c-count p-reduce p-swap p-prefix p-product a-label a-label-salt a-bridge')
   ];
 
   var toan3 = [
@@ -159,6 +159,25 @@
     ]
   };
 
+  // Summaries of the Grade 7 Natural Science outcomes (GDPT 2018), not verbatim excerpts.
+  var yccdKhtn7 = {
+    vatly7: [
+      { id: 'K7-TOCDO-1', strand: 'Tốc độ', content: 'Đo và tính tốc độ', vi: ['Dùng quãng đường và thời gian tương ứng để xác định tốc độ.'], checked: false },
+      { id: 'K7-TOCDO-2', strand: 'Tốc độ', content: 'Đồ thị quãng đường – thời gian', vi: ['Đọc đồ thị để tìm quãng đường, thời gian hoặc tốc độ.'], checked: false },
+      { id: 'K7-TOCDO-3', strand: 'Tốc độ', content: 'An toàn giao thông', vi: ['Dùng tranh hoặc học liệu số để giải thích ảnh hưởng của tốc độ đến an toàn giao thông.'], checked: false }
+    ],
+    hoahoc7: [
+      { id: 'K7-HOATRI-1', strand: 'Phân tử', content: 'Hoá trị và công thức', vi: ['Dùng công thức để giải thích mối liên hệ giữa chỉ số và hoá trị.'], checked: false },
+      { id: 'K7-HOATRI-2', strand: 'Phân tử', content: 'Viết công thức', vi: ['Lập công thức của các chất và hợp chất đơn giản, thông dụng.'], checked: false }
+    ]
+  };
+  var yccdOfKhtn7 = {
+    'p7-speed-calc': 'K7-TOCDO-1', 'p7-speed-graph': 'K7-TOCDO-2', 'p7-road-safety': 'K7-TOCDO-3',
+    'c7-valence-from-formula': 'K7-HOATRI-1', 'c7-formula-write-ratio': 'K7-HOATRI-2', 'c7-formula-check-error': 'K7-HOATRI-2'
+  };
+  ly.concat(hoa).forEach(function (skill) {
+    if (yccdOfKhtn7[skill.id]) skill.yccd = yccdOfKhtn7[skill.id];
+  });
   /* Yêu cầu cần đạt, môn Toán lớp 3: NGUYÊN VĂN Chương trình giáo dục phổ thông môn Toán 2018 (ban hành kèm Thông tư
    * 32/2018/TT-BGDĐT), bảng "Nội dung | Yêu cầu cần đạt" của lớp 3; đối chiếu ngày 06/12/2026 với bản đăng trên
    * hoatieu.vn/phap-luat/chuong-trinh-giao-duc-pho-thong-tong-the-mon-toan-161480. Một mã cho mỗi ô "nội dung"; mã do app đặt.
@@ -201,5 +220,5 @@
   };
   toan3.forEach(function (s) { s.yccd = yccdOf3[s.id] || null; });
 
-  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, tags: tags, clusters: clusters, yccd: { toan3: yccd3 } };
+  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
