@@ -45,10 +45,12 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Hình học | m3-perimeter-area | `pa-which` khi nào tính chu vi, khi nào tính diện tích | 3 | — | — | 2 | — |
 | Hình học | m3-symmetry | `sy-axis` đường đối xứng của một hình | 9 | — | — | 8 | — |
 | Hình học | m3-symmetry | `sy-solid` khối lập phương, khối hộp, khối trụ, khối cầu | 4 | — | — | 3 | — |
-| Thống kê | m3-data-tables | `dt-read` tìm đúng ô trong bảng số liệu | 9 | — | t5×2 | 8 | — |
-| Thống kê | m3-data-tables | `dt-calc` đếm vạch và tính với số liệu trong bảng | 5 | — | t5×4 | 4 | — |
+| Thống kê và xác suất | m3-data-tables | `dt-read` tìm đúng ô trong bảng số liệu | 9 | — | t5×2 | 8 | — |
+| Thống kê và xác suất | m3-data-tables | `dt-calc` đếm vạch và tính với số liệu trong bảng | 5 | — | t5×4 | 4 | — |
+| Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 9 | — | t5×3 | 8 | — |
+| Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 6 | — | — | 5 | — |
 
-39 kỹ năng, 228 câu bài đã gắn kỹ năng.
+41 kỹ năng, 243 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -73,7 +75,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3
 | T3-TK-1 | Một số yếu tố thống kê và xác suất | Thu thập, phân loại, sắp xếp các số liệu | 1 | `dt-calc` | 5 | — |
 | T3-TK-2 | Một số yếu tố thống kê và xác suất | Đọc, mô tả bảng số liệu | 1 | `dt-read` | 9 | — |
 | T3-TK-3 | Một số yếu tố thống kê và xác suất | Nhận xét về các số liệu trong bảng | 1 | **chưa có bài** | 0 | — |
-| T3-XS-1 | Một số yếu tố thống kê và xác suất | Nhận biết và mô tả các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện | 1 | **chưa có bài** | 0 | — |
+| T3-XS-1 | Một số yếu tố thống kê và xác suất | Nhận biết và mô tả các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện | 1 | `ch-kind`, `ch-make` | 15 | — |
 
 Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 
@@ -102,10 +104,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 - `pa-which` (khi nào tính chu vi, khi nào tính diện tích): chưa có câu trong đề thi thử.
 - `sy-axis` (đường đối xứng của một hình): chưa có câu trong đề thi thử.
 - `sy-solid` (khối lập phương, khối hộp, khối trụ, khối cầu): chưa có câu trong đề thi thử.
-- Câu thi thử chưa gắn kỹ năng (chủ đề chưa có bài trong app; sau khi nộp đề, câu sai loại này chỉ mở được mục "Lỗi hay sai" của đề):
-  - toan3-t5/t3-certain: Hộp có 5 viên bi đỏ như hình. Không nhìn, con lấy ra 1 viên. Khả năng…
-  - toan3-t5/t3-impossible: Hộp có 3 viên bi đỏ và 2 viên bi xanh như hình. Không nhìn, con lấy r…
-  - toan3-t5/t3-possible: Hộp có 3 viên bi đỏ và 2 viên bi xanh như hình. Không nhìn, con lấy r…
+- `ch-make` (đổi đồ vật để được khả năng cần có): chưa có câu trong đề thi thử.
 
 ## Toán 7
 
@@ -128,10 +127,10 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-bisect` tia phân giác của góc | 2 | — | — | 1 | — |
 | Chương III · Góc và đường thẳng song song | m7-parallel | `par-pairs` cặp góc so le trong, đồng vị | 6 | — | — | 5 | — |
 | Chương III · Góc và đường thẳng song song | m7-parallel | `par-test` cách dùng góc để kiểm tra hai đường song song | 6 | — | — | 5 | — |
-| Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-sum` tổng ba góc của tam giác | 1 | — | — | 0 | — |
+| Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-sum` tổng ba góc của tam giác | 5 | — | — | 4 | — |
 | Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-case` các trường hợp bằng nhau của tam giác | 7 | — | — | 6 | — |
 | Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-case` các trường hợp bằng nhau của tam giác vuông | 8 | — | — | 7 | — |
-| Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-angle` hai góc nhọn của tam giác vuông | 1 | — | — | 0 | — |
+| Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-angle` hai góc nhọn của tam giác vuông | 5 | — | — | 4 | — |
 | Chương IV · Tam giác bằng nhau | m7-isosceles | `iso-angle` góc ở đáy và góc ở đỉnh của tam giác cân | 7 | — | — | 6 | — |
 | Chương IV · Tam giác bằng nhau | m7-isosceles | `iso-axis` trục đối xứng và đường trung trực của tam giác cân | 5 | — | — | 4 | — |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-kind` loại dữ liệu và cách thu thập cho đại diện | 5 | — | — | 4 | — |
@@ -152,7 +151,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-value` cách tính xác suất bằng các phần bằng nhau | 9 | — | t3×7, t5×1 | 8 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-ineq` bất đẳng thức tam giác | 8 | — | t4×7 | 7 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-angle` góc đối diện với cạnh lớn hơn | 4 | — | t3×5, t5×1 | 3 | — |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-perp` đường vuông góc và đường xiên | 1 | — | t3×4 | 0 | — |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-perp` đường vuông góc và đường xiên | 5 | — | t3×4 | 4 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-centroid` trung tuyến và trọng tâm | 5 | — | t4×5, t5×1 | 4 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-bisector` giao điểm ba đường phân giác | 3 | — | t4×2 | 2 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-tell` trọng tâm với giao điểm ba đường phân giác | 4 | — | — | 3 | — |
@@ -160,8 +159,9 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-circum` điểm cách đều ba đỉnh (giao ba đường trung trực) | 3 | — | — | 2 | — |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-faces` mặt, cạnh và hình khai triển của lăng trụ | 4 | — | t5×3 | 3 | — |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích hình hộp, lăng trụ | 3 | — | t5×7 | 2 | — |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 5 | — | t5×3 | 4 | — |
 
-49 kỹ năng, 238 câu bài đã gắn kỹ năng.
+50 kỹ năng, 255 câu bài đã gắn kỹ năng.
 
 ### "Con đang ở đâu?" (6 câu)
 
@@ -196,11 +196,9 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 - `par-pairs` (cặp góc so le trong, đồng vị): chưa có câu trong đề thi thử.
 - `par-test` (cách dùng góc để kiểm tra hai đường song song): chưa có câu trong đề thi thử.
 - `cong-sum` (tổng ba góc của tam giác): chưa có câu trong đề thi thử.
-- `cong-sum` (tổng ba góc của tam giác): chỉ 1 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `cong-case` (các trường hợp bằng nhau của tam giác): chưa có câu trong đề thi thử.
 - `rt-case` (các trường hợp bằng nhau của tam giác vuông): chưa có câu trong đề thi thử.
 - `rt-angle` (hai góc nhọn của tam giác vuông): chưa có câu trong đề thi thử.
-- `rt-angle` (hai góc nhọn của tam giác vuông): chỉ 1 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `iso-angle` (góc ở đáy và góc ở đỉnh của tam giác cân): chưa có câu trong đề thi thử.
 - `iso-axis` (trục đối xứng và đường trung trực của tam giác cân): chưa có câu trong đề thi thử.
 - `data-kind` (loại dữ liệu và cách thu thập cho đại diện): chưa có câu trong đề thi thử.
@@ -209,7 +207,6 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 - `poly-root` (nghiệm của đa thức): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `pop-check` (cách thử lại kết quả bằng một số cụ thể): chưa có câu trong đề thi thử.
 - `pop-check` (cách thử lại kết quả bằng một số cụ thể): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
-- `tri-perp` (đường vuông góc và đường xiên): chỉ 1 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `tm-tell` (trọng tâm với giao điểm ba đường phân giác): chưa có câu trong đề thi thử.
 - `alt-foot` (đường cao và trực tâm, nhất là trong tam giác tù): chưa có câu trong đề thi thử.
 - `alt-circum` (điểm cách đều ba đỉnh (giao ba đường trung trực)): chưa có câu trong đề thi thử.
@@ -229,7 +226,4 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
   - toan7-t4/m7-alt-concur: Trong hình, AD và BE là hai đường cao của tam giác ABC, cắt nhau tại …
   - toan7-t4/m7-equilateral: Trong một tam giác đều, trọng tâm, trực tâm, giao ba đường phân giác …
   - toan7-t4/m7-inside: Điểm nào dưới đây luôn nằm bên trong tam giác, dù tam giác nhọn, vuôn…
-  - toan7-t5/m7-box-lateral: Tính diện tích xung quanh của hình hộp chữ nhật trong hình.
-  - toan7-t5/m7-cube-lateral: Diện tích xung quanh của hình lập phương cạnh 5 cm là bao nhiêu?
-  - toan7-t5/m7-prism-lateral: Tính diện tích xung quanh của hình lăng trụ đứng tam giác trong hình.
 - Câu bộ luyện chưa gắn kỹ năng (phần trăm, tỉ lệ bản đồ, trung bình cộng, thứ tự phép tính: ngoài các bài hiện có): 25 câu: luyen-d1-rational/d1-order, luyen-d1-rational/d1-order2, luyen-d4-percent/d4-cut, luyen-d4-percent/d4-of, luyen-d4-percent/d4-newpct, luyen-d4-percent/d4-initial, luyen-d4-percent/d4-vat, luyen-d4-percent/d4-double, luyen-d4-percent/d4-back, luyen-d4-percent/d4-vat-err, luyen-d4-percent/d4-two, luyen-d5-scale/d5-read, luyen-d5-scale/d5-km, luyen-d5-scale/d5-sq, luyen-d5-scale/d5-real, luyen-d5-scale/d5-rect, luyen-d5-scale/d5-line, luyen-d5-scale/d5-len-err, luyen-d5-scale/d5-area-err, luyen-d5-scale/d5-sq-err, luyen-d6-data/d6-total, luyen-d6-data/d6-least, luyen-d6-data/d6-avg, luyen-d6-data/d6-rel, luyen-d6-data/d6-avg-err.

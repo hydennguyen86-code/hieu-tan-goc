@@ -1826,6 +1826,8 @@ const EXPECTED_LINKS = {
 EXPECTED_LINKS['toan3-t4'] = ['m3-muldiv-100000', 'm3-clock', 'm3-money'];
 /* Toán 3 tháng 5: t3-notebooks (36 540 : 6 = 6 090, thương có chữ số 0) is Bài 71, so it links to the same lesson. */
 EXPECTED_LINKS['toan3-t5'] = ['m3-numbers-100000', 'm3-muldiv-100000', 'm3-data-tables', 'm3-perimeter-area'];
+/* Toán 3 tháng 5, Phần 2 (khả năng xảy ra: t3-certain, t3-impossible, t3-possible) links to the lesson "Chắc chắn, có thể, không thể". */
+EXPECTED_LINKS['toan3-t5'] = EXPECTED_LINKS['toan3-t5'].concat('m3-chance');
 for (const [id] of exams) {
   test(`${id}: "Xem lại bài" links open lessons of the same grade and subject`, () => {
     const exam = get(id);

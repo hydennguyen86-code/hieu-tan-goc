@@ -86,6 +86,48 @@
     label(73, 202, 'c.c.c', 'SSS') + label(197, 202, 'c.g.c', 'SAS') + label(321, 202, 'g.c.g', 'ASA') +
     label(200, 269, '∠A + ∠B + ∠C = 180°'), 293);
 
+  /* Angle-sum figures (skill cong-sum). A triangle built FROM ITS ANGLES (law of sines, BC = 1): A on top, B bottom left,
+   * C bottom right, counter-clockwise like ANGLED, so draw() shades every wedge with its true size. */
+  function fromAngles(a, b, c) {
+    var r = Math.PI / 180, ab = Math.sin(c * r) / Math.sin(a * r);
+    return [[ab * Math.cos(b * r), ab * Math.sin(b * r)], [0, 0], [1, 0]];
+  }
+  /** Label inside the angle at vertex j, on its bisector, `dist` px from the corner. */
+  function angleText(p, j, text, dist, color) {
+    var v = p[j], u = p[(j + 1) % 3], w = p[(j + 2) % 3];
+    var du = Math.hypot(u[0] - v[0], u[1] - v[1]), dw = Math.hypot(w[0] - v[0], w[1] - v[1]);
+    var bx = (u[0] - v[0]) / du + (w[0] - v[0]) / dw, by = (u[1] - v[1]) / du + (w[1] - v[1]) / dw, n = Math.hypot(bx, by);
+    return label(v[0] + bx / n * dist, v[1] + by / n * dist + 6, text, text, 18, color || INK);
+  }
+  function angleTri(angles, texts, center, scale) {
+    var points = fromAngles(angles[0], angles[1], angles[2]), p = m.place(points, center, scale, 0);
+    return draw(points, center, scale, 0, 'ABC', [[], [0, 1, 2]]) +
+      texts.map(function (t, j) { return t ? angleText(p, j, t, j ? 44 : 50, COLORS[j]) : ''; }).join('');
+  }
+  var figEqualBase = S.card(angleTri([40, 70, 70], ['40°', '?', '?'], [200, 130], 108));
+  var figPlot = S.card(angleTri([57, 52, 71], ['?', '52°', '71°'], [200, 132], 170));
+  /* Two obtuse angles of 100° on the ends of BC: the two arms open away from each other and never meet. */
+  var figTwoObtuse = S.card((function () {
+    var B = [110, 168], C = [290, 168], len = 128, r = Math.PI / 180;
+    var tipB = [B[0] + len * Math.cos(100 * r), B[1] - len * Math.sin(100 * r)];
+    var tipC = [C[0] + len * Math.cos(80 * r), C[1] - len * Math.sin(80 * r)];
+    var tB = S.onCircle(B[0], B[1], 54, 90 - 50), tC = S.onCircle(C[0], C[1], 54, 90 - 130);
+    return wedge(B[0], B[1], 30, 0, 100, GOLD) + wedge(C[0], C[1], 30, 80, 100, PURPLE) +
+      line(B, C, INK, 3) + line(B, tipB, INK, 3) + line(C, tipC, INK, 3) +
+      label(tB.x, tB.y + 6, '100°', '', 18, GOLD) + label(tC.x, tC.y + 6, '100°', '', 18, PURPLE) +
+      label(B[0] - 4, B[1] + 28, 'B') + label(C[0] + 4, C[1] + 28, 'C') + label(200, 70, '?', '', 30, '#dc2626');
+  })());
+  /* Measured 50°, 60°, 80°: put side by side the three wedges run 10° past the straight line. */
+  var figOverSum = S.card((function () {
+    var start = 0, vals = [50, 60, 80];
+    return line([48, 140], [352, 140], INK, 3) + vals.map(function (value, i) {
+      var out = wedge(200, 140, 81, start, value, COLORS[i]);
+      var pos = S.onCircle(200, 140, 56, 90 - start - value / 2);
+      start += value;
+      return out + label(pos.x, pos.y + 6, value + '°', '', 18, COLORS[i]);
+    }).join('') + label(200, 196, '50° + 60° + 80° = 190°', '', 20, '#dc2626');
+  })());
+
   function pic(svg, vi, en) { return { svg: svg, alt: q(vi, en) }; }
   function tile(svg, altVi, altEn, vi, en) { return { svg: svg, alt: q(altVi, altEn), text: q(vi, en) }; }
   function option(vi, en, fbVi, fbEn, correct) { return { text: q(vi, en), feedback: q(fbVi, fbEn), correct: !!correct }; }
@@ -99,7 +141,7 @@
   }
 
   KL.registerLesson({
-    id: 'm7-congruent-triangles', version: 3, minutes: 35,
+    id: 'm7-congruent-triangles', version: 4, minutes: 35,
     summary: q('Xoay hai miếng bìa hình tam giác. Khi nào chúng chồng khít lên nhau? Vì sao chỉ cần kiểm tra ba yếu tố?', 'Turn two triangle cutouts. When do they fit exactly? Why can three facts be enough to tell?'),
     terms: [
       q('góc trong', 'interior angle'), q('hai tam giác bằng nhau', 'congruent triangles'),
@@ -188,7 +230,26 @@
           option('Góc – cạnh – góc', 'Angle–side–angle', 'Cạnh AB nối hai đỉnh có góc đã biết. Cạnh DE cũng vậy.', 'AB joins the two known angles, and so does DE.', true),
           option('Cạnh – góc – cạnh', 'Side–angle–side', 'Đề chỉ nêu một cặp cạnh bằng nhau.', 'Only one pair of equal sides is given.'),
           option('Cạnh – cạnh – cạnh', 'Side–side–side', 'Chưa có ba cặp cạnh bằng nhau trong dữ kiện.', 'The givens do not include three equal side pairs.')
-        ], 'AB nằm giữa hai góc A và B, DE nằm giữa hai góc D và E. Đây là g.c.g.', 'AB lies between A and B, and DE lies between D and E. This is ASA.')
+        ], 'AB nằm giữa hai góc A và B, DE nằm giữa hai góc D và E. Đây là g.c.g.', 'AB lies between A and B, and DE lies between D and E. This is ASA.'),
+        ask('p-equal-base', 'compute', 'Tam giác ABC có ∠A = 40° và ∠B = ∠C. Mỗi góc B, C bằng bao nhiêu?', 'Triangle ABC has ∠A = 40° and ∠B = ∠C. How big is each of the angles B and C?', [
+          option('70°', '70°', 'Hai góc B, C chia đều 180° − 40° = 140°.', 'Angles B and C share 180° − 40° = 140° equally.', true),
+          option('140°', '140°', '140° là tổng của cả hai góc B và C. Con còn phải chia đôi.', '140° is angles B and C together. You still need to halve it.'),
+          option('40°', '40°', 'Đề cho ∠B = ∠C, không cho chúng bằng ∠A.', 'We know ∠B = ∠C, not that they equal ∠A.'),
+          option('50°', '50°', '90° − 40° chỉ dùng cho tam giác vuông. Ở đây tổng ba góc là 180°.', '90° − 40° belongs to right triangles. Here the three angles total 180°.')
+        ], '∠B + ∠C = 180° − 40° = 140°, nên ∠B = ∠C = 140° : 2 = 70°.', '∠B + ∠C = 180° − 40° = 140°, so ∠B = ∠C = 140° : 2 = 70°.',
+          pic(figEqualBase, 'Tam giác ABC, góc A ghi 40°, hai góc B và C ghi dấu hỏi.', 'Triangle ABC with angle A marked 40° and question marks at B and C.')),
+        ask('p-two-obtuse', 'what-if', 'Nếu cả ∠B và ∠C của một tam giác đều là góc tù, ví dụ 100°, thì sao?', 'What if angles B and C of a triangle were both obtuse, say 100° each?', [
+          option('Không có tam giác nào như vậy.', 'No such triangle exists.', '100° + 100° = 200°, đã vượt 180° trước khi tính tới ∠A.', '100° + 100° = 200°, already over 180° before counting ∠A.', true),
+          option('Có, khi đó ∠A rất nhỏ.', 'There is one, with a tiny ∠A.', '∠A sẽ phải bằng 180° − 200°, một số âm. Không góc nào như vậy.', '∠A would be 180° − 200°, a negative number. No angle is like that.'),
+          option('Có, nếu cạnh BC đủ dài.', 'There is one if BC is long enough.', 'Kéo dài BC thì hai tia vẫn toả ra xa nhau. Độ dài cạnh không làm đổi số đo góc.', 'A longer BC leaves the two arms spreading apart. Side lengths do not change angle sizes.')
+        ], 'Tổng ba góc bằng 180°, nên một tam giác có nhiều nhất một góc tù.', 'The three angles total 180°, so a triangle has at most one obtuse angle.',
+          pic(figTwoObtuse, 'Đoạn BC với hai góc 100° ở hai đầu. Hai tia toả ra xa nhau, không gặp nhau.', 'Segment BC with 100° angles at both ends. The two arms spread apart and never meet.')),
+        ask('p-sum-error', 'find-error', 'Huy đo ba góc của một tam giác được 50°, 60° và 80°. Kết quả này có đúng không?', 'Huy measures the three angles of a triangle as 50°, 60° and 80°. Can that be right?', [
+          option('Sai, vì tổng là 190°.', 'No, they add to 190°.', 'Đúng vậy. Tổng phải là 180°, nên Huy đã đo sai ít nhất một góc.', 'Right. The total must be 180°, so at least one angle was measured wrongly.', true),
+          option('Đúng, vì cả ba góc đều nhọn.', 'Yes, all three angles are acute.', 'Ba góc nhọn vẫn chưa đủ. Ghép lại chúng vượt góc bẹt 10°.', 'Being acute is not enough. Put together they pass the straight angle by 10°.'),
+          option('Đúng, vì tổng nhỏ hơn 360°.', 'Yes, the total is under 360°.', '360° là tổng bốn góc của tứ giác. Ba góc của tam giác luôn cộng lại đúng 180°.', '360° is the total for a quadrilateral. A triangle’s three angles always total exactly 180°.')
+        ], '50° + 60° + 80° = 190° ≠ 180°. Ba góc của một tam giác luôn ghép thành đúng một góc bẹt.', '50° + 60° + 80° = 190° ≠ 180°. The three angles of a triangle always make exactly one straight angle.',
+          pic(figOverSum, 'Ba góc 50°, 60°, 80° ghép sát nhau trên một đường thẳng, vượt quá góc bẹt.', 'Angles of 50°, 60° and 80° placed side by side on a line go past the straight angle.'))
       ] },
       apply: {
         intro: q('Con có thể kiểm mẫu cờ hay khung tam giác bằng số đo, kể cả khi chưa đặt được hai vật chồng lên nhau.', 'Use measurements to compare flags or triangular frames, even if you cannot place one on top of the other.'),
@@ -202,7 +263,14 @@
             option('Có, theo c.g.c.', 'Yes, by SAS.', 'Hai cạnh và góc xen giữa tương ứng bằng nhau.', 'Both sides and their included angle match.', true),
             option('Có, theo g.c.g.', 'Yes, by ASA.', 'Ta chưa dùng hai góc kề một cạnh.', 'We have not used two angles at the ends of a side.'),
             option('Chưa đủ, phải đo cạnh thứ ba.', 'Not enough. We need the third side.', 'Khi đã cố định góc xen giữa thì khoảng cách hai đầu tự do không đổi.', 'Fixing the included angle fixes the distance between the free ends.')
-          ], 'Hai thanh dài bằng nhau theo từng cặp và tạo cùng góc 60°, nên hai tam giác bằng nhau theo c.g.c.', 'The two pairs of sticks and the 60° included angle match, so the triangles are congruent by SAS.')
+          ], 'Hai thanh dài bằng nhau theo từng cặp và tạo cùng góc 60°, nên hai tam giác bằng nhau theo c.g.c.', 'The two pairs of sticks and the 60° included angle match, so the triangles are congruent by SAS.'),
+          ask('a-plot', 'real-world', 'Một mảnh đất hình tam giác. Bác Tư đo hai góc được 52° và 71°. Không cần đo, góc thứ ba bằng bao nhiêu?', 'A plot of land is a triangle. Mr Tu measures two corners as 52° and 71°. Without measuring, how big is the third corner?', [
+            option('57°', '57°', '180° − 52° − 71° = 57°.', '180° − 52° − 71° = 57°.', true),
+            option('123°', '123°', '123° là tổng hai góc đã đo. Còn phải lấy 180° trừ đi.', '123° is the two measured corners together. Subtract it from 180°.'),
+            option('128°', '128°', 'Con mới trừ góc 52°. Phải trừ cả góc 71° nữa.', 'You only took away 52°. Take away 71° as well.'),
+            option('237°', '237°', '360° là tổng bốn góc của tứ giác. Mảnh đất tam giác có tổng ba góc là 180°.', '360° is the total for four corners. A triangular plot has angles totalling 180°.')
+          ], 'Ba góc của mảnh đất cộng lại bằng 180°, nên góc thứ ba bằng 180° − (52° + 71°) = 57°.', 'The three corners total 180°, so the third is 180° − (52° + 71°) = 57°.',
+            pic(figPlot, 'Mảnh đất tam giác ABC, góc B ghi 52°, góc C ghi 71°, góc A ghi dấu hỏi.', 'Triangular plot ABC with angle B marked 52°, angle C 71° and a question mark at A.'))
         ],
         mission: q('Vẽ một tam giác trên giấy và đồ lại trên tờ giấy khác. Xoay tờ thứ hai rồi đưa các đỉnh tương ứng về cùng chỗ.', 'Trace a triangle onto a second sheet. Turn that sheet, then line up corresponding corners.')
       },

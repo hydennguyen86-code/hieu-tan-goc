@@ -1,5 +1,5 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tự chạy hai bài lớp 1</title>
-<!-- Real-browser check of the two grade-1 sample lessons (PR #28) where Playwright cannot drive the browser
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tự chạy các bài lớp 1</title>
+<!-- Real-browser check of the grade-1 lessons (two samples, PR #28, and Toán 1 đợt 2) where Playwright cannot drive the browser
      (Safari without "Allow remote automation", later an iPad). Serve the repo over http and open this page:
        npm run serve (python3 -m http.server 8080, repo root)  ->  http://<address>:8080/tests/e2e/early-safari-driver.html  -> tap "Bắt đầu"
      (serve-learning.py only serves the app's own files, not tests/.)
@@ -48,6 +48,25 @@ async function explore(id) {
     await click('[data-role="view-frame"]');
     for (i = 0; i < 10; i++) { if (!$('[data-role="frame-plus"]').disabled) { $('[data-role="frame-plus"]').click(); await sleep(150); } }
     for (i = 0; i < 10; i++) { if (!$('[data-role="frame-minus"]').disabled) { $('[data-role="frame-minus"]').click(); await sleep(150); } }
+  } else if (id === 'm1-compare') {
+    while (!$('[data-role="pair"]').disabled) { await click('[data-role="pair"]'); await sleep(300); }
+    await quiet(); await click('[data-role="spread"]'); await quiet();
+    await click('[data-role="mc-signs"] [data-sign=">"]'); await quiet();
+    await click('[data-role="new-set"]'); await quiet();
+    while (!$('[data-role="pair"]').disabled) { await click('[data-role="pair"]'); await sleep(300); }
+    await quiet(); await click('[data-role="mc-signs"] [data-sign="="]');
+  } else if (id === 'm1-part-whole') {
+    while (!$('[data-role="to-right"]').disabled) { await click('[data-role="to-right"]'); await sleep(300); }
+    await quiet(); for (var k = 0; k < 3; k++) { await click('[data-role="n-plus"]'); await sleep(300); }
+    await quiet(); await click('[data-role="to-right"]');
+  } else if (id === 'm1-add-sub-10') {
+    await click('[data-role="go"]'); await quiet();
+    await click('[data-role="op-sub"]'); await click('[data-role="go"]'); await quiet();
+    for (var j = 0; j < 3; j++) await click('[data-role="b-plus"]');
+    await click('[data-role="go"]'); await quiet();
+    for (j = 0; j < 6; j++) await click('[data-role="b-minus"]');
+    await click('[data-role="go"]'); await quiet();
+    await click('[data-role="view-frame"]'); await click('[data-role="go"]');
   } else {
     await click('[data-role="view-room"]'); await click('[data-role="light"]'); await click('[data-role="torch"]'); await click('[data-role="aim-right"]');
     await click('[data-role="view-drum"]'); await click('[data-role="hit-strong"]');
@@ -109,7 +128,9 @@ async function run() {
     log('UA: ' + navigator.userAgent);
     before = W.KL.store.state.settings.activeProfile;
     p = W.KL.store.createProfile('Thu tu dong', 1); W.KL.store.setActive(p.id);
-    await lesson('m1-numbers-10'); await lesson('s1-senses');
+    // unlock order: m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole
+    var ids = (location.search.match(/[?&]lessons=([\w,-]+)/) || [0, 'm1-numbers-10,s1-senses,m1-compare,m1-part-whole,m1-add-sub-10'])[1].split(',');
+    for (var x = 0; x < ids.length; x++) await lesson(ids[x]);
     log('DONE OK');
   } catch (e) { log('FAIL ' + e.message); }
   finally {   // remove the test learner so the real family list stays as it was

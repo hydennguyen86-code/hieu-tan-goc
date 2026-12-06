@@ -69,7 +69,7 @@ const figOf = (where) => (figures.find((f) => f.where === where) || {}).svg;
 
 test('lesson registers, validates against the schema, and owns its widget', () => {
   assert.ok(lesson, 'lesson must register once its manifest row exists');
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.ok(Object.keys(KL.widgets).some((k) => k === ID + '/bench'));
 });
@@ -419,4 +419,64 @@ test('file:// rules: no fetch, no modules, no foreign URLs, no emoji', () => {
   assert.ok(!/https?:\/\/(?!www\.youtube\.com|youtu\.be|phet\.colorado\.edu|www\.w3\.org)/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')));
   assert.ok(!/[\u{1F300}-\u{1FAFF}]/u.test(src));
   assert.ok(!/<script|\son\w+=|<foreignObject|<image/i.test(figures.map((f) => f.svg).join('')), 'no scripts or event handlers inside SVG');
+});
+
+/* ---------- the two acute angles (skill rt-angle): answers recomputed, figures measured ---------- */
+const allQs = () => S.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).concat(S.practice.questions, S.apply.questions);
+const Qid = (id) => allQs().find((q) => q.id === id);
+const right = (id) => Qid(id).options.find((o) => o.correct).text.vi;
+/** angle of the drawn triangle at B and at C, and the degree label nearest each corner */
+function acuteOf(where) {
+  const svg = figOf(where), [p] = polys(svg);
+  const ang = { B: angleAt(p[1], p[0], p[2]), C: angleAt(p[2], p[0], p[1]) };
+  const mark = {};
+  textsOf(svg).filter((t) => /^(\d+°|\?)$/.test(t.t)).forEach((t) => {
+    mark[dist(t, p[1]) < dist(t, p[2]) ? 'B' : 'C'] = t.t;
+  });
+  return { p, ang, mark, ws: wedgesOf(svg) };
+}
+
+test('rt-angle questions: ids new, practice and apply inside the validator limits', () => {
+  const ids = allQs().map((q) => q.id);
+  assert.equal(new Set(ids).size, ids.length);
+  ['p-angle', 'p-lan', 'p-half', 'a-lean', 'a-card'].forEach((id) => assert.ok(ids.includes(id), id));
+  assert.equal(S.practice.questions.length, 8);
+  assert.equal(S.apply.questions.length, 4);
+});
+
+test('p-lan: ∠C = 90 − 30 = 60°, Lan’s 150° breaks the sum (90 + 30 + 150 = 270); the figure shows 30° at B', () => {
+  assert.ok(right('p-lan').endsWith((90 - 30) + '°.'));
+  assert.equal(90 + 30 + (180 - 30), 270);
+  assert.match(Qid('p-lan').prompt.vi, /180° − 30° = 150°/);
+  const f = acuteOf('question p-lan');
+  near(f.ang.B, 30, 0.2, 'B drawn 30°'); near(f.ang.C, 60, 0.2, 'C drawn 60°'); near(f.ang.B + f.ang.C, 90, 0.2);
+  assert.deepEqual(Object.assign({}, f.mark), { B: '30°', C: '?' });
+  assert.equal(f.ws.length, 2);
+  f.ws.forEach((w) => assert.ok(Math.abs(w.angle - 30) < 0.3 || Math.abs(w.angle - 60) < 0.3, 'wedge ' + w.angle));
+});
+
+test('p-half: equal acute angles are 90 : 2 = 45°, drawn as an isosceles right triangle', () => {
+  assert.equal(right('p-half'), 90 / 2 + '°');
+  assert.deepEqual(Array.from(Qid('p-half').options.map((o) => o.text.vi).slice(1)), ['60°', '90°', '30°']);
+  const f = acuteOf('question p-half');
+  near(f.ang.B, 45, 0.2); near(f.ang.C, 45, 0.2);
+  near(dist(f.p[0], f.p[1]), dist(f.p[0], f.p[2]), 0.2, 'equal legs');
+  assert.deepEqual(Object.assign({}, f.mark), { B: '?', C: '?' });
+});
+
+test('a-lean: the ladder makes 90 − 65 = 25° with the wall; the figure draws 65° at the foot B and the wall at A is upright', () => {
+  assert.equal(right('a-lean'), (90 - 65) + '°');
+  assert.deepEqual(Array.from(Qid('a-lean').options.map((o) => parseInt(o.text.vi, 10))), [90 - 65, 180 - 65, 65, 90 + 65]);
+  const f = acuteOf('question a-lean');
+  near(f.ang.B, 65, 0.2); near(f.ang.C, 25, 0.2);
+  assert.deepEqual(Object.assign({}, f.mark), { B: '65°', C: '?' });
+  near(f.p[0].x, f.p[2].x, 0.01, 'AC (the wall) is vertical'); near(f.p[0].y, f.p[1].y, 0.01, 'AB (the ground) is horizontal');
+});
+
+test('a-card: 50 + 50 = 100 ≠ 90, so no right triangle has those acute angles; only the "No, must total 90°" option is right', () => {
+  assert.notEqual(50 + 50, 90);
+  assert.match(right('a-card'), /^Không, hai góc nhọn phải cộng lại 90°/);
+  const wrongNo = Qid('a-card').options.filter((o) => !o.correct && /^Không/.test(o.text.vi));
+  assert.equal(wrongNo.length, 1, 'the other "No" blames equal angles, which is allowed (45° + 45°)');
+  assert.equal(45 + 45, 90);
 });

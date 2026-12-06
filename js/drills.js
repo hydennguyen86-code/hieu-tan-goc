@@ -10,7 +10,7 @@
   KL.semesterExams = KL.semesterExams || {};
   KL.drillSets = KL.drillSets || {};
 
-  var COURSE_GRADE = { toan7: 7 };
+  var COURSE_GRADE = { toan7: 7, sinhhoc7: 7 };
 
   /** Register the sets of one course. Returns the exam ids, in order. */
   function register(course, sets) {
@@ -36,4 +36,5 @@
 
   KL.drills = { register: register };
   if (KL.toan7Drills) register('toan7', KL.toan7Drills);
+  if (KL.sinhhoc7Drills) register('sinhhoc7', KL.sinhhoc7Drills);
 })(typeof window === 'undefined' ? globalThis : window);

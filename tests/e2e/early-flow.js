@@ -1,4 +1,4 @@
-/* The owner's check list for the two grade-1 sample lessons (PR #28), step by step, as a child would do it:
+/* The owner's check list for the grade-1 lessons (two samples, PR #28, and Toán 1 đợt 2), step by step, as a child would do it:
  *   open the lesson from the HOME page -> tap a loudspeaker to hear an answer -> "Nghe lại" -> "Tắt tiếng" (silent)
  *   and back on -> a WRONG answer (the explanation is read) -> "Thử lại" and the right answer -> reload the page in the
  *   middle of the lesson (progress kept) -> finish -> reload again (the lesson stays done).
@@ -15,7 +15,9 @@ const L = require('./lib');
 const E = require('./early');
 
 const REAL = !!process.env.REAL;
-const LESSONS = ['m1-numbers-10', 's1-senses'];
+// In unlock order (m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole). LESSONS=a,b to pick.
+const ALL = ['m1-numbers-10', 's1-senses', 'm1-compare', 'm1-part-whole', 'm1-add-sub-10'];
+const LESSONS = process.env.LESSONS ? process.env.LESSONS.split(',') : ALL;
 
 async function heardSince(page, n) {   // fake: texts read to the end since log index n; real: [] (see waitVoice)
   return REAL ? [] : page.evaluate((k) => window.__TTS.log.slice(k).filter((x) => x.done).map((x) => x.text), n);
