@@ -203,6 +203,7 @@
         ]
       },
       summary: {
+        links: [{ lesson: 'm1-compare', note: { vi: 'Đếm xong, sang bài So sánh để xem nhóm nào nhiều hơn.', en: 'After counting, go to Comparing to see which group has more.' } }],
         figure: { svg: figSummary, alt: q('Số 5 ở giữa. Xung quanh: 5 chấm xếp hàng, khung mười ô có 5 chấm, bàn tay giơ 5 ngón, đống 5 quả táo.', 'The number 5 in the middle. Around it: 5 dots in a row, a ten frame with 5 dots, a hand with 5 fingers up, a pile of 5 apples.') },
         keyPoints: [
           { text: q('Mỗi vật đếm một lần.', 'Count each thing once.'), svg: kpOnce, alt: q('Ba quả táo có số 1, 2, 3.', 'Three apples numbered 1, 2, 3.') },
@@ -251,7 +252,7 @@
       apply: {
         intro: q('Đếm đồ vật trong nhà nào.', 'Let us count things at home.'),
         questions: [
-          { id: 'a-spoons', type: 'mcq', kind: 'real-world',
+          { id: 'a-spoons', type: 'mcq', kind: 'connect',
             prompt: q('Nhà có 4 người ăn. Có đủ 4 cái thìa không?', 'Four people are eating. Are there 4 spoons?'),
             figure: { svg: spoonsTable, alt: q('Bàn ăn có 4 cái bát. Bốn cái thìa nằm lộn xộn.', 'A table with 4 bowls. Four spoons lie here and there.') },
             options: [

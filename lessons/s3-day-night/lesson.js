@@ -300,6 +300,7 @@
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
+        links: [{ lesson: 's3-climate-zones', note: { vi: 'Xem thêm 5 đới khí hậu theo góc chiếu Mặt Trời.', en: 'See the 5 climate zones caused by sunlight angle.' } }],
         figure: { svg: figMap,
           alt: { vi: 'Sơ đồ ngày và đêm, 5 hình. Mặt Trời chiếu sáng một nửa Trái Đất. Trái Đất tự quay quanh trục, một vòng khoảng 24 giờ. Mỗi nơi có ngày rồi đêm. Mặt Trời mọc phía đông, lặn phía tây. Hai phía đối diện: một nơi ngày, một nơi đêm.', en: 'Map of day and night, 5 pictures. The Sun lights half of the Earth. The Earth spins on its axis, once in about 24 hours. Each place has day, then night. The Sun rises in the east and sets in the west. Opposite sides: day in one, night in the other.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
@@ -388,7 +389,8 @@
         figure: { svg: figSticker,
           alt: { vi: 'Đèn pin chiếu quả bóng. Một nhãn dán đỏ nằm ở nửa tối. Mũi tên xanh chỉ chiều quay quả bóng để nhãn dán đi sang nửa sáng.', en: 'A torch shines on a ball. A red sticker is on the dark half. A green arrow shows the way to turn the ball so the sticker moves into the light.' } },
         questions: [
-          { id: 'a-ball', type: 'mcq', kind: 'what-if',
+          { id: 'a-ball', type: 'mcq', kind: 'connect',
+            figure: { svg: '<svg viewBox="0 0 400 132" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="4" y="8" width="114" height="116" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="61" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb" class="vi">Đèn đứng yên</text><text x="61" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Torch stays still</text><path d="M122 66 H139" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><polygon points="137,61 145,66 137,71" fill="#475569"/><rect x="147" y="8" width="106" height="116" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="200" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e" class="vi">Quay quả bóng</text><text x="200" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Spin the ball</text><path d="M257 66 H274" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><polygon points="272,61 280,66 272,71" fill="#475569"/><rect x="282" y="8" width="114" height="116" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="339" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706" class="vi">Nửa tối → sáng</text><text x="339" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Dark to light</text></svg>', alt: { vi: 'Sơ đồ mô phỏng Trái Đất tự quay tạo ngày và đêm.', en: 'Diagram modelling Earth spinning to create day and night.' } },
             prompt: { vi: 'Đèn pin đứng yên. Nhãn dán ở nửa tối của quả bóng. Con làm gì để nhãn dán sang nửa sáng?', en: 'The torch stays still. The sticker is on the dark half of the ball. What do you do to bring it into the light?' },
             options: [
               { text: { vi: 'Xoay quả bóng tại chỗ.', en: 'Turn the ball on the spot.' }, correct: true, feedback: { vi: 'Đúng. Giống Trái Đất tự quay. Mặt Trời đứng yên, còn chỗ con đứng đi vào vùng sáng.', en: 'Yes. Like the Earth spinning: the Sun stays still and your spot moves into the light.' } },

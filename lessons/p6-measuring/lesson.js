@@ -506,6 +506,8 @@
           { svg: figHands, alt: q('Cùng bát nước nguội, ngón trái thấy ấm, ngón phải thấy lạnh.', 'The same water feels warm to the left finger and cold to the right.'),
             text: q('Cảm giác của tay có thể sai, nên phải dùng nhiệt kế.', 'Your hand can be fooled, so use a thermometer.') }
         ]
+      ,
+        links: [{"lesson":"m3-measure","note":{"vi":"Ở lớp 3 con đã quen với mm, g, mL. Lớp 6 học chọn dụng cụ có giới hạn đo và độ chia nhỏ nhất phù hợp.","en":"Grade 3 introduced mm, g and mL; Grade 6 adds choosing tools by range and smallest division."}},{"lesson":"p7-methods","note":{"vi":"Đọc đúng số đo và ghi ĐCNN là bước bắt buộc khi làm thí nghiệm ở Vật lí 7.","en":"Reading scales accurately and recording precision are essential in Grade 7 experiments."}}]
       },
 
       /* 5 ---------------------------------------------------------------- */
@@ -622,7 +624,8 @@
         intro: q('Ở nhà, ở chợ hay ở trạm y tế, người ta luôn phải chọn dụng cụ đo cho hợp. Con dùng GHĐ, ĐCNN và cách ước lượng để trả lời nhé.',
           'At home, at the market or at the clinic, people always have to pick the right measuring tool. Use the maximum reading, the smallest division and estimating to answer.'),
         questions: [
-          { id: 'a-egg', type: 'mcq', kind: 'real-world',
+          { id: 'a-egg', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 132\" role=\"img\" aria-label=\"Sơ đồ nối đơn vị gam lớp 3 với chọn giới hạn đo và ĐCNN của cân lớp 6\"><rect x=\"14\" y=\"18\" width=\"166\" height=\"96\" rx=\"10\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"vi\">Lớp 3: Ước lượng gam</text><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"en\">Gr 3: Estimating grams</text><text x=\"97\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">Quả trứng ≈ 60 g</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"vi\">Vật nhẹ, cần cân nhạy</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"en\">Light object needs fine scale</text><path d=\"M184 66 H212\" stroke=\"#64748B\" stroke-width=\"2\" fill=\"none\"/><polygon points=\"212,61 222,66 212,71\" fill=\"#64748B\"/><rect x=\"226\" y=\"18\" width=\"160\" height=\"96\" rx=\"10\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"vi\">Lớp 6: Chọn dụng cụ đo</text><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"en\">Gr 6: Choosing a scale</text><text x=\"306\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#065F46\">GHĐ &gt; 60 g, ĐCNN nhỏ</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"vi\">Tránh cân tạ quá lớn, khó đọc</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"en\">Pick suitable range &amp; precision</text></svg>", alt: {"vi":"Quả trứng nặng khoảng 60 g nên cần chọn cân có giới hạn đo vừa đủ và độ chia nhỏ nhất nhỏ.","en":"An egg weighs around 60 g, so choose a scale with a suitable range and small division."} },
             prompt: q('Con muốn cân một quả trứng (khoảng 60 g). Nên dùng cân nào?', 'You want to weigh an egg (about 60 g). Which scale should you use?'),
             options: [
               { text: q('Cân nhà bếp: GHĐ 1 kg, ĐCNN 5 g', 'Kitchen scale: max 1 kg, division 5 g'), correct: true,

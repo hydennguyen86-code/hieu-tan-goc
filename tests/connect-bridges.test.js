@@ -1,45 +1,52 @@
-/* Verifies that every lesson of the standardized courses
- * (Sinh 6/7/8/9, Vật lí 8, Hoá học 8, Toán 3/7/8; Vật lí 7 và Hoá học 7 do Codex giữ nên chưa tính) have:
+/* Verifies that every lesson of the app (except the ones listed in SKIP_* below) has:
  *   1. At least one kind:'connect' question with an SVG figure.
  *   2. At least one summary.links cross-lesson bridge.
+ *   3. 100% question-to-skill coverage in KL.skillMap (or KL.today.SKILLS for Toán 7).
  */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load } = require('./helpers');
 
-const COURSES = [
-  { grade: 6, subject: 'biology', expected: 3 },
-  { grade: 7, subject: 'biology', expected: 10 },
-  { grade: 8, subject: 'biology', expected: 12 },
-  { grade: 9, subject: 'biology', expected: 1 },
-  { grade: 8, subject: 'physics', expected: 4 },
-  { grade: 8, subject: 'chemistry', expected: 3 },
-  { grade: 3, subject: 'math', expected: 16 },
-  { grade: 7, subject: 'math', expected: 19 },
-  { grade: 8, subject: 'math', expected: 13 }
-];
+// Vật lý 7 và Hoá học 7 do Codex giữ: chưa thêm sơ đồ nối ở nhánh này.
+const SKIP_FIGURE = (id) => /^[pc]7-/.test(id);
 
-test('every lesson across standardized courses have visual connect SVG bridges and summary.links', () => {
+test('every lesson across the app have visual connect SVG bridges, summary.links, and 100% skill coverage', () => {
   const { KL } = load({ lessons: true });
-  let total = 0;
+  const allLessons = KL.manifest.lessons.map((m) => m.id);
+  assert.ok(allLessons.length >= 151, `expected at least 151 lessons, got ${allLessons.length}`);
 
-  for (const c of COURSES) {
-    const lessons = KL.manifest.lessons
-      .filter((m) => m.grade === c.grade && m.subject === c.subject)
-      .map((m) => m.id);
-    assert.ok(lessons.length >= c.expected, `expected at least ${c.expected} lessons for grade ${c.grade} ${c.subject}`);
-    total += lessons.length;
-
-    for (const id of lessons) {
-      const st = KL.lessons[id].steps;
-      const allQs = st.why.blocks.filter((b) => b.question).map((b) => b.question)
-        .concat(st.practice.questions, st.apply.questions);
-      const connectWithFig = allQs.filter((q) => q.kind === 'connect' && q.figure && q.figure.svg && q.figure.svg.includes('<svg'));
-      assert.ok(connectWithFig.length >= 1, `${id} missing a kind:'connect' question with an SVG figure`);
-      assert.ok((st.summary.links || []).length >= 1, `${id} missing summary.links`);
+  // Build map of lessonId -> Set of covered question IDs across KL.today.SKILLS + KL.skillMap
+  const covered = new Map();
+  const addSkills = (arr) => {
+    for (const s of (arr || [])) {
+      if (!covered.has(s.lesson)) covered.set(s.lesson, new Set());
+      const set = covered.get(s.lesson);
+      for (const qid of s.qs) set.add(qid);
     }
+  };
+  addSkills(KL.today && KL.today.SKILLS);
+  for (const key of Object.keys(KL.skillMap || {})) {
+    if (Array.isArray(KL.skillMap[key])) addSkills(KL.skillMap[key]);
   }
 
-  assert.ok(total >= 81);
+  for (const id of allLessons) {
+    const st = KL.lessons[id].steps;
+    const allQs = st.why.blocks.filter((b) => b.question).map((b) => b.question)
+      .concat(st.practice.questions, st.apply.questions);
+
+    // 1. Visual connect SVG bridge
+    const connectWithFig = allQs.filter((q) => q.kind === 'connect' && q.figure && q.figure.svg && q.figure.svg.includes('<svg'));
+    if (!SKIP_FIGURE(id)) assert.ok(connectWithFig.length >= 1, `${id} missing a kind:'connect' question with an SVG figure`);
+
+    // 2. summary.links
+    assert.ok((st.summary.links || []).length >= 1, `${id} missing summary.links`);
+
+    // 3. 100% question-to-skill coverage
+    const skillQs = covered.get(id);
+    assert.ok(skillQs && skillQs.size > 0, `${id} has no skills in KL.skillMap / KL.today.SKILLS`);
+    for (const q of allQs) {
+      assert.ok(skillQs.has(q.id), `${id} question ${q.id} is not mapped to any skill`);
+    }
+  }
 });

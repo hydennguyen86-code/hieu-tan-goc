@@ -149,6 +149,8 @@
           { svg: acid, alt: figAcid.alt, text: q('Zn đẩy được hydrogen khỏi HCl loãng.', 'Zn releases hydrogen from dilute HCl.') },
           { svg: displacement, alt: figSalt.alt, text: q('Fe đẩy Cu ra khỏi dung dịch CuSO₄.', 'Fe displaces Cu from CuSO₄ solution.') }
         ]
+      ,
+        links: [{"lesson":"p8-circuits","note":{"vi":"Tính dẫn điện và tính dẻo của kim loại như đồng giải thích vì sao chúng được chọn làm dây dẫn trong mạch điện.","en":"Conductivity and ductility explain why metals like copper are chosen for circuit wires."}},{"lesson":"c8-acids-bases","note":{"vi":"Phản ứng của kim loại với dung dịch acid nối trực tiếp với kiến thức acid ở Hoá học 8.","en":"Metal reactions with acids build directly on Grade 8 acids and bases."}}]
       },
       practice: {
         questions: [
@@ -181,11 +183,11 @@
       apply: {
         intro: q('Con tách riêng câu hỏi về công dụng với câu hỏi về phản ứng.', 'Separate questions about uses from questions about chemical reactions.'),
         questions: [
-          mc('a-wire', 'real-world', q('Tính chất nào giúp đồng làm tốt vai trò lõi dây dẫn điện?', 'Which property makes copper work as the core of an electrical wire?'),
+          Object.assign(mc('a-wire', 'real-world', q('Tính chất nào giúp đồng làm tốt vai trò lõi dây dẫn điện?', 'Which property makes copper work as the core of an electrical wire?'),
             q('Dẫn điện tốt', 'Good electrical conductivity'), [
               [q('Có bề mặt ánh kim', 'A shiny metallic surface'), q('Độ sáng không quyết định dòng điện chạy qua lõi.', 'Shininess does not determine current through the core.')],
               [q('Đứng trước H trong dãy', 'Being before H in the series'), q('Cu đứng sau H. Dãy dự đoán phản ứng, không đo khả năng dẫn điện.', 'Cu is after H. The series predicts reactions, not conductivity.')]
-            ], q('Lõi đồng cho dòng điện đi qua dễ dàng.', 'The copper core lets electric current flow easily.')),
+            ], q('Lõi đồng cho dòng điện đi qua dễ dàng.', 'The copper core lets electric current flow easily.')), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 132\" role=\"img\" aria-label=\"Sơ đồ nối mạch điện lớp 8 với tính dẫn điện và tính dẻo của kim loại đồng lớp 9\"><rect x=\"14\" y=\"18\" width=\"166\" height=\"96\" rx=\"10\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"vi\">Lớp 8: Mạch điện kín</text><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"en\">Gr 8: Closed circuit</text><text x=\"97\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">Cần dây dẫn dòng điện</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"vi\">Dễ kéo sợi và uốn cong</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"en\">Easy to draw into wires</text><path d=\"M184 66 H212\" stroke=\"#64748B\" stroke-width=\"2\" fill=\"none\"/><polygon points=\"212,61 222,66 212,71\" fill=\"#64748B\"/><rect x=\"226\" y=\"18\" width=\"160\" height=\"96\" rx=\"10\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"vi\">Tính chất vật lí kim loại</text><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"en\">Metal properties</text><text x=\"306\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#065F46\">Đồng dẫn điện tốt &amp; dẻo</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"vi\">Ít hao phí, bền khi nối mạch</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"en\">High conductivity &amp; ductility</text></svg>", alt: {"vi":"Đồng vừa dẫn điện rất tốt vừa có tính dẻo dễ kéo sợi nên thích hợp làm lõi dây dẫn điện.","en":"Copper conducts electricity well and is ductile, making it ideal for electric wire cores."} } }),
           mc('a-copper', 'real-world', q('Một tấm sắt tiếp xúc với dung dịch CuSO₄ trong phòng học. Lớp nâu đỏ mới có thể là gì?',
             'An iron plate meets CuSO₄ solution in a classroom. What might the new reddish-brown coating be?'),
             q('Đồng kim loại', 'Copper metal'), [

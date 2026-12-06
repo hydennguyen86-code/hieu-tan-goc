@@ -133,6 +133,7 @@
         { type: 'callout', kind: 'tip', text: q('Vận động vừa sức, ăn đa dạng và ngủ đủ giúp chăm sóc tim.', 'Active play, a variety of foods, and enough sleep help care for the heart.') }
       ] },
       summary: {
+        links: [{ lesson: 's3-digestion', note: { vi: 'Xem cách máu mang chất dinh dưỡng từ cơ quan tiêu hoá.', en: 'See how blood carries nutrients from the digestive system.' } }],
         figure: picture(cycle),
         keyPoints: [
           cardText(pump, q('Tim bơm máu.', 'The heart pumps blood.')),
@@ -167,11 +168,11 @@
         intro: q('Con dùng nhịp mạch và thói quen hằng ngày để hiểu tim.', 'Use your pulse and daily habits to understand your heart.'),
         figure: picture(compare),
         questions: [
-          question('a-compare', 'real-world', q('Vì sao cần đếm mạch cùng số giây ở cả hai lần?', 'Why should you count for the same number of seconds each time?'), [
+          Object.assign(question('a-compare', 'connect', q('Vì sao cần đếm mạch cùng số giây ở cả hai lần?', 'Why should you count for the same number of seconds each time?'), [
             choice(q('Để so sánh hai lần cho công bằng', 'To compare the counts fairly'), q('Cùng thời gian đếm, lần nào nhiều nhịp hơn thì mạch đập nhanh hơn.', 'Over equal times, the higher count means a faster pulse.'), true),
             choice(q('Để mạch đập đều hơn', 'To make the pulse beat more evenly'), q('Thời gian đếm không làm mạch đều hơn.', 'The counting time does not change the pulse.')),
             choice(q('Để hai kết quả bằng nhau', 'To make both counts the same'), q('Lúc nghỉ và sau vận động, nhịp mạch thường khác nhau.', 'The pulse usually differs at rest and after activity.'))
-          ], q('Đếm trong hai khoảng thời gian bằng nhau để so sánh nhịp mạch.', 'Count for equal amounts of time to compare pulse rates.')),
+          ], q('Đếm trong hai khoảng thời gian bằng nhau để so sánh nhịp mạch.', 'Count for equal amounts of time to compare pulse rates.')), { figure: { svg: '<svg viewBox="0 0 400 132" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="4" y="8" width="114" height="116" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="61" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb" class="vi">Nghỉ ngơi</text><text x="61" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">At rest</text><path d="M122 66 H139" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><polygon points="137,61 145,66 137,71" fill="#475569"/><rect x="147" y="8" width="106" height="116" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="200" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e" class="vi">Cùng số giây</text><text x="200" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Same seconds</text><path d="M257 66 H274" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><polygon points="272,61 280,66 272,71" fill="#475569"/><rect x="282" y="8" width="114" height="116" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="339" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706" class="vi">Sau vận động</text><text x="339" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">After exercise</text></svg>', alt: { vi: 'Sơ đồ so sánh nhịp mạch lúc nghỉ và sau vận động trong cùng khoảng thời gian.', en: 'Diagram comparing pulse rate at rest and after activity over equal time.' } } }),
           question('a-habit', 'real-world', q('Thói quen nào giúp con chăm sóc tim mỗi ngày?', 'Which daily habit helps take care of your heart?'), [
             choice(q('Chạy đến khi kiệt sức', 'Run until you are worn out'), q('Con nên chọn trò vận động vừa sức.', 'Choose active games at a level that feels right.')),
             choice(q('Chơi vận động vừa sức', 'Play active games at your own pace'), q('Vận động đều đặn, vừa sức là thói quen tốt cho tim.', 'Regular activity at a comfortable pace is good for the heart.'), true),

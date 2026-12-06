@@ -309,6 +309,8 @@
             "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M70 100 H160 L146 89 M237 100 H297 L283 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/><text x=\"200\" y=\"165\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">18 − 12 = 6</text></svg>"
           }
         ]
+      ,
+        "links": [{"lesson":"m3-km","note":{"vi":"Đơn vị quãng đường km và thời gian giờ, phút từ lớp 3 ghép lại thành đơn vị vận tốc km/giờ.","en":"Kilometres and hours/minutes from grade 3 combine into speed units like km/h."}},{"lesson":"p7-speed","note":{"vi":"Công thức v = s : t ở Toán 5 là nền tảng trực tiếp cho bài Tốc độ và đồ thị s–t ở Vật lí 7.","en":"The formula v = s ÷ t from Grade 5 maths leads straight into Grade 7 physics speed and s–t graphs."}}]
       },
       "practice": {
         "questions": [
@@ -507,7 +509,8 @@
           {
             "id": "meet",
             "type": "mcq",
-            "kind": "real-world",
+            "kind": "connect",
+            "figure": { "svg": "<svg viewBox=\"0 0 400 132\" role=\"img\" aria-label=\"Sơ đồ nối vận tốc v = s/t với hai xe đi ngược chiều gặp nhau\"><rect x=\"14\" y=\"18\" width=\"166\" height=\"96\" rx=\"10\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"vi\">Hai xe đi về phía nhau</text><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"en\">Two vehicles heading together</text><text x=\"97\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">18 km/h  →  ←  12 km/h</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"vi\">Mỗi giờ cả hai cùng rút ngắn</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"en\">Both shorten the gap each hour</text><path d=\"M184 66 H212\" stroke=\"#64748B\" stroke-width=\"2\" fill=\"none\"/><polygon points=\"212,61 222,66 212,71\" fill=\"#64748B\"/><rect x=\"226\" y=\"18\" width=\"160\" height=\"96\" rx=\"10\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"vi\">Tổng vận tốc mỗi giờ</text><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"en\">Combined speed per hour</text><text x=\"306\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#065F46\">18 + 12 = 30 km/h</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"vi\">Khoảng cách giảm 30 km mỗi giờ</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"en\">Gap shrinks by 30 km each hour</text></svg>", "alt": {"vi":"Hai xe đi ngược chiều tiến lại gần nhau nên mỗi giờ khoảng cách giữa chúng giảm đi đúng bằng tổng hai vận tốc.","en":"Moving toward each other, the distance between the two vehicles shrinks each hour by the sum of their speeds."} },
             "prompt": {
               "vi": "Hai xe chạy về phía nhau với 18 và 12 km/giờ. Mỗi giờ khoảng cách giảm bao nhiêu?",
               "en": "Two bikes ride towards each other at 18 and 12 km/h. How much closer do they get in one hour?"
