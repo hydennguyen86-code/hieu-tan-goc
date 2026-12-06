@@ -112,6 +112,28 @@
   }
   var figRole = roleFig();
 
+  /* Hai góc nhọn (kỹ năng rt-angle): tam giác vuông tại A dựng từ góc B cho trước (fromHypAngle), góc tô đúng số đo;
+   * nhãn số đo nằm trên tia phân giác của góc, cách đỉnh dist px. */
+  function angleMark(p, k, text, dist, color) {
+    var V = p[k], U = p.A, X = p[k === 'B' ? 'C' : 'B'];
+    var du = Math.hypot(U.x - V.x, U.y - V.y), dx = Math.hypot(X.x - V.x, X.y - V.y);
+    var bx = (U.x - V.x) / du + (X.x - V.x) / dx, by = (U.y - V.y) / du + (X.y - V.y) / dx, n = Math.hypot(bx, by);
+    return lab(V.x + bx / n * dist, V.y + by / n * dist + 8, text, text, 22, color);
+  }
+  function acuteFig(t, o, marks) {
+    var p = m.place(t, o.x, o.y, o.u, false);
+    return (o.extra ? o.extra(p) : '') + m.shape(t, p, ['B', 'C'], false) + vnames(p, false) +
+      angleMark(p, 'B', marks.B, o.dB || 66, PURPLE) + angleMark(p, 'C', marks.C, o.dC || 50, '#be123c');
+  }
+  var T30 = m.fromHypAngle(5, 'B', 30), T45 = m.fromLegs(3, 3), T65 = m.fromHypAngle(5, 'B', 65);
+  var figLan = S.card(acuteFig(T30, { x: 60, y: 184, u: 60, dB: 78, dC: 52 }, { B: '30°', C: '?' }), 220);
+  var figHalf = S.card(acuteFig(T45, { x: 120, y: 190, u: 52, dB: 62, dC: 62 }, { B: '?', C: '?' }), 220);
+  /* Thang dựa tường: chân tường là A, chân thang là B (trên mặt đất), đầu thang là C (trên tường). */
+  var figLean = S.card(acuteFig(T65, { x: 150, y: 200, u: 36, dB: 44, dC: 72, extra: function (p) {
+    return '<line x1="' + p.A.x + '" y1="' + (p.C.y - 4) + '" x2="' + p.A.x + '" y2="' + p.A.y + '" stroke="#94a3b8" stroke-width="8"/>' +
+      '<line x1="' + (p.A.x - 30) + '" y1="' + p.A.y + '" x2="' + (p.B.x + 60) + '" y2="' + p.A.y + '" stroke="#94a3b8" stroke-width="5"/>';
+  } }, { B: '65°', C: '?' }), 240);
+
   /* Sơ đồ tổng kết: bốn ô, mỗi ô một tam giác vuông nhỏ + tên trường hợp. */
   function mapFig() {
     var cells = [
@@ -130,7 +152,7 @@
   var figMap = mapFig();
 
   KL.registerLesson({
-    id: 'm7-right-triangle-congruence', version: 2, minutes: 30,
+    id: 'm7-right-triangle-congruence', version: 3, minutes: 30,
     summary: q('Tam giác vuông đã có sẵn một góc 90°, nên chỉ cần hai dữ kiện nữa là kết luận bằng nhau. Bộ nào đủ?',
       'A right triangle already gives a 90° angle, so two more facts can be enough. Which pairs work?'),
     terms: [
@@ -246,7 +268,20 @@
           option('Vẫn bằng nhau: xoay không đổi số đo.', 'Still congruent: turning keeps every measure.', 'Xoay chỉ đổi hướng đặt hình, các yếu tố bằng nhau còn nguyên.', 'Rotation only changes direction; the matching parts stay equal.', true),
           option('Không còn bằng nhau vì góc đã đổi hướng.', 'No longer congruent because the angle turned.', 'Số đo góc không phụ thuộc hướng đặt tam giác.', 'An angle measure does not depend on which way the triangle points.'),
           option('Phải đo lại cạnh huyền mới kết luận được.', 'You must measure the hypotenuse again.', 'Độ dài cạnh huyền giữ nguyên khi xoay hình.', 'The hypotenuse keeps its length under rotation.')
-        ], 'Bằng nhau là quan hệ giữa hai hình, không phụ thuộc cách tam giác được đặt xoay về phía nào.', 'Congruence compares shapes, not the direction each one happens to face.')
+        ], 'Bằng nhau là quan hệ giữa hai hình, không phụ thuộc cách tam giác được đặt xoay về phía nào.', 'Congruence compares shapes, not the direction each one happens to face.'),
+        ask('p-lan', 'find-error', '△ABC vuông tại A có ∠B = 30°. Lan viết: ∠C = 180° − 30° = 150°. Lan sai ở đâu?', 'Triangle ABC has a right angle at A and ∠B = 30°. Lan writes ∠C = 180° − 30° = 150°. What is her mistake?', [
+          option('Lan quên góc vuông, ∠C = 60°.', 'She forgot the right angle: ∠C = 60°.', 'Ba góc 90°, 30° và ∠C cộng lại 180°, nên ∠C = 90° − 30° = 60°.', 'The angles 90°, 30° and ∠C total 180°, so ∠C = 90° − 30° = 60°.', true),
+          option('Lan đúng, tổng ba góc là 180°.', 'She is right: the angles total 180°.', 'Thử lại: 90° + 30° + 150° = 270°, vượt 180°. Lan chưa tính góc vuông.', 'Check: 90° + 30° + 150° = 270°, more than 180°. She left out the right angle.'),
+          option('Phải cộng: ∠C = 90° + 30° = 120°.', 'She should add: ∠C = 90° + 30° = 120°.', 'Cộng thêm làm ∠C thành góc tù. Góc còn lại của tam giác vuông luôn nhọn, phải lấy 90° trừ đi.', 'Adding makes ∠C obtuse. The other angle of a right triangle is always acute: subtract from 90°.')
+        ], 'Hai góc nhọn của tam giác vuông phụ nhau: ∠B + ∠C = 90°.', 'The two acute angles of a right triangle add up to 90°: ∠B + ∠C = 90°.',
+          pic(figLan, 'Tam giác ABC vuông tại A, góc B ghi 30°, góc C ghi dấu hỏi.', 'Right triangle ABC at A, with angle B marked 30° and a question mark at C.')),
+        ask('p-half', 'what-if', 'Nếu hai góc nhọn của một tam giác vuông bằng nhau thì mỗi góc bằng bao nhiêu?', 'What if the two acute angles of a right triangle are equal? How big is each one?', [
+          option('45°', '45°', 'Hai góc bằng nhau chia đều 90°.', 'Two equal angles share 90° equally.', true),
+          option('60°', '60°', '60° là góc của tam giác đều. Ở đây 60° + 60° = 120°, quá 90°.', '60° belongs to an equilateral triangle. Here 60° + 60° = 120°, more than 90°.'),
+          option('90°', '90°', 'Thêm hai góc 90° nữa thì tổng ba góc là 270°.', 'Two more 90° angles would make the total 270°.'),
+          option('30°', '30°', '30° + 30° = 60°, còn thiếu 30° mới đủ 90°.', '30° + 30° = 60°, still 30° short of 90°.')
+        ], 'Hai góc nhọn cộng lại 90°. Bằng nhau thì mỗi góc là 90° : 2 = 45°.', 'The acute angles total 90°. If equal, each is 90° : 2 = 45°.',
+          pic(figHalf, 'Tam giác vuông tại A có hai cạnh góc vuông bằng nhau, hai góc nhọn B và C ghi dấu hỏi.', 'Right triangle at A with equal legs and question marks at the acute angles B and C.'))
       ] },
       /* 6 ---------------------------------------------------------------- */
       apply: {
@@ -263,7 +298,20 @@
             option('Không thay đổi vì thanh nẹp vẫn dài 25 cm.', 'It stays, since the brace is still 25 cm.', 'Một cạnh huyền bằng nhau không giữ được hình dạng.', 'An equal hypotenuse alone cannot hold the shape.'),
             option('Không thay đổi vì tường luôn thẳng đứng.', 'It stays, since the wall is vertical.', 'Tường thẳng đứng chỉ cho góc vuông, góc ở nẹp vẫn đổi theo chân nẹp.', 'A vertical wall only supplies the right angle; the brace angle still moves.')
           ], 'Cần thêm một dữ kiện nữa, một cạnh góc vuông hoặc một góc nhọn, thì hình mới cố định.', 'One more fact, a leg or an acute angle, is needed to fix the shape.',
-            pic(figFailHyp, 'Hai tam giác vuông cùng cạnh huyền, độ cao và độ rộng khác nhau.', 'Two right triangles with the same hypotenuse but different heights and widths.'))
+            pic(figFailHyp, 'Hai tam giác vuông cùng cạnh huyền, độ cao và độ rộng khác nhau.', 'Two right triangles with the same hypotenuse but different heights and widths.')),
+          ask('a-lean', 'real-world', 'Một cái thang dựa vào bức tường thẳng đứng, tạo với mặt đất góc 65°. Thang tạo với tường góc bao nhiêu độ?', 'A ladder leans on an upright wall and makes a 65° angle with the ground. What angle does it make with the wall?', [
+            option('25°', '25°', 'Tường, đất và thang tạo tam giác vuông ở chân tường: 90° − 65° = 25°.', 'Wall, ground and ladder make a right triangle at the foot of the wall: 90° − 65° = 25°.', true),
+            option('115°', '115°', '180° − 65° là quên góc vuông giữa tường và mặt đất.', '180° − 65° forgets the right angle between wall and ground.'),
+            option('65°', '65°', 'Hai góc nhọn chỉ bằng nhau khi mỗi góc là 45°.', 'The two acute angles are equal only when each is 45°.'),
+            option('155°', '155°', 'Cộng 90° + 65° cho góc tù. Góc ở đầu thang là góc nhọn.', 'Adding 90° + 65° gives an obtuse angle. The angle at the top is acute.')
+          ], 'Góc ở đất và góc ở tường là hai góc nhọn của một tam giác vuông, nên cộng lại 90°.', 'The angles at the ground and at the wall are the acute angles of a right triangle, so they total 90°.',
+            pic(figLean, 'Thang BC dựa vào tường AC; góc ở chân thang B ghi 65°, góc ở đầu thang C ghi dấu hỏi.', 'Ladder BC against wall AC; the angle at the foot B is 65°, the angle at the top C is a question mark.')),
+          ask('a-card', 'real-world', 'Minh muốn cắt một miếng bìa hình tam giác vuông có hai góc nhọn 50° và 50°. Minh có cắt được không?', 'Minh wants to cut a right-triangle card whose two acute angles are 50° and 50°. Can he?', [
+            option('Không, hai góc nhọn phải cộng lại 90°.', 'No, the acute angles must total 90°.', '50° + 50° = 100°. Thêm góc vuông thì tổng là 190°, không thành tam giác.', '50° + 50° = 100°. With the right angle the total is 190°, so there is no triangle.', true),
+            option('Được, vì 50° là góc nhọn.', 'Yes, because 50° is acute.', 'Mỗi góc nhọn là chưa đủ. Hai góc còn phải cộng lại đúng 90°.', 'Each being acute is not enough. Together they must make exactly 90°.'),
+            option('Được, nếu miếng bìa đủ to.', 'Yes, if the card is big enough.', 'Phóng to miếng bìa không làm đổi số đo góc.', 'Making the card bigger does not change any angle.'),
+            option('Không, vì hai góc nhọn không được bằng nhau.', 'No, the acute angles cannot be equal.', 'Hai góc nhọn bằng nhau vẫn được, khi đó mỗi góc là 45°. Lỗi ở chỗ tổng là 100°.', 'Equal acute angles are fine: each is then 45°. The problem is the total of 100°.')
+          ], 'Trong tam giác vuông, ∠B + ∠C = 90°. Với 50° + 50° = 100° thì không có tam giác vuông nào như vậy.', 'In a right triangle ∠B + ∠C = 90°. Since 50° + 50° = 100°, no such right triangle exists.')
         ],
         mission: q('Đo chiều cao và bóng của hai vật dựng đứng ngoài sân cùng một lúc, rồi so hai tam giác vuông tạo thành.', 'Measure the height and the shadow of two upright objects outside at the same moment, then compare the two right triangles.')
       },
