@@ -26,7 +26,10 @@ for (const [name, what] of FLOWS) {
   const ok = r.status === 0;
   if (!ok) failed++;
   console.log((ok ? 'ĐẠT  ' : 'LỖI  ') + name + ' (' + Math.round((Date.now() - t0) / 1000) + ' s) · ' + what);
-  if (!ok) console.log(((r.stdout || '') + (r.stderr || '') + (r.error ? String(r.error) : '')).split('\n').slice(-25).join('\n'));
+  if (!ok) {
+    const lines = ((r.stdout || '') + (r.stderr || '') + (r.error ? String(r.error) : '')).split('\n').filter((l) => !/^\s+at /.test(l));
+    console.log(lines.length > 80 ? lines.slice(0, 40).concat(['…'], lines.slice(-40)).join('\n') : lines.join('\n'));
+  }
 }
 console.log(failed ? failed + ' luồng lỗi' : 'Mọi luồng trọng yếu đạt');
 process.exit(failed ? 1 : 0);

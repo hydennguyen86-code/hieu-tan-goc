@@ -95,6 +95,9 @@ async function partA(browser) {
     assert.notEqual(kind, 'where', 'no start check again on the second device');
     for (const p of [phone, desk]) assert.deepEqual(p.errors, []);
     console.log('resilience A: reload mid-set, offline then back online, second device sees the same evidence: OK');
+  } catch (e) {
+    e.message += '\n--- serve-learning.py stderr (last 3000 chars) ---\n' + log.slice(-3000);
+    throw e;
   } finally {
     for (const c of contexts) await c.close().catch(() => {});
     server.kill();

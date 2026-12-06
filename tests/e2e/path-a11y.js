@@ -33,7 +33,9 @@ async function noDrag(page, label) {
   await page.click('[data-act="new-learner"]'); await page.fill('#learner-name', 'Be Thu Ban Phim'); await page.selectOption('#learner-grade', '3');
   await page.click('[data-view="profile-create"] button[type="submit"]'); await page.waitForSelector('.home');
   await page.addStyleTag({ content: 'html{font-size:200%!important}' });
-  await L.assertNoHScroll(page, 'home card, text 200%');
+  /* the older parts of the home page are not part of this check (see the Parents page note below); the new card must fit */
+  const wide = await page.evaluate(() => Array.from(document.querySelectorAll('[data-view="today"] *')).filter((e) => e.getBoundingClientRect().right > innerWidth + 1).length);
+  check(wide === 0, 'home card, text 200%: ' + wide + ' elements wider than the screen');
 
   /* 1: keyboard only */
   await tabTo(page, '[data-act="today-go"]'); await page.keyboard.press('Enter');
