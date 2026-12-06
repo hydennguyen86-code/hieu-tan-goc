@@ -320,3 +320,45 @@ test('two children on one device: start check, evidence and re-checks stay in th
   assert.equal(Object.keys(env.T.evidence(env.p7)).length, 0);
   assert.equal(Object.keys(env.T.evidence(env.p3)).length, 6);
 });
+
+/* ---------- parent report and exam -> practice (lộ trình PR B) ---------- */
+test('parent report: can do alone, repeating mistakes, last re-check, next step; little data says "check more"', () => {
+  const { KL, T, p3, p7 } = setup();
+  let r = T.report(p3);
+  assert.equal(r.course, 'toan3'); assert.equal(r.solid.length, 0); assert.equal(r.repeating.length, 0); assert.equal(r.lastReview, null);
+  assert.ok(r.seen < 2, 'a new profile has too little data');
+  assert.equal(r.next.kind, 'start');
+  const s = T.skill('n5-round');
+  ['p-round-sort', 'p-whatif', 'a-crowd'].forEach((q) => T.addEvidence(p3, 'n5-round', { r: 'solo', q, lesson: s.lesson, src: 'skill', at: day(-5) }));
+  wrong(KL, p3, 'm3-ops-100000', 'p-add-error'); wrong(KL, p3, 'm3-ops-100000', 'p-add');
+  T.noteAnswer(p3, 'm3-ops-100000', 'p-add', { first: false, tries: 1, done: false });
+  T.addEvidence(p3, 'o5-sub', { r: 're-miss', q: 'a-check', lesson: 'm3-ops-100000', src: 'mix', at: day(-1) });
+  r = T.report(p3);
+  assert.deepEqual(Array.from(r.solid, (x) => x.skill), ['n5-round']);
+  assert.equal(r.repeating[0].skill, 'o5-add'); assert.equal(r.repeating[0].open, 2);
+  assert.equal(r.lastReview.skill, 'o5-sub'); assert.equal(r.lastReview.ok, false); assert.equal(r.lastReview.kind, 'mix');
+  assert.equal(r.next.kind, 'drill'); assert.equal(r.next.skill, 'o5-add');
+  /* the other child is untouched */
+  const r7 = T.report(p7);
+  assert.equal(r7.course, 'toan7'); assert.equal(r7.solid.length + r7.repeating.length, 0); assert.equal(r7.lastReview, null);
+});
+
+test('an old grade-7 profile (lessons done, mistakes, no evidence): progress kept, skills only from the mistake log', () => {
+  const { KL, T, p7 } = setup();
+  const id = 'm7-polynomial';
+  KL.mastery.start(p7, id);
+  KL.STEPS.forEach((s) => KL.mastery.stepDone(p7, id, s));
+  const before = JSON.stringify(p7.lessons[id]);
+  wrong(KL, p7, id, 'p-value'); wrong(KL, p7, id, 'p-value');
+  const r = T.report(p7);
+  assert.equal(JSON.stringify(p7.lessons[id]), before, 'lesson progress untouched');
+  assert.equal(r.solid.length, 0, 'finished lessons alone prove no skill');
+  assert.equal(r.repeating[0].skill, 'poly-value');
+});
+
+test('exam result: tagged questions name their lesson for "Xem lại bài"; untagged ones have none', () => {
+  const { KL } = setup();
+  const items = KL.mockExams.items(KL.mockExams.get('toan7-t2'));
+  assert.equal(items.find((it) => it.key === 'm7-value').review, 'm7-polynomial');
+  assert.equal(items.find((it) => it.key === 'm7-mono-div').review, null);
+});

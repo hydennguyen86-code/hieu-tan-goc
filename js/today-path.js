@@ -223,6 +223,52 @@
     check();
   }
 
+  /* ---------- parent page: the learning-path report of each child ---------- */
+  /** Make `p` the active learner and open `href` (a practice set from the parents' report). */
+  function openFor(p, href) {
+    return function (e) {
+      if (e) e.preventDefault();
+      KL.store.state.settings.activeProfile = p.id; save();
+      go(href);
+    };
+  }
+  V.pathReport = function (p) {
+    var r = T.report(p);
+    if (!r) return null;
+    var names = function (list) { return list.map(function (x) { return cap(x.name).vi; }).join('; '); };
+    var namesEn = function (list) { return list.map(function (x) { return cap(x.name).en; }).join('; '); };
+    var rows = [];
+    rows.push(h('li', { 'data-report': 'solid' }, [bi(B('Tự làm được', 'Can do on their own'), 'strong'), h('span', { text: ': ' }),
+      r.solid.length ? bi(B(names(r.solid), namesEn(r.solid)), 'span') : bi(B('chưa có kỹ năng nào đủ bằng chứng', 'no skill with enough evidence yet'), 'span', 'muted')]));
+    if (r.hinted.length) rows.push(h('li', { 'data-report': 'hint' }, [bi(B('Đúng sau gợi ý', 'Right after a hint'), 'strong'), h('span', { text: ': ' }), bi(B(names(r.hinted), namesEn(r.hinted)), 'span')]));
+    rows.push(h('li', { 'data-report': 'repeating' }, [bi(B('Lỗi còn lặp', 'Mistakes that repeat'), 'strong'), h('span', { text: ': ' }),
+      r.repeating.length ? h('ul.today-skills', null, r.repeating.map(function (x) {
+        return h('li', { 'data-skill': x.skill }, [bi(cap(x.name), 'span'), h('span', { text: ' · ' }), bi(B('sai ' + x.wrong + ' lần', 'wrong ' + x.wrong + ' times'), 'span'), h('span', { text: ' · ' }),
+          h('a', { href: '#/today/skill/' + x.skill, 'data-act': 'report-practise', 'data-skill': x.skill, onclick: openFor(p, '#/today/skill/' + x.skill) }, bi(B('Mở lượt luyện', 'Open a practice set'), 'span'))]);
+      })) : bi(B('không có', 'none'), 'span', 'muted')]));
+    var lr = r.lastReview;
+    rows.push(h('li', { 'data-report': 'last-review' }, [bi(B('Lần ôn gần nhất', 'Last re-check'), 'strong'), h('span', { text: ': ' }),
+      lr ? bi(B(fmt(lr.at) + ' · ' + cap(lr.name).vi + ' · ' + (lr.ok ? 'đúng' : 'còn sai'), fmt(lr.at) + ' · ' + cap(lr.name).en + ' · ' + (lr.ok ? 'right' : 'still wrong')), 'span')
+        : bi(B('chưa ôn lần nào', 'no re-check yet'), 'span', 'muted')]));
+    if (r.unknown || r.seen < 2) rows.push(h('li', { 'data-report': 'unknown' }, bi(r.seen < 2 ? B('Còn ít dữ liệu: cần kiểm tra thêm trước khi kết luận.', 'Little data yet: needs more checking before drawing conclusions.')
+      : B(r.unknown + ' kỹ năng mới có 1 câu: cần kiểm tra thêm.', r.unknown + ' skills have only 1 answer: need more checking.'), 'span', 'muted')));
+    return h('div.today-report', { 'data-path-report': p.id, 'data-course': r.course }, [
+      bi(B('Lộ trình ' + r.label.vi, r.label.en + ' learning path'), 'h3'),
+      h('ul.today-report-rows', null, rows),
+      h('div.today-next', { 'data-report': 'next', 'data-kind': r.next.kind }, [bi(B('Việc nên làm tiếp', 'What to do next'), 'strong'), bi(r.next.reason, 'p'),
+        h('a.btn.btn-primary', { href: r.next.href, 'data-act': 'report-go', onclick: openFor(p, r.next.href) }, [ui.icon('play', 16), bi(B('Mở cho ' + p.name, 'Open for ' + p.name), 'span')])])
+    ]);
+  };
+  var showParent = V.parent;
+  V.parent = function (main) {
+    showParent.apply(V, arguments);
+    Array.prototype.slice.call(main.querySelectorAll('.parent-profile[data-profile]')).forEach(function (box) {
+      var p = KL.store.profile ? KL.store.profile(box.getAttribute('data-profile')) : null;
+      var el = p ? V.pathReport(p) : null;
+      if (el) { var old = box.querySelector('[data-today-parent]'); if (old) box.insertBefore(el, old); else box.appendChild(el); }
+    });
+  };
+
   /* ---------- routes and the home card link ---------- */
   V.todayRoute = function (main, a, b) {
     if (a === 'variant') return V.todayVariant(main);

@@ -480,6 +480,41 @@
     });
     return { skills: list.filter(function (r) { return r.wrong; }).sort(function (a, b) { return b.wrong - a.wrong || b.total - a.total; }), untagged: untagged };
   };
+  /** Parent report for one child (one course): what the evidence says, and what to do next.
+   *  { course, label, solid:[{skill,name}], repeating:[{skill,name,wrong,open,status}], hinted:[…], unknown, lastReview, next: pick(), counts } */
+  today.report = function (profile, at) {
+    var course = courseOf(profile);
+    if (!course) return null;
+    var t = at ? new Date(at) : now(), ev = evidenceOf(profile);
+    var skills = SKILLS.filter(function (s) { return s.course === course; });
+    var solid = [], hinted = [], unknown = 0, repeating = [], seenAny = 0;
+    var stuck = {};
+    today.stuckSkills(profile).forEach(function (r) { stuck[r.skill] = r; });
+    skills.forEach(function (s) {
+      var st = skillStatus(profile, s.id), r = stuck[s.id];
+      if (st.n) seenAny++;
+      if (st.status === 'solid') solid.push({ skill: s.id, name: s.name, recheck: st.recheck });
+      else if (st.status === 'hint') hinted.push({ skill: s.id, name: s.name });
+      else if (st.status === 'unknown' && st.n) unknown++;
+      var misses = st.miss + (st.legacy ? 0 : (r ? r.wrong : 0));
+      if (st.status === 'needs' && (misses >= 2 || (r && r.open))) repeating.push({ skill: s.id, name: s.name, wrong: r ? r.wrong : st.miss, open: r ? r.open : 0, lesson: s.lesson });
+    });
+    repeating.sort(function (a, b) { return b.wrong - a.wrong; });
+    /* the last re-check: a "hỏi lại" question, a mixed re-check, or a review card of the course */
+    var last = null;
+    Object.keys(ev).forEach(function (sid) {
+      if (!BY_ID[sid] || BY_ID[sid].course !== course) return;
+      ev[sid].forEach(function (e) { if (RECHECK[e.r] && (!last || e.at > last.at)) last = { at: e.at, kind: e.src === 'mix' ? 'mix' : 'variant', skill: sid, name: BY_ID[sid].name, ok: e.r === 're-ok' }; });
+    });
+    (profile.log || []).forEach(function (e) {
+      if (!e || e.type !== 'review' || !e.card) return;
+      var lid = String(e.card).split(':')[0], at2 = e.at || e.t;
+      if (!inCourse(lid, course) || !at2) return;
+      if (!last || at2 > last.at) last = { at: at2, kind: 'card', skill: null, name: title(lid), ok: e.rating !== 'again' };
+    });
+    return { course: course, label: LABEL[course], solid: solid, hinted: hinted, repeating: repeating.slice(0, 5), unknown: unknown, seen: seenAny, total: skills.length,
+      lastReview: last, next: today.pick(profile, t) };
+  };
   if (KL.mockExams && KL.mockExams.submit && !KL.mockExams.submit.klToday) {
     var submitExam = KL.mockExams.submit;
     KL.mockExams.submit = function (profile, exam, at) {

@@ -77,12 +77,18 @@
           var l = KL.lessons && KL.lessons[it.lesson], s = l && l.steps;
           var q = s ? [].concat(s.practice.questions, s.apply.questions).filter(function (x) { return x.id === it.ref; })[0] : null;
           out.push({ key: it.lesson + '/' + it.ref, lesson: it.lesson, question: q || null, group: gi, ref: it.ref, review: it.lesson });
-        } else out.push({ key: it && it.id, lesson: null, question: it, group: gi, review: (it && it.review) || null });
+        } else out.push({ key: it && it.id, lesson: null, question: it, group: gi, review: (it && it.review) || skillLesson(exam, it) });
       });
     });
     return out;
   }
 
+  /** The lesson of the skill an own question is tagged with (js/skill-map.js), for "Xem lại bài"; null if untagged or not available. */
+  function skillLesson(exam, it) {
+    var tag = it && KL.skillMap && KL.skillMap.tags['exam:' + exam.id] && KL.skillMap.tags['exam:' + exam.id][it.id];
+    var s = tag && KL.today && KL.today.skill ? KL.today.skill(tag) : null;
+    return s && KL.nodes && KL.nodes[s.lesson] ? s.lesson : null;
+  }
   function register(exam) {
     exams[exam.id] = exam;
     var course = KL.courses ? KL.courses.get(exam.course) : null;
@@ -622,6 +628,17 @@
         if (g.wrong.length) result.appendChild(h('p', null, [bi(B('Các câu sai đã vào mục ', 'Wrong answers were added to '), 'span'),
           h('a', { href: '#/mistakes/' + exam.course, 'data-act': 'mock-mistakes' }, text('Lỗi hay sai', 'My mistakes', 'span')), text('. Con luyện lại ở đó nhé.', '. Practise them there.', 'span')]));
       }
+        if (KL.today && KL.today.examSkills && g.wrong.length) {
+          var es = KL.today.examSkills(exam, g), top = es.skills[0];
+          var box = h('div.mock-skill', { 'data-role': 'mock-top-skill', 'data-skill': top ? top.skill : null });
+          if (top) {
+            var nm = { vi: top.name.vi.charAt(0).toUpperCase() + top.name.vi.slice(1), en: top.name.en.charAt(0).toUpperCase() + top.name.en.slice(1) };
+            box.appendChild(text('Phần con sai nhiều nhất', 'The part you missed most', 'strong'));
+            box.appendChild(bi(B(nm.vi + ': sai ' + top.wrong + '/' + top.total + ' câu.', nm.en + ': ' + top.wrong + ' of ' + top.total + ' wrong.'), 'p'));
+            box.appendChild(h('a.btn.btn-primary', { href: '#/today/skill/' + top.skill, 'data-act': 'mock-practise-skill' }, [ui.icon('play', 18), text('Luyện phần này', 'Practise this part', 'span')]));
+          } else box.appendChild(text('Các câu sai thuộc phần chưa có bài luyện riêng. Con xem lời giải từng câu và mục Lỗi hay sai nhé.', 'The wrong answers are on parts without their own practice yet. Read each solution and My mistakes.', 'p'));
+          result.appendChild(box);
+        }
       result.appendChild(h('div.row', null, [
         h('a.btn.btn-primary', { href: '#/mock/' + exam.id, 'data-act': 'mock-again', onclick: function (e) { if ((root.location.hash || '') === '#/mock/' + exam.id) { e.preventDefault(); rerender(); } } }, text('Về trang đề', 'Back to the test page', 'span')),
         h('a.btn', { href: '#/subject/' + exam.course }, text('Về môn học', 'Back to the subject', 'span'))

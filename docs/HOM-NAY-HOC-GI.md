@@ -34,8 +34,11 @@ Mỗi câu đã gắn kỹ năng, ở bất cứ đâu (bài học, luyện lạ
 - `#/today/skill/<mã>`: 3 câu cùng kỹ năng, câu chưa làm bao giờ trước. Câu của bài được theo dõi như ở bài (sai thì khoá, đọc lời giải, vào “Lỗi hay sai”); câu bộ luyện Toán 7 chỉ ghi bằng chứng. Xong thì hẹn hỏi lại 1 câu **khác** sau 3 ngày (dùng chung danh sách `followups`).
 - `#/today/mix`: ôn trộn, mỗi kỹ năng 1 câu mới, ghi `re-ok`/`re-miss`.
 
+## Sau khi nộp đề thi thử
+Kết quả hiện **phần con sai nhiều nhất** (kỹ năng có nhiều câu sai nhất trong các câu đã gắn kỹ năng) và nút **“Luyện phần này”** (`#/today/skill/<mã>`). Câu riêng của đề đã gắn kỹ năng có thêm link “Xem lại bài” tới bài của kỹ năng đó (bài chưa mở thì ghi bài nào mở nó). Câu chưa gắn kỹ năng vẫn vào “Lỗi hay sai” như cũ; nếu mọi câu sai đều chưa gắn, kết quả nói rõ phần đó chưa có bài luyện riêng.
+
 ## Trang phụ huynh
-Mỗi hồ sơ lớp 3 và lớp 7 có mục “Toán 3/Toán 7: kỹ năng bé từng vướng”. Mỗi dòng ghi số lần sai và trạng thái: còn bao nhiêu lỗi chưa sửa, đã sửa, ngày hẹn hỏi lại câu khác, hoặc kết quả lần hỏi lại (đúng ngay hay còn sai).
+Mỗi hồ sơ lớp 3 và lớp 7 có mục **“Lộ trình Toán 3/Toán 7”** (`KL.today.report`): kỹ năng tự làm được, đúng sau gợi ý, lỗi còn lặp (mỗi dòng có nút “Mở lượt luyện”, bấm là chuyển sang đúng hồ sơ bé đó và mở lượt luyện), lần ôn gần nhất (hỏi lại, ôn trộn hoặc thẻ ôn), ghi chú “cần kiểm tra thêm” khi còn ít dữ liệu, và việc nên làm tiếp (đúng thẻ “Hôm nay học gì?” của bé, có nút mở). Bên dưới vẫn có mục “Toán 3/Toán 7: kỹ năng bé từng vướng”. Mỗi dòng ghi số lần sai và trạng thái: còn bao nhiêu lỗi chưa sửa, đã sửa, ngày hẹn hỏi lại câu khác, hoặc kết quả lần hỏi lại (đúng ngay hay còn sai).
 
 ## Chưa làm
 - Chỉ chạy cho Toán 3 và Toán 7. Lớp và môn khác cần bảng kỹ năng riêng (hoãn theo yêu cầu).
