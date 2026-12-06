@@ -3,9 +3,10 @@
 App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 1 đến lớp 9 (lớp 1 mới có 2 bài mẫu), theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
 
 Đọc theo thứ tự này trước khi viết một dòng nào:
-1. `docs/SPEC.md` §3 (cấu trúc bài), §8 (quy ước nội dung), §21 (**hình trước, chữ sau**: bắt buộc).
-2. **Bài mẫu lớp 3:** `lessons/m3-mul-div/lesson.js` + `tests/m3-mul-div.test.js`.
-3. Bài cùng môn, cùng lớp đã chuyển sang kiểu hình (mọi bài trong `lessons/` hiện đều đã chuyển).
+1. Mục **Cấu trúc của app** ngay dưới đây: 7 bước gốc và 4 cách bổ sung.
+2. `docs/SPEC.md` §3 (schema bài), §8 (quy ước nội dung), §21 (**hình trước, chữ sau**: bắt buộc).
+3. **Bài mẫu lớp 3:** `lessons/m3-mul-div/lesson.js` + `tests/m3-mul-div.test.js`.
+4. Bài cùng môn, cùng lớp đã chuyển sang kiểu hình (mọi bài trong `lessons/` hiện đều đã chuyển).
 
 Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`) thì đọc thêm `docs/THI-THU-HK2.md` và `docs/SPEC.md` §22.
 
@@ -15,6 +16,71 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 - **Song ngữ là thế mạnh.** Mọi chữ đều có `{ vi, en }`. Bé tự chọn VI, VI+EN hoặc EN. Tiếng Việt viết trước, như bố mẹ nói với con. Tiếng Anh là bản dịch tự nhiên (A2 cho lớp 3, B1 cho lớp 7). Không để dấu tiếng Việt trong `en`.
 - **Chính xác là ràng buộc số 1.** Số đếm trong hình phải khớp với chữ. Góc ghi 50° thì phải vẽ đúng 50°. Không bịa số liệu, không bịa link video.
 - **Thưởng nhanh, phản hồi nhanh.** Mỗi câu đúng và mỗi bước xong đều được +1 Huy chương Vàng (`js/quick-gold.js`). Vì vậy câu hỏi nên ngắn, mỗi câu một ý.
+
+## Cấu trúc của app: 7 bước gốc + 4 cách bổ sung
+
+**7 bước gốc là xương sống và bắt buộc với mọi bài.** Bốn cách bổ sung là các lớp gắn thêm vào những bước đó. Tuỳ bài và chủ đề, bài có thể dùng một vài cách, dùng cả bốn, hoặc không dùng cách nào. Cách bổ sung không được thay một bước gốc và không được làm bài vượt giới hạn chữ.
+
+### 7 bước gốc (schema ở `docs/SPEC.md` §3; `KL.validate.lesson` kiểm)
+
+| # | Khoá | Tên trong app | Bé làm gì | Ràng buộc chính |
+|---|---|---|---|---|
+| 1 | `hook` | Đoán thử | Gặp một tình huống và đoán trước khi được dạy | 2–4 lựa chọn, có `reveal` |
+| 2 | `explore` | Khám phá | Thao tác trên widget để tự thấy quy luật | 2–5 nhiệm vụ; nhiệm vụ `auto` do widget tự tích; widget tự viết, chạy offline |
+| 3 | `why` | Vì sao? | Mở từng mắt xích lập luận, trả lời câu kiểm | 3–14 khối, có ≥ 1 `chain` và ≥ 1 `check` |
+| 4 | `summary` | Sơ đồ | Xem sơ đồ hình: ý giữa và 3–5 ô | 3–6 `keyPoints`; `links` giải thích từng bài tiền đề |
+| 5 | `practice` | Luyện tập | Làm 4–8 câu, mỗi câu một ý | ≥ 1 `find-error`, ≥ 1 `what-if`, ≤ 2 `compute` |
+| 6 | `apply` | Thực tế | Dùng ý vừa học vào tình huống thật | 2–5 câu |
+| 7 | `review` | Ghi nhớ | Lật thẻ, tự chấm, app hẹn ngày ôn (FSRS) | 5–10 thẻ |
+
+### 4 cách bổ sung
+
+| Cách | Gắn vào | Dùng khi | Không dùng khi | Trạng thái |
+|---|---|---|---|---|
+| **A. Câu hỏi sinh theo tham số** (`KL.gen`) | Bước 5, bước 6, luyện kỹ năng và ôn lại trong "Hôm nay học gì?" | Kỹ năng có quy trình lặp được với số khác: thứ tự tính, chia, phân số, đổi đơn vị, công thức `v = s : t`, khối lượng mol… | Câu `find-error`, `what-if`, `connect` (người soạn tự viết); hình không vẽ đúng được theo tham số | Chưa có trong mã. Làm thử trước với kỹ năng thứ tự tính trong biểu thức (Toán 3) |
+| **B. Yêu cầu cần đạt** (Chương trình GDPT 2018), trường `yccd` | Mỗi kỹ năng trong `SKILLS` (`js/today.js`) và `js/skill-map.js`, không gắn vào bước | Mọi kỹ năng mới hoặc kỹ năng đang sửa. Làm Toán 3 và Toán 7 trước | Không có ngoại lệ, nhưng đừng gắn mã khi chưa đọc được văn bản gốc | Chưa có trong mã. Công cụ sinh bảng phủ sẽ báo yêu cầu nào chưa có kỹ năng |
+| **C. Mô phỏng PhET** (trường `explore.phet`, đã có) | Bước 2, luôn đứng sau widget tự viết | Có đúng một mô phỏng dạy đúng ý chính của bài (Vật lý, Hoá, một số bài Toán như phân số, diện tích) | Mô phỏng chỉ "na ná", hoặc chỉ để trang trí | Hiện nạp iframe từ phet.colorado.edu khi bé bấm. Bản lưu trong máy chưa làm |
+| **D. Illustrative Mathematics K–5** | Bước 1, 2, 3 và 6 của Toán lớp 1–5, ở khâu soạn | Cần tình huống hay hoặc cách vẽ mô hình (thanh, lưới, trục số) để bé thấy ý | Chép chữ, chép hình, chép bài tập | Nguồn ý tưởng, không phải dữ liệu. Chưa có trang "Nguồn tham khảo" |
+
+**A. Câu hỏi sinh theo tham số.**
+- Một mẫu sinh ra nhiều câu cùng kỹ năng với số khác nhau. Mỗi câu sinh có mã `<mẫu>#<seed>`: cùng seed luôn ra cùng một câu. Vì vậy nhật ký lỗi, lịch ôn và bằng chứng kỹ năng vẫn chạy như câu viết tay.
+- Mỗi mẫu tự ràng buộc tham số trong phạm vi của lớp và trong SGK. Ví dụ lớp 3: số ≤ 100 000, phép chia luôn hết khi đề nói "chia đều".
+- Nếu câu có hình, hình phải vẽ theo đúng tham số và test phải đếm được.
+- `commonErrors` sinh từ đúng lỗi điển hình của kỹ năng (ví dụ cộng trước nhân sau), không lấy số ngẫu nhiên.
+- Test chạy mẫu với nhiều seed (ít nhất 200) và kiểm: đáp số đúng theo một cách tính độc lập, không có hai lựa chọn trùng nhau, tiếng Việt và tiếng Anh đủ, chữ trong giới hạn.
+- Câu viết tay vẫn giữ. Câu sinh dùng để luyện thêm và ôn lại, không thay câu đã kiểm định (xem lỗi 6 bên dưới).
+
+**B. Yêu cầu cần đạt.**
+- Mỗi kỹ năng có trường `yccd`: mã và câu yêu cầu chép đúng từ văn bản Chương trình GDPT 2018 của môn đó. Không tự đặt mã. Không diễn đạt lại câu yêu cầu.
+- Một kỹ năng có thể phủ nhiều yêu cầu. Một yêu cầu có thể cần nhiều kỹ năng.
+- Sau khi gắn mã, chạy `node tools/skill-coverage.js --write`: bảng phủ phải liệt kê được những yêu cầu chưa có kỹ năng nào.
+- Chỗ không chắc yêu cầu nào thì ghi vào báo cáo cuối để người khác xem lại, không đoán.
+
+**C. Mô phỏng PhET.**
+- PhET luôn là phần phụ. Bài vẫn phải học trọn vẹn được bằng widget tự viết khi không có mạng hoặc không có mô phỏng. Nhiệm vụ `auto` không bao giờ dựa vào PhET.
+- Giấy phép: phiên rà ngày 06/12/2026 đọc thấy CC BY-NC 4.0 trong tệp tải về, khác chữ "CC BY 4.0" đang ghi trong app (`phetCredit`, trang Giới thiệu). Vì vậy:
+  - App chỉ dùng trong nhà, không thu tiền.
+  - Ghi công đúng giấy phép ghi trong chính tệp mô phỏng.
+- **Không đưa tệp PhET vào repo công khai.** Bản tải về để ở một thư mục riêng trên MacBook. Bài chỉ hiện mô phỏng khi máy có tệp.
+- Chỉ đặt `locale: 'vi'` khi đã mở mô phỏng và thấy có bản tiếng Việt. Không phải mô phỏng nào cũng có bản dịch.
+- `task` nói rõ bé thao tác gì và nhìn gì, theo thứ tự: dự đoán → thao tác → giải thích.
+
+**D. Illustrative Mathematics K–5.**
+- Đọc để lấy ý tình huống và cách vẽ mô hình, rồi viết lại từ đầu theo SGK Kết nối tri thức, với số liệu và bối cảnh Việt Nam.
+- Không chép chữ, hình hay bài tập vào app.
+- Bài nào lấy ý từ đây thì ghi nguồn (tên bài hoặc đơn vị của họ) vào spec của bài. App chưa có trang "Nguồn tham khảo"; khi có thì nguồn được đưa lên trang đó.
+
+### Chọn cách theo chủ đề
+
+| Loại bài | 7 bước | A. Câu sinh | B. YCCĐ | C. PhET | D. IM K–5 |
+|---|---|---|---|---|---|
+| Toán tính toán, quy tắc (thứ tự tính, chia, phân số, đa thức) | ✔ | thường có | ✔ | hiếm | lớp 1–5 |
+| Toán hình học, đo lường | ✔ | khi hình vẽ đúng được theo tham số | ✔ | hiếm | lớp 1–5 |
+| Vật lý, Hoá (KHTN) | ✔ | khi có công thức tính | ✔ | khi có mô phỏng khớp | không |
+| Sinh học, Khoa học tiểu học | ✔ | hiếm | ✔ | hiếm | không |
+| Lớp 1–2 (`docs/LOP1-LOP2.md`) | ✔ theo luật riêng | chỉ `mcq` 2 đáp án có hình | ✔ | không | ✔ |
+
+Spec của mỗi bài (`docs/spec-lop*/<id>.md` hoặc tài liệu đợt) phải ghi bài dùng cách nào, không dùng cách nào và vì sao. Ví dụ: "Không dùng câu sinh: hình tam giác phải vẽ tay để góc đúng."
 
 ## Cách viết một bài theo kiểu hình
 
