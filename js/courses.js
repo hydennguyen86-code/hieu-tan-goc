@@ -76,7 +76,9 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 8', en: 'Grade 8 maths' },
       chapters: [
         { title: { vi: 'Chương I · Đa thức', en: 'Chapter I · Polynomials' }, ids: ['m8-polynomials', 'm8-poly-ops'] },
-        { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities', 'm8-cubes'] },
+        { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities', 'm8-cubes', 'm8-factoring'] },
+        { title: { vi: 'Chương VI · Phân thức đại số', en: 'Chapter VI · Algebraic fractions' }, ids: ['m8-fractions-alg', 'm8-fractions-alg-ops'] },
+        { title: { vi: 'Chương VII · Phương trình bậc nhất và hàm số bậc nhất', en: 'Chapter VII · Linear equations and linear functions' }, ids: ['m8-linear-eq', 'm8-word-problems', 'm8-functions-graphs', 'm8-linear-function', 'm8-slope'] },
         { title: { vi: 'Chương IX · Tam giác đồng dạng', en: 'Chapter IX · Similar triangles' }, ids: ['m8-pythagoras'] }
       ] },
     { id: 'vatly8', grade: 8, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
@@ -110,6 +112,34 @@
       chapters: [
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers'] }
+      ] },
+    { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
+      title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 6', en: 'Grade 6 maths' },
+      chapters: [
+        { title: { vi: 'Chương I · Tập hợp các số tự nhiên', en: 'Chapter I · Natural numbers' }, ids: ['m6-powers'] },
+        { title: { vi: 'Chương II · Tính chia hết trong tập hợp các số tự nhiên', en: 'Chapter II · Divisibility' }, ids: ['m6-divisibility', 'm6-primes', 'm6-gcd-lcm'] },
+        { title: { vi: 'Chương III · Số nguyên', en: 'Chapter III · Integers' }, ids: ['m6-integers'] },
+        { title: { vi: 'Chương V · Tính đối xứng của hình phẳng trong tự nhiên', en: 'Chapter V · Symmetry in nature' }, ids: ['m6-symmetry'] },
+        { title: { vi: 'Chương VI · Phân số', en: 'Chapter VI · Fractions' }, ids: ['m6-fractions'] },
+        { title: { vi: 'Chương VII · Số thập phân', en: 'Chapter VII · Decimals' }, ids: ['m6-percent'] }
+      ] },
+    { id: 'vatly6', grade: 6, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
+      title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 6', en: 'Grade 6 physics' },
+      chapters: [
+        { title: { vi: 'Chương I · Các phép đo', en: 'Chapter I · Measurement' }, ids: ['p6-measuring'] },
+        { title: { vi: 'Chương VIII · Lực trong đời sống', en: 'Chapter VIII · Forces in everyday life' }, ids: ['p6-spring'] },
+        { title: { vi: 'Chương X · Trái Đất và bầu trời', en: 'Chapter X · The Earth and the sky' }, ids: ['p6-moon'] }
+      ] },
+    { id: 'hoahoc6', grade: 6, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
+      title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 6', en: 'Grade 6 chemistry' },
+      chapters: [
+        { title: { vi: 'Chương II · Chất quanh ta', en: 'Chapter II · Substances around us' }, ids: ['c6-states', 'c6-oxygen-air'] }
+      ] },
+    { id: 'sinhhoc6', grade: 6, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
+      title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 6', en: 'Grade 6 biology' },
+      chapters: [
+        { title: { vi: 'Chương V · Tế bào', en: 'Chapter V · Cells' }, ids: ['b6-cells', 'b6-cell-division'] },
+        { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification'] }
       ] },
     { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },
@@ -215,7 +245,8 @@
     if (!p) return;
     var r = (root.location.hash || '').replace(/^#\/?/, '').split('/');
     var current = r[0] === 'subject' || r[0] === 'review' || r[0] === 'mistakes' ? r[1] : r[0] === 'lesson' && r[1] && C.ofLesson(r[1]) ? C.ofLesson(r[1]).id
-      : r[0] === 'semester-review' ? (C.forGrade(p.grade).filter(function (c) { return c.exam != null && c.exam === (r[1] || ''); })[0] || {}).id
+      : r[0] === 'semester-review' ? (KL.semesterExams && KL.semesterExams[r[1]] && KL.semesterExams[r[1]].drill ? KL.semesterExams[r[1]].course
+        : (C.forGrade(p.grade).filter(function (c) { return c.exam != null && c.exam === (r[1] || ''); })[0] || {}).id)
       : r[0] === 'mock' && KL.mockExams && KL.mockExams.get(r[1]) ? KL.mockExams.get(r[1]).course : null;
     C.forGrade(p.grade).forEach(function (c) {
       var on = c.id === current;
@@ -242,6 +273,14 @@
       ])
     ]));
     if (exam) page.appendChild(h('section.card.course-exam', null, [bi(exam.title, 'h2'), examLink(course, exam)]));
+    var drills = (KL.drillSets && KL.drillSets[course.id] || []).map(function (id) { return KL.semesterExams[id]; }).filter(Boolean);
+    if (drills.length) page.appendChild(h('section.card.course-drills', { 'data-role': 'course-drills' }, [
+      text('Luyện kỹ năng', 'Skill practice', 'h2'),
+      text('Mỗi bộ 9 câu: 3 nhận biết, 3 vận dụng, 3 tìm lỗi. Nộp bài để xem lời giải.', 'Each set has 9 questions: 3 recognise, 3 apply, 3 find the error. Submit to see the explanations.', 'p', 'muted small'),
+      h('div.lesson-list', null, drills.map(function (d) {
+        return h('a.btn', { href: '#/semester-review/' + d.id, 'data-act': 'open-drill', 'data-exam': d.id }, [ui.icon('cards', 18), bi(d.title, 'span')]);
+      }))
+    ]));
     C.chapters(course).forEach(function (ch, i) {
       var missing = ch.planned - ch.ids.length;
       page.appendChild(h('section.course-chapter', { 'data-chapter': String(i) }, [

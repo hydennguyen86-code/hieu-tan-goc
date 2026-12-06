@@ -114,7 +114,8 @@
       (s.why.blocks || []).forEach(function (b) { if (b.type === 'check' && b.question.id === qid) hit = { q: b.question, step: 'why' }; });
       (s.practice.questions || []).forEach(function (q) { if (q.id === qid) hit = { q: q, step: 'practice' }; });
       (s.apply.questions || []).forEach(function (q) { if (q.id === qid) hit = { q: q, step: 'apply' }; });
-      (s.review.cards || []).forEach(function (c) { if (c.id === qid) hit = { card: c, step: 'review' }; });
+      // a question wins over a review card with the same id (several lessons reuse an id for both); the card only when no question has it
+      if (!hit) (s.review.cards || []).forEach(function (c) { if (c.id === qid) hit = { card: c, step: 'review' }; });
       return hit;
     },
 

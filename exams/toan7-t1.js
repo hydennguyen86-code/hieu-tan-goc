@@ -60,7 +60,7 @@
           ok('x = 6', 'x = 6'),
           o('x = 8/3', 'x = 8/3', 'Con nhân chéo sai cặp (x · 9 = 4 · 6). Đúng là x · 6 = 4 · 9.', 'Wrong cross pair (x · 9 = 4 · 6). It is x · 6 = 4 · 9.'),
           o('x = 7', 'x = 7', 'Con lấy hiệu bằng nhau (x − 4 = 9 − 6). Tỉ lệ thức là hai **thương** bằng nhau.', 'You set the differences equal. A proportion has equal **quotients**.'),
-          o('x = 13,5', 'x = 13.5', 'Con nhân 9 với 6 rồi chia 4, tức là nhân hai số của cùng một tỉ số. Phải nhân chéo: x · 6 = 4 · 9.', 'You multiplied 9 by 6 and divided by 4, using two numbers of the same ratio. Cross-multiply: x · 6 = 4 · 9.')
+          o('x = 13,5', 'x = 13.5', 'Con nhân 9 với 6 rồi chia 4, tức là nhân hai số của cùng một tỉ số. Phải nhân chéo là x · 6 = 4 · 9.', 'You multiplied 9 by 6 and divided by 4, using two numbers of the same ratio. Cross-multiply: x · 6 = 4 · 9.')
         ], 'x · 6 = 4 · 9 = 36, nên x = 36 : 6 = 6. Thử lại, ta thấy 6/4 = 1,5 = 9/6.', 'x · 6 = 36, so x = 6. Check: 6/4 = 1.5 = 9/6.'),
         q('m7-from-product', 'explain', 'Từ đẳng thức 2 · 15 = 5 · 6, tỉ lệ thức nào đúng?', 'From 2 · 15 = 5 · 6, which proportion is correct?', [
           ok('2/5 = 6/15', '2/5 = 6/15'),

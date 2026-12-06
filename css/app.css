@@ -127,7 +127,8 @@ html[data-lang="en"] .brand-name > .en { display: inline !important; }
 .step-title { display: flex; align-items: baseline; gap: .6rem; margin: .4rem 0 .8rem; } .step-count { color: var(--subj); font-weight: 800; font-size: .9rem; }
 .step-body { display: flex; flex-direction: column; gap: .9rem; } .step-body > p { margin: 0; }
 .lead { font-size: 1.1rem; }
-.step-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.6rem; padding-top: 1rem; border-top: 2px dashed var(--line); }
+.step-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.6rem; padding-top: 1rem; border-top: 2px dashed var(--line); }
+.step-nav > .btn { max-width: 100%; white-space: normal; }   /* text at 200%: the buttons wrap instead of pushing the page sideways */
 .figure { margin: 0; } .figure-box { background: var(--paper); border: 2px solid var(--line); border-radius: var(--radius); padding: .6rem; overflow: hidden; }
 .kl-svg, .figure-box > svg { display: block; width: 100%; height: auto; max-width: 100%; margin: 0 auto; }
 figcaption { color: var(--muted); font-size: .88rem; margin-top: .35rem; text-align: center; }

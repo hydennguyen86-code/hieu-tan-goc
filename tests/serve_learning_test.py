@@ -32,6 +32,10 @@ class AssetPaths(unittest.TestCase):
         self.assertEqual(origin.asset_path(ROOT, "/css/app.css?v=2"), ROOT / "css/app.css")
         self.assertIsNotNone(origin.asset_path(ROOT, "/lessons/p7-magnet/lesson.js"))
         self.assertIsNotNone(origin.asset_path(ROOT, "/exams/toan3-t1.js"))
+        # every script index.html loads must be served in hosted mode (drills/toan7-skills.js was missing once)
+        import re as _re
+        for src in _re.findall(r'<script src="([^"]+)"', (ROOT / "index.html").read_text(encoding="utf-8")):
+            self.assertIsNotNone(origin.asset_path(ROOT, "/" + src), src)
         for path in (
             "/.git/config", "/docs/BRIEF.md", "/gold-relay.py", "/js/", "/package.json",
             "/tests/core.test.js", "/js/../gold-relay.py", "/js/%2e%2e/gold-relay.py",
@@ -120,6 +124,16 @@ class HostedRequests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/.git/config")[0], 404)
         self.assertEqual(self.request("GET", "/docs/")[0], 404)
         self.assertEqual(self.request("PUT", "/index.html")[0], 404)
+
+    def test_error_pages_are_never_cached(self):
+        # a lesson file that is not deployed yet: a cache in front of the server must not keep this 404
+        for method, path in (("GET", "/lessons/chua-co/lesson.js"), ("HEAD", "/lessons/chua-co/lesson.js"),
+                             ("GET", "/.git/config"), ("OPTIONS", "/")):
+            status, headers, _ = self.request(method, path)
+            self.assertGreaterEqual(status, 400, path)
+            self.assertEqual(headers.get("Cache-Control"), "no-store", method + " " + path)
+        status, headers, _ = self.request("GET", "/")
+        self.assertEqual((status, headers["Cache-Control"]), (200, "private, no-store"))
 
     def test_gold_scope_and_exact_same_origin(self):
         data = json.dumps({"id": "p3", "target": 3, "days": {}})

@@ -27,7 +27,7 @@ Mỗi unit xoay quanh một hiện tượng + câu hỏi dẫn dắt — mượn
 - Lưu ý: lực ma sát KHÔNG nằm trong SGK KHTN 7 KNTT (thuộc KHTN 6, chủ đề Lực) và cũng không có trong cuốn tiếng Anh. Vẫn làm, gắn nhãn "nền tảng (KHTN 6)", là nút tiền đề trong đồ thị (lực → ma sát → liên hệ với tốc độ/an toàn giao thông Bài 11).
 
 ## 5. Kế hoạch lớp 4 và lớp 8 (Opus lập 03/12/2026)
-SGK Kết nối tri thức với cuộc sống. Chưa có bản sách trên máy: tên chủ đề/chương theo hiểu biết chung, chỗ ghi **(cần kiểm)** phải đối chiếu sách trước khi soạn. Một "bài app" ≈ 20 phút, có thể gộp vài bài SGK cùng một ý. `[đ1]` = đã giao trong đợt 1 (docs/DOT1-LOP4-LOP8.md).
+SGK Kết nối tri thức với cuộc sống. Lớp 8 đã đối chiếu mục lục bản scan ngày 05/12/2026 (`docs/spec-lop8/coverage.md`); lớp 4 vẫn chưa có bản sách trên máy nên tên chủ đề theo hiểu biết chung và chỗ ghi **(cần kiểm)** phải đối chiếu sách trước khi soạn. Một "bài app" ≈ 20 phút, có thể gộp vài bài SGK cùng một ý. `[đ1]` = đã giao trong đợt 1 (docs/DOT1-LOP4-LOP8.md), `[đ11]` = đã soạn xong trong đợt 11 trên nhánh `dot11-lop8`, **chờ duyệt rồi gộp** — bảng bài–kỹ năng và phạm vi đã kiểm: `docs/spec-lop8/README.md` §6.
 
 ### Toán 4 (`m4-`, môn `math`) · khoảng 22 bài
 - HK1 · Ôn tập và bổ sung: `m4-expressions` Biểu thức chứa chữ · `m4-three-steps` Bài toán giải bằng ba bước tính
@@ -50,16 +50,17 @@ SGK Kết nối tri thức với cuộc sống. Chưa có bản sách trên máy
 - HK2 · Sinh vật và môi trường: `s4-food-chain`
 
 ### Toán 8 (`m8-`) · khoảng 21 bài
-- HK1 · Ch. I Đa thức: `m8-polynomials` Đơn thức, đa thức, thu gọn, bậc `[đ1]` · `m8-poly-ops` Cộng, trừ, nhân, chia đa thức
-- HK1 · Ch. II Hằng đẳng thức: `m8-identities` (a ± b)², a² − b² `[đ1]` · `m8-cubes` Lập phương, tổng/hiệu hai lập phương · `m8-factoring` Phân tích đa thức thành nhân tử
-- HK1 · Ch. III Tứ giác: `m8-quadrilaterals` Tứ giác, hình thang cân · `m8-parallelogram` · `m8-rect-rhombus-square`
-- HK1 · Ch. IV Định lí Thalès: `m8-thales` · `m8-midline` Đường trung bình · `m8-bisector` Tính chất đường phân giác
-- HK1 · Ch. V Dữ liệu và biểu đồ: `m8-data-charts`
-- HK2 · Ch. VI Phân thức đại số: `m8-fractions-alg` · `m8-fractions-alg-ops`
-- HK2 · Ch. VII Phương trình bậc nhất và hàm số bậc nhất: `m8-linear-eq` · `m8-functions` · `m8-linear-function` (hệ số góc)
-- HK2 · Ch. VIII Xác suất của biến cố: `m8-probability`
-- HK2 · Ch. IX Tam giác đồng dạng: `m8-similar` · `m8-pythagoras`
-- HK2 · Ch. X Hình khối: `m8-pyramids` Hình chóp tam giác đều, tứ giác đều
+Đã đối chiếu mục lục bản scan (Kết nối tri thức) ngày 05/12/2026: số bài và số trang in ghi dưới đây là nguyên văn mục lục; chi tiết ở `docs/spec-lop8/coverage.md`.
+- HK1 · Ch. I Đa thức (Bài 1–5, in 5–27): `m8-polynomials` Bài 1–2 `[đ1]` · `m8-poly-ops` Bài 3–5
+- HK1 · Ch. II Hằng đẳng thức đáng nhớ và ứng dụng (Bài 6–9, in 29–47): `m8-identities` Bài 6 `[đ1]` · `m8-cubes` Bài 7–8 · `m8-factoring` Bài 9 `[đ11]`
+- HK1 · Ch. III Tứ giác (Bài 10–14, in 48–74): `m8-quadrilaterals` Bài 10–11 · `m8-parallelogram` Bài 12 · `m8-rect-rhombus-square` Bài 13–14
+- HK1 · Ch. IV Định lí Thalès (Bài 15–17, in 76–89): `m8-thales` Bài 15 · `m8-midline` Bài 16 · `m8-bisector` Bài 17
+- HK1 · Ch. V Dữ liệu và biểu đồ (Bài 18–20, in 90–109): `m8-data-charts`
+- HK2 · Ch. VI Phân thức đại số (Bài 21–24, in 4–25): `m8-fractions-alg` Bài 21–22 `[đ11]` · `m8-fractions-alg-ops` Bài 23–24 `[đ11]`
+- HK2 · Ch. VII Phương trình bậc nhất và hàm số bậc nhất (Bài 25–29, in 27–57): `m8-linear-eq` Bài 25 `[đ11]` · `m8-word-problems` Bài 26 `[đ11, tách khỏi m8-linear-eq]` · `m8-functions-graphs` Bài 27 `[đ11, đổi tên từ m8-functions]` · `m8-linear-function` Bài 28 `[đ11]` · `m8-slope` Bài 29 `[đ11, tách khỏi m8-linear-function]`
+- HK2 · Ch. VIII Mở đầu về tính xác suất của biến cố (Bài 30–32, in 59–76): `m8-probability`
+- HK2 · Ch. IX Tam giác đồng dạng (Bài 33–37, in 78–110): `m8-similar` Bài 33–34 và 36–37 · `m8-pythagoras` Bài 35
+- HK2 · Ch. X Một số hình khối trong thực tiễn (Bài 38–39, in 112–123): `m8-pyramids`
 
 ### KHTN 8 (`c8-` hoá, `p8-` lý, `b8-` sinh) · khoảng 32 bài
 - Mở đầu: `c8-lab` Dụng cụ, hoá chất, an toàn

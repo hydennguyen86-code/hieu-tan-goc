@@ -1333,3 +1333,9 @@ test('widget (steps mode, system from the Graph tab): parallel lines end in 0 = 
   assert.ok(msgText(host, 'en').includes('0 = 0') && msgText(host, 'vi').includes('vô số nghiệm'));
   assert.equal(byRole(host, 'back').hidden, true);
 });
+
+test('substitution omits terms whose coefficients are zero', () => {
+  assert.equal(m.substituted({ a: 0, b: 2, c: 8 }, 'x', -2), '2y = 8');
+  assert.equal(m.substituted({ a: 2, b: 0, c: 8 }, 'y', -2), '2x = 8');
+  assert.equal(m.substituted({ a: 2, b: 0, c: 8 }, 'x', 4), '2 · 4 = 8');
+});

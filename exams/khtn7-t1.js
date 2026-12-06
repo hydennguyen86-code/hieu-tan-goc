@@ -49,11 +49,11 @@
         q('k7-break', 'predict', 'Bẻ đôi một thanh nam châm thẳng. Mỗi nửa sẽ thế nào?', 'You break a bar magnet in half. What is each half like?', [
           o('Mỗi nửa vẫn có đủ hai cực N và S', 'Each half still has both N and S', 'Đúng. Mỗi mảnh là một nam châm mới có hai cực.', 'Correct. Each piece is a new magnet with two poles.', true),
           o('Một nửa chỉ có cực N, nửa kia chỉ có S', 'One half is only N, the other only S', 'Con đang tưởng tách riêng được từng cực. Thực ra chỗ gãy tự tạo thành hai cực mới.', 'You cannot get a single pole. New poles appear at the break.'),
-          o('Hai nửa không còn là nam châm nữa', 'Neither half is a magnet any more', 'Con nhầm rằng bẻ gãy sẽ mất từ tính. Thực ra mỗi mảnh vẫn hút được sắt.', 'Breaking does not remove magnetism; each piece still attracts iron.')
+          o('Hai nửa không còn là nam châm nữa', 'Neither half is a magnet any more', 'Con tưởng bẻ gãy sẽ mất từ tính. Thực ra mỗi mảnh vẫn hút được sắt.', 'Breaking does not remove magnetism; each piece still attracts iron.')
         ], 'Nam châm nào cũng có hai cực, kể cả mảnh nhỏ bẻ ra.', 'Every magnet, even a small broken piece, has two poles.'),
         q('k7-materials', 'explain', 'Đưa một nam châm lại gần. Vật nào bị nam châm hút?', 'You bring a magnet close. Which object is clearly attracted?', [
           o('Cái đinh sắt', 'An iron nail', 'Đúng. Sắt là vật liệu từ nên bị nam châm hút.', 'Correct. Iron is a magnetic material.', true),
-          o('Cái lon nhôm', 'An aluminium can', 'Con đang nhầm rằng kim loại nào cũng bị hút. Nhôm là kim loại nhưng không bị nam châm hút.', 'Aluminium is a metal but is not attracted. Not every metal is.'),
+          o('Cái lon nhôm', 'An aluminium can', 'Con đang tưởng kim loại nào cũng bị hút. Nhôm là kim loại nhưng không bị nam châm hút.', 'Aluminium is a metal but is not attracted. Not every metal is.'),
           o('Mẩu giấy vụn', 'Scraps of paper', 'Con nhầm với thước nhựa cọ xát bị nhiễm điện. Nam châm không hút giấy vụn.', 'A rubbed plastic ruler picks up paper (static). A magnet does not.')
         ], 'Nam châm hút vật liệu từ như sắt, thép, niken, cobalt.', 'Magnets attract magnetic materials such as iron and steel.'),
         borrow('p7-magnet', 'p-two-s'),
@@ -82,13 +82,13 @@
           { svg: figLines, alt: { vi: 'Thanh nam châm, nửa trái đỏ ghi N, nửa phải xanh ghi S, các đường cong nối hai cực, không có mũi tên.', en: 'A bar magnet, red N half on the left, blue S half on the right, curved lines joining the poles with no arrows.' } }),
         q('k7-strong', 'explain', 'Trong hình bên, từ trường của nam châm mạnh nhất ở điểm nào?', 'At which point in the picture is the field strongest?', [
           o('Điểm A, sát cực N', 'A, next to the N pole', 'Đúng. Đường sức dày nhất ở gần hai cực.', 'Correct. Lines are densest near the poles.', true),
-          o('Điểm B, ở phía trên giữa thanh', 'B, above the middle of the bar', 'Con nhầm giữa thanh là chỗ mạnh nhất. Ở điểm B, đường sức thưa nên từ trường yếu hơn.', 'Lines are sparse above the middle. The middle is not the strongest place.'),
+          o('Điểm B, ở phía trên giữa thanh', 'B, above the middle of the bar', 'Con tưởng giữa thanh là chỗ mạnh nhất. Ở điểm B, đường sức thưa nên từ trường yếu hơn.', 'Lines are sparse above the middle. The middle is not the strongest place.'),
           o('Điểm C, nằm xa thanh nam châm', 'C, far from the magnet', 'Con chọn ngược rồi. Càng xa nam châm, đường sức càng thưa nên từ trường càng yếu.', 'Further away, lines are sparser and the field weaker.')
         ], 'Chỗ đường sức từ dày thì từ trường mạnh. Vì vậy, gần hai cực từ trường mạnh nhất.', 'Dense field lines mean a strong field: strongest near the poles.',
           { svg: figDense, alt: { vi: 'Thanh nam châm với các đường sức. Điểm A sát cực N, điểm B ở phía trên giữa thanh, điểm C ở xa phía dưới bên phải.', en: 'A bar magnet with field lines. A is next to the N pole, B is above the middle, C is far away bottom right.' } }),
         q('k7-filings', 'predict', 'Rắc mạt sắt lên tấm bìa đặt trên thanh nam châm rồi gõ nhẹ. Mạt sắt xếp thế nào?', 'You sprinkle iron filings on card over a bar magnet and tap it. How do they settle?', [
           o('Thành đường cong nối hai cực', 'In curves joining the two poles', 'Đúng. Hình mạt sắt đó gọi là từ phổ.', 'Correct. That is the magnetic field pattern.', true),
-          o('Rải đều ra khắp trên mặt tấm bìa', 'Spread evenly over the card', 'Con quên nam châm hút mạt sắt. Lực từ kéo mạt sắt xếp theo đường sức, không rải đều.', 'The filings line up with the field, so they are not even.'),
+          o('Rải đều ra khắp mặt tấm bìa', 'Spread evenly over the card', 'Con quên nam châm hút mạt sắt. Lực từ kéo mạt sắt xếp theo đường sức, không rải đều.', 'The filings line up with the field, so they are not even.'),
           o('Dồn hết vào phần giữa thanh nam châm', 'All bunched at the middle of the magnet', 'Con nhớ ngược rồi. Giữa thanh hút yếu nhất, mạt sắt tụ dày ở hai cực.', 'The middle attracts least; filings gather at the poles.')
         ], 'Từ phổ cho thấy hình dạng đường sức từ là các đường cong nối hai cực và dày ở hai cực.', 'The filings show the field lines: curves between the poles.'),
         borrow('p7-magnet', 'a-earth')
@@ -139,7 +139,7 @@
         q('k7-ps-in', 'explain', 'Nguyên liệu của quang hợp là gì?', 'What are the raw materials of photosynthesis?', [
           o('Nước và carbon dioxide', 'Water and carbon dioxide', 'Đúng. Rễ hút nước, lá lấy carbon dioxide từ không khí.', 'Correct. Roots take water; leaves take CO₂ from the air.', true),
           o('Glucose và oxygen', 'Glucose and oxygen', 'Con nhầm sản phẩm với nguyên liệu rồi. Glucose và oxygen là chất cây tạo ra.', 'Those are the products, not the raw materials.'),
-          o('Đất và phân bón', 'Soil and fertiliser', 'Con nhầm rằng cây "ăn" đất. Đất chỉ cấp nước và chất khoáng, còn chất hữu cơ do lá tự tạo ra.', 'Plants do not eat soil; leaves make the food.')
+          o('Đất và phân bón', 'Soil and fertiliser', 'Con tưởng cây "ăn" đất. Đất chỉ cấp nước và chất khoáng, còn chất hữu cơ do lá tự tạo ra.', 'Plants do not eat soil; leaves make the food.')
         ], 'Quang hợp lấy nước và carbon dioxide, tạo ra glucose và oxygen.', 'Photosynthesis uses water and CO₂ to make glucose and oxygen.'),
         q('k7-ps-eq', 'explain', 'Phương trình chữ nào đúng với quá trình quang hợp?', 'Which word equation is photosynthesis?', [
           o('Nước + Carbon dioxide → Glucose + Oxygen', 'Water + carbon dioxide → glucose + oxygen', 'Đúng. Phản ứng cần ánh sáng và diệp lục.', 'Correct. It needs light and chlorophyll.', true),

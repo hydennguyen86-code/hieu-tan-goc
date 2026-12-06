@@ -222,7 +222,7 @@
         fig(figFish, 'Con cá có vảy trên mình, mang sau mắt, vây lưng, vây bụng và đuôi. Mũi tên đỏ chỉ vào vây dưới bụng.', 'A fish with scales, gills, a back fin, a belly fin and a tail. A red arrow points at the belly fin.')),
       q('n3-wing', 'real-world', 'Con vật nào di chuyển chủ yếu bằng cánh?', 'Which animal moves mainly with its wings?', [
         o('Chim sẻ', 'Sparrow', 'Đúng rồi. Chim sẻ bay đi kiếm ăn bằng đôi cánh.', 'Right. A sparrow flies with its wings to find food.', true),
-        o('Con gà', 'Chicken', 'Gà có cánh nhưng chủ yếu đi bằng hai chân, chỉ bay được rất ngắn.', 'A chicken has wings but mostly walks; it only flies a little.'),
+        o('Con gà', 'Chicken', 'Gà có cánh nhưng chủ yếu đi bằng hai chân, chỉ bay được đoạn rất ngắn.', 'A chicken has wings but mostly walks; it only flies a little.'),
         o('Cá chép', 'Carp', 'Cá chép bơi bằng vây và đuôi, không có cánh.', 'A carp swims with fins and a tail; it has no wings.')
       ], 'Có cánh chưa chắc đã bay giỏi. Con xem con vật đi lại bằng gì nhiều nhất.', 'Having wings does not mean flying a lot. Look at how the animal mostly moves.'),
       q('n3-frog', 'explain', 'Ếch dùng bộ phận nào để nhảy xa?', 'What does a frog use to jump far?', [

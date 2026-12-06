@@ -307,7 +307,7 @@
       var X0 = 30 + k * 150, c = CASES[k];
       s += caseGrid(k, X0, 594, 13);
       s += T(X0 + 104, 640, ['1', '0', '∞'][k], ['1', '0', '∞'][k], { size: 26, weight: 800, fill: k === 0 ? RED : k === 1 ? ORANGE_T : PURPLE });
-      s += T(X0 + 40, 696, c.vi[0], c.en[0], { size: 16, weight: 800, fill: INK });
+      s += T(X0 + 40, 681, c.vi[0], c.en[0], { size: 16, weight: 800, fill: INK });
     });
     return s + '</svg>';
   })();
@@ -344,7 +344,7 @@
 
   KL.registerLesson({
     id: 'm9-linear-systems',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: { vi: 'Một phương trình hai ẩn có vô số nghiệm. Thêm phương trình thứ hai thì hai đường thẳng cắt nhau chốt lại đúng một cặp số.', en: 'One equation in two unknowns has infinitely many solutions. Add a second one, and two crossing lines pin down a single pair.' },
 
@@ -577,7 +577,7 @@
             commonErrors: [
               { value: 3, feedback: { vi: '3 là giá trị của x. Con dừng sớm quá, còn phải thế x = 3 vào x + 2y = 7 để tìm y.', en: '3 is the value of x. You stopped too early: put x = 3 into x + 2y = 7 to find y.' } },
               { value: 4, feedback: { vi: '4 là giá trị của 2y. Con chia cho 2 sẽ được y = 2.', en: '4 is 2y. Divide by 2: y = 2.' } },
-              { value: 5, feedback: { vi: 'Con trừ nhầm. Ta có 2y = 7 − 3 = 4, nên y = 2.', en: 'Check the subtraction: 2y = 7 − 3 = 4, so y = 2.' } }
+              { value: 5, feedback: { vi: '5 là vế phải của phương trình thứ hai. Tìm được x = 3 rồi thế vào phương trình đầu để tính y.', en: '5 is the right-hand side of the second equation. Find x = 3, then use it in the first equation to find y.' } }
             ],
             wrongFeedback: { vi: 'Cộng hai phương trình thì 2y và −2y mất, còn 4x = 12 nên x = 3. Thế vào x + 2y = 7 để tìm y.', en: 'Add the equations: 2y and −2y cancel, 4x = 12, x = 3. Put it into x + 2y = 7 to find y.' },
             explain: { vi: '4x = 12 nên x = 3; 3 + 2y = 7 nên y = 2. Nghiệm (3; 2).', en: '4x = 12, so x = 3; 3 + 2y = 7, so y = 2. Solution (3, 2).' } },

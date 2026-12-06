@@ -180,7 +180,7 @@
       q('t3-roman-half', 'compute', 'Đồng hồ chỉ mấy giờ?', 'What time does the clock show?', [
         o('4 giờ 30 phút', '4:30', 'Đúng rồi. Kim ngắn qua IV, kim dài chỉ VI.', 'Right. The short hand is past IV; the long hand is at VI.', true),
         o('5 giờ 30 phút', '5:30', 'Kim ngắn chưa tới V. Kim ngắn ở giữa hai số thì con lấy số kim vừa đi qua.', 'The short hand has not reached V. Between two numbers, take the one it has just passed.'),
-        o('6 giờ 20 phút', '6:20', 'Con đọc nhầm hai kim: lấy kim dài làm giờ, kim ngắn làm phút. Kim ngắn mới chỉ giờ.', 'You swapped the hands: the long hand was read as hours. The short hand shows the hour.')
+        o('6 giờ 20 phút', '6:20', 'Con đọc nhầm hai kim, lấy kim dài làm giờ, kim ngắn làm phút. Kim ngắn mới chỉ giờ.', 'You swapped the hands: the long hand was read as hours. The short hand shows the hour.')
       ], 'Kim ngắn ở giữa IV và V là 4 giờ. Kim dài chỉ VI là 30 phút.', 'Short hand between IV and V: 4. Long hand at VI: 30 minutes.',
         fig(figHalfFour, 'Đồng hồ số La Mã, kim ngắn ở giữa IV và V, kim dài chỉ VI.', 'A clock with Roman numerals; the short hand is between IV and V, the long hand at VI.')),
       q('t3-roman-read', 'explain', 'Số La Mã XIV là số mấy?', 'Which number is the Roman numeral XIV?', [

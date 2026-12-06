@@ -104,12 +104,12 @@ test('lesson: math facts in the content', () => {
   const ids = {}; lesson.steps.practice.questions.concat(lesson.steps.apply.questions).forEach((q) => { ids[q.id] = q; });
   assert.equal(ids['p-cm-mm'].answer, 3 * 10);
   assert.equal(ids['a-bag'].answer, 2 * 1000 - 500);
-  assert.deepEqual(Array.from(ids['p-order'].items.map((i) => i.text.vi)), ['800 g', '1 kg', '1100 g', '2 kg']);
+  assert.deepEqual(Array.from(ids['p-order'].items.map((i) => i.text.vi)), ['800 g', '1 kg', '1 100 g', '2 kg']);
   const grams = [800, 1000, 1100, 2000]; assert.deepEqual(grams.slice().sort((a, b) => a - b), grams);
   const bal = ids['a-balance']; assert.equal(bal.options.find((o) => o.correct).text.vi, (500 + 200 + 100) + ' g');
   const c = lesson.steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question);
   assert.equal(c.find((x) => x.id === 'c-mm').options.find((o) => o.correct).text.vi, (4 * 10 + 5) + ' mm');
-  assert.equal(c.find((x) => x.id === 'c-kg').options.find((o) => o.correct).text.vi, (5 * 1000) + ' g');
+  assert.equal(c.find((x) => x.id === 'c-kg').options.find((o) => o.correct).text.vi, '5 000 g');
   assert.equal(c.find((x) => x.id === 'c-ml').options.find((o) => o.correct).text.vi, (1000 / 250) + ' ly');
 });
 

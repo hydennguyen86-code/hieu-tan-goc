@@ -311,8 +311,8 @@
       var m;
       if (s.soilWater === 0) m = { vi: 'Đất khô quá. Rễ không hút đủ nước, tế bào khí khổng xẹp xuống nên khí khổng đóng và lá héo. CO₂ cũng không vào được lá.',
         en: 'The soil is too dry. The roots cannot take up enough water, the guard cells go limp, so the stomata close and the leaves wilt. CO₂ cannot get into the leaf either.' };
-      else if (s.light === 0) m = { vi: 'Trời tối. Ở hầu hết các cây, khí khổng đóng lại, hơi nước gần như không thoát ra nên dòng nước trong mạch gỗ gần như dừng.',
-        en: 'It is dark. In most plants the stomata close, almost no water vapour leaves, so the stream of water in the xylem almost stops.' };
+      else if (s.light === 0) m = { vi: 'Trời tối. Ở đa số cây, khí khổng thường đóng lại, hơi nước gần như không thoát ra nên dòng nước trong mạch gỗ gần như dừng.',
+        en: 'It is dark. In most plants the stomata usually close, almost no water vapour leaves, so the stream of water in the xylem almost stops.' };
       else if (stt.transpiration >= 1) m = { vi: 'Khi trời nắng, đất đủ nước, không khí khô và có gió, lá thoát hơi nước mạnh nhất nên kéo nước lên nhanh nhất. Ngày như thế con cần tưới cây nhiều hơn.',
         en: 'Sun, wet soil, dry air and wind: the leaves give off the most water vapour and water is pulled up fastest. On days like this a plant needs a lot of watering.' };
       else {

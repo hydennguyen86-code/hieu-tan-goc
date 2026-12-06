@@ -250,7 +250,7 @@
 
   KL.registerLesson({
     id: 'b8-digestion',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: { vi: 'Nhai cơm thật lâu, con thấy miệng ngọt dần. Vậy bữa cơm đi qua những đâu, biến thành gì, và vào máu ở chỗ nào?', en: 'Chew rice for a long time and it starts to taste sweet. So where does a meal go, what does it become, and where does it enter the blood?' },
 
@@ -318,7 +318,7 @@
             { svg: picTract, alt: { vi: 'Cơ thể nhìn từ phía trước, vẽ ống tiêu hoá có nhãn: miệng, hầu, thực quản, dạ dày, ruột non cuộn ở giữa bụng, ruột già bao quanh, hậu môn.', en: 'A body seen from the front, with the digestive tract labelled: mouth, pharynx, oesophagus, stomach, the small intestine coiled in the middle, the large intestine around it, anus.' },
               text: { vi: '**Ống tiêu hoá** là một đường ống liền: miệng, hầu, thực quản, dạ dày, ruột non, ruột già, hậu môn.', en: 'The **digestive tract** is one continuous tube: mouth, pharynx, oesophagus, stomach, small intestine, large intestine, anus.' } },
             { svg: picGlands, alt: { vi: 'Cùng cơ thể, ống tiêu hoá vẽ mờ. Nổi rõ: tuyến nước bọt cạnh miệng, gan và túi mật, tuỵ dưới dạ dày; chấm tím là tuyến vị trong thành dạ dày và tuyến ruột trong thành ruột non.', en: 'The same body with the tract drawn faint. Standing out: salivary glands by the mouth, the liver and gallbladder, the pancreas under the stomach; purple dots are gastric glands in the stomach wall and intestinal glands in the small intestine wall.' },
-              text: { vi: '**Tuyến tiêu hoá** tiết dịch tiêu hoá. Tuyến nước bọt, gan, tuỵ nằm ngoài ống; tuyến vị, tuyến ruột nằm trong thành ống.', en: '**Digestive glands** make digestive juices. Salivary glands, liver and pancreas sit outside the tube; gastric and intestinal glands are in its wall.' } },
+              text: { vi: '**Tuyến tiêu hoá** tiết dịch tiêu hoá. Gan tạo mật, túi mật chứa mật. Tuyến nước bọt, gan và tuỵ nằm ngoài ống.', en: '**Digestive glands** make digestive juices. The liver makes bile, and the gallbladder stores it. Salivary glands, the liver and pancreas lie outside the digestive tract.' } },
             { svg: picSides, alt: { vi: 'Phóng to vùng bụng trên nhìn từ phía trước: gan to ở bên trái hình, tức bên phải cơ thể; dạ dày ở bên phải hình, tức bên trái cơ thể.', en: 'Close-up of the upper belly seen from the front: the big liver is on the left of the picture, the body\'s right side; the stomach is on the right of the picture, the body\'s left side.' },
               text: { vi: 'Hình vẽ nhìn từ phía trước, nên bên phải cơ thể nằm bên trái hình. Gan ở bên phải, dạ dày lệch trái.', en: 'The picture is seen from the front, so the body\'s right is on the picture\'s left. The liver is on the right, the stomach to the left.' } },
             { svg: picMechChem, alt: { vi: 'Bên trái, răng nghiền miếng cơm thành nhiều mẩu nhỏ nhưng vẫn là cơm. Bên phải, chiếc kéo enzyme cắt chuỗi 6 hạt glucose thành 6 hạt rời.', en: 'Left: a lump of rice ground by teeth into small crumbs, still rice. Right: a chain of 6 glucose units cut by enzyme scissors into 6 single units.' },

@@ -47,8 +47,8 @@
     toan7: [
       B('Chương VI · Tỉ lệ thức và đại lượng tỉ lệ (Bài 20–23)', 'Chapter VI · Proportions and proportional quantities (Lessons 20–23)'),
       B('Chương VII · Biểu thức đại số và đa thức một biến (Bài 24–28)', 'Chapter VII · Algebraic expressions and polynomials in one variable (24–28)'),
-      B('Chương VIII · Biến cố và xác suất (Bài 29–30); Chương IX · Bài 31–32', 'Chapter VIII · Events and probability (29–30); Chapter IX · Lessons 31–32'),
-      B('Chương IX · Quan hệ giữa các yếu tố trong tam giác, Bài 33–35', 'Chapter IX · Relations in a triangle, Lessons 33–35'),
+      B('Chương VIII · Biến cố và xác suất (Bài 29–30); Chương IX · Bài 31–32 (góc và cạnh đối diện, đường vuông góc và đường xiên)', 'Chapter VIII · Events and probability (29–30); Chapter IX · Lessons 31–32 (opposite angles and sides, perpendicular and oblique segments)'),
+      B('Chương IX · Bài 33 (bất đẳng thức tam giác) và Bài 34–35', 'Chapter IX · Lesson 33 (triangle inequality) and Lessons 34–35'),
       B('Chương X · Một số hình khối trong thực tiễn (Bài 36–37) và ôn tập cuối năm', 'Chapter X · 3D shapes in everyday life (36–37) and end-of-year review')
     ],
     khtn7: [

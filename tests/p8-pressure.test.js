@@ -498,14 +498,14 @@ test('summary links: Density and Friction lessons, each with a note', () => {
 });
 
 /* ================= 4. explore tasks ================= */
-test('explore tasks faces / stack / same-p / deepest exist, are auto, and each is completed by ctx.done in widgets.js', () => {
+test('explore tasks faces / explain / stack / same-p / deepest exist, are auto, and each is completed by ctx.done in widgets.js', () => {
   const tasks = steps.explore.tasks;
-  same(tasks.map((t) => t.id), ['faces', 'stack', 'same-p', 'deepest']);
+  same(tasks.map((t) => t.id), ['faces', 'explain', 'stack', 'same-p', 'deepest']);
   assert.equal(steps.explore.widget, 'p8-pressure/sand'); assert.equal(typeof KL.widgets['p8-pressure/sand'], 'function');
   tasks.forEach((t) => { assert.equal(t.auto, true, t.id); assert.ok(t.text.vi && t.text.en, t.id); });
   const src = fs.readFileSync(path.join(ROOT, 'lessons', 'p8-pressure', 'widgets.js'), 'utf8');
   const done = (src.match(/ctx\.done\('([^']+)'\)/g) || []).map((s) => s.match(/'([^']+)'/)[1]);
-  same(done.slice().sort(), ['deepest', 'faces', 'same-p', 'stack']);
+  same(done.slice().sort(), ['deepest', 'explain', 'faces', 'same-p', 'stack']);
   tasks.forEach((t) => assert.ok(done.includes(t.id), t.id + ' is reported by the widget'));
   // the setups that trigger them exist in the model
   assert.ok(m.brick('small', 3)); assert.ok(m.brick('big', 2));
@@ -520,4 +520,33 @@ test('lesson shape: id, 35 minutes, review cards each with a front and a back in
   assert.ok(cards.length >= 4);
   cards.forEach((c) => { assert.ok(c.id); assert.ok(c.front.vi && c.front.en && c.back.vi && c.back.en, c.id); });
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
+});
+
+test('predict -> try -> explain (pilot): the deepest face is the smallest one, and exactly one reason is right, about area', () => {
+  assert.equal(m.deepestFace(), 'small');
+  same(m.GUESSES.map((g) => g.id), ['big', 'mid', 'small', 'same']);
+  const right = m.REASONS.filter((r) => r.correct);
+  assert.equal(right.length, 1);
+  assert.match(right[0].vi, /diện tích nhỏ hơn/); assert.match(right[0].fb.vi, /4000 Pa so với 1000 Pa/);
+  assert.equal(m.brick('small', 1).p, 4 * m.brick('big', 1).p, 'the feedback numbers match the model');
+  m.REASONS.forEach((r) => { assert.ok(r.vi && r.en && r.fb.vi && r.fb.en, r.id); assert.ok(!/[ăâđêôơư]/i.test(r.en + r.fb.en), r.id + ' en'); });
+});
+
+test('force arrows on the table and the floor mark their point of action with a dot on the surface', () => {
+  const items = steps.why.blocks.filter((b) => b.type === 'chain').flatMap((c) => c.items);
+  const press = items.find((it) => /mặt bàn/.test(it.alt.vi) && /Mũi tên đỏ chỉ thẳng xuống/.test(it.alt.vi));
+  const pull = items.find((it) => /Kéo thùng hàng/.test(it.alt.vi));
+  [[press, 140], [pull, 170]].forEach(([it, surface]) => {
+    const dot = it.svg.match(/<circle cx="(\d+)" cy="(\d+)"[^>]*data-role="point"/);
+    assert.ok(dot, 'a point-of-action dot');
+    assert.equal(+dot[2], surface, 'the dot sits on the surface line');
+  });
+  // the drawing pin: the arrow starts on the wall surface (x = 300) and points into the wall
+  const pin = items.find((it) => /đinh ghim/.test(it.alt.vi));
+  const pdot = pin.svg.match(/<circle cx="(\d+)" cy="(\d+)"[^>]*data-role="point"/);
+  assert.ok(pdot && +pdot[1] === 300, 'the pin figure marks the point of action on the wall');
+  // summary card: same convention (SGK KHTN 6: the arrow starts at the point of action on the body that is pressed)
+  const sum = steps.summary.figure.svg.match(/<circle cx="(\d+)" cy="(\d+)"[^>]*data-role="point"/);
+  assert.ok(sum, 'summary figure marks the point of action');
+  assert.equal(+sum[2], 200, 'summary dot sits on the table top');
 });

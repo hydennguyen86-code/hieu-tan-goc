@@ -79,7 +79,7 @@
       'Monday then Tuesday. Storybooks: 2, 5. Picture books: 4, 1. Comics: 3, 3.') };
   var tallyIntro = { svg: tallyFigure(b('Khay quả buổi sáng', 'Morning fruit tray'), [[b('Táo', 'Apples'), 4, true], [b('Chuối', 'Bananas'), 2, true], [b('Cam', 'Oranges'), 3, true]]),
     alt: b('Bảng vạch: Táo bốn vạch, Chuối hai vạch, Cam ba vạch.', 'Tally chart: Apples four marks, Bananas two marks, Oranges three marks.') };
-  var tallySeven = { svg: tallyFigure(b('Cô Ba kẻ vạch', 'Co Ba\'s tally marks'), [[b('Cam', 'Oranges'), 7, false]]),
+  var tallySeven = { svg: tallyFigure(b('Đếm bút chì', 'Counting pencils'), [[b('Bút chì', 'Pencils'), 7, false]]),
     alt: b('Một nhóm năm vạch có gạch chéo và thêm hai vạch.', 'One group of five marks with a diagonal, plus two more marks.') };
   var dishFigure = { svg: tallyFigure(b('Lớp bình chọn món ăn trưa', 'Class vote: favourite lunch'), [[b('Phở', 'Pho'), 7, true], [b('Cơm tấm', 'Broken rice'), 5, true], [b('Bún riêu', 'Crab noodle soup'), 3, true], [b('Hủ tiếu', 'Hu tieu noodles'), 5, true]]),
     alt: b('Phở 7 phiếu, Cơm tấm 5 phiếu, Bún riêu 3 phiếu, Hủ tiếu 5 phiếu.', 'Pho 7 votes, Broken rice 5 votes, Crab noodle soup 3 votes, Hu tieu 5 votes.') };
@@ -186,7 +186,7 @@
 
   KL.registerLesson({
     id: 'm3-data-tables',
-    version: 3,
+    version: 4,
     minutes: 22,
     summary: b('Sạp trái cây của cô Ba: buổi nào bán nhiều quả hơn? Kiểm đếm bằng vạch rồi đọc bảng.', 'Co Ba sells fruit at the market: which half of the day sells more? Count with tally marks, then read the table.'),
     terms: [b('bảng số liệu', 'data table'), b('hàng', 'row'), b('cột', 'column'), b('ô', 'cell'), b('tổng', 'total'), b('kiểm đếm', 'tally'), b('vạch', 'tally mark')],
@@ -264,14 +264,14 @@
             '**“Two cells with the same number count the same fruit.”** No. Morning bananas and afternoon apples are both 2. The number says how many. The row heading says which fruit.') },
           { type: 'check', question: { id: 'c-tally', type: 'numeric', kind: 'compute',
             figure: tallySeven,
-            prompt: b('Cô Ba kẻ vạch đếm cam như hình: một nhóm gạch chéo và 2 vạch. Có bao nhiêu quả cam?', 'Co Ba tallies oranges like this: one crossed group and 2 marks. How many oranges?'),
-            answer: 7, tolerance: 0, unit: b('quả', 'oranges'),
+            prompt: b('Hình có một nhóm gạch chéo và 2 vạch lẻ. Có bao nhiêu bút chì?', 'The tally shows one crossed group and 2 single marks. How many pencils?'),
+            answer: 7, tolerance: 0, unit: b('bút chì', 'pencils'),
             commonErrors: [
-              { value: 3, feedback: b('Con mới đếm các vạch lẻ. Nhóm gạch chéo là 5 quả, đừng quên nó.', 'You counted only the single marks. The crossed group is 5 fruits, so do not forget it.') },
-              { value: 6, feedback: b('Con đếm nhóm gạch chéo là 4. Bốn vạch đứng cộng một vạch chéo là 5 quả.', 'You counted the crossed group as 4. Four bars plus the crossing mark make 5.') }
+              { value: 2, feedback: b('Con mới đếm hai vạch lẻ. Nhóm gạch chéo còn có 5 bút chì.', 'You counted the two single marks. The crossed group adds 5 pencils.') },
+              { value: 6, feedback: b('Con đếm nhóm gạch chéo là 4. Bốn vạch đứng cộng một vạch chéo là 5 bút chì.', 'You counted the crossed group as 4. Four bars plus the crossing mark make 5.') }
             ],
-            wrongFeedback: b('Nhóm gạch chéo là 5 quả. Cộng thêm 2 vạch lẻ.', 'The crossed group is 5 fruits. Add the 2 single marks.'),
-            explain: b('5 + 2 = 7 quả cam.', '5 + 2 = 7 oranges.') } },
+            wrongFeedback: b('Nhóm gạch chéo là 5 bút chì. Cộng thêm 2 vạch lẻ.', 'The crossed group is 5 pencils. Add the 2 single marks.'),
+            explain: b('5 + 2 = 7 bút chì.', '5 + 2 = 7 pencils.') } },
           { type: 'callout', kind: 'tip', text: b('Đọc tên hàng và tên cột trước khi so hai số.', 'Read the row and column headings before comparing two numbers.') },
           { type: 'callout', kind: 'model', text: b('Bảng chỉ cho biết số quả đã bán. Nó không cho biết quả nào to hơn hay ngon hơn.', 'The table only tells how many fruits were sold. It does not tell which fruit is bigger or tastier.') }
         ]

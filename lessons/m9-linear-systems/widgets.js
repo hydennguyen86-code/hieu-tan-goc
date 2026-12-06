@@ -140,6 +140,8 @@
       var p = fracStr(val), w = (val.n < 0 || val.d !== 1) ? '(' + p + ')' : p;
       var first = known === 1 ? w : known === -1 ? MINUS + w : num(known) + ' · ' + w;
       var mag = Math.abs(coef) === 1 ? '' : String(Math.abs(coef));
+      if (known === 0) return formatEq(eq);
+      if (coef === 0) return first + ' = ' + num(eq.c);
       if (v === 'x') return first + (coef < 0 ? ' ' + MINUS + ' ' : ' + ') + mag + other + ' = ' + num(eq.c);
       var lead = (coef < 0 ? MINUS : '') + mag + other;
       return lead + (known < 0 ? ' ' + MINUS + ' ' + (Math.abs(known) === 1 ? w : Math.abs(known) + ' · ' + w) : ' + ' + (known === 1 ? w : known + ' · ' + w)) + ' = ' + num(eq.c);
