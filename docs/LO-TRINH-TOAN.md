@@ -2,53 +2,82 @@
 
 Tệp này **tự sinh** bằng `node tools/skill-coverage.js --write` (test `tests/skill-map.test.js` báo lỗi khi tệp cũ hơn dữ liệu). Đừng sửa tay.
 
-Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (chỉ Toán 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1).
+Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (chỉ Toán 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1). **Sinh câu** = số mẫu câu sinh theo tham số (`js/gen-toan3.js`, `js/gen-toan7-*.js`); mỗi mẫu cho thêm câu mới không giới hạn.
 
 ## Toán 3
 
-| Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
-|---|---|---|---|---|---|---|
-| Số và phép tính | m3-mul-div | `md-meaning` ý nghĩa của phép nhân, phép chia | 4 | — | — | 3 |
-| Số và phép tính | m3-mul-div | `md-rem` phép chia có dư | 9 | — | — | 8 |
-| Số và phép tính | m3-fractions | `fr-equal` một phần mấy: các phần phải bằng nhau | 5 | — | — | 4 |
-| Số và phép tính | m3-fractions | `fr-compare` so sánh một phần hai, một phần ba, một phần tư | 5 | — | — | 4 |
-| Số và phép tính | m3-fractions | `fr-of` tìm một phần mấy của một số | 3 | — | — | 2 |
-| Các số đến 10 000 | m3-numbers-10000 | `n4-read` đọc, viết và phân tích số có bốn chữ số | 6 | — | t1×5 | 5 |
-| Các số đến 10 000 | m3-numbers-10000 | `n4-compare` so sánh, sắp xếp số có bốn chữ số | 4 | — | t1×4 | 3 |
-| Các số đến 10 000 | m3-numbers-10000 | `n4-round` làm tròn số đến hàng chục, hàng trăm | 4 | — | t1×3 | 3 |
-| Các số đến 10 000 | m3-ops-10000 | `o4-addsub` đặt tính cộng, trừ trong phạm vi 10 000 | 6 | — | t2×4 | 5 |
-| Các số đến 10 000 | m3-ops-10000 | `o4-muldiv` nhân, chia số có bốn chữ số cho số có một chữ số | 8 | — | t2×4 | 7 |
-| Các số đến 10 000 | m3-roman | `ro-read` đọc, viết số La Mã | 9 | — | t1×2 | 8 |
-| Các số đến 10 000 | m3-roman | `ro-clock` số La Mã trên mặt đồng hồ | 2 | — | t1×2 | 1 |
-| Các số đến 100 000 | m3-numbers-100000 | `n5-read` đọc, viết số có năm chữ số và giá trị của từng chữ số | 9 | — | t3×6, t5×2 | 8 |
-| Các số đến 100 000 | m3-numbers-100000 | `n5-compare` so sánh, sắp xếp số có năm chữ số | 4 | — | t3×3, t5×1 | 3 |
-| Các số đến 100 000 | m3-numbers-100000 | `n5-round` làm tròn số đến hàng nghìn, hàng chục nghìn | 5 | — | t3×2 | 4 |
-| Các số đến 100 000 | m3-ops-100000 | `o5-add` phép cộng có nhớ trong phạm vi 100 000 | 6 | — | t3×2 | 5 |
-| Các số đến 100 000 | m3-ops-100000 | `o5-sub` phép trừ có nhớ, trừ từ số tròn nghìn | 6 | — | t3×2 | 5 |
-| Các số đến 100 000 | m3-ops-100000 | `o5-story` chọn phép cộng hay phép trừ cho bài toán có lời văn | 6 | — | t3×3 | 5 |
-| Đo lường, thời gian và tiền | m3-measure | `ms-convert` đổi đơn vị mi-li-mét, gam, mi-li-lít | 6 | — | t5×1 | 5 |
-| Đo lường, thời gian và tiền | m3-measure | `ms-unit` chọn đơn vị và đọc dụng cụ đo | 8 | — | t1×1 | 7 |
-| Đo lường, thời gian và tiền | m3-km | `km-convert` đổi ki-lô-mét, mét, mi-li-mét | 7 | — | — | 6 |
-| Đo lường, thời gian và tiền | m3-km | `km-unit` chọn đơn vị đo độ dài cho hợp lý | 7 | — | — | 6 |
-| Đo lường, thời gian và tiền | m3-clock | `ck-read` cách xem giờ trên đồng hồ | 6 | — | t4×3 | 5 |
-| Đo lường, thời gian và tiền | m3-clock | `ck-dur` cách tính khoảng thời gian | 5 | — | t4×2 | 4 |
-| Đo lường, thời gian và tiền | m3-clock | `ck-cal` ngày, tháng, năm trên tờ lịch | 3 | — | t4×4 | 2 |
-| Đo lường, thời gian và tiền | m3-money | `mo-count` đếm và so sánh tiền | 7 | — | t1×1, t4×2 | 6 |
-| Đo lường, thời gian và tiền | m3-money | `mo-change` tính tiền trả lại | 4 | — | t4×1 | 3 |
-| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-mul` nhân số có năm chữ số với số có một chữ số | 5 | — | t4×2 | 4 |
-| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-div` chia số có năm chữ số cho số có một chữ số | 8 | — | t4×4, t5×1 | 7 |
-| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-story` bài toán nhân, chia có hai bước | 3 | — | — | 2 |
-| Hình học | m3-perimeter-area | `pa-peri` chu vi hình chữ nhật, hình vuông | 5 | — | t2×5, t5×1 | 4 |
-| Hình học | m3-perimeter-area | `pa-area` diện tích hình chữ nhật | 6 | — | t2×5, t5×1 | 5 |
-| Hình học | m3-perimeter-area | `pa-which` khi nào tính chu vi, khi nào tính diện tích | 3 | — | — | 2 |
-| Hình học | m3-symmetry | `sy-axis` đường đối xứng của một hình | 9 | — | — | 8 |
-| Hình học | m3-symmetry | `sy-solid` khối lập phương, khối hộp, khối trụ, khối cầu | 4 | — | — | 3 |
-| Thống kê và xác suất | m3-data-tables | `dt-read` tìm đúng ô trong bảng số liệu | 9 | — | t5×2 | 8 |
-| Thống kê và xác suất | m3-data-tables | `dt-calc` đếm vạch và tính với số liệu trong bảng | 5 | — | t5×4 | 4 |
-| Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 9 | — | t5×3 | 8 |
-| Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 6 | — | — | 5 |
+| Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể | Sinh câu |
+|---|---|---|---|---|---|---|---|
+| Số và phép tính | m3-mul-div | `md-meaning` ý nghĩa của phép nhân, phép chia | 4 | — | — | 3 | — |
+| Số và phép tính | m3-mul-div | `md-rem` phép chia có dư | 9 | — | — | 8 | — |
+| Số và phép tính | m3-fractions | `fr-equal` một phần mấy: các phần phải bằng nhau | 5 | — | — | 4 | — |
+| Số và phép tính | m3-fractions | `fr-compare` so sánh một phần hai, một phần ba, một phần tư | 5 | — | — | 4 | — |
+| Số và phép tính | m3-fractions | `fr-of` tìm một phần mấy của một số | 3 | — | — | 2 | — |
+| Các số đến 10 000 | m3-numbers-10000 | `n4-read` đọc, viết và phân tích số có bốn chữ số | 6 | — | t1×5 | 5 | — |
+| Các số đến 10 000 | m3-numbers-10000 | `n4-compare` so sánh, sắp xếp số có bốn chữ số | 4 | — | t1×4 | 3 | — |
+| Các số đến 10 000 | m3-numbers-10000 | `n4-round` làm tròn số đến hàng chục, hàng trăm | 4 | — | t1×3 | 3 | — |
+| Các số đến 10 000 | m3-ops-10000 | `o4-addsub` đặt tính cộng, trừ trong phạm vi 10 000 | 6 | — | t2×4 | 5 | — |
+| Các số đến 10 000 | m3-ops-10000 | `o4-muldiv` nhân, chia số có bốn chữ số cho số có một chữ số | 8 | — | t2×4 | 7 | — |
+| Các số đến 10 000 | m3-roman | `ro-read` đọc, viết số La Mã | 9 | — | t1×2 | 8 | — |
+| Các số đến 10 000 | m3-roman | `ro-clock` số La Mã trên mặt đồng hồ | 5 | — | t1×2 | 4 | — |
+| Các số đến 100 000 | m3-numbers-100000 | `n5-read` đọc, viết số có năm chữ số và giá trị của từng chữ số | 9 | — | t3×6, t5×2 | 8 | — |
+| Các số đến 100 000 | m3-numbers-100000 | `n5-compare` so sánh, sắp xếp số có năm chữ số | 4 | — | t3×3, t5×1 | 3 | — |
+| Các số đến 100 000 | m3-numbers-100000 | `n5-round` làm tròn số đến hàng nghìn, hàng chục nghìn | 5 | — | t3×2 | 4 | — |
+| Các số đến 100 000 | m3-ops-100000 | `o5-add` phép cộng có nhớ trong phạm vi 100 000 | 6 | — | t3×2 | 5 | — |
+| Các số đến 100 000 | m3-ops-100000 | `o5-sub` phép trừ có nhớ, trừ từ số tròn nghìn | 6 | — | t3×2 | 5 | — |
+| Các số đến 100 000 | m3-ops-100000 | `o5-story` chọn phép cộng hay phép trừ cho bài toán có lời văn | 6 | — | t3×3 | 5 | — |
+| Đo lường, thời gian và tiền | m3-measure | `ms-convert` đổi đơn vị mi-li-mét, gam, mi-li-lít | 6 | — | t5×1 | 5 | — |
+| Đo lường, thời gian và tiền | m3-measure | `ms-unit` chọn đơn vị và đọc dụng cụ đo | 8 | — | t1×1 | 7 | — |
+| Đo lường, thời gian và tiền | m3-km | `km-convert` đổi ki-lô-mét, mét, mi-li-mét | 7 | — | — | 6 | — |
+| Đo lường, thời gian và tiền | m3-km | `km-unit` chọn đơn vị đo độ dài cho hợp lý | 7 | — | — | 6 | — |
+| Đo lường, thời gian và tiền | m3-clock | `ck-read` cách xem giờ trên đồng hồ | 6 | — | t4×3 | 5 | — |
+| Đo lường, thời gian và tiền | m3-clock | `ck-dur` cách tính khoảng thời gian | 5 | — | t4×2 | 4 | — |
+| Đo lường, thời gian và tiền | m3-clock | `ck-cal` ngày, tháng, năm trên tờ lịch | 3 | — | t4×4 | 2 | — |
+| Đo lường, thời gian và tiền | m3-money | `mo-count` đếm và so sánh tiền | 7 | — | t1×1, t4×2 | 6 | — |
+| Đo lường, thời gian và tiền | m3-money | `mo-change` tính tiền trả lại | 4 | — | t4×1 | 3 | — |
+| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-mul` nhân số có năm chữ số với số có một chữ số | 5 | — | t4×2 | 4 | — |
+| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-div` chia số có năm chữ số cho số có một chữ số | 8 | — | t4×4, t5×1 | 7 | — |
+| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-story` bài toán nhân, chia có hai bước | 3 | — | — | 2 | — |
+| Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-order` thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau | 6 | — | t5×1 | 5 | 4 |
+| Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-left` biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia | 8 | — | — | 7 | 4 |
+| Hình học | m3-perimeter-area | `pa-peri` chu vi hình chữ nhật, hình vuông | 5 | — | t2×5, t5×1 | 4 | — |
+| Hình học | m3-perimeter-area | `pa-area` diện tích hình chữ nhật | 6 | — | t2×5, t5×1 | 5 | — |
+| Hình học | m3-perimeter-area | `pa-which` khi nào tính chu vi, khi nào tính diện tích | 3 | — | — | 2 | — |
+| Hình học | m3-symmetry | `sy-axis` đường đối xứng của một hình | 9 | — | — | 8 | — |
+| Hình học | m3-symmetry | `sy-solid` khối lập phương, khối hộp, khối trụ, khối cầu | 4 | — | — | 3 | — |
+| Thống kê và xác suất | m3-data-tables | `dt-read` tìm đúng ô trong bảng số liệu | 9 | — | t5×2 | 8 | — |
+| Thống kê và xác suất | m3-data-tables | `dt-calc` đếm vạch và tính với số liệu trong bảng | 5 | — | t5×4 | 4 | — |
+| Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 9 | — | t5×3 | 8 | — |
+| Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 6 | — | — | 5 | — |
 
-39 kỹ năng, 226 câu bài đã gắn kỹ năng.
+41 kỹ năng, 243 câu bài đã gắn kỹ năng.
+
+### Yêu cầu cần đạt (Chương trình 2018)
+
+Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3 (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `js/skill-map.js`.
+
+| Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
+|---|---|---|---|---|---|---|
+| T3-SO-1 | Số và phép tính | Số và cấu tạo thập phân của một số | 4 | `n4-read`, `n5-read`, `ro-read`, `ro-clock` | 29 | — |
+| T3-SO-2 | Số và phép tính | So sánh các số | 3 | `n4-compare`, `n5-compare` | 8 | — |
+| T3-SO-3 | Số và phép tính | Làm tròn số | 1 | `n4-round`, `n5-round` | 9 | — |
+| T3-PT-1 | Số và phép tính | Phép cộng, phép trừ | 2 | `o4-addsub`, `o5-add`, `o5-sub` | 18 | — |
+| T3-PT-2 | Số và phép tính | Phép nhân, phép chia | 5 | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div` | 34 | — |
+| T3-PT-3 | Số và phép tính | Tính nhẩm | 1 | **chưa có bài** | 0 | — |
+| T3-PT-4 | Số và phép tính | Biểu thức số | 4 | `ex-order`, `ex-left` | 14 | 8 |
+| T3-PT-5 | Số và phép tính | Thực hành giải quyết vấn đề liên quan đến các phép tính đã học | 1 | `o5-story`, `m5-story` | 9 | — |
+| T3-PS-1 | Số và phép tính | Làm quen với phân số | 2 | `fr-equal`, `fr-compare`, `fr-of` | 13 | — |
+| T3-HH-1 | Hình học và đo lường | Quan sát, nhận biết, mô tả hình dạng và đặc điểm của một số hình phẳng và hình khối đơn giản | 5 | `sy-solid` | 4 | — |
+| T3-HH-2 | Hình học và đo lường | Thực hành đo, vẽ, lắp ghép, tạo hình gắn với một số hình phẳng và hình khối đã học | 4 | **chưa có bài** | 0 | — |
+| T3-DL-1 | Hình học và đo lường | Biểu tượng về đại lượng và đơn vị đo đại lượng | 8 | `mo-count`, `ck-cal` | 10 | — |
+| T3-DL-2 | Hình học và đo lường | Thực hành đo đại lượng | 2 | `ck-read`, `ms-unit` | 14 | — |
+| T3-DL-3 | Hình học và đo lường | Tính toán và ước lượng với các số đo đại lượng | 5 | `pa-peri`, `pa-area`, `pa-which`, `mo-change`, `ck-dur`, `ms-convert`, `km-convert`, `km-unit` | 43 | — |
+| T3-TK-1 | Một số yếu tố thống kê và xác suất | Thu thập, phân loại, sắp xếp các số liệu | 1 | `dt-calc` | 5 | — |
+| T3-TK-2 | Một số yếu tố thống kê và xác suất | Đọc, mô tả bảng số liệu | 1 | `dt-read` | 9 | — |
+| T3-TK-3 | Một số yếu tố thống kê và xác suất | Nhận xét về các số liệu trong bảng | 1 | **chưa có bài** | 0 | — |
+| T3-XS-1 | Một số yếu tố thống kê và xác suất | Nhận biết và mô tả các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện | 1 | `ch-kind`, `ch-make` | 15 | — |
+
+Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 
 ### "Con đang ở đâu?" (6 câu)
 
@@ -68,73 +97,100 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 - `fr-equal` (một phần mấy: các phần phải bằng nhau): chưa có câu trong đề thi thử.
 - `fr-compare` (so sánh một phần hai, một phần ba, một phần tư): chưa có câu trong đề thi thử.
 - `fr-of` (tìm một phần mấy của một số): chưa có câu trong đề thi thử.
-- `ro-clock` (số La Mã trên mặt đồng hồ): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `km-convert` (đổi ki-lô-mét, mét, mi-li-mét): chưa có câu trong đề thi thử.
 - `km-unit` (chọn đơn vị đo độ dài cho hợp lý): chưa có câu trong đề thi thử.
 - `m5-story` (bài toán nhân, chia có hai bước): chưa có câu trong đề thi thử.
+- `ex-left` (biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia): chưa có câu trong đề thi thử.
 - `pa-which` (khi nào tính chu vi, khi nào tính diện tích): chưa có câu trong đề thi thử.
 - `sy-axis` (đường đối xứng của một hình): chưa có câu trong đề thi thử.
 - `sy-solid` (khối lập phương, khối hộp, khối trụ, khối cầu): chưa có câu trong đề thi thử.
 - `ch-make` (đổi đồ vật để được khả năng cần có): chưa có câu trong đề thi thử.
-- Câu thi thử chưa gắn kỹ năng (chủ đề chưa có bài trong app; sau khi nộp đề, câu sai loại này chỉ mở được mục "Lỗi hay sai" của đề):
-  - toan3-t5/t3-expr: Tính giá trị của biểu thức: 2 000 + 3 000 × 2.
 
 ## Toán 7
 
-| Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
-|---|---|---|---|---|---|---|
-| Chương I · Số hữu tỉ | m7-rational | `r-sign` dấu khi cộng, nhân số hữu tỉ | 6 | 1 | — | 6 |
-| Chương I · Số hữu tỉ | m7-rational | `r-frac` cách cộng, nhân, chia phân số | 4 | 4 | — | 7 |
-| Chương I · Số hữu tỉ | m7-rational | `r-order` so sánh số hữu tỉ trên trục số | 6 | — | — | 5 |
-| Chương I · Số hữu tỉ | m7-powers | `pow-sign` dấu của luỹ thừa có cơ số âm | 7 | 1 | — | 7 |
-| Chương I · Số hữu tỉ | m7-powers | `pow-rules` nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa | 3 | — | — | 2 |
-| Chương I · Số hữu tỉ | m7-powers | `pow-value` cách tính giá trị của một luỹ thừa | 3 | — | — | 2 |
-| Chương I · Số hữu tỉ | m7-order-transpose | `ot-order` thứ tự thực hiện các phép tính | 8 | — | — | 7 |
-| Chương I · Số hữu tỉ | m7-order-transpose | `ot-move` quy tắc chuyển vế khi tìm x | 5 | — | — | 4 |
-| Chương II · Số thực | m7-real | `real-sqrt` căn bậc hai số học | 6 | 7 | — | 12 |
-| Chương II · Số thực | m7-real | `real-sets` số vô tỉ, số thực và giá trị tuyệt đối | 4 | 1 | — | 4 |
-| Chương II · Số thực | m7-real | `real-line` vị trí số thực trên trục số | 2 | — | — | 1 |
-| Chương II · Số thực | m7-real | `real-round` cách làm tròn số | 2 | 2 | — | 3 |
-| Chương III · Góc và đường thẳng song song | m7-angles | `ang-pair` góc đối đỉnh với góc kề bù | 9 | — | — | 8 |
-| Chương III · Góc và đường thẳng song song | m7-angles | `ang-proof` lập luận thay cho đo góc | 3 | — | — | 2 |
-| Chương III · Góc và đường thẳng song song | m7-angles | `ang-bisect` tia phân giác của góc | 2 | — | — | 1 |
-| Chương III · Góc và đường thẳng song song | m7-parallel | `par-pairs` cặp góc so le trong, đồng vị | 6 | — | — | 5 |
-| Chương III · Góc và đường thẳng song song | m7-parallel | `par-test` cách dùng góc để kiểm tra hai đường song song | 6 | — | — | 5 |
-| Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-sum` tổng ba góc của tam giác | 5 | — | — | 4 |
-| Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-case` các trường hợp bằng nhau của tam giác | 7 | — | — | 6 |
-| Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-case` các trường hợp bằng nhau của tam giác vuông | 8 | — | — | 7 |
-| Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-angle` hai góc nhọn của tam giác vuông | 5 | — | — | 4 |
-| Chương IV · Tam giác bằng nhau | m7-isosceles | `iso-angle` góc ở đáy và góc ở đỉnh của tam giác cân | 7 | — | — | 6 |
-| Chương IV · Tam giác bằng nhau | m7-isosceles | `iso-axis` trục đối xứng và đường trung trực của tam giác cân | 5 | — | — | 4 |
-| Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-kind` loại dữ liệu và cách thu thập cho đại diện | 5 | — | — | 4 |
-| Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-pie` cách đọc và vẽ biểu đồ hình quạt tròn | 6 | 3 | — | 8 |
-| Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-line` cách đọc biểu đồ đoạn thẳng | 3 | — | — | 2 |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-cross` nhân chéo trong tỉ lệ thức | 9 | — | t1×6, t5×1 | 8 |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-share` chia theo tỉ lệ bằng dãy tỉ số bằng nhau | 4 | — | t1×5, t5×1 | 3 |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-kind` tỉ lệ thuận với tỉ lệ nghịch | 6 | — | t1×2 | 5 |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-direct` cách tính với đại lượng tỉ lệ thuận | 5 | 9 | t1×5, t5×1 | 13 |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-inverse` cách tính với đại lượng tỉ lệ nghịch | 4 | — | t1×5, t5×1 | 3 |
-| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-value` dấu khi thay số âm vào đa thức | 6 | — | t2×2, t5×1 | 5 |
-| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-collect` cách thu gọn, sắp xếp và tìm bậc của đa thức | 5 | — | t2×4, t5×1 | 4 |
-| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-root` nghiệm của đa thức | 2 | — | t2×2 | 1 |
-| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-addsub` dấu khi cộng, trừ đa thức | 6 | — | t2×3 | 5 |
-| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-mul` cách nhân đơn thức, đa thức | 6 | — | t2×4 | 5 |
-| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-check` cách thử lại kết quả bằng một số cụ thể | 2 | — | — | 1 |
-| Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-kind` biến cố chắc chắn, không thể, ngẫu nhiên | 4 | 1 | t3×6 | 4 |
-| Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-value` cách tính xác suất bằng các phần bằng nhau | 9 | — | t3×7, t5×1 | 8 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-ineq` bất đẳng thức tam giác | 8 | — | t4×7 | 7 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-angle` góc đối diện với cạnh lớn hơn | 4 | — | t3×5, t5×1 | 3 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-perp` đường vuông góc và đường xiên | 5 | — | t3×4 | 4 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-centroid` trung tuyến và trọng tâm | 5 | — | t4×5, t5×1 | 4 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-bisector` giao điểm ba đường phân giác | 3 | — | t4×2 | 2 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-tell` trọng tâm với giao điểm ba đường phân giác | 4 | — | — | 3 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-foot` đường cao và trực tâm, nhất là trong tam giác tù | 10 | — | — | 9 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-circum` điểm cách đều ba đỉnh (giao ba đường trung trực) | 3 | — | — | 2 |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-faces` mặt, cạnh và hình khai triển của lăng trụ | 4 | — | t5×3 | 3 |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích hình hộp, lăng trụ | 3 | — | t5×7 | 2 |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 5 | — | t5×3 | 4 |
+| Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể | Sinh câu |
+|---|---|---|---|---|---|---|---|
+| Chương I · Số hữu tỉ | m7-rational | `r-sign` dấu khi cộng, nhân số hữu tỉ | 6 | 1 | — | 6 | 4 |
+| Chương I · Số hữu tỉ | m7-rational | `r-frac` cách cộng, nhân, chia phân số | 4 | 4 | — | 7 | 4 |
+| Chương I · Số hữu tỉ | m7-rational | `r-order` so sánh số hữu tỉ trên trục số | 6 | — | — | 5 | — |
+| Chương I · Số hữu tỉ | m7-powers | `pow-sign` dấu của luỹ thừa có cơ số âm | 7 | 1 | — | 7 | 3 |
+| Chương I · Số hữu tỉ | m7-powers | `pow-rules` nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa | 3 | — | — | 2 | 4 |
+| Chương I · Số hữu tỉ | m7-powers | `pow-value` cách tính giá trị của một luỹ thừa | 3 | — | — | 2 | 3 |
+| Chương I · Số hữu tỉ | m7-order-transpose | `ot-order` thứ tự thực hiện các phép tính | 8 | — | — | 7 | 3 |
+| Chương I · Số hữu tỉ | m7-order-transpose | `ot-move` quy tắc chuyển vế khi tìm x | 5 | — | — | 4 | 3 |
+| Chương II · Số thực | m7-real | `real-sqrt` căn bậc hai số học | 6 | 7 | — | 12 | 3 |
+| Chương II · Số thực | m7-real | `real-sets` số vô tỉ, số thực và giá trị tuyệt đối | 4 | 1 | — | 4 | 3 |
+| Chương II · Số thực | m7-real | `real-line` vị trí số thực trên trục số | 2 | — | — | 1 | — |
+| Chương II · Số thực | m7-real | `real-round` cách làm tròn số | 2 | 2 | — | 3 | 3 |
+| Chương III · Góc và đường thẳng song song | m7-angles | `ang-pair` góc đối đỉnh với góc kề bù | 9 | — | — | 8 | 3 |
+| Chương III · Góc và đường thẳng song song | m7-angles | `ang-proof` lập luận thay cho đo góc | 3 | — | — | 2 | — |
+| Chương III · Góc và đường thẳng song song | m7-angles | `ang-bisect` tia phân giác của góc | 2 | — | — | 1 | 3 |
+| Chương III · Góc và đường thẳng song song | m7-parallel | `par-pairs` cặp góc so le trong, đồng vị | 6 | — | — | 5 | 3 |
+| Chương III · Góc và đường thẳng song song | m7-parallel | `par-test` cách dùng góc để kiểm tra hai đường song song | 6 | — | — | 5 | — |
+| Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-sum` tổng ba góc của tam giác | 5 | — | — | 4 | 3 |
+| Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-case` các trường hợp bằng nhau của tam giác | 7 | — | — | 6 | — |
+| Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-case` các trường hợp bằng nhau của tam giác vuông | 8 | — | — | 7 | — |
+| Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-angle` hai góc nhọn của tam giác vuông | 5 | — | — | 4 | 3 |
+| Chương IV · Tam giác bằng nhau | m7-isosceles | `iso-angle` góc ở đáy và góc ở đỉnh của tam giác cân | 7 | — | — | 6 | 3 |
+| Chương IV · Tam giác bằng nhau | m7-isosceles | `iso-axis` trục đối xứng và đường trung trực của tam giác cân | 5 | — | — | 4 | — |
+| Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-kind` loại dữ liệu và cách thu thập cho đại diện | 5 | — | — | 4 | — |
+| Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-pie` cách đọc và vẽ biểu đồ hình quạt tròn | 6 | 3 | — | 8 | 3 |
+| Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-line` cách đọc biểu đồ đoạn thẳng | 3 | — | — | 2 | — |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-cross` nhân chéo trong tỉ lệ thức | 9 | — | t1×6, t5×1 | 8 | 3 |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-share` chia theo tỉ lệ bằng dãy tỉ số bằng nhau | 4 | — | t1×5, t5×1 | 3 | 3 |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-kind` tỉ lệ thuận với tỉ lệ nghịch | 6 | — | t1×2 | 5 | — |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-direct` cách tính với đại lượng tỉ lệ thuận | 5 | 9 | t1×5, t5×1 | 13 | 3 |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-inverse` cách tính với đại lượng tỉ lệ nghịch | 4 | — | t1×5, t5×1 | 3 | 3 |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-value` dấu khi thay số âm vào đa thức | 6 | — | t2×2, t5×1 | 5 | 3 |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-collect` cách thu gọn, sắp xếp và tìm bậc của đa thức | 5 | — | t2×4, t5×1 | 4 | — |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-root` nghiệm của đa thức | 2 | — | t2×2 | 1 | 3 |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-addsub` dấu khi cộng, trừ đa thức | 6 | — | t2×3 | 5 | 3 |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-mul` cách nhân đơn thức, đa thức | 6 | — | t2×4 | 5 | 3 |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-check` cách thử lại kết quả bằng một số cụ thể | 2 | — | — | 1 | 3 |
+| Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-kind` biến cố chắc chắn, không thể, ngẫu nhiên | 4 | 1 | t3×6 | 4 | — |
+| Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-value` cách tính xác suất bằng các phần bằng nhau | 9 | — | t3×7, t5×1 | 8 | 3 |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-ineq` bất đẳng thức tam giác | 8 | — | t4×7 | 7 | 3 |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-angle` góc đối diện với cạnh lớn hơn | 4 | — | t3×5, t5×1 | 3 | — |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-perp` đường vuông góc và đường xiên | 5 | — | t3×4 | 4 | — |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-centroid` trung tuyến và trọng tâm | 5 | — | t4×5, t5×1 | 4 | 3 |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-bisector` giao điểm ba đường phân giác | 3 | — | t4×2 | 2 | — |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-tell` trọng tâm với giao điểm ba đường phân giác | 4 | — | — | 3 | — |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-foot` đường cao và trực tâm, nhất là trong tam giác tù | 10 | — | — | 9 | — |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-circum` điểm cách đều ba đỉnh (giao ba đường trung trực) | 3 | — | — | 2 | — |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `box-cube` hình hộp chữ nhật, hình lập phương: yếu tố và thể tích | 3 | — | t5×5 | 2 | 4 |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-faces` mặt, cạnh và hình khai triển của lăng trụ | 3 | — | t5×2 | 2 | 4 |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | — | t5×3 | 1 | 2 |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | — | t5×3 | 5 | — |
 
-50 kỹ năng, 255 câu bài đã gắn kỹ năng.
+51 kỹ năng, 257 câu bài đã gắn kỹ năng.
+
+### Yêu cầu cần đạt (Chương trình 2018)
+
+Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7 (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `js/yccd-toan7.js`.
+
+| Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
+|---|---|---|---|---|---|---|
+| T7-SO-1 | Số và đại số | Số hữu tỉ và tập hợp các số hữu tỉ. Thứ tự trong tập hợp các số hữu tỉ | 5 | `r-order` | 6 | — |
+| T7-SO-2 | Số và đại số | Các phép tính với số hữu tỉ | 5 | `r-sign`, `r-frac`, `pow-sign`, `pow-rules`, `pow-value`, `ot-order`, `ot-move` | 36 | 24 |
+| T7-SO-3 | Số và đại số | Căn bậc hai số học | 2 | `real-sqrt` | 6 | 3 |
+| T7-SO-4 | Số và đại số | Số vô tỉ. Số thực | 7 | `real-sets`, `real-line`, `real-round` | 8 | 6 |
+| T7-TL-1 | Số và đại số | Tỉ lệ thức và dãy tỉ số bằng nhau | 4 | `prop-cross`, `prop-share` | 13 | 6 |
+| T7-TL-2 | Số và đại số | Giải toán về đại lượng tỉ lệ | 2 | `pq-kind`, `pq-direct`, `pq-inverse` | 15 | 6 |
+| T7-DS-1 | Số và đại số | Biểu thức đại số | 3 | **chưa có bài** | 0 | — |
+| T7-DS-2 | Số và đại số | Đa thức một biến | 5 | `poly-value`, `poly-collect`, `poly-root`, `pop-addsub`, `pop-mul`, `pop-check` | 27 | 15 |
+| T7-HK-1 | Hình học và đo lường | Hình hộp chữ nhật và hình lập phương | 2 | `box-cube` | 3 | 4 |
+| T7-HK-2 | Hình học và đo lường | Lăng trụ đứng tam giác, lăng trụ đứng tứ giác | 3 | `prism-faces`, `prism-volume`, `prism-lateral` | 11 | 6 |
+| T7-HH-1 | Hình học và đo lường | Góc ở vị trí đặc biệt. Tia phân giác của một góc | 3 | `ang-pair`, `ang-bisect` | 11 | 6 |
+| T7-HH-2 | Hình học và đo lường | Hai đường thẳng song song. Tiên đề Euclid về đường thẳng song song | 3 | `par-pairs`, `par-test` | 12 | 3 |
+| T7-HH-3 | Hình học và đo lường | Khái niệm định lí, chứng minh một định lí | 1 | `ang-proof` | 3 | — |
+| T7-HH-4 | Hình học và đo lường | Tam giác. Tam giác bằng nhau. Tam giác cân. Quan hệ giữa đường vuông góc và đường xiên. Các đường đồng quy của tam giác | 8 | `tri-ineq`, `tri-angle`, `tri-perp`, `cong-sum`, `cong-case`, `rt-case`, `rt-angle`, `tm-centroid`, `tm-bisector`, `tm-tell`, `iso-angle`, `iso-axis`, `alt-foot`, `alt-circum` | 79 | 15 |
+| T7-HH-5 | Hình học và đo lường | Giải bài toán có nội dung hình học và vận dụng giải quyết vấn đề thực tiễn liên quan đến hình học | 2 | **chưa có bài** | 0 | — |
+| T7-HH-6 | Hình học và đo lường | Thực hành trong phòng máy tính với phần mềm toán học (nếu nhà trường có điều kiện thực hiện) | 2 | **chưa có bài** | 0 | — |
+| T7-TK-1 | Một số yếu tố thống kê và xác suất | Thu thập, phân loại, biểu diễn dữ liệu theo các tiêu chí cho trước | 2 | `data-kind` | 5 | — |
+| T7-TK-2 | Một số yếu tố thống kê và xác suất | Mô tả và biểu diễn dữ liệu trên các bảng, biểu đồ | 3 | `data-pie`, `data-line` | 9 | 3 |
+| T7-TK-3 | Một số yếu tố thống kê và xác suất | Hình thành và giải quyết vấn đề đơn giản xuất hiện từ các số liệu và biểu đồ thống kê đã có | 3 | **chưa có bài** | 0 | — |
+| T7-XS-1 | Một số yếu tố thống kê và xác suất | Làm quen với biến cố ngẫu nhiên. Làm quen với xác suất của biến cố ngẫu nhiên trong một số ví dụ đơn giản | 2 | `prob-kind`, `prob-value` | 13 | 3 |
+| T7-XS-2 | Một số yếu tố thống kê và xác suất | Thực hành trong phòng máy tính với phần mềm toán học (nếu nhà trường có điều kiện thực hiện) | 1 | **chưa có bài** | 0 | — |
 
 ### "Con đang ở đâu?" (6 câu)
 
@@ -165,7 +221,6 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 - `ang-pair` (góc đối đỉnh với góc kề bù): chưa có câu trong đề thi thử.
 - `ang-proof` (lập luận thay cho đo góc): chưa có câu trong đề thi thử.
 - `ang-bisect` (tia phân giác của góc): chưa có câu trong đề thi thử.
-- `ang-bisect` (tia phân giác của góc): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `par-pairs` (cặp góc so le trong, đồng vị): chưa có câu trong đề thi thử.
 - `par-test` (cách dùng góc để kiểm tra hai đường song song): chưa có câu trong đề thi thử.
 - `cong-sum` (tổng ba góc của tam giác): chưa có câu trong đề thi thử.
@@ -177,9 +232,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 - `data-kind` (loại dữ liệu và cách thu thập cho đại diện): chưa có câu trong đề thi thử.
 - `data-pie` (cách đọc và vẽ biểu đồ hình quạt tròn): chưa có câu trong đề thi thử.
 - `data-line` (cách đọc biểu đồ đoạn thẳng): chưa có câu trong đề thi thử.
-- `poly-root` (nghiệm của đa thức): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `pop-check` (cách thử lại kết quả bằng một số cụ thể): chưa có câu trong đề thi thử.
-- `pop-check` (cách thử lại kết quả bằng một số cụ thể): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `tm-tell` (trọng tâm với giao điểm ba đường phân giác): chưa có câu trong đề thi thử.
 - `alt-foot` (đường cao và trực tâm, nhất là trong tam giác tù): chưa có câu trong đề thi thử.
 - `alt-circum` (điểm cách đều ba đỉnh (giao ba đường trung trực)): chưa có câu trong đề thi thử.

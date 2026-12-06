@@ -157,7 +157,12 @@
           option('27 cm³', '27 cm³', 'Ba lớp, mỗi lớp có 9 khối 1 cm³.', 'There are three layers of nine unit cubes.', true),
           option('9 cm³', '9 cm³', '3 × 3 là diện tích đáy tính bằng cm². Cần nhân thêm chiều cao.', '3 × 3 gives the base area in cm². Multiply by the height as well.'),
           option('36 cm³', '36 cm³', '4 × 3 × 3 là diện tích xung quanh tính bằng cm².', '4 × 3 × 3 gives lateral area in cm².')
-        ], 'V = 3 × 3 × 3 = 27 cm³.', 'V = 3 × 3 × 3 = 27 cm³.', pic(figCubeLayers, 'Khối lập phương cạnh 3 cm chia làm ba lớp bằng nhau.', 'A 3 cm cube split into three equal layers.'))
+        ], 'V = 3 × 3 × 3 = 27 cm³.', 'V = 3 × 3 × 3 = 27 cm³.', pic(figCubeLayers, 'Khối lập phương cạnh 3 cm chia làm ba lớp bằng nhau.', 'A 3 cm cube split into three equal layers.')),
+        ask('p-box-parts', 'explain', 'Đường chéo của hình hộp chữ nhật nối hai đỉnh nào, và có mấy đường?', 'Which two vertices does a diagonal of a rectangular prism join, and how many are there?', [
+          option('Hai đỉnh đối nhau, không cùng nằm trên mặt nào. Có 4 đường.', 'Two opposite vertices that share no face. There are 4.', 'Mỗi đỉnh có đúng một đỉnh đối nhau qua lòng hộp. 8 đỉnh ghép thành 4 cặp.', 'Each vertex has exactly one opposite vertex through the inside. 8 vertices make 4 pairs.', true),
+          option('Hai đỉnh cùng nằm trên một mặt. Có 12 đường.', 'Two vertices on the same face. There are 12.', 'Đoạn đó là đường chéo của một mặt, nằm trên mặt hộp. Đường chéo của hình hộp đi xuyên qua lòng hộp.', 'That is a diagonal of one face, lying on the surface. A diagonal of the prism goes through the inside.'),
+          option('Hai đỉnh kề nhau. Có 12 đường.', 'Two neighbouring vertices. There are 12.', 'Đoạn nối hai đỉnh kề nhau là một cạnh. Hình hộp có 12 cạnh.', 'A segment joining neighbouring vertices is an edge. The prism has 12 edges.')
+        ], 'Hình hộp chữ nhật có 8 đỉnh, 12 cạnh và 4 đường chéo. Mỗi đường chéo nối hai đỉnh đối nhau qua lòng hộp.', 'A rectangular prism has 8 vertices, 12 edges and 4 diagonals. Each diagonal joins two opposite vertices through the inside.', pic(figDiagonal, 'Khung hộp chữ nhật, nét đứt cam là một đường chéo.', 'Wireframe box with one diagonal dashed in orange.'))
       ] },
       apply: {
         intro: q('Muốn mua giấy bọc, con chọn đúng các mặt cần bọc. Muốn biết hộp chứa được bao nhiêu, con tính phần không gian trong lòng hộp.', 'To buy wrapping paper, decide which faces need covering. To find how much a box holds, calculate the space inside.'),
@@ -183,7 +188,12 @@
             option('90 cm³', '90 cm³', 'Diện tích đáy là (6 + 3) × 4 : 2 = 18 cm². Nhân 18 với 5.', 'The base area is (6 + 3) × 4 ÷ 2 = 18 cm². Multiply 18 by 5.', true),
             option('72 cm³', '72 cm³', '4 cm là chiều cao của hình thang đáy. Cạnh bên của khối dài 5 cm.', 'The 4 cm is the trapezium’s height. The solid’s lateral edges measure 5 cm.'),
             option('180 cm³', '180 cm³', 'Diện tích hình thang cần chia 2. Thể tích chỉ lấy diện tích một đáy nhân chiều cao.', 'The trapezium area needs division by 2. Volume uses the area of only one base.')
-          ], 'Một đáy có diện tích 18 cm². Nhân với chiều cao 5 cm thì V = 18 × 5 = 90 cm³.', 'One base has area 18 cm². Along the height of 5 cm, V = 18 × 5 = 90 cm³.', pic(figTrapBase, 'Hình thang vuông có hai cạnh song song 6 cm và 3 cm, cách nhau 4 cm.', 'Right trapezium with parallel sides of 6 cm and 3 cm, 4 cm apart.'))
+          ], 'Một đáy có diện tích 18 cm². Nhân với chiều cao 5 cm thì V = 18 × 5 = 90 cm³.', 'One base has area 18 cm². Along the height of 5 cm, V = 18 × 5 = 90 cm³.', pic(figTrapBase, 'Hình thang vuông có hai cạnh song song 6 cm và 3 cm, cách nhau 4 cm.', 'Right trapezium with parallel sides of 6 cm and 3 cm, 4 cm apart.')),
+          ask('a-box-paper', 'real-world', 'Hộp bánh hình hộp chữ nhật dài 20 cm, rộng 10 cm, cao 8 cm. Dán giấy quanh bốn mặt bên thì cần bao nhiêu giấy?', 'A cake box is a rectangular prism 20 cm long, 10 cm wide and 8 cm high. How much paper covers its four side faces?', [
+            option('480 cm²', '480 cm²', 'Chu vi đáy 2 × (20 + 10) = 60 cm, nhân chiều cao 8 cm.', 'The base perimeter is 2 × (20 + 10) = 60 cm; multiply by the 8 cm height.', true),
+            option('240 cm²', '240 cm²', '20 + 10 mới là nửa chu vi đáy. Bốn mặt bên đi hết cả vòng đáy.', '20 + 10 is only half the base perimeter. The four side faces go all the way round.'),
+            option('880 cm²', '880 cm²', 'Con cộng cả hai đáy 20 × 10. Đề chỉ dán bốn mặt bên.', 'You added both 20 × 10 bases. Only the four side faces are covered.')
+          ], 'Sxq = 2 × (20 + 10) × 8 = 60 × 8 = 480 cm².', 'Lateral area = 2 × (20 + 10) × 8 = 60 × 8 = 480 cm².')
         ],
         mission: q('Con tìm một hộp giấy trong nhà. Chỉ ra hai mặt con chọn làm đáy, rồi dùng ngón tay lần theo các mặt bên.', 'Find a cardboard box. Point to your chosen pair of bases, then trace the side faces with your finger.')
       },

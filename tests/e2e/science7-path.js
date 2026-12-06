@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const L = require('./lib');
-const COURSES = [['hoahoc7', 'c7-atom-parts'], ['vatly7', 'p7-speed-calc']];
+const COURSES = [['hoahoc7', 'c7-atom-parts'], ['vatly7', 'p7-speed-calc'], ['sinhhoc7', 'b7-ps-factors']];
 
 (async () => {
   const { browser, page, errors } = await L.open({ viewport: 'phone' });
@@ -32,11 +32,17 @@ const COURSES = [['hoahoc7', 'c7-atom-parts'], ['vatly7', 'p7-speed-calc']];
     await route('#/semester-review', '[data-semester-question]');
     const exam = await page.evaluate(() => KL.semesterExams.science7.groups());
     const wrongSkills = new Set(COURSES.map(([, id]) => id));
-    const choices = await page.evaluate((groups) => groups.filter((group) => !group.optional).flatMap((group) => group.items.map((item) => ({
+    // the biology part of the review is optional (taught in semester 1 by some schools): tick it, so Sinh 7 gets evidence too
+    const bio = exam.findIndex((group) => group.optional && /Sinh/.test(group.title.vi));
+    assert.ok(bio >= 0, 'optional biology part');
+    await page.check('[data-act="semester-optional"][data-part="' + bio + '"]');
+    const choices = await page.evaluate((groups) => groups.flatMap((group, g) => group.items.map((item) => ({
+      group: g, optional: group.optional,
       skill: KL.today.skillOf(item.lesson, item.question.id).id,
       options: item.question.options.map((o) => ({ correct: !!o.correct, text: o.text.vi.replace(/\*\*/g, '') }))
     }))), exam);
     for (let i = 0; i < choices.length; i++) {
+      if (choices[i].optional && choices[i].group !== bio) continue;   // the other optional part stays off
       const row = choices[i], wrong = wrongSkills.delete(row.skill);
       const opt = row.options.find((o) => o.correct !== wrong);
       await page.locator('[data-semester-question="' + (i + 1) + '"] label').filter({ hasText: opt.text }).first().click();
@@ -71,6 +77,6 @@ const COURSES = [['hoahoc7', 'c7-atom-parts'], ['vatly7', 'p7-speed-calc']];
       assert.equal(await page.locator('[data-path-report][data-course="' + course + '"]:not([data-path-report="' + learner + '"])').filter({ hasText: /chưa ôn lần nào/ }).count(), 1);
     }
     assert.deepEqual(errors, []);
-    console.log('Hóa 7 và Lý 7: đầu vào, đề ôn → luyện → ôn lại → báo cáo, 390 px.');
+    console.log('Hóa 7, Lý 7 và Sinh 7: đầu vào, đề ôn → luyện → ôn lại → báo cáo, 390 px.');
   } finally { await browser.close(); }
 })().catch((error) => { console.error(error); process.exitCode = 1; });

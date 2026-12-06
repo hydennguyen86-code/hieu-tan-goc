@@ -74,7 +74,7 @@
       var svg = el('svg', { viewBox: '0 0 120 60', width: w, height: Math.round(w / 2), 'aria-hidden': 'true', focusable: 'false' });
       svg.appendChild(el('rect', { x: 2, y: 2, width: 116, height: 56, rx: 7, fill: l.f, stroke: l.s, 'stroke-width': 3 }));
       svg.appendChild(el('rect', { x: 9, y: 9, width: 102, height: 42, rx: 4, fill: 'none', stroke: l.t, 'stroke-width': 1.5, opacity: 0.45 }));
-      svg.appendChild(el('text', { x: 60, y: 39, 'text-anchor': 'middle', 'font-size': len > 6 ? 21 : 25, 'font-weight': 800, fill: l.t, text: model.fmtVi(den) }));
+      svg.appendChild(el('text', { x: 60, y: 39, 'text-anchor': 'middle', 'font-size': len > 6 ? 25 : 28, 'font-weight': 800, fill: l.t, text: model.fmtVi(den) }));
       return svg;
     }
     function seg(label, options, get, set, role) {

@@ -3,9 +3,10 @@
 App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 1 đến lớp 9 (lớp 1 mới có 2 bài mẫu), theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
 
 Đọc theo thứ tự này trước khi viết một dòng nào:
-1. `docs/SPEC.md` §3 (cấu trúc bài), §8 (quy ước nội dung), §21 (**hình trước, chữ sau**: bắt buộc).
-2. **Bài mẫu lớp 3:** `lessons/m3-mul-div/lesson.js` + `tests/m3-mul-div.test.js`.
-3. Bài cùng môn, cùng lớp đã chuyển sang kiểu hình (mọi bài trong `lessons/` hiện đều đã chuyển).
+1. Mục **Cấu trúc của app** ngay dưới đây: 7 bước gốc và 4 cách bổ sung.
+2. `docs/SPEC.md` §3 (schema bài), §8 (quy ước nội dung), §21 (**hình trước, chữ sau**: bắt buộc).
+3. **Bài mẫu lớp 3:** `lessons/m3-mul-div/lesson.js` + `tests/m3-mul-div.test.js`.
+4. Bài cùng môn, cùng lớp đã chuyển sang kiểu hình (mọi bài trong `lessons/` hiện đều đã chuyển).
 
 Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`) thì đọc thêm `docs/THI-THU-HK2.md` và `docs/SPEC.md` §22.
 
@@ -15,6 +16,75 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 - **Song ngữ là thế mạnh.** Mọi chữ đều có `{ vi, en }`. Bé tự chọn VI, VI+EN hoặc EN. Tiếng Việt viết trước, như bố mẹ nói với con. Tiếng Anh là bản dịch tự nhiên (A2 cho lớp 3, B1 cho lớp 7). Không để dấu tiếng Việt trong `en`.
 - **Chính xác là ràng buộc số 1.** Số đếm trong hình phải khớp với chữ. Góc ghi 50° thì phải vẽ đúng 50°. Không bịa số liệu, không bịa link video.
 - **Thưởng nhanh, phản hồi nhanh.** Mỗi câu đúng và mỗi bước xong đều được +1 Huy chương Vàng (`js/quick-gold.js`). Vì vậy câu hỏi nên ngắn, mỗi câu một ý.
+
+## Cấu trúc của app: 7 bước gốc + 4 cách bổ sung
+
+**7 bước gốc là xương sống và bắt buộc với mọi bài.** Bốn cách bổ sung là các lớp gắn thêm vào những bước đó. Tuỳ bài và chủ đề, bài có thể dùng một vài cách, dùng cả bốn, hoặc không dùng cách nào. Cách bổ sung không được thay một bước gốc và không được làm bài vượt giới hạn chữ.
+
+### 7 bước gốc (schema ở `docs/SPEC.md` §3; `KL.validate.lesson` kiểm)
+
+| # | Khoá | Tên trong app | Bé làm gì | Ràng buộc chính |
+|---|---|---|---|---|
+| 1 | `hook` | Đoán thử | Gặp một tình huống và đoán trước khi được dạy | 2–4 lựa chọn, có `reveal` |
+| 2 | `explore` | Khám phá | Thao tác trên widget để tự thấy quy luật | 2–5 nhiệm vụ; nhiệm vụ `auto` do widget tự tích; widget tự viết, chạy offline |
+| 3 | `why` | Vì sao? | Mở từng mắt xích lập luận, trả lời câu kiểm | 3–14 khối, có ≥ 1 `chain` và ≥ 1 `check` |
+| 4 | `summary` | Sơ đồ | Xem sơ đồ hình: ý giữa và 3–5 ô | 3–6 `keyPoints`; `links` giải thích từng bài tiền đề |
+| 5 | `practice` | Luyện tập | Làm 4–8 câu, mỗi câu một ý | ≥ 1 `find-error`, ≥ 1 `what-if`, ≤ 2 `compute` |
+| 6 | `apply` | Thực tế | Dùng ý vừa học vào tình huống thật | 2–5 câu |
+| 7 | `review` | Ghi nhớ | Lật thẻ, tự chấm, app hẹn ngày ôn (FSRS) | 5–10 thẻ |
+
+### 4 cách bổ sung
+
+| Cách | Gắn vào | Dùng khi | Không dùng khi | Trạng thái |
+|---|---|---|---|---|
+| **A. Câu hỏi sinh theo tham số** (`KL.gen`) | Bước 5, bước 6, luyện kỹ năng và ôn lại trong "Hôm nay học gì?" | Kỹ năng có quy trình lặp được với số khác: thứ tự tính, chia, phân số, đổi đơn vị, công thức `v = s : t`, khối lượng mol… | Câu `find-error`, `what-if`, `connect` (người soạn tự viết); câu có hình | Có từ PR #53: `js/gen.js`, 8 mẫu Toán 3 ở `js/gen-toan3.js` (kỹ năng `ex-order`, `ex-left`) |
+| **B. Yêu cầu cần đạt** (Chương trình GDPT 2018), trường `yccd` | Mỗi kỹ năng trong `SKILLS` (`js/today.js`) và `js/skill-map.js`, không gắn vào bước | Mọi kỹ năng mới hoặc kỹ năng đang sửa. Làm Toán 3 và Toán 7 trước | Không có ngoại lệ | Có từ PR #53 cho Toán 3, nguyên văn (`KL.skillMap.yccd.toan3`, `yccdOf3`); bảng phủ báo yêu cầu nào chưa có kỹ năng |
+| **C. Mô phỏng PhET** (trường `explore.phet`, đã có) | Bước 2, luôn đứng sau widget tự viết | Có đúng một mô phỏng dạy đúng ý chính của bài (Vật lý, Hoá, một số bài Toán như phân số, diện tích) | Mô phỏng chỉ "na ná", hoặc chỉ để trang trí | Hiện nạp iframe từ phet.colorado.edu khi bé bấm, ghi công CC BY-NC 4.0. Bản lưu trong máy chưa làm |
+| **D. Illustrative Mathematics K–5** | Bước 1, 2, 3 và 6 của Toán lớp 1–5, ở khâu soạn | Cần tình huống hay hoặc cách vẽ mô hình (thanh, lưới, trục số) để bé thấy ý | Chép chữ, chép hình, chép bài tập | Nguồn ý tưởng, không phải dữ liệu. Chưa có trang "Nguồn tham khảo" |
+
+**A. Câu hỏi sinh theo tham số.**
+- Một mẫu (`KL.gen.define({ id, lesson, skill, yccd, level, make(rng) })` trong `js/gen.js`) sinh ra nhiều câu cùng kỹ năng với số khác nhau. Mỗi câu sinh có mã `gen.<mẫu>.<seed>` (ví dụ `gen.ex3-add-mul.42`, seed từ 1 đến 99 991): cùng mã luôn ra cùng một câu. Vì vậy nhật ký lỗi, lịch ôn, trang Bố mẹ và bằng chứng kỹ năng vẫn chạy như câu viết tay. Không dùng `#` trong mã vì `#` đụng đường dẫn của app.
+- Mẫu tự tính đáp án bằng JS, không bao giờ để AI tính. Câu sinh ra là câu `numeric`, `kind: 'compute'`. `KL.gen.forSkill(skill, n, used)` lấy câu mới chưa dùng cho phần luyện và hỏi lại.
+- Mẫu của từng môn, từng lớp nằm trong tệp riêng (Toán 3: `js/gen-toan3.js`).
+- Mỗi mẫu tự ràng buộc tham số trong phạm vi của lớp và trong SGK. Ví dụ lớp 3: số ≤ 100 000, phép chia luôn hết khi đề nói "chia đều".
+- Bộ sinh hiện chưa có hình. Khi thêm hình, hình phải vẽ theo đúng tham số và test phải đếm được.
+- `errors` (thành `commonErrors`) sinh từ đúng lỗi điển hình của kỹ năng (ví dụ cộng trước nhân sau), không lấy số ngẫu nhiên. Lỗi nào trùng đáp án hoặc trùng nhau thì bộ sinh tự bỏ.
+- `tests/gen.test.js` chạy mọi mẫu với nhiều seed (hiện 600, không dưới 200) và kiểm: đáp số đúng theo một cách tính độc lập, không có hai lựa chọn trùng nhau, tiếng Việt và tiếng Anh đủ, chữ trong giới hạn.
+- Câu viết tay vẫn giữ. Câu sinh dùng để luyện thêm và ôn lại, không thay câu đã kiểm định (xem lỗi 6 bên dưới).
+
+**B. Yêu cầu cần đạt.**
+- Danh sách yêu cầu của từng lớp: Toán 3 trong `js/skill-map.js` (`KL.skillMap.yccd.toan3`). Mỗi ô "Nội dung" của bảng chương trình là một mục `{ id, strand, content, vi: [các yêu cầu chép nguyên văn], checked }`. Mã do app đặt theo mạch kiến thức, ví dụ `T3-SO-1`, `T3-PT-4`, vì văn bản Chương trình không đánh mã.
+- Mỗi kỹ năng gắn đúng một mã (Toán 3: bảng `yccdOf3`, kỹ năng nhận trường `yccd`). Một yêu cầu có thể cần nhiều kỹ năng.
+- Nguồn: Chương trình GDPT 2018 (Thông tư 32/2018/TT-BGDĐT), bảng "Nội dung | Yêu cầu cần đạt" của từng lớp. Toán 3 đã chép nguyên văn và đối chiếu ngày 06/12/2026 với bản đăng trên hoatieu.vn; chú thích đầu danh sách ghi nguồn và ngày. Mục đã chép nguyên văn thì đặt `checked: true`. Mục nào chưa đọc được văn bản gốc thì để lời tóm tắt với `checked: false`, không bịa câu. Công thức là ảnh trong bản gốc thì viết lại thành chữ và ghi chú.
+- Sau khi gắn mã, chạy `node tools/skill-coverage.js --write`: bảng phủ phải liệt kê được những yêu cầu chưa có kỹ năng nào.
+- Chỗ không chắc yêu cầu nào thì ghi vào báo cáo cuối để người khác xem lại, không đoán.
+
+**C. Mô phỏng PhET.**
+- PhET luôn là phần phụ. Bài vẫn phải học trọn vẹn được bằng widget tự viết khi không có mạng hoặc không có mô phỏng. Nhiệm vụ `auto` không bao giờ dựa vào PhET.
+- Giấy phép: mô phỏng PhET phát hành từ 29/03/2026 (gồm mọi bản `latest` app đang nạp) dùng **CC BY-NC 4.0**. Đã kiểm trên phet.colorado.edu/en/licensing ngày 06/12/2026. Vì vậy:
+  - App chỉ dùng phi thương mại: không thu tiền, không quảng cáo, không dùng hình mô phỏng để quảng bá.
+  - Ghi công đúng câu PhET yêu cầu, đặt sát chỗ dùng: "Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under CC BY-NC 4.0 (https://phet.colorado.edu)." Được dịch câu này (`phetCredit` trong `js/i18n.js`), không được sửa nội dung.
+  - Không che hay thay logo PhET trong mô phỏng.
+- **Không đưa tệp PhET vào repo công khai.** Bản tải về để ở một thư mục riêng trên MacBook. Bài chỉ hiện mô phỏng khi máy có tệp.
+- Chỉ đặt `locale: 'vi'` khi đã mở mô phỏng và thấy có bản tiếng Việt. Không phải mô phỏng nào cũng có bản dịch.
+- `task` nói rõ bé thao tác gì và nhìn gì, theo thứ tự: dự đoán → thao tác → giải thích.
+
+**D. Illustrative Mathematics K–5.**
+- Đọc để lấy ý tình huống và cách vẽ mô hình, rồi viết lại từ đầu theo SGK Kết nối tri thức, với số liệu và bối cảnh Việt Nam.
+- Không chép chữ, hình hay bài tập vào app.
+- Bài nào lấy ý từ đây thì ghi nguồn (tên bài hoặc đơn vị của họ) vào spec của bài. App chưa có trang "Nguồn tham khảo"; khi có thì nguồn được đưa lên trang đó.
+
+### Chọn cách theo chủ đề
+
+| Loại bài | 7 bước | A. Câu sinh | B. YCCĐ | C. PhET | D. IM K–5 |
+|---|---|---|---|---|---|
+| Toán tính toán, quy tắc (thứ tự tính, chia, phân số, đa thức) | ✔ | thường có | ✔ | hiếm | lớp 1–5 |
+| Toán hình học, đo lường | ✔ | hiếm (bộ sinh chưa vẽ hình) | ✔ | hiếm | lớp 1–5 |
+| Vật lý, Hoá (KHTN) | ✔ | khi có công thức tính | ✔ | khi có mô phỏng khớp | không |
+| Sinh học, Khoa học tiểu học | ✔ | hiếm | ✔ | hiếm | không |
+| Lớp 1–2 (`docs/LOP1-LOP2.md`) | ✔ theo luật riêng | chỉ `mcq` 2 đáp án có hình | ✔ | không | ✔ |
+
+Spec của mỗi bài (`docs/spec-lop*/<id>.md` hoặc tài liệu đợt) phải ghi bài dùng cách nào, không dùng cách nào và vì sao. Ví dụ: "Không dùng câu sinh: hình tam giác phải vẽ tay để góc đúng."
 
 ## Cách viết một bài theo kiểu hình
 
@@ -84,6 +154,8 @@ Chi tiết, việc đã làm và điều kiện của từng hướng: `docs/NAM
 
 1. **Biết nên học gì.** Cụm có kiểm tra đầu vào: mỗi kỹ năng 1 câu, và còn ít nhất 2 câu khác để luyện và hỏi lại. Khi chưa đủ dữ liệu, app hiện "cần kiểm tra thêm", không đoán.
 2. **Luyện và ôn theo kỹ năng.** Mọi câu được xếp đúng một kỹ năng (`js/skill-map.js` hoặc `SKILLS` trong `js/today.js`; `tests/skill-map.test.js` phải xanh). Có câu biến thể khi phù hợp. Bằng chứng tách rõ ba trường hợp: tự làm đúng, đúng sau gợi ý, tự làm đúng ở lần ôn sau. Sau đó chạy lại `node tools/skill-coverage.js --write`.
+   - Kỹ năng tính toán có thể thêm **mẫu câu sinh theo tham số** (cách A ở mục Cấu trúc). Câu có hình, câu tìm lỗi sai, câu "nếu… thì…" vẫn soạn tay.
+   - Mỗi kỹ năng gắn một mã **yêu cầu cần đạt** (cách B). Toán 3 đã gắn, lời yêu cầu chép nguyên văn chương trình (`checked: true`).
 3. **Kết quả dẫn tới việc làm tiếp.** Câu đề thi thử của cụm được gắn kỹ năng, nên kết quả có nút "Luyện phần này". Trang Bố mẹ dùng cùng dữ liệu và hiển thị riêng từng bé.
 4. **Thao tác để hiểu, rồi tự giải.** Mô phỏng chỉ dùng khi nó dạy ý chính, theo thứ tự dự đoán → thao tác → giải thích. Sau đó có một câu mới cùng kỹ năng để kiểm tra bé tự vận dụng. Nhiệm vụ tự động phải do widget tự tích, có driver thật trong `tests/e2e/drivers-*.js`.
 5. **Kiểm thử trước và sau khi phát hành.** CI (`node tests/e2e/critical.js`) xanh trên commit sẽ gộp. Luồng trên điện thoại, lưu và phục hồi tiến độ, tách hồ sơ và đường dẫn bài đều đã kiểm. Sau khi triển khai, chạy `tools/check-deploy.js` và mở một bài thật (xem `docs/TRIEN-KHAI.md`).

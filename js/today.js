@@ -25,9 +25,9 @@
   var FOLLOW_DAYS = 3, MANY_DUE = 5, MIN_PER_Q = 1.5, MIN_PER_CARD = 0.5;
   var COURSE = 'toan7';   // the first pilot; COURSES lists every course the card works for
   var COURSES = { 3: 'toan3', 7: 'toan7' };
-  var SCIENCE = { hoahoc7: 'chemistry', vatly7: 'physics', sinhhoc8: 'biology' };
-  var SCIENCE_GRADE = { hoahoc7: 7, vatly7: 7, sinhhoc8: 8 };
-  var LABEL = { hoahoc7: { vi: 'Hóa học 7', en: 'Grade 7 chemistry' }, vatly7: { vi: 'Vật lý 7', en: 'Grade 7 physics' }, sinhhoc8: { vi: 'Sinh học 8', en: 'Grade 8 biology' }, toan3: { vi: 'Toán 3', en: 'Toán 3' }, toan7: { vi: 'Toán 7', en: 'Toán 7' } };
+  var SCIENCE = { hoahoc7: 'chemistry', vatly7: 'physics', sinhhoc7: 'biology', sinhhoc8: 'biology' };
+  var SCIENCE_GRADE = { hoahoc7: 7, vatly7: 7, sinhhoc7: 7, sinhhoc8: 8 };
+  var LABEL = { hoahoc7: { vi: 'Hóa học 7', en: 'Grade 7 chemistry' }, vatly7: { vi: 'Vật lý 7', en: 'Grade 7 physics' }, sinhhoc7: { vi: 'Sinh học 7', en: 'Grade 7 biology' }, sinhhoc8: { vi: 'Sinh học 8', en: 'Grade 8 biology' }, toan3: { vi: 'Toán 3', en: 'Toán 3' }, toan7: { vi: 'Toán 7', en: 'Toán 7' } };
   var SESSION = 3, MIX = 4, EVIDENCE_CAP = 20, WHERE_PER_CLUSTER = 2;
 
   /* Skills of Toán 7 that really exist in the lessons: each lists the question ids (checks, practice, apply) that test it.
@@ -57,9 +57,10 @@
     S('tri-perp', 'm7-triangle-sides', 'đường vuông góc và đường xiên', 'perpendicular and oblique segments', 'p-perp c-perp-short c-perp-far a-wire a-roof'),
     S('cong-sum', 'm7-congruent-triangles', 'tổng ba góc của tam giác', 'the angle sum of a triangle', 'p-angle p-equal-base p-two-obtuse p-sum-error a-plot'),
     S('cong-case', 'm7-congruent-triangles', 'các trường hợp bằng nhau của tam giác', 'the congruence cases for triangles', 'c-included p-scale p-ssa p-order p-asa a-frames a-hinge'),
-    S('prism-faces', 'm7-prisms', 'mặt, cạnh và hình khai triển của lăng trụ', 'faces, edges and nets of prisms', 'c-count p-cube p-net a-cover'),
-    S('prism-volume', 'm7-prisms', 'thể tích hình hộp, lăng trụ', 'volume of boxes and prisms', 'p-double p-cube-volume a-trapezium'),
-    S('prism-lateral', 'm7-prisms', 'diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng', 'lateral area of boxes, cubes and right prisms', 'p-lateral-box p-lateral-err p-lateral-shape a-lateral-prism a-lateral-cube'),
+    S('box-cube', 'm7-prisms', 'hình hộp chữ nhật, hình lập phương: yếu tố và thể tích', 'rectangular prisms and cubes: parts and volume', 'p-cube p-cube-volume p-box-parts'),
+    S('prism-faces', 'm7-prisms', 'mặt, cạnh và hình khai triển của lăng trụ', 'faces, edges and nets of prisms', 'c-count p-net a-cover'),
+    S('prism-volume', 'm7-prisms', 'thể tích lăng trụ đứng', 'volume of right prisms', 'p-double a-trapezium'),
+    S('prism-lateral', 'm7-prisms', 'diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng', 'lateral area of boxes, cubes and right prisms', 'p-lateral-box p-lateral-err p-lateral-shape a-lateral-prism a-lateral-cube a-box-paper'),
     /* lessons of the đợt 8 handoff (PR #22) */
     S('pow-sign', 'm7-powers', 'dấu của luỹ thừa có cơ số âm', 'the sign of a power with a negative base', 'c-sign p-paren p-classify p-whatif p-val p-connect a-sign'),
     S('pow-rules', 'm7-powers', 'nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa', 'multiplying and dividing powers of one base, and a power of a power', 'c-samebase c-powpow p-order'),
@@ -88,11 +89,16 @@
     S('alt-circum', 'm7-triangle-perpendicular-altitudes', 'điểm cách đều ba đỉnh (giao ba đường trung trực)', 'the point equally far from the three vertices (where the perpendicular bisectors meet)', 'q-obis q-well q-connect'),
   ];
   SKILLS.forEach(function (s) { s.course = 'toan7'; });
-  ['toan3', 'hoahoc7', 'vatly7', 'sinhhoc8'].forEach(function (course) {
+  ['toan3', 'hoahoc7', 'vatly7', 'sinhhoc7', 'sinhhoc8'].forEach(function (course) {
     ((KL.skillMap && KL.skillMap[course]) || []).forEach(function (s) { s.course = course; SKILLS.push(s); });
   });
   var BY_Q = {}, BY_ID = {};
   SKILLS.forEach(function (s) { BY_ID[s.id] = s; s.qs.forEach(function (q) { BY_Q[s.lesson + '|' + q] = s; }); });
+  /* Yêu cầu cần đạt (Chương trình 2018): KL.skillMap.yccdOf[course][skill id] -> mã (js/yccd-toan7.js, js/skill-map-sinh7.js; Toán 3
+   * gắn sẵn trong js/skill-map.js). A generated question carries the requirement of its skill. */
+  var YOF = (KL.skillMap && KL.skillMap.yccdOf) || {};
+  SKILLS.forEach(function (s) { if (!s.yccd && YOF[s.course] && YOF[s.course][s.id]) s.yccd = YOF[s.course][s.id]; });
+  if (KL.gen) KL.gen.templates().forEach(function (t) { if (!t.yccd && BY_ID[t.skill]) t.yccd = BY_ID[t.skill].yccd || null; });
   var TAGS = (KL.skillMap && KL.skillMap.tags) || {};
 
   function now() { return KL.now ? KL.now() : new Date(); }
@@ -123,6 +129,8 @@
   }
   /** The skill a question belongs to. Mock-exam questions and unmapped ones fall back to their lesson. */
   function skillOf(lessonId, qid) {
+    var gs = KL.gen && KL.gen.isId(qid) && KL.gen.skillOf(qid);
+    if (gs && BY_ID[gs] && BY_ID[gs].lesson === lessonId) return BY_ID[gs];
     var s = BY_Q[lessonId + '|' + qid];
     if (s) return s;
     var tag = TAGS[lessonId] && TAGS[lessonId][qid];
@@ -145,7 +153,24 @@
     (profile.mistakes || []).forEach(function (m) { if (m.lesson === skill.lesson && !m.fast) wrong[m.q] = true; });
     var pool = skill.qs.filter(function (q) { return q !== fromQ && KL.guard.findQuestion(skill.lesson, q) && KL.guard.findQuestion(skill.lesson, q).q; });
     var fresh = pool.filter(function (q) { return !wrong[q]; });
-    return (fresh.length ? fresh : pool)[0] || null;
+    if (fresh.length) return fresh[0];
+    var made = genIds(profile, skill, 1, [fromQ]);   // every lesson question of the skill was missed once: a generated one (js/gen.js)
+    return made[0] || pool[0] || null;
+  }
+  /* ---------- generated questions (js/gen.js): 'gen.<template>.<seed>', fresh seeds per child ---------- */
+  /** Generated ids of a skill this child has already met (evidence or mistake log). */
+  function genSeen(profile, skill) {
+    var seen = {};
+    if (!profile) return seen;
+    ((state(profile).evidence || {})[skill.id] || []).forEach(function (e) { if (e.q && KL.gen.isId(e.q)) seen[e.q] = true; });
+    (profile.mistakes || []).forEach(function (m) { if (m.lesson === skill.lesson && KL.gen.isId(m.q)) seen[m.q] = true; });
+    return seen;
+  }
+  function genIds(profile, skill, n, avoid) {
+    if (!KL.gen || !skill || skill.fallback) return [];
+    var seen = genSeen(profile, skill);
+    (avoid || []).forEach(function (q) { seen[q] = true; });
+    return KL.gen.forSkill(skill.id, n, seen, profile ? profile.id : '');
   }
 
   /* ---------------- evidence per skill (profile.today.evidence) ----------------
@@ -202,12 +227,15 @@
     return out;
   }
 
-  /** Every question that tests a skill: the lesson's own questions, then tagged drill-set questions (Toán 7 sets).
-   *  Mock-exam questions are left out on purpose: they stay fresh for the test. [{ lesson, q, question, src }] */
-  function poolOf(skill) {
+  /** Every question that tests a skill: the lesson's own questions, then generated ones (js/gen.js, fresh seeds for `profile`),
+   *  then tagged drill-set questions (Toán 7 sets). Mock-exam questions are left out on purpose: they stay fresh for the test.
+   *  [{ lesson, q, question, src: 'lesson' | 'gen' | 'drill' }] */
+  function poolOf(skill, profile) {
     if (!skill || skill.fallback) return [];
     var out = [];
     skill.qs.forEach(function (q) { var hit = KL.guard.findQuestion(skill.lesson, q); if (hit && hit.q) out.push({ lesson: skill.lesson, q: q, question: hit.q, src: 'lesson' }); });
+    var nGen = KL.gen ? Math.max(2, KL.gen.templates(skill.id).length) : 0;
+    genIds(profile, skill, nGen).forEach(function (q) { out.push({ lesson: skill.lesson, q: q, question: KL.gen.question(skill.lesson, q), src: 'gen' }); });
     Object.keys(TAGS).forEach(function (set) {
       if (set.indexOf('luyen-') !== 0) return;
       var ex = KL.semesterExams && KL.semesterExams[set];
@@ -222,7 +250,7 @@
     var last = {};
     (evidenceOf(profile)[skill.id] || []).forEach(function (e) { if (e.q) last[e.lesson + '|' + e.q] = e.at; });
     avoid = avoid || [];
-    var pool = poolOf(skill).filter(function (x) { return avoid.indexOf(x.q) < 0; });
+    var pool = poolOf(skill, profile).filter(function (x) { return avoid.indexOf(x.q) < 0; });
     pool.sort(function (a, b) {
       var la = last[a.lesson + '|' + a.q] || '', lb = last[b.lesson + '|' + b.q] || '';
       return la === lb ? 0 : la < lb ? -1 : 1;
@@ -301,7 +329,7 @@
 
   var today = KL.today = {
     FOLLOW_DAYS: FOLLOW_DAYS, MANY_DUE: MANY_DUE, SKILLS: SKILLS, COURSE: COURSE, COURSES: COURSES, SESSION: SESSION,
-    coursesOf: coursesOf, label: function (course) { return LABEL[course]; }, pathHref: pathHref,
+    isScience: function (course) { return !!SCIENCE[course]; }, coursesOf: coursesOf, label: function (course) { return LABEL[course]; }, pathHref: pathHref,
     skillOf: skillOf, inCourse: inCourse, courseOf: courseOf, skill: function (id) { return BY_ID[id] || null; },
     evidence: evidenceOf, addEvidence: addEvidence, skillStatus: skillStatus, poolOf: poolOf, chooseQuestions: chooseQuestions, practiceCount: practiceCount,
     placementPlan: placementPlan, recommend: recommend, mixCandidates: mixCandidates, placement: placementState,
@@ -341,8 +369,9 @@
       var s = BY_ID[skillId], st = state(profile);
       if (!s) return null;
       if (st.followups.some(function (f) { return f.skill === s.id && !f.result; })) return null;
-      var pick = chooseQuestions(profile, s, 1, used).filter(function (x) { return x.src === 'lesson'; })[0]
-        || chooseQuestions(profile, s, SESSION + 1).filter(function (x) { return x.src === 'lesson' && used.indexOf(x.q) < 0; })[0];
+      var own = function (x) { return x.src === 'lesson' || x.src === 'gen'; };   // a question the app can open on its own (not a drill-set one)
+      var pick = chooseQuestions(profile, s, 1, used).filter(own)[0]
+        || chooseQuestions(profile, s, SESSION + 1).filter(function (x) { return own(x) && used.indexOf(x.q) < 0; })[0];
       if (!pick) return null;
       var t = at ? new Date(at) : now();
       var f = { skill: s.id, lesson: s.lesson, from: used[0] || pick.q, q: pick.q, fixedAt: t.toISOString(), dueAt: new Date(t.getTime() + days(FOLLOW_DAYS)).toISOString(), result: null, via: 'skill' };

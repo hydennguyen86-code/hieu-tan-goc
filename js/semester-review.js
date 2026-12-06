@@ -152,7 +152,7 @@
         showFeedback(row, selected);
         if (exam !== KL.semesterExams.science7 || !KL.today || !row.item.lesson) return;
         var skill = KL.today.skillOf(row.item.lesson, row.item.question.id);
-        if (skill.fallback || (skill.course !== 'hoahoc7' && skill.course !== 'vatly7')) return;
+        if (skill.fallback || !KL.today.isScience(skill.course)) return;
         KL.today.addEvidence(KL.store.active(), skill.id, { r: selected.choice.correct ? 'solo' : 'miss',
           q: row.item.question.id, lesson: row.item.lesson, src: 'exam' });
         if (!selected.choice.correct) missedSkills[skill.id] = skill;

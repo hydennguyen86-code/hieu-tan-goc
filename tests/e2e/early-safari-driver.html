@@ -4,7 +4,8 @@
        npm run serve (python3 -m http.server 8080, repo root)  ->  http://<address>:8080/tests/e2e/early-safari-driver.html  -> tap "Bắt đầu"
      (serve-learning.py only serves the app's own files, not tests/.)
      It drives the app in the frame below with JavaScript clicks and the device's REAL voice, prints each step,
-     then deletes the test learner it created. (On file:// the browser blocks reading the frame.) -->
+     then deletes the test learner it created. (On file:// the browser blocks reading the frame.)
+     ?storm=40: instead, an impatient child taps 40 times while the voice reads; the voice must not go silent. -->
 <body style="margin:0;font:14px system-ui"><button id="go" style="font:700 20px system-ui;padding:12px 20px;margin:6px">Bắt đầu</button>
 <pre id="o" style="height:160px;overflow:auto;margin:0;padding:6px;background:#111;color:#0f0"></pre>
 <iframe id="f" src="../../index.html#/" style="width:820px;height:900px;border:0;max-width:100%"></iframe>
@@ -121,6 +122,45 @@ async function lesson(id) {
   if (r.status !== 'done' || !r.passed) throw new Error('not done after reload');
   log(id + ': xong 7 bước; tải lại vẫn đã xong (điểm ' + Math.round(r.best * 100) + '%)');
 }
+/* ?storm=N: an impatient child on m1-numbers-10. N taps (Listen again, a small loudspeaker, an answer, Next, Back) every
+ * 0–450 ms WHILE the voice is reading, then "Listen again" must still be read to the end by the real voice (not mute), and
+ * no utterance may be cancelled before it started (js/speak.js; Chrome on Mac goes silent after that). */
+async function storm(n) {
+  var ss = W.speechSynthesis, R = { utts: [], cutBeforeStart: 0, queued: 0 }, sp = ss.speak.bind(ss), cc = ss.cancel.bind(ss);
+  ss.speak = function (u) {
+    var rec = { text: String(u.text), sent: Date.now(), start: null, end: null, cut: false };
+    if (rec.text.trim()) { if (R.utts.some(function (x) { return x.end == null && !x.cut; })) R.queued++; R.utts.push(rec); }
+    var os = u.onstart, oe = u.onend, er = u.onerror;
+    u.onstart = function (e) { rec.start = Date.now(); if (os) os(e); };
+    u.onend = function (e) { rec.end = Date.now(); if (oe) oe(e); };
+    u.onerror = function (e) { rec.end = rec.end || Date.now(); if (er) er(e); };
+    sp(u);
+  };
+  ss.cancel = function () { R.utts.forEach(function (x) { if (x.end == null && !x.cut) { x.cut = true; if (x.start == null) R.cutBeforeStart++; } }); cc(); };
+  W.location.hash = '#/home'; await until(function () { return $('.home'); }, 10000, 'home');
+  await click('.home a[href="#/lesson/m1-numbers-10"]'); await step('hook');
+  await until(function () { return W.KL.speak.status() === 'ok'; }, 8000, 'Vietnamese voice');
+  await quiet(); await click('.step-body[data-step="hook"] .opt[data-opt="0"]');
+  var seed = 7; function rnd(k) { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) % k; }
+  for (var i = 0; i < n; i++) {
+    var st = $('.step-body').getAttribute('data-step'), acts = ['again', 'opt', 'nav'].concat(st === 'hook' ? ['answer'] : []), a = acts[rnd(acts.length)];
+    if (a === 'again') $('[data-act="speak-again"]').click();
+    else if (a === 'opt') { var o = $('.step-body [data-act="speak-opt"]'); (o || $('[data-act="speak-again"]')).click(); }
+    else if (a === 'answer') $('.step-body[data-step="hook"] .opt[data-opt="' + rnd(2) + '"]').click();
+    else if (st === 'hook') { $('[data-act="step-next"]').click(); await step('explore'); }
+    else { $('[data-act="step-back"]').click(); await step('hook'); }
+    await sleep(rnd(450));
+  }
+  await sleep(1200);
+  var n0 = R.utts.length;
+  $('[data-act="speak-again"]').click(); await voice('Nghe lại after the storm');
+  var last = R.utts.slice(n0), ok = last.length && last.every(function (x) { return x.start != null && x.end != null && !x.cut; });
+  var d = R.utts.filter(function (x) { return x.start != null; }).map(function (x) { return x.start - x.sent; }).sort(function (a, b) { return a - b; });
+  log('storm: ' + n + ' taps while reading; then "Nghe lại" read ' + last.length + ' sentence(s), every one started and ended: ' + (ok ? 'yes' : 'NO'));
+  log('start delay median ' + d[Math.floor(d.length / 2)] + ' ms, max ' + d[d.length - 1] + ' ms; cut after start ' + R.utts.filter(function (x) { return x.cut && x.start != null; }).length + ', cut BEFORE start ' + R.cutBeforeStart + ', queued behind another ' + R.queued);
+  ss.speak = sp; ss.cancel = cc;
+  if (!ok || R.cutBeforeStart || R.queued) throw new Error('storm: the voice was cut before it started, queued up, or went silent');
+}
 async function run() {
   var p = null, before = null;
   try {
@@ -130,7 +170,9 @@ async function run() {
     p = W.KL.store.createProfile('Thu tu dong', 1); W.KL.store.setActive(p.id);
     // unlock order: m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole
     var ids = (location.search.match(/[?&]lessons=([\w,-]+)/) || [0, 'm1-numbers-10,s1-senses,m1-compare,m1-part-whole,m1-add-sub-10'])[1].split(',');
-    for (var x = 0; x < ids.length; x++) await lesson(ids[x]);
+    var nStorm = +((location.search.match(/[?&]storm=(\d+)/) || [0, 0])[1]);
+    if (nStorm) await storm(nStorm);
+    else for (var x = 0; x < ids.length; x++) await lesson(ids[x]);
     log('DONE OK');
   } catch (e) { log('FAIL ' + e.message); }
   finally {   // remove the test learner so the real family list stays as it was
