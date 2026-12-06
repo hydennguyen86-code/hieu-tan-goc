@@ -399,7 +399,7 @@
               { text: { vi: '√9 chỉ là căn không âm, tức là 3', en: '√9 is only the non-negative root: 3' }, correct: true, feedback: { vi: 'Chính xác. 9 đúng là có hai căn bậc hai, nhưng kí hiệu √9 chỉ lấy căn không âm. Căn âm phải viết là −√9.', en: 'Exactly. 9 does have two square roots, but the sign √9 takes only the non-negative one. The negative root is written −√9.' } },
               { text: { vi: 'Không sai, vì 9 có hai căn bậc hai', en: 'Nothing, since 9 has two square roots' }, feedback: { vi: '9 có hai căn bậc hai là đúng, nhưng √9 chỉ là một số không âm. Nếu √9 = ±3 thì √9 sẽ là hai số cùng lúc.', en: 'It is true that 9 has two square roots, but √9 is one non-negative number. If √9 = ±3, it would be two numbers at once.' } },
               { text: { vi: 'Phải viết √9 = −3 mới đúng', en: 'He should write √9 = −3' }, feedback: { vi: '−3 là căn âm, viết là −√9. Còn √9 luôn không âm.', en: '−3 is the negative root, written −√9. √9 itself is never negative.' } },
-              { text: { vi: 'Phải viết √9 = 4,5 vì 9 : 2 = 4,5', en: 'It is √9 = 4.5, as 9 : 2 = 4.5' }, feedback: { vi: 'Lấy căn không phải chia đôi. Thử lại thấy 4,5² = 20,25, không phải 9.', en: 'Taking a root is not halving. Check: 4.5² = 20.25, not 9.' } }
+              { text: { vi: 'Phải viết √9 = 4,5 vì 9 : 2 = 4,5', en: 'It is √9 = 4.5, as 9 : 2 = 4.5' }, feedback: { vi: 'Lấy căn không phải chia đôi. Thử lại: 4,5² = 20,25, không phải 9.', en: 'Taking a root is not halving. Check: 4.5² = 20.25, not 9.' } }
             ],
             explain: { vi: '"Căn bậc hai của 9" là hai số 3 và −3; còn "√9" là một số, bằng 3.', en: '"The square roots of 9" are two numbers, 3 and −3; "√9" is one number, 3.' } },
 
