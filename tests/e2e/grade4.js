@@ -17,7 +17,7 @@ async function check(cond, msg) { if (!cond) throw new Error(msg); }
     await page.click('[data-act="new-learner"]');
     await page.waitForSelector('[data-view="profile-create"]');
     const grades = await page.$$eval('#learner-grade option', (os) => os.map((o) => o.value).filter(Boolean));
-    await check(grades.join(',') === '3,4,5,6,7,8,9', 'grade choices: ' + grades);
+    await check(grades.join(',') === '1,2,3,4,5,6,7,8,9', 'grade choices: ' + grades);
     await page.fill('#learner-name', 'Be Thu Lop 4');
     await page.selectOption('#learner-grade', '4');
     await page.click('[data-view="profile-create"] button[type="submit"]');

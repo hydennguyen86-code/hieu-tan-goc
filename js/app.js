@@ -60,6 +60,8 @@
   app.route = function () {
     var main = doc.getElementById('view'), r = parseHash(), p = KL.store.active();
     ui.destroyWidgets();
+    if (KL.speak) KL.speak.stop();   // leaving a screen silences it
+    doc.documentElement.removeAttribute('data-speech');
     var wantLang = p ? KL.store.langFor(p) : KL.store.state.settings.lang;
     if (I.getMode() !== wantLang) I.setMode(wantLang);
     ui.clear(main);

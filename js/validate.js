@@ -26,6 +26,7 @@
       if (v.vi === v.en && VI_CHARS.test(v.vi)) err(path, 'en is a copy of the Vietnamese text');
       if (VI_CHARS.test(v.en) && !opts.allowViInEn) err(path, 'en contains Vietnamese characters');
       if (maxLen && (v.vi.length > maxLen)) err(path, 'vi is longer than ' + maxLen + ' characters (' + v.vi.length + ')');
+      if (v.say !== undefined && !KL.util.isBi(v.say)) err(path + '.say', 'spoken text (read aloud instead of the shown text) must be { vi, en }');
       return true;
     }
     function arr(v, path, min, max) {
@@ -67,9 +68,12 @@
       bi(f.alt, path + '.alt');
       if (f.caption !== undefined) bi(f.caption, path + '.caption');
     }
+    /** Optional picture on an answer: { text, svg, alt } (grades 1–2 answer by picture). */
+    function optPic(o, path) { if (o && o.svg !== undefined) figure({ svg: o.svg, alt: o.alt }, path, true); }
     function question(q, path, scored) {
       if (!q || typeof q !== 'object') { err(path, 'question missing'); return; }
       if (Q_TYPES.indexOf(q.type) < 0) { err(path + '.type', 'must be one of ' + Q_TYPES.join(', ')); return; }
+      if (grade === 1 && q.type !== 'mcq') err(path + '.type', 'grade 1 answers with two big buttons: use "mcq" (no typing, no sorting)');
       if (scored && Q_KINDS.indexOf(q.kind) < 0) err(path + '.kind', 'must be one of ' + Q_KINDS.join(', '));
       bi(q.prompt, path + '.prompt');
       bi(q.explain, path + '.explain');
@@ -84,17 +88,18 @@
         else q.variants.forEach(function (v, vi) {
           var vp = path + '.variants[' + vi + ']';
           bi(v.prompt, vp + '.prompt'); bi(v.explain, vp + '.explain');
-          if (arr(v.options, vp + '.options', 3, 5)) {
+          if (arr(v.options, vp + '.options', mcqMin, mcqMax)) {
             v.options.forEach(function (o, i) { bi(o.text, vp + '.options[' + i + '].text'); bi(o.feedback, vp + '.options[' + i + '].feedback'); });
             if (v.options.filter(function (o) { return o.correct; }).length !== 1) err(vp + '.options', 'needs exactly one correct option');
           }
         });
       }
       if (q.type === 'mcq' || q.type === 'multi') {
-        if (!arr(q.options, path + '.options', q.type === 'mcq' ? 3 : 4, 5)) return;
+        if (!arr(q.options, path + '.options', q.type === 'mcq' ? mcqMin : 4, q.type === 'mcq' ? mcqMax : 5)) return;
         var nCorrect = 0;
         q.options.forEach(function (o, i) {
           bi(o.text, path + '.options[' + i + '].text');
+          optPic(o, path + '.options[' + i + ']');
           bi(o.feedback, path + '.options[' + i + '].feedback');
           if (o.correct) nCorrect++;
           if (o.gate !== undefined) {   // optional authored "why was this wrong?" check for a wrong mcq option
@@ -137,6 +142,8 @@
 
     if (!lesson || typeof lesson !== 'object') return ['lesson is not an object'];
     var node = nodes[lesson.id];
+    // Grade 1: exactly two big answer buttons per question. Grade 2: two to five. Grades 3+: three to five (unchanged).
+    var grade = node ? node.grade : null, mcqMin = KL.isEarly(grade) ? 2 : 3, mcqMax = grade === 1 ? 2 : 5;
     if (!node) err('id', 'not found in lessons/manifest.js');
     if (!(lesson.version >= 1)) err('version', 'must be an integer >= 1');
     bi(lesson.summary, 'summary', 160);
@@ -175,7 +182,7 @@
       bi(s.hook.prompt, 'steps.hook.prompt');
       bi(s.hook.reveal, 'steps.hook.reveal');
       if (s.hook.figure !== undefined) figure(s.hook.figure, 'steps.hook.figure');
-      if (arr(s.hook.options, 'steps.hook.options', 2, 4)) s.hook.options.forEach(function (o, i) { bi(o.text, 'steps.hook.options[' + i + '].text'); });
+      if (arr(s.hook.options, 'steps.hook.options', 2, grade === 1 ? 2 : 4)) s.hook.options.forEach(function (o, i) { bi(o.text, 'steps.hook.options[' + i + '].text'); optPic(o, 'steps.hook.options[' + i + ']'); });
       if (s.hook.answer !== undefined && !(s.hook.answer >= 0 && s.hook.options && s.hook.answer < s.hook.options.length)) err('steps.hook.answer', 'must be an index into options');
     }
     // 2 explore

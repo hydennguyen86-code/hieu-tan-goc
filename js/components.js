@@ -60,7 +60,10 @@
     natsci: 'M12 21v-9m0 0C12 8 9 5 4 5c0 5 3 8 8 7zm0 3c0-3 2.500-6 8-6 0 4.500-3 7-8 6z',
     biology: 'M5 19C5 10 11 5 20 4c0 9-5 15-14 15zm0 0 8-8m-4 1v4m3-7v4',
     rocket: 'M12 3c3 2 5 5.500 5 9l-2 3H9l-2-3c0-3.500 2-7 5-9zm0 6a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM9 15l-2 5 5-2 5 2-2-5',
-    out: 'M14 4h6v6m0-6-9 9M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5'
+    out: 'M14 4h6v6m0-6-9 9M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5',
+    sound: 'M3 9.5h4l5-4.500v14l-5-4.500H3zm13 -.500a4 4 0 0 1 0 6m2.500-8.500a7.500 7.500 0 0 1 0 11',
+    mute: 'M3 9.5h4l5-4.500v14l-5-4.500H3zm13.500 0 5 5m0-5-5 5',
+    retry: 'M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500'
   };
   function icon(name, size) {
     var s = KL.svg.el('svg', { viewBox: '0 0 24 24', width: size || 22, height: size || 22, class: 'icon icon-' + name, 'aria-hidden': 'true', fill: name === 'play' || name === 'star' ? 'currentColor' : 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
@@ -73,6 +76,30 @@
     var b = h('button.btn' + (opts.kind ? '.btn-' + opts.kind : ''), { type: 'button', onclick: opts.onClick, disabled: opts.disabled, 'data-act': opts.act },
       [opts.icon ? icon(opts.icon, 20) : null, bi(label)]);
     return b;
+  }
+
+  /* ---------- read-aloud (grades 1–2, js/speak.js) ---------- */
+  /** Small loudspeaker button that reads `what` (a Bi, an array of Bi, or a function returning one). Never answers anything. */
+  function speakBtn(what, opts) {
+    opts = opts || {};
+    var b = h('button.speak-btn' + (opts.big ? '.speak-big' : ''), { type: 'button', 'data-act': opts.act || 'speak', 'aria-label': I.plain(t('speakListen')), title: I.plain(t('speakListen')) },
+      [icon('sound', opts.big ? 26 : 20), opts.big ? bi(t(opts.label || 'speakAgain'), 'span') : null]);
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (!KL.speak) return;
+      b.classList.add('speak-on');
+      KL.speak.say(typeof what === 'function' ? what() : what, { tag: typeof opts.tag === 'function' ? opts.tag() : opts.tag, onend: function () { b.classList.remove('speak-on'); } });
+    });
+    return b;
+  }
+  /** Inside a picture option: the picture, then the words. */
+  function optBody(o) {
+    if (!o.svg) return [h('span.opt-mark'), bi(o.text)];
+    var pic = h('span.opt-pic');
+    pic.innerHTML = o.svg;   // authored by us, validated like every lesson SVG
+    var svg = pic.querySelector('svg');
+    if (svg) { svg.setAttribute('aria-hidden', 'true'); svg.classList.add('kl-svg'); }
+    return [pic, bi(o.text, 'span', 'opt-text')];
   }
 
   function callout(kind, text) {
@@ -204,6 +231,9 @@
   function question(q, opts) {
     opts = opts || {};
     var G = KL.guard, track = opts.track || null, prof = track ? track.profile : {};
+    var early = !!(opts.ctx && KL.isEarly && KL.isEarly(opts.ctx.grade));   // grades 1–2: read aloud, big buttons
+    var noGate = early && opts.ctx.grade === 1;   // grade 1 cannot read: no written "why was it wrong?" gate (grade 2 keeps it, read aloud)
+    var tag = 'q:' + (q.id || '');               // names the reading of this question (KL.speak), for the anti-guessing clock
     var saved = opts.saved || null;
     var tries = saved ? saved.tries : 0;
     var first = saved ? saved.first : null;
@@ -218,8 +248,9 @@
     var out = h('div.q-feedback', { 'aria-live': 'polite' });
     var extra = h('div.q-extra');
     var promptHost = h('div.q-prompt-host', null, bi(q.prompt, 'p', 'q-prompt'));
-    var root_ = h('div.question.q-' + q.type, { 'data-qid': q.id || '', 'data-done': done ? '1' : '0', 'data-locked': '0' }, [
-      h('div.q-head', null, [q.kind ? bi(t('kind_' + q.kind), 'span', 'chip chip-kind') : null, promptHost]),
+    function script() { return [cur.prompt].concat(cur.options ? cur.options.map(function (o) { return o.text; }) : []); }
+    var root_ = h('div.question.q-' + q.type + (early ? '.q-early' : ''), { 'data-qid': q.id || '', 'data-done': done ? '1' : '0', 'data-locked': '0' }, [
+      h('div.q-head', null, [q.kind && !early ? bi(t('kind_' + q.kind), 'span', 'chip chip-kind') : null, promptHost, early ? speakBtn(script, { act: 'speak-q', tag: tag }) : null]),
       q.figure ? figure(q.figure, opts.ctx) : null,
       body, out, extra
     ]);
@@ -254,9 +285,17 @@
       }
     }
     function explainNode() { return h('div.q-explain', null, [bi(t('explainWhy'), 'strong'), bi(cur.explain, 'span')]); }
-    function finish(parts) {
-      clear(out).appendChild(fb(true, (parts || []).concat([explainNode(), first === false ? bi(t('firstOnly'), 'div', 'muted small') : null])));
+    function finish(parts, spoken) {
+      clear(out).appendChild(fb(true, (parts || []).concat([explainNode(), first === false ? bi(t('firstOnly'), 'div', 'muted small') : null,
+        early ? speakBtn((spoken || []).concat([cur.explain])) : null])));
       clear(extra);
+    }
+    root_.klScript = script;   // the lesson runner reads this aloud ("Nghe lại", auto-read after a tap)
+    root_.klTag = tag;
+    /** Grades 1–2 hear the question: a tap while it is still being read, or right after, is a blind click. */
+    function tooFastEarly() {
+      if (!KL.speak) return Date.now() - shownAt < G.fastThresholdEarly();
+      return KL.speak.readingTag() === tag || Date.now() - Math.max(shownAt, KL.speak.endedAt(tag)) < G.fastThresholdEarly();
     }
     /** Timed reading bar; calls next() when the minimum reading time has passed. */
     function readBar(text, next) {
@@ -288,7 +327,7 @@
           clear(promptHost).appendChild(bi(cur.prompt, 'p', 'q-prompt'));
           var order = cur.options.map(function (o, i) { return i; });
           if (q.shuffle !== false && opts.shuffle !== false) order = KL.util.shuffle(order);
-          var needConf = !done && track && G.needConfidence(prof);
+          var needConf = !done && track && !early && G.needConfidence(prof);
           if (needConf) {
             body.appendChild(h('div.conf', { 'data-conf-row': '1' }, [bi(t('confAsk'), 'p', 'conf-title'),
               h('div.wk-seg', null, ['sure', 'maybe', 'guess'].map(function (c) {
@@ -298,30 +337,39 @@
                 } }, bi(t('conf_' + c)));
               }))]));
           }
+          var grid = early ? h('div.opt-grid' + (cur.options.length === 2 ? '.opt-grid-2' : '')) : body;
+          if (early) body.appendChild(grid);
           order.forEach(function (idx) {
             var o = cur.options[idx];
-            var b = h('button.opt', { type: 'button', 'data-opt': idx, disabled: needConf ? true : null }, [h('span.opt-mark'), bi(o.text)]);
+            var b = h('button.opt' + (early ? '.opt-big' : '') + (o.svg ? '.opt-has-pic' : ''), { type: 'button', 'data-opt': idx, disabled: needConf ? true : null }, optBody(o));
             b.addEventListener('click', function () { choose(idx, b); });
-            btns.push(b); body.appendChild(b);
+            btns.push(b);
+            grid.appendChild(early ? h('div.opt-cell', null, [b, speakBtn(o.text, { act: 'speak-opt' })]) : b);
           });
           shownAt = Date.now();
         }
         function choose(idx, b) {
           if (done || locked || b.disabled) return;
           var o = cur.options[idx];
-          if (track && tries === 0 && Date.now() - shownAt < G.fastThreshold(cur)) {   // blind click: not evaluated at all
+          if (track && tries === 0 && (early ? tooFastEarly() : Date.now() - shownAt < G.fastThreshold(cur))) {   // blind click: not evaluated at all
             G.noteFast(prof);
             G.logMistake(prof, { lesson: track.lessonId, step: track.step, q: q.id, opt: null, type: 'mcq', fast: true });
             persist();
-            clear(out).appendChild(h('div.fb.fb-info', { 'data-fast': '1' }, [icon('clock', 20), bi(t(G.needConfidence(prof) ? 'fastAgain' : 'fastNote'))]));
+            var fastMsg = early ? t('earlyListenFirst') : t(G.needConfidence(prof) ? 'fastAgain' : 'fastNote');
+            clear(out).appendChild(h('div.fb.fb-info', { 'data-fast': '1' }, [icon('clock', 20), bi(fastMsg)]));
+            if (early && KL.speak) KL.speak.say([fastMsg].concat(script()), { tag: tag });   // "listen first", then the question again
             draw();
             return;
           }
           if (o.correct) {
             b.classList.add('opt-right');
+            // only ONE reading: the lesson runner may read "right!" together with what the answer unlocks
+            root_.klLastSaid = [t('earlyRight'), o.feedback];
+            root_.klSpoken = false;              // the runner sets it when it reads "right!" together with what comes next
             attempt(true, idx);
+            if (early && KL.speak && !root_.klSpoken) KL.speak.say(root_.klLastSaid);
             btns.forEach(function (x) { x.disabled = true; });
-            finish([bi(o.feedback, 'div')]);
+            finish([bi(o.feedback, 'div')], [t('earlyRight'), o.feedback]);
             return;
           }
           b.classList.add('opt-wrong');
@@ -329,17 +377,39 @@
           setLocked(true);
           var entry = attempt(false, idx);
           if (track) { G.setPending(prof, pkey, { type: 'mcq', opt: idx, variant: variant }); persist(); }
-          analysis(idx, entry);
+          if (noGate) earlyAnalysis(idx, true); else analysis(idx, entry, early);
         }
-        function analysis(idx, entry) {
+        /** Grades 1–2: no written gate. The analysis is read aloud; "Try again" wakes up when BOTH the minimum
+         *  pause has passed and the voice has finished (muted / no voice / error: the pause alone). */
+        function earlyAnalysis(idx, speakNow) {
+          var o = cur.options[idx], slot = h('div.early-retry'), timeUp = false, voiceDone = !speakNow || !KL.speak;
+          clear(out).appendChild(h('div', { 'data-analysis': '1' }, fb(false, [bi(t('yourChoice'), 'div', 'muted small'), bi(o.text, 'div', 'chosen-text'),
+            bi(o.feedback, 'div', 'analysis-text'), speakBtn([t('earlyNotYet'), o.feedback]), bi(t('firstOnly'), 'div', 'muted small'), slot])));
+          function ready() {
+            if (!timeUp || !voiceDone || slot.firstChild) return;
+            slot.appendChild(button(t('earlyRetry'), { kind: 'primary', icon: 'retry', act: 'retry', onClick: function () {
+              if (track) { G.noteAck(prof); G.clearPending(prof, pkey); persist(); }
+              setLocked(false);
+              variant = (variant + 1) % variants.length; cur = variants[variant];
+              clear(out);
+              draw();
+              if (KL.speak) KL.speak.say(script(), { tag: tag });
+            } }));
+          }
+          slot.appendChild(readBar(o.feedback, function () { clear(slot); timeUp = true; ready(); }));
+          if (speakNow && KL.speak) KL.speak.say([t('earlyNotYet'), o.feedback], { onend: function () { voiceDone = true; if (root_.isConnected) ready(); } });
+        }
+        function analysis(idx, entry, speakNow) {
           var o = cur.options[idx], slot = h('div');
           clear(out).appendChild(h('div', { 'data-analysis': '1' }, fb(false, [bi(t('yourChoice'), 'div', 'muted small'), bi(o.text, 'div', 'chosen-text'),
-            bi(o.feedback, 'div', 'analysis-text'), bi(t('firstOnly'), 'div', 'muted small'), slot])));
+            bi(o.feedback, 'div', 'analysis-text'), early ? speakBtn([t('earlyNotYet'), o.feedback]) : null, bi(t('firstOnly'), 'div', 'muted small'), slot])));
           slot.appendChild(readBar(o.feedback, function () { gate(idx, entry); }));
+          if (early && speakNow && KL.speak) KL.speak.say([t('earlyNotYet'), o.feedback]);   // grade 2: the analysis is also read aloud
         }
         function gate(idx, entry) {
           var g = G.buildGate(cur, idx), correctIndex = -1;
-          var box = h('div.gate', { 'data-gate': '1' }, [bi(t('gateTitle'), 'strong'), bi(g.prompt, 'p', 'gate-prompt')]);
+          var box = h('div.gate', { 'data-gate': '1' }, [bi(t('gateTitle'), 'strong'), bi(g.prompt, 'p', 'gate-prompt'),
+            early ? speakBtn([g.prompt].concat(g.options.map(function (x) { return x.text; })), { act: 'speak-gate' }) : null]);
           g.options.forEach(function (go, gi) {
             if (go.correct) correctIndex = gi;
             box.appendChild(h('button.opt.gate-opt', { type: 'button', 'data-g': gi, onclick: function () {
@@ -353,10 +423,11 @@
               } else {
                 if (track) { G.noteGate(prof, false); if (entry) entry.gate = 'fail'; persist(); }
                 root_.klGate = null;
-                analysis(idx, entry);
+                analysis(idx, entry, early);
                 out.insertBefore(h('div.fb.fb-info', { 'data-gate-fail': '1' }, [icon('bulb', 20), bi(t('gateFailed'))]), out.firstChild);
               }
             } }, [h('span.opt-mark'), bi(go.text)]));
+            if (early) box.appendChild(speakBtn(go.text, { act: 'speak-gate-opt' }));   // grade 2: each reason can be heard
           });
           if (KL.ai && KL.ai.configured() && KL.ai.settings().gradeExplain) {   // optional: explain in your own words, AI comments (never replaces the gate)
             var ta = h('textarea.text-input.explain-own', { rows: 2, maxlength: 400, 'data-role': 'explain-own', 'aria-label': I.plain(t('explainOwn')) }), aiOut = h('div', { 'aria-live': 'polite' });
@@ -370,7 +441,7 @@
           }
           root_.klGate = { correctIndex: correctIndex };
           clear(out).appendChild(box);   // the analysis is hidden now: the child answers from what they read
-          box.appendChild(h('button.btn.btn-ghost.btn-small', { type: 'button', 'data-act': 'gate-reread', onclick: function () { root_.klGate = null; analysis(idx, entry); } }, bi(t('gateReread'))));
+          box.appendChild(h('button.btn.btn-ghost.btn-small', { type: 'button', 'data-act': 'gate-reread', onclick: function () { root_.klGate = null; analysis(idx, entry, early); } }, bi(t('gateReread'))));
         }
         if (pending && pending.type === 'mcq' && variants[pending.variant || 0] && variants[pending.variant || 0].options[pending.opt]) {
           variant = pending.variant || 0; cur = variants[variant];
@@ -382,7 +453,7 @@
         } else if (pending && pending.type === 'mcq') {   // came back (reload, Home then Back...) while still owing the gate: stay locked
           btns.forEach(function (b) { b.disabled = true; if (+b.getAttribute('data-opt') === pending.opt) b.classList.add('opt-wrong'); });
           setLocked(true); root_.setAttribute('data-resumed', '1');
-          analysis(pending.opt, lastEntry());
+          if (noGate) earlyAnalysis(pending.opt, false); else analysis(pending.opt, lastEntry(), false);
         }
       },
 
@@ -552,12 +623,15 @@
   /** flipCard(card, { onFlip }) -> element. card = { front, back, figure? } */
   function flipCard(card, opts) {
     opts = opts || {};
-    var back = h('div.fc-back', { hidden: true }, [bi(card.back, 'div', 'fc-text'), card.figure ? figure(card.figure, opts.ctx) : null]);
+    var early = !!(opts.ctx && KL.isEarly && KL.isEarly(opts.ctx.grade));
+    var back = h('div.fc-back', { hidden: true }, [bi(card.back, 'div', 'fc-text'), early ? speakBtn(card.back) : null, card.figure ? figure(card.figure, opts.ctx) : null]);
     var flipBtn = button(t('flip'), { kind: 'primary', act: 'flip', onClick: function () {
       back.hidden = false; flipBtn.hidden = true; el.classList.add('fc-open');
+      if (early && KL.speak) KL.speak.say(card.back);
       if (opts.onFlip) opts.onFlip();
     } });
-    var el = h('div.flashcard', null, [h('div.fc-front', null, bi(card.front, 'div', 'fc-text')), h('div.row.center', null, flipBtn), back]);
+    var el = h('div.flashcard', null, [h('div.fc-front', null, [bi(card.front, 'div', 'fc-text'), early ? speakBtn(card.front) : null]), h('div.row.center', null, flipBtn), back]);
+    el.klScript = function () { return back.hidden ? [card.front] : [card.back]; };
     // think first: the flip button wakes up only after a moment proportional to the question's length
     var think = Math.round(Math.max(1500, Math.min(4000, String(card.front.vi).length * 30)) * KL.guard.config.timeScale);
     flipBtn.disabled = true;
@@ -566,7 +640,13 @@
   }
 
   /** Four rating buttons with the FSRS interval preview. onRate('again'|'hard'|'good'|'easy') */
-  function ratingBar(preview, onRate) {
+  function ratingBar(preview, onRate, opts) {
+    if (opts && opts.early) {   // grades 1–2: two big buttons, "not yet" (FSRS again) and "I remember" (FSRS good)
+      return h('div.rating.rating-early', null, h('div.rating-row', null, ['again', 'good'].map(function (r) {
+        return h('button.rate.rate-big.rate-' + r, { type: 'button', 'data-rate': r, onclick: function () { onRate(r); } },
+          [icon(r === 'good' ? 'check' : 'retry', 28), bi(t('rate2_' + r), 'span', 'rate-label')]);
+      })));
+    }
     return h('div.rating', null, [
       bi(t('rateHow'), 'p', 'rating-title'),
       h('div.rating-row', null, ['again', 'hard', 'good', 'easy'].map(function (r) {
@@ -616,6 +696,6 @@
 
   KL.ui = { addStyle: addStyle, h: h, add: add, bi: bi, clear: clear, icon: icon, pageBanner: pageBanner, button: button, callout: callout, figure: figure,
     mountWidget: mountWidget, destroyWidgets: destroyWidgets, videoCard: videoCard, videoList: videoList,
-    phet: phet, phetUrl: phetUrl, question: question, flipCard: flipCard, ratingBar: ratingBar,
+    phet: phet, phetUrl: phetUrl, question: question, flipCard: flipCard, ratingBar: ratingBar, speakBtn: speakBtn, optBody: optBody,
     termTable: termTable, statusChip: statusChip, toast: toast, feedback: fb };
 })(typeof window !== 'undefined' ? window : globalThis);
