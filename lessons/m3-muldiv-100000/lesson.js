@@ -226,7 +226,7 @@
           { type: 'callout', kind: 'myth', text: q('**“Thấy chữ ‘mỗi’ là làm phép nhân.”** Sai. “24 800 quyển sách chia đều cho 4 thư viện, mỗi thư viện bao nhiêu?” phải làm phép chia.', '**“‘Each’ always means multiply.”** No. “24 800 books shared among 4 libraries: how many each?” needs a division.') },
           { type: 'check', question: { id: 'c-story', type: 'mcq',
             figure: { svg: picBarReduce, alt: q('Bể to là 4 đoạn bằng nhau, tổng 24 000. Bể nhỏ là một đoạn, có dấu hỏi.', 'The big tank is 4 equal bars, 24 000 in all. The small tank is one bar, with a question mark.') },
-            prompt: q('Bể to có 24 000 l. Số lít bể nhỏ bằng bể to giảm đi 4 lần. Bể nhỏ chứa bao nhiêu?', 'The big tank holds 24 000 l. The small tank holds that amount made 4 times smaller. How much does it hold?'),
+            prompt: q('Bể to chứa 24 000 l. Số lít bể nhỏ bằng bể to giảm đi 4 lần. Bể nhỏ chứa bao nhiêu?', 'The big tank holds 24 000 l. The small tank holds that amount made 4 times smaller. How much does it hold?'),
             options: [
               opt('6 000 l', 'Đúng! Giảm đi 4 lần là chia cho 4: 24 000 : 4 = 6 000.', 'Yes! 4 times smaller means ÷ 4: 24 000 ÷ 4 = 6 000.', true),
               opt('96 000 l', 'Con nhân 4, tức là gấp lên 4 lần. “Giảm đi 4 lần” thì chia cho 4.', 'You multiplied by 4, which is 4 times as many. “4 times smaller” means ÷ 4.'),
