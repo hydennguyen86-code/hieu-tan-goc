@@ -87,7 +87,7 @@
   function clock(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
     var st = { t: 7 * 60, moved: 0, touched: false };
-    var CX = 200, CY = 200, FACE = 164, MIN_LEN = 148, HOUR_LEN = 84;
+    var CX = 200, CY = 200, FACE = 150, MIN_LEN = 136, HOUR_LEN = 80;   // face leaves room for size-22 minute numbers around it
     KL.ui.addStyle('m3-clock', '.ck-lab .wk-controls{margin-top:.6rem}.ck-lab .ck-row{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin-top:.5rem}.ck-lab .wk-btn{min-height:46px;min-width:46px}.ck-lab svg{max-width:420px}.ck-lab .ck-big{font-size:1.05rem}');
     var wrap = h('div.ck-lab');
     host.appendChild(wrap);
@@ -106,10 +106,10 @@
       face.appendChild(el('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: major ? '#1e293b' : '#64748b', 'stroke-width': major ? 4 : 2, 'stroke-linecap': 'round' }));
     }
     for (i = 1; i <= 12; i++) {
-      pt = S.polar(CX, CY, 112, 90 - i * 30);
+      pt = S.polar(CX, CY, 106, 90 - i * 30);
       face.appendChild(el('text', { x: pt.x, y: pt.y + 10, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#1e293b', text: String(i) }));
-      pt = S.polar(CX, CY, FACE + 28, 90 - i * 30);
-      face.appendChild(el('text', { x: pt.x, y: pt.y + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#2563eb', text: String(i * 5 === 60 ? 60 : i * 5) }));
+      pt = S.polar(CX, CY, FACE + 32, 90 - i * 30);
+      face.appendChild(el('text', { x: pt.x, y: pt.y + 8, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: '#2563eb', text: String(i * 5 === 60 ? 60 : i * 5) }));
     }
     svg.appendChild(face); svg.appendChild(dyn); svg.appendChild(handle);
 
