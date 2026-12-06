@@ -592,19 +592,16 @@
 
           { id: 'p-shade', type: 'mcq', kind: 'connect',
             figure: {
-              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
-                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-                KL.svg.t(66, 66, 'Ánh sáng', 'Sunlight', { size: 18, weight: 700, fill: '#b45309' }) +
-                KL.svg.t(66, 106, 'kích thích', 'stimulus', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.arrow(124, 83, 144, 83, '#d97706', 4) +
-                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
-                KL.svg.t(201, 66, 'Hướng sáng', 'Phototropism', { size: 18, weight: 700, fill: '#0369a1' }) +
-                KL.svg.t(201, 106, 'ngọn vươn ra', 'shoot bends', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.arrow(258, 83, 278, 83, '#15803d', 4) +
-                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(335, 66, 'Quang hợp', 'Photosynth.', { size: 18, weight: 700, fill: '#15803d' }) +
-                KL.svg.t(335, 106, 'tạo chất nuôi', 'makes food', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.t(200, 188, 'Hướng sáng giúp lá đón đủ nắng để quang hợp nuôi cây', 'Phototropism positions leaves in light for photosynthesis', { size: 18, weight: 700, fill: '#1e293b' }) +
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Ánh sáng là kích thích', 'Light is the stimulus', { size: 22, weight: 700, fill: '#d97706' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#0369a1', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Ngọn vươn về phía sáng', 'The shoot bends to the light', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Lá đón nắng, quang hợp', 'Leaves catch light, photosynthesise', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(200, 316, 'Hướng sáng giúp cây có thức ăn', 'Phototropism helps the plant make food', { size: 22, weight: 700, fill: '#1e293b' }) +
                 '</svg>',
               alt: q('Sơ đồ nối bài Quang hợp: nhờ tính hướng sáng, ngọn cây vươn về phía ánh sáng giúp lá quang hợp tạo chất hữu cơ nuôi cây.', 'Bridge diagram to Photosynthesis: phototropism guides the shoot toward sunlight so leaves can photosynthesise and feed the plant.')
             },

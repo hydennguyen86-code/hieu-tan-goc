@@ -312,19 +312,16 @@
 
           { id: 'p-bacteria', type: 'mcq', kind: 'connect',
             figure: {
-              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
-                '<rect x="12" y="22" width="116" height="122" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
-                KL.svg.t(70, 64, 'Tế bào (b6)', 'Cells (b6)', { size: 18, weight: 700, fill: '#b45309' }) +
-                KL.svg.t(70, 104, 'Nhân sơ', 'Prokaryote', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.arrow(132, 83, 154, 83, '#b45309', 4) +
-                '<rect x="158" y="22" width="104" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(210, 64, 'Vi khuẩn', 'Bacteria', { size: 18, weight: 700, fill: '#15803d' }) +
-                KL.svg.t(210, 104, 'Đơn bào', '1 cell', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.arrow(266, 83, 288, 83, '#0369a1', 4) +
-                '<rect x="292" y="22" width="96" height="122" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
-                KL.svg.t(340, 64, '5 giới', '5 kingdoms', { size: 18, weight: 700, fill: '#0369a1' }) +
-                KL.svg.t(340, 104, 'Khởi sinh', 'Monera', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.t(200, 188, 'Cấu tạo tế bào nhân sơ giúp xếp vi khuẩn vào giới Khởi sinh', 'Prokaryotic cell structure places bacteria in kingdom Monera', { size: 18, weight: 700, fill: '#1e293b' }) +
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Tế bào nhân sơ (bài Tế bào)', 'Prokaryotic cell (Cells)', { size: 22, weight: 700, fill: '#b45309' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Vi khuẩn: đơn bào', 'Bacteria: one cell', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Giới Khởi sinh (5 giới)', 'Kingdom Monera (5 kingdoms)', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(200, 316, 'Nhân sơ → giới Khởi sinh', 'Prokaryote → kingdom Monera', { size: 22, weight: 700, fill: '#1e293b' }) +
                 '</svg>',
               alt: q('Sơ đồ nối bài Tế bào: đặc điểm tế bào nhân sơ và đơn bào giúp xếp vi khuẩn vào giới Khởi sinh trong 5 giới sinh vật.', 'Bridge diagram to Cells: prokaryotic single-celled structure places bacteria in kingdom Monera among the 5 kingdoms.')
             },

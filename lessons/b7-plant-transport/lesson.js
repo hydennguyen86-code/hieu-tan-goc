@@ -647,19 +647,16 @@
 
           { id: 'p-photo', type: 'mcq', kind: 'connect',
             figure: {
-              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
-                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
-                KL.svg.t(66, 66, 'Đất khô', 'Dry soil', { size: 18, weight: 700, fill: '#b45309' }) +
-                KL.svg.t(66, 106, 'thiếu nước', 'low water', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.arrow(124, 83, 144, 83, '#b45309', 4) +
-                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
-                KL.svg.t(201, 66, 'Khí khổng', 'Stomata', { size: 18, weight: 700, fill: '#dc2626' }) +
-                KL.svg.t(201, 106, 'đóng chặt', 'shut tight', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.arrow(258, 83, 278, 83, '#dc2626', 4) +
-                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(335, 66, 'Quang hợp', 'Photosynth.', { size: 18, weight: 700, fill: '#15803d' }) +
-                KL.svg.t(335, 106, 'thiếu CO₂', 'lacks CO₂', { size: 18, weight: 700, fill: '#dc2626' }) +
-                KL.svg.t(200, 188, 'Khí khổng đóng giữ nước nhưng chặn CO₂ vào lá quang hợp', 'Shut stomata save water yet block CO₂ for photosynthesis', { size: 18, weight: 700, fill: '#1e293b' }) +
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Đất khô: thiếu nước', 'Dry soil: little water', { size: 22, weight: 700, fill: '#b45309' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#dc2626', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Khí khổng đóng lại', 'Stomata close', { size: 22, weight: 700, fill: '#dc2626' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Thiếu CO₂: quang hợp giảm', 'Less CO₂: photosynthesis slows', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(200, 316, 'Giữ được nước, nhưng thiếu CO₂', 'Water is saved, but CO₂ is cut off', { size: 22, weight: 700, fill: '#1e293b' }) +
                 '</svg>',
               alt: q('Sơ đồ nối bài Quang hợp: đất khô làm khí khổng đóng chặt để giữ nước, nhưng chặn CO2 vào lá nên quang hợp giảm mạnh.', 'Bridge diagram to Photosynthesis: dry soil closes stomata to save water, blocking CO2 entry so photosynthesis drops.')
             },

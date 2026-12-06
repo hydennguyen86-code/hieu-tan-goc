@@ -406,7 +406,7 @@ test('plant(): a shoot bending left puts the tip left of the base, a root bendin
 
 /* ================= 5. lesson figures ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, en without Vietnamese letters', () => {
-  assert.equal(figures.length, 27, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 28, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);

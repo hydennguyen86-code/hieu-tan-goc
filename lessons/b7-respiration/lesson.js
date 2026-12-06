@@ -575,16 +575,16 @@
 
           { id: 'p-photo', type: 'mcq', kind: 'connect',
             figure: {
-              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
-                '<rect x="14" y="22" width="154" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(91, 62, 'Quang hợp', 'Photosynthesis', { size: 18, weight: 700, fill: '#15803d' }) +
-                KL.svg.t(91, 106, 'tạo glucose + O₂', 'makes glucose + O₂', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.arrow(172, 62, 228, 62, '#15803d', 4) +
-                KL.svg.arrow(228, 108, 172, 108, '#c2410c', 4) +
-                '<rect x="232" y="22" width="154" height="122" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>' +
-                KL.svg.t(309, 62, 'Hô hấp tế bào', 'Cell respiration', { size: 18, weight: 700, fill: '#c2410c' }) +
-                KL.svg.t(309, 106, 'thải CO₂ + H₂O', 'gives CO₂ + H₂O', { size: 18, weight: 700, fill: '#1e293b' }) +
-                KL.svg.t(200, 188, 'Sản phẩm của quá trình này là nguyên liệu của quá trình kia', 'Products of one process feed directly into the other', { size: 18, weight: 700, fill: '#1e293b' }) +
+              svg: '<svg viewBox="0 0 400 388" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="388" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="120" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 48, 'Quang hợp', 'Photosynthesis', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(200, 100, 'tạo glucose + O₂', 'makes glucose + O₂', { size: 22, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(140, 140, 140, 184, '#15803d', 5) +
+                KL.svg.arrow(260, 184, 260, 140, '#c2410c', 5) +
+                '<rect x="14" y="190" width="372" height="120" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>' +
+                KL.svg.t(200, 224, 'Hô hấp tế bào', 'Cellular respiration', { size: 22, weight: 700, fill: '#c2410c' }) +
+                KL.svg.t(200, 276, 'thải CO₂ + H₂O', 'gives off CO₂ + H₂O', { size: 22, weight: 700, fill: '#1e293b' }) +
+                KL.svg.t(200, 348, 'Bên này tạo ra, bên kia dùng', 'What one makes, the other uses', { size: 22, weight: 700, fill: '#1e293b' }) +
                 '</svg>',
               alt: q('Sơ đồ nối hai chiều giữa Quang hợp (tạo glucose và O2) và Hô hấp tế bào (dùng glucose và O2, thải CO2 và nước).', 'Two-way bridge diagram between Photosynthesis (makes glucose and O2) and Cellular respiration (uses them and releases CO2 and water).')
             },
