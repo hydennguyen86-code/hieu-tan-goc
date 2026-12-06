@@ -1,9 +1,10 @@
 /* [Opus] m1-add-sub-10 widgets (grade 1, docs/LOP1-LOP2.md §3.3).
  * "number-line": a frog on a number line 0…10. The child sets the first number, + or −, the second number (big
- * buttons), then presses "Nhảy": the frog hops one step at a time (an arc per hop) and the numbers it lands on are
- * read out. A subtraction that would go below 0 is refused with a picture: the dots there are, and dashed empty
+ * buttons), then presses "Nhảy": one arc per hop appears (all at once), the frog sits on the result and the numbers
+ * it lands on are read out. A subtraction that would go below 0 is refused with a picture: the dots there are, and dashed empty
  * circles for the ones that are missing ("không đủ để bớt"). A sum above 10 is refused too (the line stops at 10).
- * Second view: a ten frame; + adds red dots after the blue ones, − crosses out dots from the end.
+ * Second view: a ten frame; + adds red dots after the blue ones, − crosses out dots from the end; a refused
+ * subtraction shows the missing dots as dashed circles there too.
  * The pure model is KL.widgets['m1-add-sub-10/number-line'].model (tests/m1-add-sub-10.test.js).
  */
 (function (root) {
@@ -111,6 +112,7 @@
         out += '<rect x="' + x + '" y="' + y + '" width="' + c + '" height="' + c + '" fill="#fff" stroke="#475569" stroke-width="3"/>';
         if (i < st.a) out += '<circle class="nl-dot" cx="' + (x + c / 2) + '" cy="' + (y + c / 2) + '" r="22" fill="#2563eb"/>';
         else if (i < st.a + plus) out += '<circle class="nl-dot nl-new" cx="' + (x + c / 2) + '" cy="' + (y + c / 2) + '" r="22" fill="#ef4444"/>';
+        else if (st.refused && i < st.b) out += '<circle class="nl-missing" cx="' + (x + c / 2) + '" cy="' + (y + c / 2) + '" r="22" fill="#fff" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 5"/>';
         if (i < st.a && i >= st.a - minus) out += '<path class="nl-cross" d="M' + (x + 14) + ',' + (y + 14) + ' L' + (x + c - 14) + ',' + (y + c - 14) + ' M' + (x + c - 14) + ',' + (y + 14) + ' L' + (x + 14) + ',' + (y + c - 14) + '" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>';
       }
       svg.innerHTML = out;
@@ -133,7 +135,7 @@
         if (st.op === '−') {
           say({ vi: 'Có ' + st.a + ' thì không bớt được ' + st.b + ', không đủ để bớt.', en: 'With ' + st.a + ' you cannot take away ' + st.b + ': there are not enough.' });
           ctx.done('too-big');
-        } else say({ vi: 'Quá 10 rồi, tia số chỉ đến 10.', en: 'That is more than 10: the line stops at 10.' });
+        } else say(st.view === 'frame' ? { vi: 'Quá 10 rồi, khung chỉ có 10 ô.', en: 'That is more than 10: the frame has only 10 cells.' } : { vi: 'Quá 10 rồi, tia số chỉ đến 10.', en: 'That is more than 10: the line stops at 10.' });
         return;
       }
       st.result = r; st.refused = null; draw();

@@ -48,6 +48,9 @@ KL.nodeOrder.filter((id) => KL.lessons[id] && KL.isEarly(KL.nodes[id].grade)).fo
   test(id + ': grade ' + KL.nodes[id].grade + ' screens carry very few words (questions, answers, feedback)', () => {
     assert.ok(s.why.blocks.length <= L.blocks, id + ' why step has ' + s.why.blocks.length + ' blocks (> ' + L.blocks + ')');
     assert.ok(words(s.hook.prompt.vi) <= L.prompt, id + ' hook prompt too long: ' + s.hook.prompt.vi);
+    // the first screen is read out as scenario + prompt: keep the scenario as short as a question (review of PR #42)
+    assert.ok(words(s.hook.scenario.vi) <= L.prompt, id + ' hook scenario too long: ' + s.hook.scenario.vi);
+    assert.ok(words(s.hook.reveal.vi) <= L.feedback, id + ' hook reveal too long: ' + s.hook.reveal.vi);
     s.hook.options.forEach((o) => assert.ok(words(o.text.vi) <= L.option, id + ' hook option too long: ' + o.text.vi));
     qs.forEach((q) => {
       assert.ok(words(q.prompt.vi) <= L.prompt, id + ' ' + q.id + ' prompt too long: ' + q.prompt.vi);

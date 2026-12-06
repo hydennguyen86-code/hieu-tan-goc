@@ -97,11 +97,11 @@
     return '<rect x="70" y="20" width="260" height="96" rx="12" fill="#14532d" stroke="#78350f" stroke-width="8"/>' +
       T(200, 88, text, text, { size: 50, weight: 800, fill: '#f8fafc' });
   }
-  /** neutral answer marks: the claim is in the text; both pictures use the same grey */
+  /** neutral answer marks beside the sum (a tick or a small cross, both grey): the sum stays readable */
   function markPic(text, tick) {
-    return pic(T(tick ? 60 : 80, 72, text, text, { size: 26, weight: 800, fill: INK }) + (tick
+    return pic(T(60, 72, text, text, { size: 26, weight: 800, fill: INK }) + (tick
       ? '<path d="M126,64 l8,10 l16,-24" fill="none" stroke="' + GREY + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
-      : '<path d="M20,36 L140,90 M140,36 L20,90" stroke="' + GREY + '" stroke-width="6" stroke-linecap="round"/>'));
+      : '<path d="M127,50 L149,72 M149,50 L127,72" stroke="' + GREY + '" stroke-width="6" stroke-linecap="round"/>'));
   }
   function bond(cx, y, whole, a, b, r, dy, dx) {
     var Lk = function (x2) { return '<line x1="' + cx + '" y1="' + (y + r) + '" x2="' + x2 + '" y2="' + (y + dy - r) + '" stroke="#64748b" stroke-width="4"/>'; };
@@ -170,7 +170,7 @@
     id: 'm1-add-sub-10',
     version: 1,
     minutes: 15,
-    summary: q('3 + 4 và 4 + 3, cái nào lớn hơn? Con cùng ếch nhảy trên tia số để biết.', '3 + 4 or 4 + 3: which is bigger? Hop along the number line with the frog to find out.'),
+    summary: q('3 + 4 và 4 + 3, cái nào lớn hơn?', '3 + 4 or 4 + 3: which is bigger?'),
     terms: [
       { vi: 'phép cộng', en: 'addition' },
       { vi: 'phép trừ', en: 'subtraction' },
@@ -184,7 +184,7 @@
     ],
     steps: {
       hook: {
-        scenario: q('Ao bên trái có 3 con vịt, thêm 4 con nữa. Ao bên phải có 4 con vịt, thêm 3 con nữa.', 'The left pond has 3 ducks and 4 more come. The right pond has 4 ducks and 3 more come.'),
+        scenario: q('Ao trái 3 vịt, thêm 4. Ao phải 4 vịt, thêm 3.', 'Left pond: 3 ducks, 4 more come. Right pond: 4 ducks, 3 more come.'),
         figure: { svg: figHook, alt: q('Ao trái: 3 con vịt, 4 con nữa bơi tới. Ao phải: 4 con vịt, 3 con nữa bơi tới.', 'Left pond: 3 ducks, 4 more coming. Right pond: 4 ducks, 3 more coming.') },
         prompt: q('Ao nào có nhiều vịt hơn?', 'Which pond has more ducks?'),
         options: [
@@ -262,8 +262,8 @@
             prompt: q('Bin viết 3 − 5 = 2. Bin đúng không?', 'Bin wrote 3 − 5 = 2. Is Bin right?'),
             figure: { svg: figSwapSlate, alt: q('Bảng con ghi 3 − 5 = 2. Dưới bảng là đĩa có ba quả táo.', 'A slate says 3 − 5 = 2. Below it, a plate with three apples.') },
             options: [
-              { text: q('Sai rồi', 'No, it is wrong'), svg: markPic('3 − 5 = 2', false), alt: q('3 − 5 = 2 bị gạch chéo.', '3 − 5 = 2 crossed out.'), correct: true, feedback: q('Đúng, Bin sai. Có 3 quả thì không bớt được 5 quả. Phải viết 5 − 3 = 2.', 'Yes, Bin is wrong. With 3 apples you cannot take away 5. Write 5 − 3 = 2.') },
-              { text: q('Đúng rồi', 'Yes, it is right'), svg: markPic('3 − 5 = 2', true), alt: q('3 − 5 = 2 có dấu tích.', '3 − 5 = 2 with a tick.'), feedback: q('Có 3 quả thì không bớt được 5 quả. Bin viết ngược, phải là 5 − 3 = 2.', 'With 3 apples you cannot take away 5. Bin swapped them: it is 5 − 3 = 2.') }
+              { text: q('Sai rồi', 'No, it is wrong'), svg: markPic('3 − 5 = 2', false), alt: q('3 − 5 = 2 và dấu gạch chéo bên cạnh.', '3 − 5 = 2 with a cross beside it.'), correct: true, feedback: q('Đúng, Bin sai. Có 3 quả thì không bớt được 5 quả, nên 3 − 5 là sai.', 'Yes, Bin is wrong. With 3 apples you cannot take away 5, so 3 − 5 is wrong.') },
+              { text: q('Đúng rồi', 'Yes, it is right'), svg: markPic('3 − 5 = 2', true), alt: q('3 − 5 = 2 và dấu tích bên cạnh.', '3 − 5 = 2 with a tick beside it.'), feedback: q('Có 3 quả thì không bớt được 5 quả, nên 3 − 5 là sai.', 'With 3 apples you cannot take away 5, so 3 − 5 is wrong.') }
             ],
             explain: q('Trong phép trừ, không đổi chỗ hai số được.', 'In a subtraction you cannot swap the two numbers.') },
           { id: 'p-plus-zero', type: 'mcq', kind: 'what-if',
@@ -278,8 +278,8 @@
             prompt: q('Na viết 7 = 3 + 4. Na viết đúng không?', 'Na wrote 7 = 3 + 4. Is Na right?'),
             figure: { svg: figEqSlate, alt: q('Bảng con ghi 7 = 3 + 4. Dưới bảng: bảy chấm, rồi ba chấm và bốn chấm.', 'A slate says 7 = 3 + 4. Below: seven dots, then three dots and four dots.') },
             options: [
-              { text: q('Đúng rồi', 'Yes, it is right'), svg: markPic('7 = 3 + 4', true), alt: q('7 = 3 + 4 có dấu tích.', '7 = 3 + 4 with a tick.'), correct: true, feedback: q('Đúng. Hai bên đều là 7, nên viết 7 = 3 + 4 cũng được.', 'Yes. Both sides are 7, so 7 = 3 + 4 is fine.') },
-              { text: q('Sai rồi', 'No, it is wrong'), svg: markPic('7 = 3 + 4', false), alt: q('7 = 3 + 4 bị gạch chéo.', '7 = 3 + 4 crossed out.'), feedback: q('Dấu = chỉ nói hai bên bằng nhau. 7 và 3 + 4 bằng nhau, nên Na đúng.', 'The = sign only says both sides are the same. 7 and 3 + 4 are the same, so Na is right.') }
+              { text: q('Đúng rồi', 'Yes, it is right'), svg: markPic('7 = 3 + 4', true), alt: q('7 = 3 + 4 và dấu tích bên cạnh.', '7 = 3 + 4 with a tick beside it.'), correct: true, feedback: q('Đúng. Hai bên đều là 7, nên viết 7 = 3 + 4 cũng được.', 'Yes. Both sides are 7, so 7 = 3 + 4 is fine.') },
+              { text: q('Sai rồi', 'No, it is wrong'), svg: markPic('7 = 3 + 4', false), alt: q('7 = 3 + 4 và dấu gạch chéo bên cạnh.', '7 = 3 + 4 with a cross beside it.'), feedback: q('Dấu = chỉ nói hai bên bằng nhau. 7 và 3 + 4 bằng nhau, nên Na đúng.', 'The = sign only says both sides are the same. 7 and 3 + 4 are the same, so Na is right.') }
             ],
             explain: q('Dấu = đứng giữa hai thứ bằng nhau, bên nào trước cũng được.', 'The = sign sits between two equal things; either can come first.') },
           { id: 'p-family', type: 'mcq', kind: 'connect',

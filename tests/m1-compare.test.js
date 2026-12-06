@@ -182,12 +182,14 @@ test('w-balls shows five in the longer top row and seven in the shorter bottom r
   assert.deepEqual(numerals(options.find(option => !option.correct).feedback.vi), [top.length, bottom.length - top.length]);
 });
 
-test('the row icons point to the top or bottom row named by each choice', () => {
+test('the row pictures are two empty bars and point to the top or bottom row named by each choice', () => {
   const choices = [...questionsById.get('w-balls').options, questionsById.get('p-plus-one').options[0]];
   for (const option of choices) {
     const { svg } = option;
-    const dots = Array.from(svg.matchAll(/<circle\b[^>]*>/g), ([tag]) => tag);
-    const rowYs = [...new Set(dots.map(tag => Number(attr(tag, 'cy'))))].sort((a, b) => a - b);
+    // the rows are empty bars (review of PR #42): nothing to count that could contradict "more" / "the same"
+    assert.equal((svg.match(/<circle\b/g) || []).length, 0, option.alt.en);
+    const bars = Array.from(svg.matchAll(/<rect\b[^>]*>/g), ([tag]) => tag).filter(tag => attr(tag, 'width') !== '160');
+    const rowYs = [...new Set(bars.map(tag => Number(attr(tag, 'y')) + Number(attr(tag, 'height')) / 2))].sort((a, b) => a - b);
     assert.equal(rowYs.length, 2, option.alt.en);
     const arrow = svg.match(/<path\b[^>]*>/)?.[0];
     const target = attr(arrow, 'd')?.match(/^M[\d.]+,[\d.]+ L[\d.]+,([\d.]+)/)?.[1];

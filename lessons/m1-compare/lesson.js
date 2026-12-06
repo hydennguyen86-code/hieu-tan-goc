@@ -72,6 +72,12 @@
       '<rect x="' + (x - 16) + '" y="' + (y + 4) + '" width="32" height="7" rx="2" fill="#d97706" stroke="#92400e" stroke-width="2"/>' +
       '<path d="M' + (x - 13) + ',' + (y + 11) + ' v18 M' + (x + 13) + ',' + (y + 11) + ' v18" stroke="#92400e" stroke-width="4"/></g>';
   }
+  /** a child sitting on a chair whose seat is at (x, y + 4) */
+  function seated(x, y, color) {
+    return '<g class="obj-kid"><path d="M' + (x - 10) + ',' + (y + 8) + ' h-12 v22" fill="none" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect x="' + (x - 12) + '" y="' + (y - 22) + '" width="22" height="30" rx="9" fill="' + color + '" stroke="#92400e" stroke-width="2.5"/>' +
+      '<circle cx="' + (x - 1) + '" cy="' + (y - 34) + '" r="11" fill="#fcd9b6" stroke="#9a3412" stroke-width="2.5"/><path d="M' + (x - 12) + ',' + (y - 37) + ' q11,-13 22,0" fill="#1e293b"/></g>';
+  }
   function bag(x, y, w, h, n) {
     return '<g class="obj-bag"><path d="M' + (x - w / 2) + ',' + (y + h / 2) + ' L' + (x - w * 0.4) + ',' + (y - h / 2) + ' L' + (x + w * 0.4) + ',' + (y - h / 2) + ' L' + (x + w / 2) + ',' + (y + h / 2) + ' Z" fill="#fde68a" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/>' +
       '<path d="M' + (x - w * 0.18) + ',' + (y - h / 2) + ' q' + (w * 0.18) + ',' + (-h * 0.3) + ' ' + (w * 0.36) + ',0" fill="none" stroke="#a16207" stroke-width="3"/></g>' +
@@ -96,11 +102,19 @@
     return s;
   }
   /** neutral answer picture: two rows of grey dots, an arrow points at the top (dir -1) or the bottom (dir 1) row */
+  /** neutral answer picture: two empty rows (no things in them, so no count to read), an arrow points at the top
+   *  (dir -1) or the bottom (dir 1) row */
   function rowPick(dir) {
-    var s = each(centred(4, 66, 26), function (x) { return '<circle cx="' + x + '" cy="40" r="9" fill="#94a3b8"/>'; }) +
-      each(centred(4, 66, 26), function (x) { return '<circle cx="' + x + '" cy="82" r="9" fill="#94a3b8"/>'; });
+    var s = '<rect x="16" y="26" width="96" height="28" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>' +
+      '<rect x="16" y="68" width="96" height="28" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>';
     var y = dir < 0 ? 40 : 82;
-    return pic(s + arrow(150, y, 118, y, INK, 6));
+    return pic(s + arrow(150, y, 120, y, INK, 6));
+  }
+  /** neutral answer marks next to a sum: a tick or a small cross, both grey, the sum stays readable */
+  function markPic(text, tick) {
+    return pic(T(62, 74, text, text, { size: 30, weight: 800, fill: INK }) + (tick
+      ? '<path d="M126,64 l8,10 l16,-24" fill="none" stroke="' + GREY + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+      : '<path d="M126,48 L150,72 M150,48 L126,72" stroke="' + GREY + '" stroke-width="6" stroke-linecap="round"/>'));
   }
 
   /* ---------- figures ---------- */
@@ -180,7 +194,7 @@
     id: 'm1-compare',
     version: 1,
     minutes: 15,
-    summary: q('Hàng dài hơn có chắc là nhiều hơn không? Con nối từng cặp để biết.', 'Is a longer row always more? Pair them up to find out.'),
+    summary: q('Hàng dài hơn có chắc là nhiều hơn không?', 'Is a longer row always more?'),
     terms: [
       { vi: 'nhiều hơn', en: 'more' },
       { vi: 'ít hơn', en: 'fewer' },
@@ -279,8 +293,8 @@
             prompt: q('Bin viết 6 > 8. Bin viết đúng không?', 'Bin wrote 6 > 8. Is Bin right?'),
             figure: { svg: figSlate, alt: q('Bảng con ghi 6 > 8. Dưới bảng: sáu chấm và tám chấm.', 'A slate says 6 > 8. Below: six dots and eight dots.') },
             options: [
-              { text: q('Sai rồi', 'No, it is wrong'), svg: pic(T(80, 76, '6 > 8', '6 > 8', { size: 40, weight: 800, fill: INK }) + '<path d="M28,30 L132,96 M132,30 L28,96" stroke="' + GREY + '" stroke-width="6" stroke-linecap="round"/>'), alt: q('6 > 8 bị gạch chéo.', '6 > 8 crossed out.'), correct: true, feedback: q('Đúng, Bin viết sai. 6 bé hơn 8, phải viết 6 < 8.', 'Yes, Bin is wrong. 6 is less than 8, so write 6 < 8.') },
-              { text: q('Đúng rồi', 'Yes, it is right'), svg: pic(T(70, 76, '6 > 8', '6 > 8', { size: 40, weight: 800, fill: INK }) + '<path d="M118,64 l10,12 l20,-28" fill="none" stroke="' + GREY + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'), alt: q('6 > 8 có dấu tích.', '6 > 8 with a tick.'), feedback: q('6 chấm ít hơn 8 chấm. Miệng dấu phải mở về phía 8, viết 6 < 8.', '6 dots are fewer than 8. The mouth must open towards the 8: 6 < 8.') }
+              { text: q('Sai rồi', 'No, it is wrong'), svg: markPic('6 > 8', false), alt: q('6 > 8 và dấu gạch chéo bên cạnh.', '6 > 8 with a cross beside it.'), correct: true, feedback: q('Đúng, Bin viết sai. 6 bé hơn 8, phải viết 6 < 8.', 'Yes, Bin is wrong. 6 is less than 8, so write 6 < 8.') },
+              { text: q('Đúng rồi', 'Yes, it is right'), svg: markPic('6 > 8', true), alt: q('6 > 8 và dấu tích bên cạnh.', '6 > 8 with a tick beside it.'), feedback: q('6 chấm ít hơn 8 chấm. Miệng dấu phải mở về phía 8, viết 6 < 8.', '6 dots are fewer than 8. The mouth must open towards the 8: 6 < 8.') }
             ],
             explain: q('Đổi chỗ hai số thì phải đổi dấu.', 'Swap the two numbers and you must turn the sign round.') },
           { id: 'p-plus-one', type: 'mcq', kind: 'what-if',
@@ -309,7 +323,7 @@
             figure: { svg: figChairs, alt: q('Hàng trên: các bạn đứng sát nhau. Hàng dưới: ghế đặt cách xa nhau.', 'Top: children standing close together. Bottom: chairs far apart.') },
             options: [
               { text: q('Thiếu ghế', 'Not enough'), svg: pic(zoom(kid(80, 66, '#a78bfa'), 80, 62, 1.5)), alt: q('Một bạn đứng, không có ghế.', 'A child standing with no chair.'), correct: true, feedback: q('Đúng. Nối mỗi bạn với một ghế, còn 1 bạn chưa có ghế.', 'Yes. Pair each child with a chair: 1 child has no chair.') },
-              { text: q('Đủ ghế', 'Enough chairs'), svg: pic(zoom(chair(84, 64) + kid(78, 58, '#a78bfa'), 80, 57, 1.25)), alt: q('Một bạn ngồi trên ghế.', 'A child sitting on a chair.'), feedback: q('Hàng ghế trông dài nhưng chỉ có 4 ghế. Có 5 bạn nên thiếu 1 ghế.', 'The chairs look like a long row, but there are only 4. 5 children: 1 chair short.') }
+              { text: q('Đủ ghế', 'Enough chairs'), svg: pic(zoom(chair(84, 64) + seated(82, 64, '#a78bfa'), 80, 57, 1.25)), alt: q('Một bạn ngồi trên ghế.', 'A child sitting on a chair.'), feedback: q('Hàng ghế trông dài nhưng chỉ có 4 ghế. Có 5 bạn nên thiếu 1 ghế.', 'The chairs look like a long row, but there are only 4. 5 children: 1 chair short.') }
             ],
             explain: q('Nối mỗi bạn với một ghế. Bạn nào thừa ra là chưa có ghế.', 'Pair each child with a chair. A child left over has no chair.') },
           { id: 'a-bags', type: 'mcq', kind: 'real-world',

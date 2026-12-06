@@ -57,7 +57,7 @@
       '.mc-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.mc .wk-btn{min-height:56px;font-size:1.05rem;font-weight:800;min-width:5.5rem}' +
       '.mc-thing{cursor:pointer}.mc-signs .wk-btn{font-size:2rem;min-width:4.5rem}.mc-sum{font-size:2.6rem;font-weight:900;text-align:center;line-height:1.1;min-height:1.1em}' +
       '.mc-signs[hidden],.mc-sum[hidden]{display:none}');
-    var st = { set: 0, a: 5, b: 4, paired: 0, spread: true, answered: false };
+    var st = { set: 0, a: 5, b: 4, paired: 0, spread: false, answered: false };   // starts packed: the task says "Dàn ra", the button says "Dàn ra"
     var wrap = h('div.mc'), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'mc-msg' });
     function say(x) { KL.ui.clear(msg).appendChild(bi(x)); if (KL.speak) KL.speak.say(x); }
 
@@ -118,7 +118,9 @@
       }
       say(right === '='
         ? { vi: 'Chưa đúng, hai hàng vừa đủ cặp nên dùng dấu bằng.', en: 'Not yet: every one has a partner, so use equals.' }
-        : { vi: 'Chưa đúng, miệng dấu mở về phía số lớn hơn.', en: 'Not yet: the mouth opens towards the bigger number.' });
+        : s === '='
+          ? { vi: 'Chưa đúng, còn thừa nên không bằng nhau.', en: 'Not yet: some are left over, so they are not the same.' }
+          : { vi: 'Chưa đúng, miệng dấu mở về phía số lớn hơn.', en: 'Not yet: the mouth opens towards the bigger number.' });
     }
     pairBtn.addEventListener('click', pairOne);
     spreadBtn.addEventListener('click', function () {

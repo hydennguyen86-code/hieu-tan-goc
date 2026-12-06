@@ -137,13 +137,14 @@
     s += beads(30, 40, 6, 1, 10, 22) + beads(30, 80, 4, 3, 10, 22) + T(95, 138, 'nhiều cách', 'many ways', { size: 26, weight: 800 });
     s += dotGroup(268, 40, 2, PINK) + dotGroup(340, 40, 2, '#eab308') + arrow(305, 62, 305, 96, GREY, 4) + T(305, 138, 'gộp lại', 'join', { size: 26, weight: 800 });
     s += beads(28, 318, 5, 0, 11, 20) + T(80, 364, '5 và 0', '5 and 0', { size: 26, weight: 800 });
-    s += beads(254, 318, 6, 4, 6, 12) + T(318, 364, '6 + 4 = 10', '6 + 4 = 10', { size: 26, weight: 800 });
+    s += beads(236, 318, 6, 4, 7, 10) + T(311, 364, '6 và 4 → 10', '6 and 4 → 10', { size: 26, weight: 800 });   // no + or = before the adding lesson
     return card(s, 400);
   })();
 
   /* key point cards */
   var kpWays = card(beads(60, 60, 5, 2, 16, 40) + beads(60, 126, 4, 3, 16, 40), 180);
-  var kpJoin = card(dotGroup(70, 70, 5, PINK) + T(150, 98, '+', '+', { size: 44, weight: 800 }) + dotGroup(200, 70, 2, '#eab308') + T(250, 98, '=', '=', { size: 44, weight: 800 }) + num(325, 112, 7, 64), 180);
+  var kpJoin = card(dotGroup(70, 40, 5, PINK) + dotGroup(70, 140, 2, '#eab308') + arrow(118, 64, 206, 84, GREY, 5) + arrow(108, 138, 206, 106, GREY, 5) +   // no + or = before the adding lesson
+    '<rect x="222" y="40" width="140" height="100" rx="16" fill="#fff" stroke="' + GREY + '" stroke-width="3"/>' + num(292, 112, 7, 64), 180);
   var kpSwap = card(bond(110, 34, 7, 5, 2, 26, 92, 54) + bond(290, 34, 7, 2, 5, 26, 92, 54), 180);
   var kpZero = card(beads(70, 70, 5, 0, 18, 60) + num(160, 146, 5, 40) + num(320, 146, 0, 40, RED), 180);
   var kpTen = card(beads(30, 70, 6, 4, 15, 40) + num(tenMid.a, 146, 6, 40) + num(tenMid.b, 146, 4, 40), 180);
@@ -153,7 +154,7 @@
   var figPlates = card(plate(100, 124, 88) + (row(3, 62, 38, 112, candy) + row(2, 81, 38, 136, candy)).replace(/obj-candy/g, 'obj-candy obj-plate1') + plate(290, 124, 72) + row(3, 252, 38, 122, candy).replace(/obj-candy/g, 'obj-candy obj-plate2') +
     arrow(120, 156, 172, 190, GREY, 4) + arrow(270, 156, 212, 190, GREY, 4) + num(190, 212, '?', 34, BLUE), 225);
   var figZero = card(beads(70, 60, 5, 0, 20, 70) + bond(200, 116, 5, 5, '?', 24, 74, 70), 230);
-  var figApples = card(plate(110, 130, 80) + apple(80, 120) + apple(112, 120) + apple(144, 120) + apple(96, 94) + plate(290, 130, 70) + apple(272, 120) + apple(306, 120) + apple(289, 94), 200);
+  var figApples = card(plate(100, 130, 98) + row(4, 40, 40, 118, function (x, y) { return apple(x, y); }) + plate(295, 130, 80) + row(3, 255, 40, 118, function (x, y) { return apple(x, y); }), 200);   // apples apart: the child counts each once
   var figCakes = card(row(6, 60, 56, 50, cake) + box(110, 150, 120, 70) + box(290, 150, 120, 70), 210);
   var COLORS = ['#fbbf24', '#a78bfa', '#34d399', '#f472b6', '#60a5fa', '#fb923c'];
   var figChairs = card((function () {
@@ -166,7 +167,7 @@
     id: 'm1-part-whole',
     version: 1,
     minutes: 15,
-    summary: q('Tách 7 bông hoa ra hai lọ thì có mấy cách? Gộp lại có còn đủ 7 không?', 'How many ways can 7 flowers go into two vases? Put back together, are there still 7?'),
+    summary: q('Cắm 7 bông hoa vào hai lọ, có mấy cách?', 'How many ways can 7 flowers go into two vases?'),
     terms: [
       { vi: 'tách', en: 'split' },
       { vi: 'gộp', en: 'put together' },
@@ -254,7 +255,7 @@
             prompt: q('Bin nói 6 chỉ tách được thành 3 và 3. Đúng không?', 'Bin says 6 can only be split into 3 and 3. Is that right?'),
             figure: { svg: figBin, alt: q('Dây sáu hạt. Sơ đồ của Bin: 6 gồm 3 và 3.', 'A string of six beads. Bin\'s bond: 6 is 3 and 3.') },
             options: [
-              { text: q('Sai, còn cách khác', 'No, there are others'), svg: pic(bond(44, 26, 6, 5, 1, 16, 58, 26) + bond(116, 26, 6, 4, 2, 16, 58, 26)), alt: q('Hai sơ đồ: 6 gồm 5 và 1, 6 gồm 4 và 2.', 'Two bonds: 6 is 5 and 1, 6 is 4 and 2.'), correct: true, feedback: q('Đúng. 6 còn gồm 5 và 1, 4 và 2, 6 và 0.', 'Yes. 6 is also 5 and 1, 4 and 2, 6 and 0.') },
+              { text: q('Sai, còn cách khác', 'No, there are others'), svg: pic(bond(40, 26, 6, 5, 1, 14, 58, 20) + bond(120, 26, 6, 4, 2, 14, 58, 20)), alt: q('Hai sơ đồ: 6 gồm 5 và 1, 6 gồm 4 và 2.', 'Two bonds: 6 is 5 and 1, 6 is 4 and 2.'), correct: true, feedback: q('Đúng. 6 còn gồm 5 và 1, 4 và 2, 6 và 0.', 'Yes. 6 is also 5 and 1, 4 and 2, 6 and 0.') },
               { text: q('Đúng rồi', 'Yes, that is right'), svg: pic(bond(80, 26, 6, 3, 3, 18, 60, 40)), alt: q('Sơ đồ: 6 gồm 3 và 3.', 'A bond: 6 is 3 and 3.'), feedback: q('6 tách được nhiều cách: 5 và 1, 4 và 2, 3 và 3.', '6 splits many ways: 5 and 1, 4 and 2, 3 and 3.') }
             ],
             explain: q('Một số tách được thành hai phần theo nhiều cách.', 'A number can be split into two parts in many ways.') },

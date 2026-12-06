@@ -125,7 +125,7 @@ async function explore(page, id) {
     await listen(page);   // a child who listens to the task list before touching the widget
     for (let i = 0; i < 12 && await page.isEnabled('[data-role="pair"]'); i++) await tap(page, '[data-role="pair"]');
     assert.equal(await page.getAttribute('[data-role="mc-board"]', 'data-paired'), '4', '5 cups and 4 spoons make 4 pairs');
-    await tap(page, '[data-role="spread"]');   // packed in: the pairs stay
+    await tap(page, '[data-role="spread"]');   // "Dàn ra": the cups spread out, the pairs stay
     await tap(page, '[data-role="mc-signs"] [data-sign="<"]');   // a wrong sign is not accepted
     assert.match(await page.textContent('[data-role="mc-sum"]'), /\?/);
     await tap(page, '[data-role="mc-signs"] [data-sign=">"]');
@@ -161,6 +161,10 @@ async function explore(page, id) {
     for (let i = 0; i < 2; i++) await tap(page, '[data-role="b-plus"]');
     await tap(page, '[data-role="go"]');
     assert.equal(await page.locator('[data-role="nl-board"] .nl-new').count(), 2, 'ten frame: 2 red dots added');
+    await tap(page, '[data-role="op-sub"]');
+    for (let i = 0; i < 5; i++) await tap(page, '[data-role="b-plus"]');
+    await tap(page, '[data-role="go"]');   // 4 − 7 in the ten frame: 3 missing dots are shown there too
+    assert.equal(await page.locator('[data-role="nl-board"] .nl-missing').count(), 3, 'ten frame: 3 missing dots are shown');
   } else {
     await tap(page, '[data-role="view-room"]');
     await tap(page, '[data-role="light"]');
