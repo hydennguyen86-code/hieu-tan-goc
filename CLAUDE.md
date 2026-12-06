@@ -13,8 +13,8 @@ Hướng dẫn đầy đủ nằm ở `AGENTS.md`. Codex, Qoder và Gemini cũng
   6. Thực tế (`apply`)
   7. Ghi nhớ (`review`)
 - **4 cách bổ sung, dùng linh động tuỳ bài và chủ đề.** Một bài có thể dùng vài cách, cả bốn, hoặc không cách nào. Không cách nào được thay một bước gốc.
-  - **A. Câu hỏi sinh theo tham số** (`KL.gen`, mã câu `<mẫu>#<seed>`): cho bước 5, bước 6 và phần ôn luyện kỹ năng.
-  - **B. Yêu cầu cần đạt** theo Chương trình GDPT 2018: trường `yccd` gắn vào từng kỹ năng.
+  - **A. Câu hỏi sinh theo tham số** (`KL.gen` trong `js/gen.js`, mã câu `gen.<mẫu>.<seed>`): cho bước 5, bước 6 và phần ôn luyện kỹ năng.
+  - **B. Yêu cầu cần đạt** theo Chương trình GDPT 2018: trường `yccd` gắn vào từng kỹ năng (Toán 3: `js/skill-map.js`).
   - **C. Mô phỏng PhET**: phần phụ ở bước 2. Giấy phép CC BY-NC 4.0: chỉ dùng phi thương mại. Không đưa tệp PhET vào repo.
   - **D. Illustrative Mathematics K–5**: nguồn ý tưởng cho Toán lớp 1–5. Viết lại theo SGK, không chép.
 - Spec của mỗi bài ghi bài dùng cách nào, không dùng cách nào và vì sao. Bảng chọn theo chủ đề nằm trong `AGENTS.md`.
