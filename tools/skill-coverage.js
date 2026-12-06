@@ -68,18 +68,18 @@ function table(science = false) {
     if (req) {
       out.push('### Yêu cầu cần đạt (Chương trình 2018)');
       out.push('');
-      out.push('Lời yêu cầu dưới đây là **tóm tắt, chưa đối chiếu nguyên văn** văn bản chương trình (`checked: false` trong `js/skill-map.js`).');
+      out.push('Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3 (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `js/skill-map.js`.');
       out.push('');
-      out.push('| Mã | Mạch | Yêu cầu (tóm tắt) | Kỹ năng | Câu bài | Sinh câu |');
-      out.push('|---|---|---|---|---|---|');
+      out.push('| Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |');
+      out.push('|---|---|---|---|---|---|---|');
       req.forEach((y) => {
         const ss = skills.filter((s) => s.yccd === y.id);
         const qn = ss.reduce((n, s) => n + s.qs.length, 0), gn = ss.reduce((n, s) => n + KL.gen.templates(s.id).length, 0);
-        out.push('| ' + y.id + ' | ' + y.strand + ' | ' + y.vi + ' | ' + (ss.map((s) => '`' + s.id + '`').join(', ') || '**chưa có bài**') + ' | ' + qn + ' | ' + (gn || '—') + ' |');
+        out.push('| ' + y.id + ' | ' + y.strand + ' | ' + y.content + ' | ' + y.vi.length + ' | ' + (ss.map((s) => '`' + s.id + '`').join(', ') || '**chưa có bài**') + ' | ' + qn + ' | ' + (gn || '—') + ' |');
       });
       out.push('');
       const loose = skills.filter((s) => !s.yccd).map((s) => '`' + s.id + '`');
-      if (loose.length) { out.push('Kỹ năng chưa gắn yêu cầu: ' + loose.join(', ') + '.'); out.push(''); }
+      if (loose.length) { out.push('Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): ' + loose.join(', ') + '.'); out.push(''); }
     }
     const plan = T.placementPlan(course);
     out.push('### "Con đang ở đâu?" (' + plan.length + ' câu)');

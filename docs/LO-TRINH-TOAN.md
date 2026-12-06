@@ -52,29 +52,30 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
-Lời yêu cầu dưới đây là **tóm tắt, chưa đối chiếu nguyên văn** văn bản chương trình (`checked: false` trong `js/skill-map.js`).
+Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3 (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `js/skill-map.js`.
 
-| Mã | Mạch | Yêu cầu (tóm tắt) | Kỹ năng | Câu bài | Sinh câu |
-|---|---|---|---|---|---|
-| T3-SO-1 | Số và phép tính | Đếm, đọc, viết các số trong phạm vi 100 000; nhận biết cấu tạo thập phân của số (chục nghìn, nghìn, trăm, chục, đơn vị). | `n4-read`, `n5-read` | 15 | — |
-| T3-SO-2 | Số và phép tính | So sánh, sắp xếp các số trong phạm vi 100 000. | `n4-compare`, `n5-compare` | 8 | — |
-| T3-SO-3 | Số và phép tính | Làm tròn số đến hàng chục, hàng trăm, hàng nghìn, hàng chục nghìn. | `n4-round`, `n5-round` | 9 | — |
-| T3-SO-4 | Số và phép tính | Làm quen với chữ số La Mã; đọc, viết số La Mã trong phạm vi 20. | `ro-read`, `ro-clock` | 14 | — |
-| T3-PT-1 | Số và phép tính | Cộng, trừ các số trong phạm vi 100 000 (đặt tính, có nhớ), tính nhẩm. | `o4-addsub`, `o5-add`, `o5-sub` | 18 | — |
-| T3-PT-2 | Số và phép tính | Bảng nhân, chia 2–9; nhân, chia số có nhiều chữ số với (cho) số có một chữ số; phép chia hết và chia có dư. | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div` | 34 | — |
-| T3-PT-3 | Số và phép tính | Giải bài toán có một hoặc hai bước tính với các phép tính đã học. | `o5-story`, `m5-story` | 9 | — |
-| T3-PT-4 | Số và phép tính | Làm quen với biểu thức số; tính giá trị biểu thức số có đến hai dấu phép tính, có hoặc không có dấu ngoặc. | `ex-order`, `ex-left` | 14 | 8 |
-| T3-PS-1 | Số và phép tính | Nhận biết một phần hai, một phần ba, …, một phần chín qua hình ảnh; tìm một phần mấy của một nhóm. | `fr-equal`, `fr-compare`, `fr-of` | 13 | — |
-| T3-HH-1 | Hình học và đo lường | Nhận biết điểm ở giữa, trung điểm, góc vuông, hình tròn (tâm, bán kính, đường kính), tam giác, tứ giác; vẽ góc vuông, đường tròn. | **chưa có bài** | 0 | — |
-| T3-HH-2 | Hình học và đo lường | Nhận biết khối lập phương, khối hộp chữ nhật (đỉnh, cạnh, mặt) và một số hình khối quen thuộc. | `sy-solid` | 4 | — |
-| T3-DL-1 | Hình học và đo lường | Đơn vị đo độ dài (mm, km), khối lượng (g), dung tích (ml), nhiệt độ (°C); đổi đơn vị, chọn đơn vị, đọc dụng cụ đo. | `ms-convert`, `ms-unit`, `km-convert`, `km-unit` | 28 | — |
-| T3-DL-2 | Hình học và đo lường | Chu vi tam giác, tứ giác, hình chữ nhật, hình vuông; diện tích (cm²) hình chữ nhật, hình vuông. | `pa-peri`, `pa-area`, `pa-which` | 14 | — |
-| T3-DL-3 | Hình học và đo lường | Xem đồng hồ chính xác đến phút; tính khoảng thời gian; ngày, tháng, năm trên lịch. | `ck-read`, `ck-dur`, `ck-cal` | 14 | — |
-| T3-DL-4 | Hình học và đo lường | Nhận biết tiền Việt Nam trong phạm vi 100 000; tính tiền, tiền trả lại. | `mo-count`, `mo-change` | 11 | — |
-| T3-TK-1 | Thống kê và xác suất | Thu thập, phân loại, ghi chép số liệu; đọc, mô tả và tính với số liệu trong bảng. | `dt-read`, `dt-calc` | 14 | — |
-| T3-XS-1 | Thống kê và xác suất | Nhận biết khả năng xảy ra của một sự kiện: chắc chắn, có thể, không thể. | **chưa có bài** | 0 | — |
+| Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
+|---|---|---|---|---|---|---|
+| T3-SO-1 | Số và phép tính | Số và cấu tạo thập phân của một số | 4 | `n4-read`, `n5-read`, `ro-read`, `ro-clock` | 29 | — |
+| T3-SO-2 | Số và phép tính | So sánh các số | 3 | `n4-compare`, `n5-compare` | 8 | — |
+| T3-SO-3 | Số và phép tính | Làm tròn số | 1 | `n4-round`, `n5-round` | 9 | — |
+| T3-PT-1 | Số và phép tính | Phép cộng, phép trừ | 2 | `o4-addsub`, `o5-add`, `o5-sub` | 18 | — |
+| T3-PT-2 | Số và phép tính | Phép nhân, phép chia | 5 | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div` | 34 | — |
+| T3-PT-3 | Số và phép tính | Tính nhẩm | 1 | **chưa có bài** | 0 | — |
+| T3-PT-4 | Số và phép tính | Biểu thức số | 4 | `ex-order`, `ex-left` | 14 | 8 |
+| T3-PT-5 | Số và phép tính | Thực hành giải quyết vấn đề liên quan đến các phép tính đã học | 1 | `o5-story`, `m5-story` | 9 | — |
+| T3-PS-1 | Số và phép tính | Làm quen với phân số | 2 | `fr-equal`, `fr-compare`, `fr-of` | 13 | — |
+| T3-HH-1 | Hình học và đo lường | Quan sát, nhận biết, mô tả hình dạng và đặc điểm của một số hình phẳng và hình khối đơn giản | 5 | `sy-solid` | 4 | — |
+| T3-HH-2 | Hình học và đo lường | Thực hành đo, vẽ, lắp ghép, tạo hình gắn với một số hình phẳng và hình khối đã học | 4 | **chưa có bài** | 0 | — |
+| T3-DL-1 | Hình học và đo lường | Biểu tượng về đại lượng và đơn vị đo đại lượng | 8 | `mo-count`, `ck-cal` | 10 | — |
+| T3-DL-2 | Hình học và đo lường | Thực hành đo đại lượng | 2 | `ck-read`, `ms-unit` | 14 | — |
+| T3-DL-3 | Hình học và đo lường | Tính toán và ước lượng với các số đo đại lượng | 5 | `pa-peri`, `pa-area`, `pa-which`, `mo-change`, `ck-dur`, `ms-convert`, `km-convert`, `km-unit` | 43 | — |
+| T3-TK-1 | Một số yếu tố thống kê và xác suất | Thu thập, phân loại, sắp xếp các số liệu | 1 | `dt-calc` | 5 | — |
+| T3-TK-2 | Một số yếu tố thống kê và xác suất | Đọc, mô tả bảng số liệu | 1 | `dt-read` | 9 | — |
+| T3-TK-3 | Một số yếu tố thống kê và xác suất | Nhận xét về các số liệu trong bảng | 1 | **chưa có bài** | 0 | — |
+| T3-XS-1 | Một số yếu tố thống kê và xác suất | Nhận biết và mô tả các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện | 1 | **chưa có bài** | 0 | — |
 
-Kỹ năng chưa gắn yêu cầu: `sy-axis`.
+Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 
 ### "Con đang ở đâu?" (6 câu)
 

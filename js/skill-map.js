@@ -157,42 +157,45 @@
     ]
   };
 
-  /* Yêu cầu cần đạt (Chương trình GDPT 2018, môn Toán, lớp 3), xếp theo mạch và nội dung của chương trình.
-   * CHƯA ĐỐI CHIẾU NGUYÊN VĂN: lời ở đây là tóm tắt (máy này chưa có văn bản gốc của Thông tư 32/2018/TT-BGDĐT);
-   * khi có văn bản, thay `vi` bằng nguyên văn và đặt checked: true. Mỗi kỹ năng Toán 3 gắn đúng một mã (yccdOf3);
-   * tools/skill-coverage.js báo mã nào chưa có kỹ năng. */
-  function Y(id, strand, vi) { return { id: id, strand: strand, vi: vi, checked: false }; }
+  /* Yêu cầu cần đạt, môn Toán lớp 3: NGUYÊN VĂN Chương trình giáo dục phổ thông môn Toán 2018 (ban hành kèm Thông tư
+   * 32/2018/TT-BGDĐT), bảng "Nội dung | Yêu cầu cần đạt" của lớp 3; đối chiếu ngày 06/12/2026 với bản đăng trên
+   * hoatieu.vn/phap-luat/chuong-trinh-giao-duc-pho-thong-tong-the-mon-toan-161480. Một mã cho mỗi ô "nội dung"; mã do app đặt.
+   * Hai phân số trong mục T3-PS-1 là ảnh công thức trong bản gốc, viết lại thành chữ. Mỗi kỹ năng Toán 3 gắn đúng một mã
+   * (yccdOf3); tools/skill-coverage.js báo mã nào chưa có kỹ năng. */
+  function Y(id, strand, content, vi) { return { id: id, strand: strand, content: content, vi: vi, checked: true }; }
+  var SO = 'Số và phép tính', HH = 'Hình học và đo lường', TK = 'Một số yếu tố thống kê và xác suất';
   var yccd3 = [
-    Y('T3-SO-1', 'Số và phép tính', 'Đếm, đọc, viết các số trong phạm vi 100 000; nhận biết cấu tạo thập phân của số (chục nghìn, nghìn, trăm, chục, đơn vị).'),
-    Y('T3-SO-2', 'Số và phép tính', 'So sánh, sắp xếp các số trong phạm vi 100 000.'),
-    Y('T3-SO-3', 'Số và phép tính', 'Làm tròn số đến hàng chục, hàng trăm, hàng nghìn, hàng chục nghìn.'),
-    Y('T3-SO-4', 'Số và phép tính', 'Làm quen với chữ số La Mã; đọc, viết số La Mã trong phạm vi 20.'),
-    Y('T3-PT-1', 'Số và phép tính', 'Cộng, trừ các số trong phạm vi 100 000 (đặt tính, có nhớ), tính nhẩm.'),
-    Y('T3-PT-2', 'Số và phép tính', 'Bảng nhân, chia 2–9; nhân, chia số có nhiều chữ số với (cho) số có một chữ số; phép chia hết và chia có dư.'),
-    Y('T3-PT-3', 'Số và phép tính', 'Giải bài toán có một hoặc hai bước tính với các phép tính đã học.'),
-    Y('T3-PT-4', 'Số và phép tính', 'Làm quen với biểu thức số; tính giá trị biểu thức số có đến hai dấu phép tính, có hoặc không có dấu ngoặc.'),
-    Y('T3-PS-1', 'Số và phép tính', 'Nhận biết một phần hai, một phần ba, …, một phần chín qua hình ảnh; tìm một phần mấy của một nhóm.'),
-    Y('T3-HH-1', 'Hình học và đo lường', 'Nhận biết điểm ở giữa, trung điểm, góc vuông, hình tròn (tâm, bán kính, đường kính), tam giác, tứ giác; vẽ góc vuông, đường tròn.'),
-    Y('T3-HH-2', 'Hình học và đo lường', 'Nhận biết khối lập phương, khối hộp chữ nhật (đỉnh, cạnh, mặt) và một số hình khối quen thuộc.'),
-    Y('T3-DL-1', 'Hình học và đo lường', 'Đơn vị đo độ dài (mm, km), khối lượng (g), dung tích (ml), nhiệt độ (°C); đổi đơn vị, chọn đơn vị, đọc dụng cụ đo.'),
-    Y('T3-DL-2', 'Hình học và đo lường', 'Chu vi tam giác, tứ giác, hình chữ nhật, hình vuông; diện tích (cm²) hình chữ nhật, hình vuông.'),
-    Y('T3-DL-3', 'Hình học và đo lường', 'Xem đồng hồ chính xác đến phút; tính khoảng thời gian; ngày, tháng, năm trên lịch.'),
-    Y('T3-DL-4', 'Hình học và đo lường', 'Nhận biết tiền Việt Nam trong phạm vi 100 000; tính tiền, tiền trả lại.'),
-    Y('T3-TK-1', 'Thống kê và xác suất', 'Thu thập, phân loại, ghi chép số liệu; đọc, mô tả và tính với số liệu trong bảng.'),
-    Y('T3-XS-1', 'Thống kê và xác suất', 'Nhận biết khả năng xảy ra của một sự kiện: chắc chắn, có thể, không thể.')
+    Y('T3-SO-1', SO, 'Số và cấu tạo thập phân của một số', ['Đọc, viết được các số trong phạm vi 10 000; trong phạm vi 100 000.', 'Nhận biết được số tròn nghìn, tròn mười nghìn.', 'Nhận biết được cấu tạo thập phân của một số.', 'Nhận biết được chữ số La Mã và viết được các số tự nhiên trong phạm vi 20 bằng cách sử dụng chữ số La Mã.']),
+    Y('T3-SO-2', SO, 'So sánh các số', ['Nhận biết được cách so sánh hai số trong phạm vi 100 000.', 'Xác định được số lớn nhất hoặc số bé nhất trong một nhóm có không quá 4 số (trong phạm vi 100 000).', 'Thực hiện được việc sắp xếp các số theo thứ tự (từ bé đến lớn hoặc ngược lại) trong một nhóm có không quá 4 số (trong phạm vi 100 000).']),
+    Y('T3-SO-3', SO, 'Làm tròn số', ['Làm quen với việc làm tròn số đến tròn chục, tròn trăm, tròn nghìn, tròn mười nghìn (ví dụ: làm tròn số 1234 đến hàng chục thì được số 1230).']),
+    Y('T3-PT-1', SO, 'Phép cộng, phép trừ', ['Thực hiện được phép cộng, phép trừ các số có đến 5 chữ số (có nhớ không quá hai lượt và không liên tiếp).', 'Nhận biết được tính chất giao hoán, tính chất kết hợp của phép cộng và mối quan hệ giữa phép cộng với phép trừ trong thực hành tính.']),
+    Y('T3-PT-2', SO, 'Phép nhân, phép chia', ['Vận dụng được các bảng nhân, bảng chia 2, 3,..., 9 trong thực hành tính.', 'Thực hiện được phép nhân với số có một chữ số (có nhớ không quá hai lượt và không liên tiếp).', 'Thực hiện được phép chia cho số có một chữ số.', 'Nhận biết và thực hiện được phép chia hết và phép chia có dư.', 'Nhận biết được tính chất giao hoán, tính chất kết hợp của phép nhân và mối quan hệ giữa phép nhân với phép chia trong thực hành tính.']),
+    Y('T3-PT-3', SO, 'Tính nhẩm', ['Thực hiện được cộng, trừ, nhân, chia nhẩm trong những trường hợp đơn giản.']),
+    Y('T3-PT-4', SO, 'Biểu thức số', ['Làm quen với biểu thức số.', 'Tính được giá trị của biểu thức số có đến hai dấu phép tính và không có dấu ngoặc.', 'Tính được giá trị của biểu thức số có đến hai dấu phép tính và có dấu ngoặc theo nguyên tắc thực hiện trong dấu ngoặc trước.', 'Xác định được thành phần chưa biết của phép tính thông qua các giá trị đã biết.']),
+    Y('T3-PT-5', SO, 'Thực hành giải quyết vấn đề liên quan đến các phép tính đã học', ['Giải quyết được một số vấn đề gắn với việc giải các bài toán có đến hai bước tính (trong phạm vi các số và phép tính đã học) liên quan đến ý nghĩa thực tế của phép tính; liên quan đến thành phần và kết quả của phép tính; liên quan đến các mối quan hệ so sánh trực tiếp và đơn giản (chẳng hạn: gấp một số lên một số lần, giảm một số đi một số lần, so sánh số lớn gấp mấy lần số bé).']),
+    Y('T3-PS-1', SO, 'Làm quen với phân số', ['Nhận biết được về 1/2, 1/3, ..., 1/9 thông qua các hình ảnh trực quan.', 'Xác định được 1/2, 1/3, ..., 1/9 của một nhóm đồ vật (đối tượng) bằng việc chia thành các phần đều nhau.']),
+    Y('T3-HH-1', HH, 'Quan sát, nhận biết, mô tả hình dạng và đặc điểm của một số hình phẳng và hình khối đơn giản', ['Nhận biết được điểm ở giữa, trung điểm của đoạn thẳng.', 'Nhận biết được góc, góc vuông, góc không vuông.', 'Nhận biết được tam giác, tứ giác.', 'Nhận biết được một số yếu tố cơ bản như đỉnh, cạnh, góc của hình chữ nhật, hình vuông; tâm, bán kính, đường kính của hình tròn.', 'Nhận biết được một số yếu tố cơ bản như đỉnh, cạnh, mặt của khối lập phương, khối hộp chữ nhật.']),
+    Y('T3-HH-2', HH, 'Thực hành đo, vẽ, lắp ghép, tạo hình gắn với một số hình phẳng và hình khối đã học', ['Thực hiện được việc vẽ góc vuông, đường tròn, vẽ trang trí.', 'Sử dụng được êke để kiểm tra góc vuông, sử dụng được compa để vẽ đường tròn.', 'Thực hiện được việc vẽ hình vuông, hình chữ nhật bằng lưới ô vuông.', 'Giải quyết được một số vấn đề liên quan đến gấp, cắt, ghép, xếp, vẽ và tạo hình trang trí.']),
+    Y('T3-DL-1', HH, 'Biểu tượng về đại lượng và đơn vị đo đại lượng', ['Nhận biết được “diện tích” thông qua một số biểu tượng cụ thể.', 'Nhận biết được đơn vị đo diện tích: cm² (xăng-ti-mét vuông).', 'Nhận biết được đơn vị đo độ dài: mm (mi-li-mét); quan hệ giữa các đơn vị m, dm, cm và mm.', 'Nhận biết được đơn vị đo khối lượng: g (gam); quan hệ giữa g và kg.', 'Nhận biết được đơn vị đo dung tích: ml (mi-li-lít); quan hệ giữa l và ml.', 'Nhận biết được đơn vị đo nhiệt độ (°C).', 'Nhận biết được mệnh giá của các tờ tiền Việt Nam (trong phạm vi 100 000 đồng); nhận biết được tờ tiền hai trăm nghìn đồng và năm trăm nghìn đồng (không yêu cầu học sinh đọc, viết số chỉ mệnh giá).', 'Nhận biết được tháng trong năm.']),
+    Y('T3-DL-2', HH, 'Thực hành đo đại lượng', ['Sử dụng được một số dụng cụ thông dụng (một số loại cân thông dụng, thước thẳng có chia vạch đến mi-li-mét, nhiệt kế,...) để thực hành cân, đo, đong, đếm.', 'Đọc được giờ chính xác đến 5 phút và từng phút trên đồng hồ.']),
+    Y('T3-DL-3', HH, 'Tính toán và ước lượng với các số đo đại lượng', ['Thực hiện được việc chuyển đổi và tính toán với các số đo độ dài (mm, cm, dm, m, km); diện tích (cm²); khối lượng (g, kg); dung tích (ml, l); thời gian (phút, giờ, ngày, tuần lễ, tháng, năm); tiền Việt Nam đã học.', 'Tính được chu vi của hình tam giác, hình tứ giác, hình chữ nhật, hình vuông khi biết độ dài các cạnh.', 'Tính được diện tích hình chữ nhật, hình vuông.', 'Thực hiện được việc ước lượng các kết quả đo lường trong một số trường hợp đơn giản (ví dụ: cân nặng của một con gà khoảng 2kg,...).', 'Giải quyết được một số vấn đề thực tiễn liên quan đến đo lường.']),
+    Y('T3-TK-1', TK, 'Thu thập, phân loại, sắp xếp các số liệu', ['Nhận biết được cách thu thập, phân loại, ghi chép số liệu thống kê (trong một số tình huống đơn giản) theo các tiêu chí cho trước.']),
+    Y('T3-TK-2', TK, 'Đọc, mô tả bảng số liệu', ['Đọc và mô tả được các số liệu ở dạng bảng.']),
+    Y('T3-TK-3', TK, 'Nhận xét về các số liệu trong bảng', ['Nêu được một số nhận xét đơn giản từ bảng số liệu.']),
+    Y('T3-XS-1', TK, 'Nhận biết và mô tả các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện', ['Nhận biết và mô tả được các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện khi thực hiện (1 lần) thí nghiệm đơn giản (ví dụ: nhận ra được hai khả năng xảy ra đối với mặt xuất hiện của đồng xu khi tung 1 lần; nhận ra được hai khả năng xảy ra đối với màu của quả bóng lấy ra từ hộp kín đựng các quả bóng có hai màu xanh hoặc đỏ;...).'])
   ];
   var yccdOf3 = {
-    'n4-read': 'T3-SO-1', 'n5-read': 'T3-SO-1', 'n4-compare': 'T3-SO-2', 'n5-compare': 'T3-SO-2', 'n4-round': 'T3-SO-3', 'n5-round': 'T3-SO-3',
-    'ro-read': 'T3-SO-4', 'ro-clock': 'T3-SO-4',
+    'n4-read': 'T3-SO-1', 'n5-read': 'T3-SO-1', 'ro-read': 'T3-SO-1', 'ro-clock': 'T3-SO-1',
+    'n4-compare': 'T3-SO-2', 'n5-compare': 'T3-SO-2', 'n4-round': 'T3-SO-3', 'n5-round': 'T3-SO-3',
     'o4-addsub': 'T3-PT-1', 'o5-add': 'T3-PT-1', 'o5-sub': 'T3-PT-1',
     'md-meaning': 'T3-PT-2', 'md-rem': 'T3-PT-2', 'o4-muldiv': 'T3-PT-2', 'm5-mul': 'T3-PT-2', 'm5-div': 'T3-PT-2',
-    'o5-story': 'T3-PT-3', 'm5-story': 'T3-PT-3', 'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4',
+    'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4', 'o5-story': 'T3-PT-5', 'm5-story': 'T3-PT-5',
     'fr-equal': 'T3-PS-1', 'fr-compare': 'T3-PS-1', 'fr-of': 'T3-PS-1',
-    'sy-solid': 'T3-HH-2',   // sy-axis (đường đối xứng): chưa rõ thuộc yêu cầu nào của lớp 3, để trống
-    'ms-convert': 'T3-DL-1', 'ms-unit': 'T3-DL-1', 'km-convert': 'T3-DL-1', 'km-unit': 'T3-DL-1',
-    'pa-peri': 'T3-DL-2', 'pa-area': 'T3-DL-2', 'pa-which': 'T3-DL-2',
-    'ck-read': 'T3-DL-3', 'ck-dur': 'T3-DL-3', 'ck-cal': 'T3-DL-3', 'mo-count': 'T3-DL-4', 'mo-change': 'T3-DL-4',
-    'dt-read': 'T3-TK-1', 'dt-calc': 'T3-TK-1'
+    'sy-solid': 'T3-HH-1',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
+    'mo-count': 'T3-DL-1', 'ck-cal': 'T3-DL-1', 'ms-unit': 'T3-DL-2', 'ck-read': 'T3-DL-2',
+    'ms-convert': 'T3-DL-3', 'km-convert': 'T3-DL-3', 'km-unit': 'T3-DL-3', 'pa-peri': 'T3-DL-3', 'pa-area': 'T3-DL-3', 'pa-which': 'T3-DL-3',
+    'ck-dur': 'T3-DL-3', 'mo-change': 'T3-DL-3',
+    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2'
   };
   toan3.forEach(function (s) { s.yccd = yccdOf3[s.id] || null; });
 

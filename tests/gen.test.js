@@ -123,9 +123,10 @@ test('yêu cầu cần đạt Toán 3: ids unique, every link points at a real r
   const { KL, T } = setup();
   const list = KL.skillMap.yccd.toan3, ids = list.map((y) => y.id);
   assert.equal(new Set(ids).size, ids.length);
-  list.forEach((y) => assert.ok(y.vi && y.strand && y.checked === false, y.id));
+  list.forEach((y) => assert.ok(y.strand && y.content && y.vi.length >= 1 && y.vi.every((b) => /^[A-ZĐÁÀẢÃẠÂÊÔƠƯ]/.test(b) && /[.)]$/.test(b)) && y.checked === true, y.id));
+  assert.equal(list.length, 18, 'one code per "nội dung" cell of the grade-3 table');
   const skills = T.SKILLS.filter((s) => s.course === 'toan3');
   skills.forEach((s) => { if (s.yccd) assert.ok(ids.includes(s.yccd), s.id + ' -> ' + s.yccd); });
-  assert.equal(skills.filter((s) => !s.yccd).map((s) => s.id).join(), 'sy-axis', 'only the symmetry skill is left open on purpose');
+  assert.equal(skills.filter((s) => !s.yccd).map((s) => s.id).join(), 'sy-axis', 'only the symmetry skill is left open: it is not in the grade-3 requirements');
   KL.gen.templates().forEach((t) => assert.equal(t.yccd, T.skill(t.skill).yccd, t.id + ': same requirement as its skill'));
 });
