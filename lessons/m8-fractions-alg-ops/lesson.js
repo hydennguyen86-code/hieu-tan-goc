@@ -28,7 +28,7 @@
   /** Phân thức: tử trên vạch, mẫu dưới vạch. Công thức một dòng nên dùng chung cho vi lẫn en. */
   function frac(cx, cy, top, bottom, o) {
     o = o || {};
-    var size = o.size || 17, col = o.fill || INK;
+    var size = o.size || 18, col = o.fill || INK;
     var w = Math.max(String(top).length, String(bottom).length) * size * 0.56 + 10;
     return '<text x="' + cx + '" y="' + (cy - size * 0.45).toFixed(1) + '" text-anchor="middle" font-size="' + size + '" font-weight="800" fill="' + col + '">' + top + '</text>' +
       ln(cx - w / 2, cy, cx + w / 2, cy, o.bar || col, 2.5) +
@@ -43,7 +43,7 @@
   /** Khối nhân tử căn giữa tại cx; trả về chuỗi svg. */
   function chip(cx, cy, txt, o) {
     o = o || {};
-    var size = o.size || 16, w = txt.length * size * 0.56 + 14;
+    var size = o.size || 18, w = txt.length * size * 0.56 + 14;
     return '<rect x="' + (cx - w / 2).toFixed(1) + '" y="' + (cy - size * 1.05).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (size * 1.8) +
       '" rx="8" fill="' + (o.fill || '#e0f2fe') + '" stroke="' + (o.edge || BLUE) + '" stroke-width="2"' + (o.dash ? ' stroke-dasharray="5 4"' : '') + '/>' +
       '<text x="' + cx + '" y="' + (cy + size * 0.35).toFixed(1) + '" text-anchor="middle" font-size="' + size + '" font-weight="800" fill="' + (o.ink || '#0c4a6e') + '">' + txt + '</text>';
@@ -64,66 +64,66 @@
     frac(250, 74, 'x', 'x + 1', { fill: BLUE }) + L(296, 82, '−', INK, 20) +
     frac(345, 74, '1', 'x − 1', { fill: ORANGE }) +
     ln(136, 40, 184, 108, RED, 2.5) + ln(321, 40, 369, 108, RED, 2.5) +
-    T(200, 146, 'hai ô giống nhau, một cộng một trừ', 'same fraction added then subtracted', { size: 16, weight: 700, fill: RED }) +
+    T(200, 146, 'hai ô giống nhau, một cộng một trừ', 'same fraction added then subtracted', { size: 18, weight: 700, fill: RED }) +
     L(200, 196, 'P = x/(x + 1) − x/(x + 1) = ?', PURPLE, 18),
     214);
 
   /* ---------- bước 3: chuỗi suy luận ---------- */
   /* K1: cùng mẫu thì đếm tử */
-  var c1a = card(bar(90, 26, 250, 30, 7, 2, '#bfdbfe', BLUE) + L(78, 47, '2/7', BLUE, 16, 'end') +
-    bar(90, 74, 250, 30, 7, 3, '#fed7aa', ORANGE) + L(78, 95, '3/7', ORANGE, 16, 'end') +
-    bar(90, 122, 250, 30, 7, 5, '#bbf7d0', GREEN) + L(78, 143, '5/7', GREEN, 16, 'end') +
-    T(200, 180, 'cùng cỡ ô nên đếm ô được', 'same cell size, so cells count', { size: 16, weight: 700, fill: MUTED }), 205);
+  var c1a = card(bar(90, 26, 250, 30, 7, 2, '#bfdbfe', BLUE) + L(78, 47, '2/7', BLUE, 18, 'end') +
+    bar(90, 74, 250, 30, 7, 3, '#fed7aa', ORANGE) + L(78, 95, '3/7', ORANGE, 18, 'end') +
+    bar(90, 122, 250, 30, 7, 5, '#bbf7d0', GREEN) + L(78, 143, '5/7', GREEN, 18, 'end') +
+    T(200, 180, 'cùng cỡ ô nên đếm ô được', 'same cell size, so cells count', { size: 18, weight: 700, fill: MUTED }), 205);
   var c1b = card(
     frac(70, 96, '2x', 'x − 5', { fill: BLUE }) + L(126, 104, '+', INK, 22) +
     frac(200, 96, '10 − 2x', 'x − 5', { fill: ORANGE }) + L(268, 104, '=', INK, 22) +
     frac(335, 96, '10', 'x − 5', { fill: GREEN }) +
-    T(200, 160, 'cộng tử, giữ nguyên mẫu', 'add the tops, keep the bottom', { size: 16, weight: 700, fill: MUTED }), 185);
+    T(200, 160, 'cộng tử, giữ nguyên mẫu', 'add the tops, keep the bottom', { size: 18, weight: 700, fill: MUTED }), 185);
   var c1c = card(
     frac(65, 84, '4x + 8', 'x + 2', { fill: BLUE }) + L(132, 92, '=', INK, 22) +
     frac(215, 84, '4(x + 2)', 'x + 2', { fill: ORANGE }) + L(296, 92, '=', INK, 22) +
     L(345, 96, '4', GREEN, 28) +
     ln(212, 92, 246, 66, RED, 2.5) + ln(192, 112, 238, 92, RED, 2.5) +
-    T(200, 158, 'mẫu và tử có nhân tử chung thì cắt', 'cancel the shared factor', { size: 16, weight: 700, fill: MUTED }), 182);
+    T(200, 158, 'mẫu và tử có nhân tử chung thì cắt', 'cancel the shared factor', { size: 18, weight: 700, fill: MUTED }), 182);
 
   /* K2: khác mẫu thì phải cắt lại ô */
-  var c2a = card(bar(90, 26, 250, 30, 2, 1, '#bfdbfe', BLUE) + L(78, 47, '1/2', BLUE, 16, 'end') +
-    bar(90, 78, 250, 30, 3, 1, '#fed7aa', ORANGE) + L(78, 99, '1/3', ORANGE, 16, 'end') +
+  var c2a = card(bar(90, 26, 250, 30, 2, 1, '#bfdbfe', BLUE) + L(78, 47, '1/2', BLUE, 18, 'end') +
+    bar(90, 78, 250, 30, 3, 1, '#fed7aa', ORANGE) + L(78, 99, '1/3', ORANGE, 18, 'end') +
     L(368, 70, '≠', RED, 26) +
-    T(200, 142, 'ô khác cỡ: chưa cộng ô được', 'different cell sizes: cannot count yet', { size: 16, weight: 700, fill: RED }), 165);
-  var c2b = card(bar(90, 24, 250, 30, 6, 3, '#bfdbfe', BLUE) + L(78, 45, '3/6', BLUE, 16, 'end') +
-    bar(90, 70, 250, 30, 6, 2, '#fed7aa', ORANGE) + L(78, 91, '2/6', ORANGE, 16, 'end') +
-    bar(90, 116, 250, 30, 6, 5, '#bbf7d0', GREEN) + L(78, 137, '5/6', GREEN, 16, 'end') +
-    T(200, 178, 'cắt cả hai thanh thành 6 ô', 'recut both bars into six cells', { size: 16, weight: 700, fill: MUTED }), 200);
+    T(200, 142, 'ô khác cỡ: chưa cộng ô được', 'different cell sizes: cannot count yet', { size: 18, weight: 700, fill: RED }), 165);
+  var c2b = card(bar(90, 24, 250, 30, 6, 3, '#bfdbfe', BLUE) + L(78, 45, '3/6', BLUE, 18, 'end') +
+    bar(90, 70, 250, 30, 6, 2, '#fed7aa', ORANGE) + L(78, 91, '2/6', ORANGE, 18, 'end') +
+    bar(90, 116, 250, 30, 6, 5, '#bbf7d0', GREEN) + L(78, 137, '5/6', GREEN, 18, 'end') +
+    T(200, 178, 'cắt cả hai thanh thành 6 ô', 'recut both bars into six cells', { size: 18, weight: 700, fill: MUTED }), 200);
   var c2c = card(
     frac(62, 62, '5', 'x² − 4', { fill: BLUE }) + ARROW(108, 62, 168, 62, MUTED, 4) +
-    frac(230, 62, '5', '(x − 2)(x + 2)', { fill: BLUE, size: 16 }) +
-    L(300, 30, '× 1', GREEN, 16) +
+    frac(230, 62, '5', '(x − 2)(x + 2)', { fill: BLUE, size: 18 }) +
+    L(300, 30, '× 1', GREEN, 18) +
     frac(62, 148, '3', 'x − 2', { fill: ORANGE }) + ARROW(108, 148, 168, 148, MUTED, 4) +
-    frac(230, 148, '3(x + 2)', '(x − 2)(x + 2)', { fill: ORANGE, size: 16 }) +
-    L(320, 116, '× (x + 2)', RED, 16) +
-    T(200, 208, 'nhân tử phụ là (x + 2)', 'the extra factor is (x + 2)', { size: 16, weight: 700, fill: MUTED }), 232);
+    frac(230, 148, '3(x + 2)', '(x − 2)(x + 2)', { fill: ORANGE, size: 18 }) +
+    L(320, 116, '× (x + 2)', RED, 18) +
+    T(200, 208, 'nhân tử phụ là (x + 2)', 'the extra factor is (x + 2)', { size: 18, weight: 700, fill: MUTED }), 232);
 
   /* K4: nhân và chia */
   var c3a = card(
     frac(70, 84, 'A', 'B', { fill: INK }) + L(122, 92, '·', INK, 24) +
     frac(185, 84, 'C', 'D', { fill: INK }) + L(248, 92, '=', INK, 22) +
     frac(330, 84, 'AC', 'BD', { fill: GREEN }) +
-    T(200, 152, 'tử nhân tử, mẫu nhân mẫu', 'top times top, bottom times bottom', { size: 16, weight: 700, fill: MUTED }), 176);
+    T(200, 152, 'tử nhân tử, mẫu nhân mẫu', 'top times top, bottom times bottom', { size: 18, weight: 700, fill: MUTED }), 176);
   var c3b = card(
     frac(70, 88, '3x', 'x + 2', { fill: BLUE }) + L(128, 96, '·', INK, 24) +
     frac(205, 88, 'x + 2', '6x²', { fill: ORANGE }) + L(276, 96, '=', INK, 22) +
     frac(340, 88, '1', '2x', { fill: GREEN }) +
     ln(48, 116, 92, 96, RED, 2.5) + ln(182, 86, 228, 66, RED, 2.5) +
-    T(200, 156, 'cắt nhân tử chung trước khi nhân', 'cancel the shared factor first', { size: 16, weight: 700, fill: MUTED }), 180);
+    T(200, 156, 'cắt nhân tử chung trước khi nhân', 'cancel the shared factor first', { size: 18, weight: 700, fill: MUTED }), 180);
   var c3c = card(
     frac(96, 62, 'A', 'B', { fill: INK }) + L(152, 70, ':', INK, 22) +
-    frac(220, 62, 'C', 'D', { fill: ORANGE }) + L(338, 66, 'C/D ≠ 0', RED, 16) +
+    frac(220, 62, 'C', 'D', { fill: ORANGE }) + L(338, 66, 'C/D ≠ 0', RED, 18) +
     L(60, 152, '=', MUTED, 22) +
     frac(126, 144, 'A', 'B', { fill: INK }) + L(182, 152, '·', INK, 24) +
     frac(250, 144, 'D', 'C', { fill: GREEN }) +
     ARROW(222, 96, 248, 118, GREEN, 3.5) +
-    T(196, 190, 'phân thức nghịch đảo', 'the reciprocal', { size: 16, weight: 700, fill: GREEN }), 214);
+    T(196, 198, 'phân thức nghịch đảo', 'the reciprocal', { size: 18, weight: 700, fill: GREEN }), 224);
 
   /* K3: dấu và ngoặc */
   var c4a = card(
@@ -132,49 +132,49 @@
     frac(228, 62, '1', 'x', { fill: BLUE }) + L(282, 70, '=', INK, 22) +
     L(340, 74, '1/y', GREEN, 20) +
     '<path d="M150 100 C 170 132 210 132 228 106" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="6 5"/>' +
-    T(190, 152, 'đổi chỗ kèm theo dấu', 'move a term with its sign', { size: 16, weight: 700, fill: PURPLE }), 176);
+    T(190, 152, 'đổi chỗ kèm theo dấu', 'move a term with its sign', { size: 18, weight: 700, fill: PURPLE }), 176);
   var c4b = card(
     L(200, 62, '− ( B − C )  =  −B + C', INK, 20) +
     ARROW(112, 78, 160, 96, RED, 4) + ARROW(112, 78, 232, 96, RED, 4) +
-    T(200, 124, 'cả hai hạng tử đều đổi dấu', 'every term inside changes sign', { size: 16, weight: 700, fill: RED }) +
-    L(200, 168, '+ ( B − C )  =  B − C', MUTED, 18), 190);
+    T(200, 124, 'cả hai hạng tử đều đổi dấu', 'every term inside changes sign', { size: 18, weight: 700, fill: RED }) +
+    L(200, 176, '+ ( B − C )  =  B − C', MUTED, 18), 196);
 
   /* ---------- hình cho các câu kiểm tra ---------- */
   var figSame = card(
-    bar(90, 24, 250, 30, 7, 2, '#bfdbfe', BLUE) + L(78, 45, '2/7', BLUE, 16, 'end') +
-    bar(90, 68, 250, 30, 7, 3, '#fed7aa', ORANGE) + L(78, 89, '3/7', ORANGE, 16, 'end') +
+    bar(90, 24, 250, 30, 7, 2, '#bfdbfe', BLUE) + L(78, 45, '2/7', BLUE, 18, 'end') +
+    bar(90, 68, 250, 30, 7, 3, '#fed7aa', ORANGE) + L(78, 89, '3/7', ORANGE, 18, 'end') +
     ln(90, 112, 90, 122, GREEN, 3) + ln(90, 122, 340, 122, GREEN, 3) + ln(340, 112, 340, 122, GREEN, 3) +
-    T(215, 148, 'bảy ô bằng nhau, không đổi', 'seven equal cells, unchanged', { size: 16, weight: 800, fill: GREEN }), 172);
+    T(215, 148, 'bảy ô bằng nhau, không đổi', 'seven equal cells, unchanged', { size: 18, weight: 800, fill: GREEN }), 172);
   var figMtc = card(
-    L(64, 84, 'x² − 4', BLUE, 17, 'end') + chip(162, 78, '(x − 2)') + chip(246, 78, '(x + 2)') +
-    L(64, 150, 'x − 2', ORANGE, 17, 'end') + chip(162, 144, '(x − 2)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) +
+    L(64, 84, 'x² − 4', BLUE, 18, 'end') + chip(158, 78, '(x − 2)') + chip(250, 78, '(x + 2)') +
+    L(64, 150, 'x − 2', ORANGE, 18, 'end') + chip(158, 144, '(x − 2)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) +
     badge(250, 144, true) +
-    T(200, 186, 'nhân tử của mẫu sau đã có ở mẫu trước', 'the second denominator is already inside the first', { size: 16, weight: 700, fill: MUTED }), 210);
+    T(200, 186, 'nhân tử của mẫu sau đã có ở mẫu trước', 'the second denominator is already inside the first', { size: 18, weight: 700, fill: MUTED }), 210);
   var figMult = card(
     frac(78, 74, 'A', 'B', { fill: INK }) + L(130, 82, ':', INK, 24) +
     frac(196, 74, 'C', 'D', { fill: ORANGE }) + L(252, 82, '=', INK, 22) +
     frac(320, 74, '?', '?', { fill: PURPLE }) +
     '<path d="M212 108 C 250 140 300 140 322 112" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="6 5"/>' +
-    T(200, 168, 'phân thức nào bị lật ngược?', 'which fraction gets flipped?', { size: 16, weight: 700, fill: PURPLE }), 192);
+    T(200, 168, 'phân thức nào bị lật ngược?', 'which fraction gets flipped?', { size: 18, weight: 700, fill: PURPLE }), 192);
   var figFast = card(
-    frac(56, 66, '1', '1·2', { fill: BLUE, size: 16 }) + L(94, 74, '+', INK, 20) +
-    frac(140, 66, '1', '2·3', { fill: BLUE, size: 16 }) + L(182, 74, '+', INK, 20) +
-    frac(228, 66, '1', '3·4', { fill: BLUE, size: 16 }) + L(280, 74, '=', INK, 22) +
+    frac(56, 66, '1', '1·2', { fill: BLUE, size: 18 }) + L(94, 74, '+', INK, 20) +
+    frac(140, 66, '1', '2·3', { fill: BLUE, size: 18 }) + L(182, 74, '+', INK, 20) +
+    frac(228, 66, '1', '3·4', { fill: BLUE, size: 18 }) + L(280, 74, '=', INK, 22) +
     L(330, 80, '3/4', GREEN, 22) +
-    T(200, 126, 'mỗi số hạng viết thành một hiệu', 'each term becomes a difference', { size: 16, weight: 700, fill: MUTED }) +
+    T(200, 126, 'mỗi số hạng viết thành một hiệu', 'each term becomes a difference', { size: 18, weight: 700, fill: MUTED }) +
     L(200, 172, '= 1 − 1/4 = 3/4', GREEN, 19), 196);
   var figChoose = card(
-    chip(150, 66, '(x − 3)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) + chip(240, 66, '(x + 3)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) +
-    L(200, 26, 'x² − 9', ORANGE, 17) +
-    chip(150, 134, '(x + 2)', { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }) + chip(240, 134, '(x + 3)', { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }) +
-    L(200, 96, 'x² + 5x + 6', BLUE, 17) +
-    T(200, 182, 'mẫu chung gọn nhất?', 'smallest common denominator?', { size: 16, weight: 700, fill: MUTED }), 206);
+    chip(150, 70, '(x − 3)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) + chip(240, 70, '(x + 3)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) +
+    L(200, 30, 'x² − 9', ORANGE, 18) +
+    chip(150, 160, '(x + 2)', { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }) + chip(240, 160, '(x + 3)', { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }) +
+    L(200, 120, 'x² + 5x + 6', BLUE, 18) +
+    T(200, 208, 'mẫu chung gọn nhất?', 'smallest common denominator?', { size: 18, weight: 700, fill: MUTED }), 232);
   var figBoat = card(
-    box(58, 30, 314, 46, '#e0f2fe', BLUE) + T(215, 58, 'xuôi dòng, vận tốc 8 + x', 'downstream, speed 8 + x', { size: 16, weight: 800, fill: '#0c4a6e' }) +
-    box(58, 96, 314, 46, '#dbeafe', ORANGE) + T(215, 124, 'ngược dòng, vận tốc 8 − x', 'upstream, speed 8 − x', { size: 16, weight: 800, fill: '#7c2d12' }) +
-    L(46, 58, '12 km', BLUE, 16, 'end') + L(46, 124, '12 km', ORANGE, 16, 'end') +
-    ln(58, 156, 372, 156, MUTED, 2, '6 5') +
-    T(200, 184, 'tổng thời gian hai chặng = ?', 'total time for both legs = ?', { size: 16, weight: 700, fill: MUTED }), 208);
+    box(92, 22, 296, 58, '#e0f2fe', BLUE) + T(240, 48, 'xuôi dòng, vận tốc 8 + x', 'downstream, speed 8 + x', { size: 18, weight: 800, fill: '#0c4a6e' }) +
+    box(92, 96, 296, 58, '#dbeafe', ORANGE) + T(240, 122, 'ngược dòng, vận tốc 8 − x', 'upstream, speed 8 − x', { size: 18, weight: 800, fill: '#7c2d12' }) +
+    L(84, 57, '12 km', BLUE, 18, 'end') + L(84, 131, '12 km', ORANGE, 18, 'end') +
+    ln(20, 168, 388, 168, MUTED, 2, '6 5') +
+    T(200, 196, 'tổng thời gian hai chặng = ?', 'total time for both legs = ?', { size: 18, weight: 700, fill: MUTED }), 224);
   var figBracket = card(
     L(200, 56, 'A − [ B − ( B + C ) ]', INK, 19) +
     L(200, 116, '= A − B + B + C', BLUE, 19) +
@@ -183,31 +183,31 @@
 
   /* ---------- tóm tắt ---------- */
   var figSummary = card(
-    box(112, 100, 176, 48, '#ede9fe', PURPLE) + T(200, 122, 'bốn phép tính', 'four operations', { size: 16, weight: 800, fill: PURPLE }) +
-    box(12, 16, 176, 58, '#ffffff', BLUE) + T(100, 42, 'cùng mẫu → cộng tử', 'same bottom → add tops', { size: 16, weight: 700, fill: BLUE }) +
-    box(212, 16, 176, 58, '#ffffff', ORANGE) + T(300, 42, 'khác mẫu → quy đồng', 'different → common bottom', { size: 16, weight: 700, fill: ORANGE }) +
-    box(12, 176, 176, 58, '#ffffff', GREEN) + T(100, 202, 'nhân → cắt trước', 'multiply → cancel first', { size: 16, weight: 700, fill: GREEN }) +
-    box(212, 176, 176, 58, '#ffffff', RED) + T(300, 202, 'chia → lật ngược', 'divide → flip', { size: 16, weight: 700, fill: RED }) +
-    ln(120, 100, 100, 74, MUTED, 2.5) + ln(280, 100, 300, 74, MUTED, 2.5) +
-    ln(120, 148, 100, 176, MUTED, 2.5) + ln(280, 148, 300, 176, MUTED, 2.5), 250);
+    box(100, 10, 200, 50, '#ede9fe', PURPLE) + T(200, 32, 'bốn phép tính', 'four operations', { size: 18, weight: 800, fill: PURPLE }) +
+    ln(200, 60, 200, 70, MUTED, 2.5) + ln(24, 70, 24, 271, MUTED, 2.5) + ln(24, 70, 200, 70, MUTED, 2.5) +
+    ln(24, 103, 40, 103, MUTED, 2.5) + ln(24, 159, 40, 159, MUTED, 2.5) + ln(24, 215, 40, 215, MUTED, 2.5) + ln(24, 271, 40, 271, MUTED, 2.5) +
+    box(40, 80, 348, 46, '#ffffff', BLUE) + T(214, 100, 'cùng mẫu → cộng tử', 'same bottom → add tops', { size: 18, weight: 700, fill: BLUE }) +
+    box(40, 136, 348, 46, '#ffffff', ORANGE) + T(214, 156, 'khác mẫu → quy đồng', 'different → common bottom', { size: 18, weight: 700, fill: ORANGE }) +
+    box(40, 192, 348, 46, '#ffffff', GREEN) + T(214, 212, 'nhân → cắt trước', 'multiply → cancel first', { size: 18, weight: 700, fill: GREEN }) +
+    box(40, 248, 348, 46, '#ffffff', RED) + T(214, 268, 'chia → lật ngược', 'divide → flip', { size: 18, weight: 700, fill: RED }), 306);
   var kp1 = card(frac(120, 56, 'A', 'M', { fill: INK }) + L(168, 62, '+', INK, 20) + frac(222, 56, 'B', 'M', { fill: INK }) +
     L(272, 62, '=', INK, 20) + frac(340, 56, 'A + B', 'M', { fill: GREEN }), 122);
-  var kp2 = card(chip(120, 60, '(x − 2)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) + chip(206, 60, '(x + 2)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) +
-    chip(300, 60, '(x + 3)', { fill: '#fee2e2', edge: RED, ink: '#7f1d1d', dash: true }) +
-    T(200, 98, 'lấy đủ mỗi nhân tử một lần', 'each factor once', { size: 16, weight: 700, fill: MUTED }), 122);
+  var kp2 = card(chip(104, 56, '(x − 2)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) + chip(200, 56, '(x + 2)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) +
+    chip(296, 56, '(x + 3)', { fill: '#fee2e2', edge: RED, ink: '#7f1d1d', dash: true }) +
+    T(200, 102, 'lấy đủ mỗi nhân tử một lần', 'each factor once', { size: 18, weight: 700, fill: MUTED }), 132);
   var kp3 = card(L(200, 52, '− ( B − C )', INK, 20) + L(200, 100, '= −B + C', RED, 20), 122);
   var kp4 = card(frac(110, 60, 'C', 'D', { fill: ORANGE }) +
     '<path d="M132 88 C 165 112 215 112 240 86" fill="none" stroke="' + GREEN + '" stroke-width="3" stroke-dasharray="6 5"/>' +
     frac(272, 60, 'D', 'C', { fill: GREEN }), 122);
-  var kp5 = card(L(150, 62, 'x = 4', INK, 20) + ln(126, 80, 174, 44, RED, 3) +
-    T(272, 66, 'mẫu cũ vẫn phải khác 0', 'old bottom stays nonzero', { size: 16, weight: 700, fill: RED }), 122);
+  var kp5 = card(L(200, 50, 'x = 4', INK, 20) + ln(176, 60, 224, 28, RED, 3) +
+    T(200, 96, 'mẫu cũ vẫn phải khác 0', 'old bottom stays nonzero', { size: 18, weight: 700, fill: RED }), 128);
 
   var B = function (vi, en) { return { vi: vi, en: en }; };
   var notes = function (vi, en) { return { vi: vi, en: en }; };
 
   root.KL.registerLesson({
     id: 'm8-fractions-alg-ops',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: B('Bốn phép tính với phân thức: cùng mẫu thì cộng tử, khác mẫu thì quy đồng trước; nhân thì cắt, chia thì lật; bỏ ngoặc có dấu trừ thì đổi dấu.',
       'Four operations on algebraic fractions: add tops over a shared bottom, find a common bottom first, cancel before multiplying, flip to divide.'),
@@ -389,8 +389,8 @@
       },
       /* ---------- 4. TÓM TẮT ---------- */
       summary: {
-        figure: { svg: figSummary, alt: B('Ô giữa ghi bốn phép tính, bốn ô xung quanh: cùng mẫu thì cộng tử, khác mẫu thì quy đồng, nhân thì cắt, chia thì lật.',
-          'A centre box labelled four operations, with four boxes around it: same bottom add tops, different bottom recut, multiply cancel, divide flip.') },
+        figure: { svg: figSummary, alt: B('Ô trên cùng ghi bốn phép tính, bốn ô xếp bên dưới: cùng mẫu thì cộng tử, khác mẫu thì quy đồng, nhân thì cắt, chia thì lật.',
+          'A top box labelled four operations, with four boxes listed below it: same bottom add tops, different bottom recut, multiply cancel, divide flip.') },
         keyPoints: [
           { svg: kp1, alt: B('A trên M cộng B trên M bằng A + B trên M.', 'A over M plus B over M equals A + B over M.'),
             text: B('Cộng, trừ: chỉ tử đổi, mẫu giữ nguyên.', 'Add or subtract: tops change, bottom stays.') },

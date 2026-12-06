@@ -36,7 +36,7 @@
     for (var v = v0; v <= v1; v++) {
       var z = v === 0;
       s += ln(X(v), y - (z ? 11 : 8), X(v), y + (z ? 11 : 8), INK, z ? 3.5 : 2.5);
-      if (!o.labels || o.labels.indexOf(v) >= 0) s += L(X(v), y + 32, f(v), INK, o.ls || 17);
+      if (!o.labels || o.labels.indexOf(v) >= 0) s += L(X(v), y + 32, f(v), INK, o.ls || 18);
     }
     return { s: s, X: X };
   }
@@ -49,7 +49,7 @@
   }
   function coin(x, y, color, dashed) {
     return '<circle cx="' + x + '" cy="' + y + '" r="17" fill="' + (dashed ? '#fff' : color) + '" stroke="' + color + '" stroke-width="3"' + (dashed ? ' stroke-dasharray="5 4"' : '') + '/>' +
-      '<text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + (dashed ? color : '#fff') + '">10</text>';
+      '<text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + (dashed ? color : '#fff') + '">10</text>';
   }
   function plane(x, y) {
     return '<g fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round">' +
@@ -75,9 +75,9 @@
     for (var v = -8; v <= 6; v++) {
       var big = v % 2 === 0;
       s += ln(TX - 13, y(v), TX - (big ? 27 : 21), y(v), v === 0 ? INK : MUTED, v === 0 ? 3 : 2);
-      if (big) s += L(TX - 32, y(v) + 6, f(v), INK, 16, 'end');
+      if (big) s += L(TX - 32, y(v) + 6, f(v), INK, 18, 'end');
     }
-    s += L(TX + 18, 22, '°C', MUTED, 16, 'start');
+    s += L(TX + 18, 22, '°C', MUTED, 18, 'start');
     s += ln(TX + 14, y(-2), 172, y(-2), MUTED, 2, '4 4');
     s += arrowR(160, y(-2), 160, y(-6), BLUE, 4.5) + ln(TX + 14, y(-6), 172, y(-6), MUTED, 2, '4 4');
     s += L(176, y(-6) + 7, '?', PURPLE, 26, 'start');
@@ -85,21 +85,21 @@
     s += T(300, 66, 'Sáng: ' + f(-2) + ' °C', 'Morning: ' + f(-2) + ' °C', { size: 18, weight: 800, fill: RED });
     s += T(300, 122, 'Đêm: lạnh thêm', 'Night: colder by', { size: 18, weight: 800, fill: BLUE });
     s += L(300, 164, '4 °C', BLUE, 22);
-    s += T(300, 196, 'Đêm: ? °C', 'Night: ? °C', { size: 20, weight: 800, fill: PURPLE });
+    s += T(300, 193, 'Đêm: ? °C', 'Night: ? °C', { size: 20, weight: 800, fill: PURPLE });
     return pic(s, 262);
   })();
 
   /* ---------- Chain 1: negative numbers around us ---------- */
   var picTherm = (function () {
     var s = '', TX = 90;
-    function y(v) { return 112 - 17 * v; }          // 5 °C at y = 27, −5 °C at y = 197
+    function y(v) { return 112 - 18 * v; }          // 5 °C at y = 22, −5 °C at y = 202
     s += '<rect x="30" y="' + y(0) + '" width="130" height="' + (y(-5) + 8 - y(0)) + '" fill="#dbeafe"/>';
     s += '<rect x="' + (TX - 11) + '" y="14" width="22" height="200" rx="11" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>';
     s += '<rect x="' + (TX - 6) + '" y="' + y(-3) + '" width="12" height="' + (222 - y(-3)) + '" fill="' + RED + '"/>';
     s += '<circle cx="' + TX + '" cy="222" r="15" fill="' + RED + '" stroke="' + INK + '" stroke-width="2.5"/>';
     for (var v = -5; v <= 5; v++) {
       s += ln(TX + 13, y(v), TX + 25, y(v), v === 0 ? INK : MUTED, v === 0 ? 3 : 2);
-      s += L(TX + 30, y(v) + 6, f(v), v < 0 ? '#1d4ed8' : INK, 16, 'start');
+      s += L(TX + 30, y(v) + 6, f(v), v < 0 ? '#1d4ed8' : INK, 18, 'start');
     }
     s += ln(TX + 54, y(-3), 210, y(-3), MUTED, 2, '4 4');
     s += L(290, y(-3) + 10, f(-3) + ' °C', '#1d4ed8', 30);
@@ -113,13 +113,13 @@
     function y(m) { return r1(SEA - K * m); }
     s += '<rect x="0" y="0" width="400" height="' + SEA + '" rx="16" fill="#e0f2fe"/><rect x="0" y="' + SEA + '" width="400" height="' + (235 - SEA) + '" fill="#bfdbfe"/>';
     s += '<path d="M0,' + SEA + ' q20,-6 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0" fill="none" stroke="' + BLUE + '" stroke-width="3"/>';
-    s += ln(80, 18, 80, 200, INK, 2.5);
+    s += ln(86, 18, 86, 200, INK, 2.5);
     [[500, '500 m'], [0, '0 m'], [-200, f(-200) + ' m']].forEach(function (p) {
-      s += ln(72, y(p[0]), 88, y(p[0]), INK, 3) + L(66, y(p[0]) + 6, p[1], p[0] < 0 ? '#1d4ed8' : INK, 16, 'end');
+      s += ln(78, y(p[0]), 94, y(p[0]), INK, 3) + L(72, y(p[0]) + 6, p[1], p[0] < 0 ? '#1d4ed8' : INK, 18, 'end');
     });
-    s += ln(90, y(500), 170, y(500), MUTED, 2, '4 4') + plane(220, y(500));
-    s += ln(90, y(-200), 150, y(-200), MUTED, 2, '4 4') + sub(200, y(-200));
-    s += T(320, 150, 'mực nước biển', 'sea level', { size: 17, weight: 800, fill: '#1e3a8a' });
+    s += ln(96, y(500), 170, y(500), MUTED, 2, '4 4') + plane(220, y(500));
+    s += ln(96, y(-200), 150, y(-200), MUTED, 2, '4 4') + sub(200, y(-200));
+    s += T(320, 150, 'mực nước biển', 'sea level', { size: 18, weight: 800, fill: '#1e3a8a' });
     return pic(s, 235);
   })();
 
@@ -129,7 +129,7 @@
     for (var i = 0; i < 5; i++) s += coin(24 + 38 * i, 96, GREEN, false);
     s += coin(278, 96, RED, true) + coin(322, 96, RED, true);
     s += L(100, 165, '+50', GREEN, 30) + L(300, 165, f(-20), RED, 30);
-    s += T(200, 214, 'đơn vị: nghìn đồng', 'unit: thousand dong', { size: 16, weight: 700, fill: MUTED });
+    s += T(200, 214, 'đơn vị: nghìn đồng', 'unit: thousand dong', { size: 18, weight: 700, fill: MUTED });
     return pic(s, 240);
   })();
 
@@ -138,27 +138,27 @@
     var s = L(200, 44, 'ℤ', PURPLE, 34);
     tok.forEach(function (t, i) { s += L(xs[i], 92, t, i >= 1 && i <= 3 ? RED : (i >= 5 && i <= 7 ? GREEN : INK), 24); });
     s += '<path d="M55,106 v8 h120 v-8" fill="none" stroke="' + RED + '" stroke-width="3"/><path d="M235,106 v8 h120 v-8" fill="none" stroke="' + GREEN + '" stroke-width="3"/>';
-    s += T(115, 142, 'số nguyên âm', 'negative integers', { size: 17, weight: 800, fill: RED });
-    s += T(295, 142, 'số nguyên dương', 'positive integers', { size: 17, weight: 800, fill: GREEN });
-    s += T(205, 194, '0: không âm, không dương', '0: neither negative nor positive', { size: 17, weight: 800, fill: MUTED });
+    s += T(115, 142, 'số nguyên âm', 'negative integers', { size: 18, weight: 800, fill: RED });
+    s += T(295, 142, 'số nguyên dương', 'positive integers', { size: 18, weight: 800, fill: GREEN });
+    s += T(205, 194, '0: không âm, không dương', '0: neither negative nor positive', { size: 18, weight: 800, fill: MUTED });
     return pic(s, 225);
   })();
 
   /* ---------- Chain 2: the number line and order ---------- */
   var picAxis = (function () {
     var n = nl(40, 350, 132, -5, 5), s = n.s;
-    s += L(n.X(0), 108, 'O', MUTED, 17);
+    s += L(n.X(0), 108, 'O', MUTED, 18);
     s += arrowR(n.X(0) + 10, 80, 360, 80, GREEN, 4) + arrowR(n.X(0) - 10, 80, 40, 80, RED, 4);
     s += T(280, 34, 'chiều dương', 'positive direction', { size: 18, weight: 800, fill: GREEN });
     s += T(110, 34, 'chiều âm', 'negative direction', { size: 18, weight: 800, fill: RED });
-    s += T(200, 205, 'gốc O là điểm 0', 'origin O is the point 0', { size: 17, weight: 700, fill: MUTED });
+    s += T(200, 205, 'gốc O là điểm 0', 'origin O is the point 0', { size: 18, weight: 700, fill: MUTED });
     return pic(s, 230);
   })();
 
   var picCompare = (function () {
     var n = nl(40, 350, 120, -6, 1), s = n.s;
     s += dot(n.X(-5), 120, 8, RED) + dot(n.X(-2), 120, 8, ORANGE);
-    s += arrowR(n.X(-2), 84, n.X(-5) + 4, 84, MUTED, 3.5) + T(r1((n.X(-2) + n.X(-5)) / 2), 52, 'nằm trước', 'comes first', { size: 17, weight: 800, fill: MUTED });
+    s += arrowR(n.X(-2), 84, n.X(-5) + 4, 84, MUTED, 3.5) + T(r1((n.X(-2) + n.X(-5)) / 2), 52, 'nằm trước', 'comes first', { size: 18, weight: 800, fill: MUTED });
     s += L(200, 205, f(-5) + ' &lt; ' + f(-2), INK, 28);
     return pic(s);
   })();
@@ -280,26 +280,26 @@
     s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M140,110 L100,130"/><path d="M260,110 L300,130"/><path d="M200,110 V510"/></g>';
     function cell(x, y, stroke, inner, vi, en, ink) {
       return '<rect x="' + x + '" y="' + y + '" width="185" height="175" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 92, y + 138, vi, en, { size: 16, weight: 800, fill: ink || INK });
+        T(x + 92, y + 138, vi, en, { size: 18, weight: 800, fill: ink || INK });
     }
     s += box(60, 10, 280, 100, '#ede9fe', PURPLE, 3.5);
     s += T(200, 42, 'SỐ NGUYÊN ℤ', 'INTEGERS ℤ', { size: 22, weight: 800, fill: '#4c1d95' });
     s += L(200, 96, '…; ' + f(-2) + '; ' + f(-1) + '; 0; 1; 2; …', INK, 20);
-    var a = nl(30, 160, 215, -6, 1, { labels: [-5, -2, 0], ls: 16 });
+    var a = nl(30, 160, 215, -6, 1, { labels: [-5, -2, 0], ls: 18 });
     s += cell(10, 130, BLUE, a.s + dot(a.X(-5), 215, 6, RED) + dot(a.X(-2), 215, 6, ORANGE) + L(102, 172, f(-5) + ' &lt; ' + f(-2), INK, 22),
       'Bên trái nhỏ hơn', 'Left is smaller', '#1d4ed8');
-    var b = nl(225, 362, 215, -4, 4, { labels: [-3, 0, 3], ls: 16 });
+    var b = nl(225, 362, 215, -4, 4, { labels: [-3, 0, 3], ls: 18 });
     s += cell(205, 130, PURPLE, b.s + dot(b.X(-3), 215, 6, BLUE) + dot(b.X(3), 215, 6, BLUE) + L(297, 172, '3 + (' + f(-3) + ') = 0', INK, 19),
       'Hai số đối', 'Opposites', '#4c1d95');
-    var c = nl(30, 160, 405, -8, 0, { labels: [-7, -3, 0], ls: 16 });
-    s += cell(10, 320, ORANGE, c.s + mv(c, 0, -3, 378, 405, BLUE) + mv(c, -3, -7, 378, 405, RED) + L(100, 352, '(' + f(-3) + ') + (' + f(-4) + ') = ' + f(-7), INK, 16),
-      'Cùng dấu: giữ dấu', 'Same signs: keep the sign', '#c2410c');
-    var d = nl(225, 362, 405, -6, 4, { labels: [-5, 0, 3], ls: 16 });
+    var c = nl(30, 160, 405, -8, 0, { labels: [-7, -3, 0], ls: 18 });
+    s += cell(10, 320, ORANGE, c.s + mv(c, 0, -3, 378, 405, BLUE) + mv(c, -3, -7, 378, 405, RED) + L(100, 352, '(' + f(-3) + ') + (' + f(-4) + ') = ' + f(-7), INK, 18),
+      'Cùng dấu: giữ dấu', 'Same signs: keep sign', '#c2410c');
+    var d = nl(225, 362, 405, -6, 4, { labels: [-5, 0, 3], ls: 18 });
     s += cell(205, 320, ORANGE, d.s + mv(d, 0, -5, 384, 405, RED) + mv(d, -5, 3, 368, 405, GREEN) + L(297, 352, '(' + f(-5) + ') + 8 = 3', INK, 19),
       'Khác dấu: lấy hiệu', 'Different signs: subtract', '#c2410c');
     s += box(10, 510, 380, 100, '#fff', PURPLE, 3);
     s += L(200, 550, 'a ' + M + ' b = a + (' + M + 'b)', PURPLE, 24);
-    s += T(200, 584, 'Trừ là cộng với số đối', 'Subtracting = adding the opposite', { size: 17, weight: 800, fill: INK });
+    s += T(200, 584, 'Trừ là cộng với số đối', 'Subtracting = adding the opposite', { size: 18, weight: 800, fill: INK });
     return s + '</svg>';
   })();
 
@@ -309,19 +309,19 @@
     function y(m) { return r1(SEA - K * m); }
     s += '<rect x="0" y="0" width="400" height="' + SEA + '" rx="16" fill="#e0f2fe"/><rect x="0" y="' + SEA + '" width="400" height="' + (250 - SEA) + '" fill="#bfdbfe"/>';
     s += ln(0, SEA, 400, SEA, BLUE, 3);
-    s += T(300, 26, 'mực nước biển: 0 m', 'sea level: 0 m', { size: 17, weight: 800, fill: '#1e3a8a' });
+    s += T(300, 26, 'mực nước biển: 0 m', 'sea level: 0 m', { size: 18, weight: 800, fill: '#1e3a8a' });
     s += ln(80, SEA, 80, 236, INK, 2.5);
-    [0, -50, -100, -150, -200].forEach(function (m) { s += ln(72, y(m), 88, y(m), INK, 2.5) + L(66, y(m) + 6, f(m), INK, 16, 'end'); });
+    [0, -50, -100, -150, -200].forEach(function (m) { s += ln(72, y(m), 88, y(m), INK, 2.5) + L(66, y(m) + 6, f(m), INK, 18, 'end'); });
     s += ln(88, y(-150), 150, y(-150), MUTED, 2, '4 4') + sub(200, y(-150));
     s += sub(200, y(-210), true) + L(200, y(-210) + 7, '?', PURPLE, 20);
     s += arrowR(290, y(-150), 290, y(-210), RED, 4.5);
-    s += T(340, r1((y(-150) + y(-210)) / 2) - 4, 'lặn thêm', 'dives', { size: 17, weight: 800, fill: RED }) + L(280, r1((y(-150) + y(-210)) / 2) + 6, '60 m', RED, 18, 'end');
+    s += T(340, r1((y(-150) + y(-210)) / 2) - 4, 'lặn thêm', 'dives', { size: 18, weight: 800, fill: RED }) + L(280, r1((y(-150) + y(-210)) / 2) + 6, '60 m', RED, 18, 'end');
     return pic(s, 250);
   })();
 
   KL.registerLesson({
     id: 'm6-integers',
-    version: 1,
+    version: 2,
     minutes: 32,
     summary: { vi: 'Vì sao −5 lại nhỏ hơn −2, và vì sao 2 − 5 vẫn tính được? Con ếch nhảy trên trục số sẽ chỉ cho con.', en: 'Why is −5 less than −2, and why can you still work out 2 − 5? A frog hopping on the number line shows you.' },
 

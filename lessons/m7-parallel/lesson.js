@@ -73,7 +73,8 @@
     if (o.over) s += o.over({ P: P, Q: Q, line: line, pol: pol, sect: sect, region: region, dirT: dirT });
     var LA = o.laX || 135, LB = o.lbX || 140, LC = o.lcR || 72;
     var la = T0({ x: Pb.x - LA, y: Pb.y - 14 }), lb = T0({ x: Qb.x + LB * Math.cos(t * RAD) + 4, y: Qb.y - LB * Math.sin(t * RAD) - 14 }), lc = T0({ x: Pb.x + LC * Math.cos(g * RAD) + 12, y: Pb.y - LC * Math.sin(g * RAD) });
-    s += L(la.x, la.y, 'a', INK, 22) + (o.noB ? '' : L(lb.x, lb.y, 'b', INK, 22)) + (o.bare ? '' : L(lc.x, lc.y, 'c', GREEN, 22));
+    // noLineNames: the caller writes a, b itself (small panels, where these spots fall outside the clip)
+    if (!o.noLineNames) s += L(la.x, la.y, 'a', INK, 22) + (o.noB ? '' : L(lb.x, lb.y, 'b', INK, 22)) + (o.bare ? '' : L(lc.x, lc.y, 'c', GREEN, 22));
     s += '<circle cx="' + f(P.x) + '" cy="' + f(P.y) + '" r="6" fill="' + INK + '"/><circle cx="' + f(Q.x) + '" cy="' + f(Q.y) + '" r="6" fill="' + INK + '"/>';
     if (!o.bare) s += L(P.x + (flip ? -16 : 16) * (rot === 0 || rot === 180 ? 1 : 0.2), P.y - 16, 'P', INK, 18) + L(Q.x - (flip ? -16 : 16) * (rot === 0 || rot === 180 ? 1 : 0.2), Q.y + 28, 'Q', INK, 18);
     return s + '</g>';
@@ -127,7 +128,7 @@
   var picCopy = card({ gamma: G62, noB: true, marks: cluster(4), mr: 30, lr: 48, over: copyAt },
     T(322, 226, 'qua Q, // a', 'through Q, // a', { size: 18, weight: 800, fill: PURPLE }));
   var picOnly = card({ gamma: G62, under: others, over: copyAt },
-    T(100, 30, 'chỉ một đường // a', 'only one line // a', { size: 17, weight: 800, fill: PURPLE }));
+    T(100, 30, 'chỉ một đường // a', 'only one line // a', { size: 18, weight: 800, fill: PURPLE }));
   var picFit = card({ gamma: G62, marks: ALL4, mr: 30, lr: 47, ls: 18 }, eq(340, 34, '∠1 = ∠5', '#c2410c'));
 
   /* chain 2: alternate interior from corresponding + vertical */
@@ -144,17 +145,17 @@
   var labB2 = function (c) { return L(c.Q.x + 170, c.Q.y - 10, "b'", PURPLE, 22); };
   var picB2 = card({ gamma: G62, noB: true, over: function (c) { return copyAt(c) + labB2(c); } }, eq(330, 34, "b' // a", PURPLE));
   var picB2Corr = card({ gamma: G62, noB: true, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '=' }], over: function (c) { return copyAt(c) + labB2(c); } },
-    T(300, 236, "góc giữa b' và c", "angle of b' with c", { size: 17, weight: 800, fill: '#c2410c' }));
+    T(300, 236, "góc giữa b' và c", "angle of b' with c", { size: 18, weight: 800, fill: '#c2410c' }));
   var picSame = card({ gamma: G62, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], over: copyAt },
     eq(340, 34, '∠5 = ∠1', '#c2410c') + T(86, 238, "b và b' trùng", "b and b' coincide", { size: 18, weight: 800, fill: PURPLE }));
   var picOneB = card({ gamma: G62, under: others, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }] },
     eq(326, 60, 'b // a', GREEN) + '<path d="M366,48 l10,12 l20,-24" fill="none" stroke="' + GREEN + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
-    T(100, 30, 'chỉ một đường qua Q', 'only one line through Q', { size: 17, weight: 800, fill: INK }));
+    T(106, 30, 'chỉ một đường qua Q', 'only one line through Q', { size: 18, weight: 800, fill: INK }));
 
   /* key-point extras: Z and F side by side, co-interior, and "a drawing cannot prove parallel" */
   var picZF = '<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" rx="16" fill="#f8fafc"/>' +
-    tf({ W: 200, H: 200, CX: 100, CY: 100, G: 90, gamma: G62, mr: 26, lr: 42, ls: 17, sl: 70, marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }], shape: [3, 5], shapeColor: BLUE }) +
-    '<g transform="translate(200,0)">' + tf({ W: 200, H: 200, CX: 100, CY: 100, G: 90, gamma: G62, mr: 26, lr: 42, ls: 17, sl: 70, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], shape: [1, 5], shapeColor: ORANGE }) + '</g>' +
+    tf({ W: 200, H: 200, CX: 100, CY: 100, G: 90, gamma: G62, noLineNames: true, mr: 26, lr: 42, ls: 18, sl: 70, marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }], shape: [3, 5], shapeColor: BLUE }) +
+    '<g transform="translate(200,0)">' + tf({ W: 200, H: 200, CX: 100, CY: 100, G: 90, gamma: G62, noLineNames: true, mr: 26, lr: 42, ls: 18, sl: 70, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], shape: [1, 5], shapeColor: ORANGE }) + '</g>' +
     '<line x1="200" y1="10" x2="200" y2="250" stroke="#cbd5e1" stroke-width="2"/>' +
     L(22, 44, 'a', INK, 20) + L(22, 134, 'b', INK, 20) + L(222, 44, 'a', INK, 20) + L(222, 134, 'b', INK, 20) +
     T(100, 226, 'chữ Z', 'Z shape', { size: 19, weight: 800, fill: '#1d4ed8' }) + T(300, 226, 'chữ F', 'F shape', { size: 19, weight: 800, fill: '#c2410c' });
@@ -170,8 +171,8 @@
     s += '<line x1="20" y1="190" x2="360" y2="190" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
     s += '<line x1="20" y1="' + f(190 + g0) + '" x2="360" y2="190" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
     s += '<circle cx="360" cy="190" r="7" fill="none" stroke="' + RED + '" stroke-width="3"/>';
-    s += T(200, 136, 'nhìn gần: như song song', 'close up: look parallel', { size: 17, weight: 800, fill: INK });
-    s += T(200, 228, 'thu xa: cắt nhau', 'zoomed out: they meet', { size: 17, weight: 800, fill: RED });
+    s += T(200, 136, 'nhìn gần: như song song', 'close up: look parallel', { size: 18, weight: 800, fill: INK });
+    s += T(200, 228, 'thu xa: cắt nhau', 'zoomed out: they meet', { size: 18, weight: 800, fill: RED });
     return s + '</svg>';
   })();
 
@@ -199,7 +200,7 @@
 
   KL.registerLesson({
     id: 'm7-parallel',
-    version: 3,
+    version: 4,
     minutes: 40,
     summary: { vi: 'Làm sao biết hai thanh đã song song mà không cần kéo dài mãi? Con sẽ trượt một góc xuống và nhìn thấy "góc so le trong" là gì.', en: 'How can you tell two bars are parallel without extending them forever? You will slide an angle down and see what "alternate interior angles" really are.' },
 
@@ -341,7 +342,7 @@
           { svg: picSlide, alt: { vi: 'Cụm góc tại P trượt dọc c xuống Q.', en: 'The cluster of angles at P slides along c to Q.' },
             text: { vi: 'Vì sao: trượt cụm góc dọc c, cộng thêm góc đối đỉnh.', en: 'Why: slide the angle cluster along c, plus vertical angles.' } },
           { svg: picLooks, alt: { vi: 'Hai đường lệch 2° trông như song song nhưng thu xa thì cắt nhau.', en: 'Two lines 2° apart look parallel but meet when zoomed out.' },
-            text: { vi: 'Hình vẽ không chứng minh được song song: lệch 1° mắt không thấy.', en: 'A drawing cannot prove lines are parallel: a 1° tilt is invisible.' } }
+            text: { vi: 'Hình vẽ không chứng minh được song song: lệch 2° mắt không thấy.', en: 'A drawing cannot prove lines are parallel: a 2° tilt is invisible.' } }
         ],
         links: [
           { lesson: 'm7-angles', note: { vi: 'Dùng góc đối đỉnh (∠3 = ∠1) và kề bù (∠6 = 180° − ∠5) để đi từ đồng vị sang các góc còn lại.', en: 'Vertical angles (∠3 = ∠1) and linear pairs (∠6 = 180° − ∠5) take us from corresponding angles to all the others.' } }

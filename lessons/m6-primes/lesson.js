@@ -39,7 +39,7 @@
         if (!n.l || !n.r || n.l.v * n.r.v !== n.v) throw new Error('m6-primes: factor tree node ' + n.v + ' is not the product of its children');
         TREES_CHECKED.push(n.v + '=' + n.l.v + '×' + n.r.v);
         s += ln(n.x, n.y + R, n.l.x, n.l.y - R, MUTED, 2.5) + ln(n.x, n.y + R, n.r.x, n.r.y - R, MUTED, 2.5);
-        if (!o.noX) s += L((n.l.x + n.r.x) / 2, n.l.y + 6, '×', MUTED, 16, 'middle', 700);
+        if (!o.noX) s += L((n.l.x + n.r.x) / 2, n.l.y + 6, '×', MUTED, 18, 'middle', 700);
         walk(n.l); walk(n.r);
       }
     })(t);
@@ -64,39 +64,39 @@
   /* ---------- chain 1: counting divisors ---------- */
   var pic7 = card(
     (function () { var s = ''; for (var i = 0; i < 7; i++) s += dot(60 + i * 34, 44, 12, '#86efac', GREEN); return s; })() +
-    T(200, 90, '1 hàng 7 chấm: được', '1 row of 7: works', { size: 17, weight: 800, fill: GREEN }) +
+    T(200, 90, '1 hàng 7 chấm: được', '1 row of 7: works', { size: 18, weight: 800, fill: GREEN }) +
     (function () {
       var s = '';
       for (var i = 0; i < 4; i++) s += dot(60 + i * 34, 128, 12, '#86efac', GREEN);
       for (var j = 0; j < 3; j++) s += dot(60 + j * 34, 162, 12, '#86efac', GREEN);
       return s + '<circle cx="162" cy="162" r="12" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="4 4"/>';
     })() +
-    T(290, 140, '2 hàng: thiếu 1', '2 rows: 1 short', { size: 17, weight: 800, fill: RED }) +
+    T(290, 140, '2 hàng: thiếu 1', '2 rows: 1 short', { size: 18, weight: 800, fill: RED }) +
     T(200, 206, 'ước của 7: 1 và 7', 'divisors of 7: 1 and 7', { size: 18, weight: 800, fill: INK }), 240);
 
   var pic12 = card(
     grid(30, 40, 2, 6, 26, 10, '#fdba74', '#9a3412') + L(95, 104, '2 · 6', INK, 18) +
     grid(250, 32, 3, 4, 26, 10, '#fdba74', '#9a3412') + L(289, 120, '3 · 4', INK, 18) +
-    T(200, 160, 'ước của 12:', 'divisors of 12:', { size: 17, weight: 800, fill: INK }) +
+    T(200, 160, 'ước của 12:', 'divisors of 12:', { size: 18, weight: 800, fill: INK }) +
     L(200, 216, '1; 2; 3; 4; 6; 12', ORANGE, 21), 240);
 
   function house(x, w, fill, stroke, title, sub, nums) {
     var cx = x + w / 2;
     return '<path d="M' + (x - 6) + ',58 L' + cx + ',14 L' + (x + w + 6) + ',58 Z" fill="' + stroke + '"/>' + box(x, 56, w, 154, fill, stroke, 8) +
       T(cx, 84, title[0], title[1], { size: 18, weight: 800, fill: stroke }) +
-      T(cx, 132, sub[0], sub[1], { size: 16, weight: 700, fill: INK }) + L(cx, 190, nums, INK, 19);
+      T(cx, 132, sub[0], sub[1], { size: 18, weight: 700, fill: INK }) + L(cx, 190, nums, INK, 19);
   }
   var picHouses = card(house(16, 172, GREEN_L, GREEN, ['Số nguyên tố', 'Prime'], ['đúng 2 ước', 'exactly 2 divisors'], '2; 3; 5; 7; 11') +
     house(212, 172, ORANGE_L, ORANGE, ['Hợp số', 'Composite'], ['nhiều hơn 2 ước', 'more than 2 divisors'], '4; 6; 8; 9; 10'), 220);
 
   var pic01 = card(
     '<circle cx="100" cy="62" r="34" fill="' + GREY_L + '" stroke="' + GREY + '" stroke-width="3"/>' + L(100, 76, '1', GREY, 38) +
-    T(100, 128, 'chỉ 1 ước', 'only 1 divisor', { size: 17, weight: 800, fill: INK }) +
+    T(100, 128, 'chỉ 1 ước', 'only 1 divisor', { size: 18, weight: 800, fill: INK }) +
     '<circle cx="300" cy="62" r="34" fill="' + GREY_L + '" stroke="' + GREY + '" stroke-width="3"/>' + L(300, 76, '0', GREY, 38) +
-    L(300, 124, '0 = 2 · 0 = 3 · 0 …', INK, 16) +
-    T(300, 152, 'vô số ước', 'endless divisors', { size: 17, weight: 800, fill: INK }) +
+    L(300, 124, '0 = 2 · 0 = 3 · 0 …', INK, 18) +
+    T(300, 152, 'vô số ước', 'endless divisors', { size: 18, weight: 800, fill: INK }) +
     ln(200, 24, 200, 166, '#cbd5e1', 2, '6 5') +
-    T(200, 198, 'không là số nguyên tố, không là hợp số', 'neither prime nor composite', { size: 16, weight: 800, fill: GREY }), 230);
+    T(200, 198, 'không là số nguyên tố, không là hợp số', 'neither prime nor composite', { size: 18, weight: 800, fill: GREY }), 230);
 
   /* ---------- chain 2: sieve of Eratosthenes on 1–50 ---------- */
   function sieveCard(used, final) {
@@ -106,10 +106,10 @@
       var by = null;
       used.forEach(function (p) { if (!by && n > p && n % p === 0) by = p; });
       var circled = used.indexOf(n) >= 0 || (final && isPrime(n));
-      if (n === 1) s += L(cx, cy + 6, '1', '#94a3b8', 17) + ln(cx - 12, cy + 9, cx + 12, cy - 9, GREY, 3);
-      else if (circled) s += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="' + GREEN_L + '" stroke="' + GREEN + '" stroke-width="3"/>' + L(cx, cy + 6, String(n), '#14532d', 17);
-      else if (by) s += L(cx, cy + 6, String(n), '#94a3b8', 17, 'middle', 700) + ln(cx - 13, cy + 9, cx + 13, cy - 9, CROSS[by], 3);
-      else s += L(cx, cy + 6, String(n), INK, 17);
+      if (n === 1) s += L(cx, cy + 6, '1', '#94a3b8', 18) + ln(cx - 12, cy + 9, cx + 12, cy - 9, GREY, 3);
+      else if (circled) s += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="' + GREEN_L + '" stroke="' + GREEN + '" stroke-width="3"/>' + L(cx, cy + 6, String(n), '#14532d', 18);
+      else if (by) s += L(cx, cy + 6, String(n), '#94a3b8', 18, 'middle', 700) + ln(cx - 13, cy + 9, cx + 13, cy - 9, CROSS[by], 3);
+      else s += L(cx, cy + 6, String(n), INK, 18);
     }
     return card(s, 220);
   }
@@ -127,11 +127,11 @@
   var picTree60a = card(tree(tree60a), 220);
   var tree60b = N(60, 90, 30, N(2, 46, 82), N(30, 140, 82, N(2, 96, 134), N(15, 190, 134, N(3, 146, 186), N(5, 236, 186))));
   var picTree60b = card(tree(tree60b) + L(322, 56, '2 · 2 · 3 · 5', GREEN, 20) +
-    T(322, 96, 'vẫn bốn lá ấy', 'the same four leaves', { size: 16, weight: 700, fill: INK }), 220);
+    T(322, 96, 'vẫn bốn lá ấy', 'the same four leaves', { size: 18, weight: 700, fill: INK }), 220);
   var picCompact = card(
     L(200, 64, '60 = 2 · 2 · 3 · 5', INK, 26) + arrowR(200, 82, 200, 116, PURPLE) +
     L(200, 160, '60 = 2² · 3 · 5', GREEN, 32) +
-    T(200, 198, 'từ bé đến lớn, viết gọn bằng luỹ thừa', 'smallest first, repeats as a power', { size: 16, weight: 700, fill: PURPLE }), 230);
+    T(200, 198, 'từ bé đến lớn, viết gọn bằng luỹ thừa', 'smallest first, repeats as a power', { size: 18, weight: 700, fill: PURPLE }), 230);
 
   /* column method (sơ đồ cột) for 60 */
   var picColumn = (function () {
@@ -144,7 +144,7 @@
     });
     s += T(300, 46, 'sơ đồ cột', 'column method', { size: 18, weight: 800, fill: PURPLE });
     s += L(300, 112, '60 = 2² · 3 · 5', GREEN, 22);
-    s += T(300, 160, 'chia đến khi còn 1', 'divide until 1 is left', { size: 16, weight: 700, fill: INK });
+    s += T(300, 160, 'chia đến khi còn 1', 'divide until 1 is left', { size: 18, weight: 700, fill: INK });
     return card(s, 220);
   })();
 
@@ -159,18 +159,18 @@
     var s = '';
     s += box(10, 10, 185, 182, GREEN_L, GREEN) + T(102, 38, 'Số nguyên tố', 'Prime', { size: 18, weight: 800, fill: GREEN });
     for (var i = 0; i < 7; i++) s += dot(36 + i * 22, 92, 8, '#86efac', GREEN);
-    s += T(102, 128, 'đúng 2 ước', 'exactly 2 divisors', { size: 16, weight: 700, fill: INK }) + L(102, 176, '2; 3; 5; 7; 11', INK, 17);
+    s += T(102, 128, 'đúng 2 ước', 'exactly 2 divisors', { size: 18, weight: 700, fill: INK }) + L(96, 176, '2; 3; 5; 7; 11', INK, 18);
     s += box(205, 10, 185, 182, ORANGE_L, ORANGE) + T(297, 38, 'Hợp số', 'Composite', { size: 18, weight: 800, fill: ORANGE });
     s += grid(264, 72, 2, 4, 22, 8, '#fdba74', '#9a3412');
-    s += T(297, 128, 'nhiều hơn 2 ước', 'more than 2 divisors', { size: 16, weight: 700, fill: INK }) + L(297, 176, '4; 6; 8; 9; 10', INK, 17);
+    s += T(297, 128, 'nhiều hơn 2 ước', 'more than 2 divisors', { size: 18, weight: 700, fill: INK }) + L(303, 176, '4; 6; 8; 9; 10', INK, 18);
     s += box(10, 208, 185, 182, '#f1f5f9', GREY);
     s += '<circle cx="66" cy="272" r="28" fill="' + GREY_L + '" stroke="' + GREY + '" stroke-width="3"/>' + L(66, 284, '0', GREY, 32);
     s += '<circle cx="138" cy="272" r="28" fill="' + GREY_L + '" stroke="' + GREY + '" stroke-width="3"/>' + L(138, 284, '1', GREY, 32);
     s += T(102, 342, 'không là cả hai', 'neither', { size: 18, weight: 800, fill: GREY });
     s += box(205, 208, 185, 182, '#f5f3ff', PURPLE);
-    s += tree(N(60, 297, 238, N(6, 255, 280, N(2, 233, 324), N(3, 274, 324)), N(10, 339, 280, N(2, 320, 324), N(5, 361, 324))), { r: 16, size: 16, noX: true });
+    s += tree(N(60, 297, 238, N(6, 255, 280, N(2, 233, 324), N(3, 274, 324)), N(10, 339, 280, N(2, 320, 324), N(5, 361, 324))), { r: 17, size: 18, noX: true });
     s += L(297, 374, '2² · 3 · 5', GREEN, 20);
-    s += '<circle cx="200" cy="200" r="38" fill="#ffffff" stroke="' + PURPLE + '" stroke-width="3"/>' + T(200, 198, 'số ước?', 'divisors?', { size: 16, weight: 800, fill: PURPLE });
+    s += '<circle cx="200" cy="200" r="38" fill="#ffffff" stroke="' + PURPLE + '" stroke-width="3"/>' + T(200, 198, 'số ước?', 'divisors?', { size: 18, weight: 800, fill: PURPLE });
     return card(s, 400);
   })();
 
@@ -179,7 +179,7 @@
     var s = '';
     for (var i = 0; i < 5; i++) { s += box(24, 18 + i * 38, 176, 32, '#fef3c7', '#b45309', 8); for (var j = 0; j < 6; j++) s += dot(42 + j * 28, 34 + i * 38, 10, '#fbbf24', '#92400e'); }
     s += L(305, 84, '30 = 2 · 3 · 5', INK, 22);
-    s += T(305, 132, '5 hộp, mỗi hộp 6', '5 boxes of 6', { size: 17, weight: 800, fill: '#92400e' });
+    s += T(305, 132, '5 hộp, mỗi hộp 6', '5 boxes of 6', { size: 18, weight: 800, fill: '#92400e' });
     return card(s, 220);
   })();
 
@@ -188,7 +188,7 @@
 
   KL.registerLesson({
     id: 'm6-primes',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Vì sao 12 bạn xếp được nhiều kiểu hàng đều nhau, còn 13 bạn thì không? Đếm số ước sẽ trả lời.', 'Why can 12 children stand in equal rows in several ways, but 13 cannot? Counting divisors tells us.'),
 

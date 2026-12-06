@@ -83,19 +83,20 @@
   /* ---------- chain 2: three houses ---------- */
   /* one big house: 3 rooms 124 wide; rooms[i] = { top: [vi, en] | null, val: '100' } */
   function bigHouse(c, rooms, valSize) {
-    var x = 14, w = 372, s = '<path class="roof" d="M' + x + ',62 L' + (x + 30) + ',8 L' + (x + w - 30) + ',8 L' + (x + w) + ',62 Z" fill="' + c.fill + '" stroke="' + c.ink + '" stroke-width="3" stroke-linejoin="round"/>' +
-      T(200, 34, c.vi, c.en, { size: 24, weight: 800, fill: c.ink });
+    var x = 1, w = 398, s = '<path class="roof" d="M' + x + ',62 L' + (x + 30) + ',8 L' + (x + w - 30) + ',8 L' + (x + w) + ',62 Z" fill="' + c.fill + '" stroke="' + c.ink + '" stroke-width="3" stroke-linejoin="round"/>' +
+      T(200, 31, c.vi, c.en, { size: 24, weight: 800, fill: c.ink });
     rooms.forEach(function (r, i) {
       var rx = x + i * w / 3;
       s += '<rect class="room" x="' + rx + '" y="66" width="' + w / 3 + '" height="' + (r.top ? 124 : 96) + '" fill="#fff" stroke="' + c.ink + '" stroke-width="3"/>';
       if (r.top) s += T(rx + w / 6, 104, r.top[0], r.top[1], { size: 24, weight: 800, fill: INK });
-      s += num(rx + w / 6, r.top ? 172 : 124, r.val, valSize || 24, c.ink);
+      var v = num(rx + w / 6, r.top ? 172 : 124, r.val, valSize || 24, c.ink);
+      s += r.val.length > 10 ? v.replace('<text ', '<text letter-spacing="-0.6" ') : v;   // '100 000 000' stays inside its room
     });
     return s;
   }
   var picHouseUnits = card(bigHouse(UNI, [{ top: ['trăm', 'hundreds'], val: '100' }, { top: ['chục', 'tens'], val: '10' }, { top: ['đơn vị', 'ones'], val: '1' }], 26), 200);
   var picHouseThousands = card(bigHouse(THO, [{ val: '100 000' }, { val: '10 000' }, { val: '1 000' }], 24), 180);
-  var picHouseMillions = card(bigHouse(MIL, [{ val: '100 000 000' }, { val: '10 000 000' }, { val: '1 000 000' }], 20), 180);
+  var picHouseMillions = card(bigHouse(MIL, [{ val: '100 000 000' }, { val: '10 000 000' }, { val: '1 000 000' }], 21), 180);
   var picBoard = card(M.boardSvg(7420260, { y: 8 }) + num(200, 196, '7 420 260', 36, INK), 220);
 
   /* ---------- chain 3: the value of a digit ---------- */
@@ -124,7 +125,7 @@
     g.forEach(function (d, i) {
       var c = cls[i], w = widths[i];
       s += '<rect class="period" x="' + x + '" y="' + y + '" width="' + w + '" height="58" rx="10" fill="' + c.fill + '" stroke="' + c.ink + '" stroke-width="3"/>' + num(x + w / 2, y + 42, d, 40, c.ink);
-      if (labels) s += T(x + w / 2, y + 88, c.vi, c.en, { size: 20, weight: 800, fill: c.ink });
+      if (labels) s += T(x + w / 2, y + 88, c.vi, c.en, { size: 22, weight: 800, fill: c.ink });
       x += w + 16;
     });
     return s;
@@ -150,7 +151,7 @@
     readRow(110, '500', UNI, 'năm trăm', 'five hundred') +
     num(200, 184, '105 000 ≠ 100 500', 32, RED), 210);
   var picPlaceVsPeriod = card(M.boardSvg(0, { y: 8, hi: 3, empty: true }) +
-    '<rect x="131" y="6" width="130" height="140" rx="6" fill="none" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="10 6"/>' +
+    '<rect x="130" y="6" width="136" height="140" rx="6" fill="none" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="10 6"/>' +
     arrow(268, 192, 241, 140, RED) + T(300, 214, 'hàng nghìn', 'thousands place', { size: 22, weight: 800, fill: RED }) +
     T(84, 182, 'lớp nghìn', 'thousands period', { size: 22, weight: 800, fill: GREEN }), 250);
 
@@ -179,10 +180,10 @@
     });
     s += panel(226, ['3 lớp, 9 hàng', '3 periods, 9 places'], mini, THO.ink);
     s += panel(374, ['Giá trị theo hàng', 'Value depends on place'],
-      '<text x="130" y="460" text-anchor="middle" font-size="36" font-weight="800" fill="' + INK + '">3<tspan fill="' + RED + '">5</tspan>2 000</text>' +
-      arrow(214, 448, 250, 448, MUTED, 4) + num(316, 460, '50 000', 32, RED), RED);
+      '<text x="130" y="466" text-anchor="middle" font-size="36" font-weight="800" fill="' + INK + '">3<tspan fill="' + RED + '">5</tspan>2 000</text>' +
+      arrow(214, 454, 250, 454, MUTED, 4) + num(316, 466, '50 000', 32, RED), RED);
     s += panel(522, ['Đọc từng lớp', 'Read period by period'],
-      '<text x="200" y="610" text-anchor="middle" font-size="36" font-weight="800"><tspan fill="' + MIL.ink + '">3</tspan> <tspan fill="' + THO.ink + '">002</tspan> <tspan fill="' + UNI.ink + '">000</tspan></text>', MIL.ink);
+      '<text x="200" y="616" text-anchor="middle" font-size="36" font-weight="800"><tspan fill="' + MIL.ink + '">3</tspan> <tspan fill="' + THO.ink + '">002</tspan> <tspan fill="' + UNI.ink + '">000</tspan></text>', MIL.ink);
     return s + '</svg>';
   })();
 
@@ -191,7 +192,7 @@
 
   KL.registerLesson({
     id: 'm4-big-numbers',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Vì sao ba triệu không trăm linh hai nghìn lại viết là 3 002 000? Con sẽ hiểu hàng, lớp và cách đọc số thật lớn.', 'Why is three million two thousand written 3 002 000? Learn places, periods and how to read really big numbers.'),
 

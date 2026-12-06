@@ -717,7 +717,7 @@ test('figure garden: 5 × 7 cells at 20 px per metre (x = 5, area 35)', () => {
 
 test('summary map figure: rectangle, collect pair, sort, degree, roots all agree with the model', () => {
   const svg = steps.summary.figure.svg;
-  assert.match(svg, /^<svg viewBox="0 0 400 772"/);
+  assert.match(svg, /^<svg viewBox="0 0 400 812"/);
   const ts = parseTiles(svg);
   assert.ok(ts.length >= 5);
   assert.equal(nOf(ts, 'x2', 1), 1);

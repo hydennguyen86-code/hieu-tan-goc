@@ -17,7 +17,8 @@ const FLOWS = [
   ['mock-exams', 'đề thi thử: làm, nộp, xem lại'],
   ['family', 'chế độ gia đình: PIN, đồng bộ hai máy'],
   ['resilience', 'tải lại giữa bài, mất mạng rồi có lại, máy thứ hai, sao lưu và phục hồi'],
-  ['path-a11y', 'bàn phím, chữ 200 %, 390 px, không cần kéo thả']
+  ['path-a11y', 'bàn phím, chữ 200 %, 390 px, không cần kéo thả'],
+  ['fig-font', 'chữ trong hình và widget Toán 4–9 cao ≥ 14px trên điện thoại']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });

@@ -22,7 +22,7 @@
       '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + inner + '</text>';
   }
   /** Bilingual label: Vietnamese on the line y, English smaller underneath (font >= 16 for Vietnamese). */
-  function L(x, y, vi, en, size, fill) { return T(x, y, vi, en, { size: size || 16, weight: 800, fill: fill || INK }); }
+  function L(x, y, vi, en, size, fill) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: fill || INK }); }
   function tick(x, y, k) { k = k || 1; return '<path class="tk" d="M' + x + ',' + y + ' l' + 8 * k + ',' + 10 * k + ' l' + 16 * k + ',-' + 22 * k + '" fill="none" stroke="' + GREEN + '" stroke-width="' + 5 * k + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
   function cross(x, y, k) { k = k || 1; var d = 9 * k; return '<path class="cr" d="M' + x + ',' + y + ' l' + 2 * d + ',' + 2 * d + ' M' + (x + 2 * d) + ',' + y + ' l-' + 2 * d + ',' + 2 * d + '" stroke="' + RED + '" stroke-width="' + 5 * k + '" stroke-linecap="round"/>'; }
   function chipW(t, size) { return Math.round(M.formatTerm(t).length * size * 0.55) + 14; }
@@ -67,10 +67,10 @@
     '<rect class="bar" data-val="200" x="' + HX + '" y="62" width="' + W_CAP + '" height="40" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
     '<rect class="bar" data-val="14" x="' + r1(HX + W_CAP) + '" y="62" width="' + W_INT + '" height="40" rx="4" fill="#fed7aa" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
     F(r1(HX + W_CAP / 2), 89, '200', 20, BLUE) + F(r1(HX + W_CAP + W_INT / 2), 122, '14', 18, ORANGE) +
-    L(r1(HX + W_CAP / 2), 130, 'Tiền vốn gửi', 'Money deposited', 16, BLUE) +
-    L(r1(HX + W_CAP + W_INT / 2 + 18), 154, 'Tiền lãi', 'Interest', 16, ORANGE) +
+    L(r1(HX + W_CAP / 2), 130, 'Tiền vốn gửi', 'Money deposited', 18, BLUE) +
+    L(r1(HX + W_CAP + W_INT / 2 + 18), 154, 'Tiền lãi', 'Interest', 18, ORANGE) +
     F(200, 186, '200 + 14 = 214', 22) +
-    L(200, 212, 'Lãi suất là bao nhiêu phần trăm?', 'What is the rate, in per cent?', 16, PURPLE), 240);
+    L(200, 212, 'Lãi suất là bao nhiêu phần trăm?', 'What is the rate, in per cent?', 18, PURPLE), 240);
 
   /* ---------- chain A: the shape ax + b = 0 ---------- */
   var figParts = card(
@@ -79,11 +79,11 @@
     '<line x1="140" y1="106" x2="126" y2="124" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
     '<line x1="176" y1="106" x2="190" y2="124" stroke="' + BLUE + '" stroke-width="2.5"/>' +
     '<line x1="236" y1="106" x2="286" y2="124" stroke="' + AMBER + '" stroke-width="2.5"/>' +
-    L(112, 142, 'a: hệ số', 'coefficient', 16, PURPLE) +
-    L(198, 142, 'x: ẩn', 'unknown', 16, BLUE) +
-    L(306, 142, 'b: tự do', 'free term', 16, AMBER) +
+    L(112, 142, 'a: hệ số', 'coefficient', 18, PURPLE) +
+    L(198, 142, 'x: ẩn', 'unknown', 18, BLUE) +
+    L(306, 142, 'b: tự do', 'free term', 18, AMBER) +
     F(200, 190, 'a ≠ 0', 26, RED) +
-    L(200, 216, 'a bằng 0 thì không còn là bậc nhất', 'If a = 0 it is no longer linear', 16, MUTED), 240);
+    L(200, 216, 'a bằng 0 thì không còn là bậc nhất', 'If a = 0 it is no longer linear', 18, MUTED), 240);
 
   /* three of the five rows pass: 2x − 5 = 0, −x + 1 = 0, 5y + 2 = 0 */
   var LIN = [
@@ -103,7 +103,7 @@
   /* the general recipe, shown on the balance: 4x + 10 = 0 has x = -5/2 */
   var figGen = (function () {
     var s = F(200, 26, 'ax + b = 0  →  x = −b : a', 22) + F(200, 54, '4x + 10 = 0  →  x = −5/2', 22, PURPLE);
-    var b = balancePic({ left: [M.term(1, 1)], right: [M.term(-5 / 2, 0)] }, -5 / 2, 200, 92, 96, 16);
+    var b = balancePic({ left: [M.term(1, 1)], right: [M.term(-5 / 2, 0)] }, -5 / 2, 200, 92, 96, 18);
     return card(s + b.svg + F(200, b.bottom + 28, '4 · (−5/2) + 10 = 0', 19, GREEN), b.bottom + 38);
   })();
 
@@ -113,24 +113,24 @@
   /** Two columns, one per side, standing on the zero line at x. */
   function valueBars(x) {
     var v = M.both(ROOT_EQ, x), s = '<line x1="40" y1="' + ZERO_Y + '" x2="360" y2="' + ZERO_Y + '" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="6 5"/>' +
-      F(30, ZERO_Y + 6, '0', 16, MUTED, 'end');
+      F(30, ZERO_Y + 6, '0', 18, MUTED, 'end');
     [['Vế trái', 'Left side', 110, v.left, BLUE, '#dbeafe'], ['Vế phải', 'Right side', 290, v.right, AMBER, '#fef3c8']].forEach(function (c) {
       var h = Math.abs(c[3]) * UNIT, top = c[3] >= 0 ? r1(ZERO_Y - h) : ZERO_Y;
       s += '<rect class="bar" data-val="' + c[3] + '" x="' + (c[2] - 34) + '" y="' + top + '" width="68" height="' + r1(h) + '" rx="6" fill="' + c[5] + '" stroke="' + c[4] + '" stroke-width="2.5"/>' +
         F(c[2], c[3] >= 0 ? r1(top - 10) : r1(ZERO_Y + h + 20), String(c[3]).replace('-', MINUS), 21, c[4]) +
-        L(c[2], 206, c[0], c[1], 16, c[4]);
+        L(c[2], 206, c[0], c[1], 18, c[4]);
     });
     return { svg: s + F(200, 84, 'x = ' + String(x).replace('-', MINUS), 22), values: v, diff: v.diff };
   }
   var figRootYes = (function () {
     var b = valueBars(-2);
-    return card(F(200, 28, '4x + 3 = x − 3', 24) + F(200, 56, '−5 = −5', 22, GREEN) + tick(248, 40, 0.9) + b.svg +
-      L(200, 244, 'Hai cột bằng nhau nên −2 là nghiệm', 'Equal columns, so −2 is a solution', 16, GREEN), 274);
+    return card(F(200, 28, '4x + 3 = x − 3', 24) + F(200, 56, '−5 = −5', 22, GREEN) + tick(248, 50, 0.9) + b.svg +
+      L(200, 254, 'Hai cột bằng nhau nên −2 là nghiệm', 'Equal columns, so −2 is a solution', 18, GREEN), 284);
   })();
   var figRootNo = (function () {
     var b = valueBars(1);
     return card(F(200, 28, '4x + 3 = x − 3', 24) + F(200, 56, '7 ≠ −2', 22, RED) + cross(248, 40, 0.9) + b.svg +
-      L(200, 244, 'Hai cột khác nhau nên 1 không là nghiệm', 'Different columns, so 1 is not a solution', 16, RED), 274);
+      L(200, 254, 'Hai cột khác nhau nên 1 không là nghiệm', 'Different columns, so 1 is not a solution', 18, RED), 284);
   })();
   /* the solution set of 4x + 3 = x − 3 is {-2}: one point on the line */
   var figLine = (function () {
@@ -141,78 +141,79 @@
     for (var k = -2; k <= 5; k++) {
       var px = r1(X0 + (k + 2) * U), hot = k === -2;
       s += '<line class="nt" data-x="' + k + '" x1="' + px + '" y1="' + (y - 7) + '" x2="' + px + '" y2="' + (y + 7) + '" stroke="' + (hot ? PURPLE : MUTED) + '" stroke-width="' + (hot ? 4 : 2) + '"/>' +
-        F(px, y + 28, String(k).replace('-', MINUS), 17, hot ? PURPLE : MUTED);
+        F(px, y + 28, String(k).replace('-', MINUS), 18, hot ? PURPLE : MUTED);
     }
     s += '<circle class="root" data-x="-2" cx="' + X0 + '" cy="' + y + '" r="11" fill="' + PURPLE + '" stroke="#ffffff" stroke-width="3"/>';
     return card(s + F(X0, y - 22, '(−2)', 20, PURPLE) + L(200, 172, 'Tập nghiệm S = {−2}', 'Solution set S = {−2}', 18, PURPLE) +
-      L(200, 212, 'Bậc nhất một ẩn có đúng một nghiệm', 'A linear equation has exactly one solution', 16, MUTED), 240);
+      L(200, 212, 'Bậc nhất một ẩn có đúng một nghiệm', 'A linear equation has exactly one solution', 18, MUTED), 240);
   })();
 
   /* ---------- chain C: the two transformation rules ---------- */
   var BASE_EQ = M.PRESETS[0].eq;                     // 3x − 9 = 0, solution x = 3
   var figMove = (function () {
-    var b = balancePic(BASE_EQ, 3, 200, 58, 96, 16);  // level at x = 3
+    var b = balancePic(BASE_EQ, 3, 200, 58, 96, 18);  // level at x = 3
     var after = M.transpose(BASE_EQ, 'left', 1);      // 3x = 9
-    var extra = pile(after.eq.right, b.right.x, b.panY + 84, 16, true);
+    var extra = pile(after.eq.right, b.right.x, b.panY + 84, 18, true);
     return card(F(200, 26, '3x − 9 = 0', 24) + b.svg +
       arrow(126, 130, 280, b.panY + 100, PURPLE, 3.5) + extra.svg +
       F(200, 216, '3x = 9', 24, GREEN) +
-      L(200, 242, 'Chuyển vế thì đổi dấu', 'Across the beam, the sign flips', 16, PURPLE), 268);
+      L(200, 242, 'Chuyển vế thì đổi dấu', 'Across the beam, the sign flips', 18, PURPLE), 268);
   })();
   var DOUBLE = M.scale({ left: [M.term(1, 1)], right: [M.term(3, 0)] }, 2).eq;   // 2x = 6
   var figScaleBoth = card(
-    F(200, 26, 'x = 3  →  2x = 6', 20, BLUE) + balancePic(DOUBLE, 3, 200, 60, 96, 17).svg +
+    F(200, 26, 'x = 3  →  2x = 6', 20, BLUE) + balancePic(DOUBLE, 3, 200, 60, 96, 18).svg +
     F(200, 148, '2 · 3 = 6', 20, GREEN) +
-    L(200, 174, 'Cả hai đĩa cùng nhân đôi', 'Both pans double together', 16, BLUE), 200);
+    L(200, 174, 'Cả hai đĩa cùng nhân đôi', 'Both pans double together', 18, BLUE), 200);
   var HALF = { left: [M.term(2, 1)], right: [M.term(3, 0)] };   // only the left pan was doubled
   var figOneSide = card(
-    F(200, 26, 'x = 3  →  2x = 3 ?', 20, RED) + balancePic(HALF, 3, 200, 60, 96, 17).svg +
+    F(200, 26, 'x = 3  →  2x = 3 ?', 20, RED) + balancePic(HALF, 3, 200, 60, 96, 18).svg +
     F(200, 156, '6 ≠ 3', 20, RED) +
-    L(200, 182, 'Nhân một vế thì cân nghiêng', 'Doubling one side tips the scale', 16, RED), 208);
+    L(200, 182, 'Nhân một vế thì cân nghiêng', 'Doubling one side tips the scale', 18, RED), 208);
 
   /* ---------- chain D: four steps that clear the denominators ---------- */
   var FRAC_EQ = M.PRESETS[3].eq;                     // (x + 1)/2 − (2x − 3)/5 = (3x − 1)/10
   var CLEARED = M.scale(FRAC_EQ, 10).eq;             // 5x + 5 − 4x + 6 = 3x − 1
   var figStep1 = card(
     F(200, 26, '(x + 1)/2 − (2x − 3)/5 = (3x − 1)/10', 18) +
-    L(200, 52, 'Mẫu chung nhỏ nhất là 10', 'Least common denominator is 10', 16, PURPLE) +
-    frac(96, 108, '5(x + 1)', '10', 17) + F(148, 108, MINUS, 20) + frac(206, 108, '2(2x − 3)', '10', 17) +
-    F(262, 108, '=', 20) + frac(322, 108, '3x − 1', '10', 17) +
-    L(200, 158, 'Bước 1: quy đồng mẫu hai vế', 'Step 1: both sides over 10', 16, BLUE), 190);
+    L(200, 52, 'Mẫu chung nhỏ nhất là 10', 'Least common denominator is 10', 18, PURPLE) +
+    frac(84, 108, '5(x + 1)', '10', 18) + F(144, 108, MINUS, 20) + frac(206, 108, '2(2x − 3)', '10', 18) +
+    F(276, 108, '=', 20) + frac(332, 108, '3x − 1', '10', 18) +
+    L(200, 158, 'Bước 1: quy đồng mẫu hai vế', 'Step 1: both sides over 10', 18, BLUE), 190);
   var figStep2 = card(
     F(200, 26, '(x + 1)/2 − (2x − 3)/5 = (3x − 1)/10', 18) + arrow(200, 36, 200, 58, PURPLE, 3.5) +
     F(200, 84, '5(x + 1) − 2(2x − 3) = 3x − 1', 22, GREEN) +
-    L(200, 112, 'Bước 2: nhân hai vế với 10 để khử mẫu', 'Step 2: multiply both sides by 10', 16, PURPLE) +
+    L(200, 112, 'Bước 2: nhân hai vế với 10 để khử mẫu', 'Step 2: multiply both sides by 10', 18, PURPLE) +
     F(96, 152, '10 : 2 = 5', 18, BLUE) + F(200, 152, '10 : 5 = 2', 18, BLUE) + F(304, 152, '10 : 10 = 1', 18, BLUE), 168);
   var figStep3 = card(
     F(200, 26, '5(x + 1) − 2(2x − 3) = 3x − 1', 22) + arrow(200, 36, 200, 58, PURPLE, 3.5) +
     F(200, 84, '5x + 5 − 4x + 6 = 3x − 1', 22, GREEN) +
     F(112, 120, '(−2) · (−3) = +6', 18, RED) +
-    L(300, 120, 'Nhân cả hai hạng tử', 'Multiply both terms', 16, RED), 144);
+    L(300, 120, 'Nhân cả hai hạng tử', 'Multiply both terms', 18, RED), 144);
   var SPLIT = { left: [M.term(5, 1), M.term(-4, 1), M.term(-3, 1)], right: [M.term(-1, 0), M.term(-5, 0), M.term(-6, 0)] };
   var figStep4 = (function () {
-    var b = balancePic(SPLIT, 6, 200, 62, 96, 16);   // level: both sides are −12 at x = 6
+    var b = balancePic(SPLIT, 6, 200, 62, 96, 18);   // level: both sides are −12 at x = 6
     return card(F(200, 26, M.format(CLEARED), 20) + arrow(200, 34, 200, 52, PURPLE, 3) + b.svg +
       F(200, 216, MINUS + '2x = −12  →  x = 6', 22, GREEN) +
-      L(200, 242, 'Hạng tử chứa x sang trái, số sang phải', 'x-terms left, numbers right', 16, BLUE), 268);
+      L(200, 242, 'Hạng tử chứa x sang trái, số sang phải', 'x-terms left, numbers right', 18, BLUE), 268);
   })();
 
   /* ---------- summary map ---------- */
   var figMap = (function () {
     var boxes = [
-      { x: 95, y: 52, vi: 'Nghiệm', en: 'Solution', f: 'S = {−2}', c: GREEN },
-      { x: 305, y: 52, vi: 'Chuyển vế', en: 'Transpose', f: MINUS + '9 → +9', c: PURPLE },
-      { x: 95, y: 200, vi: 'Nhân hai vế', en: 'Both sides', f: '×2 cả hai bên', c: BLUE },
-      { x: 305, y: 200, vi: 'Khử mẫu', en: 'Clearing', f: '×10 hết mẫu', c: ORANGE }
+      { x: 95, y: 50, vi: 'Nghiệm', en: 'Solution', f: 'S = {−2}', c: GREEN },
+      { x: 305, y: 50, vi: 'Chuyển vế', en: 'Transpose', f: MINUS + '9 → +9', c: PURPLE },
+      { x: 95, y: 210, vi: 'Nhân hai vế', en: 'Both sides', f: '×2 cả hai bên', c: BLUE },
+      { x: 305, y: 210, vi: 'Khử mẫu', en: 'Clearing', f: '×10 hết mẫu', c: ORANGE }
     ];
     var s = '';
     boxes.forEach(function (n) {
-      s += '<line x1="200" y1="' + (n.y < 126 ? 100 : 152) + '" x2="' + n.x + '" y2="' + (n.y < 126 ? n.y + 37 : n.y - 37) + '" stroke="' + MUTED + '" stroke-width="2"/>' +
-        '<rect x="' + (n.x - 75) + '" y="' + (n.y - 37) + '" width="150" height="74" rx="12" fill="#ffffff" stroke="' + n.c + '" stroke-width="2.5"/>' +
-        L(n.x, n.y - 10, n.vi, n.en, 16, n.c) + F(n.x, n.y + 24, n.f, 18, INK);
+      // ô cao 90 để dòng tiếng Anh dưới nhãn không chạm công thức
+      s += '<line x1="200" y1="' + (n.y < 130 ? 100 : 158) + '" x2="' + n.x + '" y2="' + (n.y < 130 ? n.y + 45 : n.y - 45) + '" stroke="' + MUTED + '" stroke-width="2"/>' +
+        '<rect x="' + (n.x - 75) + '" y="' + (n.y - 45) + '" width="150" height="90" rx="12" fill="#ffffff" stroke="' + n.c + '" stroke-width="2.5"/>' +
+        L(n.x, n.y - 14, n.vi, n.en, 18, n.c) + F(n.x, n.y + 33, n.f, 18, INK);
     });
-    return card(s + '<rect x="112" y="100" width="176" height="52" rx="14" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
-      F(200, 126, 'ax + b = 0', 22, PURPLE) + F(200, 146, '(a ≠ 0)', 16, MUTED), 250);
+    return card(s + '<rect x="112" y="100" width="176" height="58" rx="14" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
+      F(200, 125, 'ax + b = 0', 22, PURPLE) + F(200, 149, '(a ≠ 0)', 18, MUTED), 260);
   })();
 
   /* ---------- apply pictures ---------- */
@@ -220,48 +221,48 @@
     L(200, 28, 'Lãi suất 7% một kỳ', 'A rate of 7% per term', 18, PURPLE) +
     '<rect class="bar" data-val="100" x="50" y="62" width="300" height="36" rx="6" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="2"/>' +
     '<rect class="bar" data-val="7" x="50" y="62" width="21" height="36" rx="6" fill="#fed7aa" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    F(200, 86, '100% là 200 triệu đồng', 17, INK) + F(60, 118, '7%', 17, ORANGE) +
+    F(200, 86, '100% là 200 triệu đồng', 18, INK) + F(60, 118, '7%', 18, ORANGE) +
     F(200, 148, '200 · 0,07 = 14', 22, GREEN) +
-    L(200, 174, '7% là 7/100 = 0,07, không phải 7', '7% is 7/100 = 0.07, not 7', 16, RED), 200);
+    L(200, 174, '7% là 7/100 = 0,07, không phải 7', '7% is 7/100 = 0.07, not 7', 18, RED), 200);
   var TAXI_EQ = { left: [M.term(10, 1), M.term(40, 0)], right: [M.term(290, 0)] };
   var figTaxi = (function () {
     var X0 = 40, U = 1.1, y = 82, wOpen = r1(40 * U), s = F(200, 26, M.format(TAXI_EQ), 22, BLUE) +
-      L(200, 52, 'Mở cửa 40 nghìn, mỗi km 10 nghìn', 'Flag down 40k, each km 10k', 16, MUTED);
+      L(200, 52, 'Mở cửa 40 nghìn, mỗi km 10 nghìn', 'Flag down 40k, each km 10k', 18, MUTED);
     s += '<rect class="bar" data-val="40" x="' + X0 + '" y="' + y + '" width="' + wOpen + '" height="34" rx="5" fill="#e0e7ff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-      F(r1(X0 + wOpen / 2), y + 24, '40', 16, PURPLE);
+      F(r1(X0 + wOpen / 2), y + 24, '40', 18, PURPLE);
     for (var i = 0; i < 25; i++) {
       s += '<rect class="km" data-i="' + i + '" x="' + r1(X0 + wOpen + 4 + i * 10 * U) + '" y="' + y + '" width="' + r1(10 * U - 2) + '" height="34" rx="3" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="1.5"/>';
     }
     var endX = r1(X0 + wOpen + 4 + 25 * 10 * U - 2);
     return card(s + '<line x1="' + X0 + '" y1="' + (y + 44) + '" x2="' + endX + '" y2="' + (y + 44) + '" stroke="' + INK + '" stroke-width="2"/>' +
       F(200, y + 66, '290', 20) +
-      F(200, y + 96, '25 đoạn bằng nhau, mỗi đoạn 10 nghìn', 17, BLUE) +
-      L(200, y + 122, 'x = 25 thì 10 · 25 + 40 = 290', 'At x = 25 the meter reads 290', 16, GREEN), y + 150);
+      F(200, y + 96, '25 đoạn bằng nhau, mỗi đoạn 10 nghìn', 18, BLUE) +
+      L(200, y + 122, 'x = 25 thì 10 · 25 + 40 = 290', 'At x = 25 the meter reads 290', 18, GREEN), y + 150);
   })();
   /* C = (5/9)(F − 32): the two rulers share every position, so 45 °C and 113 °F stand on one line */
   var figTemp = (function () {
     var X0 = 56, U = 5.6, yC = 88, yF = 152;
     var s = F(200, 26, 'C = (5/9)(F − 32)', 22, BLUE) +
-      L(96, 60, 'Nhiệt kế C', 'Celsius', 16, BLUE) +
+      L(96, 60, 'Nhiệt kế C', 'Celsius', 18, BLUE) +
       '<line x1="' + X0 + '" y1="' + yC + '" x2="' + r1(X0 + 50 * U) + '" y2="' + yC + '" stroke="' + INK + '" stroke-width="3"/>' +
       '<line x1="' + X0 + '" y1="' + yF + '" x2="' + r1(X0 + 50 * U) + '" y2="' + yF + '" stroke="' + INK + '" stroke-width="3"/>';
     [0, 10, 20, 30, 40, 50].forEach(function (c) {
       var px = r1(X0 + c * U), f = Math.round(9 / 5 * c + 32);
       s += '<line class="tc" data-c="' + c + '" x1="' + px + '" y1="' + (yC - 7) + '" x2="' + px + '" y2="' + (yC + 7) + '" stroke="' + MUTED + '" stroke-width="2"/>' +
-        F(px, yC + 26, String(c), 16, MUTED) +
+        F(px, yC + 26, String(c), 18, MUTED) +
         '<line class="tf" data-c="' + c + '" data-f="' + f + '" x1="' + px + '" y1="' + (yF - 7) + '" x2="' + px + '" y2="' + (yF + 7) + '" stroke="' + MUTED + '" stroke-width="2"/>' +
-        F(px, yF + 26, String(f), 16, MUTED);
+        F(px, yF + 26, String(f), 18, MUTED);
     });
     var mx = r1(X0 + 45 * U);
     s += '<line class="mark" data-c="45" data-f="113" x1="' + mx + '" y1="' + (yC - 26) + '" x2="' + mx + '" y2="' + (yF + 26) + '" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="6 4"/>' +
-      F(mx, yC - 34, '45', 20, PURPLE) + F(mx, yF + 44, '113', 20, PURPLE);
-    return card(s + L(96, 212, 'Nhiệt kế F', 'Fahrenheit', 16, AMBER) +
-      L(200, 244, 'Một điểm, hai số chỉ', 'One position, two readings', 16, MUTED), 272);
+      F(mx, yC - 34, '45', 20, PURPLE) + F(mx, yF + 51, '113', 20, PURPLE);
+    return card(s + L(96, 206, 'Nhiệt kế F', 'Fahrenheit', 18, AMBER) +
+      L(200, 256, 'Một điểm, hai số chỉ', 'One position, two readings', 18, MUTED), 284);
   })();
 
   KL.registerLesson({
     id: 'm8-linear-eq',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Vì sao 3x − 9 = 0 cho x = 3? Con hiểu phương trình bậc nhất một ẩn, nghiệm là gì, hai quy tắc biến đổi và cách khử mẫu.',
       'Why does 3x − 9 = 0 give x = 3? Understand linear equations in one unknown, what a solution is, the two transformation rules and clearing denominators.'),

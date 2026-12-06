@@ -45,15 +45,15 @@
     label(200, 33, 'Lăng trụ đứng', 'Right prism', 23) +
     '<path d="M200,64V83M85,83H315M85,83V94M200,83V94M315,83V94" fill="none" stroke="#94a3b8" stroke-width="3"/>' +
     miniature(figTriBase, 23) + miniature(figNet, 137) + miniature(m.solid(triangle, 4, true, false), 252) +
-    label(85, 195, 'Hai đáy', 'Two bases', 16, GOLD) +
-    label(200, 195, 'Mặt bên', 'Side faces', 16, BLUE) +
-    label(315, 195, 'Các lớp', 'Layers', 16, BLUE) +
-    label(200, 245, 'Sxq = C × h · V = Sđáy × h', 'Lateral area = P × h · Volume = B × h', 17),
+    label(85, 195, 'Hai đáy', 'Two bases', 18, GOLD) +
+    label(200, 195, 'Mặt bên', 'Side faces', 18, BLUE) +
+    label(315, 195, 'Các lớp', 'Layers', 18, BLUE) +
+    label(200, 245, 'Sxq = C × h · V = Sđáy × h', 'Lateral area = P × h · Volume = B × h', 18),
     281
   );
 
   KL.registerLesson({
-    id: 'm7-prisms', version: 4, minutes: 36,
+    id: 'm7-prisms', version: 5, minutes: 36,
     summary: q('Bọc giấy quanh hộp và xếp kín lòng hộp cần hai phép tính khác nhau. Con thử trải mặt bên và xếp các lớp để biết vì sao.', 'Wrapping a box and filling it use different calculations. Unfold the sides and stack layers to see why.'),
     terms: [
       q('hình hộp chữ nhật', 'rectangular prism'), q('hình lập phương', 'cube'), q('hình lăng trụ đứng tam giác', 'right triangular prism'),

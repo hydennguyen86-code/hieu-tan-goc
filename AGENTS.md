@@ -127,7 +127,7 @@ onCircle(cx, cy, r, 150)             // điểm trên đường tròn: kim đồ
    - Lớp 3–5: chữ trong khung 400 cỡ **≥ 22** (ra khoảng 18px), tuyệt đối không dưới 18.
    - Lớp 6–9: chữ trong khung 400 cỡ **≥ 18** (ra khoảng 14–15px). Cỡ 16 cũ chỉ ra khoảng 13px, không đạt.
    - Widget vẽ khung rộng (640): chữ trong SVG **≥ 30** ở mọi lớp, hoặc thu khung lại. Câu hướng dẫn trong widget đưa ra HTML (`wk-msg`, `wk-value`, `wk-label`), không vẽ trong SVG.
-   - Đo đúng: cỡ chữ thật = `getComputedStyle(text).fontSize` × (chiều rộng hiển thị của SVG ÷ chiều rộng `viewBox`). Đừng đo bằng chiều cao `getBoundingClientRect()` của `<text>`: viền trắng (`stroke`) làm nó cao hơn thật. `tests/e2e/grade4.js` hiện còn đo kiểu cũ.
+   - Đo đúng: cỡ chữ thật = `getComputedStyle(text).fontSize` × (chiều rộng hiển thị của SVG ÷ chiều rộng `viewBox`). Đừng đo bằng chiều cao `getBoundingClientRect()` của `<text>`: viền trắng (`stroke`) làm nó cao hơn thật. `tests/e2e/grade4.js` hiện còn đo kiểu cũ. `tests/e2e/fig-font.js` (trong `critical.js`) đo đúng cách này cho mọi hình và widget của Toán 4–9; `FIG_FONT=all` đo mọi bài, `FIG_FONT=<id>,<id>` đo vài bài.
    - Các bài viết trước 05/12/2026 theo mốc cũ (lớp 6–9 cỡ 16, widget 28) chưa được nâng; xem báo cáo rà của Qoder ngày 05/12/2026.
 5. **Hình vẽ theo cảm tính.** Góc, tia sáng, kim đồng hồ phải tính bằng lượng giác (`onCircle`), không ước chừng.
 6. **Đổi nội dung đã kiểm định.** Không đổi id câu hỏi, đáp án đúng, đáp số, dung sai, widget, PhET, hay video đã có `verified`.

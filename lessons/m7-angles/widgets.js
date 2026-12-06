@@ -51,7 +51,7 @@
 
   function crossing(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
-    var W = 560, H = 392, OX = 280, OY = 148, R = 74;
+    var W = 560, H = 408, OX = 280, OY = 148, R = 74;   // text in the SVG is 24 (about 14px on a 390px phone)
     var BLUE = C.blue, ORANGE = C.orange;
     var theta = 40, adj = 0, phi = 0, phiTarget = 0;
     var guess = null;            // { target, index } while the challenge is active
@@ -66,13 +66,17 @@
     var svg = S.create(W, H, { alt: { vi: 'Hai đường thẳng AC và BD cắt nhau tại O tạo bốn góc; kéo điểm B để xoay', en: 'Two lines AC and BD crossing at O make four angles; drag point B to turn one of them' }, maxWidth: 640 });
     var gSect = el('g'), gGhost = el('g'), gLines = el('g'), gArcs = el('g'), gLabels = el('g'), gBar = el('g');
     [gSect, gGhost, gLines, gArcs, gLabels, gBar].forEach(function (n) { svg.appendChild(n); });
-    var handle = el('circle', { r: 17, fill: '#fff', stroke: BLUE, 'stroke-width': 4, 'data-role': 'handle', 'aria-label': KL.i18n.plain({ vi: 'Kéo để xoay đường thẳng BD', en: 'Drag to turn line BD' }) });
+    var handle = el('circle', { r: 19, fill: '#fff', stroke: BLUE, 'stroke-width': 4, 'data-role': 'handle', 'aria-label': KL.i18n.plain({ vi: 'Kéo để xoay đường thẳng BD', en: 'Drag to turn line BD' }) });
     svg.appendChild(handle);
+    // the name B is written inside the drag handle, so the handle never hides it
+    var bName = el('text', { 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 800, fill: C.ink, 'pointer-events': 'none', text: 'B' });
+    svg.appendChild(bName);
 
     var slider = h('input.wk-range', { type: 'range', min: model.MIN, max: model.MAX, step: 1, value: theta, 'data-role': 'angle', 'aria-label': KL.i18n.plain({ vi: 'Góc AOB (độ)', en: 'Angle AOB (degrees)' }) });
     slider.addEventListener('input', function () { setTheta(parseInt(slider.value, 10)); });
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
     var readout = h('div.wk-readout', { 'data-role': 'readout' });
+    var sumLine = h('div.wk-value', { 'data-role': 'sumline', style: 'display:block;text-align:center;margin-top:.35rem;font-weight:800' });
 
     // ----- adjacent-pair selector, half-turn, challenge -----
     var adjBox = h('div.wk-seg', { role: 'group', 'data-role': 'adjpair' });
@@ -103,6 +107,7 @@
     guessBox.appendChild(h('div.wk-controls', null, [checkBtn, nextBtn, stopBtn]));
 
     host.appendChild(svg);
+    host.appendChild(sumLine);
     host.appendChild(h('div.ma-row', null, [
       h('div.wk-group', { style: 'flex:1;min-width:220px' }, [bi({ vi: 'Xoay đường thẳng BD (hoặc kéo điểm B)', en: 'Turn line BD (or drag point B)' }, 'span', 'wk-label'), slider]),
       h('div.wk-group', null, [bi({ vi: 'Xem hai góc kề nhau', en: 'Look at two neighbouring angles' }, 'span', 'wk-label'), adjBox])
@@ -149,11 +154,13 @@
       gLines.appendChild(el('line', { x1: D.x, y1: D.y, x2: B.x, y2: B.y, stroke: C.ink, 'stroke-width': 4, 'stroke-linecap': 'round' }));
       [[A, 'A', 0, Lh], [B, 'B', theta, Lb], [Cc, 'C', 180, Lh], [D, 'D', 180 + theta, Lb]].forEach(function (p) {
         gLines.appendChild(el('circle', { cx: p[0].x, cy: p[0].y, r: 4.5, fill: C.ink }));
-        var q = P(p[3] + 17, p[2]);
-        gLines.appendChild(txt(q.x, q.y + 6, p[1], C.ink, 19));
+        if (p[1] === 'B') return;   // B is named inside the handle
+        var q = P(p[3] + 20, p[2]);
+        gLines.appendChild(txt(q.x, q.y + 8, p[1], C.ink, 24));
       });
       gLines.appendChild(el('circle', { cx: OX, cy: OY, r: 5.5, fill: C.ink }));
-      gLines.appendChild(txt(OX + 14, OY + 26, 'O', C.ink, 19));
+      var oDir = theta <= 90 ? 270 + theta / 2 : 180 + theta / 2, oP = P(44, oDir);   // O sits inside the wider lower angle, clear of both lines
+      var oName = txt(oP.x, oP.y + 8, 'O', C.ink, 24);
       // arcs: one arc for the blue pair, two arcs for the orange pair (marks, not only colour)
       model.NAMES.forEach(function (n) {
         var s = model.sector(n, theta), double = colorOf(n) === ORANGE;
@@ -165,14 +172,16 @@
         var p1 = P(24, d), p2 = P(24 * Math.SQRT2, d + 45), p3 = P(24, d + 90);
         gArcs.appendChild(el('path', { d: 'M' + p1.x + ',' + p1.y + ' L' + p2.x.toFixed(1) + ',' + p2.y.toFixed(1) + ' L' + p3.x + ',' + p3.y, fill: 'none', stroke: C.ink, 'stroke-width': 2.5 }));
       });
+      gLabels.appendChild(oName);
       // value labels
       model.NAMES.forEach(function (n) {
         var s = model.sector(n, theta), mid = (s[0] + s[1]) / 2, size = s[1] - s[0];
-        var r = size < 26 ? 128 : (size < 45 ? 104 : 92), p = P(r, mid);
-        gLabels.appendChild(txt(p.x, p.y + 6, hidden && n !== 'AOB' ? '?' : (a[n] + '°'), colorOf(n) === BLUE ? '#1d4ed8' : '#c2410c', 19, 'middle', 'val-' + n));
+        var r = size < 26 ? 134 : (size < 45 ? 110 : 96), p = P(r, mid);
+        gLabels.appendChild(txt(p.x, p.y + 8, hidden && n !== 'AOB' ? '?' : (a[n] + '°'), colorOf(n) === BLUE ? '#1d4ed8' : '#c2410c', 24, 'middle', 'val-' + n));
       });
       // handle
       handle.setAttribute('cx', B.x); handle.setAttribute('cy', B.y);
+      bName.setAttribute('x', B.x.toFixed(1)); bName.setAttribute('y', (B.y + 8).toFixed(1));
       // half-turn ghost: copies of AOB and BOC turned by phi about O
       if (phi > 0.5) {
         var gg = el('g', { transform: 'rotate(' + (-phi).toFixed(1) + ' ' + OX + ' ' + OY + ')' });
@@ -188,15 +197,16 @@
     }
 
     function drawBar(a) {
-      var pair = model.ADJACENT[adj], x0 = 60, w = 440, y = 326, hh = 28, hidden = !!guess && !guess.revealed;
+      var pair = model.ADJACENT[adj], x0 = 70, w = 420, y = 362, hh = 36, hidden = !!guess && !guess.revealed;
       var w1 = w * a[pair[0]] / 180, w2 = w - w1;
-      gBar.appendChild(S.biText(OX, y - 24, { vi: 'Góc bẹt = 180°', en: 'Straight angle = 180°' }, { size: 15, weight: 700, fill: C.muted }));
+      gBar.appendChild(S.biText(OX, y - 34, { vi: 'Góc bẹt = 180°', en: 'Straight angle = 180°' }, { size: 24, weight: 700, fill: C.muted, gap: 22 }));
       gBar.appendChild(el('rect', { x: x0, y: y, width: w1, height: hh, fill: colorOf(pair[0]), 'fill-opacity': 0.55, stroke: C.ink, 'stroke-width': 2.5 }));
       gBar.appendChild(el('rect', { x: x0 + w1, y: y, width: w2, height: hh, fill: colorOf(pair[1]), 'fill-opacity': 0.55, stroke: C.ink, 'stroke-width': 2.5 }));
-      gBar.appendChild(txt(x0 + w1 / 2, y + 20, pair[0], C.ink, 15));
-      gBar.appendChild(txt(x0 + w1 + w2 / 2, y + 20, pair[1], C.ink, 15));
-      var sum = hidden ? pair[0] + ' + ' + pair[1] + ' = ?' : (pair[0] + ' + ' + pair[1] + ' = ' + a[pair[0]] + '° + ' + a[pair[1]] + '° = ' + (a[pair[0]] + a[pair[1]]) + '°');
-      gBar.appendChild(el('text', { x: OX, y: y + 56, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: C.ink, text: sum, 'data-role': 'sumline' }));
+      // the angle names sit in their part of the bar; a part too short for the name gets it just outside, at the bar's end
+      gBar.appendChild(w1 >= 66 ? txt(x0 + w1 / 2, y + 27, pair[0], C.ink, 24) : txt(x0 - 6, y + 27, pair[0], C.ink, 24, 'end'));
+      gBar.appendChild(w2 >= 66 ? txt(x0 + w1 + w2 / 2, y + 27, pair[1], C.ink, 24) : txt(x0 + w + 6, y + 27, pair[1], C.ink, 24, 'start'));
+      // the sum is a sentence: it goes in HTML below the picture (full size on a phone)
+      sumLine.textContent = hidden ? pair[0] + ' + ' + pair[1] + ' = ?' : (pair[0] + ' + ' + pair[1] + ' = ' + a[pair[0]] + '° + ' + a[pair[1]] + '° = ' + (a[pair[0]] + a[pair[1]]) + '°');
     }
 
     function drawReadout(a, hidden) {

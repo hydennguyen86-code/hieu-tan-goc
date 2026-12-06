@@ -187,7 +187,7 @@
           '" stroke="#ffffff" stroke-width="3" paint-order="stroke">' + t + '</text>';
       }
       if (o.axisNames !== false) {
-        s += lab(x1 + 10, X - 9, 'x', 'middle', size + 2) + lab(Y + 12, y0 - 6, 'y', 'start', size + 2);
+        s += lab(x1 + 10, X - 9, 'x', 'middle', size + 2) + lab(Y + 12, Math.max(y0 - 6, size + 4), 'y', 'start', size + 2);
         if (ax === 0 && ay === 0) s += lab(Y - 6, X + size + 1, 'O', 'end');
       }
       /* tick numbers along the bottom and left edges of the box (graph-paper style), so lines never cover them */
@@ -347,7 +347,7 @@
       var span = box.xmax - box.xmin, u = 300 / span, v = model.view(box, 34, 30, u);
       var step = span > 20 ? 5 : 1, labStep = span > 20 ? 10 : 2, labs = [];
       for (var t = Math.ceil(box.xmin / labStep) * labStep; t <= box.xmax; t += labStep) if (t !== 0) labs.push(t);
-      var s = model.svgGrid(v, { step: step, xLabels: labs, yLabels: labs, size: 16 });
+      var s = model.svgGrid(v, { step: step, xLabels: labs, yLabels: labs.filter(function (t) { return t !== box.ymin; }), size: 16 });   // ymin would sit on the corner x label
       s += model.svgLine(v, eqs[0].a, eqs[0].b, eqs[0].c, C1, { width: 4 });
       s += model.svgLine(v, eqs[1].a, eqs[1].b, eqs[1].c, C2, { width: 4, dash: sameLine(eqs) ? '10 8' : null });
       return { v: v, s: s + (extra ? extra(v) : '') };

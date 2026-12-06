@@ -155,7 +155,7 @@
   var picRule = card(
     eq(200, 56, [['a', 'b'], '=', ['c', 'd'], '=', ['a + c', 'b + d'], '=', ['a − c', 'b − d']], 24, PURPLE) +
     eq(200, 146, [['a', 'b'], '=', ['c', 'd'], '=', ['e', 'f'], '=', ['a + c + e', 'b + d + f']], 22, INK) +
-    T(200, 210, '(các tỉ số đều có nghĩa)', '(all the ratios are defined)', { size: 16, weight: 700, fill: MUTED }), 240);
+    T(200, 210, '(các tỉ số đều có nghĩa)', '(all the ratios are defined)', { size: 18, weight: 700, fill: MUTED }), 240);
 
   /* Chain 5: split 120 in the ratio 3 : 5 */
   var picParts8 = card(
@@ -178,8 +178,8 @@
     var pts = [];
     for (var i = 0; i < 10; i++) { var p = onCircle(210, 106, i % 2 ? 22 : 56, i * 36); pts.push(p.x + ',' + p.y); }
     s += '<polygon points="' + pts.join(' ') + '" fill="#ffde00"/>';
-    s += '<line x1="70" y1="24" x2="70" y2="184" stroke="' + INK + '" stroke-width="2.5"/><line x1="64" y1="24" x2="76" y2="24" stroke="' + INK + '" stroke-width="2.5"/><line x1="64" y1="184" x2="76" y2="184" stroke="' + INK + '" stroke-width="2.5"/>';
-    s += tx(56, 112, '20 cm', INK, 20, 'end');
+    s += '<line x1="78" y1="24" x2="78" y2="184" stroke="' + INK + '" stroke-width="2.5"/><line x1="72" y1="24" x2="84" y2="24" stroke="' + INK + '" stroke-width="2.5"/><line x1="72" y1="184" x2="84" y2="184" stroke="' + INK + '" stroke-width="2.5"/>';
+    s += tx(68, 112, '20 cm', INK, 20, 'end');
     s += '<line x1="90" y1="202" x2="330" y2="202" stroke="' + INK + '" stroke-width="2.5"/><line x1="90" y1="196" x2="90" y2="208" stroke="' + INK + '" stroke-width="2.5"/><line x1="330" y1="196" x2="330" y2="208" stroke="' + INK + '" stroke-width="2.5"/>';
     s += tx(210, 232, '? cm', RED, 22);
     s += tx(380, 112, '2 : 3', PURPLE, 20, 'end');
@@ -195,15 +195,15 @@
     s += eq(200, 86, [['a', 'b'], '=', ['c', 'd']], 24, '#4c1d95');
     function cell(x, y, title, inner) {
       return '<rect x="' + x + '" y="' + y + '" width="186" height="196" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>' +
-        T(x + 93, y + 26, title[0], title[1], { size: 17, weight: 800, fill: INK }) + inner;
+        T(x + 93, y + 26, title[0], title[1], { size: 18, weight: 800, fill: INK }) + inner;
     }
-    s += cell(8, 140, ['Tích chéo bằng nhau', 'Equal cross products'],
+    s += cell(8, 140, ['Tích chéo', 'Cross products'],
       bands(101, 222, 64, 16, 22) + fr(64, 218, 'a', 'b', 26, DBLUE, DORANGE) + fr(138, 218, 'c', 'd', 26, DORANGE, DBLUE) + tx(101, 227, '=', INK, 26) +
       tx(101, 312, 'a · d = b · c', PURPLE, 22));
     s += cell(206, 140, ['Tìm số chưa biết', 'Find the unknown'],
       eq(299, 222, [['x', '4', GREEN, INK], '=', ['6', '8']], 24) + tx(299, 290, 'x = 4 · 6 : 8', INK, 18) + tx(299, 320, 'x = 3', GREEN, 22));
     s += cell(8, 350, ['Dãy tỉ số bằng nhau', 'Equal ratios'],
-      eq(101, 428, [['a', 'b'], '=', ['c', 'd'], '=', ['a + c', 'b + d']], 16, PURPLE) +
+      eq(101, 428, [['a', 'b'], '=', ['c', 'd'], '=', ['a + c', 'b + d']], 18, PURPLE) +
       eq(101, 494, [['2', '3'], '=', ['4', '6'], '=', ['6', '9']], 18, INK));
     s += cell(206, 350, ['Chia theo tỉ lệ 3 : 5', 'Split in the ratio 3 : 5'],
       bar(219, 402, 160, 30, SPLIT_FILLS, SPLIT_STROKES) + tx(299, 466, '120 : 8 = 15', PURPLE, 18) +
@@ -216,7 +216,7 @@
 
   KL.registerLesson({
     id: 'm7-proportion',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Thêm đường, thêm nước mà nước chanh vẫn ngọt như cũ? Bí mật nằm ở tỉ lệ thức và dãy tỉ số bằng nhau.', 'More sugar, more water, yet the lemonade tastes the same? The secret is proportions and equal ratios.'),
 
