@@ -486,6 +486,21 @@
             explain: { vi: 'n = 4,958 / 24,79 = 0,2 mol; m = 0,2 × 44 = 8,8 g.', en: 'n = 4.958 / 24.79 = 0.2 mol; m = 0.2 × 44 = 8.8 g.' } },
 
           { id: 'a-water-mol', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: pic(
+                lab(200, 26, 'Phản ứng (c8-reactions) → Tính theo mol', 'Reaction (c8-reactions) → Counting in moles', PURPLE, 15) +
+                box(14, 44, 178, 108, TEAL, '#f0fdfa') +
+                T(103, 76, '2H₂ + O₂', '2H₂ + O₂', { size: 20, weight: 800, fill: INK }) +
+                lab(103, 106, '2 mol (4 g) + 1 mol (32 g)', '2 mol (4 g) + 1 mol (32 g)', TEAL, 13) +
+                lab(103, 134, 'Tổng: 36 g', 'Total: 36 g', INK, 14) +
+                arrow(196, 98, 224, 98, INK, 4) +
+                box(228, 44, 158, 108, GREEN, '#f0fdf4') +
+                T(307, 76, '2H₂O', '2H₂O', { size: 22, weight: 800, fill: GREEN }) +
+                lab(307, 106, '2 mol × 18 g/mol', '2 mol × 18 g/mol', GREEN, 13) +
+                lab(307, 134, '= ? g', '= ? g', PURPLE, 16) +
+                lab(200, 184, 'Hệ số phương trình cho biết tỉ lệ số mol', 'Equation coefficients give the mole ratio', INK, 14), 204),
+              alt: { vi: 'Sơ đồ nối phương trình 2H₂ + O₂ → 2H₂O với khối lượng mol: 2 mol H₂ (4 g) + 1 mol O₂ (32 g) tạo 2 mol H₂O.', en: 'Diagram linking 2H₂ + O₂ → 2H₂O to molar mass: 2 mol H₂ (4 g) + 1 mol O₂ (32 g) yields 2 mol H₂O.' }
+            },
             prompt: { vi: 'Ở bài trước con đã gặp 2H₂ + O₂ → 2H₂O. Nếu 2 mol H₂ (4 g) phản ứng hết với 1 mol O₂ (32 g), con thu được bao nhiêu gam nước?', en: 'In the last lesson you met 2H₂ + O₂ → 2H₂O. If 2 mol of H₂ (4 g) react fully with 1 mol of O₂ (32 g), how many grams of water do you get?' },
             options: [
               { text: { vi: '36 g, tức 2 mol H₂O', en: '36 g, which is 2 mol of H₂O' }, correct: true, feedback: { vi: '2 mol H₂O nặng 2 × 18 = 36 g, đúng bằng 4 + 32. Nguyên tử không mất đi nên khối lượng cũng không mất.', en: '2 mol of H₂O is 2 × 18 = 36 g, exactly 4 + 32. No atoms are lost, so no mass is lost.' } },

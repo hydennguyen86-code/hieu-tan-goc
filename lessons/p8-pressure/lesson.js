@@ -542,6 +542,20 @@
             explain: q('Cùng F, S giảm một nửa thì p tăng gấp đôi. Vì thế đứng một chân trên cát sẽ lún sâu hơn.', 'Same F, half the S: p doubles. That is why standing on one foot sinks deeper into sand.') },
 
           { id: 'p-friction', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: pic(
+                T(200, 26, 'Cùng 1 viên gạch 20 N: nằm ngang vs dựng đứng', 'Same 20 N brick: flat vs standing upright', { size: 15, weight: 800, fill: INK }) +
+                bricks(42, 110, FACE.big, 4.5, 1, '20 N') +
+                bricks(264, 110, FACE.small, 3.6, 1, '20 N') +
+                arr(156, 86, 224, 86, MUTED, 4) +
+                rect(14, 126, 178, 72, '#eff6ff', BLUE, 10) +
+                T(103, 152, 'Ma sát trượt (Lớp 7)', 'Sliding friction (G7)', { size: 14, weight: 800, fill: NAVY }) +
+                T(103, 180, 'F không đổi → f ≈ cũ', 'same F → friction ≈ same', { size: 13, weight: 700, fill: BLUE }) +
+                rect(208, 126, 178, 72, '#fef2f2', RED, 10) +
+                T(297, 152, 'Áp suất p = F / S', 'Pressure p = F / S', { size: 14, weight: 800, fill: RED }) +
+                T(297, 180, 'S nhỏ đi → p tăng lên', 'smaller S → bigger p', { size: 13, weight: 700, fill: RED }), 212),
+              alt: q('Sơ đồ so sánh dựng đứng viên gạch: ma sát trượt (Lớp 7) gần như không đổi, còn áp suất p = F/S tăng vì S giảm.', 'Diagram comparing standing a brick upright: sliding friction (Grade 7) stays nearly the same, while pressure p = F/S rises as S shrinks.')
+            },
             prompt: q('Ở bài Lực ma sát, dựng viên gạch đứng lên thì lực kéo để gạch trượt gần như không đổi. Còn áp suất của gạch lên sàn thì sao?',
               'In the Friction lesson, standing a brick on its end hardly changed the pull needed to slide it. What about its pressure on the floor?'),
             options: [

@@ -163,6 +163,17 @@
     sinhhoc9: [
       { id: 'mendel', name: { vi: 'Di truyền Mendel', en: 'Mendelian inheritance' }, skills: ['b9-mn-gamete', 'b9-mn-cross'] }
     ],
+    vatly8: [
+      { id: 'density', name: { vi: 'Khối lượng riêng', en: 'Density' }, skills: ['p8-dn-concept', 'p8-dn-units-calc', 'p8-dn-measure'] },
+      { id: 'pressure', name: { vi: 'Áp suất', en: 'Pressure' }, skills: ['p8-pr-concept', 'p8-pr-calc', 'p8-pr-apply'] },
+      { id: 'lever', name: { vi: 'Moment lực và đòn bẩy', en: 'Moment and levers' }, skills: ['p8-lv-moment', 'p8-lv-balance'] },
+      { id: 'circuits', name: { vi: 'Mạch điện và dòng điện', en: 'Circuits and current' }, skills: ['p8-cr-loop', 'p8-cr-dir'] }
+    ],
+    hoahoc8: [
+      { id: 'reactions', name: { vi: 'Phản ứng hoá học', en: 'Chemical reactions' }, skills: ['c8-rx-change', 'c8-rx-atoms', 'c8-rx-energy'] },
+      { id: 'mole', name: { vi: 'Mol và tỉ khối chất khí', en: 'Moles and gas density' }, skills: ['c8-ml-mass', 'c8-ml-vol', 'c8-ml-density'] },
+      { id: 'acids-bases', name: { vi: 'Acid, base và thang pH', en: 'Acids, bases and pH' }, skills: ['c8-ab-ph', 'c8-ab-react'] }
+    ],
     sinhhoc7: [
       { id: 'metabolism', name: { vi: 'Trao đổi chất và năng lượng', en: 'Metabolism and energy' }, skills: ['b7-mt-exchange', 'b7-mt-energy'] },
       { id: 'photosynthesis', name: { vi: 'Quang hợp ở thực vật', en: 'Photosynthesis' }, skills: ['b7-ph-process', 'b7-ph-factors', 'b7-ph-adapt'] },
@@ -278,5 +289,28 @@
     S('b9-mn-cross', 'b9-mendel', 'phép lai phân tích, tỉ lệ 3:1 và xác suất đời con', 'test crosses, 3:1 ratios and offspring probability', 'unknown-yellow test-cross sample')
   ];
 
-  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
+  var ly8 = [
+    S('p8-dn-concept', 'p8-density', 'ý nghĩa khối lượng riêng và phân biệt với khối lượng', 'meaning of density vs mass', 'c-same p-meaning p-cut p-error p-sort'),
+    S('p8-dn-units-calc', 'p8-density', 'công thức D = m/V và đổi đơn vị khối lượng riêng', 'D = m/V formula and density unit conversion', 'c-units p-calc p-same-mass a-tank'),
+    S('p8-dn-measure', 'p8-density', 'đo khối lượng riêng và nhận biết vật liệu', 'measuring density and identifying materials', 'p-steps a-ring a-bottle a-connect'),
+    S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
+    S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
+    S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
+    S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
+    S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow'),
+    S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power'),
+    S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons')
+  ];
+  var hoa8 = [
+    S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard'),
+    S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
+    S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
+    S('c8-ml-mass', 'c8-mole', 'mol, khối lượng mol và tính số mol từ khối lượng', 'moles, molar mass and mass-mole conversion', 'c-o2-mass p-units p-swap p-moles-co2 p-particles a-nh3'),
+    S('c8-ml-vol', 'c8-mole', 'thể tích mol chất khí ở đkc và nối với phản ứng hoá học', 'molar gas volume at RTP and link to reactions', 'c-n2-volume p-liquid-error p-same-volume p-steps a-co2-mass a-water-mol'),
+    S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
+    S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper'),
+    S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise')
+  ];
+
+  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);

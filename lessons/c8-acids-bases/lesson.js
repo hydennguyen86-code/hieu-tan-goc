@@ -115,6 +115,10 @@
           { svg: figAcid.svg, alt: figAcid.alt, text: q('Acid làm quỳ tím ngả đỏ.', 'Acids shift purple litmus towards red.') },
           { svg: figBase.svg, alt: figBase.alt, text: q('Base làm quỳ tím ngả xanh.', 'Bases shift purple litmus towards blue.') },
           { svg: figNeutral.svg, alt: figNeutral.alt, text: q('Acid phản ứng với base tạo muối và nước.', 'An acid reacts with a base to form a salt and water.') }
+        ],
+        links: [
+          { lesson: 'c8-reactions', note: q('Phản ứng trung hoà là một phản ứng hoá học: acid và base biến đổi tạo thành hai chất mới là muối và nước.', 'Neutralisation is a chemical reaction: an acid and a base form two new substances, salt and water.') },
+          { lesson: 'b8-digestion', note: q('Dịch vị dạ dày chứa acid HCl giúp tiêu hoá thức ăn; đó là ví dụ quen thuộc của dung dịch có pH thấp.', 'Stomach juice contains HCl acid to help digest food — a familiar example of a low-pH solution.') }
         ]
       },
       practice: {
@@ -137,11 +141,23 @@
               [q('Ion H⁺', 'H⁺ ion'), q('Acid tạo ion H⁺ khi tan trong nước.', 'Acids form H⁺ ions in water.')],
               [q('Ion Na⁺', 'Na⁺ ion'), q('Na⁺ cũng có mặt. Ion OH⁻ là dấu hiệu của dung dịch base.', 'Na⁺ is present too. OH⁻ marks a basic solution.')]
             ], q('Dung dịch base có ion OH⁻.', 'A basic solution has hydroxide ions.')),
-          mc('p-neutralise', 'explain', q('Acid phản ứng với base thường tạo những chất gì?', 'What substances usually form when an acid reacts with a base?'),
+          Object.assign(mc('p-neutralise', 'connect', q('Acid phản ứng với base thường tạo những chất gì?', 'What substances usually form when an acid reacts with a base?'),
             q('Muối và nước', 'Salt and water'), [
               [q('Chỉ có khí hydrogen', 'Only hydrogen gas'), q('Hydrogen có thể sinh ra khi acid gặp một số kim loại.', 'Hydrogen can form when an acid meets some metals.')],
               [q('Một acid mới và oxygen', 'A new acid and oxygen'), q('Ion H⁺ và OH⁻ kết hợp tạo nước.', 'H⁺ and OH⁻ combine to make water.')]
-            ], q('Phản ứng trung hoà giữa acid và base tạo muối và nước.', 'Neutralisation between an acid and a base produces salt and water.'))
+            ], q('Phản ứng trung hoà giữa acid và base tạo muối và nước.', 'Neutralisation between an acid and a base produces salt and water.')), {
+            figure: {
+              svg: card(
+                label(200, 26, 'Phản ứng hoá học (c8-reactions) → Trung hoà', 'Chemical reaction (c8-reactions) → Neutralisation', GREEN, 14) +
+                rect(16, 48, 108, 60, '#fee2e2') + label(70, 76, 'Acid', 'Acid', RED, 16) + label(70, 98, '(H⁺)', '(H⁺)', RED, 14) +
+                label(144, 84, '+', '+', INK, 22) +
+                rect(164, 48, 108, 60, '#dbeafe') + label(218, 76, 'Base', 'Base', BLUE, 16) + label(218, 98, '(OH⁻)', '(OH⁻)', BLUE, 14) +
+                KL.svg.arrow(280, 78, 314, 78, INK) +
+                rect(322, 48, 64, 60, '#dcfce7') + label(354, 84, '?', '?', GREEN, 24) +
+                label(200, 148, 'Chất phản ứng → Sản phẩm mới (không còn tính acid/base)', 'Reactants → New products (no longer acidic/basic)', INK, 13), 178),
+              alt: q('Sơ đồ nối phản ứng hoá học với phản ứng trung hoà: Acid (H⁺) + Base (OH⁻) tạo sản phẩm mới.', 'Diagram linking chemical reactions to neutralisation: Acid (H⁺) + Base (OH⁻) forms new products.')
+            }
+          })
         ]
       },
       apply: {

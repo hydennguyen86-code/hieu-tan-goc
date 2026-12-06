@@ -481,6 +481,7 @@
         figure: { svg: picMethane, alt: { vi: 'Mô hình quả cầu: một phân tử CH₄ và hai phân tử O₂ biến thành một phân tử CO₂ và hai phân tử H₂O.', en: 'Ball model: one CH₄ molecule and two O₂ molecules become one CO₂ molecule and two H₂O molecules.' } },
         questions: [
           { id: 'a-methane', type: 'mcq', kind: 'connect',
+            figure: { svg: picMethane, alt: { vi: 'Mô hình quả cầu nối cấu tạo phân tử (Hoá 7) với phản ứng cháy methane: CH₄ + 2O₂ → CO₂ + 2H₂O, hai vế đều có 1 C, 4 H, 4 O.', en: 'Ball model linking Grade 7 molecules to methane burning: CH₄ + 2O₂ → CO₂ + 2H₂O, both sides have 1 C, 4 H, 4 O.' } },
             prompt: { vi: 'Hình trên là khí methane (có trong biogas) đang cháy: CH₄ + 2O₂ → CO₂ + 2H₂O. Vế trái có 1 C, 4 H, 4 O. Vế phải có những gì?', en: 'The picture shows methane (found in biogas) burning: CH₄ + 2O₂ → CO₂ + 2H₂O. The left side has 1 C, 4 H, 4 O. What is on the right?' },
             options: [
               { text: { vi: 'Vẫn 1 C, 4 H, 4 O như vế trái', en: 'Still 1 C, 4 H, 4 O, like the left' }, correct: true, feedback: { vi: 'CO₂ có 1 C và 2 O; 2H₂O có 4 H và 2 O. Tổng là 1 C, 4 H, 4 O.', en: 'CO₂ has 1 C and 2 O; 2H₂O has 4 H and 2 O. Total: 1 C, 4 H, 4 O.' } },
