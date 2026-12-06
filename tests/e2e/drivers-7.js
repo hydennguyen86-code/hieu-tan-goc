@@ -1,0 +1,419 @@
+/* [Opus] Explore-step drivers for the grade-7 lessons that the generic random explorer (explore-auto.js) or the older
+ * sonnet drivers (scratchpad/sonnet-e2e/drivers.js) cannot finish. Loaded by tests/e2e/grade89.js after those, so a key
+ * here overrides an older driver for the same lesson.
+ * Each driver D[id] = async (page, vp) plays the widget like a child, with REAL input only (clicks and taps on buttons
+ * and SVG parts, mouse drags, keyboard on sliders, selectOption); it never sets a task checkbox and never calls widget
+ * code. Reading the DOM (positions, text, the widget's pure model) to decide where to click is fine. At the end it waits
+ * until every auto task of the lesson is ticked by the widget itself and throws a clear error otherwise.
+ * Style follows tests/e2e/drivers-89.js. vp is 'desktop' | 'phone'.
+ */
+'use strict';
+
+const EX = '.step-body[data-step="explore"] ';
+const checked = (page, id) => page.locator('[data-task="' + id + '"]').isChecked();
+async function waitTask(page, id, ms) {
+  for (let i = 0; i < (ms || 8000) / 100; i++) { if (await checked(page, id)) return; await page.waitForTimeout(100); }
+  throw new Error('auto task "' + id + '" never ticked');
+}
+/** Wait (up to ~8 s in all) for every listed auto task; one error naming all the missing ones. */
+async function waitAll(page, lesson, ids, ms) {
+  const end = Date.now() + (ms || 8000);
+  let missing = ids;
+  while (Date.now() < end) {
+    missing = [];
+    for (const id of ids) if (!(await checked(page, id))) missing.push(id);
+    if (!missing.length) return;
+    await page.waitForTimeout(100);
+  }
+  throw new Error(lesson + ': auto task(s) never ticked by the widget: ' + missing.join(', '));
+}
+/** Click an element inside the explore step (Playwright scrolls it into view first). */
+const tap = (page, sel) => page.locator(EX + sel).first().click();
+const pick = (page, role, value) => tap(page, '[data-role="' + role + '"] [data-value="' + value + '"]');
+async function taps(page, sel, n) { for (let i = 0; i < n; i++) await tap(page, sel); }
+
+/* ---- SVG pointer helpers (as in drivers-89.js). Geometry (viewBox -> screen) is read from the page; every action is a
+ * real mouse event at that screen point. The point must be the topmost element there, else it is reported. ---- */
+/** Scroll an explore-step SVG to the middle of the screen (as a child would) and return it. */
+async function svgOf(page, sel) {
+  const loc = page.locator(EX + sel).first();
+  await loc.waitFor({ state: 'visible' });
+  await loc.evaluate((s) => s.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(50);
+  return loc;
+}
+/** Screen point of viewBox point (x, y) of svg; throws if something else covers it or it is off-screen. */
+async function svgXY(svg, x, y, what) {
+  const r = await svg.evaluate((s, p) => {
+    const m = s.getScreenCTM(), sx = m.a * p.x + m.c * p.y + m.e, sy = m.b * p.x + m.d * p.y + m.f;
+    const top = document.elementFromPoint(sx, sy);
+    return { x: sx, y: sy, inside: !!top && (top === s || s.contains(top)), vw: innerWidth, vh: innerHeight };
+  }, { x, y });
+  if (r.x < 0 || r.y < 0 || r.x > r.vw || r.y > r.vh) throw new Error((what || 'point') + ' is off-screen at ' + Math.round(r.x) + ',' + Math.round(r.y));
+  if (!r.inside) throw new Error((what || 'point') + ' is covered by another element at ' + Math.round(r.x) + ',' + Math.round(r.y));
+  return r;
+}
+async function svgTap(page, svg, x, y, what) { const p = await svgXY(svg, x, y, what); await page.mouse.click(p.x, p.y); }
+async function svgDrag(page, svg, from, to, what) {
+  const a = await svgXY(svg, from.x, from.y, what), b = await svgXY(svg, to.x, to.y, what + ' target');
+  await page.mouse.move(a.x, a.y); await page.mouse.down();
+  await page.mouse.move(b.x, b.y, { steps: 12 }); await page.mouse.up();
+}
+/** Range input: tap its thumb, then arrow keys until it shows `target` (each key press is a real input event). */
+async function slideTo(page, range, target) {
+  if (typeof range === 'string') range = page.locator(EX + range).first();
+  await range.scrollIntoViewIfNeeded();
+  const f = await range.evaluate((r) => (r.value - r.min) / (r.max - r.min));
+  const box = await range.boundingBox();
+  await page.mouse.click(box.x + 8 + f * (box.width - 16), box.y + box.height / 2);
+  for (let k = 0; k < 400; k++) {
+    const v = +(await range.inputValue());
+    if (Math.abs(v - target) < 1e-9) return;
+    await range.press(v < target ? 'ArrowRight' : 'ArrowLeft');
+  }
+  throw new Error('slider never reached ' + target);
+}
+
+/** Sorting game with an "n/total" score: for each card try the answer buttons until the score goes up, then "next". */
+async function sortScore(page, answers, lesson) {
+  const score = async () => { const m = /(\d+)\s*\/\s*(\d+)/.exec(await page.locator(EX + '[data-role="score"]').first().innerText()); return { n: +m[1], total: +m[2] }; };
+  let { n, total } = await score();
+  for (let guard = 0; n < total && guard < total * 3; guard++) {
+    for (const a of answers) {
+      await tap(page, '[data-role="' + a + '"]');
+      const now = (await score()).n;
+      if (now > n) { n = now; break; }
+    }
+    if (n < total) await tap(page, '[data-role="next"]');
+  }
+  if (n < total) throw new Error(lesson + ': sorting stuck at ' + n + '/' + total);
+}
+
+const D = {};
+
+/* Probability: bag -> "Draw once" x3 then "Draw 20" x5 (100 draws, bag kept at 3 red / 2 blue); spinner -> 6 parts,
+ * "Spin 20" x2; kinds of event -> try each kind until the score goes up, "Next event", until 5 are right. */
+D['m7-probability'] = async function (page) {
+  await pick(page, 'view', 'bag');
+  await taps(page, '[data-role="draw1"]', 3);
+  await taps(page, '[data-role="draw20"]', 5);
+  await waitTask(page, 'one'); await waitTask(page, 'many');
+  await pick(page, 'view', 'spinner'); await pick(page, 'parts', '6');
+  await taps(page, '[data-role="spin20"]', 2);
+  await waitTask(page, 'spin');
+  await pick(page, 'view', 'classify');
+  const right = async () => +(/(\d+)/.exec(await page.locator(EX + '[data-role="score"]').innerText()) || [0, 0])[1];
+  for (let guard = 0; guard < 30 && await right() < 5; guard++) {
+    const before = await right();
+    for (const k of ['certain', 'impossible', 'random']) {
+      if (await page.locator(EX + '[data-role="kinds"] button[aria-pressed="true"]').count()) break;   // one pick per event
+      await pick(page, 'kinds', k);
+      if (await right() > before) break;
+    }
+    await tap(page, '[data-role="next-event"]');
+  }
+  await waitAll(page, 'm7-probability', ['one', 'many', 'spin', 'classify']);
+};
+
+/* Methods of science. One factor: Test light, set group B light to the other value (fair), then also change water
+ * (two rows changed). Measure 3 times: time the cart three times. Light gates: 12 s estimate, run on the 9.999 s scale
+ * (over the limit), switch to the 99.99 s scale and run again. */
+D['p7-methods'] = async function (page) {
+  await pick(page, 'mode', 'plan'); await pick(page, 'tested', 'light');
+  await pick(page, 'set-light', '1'); await waitTask(page, 'one-factor');
+  await pick(page, 'set-water', '1'); await waitTask(page, 'two-changed');
+  await pick(page, 'mode', 'measure');
+  await taps(page, '[data-role="trial"] [data-value="next"]', 3); await waitTask(page, 'three-trials');
+  await pick(page, 'mode', 'timer'); await pick(page, 'estimate', 'slow');
+  await pick(page, 'range', 'fine'); await pick(page, 'run', 'run');
+  await pick(page, 'range', 'wide'); await pick(page, 'run', 'run');
+  await waitAll(page, 'p7-methods', ['one-factor', 'two-changed', 'three-trials', 'pick-range']);
+};
+
+/* Medians and bisectors: drag corner A across the picture (median ratios read 2/3), switch to bisectors (I equally far
+ * from the sides), "Compare G and I" on the scalene triangle, then "Make it equilateral" (G = I). */
+D['m7-triangle-medians-bisectors'] = async function (page) {
+  await tap(page, '[data-role="mode-median"]');
+  const svg = await svgOf(page, 'svg:has([data-role="drag-a"])');
+  const a = await page.locator(EX + '[data-role="drag-a"]').evaluate((c) => ({ x: +c.getAttribute('cx'), y: +c.getAttribute('cy') }));
+  await svgDrag(page, svg, a, { x: a.x + 60, y: a.y + 20 }, 'corner A');
+  await waitTask(page, 'medians');
+  await tap(page, '[data-role="mode-bisector"]'); await waitTask(page, 'bisector-eq');
+  await tap(page, '[data-role="compare"]'); await waitTask(page, 'compare');
+  await tap(page, '[data-role="preset-equilateral"]');
+  await waitAll(page, 'm7-triangle-medians-bisectors', ['medians', 'bisector-eq', 'compare', 'equal-side']);
+};
+
+/* Water transport: sunny + well watered (stomata open), dry windy air (most vapour), night, dry soil; then "Follow one
+ * drop" through all 7 stages. */
+D['b7-plant-transport'] = async function (page) {
+  await pick(page, 'light', '2'); await pick(page, 'soil', '2'); await waitTask(page, 'sun-open');
+  await pick(page, 'air', 'dry'); await pick(page, 'wind', 'true'); await waitTask(page, 'most');
+  await pick(page, 'light', '0'); await waitTask(page, 'dark-close');
+  await pick(page, 'soil', '0'); await waitTask(page, 'dry-wilt');
+  await taps(page, '[data-role="next-stage"]', 7);
+  await waitAll(page, 'b7-plant-transport', ['sun-open', 'dark-close', 'dry-wilt', 'most', 'path']);
+};
+
+/* ---- physics ---- */
+/* Echo lab: clap at 3 m (near); real sound on and clap at 3 m; distance slider 3 -> 15 -> 30 m crosses all three bands
+ * (threshold) and doubles the distance (double); clap at 30 m with sound (listen); curtain at 30 m (surface). */
+D['p7-sound-reflection'] = async function (page) {
+  await tap(page, '[data-role="clap"]'); await waitTask(page, 'near');
+  await tap(page, '[data-role="sound"]'); await tap(page, '[data-role="clap"]');
+  await slideTo(page, '[data-role="distance"]', 15);
+  await slideTo(page, '[data-role="distance"]', 30);
+  await waitTask(page, 'threshold'); await waitTask(page, 'double');
+  await tap(page, '[data-role="clap"]');
+  await pick(page, 'surface', 'curtain');
+  await waitAll(page, 'p7-sound-reflection', ['near', 'threshold', 'double', 'surface', 'listen']);
+};
+
+/* Shadow lab, part by part: hole of card 2 moved 20 off and back (straight); the three beam types (beams); source
+ * width 0 -> 40 (compare-source); screen near then far with the wide source (compare-screen); lamp on, shield in (energy). */
+D['p7-light-shadow'] = async function (page) {
+  await slideTo(page, '[data-role="hole-offset"]', 20); await slideTo(page, '[data-role="hole-offset"]', 0);
+  await waitTask(page, 'straight');
+  await tap(page, '[data-role="lab-part"][data-value="beam"]');
+  for (const b of ['parallel', 'convergent', 'divergent']) await tap(page, '[data-role="beam-type"][data-value="' + b + '"]');
+  await waitTask(page, 'beams');
+  await tap(page, '[data-role="lab-part"][data-value="shadow"]');
+  await slideTo(page, '[data-role="source-width"]', 40); await waitTask(page, 'compare-source');
+  await slideTo(page, '[data-role="screen-gap"]', 80); await slideTo(page, '[data-role="screen-gap"]', 280);
+  await waitTask(page, 'compare-screen');
+  await tap(page, '[data-role="lab-part"][data-value="energy"]');
+  await tap(page, '[data-role="lamp"][data-value="on"]'); await tap(page, '[data-role="shield"][data-value="in"]');
+  await waitAll(page, 'p7-light-shadow', ['straight', 'beams', 'compare-source', 'compare-screen', 'energy']);
+};
+
+/* Magnet lab: gap slider far -> near (distance), flip the right magnet at that gap (poles); compass mode: the four
+ * place buttons with an arrow left at each, one more arrow (probe); Earth's field on at the far corner (far);
+ * filings mode: tap the card twice, show the field lines (filings). */
+D['p7-magnet'] = async function (page) {
+  await tap(page, '[data-role="mode"][data-value="force"]');
+  await slideTo(page, '[data-role="gap"]', 170); await slideTo(page, '[data-role="gap"]', 50);
+  await waitTask(page, 'distance');
+  await tap(page, '[data-role="flip-pole"]'); await waitTask(page, 'poles');
+  await tap(page, '[data-role="mode"][data-value="compass"]');
+  for (const p of ['east', 'above', 'west', 'far']) { await tap(page, '[data-role="probe"][data-value="' + p + '"]'); await tap(page, '[data-role="mark"]'); }
+  await tap(page, '[data-role="probe"][data-value="east"]'); await tap(page, '[data-role="mark"]');
+  await waitTask(page, 'probe');
+  await tap(page, '[data-role="earth"]'); await tap(page, '[data-role="probe"][data-value="far"]');
+  await waitTask(page, 'far');
+  await tap(page, '[data-role="mode"][data-value="filings"]');
+  await taps(page, '[data-role="tap"]', 2); await tap(page, '[data-role="lines"]');
+  await waitAll(page, 'p7-magnet', ['poles', 'distance', 'probe', 'far', 'filings']);
+};
+
+/* Mirror lab: drag the laser handle on the picture, then the angle slider to 10°, 40°, 80° (equal, graze); part 2 on
+ * the smooth then the bumpy surface (rough); part 3 object slider 0.8 m -> 2.2 m (image), then the screen (screen). */
+D['p7-reflection'] = async function (page) {
+  await pick(page, 'mode', 'ray');
+  const svg = await svgOf(page, '[data-widget="p7-reflection/mirror-lab"] svg');
+  const c = await page.locator(EX + '[data-widget="p7-reflection/mirror-lab"] svg circle[r="26"]').first().evaluate((e) => ({ x: +e.getAttribute('cx'), y: +e.getAttribute('cy') }));
+  await svgDrag(page, svg, c, { x: c.x - 30, y: c.y + 20 }, 'laser');
+  for (const a of [10, 40, 80]) await slideTo(page, '[data-role="angle"]', a);
+  await waitTask(page, 'equal'); await waitTask(page, 'graze');
+  await pick(page, 'mode', 'rough');
+  await pick(page, 'surface', 'smooth'); await pick(page, 'surface', 'rough');
+  await waitTask(page, 'rough');
+  await pick(page, 'mode', 'image');
+  await slideTo(page, '[data-role="dist"]', 0.8); await slideTo(page, '[data-role="dist"]', 2.2);
+  await waitTask(page, 'image');
+  await tap(page, '[data-role="screen"]');
+  await waitAll(page, 'p7-reflection', ['equal', 'graze', 'rough', 'image', 'screen']);
+};
+
+/* Electromagnet bench: straight wire, switch closed then open (oersted); coil with soft iron, switch closed, turns slider
+ * up two notches with the keyboard (turns); cells to the top (cells); wood core then iron again (core); reverse the
+ * battery, then open the switch with clips held (current). */
+D['p7-electromagnet'] = async function (page) {
+  await pick(page, 'shape', 'wire');
+  await taps(page, '[data-role="switch"]', 2); await waitTask(page, 'oersted');
+  await pick(page, 'shape', 'coil'); await pick(page, 'core', 'iron');
+  await tap(page, '[data-role="switch"]');
+  const turns = page.locator(EX + 'input[data-role="turns"]');
+  await turns.scrollIntoViewIfNeeded();
+  for (let k = 0; k < 2; k++) await turns.press('ArrowRight');
+  await waitTask(page, 'turns');
+  const cells = page.locator(EX + 'input[data-role="cells"]');
+  await cells.press('End'); await waitTask(page, 'cells');
+  await pick(page, 'core', 'wood'); await pick(page, 'core', 'iron'); await waitTask(page, 'core');
+  await tap(page, '[data-role="flip"]'); await tap(page, '[data-role="switch"]');
+  await waitAll(page, 'p7-electromagnet', ['oersted', 'turns', 'cells', 'core', 'current']);
+};
+
+/* ---- maths ---- */
+/* Number line: slide A through −11/6 … −3/2 (a negative point between −2 and −1), past B to 2 (A > B), mirror at 2,
+ * slide A back to −3/2 (mirror on a negative A); walk −2 + 5, then 1/2 + 1/3. Sliders are moved with arrow keys. */
+D['m7-rational'] = async function (page) {
+  await slideTo(page, '[data-role="slider-a"]', -9);
+  await waitTask(page, 'place');
+  await slideTo(page, '[data-role="slider-a"]', 12);
+  await waitTask(page, 'compare');
+  await tap(page, '[data-role="mirror"]');
+  await slideTo(page, '[data-role="slider-a"]', -9);
+  await waitTask(page, 'mirror');
+  await tap(page, '[data-role="mirror"]');
+  const walk = async (a, b) => {
+    await slideTo(page, '[data-role="slider-a"]', a); await slideTo(page, '[data-role="slider-b"]', b);
+    await tap(page, '[data-role="walk"]');
+    await page.locator(EX + '[data-role="val-sum"]').waitFor({ timeout: 5000 });   // the walking dot landed
+  };
+  await walk(-12, 30); await walk(3, 2);
+  await waitAll(page, 'm7-rational', ['place', 'compare', 'mirror', 'walk']);
+};
+
+/* Tile bench: 2 x + 3 x² collected; x³ with its red twin + x² collected (degree 2); x² + x + 1 sorted descending;
+ * x² − x − 2 tried at x = −1 and x = 2. */
+D['m7-polynomial'] = async function (page) {
+  const add = (kind, n) => taps(page, '[data-role="add"][data-kind="' + kind + '"]', n || 1);
+  const sign = (s) => pick(page, 'sign', s);
+  const clear = () => tap(page, '[data-role="clear"]');
+  await sign(1); await add('x', 2); await add('x2', 3); await tap(page, '[data-role="collapse"]');
+  await waitTask(page, 'not-like');
+  await clear(); await add('x3'); await sign(-1); await add('x3'); await sign(1); await add('x2'); await tap(page, '[data-role="collapse"]');
+  await waitTask(page, 'degree');
+  await clear(); await add('x2'); await add('x'); await add('one'); await tap(page, '[data-role="sort-desc"]');
+  await waitTask(page, 'sort');
+  await clear(); await add('x2'); await sign(-1); await add('x'); await add('one', 2); await sign(1);
+  await pick(page, 'xval', '-1'); await pick(page, 'xval', '2');
+  await waitAll(page, 'm7-polynomial', ['not-like', 'degree', 'sort', 'root']);
+};
+
+/* Add/subtract A − B (flip row), P + Q (degree drops to 1); Multiply (x + 2)(x − 3): open all 4 cells;
+ * Check panel: the correct product at x = 1 and x = 2. */
+D['m7-polynomial-operations'] = async function (page) {
+  await pick(page, 'mode', 'addsub');
+  await pick(page, 'polyA', 'A'); await pick(page, 'polyB', 'B'); await pick(page, 'op', 'sub');
+  await waitTask(page, 'flip');
+  await pick(page, 'polyA', 'P'); await pick(page, 'polyB', 'Q'); await pick(page, 'op', 'add');
+  await waitTask(page, 'drop');
+  await pick(page, 'mode', 'mul'); await pick(page, 'factorP', 'M'); await pick(page, 'factorQ', 'N');
+  const keys = await page.locator(EX + '[data-role="cell"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-key')));
+  for (const k of keys) await tap(page, '[data-role="cell"][data-key="' + k + '"]');
+  await waitTask(page, 'cells');
+  await pick(page, 'mode', 'check'); await pick(page, 'candidate', 'ok');
+  await tap(page, '[data-role="quick"][data-x="1"]'); await tap(page, '[data-role="quick"][data-x="2"]');
+  await waitAll(page, 'm7-polynomial-operations', ['flip', 'drop', 'cells', 'match']);
+};
+
+/* Powers: base −2 with exponent 2 (even, +), "Compare brackets" there, exponent up to 3 (odd, −), base −2/3 at 3. */
+D['m7-powers'] = async function (page) {
+  const base = (i) => pick(page, 'bases', String(i));
+  const exp = async (k) => {
+    for (let g = 0; g < 8; g++) {
+      const cur = +(/(\d+)/.exec(await page.locator(EX + '[data-role="ro-exp"]').innerText()) || [])[1];
+      if (cur === k) return;
+      await tap(page, cur < k ? '[data-role="exp-up"]' : '[data-role="exp-down"]');
+    }
+    throw new Error('exponent never reached ' + k);
+  };
+  await base(3); await exp(2);                 // (−2)²
+  await waitTask(page, 'even-sign');
+  await tap(page, '[data-role="paren"]');
+  await waitTask(page, 'brackets');
+  await tap(page, '[data-role="paren"]');
+  await exp(3); await waitTask(page, 'odd-sign');
+  await base(0); await waitTask(page, 'expand');   // (−2/3)³
+  await waitAll(page, 'm7-powers', ['expand', 'even-sign', 'odd-sign', 'brackets']);
+};
+
+/* Real-number lab: a terminating division stepped to its last digit, a repeating one stepped until the period is
+ * underlined; root clamp at 20 tightened once; a rounding case whose next digit is 5 (found from the pure model). */
+D['m7-real'] = async function (page) {
+  const m = await page.evaluate(() => {
+    const md = KL.widgets['m7-real/lab'] ? KL.widgets['m7-real/lab'].model : Object.keys(KL.widgets).filter((k) => /^m7-real\//.test(k)).map((k) => KL.widgets[k].model)[0];
+    const term = md.DIVISIONS.find((d) => md.isTerminating(d.p, d.q));
+    const cyc = md.DIVISIONS.find((d) => !md.isTerminating(d.p, d.q));
+    const places = ['hundreds', 'ones', 'tenths', 'hundredths', 'thousandths'];
+    let five = null;
+    md.VALUES.forEach((v) => places.forEach((p) => { if (!five && md.roundInfo(v.value, p).digitAfter === 5) five = { v: v.id, p }; }));
+    return { term: term.id, cyc: cyc.id, five };
+  });
+  const stepUntil = async (task) => { for (let k = 0; k < 12 && !(await checked(page, task)); k++) await tap(page, '[data-role="step"]'); };
+  await pick(page, 'mode', 'divide');
+  await pick(page, 'frac', m.term); await stepUntil('chia-dung');
+  await pick(page, 'frac', m.cyc); await stepUntil('chu-ki');
+  await pick(page, 'mode', 'sqrt'); await pick(page, 'n', '20'); await tap(page, '[data-role="tighten"]');
+  await pick(page, 'mode', 'round'); await pick(page, 'val', m.five.v); await pick(page, 'place', m.five.p);
+  await waitAll(page, 'm7-real', ['chia-dung', 'chu-ki', 'chen-giua', 'nam-len']);
+};
+
+/* ---- biology ---- */
+/* Leaf factory: light Strong (CO2 is short, so the rate stays: saturate), Dark, back to Medium; water Short; temperature
+ * −5 °C four times (30 -> 10 °C); starch test with all three steps "Yes", then the iodine test. */
+D['b7-photosynthesis'] = async function (page) {
+  await pick(page, 'light', '3'); await waitTask(page, 'saturate');
+  await pick(page, 'light', '0'); await waitTask(page, 'dark');
+  await pick(page, 'light', '2');
+  await pick(page, 'water', '0'); await waitTask(page, 'dry');
+  await pick(page, 'water', '2');
+  await taps(page, '[data-role="temp-down"]', 4); await waitTask(page, 'temp');
+  await pick(page, 'view', 'iodine');
+  for (const s of ['dark', 'cover', 'sun']) await pick(page, s, 'true');
+  await tap(page, '[data-role="test"]');
+  await waitAll(page, 'b7-photosynthesis', ['dark', 'saturate', 'dry', 'temp', 'iodine']);
+};
+
+/* Stimulus box: light on the left, water on the right, stake on the left, five days pass; then sort all 8 cards. */
+D['b7-responses'] = async function (page) {
+  await pick(page, 'mode', 'grow');
+  await pick(page, 'light', 'left'); await pick(page, 'water', 'right'); await pick(page, 'support', 'left');
+  await taps(page, '[data-role="day-next"]', 5);
+  await waitAll(page, 'b7-responses', ['light', 'water', 'support']);
+  await pick(page, 'mode', 'sort');
+  await sortScore(page, ['innate', 'learned'], 'b7-responses');
+  await waitAll(page, 'b7-responses', ['light', 'water', 'support', 'sort']);
+};
+
+/* Nursery: all three just right, 4 weeks (4 -> 28 cm: ribbon, flowers), then too hot for one more week (limit);
+ * life cycles: tap the butterfly's stages in order, then the frog's (order read from the widget's pure model). */
+D['b7-growth'] = async function (page) {
+  await pick(page, 'mode', 'grow');
+  await taps(page, '[data-role="week-next"]', 4);
+  await waitTask(page, 'ribbon'); await waitTask(page, 'flower');
+  await pick(page, 'temp', 'high'); await tap(page, '[data-role="week-next"]'); await waitTask(page, 'limit');
+  await pick(page, 'mode', 'order');
+  for (const animal of ['butterfly', 'frog']) {
+    await pick(page, 'animal', animal);
+    const ids = await page.evaluate((a) => KL.widgets['b7-growth/nursery'].model.lifeCycle(a).map((s) => s.id), animal);
+    for (const id of ids) await tap(page, '[data-role="pick"][data-value="' + id + '"]');
+  }
+  await waitAll(page, 'b7-growth', ['ribbon', 'flower', 'limit', 'cycle', 'cycle2']);
+};
+
+/* Propagate: chrysanthemum by cutting, rose by grafting, pomelo by layering (same + 3 suited plants), then sowing seeds
+ * (mixed); flower game: answer the 9 jobs in the order the widget asks them, pressing "Next job" after each. */
+D['b7-reproduction'] = async function (page) {
+  await pick(page, 'mode', 'grow');
+  for (const [p, m] of [['cuc', 'cutting'], ['hong', 'grafting'], ['buoi', 'layering'], ['buoi', 'seed']]) {
+    await pick(page, 'plant', p); await pick(page, 'method', m); await tap(page, '[data-role="go"]');
+  }
+  await waitAll(page, 'b7-reproduction', ['same', 'mixed', 'suit']);
+  await pick(page, 'mode', 'flower');
+  const order = await page.evaluate(() => KL.widgets['b7-reproduction/propagate'].model.FLOWER_ORDER.slice());
+  for (const part of order) { await tap(page, '[data-part="' + part + '"]'); await tap(page, '[data-role="next"]'); }
+  await waitAll(page, 'b7-reproduction', ['same', 'mixed', 'suit', 'flower']);
+};
+
+/* Bell jar: sprouting seeds wait 1 h, lamp off and wait, boiled seeds wait; store: cabbage at −18 °C (frozen), then the
+ * temperature and air with the best keeping score (read from the pure model; buttons pressed for real). */
+D['b7-respiration'] = async function (page) {
+  await pick(page, 'view', 'jar');
+  await pick(page, 'contents', 'sprouting'); await tap(page, '[data-role="wait"]'); await waitTask(page, 'sprout');
+  await pick(page, 'light', 'off'); await tap(page, '[data-role="wait"]'); await waitTask(page, 'dark');
+  await pick(page, 'contents', 'boiled'); await tap(page, '[data-role="wait"]'); await waitTask(page, 'control');
+  await pick(page, 'view', 'store');
+  await pick(page, 'product', 'cabbage');
+  await pick(page, 'temp', '-18'); await waitTask(page, 'freeze');
+  const best = await page.evaluate(() => {
+    const m = KL.widgets['b7-respiration/resp-lab'].model; let top = null;
+    m.TEMPS.forEach((t) => ['air', 'co2'].forEach((a) => { const s = m.keepScore('cabbage', { temp: t, water: 'dry', co2: a === 'co2' ? 'high' : 'normal' }); if (!top || s > top.s) top = { t, a, s }; }));
+    return top;
+  });
+  await pick(page, 'temp', String(best.t)); await pick(page, 'air', best.a);
+  await waitAll(page, 'b7-respiration', ['sprout', 'control', 'dark', 'freeze', 'best']);
+};
+
+module.exports = D;
