@@ -16,7 +16,10 @@ const assert = require('assert');
 const path = require('path');
 const L = require('./lib');
 
-const LESSONS = [{ id: 'm1-numbers-10', course: 'toan1' }, { id: 's1-senses', course: 'tnxh1' }];
+// In unlock order: m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole (Toán 1, đợt 2).
+const ALL = [{ id: 'm1-numbers-10', course: 'toan1' }, { id: 's1-senses', course: 'tnxh1' },
+  { id: 'm1-compare', course: 'toan1' }, { id: 'm1-part-whole', course: 'toan1' }, { id: 'm1-add-sub-10', course: 'toan1' }];
+const LESSONS = process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL;
 const MODES = (process.env.MODES || 'sound,muted,novoice,noengine,error,hang').split(',');
 const VIEW = { phone: { width: 390, height: 844 }, ipad: { width: 820, height: 1180 }, desktop: { width: 1280, height: 800 } };
 
@@ -118,6 +121,46 @@ async function explore(page, id) {
     await tap(page, '[data-role="view-frame"]');
     for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-plus"]')) await tap(page, '[data-role="frame-plus"]');
     for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-minus"]')) await tap(page, '[data-role="frame-minus"]');
+  } else if (id === 'm1-compare') {
+    await listen(page);   // a child who listens to the task list before touching the widget
+    for (let i = 0; i < 12 && await page.isEnabled('[data-role="pair"]'); i++) await tap(page, '[data-role="pair"]');
+    assert.equal(await page.getAttribute('[data-role="mc-board"]', 'data-paired'), '4', '5 cups and 4 spoons make 4 pairs');
+    await tap(page, '[data-role="spread"]');   // packed in: the pairs stay
+    await tap(page, '[data-role="mc-signs"] [data-sign="<"]');   // a wrong sign is not accepted
+    assert.match(await page.textContent('[data-role="mc-sum"]'), /\?/);
+    await tap(page, '[data-role="mc-signs"] [data-sign=">"]');
+    assert.match(await page.textContent('[data-role="mc-sum"]'), /5\s*>\s*4/);
+    await tap(page, '[data-role="new-set"]');   // 6 and 6
+    for (let i = 0; i < 12 && await page.isEnabled('[data-role="pair"]'); i++) await tap(page, '[data-role="pair"]');
+    await tap(page, '[data-role="mc-signs"] [data-sign="="]');
+  } else if (id === 'm1-part-whole') {
+    await listen(page);   // a child who listens to the task list before touching the widget
+    assert.equal(await page.getAttribute('[data-role="pw-board"]', 'data-split'), '7-0');
+    await tap(page, '[data-role="pw-board"] .pw-left');   // tapping a red bead moves one across
+    assert.equal(await page.getAttribute('[data-role="pw-board"]', 'data-split'), '6-1');
+    for (let i = 0; i < 8 && await page.isEnabled('[data-role="to-right"]'); i++) await tap(page, '[data-role="to-right"]');
+    assert.equal(await page.locator('[data-role="pw-found"] [data-found]').count(), 8, 'all 8 ways to split 7 are listed');
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="n-plus"]');
+    await tap(page, '[data-role="to-right"]');
+    assert.equal(await page.getAttribute('[data-role="pw-board"]', 'data-split'), '9-1');
+  } else if (id === 'm1-add-sub-10') {
+    await listen(page);   // a child who listens to the task list before touching the widget
+    await tap(page, '[data-role="go"]');
+    assert.equal(await page.getAttribute('[data-role="nl-board"]', 'data-expr'), '4 + 3 = 7');
+    assert.equal(await page.locator('[data-role="nl-board"] .nl-hop').count(), 3, 'three hops');
+    await tap(page, '[data-role="op-sub"]');
+    await tap(page, '[data-role="go"]');
+    assert.equal(await page.getAttribute('[data-role="nl-board"]', 'data-expr'), '4 − 3 = 1');
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="b-plus"]');
+    await tap(page, '[data-role="go"]');   // 4 − 6: not enough to take away
+    assert.equal(await page.locator('[data-role="nl-board"] .nl-missing').count(), 2, '2 missing dots are shown');
+    for (let i = 0; i < 6; i++) await tap(page, '[data-role="b-minus"]');
+    await tap(page, '[data-role="go"]');
+    await tap(page, '[data-role="view-frame"]');
+    await tap(page, '[data-role="op-add"]');
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="b-plus"]');
+    await tap(page, '[data-role="go"]');
+    assert.equal(await page.locator('[data-role="nl-board"] .nl-new').count(), 2, 'ten frame: 2 red dots added');
   } else {
     await tap(page, '[data-role="view-room"]');
     await tap(page, '[data-role="light"]');
@@ -192,7 +235,10 @@ async function runEarly(page, id, mode, shots) {
       if (b.type === 'chain') must.push(b.items[b.items.length - 1].text.vi);
       if (b.type === 'callout') must.push(b.text.vi);
     });
-    must.forEach((t) => assert.ok(heard.indexOf(t.replace(/\*\*/g, '').slice(0, 14)) >= 0, id + ': "' + t + '" was not heard to the end'));
+    for (const t of must) {   // compare with the words the voice says ("3 > 5" is read "3 lớn hơn 5")
+      const spokenForm = await page.evaluate((x) => KL.speak.textFor({ vi: x, en: x }, 'vi'), t);
+      assert.ok(heard.indexOf(spokenForm.slice(0, 14)) >= 0, id + ': "' + t + '" was not heard to the end');
+    }
   }
   await L.next(page);
   await L.waitStep(page, 'summary');
@@ -266,8 +312,8 @@ async function main() {
           assert.deepEqual(bad, [], 'spoken text has no symbols');
         }
         await page.reload(); await page.waitForSelector('html[data-ready="1"]');
-        const after = await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('kl.v1')); const p = Object.values(s.profiles).find((q) => q.name === 'Bin'); return ['m1-numbers-10', 's1-senses'].map((x) => p.lessons[x] && p.lessons[x].passed); });
-        assert.deepEqual(after, [true, true], 'progress survives a reload');
+        const after = await page.evaluate((ids) => { const s = JSON.parse(localStorage.getItem('kl.v1')); const p = Object.values(s.profiles).find((q) => q.name === 'Bin'); return ids.map((x) => p.lessons[x] && p.lessons[x].passed); }, LESSONS.map((l) => l.id));
+        assert.deepEqual(after, LESSONS.map(() => true), 'progress survives a reload');
         if (errors.length) throw new Error(errors.join('\n'));
         results.push(mode + '/' + view + ': ok');
       } catch (e) {
