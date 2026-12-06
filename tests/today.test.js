@@ -146,11 +146,20 @@ test('a fix in a drill schedules ANOTHER question of the same skill 3 days later
   assert.equal(row.open, 0); assert.equal(row.wrong, 1); assert.equal(row.followup.result.first, true);
 });
 
-test('no variant when the bank has no other question of that skill (p-perp is alone)', () => {
+test('no variant when the bank has no other question of that skill', () => {
   const { KL, T, p7 } = setup();
   wrong(KL, p7, 'm7-triangle-sides', 'p-perp');
   KL.guard.markFixed(p7, 'm7-triangle-sides', 'p-perp');
-  assert.equal(T.noteFixed(p7, 'm7-triangle-sides', 'p-perp'), null);
+  // tri-perp now has other questions (06/12): the re-check uses one of them, never p-perp itself.
+  const f = T.noteFixed(p7, 'm7-triangle-sides', 'p-perp');
+  assert.ok(f && f.q !== 'p-perp' && T.skill('tri-perp').qs.includes(f.q), JSON.stringify(f));
+  // A skill whose other questions are missing from the bank books nothing.
+  const real = KL.guard.findQuestion;
+  KL.guard.findQuestion = (lesson, q) => (lesson === 'm7-triangle-sides' && q !== 'p-perp' ? null : real(lesson, q));
+  try {
+    p7.today.followups = [];
+    assert.equal(T.noteFixed(p7, 'm7-triangle-sides', 'p-perp'), null);
+  } finally { KL.guard.findQuestion = real; }
   assert.equal(T.noteFixed(p7, 'b7-photosynthesis', 'x'), null, 'outside the math courses');
 });
 

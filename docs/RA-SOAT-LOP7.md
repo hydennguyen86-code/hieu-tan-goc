@@ -53,7 +53,7 @@ A. câu hỏi sinh theo tham số · B. yêu cầu cần đạt (Chương trình
 - 42 kỹ năng Toán 7 chưa có câu trong đề thi thử. Đề thi thử hiện chỉ theo học kỳ 2.
 
 **Sinh 7**
-- K7-VS-1 (vai trò trao đổi chất) chưa có kỹ năng; câu thi `k7-metab` để trống có chủ ý. PR #54 (bài trao đổi chất) gộp sau thì gắn vào mã này.
+- K7-VS-1 (vai trò trao đổi chất): hai kỹ năng của Bài 21 (`b7-mt-exchange`, `b7-mt-energy`, PR #54); câu thi `k7-metab` gắn vào `b7-mt-exchange`.
 - Văn bản chỉ có 8 ô, nên 6 kỹ năng quang hợp và hô hấp dùng chung K7-VS-2.
 - Sinh 7 chưa có câu sinh. Hiếm khi cần, trừ tính toán đơn giản về hô hấp hay quang hợp.
 

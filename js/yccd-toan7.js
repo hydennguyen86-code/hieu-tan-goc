@@ -122,7 +122,7 @@
     'poly-collect': 'T7-DS-2', 'poly-root': 'T7-DS-2', 'poly-value': 'T7-DS-2',
     'pop-addsub': 'T7-DS-2', 'pop-mul': 'T7-DS-2', 'pop-check': 'T7-DS-2',
     'pdiv-mono': 'T7-DS-2', 'pdiv-long': 'T7-DS-2',   // PR #51 (chia đa thức một biến), chưa có ở nhánh này
-    'prism-faces': 'T7-HK-2', 'prism-volume': 'T7-HK-2',   // bài m7-prisms: lăng trụ đứng (hình hộp là lăng trụ đứng tứ giác)
+    'prism-faces': 'T7-HK-2', 'prism-lateral': 'T7-HK-2', 'prism-volume': 'T7-HK-2',   // bài m7-prisms: lăng trụ đứng (hình hộp là lăng trụ đứng tứ giác)
     'ang-pair': 'T7-HH-1', 'ang-bisect': 'T7-HH-1',
     'par-test': 'T7-HH-2', 'par-pairs': 'T7-HH-2',
     'ang-proof': 'T7-HH-3',

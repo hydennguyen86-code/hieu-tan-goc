@@ -107,5 +107,5 @@ test('monthly KHTN 7 wrong answers route to the magnetism skill without assignin
   assert.equal(T.examSkills(exam, result).skills[0].skill, 'p7-magnet-poles');
   // biology questions of the same exam go to Sinh 7 skills (js/skill-map-sinh7.js), never to a physics skill
   Object.keys(T.evidence(p)).forEach((sid) => { const s = T.skill(sid); assert.ok(s.course === 'vatly7' ? s.lesson.startsWith('p7-') : s.course === 'sinhhoc7' && s.lesson.startsWith('b7-'), sid); });
-  assert.ok(T.examSkills(exam, result).untagged.some((x) => x.key === 'k7-metab'));
+  assert.ok(T.examSkills(exam, result).skills.some((x) => x.skill === 'b7-mt-exchange'), 'k7-metab goes to the Bài 21 skill');
 });
