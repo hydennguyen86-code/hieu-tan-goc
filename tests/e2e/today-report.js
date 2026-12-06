@@ -88,7 +88,7 @@ async function makeOld(page, lesson, q) {
     id: el.getAttribute('data-path-report'), course: el.getAttribute('data-course'),
     repeating: Array.from(el.querySelectorAll('[data-report="repeating"] [data-skill]')).map((x) => x.getAttribute('data-skill')),
     unknown: !!el.querySelector('[data-report="unknown"]'), next: el.querySelector('[data-report="next"]').getAttribute('data-kind') })));
-  const by = Object.fromEntries(rep.map((r) => [r.id, r]));
+  const by = Object.fromEntries(rep.filter((r) => r.course.startsWith('toan')).map((r) => [r.id, r]));
   check(by[n3] && by[n3].course === 'toan3' && by[n3].repeating.includes('o5-add'), '3. new grade-3 report: ' + JSON.stringify(by[n3]));
   check(by[o3] && by[o3].repeating.includes('n5-compare') && by[o3].next === 'drill', '3. old grade-3 report: ' + JSON.stringify(by[o3]));
   check(by[n7] && by[n7].course === 'toan7' && !by[n7].repeating.length && by[n7].unknown && by[n7].next === 'where', '3. new grade-7 report: ' + JSON.stringify(by[n7]));
