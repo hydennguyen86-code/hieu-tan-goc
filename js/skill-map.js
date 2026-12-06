@@ -155,11 +155,38 @@
       { id: 'proportion', name: { vi: 'Tỉ lệ thức và đại lượng tỉ lệ', en: 'Proportions' }, skills: ['prop-cross', 'pq-direct', 'pq-inverse'] },
       { id: 'polynomial', name: { vi: 'Biểu thức đại số và đa thức', en: 'Algebraic expressions and polynomials' }, skills: ['poly-value', 'poly-collect', 'pop-addsub'] }
     ],
+    toan6: [
+      { id: 'num6', name: { vi: 'Luỹ thừa, chia hết và số nguyên tố', en: 'Powers, divisibility and primes' }, skills: ['m6-pw-def', 'm6-dv-rules', 'm6-pr-factor', 'm6-gl-gcd'] },
+      { id: 'int-frac6', name: { vi: 'Số nguyên, phân số và phần trăm', en: 'Integers, fractions and percents' }, skills: ['m6-in-ops', 'm6-fr-cmp', 'm6-pc-calc'] },
+      { id: 'sym6', name: { vi: 'Tính đối xứng của hình phẳng', en: 'Symmetry of plane shapes' }, skills: ['m6-sy-axis', 'm6-sy-apply'] }
+    ],
+    vatly6: [
+      { id: 'meas6', name: { vi: 'Đo độ dài, khối lượng và nhiệt độ', en: 'Measuring length, mass and temperature' }, skills: ['p6-ms-tool', 'p6-ms-read', 'p6-ms-apply'] },
+      { id: 'spring6', name: { vi: 'Lực và lò xo', en: 'Force and springs' }, skills: ['p6-sp-force', 'p6-sp-scale', 'p6-sp-apply'] },
+      { id: 'moon6', name: { vi: 'Các pha của Mặt Trăng', en: 'Phases of the Moon' }, skills: ['p6-mn-light', 'p6-mn-phases', 'p6-mn-apply'] }
+    ],
+    hoahoc6: [
+      { id: 'states6', name: { vi: 'Các thể của chất và sự chuyển thể', en: 'States of matter and changes' }, skills: ['c6-st-props', 'c6-st-change', 'c6-st-apply'] },
+      { id: 'air6', name: { vi: 'Oxygen và không khí', en: 'Oxygen and air' }, skills: ['c6-ox-comp', 'c6-ox-role', 'c6-ox-apply'] }
+    ],
     toan8: [
       { id: 'poly8', name: { vi: 'Đa thức và hằng đẳng thức', en: 'Polynomials and identities' }, skills: ['m8-pl-terms', 'm8-id-square', 'm8-po-mul', 'm8-cb-binom'] },
       { id: 'factor-frac', name: { vi: 'Phân tích nhân tử và phân thức', en: 'Factoring and algebraic fractions' }, skills: ['m8-fc-common', 'm8-fa-cond', 'm8-fo-addsub'] },
       { id: 'eq-func', name: { vi: 'Phương trình và hàm số bậc nhất', en: 'Linear equations and functions' }, skills: ['m8-le-solve', 'm8-wp-setup', 'm8-fg-coords', 'm8-lf-graph', 'm8-sl-calc'] },
       { id: 'pythagoras', name: { vi: 'Định lí Pythagore', en: 'Pythagoras theorem' }, skills: ['m8-py-theorem', 'm8-py-apply'] }
+    ],
+    toan9: [
+      { id: 'sys9', name: { vi: 'Hệ hai phương trình bậc nhất', en: 'Linear systems' }, skills: ['m9-ls-concept', 'm9-ls-solve', 'm9-ls-apply'] },
+      { id: 'sqrt9', name: { vi: 'Căn bậc hai', en: 'Square roots' }, skills: ['m9-sr-def', 'm9-sr-ops', 'm9-sr-apply'] },
+      { id: 'quad9', name: { vi: 'Phương trình bậc hai', en: 'Quadratic equations' }, skills: ['m9-qd-disc', 'm9-qd-apply'] },
+      { id: 'circle9', name: { vi: 'Góc nội tiếp và đường tròn', en: 'Inscribed angles' }, skills: ['m9-ia-def', 'm9-ia-apply'] }
+    ],
+    vatly9: [
+      { id: 'mech9', name: { vi: 'Động năng, thế năng và cơ năng', en: 'Mechanical energy' }, skills: ['p9-me-forms', 'p9-me-transfer', 'p9-me-apply'] },
+      { id: 'refr9', name: { vi: 'Khúc xạ ánh sáng', en: 'Refraction of light' }, skills: ['p9-rf-law', 'p9-rf-index', 'p9-rf-apply'] }
+    ],
+    hoahoc9: [
+      { id: 'metals9', name: { vi: 'Tính chất chung của kim loại', en: 'Properties of metals' }, skills: ['c9-mt-series', 'c9-mt-apply'] }
     ],
     sinhhoc6: [
       { id: 'cells', name: { vi: 'Tế bào', en: 'Cells' }, skills: ['b6-cl-size', 'b6-cl-parts', 'b6-cl-plant-animal'] },
@@ -359,5 +386,75 @@
     S('m8-sl-apply', 'm8-slope', 'ý nghĩa thực tế của hệ số góc và tung độ gốc b', 'real-world meaning of slope and y-intercept', 'taxi ramp bus-down shift-b')
   ];
 
-  KL.skillMap = { toan3: toan3, toan8: toan8, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
+  var toan6 = [
+    S('m6-pw-def', 'm6-powers', 'ý nghĩa luỹ thừa và tránh nhầm cơ số với số mũ', 'meaning of powers vs base and exponent', 'c-two-five c-same-base p-error-base p-name p-classify'),
+    S('m6-pw-rules', 'm6-powers', 'nhân, chia luỹ thừa cùng cơ số và thứ tự phép tính', 'power rules and order of operations', 'c-order p-error-order p-brackets p-exp-up p-order'),
+    S('m6-pw-apply', 'm6-powers', 'tính giá trị luỹ thừa và viết số lớn dạng luỹ thừa của 10', 'evaluating powers and writing large numbers as powers of 10', 'p-compute a-message a-cakes a-million a-garden'),
+    S('m6-dv-rules', 'm6-divisibility', 'quan hệ chia hết và dấu hiệu chia hết cho 2, 3, 5, 9', 'divisibility and tests for 2, 3, 5, 9', 'dv-c-u18 dv-c-4302 dv-p-u20 dv-p-349 dv-p-grade3'),
+    S('m6-dv-prop', 'm6-divisibility', 'tính chất chia hết của một tổng và một tích', 'divisibility of sums and products', 'dv-p-sum5 dv-p-twonot dv-p-39 dv-p-mult6 dv-p-25x'),
+    S('m6-dv-apply', 'm6-divisibility', 'vận dụng chia hết để chia nhóm, đóng gói', 'applying divisibility to grouping and packing', 'dv-a-teams dv-a-pack9 dv-a-money'),
+    S('m6-pr-def', 'm6-primes', 'phân biệt số nguyên tố và hợp số', 'distinguishing prime and composite numbers', 'c-nine p-sort p-error p-two p-connect'),
+    S('m6-pr-factor', 'm6-primes', 'phân tích một số ra thừa số nguyên tố', 'prime factorisation of natural numbers', 'c-tree72 p-whatif p-same p-sieve p-count'),
+    S('m6-pr-apply', 'm6-primes', 'vận dụng số nguyên tố vào xếp hàng và đóng hộp', 'applying primes to rows, boxes and codes', 'a-rows a-boxes a-code'),
+    S('m6-gl-gcd', 'm6-gcd-lcm', 'ước chung và ước chung lớn nhất', 'common divisors and greatest common divisor', 'c-rope c-factors p-product p-exponent p-connect p-common'),
+    S('m6-gl-lcm', 'm6-gcd-lcm', 'bội chung và bội chung nhỏ nhất', 'common multiples and least common multiple', 'c-lamp c-which p-whatif p-steps p-lcm p-denom'),
+    S('m6-gl-apply', 'm6-gcd-lcm', 'chọn ƯCLN hay BCNN cho bài toán thực tế', 'choosing GCD or LCM in real-world problems', 'a-sort a-gifts a-bus a-tiles a-fraction'),
+    S('m6-in-order', 'm6-integers', 'so sánh số nguyên và thứ tự trên trục số', 'comparing integers on the number line', 'c-compare c-diff p-order p-sign p-whatif'),
+    S('m6-in-ops', 'm6-integers', 'cộng, trừ số nguyên và quy tắc dấu', 'adding and subtracting integers with sign rules', 'c-sub p-err-add p-err-sub p-calc-add p-calc-sub'),
+    S('m6-in-apply', 'm6-integers', 'vận dụng số nguyên vào độ sâu, nhiệt độ và tài chính', 'applying integers to depth, temperature and accounts', 'a-sub a-fridge a-shop a-lift'),
+    S('m6-sy-axis', 'm6-symmetry', 'nhận biết hình có trục đối xứng và đếm số trục', 'identifying line symmetry and counting axes', 'c-square p-sort p-rect p-rhombus p-hex'),
+    S('m6-sy-center', 'm6-symmetry', 'nhận biết hình có tâm đối xứng', 'identifying point symmetry', 'c-letter-n p-turn-n p-tri p-multi'),
+    S('m6-sy-apply', 'm6-symmetry', 'vận dụng đối xứng trong cắt giấy, gương và hoa văn', 'applying symmetry to paper cutting, mirrors and patterns', 'a-cut a-snow a-mirror a-rug'),
+    S('m6-fr-cmp', 'm6-fractions', 'phân số bằng nhau, rút gọn và so sánh phân số', 'equal, simplified and compared fractions', 'c-equal c-compare p-equal p-error p-order'),
+    S('m6-fr-mixed', 'm6-fractions', 'dấu phân số, hỗn số và chuyển đổi dạng phân số', 'fraction signs and mixed numbers', 'c-mixed p-whatif p-simplify p-sign p-mixed'),
+    S('m6-fr-apply', 'm6-fractions', 'vận dụng phân số vào chia phần và thời gian', 'applying fractions to sharing and time', 'a-pizza a-time a-share'),
+    S('m6-pc-def', 'm6-percent', 'tỉ số phần trăm và đổi giữa phần trăm, phân số, thập phân', 'percentages and converting forms', 'c-bike c-gift p-order p-units p-grid'),
+    S('m6-pc-calc', 'm6-percent', 'tìm giá trị phần trăm của một số và tìm số khi biết phần trăm', 'finding percent of a number and the whole', 'p-updown p-two-problems p-of p-whole'),
+    S('m6-pc-apply', 'm6-percent', 'vận dụng phần trăm vào giảm giá, so sánh cửa hàng và lãi suất', 'applying percentages to discounts and interest', 'a-shoes a-two-shops a-wins a-interest')
+  ];
+  var ly6 = [
+    S('p6-ms-tool', 'p6-measuring', 'chọn dụng cụ đo theo giới hạn đo và độ chia nhỏ nhất', 'choosing measuring tools by range and smallest division', 'c-ruler c-dial c-thermo p-units p-dcnn'),
+    S('p6-ms-read', 'p6-measuring', 'đọc đúng số đo, đặt mắt thẳng góc và tránh sai số vạch 0', 'reading scales accurately without parallax or zero error', 'p-error p-eye p-zero p-steps p-hand p-short-ruler'),
+    S('p6-ms-apply', 'p6-measuring', 'vận dụng đo khối lượng, nhiệt độ và chiều dài trong đời sống', 'applying measurement to mass, temperature and length', 'a-egg a-fever a-door a-tape'),
+    S('p6-sp-force', 'p6-spring', 'tác dụng của lực, lực tiếp xúc và không tiếp xúc', 'effects of forces, contact and non-contact forces', 'c-contact p-effect p-contact p-error p-three'),
+    S('p6-sp-scale', 'p6-spring', 'lực kế, biểu diễn vectơ lực và độ giãn lò xo', 'spring scales, force arrows and spring stretch', 'c-scale c-dl p-read p-arrow p-limit p-order'),
+    S('p6-sp-apply', 'p6-spring', 'vận dụng tính đàn hồi lò xo để đo khối lượng', 'applying spring elasticity to measure mass', 'a-apple a-marks a-overload a-elastic'),
+    S('p6-mn-light', 'p6-moon', 'ánh sáng phản xạ từ Mặt Trăng và phân biệt với nhật, nguyệt thực', 'reflected moonlight vs shadows and eclipses', 'c-full-where p-shadow p-glow p-where'),
+    S('p6-mn-phases', 'p6-moon', 'chu kì và thứ tự các pha của Mặt Trăng', 'lunar cycle and sequence of Moon phases', 'c-week-later p-order p-sort p-cycle p-half-wait'),
+    S('p6-mn-apply', 'p6-moon', 'nhận biết pha Mặt Trăng qua Trung thu, bình minh và mô hình', 'recognising Moon phases in daily life and models', 'a-mid-autumn a-dawn-crescent a-model')
+  ];
+  var hoa6 = [
+    S('c6-st-props', 'c6-states', 'đặc điểm ba thể rắn, lỏng, khí và tính nén được', 'properties of solids, liquids and gases', 'c-pump p-states p-syringe p-warm-up'),
+    S('c6-st-change', 'c6-states', 'nóng chảy, đông đặc, bay hơi, sôi và ngưng tụ', 'melting, freezing, evaporation, boiling and condensation', 'c-boil-temp p-bubbles p-pond p-heat-order p-names'),
+    S('c6-st-apply', 'c6-states', 'giải thích hiện tượng chuyển thể trong đời sống và tạo mây', 'explaining state changes in daily life and cloud formation', 'a-glass a-washing a-clouds'),
+    S('c6-ox-comp', 'c6-oxygen-air', 'thành phần phần trăm các khí trong không khí', 'composition of air by volume', 'c-litres p-most p-error p-litres'),
+    S('c6-ox-role', 'c6-oxygen-air', 'vai trò của oxygen đối với sự sống và sự cháy', 'role of oxygen in breathing and burning', 'c-natural p-bigcup p-sort p-fish'),
+    S('c6-ox-apply', 'c6-oxygen-air', 'vận dụng kiến thức không khí và bảo vệ bầu không khí sạch', 'applying air knowledge and keeping air clean', 'a-diver a-fan a-co2 a-clean')
+  ];
+  var toan9 = [
+    S('m9-ls-concept', 'm9-linear-systems', 'khái niệm hệ hai phương trình bậc nhất và nghiệm cặp (x; y)', 'linear systems and solution pairs', 'c-count p-bracket p-pair p-change-c p-sort'),
+    S('m9-ls-solve', 'm9-linear-systems', 'giải hệ bằng phương pháp thế và cộng đại số', 'solving systems by substitution and elimination', 'c-add p-read p-cancel p-find-y p-order'),
+    S('m9-ls-apply', 'm9-linear-systems', 'lập hệ phương trình giải bài toán thực tế', 'modelling real problems with linear systems', 'a-tickets a-rabbits a-shop'),
+    S('m9-sr-def', 'm9-square-roots', 'khái niệm căn bậc hai số học và điều kiện xác định', 'arithmetic square roots and domain', 'c-roots c-domain p-plusminus p-classify p-domain'),
+    S('m9-sr-ops', 'm9-square-roots', 'hằng đẳng thức √(A²) = |A|, ước lượng và so sánh căn', 'square-root identity, bounds and ordering', 'c-bound p-sum p-abs p-bound p-order p-abs-num'),
+    S('m9-sr-apply', 'm9-square-roots', 'vận dụng căn bậc hai vào diện tích và bài toán thực tế', 'applying square roots to real problems', 'a-floor a-fall a-double'),
+    S('m9-qd-disc', 'm9-quadratic', 'nhận biết phương trình bậc hai và xét số nghiệm qua biệt thức Δ', 'identifying quadratics and counting roots via discriminant', 'check-sign linear sign negative'),
+    S('m9-qd-apply', 'm9-quadratic', 'giải phương trình bậc hai và vận dụng vào bài toán thực tế', 'solving quadratics and real-world problems', 'repeat garden roots'),
+    S('m9-ia-def', 'm9-inscribed-angles', 'nhận biết góc nội tiếp và liên hệ với cung, góc ở tâm', 'inscribed angles, arcs and central angles', 'check-vertex vertex same-arc half'),
+    S('m9-ia-apply', 'm9-inscribed-angles', 'góc nội tiếp chắn nửa đường tròn và tính số đo cung', 'angles in a semicircle and arc measures', 'major diameter arc')
+  ];
+  var ly9 = [
+    S('p9-me-forms', 'p9-mechanical-energy', 'nhận biết và tính động năng, thế năng trọng trường', 'identifying and calculating kinetic and potential energy', 'c-speed c-ball p-sort p-slower p-error'),
+    S('p9-me-transfer', 'p9-mechanical-energy', 'chuyển hoá cơ năng, bảo toàn cơ năng và hao phí do ma sát', 'energy conversion, conservation and friction losses', 'p-swing-up p-order p-coconut p-heat'),
+    S('p9-me-apply', 'p9-mechanical-energy', 'vận dụng cơ năng trong phanh xe, thuỷ điện và trò chơi', 'applying mechanical energy in braking, dams and swings', 'a-brake a-dam a-slide a-kmh a-swing'),
+    S('p9-rf-law', 'p9-refraction', 'hiện tượng khúc xạ ánh sáng, góc tới và góc khúc xạ', 'refraction phenomenon, incidence and refraction angles', 'c-surface c-glass p-measure p-perp'),
+    S('p9-rf-index', 'p9-refraction', 'chiết suất môi trường và chiều bẻ cong tia sáng', 'refractive index and bending direction', 'p-glass p-index p-sort p-why p-reverse'),
+    S('p9-rf-apply', 'p9-refraction', 'giải thích hiện tượng đáy bể nông hơn và vật bị gãy khúc', 'explaining apparent depth and bent-straw illusions', 'a-pool a-pebble a-legs')
+  ];
+  var hoa9 = [
+    S('c9-mt-series', 'c9-metals', 'dãy hoạt động hoá học của kim loại và phản ứng thế', 'reactivity series of metals and displacement', 'check-salt p-series p-mistake p-replace'),
+    S('c9-mt-apply', 'c9-metals', 'tính chất vật lí, oxide kim loại và ứng dụng của đồng', 'metal properties, oxides and uses of copper', 'p-oxide a-wire a-copper')
+  ];
+
+  KL.skillMap = { toan3: toan3, toan6: toan6, toan8: toan8, toan9: toan9, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);
