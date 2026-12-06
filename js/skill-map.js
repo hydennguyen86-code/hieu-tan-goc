@@ -156,16 +156,29 @@
       { id: 'polynomial', name: { vi: 'Biểu thức đại số và đa thức', en: 'Algebraic expressions and polynomials' }, skills: ['poly-value', 'poly-collect', 'pop-addsub'] }
     ],
     sinhhoc8: [
+      { id: 'digestion', name: { vi: 'Dinh dưỡng và tiêu hoá', en: 'Nutrition and digestion' }, skills: ['b8-dg-organs', 'b8-dg-process', 'b8-dg-nutrition'] },
+      { id: 'circulation', name: { vi: 'Máu và hệ tuần hoàn', en: 'Blood and circulation' }, skills: ['b8-cr-blood', 'b8-cr-vessels', 'b8-cr-loops'] },
+      { id: 'breathing', name: { vi: 'Hệ hô hấp', en: 'Respiratory system' }, skills: ['b8-br-airway', 'b8-br-ventilate', 'b8-br-exchange'] },
       { id: 'excretion', name: { vi: 'Hệ bài tiết', en: 'Excretory system' }, skills: ['b8-ex-role', 'b8-ex-pathway', 'b8-ex-health'] },
       { id: 'nerves', name: { vi: 'Hệ thần kinh và giác quan', en: 'Nervous system and senses' }, skills: ['b8-ns-pathway', 'b8-ns-eye-ear', 'b8-ns-protect'] },
       { id: 'hormones', name: { vi: 'Hệ nội tiết', en: 'Endocrine system' }, skills: ['b8-hm-glands', 'b8-hm-compare', 'b8-hm-health'] },
       { id: 'skin', name: { vi: 'Da và điều hoà thân nhiệt', en: 'Skin and thermoregulation' }, skills: ['b8-st-skin', 'b8-st-thermo', 'b8-st-care'] },
       { id: 'pop-comm', name: { vi: 'Quần thể và quần xã', en: 'Populations and communities' }, skills: ['b8-pc-distinguish', 'b8-pc-pop-traits', 'b8-pc-comm-traits'] },
+      { id: 'ecosystem', name: { vi: 'Hệ sinh thái và lưới thức ăn', en: 'Ecosystems and food webs' }, skills: ['b8-ec-components', 'b8-ec-chains', 'b8-ec-web-balance'] },
       { id: 'environment', name: { vi: 'Cân bằng tự nhiên và môi trường', en: 'Natural balance and environment' }, skills: ['b8-en-balance', 'b8-en-impact', 'b8-en-protect'] }
     ]
   };
 
   var sinh8 = [
+    S('b8-dg-organs', 'b8-digestion', 'cấu tạo ống tiêu hoá và các tuyến tiêu hoá', 'digestive tract and glands', 'c-liver p-route p-sort p-count p-stomach-error'),
+    S('b8-dg-process', 'b8-digestion', 'tiêu hoá cơ học, hoá học và hấp thụ ở ruột non', 'mechanical, chemical digestion and absorption', 'c-oil p-bile p-chem-where a-chew a-reaction a-to-circulation'),
+    S('b8-dg-nutrition', 'b8-digestion', 'bữa ăn cân đối và vệ sinh an toàn thực phẩm', 'balanced diet and food safety', 'c-tray p-fibre a-minh a-boil'),
+    S('b8-cr-blood', 'b8-circulation', 'thành phần máu và chức năng tế bào máu', 'blood components and blood cell jobs', 'c-clot p-cell-jobs a-pus a-heart-habits'),
+    S('b8-cr-vessels', 'b8-circulation', 'cấu tạo tim, van tim và ba loại mạch máu', 'heart structure, valves and blood vessels', 'c-pa p-artery-error p-leaky-valve p-thick-wall a-artery-wall'),
+    S('b8-cr-loops', 'b8-circulation', 'hai vòng tuần hoàn và phối hợp trao đổi khí', 'two circulations and gas transport link', 'c-one-loop p-systemic-order p-oxygen-sort p-heart-passes a-run-pulse a-breath-link'),
+    S('b8-br-airway', 'b8-breathing', 'đường dẫn khí và bảo vệ hệ hô hấp', 'airways and protecting the respiratory system', 'c-nose p-path p-volume a-smoke'),
+    S('b8-br-ventilate', 'b8-breathing', 'cơ hoành, lồng ngực và cơ chế hít vào, thở ra', 'diaphragm, chest and breathing mechanics', 'c-diaphragm p-sort p-lung-error p-hole'),
+    S('b8-br-exchange', 'b8-breathing', 'trao đổi khí ở phổi, tế bào và nối với tuần hoàn', 'gas exchange in lungs, cells and circulation link', 'c-tissue p-exhaled p-hold a-circulation a-glucose a-run'),
     S('b8-ex-role', 'b8-excretion', 'vai trò hệ bài tiết và các cơ quan tham gia', 'role of excretion and organs involved', 'c-organs p-sort-organs p-error a-dialysis'),
     S('b8-ex-pathway', 'b8-excretion', 'đường đi nước tiểu và phân biệt thận với bóng đái', 'urine pathway and kidneys vs bladder', 'c-kidney-bladder p-path p-whatif p-filter a-circulation'),
     S('b8-ex-health', 'b8-excretion', 'phòng bệnh sỏi thận và bảo vệ hệ bài tiết', 'preventing kidney stones and protecting kidneys', 'p-stones a-water a-hold-urine'),
@@ -181,6 +194,9 @@
     S('b8-pc-distinguish', 'b8-populations-communities', 'phân biệt quần thể và quần xã sinh vật', 'distinguishing populations and communities', 'b8-pc-c1 b8-pc-p1 b8-pc-p4 b8-pc-a2'),
     S('b8-pc-pop-traits', 'b8-populations-communities', 'đặc trưng mật độ, kích thước và tháp tuổi quần thể', 'population density, size and age pyramids', 'b8-pc-c2 b8-pc-p2 b8-pc-p5 b8-pc-a1'),
     S('b8-pc-comm-traits', 'b8-populations-communities', 'độ đa dạng loài, loài ưu thế và loài đặc trưng trong quần xã', 'species diversity, dominant and characteristic species', 'b8-pc-p3 b8-pc-p6 b8-pc-a3 b8-pc-a4'),
+    S('b8-ec-components', 'b8-ecosystem', 'quần thể, quần xã, hệ sinh thái và ba nhóm sinh vật', 'levels of organisation and ecosystem roles', 'p-roles p-ecosystem p-no-decomposers a-compost a-levels-link'),
+    S('b8-ec-chains', 'b8-ecosystem', 'chuỗi thức ăn, chiều mũi tên và bậc tiêu thụ', 'food chains, arrow direction and consumer levels', 'c-arrow p-arrow-error p-pond-order p-level a-photosynthesis'),
+    S('b8-ec-web-balance', 'b8-ecosystem', 'lưới thức ăn, cân bằng tự nhiên và đa dạng sinh học', 'food webs, natural balance and biodiversity', 'c-spray p-no-frogs a-natural-enemy a-diverse'),
     S('b8-en-balance', 'b8-environment', 'cân bằng tự nhiên và khống chế sinh học', 'natural balance and biological control', 'b8-en-c1 b8-en-p1 b8-en-p2 b8-en-a1'),
     S('b8-en-impact', 'b8-environment', 'tác động của con người, ô nhiễm và biến đổi khí hậu', 'human impact, pollution and climate change', 'b8-en-c2 b8-en-p4 b8-en-p6 b8-en-a4'),
     S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3')

@@ -238,9 +238,23 @@
     '<path d="M60,40 L84,40 L92,22 L102,60 L112,30 L120,40 L150,40" stroke="' + RICH + '" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>' +
     lab(200, 190, 'Hai ngón tay đặt ở cổ tay, phía ngón cái', 'Two fingers on the wrist, thumb side', INK, 16), 222);
 
+  var picCircBreath = pic(
+    box(14, 16, 114, 128, TEAL, '#f0fdfa') +
+    lab(71, 56, 'Phổi', 'Lungs', TEAL, 19) +
+    lab(71, 96, 'nhận O₂', 'take O₂', RICH, 18) +
+    lab(71, 126, 'thải CO₂', 'drop CO₂', POOR, 18) +
+    box(272, 16, 114, 128, ORANGE, '#fffbeb') +
+    lab(329, 56, 'Tế bào', 'Cells', ORANGE, 19) +
+    lab(329, 96, 'dùng O₂', 'use O₂', RICH, 18) +
+    lab(329, 126, 'tạo CO₂', 'make CO₂', POOR, 18) +
+    heartIcon(200, 82, 0.56) +
+    arrow(132, 46, 266, 46, RICH, 5) + lab(200, 32, 'O₂ qua tim', 'O₂ via heart', RICH, 18) +
+    arrow(266, 120, 132, 120, POOR, 5) + lab(200, 146, 'CO₂ về phổi', 'CO₂ to lungs', POOR, 18) +
+    lab(200, 200, 'Hô hấp ↔ Tuần hoàn: chở khí hai chiều', 'Breathing ↔ Circulation: two-way gas flow', INK, 18), 228);
+
   KL.registerLesson({
     id: 'b8-circulation',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Máu nghèo oxygen từ chân chảy về tim. Từ tim, máu đi thẳng lên não hay phải đi đâu đó trước đã?', en: 'O₂-poor blood flows from your legs back to the heart. Does it then go straight to the brain, or somewhere else first?' },
 
@@ -399,6 +413,8 @@
             text: { vi: 'Vận động, ăn ít muối và mỡ, tránh khói thuốc lá.', en: 'Exercise, eat less salt and fat, avoid tobacco smoke.' } }
         ],
         links: [
+          { lesson: 'b8-digestion', note: { vi: 'Mao mạch ở lông ruột non hấp thụ glucose và amino acid, rồi máu chở chất dinh dưỡng đi nuôi tế bào.', en: 'Capillaries in the small intestine villi absorb glucose and amino acids, and blood carries them to body cells.' } },
+          { lesson: 'b8-breathing', note: { vi: 'Vòng tuần hoàn nhỏ đưa máu tới phổi nhận O₂, thải CO₂; vòng tuần hoàn lớn chở O₂ tới tế bào và mang CO₂ trở về.', en: 'Pulmonary circulation takes blood to the lungs for O₂ and CO₂ exchange; systemic circulation delivers O₂ to cells.' } },
           { lesson: 'p8-pressure', note: { vi: 'Huyết áp là áp suất của máu ép lên thành mạch. Tâm thất co đẩy máu với áp suất lớn, nên thành động mạch phải dày và đàn hồi.', en: 'Blood pressure is the pressure of blood pushing on vessel walls. The ventricles squeeze blood out at high pressure, so artery walls must be thick and stretchy.' } }
         ]
       },
@@ -526,7 +542,17 @@
               { text: { vi: 'Ngồi xem điện thoại cả ngày cho tim được nghỉ', en: 'Sitting with a phone all day to rest the heart' }, feedback: { vi: 'Tim không cần "nghỉ" kiểu đó. Ít vận động lâu ngày lại làm tim yếu đi.', en: 'The heart does not need that kind of rest. Too little movement over time makes it weaker.' } },
               { text: { vi: 'Uống nhiều nước ngọt có ga thay nước lọc', en: 'Drinking lots of fizzy sweet drinks instead of water' }, feedback: { vi: 'Nước ngọt nhiều đường dễ gây béo phì, không tốt cho tim mạch. Nước lọc tốt hơn.', en: 'Sugary drinks make weight gain easy, which is bad for the heart. Water is better.' } }
             ],
-            explain: { vi: 'Tim khoẻ nhờ vận động đều, ăn nhạt, ít mỡ, nhiều rau quả, và tránh khói thuốc lá.', en: 'A healthy heart comes from regular exercise, less salt and fat, plenty of vegetables and fruit, and no tobacco smoke.' } }
+            explain: { vi: 'Tim khoẻ nhờ vận động đều, ăn nhạt, ít mỡ, nhiều rau quả, và tránh khói thuốc lá.', en: 'A healthy heart comes from regular exercise, less salt and fat, plenty of vegetables and fruit, and no tobacco smoke.' } },
+
+          { id: 'a-breath-link', type: 'mcq', kind: 'connect',
+            figure: { svg: picCircBreath, alt: { vi: 'Sơ đồ nối hai chiều giữa phổi, tim và tế bào: mũi tên đỏ đưa O₂ từ phổi qua tim tới tế bào; mũi tên xanh tím đưa CO₂ từ tế bào qua tim về phổi.', en: 'Two-way bridge between lungs, heart and cells: a red arrow carries O₂ from lungs through the heart to cells; a blue-violet arrow carries CO₂ from cells through the heart back to lungs.' } },
+            prompt: { vi: 'Nhìn sơ đồ hai chiều nối hô hấp và tuần hoàn. Vì sao tế bào cần cả phổi lẫn tim để nhận O₂ và thải CO₂?', en: 'Look at the two-way diagram linking breathing and circulation. Why do cells need both lungs and heart for O₂ and CO₂?' },
+            options: [
+              { text: { vi: 'Phổi trao đổi khí, còn tim bơm máu chở khí hai chiều', en: 'Lungs swap gases; the heart pumps blood both ways' }, correct: true, feedback: { vi: 'Phổi nạp O₂ và thải CO₂ cho máu; tim bơm máu chở O₂ tới tế bào và mang CO₂ từ tế bào trở về phổi.', en: 'The lungs load O₂ and clear CO₂; the heart pumps blood carrying O₂ to cells and CO₂ back to the lungs.' } },
+              { text: { vi: 'Tim tạo ra khí O₂ mới rồi gửi lên phổi để tích trữ', en: 'The heart makes fresh O₂ and stores it in the lungs' }, feedback: { vi: 'Tim chỉ là máy bơm đẩy máu, không tạo O₂. O₂ được lấy từ không khí ở phổi.', en: 'The heart only pumps blood and makes no O₂. O₂ enters from the air in the lungs.' } },
+              { text: { vi: 'Phổi tự bơm không khí thẳng theo mạch máu tới tế bào', en: 'The lungs pump air straight through blood vessels to cells' }, feedback: { vi: 'Không khí chỉ vào tới phế nang. Từ đó O₂ vào máu và nhờ tim bơm đi mới tới được tế bào.', en: 'Air stops at the alveoli. From there O₂ enters the blood and is pumped by the heart to the cells.' } }
+            ],
+            explain: { vi: 'Hệ hô hấp và hệ tuần hoàn nối chặt với nhau: phổi trao đổi khí với không khí, còn máu tuần hoàn vận chuyển O₂ và CO₂ hai chiều.', en: 'Breathing and circulation work together: lungs exchange gases with air, and circulating blood transports O₂ and CO₂ both ways.' } }
         ],
         mission: { vi: 'Con ngồi yên 2 phút, rồi đặt hai ngón tay (không dùng ngón cái) lên cổ tay phía ngón cái để bắt mạch. Nhờ bố mẹ bấm giờ, đếm số nhịp trong 1 phút. Sau đó nhảy tại chỗ 1 phút và đếm lại ngay. Con ghi hai số, so sánh và giải thích vì sao khác nhau.', en: 'Sit still for 2 minutes, then put two fingers (not your thumb) on your wrist, on the thumb side, to feel your pulse. Ask a parent to time 1 minute while you count the beats. Then jump on the spot for 1 minute and count again straight away. Write both numbers, compare them and explain the difference.' }
       },
