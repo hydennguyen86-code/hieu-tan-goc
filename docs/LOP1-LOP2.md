@@ -453,7 +453,7 @@ Nguồn ý tưởng: CK-12 *1st Grade for Utah SEEd* (giấy phép CC BY-NC, l�
   - Sau khi Mặt Trời lặn, trời tối và sao hiện ra.
   - `model`: `sunPos(hour)`, `shadowLength(hour, height)`, `isNight(hour)`.
 
-### 3.6 TNXH 2 (2 bài)
+### 3.6 TNXH 2 (2 bài: `s2-habitats`, `s2-seasons`)
 
 Nguồn ý tưởng: CK-12 *2nd Grade for Utah SEEd*.
 
@@ -506,7 +506,25 @@ Nguồn ý tưởng: CK-12 *2nd Grade for Utah SEEd*.
   - Đồi trọc gặp mưa lớn thì đất trôi. Đồi có cây thì đất được giữ lại.
   - `model`: `slide(rain, trees)` trả về `{ slides, amount }`, tăng theo mưa và giảm theo cây.
 
-**[Chủ quyết]** Có thể đổi `s2-floods-landslides` lấy `s2-seasons` (các mùa trong năm; CK-12 lớp 1, 1.1.2 Time of Year). Đề xuất giữ bài lũ: có chuỗi nhân quả rõ để "hiểu tận gốc", lại gắn với an toàn. Bài mùa ở lớp 2 chủ yếu là mô tả.
+**Chủ đã chọn (06/12/2026):** làm `s2-seasons` thay cho `s2-floods-landslides`. Bài lũ giữ thiết kế ở trên để làm sau nếu cần.
+
+#### `s2-seasons` · Các mùa trong năm / Seasons of the year
+- **Tham chiếu:** TNXH 2, chủ đề "Trái Đất và bầu trời" *(cần kiểm SGK có bài này không, tên và số bài)*.
+- **Nguồn CK-12 lớp 1:** 1.1.2 Time of Year (chỉ lấy ý).
+- **Ý chính:**
+  - Một năm có các mùa. Mỗi mùa có thời tiết khác nhau.
+  - Miền Bắc có bốn mùa xuân, hạ, thu, đông. Miền Nam có hai mùa là mùa mưa và mùa khô.
+  - Cách ăn mặc và hoạt động thay đổi theo mùa.
+- **Ngộ nhận:**
+  - "Cả nước Việt Nam đều có bốn mùa giống nhau."
+  - "Mùa đông ở đâu cũng có tuyết." (Mùa đông miền Bắc lạnh, hầu như không có tuyết.)
+  - "Mùa nào mặc quần áo giống nhau cũng được."
+- **Hình:** bản đồ Việt Nam đơn giản chia miền Bắc, miền Nam; bốn ô cảnh xuân, hạ, thu, đông; hai ô mùa mưa, mùa khô; quần áo theo mùa.
+- **Widget `s2-seasons/wardrobe`:**
+  - Nút chọn miền (Miền Bắc / Miền Nam), nút chọn mùa của miền đó. Cảnh trời và cây đổi theo mùa.
+  - Bé chạm một món đồ (áo khoác ấm, áo thun mát, áo mưa) để mặc cho bạn nhỏ. Đúng thì khen, sai thì nhắc nhẹ.
+  - `model`: `seasonsOf(region)`, `weatherOf(region, season)`, `fits(region, season, clothes)`.
+- **Bản nháp nội dung:** Gemini soạn từ prompt trong thư mục `Gemini sua tieng Viet/tnxh-lop1-2/` (ngoài repo), Claude kiểm và dựng bài. Ba bài `s1-sky`, `s2-habitats`, `s2-seasons` làm cùng đợt.
 
 ### 3.7 Đồ thị bài (cho giai đoạn 3)
 
@@ -515,7 +533,7 @@ m1-numbers-10 ─┬─> m1-compare
                └─> m1-part-whole ──> m1-add-sub-10
 m2-add-sub-20 ─┬─> m2-more-less
                └─> m2-add-sub-100
-m2-kg-litre    s1-senses    s1-sky    s2-habitats    s2-floods-landslides   (không có tiền đề)
+m2-kg-litre    s1-senses    s1-sky    s2-habitats    s2-seasons   (không có tiền đề)
 ```
 
 Liên quan khác lớp (`related`, không khoá):
@@ -613,7 +631,7 @@ Test phải xanh: `npm test`, `python3 tests/family_test.py`, `tests/e2e/family.
 4. Ngôn ngữ mặc định lớp 1–2 là VI. (§2.4)
 5. Font Andika: đề xuất chưa làm. (§2.3)
 6. Làm thử 2 bài (`m1-numbers-10`, `s1-senses`) trước, hay làm cả 12 bài. (§3.1)
-7. TNXH 2: bài lũ và sạt lở, hay bài các mùa. (§3.6)
+7. TNXH 2: bài lũ và sạt lở, hay bài các mùa. Chủ chọn bài các mùa (06/12/2026). (§3.6)
 8. Tải 6 cuốn SGK (thêm Tiếng Việt 1 tập một nếu được). (§4)
 
 ## 8. Chỗ chưa chắc
