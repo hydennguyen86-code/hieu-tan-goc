@@ -153,7 +153,12 @@
 
   function leverLab(host, opts) {
     var h = KL.ui.h, bi = KL.ui.bi;
-    var done = opts && opts.onTask || function () {};
+    var done = opts && opts.done || function () {};
+    var seen = {};
+    function visit(key, required, task) {
+      seen[key] = true;
+      if (required.every(function (id) { return seen[id]; })) done(task);
+    }
     var st = { tab: 'parts', part: 'head', arm: 'flex', predicted: false, posture: 'good', bone: 'normal' };
 
     KL.ui.addStyle('b8-movement', '.mv8-lab .wk-seg button{min-height:46px}.mv8-pane[hidden]{display:none}.mv8-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.mv8-note{margin-top:.65rem;padding:.75rem;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1}');
@@ -182,9 +187,9 @@
     var partsFig = h('div.fig');
     var partsNote = h('div.mv8-note');
     var partsRow = h('div.mv8-row', null, [
-      mkBtn('Xương đầu', 'Skull', function () { st.part = 'head'; done('parts'); render(); }),
-      mkBtn('Xương thân', 'Trunk', function () { st.part = 'trunk'; done('parts'); render(); }),
-      mkBtn('Xương chi', 'Limbs', function () { st.part = 'limbs'; done('parts'); render(); })
+      mkBtn('Xương đầu', 'Skull', function () { st.part = 'head'; visit('head', ['head', 'trunk', 'limbs'], 'parts'); render(); }),
+      mkBtn('Xương thân', 'Trunk', function () { st.part = 'trunk'; visit('trunk', ['head', 'trunk', 'limbs'], 'parts'); render(); }),
+      mkBtn('Xương chi', 'Limbs', function () { st.part = 'limbs'; visit('limbs', ['head', 'trunk', 'limbs'], 'parts'); render(); })
     ]);
     pParts.appendChild(partsFig);
     pParts.appendChild(partsRow);
@@ -209,10 +214,10 @@
     var healthFig = h('div.fig');
     var healthNote = h('div.mv8-note');
     var healthRow = h('div.mv8-row', null, [
-      mkBtn('Ngồi thẳng', 'Good posture', function () { st.posture = 'good'; done('health'); render(); }),
-      mkBtn('Ngồi lệch / cặp nặng', 'Slouch / heavy bag', function () { st.posture = 'slouch'; done('health'); render(); }),
-      mkBtn('Đủ calcium', 'Enough calcium', function () { st.bone = 'normal'; done('health'); render(); }),
-      mkBtn('Thiếu calcium (loãng xương)', 'Low calcium (osteoporosis)', function () { st.bone = 'osteoporosis'; done('health'); render(); })
+      mkBtn('Ngồi thẳng', 'Good posture', function () { st.posture = 'good'; render(); }),
+      mkBtn('Ngồi lệch / cặp nặng', 'Slouch / heavy bag', function () { st.posture = 'slouch'; visit('slouch', ['slouch', 'osteoporosis'], 'health'); render(); }),
+      mkBtn('Đủ calcium', 'Enough calcium', function () { st.bone = 'normal'; render(); }),
+      mkBtn('Thiếu calcium (loãng xương)', 'Low calcium (osteoporosis)', function () { st.bone = 'osteoporosis'; visit('osteoporosis', ['slouch', 'osteoporosis'], 'health'); render(); })
     ]);
     pHealth.appendChild(healthFig);
     pHealth.appendChild(healthRow);

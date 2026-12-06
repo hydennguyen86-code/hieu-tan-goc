@@ -21,21 +21,17 @@
   var picCyclePreg = D.cycleSvg(true);
 
   var picHormoneReproLink = pic(
-    box(10, 20, 118, 130, PURPLE, '#f5f3ff') +
-    lab(69, 60, 'Hệ nội tiết', 'Endocrine', PURPLE, 18) +
-    lab(69, 98, 'estrogen,', 'oestrogen,', INK, 18) +
-    lab(69, 126, 'progesterone', 'progesterone', INK, 18) +
-    arrow(132, 84, 154, 84, PURPLE, 5) +
-    box(158, 20, 114, 130, PINK, '#fff1f2') +
-    lab(215, 60, 'Tử cung', 'Uterus', PINK, 18) +
-    lab(215, 98, 'dày niêm mạc', 'thick lining', INK, 18) +
-    lab(215, 126, 'đón phôi', 'hosts embryo', INK, 18) +
-    arrow(276, 84, 298, 84, '#dc2626', 5) +
-    box(302, 20, 88, 130, '#dc2626', '#fef2f2') +
-    lab(346, 60, 'Nhau thai', 'Placenta', '#dc2626', 18) +
-    lab(346, 98, 'nối máu', 'blood link', INK, 18) +
-    lab(346, 126, 'mẹ – thai', 'mother-foetus', INK, 18) +
-    lab(200, 196, 'Nội tiết → Chuẩn bị tử cung → Tuần hoàn nuôi thai', 'Hormones → Prepare uterus → Blood nourishes foetus', INK, 18), 222);
+    box(20, 12, 360, 104, PURPLE, '#f5f3ff') +
+    lab(200, 38, 'Hệ nội tiết', 'Endocrine system', PURPLE, 22) +
+    lab(200, 86, 'Estrogen và progesterone', 'Oestrogen and progesterone', INK, 22) +
+    arrow(200, 117, 200, 136, PURPLE, 3) +
+    box(20, 138, 360, 104, PINK, '#fff1f2') +
+    lab(200, 164, 'Tử cung', 'Uterus', PINK, 22) +
+    lab(200, 212, 'Niêm mạc chuẩn bị đón phôi', 'Lining prepares for the embryo', INK, 22) +
+    arrow(200, 243, 200, 262, PINK, 3) +
+    box(20, 264, 360, 104, '#dc2626', '#fef2f2') +
+    lab(200, 290, 'Nhau thai', 'Placenta', '#dc2626', 22) +
+    lab(200, 338, 'Trao đổi chất giữa mẹ và thai', 'Exchange between mother and fetus', INK, 22), 379);
 
   var picSafeTeen = pic(
     box(14, 20, 180, 174, TEAL, '#f0fdfa') +

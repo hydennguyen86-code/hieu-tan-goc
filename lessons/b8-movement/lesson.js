@@ -30,18 +30,17 @@
     lab(200, 224, 'Kết hợp hai thành phần giúp xương chịu tải tốt', 'Both together help bones bear heavy loads', INK, 18), 246);
 
   var picLeverArmLink = pic(
-    box(12, 18, 114, 132, PURPLE, '#f5f3ff') +
-    lab(69, 64, 'Thần kinh', 'Nerves', PURPLE, 18) +
-    lab(69, 102, 'phát lệnh', 'send signal', INK, 18) +
-    arrow(130, 84, 154, 84, PURPLE, 5) +
-    box(158, 18, 116, 132, RED, '#fef2f2') +
-    lab(216, 64, 'Cơ co kéo', 'Muscle pulls', RED, 18) +
-    lab(216, 102, 'lực (F)', 'force (F)', INK, 18) +
-    arrow(278, 84, 302, 84, BLUE, 5) +
-    box(306, 18, 82, 132, BLUE, '#eff6ff') +
-    lab(347, 64, 'Khớp', 'Joint', BLUE, 18) +
-    lab(347, 102, 'điểm tựa', 'fulcrum', INK, 18) +
-    lab(200, 196, 'Thần kinh → Cơ kéo → Xương quay quanh khớp', 'Nerves → Muscle pull → Bone turns at joint', INK, 18), 222);
+    box(20, 12, 360, 104, PURPLE, '#f5f3ff') +
+    lab(200, 38, 'Thần kinh', 'Nerves', PURPLE, 22) +
+    lab(200, 86, 'Gửi tín hiệu', 'Send a signal', INK, 22) +
+    arrow(200, 117, 200, 136, PURPLE, 3) +
+    box(20, 138, 360, 104, RED, '#fef2f2') +
+    lab(200, 164, 'Cơ', 'Muscle', RED, 22) +
+    lab(200, 212, 'Co và kéo xương', 'Contracts and pulls bone', INK, 22) +
+    arrow(200, 243, 200, 262, RED, 3) +
+    box(20, 264, 360, 104, BLUE, '#eff6ff') +
+    lab(200, 290, 'Khớp', 'Joint', BLUE, 22) +
+    lab(200, 338, 'Xương quay quanh khớp', 'Bone turns at the joint', INK, 22), 379);
 
   var mapPic = pic(
     '<rect x="74" y="10" width="252" height="46" rx="18" fill="#fef3c7" stroke="' + BONE_EDGE + '" stroke-width="3.5"/>' +

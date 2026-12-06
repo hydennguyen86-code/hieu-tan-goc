@@ -131,7 +131,12 @@
 
   function lifeCycleLab(host, opts) {
     var h = KL.ui.h, bi = KL.ui.bi;
-    var done = opts && opts.onTask || function () {};
+    var done = opts && opts.done || function () {};
+    var seen = {};
+    function visit(key, other, task) {
+      seen[key] = true;
+      if (seen[other]) done(task);
+    }
     var st = { tab: 'organs', sex: 'female', stage: 'ovulation', fertilized: false };
 
     KL.ui.addStyle('b8-reproduction', '.rp8-lab .wk-seg button{min-height:46px}.rp8-pane[hidden]{display:none}.rp8-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.rp8-note{margin-top:.65rem;padding:.75rem;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1}');
@@ -158,8 +163,8 @@
     var orgNote = h('div.rp8-note');
     pOrgans.appendChild(orgFig);
     pOrgans.appendChild(h('div.rp8-row', null, [
-      mkBtn('Hệ sinh dục nữ', 'Female system', function () { st.sex = 'female'; done('organs'); render(); }),
-      mkBtn('Hệ sinh dục nam', 'Male system', function () { st.sex = 'male'; done('organs'); render(); })
+      mkBtn('Hệ sinh dục nữ', 'Female system', function () { st.sex = 'female'; visit('female', 'male', 'organs'); render(); }),
+      mkBtn('Hệ sinh dục nam', 'Male system', function () { st.sex = 'male'; visit('male', 'female', 'organs'); render(); })
     ]));
     pOrgans.appendChild(orgNote);
     panes.organs = pOrgans;
@@ -184,8 +189,8 @@
     var cycNote = h('div.rp8-note');
     pCycle.appendChild(cycFig);
     pCycle.appendChild(h('div.rp8-row', null, [
-      mkBtn('Trứng không thụ tinh', 'Unfertilized egg', function () { st.fertilized = false; done('cycle'); render(); }),
-      mkBtn('Trứng được thụ tinh', 'Fertilized egg', function () { st.fertilized = true; done('cycle'); render(); })
+      mkBtn('Trứng không thụ tinh', 'Unfertilized egg', function () { st.fertilized = false; visit('unfertilized', 'fertilized', 'cycle'); render(); }),
+      mkBtn('Trứng được thụ tinh', 'Fertilized egg', function () { st.fertilized = true; visit('fertilized', 'unfertilized', 'cycle'); render(); })
     ]));
     pCycle.appendChild(cycNote);
     panes.cycle = pCycle;
