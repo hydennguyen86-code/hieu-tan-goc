@@ -39,7 +39,7 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 |---|---|---|---|---|
 | **A. Câu hỏi sinh theo tham số** (`KL.gen`) | Bước 5, bước 6, luyện kỹ năng và ôn lại trong "Hôm nay học gì?" | Kỹ năng có quy trình lặp được với số khác: thứ tự tính, chia, phân số, đổi đơn vị, công thức `v = s : t`, khối lượng mol… | Câu `find-error`, `what-if`, `connect` (người soạn tự viết); hình không vẽ đúng được theo tham số | Chưa có trong mã. Làm thử trước với kỹ năng thứ tự tính trong biểu thức (Toán 3) |
 | **B. Yêu cầu cần đạt** (Chương trình GDPT 2018), trường `yccd` | Mỗi kỹ năng trong `SKILLS` (`js/today.js`) và `js/skill-map.js`, không gắn vào bước | Mọi kỹ năng mới hoặc kỹ năng đang sửa. Làm Toán 3 và Toán 7 trước | Không có ngoại lệ, nhưng đừng gắn mã khi chưa đọc được văn bản gốc | Chưa có trong mã. Công cụ sinh bảng phủ sẽ báo yêu cầu nào chưa có kỹ năng |
-| **C. Mô phỏng PhET** (trường `explore.phet`, đã có) | Bước 2, luôn đứng sau widget tự viết | Có đúng một mô phỏng dạy đúng ý chính của bài (Vật lý, Hoá, một số bài Toán như phân số, diện tích) | Mô phỏng chỉ "na ná", hoặc chỉ để trang trí | Hiện nạp iframe từ phet.colorado.edu khi bé bấm. Bản lưu trong máy chưa làm |
+| **C. Mô phỏng PhET** (trường `explore.phet`, đã có) | Bước 2, luôn đứng sau widget tự viết | Có đúng một mô phỏng dạy đúng ý chính của bài (Vật lý, Hoá, một số bài Toán như phân số, diện tích) | Mô phỏng chỉ "na ná", hoặc chỉ để trang trí | Hiện nạp iframe từ phet.colorado.edu khi bé bấm, ghi công CC BY-NC 4.0. Bản lưu trong máy chưa làm |
 | **D. Illustrative Mathematics K–5** | Bước 1, 2, 3 và 6 của Toán lớp 1–5, ở khâu soạn | Cần tình huống hay hoặc cách vẽ mô hình (thanh, lưới, trục số) để bé thấy ý | Chép chữ, chép hình, chép bài tập | Nguồn ý tưởng, không phải dữ liệu. Chưa có trang "Nguồn tham khảo" |
 
 **A. Câu hỏi sinh theo tham số.**
@@ -58,9 +58,10 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 
 **C. Mô phỏng PhET.**
 - PhET luôn là phần phụ. Bài vẫn phải học trọn vẹn được bằng widget tự viết khi không có mạng hoặc không có mô phỏng. Nhiệm vụ `auto` không bao giờ dựa vào PhET.
-- Giấy phép: phiên rà ngày 06/12/2026 đọc thấy CC BY-NC 4.0 trong tệp tải về, khác chữ "CC BY 4.0" đang ghi trong app (`phetCredit`, trang Giới thiệu). Vì vậy:
-  - App chỉ dùng trong nhà, không thu tiền.
-  - Ghi công đúng giấy phép ghi trong chính tệp mô phỏng.
+- Giấy phép: mô phỏng PhET phát hành từ 29/03/2026 (gồm mọi bản `latest` app đang nạp) dùng **CC BY-NC 4.0**. Đã kiểm trên phet.colorado.edu/en/licensing ngày 06/12/2026. Vì vậy:
+  - App chỉ dùng phi thương mại: không thu tiền, không quảng cáo, không dùng hình mô phỏng để quảng bá.
+  - Ghi công đúng câu PhET yêu cầu, đặt sát chỗ dùng: "Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under CC BY-NC 4.0 (https://phet.colorado.edu)." Được dịch câu này (`phetCredit` trong `js/i18n.js`), không được sửa nội dung.
+  - Không che hay thay logo PhET trong mô phỏng.
 - **Không đưa tệp PhET vào repo công khai.** Bản tải về để ở một thư mục riêng trên MacBook. Bài chỉ hiện mô phỏng khi máy có tệp.
 - Chỉ đặt `locale: 'vi'` khi đã mở mô phỏng và thấy có bản tiếng Việt. Không phải mô phỏng nào cũng có bản dịch.
 - `task` nói rõ bé thao tác gì và nhìn gì, theo thứ tự: dự đoán → thao tác → giải thích.

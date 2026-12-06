@@ -14,7 +14,7 @@ Quy tắc tối thượng: **mỗi file một chủ**. Worker chỉ sửa file c
 | Song ngữ bằng CSS: mọi chuỗi là `{vi, en}`, cả hai nằm trong DOM, `html[data-lang=vi|both|en]` quyết định hiển thị | Đổi ngôn ngữ không vẽ lại, không mất trạng thái widget. Mặc định `both` (Việt to, Anh nhỏ bên dưới). |
 | FSRS: vendor `ts-fsrs` 5.4.2 bản UMD (`vendor/ts-fsrs.umd.js`, MIT), tắt short-term steps, không fuzz, tối đa 180 ngày | Trẻ học mỗi ngày một lượt nên mọi lần chấm đều hẹn ≥1 ngày; thẻ "Quên" được hỏi lại ngay trong phiên bởi UI. |
 | Video = thẻ link mở tab mới, không nhúng iframe YouTube | Trình phát nhúng YouTube thường từ chối chạy từ file:// (thiếu referrer). Link luôn chạy. |
-| PhET = iframe chỉ nạp khi bé bấm, có kiểm `navigator.onLine`, thông báo dự phòng, link mở tab mới, ghi công CC BY 4.0 | PhET luôn là phần PHỤ. Mỗi bài bắt buộc có widget tự viết chạy offline. |
+| PhET = iframe chỉ nạp khi bé bấm, có kiểm `navigator.onLine`, thông báo dự phòng, link mở tab mới, ghi công CC BY-NC 4.0 (giấy phép từ 29/03/2026; chỉ dùng phi thương mại) | PhET luôn là phần PHỤ. Mỗi bài bắt buộc có widget tự viết chạy offline. |
 | Test: `node --test` trên lõi không DOM (nạp script vào `vm`) + Playwright e2e qua file:// | Không thêm dependency cho app. Playwright chỉ dùng trên máy dựng. |
 
 ## 2. Cây thư mục và chủ file
