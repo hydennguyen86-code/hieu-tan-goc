@@ -193,7 +193,7 @@ test('nothing scary: no tumour / cancer words anywhere (text, alt, svg, widget m
 });
 
 test('every figure has a bilingual alt, vi/en texts come in pairs, svg is well formed', () => {
-  assert.equal(figures.length, 18);
+  assert.equal(figures.length, 19);
   figures.forEach(({ where, fig }) => {
     assert.ok(fig.alt && fig.alt.vi.trim() && fig.alt.en.trim(), where + ' alt');
     assert.ok(!VN.test(fig.alt.en), where + ' alt en has Vietnamese letters');

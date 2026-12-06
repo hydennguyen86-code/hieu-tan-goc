@@ -36,7 +36,7 @@ const TASK_IDS = plain(steps.explore.tasks.map((t) => t.id));
 /* ---------- (a) schema, ids, owner ---------- */
 test('lesson registers, is version 3, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(KL.nodes[ID].grade, 3);
   assert.equal(KL.nodes[ID].subject, 'science');

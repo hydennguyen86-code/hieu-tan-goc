@@ -105,7 +105,7 @@ test('new angle-sum questions: ids are new and practice / apply stay inside the 
   assert.equal(steps.practice.questions.length, 8);
   assert.equal(steps.apply.questions.length, 3);
   assert.equal(steps.practice.questions.filter((q) => q.kind === 'compute').length, 2);
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
 });
 
 test('p-equal-base: ∠B = ∠C = (180 − 40) : 2 = 70°, and the figure draws 40°, 70°, 70° with the labels at the right corners', () => {

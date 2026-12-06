@@ -166,7 +166,7 @@
 
   KL.registerLesson({
     id: 's3-climate-zones',
-    version: 3,
+    version: 4,
     minutes: 20,
     summary: { vi: 'Cùng một Mặt Trời, sao xích đạo nóng còn hai cực đầy băng? Trái Đất có 5 đới khí hậu.', en: 'Same Sun, so why is the equator hot and the poles icy? The Earth has 5 climate zones.' },
 
@@ -295,6 +295,7 @@
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
+        links: [{ lesson: 's3-day-night', note: { vi: 'Ôn lại cách Trái Đất tự quay tạo ngày và đêm.', en: 'Review how Earth spinning creates day and night.' } }],
         figure: { svg: figMap,
           alt: { vi: 'Sơ đồ: quả địa cầu tô 5 đới khí hậu, Việt Nam tô đỏ trong đới nóng. Bốn ô: đới nóng có cây dừa và voi; đới ôn hoà có bốn mùa với cây phong, cây táo; đới lạnh có băng tuyết và gấu trắng; gần cực nắng chiếu xiên.', en: 'Map: a globe in 5 climate zones, Viet Nam in red in the hot zone. Four boxes: the hot zone with a coconut palm and an elephant; the temperate zone with four seasons, a maple and an apple tree; the cold zone with ice, snow and a polar bear; near the poles sunlight is slanted.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
@@ -397,7 +398,8 @@
         intro: { vi: 'Nắng chiếu thẳng hay chiếu xiên có ngay quanh con, mỗi ngày.', en: 'Straight and slanted sunlight are all around you, every day.' },
         figure: { svg: picSlant, alt: { vi: 'Bên trái: 3 tia nắng chiếu thẳng xuống, vệt sáng ngắn. Bên phải: 3 tia nắng chiếu xiên, vệt sáng dài.', en: 'Left: 3 sunbeams shine straight down, a short sunny patch. Right: 3 slanted sunbeams, a long patch.' } },
         questions: [
-          { id: 'a-noon', type: 'mcq', kind: 'real-world',
+          { id: 'a-noon', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Nắng chiếu thẳng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Straight sun</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Gom chỗ nhỏ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Small bright spot</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Trưa nóng gắt</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Strong at noon</text></g></svg>", alt: { vi: 'Sơ đồ góc chiếu Mặt Trời buổi trưa và buổi chiều.', en: 'Diagram comparing straight noon sunlight and slanted afternoon sunlight.' } },
             prompt: { vi: 'Buổi trưa Mặt Trời ở cao, chiều tối Mặt Trời ở thấp. Lúc nào nắng gắt hơn?', en: 'At noon the Sun is high; late in the day it is low. When is the sunshine stronger?' },
             options: [
               { text: { vi: 'Buổi trưa, vì nắng chiếu gần thẳng.', en: 'At noon, as it shines nearly straight.' }, correct: true, feedback: { vi: 'Đúng. Nắng gần thẳng dồn vào chỗ nhỏ nên gắt. Vì thế buổi trưa con nên đội mũ.', en: 'Yes. Nearly straight sunlight is crowded into a small spot, so it is strong. That is why you wear a hat at noon.' } },

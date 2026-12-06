@@ -191,7 +191,7 @@
 
   KL.registerLesson({
     id: 'p6-moon',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: bi('Mặt Trăng không tự phát sáng, vậy vì sao có đêm Trăng tròn, có đêm chỉ thấy một nửa, có đêm chẳng thấy đâu?',
       'The Moon makes no light of its own, so why is it full on some nights, half on others, and missing on others?'),
@@ -329,6 +329,8 @@
           { svg: picCycle, alt: bi('Tám hình Trăng nối nhau trong một Tuần Trăng 29,5 ngày, từ Không Trăng ngày mùng 1 tới Trăng tròn ngày rằm rồi khuyết dần.', 'Eight Moon shapes in one 29.5-day lunar cycle, from the new Moon on day 1 to the full Moon on day 15 and back.'),
             text: bi('Một Tuần Trăng khoảng 29,5 ngày. Rằm thì Trăng tròn.', 'One lunar cycle is about 29.5 days. Day 15 brings the full Moon.') }
         ]
+      ,
+        links: [{"lesson":"s3-day-night","note":{"vi":"Cũng như ngày và đêm trên Trái Đất, Mặt Trăng luôn có một nửa được Mặt Trời chiếu sáng.","en":"Just like day and night on Earth, half of the Moon is always lit by the Sun."}},{"lesson":"p7-light-shadow","note":{"vi":"Đường truyền thẳng của ánh sáng giải thích vì sao ta thấy các pha Mặt Trăng và hiện tượng nhật thực, nguyệt thực.","en":"Straight-line light paths explain Moon phases as well as solar and lunar eclipses."}}]
       },
 
       /* 5 ---------------------------------------------------------------- */
@@ -427,6 +429,7 @@
             ],
             explain: bi('Mảnh và sáng bên phải là đầu tháng; mảnh và sáng bên trái là cuối tháng.', 'Thin and lit on the right is the start of the month; thin and lit on the left is the end.') },
           { id: 'a-model', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 502\" role=\"img\" aria-label=\"Sơ đồ nối ngày và đêm lớp 3 với pha Mặt Trăng lớp 6\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Ngày và đêm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Day and night</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Nửa hướng Mặt Trời sáng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">The half facing the Sun is lit</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Trái Đất và Mặt Trăng không tự</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"190\" font-size=\"22\">sáng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"213\" font-size=\"18\">Neither body shines on its own</text></g><path d=\"M200,237 L200,265 M193,256 L200,265 L207,256\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"271\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"305\" font-size=\"22\">Lớp 6: Các pha Mặt Trăng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"18\">Gr 6: Moon phases</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"362\" font-size=\"24\">Góc nhìn từ Trái Đất đổi</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"387\" font-size=\"19\">The view from Earth changes</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"419\" font-size=\"22\">Thấy phần sáng khác nhau mỗi</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"447\" font-size=\"22\">đêm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"470\" font-size=\"18\">Viewing angle changes each night</text></g></svg>", alt: {"vi":"Giống hiện tượng ngày và đêm, Mặt Trăng luôn có một nửa được Mặt Trời chiếu sáng; pha thay đổi do góc nhìn từ Trái Đất.","en":"Like day and night, half the Moon is always sunlit; phases change because of our viewing angle from Earth."} },
             prompt: bi('Ở bài ngày và đêm, nửa Trái Đất hướng về Mặt Trời là ban ngày. Điều đó giống gì ở Mặt Trăng?', 'In the day-and-night lesson, the half of the Earth facing the Sun has daytime. What is the same for the Moon?'),
             options: [
               { text: bi('Nửa hướng về Mặt Trời của Mặt Trăng luôn sáng', 'The Moon\'s Sun-facing half is always lit'), correct: true, feedback: bi('Đúng là cùng một ý: vật nào không tự phát sáng cũng chỉ sáng nửa hướng về Mặt Trời.', 'It is the same idea: anything that makes no light is lit only on the half facing the Sun.') },

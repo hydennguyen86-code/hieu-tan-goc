@@ -54,7 +54,7 @@
     option('Đèn sáng hơn.', 'It gets brighter.', 'Không có dòng điện chạy qua đèn khi mạch bị hở.', 'An open loop carries no current through the lamp.')
   ]);
   KL.registerLesson({
-    id: 'p8-circuits', version: 3, minutes: 28,
+    id: 'p8-circuits', version: 4, minutes: 28,
     summary: q('Vì sao đèn pin tắt khi chỉ hở một chỗ? Con thử đóng, ngắt và đổi cực pin trong mô phỏng.',
       'Why does one break turn a torch off? Try closing, breaking and reversing a simple circuit.'),
     terms: [q('dòng điện', 'electric current'), q('nguồn điện', 'power source'), q('mạch kín', 'closed circuit'),
@@ -107,7 +107,11 @@
       summary: {
         figure: figure(map, 'Sơ đồ nối mạch điện với nguồn điện, đường kín và chiều từ cực dương đến cực âm ở mạch ngoài.',
           'A map of the source, closed loop and external direction from positive to negative.'),
-        keyPoints: [symbolTile, closeTile, cutTile, directionTile]
+        keyPoints: [symbolTile, closeTile, cutTile, directionTile],
+        links: [
+          { lesson: 'c7-atom', note: q('Ở Hoá 7, con đã biết electron mang điện tích âm. Trong dây kim loại, chính các electron dịch chuyển tạo nên dòng điện.', 'In Grade 7 chemistry you learned that electrons carry negative charge. In a metal wire, moving electrons form electric current.') },
+          { lesson: 'p7-electromagnet', note: q('Nam châm điện ở lớp 7 cũng cần một mạch kín có nguồn điện — ngắt công tắc là mất dòng điện và mất từ tính.', 'A Grade 7 electromagnet also needs a closed circuit with a power source — opening the switch stops the current and turns off the magnet.') }
+        ]
       },
       practice: { questions: [
         mcq('one-contact', 'find-error', 'Một bạn nối một đầu bóng đèn với pin rồi mong đèn sáng. Bạn ấy thiếu gì?', 'A friend connects one lamp terminal to the cell. What is missing?', [
@@ -125,11 +129,26 @@
           option('Cực âm của pin.', 'The negative terminal.', 'Vạch ngắn mới chỉ cực âm.', 'The short line is the negative terminal.'),
           option('Tiếp điểm công tắc.', 'A switch contact.', 'Công tắc có các tiếp điểm và cần gạt riêng.', 'A switch has separate contacts and a moving arm.')
         ]),
-        mcq('electrons', 'explain', 'Trong dây kim loại, electron dịch chuyển so với chiều dòng điện quy ước thế nào?', 'In a metal wire, how does electron drift compare with conventional current?', [
+        Object.assign(mcq('electrons', 'connect', 'Trong dây kim loại, electron dịch chuyển so với chiều dòng điện quy ước thế nào?', 'In a metal wire, how does electron drift compare with conventional current?', [
           option('Theo chiều ngược lại.', 'In the opposite direction.', 'Electron mang điện âm. Chiều dòng điện quy ước ngược chiều dịch chuyển của electron.', 'Electrons carry negative charge. Conventional current is opposite to their drift.', true),
           option('Theo đúng cùng chiều.', 'In the same direction.', 'Quy ước theo chiều chuyển động của điện tích dương.', 'The convention follows the motion of positive charge.'),
           option('Theo hai chiều như nhau.', 'Equally in both directions.', 'Khi có dòng điện, electron có một chiều dịch chuyển trung bình.', 'When current flows, electrons drift on average in one direction.')
-        ])
+        ]), {
+          figure: figure(S.card(
+            S.t(200, 36, 'Electron (Hoá 7) trong dây', 'Electrons (Chem 7) in a wire', { size: 22, weight: 800, fill: '#0369a1' }) +
+            '<rect x="24" y="76" width="352" height="64" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>' +
+            '<text x="50" y="118" text-anchor="middle" fill="#b91c1c" font-size="30" font-weight="800">+</text>' +
+            '<text x="350" y="118" text-anchor="middle" fill="#1e3a8a" font-size="30" font-weight="800">−</text>' +
+            '<circle cx="130" cy="108" r="20" fill="#1d4ed8"/><text x="130" y="115" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">e<tspan dy="-8" font-size="18">−</tspan></text>' +
+            '<circle cx="200" cy="108" r="20" fill="#1d4ed8"/><text x="200" y="115" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">e<tspan dy="-8" font-size="18">−</tspan></text>' +
+            '<circle cx="270" cy="108" r="20" fill="#1d4ed8"/><text x="270" y="115" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">e<tspan dy="-8" font-size="18">−</tspan></text>' +
+            S.arrow(320, 162, 80, 162, '#1d4ed8', 4) +
+            S.t(200, 196, 'Electron: cực (−) → cực (+)', 'Electrons: (−) → (+)', { size: 22, weight: 700, fill: '#1e3a8a' }) +
+            S.arrow(80, 244, 320, 244, '#b91c1c', 4) +
+            S.t(200, 278, 'Dòng điện quy ước: (+) → (−)', 'Conventional current: (+) → (−)', { size: 22, weight: 700, fill: '#991b1b' }), 316),
+            'Sơ đồ nối electron mang điện âm (Hoá 7) với dòng điện trong dây kim loại: electron dịch chuyển từ cực âm sang cực dương, ngược chiều dòng điện quy ước (+ sang −).',
+            'Diagram linking negatively charged electrons (Chem 7) to metal-wire circuits: electrons drift from negative to positive, opposite to conventional current (+ to −).')
+        })
       ] },
       apply: {
         intro: q('Con lần theo từng đoạn dây trên mô hình để tìm chỗ hở.', 'Trace each wire in the model to find any gap.'),

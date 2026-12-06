@@ -152,7 +152,7 @@
 
   KL.registerLesson({
     id: 'm3-roman',
-    version: 4,
+    version: 5,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('“Chương IV” là chương 4 chứ không phải 6. Con học đọc, viết và so sánh số La Mã, cả trên mặt đồng hồ.', '“Chapter IV” is chapter 4, not 6. Read, write and compare Roman numerals, even on a clock face.'),
@@ -307,13 +307,13 @@
             wrongFeedback: q('Đổi XIV ra 14, VI ra 6, rồi cộng hai số.', 'Change XIV to 14 and VI to 6, then add.'),
             explain: q('14 + 6 = 20, viết La Mã là XX.', '14 + 6 = 20, in Roman numerals XX.') }),
 
-          question('p-connect', 'mcq', 'connect', q('Bài xem đồng hồ: kim ngắn chỉ 7 giờ. Mặt đồng hồ La Mã ghi chỗ ấy là gì?', 'From the clock lesson: the short hand shows 7 o’clock. What does a Roman dial write there?'), {
+          Object.assign(question('p-connect', 'mcq', 'connect', q('Bài xem đồng hồ: kim ngắn chỉ 7 giờ. Mặt đồng hồ La Mã ghi chỗ ấy là gì?', 'From the clock lesson: the short hand shows 7 o’clock. What does a Roman dial write there?'), {
             options: [
               choice(q('VII', 'VII'), q('Đúng: 5 + 2 = 7.', 'Right: 5 + 2 = 7.'), true),
               choice(q('IV', 'IV'), q('IV là 4. Chỗ 4 giờ ở bên phải mặt đồng hồ, còn 7 giờ ở dưới bên trái.', 'IV is 4. The 4 sits on the right of the dial; 7 is low on the left.')),
               choice(q('XVII', 'XVII'), q('XVII là 17, mặt đồng hồ chỉ có 12 số.', 'XVII is 17, and a dial only has 12 numbers.'))
             ],
-            explain: q('Hai bài dùng cùng một mặt số, chỉ khác cách ghi.', 'Both lessons use the same dial, only the writing differs.') }),
+            explain: q('Hai bài dùng cùng một mặt số, chỉ khác cách ghi.', 'Both lessons use the same dial, only the writing differs.') }), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 398\" role=\"img\" aria-label=\"Sơ đồ nối mặt đồng hồ số thường với mặt đồng hồ số La Mã tại vị trí 7 giờ\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"166\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Mặt đồng hồ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Clock face</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Kim ngắn chỉ số 7</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Short hand points to 7</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">7 = 5 + 2</text><path d=\"M200,186 L200,214 M193,205 L200,214 L207,205\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"220\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"254\" font-size=\"22\">Số La Mã trên đồng hồ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"18\">Roman clock numeral</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"311\" font-size=\"24\">V + II = VII</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"343\" font-size=\"22\">Viết V trước, thêm II sau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"18\">Write V then II for 7</text></g></svg>", alt: {"vi":"Số 7 trên mặt đồng hồ bằng 5 cộng 2 nên viết bằng chữ số La Mã là VII.","en":"7 on a clock face is 5 plus 2, written as VII in Roman numerals."} } }),
 
           question('p-clock-eleven', 'mcq', 'real-world', q('Đồng hồ chỉ mấy giờ?', 'What time does the clock show?'), {
             figure: { svg: picEleven, alt: q('Đồng hồ số La Mã, kim ngắn chỉ XI, kim dài chỉ XII.', 'A Roman numeral clock; the short hand points to XI, the long hand to XII.') },

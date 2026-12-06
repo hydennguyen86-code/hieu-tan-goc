@@ -294,7 +294,7 @@
 
   KL.registerLesson({
     id: 's4-water',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Làn trắng bốc lên từ nồi nước sôi có phải hơi nước không? Con cùng tìm hiểu về nước và ba thể của nước.', 'Is the white cloud over a boiling pot really water vapour? Explore water and its three states.'),
 
@@ -450,6 +450,8 @@
           { svg: figSteam, alt: q('Sát miệng nồi là hơi nước không nhìn thấy. Làn trắng là giọt nước li ti.', 'Just above the pot is invisible vapour. The white mist is tiny drops.'),
             text: q('Hơi nước không nhìn thấy được.', 'You cannot see water vapour.') }
         ]
+      ,
+        links: [{"lesson":"s3-states","note":{"vi":"Ở lớp 3 con đã làm quen với ba thể rắn, lỏng, khí; bài này đi sâu vào tính chất và sự chuyển thể của nước.","en":"Grade 3 introduced solids, liquids and gases; here you explore water’s properties and state changes."}},{"lesson":"s4-water-cycle","note":{"vi":"Sự bay hơi và ngưng tụ của nước chính là động lực tạo nên mây và mưa trong vòng tuần hoàn nước.","en":"Evaporation and condensation of water drive clouds and rain in the water cycle."}}]
       },
 
       /* 5 ---------------------------------------------------------------- */
@@ -539,7 +541,8 @@
       apply: {
         intro: q('Nước ở quanh con, trong bếp, ngoài sân, ngoài ruộng muối. Con giúp mọi người nhé.', 'Water is all around you: in the kitchen, in the yard, at the salt fields. Help everyone out.'),
         questions: [
-          { id: 'a-slope', type: 'mcq', kind: 'real-world',
+          { id: 'a-slope', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 474\" role=\"img\" aria-label=\"Sơ đồ nối tính chảy từ cao xuống thấp của nước với thiết kế sân nhà dốc về cống\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Tính chất của nước lỏng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Property of liquid water</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Chảy từ cao → thấp</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Flows from high → low</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Không có hình dạng cố định</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Flows downhill with no fixed shape</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Ứng dụng đời sống</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Everyday design</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Sân dốc về phía cống</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">The yard slopes to the drain</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Nước mưa thoát nhanh, không</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"419\" font-size=\"22\">đọng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"442\" font-size=\"18\">Rain drains quickly without puddles</text></g></svg>", alt: {"vi":"Vì nước luôn chảy từ nơi cao xuống nơi thấp nên sân nhà được làm dốc nhẹ về phía cống thoát nước.","en":"Because water flows from higher to lower places, courtyards slope gently toward the drain."} },
             prompt: q('Vì sao người ta làm sân nhà hơi dốc về phía cái cống?', 'The yard is built sloping a little towards the drain. Why?'),
             options: [
               { text: q('Để nước chảy xuôi vào cống', 'So water runs down into the drain'), correct: true, feedback: q('Đúng rồi! Vì nước chảy từ chỗ cao xuống chỗ thấp nên sân dốc giúp nước tự chảy vào cống.', 'Yes. Water flows from high to low, so the slope sends it into the drain by itself.') },

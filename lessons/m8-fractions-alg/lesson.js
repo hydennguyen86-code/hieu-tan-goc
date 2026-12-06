@@ -239,7 +239,7 @@
 
   KL.registerLesson({
     id: 'm8-fractions-alg',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Vì sao 36/v là một phân thức, và vì sao không được cắt x trong (x + 4)/(x + 2)? Con học tử thức, mẫu thức, điều kiện xác định và tính chất cơ bản.',
       'Why is 36/v an algebraic fraction, and why must you not cross x in (x + 4)/(x + 2)? Learn tops, bottoms, the domain, and the basic property.'),
@@ -483,6 +483,10 @@
 
           { id: 'p-connect', type: 'mcq', kind: 'connect', skills: ['apply'],
             prompt: q('Nhờ (x + 2)(x − 2) = x² − 4 đã học, tử của (x² − 4)/(x + 2) có nhân tử chung với mẫu là gì?', 'Using (x + 2)(x − 2) = x² − 4, which factor of the top of (x² − 4)/(x + 2) is shared with the bottom?'),
+            figure: {
+              svg: "<svg viewBox=\"0 0 400 371\" role=\"img\" aria-label=\"Sơ đồ nối phân tích nhân tử với rút gọn phân thức\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phân tích nhân tử</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Factoring</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">x² − 4 = (x + 2)(x − 2)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Tách tử thành tích</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Write top as a product</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"139\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Rút gọn phân thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Reduce fraction</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"307\" font-size=\"22\">(x + 2)(x − 2)</text><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"339\" font-size=\"22\">x + 2</text></svg>",
+              alt: q('Phân tích tử thành tích ở bài trước giúp lộ rõ nhân tử chung với mẫu để rút gọn.', 'Factoring the top reveals the common factor shared with the bottom.')
+            },
             options: [
               { text: q('x + 2', 'x + 2'), correct: true, feedback: q('Đúng: tử = (x + 2)(x − 2) nên cắt được x + 2, còn lại x − 2.', 'Right: the top is (x + 2)(x − 2), so x + 2 crosses and x − 2 remains.') },
               { text: q('x − 2', 'x − 2'), feedback: q('Mẫu x + 2 không có nhân tử x − 2, nên không cắt được.', 'The bottom x + 2 has no factor x − 2, so nothing crosses.') },

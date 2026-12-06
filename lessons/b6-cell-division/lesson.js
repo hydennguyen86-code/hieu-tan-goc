@@ -244,7 +244,7 @@
 
   KL.registerLesson({
     id: 'b6-cell-division',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Lúc mới sinh con dài khoảng 50 cm, giờ con cao gần gấp ba. Tế bào trong người con có to gấp ba không, hay có chuyện gì khác?',
       'You were about 50 cm long at birth and now you are almost three times as tall. Did your cells get three times bigger, or did something else happen?'),
@@ -479,6 +479,20 @@
             explain: q('Lớn lên làm tế bào to ra; phân chia làm số tế bào tăng.', 'Growth makes a cell bigger; division makes more cells.') },
 
           { id: 'p-connect-parts', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Tế bào mẹ: 3 phần chính', 'Parent cell: 3 main parts', { size: 22, weight: 700, fill: '#7c3aed' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#dc2626', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Bước 1: nhân chia đôi', 'Step 1: the nucleus divides', { size: 22, weight: 700, fill: '#dc2626' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Bước 2: thành 2 tế bào con', 'Step 2: two new cells', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(200, 316, 'Mỗi tế bào con đều có nhân', 'Each new cell gets a nucleus', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Tế bào: từ tế bào mẹ gồm 3 phần chính, nhân chia đôi trước rồi tế bào chất tách thành 2 tế bào con.', 'Bridge diagram to Cells: from a parent cell with 3 main parts, the nucleus divides first, then cytoplasm splits into 2 daughter cells.')
+            },
             prompt: q('Ở bài trước con đã học ba thành phần chính của tế bào: màng tế bào, tế bào chất, nhân. Khi tế bào phân chia, thành phần nào chia trước?', 'Last lesson you met the three main parts of a cell: the cell membrane, the cytoplasm and the nucleus. When a cell divides, which part divides first?'),
             options: [
               { text: q('Nhân', 'The nucleus'), correct: true,

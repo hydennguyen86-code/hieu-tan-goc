@@ -133,7 +133,7 @@
 
   KL.registerLesson({
     id: 'b6-classification',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Trên Trái Đất có hàng triệu loài sinh vật. Làm sao các nhà khoa học xếp chúng gọn gàng, và làm sao gọi đúng tên một con vật lạ?',
       'There are millions of kinds of living things on Earth. How do scientists sort them neatly, and how can you name an animal you have never seen?'),
@@ -277,6 +277,10 @@
             text: q('Tên khoa học: tên giống (chi) rồi tên loài.', 'Scientific name: genus, then species.') },
           { svg: picKey, alt: KEY_ALT,
             text: q('Khoá lưỡng phân: mỗi bước tách hai nhóm bằng một đặc điểm đối lập.', 'Dichotomous key: each step splits in two by one opposite feature.') }
+        ],
+        links: [
+          { lesson: 'b6-cells', note: q('Phân biệt tế bào nhân sơ và nhân thực ở bài Tế bào giúp tách giới Khởi sinh khỏi bốn giới sinh vật còn lại.', 'Telling prokaryotic from eukaryotic cells in the Cells lesson separates Monera from the other four kingdoms.') },
+          { lesson: 's3-animal-parts', note: q('Đặc điểm bên ngoài của động vật (chân, cánh, lông, vảy) là cơ sở để lập khoá lưỡng phân.', 'External animal traits (legs, wings, feathers, scales) are the basis for building a dichotomous key.') }
         ]
       },
 
@@ -306,7 +310,21 @@
             ],
             explain: q('Nấm không tự làm ra chất dinh dưỡng như cây, nên nấm ở giới riêng.', 'Fungi cannot make their own food like plants, so they have their own kingdom.') },
 
-          { id: 'p-bacteria', type: 'mcq', kind: 'explain',
+          { id: 'p-bacteria', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Tế bào nhân sơ (bài Tế bào)', 'Prokaryotic cell (Cells)', { size: 22, weight: 700, fill: '#b45309' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Vi khuẩn: đơn bào', 'Bacteria: one cell', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Giới Khởi sinh (5 giới)', 'Kingdom Monera (5 kingdoms)', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(200, 316, 'Nhân sơ → giới Khởi sinh', 'Prokaryote → kingdom Monera', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Tế bào: đặc điểm tế bào nhân sơ và đơn bào giúp xếp vi khuẩn vào giới Khởi sinh trong 5 giới sinh vật.', 'Bridge diagram to Cells: prokaryotic single-celled structure places bacteria in kingdom Monera among the 5 kingdoms.')
+            },
             prompt: q('Vi khuẩn là cơ thể đơn bào, nhân sơ. Vi khuẩn thuộc giới nào?', 'A bacterium is single-celled and prokaryotic. Which kingdom is it in?'),
             options: [
               { text: q('Giới Khởi sinh', 'Monera'), correct: true, feedback: q('Đúng. Chỉ giới Khởi sinh có tế bào nhân sơ (chưa có nhân hoàn chỉnh).', 'Right. Only Monera has prokaryotic cells (no true nucleus).') },

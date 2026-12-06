@@ -45,7 +45,7 @@ const chains = () => steps.why.blocks.filter((b) => b.type === 'chain');
 /* ---------- (a) schema ---------- */
 test('lesson registers once, is version 3, grade 3 science, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 4, 'review fixes bumped version to 4');
+  assert.equal(lesson.version, 5, 'review fixes bumped version to 4');
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(lesson.minutes, 20);
   assert.equal(KL.nodes[ID].grade, 3);

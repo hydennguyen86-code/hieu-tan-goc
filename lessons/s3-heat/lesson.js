@@ -111,7 +111,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-heat', version: 3, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-heat', version: 4, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Con đọc nhiệt kế °C, thấy nhiệt chạy từ cốc nóng sang cốc lạnh, và biết kim loại dẫn nhiệt tốt còn nhựa, gỗ dẫn nhiệt kém.',
       'Read a thermometer in °C, watch heat move from the hot cup to the cold one, and see that metal conducts heat well while plastic and wood do not.'),
     terms: [
@@ -202,6 +202,7 @@
           choice(q('Tự con rót nước sôi vào cốc của mình', 'Pour the boiling water into your own cup by yourself'), q('Việc gần nước sôi cần người lớn làm.', 'Anything near boiling water needs a grown-up.'))
         ], q('Con chỉ đọc số trên nhiệt kế, không tự đụng nước sôi.', 'Children read the numbers; grown-ups handle the boiling water.'), potCard),
         { id: 'p-jobs', type: 'multi', kind: 'connect',
+          figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Đọc thang đo</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Read a scale</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Nhiệt kế (°C)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Thermometer</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Đo nóng lạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Measure heat</text></g></svg>", alt: { vi: 'Sơ đồ nối kĩ năng đọc thang đo Toán với đọc nhiệt kế.', en: 'Diagram linking maths scale reading with reading a thermometer.' } },
           prompt: q('Bài Toán đo lường cho con đọc thang. Việc nào cần đọc nhiệt kế?', 'The maths measurement lesson had you read a scale. Which jobs need a thermometer?'),
           options: [
             choice(q('Xem nước tắm ấm chưa', 'Checking whether bath water is warm'), q('Nhiệt kế cho biết số °C của nước tắm.', 'A thermometer shows the bath water’s °C number.'), true),

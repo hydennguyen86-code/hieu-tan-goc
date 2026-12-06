@@ -323,7 +323,7 @@
 
   KL.registerLesson({
     id: 'm8-factoring',
-    version: 2,
+    version: 3,
     minutes: 34,
     owner: 'Qoder-dot11',
     title: { vi: 'Phân tích đa thức thành nhân tử', en: 'Factoring a polynomial into factors' },
@@ -959,6 +959,10 @@
           { id: 'a-connect', type: 'mcq', kind: 'connect', skills: ['reason'],
             prompt: { vi: 'Bài lập phương dạy a³ ' + MI + ' b³ = (a ' + MI + ' b)(a² + ab + b²). Điều đó nói gì về x³ ' + MI + ' 27?',
               en: 'The cubes lesson taught a³ ' + MI + ' b³ = (a ' + MI + ' b)(a² + ab + b²). What does that say about x³ ' + MI + ' 27?' },
+            figure: {
+              svg: "<svg viewBox=\"0 0 400 450\" role=\"img\" aria-label=\"Sơ đồ nối hiệu hai lập phương với phân tích x³ − 27\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"218\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Hiệu hai lập</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"76\" font-size=\"22\">phương</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"99\" font-size=\"18\">Earlier: Difference of cubes</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"131\" font-size=\"22\">a³ − b³ = (a − b)(a² + ab +</text><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"159\" font-size=\"22\">b²)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"191\" font-size=\"22\">Mẫu tổng quát</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"214\" font-size=\"18\">General pattern</text></g><path d=\"M200,238 L200,266 M193,257 L200,266 L207,257\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"272\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"306\" font-size=\"22\">Phân tích thành nhân tử</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"329\" font-size=\"18\">Factoring x³ − 27</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"363\" font-size=\"24\">x³ − 27 = x³ − (?)³</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"395\" font-size=\"22\">Tìm a = x và b = ?</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"418\" font-size=\"18\">Match a = x and b = ?</text></g></svg>",
+              alt: { vi: 'Nhận ra 27 là lập phương của số nào để áp dụng ngay mẫu hiệu hai lập phương.', en: 'Recognise 27 as a cube to apply the difference-of-cubes pattern directly.' }
+            },
             options: [
               { text: { vi: 'Lấy b = 3 vì 27 = 3³, được (x ' + MI + ' 3)(x² + 3x + 9)', en: 'Take b = 3 since 27 = 3³, giving (x ' + MI + ' 3)(x² + 3x + 9)' }, correct: true,
                 feedback: { vi: 'Đúng mẫu với a = x, b = 3.', en: 'Exactly the pattern with a = x and b = 3.' } },

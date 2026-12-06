@@ -282,7 +282,7 @@
 
   KL.registerLesson({
     id: 'p8-pressure',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Cùng một viên gạch, sao đặt kiểu này lún sâu, kiểu kia lún nông? Vì sao dao sắc dễ cắt, còn ván trượt lại giúp đi trên tuyết không bị lún?',
       'The same brick sinks deep one way and only a little another way. Why? Why does a sharp knife cut easily, and why do skis keep you on top of snow?'),
@@ -542,6 +542,23 @@
             explain: q('Cùng F, S giảm một nửa thì p tăng gấp đôi. Vì thế đứng một chân trên cát sẽ lún sâu hơn.', 'Same F, half the S: p doubles. That is why standing on one foot sinks deeper into sand.') },
 
           { id: 'p-friction', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: pic(
+                T(200, 36, 'Cùng một viên gạch 20 N', 'The same 20 N brick', { size: 22, weight: 800, fill: INK }) +
+                line(20, 190, 380, 190, EDGE, 3) +
+                bricks(40, 190, FACE.big, 5, 1) +
+                bricks(262, 190, FACE.small, 5, 1) +
+                arr(168, 150, 244, 150, MUTED, 4) +
+                T(95, 222, 'nằm ngang', 'lying flat', { size: 22, weight: 700, fill: INK }) +
+                T(296, 222, 'dựng đứng', 'upright', { size: 22, weight: 700, fill: INK }) +
+                rect(14, 266, 372, 120, '#eff6ff', BLUE, 12) +
+                T(200, 298, 'Ma sát trượt (Lớp 7)', 'Sliding friction (Grade 7)', { size: 22, weight: 800, fill: NAVY }) +
+                T(200, 352, 'Cùng F → ma sát gần như cũ', 'Same F → friction about the same', { size: 22, weight: 700, fill: BLUE }) +
+                rect(14, 396, 372, 120, '#fef2f2', RED, 12) +
+                T(200, 428, 'Áp suất p = F / S', 'Pressure p = F / S', { size: 22, weight: 800, fill: RED }) +
+                T(200, 482, 'S nhỏ đi → p tăng lên', 'Smaller S → bigger p', { size: 22, weight: 700, fill: RED }), 530),
+              alt: q('Sơ đồ so sánh dựng đứng viên gạch: ma sát trượt (Lớp 7) gần như không đổi, còn áp suất p = F/S tăng vì S giảm.', 'Diagram comparing standing a brick upright: sliding friction (Grade 7) stays nearly the same, while pressure p = F/S rises as S shrinks.')
+            },
             prompt: q('Ở bài Lực ma sát, dựng viên gạch đứng lên thì lực kéo để gạch trượt gần như không đổi. Còn áp suất của gạch lên sàn thì sao?',
               'In the Friction lesson, standing a brick on its end hardly changed the pull needed to slide it. What about its pressure on the floor?'),
             options: [
