@@ -540,14 +540,14 @@
             explain: { vi: '−3 + 5 = 2°C. Từ −3 đi lên 3 nấc tới 0, còn 2 nấc nữa tới 2.', en: '-3 + 5 = 2°C. From -3 climb 3 notches to 0, then 2 more to 2.' } },
 
           { id: 'p-water', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Mực nước hồ đang thấp hơn vạch chuẩn 3/4 m. Sau mưa, mực nước dâng thêm 1/2 m. Mực nước mới còn thấp hơn vạch chuẩn bao nhiêu mét? Ghi số thập phân dương.', en: 'A lake is 3/4 m below the mark. After rain the level rises 1/2 m. How many metres below the mark is the new level? Enter a positive decimal.' },
-            answer: 0.25, tolerance: 0.001, unit: { vi: 'm', en: 'm' },
+            prompt: { vi: 'Mực nước hồ đang thấp hơn vạch chuẩn 1,25 m. Sau mưa, mực nước dâng thêm 3/4 m. Mực nước mới còn thấp hơn vạch chuẩn bao nhiêu mét? Ghi số thập phân dương.', en: 'A lake is 1.25 m below the mark. After rain the level rises 3/4 m. How many metres below the mark is the new level? Enter a positive decimal.' },
+            answer: 0.5, tolerance: 0.001, unit: { vi: 'm', en: 'm' },
             commonErrors: [
-              { value: 1.25, feedback: { vi: 'Con cộng 3/4 + 1/2 = 5/4, bỏ dấu âm của mực nước ban đầu. Mực nước bắt đầu ở −3/4, và dâng thêm 1/2 nghĩa là −3/4 + 1/2.', en: 'You added 3/4 + 1/2 = 5/4, dropping the sign of the starting level. It starts at -3/4; rising 1/2 is -3/4 + 1/2.' } },
-              { value: -0.25, feedback: { vi: '−1/4 là độ cao so với vạch chuẩn (âm nghĩa là dưới vạch). Câu hỏi là "thấp hơn bao nhiêu", nên con ghi độ lớn 1/4 = 0,25.', en: '-1/4 is the height relative to the mark (negative = below). The question asks "how far below", so give the size 1/4 = 0.25.' } }
+              { value: 2, feedback: { vi: 'Con cộng 1,25 + 0,75 = 2, bỏ dấu âm của mực nước ban đầu. Mực nước bắt đầu ở −1,25, và dâng thêm 3/4 nghĩa là −1,25 + 0,75.', en: 'You added 1.25 + 0.75 = 2, dropping the sign of the starting level. It starts at −1.25; rising 3/4 is −1.25 + 0.75.' } },
+              { value: -0.5, feedback: { vi: '−0,5 là độ cao so với vạch chuẩn (âm nghĩa là dưới vạch). Câu hỏi là "thấp hơn bao nhiêu", nên con ghi độ lớn 0,5.', en: '−0.5 is the height relative to the mark (negative = below). The question asks "how far below", so give the size 0.5.' } }
             ],
-            wrongFeedback: { vi: 'Quy đồng mẫu 4 thì −3/4 + 2/4 = −1/4. Mực nước mới ở dưới vạch 1/4 m, tức là 0,25 m.', en: 'Common denominator 4: -3/4 + 2/4 = -1/4. The new level is 1/4 m below the mark, i.e. 0.25 m.' },
-            explain: { vi: '−3/4 + 1/2 = −3/4 + 2/4 = −1/4. Vậy mực nước vẫn còn thấp hơn vạch 0,25 m.', en: '-3/4 + 1/2 = -3/4 + 2/4 = -1/4. Still 0.25 m below the mark.' } },
+            wrongFeedback: { vi: 'Đưa hai số về cùng một dạng: 3/4 = 0,75 (hoặc 1,25 = 5/4). Rồi −1,25 + 0,75 = −0,5. Mực nước mới ở dưới vạch 0,5 m.', en: 'Put both numbers in one form: 3/4 = 0.75 (or 1.25 = 5/4). Then −1.25 + 0.75 = −0.5. The new level is 0.5 m below the mark.' },
+            explain: { vi: 'Số thập phân cũng là số hữu tỉ: −1,25 = −5/4. Vậy −5/4 + 3/4 = −2/4 = −1/2, tức là mực nước vẫn thấp hơn vạch 0,5 m.', en: 'Decimals are rational numbers too: −1.25 = −5/4. So −5/4 + 3/4 = −2/4 = −1/2: still 0.5 m below the mark.' } },
 
           { id: 'p-sign', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bạn Nam tính (−2/3) × (−3/4) = −1/2. Nam sai ở đâu?', en: 'Nam computes (-2/3) × (-3/4) = -1/2. Where is Nam wrong?' },
@@ -602,6 +602,16 @@
               { text: { vi: 'Mẫu Sơn, vì 4 lớn hơn 1', en: 'Mau Son, because 4 is greater than 1' }, feedback: { vi: 'Mẫu Sơn đúng là nơi lạnh nhất, nhưng lí do sai: nhiệt độ ở đó là −4°C chứ không phải 4°C, và −4 < −1. Con phải so sánh các số có dấu: −4 < −1 < 12.', en: 'Mau Son is right, but the reason is wrong: it is −4°C there, not 4°C, and −4 < −1. Compare the signed values: −4 < −1 < 12.' } }
             ],
             explain: { vi: 'So sánh nhiệt độ âm chính là so sánh số hữu tỉ: số càng nhỏ càng lạnh.', en: 'Comparing negative temperatures is comparing rationals: the smaller the number, the colder.' } },
+
+          { id: 'a-mixed', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Bản tin ghi nhiệt độ Mẫu Sơn sáng nay là −1 1/2 °C. Bạn Lan đổi ra phân số: −1 1/2 = −1 + 1/2 = −1/2 °C. Lan đúng hay sai?', en: 'The forecast says Mau Son is −1 1/2 °C this morning. Lan turns it into a fraction: −1 1/2 = −1 + 1/2 = −1/2 °C. Is Lan right?' },
+            options: [
+              { text: { vi: 'Sai: −1 1/2 = −(1 + 1/2) = −3/2 °C', en: 'Wrong: −1 1/2 = −(1 + 1/2) = −3/2 °C' }, correct: true, feedback: { vi: 'Đúng. −1 1/2 là số đối của 1 1/2, nằm giữa −2 và −1 trên trục số. Còn −1/2 nằm giữa −1 và 0, ấm hơn hẳn.', en: 'Right. −1 1/2 is the opposite of 1 1/2, between −2 and −1 on the line. −1/2 sits between −1 and 0, clearly warmer.' } },
+              { text: { vi: 'Đúng, hỗn số là phần nguyên cộng phần phân số', en: 'Right: a mixed number is the whole part plus the fraction part' }, feedback: { vi: 'Với hỗn số dương thì đúng: 1 1/2 = 1 + 1/2. Nhưng −1 1/2 là số đối của 1 1/2, nên dấu trừ áp cho cả hai phần: −(1 + 1/2).', en: 'That holds for a positive mixed number: 1 1/2 = 1 + 1/2. But −1 1/2 is the opposite of 1 1/2, so the minus covers both parts: −(1 + 1/2).' } },
+              { text: { vi: 'Sai: phải nhân hai phần, −1 × 1/2', en: 'Wrong: multiply the parts, −1 × 1/2' }, feedback: { vi: 'Giữa hai phần của hỗn số không có phép nhân. Vả lại −1 × 1/2 vẫn ra −1/2, cùng kết quả sai của Lan.', en: 'There is no multiplication between the parts of a mixed number. Besides, −1 × 1/2 is still −1/2, Lan\'s same wrong result.' } },
+              { text: { vi: 'Sai: phải là −11/2 °C', en: 'Wrong: it is −11/2 °C' }, feedback: { vi: 'Ghép chữ số 1 và 1 thành 11 là sai. −11/2 = −5,5 °C, lạnh hơn bản tin rất nhiều.', en: 'Joining the digits 1 and 1 into 11 is wrong. −11/2 = −5.5 °C, far colder than the forecast.' } }
+            ],
+            explain: { vi: 'Hỗn số âm là số đối của hỗn số dương: −1 1/2 = −(1 + 1/2) = −3/2 = −1,5.', en: 'A negative mixed number is the opposite of the positive one: −1 1/2 = −(1 + 1/2) = −3/2 = −1.5.' } },
 
           { id: 'a-cups', type: 'numeric', kind: 'real-world',
             prompt: { vi: 'Một bình có 3/2 lít nước. Con rót đầy các cốc, mỗi cốc đúng 1/4 lít. Rót được bao nhiêu cốc?', en: 'A jug holds 3/2 litres of water. You fill cups holding exactly 1/4 litre each. How many cups can you fill?' },
