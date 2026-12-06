@@ -239,10 +239,18 @@ KL.defineManifest({
       title: { vi: 'Da và điều hoà thân nhiệt ở người', en: 'Skin and thermoregulation in humans' },
       ref: { vi: 'KHTN 8 · Chương VII Bài 39 (tr. 160–164)', en: 'Science 8 · Chapter VII Lesson 39 (pp. 160–164)' },
       prerequisites: ['b8-nerves-senses'], related: ['b8-excretion'] },
+    { id: 'b8-populations-communities', grade: 8, subject: 'biology', owner: 'Gemini',
+      title: { vi: 'Quần thể và quần xã sinh vật', en: 'Populations and biological communities' },
+      ref: { vi: 'KHTN 8 · Chương VIII Bài 42–43 (tr. 174–179)', en: 'Science 8 · Chapter VIII Lessons 42–43 (pp. 174–179)' },
+      prerequisites: [], related: ['b8-ecosystem'] },
     { id: 'b8-ecosystem', grade: 8, subject: 'biology', owner: 'Opus',
       title: { vi: 'Hệ sinh thái và chuỗi thức ăn', en: 'Ecosystems and food chains' },
       ref: { vi: 'KHTN 8 · Chương VIII Sinh vật và môi trường', en: 'Science 8 · Chapter VIII Living things and the environment' },
       prerequisites: [], related: ['b7-photosynthesis'] },
+    { id: 'b8-environment', grade: 8, subject: 'biology', owner: 'Gemini',
+      title: { vi: 'Cân bằng tự nhiên và bảo vệ môi trường', en: 'Natural balance and environmental protection' },
+      ref: { vi: 'KHTN 8 · Chương VIII Bài 46–47 (tr. 188–194)', en: 'Science 8 · Chapter VIII Lessons 46–47 (pp. 188–194)' },
+      prerequisites: ['b8-ecosystem', 'b8-populations-communities'], related: [] },
 
     /* ---------- Grade 5 (đợt 4) ---------- */
     { id: 'm5-decimals', grade: 5, subject: 'math', owner: 'Opus',

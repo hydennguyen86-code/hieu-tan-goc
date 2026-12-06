@@ -156,7 +156,9 @@
       { id: 'excretion', name: { vi: 'Hệ bài tiết', en: 'Excretory system' }, skills: ['b8-ex-role', 'b8-ex-pathway', 'b8-ex-health'] },
       { id: 'nerves', name: { vi: 'Hệ thần kinh và giác quan', en: 'Nervous system and senses' }, skills: ['b8-ns-pathway', 'b8-ns-eye-ear', 'b8-ns-protect'] },
       { id: 'hormones', name: { vi: 'Hệ nội tiết', en: 'Endocrine system' }, skills: ['b8-hm-glands', 'b8-hm-compare', 'b8-hm-health'] },
-      { id: 'skin', name: { vi: 'Da và điều hoà thân nhiệt', en: 'Skin and thermoregulation' }, skills: ['b8-st-skin', 'b8-st-thermo', 'b8-st-care'] }
+      { id: 'skin', name: { vi: 'Da và điều hoà thân nhiệt', en: 'Skin and thermoregulation' }, skills: ['b8-st-skin', 'b8-st-thermo', 'b8-st-care'] },
+      { id: 'pop-comm', name: { vi: 'Quần thể và quần xã', en: 'Populations and communities' }, skills: ['b8-pc-distinguish', 'b8-pc-pop-traits', 'b8-pc-comm-traits'] },
+      { id: 'environment', name: { vi: 'Cân bằng tự nhiên và môi trường', en: 'Natural balance and environment' }, skills: ['b8-en-balance', 'b8-en-impact', 'b8-en-protect'] }
     ]
   };
 
@@ -172,7 +174,13 @@
     S('b8-hm-health', 'b8-hormones', 'phòng tránh bệnh đái tháo đường và bướu cổ', 'preventing diabetes and iodine-deficiency goitre', 'b8-hm-p6 b8-hm-a1 b8-hm-a3 b8-hm-a4'),
     S('b8-st-skin', 'b8-skin-temperature', 'cấu tạo 3 lớp và vai trò của da', '3 skin layers and roles of skin', 'b8-st-c1 b8-st-p1 b8-st-p4 b8-st-p5'),
     S('b8-st-thermo', 'b8-skin-temperature', 'cơ chế điều hoà thân nhiệt khi nóng và lạnh', 'thermoregulation in hot and cold weather', 'b8-st-c2 b8-st-p2 b8-st-p3 b8-st-a2'),
-    S('b8-st-care', 'b8-skin-temperature', 'bảo vệ da và phòng chống nóng, lạnh', 'skin care and hot/cold protection', 'b8-st-p6 b8-st-a1 b8-st-a3 b8-st-a4')
+    S('b8-st-care', 'b8-skin-temperature', 'bảo vệ da và phòng chống nóng, lạnh', 'skin care and hot/cold protection', 'b8-st-p6 b8-st-a1 b8-st-a3 b8-st-a4'),
+    S('b8-pc-distinguish', 'b8-populations-communities', 'phân biệt quần thể và quần xã sinh vật', 'distinguishing populations and communities', 'b8-pc-c1 b8-pc-p1 b8-pc-p4 b8-pc-a2'),
+    S('b8-pc-pop-traits', 'b8-populations-communities', 'đặc trưng mật độ, kích thước và tháp tuổi quần thể', 'population density, size and age pyramids', 'b8-pc-c2 b8-pc-p2 b8-pc-p5 b8-pc-a1'),
+    S('b8-pc-comm-traits', 'b8-populations-communities', 'độ đa dạng loài, loài ưu thế và loài đặc trưng trong quần xã', 'species diversity, dominant and characteristic species', 'b8-pc-p3 b8-pc-p6 b8-pc-a3 b8-pc-a4'),
+    S('b8-en-balance', 'b8-environment', 'cân bằng tự nhiên và khống chế sinh học', 'natural balance and biological control', 'b8-en-c1 b8-en-p1 b8-en-p2 b8-en-a1'),
+    S('b8-en-impact', 'b8-environment', 'tác động của con người, ô nhiễm và biến đổi khí hậu', 'human impact, pollution and climate change', 'b8-en-c2 b8-en-p4 b8-en-p6 b8-en-a4'),
+    S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3')
   ];
 
   KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc8: sinh8, tags: tags, clusters: clusters };

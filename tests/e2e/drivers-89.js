@@ -394,4 +394,40 @@ D['b8-skin-temperature'] = async function (page) {
   await waitAll(page, 'b8-skin-temperature', ['predict', 'thermo', 'layers', 'care']);
 };
 
+D['b8-populations-communities'] = async function (page) {
+  await pick(page, 'view', 'classify');
+  await tap(page, '[data-role="pred-comm"]');
+  await waitTask(page, 'predict');
+  // 4 scenarios: lotus (population), pond_fish (community), cabbage (population), forest (community)
+  await tap(page, '[data-role="pick-population"]');
+  await tap(page, '[data-role="next-card"]');
+  await tap(page, '[data-role="pick-community"]');
+  await tap(page, '[data-role="next-card"]');
+  await tap(page, '[data-role="pick-population"]');
+  await waitTask(page, 'classify');
+  await pick(page, 'view', 'density');
+  for (const p of ['growing', 'stable', 'declining']) await tap(page, '[data-role="pyr-' + p + '"]');
+  await waitTask(page, 'pyramids');
+  await pick(page, 'view', 'diversity');
+  for (const b of ['tropical', 'temperate', 'desert']) await tap(page, '[data-role="biome-' + b + '"]');
+  await waitAll(page, 'b8-populations-communities', ['predict', 'classify', 'pyramids', 'diversity']);
+};
+
+D['b8-environment'] = async function (page) {
+  await pick(page, 'view', 'control');
+  await tap(page, '[data-role="pred-spike"]');
+  await waitTask(page, 'predict');
+  await tap(page, '[data-role="mode-no-pred"]');
+  await tap(page, '[data-role="mode-balanced"]');
+  await waitTask(page, 'control');
+  await pick(page, 'view', 'impact');
+  for (const i of ['forest', 'water', 'air']) await tap(page, '[data-role="imp-' + i + '"]');
+  await waitTask(page, 'impact');
+  await pick(page, 'view', 'action');
+  await tap(page, '[data-role="act-treat"]');
+  await tap(page, '[data-role="act-next"]');
+  await tap(page, '[data-role="act-solar"]');
+  await waitAll(page, 'b8-environment', ['predict', 'control', 'impact', 'action']);
+};
+
 module.exports = D;
