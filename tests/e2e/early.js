@@ -1,4 +1,4 @@
-/* Grades 1–2 end to end (docs/LOP1-LOP2.md): create a grade-1 learner, open each sample lesson from its subject page,
+/* Grades 1–2 end to end (docs/LOP1-LOP2.md): create a grade-1 learner (and a grade-2 learner for Toán 2; GRADES=1 or 2 to pick), open each lesson from its subject page,
  * walk all 7 steps by tapping only (no typing), and check the progress is saved and survives a reload.
  * Speech runs on a FAKE engine (window.speechSynthesis replaced before the app loads), one run per situation:
  *   sound   - a Vietnamese voice; "Listen again" and the auto-read after a tap must speak Vietnamese without symbols.
@@ -21,9 +21,14 @@ const path = require('path');
 const L = require('./lib');
 
 // In unlock order: m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole (Toán 1, đợt 2).
-const ALL = [{ id: 'm1-numbers-10', course: 'toan1' }, { id: 's1-senses', course: 'tnxh1' },
-  { id: 'm1-compare', course: 'toan1' }, { id: 'm1-part-whole', course: 'toan1' }, { id: 'm1-add-sub-10', course: 'toan1' }];
-const LESSONS = process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL;
+// Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre and m2-add-sub-100 need m2-add-sub-20. Each grade runs with its own learner.
+const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 },
+  { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
+  { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
+  { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 }];
+const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
+const LESSONS = (process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL).filter((l) => GRADES.indexOf(l.grade) >= 0);
+const NAME = { 1: 'Bin', 2: 'Na' };
 const MODES = (process.env.MODES || 'sound,muted,novoice,noengine,error,hang').split(',');
 const START_MS = { phone: 5, ipad: 80, desktop: 250 };
 const VIEW = { phone: { width: 390, height: 844 }, ipad: { width: 820, height: 1180 }, desktop: { width: 1280, height: 800 } };
@@ -110,31 +115,51 @@ async function nextHeard(page, mode, step) {
   if (mode === 'sound') await heardAfter(page, n, await page.evaluate((s) => KL.speak.textFor(KL.i18n.t('step_' + s), 'vi'), step), 'after Next to ' + step);
 }
 
-async function createGrade1(page) {
+async function createLearner(page, grade, name) {
   await page.click('[data-act="new-learner"]');
-  await page.fill('#learner-name', 'Bin');
-  await page.selectOption('#learner-grade', '1');
+  await page.fill('#learner-name', name || NAME[grade]);
+  await page.selectOption('#learner-grade', String(grade));
   await page.click('form[data-view="profile-create"] button[type="submit"]');
   await page.waitForSelector('.home');
-  assert.equal(await page.getAttribute('html', 'data-grade'), '1');
-  assert.equal(await page.getAttribute('html', 'data-lang'), 'vi', 'grade 1 starts in Vietnamese only');
+  assert.equal(await page.getAttribute('html', 'data-grade'), String(grade));
+  assert.equal(await page.getAttribute('html', 'data-lang'), 'vi', 'grade ' + grade + ' starts in Vietnamese only');
+}
+async function createGrade1(page) { return createLearner(page, 1, 'Bin'); }
+
+/** After a wrong answer (the analysis is on screen and read aloud): grade 1 taps "Thử lại" when it wakes up;
+ *  grade 2 passes the read-aloud "why was it wrong?" gate (each reason has a loudspeaker), then answers again. */
+async function retryAfterWrong(page, box) {
+  const grade = Number(await page.getAttribute('html', 'data-grade'));
+  if (grade === 1) {
+    assert.equal(await box.locator('[data-gate]').count(), 0, 'grade 1 has no written gate');
+    await box.locator('[data-act="retry"]').click({ timeout: 15000 });
+    return;
+  }
+  await box.locator('[data-gate]').waitFor({ timeout: 15000 });
+  assert.ok(await box.locator('[data-gate] [data-act="speak-gate"]').count(), 'grade 2: the gate question has a loudspeaker');
+  assert.equal(await box.locator('[data-gate] [data-act="speak-gate-opt"]').count(), await box.locator('.gate-opt').count(), 'grade 2: every reason has a loudspeaker');
+  const correct = await box.evaluate((el) => el.klGate.correctIndex);
+  await box.locator('.gate-opt[data-g="' + correct + '"]').click();
+  await box.locator('[data-retry]').waitFor();
 }
 
-/** One mcq with two big picture buttons; wrongFirst: a wrong tap, the read-aloud analysis, "Try again", then the right one. */
+/** One mcq with big picture buttons (grade 1: two; grade 2: two or three); wrongFirst: a wrong tap, the read-aloud
+ *  analysis, "Try again" (grade 1) or the gate (grade 2), then the right one. */
 async function answerEarly(page, box, q, wrongFirst) {
-  const right = q.options.findIndex((o) => o.correct);
-  assert.equal(q.options.length, 2, q.id + ' grade 1 has two answers');
-  assert.equal(await box.locator('.opt.opt-big').count(), 2, q.id + ' shows two big buttons');
+  const grade = Number(await page.getAttribute('html', 'data-grade'));
+  const right = q.options.findIndex((o) => o.correct), wrong = q.options.findIndex((o) => !o.correct);
+  if (grade === 1) assert.equal(q.options.length, 2, q.id + ' grade 1 has two answers');
+  else assert.ok(q.options.length >= 2 && q.options.length <= 3, q.id + ' grade 2 has two or three answers');
+  assert.equal(await box.locator('.opt.opt-big').count(), q.options.length, q.id + ' shows big buttons');
   assert.equal(await box.locator('input, textarea').count(), 0, q.id + ' asks for no typing');
   if (wrongFirst) {
     for (let i = 0; i < 6 && !(await box.locator('[data-analysis]').count()); i++) {   // a too-quick tap is not marked: tap again, like a child
       await listen(page);
       await page.waitForTimeout(60);
-      await box.locator('.opt[data-opt="' + (1 - right) + '"]').click();
+      await box.locator('.opt[data-opt="' + wrong + '"]').click();
     }
     await box.locator('[data-analysis]').waitFor();
-    assert.equal(await box.locator('[data-gate]').count(), 0, 'grade 1 has no written gate');
-    await box.locator('[data-act="retry"]').click({ timeout: 8000 });
+    await retryAfterWrong(page, box);
   }
   for (let i = 0; i < 6; i++) {
     await listen(page);
@@ -204,6 +229,78 @@ async function explore(page, id) {
     for (let i = 0; i < 5; i++) await tap(page, '[data-role="b-plus"]');
     await tap(page, '[data-role="go"]');   // 4 − 7 in the ten frame: 3 missing dots are shown there too
     assert.equal(await page.locator('[data-role="nl-board"] .nl-missing').count(), 3, 'ten frame: 3 missing dots are shown');
+  } else if (id === 'm2-add-sub-20') {
+    await listen(page);
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '8 + 5 = ?');
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="move"]');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '8 + 5 = 8 + 2 + 3 = 13');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-left'), '10', 'the left frame is full');
+    await tap(page, '[data-role="a-plus"]');   // 9 + 5: one dot makes ten
+    await tap(page, '[data-role="move"]');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '9 + 5 = 9 + 1 + 4 = 14');
+    await tap(page, '[data-role="mode-sub"]');
+    for (let i = 0; i < 5; i++) await tap(page, '[data-role="take"]');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '13 − 5 = 13 − 3 − 2 = 8');
+    assert.equal(await page.locator('[data-role="tf-board"] .tf-gone').count(), 5, '5 dots crossed out');
+  } else if (id === 'm2-more-less') {
+    await listen(page);
+    const board = '[data-role="mlb-board"]';
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="b-plus"]');   // problem 1: Bin has 3 more -> 12
+    await tap(page, '[data-role="op-sub"]');   // a wrong operation is not accepted
+    assert.equal(await page.textContent('[data-role="mlb-sum"]'), '');
+    await tap(page, '[data-role="op-add"]');
+    assert.equal(await page.textContent('[data-role="mlb-sum"]'), '9 + 3 = 12');
+    await tap(page, '[data-role="next-problem"]');   // problem 2, the trap: An has 3 more -> Bin 6
+    assert.equal(await page.getAttribute(board, 'data-problem'), 'trap');
+    await tap(page, '[data-role="op-add"]');   // before building the bar: the widget asks for the bar first
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="b-minus"]');
+    await tap(page, '[data-role="op-sub"]');
+    assert.equal(await page.textContent('[data-role="mlb-sum"]'), '9 − 3 = 6');
+    await tap(page, '[data-role="next-problem"]');   // problem 3: 2 fewer -> 6
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="b-minus"]');
+    await tap(page, '[data-role="op-sub"]');
+    await tap(page, '[data-role="next-problem"]');   // problem 4: how many more, 11 and 7
+    assert.equal(await page.getAttribute(board, 'data-b'), '7');
+    await tap(page, '[data-role="op-sub"]');
+    assert.equal(await page.textContent('[data-role="mlb-sum"]'), '11 − 7 = 4');
+  } else if (id === 'm2-kg-litre') {
+    await listen(page);
+    const board = '[data-role="bl-board"]';
+    await tap(page, '[data-role="add-1"]');   // watermelon (3 kg, illustrative) against 1 kg: left side down
+    assert.equal(await page.getAttribute(board, 'data-tilt'), '-1');
+    await tap(page, '[data-role="add-2"]');
+    assert.equal(await page.getAttribute(board, 'data-tilt'), '0', 'level at 3 kg');
+    await tap(page, '[data-role="add-1"]');
+    assert.equal(await page.getAttribute(board, 'data-tilt'), '1', 'one more kilogram: the weights go down');
+    for (const thing of ['cotton', 'iron']) {
+      await tap(page, '[data-role="thing"][data-thing="' + thing + '"]');
+      await tap(page, '[data-role="add-1"]');
+      assert.equal(await page.getAttribute(board, 'data-tilt'), '0', thing + ' weighs 1 kg');
+    }
+    await tap(page, '[data-role="view-litre"]');
+    for (const c of [['tall', 3], ['wide', 5]]) {
+      await tap(page, '[data-role="cont"][data-cont="' + c[0] + '"]');
+      for (let i = 0; i < 8 && await page.isEnabled('[data-role="pour"]'); i++) await tap(page, '[data-role="pour"]');
+      assert.equal(await page.getAttribute(board, 'data-cups'), String(c[1]), c[0] + ' holds ' + c[1] + ' l');
+    }
+  } else if (id === 'm2-add-sub-100') {
+    await listen(page);
+    const board = '[data-role="ab-board"]';
+    assert.equal(await page.getAttribute(board, 'data-cubes'), '13');
+    await tap(page, '[data-role="swap"]');   // 10 cubes -> 1 rod
+    assert.equal(await page.getAttribute(board, 'data-expr'), '38 + 25 = 63');
+    assert.equal(await page.getAttribute(board, 'data-rods'), '6');
+    await tap(page, '[data-role="mode-sub"]');
+    await tap(page, '[data-role="take"]');   // 2 cubes are not enough to take 7
+    assert.equal(await page.locator(board + ' .ab-missing').count(), 5, '5 missing cubes are shown');
+    await tap(page, '[data-role="break"]');
+    await tap(page, '[data-role="take"]');
+    assert.equal(await page.getAttribute(board, 'data-expr'), '52 − 17 = 35');
+    assert.equal(await page.getAttribute(board, 'data-rods'), '3'); assert.equal(await page.getAttribute(board, 'data-cubes'), '5');
+    await tap(page, '[data-role="next-sum"]');   // 63 − 28: a third sum
+    await tap(page, '[data-role="break"]');
+    await tap(page, '[data-role="take"]');
+    assert.equal(await page.getAttribute(board, 'data-expr'), '63 − 28 = 35');
   } else {
     await tap(page, '[data-role="view-room"]');
     await tap(page, '[data-role="light"]');
@@ -221,7 +318,7 @@ async function explore(page, id) {
 
 async function runEarly(page, id, mode, shots) {
   PACE = mode === 'sound' || mode === 'real' ? 150 : 0;
-  const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
+  const lesson = await page.evaluate((x) => Object.assign(JSON.parse(JSON.stringify(KL.lessons[x])), { grade: KL.nodes[x].grade }), id);
   const shot = async (name) => { if (shots) await L.shot(page, shots + '-' + name); };
 
   await L.waitStep(page, 'hook');
@@ -284,7 +381,7 @@ async function runEarly(page, id, mode, shots) {
     }
   }
   await nextHeard(page, mode, 'summary');
-  if (await page.locator('.terms-fold, .terms').count()) throw new Error('grade 1 hides the word table');
+  if (lesson.grade === 1 && await page.locator('.terms-fold, .terms').count()) throw new Error('grade 1 hides the word table');
   await shot('summary');
   await L.next(page);   // practice: the question's own early-tap check below needs the reading still going, so no wait here
 
@@ -325,6 +422,9 @@ async function runEarly(page, id, mode, shots) {
 async function main() {
   const shotsDir = process.env.SHOTS || '';
   const results = [];
+  for (const grade of GRADES) {
+  const GL = LESSONS.filter((l) => l.grade === grade), who = NAME[grade];
+  if (!GL.length) continue;
   for (const mode of MODES) {
     for (const view of (mode === 'sound' ? ['phone', 'ipad', 'desktop'] : ['phone'])) {
       const { browser, context, page, errors } = await L.open({ context: { viewport: VIEW[view] } });
@@ -332,14 +432,14 @@ async function main() {
       await context.addInitScript(fakeSpeech, { mode: mode, startMs: process.env.TTS_START ? Number(process.env.TTS_START) : START_MS[view] });
       await page.reload(); await page.waitForSelector('html[data-ready="1"]');
       try {
-        await createGrade1(page);
-        for (const { id, course } of LESSONS) {
+        await createLearner(page, grade, who);
+        for (const { id, course } of GL) {
           await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/home');
           await page.click('[data-subject-tab="' + course + '"]');
           await page.click('.course-page a.lesson-card[data-lesson="' + id + '"]');
           await runEarly(page, id, mode, shotsDir && view !== 'desktop' ? view + '-' + mode + '-' + id : '');
           await L.assertNoHScroll(page, id + ' ' + mode + ' ' + view);
-          const saved = await page.evaluate((x) => { const s = JSON.parse(localStorage.getItem('kl.v1')); const p = Object.values(s.profiles).find((q) => q.name === 'Bin'); return p.lessons[x]; }, id);
+          const saved = await page.evaluate((a) => { const s = JSON.parse(localStorage.getItem('kl.v1')); const p = Object.values(s.profiles).find((q) => q.name === a.who); return p.lessons[a.x]; }, { x: id, who: who });
           assert.equal(saved.status, 'done', id + ' saved as done'); assert.ok(saved.passed, id + ' passed');
         }
         if (mode === 'muted') {
@@ -357,15 +457,16 @@ async function main() {
           assert.deepEqual(bad, [], 'spoken text has no symbols');
         }
         await page.reload(); await page.waitForSelector('html[data-ready="1"]');
-        const after = await page.evaluate((ids) => { const s = JSON.parse(localStorage.getItem('kl.v1')); const p = Object.values(s.profiles).find((q) => q.name === 'Bin'); return ids.map((x) => p.lessons[x] && p.lessons[x].passed); }, LESSONS.map((l) => l.id));
-        assert.deepEqual(after, LESSONS.map(() => true), 'progress survives a reload');
+        const after = await page.evaluate((a) => { const s = JSON.parse(localStorage.getItem('kl.v1')); const p = Object.values(s.profiles).find((q) => q.name === a.who); return a.ids.map((x) => p.lessons[x] && p.lessons[x].passed); }, { ids: GL.map((l) => l.id), who: who });
+        assert.deepEqual(after, GL.map(() => true), 'progress survives a reload');
         if (errors.length) throw new Error(errors.join('\n'));
-        results.push(mode + '/' + view + ': ok');
+        results.push('grade ' + grade + ' ' + mode + '/' + view + ': ok');
       } catch (e) {
-        results.push(mode + '/' + view + ': FAIL ' + e.message);
-        if (shotsDir) await page.screenshot({ path: path.join(shotsDir, 'fail-' + mode + '-' + view + '.png'), fullPage: true });
+        results.push('grade ' + grade + ' ' + mode + '/' + view + ': FAIL ' + e.message);
+        if (shotsDir) await page.screenshot({ path: path.join(shotsDir, 'fail-g' + grade + '-' + mode + '-' + view + '.png'), fullPage: true });
       } finally { await browser.close(); }
     }
+  }
   }
   {   // grades 3–9: no read-aloud at all, not even the silent unlock on the first tap
     const { browser, context, page, errors } = await L.open({ context: { viewport: VIEW.phone } });
@@ -384,5 +485,5 @@ async function main() {
   console.log((process.env.BROWSER || 'chromium') + '\n' + results.join('\n'));
   if (results.some((r) => r.indexOf('FAIL') >= 0)) process.exit(1);
 }
-module.exports = { runEarly, createGrade1, answerEarly, explore, listen, fakeSpeech, setPace: (ms) => { PACE = ms; } };
+module.exports = { runEarly, createGrade1, createLearner, retryAfterWrong, answerEarly, explore, listen, fakeSpeech, setPace: (ms) => { PACE = ms; } };
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
