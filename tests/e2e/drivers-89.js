@@ -363,4 +363,35 @@ D['b8-nerves-senses'] = async function (page) {
   await waitAll(page, 'b8-nerves-senses', ['predict', 'signal', 'eye', 'ear']);
 };
 
+D['b8-hormones'] = async function (page) {
+  await pick(page, 'view', 'compare');
+  await tap(page, '[data-role="pred-nerve"]');
+  await waitTask(page, 'predict');
+  await tap(page, '[data-role="fire-signals"]');
+  await waitTask(page, 'compare');
+  await pick(page, 'view', 'glands');
+  for (const g of ['pituitary', 'thyroid', 'adrenal', 'pancreas']) await tap(page, '[data-role="gland-' + g + '"]');
+  await waitTask(page, 'glands');
+  await pick(page, 'view', 'glucose');
+  await tap(page, '[data-role="glucose-high"]');
+  await tap(page, '[data-role="glucose-low"]');
+  await waitAll(page, 'b8-hormones', ['predict', 'compare', 'glands', 'glucose']);
+};
+
+D['b8-skin-temperature'] = async function (page) {
+  await pick(page, 'view', 'thermo');
+  await tap(page, '[data-role="pred-dilate"]');
+  await waitTask(page, 'predict');
+  await tap(page, '[data-role="env-hot"]');
+  await tap(page, '[data-role="env-cold"]');
+  await waitTask(page, 'thermo');
+  await pick(page, 'view', 'layers');
+  for (const l of ['epidermis', 'dermis', 'fat']) await tap(page, '[data-role="layer-' + l + '"]');
+  await waitTask(page, 'layers');
+  await pick(page, 'view', 'care');
+  await tap(page, '[data-role="care-clean"]');
+  await tap(page, '[data-role="care-dirty"]');
+  await waitAll(page, 'b8-skin-temperature', ['predict', 'thermo', 'layers', 'care']);
+};
+
 module.exports = D;

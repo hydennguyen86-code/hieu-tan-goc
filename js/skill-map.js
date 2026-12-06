@@ -154,7 +154,9 @@
     ],
     sinhhoc8: [
       { id: 'excretion', name: { vi: 'Hệ bài tiết', en: 'Excretory system' }, skills: ['b8-ex-role', 'b8-ex-pathway', 'b8-ex-health'] },
-      { id: 'nerves', name: { vi: 'Hệ thần kinh và giác quan', en: 'Nervous system and senses' }, skills: ['b8-ns-pathway', 'b8-ns-eye-ear', 'b8-ns-protect'] }
+      { id: 'nerves', name: { vi: 'Hệ thần kinh và giác quan', en: 'Nervous system and senses' }, skills: ['b8-ns-pathway', 'b8-ns-eye-ear', 'b8-ns-protect'] },
+      { id: 'hormones', name: { vi: 'Hệ nội tiết', en: 'Endocrine system' }, skills: ['b8-hm-glands', 'b8-hm-compare', 'b8-hm-health'] },
+      { id: 'skin', name: { vi: 'Da và điều hoà thân nhiệt', en: 'Skin and thermoregulation' }, skills: ['b8-st-skin', 'b8-st-thermo', 'b8-st-care'] }
     ]
   };
 
@@ -164,7 +166,13 @@
     S('b8-ex-health', 'b8-excretion', 'phòng bệnh sỏi thận và bảo vệ hệ bài tiết', 'preventing kidney stones and protecting kidneys', 'p-stones a-water a-hold-urine'),
     S('b8-ns-pathway', 'b8-nerves-senses', 'cấu tạo hệ thần kinh và đường truyền tín hiệu', 'nervous system parts and signal pathway', 'c-parts p-order-signal p-sort-ns p-whatif a-hot-pan'),
     S('b8-ns-eye-ear', 'b8-nerves-senses', 'thu nhận ánh sáng ở mắt và âm thanh ở tai', 'receiving light in the eye and sound in the ear', 'c-eye-path p-myopia p-ear-order a-sound-link'),
-    S('b8-ns-protect', 'b8-nerves-senses', 'bảo vệ hệ thần kinh, giác quan và tránh chất gây nghiện', 'protecting nerves, senses and avoiding addiction', 'p-error a-addict a-eye-care')
+    S('b8-ns-protect', 'b8-nerves-senses', 'bảo vệ hệ thần kinh, giác quan và tránh chất gây nghiện', 'protecting nerves, senses and avoiding addiction', 'p-error a-addict a-eye-care'),
+    S('b8-hm-glands', 'b8-hormones', 'nhận biết tuyến nội tiết và vai trò hormone', 'identifying endocrine glands and hormone roles', 'b8-hm-c1 b8-hm-p1 b8-hm-p2 b8-hm-p3'),
+    S('b8-hm-compare', 'b8-hormones', 'phân biệt đường truyền hormone và thần kinh', 'comparing hormonal and nervous signaling', 'b8-hm-c2 b8-hm-p4 b8-hm-p5 b8-hm-a2'),
+    S('b8-hm-health', 'b8-hormones', 'phòng tránh bệnh đái tháo đường và bướu cổ', 'preventing diabetes and iodine-deficiency goitre', 'b8-hm-p6 b8-hm-a1 b8-hm-a3 b8-hm-a4'),
+    S('b8-st-skin', 'b8-skin-temperature', 'cấu tạo 3 lớp và vai trò của da', '3 skin layers and roles of skin', 'b8-st-c1 b8-st-p1 b8-st-p4 b8-st-p5'),
+    S('b8-st-thermo', 'b8-skin-temperature', 'cơ chế điều hoà thân nhiệt khi nóng và lạnh', 'thermoregulation in hot and cold weather', 'b8-st-c2 b8-st-p2 b8-st-p3 b8-st-a2'),
+    S('b8-st-care', 'b8-skin-temperature', 'bảo vệ da và phòng chống nóng, lạnh', 'skin care and hot/cold protection', 'b8-st-p6 b8-st-a1 b8-st-a3 b8-st-a4')
   ];
 
   KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc8: sinh8, tags: tags, clusters: clusters };
