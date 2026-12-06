@@ -13,6 +13,42 @@
   var KL = root.KL = root.KL || {};
   function S(id, lesson, vi, en, qs) { return { id: id, lesson: lesson, name: { vi: vi, en: en }, qs: qs.split(' ') }; }
 
+  var ly = [
+    S('p7-method-plan', 'p7-methods', 'lập và kiểm tra kế hoạch thí nghiệm', 'planning and testing an experiment', 'c-back p-error p-whatif p-order p-sort p-myth a-plan a-talk a-gate'),
+    S('p7-method-data', 'p7-methods', 'đọc và xử lý số đo', 'reading and processing measurements', 'c-avg c-range p-avg'),
+    S('p7-force-friction', 'p7-friction', 'nhận biết và vận dụng lực ma sát', 'recognising and applying friction', 'c-static c-truck p-slope p-error p-double p-area p-number p-order p-sort a-rain a-tread a-lock a-increase'),
+    S('p7-speed-calc', 'p7-speed', 'tính tốc độ và đổi đơn vị', 'calculating and converting speed', 'c-who p-fair p-error p-gate p-convert p-average a-sign a-speedo'),
+    S('p7-speed-graph', 'p7-speed', 'đọc đồ thị quãng đường–thời gian', 'reading distance–time graphs', 'c-higher p-shape p-late a-trip a-read-speed'),
+    S('p7-road-safety', 'p7-braking', 'tốc độ và khoảng cách an toàn', 'speed and safe following distance', 'c-react c-four c-phone p-phases p-error p-phone p-sort p-connect p-react p-three a-cross a-school a-seconds a-gap-seconds'),
+    S('p7-sound-travel', 'p7-sound', 'nguồn âm và sự truyền âm', 'sound sources and transmission', 'c-travel p-wind p-bell p-media p-louder-faster a-thunder a-desk'),
+    S('p7-sound-pitch', 'p7-sound', 'phân biệt độ cao và độ to của âm', 'distinguishing pitch and loudness', 'c-loud-speed p-graphs p-sort p-freq a-whistle a-ears'),
+    S('p7-echo', 'p7-sound-reflection', 'nhận biết tiếng vang và tính khoảng cách', 'recognising echoes and calculating distance', 'c-delay c-sonar p-farther p-well p-connect p-order a-depth'),
+    S('p7-noise', 'p7-sound-reflection', 'chọn cách giảm tiếng ồn', 'choosing ways to reduce noise', 'c-noise p-close p-surface p-sort a-karaoke a-classroom a-cafe'),
+    S('p7-light-beam', 'p7-light-shadow', 'nhận biết nguồn sáng và đường truyền ánh sáng', 'recognising light sources and light paths', 'p-beam p-energy p-sort a-street a-photo a-solar'),
+    S('p7-shadow', 'p7-light-shadow', 'giải thích vùng tối và bóng', 'explaining shadows', 'c-source c-band p-point p-screen p-dark p-band p-height a-eclipse a-noon'),
+    S('p7-reflect-law', 'p7-reflection', 'dùng định luật phản xạ ánh sáng', 'using the law of reflection', 'c-angle p-eye-arrow p-surface p-turn p-straight p-diffuse-law a-wet-road'),
+    S('p7-mirror', 'p7-reflection', 'xác định ảnh qua gương phẳng', 'locating images in a plane mirror', 'c-screen p-mirror-point p-image-facts p-step a-full a-ambulance'),
+    S('p7-magnet-poles', 'p7-magnet', 'cực và vật liệu bị nam châm hút', 'magnetic poles and materials', 'c-gap p-two-s p-two-arrows p-break p-materials a-fridge a-order a-safe'),
+    S('p7-magnet-field', 'p7-magnet', 'đọc từ trường và dùng la bàn', 'interpreting magnetic fields and compasses', 'c-earth p-distance p-compass-end p-move p-lines a-hike a-earth'),
+    S('p7-em-design', 'p7-electromagnet', 'cấu tạo và độ mạnh của nam châm điện', 'electromagnet design and strength', 'c-off p-turns p-cells p-core p-error p-double p-core-class a-crane a-bell a-safe a-order'),
+    S('p7-em-poles', 'p7-electromagnet', 'xác định và đổi cực nam châm điện', 'finding and reversing electromagnet poles', 'c-needle p-flip p-connect a-compass')
+  ];
+  var hoa = [
+    S('c7-atom-parts', 'c7-atom', 'đếm hạt và giải thích nguyên tử trung hòa', 'counting particles and explaining neutral atoms', 'c-count c-oxygen p-neutral p-error p-neutron p-aluminium a-balloon a-carbon'),
+    S('c7-atom-mass', 'c7-atom', 'khối lượng và mô hình nguyên tử', 'atomic mass and models', 'p-mass p-sort a-microscope'),
+    S('c7-element-id', 'c7-elements', 'xác định nguyên tố từ số proton và kí hiệu', 'identifying elements by protons and symbols', 'c-symbol p-plus-one p-symbol p-count p-same-element p-kinds a-cell a-salt'),
+    S('c7-element-table', 'c7-elements', 'đọc thông tin nguyên tố trong bảng tuần hoàn', 'reading element information in the periodic table', 'c-place p-mass-order p-family a-balloon'),
+    S('c7-table-layout', 'c7-periodic-table', 'đọc ô, nhóm và chu kì', 'reading element cells, groups and periods', 'check-row p-cell p-error p-right p-shell a-label a-balloon'),
+    S('c7-substance', 'c7-molecules', 'phân loại chất và đọc công thức phân tử', 'classifying substances and interpreting molecular formulas', 'p-sort-substances p-mass a-gas-label'),
+    S('c7-bond-model', 'c7-molecules', 'phân biệt cho nhận và dùng chung electron', 'distinguishing transfer and sharing of electrons', 'c-mgo c-nh3 p-ion-error p-na2o p-fluorine p-bond-type'),
+    S('c7-substance-properties', 'c7-molecules', 'liên hệ liên kết với tính dẫn điện', 'relating bonding to electrical conduction', 'p-conduct a-salt-field a-wet-hands a-bulb'),
+    S('c7-bond-ion', 'c7-bonds', 'giải thích sự tạo ion và liên kết ion', 'explaining ion formation and ionic bonding', 'check-ion p-error p-separated a-salt'),
+    S('c7-bond-share', 'c7-bonds', 'đọc mô hình liên kết cộng hóa trị', 'interpreting covalent bond models', 'p-molecule p-helium a-water'),
+    S('c7-valence-read', 'c7-valence', 'xác định hóa trị từ công thức', 'finding valency from a formula', 'c-ph3 p-copper p-sort-valence a-co'),
+    S('c7-formula-build', 'c7-valence', 'lập và kiểm tra công thức theo hóa trị', 'writing and checking formulas using valency', 'c-cacl p-cross-error p-iron-ii p-silane p-coef a-peroxide'),
+    S('c7-mass-percent', 'c7-valence', 'đọc thành phần và tính phần trăm khối lượng', 'reading composition and calculating mass percentages', 'c-water-percent p-percent a-urea a-hematite')
+  ];
+
   var toan3 = [
     S('md-meaning', 'm3-mul-div', 'ý nghĩa của phép nhân, phép chia', 'what multiplying and dividing mean', 'c-turn p-array p-error p-inverse'),
     S('md-rem', 'm3-mul-div', 'phép chia có dư', 'division with a remainder', 'c-rem p-whatif p-remsize p-order p-twodiv p-quotient a-bus a-sort a-share'),
@@ -55,6 +91,8 @@
 
   function T(map) { var o = {}; Object.keys(map).forEach(function (skill) { map[skill].split(' ').forEach(function (q) { o[q] = skill; }); }); return o; }
   var tags = {
+    'exam:khtn7-t1': T({ 'p7-magnet-poles': 'k7-break k7-materials', 'p7-magnet-field': 'k7-compass-n k7-field-where k7-line-dir k7-strong k7-filings',
+      'p7-em-design': 'k7-em-parts k7-em-stronger' }),
     'exam:toan3-t1': T({ 'n4-read': 't3-blocks t3-read t3-write t3-expand t3-next', 'n4-compare': 't3-compare t3-biggest t3-order t3-digits',
       'ro-clock': 't3-roman-clock t3-roman-half', 'ro-read': 't3-roman-read t3-roman-write', 'n4-round': 't3-round-ten t3-round-half t3-round-farm',
       'mo-count': 't3-money', 'ms-unit': 't3-scale' }),
@@ -89,6 +127,18 @@
    * each of its skills has a check question for the start and at least two other questions left for practice and a later re-check
    * (KL.todayPath.placementPlan enforces it). Toán 3 starts with numbers and operations to 100 000; Toán 7 with clusters of "Hôm nay học gì?". */
   var clusters = {
+    vatly7: [
+      { id: 'motion', name: { vi: 'Tốc độ', en: 'Speed' }, skills: ['p7-speed-calc', 'p7-speed-graph'] },
+      { id: 'sound', name: { vi: 'Âm', en: 'Sound' }, skills: ['p7-sound-travel', 'p7-sound-pitch'] },
+      { id: 'light', name: { vi: 'Ánh sáng', en: 'Light' }, skills: ['p7-shadow', 'p7-reflect-law'] },
+      { id: 'magnets', name: { vi: 'Từ', en: 'Magnetism' }, skills: ['p7-magnet-field', 'p7-em-design'] }
+    ],
+    hoahoc7: [
+      { id: 'atoms', name: { vi: 'Nguyên tử và nguyên tố', en: 'Atoms and elements' }, skills: ['c7-atom-parts', 'c7-element-id'] },
+      { id: 'periodic', name: { vi: 'Bảng tuần hoàn', en: 'Periodic table' }, skills: ['c7-table-layout'] },
+      { id: 'bonds', name: { vi: 'Liên kết', en: 'Bonding' }, skills: ['c7-bond-ion', 'c7-bond-share'] },
+      { id: 'formulas', name: { vi: 'Công thức hóa học', en: 'Chemical formulas' }, skills: ['c7-valence-read', 'c7-formula-build'] }
+    ],
     toan3: [
       { id: 'n100k', name: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, skills: ['n5-read', 'n5-compare', 'n5-round'] },
       { id: 'as100k', name: { vi: 'Cộng, trừ trong phạm vi 100 000', en: 'Adding and subtracting within 100 000' }, skills: ['o5-add', 'o5-sub', 'o5-story'] },
@@ -101,5 +151,5 @@
     ]
   };
 
-  KL.skillMap = { toan3: toan3, tags: tags, clusters: clusters };
+  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -25,7 +25,7 @@ test('skill ids are unique, and every tag names a real question and a real skill
         const exam = KL.mockExams.get(set.slice(5));
         assert.ok(exam, 'exam ' + set);
         assert.ok(KL.mockExams.items(exam).some((it) => !it.lesson && it.key === q), set + '/' + q + ' is an own question of the exam');
-        assert.equal(s.course, exam.course, set + '/' + q + ' -> ' + sid + ' same course');
+        assert.ok(T.inCourse('exam:' + exam.id, s.course) && KL.nodes[s.lesson].grade === exam.grade, set + '/' + q + ' -> ' + sid + ' matches the exam');
       } else {
         const ex = KL.semesterExams[set];
         assert.ok(ex && ex.drill, 'drill set ' + set);
@@ -48,4 +48,62 @@ test('docs/LO-TRINH-TOAN.md is generated from the current data (node tools/skill
   const want = table();
   const have = fs.readFileSync(path.join(ROOT, 'docs/LO-TRINH-TOAN.md'), 'utf8');
   assert.equal(have, want, 'run: node tools/skill-coverage.js --write');
+});
+
+test('all chemistry and physics lesson questions have one skill and a separate review question', () => {
+  const { KL } = setup();
+  const T = KL.today;
+  for (const [course, prefix] of [['hoahoc7', 'c7-'], ['vatly7', 'p7-']]) {
+    const skills = T.SKILLS.filter((s) => s.course === course);
+    const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith(prefix));
+    assert.ok(T.placementPlan(course).length);
+    for (const id of lessons) {
+      const { why, practice, apply } = KL.lessons[id].steps;
+      const expected = why.blocks.filter((b) => b.question).map((b) => b.question.id)
+        .concat(practice.questions.concat(apply.questions).map((q) => q.id));
+      const actual = skills.filter((s) => s.lesson === id).flatMap((s) => s.qs);
+      assert.deepEqual(actual.sort(), expected.sort(), id);
+    }
+    for (const skill of skills) assert.ok(T.poolOf(skill).length > T.practiceCount(skill), skill.id);
+  }
+});
+
+test('science placement, practice and review stay separated from each other and Toán 7', () => {
+  const { KL } = setup();
+  const T = KL.today, p = { grade: 7, lessons: {}, mistakes: [], cards: {} };
+  const date = '2027-01-10T09:00:00', later = '2027-01-14T09:00:00';
+  const courses = ['hoahoc7', 'vatly7'];
+  for (const course of courses) {
+    const q = T.placementPlan(course)[0];
+    T.saveWhere(p, course, [{ skill: q.skill, cluster: q.cluster, q: q.q, ok: false }], date);
+    const rule = T.pick(p, date, course);
+    assert.equal(rule.skill, q.skill);
+    const skill = T.skill(q.skill);
+    const used = T.chooseQuestions(p, skill, T.practiceCount(skill)).map((x) => x.q);
+    const follow = T.afterSession(p, skill.id, used, date);
+    assert.ok(!used.includes(follow.q));
+    assert.equal(T.dueFollowup(p, later, course), follow);
+    T.recordFollowup(p, follow, true, later);
+    assert.equal(T.report(p, later, course).lastReview.skill, skill.id);
+  }
+  assert.equal(T.placement(p), null);
+  assert.equal(T.report(p, later).lastReview, null);
+  assert.equal(T.placement(p, 'hoahoc7').course, 'hoahoc7');
+  assert.equal(T.placement(p, 'vatly7').course, 'vatly7');
+});
+
+test('the KHTN 7 skill coverage is generated from the current data', () => {
+  const { table } = require('../tools/skill-coverage.js');
+  assert.equal(fs.readFileSync(path.join(ROOT, 'docs/LO-TRINH-KHTN7.md'), 'utf8'), table(true));
+});
+
+test('monthly KHTN 7 wrong answers route to the magnetism skill without assigning biology to physics', () => {
+  const { KL } = setup();
+  const T = KL.today, exam = KL.mockExams.get('khtn7-t1');
+  const p = { grade: 7, lessons: {}, mistakes: [], cards: {} };
+  const result = { wrong: [{ key: 'k7-break' }, { key: 'k7-metab' }] };
+  T.noteExam(p, exam, result);
+  assert.equal(T.examSkills(exam, result).skills[0].skill, 'p7-magnet-poles');
+  assert.deepEqual(Object.keys(T.evidence(p)).map((sid) => T.skill(sid).course).filter((c) => c !== 'vatly7'), []);
+  assert.ok(T.examSkills(exam, result).untagged.some((x) => x.key === 'k7-metab'));
 });
