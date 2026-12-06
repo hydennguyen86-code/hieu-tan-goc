@@ -3,7 +3,7 @@
 
   var lesson = {
     "id": "c7-formula-write",
-    "version": 1,
+    "version": 2,
     "minutes": 12,
     "summary": {
       "vi": "Lập công thức theo hoá trị.",
@@ -261,8 +261,15 @@
           {
             "lesson": "c7-valence-read",
             "note": {
-              "vi": "Dùng kiến thức ở bài trước để kiểm tra hai phía của ví dụ mới.",
-              "en": "Apply the previous lesson to check both sides of this example."
+              "vi": "Bài trước đọc chỉ số để tìm hoá trị. Ở đây con biết hoá trị trước rồi tìm chỉ số.",
+              "en": "The previous lesson inferred valency from subscripts. Here you use known valencies to find the subscripts."
+            }
+          },
+          {
+            "lesson": "c7-formula-check",
+            "note": {
+              "vi": "Đem công thức vừa lập sang bài tiếp theo để kiểm tích và kiểm tỉ lệ.",
+              "en": "Take the formula to the next lesson to check its products and ratio."
             }
           }
         ]
@@ -552,6 +559,52 @@
                 }
               }
             ]
+          },
+          {
+            "id": "a-bridge",
+            "type": "mcq",
+            "kind": "connect",
+            "prompt": {
+              "vi": "Bảng có hai thẻ K₂O và KO. Cách nào kiểm được công thức con vừa lập?",
+              "en": "The board has K₂O and KO. Which check confirms the formula you wrote?"
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "K₂O có 2 × 1 = 1 × 2",
+                  "en": "K₂O gives 2 × 1 = 1 × 2"
+                },
+                "feedback": {
+                  "vi": "K₂O có hai K hoá trị I và một O hoá trị II.",
+                  "en": "K₂O has two K of valency I and one O of valency II."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "KO có chỉ số bằng nhau",
+                  "en": "KO has equal subscripts"
+                },
+                "feedback": {
+                  "vi": "Hai chỉ số 1 không đủ. KO có hai tích 1 và 2.",
+                  "en": "Two subscripts of 1 are insufficient. The products for KO are 1 and 2."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Cả hai cùng có K và O",
+                  "en": "Both have K and O"
+                },
+                "feedback": {
+                  "vi": "Tên nguyên tố giống nhau vẫn có thể cho hai tỉ lệ khác nhau.",
+                  "en": "The same element names can still give different ratios."
+                }
+              }
+            ],
+            "explain": {
+              "vi": "Dùng hai tích để kiểm chỉ số, rồi xem tỉ lệ còn rút gọn được không.",
+              "en": "Check the two products, then check whether the ratio can be reduced."
+            }
           }
         ]
       },
@@ -638,7 +691,28 @@
   lesson.steps.hook.figure = { svg: KL.svg.card(T(200, 105, 'Ca     O', 'Ca     O', { size: 44, weight: 800, fill: '#153054' }), 170),
     alt: { vi: 'Thẻ kí hiệu Ca     O', en: 'Symbol card Ca     O' } };
   lesson.steps.why.blocks[0].items = points.map(function (_, i) { return diagram(i); });
-  lesson.steps.summary.figure = diagram(2);
+  // The same example and visual order carry through all three short lessons.
+  var bridge = [
+    ['Tìm hoá trị', 'Find valency', 'MgCl₂  →  Mg (II)'],
+    ['Lập công thức', 'Write the formula', 'Mg (II) + Cl (I)  →  MgCl₂'],
+    ['Kiểm tra', 'Check the ratio', '1 × 2 = 2 × 1']
+  ].map(function (row, i) {
+    var y = 12 + 106 * i, active = i === 1;
+    return '<rect x="20" y="' + y + '" width="360" height="89" rx="15" fill="' + (active ? '#cfe3ff' : '#f2f5fa') + '" stroke="' + (active ? '#1e40af' : '#8496b1') + '" stroke-width="2"/>' +
+      T(200, y + 26, row[0], row[1], { size: 20, weight: 700, fill: '#153054' }) +
+      T(200, y + 76, row[2], row[2], { size: 23, weight: 700, fill: '#153054' }) +
+      (i < 2 ? KL.svg.arrow(200, y + 91, 200, y + 103, '#374e69', 2) : '');
+  }).join('');
+  lesson.steps.summary.figure = {
+    svg: KL.svg.card(bridge, 323),
+    alt: {"vi": "MgCl₂: một Mg hoá trị II và hai Cl hoá trị I. Cặp chỉ số 1 và 2 cân hai tích. Kiểm lại từng tích được 2.", "en": "MgCl₂: one Mg of valency II and two Cl of valency I. Subscripts 1 and 2 balance the products. Both products equal 2."},
+    caption: {"vi": "Biết hai hoá trị, con lập công thức. Bài sau dùng hai tích để phát hiện chỉ số sai.", "en": "Use two valencies to write a formula. Next, compare the products to find wrong subscripts."}
+  };
+  lesson.steps.apply.figure = {
+    svg: KL.svg.card(T(200, 62, "K (I)     O (II)", "K (I)     O (II)", { size: 32, weight: 800, fill: '#153054' }) +
+      T(200, 110, "K₂O   /   KO", "K₂O   /   KO", { size: 24, weight: 700, fill: '#153054' }), 145),
+    alt: {"vi": "K hoá trị I và O hoá trị II, với hai công thức để so.", "en": "K of valency I and O of valency II, with two formulas to compare."}
+  };
   lesson.steps.summary.keyPoints = points.map(function (_, i) { return diagram(i); });
   KL.registerLesson(lesson);
 })();
