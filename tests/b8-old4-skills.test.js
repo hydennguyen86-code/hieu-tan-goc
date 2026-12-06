@@ -50,13 +50,13 @@ test('all existing question IDs in the 4 legacy Grade 8 Biology lessons are pres
   }
 });
 
-test('all 10 Grade 8 Biology lessons have 100% question-to-skill coverage and separate re-check questions', () => {
+test('all Grade 8 Biology lessons have 100% question-to-skill coverage and separate re-check questions', () => {
   const { KL } = setup();
   const T = KL.today;
   const skills = T.SKILLS.filter((s) => s.course === 'sinhhoc8');
   const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith('b8-'));
-  assert.equal(lessons.length, 10, 'expected 10 Grade 8 Biology lessons');
-  assert.equal(skills.length, 30, 'expected 30 sinhhoc8 skills across 10 lessons');
+  assert.ok(lessons.length >= 10, `expected at least 10 Grade 8 Biology lessons, got ${lessons.length}`);
+  assert.equal(skills.length, lessons.length * 3, `expected ${lessons.length * 3} sinhhoc8 skills across ${lessons.length} lessons`);
 
   for (const id of lessons) {
     const { why, practice, apply } = KL.lessons[id].steps;

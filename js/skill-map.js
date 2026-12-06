@@ -156,6 +156,7 @@
       { id: 'polynomial', name: { vi: 'Biểu thức đại số và đa thức', en: 'Algebraic expressions and polynomials' }, skills: ['poly-value', 'poly-collect', 'pop-addsub'] }
     ],
     sinhhoc8: [
+      { id: 'movement', name: { vi: 'Hệ vận động', en: 'Locomotor system' }, skills: ['b8-mv-structure', 'b8-mv-lever', 'b8-mv-health'] },
       { id: 'digestion', name: { vi: 'Dinh dưỡng và tiêu hoá', en: 'Nutrition and digestion' }, skills: ['b8-dg-organs', 'b8-dg-process', 'b8-dg-nutrition'] },
       { id: 'circulation', name: { vi: 'Máu và hệ tuần hoàn', en: 'Blood and circulation' }, skills: ['b8-cr-blood', 'b8-cr-vessels', 'b8-cr-loops'] },
       { id: 'breathing', name: { vi: 'Hệ hô hấp', en: 'Respiratory system' }, skills: ['b8-br-airway', 'b8-br-ventilate', 'b8-br-exchange'] },
@@ -163,6 +164,7 @@
       { id: 'nerves', name: { vi: 'Hệ thần kinh và giác quan', en: 'Nervous system and senses' }, skills: ['b8-ns-pathway', 'b8-ns-eye-ear', 'b8-ns-protect'] },
       { id: 'hormones', name: { vi: 'Hệ nội tiết', en: 'Endocrine system' }, skills: ['b8-hm-glands', 'b8-hm-compare', 'b8-hm-health'] },
       { id: 'skin', name: { vi: 'Da và điều hoà thân nhiệt', en: 'Skin and thermoregulation' }, skills: ['b8-st-skin', 'b8-st-thermo', 'b8-st-care'] },
+      { id: 'reproduction', name: { vi: 'Sinh sản ở người', en: 'Human reproduction' }, skills: ['b8-rp-organs', 'b8-rp-process', 'b8-rp-health'] },
       { id: 'pop-comm', name: { vi: 'Quần thể và quần xã', en: 'Populations and communities' }, skills: ['b8-pc-distinguish', 'b8-pc-pop-traits', 'b8-pc-comm-traits'] },
       { id: 'ecosystem', name: { vi: 'Hệ sinh thái và lưới thức ăn', en: 'Ecosystems and food webs' }, skills: ['b8-ec-components', 'b8-ec-chains', 'b8-ec-web-balance'] },
       { id: 'environment', name: { vi: 'Cân bằng tự nhiên và môi trường', en: 'Natural balance and environment' }, skills: ['b8-en-balance', 'b8-en-impact', 'b8-en-protect'] }
@@ -170,6 +172,9 @@
   };
 
   var sinh8 = [
+    S('b8-mv-structure', 'b8-movement', 'cấu tạo hệ vận động và thành phần hoá học của xương', 'locomotor system parts and bone composition', 'b8-mv-c1 b8-mv-p1 b8-mv-p2 b8-mv-p3'),
+    S('b8-mv-lever', 'b8-movement', 'cơ chế co cơ kiểu đòn bẩy và nối với Vật lí 8', 'lever-like muscle action and Physics 8 link', 'b8-mv-c2 b8-mv-p4 b8-mv-p5 b8-mv-a2'),
+    S('b8-mv-health', 'b8-movement', 'phòng cong vẹo cột sống, loãng xương và sơ cứu gãy xương', 'preventing scoliosis, osteoporosis and fracture first aid', 'b8-mv-p6 b8-mv-a1 b8-mv-a3 b8-mv-a4'),
     S('b8-dg-organs', 'b8-digestion', 'cấu tạo ống tiêu hoá và các tuyến tiêu hoá', 'digestive tract and glands', 'c-liver p-route p-sort p-count p-stomach-error'),
     S('b8-dg-process', 'b8-digestion', 'tiêu hoá cơ học, hoá học và hấp thụ ở ruột non', 'mechanical, chemical digestion and absorption', 'c-oil p-bile p-chem-where a-chew a-reaction a-to-circulation'),
     S('b8-dg-nutrition', 'b8-digestion', 'bữa ăn cân đối và vệ sinh an toàn thực phẩm', 'balanced diet and food safety', 'c-tray p-fibre a-minh a-boil'),
@@ -191,6 +196,9 @@
     S('b8-st-skin', 'b8-skin-temperature', 'cấu tạo 3 lớp và vai trò của da', '3 skin layers and roles of skin', 'b8-st-c1 b8-st-p1 b8-st-p4 b8-st-p5'),
     S('b8-st-thermo', 'b8-skin-temperature', 'cơ chế điều hoà thân nhiệt khi nóng và lạnh', 'thermoregulation in hot and cold weather', 'b8-st-c2 b8-st-p2 b8-st-p3 b8-st-a2'),
     S('b8-st-care', 'b8-skin-temperature', 'bảo vệ da và phòng chống nóng, lạnh', 'skin care and hot/cold protection', 'b8-st-p6 b8-st-a1 b8-st-a3 b8-st-a4'),
+    S('b8-rp-organs', 'b8-reproduction', 'cơ quan sinh dục nam, nữ và chức năng chính', 'male and female reproductive organs and roles', 'b8-rp-c1 b8-rp-p1 b8-rp-p2 b8-rp-p3'),
+    S('b8-rp-process', 'b8-reproduction', 'thụ tinh, thụ thai, chu kì kinh nguyệt và nối với nội tiết', 'fertilisation, implantation, menstrual cycle and hormone link', 'b8-rp-c2 b8-rp-p4 b8-rp-p5 b8-rp-a2'),
+    S('b8-rp-health', 'b8-reproduction', 'nguyên tắc tránh thai và bảo vệ sức khoẻ sinh sản vị thành niên', 'contraception principles and adolescent reproductive health', 'b8-rp-p6 b8-rp-a1 b8-rp-a3 b8-rp-a4'),
     S('b8-pc-distinguish', 'b8-populations-communities', 'phân biệt quần thể và quần xã sinh vật', 'distinguishing populations and communities', 'b8-pc-c1 b8-pc-p1 b8-pc-p4 b8-pc-a2'),
     S('b8-pc-pop-traits', 'b8-populations-communities', 'đặc trưng mật độ, kích thước và tháp tuổi quần thể', 'population density, size and age pyramids', 'b8-pc-c2 b8-pc-p2 b8-pc-p5 b8-pc-a1'),
     S('b8-pc-comm-traits', 'b8-populations-communities', 'độ đa dạng loài, loài ưu thế và loài đặc trưng trong quần xã', 'species diversity, dominant and characteristic species', 'b8-pc-p3 b8-pc-p6 b8-pc-a3 b8-pc-a4'),
