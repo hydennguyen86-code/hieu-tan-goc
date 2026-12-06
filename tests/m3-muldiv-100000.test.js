@@ -6,7 +6,7 @@ const { load } = require('./helpers');
 
 const { KL } = load({
   lessons: ['m3-mul-div', 'm3-numbers-10000', 'm3-ops-10000', 'm3-muldiv-100000'],
-  exams: ['toan3-t4']
+  exams: ['toan3-t4', 'toan3-t5']
 });
 const id = 'm3-muldiv-100000';
 const widget = `${id}/muldiv-lab`;
@@ -675,18 +675,28 @@ test('practice follows the skill order and explore includes five auto tasks', ()
 
 /* ---------- registration and bilingual number notation ---------- */
 
-test('the validator, Grade 3 math manifest, course chapter and April exam links agree', () => {
+test('the validator, Grade 3 math manifest, course chapter and April and May exam links agree', () => {
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   const row = KL.nodes[id];
   assert.equal(row.grade, 3);
   assert.equal(row.subject, 'math');
-  assert.deepEqual([...row.prerequisites], ['m3-ops-10000']);
+  // Bài 70–72 come after Bài 63–65 (cộng, trừ trong phạm vi 100 000); the written × and : methods come from m3-ops-10000
+  assert.deepEqual([...row.prerequisites], ['m3-ops-100000', 'm3-ops-10000']);
+  for (const pre of row.prerequisites) assert.equal(KL.nodes[pre]?.grade, 3, pre);
+  // a new profile has every prerequisite missing; with both passed nothing is missing
+  const fresh = { lessons: {} };
+  assert.deepEqual([...KL.mastery.missingPrereqs(fresh, id)], ['m3-ops-100000', 'm3-ops-10000']);
+  assert.equal(KL.mastery.isUnlocked(fresh, id), false);
   const course = KL.courses.get('toan3');
   assert.ok(course.chapters.some((chapter) => chapter.ids.includes(id)));
   const items = KL.mockExams.items(KL.mockExams.get('toan3-t4'));
   for (const key of ['t3-mul5', 't3-tanks', 't3-div5', 't3-div-rem5', 't3-seedlings', 't3-check-div', 't3-tickets']) {
     assert.equal(items.find((item) => item.key === key)?.review, id, key);
   }
+  // May: 36 540 : 6 = 6 090 (a 0 in the quotient) is Bài 71 too
+  const may = KL.mockExams.items(KL.mockExams.get('toan3-t5')).find((item) => item.key === 't3-notebooks');
+  assert.equal(may?.review, id);
+  assert.deepEqual({ ...m.divSteps(36540, 6).result }, { q: 6090, r: 0 });
 });
 
 const viDiacritics = /[đ\p{M}]/iu;

@@ -241,6 +241,7 @@
           alt: q('Sơ đồ quanh 100 000. Bốn ô: 21 427 × 3 = 64 281 nhân từ phải; 36 248 : 4 = 9 062 chia từ trái, giữ số 0; 17 435 : 4 = 4 358 dư 3, số dư bé hơn số chia; thử lại 4 358 × 4 + 3 = 17 435.', 'A map around 100 000. Four boxes: 21 427 × 3 = 64 281 from the right; 36 248 ÷ 4 = 9 062 from the left, keeping the 0; 17 435 ÷ 4 = 4 358 r 3, remainder less than divisor; check 4 358 × 4 + 3 = 17 435.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         links: [
+          { lesson: 'm3-ops-100000', note: q('Ở bài cộng, trừ đến 100 000, con đã đặt tính số có năm chữ số và nhớ sang trái. Phép nhân cũng nhớ như thế.', 'In adding and subtracting to 100 000 you wrote five-digit numbers in columns and carried to the left. Multiplying carries the same way.') },
           { lesson: 'm3-ops-10000', note: q('Ở bài nhân, chia đến 10 000, con đã nhân 1 427 × 3 và chia 2 416 : 4. Số có năm chữ số chỉ thêm một cột.', 'Up to 10 000 you already did 1 427 × 3 and 2 416 ÷ 4. Five-digit numbers just add one more column.') },
           { lesson: 'm3-mul-div', note: q('Bảng nhân, bảng chia là nền của mọi bước nhân, chia ở bài này.', 'The times tables are the base of every multiply and divide step here.') }
         ],

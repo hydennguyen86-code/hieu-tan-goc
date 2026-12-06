@@ -3,6 +3,8 @@
  * finishes its prerequisite, opens the new lesson FROM THE SUBJECT PAGE, taps every widget control for real (no checkbox
  * ticking: the explore tasks must tick themselves), answers some questions wrong first (gate, retry on a variant), finishes all
  * 7 steps, reloads to check the progress was saved, then repairs the mistakes in the "Lỗi hay sai" drill.
+ * Unlocking: a new profile sees the lesson locked with a button to each direct prerequisite (m3-ops-100000, m3-ops-10000);
+ * it stays locked until both are passed. A second new profile gets it from the parent's per-lesson unlock.
  * Checks per step: no horizontal scroll, Vietnamese labels inside pictures ≥ 14 px, no console errors. No real child data.
  *   node tests/e2e/toan3-nhan-chia-100000.js
  *   # without Playwright browsers: PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/toan3-nhan-chia-100000.js
@@ -93,7 +95,7 @@ async function exploreMulDiv(page) {
 }
 
 const LESSONS = [
-  { id: 'm3-muldiv-100000', prereq: ['m3-numbers-10000', 'm3-ops-10000'], explore: exploreMulDiv,
+  { id: 'm3-muldiv-100000', prereq: ['m3-numbers-10000', 'm3-ops-10000', 'm3-numbers-100000', 'm3-ops-100000'], direct: ['m3-ops-100000', 'm3-ops-10000'], explore: exploreMulDiv,
     tasks: ['mul', 'div-zero', 'rem', 'self', 'story'],
     wrong: ['c-zero', 'p-div-error', 'p-choose-sort', 'a-eggs'], variant: { q: 'p-div-error', text: '27 045 : 9' } }
 ];
@@ -113,15 +115,35 @@ const LESSONS = [
     await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/subject/toan3');
     await page.waitForSelector('[data-view="subject"][data-course="toan3"] [data-lesson="' + cfg.id + '"]');
     const todo = [].concat(cfg.prereq || []).filter((pre) => !done.has(pre));
-    if (todo.length) {
+    const stateOf = () => page.evaluate((x) => KL.mastery.state(KL.store.active(), x), cfg.id);
+    const lockedLinks = async () => {
       await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/lesson/' + cfg.id + '/hook');
       await page.waitForSelector('[data-view="lesson-locked"]');
+      await L.assertNoHScroll(page, cfg.id + ' locked');
+      return page.$$eval('[data-view="lesson-locked"] a[href^="#/lesson/"]', (as) => as.map((a) => a.getAttribute('href').replace('#/lesson/', '')));
+    };
+    if (todo.length) {
+      // a new profile: locked, with a button to every lesson still to learn first (m3-ops-100000 among them)
+      const links = await lockedLinks();
+      await check(JSON.stringify(links) === JSON.stringify(cfg.direct), cfg.id + ' locked screen should link ' + cfg.direct.join(', ') + ', got ' + links.join(', '));
+      await L.shot(page, 'toan3-nhan-chia-' + cfg.id + '-locked');
+      // the button opens that lesson (itself still locked here, it has prerequisites of its own)
+      await page.click('[data-view="lesson-locked"] a[href="#/lesson/' + cfg.direct[0] + '"]');
+      await page.waitForFunction((x) => location.hash.startsWith('#/lesson/' + x), cfg.direct[0]);
+      await page.waitForSelector('[data-view="lesson-locked"], .step-body[data-step="hook"]');
     }
     for (const pre of todo) {
       await L.runLesson(page, pre, {});
       done.add(pre);
       console.log('prerequisite ' + pre + ' done');
+      const left = cfg.direct.filter((d) => !done.has(d));
+      if (left.length) {   // still locked until every direct prerequisite is passed; only the missing ones are offered
+        await check((await stateOf()) === 'locked', cfg.id + ' should stay locked after ' + pre + ', state ' + await stateOf());
+        const links = await lockedLinks();
+        await check(JSON.stringify(links) === JSON.stringify(left), cfg.id + ' after ' + pre + ' should link ' + left.join(', ') + ', got ' + links.join(', '));
+      }
     }
+    await check((await stateOf()) === 'available', cfg.id + ' should open once its prerequisites are passed, state ' + await stateOf());
     await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/subject/toan3');
     await page.click('[data-view="subject"] [data-lesson="' + cfg.id + '"]');
     await page.waitForSelector('.step-body[data-step="hook"]');
@@ -171,6 +193,34 @@ const LESSONS = [
     const left = await page.evaluate((x) => KL.store.active().mistakes.filter((m) => m.lesson === x && !m.fixed && !m.fast).length, cfg.id);
     await check(left === 0, cfg.id + ': ' + left + ' mistakes still open after the drill');
     console.log(cfg.id + ': opened from Toán 3, widget tapped, 7 steps, saved, mistakes repaired');
+  }
+  // a second grade-3 profile: still locked, then the parent unlocks this one lesson by hand
+  await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/');   // the profile picker
+  await page.click('[data-act="new-learner"]');
+  await page.waitForSelector('[data-view="profile-create"]');
+  await page.fill('#learner-name', 'Be Thu Mo Khoa');
+  await page.selectOption('#learner-grade', '3');
+  await page.click('[data-view="profile-create"] button[type="submit"]');
+  await page.waitForSelector('.home');
+  const second = await page.evaluate(() => KL.store.active().id);
+  for (const cfg of LESSONS) {
+    await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/lesson/' + cfg.id + '/hook');
+    await page.waitForSelector('[data-view="lesson-locked"]');
+    await L.enterParent(page);
+    const row = '[data-profile="' + second + '"] tr[data-lesson="' + cfg.id + '"] [data-act="unlock"]';
+    await page.locator(row).scrollIntoViewIfNeeded();
+    await L.assertNoHScroll(page, 'parent page');
+    await page.click(row);
+    await page.waitForSelector('[data-view="parent"]');
+    const st = await page.evaluate((x) => KL.mastery.state(KL.store.active(), x), cfg.id);
+    await check(st === 'available', 'parent unlock should open ' + cfg.id + ' for the second profile, state ' + st);
+    await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/lesson/' + cfg.id + '/hook');
+    await page.waitForSelector('.step-body[data-step="hook"]');
+    await check(!(await page.locator('[data-view="lesson-locked"]').count()), cfg.id + ' still shows the locked screen after the parent unlock');
+    // the prerequisite itself stays locked for that profile (unlocking is per lesson)
+    const pre = await page.evaluate((x) => KL.mastery.state(KL.store.active(), x), cfg.direct[0]);
+    await check(pre === 'locked', cfg.direct[0] + ' should stay locked for the second profile, state ' + pre);
+    console.log(cfg.id + ': locked for a new profile, parent unlock opens it');
   }
   await check(!errors.length, 'errors: ' + errors.join(' | '));
   await browser.close();

@@ -1824,6 +1824,8 @@ const EXPECTED_LINKS = {
 };
 /* Toán 3 tháng 4: Phần 4 (Bài 70–72) now links to the lesson "Nhân, chia trong phạm vi 100 000" (own line, so other PRs editing the table above do not clash). */
 EXPECTED_LINKS['toan3-t4'] = ['m3-muldiv-100000', 'm3-clock', 'm3-money'];
+/* Toán 3 tháng 5: t3-notebooks (36 540 : 6 = 6 090, thương có chữ số 0) is Bài 71, so it links to the same lesson. */
+EXPECTED_LINKS['toan3-t5'] = ['m3-numbers-100000', 'm3-muldiv-100000', 'm3-data-tables', 'm3-perimeter-area'];
 for (const [id] of exams) {
   test(`${id}: "Xem lại bài" links open lessons of the same grade and subject`, () => {
     const exam = get(id);
