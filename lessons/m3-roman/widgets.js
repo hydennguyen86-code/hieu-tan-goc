@@ -132,11 +132,11 @@
       function draw() {
         var s = '<rect x="40" y="80" width="130" height="92" rx="16" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
           '<text x="105" y="146" text-anchor="middle" font-size="54" font-weight="800" fill="' + INK + '">' + st.target + '</text>' +
-          S.t(105, 44, 'số cần được', 'make this number', { size: 28, weight: 800, fill: PURPLE }) +
+          S.t(105, 44, 'số cần được', 'make this number', { size: 30, weight: 800, fill: PURPLE }) +
           S.arrow(196, 126, 244, 126, MUTED) +
           '<rect x="262" y="80" width="338" height="92" rx="16" fill="#ffffff" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="10 8"/>' +
           '<text x="431" y="148" text-anchor="middle" font-size="52" font-weight="800" fill="' + PURPLE + '">' + (st.row || '—') + '</text>' +
-          S.t(431, 44, 'dấu con xếp', 'signs you placed', { size: 28, weight: 800, fill: INK });
+          S.t(431, 44, 'dấu con xếp', 'signs you placed', { size: 30, weight: 800, fill: INK });
         art.innerHTML = frame(640, 200, s);
         rowBox.textContent = st.row || '—';
         renderTargets();
@@ -183,14 +183,14 @@
           p = S.onCircle(cx, cy, R - 4, i * 30); q = S.onCircle(cx, cy, R - 22, i * 30);
           s += '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + q.x + '" y2="' + q.y + '" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
           p = S.onCircle(cx, cy, R - 48, i * 30);
-          s += '<text x="' + p.x + '" y="' + (p.y + 9) + '" text-anchor="middle" font-size="28" font-weight="800" fill="' + INK + '">' + model.faceLabel(i) + '</text>';
+          s += '<text x="' + p.x + '" y="' + (p.y + 10) + '" text-anchor="middle" font-size="30" font-weight="800" fill="' + INK + '">' + model.faceLabel(i) + '</text>';
         }
         p = S.onCircle(cx, cy, R * 0.55, st.hour * 30);
         s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x + '" y2="' + p.y + '" stroke="' + ORANGE + '" stroke-width="10" stroke-linecap="round"/>';
         s += '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="' + INK + '"/>';
-        s += S.t(490, 140, 'Kim ngắn chỉ', 'The short hand', { size: 28, weight: 800, fill: ORANGE }) +
+        s += S.t(490, 140, 'Kim ngắn chỉ', 'The short hand', { size: 30, weight: 800, fill: ORANGE }) +
           '<text x="490" y="230" text-anchor="middle" font-size="56" font-weight="800" fill="' + PURPLE + '">' + model.faceLabel(st.hour) + '</text>' +
-          S.t(490, 290, 'là mấy giờ?', 'shows what hour?', { size: 28, weight: 800, fill: INK });
+          S.t(490, 290, 'là mấy giờ?', 'shows what hour?', { size: 30, weight: 800, fill: INK });
         art.innerHTML = frame(640, 400, s);
         KL.ui.clear(optBox);
         optBox.appendChild(btn('clock-next', { vi: 'Giờ sau', en: 'Next hour' }, function () { st.hour = model.nextHour(st.hour); draw(); }));

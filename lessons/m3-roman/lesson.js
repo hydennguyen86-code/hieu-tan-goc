@@ -22,8 +22,8 @@
     var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 6) + '" fill="#f1f5f9" stroke="' + MUTED + '" stroke-width="3"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/>', i, p;
     for (i = 1; i <= 12; i++) {
-      p = ON(cx, cy, R - 30, i * 30);
-      s += '<text x="' + p.x + '" y="' + (p.y + 7) + '" text-anchor="middle" font-size="20" font-weight="800" fill="' + (i === hot ? DPURPLE : INK) + '">' + FACE(i) + '</text>';
+      p = ON(cx, cy, R - 32, i * 30);
+      s += '<text x="' + p.x + '" y="' + (p.y + 8) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + (i === hot ? DPURPLE : INK) + '">' + FACE(i) + '</text>';
     }
     p = ON(cx, cy, R * 0.5, hour * 30);
     return s + '<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x + '" y2="' + p.y + '" stroke="' + ORANGE + '" stroke-width="8" stroke-linecap="round"/>' +
@@ -152,7 +152,7 @@
 
   KL.registerLesson({
     id: 'm3-roman',
-    version: 3,
+    version: 4,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('“Chương IV” là chương 4 chứ không phải 6. Con học đọc, viết và so sánh số La Mã, cả trên mặt đồng hồ.', '“Chapter IV” is chapter 4, not 6. Read, write and compare Roman numerals, even on a clock face.'),

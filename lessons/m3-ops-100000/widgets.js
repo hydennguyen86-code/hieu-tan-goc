@@ -141,7 +141,7 @@
    *        the "lệch hàng" mistake), bands (false = no coloured columns), cols (force the number of columns). */
   function columnSvg(op, a, b, opts) {
     opts = opts || {};
-    var o = opOf(op), calc = stepsFor(o, a, b), steps = calc.steps, cell = opts.cell || 46, size = opts.size || 34, csz = Math.max(20, Math.round(size * 0.62));
+    var o = opOf(op), calc = stepsFor(o, a, b), steps = calc.steps, cell = opts.cell || 46, size = opts.size || 34, csz = Math.max(22, Math.round(size * 0.62));
     var upto = opts.upto == null ? steps.length : opts.upto, shift = opts.shift || 0;
     var shown = opts.wrong != null ? opts.wrong : calc.result;
     var n = opts.cols || Math.max(String(a).length, String(b).length + shift, String(shown).length);
@@ -184,7 +184,7 @@
   /** Height of the box that columnSvg(op, ...) fills, from opts.y. */
   function columnHeight(op, opts) {
     opts = opts || {};
-    var size = opts.size || 34, csz = Math.max(20, Math.round(size * 0.62)), sub = opOf(op) === '-';
+    var size = opts.size || 34, csz = Math.max(22, Math.round(size * 0.62)), sub = opOf(op) === '-';
     return csz + 6 + size + size + 12 + (sub ? csz + 4 : 0) + 14 + size + 8 + 10;
   }
 
@@ -251,26 +251,26 @@
       var p = st.parts;
       if (st.kind === 'join') {
         s += txt(x0 + w1 / 2, by + 28, fmt(A), 22, BLUE_S) + txt(x0 + w1 + w2 / 2, by + 28, fmt(B), 22, YEL_S);
-        s += lbl(x0 + w1 / 2, by + 66, p[0].vi, p[0].en, 20, BLUE_S) + lbl(x0 + w1 + w2 / 2, by + 66, p[1].vi, p[1].en, 20, YEL_S);
+        s += lbl(x0 + w1 / 2, by + 66, p[0].vi, p[0].en, 22, BLUE_S) + lbl(x0 + w1 + w2 / 2, by + 66, p[1].vi, p[1].en, 22, YEL_S);
         s += brace(x0, x0 + w1 + w2, by - 8, true, 'whole') + txt(x0 + (w1 + w2) / 2, by - 38, Q, 30, qFill, 'q-mark');
       } else {   // take / part: the whole is known (brace above with its number), one part is known, the other is "?"
         s += brace(x0, x0 + w1 + w2, by - 8, true, 'whole-known').replace(RED, INK) + txt(x0 + (w1 + w2) / 2, by - 38, fmt(A), 24, INK);
         s += txt(x0 + w1 / 2, by + 28, fmt(B), 22, BLUE_S) + txt(x0 + w1 + w2 / 2, by + 30, Q, 28, qFill, 'q-mark');
-        s += lbl(x0 + w1 / 2, by + 66, p[0].vi, p[0].en, 20, BLUE_S) + lbl(x0 + w1 + w2 / 2, by + 66, p[1].vi, p[1].en, 20, st.kind === 'take' ? MUTED : YEL_S);
+        s += lbl(x0 + w1 / 2, by + 66, p[0].vi, p[0].en, 22, BLUE_S) + lbl(x0 + w1 + w2 / 2, by + 66, p[1].vi, p[1].en, 22, st.kind === 'take' ? MUTED : YEL_S);
       }
     } else {   // more / less: two rows
       var big = st.kind === 'more' ? A + B : A;
       x0 = 104; K = 270 / big;
       var y1 = y + 30, y2 = y + 112, wa = A * K, wb = B * K, r = st.rows;
-      s += lbl(54, y1 + 26, r[0].vi, r[0].en, 20, INK) + lbl(54, y2 + 26, r[1].vi, r[1].en, 20, INK);
+      s += lbl(54, y1 + 26, r[0].vi, r[0].en, 22, INK) + lbl(54, y2 + 26, r[1].vi, r[1].en, 22, INK);
       s += bar(x0, y1, wa, 40, 'row1', A, BLUE_F, BLUE_S) + txt(x0 + wa / 2, y1 + 28, fmt(A), 22, BLUE_S);
       if (st.kind === 'more') {
         s += bar(x0, y2, wa, 40, 'row2', A, BLUE_F, BLUE_S) + bar(x0 + wa, y2, wb, 40, 'extra', B, YEL_F, YEL_S);
-        s += txt(x0 + wa + wb / 2, y2 - 10, fmt(B), 20, YEL_S);
+        s += txt(x0 + wa + wb / 2, y2 - 10, fmt(B), 22, YEL_S);
         s += brace(x0, x0 + wa + wb, y2 + 48, false, 'row2') + txt(x0 + (wa + wb) / 2, y2 + 94, Q, 28, qFill, 'q-mark');
       } else {
         s += bar(x0, y2, wa - wb, 40, 'row2', A - B, BLUE_F, BLUE_S) + bar(x0 + wa - wb, y2, wb, 40, 'missing', B, '#fff', YEL_S, true);
-        s += txt(x0 + wa - wb / 2, y2 - 10, fmt(B), 20, YEL_S);
+        s += txt(x0 + wa - wb / 2, y2 - 10, fmt(B), 22, YEL_S);
         s += brace(x0, x0 + wa - wb, y2 + 48, false, 'row2') + txt(x0 + (wa - wb) / 2, y2 + 94, Q, 28, qFill, 'q-mark');
       }
     }

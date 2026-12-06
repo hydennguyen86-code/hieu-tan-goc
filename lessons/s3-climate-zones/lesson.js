@@ -36,7 +36,7 @@
 
   /* ---------- chain 1: the Earth and the globe ---------- */
   var picGlobeModel = pic(D.earth(95, 100, 72) +
-    D.arrow(180, 118, 232, 118, MUTED, 5) + T(206, 74, 'thu nhỏ', 'smaller', LB(MUTED, 20)) +
+    D.arrow(180, 118, 232, 118, MUTED, 5) + T(206, 74, 'thu nhỏ', 'smaller', LB(MUTED)) +
     '<path d="M' + 300 + ',' + 40 + ' A52,52 0 0 1 ' + 300 + ',' + 144 + '" fill="none" stroke="#a16207" stroke-width="5"/>' +
     '<line x1="300" y1="144" x2="300" y2="168" stroke="#a16207" stroke-width="6"/><ellipse cx="300" cy="172" rx="34" ry="8" fill="#ca8a04" stroke="#a16207" stroke-width="3"/>' +
     D.earth(300, 92, 44) +
@@ -48,7 +48,7 @@
     T(320, 126, 'xích đạo', 'equator', LB(RED)), 250);
   var gHalf = { cx: 128, cy: 120, R: 88 };
   var picHalves = pic(D.globe({ cx: gHalf.cx, cy: gHalf.cy, R: gHalf.R, halves: true, poles: true }) +
-    T(303, 62, 'bán cầu Bắc', 'Northern Hemisphere', LB('#1d4ed8', 20)) + T(303, 126, 'xích đạo', 'equator', LB(RED, 20)) + T(303, 192, 'bán cầu Nam', 'Southern Hemisphere', LB('#a16207', 20)), 240);
+    T(303, 62, 'bán cầu Bắc', 'Northern Hemisphere', LB('#1d4ed8')) + T(303, 126, 'xích đạo', 'equator', LB(RED)) + T(303, 192, 'bán cầu Nam', 'Southern Hemisphere', LB('#a16207')), 240);
 
   /* ---------- chain 2: why it is hot at the equator and cold near the poles ---------- */
   // left: 3 sunbeams 25 apart straight down -> patch 50 long; right: the same 3 beams at 35 degrees -> patch 25 / sin 35 ~ 43.6 apart, 87 long
@@ -87,7 +87,7 @@
     });
     return s;
   }
-  var picZones = pic(D.globe({ cx: gZ.cx, cy: gZ.cy, R: gZ.R }) + zoneLabels(gZ, 262, [28, 80, 136, 190, 244]), 274);
+  var picZones = pic(D.globe({ cx: gZ.cx, cy: gZ.cy, R: gZ.R }) + zoneLabels(gZ, 250, [28, 80, 136, 190, 244]), 274);
   function hiGlobe(hi) { return D.globe({ cx: 110, cy: 112, R: 88, hi: hi }); }
   var picHot = pic(hiGlobe('hot') + art('coconut', 262, 96, 1.15) + art('elephant', 344, 120, 0.85) +
     T(300, 200, 'nóng quanh năm', 'hot all year', LB(HOT)), 230);
@@ -106,7 +106,7 @@
   var picCount = pic(KIND_OF.map(function (k, i) {
     var y = 14 + i * BAR_H;
     return '<rect x="20" y="' + y + '" width="230" height="' + (BAR_H - 4) + '" rx="10" fill="' + C.zone[k] + '" stroke="' + C.zoneLine[k] + '" stroke-width="2.5"/>' +
-      T(135, y + 22, M.KINDS[k].name.vi, M.KINDS[k].name.en, { size: 20, weight: 800, fill: C.zoneInk[k] });
+      T(135, y + 22, M.KINDS[k].name.vi, M.KINDS[k].name.en, { size: 22, weight: 800, fill: C.zoneInk[k] });
   }).join('') + '<path d="M266,16 Q282,16 282,40 L282,128 Q282,148 296,148 Q282,148 282,168 L282,260 Q282,282 266,282" fill="none" stroke="' + MUTED + '" stroke-width="4"/>' +
     T(345, 158, '5 đới', '5 zones', LB(INK, 30)), 300);
 
@@ -150,10 +150,10 @@
     s += T(200, 28, 'Trái Đất: 5 đới khí hậu', 'Earth: 5 climate zones', LB(INK));
     s += D.globe({ cx: g.cx, cy: g.cy, R: g.R, vn: true });
     var c = D.vnCentre(g);
-    s += line(c.x + 6, c.y, 322, 104, RED) + T(346, 100, 'Việt Nam', 'Viet Nam', { size: 20, weight: 800, fill: RED });
+    s += line(c.x + 6, c.y, 322, 104, RED) + T(346, 100, 'Việt Nam', 'Viet Nam', { size: 22, weight: 800, fill: RED });
     function cell(x, y, fill, stroke, inner, vi, en, ink) {
       return '<rect x="' + x + '" y="' + y + '" width="184" height="160" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 92, y + 128, vi, en, { size: 20, weight: 800, fill: ink });
+        T(x + 92, y + 128, vi, en, { size: 22, weight: 800, fill: ink });
     }
     s += cell(12, 300, '#ffedd5', '#c2410c', art('coconut', 70, 356, 0.9) + art('elephant', 140, 368, 0.7), 'Đới nóng', 'Hot zone', HOT);
     s += cell(204, 300, '#dcfce7', '#15803d', art('maple', 262, 360, 0.85) + art('apple', 340, 360, 0.85), 'Đới ôn hoà', 'Temperate zone', TEMP);
@@ -166,7 +166,7 @@
 
   KL.registerLesson({
     id: 's3-climate-zones',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: { vi: 'Cùng một Mặt Trời, sao xích đạo nóng còn hai cực đầy băng? Trái Đất có 5 đới khí hậu.', en: 'Same Sun, so why is the equator hot and the poles icy? The Earth has 5 climate zones.' },
 
