@@ -138,7 +138,7 @@
           { text: q('3 120 quả', '3 120 eggs') }
         ],
         answer: 1,
-        reveal: q('Mỗi khay có 3 102 quả. Hạ 0 xuống, 0 bé hơn 4 nên phải viết 0 vào thương. Lan bỏ quên số 0 đó.\nThử lại thấy 3 102 × 4 = 12 408. Còn 312 × 4 chỉ là 1 248.', 'Each tray has 3 102 eggs. Bringing down the 0 gives 0, less than 4, so a 0 goes in the answer. Lan left it out.\nCheck: 3 102 × 4 = 12 408, but 312 × 4 is only 1 248.')
+        reveal: q('Mỗi khay có 3 102 quả. Hạ 0 xuống, 0 bé hơn 4 nên phải viết 0 vào thương. Lan bỏ quên số 0 đó.\nThử lại: 3 102 × 4 = 12 408. Còn 312 × 4 chỉ là 1 248.', 'Each tray has 3 102 eggs. Bringing down the 0 gives 0, less than 4, so a 0 goes in the answer. Lan left it out.\nCheck: 3 102 × 4 = 12 408, but 312 × 4 is only 1 248.')
       },
 
       explore: {
@@ -195,8 +195,8 @@
           { type: 'chain', title: q('Chia có dư: 17 435 : 4', 'Dividing with a remainder: 17 435 ÷ 4'), items: [
             { svg: picRem, alt: q('17 435 : 4 = 4 358, số dư 3 màu đỏ. 3 bé hơn 4.', '17 435 ÷ 4 = 4 358, the remainder 3 in red. 3 is less than 4.'),
               text: q('17 435 : 4 = 4 358, dư 3. Số dư 3 < 4.', '17 435 ÷ 4 = 4 358, remainder 3, and 3 < 4.') },
-            { svg: picRemCheck, alt: q('Thử lại thấy 4 358 × 4 = 17 432, cộng 3 bằng 17 435.', 'Check: 4 358 × 4 = 17 432, plus 3 is 17 435.'),
-              text: q('Thử lại thấy 4 358 × 4 + 3 = 17 435.', 'Check: 4 358 × 4 + 3 = 17 435.') }
+            { svg: picRemCheck, alt: q('Thử lại: 4 358 × 4 = 17 432, cộng 3 bằng 17 435.', 'Check: 4 358 × 4 = 17 432, plus 3 is 17 435.'),
+              text: q('Thử lại: 4 358 × 4 + 3 = 17 435.', 'Check: 4 358 × 4 + 3 = 17 435.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“25 619 : 6 = 4 268 (dư 11).”** Còn 11 thì chia tiếp được, vì 11 lớn hơn 6. Số dư luôn bé hơn số chia.', '**“25 619 ÷ 6 = 4 268 remainder 11.”** With 11 left you can divide again, because 11 is more than 6. The remainder is always less than the divisor.') },
           { type: 'chain', title: q('Tính nhẩm số tròn nghìn', 'Mental maths with round thousands'), items: [
@@ -265,7 +265,7 @@
               { value: 73501, feedback: q('Con quên cộng 2 đã nhớ vào hàng chục: 0 × 3 = 0, thêm 2 là 2.', 'You forgot the carried 2 in the tens: 0 × 3 = 0, plus 2 is 2.') }
             ],
             wrongFeedback: q('Nhân từ hàng đơn vị. Nhân xong mới cộng số nhớ.', 'Start at the ones. Multiply, then add the carry.'),
-            explain: q('24 507 × 3 = 73 521. Thử lại thấy 73 521 : 3 = 24 507.', '24 507 × 3 = 73 521. Check: 73 521 ÷ 3 = 24 507.') },
+            explain: q('24 507 × 3 = 73 521. Thử lại: 73 521 : 3 = 24 507.', '24 507 × 3 = 73 521. Check: 73 521 ÷ 3 = 24 507.') },
 
           { id: 'p-mul-error', type: 'mcq', kind: 'find-error',
             figure: { svg: figMulError, alt: q('Lan tính 16 238 × 4 ra 44 822.', 'Lan works out 16 238 × 4 and gets 44 822.') },
@@ -287,7 +287,7 @@
               { value: 520, feedback: q('Con quên số 0 ở giữa. Hạ 1, 1 bé hơn 7 nên viết 0.', 'You forgot the 0 in the middle. Bring down 1: less than 7, write 0.') }
             ],
             wrongFeedback: q('Chia từ trái. Mỗi lần hạ một chữ số là viết một chữ số vào thương.', 'Divide from the left. Every digit brought down puts one digit in the answer.'),
-            explain: q('35 140 : 7 = 5 020. Thử lại thấy 5 020 × 7 = 35 140.', '35 140 ÷ 7 = 5 020. Check: 5 020 × 7 = 35 140.') },
+            explain: q('35 140 : 7 = 5 020. Thử lại: 5 020 × 7 = 35 140.', '35 140 ÷ 7 = 5 020. Check: 5 020 × 7 = 35 140.') },
 
           { id: 'p-div-error', type: 'mcq', kind: 'find-error',
             prompt: q('Hà tính 42 168 : 6 = 728. Hà sai ở đâu?', 'Ha works out 42 168 ÷ 6 = 728. What went wrong?'),
@@ -324,7 +324,7 @@
                 ],
                 explain: q('Thương nhân số chia cộng số dư phải bằng số bị chia, và số dư bé hơn số chia.', 'Answer × divisor + remainder gives the number back, and the remainder is less than the divisor.') }
             ],
-            explain: q('Thử lại thấy 5 864 × 4 + 3 = 23 459. Số dư luôn bé hơn số chia.', 'Check: 5 864 × 4 + 3 = 23 459. The remainder is always less than the divisor.') },
+            explain: q('Thử lại: 5 864 × 4 + 3 = 23 459. Số dư luôn bé hơn số chia.', 'Check: 5 864 × 4 + 3 = 23 459. The remainder is always less than the divisor.') },
 
           /* skill 4 · tính nhẩm */
           { id: 'p-mental', type: 'mcq', kind: 'explain',
