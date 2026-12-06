@@ -158,8 +158,9 @@
         }
       }
       if (opts.label !== false) {
-        var f = opts.font || (w < 30 ? 16 : Math.min(20, Math.max(16, Math.round(u * 0.8))));   // narrow tiles: 16 so '−x' fits
+        var f = opts.font || (w < 30 ? 18 : Math.min(20, Math.max(18, Math.round(u * 0.8))));   // 18 everywhere; a wide label on a narrow tile is squeezed below
         s += '<text x="' + (px + w / 2).toFixed(1) + '" y="' + (py + h / 2 + f * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + f + '" font-weight="800" fill="' + (neg ? '#7f1d1d' : '#1e293b') + '"' +
+          (0.6 * f * model.label(kind, sign).length > w - 3 ? ' textLength="' + (w - 3).toFixed(1) + '" lengthAdjust="spacingAndGlyphs"' : '') +   // a label wider than its tile ('−x', '−xy') is squeezed, same height
           (opts.ghost ? ' opacity="0.6"' : '') + '>' + model.label(kind, sign) + '</text>';
       }
       if (opts.ghost) s += '<path d="M' + px + ',' + py + ' L' + (px + w) + ',' + (py + h) + '" stroke="' + NEG_EDGE + '" stroke-width="2" opacity="0.7"/>';

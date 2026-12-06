@@ -142,6 +142,11 @@ test('the widget models really build the common denominator', () => {
   assert.equal(b.toCommon(1, 2, 1, 3).f2, 2, 'the 1/3 bar needs the extra factor 2');
   assert.equal(b.toCommon(2, 3, 3, 4).S, 17, '2/3 + 3/4 fills 17 twelfths');
   assert.equal(b.lcm(4, 6), 12);
+  const cutMsg = b.barMessage({ n1: 1, d1: 2, n2: 1, d2: 3, cut: true });
+  assert.equal(cutMsg.vi, 'Cắt xong mỗi thanh có 6 ô bằng nhau, tổng là 5 ô 6.', 'after the recut the message uses the recut numbers');
+  assert.ok(!/2 ô 2|ô 2\./.test(cutMsg.vi), 'no stale pre-cut count');
+  assert.match(b.barMessage({ n1: 1, d1: 2, n2: 1, d2: 3, cut: false }).vi, /^Bấm/, 'before the recut it asks for the button');
+  assert.equal(b.barMessage({ n1: 1, d1: 5, n2: 2, d2: 5, cut: false }).vi, 'Hai thanh đã cùng cỡ nên đếm ô luôn được: 3 ô 5.');
 });
 
 test('the explore tasks are the three the widget ticks with ctx.done', () => {

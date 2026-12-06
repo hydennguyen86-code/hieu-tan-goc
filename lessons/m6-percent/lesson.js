@@ -148,10 +148,10 @@
     '<rect class="pc-water" data-ml="' + JUG_WATER + '" x="51.5" y="' + jugY(JUG_WATER) + '" width="87" height="' + (JUG_BOT - jugY(JUG_WATER) - 1.5) + '" fill="#7dd3fc"/>' +
     [500, 1000, 1500].map(function (ml) {
       return '<line x1="120" y1="' + jugY(ml) + '" x2="140" y2="' + jugY(ml) + '" stroke="#0369a1" stroke-width="2.5"/>' +
-        tx(148, jugY(ml) + 6, money(ml) + (ml === 1500 ? ' ml' : ''), '#0369a1', 16, 'start');
+        tx(148, jugY(ml) + 6, money(ml) + (ml === 1500 ? ' ml' : ''), '#0369a1', 18, 'start');
     }).join('') +
     tx(95, 178, '600 ml', '#075985', 18) +
-    T(305, 40, '1,5 l = 1 500 ml', '1.5 l = 1 500 ml', { size: 18, weight: 800, fill: INK }) +
+    T(316, 40, '1,5 l = 1 500 ml', '1.5 l = 1 500 ml', { size: 18, weight: 800, fill: INK }) +
     eq(305, 118, [['600', '1 500'], '· 100%'], 22, INK) + tx(305, 190, '= 40%', GREEN, 30), 230);
 
   /* Chain 3: Bài toán 1, m% of a number */
@@ -176,7 +176,7 @@
     T(200, 26, '100 000 đồng, giảm 20%', '100 000 dong, 20% off', { size: 18, weight: 800, fill: INK }) +
     piece(X0, 58, SHIRT.down * PX, 40, SOFTG, GREEN, SHIRT.down) + piece(X0 + SHIRT.down * PX, 58, SHIRT.off * PX, 40, SOFTR, RED, SHIRT.off) +
     [1, 2, 3].map(function (i) { var x = +(X0 + i * SHIRT.off * PX).toFixed(2); return '<line x1="' + x + '" y1="58" x2="' + x + '" y2="98" stroke="' + GREEN + '" stroke-width="1.5" stroke-dasharray="4 4"/>'; }).join('') +
-    tx(X0 + (SHIRT.down + SHIRT.off / 2) * PX, 84, money(SHIRT.off), RED, 16) +
+    tx(X0 + (SHIRT.down + SHIRT.off / 2) * PX, 84, money(SHIRT.off), RED, 18) +
     bracket(X0 + 2, X0 + SHIRT.down * PX - 2, 106, false, GREEN) + tx(X0 + SHIRT.down * PX / 2, 144, money(SHIRT.down), GREEN, 24) +
     tx(200, 194, '100 000 − 20 000 = 80 000', INK, 20));
   var picUp = card(
@@ -184,15 +184,15 @@
     piece(X0, 58, SHIRT.down * PX, 40, SOFTG, GREEN, SHIRT.down) + piece(X0 + SHIRT.down * PX, 58, SHIRT.up * PX, 40, SOFTO, ORANGE, SHIRT.up) +
     [1, 2, 3, 4].map(function (i) { var x = +(X0 + i * SHIRT.up * PX).toFixed(2); return '<line x1="' + x + '" y1="58" x2="' + x + '" y2="98" stroke="' + GREEN + '" stroke-width="1.5" stroke-dasharray="4 4"/>'; }).join('') +
     '<line x1="' + (X0 + SHIRT.price * PX) + '" y1="44" x2="' + (X0 + SHIRT.price * PX) + '" y2="110" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="6 4"/>' +
-    tx(392, 40, '100 000', RED, 16, 'end') +
-    tx(X0 + (SHIRT.down + SHIRT.up / 2) * PX, 122, '16 000', DORANGE, 16) +
+    tx(392, 40, '100 000', RED, 18, 'end') +
+    tx(X0 + (SHIRT.down + SHIRT.up / 2) * PX, 122, '16 000', DORANGE, 18) +
     tx(200, 158, '80 000 + 16 000 = 96 000', INK, 22) +
     T(200, 196, 'Còn thiếu 4 000 đồng so với giá cũ', '4 000 dong short of the old price', { size: 18, weight: 800, fill: RED }), 225);
   var picCompare = card(
-    T(200, 22, '20% của 100 000', '20% of 100 000', { size: 17, weight: 800, fill: INK }) +
+    T(200, 22, '20% của 100 000', '20% of 100 000', { size: 18, weight: 800, fill: INK }) +
     piece(X0, 50, SHIRT.down * PX, 32, '#fff', '#94a3b8', SHIRT.down) + piece(X0 + SHIRT.down * PX, 50, SHIRT.off * PX, 32, '#fca5a5', RED, SHIRT.off) +
-    tx(X0 + (SHIRT.down + SHIRT.off / 2) * PX, 72, money(SHIRT.off), '#7f1d1d', 16) +
-    T(160, 112, '20% của 80 000', '20% of 80 000', { size: 17, weight: 800, fill: INK }) +
+    tx(X0 + (SHIRT.down + SHIRT.off / 2) * PX, 72, money(SHIRT.off), '#7f1d1d', 18) +
+    T(160, 112, '20% của 80 000', '20% of 80 000', { size: 18, weight: 800, fill: INK }) +
     piece(X0, 140, (SHIRT.down - SHIRT.up) * PX, 32, '#fff', '#94a3b8', SHIRT.down - SHIRT.up) + piece(X0 + (SHIRT.down - SHIRT.up) * PX, 140, SHIRT.up * PX, 32, '#fdba74', ORANGE, SHIRT.up) +
     tx(X0 + SHIRT.down * PX + 10, 163, money(SHIRT.up), DORANGE, 18, 'start') +
     tx(200, 208, '20 000 ≠ 16 000', PURPLE, 22));
@@ -242,7 +242,7 @@
     s += eq(200, 88, [['a', 'b'], '· 100%'], 24, '#4c1d95');
     function cell(x, y, title, inner) {
       return '<rect x="' + x + '" y="' + y + '" width="186" height="200" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>' +
-        T(x + 93, y + 26, title[0], title[1], { size: 17, weight: 800, fill: INK }) + inner;
+        T(x + 93, y + 26, title[0], title[1], { size: 18, weight: 800, fill: INK }) + inner;
     }
     s += cell(8, 142, ['Tỉ số (cùng đơn vị)', 'Ratio (same unit)'],
       tx(101, 222, 'a : b', PURPLE, 28) +
@@ -253,11 +253,11 @@
     s += cell(8, 358, ['Tìm m% của a', 'Find m% of a'],
       eq(101, 436, ['a ·', ['m', '100']], 26, PURPLE) +
       T(101, 500, '25% của 80', '25% of 80', { size: 18, weight: 800, fill: INK }) +
-      tx(101, 542, '80 · 25/100 = 20', GREEN, 16));
+      tx(101, 542, '80 · 25/100 = 20', GREEN, 18));
     s += cell(206, 358, ['Tìm số khi biết m%', 'Number from its m%'],
       eq(299, 436, ['b :', ['m', '100']], 26, PURPLE) +
       T(299, 500, '30% của số là 60', '30% of it is 60', { size: 18, weight: 800, fill: INK }) +
-      tx(299, 542, '60 : 30/100 = 200', GREEN, 16));
+      tx(299, 542, '60 : 30/100 = 200', GREEN, 18));
     return s + '</svg>';
   })();
 
@@ -266,7 +266,7 @@
 
   KL.registerLesson({
     id: 'm6-percent',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Áo giảm 20% rồi tăng lại 20%, giá có về như cũ không? Tỉ số phần trăm sẽ trả lời.', 'A shirt goes 20% down, then 20% up. Is it back to the old price? Percentages give the answer.'),
 

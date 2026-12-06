@@ -23,7 +23,7 @@
     return T(x, y, s, s, { size: size || 22, weight: 800, fill: fill || INK, anchor: anchor || 'middle' });
   }
   function L(x, y, vi, en, size, fill, anchor) {
-    return T(x, y, vi, en, { size: size || 17, weight: 800, fill: fill || INK, anchor: anchor || 'middle' });
+    return T(x, y, vi, en, { size: size || 18, weight: 800, fill: fill || INK, anchor: anchor || 'middle' });
   }
   function box(x, y, w, h, fill, stroke) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '"' +
@@ -40,7 +40,7 @@
   var OX = 200, OY = 112, UU = 16, VX = 11, VY = 6;
   function gx(x) { return +(OX + x * UU).toFixed(1); }
   function gy(y) { return +(OY - y * UU).toFixed(1); }
-  function axes(withTicks) {
+  function axes() {
     var s = '', x, y;
     for (x = -VX; x <= VX; x++) s += '<line x1="' + gx(x) + '" y1="6" x2="' + gx(x) + '" y2="214" stroke="#e2e8f0" stroke-width="1"/>';
     for (y = -VY; y <= VY; y++) s += '<line x1="26" y1="' + gy(y) + '" x2="374" y2="' + gy(y) + '" stroke="#e2e8f0" stroke-width="1"/>';
@@ -48,12 +48,15 @@
     s += '<line x1="' + OX + '" y1="210" x2="' + OX + '" y2="10" stroke="' + INK + '" stroke-width="2"/>';
     s += '<path d="M380,' + OY + ' l-11,-6 v12 z" fill="' + INK + '"/><path d="M' + OX + ',10 l-6,11 h12 z" fill="' + INK + '"/>';
     s += F(384, OY + 16, 'x', 18, MUTED) + F(OX - 14, 18, 'y', 18, MUTED);
-    if (withTicks) {
-      [-6, -3, 3, 6].forEach(function (v) { s += F(gx(v), OY + 18, String(v).replace('-', '−'), 16, MUTED); });
-      [-4, -2, 2, 4].forEach(function (v) { s += T(OX - 9, gy(v) + 6, String(v).replace('-', '−'), String(v).replace('-', '−'), { size: 16, weight: 700, fill: MUTED, anchor: 'end' }); });
-      s += F(OX - 10, OY + 18, 'O', 16, MUTED);
-    }
     return s;
+  }
+  /** số trên trục, vẽ SAU các đường nên có viền nền để không bị đường cắt ngang */
+  function ticks() {
+    var s = '<g stroke="#f8fafc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">';
+    [-6, -3, 3, 6].forEach(function (v) { s += F(gx(v), OY + 20, String(v).replace('-', '−'), 18, MUTED); });
+    [-4, -2, 2, 4].forEach(function (v) { s += T(OX - 9, gy(v) + 6, String(v).replace('-', '−'), String(v).replace('-', '−'), { size: 18, weight: 700, fill: MUTED, anchor: 'end' }); });
+    s += F(OX - 10, OY + 20, 'O', 18, MUTED);
+    return s + '</g>';
   }
   /** đoạn thẳng vẽ đồ thị y = ax + b, cắt theo khung nhìn */
   function line(a, b, color, width, dash) {
@@ -69,7 +72,7 @@
       '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
   }
   function plane(inner, height) {
-    return card(axes(true) + inner, height || 220);
+    return card(axes() + inner + ticks(), height || 220);
   }
 
   /* ---------- bảng giá trị 2 hàng (trung tính về ngôn ngữ: chỉ số và công thức) ---------- */
@@ -83,7 +86,7 @@
       s += '<line x1="' + cx + '" y1="' + y0 + '" x2="' + cx + '" y2="' + (y0 + rowH * 2) + '" stroke="#cbd5e1" stroke-width="1.5"/>';
     }
     s += F(x0 + labW / 2, y0 + 30, topLabel, 19);
-    s += F(x0 + labW / 2, y0 + rowH + 30, bottomLabel, 17);
+    s += F(x0 + labW / 2, y0 + rowH + 30, bottomLabel, 18);
     for (i = 0; i < n; i++) {
       var mx = x0 + labW + cellW * (i + 0.5);
       if (i === bad) s += box(x0 + labW + bad * cellW + 3, y0 + rowH + 3, cellW - 6, rowH - 6, '#fee2e2', RED);
@@ -105,9 +108,9 @@
     '<path d="M66,120 h74" stroke="' + TEAL + '" stroke-width="2.5"/>' +
     '<path d="M66,120 v8 M140,120 v8" stroke="' + TEAL + '" stroke-width="2.5"/>' +
     KL.svg.arrow(266, 111, 322, 111, PURPLE, 4) +
-    F(103, 112, '7 km', 17, TEAL) + F(294, 100, '60 km/h', 17, PURPLE) +
-    L(30, 172, 'Trung tâm', 'City centre', 17, INK, 'start') + L(152, 172, 'Bến xe', 'Bus station', 17, INK, 'start') +
-    L(370, 172, 'Bến sau', 'Next stop', 17, INK, 'end') +
+    F(103, 112, '7 km', 18, TEAL) + F(294, 100, '60 km/h', 18, PURPLE) +
+    L(30, 172, 'Trung tâm', 'City centre', 18, INK, 'start') + L(152, 172, 'Bến xe', 'Bus station', 18, INK, 'start') +
+    L(370, 172, 'Bến sau', 'Next stop', 18, INK, 'end') +
     F(227, 78, 'd = 7 + 60t', 21, INK),
     220);
 
@@ -141,7 +144,7 @@
   var picCheckPoint = plane(
     line(2, 3, PURPLE, 3.5) + pt(1, 5, 8, GREEN) +
     '<path d="M' + gx(1) + ',' + gy(5) + ' V' + OY + ' M' + gx(1) + ',' + gy(5) + ' H' + OX + '" stroke="' + GREEN + '" stroke-width="2" stroke-dasharray="6 5"/>' +
-    F(270, 30, 'M(1; 5)', 17, GREEN) + F(300, 186, '2 · 1 + 3 = 5', 18, GREEN),
+    F(270, 30, 'M(1; 5)', 18, GREEN) + F(300, 186, '2 · 1 + 3 = 5', 18, GREEN),
     220);
 
   /* ---------- hình 7: a lớn lên thì đường dốc lên ---------- */
@@ -159,8 +162,8 @@
   var picTaxi = card(
     box(120, 16, 160, 44, '#fbbf24', ORANGE) + F(200, 46, 'TAXI', 22, ORANGE) +
     box(104, 76, 192, 96, '#f8fafc', '#94a3b8') +
-    L(126, 104, 'Mở cửa', 'Door fee', 17, INK, 'start') + F(254, 104, '11 000', 19, TEAL) +
-    L(126, 148, 'Mỗi km', 'Per km', 17, INK, 'start') + F(254, 148, '13 500', 19, PURPLE) +
+    L(126, 104, 'Mở cửa', 'Door fee', 18, INK, 'start') + F(254, 104, '11 000', 19, TEAL) +
+    L(126, 148, 'Mỗi km', 'Per km', 18, INK, 'start') + F(254, 148, '13 500', 19, PURPLE) +
     F(200, 196, 'y = 13 500x + 11 000', 20, INK),
     220);
 
@@ -169,21 +172,22 @@
     return '<line x1="' + (x + 6) + '" y1="' + (y + 44) + '" x2="' + (x + 84) + '" y2="' + (y + 44) + '" stroke="' + MUTED + '" stroke-width="2"/>' +
       '<line x1="' + (x + 22) + '" y1="' + (y + 74) + '" x2="' + (x + 22) + '" y2="' + (y + 6) + '" stroke="' + MUTED + '" stroke-width="2"/>';
   };
+  /* bốn ô xếp 2 × 2 để nhãn cỡ 18 có đủ chỗ; mỗi hình nhỏ giữ nguyên nét vẽ, chỉ dời vào giữa ô */
+  function sumCell(i, X, Y, draw, vi, en) {
+    var xi = 6 + 97 * i;   // toạ độ gốc của hình nhỏ khi còn xếp một hàng
+    return box(X, Y, 190, 128, '#fff', '#cbd5e1') +
+      '<g transform="translate(' + (X + 47 - xi) + ',' + (Y - 66) + ')">' + miniAx(xi, 70) + draw + '</g>' +
+      L(X + 95, Y + 100, vi, en, 18);
+  }
   var picSummary = card(
     box(126, 8, 148, 38, '#ddd6fe', PURPLE) + F(200, 34, 'y = ax + b', 21) +
-    '<path d="M200,46 V60 H54 M200,60 H151 M200,60 H248 M200,60 H345" fill="none" stroke="' + MUTED + '" stroke-width="2"/>' +
-    box(6, 60, 96, 132, '#fff', '#cbd5e1') + miniAx(6, 70) +
-    '<line x1="20" y1="128" x2="88" y2="80" stroke="' + PURPLE + '" stroke-width="3.5"/>' +
-    box(103, 60, 96, 132, '#fff', '#cbd5e1') + miniAx(103, 70) +
-    '<line x1="117" y1="112" x2="185" y2="96" stroke="' + BLUE + '" stroke-width="3.5"/>' + dot(125, 104, 6, BLUE) +
-    box(200, 60, 96, 132, '#fff', '#cbd5e1') + miniAx(200, 70) +
-    '<line x1="214" y1="126" x2="282" y2="76" stroke="' + ORANGE + '" stroke-width="3"/>' + dot(232, 114, 6, ORANGE) + dot(268, 86, 6, ORANGE) +
-    box(297, 60, 96, 132, '#fff', '#cbd5e1') + miniAx(297, 70) +
-    '<line x1="311" y1="122" x2="379" y2="82" stroke="' + TEAL + '" stroke-width="3"/>' + dot(345, 102, 7, GREEN) +
-    '<path d="M338,96 l6 7 l12 -14" fill="none" stroke="' + GREEN + '" stroke-width="3"/>' +
-    L(54, 176, 'a: độ dốc', 'a: tilt', 16) + L(151, 176, 'b: điểm đầu', 'b: start', 16) +
-    L(248, 176, 'Hai điểm', 'Two points', 16) + L(345, 176, 'Điểm thuộc', 'On the line', 16),
-    220);
+    '<path d="M200,46 V53 M101,53 H299 M101,53 V60 M299,53 V60" fill="none" stroke="' + MUTED + '" stroke-width="2"/>' +
+    sumCell(0, 6, 60, '<line x1="20" y1="128" x2="88" y2="80" stroke="' + PURPLE + '" stroke-width="3.5"/>', 'a: độ dốc', 'a: tilt') +
+    sumCell(1, 204, 60, '<line x1="117" y1="112" x2="185" y2="96" stroke="' + BLUE + '" stroke-width="3.5"/>' + dot(125, 104, 6, BLUE), 'b: điểm đầu', 'b: start') +
+    sumCell(2, 6, 196, '<line x1="214" y1="126" x2="282" y2="76" stroke="' + ORANGE + '" stroke-width="3"/>' + dot(232, 114, 6, ORANGE) + dot(268, 86, 6, ORANGE), 'Hai điểm', 'Two points') +
+    sumCell(3, 204, 196, '<line x1="311" y1="122" x2="379" y2="82" stroke="' + TEAL + '" stroke-width="3"/>' + dot(345, 102, 7, GREEN) +
+      '<path d="M338,96 l6 7 l12 -14" fill="none" stroke="' + GREEN + '" stroke-width="3"/>', 'Điểm thuộc', 'On the line'),
+    332);
 
   /* ---------- 4 thẻ chốt ---------- */
   var kpForm = card(
@@ -195,16 +199,16 @@
     F(262, 74, 'a = 2', 18, TEAL) + F(146, 58, 'b = 3', 18, BLUE), 220);
   var kpTwo = plane(
     line(-1.5, 2, ORANGE, 3.5) + pt(0, 2, 8, BLUE) + pt(2, -1, 8, ORANGE) +
-    F(148, 40, '(0; 2)', 18, BLUE) + F(262, 190, '(2; −1)', 18, ORANGE), 220);
+    F(148, 40, '(0; 2)', 18, BLUE) + F(330, 196, '(2; −1)', 18, ORANGE), 220);
   var kpPoint = plane(
     line(0.5, -1, TEAL, 3.5) + pt(4, 1, 8, GREEN) + pt(2, 0, 7, MUTED) +
     '<path d="M' + gx(4) + ',' + gy(1) + ' V' + OY + ' M' + gx(4) + ',' + gy(1) + ' H' + OX + '" stroke="' + GREEN + '" stroke-width="2" stroke-dasharray="6 5"/>' +
-    F(300, 190, '1 = 0,5 · 4 − 1', 18, GREEN) + F(232, 82, '(4; 1)', 17, GREEN), 220);
+    F(300, 190, '1 = 0,5 · 4 − 1', 18, GREEN) + F(232, 82, '(4; 1)', 18, GREEN), 220);
 
   /* ================= BÀI ================= */
   KL.registerLesson({
     id: 'm8-linear-function',
-    version: 2,
+    version: 3,
     minutes: 24,
     summary: q(
       'Hàm số bậc nhất có dạng y = ax + b với a khác 0. Con đọc được a và b, tính giá trị, vẽ đường thẳng qua hai điểm và dùng nó tính tiền taxi.',

@@ -94,7 +94,7 @@
       var x = x0 + k * u;
       if (k < 40) s += '<path d="M' + (x + 2) + ',104 Q' + (x + 2 * u) + ',76 ' + (x + 4 * u - 2) + ',104" fill="none" stroke="' + BLUE + '" stroke-width="2.5"/>';
       s += '<circle class="mult" cx="' + x + '" cy="112" r="6" fill="' + BLUE + '"/>' +
-        '<text x="' + x + '" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="' + INK + '">' + k + '</text>';
+        '<text x="' + x + '" y="142" text-anchor="middle" font-size="18" font-weight="800" fill="' + INK + '">' + k + '</text>';
     }
     s += T(x0 + 2 * u, 72, '+4', '+4', { size: 18, weight: 800, fill: BLUE });
     s += T(200, 36, '4 · 0, 4 · 1, 4 · 2, 4 · 3, …', '4 · 0, 4 · 1, 4 · 2, 4 · 3, …', { size: 20, weight: 800, fill: INK });
@@ -213,7 +213,7 @@
 
   KL.registerLesson({
     id: 'm6-divisibility',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('133 tận cùng là 3, vậy có chia hết cho 3 không? Xếp kẹo thành hàng đều để tìm ước, bội và các dấu hiệu chia hết.', '133 ends in 3, so is it divisible by 3? Put candies in equal rows to find divisors, multiples and the divisibility rules.'),
 

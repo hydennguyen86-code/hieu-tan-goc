@@ -922,7 +922,7 @@ test('summary.links includes m6-primes, which exists in the manifest and is a pr
   assert.deepEqual(plain(node.prerequisites), ['m6-primes']);
   assert.equal(node.grade, 6); assert.equal(node.subject, 'math');
   assert.ok(KL.nodes['m6-primes'], 'the prerequisite lesson is in the manifest');
-  assert.equal(lesson.id, ID); assert.equal(lesson.version, 1);
+  assert.equal(lesson.id, ID); assert.equal(lesson.version, 2);
 });
 
 test('there is at least one question of kind connect (p-connect), and it mentions the primes lesson', () => {

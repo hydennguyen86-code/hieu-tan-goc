@@ -177,7 +177,7 @@
     if (!name) return '';
     var cy = r2((g.y0 + g.zeroY) / 2);
     return '<text transform="translate(18,' + cy + ') rotate(-90)" text-anchor="middle" y="0" x="0" font-size="18" font-weight="800" class="vi" fill="' + INK + '">' + esc(name.vi) + '</text>' +
-      (name.en && name.en !== name.vi ? '<text transform="translate(34,' + cy + ') rotate(-90)" text-anchor="middle" y="0" x="0" font-size="14" class="en" fill="' + MUTED + '">' + esc(name.en) + '</text>' : '');
+      (name.en && name.en !== name.vi ? '<text transform="translate(38,' + cy + ') rotate(-90)" text-anchor="middle" y="0" x="0" font-size="14" class="en" fill="' + MUTED + '">' + esc(name.en) + '</text>' : '');
   }
   function xName(g, name) {
     if (!name) return '';
@@ -231,8 +231,8 @@
       var col = COLORS[i % COLORS.length];
       s += '<path class="slice" data-pct="' + x.pct + '" data-deg="' + x.deg + '" data-count="' + x.count + '" d="' + sectorPath(cx, cy, r, x.from, x.to) +
         '" fill="' + col + '" stroke="' + PAPER + '" stroke-width="3"/>';
-      var m = pol(cx, cy, r * 0.64, (x.from + x.to) / 2), lab = o.inner === 'deg' ? num(x.deg) + '°' : num(x.pct) + '%';
-      s += T(m.x, m.y + 7, lab, lab, { size: x.deg < 40 ? 16 : 20, fill: '#ffffff' });
+      var m = pol(cx, cy, r * (x.deg < 40 ? 0.74 : 0.64), (x.from + x.to) / 2), lab = o.inner === 'deg' ? num(x.deg) + '°' : num(x.pct) + '%';
+      s += T(m.x, m.y + 7, lab, lab, { size: x.deg < 40 ? 18 : 20, fill: '#ffffff' });
     });
     var lx = o.legendX || 214, ly = o.legendY || 84, gap = o.legendGap || 48;
     sl.forEach(function (x, i) {

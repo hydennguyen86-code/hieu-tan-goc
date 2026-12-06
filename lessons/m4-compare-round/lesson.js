@@ -142,7 +142,7 @@
 
   KL.registerLesson({
     id: 'm4-compare-round',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('9 999 hay 10 000, số nào lớn hơn? Con sẽ học cách so sánh, làm tròn số lớn và làm quen với dãy số tự nhiên.', '9 999 or 10 000: which is bigger? Learn to compare and round big numbers, and meet the natural numbers.'),
 

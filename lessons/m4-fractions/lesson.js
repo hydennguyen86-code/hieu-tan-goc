@@ -34,7 +34,7 @@
     for (var p = 0; p < n; p++) {
       var px = x + p * w / n;
       s += '<rect class="pc f' + p + '" x="' + px.toFixed(1) + '" y="' + y + '" width="' + (w / n).toFixed(1) + '" height="' + h + '" fill="' + FRIEND[p] + '" stroke="' + STROKE + '" stroke-width="3"/>';
-      if (letters) s += T(+(px + w / n / 2).toFixed(1), y + h / 2 + 7, LETTER[p], LETTER[p], { size: 20, weight: 800, fill: INK });
+      if (letters) s += T(+(px + w / n / 2).toFixed(1), y + h / 2 + 8, LETTER[p], LETTER[p], { size: 24, weight: 800, fill: INK });
     }
     return s;
   }
@@ -95,7 +95,7 @@
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
       return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 158, title[0], title[1], { size: 20, weight: 800, fill: INK }) + T(x + 165, y + 210, sum[0], sum[1], { size: 24, weight: 800, fill: ink });
+        T(x + 165, y + 158, title[0], title[1], { size: 22, weight: 800, fill: INK }) + T(x + 165, y + 210, sum[0], sum[1], { size: 24, weight: 800, fill: ink });
     }
     var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
     s += cell(20, 20, cut(50, 44, 270, 72, 4, 3), ['Tô 3 trong 4 phần', 'Colour 3 of 4 pieces'], ['3/4', '3/4'], NUMC, NUMC);
@@ -124,7 +124,7 @@
 
   KL.registerLesson({
     id: 'm4-fractions',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: q('Chia đều 3 cái bánh cho 4 bạn thì mỗi bạn được bao nhiêu? Con sẽ hiểu rõ tử số, mẫu số và vì sao 3 : 4 = 3/4.', '3 cakes shared equally among 4 friends: how much does each get? Understand numerator, denominator and why 3 ÷ 4 = 3/4.'),
 

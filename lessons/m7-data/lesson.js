@@ -171,14 +171,14 @@
       s += arrow(22, y + 36, 38, y + 36, c.c, 3);
       s += '<rect x="40" y="' + y + '" width="350" height="72" rx="14" fill="#ffffff" stroke="' + c.c + '" stroke-width="3"/>';
       s += T(124, y + 32, c.t.vi, c.t.en, { size: 22, fill: c.c });
-      s += T(296, y + 32, c.n.vi, c.n.en, { size: 18, weight: 700 });
+      s += T(290, y + 32, c.n.vi, c.n.en, { size: 18, weight: 700 });
     });
     return card(s, 444);
   }
 
   KL.registerLesson({
     id: 'm7-data',
-    version: 2,
+    version: 3,
     minutes: 40,
     summary: q('Biểu đồ quạt ghi 40% nghĩa là bao nhiêu bạn? Con phân loại dữ liệu, xem mẫu có đại diện không, rồi đọc biểu đồ quạt tròn và biểu đồ đoạn thẳng.',
       'A pie chart says 40%: how many students is that? Sort data into kinds, check that a sample is representative, then read pie charts and line graphs.'),

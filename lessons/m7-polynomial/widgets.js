@@ -200,7 +200,7 @@
         }
       }
       if (opts.label !== false) {
-        var f = opts.font || (fw < 30 ? 16 : Math.min(20, Math.max(16, Math.round(u * 0.8))));
+        var f = opts.font || (fw < 30 ? 18 : Math.min(20, Math.max(18, Math.round(u * 0.8))));   // at least 18: about 14px on a phone
         s += '<text x="' + f2(fx + fw / 2) + '" y="' + f2(fy + fh / 2 + f * 0.36) + '" text-anchor="middle" font-size="' + f + '" font-weight="800" fill="' + (neg ? '#7f1d1d' : '#1e293b') + '"' +
           (ghost ? ' opacity="0.6"' : '') + '>' + model.label(kind, sign) + '</text>';
       }

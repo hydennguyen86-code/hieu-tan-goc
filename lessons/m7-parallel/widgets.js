@@ -174,7 +174,7 @@
         var vtx = k <= 4 ? P : Q, kk = ((k - 1) % 4) + 1, rg = model.region(kk, st.gamma, k <= 4 ? rhoP : rhoQ), col = colorOf[k];
         gSect.appendChild(el('path', { d: sectorD(vtx, col ? 50 : 38, rg.start, rg.size), fill: col || '#94a3b8', 'fill-opacity': col ? 0.34 : 0.14, stroke: col || '#94a3b8', 'stroke-width': col ? 2.5 : 1.5, 'data-sector': k }));
         var mid = rg.start + rg.size / 2, lp = polarV(vtx, col ? 70 : 60, dirT(mid));
-        gText.appendChild(txt(lp.x, lp.y + 6, String(k), col || C.muted, 18, 'middle', 'num-' + k));
+        gText.appendChild(txt(lp.x, lp.y + 6, String(k), col || C.muted, 21, 'middle', 'num-' + k));
       }
       // Z / F / C emphasis for the first pair of the chosen type
       if (st.pair !== 'none' && near) {
@@ -192,15 +192,18 @@
       gLines.appendChild(lineThrough(Q, st.tilt, C.ink, 4));
       gLines.appendChild(lineThrough(P, st.gamma, C.green, 4));
       var al = T({ x: 36, y: L.P.y - 12 });
-      gLines.appendChild(txt(near ? al.x : P.x - 40, near ? al.y : P.y - 14, 'a', C.ink, 22));
+      var af = polarV(polarV(P, 150, dirT(0) + 180), 18, dirT(0) + 90);   // far view: out along a, away from the crowded crossing
+      gLines.appendChild(txt(near ? al.x : af.x, near ? al.y : af.y + 7, 'a', C.ink, 22));
       var bl = T({ x: L.Q.x + 200 * Math.cos(st.tilt * RAD) + 6, y: L.Q.y - 200 * Math.sin(st.tilt * RAD) - 14 });
-      gLines.appendChild(txt(near ? bl.x : Q.x + 30, near ? bl.y : Q.y - 14, 'b', C.ink, 22));
+      var bf = polarV(polarV(Q, 180, dirT(st.tilt)), 18, dirT(st.tilt) + 90);   // far view: near the end of b, beside the line
+      gLines.appendChild(txt(near ? bl.x : bf.x, near ? bl.y : bf.y + 7, 'b', C.ink, 22));
       var cl = T({ x: L.P.x + 118 * Math.cos(st.gamma * RAD) + 10, y: L.P.y - 118 * Math.sin(st.gamma * RAD) });
-      gLines.appendChild(txt(near ? cl.x : P.x + 20, near ? cl.y : P.y - 20, 'c', C.green, 22));
+      var cf = polarV(polarV(P, 150, dirT(st.gamma)), 18, dirT(st.gamma) - 90);
+      gLines.appendChild(txt(near ? cl.x : cf.x, near ? cl.y : cf.y + 7, 'c', C.green, 22));
       [[P, 'P'], [Q, 'Q']].forEach(function (x) {
         gLines.appendChild(el('circle', { cx: f(x[0].x), cy: f(x[0].y), r: near ? 6 : 4, fill: C.ink }));
         var off = near ? 18 : 12;
-        gLines.appendChild(txt(x[0].x + (st.flip ? -off : off) * 0.2, x[0].y + (x[1] === 'P' ? -off : off + 10), x[1], C.ink, 19));
+        gLines.appendChild(txt(x[0].x + (st.flip ? -off : off) * 0.2, x[0].y + (x[1] === 'P' ? -off : off + 10), x[1], C.ink, 21));
       });
       // intersection of a and b
       var X = model.intersection(st.gamma, st.tilt);
@@ -208,7 +211,8 @@
         var Xv = T(X);
         if (Xv.x > 6 && Xv.x < W - 6 && Xv.y > 6 && Xv.y < H - 6) {
           gLines.appendChild(el('circle', { cx: f(Xv.x), cy: f(Xv.y), r: 8, fill: C.red, stroke: '#fff', 'stroke-width': 2 }));
-          gText.appendChild(txt(Xv.x, Xv.y - 16, 'a ∩ b', C.red, 17, 'middle', 'meet'));
+          var side = st.rot % 180 !== 0;   // turned figure: a and b run up and down, so write beside the point, not on the lines
+          gText.appendChild(txt(side ? (Xv.x > W / 2 ? Xv.x - 16 : Xv.x + 16) : Xv.x, side ? Xv.y + 7 : Xv.y - 16, 'a ∩ b', C.red, 21, side ? (Xv.x > W / 2 ? 'end' : 'start') : 'middle', 'meet'));
         }
       }
       // ghost cluster sliding along c
@@ -220,12 +224,12 @@
         gGhost.appendChild(lineThrough(G, st.gamma, C.purple, 3, '8 6'));
         if (st.slide >= 0.98) {
           if (model.mismatch(st.tilt) === 0) {
-            gText.appendChild(txt(Q.x, Q.y + 98, 'khít / fits', C.green, 19, 'middle', 'fit-label'));
+            gText.appendChild(txt(Q.x, Q.y + 98, 'khít / fits', C.green, 21, 'middle', 'fit-label'));
           } else {
             var lo = Math.min(0, st.tilt), sz = Math.abs(st.tilt);
             gGhost.appendChild(el('path', { d: sectorD(Q, 96, lo, sz), fill: C.red, 'fill-opacity': 0.5, stroke: C.red, 'stroke-width': 2 }));
             var mp = polarV(Q, 124, dirT(lo + sz / 2));
-            var gap = KL.svg.biText(f(mp.x), f(mp.y + 2), { vi: 'lệch ' + sz + '°', en: 'off by ' + sz + '°' }, { size: 17, fill: C.red, weight: 800 }); gap.setAttribute('data-role', 'gap-label'); gText.appendChild(gap);
+            var gap = KL.svg.biText(f(mp.x), f(mp.y + 2), { vi: 'lệch ' + sz + '°', en: 'off by ' + sz + '°' }, { size: 21, fill: C.red, weight: 800 }); gap.setAttribute('data-role', 'gap-label'); gText.appendChild(gap);
           }
         }
       }

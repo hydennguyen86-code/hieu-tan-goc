@@ -94,7 +94,7 @@ test('loads with no warnings and passes the schema validator', () => {
 test('metadata matches the manifest row for Bài 25', () => {
   const node = KL.nodes['m8-linear-eq'];
   assert.equal(L.id, 'm8-linear-eq');
-  assert.equal(L.version, 2);   // v2: c-transpose and p-error gates now test the error
+  assert.equal(L.version, 3);   // v2: c-transpose and p-error gates now test the error; v3: figure text raised to 18
   assert.equal(node.grade, 8);
   assert.equal(node.subject, 'math');
   assert.equal(node.owner, 'Qoder-dot11');
@@ -828,7 +828,7 @@ test('the summary map carries the form, the rule boxes and the worked root', () 
   ['S = {−2}', '−9 → +9', '×2 cả hai bên', '×10 hết mẫu'].forEach((x) => assert.ok(t.includes(x), 'missing ' + x));
   sol('4x + 3 = x − 3', -2, 'the S = {−2} box is the root of the worked equation');
   sol('3x − 9 = 0', 3, 'the −9 → +9 box is the transpose example');
-  assert.equal(matches(svg, /<rect[^>]*width="150"[^>]*height="74"[^>]*>/g).length, 4, 'four satellite boxes');
+  assert.equal(matches(svg, /<rect[^>]*width="150"[^>]*height="90"[^>]*>/g).length, 4, 'four satellite boxes');
 });
 
 test('the parts picture states the form and the a ≠ 0 condition the terms note uses', () => {

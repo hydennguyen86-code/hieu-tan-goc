@@ -26,7 +26,7 @@
   /** a coordinate grid: box in maths units, top-left at (X0, Y0), u px per unit */
   function grid(box, X0, Y0, u, labels) {
     var v = M.view(box, X0, Y0, u);
-    return { v: v, s: M.svgGrid(v, { xLabels: labels === false ? [] : rng(1, box.xmax), yLabels: labels === false ? [] : rng(1, box.ymax), size: 16, axisNames: labels !== false }) };
+    return { v: v, s: M.svgGrid(v, { xLabels: labels === false ? [] : rng(1, box.xmax), yLabels: labels === false ? [] : rng(1, box.ymax), size: 18, axisNames: labels !== false }) };
   }
   function line(v, a, b, c, color, o) { return M.svgLine(v, a, b, c, color, o); }
   function dot(v, x, y, color, o) { return M.svgPoint(v, x, y, color, o); }
@@ -115,8 +115,8 @@
     [0, 1, 2].forEach(function (k) {
       var X0 = 16 + k * 131, cx = X0 + 54;
       s += caseGrid(k, X0, y0, 18);
-      s += T(cx, labelY, CASES[k].vi[0], CASES[k].en[0], { size: 17, weight: 800, fill: INK });
-      s += T(cx, labelY + 38, CASES[k].vi[1], CASES[k].en[1], { size: 17, weight: 800, fill: k === 0 ? RED : k === 1 ? ORANGE_T : PURPLE });
+      s += T(cx, labelY, CASES[k].vi[0], CASES[k].en[0], { size: 18, weight: 800, fill: INK });
+      s += T(cx, labelY + 38, CASES[k].vi[1], CASES[k].en[1], { size: 18, weight: 800, fill: k === 0 ? RED : k === 1 ? ORANGE_T : PURPLE });
     });
     return s;
   }
@@ -178,7 +178,7 @@
   }
   var fig2Cross = card(twoLines(function (v) { return dot(v, 3, 1, RED, { guides: true, r: 8 }); }).s +
     F(310, 62, 'x + y = 4', BLUE_T, 24) + F(310, 104, 'x − y = 2', ORANGE_T, 24) +
-    T(310, 160, 'giao điểm', 'crossing point', { size: 19, weight: 800, fill: INK }) + pairT(3, 1, 310, 206, RED, 26), 240);
+    T(310, 152, 'giao điểm', 'crossing point', { size: 19, weight: 800, fill: INK }) + pairT(3, 1, 310, 206, RED, 26), 240);
   var fig2Check = card(F(200, 50, 'x = 3, y = 1', RED, 30) +
     F(186, 116, [['3 + 1', BLUE_T], [' = 4', BLUE_T]], BLUE_T, 32) + tick(272, 92) +
     F(186, 176, [['3 − 1', ORANGE_T], [' = 2', ORANGE_T]], ORANGE_T, 32) + tick(272, 152) +
@@ -241,12 +241,12 @@
     s += '<rect x="20" y="172" width="360" height="48" fill="#f1f5f9"/>';
     X.slice(1, 4).forEach(function (x) { s += '<line x1="' + x + '" y1="16" x2="' + x + '" y2="220" stroke="#94a3b8" stroke-width="2"/>'; });
     Y.slice(1, 4).forEach(function (y) { s += '<line x1="20" y1="' + y + '" x2="380" y2="' + y + '" stroke="#94a3b8" stroke-width="2"/>'; });
-    s += T(131, 42, 'số con', 'animals', { size: 17, weight: 800, fill: INK }) + T(230, 42, 'chân mỗi con', 'legs each', { size: 17, weight: 800, fill: INK }) +
-      T(335, 42, 'số chân', 'legs', { size: 17, weight: 800, fill: INK });
+    s += T(131, 42, 'số con', 'animals', { size: 18, weight: 800, fill: INK }) + T(230, 42, 'chân mỗi con', 'legs each', { size: 18, weight: 800, fill: INK }) +
+      T(335, 42, 'số chân', 'legs', { size: 18, weight: 800, fill: INK });
     s += hen(54, 106, 0.9) + dog(56, 156, 0.85);
     s += F(131, 109, 'x', BLUE_T, 26) + F(230, 109, '2', INK, 24) + F(335, 109, '2x', BLUE_T, 26);
     s += F(131, 157, 'y', ORANGE_T, 26) + F(230, 157, '4', INK, 24) + F(335, 157, '4y', ORANGE_T, 26);
-    s += T(56, 196, 'tổng', 'total', { size: 17, weight: 800, fill: INK }) + F(131, 205, '36', INK, 26) + F(335, 205, '100', INK, 26);
+    s += T(56, 196, 'tổng', 'total', { size: 18, weight: 800, fill: INK }) + F(131, 205, '36', INK, 26) + F(335, 205, '100', INK, 26);
     s += F(108, 262, 'x + y = 36', INK, 24) + F(296, 262, '2x + 4y = 100', INK, 24);
     return card(s, 282);
   })();
@@ -255,8 +255,8 @@
     s += '<rect class="seg" data-legs="72" x="' + x0 + '" y="70" width="' + a + '" height="34" fill="#93c5fd" stroke="' + BLUE_T + '" stroke-width="2"/>';
     s += '<rect class="seg" data-legs="28" x="' + (x0 + a) + '" y="70" width="' + b + '" height="34" fill="#e7b98a" stroke="' + BROWN + '" stroke-width="2"/>';
     s += F(x0 + a / 2, 95, '72', INK, 22) + F(x0 + a + b / 2, 95, '28', INK, 22);
-    s += T(x0 + a / 2, 36, '36 con × 2 chân', '36 animals × 2 legs', { size: 17, weight: 800, fill: BLUE_T });
-    s += T(x0 + a + b / 2, 36, 'chân thêm', 'extra legs', { size: 17, weight: 800, fill: BROWN });
+    s += T(x0 + a / 2, 36, '36 con × 2 chân', '36 animals × 2 legs', { size: 18, weight: 800, fill: BLUE_T });
+    s += T(x0 + a + b / 2, 36, 'chân thêm', 'extra legs', { size: 18, weight: 800, fill: BROWN });
     s += '<path d="M' + x0 + ',114 v8 h' + (a + b) + ' v-8" fill="none" stroke="' + MUTED + '" stroke-width="2"/>' + F(x0 + (a + b) / 2, 142, '100', INK, 20);
     s += F(200, 178, '2x + 2y = 72', BLUE_T, 24) + F(130, 220, '2y = 28', BROWN, 26) + arrow(190, 212, 236, 212, MUTED, 3.5) + F(290, 220, 'y = 14', GREEN, 28);
     return card(s, 238);
@@ -293,7 +293,7 @@
     /* system = crossing point */
     var g2 = grid(BOX1, 270, 126, 20, false);
     s += cell(245, 110, RED) + g2.s + line(g2.v, 1, 1, 4, BLUE, { width: 4 }) + line(g2.v, 1, -1, 2, ORANGE, { width: 4 }) + dot(g2.v, 3, 1, RED, { r: 7 });
-    s += pairT(3, 1, 432, 196, RED, 18) + F(358, 276, 'x = 3, y = 1', RED, 18) + T(358, 308, 'nghiệm = giao điểm', 'solution = crossing', { size: 17, weight: 800, fill: INK });
+    s += pairT(3, 1, 432, 196, RED, 18) + F(358, 276, 'x = 3, y = 1', RED, 18) + T(358, 308, 'nghiệm = giao điểm', 'solution = crossing', { size: 18, weight: 800, fill: INK });
     /* substitution */
     s += cell(10, 345, ORANGE) + F(122, 392, 'x = y + 1', ORANGE_T, 22) + arrow(122, 404, 122, 430, ORANGE, 4) + F(122, 462, '2(y + 1) + 3y = 12', INK, 18) +
       F(122, 498, 'y = 2, x = 3', GREEN, 20) + T(122, 540, 'phương pháp thế', 'substitution', { size: 18, weight: 800, fill: ORANGE_T });
@@ -307,7 +307,7 @@
       var X0 = 30 + k * 150, c = CASES[k];
       s += caseGrid(k, X0, 594, 13);
       s += T(X0 + 104, 640, ['1', '0', '∞'][k], ['1', '0', '∞'][k], { size: 26, weight: 800, fill: k === 0 ? RED : k === 1 ? ORANGE_T : PURPLE });
-      s += T(X0 + 40, 681, c.vi[0], c.en[0], { size: 16, weight: 800, fill: INK });
+      s += T(X0 + 40, 681, c.vi[0], c.en[0], { size: 18, weight: 800, fill: INK });
     });
     return s + '</svg>';
   })();
@@ -336,7 +336,7 @@
         F(x + 60, y + 44, price, stroke, 26) + T(x + 60, y + 100, vi, en, { size: 18, weight: 800, fill: stroke });
     }
     var s = ticket(24, 30, '#dbeafe', BLUE_T, '60', 'người lớn', 'adult') + ticket(164, 30, '#ffedd5', ORANGE_T, '40', 'trẻ em', 'child');
-    s += T(200, 172, 'đơn vị: nghìn đồng', 'unit: thousand dong', { size: 17, weight: 800, fill: MUTED });
+    s += T(200, 172, 'đơn vị: nghìn đồng', 'unit: thousand dong', { size: 18, weight: 800, fill: MUTED });
     s += T(345, 64, '9 vé', '9 tickets', { size: 22, weight: 800, fill: INK }) + T(345, 124, 'tổng 440', 'total 440', { size: 22, weight: 800, fill: INK });
     s += F(104, 216, 'x + y = 9', INK, 22) + F(284, 216, '60x + 40y = 440', INK, 22);
     return card(s, 232);
@@ -344,7 +344,7 @@
 
   KL.registerLesson({
     id: 'm9-linear-systems',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Một phương trình hai ẩn có vô số nghiệm. Thêm phương trình thứ hai thì hai đường thẳng cắt nhau chốt lại đúng một cặp số.', en: 'One equation in two unknowns has infinitely many solutions. Add a second one, and two crossing lines pin down a single pair.' },
 

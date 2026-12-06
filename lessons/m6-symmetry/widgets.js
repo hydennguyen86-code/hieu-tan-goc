@@ -212,8 +212,8 @@
         var active = (anim && anim.line === l) || (result && result.line === l);
         gLines.appendChild(el('line', { x1: X(e.p), y1: Y(e.p), x2: X(e.q), y2: Y(e.q), stroke: st ? (isOk ? C.green : C.red) : col,
           'stroke-width': active ? 5 : 3, 'stroke-dasharray': '10 7', 'stroke-linecap': 'round', 'data-line': l.id }));
-        gLines.appendChild(el('circle', { cx: X(e.lab), cy: Y(e.lab), r: 13, fill: '#fff', stroke: st ? (isOk ? C.green : C.red) : col, 'stroke-width': 3 }));
-        gLines.appendChild(el('text', { x: X(e.lab), y: Y(e.lab) + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: C.ink, text: l.id }));
+        gLines.appendChild(el('circle', { cx: X(e.lab), cy: Y(e.lab), r: 14, fill: '#fff', stroke: st ? (isOk ? C.green : C.red) : col, 'stroke-width': 3 }));
+        gLines.appendChild(el('text', { x: X(e.lab), y: Y(e.lab) + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: C.ink, text: l.id }));
       });
       // the moving copy
       if (anim || result) {

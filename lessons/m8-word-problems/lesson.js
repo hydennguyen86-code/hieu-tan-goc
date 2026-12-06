@@ -12,10 +12,10 @@
 
   /* ---------- helpers: F = one formula line (identical in VI and EN), L = two-line label ---------- */
   function F(x, y, s, size, fill) { return T(x, y, s, s, { size: size || 18, weight: 800, fill: fill || '#1e293b' }); }
-  function L(x, y, vi, en, size, anchor) { return T(x, y, vi, en, { size: size || 16, weight: 700, anchor: anchor || 'middle' }); }
+  function L(x, y, vi, en, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 700, anchor: anchor || 'middle' }); }
   function pill(x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>'; }
   function box(x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>'; }
-  function fit(w, len) { return Math.max(16, Math.min(17, Math.floor(w / (Math.max(1, len) * 0.58)))); }
+  function fit(w, len) { return Math.max(18, Math.min(18, Math.floor(w / (Math.max(1, len) * 0.58)))); }
 
   /** An SVG table. rows[0] is the header; a cell is a string (one line) or { vi, en } (two lines). */
   function drawTable(x, y, widths, rh, rows) {
@@ -43,7 +43,7 @@
     ]);
   }
   function tableI(x, y) {
-    return drawTable(x, y, [84, 78, 100, 118], 46, [
+    return drawTable(x, y, [82, 72, 96, 130], 46, [
       [{ vi: 'Sổ', en: 'Book' }, 'lãi suất', 'vốn', 'lãi'],
       [{ vi: 'Sổ 8%', en: '8% book' }, '0,08', 'x', '0,08x'],
       [{ vi: 'Sổ 5%', en: '5% book' }, '0,05', '500 − x', '0,05(500 − x)']
@@ -52,7 +52,7 @@
 
   root.KL.registerLesson({
     id: 'm8-word-problems',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: {
       vi: 'Ba bước: chọn ẩn và đặt điều kiện, điền bảng để viết phương trình, giải rồi kiểm tra nghiệm. Con làm bài hai xe và bài tiền lãi.',
@@ -92,16 +92,16 @@
         figure: {
           alt: { vi: 'Đường thời gian: vạch xanh của xe máy bắt đầu lúc 6 giờ, vạch cam của ô tô bắt đầu lúc 7 giờ, cả hai dừng ở một vạch đứt có dấu hỏi.', en: 'A timeline: the blue bar starts at 6:00, the orange bar at 7:00, both end at a dashed line marked with a question mark.' },
           svg: card(
-            L(200, 32, 'Cùng một tuyến đường', 'One and the same road', 17) +
-            pill(60, 58, 300, 26, '#dbeafe', '#2563eb') + F(210, 76, '40 km/h', 16) +
-            pill(160, 102, 200, 26, '#ffedd5', '#ea580c') + F(260, 120, '60 km/h', 16) +
-            L(54, 76, 'Xe máy', 'Bike', 16, 'end') +
-            L(154, 120, 'Ô tô', 'Car', 16, 'end') +
-            '<path d="M60,150 H360" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' +
-            '<path d="M60,143 V157 M160,143 V157 M260,143 V157" stroke="#94a3b8" stroke-width="3"/>' +
-            F(60, 176, '6 giờ', 16) + F(160, 176, '7 giờ', 16) + F(260, 176, '8 giờ', 16) +
-            '<path d="M360,50 V150" stroke="#16a34a" stroke-width="3" stroke-dasharray="7 5"/>' +
-            F(360, 42, '?', 24, '#16a34a'), 200)
+            L(200, 32, 'Cùng một tuyến đường', 'One and the same road', 18) +
+            pill(100, 58, 270, 26, '#dbeafe', '#2563eb') + F(235, 77, '40 km/h', 18) +
+            pill(190, 102, 180, 26, '#ffedd5', '#ea580c') + F(280, 121, '60 km/h', 18) +
+            L(94, 76, 'Xe máy', 'Bike', 18, 'end') +
+            L(184, 120, 'Ô tô', 'Car', 18, 'end') +
+            '<path d="M100,150 H370" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M100,143 V157 M190,143 V157 M280,143 V157" stroke="#94a3b8" stroke-width="3"/>' +
+            F(100, 178, '6 giờ', 18) + F(190, 178, '7 giờ', 18) + F(280, 178, '8 giờ', 18) +
+            '<path d="M370,50 V150" stroke="#16a34a" stroke-width="3" stroke-dasharray="7 5"/>' +
+            F(370, 42, '?', 24, '#16a34a'), 200)
         },
         options: [
           { text: { vi: 'Hai quãng đường đi được bằng nhau', en: 'The two distances travelled are equal' } },
@@ -140,17 +140,17 @@
                 text: { vi: 'Bước 1: gọi x là số giờ ô tô chạy, với x > 0.', en: 'Step 1: let x be the car time in hours, with x > 0.' },
                 alt: { vi: 'Dòng chữ gọi x là số giờ ô tô chạy, mũi tên xuống điều kiện x lớn hơn 0.', en: 'The line naming x as the car hours, an arrow down to the condition x > 0.' },
                 svg: card(
-                  L(200, 46, 'Gọi x (giờ) là thời gian ô tô chạy', 'Let x (hours) be the car time', 17) +
-                  '<path d="M200,62 V92" stroke="#64748b" stroke-width="3"/>' +
+                  L(200, 46, 'Gọi x (giờ) là thời gian ô tô chạy', 'Let x (hours) be the car time', 18) +
+                  '<path d="M200,72 V93" stroke="#64748b" stroke-width="3"/>' +
                   box(120, 96, 160, 44, '#fee2e2', '#dc2626') + F(200, 124, 'x > 0', 22, '#dc2626') +
-                  L(200, 176, 'Điều kiện của ẩn', 'The condition on x', 16), 210)
+                  L(200, 176, 'Điều kiện của ẩn', 'The condition on x', 18), 210)
               },
               {
                 text: { vi: 'Biểu diễn mỗi đại lượng theo ẩn, rồi viết phương trình.', en: 'Write every quantity in terms of x, then build the equation.' },
                 alt: { vi: 'Bảng ba cột v, t, q với hai hàng xe máy và ô tô.', en: 'A table with columns v, t, q and two rows for bike and car.' },
                 svg: card(
-                  L(200, 34, 'Bảng đại lượng điền theo x', 'The table filled in x', 16) +
-                  tableQ(10, 58), 200)
+                  L(200, 30, 'Bảng đại lượng điền theo x', 'The table filled in x', 18) +
+                  tableQ(10, 60), 206)
               },
               {
                 text: { vi: 'Bước 2: giải phương trình, ở đây ra x = 2.', en: 'Step 2: solve it, which here gives x = 2.' },
@@ -166,9 +166,9 @@
                 alt: { vi: 'x bằng 2 màu xanh, dòng thoả mãn điều kiện, kết luận ô tô đuổi kịp lúc 9 giờ.', en: 'x = 2 in green, the words fits the condition, and the conclusion: the car catches up at 9:00.' },
                 svg: card(
                   F(200, 60, 'x = 2', 26, '#16a34a') +
-                  L(200, 100, 'thoả mãn điều kiện', 'fits the condition', 16) +
-                  '<path d="M200,114 V138" stroke="#64748b" stroke-width="3"/>' +
-                  L(200, 172, 'Ô tô đuổi kịp lúc 9 giờ', 'The car catches up at 9:00', 17), 210)
+                  L(200, 100, 'thoả mãn điều kiện', 'fits the condition', 18) +
+                  '<path d="M200,124 V142" stroke="#64748b" stroke-width="3"/>' +
+                  L(200, 172, 'Ô tô đuổi kịp lúc 9 giờ', 'The car catches up at 9:00', 18), 210)
               }
             ]
           },
@@ -181,22 +181,22 @@
                 text: { vi: 'Chọn ẩn đúng bằng cái bài hỏi thì lời giải ngắn nhất.', en: 'Choosing the unknown the question asks about keeps the work short.' },
                 alt: { vi: 'Thẻ x là số giờ có mũi tên xuống trả lời ngay; thẻ x là số km ghi còn phải đổi lại.', en: 'A card x = hours with an arrow down to answer at once; a card x = km labelled still needs a swap.' },
                 svg: card(
-                  L(200, 38, 'Bài hỏi gì, chọn cái đó làm ẩn', 'Pick what the question asks for', 16) +
-                  box(28, 66, 168, 52, '#dbeafe', '#2563eb') + L(112, 88, 'x = số giờ', 'x = hours', 16) +
-                  box(204, 66, 168, 52, '#f1f5f9', '#94a3b8') + L(288, 88, 'x = số km', 'x = km', 16) +
+                  L(200, 38, 'Bài hỏi gì, chọn cái đó làm ẩn', 'Pick what the question asks for', 18) +
+                  box(28, 66, 168, 52, '#dbeafe', '#2563eb') + L(112, 88, 'x = số giờ', 'x = hours', 18) +
+                  box(204, 66, 168, 52, '#f1f5f9', '#94a3b8') + L(288, 88, 'x = số km', 'x = km', 18) +
                   '<path d="M112,122 V152" stroke="#16a34a" stroke-width="3"/>' +
                   '<path d="M104,144 l8,10 l8,-10" fill="none" stroke="#16a34a" stroke-width="3"/>' +
-                  L(112, 178, 'trả lời ngay', 'answer at once', 16) +
-                  L(288, 178, 'còn phải đổi lại', 'a step more', 16), 210)
+                  L(112, 178, 'trả lời ngay', 'answer at once', 18) +
+                  L(288, 178, 'còn phải đổi lại', 'a step more', 18), 210)
               },
               {
                 text: { vi: 'Điều kiện phải chặn cả hai phần của tổng: 0 ≤ x ≤ 500.', en: 'The condition bounds both parts of the total: 0 ≤ x ≤ 500.' },
                 alt: { vi: 'Dải xanh từ 0 đến 500, hai phần x và 500 trừ x nằm trong dải, bên dưới ghi 0 ≤ x ≤ 500.', en: 'A green band from 0 to 500 with x and 500 − x inside it, and 0 ≤ x ≤ 500 below.' },
                 svg: card(
-                  L(200, 38, 'Hai phần đều phải không âm', 'Both parts stay non-negative', 16) +
+                  L(200, 38, 'Hai phần đều phải không âm', 'Both parts stay non-negative', 18) +
                   '<rect x="40" y="104" width="320" height="22" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
                   F(150, 96, 'x', 18, '#166534') + F(280, 96, '500 − x', 18, '#166534') +
-                  F(40, 154, '0', 17) + F(360, 154, '500', 17) +
+                  F(40, 154, '0', 18) + F(360, 154, '500', 18) +
                   F(200, 198, '0 ≤ x ≤ 500', 22, '#dc2626'), 215)
               }
             ]
@@ -210,15 +210,15 @@
                 text: { vi: 'Bảng q – v – t: mỗi hàng một xe, mỗi cột một đại lượng.', en: 'The q – v – t table: one row per vehicle, one column per quantity.' },
                 alt: { vi: 'Bảng ba cột v, t, q; hàng xe máy 40, x + 1, 40(x + 1); hàng ô tô 60, x, 60x.', en: 'Columns v, t, q; bike row 40, x + 1, 40(x + 1); car row 60, x, 60x.' },
                 svg: card(
-                  L(200, 34, 'q = v · t, viết theo ẩn', 'q = v · t, written in x', 16) +
-                  tableQ(10, 58), 200)
+                  L(200, 30, 'q = v · t, viết theo ẩn', 'q = v · t, written in x', 18) +
+                  tableQ(10, 60), 206)
               },
               {
                 text: { vi: 'Bảng lãi: vốn nhân lãi suất ra tiền lãi của từng sổ.', en: 'The interest table: capital times rate gives each account interest.' },
                 alt: { vi: 'Bảng lãi hai hàng: sổ 8% vốn x lãi 0,08x; sổ 5% vốn 500 trừ x lãi 0,05(500 − x).', en: 'Two rows: the 8% account capital x interest 0.08x; the 5% account capital 500 − x interest 0.05(500 − x).' },
                 svg: card(
-                  L(200, 34, 'Tiền lãi = vốn × lãi suất', 'Interest = capital × rate', 16) +
-                  tableI(10, 58), 200)
+                  L(200, 30, 'Tiền lãi = vốn × lãi suất', 'Interest = capital × rate', 18) +
+                  tableI(10, 60), 206)
               }
             ]
           },
@@ -232,8 +232,8 @@
                 alt: { vi: 'Hai biểu thức 40(x + 1) và 60x ngăn cách bởi dấu bằng, bên dưới là phương trình.', en: 'The expressions 40(x + 1) and 60x split by an equals sign, with the equation below.' },
                 svg: card(
                   F(105, 70, '40(x + 1)', 20) + F(200, 70, '=', 26, '#dc2626') + F(295, 70, '60x', 20) +
-                  L(200, 116, 'cùng một chỗ trên đường', 'the same point on the road', 16) +
-                  '<path d="M200,130 V154" stroke="#64748b" stroke-width="3"/>' +
+                  L(200, 116, 'cùng một chỗ trên đường', 'the same point on the road', 18) +
+                  '<path d="M200,140 V158" stroke="#64748b" stroke-width="3"/>' +
                   F(200, 190, '40(x + 1) = 60x', 22, '#16a34a'), 210)
               },
               {
@@ -241,9 +241,9 @@
                 alt: { vi: '0,08x cộng 0,05(500 − x) bằng 35,5.', en: '0.08x plus 0.05(500 − x) equals 35.5.' },
                 svg: card(
                   F(95, 66, '0,08x', 19) + F(185, 66, '+', 24, '#dc2626') + F(295, 66, '0,05(500 − x)', 19) +
-                  L(200, 112, 'bằng đúng số lãi nhận được', 'equals the interest actually paid', 16) +
-                  '<path d="M200,126 V150" stroke="#64748b" stroke-width="3"/>' +
-                  F(200, 186, '0,08x + 0,05(500 − x) = 35,5', 17, '#16a34a'), 206)
+                  L(200, 112, 'bằng đúng số lãi nhận được', 'equals the interest actually paid', 18) +
+                  '<path d="M200,136 V156" stroke="#64748b" stroke-width="3"/>' +
+                  F(200, 186, '0,08x + 0,05(500 − x) = 35,5', 18, '#16a34a'), 206)
               }
             ]
           },
@@ -256,12 +256,12 @@
                 text: { vi: 'Nghiệm 620 vượt 500 nên bị loại.', en: 'The root 620 is above 500, so it is rejected.' },
                 alt: { vi: 'Dải xanh từ 0 đến 500, điểm đỏ 620 nằm ngoài dải bên phải.', en: 'A green band from 0 to 500 with a red point 620 outside it on the right.' },
                 svg: card(
-                  L(200, 38, 'Vẽ điều kiện lên trục số', 'Draw the condition on a line', 16) +
+                  L(200, 38, 'Vẽ điều kiện lên trục số', 'Draw the condition on a line', 18) +
                   '<rect x="30" y="96" width="270" height="20" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
                   '<path d="M30,120 V138 M300,120 V138" stroke="#94a3b8" stroke-width="3"/>' +
-                  F(30, 160, '0', 16) + F(300, 160, '500', 16) +
-                  '<circle cx="345" cy="106" r="11" fill="#dc2626"/>' + F(345, 160, '620', 16, '#dc2626') +
-                  L(200, 200, 'nghiệm ngoài khoảng, loại', 'a root outside, reject it', 16), 234)
+                  F(30, 160, '0', 18) + F(300, 160, '500', 18) +
+                  '<circle cx="345" cy="106" r="11" fill="#dc2626"/>' + F(345, 160, '620', 18, '#dc2626') +
+                  L(200, 200, 'nghiệm ngoài khoảng, loại', 'a root outside, reject it', 18), 234)
               },
               {
                 text: { vi: 'Loại hết nghiệm thì kết luận bài không có cách thoả mãn.', en: 'If every root is rejected, conclude that no solution fits.' },
@@ -269,9 +269,9 @@
                 svg: card(
                   F(200, 62, 'x = −4', 26, '#dc2626') +
                   '<path d="M152,44 L248,74 M248,44 L152,74" stroke="#dc2626" stroke-width="3" opacity="0.4"/>' +
-                  L(200, 112, 'trái với điều kiện x > 0', 'it breaks the condition x > 0', 16) +
-                  '<path d="M200,136 V158" stroke="#64748b" stroke-width="3"/>' +
-                  L(200, 186, 'không có năm nào thoả mãn', 'no year works', 17), 210)
+                  L(200, 112, 'trái với điều kiện x > 0', 'it breaks the condition x > 0', 18) +
+                  '<path d="M200,142 V160" stroke="#64748b" stroke-width="3"/>' +
+                  L(200, 186, 'không có năm nào thoả mãn', 'no year works', 18), 210)
               }
             ]
           },
@@ -315,9 +315,9 @@
                 svg: card(
                   '<rect x="40" y="66" width="150" height="30" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
                   '<rect x="190" y="66" width="170" height="30" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>' +
-                  F(115, 88, 'x', 17) + F(275, 88, '500 − x', 17) +
-                  L(200, 130, 'cộng lại đúng 500 triệu', 'the two parts add to 500', 16) +
-                  F(200, 174, '0 ≤ x ≤ 500', 20, '#dc2626'), 200)
+                  F(115, 88, 'x', 18) + F(275, 88, '500 − x', 18) +
+                  L(200, 130, 'cộng lại đúng 500 triệu', 'the two parts add to 500', 18) +
+                  F(200, 184, '0 ≤ x ≤ 500', 20, '#dc2626'), 206)
               },
               options: [
                 {
@@ -357,10 +357,10 @@
               figure: {
                 alt: { vi: 'Hai vạch trên trục: vạch xe máy dài hơn, chìa về phía trước một khoảng 1 giờ so với vạch ô tô.', en: 'Two bars on a line: the bike bar is longer and sticks out one hour ahead of the car bar.' },
                 svg: card(
-                  pill(60, 58, 280, 24, '#dbeafe', '#2563eb') + F(200, 76, '40 km/h', 16) +
-                  pill(160, 98, 180, 24, '#ffedd5', '#ea580c') + F(250, 116, '60 km/h', 16) +
+                  pill(60, 58, 280, 24, '#dbeafe', '#2563eb') + F(255, 76, '40 km/h', 18) +
+                  pill(160, 98, 180, 24, '#ffedd5', '#ea580c') + F(250, 116, '60 km/h', 18) +
                   '<path d="M160,50 V132" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>' +
-                  L(200, 156, '1 giờ xe máy đi một mình', 'one hour with the bike alone', 16), 190)
+                  L(200, 156, '1 giờ xe máy đi một mình', 'one hour with the bike alone', 18), 190)
               },
               options: [
                 {
@@ -395,21 +395,21 @@
         figure: {
           alt: { vi: 'Sơ đồ bốn ô nối từ ô Lập phương trình: chọn ẩn kèm x lớn hơn 0, bảng q bằng v nhân t, phương trình 40(x + 1) = 60x, đối chiếu x bằng 2.', en: 'A map of four boxes under Set up an equation: the unknown with x > 0, the table q = v · t, the equation 40(x + 1) = 60x, and the check x = 2.' },
           svg: card(
-            box(120, 8, 160, 48, '#ddd6fe', '#7c3aed') + L(200, 28, 'Lập phương trình', 'Set up an equation', 16) +
-            '<path d="M200,56 V66" stroke="#94a3b8" stroke-width="2"/>' +
-            box(10, 66, 185, 76, '#ffffff', '#cbd5e1') + L(102, 88, 'Chọn ẩn', 'Unknown', 16) + F(102, 124, 'x > 0', 17, '#dc2626') +
-            box(205, 66, 185, 76, '#ffffff', '#cbd5e1') + L(297, 88, 'Bảng q – v – t', 'Table q – v – t', 16) + F(297, 124, 'q = v · t', 17) +
-            box(10, 152, 185, 76, '#ffffff', '#cbd5e1') + L(102, 174, 'Phương trình', 'Equation', 16) + F(102, 210, '40(x + 1) = 60x', 17) +
-            box(205, 152, 185, 76, '#ffffff', '#cbd5e1') + L(297, 174, 'Đối chiếu', 'Check', 16) + F(297, 210, 'x = 2 → 9 giờ', 17, '#16a34a') +
-            '<path d="M195,104 H205 M195,190 H205" stroke="#94a3b8" stroke-width="2"/>' +
-            L(200, 246, 'bốn ô theo thứ tự', 'four boxes in order', 16), 272)
+            box(100, 8, 200, 50, '#ddd6fe', '#7c3aed') + L(200, 29, 'Lập phương trình', 'Set up an equation', 18) +
+            '<path d="M200,58 V68" stroke="#94a3b8" stroke-width="2"/>' +
+            box(10, 68, 185, 86, '#ffffff', '#cbd5e1') + L(102, 92, 'Chọn ẩn', 'Unknown', 18) + F(102, 140, 'x > 0', 18, '#dc2626') +
+            box(205, 68, 185, 86, '#ffffff', '#cbd5e1') + L(297, 92, 'Bảng q – v – t', 'Table q – v – t', 18) + F(297, 140, 'q = v · t', 18) +
+            box(10, 164, 185, 86, '#ffffff', '#cbd5e1') + L(102, 188, 'Phương trình', 'Equation', 18) + F(102, 236, '40(x + 1) = 60x', 18) +
+            box(205, 164, 185, 86, '#ffffff', '#cbd5e1') + L(297, 188, 'Đối chiếu', 'Check', 18) + F(297, 236, 'x = 2 → 9 giờ', 18, '#16a34a') +
+            '<path d="M195,111 H205 M195,207 H205" stroke="#94a3b8" stroke-width="2"/>' +
+            L(200, 278, 'bốn ô theo thứ tự', 'four boxes in order', 18), 308)
         },
         keyPoints: [
           {
             text: { vi: 'Chọn ẩn là cái bài hỏi, đặt điều kiện cho ẩn.', en: 'Choose the unknown the question asks for, and bound it.' },
             alt: { vi: 'Thẻ gọi x là cái bài hỏi, hộp đỏ ghi 0 ≤ x ≤ 500.', en: 'A card naming x as what is asked, with a red box 0 ≤ x ≤ 500.' },
             svg: card(
-              L(200, 56, 'Gọi x là cái bài hỏi', 'Let x be what is asked', 17) +
+              L(200, 56, 'Gọi x là cái bài hỏi', 'Let x be what is asked', 18) +
               box(90, 84, 220, 54, '#fee2e2', '#dc2626') + F(200, 118, '0 ≤ x ≤ 500', 22, '#dc2626'), 170)
           },
           {
@@ -422,14 +422,14 @@
             alt: { vi: 'Hai biểu thức nối nhau bằng dấu bằng.', en: 'Two expressions joined by an equals sign.' },
             svg: card(
               F(110, 70, '40(x + 1)', 20) + F(200, 70, '=', 26, '#dc2626') + F(290, 70, '60x', 20) +
-              L(200, 122, 'ý của bài thành một đẳng thức', 'the story becomes one equality', 16), 160)
+              L(200, 122, 'ý của bài thành một đẳng thức', 'the story becomes one equality', 18), 160)
           },
           {
             text: { vi: 'Đổi phút ra giờ trước khi viết biểu thức.', en: 'Convert minutes to hours before writing expressions.' },
             alt: { vi: '20 phút đổi thành 1/3 giờ.', en: '20 minutes becomes 1/3 hour.' },
             svg: card(
               F(200, 62, '20 phút = 1/3 giờ', 20) +
-              L(200, 112, 'vì 1 giờ = 60 phút', 'because 1 hour = 60 minutes', 16), 150)
+              L(200, 112, 'vì 1 giờ = 60 phút', 'because 1 hour = 60 minutes', 18), 150)
           },
           {
             text: { vi: 'Nghiệm không hợp điều kiện thì loại.', en: 'Reject any root that breaks the condition.' },
@@ -437,8 +437,8 @@
             svg: card(
               '<rect x="40" y="58" width="250" height="20" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
               '<circle cx="330" cy="68" r="10" fill="#dc2626"/>' +
-              F(40, 104, '0', 16) + F(290, 104, '500', 16) + F(330, 104, '620', 16, '#dc2626') +
-              L(200, 142, 'loại nghiệm', 'reject it', 16), 165)
+              F(40, 104, '0', 18) + F(290, 104, '500', 18) + F(330, 104, '620', 18, '#dc2626') +
+              L(200, 142, 'loại nghiệm', 'reject it', 18), 165)
           }
         ],
         links: [
@@ -716,14 +716,14 @@
             figure: {
               alt: { vi: 'Đoạn đường 120 km, hai vạch đi ngược chiều gặp nhau tại một điểm có dấu hỏi.', en: 'A 120 km road, two bars heading towards each other and meeting at a point marked with a question.' },
               svg: card(
-                L(200, 34, 'Hai xe ngược chiều', 'Two vehicles, one road', 17) +
-                '<path d="M40,96 H360" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' +
-                '<path d="M40,82 V110 M360,82 V110" stroke="#94a3b8" stroke-width="3"/>' +
-                F(200, 74, '120 km', 17) +
-                pill(40, 122, 130, 24, '#dbeafe', '#2563eb') + F(105, 140, '40 km/h', 16) +
-                pill(230, 122, 130, 24, '#ffedd5', '#ea580c') + F(295, 140, '60 km/h', 16) +
-                '<path d="M200,120 V152" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 5"/>' +
-                L(200, 178, 'gặp nhau ở đâu, lúc nào?', 'where and when do they meet?', 16), 210)
+                L(200, 30, 'Hai xe ngược chiều', 'Two vehicles, one road', 18) +
+                '<path d="M40,102 H360" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' +
+                '<path d="M40,88 V116 M360,88 V116" stroke="#94a3b8" stroke-width="3"/>' +
+                F(200, 82, '120 km', 18) +
+                pill(40, 126, 130, 26, '#dbeafe', '#2563eb') + F(105, 145, '40 km/h', 18) +
+                pill(230, 126, 130, 26, '#ffedd5', '#ea580c') + F(295, 145, '60 km/h', 18) +
+                '<path d="M200,124 V156" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 5"/>' +
+                L(200, 184, 'gặp nhau ở đâu, lúc nào?', 'where and when do they meet?', 18), 216)
             },
             options: [
               {

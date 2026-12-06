@@ -19,7 +19,7 @@
     return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 22) + '" font-weight="800" fill="' + (color || INK) +
       '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + inner + '</text>';
   }
-  function L(x, y, vi, en, size, fill) { return T(x, y, vi, en, { size: size || 16, weight: 800, fill: fill || INK }); }
+  function L(x, y, vi, en, size, fill) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: fill || INK }); }
   function tick(x, y, k) { k = k || 1; return '<path d="M' + x + ',' + y + ' l' + 10 * k + ',' + 12 * k + ' l' + 20 * k + ',-' + 26 * k + '" fill="none" stroke="' + GREEN + '" stroke-width="' + 5 * k + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
   function cross(x, y, k) { k = k || 1; var d = 22 * k; return '<path d="M' + x + ',' + y + ' l' + d + ',' + d + ' M' + (x + d) + ',' + y + ' l-' + d + ',' + d + '" stroke="' + RED + '" stroke-width="' + 5 * k + '" stroke-linecap="round"/>'; }
 
@@ -92,16 +92,18 @@
   var fmtQ1 = M.fmtFrac(frQ1), fmtQ2 = M.fmtFrac(frQ2), fmtQ3 = M.fmtFrac(frQ3), fmtQ4 = M.fmtFrac(frQ4);
   var fmtB1 = M.fmtFrac(frB1), fmtB2 = M.fmtFrac(frB2);
   var fmtS1 = M.fmtFrac(frSign1), fmtS2 = M.fmtFrac(frSign2);
+  /* hình vẽ dấu trừ đỏ đứng trước phân thức, nên tử vẽ ra là (x + 1); giá trị vẫn là frSign2 = −(x + 1)/(x − 1) */
+  var fmtS2abs = M.fmtFrac(FR([TT(1, 1, ['(x+1)'])], [TT(1, 1, ['(x-1)'])]));
 
   /* ---------- figures ---------- */
   var picAnatomy = (function () {
     var s = fracAt(150, 82, fmtV.T, fmtV.B, 24) +
-      arrow(96, 52, 118, 62, TEAL, 4) + L(56, 46, 'tử thức', 'numerator', 16, TEAL) +
-      arrow(96, 112, 120, 100, AMBER, 4) + L(52, 128, 'mẫu thức', 'denominator', 16, AMBER) +
+      arrow(96, 52, 118, 62, TEAL, 4) + L(56, 46, 'tử thức', 'numerator', 18, TEAL) +
+      arrow(96, 112, 120, 100, AMBER, 4) + L(52, 128, 'mẫu thức', 'denominator', 18, AMBER) +
       F(330, 60, [[dom1, RED]], 20, RED) +
-      F(200, 168, 'Mọi đa thức cũng là phân thức, mẫu bằng 1', 16, MUTED) +
-      F(200, 188, '(y + 1)/0 không là phân thức vì mẫu bằng 0', 16, MUTED);
-    return card(s, 205);
+      F(200, 180, 'Đa thức cũng là phân thức (mẫu bằng 1)', 18, MUTED) +
+      F(200, 206, '(y + 1)/0 không là phân thức: mẫu = 0', 18, MUTED);
+    return card(s, 222);
   })();
 
   var picEqual = (function () {
@@ -109,27 +111,29 @@
       F(200, 66, '=', 24, MUTED) +
       fracAt(305, 66, M.fmtFrac(frEq2).T, M.fmtFrac(frEq2).B, 21) +
       arrow(120, 92, 280, 40, BLUE, 3) + arrow(120, 40, 280, 92, GREEN, 3) +
-      F(200, 140, 'AD = ' + eq.ADs, 17, BLUE) +
-      F(200, 166, 'BC = ' + eq.BCs, 17, GREEN) +
-      F(200, 196, 'AD = BC, hai phân thức này bằng nhau', 17, INK);
-    return card(s, 214);
+      F(200, 140, 'AD = ' + eq.ADs, 18, BLUE) +
+      F(200, 168, 'BC = ' + eq.BCs, 18, GREEN) +
+      F(200, 200, 'AD = BC, hai phân thức này bằng nhau', 18, INK);
+    return card(s, 218);
   })();
 
   var picDom = (function () {
-    var s = fracAt(80, 46, fmtV.T, fmtV.B, 17) + F(240, 46, dom1, 18, RED) + L(360, 46, 'loại 3', 'drop 3', 16, MUTED) +
-      fracAt(80, 112, fmtD2.T, fmtD2.B, 17) + F(240, 112, dom2, 18, RED) +
-      fracAt(80, 166, fmtD3.T, fmtD3.B, 17) + F(240, 162, dom3.cond, 16, GREEN);
-    s += tick(350, 150, 0.55);
-    return card(s, 196);
+    var s = fracAt(80, 46, fmtV.T, fmtV.B, 18) + F(236, 46, dom1, 18, RED) + L(356, 40, 'loại 3', 'drop 3', 18, MUTED) +
+      fracAt(80, 120, fmtD2.T, fmtD2.B, 18) + F(236, 120, dom2, 18, RED) +
+      fracAt(80, 194, fmtD3.T, fmtD3.B, 18) + F(250, 192, dom3.cond, 18, GREEN);
+    s += tick(364, 178, 0.55);
+    return card(s, 232);
   })();
 
   var picValue = (function () {
-    var s = F(200, 36, 'Tính (' + fmtV.T + ') / (' + fmtV.B + ') tại x = −1 và x = 3', 16, INK) +
-      tick(38, 74, 0.6) + F(70, 82, 'B1. Soi ĐKXĐ, −1 ≠ 3 thì tính được', 16, INK, 'start') +
-      F(70, 112, 'B2. Tử = ' + M.vnum(vNeg1.num) + ', mẫu = ' + M.vnum(vNeg1.den), 16, MUTED, 'start') +
-      F(70, 142, [[M.vnum(vNeg1.num) + ' / ' + M.vnum(vNeg1.den) + ' = ' + vNeg1.str, GREEN]], 18, GREEN, 'start') +
-      cross(38, 156, 0.6) + F(70, 168, 'ĐKXĐ là ' + dom1 + '. Tại x = 3 mẫu = 0, dừng', 15, RED, 'start');
-    return card(s, 186);
+    var s = F(200, 30, 'Tính (' + fmtV.T + ') / (' + fmtV.B + ')', 18, INK) +
+      F(200, 56, 'tại x = −1 và x = 3', 18, INK) +
+      tick(24, 84, 0.6) + F(56, 94, 'B1. Soi ĐKXĐ, −1 ≠ 3 thì tính được', 18, INK, 'start') +
+      F(56, 122, 'B2. Tử = ' + M.vnum(vNeg1.num) + ', mẫu = ' + M.vnum(vNeg1.den), 18, MUTED, 'start') +
+      F(56, 150, [[M.vnum(vNeg1.num) + ' / ' + M.vnum(vNeg1.den) + ' = ' + vNeg1.str, GREEN]], 18, GREEN, 'start') +
+      cross(24, 166, 0.6) + F(56, 180, 'ĐKXĐ là ' + dom1 + '.', 18, RED, 'start') +
+      F(56, 206, 'Tại x = 3 mẫu = 0, dừng', 18, RED, 'start');
+    return card(s, 222);
   })();
 
   var picChain1 = (function () {
@@ -138,8 +142,8 @@
     var s = '<g transform="translate(' + x0 + ',0)">' + bT.svg + '</g>' +
       '<rect x="' + (x0 - 12) + '" y="78" width="' + (w + 24) + '" height="5" rx="2.5" fill="' + INK + '"/>' +
       '<g transform="translate(' + x0 + ',14)">' + bB.svg + '</g>' +
-      F(200, 176, 'Cả hai bên đều đã là tích các nhân tử', 16, MUTED);
-    return card(s, 192);
+      F(200, 190, 'Cả hai bên đều đã là tích các nhân tử', 18, MUTED);
+    return card(s, 204);
   })();
   var picChain2 = (function () {
     var bT = blocks(frRed0, 'T', 64, '(x-1)'), bB = blocks(frRed0, 'B', 146, '(x-1)');
@@ -147,26 +151,27 @@
     var s = '<g transform="translate(' + x0 + ',0)">' + bT.svg + '</g>' +
       '<rect x="' + (x0 - 12) + '" y="78" width="' + (w + 24) + '" height="5" rx="2.5" fill="' + INK + '"/>' +
       '<g transform="translate(' + x0 + ',14)">' + bB.svg + '</g>' +
-      arrow(320, 100, 320, 146, MUTED, 3) +
-      fracAt(92, 164, fmtR1.T, fmtR1.B, 16) +
-      F(392, 164, 'đã cắt (x − 1)', 15, RED, 'end');
-    return card(s, 196);
+      arrow(110, 166, 110, 188, MUTED, 3) +
+      fracAt(110, 214, fmtR1.T, fmtR1.B, 18) +
+      F(384, 222, 'đã cắt (x − 1)', 18, RED, 'end');
+    return card(s, 252);
   })();
   var picChain3 = (function () {
     var s = fracAt(110, 60, fmtR1.T, fmtR1.B, 19) + F(210, 60, '×', 20, MUTED) + fracAt(300, 60, 'x − 1', 'x − 1', 19, TEAL) +
       F(200, 112, '=', 22, MUTED) + fracAt(200, 150, fmtR0.T, fmtR0.B, 18) +
-      F(200, 192, 'Nhân ngược ra đúng phân thức ban đầu', 16, GREEN);
-    return card(s, 206);
+      F(200, 204, 'Nhân ngược ra đúng phân thức ban đầu', 18, GREEN);
+    return card(s, 218);
   })();
 
   var picBasic = (function () {
-    var s = fracAt(70, 46, fmtB1.T, fmtB1.B, 18) +
-      F(135, 46, '×', 20, MUTED) + fracAt(185, 46, 'x − 1', 'x − 1', 18, TEAL) +
-      F(240, 46, '=', 22, MUTED) + fracAt(322, 46, fmtB2.T, fmtB2.B, 13) +
-      F(200, 108, 'A/B = (A·M)/(B·M) và ngược lại (M ≠ 0)', 17, INK) +
-      F(200, 138, 'Chia cả hai bên cho cùng nhân tử N cũng vậy', 16, MUTED) +
-      F(200, 176, eqB.ADs + ' = ' + eqB.BCs + '  (thử lại bằng AD = BC)', 16, GREEN);
-    return card(s, 194);
+    var s = fracAt(90, 46, fmtB1.T, fmtB1.B, 18) +
+      F(165, 46, '×', 20, MUTED) + fracAt(240, 46, 'x − 1', 'x − 1', 18, TEAL) +
+      F(118, 122, '=', 22, MUTED) + fracAt(240, 116, fmtB2.T, fmtB2.B, 18) +
+      F(200, 178, 'A/B = (A·M)/(B·M) và ngược lại (M ≠ 0)', 18, INK) +
+      F(200, 206, 'Chia cả hai bên cho nhân tử N cũng vậy', 18, MUTED) +
+      F(200, 238, eqB.ADs + ' = ' + eqB.BCs, 18, GREEN) +
+      F(200, 262, '(thử lại bằng AD = BC)', 18, GREEN);
+    return card(s, 276);
   })();
 
   var picNoCross = (function () {
@@ -175,71 +180,74 @@
     var s = '<g transform="translate(' + x0 + ',0)">' + bT.svg + '</g>' +
       '<rect x="' + (x0 - 12) + '" y="78" width="' + (w + 24) + '" height="5" rx="2.5" fill="' + INK + '"/>' +
       '<g transform="translate(' + x0 + ',14)">' + bB.svg + '</g>' +
-      F(200, 160, 'x không chia hết hạng tử 2 của tử', 15, RED) +
-      F(200, 182, 'Chỉ cắt nhân tử CHUNG của cả hai bên', 15, RED);
-    return card(s, 190);
+      F(200, 190, 'x không chia hết hạng tử 2 của tử', 18, RED) +
+      F(200, 216, 'Chỉ cắt nhân tử CHUNG của cả hai bên', 18, RED);
+    return card(s, 230);
   })();
 
   var picCommon = (function () {
     var s = fracAt(95, 52, fmtQ1.T, fmtQ1.B, 18) + fracAt(215, 52, fmtQ2.T, fmtQ2.B, 18) +
       F(155, 52, ';', 20, MUTED) +
-      arrow(95, 76, 150, 116, BLUE, 3) + arrow(215, 76, 165, 116, GREEN, 3) +
-      F(122, 100, 'phụ 3y', 15, BLUE) + F(192, 100, 'phụ x', 15, GREEN) +
-      F(200, 132, 'mẫu thức chung 6·x²·y', 17, INK) +
-      fracAt(95, 186, fmtQ3.T, fmtQ3.B, 18) + fracAt(215, 186, fmtQ4.T, fmtQ4.B, 18) +
-      F(155, 186, ';', 20, MUTED);
-    return card(s, 226);
+      arrow(100, 86, 148, 120, BLUE, 3) + arrow(212, 86, 166, 120, GREEN, 3) +
+      F(104, 112, 'phụ 3y', 18, BLUE, 'end') + F(214, 112, 'phụ x', 18, GREEN, 'start') +
+      F(200, 148, 'mẫu thức chung 6·x²·y', 18, INK) +
+      fracAt(95, 196, fmtQ3.T, fmtQ3.B, 18) + fracAt(215, 196, fmtQ4.T, fmtQ4.B, 18) +
+      F(155, 196, ';', 20, MUTED);
+    return card(s, 234);
   })();
 
   var picSign = (function () {
     var s = fracAt(95, 56, fmtS1.T, fmtS1.B, 18) + F(190, 56, '=', 22, MUTED) +
-      F(258, 56, '−', 24, RED) + fracAt(320, 56, fmtS2.T, fmtS2.B, 18) +
-      F(200, 112, 'Đổi dấu mẫu 1 − x thành x − 1 thì đổi dấu cả tử', 14, INK) +
-      F(200, 140, 'Đổi dấu một đa thức là đổi dấu mọi hạng tử', 16, MUTED) +
-      F(200, 176, eqSign.ADs + ' = ' + eqSign.BCs, 17, GREEN);
-    return card(s, 192);
+      F(250, 62, '−', 26, RED) + fracAt(320, 56, fmtS2abs.T, fmtS2abs.B, 18) +
+      F(200, 116, 'Đổi dấu mẫu 1 − x thành x − 1', 18, INK) +
+      F(200, 140, 'thì đổi dấu cả tử', 18, INK) +
+      F(200, 172, 'Đổi dấu đa thức là đổi dấu mọi hạng tử', 18, MUTED) +
+      F(200, 206, eqSign.ADs + ' = ' + eqSign.BCs, 18, GREEN);
+    return card(s, 222);
   })();
 
   var picRace = (function () {
     var x0 = 30, u = 6.8;
-    var s = L(200, 26, 'Đường đua 50 km', 'A 50 km race track', 16, INK) +
-      '<rect x="' + x0 + '" y="44" width="' + 9 * u + '" height="22" rx="4" fill="' + '#fdba74' + '" stroke="' + ORANGE + '" stroke-width="2"/>' +
-      '<rect x="' + (x0 + 9 * u) + '" y="44" width="' + 36 * u + '" height="22" rx="4" fill="#5eead4" stroke="' + TEAL + '" stroke-width="2"/>' +
-      '<rect x="' + (x0 + 45 * u) + '" y="44" width="' + 5 * u + '" height="22" rx="4" fill="#86efac" stroke="' + GREEN + '" stroke-width="2"/>' +
-      F(x0 + 4.5 * u, 86, '9 km', 16, ORANGE) + F(x0 + 27 * u, 86, '36 km', 16, TEAL) + F(x0 + 47.5 * u, 86, '5 km', 14, GREEN) +
-      F(200, 114, 'đường bằng chạy với vận tốc v km/h', 15, INK) +
-      F(200, 136, 'leo dốc = v − 5, xuống dốc = v + 10', 15, INK) +
-      F(200, 162, 'thời gian đoạn đường bằng = 36/v (giờ)', 17, BLUE);
-    return card(s, 178);
+    var s = L(200, 26, 'Đường đua 50 km', 'A 50 km race track', 18, INK) +
+      '<rect x="' + x0 + '" y="58" width="' + 9 * u + '" height="22" rx="4" fill="' + '#fdba74' + '" stroke="' + ORANGE + '" stroke-width="2"/>' +
+      '<rect x="' + (x0 + 9 * u) + '" y="58" width="' + 36 * u + '" height="22" rx="4" fill="#5eead4" stroke="' + TEAL + '" stroke-width="2"/>' +
+      '<rect x="' + (x0 + 45 * u) + '" y="58" width="' + 5 * u + '" height="22" rx="4" fill="#86efac" stroke="' + GREEN + '" stroke-width="2"/>' +
+      F(x0 + 4.5 * u, 102, '9 km', 18, ORANGE) + F(x0 + 27 * u, 102, '36 km', 18, TEAL) + F(x0 + 47.5 * u, 102, '5 km', 18, GREEN) +
+      F(200, 132, 'đường bằng chạy với vận tốc v km/h', 18, INK) +
+      F(200, 158, 'leo dốc = v − 5, xuống dốc = v + 10', 18, INK) +
+      F(200, 188, 'thời gian đoạn đường bằng = 36/v (giờ)', 18, BLUE);
+    return card(s, 204);
   })();
 
   var picX1 = (function () {
-    var s = fracAt(90, 52, fmtW1.T, fmtW1.B, 17) + F(175, 52, '=', 20, MUTED) + fracAt(255, 52, fmtW2.T, fmtW2.B, 17) +
-      F(200, 100, 'Rút gọn đúng, vì ' + eqW.ADs + ' = ' + eqW.BCs, 15, GREEN) +
-      F(200, 136, 'Tại x = 1 mẫu = 0, phân thức gốc dừng lại', 15, RED) +
-      F(200, 166, 'Còn x + 1 tại x = 1 thì bằng ' + w2.str + ' (vẫn tính được)', 15, MUTED);
-    return card(s, 184);
+    var s = fracAt(90, 52, fmtW1.T, fmtW1.B, 18) + F(175, 52, '=', 20, MUTED) + fracAt(255, 52, fmtW2.T, fmtW2.B, 18) +
+      F(200, 110, 'Rút gọn đúng, vì ' + eqW.ADs + ' = ' + eqW.BCs, 18, GREEN) +
+      F(200, 142, 'Tại x = 1 mẫu = 0,', 18, RED) +
+      F(200, 166, 'phân thức gốc dừng lại', 18, RED) +
+      F(200, 198, 'Còn x + 1 tại x = 1 thì bằng ' + w2.str, 18, MUTED) +
+      F(200, 222, '(vẫn tính được)', 18, MUTED);
+    return card(s, 236);
   })();
 
   var figMap = (function () {
-    var s = '<rect x="140" y="82" width="120" height="44" rx="10" fill="#e0e7ff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      F(200, 110, 'Phân thức', 18, BLUE) +
-      '<rect x="18" y="18" width="170" height="42" rx="10" fill="#f8fafc" stroke="' + MUTED + '" stroke-width="2"/>' +
-      F(103, 36, 'A/B, mẫu ≠ 0', 15, INK) + L(103, 54, 'tử, mẫu', 'top, bottom', 14, MUTED) +
-      '<rect x="212" y="18" width="170" height="42" rx="10" fill="#f8fafc" stroke="' + MUTED + '" stroke-width="2"/>' +
-      F(297, 36, 'AD = BC', 15, INK) + L(297, 54, 'bằng nhau', 'equal', 14, MUTED) +
-      '<rect x="18" y="150" width="170" height="42" rx="10" fill="#f8fafc" stroke="' + MUTED + '" stroke-width="2"/>' +
-      F(103, 168, 'x ≠ 3', 15, RED) + L(103, 186, 'ĐKXĐ, giá trị', 'domain, value', 14, MUTED) +
-      '<rect x="212" y="150" width="170" height="42" rx="10" fill="#f8fafc" stroke="' + MUTED + '" stroke-width="2"/>' +
-      F(297, 168, '×M, :N', 15, INK) + L(297, 186, 'rút gọn, quy đồng', 'reduce, common', 14, MUTED) +
-      arrow(150, 64, 168, 80, MUTED, 2.5) + arrow(250, 64, 232, 80, MUTED, 2.5) +
-      arrow(168, 128, 150, 148, MUTED, 2.5) + arrow(232, 128, 250, 148, MUTED, 2.5);
-    return card(s, 212);
+    var s = '<rect x="140" y="104" width="120" height="44" rx="10" fill="#e0e7ff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+      F(200, 132, 'Phân thức', 18, BLUE) +
+      '<rect x="10" y="10" width="186" height="72" rx="10" fill="#f8fafc" stroke="' + MUTED + '" stroke-width="2"/>' +
+      F(103, 32, 'A/B, mẫu ≠ 0', 18, INK) + L(103, 56, 'tử, mẫu', 'top, bottom', 18, MUTED) +
+      '<rect x="204" y="10" width="186" height="72" rx="10" fill="#f8fafc" stroke="' + MUTED + '" stroke-width="2"/>' +
+      F(297, 32, 'AD = BC', 18, INK) + L(297, 56, 'bằng nhau', 'equal', 18, MUTED) +
+      '<rect x="10" y="170" width="186" height="72" rx="10" fill="#f8fafc" stroke="' + MUTED + '" stroke-width="2"/>' +
+      F(103, 192, 'x ≠ 3', 18, RED) + L(103, 216, 'ĐKXĐ, giá trị', 'domain, value', 18, MUTED) +
+      '<rect x="204" y="170" width="186" height="72" rx="10" fill="#f8fafc" stroke="' + MUTED + '" stroke-width="2"/>' +
+      F(297, 192, '×M, :N', 18, INK) + L(297, 216, 'rút gọn, quy đồng', 'reduce, common', 18, MUTED) +
+      arrow(150, 84, 166, 102, MUTED, 2.5) + arrow(250, 84, 234, 102, MUTED, 2.5) +
+      arrow(166, 150, 150, 168, MUTED, 2.5) + arrow(234, 150, 250, 168, MUTED, 2.5);
+    return card(s, 254);
   })();
 
   KL.registerLesson({
     id: 'm8-fractions-alg',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Vì sao 36/v là một phân thức, và vì sao không được cắt x trong (x + 4)/(x + 2)? Con học tử thức, mẫu thức, điều kiện xác định và tính chất cơ bản.',
       'Why is 36/v an algebraic fraction, and why must you not cross x in (x + 4)/(x + 2)? Learn tops, bottoms, the domain, and the basic property.'),
