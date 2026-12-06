@@ -676,6 +676,23 @@
               'Cluster 4 · multiplying fractions · links to polynomial products (SGK p. 20 = PDF 21)'),
             prompt: B('Nhân (2x − 1)/(x + 3) với (x − 1)/(2x) thì tử của tích là đa thức nào?',
               'Multiplying (2x − 1)/(x + 3) by (x − 1)/(2x), which polynomial is the top of the product?'),
+            figure: {
+              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối nhân phân thức đại số với nhân đa thức">' +
+                '<rect x="14" y="18" width="166" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Nhân hai phân thức</text>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Multiply two fractions</text>' +
+                '<text x="97" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">(2x − 1) · (x − 1)</text>' +
+                '<line x1="36" y1="71" x2="158" y2="71" stroke="#1E3A8A" stroke-width="1.4"/>' +
+                '<text x="97" y="88" text-anchor="middle" font-size="12" fill="#334155">(x + 3) · 2x</text>' +
+                '<path d="M184 66 H212" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="212,61 222,66 212,71" fill="#64748B"/>' +
+                '<rect x="226" y="18" width="160" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Bài trước: Nhân đa thức</text>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Earlier: Multiply polynomials</text>' +
+                '<text x="306" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">(2x − 1)(x − 1) = ?</text>' +
+                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="vi">Nhân từng hạng tử rồi thu gọn</text>' +
+                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="en">Expand each term and simplify</text></svg>',
+              alt: B('Tử của tích chính là phép nhân hai đa thức (2x − 1)(x − 1) đã học ở bài trước.', 'The numerator of the product is the polynomial product (2x − 1)(x − 1) from earlier.')
+            },
             options: [
               { text: B('2x² − 3x + 1', '2x² − 3x + 1'), correct: true,
                 feedback: B('(2x − 1)(x − 1) = 2x² − 2x − x + 1.', '(2x − 1)(x − 1) = 2x² − 2x − x + 1.') },

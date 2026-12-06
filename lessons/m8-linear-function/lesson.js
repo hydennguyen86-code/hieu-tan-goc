@@ -555,6 +555,23 @@
           {
             id: 'bus-graph', type: 'mcq', kind: 'connect', skills: ['visual', 'concept'],
             prompt: q('Bài trước: điểm thuộc đồ thị khi toạ độ thoả công thức. Với d = 7 + 60t, điểm nào thuộc đồ thị?', 'Earlier: a point belongs to a graph when its coordinates fit the formula. For d = 7 + 60t, which point lies on the graph?'),
+            figure: {
+              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối toạ độ điểm với công thức hàm số bậc nhất d = 7 + 60t">' +
+                '<rect x="14" y="18" width="166" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bài trước: Điểm trên đồ thị</text>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Earlier: Point on a graph</text>' +
+                '<text x="97" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">(t ; d) thoả công thức</text>' +
+                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="vi">Thay t vào → ra đúng d</text>' +
+                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="en">Plug in t → matches d</text>' +
+                '<path d="M184 66 H212" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="212,61 222,66 212,71" fill="#64748B"/>' +
+                '<rect x="226" y="18" width="160" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Hàm số bậc nhất</text>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Linear function</text>' +
+                '<text x="306" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">d = 7 + 60t</text>' +
+                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="vi">Thử t = 2 → d = ?</text>' +
+                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="en">Try t = 2 → d = ?</text></svg>',
+              alt: q('Điểm (t; d) nằm trên đường thẳng d = 7 + 60t khi thay t vào công thức cho ra đúng tung độ d.', 'A point (t; d) lies on the line d = 7 + 60t when substituting t gives the matching d.')
+            },
             explain: q('t = 2 cho d = 127 nên điểm (2; 127) thuộc đồ thị.', 't = 2 gives d = 127, so (2; 127) is on the graph.'),
             options: [
               { text: q('(2; 127)', '(2; 127)'), feedback: q('Cặp số đầu là thời gian, cặp sau là khoảng cách.', 'The first number is the time, the second is the distance.'), correct: true },

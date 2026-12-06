@@ -571,6 +571,23 @@
 
           { id: 'p-connect', type: 'mcq', kind: 'connect', skills: ['reason'],
             prompt: q('Vì sao bỏ ngoặc trong 5(x + 1) − 2(2x − 3) = 3x − 1 lại ra −4x + 6?', 'Why does removing the bracket in 5(x + 1) − 2(2x − 3) = 3x − 1 give −4x + 6?'),
+            figure: {
+              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối bỏ ngoặc phương trình bậc nhất với nhân đơn thức với đa thức">' +
+                '<rect x="14" y="18" width="166" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bài trước: Nhân đơn thức</text>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Earlier: Monomial × Poly</text>' +
+                '<text x="97" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">−2 · (2x − 3)</text>' +
+                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="vi">Nhân −2 với từng hạng tử</text>' +
+                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="en">Multiply −2 by each term</text>' +
+                '<path d="M184 66 H212" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="212,61 222,66 212,71" fill="#64748B"/>' +
+                '<rect x="226" y="18" width="160" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Bước bỏ ngoặc phương trình</text>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Expand bracket in equation</text>' +
+                '<text x="306" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">−4x + 6</text>' +
+                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="vi">(−2)·(−3) = +6</text>' +
+                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="en">(−2)·(−3) = +6</text></svg>',
+              alt: q('Bỏ ngoặc trong phương trình dùng đúng quy tắc nhân đơn thức với đa thức đã học ở bài trước.', 'Expanding brackets in an equation uses the monomial-times-polynomial rule from earlier.')
+            },
             options: [
               { text: q('Nhân −2 với từng hạng tử trong ngoặc', 'Multiply −2 by each term inside'), correct: true, feedback: q('Đúng: (−2) · 2x = −4x và (−2) · (−3) = +6, chính là nhân đơn thức với đa thức.', 'Right: (−2) · 2x = −4x and (−2) · (−3) = +6, exactly monomial times polynomial.') },
               { text: q('Bỏ ngoặc rồi đảo dấu cả hai hạng tử', 'Drop the bracket, then flip both signs'), feedback: q('Đảo dấu cho ra kết quả trùng, nhưng lí do thật là nhân −2 cho từng hạng tử.', 'Flipping signs happens to match here, but the real reason is multiplying each term by −2.') },

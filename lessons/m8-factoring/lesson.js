@@ -959,6 +959,23 @@
           { id: 'a-connect', type: 'mcq', kind: 'connect', skills: ['reason'],
             prompt: { vi: 'Bài lập phương dạy a³ ' + MI + ' b³ = (a ' + MI + ' b)(a² + ab + b²). Điều đó nói gì về x³ ' + MI + ' 27?',
               en: 'The cubes lesson taught a³ ' + MI + ' b³ = (a ' + MI + ' b)(a² + ab + b²). What does that say about x³ ' + MI + ' 27?' },
+            figure: {
+              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối hiệu hai lập phương với phân tích x³ − 27">' +
+                '<rect x="14" y="18" width="174" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
+                '<text x="101" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bài trước: Hiệu hai lập phương</text>' +
+                '<text x="101" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Earlier: Difference of cubes</text>' +
+                '<text x="101" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">a³ − b³ = (a − b)(a² + ab + b²)</text>' +
+                '<text x="101" y="92" text-anchor="middle" font-size="11" fill="#334155" class="vi">Mẫu tổng quát</text>' +
+                '<text x="101" y="92" text-anchor="middle" font-size="11" fill="#334155" class="en">General pattern</text>' +
+                '<path d="M192 66 H216" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="216,61 226,66 216,71" fill="#64748B"/>' +
+                '<rect x="230" y="18" width="156" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+                '<text x="308" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Phân tích thành nhân tử</text>' +
+                '<text x="308" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Factoring x³ − 27</text>' +
+                '<text x="308" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">x³ − 27 = x³ − (?)³</text>' +
+                '<text x="308" y="92" text-anchor="middle" font-size="11" fill="#047857" class="vi">Tìm a = x và b = ?</text>' +
+                '<text x="308" y="92" text-anchor="middle" font-size="11" fill="#047857" class="en">Match a = x and b = ?</text></svg>',
+              alt: { vi: 'Nhận ra 27 là lập phương của số nào để áp dụng ngay mẫu hiệu hai lập phương.', en: 'Recognise 27 as a cube to apply the difference-of-cubes pattern directly.' }
+            },
             options: [
               { text: { vi: 'Lấy b = 3 vì 27 = 3³, được (x ' + MI + ' 3)(x² + 3x + 9)', en: 'Take b = 3 since 27 = 3³, giving (x ' + MI + ' 3)(x² + 3x + 9)' }, correct: true,
                 feedback: { vi: 'Đúng mẫu với a = x, b = 3.', en: 'Exactly the pattern with a = x and b = 3.' } },

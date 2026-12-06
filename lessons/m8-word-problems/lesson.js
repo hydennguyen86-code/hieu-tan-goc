@@ -689,6 +689,23 @@
             kind: 'connect',
             skills: ['concept', 'reason'],
             prompt: { vi: 'Bước 2 là giải phương trình bậc nhất. Phương trình 40(x + 1) = 60x đưa về dạng nào?', en: 'Step 2 solves the linear equation. Which form does 40(x + 1) = 60x become?' },
+            figure: {
+              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối lập phương trình từ bài toán lời văn với giải phương trình bậc nhất">' +
+                '<rect x="14" y="18" width="164" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
+                '<text x="96" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bước 1: Lập từ bảng</text>' +
+                '<text x="96" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Step 1: From the table</text>' +
+                '<text x="96" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">40(x + 1) = 60x</text>' +
+                '<text x="96" y="92" text-anchor="middle" font-size="11" fill="#334155" class="vi">Quãng đường hai xe bằng nhau</text>' +
+                '<text x="96" y="92" text-anchor="middle" font-size="11" fill="#334155" class="en">Equal distances</text>' +
+                '<path d="M182 66 H210" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="210,61 220,66 210,71" fill="#64748B"/>' +
+                '<rect x="224" y="18" width="162" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+                '<text x="305" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Bước 2: Bài trước (ax + b = 0)</text>' +
+                '<text x="305" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Step 2: Earlier (ax + b = 0)</text>' +
+                '<text x="305" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">40x + 40 = 60x</text>' +
+                '<text x="305" y="92" text-anchor="middle" font-size="11" fill="#047857" class="vi">Chuyển vế → dạng ax + b = 0</text>' +
+                '<text x="305" y="92" text-anchor="middle" font-size="11" fill="#047857" class="en">Transpose → form ax + b = 0</text></svg>',
+              alt: { vi: 'Sau khi lập phương trình từ bài toán lời văn, bước 2 quay về kỹ năng giải phương trình bậc nhất.', en: 'Once the word problem yields an equation, step 2 uses the linear-equation skills from earlier.' }
+            },
             explain: { vi: 'Bỏ ngoặc rồi chuyển hạng tử chứa x sang một vế: 20x − 40 = 0, nên x = 2.', en: 'Open brackets, move the x terms to one side: 20x − 40 = 0, so x = 2.' },
             options: [
               {

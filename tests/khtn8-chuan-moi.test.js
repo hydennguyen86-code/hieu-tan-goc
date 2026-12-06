@@ -16,7 +16,8 @@ function setup() {
 
 const SPECS = [
   { grade: 8, subject: 'physics', course: 'vatly8', expectedLessons: 4, expectedSkills: 10, minClusters: 4 },
-  { grade: 8, subject: 'chemistry', course: 'hoahoc8', expectedLessons: 3, expectedSkills: 8, minClusters: 3 }
+  { grade: 8, subject: 'chemistry', course: 'hoahoc8', expectedLessons: 3, expectedSkills: 8, minClusters: 3 },
+  { grade: 8, subject: 'math', course: 'toan8', expectedLessons: 13, expectedSkills: 38, minClusters: 4 }
 ];
 
 test('all Grade 8 Physics & Chemistry lessons have 100% skill coverage, visual connect bridges and summary links', () => {

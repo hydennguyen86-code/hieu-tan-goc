@@ -445,6 +445,23 @@
 
           { id: 'p-like', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Nhân (x + y)(x + y), con được x² + xy + yx + y². Vì sao gộp được xy và yx thành 2xy?', en: 'Multiplying (x + y)(x + y) gives x² + xy + yx + y². Why can xy and yx be combined into 2xy?' },
+            figure: {
+              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối đơn thức đồng dạng với hằng đẳng thức (x + y)²">' +
+                '<rect x="14" y="18" width="166" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bài trước: Đơn thức đồng dạng</text>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Earlier: Like terms</text>' +
+                '<text x="97" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">xy  và  yx</text>' +
+                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="vi">Cùng phần biến (yx = xy)</text>' +
+                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="en">Same variable part (yx = xy)</text>' +
+                '<path d="M184 66 H212" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="212,61 222,66 212,71" fill="#64748B"/>' +
+                '<rect x="226" y="18" width="160" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Hằng đẳng thức (x + y)²</text>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Identity (x + y)²</text>' +
+                '<text x="306" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">x² + 2xy + y²</text>' +
+                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="vi">4 hạng tử → gộp còn 3</text>' +
+                '<text x="306" y="92" text-anchor="middle" font-size="11" fill="#047857" class="en">4 terms → combine to 3</text></svg>',
+              alt: { vi: 'Nhờ quy tắc gộp đơn thức đồng dạng ở bài Đa thức, xy + yx thu gọn thành 2xy.', en: 'Using like terms from the Polynomials lesson, xy + yx combines into 2xy.' }
+            },
             options: [
               { text: { vi: 'Vì xy và yx là hai đơn thức đồng dạng', en: 'Because xy and yx are like terms' }, correct: true, feedback: { vi: 'Chuẩn rồi. Vì yx = xy có cùng phần biến nên ta cộng hệ số 1 + 1 = 2, được 2xy.', en: 'Right. yx = xy, the same variable part, so add the coefficients: 1 + 1 = 2, giving 2xy.' } },
               { text: { vi: 'Vì x và y đều là biến có bậc 1', en: 'Because x and y both have degree 1' }, feedback: { vi: 'Cùng bậc vẫn chưa đủ, chẳng hạn x và y cùng bậc 1 nhưng x + y không gộp được. Hai đơn thức phải có cùng phần biến.', en: 'Same degree is not enough: x and y both have degree 1, yet x + y cannot be combined. The variable part must match.' } },

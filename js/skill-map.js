@@ -155,6 +155,12 @@
       { id: 'proportion', name: { vi: 'Tỉ lệ thức và đại lượng tỉ lệ', en: 'Proportions' }, skills: ['prop-cross', 'pq-direct', 'pq-inverse'] },
       { id: 'polynomial', name: { vi: 'Biểu thức đại số và đa thức', en: 'Algebraic expressions and polynomials' }, skills: ['poly-value', 'poly-collect', 'pop-addsub'] }
     ],
+    toan8: [
+      { id: 'poly8', name: { vi: 'Đa thức và hằng đẳng thức', en: 'Polynomials and identities' }, skills: ['m8-pl-terms', 'm8-id-square', 'm8-po-mul', 'm8-cb-binom'] },
+      { id: 'factor-frac', name: { vi: 'Phân tích nhân tử và phân thức', en: 'Factoring and algebraic fractions' }, skills: ['m8-fc-common', 'm8-fa-cond', 'm8-fo-addsub'] },
+      { id: 'eq-func', name: { vi: 'Phương trình và hàm số bậc nhất', en: 'Linear equations and functions' }, skills: ['m8-le-solve', 'm8-wp-setup', 'm8-fg-coords', 'm8-lf-graph', 'm8-sl-calc'] },
+      { id: 'pythagoras', name: { vi: 'Định lí Pythagore', en: 'Pythagoras theorem' }, skills: ['m8-py-theorem', 'm8-py-apply'] }
+    ],
     sinhhoc6: [
       { id: 'cells', name: { vi: 'Tế bào', en: 'Cells' }, skills: ['b6-cl-size', 'b6-cl-parts', 'b6-cl-plant-animal'] },
       { id: 'cell-division', name: { vi: 'Lớn lên và sinh sản tế bào', en: 'Cell growth and division' }, skills: ['b6-cd-process', 'b6-cd-math', 'b6-cd-meaning'] },
@@ -312,5 +318,46 @@
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise')
   ];
 
-  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
+  var toan8 = [
+    S('m8-pl-terms', 'm8-polynomials', 'đơn thức đồng dạng, hệ số và phần biến', 'like terms, coefficients and variable parts', 'c-degree p-like p-error p-coef'),
+    S('m8-pl-degree', 'm8-polynomials', 'thu gọn đa thức và tìm bậc của đa thức', 'simplifying polynomials and finding degree', 'c-poly-degree p-whatif p-degree p-steps'),
+    S('m8-pl-value', 'm8-polynomials', 'tính giá trị đa thức trong bài toán thực tế', 'evaluating polynomials in real-world problems', 'p-value a-area a-sales a-frame'),
+    S('m8-id-square', 'm8-identities', 'bình phương của một tổng và một hiệu', 'square of a sum and of a difference', 'c-plus c-minus p-forget p-minus p-like'),
+    S('m8-id-diff', 'm8-identities', 'hiệu hai bình phương và tính nhẩm nhanh', 'difference of squares and mental calculation', 'c-mental p-sort p-negative p-99'),
+    S('m8-id-apply', 'm8-identities', 'vận dụng hằng đẳng thức bậc hai vào hình và bài toán', 'applying quadratic identities to areas and problems', 'p-order a-plot a-pond a-books'),
+    S('m8-po-addsub', 'm8-poly-ops', 'cộng, trừ đa thức và quy tắc đổi dấu ngoặc', 'adding and subtracting polynomials with sign rules', 'c-sub p-flip p-whatif a-extra a-extra-10'),
+    S('m8-po-mul', 'm8-poly-ops', 'nhân đơn thức, đa thức và thu gọn kết quả', 'multiplying monomials and polynomials', 'c-mul p-pow p-connect p-expand a-cloth'),
+    S('m8-po-div', 'm8-poly-ops', 'chia đa thức cho đơn thức và điều kiện chia hết', 'dividing a polynomial by a monomial', 'c-div p-divisible p-order p-div a-money'),
+    S('m8-cb-binom', 'm8-cubes', 'lập phương của một tổng và một hiệu', 'cube of a sum and of a difference', 'c-plus c-minus p-forget p-minus p-layer'),
+    S('m8-cb-sumdiff', 'm8-cubes', 'tổng và hiệu hai lập phương', 'sum and difference of two cubes', 'c-sum p-sort p-swap p-mixup p-21'),
+    S('m8-cb-apply', 'm8-cubes', 'vận dụng hằng đẳng thức lập phương vào thể tích', 'applying cubic identities to volume problems', 'p-order a-shell a-rubik a-clay'),
+    S('m8-py-theorem', 'm8-pythagoras', 'nhận biết cạnh huyền và dùng định lí Pythagore', 'identifying hypotenuse and Pythagoras theorem', 'check-hypotenuse hypotenuse sum double'),
+    S('m8-py-apply', 'm8-pythagoras', 'định lí Pythagore đảo và tính độ dài thực tế', 'converse of Pythagoras and practical lengths', 'converse ladder screen'),
+    S('m8-fc-common', 'm8-factoring', 'đặt nhân tử chung và đổi dấu tạo nhân tử chung', 'taking out common factors and flipping signs', 'c-tich c-common p-factor p-forget p-bracket p-flip'),
+    S('m8-fc-group', 'm8-factoring', 'nhóm hạng tử và dùng hằng đẳng thức để phân tích', 'grouping terms and factoring with identities', 'c-group c-identity p-sort p-identity p-connect'),
+    S('m8-fc-apply', 'm8-factoring', 'dùng phân tích nhân tử để tìm nghiệm và tính nhanh', 'using factoring to solve equations and compute', 'p-roots a-path a-bill a-ball a-connect'),
+    S('m8-fa-cond', 'm8-fractions-alg', 'nhận biết phân thức đại số và điều kiện xác định', 'identifying algebraic fractions and domain', 'c-notfrac c-value p-error p-dom'),
+    S('m8-fa-equal', 'm8-fractions-alg', 'hai phân thức bằng nhau và tính chất cơ bản', 'equal algebraic fractions and cancellation', 'c-equal p-equal p-whatif p-connect'),
+    S('m8-fa-apply', 'm8-fractions-alg', 'tính giá trị và rút gọn phân thức đại số', 'evaluating and reducing algebraic fractions', 'p-value a-race a-reduce a-quiz'),
+    S('m8-fo-addsub', 'm8-fractions-alg-ops', 'quy đồng mẫu thức và cộng trừ phân thức', 'finding common denominators and adding/subtracting fractions', 'check-same-den check-mtc check-sign p-same-add p-mtc-choose p-diff-add'),
+    S('m8-fo-muldiv', 'm8-fractions-alg-ops', 'nhân, chia phân thức và xử lí dấu ngoặc', 'multiplying, dividing fractions and handling signs', 'check-mult check-fast p-mtc-sign p-bracket p-div-error p-classify-op'),
+    S('m8-fo-apply', 'm8-fractions-alg-ops', 'rút gọn biểu thức phân thức và bài toán chuyển động', 'simplifying fraction expressions and motion problems', 'p-fast a-boat a-mult-poly a-domain a-bracket-order a-value'),
+    S('m8-le-form', 'm8-linear-eq', 'nhận biết phương trình bậc nhất một ẩn và nghiệm', 'identifying linear equations and solutions', 'c-form c-sol p-form p-sol p-order'),
+    S('m8-le-solve', 'm8-linear-eq', 'chuyển vế, bỏ ngoặc và khử mẫu giải phương trình', 'transposing, expanding brackets and clearing denominators', 'c-transpose c-clear p-error p-whatif p-connect p-clear'),
+    S('m8-le-apply', 'm8-linear-eq', 'vận dụng phương trình bậc nhất vào thực tế', 'applying linear equations to real problems', 'a-rate a-rate-num a-taxi a-temp'),
+    S('m8-wp-setup', 'm8-word-problems', 'chọn ẩn, đặt điều kiện và lập bảng đại lượng', 'choosing unknowns, conditions and quantity tables', 'check-unknown check-table p-condition p-minutes'),
+    S('m8-wp-solve', 'm8-word-problems', 'lập và giải phương trình từ bài toán có lời văn', 'setting up and solving word-problem equations', 'p-equation p-interest p-solve p-answer-time'),
+    S('m8-wp-check', 'm8-word-problems', 'đối chiếu điều kiện nghiệm và trả lời bài toán', 'checking roots against conditions and answering', 'a-connect a-choose-short a-check-root a-salary'),
+    S('m8-fg-func', 'm8-functions-graphs', 'khái niệm hàm số, bảng giá trị và tính f(x)', 'function concept, value tables and computing f(x)', 'c-func c-value c-table p-func-table p-value'),
+    S('m8-fg-coords', 'm8-functions-graphs', 'mặt phẳng toạ độ, đọc toạ độ điểm và đồ thị', 'coordinate plane, reading points and graphs', 'c-coords p-read p-coords p-ongraph p-quarter'),
+    S('m8-fg-apply', 'm8-functions-graphs', 'nối phương trình với đồ thị và đọc biểu đồ thực tế', 'linking equations to graphs and real charts', 'p-connect p-whatif a-chart a-drive a-plant'),
+    S('m8-lf-form', 'm8-linear-function', 'nhận biết hàm số bậc nhất y = ax + b và hệ số a, b', 'identifying linear functions y = ax + b and a, b', 'check-linear-form which-linear coefficients value'),
+    S('m8-lf-graph', 'm8-linear-function', 'đồ thị đường thẳng và kiểm tra điểm thuộc đồ thị', 'straight-line graphs and testing points', 'table-error on-graph tilt-what-if solve-for-x bus-graph'),
+    S('m8-lf-apply', 'm8-linear-function', 'lập công thức hàm bậc nhất cho tình huống đời sống', 'modelling real situations with linear functions', 'taxi bus-distance shirts phone-bill'),
+    S('m8-sl-calc', 'm8-slope', 'đọc và tính hệ số góc a từ đồ thị hoặc hai điểm', 'reading and computing slope a from graphs or two points', 'check-rise-run graph-slope two-points table-slope formula-a'),
+    S('m8-sl-lines', 'm8-slope', 'nhận biết hai đường thẳng song song, cắt nhau và góc tạo với Ox', 'parallel vs intersecting lines and angle with x-axis', 'write-equation angle-sign predict-flatten pairs-classify parallel-m'),
+    S('m8-sl-apply', 'm8-slope', 'ý nghĩa thực tế của hệ số góc và tung độ gốc b', 'real-world meaning of slope and y-intercept', 'taxi ramp bus-down shift-b')
+  ];
+
+  KL.skillMap = { toan3: toan3, toan8: toan8, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);

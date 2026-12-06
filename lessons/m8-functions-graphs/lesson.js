@@ -380,6 +380,23 @@
 
           { id: 'p-connect', type: 'mcq', kind: 'connect', skills: ['reason', 'apply'],
             prompt: { vi: 'Bài phương trình bậc nhất: giải 45t = 135 được t = 3. Với hàm số S = 45t, điều đó cho con biết gì?', en: 'From the linear-equation lesson: solving 45t = 135 gives t = 3. For the function S = 45t, what does that tell you?' },
+            figure: {
+              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối nghiệm phương trình 45t = 135 với điểm trên đồ thị hàm số S = 45t">' +
+                '<rect x="14" y="18" width="164" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
+                '<text x="96" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bài trước: Phương trình</text>' +
+                '<text x="96" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Earlier: Linear equation</text>' +
+                '<text x="96" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">45t = 135  ⇒  t = 3</text>' +
+                '<text x="96" y="92" text-anchor="middle" font-size="11" fill="#334155" class="vi">Tìm ẩn t khi biết S = 135</text>' +
+                '<text x="96" y="92" text-anchor="middle" font-size="11" fill="#334155" class="en">Find t when S = 135</text>' +
+                '<path d="M182 66 H210" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="210,61 220,66 210,71" fill="#64748B"/>' +
+                '<rect x="224" y="18" width="162" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+                '<text x="305" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Đồ thị hàm số S = 45t</text>' +
+                '<text x="305" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Graph of S = 45t</text>' +
+                '<text x="305" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">(t ; S) = ( ? ; ? )</text>' +
+                '<text x="305" y="92" text-anchor="middle" font-size="11" fill="#047857" class="vi">Biến t trước, giá trị S sau</text>' +
+                '<text x="305" y="92" text-anchor="middle" font-size="11" fill="#047857" class="en">Input t first, output S second</text></svg>',
+              alt: { vi: 'Mỗi nghiệm của phương trình f(x) = a ứng với một điểm (x; a) nằm trên đồ thị hàm số.', en: 'Each solution of f(x) = a corresponds to a point (x; a) on the function’s graph.' }
+            },
             options: [
               { text: { vi: 'Điểm (3; 135) thuộc đồ thị của S = 45t', en: 'The point (3; 135) lies on the graph of S = 45t' }, correct: true, feedback: { vi: 'Nghiệm t = 3 nghĩa là với t = 3 thì S = 135, tức cặp (3; 135) là một điểm của đồ thị.', en: 'The solution t = 3 means S = 135 when t = 3, so the pair (3; 135) is a point of the graph.' } },
               { text: { vi: 'Điểm (135; 3) thuộc đồ thị của S = 45t', en: 'The point (135; 3) lies on the graph of S = 45t' }, feedback: { vi: 'Chỗ trước là biến số t, chỗ sau là giá trị S. Phải viết (3; 135); kiểm tra: 45 · 3 = 135, còn 45 · 135 ≠ 3.', en: 'The first place is the variable t, the second is the value S. It must be (3; 135); check 45 · 3 = 135, while 45 · 135 ≠ 3.' } },

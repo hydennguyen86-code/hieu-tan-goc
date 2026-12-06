@@ -478,6 +478,23 @@
 
           { id: 'p-layer', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Khối lập phương cạnh a + b cắt ngang thành hai lớp. Lớp dày a có thể tích bằng bao nhiêu?', en: 'The cube of side a + b is cut across into two layers. What is the volume of the layer that is a thick?' },
+            figure: {
+              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối hình vuông (a + b)² với một lớp của khối lập phương (a + b)³">' +
+                '<rect x="14" y="18" width="162" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
+                '<text x="95" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bài trước: Mặt đáy (a + b)²</text>' +
+                '<text x="95" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Earlier: Base (a + b)²</text>' +
+                '<text x="95" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">a² + 2ab + b²</text>' +
+                '<text x="95" y="94" text-anchor="middle" font-size="11" fill="#334155" class="vi">Diện tích mặt lớp</text>' +
+                '<text x="95" y="94" text-anchor="middle" font-size="11" fill="#334155" class="en">Area of the layer face</text>' +
+                '<path d="M180 66 H208" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="208,61 218,66 208,71" fill="#64748B"/>' +
+                '<rect x="222" y="18" width="164" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+                '<text x="304" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Lớp dày a của (a + b)³</text>' +
+                '<text x="304" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Layer of thickness a</text>' +
+                '<text x="304" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">V = a · (a + b)²</text>' +
+                '<text x="304" y="94" text-anchor="middle" font-size="11" fill="#047857" class="vi">Nhân bề dày a với mặt đáy</text>' +
+                '<text x="304" y="94" text-anchor="middle" font-size="11" fill="#047857" class="en">Multiply thickness a by base</text></svg>',
+              alt: { vi: 'Mỗi lớp của khối lập phương có mặt đáy là hình vuông (a + b)² từ bài Hằng đẳng thức bậc hai.', en: 'Each cube layer has a base equal to the square (a + b)² from the quadratic identities lesson.' }
+            },
             options: [
               { text: { vi: 'a(a² + 2ab + b²)', en: 'a(a² + 2ab + b²)' }, correct: true, feedback: { vi: 'Đúng rồi đó. Mặt lớp là hình vuông (a + b)² = a² + 2ab + b² của bài trước, nhân với bề dày a.', en: 'Right. The top is the square (a + b)² = a² + 2ab + b² from the last lesson, times the thickness a.' } },
               { text: { vi: 'a(a² + b²)', en: 'a(a² + b²)' }, feedback: { vi: 'Đây là lỗi (a + b)² = a² + b² của bài trước. Mặt lớp còn hai mảnh ab nữa.', en: 'This is the old mistake (a + b)² = a² + b². The top also has two ab pieces.' } },

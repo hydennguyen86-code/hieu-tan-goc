@@ -483,6 +483,23 @@
 
           { id: 'p-connect', type: 'mcq', kind: 'connect', skills: ['apply'],
             prompt: q('Nhờ (x + 2)(x − 2) = x² − 4 đã học, tử của (x² − 4)/(x + 2) có nhân tử chung với mẫu là gì?', 'Using (x + 2)(x − 2) = x² − 4, which factor of the top of (x² − 4)/(x + 2) is shared with the bottom?'),
+            figure: {
+              svg: '<svg viewBox="0 0 400 132" role="img" aria-label="Sơ đồ nối phân tích nhân tử với rút gọn phân thức">' +
+                '<rect x="14" y="18" width="166" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="vi">Bài trước: Phân tích nhân tử</text>' +
+                '<text x="97" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" class="en">Earlier: Factoring</text>' +
+                '<text x="97" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">x² − 4 = (x + 2)(x − 2)</text>' +
+                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="vi">Tách tử thành tích</text>' +
+                '<text x="97" y="92" text-anchor="middle" font-size="11" fill="#334155" class="en">Write top as a product</text>' +
+                '<path d="M184 66 H212" stroke="#64748B" stroke-width="2" fill="none"/><polygon points="212,61 222,66 212,71" fill="#64748B"/>' +
+                '<rect x="226" y="18" width="160" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="vi">Rút gọn phân thức</text>' +
+                '<text x="306" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" class="en">Reduce fraction</text>' +
+                '<text x="306" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">(x + 2)(x − 2)</text>' +
+                '<line x1="256" y1="71" x2="356" y2="71" stroke="#065F46" stroke-width="1.5"/>' +
+                '<text x="306" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">x + 2</text></svg>',
+              alt: q('Phân tích tử thành tích ở bài trước giúp lộ rõ nhân tử chung với mẫu để rút gọn.', 'Factoring the top reveals the common factor shared with the bottom.')
+            },
             options: [
               { text: q('x + 2', 'x + 2'), correct: true, feedback: q('Đúng: tử = (x + 2)(x − 2) nên cắt được x + 2, còn lại x − 2.', 'Right: the top is (x + 2)(x − 2), so x + 2 crosses and x − 2 remains.') },
               { text: q('x − 2', 'x − 2'), feedback: q('Mẫu x + 2 không có nhân tử x − 2, nên không cắt được.', 'The bottom x + 2 has no factor x − 2, so nothing crosses.') },
