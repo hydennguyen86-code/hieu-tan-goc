@@ -36,6 +36,14 @@
   var picEyeFix = pic(D.eyeSvg('myopia_fix'), 240);
   var picEar = pic(D.earSvg(3), 230);
 
+  var picSoundLink = pic(
+    box(12, 22, 114, 128, EAR, '#fef3c7') + lab(69, 64, 'Sóng âm', 'Sound wave', EAR, 18) + lab(69, 104, 'Vật lí 7', 'Physics 7', MUTED, 18) +
+    arrow(130, 86, 152, 86, EAR, 4) +
+    box(156, 22, 114, 128, SENS, '#e0f2fe') + lab(213, 64, 'Màng nhĩ', 'Eardrum', SENS, 18) + lab(213, 104, '→ Ốc tai', '→ Cochlea', INK, 18) +
+    arrow(274, 86, 296, 86, BRAIN, 4) +
+    box(300, 22, 88, 128, BRAIN, BRAIN_SOFT) + lab(344, 64, 'Não', 'Brain', BRAIN, 18) + lab(344, 104, 'nghe âm', 'hears', INK, 18) +
+    lab(200, 196, 'Âm quá to làm rung mạnh, hại màng nhĩ và ốc tai', 'Loud sound over-vibrates eardrum and cochlea', STIM, 18), 220);
+
   var picProtect = pic(
     box(16, 24, 174, 150, STIM, '#fee2e2') + lab(103, 76, 'Tránh chất gây nghiện', 'No addictive drugs', STIM, 18) + lab(103, 120, 'Nicotine, rượu, ma tuý', 'Nicotine, alcohol, drugs', MUTED, 18) +
     box(210, 24, 174, 150, EFFECT, '#dcfce7') + lab(297, 76, 'Bảo vệ mắt, tai', 'Protect eyes & ears', EFFECT, 18) + lab(297, 120, 'Đủ sáng, tránh ồn', 'Good light, low noise', MUTED, 18) +
@@ -162,7 +170,8 @@
             text: q('Âm làm rung màng nhĩ, xương tai, ốc tai rồi về não.', 'Sound vibrates eardrum, ossicles, cochlea, then brain.') }
         ],
         links: [
-          { lesson: 'b7-responses', note: q('Ở lớp 7 con học cảm ứng ở sinh vật. Ở người, hệ thần kinh và các giác quan giúp cảm ứng diễn ra rất nhanh và chính xác.', 'In grade 7 you studied responses in living things. In humans, the nervous system and senses make responses fast and accurate.') }
+          { lesson: 'b7-responses', note: q('Ở lớp 7 con học cảm ứng ở sinh vật. Ở người, hệ thần kinh và các giác quan giúp cảm ứng diễn ra rất nhanh và chính xác.', 'In grade 7 you studied responses in living things. In humans, the nervous system and senses make responses fast and accurate.') },
+          { lesson: 'p7-sound', note: q('Sóng âm (Vật lí 7) truyền vào tai làm rung màng nhĩ và kích thích tế bào thụ cảm trong ốc tai.', 'Sound waves (Physics 7) vibrate the eardrum and stimulate receptor cells in the cochlea.') }
         ]
       },
 
@@ -250,8 +259,9 @@
             ],
             explain: q('Mắt tiếp nhận kích thích → dây thị giác → não xử lí → dây vận động → cơ tay bóp phanh.', 'Eyes sense stimulus → optic nerve → brain → motor nerve → hand muscles brake.') },
 
-          { id: 'a-sound-link', type: 'mcq', kind: 'real-world',
-            prompt: q('Khi nghe nhạc quá to bằng tai nghe trong thời gian dài, bộ phận nào của tai dễ bị tổn thương dẫn tới nghe kém?', 'When listening to very loud music through earphones for long periods, which ear parts risk damage and hearing loss?'),
+          { id: 'a-sound-link', type: 'mcq', kind: 'connect',
+            figure: { svg: picSoundLink, alt: q('Sơ đồ nối Vật lí 7 và Sinh 8: sóng âm truyền vào làm rung màng nhĩ, truyền qua ốc tai lên não; âm quá to gây hại màng nhĩ và ốc tai.', 'Bridge diagram linking Physics 7 and Biology 8: sound waves vibrate the eardrum and cochlea to the brain; overly loud sound damages them.') },
+            prompt: q('Nhìn sơ đồ nối sóng âm (Vật lí 7) với tai người. Khi nghe nhạc quá to bằng tai nghe lâu dài, bộ phận nào dễ bị tổn thương dẫn tới nghe kém?', 'Look at the diagram linking sound waves (Physics 7) to the ear. When listening to very loud music through earphones for long periods, which parts risk damage?'),
             options: [
               { text: q('Màng nhĩ và cơ quan thụ cảm âm thanh trong ốc tai', 'The eardrum and sound receptors inside the cochlea'), correct: true, feedback: q('Đúng rồi. Sóng âm cường độ quá lớn làm rung quá mạnh màng nhĩ và hỏng tế bào thụ cảm trong ốc tai.', 'Right. Very loud sound waves over-vibrate the eardrum and damage receptors inside the cochlea.') },
               { text: q('Thể thuỷ tinh và màng lưới nằm ở phía sau cầu mắt', 'The crystalline lens and retina at the back of the eye'), feedback: q('Thể thuỷ tinh và màng lưới là bộ phận của mắt, không phải của tai.', 'The lens and retina belong to the eye, not the ear.') },

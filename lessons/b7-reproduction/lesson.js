@@ -645,7 +645,24 @@
             ],
             explain: q('Côn trùng thụ phấn giúp cây đậu quả, hạt. Vì vậy cần bảo vệ ong và hạn chế phun thuốc trừ sâu lúc cây ra hoa.', 'Pollinating insects help plants set fruit and seeds. That is why we protect bees and avoid spraying pesticide while plants flower.') },
 
-          { id: 'p-stages', type: 'order', kind: 'explain',
+          { id: 'p-stages', type: 'order', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
+                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#fce7f3" stroke="#be185d" stroke-width="2.5"/>' +
+                KL.svg.t(66, 66, 'Sinh sản', 'Reproduction', { size: 18, weight: 700, fill: '#be185d' }) +
+                KL.svg.t(66, 106, 'thụ phấn, tinh', 'pollinate', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(124, 83, 144, 83, '#be185d', 4) +
+                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(201, 66, 'Quả & hạt', 'Fruit & seed', { size: 18, weight: 700, fill: '#b45309' }) +
+                KL.svg.t(201, 106, 'chứa phôi', 'holds embryo', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(258, 83, 278, 83, '#15803d', 4) +
+                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(335, 66, 'Sinh trưởng', 'Growth', { size: 18, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(335, 106, 'vòng đời mới', 'new life cycle', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.t(200, 188, 'Sinh sản tạo hạt có phôi để mở ra vòng sinh trưởng mới', 'Reproduction makes seeds that begin a new growth cycle', { size: 18, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Sinh trưởng: sinh sản hữu tính qua thụ phấn, thụ tinh tạo quả và hạt chứa phôi, rồi nảy mầm bước vào vòng sinh trưởng mới.', 'Bridge diagram to Growth: sexual reproduction through pollination and fertilisation forms fruits and seeds that germinate into a new growth cycle.')
+            },
             prompt: q('Xếp các giai đoạn sinh sản hữu tính ở cây có hoa theo đúng thứ tự.', 'Put the stages of sexual reproduction in flowering plants in order.'),
             items: [
               { text: q('Tạo giao tử trong bao phấn và bầu nhuỵ', 'Gametes form in the anther and the ovary') },

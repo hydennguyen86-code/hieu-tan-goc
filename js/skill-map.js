@@ -155,6 +155,18 @@
       { id: 'proportion', name: { vi: 'Tỉ lệ thức và đại lượng tỉ lệ', en: 'Proportions' }, skills: ['prop-cross', 'pq-direct', 'pq-inverse'] },
       { id: 'polynomial', name: { vi: 'Biểu thức đại số và đa thức', en: 'Algebraic expressions and polynomials' }, skills: ['poly-value', 'poly-collect', 'pop-addsub'] }
     ],
+    sinhhoc7: [
+      { id: 'metabolism', name: { vi: 'Trao đổi chất và năng lượng', en: 'Metabolism and energy' }, skills: ['b7-mt-exchange', 'b7-mt-energy'] },
+      { id: 'photosynthesis', name: { vi: 'Quang hợp ở thực vật', en: 'Photosynthesis' }, skills: ['b7-ph-process', 'b7-ph-factors', 'b7-ph-adapt'] },
+      { id: 'respiration', name: { vi: 'Hô hấp tế bào', en: 'Cellular respiration' }, skills: ['b7-rs-process', 'b7-rs-link', 'b7-rs-store'] },
+      { id: 'water-nutrients', name: { vi: 'Nước và chất dinh dưỡng', en: 'Water and nutrients' }, skills: ['b7-wn-water', 'b7-wn-nutrients', 'b7-wn-apply'] },
+      { id: 'plant-transport', name: { vi: 'Trao đổi chất ở thực vật', en: 'Plant transport' }, skills: ['b7-pt-vessels', 'b7-pt-transpire', 'b7-pt-apply'] },
+      { id: 'animal-exchange', name: { vi: 'Trao đổi chất ở động vật', en: 'Animal exchange' }, skills: ['b7-ae-gas', 'b7-ae-nutrients', 'b7-ae-health'] },
+      { id: 'responses', name: { vi: 'Cảm ứng và tập tính', en: 'Responses and behaviour' }, skills: ['b7-rp-plants', 'b7-rp-light', 'b7-rp-behaviour'] },
+      { id: 'growth', name: { vi: 'Sinh trưởng và phát triển', en: 'Growth and development' }, skills: ['b7-gr-concept', 'b7-gr-meristem', 'b7-gr-factors'] },
+      { id: 'reproduction', name: { vi: 'Sinh sản ở sinh vật', en: 'Reproduction' }, skills: ['b7-re-asexual', 'b7-re-sexual', 'b7-re-apply'] },
+      { id: 'whole-body', name: { vi: 'Cơ thể là một thể thống nhất', en: 'The body as one whole' }, skills: ['b7-wb-coord', 'b7-wb-cell', 'b7-wb-health'] }
+    ],
     sinhhoc8: [
       { id: 'movement', name: { vi: 'Hệ vận động', en: 'Locomotor system' }, skills: ['b8-mv-structure', 'b8-mv-lever', 'b8-mv-health'] },
       { id: 'digestion', name: { vi: 'Dinh dưỡng và tiêu hoá', en: 'Nutrition and digestion' }, skills: ['b8-dg-organs', 'b8-dg-process', 'b8-dg-nutrition'] },
@@ -210,5 +222,37 @@
     S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3')
   ];
 
-  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc8: sinh8, tags: tags, clusters: clusters };
+  var sinh7 = [
+    S('b7-mt-exchange', 'b7-metabolism', 'nhận biết trao đổi chất giữa cơ thể và môi trường', 'recognising matter exchange with the environment', 'p-stop p-plant-in a-water-sport a-sort-role'),
+    S('b7-mt-energy', 'b7-metabolism', 'chuyển hoá năng lượng và mối liên hệ với quang hợp', 'energy conversion and link to photosynthesis', 'c-energy p-run-hungry p-error-pair p-connect-photo'),
+    S('b7-ph-process', 'b7-photosynthesis', 'nguyên liệu, sản phẩm và đường đi của nước trong quang hợp', 'inputs, outputs and water path in photosynthesis', 'c-wood p-sort p-soil-error p-water-path'),
+    S('b7-ph-factors', 'b7-photosynthesis', 'các yếu tố ảnh hưởng đến quang hợp và ứng dụng trồng trọt', 'factors affecting photosynthesis and farming', 'c-greenhouse p-lamp p-saturate a-shade a-density'),
+    S('b7-ph-adapt', 'b7-photosynthesis', 'cấu tạo lá, khí khổng và vai trò quang hợp trong tự nhiên', 'leaf structure, stomata and ecological role of photosynthesis', 'p-cactus p-stomata-count a-fishtank a-indoor'),
+    S('b7-rs-process', 'b7-respiration', 'nguyên liệu, sản phẩm và nơi diễn ra hô hấp tế bào', 'inputs, outputs and site of cellular respiration', 'c-products p-in-out p-where p-error p-order'),
+    S('b7-rs-link', 'b7-respiration', 'mối liên hệ quang hợp – hô hấp và nhu cầu năng lượng', 'photosynthesis–respiration link and energy demand', 'c-depend p-photo a-bedroom a-run'),
+    S('b7-rs-store', 'b7-respiration', 'yếu tố ảnh hưởng hô hấp và bảo quản nông sản', 'factors affecting respiration and storing produce', 'c-peanuts p-wet p-co2 a-soil a-store'),
+    S('b7-wn-water', 'b7-water-nutrients', 'vai trò của nước và cân bằng nước trong cơ thể', 'roles of water and body water balance', 'c-solvent p-sweat p-error p-bodywater'),
+    S('b7-wn-nutrients', 'b7-water-nutrients', 'nhóm chất dinh dưỡng và bữa ăn đủ chất', 'nutrient groups and balanced meals', 'p-plate p-lowfat a-group a-breakfast'),
+    S('b7-wn-apply', 'b7-water-nutrients', 'nước trong quang hợp, chất khoáng ở cây và thói quen uống nước', 'water in photosynthesis, plant minerals and drinking habits', 'p-connect p-hydro a-thirst'),
+    S('b7-pt-vessels', 'b7-plant-transport', 'đường đi của nước, mạch gỗ và mạch rây ở thực vật', 'water pathway, xylem and phloem in plants', 'c-tuber p-path p-vessels p-error'),
+    S('b7-pt-transpire', 'b7-plant-transport', 'thoát hơi nước qua khí khổng và điều kiện môi trường', 'transpiration through stomata and weather effects', 'c-noon p-night p-waste p-weather a-shade'),
+    S('b7-pt-apply', 'b7-plant-transport', 'nối vận chuyển với quang hợp và chăm sóc cây trồng', 'linking transport to photosynthesis and plant care', 'p-photo a-transplant a-fertiliser a-greens'),
+    S('b7-ae-gas', 'b7-animal-exchange', 'đường đi của khí oxygen ở người và động vật', 'oxygen pathway in humans and animals', 'c-o2 p-o2-order p-fish a-coal'),
+    S('b7-ae-nutrients', 'b7-animal-exchange', 'hấp thụ chất dinh dưỡng, vận chuyển và thải chất qua máu', 'nutrient absorption, transport and waste removal', 'c-faeces p-flow p-whatif p-multi a-plasma'),
+    S('b7-ae-health', 'b7-animal-exchange', 'cân bằng nước, vệ sinh ăn uống và nối với hô hấp tế bào', 'hydration, food hygiene and cellular respiration link', 'p-water a-sweat a-hygiene a-connect'),
+    S('b7-rp-plants', 'b7-responses', 'tính hướng động ở thực vật và phân biệt cảm ứng ở cây', 'plant tropisms and plant sensitivity', 'c-roots-left p-tropism p-no-nerves p-turn-pot p-opposite'),
+    S('b7-rp-light', 'b7-responses', 'thí nghiệm hướng sáng, nối với quang hợp và ứng dụng', 'phototropism experiments, photosynthesis link and applications', 'p-light-test p-shade a-trellis a-light-trap'),
+    S('b7-rp-behaviour', 'b7-responses', 'phân biệt tập tính bẩm sinh, học được và rèn thói quen', 'innate vs learned behaviour and building habits', 'c-buffalo p-behaviour a-scarecrow a-habit'),
+    S('b7-gr-concept', 'b7-growth', 'phân biệt sinh trưởng, phát triển và vòng đời sinh vật', 'distinguishing growth, development and life cycles', 'c-develop p-grow-or-develop p-frog-order p-rate'),
+    S('b7-gr-meristem', 'b7-growth', 'mô phân sinh ở thực vật và ứng dụng tỉa cành, trồng rừng', 'plant meristems and pruning or forestry applications', 'c-root-tip p-even-growth p-cut-tip a-forest a-garlic'),
+    S('b7-gr-factors', 'b7-growth', 'yếu tố ảnh hưởng sinh trưởng và phòng trừ muỗi', 'growth factors and breaking the mosquito life cycle', 'c-mosquito p-flood p-tilapia a-still-water a-sunbath'),
+    S('b7-re-asexual', 'b7-reproduction', 'sinh sản vô tính ở thực vật, động vật và nhân giống', 'asexual reproduction in plants, animals and propagation', 'c-rose p-sort p-cutting-colour p-animal-asexual a-orchid'),
+    S('b7-re-sexual', 'b7-reproduction', 'thụ phấn, thụ tinh, tạo quả hạt và thụ tinh ngoài/trong', 'pollination, fertilisation, fruit/seed formation and fertilisation types', 'c-seeds p-no-bees p-stages p-fruit-from p-fertilisation-type'),
+    S('b7-re-apply', 'b7-reproduction', 'ứng dụng sinh sản trong trồng trọt và chăn nuôi', 'applying reproduction in farming and breeding', 'p-corn a-graft a-dragon a-carp a-seedless'),
+    S('b7-wb-coord', 'b7-whole-body', 'sự phối hợp giữa các cơ quan khi cơ thể hoạt động', 'organ coordination during physical activity', 'c-messenger p-chain p-organ-role a-brain'),
+    S('b7-wb-cell', 'b7-whole-body', 'mối quan hệ giữa tế bào và toàn bộ cơ thể', 'relationship between cells and the whole organism', 'p-fish p-cell-out p-whole'),
+    S('b7-wb-health', 'b7-whole-body', 'giữ cân bằng cơ thể khi vận động và khi ốm', 'keeping body balance during exercise and illness', 'p-sweat a-water a-fever')
+  ];
+
+  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc7: sinh7, sinhhoc8: sinh8, tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -270,6 +270,23 @@
               'Metabolism supplies the matter for energy conversion, so they are always linked.') },
 
           { id: 'p-connect-photo', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
+                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(66, 66, 'Ánh sáng', 'Sunlight', { size: 18, weight: 700, fill: '#b45309' }) +
+                KL.svg.t(66, 106, 'Quang năng', 'Light energy', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(124, 83, 144, 83, '#d97706', 4) +
+                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(201, 66, 'Lá xanh', 'Green leaf', { size: 18, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(201, 106, 'Quang hợp', 'Photosynth.', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(258, 83, 278, 83, '#15803d', 4) +
+                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(335, 66, 'Chất hữu cơ', 'Organic food', { size: 18, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(335, 106, 'Hoá năng', 'Chemical E', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.t(200, 188, 'Quang hợp chuyển năng lượng ánh sáng thành hoá năng', 'Photosynthesis stores light energy as chemical energy', { size: 18, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp: ánh sáng (quang năng) qua lá xanh quang hợp chuyển thành hoá năng trong chất hữu cơ.', 'Bridge diagram to Photosynthesis: sunlight (light energy) becomes chemical energy in organic matter inside green leaves.')
+            },
             prompt: q('Trong quang hợp ở lá cây, dạng năng lượng nào được chuyển thành hoá năng?',
               'In plant photosynthesis, which form of energy is turned into chemical energy?'),
             options: [

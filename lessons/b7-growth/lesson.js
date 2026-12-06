@@ -711,7 +711,24 @@
             ],
             explain: q('Phòng muỗi hiệu quả nhất là cắt đứt giai đoạn sống trong nước của chúng.', 'The best way to fight mosquitoes is to cut off the stages that live in water.') },
 
-          { id: 'a-forest', type: 'mcq', kind: 'explain',
+          { id: 'a-forest', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
+                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(66, 66, 'Ánh sáng', 'Sunlight', { size: 18, weight: 700, fill: '#b45309' }) +
+                KL.svg.t(66, 106, 'mọc dày → cao', 'dense → tall', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(124, 83, 144, 83, '#15803d', 4) +
+                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(201, 66, 'Quang hợp', 'Photosynth.', { size: 18, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(201, 106, 'tạo chất gỗ', 'builds wood', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(258, 83, 278, 83, '#0369a1', 4) +
+                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(335, 66, 'Sinh trưởng', 'Growth', { size: 18, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(335, 106, 'tỉa thưa → to', 'thin → wide', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.t(200, 188, 'Ánh sáng và quang hợp quyết định tốc độ sinh trưởng thân cây', 'Light and photosynthesis drive how tall and thick trees grow', { size: 18, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp và Sinh trưởng: trồng dày khiến cây vươn cao đón nắng; khi tỉa thưa, tán nhận nhiều nắng để quang hợp mạnh làm thân to ra.', 'Bridge diagram linking Photosynthesis and Growth: crowding makes trees stretch tall for light; thinning lets canopies photosynthesise more so trunks widen.')
+            },
             prompt: q('Người trồng rừng để cây non mọc dày, khi cây đủ cao mới tỉa bớt. Vì sao?', 'Foresters plant young trees close together and thin them out once they are tall enough. Why?'),
             options: [
               { text: q('Mọc dày thì cây vươn cao, tỉa thưa để thân to ra', 'Crowded trees grow tall; thinning lets trunks widen'), correct: true,

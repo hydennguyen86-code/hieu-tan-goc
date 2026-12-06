@@ -429,6 +429,23 @@
       practice: {
         questions: [
           { id: 'p-chain', type: 'order', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
+                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>' +
+                KL.svg.t(66, 66, 'Tế bào cơ', 'Muscle cells', { size: 18, weight: 700, fill: '#c2410c' }) +
+                KL.svg.t(66, 106, 'hô hấp mạnh', 'high demand', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(124, 83, 144, 83, '#dc2626', 4) +
+                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
+                KL.svg.t(201, 66, 'Phổi & tim', 'Lungs & heart', { size: 18, weight: 700, fill: '#dc2626' }) +
+                KL.svg.t(201, 106, 'tăng tốc độ', 'speed up', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(258, 83, 278, 83, '#2563eb', 4) +
+                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#e0f2fe" stroke="#2563eb" stroke-width="2.5"/>' +
+                KL.svg.t(335, 66, 'Da & thận', 'Skin & kidney', { size: 18, weight: 700, fill: '#2563eb' }) +
+                KL.svg.t(335, 106, 'giữ cân bằng', 'keep balance', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.t(200, 188, 'Các cơ quan phối hợp nối tiếp thành một thể thống nhất', 'Organs coordinate in sequence as one working whole', { size: 18, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối Hô hấp tế bào, Trao đổi chất và Cảm ứng: tế bào cơ cần năng lượng kéo theo phổi, tim tăng tốc và da, thận phối hợp giữ cân bằng.', 'Bridge diagram linking respiration, exchange and responses: working muscle cells trigger lungs and heart to speed up while skin and kidneys keep balance.')
+            },
             prompt: q('Xếp năm thẻ theo thứ tự nguyên nhân → kết quả khi con chạy.', 'Put the five cards in cause → effect order for what happens while you run.'),
             items: M.STEPS.map(function (s) { return { text: s.text }; }),
             wrongFeedback: q('Hãy hỏi: cái gì gây ra cái gì? Cơ phải làm việc thì tế bào mới cần thêm oxygen; máu đổi rồi phổi, tim mới đáp lại; mất nước qua mồ hôi rồi thận mới giữ nước.',

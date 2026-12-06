@@ -552,6 +552,23 @@
             explain: q('Máu là đội vận chuyển; trong máu, hồng cầu lo O₂. Lớp 7 chỉ cần nói “máu chở”.', 'Blood is the delivery team, and inside it the red cells handle O₂. Grade 7 only needs the words "the blood carries".') },
 
           { id: 'a-connect', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
+                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(66, 66, 'Phổi & ruột', 'Lungs & gut', { size: 18, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(66, 106, 'lấy O₂, thức ăn', 'take O₂, food', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(124, 83, 144, 83, '#dc2626', 4) +
+                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
+                KL.svg.t(201, 66, 'Hệ tuần hoàn', 'Blood stream', { size: 18, weight: 700, fill: '#dc2626' }) +
+                KL.svg.t(201, 106, 'chở tới/đi', 'delivers', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(258, 83, 278, 83, '#c2410c', 4) +
+                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>' +
+                KL.svg.t(335, 66, 'Tế bào', 'Body cells', { size: 18, weight: 700, fill: '#c2410c' }) +
+                KL.svg.t(335, 106, 'Hô hấp TB', 'Respiration', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.t(200, 188, 'Trao đổi chất đưa nguyên liệu đến tế bào và thải chất thừa', 'Exchange brings supplies to cells and carries waste away', { size: 18, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Hô hấp tế bào: phổi và ruột lấy O2, chất dinh dưỡng; máu chở tới tế bào hô hấp rồi đưa chất thải ra ngoài.', 'Bridge diagram to Cellular respiration: lungs and gut take in O2 and food; blood delivers them to cells for respiration and removes waste.')
+            },
             prompt: q('Bài Hô hấp tế bào nói tế bào dùng O₂ phân giải chất hữu cơ để lấy năng lượng, rồi thải CO₂ và nước. Bài này thêm điều gì?',
               'The Cell Respiration lesson says a cell uses O₂ to break down food for energy, then gives off CO₂ and water. What does this lesson add?'),
             options: [

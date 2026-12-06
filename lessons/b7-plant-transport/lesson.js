@@ -646,6 +646,23 @@
             explain: q('Ánh sáng mở khí khổng. Không khí càng khô, gió càng mạnh thì thoát hơi nước càng mạnh.', 'Light opens the stomata. The drier the air and the stronger the wind, the more vapour leaves.') },
 
           { id: 'p-photo', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
+                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(66, 66, 'Đất khô', 'Dry soil', { size: 18, weight: 700, fill: '#b45309' }) +
+                KL.svg.t(66, 106, 'thiếu nước', 'low water', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(124, 83, 144, 83, '#b45309', 4) +
+                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
+                KL.svg.t(201, 66, 'Khí khổng', 'Stomata', { size: 18, weight: 700, fill: '#dc2626' }) +
+                KL.svg.t(201, 106, 'đóng chặt', 'shut tight', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(258, 83, 278, 83, '#dc2626', 4) +
+                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(335, 66, 'Quang hợp', 'Photosynth.', { size: 18, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(335, 106, 'thiếu CO₂', 'lacks CO₂', { size: 18, weight: 700, fill: '#dc2626' }) +
+                KL.svg.t(200, 188, 'Khí khổng đóng giữ nước nhưng chặn CO₂ vào lá quang hợp', 'Shut stomata save water yet block CO₂ for photosynthesis', { size: 18, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp: đất khô làm khí khổng đóng chặt để giữ nước, nhưng chặn CO2 vào lá nên quang hợp giảm mạnh.', 'Bridge diagram to Photosynthesis: dry soil closes stomata to save water, blocking CO2 entry so photosynthesis drops.')
+            },
             prompt: q('Ở bài Quang hợp, lá cần nước và CO₂ để tạo glucose. Nếu đất khô làm khí khổng đóng cả ngày, quang hợp sẽ thế nào?',
               'In the Photosynthesis lesson, a leaf needs water and CO₂ to make glucose. If dry soil keeps the stomata shut all day, what happens to photosynthesis?'),
             options: [

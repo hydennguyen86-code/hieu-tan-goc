@@ -25,9 +25,9 @@
   var FOLLOW_DAYS = 3, MANY_DUE = 5, MIN_PER_Q = 1.5, MIN_PER_CARD = 0.5;
   var COURSE = 'toan7';   // the first pilot; COURSES lists every course the card works for
   var COURSES = { 3: 'toan3', 7: 'toan7' };
-  var SCIENCE = { hoahoc7: 'chemistry', vatly7: 'physics', sinhhoc8: 'biology' };
-  var SCIENCE_GRADE = { hoahoc7: 7, vatly7: 7, sinhhoc8: 8 };
-  var LABEL = { hoahoc7: { vi: 'Hóa học 7', en: 'Grade 7 chemistry' }, vatly7: { vi: 'Vật lý 7', en: 'Grade 7 physics' }, sinhhoc8: { vi: 'Sinh học 8', en: 'Grade 8 biology' }, toan3: { vi: 'Toán 3', en: 'Toán 3' }, toan7: { vi: 'Toán 7', en: 'Toán 7' } };
+  var SCIENCE = { hoahoc7: 'chemistry', vatly7: 'physics', sinhhoc7: 'biology', sinhhoc8: 'biology' };
+  var SCIENCE_GRADE = { hoahoc7: 7, vatly7: 7, sinhhoc7: 7, sinhhoc8: 8 };
+  var LABEL = { hoahoc7: { vi: 'Hóa học 7', en: 'Grade 7 chemistry' }, vatly7: { vi: 'Vật lý 7', en: 'Grade 7 physics' }, sinhhoc7: { vi: 'Sinh học 7', en: 'Grade 7 biology' }, sinhhoc8: { vi: 'Sinh học 8', en: 'Grade 8 biology' }, toan3: { vi: 'Toán 3', en: 'Toán 3' }, toan7: { vi: 'Toán 7', en: 'Toán 7' } };
   var SESSION = 3, MIX = 4, EVIDENCE_CAP = 20, WHERE_PER_CLUSTER = 2;
 
   /* Skills of Toán 7 that really exist in the lessons: each lists the question ids (checks, practice, apply) that test it.
@@ -88,7 +88,7 @@
     S('alt-circum', 'm7-triangle-perpendicular-altitudes', 'điểm cách đều ba đỉnh (giao ba đường trung trực)', 'the point equally far from the three vertices (where the perpendicular bisectors meet)', 'q-obis q-well q-connect'),
   ];
   SKILLS.forEach(function (s) { s.course = 'toan7'; });
-  ['toan3', 'hoahoc7', 'vatly7', 'sinhhoc8'].forEach(function (course) {
+  ['toan3', 'hoahoc7', 'vatly7', 'sinhhoc7', 'sinhhoc8'].forEach(function (course) {
     ((KL.skillMap && KL.skillMap[course]) || []).forEach(function (s) { s.course = course; SKILLS.push(s); });
   });
   var BY_Q = {}, BY_ID = {};

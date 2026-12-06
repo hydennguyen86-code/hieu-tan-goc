@@ -470,6 +470,23 @@
             explain: q('Ăn quá ít chất béo làm mất năng lượng dự trữ, giảm giữ nhiệt và hạn chế hấp thụ một số vitamin.', 'Very little fat costs stored energy, warmth and the uptake of some vitamins.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
+                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(66, 66, 'Nước (H₂O)', 'Water (H₂O)', { size: 18, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(66, 106, 'từ rễ lên lá', 'root to leaf', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(124, 83, 144, 83, '#0369a1', 4) +
+                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(201, 66, 'Quang hợp', 'Photosynth.', { size: 18, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(201, 106, '+ CO₂, nắng', '+ CO₂, light', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(258, 83, 278, 83, '#15803d', 4) +
+                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(335, 66, 'Chất hữu cơ', 'Organic food', { size: 18, weight: 700, fill: '#b45309' }) +
+                KL.svg.t(335, 106, '+ khí O₂', '+ oxygen O₂', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.t(200, 188, 'Nước vừa vận chuyển chất vừa là nguyên liệu quang hợp', 'Water both transports nutrients and feeds photosynthesis', { size: 18, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp: nước từ rễ lên lá kết hợp với CO2 và ánh sáng làm nguyên liệu tạo chất hữu cơ và oxygen.', 'Bridge diagram to Photosynthesis: water moves from roots to leaves as a raw material with CO2 and light to make organic matter and oxygen.')
+            },
             prompt: q('Bài Quang hợp: lá dùng nước và carbon dioxide để tạo chất hữu cơ. Ở đó nước đóng vai trò nào?',
               'In the photosynthesis lesson a leaf uses water and carbon dioxide to make organic matter. Which job does water do there?'),
             options: [
