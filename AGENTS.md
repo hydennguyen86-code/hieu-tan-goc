@@ -51,7 +51,12 @@ onCircle(cx, cy, r, 150)             // điểm trên đường tròn: kim đồ
 1. **Chữ tiếng Anh đè lên hình.** Khi `vi ≠ en`, `T()` vẽ dòng tiếng Anh ngay dưới dòng tiếng Việt, thấp hơn khoảng một cỡ chữ. Phải chừa chỗ cho dòng này. Số và công thức nên viết giống nhau ở hai ngôn ngữ để chỉ ra một dòng.
 2. **Số trong hình không khớp chữ.** Ví dụ chữ ghi "3 túi, mỗi túi 4" mà hình vẽ 11 viên. Hãy viết test đếm, giống `tests/m3-mul-div.test.js` ("pictures draw exactly…").
 3. **Bước 3 quá 14 khối.** Đưa câu giải thích vào `caption` của hình, hoặc gộp hai hình. Không được bỏ ý.
-4. **Chữ trong hình quá nhỏ.** Trên điện thoại (390px) khung 400 chỉ còn khoảng 340px, tức chữ nhỏ đi khoảng 0,85 lần. Lớp 3–5: chữ tiếng Việt trong khung 400 cỡ **≥ 22** (ra khoảng 18px), tuyệt đối không dưới 18; lớp 6–9 từ 16 trở lên. Widget vẽ khung rộng (640) thì chữ trong SVG phải to tương ứng (≥ 28) hoặc thu khung lại; câu hướng dẫn trong widget đưa ra HTML (`wk-msg`, `wk-value`, `wk-label`), không vẽ trong SVG. `tests/e2e/grade4.js` đo trên khổ điện thoại: mọi chữ tiếng Việt trong hình của bài phải cao ≥ 14px.
+4. **Chữ trong hình quá nhỏ.** Trên điện thoại (390px) khung 400 chỉ còn khoảng 320–340px, tức chữ nhỏ đi khoảng 0,8 lần; widget khung 640 còn khoảng 0,5 lần. Mốc cuối cùng là chữ tiếng Việt trong hình phải cao **≥ 14px** trên điện thoại. Vì vậy:
+   - Lớp 3–5: chữ trong khung 400 cỡ **≥ 22** (ra khoảng 18px), tuyệt đối không dưới 18.
+   - Lớp 6–9: chữ trong khung 400 cỡ **≥ 18** (ra khoảng 14–15px). Cỡ 16 cũ chỉ ra khoảng 13px, không đạt.
+   - Widget vẽ khung rộng (640): chữ trong SVG **≥ 30** ở mọi lớp, hoặc thu khung lại. Câu hướng dẫn trong widget đưa ra HTML (`wk-msg`, `wk-value`, `wk-label`), không vẽ trong SVG.
+   - Đo đúng: cỡ chữ thật = `getComputedStyle(text).fontSize` × (chiều rộng hiển thị của SVG ÷ chiều rộng `viewBox`). Đừng đo bằng chiều cao `getBoundingClientRect()` của `<text>`: viền trắng (`stroke`) làm nó cao hơn thật. `tests/e2e/grade4.js` hiện còn đo kiểu cũ.
+   - Các bài viết trước 05/12/2026 theo mốc cũ (lớp 6–9 cỡ 16, widget 28) chưa được nâng; xem báo cáo rà của Qoder ngày 05/12/2026.
 5. **Hình vẽ theo cảm tính.** Góc, tia sáng, kim đồng hồ phải tính bằng lượng giác (`onCircle`), không ước chừng.
 6. **Đổi nội dung đã kiểm định.** Không đổi id câu hỏi, đáp án đúng, đáp số, dung sai, widget, PhET, hay video đã có `verified`.
 
