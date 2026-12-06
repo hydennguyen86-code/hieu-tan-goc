@@ -114,8 +114,9 @@
     F(92, 62, '(−b)¹ = ', INK, 26) + F(172, 62, '−b', RED, 28, 'start') +
     F(92, 116, '(−b)² = ', INK, 26) + F(172, 116, '+b²', GREEN, 28, 'start') +
     F(92, 170, '(−b)³ = ', INK, 26) + F(172, 170, '−b³', RED, 28, 'start') +
-    T(310, 72, 'mũ lẻ: dấu −', 'odd power: minus', { size: 19, weight: 800, fill: RED }) +
-    T(310, 150, 'mũ chẵn: dấu +', 'even power: plus', { size: 19, weight: 800, fill: GREEN }), 220);
+    T(310, 61, 'mũ lẻ: dấu −', 'odd power: minus', { size: 19, weight: 800, fill: RED }) +
+    T(310, 115, 'mũ chẵn: dấu +', 'even power: plus', { size: 19, weight: 800, fill: GREEN }) +
+    T(310, 169, 'mũ lẻ: dấu −', 'odd power: minus', { size: 19, weight: 800, fill: RED }), 220);
   var picMinusNum = (function () {
     var sc = scene([{ k: 'a3', x: 0, y: 0, z: 0, w: 2, d: 2, h: 2, grid: true }], { x: 26, y: 40, w: 120, h: 120 });
     return card(sc.svg + F(86, 192, '2³ = 8', BLUE, 22) +
@@ -256,16 +257,16 @@
 
   KL.registerLesson({
     id: 'm8-cubes',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: { vi: 'Cắt khối lập phương thành 8 khối để thấy vì sao (a + b)³ không bằng a³ + b³, cùng tổng, hiệu hai lập phương và cách nhẩm 11³.', en: 'Why (a + b)³ is not a³ + b³: cut a cube into 8 blocks. Plus the sum and difference of two cubes, and working out 11³ in your head.' },
 
     terms: [
       { vi: 'lập phương', en: 'cube', note: { vi: 'a³ = a · a · a, là thể tích khối lập phương cạnh a', en: 'a³ = a · a · a, the volume of a cube with edge a' } },
       { vi: 'lập phương của một tổng', en: 'cube of a sum', note: { vi: '(a + b)³ = a³ + 3a²b + 3ab² + b³', en: '(a + b)³ = a³ + 3a²b + 3ab² + b³' } },
-      { vi: 'lập phương của một hiệu', en: 'cube of a difference', note: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³', en: '(a - b)³ = a³ - 3a²b + 3ab² - b³' } },
-      { vi: 'tổng hai lập phương', en: 'sum of two cubes', note: { vi: 'a³ + b³ = (a + b)(a² − ab + b²)', en: 'a³ + b³ = (a + b)(a² - ab + b²)' } },
-      { vi: 'hiệu hai lập phương', en: 'difference of two cubes', note: { vi: 'a³ − b³ = (a − b)(a² + ab + b²)', en: 'a³ - b³ = (a - b)(a² + ab + b²)' } },
+      { vi: 'lập phương của một hiệu', en: 'cube of a difference', note: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³', en: '(a − b)³ = a³ − 3a²b + 3ab² − b³' } },
+      { vi: 'tổng hai lập phương', en: 'sum of two cubes', note: { vi: 'a³ + b³ = (a + b)(a² − ab + b²)', en: 'a³ + b³ = (a + b)(a² − ab + b²)' } },
+      { vi: 'hiệu hai lập phương', en: 'difference of two cubes', note: { vi: 'a³ − b³ = (a − b)(a² + ab + b²)', en: 'a³ − b³ = (a − b)(a² + ab + b²)' } },
       { vi: 'hằng đẳng thức', en: 'identity', note: { vi: 'đẳng thức mà hai vế luôn bằng nhau với mọi giá trị của biến', en: 'an equation whose two sides are equal for every value of the variables' } },
       { vi: 'khai triển', en: 'expand', note: { vi: 'viết một tích hay một luỹ thừa thành tổng các hạng tử', en: 'write a product or a power as a sum of terms' } },
       { vi: 'thể tích', en: 'volume' }
@@ -350,10 +351,10 @@
           { type: 'check', question: { id: 'c-minus', type: 'mcq',
             prompt: { vi: 'Khai triển (x − 2)³ được biểu thức nào?', en: 'What do you get when you expand (x − 2)³?' },
             options: [
-              { text: { vi: 'x³ − 6x² + 12x − 8', en: 'x³ - 6x² + 12x - 8' }, correct: true, feedback: { vi: 'Chính xác. Với a = x, b = 2 ta có 3a²b = 6x², 3ab² = 12x, b³ = 8, dấu đổi lần lượt.', en: 'Right. With a = x, b = 2: 3a²b = 6x², 3ab² = 12x, b³ = 8, and the signs take turns.' } },
-              { text: { vi: 'x³ − 8', en: 'x³ - 8' }, feedback: { vi: 'Con mắc lỗi (a − b)³ = a³ − b³ rồi. Còn thiếu hai hạng tử giữa −6x² và +12x.', en: 'This is the mistake (a − b)³ = a³ − b³. You forgot the middle terms −6x² and +12x.' } },
-              { text: { vi: 'x³ − 6x² − 12x − 8', en: 'x³ - 6x² - 12x - 8' }, feedback: { vi: 'Không phải dấu nào cũng là trừ. Vì (−2)² = +4 nên hạng tử 3ab² = 12x mang dấu cộng.', en: 'Not every sign is minus. (−2)² = +4, so the term 3ab² = 12x has a plus sign.' } },
-              { text: { vi: 'x³ − 3x² + 3x − 8', en: 'x³ - 3x² + 3x - 8' }, feedback: { vi: 'Con dùng nhầm hệ số của (x − 1)³ rồi. Ở đây b = 2 nên 3a²b = 3 · x² · 2 = 6x² và 3ab² = 3 · x · 4 = 12x.', en: 'You copied the coefficients of (x − 1)³. Here b = 2, so 3a²b = 3 · x² · 2 = 6x² and 3ab² = 3 · x · 4 = 12x.' } }
+              { text: { vi: 'x³ − 6x² + 12x − 8', en: 'x³ − 6x² + 12x − 8' }, correct: true, feedback: { vi: 'Chính xác. Với a = x, b = 2 ta có 3a²b = 6x², 3ab² = 12x, b³ = 8, dấu đổi lần lượt.', en: 'Right. With a = x, b = 2: 3a²b = 6x², 3ab² = 12x, b³ = 8, and the signs take turns.' } },
+              { text: { vi: 'x³ − 8', en: 'x³ − 8' }, feedback: { vi: 'Con mắc lỗi (a − b)³ = a³ − b³ rồi. Còn thiếu hai hạng tử giữa −6x² và +12x.', en: 'This is the mistake (a − b)³ = a³ − b³. You forgot the middle terms −6x² and +12x.' } },
+              { text: { vi: 'x³ − 6x² − 12x − 8', en: 'x³ − 6x² − 12x − 8' }, feedback: { vi: 'Không phải dấu nào cũng là trừ. Vì (−2)² = +4 nên hạng tử 3ab² = 12x mang dấu cộng.', en: 'Not every sign is minus. (−2)² = +4, so the term 3ab² = 12x has a plus sign.' } },
+              { text: { vi: 'x³ − 3x² + 3x − 8', en: 'x³ − 3x² + 3x − 8' }, feedback: { vi: 'Con dùng nhầm hệ số của (x − 1)³ rồi. Ở đây b = 2 nên 3a²b = 3 · x² · 2 = 6x² và 3ab² = 3 · x · 4 = 12x.', en: 'You copied the coefficients of (x − 1)³. Here b = 2, so 3a²b = 3 · x² · 2 = 6x² and 3ab² = 3 · x · 4 = 12x.' } }
             ],
             explain: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³, dấu đổi lần lượt cộng, trừ, cộng, trừ.', en: '(a − b)³ = a³ − 3a²b + 3ab² − b³: the signs go plus, minus, plus, minus.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**Ngộ nhận:** trong (a − b)³ mọi dấu đều là trừ. Thử a = 3, b = 1 thì 27 − 27 − 9 − 1 = −10, trong khi (3 − 1)³ = 8. Hạng tử 3ab² luôn mang dấu cộng.', en: '**Myth:** in (a − b)³ every sign is minus. Try a = 3, b = 1: 27 − 27 − 9 − 1 = −10, but (3 − 1)³ = 8. The term 3ab² always has a plus sign.' } },
@@ -381,9 +382,9 @@
           { type: 'check', question: { id: 'c-sum', type: 'mcq',
             prompt: { vi: 'Viết x³ + 8 thành tích, con được kết quả nào?', en: 'Which product is equal to x³ + 8?' },
             options: [
-              { text: { vi: '(x + 2)(x² − 2x + 4)', en: '(x + 2)(x² - 2x + 4)' }, correct: true, feedback: { vi: 'Chuẩn rồi. Vì 8 = 2³ nên a = x, b = 2 và a² − ab + b² = x² − 2x + 4.', en: 'Right. 8 = 2³, so a = x, b = 2 and a² − ab + b² = x² − 2x + 4.' } },
+              { text: { vi: '(x + 2)(x² − 2x + 4)', en: '(x + 2)(x² − 2x + 4)' }, correct: true, feedback: { vi: 'Chuẩn rồi. Vì 8 = 2³ nên a = x, b = 2 và a² − ab + b² = x² − 2x + 4.', en: 'Right. 8 = 2³, so a = x, b = 2 and a² − ab + b² = x² − 2x + 4.' } },
               { text: { vi: '(x + 2)(x² + 2x + 4)', en: '(x + 2)(x² + 2x + 4)' }, feedback: { vi: 'Ngoặc thứ hai sai dấu. Với tổng hai lập phương thì hạng tử ab mang dấu trừ.', en: 'The second bracket has the wrong sign. For a sum of two cubes the term ab has a minus sign.' } },
-              { text: { vi: '(x + 2)(x² − 4x + 4)', en: '(x + 2)(x² - 4x + 4)' }, feedback: { vi: 'x² − 4x + 4 là (x − 2)². Trong ngoặc phải là a² − ab + b², tức là chỉ trừ một lần ab = 2x.', en: 'x² − 4x + 4 is (x − 2)². The bracket must be a² − ab + b²: subtract ab = 2x only once.' } },
+              { text: { vi: '(x + 2)(x² − 4x + 4)', en: '(x + 2)(x² − 4x + 4)' }, feedback: { vi: 'x² − 4x + 4 là (x − 2)². Trong ngoặc phải là a² − ab + b², tức là chỉ trừ một lần ab = 2x.', en: 'x² − 4x + 4 is (x − 2)². The bracket must be a² − ab + b²: subtract ab = 2x only once.' } },
               { text: { vi: '(x + 2)³', en: '(x + 2)³' }, feedback: { vi: '(x + 2)³ còn có thêm 6x² + 12x nữa. Tổng hai lập phương không phải lập phương của một tổng.', en: '(x + 2)³ also has 6x² + 12x. A sum of two cubes is not the cube of a sum.' } }
             ],
             explain: { vi: 'a³ + b³ = (a + b)(a² − ab + b²). Với x³ + 8 thì a = x, b = 2.', en: 'a³ + b³ = (a + b)(a² − ab + b²). For x³ + 8, a = x and b = 2.' } } },
@@ -440,10 +441,10 @@
           { id: 'p-minus', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Khai triển (2x − 1)³ được biểu thức nào?', en: 'What do you get when you expand (2x − 1)³?' },
             options: [
-              { text: { vi: '8x³ − 12x² + 6x − 1', en: '8x³ - 12x² + 6x - 1' }, correct: true, feedback: { vi: 'Rất đúng. Với a = 2x, b = 1 ta có a³ = 8x³, 3a²b = 12x², 3ab² = 6x, b³ = 1 và dấu đổi lần lượt.', en: 'Right. a = 2x, b = 1: a³ = 8x³, 3a²b = 12x², 3ab² = 6x, b³ = 1, signs taking turns.' } },
-              { text: { vi: '2x³ − 6x² + 6x − 1', en: '2x³ - 6x² + 6x - 1' }, feedback: { vi: 'Lập phương của 2x là 2x · 2x · 2x = 8x³. Con nhớ lập phương cả hệ số 2 nhé.', en: 'The cube of 2x is 2x · 2x · 2x = 8x³. The coefficient 2 must be cubed too.' } },
-              { text: { vi: '8x³ − 12x² − 6x − 1', en: '8x³ - 12x² - 6x - 1' }, feedback: { vi: 'Vì (−1)² = +1 nên hạng tử 3ab² = 6x mang dấu cộng.', en: '(−1)² = +1, so the term 3ab² = 6x has a plus sign.' } },
-              { text: { vi: '8x³ − 1', en: '8x³ - 1' }, feedback: { vi: 'Con quên hai hạng tử giữa −12x² và +6x rồi.', en: 'You forgot the middle terms −12x² and +6x.' } }
+              { text: { vi: '8x³ − 12x² + 6x − 1', en: '8x³ − 12x² + 6x − 1' }, correct: true, feedback: { vi: 'Rất đúng. Với a = 2x, b = 1 ta có a³ = 8x³, 3a²b = 12x², 3ab² = 6x, b³ = 1 và dấu đổi lần lượt.', en: 'Right. a = 2x, b = 1: a³ = 8x³, 3a²b = 12x², 3ab² = 6x, b³ = 1, signs taking turns.' } },
+              { text: { vi: '2x³ − 6x² + 6x − 1', en: '2x³ − 6x² + 6x − 1' }, feedback: { vi: 'Lập phương của 2x là 2x · 2x · 2x = 8x³. Con nhớ lập phương cả hệ số 2 nhé.', en: 'The cube of 2x is 2x · 2x · 2x = 8x³. The coefficient 2 must be cubed too.' } },
+              { text: { vi: '8x³ − 12x² − 6x − 1', en: '8x³ − 12x² − 6x − 1' }, feedback: { vi: 'Vì (−1)² = +1 nên hạng tử 3ab² = 6x mang dấu cộng.', en: '(−1)² = +1, so the term 3ab² = 6x has a plus sign.' } },
+              { text: { vi: '8x³ − 1', en: '8x³ − 1' }, feedback: { vi: 'Con quên hai hạng tử giữa −12x² và +6x rồi.', en: 'You forgot the middle terms −12x² and +6x.' } }
             ],
             explain: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³. Khi a có hệ số thì lập phương cả hệ số: (2x)³ = 8x³.', en: '(a − b)³ = a³ − 3a²b + 3ab² − b³. When a has a coefficient, cube it too: (2x)³ = 8x³.' } },
 
@@ -451,27 +452,27 @@
             prompt: { vi: 'Xếp mỗi biểu thức vào ô có giá trị bằng nó.', en: 'Put each expression in the box it is equal to.' },
             buckets: [
               { id: 'plus', label: { vi: '(a + b)³', en: '(a + b)³' } },
-              { id: 'minus', label: { vi: '(a − b)³', en: '(a - b)³' } },
+              { id: 'minus', label: { vi: '(a − b)³', en: '(a − b)³' } },
               { id: 'sum', label: { vi: 'a³ + b³', en: 'a³ + b³' } },
-              { id: 'diff', label: { vi: 'a³ − b³', en: 'a³ - b³' } }
+              { id: 'diff', label: { vi: 'a³ − b³', en: 'a³ − b³' } }
             ],
             items: [
               { text: { vi: 'a³ + 3a²b + 3ab² + b³', en: 'a³ + 3a²b + 3ab² + b³' }, bucket: 'plus', feedback: { vi: 'Đủ bốn loại khối và đều cộng, đây là lập phương của một tổng.', en: 'All four kinds of block, all added: the cube of a sum.' } },
-              { text: { vi: 'a³ − 3a²b + 3ab² − b³', en: 'a³ - 3a²b + 3ab² - b³' }, bucket: 'minus', feedback: { vi: 'Dấu đổi lần lượt cộng, trừ, cộng, trừ, đây là lập phương của một hiệu.', en: 'Signs plus, minus, plus, minus: the cube of a difference.' } },
-              { text: { vi: '(a + b)(a² − ab + b²)', en: '(a + b)(a² - ab + b²)' }, bucket: 'sum', feedback: { vi: 'Tổng a + b nhân với a² − ab + b² cho tổng hai lập phương.', en: 'The sum a + b times a² − ab + b² gives the sum of two cubes.' } },
-              { text: { vi: '(a − b)(a² + ab + b²)', en: '(a - b)(a² + ab + b²)' }, bucket: 'diff', feedback: { vi: 'Hiệu a − b nhân với a² + ab + b² cho hiệu hai lập phương, chính là 3 tấm cùng dày a − b.', en: 'The difference a − b times a² + ab + b² gives the difference of two cubes: the 3 slabs a − b thick.' } },
+              { text: { vi: 'a³ − 3a²b + 3ab² − b³', en: 'a³ − 3a²b + 3ab² − b³' }, bucket: 'minus', feedback: { vi: 'Dấu đổi lần lượt cộng, trừ, cộng, trừ, đây là lập phương của một hiệu.', en: 'Signs plus, minus, plus, minus: the cube of a difference.' } },
+              { text: { vi: '(a + b)(a² − ab + b²)', en: '(a + b)(a² − ab + b²)' }, bucket: 'sum', feedback: { vi: 'Tổng a + b nhân với a² − ab + b² cho tổng hai lập phương.', en: 'The sum a + b times a² − ab + b² gives the sum of two cubes.' } },
+              { text: { vi: '(a − b)(a² + ab + b²)', en: '(a − b)(a² + ab + b²)' }, bucket: 'diff', feedback: { vi: 'Hiệu a − b nhân với a² + ab + b² cho hiệu hai lập phương, chính là 3 tấm cùng dày a − b.', en: 'The difference a − b times a² + ab + b² gives the difference of two cubes: the 3 slabs a − b thick.' } },
               { text: { vi: '(b + a)³', en: '(b + a)³' }, bucket: 'plus', feedback: { vi: 'b + a = a + b, nên (b + a)³ cũng là (a + b)³.', en: 'b + a = a + b, so (b + a)³ is also (a + b)³.' } },
-              { text: { vi: '(a + b)³ − 3ab(a + b)', en: '(a + b)³ - 3ab(a + b)' }, bucket: 'sum', feedback: { vi: 'Bỏ 6 khối ở giữa, tức 3ab(a + b), khỏi khối (a + b)³ thì còn a³ + b³.', en: 'Removing the 6 middle blocks, 3ab(a + b), from (a + b)³ leaves a³ + b³.' } }
+              { text: { vi: '(a + b)³ − 3ab(a + b)', en: '(a + b)³ − 3ab(a + b)' }, bucket: 'sum', feedback: { vi: 'Bỏ 6 khối ở giữa, tức 3ab(a + b), khỏi khối (a + b)³ thì còn a³ + b³.', en: 'Removing the 6 middle blocks, 3ab(a + b), from (a + b)³ leaves a³ + b³.' } }
             ],
             explain: { vi: 'Lập phương của tổng hay hiệu có 4 hạng tử. Tổng hay hiệu hai lập phương viết được thành tích hai thừa số.', en: 'The cube of a sum or difference has 4 terms. A sum or difference of two cubes can be written as a product of two factors.' } },
 
           { id: 'p-swap', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Nếu thay b bằng −b trong (a + b)³ = a³ + 3a²b + 3ab² + b³ thì con được đẳng thức nào?', en: 'If you put −b in place of b in (a + b)³ = a³ + 3a²b + 3ab² + b³, which identity do you get?' },
             options: [
-              { text: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³', en: '(a - b)³ = a³ - 3a²b + 3ab² - b³' }, correct: true, feedback: { vi: 'Đúng thế. Hạng tử có b mũ lẻ đổi dấu, hạng tử có b mũ chẵn giữ dấu cộng.', en: 'Right. Terms with an odd power of b change sign; terms with an even power stay plus.' } },
-              { text: { vi: '(a − b)³ = a³ − 3a²b − 3ab² − b³', en: '(a - b)³ = a³ - 3a²b - 3ab² - b³' }, feedback: { vi: 'Vì (−b)² = b² nên 3a(−b)² = +3ab², hạng tử này không đổi dấu.', en: '(−b)² = b², so 3a(−b)² = +3ab²: this term keeps its plus sign.' } },
-              { text: { vi: '(a − b)³ = a³ + 3a²b + 3ab² − b³', en: '(a - b)³ = a³ + 3a²b + 3ab² - b³' }, feedback: { vi: 'Con mới đổi dấu b³ thôi. 3a²(−b) = −3a²b cũng mang dấu trừ.', en: 'You changed only the sign of b³. 3a²(−b) = −3a²b is negative too.' } },
-              { text: { vi: '(a − b)³ = a³ − b³', en: '(a - b)³ = a³ - b³' }, feedback: { vi: 'Thay b bằng −b không làm mất hạng tử nào, chỉ đổi dấu một số hạng tử.', en: 'Putting −b in place of b does not remove any terms; it only changes some signs.' } }
+              { text: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³', en: '(a − b)³ = a³ − 3a²b + 3ab² − b³' }, correct: true, feedback: { vi: 'Đúng thế. Hạng tử có b mũ lẻ đổi dấu, hạng tử có b mũ chẵn giữ dấu cộng.', en: 'Right. Terms with an odd power of b change sign; terms with an even power stay plus.' } },
+              { text: { vi: '(a − b)³ = a³ − 3a²b − 3ab² − b³', en: '(a − b)³ = a³ − 3a²b − 3ab² − b³' }, feedback: { vi: 'Vì (−b)² = b² nên 3a(−b)² = +3ab², hạng tử này không đổi dấu.', en: '(−b)² = b², so 3a(−b)² = +3ab²: this term keeps its plus sign.' } },
+              { text: { vi: '(a − b)³ = a³ + 3a²b + 3ab² − b³', en: '(a − b)³ = a³ + 3a²b + 3ab² − b³' }, feedback: { vi: 'Con mới đổi dấu b³ thôi. 3a²(−b) = −3a²b cũng mang dấu trừ.', en: 'You changed only the sign of b³. 3a²(−b) = −3a²b is negative too.' } },
+              { text: { vi: '(a − b)³ = a³ − b³', en: '(a − b)³ = a³ − b³' }, feedback: { vi: 'Thay b bằng −b không làm mất hạng tử nào, chỉ đổi dấu một số hạng tử.', en: 'Putting −b in place of b does not remove any terms; it only changes some signs.' } }
             ],
             explain: { vi: 'Coi a − b = a + (−b). Mũ lẻ của −b mang dấu trừ, mũ chẵn mang dấu cộng.', en: 'Think of a − b as a + (−b). Odd powers of −b are negative, even powers positive.' } },
 
@@ -489,7 +490,7 @@
             prompt: { vi: 'Hà viết x³ − 8 = (x − 2)(x² + 4x + 4). Bạn ấy sai ở đâu?', en: 'Ha writes x³ − 8 = (x − 2)(x² + 4x + 4). What did she get wrong?' },
             options: [
               { text: { vi: 'Ngoặc sau phải là x² + 2x + 4', en: 'The second bracket must be x² + 2x + 4' }, correct: true, feedback: { vi: 'Rất chuẩn. Ngoặc sau là a² + ab + b² = x² + 2x + 4, còn Hà viết nhầm thành (x + 2)².', en: 'Right. The bracket is a² + ab + b² = x² + 2x + 4. Ha wrote (x + 2)² by mistake.' } },
-              { text: { vi: 'Ngoặc sau phải là x² − 2x + 4', en: 'The second bracket must be x² - 2x + 4' }, feedback: { vi: 'x² − 2x + 4 đi với x³ + 8. Với hiệu hai lập phương thì ab mang dấu cộng.', en: 'x² − 2x + 4 goes with x³ + 8. In a difference of two cubes, ab has a plus sign.' } },
+              { text: { vi: 'Ngoặc sau phải là x² − 2x + 4', en: 'The second bracket must be x² − 2x + 4' }, feedback: { vi: 'x² − 2x + 4 đi với x³ + 8. Với hiệu hai lập phương thì ab mang dấu cộng.', en: 'x² − 2x + 4 goes with x³ + 8. In a difference of two cubes, ab has a plus sign.' } },
               { text: { vi: 'Ngoặc trước phải là (x + 2)', en: 'The first bracket must be (x + 2)' }, feedback: { vi: 'Hiệu hai lập phương có thừa số a − b = x − 2. Ngoặc trước của Hà đúng rồi.', en: 'A difference of two cubes has the factor a − b = x − 2. Ha\'s first bracket is right.' } },
               { text: { vi: 'Không sai, vì x² + 4x + 4 = (x + 2)²', en: 'Nothing, because x² + 4x + 4 = (x + 2)²' }, feedback: { vi: 'Thử x = 0 thì vế trái bằng −8, khớp với (0 − 2) · 4 = −8. Nhưng thử x = 1 sẽ thấy 1 − 8 = −7, còn (−1) · 9 = −9.', en: 'At x = 0 both sides are −8, but try x = 1: 1 − 8 = −7, while (−1) · 9 = −9.' } }
             ],
@@ -511,9 +512,9 @@
             prompt: { vi: 'Sắp xếp các bước viết x³ − 27 thành tích theo đúng thứ tự.', en: 'Put the steps for writing x³ − 27 as a product in order.' },
             items: [
               { text: { vi: 'Viết 27 = 3³', en: 'Write 27 = 3³' } },
-              { text: { vi: 'Nhận ra dạng a³ − b³ với a = x, b = 3', en: 'Spot the form a³ - b³ with a = x, b = 3' } },
-              { text: { vi: 'Áp dụng (a − b)(a² + ab + b²)', en: 'Apply (a - b)(a² + ab + b²)' } },
-              { text: { vi: 'Kết quả: (x − 3)(x² + 3x + 9)', en: 'Result: (x - 3)(x² + 3x + 9)' } }
+              { text: { vi: 'Nhận ra dạng a³ − b³ với a = x, b = 3', en: 'Spot the form a³ − b³ with a = x, b = 3' } },
+              { text: { vi: 'Áp dụng (a − b)(a² + ab + b²)', en: 'Apply (a − b)(a² + ab + b²)' } },
+              { text: { vi: 'Kết quả: (x − 3)(x² + 3x + 9)', en: 'Result: (x − 3)(x² + 3x + 9)' } }
             ],
             wrongFeedback: { vi: 'Con viết 27 thành lập phương trước thì mới biết b bằng bao nhiêu. Sau đó mới nhận dạng, áp dụng hằng đẳng thức rồi ghi kết quả.', en: 'Write 27 as a cube first, so you know b. Then spot the form, apply the identity and write the result.' },
             explain: { vi: 'x³ − 27 = x³ − 3³ = (x − 3)(x² + 3x + 9).', en: 'x³ − 27 = x³ − 3³ = (x − 3)(x² + 3x + 9).' } }
@@ -541,10 +542,10 @@
             figure: { svg: figRubik, alt: { vi: 'Khối 4 × 4 × 4 gồm các khối nhỏ, bị lấy mất một góc 2 × 2 × 2 (viền đỏ nét đứt).', en: 'A 4 × 4 × 4 block of small cubes with a 2 × 2 × 2 corner taken away (red dashed outline).' } },
             prompt: { vi: 'Khối xếp hình 4 × 4 × 4 bị lấy mất một góc 2 × 2 × 2 như hình. Phép tính nào cho đúng số khối nhỏ còn lại?', en: 'A 4 × 4 × 4 building block loses a 2 × 2 × 2 corner, as in the picture. Which calculation gives the number of small cubes left?' },
             options: [
-              { text: { vi: '(4 − 2)(16 + 8 + 4) = 56', en: '(4 - 2)(16 + 8 + 4) = 56' }, correct: true, feedback: { vi: 'Chính xác. Ta có 4³ − 2³ = (a − b)(a² + ab + b²) = 2 · 28 = 56, đúng bằng 64 − 8.', en: 'Right. 4³ − 2³ = (a − b)(a² + ab + b²) = 2 · 28 = 56, which is 64 − 8.' } },
-              { text: { vi: '(4 − 2)³ = 8', en: '(4 - 2)³ = 8' }, feedback: { vi: '(4 − 2)³ là một khối cạnh 2, không phải phần còn lại. Con nhầm a³ − b³ với (a − b)³.', en: '(4 − 2)³ is one block of side 2, not what is left. You mixed up a³ − b³ with (a − b)³.' } },
-              { text: { vi: '(4 − 2)(16 − 8 + 4) = 24', en: '(4 - 2)(16 - 8 + 4) = 24' }, feedback: { vi: 'Ngoặc sau sai dấu. Với hiệu hai lập phương thì ab mang dấu cộng.', en: 'The second bracket has the wrong sign. In a difference of two cubes, ab has a plus sign.' } },
-              { text: { vi: '(4 − 2)(4 + 2)² = 72', en: '(4 - 2)(4 + 2)² = 72' }, feedback: { vi: '(4 + 2)² = 36 có tới 2ab. Ngoặc đúng là a² + ab + b² = 28, chỉ có một ab.', en: '(4 + 2)² = 36 has 2ab. The right bracket is a² + ab + b² = 28, with one ab.' } }
+              { text: { vi: '(4 − 2)(16 + 8 + 4) = 56', en: '(4 − 2)(16 + 8 + 4) = 56' }, correct: true, feedback: { vi: 'Chính xác. Ta có 4³ − 2³ = (a − b)(a² + ab + b²) = 2 · 28 = 56, đúng bằng 64 − 8.', en: 'Right. 4³ − 2³ = (a − b)(a² + ab + b²) = 2 · 28 = 56, which is 64 − 8.' } },
+              { text: { vi: '(4 − 2)³ = 8', en: '(4 − 2)³ = 8' }, feedback: { vi: '(4 − 2)³ là một khối cạnh 2, không phải phần còn lại. Con nhầm a³ − b³ với (a − b)³.', en: '(4 − 2)³ is one block of side 2, not what is left. You mixed up a³ − b³ with (a − b)³.' } },
+              { text: { vi: '(4 − 2)(16 − 8 + 4) = 24', en: '(4 − 2)(16 − 8 + 4) = 24' }, feedback: { vi: 'Ngoặc sau sai dấu. Với hiệu hai lập phương thì ab mang dấu cộng.', en: 'The second bracket has the wrong sign. In a difference of two cubes, ab has a plus sign.' } },
+              { text: { vi: '(4 − 2)(4 + 2)² = 72', en: '(4 − 2)(4 + 2)² = 72' }, feedback: { vi: '(4 + 2)² = 36 có tới 2ab. Ngoặc đúng là a² + ab + b² = 28, chỉ có một ab.', en: '(4 + 2)² = 36 has 2ab. The right bracket is a² + ab + b² = 28, with one ab.' } }
             ],
             explain: { vi: 'Lấy một khối lập phương nhỏ khỏi góc khối lớn thì phần còn lại là a³ − b³ = (a − b)(a² + ab + b²).', en: 'Taking a cube out of the corner of a cube leaves a³ − b³ = (a − b)(a² + ab + b²).' } },
 

@@ -4,6 +4,8 @@
  * and watch how deep the stack sinks. The sink depth is drawn proportional to p (exaggerated: 10 drawing units per 1000 Pa).
  * Drawing rule: 1 cm of brick = 4 drawing units; the depth direction is drawn oblique (0.35 x depth, up and to the right),
  * so the front face of every brick is to scale and the stack height is count x brick height.
+ * Rhythm "predict -> try -> explain" (pilot): the child first guesses which face sinks deepest (the face buttons stay locked),
+ * then turns the brick onto each face to check, then picks the reason (the same 20 N on a smaller area gives a bigger pressure).
  * Pure model: KL.widgets['p8-pressure/sand'].model (no DOM, unit-tested).
  */
 (function (root) {
@@ -44,6 +46,22 @@
     },
     /** How deep the stack sinks, in drawing units: proportional to p (10 units per 1000 Pa). 0 for p <= 0 or not a number. */
     sinkDepth: function (p) { return p > 0 && isFinite(p) ? round(p * SINK_PER_PA, 3) : 0; },
+    /** Answers for the "predict" question: which face, put down with 1 brick, sinks deepest? */
+    GUESSES: [
+      { id: 'big', vi: 'Mặt lớn', en: 'Big face' }, { id: 'mid', vi: 'Mặt vừa', en: 'Middle face' },
+      { id: 'small', vi: 'Mặt nhỏ', en: 'Small face' }, { id: 'same', vi: 'Lún như nhau', en: 'All the same' }
+    ],
+    /** The face that really sinks deepest with 1 brick (smallest area): 'small'. */
+    deepestFace: function () { return FACES.slice().sort(function (a, b) { return a.w * a.d - b.w * b.d; })[0].id; },
+    /** Reasons offered after the test; exactly one is right. */
+    REASONS: [
+      { id: 'area', correct: true, vi: 'Cùng áp lực 20 N dồn lên diện tích nhỏ hơn, nên áp suất lớn hơn', en: 'The same 20 N presses on a smaller area, so the pressure is bigger',
+        fb: { vi: 'Đúng rồi. Mặt nhỏ 50 cm² chỉ bằng 1/4 mặt lớn, nên áp suất gấp 4 lần: 4000 Pa so với 1000 Pa.', en: 'Right. The 50 cm² face is a quarter of the big face, so the pressure is 4 times as big: 4000 Pa against 1000 Pa.' } },
+      { id: 'heavier', vi: 'Khi dựng đứng, viên gạch nặng hơn', en: 'Standing up, the brick is heavier',
+        fb: { vi: 'Viên gạch vẫn là 2 kg, áp lực vẫn là 20 N ở cả ba cách đặt. Chỉ diện tích bị ép thay đổi.', en: 'The brick is still 2 kg and presses with 20 N every way. Only the area pressed changes.' } },
+      { id: 'tall', vi: 'Gạch đứng cao hơn nên đè mạnh hơn', en: 'A taller brick pushes harder',
+        fb: { vi: 'Chiều cao không làm áp lực lớn hơn: F vẫn là 20 N. Lún sâu vì F dồn lên mặt nhỏ.', en: 'Height does not make the force bigger: F is still 20 N. It sinks deeper because F is on a small face.' } }
+    ],
     /** Every setup the widget offers, sorted from the smallest to the biggest pressure. */
     setups: function () {
       var out = [];
@@ -64,10 +82,12 @@
 
   function sand(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, N = model.num;
-    var st = { face: 'big', count: 1, tried: {}, order: [], last: null };
+    var st = { face: 'big', count: 1, tried: {}, order: [], last: null, phase: 'predict', guess: null, reason: null };
     var W = 400, H = 300, PX = 4, OBL = 0.35, X1 = 24, X2 = 344, BAND = 18, SAND = 150, BOT = 286, CX = 170, RULER = 318;
     KL.ui.addStyle('p8-pressure', '.pr8-lab .wk-seg button{min-height:46px;min-width:46px}.pr8-log{margin:.2rem 0 0;padding-left:1.3rem;font-size:.9rem;font-weight:700}' +
-      '.pr8-lab .kl-svg{max-width:460px;display:block;margin:0 auto}.pr8-lab>.wk-controls,.pr8-lab>.wk-group{margin-top:.8rem}');
+      '.pr8-lab .kl-svg{max-width:460px;display:block;margin:0 auto}.pr8-lab>.wk-controls,.pr8-lab>.wk-group{margin-top:.8rem}' +
+      '.pr8-step{border:2px solid #c4b5fd;background:#f5f3ff;border-radius:14px;padding:.6rem .8rem;margin-bottom:.8rem}.pr8-step .wk-seg button{min-height:46px}' +
+      '.pr8-step .wk-seg{flex-wrap:wrap}.pr8-step [aria-pressed="true"].pr8-wrong{background:#fee2e2;border-color:#dc2626}');
     var wrap = h('div.pr8-lab');
     host.appendChild(wrap);
 
@@ -81,7 +101,7 @@
       function draw() {
         KL.ui.clear(box);
         options.forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
+          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value), disabled: st.phase === 'predict' ? true : null,
             onclick: function () { set(o.value); } }, bi(o.label)));
         });
       }
@@ -98,6 +118,46 @@
       [1, 2, 3].map(function (n) { return { value: n, label: { vi: n + ' viên', en: n + (n > 1 ? ' bricks' : ' brick') } }; }),
       function () { return st.count; }, function (v) { st.count = v; place(); }, 'count');
 
+    var stepBox = h('div.pr8-step', { 'data-role': 'pilot', 'aria-live': 'polite' });
+    function choice(role, items, pick, onPick) {
+      return h('div.wk-seg', { role: 'group', 'data-role': role }, items.map(function (it) {
+        return h('button', { type: 'button', 'data-value': it.id, 'aria-pressed': pick === it.id ? 'true' : 'false', class: pick === it.id && it.correct === undefined && role === 'reason' ? 'pr8-wrong' : null,
+          onclick: function () { onPick(it.id); } }, bi({ vi: it.vi, en: it.en }));
+      }));
+    }
+    function drawStep() {
+      KL.ui.clear(stepBox);
+      var G = model.GUESSES, guessName = st.guess && G.filter(function (g) { return g.id === st.guess; })[0];
+      stepBox.setAttribute('data-phase', st.phase);
+      if (st.phase === 'predict') {
+        stepBox.appendChild(bi({ vi: '1. Đoán trước: đặt mặt nào xuống cát thì viên gạch lún sâu nhất?', en: '1. Predict first: which face, put down on the sand, makes the brick sink deepest?' }, 'p', 'wk-label'));
+        stepBox.appendChild(choice('guess', G, null, function (id) { st.guess = id; st.phase = 'test'; render(); }));
+        return;
+      }
+      stepBox.appendChild(bi({ vi: 'Con đoán: ' + guessName.vi.toLowerCase() + '.', en: 'Your guess: ' + guessName.en.toLowerCase() + '.' }, 'p', 'wk-value'));
+      if (st.phase === 'test') {
+        var left = FACES.filter(function (f) { return !st.tried[f.id + '-1']; }).map(function (f) { return f.name; });
+        stepBox.appendChild(bi({ vi: '2. Xoay viên gạch: chọn từng mặt đặt xuống cát (1 viên) và xem vết lún. Còn: ' + left.map(function (n) { return n.vi.toLowerCase(); }).join(', ') + '.',
+          en: '2. Turn the brick: put each face down on the sand (1 brick) and watch the dent. Still to try: ' + left.map(function (n) { return n.en.toLowerCase(); }).join(', ') + '.' }, 'p', 'wk-label'));
+        return;
+      }
+      var deep = model.deepestFace(), right = st.guess === deep;
+      stepBox.appendChild(bi(right ? { vi: 'Thí nghiệm cho thấy mặt nhỏ lún sâu nhất. Con đoán đúng!', en: 'The test shows the small face sinks deepest. You guessed right!' }
+        : { vi: 'Thí nghiệm cho thấy mặt nhỏ lún sâu nhất, khác với điều con đoán.', en: 'The test shows the small face sinks deepest, not what you guessed.' }, 'p', 'wk-value'));
+      stepBox.appendChild(bi({ vi: '3. Giải thích: vì sao mặt nhỏ lún sâu nhất?', en: '3. Explain: why does the small face sink deepest?' }, 'p', 'wk-label'));
+      stepBox.appendChild(choice('reason', model.REASONS, st.reason, function (id) {
+        st.reason = id;
+        var r = model.REASONS.filter(function (x) { return x.id === id; })[0];
+        if (r.correct) { st.phase = 'done'; ctx.done('explain'); }
+        drawStep();
+      }));
+      if (st.reason) {
+        var rr = model.REASONS.filter(function (x) { return x.id === st.reason; })[0];
+        stepBox.appendChild(h('div.fb.' + (rr.correct ? 'fb-ok' : 'fb-no'), { 'data-role': 'reason-fb' }, bi(rr.fb)));
+      }
+    }
+
+    wrap.appendChild(stepBox);
     wrap.appendChild(svg);
     wrap.appendChild(h('div.wk-controls', null, [faceSeg, countSeg]));
     wrap.appendChild(readout);
@@ -163,7 +223,7 @@
         log.appendChild(h('li', null, bi({ vi: r.count + ' viên, ' + f.name.vi.toLowerCase() + ': F = ' + r.F + ' N, S = ' + r.Scm2 + ' cm², p = ' + N(r.p, 'vi') + ' Pa',
           en: r.count + (r.count > 1 ? ' bricks, ' : ' brick, ') + f.name.en.toLowerCase() + ': F = ' + r.F + ' N, S = ' + r.Scm2 + ' cm², p = ' + N(r.p, 'en') + ' Pa' })));
       }
-      if (['big', 'mid', 'small'].every(function (id) { return st.tried[id + '-1']; })) ctx.done('faces');
+      if (['big', 'mid', 'small'].every(function (id) { return st.tried[id + '-1']; })) { ctx.done('faces'); if (st.phase === 'test') st.phase = 'explain'; }
       if (r.count >= 2) ctx.done('stack');
       var ps = st.order.map(function (k) { return st.tried[k].p; });
       if (ps.some(function (p, i) { return ps.indexOf(p) !== i; })) ctx.done('same-p');
@@ -173,14 +233,16 @@
 
     function render() {
       var r = model.brick(st.face, st.count), prev = st.last, m;
-      faceSeg.redraw(); countSeg.redraw();
+      faceSeg.redraw(); countSeg.redraw(); drawStep();
       drawSvg();
       KL.ui.clear(readout);
       readout.appendChild(bi({ vi: 'F = ' + r.count + ' × 20 = ' + r.F + ' N', en: 'F = ' + r.count + ' × 20 = ' + r.F + ' N' }, 'span', 'wk-value'));
       var f = model.face(st.face);
       readout.appendChild(bi({ vi: 'S = ' + f.w + ' × ' + f.d + ' = ' + r.Scm2 + ' cm² = ' + N(r.S, 'vi') + ' m²', en: 'S = ' + f.w + ' × ' + f.d + ' = ' + r.Scm2 + ' cm² = ' + N(r.S, 'en') + ' m²' }, 'span', 'wk-value'));
       readout.appendChild(bi({ vi: 'p = F : S = ' + r.F + ' : ' + N(r.S, 'vi') + ' = ' + N(r.p, 'vi') + ' Pa', en: 'p = F / S = ' + r.F + ' / ' + N(r.S, 'en') + ' = ' + N(r.p, 'en') + ' Pa' }, 'span', 'wk-value'));
-      if (!prev) m = { vi: 'Viên gạch 2 kg ép lên cát một lực 20 N. Con đổi mặt đặt xuống hoặc chồng thêm gạch, rồi xem vết lún.',
+      if (st.phase === 'predict') m = { vi: 'Viên gạch 2 kg ép lên cát một lực 20 N. Con đoán trước, rồi mới xoay gạch để kiểm tra.',
+        en: 'The 2 kg brick presses on the sand with a force of 20 N. Make your guess first, then turn the brick to check.' };
+      else if (!prev) m = { vi: 'Viên gạch 2 kg ép lên cát một lực 20 N. Con đổi mặt đặt xuống hoặc chồng thêm gạch, rồi xem vết lún.',
         en: 'The 2 kg brick presses on the sand with a force of 20 N. Change the face or stack more bricks, then watch how deep it sinks.' };
       else if (r.p > prev.p) m = { vi: 'Lún sâu hơn lần trước, vì áp suất tăng từ ' + N(prev.p, 'vi') + ' Pa lên ' + N(r.p, 'vi') + ' Pa.',
         en: 'It sinks deeper than last time: the pressure rose from ' + N(prev.p, 'en') + ' Pa to ' + N(r.p, 'en') + ' Pa.' };

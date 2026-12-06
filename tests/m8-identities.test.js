@@ -403,7 +403,7 @@ test('c-minus: the marked answer is (x - 3)^2 = x^2 - 6x + 9', () => {
 test('c-mental: 98^2 = 10 000 - 400 + 4 = 9 604', () => {
   const q = checkOf('c-mental');
   const ok = correctOption(q);
-  const nums = ok.text.en.replace(/\s+/g, '').match(/^(\d+)-(\d+)\+(\d+)=(\d+)$/);
+  const nums = ok.text.en.replace(/\s+/g, '').match(/^(\d+)−(\d+)\+(\d+)=(\d+)$/);
   assert.ok(nums, ok.text.en);
   const [, a2, twoab, b2, res] = nums.map(Number);
   assert.equal(a2, 100 * 100); assert.equal(twoab, 2 * 100 * 2); assert.equal(b2, 2 * 2);
@@ -487,7 +487,7 @@ test('p-sort: every expression sits in the bucket of the identity it equals', ()
   };
   const target = { plus: (a, b) => (a + b) ** 2, minus: (a, b) => (a - b) ** 2, diff: (a, b) => a * a - b * b };
   q.items.forEach((it) => {
-    const fn = f[it.text.en];
+    const fn = f[it.text.en.replace(/−/g, '-')];
     assert.ok(fn, 'known expression ' + it.text.en);
     for (const [a, b] of [[5, 2], [7, 3], [-4, 6], [3, -2]]) assert.equal(fn(a, b), target[it.bucket](a, b), it.text.en + ' ' + a + ',' + b);
   });
@@ -523,7 +523,7 @@ test('a-plot: growing a 20 m square by 1 m adds 41 m2 = 2ab + b^2', () => {
 test('a-pond: the yard around the pond is (12 + 8)(12 - 8) = 80 m2', () => {
   const q = applyOf('a-pond');
   const ok = correctOption(q);
-  assert.match(ok.text.en, /\(12 \+ 8\)\(12 - 8\)\s*=\s*80/);
+  assert.match(ok.text.en, /\(12 \+ 8\)\(12 − 8\)\s*=\s*80/);
   assert.equal((12 + 8) * (12 - 8), 80);
   assert.equal(12 * 12 - 8 * 8, 80);
   assert.equal(m.check(12, 8, 'diff').left, 80); assert.equal(m.check(12, 8, 'diff').right, 80);

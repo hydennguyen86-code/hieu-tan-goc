@@ -225,3 +225,36 @@ test('parent PIN: stored hashed, wrong tries lock out, recovery by the parents\'
   KL.store.save();
   assert.ok(!KL.store.exportJSON().includes('answerHash'), 'the PIN record is not in backups');
 });
+
+test('a mistake on a retry wording (variants) keeps which wording it was, and optionOf names the option the child saw', () => {
+  const { KL } = load({ now: T0, lessons: ['m3-numbers-10000', 'm3-numbers-100000'] });
+  const p = KL.store.profile('p3'), G = KL.guard, id = 'm3-numbers-100000';
+  const q = KL.lessons[id].steps.practice.questions.find((x) => x.id === 'p-expand');
+  assert.ok(q.variants && q.variants.length, 'p-expand has a retry wording');
+  G.logMistake(p, { lesson: id, step: 'practice', q: 'p-expand', opt: 1, variant: 0 });
+  G.logMistake(p, { lesson: id, step: 'practice', q: 'p-expand', opt: 1, variant: 1 });
+  assert.equal(p.mistakes[0].variant, undefined, 'the first wording stores no variant (old entries look the same)');
+  assert.equal(p.mistakes[1].variant, 1);
+  const g = plain(G.groups(p)).find((x) => x.q === 'p-expand');
+  assert.deepEqual(g.opts, { 1: 1, '1:1': 1 });
+  assert.equal(G.optionOf(q, '1').text.vi, q.options[1].text.vi);
+  assert.equal(G.optionOf(q, '1:1').text.vi, q.variants[0].options[1].text.vi);
+  assert.notEqual(G.optionOf(q, '1').text.vi, G.optionOf(q, '1:1').text.vi);
+  assert.equal(G.optionOf(q, '9'), null); assert.equal(G.optionOf(q, '5:0'), null); assert.equal(G.optionOf(null, '0'), null);
+});
+
+test('findQuestion: a question wins over a review card that reuses its id; the card is still found when no question has it', () => {
+  const KL = load({ lessons: true }).KL;
+  let clashes = 0;
+  Object.keys(KL.lessons).forEach((id) => {
+    const st = KL.lessons[id].steps;
+    const qs = st.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).concat(st.practice.questions, st.apply.questions);
+    (st.review.cards || []).forEach((c) => {
+      const q = qs.find((x) => x.id === c.id);
+      const hit = KL.guard.findQuestion(id, c.id);
+      if (q) { clashes++; assert.ok(hit && hit.q && hit.q.id === c.id && !hit.card, id + '/' + c.id + ' resolves to the question'); }
+      else assert.ok(hit && hit.card && hit.step === 'review', id + '/' + c.id + ' resolves to the card');
+    });
+  });
+  assert.ok(clashes > 0, 'the app still has lessons that reuse an id (m5-speed, m7-data…): keep this test meaningful');
+});

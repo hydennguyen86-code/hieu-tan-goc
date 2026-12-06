@@ -179,7 +179,8 @@ async function runLesson(page, id, opts) {
   const hookFn = async (s) => { if (opts.onStep) await opts.onStep(s); };
   await page.goto('file://' + path.join(ROOT, 'index.html') + '#/lesson/' + id + '/hook');
   await waitStep(page, 'hook');
-  await page.click('.step-body[data-step="hook"] .opt[data-opt="0"]');
+  const hookOpt = page.locator('.step-body[data-step="hook"] .opt[data-opt="0"]');
+  if (await hookOpt.isEnabled()) await hookOpt.click();   // already answered when the learner comes back to a started lesson
   await hookFn('hook'); await next(page);
 
   await waitStep(page, 'explore');

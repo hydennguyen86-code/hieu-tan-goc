@@ -774,7 +774,7 @@ test('terms: every identity written in a term note is a true identity', () => {
   });
   assert.equal(n, 4, 'four identities in the glossary');
   ['(a + b)³ = a³ + 3a²b + 3ab² + b³', '(a - b)³ = a³ - 3a²b + 3ab² - b³', 'a³ + b³ = (a + b)(a² - ab + b²)', 'a³ - b³ = (a - b)(a² + ab + b²)'].forEach((s) => {
-    assert.ok(lesson.terms.some((t) => t.note && t.note.en === s), 'glossary has ' + s);
+    assert.ok(lesson.terms.some((t) => t.note && t.note.en === s.replace(/-/g, '−')), 'glossary has ' + s);
   });
 });
 
@@ -786,7 +786,7 @@ test('summary.links point at m8-identities (and m8-polynomials) and the manifest
   const node = KL.nodes && KL.nodes['m8-cubes'];
   assert.ok(node, 'm8-cubes is in the manifest');
   assert.ok((node.prerequisites || []).includes('m8-identities'));
-  assert.equal(lesson.id, 'm8-cubes'); assert.equal(lesson.version, 1);
+  assert.equal(lesson.id, 'm8-cubes'); assert.equal(lesson.version, 2);
 });
 
 test('review cards and videos: unique ids, both languages present', () => {
@@ -799,4 +799,18 @@ test('review cards and videos: unique ids, both languages present', () => {
   // the English review card for the 11^3 / 9^3 mental maths states the model's numbers
   const mc = cards.find((c) => c.id === 'mental-cube').back.en;
   assert.ok(mc.includes('1 331') && mc.includes('729')); assert.equal(M.mentalCube(11).total, 1331); assert.equal(M.mentalCube(9).total, 729);
+});
+
+test('the sign labels sit beside their matching power rows', () => {
+  const item = blocks.flatMap(b => b.items || []).find(card => card.alt.vi.includes('(−b)¹ = −b'));
+  const labels = [...item.svg.matchAll(/<text\b([^>]+)>(.*?)<\/text>/g)].filter(m => !m[1].includes('class="en"'));
+  const row = match => Number(match[1].match(/ y="(\d+)"/)[1]);
+  const signs = labels.filter(m => /mũ (?:lẻ|chẵn)/.test(m[2]));
+  const powers = labels.filter(m => /\(−b\)[¹²³]/.test(m[2]));
+  assert.equal(signs.length, 3);
+  assert.equal(powers.length, 3);
+  signs.forEach((m, i) => {
+    assert.ok(Math.abs(row(m) - row(powers[i])) <= 2);
+    assert.ok(m[2].endsWith(i === 1 ? '+' : '−'));
+  });
 });

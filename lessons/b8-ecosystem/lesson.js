@@ -51,8 +51,13 @@
       if (i) out += arrow(x - step + 26, y, x - 26, y, ORANGE, 4);
       out += icon(id, x, y, s);
       out += lab(x, y + 50, M.name(id, 'vi'), M.name(id, 'en'), INK, 16);
-      if (roles) out += lab(x, y + 96, i ? 'bậc ' + i : 'sản xuất', i ? 'order ' + i : 'producer', i ? ORANGE : GREEN, 16);
+      if (roles) {
+        if (!i) out += lab(x, y + 89, 'Sản xuất', 'Producer', GREEN, 18);
+        else out += lab(x, y + 132, String(i), String(i), ORANGE, 20);
+      }
     });
+    /* one shared label over the four consumers, so the words do not crowd */
+    if (roles) out += lab(x0 + 2.5 * step, y + 89, 'Sinh vật tiêu thụ', 'Consumers', ORANGE, 18);
     return out;
   }
 
@@ -109,7 +114,7 @@
     lab(82, 172, 'bị ăn', 'is eaten', MUTED, 18) + lab(318, 172, 'ăn', 'eats', MUTED, 18), 210);
 
   var picChain = pic(chainRow(66, 0.55, true, 44, 78) +
-    lab(200, 206, 'sinh vật tiêu thụ: bậc 1, 2, 3, 4', 'consumers: order 1, 2, 3, 4', ORANGE, 16), 232);
+    lab(200, 229, 'Các số chỉ bậc tiêu thụ', 'Numbers show consumer orders', ORANGE, 18), 260);
 
   var picDecomposer = pic(
     leaf(36, 98, -20, '#fbbf24') + leaf(62, 108, 15, '#d97706') + leaf(48, 120, -5, '#a16207') + '<path d="M30,132 Q50,124 72,132" stroke="#78350f" stroke-width="3" fill="none"/>' +
@@ -195,7 +200,7 @@
 
   KL.registerLesson({
     id: 'b8-ecosystem',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: { vi: 'Rắn không ăn lúa. Vậy vì sao bắt hết rắn ngoài đồng thì vài vụ sau lúa lại bị phá nhiều hơn?', en: 'Snakes do not eat rice. So why does catching all the snakes in the fields mean more rice gets ruined a few seasons later?' },
 
@@ -273,7 +278,7 @@
               text: { vi: 'Lúa có diệp lục, dùng ánh sáng để tự tạo chất hữu cơ. Lúa là **sinh vật sản xuất**.', en: 'Rice has chlorophyll and uses light to make its own organic matter. Rice is a **producer**.' } },
             { svg: picArrow, alt: { vi: 'Mũi tên lớn đi từ cây lúa (bị ăn) sang con sâu (ăn). Trên mũi tên ghi thức ăn, năng lượng.', en: 'A big arrow goes from the rice plant (eaten) to the caterpillar (eater), labelled food, energy.' },
               text: { vi: 'Sâu ăn lá lúa. Mũi tên vẽ từ lúa sang sâu, tức là từ sinh vật bị ăn tới sinh vật ăn.', en: 'Caterpillars eat rice leaves. The arrow goes from rice to caterpillar: from the eaten to the eater.' } },
-            { svg: picChain, alt: { vi: 'Chuỗi gồm lúa, sâu, ếch, rắn, đại bàng với mũi tên từ trái sang phải. Lúa là sinh vật sản xuất, còn sâu bậc 1, ếch bậc 2, rắn bậc 3, đại bàng bậc 4.', en: 'Chain: rice, caterpillar, frog, snake, eagle, arrows from left to right. Rice is the producer; caterpillar order 1, frog order 2, snake order 3, eagle order 4.' },
+            { svg: picChain, alt: { vi: 'Chuỗi gồm lúa, sâu, ếch, rắn, đại bàng với mũi tên từ trái sang phải. Lúa là sinh vật sản xuất, còn sâu bậc 1, ếch bậc 2, rắn bậc 3, đại bàng bậc 4.', en: 'Chain: rice, caterpillar, frog, snake, eagle, arrows from left to right. Rice is the producer; the caterpillar, frog, snake and eagle are first- through fourth-order consumers.' },
               text: { vi: 'Mỗi loài là một mắt xích của **chuỗi thức ăn**, vừa ăn loài đứng trước, vừa làm thức ăn cho loài đứng sau.', en: 'Each species is a link in the **food chain**: it eats the link before it and is eaten by the link after it.' } },
             { svg: picDecomposer, alt: { vi: 'Lá rụng đi tới nấm, vi khuẩn; nấm, vi khuẩn tạo ra chất vô cơ trong đất; chất vô cơ đi tới cây lúa.', en: 'Dead leaves go to fungi and bacteria; these make minerals in the soil; the minerals go to the rice plant.' },
               text: { vi: 'Nấm, vi khuẩn phân giải xác và chất thải thành chất vô cơ trả lại đất cho lúa. Đó là **sinh vật phân giải**.', en: 'Fungi and bacteria break down remains and waste into minerals that go back to the soil for the rice. They are **decomposers**.' } }
@@ -389,11 +394,11 @@
             prompt: { vi: 'Trong chuỗi lúa → sâu → ếch → rắn → đại bàng, rắn là sinh vật tiêu thụ bậc mấy?', en: 'In the chain rice → caterpillar → frog → snake → eagle, what order of consumer is the snake?' },
             answer: 3, tolerance: 0,
             commonErrors: [
-              { value: 4, feedback: { vi: 'Con đã đếm cả lúa. Lúa là sinh vật sản xuất, chưa phải sinh vật tiêu thụ, nên bậc 1 là sâu.', en: 'You counted the rice. Rice is the producer, not a consumer, so order 1 is the caterpillar.' } },
+              { value: 4, feedback: { vi: 'Con đã đếm cả lúa. Lúa là sinh vật sản xuất, chưa phải sinh vật tiêu thụ, nên bậc 1 là sâu.', en: 'You counted the rice. Rice is the producer, not a consumer, so the caterpillar is the first-order consumer.' } },
               { value: 2, feedback: { vi: 'Con đếm từ đại bàng xuống rồi. Phải đếm từ sinh vật sản xuất lên, sâu bậc 1 rồi ếch bậc 2.', en: 'You counted down from the eagle. Count up from the producer: caterpillar 1, frog 2.' } }
             ],
-            wrongFeedback: { vi: 'Bắt đầu từ loài ăn sinh vật sản xuất, sâu là bậc 1, rồi con đếm tiếp theo mũi tên.', en: 'Start with what eats the producer: the caterpillar is order 1, then count along the arrows.' },
-            explain: { vi: 'Sâu bậc 1, ếch bậc 2, rắn bậc 3, đại bàng bậc 4. Lúa là sinh vật sản xuất.', en: 'Caterpillar 1, frog 2, snake 3, eagle 4. Rice is the producer.' } },
+            wrongFeedback: { vi: 'Bắt đầu từ loài ăn sinh vật sản xuất, sâu là bậc 1, rồi con đếm tiếp theo mũi tên.', en: 'Start with what eats the producer: the caterpillar is the first-order consumer, then count along the arrows.' },
+            explain: { vi: 'Rắn là sinh vật tiêu thụ bậc 3. Nếu đếm bậc dinh dưỡng thì lúa ở bậc 1, nên rắn ở bậc 4.', en: 'The snake is a third-order consumer. Rice is at the first trophic level, so the snake is at the fourth trophic level.' } },
 
           { id: 'p-no-frogs', type: 'multi', kind: 'what-if',
             figure: { svg: picWeb, alt: webAlt },

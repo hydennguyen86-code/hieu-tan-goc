@@ -48,7 +48,7 @@
     T(320, 126, 'xích đạo', 'equator', LB(RED)), 250);
   var gHalf = { cx: 128, cy: 120, R: 88 };
   var picHalves = pic(D.globe({ cx: gHalf.cx, cy: gHalf.cy, R: gHalf.R, halves: true, poles: true }) +
-    T(316, 62, 'bán cầu Bắc', 'Northern Hemisphere', LB('#1d4ed8', 20)) + T(316, 126, 'xích đạo', 'equator', LB(RED, 20)) + T(316, 192, 'bán cầu Nam', 'Southern Hemisphere', LB('#a16207', 20)), 240);
+    T(303, 62, 'bán cầu Bắc', 'Northern Hemisphere', LB('#1d4ed8', 20)) + T(303, 126, 'xích đạo', 'equator', LB(RED, 20)) + T(303, 192, 'bán cầu Nam', 'Southern Hemisphere', LB('#a16207', 20)), 240);
 
   /* ---------- chain 2: why it is hot at the equator and cold near the poles ---------- */
   // left: 3 sunbeams 25 apart straight down -> patch 50 long; right: the same 3 beams at 35 degrees -> patch 25 / sin 35 ~ 43.6 apart, 87 long
@@ -166,7 +166,7 @@
 
   KL.registerLesson({
     id: 's3-climate-zones',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: { vi: 'Cùng một Mặt Trời, sao xích đạo nóng còn hai cực đầy băng? Trái Đất có 5 đới khí hậu.', en: 'Same Sun, so why is the equator hot and the poles icy? The Earth has 5 climate zones.' },
 

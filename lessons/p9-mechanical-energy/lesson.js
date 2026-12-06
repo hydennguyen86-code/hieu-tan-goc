@@ -275,7 +275,7 @@
 
   KL.registerLesson({
     id: 'p9-mechanical-energy',
-    version: 1,
+    version: 2,
     minutes: 40,
     summary: q('Vì sao vật ở trên cao rơi xuống lại nhanh dần? Vì sao xe chạy nhanh gấp đôi lại nguy hiểm hơn gấp bốn? Câu trả lời nằm ở động năng và thế năng.',
       'Why does a falling object speed up? Why is a car going twice as fast four times as dangerous? The answer lies in kinetic and potential energy.'),
@@ -580,7 +580,7 @@
             answer: 150, tolerance: 0.5, unit: q('J', 'J'),
             commonErrors: [
               { value: 600, feedback: q('600 J là cơ năng ở đỉnh. Con còn phải trừ đi 450 J động năng ở chân cầu.', '600 J is the mechanical energy at the top. You still need to take away the 450 J of KE at the bottom.') },
-              { value: 15, feedback: q('Con quên nhân 10 khi tính thế năng. Wt = 10 · 30 · 2 = 600 J.', 'You forgot the 10 in the potential energy. PE = 10 × 30 × 2 = 600 J.') },
+              { value: 15, feedback: q('Nếu con chia kết quả cho 10, hãy kiểm tra đơn vị. 600 J − 450 J = 150 J, không cần đổi đơn vị.', 'If you divided by 10, check the units. Both energies are in joules, so 600 J − 450 J = 150 J.') },
               { value: 1050, feedback: q('Con cộng 600 với 450 rồi. Nhiệt là phần cơ năng mất đi, nên phải lấy 600 trừ 450.', 'You added 600 and 450. The heat is the mechanical energy lost, so take 450 away from 600.') },
               { value: 0, feedback: q('Nếu không có nhiệt thì Lan phải có đủ 600 J động năng. Lan chỉ có 450 J, nên một phần đã thành nhiệt.', 'With no heat Lan would have all 600 J as kinetic energy. She has only 450 J, so some became heat.') }
             ],

@@ -13,17 +13,18 @@
         { title: { vi: 'Chương I · Số hữu tỉ', en: 'Chapter I · Rational numbers' }, ids: ['m7-rational', 'm7-powers'] },
         { title: { vi: 'Chương II · Số thực', en: 'Chapter II · Real numbers' }, ids: ['m7-real'] },
         { title: { vi: 'Chương III · Góc và đường thẳng song song', en: 'Chapter III · Angles and parallel lines' }, ids: ['m7-angles', 'm7-parallel'] },
-        { title: { vi: 'Chương IV · Tam giác bằng nhau', en: 'Chapter IV · Congruent triangles' }, ids: ['m7-triangle', 'm7-isosceles', 'm7-congruent-triangles'] },
+        { title: { vi: 'Chương IV · Tam giác bằng nhau', en: 'Chapter IV · Congruent triangles' }, ids: ['m7-congruent-triangles', 'm7-right-triangle-congruence'] },
         { title: { vi: 'Chương V · Thu thập và biểu diễn dữ liệu', en: 'Chapter V · Collecting and showing data' }, ids: ['m7-data'] },
         { title: { vi: 'Chương VI · Tỉ lệ thức và đại lượng tỉ lệ', en: 'Chapter VI · Proportions' }, ids: ['m7-proportion', 'm7-proportional'] },
-        { title: { vi: 'Chương VII · Biểu thức đại số và đa thức một biến', en: 'Chapter VII · Algebraic expressions and polynomials' }, ids: ['m7-polynomial'] },
+        { title: { vi: 'Chương VII · Biểu thức đại số và đa thức một biến', en: 'Chapter VII · Algebraic expressions and polynomials' }, ids: ['m7-polynomial', 'm7-polynomial-operations'] },
         { title: { vi: 'Chương VIII · Làm quen với biến cố và xác suất của biến cố', en: 'Chapter VIII · Events and probability' }, ids: ['m7-probability'] },
-        { title: { vi: 'Chương IX · Quan hệ giữa các yếu tố trong một tam giác', en: 'Chapter IX · Relations inside a triangle' }, ids: ['m7-triangle-sides'] },
+        { title: { vi: 'Chương IX · Quan hệ giữa các yếu tố trong một tam giác', en: 'Chapter IX · Relations inside a triangle' }, ids: ['m7-triangle-sides', 'm7-triangle-medians-bisectors'] },
         { title: { vi: 'Chương X · Một số hình khối trong thực tiễn', en: 'Chapter X · Solid shapes in everyday life' }, ids: ['m7-prisms'] }
       ] },
     { id: 'vatly7', grade: 7, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 7', en: 'Grade 7 physics' },
       chapters: [
+        { title: { vi: 'Mở đầu · Phương pháp học KHTN', en: 'Introduction · How science works' }, ids: ['p7-methods'] },
         { title: { vi: 'Chương III · Tốc độ', en: 'Chapter III · Speed' }, ids: ['p7-speed', 'p7-braking'] },
         { title: { vi: 'Chương IV · Âm thanh', en: 'Chapter IV · Sound' }, ids: ['p7-sound', 'p7-sound-reflection'] },
         { title: { vi: 'Chương V · Ánh sáng', en: 'Chapter V · Light' }, ids: ['p7-light-shadow', 'p7-reflection'] },
@@ -39,7 +40,7 @@
     { id: 'sinhhoc7', grade: 7, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 7', en: 'Grade 7 biology' },
       chapters: [
-        { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-photosynthesis', 'b7-respiration', 'b7-plant-transport'] },
+        { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-photosynthesis', 'b7-respiration', 'b7-water-nutrients', 'b7-plant-transport'] },
         { title: { vi: 'Chương VIII · Cảm ứng ở sinh vật', en: 'Chapter VIII · Responses in living things' }, ids: ['b7-responses'] },
         { title: { vi: 'Chương IX · Sinh trưởng và phát triển ở sinh vật', en: 'Chapter IX · Growth and development' }, ids: ['b7-growth'] },
         { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction'] }
@@ -51,9 +52,11 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 3', en: 'Grade 3 maths' },
       chapters: [
         { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-mul-div', 'm3-fractions'] },
-        { title: { vi: 'Các số đến 10 000', en: 'Numbers to 10 000' }, ids: ['m3-numbers-10000', 'm3-ops-10000'] },
-        { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-clock', 'm3-money'] },
-        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area'] },
+        { title: { vi: 'Các số đến 10 000', en: 'Numbers to 10 000' }, ids: ['m3-numbers-10000', 'm3-ops-10000', 'm3-roman'] },
+        { title: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, ids: ['m3-numbers-100000', 'm3-ops-100000'] },
+        { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-km', 'm3-clock', 'm3-money'] },
+        { title: { vi: 'Nhân, chia trong phạm vi 100 000', en: 'Multiplying and dividing within 100 000' }, ids: ['m3-muldiv-100000'] },
+        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area', 'm3-symmetry'] },
         { title: { vi: 'Thống kê', en: 'Data' }, ids: ['m3-data-tables'] }
       ] },
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
@@ -139,7 +142,8 @@
       chapters: [
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-animal-parts'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-circulation'] },
-        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-day-night', 's3-climate-zones', 's3-landforms'] }
+        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-day-night', 's3-climate-zones', 's3-landforms'] },
+        { title: { vi: 'Chất và năng lượng quanh em (mở rộng)', en: 'Materials and energy around you (extension)' }, ids: ['s3-materials', 's3-states', 's3-heat', 's3-static'] }
       ] }
   ];
 
@@ -213,7 +217,8 @@
     if (!p) return;
     var r = (root.location.hash || '').replace(/^#\/?/, '').split('/');
     var current = r[0] === 'subject' || r[0] === 'review' || r[0] === 'mistakes' ? r[1] : r[0] === 'lesson' && r[1] && C.ofLesson(r[1]) ? C.ofLesson(r[1]).id
-      : r[0] === 'semester-review' ? (C.forGrade(p.grade).filter(function (c) { return c.exam != null && c.exam === (r[1] || ''); })[0] || {}).id
+      : r[0] === 'semester-review' ? (KL.semesterExams && KL.semesterExams[r[1]] && KL.semesterExams[r[1]].drill ? KL.semesterExams[r[1]].course
+        : (C.forGrade(p.grade).filter(function (c) { return c.exam != null && c.exam === (r[1] || ''); })[0] || {}).id)
       : r[0] === 'mock' && KL.mockExams && KL.mockExams.get(r[1]) ? KL.mockExams.get(r[1]).course : null;
     C.forGrade(p.grade).forEach(function (c) {
       var on = c.id === current;
@@ -240,6 +245,14 @@
       ])
     ]));
     if (exam) page.appendChild(h('section.card.course-exam', null, [bi(exam.title, 'h2'), examLink(course, exam)]));
+    var drills = (KL.drillSets && KL.drillSets[course.id] || []).map(function (id) { return KL.semesterExams[id]; }).filter(Boolean);
+    if (drills.length) page.appendChild(h('section.card.course-drills', { 'data-role': 'course-drills' }, [
+      text('Luyện kỹ năng', 'Skill practice', 'h2'),
+      text('Mỗi bộ 9 câu: 3 nhận biết, 3 vận dụng, 3 tìm lỗi. Nộp bài để xem lời giải.', 'Each set has 9 questions: 3 recognise, 3 apply, 3 find the error. Submit to see the explanations.', 'p', 'muted small'),
+      h('div.lesson-list', null, drills.map(function (d) {
+        return h('a.btn', { href: '#/semester-review/' + d.id, 'data-act': 'open-drill', 'data-exam': d.id }, [ui.icon('cards', 18), bi(d.title, 'span')]);
+      }))
+    ]));
     C.chapters(course).forEach(function (ch, i) {
       var missing = ch.planned - ch.ids.length;
       page.appendChild(h('section.course-chapter', { 'data-chapter': String(i) }, [
