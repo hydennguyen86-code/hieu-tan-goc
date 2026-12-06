@@ -21,8 +21,11 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | — | HK1×1 | 3 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 6 | — | — | 5 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 4 | — | HK1×1 | 3 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence-read | `c7-valence-from-formula` tìm hoá trị từ công thức | 7 | — | — | 6 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 7 | — | — | 6 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 7 | — | — | 6 |
 
-13 kỹ năng, 64 câu bài đã gắn kỹ năng.
+16 kỹ năng, 85 câu bài đã gắn kỹ năng.
 
 ### "Con đang ở đâu?" (7 câu)
 
@@ -31,8 +34,8 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 - Bảng tuần hoàn · `c7-table-layout` · c7-periodic-table/check-row: Na và Mg cùng hàng. Hai nguyên tố có gì chung?
 - Liên kết · `c7-bond-ion` · c7-bonds/check-ion: Cl nhận một electron từ Na. Cl trở thành hạt nào?
 - Liên kết · `c7-bond-share` · c7-bonds/p-molecule: H₂O có 2 H và 1 O. O tạo cặp electron chung với những nguyên tử nào?
-- Công thức hóa học · `c7-valence-read` · c7-valence/c-ph3: Phosphine có công thức PH₃: một nguyên tử P liên kết với ba nguyên tử…
-- Công thức hóa học · `c7-formula-build` · c7-valence/c-cacl: Calcium có hoá trị II, chlorine có hoá trị I. Công thức hợp chất của …
+- Công thức hóa học · `c7-valence-from-formula` · c7-valence-read/c-mgo: Trong MgO, O có hoá trị II. Mg có hoá trị mấy?
+- Công thức hóa học · `c7-formula-write-ratio` · c7-formula-write/c-calcium: Ca hoá trị II, Cl hoá trị I. Công thức nào phù hợp?
 
 ### Vùng thiếu
 
