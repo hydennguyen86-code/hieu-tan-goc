@@ -416,4 +416,26 @@ D['b7-respiration'] = async function (page) {
   await waitAll(page, 'b7-respiration', ['sprout', 'control', 'dark', 'freeze', 'best']);
 };
 
+for (const id of ['c7-valence-read', 'c7-formula-write', 'c7-formula-check']) {
+  D[id] = async function (page) {
+    const choices = await page.evaluate((lessonId) => {
+      const step = KL.lessons[lessonId].steps.explore;
+      const model = KL.widgets[step.widget].model;
+      return step.props.cases.map((item) => ({
+        id: item.id,
+        wrong: item.options.findIndex((choice) => !model.balance(item, choice).ok),
+        right: item.options.findIndex((choice) => model.balance(item, choice).ok)
+      }));
+    }, id);
+    for (const choice of choices) {
+      const scope = '[data-balance-case="' + choice.id + '"] ';
+      await tap(page, scope + '[data-choice="' + choice.wrong + '"]');
+      await page.waitForSelector(EX + scope + '[data-correct="0"]');
+      if (await checked(page, choice.id)) throw new Error(id + '/' + choice.id + ': accepted a wrong choice');
+      await tap(page, scope + '[data-choice="' + choice.right + '"]');
+      await waitTask(page, choice.id);
+    }
+  };
+}
+
 module.exports = D;

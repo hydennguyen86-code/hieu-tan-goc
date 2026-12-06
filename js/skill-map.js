@@ -46,7 +46,10 @@
     S('c7-bond-share', 'c7-bonds', 'đọc mô hình liên kết cộng hóa trị', 'interpreting covalent bond models', 'p-molecule p-helium a-water'),
     S('c7-valence-read', 'c7-valence', 'xác định hóa trị từ công thức', 'finding valency from a formula', 'c-ph3 p-copper p-sort-valence a-co'),
     S('c7-formula-build', 'c7-valence', 'lập và kiểm tra công thức theo hóa trị', 'writing and checking formulas using valency', 'c-cacl p-cross-error p-iron-ii p-silane p-coef a-peroxide'),
-    S('c7-mass-percent', 'c7-valence', 'đọc thành phần và tính phần trăm khối lượng', 'reading composition and calculating mass percentages', 'c-water-percent p-percent a-urea a-hematite')
+    S('c7-mass-percent', 'c7-valence', 'đọc thành phần và tính phần trăm khối lượng', 'reading composition and calculating mass percentages', 'c-water-percent p-percent a-urea a-hematite'),
+    S('c7-valence-from-formula', 'c7-valence-read', 'tìm hoá trị từ công thức', 'finding valency from a formula', 'c-mgo p-ferric p-copper-change p-aluminium p-sulfur a-rust a-smoke'),
+    S('c7-formula-write-ratio', 'c7-formula-write', 'chọn tỉ lệ chỉ số và lập công thức', 'choosing subscripts and writing a formula', 'c-calcium p-aluminium p-magnesium p-iron p-potassium a-lime a-salt'),
+    S('c7-formula-check-error', 'c7-formula-check', 'kiểm tra và sửa lỗi công thức', 'checking and fixing formula errors', 'c-count p-reduce p-swap p-prefix p-product a-label a-label-salt')
   ];
 
   var toan3 = [
@@ -137,7 +140,7 @@
       { id: 'atoms', name: { vi: 'Nguyên tử và nguyên tố', en: 'Atoms and elements' }, skills: ['c7-atom-parts', 'c7-element-id'] },
       { id: 'periodic', name: { vi: 'Bảng tuần hoàn', en: 'Periodic table' }, skills: ['c7-table-layout'] },
       { id: 'bonds', name: { vi: 'Liên kết', en: 'Bonding' }, skills: ['c7-bond-ion', 'c7-bond-share'] },
-      { id: 'formulas', name: { vi: 'Công thức hóa học', en: 'Chemical formulas' }, skills: ['c7-valence-read', 'c7-formula-build'] }
+      { id: 'formulas', name: { vi: 'Công thức hóa học', en: 'Chemical formulas' }, skills: ['c7-valence-from-formula', 'c7-formula-write-ratio', 'c7-formula-check-error', 'c7-valence-read', 'c7-formula-build'] }
     ],
     toan3: [
       { id: 'n100k', name: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, skills: ['n5-read', 'n5-compare', 'n5-round'] },
