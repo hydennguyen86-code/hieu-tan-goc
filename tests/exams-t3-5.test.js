@@ -1815,8 +1815,8 @@ test('khtn7-t5: all flower leaders end on the parts described in the alt text', 
  * and the new lessons for these chapters are linked from the questions that use them. */
 const SUBJECTS = { toan3: ['math'], toan7: ['math'], tnxh3: ['science'], khtn7: ['biology', 'physics', 'chemistry', 'science'] };
 const EXPECTED_LINKS = {
-  'toan3-t3': ['m3-numbers-10000', 'm3-ops-10000'], 'toan3-t4': ['m3-ops-10000', 'm3-clock', 'm3-money'],
-  'toan3-t5': ['m3-numbers-10000', 'm3-ops-10000', 'm3-data-tables', 'm3-perimeter-area'],
+  'toan3-t3': ['m3-numbers-100000', 'm3-ops-100000'], 'toan3-t4': ['m3-ops-10000', 'm3-clock', 'm3-money'],
+  'toan3-t5': ['m3-numbers-100000', 'm3-ops-10000', 'm3-data-tables', 'm3-perimeter-area'],
   'tnxh3-t3': [], 'tnxh3-t4': ['s3-climate-zones', 's3-digestion'], 'tnxh3-t5': ['s3-climate-zones', 's3-day-night'],
   'toan7-t3': ['m7-probability', 'm7-triangle-sides'], 'toan7-t4': ['m7-triangle-sides'],
   'toan7-t5': ['m7-proportion', 'm7-proportional', 'm7-polynomial', 'm7-probability', 'm7-triangle-sides'],

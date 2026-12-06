@@ -214,3 +214,20 @@ test('parent PIN: stored hashed, wrong tries lock out, recovery by the parents\'
   KL.store.save();
   assert.ok(!KL.store.exportJSON().includes('answerHash'), 'the PIN record is not in backups');
 });
+
+test('a mistake on a retry wording (variants) keeps which wording it was, and optionOf names the option the child saw', () => {
+  const { KL } = load({ now: T0, lessons: ['m3-numbers-10000', 'm3-numbers-100000'] });
+  const p = KL.store.profile('p3'), G = KL.guard, id = 'm3-numbers-100000';
+  const q = KL.lessons[id].steps.practice.questions.find((x) => x.id === 'p-expand');
+  assert.ok(q.variants && q.variants.length, 'p-expand has a retry wording');
+  G.logMistake(p, { lesson: id, step: 'practice', q: 'p-expand', opt: 1, variant: 0 });
+  G.logMistake(p, { lesson: id, step: 'practice', q: 'p-expand', opt: 1, variant: 1 });
+  assert.equal(p.mistakes[0].variant, undefined, 'the first wording stores no variant (old entries look the same)');
+  assert.equal(p.mistakes[1].variant, 1);
+  const g = plain(G.groups(p)).find((x) => x.q === 'p-expand');
+  assert.deepEqual(g.opts, { 1: 1, '1:1': 1 });
+  assert.equal(G.optionOf(q, '1').text.vi, q.options[1].text.vi);
+  assert.equal(G.optionOf(q, '1:1').text.vi, q.variants[0].options[1].text.vi);
+  assert.notEqual(G.optionOf(q, '1').text.vi, G.optionOf(q, '1:1').text.vi);
+  assert.equal(G.optionOf(q, '9'), null); assert.equal(G.optionOf(q, '5:0'), null); assert.equal(G.optionOf(null, '0'), null);
+});

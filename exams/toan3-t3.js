@@ -200,10 +200,11 @@
     ] }
   ];
 
-  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review).
+   * Từ 12/2026 trỏ tới hai bài riêng của Chủ đề 11–12 (trước đó trỏ tạm tới bài đến 10 000). */
   var REVIEW = {
-    'm3-numbers-10000': 't3-cards5 t3-write5 t3-digit t3-expand5 t3-line5 t3-next t3-compare5 t3-largest t3-round1000 t3-round10000 t3-stores',
-    'm3-ops-10000': 't3-add5 t3-sub5 t3-mental t3-missing5 t3-weeks t3-rice t3-sign-sum'
+    'm3-numbers-100000': 't3-cards5 t3-write5 t3-digit t3-expand5 t3-line5 t3-next t3-compare5 t3-largest t3-round1000 t3-round10000 t3-stores',
+    'm3-ops-100000': 't3-add5 t3-sub5 t3-mental t3-missing5 t3-weeks t3-rice t3-sign-sum'
   };
   Object.keys(REVIEW).forEach(function (lesson) {
     REVIEW[lesson].split(' ').forEach(function (qid) {
