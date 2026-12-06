@@ -222,11 +222,11 @@
       '<path d="M' + (cx - w) + ',' + top + ' L' + (cx - w + n) + ',' + bottom + ' L' + (cx + w - n) + ',' + bottom + ' L' + (cx + w) + ',' + top + '" fill="none" stroke="' + (stroke || INK) + '" stroke-width="3" stroke-linejoin="round"/>';
   }
   function flame(cx, base, hgt, color) {
-    var w = hgt * 0.42;
+    var w = hgt * 0.42, gas = color === '#60a5fa';
     return '<path d="M' + cx + ',' + (base - hgt) + ' C' + f1(cx + w) + ',' + f1(base - hgt * 0.55) + ' ' + f1(cx + w * 1.1) + ',' + base + ' ' + cx + ',' + base +
-      ' C' + f1(cx - w * 1.1) + ',' + base + ' ' + f1(cx - w) + ',' + f1(base - hgt * 0.55) + ' ' + cx + ',' + (base - hgt) + ' Z" fill="' + (color || '#fb923c') + '" stroke="#c2410c" stroke-width="2"/>' +
+      ' C' + f1(cx - w * 1.1) + ',' + base + ' ' + f1(cx - w) + ',' + f1(base - hgt * 0.55) + ' ' + cx + ',' + (base - hgt) + ' Z" fill="' + (color || '#fb923c') + '" stroke="' + (gas ? '#1d4ed8' : '#c2410c') + '" stroke-width="2"/>' +
       '<path d="M' + cx + ',' + f1(base - hgt * 0.5) + ' C' + f1(cx + w * 0.45) + ',' + f1(base - hgt * 0.28) + ' ' + f1(cx + w * 0.5) + ',' + base + ' ' + cx + ',' + base +
-      ' C' + f1(cx - w * 0.5) + ',' + base + ' ' + f1(cx - w * 0.45) + ',' + f1(base - hgt * 0.28) + ' ' + cx + ',' + f1(base - hgt * 0.5) + ' Z" fill="#fde047"/>';
+      ' C' + f1(cx - w * 0.5) + ',' + base + ' ' + f1(cx - w * 0.45) + ',' + f1(base - hgt * 0.28) + ' ' + cx + ',' + f1(base - hgt * 0.5) + ' Z" fill="' + (gas ? '#bfdbfe' : '#fde047') + '"/>';
   }
   function bubbles(list, stroke) {
     return list.map(function (b) { return '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#fff" fill-opacity="0.7" stroke="' + (stroke || BLUE) + '" stroke-width="2"/>'; }).join('');
@@ -279,6 +279,9 @@
         grains([[92, 104, 20], [108, 122, 0], [96, 140, 40], [112, 150, 10], [86, 152, 0], [102, 92, 30]]) +
         arrow(165, 100, 235, 100) + glass(300, 46, 160, 80) +
         '<path d="M300,60 L318,156" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>';
+    },
+    'sugar-dissolve': function () {
+      return ICON['salt-dissolve'](); // Both soluble solids use the same unlabelled particle sketch.
     },
     'water-evaporate': function () {
       var sun = '<circle cx="70" cy="62" r="26" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>';

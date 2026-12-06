@@ -151,8 +151,8 @@
       var kid = el('g', { transform: 'translate(145 74)' });
       kid.innerHTML = '<line x1="0" y1="0" x2="0" y2="-16" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-23" r="7" fill="#fcd34d" stroke="#1e293b" stroke-width="2.5"/>' +
         '<line x1="0" y1="-12" x2="-8" y2="-5" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="-12" x2="8" y2="-5" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>';
-      var east = S.biText(32, 88, { vi: 'Đông', en: 'East' }, { size: 13, weight: 800, fill: '#ecfccb', gap: 11 });
-      var west = S.biText(258, 88, { vi: 'Tây', en: 'West' }, { size: 13, weight: 800, fill: '#ecfccb', gap: 11 });
+      var east = S.biText(258, 88, { vi: 'Đông', en: 'East' }, { size: 13, weight: 800, fill: '#ecfccb', gap: 11 });
+      var west = S.biText(32, 88, { vi: 'Tây', en: 'West' }, { size: 13, weight: 800, fill: '#ecfccb', gap: 11 });
       var head = el('g'); head.setAttribute('style', 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round');
       head.appendChild(S.biText(10, 20, title, { size: 15, weight: 800, anchor: 'start', fill: color }));
       var time = el('g'); time.setAttribute('style', 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round');
@@ -175,7 +175,7 @@
       pn.sky.setAttribute('fill', color);
       pn.stars.setAttribute('opacity', (1 - b).toFixed(2));
       var s = model.sunInSky(hour);
-      if (s) { pn.sun.setAttribute('visibility', 'visible'); pn.sun.setAttribute('cx', (26 + s.t * 218).toFixed(1)); pn.sun.setAttribute('cy', (74 - 8 - s.height * 46).toFixed(1)); }
+      if (s) { pn.sun.setAttribute('visibility', 'visible'); pn.sun.setAttribute('cx', (244 - s.t * 218).toFixed(1)); pn.sun.setAttribute('cy', (74 - 8 - s.height * 46).toFixed(1)); }
       else pn.sun.setAttribute('visibility', 'hidden');
       S.clear(pn.time);
       pn.time.appendChild(S.biText(280, 20, { vi: model.clock(hour) + ' ' + PHASES[ph].vi, en: model.clock(hour) + ' ' + PHASES[ph].en }, { size: 15, weight: 800, anchor: 'end', fill: '#1e293b' }));
@@ -183,12 +183,12 @@
 
     // controls
     var slider = h('input.wk-range', { type: 'range', min: 0, max: 359, step: 1, value: 0, 'data-role': 'angle', 'aria-label': KL.i18n.plain({ vi: 'Góc quay của Trái Đất', en: 'How far the Earth has turned' }) });
-    slider.addEventListener('input', function () { update(parseFloat(slider.value), true); });
+    slider.addEventListener('input', function () { update(parseFloat(slider.value)); });
     var spinBtn = h('button.wk-btn.dn-btn', { type: 'button', 'data-role': 'spin', 'aria-pressed': 'false', onclick: function () { spinning = !spinning; drawSpin(); } });
     function drawSpin() { spinBtn.setAttribute('aria-pressed', spinning ? 'true' : 'false'); KL.ui.clear(spinBtn).appendChild(bi(spinning ? { vi: 'Dừng', en: 'Stop' } : { vi: 'Quay', en: 'Spin' })); }
     var jumpBox = h('div.wk-seg', { role: 'group', 'data-role': 'jump' });
     [{ v: 6, l: { vi: 'Bình minh', en: 'Sunrise' } }, { v: 12, l: { vi: 'Trưa', en: 'Noon' } }, { v: 18, l: { vi: 'Hoàng hôn', en: 'Sunset' } }, { v: 0, l: { vi: 'Nửa đêm', en: 'Midnight' } }].forEach(function (j) {
-      jumpBox.appendChild(h('button.dn-btn', { type: 'button', 'data-value': String(j.v), onclick: function () { spinning = false; drawSpin(); update(model.thetaForHour(j.v), false, true); } }, bi(j.l)));
+      jumpBox.appendChild(h('button.dn-btn', { type: 'button', 'data-value': String(j.v), onclick: function () { spinning = false; drawSpin(); update(model.thetaForHour(j.v), true); } }, bi(j.l)));
     });
     var readout = h('div.wk-readout', { 'data-role': 'readout' });
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
@@ -205,14 +205,14 @@
 
     S.drag(svg, hit, {
       start: function (pt) { dragA = angleOf(pt); },
-      move: function (pt) { var a = angleOf(pt); update(theta + model.delta(dragA, a), true); dragA = a; },
+      move: function (pt) { var a = angleOf(pt); update(theta + model.delta(dragA, a)); dragA = a; },
       end: function () {},
-      key: function (dx) { update(theta + (dx > 0 ? 5 : -5), true); }
+      key: function (dx) { update(theta + (dx > 0 ? 5 : -5)); }
     });
     var dragA = 0;
     function angleOf(pt) { return Math.atan2(-(pt.y - CY), pt.x - CX) * 180 / Math.PI; }
 
-    function update(newTheta, user, jumped) {
+    function update(newTheta, jumped) {
       newTheta = model.mod(newTheta, 360);
       var d = model.delta(theta, newTheta);
       if (!jumped && d > 0) total += d;
@@ -222,10 +222,8 @@
       var hMe = model.hour(theta, 'me');
       seen[Math.floor(hMe)] = true;
       var ph = model.phase(hMe);
-      if (user !== undefined || true) {
-        if (ph === 'sunrise' && !done.sunrise) { done.sunrise = true; ctx.done('sunrise'); }
-        if (ph === 'midnight' && !done.midnight) { done.midnight = true; ctx.done('midnight'); }
-      }
+      if (ph === 'sunrise' && !done.sunrise) { done.sunrise = true; ctx.done('sunrise'); }
+      if (ph === 'midnight' && !done.midnight) { done.midnight = true; ctx.done('midnight'); }
       if (total >= 360) ctx.done('turn');
       if (Object.keys(seen).length >= 12) ctx.done('both');
     }
@@ -255,9 +253,9 @@
     }
 
     function frame(dt) {
-      if (spinning) update(theta + (reduce ? 20 : 40) * dt, false);
+      if (spinning) update(theta + (reduce ? 20 : 40) * dt);
     }
-    update(0, false); done.sunrise = false; done.midnight = false;
+    draw();
     var stop = S.animate(host, frame);
     return { destroy: function () { stop(); } };
   }

@@ -154,7 +154,7 @@
 
   KL.registerLesson({
     id: 's5-mixtures',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Lọc nước muối qua giấy lọc thì giữ lại được muối không? Con cùng tìm cách tách các chất ra khỏi hỗn hợp.', 'Can filter paper hold back the salt in salt water? Find out how to separate the substances in a mixture.'),
 
@@ -191,7 +191,7 @@
       hook: {
         scenario: q('Con khuấy một thìa muối vào cốc nước, nước trong veo. Rồi con đổ cốc nước muối qua một cái phễu có lót giấy lọc.',
           'You stir a spoon of salt into a glass of water, and the water is clear. Then you pour it through a funnel lined with filter paper.'),
-        figure: { svg: figHook, alt: q('Cốc nước muối bên trái. Bên phải là phễu lót giấy lọc đặt trên một cái cốc rỗng. Có dấu hỏi ở giấy lọc và ở cốc.', 'A glass of salt water on the left. On the right, a funnel lined with filter paper over an empty glass. Question marks on the paper and the glass.') },
+        figure: { svg: figHook, alt: q('Cốc nước muối bên trái. Bên phải là phễu lót giấy lọc đặt trên một cái cốc rỗng. Có dấu hỏi ở giấy lọc và bên cốc.', 'A glass of salt water on the left. On the right, a funnel lined with filter paper over an empty glass. Question marks on the paper and the glass.') },
         prompt: q('Muối sẽ ở đâu?', 'Where will the salt end up?'),
         options: [
           { text: q('Nằm lại trên giấy lọc', 'It stays on the filter paper') },

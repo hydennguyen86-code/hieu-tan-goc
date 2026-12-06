@@ -669,7 +669,7 @@ test('picTube: plasma 88 (55%) on top, cells 72 (45%) below, 160 in all', () => 
   assert.ok(p.y > plasma.y && p.y < plasma.y + plasma.h && p55.y < plasma.y + plasma.h, 'plasma labels beside the plasma');
   assert.ok(c.y > cells.y - 20 && c45.y <= cells.y + cells.h + 8, 'cell labels beside the cells');
   /* the thin white layer (white cells + platelets) is mentioned and points at the boundary */
-  findEn(picTube, /white cells, platelets/); findEn(picTube, /^red cells$/);
+  findEn(picTube, /^white cells,$/); findEn(picTube, /^platelets$/); findEn(picTube, /^red cells$/);
   const mid = arrows(picTube).find((a) => a.color === '#64748b' && a.y1 > 120 && a.y1 < 136);
   assert.ok(mid && Math.abs(mid.y1 - cells.y) <= 4, 'an arrow to the boundary between plasma and cells');
   /* alt and caption agree with the numbers */

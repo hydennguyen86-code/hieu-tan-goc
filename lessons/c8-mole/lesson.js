@@ -192,7 +192,8 @@
       T(298, 196, 'n = m / M', 'n = m / M', { size: 22, weight: 800, fill: TEAL });
     s += '<rect x="80" y="250" width="240" height="50" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
       T(200, 284, 'MOL', 'MOL', { size: 26, weight: 800, fill: '#4c1d95' });
-    s += box(8, 322, 188, 230, BLUE) + D.cube(58, 376, 70) + lab(102, 476, '1 mol khí: 24,79 L', '1 mol of gas: 24.79 L', BLUE, 16) +
+    s += box(8, 322, 188, 230, BLUE) + D.cube(58, 345, 70) + lab(102, 446, 'cạnh ≈ 29 cm', 'side ≈ 29 cm', BLUE, 18) +
+      lab(102, 486, '24,79 L / mol', '24.79 L / mol', BLUE, 18) +
       lab(102, 524, 'n = V / 24,79', 'n = V / 24.79', BLUE, 17);
     s += box(204, 322, 188, 230, ORANGE) +
       D.balloon(250, 372, 'H2', D.GAS_COLOR.H2[0], D.GAS_COLOR.H2[1], 36) + D.balloon(340, 410, 'CO2', D.GAS_COLOR.CO2[0], D.GAS_COLOR.CO2[1], -1) +
@@ -214,7 +215,7 @@
 
   KL.registerLesson({
     id: 'c8-mole',
-    version: 1,
+    version: 2,
     minutes: 40,
     summary: { vi: 'Nguyên tử nhỏ đến mức không ai đếm từng hạt được. Nhà hoá học đếm theo từng "gói" rất lớn gọi là mol, rồi cân và đo thể tích.', en: 'Atoms are far too small to count one by one. Chemists count them in huge "packets" called moles, then weigh them and measure volumes.' },
 

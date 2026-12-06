@@ -175,7 +175,10 @@
       function () { return st.big; }, function (v) { st.big = v; fixSmall(); smallSeg.redraw(); drawEx(); }, 'big');
     smallSeg = seg({ vi: 'Đổi ra tờ nhỏ', en: 'Swap for small notes' }, DENOMS.slice(0, 6).map(function (d) {
       return { value: d, label: String(model.fmtVi(d)), disabled: function () { var n = model.exchange(st.big, d); return n === null || n > 24; } };
-    }), function () { return st.small; }, function (v) { st.small = v; drawEx(); }, 'small');
+    }), function () { return st.small; }, function (v) { st.small = v;
+        st.ex[st.big + ':' + st.small] = true;
+        if (st.ex['10000:1000'] && st.ex['50000:10000']) ctx.done('exchange');
+        drawEx(); }, 'small');
     var exBig = h('div', { style: 'line-height:0' });
     var exSmall = h('div.mn-ex', { 'data-role': 'ex-small' });
     var exOut = h('div.wk-readout', { 'data-role': 'ex-out' });
@@ -195,8 +198,6 @@
       exOut.appendChild(bi({ vi: n + ' × ' + model.fmtVi(st.small) + ' = ' + model.fmtVi(st.big), en: n + ' × ' + model.fmtEn(st.small) + ' = ' + model.fmtEn(st.big) }, 'span', 'wk-value'));
       KL.ui.clear(exMsg).appendChild(bi({ vi: 'Tờ lớn và ' + n + ' tờ nhỏ có cùng giá trị ' + model.fmtVi(st.big) + ' đồng. Đổi tiền chỉ đổi số tờ, không đổi số tiền.',
         en: 'The big note and the ' + n + ' small notes are worth the same: ' + model.fmtEn(st.big) + ' dong. Swapping changes the number of notes, not the amount of money.' }));
-      st.ex[st.big + ':' + st.small] = true;
-      if (st.ex['10000:1000'] && st.ex['50000:10000']) ctx.done('exchange');
     }
 
     lab.appendChild(shopPane);
