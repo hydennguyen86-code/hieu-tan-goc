@@ -6,13 +6,14 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { load } = require('./helpers');
+const { load, pathScripts } = require('./helpers');
 
 // Vật lý 7 và Hoá học 7 do Codex giữ: chưa thêm sơ đồ nối ở nhánh này.
 const SKIP_FIGURE = (id) => /^[pc]7-/.test(id);
 
 test('every lesson across the app have visual connect SVG bridges, summary.links, and 100% skill coverage', () => {
-  const { KL } = load({ lessons: true });
+  const { KL, run } = load({ lessons: true });
+  pathScripts().forEach(run);
   const allLessons = KL.manifest.lessons.map((m) => m.id);
   assert.ok(allLessons.length >= 151, `expected at least 151 lessons, got ${allLessons.length}`);
 
