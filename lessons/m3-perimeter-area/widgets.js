@@ -35,7 +35,7 @@
   function rectLab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
     var st = { mode: 'free', w: 4, h: 3, tried: {}, changed: false };
-    var CELL = 28, X0 = 44, Y0 = 36;
+    var CELL = 24, X0 = 52, Y0 = 46;   // labels are size 30 (about 15px on a phone): the grid leaves room for them
     KL.ui.addStyle('m3-perimeter-area', '.pa-lab .wk-seg button{min-height:46px}.pa-pane[hidden]{display:none}.pa-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem}.pa-log{margin:.2rem 0 0;padding-left:1.3rem;font-weight:700;font-size:.9rem;min-height:1.4rem}');
     var wrap = h('div.pa-lab');
     host.appendChild(wrap);
@@ -118,20 +118,21 @@
       });
       dyn.appendChild(el('rect', { x: X0, y: Y0, width: w * CELL, height: hh * CELL, fill: 'none', stroke: '#ea580c', 'stroke-width': 7, 'stroke-linejoin': 'round', 'pointer-events': 'none' }));
       // side labels
-      dyn.appendChild(el('text', { x: X0 + w * CELL / 2, y: Y0 - 10, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#c2410c', text: w + ' cm' }));
-      dyn.appendChild(el('text', { x: X0 + w * CELL + 36, y: Y0 + hh * CELL / 2 + 6, 'text-anchor': 'start', 'font-size': 18, 'font-weight': 800, fill: '#c2410c', text: hh + ' cm' }));
+      dyn.appendChild(el('text', { x: X0 + w * CELL / 2, y: Y0 - 12, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#c2410c', text: w + ' cm' }));
+      var ly = Y0 + hh * CELL / 2;   // the vertical side is labelled on the left, written upwards, so it never runs into the panel
+      dyn.appendChild(el('text', { x: X0 - 14, y: ly, transform: 'rotate(-90 ' + (X0 - 14) + ' ' + ly + ')', 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#c2410c', text: hh + ' cm' }));
       // right panel
-      var tx = 480;
-      dyn.appendChild(S.biText(tx, 70, { vi: 'Chu vi (đường viền cam)', en: 'Perimeter (orange border)' }, { size: 18, weight: 800, fill: '#c2410c' }));
-      dyn.appendChild(S.biText(tx, 118, { vi: '(' + w + ' + ' + hh + ') × 2 = ' + P + ' cm', en: '(' + w + ' + ' + hh + ') × 2 = ' + P + ' cm' }, { size: 24, weight: 800, fill: '#c2410c' }));
-      dyn.appendChild(S.biText(tx, 190, { vi: 'Diện tích (ô tím)', en: 'Area (purple squares)' }, { size: 18, weight: 800, fill: '#6d28d9' }));
-      dyn.appendChild(S.biText(tx, 238, { vi: w + ' × ' + hh + ' = ' + A + ' cm²', en: w + ' × ' + hh + ' = ' + A + ' cm²' }, { size: 24, weight: 800, fill: '#6d28d9' }));
-      dyn.appendChild(S.biText(tx, 300, { vi: 'Mỗi ô: 1 cm × 1 cm', en: 'Each square: 1 cm × 1 cm' }, { size: 16, weight: 700, fill: C.muted }));
+      var tx = 468;
+      dyn.appendChild(S.biText(tx, 60, { vi: 'Chu vi (viền cam)', en: 'Perimeter (orange border)' }, { size: 30, weight: 800, fill: '#c2410c' }));
+      dyn.appendChild(S.biText(tx, 134, { vi: '(' + w + ' + ' + hh + ') × 2 = ' + P + ' cm', en: '(' + w + ' + ' + hh + ') × 2 = ' + P + ' cm' }, { size: 30, weight: 800, fill: '#c2410c' }));
+      dyn.appendChild(S.biText(tx, 206, { vi: 'Diện tích (ô tím)', en: 'Area (purple squares)' }, { size: 30, weight: 800, fill: '#6d28d9' }));
+      dyn.appendChild(S.biText(tx, 280, { vi: w + ' × ' + hh + ' = ' + A + ' cm²', en: w + ' × ' + hh + ' = ' + A + ' cm²' }, { size: 30, weight: 800, fill: '#6d28d9' }));
       handle.setAttribute('cx', X0 + w * CELL); handle.setAttribute('cy', Y0 + hh * CELL); handle.style.display = st.mode === 'free' ? '' : 'none';
       // readout + message
       KL.ui.clear(out);
       out.appendChild(bi({ vi: 'Chu vi: ' + P + ' cm', en: 'Perimeter: ' + P + ' cm' }, 'span', 'wk-value'));
       out.appendChild(bi({ vi: 'Diện tích: ' + A + ' cm²', en: 'Area: ' + A + ' cm²' }, 'span', 'wk-value'));
+      out.appendChild(bi({ vi: 'Mỗi ô: 1 cm × 1 cm', en: 'Each square: 1 cm × 1 cm' }, 'span', 'wk-value'));
       var m;
       if (st.mode === 'rope') {
         var areas = Object.keys(st.tried).map(function (k) { return st.tried[k]; }), distinct = areas.filter(function (a, i2) { return areas.indexOf(a) === i2; });

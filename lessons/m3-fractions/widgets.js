@@ -59,7 +59,7 @@
 
     /* ---------- ONE ---------- */
     var onePane = h('div.fr3-pane');
-    var oneSvg = S.create(640, 250, { alt: { vi: 'Một cái bánh cắt thành các phần', en: 'A cake cut into pieces' } });
+    var oneSvg = S.create(640, 272, { alt: { vi: 'Một cái bánh cắt thành các phần', en: 'A cake cut into pieces' } });
     var oneOut = h('div.wk-readout', { 'data-role': 'one-out' });
     var oneMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
     onePane.appendChild(oneSvg);
@@ -94,7 +94,7 @@
         oneSvg.appendChild(node);
       }
       if (st.shape === 'bar') oneSvg.appendChild(el('rect', { x: 40, y: 40, width: 560, height: 150, fill: 'none', stroke: '#78350f', 'stroke-width': 5, 'pointer-events': 'none' }));
-      oneSvg.appendChild(S.biText(320, 228, { vi: 'Chạm vào một phần để tô màu', en: 'Tap a piece to colour it' }, { size: 17, fill: C.muted, weight: 700 }));
+      oneSvg.appendChild(S.biText(320, 232, { vi: 'Chạm vào một phần để tô màu', en: 'Tap a piece to colour it' }, { size: 30, fill: C.muted, weight: 700 }));
       var eq = model.allEqual(sizes);
       KL.ui.clear(oneOut);
       oneOut.appendChild(bi(eq ? { vi: st.n + ' phần bằng nhau', en: st.n + ' equal pieces' } : { vi: st.n + ' phần không bằng nhau', en: st.n + ' pieces, NOT equal' }, 'span', 'wk-value'));
@@ -110,7 +110,7 @@
 
     /* ---------- COMPARE ---------- */
     var cmpPane = h('div.fr3-pane');
-    var cmpSvg = S.create(640, 275, { alt: { vi: 'Hai thanh bánh bằng nhau, một thanh chia ít phần, một thanh chia nhiều phần', en: 'Two equal cakes, one cut in fewer pieces and one in more' } });
+    var cmpSvg = S.create(640, 310, { alt: { vi: 'Hai thanh bánh bằng nhau, một thanh chia ít phần, một thanh chia nhiều phần', en: 'Two equal cakes, one cut in fewer pieces and one in more' } });
     var cmpOut = h('div.wk-readout', { 'data-role': 'cmp-out' });
     var cmpMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'cmp-msg' });
     cmpPane.appendChild(cmpSvg);
@@ -121,10 +121,10 @@
     cmpPane.appendChild(cmpOut); cmpPane.appendChild(cmpMsg);
     function drawCmp(touched) {
       S.clear(cmpSvg);
-      [[st.a, 10], [st.b, 140]].forEach(function (p) {
+      [[st.a, 10], [st.b, 164]].forEach(function (p) {
         var n = p[0], y = p[1];
         for (var i = 0; i < n; i++) cmpSvg.appendChild(el('rect', { x: 40 + i * 560 / n, y: y, width: 560 / n, height: 70, fill: i === 0 ? '#f59e0b' : '#fef3c7', stroke: '#78350f', 'stroke-width': 4 }));
-        cmpSvg.appendChild(S.biText(320, y + 100, { vi: '1/' + n + ' (' + WORDS[n].vi + ')', en: '1/' + n + ' (' + WORDS[n].en + ')' }, { size: 16, weight: 800, fill: C.ink }));
+        cmpSvg.appendChild(S.biText(320, y + 104, { vi: '1/' + n + ' (' + WORDS[n].vi + ')', en: '1/' + n + ' (' + WORDS[n].en + ')' }, { size: 30, weight: 800, fill: C.ink }));
       });
       var res = model.bigger(st.a, st.b);
       KL.ui.clear(cmpOut);
@@ -139,7 +139,7 @@
 
     /* ---------- GROUP ---------- */
     var grpPane = h('div.fr3-pane');
-    var grpSvg = S.create(640, 250, { alt: { vi: 'Các viên bi chia thành các nhóm bằng nhau', en: 'Marbles split into equal groups' } });
+    var grpSvg = S.create(640, 262, { alt: { vi: 'Các viên bi chia thành các nhóm bằng nhau', en: 'Marbles split into equal groups' } });
     var grpOut = h('div.wk-readout', { 'data-role': 'grp-out' });
     var grpMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'grp-msg' });
     grpPane.appendChild(grpSvg);
@@ -153,7 +153,7 @@
       S.clear(grpSvg);
       if (share === null) {
         for (var i = 0; i < st.total; i++) grpSvg.appendChild(el('circle', { cx: 60 + (i % 8) * 70, cy: 70 + Math.floor(i / 8) * 70, r: 22, fill: '#e2e8f0', stroke: '#64748b', 'stroke-width': 3 }));
-        grpSvg.appendChild(S.biText(320, 220, { vi: 'Không chia đều được', en: 'Cannot be shared equally' }, { size: 22, weight: 800, fill: C.red }));
+        grpSvg.appendChild(S.biText(320, 220, { vi: 'Không chia đều được', en: 'Cannot be shared equally' }, { size: 30, weight: 800, fill: C.red }));
       } else {
         var gw = 600 / n, k = 0;
         for (var g = 0; g < n; g++) {
@@ -162,7 +162,7 @@
           var cols = Math.max(1, Math.floor((gw - 24) / 34));
           for (var m = 0; m < share; m++, k++) grpSvg.appendChild(el('circle', { cx: gx + 22 + (m % cols) * 34, cy: 44 + Math.floor(m / cols) * 34, r: 13, fill: g === 0 ? '#f59e0b' : PAL[(g + 2) % PAL.length], stroke: '#334155', 'stroke-width': 2.5 }));
         }
-        grpSvg.appendChild(S.biText(320, 212, { vi: '1/' + n + ' của ' + st.total + ' = ' + st.total + ' : ' + n + ' = ' + share, en: '1/' + n + ' of ' + st.total + ' = ' + st.total + ' ÷ ' + n + ' = ' + share }, { size: 22, weight: 800, fill: C.purple }));
+        grpSvg.appendChild(S.biText(320, 212, { vi: '1/' + n + ' của ' + st.total + ' = ' + st.total + ' : ' + n + ' = ' + share, en: '1/' + n + ' of ' + st.total + ' = ' + st.total + ' ÷ ' + n + ' = ' + share }, { size: 30, weight: 800, fill: C.purple }));
       }
       KL.ui.clear(grpOut);
       grpOut.appendChild(bi(share === null ? { vi: st.total + ' không chia đều cho ' + n + ' nhóm', en: st.total + ' cannot split equally into ' + n + ' groups' } : { vi: 'Một nhóm có ' + share + ' viên', en: 'One group has ' + share + ' marbles' }, 'span', 'wk-value'));
