@@ -188,7 +188,7 @@
       '.ch-step{display:flex;align-items:center;gap:.4rem;flex:1 1 9rem}.ch-step .wk-btn{min-width:48px;min-height:48px;font-size:1.3rem;font-weight:800;flex:0 0 auto}' +
       '.ch-step .ch-n{min-width:2rem;text-align:center;font-size:1.3rem;font-weight:800}.ch-dot{display:inline-block;width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid #334155;vertical-align:middle}' +
       '.ch-tally{font-weight:700}');
-    var st = { view: 'guess', boxId: 'B', color: 'blue', guess: null, oops: null, draws: [], job: 0, mine: { red: 2, blue: 1, yellow: 0 }, jobsDone: {}, jobMsg: null };
+    var st = { view: 'guess', boxId: 'B', color: 'blue', guess: null, oops: null, guessed: false, draws: [], job: 0, mine: { red: 2, blue: 1, yellow: 0 }, jobsDone: {}, jobMsg: null };
     var wrap = h('div.ch-lab');
     host.appendChild(wrap);
 
@@ -221,7 +221,7 @@
     wrap.appendChild(gPane);
     var boxSeg = seg({ vi: 'Hộp', en: 'Box' }, 'box', function () {
       return BOXES.map(function (b) { var d = describe(b.box); return { value: b.id, label: { vi: b.id + ': ' + d.vi, en: b.id + ': ' + d.en } }; });
-    }, function () { return st.boxId; }, function (v) { st.boxId = v; st.guess = null; st.oops = null; st.draws = []; drawGuess(); });
+    }, function () { return st.boxId; }, function (v) { st.boxId = v; st.guess = null; st.oops = null; st.guessed = false; st.draws = []; drawGuess(); });
     var colorSeg = seg({ vi: 'Không nhìn, lấy 1 viên. Sự kiện:', en: 'Without looking, take 1. The event:' }, 'color', function () {
       return ORDER.map(function (c) { return { value: c, label: { vi: 'Lấy được bi ' + COLORS[c].vi, en: 'Getting ' + COLORS[c].en } }; });
     }, function () { return st.color; }, function (v) { st.color = v; st.guess = null; st.oops = null; drawGuess(); });
@@ -244,7 +244,10 @@
       var box = curBox();
       st.guess = g;
       st.oops = diagnose(box, st.color, g);
-      if (!st.oops) ctx.done(kind(box, st.color));   // task ids: 'certain', 'possible', 'impossible'
+      st.guessed = true;   // predict first: the draws count for the task only after a guess on this box
+      var k = kind(box, st.color), n = count(box, st.color);
+      // task ids 'certain', 'impossible', 'possible'; 'possible' is the "fewer is still possible" case the task asks about
+      if (!st.oops && (k !== 'possible' || n < box.length - n)) ctx.done(k);
       drawGuess();
     }
     function drawOne() {
@@ -252,7 +255,7 @@
       st.draws.push(c);
       drawGuess();
       var colours = ORDER.filter(function (x) { return count(box, x); });
-      if (colours.length > 1 && st.draws.length >= DRAWS_FOR_TASK) ctx.done('draw');
+      if (st.guessed && colours.length > 1 && st.draws.length >= DRAWS_FOR_TASK) ctx.done('draw');
     }
     function drawGuess() {
       var box = curBox(), d = describe(box), last = st.draws.length ? st.draws[st.draws.length - 1] : null;
@@ -271,7 +274,7 @@
       var n = st.draws.length, k = kind(box, st.color), C = COLORS[st.color], hit = count(st.draws, st.color);
       var say = k === 'certain' ? { vi: 'Bốc ' + n + ' lần, lần nào cũng ra bi ' + C.vi + '. Hộp chỉ có màu đó.', en: n + ' picks, ' + C.en + ' every time. The box has only that colour.' }
         : k === 'impossible' ? { vi: 'Bốc ' + n + ' lần, chưa lần nào ra bi ' + C.vi + ', và sẽ không bao giờ ra.', en: n + ' picks and never ' + C.en + '. It will never come out.' }
-        : hit && hit < n ? { vi: 'Bốc ' + n + ' lần: ' + hit + ' lần ra bi ' + C.vi + ', các lần khác ra màu khác. Lúc có, lúc không: có thể.', en: n + ' picks: ' + C.en + ' ' + hit + ' times, another colour the other times. Sometimes yes, sometimes no: possible.' }
+        : hit && hit < n ? { vi: 'Bốc ' + n + ' lần: ' + hit + ' lần ra bi ' + C.vi + ', các lần khác ra màu khác. Lúc có, lúc không: có thể.', en: n + ' picks: ' + C.en + ' ' + (hit === 1 ? 'once' : hit + ' times') + ', another colour the other times. Sometimes yes, sometimes no: possible.' }
         : { vi: 'Bốc ' + n + ' lần, ' + (hit ? 'lần nào cũng ra bi ' + C.vi : 'chưa ra bi ' + C.vi) + '. Nhưng hộp vẫn có cả màu khác và bi ' + C.vi + ', nên vẫn chỉ là có thể. Bốc thêm xem.', en: n + ' picks, ' + (hit ? C.en + ' every time' : 'no ' + C.en + ' yet') + '. But the box still holds ' + C.en + ' and other colours, so it is only possible. Pick some more.' };
       tally.appendChild(bi(say, 'p'));
     }

@@ -162,6 +162,59 @@ D['m3-data-tables'] = async function (page) {
   await waitAll(page, 'm3-data-tables', ['read-cell', 'compare-row', 'total-column', 'tally-morning', 'tally-afternoon']);
 };
 
+/* Predict from the contents of the box, draw six times from a mixed box, then build all three boxes. */
+D['m3-chance'] = async function (page) {
+  async function guess(box, color, kind) {
+    await pick(page, 'box', box);
+    await pick(page, 'color', color);
+    await pick(page, 'guess', kind);
+  }
+  const feedback = (role, marker) => page.locator(EX + '[data-role="' + role + '"] [' + marker + ']');
+  const tweak = (role, color) => tap(page, '[data-role="' + role + '"][data-color="' + color + '"]');
+
+  await pick(page, 'view', 'guess');
+  // predict first: draws before any guess on this box do not tick the task
+  await pick(page, 'box', 'B');
+  await taps(page, '[data-role="draw"]', 6);
+  await page.waitForTimeout(200);
+  if (await checked(page, 'draw')) throw new Error('m3-chance: "draw" ticked before any guess');
+  for (const [box, color, kind, error] of [
+    ['C', 'blue', 'impossible', 'few'],
+    ['C', 'red', 'certain', 'many'],
+    ['B', 'yellow', 'possible', 'not-there']
+  ]) {
+    await guess(box, color, kind);
+    await feedback('msg', 'data-oops="' + error + '"').waitFor();
+  }
+  for (const [box, color, kind] of [
+    ['A', 'red', 'certain'], ['B', 'yellow', 'impossible'], ['C', 'blue', 'possible']
+  ]) {
+    await guess(box, color, kind);
+    await feedback('msg', 'data-right').waitFor();
+    await waitTask(page, kind);
+  }
+  await taps(page, '[data-role="draw"]', 6);
+  await waitTask(page, 'draw');
+
+  await pick(page, 'view', 'self');
+  await pick(page, 'job', '0'); // starts with 2 red and 1 blue; only blue is allowed for this job
+  await tap(page, '[data-role="check-box"]');
+  await feedback('self-msg', 'data-oops="others"').waitFor();
+  await tweak('less', 'red');
+  await tweak('less', 'red');
+  await tap(page, '[data-role="check-box"]');
+  await feedback('self-msg', 'data-right').waitFor();
+
+  await pick(page, 'job', '1'); // the blue-only box already makes yellow impossible
+  await tap(page, '[data-role="check-box"]');
+  await feedback('self-msg', 'data-right').waitFor();
+  await pick(page, 'job', '2');
+  await tweak('more', 'red'); // red and blue make red possible
+  await tap(page, '[data-role="check-box"]');
+  await feedback('self-msg', 'data-right').waitFor();
+  await waitAll(page, 'm3-chance', ['certain', 'impossible', 'possible', 'draw', 'self']);
+};
+
 
 /* ---- Toán 3: numbers and column operations to 100 000 ---- */
 

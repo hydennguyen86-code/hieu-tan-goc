@@ -1,0 +1,456 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load } = require('./helpers');
+
+const id = 'm3-chance';
+const examId = 'toan3-t5';
+const widget = id + '/marble-box';
+const { KL, run } = load({ lessons: [id], exams: [examId] });
+run('js/skill-map.js');
+const model = KL.widgets[widget].model;
+const lesson = KL.lessons[id];
+const { hook, explore, why, summary, practice, apply, review } = lesson.steps;
+const questions = [...why.blocks.filter((b) => b.type === 'check').map((b) => b.question),
+  ...practice.questions, ...apply.questions];
+const question = (qid) => questions.find((q) => q.id === qid);
+const colors = ['red', 'blue', 'yellow'];
+const kinds = ['certain', 'possible', 'impossible'];
+const languages = ['vi', 'en'];
+
+function* boxes() {
+  for (let red = 0; red <= 10; red++) {
+    for (let blue = 0; blue <= 10 - red; blue++) {
+      for (let yellow = 0; yellow <= 10 - red - blue; yellow++) {
+        yield [...Array(red).fill('red'), ...Array(blue).fill('blue'), ...Array(yellow).fill('yellow')];
+      }
+    }
+  }
+}
+
+function kindByDefinition(box, color) {
+  if (!box.length) return null;
+  if (!box.includes(color)) return 'impossible';
+  return box.every((marble) => marble === color) ? 'certain' : 'possible';
+}
+
+function assertBilingual(text, label) {
+  for (const lang of languages) {
+    assert.equal(typeof text?.[lang], 'string', label + ' ' + lang);
+    assert.ok(text[lang].trim(), label + ' ' + lang);
+  }
+}
+
+test('kind and diagnose agree with the definition for every box of up to ten marbles', () => {
+  for (const box of boxes()) {
+    for (const color of colors) {
+      const truth = kindByDefinition(box, color);
+      const label = `[${box}] drawing ${color}`;
+      assert.equal(model.kind(box, color), truth, label);
+      const hits = box.filter((marble) => marble === color).length;
+      const others = box.length - hits;
+      for (const guess of box.length ? kinds : [null]) {
+        const diagnosis = model.diagnose(box, color, guess);
+        const context = `${label}, guessed ${guess}`;
+        if (guess === truth) {
+          assert.equal(diagnosis, null, context);
+        } else {
+          const expected = truth === 'impossible' ? 'not-there' : truth === 'certain' ? 'only'
+            : guess === 'impossible' ? (hits < others ? 'few' : 'there')
+            : hits > others ? 'many' : 'other';
+          assert.equal(diagnosis?.kind, expected, context);
+          assertBilingual(diagnosis, context);
+        }
+      }
+    }
+  }
+});
+
+test('the three build-a-box jobs accept exactly the valid boxes and name each error', () => {
+  const jobs = [
+    { color: 'blue', want: 'certain', errors: { impossible: 'none', possible: 'others' } },
+    { color: 'yellow', want: 'impossible', errors: { possible: 'has', certain: 'has' } },
+    { color: 'red', want: 'possible', errors: { impossible: 'none', certain: 'only' } }
+  ];
+  assert.deepEqual(Array.from(model.JOBS, ({ color, want }) => ({ color, want })),
+    jobs.map(({ color, want }) => ({ color, want })));
+  for (const box of boxes()) {
+    jobs.forEach(({ color, want, errors }, i) => {
+      const truth = kindByDefinition(box, color);
+      const result = model.checkJob(box, model.JOBS[i]);
+      const context = `job ${i}, [${box}]`;
+      if (truth === want) {
+        assert.equal(result, null, context);
+      } else {
+        assert.equal(result?.kind, truth === null ? 'empty' : errors[truth], context);
+        assertBilingual(result, context);
+      }
+    });
+  }
+});
+
+function marks(svg, element, className) {
+  return Array.from(svg.matchAll(new RegExp('<' + element + '\\b[^>]*>', 'g')), ([tag]) => tag)
+    .filter((tag) => tag.match(/\bclass="([^"]+)"/)?.[1].split(/\s+/).includes(className));
+}
+const attr = (tag, name) => tag.match(new RegExp('\\s' + name + '="([^"]+)"'))?.[1];
+const colored = (svg, element, cls) => marks(svg, element, cls).map((tag) => attr(tag, 'data-color'));
+
+function picture(svg) {
+  return {
+    marbles: colored(svg, 'circle', 'marble'),
+    sectors: colored(svg, 'path', 'sector'),
+    cards: marks(svg, 'g', 'ncard').map((tag) => Number(attr(tag, 'data-value')))
+  };
+}
+
+function marbleCounts(marbles) {
+  for (const color of marbles) assert.ok(colors.includes(color), 'unrecognized marble color ' + color);
+  return colors.map((color) => marbles.filter((marble) => marble === color).length);
+}
+
+function* figures(value) {
+  if (!value || typeof value !== 'object') return;
+  if (typeof value.svg === 'string') yield value;
+  for (const child of Object.values(value)) yield* figures(child);
+}
+
+const [classification, transfer] = why.blocks.filter((b) => b.type === 'chain');
+const transformation = why.blocks.find((b) => b.type === 'figure');
+const [certainPoint, possiblePoint, impossiblePoint, fewerPoint] = summary.keyPoints;
+
+// Counts in red, blue, yellow order. The apply questions with pictures share the fair illustration.
+const questionPictures = {
+  'c-kind': { box: [2, 3, 0] },
+  'c-make': { box: [3, 2, 0] },
+  'c-spin': { spinner: ['blue', 'blue', 'blue', 'blue'] },
+  'p-kind': { box: [3, 1, 0] },
+  'p-few': { box: [4, 1, 0] },
+  'p-spin': { spinner: ['red', 'blue', 'yellow'] },
+  'p-cards': { cards: [2, 5, 8, 9] },
+  'p-sort': { box: [3, 2, 0] },
+  'p-make': { box: [3, 2, 0] },
+  'p-whatif': { box: [5, 0, 0] },
+  'p-remove': { box: [3, 2, 0] },
+  'a-prize': { shared: true },
+  'a-yellow': { shared: true },
+  'a-fair': { shared: true },
+  'a-self': null
+};
+
+const colorWords = {
+  vi: ['đỏ', 'xanh', 'vàng'],
+  en: colors
+};
+function statedCounts(text, lang, balls) {
+  return colorWords[lang].map((word) => {
+    const noun = lang === 'vi' ? `(?:${balls ? 'bóng' : 'bi'} )?` : '';
+    const plural = lang === 'en' ? 's?' : '';
+    const regex = new RegExp(`(\\d+) ${noun}${word}${plural}(?![\\p{L}])`, 'iu');
+    return Number(text.match(regex)?.[1] || 0);
+  });
+}
+
+function checkPicture(fig, expected, label) {
+  assert.ok(fig?.svg, label + ' has an SVG');
+  assertBilingual(fig.alt, label + ' alt');
+  const { marbles, sectors, cards } = picture(fig.svg);
+  assert.deepEqual(marbleCounts(marbles), expected.box || [0, 0, 0], label + ' marbles');
+  assert.deepEqual(sectors, expected.spinner || [], label + ' sectors');
+  assert.deepEqual(cards, expected.cards || [], label + ' cards');
+
+  for (const lang of languages) {
+    const alt = fig.alt[lang];
+    if (expected.box && !expected.alt && !expected.groups) {
+      assert.deepEqual(statedCounts(alt, lang, label === 'apply'), expected.box, label + ' alt ' + lang);
+    }
+    if (expected.alt) assert.match(alt, expected.alt[lang], label + ' alt ' + lang);
+    if (expected.spinner) {
+      assert.match(alt, new RegExp(`\\b${sectors.length}\\b`), label + ' sector count in ' + lang + ' alt');
+      if (new Set(sectors).size > 1) {
+        const listed = alt.split(':')[1].split('.')[0].trim().split(/,\s*/);
+        assert.deepEqual(listed, sectors.map((c) => colorWords[lang][colors.indexOf(c)]), label + ' sector colors in ' + lang + ' alt');
+      } else {
+        assert.ok(alt.includes(colorWords[lang][colors.indexOf(sectors[0])]), label + ' sector color in ' + lang + ' alt');
+      }
+    }
+    if (expected.cards) {
+      const listed = alt.match(/\d+(?:, \d+)+/)[0].split(', ').map(Number);
+      assert.deepEqual(listed, cards, label + ' card numbers in ' + lang + ' alt');
+    }
+  }
+  if (expected.groups) {
+    const groups = Array.from(fig.svg.matchAll(/<g transform="[^"]+">([\s\S]*?)<\/g>/g),
+      ([, group]) => marbleCounts(picture(group).marbles));
+    assert.deepEqual(groups, expected.groups, label + ' boxes in reading order');
+  }
+  if (expected.cards) {
+    const printed = Array.from(fig.svg.matchAll(/<g\b[^>]*class="ncard"[^>]*>[\s\S]*?<text\b[^>]*>(\d+)<\/text>/g),
+      ([, number]) => Number(number));
+    assert.deepEqual(printed, cards, label + ' numbers printed on the cards');
+  }
+  assert.deepEqual(colored(fig.svg, 'circle', 'missing'), expected.crossed || [], label + ' crossed-out colors');
+}
+
+test('every lesson SVG agrees with the marble colors, sectors or card values in its description', () => {
+  const absent = { box: [3, 2, 0], crossed: ['yellow'], alt: { vi: /không có bi vàng/i, en: /no yellow/i } };
+  const removed = { box: [6, 2, 0], groups: [[3, 2, 0], [3, 0, 0]], crossed: ['blue', 'blue'] };
+  const entries = [
+    ['hook', hook.figure, { box: [4, 1, 0] }],
+    ['why impossible', classification.items[0], { box: [3, 2, 0], crossed: ['yellow'] }],
+    ['why certain', classification.items[1], { box: [5, 0, 0], alt: { vi: /5 bi, cả 5 đều đỏ/, en: /5 marbles, all red/ } }],
+    ['why possible', classification.items[2], { box: [3, 2, 0] }],
+    ['why box change', transformation, { ...removed, alt: { vi: /3 bi đỏ, 2 bi xanh.*chỉ còn 3 bi đỏ/, en: /3 red and 2 blue.*only 3 red.*2 blue marbles/ } }],
+    ['why spinner', transfer.items[0], { spinner: ['red', 'blue', 'red', 'blue'], crossed: ['yellow'] }],
+    ['why cards', transfer.items[1], { cards: [2, 5, 8, 9] }],
+    ['summary', summary.figure, { box: [11, 4, 0], groups: [[5, 0, 0], [3, 2, 0], [3, 2, 0]],
+      alt: { vi: /5 bi đỏ.*3 đỏ 2 xanh.*3 đỏ 2 xanh/, en: /5 red.*3 red and 2 blue.*3 red and 2 blue/ } }],
+    ['key point certain', certainPoint, { box: [5, 0, 0] }],
+    ['key point possible', possiblePoint, { box: [3, 2, 0] }],
+    ['key point impossible', impossiblePoint, absent],
+    ['key point fewer', fewerPoint, { box: [4, 1, 0] }],
+    ['apply', apply.figure, { box: [4, 2, 0] }]
+  ];
+  const cards = {
+    'r-certain': { box: [5, 0, 0] },
+    'r-impossible': absent,
+    'r-possible': null,
+    'r-few': { box: [4, 1, 0] },
+    'r-many': null,
+    'r-make': { ...removed, alt: { vi: /Bỏ 2 bi xanh.*chỉ còn bi đỏ/i, en: /2 blues taken out.*only reds/i } }
+  };
+  assert.deepEqual(Array.from(review.cards, (card) => card.id).sort(), Object.keys(cards).sort());
+  for (const card of review.cards) {
+    if (cards[card.id]) entries.push([card.id, card.figure, cards[card.id]]);
+    else assert.equal(card.figure, undefined, card.id);
+  }
+
+  assert.deepEqual(questions.map((q) => q.id).sort(), Object.keys(questionPictures).sort());
+  for (const q of questions) {
+    const expected = questionPictures[q.id];
+    if (expected && !expected.shared) entries.push([q.id, q.figure, expected]);
+    else assert.equal(q.figure, undefined, q.id);
+  }
+  for (const [label, fig, expected] of entries) checkPicture(fig, expected, label);
+  assert.deepEqual([...figures(lesson)].map((f) => f.svg).sort(), entries.map(([, f]) => f.svg).sort());
+
+  for (const [text, q] of [[hook.scenario, hook], [question('c-kind').prompt, question('c-kind')],
+    [question('c-make').prompt, question('c-make')], [question('p-whatif').prompt, question('p-whatif')],
+    [question('p-whatif').variants[0].prompt, question('p-whatif')],
+    ...review.cards.filter((card) => ['r-few', 'r-make'].includes(card.id)).map((card) => [card.front, card])]) {
+    const startBox = picture(q.figure.svg).marbles;
+    const expected = q.id === 'r-make' ? [3, 2, 0] : marbleCounts(startBox);
+    for (const lang of languages) assert.deepEqual(statedCounts(text[lang].split('.')[0], lang), expected);
+  }
+  const hookBox = picture(hook.figure.svg).marbles;
+  assert.equal(model.kind(hookBox, 'red'), 'possible');
+  assert.equal(model.kind(hookBox, 'blue'), 'possible');
+  assert.match(hook.options[hook.answer].text.vi, /Chưa đúng, vì có thể lấy phải bi xanh/);
+});
+
+const labels = {
+  certain: { vi: 'chắc chắn', en: 'certain' },
+  possible: { vi: 'có thể', en: 'possible' },
+  impossible: { vi: 'không thể', en: 'impossible' }
+};
+
+// Map "this outcome satisfies the event" to a color so kind can classify card predicates and
+// events such as red OR blue, including absent colors like purple which the box model never holds.
+const eventKind = (outcomes, matches) => model.kind(outcomes.map((value) => matches(value) ? 'red' : 'blue'), 'red');
+const is = (value) => (outcome) => outcome === value;
+const redOrBlue = (color) => color === 'red' || color === 'blue';
+
+function remove(color, limit = Infinity) {
+  return (box) => {
+    let leftToRemove = limit;
+    return box.filter((marble) => marble !== color || leftToRemove-- <= 0);
+  };
+}
+const add = (color, n) => (box) => [...box, ...Array(n).fill(color)];
+
+const removeAllBlue = ['Bỏ hết 2 bi xanh ra', 'Take out both blues', remove('blue')];
+const removeOneBlue = ['Bỏ 1 bi xanh ra', 'Take out 1 blue', remove('blue', 1)];
+
+// Each row gives the outcomes, the event (in both prompts), and any change to the outcomes.
+// Variant rows use the base illustration, which stays on screen when the prompt changes.
+const events = {
+  'c-kind': [{ source: 'marbles', vi: /Lấy được bi đỏ/, en: /Getting red/, matches: is('red') }],
+  'c-make': [{ source: 'marbles', vi: /bi đỏ là chắc chắn/, en: /getting red certain/, matches: is('red'), want: 'certain',
+    edits: [removeAllBlue, ['Thêm 3 bi đỏ nữa', 'Add 3 more reds', add('red', 3)], removeOneBlue] }],
+  'c-spin': [{ source: 'sectors', vi: /Kim dừng ở màu xanh/, en: /Landing on blue/, matches: is('blue') }],
+  'p-kind': [
+    { source: 'marbles', vi: /Lấy được bi xanh là/, en: /Getting blue is/, matches: is('blue') },
+    { source: 'marbles', vi: /Lấy được bi vàng là/, en: /Getting yellow is/, matches: is('yellow') },
+    { source: 'marbles', vi: /Lấy được bi đỏ hoặc bi xanh/, en: /Getting red or blue/, matches: redOrBlue }
+  ],
+  'p-few': [
+    { source: 'marbles', vi: /không thể lấy được bi xanh/, en: /getting blue is impossible/, matches: is('blue'),
+      wording: { vi: (k) => `Còn 1 bi xanh nên vẫn ${labels[k].vi} lấy được`, en: (k) => `There is 1 blue, so it is still ${k}` } },
+    { source: 'marbles', vi: /chắc chắn lấy được bi đỏ/, en: /getting red is certain/, matches: is('red'),
+      wording: { vi: (k) => `Còn bi xanh nên chỉ là ${labels[k].vi}`, en: (k) => `There is a blue, so it is only ${k}` } }
+  ],
+  'p-spin': [
+    { source: 'sectors', vi: /Kim dừng ở màu vàng/, en: /Landing on yellow/, matches: is('yellow') },
+    { source: 'sectors', vi: /Kim dừng ở màu tím/, en: /Landing on purple/, matches: is('purple') }
+  ],
+  'p-cards': [
+    { source: 'cards', vi: /số bé hơn 10/, en: /number less than 10/, matches: (n) => n < 10 },
+    { source: 'cards', vi: /thẻ số 7/, en: /Getting 7/, matches: is(7) },
+    { source: 'cards', vi: /thẻ số 8/, en: /Getting 8/, matches: is(8) }
+  ],
+  'p-make': [
+    { source: 'marbles', vi: /bi vàng là có thể/, en: /getting yellow to be possible/, matches: is('yellow'), want: 'possible',
+      edits: [['Thêm 1 bi vàng vào hộp', 'Put 1 yellow in', add('yellow', 1)],
+        ['Bỏ hết bi xanh ra', 'Take out every blue', remove('blue')], ['Lắc thật kĩ hộp', 'Shake the box well', (box) => box]] },
+    { source: 'marbles', vi: /bi xanh là không thể/, en: /getting blue to be impossible/, matches: is('blue'), want: 'impossible',
+      edits: [removeAllBlue, removeOneBlue, ['Thêm thật nhiều bi đỏ', 'Add lots of reds', add('red', 5)]] }
+  ],
+  'p-whatif': [
+    { source: 'marbles', vi: /Bỏ thêm 1 bi xanh.*Lấy được bi đỏ/, en: /Put 1 blue in.*getting red/, matches: is('red'), change: add('blue', 1) },
+    { source: 'marbles', vi: /Lấy được bi xanh là không thể.*Bỏ thêm 1 bi xanh/, en: /blue is impossible.*Put 1 blue in/, matches: is('blue'), change: add('blue', 1) }
+  ],
+  'a-prize': [{ source: 'marbles', vi: /Hà nhận được kẹo/, en: /Winning a sweet/, matches: is('red') }],
+  'a-yellow': [{ source: 'marbles', vi: /Bình bốc được bóng vàng/, en: /Getting a yellow ball/, matches: is('yellow') }],
+  'a-fair': [{ source: 'marbles', vi: /chắc chắn nhận được kẹo/, en: /certain of a sweet/, matches: is('red'), want: 'certain',
+    edits: [['Bỏ hết 2 bóng xanh ra', 'Take out both blue balls', remove('blue')],
+      ['Thêm thật nhiều bóng đỏ', 'Add lots of red balls', add('red', 4)], ['Bỏ 1 bóng xanh ra', 'Take out 1 blue ball', remove('blue', 1)]] }]
+};
+
+test('every pictured MCQ and variant marks the answer supported by the pictured outcomes and event', () => {
+  assert.match(apply.intro.vi, /bóng đỏ thì nhận kẹo, bóng xanh thì nhận bút chì/);
+  assert.match(apply.intro.en, /red ball wins a sweet, a blue ball wins a pencil/);
+  assert.deepEqual(questions.filter((q) => q.type === 'mcq').map((q) => q.id).sort(), Object.keys(events).sort());
+  for (const [qid, rows] of Object.entries(events)) {
+    const q = question(qid);
+    const variants = [q, ...(q.variants || [])];
+    assert.equal(variants.length, rows.length, qid);
+    for (const [i, row] of rows.entries()) {
+      const item = variants[i];
+      const context = i ? `${qid} variant ${i}` : qid;
+      const fig = item.figure || q.figure || (questionPictures[qid].shared && apply.figure);
+      const outcomes = picture(fig.svg)[row.source];
+      assert.ok(outcomes.length, context);
+      for (const lang of languages) assert.match(item.prompt[lang], row[lang], context);
+      const correct = Array.from(item.options).filter((option) => option.correct === true);
+      assert.equal(correct.length, 1, context);
+      const before = eventKind(outcomes, row.matches);
+
+      if (row.edits) {
+        assert.equal(item.options.length, row.edits.length, context);
+        for (const [vi, en, edit] of row.edits) {
+          const option = item.options.find((o) => o.text.vi === vi);
+          assert.equal(option?.text.en, en, context + ' ' + vi);
+          assert.equal(option.correct === true, eventKind(edit(outcomes), row.matches) === row.want, context + ' ' + vi);
+        }
+      } else {
+        const right = correct[0].text;
+        for (const lang of languages) {
+          const expected = row.change
+            ? (lang === 'vi' ? 'từ ' : 'from ') + labels[before][lang] +
+                (lang === 'vi' ? ' thành ' : ' to ') + labels[eventKind(row.change(outcomes), row.matches)][lang]
+            : row.wording ? row.wording[lang](before) : labels[before][lang];
+          assert.equal(right[lang].toLowerCase(), expected.toLowerCase(), context + ' ' + lang);
+        }
+      }
+    }
+  }
+});
+
+test('the numeric answers and common errors follow from the balls in each question', () => {
+  const removeQuestion = question('p-remove');
+  const initial = picture(removeQuestion.figure.svg).marbles;
+  const reds = initial.filter(is('red'));
+  const others = initial.filter((color) => color !== 'red');
+  assert.match(removeQuestion.prompt.vi, /lấy ra ít nhất.*bi đỏ là chắc chắn/);
+  assert.match(removeQuestion.prompt.en, /At least.*take out.*getting red is certain/);
+  assert.equal(model.kind(reds, 'red'), 'certain');
+  assert.equal(model.kind([...reds, others[0]], 'red'), 'possible');
+  assert.equal(removeQuestion.answer, others.length);
+  assert.deepEqual(Array.from(removeQuestion.commonErrors, ({ value }) => value),
+    [others.length - 1, reds.length, 0]); // leaving one blue, removing the reds, or removing nothing
+
+  const buildQuestion = question('a-self');
+  const vi = buildQuestion.prompt.vi.match(/hộp đang có (\d+) bóng đỏ\. Thêm ít nhất.*bóng xanh là có thể/);
+  const en = buildQuestion.prompt.en.match(/a box has (\d+) red balls\. At least.*blue balls.*getting blue is possible/);
+  assert.ok(vi && en, buildQuestion.id);
+  assert.equal(vi[1], en[1]);
+  const redCount = Number(vi[1]);
+  const redOnly = Array(redCount).fill('red');
+  const firstPossible = Array.from({ length: 11 - redCount }, (_, n) => n)
+    .find((n) => model.kind(add('blue', n)(redOnly), 'blue') === 'possible');
+  assert.equal(buildQuestion.answer, firstPossible);
+  assert.deepEqual(Array.from(buildQuestion.commonErrors, ({ value }) => value),
+    [0, redCount, redCount + 1]); // adding none, matching the red count, or outnumbering the reds
+  for (const q of [removeQuestion, buildQuestion]) {
+    assert.equal(q.type, 'numeric');
+    assert.equal(q.tolerance, 0);
+    assert.ok(q.commonErrors.every((error) => error.value !== q.answer), q.id);
+  }
+});
+
+test('p-sort puts each stated event in the bucket determined by the picture', () => {
+  const q = question('p-sort');
+  const { marbles } = picture(q.figure.svg);
+  const prompts = [
+    ['Lấy được bi đỏ', 'Getting red', is('red')],
+    ['Lấy được bi xanh', 'Getting blue', is('blue')],
+    ['Lấy được bi vàng', 'Getting yellow', is('yellow')],
+    ['Lấy được bi đỏ hoặc bi xanh', 'Getting red or blue', redOrBlue]
+  ];
+  assert.equal(q.type, 'classify');
+  assert.deepEqual(Array.from(q.buckets, ({ id }) => id).sort(), [...kinds].sort());
+  assert.equal(q.items.length, prompts.length);
+  for (const [vi, en, matches] of prompts) {
+    const item = q.items.find((o) => o.text.vi === vi);
+    assert.equal(item?.text.en, en);
+    assert.equal(item.bucket, eventKind(marbles, matches), vi);
+  }
+});
+
+test('all MCQ options have bilingual feedback and each distractor has its own feedback', () => {
+  for (const id of ['p-kind', 'p-few', 'p-spin', 'p-cards', 'p-make', 'p-whatif']) {
+    assert.ok(question(id).variants?.length, id);
+  }
+  for (const q of questions.filter((q) => q.type === 'mcq')) {
+    for (const [i, item] of [q, ...(q.variants || [])].entries()) {
+      const context = i ? `${q.id} variant ${i}` : q.id;
+      for (const opt of item.options) assertBilingual(opt.feedback, context);
+      const wrong = item.options.filter((opt) => !opt.correct);
+      for (const lang of languages) {
+        assert.equal(new Set(wrong.map((opt) => opt.feedback[lang].trim().replace(/\s+/g, ' '))).size, wrong.length,
+          context + ' ' + lang + ' distractor feedback');
+      }
+    }
+  }
+});
+
+test('the Toán 3 chapter, automatic tasks, skills and May exam link to the lesson', () => {
+  assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
+  assert.equal(KL.nodes[id].grade, 3);
+  assert.equal(KL.nodes[id].subject, 'math');
+  assert.deepEqual([...KL.nodes[id].prerequisites], []);
+  assert.equal(KL.mastery.state({ lessons: {} }, id), 'available');
+  const chapter = KL.courses.get('toan3').chapters.find((c) => c.title.vi === 'Thống kê và xác suất');
+  assert.deepEqual([...chapter.ids], ['m3-data-tables', id]);
+
+  assert.equal(explore.widget, widget);
+  assert.deepEqual(Array.from(explore.tasks, ({ id }) => id), ['certain', 'impossible', 'possible', 'draw', 'self']);
+  assert.ok(explore.tasks.every((task) => task.auto === true));
+  assert.match(explore.tasks.find((task) => task.id === 'draw').text.vi, new RegExp(`\\b${model.DRAWS_FOR_TASK} lần\\b`));
+  assert.deepEqual(Array.from(model.BOXES, ({ id, box }) => [id, marbleCounts(box)]),
+    [['A', [5, 0, 0]], ['B', [3, 2, 0]], ['C', [4, 1, 0]]]);
+  const mixed = model.make({ blue: 2, red: 3 });
+  assert.deepEqual([...mixed], ['red', 'red', 'red', 'blue', 'blue']);
+  assert.deepEqual({ ...model.describe(mixed) }, { vi: '3 bi đỏ và 2 bi xanh', en: '3 red and 2 blue' });
+
+  const skills = KL.skillMap.toan3.filter((skill) => skill.lesson === id);
+  assert.deepEqual(Array.from(skills, ({ id }) => id).sort(), ['ch-kind', 'ch-make']);
+  assert.deepEqual(Array.from(skills).flatMap((skill) => [...skill.qs]).sort(), questions.map((q) => q.id).sort());
+
+  const items = KL.mockExams.items(KL.mockExams.get(examId));
+  for (const key of ['t3-certain', 't3-impossible', 't3-possible']) {
+    assert.equal(items.find((item) => item.key === key)?.review, id, key);
+    assert.equal(KL.skillMap.tags['exam:' + examId][key], 'ch-kind', key);
+  }
+});

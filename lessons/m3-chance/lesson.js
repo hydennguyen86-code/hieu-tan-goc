@@ -118,9 +118,9 @@
         widget: 'm3-chance/marble-box',
         tasks: [
           { id: 'certain', auto: true, text: q('Chọn hộp A, bi đỏ. Đoán đúng khả năng.', 'Choose box A and red. Guess it right.') },
-          { id: 'impossible', auto: true, text: q('Chọn hộp B, bi vàng. Đoán đúng khả năng.', 'Choose box B and yellow. Guess it right.') },
-          { id: 'possible', auto: true, text: q('Chọn hộp C, bi xanh. Bi xanh ít hơn thì sao?', 'Choose box C and blue. There are fewer blues: so what?') },
-          { id: 'draw', auto: true, text: q('Ở hộp B hoặc C, bấm “Bốc thử” 6 lần. Lần nào ra màu gì?', 'In box B or C, press “Pick one” 6 times. Which colours come out?') },
+          { id: 'impossible', auto: true, text: q('Chọn một màu không có trong hộp. Đoán đúng khả năng.', 'Choose a colour that is not in the box. Guess it right.') },
+          { id: 'possible', auto: true, text: q('Chọn hộp B hoặc C, bi xanh. Bi xanh ít hơn thì sao?', 'Choose box B or C and blue. There are fewer blues: so what?') },
+          { id: 'draw', auto: true, text: q('Ở hộp B hoặc C, đoán trước rồi bấm “Bốc thử” 6 lần. Lần nào ra màu gì?', 'In box B or C, guess first, then press “Pick one” 6 times. Which colours come out?') },
           { id: 'self', auto: true, text: q('Chọn “Con tự xếp hộp”, làm xong cả ba yêu cầu.', 'Choose “Fill the box yourself” and do all three jobs.') }
         ]
       },
