@@ -60,24 +60,28 @@
 
   function bench(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
-    var W = 720, H = 376, CY = 150, X0 = 250, X1 = 512;
+    var W = 720, H = 310, CY = 150, X0 = 250, X1 = 512;
     var st = { shape: 'wire', turns: 20, cells: 1, core: 'iron', on: false, reversed: false, heat: 0 };
     var seenTurns = [], triedNonIron = false, lifted = false, wireOn = false, wireOff = false, flipSeen = false, offSeen = false;
 
     KL.ui.addStyle('p7-electromagnet', '.em-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem 1rem;margin-top:.6rem}' +
       '.em-status{margin-top:.5rem;padding:.45rem .8rem;border-radius:12px;background:var(--soft);font-weight:800;font-size:.9rem}' +
       '.em-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}.em-chips .wk-value{font-size:.82rem;padding:.2rem .55rem}' +
+      '.em-heat{height:12px;border-radius:6px;background:#e2e8f0;overflow:hidden}.em-heat-fill{height:100%;width:0;border-radius:6px;transition:width .2s}' +
       '.em-hot{margin-top:.5rem;padding:.45rem .8rem;border-radius:12px;background:#fee2e2;color:#991b1b;font-weight:800;font-size:.9rem}');
 
     var svg = S.create(W, H, { maxWidth: 720, alt: {
       vi: 'Bàn thử: dây thẳng hoặc ống dây quấn trên lõi, nối với pin và công tắc. Đầu ống dây hút các kẹp giấy; có một la bàn.',
       en: 'Bench: a straight wire or a coil wound on a core, connected to a battery and a switch. The coil tip holds paper clips; a compass is nearby.' } });
     var g = el('g');
-    var gauge = el('g');
     svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#f8fafc', rx: 12 }));
     svg.appendChild(g);
-    svg.appendChild(gauge);
 
+    // words live in HTML (AGENTS.md: a 720-wide picture shrinks to about 0.45 on a phone, so only big symbols stay in the SVG)
+    var legend = h('div.wk-msg', { 'data-role': 'legend' }, bi({ vi: 'La bàn nhìn từ trên xuống: mũi tên ↑ chỉ hướng Bắc, đầu đỏ của kim là cực N. Pin: vạch dài là cực +.',
+      en: 'Compass seen from above: the ↑ arrow points north, the red end of the needle is N. Cell: the long line is the + end.' }));
+    var heatFill = h('div.em-heat-fill');
+    var heatBox = h('div.wk-group', { 'data-role': 'heat' }, [bi({ vi: 'Độ nóng của pin (minh hoạ)', en: 'Cell heat (illustrative)' }, 'span', 'wk-label'), h('div.em-heat', null, [heatFill])]);
     var chips = h('div.em-chips', { 'data-role': 'chips' });
     var status = h('div.em-status', { 'data-role': 'status', 'aria-live': 'polite' });
     var msg = h('div.wk-msg', { 'data-role': 'msg', 'aria-live': 'polite' });
@@ -124,12 +128,14 @@
     var coreBox = coreSeg.box;
 
     host.appendChild(svg);
+    host.appendChild(legend);
     host.appendChild(h('div.wk-controls', null, [shapeSeg.box,
       h('div.wk-group', null, [bi({ vi: 'Dòng điện', en: 'Current' }, 'span', 'wk-label'), h('div.wk-seg', null, [switchBtn, flipBtn])])]));
     host.appendChild(h('div.em-grid', null, [cellsCtl.box]));
     host.appendChild(coilControls);
     host.appendChild(h('div.wk-controls', null, [coreBox]));
     host.appendChild(chips);
+    host.appendChild(heatBox);
     host.appendChild(status);
     host.appendChild(hot);
     host.appendChild(msg);
@@ -162,14 +168,12 @@
         g.appendChild(el('line', { x1: x, y1: by - 16, x2: x, y2: by + 16, stroke: ink, 'stroke-width': 4 }));
         g.appendChild(el('line', { x1: x + 10, y1: by - 8, x2: x + 10, y2: by + 8, stroke: ink, 'stroke-width': 4 }));
       }
-      g.appendChild(S.biText(bx - 12, by - 24, '+', { size: 18, weight: 800, fill: ink }));
-      g.appendChild(S.biText(bx + st.cells * 26 - 6, by - 24, '−', { size: 18, weight: 800, fill: ink }));
-      g.appendChild(S.biText(bx + st.cells * 13, by + 36, { vi: st.cells + ' pin', en: st.cells + ' cell' + (st.cells > 1 ? 's' : '') }, { size: 14, weight: 800, fill: ink }));
+      g.appendChild(S.biText(bx - 14, by - 26, '+', { size: 32, weight: 800, fill: ink }));
+      g.appendChild(S.biText(bx + st.cells * 26 - 4, by - 26, '−', { size: 32, weight: 800, fill: ink }));
       var sx = 190;
       g.appendChild(el('circle', { cx: sx, cy: by, r: 4, fill: ink }));
       g.appendChild(el('circle', { cx: sx + 34, cy: by, r: 4, fill: ink }));
       g.appendChild(el('line', { x1: sx, y1: by, x2: st.on ? sx + 34 : sx + 30, y2: st.on ? by : by - 22, stroke: st.on ? C.green : C.red, 'stroke-width': 5, 'stroke-linecap': 'round' }));
-      g.appendChild(S.biText(sx + 17, by + 36, { vi: st.on ? 'công tắc đóng' : 'công tắc ngắt', en: st.on ? 'switch closed' : 'switch open' }, { size: 14, weight: 800, fill: st.on ? C.green : C.red }));
       var lead = st.on ? ink : C.line;
       var RX = X1 + 40;
       g.appendChild(el('path', { d: 'M' + (bx - 10) + ',' + by + ' L' + (bx - 30) + ',' + by + ' L' + (bx - 30) + ',90 L' + X0 + ',90 L' + X0 + ',' + CY, fill: 'none', stroke: lead, 'stroke-width': 4 }));
@@ -181,7 +185,6 @@
         var dir = st.reversed ? -1 : 1;
         arrow(bx - 30, 179 + 10 * dir, 0, -dir);
         arrow(RX, 118 - 10 * dir, 0, dir);
-        g.appendChild(S.biText(bx + 2, 150, { vi: 'chiều dòng điện', en: 'current direction' }, { size: 13, weight: 800, fill: C.blue, anchor: 'start' }));
       }
 
       var kx, ky;
@@ -195,23 +198,19 @@
         } else {
           g.appendChild(el('rect', { x: X0, y: CY - 13, width: X1 - X0, height: 26, rx: 6, fill: 'none', stroke: C.line, 'stroke-width': 2, 'stroke-dasharray': '7 6' }));
         }
-        g.appendChild(S.biText((X0 + X1) / 2, CY + 46, { vi: 'Lõi: ' + coreName().vi, en: 'Core: ' + coreName().en }, { size: 15, weight: 800, fill: '#475569' }));
         // winding: one visible loop per 10 turns
         var loops = st.turns / model.TURNS_STEP, span = X1 - X0 - 24;
         for (var i = 0; i < loops; i++) {
           var cx = X0 + 12 + span * (i + 0.5) / loops;
           g.appendChild(el('ellipse', { cx: cx, cy: CY, rx: 9, ry: 32, fill: 'none', stroke: copper, 'stroke-width': 4 }));
         }
-        g.appendChild(S.biText((X0 + X1) / 2, CY - 52, { vi: st.turns + ' vòng dây', en: st.turns + ' turns' }, { size: 16, weight: 800, fill: copper }));
         if (st.on) {
           [1, -1].forEach(function (s) {
             g.appendChild(el('path', { d: 'M' + X0 + ',' + (CY + 20 * s) + ' C' + (X0 - 70) + ',' + (CY + 90 * s) + ' ' + (X1 + 70) + ',' + (CY + 90 * s) + ' ' + X1 + ',' + (CY + 20 * s),
               fill: 'none', stroke: C.teal, 'stroke-width': 2, 'stroke-dasharray': '6 6', 'stroke-opacity': 0.8 }));
           });
-          g.appendChild(S.biText(X0 - 22, CY - 26, poles.left, { size: 22, weight: 800, fill: poles.left === 'N' ? C.red : C.blue }));
-          g.appendChild(S.biText(X1 + 22, CY - 26, poles.right, { size: 22, weight: 800, fill: poles.right === 'N' ? C.red : C.blue }));
-        } else {
-          g.appendChild(S.biText((X0 + X1) / 2, CY - 76, { vi: 'Ngắt dòng: hết từ tính, không có cực N / S', en: 'Current off: no magnetism, no N / S poles' }, { size: 15, weight: 800, fill: C.red }));
+          g.appendChild(S.biText(X0 - 26, CY - 30, poles.left, { size: 36, weight: 800, fill: poles.left === 'N' ? C.red : C.blue }));
+          g.appendChild(S.biText(X1 + 26, CY - 30, poles.right, { size: 36, weight: 800, fill: poles.right === 'N' ? C.red : C.blue }));
         }
         // paper clips held by the tip
         for (var k = 0; k < n; k++) {
@@ -219,39 +218,31 @@
           g.appendChild(el('rect', { x: px, y: py, width: 9, height: 20, rx: 4, fill: 'none', stroke: '#475569', 'stroke-width': 2.5 }));
           g.appendChild(el('line', { x1: px + 4.5, y1: py + 4, x2: px + 4.5, y2: py + 16, stroke: '#475569', 'stroke-width': 2 }));
         }
-        g.appendChild(S.biText(486, 268, { vi: 'Hút được ' + n + ' kẹp giấy', en: 'Holds ' + n + ' paper clip' + (n === 1 ? '' : 's') }, { size: 15, weight: 800, fill: n ? C.green : C.muted }));
         kx = 640; ky = 150;
       } else {
         // a plain straight wire between the two leads
         g.appendChild(el('line', { x1: X0, y1: CY, x2: X1, y2: CY, stroke: lead, 'stroke-width': 4 }));
-        g.appendChild(S.biText((X0 + X1) / 2, CY - 30, { vi: 'Dây thẳng: chưa có vòng dây, chưa có lõi', en: 'Straight wire: no turns, no core' }, { size: 15, weight: 800, fill: '#475569' }));
         kx = RX; ky = 205;
       }
 
       // compass
       var s = strengthNow();
       var ang = model.needle(s, st.reversed, !coil), defl = Math.round(model.deflection(s, !coil));
-      g.appendChild(el('circle', { cx: kx, cy: ky, r: 36, fill: '#fff', stroke: ink, 'stroke-width': 3 }));
-      var tip = S.polar(kx, ky, 28, ang), tail = S.polar(kx, ky, 28, ang + 180);
+      g.appendChild(el('circle', { cx: kx, cy: ky, r: 44, fill: '#fff', stroke: ink, 'stroke-width': 3 }));
+      var tip = S.polar(kx, ky, 36, ang), tail = S.polar(kx, ky, 36, ang + 180);
       g.appendChild(el('line', { x1: tail.x, y1: tail.y, x2: kx, y2: ky, stroke: C.muted, 'stroke-width': 5, 'stroke-linecap': 'round' }));
       g.appendChild(el('line', { x1: kx, y1: ky, x2: tip.x, y2: tip.y, stroke: C.red, 'stroke-width': 5, 'stroke-linecap': 'round' }));
       g.appendChild(el('circle', { cx: kx, cy: ky, r: 4, fill: ink }));
       if (!coil) {
         // the wire passes above the compass: draw it again on top, with its arrow
-        g.appendChild(el('line', { x1: kx, y1: ky - 44, x2: kx, y2: ky + 44, stroke: lead, 'stroke-width': 4 }));
+        g.appendChild(el('line', { x1: kx, y1: ky - 54, x2: kx, y2: ky + 54, stroke: lead, 'stroke-width': 4 }));
       }
-      var lx = coil ? kx : kx - 46, ly = coil ? ky + 62 : ky - 6, la = coil ? 'middle' : 'end';
-      g.appendChild(S.biText(lx, ly, { vi: 'La bàn (đầu đỏ là N)', en: 'Compass (red end is N)' }, { size: 14, weight: 800, fill: ink, anchor: la }));
-      g.appendChild(S.biText(kx + 42, ky - 30, { vi: 'Bắc ↑', en: 'North ↑' }, { size: 13, weight: 800, fill: C.muted, anchor: 'start' }));
-      g.appendChild(S.biText(lx, coil ? ky + 94 : ly + 40, { vi: 'Lệch ' + defl + '° so với Bắc', en: defl + '° off north' }, { size: 14, weight: 800, fill: defl > 5 ? C.red : C.muted, anchor: la }));
+      g.appendChild(el('path', { d: 'M' + kx + ',' + (ky - 50) + ' V' + (ky - 82) + ' M' + (kx - 10) + ',' + (ky - 70) + ' L' + kx + ',' + (ky - 82) + ' L' + (kx + 10) + ',' + (ky - 70), fill: 'none', stroke: C.muted, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'data-role': 'north' }));
     }
 
     function drawGauge() {
-      S.clear(gauge);
-      var x = 60, y = 354, w = 260;
-      gauge.appendChild(S.biText(x + w / 2, y - 20, { vi: 'Độ nóng của pin (minh hoạ)', en: 'Cell heat (illustrative)' }, { size: 13, weight: 800, fill: '#475569' }));
-      gauge.appendChild(el('rect', { x: x, y: y, width: w, height: 12, rx: 6, fill: '#e2e8f0' }));
-      gauge.appendChild(el('rect', { x: x, y: y, width: Math.max(0, w * st.heat), height: 12, rx: 6, fill: st.heat > model.HOT ? C.red : (st.heat > 0.3 ? C.orange : C.green) }));
+      heatFill.style.width = Math.round(100 * st.heat) + '%';
+      heatFill.style.background = st.heat > model.HOT ? C.red : (st.heat > 0.3 ? C.orange : C.green);
       hot.style.display = st.heat > model.HOT && st.on ? '' : 'none';
     }
 
@@ -268,7 +259,10 @@
       var chipList = [{ vi: coil ? 'Ống dây quấn' : 'Dây thẳng', en: coil ? 'Coil' : 'Straight wire' },
         { vi: 'Pin: ' + st.cells, en: 'Cells: ' + st.cells }];
       if (coil) chipList.push({ vi: 'Vòng: ' + st.turns, en: 'Turns: ' + st.turns }, { vi: 'Lõi: ' + coreName().vi, en: 'Core: ' + coreName().en }, { vi: 'Kẹp hút được: ' + n, en: 'Clips held: ' + n });
-      chipList.push({ vi: 'Dòng: ' + (st.on ? 'có' : 'ngắt'), en: 'Current: ' + (st.on ? 'on' : 'off') });
+      chipList.push({ vi: st.on ? 'Công tắc đóng' : 'Công tắc ngắt', en: st.on ? 'Switch closed' : 'Switch open' });
+      if (st.on) chipList.push({ vi: 'Chiều dòng: ' + (st.reversed ? 'đã đổi' : 'ban đầu'), en: 'Current: ' + (st.reversed ? 'reversed' : 'as first set') });
+      var defl = Math.round(model.deflection(strengthNow(), !coil));
+      chipList.push({ vi: 'Kim lệch ' + defl + '° so với Bắc', en: 'Needle ' + defl + '° off north' });
       chipList.forEach(function (t) { chips.appendChild(bi(t, 'span', 'wk-value')); });
       KL.ui.clear(status);
       status.appendChild(bi(!st.on
