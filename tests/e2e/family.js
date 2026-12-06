@@ -166,7 +166,7 @@ async function main() {
     await enterPin(friend, '9999');
     await friend.fill('#family-new-name', 'Minh');
     const gradeOptions = await friend.$$eval('#family-new-grade option', os => os.map(o => o.value).filter(Boolean));
-    assert.deepEqual(gradeOptions, ['3', '4', '5', '6', '7', '8', '9'], 'the parent can create a learner in any grade 3 to 9');
+    assert.deepEqual(gradeOptions, ['1', '2', '3', '4', '5', '6', '7', '8', '9'], 'the parent can create a learner in any grade 1 to 9');
     await friend.selectOption('#family-new-grade', '9');
     await friend.fill('#family-new-pin', '6688');
     await friend.click('[data-view="family-create"] button[type="submit"]');

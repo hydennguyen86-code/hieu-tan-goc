@@ -119,9 +119,17 @@ function placesOf(id) {
   const { KL } = load({ lessons: [id] });
   const lesson = KL.lessons[id];
   if (!lesson) throw new Error('unknown lesson ' + id);
-  const young = KL.nodes[id].grade <= 5;
-  const L = young ? { chain: 14, text: 20, callout: 32, check: 22, keyPoint: 8 } : { chain: 24, text: 40, callout: 45, check: 35, keyPoint: 14 };
+  const grade = KL.nodes[id].grade, young = grade <= 5;
+  // grades 1–2: docs/LOP1-LOP2.md §2.1 (also checked by tests/visual-first.test.js)
+  const EARLY = { 1: { chain: 8, text: 12, callout: 20, check: 12, keyPoint: 5, prompt: 12, option: 4, feedback: 20 },
+    2: { chain: 10, text: 15, callout: 24, check: 15, keyPoint: 6, prompt: 15, option: 6, feedback: 25 } };
+  const L = EARLY[grade] || (young ? { chain: 14, text: 20, callout: 32, check: 22, keyPoint: 8 } : { chain: 24, text: 40, callout: 45, check: 35, keyPoint: 14 });
   function limitFor(p, parent) {
+    if (EARLY[grade]) {
+      if (/^steps\.(hook|practice\.questions\[\d+\]|apply\.questions\[\d+\])\.prompt$/.test(p)) return L.prompt;
+      if (/options\[\d+\]\.text$/.test(p)) return L.option;
+      if (/(options\[\d+\]\.feedback|\.explain)$/.test(p)) return L.feedback;
+    }
     if (/^steps\.why\.blocks\[\d+\]\.items\[\d+\]\.text$/.test(p)) return L.chain;
     if (/^steps\.why\.blocks\[\d+\]\.text$/.test(p)) return parent && parent.type === 'callout' ? L.callout : L.text;
     if (/^steps\.why\.blocks\[\d+\]\.question\.prompt$/.test(p)) return L.check;
@@ -300,7 +308,9 @@ const mdUnline = (s) => s.replace(/\\n/g, '\n');
 
 function mdHead(id, grade, count) {
   const who = grade ? 'học sinh lớp ' + grade + ' (' + (grade + 5) + ' tuổi)' : 'học sinh lớp 3 đến lớp 9';
-  const len = grade && grade <= 5 ? 15 : 25;
+  const len = grade && grade <= 2 ? 10 : grade && grade <= 5 ? 15 : 25;
+  // grades 1–2 cannot read yet: the app reads every line aloud with the device voice (docs/LOP1-LOP2.md)
+  const how = grade && grade <= 2 ? ', chưa tự đọc được: app đọc to từng câu bằng giọng máy, nên câu phải nghe rõ, dễ hiểu khi nghe' : ', tự đọc một mình trên máy';
   return [
     '# Sửa tiếng Việt · ' + id,
     '',
@@ -308,7 +318,7 @@ function mdHead(id, grade, count) {
     '',
     '## Hướng dẫn cho Gemini',
     '',
-    'Bạn là biên tập viên tiếng Việt cho app học song ngữ Việt–Anh theo SGK Kết nối tri thức. Người đọc là ' + who + ', tự đọc một mình trên máy. Tệp có ' + count + ' mục, mỗi mục là một câu trong app. Hãy sửa dòng `vi:` cho tự nhiên, như bố mẹ Việt Nam kiên nhẫn nói với con, không giọng dịch từ tiếng Anh.',
+    'Bạn là biên tập viên tiếng Việt cho app học song ngữ Việt–Anh theo SGK Kết nối tri thức. Người đọc là ' + who + how + '. Tệp có ' + count + ' mục, mỗi mục là một câu trong app. Hãy sửa dòng `vi:` cho tự nhiên, như bố mẹ Việt Nam kiên nhẫn nói với con, không giọng dịch từ tiếng Anh.',
     '',
     'Luật bắt buộc:',
     '1. Chỉ sửa phần chữ sau `vi:`. Không đổi dòng `### …` (key), không đổi các dòng `where:`, `maxWords:`, `en:`. Không thêm, bớt hay đổi thứ tự mục.',

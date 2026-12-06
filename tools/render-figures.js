@@ -29,6 +29,9 @@ if (exam) KL.mockExams.items(exam).forEach((it, i) => add('question ' + (i + 1) 
 const s = lesson ? lesson.steps : null;
 if (s) {
 add('hook.figure', s.hook.figure);
+// picture answers (grades 1–2 answer by picture): { text, svg, alt } on hook options and mcq options
+const optPics = (where, q) => (q && q.options || []).forEach((o, k) => { if (o.svg) add(where + ' answer ' + (k + 1) + (o.correct ? ' (right)' : ''), o); });
+optPics('hook', s.hook);
 (s.why.blocks || []).forEach((b, i) => {
   if (b.type === 'figure') add('why[' + i + '] figure', b);
   if (b.type === 'chain') b.items.forEach((it, k) => add('why[' + i + '] chain ' + (k + 1), it));
@@ -37,7 +40,8 @@ add('hook.figure', s.hook.figure);
 add('summary.figure', s.summary.figure);
 (s.summary.keyPoints || []).forEach((k, i) => add('keyPoint ' + (i + 1), k));
 add('apply.figure', s.apply.figure);
-[].concat(s.practice.questions, s.apply.questions).forEach((q) => add('question ' + q.id, q.figure));
+(s.why.blocks || []).forEach((b) => { if (b.type === 'check') optPics('check ' + b.question.id, b.question); });
+[].concat(s.practice.questions, s.apply.questions).forEach((q) => { add('question ' + q.id, q.figure); optPics('question ' + q.id, q); });
 (s.review.cards || []).forEach((c) => add('card ' + c.id, c.figure));
 }
 

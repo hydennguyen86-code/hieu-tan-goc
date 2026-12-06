@@ -27,7 +27,7 @@
     s += '<rect x="244" y="' + y(-2) + '" width="12" height="' + (265 - y(-2)) + '" fill="' + RED + '"/>';
     s += '<circle cx="250" cy="275" r="20" fill="' + RED + '" stroke="' + INK + '" stroke-width="2.5"/>';
     [-10, -5, 0, 5, 10].forEach(function (d) {
-      s += ln(262, y(d), 274, y(d), INK, 2.5) + L(288, y(d) + 6, (d > 0 ? '+' : '') + d + '°C', INK, 14, 'start');
+      s += ln(262, y(d), 274, y(d), INK, 2.5) + L(288, y(d) + 6, (d > 0 ? '+' : '') + String(d).replace('-', '−') + '°C', INK, 16, 'start');
     });
     s += ln(340, y(-2), 340, y(3) + 8, GREEN, 4) + '<path d="M340,' + (y(3)) + ' l-7,12 l14,0 z" fill="' + GREEN + '"/>';
     s += L(362, (y(-2) + y(3)) / 2 + 6, '+5°C', GREEN, 17, 'start');
@@ -47,7 +47,7 @@
     for (var v = -3; v <= 3; v += 0.5) {
       var big = v === Math.round(v);
       s += ln(x(v), 130 - (big ? 11 : 6), x(v), 130 + (big ? 11 : 6), big ? INK : MUTED, big ? 3 : 2.5);
-      if (big) s += L(x(v), 162, String(v), INK, 16);
+      if (big) s += L(x(v), 162, String(v).replace('-', '−'), INK, 18);
     }
     s += '<path d="M' + x(-1.5) + ',130 A145,62 0 0 1 ' + x(1.5) + ',130" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
     s += T(350, 52, 'hai số đối cách đều 0', 'opposites: same distance to 0', { size: 14, weight: 700, fill: PURPLE });
@@ -67,10 +67,8 @@
       var xx = 80 + k * 40, big = k % 12 === 0;
       s += ln(xx, 110 - (big ? 11 : 6), xx, 110 + (big ? 11 : 6), big ? INK : MUTED, big ? 3 : 2.5);
     }
-    s += L(80, 142, '−1', INK, 17) + L(560, 142, '0', INK, 17);
-    s += dot(x(-0.75), 110, 6, ORANGE) + L(x(-0.75), 168, '−3/4', '#c2410c', 18);
-    s += dot(x(-2 / 3), 110, 6, BLUE) + L(x(-2 / 3), 76, '−2/3', '#1d4ed8', 18);
-    s += T(320, 190, 'Mỗi ô nhỏ là 1/12', 'Each small cell is 1/12', { size: 13, weight: 700, fill: MUTED });
+    s += L(80, 146, '−1', INK, 22) + L(560, 146, '0', INK, 22);
+    s += T(320, 190, 'Mỗi ô nhỏ là 1/12', 'Each small cell is 1/12', { size: 18, weight: 700, fill: MUTED });
     return s + '</svg>';
   })();
 
@@ -98,12 +96,11 @@
     s += '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="' + ch + '" fill="' + GREEN + '" fill-opacity="0.75"/>';
     for (var i = 0; i <= 3; i++) s += ln(x + i * cw, y, x + i * cw, y + 2 * ch, INK, 2.5);
     for (var j = 0; j <= 2; j++) s += ln(x, y + j * ch, x + 3 * cw, y + j * ch, INK, 2.5);
-    s += T(x + cw / 2, 30, '1/3 của hình', '1/3 of the shape', { size: 14, weight: 800, fill: '#c2410c' });
-    s += T(x + cw / 2, y + 38, 'phần lấy', 'taken', { size: 12, weight: 700, fill: '#052e16' });
+    s += T(x + cw / 2, 30, '1/3 của hình', '1/3 of the shape', { size: 18, weight: 800, fill: '#c2410c' });
+    s += T(x + cw / 2, y + 40, 'phần lấy', 'taken', { size: 16, weight: 700, fill: '#052e16' });
     s += box(380, 60, 240, 150, '#ffffff', PURPLE);
-    s += T(500, 92, 'Cả hình: 6 ô bằng nhau', 'Whole: 6 equal cells', { size: 14, weight: 700, fill: INK });
-    s += T(500, 128, 'Phần đậm: 1 ô', 'Dark part: 1 cell', { size: 14, weight: 700, fill: GREEN });
-    s += T(500, 168, '1/2 của 1/3 là mấy phần?', '1/2 of 1/3 is what fraction?', { size: 14, weight: 800, fill: PURPLE });
+    s += T(500, 128, '1/2 của 1/3', '1/2 of 1/3', { size: 22, weight: 800, fill: PURPLE });
+    s += T(500, 168, 'là mấy phần?', 'is what fraction?', { size: 22, weight: 800, fill: PURPLE });
     return s + '</svg>';
   })();
 
@@ -169,7 +166,7 @@
   var picSets = pic('<ellipse cx="200" cy="105" rx="188" ry="95" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
     '<ellipse cx="160" cy="118" rx="125" ry="70" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
     '<ellipse cx="125" cy="130" rx="66" ry="44" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' +
-    L(352, 66, 'Q', PURPLE, 26) + L(258, 92, 'Z', BLUE, 24) + L(125, 113, 'N', GREEN, 22) +
+    L(352, 66, 'ℚ', PURPLE, 26) + L(258, 92, 'ℤ', BLUE, 24) + L(125, 113, 'ℕ', GREEN, 22) +
     L(105, 152, '5', INK, 20) + L(145, 152, '0', INK, 20) + L(228, 144, '−2', INK, 20) + L(330, 118, '1/2', INK, 20) + L(318, 160, '−3/4', INK, 20) +
     L(130, 230, '5 = 5/1', INK, 19) + L(270, 230, '−2 = −2/1', INK, 19), 245);
 
@@ -305,12 +302,9 @@
     s += L(96, y(-0.5) + 6, '−1/2 m', '#1d4ed8', 15, 'end');
     s += ln(120, y(0), 320, y(0), PURPLE, 3, '7 5');
     s += T(98, y(0) + 5, 'vạch chuẩn 0', 'mark 0', { size: 13, weight: 800, fill: PURPLE, anchor: 'end' });
-    s += ln(360, y(-0.5), 360, y(0.25) + 8, GREEN, 4) + '<path d="M360,' + (y(0.25)) + ' l-7,12 l14,0 z" fill="' + GREEN + '"/>';
-    s += L(380, (y(-0.5) + y(0.25)) / 2 + 6, '+3/4 m', GREEN, 16, 'start');
-    s += L(360, y(0.25) - 12, '?', PURPLE, 22);
     s += box(460, 70, 180, 110, '#ffffff', PURPLE);
-    s += T(550, 104, 'Mực nước mới', 'New water level', { size: 15, weight: 800, fill: INK });
-    s += T(550, 140, 'so với vạch chuẩn?', 'vs the mark?', { size: 15, weight: 800, fill: PURPLE });
+    s += T(550, 100, 'Dâng thêm 3/4 m', 'Rises 3/4 m', { size: 18, weight: 800, fill: GREEN });
+    s += T(550, 146, 'Mực mới ở đâu?', 'New level where?', { size: 18, weight: 800, fill: PURPLE });
     return s + '</svg>';
   })();
 
@@ -322,7 +316,7 @@
 
     terms: [
       { vi: 'số hữu tỉ', en: 'rational number', note: { vi: 'số viết được dạng a/b với a, b nguyên, b khác 0', en: 'a number writable as a/b with integers a, b and b not 0' } },
-      { vi: 'tập hợp Q', en: 'the set Q', note: { vi: 'tập hợp tất cả các số hữu tỉ', en: 'the set of all rational numbers' } },
+      { vi: 'tập hợp ℚ', en: 'the set ℚ', note: { vi: 'tập hợp tất cả các số hữu tỉ', en: 'the set of all rational numbers' } },
       { vi: 'số nguyên', en: 'integer' },
       { vi: 'phân số', en: 'fraction' },
       { vi: 'tử số', en: 'numerator' },
@@ -378,13 +372,13 @@
           { type: 'text', text: { vi: 'Số tự nhiên để đếm, phân số để chia đều. Đời sống còn cần số âm: nhiệt độ dưới 0, tiền nợ, nước dưới vạch chuẩn nửa mét. Loại số nào chứa hết những số ấy?', en: 'Whole numbers count; fractions share equally. Life also needs negatives: temperatures below 0, money owed, water half a metre below the mark. What kind of number holds them all?' } },
           { type: 'chain', title: { vi: 'Từ đếm số đến số hữu tỉ', en: 'From counting to rational numbers' }, items: [
             { svg: picNat, alt: { vi: 'Tia số 0, 1, 2, 3 dùng để đếm; bên trái 0 là dấu hỏi: −2°C? nợ 5 nghìn?', en: 'A number ray 0, 1, 2, 3 for counting; left of 0 is a question mark: -2°C? owing 5 thousand?' },
-              text: { vi: 'Số tự nhiên 0, 1, 2, 3… đếm được đồ vật, nhưng không diễn được "nợ 5 nghìn" hay "−2°C".', en: 'Whole numbers 0, 1, 2, 3… count things, but cannot show "owing 5 thousand" or "-2°C".' } },
+              text: { vi: 'Số tự nhiên 0, 1, 2, 3… đếm được đồ vật, nhưng không biểu diễn được "nợ 5 nghìn" hay "−2°C".', en: 'Whole numbers 0, 1, 2, 3… count things, but cannot show "owing 5 thousand" or "−2°C".' } },
             { svg: picInt, alt: { vi: 'Trục số nguyên từ −3 đến 3: có −2°C, nhưng giữa 0 và 1 (chỗ 1/2) là dấu hỏi.', en: 'Integers from -3 to 3: -2°C fits, but between 0 and 1 (where 1/2 goes) is a question mark.' },
               text: { vi: 'Thêm số âm, được số nguyên: …, −2, −1, 0, 1, 2… Diễn được nợ, nhiệt độ âm, nhưng chưa có "nửa mét".', en: 'Adding negatives gives the integers: …, -2, -1, 0, 1, 2… They show debt and cold, but not "half a metre".' } },
             { svg: picFrac, alt: { vi: 'Thanh tô 1/2 và thanh tô 3/4; dòng chữ: a/b với a, b nguyên, b ≠ 0.', en: 'A bar with 1/2 shaded and a bar with 3/4 shaded; the line: a/b with integers a, b and b ≠ 0.' },
               text: { vi: 'Phân số như 1/2, 3/4 diễn phần chia đều. Gộp cả hai: số viết được dạng a/b với a, b nguyên, b ≠ 0.', en: 'Fractions like 1/2, 3/4 show equal shares. Combine both: numbers writable as a/b with integers a, b and b ≠ 0.' } },
-            { svg: picSets, alt: { vi: 'Ba vòng lồng nhau: N chứa 0 và 5, Z chứa thêm −2, Q chứa thêm 1/2 và −3/4. Dưới: 5 = 5/1, −2 = −2/1.', en: 'Three nested rings: N holds 0 and 5, Z also holds -2, Q also holds 1/2 and -3/4. Below: 5 = 5/1, -2 = -2/1.' },
-              text: { vi: 'Đó là **số hữu tỉ**, tập hợp **Q**. Mọi số nguyên, mọi phân số đều thuộc Q: 5 = 5/1, −2 = −2/1.', en: 'Those are the **rational numbers**, the set **Q**. Every integer and every fraction is in Q: 5 = 5/1, -2 = -2/1.' } }
+            { svg: picSets, alt: { vi: 'Ba vòng lồng nhau: ℕ chứa 0 và 5, ℤ chứa thêm −2, ℚ chứa thêm 1/2 và −3/4. Dưới: 5 = 5/1, −2 = −2/1.', en: 'Three nested rings: ℕ holds 0 and 5, ℤ also holds −2, ℚ also holds 1/2 and −3/4. Below: 5 = 5/1, −2 = −2/1.' },
+              text: { vi: 'Đó là **số hữu tỉ**, tập hợp **ℚ**. Mọi số nguyên, mọi phân số đều thuộc ℚ: 5 = 5/1, −2 = −2/1.', en: 'Those are the **rational numbers**, the set **ℚ**. Every integer and every fraction is in ℚ: 5 = 5/1, −2 = −2/1.' } }
           ] },
           { type: 'figure', svg: figLine,
             alt: { vi: 'Trục số từ −3 đến 3 chia nửa đơn vị. Điểm −3/2 và 3/2 đối nhau qua 0, cách 0 bằng nhau; điểm 1/2 = 0,5.', en: 'A number line from -3 to 3 in half units. The points -3/2 and 3/2 are opposites across 0 at equal distance; the point 1/2 = 0.5.' },
@@ -409,11 +403,11 @@
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"−5 lớn hơn −2 vì 5 lớn hơn 2."** Sai. Nợ 5 nghìn thì nghèo hơn nợ 2 nghìn; −5°C lạnh hơn −2°C. Trên trục số, −5 nằm bên trái −2. Số âm nào xa 0 hơn thì nhỏ hơn.', en: '**"-5 is greater than -2 because 5 is greater than 2."** Wrong. Owing 5 thousand is poorer than owing 2 thousand; -5°C is colder than -2°C. On the line, -5 lies left of -2. The negative farther from 0 is smaller.' } },
           { type: 'check', question: { id: 'c-compare', type: 'mcq',
-            figure: { svg: figCompare, alt: { vi: 'Đoạn trục số từ −1 đến 0 chia 12 ô. Điểm −3/4 và −2/3 được đánh dấu.', en: 'The segment from -1 to 0 cut into 12 cells. The points -3/4 and -2/3 are marked.' } },
-            prompt: { vi: 'So sánh −2/3 và −3/4. Dấu nào đúng?', en: 'Compare -2/3 and -3/4. Which sign is correct?' },
+            figure: { svg: figCompare, alt: { vi: 'Đoạn trục số từ −1 đến 0 chia 12 ô bằng nhau, mỗi ô 1/12. Con tự tìm chỗ của −3/4 và −2/3.', en: 'The segment from −1 to 0 cut into 12 equal cells, each 1/12. Find where −3/4 and −2/3 sit yourself.' } },
+            prompt: { vi: 'So sánh −2/3 và −3/4. Dấu nào đúng?', en: 'Compare −2/3 and −3/4. Which sign is correct?' },
             options: [
               { text: { vi: '−2/3 > −3/4', en: '-2/3 > -3/4' }, correct: true, feedback: { vi: 'Quy đồng mẫu 12 thì −2/3 = −8/12 và −3/4 = −9/12. Vì −8 > −9 nên −2/3 > −3/4. Trên trục số, −2/3 nằm bên phải.', en: 'Common denominator 12: -2/3 = -8/12, -3/4 = -9/12. Since -8 > -9, -2/3 > -3/4; on the line -2/3 is to the right.' } },
-              { text: { vi: '−2/3 < −3/4', en: '-2/3 < -3/4' }, feedback: { vi: 'Con so 8 < 9 rồi giữ nguyên dấu. Nhưng với số âm, số nào có tử lớn hơn (−8 > −9) mới là số lớn hơn, vì −8/12 nằm bên phải −9/12.', en: 'You compared 8 < 9 and kept the sign. But for negatives the larger (less negative) numerator wins: -8 > -9, and -8/12 lies right of -9/12.' } },
+              { text: { vi: '−2/3 < −3/4', en: '−2/3 < −3/4' }, feedback: { vi: 'Con thấy 8 < 9 nên nghĩ −8/12 < −9/12. Nhưng với số âm, số nào có tử lớn hơn (−8 > −9) mới là số lớn hơn, vì −8/12 nằm bên phải −9/12.', en: 'You saw 8 < 9 and thought −8/12 < −9/12. But for negatives the larger (less negative) numerator wins: −8 > −9, and −8/12 lies right of −9/12.' } },
               { text: { vi: '−2/3 = −3/4', en: '-2/3 = -3/4' }, feedback: { vi: 'Hai phân số chỉ bằng nhau khi quy đồng về cùng mẫu mà tử số cũng bằng nhau. Ở đây −8/12 khác −9/12. Nhìn hình thì hai điểm không trùng nhau.', en: 'Two fractions are equal only if a common denominator gives the same numerator: -8/12 differs from -9/12. In the picture the points do not coincide.' } }
             ],
             explain: { vi: 'Muốn so sánh số hữu tỉ âm, ta quy đồng về mẫu dương. Số nào có tử số lớn hơn thì số đó lớn hơn (ít âm hơn).', en: 'To compare negative rationals: use a common positive denominator; the larger numerator is the larger (less negative) number.' } } },
@@ -464,7 +458,7 @@
           alt: { vi: 'Sơ đồ: giữa là Số hữu tỉ, a/b với b ≠ 0, ví dụ 5 = 5/1. Bốn nhánh: mỗi số một điểm trên trục số (−3/2 và 3/2 đối nhau); bên phải lớn hơn (−5 < −2); quy đồng rồi mới cộng (3/6 + 2/6 = 5/6); chia là nhân nghịch đảo (: 2/3 = × 3/2). Nhánh bẫy: 1/2 + 1/3 ≠ 2/5.', en: 'Map: in the middle, Rational numbers, a/b with b ≠ 0, e.g. 5 = 5/1. Four branches: each number is one point on the line (-3/2 and 3/2 are opposites); the right is greater (-5 < -2); use a common denominator before adding (3/6 + 2/6 = 5/6); dividing is multiplying by the reciprocal (÷ 2/3 = × 3/2). Trap branch: 1/2 + 1/3 ≠ 2/5.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { svg: picSets, alt: { vi: 'N nằm trong Z, Z nằm trong Q.', en: 'N sits inside Z, and Z inside Q.' },
+          { svg: picSets, alt: { vi: 'ℕ nằm trong ℤ, ℤ nằm trong ℚ.', en: 'ℕ sits inside ℤ, and ℤ inside ℚ.' },
             text: { vi: 'Số hữu tỉ: viết được a/b, a và b nguyên, b ≠ 0.', en: 'A rational number can be written a/b, with integers a, b and b ≠ 0.' } },
           { svg: picOpp, alt: { vi: '−3/2 và 3/2 cách đều 0; 3 − 5 = 3 + (−5).', en: '-3/2 and 3/2 are equally far from 0; 3 - 5 = 3 + (-5).' },
             text: { vi: 'Hai số đối cách đều 0. Trừ là cộng số đối.', en: 'Opposites are equally far from 0. Subtracting is adding the opposite.' } },
@@ -473,12 +467,13 @@
           { svg: picAddTrap, alt: { vi: '1/2 + 1/3 = 5/6 đúng; 1/2 + 1/3 = 2/5 bị gạch.', en: '1/2 + 1/3 = 5/6 is right; 1/2 + 1/3 = 2/5 is crossed out.' },
             text: { vi: 'Cộng trừ: quy đồng cùng mẫu, không cộng mẫu với mẫu.', en: 'Add and subtract with a common denominator; never add the bottoms.' } },
           { svg: picMulDiv, alt: { vi: '1/2 × 1/3 = 1/6; 3/4 : 2/3 = 3/4 × 3/2; số chia khác 0.', en: '1/2 × 1/3 = 1/6; 3/4 ÷ 2/3 = 3/4 × 3/2; the divisor is not 0.' },
-            text: { vi: 'Nhân: tử×tử, mẫu×mẫu. Chia cho số khác 0: nhân nghịch đảo.', en: 'Multiply: top×top, bottom×bottom. To divide by a nonzero number, multiply by its reciprocal.' } },
+            text: { vi: 'Nhân: tử×tử, mẫu×mẫu. Chia cho số khác 0: nhân nghịch đảo.', en: 'Multiply: top×top, bottom×bottom. To divide by a nonzero number, multiply by its reciprocal. You cannot divide by 0.' } },
           { svg: picGrow, alt: { vi: 'Trên trục số, 3/4 chia cho 2/3 được 9/8, lớn hơn 3/4.', en: 'On the number line, 3/4 divided by 2/3 gives 9/8, more than 3/4.' },
             text: { vi: 'Số dương chia cho số giữa 0 và 1 thì được số lớn hơn.', en: 'A positive number divided by a number between 0 and 1 gets bigger.' } }
         ],
         links: [
-          { lesson: 'm3-fractions', note: { vi: 'Lớp 3 con đã học phân số và chia đều; bài này thêm dấu và đặt chúng lên trục số.', en: 'In grade 3 you met fractions and equal sharing; here they get signs and a place on the number line.' } }
+          { lesson: 'm4-fractions', note: { vi: 'Lớp 4 con đã học phân số với tử số, mẫu số; bài này thêm dấu và đặt chúng lên trục số.', en: 'In grade 4 you learned fractions with a numerator and a denominator; here they get signs and a place on the number line.' } },
+          { lesson: 'm5-decimals', note: { vi: 'Số thập phân như 0,5 hay −1,25 cũng là số hữu tỉ: 0,5 = 1/2, −1,25 = −5/4.', en: 'Decimals such as 0.5 or −1.25 are rational numbers too: 0.5 = 1/2, −1.25 = −5/4.' } }
         ]
       },
 
@@ -538,20 +533,21 @@
             answer: 2, tolerance: 0, unit: { vi: '°C', en: '°C' },
             commonErrors: [
               { value: -8, feedback: { vi: 'Con lấy −3 − 5. Nhưng "tăng 5°C" là cộng 5, đi lên trên trục số, không phải đi xuống.', en: 'You did -3 - 5. But "rises 5°C" means add 5, stepping up the line, not down.' } },
-              { value: 8, feedback: { vi: 'Con lấy 3 + 5, bỏ dấu âm của −3. Phải bắt đầu từ −3 rồi mới cộng 5.', en: 'You did 3 + 5, dropping the sign of -3. Start at -3, then add 5.' } }
+              { value: 8, feedback: { vi: 'Con lấy 3 + 5, bỏ dấu âm của −3. Phải bắt đầu từ −3 rồi mới cộng 5.', en: 'You did 3 + 5, dropping the sign of -3. Start at -3, then add 5.' } },
+              { value: -2, feedback: { vi: 'Con lấy 3 − 5. Nhiệt độ ban đầu là −3 chứ không phải 3; phải tính −3 + 5.', en: 'You did 3 − 5. The starting temperature is −3, not 3; work out −3 + 5.' } }
             ],
             wrongFeedback: { vi: 'Bắt đầu ở −3 rồi đi lên 5 nấc, vượt qua 0 để tới 2. Tức là −3 + 5 = 2.', en: 'Start at -3 and climb 5 notches: cross 0 to reach 2. That is -3 + 5 = 2.' },
             explain: { vi: '−3 + 5 = 2°C. Từ −3 đi lên 3 nấc tới 0, còn 2 nấc nữa tới 2.', en: '-3 + 5 = 2°C. From -3 climb 3 notches to 0, then 2 more to 2.' } },
 
           { id: 'p-water', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Mực nước hồ đang thấp hơn vạch chuẩn 3/4 m. Sau mưa, mực nước dâng thêm 1/2 m. Mực nước mới còn thấp hơn vạch chuẩn bao nhiêu mét? Ghi số thập phân dương.', en: 'A lake is 3/4 m below the mark. After rain the level rises 1/2 m. How many metres below the mark is the new level? Enter a positive decimal.' },
-            answer: 0.25, tolerance: 0.001, unit: { vi: 'm', en: 'm' },
+            prompt: { vi: 'Mực nước hồ đang thấp hơn vạch chuẩn 1,25 m. Sau mưa, mực nước dâng thêm 3/4 m. Mực nước mới còn thấp hơn vạch chuẩn bao nhiêu mét? Ghi số thập phân dương.', en: 'A lake is 1.25 m below the mark. After rain the level rises 3/4 m. How many metres below the mark is the new level? Enter a positive decimal.' },
+            answer: 0.5, tolerance: 0.001, unit: { vi: 'm', en: 'm' },
             commonErrors: [
-              { value: 1.25, feedback: { vi: 'Con cộng 3/4 + 1/2 = 5/4, bỏ dấu âm của mực nước ban đầu. Mực nước bắt đầu ở −3/4, và dâng thêm 1/2 nghĩa là −3/4 + 1/2.', en: 'You added 3/4 + 1/2 = 5/4, dropping the sign of the starting level. It starts at -3/4; rising 1/2 is -3/4 + 1/2.' } },
-              { value: -0.25, feedback: { vi: '−1/4 là độ cao so với vạch chuẩn (âm nghĩa là dưới vạch). Câu hỏi là "thấp hơn bao nhiêu", nên con ghi độ lớn 1/4 = 0,25.', en: '-1/4 is the height relative to the mark (negative = below). The question asks "how far below", so give the size 1/4 = 0.25.' } }
+              { value: 2, feedback: { vi: 'Con cộng 1,25 + 0,75 = 2, bỏ dấu âm của mực nước ban đầu. Mực nước bắt đầu ở −1,25, và dâng thêm 3/4 nghĩa là −1,25 + 0,75.', en: 'You added 1.25 + 0.75 = 2, dropping the sign of the starting level. It starts at −1.25; rising 3/4 is −1.25 + 0.75.' } },
+              { value: -0.5, feedback: { vi: '−0,5 là độ cao so với vạch chuẩn (âm nghĩa là dưới vạch). Câu hỏi là "thấp hơn bao nhiêu", nên con ghi độ lớn 0,5.', en: '−0.5 is the height relative to the mark (negative = below). The question asks "how far below", so give the size 0.5.' } }
             ],
-            wrongFeedback: { vi: 'Quy đồng mẫu 4 thì −3/4 + 2/4 = −1/4. Mực nước mới ở dưới vạch 1/4 m, tức là 0,25 m.', en: 'Common denominator 4: -3/4 + 2/4 = -1/4. The new level is 1/4 m below the mark, i.e. 0.25 m.' },
-            explain: { vi: '−3/4 + 1/2 = −3/4 + 2/4 = −1/4. Vậy mực nước vẫn còn thấp hơn vạch 0,25 m.', en: '-3/4 + 1/2 = -3/4 + 2/4 = -1/4. Still 0.25 m below the mark.' } },
+            wrongFeedback: { vi: 'Đưa hai số về cùng một dạng: 3/4 = 0,75 (hoặc 1,25 = 5/4). Rồi −1,25 + 0,75 = −0,5. Mực nước mới ở dưới vạch 0,5 m.', en: 'Put both numbers in one form: 3/4 = 0.75 (or 1.25 = 5/4). Then −1.25 + 0.75 = −0.5. The new level is 0.5 m below the mark.' },
+            explain: { vi: 'Số thập phân cũng là số hữu tỉ: −1,25 = −5/4. Vậy −5/4 + 3/4 = −2/4 = −1/2, tức là mực nước vẫn thấp hơn vạch 0,5 m.', en: 'Decimals are rational numbers too: −1.25 = −5/4. So −5/4 + 3/4 = −2/4 = −1/2: still 0.5 m below the mark.' } },
 
           { id: 'p-sign', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bạn Nam tính (−2/3) × (−3/4) = −1/2. Nam sai ở đâu?', en: 'Nam computes (-2/3) × (-3/4) = -1/2. Where is Nam wrong?' },
@@ -566,7 +562,7 @@
             prompt: { vi: 'Con chia một số dương cho 2/3 (một số nhỏ hơn 1). Không cần tính, con đoán xem kết quả lớn hơn, nhỏ hơn hay bằng số ban đầu?', en: 'You divide a positive number by 2/3 (a number below 1). Without computing, predict the result against the starting number.' },
             options: [
               { text: { vi: 'Lớn hơn số ban đầu', en: 'Larger than the starting number' }, correct: true, feedback: { vi: 'Chia cho 2/3 là nhân với 3/2 > 1, nên kết quả tăng. Ví dụ 3/4 : 2/3 = 9/8 > 3/4.', en: 'Dividing by 2/3 is multiplying by 3/2 > 1, so the result grows. E.g. 3/4 : 2/3 = 9/8 > 3/4.' } },
-              { text: { vi: 'Nhỏ hơn, vì phép chia luôn làm giảm', en: 'Smaller, because division always shrinks' }, feedback: { vi: 'Với số bị chia dương, chia cho số lớn hơn 1 làm kết quả nhỏ đi. Chia cho 2/3 lại là nhân với 3/2, nên kết quả lớn hơn.', en: '"Division shrinks" can apply to a positive dividend when the divisor is greater than 1. Here 0 < 2/3 < 1. Dividing by 2/3 asks "how many such small pieces fit", so you get more.' } },
+              { text: { vi: 'Nhỏ hơn, vì phép chia luôn làm giảm', en: 'Smaller, because division always shrinks' }, feedback: { vi: 'Với số bị chia dương, chia cho số lớn hơn 1 làm kết quả nhỏ đi. Chia cho 2/3 lại là nhân với 3/2, nên kết quả lớn hơn.', en: 'With a positive dividend, dividing by a number greater than 1 makes the result smaller. But dividing by 2/3 is multiplying by 3/2, so the result is larger.' } },
               { text: { vi: 'Bằng số ban đầu', en: 'Equal to the starting number' }, feedback: { vi: 'Số dương này chỉ giữ nguyên nếu chia cho 1. Chia cho 2/3 là nhân với 3/2, nên kết quả tăng.', en: 'Dividing this positive number by 1 leaves it unchanged. Dividing by 2/3 multiplies it by 3/2, making it larger.' } }
             ],
             explain: { vi: 'Với số bị chia dương, chia cho số nằm giữa 0 và 1 làm kết quả lớn hơn. Chia cho số lớn hơn 1 làm kết quả nhỏ hơn.', en: 'For a positive dividend, dividing by a number between 0 and 1 makes it larger; dividing by more than 1 makes it smaller.' } }
@@ -577,7 +573,7 @@
       apply: {
         intro: { vi: 'Số hữu tỉ có dấu xuất hiện mỗi ngày, như bản tin nhiệt độ, số dư tài khoản, trạm đo mực nước sông. Hãy dùng trục số và quy tắc dấu để tìm kết quả mà không cần máy tính.', en: 'Signed rationals appear every day: weather forecasts, account balances, river level gauges. Use the number line and the sign rules to work out results without a calculator.' },
         figure: { svg: figGauge,
-          alt: { vi: 'Bể trạm đo mực nước: vạch chuẩn 0 ở giữa, mực nước đang ở −1/2 m, mũi tên xanh dâng +3/4 m, dấu hỏi ở mức mới.', en: 'A gauge tank: mark 0 in the middle, the level at -1/2 m, a green arrow rising +3/4 m, a question mark at the new level.' },
+          alt: { vi: 'Bể trạm đo mực nước: vạch chuẩn 0 ở giữa, mực nước đang ở −1/2 m. Khung bên phải: nước dâng thêm 3/4 m, mực mới ở đâu?', en: 'A gauge tank: mark 0 in the middle, the level at −1/2 m. Box on the right: the water rises 3/4 m; where is the new level?' },
           caption: { vi: 'Mực nước dưới vạch là số âm, dâng lên là cộng số dương.', en: 'Below the mark is negative; rising adds a positive.' } },
         questions: [
           { id: 'a-bank', type: 'mcq', kind: 'real-world',
@@ -603,9 +599,19 @@
             options: [
               { text: { vi: 'Mẫu Sơn, vì −4 < −1 < 12', en: 'Mau Son, because -4 < -1 < 12' }, correct: true, feedback: { vi: 'Nhiệt độ càng nhỏ càng lạnh. −4 nhỏ nhất nên Mẫu Sơn lạnh nhất.', en: 'The smaller the temperature, the colder. -4 is smallest, so Mau Son is coldest.' } },
               { text: { vi: 'Sa Pa, vì −1 gần 0 nhất', en: 'Sa Pa, because -1 is closest to 0' }, feedback: { vi: 'Gần 0 nhất trong các số âm nghĩa là **ấm** nhất trong các số âm, không phải lạnh nhất. Sa Pa ấm hơn Mẫu Sơn.', en: 'Closest to 0 among negatives means WARMEST among negatives, not coldest. Sa Pa is warmer than Mau Son.' } },
-              { text: { vi: 'Mẫu Sơn, vì 4 là số lớn nhất trong bản tin', en: 'Mau Son, because 4 is the biggest number in the report' }, feedback: { vi: 'Mẫu Sơn đúng là nơi lạnh nhất, nhưng nhiệt độ của Mẫu Sơn là −4°C chứ không phải 4°C, và 4 cũng nhỏ hơn 12. Con phải so sánh các số có dấu: −4 < −1 < 12.', en: 'Mau Son is correct, but its temperature is not 4°C, and 4 is less than 12. Compare the signed values: -4 < -1 < 12.' } }
+              { text: { vi: 'Mẫu Sơn, vì 4 lớn hơn 1', en: 'Mau Son, because 4 is greater than 1' }, feedback: { vi: 'Mẫu Sơn đúng là nơi lạnh nhất, nhưng lí do sai: nhiệt độ ở đó là −4°C chứ không phải 4°C, và −4 < −1. Con phải so sánh các số có dấu: −4 < −1 < 12.', en: 'Mau Son is right, but the reason is wrong: it is −4°C there, not 4°C, and −4 < −1. Compare the signed values: −4 < −1 < 12.' } }
             ],
             explain: { vi: 'So sánh nhiệt độ âm chính là so sánh số hữu tỉ: số càng nhỏ càng lạnh.', en: 'Comparing negative temperatures is comparing rationals: the smaller the number, the colder.' } },
+
+          { id: 'a-mixed', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Bản tin ghi nhiệt độ Mẫu Sơn sáng nay là −1 1/2 °C. Bạn Lan đổi ra phân số: −1 1/2 = −1 + 1/2 = −1/2 °C. Lan đúng hay sai?', en: 'The forecast says Mau Son is −1 1/2 °C this morning. Lan turns it into a fraction: −1 1/2 = −1 + 1/2 = −1/2 °C. Is Lan right?' },
+            options: [
+              { text: { vi: 'Sai: −1 1/2 = −(1 + 1/2) = −3/2 °C', en: 'Wrong: −1 1/2 = −(1 + 1/2) = −3/2 °C' }, correct: true, feedback: { vi: 'Đúng. −1 1/2 là số đối của 1 1/2, nằm giữa −2 và −1 trên trục số. Còn −1/2 nằm giữa −1 và 0, ấm hơn hẳn.', en: 'Right. −1 1/2 is the opposite of 1 1/2, between −2 and −1 on the line. −1/2 sits between −1 and 0, clearly warmer.' } },
+              { text: { vi: 'Đúng, hỗn số là phần nguyên cộng phần phân số', en: 'Right: a mixed number is the whole part plus the fraction part' }, feedback: { vi: 'Với hỗn số dương thì đúng: 1 1/2 = 1 + 1/2. Nhưng −1 1/2 là số đối của 1 1/2, nên dấu trừ áp cho cả hai phần: −(1 + 1/2).', en: 'That holds for a positive mixed number: 1 1/2 = 1 + 1/2. But −1 1/2 is the opposite of 1 1/2, so the minus covers both parts: −(1 + 1/2).' } },
+              { text: { vi: 'Sai: phải nhân hai phần, −1 × 1/2', en: 'Wrong: multiply the parts, −1 × 1/2' }, feedback: { vi: 'Giữa hai phần của hỗn số không có phép nhân. Vả lại −1 × 1/2 vẫn ra −1/2, cùng kết quả sai của Lan.', en: 'There is no multiplication between the parts of a mixed number. Besides, −1 × 1/2 is still −1/2, Lan\'s same wrong result.' } },
+              { text: { vi: 'Sai: phải là −11/2 °C', en: 'Wrong: it is −11/2 °C' }, feedback: { vi: 'Ghép chữ số 1 và 1 thành 11 là sai. −11/2 = −5,5 °C, lạnh hơn bản tin rất nhiều.', en: 'Joining the digits 1 and 1 into 11 is wrong. −11/2 = −5.5 °C, far colder than the forecast.' } }
+            ],
+            explain: { vi: 'Hỗn số âm là số đối của hỗn số dương: −1 1/2 = −(1 + 1/2) = −3/2 = −1,5.', en: 'A negative mixed number is the opposite of the positive one: −1 1/2 = −(1 + 1/2) = −3/2 = −1.5.' } },
 
           { id: 'a-cups', type: 'numeric', kind: 'real-world',
             prompt: { vi: 'Một bình có 3/2 lít nước. Con rót đầy các cốc, mỗi cốc đúng 1/4 lít. Rót được bao nhiêu cốc?', en: 'A jug holds 3/2 litres of water. You fill cups holding exactly 1/4 litre each. How many cups can you fill?' },
@@ -638,9 +644,9 @@
           { id: 'myth-add', front: { vi: 'Câu sau đúng hay sai? "1/2 + 1/3 = 2/5."', en: 'True or false: "1/2 + 1/3 = 2/5."' },
             back: { vi: 'Sai. Cộng thêm một lượng dương thì số phải tăng, mà 2/5 < 1/2. Kết quả đúng là 5/6 sau khi quy đồng.', en: 'False. Adding a positive must grow, but 2/5 < 1/2. Correct is 5/6 after a common denominator.' } },
           { id: 'mult-div', front: { vi: 'Nhân và chia số hữu tỉ làm thế nào?', en: 'The rules for multiplying and dividing rationals?' },
-            back: { vi: 'Nhân thì nhân hai tử số và nhân hai mẫu số. Chia cho số khác 0 thì nhân với số nghịch đảo của số chia. Không được chia cho 0.', en: 'Multiply the numerators and multiply the denominators. To divide by a nonzero number, multiply by its reciprocal.' } },
-          { id: 'link', front: { vi: 'Kiến thức phân số ở lớp 3 giúp gì cho bài số hữu tỉ?', en: 'Link: how does grade-3 fraction knowledge help with rational numbers?' },
-            back: { vi: 'Lớp 3 cho con khái niệm chia đều và tử số, mẫu số. Bài này thêm dấu âm, đặt số lên trục số và dạy cộng trừ nhân chia có dấu.', en: 'It gives equal sharing and numerator/denominator; this lesson adds signs, places them on the line and teaches signed operations.' } }
+            back: { vi: 'Nhân thì nhân hai tử số và nhân hai mẫu số. Chia cho số khác 0 thì nhân với số nghịch đảo của số chia. Không được chia cho 0.', en: 'Multiply the numerators and multiply the denominators. To divide by a nonzero number, multiply by its reciprocal. You cannot divide by 0.' } },
+          { id: 'link', front: { vi: 'Phân số đã học ở lớp 4 giúp gì cho bài số hữu tỉ?', en: 'How do the fractions you learned in grade 4 help with rational numbers?' },
+            back: { vi: 'Lớp 4 cho con phân số với tử số, mẫu số. Bài này thêm dấu âm, đặt số lên trục số và dạy cộng trừ nhân chia có dấu.', en: 'Grade 4 gave you fractions with a numerator and a denominator; this lesson adds signs, places them on the line and teaches signed operations.' } }
         ]
       }
     }

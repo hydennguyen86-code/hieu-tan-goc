@@ -1,6 +1,6 @@
 # Hướng dẫn cho agent soạn bài (Claude, Codex, Qoder/Qwen, Gemini…)
 
-App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 3 đến lớp 9 (bài hiện có: lớp 3, 4, 7 và 8), theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
+App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 1 đến lớp 9 (lớp 1 mới có 2 bài mẫu), theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
 
 Đọc theo thứ tự này trước khi viết một dòng nào:
 1. `docs/SPEC.md` §3 (cấu trúc bài), §8 (quy ước nội dung), §21 (**hình trước, chữ sau**: bắt buộc).
@@ -34,6 +34,8 @@ Một **thẻ hình** có dạng `{ svg, alt: {vi,en}, text: {vi,en} }`:
 | Bước 4, `keyPoints` | 3–6 thẻ hình | ≤ 8 từ | ≤ 14 từ |
 
 Lớp 4–5 dùng cột lớp 3; lớp 6, 8, 9 dùng cột lớp 7. `tests/visual-first.test.js` tự kiểm các giới hạn này cho mọi bài.
+
+**Lớp 1–2** (bé chưa đọc được, app đọc to bằng giọng máy): giới hạn chặt hơn nữa và luật riêng ở `docs/LOP1-LOP2.md` §2 và §9. Lớp 1: mọi câu hỏi là `mcq` đúng 2 đáp án, mỗi đáp án có hình `{ text, svg, alt }`, không câu gõ. Bài mẫu: `lessons/m1-numbers-10/`, `lessons/s1-senses/`.
 
 ### Bộ vẽ dùng chung (`js/svg.js`, gọi trong lesson.js)
 

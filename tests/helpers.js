@@ -8,7 +8,7 @@ const path = require('path');
 const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 
-const CORE = ['vendor/ts-fsrs.umd.js', 'js/kl.js', 'js/i18n.js', 'js/store.js', 'js/pin.js', 'js/srs.js', 'js/mastery.js', 'js/guard.js', 'js/rewards.js', 'js/ai.js', 'js/validate.js', 'js/svg.js'];
+const CORE = ['vendor/ts-fsrs.umd.js', 'js/kl.js', 'js/i18n.js', 'js/store.js', 'js/pin.js', 'js/srs.js', 'js/mastery.js', 'js/guard.js', 'js/speak.js', 'js/rewards.js', 'js/ai.js', 'js/validate.js', 'js/svg.js'];
 
 function memoryStorage(initial) {
   const data = Object.assign({}, initial || {});

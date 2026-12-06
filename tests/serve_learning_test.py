@@ -125,6 +125,16 @@ class HostedRequests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/docs/")[0], 404)
         self.assertEqual(self.request("PUT", "/index.html")[0], 404)
 
+    def test_error_pages_are_never_cached(self):
+        # a lesson file that is not deployed yet: a cache in front of the server must not keep this 404
+        for method, path in (("GET", "/lessons/chua-co/lesson.js"), ("HEAD", "/lessons/chua-co/lesson.js"),
+                             ("GET", "/.git/config"), ("OPTIONS", "/")):
+            status, headers, _ = self.request(method, path)
+            self.assertGreaterEqual(status, 400, path)
+            self.assertEqual(headers.get("Cache-Control"), "no-store", method + " " + path)
+        status, headers, _ = self.request("GET", "/")
+        self.assertEqual((status, headers["Cache-Control"]), (200, "private, no-store"))
+
     def test_gold_scope_and_exact_same_origin(self):
         data = json.dumps({"id": "p3", "target": 3, "days": {}})
         child = {
