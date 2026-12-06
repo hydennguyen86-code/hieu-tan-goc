@@ -59,12 +59,15 @@
       '.mr-row .wk-range{flex:1;min-width:200px}.mr-eq{margin-top:.5rem;font-weight:800;font-size:1.05rem;min-height:1.6rem}' +
       '.mr-cmp{font-weight:800;font-size:1.15rem}');
 
+    // on-screen minus sign (the model keeps ASCII '-' for its tests); labels stay inside the picture
+    function mm(t) { return String(t).replace(/-/g, '−').replace(/~ /g, '≈ '); }
+    function clampX(x) { return Math.max(110, Math.min(W - 110, x)); }
     function px(step) { return X0 + (X1 - X0) * (step - model.MIN) / (model.MAX - model.MIN); }
     function txt(x, y, s, fill, size, anchor, role) {
       return el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': size || 17, 'font-weight': 800, fill: fill || C.ink, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round', text: s, 'data-role': role || null });
     }
 
-    var svg = S.create(W, H, { alt: { vi: 'Trục số từ -5 đến 5 chia thành từng phần sáu. Kéo điểm A và điểm B để đặt số hữu tỉ', en: 'A number line from -5 to 5 cut into sixths; drag points A and B to place rational numbers' }, maxWidth: 680 });
+    var svg = S.create(W, H, { alt: { vi: 'Trục số từ −5 đến 5 chia thành từng phần sáu. Kéo điểm A và điểm B để đặt số hữu tỉ', en: 'A number line from -5 to 5 cut into sixths; drag points A and B to place rational numbers' }, maxWidth: 680 });
     var gBase = el('g'), gMirror = el('g'), gWalk = el('g'), gPts = el('g'), gLabels = el('g');
     [gBase, gMirror, gWalk, gPts, gLabels].forEach(function (n) { svg.appendChild(n); });
     var walkMarker = S.arrowMarker(svg, GREEN);
@@ -86,6 +89,7 @@
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
 
     host.appendChild(svg);
+    host.appendChild(h('div.wk-msg', { 'data-role': 'legend' }, bi({ vi: 'Gốc 0 ở giữa trục. Mỗi ô nhỏ dài 1/6, mỗi vạch đậm là một số nguyên.', en: 'The origin 0 is in the middle. Each small cell is 1/6 long; each bold tick is a whole number.' })));
     host.appendChild(h('div.mr-row', null, [
       h('div.wk-group', { style: 'flex:1;min-width:220px' }, [bi({ vi: 'Điểm A (kéo điểm tròn hoặc dùng thanh trượt)', en: 'Point A (drag the round point or use the slider)' }, 'span', 'wk-label'), sliderA]),
       h('div.wk-group', { style: 'flex:1;min-width:220px' }, [bi({ vi: 'Điểm B', en: 'Point B' }, 'span', 'wk-label'), sliderB])
@@ -102,10 +106,8 @@
         var big = s % 6 === 0, mid = s % 3 === 0;
         var hh = big ? 12 : (mid ? 8 : 4.5);
         gBase.appendChild(el('line', { x1: px(s), y1: LY - hh, x2: px(s), y2: LY + hh, stroke: big ? C.ink : C.muted, 'stroke-width': big ? 3 : 2.5 }));
-        if (big) gBase.appendChild(txt(px(s), LY + 32, String(s / 6), C.ink, 16));
+        if (big) gBase.appendChild(txt(px(s), LY + 44, mm(String(s / 6)), C.ink, 30));
       }
-      gBase.appendChild(S.biText(px(0), LY - 22, { vi: 'gốc 0', en: 'origin 0' }, { size: 13, weight: 700, fill: C.muted }));
-      gBase.appendChild(S.biText(X1 + 6, LY + 52, { vi: 'mỗi ô nhỏ = 1/6', en: 'each small cell = 1/6' }, { size: 13, weight: 700, fill: PURPLE, anchor: 'end' }));
     }
 
     function draw() {
@@ -113,17 +115,17 @@
       S.clear(gMirror); S.clear(gPts); S.clear(gLabels);
       // stems + handles
       gPts.appendChild(el('line', { x1: px(a), y1: 120, x2: px(a), y2: LY, stroke: BLUE, 'stroke-width': 3 }));
-      gPts.appendChild(el('line', { x1: px(b), y1: LY, x2: px(b), y2: 220, stroke: ORANGE, 'stroke-width': 3 }));
+      gPts.appendChild(el('line', { x1: px(b), y1: LY, x2: px(b), y2: 236, stroke: ORANGE, 'stroke-width': 3 }));
       handleA.setAttribute('cx', px(a)); handleA.setAttribute('cy', 120);
-      handleB.setAttribute('cx', px(b)); handleB.setAttribute('cy', 220);
-      gLabels.appendChild(txt(px(a), 84, 'A = ' + model.fracStr(a), '#1d4ed8', 19, 'middle', 'val-a'));
-      gLabels.appendChild(txt(px(b), 258, 'B = ' + model.fracStr(b), '#c2410c', 19, 'middle', 'val-b'));
+      handleB.setAttribute('cx', px(b)); handleB.setAttribute('cy', 236);
+      gLabels.appendChild(txt(clampX(px(a)), 90, 'A = ' + mm(model.fracStr(a)), '#1d4ed8', 32, 'middle', 'val-a'));
+      gLabels.appendChild(txt(clampX(px(b)), 292, 'B = ' + mm(model.fracStr(b)), '#c2410c', 32, 'middle', 'val-b'));
       // mirror of A across 0
       if (mirror) {
         var m = -a;
         gMirror.appendChild(el('line', { x1: px(m), y1: 120, x2: px(m), y2: LY, stroke: BLUE, 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }));
         gMirror.appendChild(el('circle', { cx: px(m), cy: 120, r: 12, fill: 'none', stroke: BLUE, 'stroke-width': 3, 'stroke-dasharray': '5 4' }));
-        gMirror.appendChild(txt(px(m), 60, '-A = ' + model.fracStr(m), '#1d4ed8', 16));
+        gMirror.appendChild(txt(clampX(px(m)), 50, '−A = ' + mm(model.fracStr(m)), '#1d4ed8', 28));
         gMirror.appendChild(el('line', { x1: px(0), y1: 140, x2: px(a), y2: 140, stroke: PURPLE, 'stroke-width': 2.5, 'stroke-dasharray': '4 4' }));
         gMirror.appendChild(el('line', { x1: px(0), y1: 140, x2: px(m), y2: 140, stroke: PURPLE, 'stroke-width': 2.5, 'stroke-dasharray': '4 4' }));
       }
@@ -137,24 +139,24 @@
       if (!walk && landed == null) { eqBox.textContent = ''; return; }
       var from = walk ? walk.from : landedFrom, to = walk ? walk.to : landed;
       var cur = walk ? from + (to - from) * Math.min(1, walk.t) : to;
-      var y = LY - 46;
+      var y = LY - 24;   // under the A handle (y = 120), above the ticks
       if (Math.abs(px(to) - px(from)) > 4) gWalk.appendChild(el('line', { x1: px(from), y1: y, x2: px(cur), y2: y, stroke: GREEN, 'stroke-width': 4, 'marker-end': walkMarker }));
       gWalk.appendChild(el('circle', { cx: px(cur), cy: LY, r: 9, fill: GREEN, stroke: '#fff', 'stroke-width': 2.5 }));
       if (!walk) {
         gWalk.appendChild(el('path', { d: 'M' + px(to) + ',' + (LY - 13) + ' l10,13 l-10,13 l-10,-13 z', fill: GREEN, stroke: '#fff', 'stroke-width': 2 }));
-        gWalk.appendChild(txt(Math.max(100, Math.min(W - 100, px(to))), LY + 122, 'A + B = ' + model.fracStr(to), '#14532d', 18, 'middle', 'val-sum'));
+        gWalk.appendChild(txt(clampX(px(to)), 34, 'A + B = ' + mm(model.fracStr(to)), '#14532d', 28, 'middle', 'val-sum'));
         var displacement = landed - landedFrom;
         var eq = model.equation(landedFrom, displacement);
         var second = displacement < 0 ? '(' + eq.b + ')' : eq.b;
         var secondSixths = displacement < 0 ? '(' + eq.b6 + ')' : eq.b6;
-        eqBox.textContent = eq.a + ' + ' + second + ' = ' + eq.a6 + ' + ' + secondSixths + ' = ' + eq.c;
+        eqBox.textContent = mm(eq.a + ' + ' + second + ' = ' + eq.a6 + ' + ' + secondSixths + ' = ' + eq.c);
       } else eqBox.textContent = '';
     }
 
     function drawReadout() {
       KL.ui.clear(readout);
-      readout.appendChild(h('span.wk-value', { style: 'border-left:6px solid ' + BLUE, 'data-role': 'ro-a' }, bi({ vi: 'A = ' + model.fracStr(a) + ' (' + model.decText(a).vi + ')', en: 'A = ' + model.fracStr(a) + ' (' + model.decText(a).en + ')' })));
-      readout.appendChild(h('span.wk-value', { style: 'border-left:6px solid ' + ORANGE, 'data-role': 'ro-b' }, bi({ vi: 'B = ' + model.fracStr(b) + ' (' + model.decText(b).vi + ')', en: 'B = ' + model.fracStr(b) + ' (' + model.decText(b).en + ')' })));
+      readout.appendChild(h('span.wk-value', { style: 'border-left:6px solid ' + BLUE, 'data-role': 'ro-a' }, bi({ vi: 'A = ' + mm(model.fracStr(a)) + ' (' + mm(model.decText(a).vi) + ')', en: 'A = ' + mm(model.fracStr(a)) + ' (' + mm(model.decText(a).en) + ')' })));
+      readout.appendChild(h('span.wk-value', { style: 'border-left:6px solid ' + ORANGE, 'data-role': 'ro-b' }, bi({ vi: 'B = ' + mm(model.fracStr(b)) + ' (' + mm(model.decText(b).vi) + ')', en: 'B = ' + mm(model.fracStr(b)) + ' (' + mm(model.decText(b).en) + ')' })));
       var c = model.cmp(a, b);
       KL.ui.clear(cmpBox);
       cmpBox.appendChild(h('span', { 'data-role': 'cmp-sign' }, 'A ' + (c < 0 ? '<' : c > 0 ? '>' : '=') + ' B'));

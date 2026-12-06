@@ -77,17 +77,24 @@ test('check c-mult: 1/2 x 1/3 = 1/6 (1 cell of 6)', () => {
   assert.equal(correct(C['c-mult']), 0);
 });
 
-test('practice p-temp: -3 + 5 = 2; common errors are -8 and 8', () => {
+test('practice p-temp: -3 + 5 = 2; common errors are -8, -2 and 8', () => {
   close(m.dec(m.add(step(-3, 1), step(5, 1))), 2);
   assert.equal(P['p-temp'].answer, 2);
-  assert.deepEqual(plain(P['p-temp'].commonErrors.map((e) => e.value)).sort((a, b) => a - b), [-8, 8]);
+  assert.deepEqual(plain(P['p-temp'].commonErrors.map((e) => e.value)).sort((a, b) => a - b), [-8, -2, 8]);
 });
 
-test('practice p-water: -3/4 + 1/2 = -1/4 -> 0.25 below the mark', () => {
-  const c = m.dec(m.add(step(-3, 4), step(1, 2)));
-  close(c, -0.25);
-  assert.equal(P['p-water'].answer, 0.25);
-  assert.deepEqual(plain(P['p-water'].commonErrors.map((e) => e.value)).sort((a, b) => a - b), [-0.25, 1.25]);
+test('practice p-water: -1.25 + 3/4 = -1/2 -> 0.5 below the mark', () => {
+  close(m.dec(m.add(step(-5, 4), step(3, 4))), -0.5);
+  close(-1.25 + 0.75, -0.5);
+  assert.equal(P['p-water'].answer, 0.5);
+  assert.deepEqual(plain(P['p-water'].commonErrors.map((e) => e.value)).sort((a, b) => a - b), [-0.5, 2]);
+});
+
+test('apply a-mixed: -1 1/2 = -(1 + 1/2) = -3/2, between -2 and -1', () => {
+  const v = -(1 + 1 / 2);
+  close(v, -3 / 2);
+  assert.ok(v > -2 && v < -1);
+  assert.equal(correct(A['a-mixed']), 0);
 });
 
 test('practice p-sign: (-2/3) x (-3/4) = +1/2 (positive)', () => {
