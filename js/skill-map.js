@@ -155,6 +155,23 @@
       { id: 'proportion', name: { vi: 'Tỉ lệ thức và đại lượng tỉ lệ', en: 'Proportions' }, skills: ['prop-cross', 'pq-direct', 'pq-inverse'] },
       { id: 'polynomial', name: { vi: 'Biểu thức đại số và đa thức', en: 'Algebraic expressions and polynomials' }, skills: ['poly-value', 'poly-collect', 'pop-addsub'] }
     ],
+    toan4: [
+      { id: 'num4', name: { vi: 'Số lớn, so sánh và làm tròn', en: 'Big numbers, comparing and rounding' }, skills: ['m4-bn-read', 'm4-cr-cmp', 'm4-cr-round'] },
+      { id: 'frac4', name: { vi: 'Phân số và biểu thức chứa chữ', en: 'Fractions and expressions' }, skills: ['m4-fr-def', 'm4-ex-val', 'm4-ex-apply'] },
+      { id: 'ang4', name: { vi: 'Góc và đo góc', en: 'Angles and measuring' }, skills: ['m4-an-kinds', 'm4-an-meas'] }
+    ],
+    khoahoc4: [
+      { id: 'water4', name: { vi: 'Nước và vòng tuần hoàn nước', en: 'Water and water cycle' }, skills: ['s4-wt-props', 's4-wc-cycle'] },
+      { id: 'air4', name: { vi: 'Không khí và gió', en: 'Air and wind' }, skills: ['s4-ar-props', 's4-wn-cause'] }
+    ],
+    toan5: [
+      { id: 'dec5', name: { vi: 'Số thập phân và đơn vị diện tích', en: 'Decimals and area units' }, skills: ['m5-dc-place', 'm5-au-units'] },
+      { id: 'spd5', name: { vi: 'Vận tốc, quãng đường và thời gian', en: 'Speed, distance and time' }, skills: ['m5-sp-calc', 'm5-sp-motion'] }
+    ],
+    khoahoc5: [
+      { id: 'matter5', name: { vi: 'Đất và hỗn hợp, dung dịch', en: 'Soil, mixtures and solutions' }, skills: ['s5-sl-comp', 's5-mx-sep'] },
+      { id: 'flower5', name: { vi: 'Hoa, thụ phấn và tạo quả', en: 'Flowers, pollination and fruit' }, skills: ['s5-fl-parts', 's5-fl-poll'] }
+    ],
     toan6: [
       { id: 'num6', name: { vi: 'Luỹ thừa, chia hết và số nguyên tố', en: 'Powers, divisibility and primes' }, skills: ['m6-pw-def', 'm6-dv-rules', 'm6-pr-factor', 'm6-gl-gcd'] },
       { id: 'int-frac6', name: { vi: 'Số nguyên, phân số và phần trăm', en: 'Integers, fractions and percents' }, skills: ['m6-in-ops', 'm6-fr-cmp', 'm6-pc-calc'] },
@@ -456,5 +473,57 @@
     S('c9-mt-apply', 'c9-metals', 'tính chất vật lí, oxide kim loại và ứng dụng của đồng', 'metal properties, oxides and uses of copper', 'p-oxide a-wire a-copper')
   ];
 
-  KL.skillMap = { toan3: toan3, toan6: toan6, toan8: toan8, toan9: toan9, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
+  var toan4 = [
+    S('m4-fr-def', 'm4-fractions', 'ý nghĩa phân số và phần bằng nhau', 'meaning of fractions and equal parts', 'c-five p-read p-error p-one'),
+    S('m4-fr-rel', 'm4-fractions', 'liên hệ phân số với phép chia và một phần mấy', 'fractions as division and unit fractions', 'c-share p-whatif p-order p-divide p-connect'),
+    S('m4-fr-apply', 'm4-fractions', 'vận dụng phân số vào chia bánh, dây ruy băng', 'applying fractions to sharing food and ribbons', 'a-choco a-bread a-ribbon'),
+    S('m4-bn-read', 'm4-big-numbers', 'đọc, viết số đến lớp triệu và giá trị chữ số', 'reading, writing numbers to millions and place value', 'c-value c-read p-read p-error p-value'),
+    S('m4-bn-build', 'm4-big-numbers', 'phân lớp hàng và tạo số lớn đến lớp triệu', 'grouping periods and building large numbers', 'p-carry p-classify p-order p-build'),
+    S('m4-bn-apply', 'm4-big-numbers', 'vận dụng số lớn vào tiền, khoảng cách và giá hàng', 'applying large numbers to money and prices', 'a-money a-sun a-price'),
+    S('m4-an-kinds', 'm4-angles', 'phân biệt góc nhọn, góc vuông, góc tù, góc bẹt', 'identifying acute, right, obtuse and straight angles', 'c-sides c-clock p-kinds p-order p-straight'),
+    S('m4-an-meas', 'm4-angles', 'đọc số đo góc bằng thước đo độ', 'measuring angles with a protractor', 'c-ring p-measure p-error p-whatif p-clock'),
+    S('m4-an-apply', 'm4-angles', 'nhận biết các loại góc trong đồ vật quanh ta', 'spotting angles in everyday objects', 'a-book a-laptop a-corner'),
+    S('m4-ex-val', 'm4-expressions', 'tính giá trị biểu thức có chứa một, hai, ba chữ', 'evaluating expressions with letters', 'c-value p-abc p-error p-53'),
+    S('m4-ex-form', 'm4-expressions', 'lập công thức chu vi, diện tích và thứ tự tính', 'writing perimeter/area formulas and steps', 'c-rect p-whatif p-classify p-steps p-matches'),
+    S('m4-ex-apply', 'm4-expressions', 'vận dụng biểu thức chữ vào hàng rào, khung và vé', 'applying expressions to fences, frames and tickets', 'a-fence a-frame a-ticket'),
+    S('m4-cr-cmp', 'm4-compare-round', 'so sánh và sắp xếp số có nhiều chữ số', 'comparing and ordering multi-digit numbers', 'c-compare p-more-digits p-first-diff p-order p-biggest'),
+    S('m4-cr-round', 'm4-compare-round', 'làm tròn số đến hàng nghìn, chục nghìn, trăm nghìn', 'rounding large numbers to nearest thousand or higher', 'c-round c-next p-carry-error p-middle p-classify p-next'),
+    S('m4-cr-apply', 'm4-compare-round', 'đọc số lớn và làm tròn trong tin tức, mua sắm', 'reading and rounding large numbers in real life', 'a-connect a-news a-bikes a-tv')
+  ];
+  var kh4 = [
+    S('s4-wt-props', 's4-water', 'tính chất của nước lỏng và hoà tan chất', 'properties of liquid water and dissolving', 'c-shape c-glass p-dissolve p-star-mould p-sugar'),
+    S('s4-wt-state', 's4-water', 'nước đá, nước lỏng, hơi nước và chuyển thể', 'ice, liquid water, vapour and state changes', 'p-ice-order p-steam-error p-dry-whatif p-changes'),
+    S('s4-wt-apply', 's4-water', 'vận dụng tính chất của nước trong đời sống', 'applying water properties in daily life', 'a-slope a-salt-field a-lid a-soak'),
+    S('s4-ar-props', 's4-air', 'không khí chiếm chỗ, có thể nén và ở quanh ta', 'air takes up space, compresses and surrounds us', 'c-soil c-syringe p-props p-error p-pull'),
+    S('s4-ar-burn', 's4-air', 'thành phần không khí và vai trò với sự cháy', 'air components and role in burning', 'c-candle p-whatif p-fifths p-order p-bag'),
+    S('s4-ar-apply', 's4-air', 'vận dụng tính chất không khí vào bơm lốp, dập lửa', 'applying air properties to tyres, fire and smells', 'a-tyre a-pan a-smell'),
+    S('s4-wc-cycle', 's4-water-cycle', 'bay hơi, ngưng tụ tạo mây và vòng tuần hoàn nước', 'evaporation, condensation, clouds and water cycle', 'c-cloud p-cycle-order p-cloud-error p-no-cold p-connect-mirror'),
+    S('s4-wc-clean', 's4-water-cycle', 'bảo vệ nguồn nước sạch và tiết kiệm nước', 'protecting clean water and saving water', 'c-clear p-pollute p-two-glasses p-save'),
+    S('s4-wc-apply', 's4-water-cycle', 'giải thích lọc nước giếng, vũng nước khô và tưới cây', 'explaining wells, drying puddles and farming water', 'a-well-filter a-puddle a-endless a-farm'),
+    S('s4-wn-cause', 's4-wind', 'nguyên nhân sinh ra gió do chênh lệch nhiệt độ', 'how temperature differences create wind', 'c-box p-order p-error p-whatif'),
+    S('s4-wn-role', 's4-wind', 'ích lợi, tác hại của gió và nối với bài không khí', 'benefits, hazards of wind and air link', 'c-safe p-help-harm p-connect p-ash'),
+    S('s4-wn-apply', 's4-wind', 'ứng phó bão gió và ứng dụng gió trong đời sống', 'storm safety and using wind in daily life', 'a-forecast a-glass a-dry')
+  ];
+  var toan5 = [
+    S('m5-dc-place', 'm5-decimals', 'đọc, viết số thập phân và giá trị từng hàng', 'reading, writing decimals and place value', 'c-hundredth c-read p-error p-place p-read'),
+    S('m5-dc-cmp', 'm5-decimals', 'so sánh số thập phân, chữ số 0 tận cùng và đổi phân số', 'comparing decimals, trailing zeros and conversions', 'c-compare p-zero-end p-zero-inside p-order p-classify p-convert'),
+    S('m5-dc-apply', 'm5-decimals', 'vận dụng số thập phân vào cân nặng, chiều cao và thi chạy', 'applying decimals to mass, height and races', 'a-melon a-height a-half a-race'),
+    S('m5-au-units', 'm5-area-units', 'nhận biết và đổi mét vuông, héc-ta, ki-lô-mét vuông', 'understanding and converting m², ha and km²', 'c-three-m2 c-forest p-error p-whatif p-which-unit'),
+    S('m5-au-calc', 'm5-area-units', 'tính và so sánh diện tích với héc-ta và km²', 'computing and comparing areas in ha and km²', 'p-order p-half-ha p-km-ha p-garden'),
+    S('m5-au-apply', 'm5-area-units', 'vận dụng đơn vị diện tích vào ruộng, sân bóng và địa lí', 'applying area units to fields, pitches and districts', 'a-field a-fence a-pitch a-district'),
+    S('m5-sp-calc', 'm5-speed', 'công thức vận tốc v = s : t và đổi đơn vị đo', 'speed formula v = s / t and unit conversion', 'check-speed double units time'),
+    S('m5-sp-motion', 'm5-speed', 'bài toán chuyển động cùng chiều và ngược chiều', 'meeting and catching-up motion problems', 'hours meet catch')
+  ];
+  var kh5 = [
+    S('s5-sl-comp', 's5-soil', 'thành phần của đất và phân biệt các loại đất', 'soil composition and soil types', 'c-bubbles p-tests p-error p-sandy p-dark'),
+    S('s5-sl-role', 's5-soil', 'vai trò của đất với cây trồng và chống xói mòn', 'role of soil for plants and erosion control', 'c-flood p-order p-count p-needs'),
+    S('s5-sl-apply', 's5-soil', 'bảo vệ đất đồi, làm đất tơi xốp và bón phân hữu cơ', 'protecting hillside soil, tilling and composting', 'a-hill a-loosen a-compost'),
+    S('s5-mx-kind', 's5-mixtures', 'phân biệt hỗn hợp và dung dịch', 'distinguishing mixtures and solutions', 'c-which-solution p-solution p-sugar-wait p-oil-filter'),
+    S('s5-mx-sep', 's5-mixtures', 'chọn cách tách chất: lọc, lắng gạn, nam châm, cô cạn', 'choosing separation methods: filter, magnet, evaporate', 'c-iron p-method p-filter-error p-foil-whatif p-sand-salt-order'),
+    S('s5-mx-apply', 's5-mixtures', 'ứng dụng tách chất trong làm muối, lọc nước và tái chế', 'applying separation in salt pans, filtering and recycling', 'a-salt-field a-muddy-well a-soup-fat a-scrapyard'),
+    S('s5-fl-parts', 's5-flowers', 'cấu tạo hoa: nhị, nhuỵ, cánh hoa và vai trò', 'flower parts: stamen, pistil, petals and roles', 'c-pollen p-stage p-petal p-both'),
+    S('s5-fl-poll', 's5-flowers', 'thụ phấn nhờ côn trùng, thụ tinh và tạo quả hạt', 'insect pollination, fertilisation and fruit/seed', 'p-seed a-pumpkin a-fruit')
+  ];
+
+  KL.skillMap = { toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);
