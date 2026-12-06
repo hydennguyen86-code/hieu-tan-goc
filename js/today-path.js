@@ -297,13 +297,13 @@
   V.subject = function (main, params) {
     showSubject.apply(V, arguments);
     var p = KL.store.active(), course = params && params.id;
-    if (course !== 'hoahoc7' && course !== 'vatly7' || T.coursesOf(p).indexOf(course) < 0) return;
+    if (course !== 'hoahoc7' && course !== 'vatly7' && course !== 'sinhhoc8' || T.coursesOf(p).indexOf(course) < 0) return;
     var page = main.querySelector('[data-view="subject"]');
     if (!page) return;
     page.insertBefore(V.todayCard(p, course), page.children[1] || null);
     var list = h('section.card', { 'data-role': 'science-skills' }, [
       bi(B('Luyện theo kỹ năng', 'Practise by skill'), 'h2'),
-      h('a.btn', { href: T.pathHref('where', course) }, bi(B('Con đang ở đâu?', 'Where are you now?'))),
+      T.placementPlan(course).length ? h('a.btn', { href: T.pathHref('where', course) }, bi(B('Con đang ở đâu?', 'Where are you now?'))) : null,
       h('ul', null, T.SKILLS.filter(function (skill) { return skill.course === course; }).map(function (skill) {
         return h('li', null, h('a', { href: '#/today/skill/' + skill.id }, bi(cap(skill.name))));
       }))

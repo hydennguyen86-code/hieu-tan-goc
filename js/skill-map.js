@@ -151,8 +151,9 @@
       { id: 'rational', name: { vi: 'Số hữu tỉ', en: 'Rational numbers' }, skills: ['r-sign', 'r-frac', 'r-order'] },
       { id: 'proportion', name: { vi: 'Tỉ lệ thức và đại lượng tỉ lệ', en: 'Proportions' }, skills: ['prop-cross', 'pq-direct', 'pq-inverse'] },
       { id: 'polynomial', name: { vi: 'Biểu thức đại số và đa thức', en: 'Algebraic expressions and polynomials' }, skills: ['poly-value', 'poly-collect', 'pop-addsub'] }
-    ]
+    ],
+    sinhhoc8: []
   };
 
-  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, tags: tags, clusters: clusters };
+  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc8: [], tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);
