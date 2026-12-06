@@ -22,8 +22,15 @@
   var picGlands = pic(D.glandsSvg({ active: 'thyroid' }), 320);
   var picGlucoseHigh = pic(D.glucoseSvg('high'), 240);
   var picGlucoseLow = pic(D.glucoseSvg('low'), 240);
+  var picCircHormone = pic(
+    box(16, 46, 114, 110, HORMONE, '#ede9fe') + lab(73, 88, 'Tuyến nội tiết', 'Endocrine', HORMONE, 18) + lab(73, 126, 'không ống dẫn', 'ductless', MUTED, 18) +
+    arrow(132, 100, 162, 100, HORMONE, 5) +
+    box(164, 58, 104, 86, BLOOD, '#fee2e2') + lab(216, 94, 'Dòng máu', 'Blood', BLOOD, 18) + lab(216, 126, 'tuần hoàn', 'circulates', INK, 18) +
+    arrow(270, 100, 298, 100, BLOOD, 5) +
+    box(300, 46, 86, 110, GREEN, '#dcfce7') + lab(343, 88, 'Cơ quan', 'Target', GREEN, 18) + lab(343, 126, 'đích', 'organ', GREEN, 18) +
+    lab(200, 200, 'Tuần hoàn chở hormone tới cơ quan đích', 'Circulation carries hormones to targets', INK, 18), 226);
   var picDiseases = pic(
-    box(16, 26, 174, 152, BLOOD, '#fee2e2') + lab(103, 66, 'Đái tháo đường', 'Diabetes', BLOOD, 18) + lab(103, 106, 'Thiếu insulin', 'Low insulin', INK, 18) + lab(103, 144, 'Đường máu cao', 'High blood sugar', MUTED, 18) +
+    box(16, 26, 174, 152, BLOOD, '#fee2e2') + lab(103, 66, 'Đái tháo đường', 'Diabetes', BLOOD, 18) + lab(103, 106, 'Thiếu/kháng insulin', 'Low/weak insulin', INK, 18) + lab(103, 144, 'Đường máu cao', 'High blood sugar', MUTED, 18) +
     box(210, 26, 174, 152, AMBER, '#fef3c7') + lab(297, 66, 'Bướu cổ', 'Goitre', AMBER, 18) + lab(297, 106, 'Thiếu iodine', 'Low iodine', INK, 18) + lab(297, 144, 'Tuyến giáp to', 'Swollen thyroid', MUTED, 18) +
     lab(200, 210, 'Hai bệnh nội tiết thường gặp và cách phòng', 'Two common endocrine disorders', INK, 18), 232);
 
@@ -31,11 +38,11 @@
     box(16, 16, 368, 56, HORMONE, '#ede9fe') + lab(200, 50, 'HỆ NỘI TIẾT Ở NGƯỜI', 'HUMAN ENDOCRINE SYSTEM', HORMONE, 20) +
     box(16, 88, 176, 114, BLOOD, '#fee2e2') + lab(104, 126, 'Hormone theo máu', 'Hormones in blood', BLOOD, 18) + lab(104, 166, 'Chậm hơn, bền hơn', 'Slower, longer', INK, 18) +
     box(208, 88, 176, 114, NERVE, '#dbeafe') + lab(296, 126, '5 tuyến chính', '5 main glands', NERVE, 18) + lab(296, 166, 'Yên, giáp, tuỵ...', 'Pituitary, thyroid...', INK, 18) +
-    box(16, 218, 368, 88, GREEN, '#dcfce7') + lab(200, 254, 'Muối iodine, ăn cân đối, vận động đều', 'Iodised salt, balanced meals, exercise', GREEN, 18) + lab(200, 286, 'Phòng bướu cổ và đái tháo đường', 'Prevent goitre and diabetes', INK, 18), 324);
+    box(16, 218, 368, 88, GREEN, '#dcfce7') + lab(200, 254, 'Muối iodine, ăn cân đối, vận động đều', 'Iodised salt, balanced meals, exercise', GREEN, 18) + lab(200, 286, 'Phòng bướu cổ và đái tháo đường típ 2', 'Prevent goitre and type 2 diabetes', INK, 18), 324);
 
   KL.registerLesson({
     id: 'b8-hormones',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Nhận biết 5 tuyến nội tiết chính, hiểu cách hormone đi theo đường máu đến cơ quan đích và phân biệt với đường truyền thần kinh.',
       'Identify 5 main endocrine glands, see how hormones travel in blood to target organs, and compare hormonal with nervous signaling.'),
@@ -121,13 +128,13 @@
             ],
             explain: q('Xung thần kinh đi theo dây thần kinh nên cực nhanh và ngắn; hormone đi theo máu nên chậm hơn nhưng tác dụng kéo dài.', 'Nerve impulses travel along nerves rapidly and briefly; hormones travel in blood more slowly with longer effects.') } },
           { type: 'chain', title: q('Một số bệnh nội tiết và cách phòng tránh', 'Common endocrine disorders and prevention'), items: [
-            { svg: picDiseases, alt: q('Bệnh đái tháo đường do thiếu insulin và bệnh bướu cổ do thiếu iodine.', 'Diabetes from low insulin and goitre from low iodine.'),
-              text: q('Thiếu **insulin** gây **đái tháo đường** (glucose máu tăng cao và thải ra nước tiểu).', 'Low **insulin** causes **diabetes** (high blood glucose spilling into urine).') },
+            { svg: picDiseases, alt: q('Bệnh đái tháo đường do thiếu hoặc sử dụng insulin kém và bệnh bướu cổ do thiếu iodine.', 'Diabetes from too little or poorly used insulin and goitre from low iodine.'),
+              text: q('Tạo quá ít **insulin** hoặc dùng **insulin kém** gây **đái tháo đường**: đường máu cao, tế bào thiếu glucose.', 'Too little **insulin** or **poor insulin use** causes **diabetes**: high blood sugar while cells lack glucose.') },
             { svg: picGlands, alt: q('Tuyến giáp ở cổ cần đủ iodine để tạo hormone thyroxine.', 'The thyroid in the neck needs iodine to produce thyroxine.'),
               text: q('Thiếu **iodine** làm tuyến giáp không tạo đủ TH và phì đại thành **bướu cổ**.', 'Low **iodine** stops enough TH from being made, swelling the thyroid into a **goitre**.') }
           ] },
-          { type: 'callout', kind: 'tip', text: q('Dùng **muối iodine** hằng ngày, ăn cân đối, hạn chế đồ ngọt và tập thể dục đều giúp phòng bướu cổ và giảm nguy cơ đái tháo đường.',
-            'Daily **iodised salt**, balanced meals, limiting sweets and regular exercise help prevent goitre and lower diabetes risk.') }
+          { type: 'callout', kind: 'tip', text: q('Dùng **muối iodine** giúp phòng bướu cổ; ăn cân đối, hạn chế đồ ngọt và tập thể dục đều giúp giảm nguy cơ **đái tháo đường típ 2**.',
+            'Daily **iodised salt** prevents goitre; balanced meals, limiting sweets and regular exercise lower **type 2 diabetes** risk.') }
         ]
       },
 
@@ -138,7 +145,7 @@
           { svg: picGlands, alt: q('Năm tuyến nội tiết chính.', 'Five main endocrine glands.'), text: q('Tuyến nội tiết tiết hormone thẳng vào máu tới cơ quan đích.', 'Endocrine glands release hormones into blood to target organs.') },
           { svg: picCompare, alt: q('So sánh thần kinh và nội tiết.', 'Comparing nervous and endocrine signaling.'), text: q('Thần kinh nhanh, ngắn; nội tiết chậm hơn, kéo dài hơn.', 'Nerves act fast and briefly; hormones slower and longer.') },
           { svg: picGlucoseLow, alt: q('Điều hoà đường huyết ở gan và tuyến tuỵ.', 'Blood sugar balance in pancreas and liver.'), text: q('Insulin hạ đường huyết; glucagon làm tăng đường huyết.', 'Insulin lowers blood sugar; glucagon raises blood sugar.') },
-          { svg: picDiseases, alt: q('Phòng bướu cổ và đái tháo đường.', 'Preventing goitre and diabetes.'), text: q('Ăn đủ muối iodine, ít đường và vận động đều.', 'Use iodised salt, limit sweets and exercise regularly.') }
+          { svg: picDiseases, alt: q('Phòng bướu cổ và đái tháo đường típ 2.', 'Preventing goitre and type 2 diabetes.'), text: q('Muối iodine phòng bướu cổ; ăn ít đường, vận động phòng típ 2.', 'Iodised salt prevents goitre; low sugar and exercise lower type 2 risk.') }
         ],
         links: [
           { lesson: 'b8-circulation', note: q('Hệ tuần hoàn vận chuyển hormone từ các tuyến nội tiết theo dòng máu đi khắp cơ thể đến đúng cơ quan đích.', 'Blood circulation carries hormones from endocrine glands to their target organs.') },
@@ -212,16 +219,17 @@
         figure: { svg: picDiseases, alt: q('Bệnh đái tháo đường và bướu cổ.', 'Diabetes and goitre.') },
         questions: [
           { id: 'b8-hm-a1', type: 'mcq', kind: 'what-if',
-            prompt: q('Nếu tuyến tuỵ của một người tiết quá ít insulin, chuyện gì sẽ xảy ra với đường glucose trong máu?', 'If a person\'s pancreas releases too little insulin, what happens to blood glucose?'),
+            prompt: q('Nếu cơ thể tạo quá ít insulin hoặc sử dụng insulin kém, chuyện gì xảy ra với glucose trong máu?', 'If the body makes too little insulin or uses insulin poorly, what happens to blood glucose?'),
             options: [
-              { text: q('Đường glucose trong máu giảm sâu ngay lập tức sau mỗi bữa ăn', 'Blood glucose drops sharply right after every single meal'), feedback: q('Thiếu insulin làm glucose khó vào tế bào và khó cất ở gan nên đường máu tăng, không giảm.', 'Too little insulin keeps glucose from being stored, so blood sugar rises rather than drops.') },
-              { text: q('Đường glucose máu tăng cao kéo dài và có thể thải ra nước tiểu', 'Blood glucose stays high and can spill out into urine'), correct: true, feedback: q('Đúng rồi. Đó là cơ chế của bệnh đái tháo đường khi thiếu insulin hoặc insulin kém tác dụng.', 'Right. That is how diabetes develops when insulin is lacking or ineffective.') },
+              { text: q('Đường glucose trong máu giảm sâu ngay lập tức sau mỗi bữa ăn', 'Blood glucose drops sharply right after every single meal'), feedback: q('Thiếu insulin hoặc dùng insulin kém làm glucose khó vào tế bào nên đường máu tăng, không giảm.', 'Too little or poorly used insulin keeps glucose from entering cells, so blood sugar rises rather than drops.') },
+              { text: q('Đường glucose máu tăng cao kéo dài và có thể thải ra nước tiểu', 'Blood glucose stays high and can spill out into urine'), correct: true, feedback: q('Đúng rồi. Đó là cơ chế bệnh đái tháo đường khi cơ thể tạo quá ít insulin hoặc sử dụng insulin kém (như ở típ 2).', 'Right. That is how diabetes develops when insulin is lacking or used poorly (as in type 2 diabetes).') },
               { text: q('Đường glucose tự chuyển hết thành iodine tích trữ ở tuyến giáp', 'Blood glucose turns into iodine stored inside the thyroid'), feedback: q('Glucose là đường, không thể biến đổi thành nguyên tố iodine.', 'Glucose is a sugar and cannot become the element iodine.') }
             ],
-            explain: q('Thiếu insulin gây rối loạn chuyển hoá glucose (đái tháo đường): đường huyết tăng cao và thải ra qua nước tiểu.', 'Too little insulin causes diabetes: blood glucose stays high and spills into urine.') },
+            explain: q('Tạo quá ít insulin hoặc sử dụng insulin kém (đặc trưng của típ 2) làm đường huyết tăng cao và có thể thải ra nước tiểu.', 'Making too little insulin or using it poorly (type 2) keeps blood glucose high so it can spill into urine.') },
 
           { id: 'b8-hm-a2', type: 'mcq', kind: 'connect',
-            prompt: q('Kết nối bài Tuần hoàn: tại sao hệ tuần hoàn bị suy giảm lại ảnh hưởng trực tiếp tới hiệu quả của hệ nội tiết?', 'Connecting Circulation: why does poor blood circulation directly affect the endocrine system?'),
+            figure: { svg: picCircHormone, alt: q('Sơ đồ tuyến nội tiết không ống dẫn tiết hormone vào dòng máu tuần hoàn đi tới cơ quan đích.', 'Diagram showing a ductless endocrine gland releasing hormones into bloodstream circulation to reach target organs.') },
+            prompt: q('Dựa vào sơ đồ trên (kết nối bài Tuần hoàn), vì sao tuần hoàn suy giảm ảnh hưởng trực tiếp tới hiệu quả của hệ nội tiết?', 'From the diagram above (connecting Circulation), why does poor blood flow directly affect the endocrine system?'),
             options: [
               { text: q('Vì tất cả các tuyến nội tiết đều nằm gọn trong bốn ngăn của quả tim', 'Because all endocrine glands sit inside the four heart chambers'), feedback: q('Các tuyến nội tiết phân bố ở não, cổ, bụng và cơ quan sinh dục, không nằm trong tim.', 'Endocrine glands sit in the head, neck, abdomen and pelvis, not inside the heart.') },
               { text: q('Vì hormone phải theo dòng máu tuần hoàn mới tới cơ quan đích', 'Because hormones rely on blood flow to reach target organs'), correct: true, feedback: q('Đúng rồi. Không có ống dẫn riêng nên tuyến nội tiết phụ thuộc vào dòng máu để chở hormone đi.', 'Right. Ductless endocrine glands depend on blood circulation to transport hormones.') },
@@ -233,19 +241,19 @@
             prompt: q('Một gia đình sống ở vùng núi xa biển muốn phòng bệnh bướu cổ cho cả nhà. Biện pháp thiết thực nhất là gì?', 'A family living far from the sea wants to prevent goitre. What is the most practical step?'),
             options: [
               { text: q('Dùng muối iodine hằng ngày và bổ sung hải sản, rong biển', 'Use iodised salt daily and include seafood or seaweed'), correct: true, feedback: q('Đúng rồi. Muối iodine và hải sản cung cấp đủ iodine cho tuyến giáp tạo hormone TH.', 'Right. Iodised salt and seafood supply the iodine needed to make TH.') },
-              { text: q('Ăn thật nhiều bánh kẹo ngọt mỗi ngày để tăng năng lượng cho tuyến giáp', 'Eat lots of sugary sweets daily to boost thyroid energy'), feedback: q('Ăn nhiều đường làm tăng nguy cơ đái tháo đường, không cung cấp iodine.', 'Excess sugar raises diabetes risk and adds no iodine.') },
+              { text: q('Ăn thật nhiều bánh kẹo ngọt mỗi ngày để tăng năng lượng cho tuyến giáp', 'Eat lots of sugary sweets daily to boost thyroid energy'), feedback: q('Ăn nhiều đường làm tăng nguy cơ đái tháo đường típ 2, không cung cấp iodine.', 'Excess sugar raises type 2 diabetes risk and adds no iodine.') },
               { text: q('Nhịn ăn hoàn toàn tinh bột trong nhiều tuần để tuyến giáp nghỉ ngơi', 'Cut out all starch for weeks so the thyroid gland can rest'), feedback: q('Nhịn ăn tinh bột gây hạ đường huyết và thiếu năng lượng, không bổ sung iodine.', 'Cutting out starch lowers energy and supplies no iodine.') }
             ],
             explain: q('Bổ sung iodine qua muối iodine hằng ngày và hải sản là cách đơn giản và hiệu quả nhất để phòng bướu cổ.', 'Daily iodised salt and seafood are the simplest, most effective way to prevent goitre.') },
 
           { id: 'b8-hm-a4', type: 'mcq', kind: 'real-world',
-            prompt: q('Thói quen sinh hoạt nào giúp giảm nguy cơ mắc bệnh đái tháo đường?', 'Which daily habit helps lower the risk of developing diabetes?'),
+            prompt: q('Thói quen sinh hoạt nào giúp giảm nguy cơ mắc bệnh đái tháo đường típ 2?', 'Which daily habit helps lower the risk of developing type 2 diabetes?'),
             options: [
-              { text: q('Ăn cân đối, hạn chế đồ ngọt và vận động thể dục đều đặn', 'Eat balanced meals, limit sweets and exercise regularly'), correct: true, feedback: q('Đúng rồi. Ăn hợp lí và vận động đều giúp giữ cân nặng khoẻ mạnh và ổn định đường huyết.', 'Right. Balanced meals and exercise keep weight and blood glucose steady.') },
-              { text: q('Thức khuya thường xuyên và uống nhiều trà sữa ngọt vào ban đêm', 'Stay up late often and drink sweet milk tea every night'), feedback: q('Thức khuya và nạp nhiều đường dễ gây thừa cân và rối loạn chuyển hoá glucose.', 'Late nights and sugary drinks promote weight gain and glucose trouble.') },
+              { text: q('Ăn cân đối, hạn chế đồ ngọt và vận động thể dục đều đặn', 'Eat balanced meals, limit sweets and exercise regularly'), correct: true, feedback: q('Đúng rồi. Ăn hợp lí, giữ cân nặng khoẻ mạnh và vận động đều giúp cơ thể dùng insulin tốt hơn và giảm nguy cơ đái tháo đường típ 2.', 'Right. Balanced meals, healthy weight and exercise help the body use insulin well and lower type 2 diabetes risk.') },
+              { text: q('Thức khuya thường xuyên và uống nhiều trà sữa ngọt vào ban đêm', 'Stay up late often and drink sweet milk tea every night'), feedback: q('Thức khuya và nạp nhiều đường dễ gây thừa cân và làm tăng nguy cơ đái tháo đường típ 2.', 'Late nights and sugary drinks promote weight gain and raise type 2 diabetes risk.') },
               { text: q('Tránh vận động thể thao hoàn toàn để giữ lượng glucose không đổi', 'Avoid all physical exercise to keep glucose levels unchanged'), feedback: q('Vận động giúp tế bào tiêu thụ glucose tốt hơn và tăng hiệu quả của insulin.', 'Exercise helps cells use glucose and improves insulin effectiveness.') }
             ],
-            explain: q('Khẩu phần ăn hợp lí, ít đường tinh luyện cùng vận động đều đặn giúp bảo vệ tuyến tuỵ và ổn định đường huyết.', 'Balanced meals low in refined sugar plus regular exercise support healthy blood sugar.') }
+            explain: q('Khẩu phần ăn cân đối, ít đường tinh luyện, giữ cân nặng hợp lí và vận động đều giúp giảm nguy cơ đái tháo đường típ 2.', 'Balanced meals low in refined sugar, healthy weight and regular exercise lower type 2 diabetes risk.') }
         ],
         mission: q('Con kiểm tra lọ muối gia đình đang nấu ăn xem có ghi "muối iodine" không, và ghi nhớ hạn chế nước ngọt đóng chai trong tuần này.',
           'Check whether your kitchen salt packet says "iodised salt", and aim to limit sugary bottled drinks this week.')
@@ -262,6 +270,9 @@
           { id: 'pancreas', front: q('Vai trò của insulin và glucagon do tuyến tuỵ tiết ra?', 'What do insulin and glucagon from the pancreas do?'),
             back: q('Insulin hạ đường huyết (chuyển glucose thành glycogen cất ở gan); glucagon làm tăng đường huyết khi đói.', 'Insulin lowers blood sugar (stores glucose as liver glycogen); glucagon raises blood sugar when fasting.'),
             figure: { svg: picGlucoseHigh, alt: q('Điều hoà đường huyết.', 'Blood sugar balance.') } },
+          { id: 'diabetes-t2', front: q('Đái tháo đường do đâu, và ăn uống – vận động giúp giảm nguy cơ típ nào?', 'What causes diabetes, and which type do diet and exercise help prevent?'),
+            back: q('Do cơ thể tạo quá ít insulin hoặc sử dụng insulin kém. Ăn cân đối, ít đồ ngọt và vận động đều giúp giảm nguy cơ đái tháo đường típ 2.', 'Caused by making too little insulin or using insulin poorly. Balanced meals, less sugar and regular exercise lower type 2 diabetes risk.'),
+            figure: { svg: picDiseases, alt: q('Bệnh đái tháo đường và bướu cổ.', 'Diabetes and goitre.') } },
           { id: 'thyroid-iodine', front: q('Thiếu iodine gây bệnh nội tiết nào và phòng tránh ra sao?', 'Which endocrine disorder does low iodine cause, and how do we prevent it?'),
             back: q('Gây bệnh bướu cổ (phì đại tuyến giáp do thiếu hormone TH). Phòng bằng ăn muối iodine và hải sản.', 'Causes goitre (enlarged thyroid due to low TH). Prevent with iodised salt and seafood.') },
           { id: 'adrenaline', front: q('Adrenaline của tuyến trên thận có tác dụng gì?', 'What does adrenaline from the adrenal glands do?'),

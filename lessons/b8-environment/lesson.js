@@ -3,7 +3,7 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL, T = KL.svg.t, arrow = KL.svg.arrow;
   var M = KL.widgets['b8-environment/balance-lab'].model, D = M.draw;
   var INK = '#1e293b', GREEN = '#15803d', RED = '#dc2626', BLUE = '#0369a1', AMBER = '#b45309', TEAL = '#0f766e';
 
@@ -23,6 +23,13 @@
   var picWater = pic(D.impactSvg('water'), 235);
   var picAir = pic(D.impactSvg('air'), 235);
   var picProtect = pic(D.protectSvg(true), 210);
+  var picMangroveLink = pic(
+    box(16, 40, 108, 114, GREEN, '#dcfce7') + lab(70, 84, 'Rừng ngập', 'Mangroves', GREEN, 18) + lab(70, 122, 'sinh cảnh', 'habitat', INK, 18) +
+    arrow(126, 96, 152, 96, BLUE, 5) +
+    box(154, 40, 96, 114, BLUE, '#e0f2fe') + lab(202, 84, 'Quần xã', 'Community', BLUE, 18) + lab(202, 122, 'cá, tôm', 'fish, shrimp', INK, 18) +
+    arrow(252, 96, 278, 96, AMBER, 5) +
+    box(280, 40, 104, 114, AMBER, '#fef3c7') + lab(332, 84, 'Ngư dân', 'Fishers', AMBER, 18) + lab(332, 122, 'thuỷ sản', 'catches', INK, 18) +
+    lab(200, 198, 'Mất sinh cảnh làm giảm quần thể cá tôm', 'Lost habitat shrinks fish populations', INK, 18), 224);
 
   var mapPic = pic(
     box(16, 16, 368, 56, GREEN, '#dcfce7') + lab(200, 50, 'CÂN BẰNG TỰ NHIÊN & MÔI TRƯỜNG', 'NATURAL BALANCE & ENVIRONMENT', GREEN, 18) +
@@ -32,7 +39,7 @@
 
   KL.registerLesson({
     id: 'b8-environment',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Hiểu cân bằng tự nhiên và khống chế sinh học; dự đoán hậu quả khi một thành phần môi trường thay đổi và chọn biện pháp bảo vệ phù hợp.',
       'Understand natural balance and biological control; predict consequences when an environmental component changes and choose matching protection actions.'),
@@ -211,7 +218,8 @@
         figure: { svg: picProtect, alt: q('Biện pháp bảo vệ môi trường.', 'Environmental protection measures.') },
         questions: [
           { id: 'b8-en-a1', type: 'mcq', kind: 'connect',
-            prompt: q('Kết nối bài Quần thể – Quần xã và Hệ sinh thái: vì sao phá huỷ một khu rừng ngập mặn ven biển lại ảnh hưởng tới cả ngư dân đánh cá gần bờ?', 'Connecting Populations, Communities and Ecosystems: why does destroying coastal mangrove forests hurt local fishers too?'),
+            figure: { svg: picMangroveLink, alt: q('Sơ đồ liên kết sinh cảnh rừng ngập mặn, quần xã cá tôm ven biển và nguồn thuỷ sản của ngư dân.', 'Diagram linking mangrove habitat, coastal fish-shrimp community and local fishers.') },
+            prompt: q('Dựa vào sơ đồ trên (kết nối bài Quần thể – Quần xã và Hệ sinh thái), vì sao phá rừng ngập mặn ảnh hưởng tới cả ngư dân ven bờ?', 'From the diagram above (connecting Populations, Communities and Ecosystems), why does destroying mangroves hurt coastal fishers?'),
             options: [
               { text: q('Mất nơi sinh sản của cá tôm nên nguồn lợi thuỷ sản giảm', 'Fish and shrimp lose nurseries, shrinking catches'), correct: true, feedback: q('Đúng rồi. Mất sinh cảnh rừng ngập mặn phá vỡ quần xã ven biển, khiến quần thể cá tôm suy giảm.', 'Right. Losing mangrove habitat disrupts coastal communities and depletes fish populations.') },
               { text: q('Chặt rừng ngập mặn làm nước biển biến thành nước ngọt trong một ngày', 'Clearing mangroves turns ocean water into freshwater in one day'), feedback: q('Nước biển vẫn mặn; rừng ngập mặn đóng vai trò giữ đất bãi bồi và làm nơi trú ngụ cho thuỷ sản.', 'Seawater stays salty; mangroves anchor mudflats and shelter marine life.') },

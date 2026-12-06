@@ -17,7 +17,9 @@ test('b8-excretion model: pathway order, filtration rules and hydration risk', (
   assert.equal(M.passesFilter('rbc'), false);
   assert.equal(M.passesFilter('protein'), false);
   assert.equal(M.passesFilter('water'), true);
+  assert.equal(M.passesFilter('glucose'), true);
   assert.equal(M.passesFilter('urea'), true);
+  assert.equal(M.passesFilter('salt'), true);
   assert.equal(M.hydration('low').risk, 'high');
   assert.equal(M.hydration('enough').risk, 'low');
   assert.ok(M.hydration('low').crystals > M.hydration('enough').crystals);

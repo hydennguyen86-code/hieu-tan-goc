@@ -1,7 +1,8 @@
 /* b8-excretion widgets: "b8-excretion/kidney-lab" (Science 8, Chapter VII, Lesson 35: Human excretory system).
  * Three interactive views with Predict -> Manipulate -> Explain flow, all driven by buttons:
- *   filter  - glomerulus filtration: predict whether red blood cells pass into urine, then run the filter to see
- *             red blood cells and large proteins stay in blood while excess water, salts and urea pass into urine.
+ *   filter  - glomerulus filtration (30-40 A pores) & tubular reabsorption: red blood cells and large proteins stay
+ *             in blood while water, glucose, mineral salts and urea enter glomerular filtrate; then the renal tubule
+ *             reabsorbs needed water, glucose and salts back into blood, leaving final urine.
  *   pathway - urine pathway: step through kidney -> ureter -> bladder -> urethra, contrasting kidney (filters blood)
  *             with bladder (stores urine temporarily).
  *   water   - drinking water & kidney stones: compare low water (concentrated urine, crystals form) vs enough water
@@ -15,7 +16,8 @@
   var INK = '#1e293b', MUTED = '#64748b', KIDNEY = '#b91c1c', KIDNEY_SOFT = '#fecaca',
     BLOOD = '#dc2626', URINE = '#eab308', URINE_DARK = '#b45309', URINE_PALE = '#fef08a',
     TUBE = '#fde68a', TUBE_EDGE = '#ca8a04', BLADDER = '#fef3c7', BLADDER_EDGE = '#d97706',
-    WATER = '#0284c7', UREA = '#7c3aed', PROT = '#0f766e', SKIN = '#fde7d4', SKIN_EDGE = '#d6a77a';
+    WATER = '#0284c7', UREA = '#7c3aed', PROT = '#0f766e', SKIN = '#fde7d4', SKIN_EDGE = '#d6a77a',
+    GREEN = '#15803d';
 
   var PATH_STEPS = [
     { id: 'kidney', name: { vi: 'Thận', en: 'Kidneys' }, role: { vi: 'Lọc máu, tạo ra nước tiểu', en: 'Filter blood and make urine' } },
@@ -27,9 +29,10 @@
   var PARTICLES = [
     { id: 'rbc', passes: false, vi: 'Tế bào máu đỏ', en: 'Red blood cell', r: 10, fill: BLOOD },
     { id: 'protein', passes: false, vi: 'Protein lớn', en: 'Large protein', r: 9, fill: PROT },
-    { id: 'water', passes: true, vi: 'Nước thừa', en: 'Excess water', r: 5, fill: WATER },
+    { id: 'water', passes: true, vi: 'Nước', en: 'Water', r: 5, fill: WATER },
+    { id: 'glucose', passes: true, vi: 'Glucose (tái hấp thụ ở ống thận)', en: 'Glucose (reabsorbed in tubule)', r: 4.5, fill: GREEN },
     { id: 'urea', passes: true, vi: 'Urea và chất thải', en: 'Urea and waste', r: 5, fill: UREA },
-    { id: 'salt', passes: true, vi: 'Muối khoáng thừa', en: 'Excess salts', r: 4.5, fill: URINE_DARK }
+    { id: 'salt', passes: true, vi: 'Muối khoáng', en: 'Mineral salts', r: 4.5, fill: URINE_DARK }
   ];
 
   var model = {
@@ -95,35 +98,40 @@
     return s;
   }
 
-  /* Filtration sieve diagram (400 x 250). o: { filtered: bool } */
+  /* Filtration sieve diagram (400 x 260). o: { filtered: bool } */
   function filterSvg(o) {
     o = o || {};
     var done = !!o.filtered;
     var s = '';
     /* upper blood vessel */
-    s += '<rect x="20" y="28" width="360" height="72" rx="14" fill="#fee2e2" stroke="' + BLOOD + '" stroke-width="3"/>';
-    /* sieve membrane with pores */
-    s += '<rect x="100" y="100" width="200" height="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>';
-    for (var x = 118; x <= 282; x += 28) s += '<rect x="' + x + '" y="100" width="10" height="14" fill="#f8fafc"/>';
-    /* lower urine tube */
-    s += '<rect x="80" y="114" width="240" height="82" rx="16" fill="' + URINE_PALE + '" stroke="' + TUBE_EDGE + '" stroke-width="3"/>';
-    /* particles: large stay in blood, small pass when filtered */
-    var largePos = done ? [[270, 56], [312, 74], [344, 54], [242, 76]] : [[74, 54], [118, 72], [164, 54], [202, 74]];
+    s += '<rect x="18" y="30" width="364" height="68" rx="14" fill="#fee2e2" stroke="' + BLOOD + '" stroke-width="3"/>';
+    /* sieve membrane with 30-40 A pores */
+    s += '<rect x="64" y="98" width="188" height="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>';
+    for (var x = 80; x <= 232; x += 28) s += '<rect x="' + x + '" y="98" width="10" height="14" fill="#f8fafc"/>';
+    /* lower glomerular filtrate / renal tubule chamber */
+    s += '<rect x="44" y="112" width="228" height="84" rx="16" fill="' + URINE_PALE + '" stroke="' + TUBE_EDGE + '" stroke-width="3"/>';
+    /* particles: large stay in blood, small pass into glomerular filtrate */
+    var largePos = done ? [[274, 54], [312, 72], [344, 54], [240, 74]] : [[74, 54], [118, 72], [164, 54], [202, 74]];
     largePos.forEach(function (p, i) {
       var isRbc = i % 2 === 0;
       s += '<circle class="particle particle-' + (isRbc ? 'rbc' : 'protein') + '" data-side="blood" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (isRbc ? 11 : 9) + '" fill="' + (isRbc ? BLOOD : PROT) + '" stroke="#fff" stroke-width="1.5"/>';
     });
     var smallPos = done
-      ? [[124, 146], [156, 168], [194, 150], [234, 170], [268, 148], [206, 178]]
+      ? [[88, 144], [120, 168], [156, 146], [192, 168], [224, 148], [164, 176]]
       : [[102, 54], [142, 62], [184, 56], [224, 62], [254, 56], [280, 68]];
     smallPos.forEach(function (p, i) {
-      var cols = [WATER, UREA, URINE_DARK];
-      s += '<circle class="particle particle-small" data-side="' + (done ? 'urine' : 'blood') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="5.5" fill="' + cols[i % 3] + '" stroke="#fff" stroke-width="1"/>';
+      var cols = [WATER, GREEN, UREA, URINE_DARK];
+      s += '<circle class="particle particle-small" data-side="' + (done ? 'filtrate' : 'blood') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="5.5" fill="' + cols[i % 4] + '" stroke="#fff" stroke-width="1"/>';
     });
-    s += arrow(30, 64, 72, 64, BLOOD, 4) + arrow(330, 64, 372, 64, BLOOD, 4);
-    if (done) s += arrow(150, 92, 150, 134, WATER, 4) + arrow(250, 92, 250, 134, UREA, 4);
-    s += T(200, 20, 'Máu qua cầu thận', 'Blood in glomerulus', 18, BLOOD) +
-      T(200, 224, done ? 'Chất thải nhỏ lọt thành nước tiểu' : 'Màng lọc có lỗ rất nhỏ', done ? 'Small wastes pass into urine' : 'Filter with tiny pores', 18, INK);
+    s += arrow(26, 64, 64, 64, BLOOD, 4) + arrow(332, 64, 374, 64, BLOOD, 4);
+    if (done) {
+      s += arrow(120, 92, 120, 132, WATER, 4) + arrow(196, 92, 196, 132, UREA, 4);
+      /* renal tubule reabsorption arrow returning glucose/water/salts to blood */
+      s += arrow(284, 168, 284, 96, GREEN, 5);
+      s += T(334, 136, 'tái hấp thụ', 'reabsorbed', 18, GREEN);
+    }
+    s += T(200, 22, 'Máu qua cầu thận', 'Blood in glomerulus', 18, BLOOD) +
+      T(200, 224, done ? 'Dịch lọc -> ống thận tái hấp thụ' : 'Màng lọc cầu thận (30-40 Å)', done ? 'Filtrate -> tubule reabsorbs' : 'Glomerular filter (30-40 Å)', 18, INK);
     return s;
   }
 
@@ -182,13 +190,13 @@
     var fPane = h('div.ex8-pane');
     var predBox = h('div.ex8-pred', { 'data-role': 'predict-box' });
     var predMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'predict-msg' });
-    var bPredYes = btn('pred-yes', { vi: 'Có, tế bào máu đỏ lọt ra nước tiểu', en: 'Yes, red blood cells pass into urine' }, function () { choosePred('yes'); });
-    var bPredNo = btn('pred-no', { vi: 'Không, tế bào máu đỏ bị giữ lại trong máu', en: 'No, red blood cells stay in blood' }, function () { choosePred('no'); });
-    predBox.appendChild(bi({ vi: 'Dự đoán trước khi lọc: tế bào máu đỏ có đi qua màng lọc cầu thận ra nước tiểu không?', en: 'Predict first: do red blood cells pass through the kidney filter into urine?' }, 'p', 'wk-label'));
+    var bPredYes = btn('pred-yes', { vi: 'Có, lọt vào dịch lọc cầu thận', en: 'Yes, into glomerular filtrate' }, function () { choosePred('yes'); });
+    var bPredNo = btn('pred-no', { vi: 'Không, bị giữ lại trong máu', en: 'No, they stay in blood' }, function () { choosePred('no'); });
+    predBox.appendChild(bi({ vi: 'Dự đoán trước khi lọc: tế bào máu đỏ có đi qua màng lọc cầu thận vào dịch lọc không?', en: 'Predict first: do red blood cells pass through the glomerular filter into the filtrate?' }, 'p', 'wk-label'));
     predBox.appendChild(h('div.ex8-row', null, [bPredYes, bPredNo]));
     predBox.appendChild(predMsg);
 
-    var fSvg = S.create(400, 250, { alt: { vi: 'Sơ đồ màng lọc cầu thận giữa mạch máu và ống thận', en: 'Kidney filter membrane between blood and urine tube' } });
+    var fSvg = S.create(400, 260, { alt: { vi: 'Sơ đồ màng lọc cầu thận và ống thận tái hấp thụ', en: 'Glomerular filter membrane and renal tubule reabsorption' } });
     var bFilter = btn('run-filter', { vi: 'Bắt đầu lọc máu', en: 'Run blood filtration' }, function () { st.filtered = !st.filtered; drawFilter(); });
     var fMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'filter-msg' });
     fPane.appendChild(predBox); fPane.appendChild(fSvg); fPane.appendChild(h('div.ex8-row', null, [bFilter])); fPane.appendChild(fMsg);
@@ -204,12 +212,12 @@
     }
 
     function drawFilter() {
-      S.clear(fSvg); fSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 250, rx: 16, fill: '#f8fafc' }));
+      S.clear(fSvg); fSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 260, rx: 16, fill: '#f8fafc' }));
       fSvg.appendChild(g(filterSvg({ filtered: st.filtered })));
       KL.ui.clear(bFilter).appendChild(bi(st.filtered ? { vi: 'Đặt lại trước khi lọc', en: 'Reset before filtering' } : { vi: 'Bắt đầu lọc máu', en: 'Run blood filtration' }));
       KL.ui.clear(fMsg).appendChild(bi(st.filtered
-        ? { vi: 'Giải thích: lỗ màng lọc rất nhỏ nên tế bào máu đỏ và protein lớn ở lại trong máu. Chỉ nước thừa, muối khoáng thừa và urea lọt qua tạo nước tiểu.', en: 'Explanation: the pores are tiny, so red blood cells and large proteins stay in blood. Only excess water, salts and urea pass into urine.' }
-        : { vi: 'Máu mang cả tế bào máu, protein, nước và chất thải tới cầu thận. Bấm nút để lọc máu.', en: 'Blood brings blood cells, proteins, water and wastes to the glomerulus. Press the button to filter.' }));
+        ? { vi: 'Giải thích: lỗ màng lọc (30-40 Å) giữ tế bào máu đỏ và protein lớn trong máu. Nước, glucose, muối khoáng và urea lọt qua tạo dịch lọc cầu thận; sau đó ống thận tái hấp thụ nước, glucose và muối cần thiết về máu, phần còn lại mới thành nước tiểu.', en: 'Explanation: tiny pores (30-40 Å) keep red blood cells and large proteins in blood. Water, glucose, salts and urea enter glomerular filtrate; the renal tubule then reabsorbs needed water, glucose and salts into blood, leaving final urine.' }
+        : { vi: 'Máu mang tế bào máu, protein, nước, glucose và chất thải tới cầu thận. Bấm nút để lọc máu.', en: 'Blood brings blood cells, proteins, water, glucose and wastes to the glomerulus. Press the button to filter.' }));
       if (st.filtered) ctx.done('filter');
     }
 

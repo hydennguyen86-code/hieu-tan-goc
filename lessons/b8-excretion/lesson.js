@@ -31,7 +31,14 @@
     lab(200, 208, 'Ba cơ quan chính tham gia bài tiết', 'Three main organs of excretion', INK, 18), 230);
 
   var picSystem = pic(D.system({ labels: true }), 320);
-  var picFilter = pic(D.filterSvg({ filtered: true }), 250);
+  var picFilter = pic(D.filterSvg({ filtered: true }), 260);
+  var picCircExcretion = pic(
+    box(86, 12, 228, 48, BLOOD, '#fee2e2') + lab(200, 40, 'Tim & mạch máu', 'Heart & circulation', BLOOD, 18) +
+    arrow(132, 60, 132, 100, BLOOD, 5) + lab(62, 82, 'Máu bẩn', 'Waste blood', BLOOD, 18) +
+    arrow(268, 100, 268, 60, '#0284c7', 5) + lab(338, 82, 'Máu sạch', 'Clean blood', '#0284c7', 18) +
+    box(76, 102, 248, 66, KIDNEY, '#fef2f2') + lab(200, 128, 'Thận: lọc tạo dịch lọc', 'Kidneys: filtrate', KIDNEY, 18) + lab(200, 156, 'ống thận tái hấp thụ', 'tubule reabsorbs', GREEN, 18) +
+    arrow(200, 168, 200, 198, URINE_DARK, 5) +
+    box(56, 200, 288, 44, BLADDER_EDGE, '#fef3c7') + lab(200, 226, 'Nước tiểu -> Bóng đái -> Ống đái', 'Urine -> Bladder -> Urethra', BLADDER_EDGE, 18), 258);
   var picCompare = pic(
     box(16, 24, 174, 156, KIDNEY, '#fee2e2') + lab(103, 66, 'Thận', 'Kidneys', KIDNEY, 20) + lab(103, 108, 'Lọc máu', 'Filter blood', INK, 18) + lab(103, 144, 'Tạo nước tiểu', 'Make urine', INK, 18) +
     box(210, 24, 174, 156, BLADDER_EDGE, '#fef3c7') + lab(297, 66, 'Bóng đái', 'Bladder', BLADDER_EDGE, 20) + lab(297, 108, 'Chỉ chứa tạm', 'Stores only', INK, 18) + lab(297, 144, 'Không lọc máu', 'No filtering', MUTED, 18) +
@@ -52,7 +59,7 @@
 
   KL.registerLesson({
     id: 'b8-excretion',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Mỗi ngày tế bào tạo ra nhiều chất thải. Hệ bài tiết lọc máu và đưa nước tiểu ra ngoài bằng cách nào, và thận khác bóng đái ở điểm nào?',
       'Every day cells produce wastes. How does the excretory system filter blood and remove urine, and how do kidneys differ from the bladder?'),
@@ -60,7 +67,8 @@
     terms: [
       { vi: 'hệ bài tiết', en: 'excretory system', note: q('lọc và thải chất cặn bã, chất độc ra ngoài', 'filters and removes metabolic wastes and toxins') },
       { vi: 'thận', en: 'kidney', note: q('cơ quan lọc máu tạo nước tiểu, thải khoảng 90% chất bài tiết', 'filters blood to make urine, clearing about 90% of wastes') },
-      { vi: 'cầu thận', en: 'glomerulus', note: q('búi mao mạch có màng lọc nhỏ trong mỗi đơn vị thận', 'tiny capillary knot with a filter membrane inside each nephron') },
+      { vi: 'cầu thận', en: 'glomerulus', note: q('búi mao mạch có màng lọc lỗ 30-40 Å trong mỗi đơn vị thận', 'tiny capillary knot with 30-40 Å pores inside each nephron') },
+      { vi: 'dịch lọc cầu thận', en: 'glomerular filtrate', note: q('dịch lọt qua màng lọc cầu thận trước khi ống thận tái hấp thụ tạo nước tiểu', 'fluid passing the glomerular filter before the renal tubule reabsorbs needed substances') },
       { vi: 'ống dẫn nước tiểu', en: 'ureter', note: q('ống đưa nước tiểu từ thận xuống bóng đái', 'tube carrying urine from a kidney to the bladder') },
       { vi: 'bóng đái (bàng quang)', en: 'urinary bladder', note: q('túi chứa tạm nước tiểu trước khi thải ra ngoài', 'sac that stores urine until it leaves the body') },
       { vi: 'ống đái', en: 'urethra', note: q('ống đưa nước tiểu từ bóng đái ra ngoài cơ thể', 'tube carrying urine from the bladder out of the body') },
@@ -75,8 +83,8 @@
     steps: {
       /* 1 ---------------------------------------------------------------- */
       hook: {
-        scenario: q('Người bị suy thận nặng không thể sống lâu nếu không chạy thận nhân tạo để máy lọc máu thay cơ thể vài lần mỗi tuần.',
-          'Someone with severe kidney failure cannot survive long without dialysis, where a machine filters their blood several times a week.'),
+        scenario: q('Khi thận bị suy nặng, một cách điều trị phổ biến là chạy thận nhân tạo — dùng máy lọc máu thay thận vài lần mỗi tuần — bên cạnh phương án ghép thận.',
+          'When kidneys fail, one common treatment is dialysis — using a machine to filter blood several times a week — alongside kidney transplantation.'),
         figure: { svg: picHook, alt: q('Sơ đồ đặt câu hỏi cơ quan nào lọc 90 phần trăm chất thải trong máu để tạo nước tiểu.', 'Diagram asking which organ filters 90 percent of wastes from blood to make urine.') },
         prompt: q('Trong cơ thể người khoẻ mạnh, bộ phận nào lọc máu để tạo ra nước tiểu?', 'In a healthy body, which organ filters blood to make urine?'),
         options: [
@@ -97,7 +105,7 @@
         widget: 'b8-excretion/kidney-lab',
         tasks: [
           { id: 'predict', auto: true, text: q('Ở phần **1. Lọc máu ở thận**, con chọn dự đoán trước về tế bào máu đỏ.', 'In **1. Kidney filter**, pick your prediction about red blood cells first.') },
-          { id: 'filter', auto: true, text: q('Bấm **Bắt đầu lọc máu** và xem hạt nào ở lại trong máu, hạt nào lọt sang nước tiểu.', 'Press **Run blood filtration** and see which particles stay in blood and which pass into urine.') },
+          { id: 'filter', auto: true, text: q('Bấm **Bắt đầu lọc máu** để xem hạt nào ở lại trong máu, hạt nào vào dịch lọc cầu thận và được ống thận tái hấp thụ.', 'Press **Run blood filtration** to see what stays in blood, enters glomerular filtrate, and is reabsorbed by the tubule.') },
           { id: 'pathway', auto: true, text: q('Ở phần **2. Đường đi nước tiểu**, con bấm đủ cả 4 cơ quan từ thận tới ống đái.', 'In **2. Urine pathway**, tap all 4 organs from kidneys to urethra.') },
           { id: 'water', auto: true, text: q('Ở phần **3. Uống nước và sỏi thận**, con xem cả hai mức uống nước để so sánh.', 'In **3. Water & stones**, view both water levels to compare them.') }
         ]
@@ -111,8 +119,8 @@
           { type: 'chain', title: q('Vai trò của hệ bài tiết và các cơ quan tham gia', 'Role of excretion and the organs involved'), items: [
             { svg: picOrgans, alt: q('Ba cơ quan bài tiết chính: phổi thải CO₂, da thải mồ hôi, thận thải 90 phần trăm chất thải qua nước tiểu.', 'Three main excretory organs: lungs remove CO₂, skin releases sweat, kidneys clear 90 percent of waste in urine.'),
               text: q('**Phổi** thải CO₂, **da** thải mồ hôi, còn **thận** lọc máu thải nước tiểu, đảm nhận tới **90%** lượng bài tiết.', '**Lungs** clear CO₂, **skin** releases sweat, and **kidneys** filter blood into urine, handling about **90%** of excretion.') },
-            { svg: picFilter, alt: q('Màng lọc cầu thận giữ lại tế bào máu đỏ và protein lớn, cho nước thừa, muối và urea lọt qua.', 'The glomerular filter keeps red blood cells and large proteins in blood while water, salts and urea pass through.'),
-              text: q('Mỗi quả thận có khoảng **1 triệu** đơn vị chức năng gồm **cầu thận** và **ống thận** để lọc máu tạo nước tiểu.', 'Each kidney has about **1 million** functional units made of a **glomerulus** and **tubule** that filter blood into urine.') }
+            { svg: picFilter, alt: q('Màng lọc cầu thận giữ lại tế bào máu đỏ và protein lớn; nước, glucose, muối và urea vào dịch lọc rồi ống thận tái hấp thụ chất cần thiết.', 'The glomerular filter keeps red blood cells and large proteins in blood; water, glucose, salts and urea enter filtrate and the tubule reabsorbs what is needed.'),
+              text: q('Cầu thận tạo **dịch lọc cầu thận**; **ống thận** tái hấp thụ nước, glucose, muối cần thiết, phần thừa thành nước tiểu.', 'Glomeruli form **glomerular filtrate**; **tubules** reabsorb needed water, glucose and salts, leaving final urine.') }
           ] },
           { type: 'check', question: { id: 'c-organs', type: 'mcq', kind: 'explain',
             prompt: q('Cơ quan nào thải tới khoảng 90% sản phẩm bài tiết của cơ thể người?', 'Which organ removes about 90% of the human body\'s excretory wastes?'),
@@ -201,13 +209,13 @@
             explain: q('Phổi thải CO₂, da thải mồ hôi, còn thận lọc máu tạo nước tiểu và gánh khoảng 90% lượng bài tiết.', 'Lungs clear CO₂, skin releases sweat, and kidneys filter blood into urine, clearing about 90% of wastes.') },
 
           { id: 'p-filter', type: 'mcq', kind: 'predict',
-            prompt: q('Ở người khoẻ mạnh, thành phần nào sau đây KHÔNG lọt qua màng lọc cầu thận ra nước tiểu?', 'In a healthy person, which of these does NOT pass through the kidney filter into urine?'),
+            prompt: q('Ở người khoẻ mạnh, thành phần nào sau đây KHÔNG lọt qua màng lọc cầu thận vào dịch lọc cầu thận?', 'In a healthy person, which of these does NOT pass through the glomerular filter into glomerular filtrate?'),
             options: [
-              { text: q('Tế bào máu đỏ và protein kích thước lớn', 'Red blood cells and large proteins'), correct: true, feedback: q('Đúng rồi. Lỗ màng lọc cầu thận rất nhỏ nên giữ lại tế bào máu và protein lớn trong mạch máu.', 'Right. The filter pores are tiny, so blood cells and large proteins stay in the blood.') },
-              { text: q('Nước thừa và các phân tử urea nhỏ sinh ra từ tế bào', 'Excess water and small urea molecules from cells'), feedback: q('Nước thừa và urea có kích thước rất nhỏ nên lọt dễ dàng qua màng lọc để thải ra ngoài.', 'Excess water and urea are tiny, so they pass easily through the filter to be removed.') },
-              { text: q('Các ion muối khoáng dư thừa hòa tan trong huyết tương', 'Extra mineral salt ions dissolved in blood plasma'), feedback: q('Muối khoáng thừa hòa tan rất nhỏ nên đi qua màng lọc cầu thận vào nước tiểu.', 'Dissolved mineral salts are tiny and pass through the filter into urine.') }
+              { text: q('Tế bào máu đỏ và protein kích thước lớn', 'Red blood cells and large proteins'), correct: true, feedback: q('Đúng rồi. Lỗ màng lọc cầu thận rất nhỏ (30–40 Å) nên giữ lại tế bào máu đỏ và protein lớn trong máu.', 'Right. Tiny 30–40 Å pores keep red blood cells and large proteins inside the blood.') },
+              { text: q('Nước và các phân tử urea nhỏ trong huyết tương', 'Water and small urea molecules in blood plasma'), feedback: q('Nước và urea kích thước nhỏ nên lọt vào dịch lọc cầu thận; sau đó ống thận tái hấp thụ phần nước cần thiết.', 'Water and urea are tiny and enter the filtrate; the tubule then reabsorbs needed water.') },
+              { text: q('Đường glucose và muối khoáng hòa tan trong máu', 'Dissolved glucose and mineral salts in blood'), feedback: q('Glucose và muối khoáng rất nhỏ nên lọt vào dịch lọc cầu thận, rồi được ống thận tái hấp thụ lại về máu.', 'Glucose and mineral salts pass into the filtrate and are then reabsorbed by the renal tubule.') }
             ],
-            explain: q('Nhờ lỗ màng lọc rất nhỏ, máu giữ lại tế bào máu và protein lớn, chỉ thải nước thừa, muối thừa và chất cặn bã nhỏ.', 'Tiny filter pores keep blood cells and large proteins in the blood while letting extra water, salts and small wastes pass.') },
+            explain: q('Màng lọc cầu thận (lỗ 30–40 Å) giữ tế bào máu và protein lớn trong máu; nước, glucose, muối và urea vào dịch lọc rồi ống thận tái hấp thụ chất cần thiết.', 'Tiny glomerular pores keep blood cells and large proteins in blood; water, glucose, salts and urea enter filtrate and tubules reabsorb needed substances.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Minh nói: "Bóng đái là nơi lọc máu chính; nếu bóng đái hỏng thì máu sẽ đầy chất độc ngay." Minh nhầm ở đâu?', 'Minh says: "The bladder is the main blood filter; if it fails, blood fills with toxins at once." Where is Minh wrong?'),
@@ -245,13 +253,14 @@
         figure: { svg: picSystem, alt: q('Hệ bài tiết nước tiểu ở người.', 'The human urinary system.') },
         questions: [
           { id: 'a-circulation', type: 'mcq', kind: 'connect',
-            prompt: q('Ở bài hệ tuần hoàn, máu chảy qua mọi cơ quan. Máu rời khỏi thận qua tĩnh mạch thận khác máu đi vào thận ở điểm nào?', 'From the circulation lesson, blood flows through every organ. How does blood leaving the kidneys differ from blood entering them?'),
+            figure: { svg: picCircExcretion, alt: q('Sơ đồ phối hợp hệ tuần hoàn đưa máu chứa chất thải tới thận lọc trả máu sạch về tim, còn nước tiểu đi theo đường riêng ra bóng đái và ống đái.', 'Diagram showing circulation bringing waste blood to kidneys and returning clean blood, while urine leaves separately via bladder and urethra.') },
+            prompt: q('Dựa vào sơ đồ trên, hệ tuần hoàn và hệ bài tiết phối hợp thế nào khi máu đi qua thận?', 'From the diagram above, how do the circulatory and excretory systems work together at the kidneys?'),
             options: [
-              { text: q('Ít urea và chất thải hòa tan hơn vì đã được thận lọc bớt', 'Less urea and dissolved waste because the kidneys filtered them out'), correct: true, feedback: q('Đúng rồi. Thận lọc chất thải hòa tan từ máu sang nước tiểu rồi trả máu sạch hơn về hệ tuần hoàn.', 'Right. The kidneys filter dissolved wastes into urine and return cleaner blood to the circulation.') },
-              { text: q('Không còn tế bào máu đỏ vì toàn bộ đã bị lọc sang nước tiểu', 'No red blood cells left because all passed into the urine'), feedback: q('Tế bào máu đỏ quá lớn nên không lọt qua cầu thận; máu rời thận vẫn giữ nguyên tế bào máu đỏ.', 'Red blood cells are too large to pass the filter; blood leaving the kidneys still keeps them.') },
-              { text: q('Chứa nhiều nước tiểu hơn vì bóng đái bơm nước tiểu ngược vào máu', 'More urine because the bladder pumps urine back into the blood'), feedback: q('Nước tiểu đi một chiều ra ngoài qua ống đái, không bơm ngược vào mạch máu.', 'Urine moves one way out of the body and is never pumped back into the blood.') }
+              { text: q('Tuần hoàn đưa máu bẩn tới thận lọc sạch; nước tiểu đi riêng ra ngoài', 'Circulation brings waste blood to kidneys to clean; urine exits separately'), correct: true, feedback: q('Đúng rồi. Máu rời thận ít urea và chất thải hòa tan hơn, quay lại tuần hoàn, còn nước tiểu đi theo đường riêng qua bóng đái ra ngoài.', 'Right. Cleaner blood returns to circulation while urine leaves via its own path through the bladder.') },
+              { text: q('Thận lọc hết tế bào máu đỏ sang nước tiểu rồi trả nước về tim', 'Kidneys filter all red blood cells into urine and return water to the heart'), feedback: q('Tế bào máu đỏ quá lớn nên ở lại trong mạch máu; máu rời thận vẫn giữ nguyên tế bào máu đỏ.', 'Red blood cells are too large to pass the filter; blood leaving the kidneys still keeps them.') },
+              { text: q('Bóng đái bơm nước tiểu ngược vào tĩnh mạch thận để nuôi tim', 'The bladder pumps urine back into the renal vein to feed the heart'), feedback: q('Nước tiểu đi một chiều ra ngoài qua ống đái, không bao giờ đi ngược vào mạch máu.', 'Urine moves one way out of the body and never flows back into blood vessels.') }
             ],
-            explain: q('Hệ tuần hoàn đưa máu chứa chất thải tới thận lọc, rồi đưa máu sạch hơn quay lại nuôi cơ thể.', 'The circulatory system brings waste-laden blood to the kidneys and carries cleaner blood back to the body.') },
+            explain: q('Hệ tuần hoàn đưa máu chứa chất thải tới thận lọc rồi mang máu sạch quay lại cơ thể; hệ bài tiết thải phần nước tiểu theo đường riêng.', 'Circulation delivers waste-laden blood to kidneys and carries cleaner blood back; the urinary tract removes urine separately.') },
 
           { id: 'a-dialysis', type: 'mcq', kind: 'real-world',
             prompt: q('Máy chạy thận nhân tạo làm thay công việc nào của cơ thể người bị suy thận nặng?', 'Which job of the body does a dialysis machine replace for someone with severe kidney failure?'),
@@ -297,8 +306,9 @@
             figure: { svg: picSystem, alt: q('Hệ bài tiết nước tiểu.', 'The human urinary system.') } },
           { id: 'kidney-vs-bladder', front: q('Thận và bóng đái (bàng quang) khác nhau ở điểm nào?', 'How do the kidneys differ from the bladder?'),
             back: q('Thận lọc máu tạo nước tiểu; bóng đái chỉ chứa tạm nước tiểu rồi đẩy ra ngoài, không lọc máu.', 'Kidneys filter blood to make urine; the bladder only stores urine and does not filter blood.') },
-          { id: 'filter', front: q('Ở người khoẻ mạnh, tế bào máu đỏ có lọt qua cầu thận ra nước tiểu không?', 'In a healthy person, do red blood cells pass through the glomerulus into urine?'),
-            back: q('Không, vì lỗ màng lọc cầu thận rất nhỏ nên giữ lại tế bào máu và protein lớn trong máu.', 'No, because the filter pores are tiny and keep blood cells and large proteins in blood.') },
+          { id: 'filter', front: q('Màng lọc cầu thận và ống thận phối hợp tạo nước tiểu thế nào?', 'How do the glomerular filter and renal tubule work together to make urine?'),
+            back: q('Lỗ màng lọc cầu thận (30–40 Å) giữ tế bào máu và protein lớn; nước, glucose, muối, urea vào dịch lọc cầu thận rồi ống thận tái hấp thụ chất cần thiết về máu, phần thừa thành nước tiểu.', 'Tiny glomerular pores (30–40 Å) keep blood cells and large proteins in blood; water, glucose, salts and urea enter filtrate, then the tubule reabsorbs needed substances leaving urine.'),
+            figure: { svg: picFilter, alt: q('Sơ đồ dịch lọc cầu thận và ống thận tái hấp thụ.', 'Glomerular filtrate and tubular reabsorption diagram.') } },
           { id: 'protect', front: q('Nêu 3 việc đơn giản giúp phòng sỏi thận và bảo vệ hệ bài tiết.', 'Name 3 simple habits to prevent kidney stones and protect the excretory system.'),
             back: q('Uống đủ nước mỗi ngày, không nhịn tiểu, ăn hợp lí (không quá mặn) và tránh nhiễm khuẩn.', 'Drink enough water daily, do not hold urine, eat less salt and avoid infections.') }
         ]

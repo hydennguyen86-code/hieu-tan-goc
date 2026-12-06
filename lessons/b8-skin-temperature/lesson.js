@@ -3,7 +3,7 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL, T = KL.svg.t, arrow = KL.svg.arrow;
   var M = KL.widgets['b8-skin-temperature/thermo-lab'].model, D = M.draw;
   var INK = '#1e293b', MUTED = '#64748b', HEAT = '#ea580c', COLD = '#2563eb', GREEN = '#15803d', TEAL = '#0f766e';
 
@@ -22,6 +22,13 @@
   var picLayers = pic(D.layersSvg({ active: 'dermis' }), 270);
   var picClean = pic(D.careSvg('clean'), 210);
   var picDirty = pic(D.careSvg('dirty'), 210);
+  var picNerveSkin = pic(
+    box(16, 40, 108, 114, HEAT, '#ffedd5') + lab(70, 84, 'Thụ quan', 'Receptors', HEAT, 18) + lab(70, 122, 'ở da', 'in skin', INK, 18) +
+    arrow(126, 96, 152, 96, COLD, 5) +
+    box(154, 40, 96, 114, COLD, '#dbeafe') + lab(202, 84, 'Não bộ', 'Brain', COLD, 18) + lab(202, 122, 'xử lí', 'decides', INK, 18) +
+    arrow(252, 96, 278, 96, GREEN, 5) +
+    box(280, 40, 104, 114, GREEN, '#dcfce7') + lab(332, 84, 'Mạch, mồ hôi', 'Vessels, sweat', GREEN, 18) + lab(332, 122, '& run cơ', '& shiver', INK, 18) +
+    lab(200, 198, 'Phản xạ thần kinh điều hoà thân nhiệt', 'Nervous reflex regulates temperature', INK, 18), 224);
 
   var mapPic = pic(
     box(16, 16, 368, 56, HEAT, '#ffedd5') + lab(200, 50, 'DA VÀ ĐIỀU HOÀ THÂN NHIỆT', 'SKIN & THERMOREGULATION', HEAT, 20) +
@@ -31,7 +38,7 @@
 
   KL.registerLesson({
     id: 'b8-skin-temperature',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Nhận biết cấu tạo 3 lớp và vai trò của da; giải thích cơ chế đổ mồ hôi, co dãn mạch máu và run cơ khi nóng hoặc lạnh.',
       'Learn the 3 skin layers and their roles, and explain sweating, vessel responses and shivering in hot or cold weather.'),
@@ -216,7 +223,8 @@
             explain: q('Duy trì thân nhiệt quanh 37 °C giúp quá trình sống diễn ra bình thường; dưới 35 °C hay trên 38 °C đều gây rối loạn cơ quan.', 'Keeping temperature near 37 °C supports life; below 35 °C or above 38 °C disrupts organs.') },
 
           { id: 'b8-st-a2', type: 'mcq', kind: 'connect',
-            prompt: q('Kết nối bài Hệ thần kinh: tại sao nói hệ thần kinh giữ vai trò chủ đạo trong điều hoà thân nhiệt?', 'Connecting the Nervous System: why does the nervous system play the leading role in thermoregulation?'),
+            figure: { svg: picNerveSkin, alt: q('Sơ đồ phản xạ điều hoà thân nhiệt: thụ quan ở da báo về não bộ để ra lệnh co dãn mạch máu, đổ mồ hôi hoặc run cơ.', 'Thermoregulation reflex diagram: skin receptors signal the brain to command vessels, sweat or shivering.') },
+            prompt: q('Dựa vào sơ đồ trên (kết nối bài Hệ thần kinh), vì sao hệ thần kinh giữ vai trò chủ đạo trong điều hoà thân nhiệt?', 'From the diagram above (connecting the Nervous System), why does the nervous system lead thermoregulation?'),
             options: [
               { text: q('Não nhận tin từ thụ quan ở da rồi lệnh co dãn mạch, đổ mồ hôi, run cơ', 'The brain reads skin receptors and commands vessel, sweat and shiver reflexes'), correct: true, feedback: q('Đúng rồi. Tất cả các phản ứng điều hoà thân nhiệt của da và cơ đều là phản xạ do não bộ chỉ huy.', 'Right. Skin and muscle thermoregulation responses are reflexes led by the brain.') },
               { text: q('Dây thần kinh tự tiết ra mồ hôi thay cho tuyến mồ hôi mỗi khi trời nóng', 'Nerves secrete sweat themselves instead of sweat glands in hot weather'), feedback: q('Tuyến mồ hôi mới tiết mồ hôi; hệ thần kinh phát lệnh điều khiển tuyến đó.', 'Sweat glands secrete sweat; nerves send the command.') },
