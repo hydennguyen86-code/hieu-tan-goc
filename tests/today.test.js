@@ -6,11 +6,13 @@ const assert = require('node:assert/strict');
 const { load, memoryStorage } = require('./helpers');
 
 const NOW = '2027-01-10T09:00:00';
-function setup(storage) {
+/* fresh: keep "Con đang ở đâu?" pending; otherwise both fake profiles have skipped it, as the older tests assume. */
+function setup(storage, fresh) {
   const env = load({ lessons: true, exams: true, now: NOW, storage });
-  env.run('js/today.js');
-  const KL = env.KL;
-  return Object.assign(env, { T: KL.today, p7: KL.store.profile('p7'), p3: KL.store.profile('p3') });
+  env.run('js/skill-map.js'); env.run('js/today.js');
+  const KL = env.KL, p7 = KL.store.profile('p7'), p3 = KL.store.profile('p3');
+  if (!fresh) [p7, p3].forEach((p) => { if (!KL.today.placement(p)) KL.today.skipWhere(p, KL.today.courseOf(p)); });
+  return Object.assign(env, { T: KL.today, p7, p3 });
 }
 const day = (n) => new Date(new Date(NOW).getTime() + n * 864e5);
 const M7 = (KL) => KL.graph.forGrade(7).filter((id) => KL.nodes[id].subject === 'math' && KL.lessons[id]);
@@ -45,14 +47,18 @@ test('skill table: every question id exists, each Toán 7 question belongs to ex
   });
 });
 
-test('new grade-7 profile: start the first Toán 7 lesson; grade 3 is outside the pilot', () => {
+test('new grade-7 profile: after skipping "Con đang ở đâu?", start the first Toán 7 lesson; grade 3 has the card too', () => {
   const { KL, T, p7, p3 } = setup();
   const tip = T.pick(p7);
   assert.equal(tip.kind, 'start');
   assert.equal(tip.href, '#/lesson/' + tip.lesson);
   assert.equal(KL.mastery.state(p7, tip.lesson), 'available');
   assert.match(tip.reason.vi, /^Bắt đầu Toán 7 với bài “.+”, khoảng \d+ phút\.$/);
-  assert.equal(T.applies(p7), true); assert.equal(T.applies(p3), false);
+  assert.equal(T.applies(p7), true); assert.equal(T.applies(p3), true);
+  const t3 = T.pick(p3);
+  assert.equal(t3.kind, 'start');
+  assert.match(t3.reason.vi, /^Bắt đầu Toán 3 với bài “.+”/);
+  assert.equal(KL.nodes[t3.lesson].grade, 3);
 });
 
 test('a lesson half done: continue at the first step not done', () => {
@@ -88,13 +94,16 @@ test('open mistakes beat everything else: the heaviest skill, with the number of
   assert.equal(T.pick(p7).kind, 'resume');
 });
 
-test('Toán 7 mock exam mistakes count too (skill falls back to the exam)', () => {
+test('Toán 7 mock exam mistakes count too: a tagged question names its skill, an untagged one falls back to the exam', () => {
   const { KL, T, p7 } = setup();
-  const exam = KL.mockExams.get('toan7-t1');
-  const qid = KL.mockExams.items(exam).find((it) => !it.lesson).key;
-  wrong(KL, p7, 'exam:toan7-t1', qid);
-  const tip = T.pick(p7);
-  assert.equal(tip.kind, 'drill'); assert.equal(tip.href, '#/drill/exam%3Atoan7-t1');
+  wrong(KL, p7, 'exam:toan7-t1', 'm7-find-x');
+  let tip = T.pick(p7);
+  assert.equal(tip.kind, 'drill'); assert.equal(tip.href, '#/drill/exam%3Atoan7-t1'); assert.equal(tip.skill, 'prop-cross');
+  assert.equal(tip.reason.vi, 'Con còn nhầm nhân chéo trong tỉ lệ thức. Luyện 1 câu, khoảng 2 phút.');
+  KL.guard.markFixed(p7, 'exam:toan7-t1', 'm7-find-x');
+  wrong(KL, p7, 'exam:toan7-t2', 'm7-mono-div');   // division of polynomials: no lesson yet, so no skill
+  tip = T.pick(p7);
+  assert.equal(tip.skill, 'lesson:exam:toan7-t2');
   assert.match(tip.reason.vi, /^Con còn nhầm phần “.+”\. Luyện 1 câu, khoảng 2 phút\.$/);
 });
 
@@ -142,7 +151,7 @@ test('no variant when the bank has no other question of that skill (p-perp is al
   wrong(KL, p7, 'm7-triangle-sides', 'p-perp');
   KL.guard.markFixed(p7, 'm7-triangle-sides', 'p-perp');
   assert.equal(T.noteFixed(p7, 'm7-triangle-sides', 'p-perp'), null);
-  assert.equal(T.noteFixed(p7, 'b7-photosynthesis', 'x'), null, 'outside Toán 7');
+  assert.equal(T.noteFixed(p7, 'b7-photosynthesis', 'x'), null, 'outside the math courses');
 });
 
 test('profiles stay apart, and the follow-ups survive a save and reload', () => {
@@ -159,4 +168,155 @@ test('profiles stay apart, and the follow-ups survive a save and reload', () => 
   assert.equal(env.p7.today.followups[0].q, f.q);
   assert.equal(env.T.pick(env.p7, day(3)).kind, 'variant');
   assert.equal(env.T.stuckSkills(env.p3).length, 0);
+});
+
+/* ---------- Toán 3, start check, evidence, mixed re-check (lộ trình PR A) ---------- */
+const M3 = (KL) => KL.graph.forGrade(3).filter((id) => KL.nodes[id].subject === 'math' && KL.lessons[id]);
+
+test('Toán 3 skill table: every question of every Toán 3 lesson belongs to exactly one skill', () => {
+  const { KL, T } = setup();
+  const seen = {};
+  T.SKILLS.filter((s) => s.course === 'toan3').forEach((s) => s.qs.forEach((q) => { seen[s.lesson + '/' + q] = s.id; }));
+  assert.ok(M3(KL).length >= 14);
+  M3(KL).forEach((id) => {
+    const st = KL.lessons[id].steps;
+    st.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).concat(st.practice.questions, st.apply.questions)
+      .forEach((q) => assert.ok(seen[id + '/' + q.id], 'unmapped Toán 3 question ' + id + '/' + q.id));
+  });
+});
+
+test('a fresh profile is offered "Con đang ở đâu?" first; skipping it gives the first lesson; an older profile never sees it', () => {
+  const { KL, T, p7, p3 } = setup(undefined, true);
+  for (const p of [p3, p7]) {
+    const tip = T.pick(p);
+    assert.equal(tip.kind, 'where'); assert.equal(tip.href, '#/today/where');
+    assert.equal(tip.count, T.placementPlan(T.courseOf(p)).length);
+    assert.match(tip.reason.vi, /^Con đang ở đâu\? Làm 6 câu ngắn/);
+    T.skipWhere(p, T.courseOf(p));
+    assert.equal(T.pick(p).kind, 'start');
+  }
+  const { T: T2, KL: KL2, p7: q7 } = setup(undefined, true);
+  KL2.mastery.start(q7, M7(KL2)[0]);   // progress from before this feature: keep it, do not test again
+  assert.equal(T2.pick(q7).kind, 'resume');
+});
+
+test('start check plan: numbers and operations to 100 000 for Toán 3, clusters of the card for Toán 7; each skill keeps 2 more questions', () => {
+  const { T } = setup();
+  const p3 = T.placementPlan('toan3'), p7 = T.placementPlan('toan7');
+  assert.deepEqual(Array.from(p3, (x) => x.cluster), ['n100k', 'n100k', 'as100k', 'as100k', 'md100k', 'md100k']);
+  assert.ok(p3.every((x) => /^m3-(numbers|ops|muldiv)-100000$/.test(x.lesson)));
+  assert.deepEqual([...new Set(p7.map((x) => x.cluster))], ['rational', 'proportion', 'polynomial']);
+  [...p3, ...p7].forEach((x) => {
+    assert.ok(x.question && x.question.prompt, x.skill + ' has a question');
+    assert.ok(T.poolOf(T.skill(x.skill)).filter((y) => y.q !== x.q).length >= 2, x.skill + ' keeps 2 questions for practice and re-check');
+  });
+});
+
+test('after the start check: at most 3 skills, missed ones first, each with a short Vietnamese reason and a practice link', () => {
+  const { T, p3 } = setup(undefined, true);
+  const plan = T.placementPlan('toan3');
+  const answers = plan.map((x, i) => ({ skill: x.skill, cluster: x.cluster, q: x.q, ok: i !== 2 }));   // only o5-add wrong
+  const recs = T.saveWhere(p3, 'toan3', answers);
+  assert.ok(recs.length >= 1 && recs.length <= 3);
+  assert.equal(recs[0].skill, 'o5-add'); assert.equal(recs[0].kind, 'missed');
+  assert.match(recs[0].reason.vi, /^Câu về phép cộng có nhớ trong phạm vi 100 000 con chưa làm đúng\. Luyện 3 câu ngắn/);
+  assert.ok(recs.slice(1).every((r) => r.kind === 'next'), 'all-right clusters offer their next skill');
+  assert.ok(!recs.some((r) => r.skill.startsWith('o5-') && r.kind === 'next'), 'a cluster with a miss offers nothing harder');
+  const tip = T.pick(p3);
+  assert.equal(tip.kind, 'skill'); assert.equal(tip.href, '#/today/skill/o5-add');
+  assert.equal(T.skillStatus(p3, 'o5-add').status, 'needs');
+  assert.equal(T.skillStatus(p3, 'n5-read').status, 'unknown', 'one right answer is not enough: needs more checking');
+  /* practising it moves the card on to the next proposed skill */
+  T.addEvidence(p3, 'o5-add', { r: 'solo', q: 'p-add', lesson: 'm3-ops-100000', src: 'skill' });
+  assert.notEqual(T.pick(p3).skill, 'o5-add');
+});
+
+test('evidence: on its own, after a hint, still to practise, later re-check; older profiles only from the mistake log', () => {
+  const { KL, T, p3, p7 } = setup();
+  const L = 'm3-numbers-100000';
+  T.noteAnswer(p3, L, 'p-read', { first: true, tries: 1, done: true });
+  assert.equal(T.skillStatus(p3, 'n5-read').status, 'unknown');
+  T.noteAnswer(p3, L, 'p-write', { first: false, tries: 1, done: false });
+  assert.equal(T.skillStatus(p3, 'n5-read').status, 'needs');
+  T.noteAnswer(p3, L, 'p-write', { first: false, tries: 2, done: true });
+  let st = T.skillStatus(p3, 'n5-read');
+  assert.equal(st.status, 'hint'); assert.equal(st.hint, 1); assert.equal(st.miss, 0);
+  T.noteAnswer(p3, L, 'p-value', { first: true, tries: 1, done: true });
+  T.noteAnswer(p3, L, 'p-expand', { first: true, tries: 1, done: true });
+  assert.equal(T.skillStatus(p3, 'n5-read').status, 'solid');
+  T.addEvidence(p3, 'n5-read', { r: 're-miss', q: 'a-line', lesson: L, src: 'variant' });
+  st = T.skillStatus(p3, 'n5-read');
+  assert.equal(st.status, 'needs'); assert.deepEqual(st.recheck.ok, false);
+  /* untagged / other subjects: nothing */
+  assert.equal(T.noteAnswer(p3, 's3-heat', KL.lessons['s3-heat'].steps.practice.questions[0].id, { first: true, tries: 1 }), null);
+  /* an older profile: lesson progress alone says nothing; an open mistake says "needs" */
+  KL.mastery.start(p7, 'm7-polynomial');
+  assert.equal(T.skillStatus(p7, 'poly-value').status, 'unknown');
+  wrong(KL, p7, 'm7-polynomial', 'p-value');
+  st = T.skillStatus(p7, 'poly-value');
+  assert.equal(st.status, 'needs'); assert.equal(st.legacy, true);
+  KL.guard.markFixed(p7, 'm7-polynomial', 'p-value');
+  assert.equal(T.skillStatus(p7, 'poly-value').status, 'unknown', 'fixed, but not checked again: more checking needed');
+});
+
+test('practice session: re-check booked with ANOTHER question 3 days later, the result becomes a re-check evidence', () => {
+  const { T, p3 } = setup();
+  const s = T.skill('m5-div');
+  const qs = T.chooseQuestions(p3, s, T.SESSION);
+  assert.equal(qs.length, 3);
+  qs.forEach((x) => T.addEvidence(p3, s.id, { r: 'solo', q: x.q, lesson: x.lesson, src: 'skill' }));
+  const f = T.afterSession(p3, s.id, qs.map((x) => x.q));
+  assert.ok(f && !qs.some((x) => x.q === f.q), 'another question');
+  assert.equal(T.afterSession(p3, s.id, []), null, 'one open re-check per skill');
+  const tip = T.pick(p3, day(3));
+  assert.equal(tip.kind, 'variant'); assert.match(tip.reason.vi, /^Mấy hôm trước con đã luyện chia số có năm chữ số/);
+  T.recordFollowup(p3, f, true, day(3));
+  assert.equal(T.skillStatus(p3, s.id).recheck.ok, true);
+  assert.equal(T.skillStatus(p3, s.id).status, 'solid');
+});
+
+test('mixed re-check: skills done right 3+ days ago, one per lesson, new questions first', () => {
+  const { T, p3 } = setup();
+  const ids = ['n5-read', 'o5-add', 'm5-mul', 'n5-compare'];
+  ids.forEach((sid) => { const s = T.skill(sid); T.addEvidence(p3, sid, { r: 'solo', q: s.qs[0], lesson: s.lesson, src: 'skill', at: day(-4) }); });
+  const mix = T.mixCandidates(p3, 'toan3');
+  assert.deepEqual(Array.from(mix, (s) => s.lesson).sort(), ['m3-muldiv-100000', 'm3-numbers-100000', 'm3-ops-100000']);
+  const tip = T.pick(p3);
+  assert.equal(tip.kind, 'mix'); assert.equal(tip.href, '#/today/mix'); assert.equal(tip.count, 3);
+  mix.forEach((s) => assert.notEqual(T.chooseQuestions(p3, s, 1)[0].q, s.qs[0], 'not the question answered last'));
+  /* too recent: no mix */
+  const { T: T2, p3: q3 } = setup();
+  ids.forEach((sid) => { const s = T2.skill(sid); T2.addEvidence(q3, sid, { r: 'solo', q: s.qs[0], lesson: s.lesson, src: 'skill', at: day(-1) }); });
+  assert.notEqual(T2.pick(q3).kind, 'mix');
+});
+
+test('mock exams feed the evidence: tagged questions only; the most-missed skill comes first', () => {
+  const { KL, T, p3 } = setup();
+  const exam = KL.mockExams.get('toan3-t3');
+  KL.mockExams.start(p3, exam);
+  KL.mockExams.items(exam).forEach((it) => {
+    const right = it.question.options.findIndex((o) => o.correct);
+    const miss = /^t3-(add5|mental|round1000)$/.test(it.key);
+    KL.mockExams.pick(p3, exam, it.key, miss ? (right + 1) % it.question.options.length : right);
+  });
+  const out = KL.mockExams.submit(p3, exam);
+  assert.equal(out.result.wrong.length, 3);
+  const ex = T.examSkills(exam, out.result);
+  assert.equal(ex.skills[0].skill, 'o5-add'); assert.equal(ex.skills[0].wrong, 2);
+  assert.equal(ex.untagged.length, 0);
+  assert.equal(T.skillStatus(p3, 'o5-add').status, 'needs');
+  assert.equal(T.evidence(p3)['n5-read'].length, 6);
+  assert.ok(T.evidence(p3)['n5-read'].every((e) => e.src === 'exam' && e.r === 'solo'));
+});
+
+test('two children on one device: start check, evidence and re-checks stay in their own profile', () => {
+  const storage = memoryStorage();
+  let env = setup(storage, true);
+  env.T.saveWhere(env.p3, 'toan3', env.T.placementPlan('toan3').map((x) => ({ skill: x.skill, cluster: x.cluster, q: x.q, ok: false })));
+  env.KL.store.save();
+  env = setup(storage, true);
+  assert.equal(env.T.pick(env.p7).kind, 'where', 'the grade-7 child is still new');
+  assert.equal(env.T.pick(env.p3).kind, 'skill');
+  assert.equal(Object.keys(env.T.evidence(env.p7)).length, 0);
+  assert.equal(Object.keys(env.T.evidence(env.p3)).length, 6);
 });

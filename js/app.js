@@ -83,6 +83,7 @@
       else if (r.name === 'mistakes') KL.views.mistakes(main, { course: r.a });
       else if (r.name === 'arena' || r.name === 'badges') KL.views.arena(main);
       else if (r.name === 'drill' && r.a) KL.views.drill(main, { id: r.a });
+      else if (r.name === 'today' && KL.views.todayRoute) KL.views.todayRoute(main, r.a, r.b);
       else if (r.name === 'today' && r.a === 'variant' && KL.views.todayVariant) KL.views.todayVariant(main);
       else if (r.name === 'lesson' && r.a) KL.views.lesson(main, { id: r.a, step: r.b });
       else main.appendChild(bi(t('notFound'), 'p'));
