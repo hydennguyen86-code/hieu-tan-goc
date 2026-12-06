@@ -4,6 +4,7 @@
  *  2. A typical mistake (a commonError value) gets ITS OWN feedback, not the generic one.
  *  3. Negative answers are typed like on an iPhone decimal keypad (no minus key): digits, then the ± button.
  *     Decimal answers are typed with a comma.
+ *     A mistake like 2,125 (2125 or 2.125?) makes the app ask which was meant: the test picks the decimal.
  *  4. Each skill ends with a re-check booked on ANOTHER generated question; same id = same numbers after a reload.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH=<chrome> node tests/e2e/gen-path-7.js
  */
@@ -32,7 +33,7 @@ const comma = (x) => String(x).replace('.', ',');
     KL.store.save();
   }, SKILLS);
 
-  let negatives = 0, decimals = 0, ownFeedback = 0;
+  let negatives = 0, decimals = 0, ownFeedback = 0, asked = 0;
   for (const sid of SKILLS) {
     await page.evaluate((s) => { location.hash = '#/today/skill/' + s; }, sid);
     await page.waitForSelector('[data-view="today-skill"][data-skill="' + sid + '"]');
@@ -49,6 +50,7 @@ const comma = (x) => String(x).replace('.', ',');
         const e = q.commonErrors[0];
         await box.locator('.num-input').fill(comma(e.value).replace('-', '−'));
         await box.locator('[data-act="check"]').click();
+        if (await box.locator('[data-num-ask]').count()) { await box.locator('[data-num-pick="1"]').click(); asked++; }   // "2,125": 2125 or 2.125? pick the decimal
         const fb = (await box.innerText()).replace(/\s+/g, ' ');
         check(fb.includes(e.feedback.vi.replace(/\*\*/g, '').slice(0, 30)), q.id + ': own feedback for ' + e.code + ': ' + fb.slice(0, 200));
         ownFeedback++;
@@ -78,5 +80,5 @@ const comma = (x) => String(x).replace('.', ',');
   check(!errors.length, 'errors: ' + errors.join(' | '));
   await L.shot(page, 'gen-path-7');
   await browser.close();
-  console.log('gen-path-7: ' + SKILLS.join(', ') + ' with generated questions, ' + negatives + ' negative (±), ' + decimals + ' decimal answers, typical-mistake feedback, re-check: OK');
+  console.log('gen-path-7: ' + SKILLS.join(', ') + ' with generated questions, ' + negatives + ' negative (±), ' + decimals + ' decimal answers, ' + asked + ' "1,020"-style asks, typical-mistake feedback, re-check: OK');
 })().catch((e) => { console.error(e); process.exit(1); });
