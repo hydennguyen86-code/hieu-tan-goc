@@ -1,0 +1,422 @@
+/* [Qoder-dot10] Gate for m7-right-triangle-congruence (Toán 7 KNTT Bài 15, trang in 75–79 / PDF 076–080).
+ * Checks: schema, the pure widget model on EVERY subset of facts, and — most importantly — that the pictures
+ * really are what their labels claim: every polygon parsed back from the SVG must be right-angled at A, the
+ * ticked sides must be equal in pixels, and every shaded wedge must measure the angle the lesson states.
+ */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load } = require('./helpers');
+
+const ID = 'm7-right-triangle-congruence';
+const { KL, run } = load({ lessons: false });
+if (!KL.nodes[ID]) {   // Qoder adds the manifest row; until then inject the node so the lesson can register
+  KL.nodes[ID] = { id: ID, grade: 7, subject: 'math', title: { vi: 'Các trường hợp bằng nhau của tam giác vuông', en: 'Congruent right triangles' },
+    ref: { vi: 'Toán 7 · Chương IV Bài 15', en: 'Maths 7 · Chapter IV Lesson 15' }, prerequisites: ['m7-congruent-triangles'], related: [] };
+  KL.nodeOrder.push(ID);
+}
+run('lessons/' + ID + '/widgets.js');
+run('lessons/' + ID + '/lesson.js');
+
+const lesson = KL.lessons[ID];
+const S = lesson.steps;
+const m = KL.widgets[ID + '/bench'].model;
+const DEG = 180 / Math.PI;
+const near = (x, y, tol, msg) => assert.ok(Math.abs(x - y) <= tol, (msg || '') + ' expected ' + y + ' got ' + x);
+const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+const angleAt = (V, P, Q) => {
+  const ux = P.x - V.x, uy = P.y - V.y, vx = Q.x - V.x, vy = Q.y - V.y;
+  return Math.acos((ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy))) * DEG;
+};
+const attrsOf = (s) => { const o = {}; for (const r of s.matchAll(/([\w:-]+)="([^"]*)"/g)) o[r[1]] = r[2]; return o; };
+const unesc = (t) => t.replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').trim();
+const parse = (p) => { const [x, y] = p.split(',').map(Number); return { x: x, y: y }; };
+const polys = (svg) => [...svg.matchAll(/<polygon points="([^"]+)"/g)].map((r) => r[1].trim().split(/\s+/).map(parse));
+const linesOf = (svg) => [...svg.matchAll(/<line\b([^>]*?)\/?>/g)].map((r) => {
+  const a = attrsOf(r[1]);
+  return { p: { x: +a.x1, y: +a.y1 }, q: { x: +a.x2, y: +a.y2 }, w: +a['stroke-width'] || 1, stroke: a.stroke, dash: a['stroke-dasharray'] || null };
+});
+const textsOf = (svg) => [...svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].map((r) => {
+  const a = attrsOf(r[1]);
+  return { x: +a.x, y: +a.y, size: +a['font-size'], cls: a.class || '', t: unesc(r[2]) };
+});
+const wedgesOf = (svg) => [...svg.matchAll(/<path d="M([-\d.]+),([-\d.]+) L([-\d.]+),([-\d.]+) A([\d.]+),([\d.]+) 0 0 1 ([-\d.]+),([-\d.]+) Z" fill="([^"]*)"/g)]
+  .map((r) => ({ v: { x: +r[1], y: +r[2] }, p: { x: +r[3], y: +r[4] }, q: { x: +r[7], y: +r[8] }, r: +r[5], fill: r[9] }))
+  .map((w) => Object.assign(w, { angle: angleAt(w.v, w.p, w.q) }));
+const viewBoxH = (svg) => +svg.match(/viewBox="0 0 (\d+) (\d+)"/)[2];
+const viewBoxW = (svg) => +svg.match(/viewBox="0 0 (\d+) (\d+)"/)[1];
+const words = (s) => s.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
+
+/* every picture the lesson draws */
+const figures = [];
+(function collect() {
+  const add = (where, f) => { if (f && typeof f.svg === 'string') figures.push({ where: where, svg: f.svg }); };
+  add('hook.figure', S.hook.figure);
+  S.why.blocks.forEach((b, i) => {
+    if (b.type === 'figure') add('why[' + i + ']', b);
+    if (b.type === 'chain') b.items.forEach((it, k) => add('why[' + i + '] chain ' + (k + 1), it));
+    if (b.type === 'check') add('why[' + i + '] check', b.question.figure);
+  });
+  add('summary.figure', S.summary.figure);
+  S.summary.keyPoints.forEach((k, i) => add('keyPoint ' + (i + 1), k));
+  add('apply.figure', S.apply.figure);
+  S.practice.questions.concat(S.apply.questions).forEach((q) => add('question ' + q.id, q.figure));
+  S.review.cards.forEach((c) => add('card ' + c.id, c.figure));
+})();
+const figOf = (where) => (figures.find((f) => f.where === where) || {}).svg;
+
+/* ---------- schema ---------- */
+
+test('lesson registers, validates against the schema, and owns its widget', () => {
+  assert.ok(lesson, 'lesson must register once its manifest row exists');
+  assert.equal(lesson.version, 2);
+  assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
+  assert.ok(Object.keys(KL.widgets).some((k) => k === ID + '/bench'));
+});
+
+test('every option of every question carries feedback and prompts stay bilingual', () => {
+  const qs = [];
+  S.why.blocks.forEach((b) => { if (b.type === 'check') qs.push(b.question); });
+  S.practice.questions.forEach((q) => qs.push(q));
+  S.apply.questions.forEach((q) => qs.push(q));
+  assert.ok(qs.length >= 8);
+  qs.forEach((q) => {
+    assert.ok(q.prompt.vi && q.prompt.en && q.explain.vi && q.explain.en, q.id);
+    q.options.forEach((o) => {
+      assert.ok(o.text.vi && o.text.en && o.feedback.vi && o.feedback.en, q.id + ': every option needs feedback');
+    });
+    assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ': exactly one correct option');
+  });
+  const kinds = S.practice.questions.map((q) => q.kind);
+  assert.ok(kinds.includes('find-error') && kinds.includes('what-if') && kinds.includes('connect'));
+  assert.ok(kinds.filter((k) => k === 'compute').length <= 2);
+});
+
+test('videos are searches only, no invented links; one Vietnamese and one English at least', () => {
+  lesson.videos.forEach((v) => {
+    assert.equal(v.kind, 'search', v.title.vi + ': kind search only (never invent a watch URL)');
+    assert.ok(/^https:\/\/www\.youtube\.com\/results\?search_query=\S+$/.test(v.url), v.url);
+    assert.ok(v.verified === undefined);
+  });
+  assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));
+});
+
+/* ---------- picture-first limits (tests/visual-first.test.js, grade 7 column) ---------- */
+
+const OLDER = { chain: 24, text: 40, callout: 45, check: 35, keyPoint: 14, blocks: 14 };
+test('why step stays inside the grade 7 picture-first budget', () => {
+  const blocks = S.why.blocks;
+  assert.ok(blocks.length >= 3 && blocks.length <= OLDER.blocks, 'blocks ' + blocks.length);
+  assert.ok(blocks.filter((b) => b.type === 'chain').length >= 1);
+  assert.ok(blocks.filter((b) => b.type === 'check').length >= 1);
+  blocks.forEach((b, i) => {
+    if (b.type === 'chain') b.items.forEach((it, k) => {
+      assert.ok(it.svg && it.alt && it.text, 'block ' + i + ' item ' + k + ' needs { svg, alt, text }');
+      assert.ok(words(it.text.vi) <= OLDER.chain, 'chain ' + i + '.' + k + ' = ' + words(it.text.vi) + ' words');
+    });
+    if (b.type === 'text') assert.ok(words(b.text.vi) <= OLDER.text, 'text ' + i);
+    if (b.type === 'callout') assert.ok(words(b.text.vi) <= OLDER.callout, 'callout ' + i + ' = ' + words(b.text.vi));
+    if (b.type === 'check') assert.ok(words(b.question.prompt.vi) <= OLDER.check, 'check ' + i);
+  });
+});
+
+test('key points are 3-6 picture cards with a short Vietnamese label', () => {
+  const k = S.summary.keyPoints;
+  assert.ok(k.length >= 3 && k.length <= 6);
+  k.forEach((c, i) => {
+    assert.ok(c.svg && c.alt && c.text, 'keyPoint ' + i);
+    assert.ok(words(c.text.vi) <= OLDER.keyPoint, 'keyPoint ' + i + ' = ' + words(c.text.vi) + ' words: ' + c.text.vi);
+  });
+});
+
+test('summary explains each prerequisite and the lesson links to real ids', () => {
+  const linked = S.summary.links.map((l) => l.lesson);
+  KL.nodes[ID].prerequisites.forEach((p) => assert.ok(linked.includes(p), 'missing link to ' + p));
+  linked.forEach((l) => assert.ok(KL.nodes[l], 'unknown lesson in links: ' + l));
+});
+
+/* ---------- pure model ---------- */
+
+test('the widget works on right triangles with the right angle at A', () => {
+  /* the model lives in the vm context: compare plain copies, not cross-realm objects */
+  assert.deepEqual(Array.from(m.KEYS), ['AB', 'AC', 'BC', 'B', 'C']);
+  assert.deepEqual(Object.assign({}, m.fromLegs(4, 3)), { AB: 4, AC: 3, BC: 5 });
+  assert.equal(m.otherLeg(5, 3), 4);
+  assert.equal(m.otherLeg(5, 4), 3);
+  assert.equal(m.otherLeg(5, 5), null, 'hypotenuse must beat the leg');
+  assert.equal(m.otherLeg(4, 5), null);
+  assert.equal(m.otherLeg(5, 0), null);
+  assert.equal(m.otherLeg(0, 3), null);
+  near(m.angleB(m.fromLegs(4, 3)), 36.86989765, 1e-6);
+  near(m.angleC(m.fromLegs(4, 3)), 53.13010235, 1e-6);
+  near(m.angleB(m.fromLegs(4, 3)) + m.angleC(m.fromLegs(4, 3)), 90, 1e-9, 'acute angles of a right triangle');
+});
+
+test('constructors round-trip: every triangle they build satisfies its own data', () => {
+  [15, 30, 45, 60, 75, 89].forEach((d) => {
+    ['B', 'C'].forEach((at) => {
+      const t = m.fromHypAngle(10, at, d);
+      near(t.AB * t.AB + t.AC * t.AC, 100, 1e-8, 'Pythagoras hyp=10 ' + at + d);
+      near(at === 'B' ? m.angleB(t) : m.angleC(t), d, 1e-9, 'angle kept ' + at + d);
+    });
+    ['AB', 'AC'].forEach((legKey) => ['B', 'C'].forEach((at) => {
+      const t = m.fromLegAngle(legKey, 6, at, d);
+      near(t[legKey], 6, 1e-9, 'given leg kept');
+      near(t.AB * t.AB + t.AC * t.AC, t.BC * t.BC, 1e-8, 'Pythagoras ' + legKey + at + d);
+      near(at === 'B' ? m.angleB(t) : m.angleC(t), d, 1e-6, 'angle ' + legKey + at + d);
+    }));
+  });
+});
+
+const SUBSETS = [];
+(function build() {
+  const k = m.KEYS;
+  for (let mask = 1; mask < (1 << k.length); mask++) {
+    const s = k.filter((_, i) => mask & (1 << i));
+    if (s.length <= 3) SUBSETS.push(s);
+  }
+})();
+
+test('decide: the four SGK cases (nine fact pairs, leg + opposite angle reduced to leg + adjacent angle) and their supersets decide; angles alone never do', () => {
+  const table = {
+    ABAC: 'ggv', ABBC: 'huyenGV', ACBC: 'huyenGV', BCB: 'huyenGon', BCC: 'huyenGon',
+    ABB: 'gvKe', ACC: 'gvKe', ABC: 'gvDoi', ACB: 'gvDoi'
+  };
+  SUBSETS.forEach((s) => {
+    const pairs = [];
+    for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) pairs.push(s[i] + s[j]);
+    const hit = pairs.map((p) => table[p]).filter(Boolean);
+    const r = m.decide(s);
+    if (s.length === 1) {
+      assert.equal(r, null, 'one fact never suffices: ' + s);
+      return;
+    }
+    if (hit.length) {
+      assert.ok(r, 'should decide ' + s);
+      assert.ok(hit.includes(r.case), 'case ' + r.case + ' among ' + hit + ' for ' + s);
+      assert.ok(r.name.vi && r.name.en, 'named case');
+    } else {
+      assert.equal(r, null, 'angles only must not decide: ' + s);
+    }
+  });
+  assert.equal(m.decide(['B', 'C']), null, 'two acute angles only fix the shape, not the size');
+  assert.equal(m.decide([]), null);
+  /* every SGK case by name, and the hypotenuse never counts as a leg */
+  assert.equal(m.decide(['AB', 'AC']).case, 'ggv');
+  assert.equal(m.decide(['AB', 'B']).case, 'gvKe');
+  assert.equal(m.decide(['AC', 'C']).case, 'gvKe');
+  assert.equal(m.decide(['BC', 'C']).case, 'huyenGon');
+  assert.equal(m.decide(['BC', 'AB']).case, 'huyenGV');
+  assert.equal(m.decide(['BC']), null, 'a hypotenuse alone is not enough');
+});
+
+test('sample: the two triangles honour every equality the child switched on, and congruent matches decide', () => {
+  SUBSETS.forEach((s) => {
+    const r = m.sample(s), L = r.left, R = r.right, tol = 1e-9;
+    near(Math.hypot(L.AB, L.AC), L.BC, 1e-9, 'left Pythagoras');
+    near(Math.hypot(R.AB, R.AC), R.BC, 1e-9, 'right Pythagoras ' + s);
+    assert.ok(L.AB > 0 && L.AC > 0 && R.AB > 0 && R.AC > 0);
+    if (s.includes('AB')) near(L.AB, R.AB, 1e-6, 'AB equal promised ' + s);
+    if (s.includes('AC')) near(L.AC, R.AC, 1e-6, 'AC equal promised ' + s);
+    if (s.includes('BC')) near(L.BC, R.BC, 1e-6, 'hypotenuse equal promised ' + s);
+    if (s.includes('B')) near(m.angleB(L), m.angleB(R), 1e-6, 'angle B equal promised ' + s);
+    if (s.includes('C')) near(m.angleC(L), m.angleC(R), 1e-6, 'angle C equal promised ' + s);
+    assert.equal(r.congruent, !!m.decide(s), 'congruence agrees with the verdict for ' + s);
+    assert.equal(r.enough, !!m.decide(s), 'enough flag agrees for ' + s);
+  });
+  /* the two counterexamples the lesson shows */
+  const hyp = m.sample(['BC']);
+  near(hyp.left.BC, hyp.right.BC, 1e-9, 'same hypotenuse 5 cm');
+  assert.equal(m.congruent(hyp.left, hyp.right), false);
+  near(hyp.right.AB, 4.5315389, 1e-6); near(hyp.right.AC, 2.1130913, 1e-6);
+  const ang = m.sample(['B', 'C']);
+  assert.equal(m.congruent(ang.left, ang.right), false);
+  near(ang.right.AB / ang.left.AB, 2, 1e-9, 'the wrong pair is an enlargement');
+  near(m.angleB(ang.left), m.angleB(ang.right), 1e-9);
+});
+
+test('the two-sided myth is real: 3 cm + 5 cm can be a leg+hypotenuse or two legs', () => {
+  const t1 = m.fromLegs(3, 4);                 // AB = 3, BC (hypotenuse) = 5
+  const t2 = m.fromLegs(3, 5);                 // DE = 3, DF = 5, both legs
+  near(t1.BC, 5, 1e-9);
+  near(t2.BC, Math.sqrt(34), 1e-9);
+  assert.ok(t2.BC > 5, 'a hypotenuse beats every leg, so the second triangle is bigger');
+  assert.equal(m.congruent(t1, t2), false);
+});
+
+/* ---------- the pictures, measured back out of the SVG ---------- */
+
+test('every triangle drawn in the lesson really is right-angled at its vertex A', () => {
+  let n = 0;
+  figures.forEach((f) => {
+    polys(f.svg).forEach((p, i) => {
+      assert.equal(p.length, 3, f.where + ' polygon ' + i);
+      near(angleAt(p[0], p[1], p[2]), 90, 0.15, f.where + ' polygon ' + i + ' must be a right angle at A');
+      n++;
+    });
+  });
+  assert.ok(n >= 14, 'expected many triangles, measured ' + n);
+});
+
+test('labels never spill out of the frame and Vietnamese type stays readable (>= 22 in a 400 frame)', () => {
+  figures.forEach((f) => {
+    const h = viewBoxH(f.svg), w = viewBoxW(f.svg);
+    textsOf(f.svg).forEach((t) => {
+      assert.ok(t.y <= h - 2, f.where + ': text at y=' + t.y + ' below the ' + h + ' frame: ' + t.t);
+      if (t.cls === 'en') return;
+      if (w === 400 && /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i.test(t.t)) {
+        assert.ok(t.size >= 22, f.where + ': Vietnamese label smaller than 22 (' + t.size + '): ' + t.t);
+      }
+    });
+  });
+});
+
+test('the two legs figure: tick marks sit on equal sides of the two triangles', () => {
+  const svg = figOf('why[0] chain 2'), ps = polys(svg);
+  assert.equal(ps.length, 2);
+  const u = dist(ps[0][0], ps[0][1]) / 4;             // AB = 4 cm for the left triangle
+  near(dist(ps[0][0], ps[0][1]) / u, 4, 1e-6);
+  near(dist(ps[0][0], ps[0][2]) / u, 3, 1e-6);
+  near(dist(ps[1][0], ps[1][1]) / u, 4, 1e-6, 'right triangle keeps AB = 4 cm at the same scale');
+  near(dist(ps[1][0], ps[1][2]) / u, 3, 1e-6, 'right triangle keeps AC = 3 cm');
+  /* one stroke across AB, two across AC, none across BC */
+  /* a tick is a short stroke crossing the side near its middle (a double tick sits 4 px either side of it) */
+  const ticks = (a, b) => linesOf(svg).filter((l) => l.w === 3 && dist(l.p, l.q) < 20 &&
+    dist({ x: (l.p.x + l.q.x) / 2, y: (l.p.y + l.q.y) / 2 }, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }) <= 6).length;
+  ps.forEach((p, i) => {
+    assert.equal(ticks(p[0], p[1]), 1, 'triangle ' + i + ': AB one mark');
+    assert.equal(ticks(p[0], p[2]), 2, 'triangle ' + i + ': AC two marks');
+    assert.equal(ticks(p[1], p[2]), 0, 'triangle ' + i + ': the hypotenuse is not marked here');
+  });
+});
+
+test('hypotenuse cases: the three-mark side really is the longest side of each triangle', () => {
+  [['why[2] chain 1', 'BC', 'B'], ['why[2] chain 2', 'BC', 'AB'], ['why[5] check', 'BC', 'B']].forEach(([where, side, other]) => {
+    const svg = figOf(where), ps = polys(svg);
+    assert.ok(ps.length === 2, where);
+    ps.forEach((p, i) => {
+      const len = { AB: dist(p[0], p[1]), AC: dist(p[0], p[2]), BC: dist(p[1], p[2]) };
+      assert.ok(len.BC > len.AB && len.BC > len.AC, where + ' triangle ' + i + ': the hypotenuse must be the longest');
+    });
+    near(dist(ps[0][1], ps[0][2]), dist(ps[1][1], ps[1][2]), 0.2, where + ': the two hypotenuses are drawn equally long');
+    if (other === 'B') {
+      const ws = wedgesOf(svg);
+      assert.ok(ws.length >= 2, where + ': angles at B must be shaded');
+      near(ws[0].angle, ws[1].angle, 0.2, where + ': the two shaded B angles measure the same');
+      near(ws[0].angle, 36.86989765, 0.2, where + ': angle B of a 4;3;5 triangle is 36,9°');
+    } else {
+      assert.equal(wedgesOf(svg).filter((w) => w.fill === '#7c3aed').length, 0, where + ': no angle is claimed');
+    }
+  });
+});
+
+test('the counterexample pictures differ where the lesson says they differ', () => {
+  const same = polys(figOf('why[3]'));
+  assert.equal(same.length, 2);
+  near(dist(same[0][1], same[0][2]), dist(same[1][1], same[1][2]), 0.2, 'equal hypotenuses, drawn equal');
+  assert.ok(Math.abs(dist(same[0][0], same[0][1]) - dist(same[1][0], same[1][1])) > 10, 'the legs must look different');
+  assert.ok(Math.abs(dist(same[0][0], same[0][2]) - dist(same[1][0], same[1][2])) > 10, 'the heights must look different');
+  const big = polys(figOf('keyPoint 6'));
+  const ratio = dist(big[1][0], big[1][1]) / dist(big[0][0], big[0][1]);
+  near(ratio, 2, 0.02, 'the enlargement is exactly twice as big');
+  near(angleAt(big[0][0], big[0][1], big[0][2]), angleAt(big[1][0], big[1][1], big[1][2]), 0.2, 'same angles');
+});
+
+test('the opening poles: equal pole legs and equal 30 degree sun angles, measured', () => {
+  const svg = figOf('hook.figure'), ps = polys(svg);
+  assert.equal(ps.length, 2, 'two poles, two triangles');
+  ps.forEach((p, i) => near(dist(p[0], p[2]), dist(ps[1 - i][0], ps[1 - i][2]), 0.2, 'pole ' + i + ' drawn the same height'));
+  const ws = wedgesOf(svg);
+  assert.equal(ws.length, 2, 'one shaded sun angle per pole');
+  ws.forEach((w, i) => near(w.angle, 30, 0.3, 'sun angle ' + i + ' must measure 30 degrees as stated'));
+});
+
+test('the bisector picture: MA = MB and OM really bisects a 40 degree angle', () => {
+  const svg = figOf('card bisector');
+  const legs = linesOf(svg).filter((l) => l.stroke === '#c2410c');
+  assert.equal(legs.length, 2, 'MA and MB');
+  near(dist(legs[0].p, legs[0].q), dist(legs[1].p, legs[1].q), 0.3, 'MA = MB in pixels, not by eye');
+  const sides = linesOf(svg).filter((l) => l.stroke === '#1e293b');
+  const bis = linesOf(svg).find((l) => l.stroke === '#0d9488');
+  assert.ok(sides.length === 2 && bis, 'two sides of the angle plus the bisector');
+  const O = sides[0].p;
+  const a1 = angleAt(O, sides[0].q, bis.q), a2 = angleAt(O, bis.q, sides[1].q);
+  near(a1, a2, 0.2, 'OM bisects');
+  near(a1 + a2, 40, 0.3, 'the drawn angle is the 40° stated in the figure');
+  /* M is the endpoint shared by MA and MB; the other ends are the feet A (on Ox) and B (on Oy) */
+  const shared = (p, q) => (dist(p, legs[1].p) < 1 || dist(p, legs[1].q) < 1 ? p : q);
+  const M = shared(legs[0].p, legs[0].q);
+  const feet = [legs[0].p, legs[0].q, legs[1].p, legs[1].q].filter((p) => dist(p, M) > 1);
+  const A = feet.find((p) => Math.abs(p.y - O.y) < 0.5), B = feet.find((p) => Math.abs(p.y - O.y) >= 0.5);
+  assert.ok(A && B, 'one foot lies on the horizontal side Ox');
+  near(dist(M, A), 58.14, 0.4, 'MA = 170 x sin 20° as drawn');
+  near(dist(M, B), dist(M, A), 0.4, 'MB = MA');
+  near(angleAt(A, O, M), 90, 0.3, 'MA perpendicular to Ox');
+  near(angleAt(B, O, M), 90, 0.3, 'MB perpendicular to Oy');
+  const marks = linesOf(svg).filter((l) => l.stroke === '#15803d' && l.w === 3);
+  assert.equal(marks.length, 2, 'MA and MB carry the same single mark');
+});
+
+test('the role-swap picture labels 5 cm as hypotenuse on the left and as a leg on the right', () => {
+  const svg = figOf('question p-role'), ps = polys(svg);
+  assert.equal(ps.length, 2);
+  const t = textsOf(svg).filter((x) => ['3', '4', '5', '> 5'].includes(x.t)).map((x) => x.t);
+  assert.deepEqual(t.slice().sort(), ['3', '3', '4', '5', '5', '> 5'].sort(), 'side labels: ' + t.join(','));
+  const left = ps[0], right = ps[1];
+  const uL = dist(left[0], left[1]) / 3;
+  near(dist(left[0], left[2]) / uL, 4, 0.02, 'left leg 4 cm');
+  near(dist(left[1], left[2]) / uL, 5, 0.02, 'left hypotenuse 5 cm');
+  const uR = dist(right[0], right[1]) / 3;
+  near(dist(right[0], right[2]) / uR, 5, 0.02, 'right leg 5 cm');
+  assert.ok(dist(right[1], right[2]) / uR > 5, 'right hypotenuse longer than 5 cm');
+});
+
+test('the ladder picture marks equal ladders and equal wall heights', () => {
+  const svg = figOf('apply.figure'), ps = polys(svg);
+  assert.equal(ps.length, 2);
+  near(dist(ps[0][1], ps[0][2]), dist(ps[1][1], ps[1][2]), 0.2, 'the two ladders are drawn equally long');
+  near(dist(ps[0][0], ps[0][2]), dist(ps[1][0], ps[1][2]), 0.2, 'both rest at the same height on the wall');
+  const ws = wedgesOf(svg);
+  assert.equal(ws.length, 2, 'one questioned angle per ladder');
+  near(ws[0].angle, ws[1].angle, 0.2, 'the foot angles of the two congruent triangles measure the same');
+  near(ws[0].angle, 53.13010235, 0.3, 'legs 3 and 4 give a 53,1° foot angle');
+});
+
+test('the summary map holds all four cases at one scale, plus the answer check picture', () => {
+  const svg = figOf('summary.figure'), ps = polys(svg);
+  assert.equal(ps.length, 4, 'four cases in the map');
+  const u = dist(ps[0][0], ps[0][1]) / 4;
+  ps.forEach((p, i) => {
+    near(dist(p[0], p[1]) / u, 4, 0.05, 'map cell ' + i + ' left leg 4 cm');
+    near(dist(p[0], p[2]) / u, 3, 0.05, 'map cell ' + i + ' right leg 3 cm');
+    near(angleAt(p[0], p[1], p[2]), 90, 0.2, 'map cell ' + i + ' right angle');
+  });
+  const labels = textsOf(svg).map((t) => t.t);
+  ['hai cạnh vuông', 'cạnh + góc kề', 'huyền + góc nhọn', 'huyền + cạnh'].forEach((l) => assert.ok(labels.includes(l), 'map label ' + l));
+});
+
+/* ---------- no answer-length bias, no forbidden code ---------- */
+
+test('the correct option is not usually the longest one', () => {
+  const qs = [];
+  S.why.blocks.forEach((b) => { if (b.type === 'check') qs.push(b.question); });
+  S.practice.questions.forEach((q) => qs.push(q));
+  S.apply.questions.forEach((q) => qs.push(q));
+  let longest = 0, n = 0;
+  qs.forEach((q) => {
+    const len = q.options.map((o) => o.text.vi.length), c = q.options.findIndex((o) => o.correct);
+    n++;
+    if (len[c] === Math.max(...len) && len.filter((l) => l === Math.max(...len)).length === 1) longest++;
+  });
+  assert.ok(longest / n <= 0.4, 'correct option is the longest in ' + longest + '/' + n);
+});
+
+test('file:// rules: no fetch, no modules, no foreign URLs, no emoji', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, 'widgets.js'), 'utf8') +
+    fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, 'lesson.js'), 'utf8');
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest|^\s*import |^\s*export /m.test(src));
+  assert.ok(!/https?:\/\/(?!www\.youtube\.com|youtu\.be|phet\.colorado\.edu|www\.w3\.org)/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')));
+  assert.ok(!/[\u{1F300}-\u{1FAFF}]/u.test(src));
+  assert.ok(!/<script|\son\w+=|<foreignObject|<image/i.test(figures.map((f) => f.svg).join('')), 'no scripts or event handlers inside SVG');
+});
