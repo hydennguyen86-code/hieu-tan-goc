@@ -650,15 +650,18 @@ const numsIn = (s) => (flat(s).match(/\d+/g) || []).map(Number);
 const qList = [];
 (function () {
   qList.push(['c-bamboo', S.why.blocks[7].question]); qList.push(['c-def', S.why.blocks[11].question]);
+  qList.push(['c-perp-short', S.why.blocks[12].question]); qList.push(['c-perp-far', S.why.blocks[13].question]);
   S.practice.questions.forEach((q) => qList.push([q.id, q])); S.apply.questions.forEach((q) => qList.push([q.id, q]));
 })();
 const Q = Object.fromEntries(qList);
 
-test('question ids are unique and present: 2 check questions, 8 practice, 3 apply', () => {
+test('question ids are unique and present: 4 check questions, 8 practice, 5 apply', () => {
   const ids = qList.map((x) => x[0]);
   assert.equal(new Set(ids).size, ids.length);
-  deq(ids, ['c-bamboo', 'c-def', 'p-which-set', 'p-one-side', 'p-whatif-flat', 'p-count', 'p-angle-order', 'p-opposite', 'p-obtuse', 'p-perp', 'a-route', 'a-frame', 'a-garden']);
+  deq(ids, ['c-bamboo', 'c-def', 'c-perp-short', 'c-perp-far', 'p-which-set', 'p-one-side', 'p-whatif-flat', 'p-count', 'p-angle-order', 'p-opposite', 'p-obtuse', 'p-perp', 'a-route', 'a-frame', 'a-garden', 'a-wire', 'a-roof']);
   assert.equal(S.why.blocks[7].type, 'check'); assert.equal(S.why.blocks[11].type, 'check');
+  assert.equal(S.why.blocks[12].type, 'check'); assert.equal(S.why.blocks[13].type, 'check'); assert.equal(S.why.blocks.length, 14);
+  assert.equal(lesson.version, 2);
 });
 
 test('hook: only the set 3, 4, 5 forms a triangle, and the options say so', () => {
@@ -926,4 +929,69 @@ test('explore tasks match the model: gap 6,3,2 -> 1; flat 5,3,2; largest alterna
   const v = m.validThird(5, 4);
   assert.equal(Math.min(...v), m.range(5, 4)[0] + 1); assert.equal(Math.max(...v), m.range(5, 4)[1] - 1);
   assert.equal(m.status(Math.min(...v) - 1, 5, 4), 'flat'); assert.equal(m.status(Math.max(...v) + 1, 5, 4), 'flat');
+});
+
+/* ---------- Bài 32, skill tri-perp: answers recomputed from the pictures (42 px per cm), right angles measured ---------- */
+const PU = 42;
+test('c-perp-short: AH = 3 cm is perpendicular to d and AM = 5 cm (HM = 4 cm); the shortest segment from A to d is 3 cm', () => {
+  const q = Q['c-perp-short'], svg = q.figure.svg, lines = linesOf(svg);
+  const d = lines.find((l) => l.w === 3), AH = lines.find((l) => l.stroke === IDX.GREEN), AM = lines.find((l) => l.stroke === IDX.ORANGE);
+  assert.equal(d.p.y, d.q.y); assert.equal(AH.p.x, AH.q.x, 'AH vertical, so AH ⊥ d'); assert.equal(AH.q.y, d.p.y); assert.equal(AM.q.y, d.p.y);
+  near(AH.len / PU, 3, 1e-6); near(AM.len / PU, 5, 1e-6); near(Math.abs(AM.q.x - AH.q.x) / PU, 4, 1e-6);
+  near(angleAt(AH.q, AH.p, AM.q), 90, 1e-6);
+  const txt = labelsOf(svg).map((l) => l.t);
+  assert.ok(txt.includes('3 cm') && txt.includes('5 cm'));
+  assert.equal(mcqCorrect(q)[0].text.vi, Math.min(AH.len, AM.len) / PU + ' cm');
+  deq(q.options.map((o) => o.text.vi).slice(0, 3), ['3 cm', '5 cm', (5 - 3) + ' cm']);
+  // every point of d other than H gives a longer segment
+  [-200, -50, -1, 1, 50, 200].forEach((dx) => assert.ok(Math.hypot(AH.len, dx) > AH.len));
+});
+
+test('c-perp-far: HM = 2 cm < HN = 5 cm on the same side of H -> AM < AN; the angle AMN is obtuse in the picture', () => {
+  const q = Q['c-perp-far'], svg = q.figure.svg, lines = linesOf(svg);
+  const AH = lines.find((l) => l.stroke === IDX.GREEN), AM = lines.find((l) => l.stroke === IDX.ORANGE), AN = lines.find((l) => l.stroke === '#f59e0b');
+  const A = AH.p, H = AH.q, M = AM.q, N = AN.q;
+  assert.equal(A.x, H.x); assert.equal(M.y, H.y); assert.equal(N.y, H.y);
+  near((M.x - H.x) / PU, 2, 1e-6); near((N.x - H.x) / PU, 5, 1e-6); near(dist(A, H) / PU, 3, 1e-6);
+  assert.ok(M.x > H.x && N.x > M.x, 'M, N on the same side of H, M between H and N');
+  assert.ok(angleAt(M, A, N) > 90, 'angle AMN is obtuse');
+  assert.ok(dist(A, N) > dist(A, M));
+  near(dist(A, M) / PU, Math.hypot(3, 2), 1e-6); near(dist(A, N) / PU, Math.hypot(3, 5), 1e-6);
+  const txt = labelsOf(svg).map((l) => l.t);
+  assert.ok(txt.includes('HM = 2 cm') && txt.includes('HN = 5 cm'));
+  assert.ok(/^AN dài hơn AM/.test(mcqCorrect(q)[0].text.vi));
+});
+
+test('a-wire: of the wires from A to the poles H, M, N on d the perpendicular AH is the shortest (AH < AM < AN)', () => {
+  const q = Q['a-wire'], svg = q.figure.svg;
+  const wires = linesOf(svg).filter((l) => l.dash);
+  assert.equal(wires.length, 3);
+  const byLen = wires.slice().sort((a, b) => a.len - b.len);
+  const AH = byLen[0];
+  assert.equal(AH.stroke, IDX.GREEN); assert.equal(AH.p.x, AH.q.x, 'AH vertical');
+  const d = linesOf(svg).find((l) => !l.dash && l.p.y === l.q.y && l.len > 300);
+  wires.forEach((w) => { assert.ok(sameP(w.p, AH.p), 'all wires start at A'); assert.equal(w.q.y, d.p.y, 'and end on d'); });
+  const poles = rectsOf(svg).filter((r) => r.fill === '#78716c').map((r) => r.x + r.w / 2);
+  deq(poles.slice().sort((a, b) => a - b), wires.map((w) => w.q.x).sort((a, b) => a - b), 'a pole at each wire end');
+  assert.ok(byLen[1].q.x < byLen[2].q.x, 'the farther pole needs the longer wire');
+  const names = { H: AH.q.x }, labels = labelsOf(svg);
+  ['H', 'M', 'N'].forEach((n) => { const l = labels.find((x) => x.t === n); assert.ok(Math.min(...wires.map((w) => Math.abs(w.q.x - l.x))) < 1, n + ' labels a pole'); });
+  assert.equal(labels.find((x) => x.t === 'H').x, names.H);
+  assert.equal(mcqCorrect(q)[0].text.vi, 'Cột H');
+});
+
+test('a-roof: AB = AC, AH ⊥ BC at the midpoint H, and AH < AM < AB for the drawn M; the shortest prop stands at H', () => {
+  const q = Q['a-roof'], svg = q.figure.svg, lines = linesOf(svg), labels = labelsOf(svg);
+  const P = (n) => { const l = labels.find((x) => x.t === n); return l; };
+  const AH = lines.find((l) => l.stroke === IDX.GREEN), AM = lines.find((l) => l.dash), BC = lines.find((l) => l.w === 8);
+  const A = AH.p, H = AH.q, M = AM.q, B = BC.p, C = BC.q;
+  near(dist(A, B), dist(A, C), 1e-6, 'AB = AC');
+  assert.equal(A.x, H.x); assert.equal(H.y, B.y); near(angleAt(H, A, C), 90, 1e-6);
+  near(H.x, (B.x + C.x) / 2, 1e-6, 'H is the midpoint of BC');
+  assert.ok(M.x > H.x && M.x < C.x && M.y === B.y);
+  assert.ok(dist(A, H) < dist(A, M) && dist(A, M) < dist(A, B));
+  // the prop length along BC is smallest at H
+  for (let x = B.x; x <= C.x; x += 5) assert.ok(Math.hypot(x - A.x, B.y - A.y) >= dist(A, H) - 1e-9);
+  ['A', 'B', 'C', 'H', 'M'].forEach((n) => assert.ok(P(n), n));
+  assert.ok(/^Tại H/.test(mcqCorrect(q)[0].text.vi));
 });

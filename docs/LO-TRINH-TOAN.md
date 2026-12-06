@@ -98,10 +98,10 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-bisect` tia phân giác của góc | 2 | — | — | 1 |
 | Chương III · Góc và đường thẳng song song | m7-parallel | `par-pairs` cặp góc so le trong, đồng vị | 6 | — | — | 5 |
 | Chương III · Góc và đường thẳng song song | m7-parallel | `par-test` cách dùng góc để kiểm tra hai đường song song | 6 | — | — | 5 |
-| Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-sum` tổng ba góc của tam giác | 1 | — | — | 0 |
+| Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-sum` tổng ba góc của tam giác | 5 | — | — | 4 |
 | Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-case` các trường hợp bằng nhau của tam giác | 7 | — | — | 6 |
 | Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-case` các trường hợp bằng nhau của tam giác vuông | 8 | — | — | 7 |
-| Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-angle` hai góc nhọn của tam giác vuông | 1 | — | — | 0 |
+| Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-angle` hai góc nhọn của tam giác vuông | 5 | — | — | 4 |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-kind` loại dữ liệu và cách thu thập cho đại diện | 5 | — | — | 4 |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-pie` cách đọc và vẽ biểu đồ hình quạt tròn | 6 | 3 | — | 8 |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-line` cách đọc biểu đồ đoạn thẳng | 3 | — | — | 2 |
@@ -120,14 +120,18 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-value` cách tính xác suất bằng các phần bằng nhau | 9 | — | t3×7, t5×1 | 8 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-ineq` bất đẳng thức tam giác | 8 | — | t4×7 | 7 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-angle` góc đối diện với cạnh lớn hơn | 4 | — | t3×5, t5×1 | 3 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-perp` đường vuông góc và đường xiên | 1 | — | t3×4 | 0 |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-perp` đường vuông góc và đường xiên | 5 | — | t3×4 | 4 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-centroid` trung tuyến và trọng tâm | 5 | — | t4×5, t5×1 | 4 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-bisector` giao điểm ba đường phân giác | 3 | — | t4×2 | 2 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-tell` trọng tâm với giao điểm ba đường phân giác | 4 | — | — | 3 |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-perpendicular-bisectors-altitudes | `pb-circum` đường trung trực và điểm cách đều ba đỉnh | 6 | — | t4×2 | 5 |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-perpendicular-bisectors-altitudes | `pb-ortho` đường cao và trực tâm | 5 | — | t4×4 | 4 |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-perpendicular-bisectors-altitudes | `pb-four` phân biệt bốn điểm đặc biệt của tam giác | 5 | — | t4×2 | 4 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-faces` mặt, cạnh và hình khai triển của lăng trụ | 4 | — | t5×3 | 3 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích hình hộp, lăng trụ | 3 | — | t5×7 | 2 |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 5 | — | t5×3 | 4 |
 
-43 kỹ năng, 200 câu bài đã gắn kỹ năng.
+47 kỹ năng, 233 câu bài đã gắn kỹ năng.
 
 ### "Con đang ở đâu?" (6 câu)
 
@@ -160,18 +164,15 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 - `par-pairs` (cặp góc so le trong, đồng vị): chưa có câu trong đề thi thử.
 - `par-test` (cách dùng góc để kiểm tra hai đường song song): chưa có câu trong đề thi thử.
 - `cong-sum` (tổng ba góc của tam giác): chưa có câu trong đề thi thử.
-- `cong-sum` (tổng ba góc của tam giác): chỉ 1 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `cong-case` (các trường hợp bằng nhau của tam giác): chưa có câu trong đề thi thử.
 - `rt-case` (các trường hợp bằng nhau của tam giác vuông): chưa có câu trong đề thi thử.
 - `rt-angle` (hai góc nhọn của tam giác vuông): chưa có câu trong đề thi thử.
-- `rt-angle` (hai góc nhọn của tam giác vuông): chỉ 1 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `data-kind` (loại dữ liệu và cách thu thập cho đại diện): chưa có câu trong đề thi thử.
 - `data-pie` (cách đọc và vẽ biểu đồ hình quạt tròn): chưa có câu trong đề thi thử.
 - `data-line` (cách đọc biểu đồ đoạn thẳng): chưa có câu trong đề thi thử.
 - `poly-root` (nghiệm của đa thức): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `pop-check` (cách thử lại kết quả bằng một số cụ thể): chưa có câu trong đề thi thử.
 - `pop-check` (cách thử lại kết quả bằng một số cụ thể): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
-- `tri-perp` (đường vuông góc và đường xiên): chỉ 1 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `tm-tell` (trọng tâm với giao điểm ba đường phân giác): chưa có câu trong đề thi thử.
 - Câu thi thử chưa gắn kỹ năng (chủ đề chưa có bài trong app; sau khi nộp đề, câu sai loại này chỉ mở được mục "Lỗi hay sai" của đề):
   - toan7-t2/m7-perimeter-expr: Biểu thức nào biểu thị chu vi của hình chữ nhật trong hình?
@@ -181,15 +182,4 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
   - toan7-t2/m7-poly-div-mono: (6x⁴ − 9x³ + 3x²) : 3x² = ?
   - toan7-t2/m7-long-div: Chia 2x² + 3x − 4 cho x + 2. Thương và dư là gì?
   - toan7-t2/m7-divisible: Tìm a để x² − 3x + a chia hết cho x − 1.
-  - toan7-t4/m7-well: Ba ngôi nhà A, B, C không thẳng hàng như hình. Muốn đào một cái giếng…
-  - toan7-t4/m7-circum-dist: O là giao điểm ba đường trung trực của tam giác ABC, OA = 5 cm. Tính …
-  - toan7-t4/m7-alt-def: Đường cao kẻ từ đỉnh A của tam giác ABC là đoạn thẳng nào?
-  - toan7-t4/m7-ortho-right: Tam giác ABC vuông tại A. Trực tâm của tam giác ở đâu?
-  - toan7-t4/m7-ortho-obtuse: Tam giác ABC có ∠A = 120°. Trực tâm của tam giác nằm ở đâu?
-  - toan7-t4/m7-alt-concur: Trong hình, AD và BE là hai đường cao của tam giác ABC, cắt nhau tại …
-  - toan7-t4/m7-equilateral: Trong một tam giác đều, trọng tâm, trực tâm, giao ba đường phân giác …
-  - toan7-t4/m7-inside: Điểm nào dưới đây luôn nằm bên trong tam giác, dù tam giác nhọn, vuôn…
-  - toan7-t5/m7-box-lateral: Tính diện tích xung quanh của hình hộp chữ nhật trong hình.
-  - toan7-t5/m7-cube-lateral: Diện tích xung quanh của hình lập phương cạnh 5 cm là bao nhiêu?
-  - toan7-t5/m7-prism-lateral: Tính diện tích xung quanh của hình lăng trụ đứng tam giác trong hình.
 - Câu bộ luyện chưa gắn kỹ năng (phần trăm, tỉ lệ bản đồ, trung bình cộng, thứ tự phép tính: ngoài các bài hiện có): 25 câu: luyen-d1-rational/d1-order, luyen-d1-rational/d1-order2, luyen-d4-percent/d4-cut, luyen-d4-percent/d4-of, luyen-d4-percent/d4-newpct, luyen-d4-percent/d4-initial, luyen-d4-percent/d4-vat, luyen-d4-percent/d4-double, luyen-d4-percent/d4-back, luyen-d4-percent/d4-vat-err, luyen-d4-percent/d4-two, luyen-d5-scale/d5-read, luyen-d5-scale/d5-km, luyen-d5-scale/d5-sq, luyen-d5-scale/d5-real, luyen-d5-scale/d5-rect, luyen-d5-scale/d5-line, luyen-d5-scale/d5-len-err, luyen-d5-scale/d5-area-err, luyen-d5-scale/d5-sq-err, luyen-d6-data/d6-total, luyen-d6-data/d6-least, luyen-d6-data/d6-avg, luyen-d6-data/d6-rel, luyen-d6-data/d6-avg-err.

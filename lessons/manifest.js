@@ -522,6 +522,10 @@ KL.defineManifest({
       title: { vi: 'Ba đường trung tuyến, ba đường phân giác của tam giác', en: 'Medians and angle bisectors of a triangle' },
       ref: { vi: 'Toán 7 · Chương IX Bài 34', en: 'Maths 7 · Chapter IX Lesson 34' },
       prerequisites: [], related: ['m7-triangle-sides'] },
+    { id: 'm7-perpendicular-bisectors-altitudes', grade: 7, subject: 'math', owner: 'Claude',
+      title: { vi: 'Ba đường trung trực, ba đường cao của tam giác', en: 'Perpendicular bisectors and altitudes of a triangle' },
+      ref: { vi: 'Toán 7 · Chương IX Bài 35', en: 'Maths 7 · Chapter IX Lesson 35' },
+      prerequisites: ['m7-triangle-medians-bisectors'], related: ['m7-right-triangle-congruence', 'm7-congruent-triangles', 'm7-triangle-sides'] },
     /* ---------- Grade 3 (Qoder đợt 9, rà 06/12) ---------- */
     { id: 'm3-roman', grade: 3, subject: 'math', owner: 'Qoder',
       title: { vi: 'Số La Mã', en: 'Roman numerals' },
