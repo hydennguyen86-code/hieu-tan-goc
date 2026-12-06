@@ -51,10 +51,10 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 3', en: 'Grade 3 maths' },
       chapters: [
         { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-mul-div', 'm3-fractions'] },
-        { title: { vi: 'Các số đến 10 000', en: 'Numbers to 10 000' }, ids: ['m3-numbers-10000', 'm3-ops-10000'] },
+        { title: { vi: 'Các số đến 10 000', en: 'Numbers to 10 000' }, ids: ['m3-numbers-10000', 'm3-ops-10000', 'm3-roman'] },
         { title: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, ids: ['m3-numbers-100000', 'm3-ops-100000'] },
-        { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-clock', 'm3-money'] },
-        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area'] },
+        { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-km', 'm3-clock', 'm3-money'] },
+        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area', 'm3-symmetry'] },
         { title: { vi: 'Thống kê', en: 'Data' }, ids: ['m3-data-tables'] }
       ] },
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
@@ -138,7 +138,8 @@
       chapters: [
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-animal-parts'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-circulation'] },
-        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-day-night', 's3-climate-zones', 's3-landforms'] }
+        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-day-night', 's3-climate-zones', 's3-landforms'] },
+        { title: { vi: 'Chất và năng lượng quanh em (mở rộng)', en: 'Materials and energy around you (extension)' }, ids: ['s3-materials', 's3-states', 's3-heat', 's3-static'] }
       ] }
   ];
 
