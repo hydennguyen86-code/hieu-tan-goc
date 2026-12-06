@@ -39,12 +39,7 @@ async function main() {
       await context.route(site + '/**', async route => {
         const request = route.request(), target = new URL(request.url()), headers = await request.allHeaders();
         if (request.method() !== 'GET') headers.origin = site;
-        // The test server's listen queue is small (ThreadingHTTPServer, 5): a page's burst of requests can be reset on Linux CI.
-        let response;
-        for (let attempt = 0; ; attempt++) {
-          try { response = await fetch(origin + target.pathname + target.search, { method: request.method(), headers, body: request.postData() ?? undefined }); break; }
-          catch (error) { if (attempt >= 4) return route.abort().catch(() => {}); await new Promise(r => setTimeout(r, 100 * (attempt + 1))); }
-        }
+        const response = await L.forward(origin + target.pathname + target.search, { method: request.method(), headers, body: request.postData() ?? undefined });
         await route.fulfill({ status: response.status, contentType: response.headers.get('content-type') || undefined, body: Buffer.from(await response.arrayBuffer()) });
       });
       const page = await context.newPage();

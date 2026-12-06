@@ -44,7 +44,7 @@ async function partA(browser) {
         if (!net.up && target.pathname.startsWith('/api/')) return route.abort('internetdisconnected');   // the line is down
         if (request.method() !== 'GET') headers.origin = site;
         let response;
-        try { response = await fetch(origin + target.pathname + target.search, { method: request.method(), headers, body: request.postData() ?? undefined }); }
+        try { response = await L.forward(origin + target.pathname + target.search, { method: request.method(), headers, body: request.postData() ?? undefined }); }
         catch (e) { return route.abort('connectionrefused').catch(() => {}); }   // server already stopped at the end of the test
         await route.fulfill({ status: response.status, contentType: response.headers.get('content-type') || undefined, body: Buffer.from(await response.arrayBuffer()) });
       });

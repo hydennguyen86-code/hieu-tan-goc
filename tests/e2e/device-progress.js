@@ -33,7 +33,7 @@ async function main() {
         const target = new URL(request.url());
         const headers = await request.allHeaders();
         if (request.method() === 'PUT') headers.origin = site;
-        const response = await fetch(origin + target.pathname + target.search, {
+        const response = await L.forward(origin + target.pathname + target.search, {
           method: request.method(), headers, body: request.postData() ?? undefined
         });
         await route.fulfill({ status: response.status, contentType: response.headers.get('content-type') || undefined,
