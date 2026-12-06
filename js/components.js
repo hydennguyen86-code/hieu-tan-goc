@@ -561,7 +561,17 @@
         }
         var check = button(t('check'), { kind: 'primary', act: 'check', onClick: go });
         input.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
-        body.appendChild(h('div.row.num-row', null, [bi(t('yourAnswer'), 'label'), input, q.unit ? bi(q.unit, 'span', 'num-unit') : null, check]));
+        // iPhone's decimal keypad has no minus key: from grade 6 (negative numbers) and on Toán 7 generated questions a ± button
+        // flips the sign. It is shown on EVERY such question, so it never hints that the answer is negative.
+        var signed = q.num === 'real' || !!(opts.ctx && opts.ctx.grade >= 6);
+        var flip = signed ? h('button.btn.btn-ghost.num-sign', { type: 'button', 'data-act': 'num-sign', 'aria-label': I.plain(t('numSign')), onclick: function () {
+          if (input.disabled) return;
+          var v = input.value.replace(/^\s+/, '');
+          input.value = /^[-\u2212]/.test(v) ? v.replace(/^[-\u2212]\s*/, '') : '\u2212' + v;
+          input.focus();
+        } }, h('span', { text: '±' })) : null;
+        body.appendChild(h('div.row.num-row', null, [bi(t('yourAnswer'), 'label'), flip, input, q.unit ? bi(q.unit, 'span', 'num-unit') : null, check]));
+        if (done && flip) flip.disabled = true;
         if (done) { input.value = String(q.answer).replace('.', ','); input.disabled = true; check.disabled = true; finish([]); }
       },
 

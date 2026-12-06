@@ -7,11 +7,11 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { load, ROOT } = require('../tests/helpers');
+const { load, ROOT, pathScripts } = require('../tests/helpers');
 
 function table(science = false) {
   const env = load({ lessons: true, exams: true, now: '2027-01-10T09:00:00' });
-  ['drills/toan7-skills.js', 'js/drills.js', 'js/skill-map.js', 'js/gen.js', 'js/gen-toan3.js', 'js/today.js'].forEach(env.run);
+  ['drills/toan7-skills.js', 'js/drills.js', ...pathScripts()].forEach(env.run);
   const KL = env.KL, T = KL.today, out = [];
   if (science) { env.run("js/components.js"); env.run("js/semester-review.js"); }
   const short = (s, n) => { s = String(s || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
@@ -21,9 +21,9 @@ function table(science = false) {
     ? 'Tự sinh bằng `node tools/skill-coverage.js --science --write`. Câu thi gồm đề ôn học kì 1 và phần liên quan trong thi thử học kì 2.'
     : 'Tệp này **tự sinh** bằng `node tools/skill-coverage.js --write` (test `tests/skill-map.test.js` báo lỗi khi tệp cũ hơn dữ liệu). Đừng sửa tay.');
   out.push('');
-  out.push('Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (chỉ Toán 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1).' + (science ? '' : ' **Sinh câu** = số mẫu câu sinh theo tham số (`js/gen-toan3.js`); mỗi mẫu cho thêm câu mới không giới hạn.'));
+  out.push('Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (chỉ Toán 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1).' + (science ? '' : ' **Sinh câu** = số mẫu câu sinh theo tham số (`js/gen-toan3.js`, `js/gen-toan7-*.js`); mỗi mẫu cho thêm câu mới không giới hạn.'));
   out.push('');
-  for (const course of science ? ['hoahoc7', 'vatly7'] : ['toan3', 'toan7']) {
+  for (const course of science ? ['hoahoc7', 'vatly7', 'sinhhoc7'] : ['toan3', 'toan7']) {
     const c = KL.courses.get(course), skills = T.SKILLS.filter((s) => s.course === course);
     const examQs = {}, untagged = [];
     const examPrefix = science ? 'khtn7-' : course + '-';
@@ -64,7 +64,7 @@ function table(science = false) {
     out.push('');
     out.push(nSkill + ' kỹ năng, ' + nQ + ' câu bài đã gắn kỹ năng.');
     out.push('');
-    const req = !science && KL.skillMap.yccd && KL.skillMap.yccd[course];
+    const req = KL.skillMap.yccd && KL.skillMap.yccd[course];
     if (req) {
       out.push('### Yêu cầu cần đạt (Chương trình 2018)');
       out.push('');

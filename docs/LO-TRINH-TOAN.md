@@ -2,7 +2,7 @@
 
 Tệp này **tự sinh** bằng `node tools/skill-coverage.js --write` (test `tests/skill-map.test.js` báo lỗi khi tệp cũ hơn dữ liệu). Đừng sửa tay.
 
-Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (chỉ Toán 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1). **Sinh câu** = số mẫu câu sinh theo tham số (`js/gen-toan3.js`); mỗi mẫu cho thêm câu mới không giới hạn.
+Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (chỉ Toán 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1). **Sinh câu** = số mẫu câu sinh theo tham số (`js/gen-toan3.js`, `js/gen-toan7-*.js`); mỗi mẫu cho thêm câu mới không giới hạn.
 
 ## Toán 3
 
@@ -162,6 +162,49 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích hình hộp, lăng trụ | 3 | — | t5×7 | 2 | — |
 
 49 kỹ năng, 238 câu bài đã gắn kỹ năng.
+
+### Yêu cầu cần đạt (Chương trình 2018)
+
+Lời yêu cầu dưới đây là **tóm tắt, chưa đối chiếu nguyên văn** văn bản chương trình (`checked: false` trong `js/skill-map.js`).
+
+| Mã | Mạch | Yêu cầu (tóm tắt) | Kỹ năng | Câu bài | Sinh câu |
+|---|---|---|---|---|---|
+| T7-SO-1 | Số và đại số | Nhận biết số hữu tỉ và tập hợp số hữu tỉ; biểu diễn số hữu tỉ trên trục số; nhận biết số đối; so sánh, sắp xếp các số hữu tỉ. | `r-order` | 6 | — |
+| T7-SO-2 | Số và đại số | Cộng, trừ, nhân, chia số hữu tỉ; vận dụng tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng để tính nhanh, tính hợp lí. | `r-sign`, `r-frac` | 10 | — |
+| T7-SO-3 | Số và đại số | Luỹ thừa với số mũ tự nhiên của số hữu tỉ; tích và thương hai luỹ thừa cùng cơ số; luỹ thừa của luỹ thừa. | `pow-sign`, `pow-rules`, `pow-value` | 13 | — |
+| T7-SO-4 | Số và đại số | Thứ tự thực hiện các phép tính, quy tắc dấu ngoặc, quy tắc chuyển vế trong tập hợp số hữu tỉ. | `ot-order`, `ot-move` | 13 | — |
+| T7-SO-5 | Số và đại số | Giải quyết một số vấn đề thực tiễn gắn với các phép tính về số hữu tỉ. | **chưa có bài** | 0 | — |
+| T7-SO-6 | Số và đại số | Nhận biết căn bậc hai số học của một số không âm; tính giá trị (đúng hoặc gần đúng) căn bậc hai số học bằng máy tính cầm tay. | `real-sqrt` | 6 | — |
+| T7-SO-7 | Số và đại số | Nhận biết số thập phân hữu hạn, vô hạn tuần hoàn; số vô tỉ, số thực, tập hợp số thực; biểu diễn số thực trên trục số; số đối, thứ tự và giá trị tuyệt đối của số thực. | `real-sets`, `real-line` | 6 | — |
+| T7-SO-8 | Số và đại số | Làm tròn số căn cứ vào độ chính xác cho trước; ước lượng kết quả phép tính. | `real-round` | 2 | — |
+| T7-TL-1 | Số và đại số | Nhận biết tỉ lệ thức và các tính chất của tỉ lệ thức; nhận biết dãy tỉ số bằng nhau. | `prop-cross` | 9 | — |
+| T7-TL-2 | Số và đại số | Vận dụng tính chất của tỉ lệ thức và dãy tỉ số bằng nhau để giải toán (ví dụ chia một số thành các phần tỉ lệ với các số cho trước). | `prop-share` | 4 | — |
+| T7-TL-3 | Số và đại số | Giải một số bài toán đơn giản về đại lượng tỉ lệ thuận, đại lượng tỉ lệ nghịch. | `pq-kind`, `pq-direct`, `pq-inverse` | 15 | — |
+| T7-DS-1 | Số và đại số | Nhận biết biểu thức số, biểu thức đại số; tính giá trị của biểu thức đại số. | **chưa có bài** | 0 | — |
+| T7-DS-2 | Số và đại số | Nhận biết đa thức một biến và cách biểu diễn (thu gọn, sắp xếp); xác định bậc, hệ số cao nhất, hệ số tự do của đa thức. | `poly-collect` | 5 | — |
+| T7-DS-3 | Số và đại số | Nhận biết khái niệm nghiệm của đa thức một biến. | `poly-root` | 2 | — |
+| T7-DS-4 | Số và đại số | Tính giá trị của đa thức khi biết giá trị của biến. | `poly-value` | 6 | — |
+| T7-DS-5 | Số và đại số | Cộng, trừ, nhân, chia đa thức một biến; vận dụng tính chất của các phép tính đó trong tính toán. | `pop-addsub`, `pop-mul`, `pop-check` | 14 | — |
+| T7-HK-1 | Hình học và đo lường | Mô tả đỉnh, cạnh, góc, đường chéo của hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng tam giác, tứ giác; tạo lập các hình đó (ví dụ từ hình khai triển). | `prism-faces` | 4 | — |
+| T7-HK-2 | Hình học và đo lường | Tính diện tích xung quanh, thể tích của hình hộp chữ nhật, hình lập phương, hình lăng trụ đứng tam giác, tứ giác; giải quyết vấn đề thực tiễn gắn với các hình đó. | `prism-volume` | 3 | — |
+| T7-HH-1 | Hình học và đo lường | Nhận biết các góc ở vị trí đặc biệt: hai góc kề bù, hai góc đối đỉnh. | `ang-pair` | 9 | — |
+| T7-HH-2 | Hình học và đo lường | Nhận biết tia phân giác của một góc; vẽ tia phân giác bằng dụng cụ học tập. | `ang-bisect` | 2 | — |
+| T7-HH-3 | Hình học và đo lường | Mô tả dấu hiệu hai đường thẳng song song qua cặp góc đồng vị, cặp góc so le trong. | `par-test` | 6 | — |
+| T7-HH-4 | Hình học và đo lường | Nhận biết tiên đề Euclid về đường thẳng song song; mô tả tính chất của hai đường thẳng song song. | `par-pairs` | 6 | — |
+| T7-HH-5 | Hình học và đo lường | Nhận biết thế nào là một định lí, giả thiết và kết luận của định lí; làm quen với chứng minh định lí. | `ang-proof` | 3 | — |
+| T7-HH-6 | Hình học và đo lường | Giải thích định lí về tổng các góc trong một tam giác bằng 180°. | `cong-sum`, `rt-angle` | 2 | — |
+| T7-HH-7 | Hình học và đo lường | Nhận biết quan hệ giữa góc và cạnh đối diện trong tam giác; bất đẳng thức tam giác. | `tri-ineq`, `tri-angle` | 12 | — |
+| T7-HH-8 | Hình học và đo lường | Nhận biết hai tam giác bằng nhau; giải thích các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông. | `cong-case`, `rt-case` | 15 | — |
+| T7-HH-9 | Hình học và đo lường | Mô tả tam giác cân và giải thích tính chất của tam giác cân. | `iso-angle`, `iso-axis` | 12 | — |
+| T7-HH-10 | Hình học và đo lường | Nhận biết đường vuông góc và đường xiên, khoảng cách từ một điểm đến một đường thẳng; quan hệ giữa đường vuông góc và đường xiên. | `tri-perp` | 1 | — |
+| T7-HH-11 | Hình học và đo lường | Nhận biết đường trung trực của một đoạn thẳng và tính chất của nó. | **chưa có bài** | 0 | — |
+| T7-HH-12 | Hình học và đo lường | Nhận biết các đường đặc biệt trong tam giác (trung tuyến, phân giác, trung trực, đường cao) và sự đồng quy của chúng. | `tm-centroid`, `tm-bisector`, `tm-tell`, `alt-foot`, `alt-circum` | 25 | — |
+| T7-HH-13 | Hình học và đo lường | Giải bài toán có nội dung hình học; vận dụng giải quyết vấn đề thực tiễn liên quan đến đo, vẽ, tạo dựng các hình đã học. | **chưa có bài** | 0 | — |
+| T7-TK-1 | Thống kê và xác suất | Thu thập, phân loại dữ liệu theo các tiêu chí cho trước; nhận ra tính hợp lí, tính đại diện của dữ liệu. | `data-kind` | 5 | — |
+| T7-TK-2 | Thống kê và xác suất | Đọc, mô tả dữ liệu và biểu diễn dữ liệu ở dạng biểu đồ hình quạt tròn, biểu đồ đoạn thẳng. | `data-pie`, `data-line` | 9 | — |
+| T7-TK-3 | Thống kê và xác suất | Nhận ra vấn đề hoặc quy luật đơn giản từ việc phân tích số liệu trên biểu đồ; giải quyết vấn đề đơn giản liên quan đến số liệu. | **chưa có bài** | 0 | — |
+| T7-XS-1 | Thống kê và xác suất | Làm quen với biến cố ngẫu nhiên; nhận biết biến cố chắc chắn, biến cố không thể, biến cố ngẫu nhiên. | `prob-kind` | 4 | — |
+| T7-XS-2 | Thống kê và xác suất | Nhận biết xác suất của một biến cố ngẫu nhiên trong một số ví dụ đơn giản. | `prob-value` | 9 | — |
 
 ### "Con đang ở đâu?" (6 câu)
 

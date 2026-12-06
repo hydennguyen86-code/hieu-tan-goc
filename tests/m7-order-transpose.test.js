@@ -99,7 +99,7 @@ const VI = /[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếề
 /* ---------------------------------------------------------------- 1. schema */
 test('schema: seven steps, unique ids, and the validator is silent', () => {
   assert.deepEqual(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
-  assert.equal(lesson.version, 2, 'version');
+  assert.equal(lesson.version, 3, 'version');
   assert.equal(lesson.minutes, 30, 'minutes');
   assert.ok(lesson.summary.vi.length <= 160, 'summary vi is ' + lesson.summary.vi.length);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms ' + lesson.terms.length);

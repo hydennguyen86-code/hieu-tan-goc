@@ -1,0 +1,87 @@
+/* Sinh học 7 skill codes (js/skill-map-sinh7.js): every lesson of the course is covered, every scored question (why checks,
+ * practice, apply) has exactly one skill, ids are unique app-wide, clusters and yêu cầu cần đạt point at real things. */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load } = require('./helpers');
+
+function setup() {
+  const env = load({ lessons: true, exams: true, now: '2027-01-10T09:00:00' });
+  ['drills/toan7-skills.js', 'js/drills.js', 'js/skill-map.js', 'js/skill-map-sinh7.js', 'js/gen.js', 'js/gen-toan3.js', 'js/today.js'].forEach(env.run);
+  return env;
+}
+const scored = (L) => L.steps.why.blocks.filter((b) => b.question).map((b) => b.question)
+  .concat(L.steps.practice.questions, L.steps.apply.questions);
+const lessonsOf = (KL) => KL.courses.get('sinhhoc7').chapters.flatMap((c) => c.ids);
+
+test('every Sinh 7 lesson is covered: each scored question belongs to exactly one skill, 2-3 skills per lesson', () => {
+  const { KL } = setup();
+  const skills = KL.skillMap.sinhhoc7, ids = lessonsOf(KL);
+  assert.ok(ids.length >= 9);
+  skills.forEach((s) => assert.ok(ids.includes(s.lesson), s.id + ': lesson ' + s.lesson + ' is in sinhhoc7'));
+  for (const id of ids) {
+    const L = KL.lessons[id];
+    assert.ok(L, 'lesson ' + id);
+    const mine = skills.filter((s) => s.lesson === id);
+    assert.ok(mine.length >= 2 && mine.length <= 3, id + ': ' + mine.length + ' skills');
+    const expected = scored(L).map((q) => q.id), actual = mine.flatMap((s) => s.qs);
+    actual.forEach((q) => assert.ok(expected.includes(q), id + '/' + q + ' is a real scored question'));
+    assert.deepEqual([...actual].sort(), [...expected].sort(), id + ': each scored question in exactly one skill');
+    mine.forEach((s) => assert.ok(s.qs.length >= 2, s.id + ' has a question to practise and one to re-check'));
+  }
+});
+
+test('skill ids are unique, b7- prefixed, named in both languages, and do not clash with other courses', () => {
+  const { KL } = setup();
+  const others = new Set(KL.today.SKILLS.filter((s) => s.course !== 'sinhhoc7').map((s) => s.id)), seen = new Set();
+  KL.skillMap.sinhhoc7.forEach((s) => {
+    assert.match(s.id, /^b7-[a-z0-9-]+$/);
+    assert.ok(!seen.has(s.id), 'duplicate ' + s.id); seen.add(s.id);
+    assert.ok(!others.has(s.id), s.id + ' clashes with another course');
+    assert.ok(s.name.vi && s.name.en && !/[ăâđêôơưạảãáàặẳẵắằậẩẫấầẹẻẽéèệểễếềịỉĩíìọỏõóòộổỗốồợởỡớờụủũúùựửữứừỵỷỹýỳ]/i.test(s.name.en), s.id + ' name');
+  });
+});
+
+test('start-check clusters name real Sinh 7 skills, and each cluster can ask at least one skill', () => {
+  const { KL } = setup();
+  const byId = new Map(KL.skillMap.sinhhoc7.map((s) => [s.id, s]));
+  const clusters = KL.skillMap.clusters.sinhhoc7;
+  assert.ok(clusters.length >= 3);
+  assert.ok(KL.skillMap.clusters.vatly7 && KL.skillMap.clusters.hoahoc7 && KL.skillMap.clusters.toan3, 'other clusters kept');
+  const cids = new Set();
+  clusters.forEach((c) => {
+    assert.ok(!cids.has(c.id)); cids.add(c.id);
+    assert.ok(c.name.vi && c.name.en);
+    c.skills.forEach((sid) => assert.ok(byId.has(sid), c.id + ': ' + sid));
+    // same rule as KL.today.placementPlan: one question to ask now, two left for practice and a later re-check
+    const askable = c.skills.filter((sid) => {
+      const s = byId.get(sid), L = KL.lessons[s.lesson];
+      const qs = scored(L).filter((q) => s.qs.includes(q.id));
+      return qs.length >= 3 && qs.some((q) => q.type === 'mcq' || q.type === 'numeric');
+    });
+    assert.ok(askable.length >= 1, c.id + ' has an askable skill');
+  });
+});
+
+test('yêu cầu cần đạt: verbatim entries, one code per skill, codes exist, other courses kept', () => {
+  const { KL } = setup();
+  const list = KL.skillMap.yccd.sinhhoc7, of = KL.skillMap.yccdOf.sinhhoc7;
+  assert.ok(KL.skillMap.yccd.toan3 && KL.skillMap.yccd.toan3.length, 'Toán 3 yccd kept');
+  assert.ok(list.length >= 8, 'one code per "Nội dung" cell of the Vật sống part');
+  const codes = new Set();
+  list.forEach((y, i) => {
+    assert.match(y.id, /^K7-VS-\d+$/);
+    assert.equal(y.id, 'K7-VS-' + (i + 1), 'codes follow the order of the text');
+    assert.ok(!codes.has(y.id), 'duplicate ' + y.id); codes.add(y.id);
+    assert.ok(typeof y.strand === 'string' && y.strand, y.id + ' strand');
+    assert.ok(typeof y.content === 'string' && y.content, y.id + ' content');
+    assert.ok(Array.isArray(y.vi) && y.vi.length, y.id + ' vi is a non-empty list');
+    y.vi.forEach((v) => assert.ok(typeof v === 'string' && v.trim().length > 0, y.id + ' sentence'));
+    assert.equal(typeof y.checked, 'boolean');
+  });
+  const skills = KL.skillMap.sinhhoc7;
+  assert.equal(skills.length, 22);
+  assert.deepEqual([...Object.keys(of)].sort(), [...skills.map((s) => s.id)].sort(), 'every skill has a code');
+  Object.keys(of).forEach((sid) => assert.ok(codes.has(of[sid]), sid + ' -> ' + of[sid] + ' is a real code'));
+  skills.forEach((s) => assert.equal(s.yccd, of[s.id]));
+});

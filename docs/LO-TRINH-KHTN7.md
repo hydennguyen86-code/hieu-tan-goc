@@ -81,3 +81,76 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 ### Vùng thiếu
 
 Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng 1–5 tập trung vào Từ và Sinh học; báo cáo không tính câu Sinh học vào hai môn này.
+
+
+## Sinh học 7
+
+| Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
+|---|---|---|---|---|---|---|
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-equation` nguyên liệu và sản phẩm của quang hợp | 4 | — | t1×3, t2×4 | 3 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-leaf` vì sao lá là nơi quang hợp chính | 3 | — | t1×2 | 2 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-factors` các yếu tố ảnh hưởng đến quang hợp | 6 | — | HK1×3, t1×1, t2×5 | 5 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-process` chất vào, chất ra và nơi diễn ra hô hấp tế bào | 4 | — | t1×1, t2×8 | 3 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-link` quan hệ giữa quang hợp và hô hấp | 5 | — | HK1×1, t2×1 | 4 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-store` dùng hô hấp để giải thích cách bảo quản nông sản | 5 | — | HK1×2, t2×4 | 4 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-water` vai trò của nước với cơ thể | 6 | — | t3×3 | 5 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-diet` các nhóm chất dinh dưỡng và bữa ăn đủ chất | 5 | — | t3×1 | 4 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-vessels` đường đi của nước, chất khoáng và chất hữu cơ trong cây | 6 | — | t3×5 | 5 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-stomata` khí khổng và vai trò của thoát hơi nước | 7 | — | t3×6 | 6 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-gas` đường đi của khí oxygen và carbon dioxide trong cơ thể | 5 | — | t3×3 | 4 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-matter` đường đi của chất dinh dưỡng và chất thải ở động vật | 8 | — | t3×4 | 7 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-plant` cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc | 8 | — | t4×6 | 7 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-behaviour` tập tính bẩm sinh với tập tính học được | 5 | — | t4×3 | 4 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-define` sinh trưởng với phát triển và các giai đoạn của vòng đời | 6 | — | t4×5, t5×1 | 5 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-meristem` mô phân sinh làm cây dài ra, to ra ở đâu | 3 | — | t4×4 | 2 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-factors` yếu tố môi trường và cách điều khiển sinh trưởng | 5 | — | t4×4, t5×1 | 4 |
+| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-asexual` vì sao sinh sản vô tính cho con giống hệt mẹ | 5 | — | t5×7 | 4 |
+| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-flower` thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa | 5 | — | t5×7 | 4 |
+| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-control` phân biệt vô tính với hữu tính và điều khiển sinh sản | 5 | — | t5×4 | 4 |
+| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | — | t5×1 | 5 |
+| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 4 | — | t5×1 | 3 |
+
+22 kỹ năng, 116 câu bài đã gắn kỹ năng.
+
+### Yêu cầu cần đạt (Chương trình 2018)
+
+Lời yêu cầu dưới đây là **tóm tắt, chưa đối chiếu nguyên văn** văn bản chương trình (`checked: false` trong `js/skill-map.js`).
+
+| Mã | Mạch | Yêu cầu (tóm tắt) | Kỹ năng | Câu bài | Sinh câu |
+|---|---|---|---|---|---|
+| K7-VS-1 | Trao đổi chất và chuyển hoá năng lượng | Nêu được khái niệm và vai trò của trao đổi chất và chuyển hoá năng lượng ở sinh vật. | **chưa có bài** | 0 | — |
+| K7-VS-2 | Trao đổi chất và chuyển hoá năng lượng | Mô tả được quá trình quang hợp: nguyên liệu, sản phẩm, phương trình dạng chữ; sự chuyển hoá năng lượng trong quang hợp. | `b7-ps-equation` | 4 | — |
+| K7-VS-3 | Trao đổi chất và chuyển hoá năng lượng | Nêu được vai trò của lá với quang hợp (cấu tạo của lá phù hợp với chức năng quang hợp). | `b7-ps-leaf` | 3 | — |
+| K7-VS-4 | Trao đổi chất và chuyển hoá năng lượng | Nêu được các yếu tố ảnh hưởng đến quang hợp; vận dụng vào trồng và chăm sóc cây xanh. | `b7-ps-factors` | 6 | — |
+| K7-VS-5 | Trao đổi chất và chuyển hoá năng lượng | Mô tả được hô hấp tế bào: nơi diễn ra, nguyên liệu, sản phẩm, phương trình dạng chữ. | `b7-resp-process` | 4 | — |
+| K7-VS-6 | Trao đổi chất và chuyển hoá năng lượng | Nêu được mối quan hệ giữa quang hợp và hô hấp tế bào. | `b7-resp-link` | 5 | — |
+| K7-VS-7 | Trao đổi chất và chuyển hoá năng lượng | Nêu được các yếu tố ảnh hưởng đến hô hấp tế bào; vận dụng vào bảo quản hạt, nông sản. | `b7-resp-store` | 5 | — |
+| K7-VS-8 | Trao đổi chất và chuyển hoá năng lượng | Mô tả được cấu tạo và chức năng của khí khổng; trao đổi khí ở thực vật. | `b7-pt-stomata` | 7 | — |
+| K7-VS-9 | Trao đổi chất và chuyển hoá năng lượng | Mô tả được con đường trao đổi khí qua cơ quan hô hấp ở động vật (ví dụ ở người). | `b7-ae-gas` | 5 | — |
+| K7-VS-10 | Trao đổi chất và chuyển hoá năng lượng | Nêu được vai trò của nước và các chất dinh dưỡng đối với cơ thể sinh vật. | `b7-wn-water`, `b7-wn-diet` | 11 | — |
+| K7-VS-11 | Trao đổi chất và chuyển hoá năng lượng | Mô tả được sự hấp thụ nước và chất khoáng ở rễ, sự vận chuyển các chất trong cây, sự thoát hơi nước ở lá. | `b7-pt-vessels` | 6 | — |
+| K7-VS-12 | Trao đổi chất và chuyển hoá năng lượng | Mô tả được con đường thu nhận, tiêu hoá, vận chuyển các chất và thải chất ở động vật (ví dụ ở người); vận dụng vào ăn uống, vệ sinh. | `b7-ae-matter` | 8 | — |
+| K7-VS-13 | Cảm ứng | Nêu được khái niệm cảm ứng; lấy được ví dụ về cảm ứng ở thực vật (hướng sáng, hướng nước, hướng tiếp xúc) và vận dụng. | `b7-cu-plant` | 8 | — |
+| K7-VS-14 | Cảm ứng | Nêu được khái niệm tập tính ở động vật, phân biệt tập tính bẩm sinh và học được; vận dụng. | `b7-cu-behaviour` | 5 | — |
+| K7-VS-15 | Sinh trưởng và phát triển | Phân biệt được sinh trưởng và phát triển; nêu được các giai đoạn trong vòng đời của sinh vật. | `b7-gr-define` | 6 | — |
+| K7-VS-16 | Sinh trưởng và phát triển | Nêu được vị trí và vai trò của mô phân sinh trong sinh trưởng của cây. | `b7-gr-meristem` | 3 | — |
+| K7-VS-17 | Sinh trưởng và phát triển | Nêu được các yếu tố ảnh hưởng đến sinh trưởng và phát triển; vận dụng vào điều khiển sinh trưởng của cây trồng, vật nuôi. | `b7-gr-factors` | 5 | — |
+| K7-VS-18 | Sinh sản | Nêu được khái niệm và các hình thức sinh sản vô tính ở thực vật, động vật; vận dụng vào nhân giống. | `b7-rp-asexual` | 5 | — |
+| K7-VS-19 | Sinh sản | Mô tả được sinh sản hữu tính ở thực vật có hoa (thụ phấn, thụ tinh, tạo quả và hạt) và ở động vật. | `b7-rp-flower` | 5 | — |
+| K7-VS-20 | Sinh sản | Phân biệt sinh sản vô tính với hữu tính; nêu các yếu tố ảnh hưởng và cách điều khiển sinh sản. | `b7-rp-control` | 5 | — |
+| K7-VS-21 | Cơ thể là một thể thống nhất | Nêu được mối quan hệ giữa các hoạt động sống của cơ thể, chứng minh cơ thể sinh vật là một thể thống nhất. | `b7-wb-organs`, `b7-wb-whole` | 10 | — |
+
+### "Con đang ở đâu?" (8 câu)
+
+- Trao đổi chất và chuyển hoá năng lượng · `b7-ps-equation` · b7-photosynthesis/c-wood: Gỗ, lá, quả của cây chủ yếu do cây tạo ra từ những chất nào lấy vào?
+- Trao đổi chất và chuyển hoá năng lượng · `b7-resp-link` · b7-respiration/c-depend: Vì sao nói quang hợp và hô hấp tế bào phụ thuộc lẫn nhau?
+- Cảm ứng · `b7-cu-plant` · b7-responses/c-roots-left: Rễ cây trong chậu này mọc lệch hẳn sang bên trái. Nhiều khả năng chỗ …
+- Cảm ứng · `b7-cu-behaviour` · b7-responses/c-buffalo: Người nuôi gõ mõ mỗi lần cho trâu ăn. Lâu dần, cứ nghe tiếng mõ là tr…
+- Sinh trưởng và phát triển · `b7-gr-define` · b7-growth/c-develop: Việc nào cho thấy cây cam đang phát triển, chứ không chỉ sinh trưởng?
+- Sinh trưởng và phát triển · `b7-gr-meristem` · b7-growth/c-root-tip: Nếu cắt bỏ phần đỉnh của một rễ cây đậu non thì rễ đó sẽ ra sao?
+- Sinh sản · `b7-rp-asexual` · b7-reproduction/c-rose: Cô giâm 5 cành lấy từ một cây hoa hồng đỏ. Khi 5 cây con ra hoa, hoa …
+- Sinh sản · `b7-rp-flower` · b7-reproduction/c-seeds: Một quả có 30 hạt. Trong bầu nhuỵ của hoa ấy, ít nhất bao nhiêu noãn …
+
+### Vùng thiếu
+
+Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng 1–5 tập trung vào Từ và Sinh học; báo cáo không tính câu Sinh học vào hai môn này.

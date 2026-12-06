@@ -3,7 +3,8 @@
  * (a reload, the mistake log and the parent page all see the same question) and a new seed gives "another question of the
  * same skill" for practice and for the re-check a few days later.
  *   id of a generated question: 'gen.<template id>.<seed>'   (seed: a whole number 1..99 991)
- *   KL.gen.define(t)            t = { id, lesson, skill, yccd, level, make(rng) -> { prompt, answer, errors, wrongFeedback, explain } | null }
+ *   KL.gen.define(t)            t = { id, lesson, skill, yccd, level, num?, make(rng) -> { prompt, answer, errors, wrongFeedback, explain, tolerance?, unit? } | null }
+ *                               num: 'whole' (default: answer and errors whole numbers ≥ 0) | 'real' (Toán 7: negatives, decimals, tolerance)
  *                               errors: [{ code, value, feedback }]; values equal to the answer or to each other are dropped.
  *   KL.gen.question(lesson, id) -> a normal numeric question ({ id, type:'numeric', kind:'compute', gen:true, ... }) or null
  *   KL.gen.forSkill(skill, n, used, salt) -> n fresh ids, round robin over the skill's templates, none of them in `used`
@@ -35,6 +36,16 @@
   /** 25000 -> '25 000' (the way the Toán 3 lessons write numbers), with a no-break space so a number never splits over two lines. */
   var NBSP = '\u00a0';
   function fmt(n) { var s = String(Math.abs(n)), out = ''; while (s.length > 3) { out = NBSP + s.slice(-3) + out; s = s.slice(0, -3); } return (n < 0 ? '−' : '') + s + out; }
+  /** A number as Toán 7 writes it: −1,25 (vi) / −1.25 (en); at most 4 decimals, trailing zeros dropped, thousands grouped,
+   *  a real minus sign. dec(-1.25) -> { vi: '−1,25', en: '−1.25' }; dec(x, 'vi') -> '−1,25'. */
+  function dec(x, lang) {
+    var r = Math.round(Math.abs(x) * 10000) / 10000, parts = String(r).split('.');
+    var whole = fmt(Number(parts[0])), frac = parts[1] ? parts[1] : '';
+    var sign = x < 0 && r !== 0 ? '−' : '';
+    var vi = sign + whole + (frac ? ',' + frac : ''), en = sign + whole + (frac ? '.' + frac : '');
+    return lang === 'vi' ? vi : lang === 'en' ? en : { vi: vi, en: en };
+  }
+  function same(a, b) { return Math.abs(a - b) < 1e-9; }
 
   function isId(qid) { return typeof qid === 'string' && qid.indexOf(PREFIX) === 0; }
   function parse(qid) {
@@ -50,16 +61,18 @@
   function build(t, seed) {
     var raw = t.make(rng(seed));
     if (!raw || typeof raw.answer !== 'number' || !isFinite(raw.answer)) return null;
-    var seen = {}, errors = [];
-    seen[raw.answer] = true;
+    // num: 'whole' (default, Toán 3: whole numbers ≥ 0) or 'real' (Toán 7: negative numbers and decimals allowed)
+    var real = t.num === 'real', seen = [raw.answer], errors = [];
     (raw.errors || []).forEach(function (e) {
-      if (typeof e.value !== 'number' || !isFinite(e.value) || e.value < 0 || Math.floor(e.value) !== e.value || seen[e.value]) return;
-      seen[e.value] = true;
+      if (typeof e.value !== 'number' || !isFinite(e.value)) return;
+      if (!real && (e.value < 0 || Math.floor(e.value) !== e.value)) return;
+      if (seen.some(function (v) { return same(v, e.value); })) return;
+      seen.push(e.value);
       errors.push({ value: e.value, code: e.code, feedback: e.feedback });
     });
     return {
       id: idOf(t.id, seed), type: 'numeric', kind: 'compute', gen: true, template: t.id, skill: t.skill, yccd: t.yccd || null, level: t.level || 1,
-      prompt: raw.prompt, answer: raw.answer, tolerance: 0,
+      prompt: raw.prompt, answer: raw.answer, tolerance: real ? (raw.tolerance || 0) : 0, unit: raw.unit || undefined, num: real ? 'real' : 'whole',
       commonErrors: errors.map(function (e) { return { value: e.value, code: e.code, feedback: e.feedback }; }),
       wrongFeedback: raw.wrongFeedback, explain: raw.explain
     };
@@ -98,7 +111,7 @@
   }
 
   KL.gen = {
-    define: define, question: question, forSkill: forSkill, isId: isId, idOf: idOf, rng: rng, fmt: fmt, MAX_SEED: MAX_SEED,
+    define: define, question: question, forSkill: forSkill, isId: isId, idOf: idOf, rng: rng, fmt: fmt, dec: dec, MAX_SEED: MAX_SEED,
     template: function (id) { return T[id] || null; },
     templates: function (skillId) { return skillId ? (BY_SKILL[skillId] || []).slice() : Object.keys(T).map(function (k) { return T[k]; }); },
     skillOf: function (qid) { var p = parse(qid); return p ? p.t.skill : null; }

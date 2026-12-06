@@ -1,0 +1,177 @@
+/* Skill codes for Sinh học 7 (course 'sinhhoc7', lessons b7-*). Pure data, no views. Load AFTER js/skill-map.js, BEFORE js/today.js.
+ *   KL.skillMap.sinhhoc7: the skills of every Sinh 7 lesson, each listing the question ids (why checks, practice, apply) that test it;
+ *     same shape as KL.skillMap.vatly7 / hoahoc7. Every scored question of a lesson belongs to exactly one skill.
+ *   KL.skillMap.clusters.sinhhoc7: the groups "Con đang ở đâu?" asks about first (one per chapter of the course; the first two
+ *     skills with enough questions are asked, the rest are "try next").
+ *   KL.skillMap.yccd.sinhhoc7 / KL.skillMap.yccdOf.sinhhoc7: yêu cầu cần đạt (KHTN 7, phần Vật sống), one code per skill.
+ * tests/skill-map-sinh7.test.js checks every id here against the real lessons.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  var M = KL.skillMap = KL.skillMap || {};
+  function S(id, lesson, vi, en, qs) { return { id: id, lesson: lesson, name: { vi: vi, en: en }, qs: qs.split(' ') }; }
+
+  var sinh = [
+    /* Chương VII · Trao đổi chất và chuyển hoá năng lượng */
+    S('b7-ps-equation', 'b7-photosynthesis', 'nguyên liệu và sản phẩm của quang hợp', 'what photosynthesis takes in and gives out', 'c-wood p-sort p-soil-error a-fishtank'),
+    S('b7-ps-leaf', 'b7-photosynthesis', 'vì sao lá là nơi quang hợp chính', 'why the leaf is the main place of photosynthesis', 'p-water-path p-cactus p-stomata-count'),
+    S('b7-ps-factors', 'b7-photosynthesis', 'các yếu tố ảnh hưởng đến quang hợp', 'the factors that affect photosynthesis', 'c-greenhouse p-lamp p-saturate a-shade a-density a-indoor'),
+    S('b7-resp-process', 'b7-respiration', 'chất vào, chất ra và nơi diễn ra hô hấp tế bào', 'what goes in and out of cell respiration, and where it happens', 'c-products p-in-out p-where a-run'),
+    S('b7-resp-link', 'b7-respiration', 'quan hệ giữa quang hợp và hô hấp', 'how photosynthesis and respiration depend on each other', 'c-depend p-error p-order p-photo a-bedroom'),
+    S('b7-resp-store', 'b7-respiration', 'dùng hô hấp để giải thích cách bảo quản nông sản', 'using respiration to explain how to store crops', 'c-peanuts p-wet p-co2 a-soil a-store'),
+    S('b7-wn-water', 'b7-water-nutrients', 'vai trò của nước với cơ thể', 'the roles of water in the body', 'c-solvent p-sweat p-error p-connect p-bodywater a-thirst'),
+    S('b7-wn-diet', 'b7-water-nutrients', 'các nhóm chất dinh dưỡng và bữa ăn đủ chất', 'the nutrient groups and a balanced meal', 'p-plate p-lowfat p-hydro a-group a-breakfast'),
+    S('b7-pt-vessels', 'b7-plant-transport', 'đường đi của nước, chất khoáng và chất hữu cơ trong cây', 'how water, minerals and food travel in a plant', 'c-tuber p-path p-vessels p-error a-fertiliser a-greens'),
+    S('b7-pt-stomata', 'b7-plant-transport', 'khí khổng và vai trò của thoát hơi nước', 'stomata and why plants lose water vapour', 'c-noon p-night p-waste p-weather p-photo a-transplant a-shade'),
+    S('b7-ae-gas', 'b7-animal-exchange', 'đường đi của khí oxygen và carbon dioxide trong cơ thể', 'the path of oxygen and carbon dioxide in the body', 'c-o2 p-o2-order p-fish a-coal a-plasma'),
+    S('b7-ae-matter', 'b7-animal-exchange', 'đường đi của chất dinh dưỡng và chất thải ở động vật', 'the path of nutrients and wastes in animals', 'c-faeces p-flow p-whatif p-multi p-water a-sweat a-hygiene a-connect'),
+    /* Chương VIII · Cảm ứng */
+    S('b7-cu-plant', 'b7-responses', 'cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc', 'plant responses: towards light, water and touch', 'c-roots-left p-tropism p-no-nerves p-turn-pot p-opposite p-light-test p-shade a-trellis'),
+    S('b7-cu-behaviour', 'b7-responses', 'tập tính bẩm sinh với tập tính học được', 'inborn and learned behaviour', 'c-buffalo p-behaviour a-light-trap a-scarecrow a-habit'),
+    /* Chương IX · Sinh trưởng và phát triển */
+    S('b7-gr-define', 'b7-growth', 'sinh trưởng với phát triển và các giai đoạn của vòng đời', 'growth and development, and the stages of a life cycle', 'c-develop c-mosquito p-grow-or-develop p-frog-order p-rate a-still-water'),
+    S('b7-gr-meristem', 'b7-growth', 'mô phân sinh làm cây dài ra, to ra ở đâu', 'where meristems make a plant longer and thicker', 'c-root-tip p-even-growth p-cut-tip'),
+    S('b7-gr-factors', 'b7-growth', 'yếu tố môi trường và cách điều khiển sinh trưởng', 'environmental factors and controlling growth', 'p-flood p-tilapia a-forest a-garlic a-sunbath'),
+    /* Chương X · Sinh sản; cơ thể là một thể thống nhất */
+    S('b7-rp-asexual', 'b7-reproduction', 'vì sao sinh sản vô tính cho con giống hệt mẹ', 'why asexual reproduction gives offspring just like the parent', 'c-rose p-cutting-colour p-animal-asexual a-orchid a-graft'),
+    S('b7-rp-flower', 'b7-reproduction', 'thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa', 'pollination, fertilisation and making fruit and seeds', 'c-seeds p-no-bees p-stages p-fruit-from a-seedless'),
+    S('b7-rp-control', 'b7-reproduction', 'phân biệt vô tính với hữu tính và điều khiển sinh sản', 'telling asexual from sexual reproduction, and controlling reproduction', 'p-sort p-fertilisation-type p-corn a-dragon a-carp'),
+    S('b7-wb-organs', 'b7-whole-body', 'các cơ quan phối hợp khi cơ thể hoạt động', 'how the organs work together when the body is active', 'c-messenger p-chain p-organ-role p-sweat a-water a-brain'),
+    S('b7-wb-whole', 'b7-whole-body', 'vì sao cơ thể là một thể thống nhất', 'why the body works as one whole', 'p-fish p-cell-out p-whole a-fever')
+  ];
+
+  var clusters = [
+    { id: 'metabolism', name: { vi: 'Trao đổi chất và chuyển hoá năng lượng', en: 'Metabolism and energy' },
+      skills: ['b7-ps-equation', 'b7-resp-link', 'b7-pt-vessels', 'b7-ae-gas', 'b7-wn-water'] },
+    { id: 'responses', name: { vi: 'Cảm ứng', en: 'Responses' }, skills: ['b7-cu-plant', 'b7-cu-behaviour'] },
+    { id: 'growth', name: { vi: 'Sinh trưởng và phát triển', en: 'Growth and development' }, skills: ['b7-gr-define', 'b7-gr-meristem'] },
+    { id: 'reproduction', name: { vi: 'Sinh sản', en: 'Reproduction' }, skills: ['b7-rp-asexual', 'b7-rp-flower', 'b7-wb-organs'] }
+  ];
+
+  /* Yêu cầu cần đạt (Chương trình GDPT 2018, môn Khoa học tự nhiên, lớp 7, phần Vật sống).
+   * NGUYÊN VĂN Chương trình giáo dục phổ thông môn Khoa học tự nhiên (ban hành kèm Thông tư 32/2018/TT-BGDĐT), bảng
+   * "Nội dung | Yêu cầu cần đạt" của lớp 7; đối chiếu ngày 06/12/2026 với bản PDF của Bộ đăng lại tại
+   * cm.pek.edu.vn/uploads/page/11_-ct_khoa-hoc-tu-nhien.pdf và lms.thuvienhoclieu.vn/.../11-CT-Khoa-hoc-tu-nhien.pdf,
+   * và bản HTML tại accgroup.vn/thong-tu-32-2018-mon-khtn (ba bản khớp từng chữ). Một mã cho mỗi ô "Nội dung" có yêu cầu,
+   * theo thứ tự của văn bản; mã do app đặt. strand là tên chủ đề; với ô có nhiều gạch đầu dòng, content nối các dòng
+   * bằng "; ". Mỗi gạch đầu dòng (– hoặc +) của cột yêu cầu là một câu trong vi, giữ nguyên chữ, dấu và lỗi của bản gốc
+   * (như "chất kính thích" trong K7-VS-6). Các yêu cầu thực hành, thí nghiệm nằm ngay trong ô tương ứng.
+   * K7-VS-1 hiện chưa có kỹ năng; tools/skill-coverage.js báo mã nào chưa có kỹ năng. */
+  function Y(id, strand, content, vi) { return { id: id, strand: strand, content: content, vi: vi, checked: true }; }
+  var TD = 'Trao đổi chất và chuyển hoá năng lượng ở sinh vật', CU = 'Cảm ứng ở sinh vật', ST = 'Sinh trưởng và phát triển ở sinh vật',
+    SS = 'Sinh sản ở sinh vật', TN = 'Cơ thể sinh vật là một thể thống nhất';
+  var yccd = [
+    Y('K7-VS-1', TD, 'Khái quát trao đổi chất và chuyển hoá năng lượng: Vai trò trao đổi chất và chuyển hoá năng lượng', [
+      'Phát biểu được khái niệm trao đổi chất và chuyển hoá năng lượng.',
+      'Nêu được vai trò trao đổi chất và chuyển hoá năng lượng trong cơ thể.']),
+    Y('K7-VS-2', TD, 'Khái quát trao đổi chất và chuyển hoá năng lượng: Chuyển hoá năng lượng ở tế bào (Quang hợp; Hô hấp tế bào)', [
+      'Trình bày được quá trình chuyển hoá năng lượng ở tế bào, bao gồm:',
+      'Mô tả được một cách tổng quát quá trình quang hợp ở tế bào lá cây: Nêu được vai trò lá cây với chức năng quang hợp. Nêu được khái niệm, nguyên liệu, sản phẩm của quang hợp. Viết được phương trình quang hợp (dạng chữ). Vẽ được sơ đồ diễn tả quang hợp diễn ra ở lá cây, qua đó nêu được quan hệ giữa trao đổi chất và chuyển hoá năng lượng.',
+      'Vận dụng hiểu biết về quang hợp để giải thích được ý nghĩa thực tiễn của việc trồng và bảo vệ cây xanh.',
+      'Mô tả được một cách tổng quát quá trình hô hấp ở tế bào (ở thực vật và động vật): Nêu được khái niệm; viết được phương trình hô hấp dạng chữ thể hiện hai chiều tổng hợp và phân giải.',
+      'Nêu được một số yếu tố chủ yếu ảnh hưởng đến quang hợp, hô hấp tế bào.',
+      'Nêu được một số vận dụng hiểu biết về hô hấp tế bào trong thực tiễn (ví dụ: bảo quản hạt cần phơi khô,...).',
+      'Tiến hành được thí nghiệm chứng minh quang hợp ở cây xanh.',
+      'Tiến hành được thí nghiệm về hô hấp tế bào ở thực vật thông qua sự nảy mầm của hạt.']),
+    Y('K7-VS-3', TD, 'Trao đổi chất và chuyển hoá năng lượng: Trao đổi khí', [
+      'Sử dụng hình ảnh để mô tả được quá trình trao đổi khí qua khí khổng của lá.',
+      'Dựa vào hình vẽ mô tả được cấu tạo khí khổng, nêu được chức năng của khí khổng.',
+      'Dựa vào sơ đồ khái quát mô tả được con đường đi của khí qua các cơ quan của hệ hô hấp ở động vật (ví dụ ở người).']),
+    Y('K7-VS-4', TD, 'Trao đổi chất và chuyển hoá năng lượng: Trao đổi nước và các chất dinh dưỡng ở sinh vật', [
+      'Nêu được vai trò của nước và các chất dinh dưỡng đối với cơ thể sinh vật.',
+      'Dựa vào sơ đồ (hoặc mô hình) nêu được thành phần hoá học và cấu trúc, tính chất của nước.',
+      'Mô tả được quá trình trao đổi nước và các chất dinh dưỡng, lấy được ví dụ ở thực vật và động vật, cụ thể:',
+      'Dựa vào sơ đồ đơn giản mô tả được con đường hấp thụ, vận chuyển nước và khoáng của cây từ môi trường ngoài vào miền lông hút, vào rễ, lên thân cây và lá cây;',
+      'Dựa vào sơ đồ, hình ảnh, phân biệt được sự vận chuyển các chất trong mạch gỗ từ rễ lên lá cây (dòng đi lên) và từ lá xuống các cơ quan trong mạch rây (dòng đi xuống);',
+      'Nêu được vai trò thoát hơi nước ở lá và hoạt động đóng, mở khí khổng trong quá trình thoát hơi nước;',
+      'Nêu được một số yếu tố chủ yếu ảnh hưởng đến trao đổi nước và các chất dinh dưỡng ở thực vật;',
+      'Tiến hành được thí nghiệm chứng minh thân vận chuyển nước và lá thoát hơi nước;',
+      'Trình bày được con đường trao đổi nước và nhu cầu sử dụng nước ở động vật (lấy ví dụ ở người);',
+      'Dựa vào sơ đồ khái quát (hoặc mô hình, tranh ảnh, học liệu điện tử) mô tả được con đường thu nhận và tiêu hoá thức ăn trong ống tiêu hoá ở động vật (đại diện ở người);',
+      'Mô tả được quá trình vận chuyển các chất ở động vật (thông qua quan sát tranh, ảnh, mô hình, học liệu điện tử), lấy ví dụ cụ thể ở hai vòng tuần hoàn ở người.',
+      'Vận dụng được những hiểu biết về trao đổi chất và chuyển hoá năng lượng ở thực vật vào thực tiễn (ví dụ giải thích việc tưới nước và bón phân hợp lí cho cây).',
+      'Vận dụng được những hiểu biết về trao đổi chất và chuyển hoá năng lượng ở động vật vào thực tiễn (ví dụ về dinh dưỡng và vệ sinh ăn uống, ...).']),
+    Y('K7-VS-5', CU, 'Khái niệm cảm ứng; Cảm ứng ở thực vật; Cảm ứng ở động vật; Tập tính ở động vật: khái niệm, ví dụ minh hoạ; Vai trò cảm ứng đối với sinh vật', [
+      'Phát biểu được khái niệm cảm ứng ở sinh vật. Lấy được ví dụ về các hiện tượng cảm ứng ở sinh vật (ở thực vật và động vật).',
+      'Nêu được vai trò cảm ứng đối với sinh vật.',
+      'Trình bày được cách làm thí nghiệm chứng minh tính cảm ứng ở thực vật (ví dụ hướng sáng, hướng nước, hướng tiếp xúc).',
+      'Phát biểu được khái niệm tập tính ở động vật; lấy được ví dụ minh hoạ.',
+      'Nêu được vai trò của tập tính đối với động vật.',
+      'Thực hành: quan sát, ghi chép và trình bày được kết quả quan sát một số tập tính của động vật.',
+      'Vận dụng được các kiến thức cảm ứng vào giải thích một số hiện tượng trong thực tiễn (ví dụ trong học tập, chăn nuôi, trồng trọt).']),
+    Y('K7-VS-6', ST, 'Khái niệm sinh trưởng và phát triển; Cơ chế sinh trưởng ở thực vật và động vật; Các giai đoạn sinh trưởng và phát triển ở sinh vật; Các nhân tố ảnh hưởng – điều hoà sinh trưởng và các phương pháp điều khiển sinh trưởng, phát triển', [
+      'Phát biểu được khái niệm sinh trưởng và phát triển ở sinh vật. Nêu được mối quan hệ giữa sinh trưởng và phát triển.',
+      'Tiến hành được thí nghiệm chứng minh cây có sự sinh trưởng.',
+      'Chỉ ra được mô phân sinh trên sơ đồ cắt ngang thân cây Hai lá mầm và trình bày được chức năng của mô phân sinh làm cây lớn lên.',
+      'Dựa vào hình vẽ vòng đời của một sinh vật (một ví dụ về thực vật và một ví dụ về động vật), trình bày được các giai đoạn sinh trưởng và phát triển của sinh vật đó.',
+      'Nêu được các nhân tố chủ yếu ảnh hưởng đến sinh trưởng và phát triển của sinh vật (nhân tố nhiệt độ, ánh sáng, nước, dinh dưỡng).',
+      'Trình bày được một số ứng dụng sinh trưởng và phát triển trong thực tiễn (ví dụ điều hoà sinh trưởng và phát triển ở sinh vật bằng sử dụng chất kính thích hoặc điều khiển yếu tố môi trường).',
+      'Vận dụng được những hiểu biết về sinh trưởng và phát triển sinh vật giải thích một số hiện tượng thực tiễn (tiêu diệt muỗi ở giai đoạn ấu trùng, phòng trừ sâu bệnh, chăn nuôi).',
+      'Thực hành quan sát và mô tả được sự sinh trưởng, phát triển ở một số thực vật, động vật.']),
+    Y('K7-VS-7', SS, 'Khái niệm sinh sản ở sinh vật; Sinh sản vô tính; Sinh sản hữu tính; Các yếu tố ảnh hưởng đến sinh sản ở sinh vật; Điều hoà, điều khiển sinh sản ở sinh vật', [
+      'Phát biểu được khái niệm sinh sản ở sinh vật.',
+      'Nêu được khái niệm sinh sản vô tính ở sinh vật.',
+      'Dựa vào hình ảnh hoặc mẫu vật, phân biệt được các hình thức sinh sản sinh dưỡng ở thực vật. Lấy được ví dụ minh hoạ.',
+      'Dựa vào hình ảnh, phân biệt được các hình thức sinh sản vô tính ở động vật. Lấy được ví dụ minh hoạ.',
+      'Nêu được vai trò của sinh sản vô tính trong thực tiễn.',
+      'Trình bày được các ứng dụng của sinh sản vô tính vào thực tiễn (nhân giống vô tính cây, nuôi cấy mô).',
+      'Nêu được khái niệm sinh sản hữu tính ở sinh vật. Phân biệt được sinh sản vô tính và sinh sản hữu tính.',
+      'Dựa vào sơ đồ mô tả được quá trình sinh sản hữu tính ở thực vật:',
+      'Mô tả được các bộ phận của hoa lưỡng tính, phân biệt với hoa đơn tính.',
+      'Mô tả được thụ phấn; thụ tinh và lớn lên của quả.',
+      'Dựa vào sơ đồ (hoặc hình ảnh) mô tả được khái quát quá trình sinh sản hữu tính ở động vật (lấy ví dụ ở động vật đẻ con và đẻ trứng).',
+      'Nêu được vai trò của sinh sản hữu tính và một số ứng dụng trong thực tiễn.',
+      'Nêu được một số yếu tố ảnh hưởng đến sinh sản ở sinh vật và điều hoà, điều khiển sinh sản ở sinh vật.',
+      'Vận dụng được những hiểu biết về sinh sản hữu tính trong thực tiễn đời sống và chăn nuôi (thụ phấn nhân tạo, điều khiển số con, giới tính). Giải thích được vì sao phải bảo vệ một số loài côn trùng thụ phấn cho cây.']),
+    Y('K7-VS-8', TN, 'Cơ thể sinh vật là một thể thống nhất', [
+      'Dựa vào sơ đồ mối quan hệ giữa tế bào với cơ thể và môi trường (tế bào – cơ thể – môi trường và sơ đồ quan hệ giữa các hoạt động sống: trao đổi chất và chuyển hoá năng lượng – sinh trưởng, phát triển – cảm ứng – sinh sản) chứng minh cơ thể sinh vật là một thể thống nhất.'])
+  ];
+  /* Mỗi kỹ năng một mã. b7-pt-stomata (khí khổng, thoát hơi nước) nằm giữa hai ô: gắn K7-VS-3 (khí khổng); ý thoát hơi
+   * nước thuộc K7-VS-4. */
+  var yccdOf = {
+    'b7-ps-equation': 'K7-VS-2', 'b7-ps-leaf': 'K7-VS-2', 'b7-ps-factors': 'K7-VS-2',
+    'b7-resp-process': 'K7-VS-2', 'b7-resp-link': 'K7-VS-2', 'b7-resp-store': 'K7-VS-2',
+    'b7-pt-stomata': 'K7-VS-3', 'b7-ae-gas': 'K7-VS-3',
+    'b7-wn-water': 'K7-VS-4', 'b7-wn-diet': 'K7-VS-4', 'b7-pt-vessels': 'K7-VS-4', 'b7-ae-matter': 'K7-VS-4',
+    'b7-cu-plant': 'K7-VS-5', 'b7-cu-behaviour': 'K7-VS-5',
+    'b7-gr-define': 'K7-VS-6', 'b7-gr-meristem': 'K7-VS-6', 'b7-gr-factors': 'K7-VS-6',
+    'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7',
+    'b7-wb-organs': 'K7-VS-8', 'b7-wb-whole': 'K7-VS-8'
+  };
+  sinh.forEach(function (s) { s.yccd = yccdOf[s.id] || null; });
+
+  M.sinhhoc7 = sinh;
+  M.clusters = M.clusters || {};
+  M.clusters.sinhhoc7 = clusters;
+  M.yccd = M.yccd || {};
+  M.yccd.sinhhoc7 = yccd;
+  M.yccdOf = M.yccdOf || {};
+  M.yccdOf.sinhhoc7 = yccdOf;
+
+  /* Câu Sinh của đề thi thử KHTN 7 (exams/khtn7-t*.js) -> kỹ năng Sinh 7, để kết quả thi có nút "Luyện phần này".
+   * k7-metab (khái niệm trao đổi chất) cố ý để trống: chưa có kỹ năng nào (K7-VS-1). */
+  function T(map) { var o = {}; Object.keys(map).forEach(function (skill) { map[skill].split(' ').forEach(function (q) { o[q] = skill; }); }); return o; }
+  var examTags = {
+    'exam:khtn7-t1': T({ 'b7-ps-equation': 'k7-ps-in k7-ps-eq k7-ps-energy', 'b7-ps-leaf': 'k7-ps-stoma k7-ps-organelle',
+      'b7-ps-factors': 'k7-ps-dark', 'b7-resp-process': 'k7-run-energy' }),
+    'exam:khtn7-t2': T({ 'b7-ps-factors': 'k7-light k7-co2 k7-temp k7-water k7-shade', 'b7-ps-equation': 'k7-starch k7-alcohol k7-iodine k7-oxygen',
+      'b7-resp-process': 'k7-resp-eq k7-mito k7-who k7-energy k7-exercise k7-limewater k7-splint k7-heat', 'b7-resp-link': 'k7-cycle',
+      'b7-resp-store': 'k7-fridge k7-dry-seed k7-co2-store k7-flood' }),
+    'exam:khtn7-t3': T({ 'b7-pt-stomata': 'k7-stoma k7-co2-in k7-stoma-close k7-transpire k7-dry-day k7-bags',
+      'b7-pt-vessels': 'k7-nitrogen k7-root-hair k7-xylem k7-phloem k7-celery', 'b7-ae-gas': 'k7-fish k7-insect k7-worm',
+      'b7-wn-water': 'k7-water-role k7-sweat k7-urine', 'b7-wn-diet': 'k7-energy', 'b7-ae-matter': 'k7-absorb k7-carry k7-water-out k7-colon' }),
+    'exam:khtn7-t4': T({ 'b7-cu-plant': 'k7-response k7-phototropism k7-hydrotropism k7-tendril k7-mimosa k7-no-nerves',
+      'b7-cu-behaviour': 'k7-innate k7-learned k7-light-trap', 'b7-gr-define': 'k7-growth-def k7-development k7-pupa k7-unlike k7-mosquito',
+      'b7-gr-meristem': 'k7-apical k7-lateral k7-intercalary k7-nail', 'b7-gr-factors': 'k7-tilapia k7-dark k7-flood k7-cover' }),
+    'exam:khtn7-t5': T({ 'b7-gr-define': 'k7-bean-table', 'b7-gr-factors': 'k7-fair-test',
+      'b7-rp-asexual': 'k7-asexual k7-kalanchoe k7-hydra k7-starfish k7-drone k7-cassava k7-keep-variety',
+      'b7-rp-flower': 'k7-flower-3 k7-ovule k7-fruit k7-pollination k7-bisexual k7-hand-pollinate k7-spray',
+      'b7-rp-control': 'k7-internal k7-sexual-adv k7-dragonfruit k7-carp', 'b7-wb-organs': 'k7-run', 'b7-wb-whole': 'k7-drought' })
+  };
+  M.tags = M.tags || {};
+  Object.keys(examTags).forEach(function (exam) {
+    var into = M.tags[exam] = M.tags[exam] || {};
+    Object.keys(examTags[exam]).forEach(function (q) { if (into[q]) throw new Error('skill-map-sinh7: ' + exam + '/' + q + ' already tagged ' + into[q]); into[q] = examTags[exam][q]; });
+  });
+})(typeof window !== 'undefined' ? window : globalThis);

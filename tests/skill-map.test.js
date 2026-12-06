@@ -5,11 +5,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { load, ROOT } = require('./helpers');
+const { load, ROOT, pathScripts } = require('./helpers');
 
 function setup() {
   const env = load({ lessons: true, exams: true, now: '2027-01-10T09:00:00' });
-  ['drills/toan7-skills.js', 'js/drills.js', 'js/skill-map.js', 'js/gen.js', 'js/gen-toan3.js', 'js/today.js'].forEach(env.run);
+  ['drills/toan7-skills.js', 'js/drills.js', ...pathScripts()].forEach(env.run);
   return env;
 }
 
@@ -53,7 +53,7 @@ test('docs/LO-TRINH-TOAN.md is generated from the current data (node tools/skill
 test('all chemistry and physics lesson questions have one skill and a separate review question', () => {
   const { KL } = setup();
   const T = KL.today;
-  for (const [course, prefix] of [['hoahoc7', 'c7-'], ['vatly7', 'p7-']]) {
+  for (const [course, prefix] of [['hoahoc7', 'c7-'], ['vatly7', 'p7-'], ['sinhhoc7', 'b7-']]) {
     const skills = T.SKILLS.filter((s) => s.course === course);
     const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith(prefix));
     assert.ok(T.placementPlan(course).length);
@@ -72,7 +72,7 @@ test('science placement, practice and review stay separated from each other and 
   const { KL } = setup();
   const T = KL.today, p = { grade: 7, lessons: {}, mistakes: [], cards: {} };
   const date = '2027-01-10T09:00:00', later = '2027-01-14T09:00:00';
-  const courses = ['hoahoc7', 'vatly7'];
+  const courses = ['hoahoc7', 'vatly7', 'sinhhoc7'];
   for (const course of courses) {
     const q = T.placementPlan(course)[0];
     T.saveWhere(p, course, [{ skill: q.skill, cluster: q.cluster, q: q.q, ok: false }], date);
@@ -89,6 +89,7 @@ test('science placement, practice and review stay separated from each other and 
   assert.equal(T.placement(p), null);
   assert.equal(T.report(p, later).lastReview, null);
   assert.equal(T.placement(p, 'hoahoc7').course, 'hoahoc7');
+  assert.equal(T.placement(p, 'sinhhoc7').course, 'sinhhoc7');
   assert.equal(T.placement(p, 'vatly7').course, 'vatly7');
 });
 
@@ -104,6 +105,7 @@ test('monthly KHTN 7 wrong answers route to the magnetism skill without assignin
   const result = { wrong: [{ key: 'k7-break' }, { key: 'k7-metab' }] };
   T.noteExam(p, exam, result);
   assert.equal(T.examSkills(exam, result).skills[0].skill, 'p7-magnet-poles');
-  assert.deepEqual(Object.keys(T.evidence(p)).map((sid) => T.skill(sid).course).filter((c) => c !== 'vatly7'), []);
+  // biology questions of the same exam go to Sinh 7 skills (js/skill-map-sinh7.js), never to a physics skill
+  Object.keys(T.evidence(p)).forEach((sid) => { const s = T.skill(sid); assert.ok(s.course === 'vatly7' ? s.lesson.startsWith('p7-') : s.course === 'sinhhoc7' && s.lesson.startsWith('b7-'), sid); });
   assert.ok(T.examSkills(exam, result).untagged.some((x) => x.key === 'k7-metab'));
 });
