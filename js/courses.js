@@ -57,7 +57,7 @@
         { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-km', 'm3-clock', 'm3-money'] },
         { title: { vi: 'Nhân, chia trong phạm vi 100 000', en: 'Multiplying and dividing within 100 000' }, ids: ['m3-muldiv-100000'] },
         { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area', 'm3-symmetry'] },
-        { title: { vi: 'Thống kê', en: 'Data' }, ids: ['m3-data-tables'] }
+        { title: { vi: 'Thống kê và xác suất', en: 'Data and chance' }, ids: ['m3-data-tables', 'm3-chance'] }
       ] },
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 4', en: 'Grade 4 maths' },
