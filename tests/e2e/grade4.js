@@ -68,20 +68,25 @@ async function check(cond, msg) { if (!cond) throw new Error(msg); }
     await browser.close();
     console.log(pid + ': ' + lessons.join(', ') + ' done');
   }
-  {   // a grade without lessons yet: marked "coming soon" in the form, and home says lessons are on the way (not "you finished everything")
+  {   // grades without lessons yet (read from the manifest at run time, so new grades do not break this check):
+      // marked "coming soon" in the form, and home says lessons are on the way (not "you finished everything").
+      // Grades that have lessons carry no "coming soon" tag.
     const { browser, page, errors } = await L.open();
+    const empty = await page.evaluate(() => KL.GRADES.filter((g) => !KL.graph.forGrade(g).some((id) => KL.lessons[id])));
     await page.click('[data-act="new-learner"]');
-    const label = await page.$eval('#learner-grade option[value="5"]', (o) => o.textContent);
-    await check(/\(sắp có\)/.test(label) && !/sắp có/.test(await page.$eval('#learner-grade option[value="4"]', (o) => o.textContent)), 'grade labels: ' + label);
-    await page.fill('#learner-name', 'Be Thu Lop 5');
-    await page.selectOption('#learner-grade', '5');
-    await page.click('[data-view="profile-create"] button[type="submit"]');
-    await page.waitForSelector('.home');
-    const text = await page.textContent('.home');
-    await check(/đang được soạn bài/.test(text) && !/học hết các bài/.test(text), 'grade 5 home message');
+    const labels = await page.$$eval('#learner-grade option', (os) => os.filter((o) => o.value).map((o) => ({ g: +o.value, soon: /\(sắp có\)/.test(o.textContent), text: o.textContent })));
+    for (const l of labels) await check(l.soon === empty.includes(l.g), 'grade label "' + l.text + '" (grades without lessons: ' + empty.join(',') + ')');
+    if (empty.length) {
+      await page.fill('#learner-name', 'Be Thu Lop ' + empty[0]);
+      await page.selectOption('#learner-grade', String(empty[0]));
+      await page.click('[data-view="profile-create"] button[type="submit"]');
+      await page.waitForSelector('.home');
+      const text = await page.textContent('.home');
+      await check(/đang được soạn bài/.test(text) && !/học hết các bài/.test(text), 'grade ' + empty[0] + ' home message');
+    }
     await check(!errors.length, 'errors: ' + errors.join(' | '));
     await browser.close();
-    console.log('grade 5: coming soon');
+    console.log('grade labels: ' + (empty.length ? 'coming soon for grade ' + empty.join(', ') : 'every grade has lessons'));
   }
   console.log('grade4 e2e OK');
 })().catch((e) => { console.error(e); process.exit(1); });

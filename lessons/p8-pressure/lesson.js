@@ -108,12 +108,14 @@
   /* Chain A1: a brick lying on a table presses down with 20 N, at right angles to the table top */
   var picPressDown = pic(
     T(200, 30, 'Viên gạch nằm trên mặt bàn', 'A brick lying on a table', { size: 18, weight: 800, fill: INK }) +
-    rect(40, 140, 320, 16, WOOD, '#78350f', 3) + rect(62, 156, 14, 72, WOOD, '#78350f', 2) + rect(324, 156, 14, 72, WOOD, '#78350f', 2) +
-    bricks(109, 140, FACE.big, 5, 1) +
-    arr(159, 80, 159, 140, RED, 6) +
-    '<path d="M173,140 L173,127 L159,127" fill="none" stroke="#fff" stroke-width="2.5"/>' +
-    T(244, 88, 'áp lực', 'pressing force', { size: 18, weight: 800, fill: RED, anchor: 'start' }) +
-    T(244, 133, 'F = 20 N', 'F = 20 N', { size: 18, weight: 800, fill: RED, anchor: 'start' }), 240);
+    rect(40, 140, 320, 16, WOOD, '#78350f', 3) + rect(46, 156, 14, 72, WOOD, '#78350f', 2) + rect(340, 156, 14, 72, WOOD, '#78350f', 2) +
+    bricks(120, 140, FACE.big, 7, 1, '2 kg') +
+    arr(190, 141, 190, 222, RED, 6) +
+    '<circle cx="190" cy="140" r="7" fill="' + RED + '" stroke="#fff" stroke-width="3" data-role="point"/>' +
+    T(126, 194, 'điểm đặt', 'point of action', { size: 18, weight: 800, fill: RED }) + arr(150, 176, 184, 149, RED, 3) +
+    '<path d="M203,140 L203,153 L190,153" fill="none" stroke="#fff" stroke-width="2.5"/>' +
+    T(204, 184, 'áp lực', 'pressing force', { size: 18, weight: 800, fill: RED, anchor: 'start' }) +
+    T(204, 226, 'F = 20 N', 'F = 20 N', { size: 18, weight: 800, fill: RED, anchor: 'start' }), 240);
 
   /* Chain A2: a thumb pushes a drawing pin into a wall: the force is horizontal, at right angles to the wall */
   var picThumb = pic(
@@ -121,9 +123,10 @@
     rect(300, 64, 44, 160, '#e2e8f0', '#94a3b8', 0) + line(300, 104, 344, 104, '#cbd5e1', 2) + line(300, 144, 344, 144, '#cbd5e1', 2) + line(300, 184, 344, 184, '#cbd5e1', 2) +
     rect(70, 86, 150, 48, SKIN, '#c2410c', 24) + rect(186, 92, 26, 34, '#fde7d6', '#c2410c', 9) +
     rect(220, 80, 12, 60, BLUE, NAVY, 4) + line(232, 110, 300, 110, MUTED, 4) + poly([[300, 106], [316, 110], [300, 114]], MUTED) +
-    arr(160, 178, 297, 178, RED, 6) +
-    '<path d="M300,165 L287,165 L287,178" fill="none" stroke="' + INK + '" stroke-width="2.5"/>' +
-    T(180, 214, 'áp lực lên tường', 'pressing force on the wall', { size: 17, weight: 800, fill: RED }), 244);
+    arr(301, 178, 392, 178, RED, 6) +
+    '<circle cx="300" cy="178" r="7" fill="' + RED + '" stroke="#fff" stroke-width="3" data-role="point"/>' +
+    '<path d="M300,165 L313,165 L313,178" fill="none" stroke="' + INK + '" stroke-width="2.5"/>' +
+    T(170, 184, 'áp lực lên tường', 'pressing force on the wall', { size: 18, weight: 800, fill: RED }), 244);
 
   /* Chain A3: pulling a box along the floor: the pull is parallel to the floor, only the downward press is a pressing force */
   var picPull = pic(
@@ -132,8 +135,9 @@
     rect(80, 100, 110, 70, '#fdba74', '#9a3412', 6) + line(80, 135, 190, 135, '#9a3412', 2) +
     arr(190, 135, 330, 135, GREEN, 6) +
     T(281, 92, 'lực kéo song song sàn', 'pull parallel to floor', { size: 18, weight: 800, fill: GREEN }) +
-    arr(135, 126, 135, 170, RED, 6) +
-    T(135, 217, 'áp lực lên sàn', 'pressing force on the floor', { size: 18, weight: 800, fill: RED, anchor: 'start' }), 256);
+    arr(135, 171, 135, 236, RED, 6) +
+    '<circle cx="135" cy="170" r="7" fill="' + RED + '" stroke="#fff" stroke-width="3" data-role="point"/>' +
+    T(152, 218, 'áp lực lên sàn', 'pressing force on the floor', { size: 18, weight: 800, fill: RED, anchor: 'start' }), 256);
 
   /* Chain B1: the brick sunk into sand three ways, same F = 20 N; depths 10, 20, 40 px (1000, 2000, 4000 Pa) */
   var picSink3 = pic(
@@ -251,7 +255,8 @@
     var s = '<svg viewBox="0 0 400 660" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="660" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,112 L100,130"/><path d="M200,112 L300,130"/><path d="M200,112 L200,502"/></g>';
     /* 1: pressing force at right angles (brick on a table, 4 px per cm) */
-    s += cell(8, 130, 184, 170, rect(26, 200, 148, 10, WOOD, '#78350f', 2) + bricks(50, 200, FACE.big, 4, 1) + arr(90, 160, 90, 200, RED, 5),
+    s += cell(8, 130, 184, 170, rect(26, 200, 148, 10, WOOD, '#78350f', 2) + bricks(50, 200, FACE.big, 4, 1) + arr(90, 202, 90, 244, RED, 5) +
+        '<circle cx="90" cy="200" r="5" fill="' + RED + '" stroke="#fff" stroke-width="2" data-role="point"/>',
       'Lực ép vuông góc', 'Force at right angles', RED);
     /* 2: small S, deeper dent (3 px per cm; depths 6 and 24 px for 1000 and 4000 Pa) */
     s += cell(208, 130, 184, 170, tray(222, 362, 196, 244, 8) + sunk(238, 196, FACE.big, 3, 1, pa(20, 200)) + sunk(322, 196, FACE.small, 3, 1, pa(20, 50)),
@@ -330,6 +335,7 @@
         widget: 'p8-pressure/sand',
         tasks: [
           { id: 'faces', auto: true, text: q('Thử đủ ba mặt với 1 viên gạch. Mặt nào làm gạch lún sâu nhất?', 'Try all three faces with 1 brick. Which face makes it sink deepest?') },
+          { id: 'explain', auto: true, text: q('Đoán trước mặt nào lún sâu nhất, xoay gạch kiểm tra, rồi chọn lời giải thích đúng.', 'Guess which face sinks deepest, turn the brick to check, then pick the right reason.') },
           { id: 'stack', auto: true, text: q('Chồng thêm gạch nhưng giữ nguyên mặt đặt. Lực ép và vết lún thay đổi thế nào?', 'Stack more bricks but keep the same face down. How do the force and the dent change?') },
           { id: 'same-p', auto: true, text: q('Tìm hai cách đặt khác nhau mà gạch lún sâu bằng nhau. Vì sao lại bằng nhau?', 'Find two different setups that sink just as deep. Why are they equal?') },
           { id: 'deepest', auto: true, text: q('Tìm cách làm gạch lún sâu nhất trong khay.', 'Find the setup that sinks deepest in the tray.') }
@@ -343,10 +349,10 @@
             'In step 2 the same brick made deep dents and shallow ones. First let us see which force makes it sink, then find the number that tells how deep.') },
           { type: 'chain', title: q('Áp lực là gì?', 'What is a pressing force?'), items: [
             { svg: picPressDown,
-              alt: q('Viên gạch 2 kg nằm trên mặt bàn. Mũi tên đỏ chỉ thẳng xuống, vuông góc với mặt bàn: áp lực F = 20 N.', 'A 2 kg brick lies on a table. A red arrow points straight down, at right angles to the table top: pressing force F = 20 N.'),
+              alt: q('Viên gạch 2 kg nằm trên mặt bàn. Mũi tên đỏ chỉ thẳng xuống, vuông góc với mặt bàn: áp lực F = 20 N. Chấm đỏ trên mặt bàn là điểm đặt của lực.', 'A 2 kg brick lies on a table. A red arrow points straight down, at right angles to the table top: pressing force F = 20 N. A red dot on the table top marks where the force acts.'),
               text: q('Viên gạch ép lên mặt bàn một lực 20 N vuông góc với mặt bàn. Lực ép như thế gọi là **áp lực**.', 'The brick presses on the table with 20 N, at right angles to the table top. Such a force is called a **pressing force**.') },
             { svg: picThumb,
-              alt: q('Ngón tay ấn đinh ghim vào bức tường đứng. Mũi tên đỏ nằm ngang, vuông góc với mặt tường.', 'A thumb pushes a drawing pin into an upright wall. A red arrow points sideways, at right angles to the wall.'),
+              alt: q('Ngón tay ấn đinh ghim vào bức tường đứng. Mũi tên đỏ áp lực có gốc ở mặt tường, nằm ngang, vuông góc với mặt tường.', 'A thumb pushes a drawing pin into an upright wall. The red pressing-force arrow starts on the wall surface and points sideways, at right angles to the wall.'),
               text: q('Áp lực không phải lúc nào cũng hướng xuống. Ngón tay ấn đinh ghim thì lực ép vuông góc với mặt tường.', 'A pressing force does not always point down. When a thumb pushes a pin, the force is at right angles to the wall.') },
             { svg: picPull,
               alt: q('Kéo thùng hàng bằng dây. Mũi tên xanh lá nằm ngang là lực kéo, song song với sàn. Mũi tên đỏ chỉ xuống là áp lực lên sàn.', 'Pulling a box with a rope. A green arrow along the floor is the pull, parallel to the floor. A red arrow pointing down is the pressing force on the floor.'),
