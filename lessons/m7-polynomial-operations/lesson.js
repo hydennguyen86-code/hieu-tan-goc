@@ -274,7 +274,7 @@
 
   KL.registerLesson({
     id: 'm7-polynomial-operations',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Trừ một đa thức là đổi dấu MỌI hạng tử của nó, không chỉ hạng tử đầu. Con dùng cột thẳng bậc, lưới ô nhân và phép thay số để tự kiểm tra.',
       'Subtracting a polynomial flips ALL of its terms, not just the first. Line terms up by degree, use a product grid, then check by putting a number in for x.'),
@@ -331,7 +331,12 @@
           { id: 'drop', auto: true, text: q('Tìm hai đa thức bậc 2 mà tổng chỉ còn bậc 1.', 'Find two degree-2 polynomials whose sum has degree 1.') },
           { id: 'cells', auto: true, text: q('Ở bảng Nhân, mở hết 4 ô của (x + 2) · (x − 3).', 'In the Multiply panel, open all 4 cells of (x + 2) · (x − 3).') },
           { id: 'match', auto: true, text: q('Ở bảng Thay số, thử ít nhất hai giá trị x với kết quả đúng.', 'In the check panel, try at least two values of x on the correct result.') }
-        ]
+        ],
+        phet: {
+          sim: 'area-model-algebra', locale: 'vi',
+          title: { vi: 'Đại số với mô hình diện tích', en: 'Area Model Algebra' },
+          task: { vi: 'Màn **Biến số**: ghi hai cạnh là x + 2 và x + 3. Đoán tích trước, rồi bật **Tích từng phần** và **Diện tích tổng cộng**. Kết quả có giống con đoán không?', en: 'On the **Variables** screen, set the sides to x + 2 and x + 3. Predict the product, then turn on the partial products and the total area. Did you predict it right?' }
+        }
       },
 
       why: {

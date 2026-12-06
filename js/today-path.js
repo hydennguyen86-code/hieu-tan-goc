@@ -297,7 +297,7 @@
   V.subject = function (main, params) {
     showSubject.apply(V, arguments);
     var p = KL.store.active(), course = params && params.id;
-    if (course !== 'hoahoc7' && course !== 'vatly7' || T.coursesOf(p).indexOf(course) < 0) return;
+    if (!T.isScience(course) || T.coursesOf(p).indexOf(course) < 0) return;
     var page = main.querySelector('[data-view="subject"]');
     if (!page) return;
     page.insertBefore(V.todayCard(p, course), page.children[1] || null);

@@ -43,4 +43,14 @@ function load(opts) {
   return { KL, ctx, warnings, run, ROOT };
 }
 
-module.exports = { load, memoryStorage, ROOT };
+/** The learning-path scripts in the order index.html loads them: js/skill-map.js … js/today.js (skill data, yêu cầu cần đạt,
+ *  generated-question templates). Read from index.html so tests and tools never miss a newly added file. */
+function pathScripts() {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const all = [...html.matchAll(/<script src="(js\/[^"]+)"/g)].map((m) => m[1]);
+  const a = all.indexOf('js/skill-map.js'), b = all.indexOf('js/today.js');
+  if (a < 0 || b < a) throw new Error('index.html: js/skill-map.js … js/today.js not found in order');
+  return all.slice(a, b + 1);
+}
+
+module.exports = { load, memoryStorage, ROOT, pathScripts };
