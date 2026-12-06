@@ -142,6 +142,7 @@
         missing[0].inputs[0].input.focus();
         return;
       }
+      var missedSkills = {};
       var scores = parts.map(function () { return { right: 0, total: 0 }; });
       active.forEach(function (row) {
         var selected = row.inputs.find(function (entry) { return entry.input.checked; });
@@ -149,6 +150,13 @@
         score.total++;
         if (selected.choice.correct) score.right++;
         showFeedback(row, selected);
+        if (exam !== KL.semesterExams.science7 || !KL.today || !row.item.lesson) return;
+        var skill = KL.today.skillOf(row.item.lesson, row.item.question.id);
+        if (skill.fallback || (skill.course !== 'hoahoc7' && skill.course !== 'vatly7')) return;
+        KL.today.addEvidence(KL.store.active(), skill.id, { r: selected.choice.correct ? 'solo' : 'miss',
+          q: row.item.question.id, lesson: row.item.lesson, src: 'exam' });
+        if (!selected.choice.correct) missedSkills[skill.id] = skill;
+
       });
       solutions.forEach(function (box) { box.hidden = false; });
       toggles.forEach(function (t) { t.input.disabled = true; });
@@ -160,6 +168,16 @@
       result.appendChild(h('ul', null, scores.map(function (part, i) {
         return part.total ? h('li', null, [bi(parts[i].title, 'span'), ' · ' + part.right + '/' + part.total]) : null;
       })));
+      if (exam === KL.semesterExams.science7 && KL.today) {
+        KL.store.save();
+        var missed = Object.keys(missedSkills);
+        if (missed.length) result.appendChild(h('section.card', { 'data-role': 'semester-missed-skills' }, [
+          text('Luyện phần con vừa sai', 'Practise the skills you missed', 'h3'),
+          h('ul', null, missed.map(function (id) {
+            return h('li', null, h('a.btn', { href: '#/today/skill/' + id }, bi(missedSkills[id].name)));
+          }))
+        ]));
+      }
       if (solutions.length) result.appendChild(text('Lời giải bài tự luận đã hiện ở phía trên. Con so với bài làm trên giấy rồi tự chấm nhé.', 'Written solutions are shown above. Compare with your paper.', 'p'));
       result.appendChild(h('button.btn', { type: 'button', onclick: function () { ui.clear(main); KL.views.semesterReview(main, examId); root.scrollTo(0, 0); } },
         text('Làm lại đề', 'Try the test again', 'span')));

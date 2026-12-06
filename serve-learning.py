@@ -443,11 +443,18 @@ def provider_settings(path):
     return config
 
 
+class LearningServer(ThreadingHTTPServer):
+    # A page load asks for a few hundred lesson files at once. The default listen backlog (5) drops or resets
+    # connections under that burst on Linux; a larger queue lets them wait their turn.
+    request_queue_size = 128
+    daemon_threads = True
+
+
 def create_server(port=8875, *, root=APP_ROOT, origin=None, gold_config=DEFAULT_GOLD_CONFIG, model=None, providers=None, family_files=None):
     relay = None
     if gold_config and gold_config.is_file() and not family_files:
         relay = HostedRelay(gold_config)
-    server = ThreadingHTTPServer(("127.0.0.1", port), LearningHandler)
+    server = LearningServer(("127.0.0.1", port), LearningHandler)
     server.app_root = root.resolve()
     server.public_origin = origin
     server.relay = relay

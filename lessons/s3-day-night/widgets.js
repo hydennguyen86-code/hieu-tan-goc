@@ -69,7 +69,7 @@
 
   function spinEarth(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var W = 640, H = 430, CX = 400, CY = 160, R = 95;
+    var W = 640, H = 470, CX = 400, CY = 160, R = 95;
     var theta = 0, total = 0, spinning = false, seen = {}, lastKey = null;
     var done = { sunrise: false, midnight: false };
     var reduce = S.reducedMotion();
@@ -93,7 +93,7 @@
     }
     var sun = el('g'); sun.innerHTML = rays + '<circle cx="82" cy="' + CY + '" r="44" fill="#fbbf24" stroke="#f59e0b" stroke-width="5"/>';
     svg.appendChild(sun);
-    svg.appendChild(S.biText(82, CY + 98, { vi: 'Mặt Trời', en: 'Sun' }, { size: 17, weight: 800, fill: '#92400e' }));
+    svg.appendChild(S.biText(82, CY + 104, { vi: 'Mặt Trời', en: 'Sun' }, { size: 30, weight: 800, fill: '#92400e' }));
     [-60, -30, 0, 30, 60].forEach(function (dy) {
       svg.appendChild(el('line', { x1: 160, y1: CY + dy, x2: 262, y2: CY + dy, stroke: '#f59e0b', 'stroke-width': 4, 'stroke-dasharray': '10 8', 'stroke-linecap': 'round', 'marker-end': arrowSun }));
     });
@@ -127,15 +127,13 @@
     svg.appendChild(markers);
 
     var pole = el('g'); pole.setAttribute('style', 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round');
-    pole.appendChild(el('rect', { x: CX - 48, y: CY + 8, width: 96, height: 36, rx: 8, fill: '#ffffff', opacity: 0.88 }));
-    pole.appendChild(S.biText(CX, CY + 22, { vi: 'cực Bắc', en: 'North Pole' }, { size: 13, weight: 800, fill: '#1e293b' }));
+    pole.appendChild(el('rect', { x: CX - 80, y: CY + 10, width: 160, height: 76, rx: 10, fill: '#ffffff', opacity: 0.9 }));
+    pole.appendChild(S.biText(CX, CY + 40, { vi: 'cực Bắc', en: 'North Pole' }, { size: 30, weight: 800, fill: '#1e293b' }));
     svg.appendChild(el('circle', { cx: CX, cy: CY, r: 5, fill: '#1e293b' }));
     svg.appendChild(pole);
 
-    // rotation arrow (counter-clockwise seen from above) and captions
-    svg.appendChild(S.biText(W - 12, 30, { vi: 'Quay từ tây sang đông', en: 'Turns west to east' }, { size: 16, weight: 800, anchor: 'end', fill: '#15803d' }));
-    svg.appendChild(S.biText(14, 26, { vi: 'Nhìn từ phía trên cực Bắc xuống', en: 'Seen from above the North Pole' }, { size: 15, weight: 700, anchor: 'start', fill: '#334155' }));
-    svg.appendChild(S.biText(W - 12, 296, { vi: 'Hình không đúng tỉ lệ', en: 'Not to scale' }, { size: 13, anchor: 'end', fill: '#64748b' }));
+    // the long captions (view from above the North Pole, turning west to east, not to scale) are HTML above the picture:
+    // inside a 640-wide drawing they would be too small to read on a phone
 
     var hit = el('circle', { cx: CX, cy: CY, r: R, fill: 'transparent', 'data-role': 'earth', style: 'cursor:grab' });
     svg.appendChild(hit);
@@ -143,18 +141,18 @@
     // sky panels
     function panel(x, color, title) {
       var g = el('g', { transform: 'translate(' + x + ' 316)' });
-      var skyR = el('rect', { x: 0, y: 0, width: 290, height: 106, rx: 12, fill: '#7dd3fc', stroke: color, 'stroke-width': 4 });
+      var skyR = el('rect', { x: 0, y: 0, width: 290, height: 148, rx: 12, fill: '#7dd3fc', stroke: color, 'stroke-width': 4 });
       var stars = el('g');
-      [[34, 20], [80, 40], [124, 16], [170, 36], [222, 18], [246, 46], [60, 58], [196, 60]].forEach(function (s) { stars.appendChild(el('circle', { cx: s[0], cy: s[1], r: 2.4, fill: '#fff' })); });
+      [[150, 22], [80, 60], [124, 30], [170, 50], [222, 22], [246, 62], [60, 80], [196, 78]].forEach(function (s) { stars.appendChild(el('circle', { cx: s[0], cy: s[1], r: 2.4, fill: '#fff' })); });
       var sunD = el('circle', { r: 12, fill: '#fde047', stroke: '#f59e0b', 'stroke-width': 3 });
-      var ground = el('rect', { x: 2, y: 74, width: 286, height: 30, rx: 8, fill: '#4d7c0f' });
-      var kid = el('g', { transform: 'translate(145 74)' });
+      var ground = el('rect', { x: 2, y: 96, width: 286, height: 50, rx: 8, fill: '#4d7c0f' });
+      var kid = el('g', { transform: 'translate(145 96)' });
       kid.innerHTML = '<line x1="0" y1="0" x2="0" y2="-16" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-23" r="7" fill="#fcd34d" stroke="#1e293b" stroke-width="2.5"/>' +
         '<line x1="0" y1="-12" x2="-8" y2="-5" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="-12" x2="8" y2="-5" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>';
-      var east = S.biText(258, 88, { vi: 'Đông', en: 'East' }, { size: 13, weight: 800, fill: '#ecfccb', gap: 11 });
-      var west = S.biText(32, 88, { vi: 'Tây', en: 'West' }, { size: 13, weight: 800, fill: '#ecfccb', gap: 11 });
+      var east = S.biText(244, 122, { vi: 'Đông', en: 'East' }, { size: 30, weight: 800, fill: '#ecfccb', gap: 20 });
+      var west = S.biText(44, 122, { vi: 'Tây', en: 'West' }, { size: 30, weight: 800, fill: '#ecfccb', gap: 20 });
       var head = el('g'); head.setAttribute('style', 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round');
-      head.appendChild(S.biText(10, 20, title, { size: 15, weight: 800, anchor: 'start', fill: color }));
+      head.appendChild(S.biText(12, 34, title, { size: 30, weight: 800, anchor: 'start', fill: color }));
       var time = el('g'); time.setAttribute('style', 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round');
       [skyR, stars, sunD, ground, kid, east, west, head, time].forEach(function (n) { g.appendChild(n); });
       svg.appendChild(g);
@@ -175,10 +173,9 @@
       pn.sky.setAttribute('fill', color);
       pn.stars.setAttribute('opacity', (1 - b).toFixed(2));
       var s = model.sunInSky(hour);
-      if (s) { pn.sun.setAttribute('visibility', 'visible'); pn.sun.setAttribute('cx', (244 - s.t * 218).toFixed(1)); pn.sun.setAttribute('cy', (74 - 8 - s.height * 46).toFixed(1)); }
+      if (s) { pn.sun.setAttribute('visibility', 'visible'); pn.sun.setAttribute('cx', (264 - s.t * 238).toFixed(1)); pn.sun.setAttribute('cy', (96 - 14 - s.height * 40).toFixed(1)); }
       else pn.sun.setAttribute('visibility', 'hidden');
-      S.clear(pn.time);
-      pn.time.appendChild(S.biText(280, 20, { vi: model.clock(hour) + ' ' + PHASES[ph].vi, en: model.clock(hour) + ' ' + PHASES[ph].en }, { size: 15, weight: 800, anchor: 'end', fill: '#1e293b' }));
+      S.clear(pn.time);   // the time and part of the day are read out under the picture (data-role="readout")
     }
 
     // controls
@@ -195,8 +192,9 @@
     var both = h('div.dn-both', { 'data-role': 'both' });
     function chip(color, text) { return h('span.dn-chip', null, [h('span.dn-dot', { style: 'background:' + color }), bi(text)]); }
     var legend = h('div.dn-legend', null, [chip(ME, { vi: 'Con (Việt Nam)', en: 'You (Viet Nam)' }), chip(FR, { vi: 'Bạn ở phía đối diện', en: 'A friend on the opposite side' })]);
-    var note = bi({ vi: 'Đây là mô hình. Hai bạn đứng trên đường vòng giữa Trái Đất cho dễ nhìn. Giờ trong hình chỉ để minh hoạ. Mặt Trời thật to và xa hơn nhiều so với hình vẽ.', en: 'This is a model. The two children stand on the middle line of the Earth to keep things easy to see. The hours in the picture are only for illustration. The real Sun is much bigger and much further away than in the drawing.' }, 'p', 'muted');
-    [svg, legend,
+    var note = bi({ vi: 'Đây là mô hình. Hai bạn đứng trên đường vòng giữa Trái Đất cho dễ nhìn. Giờ ghi dưới hình chỉ để minh hoạ. Mặt Trời thật to và xa hơn nhiều so với hình vẽ.', en: 'This is a model. The two children stand on the middle line of the Earth to keep things easy to see. The hours under the picture are only for illustration. The real Sun is much bigger and much further away than in the drawing.' }, 'p', 'muted');
+    var caption = bi({ vi: 'Nhìn từ phía trên cực Bắc xuống. Trái Đất quay từ tây sang đông. Hình không đúng tỉ lệ.', en: 'Seen from above the North Pole. The Earth turns from west to east. Not to scale.' }, 'p', 'wk-label');
+    [caption, svg, legend,
       h('div.wk-group', null, [bi({ vi: 'Quay Trái Đất bằng thanh trượt, quả cầu hoặc nút bấm', en: 'Turn the Earth: drag the slider, drag the globe, or press a button' }, 'span', 'wk-label'),
         h('div.dn-row', null, [slider, spinBtn])]),
       h('div.wk-group', null, [bi({ vi: 'Nhảy tới lúc (giờ ở chỗ con)', en: 'Jump to (time where you are)' }, 'span', 'wk-label'), jumpBox]),

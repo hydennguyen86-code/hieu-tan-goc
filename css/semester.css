@@ -2,7 +2,10 @@
 .semester h1 { margin-top: .65rem; }
 .semester-part { margin-block: 1rem; }
 .semester-question { min-inline-size: 0; margin: .8rem 0; }
-.semester-question legend { padding-inline: .3rem; max-width: 100%; font-weight: 750; }
+/* A <legend> is drawn on the fieldset's top border by default; on our rounded cards that leaves the question hanging
+   over the edge. Floating it turns it into an ordinary first line inside the card (still the fieldset's accessible name). */
+.semester-question > legend { float: left; width: 100%; padding: 0; margin: 0 0 .6rem; font-weight: 750; line-height: 1.35; }
+.semester-question > legend + * { clear: both; }
 .semester-option { display: flex; gap: .65rem; align-items: center; min-height: 44px; padding: .45rem .55rem; }
 .semester-option input { flex: none; accent-color: var(--accent); }
 .semester-feedback { margin-top: .5rem; padding: .65rem; background: #eff6ff; border-radius: .55rem; color: #172554; }

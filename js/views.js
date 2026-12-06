@@ -110,6 +110,7 @@
     ids.forEach(function (id) { (bySubject[KL.nodes[id].subject] = bySubject[KL.nodes[id].subject] || []).push(id); });
     main.appendChild(h('div.home', null, [
       h('div.home-hello', null, [avatar(p, 34), bi(t('hello', { name: p.name }), 'h1')]),
+      KL.buddy ? KL.buddy.card(p) : null,
       h('div.home-top', null, [reviewCard, learnCard]),
       KL.views.skillsCard ? KL.views.skillsCard(p) : null,
       h('div.section-head', null, [bi(t('lessonsBySubject'), 'h2'), h('a.btn.btn-ghost', { href: '#/map' }, [ui.icon('map', 18), bi(t('openMap'))])]),

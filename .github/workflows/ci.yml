@@ -1,0 +1,53 @@
+# Kiểm thử trên mỗi PR (docs/TRIEN-KHAI.md): unit test, Python, luồng trình duyệt trọng yếu.
+# Không có bí mật, không triển khai: chỉ chạy test trên dữ liệu giả.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [qoder-noi-dung]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: npm test
+        run: npm test
+      - name: Python
+        run: |
+          python3 -B tests/family_test.py
+          python3 -B tests/serve_learning_test.py
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Playwright (Chromium)
+        run: |
+          npm install --no-save --no-package-lock playwright-core@1.65.1
+          npx playwright-core install --with-deps chromium
+      - name: Luồng trọng yếu
+        env:
+          PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright-core
+          SHOTS: ${{ runner.temp }}/shots
+        run: node tests/e2e/critical.js
+      - name: Ảnh chụp màn hình
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
