@@ -225,4 +225,15 @@ async function runLesson(page, id, opts) {
   return lesson;
 }
 
-module.exports = { wrongNumber, enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };
+/** Forward one request of the fake https site to the local test server (family, resilience, device tests).
+ *  Under the burst of a few hundred script loads at once, a CI runner sometimes resets a connection to the Python
+ *  server (ECONNRESET) before it answers. GET and PUT are safe to send again, so they are retried a few times;
+ *  other methods are sent once. */
+async function forward(url, init, tries = 4) {
+  const again = ['GET', 'HEAD', 'PUT'].includes(String((init && init.method) || 'GET').toUpperCase());
+  for (let i = 1; ; i++) {
+    try { return await fetch(url, init); }
+    catch (e) { if (!again || i >= tries) throw e; await new Promise((r) => setTimeout(r, 150 * i)); }
+  }
+}
+module.exports = { forward, wrongNumber, enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };

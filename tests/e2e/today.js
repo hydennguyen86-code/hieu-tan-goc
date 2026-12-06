@@ -1,13 +1,13 @@
 /* "Hôm nay học gì?" (js/today.js) in the real app over file://, offline, on a phone (390×844) and on a desktop.
  * FAKE learners only (created through the form). Steps:
- *  1. New grade-7 learner: the card says "start" and its button opens the first Toán 7 lesson.
+ *  1. New grade-7 learner: the card offers "Con đang ở đâu?"; skipping it, the card says "start" and opens the first Toán 7 lesson.
  *  2. Leave after the first step: the card says "continue" at the next step.
  *  3. Finish the lesson with some practice questions wrong first: the card names the Toán 7 skill and opens the drill.
  *  4. The drill is answered right on the first try: mistakes fixed, a follow-up question of the same skill is booked
  *     3 days later; the card no longer asks for the drill.
  *  5. 3 days later (app clock moved): the card asks ONE new question; answering it right closes the follow-up.
  *  6. Reload: everything is still there. Parents page: the skill row shows the fix and the re-check result.
- *  7. A second grade-7 learner sees only "start" (profiles are kept apart); a grade-3 learner has no card.
+ *  7. A second grade-7 learner and a grade-3 learner each start fresh with their own start check (profiles are kept apart).
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH=<chrome> node tests/e2e/today.js
  */
 'use strict';
@@ -37,6 +37,11 @@ async function travel(page, days) {
     await context.setOffline(true);   // the pilot needs no network
     await newLearner(page, 'Be Thu Toan 7', 7);
     let c = await card(page);
+    check(c && c.kind === 'where' && /^Con đang ở đâu\?/.test(c.text), '1. start-check card: ' + JSON.stringify(c));
+    await page.click('[data-act="today-go"]');
+    await page.click('[data-act="where-skip"]');
+    await page.waitForSelector('.home');
+    c = await card(page);
     check(c && c.kind === 'start' && /^Bắt đầu Toán 7 với bài/.test(c.text), '1. start card: ' + JSON.stringify(c));
     await L.assertNoHScroll(page, 'home ' + viewport);
     if (viewport === 'phone') await L.shot(page, 'today-start-phone');
@@ -101,9 +106,10 @@ async function travel(page, days) {
     /* 7: other learners */
     await newLearner(page, 'Be Thu Toan 7 B', 7);
     c = await card(page);
-    check(c && c.kind === 'start', '7. second grade-7 learner starts fresh: ' + JSON.stringify(c));
+    check(c && c.kind === 'where', '7. second grade-7 learner starts fresh: ' + JSON.stringify(c));
     await newLearner(page, 'Be Thu Lop 3', 3);
-    check(!(await card(page)), '7. no card for grade 3');
+    c = await card(page);
+    check(c && c.kind === 'where' && /Toán 3/.test(c.text), '7. grade 3 has its own start check: ' + JSON.stringify(c));
     check(!errors.length, 'errors: ' + errors.join(' | '));
     await browser.close();
     console.log('today (' + viewport + '): start, resume, drill, follow-up 3 days later, reload, parents page, separate profiles: OK');

@@ -39,7 +39,7 @@ async function main() {
       await context.route(site + '/**', async route => {
         const request = route.request(), target = new URL(request.url()), headers = await request.allHeaders();
         if (request.method() !== 'GET') headers.origin = site;
-        const response = await fetch(origin + target.pathname + target.search, { method: request.method(), headers, body: request.postData() ?? undefined });
+        const response = await L.forward(origin + target.pathname + target.search, { method: request.method(), headers, body: request.postData() ?? undefined });
         await route.fulfill({ status: response.status, contentType: response.headers.get('content-type') || undefined, body: Buffer.from(await response.arrayBuffer()) });
       });
       const page = await context.newPage();

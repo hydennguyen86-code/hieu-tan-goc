@@ -1,16 +1,20 @@
-/* "Hôm nay học gì?" (pilot: Toán 7). One thing the child can start right now, with a short reason, on the home page.
+/* "Hôm nay học gì?" (Toán 3 and Toán 7). One thing the child can start right now, with a short reason, on the home page.
  * Pure picking logic (KL.today.pick) is unit-tested in tests/today.test.js; the small view parts sit at the bottom.
  * It only reuses data the app already keeps per profile: lesson progress (mastery), the mistake log (guard),
  * spaced-review cards (srs). New: profile.today.followups, the "ask again with another question a few days later" list.
  *
- * RULES (first match wins; only Toán 7 lessons and Toán 7 mock exams count):
+ * RULES (first match wins; only the profile's math course counts: Toán 3 for grade 3, Toán 7 for grade 7, lessons and mock exams):
+ *   0. where    - a brand-new profile (no lesson of the course started, no evidence, "Con đang ở đâu?" not done or skipped):
+ *                 a short start check (#/today/where, js/today-path.js); it can be skipped.
  *   1. variant  - a skill was repaired in a drill >= FOLLOW_DAYS ago and its follow-up question is still unanswered:
  *                 ask ONE other question of the same skill (never the one that was wrong).
  *   2. drill    - open (unfixed) mistakes: the skill with the heaviest open mistakes (frequency x recency, guard.groups);
  *                 "Con còn nhầm <kỹ năng>. Luyện N câu, khoảng M phút." -> #/drill/<lesson>.
- *   3. review   - MANY_DUE or more Toán 7 review cards are due (several skills waiting): review first.
- *   4. resume   - a Toán 7 lesson is started / needs work: continue it at the first step not done.
+ *   2b. skill   - a skill "Con đang ở đâu?" proposed and not practised since: #/today/skill/<id>.
+ *   3. review   - MANY_DUE or more review cards of the course are due (several skills waiting): review first.
+ *   4. resume   - a lesson of the course is started / needs work: continue it at the first step not done.
  *   5. review   - 1..MANY_DUE-1 cards due.
+ *   5b. mix     - two or more skills were last done right FOLLOW_DAYS or more ago: a mixed re-check (#/today/mix), other questions.
  *   6. next     - the next available lesson (mastery order); "start" for a brand-new profile.
  *   7. done     - nothing left: say so.
  */
@@ -19,7 +23,10 @@
   var KL = root.KL = root.KL || {};
 
   var FOLLOW_DAYS = 3, MANY_DUE = 5, MIN_PER_Q = 1.5, MIN_PER_CARD = 0.5;
-  var COURSE = 'toan7';
+  var COURSE = 'toan7';   // the first pilot; COURSES lists every course the card works for
+  var COURSES = { 3: 'toan3', 7: 'toan7' };
+  var LABEL = { toan3: { vi: 'Toán 3', en: 'Toán 3' }, toan7: { vi: 'Toán 7', en: 'Toán 7' } };
+  var SESSION = 3, MIX = 4, EVIDENCE_CAP = 20, WHERE_PER_CLUSTER = 2;
 
   /* Skills of Toán 7 that really exist in the lessons: each lists the question ids (checks, practice, apply) that test it.
    * The vi/en text completes "Con còn nhầm …" / "You still mix up …". */
@@ -70,15 +77,23 @@
     S('tm-bisector', 'm7-triangle-medians-bisectors', 'giao điểm ba đường phân giác', 'the point where the three angle bisectors meet', 'q-equal-dist q-paint q-connect-isosceles'),
     S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count')
   ];
-  var BY_Q = {};
-  SKILLS.forEach(function (s) { s.qs.forEach(function (q) { BY_Q[s.lesson + '|' + q] = s; }); });
+  SKILLS.forEach(function (s) { s.course = 'toan7'; });
+  ((KL.skillMap && KL.skillMap.toan3) || []).forEach(function (s) { s.course = 'toan3'; SKILLS.push(s); });
+  var BY_Q = {}, BY_ID = {};
+  SKILLS.forEach(function (s) { BY_ID[s.id] = s; s.qs.forEach(function (q) { BY_Q[s.lesson + '|' + q] = s; }); });
+  var TAGS = (KL.skillMap && KL.skillMap.tags) || {};
 
   function now() { return KL.now ? KL.now() : new Date(); }
   function days(n) { return n * 864e5; }
-  function inCourse(lessonId) {
-    if (/^exam:toan7-/.test(lessonId)) return true;
+  function courseOf(profile) { return profile ? COURSES[profile.grade] || null : null; }
+  function gradeOf(course) { var g = null; Object.keys(COURSES).forEach(function (k) { if (COURSES[k] === course) g = Number(k); }); return g; }
+  /** Is this lesson (or 'exam:<id>') part of a course of the card? With `course`, of that course only. */
+  function inCourse(lessonId, course) {
+    if (!course) return Object.keys(COURSES).some(function (k) { return inCourse(lessonId, COURSES[k]); });
+    if (typeof lessonId !== 'string') return false;
+    if (lessonId.indexOf('exam:' + course + '-') === 0) return true;
     var n = KL.nodes && KL.nodes[lessonId];
-    return !!(n && n.grade === 7 && n.subject === 'math');
+    return !!(n && n.grade === gradeOf(course) && n.subject === 'math');
   }
   function title(lessonId) {
     var n = KL.sourceNode ? KL.sourceNode(lessonId) : KL.nodes && KL.nodes[lessonId];
@@ -88,6 +103,8 @@
   function skillOf(lessonId, qid) {
     var s = BY_Q[lessonId + '|' + qid];
     if (s) return s;
+    var tag = TAGS[lessonId] && TAGS[lessonId][qid];
+    if (tag && BY_ID[tag]) return BY_ID[tag];
     var t = title(lessonId);
     return { id: 'lesson:' + lessonId, lesson: lessonId, name: { vi: 'phần “' + t.vi + '”', en: 'the part “' + t.en + '”' }, qs: [], fallback: true };
   }
@@ -109,15 +126,201 @@
     return (fresh.length ? fresh : pool)[0] || null;
   }
 
-  var today = KL.today = {
-    FOLLOW_DAYS: FOLLOW_DAYS, MANY_DUE: MANY_DUE, SKILLS: SKILLS, COURSE: COURSE,
-    skillOf: skillOf, inCourse: inCourse,
+  /* ---------------- evidence per skill (profile.today.evidence) ----------------
+   * { <skill id>: [ { r, q, lesson, src, at } ] }, newest last, at most EVIDENCE_CAP per skill.
+   *   r: 'solo' right on the first try, by themself | 'hint' right after a wrong try and its explanation (or in a drill of an
+   *      earlier mistake) | 'miss' not right | 're-ok' / 're-miss' a later re-check with ANOTHER question of the skill.
+   *   src: 'lesson' | 'drill' | 'where' (start check) | 'skill' (skill practice) | 'mix' (mixed re-check) | 'variant' | 'exam'. */
+  var RIGHT = { solo: 1, hint: 1, 're-ok': 1 }, RECHECK = { 're-ok': 1, 're-miss': 1 };
+  function evidenceOf(profile) {
+    var st = state(profile);
+    if (!st.evidence || typeof st.evidence !== 'object' || Array.isArray(st.evidence)) st.evidence = {};
+    return st.evidence;
+  }
+  function addEvidence(profile, skillId, e) {
+    if (!BY_ID[skillId]) return null;
+    var all = evidenceOf(profile), list = all[skillId] || (all[skillId] = []);
+    var x = { r: e.r, q: e.q || null, lesson: e.lesson || null, src: e.src || 'lesson', at: (e.at ? new Date(e.at) : now()).toISOString() };
+    list.push(x);
+    if (list.length > EVIDENCE_CAP) list.splice(0, list.length - EVIDENCE_CAP);
+    return x;
+  }
+  /** What the data says about one skill:
+   *  { status: 'unknown' | 'needs' | 'hint' | 'solid', n, solo, hint, miss, lastAt, lastRight, recheck: {ok, at} | null, legacy }
+   *    unknown: fewer than 2 answers ("cần kiểm tra thêm"); needs: the last answer was not right ("còn cần luyện");
+   *    hint: right, but not twice on its own yet ("đúng sau gợi ý"); solid: the last answer right and 2 of the last 3 on its own,
+   *    or a later re-check right ("tự làm được").
+   *  Older profiles have no evidence: then the mistake log speaks (an open mistake = needs; else unknown). Lesson progress
+   *  alone never makes a skill "solid". */
+  function skillStatus(profile, skillId) {
+    var list = evidenceOf(profile)[skillId] || [];
+    var out = { skill: skillId, status: 'unknown', n: list.length, solo: 0, hint: 0, miss: 0, lastAt: null, lastRight: null, recheck: null, legacy: false };
+    list.forEach(function (e) {
+      if (e.r === 'solo' || e.r === 're-ok') out.solo++; else if (e.r === 'hint') out.hint++; else out.miss++;
+      if (RECHECK[e.r]) out.recheck = { ok: e.r === 're-ok', at: e.at };
+      if (RIGHT[e.r]) out.lastRight = e.at;
+    });
+    if (list.length) out.lastAt = list[list.length - 1].at;
+    if (!list.length) {
+      var s = BY_ID[skillId], open = 0, seen = 0;
+      (profile.mistakes || []).forEach(function (m) {
+        if (m.fast || !s || skillOf(m.lesson, m.q).id !== skillId) return;
+        seen++; if (!m.fixed) open++;
+        if (!out.lastAt || m.t > out.lastAt) out.lastAt = m.t;
+      });
+      if (seen) { out.legacy = true; out.n = seen; out.miss = seen; out.status = open ? 'needs' : 'unknown'; }
+      return out;
+    }
+    var last = list[list.length - 1], tail = list.slice(-3);
+    var own = tail.filter(function (e) { return e.r === 'solo' || e.r === 're-ok'; }).length;
+    if (!RIGHT[last.r]) out.status = 'needs';
+    else if (last.r === 're-ok' || (own >= 2 && (last.r === 'solo'))) out.status = 'solid';
+    else if (list.length < 2) out.status = 'unknown';
+    else out.status = 'hint';
+    return out;
+  }
 
-    /** For grade-7 profiles only (the pilot). */
-    applies: function (profile) { return !!profile && profile.grade === 7; },
+  /** Every question that tests a skill: the lesson's own questions, then tagged drill-set questions (Toán 7 sets).
+   *  Mock-exam questions are left out on purpose: they stay fresh for the test. [{ lesson, q, question, src }] */
+  function poolOf(skill) {
+    if (!skill || skill.fallback) return [];
+    var out = [];
+    skill.qs.forEach(function (q) { var hit = KL.guard.findQuestion(skill.lesson, q); if (hit && hit.q) out.push({ lesson: skill.lesson, q: q, question: hit.q, src: 'lesson' }); });
+    Object.keys(TAGS).forEach(function (set) {
+      if (set.indexOf('luyen-') !== 0) return;
+      var ex = KL.semesterExams && KL.semesterExams[set];
+      if (!ex) return;
+      ex.groups.forEach(function (g) { g.items.forEach(function (it) { if (TAGS[set][it.question.id] === skill.id) out.push({ lesson: set, q: it.question.id, question: it.question, src: 'drill' }); }); });
+    });
+    return out;
+  }
+  /** n questions of the skill for a practice or a re-check: never answered before first, then the least recently answered.
+   *  `avoid`: question ids to leave out (for a re-check: the ones of the last session). */
+  function chooseQuestions(profile, skill, n, avoid) {
+    var last = {};
+    (evidenceOf(profile)[skill.id] || []).forEach(function (e) { if (e.q) last[e.lesson + '|' + e.q] = e.at; });
+    avoid = avoid || [];
+    var pool = poolOf(skill).filter(function (x) { return avoid.indexOf(x.q) < 0; });
+    pool.sort(function (a, b) {
+      var la = last[a.lesson + '|' + a.q] || '', lb = last[b.lesson + '|' + b.q] || '';
+      return la === lb ? 0 : la < lb ? -1 : 1;
+    });
+    return pool.slice(0, n);
+  }
+
+  /* ---------------- "Con đang ở đâu?" (start check) ---------------- */
+  function placementState(profile) { var st = state(profile); return st.where && typeof st.where === 'object' ? st.where : null; }
+  /** The questions of the start check for a course: per cluster (KL.skillMap.clusters), the first WHERE_PER_CLUSTER skills that
+   *  have at least 3 questions (one to ask now, two left for the practice and a later re-check). Checks of the lesson come first.
+   *  [{ cluster, skill, lesson, q, question }] */
+  function placementPlan(course) {
+    var plan = [];
+    (((KL.skillMap && KL.skillMap.clusters) || {})[course] || []).forEach(function (c) {
+      var used = 0;
+      c.skills.forEach(function (sid) {
+        if (used >= WHERE_PER_CLUSTER) return;
+        var s = BY_ID[sid], pool = poolOf(s).filter(function (x) { return x.src === 'lesson'; });
+        if (!s || pool.length < 3) return;
+        var easy = function (x) { return x.question.type === 'mcq' || x.question.type === 'numeric'; };
+        var pickQ = pool.filter(function (x) { return /^c-/.test(x.q) && easy(x); })[0] || pool.filter(easy)[0] || pool[0];
+        plan.push({ cluster: c.id, skill: sid, lesson: s.lesson, q: pickQ.q, question: pickQ.question });
+        used++;
+      });
+    });
+    return plan;
+  }
+  /** Up to 3 skills to practise after the start check, with a short reason.
+   *  answers: [{ skill, cluster, ok }]. Missed skills first (cluster order); then, for a cluster answered all right, its next skill
+   *  that was not asked ("try the harder part"). [{ skill, name, reason:{vi,en}, kind: 'missed'|'next' }] */
+  function recommend(course, answers) {
+    var recs = [], clusters = ((KL.skillMap && KL.skillMap.clusters) || {})[course] || [];
+    answers.filter(function (a) { return !a.ok; }).forEach(function (a) {
+      if (recs.length >= 3) return;
+      var s = BY_ID[a.skill];
+      recs.push({ skill: a.skill, name: s.name, kind: 'missed', reason: { vi: 'Câu về ' + s.name.vi + ' con chưa làm đúng. Luyện ' + SESSION + ' câu ngắn để chắc hơn.',
+        en: 'The question on ' + s.name.en + ' was not right yet. Practise ' + SESSION + ' short questions to make it solid.' } });
+    });
+    clusters.forEach(function (c) {
+      var asked = answers.filter(function (a) { return a.cluster === c.id; });
+      if (recs.length >= 3 || !asked.length || asked.some(function (a) { return !a.ok; })) return;
+      var next = c.skills.filter(function (sid) { return !asked.some(function (a) { return a.skill === sid; }) && poolOf(BY_ID[sid]).length >= 2; })[0];
+      if (!next) return;
+      var s = BY_ID[next];
+      recs.push({ skill: next, name: s.name, kind: 'next', reason: { vi: 'Con làm đúng hết phần ' + c.name.vi + '. Thử tiếp ' + s.name.vi + '.',
+        en: 'All right on ' + c.name.en + '. Try ' + s.name.en + ' next.' } });
+    });
+    return recs;
+  }
+
+  /** Skills ready for a mixed re-check: their last answer was right, FOLLOW_DAYS or more ago, and they have another question to ask.
+   *  One per lesson, oldest first, at most MIX. */
+  function mixCandidates(profile, course, at) {
+    var t = (at ? new Date(at) : now()).getTime(), list = [], lessons = {};
+    Object.keys(evidenceOf(profile)).forEach(function (sid) {
+      var s = BY_ID[sid];
+      if (!s || s.course !== course) return;
+      var st = skillStatus(profile, sid);
+      if (st.status === 'needs' || !st.lastRight || !st.lastAt || t - Date.parse(st.lastAt) < days(FOLLOW_DAYS)) return;
+      if (!chooseQuestions(profile, s, 1).length) return;
+      list.push({ skill: s, at: st.lastAt });
+    });
+    list.sort(function (a, b) { return a.at < b.at ? -1 : 1; });
+    return list.filter(function (x) { if (lessons[x.skill.lesson]) return false; lessons[x.skill.lesson] = 1; return true; }).slice(0, MIX).map(function (x) { return x.skill; });
+  }
+
+  var today = KL.today = {
+    FOLLOW_DAYS: FOLLOW_DAYS, MANY_DUE: MANY_DUE, SKILLS: SKILLS, COURSE: COURSE, COURSES: COURSES, SESSION: SESSION,
+    skillOf: skillOf, inCourse: inCourse, courseOf: courseOf, skill: function (id) { return BY_ID[id] || null; },
+    evidence: evidenceOf, addEvidence: addEvidence, skillStatus: skillStatus, poolOf: poolOf, chooseQuestions: chooseQuestions,
+    placementPlan: placementPlan, recommend: recommend, mixCandidates: mixCandidates, placement: placementState,
+
+    /** For profiles of a grade with a math course in the card (3 and 7). */
+    applies: function (profile) { return !!courseOf(profile); },
+
+    /** Record how one tracked question went, for the evidence of its skill. mode: the question's track mode
+     *  (undefined = lesson, 'D' = drill of a mistake). Called on every evaluated attempt (components.js onResult). */
+    noteAnswer: function (profile, lessonId, qid, r, mode, at) {
+      var s = skillOf(lessonId, qid);
+      if (s.fallback || !inCourse(lessonId)) return null;
+      var list = evidenceOf(profile)[s.id] || [], src = mode === 'D' ? 'drill' : 'lesson';
+      var open = list.filter(function (e) { return e.q === qid && e.lesson === lessonId && e.src === src && e.r === 'miss' && e.open; })[0];
+      if (r.tries === 1 || !open) {
+        if (r.tries > 1) return null;   // a later try without an open first one (reloaded page): nothing new to say
+        var e = addEvidence(profile, s.id, { r: r.first ? (mode === 'D' ? 'hint' : 'solo') : 'miss', q: qid, lesson: lessonId, src: src, at: at });
+        if (e && e.r === 'miss') e.open = true;
+        return e;
+      }
+      if (r.done) { open.r = 'hint'; delete open.open; }
+      return open;
+    },
+
+    /** Start check finished: store the answers and the recommendations. */
+    saveWhere: function (profile, course, answers, at) {
+      var t = (at ? new Date(at) : now()).toISOString();
+      answers.forEach(function (a) { var s = BY_ID[a.skill]; addEvidence(profile, a.skill, { r: a.ok ? 'solo' : 'miss', q: a.q, lesson: s && s.lesson, src: 'where', at: t }); });
+      var recs = recommend(course, answers);
+      state(profile).where = { course: course, at: t, answers: answers.map(function (a) { return { skill: a.skill, cluster: a.cluster, q: a.q, ok: !!a.ok }; }), recs: recs.map(function (r) { return r.skill; }) };
+      return recs;
+    },
+    skipWhere: function (profile, course, at) { state(profile).where = { course: course, at: (at ? new Date(at) : now()).toISOString(), skipped: true, answers: [], recs: [] }; },
+
+    /** A skill practice session is over: book a re-check with another question FOLLOW_DAYS later (same follow-up list as the drill). */
+    afterSession: function (profile, skillId, used, at) {
+      var s = BY_ID[skillId], st = state(profile);
+      if (!s) return null;
+      if (st.followups.some(function (f) { return f.skill === s.id && !f.result; })) return null;
+      var pick = chooseQuestions(profile, s, 1, used).filter(function (x) { return x.src === 'lesson'; })[0]
+        || chooseQuestions(profile, s, SESSION + 1).filter(function (x) { return x.src === 'lesson' && used.indexOf(x.q) < 0; })[0];
+      if (!pick) return null;
+      var t = at ? new Date(at) : now();
+      var f = { skill: s.id, lesson: s.lesson, from: used[0] || pick.q, q: pick.q, fixedAt: t.toISOString(), dueAt: new Date(t.getTime() + days(FOLLOW_DAYS)).toISOString(), result: null, via: 'skill' };
+      st.followups.push(f);
+      if (st.followups.length > 60) st.followups.splice(0, st.followups.length - 60);
+      return f;
+    },
 
     /** Called by the drill when a mistake of `qid` was repaired on a genuine first try: schedule one other question of the
-     *  same skill FOLLOW_DAYS later. Returns the follow-up or null (not Toán 7, no other question in the bank, already queued). */
+     *  same skill FOLLOW_DAYS later. Returns the follow-up or null (not a course of the card, no other question in the bank, already queued). */
     noteFixed: function (profile, lessonId, qid, at) {
       if (!inCourse(lessonId)) return null;
       var skill = skillOf(lessonId, qid), st = state(profile);
@@ -132,29 +335,45 @@
     },
     /** The follow-up waiting to be asked now, or null. */
     dueFollowup: function (profile, at) {
-      var t = (at ? new Date(at) : now()).toISOString();
-      return state(profile).followups.filter(function (f) { return !f.result && f.dueAt <= t && KL.guard.findQuestion(f.lesson, f.q); })[0] || null;
+      var t = (at ? new Date(at) : now()).toISOString(), course = courseOf(profile);
+      return state(profile).followups.filter(function (f) { return !f.result && f.dueAt <= t && (!course || inCourse(f.lesson, course)) && KL.guard.findQuestion(f.lesson, f.q); })[0] || null;
     },
-    /** Store how the follow-up went: { first: answered right on the first try, at }. */
+    /** Store how the follow-up went: { first: answered right on the first try, at }. Also evidence of a later re-check. */
     recordFollowup: function (profile, f, first, at) {
       f.result = { first: !!first, at: (at ? new Date(at) : now()).toISOString() };
+      addEvidence(profile, f.skill, { r: first ? 're-ok' : 're-miss', q: f.q, lesson: f.lesson, src: 'variant', at: f.result.at });
       return f;
     },
 
     /** The one suggestion: { kind, href, reason:{vi,en}, minutes, count, skill?, lesson? } (see RULES at the top). */
     pick: function (profile, at) {
-      var t = at ? new Date(at) : now();
+      var t = at ? new Date(at) : now(), course = courseOf(profile) || COURSE, label = LABEL[course];
+      var ids = KL.graph.forGrade(gradeOf(course)).filter(function (id) { return inCourse(id, course); });
+      var stOf = function (id) { return KL.mastery.state(profile, id); };
+      var started = ids.some(function (id) { var r = profile.lessons && profile.lessons[id]; return r && r.status && r.status !== 'new'; });
+      var where = placementState(profile);
+      var quiet = !started && !Object.keys(evidenceOf(profile)).length && !state(profile).followups.length
+        && !(profile.mistakes || []).some(function (m) { return inCourse(m.lesson, course); })
+        && !Object.keys(profile.cards || {}).some(function (gid) { return inCourse(profile.cards[gid].lessonId, course); });
+      if (!where && quiet && placementPlan(course).length) {
+        var nq = placementPlan(course).length;
+        return { kind: 'where', href: '#/today/where', count: nq, minutes: minutes(nq * 0.7),
+          reason: { vi: 'Con đang ở đâu? Làm ' + nq + ' câu ngắn để biết nên bắt đầu ' + label.vi + ' từ đâu, khoảng ' + minutes(nq * 0.7) + ' phút. Không muốn thì bỏ qua.',
+            en: 'Where are you now? Answer ' + nq + ' short questions to see where to start ' + label.en + ', about ' + minutes(nq * 0.7) + ' minutes. You can skip it.' } };
+      }
       var f = today.dueFollowup(profile, t);
       if (f) {
         var fs = skillOf(f.lesson, f.from);
         return { kind: 'variant', href: '#/today/variant', count: 1, minutes: 1, skill: fs.id, lesson: f.lesson,
-          reason: { vi: 'Mấy hôm trước con đã sửa lỗi ' + fs.name.vi + '. Làm 1 câu mới để chắc là con nhớ, khoảng 1 phút.',
+          reason: f.via === 'skill' ? { vi: 'Mấy hôm trước con đã luyện ' + fs.name.vi + '. Làm 1 câu mới để chắc là con nhớ, khoảng 1 phút.',
+            en: 'A few days ago you practised ' + fs.name.en + '. Try 1 new question to check it stuck, about 1 minute.' }
+            : { vi: 'Mấy hôm trước con đã sửa lỗi ' + fs.name.vi + '. Làm 1 câu mới để chắc là con nhớ, khoảng 1 phút.',
             en: 'A few days ago you fixed a mistake with ' + fs.name.en + '. Try 1 new question to check it stuck, about 1 minute.' } };
       }
       /* open mistakes, grouped by skill, heaviest first (guard.groups is already frequency x recency) */
       var bySkill = {}, order = [];
       KL.guard.groups(profile, t).forEach(function (g) {
-        if (!g.open || !inCourse(g.lesson)) return;
+        if (!g.open || !inCourse(g.lesson, course)) return;
         var s = skillOf(g.lesson, g.q);
         if (!bySkill[s.id]) { bySkill[s.id] = { skill: s, lesson: g.lesson, weight: 0 }; order.push(s.id); }
         bySkill[s.id].weight += g.weight;
@@ -169,18 +388,25 @@
           reason: { vi: 'Con còn nhầm ' + top.skill.name.vi + '. Luyện ' + n + ' câu, khoảng ' + m + ' phút.',
             en: 'You still mix up ' + top.skill.name.en + '. Practise ' + n + (n === 1 ? ' question' : ' questions') + ', about ' + m + (m === 1 ? ' minute.' : ' minutes.') } };
       }
-      var due = KL.srs.due(profile, t).filter(function (gid) { var c = profile.cards[gid]; return c && inCourse(c.lessonId); });
+      /* a skill the start check proposed and that was not practised since */
+      var rec = where && !where.skipped ? (where.recs || []).filter(function (sid) {
+        return BY_ID[sid] && !(evidenceOf(profile)[sid] || []).some(function (e) { return e.src === 'skill' && e.at >= where.at; });
+      })[0] : null;
+      if (rec) {
+        var rs = BY_ID[rec], mm = minutes(SESSION * MIN_PER_Q);
+        return { kind: 'skill', href: '#/today/skill/' + rec, count: SESSION, minutes: mm, skill: rec, lesson: rs.lesson,
+          reason: { vi: 'Luyện ' + rs.name.vi + ': ' + SESSION + ' câu, khoảng ' + mm + ' phút.', en: 'Practise ' + rs.name.en + ': ' + SESSION + ' questions, about ' + mm + ' minutes.' } };
+      }
+      var due = KL.srs.due(profile, t).filter(function (gid) { var c = profile.cards[gid]; return c && inCourse(c.lessonId, course); });
       var reviewTip = function () {
         var m2 = minutes(due.length * MIN_PER_CARD), lessons = {};
         due.forEach(function (gid) { lessons[profile.cards[gid].lessonId] = 1; });
         var k = Object.keys(lessons).length;
         return { kind: 'review', href: '#/review', count: due.length, minutes: m2,
-          reason: { vi: 'Có ' + due.length + ' thẻ Toán 7 của ' + k + ' bài đến hạn ôn. Ôn ngay khi còn nhớ, khoảng ' + m2 + ' phút.',
-            en: due.length + ' Toán 7 cards from ' + k + (k === 1 ? ' lesson are' : ' lessons are') + ' due. Review them while you still remember, about ' + m2 + (m2 === 1 ? ' minute.' : ' minutes.') } };
+          reason: { vi: 'Có ' + due.length + ' thẻ ' + label.vi + ' của ' + k + ' bài đến hạn ôn. Ôn ngay khi còn nhớ, khoảng ' + m2 + ' phút.',
+            en: due.length + ' ' + label.en + ' cards from ' + k + (k === 1 ? ' lesson are' : ' lessons are') + ' due. Review them while you still remember, about ' + m2 + (m2 === 1 ? ' minute.' : ' minutes.') } };
       };
       if (due.length >= MANY_DUE) return reviewTip();
-      var ids = KL.graph.forGrade(7).filter(inCourse);
-      var stOf = function (id) { return KL.mastery.state(profile, id); };
       var open = ids.filter(function (id) { return stOf(id) === 'started'; })[0] || ids.filter(function (id) { return stOf(id) === 'needs-work'; })[0];
       if (open) {
         var i = KL.mastery.firstOpenStep(profile, open), L = KL.lessons[open], step = KL.STEPS[Math.min(i, KL.STEPS.length - 1)];
@@ -191,24 +417,30 @@
             : { vi: 'Con đang học dở bài “' + tt.vi + '”, tới bước ' + sn.vi + '. Học tiếp, khoảng ' + left + ' phút.', en: 'You are partway through “' + tt.en + '”, at the ' + sn.en + ' step. Carry on, about ' + left + ' minutes.' } };
       }
       if (due.length) return reviewTip();
+      var mix = mixCandidates(profile, course, t);
+      if (mix.length >= 2) {
+        var m3 = minutes(mix.length * MIN_PER_Q);
+        return { kind: 'mix', href: '#/today/mix', count: mix.length, minutes: m3,
+          reason: { vi: 'Ôn trộn ' + mix.length + ' kỹ năng con làm đúng từ mấy hôm trước, mỗi kỹ năng 1 câu mới, khoảng ' + m3 + ' phút.',
+            en: 'Mixed re-check of ' + mix.length + ' skills you got right a few days ago, 1 new question each, about ' + m3 + ' minutes.' } };
+      }
       var next = ids.filter(function (id) { return stOf(id) === 'available'; })[0];
       if (next) {
         var tn = title(next), mn = (KL.lessons[next] && KL.lessons[next].minutes) || 20;
-        var fresh = !ids.some(function (id) { var r = profile.lessons && profile.lessons[id]; return r && r.status && r.status !== 'new'; });
-        return { kind: fresh ? 'start' : 'next', href: '#/lesson/' + next, count: 1, minutes: mn, lesson: next,
-          reason: fresh ? { vi: 'Bắt đầu Toán 7 với bài “' + tn.vi + '”, khoảng ' + mn + ' phút.', en: 'Start Toán 7 with “' + tn.en + '”, about ' + mn + ' minutes.' }
+        return { kind: started ? 'next' : 'start', href: '#/lesson/' + next, count: 1, minutes: mn, lesson: next,
+          reason: !started ? { vi: 'Bắt đầu ' + label.vi + ' với bài “' + tn.vi + '”, khoảng ' + mn + ' phút.', en: 'Start ' + label.en + ' with “' + tn.en + '”, about ' + mn + ' minutes.' }
             : { vi: 'Bài tiếp theo: “' + tn.vi + '”, khoảng ' + mn + ' phút.', en: 'Next lesson: “' + tn.en + '”, about ' + mn + ' minutes.' } };
       }
-      return { kind: 'done', href: '#/subject/' + COURSE, count: 0, minutes: 0,
-        reason: { vi: 'Con đã học hết các bài Toán 7 hiện có và không còn lỗi nào phải sửa.', en: 'You have finished every Toán 7 lesson so far, with no mistakes left to fix.' } };
+      return { kind: 'done', href: '#/subject/' + course, count: 0, minutes: 0,
+        reason: { vi: 'Con đã học hết các bài ' + label.vi + ' hiện có và không còn lỗi nào phải sửa.', en: 'You have finished every ' + label.en + ' lesson so far, with no mistakes left to fix.' } };
     },
 
-    /** For the parent page: one row per Toán 7 skill the child got stuck on.
+    /** For the parent page: one row per skill of the profile's course the child got stuck on.
      *  [{ skill, name, lesson, wrong, open, fixedAt, followup: { q, dueAt, result } | null }] newest first. */
     stuckSkills: function (profile) {
-      var rows = {}, list = [];
+      var rows = {}, list = [], course = courseOf(profile);
       (profile.mistakes || []).forEach(function (m) {
-        if (m.fast || !inCourse(m.lesson) || !KL.guard.findQuestion(m.lesson, m.q)) return;
+        if (m.fast || !inCourse(m.lesson, course) || !KL.guard.findQuestion(m.lesson, m.q)) return;
         var s = skillOf(m.lesson, m.q);
         var r = rows[s.id] || (rows[s.id] = { skill: s.id, name: s.name, lesson: s.lesson, wrong: 0, open: 0, last: m.t, fixedAt: null, followup: null });
         if (!list.includes(r)) list.push(r);
@@ -221,11 +453,84 @@
     }
   };
 
+  /** A mock exam was handed in: each question tagged with a skill (or borrowed from a lesson) becomes evidence of that skill
+   *  (right = 'solo', wrong or blank = 'miss'). Untagged questions say nothing about a skill. Returns the number recorded. */
+  today.noteExam = function (profile, exam, result, at) {
+    if (!exam || !result || !inCourse('exam:' + exam.id)) return 0;
+    var n = 0, wrongKeys = {};
+    (result.wrong || []).forEach(function (w) { wrongKeys[w.key] = 1; });
+    KL.mockExams.items(exam).forEach(function (it) {
+      var s = it.lesson ? skillOf(it.lesson, it.ref) : skillOf('exam:' + exam.id, it.key);
+      if (s.fallback) return;
+      addEvidence(profile, s.id, { r: wrongKeys[it.key] ? 'miss' : 'solo', q: it.ref || it.key, lesson: it.lesson || 'exam:' + exam.id, src: 'exam', at: at });
+      n++;
+    });
+    return n;
+  };
+  /** Skills of a graded attempt, most wrong first: [{ skill, name, wrong, total }]; untagged wrong questions: [{ key, review }]. */
+  today.examSkills = function (exam, result) {
+    var rows = {}, list = [], untagged = [], wrongKeys = {};
+    (result.wrong || []).forEach(function (w) { wrongKeys[w.key] = 1; });
+    KL.mockExams.items(exam).forEach(function (it) {
+      var s = it.lesson ? skillOf(it.lesson, it.ref) : skillOf('exam:' + exam.id, it.key);
+      if (s.fallback) { if (wrongKeys[it.key]) untagged.push({ key: it.key, review: it.review || it.lesson || null }); return; }
+      var r = rows[s.id] || (rows[s.id] = { skill: s.id, name: s.name, lesson: s.lesson, wrong: 0, total: 0 });
+      if (list.indexOf(r) < 0) list.push(r);
+      r.total++; if (wrongKeys[it.key]) r.wrong++;
+    });
+    return { skills: list.filter(function (r) { return r.wrong; }).sort(function (a, b) { return b.wrong - a.wrong || b.total - a.total; }), untagged: untagged };
+  };
+  /** Parent report for one child (one course): what the evidence says, and what to do next.
+   *  { course, label, solid:[{skill,name}], repeating:[{skill,name,wrong,open,status}], hinted:[…], unknown, lastReview, next: pick(), counts } */
+  today.report = function (profile, at) {
+    var course = courseOf(profile);
+    if (!course) return null;
+    var t = at ? new Date(at) : now(), ev = evidenceOf(profile);
+    var skills = SKILLS.filter(function (s) { return s.course === course; });
+    var solid = [], hinted = [], unknown = 0, repeating = [], seenAny = 0;
+    var stuck = {};
+    today.stuckSkills(profile).forEach(function (r) { stuck[r.skill] = r; });
+    skills.forEach(function (s) {
+      var st = skillStatus(profile, s.id), r = stuck[s.id];
+      if (st.n) seenAny++;
+      if (st.status === 'solid') solid.push({ skill: s.id, name: s.name, recheck: st.recheck });
+      else if (st.status === 'hint') hinted.push({ skill: s.id, name: s.name });
+      else if (st.status === 'unknown' && st.n) unknown++;
+      var misses = st.miss + (st.legacy ? 0 : (r ? r.wrong : 0));
+      if (st.status === 'needs' && (misses >= 2 || (r && r.open))) repeating.push({ skill: s.id, name: s.name, wrong: r ? r.wrong : st.miss, open: r ? r.open : 0, lesson: s.lesson });
+    });
+    repeating.sort(function (a, b) { return b.wrong - a.wrong; });
+    /* the last re-check: a "hỏi lại" question, a mixed re-check, or a review card of the course */
+    var last = null;
+    Object.keys(ev).forEach(function (sid) {
+      if (!BY_ID[sid] || BY_ID[sid].course !== course) return;
+      ev[sid].forEach(function (e) { if (RECHECK[e.r] && (!last || e.at > last.at)) last = { at: e.at, kind: e.src === 'mix' ? 'mix' : 'variant', skill: sid, name: BY_ID[sid].name, ok: e.r === 're-ok' }; });
+    });
+    (profile.log || []).forEach(function (e) {
+      if (!e || e.type !== 'review' || !e.card) return;
+      var lid = String(e.card).split(':')[0], at2 = e.at || e.t;
+      if (!inCourse(lid, course) || !at2) return;
+      if (!last || at2 > last.at) last = { at: at2, kind: 'card', skill: null, name: title(lid), ok: e.rating !== 'again' };
+    });
+    return { course: course, label: LABEL[course], solid: solid, hinted: hinted, repeating: repeating.slice(0, 5), unknown: unknown, seen: seenAny, total: skills.length,
+      lastReview: last, next: today.pick(profile, t) };
+  };
+  if (KL.mockExams && KL.mockExams.submit && !KL.mockExams.submit.klToday) {
+    var submitExam = KL.mockExams.submit;
+    KL.mockExams.submit = function (profile, exam, at) {
+      var out = submitExam.apply(this, arguments);
+      today.noteExam(profile, exam, out.result, at);
+      return out;
+    };
+    KL.mockExams.submit.klToday = true;
+  }
+
   /* ---------------- views (browser only) ---------------- */
   if (!KL.views || !KL.ui) return;
   var V = KL.views, ui = KL.ui, h = ui.h, bi = ui.bi;
-  var ICON = { variant: 'bulb', drill: 'bulb', review: 'cards', resume: 'play', next: 'play', start: 'play', done: 'star' };
-  var GO = { variant: { vi: 'Làm 1 câu', en: 'Try 1 question' }, drill: { vi: 'Luyện ngay', en: 'Practise now' }, review: { vi: 'Ôn ngay', en: 'Review now' },
+  var ICON = { where: 'map', skill: 'bulb', mix: 'cards', variant: 'bulb', drill: 'bulb', review: 'cards', resume: 'play', next: 'play', start: 'play', done: 'star' };
+  var GO = { where: { vi: 'Bắt đầu kiểm tra', en: 'Start the check' }, skill: { vi: 'Luyện ngay', en: 'Practise now' }, mix: { vi: 'Ôn trộn', en: 'Mixed re-check' },
+    variant: { vi: 'Làm 1 câu', en: 'Try 1 question' }, drill: { vi: 'Luyện ngay', en: 'Practise now' }, review: { vi: 'Ôn ngay', en: 'Review now' },
     resume: { vi: 'Học tiếp', en: 'Continue' }, next: { vi: 'Bắt đầu', en: 'Start' }, start: { vi: 'Bắt đầu', en: 'Start' }, done: { vi: 'Xem các bài', en: 'See the lessons' } };
 
   /** The home-page card. */
@@ -274,7 +579,7 @@
     if (!today.applies(p)) return null;
     var fmt = function (iso) { var d = new Date(iso); return d.getDate() + '/' + (d.getMonth() + 1); };
     return h('div.today-parent', { 'data-today-parent': p.id }, [
-      bi({ vi: 'Toán 7: kỹ năng bé từng vướng', en: 'Toán 7: skills that tripped them up' }, 'h3'),
+      bi({ vi: LABEL[courseOf(p)].vi + ': kỹ năng bé từng vướng', en: LABEL[courseOf(p)].en + ': skills that tripped them up' }, 'h3'),
       rows.length ? h('ul.today-skills', null, rows.map(function (r) {
         var status;
         if (r.open) status = { vi: 'còn ' + r.open + ' lỗi chưa sửa', en: r.open + ' still to fix' };
