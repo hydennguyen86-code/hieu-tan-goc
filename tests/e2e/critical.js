@@ -1,0 +1,35 @@
+/* The critical browser flows, one after the other (CI: .github/workflows/ci.yml; locally the same command).
+ * Open a lesson, get a suggestion, practise, hand in a test, re-check later, switch profiles, offline/sync/backup, keyboard and 390 px.
+ *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core [CHROME_PATH=<chrome>] node tests/e2e/critical.js [name…]
+ */
+'use strict';
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const FLOWS = [
+  ['smoke', 'mở app, mở bài, đổi hồ sơ, 390 px'],
+  ['today', '"Hôm nay học gì?": bắt đầu, học tiếp, luyện lỗi, hỏi lại sau 3 ngày, hai hồ sơ'],
+  ['today-path', 'kiểm tra đầu vào, luyện kỹ năng, hỏi lại, ôn trộn, bài tiêu biểu (lớp 3, lớp 7)'],
+  ['today-report', 'nộp đề → luyện phần sai nhiều nhất, báo cáo bố mẹ, hồ sơ mới và cũ'],
+  ['mock-exams', 'đề thi thử: làm, nộp, xem lại'],
+  ['family', 'chế độ gia đình: PIN, đồng bộ hai máy'],
+  ['resilience', 'tải lại giữa bài, mất mạng rồi có lại, máy thứ hai, sao lưu và phục hồi'],
+  ['path-a11y', 'bàn phím, chữ 200 %, 390 px, không cần kéo thả']
+];
+const only = process.argv.slice(2);
+const env = Object.assign({}, process.env, { QUICK: '1' });
+let failed = 0;
+for (const [name, what] of FLOWS) {
+  if (only.length && !only.includes(name)) continue;
+  const t0 = Date.now();
+  const r = spawnSync(process.execPath, [path.join(__dirname, name + '.js')], { env, encoding: 'utf8', timeout: 12 * 60 * 1000 });
+  const ok = r.status === 0;
+  if (!ok) failed++;
+  console.log((ok ? 'ĐẠT  ' : 'LỖI  ') + name + ' (' + Math.round((Date.now() - t0) / 1000) + ' s) · ' + what);
+  if (!ok) {
+    const lines = ((r.stdout || '') + (r.stderr || '') + (r.error ? String(r.error) : '')).split('\n').filter((l) => !/^\s+at /.test(l));
+    console.log(lines.length > 80 ? lines.slice(0, 40).concat(['…'], lines.slice(-40)).join('\n') : lines.join('\n'));
+  }
+}
+console.log(failed ? failed + ' luồng lỗi' : 'Mọi luồng trọng yếu đạt');
+process.exit(failed ? 1 : 0);
