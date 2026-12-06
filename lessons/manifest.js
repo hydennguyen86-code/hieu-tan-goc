@@ -550,6 +550,31 @@ KL.defineManifest({
     { id: 's3-static', grade: 3, subject: 'science', owner: 'Qoder',
       title: { vi: 'Cọ xát làm nhiễm điện', en: 'Rubbing makes things charged' },
       ref: { vi: 'Mở rộng · KHTN 8 Bài 20', en: 'Extension · Science 8 Lesson 20' },
-      prerequisites: [], related: [] }
+      prerequisites: [], related: [] },
+
+    { id: 'm7-order-transpose', grade: 7, subject: 'math', owner: 'Qoder-dot10',
+      title: { vi: 'Thứ tự thực hiện các phép tính. Quy tắc chuyển vế', en: 'Order of operations and the transposing rule' },
+      ref: { vi: 'Toán 7 · Chương I Bài 4', en: 'Maths 7 · Chapter I Lesson 4' },
+      prerequisites: ['m7-powers'], related: [] },
+
+    { id: 'm7-isosceles', grade: 7, subject: 'math', owner: 'Qoder-dot10',
+      title: { vi: 'Tam giác cân. Đường trung trực của một đoạn thẳng', en: 'Isosceles triangles and the perpendicular bisector' },
+      ref: { vi: 'Toán 7 · Chương IV Bài 16', en: 'Maths 7 · Chapter IV Lesson 16' },
+      prerequisites: ['m7-congruent-triangles'], related: [] },
+
+    { id: 'm7-triangle-perpendicular-altitudes', grade: 7, subject: 'math', owner: 'Qoder-dot10',
+      title: { vi: 'Ba đường trung trực, ba đường cao trong tam giác tù', en: 'Perpendicular bisectors and altitudes, including obtuse triangles' },
+      ref: { vi: 'Toán 7 · Chương IX Bài 35', en: 'Maths 7 · Chapter IX Lesson 35' },
+      prerequisites: ['m7-triangle-medians-bisectors'], related: ['m7-triangle-sides'] },
+
+    { id: 'b7-animal-exchange', grade: 7, subject: 'biology', owner: 'Opus',
+      title: { vi: 'Trao đổi khí, nước và chất dinh dưỡng ở động vật', en: 'Gas, water and nutrient exchange in animals' },
+      ref: { vi: 'KHTN 7 · Chương VII Bài 28, 31', en: 'Science 7 · Chapter VII Lessons 28, 31' },
+      prerequisites: ['b7-respiration'], related: ['b7-plant-transport', 'b8-breathing'] },
+
+    { id: 'b7-whole-body', grade: 7, subject: 'biology', owner: 'Opus',
+      title: { vi: 'Cơ thể sinh vật là một thể thống nhất', en: 'A living body works as one whole' },
+      ref: { vi: 'KHTN 7 · Chương X Bài 42', en: 'Science 7 · Chapter X Lesson 42' },
+      prerequisites: [], related: ['b7-reproduction'] }
   ]
 });
