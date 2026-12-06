@@ -157,5 +157,44 @@
     ]
   };
 
-  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, tags: tags, clusters: clusters };
+  /* Yêu cầu cần đạt (Chương trình GDPT 2018, môn Toán, lớp 3), xếp theo mạch và nội dung của chương trình.
+   * CHƯA ĐỐI CHIẾU NGUYÊN VĂN: lời ở đây là tóm tắt (máy này chưa có văn bản gốc của Thông tư 32/2018/TT-BGDĐT);
+   * khi có văn bản, thay `vi` bằng nguyên văn và đặt checked: true. Mỗi kỹ năng Toán 3 gắn đúng một mã (yccdOf3);
+   * tools/skill-coverage.js báo mã nào chưa có kỹ năng. */
+  function Y(id, strand, vi) { return { id: id, strand: strand, vi: vi, checked: false }; }
+  var yccd3 = [
+    Y('T3-SO-1', 'Số và phép tính', 'Đếm, đọc, viết các số trong phạm vi 100 000; nhận biết cấu tạo thập phân của số (chục nghìn, nghìn, trăm, chục, đơn vị).'),
+    Y('T3-SO-2', 'Số và phép tính', 'So sánh, sắp xếp các số trong phạm vi 100 000.'),
+    Y('T3-SO-3', 'Số và phép tính', 'Làm tròn số đến hàng chục, hàng trăm, hàng nghìn, hàng chục nghìn.'),
+    Y('T3-SO-4', 'Số và phép tính', 'Làm quen với chữ số La Mã; đọc, viết số La Mã trong phạm vi 20.'),
+    Y('T3-PT-1', 'Số và phép tính', 'Cộng, trừ các số trong phạm vi 100 000 (đặt tính, có nhớ), tính nhẩm.'),
+    Y('T3-PT-2', 'Số và phép tính', 'Bảng nhân, chia 2–9; nhân, chia số có nhiều chữ số với (cho) số có một chữ số; phép chia hết và chia có dư.'),
+    Y('T3-PT-3', 'Số và phép tính', 'Giải bài toán có một hoặc hai bước tính với các phép tính đã học.'),
+    Y('T3-PT-4', 'Số và phép tính', 'Làm quen với biểu thức số; tính giá trị biểu thức số có đến hai dấu phép tính, có hoặc không có dấu ngoặc.'),
+    Y('T3-PS-1', 'Số và phép tính', 'Nhận biết một phần hai, một phần ba, …, một phần chín qua hình ảnh; tìm một phần mấy của một nhóm.'),
+    Y('T3-HH-1', 'Hình học và đo lường', 'Nhận biết điểm ở giữa, trung điểm, góc vuông, hình tròn (tâm, bán kính, đường kính), tam giác, tứ giác; vẽ góc vuông, đường tròn.'),
+    Y('T3-HH-2', 'Hình học và đo lường', 'Nhận biết khối lập phương, khối hộp chữ nhật (đỉnh, cạnh, mặt) và một số hình khối quen thuộc.'),
+    Y('T3-DL-1', 'Hình học và đo lường', 'Đơn vị đo độ dài (mm, km), khối lượng (g), dung tích (ml), nhiệt độ (°C); đổi đơn vị, chọn đơn vị, đọc dụng cụ đo.'),
+    Y('T3-DL-2', 'Hình học và đo lường', 'Chu vi tam giác, tứ giác, hình chữ nhật, hình vuông; diện tích (cm²) hình chữ nhật, hình vuông.'),
+    Y('T3-DL-3', 'Hình học và đo lường', 'Xem đồng hồ chính xác đến phút; tính khoảng thời gian; ngày, tháng, năm trên lịch.'),
+    Y('T3-DL-4', 'Hình học và đo lường', 'Nhận biết tiền Việt Nam trong phạm vi 100 000; tính tiền, tiền trả lại.'),
+    Y('T3-TK-1', 'Thống kê và xác suất', 'Thu thập, phân loại, ghi chép số liệu; đọc, mô tả và tính với số liệu trong bảng.'),
+    Y('T3-XS-1', 'Thống kê và xác suất', 'Nhận biết khả năng xảy ra của một sự kiện: chắc chắn, có thể, không thể.')
+  ];
+  var yccdOf3 = {
+    'n4-read': 'T3-SO-1', 'n5-read': 'T3-SO-1', 'n4-compare': 'T3-SO-2', 'n5-compare': 'T3-SO-2', 'n4-round': 'T3-SO-3', 'n5-round': 'T3-SO-3',
+    'ro-read': 'T3-SO-4', 'ro-clock': 'T3-SO-4',
+    'o4-addsub': 'T3-PT-1', 'o5-add': 'T3-PT-1', 'o5-sub': 'T3-PT-1',
+    'md-meaning': 'T3-PT-2', 'md-rem': 'T3-PT-2', 'o4-muldiv': 'T3-PT-2', 'm5-mul': 'T3-PT-2', 'm5-div': 'T3-PT-2',
+    'o5-story': 'T3-PT-3', 'm5-story': 'T3-PT-3', 'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4',
+    'fr-equal': 'T3-PS-1', 'fr-compare': 'T3-PS-1', 'fr-of': 'T3-PS-1',
+    'sy-solid': 'T3-HH-2',   // sy-axis (đường đối xứng): chưa rõ thuộc yêu cầu nào của lớp 3, để trống
+    'ms-convert': 'T3-DL-1', 'ms-unit': 'T3-DL-1', 'km-convert': 'T3-DL-1', 'km-unit': 'T3-DL-1',
+    'pa-peri': 'T3-DL-2', 'pa-area': 'T3-DL-2', 'pa-which': 'T3-DL-2',
+    'ck-read': 'T3-DL-3', 'ck-dur': 'T3-DL-3', 'ck-cal': 'T3-DL-3', 'mo-count': 'T3-DL-4', 'mo-change': 'T3-DL-4',
+    'dt-read': 'T3-TK-1', 'dt-calc': 'T3-TK-1'
+  };
+  toan3.forEach(function (s) { s.yccd = yccdOf3[s.id] || null; });
+
+  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, tags: tags, clusters: clusters, yccd: { toan3: yccd3 } };
 })(typeof window !== 'undefined' ? window : globalThis);
