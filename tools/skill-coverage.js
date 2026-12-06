@@ -7,11 +7,11 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { load, ROOT } = require('../tests/helpers');
+const { load, ROOT, pathScripts } = require('../tests/helpers');
 
 function table(science = false) {
   const env = load({ lessons: true, exams: true, now: '2027-01-10T09:00:00' });
-  ['drills/toan7-skills.js', 'js/drills.js', 'js/skill-map.js', 'js/today.js'].forEach(env.run);
+  ['drills/toan7-skills.js', 'js/drills.js', ...pathScripts()].forEach(env.run);
   const KL = env.KL, T = KL.today, out = [];
   if (science) { env.run("js/components.js"); env.run("js/semester-review.js"); }
   const short = (s, n) => { s = String(s || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
@@ -21,9 +21,9 @@ function table(science = false) {
     ? 'Tự sinh bằng `node tools/skill-coverage.js --science --write`. Câu thi gồm đề ôn học kì 1 và phần liên quan trong thi thử học kì 2.'
     : 'Tệp này **tự sinh** bằng `node tools/skill-coverage.js --write` (test `tests/skill-map.test.js` báo lỗi khi tệp cũ hơn dữ liệu). Đừng sửa tay.');
   out.push('');
-  out.push('Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (chỉ Toán 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1).');
+  out.push('Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (chỉ Toán 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1).' + (science ? '' : ' **Sinh câu** = số mẫu câu sinh theo tham số (`js/gen-toan3.js`, `js/gen-toan7-*.js`); mỗi mẫu cho thêm câu mới không giới hạn.'));
   out.push('');
-  for (const course of science ? ['hoahoc7', 'vatly7'] : ['toan3', 'toan7']) {
+  for (const course of science ? ['hoahoc7', 'vatly7', 'sinhhoc7'] : ['toan3', 'toan7']) {
     const c = KL.courses.get(course), skills = T.SKILLS.filter((s) => s.course === course);
     const examQs = {}, untagged = [];
     const examPrefix = science ? 'khtn7-' : course + '-';
@@ -44,25 +44,44 @@ function table(science = false) {
     }));
     out.push('## ' + c.full.vi);
     out.push('');
-    out.push('| Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |');
-    out.push('|---|---|---|---|---|---|---|');
+    out.push('| Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |' + (science ? '' : ' Sinh câu |'));
+    out.push('|---|---|---|---|---|---|---|' + (science ? '' : '---|'));
     let nSkill = 0, nQ = 0;
     const gaps = [];
     c.chapters.forEach((ch) => ch.ids.forEach((lessonId) => {
       skills.filter((s) => s.lesson === lessonId).forEach((s) => {
-        const pool = T.poolOf(s), lessonN = pool.filter((x) => x.src === 'lesson').length, drillN = pool.length - lessonN;
+        const pool = T.poolOf(s).filter((x) => x.src !== 'gen'), lessonN = pool.filter((x) => x.src === 'lesson').length, drillN = pool.length - lessonN;
+        const genN = KL.gen.templates(s.id).length;
         const ex = examQs[s.id] || [], perExam = {};
         ex.forEach((e) => { perExam[e] = (perExam[e] || 0) + 1; });
         const exText = Object.keys(perExam).sort().map((e) => e + '×' + perExam[e]).join(', ') || '—';
         nSkill++; nQ += lessonN;
-        out.push('| ' + ch.title.vi + ' | ' + lessonId + ' | `' + s.id + '` ' + s.name.vi + ' | ' + lessonN + ' | ' + (drillN || '—') + ' | ' + exText + ' | ' + Math.max(0, pool.length - 1) + ' |');
+        out.push('| ' + ch.title.vi + ' | ' + lessonId + ' | `' + s.id + '` ' + s.name.vi + ' | ' + lessonN + ' | ' + (drillN || '—') + ' | ' + exText + ' | ' + Math.max(0, pool.length - 1) + ' |' + (science ? '' : ' ' + (genN || '—') + ' |'));
         if (!ex.length && !science) gaps.push('`' + s.id + '` (' + s.name.vi + '): chưa có câu trong đề thi thử.');
-        if (pool.length < 3) gaps.push('`' + s.id + '` (' + s.name.vi + '): chỉ ' + pool.length + ' câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.');
+        if (pool.length < 3 && !genN) gaps.push('`' + s.id + '` (' + s.name.vi + '): chỉ ' + pool.length + ' câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.');
       });
     }));
     out.push('');
     out.push(nSkill + ' kỹ năng, ' + nQ + ' câu bài đã gắn kỹ năng.');
     out.push('');
+    const req = KL.skillMap.yccd && KL.skillMap.yccd[course];
+    if (req) {
+      out.push('### Yêu cầu cần đạt (Chương trình 2018)');
+      out.push('');
+      const YSRC = { toan3: ['lớp 3', 'js/skill-map.js'], toan7: ['lớp 7', 'js/yccd-toan7.js'], sinhhoc7: ['KHTN 7, chủ đề Vật sống', 'js/skill-map-sinh7.js'] }[course] || [course, 'KL.skillMap.yccd'];
+      out.push('Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt ' + YSRC[0] + ' (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `' + YSRC[1] + '`.' + (req.every((y) => y.checked) ? '' : ' Mã chưa đối chiếu nguyên văn: ' + req.filter((y) => !y.checked).map((y) => y.id).join(', ') + '.'));
+      out.push('');
+      out.push('| Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |');
+      out.push('|---|---|---|---|---|---|---|');
+      req.forEach((y) => {
+        const ss = skills.filter((s) => s.yccd === y.id);
+        const qn = ss.reduce((n, s) => n + s.qs.length, 0), gn = ss.reduce((n, s) => n + KL.gen.templates(s.id).length, 0);
+        out.push('| ' + y.id + ' | ' + y.strand + ' | ' + y.content + ' | ' + y.vi.length + ' | ' + (ss.map((s) => '`' + s.id + '`').join(', ') || '**chưa có bài**') + ' | ' + qn + ' | ' + (gn || '—') + ' |');
+      });
+      out.push('');
+      const loose = skills.filter((s) => !s.yccd).map((s) => '`' + s.id + '`');
+      if (loose.length) { out.push('Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): ' + loose.join(', ') + '.'); out.push(''); }
+    }
     const plan = T.placementPlan(course);
     out.push('### "Con đang ở đâu?" (' + plan.length + ' câu)');
     out.push('');

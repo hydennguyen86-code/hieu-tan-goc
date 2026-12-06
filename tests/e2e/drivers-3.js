@@ -311,6 +311,33 @@ D['m3-muldiv-100000'] = async function (page) {
 };
 
 
+/* Expressions: 2 000 + 3 000 × 2, first a WRONG tap on "+" (the widget shows 10 000), then × and + (8 000: mixed + compare);
+ * 10 000 − 4 000 + 2 000 from the left (left-right); (2 000 + 3 000) × 2, brackets then × (brackets). The operation to tap
+ * is read from the widget's pure model (nextAt), the taps are real clicks on the sign buttons. */
+D['m3-expressions'] = async function (page) {
+  const opAt = (at) => tap(page, '[data-role="board"] [data-role="op"][data-at="' + at + '"]');
+  async function solve(example) {
+    for (let k = 0; k < 6; k++) {
+      const at = await page.evaluate((ex) => {
+        const M = KL.widgets['m3-expressions/order-lab'].model, btns = document.querySelectorAll('.step-body[data-step="explore"] [data-role="board"] [data-role="op"]');
+        if (!btns.length) return -1;
+        return M.nextAt(M.tokenize(document.querySelector('.step-body[data-step="explore"] [data-role="board"]').getAttribute('data-expr')));
+      }, example);
+      if (at < 0) return;
+      await opAt(at);
+    }
+  }
+  await pick(page, 'expr', '0');
+  await opAt(1);                                             // "+" first: the wrong order
+  const shown = await page.locator(EX + '[data-role="wrong"]').getAttribute('data-value');
+  if (shown !== '10000') throw new Error('m3-expressions: the wrong order should show 10 000, got ' + shown);
+  await solve(0);
+  await waitAll(page, 'm3-expressions', ['mixed', 'compare']);
+  await pick(page, 'expr', '2'); await solve(2);
+  await pick(page, 'expr', '4'); await solve(4);
+  await waitAll(page, 'm3-expressions', ['mixed', 'left-right', 'brackets', 'compare']);
+};
+
 /* ---- Khoa học 3 (plants, animals, digestion, climate) and Roman numerals ---- */
 
 /* Plant lab: game 1, pick each part card and tap its "?" on the plant; game 2, change ONE thing for plant B

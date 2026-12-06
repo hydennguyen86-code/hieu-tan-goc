@@ -236,8 +236,8 @@
       '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="' + INK + '"/>';
     var tx = lx;
     if (num) {
-      s += '<circle class="stop-num" cx="' + (lx + 12) + '" cy="' + (ly - 7) + '" r="13" fill="' + (on ? HL : '#fff') + '" stroke="' + color + '" stroke-width="2.5"/>' + T(lx + 12, ly, String(num), String(num), 18, color);
-      tx = lx + 32;
+      s += '<circle class="stop-num" cx="' + (lx + 12) + '" cy="' + (ly - 7) + '" r="16" fill="' + (on ? HL : '#fff') + '" stroke="' + color + '" stroke-width="2.5"/>' + T(lx + 12, ly + 1, String(num), String(num), 22, color);
+      tx = lx + 34;
     }
     return s + T(tx, ly, vi, en, 22, on ? color : INK, 'start');
   }
@@ -257,7 +257,7 @@
       tag(B, 214, 186, PIN.liver, PART.liver.vi, PART.liver.en, '#7c2d12', 0, true) +
       tag(B, 214, 252, PIN.pancreas, PART.pancreas.vi, PART.pancreas.en, '#a16207', 0, true);
     s += '<rect x="212" y="292" width="180" height="70" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' +
-      T(302, 322, 'nằm ngoài ống', 'outside the tube', 20, MUTED);
+      T(302, 322, 'nằm ngoài ống', 'outside the tube', 22, MUTED);
     return card(s, 380);
   }
 

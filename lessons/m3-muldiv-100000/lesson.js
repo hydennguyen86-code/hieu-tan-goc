@@ -52,22 +52,22 @@
   /* ---------- chain 4: mental maths with round thousands (plain number cards, counted: <g class="ncard">) ---------- */
   function ncard(x, y, label, value, fill, ink, w) {
     w = w || 70;
-    return '<g class="ncard" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/>' + num(x + w / 2, y + 23, label, 18, INK) + '</g>';
+    return '<g class="ncard" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/>' + num(x + w / 2, y + 24, label, 22, INK) + '</g>';
   }
   var picMentalMul = card((function () {
     var s = '';
     for (var g = 0; g < 4; g++) {
       var gx = 10 + g * 96;
       s += '<rect x="' + gx + '" y="8" width="88" height="96" rx="12" fill="#fff" stroke="#be123c" stroke-width="2" stroke-dasharray="6 5"/>';
-      s += ncard(gx + 9, 18, '10 000', 10000, '#fda4af', '#be123c') + ncard(gx + 9, 62, '10 000', 10000, '#fda4af', '#be123c');
+      s += ncard(gx + 5, 18, '10 000', 10000, '#fda4af', '#be123c', 78) + ncard(gx + 5, 62, '10 000', 10000, '#fda4af', '#be123c', 78);
     }
-    return s + num(200, 148, '20 000 × 4 = 80 000', 30, INK) + T(200, 186, '2 chục nghìn × 4 = 8 chục nghìn', '2 ten thousands × 4 = 8 ten thousands', { size: 20, weight: 800, fill: '#be123c' });
+    return s + num(200, 148, '20 000 × 4 = 80 000', 30, INK) + T(200, 186, '2 chục nghìn × 4 = 8 chục nghìn', '2 ten thousands × 4 = 8 ten thousands', { size: 22, weight: 800, fill: '#be123c' });
   })(), 214);
   var picMentalDiv = card((function () {
     var s = '<path d="M30,52 q0,-12 12,-12 H190 l10,-12 l10,12 H358 q12,0 12,12" fill="none" stroke="' + INK + '" stroke-width="3"/>' + num(200, 22, '36 000', 22, INK);
     for (var i = 0; i < 6; i++) s += '<rect class="bar" data-role="part" data-value="6000" x="' + (30 + i * 56.7).toFixed(1) + '" y="60" width="56.7" height="40" rx="4" fill="' + (i === 0 ? '#fde68a' : '#bfdbfe') + '" stroke="' + (i === 0 ? '#b45309' : '#1d4ed8') + '" stroke-width="3"/>' +
-      num((30 + i * 56.7 + 28.3).toFixed(1), 87, '6 000', 18, INK);
-    return s + num(200, 148, '36 000 : 6 = 6 000', 30, INK) + T(200, 186, '36 nghìn : 6 = 6 nghìn', '36 thousand ÷ 6 = 6 thousand', { size: 20, weight: 800, fill: '#6d28d9' });
+      num((30 + i * 56.7 + 28.3).toFixed(1), 87, '6 000', 20, INK);
+    return s + num(200, 148, '36 000 : 6 = 6 000', 30, INK) + T(200, 186, '36 nghìn : 6 = 6 nghìn', '36 thousand ÷ 6 = 6 thousand', { size: 22, weight: 800, fill: '#6d28d9' });
   })(), 214);
 
   /* ---------- chain 5: choosing × or : from a bar diagram ---------- */
@@ -97,7 +97,7 @@
 
   KL.registerLesson({
     id: 'm3-muldiv-100000',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('12 408 : 4 = ? Lan ra 312. Cùng đặt tính nhân, chia số có năm chữ số và không bỏ quên số 0.', '12 408 ÷ 4 = ? Lan gets 312. Let\'s multiply and divide five-digit numbers in columns and keep every 0.'),
 

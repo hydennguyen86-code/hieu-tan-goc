@@ -35,7 +35,7 @@
   /* ten small cards in two rows of five, an arrow, one big card; labels under */
   function tenToOne(place, bigLabel, bigFill, bigInk, left, right) {
     var s = '', i, w = place === 'tenThousands' ? 68 : 64, gap = place === 'tenThousands' ? 8 : 10, x0 = 200 - (5 * w + 4 * gap) / 2;
-    for (i = 0; i < 10; i++) s += M.numCard(x0 + (i % 5) * (w + gap), 10 + Math.floor(i / 5) * 44, place, { w: w, h: 36, size: 18 });
+    for (i = 0; i < 10; i++) s += M.numCard(x0 + (i % 5) * (w + gap), 10 + Math.floor(i / 5) * 44, place, { w: w, h: 36 });
     s += arrow(200, 96, 200, 122, MUTED);
     s += '<g class="big-card">' + rect(126, 128, 148, 46, bigFill, bigInk, 4, 8) + num(200, 161, bigLabel, 28, bigInk) + '</g>';
     return card(s + lbl(100, 206, left[0], left[1], left[2]) + lbl(300, 206, right[0], right[1], right[2]), 244);
@@ -101,7 +101,7 @@
   })(), 212);
 
   /* ---------- chain 4: what a digit is worth ---------- */
-  var picFives = card(M.houseSvg(55555, { y: 4 }) + M.PLACES.map(function (p, i) { return num(M.colC(i), 166, F(p.size * 5), 20, p.ink); }).join(''), 180);
+  var picFives = card(M.houseSvg(55555, { y: 4 }) + M.PLACES.map(function (p, i) { return num(M.colC(i), 166, F(p.size * 5), 22, p.ink); }).join(''), 180);
   var picValue27845 = card(M.houseSvg(27845, { y: 4, hi: ['thousands'] }) + arrow(M.colC(1), 140, M.colC(1) + 60, 166, TH.ink) +
     num(M.colC(1) + 120, 184, '7 000', 34, TH.ink), 200);
 
@@ -120,7 +120,7 @@
       var big = k % 5 === 0 || k === 4, d = big ? 14 : 9;
       s += '<line class="kmark" data-value="' + k * 10000 + '" x1="' + fx(k * 10000) + '" y1="' + (110 - d) + '" x2="' + fx(k * 10000) + '" y2="' + (110 + d) + '" stroke="' + INK + '" stroke-width="' + (big ? 4 : 2.5) + '"/>';
     }
-    s += num(fx(0), 150, '0', 20, INK) + num(fx(40000) - 4, 150, '40 000', 20, INK, 'end') + num(fx(50000) + 4, 150, '50 000', 20, INK, 'start') + num(fx(100000) - 4, 150, '100 000', 20, INK);
+    s += num(fx(0), 150, '0', 22, INK) + num(fx(40000) - 4, 150, '40 000', 22, INK, 'end') + num(fx(50000) + 4, 150, '50 000', 22, INK, 'start') + num(fx(100000) - 4, 150, '100 000', 22, INK);
     s += '<line x1="' + fx(46700) + '" y1="56" x2="' + fx(46700) + '" y2="101" stroke="' + RED + '" stroke-width="3"/><circle class="pin" data-value="46700" cx="' + fx(46700) + '" cy="110" r="8" fill="' + RED + '" stroke="#fff" stroke-width="2.5"/>' +
       num(fx(46700), 48, '46 700', 24, RED);
     return s;
@@ -143,7 +143,7 @@
         T(x + 165, y + 150, title[0], title[1], { size: 24, weight: 800, fill: INK }) + T(x + 165, y + 210, sum[0], sum[1], { size: 26, weight: 800, fill: ink });
     }
     var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>', i, inner = '';
-    for (i = 0; i < 10; i++) inner += M.numCard(42 + (i % 5) * 58, 34 + Math.floor(i / 5) * 32, 'thousands', { w: 52, h: 26, size: 18 });
+    for (i = 0; i < 10; i++) inner += M.numCard(42 + (i % 5) * 58, 34 + Math.floor(i / 5) * 32, 'thousands', { w: 52, h: 26 });
     inner += rect(120, 100, 130, 36, TT.block, TT.ink, 3, 6) + num(185, 126, '10 000', 24, INK);
     s += cell(20, 20, inner, ['10 nhỏ đổi 1 lớn', '10 small make 1 big'], ['10 nghìn = 10 000', '10 thousands = 10 000'], TH.ink, TT.ink);
     inner = '';
@@ -183,7 +183,7 @@
 
   KL.registerLesson({
     id: 'm3-numbers-100000',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Cô đọc “ba mươi nghìn không trăm năm mươi”, con viết thế nào? Cùng xếp thẻ số đến 100 000.', 'The teacher says “thirty thousand fifty”. How do you write it? Build numbers up to 100 000 with number cards.'),
 

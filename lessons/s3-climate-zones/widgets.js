@@ -442,10 +442,10 @@
     [extra, card, out, msg].forEach(function (x) { wrap.appendChild(x); });
 
     function iconSvg(ids, labels) {
-      var W = 170, w = W * ids.length, s = '<svg viewBox="0 0 ' + w + ' 140" xmlns="http://www.w3.org/2000/svg" style="width:' + (ids.length > 1 ? 100 : 46) + '%;max-width:' + (W * ids.length * 1.2) + 'px">';
+      var W = 170, w = W * ids.length, s = '<svg viewBox="0 0 ' + w + ' 156" xmlns="http://www.w3.org/2000/svg" style="width:' + (ids.length > 1 ? 100 : 46) + '%;max-width:' + (W * ids.length * 1.2) + 'px">';
       ids.forEach(function (id, i) {
         s += art(id, W / 2 + W * i, 50, 1.05);
-        if (labels) s += T(W / 2 + W * i, 108, labels[i].vi, labels[i].en, { size: 22, weight: 800, fill: C.ink });
+        if (labels) s += T(W / 2 + W * i, 112, labels[i].vi, labels[i].en, { size: Math.min(30, Math.floor((W - 8) / (labels[i].vi.length * 0.56))), weight: 800, fill: C.ink });   // longest name (Chim cánh cụt) shrinks to fit its 170-wide slot
       });
       return s + '</svg>';
     }

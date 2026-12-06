@@ -3,7 +3,7 @@
 
   var lesson = {
     "id": "c7-formula-check",
-    "version": 1,
+    "version": 2,
     "minutes": 12,
     "summary": {
       "vi": "Tìm và sửa lỗi công thức.",
@@ -265,8 +265,8 @@
           {
             "lesson": "c7-formula-write",
             "note": {
-              "vi": "Dùng kiến thức ở bài trước để kiểm tra hai phía của ví dụ mới.",
-              "en": "Apply the previous lesson to check both sides of this example."
+              "vi": "Ở bài trước con lập công thức từ hai hoá trị. Giờ dùng chính hai hoá trị ấy để dò lỗi trong một công thức.",
+              "en": "In the previous lesson you wrote a formula from two valencies. Now use those valencies to spot an error."
             }
           }
         ]
@@ -557,6 +557,52 @@
                 }
               }
             ]
+          },
+          {
+            "id": "a-bridge",
+            "type": "mcq",
+            "kind": "connect",
+            "prompt": {
+              "vi": "Thẻ ghi Al₃O₂. Al hoá trị III, O hoá trị II. Con sửa thế nào để hai tích cùng bằng 6?",
+              "en": "A card reads Al₃O₂. Aluminium has valency III and oxygen valency II. How can you make both products 6?"
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "Viết Al₂O₃",
+                  "en": "Write Al₂O₃"
+                },
+                "feedback": {
+                  "vi": "Hai Al góp 6 và ba O góp 6. Cặp 2 và 3 không rút gọn được.",
+                  "en": "Two Al give 6 and three O give 6. The pair 2 and 3 cannot be reduced."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "Giữ Al₃O₂",
+                  "en": "Keep Al₃O₂"
+                },
+                "feedback": {
+                  "vi": "Ba Al góp 9, hai O góp 4. Hai tích chưa cân.",
+                  "en": "Three Al give 9 and two O give 4. The products do not match."
+                }
+              },
+              {
+                "text": {
+                  "vi": "Viết Al₆O₆",
+                  "en": "Write Al₆O₆"
+                },
+                "feedback": {
+                  "vi": "6 là tổng hoá trị cần đạt mỗi bên. Con phải chia cho hoá trị để tìm chỉ số.",
+                  "en": "6 is the total for each side. Divide by each valency to find the subscripts."
+                }
+              }
+            ],
+            "explain": {
+              "vi": "Dùng tổng chung 6 từ bài lập công thức. Chia cho 3 được 2 Al, chia cho 2 được 3 O.",
+              "en": "Reuse the common total of 6. Divide by 3 for 2 Al and by 2 for 3 O."
+            }
           }
         ]
       },
@@ -643,7 +689,28 @@
   lesson.steps.hook.figure = { svg: KL.svg.card(T(200, 105, 'Mg     Cl', 'Mg     Cl', { size: 44, weight: 800, fill: '#153054' }), 170),
     alt: { vi: 'Thẻ kí hiệu Mg     Cl', en: 'Symbol card Mg     Cl' } };
   lesson.steps.why.blocks[0].items = points.map(function (_, i) { return diagram(i); });
-  lesson.steps.summary.figure = diagram(2);
+  // The same example and visual order carry through all three short lessons.
+  var bridge = [
+    ['Tìm hoá trị', 'Find valency', 'MgCl₂  →  Mg (II)'],
+    ['Lập công thức', 'Write the formula', 'Mg (II) + Cl (I)  →  MgCl₂'],
+    ['Kiểm tra', 'Check the ratio', '1 × 2 = 2 × 1']
+  ].map(function (row, i) {
+    var y = 12 + 106 * i, active = i === 2;
+    return '<rect x="20" y="' + y + '" width="360" height="89" rx="15" fill="' + (active ? '#cfe3ff' : '#f2f5fa') + '" stroke="' + (active ? '#1e40af' : '#8496b1') + '" stroke-width="2"/>' +
+      T(200, y + 26, row[0], row[1], { size: 20, weight: 700, fill: '#153054' }) +
+      T(200, y + 76, row[2], row[2], { size: 23, weight: 700, fill: '#153054' }) +
+      (i < 2 ? KL.svg.arrow(200, y + 91, 200, y + 103, '#374e69', 2) : '');
+  }).join('');
+  lesson.steps.summary.figure = {
+    svg: KL.svg.card(bridge, 323),
+    alt: {"vi": "MgCl₂: một Mg hoá trị II và hai Cl hoá trị I. Cặp chỉ số 1 và 2 cân hai tích. Kiểm lại từng tích được 2.", "en": "MgCl₂: one Mg of valency II and two Cl of valency I. Subscripts 1 and 2 balance the products. Both products equal 2."},
+    caption: {"vi": "Dùng lại cách lập công thức. Hai tích phải bằng nhau và chỉ số ở tỉ lệ nhỏ nhất.", "en": "Reuse the formula rule. Both products must match and the subscripts must be in the simplest ratio."}
+  };
+  lesson.steps.apply.figure = {
+    svg: KL.svg.card(T(200, 62, "Al (III)     O (II)", "Al (III)     O (II)", { size: 32, weight: 800, fill: '#153054' }) +
+      T(200, 110, "Al₃O₂", "Al₃O₂", { size: 24, weight: 700, fill: '#153054' }), 145),
+    alt: {"vi": "Thẻ ghi Al₃O₂, Al hoá trị III và O hoá trị II.", "en": "Card showing Al₃O₂, aluminium of valency III and oxygen of valency II."}
+  };
   lesson.steps.summary.keyPoints = points.map(function (_, i) { return diagram(i); });
   KL.registerLesson(lesson);
 })();

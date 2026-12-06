@@ -14,7 +14,7 @@ const L = require('./lib');
     assert.equal(await page.locator('[data-view="science-paths"] [data-course="sinhhoc8"]').count(), 1);
     await page.click('[data-view="science-paths"] [data-course="sinhhoc8"] a[href="#/subject/sinhhoc8"]');
     await page.waitForSelector('.course-page[data-course="sinhhoc8"]');
-    assert.equal(await page.locator('[data-role="science-skills"] li').count(), 18);
+    assert.equal(await page.locator('[data-role="science-skills"] li').count(), 36);
     await L.assertNoHScroll(page, 'Sinh 8');
     await page.click('[data-role="science-skills"] a[href^="#/today/where"]');
     await page.click('[data-act="where-start"]');
@@ -51,6 +51,6 @@ const L = require('./lib');
     const report = page.locator('[data-path-report="' + child + '"][data-course="sinhhoc8"] [data-report="last-review"]');
     assert.match(await report.innerText(), /đúng/);
     assert.deepEqual(errors, []);
-    console.log('Sinh 8: 18 kỹ năng, kiểm tra đầu vào, luyện, ôn câu khác và báo cáo tại 390 px.');
+    console.log('Sinh 8: 36 kỹ năng, kiểm tra đầu vào, luyện, ôn câu khác và báo cáo tại 390 px.');
   } finally { await browser.close(); }
 })().catch((err) => { console.error(err); process.exitCode = 1; });

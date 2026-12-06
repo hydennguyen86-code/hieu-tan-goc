@@ -220,7 +220,7 @@
 
   KL.registerLesson({
     id: 'm3-measure',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('Hai cục tẩy đều “khoảng 4 cm” mà vẫn khác nhau. Con sẽ chọn đúng đơn vị: mm, cm, g, kg, ml, lít, °C.', 'Two erasers are both “about 4 cm” yet different. Pick the right unit: mm, cm, g, kg, ml, litre, °C.'),
 

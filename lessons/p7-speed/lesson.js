@@ -216,9 +216,26 @@
     return s + '</svg>';
   })();
 
+  // The same 12 m/s example reappears before the braking phase of the next lesson.
+  var bridgeGraph = KL.svg.card(
+    '<path d="M56 200H348 M56 200V49" fill="none" stroke="#152e48" stroke-width="3"/>' +
+    '<path d="M56 200L306 64" stroke="#0369a1" stroke-width="5"/>' +
+    '<path d="M56 64H306V200" fill="none" stroke="#48617c" stroke-width="2" stroke-dasharray="5 5"/>' +
+    KL.svg.t(31, 70, '24', '24', { size: 23, fill: '#152e48' }) +
+    KL.svg.t(310, 228, '2 s', '2 s', { size: 23, fill: '#152e48' }) +
+    KL.svg.t(104, 36, 's (m)', 's (m)', { size: 23, fill: '#152e48' }) +
+    KL.svg.t(348, 187, 't', 't', { size: 23, fill: '#152e48' }), 249);
+  var speedBridge = KL.svg.card(
+    KL.svg.t(200, 43, 'Một phép tính, hai cách dùng', 'One rule, two uses', { size: 20, fill: '#152e48' }) +
+    '<rect x="33" y="81" width="334" height="63" rx="12" fill="#dbeafe"/>' +
+    KL.svg.t(200, 120, '24 m : 2 s = 12 m/s', '24 m / 2 s = 12 m/s', { size: 23, fill: '#152e48' }) +
+    KL.svg.arrow(200, 147, 200, 174, '#31557a', 2) +
+    '<rect x="33" y="178" width="334" height="57" rx="12" fill="#ede9fe"/>' +
+    KL.svg.t(200, 214, '12 m/s × 1 s = 12 m', '12 m/s × 1 s = 12 m', { size: 23, fill: '#152e48' }), 252);
+
   KL.registerLesson({
     id: 'p7-speed',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Bạn chạy xa hơn có chắc là nhanh hơn không? Cách so nhanh chậm cho công bằng, và cách đọc cả một chuyến đi từ một đồ thị.', en: 'Is the runner who goes further really faster? How to compare fairly, and how to read a whole trip from one graph.' },
 
@@ -356,6 +373,7 @@
           alt: { vi: 'Sơ đồ: TỐC ĐỘ ở giữa. Năm nhánh: so trong cùng quãng đường hoặc cùng thời gian; v = s : t; 1 m/s = 3,6 km/h; tốc độ trung bình bằng tổng quãng đường chia tổng thời gian (đoạn 2 m/s kéo dài hơn đoạn 6 m/s); đồ thị quãng đường – thời gian: dốc hơn là nhanh hơn, nằm ngang là đứng yên.', en: 'Diagram: SPEED in the middle. Five branches: compare over the same distance or the same time; v = s / t; 1 m/s = 3.6 km/h; average speed is total distance over total time (the 2 m/s part lasts longer than the 6 m/s part); distance-time graph: steeper is faster, flat is standing still.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
+          { svg: speedBridge, alt: {"vi": "Đọc 24 m trong 2 s được 12 m/s. Tốc độ này nhân 1 s cho 12 m trước khi phanh.", "en": "24 m in 2 s gives 12 m/s. Multiply by 1 s to get the 12 m travelled before braking."}, text: {"vi": "Đọc đồ thị rồi tính đoạn xe đi trước khi phanh.", "en": "Read the graph, then find how far the vehicle goes before braking."} },
           { svg: picSameTime, alt: { vi: 'Cùng thời gian, ai đi xa hơn thì nhanh hơn.', en: 'Same time: whoever goes further is faster.' },
             text: { vi: 'So nhanh chậm: cùng thời gian, hoặc cùng quãng đường.', en: 'To compare, use the same time or the same distance.' } },
           { svg: picFormula, alt: { vi: 'v = s : t.', en: 'v = s / t.' },
@@ -459,6 +477,53 @@
           alt: { vi: 'Đồ thị quãng đường – thời gian của một bạn đi học: đoạn P đi lên trong 6 phút đầu, đoạn Q nằm ngang từ phút 6 đến phút 9, đoạn R đi lên dốc hơn từ phút 9 đến phút 13.', en: 'Distance-time graph of a trip to school: part P rises during the first 6 minutes, part Q is flat from minute 6 to 9, part R rises more steeply from minute 9 to 13.' },
           caption: { vi: 'Đồ thị chuyến đi học của bạn Vy (số minh hoạ).', en: 'Graph of Vy\'s trip to school (illustrative numbers).' } },
         questions: [
+          {
+            "id": "a-graph-reaction",
+            "type": "mcq",
+            "kind": "connect",
+            "prompt": {
+              "vi": "Xe đi đều như trên đồ thị. Sau 1 giây mà người lái chưa đạp phanh, xe đã đi được bao xa?",
+              "en": "The vehicle moves steadily as shown. How far does it travel in 1 second before the driver brakes?"
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "12 m",
+                  "en": "12 m"
+                },
+                "feedback": {
+                  "vi": "Đồ thị cho 24 m trong 2 s. Mỗi giây xe đi 12 m.",
+                  "en": "The graph shows 24 m in 2 s. The vehicle travels 12 m each second."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "24 m",
+                  "en": "24 m"
+                },
+                "feedback": {
+                  "vi": "24 m là quãng đường của cả 2 giây trên đồ thị.",
+                  "en": "24 m is the distance over both seconds shown."
+                }
+              },
+              {
+                "text": {
+                  "vi": "48 m",
+                  "en": "48 m"
+                },
+                "feedback": {
+                  "vi": "Muốn tìm quãng đường trong một giây, chia 24 m cho 2 thay vì nhân.",
+                  "en": "For the distance in one second, divide 24 m by 2 instead of multiplying."
+                }
+              }
+            ],
+            "explain": {
+              "vi": "Đọc 24 m trong 2 s để tìm 12 m/s. Trong giây phản ứng, xe đi 12 m.",
+              "en": "Read 24 m in 2 s to find 12 m/s. In one second of reaction time the vehicle travels 12 m."
+            },
+            "figure": { svg: bridgeGraph, alt: {"vi": "Đồ thị đi thẳng từ 0 m lúc 0 s đến 24 m lúc 2 s.", "en": "A straight line from 0 m at 0 s to 24 m at 2 s."} }
+          },
           { id: 'a-trip', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Nhìn đồ thị chuyến đi học của Vy, câu chuyện nào đúng với chuyến đi?', en: 'Look at the graph of Vy\'s trip. Which story fits it?' },
             options: [

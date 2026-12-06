@@ -18,8 +18,8 @@
     S('p7-method-data', 'p7-methods', 'đọc và xử lý số đo', 'reading and processing measurements', 'c-avg c-range p-avg'),
     S('p7-force-friction', 'p7-friction', 'nhận biết và vận dụng lực ma sát', 'recognising and applying friction', 'c-static c-truck p-slope p-error p-double p-area p-number p-order p-sort a-rain a-tread a-lock a-increase'),
     S('p7-speed-calc', 'p7-speed', 'tính tốc độ và đổi đơn vị', 'calculating and converting speed', 'c-who p-fair p-error p-gate p-convert p-average a-sign a-speedo'),
-    S('p7-speed-graph', 'p7-speed', 'đọc đồ thị quãng đường–thời gian', 'reading distance–time graphs', 'c-higher p-shape p-late a-trip a-read-speed'),
-    S('p7-road-safety', 'p7-braking', 'tốc độ và khoảng cách an toàn', 'speed and safe following distance', 'c-react c-four c-phone p-phases p-error p-phone p-sort p-connect p-react p-three a-cross a-school a-seconds a-gap-seconds'),
+    S('p7-speed-graph', 'p7-speed', 'đọc đồ thị quãng đường–thời gian', 'reading distance–time graphs', 'c-higher p-shape p-late a-trip a-read-speed a-graph-reaction'),
+    S('p7-road-safety', 'p7-braking', 'tốc độ và khoảng cách an toàn', 'speed and safe following distance', 'c-react c-four c-phone p-phases p-error p-phone p-sort p-connect p-react p-three a-cross a-school a-seconds a-gap-seconds a-speed-bridge'),
     S('p7-sound-travel', 'p7-sound', 'nguồn âm và sự truyền âm', 'sound sources and transmission', 'c-travel p-wind p-bell p-media p-louder-faster a-thunder a-desk'),
     S('p7-sound-pitch', 'p7-sound', 'phân biệt độ cao và độ to của âm', 'distinguishing pitch and loudness', 'c-loud-speed p-graphs p-sort p-freq a-whistle a-ears'),
     S('p7-echo', 'p7-sound-reflection', 'nhận biết tiếng vang và tính khoảng cách', 'recognising echoes and calculating distance', 'c-delay c-sonar p-farther p-well p-connect p-order a-depth'),
@@ -47,9 +47,9 @@
     S('c7-valence-read', 'c7-valence', 'xác định hóa trị từ công thức', 'finding valency from a formula', 'c-ph3 p-copper p-sort-valence a-co'),
     S('c7-formula-build', 'c7-valence', 'lập và kiểm tra công thức theo hóa trị', 'writing and checking formulas using valency', 'c-cacl p-cross-error p-iron-ii p-silane p-coef a-peroxide'),
     S('c7-mass-percent', 'c7-valence', 'đọc thành phần và tính phần trăm khối lượng', 'reading composition and calculating mass percentages', 'c-water-percent p-percent a-urea a-hematite'),
-    S('c7-valence-from-formula', 'c7-valence-read', 'tìm hoá trị từ công thức', 'finding valency from a formula', 'c-mgo p-ferric p-copper-change p-aluminium p-sulfur a-rust a-smoke'),
-    S('c7-formula-write-ratio', 'c7-formula-write', 'chọn tỉ lệ chỉ số và lập công thức', 'choosing subscripts and writing a formula', 'c-calcium p-aluminium p-magnesium p-iron p-potassium a-lime a-salt'),
-    S('c7-formula-check-error', 'c7-formula-check', 'kiểm tra và sửa lỗi công thức', 'checking and fixing formula errors', 'c-count p-reduce p-swap p-prefix p-product a-label a-label-salt')
+    S('c7-valence-from-formula', 'c7-valence-read', 'tìm hoá trị từ công thức', 'finding valency from a formula', 'c-mgo p-ferric p-copper-change p-aluminium p-sulfur a-rust a-smoke a-bridge'),
+    S('c7-formula-write-ratio', 'c7-formula-write', 'chọn tỉ lệ chỉ số và lập công thức', 'choosing subscripts and writing a formula', 'c-calcium p-aluminium p-magnesium p-iron p-potassium a-lime a-salt a-bridge'),
+    S('c7-formula-check-error', 'c7-formula-check', 'kiểm tra và sửa lỗi công thức', 'checking and fixing formula errors', 'c-count p-reduce p-swap p-prefix p-product a-label a-label-salt a-bridge')
   ];
 
   var toan3 = [
@@ -86,8 +86,10 @@
     S('m5-mul', 'm3-muldiv-100000', 'nhân số có năm chữ số với số có một chữ số', 'multiplying a five-digit number by a one-digit number', 'c-mul p-mul p-mul-error p-whatif a-connect'),
     S('m5-div', 'm3-muldiv-100000', 'chia số có năm chữ số cho số có một chữ số', 'dividing a five-digit number by a one-digit number', 'c-zero c-mental p-div-zero p-div-error p-rem p-mental a-eggs a-check'),
     S('m5-story', 'm3-muldiv-100000', 'bài toán nhân, chia có hai bước', 'two-step word problems with multiplying and dividing', 'c-story p-choose-sort a-two-step'),
+    S('ex-order', 'm3-expressions', 'thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau', 'order of operations: multiply and divide before adding and subtracting', 'c-mixed p-first p-mixed p-error a-shop a-connect'),
+    S('ex-left', 'm3-expressions', 'biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia', 'expressions with brackets, or with only + − or only × :', 'c-brackets c-left p-left p-brackets p-whatif p-order a-sets a-write'),
     S('ro-read', 'm3-roman', 'đọc, viết số La Mã', 'reading and writing Roman numerals', 'c-four c-order p-read p-error p-whatif p-yes p-sum a-next a-sort'),
-    S('ro-clock', 'm3-roman', 'số La Mã trên mặt đồng hồ', 'Roman numerals on a clock face', 'p-connect a-clock'),
+    S('ro-clock', 'm3-roman', 'số La Mã trên mặt đồng hồ', 'Roman numerals on a clock face', 'p-connect p-clock-eleven p-clock-half a-clock a-clock-later'),
     S('km-convert', 'm3-km', 'đổi ki-lô-mét, mét, mi-li-mét', 'converting kilometres, metres and millimetres', 'c-km-m c-mm c-order p-km-m p-error p-yes a-way'),
     S('km-unit', 'm3-km', 'chọn đơn vị đo độ dài cho hợp lý', 'choosing a sensible unit of length', 'p-unit p-whatif p-mm p-connect a-sign a-est a-sort'),
     S('sy-axis', 'm3-symmetry', 'đường đối xứng của một hình', 'lines of symmetry of a shape', 'c-most p-diag p-error p-size p-many p-total p-grid a-letter a-cut'),
@@ -109,7 +111,7 @@
       'mo-count': 't3-wallet t3-tickets', 'mo-change': 't3-change', 'm5-mul': 't3-mul5 t3-tanks', 'm5-div': 't3-div5 t3-div-rem5 t3-seedlings t3-check-div' }),
     'exam:toan3-t5': T({ 'dt-read': 't3-trees-most', 'dt-calc': 't3-trees-total t3-trees-diff t3-tally t3-toys', 'n5-read': 't3-read-num t3-prev',
       'n5-compare': 't3-order5', 'm5-div': 't3-notebooks', 'pa-area': 't3-area-review', 'pa-peri': 't3-square-review', 'ms-convert': 't3-bottles',
-      'ch-kind': 't3-certain t3-impossible t3-possible' }),
+      'ex-order': 't3-expr', 'ch-kind': 't3-certain t3-impossible t3-possible' }),
     'exam:toan7-t1': T({ 'prop-cross': 'm7-is-prop m7-find-x m7-from-product m7-solve-dec m7-lemonade m7-swap', 'prop-share': 'm7-sum m7-diff m7-books m7-chain m7-ages',
       'pq-direct': 'm7-k-direct m7-table m7-oranges m7-cakes m7-iron', 'pq-kind': 'm7-which-direct m7-which-inverse',
       'pq-inverse': 'm7-k-inverse m7-inverse-y m7-workers m7-car m7-gears' }),
@@ -120,8 +122,8 @@
       'tri-angle': 'm7-tri-angle m7-tri-side m7-tri-right m7-tri-order m7-tri-iso', 'tri-perp': 'm7-perp m7-distance m7-canal m7-oblique' }),
     'exam:toan7-t4': T({ 'tri-ineq': 'm7-ineq-which m7-ineq-third m7-ineq-count m7-ineq-iso m7-ineq-towns m7-ineq-quick m7-ineq-flat',
       'tm-centroid': 'm7-centroid m7-centroid-ag m7-centroid-gm m7-centroid-bg m7-median-def', 'tm-bisector': 'm7-incenter-equal m7-incenter-dist' }),
-    'exam:toan7-t5': T({ 'prism-volume': 'm7-box-volume m7-cube-volume m7-tank m7-cube-double m7-prism-volume m7-quad-prism m7-tent',
-      'prism-faces': 'm7-box-edges m7-prism-faces m7-prism-side', 'prism-lateral': 'm7-box-lateral m7-cube-lateral m7-prism-lateral', 'prop-cross': 'm7-rv-prop', 'pq-direct': 'm7-rv-direct', 'pq-inverse': 'm7-rv-inverse',
+    'exam:toan7-t5': T({ 'box-cube': 'm7-box-volume m7-cube-volume m7-tank m7-cube-double m7-box-edges',
+      'prism-volume': 'm7-prism-volume m7-quad-prism m7-tent', 'prism-faces': 'm7-prism-faces m7-prism-side', 'prism-lateral': 'm7-box-lateral m7-cube-lateral m7-prism-lateral', 'prop-cross': 'm7-rv-prop', 'pq-direct': 'm7-rv-direct', 'pq-inverse': 'm7-rv-inverse',
       'prop-share': 'm7-rv-share', 'poly-value': 'm7-rv-value', 'poly-collect': 'm7-rv-collect', 'prob-value': 'm7-rv-prob', 'tri-angle': 'm7-rv-angle', 'tm-centroid': 'm7-rv-centroid' }),
     'luyen-d1-rational': T({ 'r-frac': 'd1-add d1-mix d1-solve d1-frac', 'r-sign': 'd1-neg-mult', 'real-sets': 'd1-abs', 'pow-sign': 'd1-sq' }),
     'luyen-d2-sqrt': T({ 'real-sqrt': 'd2-perfect d2-between30 d2-between70 d2-garden d2-comma d2-pm d2-closest', 'real-round': 'd2-round10 d2-round20' }),
@@ -180,18 +182,6 @@
       { id: 'mole', name: { vi: 'Mol và tỉ khối chất khí', en: 'Moles and gas density' }, skills: ['c8-ml-mass', 'c8-ml-vol', 'c8-ml-density'] },
       { id: 'acids-bases', name: { vi: 'Acid, base và thang pH', en: 'Acids, bases and pH' }, skills: ['c8-ab-ph', 'c8-ab-react'] }
     ],
-    sinhhoc7: [
-      { id: 'metabolism', name: { vi: 'Trao đổi chất và năng lượng', en: 'Metabolism and energy' }, skills: ['b7-mt-exchange', 'b7-mt-energy'] },
-      { id: 'photosynthesis', name: { vi: 'Quang hợp ở thực vật', en: 'Photosynthesis' }, skills: ['b7-ph-process', 'b7-ph-factors', 'b7-ph-adapt'] },
-      { id: 'respiration', name: { vi: 'Hô hấp tế bào', en: 'Cellular respiration' }, skills: ['b7-rs-process', 'b7-rs-link', 'b7-rs-store'] },
-      { id: 'water-nutrients', name: { vi: 'Nước và chất dinh dưỡng', en: 'Water and nutrients' }, skills: ['b7-wn-water', 'b7-wn-nutrients', 'b7-wn-apply'] },
-      { id: 'plant-transport', name: { vi: 'Trao đổi chất ở thực vật', en: 'Plant transport' }, skills: ['b7-pt-vessels', 'b7-pt-transpire', 'b7-pt-apply'] },
-      { id: 'animal-exchange', name: { vi: 'Trao đổi chất ở động vật', en: 'Animal exchange' }, skills: ['b7-ae-gas', 'b7-ae-nutrients', 'b7-ae-health'] },
-      { id: 'responses', name: { vi: 'Cảm ứng và tập tính', en: 'Responses and behaviour' }, skills: ['b7-rp-plants', 'b7-rp-light', 'b7-rp-behaviour'] },
-      { id: 'growth', name: { vi: 'Sinh trưởng và phát triển', en: 'Growth and development' }, skills: ['b7-gr-concept', 'b7-gr-meristem', 'b7-gr-factors'] },
-      { id: 'reproduction', name: { vi: 'Sinh sản ở sinh vật', en: 'Reproduction' }, skills: ['b7-re-asexual', 'b7-re-sexual', 'b7-re-apply'] },
-      { id: 'whole-body', name: { vi: 'Cơ thể là một thể thống nhất', en: 'The body as one whole' }, skills: ['b7-wb-coord', 'b7-wb-cell', 'b7-wb-health'] }
-    ],
     sinhhoc8: [
       { id: 'movement', name: { vi: 'Hệ vận động', en: 'Locomotor system' }, skills: ['b8-mv-structure', 'b8-mv-lever', 'b8-mv-health'] },
       { id: 'digestion', name: { vi: 'Dinh dưỡng và tiêu hoá', en: 'Nutrition and digestion' }, skills: ['b8-dg-organs', 'b8-dg-process', 'b8-dg-nutrition'] },
@@ -247,37 +237,6 @@
     S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3')
   ];
 
-  var sinh7 = [
-    S('b7-mt-exchange', 'b7-metabolism', 'nhận biết trao đổi chất giữa cơ thể và môi trường', 'recognising matter exchange with the environment', 'p-stop p-plant-in a-water-sport a-sort-role'),
-    S('b7-mt-energy', 'b7-metabolism', 'chuyển hoá năng lượng và mối liên hệ với quang hợp', 'energy conversion and link to photosynthesis', 'c-energy p-run-hungry p-error-pair p-connect-photo'),
-    S('b7-ph-process', 'b7-photosynthesis', 'nguyên liệu, sản phẩm và đường đi của nước trong quang hợp', 'inputs, outputs and water path in photosynthesis', 'c-wood p-sort p-soil-error p-water-path'),
-    S('b7-ph-factors', 'b7-photosynthesis', 'các yếu tố ảnh hưởng đến quang hợp và ứng dụng trồng trọt', 'factors affecting photosynthesis and farming', 'c-greenhouse p-lamp p-saturate a-shade a-density'),
-    S('b7-ph-adapt', 'b7-photosynthesis', 'cấu tạo lá, khí khổng và vai trò quang hợp trong tự nhiên', 'leaf structure, stomata and ecological role of photosynthesis', 'p-cactus p-stomata-count a-fishtank a-indoor'),
-    S('b7-rs-process', 'b7-respiration', 'nguyên liệu, sản phẩm và nơi diễn ra hô hấp tế bào', 'inputs, outputs and site of cellular respiration', 'c-products p-in-out p-where p-error p-order'),
-    S('b7-rs-link', 'b7-respiration', 'mối liên hệ quang hợp – hô hấp và nhu cầu năng lượng', 'photosynthesis–respiration link and energy demand', 'c-depend p-photo a-bedroom a-run'),
-    S('b7-rs-store', 'b7-respiration', 'yếu tố ảnh hưởng hô hấp và bảo quản nông sản', 'factors affecting respiration and storing produce', 'c-peanuts p-wet p-co2 a-soil a-store'),
-    S('b7-wn-water', 'b7-water-nutrients', 'vai trò của nước và cân bằng nước trong cơ thể', 'roles of water and body water balance', 'c-solvent p-sweat p-error p-bodywater'),
-    S('b7-wn-nutrients', 'b7-water-nutrients', 'nhóm chất dinh dưỡng và bữa ăn đủ chất', 'nutrient groups and balanced meals', 'p-plate p-lowfat a-group a-breakfast'),
-    S('b7-wn-apply', 'b7-water-nutrients', 'nước trong quang hợp, chất khoáng ở cây và thói quen uống nước', 'water in photosynthesis, plant minerals and drinking habits', 'p-connect p-hydro a-thirst'),
-    S('b7-pt-vessels', 'b7-plant-transport', 'đường đi của nước, mạch gỗ và mạch rây ở thực vật', 'water pathway, xylem and phloem in plants', 'c-tuber p-path p-vessels p-error'),
-    S('b7-pt-transpire', 'b7-plant-transport', 'thoát hơi nước qua khí khổng và điều kiện môi trường', 'transpiration through stomata and weather effects', 'c-noon p-night p-waste p-weather a-shade'),
-    S('b7-pt-apply', 'b7-plant-transport', 'nối vận chuyển với quang hợp và chăm sóc cây trồng', 'linking transport to photosynthesis and plant care', 'p-photo a-transplant a-fertiliser a-greens'),
-    S('b7-ae-gas', 'b7-animal-exchange', 'đường đi của khí oxygen ở người và động vật', 'oxygen pathway in humans and animals', 'c-o2 p-o2-order p-fish a-coal'),
-    S('b7-ae-nutrients', 'b7-animal-exchange', 'hấp thụ chất dinh dưỡng, vận chuyển và thải chất qua máu', 'nutrient absorption, transport and waste removal', 'c-faeces p-flow p-whatif p-multi a-plasma'),
-    S('b7-ae-health', 'b7-animal-exchange', 'cân bằng nước, vệ sinh ăn uống và nối với hô hấp tế bào', 'hydration, food hygiene and cellular respiration link', 'p-water a-sweat a-hygiene a-connect'),
-    S('b7-rp-plants', 'b7-responses', 'tính hướng động ở thực vật và phân biệt cảm ứng ở cây', 'plant tropisms and plant sensitivity', 'c-roots-left p-tropism p-no-nerves p-turn-pot p-opposite'),
-    S('b7-rp-light', 'b7-responses', 'thí nghiệm hướng sáng, nối với quang hợp và ứng dụng', 'phototropism experiments, photosynthesis link and applications', 'p-light-test p-shade a-trellis a-light-trap'),
-    S('b7-rp-behaviour', 'b7-responses', 'phân biệt tập tính bẩm sinh, học được và rèn thói quen', 'innate vs learned behaviour and building habits', 'c-buffalo p-behaviour a-scarecrow a-habit'),
-    S('b7-gr-concept', 'b7-growth', 'phân biệt sinh trưởng, phát triển và vòng đời sinh vật', 'distinguishing growth, development and life cycles', 'c-develop p-grow-or-develop p-frog-order p-rate'),
-    S('b7-gr-meristem', 'b7-growth', 'mô phân sinh ở thực vật và ứng dụng tỉa cành, trồng rừng', 'plant meristems and pruning or forestry applications', 'c-root-tip p-even-growth p-cut-tip a-forest a-garlic'),
-    S('b7-gr-factors', 'b7-growth', 'yếu tố ảnh hưởng sinh trưởng và phòng trừ muỗi', 'growth factors and breaking the mosquito life cycle', 'c-mosquito p-flood p-tilapia a-still-water a-sunbath'),
-    S('b7-re-asexual', 'b7-reproduction', 'sinh sản vô tính ở thực vật, động vật và nhân giống', 'asexual reproduction in plants, animals and propagation', 'c-rose p-sort p-cutting-colour p-animal-asexual a-orchid'),
-    S('b7-re-sexual', 'b7-reproduction', 'thụ phấn, thụ tinh, tạo quả hạt và thụ tinh ngoài/trong', 'pollination, fertilisation, fruit/seed formation and fertilisation types', 'c-seeds p-no-bees p-stages p-fruit-from p-fertilisation-type'),
-    S('b7-re-apply', 'b7-reproduction', 'ứng dụng sinh sản trong trồng trọt và chăn nuôi', 'applying reproduction in farming and breeding', 'p-corn a-graft a-dragon a-carp a-seedless'),
-    S('b7-wb-coord', 'b7-whole-body', 'sự phối hợp giữa các cơ quan khi cơ thể hoạt động', 'organ coordination during physical activity', 'c-messenger p-chain p-organ-role a-brain'),
-    S('b7-wb-cell', 'b7-whole-body', 'mối quan hệ giữa tế bào và toàn bộ cơ thể', 'relationship between cells and the whole organism', 'p-fish p-cell-out p-whole'),
-    S('b7-wb-health', 'b7-whole-body', 'giữ cân bằng cơ thể khi vận động và khi ốm', 'keeping body balance during exercise and illness', 'p-sweat a-water a-fever')
-  ];
 
   var sinh6 = [
     S('b6-cl-size', 'b6-cells', 'kích thước tế bào và quan sát bằng kính hiển vi', 'cell sizes and observing under a microscope', 'c-eye p-which-eye p-size-order p-cells-in-mm'),
@@ -359,5 +318,66 @@
     S('m8-sl-apply', 'm8-slope', 'ý nghĩa thực tế của hệ số góc và tung độ gốc b', 'real-world meaning of slope and y-intercept', 'taxi ramp bus-down shift-b')
   ];
 
-  KL.skillMap = { toan3: toan3, toan8: toan8, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
+  // Summaries of the Grade 7 Natural Science outcomes (GDPT 2018), not verbatim excerpts.
+  var yccdKhtn7 = {
+    vatly7: [
+      { id: 'K7-TOCDO-1', strand: 'Tốc độ', content: 'Đo và tính tốc độ', vi: ['Dùng quãng đường và thời gian tương ứng để xác định tốc độ.'], checked: false },
+      { id: 'K7-TOCDO-2', strand: 'Tốc độ', content: 'Đồ thị quãng đường – thời gian', vi: ['Đọc đồ thị để tìm quãng đường, thời gian hoặc tốc độ.'], checked: false },
+      { id: 'K7-TOCDO-3', strand: 'Tốc độ', content: 'An toàn giao thông', vi: ['Dùng tranh hoặc học liệu số để giải thích ảnh hưởng của tốc độ đến an toàn giao thông.'], checked: false }
+    ],
+    hoahoc7: [
+      { id: 'K7-HOATRI-1', strand: 'Phân tử', content: 'Hoá trị và công thức', vi: ['Dùng công thức để giải thích mối liên hệ giữa chỉ số và hoá trị.'], checked: false },
+      { id: 'K7-HOATRI-2', strand: 'Phân tử', content: 'Viết công thức', vi: ['Lập công thức của các chất và hợp chất đơn giản, thông dụng.'], checked: false }
+    ]
+  };
+  var yccdOfKhtn7 = {
+    'p7-speed-calc': 'K7-TOCDO-1', 'p7-speed-graph': 'K7-TOCDO-2', 'p7-road-safety': 'K7-TOCDO-3',
+    'c7-valence-from-formula': 'K7-HOATRI-1', 'c7-formula-write-ratio': 'K7-HOATRI-2', 'c7-formula-check-error': 'K7-HOATRI-2'
+  };
+  ly.concat(hoa).forEach(function (skill) {
+    if (yccdOfKhtn7[skill.id]) skill.yccd = yccdOfKhtn7[skill.id];
+  });
+  /* Yêu cầu cần đạt, môn Toán lớp 3: NGUYÊN VĂN Chương trình giáo dục phổ thông môn Toán 2018 (ban hành kèm Thông tư
+   * 32/2018/TT-BGDĐT), bảng "Nội dung | Yêu cầu cần đạt" của lớp 3; đối chiếu ngày 06/12/2026 với bản đăng trên
+   * hoatieu.vn/phap-luat/chuong-trinh-giao-duc-pho-thong-tong-the-mon-toan-161480. Một mã cho mỗi ô "nội dung"; mã do app đặt.
+   * Hai phân số trong mục T3-PS-1 là ảnh công thức trong bản gốc, viết lại thành chữ. Mỗi kỹ năng Toán 3 gắn đúng một mã
+   * (yccdOf3); tools/skill-coverage.js báo mã nào chưa có kỹ năng. */
+  function Y(id, strand, content, vi) { return { id: id, strand: strand, content: content, vi: vi, checked: true }; }
+  var SO = 'Số và phép tính', HH = 'Hình học và đo lường', TK = 'Một số yếu tố thống kê và xác suất';
+  var yccd3 = [
+    Y('T3-SO-1', SO, 'Số và cấu tạo thập phân của một số', ['Đọc, viết được các số trong phạm vi 10 000; trong phạm vi 100 000.', 'Nhận biết được số tròn nghìn, tròn mười nghìn.', 'Nhận biết được cấu tạo thập phân của một số.', 'Nhận biết được chữ số La Mã và viết được các số tự nhiên trong phạm vi 20 bằng cách sử dụng chữ số La Mã.']),
+    Y('T3-SO-2', SO, 'So sánh các số', ['Nhận biết được cách so sánh hai số trong phạm vi 100 000.', 'Xác định được số lớn nhất hoặc số bé nhất trong một nhóm có không quá 4 số (trong phạm vi 100 000).', 'Thực hiện được việc sắp xếp các số theo thứ tự (từ bé đến lớn hoặc ngược lại) trong một nhóm có không quá 4 số (trong phạm vi 100 000).']),
+    Y('T3-SO-3', SO, 'Làm tròn số', ['Làm quen với việc làm tròn số đến tròn chục, tròn trăm, tròn nghìn, tròn mười nghìn (ví dụ: làm tròn số 1234 đến hàng chục thì được số 1230).']),
+    Y('T3-PT-1', SO, 'Phép cộng, phép trừ', ['Thực hiện được phép cộng, phép trừ các số có đến 5 chữ số (có nhớ không quá hai lượt và không liên tiếp).', 'Nhận biết được tính chất giao hoán, tính chất kết hợp của phép cộng và mối quan hệ giữa phép cộng với phép trừ trong thực hành tính.']),
+    Y('T3-PT-2', SO, 'Phép nhân, phép chia', ['Vận dụng được các bảng nhân, bảng chia 2, 3,..., 9 trong thực hành tính.', 'Thực hiện được phép nhân với số có một chữ số (có nhớ không quá hai lượt và không liên tiếp).', 'Thực hiện được phép chia cho số có một chữ số.', 'Nhận biết và thực hiện được phép chia hết và phép chia có dư.', 'Nhận biết được tính chất giao hoán, tính chất kết hợp của phép nhân và mối quan hệ giữa phép nhân với phép chia trong thực hành tính.']),
+    Y('T3-PT-3', SO, 'Tính nhẩm', ['Thực hiện được cộng, trừ, nhân, chia nhẩm trong những trường hợp đơn giản.']),
+    Y('T3-PT-4', SO, 'Biểu thức số', ['Làm quen với biểu thức số.', 'Tính được giá trị của biểu thức số có đến hai dấu phép tính và không có dấu ngoặc.', 'Tính được giá trị của biểu thức số có đến hai dấu phép tính và có dấu ngoặc theo nguyên tắc thực hiện trong dấu ngoặc trước.', 'Xác định được thành phần chưa biết của phép tính thông qua các giá trị đã biết.']),
+    Y('T3-PT-5', SO, 'Thực hành giải quyết vấn đề liên quan đến các phép tính đã học', ['Giải quyết được một số vấn đề gắn với việc giải các bài toán có đến hai bước tính (trong phạm vi các số và phép tính đã học) liên quan đến ý nghĩa thực tế của phép tính; liên quan đến thành phần và kết quả của phép tính; liên quan đến các mối quan hệ so sánh trực tiếp và đơn giản (chẳng hạn: gấp một số lên một số lần, giảm một số đi một số lần, so sánh số lớn gấp mấy lần số bé).']),
+    Y('T3-PS-1', SO, 'Làm quen với phân số', ['Nhận biết được về 1/2, 1/3, ..., 1/9 thông qua các hình ảnh trực quan.', 'Xác định được 1/2, 1/3, ..., 1/9 của một nhóm đồ vật (đối tượng) bằng việc chia thành các phần đều nhau.']),
+    Y('T3-HH-1', HH, 'Quan sát, nhận biết, mô tả hình dạng và đặc điểm của một số hình phẳng và hình khối đơn giản', ['Nhận biết được điểm ở giữa, trung điểm của đoạn thẳng.', 'Nhận biết được góc, góc vuông, góc không vuông.', 'Nhận biết được tam giác, tứ giác.', 'Nhận biết được một số yếu tố cơ bản như đỉnh, cạnh, góc của hình chữ nhật, hình vuông; tâm, bán kính, đường kính của hình tròn.', 'Nhận biết được một số yếu tố cơ bản như đỉnh, cạnh, mặt của khối lập phương, khối hộp chữ nhật.']),
+    Y('T3-HH-2', HH, 'Thực hành đo, vẽ, lắp ghép, tạo hình gắn với một số hình phẳng và hình khối đã học', ['Thực hiện được việc vẽ góc vuông, đường tròn, vẽ trang trí.', 'Sử dụng được êke để kiểm tra góc vuông, sử dụng được compa để vẽ đường tròn.', 'Thực hiện được việc vẽ hình vuông, hình chữ nhật bằng lưới ô vuông.', 'Giải quyết được một số vấn đề liên quan đến gấp, cắt, ghép, xếp, vẽ và tạo hình trang trí.']),
+    Y('T3-DL-1', HH, 'Biểu tượng về đại lượng và đơn vị đo đại lượng', ['Nhận biết được “diện tích” thông qua một số biểu tượng cụ thể.', 'Nhận biết được đơn vị đo diện tích: cm² (xăng-ti-mét vuông).', 'Nhận biết được đơn vị đo độ dài: mm (mi-li-mét); quan hệ giữa các đơn vị m, dm, cm và mm.', 'Nhận biết được đơn vị đo khối lượng: g (gam); quan hệ giữa g và kg.', 'Nhận biết được đơn vị đo dung tích: ml (mi-li-lít); quan hệ giữa l và ml.', 'Nhận biết được đơn vị đo nhiệt độ (°C).', 'Nhận biết được mệnh giá của các tờ tiền Việt Nam (trong phạm vi 100 000 đồng); nhận biết được tờ tiền hai trăm nghìn đồng và năm trăm nghìn đồng (không yêu cầu học sinh đọc, viết số chỉ mệnh giá).', 'Nhận biết được tháng trong năm.']),
+    Y('T3-DL-2', HH, 'Thực hành đo đại lượng', ['Sử dụng được một số dụng cụ thông dụng (một số loại cân thông dụng, thước thẳng có chia vạch đến mi-li-mét, nhiệt kế,...) để thực hành cân, đo, đong, đếm.', 'Đọc được giờ chính xác đến 5 phút và từng phút trên đồng hồ.']),
+    Y('T3-DL-3', HH, 'Tính toán và ước lượng với các số đo đại lượng', ['Thực hiện được việc chuyển đổi và tính toán với các số đo độ dài (mm, cm, dm, m, km); diện tích (cm²); khối lượng (g, kg); dung tích (ml, l); thời gian (phút, giờ, ngày, tuần lễ, tháng, năm); tiền Việt Nam đã học.', 'Tính được chu vi của hình tam giác, hình tứ giác, hình chữ nhật, hình vuông khi biết độ dài các cạnh.', 'Tính được diện tích hình chữ nhật, hình vuông.', 'Thực hiện được việc ước lượng các kết quả đo lường trong một số trường hợp đơn giản (ví dụ: cân nặng của một con gà khoảng 2kg,...).', 'Giải quyết được một số vấn đề thực tiễn liên quan đến đo lường.']),
+    Y('T3-TK-1', TK, 'Thu thập, phân loại, sắp xếp các số liệu', ['Nhận biết được cách thu thập, phân loại, ghi chép số liệu thống kê (trong một số tình huống đơn giản) theo các tiêu chí cho trước.']),
+    Y('T3-TK-2', TK, 'Đọc, mô tả bảng số liệu', ['Đọc và mô tả được các số liệu ở dạng bảng.']),
+    Y('T3-TK-3', TK, 'Nhận xét về các số liệu trong bảng', ['Nêu được một số nhận xét đơn giản từ bảng số liệu.']),
+    Y('T3-XS-1', TK, 'Nhận biết và mô tả các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện', ['Nhận biết và mô tả được các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện khi thực hiện (1 lần) thí nghiệm đơn giản (ví dụ: nhận ra được hai khả năng xảy ra đối với mặt xuất hiện của đồng xu khi tung 1 lần; nhận ra được hai khả năng xảy ra đối với màu của quả bóng lấy ra từ hộp kín đựng các quả bóng có hai màu xanh hoặc đỏ;...).'])
+  ];
+  var yccdOf3 = {
+    'n4-read': 'T3-SO-1', 'n5-read': 'T3-SO-1', 'ro-read': 'T3-SO-1', 'ro-clock': 'T3-SO-1',
+    'n4-compare': 'T3-SO-2', 'n5-compare': 'T3-SO-2', 'n4-round': 'T3-SO-3', 'n5-round': 'T3-SO-3',
+    'o4-addsub': 'T3-PT-1', 'o5-add': 'T3-PT-1', 'o5-sub': 'T3-PT-1',
+    'md-meaning': 'T3-PT-2', 'md-rem': 'T3-PT-2', 'o4-muldiv': 'T3-PT-2', 'm5-mul': 'T3-PT-2', 'm5-div': 'T3-PT-2',
+    'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4', 'o5-story': 'T3-PT-5', 'm5-story': 'T3-PT-5',
+    'fr-equal': 'T3-PS-1', 'fr-compare': 'T3-PS-1', 'fr-of': 'T3-PS-1',
+    'sy-solid': 'T3-HH-1',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
+    'mo-count': 'T3-DL-1', 'ck-cal': 'T3-DL-1', 'ms-unit': 'T3-DL-2', 'ck-read': 'T3-DL-2',
+    'ms-convert': 'T3-DL-3', 'km-convert': 'T3-DL-3', 'km-unit': 'T3-DL-3', 'pa-peri': 'T3-DL-3', 'pa-area': 'T3-DL-3', 'pa-which': 'T3-DL-3',
+    'ck-dur': 'T3-DL-3', 'mo-change': 'T3-DL-3',
+    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2', 'ch-kind': 'T3-XS-1', 'ch-make': 'T3-XS-1'
+  };
+  toan3.forEach(function (s) { s.yccd = yccdOf3[s.id] || null; });
+
+  KL.skillMap = { toan3: toan3, toan8: toan8, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

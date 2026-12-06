@@ -29,11 +29,11 @@
   var figHook = card(T(52, 44, 'Minh', 'Minh', { size: 24, weight: 800, fill: '#be185d' }) + calc('-', 40000, 12350, { cx: 220, y: 8, wrong: 32350 }), 214);
 
   /* ---------- chain 1: adding with carries, 47 386 + 25 748 ---------- */
-  var picAlign = card(calc('+', 47386, 25748, { y: 14, upto: 0 }) + [4, 3, 2, 1, 0].map(function (p, i) {
-    var y = 14 + i * 40;
-    return '<rect x="250" y="' + y + '" width="22" height="22" rx="5" fill="' + P[p].fill + '" stroke="' + P[p].ink + '" stroke-width="2.5"/>' +
-      T(280, y + 19, P[p].vi.replace('hàng ', ''), P[p].en, { size: 20, weight: 800, fill: P[p].ink, anchor: 'start' });
-  }).join(''), 214);
+  var picAlign = card(calc('+', 47386, 25748, { cx: 124, y: 14, upto: 0 }) + [4, 3, 2, 1, 0].map(function (p, i) {
+    var y = 8 + i * 45;   // room for the English line under each size-22 place name
+    return '<rect x="246" y="' + y + '" width="22" height="22" rx="5" fill="' + P[p].fill + '" stroke="' + P[p].ink + '" stroke-width="2.5"/>' +
+      T(274, y + 19, P[p].vi.replace('hàng ', ''), p === 4 ? '10 thousands' : P[p].en, { size: 22, weight: 800, fill: P[p].ink, anchor: 'start' });
+  }).join(''), 240);
   var picAddOnes = card(calc('+', 47386, 25748, { y: 14, upto: 1, hi: 0 }) + ann('6 + 8', '= 14', P[0].ink) + T(325, 176, 'nhớ 1', 'carry 1', { size: 24, weight: 800, fill: RED }), 214);
   var picAddTens = card(calc('+', 47386, 25748, { y: 14, upto: 2, hi: 1 }) + ann('8 + 4 + 1', '= 13', P[1].ink, 322, 92, 28) + T(325, 176, 'nhớ 1', 'carry 1', { size: 24, weight: 800, fill: RED }), 214);
   var picAddDone = card(calc('+', 47386, 25748, { y: 14 }) + ann('= 73 134', null, PURPLE, 320, 110), 214);
@@ -52,7 +52,8 @@
   function ncard(x, y, label, value, fill, ink, gone, w) {
     w = w || 64;
     return '<g class="ncard' + (gone ? ' gone' : '') + '" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + (gone ? '#fff' : fill) + '" stroke="' + ink + '" stroke-width="2.5"' + (gone ? ' stroke-dasharray="6 5"' : '') + '/>' +
-      num(x + w / 2, y + 23, label, 18, gone ? MUTED : INK) + (gone ? '<path d="M' + (x + 4) + ',' + (y + 4) + ' L' + (x + w - 4) + ',' + (y + 28) + '" stroke="' + RED + '" stroke-width="3"/>' : '') + '</g>';
+      num(x + w / 2, y + 23, label, label.length > 5 ? 20 : 22,   // '10 000' only just fits its card at 20
+        gone ? MUTED : INK) + (gone ? '<path d="M' + (x + 4) + ',' + (y + 4) + ' L' + (x + w - 4) + ',' + (y + 28) + '" stroke="' + RED + '" stroke-width="3"/>' : '') + '</g>';
   }
   var picMentalAdd = card((function () {
     var s = '', i;
@@ -66,7 +67,7 @@
     var s = '';
     for (var i = 0; i < 9; i++) s += ncard(14 + (i % 5) * 76, 14 + Math.floor(i / 5) * 44, '10 000', 10000, '#fda4af', '#be123c', i >= 6, 70);
     return s + num(200, 140, '90 000 − 30 000 = 60 000', 28, INK) +
-      T(200, 178, '9 chục nghìn − 3 chục nghìn', '9 ten thousands − 3 ten thousands', { size: 20, weight: 800, fill: '#be123c' });
+      T(200, 178, '9 chục nghìn − 3 chục nghìn', '9 ten thousands − 3 ten thousands', { size: 22, weight: 800, fill: '#be123c' });
   })(), 214);
 
   /* ---------- chain 4: choosing the operation from a bar diagram ---------- */
@@ -107,7 +108,7 @@
 
   KL.registerLesson({
     id: 'm3-ops-100000',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('40 000 − 12 350 = ? Minh ra 32 350. Cùng đặt tính cộng, trừ số có năm chữ số và chọn đúng phép tính.', '40 000 − 12 350 = ? Minh gets 32 350. Let\'s add and subtract five-digit numbers in columns and pick the right operation.'),
 

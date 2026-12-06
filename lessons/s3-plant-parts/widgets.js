@@ -233,9 +233,9 @@
     ORDER.forEach(function (id) {
       var p = SLOT[id];
       var g = el('g', { 'data-slot': id, role: 'button', tabindex: '0', style: 'cursor:pointer', 'aria-label': 'slot ' + id });
-      g.appendChild(el('circle', { cx: p[0], cy: p[1], r: 26, fill: 'transparent' }));
-      g.appendChild(el('circle', { class: 'pp-q', cx: p[0], cy: p[1], r: 19, fill: '#fff', stroke: '#f59e0b', 'stroke-width': 4 }));
-      g.appendChild(el('text', { class: 'pp-q', x: p[0], y: p[1] + 8, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 800, fill: '#b45309', text: '?' }));
+      g.appendChild(el('circle', { cx: p[0], cy: p[1], r: 30, fill: 'transparent' }));
+      g.appendChild(el('circle', { class: 'pp-q', cx: p[0], cy: p[1], r: 23, fill: '#fff', stroke: '#f59e0b', 'stroke-width': 4 }));
+      g.appendChild(el('text', { class: 'pp-q', x: p[0], y: p[1] + 10, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#b45309', text: '?' }));
       g.addEventListener('click', function () { tapSlot(id); });
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapSlot(id); } });
       slotEls[id] = g; slotLayer.appendChild(g);
@@ -247,7 +247,7 @@
       ORDER.forEach(function (id) {
         var on = !!st.placed[id];
         slotEls[id].querySelectorAll('.pp-q').forEach(function (n) { n.setAttribute('visibility', on ? 'hidden' : 'visible'); });
-        if (on) { var L = LABEL[id]; labelLayer.appendChild(S.biText(L[0], L[1], model.part(id).name, { size: 20, anchor: L[2], weight: 800, fill: '#1e293b' })); }
+        if (on) { var L = LABEL[id]; labelLayer.appendChild(S.biText(L[0], L[1], model.part(id).name, { size: 30, anchor: L[2], weight: 800, fill: '#1e293b' })); }
       });
     }
 

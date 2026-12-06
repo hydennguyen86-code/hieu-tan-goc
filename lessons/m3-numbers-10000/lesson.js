@@ -206,7 +206,7 @@
     var s = '', i;
     for (i = 0; i < 10; i++) {
       var x = 18 + (i % 5) * 74, y = 14 + Math.floor(i / 5) * 46;
-      s += '<rect class="note" data-value="1000" x="' + x + '" y="' + y + '" width="68" height="38" rx="5" fill="#ede9fe" stroke="' + TH.ink + '" stroke-width="2.5"/>' + num(x + 34, y + 26, '1 000', 20, TH.ink);
+      s += '<rect class="note" data-value="1000" x="' + x + '" y="' + y + '" width="68" height="38" rx="5" fill="#ede9fe" stroke="' + TH.ink + '" stroke-width="2.5"/>' + num(x + 34, y + 27, '1 000', 22, TH.ink);
     }
     return s + num(200, 136, '=', 36, MUTED) +
       '<rect class="note" data-value="10000" x="110" y="152" width="180" height="56" rx="7" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' + num(200, 192, '10 000', 32, GREEN);
@@ -214,7 +214,7 @@
 
   KL.registerLesson({
     id: 'm3-numbers-10000',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: q('Cô đọc “hai nghìn không trăm linh năm”, con viết thế nào? Cùng xây số bằng khối đếm đến 10 000.', 'The teacher says “two thousand five”. How do you write it? Build numbers up to 10 000 with blocks.'),
 

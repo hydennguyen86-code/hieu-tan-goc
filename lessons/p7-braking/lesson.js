@@ -178,9 +178,24 @@
     return s + '</svg>';
   })();
 
+  // Distances share one scale: 7 px per metre, in both versions.
+  function bridgeRoad(showDistance) {
+    return KL.svg.card(
+      KL.svg.t(200, 35, 'Xe chạy 12 m/s', 'Vehicle at 12 m/s', { size: 23, fill: '#152e48' }) +
+      '<rect x="55" y="104" width="84" height="35" rx="5" fill="#ddd6fe" stroke="#5b21b6"/>' +
+      '<rect x="139" y="104" width="126" height="35" rx="5" fill="#fee2e2" stroke="#991b1b"/>' +
+      KL.svg.t(98, 87, '1 s', '1 s', { size: 22, fill: '#152e48' }) +
+      KL.svg.t(202, 128, '18 m', '18 m', { size: 22, fill: '#152e48' }) +
+      KL.svg.t(98, 128, showDistance ? '12 m' : '?', showDistance ? '12 m' : '?', { size: 22, fill: '#152e48' }) +
+      KL.svg.t(92, 170, 'Phản ứng', 'Reaction', { size: 21, fill: '#152e48' }) +
+      KL.svg.t(228, 170, 'Phanh', 'Braking', { size: 21, fill: '#152e48' }) +
+      '<path d="M55 213V225H265V213" fill="none" stroke="#31557a" stroke-width="3"/>' +
+      KL.svg.t(160, 258, showDistance ? '30 m' : '?', showDistance ? '30 m' : '?', { size: 23, fill: '#152e48' }), 275);
+  }
+
   KL.registerLesson({
     id: 'p7-braking',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Vì sao chạy nhanh gấp đôi lại cần khoảng cách dừng xe nhiều hơn gấp đôi, và vì sao liếc điện thoại một giây cũng nguy hiểm.', en: 'Why going twice as fast needs more than twice the distance to stop, and why a one-second glance at a phone is dangerous.' },
 
@@ -316,6 +331,7 @@
           alt: { vi: 'Sơ đồ: QUÃNG ĐƯỜNG DỪNG XE ở giữa, gồm đoạn tím (phản ứng) và đoạn đỏ (phanh). Năm nhánh: quãng đường phản ứng = v × t (bài Tốc độ); tốc độ gấp 2 thì quãng đường phanh gấp 4; đường ướt, lốp mòn làm phanh dài hơn (bài Ma sát); điện thoại, mệt làm phản ứng dài hơn; vì vậy chậm lại và giữ khoảng cách.', en: 'Diagram: STOPPING DISTANCE in the middle, made of a purple part (thinking) and a red part (braking). Five branches: thinking distance = v × t (Speed lesson); twice the speed gives four times the braking distance; wet roads and worn tyres lengthen braking (Friction lesson); phones and tiredness lengthen thinking; so slow down and keep a gap.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
+          { svg: bridgeRoad(true), alt: {"vi": "Xe đi 12 m trong giây phản ứng, rồi thêm 18 m khi phanh; tổng 30 m.", "en": "The vehicle covers 12 m in the reaction second, then 18 m while braking; total 30 m."}, text: {"vi": "Tính đoạn phản ứng như ở bài Tốc độ, rồi cộng đoạn phanh.", "en": "Find the reaction distance as in Speed, then add braking."} },
           { svg: picStop, alt: { vi: 'Tím (phản ứng) + đỏ (phanh) = quãng đường dừng xe.', en: 'Purple (thinking) + red (braking) = stopping distance.' },
             text: { vi: 'Quãng đường dừng xe = quãng đường phản ứng + quãng đường phanh.', en: 'Stopping distance = thinking distance + braking distance.' } },
           { svg: picThink, alt: { vi: 'Chưa phanh, xe đi đều: s = v × t.', en: 'No braking yet, steady speed: s = v × t.' },
@@ -421,6 +437,53 @@
           alt: { vi: 'Hai ô tô nối đuôi nhau trên đường, có một cột mốc bên đường. Khoảng cách giữa hai xe được đo bằng số giây xe sau mất để tới cột mốc sau khi xe trước đi qua.', en: 'Two cars one behind the other, with a roadside post. The gap is measured as the seconds the second car takes to reach the post after the first car passes it.' },
           caption: { vi: 'Đo khoảng cách bằng giây thay vì bằng mét.', en: 'Measuring the gap in seconds instead of metres.' } },
         questions: [
+          {
+            "id": "a-speed-bridge",
+            "type": "mcq",
+            "kind": "connect",
+            "prompt": {
+              "vi": "Cùng xe chạy 12 m/s như ở bài Tốc độ. Người lái phản ứng trong 1 s rồi xe phanh thêm 18 m. Xe đi bao xa đến lúc dừng?",
+              "en": "The vehicle from the Speed lesson is moving at 12 m/s. The driver takes 1 s to react and the vehicle brakes over 18 m. How far does it travel before stopping?"
+            },
+            "options": [
+              {
+                "text": {
+                  "vi": "30 m",
+                  "en": "30 m"
+                },
+                "feedback": {
+                  "vi": "Đoạn phản ứng dài 12 m. Cộng đoạn phanh 18 m được 30 m.",
+                  "en": "The reaction distance is 12 m. Add 18 m of braking to get 30 m."
+                },
+                "correct": true
+              },
+              {
+                "text": {
+                  "vi": "18 m",
+                  "en": "18 m"
+                },
+                "feedback": {
+                  "vi": "18 m chỉ là đoạn xe đã bắt đầu phanh. Xe còn đi 12 m trước đó.",
+                  "en": "18 m covers braking only. The vehicle travels 12 m before that."
+                }
+              },
+              {
+                "text": {
+                  "vi": "12 m",
+                  "en": "12 m"
+                },
+                "feedback": {
+                  "vi": "Đó là quãng đường trong giây phản ứng. Cần cộng thêm đoạn phanh.",
+                  "en": "That is the distance in the reaction second. Add the braking distance."
+                }
+              }
+            ],
+            "explain": {
+              "vi": "Dùng tốc độ để tìm đoạn phản ứng, rồi cộng đoạn phanh.",
+              "en": "Use speed to find the reaction distance, then add the braking distance."
+            },
+            "figure": { svg: bridgeRoad(false), alt: {"vi": "Sơ đồ xe chạy 12 m/s. Đoạn phản ứng ứng với 1 s, đoạn phanh dài 18 m.", "en": "A diagram of a vehicle at 12 m/s. Reaction takes 1 s and braking covers 18 m."} }
+          },
           { id: 'a-cross', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Con đứng bên đường, thấy một xe máy còn cách khoảng 25 m và đang chạy nhanh. Bạn con bảo: "Còn xa, chạy qua đi, có gì người ta phanh." Vì sao lời khuyên đó nguy hiểm?', en: 'You stand by the road and see a fast motorbike about 25 m away. A friend says: "It\'s far, run across, they can brake." Why is that advice dangerous?' },
             options: [

@@ -179,7 +179,7 @@
 
   KL.registerLesson({
     id: 'm3-perimeter-area',
-    version: 4,
+    version: 5,
     minutes: 20,
     summary: q('Hai mảnh vườn cùng dùng 12 m hàng rào, mảnh nào trồng được nhiều rau hơn? Chu vi và diện tích khác nhau thế nào?', 'Two gardens use 12 m of fence each. Which grows more veggies? How do perimeter and area differ?'),
 

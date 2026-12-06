@@ -240,7 +240,7 @@
 
   KL.registerLesson({
     id: 'm7-order-transpose',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: { vi: 'Vì sao 2 + 3·4 bằng 14 chứ không phải 20, và vì sao đẩy một số hạng qua dấu = thì phải đổi dấu nó.', en: 'Why 2 + 3·4 is 14 and not 20, and why a term pushed across the = sign has to change its sign.' },
 
@@ -294,7 +294,12 @@
           { id: 'move-minus', auto: true, text: { vi: 'Bấm "Đề khác" tới khi gặp một ô mang dấu trừ, rồi bấm vào ô đó. Sang bên kia nó thành dấu gì?', en: 'Press "New equation" until a box carries a minus, then tap that box. Which sign does it arrive with?' } },
           { id: 'isolate', auto: true, text: { vi: 'Chuyển các ô số cho tới khi một bên chỉ còn đúng một mình chữ x.', en: 'Keep moving boxes until one side holds nothing but the letter x on its own.' } },
           { id: 'both-sides', auto: true, text: { vi: 'Bấm "Tính hai vế" để xem sau khi chuyển, hai vế có còn ra cùng một số không.', en: 'Press "Evaluate both sides" to see whether the two sides still give one and the same number.' } }
-        ]
+        ],
+        phet: {
+          sim: 'equality-explorer', locale: 'vi',
+          title: { vi: 'Đẳng thức', en: 'Equality Explorer' },
+          task: { vi: 'Màn **Phép toán**: đặt x và số lên hai đĩa cho cân. Đoán phải bớt gì để một đĩa chỉ còn x, rồi bớt thứ đó ở cả hai đĩa. Cân có còn thăng bằng?', en: 'On the **Operations** screen, balance x and numbers on the two pans. Predict what to remove so one pan holds only x, then remove it from both pans. Does it stay balanced?' }
+        }
       },
 
       /* 3 ---------------------------------------------------------------- */

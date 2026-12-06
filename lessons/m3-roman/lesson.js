@@ -22,11 +22,24 @@
     var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 6) + '" fill="#f1f5f9" stroke="' + MUTED + '" stroke-width="3"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/>', i, p;
     for (i = 1; i <= 12; i++) {
-      p = ON(cx, cy, R - 30, i * 30);
-      s += '<text x="' + p.x + '" y="' + (p.y + 7) + '" text-anchor="middle" font-size="20" font-weight="800" fill="' + (i === hot ? DPURPLE : INK) + '">' + FACE(i) + '</text>';
+      p = ON(cx, cy, R - 32, i * 30);
+      s += '<text x="' + p.x + '" y="' + (p.y + 8) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + (i === hot ? DPURPLE : INK) + '">' + FACE(i) + '</text>';
     }
     p = ON(cx, cy, R * 0.5, hour * 30);
     return s + '<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x + '" y2="' + p.y + '" stroke="' + ORANGE + '" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="' + INK + '"/>';
+  }
+  /* mặt đồng hồ có cả hai kim: kim ngắn theo giờ và phút (h + m/60), kim dài theo phút. Góc tính bằng onCircle. */
+  function clockAt(cx, cy, R, h, m) {
+    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 6) + '" fill="#f1f5f9" stroke="' + MUTED + '" stroke-width="3"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/>', i, p;
+    for (i = 1; i <= 12; i++) {
+      p = ON(cx, cy, R - 30, i * 30);
+      s += '<text x="' + p.x + '" y="' + (p.y + 7) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '">' + FACE(i) + '</text>';
+    }
+    var hp = ON(cx, cy, R * 0.4, (h % 12 + m / 60) * 30), mp = ON(cx, cy, R * 0.56, m * 6);
+    return s + '<line data-hand="minute" x1="' + cx + '" y1="' + cy + '" x2="' + mp.x + '" y2="' + mp.y + '" stroke="' + BLUE + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<line data-hand="hour" x1="' + cx + '" y1="' + cy + '" x2="' + hp.x + '" y2="' + hp.y + '" stroke="' + ORANGE + '" stroke-width="8" stroke-linecap="round"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="' + INK + '"/>';
   }
   function sign(x, y, s, size, fill) {
@@ -77,6 +90,11 @@
   /* 9) số 4 trên đồng hồ ghi IIII */
   var picIIII = pic(dial(118, 120, 102, 4, 4) + sign(306, 92, 'IIII', 40) +
     T(306, 146, 'vẫn là 4 giờ', 'still 4 o’clock', { size: 24, weight: 800, fill: GREEN }), 240);
+
+  /* 10) câu biến thể đọc giờ: 11 giờ đúng, 7 giờ 30 phút (dùng cho luyện và hỏi lại) */
+  var picEleven = pic(clockAt(200, 120, 102, 11, 0), 240);
+  var picHalfSeven = pic(clockAt(200, 120, 102, 7, 30), 240);
+  var picEight = pic(clockAt(200, 120, 102, 8, 0), 240);
 
   /* 10) so sánh XIV và XIX */
   var picCompare = pic(sign(95, 84, 'XIV', 48, PURPLE) + T(95, 122, '14', '14', { size: 26, weight: 800, fill: INK }) +
@@ -134,7 +152,7 @@
 
   KL.registerLesson({
     id: 'm3-roman',
-    version: 2,
+    version: 4,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('“Chương IV” là chương 4 chứ không phải 6. Con học đọc, viết và so sánh số La Mã, cả trên mặt đồng hồ.', '“Chapter IV” is chapter 4, not 6. Read, write and compare Roman numerals, even on a clock face.'),
@@ -295,7 +313,25 @@
               choice(q('IV', 'IV'), q('IV là 4. Chỗ 4 giờ ở bên phải mặt đồng hồ, còn 7 giờ ở dưới bên trái.', 'IV is 4. The 4 sits on the right of the dial; 7 is low on the left.')),
               choice(q('XVII', 'XVII'), q('XVII là 17, mặt đồng hồ chỉ có 12 số.', 'XVII is 17, and a dial only has 12 numbers.'))
             ],
-            explain: q('Hai bài dùng cùng một mặt số, chỉ khác cách ghi.', 'Both lessons use the same dial, only the writing differs.') }), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 132\" role=\"img\" aria-label=\"Sơ đồ nối mặt đồng hồ số thường với mặt đồng hồ số La Mã tại vị trí 7 giờ\"><rect x=\"14\" y=\"18\" width=\"166\" height=\"96\" rx=\"10\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"vi\">Bài trước: Mặt đồng hồ</text><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"en\">Earlier: Clock face</text><text x=\"97\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">Kim ngắn chỉ số 7</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"vi\">7 = 5 + 2</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"en\">7 = 5 + 2</text><path d=\"M184 66 H212\" stroke=\"#64748B\" stroke-width=\"2\" fill=\"none\"/><polygon points=\"212,61 222,66 212,71\" fill=\"#64748B\"/><rect x=\"226\" y=\"18\" width=\"160\" height=\"96\" rx=\"10\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"vi\">Số La Mã trên đồng hồ</text><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"en\">Roman clock numeral</text><text x=\"306\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#065F46\">V + II = VII</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"vi\">Viết V trước, thêm II sau</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"en\">Write V then II for 7</text></svg>", alt: {"vi":"Số 7 trên mặt đồng hồ bằng 5 cộng 2 nên viết bằng chữ số La Mã là VII.","en":"7 on a clock face is 5 plus 2, written as VII in Roman numerals."} } })
+            explain: q('Hai bài dùng cùng một mặt số, chỉ khác cách ghi.', 'Both lessons use the same dial, only the writing differs.') }), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 132\" role=\"img\" aria-label=\"Sơ đồ nối mặt đồng hồ số thường với mặt đồng hồ số La Mã tại vị trí 7 giờ\"><rect x=\"14\" y=\"18\" width=\"166\" height=\"96\" rx=\"10\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"vi\">Bài trước: Mặt đồng hồ</text><text x=\"97\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1D4ED8\" class=\"en\">Earlier: Clock face</text><text x=\"97\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">Kim ngắn chỉ số 7</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"vi\">7 = 5 + 2</text><text x=\"97\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" class=\"en\">7 = 5 + 2</text><path d=\"M184 66 H212\" stroke=\"#64748B\" stroke-width=\"2\" fill=\"none\"/><polygon points=\"212,61 222,66 212,71\" fill=\"#64748B\"/><rect x=\"226\" y=\"18\" width=\"160\" height=\"96\" rx=\"10\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"vi\">Số La Mã trên đồng hồ</text><text x=\"306\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\" class=\"en\">Roman clock numeral</text><text x=\"306\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#065F46\">V + II = VII</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"vi\">Viết V trước, thêm II sau</text><text x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\" class=\"en\">Write V then II for 7</text></svg>", alt: {"vi":"Số 7 trên mặt đồng hồ bằng 5 cộng 2 nên viết bằng chữ số La Mã là VII.","en":"7 on a clock face is 5 plus 2, written as VII in Roman numerals."} } }),
+
+          question('p-clock-eleven', 'mcq', 'real-world', q('Đồng hồ chỉ mấy giờ?', 'What time does the clock show?'), {
+            figure: { svg: picEleven, alt: q('Đồng hồ số La Mã, kim ngắn chỉ XI, kim dài chỉ XII.', 'A Roman numeral clock; the short hand points to XI, the long hand to XII.') },
+            options: [
+              choice(q('11 giờ', '11 o’clock'), q('Đúng! XI là 10 thêm 1, kim dài ở XII là giờ đúng.', 'Right! XI is 10 plus 1, and the long hand at XII means exactly on the hour.'), true),
+              choice(q('9 giờ', '9 o’clock'), q('Con đọc XI thành IX. I đứng sau X thì cộng: XI là 11. IX mới là 9.', 'You read XI as IX. An I after X is added: XI is 11. IX is 9.')),
+              choice(q('12 giờ', '12 o’clock'), q('XII là chỗ kim dài. Giờ phải nhìn kim ngắn, kim ngắn chỉ XI.', 'XII is where the long hand is. The hour is read from the short hand, at XI.'))
+            ],
+            explain: q('Kim ngắn chỉ XI, tức 11. Kim dài chỉ XII nên là 11 giờ đúng.', 'The short hand is at XI, which is 11. The long hand is at XII, so it is 11 o’clock.') }),
+
+          question('p-clock-half', 'mcq', 'real-world', q('Đồng hồ chỉ mấy giờ?', 'What time does the clock show?'), {
+            figure: { svg: picHalfSeven, alt: q('Đồng hồ số La Mã, kim ngắn ở giữa VII và VIII, kim dài chỉ VI.', 'A Roman numeral clock; the short hand is between VII and VIII, the long hand at VI.') },
+            options: [
+              choice(q('7 giờ 30 phút', '7:30'), q('Đúng! Kim ngắn vừa qua VII, kim dài chỉ VI là 30 phút.', 'Right! The short hand has just passed VII; the long hand at VI means 30 minutes.'), true),
+              choice(q('8 giờ 30 phút', '8:30'), q('Kim ngắn chưa tới VIII. Kim ngắn ở giữa hai số thì lấy số kim vừa đi qua: VII.', 'The short hand has not reached VIII. Between two numbers, take the one it has just passed: VII.')),
+              choice(q('6 giờ 35 phút', '6:35'), q('Con đổi chỗ hai kim. Kim ngắn chỉ giờ, kim dài chỉ phút.', 'You swapped the hands. The short hand shows hours, the long hand minutes.'))
+            ],
+            explain: q('Kim ngắn ở giữa VII và VIII là 7 giờ. Kim dài chỉ VI là 30 phút.', 'Short hand between VII and VIII: 7. Long hand at VI: 30 minutes.') })
         ]
       },
 
@@ -310,6 +346,15 @@
               choice(q('5 giờ', '5 o’clock'), q('Số 5 trên đồng hồ ghi V, không có vạch dọc.', 'The 5 on a dial is V, no straight sticks.'))
             ],
             explain: q('Trên mặt đồng hồ, IIII cũng là số 4.', 'On a clock face, IIII is still 4.') }),
+
+          question('a-clock-later', 'mcq', 'real-world', q('Đồng hồ đang chỉ 8 giờ. Hai giờ nữa mẹ đón con. Lúc đó kim ngắn chỉ chữ số La Mã nào?', 'The clock shows 8 o’clock. Mum picks you up in two hours. Which Roman numeral will the short hand point to then?'), {
+            figure: { svg: picEight, alt: q('Đồng hồ số La Mã chỉ 8 giờ: kim ngắn chỉ VIII, kim dài chỉ XII.', 'A Roman numeral clock at 8 o’clock: the short hand at VIII, the long hand at XII.') },
+            options: [
+              choice(q('X', 'X'), q('Đúng! 8 + 2 = 10, mặt đồng hồ ghi 10 là X.', 'Right! 8 + 2 = 10, and the dial writes 10 as X.'), true),
+              choice(q('VI', 'VI'), q('VI là 6, tức lùi 2 giờ. Hai giờ nữa là đi tiếp: 8 + 2 = 10.', 'VI is 6, two hours earlier. Two hours later goes forward: 8 + 2 = 10.')),
+              choice(q('XII', 'XII'), q('XII là chỗ kim dài lúc giờ đúng. Kim ngắn chỉ 10 giờ, ghi X.', 'XII is where the long hand points on the hour. The short hand shows 10, written X.'))
+            ],
+            explain: q('8 giờ thêm 2 giờ là 10 giờ. Kim ngắn chỉ X.', '8 o’clock plus 2 hours is 10 o’clock. The short hand points to X.') }),
 
           question('a-next', 'mcq', 'real-world', q('Mục lục ghi chương con đang đọc là X. Chương sau là chương mấy?', 'The contents page says your chapter is X. What is the next chapter?'), {
             options: [
