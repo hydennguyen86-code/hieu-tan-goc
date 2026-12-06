@@ -155,6 +155,14 @@
       { id: 'proportion', name: { vi: 'Tỉ lệ thức và đại lượng tỉ lệ', en: 'Proportions' }, skills: ['prop-cross', 'pq-direct', 'pq-inverse'] },
       { id: 'polynomial', name: { vi: 'Biểu thức đại số và đa thức', en: 'Algebraic expressions and polynomials' }, skills: ['poly-value', 'poly-collect', 'pop-addsub'] }
     ],
+    sinhhoc6: [
+      { id: 'cells', name: { vi: 'Tế bào', en: 'Cells' }, skills: ['b6-cl-size', 'b6-cl-parts', 'b6-cl-plant-animal'] },
+      { id: 'cell-division', name: { vi: 'Lớn lên và sinh sản tế bào', en: 'Cell growth and division' }, skills: ['b6-cd-process', 'b6-cd-math', 'b6-cd-meaning'] },
+      { id: 'classification', name: { vi: 'Phân loại và khoá lưỡng phân', en: 'Classification and keys' }, skills: ['b6-cf-ranks', 'b6-cf-kingdoms', 'b6-cf-key'] }
+    ],
+    sinhhoc9: [
+      { id: 'mendel', name: { vi: 'Di truyền Mendel', en: 'Mendelian inheritance' }, skills: ['b9-mn-gamete', 'b9-mn-cross'] }
+    ],
     sinhhoc7: [
       { id: 'metabolism', name: { vi: 'Trao đổi chất và năng lượng', en: 'Metabolism and energy' }, skills: ['b7-mt-exchange', 'b7-mt-energy'] },
       { id: 'photosynthesis', name: { vi: 'Quang hợp ở thực vật', en: 'Photosynthesis' }, skills: ['b7-ph-process', 'b7-ph-factors', 'b7-ph-adapt'] },
@@ -254,5 +262,21 @@
     S('b7-wb-health', 'b7-whole-body', 'giữ cân bằng cơ thể khi vận động và khi ốm', 'keeping body balance during exercise and illness', 'p-sweat a-water a-fever')
   ];
 
-  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc7: sinh7, sinhhoc8: sinh8, tags: tags, clusters: clusters };
+  var sinh6 = [
+    S('b6-cl-size', 'b6-cells', 'kích thước tế bào và quan sát bằng kính hiển vi', 'cell sizes and observing under a microscope', 'c-eye p-which-eye p-size-order p-cells-in-mm'),
+    S('b6-cl-parts', 'b6-cells', 'ba thành phần chính, tế bào nhân sơ và nhân thực', 'three main cell parts, prokaryotic and eukaryotic cells', 'c-nucleoid p-sort p-wall-error p-no-wall a-handwash'),
+    S('b6-cl-plant-animal', 'b6-cells', 'phân biệt tế bào thực vật, động vật và lục lạp', 'comparing plant and animal cells and chloroplasts', 'c-chloro a-model a-stack a-green'),
+    S('b6-cd-process', 'b6-cell-division', 'sự lớn lên, phân chia tế bào và nối với cấu tạo tế bào', 'cell growth, division and link to cell parts', 'p-steps p-grow-or-divide p-connect-parts p-no-divide'),
+    S('b6-cd-math', 'b6-cell-division', 'tính số tế bào sau các lần phân chia', 'calculating cell counts after repeated divisions', 'c-four p-six p-five p-reach'),
+    S('b6-cd-meaning', 'b6-cell-division', 'ý nghĩa sinh sản tế bào trong lớn lên và hàn gắn vết thương', 'role of cell division in growth and healing', 'c-adult a-scratch a-breakfast a-soup'),
+    S('b6-cf-ranks', 'b6-classification', 'bậc phân loại sinh vật và cách viết tên khoa học', 'taxonomic ranks and scientific naming', 'c-rank p-order p-error p-related'),
+    S('b6-cf-kingdoms', 'b6-classification', 'năm giới sinh vật và nối với cấu tạo tế bào', 'five kingdoms of life and link to cell structure', 'p-kingdom p-bacteria a-names a-mushroom'),
+    S('b6-cf-key', 'b6-classification', 'xây dựng và sử dụng khoá lưỡng phân', 'building and using dichotomous keys', 'c-split p-whatif p-split p-count a-walk')
+  ];
+  var sinh9 = [
+    S('b9-mn-gamete', 'b9-mendel', 'quy luật phân li, giao tử và alen trội lặn', 'law of segregation, gametes and dominant/recessive alleles', 'check-gamete hidden ratio green'),
+    S('b9-mn-cross', 'b9-mendel', 'phép lai phân tích, tỉ lệ 3:1 và xác suất đời con', 'test crosses, 3:1 ratios and offspring probability', 'unknown-yellow test-cross sample')
+  ];
+
+  KL.skillMap = { toan3: toan3, vatly7: ly, hoahoc7: hoa, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);

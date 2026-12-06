@@ -501,7 +501,24 @@
             ],
             explain: q('Thành tế bào giữ hình dạng nên tế bào thực vật xếp sát nhau và cây đứng vững.', 'The wall keeps the shape, so plant cells pack tightly and plants stand firm.') },
 
-          { id: 'a-green', type: 'mcq', kind: 'real-world',
+          { id: 'a-green', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="214" rx="16" fill="#f8fafc"/>' +
+                '<rect x="12" y="22" width="108" height="122" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(66, 66, 'Tế bào lá', 'Leaf cell', { size: 18, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(66, 106, 'có lục lạp', 'chloroplasts', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(124, 83, 144, 83, '#15803d', 4) +
+                '<rect x="148" y="22" width="106" height="122" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(201, 66, 'Diệp lục', 'Chlorophyll', { size: 18, weight: 700, fill: '#b45309' }) +
+                KL.svg.t(201, 106, 'hút nắng', 'traps light', { size: 18, weight: 700, fill: '#1e293b' }) +
+                KL.svg.arrow(258, 83, 278, 83, '#0369a1', 4) +
+                '<rect x="282" y="22" width="106" height="122" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(335, 66, 'Quang hợp', 'Photosynth.', { size: 18, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(335, 106, 'lớp 7', 'grade 7', { size: 18, weight: 700, fill: '#64748b' }) +
+                KL.svg.t(200, 188, 'Lục lạp chứa diệp lục tạo màu xanh và giúp cây quang hợp', 'Chloroplasts hold chlorophyll that makes leaves green for photosynthesis', { size: 18, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp lớp 7: tế bào lá có lục lạp chứa chất diệp lục màu xanh giúp cây hấp thụ ánh sáng quang hợp.', 'Bridge diagram to Grade 7 Photosynthesis: leaf cells contain green chloroplasts with chlorophyll that trap light for photosynthesis.')
+            },
             prompt: q('Nhìn từ vũ trụ, nhiều vùng đất liền trên Trái Đất có màu xanh lá. Màu xanh đó chủ yếu do đâu?', 'Seen from space, much of the land on Earth looks green. Where does that green mostly come from?'),
             options: [
               { text: q('Lục lạp trong tế bào lá cây', 'Chloroplasts in leaf cells'), correct: true, feedback: q('Lục lạp chứa diệp lục màu xanh. Hàng tỉ tỉ tế bào lá có lục lạp làm cho rừng, đồng ruộng xanh.', 'Chloroplasts hold green chlorophyll. Countless leaf cells full of them make forests and fields green.') },

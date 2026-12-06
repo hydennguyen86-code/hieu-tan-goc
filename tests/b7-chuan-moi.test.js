@@ -1,8 +1,10 @@
-/* Tests verifying that ALL Biology lessons across Grade 7 (10 lessons) and Grade 8 (12 lessons)
+/* Tests verifying that ALL 26 Biology lessons across Grades 6, 7, 8, and 9
  * meet the complete new standard:
- *   1. 100% question-to-skill coverage in KL.skillMap (sinhhoc7 + sinhhoc8) with separate re-check questions.
+ *   1. 100% question-to-skill coverage in KL.skillMap (sinhhoc6, sinhhoc7, sinhhoc8, sinhhoc9)
+ *      with separate re-check questions (pool >= 3, pool > practiceCount).
  *   2. 100% cross-lesson visual bridge diagrams (kind: 'connect' with SVG figure) + summary.links.
- *   3. End-to-end placement -> practice -> reload persistence -> re-check -> parent report for sinhhoc7.
+ *   3. End-to-end placement -> practice -> reload persistence -> re-check -> parent report
+ *      for sinhhoc6, sinhhoc7, and sinhhoc9 (sinhhoc8 is covered in b8-* tests).
  */
 'use strict';
 const test = require('node:test');
@@ -15,35 +17,54 @@ function setup() {
   return env;
 }
 
-test('all 10 Grade 7 Biology lessons have 100% skill coverage and separate re-check questions', () => {
+const GRADE_SPECS = [
+  { grade: 6, course: 'sinhhoc6', expectedLessons: 3, expectedSkills: 9, minClusters: 3 },
+  { grade: 7, course: 'sinhhoc7', expectedLessons: 10, expectedSkills: 29, minClusters: 10 },
+  { grade: 8, course: 'sinhhoc8', expectedLessons: 12, expectedSkills: 36, minClusters: 12 },
+  { grade: 9, course: 'sinhhoc9', expectedLessons: 1, expectedSkills: 2, minClusters: 1 }
+];
+
+test('all 26 Biology lessons (Grades 6-9) have 100% skill coverage and separate re-check questions', () => {
   const { KL } = setup();
   const T = KL.today;
-  const lessons = KL.manifest.lessons.filter((m) => m.grade === 7 && m.subject === 'biology').map((m) => m.id);
-  const skills = T.SKILLS.filter((s) => s.course === 'sinhhoc7');
-  assert.equal(lessons.length, 10, 'expected 10 Grade 7 Biology lessons');
-  assert.equal(skills.length, 29, 'expected 29 sinhhoc7 skills');
+  let totalLessons = 0;
+  let totalSkills = 0;
 
-  for (const id of lessons) {
-    const { why, practice, apply } = KL.lessons[id].steps;
-    const expected = why.blocks.filter((b) => b.question).map((b) => b.question.id)
-      .concat(practice.questions.concat(apply.questions).map((q) => q.id));
-    const actual = skills.filter((s) => s.lesson === id).flatMap((s) => s.qs);
-    assert.deepEqual(actual.sort(), expected.sort(), `skill coverage mismatch in ${id}`);
+  for (const spec of GRADE_SPECS) {
+    const lessons = KL.manifest.lessons
+      .filter((m) => m.grade === spec.grade && m.subject === 'biology')
+      .map((m) => m.id);
+    const skills = T.SKILLS.filter((s) => s.course === spec.course);
+    assert.equal(lessons.length, spec.expectedLessons, `expected ${spec.expectedLessons} Grade ${spec.grade} Biology lessons`);
+    assert.equal(skills.length, spec.expectedSkills, `expected ${spec.expectedSkills} ${spec.course} skills`);
+    totalLessons += lessons.length;
+    totalSkills += skills.length;
+
+    for (const id of lessons) {
+      const { why, practice, apply } = KL.lessons[id].steps;
+      const expected = why.blocks.filter((b) => b.question).map((b) => b.question.id)
+        .concat(practice.questions.concat(apply.questions).map((q) => q.id));
+      const actual = skills.filter((s) => s.lesson === id).flatMap((s) => s.qs);
+      assert.deepEqual(actual.sort(), expected.sort(), `skill coverage mismatch in ${id}`);
+    }
+
+    for (const skill of skills) {
+      const pool = T.poolOf(skill);
+      assert.ok(pool.length >= 3, `${skill.id} pool too small (${pool.length})`);
+      assert.ok(pool.length > T.practiceCount(skill), `${skill.id} lacks separate re-check question`);
+    }
   }
 
-  for (const skill of skills) {
-    const pool = T.poolOf(skill);
-    assert.ok(pool.length >= 3, `${skill.id} pool too small (${pool.length})`);
-    assert.ok(pool.length > T.practiceCount(skill), `${skill.id} lacks separate re-check question`);
-  }
+  assert.equal(totalLessons, 26, 'expected 26 total Biology lessons across Grades 6-9');
+  assert.equal(totalSkills, 76, 'expected 76 total Biology skills across Grades 6-9');
 });
 
-test('all 22 Biology lessons (10 Grade 7 + 12 Grade 8) have visual connect SVG bridges and summary links', () => {
+test('all 26 Biology lessons (Grades 6-9) have visual connect SVG bridges and summary links', () => {
   const { KL } = setup();
   const bioLessons = KL.manifest.lessons
-    .filter((m) => (m.grade === 7 || m.grade === 8) && m.subject === 'biology')
+    .filter((m) => m.subject === 'biology')
     .map((m) => m.id);
-  assert.equal(bioLessons.length, 22, 'expected 22 total Grade 7 & 8 Biology lessons');
+  assert.equal(bioLessons.length, 26, 'expected 26 total Biology lessons');
 
   for (const id of bioLessons) {
     const st = KL.lessons[id].steps;
@@ -55,32 +76,34 @@ test('all 22 Biology lessons (10 Grade 7 + 12 Grade 8) have visual connect SVG b
   }
 });
 
-test('sinhhoc7 end-to-end flow: placement -> practice -> reload persistence -> re-check -> parent report', () => {
-  const { KL } = setup();
-  const T = KL.today;
-  const plan = T.placementPlan('sinhhoc7');
-  assert.ok(plan.length >= 10, `expected sinhhoc7 placement plan across all 10 clusters, got ${plan.length}`);
+for (const spec of GRADE_SPECS.filter((s) => s.course !== 'sinhhoc8')) {
+  test(`${spec.course} end-to-end flow: placement -> practice -> reload persistence -> re-check -> parent report`, () => {
+    const { KL } = setup();
+    const T = KL.today;
+    const plan = T.placementPlan(spec.course);
+    assert.ok(plan.length >= spec.minClusters, `expected ${spec.course} placement plan >= ${spec.minClusters}, got ${plan.length}`);
 
-  const item = plan[0];
-  const date = '2027-01-15T09:00:00';
-  const later = '2027-01-19T09:00:00';
-  let profile = { grade: 7, lessons: {}, mistakes: [], cards: {} };
+    const item = plan[0];
+    const date = '2027-01-15T09:00:00';
+    const later = '2027-01-19T09:00:00';
+    let profile = { grade: spec.grade, lessons: {}, mistakes: [], cards: {} };
 
-  T.saveWhere(profile, 'sinhhoc7', [{ skill: item.skill, cluster: item.cluster, q: item.q, ok: false }], date);
-  const picked = T.pick(profile, date, 'sinhhoc7');
-  assert.equal(picked.skill, item.skill);
+    T.saveWhere(profile, spec.course, [{ skill: item.skill, cluster: item.cluster, q: item.q, ok: false }], date);
+    const picked = T.pick(profile, date, spec.course);
+    assert.equal(picked.skill, item.skill);
 
-  const skill = T.skill(item.skill);
-  const used = T.chooseQuestions(profile, skill, T.practiceCount(skill)).map((x) => x.q);
-  const follow = T.afterSession(profile, skill.id, used, date);
-  assert.ok(follow && follow.q && !used.includes(follow.q), `${skill.id} must schedule a separate re-check`);
+    const skill = T.skill(item.skill);
+    const used = T.chooseQuestions(profile, skill, T.practiceCount(skill)).map((x) => x.q);
+    const follow = T.afterSession(profile, skill.id, used, date);
+    assert.ok(follow && follow.q && !used.includes(follow.q), `${skill.id} must schedule a separate re-check`);
 
-  profile = JSON.parse(JSON.stringify(profile));
-  const due = T.dueFollowup(profile, later, 'sinhhoc7');
-  assert.ok(due && due.skill === skill.id && due.q === follow.q);
+    profile = JSON.parse(JSON.stringify(profile));
+    const due = T.dueFollowup(profile, later, spec.course);
+    assert.ok(due && due.skill === skill.id && due.q === follow.q);
 
-  T.recordFollowup(profile, due, true, later);
-  const rep = T.report(profile, later, 'sinhhoc7');
-  assert.equal(rep.lastReview.skill, skill.id);
-  assert.equal(rep.lastReview.ok, true);
-});
+    T.recordFollowup(profile, due, true, later);
+    const rep = T.report(profile, later, spec.course);
+    assert.equal(rep.lastReview.skill, skill.id);
+    assert.equal(rep.lastReview.ok, true);
+  });
+}

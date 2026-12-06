@@ -290,6 +290,22 @@
             },
             "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"86\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">AA</text><circle cx=\"162\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"162\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"238\" cy=\"113\" r=\"24\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"238\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Aa</text><circle cx=\"314\" cy=\"113\" r=\"24\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"314\" y=\"119\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">aa</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">3 : 1</text></svg>"
           }
+        ],
+        "links": [
+          {
+            "lesson": "b7-reproduction",
+            "note": {
+              "vi": "Sinh sản hữu tính tạo giao tử đực và cái — mỗi giao tử mang một allele từ bố hoặc mẹ.",
+              "en": "Sexual reproduction forms male and female gametes — each carries one allele from a parent."
+            }
+          },
+          {
+            "lesson": "m7-probability",
+            "note": {
+              "vi": "Tỉ lệ 3 : 1 là xác suất dự kiến (1/4 hạt xanh), nên mẫu nhỏ bốn hạt có thể ra khác.",
+              "en": "The 3 : 1 ratio is an expected probability (1/4 green), so a small sample of four seeds can vary."
+            }
+          }
         ]
       },
       "practice": {
@@ -535,7 +551,14 @@
           {
             "id": "sample",
             "type": "mcq",
-            "kind": "real-world",
+            "kind": "connect",
+            "figure": {
+              "alt": {
+                "vi": "Sơ đồ nối Sinh sản hữu tính (giao tử A, a) và Xác suất (1/4 hạt xanh) với phép lai Aa × Aa.",
+                "en": "Diagram linking sexual reproduction (gametes A, a) and probability (1/4 green) to the Aa × Aa cross."
+              },
+              "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"14\" width=\"174\" height=\"66\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text class=\"vi\" x=\"101\" y=\"38\" text-anchor=\"middle\" fill=\"#14532d\" font-size=\"13\" font-weight=\"700\">Sinh sản hữu tính</text><text class=\"en\" x=\"101\" y=\"38\" text-anchor=\"middle\" fill=\"#14532d\" font-size=\"13\" font-weight=\"700\">Sexual reproduction</text><text class=\"vi\" x=\"101\" y=\"59\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"12\">Mỗi giao tử: A hoặc a</text><text class=\"en\" x=\"101\" y=\"59\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"12\">Each gamete: A or a</text><rect x=\"212\" y=\"14\" width=\"174\" height=\"66\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text class=\"vi\" x=\"299\" y=\"38\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-size=\"13\" font-weight=\"700\">Xác suất (Toán 7)</text><text class=\"en\" x=\"299\" y=\"38\" text-anchor=\"middle\" fill=\"#1e3a8a\" font-size=\"13\" font-weight=\"700\">Probability (Math 7)</text><text class=\"vi\" x=\"299\" y=\"59\" text-anchor=\"middle\" fill=\"#1e40af\" font-size=\"12\">Khả năng aa = 1/4</text><text class=\"en\" x=\"299\" y=\"59\" text-anchor=\"middle\" fill=\"#1e40af\" font-size=\"12\">Chance of aa = 1/4</text><path d=\"M101 80 V106 H188 M299 80 V106 H212 M200 106 V126 l-6 -7 m6 7 l6 -7\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"132\" width=\"352\" height=\"74\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/><circle cx=\"66\" cy=\"169\" r=\"16\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"66\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"12\" font-weight=\"700\">AA</text><circle cx=\"106\" cy=\"169\" r=\"16\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"106\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"12\" font-weight=\"700\">Aa</text><circle cx=\"146\" cy=\"169\" r=\"16\" fill=\"#fbbf24\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"146\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"12\" font-weight=\"700\">Aa</text><circle cx=\"186\" cy=\"169\" r=\"16\" fill=\"#65a30d\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"186\" y=\"174\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"12\" font-weight=\"700\">aa</text><text class=\"vi\" x=\"290\" y=\"161\" text-anchor=\"middle\" fill=\"#78350f\" font-size=\"13\" font-weight=\"700\">3 : 1 là tỉ lệ dự kiến</text><text class=\"en\" x=\"290\" y=\"161\" text-anchor=\"middle\" fill=\"#78350f\" font-size=\"13\" font-weight=\"700\">3 : 1 is expected ratio</text><text class=\"vi\" x=\"290\" y=\"182\" text-anchor=\"middle\" fill=\"#92400e\" font-size=\"12\">4 hạt thực tế có thể khác</text><text class=\"en\" x=\"290\" y=\"182\" text-anchor=\"middle\" fill=\"#92400e\" font-size=\"12\">4 real seeds may vary</text></svg>"
+            },
             "prompt": {
               "vi": "Gieo bốn hạt từ phép lai Aa × Aa, có chắc gặp đúng một hạt xanh không?",
               "en": "Are exactly one in four seeds guaranteed to be green after an Aa × Aa cross?"
