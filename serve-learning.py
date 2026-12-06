@@ -387,6 +387,20 @@ class LearningHandler(gold.GoldHandler):
         del self.headers["Origin"]
         super().route()
 
+    # Error pages (404 for a lesson file not deployed yet, 405, ...) must not be kept by a cache in front of the
+    # server: Cloudflare kept a 404 for a new lesson.js for 4 hours after the file went live (2026-12-06).
+    def send_error(self, code, message=None, explain=None):
+        self._error_no_store = True
+        try:
+            super().send_error(code, message, explain)
+        finally:
+            self._error_no_store = False
+
+    def end_headers(self):
+        if getattr(self, "_error_no_store", False):
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def serve_asset(self):
         file = asset_path(self.server.app_root, self.path)
         if file is None:
