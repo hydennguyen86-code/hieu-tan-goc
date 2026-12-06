@@ -108,6 +108,7 @@
         { type: 'callout', kind: 'model', text: q('Hình vẽ lược bớt đường bờ. Một số bản đồ gọi vùng nước quanh Nam Cực là Nam Đại Dương.', 'The map simplifies the coastlines. Some maps also name the waters around Antarctica as the Southern Ocean.') }
       ] },
       summary: {
+        links: [{ lesson: 's3-climate-zones', note: { vi: 'Liên hệ địa hình với các đới khí hậu trên Trái Đất.', en: 'Connect landforms with Earth climate zones.' } }],
         figure: { svg: summary, alt: q('Lược đồ Trái Đất chia thành hai nhánh, đất liền vẽ hình núi và nước vẽ hình sóng.', 'An Earth map branches into land shown with a mountain and water shown with waves.') },
         keyPoints: [
           cardText(earth, q('Đại dương rộng hơn đất liền.', 'The ocean covers more area than land.')),
@@ -146,7 +147,7 @@
       apply: {
         intro: q('Con nhìn hình như đang xem bản đồ trước chuyến đi.', 'Look at these pictures as if you are reading a map for a trip.'),
         questions: [
-          question('a-lake', 'real-world', q('Trên bản đồ công viên có một vùng nước được đất bao quanh. Đó là gì?', 'A park map shows water with land all around it. What is it?'), [
+          question('a-lake', 'connect', q('Trên bản đồ công viên có một vùng nước được đất bao quanh. Đó là gì?', 'A park map shows water with land all around it. What is it?'), [
             choice(q('Biển', 'Sea'), q('Biển thường nối với đại dương dọc theo bờ biển.', 'A sea usually joins the ocean along a coast.')),
             choice(q('Đồi', 'Hill'), q('Đồi là đất nhô lên, không phải vùng nước.', 'A hill is raised land.')),
             choice(q('Hồ', 'Lake'), q('Trên hình, đất bao quanh mặt nước hồ.', 'In the picture, land surrounds the lake.'), true)

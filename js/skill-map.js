@@ -145,6 +145,18 @@
       { id: 'bonds', name: { vi: 'Liên kết', en: 'Bonding' }, skills: ['c7-bond-ion', 'c7-bond-share'] },
       { id: 'formulas', name: { vi: 'Công thức hóa học', en: 'Chemical formulas' }, skills: ['c7-valence-from-formula', 'c7-formula-write-ratio', 'c7-formula-check-error', 'c7-valence-read', 'c7-formula-build'] }
     ],
+    toan1: [
+      { id: 'num1', name: { vi: 'Đếm và so sánh đến 10', en: 'Counting and comparing to 10' }, skills: ['m1-n10-count', 'm1-cm-pair'] },
+      { id: 'ops1', name: { vi: 'Tách gộp và cộng trừ trong phạm vi 10', en: 'Part-whole and adding/subtracting within 10' }, skills: ['m1-pw-split', 'm1-as-ops'] }
+    ],
+    tnxh1: [
+      { id: 'senses1', name: { vi: 'Năm giác quan', en: 'Five senses' }, skills: ['s1-sn-organs', 's1-sn-safe'] }
+    ],
+    tnxh3: [
+      { id: 'living3', name: { vi: 'Cây xanh, động vật và cơ thể người', en: 'Plants, animals and human body' }, skills: ['s3-pp-parts', 's3-ap-move', 's3-dg-path', 's3-cr-flow'] },
+      { id: 'earth3', name: { vi: 'Trái Đất, khí hậu và địa hình', en: 'Earth, climate zones and landforms' }, skills: ['s3-dn-spin', 's3-cz-map', 's3-lf-land'] },
+      { id: 'matter3', name: { vi: 'Vật liệu, ba thể, nhiệt và điện', en: 'Materials, states, heat and static' }, skills: ['s3-mt-props', 's3-st-three', 's3-ht-flow', 's3-sc-rub'] }
+    ],
     toan3: [
       { id: 'n100k', name: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, skills: ['n5-read', 'n5-compare', 'n5-round'] },
       { id: 'as100k', name: { vi: 'Cộng, trừ trong phạm vi 100 000', en: 'Adding and subtracting within 100 000' }, skills: ['o5-add', 'o5-sub', 'o5-story'] },
@@ -525,5 +537,53 @@
     S('s5-fl-poll', 's5-flowers', 'thụ phấn nhờ côn trùng, thụ tinh và tạo quả hạt', 'insect pollination, fertilisation and fruit/seed', 'p-seed a-pumpkin a-fruit')
   ];
 
-  KL.skillMap = { toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
+  var toan1 = [
+    S('m1-n10-count', 'm1-numbers-10', 'đếm từng vật đến 10 và nhận biết số 0', 'counting objects to 10 and recognising 0', 'w-six w-eight p-stars p-zero'),
+    S('m1-n10-apply', 'm1-numbers-10', 'đếm thêm 1 và đếm đồ vật đặt lộn xộn', 'counting on by 1 and counting scattered objects', 'p-plus-one p-long-row a-spoons a-fingers'),
+    S('m1-cm-pair', 'm1-compare', 'ghép đôi và dùng dấu lớn hơn, bé hơn, bằng', 'pairing and using greater, less and equals signs', 'w-balls w-sign p-animals p-reverse'),
+    S('m1-cm-apply', 'm1-compare', 'so sánh hai nhóm đồ vật trong đời sống', 'comparing two groups of objects in daily life', 'p-plus-one p-mixed a-chairs a-bags'),
+    S('m1-pw-split', 'm1-part-whole', 'tách và gộp một số thành hai phần', 'splitting and joining a number into two parts', 'w-hands w-ten p-one-way p-join-back'),
+    S('m1-pw-apply', 'm1-part-whole', 'vận dụng tách gộp vào chia bánh và ghế', 'applying part-whole to sharing cakes and chairs', 'p-zero p-count a-cakes a-chairs'),
+    S('m1-as-ops', 'm1-add-sub-10', 'ý nghĩa phép cộng, phép trừ trong phạm vi 10', 'meaning of adding and subtracting within 10', 'w-hop w-cakes p-swap-sub p-plus-zero'),
+    S('m1-as-apply', 'm1-add-sub-10', 'họ phép tính và bài toán thêm, bớt trong đời sống', 'fact families and adding/subtracting word problems', 'p-equals p-family a-bus a-sweets')
+  ];
+  var tnxh1 = [
+    S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),
+    S('s1-sn-safe', 's1-senses', 'dùng giác quan và giữ an toàn mỗi ngày', 'using the senses and staying safe each day', 'p-ice p-bread a-candy a-sun')
+  ];
+  var tnxh3 = [
+    S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),
+    S('s3-pp-needs', 's3-plant-parts', 'nhu cầu nước, ánh sáng và chất khoáng của cây', 'plants needs for water, light and minerals', 'p-error p-soil p-whatif p-cup'),
+    S('s3-pp-care', 's3-plant-parts', 'chăm sóc cây trồng và tưới nước vừa đủ', 'caring for plants and watering properly', 'a-balcony a-fert a-dark a-eat'),
+    S('s3-dn-spin', 's3-day-night', 'Trái Đất tự quay tạo ngày, đêm và hướng mọc lặn', 'Earth spinning creates day, night and sunrise/sunset', 'c-half c-east p-cause p-order'),
+    S('s3-dn-time', 's3-day-night', 'chu kì 24 giờ và so sánh sáng tối hai nửa Trái Đất', '24-hour spin and comparing day/night halves', 'p-error p-whatif p-noon p-sort'),
+    S('s3-dn-apply', 's3-day-night', 'mô hình đèn pin, múi giờ và Mặt Trăng', 'torch model, time zones and the Moon', 'a-ball a-call a-moon'),
+    S('s3-ap-cover', 's3-animal-parts', 'lớp bao phủ cơ thể của các loài động vật', 'body coverings of different animals', 'p-cover p-error p-whatif p-frog'),
+    S('s3-ap-move', 's3-animal-parts', 'cơ quan di chuyển: chân, cánh, vây của động vật', 'body parts for moving: legs, wings and fins', 'c-fish-move c-hen-fly p-move p-legs'),
+    S('s3-ap-apply', 's3-animal-parts', 'so sánh cây với con vật và thích nghi môi trường', 'comparing plants with animals and adaptation', 'p-connect a-cat-winter a-hen a-legs'),
+    S('s3-dg-path', 's3-digestion', 'đường đi của thức ăn và các cơ quan tiêu hoá', 'food pathway and digestive organs', 'c-after-stomach p-order p-jobs p-glands p-length'),
+    S('s3-dg-care', 's3-digestion', 'vai trò nhai kĩ, nước và nghỉ ngơi sau khi ăn', 'chewing well, water and resting after meals', 'c-run p-gulp p-water p-navel'),
+    S('s3-dg-habit', 's3-digestion', 'chọn thói quen ăn uống lành mạnh bảo vệ tiêu hoá', 'choosing healthy eating habits for digestion', 'a-table a-sort a-drink a-heal'),
+    S('s3-cz-map', 's3-climate-zones', 'xích đạo, hai bán cầu và vị trí Việt Nam', 'equator, hemispheres and location of Viet Nam', 'c-equator c-count c-vietnam p-order p-count'),
+    S('s3-cz-zones', 's3-climate-zones', 'đặc điểm năm đới khí hậu trên Trái Đất', 'features of the five climate zones on Earth', 'p-error p-pair p-plane p-south p-sort'),
+    S('s3-cz-apply', 's3-climate-zones', 'góc chiếu Mặt Trời và chuẩn bị đồ theo khí hậu', 'sunlight angle and packing for climates', 'a-noon a-globe a-pack'),
+    S('s3-cr-flow', 's3-circulation', 'vai trò của tim, mạch máu và vòng tuần hoàn', 'role of the heart, blood vessels and circulation', 'c-pump p-out p-vein p-lung'),
+    S('s3-cr-pulse', 's3-circulation', 'đo nhịp mạch lúc nghỉ, sau vận động và bảo vệ tim', 'counting pulse at rest, after exercise and heart care', 'p-rest a-compare a-habit'),
+    S('s3-lf-land', 's3-landforms', 'phân biệt núi, đồi, cao nguyên và đồng bằng', 'distinguishing mountains, hills, plateaus and plains', 'c-flat p-area p-hill p-flat'),
+    S('s3-lf-water', 's3-landforms', 'sông, hồ, đại dương và vị trí châu Á', 'rivers, lakes, oceans and locating Asia', 'p-flow a-lake a-asia'),
+    S('s3-mt-props', 's3-materials', 'tính chất cứng, mềm, trong suốt, nổi chìm của vật liệu', 'hard, soft, clear and floating properties of materials', 'c-floats c-handle p-sort p-error'),
+    S('s3-mt-test', 's3-materials', 'dẫn nhiệt và thử nghiệm chọn vật liệu', 'heat conduction and testing materials', 'p-pot p-paper p-count'),
+    S('s3-mt-apply', 's3-materials', 'chọn vật liệu phù hợp làm cốc, cửa sổ, hộp', 'choosing materials for cups, windows and boxes', 'a-cup a-window a-box'),
+    S('s3-st-three', 's3-states', 'đặc điểm ba thể rắn, lỏng, khí của vật chất', 'properties of solids, liquids and gases', 'c-shape p-sort p-cup p-count'),
+    S('s3-st-change', 's3-states', 'nóng chảy, bay hơi và ngưng tụ của nước', 'melting, evaporation and condensation of water', 'c-lid p-route p-steam'),
+    S('s3-st-apply', 's3-states', 'giải thích gương mờ, vũng nước khô và thoát hơi nước ở lá', 'explaining foggy mirrors, drying puddles and leaf vapour', 'a-mirror a-puddle a-leaf'),
+    S('s3-ht-flow', 's3-heat', 'chiều truyền nhiệt từ vật nóng sang vật lạnh và nhiệt kế', 'heat flow from hot to cold and thermometers', 'c-way p-tool p-cup p-error'),
+    S('s3-ht-safe', 's3-heat', 'vật dẫn nhiệt, cách nhiệt và đọc nhiệt kế an toàn', 'conductors, insulators and reading thermometers safely', 'p-spoon p-safe p-jobs'),
+    S('s3-ht-apply', 's3-heat', 'chọn muôi, cách giữ ấm và làm nguội an toàn', 'choosing ladles and cooling or keeping drinks warm', 'a-ladle a-wait a-cup'),
+    S('s3-sc-rub', 's3-static', 'nhiễm điện do cọ xát và lực hút vật nhẹ', 'static electricity from rubbing and attracting light bits', 'c-hair p-rub p-cold p-error'),
+    S('s3-sc-storm', 's3-static', 'sấm sét và quy tắc an toàn khi có dông', 'thunder, lightning and storm safety rules', 'p-dry p-thunder p-storm'),
+    S('s3-sc-apply', 's3-static', 'giải thích bụi bám quạt, tất dính và tia lửa nhỏ', 'explaining dusty fans, clinging socks and tiny sparks', 'a-fan a-sock a-more')
+  ];
+
+  KL.skillMap = { toan1: toan1, tnxh1: tnxh1, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc7: sinh7, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters };
 })(typeof window !== 'undefined' ? window : globalThis);

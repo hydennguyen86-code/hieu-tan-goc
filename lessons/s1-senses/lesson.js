@@ -186,6 +186,7 @@
         ]
       },
       summary: {
+        links: [{ lesson: 'm1-numbers-10', note: { vi: 'Đếm đủ 5 giác quan và đồ vật quanh con.', en: 'Count all 5 senses and objects around you.' } }],
         figure: { svg: figSummary, alt: q('Khuôn mặt bạn nhỏ ở giữa. Xung quanh: mắt để nhìn, tai để nghe, mũi để ngửi, miệng và lưỡi để nếm, bàn tay để chạm.', 'A child’s face in the middle. Around it: eyes to see, ears to hear, a nose to smell, a mouth and tongue to taste, a hand to touch.') },
         keyPoints: [
           { text: q('Mắt nhìn, cần ánh sáng.', 'Eyes see, with light.'), svg: kpEye, alt: q('Bóng đèn sáng và con mắt.', 'A shining lamp and an eye.') },
@@ -234,7 +235,7 @@
       apply: {
         intro: q('Giữ an toàn cho các giác quan.', 'Keep your senses safe.'),
         questions: [
-          { id: 'a-candy', type: 'mcq', kind: 'real-world',
+          { id: 'a-candy', type: 'mcq', kind: 'connect',
             prompt: q('Thấy viên kẹo lạ dưới đất, con làm gì?', 'You find a strange sweet on the floor. What do you do?'),
             figure: { svg: figCandyFloor, alt: q('Viên kẹo lạ nằm trên sàn nhà.', 'A strange sweet lying on the floor.') },
             options: [

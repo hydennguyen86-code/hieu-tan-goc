@@ -286,6 +286,7 @@
           'Dry the samples and write in your notebook: hard or soft, floats or sinks. That is what small scientists do.') }
       ] },
       summary: {
+        links: [{ lesson: 's3-states', note: { vi: 'Xem tiếp ba thể rắn, lỏng, khí của vật chất.', en: 'Continue with solids, liquids, and gases.' } }],
         figure: { svg: figMap, alt: q('Bốn ô phép thử: bấm đồ vật, soi chữ A, thả vào nước, nhúng nước ấm.',
           'Four test boxes: pressing objects, a letter seen through glass, objects in water, spoons in warm water.') },
         keyPoints: [
@@ -339,11 +340,11 @@
         intro: q('Nhìn quanh nhà, con đoán vật liệu rồi thử lại bằng mắt.', 'Look around the house, guess the material, then check it yourself.'),
         figure: picture(cardPot),
         questions: [
-          question('a-cup', 'real-world', q('Em con hay làm rơi cốc. Nên chọn cốc bằng gì?', 'Your little brother often drops his cup. What should the cup be made of?'), [
+          Object.assign(question('a-cup', 'connect', q('Em con hay làm rơi cốc. Nên chọn cốc bằng gì?', 'Your little brother often drops his cup. What should the cup be made of?'), [
             choice(q('Nhựa, vì nhẹ và không vỡ', 'Plastic, because it is light and does not break'), q('Nhựa rơi xuống nền chỉ nảy rồi đứng yên.', 'A plastic cup bounces on the floor and stays whole.'), true),
             choice(q('Thuỷ tinh, vì trong suốt đẹp', 'Glass, because it looks clear and nice'), q('Kính đẹp nhưng rơi là vỡ, mảnh kính cắt tay.', 'Glass is pretty but shatters, and the pieces cut hands.')),
             choice(q('Kim loại, vì dẫn nhiệt tốt', 'Metal, because it conducts heat'), q('Kim loại không vỡ, nhưng cốc kim loại dẫn nhiệt nên nước nóng làm tay con nóng theo.', 'Metal does not break, but it carries heat, so hot drinks burn your hand.'))
-          ], q('Chọn vật liệu theo chuyện gì hay xảy ra trong nhà.', 'Choose the material that fits what happens at home.')),
+          ], q('Chọn vật liệu theo chuyện gì hay xảy ra trong nhà.', 'Choose the material that fits what happens at home.')), { figure: { svg: '<svg viewBox="0 0 400 132" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="4" y="8" width="114" height="116" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="61" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb" class="vi">Hay làm rơi</text><text x="61" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Often dropped</text><path d="M122 66 H139" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><polygon points="137,61 145,66 137,71" fill="#475569"/><rect x="147" y="8" width="106" height="116" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="200" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e" class="vi">Chọn tính chất</text><text x="200" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Match property</text><path d="M257 66 H274" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><polygon points="272,61 280,66 272,71" fill="#475569"/><rect x="282" y="8" width="114" height="116" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="339" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706" class="vi">Nhựa nhẹ bền</text><text x="339" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Light plastic</text></svg>', alt: { vi: 'Sơ đồ chọn vật liệu làm cốc phù hợp với tình huống sử dụng.', en: 'Diagram choosing a cup material to match daily use.' } } }),
           question('a-window', 'real-world', q('Vì sao cửa sổ làm bằng kính chứ không bằng gỗ?', 'Why are windows made of glass and not wood?'), [
             choice(q('Vì kính cho ánh sáng vào nhà', 'Because glass lets daylight into the room'), q('Kính trong suốt nên ban ngày không cần bật đèn.', 'Clear glass lets light through, so the room stays bright.'), true),
             choice(q('Vì kính chắc hơn gỗ, khó vỡ', 'Because glass is stronger than wood and hard to break'), q('Kính giòn, rơi hay va mạnh là vỡ. Người ta dùng kính vì nó trong.', 'Glass is brittle. It is used because it is clear, not because it is tough.')),

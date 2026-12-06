@@ -305,6 +305,7 @@
           'After each temperature change, say out loud: “Which state is the water in now? Does it keep shape or spread?” Saying the sentence makes it stick.') }
       ] },
       summary: {
+        links: [{ lesson: 's3-materials', note: { vi: 'Ôn lại tính chất các vật liệu quanh con.', en: 'Review properties of everyday materials.' } }],
         figure: { svg: figMap, alt: q('Ba ô: khối đá giữ hình, cốc nước ôm theo đáy, hơi bay trong phòng; mũi tên nóng lên và lạnh đi.',
           'Three boxes: an ice block keeping shape, water following its glass, vapour filling a room; arrows for heating and cooling.') },
         keyPoints: [
@@ -383,13 +384,13 @@
               choice(q('Vũng vẫn nguyên vì nước không tự mất', 'It stays, because water cannot leave'), q('Nước không mất, nó đi vào không khí dưới dạng hơi.', 'The water is not lost; it enters the air as vapour.')),
               choice(q('Vũng sâu thêm vì hơi rơi xuống', 'It grows deeper as vapour falls'), q('Hơi bay lên rồi lan đi, không rơi lại vào vũng. Nắng làm vũng cạn chứ không sâu thêm.', 'Vapour rises and drifts away; it does not fall back into the puddle. Sun shrinks the puddle.'))
             ], q('Bay hơi xảy ra cả khi nước không sôi.', 'Evaporation happens even without boiling.')),
-          question('a-leaf', 'mcq', 'connect',
+          Object.assign(question('a-leaf', 'mcq', 'connect',
             q('Bài cây vừa học: lá lấy nước từ rễ. Nước trong lá đi đâu khi trời nóng?',
               'From the plant lesson: leaves take water up from the roots. Where does that water go on a hot day?'), [
               choice(q('Bay hơi ra ngoài qua mặt lá', 'It evaporates out through the leaf surface'), q('Lá thoát hơi nước, nên không khí quanh cây có hơi.', 'Leaves give off vapour, so the air around a plant holds vapour.'), true),
               choice(q('Chảy ra ngoài thành giọt như mồ hôi lá', 'It runs out as drops, like a sweating leaf'), q('Đôi khi có giọt ở mép lá, nhưng phần lớn nước đi ra dưới dạng hơi.', 'Edge drops happen sometimes, but most water leaves as vapour.')),
               choice(q('Giữ lại mãi trong thân cây', 'It stays inside the stem forever'), q('Nước đi lên rồi đi ra; nếu giữ hết thì cây không cần rễ.', 'Water comes up and goes out; if it stayed, roots would be pointless.'))
-            ], q('Nước trong cây cũng đổi thể như nước trong ấm.', 'Water in a plant changes state just like water in a kettle.'))
+            ], q('Nước trong cây cũng đổi thể như nước trong ấm.', 'Water in a plant changes state just like water in a kettle.')), { figure: { svg: '<svg viewBox="0 0 400 132" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="4" y="8" width="114" height="116" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="61" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb" class="vi">Rễ hút nước</text><text x="61" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Roots take water</text><path d="M122 66 H139" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><polygon points="137,61 145,66 137,71" fill="#475569"/><rect x="147" y="8" width="106" height="116" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="200" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e" class="vi">Lên thân → lá</text><text x="200" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Up stem to leaf</text><path d="M257 66 H274" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><polygon points="272,61 280,66 272,71" fill="#475569"/><rect x="282" y="8" width="114" height="116" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="339" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706" class="vi">Bay hơi ra khí</text><text x="339" y="80" text-anchor="middle" font-size="11" fill="#334155" class="en">Evaporates</text></svg>', alt: { vi: 'Sơ đồ nước đi từ rễ lên lá rồi bay hơi ra không khí.', en: 'Diagram of water moving from roots to leaves and evaporating into air.' } } })
         ],
         mission: q('Cùng người lớn làm ba việc: rót nước vào cốc rồi ra bát, xem hình đổi; úp một chiếc đĩa lên cốc nước nóng, chờ một phút rồi nhìn mặt đĩa; thổi hơi vào gương. Ghi lại mỗi việc một câu.',
           'With a grown-up do three things: pour water from a cup into a bowl and watch the shape change; cover a cup of hot water with a plate, wait a minute, then look under it; breathe on a mirror. Write one line about each.')
