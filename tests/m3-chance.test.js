@@ -75,6 +75,12 @@ test('the three build-a-box jobs accept exactly the valid boxes and name each er
   ];
   assert.deepEqual(Array.from(model.JOBS, ({ color, want }) => ({ color, want })),
     jobs.map(({ color, want }) => ({ color, want })));
+  // review of PR #45: every job starts from a box that does NOT do it yet, so "Kiểm tra" without a change is never right
+  model.JOBS.forEach((job, i) => {
+    const start = model.make(job.start);
+    assert.ok(start.length > 0, 'job ' + i + ' starts with marbles');
+    assert.notEqual(model.checkJob(start, job), null, 'job ' + i + ' start box must fail');
+  });
   for (const box of boxes()) {
     jobs.forEach(({ color, want, errors }, i) => {
       const truth = kindByDefinition(box, color);
@@ -136,7 +142,7 @@ const questionPictures = {
   'a-prize': { shared: true },
   'a-yellow': { shared: true },
   'a-fair': { shared: true },
-  'a-self': null
+  'a-self': { box: [4, 0, 0], balls: true }
 };
 
 const colorWords = {
@@ -163,7 +169,7 @@ function checkPicture(fig, expected, label) {
   for (const lang of languages) {
     const alt = fig.alt[lang];
     if (expected.box && !expected.alt && !expected.groups) {
-      assert.deepEqual(statedCounts(alt, lang, label === 'apply'), expected.box, label + ' alt ' + lang);
+      assert.deepEqual(statedCounts(alt, lang, label === 'apply' || expected.balls), expected.box, label + ' alt ' + lang);
     }
     if (expected.alt) assert.match(alt, expected.alt[lang], label + ' alt ' + lang);
     if (expected.spinner) {
@@ -191,11 +197,13 @@ function checkPicture(fig, expected, label) {
     assert.deepEqual(printed, cards, label + ' numbers printed on the cards');
   }
   assert.deepEqual(colored(fig.svg, 'circle', 'missing'), expected.crossed || [], label + ' crossed-out colors');
+  assert.deepEqual(colored(fig.svg, 'circle', 'out'), expected.out || [], label + ' marbles taken out of a box');
 }
 
 test('every lesson SVG agrees with the marble colors, sectors or card values in its description', () => {
   const absent = { box: [3, 2, 0], crossed: ['yellow'], alt: { vi: /không có bi vàng/i, en: /no yellow/i } };
-  const removed = { box: [6, 2, 0], groups: [[3, 2, 0], [3, 0, 0]], crossed: ['blue', 'blue'] };
+  // the taken-out blues lie outside the boxes (class "out"), not crossed: a cross means "this colour is not in the box"
+  const removed = { box: [6, 2, 0], groups: [[3, 2, 0], [3, 0, 0]], out: ['blue', 'blue'] };
   const entries = [
     ['hook', hook.figure, { box: [4, 1, 0] }],
     ['why impossible', classification.items[0], { box: [3, 2, 0], crossed: ['yellow'] }],
@@ -362,17 +370,25 @@ test('the numeric answers and common errors follow from the balls in each questi
   const initial = picture(removeQuestion.figure.svg).marbles;
   const reds = initial.filter(is('red'));
   const others = initial.filter((color) => color !== 'red');
-  assert.match(removeQuestion.prompt.vi, /lấy ra ít nhất.*bi đỏ là chắc chắn/);
-  assert.match(removeQuestion.prompt.en, /At least.*take out.*getting red is certain/);
+  // review of PR #45: one reading only. The child LOOKS and CHOOSES what to take out ("bỏ ra"), so the answer is the 2 blues,
+  // not 3 (the blind "draw until you surely have a red" puzzle); the 3 is answered as exactly that misreading.
+  assert.match(removeQuestion.prompt.vi, /được nhìn và chọn bi để bỏ ra khỏi hộp\. Phải bỏ ra ít nhất.*bi đỏ là chắc chắn/);
+  assert.match(removeQuestion.prompt.en, /look and choose which marbles to take out.*At least.*take out.*getting red is certain/);
+  assert.doesNotMatch(removeQuestion.prompt.vi, /lấy ra/);
   assert.equal(model.kind(reds, 'red'), 'certain');
   assert.equal(model.kind([...reds, others[0]], 'red'), 'possible');
   assert.equal(removeQuestion.answer, others.length);
   assert.deepEqual(Array.from(removeQuestion.commonErrors, ({ value }) => value),
-    [others.length - 1, reds.length, 0]); // leaving one blue, removing the reds, or removing nothing
+    [others.length - 1, others.length + 1, initial.length, 0]); // one blue left, the blind-draw reading, emptying the box, nothing
+  const blind = removeQuestion.commonErrors.find((e) => e.value === others.length + 1).feedback;
+  assert.match(blind.vi, /bốc không nhìn/); assert.match(blind.vi, /được chọn/);
+  assert.match(blind.en, /blind/); assert.match(blind.en, /choose/);
 
   const buildQuestion = question('a-self');
-  const vi = buildQuestion.prompt.vi.match(/hộp đang có (\d+) bóng đỏ\. Thêm ít nhất.*bóng xanh là có thể/);
-  const en = buildQuestion.prompt.en.match(/a box has (\d+) red balls\. At least.*blue balls.*getting blue is possible/);
+  // its own picture (the shared apply picture has 4 red and 2 blue): another box with only red balls
+  const vi = buildQuestion.prompt.vi.match(/hộp khác\. Hộp này chỉ có (\d+) bóng đỏ như hình\. Thêm ít nhất.*bóng xanh là có thể/);
+  const en = buildQuestion.prompt.en.match(/another box\. It has only (\d+) red balls, as in the picture\. At least.*blue balls.*getting blue is possible/);
+  assert.deepEqual(marbleCounts(picture(buildQuestion.figure.svg).marbles), [Number(vi && vi[1]), 0, 0]);
   assert.ok(vi && en, buildQuestion.id);
   assert.equal(vi[1], en[1]);
   const redCount = Number(vi[1]);
@@ -452,5 +468,20 @@ test('the Toán 3 chapter, automatic tasks, skills and May exam link to the less
   for (const key of ['t3-certain', 't3-impossible', 't3-possible']) {
     assert.equal(items.find((item) => item.key === key)?.review, id, key);
     assert.equal(KL.skillMap.tags['exam:' + examId][key], 'ch-kind', key);
+  }
+});
+
+test('the spinner pointer sits in the middle of a part, never on a border', () => {
+  for (const sectors of [['red', 'blue', 'yellow'], ['red', 'blue', 'red', 'blue'], ['blue', 'blue', 'blue', 'blue']]) {
+    const svg = model.spinnerSvg(sectors, { cx: 200, cy: 118, r: 84 });
+    const n = sectors.length;
+    // the first part spans -180/n .. 180/n degrees around the pointer at 0 degrees (straight up)
+    const first = marks(svg, 'path', 'sector')[0];
+    const d = attr(first, 'd');
+    const pts = Array.from(d.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g), ([, x, y]) => [Number(x), Number(y)]);
+    const [p0, p1] = [pts[1], pts[pts.length - 1]];
+    const deg = ([x, y]) => (Math.atan2(x - 200, 118 - y) * 180 / Math.PI);
+    assert.ok(Math.abs(deg(p0) + 180 / n) < 0.5, n + ' parts: first edge at ' + deg(p0));
+    assert.ok(Math.abs(deg(p1) - 180 / n) < 0.5, n + ' parts: second edge at ' + deg(p1));
   }
 });

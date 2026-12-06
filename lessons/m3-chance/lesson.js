@@ -35,14 +35,18 @@
   var picImpossible = card(M.boxSvg(MIXED, { cx: 170, cross: 'yellow' }), 220);
   var picFew = card(M.boxSvg(FEW, { ring: 'blue' }), 220);
   var picCheckKind = card(M.boxSvg(TWO_THREE), 220);
+  /** a marble taken OUT of the box (drawn beside it; not a "marble" of any box) */
+  function outside(x, y, c) { var C = M.COLORS[c]; return '<circle class="out" data-color="' + c + '" cx="' + x + '" cy="' + y + '" r="18" fill="' + C.fill + '" stroke="' + C.ink + '" stroke-width="2.5"/>'; }
   var picMakeCertain = card(small(M.boxSvg(MIXED, { cx: 120, top: 10 }), 6, 30) + KL.svg.arrow(166, 80, 226, 80, MUTED, 5) +
-    small(M.boxSvg(make({ red: 3 }), { cx: 120, top: 10 }), 236, 30) + crossed(280, 176, 'blue') + crossed(344, 176, 'blue'), 220);
+    small(M.boxSvg(make({ red: 3 }), { cx: 120, top: 10 }), 236, 30) +
+    KL.svg.arrow(110, 134, 150, 172, RED, 4) + outside(176, 182, 'blue') + outside(220, 182, 'blue'), 220);
   var picSpinner = card(M.spinnerSvg(['red', 'blue', 'red', 'blue'], { cx: 160 }) + crossed(320, 118, 'yellow'), 220);
   var picCards = card(M.cardsSvg([2, 5, 8, 9], { y: 50 }) + '<rect x="' + (200 - 156 + 82 - 4) + '" y="44" width="74" height="102" rx="14" fill="none" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="8 5"/>', 200);
   var picSpinBlue = card(M.spinnerSvg(['blue', 'blue', 'blue', 'blue']), 220);
   var picSpin3 = card(M.spinnerSvg(['red', 'blue', 'yellow']), 220);
   var picCards4 = card(M.cardsSvg([2, 5, 8, 9], { y: 50 }), 200);
   var picThreeOne = card(M.boxSvg(THREE_ONE), 220);
+  var picFourRed = card(M.boxSvg(make({ red: 4 })), 220);
   var picMixed = card(M.boxSvg(MIXED), 220);
   var picAllRed = card(M.boxSvg(ALL_RED), 220);
   var figFair = card(M.boxSvg(FAIR, { cx: 145 }) + '<circle class="key" cx="300" cy="82" r="16" fill="' + M.COLORS.red.fill + '" stroke="' + M.COLORS.red.ink + '" stroke-width="2.5"/>' +
@@ -71,9 +75,9 @@
 
   KL.registerLesson({
     id: 'm3-chance',
-    version: 1,
+    version: 2,
     minutes: 20,
-    summary: q('Hộp có 4 bi đỏ, 1 bi xanh. Nhắm mắt lấy 1 viên: chắc chắn ra bi đỏ không? Cùng tìm hiểu chắc chắn, có thể, không thể.', 'A box has 4 red marbles and 1 blue. Eyes shut, take 1: is red certain? Learn certain, possible and impossible.'),
+    summary: q('Hộp có 4 bi đỏ, 1 bi xanh. Nhắm mắt lấy 1 viên thì có chắc chắn ra bi đỏ không? Cùng tìm hiểu chắc chắn, có thể, không thể.', 'A box has 4 red marbles and 1 blue. Eyes shut, take 1: is red certain? Learn certain, possible and impossible.'),
 
     terms: [
       { vi: 'chắc chắn', en: 'certain', note: q('lần nào cũng xảy ra', 'happens every time') },
@@ -113,7 +117,7 @@
       },
 
       explore: {
-        intro: q('Có hai chế độ. **Đoán rồi bốc**: chọn hộp, chọn màu, đoán trước rồi bốc thử. **Con tự xếp hộp**: bấm + và − để hộp làm đúng yêu cầu.',
+        intro: q('Có hai chế độ. Ở **Đoán rồi bốc**, con chọn hộp, chọn màu, đoán trước rồi bốc thử. Ở **Con tự xếp hộp**, con bấm + và − để hộp làm đúng yêu cầu.',
           'There are two views. **Guess, then pick**: choose a box and a colour, guess first, then test by picking. **Fill the box yourself**: use + and − so the box does the job.'),
         widget: 'm3-chance/marble-box',
         tasks: [
@@ -128,14 +132,14 @@
       why: {
         blocks: [
           { type: 'chain', title: q('Hai câu hỏi', 'Two questions'), items: [
-            { svg: picImpossible, alt: q('Hộp có 3 bi đỏ và 2 bi xanh. Bên cạnh là một bi vàng bị gạch chéo đỏ: hộp không có bi vàng.', 'A box with 3 red and 2 blue marbles. Beside it, a yellow marble crossed out in red: there is no yellow.'),
-              text: q('Hộp có bi vàng không? Không có: lấy được bi vàng là **không thể**.', 'Is there a yellow? No: getting yellow is **impossible**.') },
+            { svg: picImpossible, alt: q('Hộp có 3 bi đỏ và 2 bi xanh. Bên cạnh là một bi vàng bị gạch chéo đỏ, nghĩa là hộp không có bi vàng.', 'A box with 3 red and 2 blue marbles. Beside it, a yellow marble crossed out in red: there is no yellow.'),
+              text: q('Hộp có bi vàng không? Không, nên lấy được bi vàng là **không thể**.', 'Is there a yellow? No: getting yellow is **impossible**.') },
             { svg: picCertain, alt: q('Hộp có 5 bi, cả 5 đều đỏ, viên nào cũng được khoanh.', 'A box of 5 marbles, all red, each one ringed.'),
-              text: q('Toàn bi đỏ, không có màu khác: **chắc chắn** lấy được bi đỏ.', 'All red, no other colour: getting red is **certain**.') },
+              text: q('Toàn bi đỏ, không có màu khác, nên **chắc chắn** lấy được bi đỏ.', 'All red, no other colour: getting red is **certain**.') },
             { svg: picPossible, alt: q('Hộp có 3 bi đỏ và 2 bi xanh, hai bi xanh được khoanh.', 'A box with 3 red and 2 blue marbles; the 2 blue ones are ringed.'),
-              text: q('Có bi xanh, còn cả bi đỏ: lấy được bi xanh là **có thể**.', 'Blue is there, red too: getting blue is **possible**.') }
+              text: q('Có bi xanh, còn bi đỏ, nên lấy được bi xanh là **có thể**.', 'Blue is there, red too: getting blue is **possible**.') }
           ] },
-          { type: 'callout', kind: 'tip', text: q('Hỏi trước: **hộp có màu đó không?** Không có thì không thể. Có thì hỏi tiếp: **còn màu khác không?** Không còn: chắc chắn. Còn: có thể.',
+          { type: 'callout', kind: 'tip', text: q('Hỏi trước **hộp có màu đó không?** Không có thì không thể. Có thì hỏi tiếp **còn màu khác không?** Không còn thì chắc chắn. Còn thì có thể.',
             'First ask: **is that colour in the box?** If not: impossible. If yes, ask: **is any other colour there?** No: certain. Yes: possible.') },
           { type: 'check', question: { id: 'c-kind', type: 'mcq', kind: 'explain',
             figure: { svg: picCheckKind, alt: q('Hộp có 2 bi đỏ và 3 bi xanh.', 'A box with 2 red and 3 blue marbles.') },
@@ -150,8 +154,8 @@
             '**“Too few blues, so blue is impossible.”** No. With even 1 blue left you **may** pick it.') },
           { type: 'callout', kind: 'myth', text: q('**“Bi đỏ nhiều hơn nên chắc chắn ra bi đỏ.”** Sai. Hộp còn màu khác thì chỉ là **có thể**.',
             '**“More reds, so red is certain.”** No. If another colour is there, it is only **possible**.') },
-          { type: 'figure', svg: picMakeCertain, alt: q('Bên trái: hộp có 3 bi đỏ, 2 bi xanh. Mũi tên sang phải: hộp chỉ còn 3 bi đỏ. Hai bi xanh đã lấy ra, bị gạch chéo.', 'Left: a box with 3 red and 2 blue. An arrow to the right: the box now has only 3 red. The 2 blue marbles are taken out and crossed.'),
-            caption: q('Bỏ hết bi xanh ra: lấy được bi đỏ thành **chắc chắn**.', 'Take out every blue: getting red becomes **certain**.') },
+          { type: 'figure', svg: picMakeCertain, alt: q('Bên trái là hộp có 3 bi đỏ, 2 bi xanh. Mũi tên chỉ sang hộp bên phải, giờ chỉ còn 3 bi đỏ. Hai bi xanh đã được bỏ ra, nằm ngoài hộp.', 'Left, a box with 3 red and 2 blue. An arrow points to the box on the right, which now has only 3 red. The 2 blue marbles have been taken out and lie outside the box.'),
+            caption: q('Bỏ hết bi xanh ra thì lấy được bi đỏ thành **chắc chắn**.', 'Take out every blue: getting red becomes **certain**.') },
           { type: 'check', question: { id: 'c-make', type: 'mcq', kind: 'what-if',
             figure: { svg: picMixed, alt: q('Hộp có 3 bi đỏ và 2 bi xanh.', 'A box with 3 red and 2 blue marbles.') },
             prompt: q('Hộp có 3 bi đỏ, 2 bi xanh. Làm thế nào để lấy được bi đỏ là chắc chắn?', '3 red and 2 blue. How do you make getting red certain?'),
@@ -163,9 +167,9 @@
             explain: q('Muốn chắc chắn thì trong hộp chỉ được có màu đó.', 'For certain, the box may hold only that colour.') } },
           { type: 'chain', title: q('Không chỉ hộp bi', 'Not only boxes of marbles'), items: [
             { svg: picSpinner, alt: q('Vòng quay chia 4 phần bằng nhau: đỏ, xanh, đỏ, xanh. Bên cạnh là một chấm vàng bị gạch chéo.', 'A spinner in 4 equal parts: red, blue, red, blue. Beside it, a yellow dot crossed out.'),
-              text: q('Vòng quay chỉ có đỏ và xanh. Kim dừng ở màu vàng: **không thể**.', 'The spinner is only red and blue. Landing on yellow: **impossible**.') },
+              text: q('Vòng quay chỉ có đỏ, xanh. Kim dừng ở màu vàng là **không thể**.', 'The spinner is only red and blue. Landing on yellow: **impossible**.') },
             { svg: picCards, alt: q('Bốn thẻ số 2, 5, 8, 9. Thẻ số 5 có khung xanh lá nét đứt.', 'Four cards: 2, 5, 8, 9. Card 5 has a dashed green frame.'),
-              text: q('Úp bốn thẻ, rút 1 thẻ. Rút được thẻ số 5: **có thể**.', 'Turn the four cards over, draw 1. Getting 5: **possible**.') }
+              text: q('Úp bốn thẻ, rút 1 thẻ. Rút được thẻ số 5 là **có thể**.', 'Turn the four cards over, draw 1. Getting 5: **possible**.') }
           ] },
           { type: 'check', question: { id: 'c-spin', type: 'mcq', kind: 'explain',
             figure: { svg: picSpinBlue, alt: q('Vòng quay chia 4 phần, cả 4 phần đều màu xanh.', 'A spinner in 4 parts, all 4 blue.') },
@@ -173,26 +177,26 @@
             options: [
               k3(CERT, 'Đúng rồi! Phần nào cũng xanh, kim dừng đâu cũng là màu xanh.', 'Right! Every part is blue, so wherever it stops is blue.', true),
               k3(POSS, '“Có thể” là lúc được, lúc không. Ở đây lần nào cũng được màu xanh, nên là chắc chắn.', '“Possible” means sometimes. Here it is blue every time: certain.'),
-              k3(IMPO, 'Vòng quay toàn màu xanh thì kim chỉ có thể dừng ở màu xanh: chắc chắn.', 'An all-blue spinner can only stop on blue: certain.')
+              k3(IMPO, 'Vòng quay toàn màu xanh thì kim chỉ dừng được ở màu xanh. Đó là chắc chắn.', 'An all-blue spinner can only stop on blue: certain.')
             ],
             explain: q('Không có màu nào khác, nên kim dừng ở màu xanh là chắc chắn.', 'There is no other colour, so landing on blue is certain.') } },
-          { type: 'callout', kind: 'model', text: q('**Chắc chắn**: lần nào cũng xảy ra. **Có thể**: lúc xảy ra, lúc không. **Không thể**: không bao giờ xảy ra.',
+          { type: 'callout', kind: 'model', text: q('**Chắc chắn** là lần nào cũng xảy ra. **Có thể** là lúc xảy ra, lúc không. **Không thể** là không bao giờ xảy ra.',
             '**Certain**: it happens every time. **Possible**: sometimes it happens, sometimes not. **Impossible**: it never happens.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ ba hàng, mỗi hàng một bi, một hộp và một chữ. Bi đỏ, hộp 5 bi đỏ: chắc chắn. Bi xanh, hộp 3 đỏ 2 xanh: có thể. Bi vàng, hộp 3 đỏ 2 xanh: không thể.',
+          alt: q('Sơ đồ ba hàng, mỗi hàng một bi, một hộp và một chữ. Bi đỏ với hộp 5 bi đỏ là chắc chắn. Bi xanh với hộp 3 đỏ 2 xanh là có thể. Bi vàng với hộp 3 đỏ 2 xanh là không thể.',
             'A map in three rows: a marble, a box and a word. Red, a box of 5 red: certain. Blue, a box of 3 red and 2 blue: possible. Yellow, a box of 3 red and 2 blue: impossible.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         links: [
           { lesson: 'm3-data-tables', note: q('Bốc thử nhiều lần rồi kẻ vạch kiểm đếm xem mỗi màu ra mấy lần, như bài Bảng số liệu.', 'Pick many times and tally how often each colour comes out, as in the data tables lesson.') }
         ],
         keyPoints: [
-          { svg: picAllRed, alt: q('Hộp 5 bi đỏ.', 'A box of 5 red marbles.'), text: q('Chỉ có màu đó: chắc chắn.', 'Only that colour: certain.') },
-          { svg: picPossible, alt: q('Hộp 3 bi đỏ, 2 bi xanh, khoanh bi xanh.', '3 red and 2 blue, the blues ringed.'), text: q('Có màu đó và màu khác: có thể.', 'That colour and others: possible.') },
-          { svg: picImpossible, alt: q('Hộp không có bi vàng.', 'No yellow in the box.'), text: q('Không có màu đó: không thể.', 'Colour not there: impossible.') },
+          { svg: picAllRed, alt: q('Hộp 5 bi đỏ.', 'A box of 5 red marbles.'), text: q('Chỉ có màu đó thì chắc chắn.', 'Only that colour: certain.') },
+          { svg: picPossible, alt: q('Hộp 3 bi đỏ, 2 bi xanh, khoanh bi xanh.', '3 red and 2 blue, the blues ringed.'), text: q('Có thêm màu khác thì có thể.', 'That colour and others: possible.') },
+          { svg: picImpossible, alt: q('Hộp không có bi vàng.', 'No yellow in the box.'), text: q('Không có màu đó thì không thể.', 'Colour not there: impossible.') },
           { svg: picFew, alt: q('Hộp 4 bi đỏ, 1 bi xanh, khoanh bi xanh.', '4 red and 1 blue, the blue ringed.'), text: q('Ít hơn vẫn là có thể.', 'Fewer is still possible.') }
         ]
       },
@@ -243,7 +247,7 @@
                 ],
                 explain: q('Còn màu khác trong hộp thì chỉ là có thể, dù màu đó nhiều hơn.', 'If another colour is in the box, it is only possible, even if there are more.') }
             ],
-            explain: q('Có màu đó (dù chỉ 1 viên) và còn màu khác: có thể.', 'That colour is there (even just 1) and others too: possible.') },
+            explain: q('Có màu đó (dù chỉ 1 viên) và còn màu khác thì là có thể.', 'That colour is there (even just 1) and others too: possible.') },
 
           { id: 'p-spin', type: 'mcq', kind: 'explain',
             figure: { svg: picSpin3, alt: q('Vòng quay chia 3 phần bằng nhau: đỏ, xanh, vàng.', 'A spinner in 3 equal parts: red, blue, yellow.') },
@@ -262,7 +266,7 @@
                 ],
                 explain: q('Màu không có trên vòng quay thì không thể.', 'A colour not on the spinner is impossible.') }
             ],
-            explain: q('Vòng quay có màu vàng và còn màu khác: có thể.', 'Yellow is there and other colours too: possible.') },
+            explain: q('Vòng quay có màu vàng và còn màu khác, nên là có thể.', 'Yellow is there and other colours too: possible.') },
 
           { id: 'p-cards', type: 'mcq', kind: 'explain',
             figure: { svg: picCards4, alt: q('Bốn thẻ số: 2, 5, 8, 9.', 'Four number cards: 2, 5, 8, 9.') },
@@ -270,7 +274,7 @@
             options: [
               k3(CERT, 'Đúng rồi! Cả bốn số đều bé hơn 10, rút thẻ nào cũng được.', 'Right! All four numbers are less than 10, so any card fits.', true),
               k3(POSS, 'Thẻ nào cũng bé hơn 10, nên lần nào cũng đúng. Đó là chắc chắn, không chỉ có thể.', 'Every card is less than 10, so it works every time: certain, not just possible.'),
-              k3(IMPO, 'Con xem lại các số: 2, 5, 8, 9 đều bé hơn 10.', 'Look again: 2, 5, 8 and 9 are all less than 10.')
+              k3(IMPO, 'Con xem lại nhé, các số 2, 5, 8, 9 đều bé hơn 10.', 'Look again: 2, 5, 8 and 9 are all less than 10.')
             ],
             variants: [
               { prompt: q('Úp bốn thẻ xuống, rút 1 thẻ. Rút được thẻ số 7 là thế nào?', 'The cards are turned over. Draw 1. Getting 7 is…'),
@@ -286,7 +290,7 @@
                   k3(CERT, 'Còn thẻ 2, 5, 9 nữa, nên không chắc chắn rút được thẻ 8.', 'There are 2, 5 and 9 too, so 8 is not certain.'),
                   k3(IMPO, 'Có thẻ số 8 trong bốn thẻ, nên có thể rút được.', 'There is an 8 among the cards, so it is possible.')
                 ],
-                explain: q('Có thẻ 8 và còn thẻ khác: có thể.', 'There is an 8 and other cards: possible.') }
+                explain: q('Có thẻ 8 và còn thẻ khác, nên là có thể.', 'There is an 8 and other cards: possible.') }
             ],
             explain: q('Thẻ nào cũng thoả mãn thì là chắc chắn.', 'If every card fits, it is certain.') },
 
@@ -295,12 +299,12 @@
             prompt: q('Không nhìn, lấy 1 viên trong hộp. Xếp mỗi sự kiện vào đúng ô.', 'Without looking, take 1 from the box. Sort each event.'),
             buckets: [{ id: 'certain', label: q('Chắc chắn', 'Certain') }, { id: 'possible', label: q('Có thể', 'Possible') }, { id: 'impossible', label: q('Không thể', 'Impossible') }],
             items: [
-              { text: q('Lấy được bi đỏ', 'Getting red'), bucket: 'possible', feedback: q('Có bi đỏ và còn bi xanh: có thể.', 'Red is there and blue too: possible.') },
-              { text: q('Lấy được bi xanh', 'Getting blue'), bucket: 'possible', feedback: q('Bi xanh ít hơn nhưng vẫn có: có thể.', 'Fewer blues, but they are there: possible.') },
-              { text: q('Lấy được bi vàng', 'Getting yellow'), bucket: 'impossible', feedback: q('Hộp không có bi vàng: không thể.', 'No yellow in the box: impossible.') },
-              { text: q('Lấy được bi đỏ hoặc bi xanh', 'Getting red or blue'), bucket: 'certain', feedback: q('Viên nào cũng đỏ hoặc xanh: chắc chắn.', 'Every marble is red or blue: certain.') }
+              { text: q('Lấy được bi đỏ', 'Getting red'), bucket: 'possible', feedback: q('Có bi đỏ và còn bi xanh, nên có thể.', 'Red is there and blue too: possible.') },
+              { text: q('Lấy được bi xanh', 'Getting blue'), bucket: 'possible', feedback: q('Bi xanh ít hơn nhưng vẫn có, nên có thể.', 'Fewer blues, but they are there: possible.') },
+              { text: q('Lấy được bi vàng', 'Getting yellow'), bucket: 'impossible', feedback: q('Hộp không có bi vàng nên không thể.', 'No yellow in the box: impossible.') },
+              { text: q('Lấy được bi đỏ hoặc bi xanh', 'Getting red or blue'), bucket: 'certain', feedback: q('Viên nào cũng đỏ hoặc xanh, nên chắc chắn.', 'Every marble is red or blue: certain.') }
             ],
-            explain: q('Hỏi: có màu đó không, còn màu khác không.', 'Ask: is that colour there, is any other colour there.') },
+            explain: q('Hỏi hai câu. Có màu đó không? Còn màu khác không?', 'Ask: is that colour there, is any other colour there.') },
 
           /* skill 2 · ch-make: đổi hộp để được khả năng cần có */
           { id: 'p-make', type: 'mcq', kind: 'what-if',
@@ -320,7 +324,7 @@
                 ],
                 explain: q('Muốn không thể thì trong hộp không được còn viên nào màu đó.', 'For impossible, not one marble of that colour may stay.') }
             ],
-            explain: q('Muốn có thể: phải có màu đó và còn màu khác.', 'For possible: that colour must be there, with other colours too.') },
+            explain: q('Muốn có thể thì phải có màu đó và còn màu khác.', 'For possible: that colour must be there, with other colours too.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             figure: { svg: picAllRed, alt: q('Hộp có 5 bi đỏ.', 'A box with 5 red marbles.') },
@@ -337,38 +341,39 @@
                   opt('Vẫn không thể, vì chỉ có 1 bi xanh', 'Still impossible: only 1 blue', 'Ít hơn không có nghĩa là không có. Có 1 bi xanh là có thể.', 'Fewer is not none. With 1 blue it is possible.'),
                   opt('Từ không thể thành chắc chắn', 'From impossible to certain', 'Hộp còn 5 bi đỏ nên không chắc chắn ra bi xanh.', 'There are 5 reds, so blue is not certain.')
                 ],
-                explain: q('Thêm 1 viên màu đó vào: không thể thành có thể.', 'Add one of that colour: impossible becomes possible.') }
+                explain: q('Thêm 1 viên màu đó vào thì không thể thành có thể.', 'Add one of that colour: impossible becomes possible.') }
             ],
             explain: q('Thêm một màu khác vào hộp toàn đỏ thì chắc chắn thành có thể.', 'Adding another colour to an all-red box turns certain into possible.') },
 
           { id: 'p-remove', type: 'numeric', kind: 'compute',
             figure: { svg: picMixed, alt: q('Hộp có 3 bi đỏ và 2 bi xanh.', 'A box with 3 red and 2 blue marbles.') },
-            prompt: q('Phải lấy ra ít nhất mấy viên bi để lấy được bi đỏ là chắc chắn?', 'At least how many marbles must you take out so that getting red is certain?'),
+            prompt: q('Con được nhìn và chọn bi để bỏ ra khỏi hộp. Phải bỏ ra ít nhất mấy viên để lấy được bi đỏ là chắc chắn?', 'You may look and choose which marbles to take out of the box. At least how many must you take out so that getting red is certain?'),
             answer: 2, tolerance: 0, unit: q('viên', 'marbles'),
             commonErrors: [
-              { value: 1, feedback: q('Lấy ra 1 bi xanh thì còn 1 bi xanh, vẫn có thể bốc trúng. Phải lấy hết bi xanh.', 'Take 1 blue out and 1 blue is left: you may still pick it. Take all the blues out.') },
-              { value: 3, feedback: q('Con lấy ra bi đỏ. Bi đỏ ở lại thì tốt; chỉ cần lấy hết 2 bi xanh.', 'You took out the reds. Reds can stay; only the 2 blues must go.') },
-              { value: 0, feedback: q('Hộp đang có bi xanh, nên lấy được bi đỏ mới là có thể. Phải lấy bi xanh ra.', 'Blues are in the box, so red is only possible now. Take the blues out.') }
+              { value: 1, feedback: q('Bỏ ra 1 bi xanh thì còn 1 bi xanh, vẫn có thể bốc trúng. Phải bỏ hết bi xanh.', 'Take 1 blue out and 1 blue is left, so you may still pick it. Take all the blues out.') },
+              { value: 3, feedback: q('Con nghĩ là bốc không nhìn cho tới khi chắc có bi đỏ. Ở đây con được chọn viên để bỏ, nên chỉ cần bỏ 2 bi xanh.', 'You thought of picking blind until you surely get a red. Here you choose which ones to take out, so taking out the 2 blues is enough.') },
+              { value: 5, feedback: q('Bỏ ra cả 5 viên thì hộp trống, không lấy được viên nào. Chỉ cần bỏ 2 bi xanh.', 'Take out all 5 and the box is empty, so you cannot pick any. Taking out the 2 blues is enough.') },
+              { value: 0, feedback: q('Hộp đang có bi xanh, nên lấy được bi đỏ mới là có thể. Phải bỏ bi xanh ra.', 'Blues are in the box, so red is only possible now. Take the blues out.') }
             ],
-            wrongFeedback: q('Đếm số bi không phải màu đỏ. Đó là số viên phải lấy ra.', 'Count the marbles that are not red. That is how many must go.'),
-            explain: q('Lấy hết 2 bi xanh ra, hộp chỉ còn bi đỏ: chắc chắn.', 'Take out the 2 blues; only reds are left: certain.') }
+            wrongFeedback: q('Đếm số bi không phải màu đỏ. Đó là số viên phải bỏ ra.', 'Count the marbles that are not red. That is how many must go.'),
+            explain: q('Bỏ hết 2 bi xanh ra thì hộp chỉ còn bi đỏ, nên lấy được bi đỏ là chắc chắn.', 'Take out the 2 blues and only reds are left, so getting red is certain.') }
         ]
       },
 
       apply: {
         intro: q('Hội chợ của lớp có hộp quà. Bốc được bóng đỏ thì nhận kẹo, bóng xanh thì nhận bút chì.', 'The class fair has a prize box. A red ball wins a sweet, a blue ball wins a pencil.'),
         figure: { svg: figFair,
-          alt: q('Hộp có 4 bóng đỏ và 2 bóng xanh. Bên phải: bóng đỏ là kẹo, bóng xanh là bút chì.', 'A box with 4 red and 2 blue balls. On the right: red is a sweet, blue is a pencil.'),
+          alt: q('Hộp có 4 bóng đỏ và 2 bóng xanh. Bên phải ghi bóng đỏ là kẹo, bóng xanh là bút chì.', 'A box with 4 red and 2 blue balls. On the right, red is a sweet and blue is a pencil.'),
           caption: q('Mỗi lần bốc xong, bóng được bỏ lại vào hộp.', 'After each pick, the ball goes back in.') },
         questions: [
           { id: 'a-prize', type: 'mcq', kind: 'real-world',
             prompt: q('Hà nhắm mắt bốc 1 quả bóng. Hà nhận được kẹo là thế nào?', 'Ha picks 1 ball with her eyes shut. Winning a sweet is…'),
             options: [
-              k3(POSS, 'Đúng rồi! Có 4 bóng đỏ nhưng còn 2 bóng xanh, Hà có thể nhận bút chì.', 'Right! 4 reds, but 2 blues too: Ha may win a pencil.', true),
+              k3(POSS, 'Đúng rồi! Có 4 bóng đỏ nhưng còn 2 bóng xanh, Hà có thể nhận bút chì.', 'Right! 4 reds, but 2 blues too, so Ha may win a pencil.', true),
               k3(CERT, 'Bóng đỏ nhiều hơn nhưng vẫn còn bóng xanh. Nhiều hơn chưa phải chắc chắn.', 'More reds, but there are blues. More is not certain.'),
               k3(IMPO, 'Hộp có 4 bóng đỏ, nên Hà có thể nhận kẹo.', 'There are 4 reds, so Ha may win a sweet.')
             ],
-            explain: q('Có bóng đỏ và còn bóng xanh: nhận kẹo là có thể.', 'Red is there and blue too: a sweet is possible.') },
+            explain: q('Có bóng đỏ và còn bóng xanh, nên nhận kẹo là có thể.', 'Red is there and blue too: a sweet is possible.') },
           { id: 'a-yellow', type: 'mcq', kind: 'real-world',
             prompt: q('Bình bốc 1 quả bóng. Bình bốc được bóng vàng là thế nào?', 'Binh picks 1 ball. Getting a yellow ball is…'),
             options: [
@@ -376,7 +381,7 @@
               k3(POSS, 'Bốc ngẫu nhiên cũng không ra màu không có trong hộp. Không có bóng vàng.', 'A random pick cannot give a colour that is not there. No yellow.'),
               k3(CERT, 'Hộp không có bóng vàng nào, nên không bao giờ bốc được.', 'There is no yellow ball, so it never happens.')
             ],
-            explain: q('Không có bóng vàng: không thể.', 'No yellow ball: impossible.') },
+            explain: q('Không có bóng vàng nên không thể.', 'No yellow ball: impossible.') },
           { id: 'a-fair', type: 'mcq', kind: 'real-world',
             prompt: q('Cô giáo muốn bạn nào bốc cũng chắc chắn nhận được kẹo. Cô làm gì với hộp?', 'The teacher wants every child to be certain of a sweet. What does she do with the box?'),
             options: [
@@ -386,15 +391,16 @@
             ],
             explain: q('Muốn chắc chắn thì hộp chỉ được có bóng đỏ.', 'For certain, the box may hold only red balls.') },
           { id: 'a-self', type: 'numeric', kind: 'real-world',
-            prompt: q('Con tự xếp hộp: hộp đang có 4 bóng đỏ. Thêm ít nhất mấy bóng xanh để bốc được bóng xanh là có thể?', 'Your turn: a box has 4 red balls. At least how many blue balls must you add so that getting blue is possible?'),
+            figure: { svg: picFourRed, alt: q('Một hộp khác, chỉ có 4 bóng đỏ.', 'Another box, with only 4 red balls.') },
+            prompt: q('Con tự xếp một hộp khác. Hộp này chỉ có 4 bóng đỏ như hình. Thêm ít nhất mấy bóng xanh để bốc được bóng xanh là có thể?', 'Your turn with another box. It has only 4 red balls, as in the picture. At least how many blue balls must you add so that getting blue is possible?'),
             answer: 1, tolerance: 0, unit: q('bóng', 'balls'),
             commonErrors: [
               { value: 0, feedback: q('Không có bóng xanh nào thì bốc được bóng xanh là không thể.', 'With no blue ball, getting blue is impossible.') },
               { value: 4, feedback: q('Không cần bằng số bóng đỏ. Chỉ cần có 1 bóng xanh là có thể bốc trúng.', 'It need not match the reds. Just 1 blue makes it possible.') },
-              { value: 5, feedback: q('Không cần nhiều hơn bóng đỏ. Ít hơn vẫn là có thể: 1 bóng là đủ.', 'It need not be more than the reds. Fewer is still possible: 1 is enough.') }
+              { value: 5, feedback: q('Không cần nhiều hơn bóng đỏ. Ít hơn vẫn là có thể, nên 1 bóng là đủ.', 'It need not be more than the reds. Fewer is still possible, so 1 is enough.') }
             ],
             wrongFeedback: q('Có thể nghĩa là có màu đó, dù chỉ 1 quả.', 'Possible means that colour is there, even just 1.'),
-            explain: q('Thêm 1 bóng xanh: có bóng xanh và còn bóng đỏ, nên có thể.', 'Add 1 blue: blue is there and red too, so it is possible.') }
+            explain: q('Thêm 1 bóng xanh thì có bóng xanh và còn bóng đỏ, nên có thể.', 'Add 1 blue: blue is there and red too, so it is possible.') }
         ],
         mission: q('Con bỏ 3 viên kẹo đỏ và 1 viên kẹo xanh vào túi. Nhắm mắt bốc 10 lần, mỗi lần bỏ lại vào túi, kẻ vạch kiểm đếm. Có lần nào ra kẹo xanh không?',
           'Put 3 red sweets and 1 blue sweet in a bag. Eyes shut, pick 10 times, putting it back each time, and tally. Did blue ever come out?')
@@ -409,7 +415,7 @@
             back: q('Khi trong hộp không có viên bi vàng nào.', 'When there is not one yellow marble in the box.'),
             figure: { svg: picImpossible, alt: q('Hộp không có bi vàng.', 'No yellow in the box.') } },
           { id: 'r-possible', front: q('“Có thể” nghĩa là gì?', 'What does “possible” mean?'),
-            back: q('Lúc xảy ra, lúc không: có màu đó và còn màu khác.', 'Sometimes yes, sometimes no: that colour is there, with others too.') },
+            back: q('Lúc xảy ra, lúc không. Đó là khi có màu đó và còn màu khác.', 'Sometimes yes, sometimes no: that colour is there, with others too.') },
           { id: 'r-few', front: q('Hộp có 4 bi đỏ, 1 bi xanh. Lấy được bi xanh là không thể, đúng không?', '4 red and 1 blue. Is getting blue impossible?'),
             back: q('Không. Còn 1 bi xanh nên vẫn có thể. Ít hơn vẫn là có thể.', 'No. There is 1 blue, so it is possible. Fewer is still possible.'),
             figure: { svg: picFew, alt: q('Hộp 4 bi đỏ, 1 bi xanh.', '4 red and 1 blue.') } },

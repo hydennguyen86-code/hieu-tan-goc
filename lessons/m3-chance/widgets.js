@@ -61,40 +61,41 @@
     if (!truth || guess === truth) return null;
     if (truth === 'impossible') {
       return guess === 'possible'
-        ? { kind: 'not-there', vi: 'Hộp không có bi ' + C.vi + ' nào. Bốc kiểu gì cũng không ra màu không có trong hộp: không thể.', en: 'There is no ' + C.en + ' marble in the box. You cannot pull out a colour that is not there: impossible.' }
-        : { kind: 'not-there', vi: 'Hộp không có bi ' + C.vi + ' nào, nên không bao giờ lấy được: không thể.', en: 'There is no ' + C.en + ' marble, so it never happens: impossible.' };
+        ? { kind: 'not-there', vi: 'Hộp không có bi ' + C.vi + ' nào. Bốc kiểu gì cũng không ra màu không có trong hộp, nên là không thể.', en: 'There is no ' + C.en + ' marble in the box. You cannot pull out a colour that is not there, so it is impossible.' }
+        : { kind: 'not-there', vi: 'Hộp không có bi ' + C.vi + ' nào, nên không bao giờ lấy được. Đó là không thể.', en: 'There is no ' + C.en + ' marble, so it never happens. That is impossible.' };
     }
     if (truth === 'certain') {
       return guess === 'possible'
         ? { kind: 'only', vi: 'Hộp chỉ có bi ' + C.vi + '. Lần nào cũng ra bi ' + C.vi + ', nên là chắc chắn chứ không chỉ có thể.', en: 'The box has only ' + C.en + ' marbles. Every pick is ' + C.en + ', so it is certain, not just possible.' }
-        : { kind: 'only', vi: 'Hộp toàn bi ' + C.vi + ', viên nào lấy ra cũng màu ' + C.vi + ': chắc chắn.', en: 'The box is all ' + C.en + ', so any marble you take is ' + C.en + ': certain.' };
+        : { kind: 'only', vi: 'Hộp toàn bi ' + C.vi + ', viên nào lấy ra cũng màu ' + C.vi + '. Đó là chắc chắn.', en: 'The box is all ' + C.en + ', so any marble you take is ' + C.en + '. That is certain.' };
     }
     if (guess === 'impossible') {
       return n < others
-        ? { kind: 'few', vi: 'Bi ' + C.vi + ' ít hơn nhưng vẫn có ' + n + ' viên. Ít hơn không có nghĩa là không thể: vẫn có thể bốc trúng.', en: 'There are fewer ' + C.en + ' marbles, but still ' + n + '. Fewer does not mean impossible: you may still pick one.' }
+        ? { kind: 'few', vi: 'Bi ' + C.vi + ' ít hơn nhưng vẫn có ' + n + ' viên. Ít hơn không có nghĩa là không thể. Con vẫn có thể bốc trúng.', en: 'There are fewer ' + C.en + ' marbles, but still ' + n + '. Fewer does not mean impossible. You may still pick one.' }
         : { kind: 'there', vi: 'Hộp có ' + n + ' bi ' + C.vi + ', nên có thể lấy được.', en: 'The box has ' + n + ' ' + C.en + ', so you may get one.' };
     }
     return n > others
-      ? { kind: 'many', vi: 'Bi ' + C.vi + ' nhiều hơn nhưng hộp còn bi màu khác. Nhiều hơn chưa phải là chắc chắn: chỉ là có thể.', en: 'There are more ' + C.en + ' marbles, but other colours are there too. More is not certain: only possible.' }
+      ? { kind: 'many', vi: 'Bi ' + C.vi + ' nhiều hơn nhưng hộp còn bi màu khác. Nhiều hơn chưa phải là chắc chắn, chỉ là có thể.', en: 'There are more ' + C.en + ' marbles, but other colours are there too. More is not certain, only possible.' }
       : { kind: 'other', vi: 'Hộp còn bi màu khác, có lúc lấy ra màu khác. Nên chỉ là có thể.', en: 'Other colours are in the box, so sometimes you get another colour. Only possible.' };
   }
   /** Why the outcome is what it is (shown after a right guess). */
   function reason(box, c) {
     var k = kind(box, c), C = COLORS[c];
-    if (k === 'impossible') return { vi: 'Đúng rồi! Hộp không có bi ' + C.vi + ': không thể.', en: 'Right! No ' + C.en + ' marbles: impossible.' };
-    if (k === 'certain') return { vi: 'Đúng rồi! Hộp chỉ có bi ' + C.vi + ': chắc chắn.', en: 'Right! Only ' + C.en + ' marbles: certain.' };
-    return { vi: 'Đúng rồi! Có bi ' + C.vi + ' và còn màu khác: có thể.', en: 'Right! There are ' + C.en + ' marbles and other colours too: possible.' };
+    if (k === 'impossible') return { vi: 'Đúng rồi! Hộp không có bi ' + C.vi + ' nên không thể.', en: 'Right! No ' + C.en + ' marbles, so it is impossible.' };
+    if (k === 'certain') return { vi: 'Đúng rồi! Hộp chỉ có bi ' + C.vi + ' nên chắc chắn.', en: 'Right! Only ' + C.en + ' marbles, so it is certain.' };
+    return { vi: 'Đúng rồi! Có bi ' + C.vi + ' và còn màu khác, nên có thể.', en: 'Right! There are ' + C.en + ' marbles and other colours too, so it is possible.' };
   }
 
   /* ---------- "Con tự xếp hộp": three jobs ---------- */
+  /* each job starts from a box that does NOT do the job yet, so the child must change it */
   var JOBS = [
-    { color: 'blue', want: 'certain' },
-    { color: 'yellow', want: 'impossible' },
-    { color: 'red', want: 'possible' }
+    { color: 'blue', want: 'certain', start: { red: 2, blue: 1, yellow: 0 } },
+    { color: 'yellow', want: 'impossible', start: { red: 2, blue: 1, yellow: 1 } },
+    { color: 'red', want: 'possible', start: { red: 3, blue: 0, yellow: 0 } }
   ];
   function jobLabel(job) {
     var C = COLORS[job.color], K = KINDS[job.want];
-    return { vi: 'Lấy được bi ' + C.vi + ': ' + K.vi.toLowerCase(), en: 'Getting ' + C.en + ': ' + K.en.toLowerCase() };
+    return { vi: 'Lấy được bi ' + C.vi + ' là ' + K.vi.toLowerCase(), en: 'Getting ' + C.en + ' is ' + K.en.toLowerCase() };
   }
   function checkJob(box, job) {
     var C = COLORS[job.color], n = count(box, job.color);
@@ -108,7 +109,7 @@
       if (n) return { kind: 'has', vi: 'Còn ' + n + ' bi ' + C.vi + ' trong hộp thì vẫn có thể lấy được. Bỏ hết bi ' + C.vi + ' ra.', en: 'There ' + (n === 1 ? 'is' : 'are') + ' still ' + n + ' ' + C.en + ' in the box, so you may get one. Take all the ' + C.en + ' out.' };
       return null;
     }
-    if (!n) return { kind: 'none', vi: 'Hộp chưa có bi ' + C.vi + ' nào: như thế là không thể. Thêm bi ' + C.vi + ' vào.', en: 'No ' + C.en + ' marbles: that is impossible. Put some ' + C.en + ' in.' };
+    if (!n) return { kind: 'none', vi: 'Hộp chưa có bi ' + C.vi + ' nào thì là không thể. Thêm bi ' + C.vi + ' vào.', en: 'With no ' + C.en + ' marbles it is impossible. Put some ' + C.en + ' in.' };
     if (n === box.length) return { kind: 'only', vi: 'Hộp toàn bi ' + C.vi + ' thì là chắc chắn. Thêm một viên màu khác.', en: 'All ' + C.en + ' is certain. Add a marble of another colour.' };
     return null;
   }
@@ -146,12 +147,13 @@
     }
     return s;
   }
-  /** A spinner of equal parts (one colour each), with the pointer at the top. Sector angles from KL.svg.onCircle. */
+  /** A spinner of equal parts (one colour each), with the pointer at the top, in the middle of the first part (never on a border). Sector angles from KL.svg.onCircle. */
   function spinnerSvg(sectors, o) {
     o = o || {};
     var cx = o.cx == null ? 200 : o.cx, cy = o.cy == null ? 118 : o.cy, r = o.r || 84, n = sectors.length, s = '';
     sectors.forEach(function (c, i) {
-      var a0 = i * 360 / n, a1 = (i + 1) * 360 / n, p0 = KL.svg.onCircle(cx, cy, r, a0), p1 = KL.svg.onCircle(cx, cy, r, a1);
+      var a0 = (i - 0.5) * 360 / n, a1 = (i + 0.5) * 360 / n,   // the first part is centred under the pointer
+      p0 = KL.svg.onCircle(cx, cy, r, a0), p1 = KL.svg.onCircle(cx, cy, r, a1);
       var d = n === 1 ? 'M' + (cx - r) + ',' + cy + ' a' + r + ',' + r + ' 0 1,0 ' + (2 * r) + ',0 a' + r + ',' + r + ' 0 1,0 ' + (-2 * r) + ',0 Z'
         : 'M' + cx + ',' + cy + ' L' + p0.x.toFixed(1) + ',' + p0.y.toFixed(1) + ' A' + r + ',' + r + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ',1 ' + p1.x.toFixed(1) + ',' + p1.y.toFixed(1) + ' Z';
       s += '<path class="sector" data-color="' + c + '" d="' + d + '" fill="' + COLORS[c].fill + '" stroke="#fff" stroke-width="3"/>';
@@ -188,7 +190,8 @@
       '.ch-step{display:flex;align-items:center;gap:.4rem;flex:1 1 9rem}.ch-step .wk-btn{min-width:48px;min-height:48px;font-size:1.3rem;font-weight:800;flex:0 0 auto}' +
       '.ch-step .ch-n{min-width:2rem;text-align:center;font-size:1.3rem;font-weight:800}.ch-dot{display:inline-block;width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid #334155;vertical-align:middle}' +
       '.ch-tally{font-weight:700}');
-    var st = { view: 'guess', boxId: 'B', color: 'blue', guess: null, oops: null, guessed: false, draws: [], job: 0, mine: { red: 2, blue: 1, yellow: 0 }, jobsDone: {}, jobMsg: null };
+    var st = { view: 'guess', boxId: 'B', color: 'blue', guess: null, oops: null, guessed: false, draws: [], job: 0, mine: startOf(0), jobsDone: {}, jobMsg: null };
+    function startOf(i) { var s0 = JOBS[i].start; return { red: s0.red || 0, blue: s0.blue || 0, yellow: s0.yellow || 0 }; }
     var wrap = h('div.ch-lab');
     host.appendChild(wrap);
 
@@ -220,15 +223,15 @@
     var gPane = h('div.ch-pane', { 'data-role': 'guess-pane' });
     wrap.appendChild(gPane);
     var boxSeg = seg({ vi: 'Hộp', en: 'Box' }, 'box', function () {
-      return BOXES.map(function (b) { var d = describe(b.box); return { value: b.id, label: { vi: b.id + ': ' + d.vi, en: b.id + ': ' + d.en } }; });
+      return BOXES.map(function (b) { var d = describe(b.box); return { value: b.id, label: { vi: b.id + ' (' + d.vi + ')', en: b.id + ' (' + d.en + ')' } }; });
     }, function () { return st.boxId; }, function (v) { st.boxId = v; st.guess = null; st.oops = null; st.guessed = false; st.draws = []; drawGuess(); });
-    var colorSeg = seg({ vi: 'Không nhìn, lấy 1 viên. Sự kiện:', en: 'Without looking, take 1. The event:' }, 'color', function () {
+    var colorSeg = seg({ vi: 'Không nhìn, lấy 1 viên. Chọn sự kiện', en: 'Without looking, take 1. Choose the event' }, 'color', function () {
       return ORDER.map(function (c) { return { value: c, label: { vi: 'Lấy được bi ' + COLORS[c].vi, en: 'Getting ' + COLORS[c].en } }; });
-    }, function () { return st.color; }, function (v) { st.color = v; st.guess = null; st.oops = null; drawGuess(); });
+    }, function () { return st.color; }, function (v) { st.color = v; st.guess = null; st.oops = null; st.guessed = false; st.draws = []; drawGuess(); });
     gPane.appendChild(h('div.wk-controls', null, [boxSeg.node, colorSeg.node]));
     var gSvg = h('div', { 'data-role': 'box-pic' });
     gPane.appendChild(gSvg);
-    var guessSeg = seg({ vi: 'Con đoán: khả năng này là…', en: 'Your guess: this event is…' }, 'guess', function () {
+    var guessSeg = seg({ vi: 'Con đoán khả năng này là…', en: 'Your guess: this event is…' }, 'guess', function () {
       return ['certain', 'possible', 'impossible'].map(function (k) { return { value: k, label: KINDS[k] }; });
     }, function () { return st.guess; }, function (v) { pick(v); });
     gPane.appendChild(h('div.wk-controls', null, [guessSeg.node]));
@@ -251,6 +254,7 @@
       drawGuess();
     }
     function drawOne() {
+      if (!st.guessed) return;   // predict first, then test
       var box = curBox(), c = draw(box);
       st.draws.push(c);
       drawGuess();
@@ -266,15 +270,17 @@
         : st.oops ? { vi: 'Chưa đúng. ' + st.oops.vi, en: 'Not yet. ' + st.oops.en } : reason(box, st.color);
       gMsg.appendChild(h('div', { 'data-oops': st.oops ? st.oops.kind : null, 'data-right': st.guess && !st.oops ? '1' : null }, bi(m)));
       KL.ui.clear(tally);
+      drawBtn.disabled = !st.guessed;
+      if (!st.guessed && !st.draws.length) { tally.appendChild(bi({ vi: 'Con đoán trước đã. Đoán xong mới bốc thử được.', en: 'Guess first. Then you can test by picking.' }, 'span')); return; }
       if (!st.draws.length) { tally.appendChild(bi({ vi: 'Chưa bốc lần nào. Mỗi lần bốc xong bỏ viên bi lại vào hộp.', en: 'No picks yet. Each marble goes back in after a pick.' }, 'span')); return; }
       var parts = ORDER.filter(function (c) { return count(box, c) || count(st.draws, c); });
       tally.appendChild(h('div.ch-tally', null, parts.map(function (c) {
-        return h('span', { 'data-color': c, style: 'margin-right:1rem' }, [h('span.ch-dot', { style: 'background:' + COLORS[c].fill }), ' ', bi({ vi: COLORS[c].vi + ': ' + count(st.draws, c) + ' lần', en: COLORS[c].en + ': ' + count(st.draws, c) })]);
+        return h('span', { 'data-color': c, style: 'margin-right:1rem' }, [h('span.ch-dot', { style: 'background:' + COLORS[c].fill }), ' ', bi({ vi: COLORS[c].vi + ' ' + count(st.draws, c) + ' lần', en: COLORS[c].en + ' ' + count(st.draws, c) })]);
       })));
       var n = st.draws.length, k = kind(box, st.color), C = COLORS[st.color], hit = count(st.draws, st.color);
       var say = k === 'certain' ? { vi: 'Bốc ' + n + ' lần, lần nào cũng ra bi ' + C.vi + '. Hộp chỉ có màu đó.', en: n + ' picks, ' + C.en + ' every time. The box has only that colour.' }
         : k === 'impossible' ? { vi: 'Bốc ' + n + ' lần, chưa lần nào ra bi ' + C.vi + ', và sẽ không bao giờ ra.', en: n + ' picks and never ' + C.en + '. It will never come out.' }
-        : hit && hit < n ? { vi: 'Bốc ' + n + ' lần: ' + hit + ' lần ra bi ' + C.vi + ', các lần khác ra màu khác. Lúc có, lúc không: có thể.', en: n + ' picks: ' + C.en + ' ' + (hit === 1 ? 'once' : hit + ' times') + ', another colour the other times. Sometimes yes, sometimes no: possible.' }
+        : hit && hit < n ? { vi: 'Bốc ' + n + ' lần, có ' + hit + ' lần ra bi ' + C.vi + ', các lần khác ra màu khác. Lúc có, lúc không, nên là có thể.', en: n + ' picks, ' + C.en + ' ' + (hit === 1 ? 'once' : hit + ' times') + ', another colour the other times. Sometimes yes, sometimes no, so it is possible.' }
         : { vi: 'Bốc ' + n + ' lần, ' + (hit ? 'lần nào cũng ra bi ' + C.vi : 'chưa ra bi ' + C.vi) + '. Nhưng hộp vẫn có cả màu khác và bi ' + C.vi + ', nên vẫn chỉ là có thể. Bốc thêm xem.', en: n + ' picks, ' + (hit ? C.en + ' every time' : 'no ' + C.en + ' yet') + '. But the box still holds ' + C.en + ' and other colours, so it is only possible. Pick some more.' };
       tally.appendChild(bi(say, 'p'));
     }
@@ -284,7 +290,7 @@
     wrap.appendChild(sPane);
     var jobSeg = seg({ vi: 'Yêu cầu', en: 'Job' }, 'job', function () {
       return JOBS.map(function (j, i) { var l = jobLabel(j); return { value: i, label: { vi: (st.jobsDone[i] ? '✓ ' : '') + l.vi, en: (st.jobsDone[i] ? '✓ ' : '') + l.en } }; });
-    }, function () { return st.job; }, function (v) { st.job = v; st.jobMsg = null; drawSelf(); });
+    }, function () { return st.job; }, function (v) { st.job = v; st.mine = startOf(v); st.jobMsg = null; drawSelf(); });
     sPane.appendChild(h('div.wk-controls', null, [jobSeg.node]));
     var sSvg = h('div', { 'data-role': 'my-box' });
     sPane.appendChild(sSvg);

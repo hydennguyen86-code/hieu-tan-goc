@@ -171,13 +171,15 @@ D['m3-chance'] = async function (page) {
   }
   const feedback = (role, marker) => page.locator(EX + '[data-role="' + role + '"] [' + marker + ']');
   const tweak = (role, color) => tap(page, '[data-role="' + role + '"][data-color="' + color + '"]');
+  const drawOff = () => page.locator(EX + '[data-role="draw"]').isDisabled();
+  const tally = async () => (await page.locator(EX + '[data-role="tally"]').innerText()).replace(/\s+/g, ' ');
+  const SAYS = /chắc chắn|có thể|không thể|không bao giờ|certain|possible|never/i;   // a conclusion about the event
 
   await pick(page, 'view', 'guess');
-  // predict first: draws before any guess on this box do not tick the task
+  // predict first (review of PR #45): before a guess "Bốc thử" is off and the tally gives no conclusion
   await pick(page, 'box', 'B');
-  await taps(page, '[data-role="draw"]', 6);
-  await page.waitForTimeout(200);
-  if (await checked(page, 'draw')) throw new Error('m3-chance: "draw" ticked before any guess');
+  if (!(await drawOff())) throw new Error('m3-chance: "Bốc thử" must be off before a guess');
+  if (SAYS.test(await tally())) throw new Error('m3-chance: the tally tells the answer before a guess: ' + await tally());
   for (const [box, color, kind, error] of [
     ['C', 'blue', 'impossible', 'few'],
     ['C', 'red', 'certain', 'many'],
@@ -186,6 +188,12 @@ D['m3-chance'] = async function (page) {
     await guess(box, color, kind);
     await feedback('msg', 'data-oops="' + error + '"').waitFor();
   }
+  // a wrong guess still lets the child test it; a new colour clears the picks and needs a new guess
+  await taps(page, '[data-role="draw"]', 2);
+  if (!/Bốc 2 lần/.test(await tally())) throw new Error('m3-chance: the tally should count the picks, got ' + await tally());
+  await pick(page, 'color', 'blue');
+  if (!(await drawOff())) throw new Error('m3-chance: a new colour must need a new guess before picking');
+  if (SAYS.test(await tally())) throw new Error('m3-chance: after changing colour the old picks still talk: ' + await tally());
   for (const [box, color, kind] of [
     ['A', 'red', 'certain'], ['B', 'yellow', 'impossible'], ['C', 'blue', 'possible']
   ]) {
@@ -195,23 +203,25 @@ D['m3-chance'] = async function (page) {
   }
   await taps(page, '[data-role="draw"]', 6);
   await waitTask(page, 'draw');
+  if (!/Bốc 6 lần/.test(await tally())) throw new Error('m3-chance: after 6 picks the tally explains, got ' + await tally());
 
+  // "Con tự xếp hộp": every job starts from a box that does not do it, so "Kiểm tra" right away names the mistake
   await pick(page, 'view', 'self');
-  await pick(page, 'job', '0'); // starts with 2 red and 1 blue; only blue is allowed for this job
-  await tap(page, '[data-role="check-box"]');
-  await feedback('self-msg', 'data-oops="others"').waitFor();
-  await tweak('less', 'red');
-  await tweak('less', 'red');
-  await tap(page, '[data-role="check-box"]');
-  await feedback('self-msg', 'data-right').waitFor();
-
-  await pick(page, 'job', '1'); // the blue-only box already makes yellow impossible
-  await tap(page, '[data-role="check-box"]');
-  await feedback('self-msg', 'data-right').waitFor();
-  await pick(page, 'job', '2');
-  await tweak('more', 'red'); // red and blue make red possible
-  await tap(page, '[data-role="check-box"]');
-  await feedback('self-msg', 'data-right').waitFor();
+  const n = async (c) => +(await page.locator(EX + '[data-role="n"][data-color="' + c + '"]').innerText());
+  for (const [job, start, oops, fix] of [
+    ['0', [2, 1, 0], 'others', [['less', 'red'], ['less', 'red']]],
+    ['1', [2, 1, 1], 'has', [['less', 'yellow']]],
+    ['2', [3, 0, 0], 'only', [['more', 'blue']]]
+  ]) {
+    await pick(page, 'job', job);
+    const got = [await n('red'), await n('blue'), await n('yellow')];
+    if (got.join() !== start.join()) throw new Error('m3-chance: job ' + job + ' should start with ' + start + ', got ' + got);
+    await tap(page, '[data-role="check-box"]');
+    await feedback('self-msg', 'data-oops="' + oops + '"').waitFor();
+    for (const [role, color] of fix) await tweak(role, color);
+    await tap(page, '[data-role="check-box"]');
+    await feedback('self-msg', 'data-right').waitFor();
+  }
   await waitAll(page, 'm3-chance', ['certain', 'impossible', 'possible', 'draw', 'self']);
 };
 
