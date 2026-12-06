@@ -651,6 +651,12 @@ Chủ duyệt: giọng máy tiếng Việt làm chính; chỉ phát sau một c�
   - mỗi việc chỉ do **một** nơi đọc;
   - `KL.speak.say` chờ 60 ms trước khi gửi câu tới máy, nên các yêu cầu đọc sát nhau chỉ gửi đi một lần;
   - bộ đọc giả trong `early.js` báo lỗi nếu có câu nào bị cắt trước khi bắt đầu.
+  - **Sửa thêm (06/12/2026, nhánh `sua-doc-cat-loi`):** hai cách trên chưa đủ. Bé bấm Tiếp tục, Nghe lại hay chạm đáp án đúng lúc câu vừa gửi đi mà máy chưa kịp đọc thì `stop()` vẫn gọi `cancel()` ngay, nên câu bị huỷ trước khi bắt đầu (`early.js` đỏ ngẫu nhiên trên Chromium và WebKit). Nay `KL.speak` tách hai phía:
+    - phía app: `stop()` và `say()` mới vẫn dừng lần đọc cũ ngay (`speaking()` tắt, `onend` chạy với lý do `stopped`), như trước;
+    - phía máy đọc: câu đã gửi mà chưa bắt đầu chỉ bị **đánh dấu cắt**. Máy báo `start` là huỷ ngay (bé nghe tối đa một tiếng). Nếu máy không bao giờ báo `start` thì huỷ sau 400 ms;
+    - lần đọc mới chỉ gửi câu khi máy đã nhả câu cũ, nên không bao giờ có hai lần đọc xếp hàng, và `cancel()` không quét mất câu mới;
+    - không gửi trước mọi câu của một lần đọc vào hàng đợi (đề xuất số 2 của người rà): gửi từng câu như cũ vẫn đủ, vì khoảng hở giữa hai câu cũng được giữ như trên, và giữ được giờ chờ riêng cho từng câu;
+    - câu rỗng "mở khoá tiếng" (iPad) không bao giờ bị huỷ; lần đọc đầu chờ nó xong (tối đa 400 ms).
 - `js/store.js`: lớp 1–2 mặc định chế độ VI (vẫn đổi được). Công tắc tiếng nhớ riêng cho từng bé, giữ qua tải lại trang và sao lưu.
 - `js/validate.js`: lớp 1 chỉ có `mcq` đúng 2 đáp án, hook 2 lựa chọn. Lớp 2 cho phép 2–5 đáp án. Hình của đáp án được kiểm như mọi SVG. Trường `say` (lời đọc khác chữ hiện) phải song ngữ.
 - Trang Bố mẹ: mục "Giọng đọc cho lớp 1–2" (tên giọng tiếng Việt của máy, nút "Thử giọng", cách thêm giọng). Chỉ hiện khi có bé lớp 1–2.
@@ -675,7 +681,10 @@ Dòng `ref` của hai bài trong manifest ghi "(chờ đối chiếu SGK)", hi�
 ### 9.4 Kiểm thử
 - `npm test`; `python3 -m unittest discover -s tests -p '*_test.py'`; `npm run test:e2e`; `node tests/e2e/family.js`; `node tests/e2e/grade4.js` (gồm luồng lớp 3 và lớp 7).
 - `node tests/e2e/early.js` (và `BROWSER=webkit`): bộ đọc giả lập, sáu tình huống (có tiếng, tắt tiếng, thiếu giọng tiếng Việt, không có bộ đọc, lỗi, giọng không báo xong). Mỗi tình huống: tạo bé lớp 1, mở hai bài từ trang môn, đi hết 7 bước chỉ bằng chạm, kiểm lưu tiến độ và tải lại trang.
+- `node --test tests/speak-engine.test.js` (chạy cùng `npm test`): bộ đọc giả giống máy thật (một hàng đợi, bắt đầu trễ 0, 50, 300 ms, `cancel()` xoá cả hàng). Bé chạm ở 13 thời điểm khác nhau trong lúc đọc, chạm dồn dập, tắt tiếng giữa chừng, máy không báo `start`, máy treo, máy lỗi. Mỗi lần đều kiểm: không huỷ câu chưa bắt đầu, câu mới đọc trọn, không hai lần đọc chồng nhau.
+- `early.js` chế độ `sound`: bộ đọc giả bắt đầu trễ 5 ms (phone), 80 ms (ipad), 250 ms (desktop), có thể ép bằng `TTS_START=<ms>`. Test cố ý bấm Tiếp tục, Nghe lại trong lúc đang đọc, rồi kiểm câu đầu của màn mới được đọc trọn.
 - `node tests/e2e/early-real-voice.js`: giọng thật của máy (Mac: Linh), đi hết hai bài, rồi tắt tiếng.
+- `CHROME_PATH=… node tests/e2e/early-real-taps.js`: giọng thật, bé sốt ruột bấm 40 lần (Nghe lại, loa nhỏ, đáp án, Tiếp tục, Quay lại) cách nhau 0–450 ms trong lúc máy đang đọc. Sau đó "Nghe lại" phải được giọng thật đọc trọn (không câm), và không câu nào bị huỷ trước khi bắt đầu. `SEED=<n>` cho chuỗi bấm khác, `TAPS=<n>` cho số lần bấm.
 - `node tests/e2e/early-flow.js` (thêm `REAL=1` để dùng giọng thật, `BROWSER=webkit` để chạy nhân Safari): chuỗi 8 bước chủ yêu cầu, cho cả hai bài.
 
 ### 9.5 Kết quả theo thiết bị (cập nhật 06/12/2026, bản 6186c9c trở đi)
