@@ -144,28 +144,6 @@ D['m7-triangle-medians-bisectors'] = async function (page) {
   await waitAll(page, 'm7-triangle-medians-bisectors', ['medians', 'bisector-eq', 'compare', 'equal-side']);
 };
 
-/* Perpendicular bisectors and altitudes: drag corner A a little (still acute) and look at O, then H; press the arrow key
- * on A; walk A with the "A ←" button until it stands straight above B (right angle at B) and look at H, then O; one more
- * step left makes angle B obtuse, "Both O and H"; finally "Equilateral" + "Add G and I" (O = H = G = I). The number of
- * button presses is read from the handle's position (model frame: x = (cx − ORG.x) / UNIT). */
-D['m7-perpendicular-bisectors-altitudes'] = async function (page) {
-  const ID = 'm7-perpendicular-bisectors-altitudes';
-  const fr = await page.evaluate((id) => { const m = KL.widgets[id + '/o-h-lab'].model; return { ox: m.ORG.x, oy: m.ORG.y, u: m.UNIT }; }, ID);
-  const ax = async () => { const cx = await page.locator(EX + '[data-role="drag-a"]').evaluate((c) => +c.getAttribute('cx')); return Math.round((cx - fr.ox) / fr.u * 2) / 2; };
-  await tap(page, '[data-role="mode-perp"]');
-  const svg = await svgOf(page, 'svg:has([data-role="drag-a"])');
-  const a = await page.locator(EX + '[data-role="drag-a"]').evaluate((c) => ({ x: +c.getAttribute('cx'), y: +c.getAttribute('cy') }));
-  await svgDrag(page, svg, a, { x: a.x + fr.u / 2, y: a.y }, 'corner A');   // (4 ; 6) -> (4,5 ; 6): still acute
-  await page.locator(EX + '[data-role="drag-a"]').press('ArrowUp');           // keyboard works on the handle too
-  await tap(page, '[data-role="mode-alt"]'); await waitTask(page, 'acute');
-  for (let x = await ax(), k = 0; x > 0 && k < 30; x = await ax(), k++) await tap(page, '[data-role="move-left"]');
-  await tap(page, '[data-role="mode-perp"]'); await waitTask(page, 'right');
-  await tap(page, '[data-role="move-left"]');                                 // x = −0,5: angle B obtuse
-  await tap(page, '[data-role="mode-both"]'); await waitTask(page, 'obtuse');
-  await tap(page, '[data-role="preset-equilateral"]'); await tap(page, '[data-role="show-gi"]');
-  await waitAll(page, ID, ['acute', 'right', 'obtuse', 'four']);
-};
-
 /* Water transport: sunny + well watered (stomata open), dry windy air (most vapour), night, dry soil; then "Follow one
  * drop" through all 7 stages. */
 D['b7-plant-transport'] = async function (page) {

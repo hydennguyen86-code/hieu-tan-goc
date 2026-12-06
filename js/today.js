@@ -77,10 +77,7 @@
     S('pop-check', 'm7-polynomial-operations', 'cách thử lại kết quả bằng một số cụ thể', 'checking a result by putting in a number', 'c-check p-check-value'),
     S('tm-centroid', 'm7-triangle-medians-bisectors', 'trung tuyến và trọng tâm', 'medians and the centroid', 'c-mid q-median-def q-ga q-gn q-board'),
     S('tm-bisector', 'm7-triangle-medians-bisectors', 'giao điểm ba đường phân giác', 'the point where the three angle bisectors meet', 'q-equal-dist q-paint q-connect-isosceles'),
-    S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count'),
-    S('pb-circum', 'm7-perpendicular-bisectors-altitudes', 'đường trung trực và điểm cách đều ba đỉnh', 'perpendicular bisectors and the point equally far from the three vertices', 'c-circum-equal q-perp-point q-oc q-circum-obtuse a-well a-circle-right'),
-    S('pb-ortho', 'm7-perpendicular-bisectors-altitudes', 'đường cao và trực tâm', 'altitudes and the orthocentre', 'c-alt-def q-ortho-right q-ortho-error q-ch-perp a-sail'),
-    S('pb-four', 'm7-perpendicular-bisectors-altitudes', 'phân biệt bốn điểm đặc biệt của tam giác', 'telling the four special points of a triangle apart', 'c-inside q-equilateral q-classify a-outside-connect a-equil-logo')
+    S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count')
   ];
   SKILLS.forEach(function (s) { s.course = 'toan7'; });
   ['toan3', 'hoahoc7', 'vatly7'].forEach(function (course) {

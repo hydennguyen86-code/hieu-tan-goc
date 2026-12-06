@@ -124,14 +124,11 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-centroid` trung tuyến và trọng tâm | 5 | — | t4×5, t5×1 | 4 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-bisector` giao điểm ba đường phân giác | 3 | — | t4×2 | 2 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-tell` trọng tâm với giao điểm ba đường phân giác | 4 | — | — | 3 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-perpendicular-bisectors-altitudes | `pb-circum` đường trung trực và điểm cách đều ba đỉnh | 6 | — | t4×2 | 5 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-perpendicular-bisectors-altitudes | `pb-ortho` đường cao và trực tâm | 5 | — | t4×4 | 4 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-perpendicular-bisectors-altitudes | `pb-four` phân biệt bốn điểm đặc biệt của tam giác | 5 | — | t4×2 | 4 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-faces` mặt, cạnh và hình khai triển của lăng trụ | 4 | — | t5×3 | 3 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích hình hộp, lăng trụ | 3 | — | t5×7 | 2 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 5 | — | t5×3 | 4 |
 
-47 kỹ năng, 233 câu bài đã gắn kỹ năng.
+44 kỹ năng, 217 câu bài đã gắn kỹ năng.
 
 ### "Con đang ở đâu?" (6 câu)
 
@@ -182,4 +179,12 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
   - toan7-t2/m7-poly-div-mono: (6x⁴ − 9x³ + 3x²) : 3x² = ?
   - toan7-t2/m7-long-div: Chia 2x² + 3x − 4 cho x + 2. Thương và dư là gì?
   - toan7-t2/m7-divisible: Tìm a để x² − 3x + a chia hết cho x − 1.
+  - toan7-t4/m7-well: Ba ngôi nhà A, B, C không thẳng hàng như hình. Muốn đào một cái giếng…
+  - toan7-t4/m7-circum-dist: O là giao điểm ba đường trung trực của tam giác ABC, OA = 5 cm. Tính …
+  - toan7-t4/m7-alt-def: Đường cao kẻ từ đỉnh A của tam giác ABC là đoạn thẳng nào?
+  - toan7-t4/m7-ortho-right: Tam giác ABC vuông tại A. Trực tâm của tam giác ở đâu?
+  - toan7-t4/m7-ortho-obtuse: Tam giác ABC có ∠A = 120°. Trực tâm của tam giác nằm ở đâu?
+  - toan7-t4/m7-alt-concur: Trong hình, AD và BE là hai đường cao của tam giác ABC, cắt nhau tại …
+  - toan7-t4/m7-equilateral: Trong một tam giác đều, trọng tâm, trực tâm, giao ba đường phân giác …
+  - toan7-t4/m7-inside: Điểm nào dưới đây luôn nằm bên trong tam giác, dù tam giác nhọn, vuôn…
 - Câu bộ luyện chưa gắn kỹ năng (phần trăm, tỉ lệ bản đồ, trung bình cộng, thứ tự phép tính: ngoài các bài hiện có): 25 câu: luyen-d1-rational/d1-order, luyen-d1-rational/d1-order2, luyen-d4-percent/d4-cut, luyen-d4-percent/d4-of, luyen-d4-percent/d4-newpct, luyen-d4-percent/d4-initial, luyen-d4-percent/d4-vat, luyen-d4-percent/d4-double, luyen-d4-percent/d4-back, luyen-d4-percent/d4-vat-err, luyen-d4-percent/d4-two, luyen-d5-scale/d5-read, luyen-d5-scale/d5-km, luyen-d5-scale/d5-sq, luyen-d5-scale/d5-real, luyen-d5-scale/d5-rect, luyen-d5-scale/d5-line, luyen-d5-scale/d5-len-err, luyen-d5-scale/d5-area-err, luyen-d5-scale/d5-sq-err, luyen-d6-data/d6-total, luyen-d6-data/d6-least, luyen-d6-data/d6-avg, luyen-d6-data/d6-rel, luyen-d6-data/d6-avg-err.

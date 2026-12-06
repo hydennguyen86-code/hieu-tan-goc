@@ -1,6 +1,6 @@
-/* A real path for the new grade-7 content (m7-perpendicular-bisectors-altitudes, 06/12), app over file://, offline, phone 390×844, FAKE learners only:
+/* A real path for the new grade-7 content (m7-prisms lateral area, 06/12), app over file://, offline, phone 390×844, FAKE learners only:
  *  0. The new lesson opens from the Toán 3 subject page.
- *  1. Mock test of April: the child misses m7-alt-def (which segment is the altitude) -> the result names skill pb-ortho, "Luyện phần này" opens it.
+ *  1. Mock test of May: the child misses m7-box-lateral (lateral area of a box) -> the result names skill prism-lateral, "Luyện phần này" opens it.
  *  2. Practice: 3 questions of that skill (first one wrong, then reload, then right) -> evidence hint/solo/solo, a re-check is
  *     booked with ANOTHER question.
  *  3. 3 days later the card asks that other question; right -> "tự làm được" after a re-check.
@@ -11,7 +11,7 @@
 const path = require('path');
 const L = require('./lib');
 
-const CASE = { grade: 7, course: 'toan7', exam: 'toan7-t4', miss: 'm7-alt-def', skill: 'pb-ortho', lesson: 'm7-perpendicular-bisectors-altitudes' };
+const CASE = { grade: 7, course: 'toan7', exam: 'toan7-t5', miss: 'm7-box-lateral', skill: 'prism-lateral', lesson: 'm7-prisms' };
 const URL = 'file://' + path.join(L.ROOT, 'index.html');
 function check(cond, msg) { if (!cond) throw new Error(msg); }
 async function reload(page) { await page.reload(); await page.waitForSelector('html[data-ready="1"]'); }
