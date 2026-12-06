@@ -317,6 +317,7 @@ KL.defineManifest({
       title: { vi: 'Trái Đất và các đới khí hậu', en: 'The Earth and its climate zones' },
       ref: { vi: 'TNXH 3 · Trái Đất và bầu trời', en: 'Nature & Society 3 · Earth and sky' },
       prerequisites: [], related: ['s3-day-night'] },
+    { id: 'm3-muldiv-100000', grade: 3, subject: 'math', owner: 'Opus', title: { vi: 'Nhân, chia trong phạm vi 100 000', en: 'Multiplying and dividing within 100 000' }, ref: { vi: 'Toán 3 · Chủ đề 14 · Bài 70–72', en: 'Maths 3 · Topic 14 · Lessons 70–72' }, prerequisites: ['m3-ops-100000', 'm3-ops-10000'], related: ['m3-mul-div'] },
 
     /* ---------- Đợt 7 (GPT) ---------- */
     { id: 'c7-periodic-table', grade: 7, subject: 'chemistry', owner: 'GPT',
