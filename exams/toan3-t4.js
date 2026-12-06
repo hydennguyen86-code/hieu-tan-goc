@@ -188,7 +188,7 @@
 
   /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
   var REVIEW = {
-    'm3-ops-10000': 't3-mul5 t3-tanks t3-div5 t3-div-rem5 t3-seedlings t3-check-div t3-tickets',
+    'm3-muldiv-100000': 't3-mul5 t3-tanks t3-div5 t3-div-rem5 t3-seedlings t3-check-div t3-tickets',
     'm3-clock': 't3-clock-kem t3-clock-digital t3-clock-duration t3-cal-8 t3-cal-apr t3-month30 t3-august',
     'm3-money': 't3-wallet t3-change'
   };

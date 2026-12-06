@@ -2,7 +2,7 @@
  * Pure logic, no DOM: unit-tested in tests/guard.test.js. Works fully offline.
  *
  *   profile.guard    = { answers, fast, wrong, gatePass, gateFail, ack, fixed, confLeft, fastStreak }
- *   profile.mistakes = [ { t, lesson, step, q, opt, type, fast, fixed, gate } ]   (capped)
+ *   profile.mistakes = [ { t, lesson, step, q, opt, type, fast, fixed, gate, variant? } ]   (capped; variant = index into q.variants + 1 when the retry wording was on screen)
  */
 (function (root) {
   'use strict';
@@ -93,6 +93,7 @@
       stats(profile);
       var e = { t: iso(), lesson: entry.lesson, step: entry.step, q: entry.q, opt: entry.opt == null ? null : entry.opt,
         type: entry.type || 'mcq', fast: !!entry.fast, fixed: false, gate: null };
+      if (entry.variant > 0) e.variant = entry.variant;   // the option index belongs to that wording (q.variants[variant - 1])
       profile.mistakes.push(e);
       if (profile.mistakes.length > MAX_MISTAKES) profile.mistakes.splice(0, profile.mistakes.length - MAX_MISTAKES);
       return e;
@@ -117,6 +118,13 @@
       return hit;
     },
 
+    /** The option a key of groups().opts names: '2' = q.options[2], '1:2' = q.variants[0].options[2] (picked on the retry wording). */
+    optionOf: function (q, key) {
+      if (!q || !q.options) return null;
+      var k = String(key), c = k.indexOf(':'), v = c < 0 ? 0 : +k.slice(0, c), i = +k.slice(c + 1);
+      var opts = v ? (q.variants && q.variants[v - 1] && q.variants[v - 1].options) : q.options;
+      return (opts && opts[i]) || null;
+    },
     /** Mistakes grouped per question, most pressing first (frequency x recency, unfixed first). */
     groups: function (profile, now) {
       stats(profile);
@@ -129,7 +137,7 @@
         if (m.fast) { g.fast++; return; }
         g.count++;
         if (!m.fixed) g.open++;
-        if (m.opt != null) g.opts[m.opt] = (g.opts[m.opt] || 0) + 1;
+        if (m.opt != null) { var ok = m.variant ? m.variant + ':' + m.opt : String(m.opt); g.opts[ok] = (g.opts[ok] || 0) + 1; }
         if (m.t > g.last) g.last = m.t;
         var age = Math.max(0, (now - new Date(m.t)) / 864e5);
         g.weight += (m.fixed ? 0.25 : 1) * Math.pow(0.5, age / 14);
