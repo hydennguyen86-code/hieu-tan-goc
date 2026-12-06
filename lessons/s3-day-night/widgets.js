@@ -149,8 +149,8 @@
       var kid = el('g', { transform: 'translate(145 96)' });
       kid.innerHTML = '<line x1="0" y1="0" x2="0" y2="-16" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-23" r="7" fill="#fcd34d" stroke="#1e293b" stroke-width="2.5"/>' +
         '<line x1="0" y1="-12" x2="-8" y2="-5" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="-12" x2="8" y2="-5" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>';
-      var east = S.biText(244, 122, { vi: 'Đông', en: 'East' }, { size: 30, weight: 800, fill: '#ecfccb', gap: 20 });
-      var west = S.biText(44, 122, { vi: 'Tây', en: 'West' }, { size: 30, weight: 800, fill: '#ecfccb', gap: 20 });
+      var east = S.biText(244, 118, { vi: 'Đông', en: 'East' }, { size: 30, weight: 800, fill: '#ecfccb', gap: 25 });
+      var west = S.biText(44, 118, { vi: 'Tây', en: 'West' }, { size: 30, weight: 800, fill: '#ecfccb', gap: 25 });
       var head = el('g'); head.setAttribute('style', 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round');
       head.appendChild(S.biText(12, 34, title, { size: 30, weight: 800, anchor: 'start', fill: color }));
       var time = el('g'); time.setAttribute('style', 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round');

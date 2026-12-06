@@ -164,7 +164,7 @@
    *  wrong (a result to show instead of the true one, without carries). */
   function columnSvg(a, d, opts) {
     opts = opts || {};
-    var calc = mulSteps(a, d), steps = calc.steps, cell = opts.cell || 46, size = opts.size || 34, csz = Math.max(20, Math.round(size * 0.62));
+    var calc = mulSteps(a, d), steps = calc.steps, cell = opts.cell || 46, size = opts.size || 34, csz = Math.max(22, Math.round(size * 0.62));
     var upto = opts.upto == null ? steps.length : opts.upto, shown = opts.wrong != null ? opts.wrong : calc.result;
     var n = Math.max(String(a).length, String(shown).length), signW = cell * 0.85, total = n * cell + signW, left = (opts.cx == null ? 200 : opts.cx) - total / 2, x0 = left + signW, y0 = opts.y == null ? 6 : opts.y;
     var topY = y0 + csz + 6 + size, botY = topY + size + 12, lineY = botY + 14, resY = lineY + size + 8, bottom = resY + 10;
@@ -194,7 +194,7 @@
   }
   function columnHeight(opts) {
     opts = opts || {};
-    var size = opts.size || 34, csz = Math.max(20, Math.round(size * 0.62));
+    var size = opts.size || 34, csz = Math.max(22, Math.round(size * 0.62));
     return csz + 6 + size + size + 12 + 14 + size + 8 + 10;
   }
 
@@ -287,25 +287,25 @@
         s += bar(x0 + 132, by, W - 132, 40, 'rest', st.a - 3 * st.b, '#fff', BS, true) + txt(x0 + 132 + (W - 132) / 2, by + 30, '…', 30, MUTED);
       } else for (i = 0; i < n; i++) s += bar(x0 + i * w, by, w, 40, 'part', st.kind === 'times' ? st.a : ans, i === 0 ? '#fde68a' : BF, i === 0 ? '#b45309' : BS);
       if (st.kind === 'times') {
-        s += txt(x0 + w / 2, by + 28, fmt(st.a), 20, '#b45309') + brace(x0, x0 + W, by - 8, true) + txt(x0 + W / 2, by - 38, Q, 30, qFill, 'q-mark');
+        s += txt(x0 + w / 2, by + 28, fmt(st.a), 22, '#b45309') + brace(x0, x0 + W, by - 8, true) + txt(x0 + W / 2, by - 38, Q, 30, qFill, 'q-mark');
         s += txt(x0 + W / 2, by + 70, n + ' × ' + fmt(st.a), 22, MUTED);
       } else if (st.kind === 'share') {
         s += brace(x0, x0 + W, by - 8, true).replace(RED, INK) + txt(x0 + W / 2, by - 38, fmt(st.a), 24, INK) + txt(x0 + w / 2, by + 30, Q, 26, qFill, 'q-mark');
-        s += lbl(x0 + W / 2, by + 70, n + ' phần bằng nhau', n + ' equal parts', 20, MUTED);
+        s += lbl(x0 + W / 2, by + 70, n + ' phần bằng nhau', n + ' equal parts', 22, MUTED);
       } else {
-        s += brace(x0, x0 + W, by - 8, true).replace(RED, INK) + txt(x0 + W / 2, by - 38, fmt(st.a), 24, INK) + txt(x0 + 22, by + 28, String(st.b), 20, '#b45309');
+        s += brace(x0, x0 + W, by - 8, true).replace(RED, INK) + txt(x0 + W / 2, by - 38, fmt(st.a), 24, INK) + txt(x0 + 22, by + 28, String(st.b), 22, '#b45309');
         s += lbl(x0 + W / 2, by + 74, 'mỗi phần ' + st.b + ', có ' + Q + ' phần', 'parts of ' + st.b + ': ' + Q + ' parts', 22, qFill, 'q-mark');
       }
     } else {   // gap / reduce: two rows, the long one is n times the short one
       var big = st.kind === 'gap' ? ans : st.a, small = big / n, xr = 104, Wr = 270, ws = Wr / n, y1 = y + 30, y2 = y + 112, rowA = st.kind === 'gap' ? small : big, r = st.rows;
-      s += lbl(54, y1 + 26, r[0].vi, r[0].en, 20, INK) + lbl(54, y2 + 26, r[1].vi, r[1].en, 20, INK);
+      s += lbl(54, y1 + 26, r[0].vi, r[0].en, 22, INK) + lbl(54, y2 + 26, r[1].vi, r[1].en, 22, INK);
       if (st.kind === 'gap') {
-        s += bar(xr, y1, ws, 40, 'row1', small, '#fde68a', '#b45309') + txt(xr + ws / 2, y1 + 28, fmt(small), 18, '#b45309');
+        s += bar(xr, y1, ws, 40, 'row1', small, '#fde68a', '#b45309') + txt(xr + ws / 2, y1 + 28, fmt(small), 22, '#b45309');
         for (i = 0; i < n; i++) s += bar(xr + i * ws, y2, ws, 40, 'row2', small, BF, BS);
         s += brace(xr, xr + Wr, y2 + 48, false) + txt(xr + Wr / 2, y2 + 94, Q, 28, qFill, 'q-mark');
       } else {
         for (i = 0; i < n; i++) s += bar(xr + i * ws, y1, ws, 40, 'row1', small, BF, BS);
-        s += txt(xr + Wr / 2, y1 - 8, fmt(big), 20, INK);
+        s += txt(xr + Wr / 2, y1 - 8, fmt(big), 22, INK);
         s += bar(xr, y2, ws, 40, 'row2', small, '#fde68a', '#b45309') + brace(xr, xr + ws, y2 + 48, false) + txt(xr + ws / 2, y2 + 94, Q, 28, qFill, 'q-mark');
       }
       void rowA;
