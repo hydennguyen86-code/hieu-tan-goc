@@ -76,6 +76,16 @@ Mở **từng** ảnh PNG và tự hỏi:
 
 Bài sửa thì tăng `version` của bài lên 1.
 
+## Checklist năm hướng (khi đưa một cụm bài hay một môn vào lộ trình)
+
+Chi tiết, việc đã làm và điều kiện của từng hướng: `docs/NAM-HUONG.md`. Một cụm chỉ được coi là đã vào lộ trình khi đạt đủ năm mục:
+
+1. **Biết nên học gì.** Cụm có kiểm tra đầu vào: mỗi kỹ năng 1 câu, và còn ít nhất 2 câu khác để luyện và hỏi lại. Khi chưa đủ dữ liệu, app hiện "cần kiểm tra thêm", không đoán.
+2. **Luyện và ôn theo kỹ năng.** Mọi câu được xếp đúng một kỹ năng (`js/skill-map.js` hoặc `SKILLS` trong `js/today.js`; `tests/skill-map.test.js` phải xanh). Có câu biến thể khi phù hợp. Bằng chứng tách rõ ba trường hợp: tự làm đúng, đúng sau gợi ý, tự làm đúng ở lần ôn sau. Sau đó chạy lại `node tools/skill-coverage.js --write`.
+3. **Kết quả dẫn tới việc làm tiếp.** Câu đề thi thử của cụm được gắn kỹ năng, nên kết quả có nút "Luyện phần này". Trang Bố mẹ dùng cùng dữ liệu và hiển thị riêng từng bé.
+4. **Thao tác để hiểu, rồi tự giải.** Mô phỏng chỉ dùng khi nó dạy ý chính, theo thứ tự dự đoán → thao tác → giải thích. Sau đó có một câu mới cùng kỹ năng để kiểm tra bé tự vận dụng. Nhiệm vụ tự động phải do widget tự tích, có driver thật trong `tests/e2e/drivers-*.js`.
+5. **Kiểm thử trước và sau khi phát hành.** CI (`node tests/e2e/critical.js`) xanh trên commit sẽ gộp. Luồng trên điện thoại, lưu và phục hồi tiến độ, tách hồ sơ và đường dẫn bài đều đã kiểm. Sau khi triển khai, chạy `tools/check-deploy.js` và mở một bài thật (xem `docs/TRIEN-KHAI.md`).
+
 ## Phân vai khi nhiều agent cùng làm
 
 - Mỗi agent chỉ sửa `lessons/<id của mình>/` và `tests/<id của mình>.test.js`. Không sửa `js/`, `css/`, `docs/`, `index.html`, `lessons/manifest.js` nếu không được giao.
