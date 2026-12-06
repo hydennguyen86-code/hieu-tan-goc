@@ -103,12 +103,17 @@ async function main() {
       assert.ok(await fb.locator('.semester-why').count(), set.id + ': the wrong option is explained');
       const back = fb.locator('[data-act="review-lesson"]');
       const lesson = await back.getAttribute('data-lesson');
+      // a lesson the learner cannot open yet carries a note next to the link, naming what to learn first
+      const open = await phone.evaluate((x) => KL.mastery.isUnlocked(KL.store.active(), x), lesson);
+      const note = fb.locator('[data-role="review-locked"]');
+      assert.equal(await note.count(), open ? 0 : 1, set.id + ': locked note only for a locked lesson');
+      if (!open) assert.match(await note.innerText(), /Bài này mở sau khi con học: .+\./, set.id + ' locked note text');
       await back.click();
       await phone.waitForFunction((x) => location.hash.indexOf('#/lesson/' + x) === 0, lesson);
       // a lesson the learner has not reached yet opens on the "learn this first" page, which links its prerequisites
       await phone.waitForSelector('.step-body, [data-view="lesson-locked"] .lesson-list a');
       const locked = !!(await phone.$('[data-view="lesson-locked"]'));
-      console.log('family drill ' + set.id + ': ' + (set.n - 1) + '/' + set.n + ', wrong option explained, "Xem lại bài" -> ' + lesson + (locked ? ' (still locked for a new learner: shows what to learn first)' : ''));
+      console.log('family drill ' + set.id + ': ' + (set.n - 1) + '/' + set.n + ', wrong option explained, "Xem lại bài" -> ' + lesson + (locked ? ' (locked for a new learner: the note and the page say what to learn first)' : ''));
       await home(phone);
     }
 
