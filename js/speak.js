@@ -8,10 +8,14 @@
  *    A Bi may carry say: { vi, en } when the spoken words must differ from the shown text.
  *  - One reading at a time: a new say() cuts the old one. Callers that reveal several things at once read them in
  *    ONE say([...]) call (the lesson runner does), otherwise only the last thing would be heard.
+ *  - Never cancel an utterance before it has started (Chrome on Mac then goes silent for the page): stop() and a new
+ *    say() end the old reading for the app at once, but the engine is told only once that utterance has started
+ *    (see "eng" below). The new reading waits for that, so it is heard whole and never queues behind the old one.
  *  - say(…, { tag }) names what is read ('q:<id>' for a question); KL.speak.readingTag() / endedAt(tag) let the
  *    anti-guessing clock start when the question has been read out, not when it appeared.
- * Pure parts (textFor, sentences, pickVoice) are unit-tested in tests/early-grades.test.js; the browser parts are
- * exercised by tests/e2e/early.js with a fake speech engine and by tests/e2e/early-real-voice.js with the real one.
+ * Pure parts (textFor, sentences, pickVoice) are unit-tested in tests/early-grades.test.js; the engine timing (taps at
+ * any moment, voices that start 0–300 ms late) in tests/speak-engine.test.js; the browser parts are exercised by
+ * tests/e2e/early.js with a fake speech engine and by tests/e2e/early-real-voice.js / early-real-taps.js with the real one.
  */
 (function (root) {
   'use strict';
@@ -75,6 +79,55 @@
   /* ---------- browser engine ---------- */
   var st = { token: 0, speaking: false, timer: null, pendingEnd: null, lastTap: 0, unlocked: false, listeners: [], voicesSeen: false, tag: null, ended: {} };
 
+  /* Two sides. The APP side (token, speaking, onend) moves on at once when a reading is stopped. The ENGINE side
+   * (eng) is the one utterance last handed to speechSynthesis that is not over yet. Chrome on Mac can stay silent for
+   * the rest of the page when an utterance is cancelled before it has started (docs/LOP1-LOP2.md §9.1), and a child
+   * taps Next or an answer at any moment, so an utterance that is no longer wanted is only "cut": cancelled as soon as
+   * it reports "start", or after CUT_GRACE_MS if it never does. Nothing new is handed to the engine until the cut one
+   * is gone, so two readings never queue up and a cancel() never sweeps away the new reading. */
+  var eng = { cur: null, grace: null, waiters: [] };
+  var CUT_GRACE_MS = 400;   // real voices start within ~50–300 ms; an engine that never reports "start" is cancelled anyway
+
+  function runWaiters() {
+    var w = eng.waiters; eng.waiters = [];
+    w.forEach(function (fn) { try { fn(); } catch (x) { if (root.console) root.console.error(x); } });
+  }
+  /** The engine is done with rec (it ended or failed): the next utterance may go. */
+  function release(rec) {
+    if (eng.cur !== rec) return;
+    eng.cur = null; root.clearTimeout(eng.grace); eng.grace = null;
+    runWaiters();
+  }
+  /** Cancel rec now (it has started, or the engine is stuck). Its own late end/error events are ignored. */
+  function cancelNow(rec) {
+    if (eng.cur !== rec) return;
+    rec.cut = true;
+    eng.cur = null; root.clearTimeout(eng.grace); eng.grace = null;
+    var e = engine();
+    try { if (e) e.cancel(); } catch (x) { /* ignore */ }
+    runWaiters();   // only after cancel(), which empties the engine's whole queue
+  }
+  /** The app no longer wants rec: cancel it once it has started, never before (see above). */
+  function cut(rec) {
+    if (rec.cut) return;
+    rec.cut = true;
+    if (rec.started) { cancelNow(rec); return; }
+    root.clearTimeout(eng.grace);
+    eng.grace = root.setTimeout(function () { cancelNow(rec); }, CUT_GRACE_MS);
+  }
+  /** Run fn once the engine holds nothing of ours. */
+  function whenIdle(fn) { if (!eng.cur) fn(); else eng.waiters.push(fn); }
+  /** Hand one utterance to the engine. on: { end(), error(ev), keep } (keep: never cut by stop()). null if speak() threw. */
+  function handOver(u, on) {
+    var e = engine(), rec = { started: false, cut: false, keep: !!on.keep };
+    u.onstart = function () { rec.started = true; if (rec.cut) cancelNow(rec); };
+    u.onend = function () { release(rec); if (!rec.cut && on.end) on.end(); };
+    u.onerror = function (ev) { release(rec); if (!rec.cut && on.error) on.error(ev); };
+    eng.cur = rec;
+    try { e.speak(u); } catch (x) { rec.cut = true; release(rec); return null; }
+    return rec;
+  }
+
   function engine() {
     try { return root.speechSynthesis && typeof root.SpeechSynthesisUtterance === 'function' ? root.speechSynthesis : null; }
     catch (e) { return null; }
@@ -113,9 +166,8 @@
 
   /** Stop whatever is being read. A waiting onend still runs (reason 'stopped'). */
   function stop() {
-    var e = engine(), token = st.token;
     st.token++;
-    if (e) { try { e.cancel(); } catch (x) { /* ignore */ } }
+    if (eng.cur && !eng.cur.keep) cut(eng.cur);   // the engine is told once the utterance has started (see eng)
     var cb = st.pendingEnd; st.pendingEnd = null;
     root.clearTimeout(st.timer); st.timer = null;
     var was = st.speaking; st.speaking = false;
@@ -123,7 +175,6 @@
     st.tag = null;
     if (was) notify();
     if (cb) { try { cb('stopped'); } catch (x) { /* ignore */ } }
-    void token;
   }
 
   /** say(bi | [bi], { lang, onend(reason), force }) (force: ignore the learner's mute switch) -> reason later: 'end' | 'muted' | 'no-engine' | 'no-voice' | 'error' | 'timeout' | 'stopped'. */
@@ -139,25 +190,33 @@
     var why = !text ? 'empty' : status(lang);
     if (why === 'muted' && opts.force) why = 'ok';   // the parent's "test the voice" button ignores a child's mute
     if (why !== 'ok') { root.setTimeout(function () { finish(token, why); }, 0); return token; }
-    var e = engine(), voice = pickVoice(voices(), lang), chunks = sentences(text), i = 0;
+    var voice = pickVoice(voices(), lang), chunks = sentences(text), i = 0;
     st.speaking = true; notify();
     // Wait a moment before talking to the engine: readings asked for in quick succession (two taps, or "right!"
     // followed at once by more) then reach the engine as ONE speak. Chrome on Mac stops speaking for the rest of the
     // page when an utterance is cancelled again and again before it has even started (seen in tests/e2e/early-real-voice.js).
+    // Sentences go one at a time, each after the engine has let go of the previous one (or of a cut reading).
     function next() {
       if (token !== st.token) return;
       if (i >= chunks.length) { finish(token, 'end'); return; }
+      whenIdle(send);
+    }
+    function send() {
+      if (token !== st.token) return;
       var chunk = chunks[i++];
       var u = new root.SpeechSynthesisUtterance(chunk);
       u.lang = lang === 'en' ? (voice && voice.lang ? voice.lang.replace('_', '-') : 'en-US') : 'vi-VN';
       if (voice) u.voice = voice;
       u.rate = opts.rate || rateFor();
-      u.onend = function () { if (token !== st.token) return; root.clearTimeout(st.timer); next(); };   // a late "end" of a cut reading is ignored
-      u.onerror = function (ev) { finish(token, ev && (ev.error === 'interrupted' || ev.error === 'canceled') ? 'stopped' : 'error'); };
+      var rec = null;
       // Some engines never fire "end" (seen on Safari): give up after a generous estimate instead of hanging.
       root.clearTimeout(st.timer);
-      st.timer = root.setTimeout(function () { try { e.cancel(); } catch (x) { /* ignore */ } finish(token, 'timeout'); }, Math.round((2500 + chunk.length * 140 / u.rate) * scale()));
-      try { e.speak(u); } catch (x) { finish(token, 'error'); }
+      st.timer = root.setTimeout(function () { if (rec) cancelNow(rec); finish(token, 'timeout'); }, Math.round((2500 + chunk.length * 140 / u.rate) * scale()));
+      rec = handOver(u, {
+        end: function () { if (token !== st.token) return; root.clearTimeout(st.timer); next(); },
+        error: function (ev) { finish(token, ev && (ev.error === 'interrupted' || ev.error === 'canceled') ? 'stopped' : 'error'); }
+      });
+      if (!rec) finish(token, 'error');
     }
     root.setTimeout(next, SETTLE_MS);
     return token;
@@ -169,7 +228,12 @@
     var e = engine();
     if (!e) return;
     st.unlocked = true;
-    try { var u = new root.SpeechSynthesisUtterance(' '); u.volume = 0; e.speak(u); } catch (x) { /* ignore */ }
+    if (eng.cur) return;   // something is being spoken already: the engine is unlocked
+    try {
+      var u = new root.SpeechSynthesisUtterance(' '); u.volume = 0;
+      var rec = handOver(u, { keep: true });   // never cut (cancelling it is the very thing to avoid); a reading waits for it
+      if (rec) root.setTimeout(function () { release(rec); }, CUT_GRACE_MS);   // an engine that never ends it does not block reading
+    } catch (x) { /* ignore */ }
   }
 
   if (root.document && root.addEventListener) {
