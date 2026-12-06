@@ -70,6 +70,8 @@
     S('ms-unit', 'm3-measure', 'chọn đơn vị và đọc dụng cụ đo', 'choosing a unit and reading a measuring tool', 'p-sort p-error p-whatif p-heavy p-order a-balance a-fever a-sort'),
     S('dt-read', 'm3-data-tables', 'tìm đúng ô trong bảng số liệu', 'finding the right cell in a data table', 'c-address p-apple p-swap p-move p-sort p-equal-two p-add a-pick a-limit'),
     S('dt-calc', 'm3-data-tables', 'đếm vạch và tính với số liệu trong bảng', 'counting tallies and working with table data', 'c-tally p-total p-fives a-diff a-total'),
+    S('ch-kind', 'm3-chance', 'chắc chắn, có thể hay không thể', 'certain, possible or impossible', 'c-kind c-spin p-kind p-few p-spin p-cards p-sort a-prize a-yellow'),
+    S('ch-make', 'm3-chance', 'đổi đồ vật để được khả năng cần có', 'changing the box to get the chance you want', 'c-make p-make p-whatif p-remove a-fair a-self'),
     S('n4-read', 'm3-numbers-10000', 'đọc, viết và phân tích số có bốn chữ số', 'reading, writing and splitting four-digit numbers', 'c-trade p-read p-write p-expand p-whatif a-money'),
     S('n4-compare', 'm3-numbers-10000', 'so sánh, sắp xếp số có bốn chữ số', 'comparing and ordering four-digit numbers', 'c-compare p-compare p-order a-steps'),
     S('n4-round', 'm3-numbers-10000', 'làm tròn số đến hàng chục, hàng trăm', 'rounding to the nearest ten or hundred', 'c-round p-round-sort p-round-tens a-school'),
@@ -109,7 +111,7 @@
       'mo-count': 't3-wallet t3-tickets', 'mo-change': 't3-change', 'm5-mul': 't3-mul5 t3-tanks', 'm5-div': 't3-div5 t3-div-rem5 t3-seedlings t3-check-div' }),
     'exam:toan3-t5': T({ 'dt-read': 't3-trees-most', 'dt-calc': 't3-trees-total t3-trees-diff t3-tally t3-toys', 'n5-read': 't3-read-num t3-prev',
       'n5-compare': 't3-order5', 'm5-div': 't3-notebooks', 'pa-area': 't3-area-review', 'pa-peri': 't3-square-review', 'ms-convert': 't3-bottles',
-      'ex-order': 't3-expr' }),
+      'ex-order': 't3-expr', 'ch-kind': 't3-certain t3-impossible t3-possible' }),
     'exam:toan7-t1': T({ 'prop-cross': 'm7-is-prop m7-find-x m7-from-product m7-solve-dec m7-lemonade m7-swap', 'prop-share': 'm7-sum m7-diff m7-books m7-chain m7-ages',
       'pq-direct': 'm7-k-direct m7-table m7-oranges m7-cakes m7-iron', 'pq-kind': 'm7-which-direct m7-which-inverse',
       'pq-inverse': 'm7-k-inverse m7-inverse-y m7-workers m7-car m7-gears' }),
@@ -121,7 +123,7 @@
     'exam:toan7-t4': T({ 'tri-ineq': 'm7-ineq-which m7-ineq-third m7-ineq-count m7-ineq-iso m7-ineq-towns m7-ineq-quick m7-ineq-flat',
       'tm-centroid': 'm7-centroid m7-centroid-ag m7-centroid-gm m7-centroid-bg m7-median-def', 'tm-bisector': 'm7-incenter-equal m7-incenter-dist' }),
     'exam:toan7-t5': T({ 'box-cube': 'm7-box-volume m7-cube-volume m7-tank m7-cube-double m7-box-edges',
-      'prism-volume': 'm7-prism-volume m7-quad-prism m7-tent', 'prism-faces': 'm7-prism-faces m7-prism-side', 'prop-cross': 'm7-rv-prop', 'pq-direct': 'm7-rv-direct', 'pq-inverse': 'm7-rv-inverse',
+      'prism-volume': 'm7-prism-volume m7-quad-prism m7-tent', 'prism-faces': 'm7-prism-faces m7-prism-side', 'prism-lateral': 'm7-box-lateral m7-cube-lateral m7-prism-lateral', 'prop-cross': 'm7-rv-prop', 'pq-direct': 'm7-rv-direct', 'pq-inverse': 'm7-rv-inverse',
       'prop-share': 'm7-rv-share', 'poly-value': 'm7-rv-value', 'poly-collect': 'm7-rv-collect', 'prob-value': 'm7-rv-prob', 'tri-angle': 'm7-rv-angle', 'tm-centroid': 'm7-rv-centroid' }),
     'luyen-d1-rational': T({ 'r-frac': 'd1-add d1-mix d1-solve d1-frac', 'r-sign': 'd1-neg-mult', 'real-sets': 'd1-abs', 'pow-sign': 'd1-sq' }),
     'luyen-d2-sqrt': T({ 'real-sqrt': 'd2-perfect d2-between30 d2-between70 d2-garden d2-comma d2-pm d2-closest', 'real-round': 'd2-round10 d2-round20' }),
@@ -195,7 +197,7 @@
     'mo-count': 'T3-DL-1', 'ck-cal': 'T3-DL-1', 'ms-unit': 'T3-DL-2', 'ck-read': 'T3-DL-2',
     'ms-convert': 'T3-DL-3', 'km-convert': 'T3-DL-3', 'km-unit': 'T3-DL-3', 'pa-peri': 'T3-DL-3', 'pa-area': 'T3-DL-3', 'pa-which': 'T3-DL-3',
     'ck-dur': 'T3-DL-3', 'mo-change': 'T3-DL-3',
-    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2'
+    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2', 'ch-kind': 'T3-XS-1', 'ch-make': 'T3-XS-1'
   };
   toan3.forEach(function (s) { s.yccd = yccdOf3[s.id] || null; });
 

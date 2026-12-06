@@ -390,7 +390,7 @@
     KL.nodeOrder.forEach(function (id) { if (KL.lessons[id]) issues = issues.concat(KL.validate.lesson(KL.lessons[id])); });
     page.appendChild(h('section.card', null, [
       h('div.card-head', null, bi(t('howItWorks'), 'h2')), bi(t('howBody'), 'p'),
-      h('p.muted.small', { text: 'v' + KL.version + ' · schema ' + state.schema + ' · FSRS (ts-fsrs, MIT) · PhET sims CC BY 4.0' }),
+      h('p.muted.small', { text: 'v' + KL.version + ' · schema ' + state.schema + ' · FSRS (ts-fsrs, MIT) · PhET sims CC BY-NC 4.0' }),
       issues.length ? h('details.issues', null, [h('summary', null, bi(t('contentIssues'))), h('ul', null, issues.map(function (e) { return h('li', { text: e }); }))]) : null
     ]));
 

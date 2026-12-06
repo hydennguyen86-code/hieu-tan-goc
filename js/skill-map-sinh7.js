@@ -14,6 +14,8 @@
 
   var sinh = [
     /* Chương VII · Trao đổi chất và chuyển hoá năng lượng */
+    S('b7-mt-exchange', 'b7-metabolism', 'trao đổi chất: sinh vật lấy gì vào, thải gì ra và vì sao cần nó', 'metabolism: what living things take in and give out, and why they need it', 'p-stop p-plant-in p-error-pair a-water-sport'),
+    S('b7-mt-energy', 'b7-metabolism', 'chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác', 'energy conversion: energy changing from one form to another', 'c-energy p-connect-photo p-run-hungry a-sort-role'),
     S('b7-ps-equation', 'b7-photosynthesis', 'nguyên liệu và sản phẩm của quang hợp', 'what photosynthesis takes in and gives out', 'c-wood p-sort p-soil-error a-fishtank'),
     S('b7-ps-leaf', 'b7-photosynthesis', 'vì sao lá là nơi quang hợp chính', 'why the leaf is the main place of photosynthesis', 'p-water-path p-cactus p-stomata-count'),
     S('b7-ps-factors', 'b7-photosynthesis', 'các yếu tố ảnh hưởng đến quang hợp', 'the factors that affect photosynthesis', 'c-greenhouse p-lamp p-saturate a-shade a-density a-indoor'),
@@ -57,7 +59,7 @@
    * theo thứ tự của văn bản; mã do app đặt. strand là tên chủ đề; với ô có nhiều gạch đầu dòng, content nối các dòng
    * bằng "; ". Mỗi gạch đầu dòng (– hoặc +) của cột yêu cầu là một câu trong vi, giữ nguyên chữ, dấu và lỗi của bản gốc
    * (như "chất kính thích" trong K7-VS-6). Các yêu cầu thực hành, thí nghiệm nằm ngay trong ô tương ứng.
-   * K7-VS-1 hiện chưa có kỹ năng; tools/skill-coverage.js báo mã nào chưa có kỹ năng. */
+   * tools/skill-coverage.js báo mã nào chưa có kỹ năng. */
   function Y(id, strand, content, vi) { return { id: id, strand: strand, content: content, vi: vi, checked: true }; }
   var TD = 'Trao đổi chất và chuyển hoá năng lượng ở sinh vật', CU = 'Cảm ứng ở sinh vật', ST = 'Sinh trưởng và phát triển ở sinh vật',
     SS = 'Sinh sản ở sinh vật', TN = 'Cơ thể sinh vật là một thể thống nhất';
@@ -130,6 +132,7 @@
   /* Mỗi kỹ năng một mã. b7-pt-stomata (khí khổng, thoát hơi nước) nằm giữa hai ô: gắn K7-VS-3 (khí khổng); ý thoát hơi
    * nước thuộc K7-VS-4. */
   var yccdOf = {
+    'b7-mt-exchange': 'K7-VS-1', 'b7-mt-energy': 'K7-VS-1',
     'b7-ps-equation': 'K7-VS-2', 'b7-ps-leaf': 'K7-VS-2', 'b7-ps-factors': 'K7-VS-2',
     'b7-resp-process': 'K7-VS-2', 'b7-resp-link': 'K7-VS-2', 'b7-resp-store': 'K7-VS-2',
     'b7-pt-stomata': 'K7-VS-3', 'b7-ae-gas': 'K7-VS-3',
@@ -150,10 +153,10 @@
   M.yccdOf.sinhhoc7 = yccdOf;
 
   /* Câu Sinh của đề thi thử KHTN 7 (exams/khtn7-t*.js) -> kỹ năng Sinh 7, để kết quả thi có nút "Luyện phần này".
-   * k7-metab (khái niệm trao đổi chất) cố ý để trống: chưa có kỹ năng nào (K7-VS-1). */
+   */
   function T(map) { var o = {}; Object.keys(map).forEach(function (skill) { map[skill].split(' ').forEach(function (q) { o[q] = skill; }); }); return o; }
   var examTags = {
-    'exam:khtn7-t1': T({ 'b7-ps-equation': 'k7-ps-in k7-ps-eq k7-ps-energy', 'b7-ps-leaf': 'k7-ps-stoma k7-ps-organelle',
+    'exam:khtn7-t1': T({ 'b7-mt-exchange': 'k7-metab', 'b7-ps-equation': 'k7-ps-in k7-ps-eq k7-ps-energy', 'b7-ps-leaf': 'k7-ps-stoma k7-ps-organelle',
       'b7-ps-factors': 'k7-ps-dark', 'b7-resp-process': 'k7-run-energy' }),
     'exam:khtn7-t2': T({ 'b7-ps-factors': 'k7-light k7-co2 k7-temp k7-water k7-shade', 'b7-ps-equation': 'k7-starch k7-alcohol k7-iodine k7-oxygen',
       'b7-resp-process': 'k7-resp-eq k7-mito k7-who k7-energy k7-exercise k7-limewater k7-splint k7-heat', 'b7-resp-link': 'k7-cycle',

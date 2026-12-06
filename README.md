@@ -83,6 +83,6 @@ Có thể thêm một lần rà độc lập bằng agent khác trước khi nh�
 AI sinh câu hỏi biến thể; nhãn ngộ nhận riêng cho từng lựa chọn sai; biến thể viết tay cho các câu hay bị đoán.
 
 ## Ghi công
-- Mô phỏng: PhET Interactive Simulations, University of Colorado Boulder, giấy phép CC BY 4.0 (phet.colorado.edu).
+- Mô phỏng: PhET Interactive Simulations, University of Colorado Boulder, giấy phép CC BY-NC 4.0 (https://phet.colorado.edu). Chỉ dùng phi thương mại: không thu tiền, không quảng cáo.
 - Lịch ôn: thư viện ts-fsrs (giấy phép MIT), kèm trong `vendor/`.
 - Nội dung bài học và hình vẽ do dự án tự viết, bám phạm vi chương trình GDPT 2018 / SGK Kết nối tri thức, không chép lời văn sách. Dùng trong gia đình, phi thương mại.

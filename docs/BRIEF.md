@@ -29,7 +29,7 @@ Mastery: chưa vững bài nền thì bài sau còn khoá (bố mẹ có thể m
 - Không build step bắt buộc trên máy người dùng; thư viện vendor sẵn trong repo (FSRS: vendor ts-fsrs bản UMD, MIT; hoặc tự cài thuật toán nếu vendor không khả thi).
 - Tiến độ lưu localStorage (bọc try/catch), có xuất/nhập JSON để sao lưu.
 - Nội dung học chạy offline; chỉ PhET iframe và video YouTube cần mạng — phải có trạng thái dự phòng khi mất mạng.
-- PhET: nhúng iframe `https://phet.colorado.edu/sims/html/<sim>/latest/<sim>_vi.html` (hoặc `_en` nếu không có bản Việt), ghi công "PhET Interactive Simulations, University of Colorado Boulder, CC BY 4.0". Dùng gia đình, phi thương mại.
+- PhET: nhúng iframe `https://phet.colorado.edu/sims/html/<sim>/latest/<sim>_vi.html` (hoặc `_en` nếu không có bản Việt), ghi công "PhET Interactive Simulations, University of Colorado Boulder, CC BY-NC 4.0" (đổi từ CC BY 4.0 ngày 29/03/2026). Dùng gia đình, phi thương mại.
 - **Video YouTube: KHÔNG bịa link.** Chỉ dùng link đã kiểm chứng bằng WebSearch/WebFetch; nếu không kiểm chứng được thì dùng link tìm kiếm YouTube (`https://www.youtube.com/results?search_query=...`) với từ khoá tốt. Ưu tiên Khan Academy tiếng Việt, kênh giáo dục uy tín; kèm một video tiếng Anh nếu có.
 - **Không chép nội dung có bản quyền** (SGK, Mathigon, Khan, Brilliant). Mọi lời giải thích, câu hỏi, hình vẽ đều tự viết/tự vẽ (SVG). Không dùng nhân vật/hình ảnh có bản quyền.
 - Độ chính xác khoa học là ràng buộc số 1: mô hình nguyên tử, hoá trị, tốc độ, phản xạ… phải đúng với chương trình KHTN 7 và đúng khoa học; chỗ nào là mô hình đơn giản hoá thì nói rõ.

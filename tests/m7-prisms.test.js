@@ -72,6 +72,15 @@ test('all exercise answers, bilingual schema and choice uniqueness', () => {
   assert.equal(answer('a-trapezium'), ((6 + 3) * 4 / 2 * 5) + ' cm³');
   assert.match(answer('p-box-parts'), /Có 4 đường/);
   assert.equal(answer('a-box-paper'), 2 * (20 + 10) * 8 + ' cm²');
+  assert.equal(answer('p-lateral-box'), 2 * (4 + 3) * 5 + ' cm²');
+  assert.match(answer('p-lateral-err'), new RegExp('4 × 9 = ' + 4 * 3 ** 2));
+  assert.match(answer('p-lateral-shape'), new RegExp(String(2 * (5 + 2) * 5)));
+  assert.equal(2 * (5 + 2), 2 * (4 + 3), 'same base perimeter');
+  assert.equal(answer('a-lateral-prism'), (3 + 4 + 5) * 4 + ' cm²');
+  assert.equal(answer('a-lateral-cube'), 4 * 7 ** 2 + ' cm²');
+  const box = model.measure(model.bases.box.points, 5), tri = model.measure(model.bases.triangle.points, 4);
+  assert.equal(box.lateralArea, 70, 'figBox draws the 4 × 3 × 5 box of p-lateral-box');
+  assert.equal(tri.lateralArea, 48, 'figTri draws the 3-4-5 prism of a-lateral-prism');
   assert.equal(steps.hook.answer, 1);
   assert.deepEqual(plain(KL.validate.lesson(lesson)), []);
   for (const q of questions) {
