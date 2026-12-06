@@ -596,10 +596,13 @@
   V.home = function (main) {
     showHome(main);
     var p = KL.store.active(), home = main.querySelector('.home');
-    if (!home || !today.applies(p)) return;
-    var hello = home.querySelector('.home-hello');
-    home.insertBefore(V.todayCard(p), hello ? hello.nextSibling : home.firstChild);
-    if (p.grade === 7) home.insertBefore(h('div.row', { 'data-view': 'science-paths' }, Object.keys(SCIENCE).map(function (course) {
+    if (!home) return;
+    if (today.applies(p)) {
+      var hello = home.querySelector('.home-hello');
+      home.insertBefore(V.todayCard(p), hello ? hello.nextSibling : home.firstChild);
+    }
+    var scienceCourses = coursesOf(p).filter(function (course) { return SCIENCE[course]; });
+    if (scienceCourses.length) home.insertBefore(h('div.row', { 'data-view': 'science-paths' }, scienceCourses.map(function (course) {
       var tip = today.pick(p, null, course);
       return h('section.card', { 'data-course': course }, [
         h('a', { href: '#/subject/' + course }, bi(LABEL[course], 'strong')),
