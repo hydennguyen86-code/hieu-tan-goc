@@ -67,19 +67,20 @@
   }
 
   /* ---------- #/today/where ---------- */
-  function wherePage(main) {
-    var p = KL.store.active(), course = T.courseOf(p);
+  function wherePage(main, course) {
+    var p = KL.store.active();
+    var draftKey = course === T.courseOf(p) ? 'whereDraft' : 'whereDraft-' + course;
     var page = h('div.lesson.today-path', { 'data-view': 'today-where' }, [titlebar(B('Hôm nay học gì?', 'What to do today?'), B('Con đang ở đâu?', 'Where are you now?'))]);
     main.appendChild(page);
     var plan = course ? T.placementPlan(course) : [];
-    var s = st(p), draft = s.whereDraft && s.whereDraft.course === course ? s.whereDraft : null;
+    var s = st(p), draft = s[draftKey] && s[draftKey].course === course ? s[draftKey] : null;
     var body = h('div');
     page.appendChild(body);
     if (!plan.length) { body.appendChild(bi(B('Lớp này chưa có bài kiểm tra đầu vào.', 'There is no start check for this grade yet.'), 'p')); return; }
-    function skip() { delete s.whereDraft; T.skipWhere(p, course); save(); go('#/home'); }
+    function skip() { delete s[draftKey]; T.skipWhere(p, course); save(); go('#/home'); }
     function finish() {
       var answers = draft ? draft.answers : [];
-      delete s.whereDraft;
+      delete s[draftKey];
       if (!answers.length) { skip(); return; }
       var recs = T.saveWhere(p, course, answers);
       save();
@@ -104,7 +105,7 @@
           'Answer ' + plan.length + ' short questions. Only your first choice counts. Then the app suggests up to 3 parts to practise.'), 'p'),
         bi(B('Đây không phải bài thi, không có điểm. Không muốn làm thì bỏ qua.', 'This is not a test and has no score. You can skip it.'), 'p', 'muted'),
         h('div.row', null, [
-          h('button.btn.btn-primary', { type: 'button', 'data-act': 'where-start', onclick: function () { draft = s.whereDraft = { course: course, i: 0, answers: [] }; save(); ask(); } }, [ui.icon('play', 18), bi(B('Bắt đầu', 'Start'))]),
+          h('button.btn.btn-primary', { type: 'button', 'data-act': 'where-start', onclick: function () { draft = s[draftKey] = { course: course, i: 0, answers: [] }; save(); ask(); } }, [ui.icon('play', 18), bi(B('Bắt đầu', 'Start'))]),
           h('button.btn', { type: 'button', 'data-act': 'where-skip', onclick: skip }, bi(B('Bỏ qua', 'Skip')))])
       ]));
     }
@@ -125,23 +126,24 @@
       } })]));
       body.appendChild(h('div.row', null, [next, h('button.btn', { type: 'button', 'data-act': 'where-stop', onclick: finish }, bi(B('Dừng ở đây', 'Stop here')))]));
     }
-    var done = T.placement(p);
+    var done = T.placement(p, course);
     if (draft) ask();
     else if (done && !done.skipped && done.course === course) {
       result(T.recommend(course, done.answers), done.answers);
-      body.appendChild(h('button.btn', { type: 'button', 'data-act': 'where-again', onclick: function () { draft = s.whereDraft = { course: course, i: 0, answers: [] }; save(); ask(); } }, bi(B('Làm lại kiểm tra', 'Do the check again'))));
+      body.appendChild(h('button.btn', { type: 'button', 'data-act': 'where-again', onclick: function () { draft = s[draftKey] = { course: course, i: 0, answers: [] }; save(); ask(); } }, bi(B('Làm lại kiểm tra', 'Do the check again'))));
     } else intro();
   }
 
   /* ---------- #/today/skill/<id> ---------- */
   function skillPage(main, skillId) {
     var p = KL.store.active(), skill = T.skill(skillId), s = st(p);
-    if (!skill || skill.course !== T.courseOf(p)) { go('#/home'); return; }
+    if (!skill || T.coursesOf(p).indexOf(skill.course) < 0) { go('#/home'); return; }
     var page = h('div.lesson.today-path', { 'data-view': 'today-skill', 'data-skill': skill.id }, [titlebar(B('Luyện kỹ năng', 'Practise a skill'), cap(skill.name))]);
     main.appendChild(page);
-    var sess = s.session && s.session.skill === skill.id ? s.session : null;
+    var sessionKey = skill.course === T.courseOf(p) ? 'session' : 'session-' + skill.course;
+    var sess = s[sessionKey] && s[sessionKey].skill === skill.id ? s[sessionKey] : null;
     if (!sess) {
-      sess = s.session = { skill: skill.id, at: KL.now().toISOString(), items: T.chooseQuestions(p, skill, T.SESSION).map(function (x) { return { lesson: x.lesson, q: x.q }; }), res: {} };
+      sess = s[sessionKey] = { skill: skill.id, at: KL.now().toISOString(), items: T.chooseQuestions(p, skill, T.practiceCount(skill)).map(function (x) { return { lesson: x.lesson, q: x.q }; }), res: {} };
       save();
     }
     var status = T.skillStatus(p, skill.id);
@@ -152,7 +154,7 @@
       if (!all) return;
       var solo = sess.items.filter(function (it) { return sess.res[it.lesson + '|' + it.q].first; }).length;
       var f = T.afterSession(p, skill.id, sess.items.map(function (it) { return it.q; }));
-      delete s.session; save();
+      delete s[sessionKey]; save();
       ui.clear(doneBox).appendChild(h('section.card.center-col', { 'data-skill-done': '1' }, [ui.icon('star', 40),
         bi(B('Con tự làm đúng ngay ' + solo + '/' + sess.items.length + ' câu.', solo + ' of ' + sess.items.length + ' right on the first try.'), 'p', 'big-number-line'),
         f ? bi(B('Ngày ' + fmt(f.dueAt) + ' app sẽ hỏi lại 1 câu khác của phần này.', 'On ' + fmt(f.dueAt) + ' the app will ask 1 other question on this.'), 'p') : null,
@@ -182,11 +184,12 @@
   }
 
   /* ---------- #/today/mix ---------- */
-  function mixPage(main) {
-    var p = KL.store.active(), course = T.courseOf(p), s = st(p);
+  function mixPage(main, course) {
+    var p = KL.store.active(), s = st(p);
+    var draftKey = course === T.courseOf(p) ? 'mixDraft' : 'mixDraft-' + course;
     var page = h('div.lesson.today-path', { 'data-view': 'today-mix' }, [titlebar(B('Hôm nay học gì?', 'What to do today?'), B('Ôn trộn', 'Mixed re-check'))]);
     main.appendChild(page);
-    var draft = s.mixDraft && s.mixDraft.course === course ? s.mixDraft : null;
+    var draft = s[draftKey] && s[draftKey].course === course ? s[draftKey] : null;
     if (!draft) {
       var used = {};   // one question id per page (ids like "p-error" repeat across lessons)
       var items = T.mixCandidates(p, course).map(function (sk) {
@@ -196,7 +199,7 @@
         return { skill: sk.id, lesson: x.lesson, q: x.q };
       }).filter(Boolean);
       if (!items.length) { page.appendChild(bi(B('Chưa có phần nào cần ôn trộn. Quay lại sau vài ngày nhé.', 'Nothing to mix yet. Come back in a few days.'), 'p')); return; }
-      draft = s.mixDraft = { course: course, items: items, res: {} };
+      draft = s[draftKey] = { course: course, items: items, res: {} };
       save();
     }
     page.appendChild(bi(B('Mỗi câu thuộc một phần khác nhau con đã làm đúng trước đây. Chỉ tính lần chọn đầu tiên.', 'Each question is from a different part you got right before. Only your first choice counts.'), 'p', 'muted'));
@@ -204,7 +207,7 @@
     function check() {
       if (!draft.items.every(function (it) { return draft.res[it.lesson + '|' + it.q] && draft.res[it.lesson + '|' + it.q].tried; })) return;
       var ok = draft.items.filter(function (it) { return draft.res[it.lesson + '|' + it.q].first; });
-      delete s.mixDraft; save();
+      delete s[draftKey]; save();
       ui.clear(doneBox).appendChild(h('section.card.center-col', { 'data-mix-done': '1' }, [ui.icon('star', 40),
         bi(B('Con vẫn nhớ ' + ok.length + '/' + draft.items.length + ' phần.', 'You still remember ' + ok.length + ' of ' + draft.items.length + ' parts.'), 'p', 'big-number-line'),
         ok.length < draft.items.length ? bi(B('Phần chưa đúng đã vào mục Lỗi hay sai để luyện lại.', 'The parts that slipped are in My mistakes to practise again.'), 'p') : null,
@@ -232,8 +235,8 @@
       go(href);
     };
   }
-  V.pathReport = function (p) {
-    var r = T.report(p);
+  V.pathReport = function (p, course) {
+    var r = T.report(p, null, course);
     if (!r) return null;
     var names = function (list) { return list.map(function (x) { return cap(x.name).vi; }).join('; '); };
     var namesEn = function (list) { return list.map(function (x) { return cap(x.name).en; }).join('; '); };
@@ -264,26 +267,47 @@
     showParent.apply(V, arguments);
     Array.prototype.slice.call(main.querySelectorAll('.parent-profile[data-profile]')).forEach(function (box) {
       var p = KL.store.profile ? KL.store.profile(box.getAttribute('data-profile')) : null;
-      var el = p ? V.pathReport(p) : null;
-      if (el) { var old = box.querySelector('[data-today-parent]'); if (old) box.insertBefore(el, old); else box.appendChild(el); }
+      if (!p) return;
+      var old = box.querySelector('[data-today-parent]');
+      T.coursesOf(p).forEach(function (course) { box.insertBefore(V.pathReport(p, course), old); });
     });
   };
 
   /* ---------- routes and the home card link ---------- */
   V.todayRoute = function (main, a, b) {
-    if (a === 'variant') return V.todayVariant(main);
-    if (a === 'where') return wherePage(main);
     if (a === 'skill' && b) return skillPage(main, b);
-    if (a === 'mix') return mixPage(main);
+    var p = KL.store.active(), course = b || T.courseOf(p);
+    if (T.coursesOf(p).indexOf(course) < 0) return go('#/home');
+    if (a === 'variant') return V.todayVariant(main, course);
+    if (a === 'where') return wherePage(main, course);
+    if (a === 'mix') return mixPage(main, course);
     go('#/home');
   };
   var card = V.todayCard;
-  V.todayCard = function (p) {
-    var el = card(p), w = T.placement(p);
+  V.todayCard = function (p, course) {
+    course = course || T.courseOf(p);
+    var el = card(p, course), w = T.placement(p, course);
     if (el.getAttribute('data-kind') !== 'where' && (!w || w.skipped)) {
-      var n = T.placementPlan(T.courseOf(p)).length;
-      if (n) el.appendChild(h('a.today-where-link', { href: '#/today/where', 'data-act': 'today-where' }, bi(B('Con đang ở đâu? Làm ' + n + ' câu ngắn', 'Where are you now? ' + n + ' short questions'))));
+      var n = T.placementPlan(course).length;
+      if (n) el.appendChild(h('a.today-where-link', { href: T.pathHref('where', course), 'data-act': 'today-where' }, bi(B('Con đang ở đâu? Làm ' + n + ' câu ngắn', 'Where are you now? ' + n + ' short questions'))));
     }
     return el;
+  };
+  var showSubject = V.subject;
+  V.subject = function (main, params) {
+    showSubject.apply(V, arguments);
+    var p = KL.store.active(), course = params && params.id;
+    if (course !== 'hoahoc7' && course !== 'vatly7' || T.coursesOf(p).indexOf(course) < 0) return;
+    var page = main.querySelector('[data-view="subject"]');
+    if (!page) return;
+    page.insertBefore(V.todayCard(p, course), page.children[1] || null);
+    var list = h('section.card', { 'data-role': 'science-skills' }, [
+      bi(B('Luyện theo kỹ năng', 'Practise by skill'), 'h2'),
+      h('a.btn', { href: T.pathHref('where', course) }, bi(B('Con đang ở đâu?', 'Where are you now?'))),
+      h('ul', null, T.SKILLS.filter(function (skill) { return skill.course === course; }).map(function (skill) {
+        return h('li', null, h('a', { href: '#/today/skill/' + skill.id }, bi(cap(skill.name))));
+      }))
+    ]);
+    page.insertBefore(list, page.children[2] || null);
   };
 })(typeof window !== 'undefined' ? window : globalThis);

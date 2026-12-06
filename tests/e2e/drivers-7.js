@@ -452,5 +452,26 @@ D['m7-algebraic-expressions'] = async function (page) {
   await pick(page, 'cands', '1'); await tap(page, '[data-role="inc"][data-var="x"]');
   await waitAll(page, 'm7-algebraic-expressions', ['perim', 'trap', 'tickets', 'words']);
 };
+for (const id of ['c7-valence-read', 'c7-formula-write', 'c7-formula-check']) {
+  D[id] = async function (page) {
+    const choices = await page.evaluate((lessonId) => {
+      const step = KL.lessons[lessonId].steps.explore;
+      const model = KL.widgets[step.widget].model;
+      return step.props.cases.map((item) => ({
+        id: item.id,
+        wrong: item.options.findIndex((choice) => !model.balance(item, choice).ok),
+        right: item.options.findIndex((choice) => model.balance(item, choice).ok)
+      }));
+    }, id);
+    for (const choice of choices) {
+      const scope = '[data-balance-case="' + choice.id + '"] ';
+      await tap(page, scope + '[data-choice="' + choice.wrong + '"]');
+      await page.waitForSelector(EX + scope + '[data-correct="0"]');
+      if (await checked(page, choice.id)) throw new Error(id + '/' + choice.id + ': accepted a wrong choice');
+      await tap(page, scope + '[data-choice="' + choice.right + '"]');
+      await waitTask(page, choice.id);
+    }
+  };
+}
 
 module.exports = D;

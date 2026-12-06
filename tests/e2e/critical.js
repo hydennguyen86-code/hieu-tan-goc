@@ -11,6 +11,8 @@ const FLOWS = [
   ['today', '"Hôm nay học gì?": bắt đầu, học tiếp, luyện lỗi, hỏi lại sau 3 ngày, hai hồ sơ'],
   ['today-path', 'kiểm tra đầu vào, luyện kỹ năng, hỏi lại, ôn trộn, bài tiêu biểu (lớp 3, lớp 7)'],
   ['today-report', 'nộp đề → luyện phần sai nhiều nhất, báo cáo bố mẹ, hồ sơ mới và cũ'],
+  ['hoa7-bai-ngan', 'Hóa trị và công thức: ba bài đủ 7 bước và thao tác widget'],
+  ['science7-path', 'Hóa 7 và Vật lý 7: đầu vào, đề ôn, luyện, ôn lại và báo cáo'],
   ['mock-exams', 'đề thi thử: làm, nộp, xem lại'],
   ['family', 'chế độ gia đình: PIN, đồng bộ hai máy'],
   ['resilience', 'tải lại giữa bài, mất mạng rồi có lại, máy thứ hai, sao lưu và phục hồi'],

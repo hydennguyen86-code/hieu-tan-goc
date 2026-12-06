@@ -369,9 +369,9 @@
       for (var cm = 0; cm <= 18; cm++) {
         var y = SOIL - cm * PX;
         gBack.appendChild(el('line', { x1: rx - 13, y1: y, x2: rx - (cm % 5 === 0 ? 1 : 6), y2: y, stroke: '#92400e', 'stroke-width': cm % 5 === 0 ? 2 : 1 }));
-        if (cm % 5 === 0 && cm > 0) gBack.appendChild(el('text', { x: rx + 4, y: y + 4, 'font-size': 10, 'font-weight': 700, fill: '#92400e', text: String(cm) }));
+        if (cm % 5 === 0 && cm > 0) gBack.appendChild(el('text', { x: rx + 16, y: y + 10, 'font-size': 30, 'font-weight': 800, fill: '#92400e', stroke: '#f0f9ff', 'stroke-width': 4, 'paint-order': 'stroke', text: String(cm) }));
       }
-      gBack.appendChild(el('text', { x: rx, y: SOIL + 18, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#92400e', text: 'cm' }));
+      gBack.appendChild(el('text', { x: rx, y: SOIL + 34, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#92400e', text: 'cm' }));
 
       cup(gA, AX, 'good', 'ok', false);
       plantAt(gA, AX, A);
@@ -380,13 +380,14 @@
       if (st.cfg.light === 'off') {
         gTop.appendChild(el('rect', { x: BX - 132, y: 50, width: 264, height: SOIL + 94 - 50, rx: 10, fill: '#1e293b', 'fill-opacity': 0.28, stroke: '#1e293b', 'stroke-width': 3, 'stroke-dasharray': '10 7' }));
       }
-      gTop.appendChild(S.biText(AX, 26, { vi: 'Cây A: đủ mọi thứ', en: 'Plant A: everything' }, { size: 22, weight: 800, fill: '#14532d' }));
-      gTop.appendChild(S.biText(BX, 26, B.changes.length ? { vi: 'Cây B: ' + B.changes.map(function (k) { return SHORT[k].vi; }).join(', '), en: 'Plant B: ' + B.changes.map(function (k) { return SHORT[k].en; }).join(', ') } : { vi: 'Cây B: đủ mọi thứ', en: 'Plant B: everything' },
-        { size: B.changes.length > 1 ? 16 : 22, weight: 800, fill: '#7c2d12' }));
+      /* short names in the picture (big enough on a phone); what each plant gets is written under the picture */
+      gTop.appendChild(S.biText(AX, 34, { vi: 'Cây A', en: 'Plant A' }, { size: 32, weight: 800, fill: '#14532d' }));
+      gTop.appendChild(S.biText(BX, 34, { vi: 'Cây B', en: 'Plant B' }, { size: 32, weight: 800, fill: '#7c2d12' }));
 
       KL.ui.clear(dayOut).appendChild(bi({ vi: 'Ngày ' + st.day, en: 'Day ' + st.day }, 'span', 'pp-day'));
-      KL.ui.clear(readA).appendChild(bi({ vi: 'Cây A: cao ' + fmt(A.height, 'vi') + ' cm, ' + COLOR_NAMES[A.color].vi, en: 'Plant A: ' + fmt(A.height, 'en') + ' cm tall, ' + COLOR_NAMES[A.color].en }, 'span', 'wk-value'));
-      KL.ui.clear(readB).appendChild(bi({ vi: 'Cây B: cao ' + fmt(B.height, 'vi') + ' cm, ' + COLOR_NAMES[B.color].vi + (B.droop > 0.3 ? ', rũ xuống' : ''), en: 'Plant B: ' + fmt(B.height, 'en') + ' cm tall, ' + COLOR_NAMES[B.color].en + (B.droop > 0.3 ? ', drooping' : '') }, 'span', 'wk-value'));
+      KL.ui.clear(readA).appendChild(bi({ vi: 'Cây A (đủ mọi thứ): cao ' + fmt(A.height, 'vi') + ' cm, ' + COLOR_NAMES[A.color].vi, en: 'Plant A (everything): ' + fmt(A.height, 'en') + ' cm tall, ' + COLOR_NAMES[A.color].en }, 'span', 'wk-value'));
+      var gotB = B.changes.length ? { vi: B.changes.map(function (k) { return SHORT[k].vi; }).join(', '), en: B.changes.map(function (k) { return SHORT[k].en; }).join(', ') } : { vi: 'đủ mọi thứ', en: 'everything' };
+      KL.ui.clear(readB).appendChild(bi({ vi: 'Cây B (' + gotB.vi + '): cao ' + fmt(B.height, 'vi') + ' cm, ' + COLOR_NAMES[B.color].vi + (B.droop > 0.3 ? ', rũ xuống' : ''), en: 'Plant B (' + gotB.en + '): ' + fmt(B.height, 'en') + ' cm tall, ' + COLOR_NAMES[B.color].en + (B.droop > 0.3 ? ', drooping' : '') }, 'span', 'wk-value'));
       var m = model.message(st.cfg, st.day);
       KL.ui.clear(gMsg).appendChild(bi(m));
       gMsg.setAttribute('data-key', B.key);
