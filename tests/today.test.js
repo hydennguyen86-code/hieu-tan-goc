@@ -9,7 +9,7 @@ const NOW = '2027-01-10T09:00:00';
 /* fresh: keep "Con đang ở đâu?" pending; otherwise both fake profiles have skipped it, as the older tests assume. */
 function setup(storage, fresh) {
   const env = load({ lessons: true, exams: true, now: NOW, storage });
-  env.run('js/skill-map.js'); env.run('js/today.js');
+  ['js/skill-map.js', 'js/gen.js', 'js/gen-toan3.js', 'js/today.js'].forEach(env.run);
   const KL = env.KL, p7 = KL.store.profile('p7'), p3 = KL.store.profile('p3');
   if (!fresh) [p7, p3].forEach((p) => { if (!KL.today.placement(p)) KL.today.skipWhere(p, KL.today.courseOf(p)); });
   return Object.assign(env, { T: KL.today, p7, p3 });

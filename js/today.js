@@ -117,6 +117,8 @@
   }
   /** The skill a question belongs to. Mock-exam questions and unmapped ones fall back to their lesson. */
   function skillOf(lessonId, qid) {
+    var gs = KL.gen && KL.gen.isId(qid) && KL.gen.skillOf(qid);
+    if (gs && BY_ID[gs] && BY_ID[gs].lesson === lessonId) return BY_ID[gs];
     var s = BY_Q[lessonId + '|' + qid];
     if (s) return s;
     var tag = TAGS[lessonId] && TAGS[lessonId][qid];
@@ -139,7 +141,24 @@
     (profile.mistakes || []).forEach(function (m) { if (m.lesson === skill.lesson && !m.fast) wrong[m.q] = true; });
     var pool = skill.qs.filter(function (q) { return q !== fromQ && KL.guard.findQuestion(skill.lesson, q) && KL.guard.findQuestion(skill.lesson, q).q; });
     var fresh = pool.filter(function (q) { return !wrong[q]; });
-    return (fresh.length ? fresh : pool)[0] || null;
+    if (fresh.length) return fresh[0];
+    var made = genIds(profile, skill, 1, [fromQ]);   // every lesson question of the skill was missed once: a generated one (js/gen.js)
+    return made[0] || pool[0] || null;
+  }
+  /* ---------- generated questions (js/gen.js): 'gen.<template>.<seed>', fresh seeds per child ---------- */
+  /** Generated ids of a skill this child has already met (evidence or mistake log). */
+  function genSeen(profile, skill) {
+    var seen = {};
+    if (!profile) return seen;
+    ((state(profile).evidence || {})[skill.id] || []).forEach(function (e) { if (e.q && KL.gen.isId(e.q)) seen[e.q] = true; });
+    (profile.mistakes || []).forEach(function (m) { if (m.lesson === skill.lesson && KL.gen.isId(m.q)) seen[m.q] = true; });
+    return seen;
+  }
+  function genIds(profile, skill, n, avoid) {
+    if (!KL.gen || !skill || skill.fallback) return [];
+    var seen = genSeen(profile, skill);
+    (avoid || []).forEach(function (q) { seen[q] = true; });
+    return KL.gen.forSkill(skill.id, n, seen, profile ? profile.id : '');
   }
 
   /* ---------------- evidence per skill (profile.today.evidence) ----------------
@@ -196,12 +215,15 @@
     return out;
   }
 
-  /** Every question that tests a skill: the lesson's own questions, then tagged drill-set questions (Toán 7 sets).
-   *  Mock-exam questions are left out on purpose: they stay fresh for the test. [{ lesson, q, question, src }] */
-  function poolOf(skill) {
+  /** Every question that tests a skill: the lesson's own questions, then generated ones (js/gen.js, fresh seeds for `profile`),
+   *  then tagged drill-set questions (Toán 7 sets). Mock-exam questions are left out on purpose: they stay fresh for the test.
+   *  [{ lesson, q, question, src: 'lesson' | 'gen' | 'drill' }] */
+  function poolOf(skill, profile) {
     if (!skill || skill.fallback) return [];
     var out = [];
     skill.qs.forEach(function (q) { var hit = KL.guard.findQuestion(skill.lesson, q); if (hit && hit.q) out.push({ lesson: skill.lesson, q: q, question: hit.q, src: 'lesson' }); });
+    var nGen = KL.gen ? Math.max(2, KL.gen.templates(skill.id).length) : 0;
+    genIds(profile, skill, nGen).forEach(function (q) { out.push({ lesson: skill.lesson, q: q, question: KL.gen.question(skill.lesson, q), src: 'gen' }); });
     Object.keys(TAGS).forEach(function (set) {
       if (set.indexOf('luyen-') !== 0) return;
       var ex = KL.semesterExams && KL.semesterExams[set];
@@ -216,7 +238,7 @@
     var last = {};
     (evidenceOf(profile)[skill.id] || []).forEach(function (e) { if (e.q) last[e.lesson + '|' + e.q] = e.at; });
     avoid = avoid || [];
-    var pool = poolOf(skill).filter(function (x) { return avoid.indexOf(x.q) < 0; });
+    var pool = poolOf(skill, profile).filter(function (x) { return avoid.indexOf(x.q) < 0; });
     pool.sort(function (a, b) {
       var la = last[a.lesson + '|' + a.q] || '', lb = last[b.lesson + '|' + b.q] || '';
       return la === lb ? 0 : la < lb ? -1 : 1;
@@ -335,8 +357,9 @@
       var s = BY_ID[skillId], st = state(profile);
       if (!s) return null;
       if (st.followups.some(function (f) { return f.skill === s.id && !f.result; })) return null;
-      var pick = chooseQuestions(profile, s, 1, used).filter(function (x) { return x.src === 'lesson'; })[0]
-        || chooseQuestions(profile, s, SESSION + 1).filter(function (x) { return x.src === 'lesson' && used.indexOf(x.q) < 0; })[0];
+      var own = function (x) { return x.src === 'lesson' || x.src === 'gen'; };   // a question the app can open on its own (not a drill-set one)
+      var pick = chooseQuestions(profile, s, 1, used).filter(own)[0]
+        || chooseQuestions(profile, s, SESSION + 1).filter(function (x) { return own(x) && used.indexOf(x.q) < 0; })[0];
       if (!pick) return null;
       var t = at ? new Date(at) : now();
       var f = { skill: s.id, lesson: s.lesson, from: used[0] || pick.q, q: pick.q, fixedAt: t.toISOString(), dueAt: new Date(t.getTime() + days(FOLLOW_DAYS)).toISOString(), result: null, via: 'skill' };
