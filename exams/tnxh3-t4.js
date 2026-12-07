@@ -222,7 +222,9 @@
   /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
   var REVIEW = {
     's3-climate-zones': 'n3-globe n3-equator n3-zones n3-vn-hemi n3-vn-zone n3-pole-cold n3-bear',
-    's3-digestion': 'n3-blood-food'
+    's3-digestion': 'n3-blood-food',
+    's3-harmful': 'n3-smoke-heart n3-passive n3-alcohol n3-stranger',
+    's3-directions': 'n3-sunrise n3-arms n3-compass n3-map n3-sunset'
   };
   Object.keys(REVIEW).forEach(function (lesson) {
     REVIEW[lesson].split(' ').forEach(function (qid) {
