@@ -329,7 +329,7 @@
 
   KL.registerLesson({
     id: 'b7-responses',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Cây không có mắt, không có thần kinh, vậy mà ngọn cây đặt cạnh cửa sổ vẫn cong về phía có ánh sáng. Cây “biết” bằng cách nào?',
       'A plant has no eyes and no nerves, yet a plant by a window bends toward the light. How does it “know”?'),
@@ -590,7 +590,21 @@
             wrongFeedback: q('Phải có cây non trước, rồi mới che hộp để ánh sáng chỉ vào từ một phía. Chờ vài ngày rồi mới mở ra xem.', 'You need seedlings first, then the box so light comes from one side only. Wait a few days before you look.'),
             explain: q('Hộp có lỗ một bên làm ánh sáng chỉ chiếu từ một phía, nhờ đó ta thấy rõ ngọn cong về phía lỗ.', 'The box lets light in from one side only, so you can clearly see the shoots bend toward the hole.') },
 
-          { id: 'p-shade', type: 'mcq', kind: 'what-if',
+          { id: 'p-shade', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Ánh sáng là kích thích', 'Light is the stimulus', { size: 22, weight: 700, fill: '#d97706' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#0369a1', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Ngọn vươn về phía sáng', 'The shoot bends to the light', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Lá đón nắng, quang hợp', 'Leaves catch light, photosynthesise', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(200, 316, 'Hướng sáng giúp cây có thức ăn', 'Phototropism helps the plant make food', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp: nhờ tính hướng sáng, ngọn cây vươn về phía ánh sáng giúp lá quang hợp tạo chất hữu cơ nuôi cây.', 'Bridge diagram to Photosynthesis: phototropism guides the shoot toward sunlight so leaves can photosynthesise and feed the plant.')
+            },
             prompt: q('Một cây non mọc dưới tán cây to. Nếu ngọn cây không biết hướng về phía ánh sáng thì sao?', 'A seedling grows under a big tree. What if its shoot could not turn toward the light?'),
             options: [
               { text: q('Lá nhận ít ánh sáng nên cây yếu dần', 'Its leaves get little light, so it weakens'), correct: true,

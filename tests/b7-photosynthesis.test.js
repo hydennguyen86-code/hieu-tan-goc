@@ -69,7 +69,7 @@ const kp = steps.summary.keyPoints.map(svgOf);
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b7-photosynthesis');
-  assert.equal(lesson.version, 1);
+  assert.equal(lesson.version, 2);
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'callout:myth', 'chain', 'callout:warning', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
@@ -257,7 +257,7 @@ test('iodine: the whole truth table of the starch test (8 combinations)', () => 
 
 /* ================= 2. drawings ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, no Vietnamese in en', () => {
-  assert.equal(figures.length, 28, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 29, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
@@ -536,7 +536,7 @@ test('question kinds are valid and spread', () => {
   practice.concat(apply).forEach((q) => assert.ok(kinds.has(q.kind), q.id + ' kind ' + q.kind));
   same(practice.map((q) => q.id), ['p-sort', 'p-soil-error', 'p-lamp', 'p-saturate', 'p-water-path', 'p-cactus', 'p-stomata-count']);
   same(apply.map((q) => q.id), ['a-fishtank', 'a-shade', 'a-density', 'a-indoor']);
-  assert.ok(apply.every((q) => q.kind === 'real-world'));
+  assert.ok(apply.every((q) => q.kind === (q.id === 'a-fishtank' ? 'connect' : 'real-world')));
   assert.equal(new Set(practice.concat(apply).map((q) => q.kind)).size >= 5, true);
 });
 

@@ -189,7 +189,7 @@
 
   KL.registerLesson({
     id: 'm8-polynomials',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Vì sao 2x + 3x = 5x mà 2x + 3y lại không bằng 5xy? Con sẽ dùng thẻ đại số để gom các thẻ cùng loại, thu gọn và tìm bậc của đa thức.',
       'Why is 2x + 3x = 5x, but 2x + 3y is not 5xy? Use algebra tiles to gather like terms, simplify, and find the degree.'),
@@ -429,8 +429,12 @@
           alt: q('Phòng hình vuông cạnh x mét ghép với hành lang dài x mét, rộng 2 mét. Hình vẽ đúng tỉ lệ khi x = 4.', 'A square room of side x metres joined to a hallway x metres long and 2 metres wide. Drawn to scale for x = 4.'),
           caption: q('Diện tích nền nhà là x² + 2x (m²).', 'The floor area is x² + 2x (m²).') },
         questions: [
-          { id: 'a-area', type: 'numeric', kind: 'real-world',
+          { id: 'a-area', type: 'numeric', kind: 'connect',
             prompt: q('Nền nhà gồm phòng vuông cạnh x mét và hành lang dài x mét, rộng 2 mét, nên diện tích là x² + 2x. Khi x = 4, diện tích là bao nhiêu?', 'The floor is a square room of side x metres and a hallway x metres long and 2 metres wide, so the area is x² + 2x. When x = 4, what is the area?'),
+            figure: {
+              svg: '<svg viewBox="0 0 400 408" role="img" aria-label="Sơ đồ nối diện tích hình ghép với đa thức x² + 2x"><rect x="14" y="14" width="372" height="176" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#1D4ED8" font-weight="700" y="48" font-size="22">Hình học (Lớp 3–7)</text><text class="en" x="200" text-anchor="middle" fill="#1D4ED8" font-weight="700" y="71" font-size="18">Geometry (Grades 3–7)</text></g><rect x="137" y="94" width="72" height="72" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="173" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#1E3A8A">x²</text><rect x="213" y="94" width="36" height="72" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="231" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#92400E">2x</text><path d="M200,196 L200,224 M193,215 L200,224 L207,215" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="230" width="372" height="164" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#047857" font-weight="700" y="264" font-size="22">Đa thức biểu diễn diện tích</text><text class="en" x="200" text-anchor="middle" fill="#047857" font-weight="700" y="287" font-size="18">Polynomial for the total area</text></g><text x="200" y="321" text-anchor="middle" font-size="24" font-weight="700" fill="#065F46">S = x² + 2x</text><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#047857" y="353" font-size="22">Thay x = 4 vào từng hạng tử</text><text class="en" x="200" text-anchor="middle" fill="#047857" y="376" font-size="18">Put x = 4 into each term</text></g></svg>',
+              alt: q('Hai mảnh nền nhà ghép lại thành đa thức x² + 2x; thay x = 4 vào từng hạng tử rồi cộng.', 'The two floor pieces form x² + 2x; put x = 4 into each term and add.')
+            },
             answer: 24, tolerance: 0, unit: q('m²', 'm²'),
             commonErrors: [
               { value: 16, feedback: q('Đó mới là diện tích phòng thôi. Con nhớ cộng thêm hành lang 2 · 4 = 8 m² nữa.', 'That is just the room. Add the hallway: 2 · 4 = 8 m².') },

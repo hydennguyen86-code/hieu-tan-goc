@@ -125,7 +125,7 @@
 
   KL.registerLesson({
     id: 'm3-mul-div',
-    version: 4,
+    version: 5,
     minutes: 18,
     summary: q('Vì sao 13 bạn đi xe 4 chỗ lại cần 4 xe chứ không phải 3? Cùng tìm hiểu nhân, chia và số dư.', 'Why do 13 children in 4-seat cars need 4 cars, not 3? Let\'s explore multiplying, dividing and remainders.'),
 
@@ -344,7 +344,8 @@
           alt: q('Bốn chiếc xe, mỗi xe 4 chỗ. Ba xe đầy, xe thứ tư chỉ có 1 bạn.', 'Four cars with 4 seats each. Three are full and the fourth has only 1 child.'),
           caption: q('13 bạn cần 4 xe.', '13 children need 4 cars.') },
         questions: [
-          { id: 'a-bus', type: 'mcq', kind: 'real-world',
+          { id: 'a-bus', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối phép chia có dư với số xe cần dùng\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Phép chia có dư</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Division with remainder</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">18 : 5 = 3 (dư 3)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">18 : 5 = 3 (remainder 3)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">3 xe đầy, còn 3 bạn lẻ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">3 full cars, 3 kids left</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Bài toán thực tế</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Real-world answer</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">3 + 1 = 4 xe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Thêm 1 xe cho 3 bạn lẻ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Add 1 car for the extra 3</text></g></svg>", alt: {"vi":"18 chia 5 được 3 dư 3 nên cần thêm 1 xe nữa để chở nốt 3 bạn còn lại.","en":"18 divided by 5 is 3 remainder 3, so one extra car is needed for the remaining 3 children."} },
             prompt: q('Có 18 bạn đi xe 5 chỗ. Cần ít nhất mấy xe?', '18 children ride in 5-seat cars. How many cars at least?'),
             options: [
               { text: q('4 xe', '4 cars'), correct: true, feedback: q('18 : 5 = 3 dư 3. 3 xe chở 15 bạn. 3 bạn còn lại cần thêm một xe. Vậy cần 4 xe.', '18 ÷ 5 = 3 remainder 3. 3 cars carry 15. The other 3 children need one more car: 4 cars.') },

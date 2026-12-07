@@ -53,7 +53,7 @@
   );
 
   KL.registerLesson({
-    id: 'm7-prisms', version: 4, minutes: 36,
+    id: 'm7-prisms', version: 5, minutes: 36,
     summary: q('Bọc giấy quanh hộp và xếp kín lòng hộp cần hai phép tính khác nhau. Con thử trải mặt bên và xếp các lớp để biết vì sao.', 'Wrapping a box and filling it use different calculations. Unfold the sides and stack layers to see why.'),
     terms: [
       q('hình hộp chữ nhật', 'rectangular prism'), q('hình lập phương', 'cube'), q('hình lăng trụ đứng tam giác', 'right triangular prism'),
@@ -120,6 +120,8 @@
           tile(figLayers, 'Bốn lớp bằng nhau chồng lên nhau.', 'Four equal layers sit on top of each other.', 'Thể tích = diện tích đáy × chiều cao.', 'Volume = base area × height.'),
           tile(figCube, 'Hình lập phương cạnh 3 cm.', 'Cube with 3 cm edges.', 'Lập phương cạnh a có thể tích a³.', 'A cube with edge a has volume a³.')
         ]
+      ,
+        links: [{"lesson":"m3-perimeter-area","note":{"vi":"Chu vi và diện tích hình chữ nhật ở lớp 3 là nền tảng để tính diện tích xung quanh và thể tích hình hộp, lăng trụ.","en":"Rectangle perimeter and area from grade 3 are the base for prism lateral area and volume."}},{"lesson":"m3-symmetry","note":{"vi":"Ở lớp 3 con đã nhận diện khối hộp chữ nhật và khối lập phương; bài này mở ra hình khai triển và công thức tính.","en":"In grade 3 you named cuboids and cubes; here you unfold their nets and compute area and volume."}}]
       },
       practice: { questions: [
         ask('p-cube', 'find-error', 'Nam bảo hình lập phương không thuộc nhóm hình hộp chữ nhật. Nam nhầm ở đâu?', 'Nam says a cube is not a rectangular prism. What mistake did he make?', [
@@ -167,11 +169,11 @@
       apply: {
         intro: q('Muốn mua giấy bọc, con chọn đúng các mặt cần bọc. Muốn biết hộp chứa được bao nhiêu, con tính phần không gian trong lòng hộp.', 'To buy wrapping paper, decide which faces need covering. To find how much a box holds, calculate the space inside.'),
         questions: [
-          ask('a-cover', 'real-world', 'Con dán giấy kín sáu mặt một hộp quà. Cần cộng gì vào diện tích xung quanh?', 'You cover all six faces of a gift box. What should you add to the lateral area?', [
+          Object.assign(ask('a-cover', 'real-world', 'Con dán giấy kín sáu mặt một hộp quà. Cần cộng gì vào diện tích xung quanh?', 'You cover all six faces of a gift box. What should you add to the lateral area?', [
             option('Diện tích hai mặt đáy.', 'The area of both bases.', 'Dải mặt bên còn thiếu đúng hai đáy.', 'Only the two bases are missing from the side strip.', true),
             option('Diện tích một mặt đáy.', 'The area of one base.', 'Bọc kín thì cả hai đáy đều cần giấy.', 'Covering the whole box requires paper for both bases.'),
             option('Thể tích của chiếc hộp.', 'The volume of the box.', 'Thể tích và diện tích có đơn vị khác nhau nên không cộng được.', 'Volume and area have different units and cannot be added.')
-          ], 'Diện tích toàn phần bằng diện tích xung quanh cộng hai lần diện tích một đáy.', 'The total surface area is the lateral area plus twice the area of one base.', pic(figBox, 'Hộp chữ nhật có một đáy tô vàng ở trên.', 'Rectangular box with its top base coloured yellow.')),
+          ], 'Diện tích toàn phần bằng diện tích xung quanh cộng hai lần diện tích một đáy.', 'The total surface area is the lateral area plus twice the area of one base.', pic(figBox, 'Hộp chữ nhật có một đáy tô vàng ở trên.', 'Rectangular box with its top base coloured yellow.')), { kind: 'connect' }),
           ask('a-lateral-prism', 'real-world', 'Khối gỗ trong hình là lăng trụ đứng, đáy là tam giác vuông cạnh 3 cm, 4 cm, 5 cm, cao 4 cm. Con sơn ba mặt bên. Diện tích cần sơn là bao nhiêu?', 'The wooden block is a right prism with a 3-4-5 cm right-triangle base, 4 cm tall. You paint the three side faces. How much area is painted?', [
             option('48 cm²', '48 cm²', 'Chu vi đáy 3 + 4 + 5 = 12 cm, nhân chiều cao 4 cm.', 'Base perimeter 3 + 4 + 5 = 12 cm, times the 4 cm height.', true),
             option('28 cm²', '28 cm²', 'Con quên cạnh 5 cm của đáy. Chu vi đáy là 3 + 4 + 5 = 12 cm.', 'You left out the 5 cm side. The base perimeter is 3 + 4 + 5 = 12 cm.'),

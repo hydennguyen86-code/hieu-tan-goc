@@ -24,10 +24,10 @@
 
   var FOLLOW_DAYS = 3, MANY_DUE = 5, MIN_PER_Q = 1.5, MIN_PER_CARD = 0.5;
   var COURSE = 'toan7';   // the first pilot; COURSES lists every course the card works for
-  var COURSES = { 3: 'toan3', 7: 'toan7' };
-  var SCIENCE = { hoahoc7: 'chemistry', vatly7: 'physics', sinhhoc7: 'biology', sinhhoc8: 'biology' };
-  var SCIENCE_GRADE = { hoahoc7: 7, vatly7: 7, sinhhoc7: 7, sinhhoc8: 8 };
-  var LABEL = { hoahoc7: { vi: 'Hóa học 7', en: 'Grade 7 chemistry' }, vatly7: { vi: 'Vật lý 7', en: 'Grade 7 physics' }, sinhhoc7: { vi: 'Sinh học 7', en: 'Grade 7 biology' }, sinhhoc8: { vi: 'Sinh học 8', en: 'Grade 8 biology' }, toan3: { vi: 'Toán 3', en: 'Toán 3' }, toan7: { vi: 'Toán 7', en: 'Toán 7' } };
+  var COURSES = { 1: 'toan1', 3: 'toan3', 4: 'toan4', 5: 'toan5', 6: 'toan6', 7: 'toan7', 8: 'toan8', 9: 'toan9' };
+  var SCIENCE = { tnxh1: 'science', tnxh3: 'science', khoahoc4: 'natsci', khoahoc5: 'natsci', hoahoc6: 'chemistry', vatly6: 'physics', hoahoc7: 'chemistry', vatly7: 'physics', hoahoc8: 'chemistry', vatly8: 'physics', hoahoc9: 'chemistry', vatly9: 'physics', sinhhoc6: 'biology', sinhhoc7: 'biology', sinhhoc8: 'biology', sinhhoc9: 'biology' };
+  var SCIENCE_GRADE = { tnxh1: 1, tnxh3: 3, khoahoc4: 4, khoahoc5: 5, hoahoc6: 6, vatly6: 6, hoahoc7: 7, vatly7: 7, hoahoc8: 8, vatly8: 8, hoahoc9: 9, vatly9: 9, sinhhoc6: 6, sinhhoc7: 7, sinhhoc8: 8, sinhhoc9: 9 };
+  var LABEL = { tnxh1: { vi: 'Tự nhiên và Xã hội 1', en: 'Grade 1 science' }, tnxh3: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 science' }, khoahoc4: { vi: 'Khoa học 4', en: 'Grade 4 science' }, khoahoc5: { vi: 'Khoa học 5', en: 'Grade 5 science' }, hoahoc6: { vi: 'Hóa học 6', en: 'Grade 6 chemistry' }, vatly6: { vi: 'Vật lý 6', en: 'Grade 6 physics' }, hoahoc7: { vi: 'Hóa học 7', en: 'Grade 7 chemistry' }, vatly7: { vi: 'Vật lý 7', en: 'Grade 7 physics' }, hoahoc8: { vi: 'Hóa học 8', en: 'Grade 8 chemistry' }, vatly8: { vi: 'Vật lý 8', en: 'Grade 8 physics' }, hoahoc9: { vi: 'Hóa học 9', en: 'Grade 9 chemistry' }, vatly9: { vi: 'Vật lý 9', en: 'Grade 9 physics' }, sinhhoc6: { vi: 'Sinh học 6', en: 'Grade 6 biology' }, sinhhoc7: { vi: 'Sinh học 7', en: 'Grade 7 biology' }, sinhhoc8: { vi: 'Sinh học 8', en: 'Grade 8 biology' }, sinhhoc9: { vi: 'Sinh học 9', en: 'Grade 9 biology' }, toan1: { vi: 'Toán 1', en: 'Toán 1' }, toan3: { vi: 'Toán 3', en: 'Toán 3' }, toan4: { vi: 'Toán 4', en: 'Toán 4' }, toan5: { vi: 'Toán 5', en: 'Toán 5' }, toan6: { vi: 'Toán 6', en: 'Toán 6' }, toan7: { vi: 'Toán 7', en: 'Toán 7' }, toan8: { vi: 'Toán 8', en: 'Toán 8' }, toan9: { vi: 'Toán 9', en: 'Toán 9' } };
   var SESSION = 3, MIX = 4, EVIDENCE_CAP = 20, WHERE_PER_CLUSTER = 2;
 
   /* Skills of Toán 7 that really exist in the lessons: each lists the question ids (checks, practice, apply) that test it.
@@ -92,7 +92,7 @@
     S('alt-circum', 'm7-triangle-perpendicular-altitudes', 'điểm cách đều ba đỉnh (giao ba đường trung trực)', 'the point equally far from the three vertices (where the perpendicular bisectors meet)', 'q-obis q-well q-connect'),
   ];
   SKILLS.forEach(function (s) { s.course = 'toan7'; });
-  ['toan3', 'hoahoc7', 'vatly7', 'sinhhoc7', 'sinhhoc8'].forEach(function (course) {
+  ['toan1', 'tnxh1', 'toan3', 'tnxh3', 'toan4', 'toan5', 'toan6', 'toan8', 'toan9', 'khoahoc4', 'khoahoc5', 'hoahoc6', 'vatly6', 'hoahoc7', 'vatly7', 'hoahoc8', 'vatly8', 'hoahoc9', 'vatly9', 'sinhhoc6', 'sinhhoc7', 'sinhhoc8', 'sinhhoc9'].forEach(function (course) {
     ((KL.skillMap && KL.skillMap[course]) || []).forEach(function (s) { s.course = course; SKILLS.push(s); });
   });
   var BY_Q = {}, BY_ID = {};
@@ -263,7 +263,7 @@
 
   function practiceCount(skill) {
     var total = poolOf(skill).length;
-    return SCIENCE[skill.course] ? Math.min(SESSION, Math.max(1, total - 1)) : Math.min(SESSION, total);
+    return (SCIENCE[skill.course] || skill.course !== 'toan3' && skill.course !== 'toan7') ? Math.min(SESSION, Math.max(1, total - 1)) : Math.min(SESSION, total);
   }
 
   /* ---------------- "Con đang ở đâu?" (start check) ---------------- */

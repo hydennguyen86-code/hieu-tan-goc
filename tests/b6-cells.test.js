@@ -149,7 +149,7 @@ const cards = steps.review.cards;
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 1);
+  assert.equal(lesson.version, 2);
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'callout:warning', 'chain', 'check', 'callout:myth', 'chain', 'check', 'callout:myth', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
@@ -245,7 +245,7 @@ test('decimals: comma in Vietnamese, point in English, and the same numbers in b
 });
 
 test('every figure has an alt text in both languages, and every label inside a drawing has a vi and an en line', () => {
-  assert.equal(figures.length, 23);
+  assert.equal(figures.length, 24);
   figures.forEach(({ where, fig }) => {
     if (fig.alt) bi(fig.alt, where + ' alt');
   });
@@ -840,7 +840,7 @@ test('p-cells-in-mm: 1 mm = 1 000 µm, so 1 000 / 50 = 20 leaf cells in a row; t
 
 test('question kinds are a mix of the lesson-design kinds (explain, find-error, what-if, predict, compute, real-world)', () => {
   same(practice.map((q) => q.kind), ['explain', 'find-error', 'what-if', 'predict', 'explain', 'compute']);
-  apply.forEach((q) => assert.equal(q.kind, 'real-world'));
+  apply.forEach((q) => assert.equal(q.kind, q.id === 'a-green' ? 'connect' : 'real-world'));
 });
 
 test('the numbers in the text agree with the model: bacteria 1-10 µm, cells 10-100 µm, egg 1 mm, eye 0,1 mm', () => {

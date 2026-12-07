@@ -175,7 +175,7 @@
 
   KL.registerLesson({
     id: 's3-animal-parts',
-    version: 3,
+    version: 4,
     minutes: 22,
     summary: q('Rắn không có lông, không có chân. Vậy mình rắn có gì che phủ? Con vật đi lại bằng gì?', 'A snake has no fur and no legs. So what covers its body? How do animals get around?'),
 
@@ -413,6 +413,7 @@
             explain: q('Da trần không có gì che. Ếch cần chỗ ẩm để da khỏi khô.', 'Bare skin has nothing over it. A frog needs damp places so its skin does not dry out.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Cây đứng yên</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Plants stay put</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Lá làm thức ăn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Leaves make food</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Vật đi tìm ăn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Animals move</text></g></svg>", alt: { vi: 'Sơ đồ so sánh cây tự tạo thức ăn với động vật di chuyển tìm thức ăn.', en: 'Diagram comparing plants making food with animals moving to find food.' } },
             prompt: q('Ở bài trước, cây đứng yên một chỗ. Con vật thì đi lại. Con vật đi lại để làm gì?', 'In the plant lesson, plants stay in one place. Animals move around. Why do animals move?'),
             options: [
               { text: q('Để đón nắng, tự làm thức ăn', 'To catch sunlight and make food'), feedback: q('Đó là việc của lá cây. Con vật không tự làm thức ăn nhờ nắng.', 'That is what leaves do. Animals cannot make food from sunlight.') },

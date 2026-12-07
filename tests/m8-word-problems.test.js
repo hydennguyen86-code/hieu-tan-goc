@@ -433,7 +433,7 @@ test('review cards are unique, short and prefixed with the lesson id', () => {
 });
 
 test('the lesson metadata matches the wave contract', () => {
-  assert.equal(L.version, 2);   // v2: gates rewritten to test the error, not repeat the feedback
+  assert.equal(L.version, 3);   // v2: gates rewritten to test the error, not repeat the feedback
   assert.ok(S.practice.questions.length >= 4 && S.practice.questions.length <= 8);
   assert.ok(S.apply.questions.length >= 2 && S.apply.questions.length <= 5);
   assert.ok(S.why.blocks.length >= 3 && S.why.blocks.length <= 14);

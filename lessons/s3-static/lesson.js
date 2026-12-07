@@ -103,7 +103,7 @@
       'A yellow bolt from the cloud to the ground, with three sound rings ringing out on the right of the cloud.'));
 
   KL.registerLesson({
-    id: 's3-static', version: 4, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-static', version: 5, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Cọ xát làm thước nhựa nhiễm điện nên hút mẩu giấy, tóc dựng và xoè ra; tia chớp và tiếng sấm là nhiễm điện rất lớn trong mây.',
       'Rubbing leaves a plastic ruler charged, so it lifts paper and hair stands and fans out; lightning and thunder are a huge charge in the cloud.'),
     terms: [
@@ -194,6 +194,7 @@
           choice(q('18 km', '18 km'), q('18 là 6 nhân 3, ở đây phải chia.', '18 comes from multiplying; here you divide.'))
         ], q('Tiếng sấm đi chậm hơn ánh sáng rất nhiều.', 'Thunder travels far slower than light.')),
         { id: 'p-storm', type: 'multi', kind: 'connect',
+          figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Thấy tia chớp</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">See lightning</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Tránh cây, nước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Avoid trees/water</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Vào nhà ngay</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Go indoors</text></g></svg>", alt: { vi: 'Sơ đồ an toàn khi có dông sét từ bài Không khí quanh ta.', en: 'Diagram of lightning safety linked to the Air around us lesson.' } },
           prompt: q('Bài Không khí quanh ta nói về mây và gió. Việc nào nên làm khi thấy tia chớp?', 'The Air around us lesson is about clouds and wind. What should you do when you see a flash?'),
           options: [
             choice(q('Đi vào trong nhà ngay', 'Go indoors straight away'), q('Trong nhà an toàn hơn ngoài trời có sét.', 'Indoors is safer than out in a storm.'), true),

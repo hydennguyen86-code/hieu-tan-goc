@@ -47,6 +47,15 @@
   var picCards4 = card(M.cardsSvg([2, 5, 8, 9], { y: 50 }), 200);
   var picThreeOne = card(M.boxSvg(THREE_ONE), 220);
   var picFourRed = card(M.boxSvg(make({ red: 4 })), 220);
+  /* connect picture for a-self: earlier lesson (count in the box) -> chance. The box keeps its 4 red balls. */
+  var picSelfConnect = card('<rect x="14" y="14" width="372" height="270" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>' +
+    T(200, 46, 'Bài trước: Đếm trong hộp', 'Earlier: Count in the box', { size: 22, weight: 700, fill: '#1D4ED8' }) +
+    M.boxSvg(make({ red: 4 }), { top: 86 }) +
+    T(200, 244, 'Đỏ: 4 · Xanh: 0', 'Red: 4 · Blue: 0', { size: 24, weight: 800, fill: INK }) +
+    KL.svg.arrow(200, 290, 200, 318, MUTED, 4) +
+    '<rect x="14" y="324" width="372" height="128" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>' +
+    T(200, 358, 'Khả năng xảy ra', 'Chance', { size: 22, weight: 700, fill: '#047857' }) +
+    T(200, 414, 'Không có xanh → không thể', 'No blue → impossible', { size: 22, weight: 700, fill: '#065F46' }), 466);
   var picMixed = card(M.boxSvg(MIXED), 220);
   var picAllRed = card(M.boxSvg(ALL_RED), 220);
   var figFair = card(M.boxSvg(FAIR, { cx: 145 }) + '<circle class="key" cx="300" cy="82" r="16" fill="' + M.COLORS.red.fill + '" stroke="' + M.COLORS.red.ink + '" stroke-width="2.5"/>' +
@@ -75,7 +84,7 @@
 
   KL.registerLesson({
     id: 'm3-chance',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: q('Hộp có 4 bi đỏ, 1 bi xanh. Nhắm mắt lấy 1 viên thì có chắc chắn ra bi đỏ không? Cùng tìm hiểu chắc chắn, có thể, không thể.', 'A box has 4 red marbles and 1 blue. Eyes shut, take 1: is red certain? Learn certain, possible and impossible.'),
 
@@ -390,8 +399,8 @@
               opt('Bỏ 1 bóng xanh ra', 'Take out 1 blue ball', 'Còn 1 bóng xanh thì vẫn có thể bốc trúng nó.', 'With 1 blue left someone may still pick it.')
             ],
             explain: q('Muốn chắc chắn thì hộp chỉ được có bóng đỏ.', 'For certain, the box may hold only red balls.') },
-          { id: 'a-self', type: 'numeric', kind: 'real-world',
-            figure: { svg: picFourRed, alt: q('Một hộp khác, chỉ có 4 bóng đỏ.', 'Another box, with only 4 red balls.') },
+          { id: 'a-self', type: 'numeric', kind: 'connect',
+            figure: { svg: picSelfConnect, alt: q('Sơ đồ nối bài trước (đếm trong hộp) với khả năng xảy ra. Hộp khác này chỉ có 4 bóng đỏ, chưa có bóng xanh nào.', 'Diagram linking the earlier lesson (count in the box) to chance. This other box has only 4 red balls and no blue balls yet.') },
             prompt: q('Con tự xếp một hộp khác. Hộp này chỉ có 4 bóng đỏ như hình. Thêm ít nhất mấy bóng xanh để bốc được bóng xanh là có thể?', 'Your turn with another box. It has only 4 red balls, as in the picture. At least how many blue balls must you add so that getting blue is possible?'),
             answer: 1, tolerance: 0, unit: q('bóng', 'balls'),
             commonErrors: [

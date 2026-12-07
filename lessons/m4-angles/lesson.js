@@ -147,7 +147,7 @@
 
   KL.registerLesson({
     id: 'm4-angles',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Cái quạt to và cái quạt nhỏ mở rộng như nhau, góc nào lớn hơn? Con sẽ biết đo góc bằng độ và gọi tên bốn loại góc.', 'A big fan and a small fan open the same amount. Which angle is bigger? Learn to measure angles in degrees and name four kinds.'),
 
@@ -282,6 +282,8 @@
           { svg: picClock6, alt: q('Lúc 6 giờ, hai kim tạo góc bẹt 180°.', 'At 6 o\'clock the hands make a 180° straight angle.'), text: q('Góc bẹt bằng 180°, vẫn là góc.', 'A straight angle is 180°, still an angle.') },
           { svg: picBoth, alt: q('Góc nhọn 40° bé hơn 90°, góc tù 130° lớn hơn 90°.', 'An acute 40° angle is less than 90°, an obtuse 130° angle is more.'), text: q('Nhọn < 90° < tù < 180°.', 'Acute < 90° < obtuse < 180°.') }
         ]
+      ,
+        links: [{"lesson":"m3-clock","note":{"vi":"Hai kim đồng hồ tại các mốc giờ giúp con nhận ra ngay góc nhọn, góc vuông, góc tù và góc bẹt.","en":"Clock hands at different hours give clear examples of acute, right, obtuse and straight angles."}},{"lesson":"m7-angles","note":{"vi":"Đo góc bằng thước đo độ ở lớp 4 là bước chuẩn bị để lớp 7 suy luận các cặp góc đối đỉnh, kề bù.","en":"Measuring angles in grade 4 prepares for reasoning about vertical and adjacent angles in grade 7."}}]
       },
 
       practice: {
@@ -369,7 +371,8 @@
       apply: {
         intro: q('Góc có ở quanh nhà con, như cuốn sách, máy tính xách tay hay góc trang vở. Con thử gọi tên các góc nhé.', 'Angles are all over your home: a book, a laptop, the corner of a page. Try naming them.'),
         questions: [
-          { id: 'a-book', type: 'mcq', kind: 'real-world',
+          { id: 'a-book', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối góc vuông 90 độ với góc bẹt 180 độ khi mở phẳng cuốn sách\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Hai góc vuông ghép cạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Two right angles joined</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">90° + 90° = 180°</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Hai nửa bìa thẳng hàng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Both covers form a straight line</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Góc bẹt (180°)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Straight angle (180°)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">Bằng hai góc vuông</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">Equal to two right angles</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Mở phẳng hoàn toàn trên bàn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Opens completely flat on desk</text></g></svg>", alt: {"vi":"Khi mở phẳng cuốn sách, hai nửa bìa tạo thành đường thẳng — đó là góc bẹt bằng 180° (hai góc vuông).","en":"Opening a book flat forms a straight line, which is a straight angle of 180° (two right angles)."} },
             prompt: q('Con mở cuốn sách ra cho nằm phẳng trên bàn. Hai nửa bìa tạo thành góc gì?', 'You open a book so it lies flat on the table. What angle do the two covers make?'),
             figure: { svg: picBook, alt: q('Cuốn sách mở phẳng, hai nửa bìa nằm trên một đường thẳng.', 'A book open flat: the two covers lie on one straight line.') },
             options: [

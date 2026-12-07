@@ -599,7 +599,7 @@ test('the lesson shape matches the textbook scope and the manifest', () => {
   const node = KL.nodes[ID];
   assert.equal(node.title.vi, lesson.title ? lesson.title.vi : node.title.vi, 'title comes from the manifest');
   assert.ok(KL.validate.lesson(lesson).length === 0, 'validate is clean');
-  assert.equal(lesson.version, 2, 'dot10 rewrote this lesson, so the version moved up');
+  assert.equal(lesson.version, 3, 'dot10 rewrote this lesson, so the version moved up; 06/12: sơ đồ nối kiến thức (version 3)');
   assert.ok(steps.why.blocks.length >= 3 && steps.why.blocks.length <= 14, 'why blocks ' + steps.why.blocks.length);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12);
   lesson.terms.forEach((t, i) => { nonEmpty(t, 'term ' + i); nonEmpty(t.note, 'term ' + i + ' note'); });

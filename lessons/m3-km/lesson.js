@@ -158,7 +158,7 @@
 
   KL.registerLesson({
     id: 'm3-km',
-    version: 2,
+    version: 3,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('1 km dài 1 000 m, 1 m dài 1 000 mm. Con học chọn đơn vị, đổi đơn vị và ước lượng quãng đường đi.', 'A kilometre is 1 000 metres, a metre is 1 000 millimetres. Choose units, convert them and estimate journeys.'),
@@ -326,13 +326,13 @@
             ],
             explain: q('Nhìn đồ vật trước, rồi chọn đơn vị cho ra số dễ đọc.', 'Look at the object first, then pick the unit that gives a friendly number.') }),
 
-          question('p-connect', 'mcq', 'connect', q('Mỗi km đi bộ hết 15 phút. Theo bài đồng hồ, 2 km đi bộ hết bao lâu?', 'Each km takes 15 minutes on foot. From the clock lesson, how long for 2 km?'), {
+          Object.assign(question('p-connect', 'mcq', 'connect', q('Mỗi km đi bộ hết 15 phút. Theo bài đồng hồ, 2 km đi bộ hết bao lâu?', 'Each km takes 15 minutes on foot. From the clock lesson, how long for 2 km?'), {
             options: [
               choice(q('30 phút', '30 minutes'), q('Đúng: 15 + 15 = 30.', 'Right: 15 + 15 = 30.'), true),
               choice(q('15 phút', '15 minutes'), q('15 phút mới đi được 1 km.', '15 minutes only covers 1 km.')),
               choice(q('2 giờ', '2 hours'), q('2 giờ là 120 phút, đủ đi 8 km.', 'Two hours is 120 minutes, enough for 8 km.'))
             ],
-            explain: q('Quãng đường gấp đôi thì thời gian cũng gấp đôi.', 'Double the distance and the time doubles too.') })
+            explain: q('Quãng đường gấp đôi thì thời gian cũng gấp đôi.', 'Double the distance and the time doubles too.') }), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối quãng đường km với tính thời gian trên đồng hồ\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài này: Độ dài (km)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Here: Distance (km)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">1 km → 15 phút</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">1 km → 15 minutes</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Đi 2 km gấp đôi 1 km</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">2 km is double 1 km</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Bài Đồng hồ (phút)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Clock lesson (minutes)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">15 × 2 = 30 phút</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">15 × 2 = 30 minutes</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">30 phút bằng nửa giờ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">30 minutes is half an hour</text></g></svg>", alt: {"vi":"Mỗi km đi hết 15 phút nên đi 2 km hết 15 × 2 = 30 phút (nửa giờ).","en":"At 15 minutes per km, walking 2 km takes 15 × 2 = 30 minutes (half an hour)."} } })
         ]
       },
 

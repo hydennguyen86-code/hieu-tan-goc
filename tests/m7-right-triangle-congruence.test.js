@@ -69,7 +69,7 @@ const figOf = (where) => (figures.find((f) => f.where === where) || {}).svg;
 
 test('lesson registers, validates against the schema, and owns its widget', () => {
   assert.ok(lesson, 'lesson must register once its manifest row exists');
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.ok(Object.keys(KL.widgets).some((k) => k === ID + '/bench'));
 });

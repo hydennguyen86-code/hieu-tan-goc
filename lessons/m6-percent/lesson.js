@@ -266,7 +266,7 @@
 
   KL.registerLesson({
     id: 'm6-percent',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Áo giảm 20% rồi tăng lại 20%, giá có về như cũ không? Tỉ số phần trăm sẽ trả lời.', 'A shirt goes 20% down, then 20% up. Is it back to the old price? Percentages give the answer.'),
 
@@ -501,7 +501,8 @@
           alt: q('Đôi giày có mác giá 250 000 đồng, nhãn đỏ ghi giảm 20%.', 'A shoe with a price tag of 250 000 dong and a red label saying 20% off.'),
           caption: q('Giá niêm yết 250 000 đồng, giảm 20%.', 'List price 250 000 dong, 20% off.') },
         questions: [
-          { id: 'a-shoes', type: 'mcq', kind: 'real-world',
+          { id: 'a-shoes', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối số thập phân lớp 5 với tính giá sau khi giảm 20% ở lớp 6\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 5: Tỉ số phần trăm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 5: Percentages</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Giảm 20% = 0,20 × giá</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">20% off = 0.20 × price</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Còn phải trả 80% giá gốc</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Pay 80% of original price</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Tính giá phải trả</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Discounted price</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">250 000 × 80% = 200 000 đ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">250 000 × 80% = 200 000 dong</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Lấy giá gốc trừ phần giảm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Original minus 20% discount</text></g></svg>", alt: {"vi":"Giảm 20% nghĩa là chỉ phải trả 80% giá niêm yết: 250 000 × 0,8 = 200 000 đồng.","en":"A 20% discount means paying 80% of the list price: 250 000 × 0.8 = 200 000 dong."} },
             prompt: q('Đôi giày giá niêm yết 250 000 đồng, đang giảm 20%. Mẹ phải trả bao nhiêu tiền?', 'The shoes have a list price of 250 000 dong and are 20% off. How much does Mum pay?'),
             options: [
               { text: q('200 000 đồng', '200 000 dong'), correct: true, feedback: q('Đúng. 20% của 250 000 là 50 000, còn 250 000 − 50 000 = 200 000 đồng.', 'Right. 20% of 250 000 is 50 000, so 250 000 − 50 000 = 200 000 dong.') },

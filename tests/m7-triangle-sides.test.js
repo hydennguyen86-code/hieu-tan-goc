@@ -661,7 +661,7 @@ test('question ids are unique and present: 4 check questions, 8 practice, 5 appl
   deq(ids, ['c-bamboo', 'c-def', 'c-perp-short', 'c-perp-far', 'p-which-set', 'p-one-side', 'p-whatif-flat', 'p-count', 'p-angle-order', 'p-opposite', 'p-obtuse', 'p-perp', 'a-route', 'a-frame', 'a-garden', 'a-wire', 'a-roof']);
   assert.equal(S.why.blocks[7].type, 'check'); assert.equal(S.why.blocks[11].type, 'check');
   assert.equal(S.why.blocks[12].type, 'check'); assert.equal(S.why.blocks[13].type, 'check'); assert.equal(S.why.blocks.length, 14);
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
 });
 
 test('hook: only the set 3, 4, 5 forms a triangle, and the options say so', () => {

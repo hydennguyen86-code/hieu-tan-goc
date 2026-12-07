@@ -101,7 +101,7 @@
 
   KL.registerLesson({
     id: 'b7-metabolism',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Vì sao khi chạy nhanh, người con nóng lên, đổ mồ hôi và thở gấp hơn lúc ngồi yên?',
       'Why do you warm up, sweat and breathe faster when running than when sitting still?'),
@@ -270,6 +270,20 @@
               'Metabolism supplies the matter for energy conversion, so they are always linked.') },
 
           { id: 'p-connect-photo', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Ánh sáng: quang năng', 'Sunlight: light energy', { size: 22, weight: 700, fill: '#d97706' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Lá xanh quang hợp', 'Green leaves photosynthesise', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Chất hữu cơ: hoá năng', 'Organic matter: chemical energy', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(200, 316, 'Quang năng thành hoá năng', 'Light energy becomes chemical energy', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp: ánh sáng (quang năng) qua lá xanh quang hợp chuyển thành hoá năng trong chất hữu cơ.', 'Bridge diagram to Photosynthesis: sunlight (light energy) becomes chemical energy in organic matter inside green leaves.')
+            },
             prompt: q('Trong quang hợp ở lá cây, dạng năng lượng nào được chuyển thành hoá năng?',
               'In plant photosynthesis, which form of energy is turned into chemical energy?'),
             options: [

@@ -278,6 +278,22 @@
             },
             "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><text x=\"200\" y=\"90\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">3² + 4² = 5²</text><text x=\"200\" y=\"148\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">9 + 16 = 25</text></svg>"
           }
+        ],
+        "links": [
+          {
+            "lesson": "m3-perimeter-area",
+            "note": {
+              "vi": "Định lí Pythagore nối trực tiếp với diện tích hình vuông: hai ô vuông trên hai cạnh góc vuông ghép vừa bằng ô vuông trên cạnh huyền.",
+              "en": "Pythagoras’ theorem links straight back to square area: the two squares on the legs match the square on the hypotenuse."
+            }
+          },
+          {
+            "lesson": "m7-angles",
+            "note": {
+              "vi": "Nhờ khái niệm góc vuông 90° đã học ở lớp 7, con nhận ra cạnh huyền là cạnh đối diện góc vuông.",
+              "en": "Using the 90° right angle from grade 7, you spot the hypotenuse as the side opposite the right angle."
+            }
+          }
         ]
       },
       "practice": {
@@ -423,10 +439,17 @@
           {
             "id": "converse",
             "type": "mcq",
-            "kind": "explain",
+            "kind": "connect",
             "prompt": {
               "vi": "Muốn dùng định lí đảo, con so sánh những gì?",
               "en": "What do you compare when using the converse?"
+            },
+            "figure": {
+              "svg": "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối diện tích hình vuông với góc vuông 90° theo định lí Pythagore đảo\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Diện tích 3 hình vuông</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Areas of 3 squares</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">a² + b²  ?  c²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">c là cạnh dài nhất</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">c is the longest side</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Kết luận về góc (Lớp 7)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Angle check (Grade 7)</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">=  ⇒  90°</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Tam giác vuông tại đỉnh đối c</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Right angle opposite side c</text></g></svg>",
+              "alt": {
+                "vi": "So sánh bình phương cạnh dài nhất với tổng bình phương hai cạnh kia để kiểm tra góc vuông 90°.",
+                "en": "Compare the longest side squared with the sum of the other two squares to test for a 90° angle."
+              }
             },
             "explain": {
               "vi": "Nếu bằng nhau thì góc đối diện cạnh dài nhất là góc vuông.",

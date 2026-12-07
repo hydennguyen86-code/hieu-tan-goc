@@ -344,7 +344,7 @@
 
   KL.registerLesson({
     id: 'm9-linear-systems',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Một phương trình hai ẩn có vô số nghiệm. Thêm phương trình thứ hai thì hai đường thẳng cắt nhau chốt lại đúng một cặp số.', en: 'One equation in two unknowns has infinitely many solutions. Add a second one, and two crossing lines pin down a single pair.' },
 
@@ -600,7 +600,8 @@
         intro: { vi: 'Bài toán có hai số chưa biết và hai thông tin thì thường lập được hệ hai phương trình: vé xem phim, chuồng gà, tiền mua đồ dùng học tập.', en: 'A problem with two unknown numbers and two facts can often be turned into a system: cinema tickets, animals in a pen, school supplies.' },
         figure: { svg: figTickets, alt: { vi: 'Vé người lớn 60 nghìn đồng, vé trẻ em 40 nghìn đồng. Mua 9 vé hết 440 nghìn đồng. Hệ x + y = 9 và 60x + 40y = 440.', en: 'Adult ticket 60 thousand dong, child ticket 40 thousand dong. 9 tickets cost 440 thousand dong. System x + y = 9 and 60x + 40y = 440.' } },
         questions: [
-          { id: 'a-tickets', type: 'numeric', kind: 'real-world',
+          { id: 'a-tickets', type: 'numeric', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối bài toán lời văn lớp 8 với hệ hai phương trình bậc nhất lớp 9\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Hai ẩn: x (lớn), y (bé)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Two unknowns: x, y</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">x + y = 9</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Tổng số vé = 9</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Total tickets = 9</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Hệ phương trình</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Linear system</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">60x + 40y = 440</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Khử một ẩn để tìm x, y</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Eliminate one unknown</text></g></svg>", alt: {"vi":"Hai dữ kiện về số vé và tổng tiền tạo thành hệ hai phương trình bậc nhất hai ẩn.","en":"Two facts about ticket count and total cost form a linear system in two unknowns."} },
             prompt: { vi: 'Nhà con mua 9 vé xem phim hết 440 nghìn đồng. Vé người lớn giá 60 nghìn, vé trẻ em giá 40 nghìn. Có bao nhiêu vé trẻ em?', en: 'Your family buys 9 cinema tickets for 440 thousand dong. An adult ticket costs 60 thousand, a child ticket 40 thousand. How many child tickets are there?' },
             answer: 5, tolerance: 0, unit: { vi: 'vé', en: 'tickets' },
             commonErrors: [

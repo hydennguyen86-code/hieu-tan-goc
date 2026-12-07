@@ -213,7 +213,7 @@
 
   KL.registerLesson({
     id: 'm7-probability',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Gieo 5 lần chưa ra mặt 6, lần sau có “đến lượt” ra 6 không? Con sẽ đo khả năng xảy ra của một biến cố bằng một con số.', 'Five rolls and no six: is a six “due” next? Learn to measure how likely an event is with a number.'),
 
@@ -357,6 +357,8 @@
           { svg: picDie6, alt: q('Sáu mặt xúc xắc, mỗi mặt 1/6.', 'Six faces of a die, each 1/6.'), text: q('k biến cố đồng khả năng, luôn xảy ra một, mỗi cái 1/k.', 'k equally likely events, exactly one happens: each 1/k.') },
           { svg: picNoMemory, alt: q('Xúc xắc không nhớ lần trước.', 'A die has no memory.'), text: q('Xúc xắc không nhớ, lần nào ra mặt 6 cũng là 1/6.', 'A die has no memory: a six is always 1/6.') }
         ]
+      ,
+        links: [{"lesson":"m3-chance","note":{"vi":"Ở lớp 3 con đã phân loại sự kiện chắc chắn, có thể, không thể. Lớp 7 đo độ “có thể” bằng con số xác suất từ 0 đến 1.","en":"In grade 3 you sorted certain, possible and impossible events. Grade 7 measures chance with a number from 0 to 1."}},{"lesson":"m4-fractions","note":{"vi":"Xác suất của biến cố đồng khả năng là một phân số: số kết quả thuận lợi chia cho tổng số kết quả.","en":"Probability for equally likely outcomes is a fraction: favourable outcomes over total outcomes."}}]
       },
 
       practice: {
@@ -443,7 +445,8 @@
           alt: q('Vòng quay 8 phần bằng nhau. Bốn phần 1, 2, 3, 4 màu xanh của An, bốn phần 5, 6, 7, 8 màu cam của Bình.', 'A spinner with 8 equal parts. Parts 1, 2, 3, 4 are blue for An; parts 5, 6, 7, 8 are orange for Binh.'),
           caption: q('An thắng khi ra 1, 2, 3, 4. Bình thắng khi ra 5, 6, 7, 8.', 'An wins on 1, 2, 3, 4. Binh wins on 5, 6, 7, 8.') },
         questions: [
-          { id: 'a-fair', type: 'mcq', kind: 'real-world',
+          { id: 'a-fair', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 474\" role=\"img\" aria-label=\"Sơ đồ nối chia đều phần bằng nhau với tính công bằng của trò chơi\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Khả năng xảy ra</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Chance events</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">So sánh số phần thắng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Compare the winning parts</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Phần rộng hơn → dễ trúng hơn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Larger sector → more likely</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lớp 7: Xác suất</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Gr 7: Probability</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">P(An)  ?  P(Bình)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">P(An)  ?  P(Binh)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Công bằng khi xác suất bằng</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"419\" font-size=\"22\">nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"442\" font-size=\"18\">Fair only when probabilities match</text></g></svg>", alt: {"vi":"Trò chơi chỉ công bằng khi xác suất thắng của An và Bình bằng nhau (các phần thắng có diện tích bằng nhau).","en":"A game is fair only when An and Binh have equal winning probabilities."} },
             prompt: q('Với vòng quay trong hình, trò chơi của An và Bình có công bằng không?', 'With the spinner in the picture, is the game between An and Binh fair?'),
             options: [
               { text: q('Công bằng, mỗi bạn có xác suất 1/2', 'Fair: each has probability 1/2'), correct: true, feedback: q('Phần của An và phần của Bình bằng nhau (mỗi bạn nửa vòng), nên “An thắng” và “Bình thắng” đồng khả năng, luôn xảy ra một. Mỗi bạn 1/2.', 'Each owns half the wheel, so “An wins” and “Binh wins” are equally likely and one always happens. 1/2 each.') },

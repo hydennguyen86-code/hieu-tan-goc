@@ -29,6 +29,14 @@
     lab(200, 150, '= 4 cây / m²', '= 4 plants / m²', GREEN, 20) +
     lab(200, 208, 'Cách tính mật độ cá thể trong quần thể', 'How to calculate population density', INK, 18), 230);
 
+  var picEcosystemLink = pic(
+    box(12, 22, 108, 126, GREEN, '#dcfce7') + lab(66, 62, 'Quần thể', 'Population', GREEN, 18) + lab(66, 104, '1 loài', '1 species', INK, 18) +
+    lab(132, 92, '→', '→', GREEN, 22) +
+    box(144, 22, 114, 126, BLUE, '#e0f2fe') + lab(201, 62, 'Quần xã', 'Community', BLUE, 18) + lab(201, 104, 'nhiều loài', 'many species', INK, 18) +
+    lab(270, 92, '→', '→', TEAL, 22) +
+    box(282, 22, 106, 126, TEAL, '#ccfbf1') + lab(335, 62, 'Hệ ST', 'Ecosystem', TEAL, 18) + lab(335, 104, '+ vô sinh', '+ abiotic', INK, 18) +
+    lab(200, 194, 'Quần xã đa dạng → lưới thức ăn bền vững trong hệ sinh thái', 'Diverse community → stable food web in ecosystem', INK, 18), 218);
+
   var picSpecial = pic(
     box(16, 26, 174, 150, GREEN, '#dcfce7') + lab(103, 66, 'Loài ưu thế', 'Dominant species', GREEN, 18) + lab(103, 108, 'Đông, mạnh', 'Abundant, active', INK, 18) + lab(103, 146, 'VD: lúa ở ruộng', 'e.g. rice in field', MUTED, 18) +
     box(210, 26, 174, 150, AMBER, '#fef3c7') + lab(297, 66, 'Loài đặc trưng', 'Endemic species', AMBER, 18) + lab(297, 108, 'Chỉ có ở nơi đó', 'Unique to 1 place', INK, 18) + lab(297, 146, 'VD: voọc Cát Bà', 'e.g. Cat Ba langur', MUTED, 18) +
@@ -42,7 +50,7 @@
 
   KL.registerLesson({
     id: 'b8-populations-communities',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Phân biệt quần thể (một loài) với quần xã (nhiều loài) qua tình huống; đọc mật độ cá thể, tháp tuổi, độ đa dạng và loài ưu thế.',
       'Distinguish populations (one species) from communities (many species) in real scenarios; read density, age pyramids, diversity and dominant species.'),
@@ -240,8 +248,9 @@
             ],
             explain: q('Voọc Cát Bà là loài đặc trưng của Vườn quốc gia Cát Bà, có giá trị bảo tồn đa dạng sinh học rất cao.', 'The Cat Ba langur is a characteristic species of Cat Ba National Park with high conservation value.') },
 
-          { id: 'b8-pc-a3', type: 'mcq', kind: 'real-world',
-            prompt: q('Tại sao bảo vệ đa dạng sinh học trong quần xã rừng lại cần giữ cả nhiều loài cây, chim và côn trùng thay vì chỉ trồng 1 loài cây?', 'Why does protecting forest biodiversity mean keeping many tree, bird and insect species instead of planting just 1 tree species?'),
+          { id: 'b8-pc-a3', type: 'mcq', kind: 'connect',
+            figure: { svg: picEcosystemLink, alt: q('Sơ đồ nối cấp tổ chức: quần thể (1 loài) hợp thành quần xã (nhiều loài), kết hợp sinh cảnh vô sinh tạo hệ sinh thái có lưới thức ăn bền vững.', 'Bridge diagram: populations (1 species) form a community (many species), which with abiotic habitat forms an ecosystem with a stable food web.') },
+            prompt: q('Nhìn sơ đồ nối quần thể – quần xã – hệ sinh thái. Tại sao giữ nhiều loài cây, chim và côn trùng lại giúp rừng bền vững hơn chỉ trồng 1 loài cây?', 'Look at the population–community–ecosystem diagram. Why does keeping many tree, bird and insect species keep a forest more stable than planting 1 tree species?'),
             options: [
               { text: q('Đa dạng loài cao giúp quần xã ổn định hơn', 'Higher species diversity makes a community more stable'), correct: true, feedback: q('Đúng rồi. Độ đa dạng cao giúp quần xã chống chịu tốt hơn trước sâu bệnh và biến đổi môi trường.', 'Right. High diversity helps a community resist pests and environmental shifts.') },
               { text: q('Rừng chỉ có 1 loài cây thì không thể có ánh sáng mặt trời chiếu xuống', 'A single-species forest cannot receive any sunlight'), feedback: q('Ánh sáng mặt trời là nhân tố vô sinh, không phụ thuộc số loài cây.', 'Sunlight is an abiotic factor independent of tree species count.') },
