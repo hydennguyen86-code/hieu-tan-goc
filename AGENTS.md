@@ -30,7 +30,7 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 | 3 | `why` | Vì sao? | Mở từng mắt xích lập luận, trả lời câu kiểm | 3–14 khối, có ≥ 1 `chain` và ≥ 1 `check` |
 | 4 | `summary` | Sơ đồ | Xem sơ đồ hình: ý giữa và 3–5 ô | 3–6 `keyPoints`; `links` giải thích từng bài tiền đề |
 | 5 | `practice` | Luyện tập | Làm 4–8 câu, mỗi câu một ý | ≥ 1 `find-error`, ≥ 1 `what-if`, ≤ 2 `compute` |
-| 6 | `apply` | Thực tế | Dùng ý vừa học vào tình huống thật | 2–5 câu |
+| 6 | `apply` | Thực tế | Dùng ý vừa học vào tình huống thật | 2–5 câu; câu cuối có thể là câu tự trả lời `type: 'open'` (SPEC §3) |
 | 7 | `review` | Ghi nhớ | Lật thẻ, tự chấm, app hẹn ngày ôn (FSRS) | 5–10 thẻ |
 
 ### 4 cách bổ sung

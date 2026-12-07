@@ -289,7 +289,7 @@
 
   KL.registerLesson({
     id: 'm7-proportional',
-    version: 3,
+    version: 4,
     minutes: 34,
     summary: { vi: 'Vì sao 4 thợ sơn xong tường trong 6 ngày mà 8 thợ lại chỉ mất 3 ngày, chứ không phải 12 ngày.', en: 'Why 4 painters finish a wall in 6 days but 8 painters need only 3 days, not 12.' },
 
@@ -564,7 +564,38 @@
               { text: { vi: 'Có, vì đi xa thì trả nhiều', en: 'Yes, because further costs more' }, feedback: { vi: 'Cùng tăng chưa chắc là tỉ lệ thuận. Đi 2 km không phải trả gấp đôi đi 1 km (40 so với 25).', en: 'Growing together is not enough. 2 km does not cost twice as much as 1 km (40 against 25).' } },
               { text: { vi: 'Có, hệ số tỉ lệ là 15', en: 'Yes, with constant 15' }, feedback: { vi: 'Nếu y = 15x thì đi 1 km chỉ trả 15 nghìn. Thực tế phải trả 25 nghìn vì có 10 nghìn mở cửa.', en: 'If y = 15x, 1 km would cost only 15 thousand. It actually costs 25 because of the 10 thousand start charge.' } }
             ],
-            explain: { vi: 'Tiền taxi là y = 15x + 10, không có dạng y = ax nên không tỉ lệ thuận với số km.', en: 'The fare is y = 15x + 10, not of the form y = ax, so it is not directly proportional to the distance.' } }
+            explain: { vi: 'Tiền taxi là y = 15x + 10, không có dạng y = ax nên không tỉ lệ thuận với số km.', en: 'The fare is y = 15x + 10, not of the form y = ax, so it is not directly proportional to the distance.' } },
+          {
+            id: "a-own",
+            type: "open",
+            kind: "find-error",
+            prompt: {
+              vi: "Lan nói: \"Càng lớn tuổi thì càng cao, vậy chiều cao tỉ lệ thuận với tuổi.\" Lan đúng hay sai? Con giải thích bằng lời và một ví dụ số.",
+              en: "Lan says: \"The older you are, the taller you are, so height is directly proportional to age.\" Is Lan right? Explain in words with a number example."
+            },
+            points: [
+              {
+                vi: "Tỉ lệ thuận cần thương y/x luôn bằng một số a (y = ax)",
+                en: "Direct proportion needs y/x to stay equal to one number a (y = ax)"
+              },
+              {
+                vi: "Ví dụ: 1 tuổi cao khoảng 75 cm, 10 tuổi khoảng 140 cm: tuổi gấp 10, chiều cao chưa gấp 2",
+                en: "Example: about 75 cm at age 1, about 140 cm at age 10: age is 10 times, height not even 2 times"
+              },
+              {
+                vi: "Cùng tăng chưa chắc tỉ lệ thuận, nên Lan sai",
+                en: "Both growing does not mean direct proportion, so Lan is wrong"
+              }
+            ],
+            model: {
+              vi: "Lan sai. Muốn tỉ lệ thuận thì chiều cao chia tuổi phải luôn bằng một số. Bé 1 tuổi cao khoảng 75 cm, lên 10 tuổi cao khoảng 140 cm: tuổi gấp 10 lần mà chiều cao chưa gấp 2 lần. Hai đại lượng cùng tăng chưa chắc tỉ lệ thuận.",
+              en: "Lan is wrong. For direct proportion, height divided by age must always be the same number. A 1-year-old is about 75 cm and a 10-year-old about 140 cm: age is 10 times bigger but height is not even doubled. Two quantities growing together are not always directly proportional."
+            },
+            explain: {
+              vi: "Muốn biết có tỉ lệ thuận không, kiểm thương y/x có luôn bằng nhau không, đừng chỉ nhìn \"cùng tăng\".",
+              en: "To test direct proportion, check whether y/x stays the same; do not just look at \"both grow\"."
+            }
+          }
         ],
         mission: { vi: 'Con lấy 12 viên kẹo (hoặc 12 hạt đậu) và xếp thành hình chữ nhật theo mọi cách có thể: 1 hàng 12 viên, 2 hàng 6 viên, … Con ghi bảng số hàng và số viên mỗi hàng, rồi tính tích ở mỗi cột. Sau đó con hỏi bố mẹ giá một món đồ quen thuộc ở chợ, lập bảng tiền cho 1, 2, 3, 4 món và tính y/x. Bảng nào là tỉ lệ thuận, bảng nào là tỉ lệ nghịch?', en: 'Take 12 sweets (or 12 beans) and arrange them into rectangles in every possible way: 1 row of 12, 2 rows of 6, … Write a table of rows and sweets per row and compute the product in each column. Then ask your parents the price of a familiar item at the market, make a cost table for 1, 2, 3, 4 items and compute y/x. Which table is direct, which is inverse?' }
       },

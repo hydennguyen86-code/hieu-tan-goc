@@ -6,7 +6,7 @@
   'use strict';
   var KL = root.KL = root.KL || {};
 
-  var Q_TYPES = ['mcq', 'multi', 'order', 'numeric', 'classify'];
+  var Q_TYPES = ['mcq', 'multi', 'order', 'numeric', 'classify', 'open'];
   var Q_KINDS = ['explain', 'find-error', 'what-if', 'real-world', 'connect', 'predict', 'compute'];
   var CALLOUTS = ['model', 'tip', 'warning', 'myth', 'real'];
   var BLOCKS = ['text', 'figure', 'callout', 'chain', 'check', 'widget'];
@@ -126,6 +126,9 @@
             bi(c.feedback, path + '.commonErrors[' + i + '].feedback');
           });
         }
+      } else if (q.type === 'open') {   // free answer in the child's own words: 2–3 key points to tick + a model answer
+        if (arr(q.points, path + '.points', 2, 3)) q.points.forEach(function (pt, i) { bi(pt, path + '.points[' + i + ']', 90); });
+        bi(q.model, path + '.model', 280);
       } else if (q.type === 'classify') {
         var ids = {};
         if (arr(q.buckets, path + '.buckets', 2, 4)) q.buckets.forEach(function (b, i) {

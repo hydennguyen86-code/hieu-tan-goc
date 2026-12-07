@@ -160,6 +160,14 @@
     },
 
     /** Optional: short feedback on the child's own 1-2 sentence explanation of why their choice was wrong. Resolves text or rejects. */
+    /** Type 'open' questions: comment on the child's own answer against the author's key points (never a score). */
+    gradeOpen: function (ctx) {
+      var system = 'Bạn là giáo viên kiên nhẫn. Học sinh lớp ' + ctx.grade + ' vừa tự trả lời một câu hỏi bằng lời của mình. ' +
+        'Hãy phản hồi tối đa 3 câu ngắn, nói trực tiếp với học sinh và gọi học sinh là "con": khen đúng một ý con đã nói được (nếu có), rồi chỉ ra một ý chính con còn thiếu hoặc nói chưa đúng. ' +
+        'Viết tiếng Việt tự nhiên như người Việt nói với trẻ, câu ngắn, từ quen thuộc, đúng thuật ngữ SGK Kết nối tri thức. Không chấm điểm. Chỉ dựa vào các ý chính và câu mẫu được cung cấp.';
+      var user = JSON.stringify({ question: ctx.question, keyPoints: ctx.points, modelAnswer: ctx.model, studentAnswer: ai.scrub(String(ctx.text).slice(0, 600)) });
+      return ai.call({ system: system, user: user, maxTokens: 220 });
+    },
     gradeExplanation: function (ctx) {
       var system = 'Bạn là giáo viên kiên nhẫn. Học sinh lớp ' + ctx.grade + ' vừa chọn sai, đã đọc phần phân tích, rồi tự giải thích lại bằng lời vì sao lựa chọn của mình sai. ' +
         'Hãy phản hồi tối đa 2 câu ngắn, nói trực tiếp với học sinh và gọi học sinh là "con": cho con biết con đã nắm được ý chính chưa, thiếu ý nào thì bổ sung một ý. ' +

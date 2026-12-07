@@ -262,7 +262,8 @@
     function persist() { if (track) KL.store.save(); }
     function setLocked(v) { locked = v; root_.setAttribute('data-locked', v ? '1' : '0'); }
     function later(fn, ms) { var id = root.setTimeout(function () { if (root_.isConnected) fn(); }, ms); timers.push(id); return id; }
-    function report() { if (opts.onResult) opts.onResult({ first: first, tries: tries, done: done }); }
+    var openRes = null;   // type 'open': { text, said, got, n } (what the child wrote, how many key points they ticked)
+    function report() { if (opts.onResult) opts.onResult(openRes ? { first: first, tries: tries, done: done, open: openRes } : { first: first, tries: tries, done: done }); }
     function attempt(ok, optIdx) {
       tries++;
       if (first === null) first = ok;
@@ -575,6 +576,63 @@
         if (done) { input.value = String(q.answer).replace('.', ','); input.disabled = true; check.disabled = true; finish([]); }
       },
 
+      /** Free answer in the child's own words (SPEC §3 'open'). Never locks: write (or say it aloud to a parent), then see the
+       *  key points and tick the ones they said, then read the model answer. first = every key point ticked. */
+      open: function () {
+        var pointsDone = KL.ui.openPoints;
+        var ta = h('textarea.text-input.open-input', { rows: 3, maxlength: 600, 'data-role': 'open-input', 'aria-label': I.plain(t('openMine')) });
+        var tip = h('div'), checkHost = h('div.open-check', { 'data-open-check': '1' });
+        var showBtn = button(t('openShow'), { kind: 'primary', act: 'open-show', onClick: function () {
+          if (ta.value.trim().length < 8) { clear(tip).appendChild(h('div.fb.fb-info', { 'data-open-short': '1' }, bi(t('openShort')))); ta.focus(); return; }
+          reveal(false);
+        } });
+        var saidBtn = button(t('openSaid'), { kind: 'ghost', act: 'open-said', onClick: function () { reveal(true); } });
+        var row = h('div.row', null, [showBtn, saidBtn]);
+        body.appendChild(bi(t('openHelp'), 'p', 'muted small'));
+        body.appendChild(ta); body.appendChild(tip); body.appendChild(row); body.appendChild(checkHost);
+        function modelBox() { return h('div.open-model', { 'data-open-model': '1' }, [bi(t('openModel'), 'strong'), bi(q.model, 'div')]); }
+        function mine(text, said) { return said ? bi(t('openWasSaid'), 'div', 'muted small') : h('div.open-mine', null, [bi(t('openMine'), 'span', 'muted small'), h('div', { text: text })]); }
+        function reveal(said) {
+          clear(tip);
+          ta.disabled = true; showBtn.disabled = true; saidBtn.disabled = true; row.hidden = true;
+          var boxes = q.points.map(function (pt, i) {
+            var cb = h('input', { type: 'checkbox', 'data-point': i });
+            return { cb: cb, el: h('label.open-point', null, [cb, bi(pt, 'span')]) };
+          });
+          var aiOut = h('div', { 'aria-live': 'polite' });
+          var aiBtn = (!said && KL.ai && KL.ai.configured() && KL.ai.gradeOpen) ? button(t('openAsk'), { kind: 'small', act: 'open-ai', onClick: function (e) {
+            e.currentTarget.disabled = true;
+            KL.ai.gradeOpen({ grade: opts.ctx && opts.ctx.grade || '', question: q.prompt.vi, points: q.points.map(function (p) { return p.vi; }), model: q.model.vi, text: ta.value })
+              .then(function (txt) { clear(aiOut).appendChild(h('div.fb.fb-info', { 'data-ai-feedback': '1' }, [h('span', { text: txt }), bi(t('aiMade'), 'span', 'chip chip-warn')])); },
+                function (err) { clear(aiOut).appendChild(h('div.muted.small', { 'data-ai-feedback': 'err' }, bi(err.bi || t('openAiFail')))); });
+          } }) : null;
+          clear(checkHost).appendChild(h('div', null, [bi(t(said ? 'openTickSaid' : 'openTick'), 'strong'),
+            h('div.open-points', null, boxes.map(function (b) { return b.el; })), aiBtn, aiOut,
+            h('div.row', null, button(t('openDone'), { kind: 'primary', act: 'open-done', onClick: function () {
+              var ticks = boxes.map(function (b) { return b.cb.checked; }), got = ticks.filter(Boolean).length;
+              boxes.forEach(function (b) { b.cb.disabled = true; });
+              tries++; if (first === null) first = got === q.points.length;
+              done = true; root_.setAttribute('data-done', '1');
+              openRes = { text: said ? '' : ta.value.trim().slice(0, 600), said: said, got: got, n: q.points.length, ticks: ticks };
+              if (track) G.noteAnswer(prof, first);
+              report();
+              clear(checkHost);
+              end(openRes);
+            } }))]));
+        }
+        function end(r) {
+          var score = bi(t('openScore', { got: r.got, n: r.n }), 'div', 'open-score');
+          clear(out).appendChild(h('div.fb.fb-ok', { 'data-open-done': '1' }, [h('span.fb-icon', null, icon('check', 20)),
+            h('div.fb-body', null, [bi(t('openThanks'), 'strong', 'fb-title'), mine(r.text, r.said), score,
+              pointsDone(q.points, r.ticks), modelBox(), explainNode()])]));
+        }
+        if (done) {
+          var s = (saved && saved.open) || { text: '', said: true, got: q.points.length, n: q.points.length };
+          if (s.text) ta.value = s.text;
+          ta.disabled = true; row.hidden = true; end(s);
+        }
+      },
+
       classify: function () {
         var place = {}; // item index -> bucket id
         var selected = null;
@@ -704,7 +762,15 @@
     ]);
   }
 
-  KL.ui = { addStyle: addStyle, h: h, add: add, bi: bi, clear: clear, icon: icon, pageBanner: pageBanner, button: button, callout: callout, figure: figure,
+  /** Key points of an own-words answer: ticked ones with a check, missing ones marked "not yet" (ticks unknown: plain list). */
+  function openPoints(points, ticks) {
+    return h('div.open-points-done', null, points.map(function (pt, i) {
+      var st = !ticks ? '' : ticks[i] ? '.op-yes' : '.op-no';
+      return h('div.op-row' + st, { 'data-point-done': ticks ? (ticks[i] ? '1' : '0') : '' }, [ticks ? icon(ticks[i] ? 'check' : 'retry', 18) : null, bi(pt, 'div')]);
+    }));
+  }
+
+  KL.ui = { openPoints: openPoints, addStyle: addStyle, h: h, add: add, bi: bi, clear: clear, icon: icon, pageBanner: pageBanner, button: button, callout: callout, figure: figure,
     mountWidget: mountWidget, destroyWidgets: destroyWidgets, videoCard: videoCard, videoList: videoList,
     phet: phet, phetUrl: phetUrl, question: question, flipCard: flipCard, ratingBar: ratingBar, speakBtn: speakBtn, optBody: optBody,
     termTable: termTable, statusChip: statusChip, toast: toast, feedback: fb };

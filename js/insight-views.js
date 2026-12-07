@@ -177,6 +177,15 @@
       }) };
     }) };
   };
+  function openItem(x) {
+    return h('details.open-parent', { 'data-open-answer': x.lesson + ':' + x.q.id }, [
+      h('summary', null, [bi(KL.sourceNode(x.lesson).title, 'div', 'muted small'), bi(x.q.prompt, 'div')]),
+      x.open.said ? bi(t('openWasSaid'), 'div', 'muted small') : h('div.open-mine', { text: x.open.text }),
+      bi(t('openScore', { got: x.open.got, n: x.open.n }), 'div', 'open-score'),
+      ui.openPoints(x.q.points, x.open.ticks),
+      h('div.open-model', null, [bi(t('openModel'), 'strong'), bi(x.q.model, 'div')])
+    ]);
+  }
   views.parentInsights = function () {
     var ps = KL.store.profiles();
     var radars = ps.map(function (p) { return { id: p.id, label: p.name, color: colorOf(p), data: G.radar(p) }; });
@@ -190,7 +199,9 @@
           return h('div.radar-row', { 'data-effort': x[0] }, [bi(t(x[0]), 'span'), h('strong', { text: pct(x[1]) })]);
         })),
         bi(t('mistakes'), 'div', 'link-col-title'),
-        groups.length ? groups.map(function (g) { return h('div', null, [bi(KL.sourceNode(g.lesson).title, 'div', 'muted small'), groupItem(p, g)]); }) : bi(t('mistakesNone'), 'p', 'muted small')
+        groups.length ? groups.map(function (g) { return h('div', null, [bi(KL.sourceNode(g.lesson).title, 'div', 'muted small'), groupItem(p, g)]); }) : bi(t('mistakesNone'), 'p', 'muted small'),
+        bi(t('openParent'), 'div', 'link-col-title'),
+        (function () { var oa = KL.mastery.openAnswers(p, 5); return oa.length ? h('div', { 'data-open-list': p.id }, oa.map(openItem)) : bi(t('openNone'), 'p', 'muted small'); })()
       ]);
     });
     return h('section.card', { 'data-view': 'parent-insights' }, [

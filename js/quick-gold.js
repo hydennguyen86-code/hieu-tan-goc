@@ -59,7 +59,7 @@
     var answer = recordAnswer.apply(M, arguments);
     if (answer.done && !wasDone) {
       var run = (profile.lessons[lessonId] && profile.lessons[lessonId].runs) || 0;
-      var info = { kind: 'question', lessonId: lessonId, first: answer.first === true, why: bucket === 'checks' };
+      var info = { kind: 'question', lessonId: lessonId, first: answer.first === true, why: bucket === 'checks', own: !!answer.open };   // own: an answer in the child's own words (self-checked)
       if (!run || bucket === 'checks') award(profile, lessonId + '|q|' + qid, info);
       else if (info.first) award(profile, lessonId + '|q|' + qid + '|r' + run, info);
     }
@@ -99,6 +99,7 @@
   ];
   var FIRST = { vi: 'Đúng ngay lần đầu!', en: 'Right on the first try!' };
   var FIXED = { vi: 'Sửa sai thành công!', en: 'You fixed it!' };
+  var OWN = { vi: 'Con đã tự trả lời!', en: 'You answered in your own words!' };
 
   function medal(cls) {
     var el = h('span.qg-medal' + (cls ? '.' + cls : ''));
@@ -152,7 +153,7 @@
     busy = true;
     var praise = info.kind === 'bonus' ? info.praise : info.kind === 'step'
       ? { vi: 'Xong bước ' + stepName(info.step).vi + '!', en: 'Step done: ' + stepName(info.step).en + '!' }
-      : info.first ? FIRST : (info.why ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : FIXED);
+      : info.own ? OWN : info.first ? FIRST : (info.why ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : FIXED);
     var sparks = Array.from({ length: 10 }, function (_, i) {
       var s = h('span.qg-spark');
       s.style.setProperty('--a', (i * 36) + 'deg');
