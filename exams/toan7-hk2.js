@@ -191,8 +191,8 @@
       q('q06', 'compute', 'm7-algebraic-expressions', 'Giá trị của biểu thức 3x − 2y tại x = 4 và y = −1 là bao nhiêu?', 'What is the value of 3x − 2y when x = 4 and y = −1?', [
         o('14', '14', 'Thay số vào: 3 · 4 − 2 · (−1) = 12 + 2 = 14.', 'Substituting gives 3 · 4 − 2 · (−1) = 12 + 2 = 14.', true),
         o('10', '10', 'Tích của hai số âm là số dương: −2 · (−1) = +2, nên 12 + 2 = 14.', 'The product of two negatives is positive: −2 · (−1) = +2, giving 12 + 2 = 14.'),   // lỗi: sai dấu khi tính −2 · (−1)
-        o('13', '13', 'Biểu thức có −2y chứ không phải −y. Em phải tính −2 · (−1) = +2 rồi cộng với 12 để được 14.', 'The term is −2y, not −y. Compute −2 · (−1) = +2 and add to 12 to get 14.'),   // lỗi: quên nhân hệ số 2 với y
-        o('−11', '−11', 'Em đã thay nhầm x = −1 và y = 4. Phải thay x = 4 vào 3x (12) và y = −1 vào −2y (+2).', 'You swapped x and y. Put x = 4 into 3x (12) and y = −1 into −2y (+2).')   // lỗi: thay nhầm x và y cho nhau
+        o('13', '13', 'Biểu thức có −2y chứ không phải −y. Con phải tính −2 · (−1) = +2 rồi cộng với 12 để được 14.', 'The term is −2y, not −y. Compute −2 · (−1) = +2 and add to 12 to get 14.'),   // lỗi: quên nhân hệ số 2 với y
+        o('−11', '−11', 'Con đã thay nhầm x = −1 và y = 4. Phải thay x = 4 vào 3x (12) và y = −1 vào −2y (+2).', 'You swapped x and y. Put x = 4 into 3x (12) and y = −1 into −2y (+2).')   // lỗi: thay nhầm x và y cho nhau
       ], 'Thay x = 4, y = −1 vào biểu thức: 3 · 4 − 2 · (−1) = 12 + 2 = 14.', 'Substitute x = 4 and y = −1: 3 · 4 − 2 · (−1) = 12 + 2 = 14.'),
       // q07 · từng bước: P(x) = −5x³ + 4x² + 2x − 7 ⇒ bậc 3, hệ số cao nhất −5.
       q('q07', 'explain', 'm7-polynomial', 'Bậc và hệ số cao nhất của đa thức P(x) = 4x² − 5x³ + 2x − 7 lần lượt là bao nhiêu?', 'What are the degree and leading coefficient of P(x) = 4x² − 5x³ + 2x − 7?', [
@@ -218,7 +218,7 @@
       // q10 · từng bước: 6x³ : (3x) − 9x² : (3x) + 3x : (3x) = 2x² − 3x + 1.
       q('q10', 'compute', 'm7-polynomial-division', 'Thương của phép chia (6x³ − 9x² + 3x) : (3x) là đa thức nào?', 'What is the quotient of (6x³ − 9x² + 3x) : (3x)?', [
         o('2x² − 3x + 1', '2x² − 3x + 1', 'Chia từng hạng tử cho 3x: 6x³ : 3x = 2x², −9x² : 3x = −3x, 3x : 3x = 1.', 'Divide each term by 3x: 2x², −3x, and +1.', true),
-        o('2x² − 3x', '2x² − 3x', '3x chia cho 3x bằng 1, không bằng 0. Em không được bỏ số hạng +1.', '3x divided by 3x is 1, not 0. Do not drop the +1 term.'),   // lỗi: bỏ quên kết quả 3x : 3x = 1
+        o('2x² − 3x', '2x² − 3x', '3x chia cho 3x bằng 1, không bằng 0. Con không được bỏ số hạng +1.', '3x divided by 3x is 1, not 0. Do not drop the +1 term.'),   // lỗi: bỏ quên kết quả 3x : 3x = 1
         o('2x³ − 3x² + x', '2x³ − 3x² + x', 'Khi chia cho 3x, số mũ của biến x ở mỗi hạng tử đều giảm đi 1 đơn vị.', 'Dividing by 3x reduces the exponent of x in every term by 1.'),   // lỗi: chỉ chia hệ số mà quên trừ số mũ của x
         o('2x² + 3x + 1', '2x² + 3x + 1', '−9x² : (3x) = −3x, dấu trừ vẫn giữ nguyên.', '−9x² : (3x) = −3x; keep the minus sign.')   // lỗi: chia −9x² cho 3x quên giữ dấu trừ
       ], 'Chia từng hạng tử của đa thức cho đơn thức 3x, ta được 2x² − 3x + 1.', 'Dividing each term by 3x gives 2x² − 3x + 1.'),
