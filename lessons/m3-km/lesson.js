@@ -123,28 +123,28 @@
 
   /* ---------- sơ đồ tổng kết ---------- */
   function cell(x, y, inner, title, fill, stroke) {
-    return '<rect x="' + x + '" y="' + y + '" width="250" height="170" rx="18" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+    return '<rect x="' + x + '" y="' + y + '" width="360" height="172" rx="18" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
       '<g transform="translate(' + x + ' ' + y + ')">' + inner + '</g>' +
-      T(x + 125, y + 142, title[0], title[1], { size: 22, weight: 800, fill: stroke });
+      T(x + 180, y + 144, title[0], title[1], { size: 22, weight: 800, fill: stroke });
   }
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 660 440" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="440" fill="#f8fafc"/>';
-    s += cell(20, 16, road(20, 76, 210, 10, '', TEAL) + NUM(125, 118, '10 × 100 m', 24, TEAL), ['1 km = 1 000 m', '1 km = 1 000 m'], '#f0fdfa', TEAL);
-    s += cell(390, 16, (function () {
-      var i, r = '<rect x="20" y="54" width="210" height="44" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="3"/>';
-      for (i = 0; i < 10; i++) r += '<rect x="' + (24 + i * 21) + '" y="58" width="17" height="36" rx="4" fill="' + (i % 2 ? '#dbeafe' : '#bfdbfe') + '"/>';
-      return r + NUM(125, 116, '10 × 100 mm', 24, BLUE);
+    var s = '<svg viewBox="0 0 400 844" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="844" fill="#f8fafc"/>';
+    s += '<rect x="40" y="16" width="320" height="66" rx="33" fill="' + TEAL + '"/>' +
+      T(200, 44, 'BA ĐƠN VỊ DÀI', 'THREE LENGTH UNITS', { size: 24, weight: 800, fill: '#ffffff' });
+    s += cell(20, 98, road(35, 68, 290, 10, '', TEAL) + NUM(180, 114, '10 × 100 m', 24, TEAL), ['1 km = 1 000 m', '1 km = 1 000 m'], '#f0fdfa', TEAL);
+    s += cell(20, 284, (function () {
+      var i, r = '<rect x="40" y="42" width="280" height="44" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="3"/>';
+      for (i = 0; i < 10; i++) r += '<rect x="' + (45 + i * 27.5) + '" y="46" width="22.5" height="36" rx="4" fill="' + (i % 2 ? '#dbeafe' : '#bfdbfe') + '"/>';
+      return r + NUM(180, 114, '10 × 100 mm', 24, BLUE);
     })(), ['1 m = 1 000 mm', '1 m = 1 000 mm'], '#eff6ff', BLUE);
-    s += cell(20, 254, NUM(50, 86, 'mm', 32, RED) + NUM(125, 86, 'm', 32, GREEN) + NUM(200, 86, 'km', 32, BLUE) +
-      AR(78, 75, 108, 75, MUTED) + AR(140, 75, 172, 75, MUTED) +
-      NUM(125, 118, 'mm &lt; m &lt; km', 26, INK), ['chọn cỡ cho đúng việc', 'match the unit to the job'], '#fef2f2', RED);
-    s += cell(390, 254, (function () {
+    s += cell(20, 470, NUM(70, 78, 'mm', 32, RED) + NUM(180, 78, 'm', 32, GREEN) + NUM(290, 78, 'km', 32, BLUE) +
+      AR(105, 67, 152, 67, MUTED) + AR(205, 67, 252, 67, MUTED) +
+      NUM(180, 116, 'mm &lt; m &lt; km', 26, INK), ['chọn cỡ cho đúng việc', 'match the unit to the job'], '#fef2f2', RED);
+    s += cell(20, 656, (function () {
       var s2 = '<circle cx="70" cy="76" r="40" fill="#fff" stroke="' + INK + '" stroke-width="4"/>';
       s2 += '<line x1="70" y1="76" x2="100" y2="76" stroke="' + ORANGE + '" stroke-width="6" stroke-linecap="round"/>';
-      return s2 + AR(120, 76, 156, 76, MUTED) + road(164, 76, 66, 1, '', TEAL) + NUM(197, 112, '1 km', 24, TEAL);
+      return s2 + AR(124, 76, 170, 76, MUTED) + road(182, 76, 148, 1, '', TEAL) + NUM(256, 114, '1 km', 24, TEAL);
     })(), ['đi bộ 1 km: 15 phút', 'walk 1 km: 15 min'], '#fff7ed', ORANGE);
-    s += '<rect x="205" y="188" width="250" height="66" rx="33" fill="' + TEAL + '"/>' +
-      T(330, 216, 'BA ĐƠN VỊ DÀI', 'THREE LENGTH UNITS', { size: 24, weight: 800, fill: '#ffffff' });
     return s + '</svg>';
   })();
 
@@ -158,7 +158,7 @@
 
   KL.registerLesson({
     id: 'm3-km',
-    version: 3,
+    version: 4,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('1 km dài 1 000 m, 1 m dài 1 000 mm. Con học chọn đơn vị, đổi đơn vị và ước lượng quãng đường đi.', 'A kilometre is 1 000 metres, a metre is 1 000 millimetres. Choose units, convert them and estimate journeys.'),

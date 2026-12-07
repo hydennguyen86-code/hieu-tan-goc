@@ -264,10 +264,10 @@
         drawItem(st.item, ex1, ey1 + DROP - 4);
         var y = ey2 + DROP - 4;
         st.list.forEach(function (w) {
-          var ww = w === 500 ? 116 : w === 200 ? 104 : 92;   // wide enough for a size-28 label
-          dyn.appendChild(el('rect', { x: ex2 - ww / 2, y: y - 30, width: ww, height: 29, rx: 4, fill: '#7c3aed', stroke: '#4c1d95', 'stroke-width': 2 }));
-          txt(dyn, ex2, y - 6, w + ' g', 28, '#ffffff', 'middle', 800);
-          y -= 30;
+          var ww = w === 500 ? 124 : w === 200 ? 112 : 100;   // wide enough for a size-30 label
+          dyn.appendChild(el('rect', { x: ex2 - ww / 2, y: y - 32, width: ww, height: 31, rx: 4, fill: '#7c3aed', stroke: '#4c1d95', 'stroke-width': 2 }));
+          txt(dyn, ex2, y - 6, w + ' g', 30, '#ffffff', 'middle', 800);
+          y -= 32;
         });
         // names under the pans, clear of the beam whichever way it tips
         btxt(dyn, 120, 370, NAMES[st.item].vi, NAMES[st.item].en, 30, C.ink, 'middle', 800);
