@@ -58,19 +58,18 @@ Claude đã đọc nội dung hiện tại của từng bài đợt 1 trước k
 - Cắt bánh bằng nhau hoặc không bằng nhau.
 - So 1/2 và 1/4 cùng một bánh.
 - 1/3 của 12 viên bi.
+- Câu `a-size`: nửa bánh to và nửa bánh bé (cùng phân số, cái nguyên khác cỡ).
 
 **Còn thiếu:**
-- Mọi "cái nguyên" đều cùng cỡ, cùng một cách cắt.
-- Bé chưa gặp trường hợp:
-  - cùng một tờ giấy nhưng cắt theo hai cách khác nhau mà mỗi phần vẫn là 1/4;
-  - hai cái nguyên khác cỡ.
+- Mọi cái nguyên đều cắt theo một kiểu. Bé chưa gặp cùng một tờ giấy cắt hai cách khác nhau mà mỗi phần vẫn là 1/4.
+- Câu `a-size` mới đổi cỡ cái nguyên với cùng một phân số. Chưa có câu làm ngược luật "1/2 > 1/4".
 
 **Ý lấy từ IM K–5**, lớp 3 đơn vị 5 "Fractions as Numbers", bản đầu CC BY 4.0. Chỉ lấy phần trong phạm vi Toán 3 KNTT, không đưa trục số phân số (lớp 4):
 1. **Thẻ hình "cùng là 1/4, hình khác nhau":**
    - Hai tờ giấy vuông bằng nhau. Tờ thứ nhất cắt 4 dải dọc, tờ thứ hai cắt 4 ô vuông nhỏ.
    - Một dải và một ô vuông nhỏ đều là 1/4 tờ giấy.
    - Hình cho thấy chúng bằng nhau: ghép 2 ô vuông nhỏ thành 2 dải.
-2. **Câu đổi dữ kiện** (`what-if`): 1/2 cái bánh nhỏ và 1/4 cái bánh to gấp ba lần, phần nào nhiều hơn? Ý chính: chỉ so được "một phần mấy" khi cái nguyên bằng nhau. Hình phải vẽ đúng tỉ lệ: bánh to gấp ba bánh nhỏ, nên 1/4 bánh to bằng 3/4 bánh nhỏ, nhiều hơn 1/2 bánh nhỏ.
+2. **Câu đổi dữ kiện** (`what-if`), nối tiếp `a-size`: 1/2 cái bánh nhỏ và 1/4 cái bánh to gấp ba lần, phần nào nhiều hơn? Ý chính: chỉ so được "một phần mấy" khi cái nguyên bằng nhau. Hình phải vẽ đúng tỉ lệ: bánh to gấp ba bánh nhỏ, nên 1/4 bánh to bằng 3/4 bánh nhỏ, nhiều hơn 1/2 bánh nhỏ.
 3. **Câu thực tế** (`apply`), đổi số so với câu đã có: 1/4 của 12 viên bi; 1/3 của 15 quả cam. Có hình đếm đúng số vật.
 
 **Cần kiểm SGK:** Toán 3 KNTT có so sánh "một phần mấy" của hai cái nguyên khác cỡ không. Nếu không có, câu 2 chỉ để bé nhận ra "phải cùng cái nguyên", không bắt tính.
