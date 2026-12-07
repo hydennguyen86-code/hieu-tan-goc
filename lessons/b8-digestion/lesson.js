@@ -16,7 +16,7 @@
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
   }
-  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 16, weight: 700, fill: color || INK, anchor: anchor }); }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK, anchor: anchor }); }
   function box(x, y, w, h, stroke, fill) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + (fill || '#fff') + '" stroke="' + stroke + '" stroke-width="2.5"/>';
   }
@@ -73,7 +73,7 @@
     function tag(lx, ly, px, py, vi, en, anchorEnd) {
       var p = M(px, py);
       return line(anchorEnd ? lx + 4 : lx - 4, ly - 5, p[0], p[1]) + '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + INK + '"/>' +
-        lab(lx, ly, vi, en, INK, 16, anchorEnd ? 'end' : 'start');
+        lab(lx, ly, vi, en, INK, 18, anchorEnd ? 'end' : 'start');
     }
     s += tag(104, 50, 187, 62, 'Miệng', 'Mouth', true) + tag(104, 96, 196, 88, 'Hầu', 'Pharynx', true) + tag(104, 140, 197, 128, 'Thực quản', 'Oesophagus', true) +
       tag(100, 300, 134, 344, 'Ruột già', 'Large intestine', true) + tag(104, 378, 201, 432, 'Hậu môn', 'Anus', true) +
@@ -86,7 +86,7 @@
     function tag(lx, ly, px, py, vi, en, anchorEnd, color) {
       var p = M(px, py);
       return line(anchorEnd ? lx + 4 : lx - 4, ly - 5, p[0], p[1], color) + '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + (color || INK) + '"/>' +
-        lab(lx, ly, vi, en, color || INK, 16, anchorEnd ? 'end' : 'start');
+        lab(lx, ly, vi, en, color || INK, 18, anchorEnd ? 'end' : 'start');
     }
     s += tag(140, 28, 166, 56, 'Tuyến nước bọt', 'Salivary glands', true, PURPLE) +
       tag(104, 158, 128, 208, 'Gan', 'Liver', true, '#7c2d12') + tag(104, 236, 156, 247, 'Túi mật', 'Gallbladder', true, GREEN) +
@@ -102,25 +102,25 @@
       '<rect x="72" y="82" width="80" height="46" rx="12" fill="#fff" stroke="#7c2d12" stroke-width="2.5"/>' + T(112, 102, 'Gan', 'Liver', { size: 20, weight: 800, fill: '#7c2d12' }) +
       '<rect x="252" y="100" width="96" height="46" rx="12" fill="#fff" stroke="#9d174d" stroke-width="2.5"/>' + T(300, 120, 'Dạ dày', 'Stomach', { size: 20, weight: 800, fill: '#9d174d' }) +
       '<rect x="0" y="0" width="400" height="44" fill="#f8fafc"/>' +
-      lab(100, 20, 'Bên PHẢI cơ thể', 'Body\'s RIGHT side', ORANGE, 16) + lab(300, 20, 'Bên TRÁI cơ thể', 'Body\'s LEFT side', BLUE, 16) +
+      lab(100, 20, 'Bên PHẢI cơ thể', 'Body\'s RIGHT side', ORANGE, 18) + lab(300, 20, 'Bên TRÁI cơ thể', 'Body\'s LEFT side', BLUE, 18) +
       '<rect x="0" y="220" width="400" height="40" fill="#f8fafc"/>' +
-      lab(200, 238, 'Hình vẽ nhìn từ phía trước', 'Drawn as seen from the front', INK, 16) +
+      lab(200, 238, 'Hình vẽ nhìn từ phía trước', 'Drawn as seen from the front', INK, 18) +
       '<rect x="1.5" y="1.5" width="397" height="257" rx="15" fill="none" stroke="#e2e8f0" stroke-width="3"/></svg>';
   })();
 
   var picMechChem = pic(
     '<line x1="200" y1="14" x2="200" y2="226" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6"/>' +
-    lab(100, 30, 'Tiêu hoá cơ học', 'Mechanical digestion', TEAL, 17) + lab(300, 30, 'Tiêu hoá hoá học', 'Chemical digestion', ORANGE, 17) +
+    lab(100, 30, 'Tiêu hoá cơ học', 'Mechanical digestion', TEAL, 18) + lab(300, 30, 'Tiêu hoá hoá học', 'Chemical digestion', ORANGE, 18) +
     lump(100, 84, 22) + arrow(100, 112, 100, 140, MUTED, 4) + icon('tooth', 148, 124, 0.7) + crumbs(100, 160) +
     D.starch(250, 80, 6, 20, 9) + arrow(300, 98, 300, 136, MUTED, 4) + icon('scissors', 345, 116, 0.75) +
     D.glu(240, 160) + D.glu(264, 160) + D.glu(288, 160) + D.glu(312, 160) + D.glu(336, 160) + D.glu(360, 160) +
-    lab(100, 204, 'nhỏ ra, chất vẫn thế', 'smaller, same substance', TEAL, 16) + lab(300, 204, 'enzyme tạo chất mới', 'new substances form', ORANGE, 16), 236);
+    lab(100, 204, 'nhỏ ra, chất vẫn thế', 'smaller, same substance', TEAL, 18) + lab(300, 204, 'enzyme tạo chất mới', 'new substances form', ORANGE, 18), 236);
 
   /* ---------------- chain B: the journey of a meal ---------------- */
   /* left: the small body with the organ lit (k = 0.36, centre x 56); right: what happens there */
   function stage(organ, inner, vi, en, h) {
     var B = placed(56, 8, 0.36);
-    return pic(B.draw({ hl: organ, bolus: organ }) + lab(80, 196, vi, en, INK, 17) + inner, h || 226);
+    return pic(B.draw({ hl: organ, bolus: organ }) + lab(80, 196, vi, en, INK, 18) + inner, h || 226);
   }
   var picMouth = stage('mouth',
     icon('tooth', 136, 60, 0.8) + lump(190, 60, 18) + arrow(214, 60, 242, 60, MUTED, 4) + crumbs(272, 60) + lab(350, 56, 'nhai nhỏ', 'chewing', TEAL) +
@@ -178,19 +178,19 @@
     D.villus(200, 242, 200, 90, true) +
     D.glu(70, 44, 10) + D.aa(104, 66, 1, 9) + D.aa(66, 82, 4, 9) + arrow(124, 74, 150, 96, MUTED, 3) +
     D.g(276, 36, 0.8, D.lipid(0, 20, true)) + arrow(282, 76, 250, 98, MUTED, 3) +
-    line(150, 146, 173, 146, RED) + lab(144, 150, 'mao mạch máu', 'blood capillary', RED, 16, 'end') +
-    line(254, 146, 202, 146, '#a16207') + lab(260, 150, 'mạch bạch huyết', 'lymph vessel', '#a16207', 16, 'start') +
-    line(272, 202, 246, 202, PINK) + lab(280, 206, 'lông ruột', 'villus', PINK, 16, 'start'), 270);
+    line(150, 146, 173, 146, RED) + lab(144, 150, 'mao mạch máu', 'blood capillary', RED, 18, 'end') +
+    line(254, 146, 202, 146, '#a16207') + lab(260, 150, 'mạch bạch huyết', 'lymph vessel', '#a16207', 18, 'start') +
+    line(272, 202, 246, 202, PINK) + lab(280, 206, 'lông ruột', 'villus', PINK, 18, 'start'), 270);
 
   var picSurface = (function () {
     var s = '<rect x="40" y="88" width="320" height="14" rx="4" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/>', i;
     for (i = 0; i < 5; i++) s += D.glu(72 + i * 64, 76, 7);
-    s += lab(70, 36, 'mặt phẳng', 'flat surface', MUTED, 16, 'start');
+    s += lab(70, 36, 'mặt phẳng', 'flat surface', MUTED, 18, 'start');
     s += '<rect x="40" y="242" width="320" height="14" rx="4" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/>';
     for (i = 0; i < 8; i++) s += D.villus(60 + i * 40, 244, 66, 26, false);
     for (i = 0; i < 8; i++) s += D.glu(60 + i * 40, 168, 7);
     for (i = 0; i < 7; i++) s += D.glu(80 + i * 40, 224, 6);
-    s += lab(70, 132, 'có lông ruột', 'with villi', PINK, 16, 'start');
+    s += lab(70, 132, 'có lông ruột', 'with villi', PINK, 18, 'start');
     return pic(s, 270);
   })();
 
@@ -204,18 +204,18 @@
         '" fill="' + b[2] + '" stroke="#475569" stroke-width="2.5" stroke-linejoin="round"/>';
     });
     function side(y) { return Math.round(ax + hw(y) + 12); }   // label starts just right of the slope
-    s += icon('salt', ax, 76, 0.42) + lab(side(60), 56, 'đường, muối: hạn chế', 'sugar, salt: limit', MUTED, 16, 'start');
-    s += icon('oil', ax, 124, 0.5) + lab(side(120), 116, 'dầu, mỡ: ăn ít', 'fats: a little', '#a16207', 16, 'start');
-    s += icon('fish', 100, 182, 0.45) + icon('egg', 146, 182, 0.42) + lab(side(180), 176, 'chất đạm', 'protein food', RED, 16, 'start');
-    s += icon('greens', 92, 242, 0.55) + icon('banana', 152, 244, 0.55) + lab(side(240), 236, 'rau, quả', 'vegetables, fruit', GREEN, 16, 'start');
-    s += icon('rice', 76, 302, 0.6) + icon('bread', 166, 302, 0.6) + lab(side(300), 296, 'tinh bột: nhiều nhất', 'starchy food: most', ORANGE, 16, 'start');
+    s += icon('salt', ax, 76, 0.42) + lab(side(60), 56, 'đường, muối: hạn chế', 'sugar, salt: limit', MUTED, 18, 'start');
+    s += icon('oil', ax, 124, 0.5) + lab(side(120), 116, 'dầu, mỡ: ăn ít', 'fats: a little', '#a16207', 18, 'start');
+    s += icon('fish', 100, 182, 0.45) + icon('egg', 146, 182, 0.42) + lab(side(180), 176, 'chất đạm', 'protein food', RED, 18, 'start');
+    s += icon('greens', 92, 242, 0.55) + icon('banana', 152, 244, 0.55) + lab(side(240), 236, 'rau, quả', 'vegetables, fruit', GREEN, 18, 'start');
+    s += icon('rice', 76, 302, 0.6) + icon('bread', 166, 302, 0.6) + lab(side(300), 296, 'tinh bột: nhiều nhất', 'starchy food: most', ORANGE, 18, 'start');
     return pic(s, 344);
   })();
 
   var picTrays = pic(
     tray(14, 16, 178, 150, ['rice', 'fish', 'greens', 'banana']) + tray(208, 16, 178, 150, ['meat', 'egg', 'fish', 'tofu']) +
-    icon('tick', 40, 194, 0.9) + lab(118, 196, 'đủ nhóm chất', 'all the groups', GREEN, 16) +
-    icon('cross', 234, 194, 0.9) + lab(312, 196, 'chỉ toàn đạm', 'protein only', RED, 16), 228);
+    icon('tick', 40, 194, 0.9) + lab(118, 196, 'đủ nhóm chất', 'all the groups', GREEN, 18) +
+    icon('cross', 234, 194, 0.9) + lab(312, 196, 'chỉ toàn đạm', 'protein only', RED, 18), 228);
 
   var picClean = pic(
     icon('hands', 100, 52, 1.1) + icon('pot', 300, 54, 1.1) + icon('tooth', 100, 160, 1.1) + icon('clock', 300, 160, 1.1) +
@@ -227,18 +227,18 @@
     var s = '<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="600" rx="16" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4"><path d="M102,194 L130,206 M298,194 L270,206 M130,258 L102,270 M270,258 L298,270 M200,258 L200,442"/></g>';
     var A = placed(102, 10, 0.3), B = placed(298, 10, 0.3);
-    s += box(8, 8, 188, 186, PINK) + A.draw({ glands: false }) + lab(102, 166, 'Ống tiêu hoá: 7 phần', 'Digestive tract: 7 parts', PINK, 16);
-    s += box(204, 8, 188, 186, PURPLE) + B.draw({ fade: true, dots: true }) + lab(298, 166, 'Tuyến tiêu hoá', 'Digestive glands', PURPLE, 16);
+    s += box(8, 8, 188, 186, PINK) + A.draw({ glands: false }) + lab(102, 166, 'Ống tiêu hoá: 7 phần', 'Digestive tract: 7 parts', PINK, 18);
+    s += box(204, 8, 188, 186, PURPLE) + B.draw({ fade: true, dots: true }) + lab(298, 166, 'Tuyến tiêu hoá', 'Digestive glands', PURPLE, 18);
     s += '<rect x="50" y="206" width="300" height="52" rx="18" fill="#ffe4e6" stroke="' + PINK + '" stroke-width="4"/>' +
       T(200, 230, 'TIÊU HOÁ', 'DIGESTION', { size: 22, weight: 800, fill: '#881337' });
     s += box(8, 270, 188, 162, ORANGE) + lump(44, 304, 13) + arrow(64, 304, 86, 304, MUTED, 3) + crumbs(118, 304) +
       D.starch(32, 352, 4, 16, 7) + arrow(90, 352, 108, 352, MUTED, 3) + D.glu(122, 352, 7) + D.glu(140, 352, 7) + D.glu(158, 352, 7) + D.glu(176, 352, 7) +
-      lab(102, 398, 'cơ học, hoá học', 'mechanical, chemical', ORANGE, 16);
+      lab(102, 398, 'cơ học, hoá học', 'mechanical, chemical', ORANGE, 18);
     s += box(204, 270, 188, 162, TEAL) + '<rect x="224" y="378" width="148" height="12" rx="4" fill="#fda4af" stroke="#be123c" stroke-width="2"/>' +
       D.villus(270, 380, 84, 34, true) + D.villus(326, 380, 84, 34, true) +
-      lab(298, 410, 'ruột non hấp thụ', 'small intestine absorbs', TEAL, 16);
+      lab(298, 410, 'ruột non hấp thụ', 'small intestine absorbs', TEAL, 18);
     s += box(8, 442, 384, 150, GREEN) + icon('rice', 52, 496, 0.8) + icon('fish', 116, 496, 0.8) + icon('greens', 180, 494, 0.8) + icon('banana', 244, 496, 0.8) +
-      icon('hands', 322, 494, 0.85) + lab(200, 560, 'ăn đủ chất, ăn sạch', 'eat every group, eat clean', GREEN, 17);
+      icon('hands', 322, 494, 0.85) + lab(200, 560, 'ăn đủ chất, ăn sạch', 'eat every group, eat clean', GREEN, 18);
     return s + '</svg>';
   })();
 
@@ -265,7 +265,7 @@
 
   KL.registerLesson({
     id: 'b8-digestion',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Nhai cơm thật lâu, con thấy miệng ngọt dần. Vậy bữa cơm đi qua những đâu, biến thành gì, và vào máu ở chỗ nào?', en: 'Chew rice for a long time and it starts to taste sweet. So where does a meal go, what does it become, and where does it enter the blood?' },
 

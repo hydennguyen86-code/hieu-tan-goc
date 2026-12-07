@@ -182,9 +182,9 @@
     if (o.air === 'in') s += carrow('air air-in', 226, 2, 226, 40, AIR, 6);
     if (o.air === 'out') s += carrow('air air-out', 226, 40, 226, 2, AIR, 6);
     if (o.labels) {
-      s += T(56, 110, 'bình', 'jar', 18, MUTED) + T(56, 150, '= lồng ngực', '= chest', 16, MUTED) +
-        T(344, 110, 'bóng', 'balloons', 18, LUNG_EDGE) + T(344, 150, '= phổi', '= lungs', 16, LUNG_EDGE) +
-        T(56, 246, 'màng', 'rubber', 18, DIA) + T(56, 286, '= cơ hoành', '= diaphragm', 16, DIA) +
+      s += T(56, 110, 'bình', 'jar', 18, MUTED) + T(56, 150, '= lồng ngực', '= chest', 18, MUTED) +
+        T(344, 110, 'bóng', 'balloons', 18, LUNG_EDGE) + T(344, 150, '= phổi', '= lungs', 18, LUNG_EDGE) +
+        T(56, 246, 'màng', 'rubber', 18, DIA) + T(56, 286, '= cơ hoành', '= diaphragm', 18, DIA) +
         T(130, 22, 'ống', 'tube', 18, MUTED);
     }
     return s;
@@ -221,8 +221,8 @@
       if (o.gasLabels !== false) s += TH(166, 152, 'O₂', 'O₂', 20, O2C, 'end') + TH(240, 152, 'CO₂', 'CO₂', 20, CO2C, 'start');
       if (o.labels) {
         s += T(62, 64, 'phế nang', 'alveolus', 18, TUBE_EDGE) + T(338, 64, 'không khí', 'air', 18, TUBE_EDGE) +
-          T(90, 242, 'máu nghèo O₂', 'blood low in O₂', 17, POOR) + T(310, 242, 'máu giàu O₂', 'blood rich in O₂', 17, RICH) +
-          T(338, 138, 'mao mạch', 'capillary', 17, '#7f1d1d');
+          T(90, 242, 'máu nghèo O₂', 'blood low in O₂', 18, POOR) + T(310, 242, 'máu giàu O₂', 'blood rich in O₂', 18, RICH) +
+          T(338, 138, 'mao mạch', 'capillary', 18, '#7f1d1d');
       }
     } else {
       s += vessel(24, 376, 14, 52, RICH, POOR);
@@ -237,8 +237,8 @@
       s += flux('O2', ex.O2.from, ex.O2.to, 186, 40, 186, 132) + flux('CO2', ex.CO2.from, ex.CO2.to, 226, 132, 226, 40);
       if (o.gasLabels !== false) s += TH(172, 100, 'O₂', 'O₂', 20, O2C, 'end') + TH(240, 100, 'CO₂', 'CO₂', 20, CO2C, 'start');
       if (o.labels) {
-        s += T(334, 90, 'mao mạch', 'capillary', 17, '#7f1d1d') +
-          T(200, 244, 'tế bào (ti thể dùng O₂)', 'body cell (mitochondria use O₂)', 17, '#a16207');
+        s += T(334, 90, 'mao mạch', 'capillary', 18, '#7f1d1d') +
+          T(200, 244, 'tế bào (ti thể dùng O₂)', 'body cell (mitochondria use O₂)', 18, '#a16207');
       }
     }
     return s;
@@ -250,8 +250,8 @@
     o = o || {};
     var X0 = 104, K = 12, s = '', light = { O2: '#86efac', CO2: '#fcd34d' }, dark = { O2: O2C, CO2: CO2C };
     function op(sample) { return o.focus && o.focus !== sample ? ' opacity="0.3"' : ''; }
-    s += '<rect x="96" y="12" width="26" height="18" rx="4" fill="#cbd5e1"' + op('inhaled') + '/>' + T(130, 27, 'khí hít vào', 'inhaled air', 17, INK, 'start') +
-      '<rect x="252" y="12" width="26" height="18" rx="4" fill="#475569"' + op('exhaled') + '/>' + T(286, 27, 'khí thở ra', 'exhaled air', 17, INK, 'start');
+    s += '<rect x="96" y="12" width="26" height="18" rx="4" fill="#cbd5e1"' + op('inhaled') + '/>' + T(130, 27, 'khí hít vào', 'inhaled air', 18, INK, 'start') +
+      '<rect x="252" y="12" width="26" height="18" rx="4" fill="#475569"' + op('exhaled') + '/>' + T(286, 27, 'khí thở ra', 'exhaled air', 18, INK, 'start');
     [['O2', 'O₂', 66], ['CO2', 'CO₂', 136]].forEach(function (row) {
       var g2 = row[0], y = row[2];
       s += T(52, y + 30, row[1], row[1], 22, dark[g2]);
@@ -260,7 +260,7 @@
         s += '<rect class="bar bar-' + g2 + '" data-sample="' + sample + '" data-value="' + v + '" x="' + X0 + '" y="' + (y + k * 26) + '" width="' + w + '" height="20" rx="4" fill="' + (k ? dark[g2] : light[g2]) + '"' + op(sample) + '/>';
       });
     });
-    s += T(52, 220, 'hơi nước', 'water vapour', 17, AIR);
+    s += T(52, 220, 'hơi nước', 'water vapour', 18, AIR);
     function drop(x, y, fill, sample) { return '<path class="drop" data-sample="' + sample + '" d="M' + x + ',' + (y - 10) + ' q8,10 0,16 q-8,-6 0,-16 z" fill="' + fill + '" stroke="' + TUBE_EDGE + '" stroke-width="1.5"' + op(sample) + '/>'; }
     var i;
     for (i = 0; i < 2; i++) s += drop(X0 + 8 + i * 22, 212, '#bae6fd', 'inhaled');

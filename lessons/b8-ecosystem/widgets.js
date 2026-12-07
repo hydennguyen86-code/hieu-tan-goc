@@ -340,7 +340,7 @@
       s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + R + '" fill="#fff" stroke="' + (sel ? '#7c3aed' : '#cbd5e1') + '" stroke-width="' + (sel ? 4 : 2) + '"' + (dim ? ' opacity="0.4"' : '') + '/>';
       s += icon(id, p.x, p.y, SCALE, dim ? ' opacity="0.3"' : '');
       if (rm === id) s += '<path d="M' + (p.x - 22) + ',' + (p.y - 22) + ' L' + (p.x + 22) + ',' + (p.y + 22) + ' M' + (p.x + 22) + ',' + (p.y - 22) + ' L' + (p.x - 22) + ',' + (p.y + 22) + '" stroke="' + RED + '" stroke-width="5" stroke-linecap="round" class="removed"/>';
-      if (opts.labels !== false) s += T(p.lx, p.ly, model.name(id, 'vi'), model.name(id, 'en'), { size: 16, weight: 700, fill: dim ? '#94a3b8' : INK, anchor: p.anchor || 'middle' });
+      if (opts.labels !== false) s += T(p.lx, p.ly, model.name(id, 'vi'), model.name(id, 'en'), { size: 18, weight: 700, fill: dim ? '#94a3b8' : INK, anchor: p.anchor || 'middle' });
       if (opts.effects && opts.effects[id]) s += badge(p.x + (p.bx || 24), p.y + (p.by || -24), opts.effects[id]);
     });
     return s;
