@@ -21,6 +21,19 @@
   }
   function art(svg, alt, text) { return { svg: svg, alt: alt, text: text }; }
   function picture(c) { return { svg: c.svg, alt: c.alt }; }
+
+  /* Sơ đồ "nối bài": ba ô chữ nối bằng mũi tên, đọc từ trên xuống. */
+  function bridge(rows) {
+    var C = [['#2563eb', '#eff6ff'], ['#0f766e', '#f0fdfa'], ['#d97706', '#fffbeb']], out = '';
+    rows.forEach(function (r, i) {
+      var y = 14 + i * 115, c = C[i];
+      if (i) out += '<path d="M200,' + (y - 34) + ' L200,' + (y - 6) + ' M193,' + (y - 15) + ' L200,' + (y - 6) + ' L207,' + (y - 15) + '" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      out += '<rect x="14" y="' + y + '" width="372" height="75" rx="12" fill="' + c[1] + '" stroke="' + c[0] + '" stroke-width="2"/>' +
+        '<g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="' + c[0] + '" font-weight="700" y="' + (y + 34) + '" font-size="22">' + r[0] + '</text>' +
+        '<text class="en" x="200" text-anchor="middle" fill="' + c[0] + '" font-weight="700" y="' + (y + 57) + '" font-size="18">' + r[1] + '</text></g>';
+    });
+    return '<svg viewBox="0 0 400 333" xmlns="http://www.w3.org/2000/svg" role="img">' + out + '</svg>';
+  }
   function cardText(c, text) { return art(c.svg, c.alt, text); }
   function smokeWisps(x, y, len) {
     return '<path d="M' + x + ',' + y + ' q' + len * 0.25 + ',-24 ' + len * 0.5 + ',-8 q' + len * 0.25 + ',16 ' + len * 0.5 + ',-10" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>' +
@@ -258,7 +271,9 @@
           right(q('Chơi điện tử nhiều giờ liền không nghỉ', 'Gaming for hours without a break'), q('Não cần được nghỉ, chơi liền nhiều giờ làm não mệt.', 'Yes. The brain needs rest, and hours of gaming tire it.')),
           wrong(q('Chơi nhảy dây cùng bạn buổi chiều', 'Jumping rope with friends'), q('Vận động vừa sức ngoài trời giúp tinh thần vui vẻ và ngủ ngon hơn.', 'Outdoor play at a healthy pace lifts your mood and helps you sleep well.')),
           wrong(q('Đọc truyện tranh mười lăm phút rồi nghỉ', 'Reading comics for fifteen minutes'), q('Đọc sách vừa phải giúp con thư giãn, không gây hại như chơi điện tử quá lâu.', 'Short reading sessions relax your mind, unlike hours of nonstop video games.'))
-        ], q('Chơi điện tử quá lâu và thức khuya khiến mắt mỏi và cơ quan thần kinh căng thẳng.', 'Long gaming sessions and late nights strain your eyes and nervous system.')),
+        ], q('Chơi điện tử quá lâu và thức khuya khiến mắt mỏi và cơ quan thần kinh căng thẳng.', 'Long gaming sessions and late nights strain your eyes and nervous system.'),
+          { svg: bridge([['Não điều khiển cơ thể', 'The brain runs the body'], ['Não cần được nghỉ', 'The brain needs rest'], ['Việc gì làm não mệt?', 'What tires the brain?']]),
+            alt: q('Sơ đồ nối bài: não điều khiển cơ thể, não cần được nghỉ. Việc gì làm não mệt?', 'Link diagram: the brain runs the body and needs rest. What tires the brain?') }),
         question('p-beer-party', 'find-error', q('Trong tiệc gia đình, một người định rót chút bia cho bé lớp 3 uống thử. Việc này đúng hay sai?', 'At a family party, someone wants to pour a little beer for a third grader. Right or wrong?'), [
           right(q('Sai, trẻ em không được uống bia', 'Wrong, children must not drink beer'), q('Trẻ em không uống rượu bia.', 'Yes. Children do not drink alcohol.')),
           wrong(q('Đúng, uống một chút cho vui tiệc', 'Right, a little sip is fine'), q('Rượu bia có hại cho cơ quan thần kinh, nhất là với trẻ em đang lớn. Con hãy chọn nước cam hay nước lọc.', 'Alcohol harms the nervous system, especially in growing kids. Choose juice or water instead.')),

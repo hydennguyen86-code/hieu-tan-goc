@@ -160,8 +160,8 @@
       { id: 'senses1', name: { vi: 'Năm giác quan', en: 'Five senses' }, skills: ['s1-sn-organs', 's1-sn-safe'] }
     ],
     tnxh3: [
-      { id: 'living3', name: { vi: 'Cây xanh, động vật và cơ thể người', en: 'Plants, animals and human body' }, skills: ['s3-pp-parts', 's3-ap-move', 's3-dg-path', 's3-cr-flow'] },
-      { id: 'earth3', name: { vi: 'Trái Đất, khí hậu và địa hình', en: 'Earth, climate zones and landforms' }, skills: ['s3-dn-spin', 's3-cz-map', 's3-lf-land'] },
+      { id: 'living3', name: { vi: 'Cây xanh, động vật và cơ thể người', en: 'Plants, animals and human body' }, skills: ['s3-pp-parts', 's3-ap-move', 's3-uw-use', 's3-dg-path', 's3-cr-flow', 's3-nv-parts', 's3-hm-know'] },
+      { id: 'earth3', name: { vi: 'Trái Đất, khí hậu và địa hình', en: 'Earth, climate zones and landforms' }, skills: ['s3-dr-four', 's3-dn-spin', 's3-cz-map', 's3-lf-land'] },
       { id: 'matter3', name: { vi: 'Vật liệu, ba thể, nhiệt và điện', en: 'Materials, states, heat and static' }, skills: ['s3-mt-props', 's3-st-three', 's3-ht-flow', 's3-sc-rub'] }
     ],
     toan3: [
@@ -607,7 +607,19 @@
     S('s3-ht-apply', 's3-heat', 'chọn muôi, cách giữ ấm và làm nguội an toàn', 'choosing ladles and cooling or keeping drinks warm', 'a-ladle a-wait a-cup'),
     S('s3-sc-rub', 's3-static', 'nhiễm điện do cọ xát và lực hút vật nhẹ', 'static electricity from rubbing and attracting light bits', 'c-hair p-rub p-cold p-error'),
     S('s3-sc-storm', 's3-static', 'sấm sét và quy tắc an toàn khi có dông', 'thunder, lightning and storm safety rules', 'p-dry p-thunder p-storm'),
-    S('s3-sc-apply', 's3-static', 'giải thích bụi bám quạt, tất dính và tia lửa nhỏ', 'explaining dusty fans, clinging socks and tiny sparks', 'a-fan a-sock a-more')
+    S('s3-sc-apply', 's3-static', 'giải thích bụi bám quạt, tất dính và tia lửa nhỏ', 'explaining dusty fans, clinging socks and tiny sparks', 'a-fan a-sock a-more'),
+    S('s3-uw-use', 's3-use-wisely', 'nhận ra đồ dùng, thức ăn lấy từ thực vật và động vật', 'spotting things and food that come from plants and animals', 'c-paper c-hunt p-from-plants p-wild'),
+    S('s3-uw-save', 's3-use-wisely', 'tìm chỗ sai khi dùng phí hay săn bắt bừa bãi', 'finding wasteful use and careless hunting', 'p-leftover p-baby-fish p-small-plants p-school-trees'),
+    S('s3-uw-apply', 's3-use-wisely', 'dùng tiết kiệm giấy, thức ăn, không mua chim hoang dã', 'saving paper and food, not buying wild birds', 'a-blank-pages a-market-bird a-leftover-rice'),
+    S('s3-nv-parts', 's3-nervous', 'não, tuỷ sống, dây thần kinh và đường đi của tin', 'brain, spinal cord, nerves and how messages travel', 'c-carry p-parts p-skull p-kick'),
+    S('s3-nv-protect', 's3-nervous', 'bảo vệ não: ngủ đủ, đội mũ bảo hiểm, phản xạ an toàn', 'protecting the brain: sleep, helmets and safe reflexes', 'c-protect p-hot p-late p-break'),
+    S('s3-nv-apply', 's3-nervous', 'giữ an toàn cho cơ quan thần kinh mỗi ngày', 'keeping the nervous system safe every day', 'a-helmet a-horn a-evening'),
+    S('s3-hm-know', 's3-harmful', 'nhận biết chất và hoạt động có hại cho thần kinh', 'recognising things that harm the nervous system', 'c-drink c-stranger p-group p-activity'),
+    S('s3-hm-say-no', 's3-harmful', 'từ chối thuốc lá, rượu bia, chất kích thích và lo sợ kéo dài', 'saying no to smoke, alcohol, stimulants and lasting worry', 'p-tuan-smoke p-worry p-beer-party p-energy-night'),
+    S('s3-hm-apply', 's3-harmful', 'chọn cách sống lành mạnh ở nhà, ở hàng quán', 'choosing healthy habits at home and when eating out', 'a-restaurant a-tablet a-worry-home'),
+    S('s3-dr-four', 's3-directions', 'bốn phương chính và phương Mặt Trời mọc, lặn', 'the four directions and where the Sun rises and sets', 'c-behind p-four p-an-sunrise p-cloudy'),
+    S('s3-dr-map', 's3-directions', 'xác định phương trên sơ đồ và bằng la bàn', 'finding directions on a map and with a compass', 'c-map-east p-lan-gate p-walk-east p-lake'),
+    S('s3-dr-apply', 's3-directions', 'dùng Mặt Trời và sơ đồ để chỉ phương ngoài đời', 'using the Sun and maps to point directions outdoors', 'a-face-sunrise a-playground a-sunset-left')
   ];
 
   KL.skillMap = { toan1: toan1, tnxh1: tnxh1, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

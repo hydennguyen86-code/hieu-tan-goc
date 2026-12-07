@@ -141,7 +141,7 @@ test('every question has exactly the right answer, and the right answer gives th
 
 test('practice: 6 questions with find-error and what-if; apply: 3 real-world', () => {
   assert.equal(steps.practice.questions.length, 6);
-  assert.deepEqual(Array.from(steps.practice.questions, (q) => q.kind), ['explain', 'find-error', 'what-if', 'explain', 'find-error', 'what-if']);
+  assert.deepEqual(Array.from(steps.practice.questions, (q) => q.kind), ['explain', 'find-error', 'what-if', 'connect', 'find-error', 'what-if']);
   assert.equal(steps.apply.questions.length, 3);
   assert.ok(steps.apply.questions.every((q) => q.kind === 'real-world'));
   assert.equal(steps.review.cards.length, 6);

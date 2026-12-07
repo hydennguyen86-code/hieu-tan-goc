@@ -12,6 +12,19 @@
 (function (root) {
   'use strict';
   var KL = root.KL;
+
+  /* Sơ đồ "nối bài": ba ô chữ nối bằng mũi tên, đọc từ trên xuống. */
+  function bridge(rows) {
+    var C = [['#2563eb', '#eff6ff'], ['#0f766e', '#f0fdfa'], ['#d97706', '#fffbeb']], out = '';
+    rows.forEach(function (r, i) {
+      var y = 14 + i * 115, c = C[i];
+      if (i) out += '<path d="M200,' + (y - 34) + ' L200,' + (y - 6) + ' M193,' + (y - 15) + ' L200,' + (y - 6) + ' L207,' + (y - 15) + '" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      out += '<rect x="14" y="' + y + '" width="372" height="75" rx="12" fill="' + c[1] + '" stroke="' + c[0] + '" stroke-width="2"/>' +
+        '<g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="' + c[0] + '" font-weight="700" y="' + (y + 34) + '" font-size="22">' + r[0] + '</text>' +
+        '<text class="en" x="200" text-anchor="middle" fill="' + c[0] + '" font-weight="700" y="' + (y + 57) + '" font-size="18">' + r[1] + '</text></g>';
+    });
+    return '<svg viewBox="0 0 400 333" xmlns="http://www.w3.org/2000/svg" role="img">' + out + '</svg>';
+  }
   var D = KL.widgets['s3-nervous/signal'].model.draw;
   var T = D.T, card = D.card, arrow = D.arrow, g = D.g, kid = D.kid, C = D.C, H = D.BODY_H;
 
@@ -205,6 +218,7 @@
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
+        links: [{ lesson: 's3-circulation', note: q('Bài Cơ quan tuần hoàn: tim bơm máu nuôi cả cơ thể, kể cả não. Bài này con học não điều khiển cơ thể.', 'Circulation lesson: the heart pumps blood to the whole body, brain included. This lesson: the brain controls the body.') }],
         figure: { svg: mapPic,
           alt: q('Sơ đồ cả bài. Giữa trên là chữ cơ quan thần kinh. Bốn ô: não trong hộp sọ điều khiển; tuỷ sống dọc lưng nối tin; dây thần kinh toả ra tay chân; mũ bảo hiểm và giấc ngủ bảo vệ não.',
             'Map of the lesson. At the top: the nervous system. Four boxes: the brain in the skull controls; the spinal cord down the back links; nerves branch out to the arms and legs; a helmet and sleep protect the brain.'),
@@ -254,8 +268,10 @@
             ],
             explain: q('Nhờ dây thần kinh và tuỷ sống truyền tin cực nhanh, tay con rụt lại ngay khi chạm vật nóng.', 'Fast signals along the nerves and spinal cord make your hand pull back from heat.') },
 
-          { id: 'p-skull', type: 'mcq', kind: 'explain',
-            prompt: q('Bộ phận nào nằm gọn trong hộp sọ và điều khiển mọi suy nghĩ của con?', 'Which part sits inside your skull and controls your thoughts?'),
+          { id: 'p-skull', type: 'mcq', kind: 'connect',
+            figure: { svg: bridge([['Tim: xương sườn che', 'Heart: ribs guard it'], ['Não: xương sọ che', 'Brain: the skull guards it'], ['Xương cứng giữ an toàn', 'Hard bone keeps them safe']]),
+              alt: q('Sơ đồ nối bài: xương sườn che tim, xương sọ che não.', 'Link diagram: the ribs guard the heart, the skull guards the brain.') },
+            prompt: q('Bài Cơ quan tuần hoàn: tim có xương sườn che chở. Bộ phận nào nằm gọn trong hộp sọ và điều khiển mọi suy nghĩ của con?', 'In the circulation lesson, the ribs guard the heart. Which part sits inside your skull and controls your thoughts?'),
             options: [
               { text: q('Bộ não', 'The brain'), correct: true, feedback: q('Não nằm trong hộp sọ, có xương sọ cứng che chở.', 'Right. The brain sits inside the skull, guarded by hard bone.') },
               { text: q('Tuỷ sống', 'The spinal cord'), feedback: q('Tuỷ sống nằm trong cột sống ở lưng. Bộ não mới nằm trong hộp sọ trên đầu.', 'The spinal cord is inside your backbone. The brain sits inside the skull.') },

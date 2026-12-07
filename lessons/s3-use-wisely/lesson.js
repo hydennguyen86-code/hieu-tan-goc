@@ -24,6 +24,19 @@
   function picture(c) { return { svg: c.svg, alt: c.alt }; }
   function cardText(c, text) { return art(c.svg, c.alt, text); }
   function pic(inner) { return '<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="120" rx="14" fill="#f8fafc"/>' + inner + '</svg>'; }
+
+  /* Sơ đồ "nối bài": ba ô chữ nối bằng mũi tên, đọc từ trên xuống. */
+  function bridge(rows) {
+    var C = [['#2563eb', '#eff6ff'], ['#0f766e', '#f0fdfa'], ['#d97706', '#fffbeb']], out = '';
+    rows.forEach(function (r, i) {
+      var y = 14 + i * 115, c = C[i];
+      if (i) out += '<path d="M200,' + (y - 34) + ' L200,' + (y - 6) + ' M193,' + (y - 15) + ' L200,' + (y - 6) + ' L207,' + (y - 15) + '" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      out += '<rect x="14" y="' + y + '" width="372" height="75" rx="12" fill="' + c[1] + '" stroke="' + c[0] + '" stroke-width="2"/>' +
+        '<g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="' + c[0] + '" font-weight="700" y="' + (y + 34) + '" font-size="22">' + r[0] + '</text>' +
+        '<text class="en" x="200" text-anchor="middle" fill="' + c[0] + '" font-weight="700" y="' + (y + 57) + '" font-size="18">' + r[1] + '</text></g>';
+    });
+    return '<svg viewBox="0 0 400 333" xmlns="http://www.w3.org/2000/svg" role="img">' + out + '</svg>';
+  }
   function st(slots, trash) { return { slots: slots, trash: trash || 0 }; }
   var FULL = st(['tree', 'tree', 'tree', 'tree', 'tree', 'tree']);
   var BARE = st(['stump', 'stump', 'stump', 'stump', 'stump', 'stump']);
@@ -207,6 +220,10 @@
         { type: 'callout', kind: 'model', text: q('Trong trò chơi, cây non mọc ngay. Ngoài đời, cây non cần nhiều năm mới lớn thành rừng.', 'In the game, young trees appear at once. In real life, they take many years to become a forest.') }
       ] },
       summary: {
+        links: [
+          { lesson: 's3-plant-parts', note: q('Bài Bộ phận của thực vật: cây cho ta gỗ, rau, quả. Bài này con học dùng chúng tiết kiệm.', 'Plant parts lesson: plants give us wood, vegetables and fruit. This lesson: use them wisely.') },
+          { lesson: 's3-animal-parts', note: q('Bài Bộ phận của động vật: con vật có lông, vảy, cánh. Bài này con học bảo vệ chúng.', 'Animal parts lesson: animals have fur, scales and wings. This lesson: protect them.') }
+        ],
         figure: { svg: mapSvg, alt: q('Sơ đồ: ở giữa là “Sử dụng hợp lí”, bốn ô: dùng tiết kiệm, trồng thêm cây, không săn bắt, giữ sạch nơi ở.', 'Map: “Wise use” in the middle, four boxes: waste less, plant more trees, do not hunt, keep homes clean.') },
         keyPoints: [
           cardText(gifts, q('Cây và vật cho thức ăn, đồ dùng.', 'Plants and animals give food and goods.')),
@@ -216,14 +233,16 @@
         ]
       },
       practice: { questions: [
-        question('p-from-plants', 'explain', q('Đồ dùng nào dưới đây làm từ thực vật?', 'Which item below is made from plants?'), [
+        question('p-from-plants', 'connect', q('Bài Bộ phận của thực vật cho biết thân cây to cho ta gỗ. Đồ dùng nào dưới đây làm từ thực vật?', 'The plant parts lesson showed that thick trunks give us wood. Which item below is made from plants?'), [
           choice(q('Chiếc thìa bằng kim loại', 'A metal spoon'), q('Thìa kim loại không làm từ cây. Giấy vở mới làm từ gỗ cây.', 'Metal spoons do not come from plants. Notebook paper is made from wood.'), false,
             pic(g(80, 60, 1.2, SPOON)), q('Một chiếc thìa kim loại.', 'A metal spoon.')),
           choice(q('Cuốn vở viết bằng giấy', 'A paper notebook'), q('Giấy vở làm từ gỗ của cây.', 'Right. Notebook paper is made from wood.'), true,
             pic(g(80, 60, 1.1, NOTEBOOK_CLOSED)), q('Một cuốn vở giấy.', 'A paper notebook.')),
           choice(q('Chiếc chai làm từ nhựa', 'A plastic bottle'), q('Chai nhựa không làm từ cây. Cuốn vở giấy mới có nguồn gốc từ thực vật.', 'Plastic bottles are not made from plants. Paper notebooks come from trees.'), false,
             pic(g(80, 64, 1, BOTTLE)), q('Một chai nhựa.', 'A plastic bottle.'))
-        ], q('Gỗ từ cây dùng để làm bàn ghế, nhà cửa và giấy viết.', 'Wood from trees is used for furniture, houses and paper.')),
+        ], q('Gỗ từ cây dùng để làm bàn ghế, nhà cửa và giấy viết.', 'Wood from trees is used for furniture, houses and paper.'),
+          { svg: bridge([['Thân cây to', 'A thick trunk'], ['Cho ta gỗ', 'Gives us wood'], ['Gỗ làm thành đồ dùng', 'Wood becomes things we use']]),
+            alt: q('Sơ đồ nối bài: thân cây to cho ta gỗ, gỗ làm thành đồ dùng.', 'Link diagram: a thick trunk gives wood, and wood becomes things we use.') }),
         question('p-leftover', 'find-error', q('Bạn Minh lấy đầy một đĩa thịt rồi ăn dở, bỏ đi. Bạn làm sai ở đâu?', 'Minh takes a full plate of meat and throws half away. What is wrong?'), [
           choice(q('Không sai vì nhà có nhiều tiền', 'Nothing, his family has money'), q('Dù có tiền, bỏ phí thức ăn vẫn phí con vật và công nuôi trồng.', 'Even with money, wasting food wastes animals and farmers’ work.')),
           choice(q('Nên lấy thêm rau cho đĩa đầy hơn', 'He should add more vegetables too'), q('Chỉ nên lấy vừa đủ ăn. Lấy thêm rồi bỏ đi càng lãng phí.', 'Take only what you can finish. Taking more and throwing it away wastes more.')),

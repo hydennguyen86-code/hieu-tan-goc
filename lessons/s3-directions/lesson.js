@@ -24,6 +24,19 @@
   function lab(x, y, vi, en, fill, size) { return T(x, y, vi, en, { size: size || 24, weight: 800, fill: fill || INK }); }
   function art(svg, alt, text) { return { svg: svg, alt: alt, text: text }; }
   function pic(a) { return { svg: a.svg, alt: a.alt }; }
+
+  /* Sơ đồ "nối bài": ba ô chữ nối bằng mũi tên, đọc từ trên xuống. */
+  function bridge(rows) {
+    var C = [['#2563eb', '#eff6ff'], ['#0f766e', '#f0fdfa'], ['#d97706', '#fffbeb']], out = '';
+    rows.forEach(function (r, i) {
+      var y = 14 + i * 115, c = C[i];
+      if (i) out += '<path d="M200,' + (y - 34) + ' L200,' + (y - 6) + ' M193,' + (y - 15) + ' L200,' + (y - 6) + ' L207,' + (y - 15) + '" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      out += '<rect x="14" y="' + y + '" width="372" height="75" rx="12" fill="' + c[1] + '" stroke="' + c[0] + '" stroke-width="2"/>' +
+        '<g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="' + c[0] + '" font-weight="700" y="' + (y + 34) + '" font-size="22">' + r[0] + '</text>' +
+        '<text class="en" x="200" text-anchor="middle" fill="' + c[0] + '" font-weight="700" y="' + (y + 57) + '" font-size="18">' + r[1] + '</text></g>';
+    });
+    return '<svg viewBox="0 0 400 333" xmlns="http://www.w3.org/2000/svg" role="img">' + out + '</svg>';
+  }
   function withText(a, text) { return art(a.svg, a.alt, text); }
   function ground(y) { return '<rect x="0" y="' + y + '" width="400" height="' + (420 - y) + '" fill="#dcfce7"/><path d="M0,' + y + ' H400" stroke="#86efac" stroke-width="3"/>'; }
   function hill(x, y, w, h) { return '<path d="M' + x + ',' + y + ' Q' + (x + w / 2) + ',' + (y - h) + ' ' + (x + w) + ',' + y + ' Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>'; }
@@ -227,6 +240,7 @@
         { type: 'callout', kind: 'tip', text: q('Không nhìn thẳng vào Mặt Trời. Con chỉ cần biết Mặt Trời ở phía nào.', 'Never look straight at the Sun. You only need to know which side it is on.') }
       ] },
       summary: {
+        links: [{ lesson: 's3-day-night', note: q('Bài Ngày và đêm: Trái Đất quay nên Mặt Trời mọc ở đông, lặn ở tây. Bài này con dùng điều đó để tìm phương.', 'Day and night lesson: Earth spins, so the Sun rises in the east and sets in the west. This lesson uses that to find directions.') }],
         figure: summaryFig,
         keyPoints: [
           withText(rose, q('Có bốn phương: đông, tây, nam, bắc.', 'There are four main directions.')),
@@ -236,11 +250,13 @@
         ]
       },
       practice: { questions: [
-        question('p-four', 'explain', q('Bốn phương chính là những phương nào?', 'What are the four main directions?'), [
+        question('p-four', 'connect', q('Bài Ngày và đêm: Mặt Trời mọc ở phía đông, lặn ở phía tây. Bốn phương chính là những phương nào?', 'Day and night lesson: the Sun rises in the east and sets in the west. What are the four main directions?'), [
           opt('Đông, tây, nam, bắc', 'East, west, south, north', 'Bốn phương chính cố định là đông, tây, nam, bắc.', 'The four fixed directions are east, west, south and north.', true),
           opt('Trên, dưới, trái, phải', 'Up, down, left, right', 'Trái, phải đổi theo hướng con đứng. Bốn phương chính cố định là đông, tây, nam, bắc.', 'Left and right change when you turn. The four fixed directions are east, west, south, north.'),
           opt('Sáng, trưa, chiều, tối', 'Morning, noon, afternoon, night', 'Sáng, trưa, chiều, tối là các buổi trong ngày. Bốn phương là đông, tây, nam, bắc.', 'Those are times of day. The four directions are east, west, south and north.')
-        ], q('Bốn phương chính gồm đông, tây, nam và bắc.', 'The four main directions are east, west, south and north.')),
+        ], q('Bốn phương chính gồm đông, tây, nam và bắc.', 'The four main directions are east, west, south and north.'),
+          { svg: bridge([['Mặt Trời mọc: đông', 'Sunrise: east'], ['Mặt Trời lặn: tây', 'Sunset: west'], ['Thêm nam, bắc là đủ', 'Add south and north']]),
+            alt: q('Sơ đồ nối bài: Mặt Trời mọc ở phía đông, lặn ở phía tây, thêm nam và bắc là đủ bốn phương.', 'Link diagram: the Sun rises in the east and sets in the west; add south and north for all four directions.') }),
         question('p-an-sunrise', 'find-error', q('Bạn An nói buổi sáng Mặt Trời mọc ở phía tây. Bạn nói đúng hay sai?', 'An says the Sun rises in the west in the morning. Is that right?'), [
           opt('Sai, Mặt Trời mọc ở phía đông', 'Wrong, the Sun rises in the east', 'Buổi sáng Mặt Trời mọc ở phía đông.', 'In the morning the Sun rises in the east.', true),
           opt('Đúng, sáng Mặt Trời mọc phía tây', 'Right, it rises in the west', 'Mặt Trời lặn ở phía tây vào buổi chiều. Buổi sáng Mặt Trời mọc ở phía đông.', 'The Sun sets in the west in the afternoon. In the morning it rises in the east.'),
