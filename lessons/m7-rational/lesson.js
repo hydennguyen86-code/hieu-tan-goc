@@ -41,20 +41,20 @@
 
   /* Figure (why): placing fractions and the opposite pair on the line */
   var figLine = (function () {
-    var s = '<svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="250" fill="#f8fafc"/>';
-    function x(v) { return 350 + v * 96.667; }
-    s += ln(50, 130, 650, 130, INK, 3.5) + '<path d="M650,130 l-11,-6 l0,12 z" fill="' + INK + '"/>';
+    /* 400-wide so every label stays >= 18 on a phone (AGENTS.md mistake 4) */
+    var s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
+    function x(v) { return 200 + v * 58; }
+    s += ln(12, 130, 388, 130, INK, 3.5) + '<path d="M390,130 l-11,-6 l0,12 z" fill="' + INK + '"/>';
     for (var v = -3; v <= 3; v += 0.5) {
       var big = v === Math.round(v);
       s += ln(x(v), 130 - (big ? 11 : 6), x(v), 130 + (big ? 11 : 6), big ? INK : MUTED, big ? 3 : 2.5);
-      if (big) s += L(x(v), 162, String(v).replace('-', '−'), INK, 18);
+      if (big) s += L(x(v), 160, String(v).replace('-', '−'), INK, 18);
     }
-    s += '<path d="M' + x(-1.5) + ',130 A145,62 0 0 1 ' + x(1.5) + ',130" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
-    s += T(350, 36, 'hai số đối cách đều 0', 'opposites: same distance to 0', { size: 16, weight: 700, fill: PURPLE });
-    s += dot(x(-1.5), 130, 6, BLUE) + L(x(-1.5), 100, '−3/2', '#1d4ed8', 18);
-    s += dot(x(1.5), 130, 6, BLUE) + L(x(1.5), 100, '3/2', '#1d4ed8', 18);
-    s += dot(x(0.5), 130, 6, ORANGE) + L(x(0.5), 196, '1/2 = 0,5', '#c2410c', 16);
-    s += T(350, 226, 'Mỗi số hữu tỉ là một điểm. Chia đơn vị thành b phần để đặt a/b (b > 0)', 'To plot a/b (b > 0), split each unit into b equal parts', { size: 16, weight: 700, fill: MUTED });
+    s += '<path d="M' + x(-1.5) + ',130 A87,60 0 0 1 ' + x(1.5) + ',130" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
+    s += T(200, 30, 'hai số đối cách đều 0', 'opposites: same distance to 0', { size: 18, weight: 800, fill: PURPLE });
+    s += dot(x(-1.5), 130, 6, BLUE) + L(x(-1.5), 192, '−3/2', '#1d4ed8', 18);
+    s += dot(x(1.5), 130, 6, BLUE) + L(x(1.5), 192, '3/2', '#1d4ed8', 18);
+    s += dot(x(0.5), 130, 6, ORANGE) + L(x(0.5), 114, '1/2 = 0,5', '#c2410c', 18);
     return s + '</svg>';
   })();
 
@@ -74,17 +74,18 @@
 
   /* Figure (why): cutting halves and thirds into sixths to add */
   var figAdd = (function () {
-    var s = '<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="280" fill="#f8fafc"/>';
-    var x0 = 110, w = 480;
+    /* 400-wide so every label stays >= 18 on a phone (AGENTS.md mistake 4) */
+    var s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
+    var x0 = 76, w = 300;
     function bar(y, frac, color) {
-      s += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="34" rx="6" fill="#ffffff" stroke="' + INK + '" stroke-width="2.5"/>';
-      s += '<rect x="' + x0 + '" y="' + y + '" width="' + (w * frac) + '" height="34" rx="6" fill="' + color + '" fill-opacity="0.55"/>';
+      s += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="28" rx="6" fill="#ffffff" stroke="' + INK + '" stroke-width="2.5"/>';
+      s += '<rect x="' + x0 + '" y="' + y + '" width="' + (w * frac) + '" height="28" rx="6" fill="' + color + '" fill-opacity="0.55"/>';
     }
-    bar(60, 1 / 2, BLUE); bar(120, 1 / 3, ORANGE); bar(180, 5 / 6, GREEN);
-    for (var k = 1; k < 6; k++) s += ln(x0 + k * 80, 50, x0 + k * 80, 224, MUTED, 2.5, '5 5');
-    s += L(60, 82, '1/2', '#1d4ed8', 18) + L(60, 142, '1/3', '#c2410c', 18) + L(60, 202, '5/6', '#14532d', 18);
-    s += L(x0 + 120, 240, '3/6', '#14532d', 16) + L(x0 + 320, 240, '2/6', '#14532d', 16);
-    s += T(350, 266, '1/2 + 1/3 = 3/6 + 2/6 = 5/6', '1/2 + 1/3 = 3/6 + 2/6 = 5/6', { size: 17, weight: 800, fill: INK });
+    bar(22, 1 / 2, BLUE); bar(68, 1 / 3, ORANGE); bar(114, 5 / 6, GREEN);
+    for (var k = 1; k < 6; k++) s += ln(x0 + k * 50, 14, x0 + k * 50, 152, MUTED, 2.5, '5 5');
+    s += L(38, 43, '1/2', '#1d4ed8', 18) + L(38, 89, '1/3', '#c2410c', 18) + L(38, 135, '5/6', '#14532d', 18);
+    s += L(x0 + 75, 176, '3/6', '#14532d', 18) + L(x0 + 200, 176, '2/6', '#14532d', 18);
+    s += L(200, 206, '1/2 + 1/3 = 3/6 + 2/6 = 5/6', INK, 18);
     return s + '</svg>';
   })();
 
@@ -262,6 +263,54 @@
     return pic(s);
   })();
 
+  /* ---------- Open-source ideas, batch 1 (07/12/2026): adding is joining arrows on the number line.
+   * Idea only from IM K-12 Math grade 7 unit 5 (CC BY 4.0); words and pictures written here. Every x comes from nl().X(). */
+  /** curved hop on the number line from x1 to x2 (arrowhead at x2) */
+  function hop(x1, x2, y, lift, color) {
+    var cx = r1((x1 + x2) / 2), cy = y - lift, a = Math.atan2(y - cy, x2 - cx);
+    var h = function (d) { return r1(x2 - 14 * Math.cos(a + d)) + ',' + r1(y - 14 * Math.sin(a + d)); };
+    return '<path d="M' + x1 + ',' + y + ' Q' + cx + ',' + cy + ' ' + x2 + ',' + y + ' M' + h(0.5) + ' L' + x2 + ',' + y + ' L' + h(-0.5) + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  /* m7-rat-arrow-add: -2 + 5 = 3, axis -4..5, 36 px per unit, 0 at x = 184 */
+  var ARROW_ADD = { a: -2, b: 5 };
+  var picArrowAdd = (function () {
+    var n = nl(40, 364, 148, -4, 5, 1, { ls: 18 }), X = n.X, a = ARROW_ADD.a, c = a + ARROW_ADD.b, s = n.s;
+    s += L(200, 28, num(a) + ' + ' + ARROW_ADD.b + ' = ' + num(c), INK, 22);
+    s += ln(X(0), 116, X(0), 148, MUTED, 2, '5 4') + arrowR(X(0), 116, X(a), 116, BLUE) + ln(X(a), 116, X(a), 148, BLUE, 2, '5 4');
+    s += T(30, 102, '−2 (sang trái)', '-2 (left)', { size: 18, weight: 800, fill: '#1d4ed8', anchor: 'start' });
+    s += dot(X(a), 80, 5, ORANGE) + arrowR(X(a), 80, X(c), 80, ORANGE);
+    s += T(202, 52, '+5 (sang phải)', '+5 (right)', { size: 18, weight: 800, fill: '#c2410c' });
+    s += ln(X(c), 80, X(c), 148, GREEN, 2, '5 4') + '<circle class="result" data-v="' + c + '" cx="' + X(c) + '" cy="148" r="8" fill="' + GREEN + '"/>';
+    s += T(X(c), 212, 'Kết quả: 3', 'Result: 3', { size: 18, weight: 800, fill: GREEN });
+    return pic(s, 240);
+  })();
+  /* m7-rat-whatif-neg: -2 + (-5), axis -8..2, 30 px per unit, 0 at x = 308; -7 is left unlabelled (the child predicts it) */
+  var WHATIF_NEG = { a: -2, b: -5 };
+  var picWhatifNeg = (function () {
+    var n = nl(68, 368, 148, -8, 2, 1, { labels: [-8, -6, -5, -4, -3, -2, -1, 0, 1, 2], ls: 18 }), X = n.X, a = WHATIF_NEG.a, c = a + WHATIF_NEG.b, s = n.s;
+    s += L(200, 26, '−2 + (−5) = ?', INK, 22);
+    s += ln(X(0), 114, X(0), 148, MUTED, 2, '5 4') + arrowR(X(0), 114, X(a), 114, BLUE) + ln(X(a), 114, X(a), 148, BLUE, 2, '5 4');
+    s += T(392, 104, '−2 (sang trái)', '-2 (left)', { size: 18, weight: 800, fill: '#1d4ed8', anchor: 'end' });
+    s += dot(X(a), 80, 5, ORANGE) + arrowR(X(a), 80, X(c), 80, ORANGE);
+    s += T(173, 54, '−5 (sang trái tiếp)', '-5 (more left)', { size: 18, weight: 800, fill: '#c2410c' });
+    s += ln(X(c), 80, X(c), 148, PURPLE, 2, '5 4') + '<circle class="result" data-v="' + c + '" cx="' + X(c) + '" cy="148" r="8" fill="' + PURPLE + '"/>' + L(X(c), 182, '?', PURPLE, 24);
+    s += T(200, 212, 'Cách 0 mấy đơn vị?', 'How far from 0?', { size: 18, weight: 800, fill: PURPLE });
+    return pic(s, 240);
+  })();
+  /* m7-rat-err-negfrac: -3/4 + 1/2 on -1..0 in quarters, 72 px per quarter; -3/4 at x = 128, lands on -1/4 at x = 272 */
+  var ERR_NEGFRAC = { a: -3 / 4, b: 1 / 2 };
+  var picErrNegFrac = (function () {
+    var n = nl(56, 344, 148, -1, 0, 4, { labels: [-1, 0], ls: 18 }), X = n.X, a = ERR_NEGFRAC.a, c = a + ERR_NEGFRAC.b, s = n.s;
+    s += L(X(-3 / 4), 182, '−3/4', INK, 18) + L(X(-2 / 4), 182, '−2/4', INK, 18) + L(X(-1 / 4), 182, '−1/4', INK, 18);
+    s += T(20, 34, 'Mỗi ô là 1/4', 'Each step is 1/4', { size: 18, weight: 800, fill: MUTED, anchor: 'start' });
+    s += '<rect x="214" y="10" width="178" height="44" rx="10" fill="#fef2f2" stroke="' + RED + '" stroke-width="2.5"/>' + L(303, 39, '−3/4 + 1/2 ≠ −2/6', RED, 18);
+    s += hop(X(a), X(a + 1 / 4), 140, 44, ORANGE) + hop(X(a + 1 / 4), X(c), 140, 44, ORANGE);
+    s += L(200, 94, '+1/2 = +2/4', '#c2410c', 18);
+    s += dot(X(a), 148, 8, BLUE) + '<circle class="result" data-v="' + c + '" cx="' + X(c) + '" cy="148" r="8" fill="' + GREEN + '"/>';
+    s += T(X(c), 214, 'Dừng tại −1/4', 'Lands at -1/4', { size: 18, weight: 800, fill: GREEN });
+    return pic(s, 240);
+  })();
+
   /* Summary map: Q in the middle, four branches and one trap, each a small diagram + a short label */
   var figMap = (function () {
     var s = '<svg viewBox="0 0 760 540" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="540" fill="#f8fafc"/>';
@@ -310,7 +359,7 @@
 
   KL.registerLesson({
     id: 'm7-rational',
-    version: 4,
+    version: 5,
     minutes: 34,
     summary: { vi: 'Vì sao nợ 5 nghìn lại "nhỏ hơn" nợ 2 nghìn, và vì sao cộng 1/2 với 1/3 không thể ra 2/5.', en: 'Why owing 5 thousand is "less" than owing 2 thousand, and why adding 1/2 and 1/3 cannot give 2/5.' },
 
@@ -378,11 +427,12 @@
             { svg: picFrac, alt: { vi: 'Thanh tô 1/2 và thanh tô 3/4; dòng chữ: a/b với a, b nguyên, b ≠ 0.', en: 'A bar with 1/2 shaded and a bar with 3/4 shaded; the line: a/b with integers a, b and b ≠ 0.' },
               text: { vi: 'Phân số như 1/2, 3/4 diễn phần chia đều. Gộp cả hai: số viết được dạng a/b với a, b nguyên, b ≠ 0.', en: 'Fractions like 1/2, 3/4 show equal shares. Combine both: numbers writable as a/b with integers a, b and b ≠ 0.' } },
             { svg: picSets, alt: { vi: 'Ba vòng lồng nhau: ℕ chứa 0 và 5, ℤ chứa thêm −2, ℚ chứa thêm 1/2 và −3/4. Dưới: 5 = 5/1, −2 = −2/1.', en: 'Three nested rings: ℕ holds 0 and 5, ℤ also holds −2, ℚ also holds 1/2 and −3/4. Below: 5 = 5/1, −2 = −2/1.' },
-              text: { vi: 'Đó là **số hữu tỉ**, tập hợp **ℚ**. Mọi số nguyên, mọi phân số đều thuộc ℚ: 5 = 5/1, −2 = −2/1.', en: 'Those are the **rational numbers**, the set **ℚ**. Every integer and every fraction is in ℚ: 5 = 5/1, −2 = −2/1.' } }
+              text: { vi: 'Đó là **số hữu tỉ**, tập hợp **ℚ**. Mọi số nguyên, mọi phân số đều thuộc ℚ: 5 = 5/1, −2 = −2/1.', en: 'Those are the **rational numbers**, the set **ℚ**. Every integer and every fraction is in ℚ: 5 = 5/1, −2 = −2/1.' } },
+            /* was a separate figure block; joined to this chain so the why step stays at 14 blocks (AGENTS.md mistake 3) */
+            { svg: figLine,
+              alt: { vi: 'Trục số từ −3 đến 3 chia nửa đơn vị. Điểm −3/2 và 3/2 đối nhau qua 0, cách 0 bằng nhau; điểm 1/2 = 0,5.', en: 'A number line from -3 to 3 in half units. The points -3/2 and 3/2 are opposites across 0 at equal distance; the point 1/2 = 0.5.' },
+              text: { vi: 'Mỗi số hữu tỉ là một điểm trên trục số.', en: 'Each rational number is one point on the number line.' } }
           ] },
-          { type: 'figure', svg: figLine,
-            alt: { vi: 'Trục số từ −3 đến 3 chia nửa đơn vị. Điểm −3/2 và 3/2 đối nhau qua 0, cách 0 bằng nhau; điểm 1/2 = 0,5.', en: 'A number line from -3 to 3 in half units. The points -3/2 and 3/2 are opposites across 0 at equal distance; the point 1/2 = 0.5.' },
-            caption: { vi: 'Mỗi số hữu tỉ là một điểm trên trục số.', en: 'Each rational number is one point on the number line.' } },
           { type: 'check', question: { id: 'c-place', type: 'mcq',
             prompt: { vi: 'Điểm biểu diễn số −3/2 trên trục số nằm ở đâu?', en: 'Where does the point for -3/2 sit on the number line?' },
             options: [
@@ -411,19 +461,41 @@
               { text: { vi: '−2/3 = −3/4', en: '-2/3 = -3/4' }, feedback: { vi: 'Hai phân số chỉ bằng nhau khi quy đồng về cùng mẫu mà tử số cũng bằng nhau. Ở đây −8/12 khác −9/12. Nhìn hình thì hai điểm không trùng nhau.', en: 'Two fractions are equal only if a common denominator gives the same numerator: -8/12 differs from -9/12. In the picture the points do not coincide.' } }
             ],
             explain: { vi: 'Muốn so sánh số hữu tỉ âm, ta quy đồng về mẫu dương. Số nào có tử số lớn hơn thì số đó lớn hơn (ít âm hơn).', en: 'To compare negative rationals: use a common positive denominator; the larger numerator is the larger (less negative) number.' } } },
-          { type: 'text', text: { vi: 'Cộng số dương: đi sang phải. Cộng số âm: đi sang trái. Trừ một số là cộng số đối của nó: 3 − 5 = 3 + (−5) = −2. Vậy trừ quay về cộng.', en: 'Adding a positive: step right. Adding a negative: step left. Subtracting a number is adding its opposite: 3 - 5 = 3 + (-5) = -2. So subtraction turns into addition.' } },
+          /* m7-rat-arrow-add replaces the old text block; its caption keeps every idea of that text */
+          { type: 'figure', id: 'm7-rat-arrow-add', svg: picArrowAdd,
+            alt: { vi: 'Trục số minh hoạ −2 + 5 = 3 bằng hai mũi tên nối nhau: mũi tên xanh từ 0 sang trái tới −2, mũi tên cam nối tiếp sang phải 5 đơn vị tới 3.', en: 'Number line showing -2 + 5 = 3 with two joined arrows: a blue arrow left from 0 to -2, then an orange arrow right 5 units to 3.' },
+            caption: { vi: 'Cộng trên trục số là nối hai mũi tên: dương sang phải, âm sang trái. Ví dụ: −2 + 5 = 3. Trừ một số là cộng số đối của nó: 3 − 5 = 3 + (−5) = −2.', en: 'Adding on a number line joins two arrows: positive goes right, negative goes left. Example: -2 + 5 = 3. Subtracting a number is adding its opposite: 3 - 5 = 3 + (-5) = -2.' } },
+          { type: 'check', question: { id: 'm7-rat-whatif-neg', type: 'mcq', kind: 'what-if',
+            figure: { svg: picWhatifNeg, alt: { vi: 'Trục số có mũi tên xanh từ 0 sang trái 2 đơn vị, nối tiếp mũi tên cam sang trái 5 đơn vị tới dấu hỏi.', en: 'Number line with a blue arrow 2 units left from 0, followed by an orange arrow 5 units further left to a question mark.' } },
+            prompt: { vi: 'Đổi dấu số thứ hai trong ví dụ −2 + 5 thành −2 + (−5). Không cần tính vội, kết quả là số gì và cách 0 bao xa?', en: 'Change the sign of the second number in -2 + 5 to get -2 + (-5). Before calculating, is the result negative or positive, and how far from 0?' },
+            options: [
+              { text: { vi: 'Số âm, cách 0 đúng 7 đơn vị về bên trái', en: 'Negative, exactly 7 units to the left of 0' }, correct: true, feedback: { vi: 'Cả hai mũi tên đều đi sang trái: 2 bước rồi thêm 5 bước nữa, dừng tại −7, cách 0 là 7 đơn vị.', en: 'Both arrows go left: 2 units then 5 more units, landing at -7, which is 7 units from 0.' } },
+              { text: { vi: 'Số dương, cách 0 đúng 7 đơn vị về bên phải', en: 'Positive, exactly 7 units to the right of 0' }, feedback: { vi: 'Hai số âm nhân nhau mới dương. Còn cộng hai số âm là nối hai mũi tên cùng sang trái nên kết quả vẫn âm.', en: 'Multiplying two negatives gives a positive, but adding two negatives joins two left arrows, so the sum stays negative.' } },
+              { text: { vi: 'Số âm, cách 0 đúng 3 đơn vị về bên trái', en: 'Negative, exactly 3 units to the left of 0' }, feedback: { vi: '3 là khoảng cách khi hai mũi tên ngược chiều (−2 + 5). Ở đây cả hai cùng sang trái nên cộng độ dài: 2 + 5 = 7.', en: '3 is the distance when arrows go opposite ways (-2 + 5). Here both go left, so lengths add: 2 + 5 = 7.' } }
+            ],
+            explain: { vi: '−2 + (−5) = −7. Hai mũi tên cùng đi sang trái nối dài thêm, nên kết quả âm và cách 0 là 2 + 5 = 7 đơn vị.', en: '-2 + (-5) = -7. Two left-pointing arrows extend together, so the sum is negative and 2 + 5 = 7 units from 0.' } } },
           { type: 'chain', title: { vi: 'Vì sao khi cộng phân số phải cùng cỡ miếng?', en: 'Adding fractions: why the same piece size?' }, items: [
             { svg: picSizes, alt: { vi: 'Thanh 1/2 có 2 ô to, thanh 1/3 có 3 ô nhỏ hơn: hai cỡ miếng khác nhau.', en: 'The 1/2 bar has 2 big cells, the 1/3 bar 3 smaller cells: two different piece sizes.' },
               text: { vi: '1/2 là một miếng cỡ "nửa", 1/3 là một miếng cỡ "phần ba". Hai cỡ khác nhau thì chưa đếm gộp được.', en: '1/2 is one piece of size "half", 1/3 is one piece of size "third". Different sizes cannot be counted together yet.' } },
             { svg: picSixths, alt: { vi: 'Vạch đứt cắt cả hai thanh thành phần sáu: 1/2 = 3/6, 1/3 = 2/6.', en: 'Dashed lines cut both bars into sixths: 1/2 = 3/6, 1/3 = 2/6.' },
               text: { vi: 'Cắt cả hai thành miếng cỡ 1/6: 1/2 = 3/6, 1/3 = 2/6. Giờ cùng cỡ, đếm được: 3 + 2 = 5 miếng.', en: 'Cut both into pieces of size 1/6: 1/2 = 3/6, 1/3 = 2/6. Same size now, so count: 3 + 2 = 5 pieces.' } },
             { svg: picSum, alt: { vi: 'Thanh 6 ô: 3 ô xanh và 2 ô cam, tức 3/6 + 2/6 = 5/6; dưới là công thức tổng quát.', en: 'A bar of 6 cells: 3 blue and 2 orange, so 3/6 + 2/6 = 5/6; below is the general formula.' },
-              text: { vi: 'Vậy 1/2 + 1/3 = 5/6. Tổng quát: a/b + c/d = (a×d + c×b)/(b×d). Phép trừ làm tương tự, hoặc cộng số đối.', en: 'So 1/2 + 1/3 = 5/6. In general: a/b + c/d = (a×d + c×b)/(b×d). Subtract the same way, or add the opposite.' } }
+              text: { vi: 'Vậy 1/2 + 1/3 = 5/6. Tổng quát: a/b + c/d = (a×d + c×b)/(b×d). Phép trừ làm tương tự, hoặc cộng số đối.', en: 'So 1/2 + 1/3 = 5/6. In general: a/b + c/d = (a×d + c×b)/(b×d). Subtract the same way, or add the opposite.' } },
+            /* was a separate figure block; joined to this chain so the why step stays at 14 blocks (AGENTS.md mistake 3) */
+            { svg: figAdd,
+              alt: { vi: 'Ba thanh bằng nhau: thanh 1 tô 1/2, thanh 2 tô 1/3, thanh 3 cắt thành 6 ô và tô 5 ô. Các vạch đứt cho thấy 1/2 = 3/6 và 1/3 = 2/6.', en: 'Three equal bars: the first shades 1/2, the second 1/3, the third is cut into 6 cells with 5 shaded. Dashed lines show 1/2 = 3/6 and 1/3 = 2/6.' },
+              text: { vi: 'Cùng cỡ miếng 1/6 thì mới cộng được tử số.', en: 'Only with the same piece size 1/6 can the numerators add.' } }
           ] },
-          { type: 'figure', svg: figAdd,
-            alt: { vi: 'Ba thanh bằng nhau: thanh 1 tô 1/2, thanh 2 tô 1/3, thanh 3 cắt thành 6 ô và tô 5 ô. Các vạch đứt cho thấy 1/2 = 3/6 và 1/3 = 2/6.', en: 'Three equal bars: the first shades 1/2, the second 1/3, the third is cut into 6 cells with 5 shaded. Dashed lines show 1/2 = 3/6 and 1/3 = 2/6.' },
-            caption: { vi: 'Cùng cỡ miếng 1/6 thì mới cộng được tử số.', en: 'Only with the same piece size 1/6 can the numerators add.' } },
           { type: 'callout', kind: 'myth', text: { vi: '**"1/2 + 1/3 = 2/5" (cộng tử với tử, mẫu với mẫu).** Sai. Thêm một lượng dương mà 2/5 lại nhỏ hơn 1/2: vô lí. Phải quy đồng mẫu rồi mới cộng tử số. (Nhân mới là tử nhân tử, mẫu nhân mẫu.)', en: '**"1/2 + 1/3 = 2/5" (add top to top, bottom to bottom).** Wrong. You add a positive amount, yet 2/5 is smaller than 1/2: absurd. Use a common denominator, then add the numerators. (Only multiplication is top×top, bottom×bottom.)' } },
+          { type: 'check', question: { id: 'm7-rat-err-negfrac', type: 'mcq', kind: 'find-error',
+            figure: { svg: picErrNegFrac, alt: { vi: 'Trục số từ −1 đến 0 chia 4 ô bằng nhau. Từ −3/4, mũi tên cam đi sang phải 2 ô (+2/4) dừng tại −1/4; khung đỏ ghi phép tính sai: −3/4 + 1/2 ≠ −2/6.', en: 'Number line from -1 to 0 in quarters. From -3/4, an orange arrow steps right 2 ticks (+2/4) to -1/4; a red box marks the wrong sum: -3/4 + 1/2 is not -2/6.' } },
+            prompt: { vi: 'Bạn Minh tính −3/4 + 1/2 = (−3 + 1)/(4 + 2) = −2/6. Nhìn trục số chia phần tư, Minh sai ở đâu?', en: 'Minh calculates -3/4 + 1/2 = (-3 + 1)/(4 + 2) = -2/6. Looking at the number line in quarters, where did Minh go wrong?' },
+            options: [
+              { text: { vi: 'Không được cộng mẫu với mẫu; phải quy đồng 1/2 = 2/4 để ra −1/4', en: 'Never add denominators; rewrite 1/2 = 2/4 first to get -1/4' }, correct: true, feedback: { vi: 'Trên trục chia phần tư, từ −3/4 đi sang phải 2 ô (tức 2/4) sẽ dừng tại −1/4.', en: 'On the line in quarters, stepping right 2 ticks (2/4) from -3/4 lands on -1/4.' } },
+              { text: { vi: 'Minh sai vì quên đổi dấu trừ của −3/4 thành dấu cộng', en: 'Minh forgot to flip the minus sign of -3/4 to a plus' }, feedback: { vi: 'Dấu trừ của −3/4 phải giữ nguyên. Lỗi của Minh là cộng hai mẫu số thay vì quy đồng về cùng mẫu 4.', en: 'The minus sign on -3/4 must stay. Minh\'s error was adding denominators instead of using common denominator 4.' } },
+              { text: { vi: 'Minh tính đúng cách, chỉ cần đổi kết quả thành +1/4 là xong', en: 'Minh\'s method is right, just change the answer to +1/4' }, feedback: { vi: 'Không được cộng mẫu với mẫu. Hơn nữa 1/2 < 3/4 nên điểm đến vẫn nằm bên trái 0, là −1/4 chứ không phải +1/4.', en: 'Never add denominators. Also 1/2 < 3/4, so the landing point stays left of 0 at -1/4, not +1/4.' } }
+            ],
+            explain: { vi: 'Quy đồng mẫu số chung 4: −3/4 + 1/2 = −3/4 + 2/4 = −1/4. Không bao giờ cộng mẫu số với mẫu số.', en: 'Use common denominator 4: -3/4 + 1/2 = -3/4 + 2/4 = -1/4. Never add denominators together.' } } },
           { type: 'chain', title: { vi: 'Nhân và chia', en: 'Multiplying and dividing' }, items: [
             { svg: picHalfThird, alt: { vi: 'Lưới 6 ô (3 cột, 2 hàng): cột đầu là 1/3, nửa trên của nó tô đậm là 1 ô. 1/2 × 1/3 = 1/6.', en: 'A grid of 6 cells (3 columns, 2 rows): the first column is 1/3, its dark top half is 1 cell. 1/2 × 1/3 = 1/6.' },
               text: { vi: '1/2 × 1/3: lấy nửa của một phần ba, được 1 ô trong 6 ô. Ô lấy: 1×1, tổng ô: 2×3.', en: '1/2 × 1/3: take half of a third, which is 1 cell out of 6. Taken cells: 1×1, all cells: 2×3.' } },

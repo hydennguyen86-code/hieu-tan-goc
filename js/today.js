@@ -34,8 +34,8 @@
    * The vi/en text completes "Con còn nhầm …" / "You still mix up …". */
   function S(id, lesson, vi, en, qs) { return { id: id, lesson: lesson, name: { vi: vi, en: en }, qs: qs.split(' ') }; }
   var SKILLS = [
-    S('r-sign', 'm7-rational', 'dấu khi cộng, nhân số hữu tỉ', 'signs when adding or multiplying rational numbers', 'p-sign p-temp p-water p-whatif a-bank a-flood'),
-    S('r-frac', 'm7-rational', 'cách cộng, nhân, chia phân số', 'how to add, multiply and divide fractions', 'c-mult p-error p-div a-cups'),
+    S('r-sign', 'm7-rational', 'dấu khi cộng, nhân số hữu tỉ', 'signs when adding or multiplying rational numbers', 'p-sign p-temp p-water p-whatif m7-rat-whatif-neg a-bank a-flood'),
+    S('r-frac', 'm7-rational', 'cách cộng, nhân, chia phân số', 'how to add, multiply and divide fractions', 'c-mult m7-rat-err-negfrac p-error p-div a-cups'),
     S('r-order', 'm7-rational', 'so sánh số hữu tỉ trên trục số', 'comparing rational numbers on the number line', 'c-place c-compare p-classify p-order a-temp a-mixed'),
     S('ang-pair', 'm7-angles', 'góc đối đỉnh với góc kề bù', 'vertical angles and supplementary adjacent angles', 'c-adj p-sort p-fan p-whatif p-total p-compute p-multi a-chair a-scissors'),
     S('ang-proof', 'm7-angles', 'lập luận thay cho đo góc', 'reasoning instead of measuring angles', 'c-proof p-measure a-measure'),
