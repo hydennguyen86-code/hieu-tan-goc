@@ -12,7 +12,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Số và phép tính | m3-mul-div | `md-rem` phép chia có dư | 9 | — | — | 8 | — |
 | Số và phép tính | m3-fractions | `fr-equal` một phần mấy: các phần phải bằng nhau | 5 | — | — | 4 | — |
 | Số và phép tính | m3-fractions | `fr-compare` so sánh một phần hai, một phần ba, một phần tư | 5 | — | — | 4 | — |
-| Số và phép tính | m3-fractions | `fr-of` tìm một phần mấy của một số | 3 | — | — | 2 | — |
+| Số và phép tính | m3-fractions | `fr-of` tìm một phần mấy của một số | 3 | 4 | — | 6 | — |
 | Các số đến 10 000 | m3-numbers-10000 | `n4-read` đọc, viết và phân tích số có bốn chữ số | 6 | — | t1×5 | 5 | — |
 | Các số đến 10 000 | m3-numbers-10000 | `n4-compare` so sánh, sắp xếp số có bốn chữ số | 4 | — | t1×4 | 3 | — |
 | Các số đến 10 000 | m3-numbers-10000 | `n4-round` làm tròn số đến hàng chục, hàng trăm | 4 | — | t1×3 | 3 | — |
@@ -32,17 +32,17 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Đo lường, thời gian và tiền | m3-km | `km-unit` chọn đơn vị đo độ dài cho hợp lý | 7 | — | — | 6 | — |
 | Đo lường, thời gian và tiền | m3-clock | `ck-read` cách xem giờ trên đồng hồ | 6 | — | t4×3 | 5 | — |
 | Đo lường, thời gian và tiền | m3-clock | `ck-dur` cách tính khoảng thời gian | 5 | — | t4×2 | 4 | — |
-| Đo lường, thời gian và tiền | m3-clock | `ck-cal` ngày, tháng, năm trên tờ lịch | 3 | — | t4×4 | 2 | — |
+| Đo lường, thời gian và tiền | m3-clock | `ck-cal` ngày, tháng, năm trên tờ lịch | 3 | 4 | t4×4 | 6 | — |
 | Đo lường, thời gian và tiền | m3-money | `mo-count` đếm và so sánh tiền | 7 | — | t1×1, t4×2 | 6 | — |
 | Đo lường, thời gian và tiền | m3-money | `mo-change` tính tiền trả lại | 4 | — | t4×1 | 3 | — |
 | Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-mul` nhân số có năm chữ số với số có một chữ số | 5 | — | t4×2 | 4 | — |
 | Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-div` chia số có năm chữ số cho số có một chữ số | 8 | — | t4×4, t5×1 | 7 | — |
-| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-story` bài toán nhân, chia có hai bước | 3 | — | — | 2 | — |
+| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-story` bài toán nhân, chia có hai bước | 3 | 4 | — | 6 | — |
 | Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-order` thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau | 6 | — | t5×1 | 5 | 4 |
 | Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-left` biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia | 8 | — | — | 7 | 4 |
 | Hình học | m3-perimeter-area | `pa-peri` chu vi hình chữ nhật, hình vuông | 5 | — | t2×5, t5×1 | 4 | — |
 | Hình học | m3-perimeter-area | `pa-area` diện tích hình chữ nhật | 6 | — | t2×5, t5×1 | 5 | — |
-| Hình học | m3-perimeter-area | `pa-which` khi nào tính chu vi, khi nào tính diện tích | 3 | — | — | 2 | — |
+| Hình học | m3-perimeter-area | `pa-which` khi nào tính chu vi, khi nào tính diện tích | 3 | 4 | — | 6 | — |
 | Hình học | m3-symmetry | `sy-axis` đường đối xứng của một hình | 9 | — | — | 8 | — |
 | Hình học | m3-symmetry | `sy-solid` khối lập phương, khối hộp, khối trụ, khối cầu | 4 | — | — | 3 | — |
 | Thống kê và xác suất | m3-data-tables | `dt-read` tìm đúng ô trong bảng số liệu | 9 | — | t5×2 | 8 | — |
@@ -114,17 +114,17 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương I · Số hữu tỉ | m7-rational | `r-frac` cách cộng, nhân, chia phân số | 4 | 4 | — | 7 | 4 |
 | Chương I · Số hữu tỉ | m7-rational | `r-order` so sánh số hữu tỉ trên trục số | 6 | — | — | 5 | — |
 | Chương I · Số hữu tỉ | m7-powers | `pow-sign` dấu của luỹ thừa có cơ số âm | 7 | 1 | — | 7 | 3 |
-| Chương I · Số hữu tỉ | m7-powers | `pow-rules` nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa | 3 | — | — | 2 | 4 |
-| Chương I · Số hữu tỉ | m7-powers | `pow-value` cách tính giá trị của một luỹ thừa | 3 | — | — | 2 | 3 |
+| Chương I · Số hữu tỉ | m7-powers | `pow-rules` nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa | 3 | 4 | — | 6 | 4 |
+| Chương I · Số hữu tỉ | m7-powers | `pow-value` cách tính giá trị của một luỹ thừa | 3 | 4 | — | 6 | 3 |
 | Chương I · Số hữu tỉ | m7-order-transpose | `ot-order` thứ tự thực hiện các phép tính | 8 | — | — | 7 | 3 |
 | Chương I · Số hữu tỉ | m7-order-transpose | `ot-move` quy tắc chuyển vế khi tìm x | 5 | — | — | 4 | 3 |
 | Chương II · Số thực | m7-real | `real-sqrt` căn bậc hai số học | 6 | 7 | — | 12 | 3 |
 | Chương II · Số thực | m7-real | `real-sets` số vô tỉ, số thực và giá trị tuyệt đối | 4 | 1 | — | 4 | 3 |
-| Chương II · Số thực | m7-real | `real-line` vị trí số thực trên trục số | 2 | — | — | 1 | — |
+| Chương II · Số thực | m7-real | `real-line` vị trí số thực trên trục số | 2 | 4 | — | 5 | — |
 | Chương II · Số thực | m7-real | `real-round` cách làm tròn số | 2 | 2 | — | 3 | 3 |
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-pair` góc đối đỉnh với góc kề bù | 9 | — | — | 8 | 3 |
-| Chương III · Góc và đường thẳng song song | m7-angles | `ang-proof` lập luận thay cho đo góc | 3 | — | — | 2 | — |
-| Chương III · Góc và đường thẳng song song | m7-angles | `ang-bisect` tia phân giác của góc | 2 | — | — | 1 | 3 |
+| Chương III · Góc và đường thẳng song song | m7-angles | `ang-proof` lập luận thay cho đo góc | 3 | 4 | — | 6 | — |
+| Chương III · Góc và đường thẳng song song | m7-angles | `ang-bisect` tia phân giác của góc | 2 | 4 | — | 5 | 3 |
 | Chương III · Góc và đường thẳng song song | m7-parallel | `par-pairs` cặp góc so le trong, đồng vị | 6 | — | — | 5 | 3 |
 | Chương III · Góc và đường thẳng song song | m7-parallel | `par-test` cách dùng góc để kiểm tra hai đường song song | 6 | — | — | 5 | — |
 | Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-sum` tổng ba góc của tam giác | 5 | — | — | 4 | 3 |
@@ -135,7 +135,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương IV · Tam giác bằng nhau | m7-isosceles | `iso-axis` trục đối xứng và đường trung trực của tam giác cân | 5 | — | — | 4 | — |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-kind` loại dữ liệu và cách thu thập cho đại diện | 5 | — | — | 4 | — |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-pie` cách đọc và vẽ biểu đồ hình quạt tròn | 6 | 3 | — | 8 | 3 |
-| Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-line` cách đọc biểu đồ đoạn thẳng | 3 | — | — | 2 | — |
+| Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-line` cách đọc biểu đồ đoạn thẳng | 3 | 4 | — | 6 | — |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-cross` nhân chéo trong tỉ lệ thức | 9 | — | t1×6, t5×1 | 8 | 3 |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-share` chia theo tỉ lệ bằng dãy tỉ số bằng nhau | 4 | — | t1×5, t5×1 | 3 | 3 |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-kind` tỉ lệ thuận với tỉ lệ nghịch | 6 | — | t1×2 | 5 | — |
@@ -144,10 +144,10 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-algebraic-expressions | `aexpr-words` lập biểu thức đại số từ lời văn, tình huống | 11 | — | t2×3 | 10 | — |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-value` dấu khi thay số âm vào đa thức | 6 | — | t2×2, t5×1 | 5 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-collect` cách thu gọn, sắp xếp và tìm bậc của đa thức | 5 | — | t2×4, t5×1 | 4 | — |
-| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-root` nghiệm của đa thức | 2 | — | t2×2 | 1 | 3 |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-root` nghiệm của đa thức | 2 | 4 | t2×2 | 5 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-addsub` dấu khi cộng, trừ đa thức | 6 | — | t2×3 | 5 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-mul` cách nhân đơn thức, đa thức | 6 | — | t2×4 | 5 | 3 |
-| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-check` cách thử lại kết quả bằng một số cụ thể | 2 | — | — | 1 | 3 |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-check` cách thử lại kết quả bằng một số cụ thể | 2 | 4 | — | 5 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-division | `pdiv-mono` chia đơn thức cho đơn thức, đa thức cho đơn thức | 6 | — | t2×2 | 5 | — |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-division | `pdiv-long` chia đa thức một biến: thương, dư và thử lại | 9 | — | t2×2 | 8 | — |
 | Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-kind` biến cố chắc chắn, không thể, ngẫu nhiên | 4 | 1 | t3×6 | 4 | — |
@@ -156,13 +156,13 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-angle` góc đối diện với cạnh lớn hơn | 4 | — | t3×5, t5×1 | 3 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-perp` đường vuông góc và đường xiên | 5 | — | t3×4 | 4 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-centroid` trung tuyến và trọng tâm | 5 | — | t4×5, t5×1 | 4 | 3 |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-bisector` giao điểm ba đường phân giác | 3 | — | t4×2 | 2 | — |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-bisector` giao điểm ba đường phân giác | 3 | 4 | t4×2 | 6 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-tell` trọng tâm với giao điểm ba đường phân giác | 4 | — | — | 3 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-foot` đường cao và trực tâm, nhất là trong tam giác tù | 10 | — | — | 9 | — |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-circum` điểm cách đều ba đỉnh (giao ba đường trung trực) | 3 | — | — | 2 | — |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `box-cube` hình hộp chữ nhật, hình lập phương: yếu tố và thể tích | 3 | — | t5×5 | 2 | 4 |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-faces` mặt, cạnh và hình khai triển của lăng trụ | 3 | — | t5×2 | 2 | 4 |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | — | t5×3 | 1 | 2 |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-circum` điểm cách đều ba đỉnh (giao ba đường trung trực) | 3 | 4 | — | 6 | — |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `box-cube` hình hộp chữ nhật, hình lập phương: yếu tố và thể tích | 3 | 4 | t5×5 | 6 | 4 |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-faces` mặt, cạnh và hình khai triển của lăng trụ | 3 | 4 | t5×2 | 6 | 4 |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | 4 | t5×3 | 5 | 2 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | — | t5×3 | 5 | — |
 
 54 kỹ năng, 283 câu bài đã gắn kỹ năng.
@@ -219,7 +219,6 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 - `real-sqrt` (căn bậc hai số học): chưa có câu trong đề thi thử.
 - `real-sets` (số vô tỉ, số thực và giá trị tuyệt đối): chưa có câu trong đề thi thử.
 - `real-line` (vị trí số thực trên trục số): chưa có câu trong đề thi thử.
-- `real-line` (vị trí số thực trên trục số): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
 - `real-round` (cách làm tròn số): chưa có câu trong đề thi thử.
 - `ang-pair` (góc đối đỉnh với góc kề bù): chưa có câu trong đề thi thử.
 - `ang-proof` (lập luận thay cho đo góc): chưa có câu trong đề thi thử.
