@@ -166,15 +166,15 @@
     s += '<line x1="' + G.x0 + '" y1="' + G.y(TMAX) + '" x2="' + G.x0 + '" y2="' + G.y(TMIN) + '" stroke="' + GLASS + '" stroke-width="2.5"/>';
     [[BOIL, '#b91c1c'], [MELT, '#1d4ed8']].forEach(function (m) {
       s += '<line class="mark-' + m[0] + '" x1="' + G.x0 + '" y1="' + G.y(m[0]) + '" x2="' + G.x1 + '" y2="' + G.y(m[0]) + '" stroke="' + m[1] + '" stroke-width="1.5" stroke-dasharray="5 5"/>';
-      s += '<text x="' + (G.x0 - 6) + '" y="' + n1(G.y(m[0]) + 6) + '" text-anchor="end" font-size="17" font-weight="800" fill="' + m[1] + '">' + m[0] + ' °C</text>';
+      s += '<text x="' + (G.x0 - 6) + '" y="' + n1(G.y(m[0]) + 6) + '" text-anchor="end" font-size="18" font-weight="800" fill="' + m[1] + '">' + m[0] + ' °C</text>';
     });
-    s += '<text x="' + (G.x0 - 6) + '" y="' + n1(G.y(TMAX) + 6) + '" text-anchor="end" font-size="16" fill="' + MUTED + '">' + TMAX + '</text>';
-    s += '<text x="' + (G.x0 - 6) + '" y="' + n1(G.y(TMIN) + 6) + '" text-anchor="end" font-size="16" fill="' + MUTED + '">−' + (-TMIN) + '</text>';
-    s += T(n1((G.x0 + G.x1) / 2), 214, 'thời gian (số lần đun)', 'time (heat presses)', { size: 16, fill: MUTED });
+    s += '<text x="' + (G.x0 - 6) + '" y="' + n1(G.y(TMAX) + 6) + '" text-anchor="end" font-size="18" fill="' + MUTED + '">' + TMAX + '</text>';
+    s += '<text x="' + (G.x0 - 6) + '" y="' + n1(G.y(TMIN) + 6) + '" text-anchor="end" font-size="18" fill="' + MUTED + '">−' + (-TMIN) + '</text>';
+    s += T(n1((G.x0 + G.x1) / 2), 214, 'thời gian (số lần đun)', 'time (heat presses)', { size: 18, fill: MUTED });
     if (opts.labels) {
       var mx = G.x0 + 3.5 * dx, bx = G.x0 + 17.5 * dx;
-      s += T(n1(mx), n1(G.y(MELT) - 26), 'nóng chảy', 'melting', { size: 16, weight: 800, fill: '#1d4ed8' });
-      s += T(n1(bx), n1(G.y(BOIL) + 24), 'sôi', 'boiling', { size: 16, weight: 800, fill: '#b91c1c' });
+      s += T(n1(mx), n1(G.y(MELT) - 26), 'nóng chảy', 'melting', { size: 18, weight: 800, fill: '#1d4ed8' });
+      s += T(n1(bx), n1(G.y(BOIL) + 24), 'sôi', 'boiling', { size: 18, weight: 800, fill: '#b91c1c' });
     }
     /* the line, coloured by state */
     var COL = { 'solid': '#2563eb', 'solid-liquid': '#2563eb', 'liquid': '#0d9488', 'liquid-gas': '#b91c1c', 'gas': '#7c3aed' };
@@ -229,8 +229,8 @@
       var big = d === MELT || d === BOIL;
       s += '<line x1="' + (x + 10) + '" y1="' + thermoY(d) + '" x2="' + (x + (big ? 24 : 17)) + '" y2="' + thermoY(d) + '" stroke="' + GLASS + '" stroke-width="' + (big ? 3 : 2) + '"/>';
     }
-    s += '<text x="' + (x + 27) + '" y="' + n1(thermoY(BOIL) + 6) + '" font-size="16" font-weight="800" fill="#b91c1c">100 °C</text>';
-    s += '<text x="' + (x + 27) + '" y="' + n1(thermoY(MELT) + 6) + '" font-size="16" font-weight="800" fill="#1d4ed8">0 °C</text>';
+    s += '<text x="' + (x + 27) + '" y="' + n1(thermoY(BOIL) + 6) + '" font-size="18" font-weight="800" fill="#b91c1c">100 °C</text>';
+    s += '<text x="' + (x + 27) + '" y="' + n1(thermoY(MELT) + 6) + '" font-size="18" font-weight="800" fill="#1d4ed8">0 °C</text>';
     return s;
   }
   function deg(t) { return (t < 0 ? '−' + (-t) : String(t)) + ' °C'; }
@@ -241,8 +241,8 @@
     s += thermometer(40, rec.temp);
     s += box(124, 66, 10, rec, { motion: true, fill: '#ffffff' });
     s += flask(290, 206, 92, 140, rec);
-    s += T(194, 228, 'mô hình hạt', 'particle model', { size: 16, fill: MUTED });
-    s += T(336, 228, 'bình kín', 'closed jar', { size: 16, fill: MUTED });
+    s += T(194, 228, 'mô hình hạt', 'particle model', { size: 18, fill: MUTED });
+    s += T(336, 228, 'bình kín', 'closed jar', { size: 18, fill: MUTED });
     return '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
   }
 

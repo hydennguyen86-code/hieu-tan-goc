@@ -70,12 +70,12 @@
   function wheel(cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#334155"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r / 3).toFixed(1) + '" fill="#cbd5e1"/>'; }
   function magnet(x, y, w, h) {
     return rect(x, y, w / 2, h, RED, null, 3) + rect(x + w / 2, y, w / 2, h, BLUE, null, 3) +
-      '<text x="' + (x + w / 4) + '" y="' + (y + h / 2 + 6) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">N</text>' +
-      '<text x="' + (x + 3 * w / 4) + '" y="' + (y + h / 2 + 6) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">S</text>';
+      '<text x="' + (x + w / 4) + '" y="' + (y + h / 2 + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">N</text>' +
+      '<text x="' + (x + 3 * w / 4) + '" y="' + (y + h / 2 + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">S</text>';
   }
   function clip(x, y) { return '<path d="M' + (x + 30) + ',' + (y + 4) + ' L' + (x + 4) + ',' + (y + 4) + ' Q' + x + ',' + (y + 4) + ' ' + x + ',' + (y + 9) + ' Q' + x + ',' + (y + 14) + ' ' + (x + 4) + ',' + (y + 14) + ' L' + (x + 26) + ',' + (y + 14) + '" fill="none" stroke="#475569" stroke-width="3"/>' +
     '<path d="M' + (x + 8) + ',' + (y + 9) + ' L' + (x + 32) + ',' + (y + 9) + ' Q' + (x + 36) + ',' + (y + 9) + ' ' + (x + 36) + ',' + (y + 4) + ' Q' + (x + 36) + ',' + y + ' ' + (x + 32) + ',' + y + ' L' + (x + 6) + ',' + y + '" fill="none" stroke="#475569" stroke-width="3"/>'; }
-  var L16 = { size: 16, weight: 700, fill: INK }, L18 = { size: 18, weight: 800, fill: INK };
+  var L16 = { size: 18, weight: 700, fill: INK }, L18 = { size: 18, weight: 800, fill: INK };
   function o(base, more) { var r = {}, k; for (k in base) r[k] = base[k]; for (k in more) r[k] = more[k]; return r; }
 
   /* ---------- hook: 8 cm empty, 12 cm with 100 g, and 200 g = ? (1 cm = 10 units) ---------- */
@@ -83,8 +83,8 @@
     var PX = 10, top = 40, s = beam(80, 380, top), i;
     s += rect(24, top, 28, 16 * PX, '#fde68a', '#b45309', 3);
     for (i = 0; i <= 16; i++) s += line(24, top + i * PX, 24 + (i % 4 ? 8 : 16), top + i * PX, '#78350f', i % 4 ? 1.5 : 2.5);
-    for (i = 0; i <= 16; i += 4) s += '<text x="58" y="' + (top + i * PX + 6) + '" font-size="16" font-weight="700" fill="#78350f">' + i + '</text>';
-    s += '<text x="38" y="' + (top - 18) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#78350f">cm</text>';
+    for (i = 0; i <= 16; i += 4) s += '<text x="58" y="' + (top + i * PX + 6) + '" font-size="18" font-weight="700" fill="#78350f">' + i + '</text>';
+    s += '<text x="38" y="' + (top - 18) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#78350f">cm</text>';
     s += line(84, top + len(0) * PX, 130, top + len(0) * PX, MUTED, 2, ' stroke-dasharray="6 5"') + line(84, top + len(100) * PX, 246, top + len(100) * PX, RED, 2, ' stroke-dasharray="6 5"');
     s += springV(130, top, len(0), PX) + T(152, 116, '8 cm', '8 cm', o(L16, { anchor: 'start' })) + T(152, 70, 'chưa treo', 'empty', o(L16, { anchor: 'start' }));
     s += springV(250, top, len(100), PX) + '<path d="M250,' + (top + len(100) * PX) + ' L250,' + (top + len(100) * PX + 10) + '" stroke="#334155" stroke-width="3"/>' +
@@ -153,7 +153,7 @@
   var picMeter = (function () {
     var y0 = 40, perN = 28, read = 3, yP = y0 + read * perN, s = '', i;
     s += '<circle cx="190" cy="12" r="8" fill="none" stroke="' + STEEL + '" stroke-width="3"/>' + rect(160, 20, 60, 180, '#e2e8f0', STEEL, 10);
-    for (i = 0; i <= 5; i++) s += line(220, y0 + i * perN, 232, y0 + i * perN, INK, 2.5) + '<text x="240" y="' + (y0 + i * perN + 6) + '" font-size="16" font-weight="700" fill="' + INK + '">' + i + '</text>';
+    for (i = 0; i <= 5; i++) s += line(220, y0 + i * perN, 232, y0 + i * perN, INK, 2.5) + '<text x="240" y="' + (y0 + i * perN + 6) + '" font-size="18" font-weight="700" fill="' + INK + '">' + i + '</text>';
     s += '<path class="spring" data-reading="3" d="' + springD(186, 26, yP - 26, 7, 8) + '" fill="none" stroke="' + STEEL + '" stroke-width="2.5"/>';
     s += line(166, yP, 222, yP, RED, 4) + line(186, yP, 186, yP + 92, '#334155', 3) + '<path d="M186,' + (yP + 92) + ' q8,0 8,6" fill="none" stroke="#334155" stroke-width="3"/>' +
       rect(164, yP + 98, 48, 30, '#fbbf24', '#b45309', 6);
@@ -222,7 +222,7 @@
     var PX = 12, top = 34, l = r3(10 + 0.03 * 180), yEnd = top + l * PX, s = beam(60, 236, top), i;
     s += rect(250, top, 28, 18 * PX, '#fde68a', '#b45309', 3);
     for (i = 0; i <= 18; i++) s += line(250, top + i * PX, 250 + (i % 2 ? 8 : 14), top + i * PX, '#78350f', i % 2 ? 1.5 : 2.5);
-    for (i = 0; i <= 18; i += 2) s += '<text x="284" y="' + (top + i * PX + 6) + '" font-size="16" font-weight="700" fill="#78350f">' + i + '</text>';
+    for (i = 0; i <= 18; i += 2) s += '<text x="284" y="' + (top + i * PX + 6) + '" font-size="18" font-weight="700" fill="#78350f">' + i + '</text>';
     [[10, '0 g'], [13, '100 g'], [16, '200 g']].forEach(function (g) {
       s += line(104, top + g[0] * PX, 140, top + g[0] * PX, GREEN, 3) + T(96, top + g[0] * PX + 6, g[1], g[1], o(L16, { anchor: 'end', fill: GREEN }));
     });
@@ -270,7 +270,7 @@
 
   KL.registerLesson({
     id: 'p6-spring',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Lực là gì, vẽ một lực thế nào, và vì sao treo nặng gấp đôi thì lò xo không dài gấp đôi.', 'What a force is, how to draw one, and why double the weight does not make a spring twice as long.'),
 

@@ -257,7 +257,7 @@
     var INK = '#1e293b', RED = '#dc2626';
     function text(x, y, s, opts) {
       opts = opts || {};
-      return el('text', { x: x, y: y, 'text-anchor': opts.anchor || 'middle', 'font-size': opts.size || 16, 'font-weight': opts.weight || 800, fill: opts.fill || INK, text: s,
+      return el('text', { x: x, y: y, 'text-anchor': opts.anchor || 'middle', 'font-size': opts.size || 18, 'font-weight': opts.weight || 800, fill: opts.fill || INK, text: s,
         stroke: opts.halo ? '#fff' : null, 'stroke-width': opts.halo ? 5 : null, 'paint-order': opts.halo ? 'stroke' : null });
     }
     function add(n) { svg.appendChild(n); return n; }
@@ -310,7 +310,7 @@
         var v = round(sc.min + i * sc.step, k), deg = -135 + 270 * i / n, big = i % per === 0, mid = !big && half && i % half === 0;
         var p1 = S.onCircle(cx, cy, r, deg), p2 = S.onCircle(cx, cy, r - (big ? 18 : mid ? 13 : 8), deg);
         add(el('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: INK, 'stroke-width': big ? 2.2 : 1.4, 'data-v': String(v), class: 'tick' }));
-        if (big) { var pl = S.onCircle(cx, cy, r - 38, deg); labels.push(text(pl.x, pl.y + 6, model.fmt(v, 'vi'), { size: 16, halo: true })); }
+        if (big) { var pl = S.onCircle(cx, cy, r - 38, deg); labels.push(text(pl.x, pl.y + 6, model.fmt(v, 'vi'), { size: 18, halo: true })); }
       }
       add(text(cx, cy + 58, 'g', { size: 18 }));
       var tip = S.onCircle(cx, cy, r - 4, model.angle(sc, sc.value)), tail = S.onCircle(cx, cy, 16, model.angle(sc, sc.value) + 180);

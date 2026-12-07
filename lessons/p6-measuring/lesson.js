@@ -28,7 +28,7 @@
   }
   function num(s, x, y, opts) {   /* a number or symbol that reads the same in both languages */
     opts = opts || {};
-    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (opts.anchor || 'middle') + '" font-size="' + (opts.size || 16) + '" font-weight="800" fill="' + (opts.fill || INK) + '"' + (opts.halo ? ' stroke="#fff" stroke-width="5" paint-order="stroke"' : '') + '>' + s + '</text>';
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (opts.anchor || 'middle') + '" font-size="' + (opts.size || 18) + '" font-weight="800" fill="' + (opts.fill || INK) + '"' + (opts.halo ? ' stroke="#fff" stroke-width="5" paint-order="stroke"' : '') + '>' + s + '</text>';
   }
   function round(x, k) { var p = Math.pow(10, k == null ? 6 : k); return Math.round(x * p) / p; }
   function multiple(v, m) { return m > 0 && Math.abs(v / m - Math.round(v / m)) < 1e-6; }
@@ -112,13 +112,13 @@
     finger(70, 92, 172) + finger(330, 92, 172) + finger(188, 92, 172, true) + finger(212, 92, 172, true) +
     bowl(70, 150, 55, '#bfdbfe') + rect(30, 158, 14, 14, '#eff6ff', BLUE, 2) + rect(94, 160, 14, 14, '#eff6ff', BLUE, 2) +
     bowl(200, 150, 55, '#e2e8f0') + bowl(330, 150, 55, '#fed7aa') +
-    T(70, 40, 'tay trái', 'left hand', { size: 17, weight: 800, fill: INK }) +
-    T(330, 40, 'tay phải', 'right hand', { size: 17, weight: 800, fill: INK }) +
+    T(70, 40, 'tay trái', 'left hand', { size: 18, weight: 800, fill: INK }) +
+    T(330, 40, 'tay phải', 'right hand', { size: 18, weight: 800, fill: INK }) +
     num('?', 200, 76, { size: 30, fill: PURPLE }) +
     arr(102, 112, 168, 112, MUTED, 4) + arr(298, 112, 232, 112, MUTED, 4) +
-    T(70, 234, 'nước lạnh', 'cold water', { size: 17, weight: 800, fill: BLUE }) +
-    T(200, 234, 'nước nguội', 'room-temp water', { size: 17, weight: 800, fill: INK }) +
-    T(330, 234, 'nước ấm', 'warm water', { size: 17, weight: 800, fill: ORANGE }), 262);
+    T(70, 234, 'nước lạnh', 'cold water', { size: 18, weight: 800, fill: BLUE }) +
+    T(200, 234, 'nước nguội', 'room-temp water', { size: 18, weight: 800, fill: INK }) +
+    T(330, 234, 'nước ấm', 'warm water', { size: 18, weight: 800, fill: ORANGE }), 262);
 
   /* Chain 1a: 1 m bar split into 10 equal parts of 1 dm (30 px each) */
   var figUnits = pic(
@@ -126,7 +126,7 @@
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return rect(50 + i * 30, 66, 30, 26, i % 2 ? '#fcd34d' : WOOD, null, 0); }).join('') +
     rect(50, 66, 300, 26, 'none', WOOD_EDGE, 0) +
     num('0', 50, 116) + num('1 m', 350, 116) +
-    T(200, 116, '10 phần, mỗi phần 1 dm', '10 parts, 1 dm each', { size: 16, weight: 700, fill: MUTED }) +
+    T(200, 116, '10 phần, mỗi phần 1 dm', '10 parts, 1 dm each', { size: 18, weight: 700, fill: MUTED }) +
     num('1 m = 10 dm = 100 cm = 1 000 mm', 200, 168, { size: 18, fill: NAVY }) +
     num('1 km = 1 000 m', 200, 200, { size: 18, fill: NAVY }), 216);
 
@@ -140,9 +140,9 @@
   /* Chain 1c: the piece of ruler from 2 cm to 4 cm, enlarged: 160 px per cm, a mark every 1 mm (16 px); the 10 gaps from 2 to 3 are shaded */
   var figDCNN = pic(
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return rect(41.5 + i * 16, 52, 13, 10, i % 2 ? '#2563eb' : '#60a5fa', null, 2); }).join('') +
-    T(120, 32, '10 khoảng', '10 gaps', { size: 16, weight: 800, fill: BLUE }) +
+    T(120, 32, '10 khoảng', '10 gaps', { size: 18, weight: 800, fill: BLUE }) +
     ruler({ x0: 40, px: 160, from: 2, to: 4, step: 0.1, label: 1, mid: 0.5, y: 64, left: 20, right: 380 }) +
-    T(200, 166, 'Từ vạch 2 đến vạch 3 có 10 khoảng', 'From mark 2 to mark 3: 10 gaps', { size: 17, weight: 800, fill: INK }) +
+    T(200, 166, 'Từ vạch 2 đến vạch 3 có 10 khoảng', 'From mark 2 to mark 3: 10 gaps', { size: 18, weight: 800, fill: INK }) +
     T(200, 218, 'ĐCNN = 1 cm : 10 = 0,1 cm = 1 mm', 'division = 1 cm ÷ 10 = 0.1 cm = 1 mm', { size: 18, weight: 800, fill: BLUE }), 252);
 
   /* Check 1: ruler 0–20 cm, numbers every 2 cm, a mark every 0,5 cm (16,5 px per cm) */
@@ -153,10 +153,10 @@
   var figChoose = pic(
     T(200, 28, 'Bàn học dài khoảng 120 cm', 'The desk is about 120 cm long', { size: 18, weight: 800, fill: INK }) +
     rect(20, 62, 192, 18, '#b45309', '#78350f', 3) + num('120 cm', 222, 77, { anchor: 'start', fill: '#78350f' }) +
-    T(20, 106, 'Thước GHĐ 30 cm: đặt 4 lần', 'Ruler, max 30 cm: 4 moves', { size: 16, weight: 800, fill: RED, anchor: 'start' }) +
+    T(20, 106, 'Thước GHĐ 30 cm: đặt 4 lần', 'Ruler, max 30 cm: 4 moves', { size: 18, weight: 800, fill: RED, anchor: 'start' }) +
     [0, 1, 2, 3].map(function (i) { return rect(20 + i * 48, 132, 48, 16, i % 2 ? '#fcd34d' : WOOD, WOOD_EDGE, 2); }).join('') +
     noMark(360, 140) +
-    T(20, 178, 'Thước dây GHĐ 150 cm: đo 1 lần', 'Tape, max 150 cm: 1 measurement', { size: 16, weight: 800, fill: GREEN, anchor: 'start' }) +
+    T(20, 178, 'Thước dây GHĐ 150 cm: đo 1 lần', 'Tape, max 150 cm: 1 measurement', { size: 18, weight: 800, fill: GREEN, anchor: 'start' }) +
     rect(20, 204, 240, 16, '#bbf7d0', GREEN, 2) + line(212, 200, 212, 226, '#78350f', 2.5, '4 3') +
     okMark(360, 212), 240);
 
@@ -165,11 +165,11 @@
   function zeroPanel(dy, startX, ok) {
     var tip = startX + 210;
     return T(20, dy + 22, ok ? 'Đúng: vạch 0 ngang đầu bút' : 'Sai: đặt đầu bút ở mép thước', ok ? 'Right: mark 0 at the end of the pencil' : 'Wrong: pencil end at the ruler edge',
-      { size: 17, weight: 800, fill: ok ? GREEN : RED, anchor: 'start' }) +
+      { size: 18, weight: 800, fill: ok ? GREEN : RED, anchor: 'start' }) +
       pencil(startX, tip, dy + 58) +
       ruler({ x0: 50, px: 30, from: 0, to: 10, step: 0.5, label: 1, y: dy + 74, left: 35, right: 390, h: 56, ly: 42, unitX: 374 }) +
       line(tip, dy + 46, tip, dy + 100, ok ? GREEN : RED, 2.5, '5 4') +
-      (ok ? num('7 cm', 322, dy + 64, { size: 18, fill: GREEN }) : T(322, dy + 52, 'đọc 6,5 cm', 'reads 6.5 cm', { size: 17, weight: 800, fill: RED }));
+      (ok ? num('7 cm', 322, dy + 64, { size: 18, fill: GREEN }) : T(322, dy + 52, 'đọc 6,5 cm', 'reads 6.5 cm', { size: 18, weight: 800, fill: RED }));
   }
   var figZero = pic(zeroPanel(0, 35, false) + zeroPanel(134, 50, true), 270);
 
@@ -182,8 +182,8 @@
     eye(200, 30, GREEN) + eye(140, 30, RED) +
     ruler({ x0: 50, px: 100, from: 5, to: 8, step: 0.1, label: 1, mid: 0.5, y: 150, left: 30, right: 372, h: 58, ly: 44 }) +
     '<circle cx="200" cy="150" r="5" fill="' + GREEN + '"/><circle cx="230" cy="150" r="5" fill="' + RED + '"/>' +
-    T(312, 62, 'nhìn xiên: 6,8 cm', 'slanted: 6.8 cm', { size: 16, weight: 800, fill: RED }) +
-    T(312, 114, 'nhìn thẳng: 6,5 cm', 'straight: 6.5 cm', { size: 16, weight: 800, fill: GREEN }), 222);
+    T(312, 62, 'nhìn xiên: 6,8 cm', 'slanted: 6.8 cm', { size: 18, weight: 800, fill: RED }) +
+    T(312, 114, 'nhìn thẳng: 6,5 cm', 'straight: 6.5 cm', { size: 18, weight: 800, fill: GREEN }), 222);
 
   /* Chain 2d: enlarged ruler 5,9–7,1 cm (250 px per cm, 6 at x = 75). The eraser ends at 6,37 cm (x = 167,5):
    * 7,5 px from mark 6,4 (x = 175) and 17,5 px from mark 6,3 (x = 150), so the nearest mark is 6,4. */
@@ -192,25 +192,25 @@
     line(167.5, 54, 167.5, 124, MUTED, 2, '5 4') +
     ruler({ x0: 75, origin: 6, px: 250, from: 5.9, to: 7.1, step: 0.1, label: 1, mid: 0.5, y: 112, left: 30, right: 370, h: 64, ly: 46 }) +
     line(175, 112, 175, 134, GREEN, 4) + '<circle cx="175" cy="142" r="5" fill="' + GREEN + '"/>' +
-    T(200, 212, 'Đầu vật gần vạch 6,4 hơn vạch 6,3', 'The end is closer to 6.4 than to 6.3', { size: 17, weight: 800, fill: INK }) +
+    T(200, 212, 'Đầu vật gần vạch 6,4 hơn vạch 6,3', 'The end is closer to 6.4 than to 6.3', { size: 18, weight: 800, fill: INK }) +
     T(200, 264, 'Ghi: 6,4 cm', 'Write: 6.4 cm', { size: 22, weight: 800, fill: GREEN }), 296);
 
   /* Chain 3a: dial 0–500 g, a number every 100 g, a mark every 10 g (50 gaps over 270°), needle at 0 */
   var figDial = pic(
     dial(120, 128, 100, 500, 10, 100, 0) +
     T(312, 70, 'GHĐ = 500 g', 'max = 500 g', { size: 19, weight: 800, fill: RED }) +
-    T(312, 134, '100 g : 10 khoảng', '100 g ÷ 10 gaps', { size: 17, weight: 800, fill: INK }) +
+    T(312, 134, '100 g : 10 khoảng', '100 g ÷ 10 gaps', { size: 18, weight: 800, fill: INK }) +
     T(312, 196, 'ĐCNN = 10 g', 'division = 10 g', { size: 19, weight: 800, fill: BLUE }), 246);
 
   /* Chain 3b: the same dial twice (r = 72). Empty pan: left needle at 30 g (not set), right needle at 0 after turning the knob */
   function smallScale(cx, value, ok) {
     return pan(cx, 18, 120) + scaleBody(cx, 36, 172, 170) + dial(cx, 118, 72, 500, 10, 100, value, { lr: 30, noUnit: true, needle: ok ? GREEN : RED }) +
-      '<circle cx="' + (cx + 68) + '" cy="' + 190 + '" r="8" fill="#475569"/>' + num('g', cx, 176, { size: 16, fill: MUTED });
+      '<circle cx="' + (cx + 68) + '" cy="' + 190 + '" r="8" fill="#475569"/>' + num('g', cx, 176, { size: 18, fill: MUTED });
   }
   var figZeroScale = pic(
     smallScale(100, 30, false) + smallScale(300, 0, true) +
-    T(100, 228, 'đĩa trống, kim ở 30 g', 'empty pan: needle at 30 g', { size: 16, weight: 800, fill: RED }) +
-    T(300, 228, 'vặn ốc: kim về 0', 'turn the knob: needle at 0', { size: 16, weight: 800, fill: GREEN }), 256);
+    T(100, 228, 'đĩa trống, kim ở 30 g', 'empty pan: needle at 30 g', { size: 18, weight: 800, fill: RED }) +
+    T(300, 228, 'vặn ốc: kim về 0', 'turn the knob: needle at 0', { size: 18, weight: 800, fill: GREEN }), 256);
 
   /* Chain 3c: three apples on the pan, needle at 340 g = 300 g + 4 marks of 10 g */
   var figReadScale = pic(
@@ -218,7 +218,7 @@
     pan(130, 27, 150) + scaleBody(130, 46, 220, 218) + dial(130, 152, 96, 500, 10, 100, 340) +
     num('300 g + 4 × 10 g', 320, 92, { size: 18 }) + num('= 340 g', 320, 132, { size: 24, fill: GREEN }) +
     eye(320, 192, GREEN) +
-    T(320, 230, 'nhìn vuông góc', 'look square on', { size: 16, weight: 800, fill: GREEN }), 270);
+    T(320, 230, 'nhìn vuông góc', 'look square on', { size: 18, weight: 800, fill: GREEN }), 270);
 
   /* Check 2: the same dial, needle at 260 g = 200 g + 6 marks of 10 g */
   var figCheckDial = pic(scaleBody(200, 12, 232, 212) + dial(200, 116, 92, 500, 10, 100, 260), 236);
@@ -226,9 +226,9 @@
   /* Chain 4a: one bowl of room-temperature water, two fingers in it; left feels warm, right feels cold */
   var figHands = pic(
     finger(170, 92, 170) + finger(230, 92, 170) + bowl(200, 140, 90, '#e2e8f0') +
-    T(110, 52, 'ngón trái: thấy ấm', 'left: feels warm', { size: 17, weight: 800, fill: ORANGE }) +
-    T(290, 52, 'ngón phải: thấy lạnh', 'right: feels cold', { size: 17, weight: 800, fill: BLUE }) +
-    T(200, 222, 'cùng một bát nước nguội', 'the same bowl of room-temp water', { size: 17, weight: 800, fill: INK }), 252);
+    T(110, 52, 'ngón trái: thấy ấm', 'left: feels warm', { size: 18, weight: 800, fill: ORANGE }) +
+    T(290, 52, 'ngón phải: thấy lạnh', 'right: feels cold', { size: 18, weight: 800, fill: BLUE }) +
+    T(200, 222, 'cùng một bát nước nguội', 'the same bowl of room-temp water', { size: 18, weight: 800, fill: INK }), 252);
 
   /* Chain 4b: Celsius scale on a vertical thermometer: 0 °C at y = 220, 100 °C at y = 60 (1,6 px per °C), a mark every 5 °C, numbers every 20 */
   var figCelsius = (function () {
@@ -239,11 +239,11 @@
       if (big) s += num(String(t), 226, y + 6, { anchor: 'start' });
     }
     s += num('°C', 226, 34, { anchor: 'start', fill: MUTED });
-    s += T(90, 56, 'hơi nước đang sôi', 'boiling water (steam)', { size: 16, weight: 800, fill: RED }) + arr(160, 60, 188, 60, RED, 3);
-    s += T(90, 216, 'nước đá đang tan', 'melting ice', { size: 16, weight: 800, fill: BLUE }) + arr(160, 220, 188, 220, BLUE, 3);
+    s += T(90, 56, 'hơi nước đang sôi', 'boiling water (steam)', { size: 18, weight: 800, fill: RED }) + arr(160, 60, 188, 60, RED, 3);
+    s += T(90, 216, 'nước đá đang tan', 'melting ice', { size: 18, weight: 800, fill: BLUE }) + arr(160, 220, 188, 220, BLUE, 3);
     s += num('0 °C', 90, 258, { size: 18, fill: BLUE }) + num('100 °C', 90, 104, { size: 18, fill: RED });
-    s += T(326, 140, 'chia 100 phần', '100 equal parts', { size: 17, weight: 800, fill: INK }) +
-      T(326, 192, 'mỗi phần 1 °C', 'each part 1 °C', { size: 17, weight: 800, fill: NAVY });
+    s += T(326, 140, 'chia 100 phần', '100 equal parts', { size: 18, weight: 800, fill: INK }) +
+      T(326, 192, 'mỗi phần 1 °C', 'each part 1 °C', { size: 18, weight: 800, fill: NAVY });
     return pic(s, 272);
   })();
 
@@ -256,17 +256,17 @@
   var figExpand = pic(
     flask(100, 120, '#bfdbfe') + flask(300, 70, '#fecaca') +
     line(100, 120, 300, 120, MUTED, 2, '5 4') + arr(330, 120, 330, 74, RED, 4) +
-    T(100, 234, 'nước lạnh', 'cold water', { size: 17, weight: 800, fill: BLUE }) +
-    T(300, 234, 'nước nóng', 'hot water', { size: 17, weight: 800, fill: RED }), 262);
+    T(100, 234, 'nước lạnh', 'cold water', { size: 18, weight: 800, fill: BLUE }) +
+    T(300, 234, 'nước nóng', 'hot water', { size: 18, weight: 800, fill: RED }), 262);
 
   /* Chain 4d: medical thermometer 35–42 °C, mark every 0,1 °C (42 px per °C), liquid at 37 °C;
    * room (alcohol) thermometer −20–50 °C, mark every 1 °C (4,2 px per °C), liquid at 25 °C */
   var figTypes = pic(
-    T(20, 28, 'Nhiệt kế y tế', 'Medical thermometer', { size: 17, weight: 800, fill: INK, anchor: 'start' }) +
-    T(386, 28, 'GHĐ 42 °C, ĐCNN 0,1 °C', 'max 42 °C, division 0.1 °C', { size: 16, weight: 800, fill: BLUE, anchor: 'end' }) +
+    T(20, 28, 'Nhiệt kế y tế', 'Medical thermometer', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    T(386, 28, 'GHĐ 42 °C, ĐCNN 0,1 °C', 'max 42 °C, division 0.1 °C', { size: 18, weight: 800, fill: BLUE, anchor: 'end' }) +
     thermoH({ x0: 70, px: 42, min: 35, max: 42, step: 0.1, label: 1, mid: 0.5, value: 37, y: 58, tubeL: 40, tubeR: 380 }) +
-    T(20, 162, 'Nhiệt kế rượu', 'Alcohol thermometer', { size: 17, weight: 800, fill: INK, anchor: 'start' }) +
-    T(386, 162, 'GHĐ 50 °C, ĐCNN 1 °C', 'max 50 °C, division 1 °C', { size: 16, weight: 800, fill: BLUE, anchor: 'end' }) +
+    T(20, 162, 'Nhiệt kế rượu', 'Alcohol thermometer', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    T(386, 162, 'GHĐ 50 °C, ĐCNN 1 °C', 'max 50 °C, division 1 °C', { size: 18, weight: 800, fill: BLUE, anchor: 'end' }) +
     thermoH({ x0: 70, px: 4.2, min: -20, max: 50, step: 1, label: 10, mid: 5, value: 25, y: 192, tubeL: 40, tubeR: 380 }), 268);
 
   /* Practice: piece of a thermometer from 20 to 30 °C, a mark every 2 °C (5 gaps, 28 px per °C), liquid at 26 °C */
@@ -284,14 +284,14 @@
       num('m', 70, top + 108, { size: 26, fill: NAVY }) + num('kg', 200, top + 108, { size: 26, fill: NAVY }) + num('°C', 330, top + 108, { size: 26, fill: NAVY });
   }
   var figUnits3 = pic(units3(24) +
-    T(70, 172, 'chiều dài', 'length', { size: 17, weight: 800, fill: INK }) +
-    T(200, 172, 'khối lượng', 'mass', { size: 17, weight: 800, fill: INK }) +
-    T(330, 172, 'nhiệt độ', 'temperature', { size: 17, weight: 800, fill: INK }), 204);
+    T(70, 172, 'chiều dài', 'length', { size: 18, weight: 800, fill: INK }) +
+    T(200, 172, 'khối lượng', 'mass', { size: 18, weight: 800, fill: INK }) +
+    T(330, 172, 'nhiệt độ', 'temperature', { size: 18, weight: 800, fill: INK }), 204);
 
   /* Summary map */
   var figMap = (function () {
     function cell(x, y, w, h, inner, vi, en, stroke) {
-      return rect(x, y, w, h, '#fff', stroke, 16) + inner + (vi ? T(x + w / 2, y + h - 34, vi, en, { size: 16, weight: 800, fill: INK }) : '');
+      return rect(x, y, w, h, '#fff', stroke, 16) + inner + (vi ? T(x + w / 2, y + h - 34, vi, en, { size: 18, weight: 800, fill: INK }) : '');
     }
     var s = '<svg viewBox="0 0 400 648" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="648" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,96 L70,116"/><path d="M200,96 L330,116"/><path d="M200,96 L200,452"/></g>';
@@ -305,8 +305,8 @@
     s += cell(8, 292, 384, 144,
       ruler({ x0: 40, px: 66, from: 0, to: 5, step: 0.5, label: 1, y: 306, left: 22, right: 378, h: 50, ly: 40 }) +
       rect(172, 306, 33, 8, '#60a5fa', null, 0) + '<circle cx="370" cy="340" r="15" fill="none" stroke="' + RED + '" stroke-width="3"/>' +
-      T(110, 388, 'GHĐ: số lớn nhất', 'max: largest number', { size: 16, weight: 800, fill: RED }) +
-      T(290, 388, 'ĐCNN: một khoảng', 'division: one gap', { size: 16, weight: 800, fill: BLUE }), null, null, PURPLE);
+      T(110, 388, 'GHĐ: số lớn nhất', 'max: largest number', { size: 18, weight: 800, fill: RED }) +
+      T(290, 388, 'ĐCNN: một khoảng', 'division: one gap', { size: 18, weight: 800, fill: BLUE }), null, null, PURPLE);
     /* row 3: measure correctly / do not trust your hand */
     s += cell(8, 452, 184, 184,
       pencil(30, 120, 490) + line(30, 482, 30, 514, GREEN, 2, '4 3') + line(120, 470, 120, 512, GREEN, 2.5, '5 4') + eye(120, 466, GREEN) +
@@ -322,7 +322,7 @@
 
   KL.registerLesson({
     id: 'p6-measuring',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Cùng một bát nước mà ngón tay này thấy ấm, ngón kia thấy lạnh! Muốn biết đúng dài, nặng, nóng bao nhiêu, ta phải đo và đọc đúng dụng cụ.',
       'The same bowl of water feels warm to one finger and cold to the other! To know how long, heavy or hot something is, we must measure and read the tool correctly.'),

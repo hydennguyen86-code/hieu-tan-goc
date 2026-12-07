@@ -148,9 +148,9 @@
       for (i = 0; i <= 30; i++) {
         var yy = TOP + i * PX;
         svg.appendChild(el('line', { x1: RX, y1: yy, x2: RX + (i % 4 ? 8 : 16), y2: yy, stroke: '#78350f', 'stroke-width': i % 4 ? 1.5 : 2.5 }));
-        if (i % 4 === 0) svg.appendChild(el('text', { x: RX + 42, y: yy + 6, 'font-size': 16, 'font-weight': 700, fill: '#78350f', text: String(i) }));
+        if (i % 4 === 0) svg.appendChild(el('text', { x: RX + 42, y: yy + 6, 'font-size': 18, 'font-weight': 700, fill: '#78350f', text: String(i) }));
       }
-      svg.appendChild(el('text', { x: RX + 17, y: TOP - 16, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#78350f', text: 'cm' }));
+      svg.appendChild(el('text', { x: RX + 17, y: TOP - 16, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#78350f', text: 'cm' }));
       /* original length l0 (grey dashed) and the present length l (red dashed) read on the ruler */
       var y0 = TOP + L0 * PX;
       add([el('line', { x1: SX - 30, y1: y0, x2: RX, y2: y0, stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '6 5', 'data-role': 'l0-line' }),
@@ -191,7 +191,7 @@
         el('circle', { cx: x0, cy: y, r: 6, fill: INK, 'data-role': 'tail' }),
         el('line', { x1: x0, y1: y + 22, x2: x0 + len, y2: y + 22, stroke: 'none', class: 'force', 'data-role': 'arrow', 'data-n': st.force, 'data-scale': st.scale, 'data-units': units, 'data-len': round(len, 3) })]);
       label(Math.min(x0 + len, 360), y - 26, st.force + ' N', { fill: RED, anchor: x0 + len > 330 ? 'end' : 'middle' });
-      label(x0, y + 78, { vi: 'điểm đặt', en: 'point of application' }, { size: 16, anchor: 'start', fill: INK });
+      label(x0, y + 78, { vi: 'điểm đặt', en: 'point of application' }, { size: 18, anchor: 'start', fill: INK });
     }
 
     function renderTable() {

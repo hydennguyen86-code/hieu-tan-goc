@@ -246,18 +246,18 @@
     // row 2: oxygen
     function box(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="182" height="106" rx="14" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>'; }
     s += box(10, 244, '#fdba74') + box(208, 244, '#fdba74');
-    s += at(101, 302, 1, M.candleSvg(0, 0, true, 22)) + T(101, 322, 'duy trì sự cháy', 'supports burning', L(17, ORANGE));
-    s += face(274, 274, 'smile', 22) + tree(334, 300, 0.42) + dot(304, 266, 'oxygen', 5) + T(299, 322, 'cần cho hô hấp', 'needed to breathe', L(17, ORANGE));
+    s += at(101, 302, 1, M.candleSvg(0, 0, true, 22)) + T(101, 322, 'duy trì sự cháy', 'supports burning', L(18, ORANGE));
+    s += face(274, 274, 'smile', 22) + tree(334, 300, 0.42) + dot(304, 266, 'oxygen', 5) + T(299, 322, 'cần cho hô hấp', 'needed to breathe', L(18, ORANGE));
     // row 3: pollution and protection
     s += box(10, 362, '#a8a29e') + box(208, 362, '#86efac');
-    s += at(40, 422, 0.5, factory(0, 0, true)) + at(112, 422, 0.55, car(0, 0)) + T(101, 440, 'khói, bụi, khí thải', 'smoke, dust, fumes', L(17, '#57534e'));
-    s += tree(262, 418, 0.5) + at(292, 418, 0.5, bus(0, 0)) + T(299, 440, 'trồng cây, đi xe buýt', 'plant trees, take the bus', L(16, GREEN));
+    s += at(40, 422, 0.5, factory(0, 0, true)) + at(112, 422, 0.55, car(0, 0)) + T(101, 440, 'khói, bụi, khí thải', 'smoke, dust, fumes', L(18, '#57534e'));
+    s += tree(262, 418, 0.5) + at(292, 418, 0.5, bus(0, 0)) + T(299, 440, 'trồng cây, đi xe buýt', 'plant trees, take the bus', L(18, GREEN));
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 'c6-oxygen-air',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Úp cốc lên ngọn nến, nến tắt mà cốc vẫn đầy khí. Vậy không khí gồm những gì, và oxygen quan trọng ra sao?', en: 'Cover a candle with a glass: it goes out, yet the glass is still full of gas. So what is air made of, and why does oxygen matter?' },
 
