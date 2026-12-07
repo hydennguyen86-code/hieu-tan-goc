@@ -256,7 +256,7 @@
 
   KL.registerLesson({
     id: 'b7-water-nutrients',
-    version: 3,
+    version: 4,
     owner: 'Qoder-dot9',
     minutes: 40,
     summary: q('Cành rau trong cốc nước sạch vẫn vàng dù đủ nắng. Nước làm được gì cho cơ thể, và chất dinh dưỡng góp phần nào?',

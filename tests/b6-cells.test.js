@@ -149,7 +149,7 @@ const cards = steps.review.cards;
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'callout:warning', 'chain', 'check', 'callout:myth', 'chain', 'check', 'callout:myth', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');

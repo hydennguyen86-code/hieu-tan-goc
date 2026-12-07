@@ -59,19 +59,20 @@
     '<circle cx="160" cy="96" r="18" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
     D.mito(204, 172, 112, 52) +
     T(226, 112, 'ti thể', 'mitochondrion', { size: 18, weight: 800, fill: ORANGE }) +
-    chip(56, 104, 'glucose', 16) + chip(56, 168, 'o2', 16) +
+    chip(56, 104, 'glucose', 18) + chip(56, 168, 'o2', 18) +
     A(104, 110, 150, 148, ORANGE, 4) + A(80, 168, 146, 170, BLUE, 4) +
     A(262, 160, 316, 96, '#475569', 4) + A(262, 172, 316, 150, '#0891b2', 4) + A(258, 186, 316, 204, '#ca8a04', 4) +
-    chip(350, 88, 'co2', 16) + chip(350, 148, 'water', 16) + chip(350, 208, 'atp', 16), 236);
+    chip(350, 88, 'co2', 18) + chip(350, 148, 'water', 18) + chip(350, 208, 'atp', 18), 236);
 
   /* A2: the word equation, chips first, then the words of the SGK */
   var picEquation = pic(
     T(200, 30, 'Phương trình hô hấp tế bào', 'The equation of cell respiration', { size: 18, weight: 800, fill: INK }) +
-    chip(52, 88, 'glucose', 15) + plus(104, 95) + chip(132, 88, 'o2', 15) + A(156, 88, 196, 88, INK, 4) +
-    chip(222, 88, 'co2', 15) + plus(254, 95) + chip(283, 88, 'water', 15) + plus(315, 95) + chip(346, 88, 'atp', 15) +
-    T(200, 146, 'Glucose + Oxygen →', 'Glucose + Oxygen →', { size: 18, weight: 800, fill: ORANGE }) +
-    T(200, 180, 'Carbon dioxide + Nước + Năng lượng (ATP)', 'Carbon dioxide + Water + Energy (ATP)', { size: 17, weight: 800, fill: TEAL }) +
-    T(200, 232, 'Nơi diễn ra: ti thể', 'Where: in mitochondria', { size: 16, weight: 700, fill: MUTED }), 256);
+    chip(82, 68, 'glucose', 18) + plus(82, 102) + chip(82, 126, 'o2', 18) +
+    A(154, 88, 200, 88, INK, 4) +
+    chip(246, 68, 'co2', 18) + plus(294, 75) + chip(340, 68, 'water', 18) + plus(256, 126) + chip(304, 120, 'atp', 18) +
+    T(200, 178, 'Glucose + Oxygen →', 'Glucose + Oxygen →', { size: 18, weight: 800, fill: ORANGE }) +
+    T(200, 210, 'Carbon dioxide + Nước + Năng lượng (ATP)', 'Carbon dioxide + Water + Energy (ATP)', { size: 18, weight: 800, fill: TEAL }) +
+    T(200, 260, 'Nơi diễn ra: ti thể', 'Where: in mitochondria', { size: 18, weight: 700, fill: MUTED }), 286);
 
   /* A3: where glucose comes from: plants make it by photosynthesis, animals get it from digested food */
   var bowl = '<path d="M262,84 L338,84 Q334,118 300,120 Q266,118 262,84 Z" fill="#60a5fa" stroke="#1e40af" stroke-width="2.5"/>' +
@@ -82,8 +83,8 @@
     line(200, 18, 200, 150, '#cbd5e1', 2, '6 5') +
     D.sun(46, 78, 12) + '<ellipse cx="112" cy="90" rx="40" ry="18" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2.5" transform="rotate(-20 112 90)"/>' +
     '<path d="M78,104 L146,76" stroke="' + GREEN + '" stroke-width="2.5"/>' + bowl +
-    T(100, 140, 'quang hợp', 'photosynthesis', { size: 17, weight: 800, fill: GREEN }) + T(300, 140, 'thức ăn tiêu hoá', 'digested food', { size: 17, weight: 800, fill: BLUE }) +
-    chip(100, 184, 'glucose', 16) + chip(300, 184, 'glucose', 16) +
+    T(100, 140, 'quang hợp', 'photosynthesis', { size: 18, weight: 800, fill: GREEN }) + T(300, 140, 'thức ăn tiêu hoá', 'digested food', { size: 18, weight: 800, fill: BLUE }) +
+    chip(100, 184, 'glucose', 18) + chip(300, 184, 'glucose', 18) +
     A(130, 198, 166, 220, ORANGE, 4) + A(270, 198, 234, 220, ORANGE, 4) +
     miniCell(200, 232, 70, 40), 262);
 
@@ -105,8 +106,8 @@
     /* one cell dividing into two */
     '<circle cx="314" cy="160" r="22" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2.5"/><circle cx="346" cy="160" r="22" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2.5"/>' +
     '<circle cx="312" cy="160" r="7" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2"/><circle cx="348" cy="160" r="7" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2"/>' +
-    T(70, 218, 'lớn lên', 'growing', { size: 17, weight: 800, fill: INK }) + T(200, 218, 'vận động', 'moving', { size: 17, weight: 800, fill: INK }) +
-    T(330, 218, 'sinh sản', 'reproducing', { size: 17, weight: 800, fill: INK }), 244);
+    T(70, 218, 'lớn lên', 'growing', { size: 18, weight: 800, fill: INK }) + T(200, 218, 'vận động', 'moving', { size: 18, weight: 800, fill: INK }) +
+    T(330, 218, 'sinh sản', 'reproducing', { size: 18, weight: 800, fill: INK }), 244);
 
   /* B1, B2: one plant by day and by night. Photosynthesis arrows (green, thick) on the left, respiration (orange, thin) on the right. */
   function dayNight(day) {
@@ -114,13 +115,13 @@
     s += day ? D.sun(40, 40, 15) : D.moon(40, 40, 15, '#cbd5e1');
     s += plant(200, 228);
     if (day) {
-      s += chip(64, 96, 'co2', 16) + A(92, 100, 168, 124, GREEN, 7) + A(168, 150, 92, 168, GREEN, 7) + chip(64, 172, 'o2', 16);
-      s += T(64, 214, 'quang hợp', 'photosynthesis', { size: 17, weight: 800, fill: GREEN });
+      s += chip(64, 96, 'co2', 18) + A(92, 100, 168, 124, GREEN, 7) + A(168, 150, 92, 168, GREEN, 7) + chip(64, 172, 'o2', 18);
+      s += T(64, 214, 'quang hợp', 'photosynthesis', { size: 18, weight: 800, fill: GREEN });
     } else {
-      s += T(64, 128, 'không', 'no', { size: 17, weight: 800, fill: MUTED }) + T(64, 166, 'quang hợp', 'photosynthesis', { size: 17, weight: 800, fill: MUTED });
+      s += T(64, 128, 'không', 'no', { size: 18, weight: 800, fill: MUTED }) + T(64, 166, 'quang hợp', 'photosynthesis', { size: 18, weight: 800, fill: MUTED });
     }
-    s += chip(336, 96, 'o2', 16) + A(312, 100, 236, 118, ORANGE, 3.5) + A(234, 146, 306, 168, ORANGE, 3.5) + chip(336, 172, 'co2', 16);
-    s += T(336, 214, 'hô hấp', 'respiration', { size: 17, weight: 800, fill: ORANGE });
+    s += chip(336, 96, 'o2', 18) + A(312, 100, 236, 118, ORANGE, 3.5) + A(234, 146, 306, 168, ORANGE, 3.5) + chip(336, 172, 'co2', 18);
+    s += T(336, 214, 'hô hấp', 'respiration', { size: 18, weight: 800, fill: ORANGE });
     return pic(s, 246, day ? '#fefce8' : '#cbd5e1');
   }
   var picDay = dayNight(true), picNight = dayNight(false);
@@ -141,18 +142,18 @@
   }
   var picRoot = pic(
     soil(16, false) + soil(208, true) +
-    T(104, 222, 'tơi xốp: rễ đủ O₂', 'loose: roots get O₂', { size: 16, weight: 800, fill: GREEN }) +
-    T(296, 222, 'ngập úng: rễ thiếu O₂', 'flooded: roots lack O₂', { size: 16, weight: 800, fill: RED }), 252);
+    T(104, 222, 'tơi xốp: rễ đủ O₂', 'loose: roots get O₂', { size: 18, weight: 800, fill: GREEN }) +
+    T(296, 222, 'ngập úng: rễ thiếu O₂', 'flooded: roots lack O₂', { size: 18, weight: 800, fill: RED }), 252);
 
   /* C1: two lanes: photosynthesis left to right (stores energy), respiration right to left (releases energy as ATP) */
   function lane(y) {
-    return chip(36, y, 'co2', 16) + plus(74, y + 7) + chip(112, y, 'water', 16) + chip(290, y, 'glucose', 16) + plus(345, y + 7) + chip(375, y, 'o2', 16);
+    return chip(36, y, 'co2', 18) + plus(74, y + 7) + chip(112, y, 'water', 18) + chip(290, y, 'glucose', 18) + plus(345, y + 7) + chip(375, y, 'o2', 18);
   }
   var picCycle = pic(
     D.sun(189, 28, 10) + lane(64) + A(144, 64, 240, 64, GREEN, 5) +
-    T(189, 96, 'Quang hợp: tích năng lượng', 'Photosynthesis: stores energy', { size: 16, weight: 800, fill: GREEN }) +
-    T(189, 144, 'Hô hấp: giải phóng năng lượng', 'Respiration: releases energy', { size: 16, weight: 800, fill: ORANGE }) +
-    lane(182) + A(240, 182, 144, 182, ORANGE, 5) + A(189, 188, 189, 212, '#ca8a04', 3.5) + chip(189, 230, 'atp', 16), 256);
+    T(189, 96, 'Quang hợp: tích năng lượng', 'Photosynthesis: stores energy', { size: 18, weight: 800, fill: GREEN }) +
+    T(189, 144, 'Hô hấp: giải phóng năng lượng', 'Respiration: releases energy', { size: 18, weight: 800, fill: ORANGE }) +
+    lane(182) + A(240, 182, 144, 182, ORANGE, 5) + A(189, 188, 189, 212, '#ca8a04', 3.5) + chip(189, 230, 'atp', 18), 256);
 
   /* C2: burning fuel (all heat at once) vs cell respiration (step by step, kept as ATP) */
   var stairs = '', coins = '';
@@ -164,38 +165,38 @@
   var heat = '';
   [[52, 110], [158, 110], [44, 150], [166, 150]].forEach(function (h) { heat += '<path d="M' + h[0] + ',' + h[1] + ' q6,-8 0,-16 t0,-16" fill="none" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>'; });
   var picBurn = pic(
-    T(104, 28, 'Đốt nhiên liệu', 'Burning fuel', { size: 17, weight: 800, fill: RED }) + T(300, 28, 'Hô hấp tế bào', 'Cell respiration', { size: 17, weight: 800, fill: TEAL }) +
+    T(104, 28, 'Đốt nhiên liệu', 'Burning fuel', { size: 18, weight: 800, fill: RED }) + T(300, 28, 'Hô hấp tế bào', 'Cell respiration', { size: 18, weight: 800, fill: TEAL }) +
     line(200, 16, 200, 250, '#cbd5e1', 2, '6 5') +
     rect(70, 170, 70, 12, '#92400e', '#78350f', 4, 2) + D.flame(105, 170, 2.4) + heat +
     stairs + '<circle cx="214" cy="74" r="10" fill="#fdba74" stroke="#c2410c" stroke-width="2.5"/>' + coins +
-    T(104, 208, 'toả nhiệt ồ ạt', 'all heat, all at once', { size: 16, weight: 800, fill: INK }) +
-    T(104, 246, 'hiệu suất < 25%', 'efficiency < 25%', { size: 16, weight: 800, fill: RED }) +
-    T(300, 208, 'từng bước, ra ATP', 'step by step, into ATP', { size: 16, weight: 800, fill: INK }) +
-    T(300, 246, 'hiệu suất khoảng 40%', 'efficiency about 40%', { size: 16, weight: 800, fill: TEAL }), 272);
+    T(104, 208, 'toả nhiệt ồ ạt', 'all heat, all at once', { size: 18, weight: 800, fill: INK }) +
+    T(104, 246, 'hiệu suất < 25%', 'efficiency < 25%', { size: 18, weight: 800, fill: RED }) +
+    T(300, 208, 'từng bước, ra ATP', 'step by step, into ATP', { size: 18, weight: 800, fill: INK }) +
+    T(300, 246, 'hiệu suất khoảng 40%', 'efficiency about 40%', { size: 18, weight: 800, fill: TEAL }), 272);
 
   /* D1: water in rice grains (SGK table): 11–12 % = x1, 14–15 % = x4 to 5, 30–35 % = thousands of times. Bars 20 px per "x1". */
   var picWater = pic(
-    T(200, 28, 'Nước trong hạt lúa và hô hấp', 'Water in rice grains and respiration', { size: 17, weight: 800, fill: INK }) +
+    T(200, 28, 'Nước trong hạt lúa và hô hấp', 'Water in rice grains and respiration', { size: 18, weight: 800, fill: INK }) +
     T(54, 86, '11–12%', '11–12%', { size: 18, weight: 800, fill: '#0369a1' }) +
     '<rect class="bar" data-times="1" x="104" y="72" width="20" height="20" rx="4" fill="' + ORANGE + '"/>' +
-    T(134, 86, '1,5 mg CO₂/kg/giờ', '1.5 mg CO₂/kg/h', { size: 16, weight: 700, fill: INK, anchor: 'start' }) +
+    T(134, 86, '1,5 mg CO₂/kg/giờ', '1.5 mg CO₂/kg/h', { size: 18, weight: 700, fill: INK, anchor: 'start' }) +
     T(54, 146, '14–15%', '14–15%', { size: 18, weight: 800, fill: '#0369a1' }) +
     '<rect class="bar" data-times="4.5" x="104" y="132" width="90" height="20" rx="4" fill="' + ORANGE + '"/>' +
-    T(204, 146, 'gấp 4–5 lần', '4–5 times', { size: 16, weight: 800, fill: INK, anchor: 'start' }) +
+    T(204, 146, 'gấp 4–5 lần', '4–5 times', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
     T(54, 206, '30–35%', '30–35%', { size: 18, weight: 800, fill: '#0369a1' }) +
     '<rect class="bar bar-broken" x="104" y="192" width="276" height="20" rx="4" fill="' + RED + '"/>' +
     '<path d="M236,188 l8,8 l-8,8 l8,8 l-8,8" fill="none" stroke="#f8fafc" stroke-width="5"/>' +
-    T(242, 238, 'gấp hàng nghìn lần', 'thousands of times', { size: 16, weight: 800, fill: RED }), 266);
+    T(242, 238, 'gấp hàng nghìn lần', 'thousands of times', { size: 18, weight: 800, fill: RED }), 266);
 
   /* D2: respiration rate against temperature, qualitative: slow when cold, faster when warm, falls when too hot */
   var picTemp = pic(
     T(200, 26, 'Nhiệt độ và hô hấp', 'Temperature and respiration', { size: 18, weight: 800, fill: INK }) +
     A(56, 196, 56, 58, INK, 3) + A(56, 196, 378, 196, INK, 3) +
-    T(66, 74, 'tốc độ hô hấp', 'respiration rate', { size: 16, weight: 700, fill: MUTED, anchor: 'start' }) +
+    T(66, 74, 'tốc độ hô hấp', 'respiration rate', { size: 18, weight: 700, fill: MUTED, anchor: 'start' }) +
     '<path d="M64,188 C130,180 190,150 236,112 C262,90 282,84 292,88 C312,98 322,140 340,190" fill="none" stroke="' + ORANGE + '" stroke-width="5" stroke-linecap="round"/>' +
-    T(100, 222, 'lạnh: chậm', 'cold: slow', { size: 16, weight: 800, fill: BLUE }) +
-    T(236, 222, 'ấm: nhanh', 'warm: fast', { size: 16, weight: 800, fill: ORANGE }) +
-    T(340, 222, 'quá nóng', 'too hot', { size: 16, weight: 800, fill: RED }), 248);
+    T(100, 222, 'lạnh: chậm', 'cold: slow', { size: 18, weight: 800, fill: BLUE }) +
+    T(236, 222, 'ấm: nhanh', 'warm: fast', { size: 18, weight: 800, fill: ORANGE }) +
+    T(340, 222, 'quá nóng', 'too hot', { size: 18, weight: 800, fill: RED }), 248);
 
   /* D3: O2 below 5 % slows respiration; CO2 at 3 % to 5 % holds it back. Two jars with a potato in each. */
   function jar(x0, inner) {
@@ -206,21 +207,21 @@
     T(300, 30, 'CO₂ từ 3% đến 5%', 'CO₂ from 3% to 5%', { size: 18, weight: 800, fill: '#334155' }) +
     jar(32, D.o2Mol(64, 96) + D.o2Mol(140, 104)) +
     jar(232, D.co2Mol(262, 90) + D.co2Mol(308, 86) + D.co2Mol(350, 94) + D.co2Mol(268, 116) + D.co2Mol(342, 120) + D.co2Mol(304, 110)) +
-    A(40, 188, 40, 214, RED, 4) + T(108, 206, 'hô hấp giảm', 'respiration slows', { size: 17, weight: 800, fill: RED }) +
-    A(226, 188, 226, 214, RED, 4) + T(314, 206, 'hô hấp bị ức chế', 'respiration held back', { size: 17, weight: 800, fill: RED }), 238);
+    A(40, 188, 40, 214, RED, 4) + T(108, 206, 'hô hấp giảm', 'respiration slows', { size: 18, weight: 800, fill: RED }) +
+    A(226, 188, 226, 214, RED, 4) + T(314, 206, 'hô hấp bị ức chế', 'respiration held back', { size: 18, weight: 800, fill: RED }), 238);
 
   /* E1: keep respiration at the minimum: stopped = cells die, too strong = nutrients and mass lost */
   var picGauge = pic(
-    T(200, 26, 'Hô hấp của nông sản khi cất giữ', 'Respiration of stored produce', { size: 17, weight: 800, fill: INK }) +
+    T(200, 26, 'Hô hấp của nông sản khi cất giữ', 'Respiration of stored produce', { size: 18, weight: 800, fill: INK }) +
     D.potato(65, 74, 0.6, false, '#78716c') + D.potato(170, 74, 0.6, false) + D.potato(305, 74, 0.6, true) +
     rect(20, 100, 90, 26, '#fecaca', RED, 0, 2) + rect(110, 100, 120, 26, '#bbf7d0', GREEN, 0, 2) + rect(230, 100, 150, 26, '#fed7aa', ORANGE, 0, 2) +
     '<path d="M170,132 L160,146 L180,146 Z" fill="' + GREEN + '"/>' +
-    T(65, 166, 'ngừng', 'stopped', { size: 17, weight: 800, fill: RED }) +
-    T(170, 166, 'tối thiểu', 'minimum', { size: 17, weight: 800, fill: GREEN }) +
-    T(305, 166, 'quá mạnh', 'too strong', { size: 17, weight: 800, fill: ORANGE }) +
-    T(65, 208, 'tế bào chết', 'cells die', { size: 16, weight: 700, fill: INK }) +
-    T(170, 208, 'giữ lâu nhất', 'keeps longest', { size: 16, weight: 700, fill: INK }) +
-    T(305, 208, 'hao chất, sụt cân', 'loses food, mass', { size: 16, weight: 700, fill: INK }), 236);
+    T(65, 166, 'ngừng', 'stopped', { size: 18, weight: 800, fill: RED }) +
+    T(170, 166, 'tối thiểu', 'minimum', { size: 18, weight: 800, fill: GREEN }) +
+    T(305, 166, 'quá mạnh', 'too strong', { size: 18, weight: 800, fill: ORANGE }) +
+    T(65, 208, 'tế bào chết', 'cells die', { size: 18, weight: 700, fill: INK }) +
+    T(170, 208, 'giữ lâu nhất', 'keeps longest', { size: 18, weight: 700, fill: INK }) +
+    T(305, 208, 'hao chất, sụt cân', 'loses food, mass', { size: 18, weight: 700, fill: INK }), 236);
 
   /* E2: three ways to store produce (SGK): dry, cold, high CO2 */
   var fridge = rect(166, 60, 68, 104, '#f1f5f9', '#475569', 8, 2.5) + line(166, 96, 234, 96, '#475569', 2.5) + line(222, 70, 222, 88, '#475569', 3) + line(222, 106, 222, 128, '#475569', 3) +
@@ -228,14 +229,14 @@
   var store = '<path d="M290,104 L328,72 L366,104 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>' + rect(294, 104, 68, 60, '#e2e8f0', '#475569', 2, 2.5) +
     rect(318, 130, 20, 34, '#94a3b8', '#475569', 2, 2) + D.co2Mol(312, 116) + D.co2Mol(346, 148);
   var picMethods = pic(
-    T(68, 30, 'Bảo quản khô', 'Dry storage', { size: 16, weight: 800, fill: '#a16207' }) +
-    T(200, 30, 'Bảo quản lạnh', 'Cold storage', { size: 16, weight: 800, fill: BLUE }) +
-    T(332, 30, 'Nhiều CO₂', 'High CO₂', { size: 16, weight: 800, fill: '#334155' }) +
+    T(68, 30, 'Bảo quản khô', 'Dry storage', { size: 18, weight: 800, fill: '#a16207' }) +
+    T(200, 30, 'Bảo quản lạnh', 'Cold storage', { size: 18, weight: 800, fill: BLUE }) +
+    T(332, 30, 'Nhiều CO₂', 'High CO₂', { size: 18, weight: 800, fill: '#334155' }) +
     D.sun(30, 74, 10) + D.rice(72, 130, 0.75) + fridge + store +
     line(134, 20, 134, 250, '#cbd5e1', 2, '6 5') + line(266, 20, 266, 250, '#cbd5e1', 2, '6 5') +
-    T(68, 194, 'hạt', 'grains', { size: 16, weight: 800, fill: INK }) + T(68, 232, '13–16% nước', '13–16% water', { size: 16, weight: 800, fill: '#0369a1' }) +
-    T(200, 194, 'rau, củ, quả', 'fruit and veg', { size: 16, weight: 800, fill: INK }) + T(200, 232, 'khoai tây 4 °C', 'potatoes 4 °C', { size: 16, weight: 800, fill: BLUE }) +
-    T(332, 194, 'kho kín', 'sealed store', { size: 16, weight: 800, fill: INK }) + T(332, 232, 'nhiều CO₂', 'lots of CO₂', { size: 16, weight: 800, fill: '#334155' }), 262);
+    T(68, 194, 'hạt', 'grains', { size: 18, weight: 800, fill: INK }) + T(68, 232, '13–16% nước', '13–16% water', { size: 18, weight: 800, fill: '#0369a1' }) +
+    T(200, 194, 'rau, củ, quả', 'fruit and veg', { size: 18, weight: 800, fill: INK }) + T(200, 232, 'khoai tây 4 °C', 'potatoes 4 °C', { size: 18, weight: 800, fill: BLUE }) +
+    T(332, 194, 'kho kín', 'sealed store', { size: 18, weight: 800, fill: INK }) + T(332, 232, 'nhiều CO₂', 'lots of CO₂', { size: 18, weight: 800, fill: '#334155' }), 262);
 
   /* E3: a cell in the fridge stays whole; in the freezer ice crystals tear it */
   function plantCell(cx, frozen) {
@@ -250,15 +251,15 @@
     return s;
   }
   var picFreeze = pic(
-    T(100, 30, 'Ngăn mát 4 °C', 'Fridge 4 °C', { size: 17, weight: 800, fill: GREEN }) + T(300, 30, 'Ngăn đá −18 °C', 'Freezer −18 °C', { size: 17, weight: 800, fill: BLUE }) +
+    T(100, 30, 'Ngăn mát 4 °C', 'Fridge 4 °C', { size: 18, weight: 800, fill: GREEN }) + T(300, 30, 'Ngăn đá −18 °C', 'Freezer −18 °C', { size: 18, weight: 800, fill: BLUE }) +
     plantCell(100, false) + plantCell(300, true) +
-    T(100, 196, 'tế bào nguyên vẹn', 'cells stay whole', { size: 16, weight: 800, fill: GREEN }) +
-    T(300, 196, 'đá làm rách tế bào', 'ice tears the cells', { size: 16, weight: 800, fill: RED }), 226);
+    T(100, 196, 'tế bào nguyên vẹn', 'cells stay whole', { size: 18, weight: 800, fill: GREEN }) +
+    T(300, 196, 'đá làm rách tế bào', 'ice tears the cells', { size: 18, weight: 800, fill: RED }), 226);
 
   /* Summary map: the whole lesson in one picture */
   var figMap = (function () {
     function cell(x, y, w, h, inner, vi, en, stroke) {
-      return rect(x, y, w, h, '#ffffff', stroke, 16, 3) + inner + T(x + w / 2, y + h - 32, vi, en, { size: 16, weight: 800, fill: INK });
+      return rect(x, y, w, h, '#ffffff', stroke, 16, 3) + inner + T(x + w / 2, y + h - 32, vi, en, { size: 18, weight: 800, fill: INK });
     }
     var s = '<svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="640" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,110 L100,130"/><path d="M200,110 L300,130"/><path d="M200,110 L200,486"/></g>';
@@ -267,12 +268,12 @@
     /* 2: day and night */
     s += cell(208, 130, 184, 166, D.sun(262, 184, 16) + D.moon(338, 184, 18, '#ffffff'), 'Cả ngày lẫn đêm', 'Day and night', TEAL);
     /* 3: opposite of photosynthesis */
-    s += cell(8, 310, 184, 166, A(46, 352, 154, 352, GREEN, 5) + A(154, 392, 46, 392, ORANGE, 5) + D.sun(100, 336, 7) + chip(100, 412, 'atp', 15),
+    s += cell(8, 310, 184, 166, A(46, 352, 154, 352, GREEN, 5) + A(154, 392, 46, 392, ORANGE, 5) + D.sun(100, 336, 7) + chip(100, 412, 'atp', 18),
       'Ngược quang hợp', 'Photosynthesis reversed', GREEN);
     /* 4: four factors */
     s += cell(208, 310, 184, 166, D.thermometer(240, 336, 384, 10).replace(/<text[\s\S]*?<\/text>/, '') +
       '<path d="M290,338 C300,352 306,360 306,370 A16,16 0 0 1 274,370 C274,360 280,352 290,338 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.5"/>' +
-      chip(340, 350, 'o2', 15) + chip(340, 392, 'co2', 15), '4 yếu tố ảnh hưởng', '4 factors', BLUE);
+      chip(340, 350, 'o2', 18) + chip(340, 392, 'co2', 18), '4 yếu tố ảnh hưởng', '4 factors', BLUE);
     /* 5: storage */
     s += cell(8, 490, 384, 142, D.rice(90, 546, 0.6) + rect(176, 510, 48, 66, '#f1f5f9', '#475569', 6, 2.5) + line(176, 532, 224, 532, '#475569', 2) + D.ice(200, 520, 6) +
       D.co2Mol(300, 534) + D.co2Mol(330, 556) + D.co2Mol(300, 564), 'Bảo quản: khô, lạnh, CO₂ cao', 'Storing: dry, cold, high CO₂', '#a16207');
@@ -284,7 +285,7 @@
 
   KL.registerLesson({
     id: 'b7-respiration',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Phải chăng cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?',
       'Sprouting beans in a closed box turn limewater cloudy. Do plants also "breathe out" carbon dioxide? Where does every living cell get its energy?'),

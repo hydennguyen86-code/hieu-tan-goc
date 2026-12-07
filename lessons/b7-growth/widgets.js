@@ -300,9 +300,9 @@
     for (var cm = 0; cm <= 40; cm += 5) {
       var yy = Y0 - cm * PX;
       s += '<path d="M' + (cm % 10 ? 112 : 106) + ',' + yy + ' L122,' + yy + '" stroke="#b45309" stroke-width="2"/>';
-      if (cm % 10 === 0 && cm > 0) s += '<text x="90" y="' + (yy + 6) + '" text-anchor="end" font-size="16" font-weight="700" fill="#92400e">' + cm + '</text>';
+      if (cm % 10 === 0 && cm > 0) s += '<text x="90" y="' + (yy + 6) + '" text-anchor="end" font-size="18" font-weight="700" fill="#92400e">' + cm + '</text>';
     }
-    s += '<text x="109" y="' + (Y0 - 40 * PX - 12) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e">cm</text>';
+    s += '<text x="109" y="' + (Y0 - 40 * PX - 12) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">cm</text>';
     s += pot(210, Y0, 64, 52, c.water);
     s += plantFor(state || model.start(), 210, Y0, PX);
     if (opts.label) s += opts.label;

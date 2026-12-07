@@ -246,7 +246,7 @@
     TICKS.forEach(function (t) {
       var x = model.rulerX(t[0]);
       s += '<line x1="' + x + '" y1="' + (y - 8) + '" x2="' + x + '" y2="' + (y + 8) + '" stroke="' + INK + '" stroke-width="2.5"/>';
-      s += T(x, y + 28, t[1], t[1], 16, INK);
+      s += T(x, y + 28, t[1], t[1], 18, INK);
     });
     SIZES.forEach(function (it) {
       if (opts.only && opts.only.indexOf(it.id) < 0) return;
@@ -402,7 +402,7 @@
     function drawSize() {
       var it = model.size(st.size), micro = model.needsMicroscope(st.size);
       var svg = '<svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="150" rx="16" fill="#f8fafc"/>' +
-        T(105, 30, 'kính hiển vi', 'microscope', 16, '#6d28d9') + T(290, 30, 'mắt thường', 'naked eye', 16, '#15803d') + ruler(100, st.size) + '</svg>';
+        T(105, 30, 'kính hiển vi', 'microscope', 18, '#6d28d9') + T(290, 30, 'mắt thường', 'naked eye', 18, '#15803d') + ruler(100, st.size) + '</svg>';
       KL.ui.clear(sFig).appendChild(svgBox(svg, { vi: 'Thước từ 1 µm đến 1 cm. ' + it.name.vi + ' được tô đỏ.', en: 'A ruler from 1 µm to 1 cm. The ' + it.name.en.toLowerCase() + ' is marked in red.' }));
       KL.ui.clear(sOut);
       var range = it.min === it.max ? { vi: 'khoảng ' + um(it.min).vi, en: 'about ' + um(it.min).en } : { vi: 'khoảng ' + um(it.min).vi + ' đến ' + um(it.max).vi, en: 'about ' + um(it.min).en + ' to ' + um(it.max).en };

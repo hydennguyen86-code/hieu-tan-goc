@@ -19,7 +19,7 @@
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
   }
-  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 17, weight: 700, fill: color || INK, anchor: anchor }); }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK, anchor: anchor }); }
   function line(x1, y1, x2, y2, color, w, dash) {
     return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + '" stroke="' + (color || MUTED) + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' fill="none"/>';
   }
@@ -53,7 +53,7 @@
     return out;
   }
   function badge(x, y, k) {
-    return '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + PUR + '"/>' + T(x, y + 6, String(k), String(k), { size: 17, weight: 800, fill: '#fff' });
+    return '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + PUR + '"/>' + T(x, y + 6, String(k), String(k), { size: 18, weight: 800, fill: '#fff' });
   }
 
   /* ---------- hook: a baby and the same child years later ---------- */
@@ -82,7 +82,7 @@
     s += '<circle cx="' + mx + '" cy="' + my + '" r="' + mr + '" fill="#fff" stroke="' + MUTED + '" stroke-width="5"/>' +
       line(mx + 37, my + 37, mx + 62, my + 62, MUTED, 9) + rcell(mx - 14, my + 4, 22) + T(mx + 24, my + 16, '?', '?', { size: 40, weight: 800, fill: PUR });
     s += line(kx + 22, f1(top + 70), mx - 50, my + 18, '#cbd5e1', 2, '5 4');
-    s += lab(mx, my + mr + 30, 'tế bào?', 'cells?', PUR, 17);
+    s += lab(mx, my + mr + 30, 'tế bào?', 'cells?', PUR, 18);
     return pic(s, 238);
   })();
 
@@ -90,20 +90,20 @@
   var picGrow = (function () {
     var Y = 140;
     var s = rcell(58, Y, 22) + arrow(88, Y, 118, Y, MUTED, 4) + rcell(162, Y, 34) + arrow(202, Y, 240, Y, MUTED, 4) + rcell(304, Y, 54);
-    s += lab(58, 222, 'tế bào con', 'daughter cell', INK, 16) + lab(162, 222, 'đang lớn', 'growing', INK, 16) + lab(304, 222, 'trưởng thành', 'mature', INK, 16);
+    s += lab(58, 222, 'tế bào con', 'daughter cell', INK, 18) + lab(162, 222, 'đang lớn', 'growing', INK, 18) + lab(304, 222, 'trưởng thành', 'mature', INK, 18);
     // labels on the mature cell: nucleus and cytoplasm
-    s += line(222, 84, 294, Y - 10, MUTED, 2) + lab(200, 62, 'nhân', 'nucleus', NUC, 17);
-    s += line(330, 60, 330, Y - 34, MUTED, 2) + lab(330, 34, 'tế bào chất', 'cytoplasm', IND, 17);
+    s += line(222, 84, 294, Y - 10, MUTED, 2) + lab(200, 62, 'nhân', 'nucleus', NUC, 18);
+    s += line(330, 60, 330, Y - 34, MUTED, 2) + lab(330, 34, 'tế bào chất', 'cytoplasm', IND, 18);
     return pic(s, 252);
   })();
 
   var picLimit = (function () {
     var Y = 112, R = 50, r = f1(R / Math.SQRT2);   // each daughter has half the area of the parent cell
     var s = '<circle cx="96" cy="' + Y + '" r="' + (R + 9) + '" fill="none" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' + rcell(96, Y, R);
-    s += lab(96, 30, 'kích thước nhất định', 'a certain size', ORANGE, 16);
+    s += lab(96, 30, 'kích thước nhất định', 'a certain size', ORANGE, 18);
     s += arrow(166, Y, 214, Y, MUTED, 4);
     s += rcell(f1(258), Y, r) + rcell(f1(258 + 2 * r), Y, r);
-    s += lab(96, 206, 'tế bào mẹ', 'parent cell', INK, 17) + lab(f1(258 + r), 206, '2 tế bào con', '2 daughter cells', INK, 17);
+    s += lab(96, 206, 'tế bào mẹ', 'parent cell', INK, 18) + lab(f1(258 + r), 206, '2 tế bào con', '2 daughter cells', INK, 18);
     return pic(s, 236);
   })();
 
@@ -113,9 +113,9 @@
     var s = rcell(56, Y, 40) + arrow(102, Y, 128, Y, MUTED, 4) + cell2(188, Y, 50, 38, 11) + arrow(244, Y, 266, Y, MUTED, 4) +
       rcell(298, Y, 28) + rcell(354, Y, 28);
     s += badge(56, 40, 1) + badge(188, 40, 2) + badge(326, 40, 3);
-    s += badge(30, 172, 1) + lab(52, 178, 'tế bào mẹ lớn đủ', 'the parent cell is big enough', INK, 17, 'start');
-    s += badge(30, 216, 2) + lab(52, 222, 'nhân chia trước', 'the nucleus divides first', NUC, 17, 'start');
-    s += badge(30, 260, 3) + lab(52, 266, 'tế bào chất chia sau', 'then the cytoplasm divides', IND, 17, 'start');
+    s += badge(30, 172, 1) + lab(52, 178, 'tế bào mẹ lớn đủ', 'the parent cell is big enough', INK, 18, 'start');
+    s += badge(30, 216, 2) + lab(52, 222, 'nhân chia trước', 'the nucleus divides first', NUC, 18, 'start');
+    s += badge(30, 260, 3) + lab(52, 266, 'tế bào chất chia sau', 'then the cytoplasm divides', IND, 18, 'start');
     return pic(s, 296);
   })();
 
@@ -129,11 +129,11 @@
       s += T(x + w / 2, 178, String(M.cellsAfter(i)), String(M.cellsAfter(i)), { size: 26, weight: 800, fill: PUR });
       x += w;
       if (i < 3) {
-        s += arrow(x + 9, Y, x + 41, Y, MUTED, 4) + lab(x + 25, 66, 'lần ' + (i + 1), ['1st', '2nd', '3rd'][i], MUTED, 16);
+        s += arrow(x + 9, Y, x + 41, Y, MUTED, 4) + lab(x + 25, 66, 'lần ' + (i + 1), ['1st', '2nd', '3rd'][i], MUTED, 18);
         x += 50;
       }
     });
-    s += lab(200, 214, 'số tế bào', 'number of cells', PUR, 17);
+    s += lab(200, 214, 'số tế bào', 'number of cells', PUR, 18);
     return pic(s, 238);
   })();
 
@@ -142,7 +142,7 @@
     var x0 = 132, cw = 42, s = '';
     s += '<rect x="12" y="20" width="376" height="104" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' + line(12, 72, 388, 72, '#cbd5e1', 2) + line(124, 20, 124, 124, '#cbd5e1', 2);
     s += '<rect x="' + (x0 + 3 * cw) + '" y="21" width="' + cw + '" height="102" fill="#ede9fe"/>';
-    s += lab(22, 46, 'Số lần chia', 'Divisions', INK, 16, 'start') + lab(22, 98, 'Số tế bào', 'Cells', PUR, 16, 'start');
+    s += lab(22, 46, 'Số lần chia', 'Divisions', INK, 18, 'start') + lab(22, 98, 'Số tế bào', 'Cells', PUR, 18, 'start');
     for (var n = 0; n <= 5; n++) {
       var x = x0 + n * cw + cw / 2;
       s += T(x, 54, String(n), String(n), { size: 20, weight: 800, fill: INK }) + T(x, 106, String(M.cellsAfter(n)), String(M.cellsAfter(n)), { size: 20, weight: 800, fill: PUR });
@@ -155,9 +155,9 @@
   /* ---------- chain 3: why it matters ---------- */
   var picBody = (function () {
     var s = grid(38, 100, 2, 2, 26) + arrow(112, 126, 152, 126, MUTED, 4) + grid(168, 52, 4, 4, 32);
-    s += lab(64, 186, 'lúc nhỏ', 'young', INK, 17) + T(64, 86, String(M.cellsAfter(2)), String(M.cellsAfter(2)), { size: 22, weight: 800, fill: PUR });
-    s += lab(232, 208, 'lúc lớn', 'grown', INK, 17) + T(232, 40, String(M.cellsAfter(4)), String(M.cellsAfter(4)), { size: 22, weight: 800, fill: PUR });
-    s += lab(310, 104, 'nhiều hơn', 'more cells', GREEN, 16, 'start') + lab(310, 150, 'to hơn', 'bigger cells', GREEN, 16, 'start');
+    s += lab(64, 186, 'lúc nhỏ', 'young', INK, 18) + T(64, 86, String(M.cellsAfter(2)), String(M.cellsAfter(2)), { size: 22, weight: 800, fill: PUR });
+    s += lab(232, 208, 'lúc lớn', 'grown', INK, 18) + T(232, 40, String(M.cellsAfter(4)), String(M.cellsAfter(4)), { size: 22, weight: 800, fill: PUR });
+    s += lab(310, 104, 'nhiều hơn', 'more cells', GREEN, 18, 'start') + lab(310, 150, 'to hơn', 'bigger cells', GREEN, 18, 'start');
     return pic(s, 236);
   })();
 
@@ -173,8 +173,8 @@
   }
   var picSingle = (function () {
     var s = oneCell(96, 110, 34, 22) + arrow(156, 110, 196, 110, MUTED, 4) + oneCell(290, 110, 64, 42);
-    s += lab(96, 200, 'mới sinh ra', 'just formed', INK, 17) + lab(290, 200, 'to ra', 'bigger', INK, 17);
-    s += lab(200, 34, 'chỉ một tế bào', 'just one cell', '#0f766e', 17);
+    s += lab(96, 200, 'mới sinh ra', 'just formed', INK, 18) + lab(290, 200, 'to ra', 'bigger', INK, 18);
+    s += lab(200, 34, 'chỉ một tế bào', 'just one cell', '#0f766e', 18);
     return pic(s, 228);
   })();
 
@@ -192,8 +192,8 @@
   }
   var picScratch = (function () {
     var s = skin(20, 86, 'scratch') + arrow(198, 130, 222, 130, MUTED, 4) + skin(232, 86, 'healed');
-    s += lab(101, 46, 'bị xước', 'scratched', RED, 17) + lab(313, 46, 'vài ngày sau', 'a few days later', GREEN, 17);
-    s += lab(101, 210, 'mất vài tế bào', 'a few cells lost', INK, 16) + lab(313, 210, 'tế bào mới lấp đầy', 'new cells fill it', GREEN, 16);
+    s += lab(101, 46, 'bị xước', 'scratched', RED, 18) + lab(313, 46, 'vài ngày sau', 'a few days later', GREEN, 18);
+    s += lab(101, 210, 'mất vài tế bào', 'a few cells lost', INK, 18) + lab(313, 210, 'tế bào mới lấp đầy', 'new cells fill it', GREEN, 18);
     return pic(s, 238);
   })();
 
@@ -211,10 +211,10 @@
     s += cell2(x + 1.5 * w, 88 + 3 * h, 14, 10, 3.2, '#ffedd5', '#c2410c') + cell2(x + 3.5 * w, 88 + 3 * h, 14, 10, 3.2, '#ffedd5', '#c2410c');
     for (var j = 0; j < 5; j++) if (j !== 1 && j !== 3) s += bcell(x + (j + 0.5) * w, 88 + 3 * h, w - 3, h - 3, '#ffedd5', '#c2410c');
     s += arrow(x + 5 * w + 18, 160, x + 5 * w + 18, 74, GREEN, 4);
-    s += lab(214, 40, 'tế bào chết bong ra', 'dead cells flake off', MUTED, 16, 'start');
-    s += lab(214, 124, 'được đẩy lên', 'pushed up', GREEN, 16, 'start');
-    s += lab(214, 176, 'tế bào mới sinh ra', 'new cells are made', PUR, 16, 'start');
-    s += lab(200, 224, 'người lớn đã thôi cao', 'an adult who no longer grows taller', INK, 17);
+    s += lab(214, 40, 'tế bào chết bong ra', 'dead cells flake off', MUTED, 18, 'start');
+    s += lab(214, 124, 'được đẩy lên', 'pushed up', GREEN, 18, 'start');
+    s += lab(214, 176, 'tế bào mới sinh ra', 'new cells are made', PUR, 18, 'start');
+    s += lab(200, 224, 'người lớn đã thôi cao', 'an adult who no longer grows taller', INK, 18);
     return pic(s, 248);
   })();
 
@@ -224,7 +224,7 @@
     var Y = 132;
     s += rcell(40, Y, 16) + arrow(62, Y, 92, Y, MUTED, 3.5) + rcell(128, Y, 30) + arrow(164, Y, 186, Y, MUTED, 3.5) + cell2(228, Y, 38, 28, 8) +
       arrow(272, Y, 296, Y, MUTED, 3.5) + rcell(322, Y, 21) + rcell(364, Y, 21);
-    s += lab(78, 182, 'lớn lên', 'grows', INK, 16) + lab(178, 80, 'nhân chia trước', 'nucleus first', NUC, 16) + lab(312, 182, 'tế bào chất sau', 'then cytoplasm', IND, 16);
+    s += lab(78, 182, 'lớn lên', 'grows', INK, 18) + lab(178, 80, 'nhân chia trước', 'nucleus first', NUC, 18) + lab(312, 182, 'tế bào chất sau', 'then cytoplasm', IND, 18);
     // doubling
     s += box(8, 230, 188, 232, PUR) + lab(102, 254, 'Gấp đôi', 'Doubling', PUR, 18);
     [1, 2, 4, 8].forEach(function (k, i) {
@@ -236,15 +236,15 @@
     // meaning
     s += box(204, 230, 188, 232, GREEN) + lab(298, 254, 'Ý nghĩa', 'Why it matters', GREEN, 18);
     s += grid(242, 300, 1, 1, 22) + arrow(272, 311, 300, 311, MUTED, 3) + grid(310, 289, 2, 2, 22);
-    s += lab(298, 358, 'cơ thể lớn lên', 'the body grows', INK, 16);
+    s += lab(298, 358, 'cơ thể lớn lên', 'the body grows', INK, 18);
     for (var c = 0; c < 6; c++) s += bcell(244 + c * 22, 398, 19, 19, c === 2 || c === 3 ? NEWF : '#ffedd5', c === 2 || c === 3 ? GREEN : '#c2410c');
-    s += lab(298, 432, 'thay tế bào hỏng', 'replaces damaged cells', GREEN, 16);
+    s += lab(298, 432, 'thay tế bào hỏng', 'replaces damaged cells', GREEN, 18);
     return pic(s, 470);
   })();
 
   KL.registerLesson({
     id: 'b6-cell-division',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Lúc mới sinh con dài khoảng 50 cm, giờ con cao gần gấp ba. Tế bào trong người con có to gấp ba không, hay có chuyện gì khác?',
       'You were about 50 cm long at birth and now you are almost three times as tall. Did your cells get three times bigger, or did something else happen?'),
