@@ -40,7 +40,7 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 | **A. Câu hỏi sinh theo tham số** (`KL.gen`) | Bước 5, bước 6, luyện kỹ năng và ôn lại trong "Hôm nay học gì?" | Kỹ năng có quy trình lặp được với số khác: thứ tự tính, chia, phân số, đổi đơn vị, công thức `v = s : t`, khối lượng mol… | Câu `find-error`, `what-if`, `connect` (người soạn tự viết); câu có hình | Có từ PR #53: `js/gen.js`, 8 mẫu Toán 3 ở `js/gen-toan3.js` (kỹ năng `ex-order`, `ex-left`) |
 | **B. Yêu cầu cần đạt** (Chương trình GDPT 2018), trường `yccd` | Mỗi kỹ năng trong `SKILLS` (`js/today.js`) và `js/skill-map.js`, không gắn vào bước | Mọi kỹ năng mới hoặc kỹ năng đang sửa. Làm Toán 3 và Toán 7 trước | Không có ngoại lệ | Có từ PR #53 cho Toán 3, nguyên văn (`KL.skillMap.yccd.toan3`, `yccdOf3`); bảng phủ báo yêu cầu nào chưa có kỹ năng |
 | **C. Mô phỏng PhET** (trường `explore.phet`, đã có) | Bước 2, luôn đứng sau widget tự viết | Có đúng một mô phỏng dạy đúng ý chính của bài (Vật lý, Hoá, một số bài Toán như phân số, diện tích) | Mô phỏng chỉ "na ná", hoặc chỉ để trang trí | Hiện nạp iframe từ phet.colorado.edu khi bé bấm, ghi công CC BY-NC 4.0. Bản lưu trong máy chưa làm |
-| **D. Illustrative Mathematics K–5** | Bước 1, 2, 3 và 6 của Toán lớp 1–5, ở khâu soạn | Cần tình huống hay hoặc cách vẽ mô hình (thanh, lưới, trục số) để bé thấy ý | Chép chữ, chép hình, chép bài tập | Nguồn ý tưởng, không phải dữ liệu. Chưa có trang "Nguồn tham khảo" |
+| **D. Nguồn dạy học mở: Illustrative Mathematics, OpenSciEd** | Bước 1, 2, 3 và 6, ở khâu soạn. IM cho Toán (Toán 3 và Toán 7 trước); OpenSciEd cho Lý 7, Hoá 7, Sinh 8 | Cần tình huống hay, cách vẽ mô hình (thanh, lưới, trục số), cách mở bằng hiện tượng, hay câu đổi dữ kiện để kiểm bé tự vận dụng | Chép chữ, chép hình, chép bài tập | Nguồn ý tưởng, không phải dữ liệu. Giấy phép và ghi công: `docs/NGUON-THAM-KHAO.md`. Chưa có trang "Nguồn tham khảo" |
 
 **A. Câu hỏi sinh theo tham số.**
 - Một mẫu (`KL.gen.define({ id, lesson, skill, yccd, level, make(rng) })` trong `js/gen.js`) sinh ra nhiều câu cùng kỹ năng với số khác nhau. Mỗi câu sinh có mã `gen.<mẫu>.<seed>` (ví dụ `gen.ex3-add-mul.42`, seed từ 1 đến 99 991): cùng mã luôn ra cùng một câu. Vì vậy nhật ký lỗi, lịch ôn, trang Bố mẹ và bằng chứng kỹ năng vẫn chạy như câu viết tay. Không dùng `#` trong mã vì `#` đụng đường dẫn của app.
@@ -60,8 +60,9 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 - Chỗ không chắc yêu cầu nào thì ghi vào báo cáo cuối để người khác xem lại, không đoán.
 
 **C. Mô phỏng PhET.**
+- Cách dạy nên học theo: cho bé đổi **từng yếu tố một** rồi xem kết quả. Widget tự viết cũng nên làm như vậy.
 - PhET luôn là phần phụ. Bài vẫn phải học trọn vẹn được bằng widget tự viết khi không có mạng hoặc không có mô phỏng. Nhiệm vụ `auto` không bao giờ dựa vào PhET.
-- Giấy phép: mô phỏng PhET phát hành từ 29/03/2026 (gồm mọi bản `latest` app đang nạp) dùng **CC BY-NC 4.0**. Đã kiểm trên phet.colorado.edu/en/licensing ngày 06/12/2026. Vì vậy:
+- Giấy phép: mô phỏng PhET phát hành từ 29/03/2026 (gồm mọi bản `latest` app đang nạp) dùng **CC BY-NC 4.0**. Đã kiểm trên phet.colorado.edu/en/licensing ngày 06/12/2026, kiểm lại 07/12/2026. Vì vậy:
   - App chỉ dùng phi thương mại: không thu tiền, không quảng cáo, không dùng hình mô phỏng để quảng bá.
   - Ghi công đúng câu PhET yêu cầu, đặt sát chỗ dùng: "Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under CC BY-NC 4.0 (https://phet.colorado.edu)." Được dịch câu này (`phetCredit` trong `js/i18n.js`), không được sửa nội dung.
   - Không che hay thay logo PhET trong mô phỏng.
@@ -69,20 +70,34 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 - Chỉ đặt `locale: 'vi'` khi đã mở mô phỏng và thấy có bản tiếng Việt. Không phải mô phỏng nào cũng có bản dịch.
 - `task` nói rõ bé thao tác gì và nhìn gì, theo thứ tự: dự đoán → thao tác → giải thích.
 
-**D. Illustrative Mathematics K–5.**
-- Đọc để lấy ý tình huống và cách vẽ mô hình, rồi viết lại từ đầu theo SGK Kết nối tri thức, với số liệu và bối cảnh Việt Nam.
-- Không chép chữ, hình hay bài tập vào app.
-- Bài nào lấy ý từ đây thì ghi nguồn (tên bài hoặc đơn vị của họ) vào spec của bài. App chưa có trang "Nguồn tham khảo"; khi có thì nguồn được đưa lên trang đó.
+**D. Nguồn dạy học mở: Illustrative Mathematics và OpenSciEd.** Chi tiết, giấy phép đã kiểm (07/12/2026) và mẫu ghi công ở `docs/NGUON-THAM-KHAO.md`.
+- **Illustrative Mathematics (IM)**, cho Toán:
+  - Lấy cách đi từ đồ vật → sơ đồ → phép tính; trục số để giải thích số âm, số hữu tỉ; câu **đổi dữ kiện** sau ví dụ.
+  - Bản đầu "IM® K–12 Math" (2019–2021, im.kendallhunt.com) dùng **CC BY 4.0**. Bản "v.360" (2024) dùng **CC BY-NC 4.0**.
+  - Giấy phép cho chuyển thể khi ghi công. App chỉ cho chuyển thể một mô hình hay khung bài bằng lời mới, số mới, hình tự vẽ. Không chép nguyên văn.
+- **OpenSciEd**, cho Lý 7, Hoá 7, Sinh 8:
+  - Lấy cách mở bài: hiện tượng → bé dự đoán → xem bằng chứng → sửa mô hình → giải thích tình huống mới.
+  - Giấy phép hiện là **CC BY-NC 4.0** (từ 18/10/2023), không phải CC BY 4.0. Thoả thuận 2.0 (03/06/2026) có điều khoản về AI.
+  - Vì vậy **chỉ đọc lấy ý, viết lại từ đầu**. Không dán chữ hay hình OpenSciEd vào prompt cho AI.
+- Đọc để lấy ý rồi viết lại từ đầu theo SGK Kết nối tri thức, với số liệu và bối cảnh Việt Nam. Không chép chữ, hình hay bài tập vào app.
+- Bài nào lấy ý từ đây thì ghi nguồn (tên đơn vị hay bài, phiên bản, link, ngày đọc) vào mục "Nguồn tham khảo" trong spec của bài. App chưa có trang "Nguồn tham khảo". Khi có, nguồn được đưa lên trang đó.
+- Danh sách bài nên cải thiện theo các nguồn này: `docs/CAI-THIEN-NGUON-MO.md`.
+
+**Ảnh thật từ Wikimedia Commons** (cho Sinh và TN&XH; không phải một cách bổ sung, chỉ là nguồn ảnh):
+- Mỗi tệp có giấy phép riêng. Phải đọc trang mô tả của từng tệp. Chỉ nhận CC0, phạm vi công cộng, CC BY, CC BY-SA.
+- Không dùng ảnh có người nhận ra được mặt.
+- Quy ước lưu: tệp ở `img/commons/<id-bài>/`, mỗi ảnh một dòng trong `img/commons/CREDITS.md`, gồm tác giả, link gốc, giấy phép, phần đã sửa và ngày lấy. Dưới ảnh có một dòng ghi công.
+- App chưa hiện được ảnh. Việc thêm chỗ hiện ảnh và test ghi công để một PR riêng làm.
 
 ### Chọn cách theo chủ đề
 
-| Loại bài | 7 bước | A. Câu sinh | B. YCCĐ | C. PhET | D. IM K–5 |
+| Loại bài | 7 bước | A. Câu sinh | B. YCCĐ | C. PhET | D. Nguồn mở (IM, OpenSciEd) |
 |---|---|---|---|---|---|
-| Toán tính toán, quy tắc (thứ tự tính, chia, phân số, đa thức) | ✔ | thường có | ✔ | hiếm | lớp 1–5 |
-| Toán hình học, đo lường | ✔ | hiếm (bộ sinh chưa vẽ hình) | ✔ | hiếm | lớp 1–5 |
-| Vật lý, Hoá (KHTN) | ✔ | khi có công thức tính | ✔ | khi có mô phỏng khớp | không |
-| Sinh học, Khoa học tiểu học | ✔ | hiếm | ✔ | hiếm | không |
-| Lớp 1–2 (`docs/LOP1-LOP2.md`) | ✔ theo luật riêng | chỉ `mcq` 2 đáp án có hình | ✔ | không | ✔ |
+| Toán tính toán, quy tắc (thứ tự tính, chia, phân số, đa thức) | ✔ | thường có | ✔ | hiếm | IM, mọi lớp (Toán 3, Toán 7 trước) |
+| Toán hình học, đo lường | ✔ | hiếm (bộ sinh chưa vẽ hình) | ✔ | hiếm | IM, mọi lớp |
+| Vật lý, Hoá (KHTN) | ✔ | khi có công thức tính | ✔ | khi có mô phỏng khớp | OpenSciEd, chỉ lấy ý |
+| Sinh học, Khoa học tiểu học | ✔ | hiếm | ✔ | hiếm | OpenSciEd (Sinh 8), chỉ lấy ý; ảnh Wikimedia Commons |
+| Lớp 1–2 (`docs/LOP1-LOP2.md`) | ✔ theo luật riêng | chỉ `mcq` 2 đáp án có hình | ✔ | không | IM K–5 (Toán) |
 
 Spec của mỗi bài (`docs/spec-lop*/<id>.md` hoặc tài liệu đợt) phải ghi bài dùng cách nào, không dùng cách nào và vì sao. Ví dụ: "Không dùng câu sinh: hình tam giác phải vẽ tay để góc đúng."
 
@@ -161,6 +176,11 @@ Chi tiết, việc đã làm và điều kiện của từng hướng: `docs/NAM
 5. **Kiểm thử trước và sau khi phát hành.** CI (`node tests/e2e/critical.js`) xanh trên commit sẽ gộp. Luồng trên điện thoại, lưu và phục hồi tiến độ, tách hồ sơ và đường dẫn bài đều đã kiểm. Sau khi triển khai, chạy `tools/check-deploy.js` và mở một bài thật (xem `docs/TRIEN-KHAI.md`).
 
 ## Phân vai khi nhiều agent cùng làm
+
+- **Mọi yêu cầu giao bài** (prompt cho Claude, Codex, Qoder, Gemini, GPT, hay tài liệu đợt) phải có nguyên văn dòng này:
+  > Ghi rõ nguồn và phiên bản đã tham khảo. Nếu dùng lại hoặc chuyển thể hình, câu hỏi hay mô phỏng, ghi tác giả, liên kết gốc, giấy phép và phần đã sửa.
+  
+  Người rà trả lại bài nếu báo cáo hay spec thiếu mục "Nguồn tham khảo" (`docs/NGUON-THAM-KHAO.md` §3–4).
 
 - Mỗi agent chỉ sửa `lessons/<id của mình>/` và `tests/<id của mình>.test.js`. Không sửa `js/`, `css/`, `docs/`, `index.html`, `lessons/manifest.js` nếu không được giao.
 - **Một model viết, một model khác rà.** Người rà phải mở ảnh render ra xem, không chỉ đọc mã.

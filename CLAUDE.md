@@ -16,7 +16,7 @@ Hướng dẫn đầy đủ nằm ở `AGENTS.md`. Codex, Qoder và Gemini cũng
   - **A. Câu hỏi sinh theo tham số** (`KL.gen` trong `js/gen.js`, mã câu `gen.<mẫu>.<seed>`): cho bước 5, bước 6 và phần ôn luyện kỹ năng.
   - **B. Yêu cầu cần đạt** theo Chương trình GDPT 2018: trường `yccd` gắn vào từng kỹ năng (Toán 3: `js/skill-map.js`).
   - **C. Mô phỏng PhET**: phần phụ ở bước 2. Giấy phép CC BY-NC 4.0: chỉ dùng phi thương mại. Không đưa tệp PhET vào repo.
-  - **D. Illustrative Mathematics K–5**: nguồn ý tưởng cho Toán lớp 1–5. Viết lại theo SGK, không chép.
+  - **D. Nguồn dạy học mở**: Illustrative Mathematics (Toán) và OpenSciEd (Lý 7, Hoá 7, Sinh 8) là nguồn ý tưởng. Viết lại theo SGK, không chép. Ảnh thật lấy từ Wikimedia Commons, ghi công từng ảnh. Giấy phép và ghi công: `docs/NGUON-THAM-KHAO.md`.
 - Spec của mỗi bài ghi bài dùng cách nào, không dùng cách nào và vì sao. Bảng chọn theo chủ đề nằm trong `AGENTS.md`.
 
 ## Riêng cho Claude
