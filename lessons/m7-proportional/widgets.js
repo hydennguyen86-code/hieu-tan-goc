@@ -195,7 +195,7 @@
     function drawBars(pairs, xmax, ymax, ray, colorOf) {
       var x0 = 40, y0 = 236, x1 = 360, y1 = 24, sx = (x1 - x0) / xmax, sy = (y0 - y1) / ymax;
       axes(x0, y0, x1, y1);
-      svg.appendChild(el('text', { x: x0 - 8, y: y0 + 24, 'font-size': 16, 'font-weight': 800, fill: C.muted, 'text-anchor': 'middle', text: '0' }));
+      svg.appendChild(el('text', { x: x0 - 8, y: y0 + 24, 'font-size': 18, 'font-weight': 800, fill: C.muted, 'text-anchor': 'middle', text: '0' }));
       if (ray != null) {
         var xe = Math.min(xmax, ymax / ray);
         svg.appendChild(el('line', { x1: x0, y1: y0, x2: x0 + xe * sx, y2: y0 - ray * xe * sy, stroke: C.green, 'stroke-width': 2.5, 'stroke-dasharray': '7 6', 'data-role': 'ray' }));
@@ -204,7 +204,7 @@
       pairs.forEach(function (p, i) {
         var cx = x0 + p[0] * sx, hh = p[1] * sy;
         svg.appendChild(el('rect', { x: cx - bw / 2, y: y0 - hh, width: bw, height: hh, rx: 3, fill: colorOf(i), 'fill-opacity': 0.75, stroke: colorOf(i), 'stroke-width': 2, 'data-role': 'bar', 'data-x': p[0], 'data-y': p[1] }));
-        svg.appendChild(el('text', { x: cx, y: y0 + 24, 'font-size': 16, 'font-weight': 800, fill: colorOf(i), 'text-anchor': 'middle', text: f(p[0]) }));
+        svg.appendChild(el('text', { x: cx, y: y0 + 24, 'font-size': 18, 'font-weight': 800, fill: colorOf(i), 'text-anchor': 'middle', text: f(p[0]) }));
       });
     }
     /** rectangles x wide and y tall side by side, one shared scale u (px per unit), unit grid inside */
@@ -220,7 +220,7 @@
         for (var j = 1; j < p[1] - EPS; j++) g.appendChild(el('line', { x1: x, y1: base - j * u, x2: x + w, y2: base - j * u, stroke: c, 'stroke-width': 1 }));
         g.appendChild(el('rect', { x: x, y: y, width: w, height: hh, fill: 'none', stroke: c, 'stroke-width': 2.5 }));
         svg.appendChild(g);
-        svg.appendChild(el('text', { x: x + w / 2, y: base + 24, 'font-size': 16, 'font-weight': 800, fill: c, 'text-anchor': 'middle', text: f(p[0]) }));
+        svg.appendChild(el('text', { x: x + w / 2, y: base + 24, 'font-size': 18, 'font-weight': 800, fill: c, 'text-anchor': 'middle', text: f(p[0]) }));
         x += w + gap;
       });
     }

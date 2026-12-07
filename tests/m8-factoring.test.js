@@ -57,7 +57,7 @@ test('m8-factoring: đăng ký sạch và lọt bộ kiểm tra chung', () => {
 
 test('m8-factoring: metadata đúng khoá Toán 8', () => {
   assert.equal(L.id, 'm8-factoring');
-  assert.equal(L.version, 2);   // v2: authored gates rewritten to test the error, not repeat the feedback
+  assert.equal(L.version, 4);   // v2: authored gates rewritten to test the error, not repeat the feedback; v4: figure text 18+ after merge
   assert.equal(L.owner, 'Qoder-dot11');
   assert.ok(Number.isInteger(L.minutes) && L.minutes > 20 && L.minutes < 60, 'minutes = ' + L.minutes);
   assert.equal(L.title.vi, 'Phân tích đa thức thành nhân tử');

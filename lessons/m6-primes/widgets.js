@@ -250,7 +250,7 @@
     function node(x, y, v, active) {
       var prime = model.isPrime(v);
       treeSvg.appendChild(el('circle', { cx: x, cy: y, r: 23, fill: prime ? '#dcfce7' : '#ffedd5', stroke: active ? C.purple : (prime ? C.green : C.orange), 'stroke-width': active ? 5 : 3, 'stroke-dasharray': active ? '7 4' : null, 'data-role': 'node', 'data-v': String(v) }));
-      treeSvg.appendChild(el('text', { x: x, y: y + 8, 'text-anchor': 'middle', 'font-size': String(v).length > 2 ? 19 : 22, 'font-weight': 800, fill: prime ? '#14532d' : '#9a3412', text: String(v) }));
+      treeSvg.appendChild(el('text', { x: x, y: y + 8, 'text-anchor': 'middle', 'font-size': String(v).length > 2 ? 20 : 22, 'font-weight': 800, fill: prime ? '#14532d' : '#9a3412', text: String(v) }));
     }
     function line(x1, y1, x2, y2, color, w) { treeSvg.appendChild(el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: color || C.muted, 'stroke-width': w || 3, 'stroke-linecap': 'round' })); }
     function label(x, y, s, color, size, anchor) { treeSvg.appendChild(el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': size || 22, 'font-weight': 800, fill: color || C.ink, text: s })); }

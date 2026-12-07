@@ -572,7 +572,7 @@ test('nail figure: the nail stays 1 m above the ground while the tree grows from
 });
 
 test('tilapia graph: zero at 5,6 and 42 degrees, peak at 30, favourable range 23-37, labels agree', () => {
-  const ticks = [...tiPic.matchAll(/<text(?: class="vi")? x="([\d.]+)" text-anchor="middle" fill="#[0-9a-f]{6}" font-weight="700" y="224" font-size="16">([\d,]+)<\/text>/g)]
+  const ticks = [...tiPic.matchAll(/<text(?: class="vi")? x="([\d.]+)" text-anchor="middle" fill="#[0-9a-f]{6}" font-weight="700" y="224" font-size="18">([\d,]+)<\/text>/g)]
     .map((r) => ({ x: +r[1], label: r[2] }));
   same(ticks.map((t) => t.label), ['5,6', '23', '30', '37', '42']);
   same(textsEn(tiPic).slice(0, 1), ['5.6']);

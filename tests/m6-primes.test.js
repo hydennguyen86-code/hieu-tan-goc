@@ -412,7 +412,7 @@ test('figures: every factor tree of the lesson has prime leaves that multiply ba
   assert.equal(2 * 5 * 9, 90, 'the product is right; only the leaf 9 is not prime');
   // review card and summary reuse the 72 and 60 trees
   checkTree(steps.review.cards.find((c) => c.id === 'tree-stop').figure.svg, 19, 72, [2, 2, 2, 3, 3]);
-  checkTree(steps.summary.figure.svg, 16, 60, [2, 3, 2, 5]);
+  checkTree(steps.summary.figure.svg, 17, 60, [2, 3, 2, 5]);
   checkTree(steps.summary.keyPoints[3].svg, 19, 60, [2, 3, 2, 5]);
   checkTree(steps.summary.keyPoints[4].svg, 19, 60, [2, 2, 3, 5]);
 });

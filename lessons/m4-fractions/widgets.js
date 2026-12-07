@@ -28,7 +28,7 @@
       '<path d="M' + x(-13.5) + ',' + y(-22) + ' A' + f(13.5) + ',' + f(13.5) + ' 0 0 1 ' + x(13.5) + ',' + y(-22) + ' Z" fill="' + HAIR[p] + '"/>' +
       '<circle cx="' + x(-4.5) + '" cy="' + y(-18) + '" r="' + f(1.9) + '" fill="#1e293b"/><circle cx="' + x(4.5) + '" cy="' + y(-18) + '" r="' + f(1.9) + '" fill="#1e293b"/>' +
       '<path d="M' + x(-5) + ',' + y(-13) + ' Q' + cx + ',' + y(-8) + ' ' + x(5) + ',' + y(-13) + '" fill="none" stroke="#1e293b" stroke-width="' + f(2) + '" stroke-linecap="round"/>' +
-      '<text x="' + cx + '" y="' + y(17) + '" text-anchor="middle" font-size="' + Math.max(18, Math.round(20 * s)) + '" font-weight="800" fill="#1e293b">' + LETTER[p] + '</text></g>';
+      '<text x="' + cx + '" y="' + y(17) + '" text-anchor="middle" font-size="' + Math.max(24, Math.round(24 * s)) + '" font-weight="800" fill="#1e293b">' + LETTER[p] + '</text></g>';
   }
 
   var model = {

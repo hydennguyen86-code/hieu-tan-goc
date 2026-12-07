@@ -433,7 +433,7 @@ test('review cards are unique, short and prefixed with the lesson id', () => {
 });
 
 test('the lesson metadata matches the wave contract', () => {
-  assert.equal(L.version, 2);   // v2: gates rewritten to test the error, not repeat the feedback
+  assert.equal(L.version, 4);   // v2: gates rewritten to test the error; v3: figure text raised to 18 for phones
   assert.ok(S.practice.questions.length >= 4 && S.practice.questions.length <= 8);
   assert.ok(S.apply.questions.length >= 2 && S.apply.questions.length <= 5);
   assert.ok(S.why.blocks.length >= 3 && S.why.blocks.length <= 14);
@@ -512,8 +512,8 @@ test('widget starts quiet: nothing is ticked, the motion pane is the visible one
   assert.equal(w.panes.length, 2);
   assert.equal(w.shown(w.panes[0]), true);
   assert.equal(w.shown(w.panes[1]), false);
-  assert.equal(w.motion.getAttribute('viewBox'), '0 0 400 300');
-  assert.equal(w.money.getAttribute('viewBox'), '0 0 400 250');
+  assert.equal(w.motion.getAttribute('viewBox'), '0 0 400 336');
+  assert.equal(w.money.getAttribute('viewBox'), '0 0 400 284');
   assert.equal(w.inputs.length, 3, 'two motion sliders and one money slider');
   assert.ok(w.texts(w.motion).includes('40(x + 1)'), 'the tray starts with the expressions');
 });

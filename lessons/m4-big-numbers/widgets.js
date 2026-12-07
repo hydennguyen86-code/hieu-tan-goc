@@ -141,10 +141,10 @@
       check(n);
       var T = KL.svg.t, y = o.y || 0, s = '', len = model.length(n), size = o.digitSize || 36;
       CLASSES.forEach(function (c, ci) {
-        var x = 4 + ci * 130, w = 124;
-        s += '<path class="roof" d="M' + x + ',' + (y + 54) + ' L' + (x + 6) + ',' + (y + 2) + ' L' + (x + w - 6) + ',' + (y + 2) + ' L' + (x + w) + ',' + (y + 54) +
+        var x = 2 + ci * 132, w = 128;   // wide roofs: 'lớp đơn vị' at size 22 fits under the slope
+        s += '<path class="roof" d="M' + x + ',' + (y + 54) + ' L' + (x + 3) + ',' + (y + 2) + ' L' + (x + w - 3) + ',' + (y + 2) + ' L' + (x + w) + ',' + (y + 54) +
           ' Z" fill="' + c.fill + '" stroke="' + c.ink + '" stroke-width="3" stroke-linejoin="round"/>';
-        s += T(x + w / 2, y + 28, c.vi, c.en, { size: 20, weight: 800, fill: c.ink });
+        s += T(x + w / 2, y + 27, c.vi, c.en, { size: 22, weight: 800, fill: c.ink });
         c.pows.forEach(function (pw, k) {
           var rx = x + k * w / 3, on = o.hi === pw;
           s += '<rect class="room" data-pow="' + pw + '" x="' + rx.toFixed(1) + '" y="' + (y + 58) + '" width="' + (w / 3).toFixed(1) + '" height="66" fill="' +

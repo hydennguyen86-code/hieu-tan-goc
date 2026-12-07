@@ -236,9 +236,9 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .35rem; text-al
 
 /* ---------- widget kit (shared look for lesson widgets) ---------- */
 .wk-controls { display: flex; flex-wrap: wrap; gap: .6rem .9rem; align-items: center; margin-top: .6rem; }
-.wk-group { display: flex; flex-direction: column; gap: .25rem; min-width: 0; } .wk-label { font-size: .78rem; font-weight: 800; color: var(--muted); }
+.wk-group { display: flex; flex-direction: column; gap: .25rem; min-width: 0; } .wk-label { font-size: .86rem; font-weight: 800; color: var(--muted); }
 .wk-seg { display: flex; flex-wrap: wrap; gap: .3rem; }
-.wk-seg button, .wk-btn { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: .35rem .7rem; font-weight: 800; font-size: .85rem; cursor: pointer; min-height: 40px; }
+.wk-seg button, .wk-btn { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: .35rem .7rem; font-weight: 800; font-size: .88rem; cursor: pointer; min-height: 40px; }
 .wk-seg button[aria-pressed="true"] { border-color: var(--subj, var(--primary)); background: var(--subj-soft, var(--info-soft)); }
 .wk-range { width: 100%; min-width: 160px; accent-color: var(--subj, var(--primary)); height: 28px; }
 .wk-readout { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; } .wk-value { background: var(--soft); border-radius: 12px; padding: .3rem .7rem; font-weight: 800; font-size: .9rem; }

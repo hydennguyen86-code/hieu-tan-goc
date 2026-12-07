@@ -62,7 +62,7 @@
   var figHook = card(
     sq(36, 162, 1, 70, FILL.blue, BLUE) + F(71, 134, '1 m²', BLUE, 18) + F(71, 190, '1 m', BLUE, 19) +
     sq(146, 162, R2, 70, FILL.purple, PURPLE, false, true) + F(146 + 49.5, 120, '2 m²', PURPLE, 22) + F(146 + 49.5, 190, '? m', PURPLE, 22) +
-    B(322, 72, 'diện tích gấp đôi', 'double the area', 17, INK) + F(322, 136, '1 m² → 2 m²', INK, 20) +
+    B(322, 48, 'diện tích', 'double', 19, INK) + B(322, 94, 'gấp đôi', 'the area', 19, INK) + F(322, 142, '1 m² → 2 m²', INK, 20) +
     B(322, 180, 'cạnh = ? m', 'side = ? m', 19, PURPLE), 220);
 
   /* ---------- chain 1: from a square to square roots ---------- */
@@ -86,9 +86,9 @@
     parabola(180, 130, 40, 15, 2.8) +
     seg(52, 70, 304, 70, GREEN, 3) + seg(52, 130, 304, 130, INK, 3) + seg(52, 175, 304, 175, RED, 3, '8 6') +
     dot(100, 70, GREEN, 7, 'pt') + dot(260, 70, GREEN, 7, 'pt') + dot(180, 130, PURPLE, 7, 'pt') +
-    F(84, 98, M + '2', GREEN, 17) + F(276, 98, '2', GREEN, 17) +
+    F(84, 98, M + '2', GREEN, 18) + F(276, 98, '2', GREEN, 18) +
     F(28, 76, '4', GREEN, 19) + F(28, 136, '0', INK, 19) + F(26, 181, M + '3', RED, 19) +
-    B(352, 74, 'hai căn', '2 roots', 17, GREEN) + B(352, 134, 'một căn', '1 root', 17, PURPLE) + B(352, 179, 'không có', 'none', 17, RED), 220);
+    B(352, 74, 'hai căn', '2 roots', 18, GREEN) + B(352, 134, 'một căn', '1 root', 18, PURPLE) + B(352, 179, 'không có', 'none', 18, RED), 220);
 
   var picNeg = card(F(170, 58, '√(' + M + '4) = ' + M + '2 ?', RED, 28) + cross(300, 38) +
     F(200, 112, '(' + M + '2)² = +4', ORANGE, 26) +
@@ -117,7 +117,7 @@
     F(45, 162, '1', BLUE, 18) + F(88 + 35.4, 152, '2', PURPLE, 20) + F(228, 138, '4', BLUE, 20) +
     F(45, 204, '1', BLUE, 18) + F(88 + 35.4, 204, '√2', PURPLE, 18) + F(228, 204, '2', BLUE, 18) +
     F(140, 38, '1 < 2 < 4', INK, 22) + F(140, 66, '1 < √2 < 2', PURPLE, 22) +
-    B(340, 70, '1,4² = 1,96', '1.4² = 1.96', 17, INK) + B(340, 122, '1,5² = 2,25', '1.5² = 2.25', 17, INK) +
+    B(340, 70, '1,4² = 1,96', '1.4² = 1.96', 18, INK) + B(340, 122, '1,5² = 2,25', '1.5² = 2.25', 18, INK) +
     B(340, 176, '√2 ≈ 1,41', '√2 ≈ 1.41', 20, GREEN), 220);
 
   /* √7 between 2 and 3 on a number line 0..4 (80 px per unit) */
@@ -134,8 +134,8 @@
     seg(30, 180, 372, 180, INK, 3) + '<path d="M378,180 l-10,-6 l0,12 z" fill="' + INK + '"/>' +
     seg(40, 173, 40, 187, INK, 2.5) + seg(190, 173, 190, 187, INK, 2.5) + seg(340, 173, 340, 187, INK, 2.5) +
     dot(XS2, 180, PURPLE, 7, 'pt') + dot(XS3, 180, ORANGE, 7, 'pt') + dot(340, 180, GREEN, 7, 'pt') +
-    F(40, 206, '0', MUTED, 17) + F(190, 206, '1', MUTED, 17) + F(XS2, 206, '√2', PURPLE, 17) + F(XS3, 206, '√3', ORANGE, 17) + F(340, 206, '2', GREEN, 17) +
-    F(340, 162, '√4', GREEN, 17) + F(92, 100, '√2', PURPLE, 18) +
+    F(40, 206, '0', MUTED, 18) + F(190, 206, '1', MUTED, 18) + F(XS2, 206, '√2', PURPLE, 18) + F(XS3, 206, '√3', ORANGE, 18) + F(340, 206, '2', GREEN, 18) +
+    F(340, 162, '√4', GREEN, 18) + F(92, 100, '√2', PURPLE, 18) +
     B(306, 52, '√2 ≈ 1,41', '√2 ≈ 1.41', 19, PURPLE) + B(306, 106, '√3 ≈ 1,73', '√3 ≈ 1.73', 19, ORANGE), 220);
 
   /* √(9 + 16) vs √9 + √16: squares of area 9 and 16 next to each other, and the square of area 25 (u = 20) */
@@ -165,7 +165,7 @@
 
   /* ---------- chain 4: when is √A defined? ---------- */
   var picDom1 = card(F(200, 50, '√(x ' + M + ' 2)', PURPLE, 32) +
-    B(200, 82, 'biểu thức dưới dấu căn: x ' + M + ' 2', 'the expression under the root: x ' + M + ' 2', 17, MUTED) +
+    B(200, 82, 'biểu thức dưới dấu căn: x ' + M + ' 2', 'the expression under the root: x ' + M + ' 2', 18, MUTED) +
     F(170, 136, 'x = 6:  √4 = 2', GREEN, 21) + tick(292, 118) +
     F(170, 168, 'x = 2:  √0 = 0', GREEN, 21) + tick(292, 150) +
     F(170, 200, 'x = 1:  √(' + M + '1) ?', RED, 21) + cross(292, 182), 220);
@@ -190,13 +190,13 @@
     s += cell(245, 100, PURPLE) + F(357, 148, 'x² = 9', INK, 24) +
       arrow(340, 158, 285, 192, ORANGE, 3) + arrow(374, 158, 429, 192, GREEN, 3) +
       seg(263, 205, 451, 205, INK, 3) + seg(357, 198, 357, 212, INK, 2.5) + dot(273, 205, ORANGE, 8) + dot(441, 205, GREEN, 8) +
-      F(273, 232, M + '3', ORANGE, 19) + F(357, 232, '0', MUTED, 17) + F(441, 232, '3', GREEN, 19) +
+      F(273, 232, M + '3', ORANGE, 19) + F(357, 232, '0', MUTED, 18) + F(441, 232, '3', GREEN, 19) +
       B(357, 266, 'hai căn đối nhau', 'two opposite roots', 19, INK) + F(357, 314, '√9 = 3 ≥ 0', GREEN, 22);
     /* 3: 2 < √7 < 3 on 0..4 (48 px per unit) */
     var x7 = 26 + 48 * R7;
     s += cell(10, 340, ORANGE) + F(122, 388, '4 < 7 < 9', INK, 22) +
       seg(18, 440, 226, 440, INK, 3) + seg(122, 440, 170, 440, GREEN, 7);
-    for (var v = 0; v <= 4; v++) s += seg(26 + 48 * v, 433, 26 + 48 * v, 447, INK, 2.5) + F(26 + 48 * v, 466, String(v), MUTED, 17);
+    for (var v = 0; v <= 4; v++) s += seg(26 + 48 * v, 433, 26 + 48 * v, 447, INK, 2.5) + F(26 + 48 * v, 466, String(v), MUTED, 18);
     s += dot(x7, 440, PURPLE, 8) + F(x7, 420, '√7', PURPLE, 19) +
       B(122, 506, 'ước lượng √7', 'estimating √7', 19, INK) + F(122, 550, '2 < √7 < 3', GREEN, 22);
     /* 4: √(A²) = |A| and the condition A ≥ 0 */
@@ -231,7 +231,7 @@
 
   KL.registerLesson({
     id: 'm9-square-roots',
-    version: 1,
+    version: 3,
     minutes: 32,
     summary: { vi: 'Vì sao √9 chỉ bằng 3 dù (−3)² cũng bằng 9, và làm sao biết hình vuông 2 m² có cạnh khoảng 1,41 m.', en: 'Why √9 is only 3 even though (−3)² is also 9, and how to see that a 2 m² square has sides of about 1.41 m.' },
 
@@ -463,6 +463,7 @@
             explain: { vi: '√(x − 2) xác định khi x − 2 ≥ 0, tức là x ≥ 2 (kể cả x = 2).', en: '√(x − 2) is defined when x − 2 ≥ 0, that is x ≥ 2 (x = 2 included).' } },
 
           { id: 'p-order', type: 'order', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối so sánh trên trục số lớp 7 với so sánh căn bậc hai lớp 9\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 7: Trục số thực</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 7: Real number line</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">a &lt; b ⇔ √a &lt; √b</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Đưa cùng dạng để so sánh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Put in same form to compare</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">So sánh căn bậc hai</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Comparing square roots</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">Bình phương hai số dương</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">Square two positive numbers</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Số nhỏ nằm bên trái trục số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Smaller lies to the left</text></g></svg>", alt: {"vi":"Đưa các số về cùng dạng căn hoặc so bình phương giúp sắp xếp đúng thứ tự trên trục số.","en":"Writing numbers under one square root or comparing squares puts them in order on the number line."} },
             prompt: { vi: 'Ở lớp 7 con đã so sánh các số trên trục số. Hãy xếp các số sau từ bé đến lớn.', en: 'In grade 7 you compared numbers on the number line. Put these numbers in order from smallest to largest.' },
             items: [
               { text: { vi: '1,4', en: '1.4' } },

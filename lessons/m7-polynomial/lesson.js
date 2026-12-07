@@ -41,35 +41,35 @@
 
   /* ---------- hook: 2 x tiles + 3 x² tiles "= 5x³"? Checked at x = 1 only ---------- */
   var picHook = (function () {
-    var r1 = row([['x', 1], ['x', 1]], 24, 92, 18, 6, { font: 16 });
+    var r1 = row([['x', 1], ['x', 1]], 24, 92, 18, 6, { font: 18 });
     var r2 = row([['x2', 1], ['x2', 1], ['x2', 1]], 96, 92, 18, 6, { font: 18 });
     return card(r1.s + F(80, 74, '+', 26) + r2.s + F(318, 76, '= 5x³ ?', 30, RED) +
       F(200, 130, '2x + 3x² = 5x³ ?', 26) +
       F(200, 170, 'x = 1:   2 + 3 = 5 = 5 · 1³', 20, GREEN) +
-      L(200, 206, 'Minh chỉ thử x = 1', 'Minh only tried x = 1', 17, MUTED), 236);
+      L(200, 206, 'Minh chỉ thử x = 1', 'Minh only tried x = 1', 18, MUTED), 236);
   })();
 
   /* ---------- chain A: numerical vs algebraic expression, a rectangle with letters, value ---------- */
   var picKinds = card(box(16, 24, 176, 126, MUTED, '#f1f5f9') + box(208, 24, 176, 126, PURPLE, '#f5f3ff') +
     F(104, 84, '3 · 4 + 2', 28) + F(296, 84, '3x + 2', 30, PURPLE) +
-    L(104, 122, 'chỉ có số', 'numbers only', 17, MUTED) + L(296, 122, 'x là biến', 'x is a variable', 17, PURPLE) +
+    L(104, 122, 'chỉ có số', 'numbers only', 18, MUTED) + L(296, 122, 'x là biến', 'x is a variable', 18, PURPLE) +
     L(104, 184, 'biểu thức số', 'numerical expression', 18, INK) + L(296, 184, 'biểu thức đại số', 'algebraic expression', 18, PURPLE));
 
   /* rectangle x by x + 2 built from one x² tile and two x tiles (u = 26, side x = 2.6 units = 67.6 px) */
   var picRect = (function () {
     var u = 26, X = M.RATIO * u, x0 = 30, y0 = 44;
     var s = tile('x2', 1, x0, y0, u, { font: 22 }) + tile('x', 1, +(x0 + X).toFixed(1), y0, u) + tile('x', 1, +(x0 + X + u).toFixed(1), y0, u);
-    s += F(+(x0 + X / 2).toFixed(1), 34, 'x', 18, MUTED) + F(+(x0 + X + u / 2).toFixed(1), 34, '1', 16, MUTED) + F(+(x0 + X + 1.5 * u).toFixed(1), 34, '1', 16, MUTED) +
+    s += F(+(x0 + X / 2).toFixed(1), 34, 'x', 18, MUTED) + F(+(x0 + X + u / 2).toFixed(1), 34, '1', 18, MUTED) + F(+(x0 + X + 1.5 * u).toFixed(1), 34, '1', 18, MUTED) +
       F(16, +(y0 + X / 2 + 6).toFixed(1), 'x', 18, MUTED) + F(+(x0 + (X + 2 * u) / 2).toFixed(1), +(y0 + X + 26).toFixed(1), 'x + 2', 20, INK);
-    return card(s + L(290, 40, 'diện tích', 'area', 17, MUTED) + F(290, 88, 'x(x + 2) = x² + 2x', 20, BLUE) +
-      L(290, 130, 'chu vi', 'perimeter', 17, MUTED) + F(290, 178, '2(x + x + 2) = 4x + 4', 18, GREEN));
+    return card(s + L(290, 40, 'diện tích', 'area', 18, MUTED) + F(290, 88, 'x(x + 2) = x² + 2x', 20, BLUE) +
+      L(290, 130, 'chu vi', 'perimeter', 18, MUTED) + F(290, 178, '2(x + x + 2) = 4x + 4', 18, GREEN));
   })();
 
   /* the same rectangle at x = 3 exactly: 3 by 5, 15 unit squares (u = 22) */
   var picRectVal = (function () {
     var u = 22, x0 = 40, y0 = 52, X = 3 * u;
     var s = tile('x2', 1, x0, y0, u, { xv: 3, label: false }) + tile('x', 1, x0 + X, y0, u, { xv: 3, label: false }) + tile('x', 1, x0 + X + u, y0, u, { xv: 3, label: false });
-    s += F(x0 + X / 2, 42, '3', 18, MUTED) + F(x0 + X + u / 2, 42, '1', 16, MUTED) + F(x0 + X + 1.5 * u, 42, '1', 16, MUTED) + F(24, y0 + X / 2 + 6, '3', 18, MUTED);
+    s += F(x0 + X / 2, 42, '3', 18, MUTED) + F(x0 + X + u / 2, 42, '1', 18, MUTED) + F(x0 + X + 1.5 * u, 42, '1', 18, MUTED) + F(24, y0 + X / 2 + 6, '3', 18, MUTED);
     return card(s + F(280, 56, 'x = 3', 26, PURPLE) + F(280, 104, '3 · (3 + 2) = 15', 22) + F(280, 146, '9 + 6 = 15', 24, GREEN) +
       L(110, 168, '15 ô vuông', '15 unit squares', 18, GREEN));
   })();
@@ -77,13 +77,14 @@
   /* ---------- chain B: monomials in one variable ---------- */
   var picFour = (function () {
     var u = 22, base = 118, s = '';
-    s += tileOn('x3', 1, 20, base, u, { font: 20 });
-    s += tileOn('x2', 1, 118, base, u, { font: 20 });
-    s += tileOn('x', 1, 202, base, u);
-    s += tileOn('one', 1, 270, base, u);
-    s += tileOn('x2', -1, 318, base, u, { font: 20 });
-    s += L(58, 150, 'cạnh x', 'edge x', 16, MUTED) + L(147, 150, 'cạnh x', 'side x', 16, MUTED) + L(213, 150, 'x và 1', 'x by 1', 16, MUTED) +
-      L(281, 150, 'cạnh 1', 'side 1', 16, MUTED) + L(347, 150, 'thẻ âm', 'negative', 16, RED);
+    // spread out so the five 18-size names below do not touch
+    s += tileOn('x3', 1, 12, base, u, { font: 20 });
+    s += tileOn('x2', 1, 108, base, u, { font: 20 });
+    s += tileOn('x', 1, 196, base, u);
+    s += tileOn('one', 1, 266, base, u);
+    s += tileOn('x2', -1, 330, base, u, { font: 20 });
+    s += L(50, 150, 'cạnh x', 'edge x', 18, MUTED) + L(137, 150, 'cạnh x', 'side x', 18, MUTED) + L(207, 150, 'x và 1', 'x by 1', 18, MUTED) +
+      L(277, 150, 'cạnh 1', 'side 1', 18, MUTED) + L(359, 150, 'thẻ âm', 'negative', 18, RED);
     return card(s + L(200, 196, 'mỗi thẻ là một đơn thức', 'each tile is a monomial', 18, INK), 230);
   })();
   var picMono = card(F(150, 104, '4', 66, ORANGE) + F(200, 104, 'x', 66, BLUE) + F(232, 62, '3', 34, RED) +
@@ -95,26 +96,26 @@
     for (i = 0; i < 7; i++) s += tile('one', 1, 28 + i * 24, 150, 20, { label: false });
     return card(F(100, 64, '7 = 7x⁰', 30) + L(100, 106, 'bậc 0', 'degree 0', 22, GREEN) + s +
       '<line x1="200" y1="24" x2="200" y2="196" stroke="#cbd5e1" stroke-width="2"/>' +
-      F(300, 64, '0', 36) + L(300, 106, 'không có bậc', 'no degree', 22, RED) + L(300, 170, 'đa thức không', 'zero polynomial', 17, MUTED));
+      F(300, 64, '0', 36) + L(300, 106, 'không có bậc', 'no degree', 22, RED) + L(300, 170, 'đa thức không', 'zero polynomial', 18, MUTED));
   })();
 
   /* ---------- chain C: add monomials of the same degree, collect ---------- */
   var picLike = (function () {
     var u = 13, s = '', i;
-    for (i = 0; i < 2; i++) s += tile('x2', 1, 60 + i * 46, 18, u, { font: 16 });
+    for (i = 0; i < 2; i++) s += tile('x2', 1, 60 + i * 46, 18, u, { font: 18 });
     s += F(168, 46, '+', 26);
-    for (i = 0; i < 3; i++) s += tile('x2', 1, 190 + i * 46, 18, u, { font: 16 });
+    for (i = 0; i < 3; i++) s += tile('x2', 1, 190 + i * 46, 18, u, { font: 18 });
     s += F(52, 126, '=', 26);
-    for (i = 0; i < 5; i++) s += tile('x2', 1, 76 + i * 50, 96, u, { font: 16 });
+    for (i = 0; i < 5; i++) s += tile('x2', 1, 76 + i * 50, 96, u, { font: 18 });
     return card(s + F(200, 188, '2x² + 3x² = 5x²', 26, GREEN));
   })();
   var picUnlike = (function () {
-    var r1 = row([['x', 1], ['x', 1]], 24, 76, 16, 6, { font: 16 });
-    var r2 = row([['x2', 1], ['x2', 1], ['x2', 1]], 96, 76, 16, 6, { font: 16 });
+    var r1 = row([['x', 1], ['x', 1]], 24, 76, 16, 6, { font: 18 });
+    var r2 = row([['x2', 1], ['x2', 1], ['x2', 1]], 96, 76, 16, 6, { font: 18 });
     return card(r1.s + F(76, 62, '+', 24) + r2.s + F(318, 64, '≠ 5x³', 30, RED) +
       F(200, 116, '2x + 3x² ≠ 5x³', 24) + F(200, 140, 'x = 2', 18, MUTED) +
       F(110, 174, '4 + 12 = 16', 22, BLUE) + F(300, 174, '5 · 8 = 40', 22, RED) +
-      L(200, 210, 'khác bậc thì để nguyên', 'different degrees: leave them', 17, MUTED), 236);
+      L(200, 210, 'khác bậc thì để nguyên', 'different degrees: leave them', 18, MUTED), 236);
   })();
   /* x² + 2x + 1 − x + x²: tiles x², x, x, 1, −x, x² -> 2x² + x + 1 (one x and the −x cancel) */
   var COLLECT_TILES = [['x2', 1], ['x', 1], ['x', 1], ['one', 1], ['x', -1], ['x2', 1]];
@@ -134,14 +135,14 @@
     F(112, 140, '3x²', 26, BLUE) + F(220, 140, '−5x', 26, BLUE) + F(328, 140, '2', 26, BLUE) +
     L(200, 192, '3 hạng tử', '3 terms', 20, INK));
   var picSort = card(F(200, 44, 'P(x) = 2 − x³ + 4x', 26) + arrow(200, 58, 200, 86, MUTED, 4) +
-    L(290, 72, 'giảm dần', 'descending', 17, BLUE) +
+    L(290, 72, 'giảm dần', 'descending', 18, BLUE) +
     F(200, 124, 'P(x) = −x³ + 4x + 2', 28, GREEN) +
     L(200, 172, 'tăng dần: 2 + 4x − x³', 'ascending: 2 + 4x − x³', 20, MUTED));
   var picDegCoef = card(L(108, 36, 'bậc 3', 'degree 3', 20, BLUE) +
     F(108, 104, '−x³', 42, ORANGE) + F(212, 104, '+ 4x', 42) + F(306, 104, '+ 2', 42, GREEN) +
     arrow(98, 136, 102, 116, ORANGE, 3) + arrow(318, 136, 316, 116, GREEN, 3) +
     L(98, 158, 'hệ số cao nhất −1', 'leading coefficient −1', 18, ORANGE) + L(310, 158, 'hệ số tự do 2', 'constant term 2', 18, GREEN) +
-    L(200, 204, 'đọc ở dạng thu gọn', 'read from the collected form', 17, MUTED), 230);
+    L(200, 204, 'đọc ở dạng thu gọn', 'read from the collected form', 18, MUTED), 230);
   var picFirst = card(F(200, 52, 'x³ + 2x − x³', 34) + F(200, 112, '= 2x', 36, GREEN) +
     L(100, 176, 'bậc 1', 'degree 1', 26, GREEN) + tick(150, 150, 0.9) +
     L(280, 176, 'bậc 3', 'degree 3', 26, RED) + cross(330, 152, 0.9));
@@ -177,12 +178,12 @@
       }
       s += F(cx, 202, n(a), 18, MUTED);
     });
-    return card(s + F(22, 202, 'x', 18, MUTED) + L(200, 234, 'chấm xanh lá: P(x) = 0, là nghiệm', 'green dot: P(x) = 0, a root', 17, GREEN), 260);
+    return card(s + F(22, 202, 'x', 18, MUTED) + L(200, 234, 'chấm xanh lá: P(x) = 0, là nghiệm', 'green dot: P(x) = 0, a root', 18, GREEN), 260);
   })();
   var picBracket = card(F(200, 36, 'P(x) = x² − x − 2', 22) +
     F(186, 84, 'P(−1) = (−1)² − (−1) − 2', 22, GREEN) + F(186, 120, '= 1 + 1 − 2 = 0', 22, GREEN) + tick(330, 96, 0.8) +
     F(186, 172, '−1² − (−1) − 2 = −2', 22, RED) + cross(330, 152, 0.8) +
-    L(200, 208, 'số âm phải có ngoặc', 'a negative number needs brackets', 17, RED), 236);
+    L(200, 208, 'số âm phải có ngoặc', 'a negative number needs brackets', 18, RED), 236);
   var picRootVal = card(F(140, 84, 'P(', 48, INK, 'end') + F(156, 84, '2', 48, BLUE) + F(172, 84, ') =', 48, INK, 'start') + F(262, 84, '0', 48, ORANGE) +
     arrow(110, 132, 148, 98, BLUE, 4) + arrow(300, 132, 268, 98, ORANGE, 4) +
     L(100, 158, 'nghiệm: x = 2', 'root: x = 2', 22, BLUE) + L(310, 158, 'giá trị: 0', 'value: 0', 22, ORANGE));
@@ -193,31 +194,31 @@
       return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' +
         T(x + w / 2, y + 30, title[0], title[1], { size: 20, weight: 800, fill: stroke }) + inner;
     }
-    var s = '<svg viewBox="0 0 400 772" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="772" rx="16" fill="#f8fafc"/>';
+    var s = '<svg viewBox="0 0 400 812" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="812" rx="16" fill="#f8fafc"/>';
     s += '<path d="M200,200 L200,232 M160,300 L102,336 M240,300 L298,336 M170,310 L102,552 M230,310 L298,552" stroke="#a78bfa" stroke-width="3" fill="none"/>';
     /* top: algebraic expression, a rectangle x by x + 2 */
     s += cell(8, 8, 384, 192, PURPLE, ['Biểu thức đại số', 'Algebraic expression'],
       row([['x2', 1, { label: false }], ['x', 1, { label: false }], ['x', 1, { label: false }]], 40, 168, 18, 0).s +
-      F(100, 190, 'x + 2', 16, MUTED) + F(28, 152, 'x', 16, MUTED) + F(270, 100, 'x(x + 2) = x² + 2x', 19, BLUE) + F(270, 138, 'x = 3:  9 + 6 = 15', 19, GREEN) +
-      L(270, 172, 'thay số rồi tính', 'put numbers in', 16, MUTED));
+      F(100, 190, 'x + 2', 18, MUTED) + F(28, 152, 'x', 18, MUTED) + F(270, 100, 'x(x + 2) = x² + 2x', 19, BLUE) + F(270, 138, 'x = 3:  9 + 6 = 15', 19, GREEN) +
+      L(270, 172, 'thay số rồi tính', 'put numbers in', 18, MUTED));
     s += '<circle cx="200" cy="270" r="54" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      L(200, 266, 'Đa thức', 'Polynomial', 19, '#4c1d95') + F(200, 304, 'P(x)', 16, '#4c1d95');
+      L(200, 258, 'Đa thức', 'Polynomial', 19, '#4c1d95') + F(200, 308, 'P(x)', 18, '#4c1d95');
     /* collect */
     s += cell(8, 336, 188, 200, GREEN, ['Thu gọn', 'Collect'],
-      tile('x', 1, 34, 392, 24, { font: 16 }) + tile('x', -1, 66, 392, 24, { font: 16 }) + F(130, 434, '= 0', 24, GREEN) +
-      F(102, 488, 'x² + x² = 2x²', 18, GREEN) + F(102, 522, '2x + 3x² ≠ 5x³', 17, RED));
+      tile('x', 1, 34, 392, 24, { font: 18 }) + tile('x', -1, 66, 392, 24, { font: 18 }) + F(130, 434, '= 0', 24, GREEN) +
+      F(102, 488, 'x² + x² = 2x²', 18, GREEN) + F(102, 522, '2x + 3x² ≠ 5x³', 18, RED));
     /* sort */
     s += cell(204, 336, 188, 200, BLUE, ['Sắp xếp', 'Sort'],
       F(298, 410, '2 − x³ + 4x', 20) + arrow(298, 422, 298, 448, MUTED, 4) + F(298, 480, '−x³ + 4x + 2', 22, GREEN) +
-      L(298, 512, 'luỹ thừa giảm', 'descending powers', 16, MUTED));
+      L(298, 507, 'luỹ thừa giảm', 'descending powers', 18, MUTED));
     /* degree and coefficients */
-    s += cell(8, 552, 188, 212, ORANGE, ['Bậc, hệ số', 'Degree, coefficients'],
-      F(102, 630, '−x³ + 4x + 2', 22) + L(102, 666, 'bậc 3', 'degree 3', 16, BLUE) +
-      L(102, 702, 'hệ số cao nhất −1', 'leading coeff. −1', 16, ORANGE) + L(102, 738, 'hệ số tự do 2', 'constant term 2', 16, GREEN));
+    s += cell(8, 552, 188, 252, ORANGE, ['Bậc, hệ số', 'Degree, coefficients'],
+      F(102, 636, '−x³ + 4x + 2', 22) + L(102, 672, 'bậc 3', 'degree 3', 18, BLUE) +
+      L(102, 716, 'hệ số cao nhất −1', 'leading coeff. −1', 18, ORANGE) + L(102, 760, 'hệ số tự do 2', 'constant term 2', 18, GREEN));   // 46 apart: room for each English line
     /* roots */
-    s += cell(204, 552, 188, 212, PURPLE, ['Nghiệm', 'Root'],
-      F(298, 638, 'P(a) = 0', 26, PURPLE) + L(298, 672, 'x = a là nghiệm', 'x = a is a root', 17, INK) +
-      F(298, 718, 'P(x) = x² − x − 2', 16) + F(298, 748, 'P(−1) = P(2) = 0', 17, GREEN));
+    s += cell(204, 552, 188, 252, PURPLE, ['Nghiệm', 'Root'],
+      F(298, 636, 'P(a) = 0', 26, PURPLE) + L(298, 676, 'x = a là nghiệm', 'x = a is a root', 18, INK) +
+      F(298, 734, 'P(x) = x² − x − 2', 18) + F(298, 770, 'P(−1) = P(2) = 0', 18, GREEN));
     return s + '</svg>';
   })();
 
@@ -228,12 +229,12 @@
     for (var i = 1; i < 7; i++) s += '<line x1="' + (x0 + i * u) + '" y1="' + y0 + '" x2="' + (x0 + i * u) + '" y2="' + (y0 + 5 * u) + '" stroke="' + GREEN + '" stroke-width="1" opacity="0.4"/>';
     for (var j = 1; j < 5; j++) s += '<line x1="' + x0 + '" y1="' + (y0 + j * u) + '" x2="' + (x0 + 7 * u) + '" y2="' + (y0 + j * u) + '" stroke="' + GREEN + '" stroke-width="1" opacity="0.4"/>';
     s += F(x0 + 3.5 * u, y0 + 5 * u + 26, 'x + 2', 20, MUTED) + F(x0 - 18, y0 + 2.5 * u + 7, 'x', 20, MUTED);
-    return card(s + F(296, 70, 'x = 5', 26, PURPLE) + F(296, 112, '5 m × 7 m', 22) + L(296, 156, 'mỗi ô 1 m²', 'each square 1 m²', 17, MUTED), 200);
+    return card(s + F(296, 70, 'x = 5', 26, PURPLE) + F(296, 112, '5 m × 7 m', 22) + L(296, 156, 'mỗi ô 1 m²', 'each square 1 m²', 18, MUTED), 200);
   })();
 
   KL.registerLesson({
     id: 'm7-polynomial',
-    version: 1,
+    version: 3,
     minutes: 35,
     summary: q('Vì sao 2x + 3x² không bằng 5x³, dù thử x = 1 thấy khớp? Con dùng thẻ đại số để thu gọn, sắp xếp đa thức và tìm nghiệm.',
       'Why is 2x + 3x² not 5x³, even though x = 1 seems to work? Use algebra tiles to collect, sort a polynomial and find its roots.'),
@@ -477,7 +478,8 @@
           alt: q('Mảnh vườn hình chữ nhật rộng x mét, dài x + 2 mét, vẽ đúng tỉ lệ khi x = 5: 5 m × 7 m, kẻ ô mỗi ô 1 m².', 'A rectangular garden x metres wide and x + 2 metres long, drawn to scale for x = 5: 5 m by 7 m, with 1 m² squares.'),
           caption: q('Diện tích mảnh vườn là x(x + 2) = x² + 2x (m²).', 'The garden\'s area is x(x + 2) = x² + 2x (m²).') },
         questions: [
-          { id: 'a-garden', type: 'numeric', kind: 'real-world',
+          { id: 'a-garden', type: 'numeric', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối diện tích hình chữ nhật với giá trị đa thức x² + 2x\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Hình chữ nhật (Lớp 3)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Rectangle area (Gr 3)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">rộng x, dài x + 2</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">width x, length x + 2</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Diện tích = dài × rộng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Area = length × width</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Đa thức một biến</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Polynomial value</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">S(x) = x² + 2x</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Thay giá trị x để tính S</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Substitute x to find S</text></g></svg>", alt: {"vi":"Diện tích mảnh vườn viết thành đa thức x² + 2x; thay giá trị x vào để tính diện tích cụ thể.","en":"The garden area is written as x² + 2x; substitute the value of x to evaluate it."} },
             prompt: q('Mảnh vườn rộng x mét, dài x + 2 mét nên diện tích là x² + 2x. Khi x = 5, diện tích là bao nhiêu?', 'The garden is x metres wide and x + 2 metres long, so its area is x² + 2x. When x = 5, what is the area?'),
             answer: 35, tolerance: 0, unit: q('m²', 'm²'),
             commonErrors: [

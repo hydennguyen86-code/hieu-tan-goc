@@ -34,7 +34,7 @@
     for (var p = 0; p < n; p++) {
       var px = x + p * w / n;
       s += '<rect class="pc f' + p + '" x="' + px.toFixed(1) + '" y="' + y + '" width="' + (w / n).toFixed(1) + '" height="' + h + '" fill="' + FRIEND[p] + '" stroke="' + STROKE + '" stroke-width="3"/>';
-      if (letters) s += T(+(px + w / n / 2).toFixed(1), y + h / 2 + 7, LETTER[p], LETTER[p], { size: 20, weight: 800, fill: INK });
+      if (letters) s += T(+(px + w / n / 2).toFixed(1), y + h / 2 + 8, LETTER[p], LETTER[p], { size: 24, weight: 800, fill: INK });
     }
     return s;
   }
@@ -95,7 +95,7 @@
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
       return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 158, title[0], title[1], { size: 20, weight: 800, fill: INK }) + T(x + 165, y + 210, sum[0], sum[1], { size: 24, weight: 800, fill: ink });
+        T(x + 165, y + 158, title[0], title[1], { size: 22, weight: 800, fill: INK }) + T(x + 165, y + 210, sum[0], sum[1], { size: 24, weight: 800, fill: ink });
     }
     var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
     s += cell(20, 20, cut(50, 44, 270, 72, 4, 3), ['Tô 3 trong 4 phần', 'Colour 3 of 4 pieces'], ['3/4', '3/4'], NUMC, NUMC);
@@ -124,7 +124,7 @@
 
   KL.registerLesson({
     id: 'm4-fractions',
-    version: 2,
+    version: 4,
     minutes: 20,
     summary: q('Chia đều 3 cái bánh cho 4 bạn thì mỗi bạn được bao nhiêu? Con sẽ hiểu rõ tử số, mẫu số và vì sao 3 : 4 = 3/4.', '3 cakes shared equally among 4 friends: how much does each get? Understand numerator, denominator and why 3 ÷ 4 = 3/4.'),
 
@@ -316,6 +316,7 @@
             explain: q('Phép chia a : b viết thành phân số a/b, với b khác 0.', 'a ÷ b is written as the fraction a/b (b is not 0).') },
 
           { id: 'p-connect', type: 'numeric', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 474\" role=\"img\" aria-label=\"Sơ đồ nối một phần tư lớp 3 với phân số 3/4 lớp 4\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Một phần mấy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Unit fraction</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">1/4 = 1 miếng trong 4</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">1/4 = 1 piece out of 4</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Chia đều thành 4 phần bằng</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"190\" font-size=\"22\">nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"213\" font-size=\"18\">Split into 4 equal parts</text></g><path d=\"M200,237 L200,265 M193,256 L200,265 L207,256\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"271\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"305\" font-size=\"22\">Lớp 4: Phân số 3/4</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"18\">Gr 4: Fraction 3/4</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"362\" font-size=\"24\">3/4 = 3 miếng 1/4</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"387\" font-size=\"19\">3/4 = 3 pieces of 1/4</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"419\" font-size=\"22\">Tử số đếm số miếng lấy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"442\" font-size=\"18\">Numerator counts pieces taken</text></g></svg>", alt: {"vi":"Phân số 3/4 gồm 3 phần bằng nhau, mỗi phần là 1/4 đã học ở lớp 3.","en":"The fraction 3/4 consists of 3 equal parts of size 1/4 learned in grade 3."} },
             prompt: q('Ở lớp 3, con đã biết 1/4 là một phần tư. Vậy 3/4 gồm mấy phần 1/4?', 'In grade 3 you learned 1/4 is one quarter. How many quarters make 3/4?'),
             answer: 3, tolerance: 0,
             commonErrors: [

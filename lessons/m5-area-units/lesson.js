@@ -107,27 +107,27 @@
     return card(s, 372);
   })();
 
-  /* ---------- summary map: four pictures around "× 100" (frame 600, labels ≥ 24 so they stay readable on a phone) ---------- */
+  /* ---------- summary map: four stacked cards under "× 100" (frame 400, labels ≥ 22) ---------- */
   var figMap = (function () {
-    function box(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="260" height="276" rx="20" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    var s = '<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#f8fafc"/>';
-    s += box(12, 12, PURPLE) + T(142, 40, '1 m', '1 m', B(24)) + grid(82, 50, 12, 10, 'cell-dm2', LPURPLE, PURPLE) +
-      T(142, 216, '1 m² = 100 dm²', '1 m² = 100 dm²', B(26, PURPLE)) + T(142, 258, '1 dm² = 100 cm²', '1 dm² = 100 cm²', B(24, BLUE));
-    s += box(328, 12, GREEN) + T(395, 40, '100 m', '100 m', B(24)) + field(340, 50, 110, 110, 'ha-square') + pitch(462, 68, 1.1) +
-      T(395, 192, '1 ha', '1 ha', B(26, GREEN)) + T(520, 172, '≈ 0,7 ha', '≈ 0.7 ha', B(24, GREEN)) + T(458, 258, '1 ha = 10 000 m²', '1 ha = 10 000 m²', B(26, GREEN));
-    s += box(12, 312, GREEN) + T(142, 342, '1 km', '1 km', B(24)) + grid(77, 352, 13, 10, 'cell-ha', LGREEN, GREEN, firstOne) +
-      T(142, 524, '1 km² = 100 ha', '1 km² = 100 ha', B(26, GREEN)) + T(142, 566, '= 1 000 000 m²', '= 1 000 000 m²', B(24, DORANGE));
+    function box(x, y, h, stroke) { return '<rect x="' + x + '" y="' + y + '" width="376" height="' + h + '" rx="18" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>'; }
+    var s = '<svg viewBox="0 0 400 892" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="892" fill="#f8fafc"/>';
+    s += '<circle cx="200" cy="46" r="38" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="4"/>' + T(200, 54, '× 100', '× 100', B(26, DORANGE));
+    s += box(12, 98, 166, PURPLE) + T(81, 128, '1 m', '1 m', B(22)) + grid(26, 138, 11, 10, 'cell-dm2', LPURPLE, PURPLE) +
+      T(264, 174, '1 m² = 100 dm²', '1 m² = 100 dm²', B(24, PURPLE)) + T(264, 228, '1 dm² = 100 cm²', '1 dm² = 100 cm²', B(22, BLUE));
+    s += box(12, 278, 206, GREEN) + T(94, 308, '100 m', '100 m', B(22)) + field(42, 318, 104, 104, 'ha-square') + pitch(214, 330, 1.05) +
+      T(94, 446, '1 ha', '1 ha', B(24, GREEN)) + T(268, 434, '≈ 0,7 ha', '≈ 0.7 ha', B(22, GREEN)) + T(200, 474, '1 ha = 10 000 m²', '1 ha = 10 000 m²', B(24, GREEN));
+    s += box(12, 498, 166, GREEN) + T(81, 528, '1 km', '1 km', B(22)) + grid(26, 538, 11, 10, 'cell-ha', LGREEN, GREEN, firstOne) +
+      T(264, 574, '1 km² = 100 ha', '1 km² = 100 ha', B(24, GREEN)) + T(264, 628, '= 1 000 000 m²', '= 1 000 000 m²', B(22, DORANGE));
     /* city blocks and a rice field */
-    var city = [[352, 400, 26, 70], [382, 370, 30, 100], [416, 410, 24, 60]].map(function (b) {
+    var city = [[46, 718, 26, 68], [76, 690, 30, 96], [110, 728, 24, 58]].map(function (b) {
       var w = '', r, c;
       for (r = b[1] + 10; r < b[1] + b[3] - 12; r += 16) for (c = b[0] + 6; c < b[0] + b[2] - 6; c += 10) w += '<rect x="' + c + '" y="' + r + '" width="5" height="7" fill="#fde68a"/>';
       return '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" fill="#94a3b8" stroke="#475569" stroke-width="2"/>' + w;
     }).join('');
-    var rice = field(478, 400, 100, 70);
-    for (var k = 0; k < 5; k++) rice += '<path d="M' + (488 + k * 20) + ',408 v54" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="6 5"/>';
-    s += box(328, 312, ORANGE) + city + rice + T(398, 506, 'thành phố', 'city', B(24)) + T(528, 506, 'ruộng', 'fields', B(24)) +
-      T(398, 566, 'km²', 'km²', B(32, DORANGE)) + T(528, 566, 'ha', 'ha', B(32, GREEN));
-    s += '<circle cx="300" cy="300" r="42" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="4"/>' + T(300, 310, '× 100', '× 100', B(28, DORANGE));
+    var rice = field(224, 716, 116, 70);
+    for (var k = 0; k < 5; k++) rice += '<path d="M' + (236 + k * 23) + ',724 v54" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="6 5"/>';
+    s += box(12, 678, 200, ORANGE) + city + rice + T(94, 814, 'thành phố', 'city', B(22)) + T(282, 814, 'ruộng', 'fields', B(22)) +
+      T(94, 864, 'km²', 'km²', B(28, DORANGE)) + T(282, 864, 'ha', 'ha', B(28, GREEN));
     return s + '</svg>';
   })();
 
@@ -148,7 +148,7 @@
 
   KL.registerLesson({
     id: 'm5-area-units',
-    version: 1,
+    version: 3,
     minutes: 25,
     summary: q('1 km = 1 000 m, vậy 1 km² có phải là 1 000 m² không? Con sẽ phóng to một hình vuông để tự đếm.', '1 km = 1 000 m, so is 1 km² equal to 1 000 m²? Zoom into a square and count for yourself.'),
 
@@ -362,7 +362,8 @@
           alt: q('Cánh đồng 300 m × 200 m vẽ thu nhỏ, chia bằng nét đứt thành 3 × 2 = 6 ô vuông cạnh 100 m.', 'The 300 m × 200 m field drawn to scale, split by dashed lines into 3 × 2 = 6 squares with 100 m sides.'),
           caption: q('Mỗi ô vuông nét đứt có cạnh 100 m.', 'Each dashed square has 100 m sides.') },
         questions: [
-          { id: 'a-field', type: 'mcq', kind: 'real-world',
+          { id: 'a-field', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối diện tích hình chữ nhật lớp 3 với đổi mét vuông sang héc-ta lớp 5\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Diện tích HCN</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Rectangle area</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">300 m × 200 m = 60 000 m²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Tính theo mét vuông trước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Find area in square metres first</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Lớp 5: Đổi sang héc-ta</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Gr 5: Convert to hectares</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">1 ha = 10 000 m²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">60 000 : 10 000 = 6 ha</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">60 000 ÷ 10 000 = 6 ha</text></g></svg>", alt: {"vi":"Tính diện tích cánh đồng bằng m² trước (300 × 200 = 60 000 m²), rồi chia cho 10 000 để đổi ra héc-ta.","en":"Compute the field area in m² (300 × 200 = 60 000 m²), then divide by 10 000 to convert to hectares."} },
             prompt: q('Cánh đồng 300 m × 200 m rộng bao nhiêu héc-ta?', 'How many hectares is the 300 m × 200 m field?'),
             options: [
               { text: q('6 ha', '6 ha'), correct: true, feedback: q('Đúng rồi. 300 × 200 = 60 000 m², mà 1 ha = 10 000 m², nên được 6 ha. Đếm trong hình cũng thấy 6 ô.', 'Yes. 300 × 200 = 60 000 m², and 1 ha = 10 000 m², so 6 ha. The picture shows 6 squares too.') },

@@ -164,7 +164,7 @@
       labels.forEach(function (m) {
         var won = o.result && m[0] === target && m[0] !== mid;
         if (won) s += '<rect class="won" x="' + (m[1] - 62) + '" y="' + (ay + 28) + '" width="124" height="34" rx="9" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>';
-        s += num(m[1], ay + 53, model.format(m[0]), m[0] === mid ? 20 : 22, won ? GREEN : m[0] === mid ? MUTED : INK, 'middle', 'mark-label', ' data-value="' + m[0] + '"');
+        s += num(m[1], ay + 53, model.format(m[0]), 22, won ? GREEN : m[0] === mid ? MUTED : INK, 'middle', 'mark-label', ' data-value="' + m[0] + '"');
       });
       var pins = o.pins || [{ n: n }];
       pins.forEach(function (pin, i) {

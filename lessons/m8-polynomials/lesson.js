@@ -33,8 +33,8 @@
   }
 
   /* ---------- hook: 2 notes of x đồng and 3 notes of y đồng ---------- */
-  var picHook = card(note(24, 34, 100, 40, 'x', 'nx', 26) + note(24, 86, 100, 40, 'x', 'nx', 26) +
-    note(146, 22, 100, 40, 'y', 'ny', 26) + note(146, 74, 100, 40, 'y', 'ny', 26) + note(146, 126, 100, 40, 'y', 'ny', 26) +
+  var picHook = card(note(24, 34, 100, 40, 'x', 'nx', 24) + note(24, 86, 100, 40, 'x', 'nx', 24) +
+    note(146, 22, 100, 40, 'y', 'ny', 24) + note(146, 74, 100, 40, 'y', 'ny', 24) + note(146, 126, 100, 40, 'y', 'ny', 24) +
     F(328, 78, '2x + 3y', 30) + F(328, 128, '= 5xy ?', 30, RED) +
     T(200, 204, '2 tờ x đồng và 3 tờ y đồng', '2 notes of x dong, 3 notes of y dong', { size: 18, weight: 700, fill: MUTED }), 236);
 
@@ -60,25 +60,25 @@
   var picDeg = card(F(70, 110, '6', 56, '#94a3b8') + F(126, 110, 'x', 60, BLUE) + F(154, 70, '2', 30, RED) +
     F(194, 110, 'y', 60, BLUE) + F(222, 70, '1', 30, '#f87171') +
     T(330, 72, 'số mũ', 'exponents', { size: 20, weight: 800, fill: RED }) + arrow(290, 66, 240, 62, RED, 3) +
-    T(70, 150, 'không tính', 'not counted', { size: 16, weight: 700, fill: MUTED }) +
+    T(70, 150, 'không tính', 'not counted', { size: 18, weight: 700, fill: MUTED }) +
     T(240, 184, 'bậc = 2 + 1 = 3', 'degree = 2 + 1 = 3', { size: 24, weight: 800, fill: GREEN }));
 
   /* ---------- chain C: like terms, gathered like notes of the same value ---------- */
   var picMoney = (function () {
     var s = '', i;
-    for (i = 0; i < 2; i++) s += note(14, 46 + i * 32, 78, 26, '10 000', 'n10', 16);
-    for (i = 0; i < 3; i++) s += note(126, 30 + i * 32, 78, 26, '10 000', 'n10', 16);
-    for (i = 0; i < 5; i++) s += note(250, 8 + i * 32, 78, 26, '10 000', 'n10', 16);
+    for (i = 0; i < 2; i++) s += note(14, 46 + i * 32, 78, 26, '10 000', 'n10', 18);
+    for (i = 0; i < 3; i++) s += note(126, 30 + i * 32, 78, 26, '10 000', 'n10', 18);
+    for (i = 0; i < 5; i++) s += note(250, 8 + i * 32, 78, 26, '10 000', 'n10', 18);
     return card(s + F(109, 86, '+', 28) + F(227, 86, '=', 28) +
       T(200, 192, '2 tờ + 3 tờ = 5 tờ', '2 notes + 3 notes = 5 notes', { size: 20, weight: 800, fill: INK }));
   })();
   var picLike = (function () {
     var s = '', u = 14, i;
-    for (i = 0; i < 2; i++) s += tile('x2', 1, 60 + i * 50, 18, u, { font: 16 });
+    for (i = 0; i < 2; i++) s += tile('x2', 1, 60 + i * 50, 18, u, { font: 18 });
     s += F(178, 50, '+', 26);
-    for (i = 0; i < 3; i++) s += tile('x2', 1, 196 + i * 50, 18, u, { font: 16 });
+    for (i = 0; i < 3; i++) s += tile('x2', 1, 196 + i * 50, 18, u, { font: 18 });
     s += F(52, 130, '=', 26);
-    for (i = 0; i < 5; i++) s += tile('x2', 1, 76 + i * 50, 98, u, { font: 16 });
+    for (i = 0; i < 5; i++) s += tile('x2', 1, 76 + i * 50, 98, u, { font: 18 });
     return card(s + F(200, 192, '2x² + 3x² = 5x²', 26, GREEN));
   })();
   var picUnlike = card(F(110, 62, 'x²y', 40, BLUE) + F(200, 62, '≠', 40, RED) + F(290, 62, 'xy²', 40, PURPLE) +
@@ -86,8 +86,8 @@
     F(200, 150, 'x = 2, y = 1', 18, MUTED) + F(110, 190, '2·2·1 = 4', 22, BLUE) + F(290, 190, '2·1·1 = 2', 22, PURPLE));
   var picSub = (function () {
     var s = '', u = 12, i;
-    for (i = 0; i < 5; i++) s += tile('xy', 1, 62 + i * 58, 26, u, { font: 16 });
-    for (i = 0; i < 2; i++) s += tile('xy', -1, 62 + i * 58, 64, u, { font: 16 });
+    for (i = 0; i < 5; i++) s += tile('xy', 1, 62 + i * 58, 26, u, { font: 18 });
+    for (i = 0; i < 2; i++) s += tile('xy', -1, 62 + i * 58, 64, u, { font: 18 });
     for (i = 0; i < 2; i++) s += box(56 + i * 58, 20, 50.4, 76.4, RED, null, true) + F(81 + i * 58, 124, '= 0', 18, RED);
     s += box(170, 20, 166.4, 38.4, GREEN);
     return card(s + F(253, 90, '3xy', 22, GREEN) + F(200, 188, '5xy − 2xy = 3xy', 26, GREEN));
@@ -103,15 +103,15 @@
   var picCollect = (function () {
     var u = 22, s = '', x = 26, base = 118;
     [['x2', 1], ['x', 1], ['x', 1], ['x2', 1], ['x2', 1], ['x', -1], ['one', 1]].forEach(function (t) {
-      s += tileOn(t[0], t[1], x, base, u, { font: t[0] === 'x2' ? 18 : 16 }); x += M.tileSize(t[0]).w * u + 8;
+      s += tileOn(t[0], t[1], x, base, u, { font: 18 }); x += M.tileSize(t[0]).w * u + 8;
     });
     s += arrow(200, 126, 200, 148, MUTED, 4);
     base = 228; x = 14;
     for (var i = 0; i < 3; i++) { s += tileOn('x2', 1, x, base, u, { font: 18 }); x += 78; }
-    x += 6; s += tileOn('x', 1, x, base, u, { font: 16 }); x += 34;
-    s += tileOn('one', 1, x, base, u, { font: 16 }); x += 44;
-    s += tileOn('x', 1, x, base, u, { font: 16, ghost: true }); x += 28;
-    s += tileOn('x', -1, x, base, u, { font: 16, ghost: true });
+    x += 6; s += tileOn('x', 1, x, base, u, { font: 18 }); x += 34;
+    s += tileOn('one', 1, x, base, u, { font: 18 }); x += 44;
+    s += tileOn('x', 1, x, base, u, { font: 18, ghost: true }); x += 28;
+    s += tileOn('x', -1, x, base, u, { font: 18, ghost: true });
     s += F(x - 3, 250, '= 0', 18, RED);
     return card(F(200, 30, 'x² + 2x + 2x² − x + 1', 22) + s + F(170, 276, '= 3x² + x + 1', 24, GREEN), 292);
   })();
@@ -158,15 +158,15 @@
     like += F(288, 97, '+', 22);
     for (i = 0; i < 3; i++) like += tile('x2', 1, 304 + i * 27, 78, 7, { label: false });
     s += cell(204, 8, GREEN, ['Đồng dạng', 'Like terms'], like + F(298, 146, '2x² + 3x² = 5x²', 18, GREEN) +
-      F(298, 188, '2x + 3y ≠ 5xy', 18, RED) + T(298, 230, 'cùng phần biến', 'same variable part', { size: 17, weight: 700, fill: MUTED }));
+      F(298, 188, '2x + 3y ≠ 5xy', 18, RED) + T(298, 230, 'cùng phần biến', 'same variable part', { size: 18, weight: 700, fill: MUTED }));
     /* bottom left: collect, then degree */
     s += cell(8, 352, BLUE, ['Thu gọn', 'Simplify'],
-      tile('x', 1, 40, 418, 22, { font: 16 }) + tile('x', -1, 72, 418, 22, { font: 16 }) + F(142, 464, '= 0', 28, BLUE) +
-      F(102, 532, 'x³ + 2x − x³ = 2x', 17) + T(102, 576, 'bậc 1', 'degree 1', { size: 20, weight: 800, fill: GREEN }));
+      tile('x', 1, 40, 418, 22, { font: 18 }) + tile('x', -1, 72, 418, 22, { font: 18 }) + F(142, 464, '= 0', 28, BLUE) +
+      F(102, 532, 'x³ + 2x − x³ = 2x', 18) + T(102, 576, 'bậc 1', 'degree 1', { size: 20, weight: 800, fill: GREEN }));
     /* bottom right: value, x² at x = 3 is 9 unit squares */
     s += cell(204, 352, PURPLE, ['Giá trị', 'Value'], tile('x2', 1, 274, 416, 16, { vals: { x: 3, y: 2 }, label: false }) +
-      F(298, 494, 'x = 3: x² = 9', 18, PURPLE) + F(298, 536, 'x² + 2x = 9 + 6', 17, INK) +
-      T(298, 578, 'thay số rồi tính', 'put numbers in', { size: 17, weight: 700, fill: MUTED }));
+      F(298, 494, 'x = 3: x² = 9', 18, PURPLE) + F(298, 536, 'x² + 2x = 9 + 6', 18, INK) +
+      T(298, 578, 'thay số rồi tính', 'put numbers in', { size: 18, weight: 700, fill: MUTED }));
     s += '<circle cx="200" cy="320" r="52" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
       T(200, 318, 'Đa thức', 'Polynomial', { size: 19, weight: 800, fill: '#4c1d95' });
     return s + '</svg>';
@@ -189,7 +189,7 @@
 
   KL.registerLesson({
     id: 'm8-polynomials',
-    version: 2,
+    version: 4,
     minutes: 30,
     summary: q('Vì sao 2x + 3x = 5x mà 2x + 3y lại không bằng 5xy? Con sẽ dùng thẻ đại số để gom các thẻ cùng loại, thu gọn và tìm bậc của đa thức.',
       'Why is 2x + 3x = 5x, but 2x + 3y is not 5xy? Use algebra tiles to gather like terms, simplify, and find the degree.'),
@@ -429,8 +429,12 @@
           alt: q('Phòng hình vuông cạnh x mét ghép với hành lang dài x mét, rộng 2 mét. Hình vẽ đúng tỉ lệ khi x = 4.', 'A square room of side x metres joined to a hallway x metres long and 2 metres wide. Drawn to scale for x = 4.'),
           caption: q('Diện tích nền nhà là x² + 2x (m²).', 'The floor area is x² + 2x (m²).') },
         questions: [
-          { id: 'a-area', type: 'numeric', kind: 'real-world',
+          { id: 'a-area', type: 'numeric', kind: 'connect',
             prompt: q('Nền nhà gồm phòng vuông cạnh x mét và hành lang dài x mét, rộng 2 mét, nên diện tích là x² + 2x. Khi x = 4, diện tích là bao nhiêu?', 'The floor is a square room of side x metres and a hallway x metres long and 2 metres wide, so the area is x² + 2x. When x = 4, what is the area?'),
+            figure: {
+              svg: '<svg viewBox="0 0 400 408" role="img" aria-label="Sơ đồ nối diện tích hình ghép với đa thức x² + 2x"><rect x="14" y="14" width="372" height="176" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#1D4ED8" font-weight="700" y="48" font-size="22">Hình học (Lớp 3–7)</text><text class="en" x="200" text-anchor="middle" fill="#1D4ED8" font-weight="700" y="71" font-size="18">Geometry (Grades 3–7)</text></g><rect x="137" y="94" width="72" height="72" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="173" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#1E3A8A">x²</text><rect x="213" y="94" width="36" height="72" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="231" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#92400E">2x</text><path d="M200,196 L200,224 M193,215 L200,224 L207,215" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="230" width="372" height="164" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#047857" font-weight="700" y="264" font-size="22">Đa thức biểu diễn diện tích</text><text class="en" x="200" text-anchor="middle" fill="#047857" font-weight="700" y="287" font-size="18">Polynomial for the total area</text></g><text x="200" y="321" text-anchor="middle" font-size="24" font-weight="700" fill="#065F46">S = x² + 2x</text><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#047857" y="353" font-size="22">Thay x = 4 vào từng hạng tử</text><text class="en" x="200" text-anchor="middle" fill="#047857" y="376" font-size="18">Put x = 4 into each term</text></g></svg>',
+              alt: q('Hai mảnh nền nhà ghép lại thành đa thức x² + 2x; thay x = 4 vào từng hạng tử rồi cộng.', 'The two floor pieces form x² + 2x; put x = 4 into each term and add.')
+            },
             answer: 24, tolerance: 0, unit: q('m²', 'm²'),
             commonErrors: [
               { value: 16, feedback: q('Đó mới là diện tích phòng thôi. Con nhớ cộng thêm hành lang 2 · 4 = 8 m² nữa.', 'That is just the room. Add the hallway: 2 · 4 = 8 m².') },

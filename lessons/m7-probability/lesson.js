@@ -91,8 +91,8 @@
 
   /* ---------- Hook: 5 rolls without a six, then a sixth roll ---------- */
   var ROLLS = [3, 1, 4, 2, 5];
-  var figHook = card(ROLLS.map(function (n, i) { return die(40 + i * 64, 96, 50, n) + label(40 + i * 64, 150, 'lần ' + (i + 1), 'roll ' + (i + 1), 15, MUTED); }).join('') +
-    die(360, 96, 50, 0, PURPLE) + label(360, 150, 'lần 6', 'roll 6', 15, PURPLE) +
+  var figHook = card(ROLLS.map(function (n, i) { return die(40 + i * 64, 96, 50, n) + label(40 + i * 64, 150, 'lần ' + (i + 1), 'roll ' + (i + 1), 18, MUTED); }).join('') +
+    die(360, 96, 50, 0, PURPLE) + label(360, 150, 'lần 6', 'roll 6', 18, PURPLE) +
     label(200, 34, 'Lần gieo 1 đến 5: chưa ra mặt 6 chấm', 'Rolls 1 to 5: no six yet', 18, INK) +
     label(200, 192, 'Lần 6 thì sao?', 'What about roll 6?', 20, PURPLE));
 
@@ -127,7 +127,7 @@
     label(40, 66, 'không thể', 'impossible', 18, RED, 'start') + label(360, 66, 'chắc chắn', 'certain', 18, GREEN, 'end') +
     label(200, 196, 'không thể: 0 · chắc chắn: 1', 'impossible: 0 · certain: 1', 18, PURPLE));
   var picForms = card(coin(80, 100, 42, 'S') + coin(170, 100, 42, 'N') +
-    label(300, 86, '1/2 = 0,5', '1/2 = 0.5', 26, PURPLE) + label(300, 140, '= 50%', '= 50%', 26, PURPLE) +
+    label(300, 78, '1/2 = 0,5', '1/2 = 0.5', 26, PURPLE) + label(300, 146, '= 50%', '= 50%', 26, PURPLE) +
     label(200, 196, 'phân số, số thập phân, phần trăm', 'fraction, decimal, percentage', 18, INK));
 
   /* ---------- Chain 3: equally likely results ---------- */
@@ -156,7 +156,7 @@
   var picTwoTosses = card(coin(110, 72, 40, SIDE(TOSSES.first2[0])) + coin(230, 72, 40, SIDE(TOSSES.first2[1])) +
     label(110, 136, 'lần 1', 'toss 1', 18, MUTED) + label(230, 136, 'lần 2', 'toss 2', 18, MUTED) +
     label(330, 64, '2 lần', '2 times', 20, INK) + label(330, 112, 'đều sấp', 'both tails', 20, RED) +
-    label(200, 190, 'xác suất 1/2 không hứa “1 trong 2”', '1/2 does not promise “1 out of 2”', 17, PURPLE));
+    label(200, 190, 'xác suất 1/2 không hứa “1 trong 2”', '1/2 does not promise “1 out of 2”', 18, PURPLE));
   var picNoMemory = card(ROLLS.map(function (n, i) { return die(36 + i * 52, 66, 40, n, '#94a3b8'); }).join('') +
     arrow(268, 66, 300, 66, MUTED, 4) + die(346, 66, 52, 0, PURPLE) +
     label(200, 134, 'xúc xắc không nhớ lần trước', 'a die does not remember', 18, INK) + label(200, 180, 'lần 6: vẫn 1/6', 'roll 6: still 1/6', 22, PURPLE));
@@ -166,10 +166,10 @@
     var x0 = 120, w = 180, s = '';
     rows.forEach(function (r, i) {
       var y = 30 + i * 52;
-      s += label(110, y + 24, r[2], r[3], 17, INK, 'end');
+      s += label(110, y + 24, r[2], r[3], 18, INK, 'end');
       s += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="30" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="2"/>';
       s += '<rect x="' + x0 + '" y="' + y + '" width="' + r1(w * r[1] / r[0]) + '" height="30" rx="5" fill="' + GOLD + '" fill-opacity="0.55" class="toss-bar" data-n="' + r[0] + '" data-sap="' + r[1] + '"/>';
-      s += '<text x="' + (x0 + w + 8) + '" y="' + (y + 22) + '" font-size="16" font-weight="800" fill="' + INK + '">' + r[4] + '</text>';
+      s += '<text x="' + (x0 + w + 8) + '" y="' + (y + 22) + '" font-size="18" font-weight="800" fill="' + INK + '">' + r[4] + '</text>';
     });
     s += ln(x0 + w / 2, 20, x0 + w / 2, 186, PURPLE, 3, '6 5') + label(x0 + w / 2, 206, '1/2', '1/2', 18, PURPLE);
     return s;
@@ -182,11 +182,11 @@
     s += '<rect x="40" y="101" width="320" height="18" rx="9" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="2"/>';
     s += '<rect x="60" y="103" width="280" height="14" rx="7" fill="' + BLUE + '" fill-opacity="0.35"/>';
     s += '<circle cx="40" cy="110" r="12" fill="' + RED + '"/><circle cx="360" cy="110" r="12" fill="' + GREEN + '"/>';
-    s += label(28, 76, 'không thể', 'impossible', 17, RED, 'start') + label(372, 76, 'chắc chắn', 'certain', 17, GREEN, 'end');
-    s += label(40, 150, '0', '0', 22, INK) + label(200, 150, 'ngẫu nhiên', 'random', 17, BLUE) + label(360, 150, '1', '1', 22, INK);
+    s += label(28, 70, 'không thể', 'impossible', 18, RED, 'start') + label(372, 70, 'chắc chắn', 'certain', 18, GREEN, 'end');
+    s += label(40, 150, '0', '0', 22, INK) + label(200, 150, 'ngẫu nhiên', 'random', 18, BLUE) + label(360, 150, '1', '1', 22, INK);
     function cell(x, inner, title, p) {
       return '<rect x="' + x + '" y="190" width="120" height="196" rx="14" fill="#fff" stroke="' + PURPLE + '" stroke-width="2.5"/>' + inner +
-        label(x + 60, 304, title[0], title[1], 17, INK) + label(x + 60, 366, p, p, 26, PURPLE);
+        label(x + 60, 304, title[0], title[1], 18, INK) + label(x + 60, 366, p, p, 26, PURPLE);
     }
     s += cell(10, coin(43, 246, 24, 'S') + coin(97, 246, 24, 'N'), ['đồng xu', 'coin'], '1/2');
     s += cell(140, wheel(200, 246, 42, 4, 18), ['vòng quay', 'spinner'], '1/4');
@@ -205,15 +205,15 @@
   var picCards = card(cardsBox([2, 4, 6, 8]) + label(200, 186, 'rút ngẫu nhiên 1 thẻ', 'draw one card at random', 20, INK));
   var picCards1357 = card(cardsBox([1, 3, 5, 7]) + label(200, 186, 'rút ngẫu nhiên 1 thẻ', 'draw one card at random', 20, INK));
   var figFair = card(wheel(120, 110, 92, 8, 22, ['#bfdbfe', '#bfdbfe', '#bfdbfe', '#bfdbfe', '#fed7aa', '#fed7aa', '#fed7aa', '#fed7aa']) + needle(120, 110, 74, 233) +
-    '<rect x="234" y="52" width="22" height="22" fill="#bfdbfe" stroke="' + INK + '" stroke-width="2"/>' + label(264, 70, 'An: 1, 2, 3, 4', 'An: 1, 2, 3, 4', 17, INK, 'start') +
-    '<rect x="234" y="122" width="22" height="22" fill="#fed7aa" stroke="' + INK + '" stroke-width="2"/>' + label(264, 140, 'Bình: 5, 6, 7, 8', 'Binh: 5, 6, 7, 8', 17, INK, 'start'));
+    '<rect x="224" y="52" width="22" height="22" fill="#bfdbfe" stroke="' + INK + '" stroke-width="2"/>' + label(254, 70, 'An: 1, 2, 3, 4', 'An: 1, 2, 3, 4', 18, INK, 'start') +
+    '<rect x="224" y="122" width="22" height="22" fill="#fed7aa" stroke="' + INK + '" stroke-width="2"/>' + label(254, 140, 'Bình: 5, 6, 7, 8', 'Binh: 5, 6, 7, 8', 18, INK, 'start'));
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm7-probability',
-    version: 1,
+    version: 3,
     minutes: 30,
     summary: q('Gieo 5 lần chưa ra mặt 6, lần sau có “đến lượt” ra 6 không? Con sẽ đo khả năng xảy ra của một biến cố bằng một con số.', 'Five rolls and no six: is a six “due” next? Learn to measure how likely an event is with a number.'),
 
@@ -357,6 +357,8 @@
           { svg: picDie6, alt: q('Sáu mặt xúc xắc, mỗi mặt 1/6.', 'Six faces of a die, each 1/6.'), text: q('k biến cố đồng khả năng, luôn xảy ra một, mỗi cái 1/k.', 'k equally likely events, exactly one happens: each 1/k.') },
           { svg: picNoMemory, alt: q('Xúc xắc không nhớ lần trước.', 'A die has no memory.'), text: q('Xúc xắc không nhớ, lần nào ra mặt 6 cũng là 1/6.', 'A die has no memory: a six is always 1/6.') }
         ]
+      ,
+        links: [{"lesson":"m3-chance","note":{"vi":"Ở lớp 3 con đã phân loại sự kiện chắc chắn, có thể, không thể. Lớp 7 đo độ “có thể” bằng con số xác suất từ 0 đến 1.","en":"In grade 3 you sorted certain, possible and impossible events. Grade 7 measures chance with a number from 0 to 1."}},{"lesson":"m4-fractions","note":{"vi":"Xác suất của biến cố đồng khả năng là một phân số: số kết quả thuận lợi chia cho tổng số kết quả.","en":"Probability for equally likely outcomes is a fraction: favourable outcomes over total outcomes."}}]
       },
 
       practice: {
@@ -443,7 +445,8 @@
           alt: q('Vòng quay 8 phần bằng nhau. Bốn phần 1, 2, 3, 4 màu xanh của An, bốn phần 5, 6, 7, 8 màu cam của Bình.', 'A spinner with 8 equal parts. Parts 1, 2, 3, 4 are blue for An; parts 5, 6, 7, 8 are orange for Binh.'),
           caption: q('An thắng khi ra 1, 2, 3, 4. Bình thắng khi ra 5, 6, 7, 8.', 'An wins on 1, 2, 3, 4. Binh wins on 5, 6, 7, 8.') },
         questions: [
-          { id: 'a-fair', type: 'mcq', kind: 'real-world',
+          { id: 'a-fair', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 474\" role=\"img\" aria-label=\"Sơ đồ nối chia đều phần bằng nhau với tính công bằng của trò chơi\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Khả năng xảy ra</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Chance events</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">So sánh số phần thắng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Compare the winning parts</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Phần rộng hơn → dễ trúng hơn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Larger sector → more likely</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lớp 7: Xác suất</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Gr 7: Probability</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">P(An)  ?  P(Bình)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">P(An)  ?  P(Binh)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Công bằng khi xác suất bằng</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"419\" font-size=\"22\">nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"442\" font-size=\"18\">Fair only when probabilities match</text></g></svg>", alt: {"vi":"Trò chơi chỉ công bằng khi xác suất thắng của An và Bình bằng nhau (các phần thắng có diện tích bằng nhau).","en":"A game is fair only when An and Binh have equal winning probabilities."} },
             prompt: q('Với vòng quay trong hình, trò chơi của An và Bình có công bằng không?', 'With the spinner in the picture, is the game between An and Binh fair?'),
             options: [
               { text: q('Công bằng, mỗi bạn có xác suất 1/2', 'Fair: each has probability 1/2'), correct: true, feedback: q('Phần của An và phần của Bình bằng nhau (mỗi bạn nửa vòng), nên “An thắng” và “Bình thắng” đồng khả năng, luôn xảy ra một. Mỗi bạn 1/2.', 'Each owns half the wheel, so “An wins” and “Binh wins” are equally likely and one always happens. 1/2 each.') },

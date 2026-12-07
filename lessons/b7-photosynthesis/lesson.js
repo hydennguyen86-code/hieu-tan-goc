@@ -100,7 +100,7 @@
       lab(66, 150, 'nước', 'water', BLUE, 18) +
       co2(ux, 172, 9) + arrow(ux, 156, ux, n1(uy + 6), '#334155', 4) + lab(ux - 30, 180, 'CO₂', 'CO₂', '#334155', 20, 'end') +
       '<line x1="' + (ux + 6) + '" y1="' + n1(uy + 2) + '" x2="300" y2="144" stroke="' + MUTED + '" stroke-width="2"/>' +
-      lab(334, 162, 'khí khổng', 'stoma', MUTED, 16), 250);
+      lab(334, 162, 'khí khổng', 'stoma', MUTED, 18), 250);
   })();
 
   var picOutputs = card(
@@ -111,12 +111,12 @@
     arrow(272, 62, 316, 40, BLUE, 4) + o2(346, 34, 10) + lab(350, 70, 'O₂', 'O₂', BLUE, 20), 230);
 
   var picEquation = card(
-    lab(92, 22, 'nguyên liệu', 'raw materials', BLUE, 16) + lab(318, 22, 'sản phẩm', 'products', ORANGE, 16) +
+    lab(92, 22, 'nguyên liệu', 'raw materials', BLUE, 18) + lab(318, 22, 'sản phẩm', 'products', ORANGE, 18) +
     h2o(92, 58, 12) + lab(92, 100, 'Nước', 'Water', BLUE, 18) +
     lab(92, 154, '+', '+', INK, 24) +
-    co2(92, 176, 9) + lab(92, 210, 'Carbon dioxide', 'Carbon dioxide', '#334155', 17) +
+    co2(92, 176, 9) + lab(92, 210, 'Carbon dioxide', 'Carbon dioxide', '#334155', 18) +
     arrow(172, 146, 244, 146, INK, 4) +
-    lab(208, 118, 'ánh sáng', 'light', '#a16207', 16) + lab(208, 174, 'diệp lục', 'chlorophyll', GREEN, 16) +
+    lab(208, 118, 'ánh sáng', 'light', '#a16207', 18) + lab(208, 174, 'diệp lục', 'chlorophyll', GREEN, 18) +
     glucose(318, 60, 16) + lab(318, 102, 'Glucose', 'Glucose', ORANGE, 18) +
     lab(318, 154, '+', '+', INK, 24) +
     o2(318, 176, 10) + lab(318, 210, 'Oxygen', 'Oxygen', BLUE, 18), 226);
@@ -163,9 +163,9 @@
     axes(G.x0, G.y0, G.w, G.h) +
     curve(G.x0, G.y0, G.w, G.h, function (t) { return Math.min(1, lightFn(t)); }, 0, 0.8) +
     curve(G.x0, G.y0, G.w, G.h, function (t) { return 1 - 1.6 * (t - 0.8) * (t - 0.8) / 0.04 * 0.1; }, 0.8, 1, RED, '7 6') +
-    lab(58, 24, 'quang hợp', 'photosynthesis', GREEN, 16, 'start') +
-    lab(232, 98, 'không tăng nữa', 'stops rising', GREEN, 16) + lab(348, 112, 'quá gắt', 'too strong', RED, 16) +
-    lab(210, 196, 'ánh sáng mạnh dần', 'light gets stronger', INK, 16), 226);
+    lab(58, 24, 'quang hợp', 'photosynthesis', GREEN, 18, 'start') +
+    lab(232, 98, 'không tăng nữa', 'stops rising', GREEN, 18) + lab(348, 112, 'quá gắt', 'too strong', RED, 18) +
+    lab(210, 196, 'ánh sáng mạnh dần', 'light gets stronger', INK, 18), 226);
 
   var picWater = card(
     '<line x1="200" y1="14" x2="200" y2="226" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6"/>' +
@@ -174,7 +174,7 @@
     stoma(100, 122, 1.15, 'open') + stoma(300, 122, 1.15, 'closed') +
     co2(100, 206, 8) + arrow(100, 192, 100, 158, '#334155', 4) +
     co2(300, 206, 8) + arrow(300, 194, 300, 180, '#334155', 4, '4 4') + D.cross(300, 166, 1) +
-    lab(160, 122, 'mở', 'open', GREEN, 16) + lab(360, 122, 'đóng', 'closed', RED, 16), 236);
+    lab(160, 122, 'mở', 'open', GREEN, 18) + lab(360, 122, 'đóng', 'closed', RED, 18), 236);
 
   var co2Fn = function (t) { return t < 0.1 ? 0 : (1 - Math.exp(-5 * (t - 0.1))) / (1 - Math.exp(-5 * 0.72)); };
   var picCO2 = card(
@@ -182,21 +182,21 @@
     axes(G.x0, G.y0, G.w, G.h) +
     curve(G.x0, G.y0, G.w, G.h, co2Fn, 0, 0.82) +
     curve(G.x0, G.y0, G.w, G.h, function (t) { return co2Fn(0.82) * (1 - (t - 0.82) / 0.18); }, 0.82, 1, RED, '7 6') +
-    lab(58, 24, 'quang hợp', 'photosynthesis', GREEN, 16, 'start') +
+    lab(58, 24, 'quang hợp', 'photosynthesis', GREEN, 18, 'start') +
     '<line x1="80" y1="104" x2="68" y2="162" stroke="' + MUTED + '" stroke-width="2"/>' +
-    lab(86, 82, 'quá ít', 'too little', MUTED, 16) + lab(342, 34, 'ngộ độc', 'poisoned', RED, 16) +
-    lab(210, 196, 'khí carbon dioxide tăng dần', 'more carbon dioxide', INK, 16), 226);
+    lab(86, 82, 'quá ít', 'too little', MUTED, 18) + lab(342, 34, 'ngộ độc', 'poisoned', RED, 18) +
+    lab(210, 196, 'khí carbon dioxide tăng dần', 'more carbon dioxide', INK, 18), 226);
 
   var picTemp = (function () {
     var x = function (c) { return n1(G.x0 + G.w * c / 50); }, s = '';
     s += '<rect x="' + x(25) + '" y="' + (G.y0 - G.h - 6) + '" width="' + n1(x(35) - x(25)) + '" height="' + (G.h + 6) + '" fill="#dcfce7"/>';
     s += axes(G.x0, G.y0, G.w, G.h) + '<path class="curve" d="M' + [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map(function (c) { return n1(G.x0 + G.w * c / 50) + ',' + n1(G.y0 - G.h * M.tempFactor(c)); }).join(' L') + '" fill="none" stroke="' + GREEN + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
     [10, 25, 35, 40].forEach(function (c) {
-      s += '<line x1="' + x(c) + '" y1="' + G.y0 + '" x2="' + x(c) + '" y2="' + (G.y0 + 7) + '" stroke="' + INK + '" stroke-width="2.5"/>' + T(x(c), G.y0 + 26, String(c), String(c), { size: 16, weight: 800, fill: INK });
+      s += '<line x1="' + x(c) + '" y1="' + G.y0 + '" x2="' + x(c) + '" y2="' + (G.y0 + 7) + '" stroke="' + INK + '" stroke-width="2.5"/>' + T(x(c), G.y0 + 26, String(c), String(c), { size: 18, weight: 800, fill: INK });
     });
-    s += T(388, G.y0 + 26, '°C', '°C', { size: 16, weight: 800, fill: INK, anchor: 'end' });
-    s += lab(58, 24, 'quang hợp', 'photosynthesis', GREEN, 16, 'start') + lab(n1((+x(25) + +x(35)) / 2), 24, 'thuận lợi nhất', 'best range', GREEN, 16);
-    s += lab(86, 120, 'quá lạnh', 'too cold', '#2563eb', 16) + lab(392, 96, 'quá nóng', 'too hot', RED, 16, 'end');
+    s += T(388, G.y0 + 26, '°C', '°C', { size: 18, weight: 800, fill: INK, anchor: 'end' });
+    s += lab(58, 24, 'quang hợp', 'photosynthesis', GREEN, 18, 'start') + lab(n1((+x(25) + +x(35)) / 2), 24, 'thuận lợi nhất', 'best range', GREEN, 18);
+    s += lab(86, 120, 'quá lạnh', 'too cold', '#2563eb', 18) + lab(392, 96, 'quá nóng', 'too hot', RED, 18, 'end');
     return card(s, 206);
   })();
 
@@ -215,7 +215,7 @@
     s += '<line x1="212" y1="' + n1(base - rh) + '" x2="320" y2="' + n1(base - rh) + '" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
     s += '<rect class="bar bar-rate" x="320" y="' + n1(base - rh) + '" width="48" height="' + rh + '" rx="6" fill="#16a34a" stroke="' + INK + '" stroke-width="2"/>';
     s += lab(344, 210, 'tốc độ', 'rate', GREEN, 18);
-    s += lab(192, 22, 'thiếu nhất', 'shortest', RED, 16);
+    s += lab(192, 22, 'thiếu nhất', 'shortest', RED, 18);
     return card(s, 240);
   })();
 
@@ -243,8 +243,8 @@
   var picPondweed = card(
     '<rect x="14" y="14" width="172" height="186" rx="14" fill="#334155"/>' + D.moon(36, 36, 13) +
     beaker(100, false) + beaker(296, true) + sun(372, 24, 11, 8, 6) +
-    '<line x1="312" y1="50" x2="342" y2="56" stroke="' + MUTED + '" stroke-width="2"/>' + lab(368, 66, 'oxygen', 'oxygen', BLUE, 16) +
-    lab(100, 222, 'cốc A: trong tối', 'glass A: dark', INK, 17) + lab(296, 222, 'cốc B: ngoài nắng', 'glass B: in the sun', INK, 17), 250);
+    '<line x1="312" y1="50" x2="342" y2="56" stroke="' + MUTED + '" stroke-width="2"/>' + lab(368, 66, 'oxygen', 'oxygen', BLUE, 18) +
+    lab(100, 222, 'cốc A: trong tối', 'glass A: dark', INK, 18) + lab(296, 222, 'cốc B: ngoài nắng', 'glass B: in the sun', INK, 18), 250);
 
   /* ---------- summary ---------- */
   var picLeafParts = card(
@@ -253,7 +253,7 @@
     '<path d="M160,88 L292,58 M180,148 L292,186" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="4 4"/>' +
     '<circle cx="330" cy="58" r="38" fill="#f0fdf4" stroke="' + INK + '" stroke-width="2.5"/>' + chloro(318, 46, 0.9, 10) + chloro(342, 70, 0.9, -20) + chloro(316, 74, 0.9, 30) +
     '<circle cx="330" cy="188" r="38" fill="#f0fdf4" stroke="' + INK + '" stroke-width="2.5"/>' + stoma(330, 188, 0.95, 'open') +
-    lab(330, 116, 'lục lạp', 'chloroplasts', GREEN, 16) + lab(330, 246, 'khí khổng', 'stomata', GREEN, 16) +
+    lab(330, 116, 'lục lạp', 'chloroplasts', GREEN, 18) + lab(330, 246, 'khí khổng', 'stomata', GREEN, 18) +
     lab(120, 214, 'phiến lá', 'leaf blade', GREEN, 18), 270);
 
   var picMeaning = card(
@@ -261,7 +261,7 @@
     arrow(150, 62, 266, 62, BLUE, 4) + o2(208, 40, 9) +
     '<circle cx="108" cy="104" r="9" fill="#f97316" stroke="#9a3412" stroke-width="2"/><circle cx="70" cy="120" r="9" fill="#f97316" stroke="#9a3412" stroke-width="2"/>' +
     arrow(150, 128, 266, 150, ORANGE, 4) +
-    lab(208, 92, 'oxygen', 'oxygen', BLUE, 16) + lab(208, 166, 'thức ăn', 'food', ORANGE, 16), 230);
+    lab(208, 92, 'oxygen', 'oxygen', BLUE, 18) + lab(208, 166, 'thức ăn', 'food', ORANGE, 18), 230);
 
   var mapPic = (function () {
     var s = '<svg viewBox="0 0 400 494" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="494" rx="16" fill="#f8fafc"/>';
@@ -276,19 +276,19 @@
     s += box(208, 10, 184, 140, '#fdba74') + glucose(256, 56, 18) + T(300, 62, '+', '+', { size: 22, weight: 800, fill: INK }) + o2(346, 56, 12) +
       T(300, 100, 'glucose + O₂', 'glucose + O₂', { size: 18, weight: 800, fill: INK }) + lab(300, 128, 'Sản phẩm', 'Products', ORANGE, 18);
     /* centre: light energy in, chemical energy out */
-    s += sun(40, 194, 14, 8, 7) + arrow(66, 200, 102, 200, '#eab308', 4) + lab(48, 238, 'quang năng', 'light energy', '#a16207', 16);
+    s += sun(40, 194, 14, 8, 7) + arrow(66, 200, 102, 200, '#eab308', 4) + lab(48, 238, 'quang năng', 'light energy', '#a16207', 18);
     s += '<rect x="108" y="178" width="184" height="58" rx="18" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="4"/>' +
       T(200, 203, 'QUANG HỢP', 'PHOTOSYNTHESIS', { size: 20, weight: 800, fill: '#14532d' });
-    s += lab(346, 204, 'hoá năng', 'chemical energy', ORANGE, 15);
+    s += lab(346, 204, 'hoá năng', 'chemical energy', ORANGE, 18);
     /* bottom left: where */
     s += box(8, 262, 184, 140, '#86efac') + leaf(22, 312, 110, 34, { veins: false }) + chloro(158, 302, 1.1, 10) + chloro(160, 332, 1.1, -15) +
-      lab(100, 370, 'Lá, lục lạp, diệp lục', 'Leaf, chlorophyll', GREEN, 17);
+      lab(100, 370, 'Lá, lục lạp, diệp lục', 'Leaf, chlorophyll', GREEN, 18);
     /* bottom right: factors */
     s += box(208, 262, 184, 140, '#fca5a5') + sun(236, 312, 11, 8, 5) + drop(276, 316, 8) + co2(320, 312, 7) + D.thermo(366, 284, 30, 0.6, '#fb923c') +
-      lab(300, 370, 'Yếu tố ảnh hưởng', 'What affects it', RED, 17);
+      lab(300, 370, 'Yếu tố ảnh hưởng', 'What affects it', RED, 18);
     /* bottom: meaning */
     s += box(8, 414, 384, 70, '#c4b5fd') + glucose(32, 449, 13) + o2(70, 449, 9) + arrow(90, 449, 120, 449, '#6d28d9', 4) +
-      lab(262, 446, 'Thức ăn, oxygen cho sinh vật', 'Food and oxygen for life', '#6d28d9', 16);
+      lab(262, 446, 'Thức ăn, oxygen cho sinh vật', 'Food and oxygen for life', '#6d28d9', 18);
     return s + '</svg>';
   })();
 
@@ -318,7 +318,7 @@
 
   KL.registerLesson({
     id: 'b7-photosynthesis',
-    version: 1,
+    version: 3,
     minutes: 35,
     summary: q('Cây xoài lớn thành cây to mà đất quanh gốc không vơi đi. Vậy chất làm nên cây từ đâu ra?',
       'A mango tree grows huge, yet the soil around it does not go down. So where does the stuff of a tree come from?'),
@@ -571,7 +571,21 @@
         intro: q('Người trồng rau, người nuôi cá, người làm vườn đều dùng hiểu biết về quang hợp mỗi ngày.', 'Vegetable growers, fish keepers and gardeners all use what they know about photosynthesis every day.'),
         figure: { svg: picTank, alt: q('Bể cá cảnh có ba cành rong ngoài nắng, 6 bọt khí nhỏ bám quanh rong và hai con cá.', 'A fish tank in the sun with three sprigs of pondweed, 6 small bubbles around them, and two fish.') },
         questions: [
-          { id: 'a-fishtank', type: 'mcq', kind: 'real-world',
+          { id: 'a-fishtank', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Ánh sáng (Vật lí 7)', 'Light (Physics 7)', { size: 22, weight: 700, fill: '#d97706' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Cành rong quang hợp', 'Pondweed photosynthesises', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Khí O₂ cho cá hô hấp', 'O₂ for the fish to breathe', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(200, 316, 'Có ánh sáng, rong nhả O₂', 'In light, pondweed gives off O₂', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối Vật lí 7 (năng lượng ánh sáng) với Sinh 7: ánh sáng chiếu vào cành rong quang hợp nhả khí oxygen cho cá hô hấp.', 'Bridge diagram linking Physics 7 light energy to Biology 7: light powers pondweed photosynthesis to release oxygen for fish.')
+            },
             prompt: q('Vì sao người nuôi cá cảnh thường thả rong vào bể kính để chỗ có ánh sáng?', 'Why do people often put pondweed in a fish tank kept in the light?'),
             options: [
               { text: q('Rong quang hợp, nhả oxygen vào nước cho cá', 'The weed photosynthesises and adds oxygen for the fish'), correct: true, feedback: q('Có ánh sáng, rong quang hợp và nhả oxygen hoà vào nước, cá dùng oxygen đó để thở.', 'In light, the weed photosynthesises and gives oxygen into the water; the fish breathe it.') },

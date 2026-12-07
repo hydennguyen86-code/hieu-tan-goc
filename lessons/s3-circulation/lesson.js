@@ -87,7 +87,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-circulation', version: 3, minutes: 20,
+    id: 's3-circulation', version: 4, minutes: 20,
     summary: q('Con lần theo đường đi của máu, rồi so sánh mạch lúc ngồi yên và sau khi chạy.', 'Follow the path of blood, then compare the pulse when sitting and after running.'),
     terms: [
       q('tim', 'heart'), q('máu', 'blood'), q('mạch máu', 'blood vessel'), q('động mạch', 'artery'),
@@ -133,6 +133,7 @@
         { type: 'callout', kind: 'tip', text: q('Vận động vừa sức, ăn đa dạng và ngủ đủ giúp chăm sóc tim.', 'Active play, a variety of foods, and enough sleep help care for the heart.') }
       ] },
       summary: {
+        links: [{ lesson: 's3-digestion', note: { vi: 'Xem cách máu mang chất dinh dưỡng từ cơ quan tiêu hoá.', en: 'See how blood carries nutrients from the digestive system.' } }],
         figure: picture(cycle),
         keyPoints: [
           cardText(pump, q('Tim bơm máu.', 'The heart pumps blood.')),
@@ -167,11 +168,11 @@
         intro: q('Con dùng nhịp mạch và thói quen hằng ngày để hiểu tim.', 'Use your pulse and daily habits to understand your heart.'),
         figure: picture(compare),
         questions: [
-          question('a-compare', 'real-world', q('Vì sao cần đếm mạch cùng số giây ở cả hai lần?', 'Why should you count for the same number of seconds each time?'), [
+          Object.assign(question('a-compare', 'connect', q('Vì sao cần đếm mạch cùng số giây ở cả hai lần?', 'Why should you count for the same number of seconds each time?'), [
             choice(q('Để so sánh hai lần cho công bằng', 'To compare the counts fairly'), q('Cùng thời gian đếm, lần nào nhiều nhịp hơn thì mạch đập nhanh hơn.', 'Over equal times, the higher count means a faster pulse.'), true),
             choice(q('Để mạch đập đều hơn', 'To make the pulse beat more evenly'), q('Thời gian đếm không làm mạch đều hơn.', 'The counting time does not change the pulse.')),
             choice(q('Để hai kết quả bằng nhau', 'To make both counts the same'), q('Lúc nghỉ và sau vận động, nhịp mạch thường khác nhau.', 'The pulse usually differs at rest and after activity.'))
-          ], q('Đếm trong hai khoảng thời gian bằng nhau để so sánh nhịp mạch.', 'Count for equal amounts of time to compare pulse rates.')),
+          ], q('Đếm trong hai khoảng thời gian bằng nhau để so sánh nhịp mạch.', 'Count for equal amounts of time to compare pulse rates.')), { figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Nghỉ ngơi</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">At rest</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Cùng số giây</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Same seconds</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Sau vận động</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">After exercise</text></g></svg>", alt: { vi: 'Sơ đồ so sánh nhịp mạch lúc nghỉ và sau vận động trong cùng khoảng thời gian.', en: 'Diagram comparing pulse rate at rest and after activity over equal time.' } } }),
           question('a-habit', 'real-world', q('Thói quen nào giúp con chăm sóc tim mỗi ngày?', 'Which daily habit helps take care of your heart?'), [
             choice(q('Chạy đến khi kiệt sức', 'Run until you are worn out'), q('Con nên chọn trò vận động vừa sức.', 'Choose active games at a level that feels right.')),
             choice(q('Chơi vận động vừa sức', 'Play active games at your own pace'), q('Vận động đều đặn, vừa sức là thói quen tốt cho tim.', 'Regular activity at a comfortable pace is good for the heart.'), true),

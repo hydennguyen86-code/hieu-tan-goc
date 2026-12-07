@@ -83,19 +83,20 @@
   /* ---------- chain 2: three houses ---------- */
   /* one big house: 3 rooms 124 wide; rooms[i] = { top: [vi, en] | null, val: '100' } */
   function bigHouse(c, rooms, valSize) {
-    var x = 14, w = 372, s = '<path class="roof" d="M' + x + ',62 L' + (x + 30) + ',8 L' + (x + w - 30) + ',8 L' + (x + w) + ',62 Z" fill="' + c.fill + '" stroke="' + c.ink + '" stroke-width="3" stroke-linejoin="round"/>' +
-      T(200, 34, c.vi, c.en, { size: 24, weight: 800, fill: c.ink });
+    var x = 1, w = 398, s = '<path class="roof" d="M' + x + ',62 L' + (x + 30) + ',8 L' + (x + w - 30) + ',8 L' + (x + w) + ',62 Z" fill="' + c.fill + '" stroke="' + c.ink + '" stroke-width="3" stroke-linejoin="round"/>' +
+      T(200, 31, c.vi, c.en, { size: 24, weight: 800, fill: c.ink });
     rooms.forEach(function (r, i) {
       var rx = x + i * w / 3;
       s += '<rect class="room" x="' + rx + '" y="66" width="' + w / 3 + '" height="' + (r.top ? 124 : 96) + '" fill="#fff" stroke="' + c.ink + '" stroke-width="3"/>';
       if (r.top) s += T(rx + w / 6, 104, r.top[0], r.top[1], { size: 24, weight: 800, fill: INK });
-      s += num(rx + w / 6, r.top ? 172 : 124, r.val, valSize || 24, c.ink);
+      var v = num(rx + w / 6, r.top ? 172 : 124, r.val, valSize || 24, c.ink);
+      s += r.val.length > 10 ? v.replace('<text ', '<text letter-spacing="-0.6" ') : v;   // '100 000 000' stays inside its room
     });
     return s;
   }
   var picHouseUnits = card(bigHouse(UNI, [{ top: ['trăm', 'hundreds'], val: '100' }, { top: ['chục', 'tens'], val: '10' }, { top: ['đơn vị', 'ones'], val: '1' }], 26), 200);
   var picHouseThousands = card(bigHouse(THO, [{ val: '100 000' }, { val: '10 000' }, { val: '1 000' }], 24), 180);
-  var picHouseMillions = card(bigHouse(MIL, [{ val: '100 000 000' }, { val: '10 000 000' }, { val: '1 000 000' }], 20), 180);
+  var picHouseMillions = card(bigHouse(MIL, [{ val: '100 000 000' }, { val: '10 000 000' }, { val: '1 000 000' }], 21), 180);
   var picBoard = card(M.boardSvg(7420260, { y: 8 }) + num(200, 196, '7 420 260', 36, INK), 220);
 
   /* ---------- chain 3: the value of a digit ---------- */
@@ -124,7 +125,7 @@
     g.forEach(function (d, i) {
       var c = cls[i], w = widths[i];
       s += '<rect class="period" x="' + x + '" y="' + y + '" width="' + w + '" height="58" rx="10" fill="' + c.fill + '" stroke="' + c.ink + '" stroke-width="3"/>' + num(x + w / 2, y + 42, d, 40, c.ink);
-      if (labels) s += T(x + w / 2, y + 88, c.vi, c.en, { size: 20, weight: 800, fill: c.ink });
+      if (labels) s += T(x + w / 2, y + 88, c.vi, c.en, { size: 22, weight: 800, fill: c.ink });
       x += w + 16;
     });
     return s;
@@ -150,7 +151,7 @@
     readRow(110, '500', UNI, 'năm trăm', 'five hundred') +
     num(200, 184, '105 000 ≠ 100 500', 32, RED), 210);
   var picPlaceVsPeriod = card(M.boardSvg(0, { y: 8, hi: 3, empty: true }) +
-    '<rect x="131" y="6" width="130" height="140" rx="6" fill="none" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="10 6"/>' +
+    '<rect x="130" y="6" width="136" height="140" rx="6" fill="none" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="10 6"/>' +
     arrow(268, 192, 241, 140, RED) + T(300, 214, 'hàng nghìn', 'thousands place', { size: 22, weight: 800, fill: RED }) +
     T(84, 182, 'lớp nghìn', 'thousands period', { size: 22, weight: 800, fill: GREEN }), 250);
 
@@ -179,10 +180,10 @@
     });
     s += panel(226, ['3 lớp, 9 hàng', '3 periods, 9 places'], mini, THO.ink);
     s += panel(374, ['Giá trị theo hàng', 'Value depends on place'],
-      '<text x="130" y="460" text-anchor="middle" font-size="36" font-weight="800" fill="' + INK + '">3<tspan fill="' + RED + '">5</tspan>2 000</text>' +
-      arrow(214, 448, 250, 448, MUTED, 4) + num(316, 460, '50 000', 32, RED), RED);
+      '<text x="130" y="466" text-anchor="middle" font-size="36" font-weight="800" fill="' + INK + '">3<tspan fill="' + RED + '">5</tspan>2 000</text>' +
+      arrow(214, 454, 250, 454, MUTED, 4) + num(316, 466, '50 000', 32, RED), RED);
     s += panel(522, ['Đọc từng lớp', 'Read period by period'],
-      '<text x="200" y="610" text-anchor="middle" font-size="36" font-weight="800"><tspan fill="' + MIL.ink + '">3</tspan> <tspan fill="' + THO.ink + '">002</tspan> <tspan fill="' + UNI.ink + '">000</tspan></text>', MIL.ink);
+      '<text x="200" y="616" text-anchor="middle" font-size="36" font-weight="800"><tspan fill="' + MIL.ink + '">3</tspan> <tspan fill="' + THO.ink + '">002</tspan> <tspan fill="' + UNI.ink + '">000</tspan></text>', MIL.ink);
     return s + '</svg>';
   })();
 
@@ -191,7 +192,7 @@
 
   KL.registerLesson({
     id: 'm4-big-numbers',
-    version: 1,
+    version: 3,
     minutes: 25,
     summary: q('Vì sao ba triệu không trăm linh hai nghìn lại viết là 3 002 000? Con sẽ hiểu hàng, lớp và cách đọc số thật lớn.', 'Why is three million two thousand written 3 002 000? Learn places, periods and how to read really big numbers.'),
 
@@ -417,6 +418,7 @@
         intro: q('Số lớn có mặt ở khắp nơi như trên tiền, quãng đường hay sách báo. Con thử đọc nhé.', 'Big numbers are everywhere: money, distances, books. Try these.'),
         questions: [
           { id: 'a-money', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối mệnh giá 100 000 đồng với hàng triệu lớp 4\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Hàng trăm nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Hundred-thousands</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">10 tờ × 100 000 đồng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">10 notes × 100 000 dong</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Mười lần một trăm nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Ten groups of 100 000</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lớp 4: Hàng triệu</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Gr 4: Millions place</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">1 000 000 (1 triệu)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">1 000 000 (1 million)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">10 trăm nghìn = 1 triệu</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">10 hundred-thousands = 1 million</text></g></svg>", alt: {"vi":"10 tờ 100 000 đồng ghép lại thành 1 000 000 đồng, mở ra hàng triệu ở lớp 4.","en":"Ten 100 000 dong notes make 1 000 000 dong, introducing the millions place."} },
             prompt: q('Mẹ có 10 tờ tiền, mỗi tờ 100 000 đồng. Mẹ có tất cả bao nhiêu tiền?', 'Mum has 10 notes of 100 000 dong each. How much money does she have?'),
             options: [
               { text: q('1 000 000 đồng', '1 000 000 dong'), correct: true, feedback: q('Chính xác. 10 trăm nghìn là 1 triệu, viết là 1 000 000 đồng.', 'Yes! 10 hundred thousands make 1 million: 1 000 000 dong.') },

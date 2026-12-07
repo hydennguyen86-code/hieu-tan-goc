@@ -16,7 +16,7 @@
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
   }
-  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 17, weight: 700, fill: color || INK, anchor: anchor }); }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK, anchor: anchor }); }
   function rect(x, y, w, h, stroke, fill, dash) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + (fill || '#fff') + '" stroke="' + stroke + '" stroke-width="2.5"' +
       (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
@@ -50,7 +50,7 @@
       var x = x0 + i * step;
       if (i) out += arrow(x - step + 26, y, x - 26, y, ORANGE, 4);
       out += icon(id, x, y, s);
-      out += lab(x, y + 50, M.name(id, 'vi'), M.name(id, 'en'), INK, 16);
+      out += lab(x, y + 50, M.name(id, 'vi'), M.name(id, 'en'), INK, 18);
       if (roles) {
         if (!i) out += lab(x, y + 89, 'Sản xuất', 'Producer', GREEN, 18);
         else out += lab(x, y + 132, String(i), String(i), ORANGE, 20);
@@ -73,11 +73,11 @@
   /* ---------------- why: chain 1, from surroundings to ecosystem ---------------- */
   var picFactors = pic(
     rect(8, 8, 188, 268, '#f59e0b', '#fffbeb') + rect(204, 8, 188, 268, GREEN, '#f0fdf4') +
-    lab(102, 36, 'Nhân tố vô sinh', 'Abiotic factors', '#b45309', 17) + lab(298, 36, 'Nhân tố hữu sinh', 'Biotic factors', GREEN, 17) +
+    lab(102, 36, 'Nhân tố vô sinh', 'Abiotic factors', '#b45309', 18) + lab(298, 36, 'Nhân tố hữu sinh', 'Biotic factors', GREEN, 18) +
     sun(56, 98, 16) + drop(146, 100, 1) + soil(36, 184, 132, 30) +
-    lab(56, 146, 'nắng', 'sunlight', INK, 16) + lab(146, 146, 'nước', 'water', INK, 16) + lab(102, 240, 'đất', 'soil', INK, 16) +
-    icon('ech', 250, 92, 0.6) + icon('sau', 346, 92, 0.6) + lab(298, 140, 'sinh vật khác', 'other living things', INK, 16) +
-    person(298, 196, 0.8) + lab(298, 248, 'con người', 'people', INK, 16, null), 284);
+    lab(56, 146, 'nắng', 'sunlight', INK, 18) + lab(146, 146, 'nước', 'water', INK, 18) + lab(102, 240, 'đất', 'soil', INK, 18) +
+    icon('ech', 250, 92, 0.6) + icon('sau', 346, 92, 0.6) + lab(298, 140, 'sinh vật khác', 'other living things', INK, 18) +
+    person(298, 196, 0.8) + lab(298, 248, 'con người', 'people', INK, 18, null), 284);
 
   var picPopulation = pic(
     '<rect x="14" y="14" width="372" height="160" rx="16" fill="#dcfce7" stroke="#86efac" stroke-width="2"/>' +
@@ -92,7 +92,7 @@
 
   var picEcosystem = pic(
     rect(10, 10, 380, 216, TEAL, '#f0fdfa', '8 6') +
-    sun(350, 50, 15) + lab(24, 42, 'sinh cảnh: nắng, nước, đất', 'habitat: sun, water, soil', '#b45309', 16, 'start') +
+    sun(350, 50, 15) + lab(24, 42, 'sinh cảnh: nắng, nước, đất', 'habitat: sun, water, soil', '#b45309', 18, 'start') +
     '<rect x="22" y="156" width="356" height="24" rx="6" fill="#bfdbfe" stroke="#60a5fa" stroke-width="2"/>' + soil(22, 180, 356, 34) +
     icon('lua', 58, 116, 0.62) + icon('lua', 104, 116, 0.62) + icon('sau', 168, 118, 0.5) + icon('ech', 232, 118, 0.52) + icon('chuot', 296, 120, 0.5) + icon('ran', 352, 118, 0.5) +
     lab(200, 254, 'quần xã + sinh cảnh = hệ sinh thái', 'community + habitat = ecosystem', TEAL, 18), 284);
@@ -103,14 +103,14 @@
     '<path d="M96,80 L160,108 M92,98 L156,124" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>' +
     icon('lua', 205, 104, 1.25) +
     arrow(250, 104, 276, 104, GREEN, 5) +
-    lab(334, 110, 'chất hữu cơ', 'organic matter', GREEN, 16) +
-    lab(62, 122, 'ánh sáng', 'light', '#b45309', 16) +
+    lab(334, 110, 'chất hữu cơ', 'organic matter', GREEN, 18) +
+    lab(62, 122, 'ánh sáng', 'light', '#b45309', 18) +
     lab(200, 196, 'lúa: sinh vật sản xuất', 'rice: a producer', GREEN, 18), 226);
 
   var picArrow = pic(
     icon('lua', 82, 104, 1.1) + icon('sau', 318, 104, 1.1) +
     arrow(140, 104, 252, 104, ORANGE, 7) +
-    lab(196, 62, 'thức ăn, năng lượng', 'food, energy', ORANGE, 16) +
+    lab(196, 62, 'thức ăn, năng lượng', 'food, energy', ORANGE, 18) +
     lab(82, 172, 'bị ăn', 'is eaten', MUTED, 18) + lab(318, 172, 'ăn', 'eats', MUTED, 18), 210);
 
   var picChain = pic(chainRow(66, 0.55, true, 44, 78) +
@@ -125,8 +125,8 @@
     '<circle cx="242" cy="104" r="4" fill="#2563eb"/><circle cx="260" cy="114" r="4" fill="#16a34a"/><circle cx="276" cy="102" r="4" fill="#7c3aed"/>' +
     arrow(298, 108, 322, 108, MUTED, 4) +
     icon('lua', 360, 96, 0.8) +
-    lab(46, 176, 'lá rụng', 'dead leaves', INK, 16) + lab(146, 176, 'nấm, vi khuẩn', 'fungi, bacteria', BROWN, 16) +
-    lab(262, 176, 'chất vô cơ', 'minerals', BLUE, 16) + lab(360, 176, 'lúa', 'rice', GREEN, 16), 214);
+    lab(46, 176, 'lá rụng', 'dead leaves', INK, 18) + lab(146, 176, 'nấm, vi khuẩn', 'fungi, bacteria', BROWN, 18) +
+    lab(262, 176, 'chất vô cơ', 'minerals', BLUE, 18) + lab(360, 176, 'lúa', 'rice', GREEN, 18), 214);
 
   /* ---------------- why: chain 3, the web ---------------- */
   var picWeb = pic(D.web({}), 380);
@@ -137,7 +137,7 @@
   /* rats and rice before (2 rats, 4 rice plants) and after the snakes are caught (5 rats, 2 rice plants) */
   var picRats = pic(
     rect(8, 8, 188, 214, GREEN, '#f0fdf4') + rect(204, 8, 188, 214, RED, '#fef2f2') +
-    lab(102, 34, 'còn rắn', 'with snakes', GREEN, 17) + lab(298, 34, 'hết rắn', 'no snakes', RED, 17) +
+    lab(102, 34, 'còn rắn', 'with snakes', GREEN, 18) + lab(298, 34, 'hết rắn', 'no snakes', RED, 18) +
     icon('lua', 40, 96, 0.55) + icon('lua', 80, 96, 0.55) + icon('lua', 124, 96, 0.55) + icon('lua', 164, 96, 0.55) +
     icon('chuot', 64, 160, 0.48) + icon('chuot', 140, 160, 0.48) +
     icon('lua', 260, 96, 0.55) + icon('lua', 336, 96, 0.55) +
@@ -154,9 +154,9 @@
       '<line x1="50" y1="120" x2="232" y2="120" stroke="' + GREEN + '" stroke-width="2.5" stroke-dasharray="7 6"/>' +
       '<line x1="232" y1="40" x2="232" y2="190" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="5 5"/>' +
       '<path d="' + d + '" stroke="#475569" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      lab(60, 30, 'số chuột', 'number of rats', INK, 16, 'start') + lab(140, 160, 'mức cân bằng', 'balance level', GREEN, 16) +
-      lab(232, 212, 'bắt hết rắn', 'snakes caught', RED, 16) + lab(340, 212, 'thời gian', 'time', MUTED, 16) +
-      lab(340, 122, 'minh hoạ', 'illustration', MUTED, 16), 236);
+      lab(60, 30, 'số chuột', 'number of rats', INK, 18, 'start') + lab(140, 160, 'mức cân bằng', 'balance level', GREEN, 18) +
+      lab(232, 212, 'bắt hết rắn', 'snakes caught', RED, 18) + lab(340, 212, 'thời gian', 'time', MUTED, 18) +
+      lab(340, 122, 'minh hoạ', 'illustration', MUTED, 18), 236);
   })();
 
   /* ---------------- summary ---------------- */
@@ -166,20 +166,20 @@
       T(200, 38, 'HỆ SINH THÁI', 'ECOSYSTEM', { size: 21, weight: 800, fill: '#134e4a' });
     /* abiotic factors; light goes down to the rice */
     s += sun(48, 98, 14) + drop(98, 100, 0.85) + soil(124, 90, 50, 22) +
-      lab(192, 98, 'nhân tố vô sinh', 'abiotic factors', '#b45309', 16, 'start');
+      lab(192, 98, 'nhân tố vô sinh', 'abiotic factors', '#b45309', 18, 'start');
     s += '<path d="M44,126 L40,156" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>';
     /* the chain (eaten -> eater), producer and the bracket over the consumers */
     s += chainRow(190, 0.5, false, 48, 76);
-    s += lab(48, 286, 'sản xuất', 'producer', GREEN, 16) +
+    s += lab(48, 286, 'sản xuất', 'producer', GREEN, 18) +
       '<path d="M100,270 L100,278 L378,278 L378,270" stroke="' + ORANGE + '" stroke-width="2.5" fill="none"/>' +
-      lab(240, 300, 'tiêu thụ', 'consumers', ORANGE, 16);
+      lab(240, 300, 'tiêu thụ', 'consumers', ORANGE, 18);
     /* remains go down to the decomposers ... */
-    s += arrow(240, 320, 240, 350, BROWN, 4) + lab(254, 334, 'xác, chất thải', 'remains, waste', BROWN, 16, 'start');
+    s += arrow(240, 320, 240, 350, BROWN, 4) + lab(254, 334, 'xác, chất thải', 'remains, waste', BROWN, 18, 'start');
     s += rect(130, 356, 230, 72, BROWN, '#fff7ed') + icon('nam', 168, 392, 0.48) + icon('vi-khuan', 222, 394, 0.48) +
-      lab(304, 390, 'phân giải', 'decomposers', BROWN, 16);
+      lab(304, 390, 'phân giải', 'decomposers', BROWN, 18);
     /* ... and minerals go back up to the producer */
     s += '<path d="M130,398 H50 Q30,398 30,378 V330" stroke="' + BLUE + '" stroke-width="3.5" fill="none" stroke-dasharray="7 5"/>' +
-      arrow(30, 334, 30, 316, BLUE, 3.5) + lab(80, 424, 'chất vô cơ', 'minerals', BLUE, 16);
+      arrow(30, 334, 30, 316, BLUE, 3.5) + lab(80, 424, 'chất vô cơ', 'minerals', BLUE, 18);
     return s + '</svg>';
   })();
 
@@ -193,14 +193,14 @@
 
   var picGroups = pic(
     icon('lua', 70, 78, 0.85) + icon('ech', 200, 82, 0.85) + icon('nam', 330, 80, 0.85) +
-    lab(70, 148, 'sản xuất', 'producer', GREEN, 17) + lab(200, 148, 'tiêu thụ', 'consumer', ORANGE, 17) + lab(330, 148, 'phân giải', 'decomposer', BROWN, 17), 186);
+    lab(70, 148, 'sản xuất', 'producer', GREEN, 18) + lab(200, 148, 'tiêu thụ', 'consumer', ORANGE, 18) + lab(330, 148, 'phân giải', 'decomposer', BROWN, 18), 186);
 
   var webAlt = { vi: 'Lưới thức ăn ruộng lúa có 7 loài và 9 mũi tên: lúa sang sâu, châu chấu, chuột; sâu và châu chấu sang ếch; ếch và chuột sang rắn; rắn và chuột sang đại bàng.',
     en: 'Rice-field food web with 7 species and 9 arrows: rice to caterpillar, grasshopper and rat; caterpillar and grasshopper to frog; frog and rat to snake; snake and rat to eagle.' };
 
   KL.registerLesson({
     id: 'b8-ecosystem',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Rắn không ăn lúa. Vậy vì sao bắt hết rắn ngoài đồng thì vài vụ sau lúa lại bị phá nhiều hơn?', en: 'Snakes do not eat rice. So why does catching all the snakes in the fields mean more rice gets ruined a few seasons later?' },
 

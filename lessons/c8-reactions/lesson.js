@@ -81,8 +81,8 @@
     '<ellipse cx="324" cy="96" rx="50" ry="14" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
     D.grains([[306, 92, 0], [318, 96, 20], [332, 90, 40], [342, 97, 10], [314, 100, 30], [328, 101, 0]]) +
     D.steam(310, 70) + D.steam(338, 70) +
-    lab(124, 162, 'hoà tan: nước mặn', 'dissolved: salty water', INK, 17) +
-    lab(312, 162, 'phơi khô: còn muối', 'dried: salt is left', INK, 17) +
+    lab(124, 162, 'hoà tan: nước mặn', 'dissolved: salty water', INK, 18) +
+    lab(312, 162, 'phơi khô: còn muối', 'dried: salt is left', INK, 18) +
     lab(200, 206, 'Muối vẫn là muối', 'Salt is still salt', TEAL, 19), 232);
 
   var picPaper = pic(
@@ -93,8 +93,8 @@
 
   var picNail = pic(
     icon('iron-rust', 50, 0, 0.75) +
-    lab(116, 176, 'sắt: xám, cứng', 'iron: grey, hard', INK, 17) +
-    lab(296, 176, 'gỉ: nâu, xốp', 'rust: brown, crumbly', ORANGE, 17) +
+    lab(116, 176, 'sắt: xám, cứng', 'iron: grey, hard', INK, 18) +
+    lab(296, 176, 'gỉ: nâu, xốp', 'rust: brown, crumbly', ORANGE, 18) +
     lab(200, 222, 'Gỉ sắt là chất mới', 'Rust is a new substance', ORANGE, 19), 248);
 
   var picTwoCols = pic(
@@ -102,26 +102,26 @@
     lab(102, 34, 'Biến đổi vật lí', 'Physical change', TEAL, 18) + lab(298, 34, 'Biến đổi hoá học', 'Chemical change', ORANGE, 18) +
     icon('ice-melt', 22, 58, 0.4) + icon('cut-paper', 22, 136, 0.4) + icon('salt-dissolve', 22, 214, 0.4) +
     icon('burn-paper', 218, 58, 0.4) + icon('iron-rust', 218, 136, 0.4) + icon('egg-cook', 218, 214, 0.4) +
-    lab(102, 314, 'chất giữ nguyên', 'same substance', TEAL, 17) + lab(298, 314, 'có chất mới', 'new substance', ORANGE, 17), 352);
+    lab(102, 314, 'chất giữ nguyên', 'same substance', TEAL, 18) + lab(298, 314, 'có chất mới', 'new substance', ORANGE, 18), 352);
 
   /* ---------------- why: chain 2 (inside a reaction): 2 H2 + O2 -> 2 H2O, 4 H and 2 O on each side ---------------- */
   var picReact = pic(
     box(14, 30, 196, 112, '#cbd5e1') + box(252, 30, 134, 112, '#cbd5e1') +
     mol('H2', 70, 86) + mol('H2', 154, 86) + T(231, 96, '+', '+', { size: 30, weight: 800, fill: MUTED }) + mol('O2', 319, 86) +
-    lab(112, 170, '2 phân tử H₂', '2 H₂ molecules', INK, 17) + lab(319, 170, '1 phân tử O₂', '1 O₂ molecule', INK, 17) +
+    lab(112, 170, '2 phân tử H₂', '2 H₂ molecules', INK, 18) + lab(319, 170, '1 phân tử O₂', '1 O₂ molecule', INK, 18) +
     lab(200, 222, 'Chất phản ứng', 'Reactants', TEAL, 20), 250);
 
   var picBreak = pic(
     ball(54, 66, 'H') + ball(104, 66, 'H') + crack(79, 66) +
     ball(54, 130, 'H') + ball(104, 130, 'H') + crack(79, 130) +
     ball(250, 98, 'O') + ball(330, 98, 'O') + crack(290, 98) +
-    lab(79, 176, '4 nguyên tử H', '4 H atoms', INK, 17) + lab(290, 176, '2 nguyên tử O', '2 O atoms', INK, 17) +
+    lab(79, 176, '4 nguyên tử H', '4 H atoms', INK, 18) + lab(290, 176, '2 nguyên tử O', '2 O atoms', INK, 18) +
     lab(200, 224, 'Liên kết cũ bị phá vỡ', 'The old bonds break', RED, 20), 252);
 
   var picJoin = pic(
     box(40, 30, 140, 112, '#86efac') + box(220, 30, 140, 112, '#86efac') +
     mol('H2O', 110, 92) + mol('H2O', 290, 92) +
-    lab(200, 170, '2 phân tử H₂O', '2 H₂O molecules', INK, 17) +
+    lab(200, 170, '2 phân tử H₂O', '2 H₂O molecules', INK, 18) +
     lab(200, 222, 'Liên kết mới: sản phẩm', 'New bonds: the product', GREEN, 20), 250);
 
   var picCount = pic(
@@ -160,11 +160,11 @@
     flame(170, 152, 28, '#60a5fa') + flame(200, 152, 32, '#60a5fa') + flame(230, 152, 28, '#60a5fa') +
     '<rect x="150" y="152" width="100" height="12" rx="4" fill="#475569"/>' +
     arrow(150, 134, 80, 120, RED, 4) + arrow(250, 134, 320, 120, RED, 4) + arrow(160, 150, 90, 168, RED, 4) + arrow(240, 150, 310, 168, RED, 4) +
-    lab(64, 66, 'nhiệt', 'heat', RED, 17) + lab(336, 66, 'nhiệt', 'heat', RED, 17) +
+    lab(64, 66, 'nhiệt', 'heat', RED, 18) + lab(336, 66, 'nhiệt', 'heat', RED, 18) +
     lab(200, 206, 'Toả nhiệt: nhiệt thoát ra', 'Exothermic: heat goes out', RED, 19), 232);
   var picEndo = pic(
     kiln(200, 160) + heatIn(200, 160) +
-    lab(64, 72, 'nhiệt', 'heat', RED, 17) + lab(336, 72, 'nhiệt', 'heat', RED, 17) +
+    lab(64, 72, 'nhiệt', 'heat', RED, 18) + lab(336, 72, 'nhiệt', 'heat', RED, 18) +
     lab(200, 222, 'Thu nhiệt: phải cấp nhiệt liên tục', 'Endothermic: needs heat all the time', BLUE, 18), 250);
   function coal(cx, cy) {
     return '<path d="M' + (cx - 34) + ',' + (cy + 14) + ' L' + (cx - 26) + ',' + (cy - 6) + ' L' + (cx - 8) + ',' + (cy - 12) + ' L' + (cx + 6) + ',' + (cy - 2) + ' L' + (cx + 22) + ',' + (cy - 10) + ' L' + (cx + 34) + ',' + (cy + 14) + ' Z" fill="#1f2937" stroke="#000" stroke-width="2"/>';
@@ -181,8 +181,8 @@
     icon('egg-cook', 6, 4, 0.46) + icon('vinegar-soda', 206, 4, 0.46) +
     '<g transform="translate(6 132) scale(0.46)">' + glass(100, 50, 170, 80, '#e0f2fe') + arrow(165, 110, 235, 110) + cloudyGlass(300) + '</g>' +
     '<g transform="translate(240 128) scale(0.6)">' + candle(100, 170) + rays(100, 70, 34, 48) + '</g>' +
-    lab(100, 112, 'đổi màu', 'colour change', ORANGE, 17) + lab(300, 112, 'sinh khí', 'gas forms', ORANGE, 17) +
-    lab(100, 252, 'kết tủa', 'precipitate', ORANGE, 17) + lab(300, 252, 'nhiệt, ánh sáng', 'heat, light', ORANGE, 17) +
+    lab(100, 112, 'đổi màu', 'colour change', ORANGE, 18) + lab(300, 112, 'sinh khí', 'gas forms', ORANGE, 18) +
+    lab(100, 252, 'kết tủa', 'precipitate', ORANGE, 18) + lab(300, 252, 'nhiệt, ánh sáng', 'heat, light', ORANGE, 18) +
     '<line x1="200" y1="10" x2="200" y2="268" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>', 280);
 
   var picHeat = pic(
@@ -194,8 +194,8 @@
   var mapPic = (function () {
     var s = '<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="600" rx="16" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4"><path d="M102,158 L130,180 M298,158 L270,180 M130,236 L102,258 M270,236 L298,258 M200,236 L200,430"/></g>';
-    s += box(8, 8, 188, 150, TEAL) + icon('ice-melt', 22, 18, 0.4) + lab(102, 124, 'Vật lí: chất giữ nguyên', 'Physical: same substance', TEAL, 16);
-    s += box(204, 8, 188, 150, ORANGE) + icon('burn-paper', 218, 18, 0.4) + lab(298, 124, 'Hoá học: có chất mới', 'Chemical: new substance', ORANGE, 16);
+    s += box(8, 8, 188, 150, TEAL) + icon('ice-melt', 22, 18, 0.4) + lab(102, 124, 'Vật lí: chất giữ nguyên', 'Physical: same substance', TEAL, 18);
+    s += box(204, 8, 188, 150, ORANGE) + icon('burn-paper', 218, 18, 0.4) + lab(298, 124, 'Hoá học: có chất mới', 'Chemical: new substance', ORANGE, 18);
     s += '<rect x="50" y="180" width="300" height="56" rx="18" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="4"/>' +
       T(200, 205, 'PHẢN ỨNG HOÁ HỌC', 'CHEMICAL REACTION', { size: 21, weight: 800, fill: '#134e4a' });
     /* middle-left: 2 H2 + O2 -> 2 H2O with small balls, no letters: 4 H and 2 O on each side */
@@ -205,15 +205,15 @@
       var a = D.polar(x, 336, 13, 217.75), b = D.polar(x, 336, 13, 322.25);
       bl += ball(a.x, a.y, 'H', false, 7) + ball(b.x, b.y, 'H', false, 7) + ball(x, 336, 'O', false, 9);
     });
-    s += box(8, 258, 188, 160, PURPLE) + lab(102, 284, 'Nguyên tử giữ nguyên', 'Atoms stay the same', PURPLE, 16) + bl +
-      T(50, 394, '4 H · 2 O', '4 H · 2 O', { size: 16, weight: 800, fill: PURPLE }) + T(144, 394, '4 H · 2 O', '4 H · 2 O', { size: 16, weight: 800, fill: PURPLE });
-    s += box(204, 258, 188, 160, ORANGE) + lab(298, 284, 'Dấu hiệu', 'Signs', ORANGE, 16) +
+    s += box(8, 258, 188, 160, PURPLE) + lab(102, 284, 'Nguyên tử giữ nguyên', 'Atoms stay the same', PURPLE, 18) + bl +
+      T(50, 394, '4 H · 2 O', '4 H · 2 O', { size: 18, weight: 800, fill: PURPLE }) + T(144, 394, '4 H · 2 O', '4 H · 2 O', { size: 18, weight: 800, fill: PURPLE });
+    s += box(204, 258, 188, 160, ORANGE) + lab(298, 284, 'Dấu hiệu', 'Signs', ORANGE, 18) +
       icon('vinegar-soda', 206, 310, 0.26) + '<g transform="translate(300 310) scale(0.3)">' + cloudyGlass(100) + '</g>' +
-      lab(298, 392, 'màu · khí · kết tủa', 'colour · gas · solid', ORANGE, 16);
+      lab(298, 392, 'màu · khí · kết tủa', 'colour · gas · solid', ORANGE, 18);
     s += box(8, 430, 384, 160, RED) +
       '<g transform="translate(45 428) scale(0.55)">' + candle(100, 170) + heatOut(100, 96) + '</g>' +
       '<g transform="translate(250 420) scale(0.5)">' + kiln(100, 160) + heatIn(100, 160) + '</g>' +
-      lab(100, 556, 'Toả nhiệt', 'Exothermic', RED, 17) + lab(300, 556, 'Thu nhiệt', 'Endothermic', BLUE, 17);
+      lab(100, 556, 'Toả nhiệt', 'Exothermic', RED, 18) + lab(300, 556, 'Thu nhiệt', 'Endothermic', BLUE, 18);
     return s + '</svg>';
   })();
 
@@ -228,7 +228,7 @@
 
   KL.registerLesson({
     id: 'c8-reactions',
-    version: 2,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Đường khuấy vào nước thì biến mất, đường đun trên chảo thì hoá nâu. Lần nào đường thật sự biến thành chất khác?', en: 'Sugar stirred into water vanishes; sugar heated in a pan turns brown. Which time does it really become something else?' },
 
@@ -481,6 +481,7 @@
         figure: { svg: picMethane, alt: { vi: 'Mô hình quả cầu: một phân tử CH₄ và hai phân tử O₂ biến thành một phân tử CO₂ và hai phân tử H₂O.', en: 'Ball model: one CH₄ molecule and two O₂ molecules become one CO₂ molecule and two H₂O molecules.' } },
         questions: [
           { id: 'a-methane', type: 'mcq', kind: 'connect',
+            figure: { svg: picMethane, alt: { vi: 'Mô hình quả cầu nối cấu tạo phân tử (Hoá 7) với phản ứng cháy methane: CH₄ + 2O₂ → CO₂ + 2H₂O, hai vế đều có 1 C, 4 H, 4 O.', en: 'Ball model linking Grade 7 molecules to methane burning: CH₄ + 2O₂ → CO₂ + 2H₂O, both sides have 1 C, 4 H, 4 O.' } },
             prompt: { vi: 'Hình trên là khí methane (có trong biogas) đang cháy: CH₄ + 2O₂ → CO₂ + 2H₂O. Vế trái có 1 C, 4 H, 4 O. Vế phải có những gì?', en: 'The picture shows methane (found in biogas) burning: CH₄ + 2O₂ → CO₂ + 2H₂O. The left side has 1 C, 4 H, 4 O. What is on the right?' },
             options: [
               { text: { vi: 'Vẫn 1 C, 4 H, 4 O như vế trái', en: 'Still 1 C, 4 H, 4 O, like the left' }, correct: true, feedback: { vi: 'CO₂ có 1 C và 2 O; 2H₂O có 4 H và 2 O. Tổng là 1 C, 4 H, 4 O.', en: 'CO₂ has 1 C and 2 O; 2H₂O has 4 H and 2 O. Total: 1 C, 4 H, 4 O.' } },

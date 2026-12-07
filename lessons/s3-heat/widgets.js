@@ -205,7 +205,7 @@
 
     function drawThermo() {
       var T = model.thermo, t = st.sc.t;
-      redraw(thSvg, model.draw.thermo(t, { x: 200, top: 40, bottom: 300, mark: 5, labelSize: 28 }) +
+      redraw(thSvg, model.draw.thermo(t, { x: 200, top: 40, bottom: 300, mark: 5, labelSize: 30 }) +
         model.draw.cup(470, 170, 150, 310, 190));
       drawScenarios();
       out(thOut, [{ vi: 'Đang đo: ' + st.sc.vi, en: 'Measuring: ' + st.sc.en }]);
@@ -260,10 +260,10 @@
         (st.dipped ? model.draw.spoon(250, 250, 170, 60, 'metal') + model.draw.spoon(390, 250, 470, 60, 'plastic') +
           (SP.feelsHot('metal', m) ? model.draw.heatUp(138, 52, 3) : '') +
           (SP.feelsHot('plastic', m) ? model.draw.heatUp(458, 52, 1) : '')
-          : '<text x="320" y="70" font-size="28" font-weight="800" fill="#64748b" text-anchor="middle">90 °C</text>') +
+          : '<text x="320" y="70" font-size="30" font-weight="800" fill="#64748b" text-anchor="middle">90 °C</text>') +
         model.draw.cup(320, 260, 130, 300, 170) +
-        '<text x="150" y="332" font-size="28" font-weight="800" fill="#1e293b" text-anchor="middle">' + metal + ' °C</text>' +
-        '<text x="490" y="332" font-size="28" font-weight="800" fill="#1e293b" text-anchor="middle">' + plastic + ' °C</text>');
+        '<text x="150" y="332" font-size="30" font-weight="800" fill="#1e293b" text-anchor="middle">' + metal + ' °C</text>' +
+        '<text x="490" y="332" font-size="30" font-weight="800" fill="#1e293b" text-anchor="middle">' + plastic + ' °C</text>');
       bDip.disabled = st.dipped;
       bMin.disabled = !st.dipped || m >= SP.MAX_MIN;
       out(spOut, [
@@ -322,8 +322,8 @@
       redraw(prSvg,
         model.draw.cup(180, 200, 120, 290, 160) + model.draw.cup(460, 200, 120, 290, 160) +
         (p.hot > p.cold ? '<g class="heat-arrow">' + KL.svg.arrow(262, 92, 378, 92, '#dc2626') + '</g>' : '') +
-        '<text x="180" y="60" font-size="28" font-weight="800" fill="#dc2626" text-anchor="middle">' + p.hot + ' °C</text>' +
-        '<text x="460" y="60" font-size="28" font-weight="800" fill="#0369a1" text-anchor="middle">' + p.cold + ' °C</text>');
+        '<text x="180" y="60" font-size="30" font-weight="800" fill="#dc2626" text-anchor="middle">' + p.hot + ' °C</text>' +
+        '<text x="460" y="60" font-size="30" font-weight="800" fill="#0369a1" text-anchor="middle">' + p.cold + ' °C</text>');
       bStep.disabled = p.hot === p.cold;
       out(prOut, [{ vi: 'Cốc nóng: ' + p.hot + ' °C · Cốc lạnh: ' + p.cold + ' °C', en: 'Hot cup: ' + p.hot + ' °C · Cold cup: ' + p.cold + ' °C' }]);
       if (!st.presses) msg(prMsg, { vi: 'Một cốc 90 °C, một cốc 10 °C. Con bấm nút xem số đổi thế nào.', en: 'One cup is 90 °C, the other 10 °C. Press the button and see.' });

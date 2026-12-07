@@ -16,7 +16,7 @@
     return T(x, y, s, s, { size: size || 20, weight: 800, fill: fill || INK, anchor: anchor || 'middle' });
   }
   function L(x, y, vi, en, size, fill, anchor) {
-    return T(x, y, vi, en, { size: size || 16, weight: 700, fill: fill || MUTED, anchor: anchor || 'middle' });
+    return T(x, y, vi, en, { size: size || 18, weight: 700, fill: fill || MUTED, anchor: anchor || 'middle' });
   }
   function box(x, y, w, h, fill, stroke, cls) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill +
@@ -33,10 +33,10 @@
         '" data-u="' + it.u + '" data-band="' + it.band + '"/>';
       if (it.band) {
         s += '<rect x="' + it.x + '" y="' + it.y + '" width="' + it.band + '" height="' + it.h + '" rx="8" fill="#99f6e4" stroke="' + TEAL + '" stroke-width="2.5" class="band" data-band="' + it.band + '"/>';
-        s += F(it.x + it.band / 2, it.y + it.h / 2 + 6, it.bandLabel, 17, TEAL);
-        s += F(it.x + it.band + (it.w - it.band) / 2, it.y + it.h / 2 + 6, it.leftLabel, 17, INK);
+        s += F(it.x + it.band / 2, it.y + it.h / 2 + 6, it.bandLabel, 18, TEAL);
+        s += F(it.x + it.band + (it.w - it.band) / 2, it.y + it.h / 2 + 6, it.leftLabel, 18, INK);
       } else {
-        s += F(it.x + it.w / 2, it.y + it.h / 2 + 6, it.label, 17, INK);
+        s += F(it.x + it.w / 2, it.y + it.h / 2 + 6, it.label, 18, INK);
       }
     });
     return { svg: s, lay: lay };
@@ -74,12 +74,12 @@
   /* ---------- 1. hook ---------- */
   var figHook = card(
     F(200, 34, '2x' + M.SUP[2] + ' + x = 0', 26, INK) +
-    L(200, 62, 'Đoán được mấy số x?', 'How many values of x?', 17, MUTED) +
+    L(200, 62, 'Đoán được mấy số x?', 'How many values of x?', 18, MUTED) +
     rowC(t12, { u: 34, h: 42, gap: 10 }, 108, 94).svg +
     arrow(166, 115, 214, 115, MUTED, 4) +
     rowC(t12, { u: 26, h: 42, gap: 10, band: 44, factor: po2.factor }, 300, 94).svg +
     F(200, 172, mx2.text, 24, GREEN) +
-    L(200, 200, 'một tích bằng 0 thì có thừa số bằng 0', 'a zero product has a zero factor', 16, MUTED),
+    L(200, 200, 'một tích bằng 0 thì có thừa số bằng 0', 'a zero product has a zero factor', 18, MUTED),
     226);
 
   /* ---------- 3. why: cụm 1, tích hay tổng ---------- */
@@ -97,14 +97,14 @@
     F(234, 84, '+', 24, RED) +
     rowC([TT(1, {})], { u: 40, h: 44, gap: 0 }, 286, 52).svg +
     F(200, 136, M.polyText(tSum) + ' = x' + DOT + 'x + 1', 20, INK) +
-    L(200, 166, 'dấu cộng đứng ngoài tích', 'the plus sits outside the product', 16, RED),
+    L(200, 166, 'dấu cộng đứng ngoài tích', 'the plus sits outside the product', 18, RED),
     196);
   var picBothWays = card(
     F(104, 96, fm9.text.split(' = ')[0], 22, INK) +
     F(300, 96, fm9.text.split(' = ')[1], 20, GREEN) +
-    arrow(146, 62, 252, 62, GREEN, 4) + L(200, 50, 'phân tích', 'factorise', 16, GREEN) +
-    arrow(252, 140, 146, 140, ORANGE, 4) + L(200, 166, 'khai triển', 'expand', 16, ORANGE),
-    190);
+    arrow(146, 62, 252, 62, GREEN, 4) + L(200, 34, 'phân tích', 'factorise', 18, GREEN) +
+    arrow(252, 140, 146, 140, ORANGE, 4) + L(200, 168, 'khai triển', 'expand', 18, ORANGE),
+    198);
   /* ---------- cụm 2, đặt nhân tử chung ---------- */
   var pic6y = card(
     F(200, 28, po6.text.split(' = ')[0], 22, INK) +
@@ -120,30 +120,30 @@
     '<rect x="250" y="68" width="88" height="44" rx="8" fill="none" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="8 6"/>' +
     F(294, 96, '+ 2y', 20, RED) +
     '<path d="M262,76 L326,104 M326,76 L262,104" stroke="' + RED + '" stroke-width="3.5" stroke-linecap="round"/>' +
-    L(200, 140, 'ô 2y bị mất thật', 'the 2y tile is really gone', 16, RED) +
-    F(200, 178, po6.back, 20, GREEN),
-    194);
+    L(200, 140, 'ô 2y bị mất thật', 'the 2y tile is really gone', 18, RED) +
+    F(200, 186, po6.back, 20, GREEN),
+    200);
   var picXcube = card(
     F(200, 28, poX.text.split(' = ')[0], 22, INK) +
     rowC(tX, { u: 34, h: 44, gap: 10, band: bandOf(poX.factor, 18) }, 200, 46).svg +
     F(200, 116, poX.text.split(' = ')[1], 24, GREEN) +
-    L(200, 146, 'x² + 1 không rút tiếp được', 'x² + 1 factors no further', 16, MUTED) +
-    F(200, 180, poX.back, 19, TEAL),
-    196);
+    L(200, 146, 'x² + 1 không rút tiếp được', 'x² + 1 factors no further', 18, MUTED) +
+    F(200, 186, poX.back, 19, TEAL),
+    202);
   var picBracket = card(
     F(200, 28, poP.text.split(' = ')[0], 20, INK) +
-    rowC(tP, { u: 20, h: 44, gap: 10, band: bandOf(poP.factor, 16) }, 200, 44).svg +
+    rowC(tP, { u: 32, h: 44, gap: 10, band: 56 }, 200, 44).svg +
     F(200, 116, poP.text.split(' = ')[1], 22, GREEN) +
-    L(200, 146, 'nhân tử chung là cả ngoặc', 'the shared factor is a bracket', 16, MUTED) +
-    F(200, 180, poP.back, 18, TEAL),
-    196);
+    L(200, 146, 'nhân tử chung là cả ngoặc', 'the shared factor is a bracket', 18, MUTED) +
+    F(200, 186, poP.back, 18, TEAL),
+    202);
   var picQ = card(
     F(200, 28, poQ.text.split(' = ')[0], 19, INK) +
-    rowC(tQ, { u: 22, h: 44, gap: 10, band: bandOf(poQ.factor, 16) }, 200, 44).svg +
+    rowC(tQ, { u: 50, h: 44, gap: 10, band: 56 }, 200, 44).svg +
     F(200, 116, poQ.text.split(' = ')[1], 21, GREEN) +
-    L(200, 146, 'ngoặc sau vẫn còn số 1', 'the second bracket keeps its 1', 16, MUTED) +
-    F(200, 180, poQ.back, 16, TEAL),
-    196);
+    L(200, 146, 'ngoặc sau vẫn còn số 1', 'the second bracket keeps its 1', 18, MUTED) +
+    F(200, 186, poQ.back, 18, TEAL),
+    202);
   var picA = card(
     F(200, 28, poA.text.split(' = ')[0], 22, INK) +
     rowC(tA, { u: 20, h: 40, gap: 10 }, 200, 42).svg +
@@ -153,18 +153,18 @@
     204);
   /* ---------- cụm 3, nhóm hạng tử ---------- */
   function groupPic(g, h) {
-    var lay = M.tileLayout(g.terms, { x0: 0, y0: 0, u: 26, h: 40, gap: 10, maxW: 360 });
-    var r = rowC(g.terms, { u: 26, h: 40, gap: 10, maxW: 360 }, 200, 40);
+    var H = (h || 206) + 16;
+    var r = rowC(g.terms, { u: 40, h: 40, gap: 10, maxW: 360 }, 200, 40);
     var s = F(200, 26, String(g.text).split(' = ')[0], 19, MUTED) + r.svg, items = r.lay.items, eq = String(g.text).split(' = ');
     [[0, 1], [2, 3]].forEach(function (pr, gi) {
       var a = items[pr[0]], b = items[pr[1]], col = gi ? ORANGE : PURPLE;
       s += '<path d="M' + a.x + ' ' + (a.y + a.h + 3) + ' v9 h' + (b.x + b.w - a.x) + ' v-9" fill="none" stroke="' + col + '" stroke-width="3" class="brace"/>';
-      s += F((a.x + b.x + b.w) / 2, a.y + a.h + 36, M.factorText(g.groups[gi].factor), 17, col);
+      s += F((a.x + b.x + b.w) / 2, a.y + a.h + 36, M.factorText(g.groups[gi].factor), 18, col);
     });
-    s += F(200, (h || 208) - 62, String(g.raw).split(' = ')[1], 19, INK);
-    s += F(200, (h || 208) - 32, String(g.step).split(' = ')[1], 19, g.flipped ? ORANGE : INK);
-    s += F(200, (h || 208) - 12, eq[1], 22, GREEN);
-    return card(s, h || 208);
+    s += F(200, H - 76, String(g.raw).split(' = ')[1], 19, INK);
+    s += F(200, H - 46, String(g.step).split(' = ')[1], 19, g.flipped ? ORANGE : INK);
+    s += F(200, H - 14, eq[1], 22, GREEN);
+    return card(s, H);
   }
   var picGroupA = groupPic(gwA, 206);
   var picGroupB = groupPic(gwB, 206);
@@ -172,7 +172,7 @@
   /** thẻ hình cho HAI cách nhóm của cùng một đa thức: một hàng ô + hai dòng tích. */
   function twoWays(g0, g1, h) {
     var s = F(200, 26, String(g0.text).split(' = ')[0], 20, INK) +
-      rowC(g0.terms, { u: 24, h: 36, gap: 8, maxW: 356 }, 200, 40).svg;
+      rowC(g0.terms, { u: 40, h: 36, gap: 8, maxW: 356 }, 200, 40).svg;
     [g0, g1].forEach(function (g, i) {
       var y = (h || 224) - 96 + i * 60, col = i ? ORANGE : PURPLE;
       s += F(200, y, String(g.raw).split(' = ')[1], 18, col);
@@ -192,8 +192,8 @@
         '" stroke-width="2.5" class="piece" data-side="' + p.w + '" data-area="' + p.area + '"/>';
       s += F(x0 + (p.x + p.w / 2) * u, y0 + (p.y + p.h / 2) * u + 6, String(p.area), 18, p.hole ? RED : INK);
     });
-    s += F(63, 26, String(cut.a), 16, BLUE);
-    s += F(x0 + (cut.a - cut.b / 2) * u + 2, 26, String(cut.b), 16, RED);
+    s += F(63, 26, String(cut.a), 18, BLUE);
+    s += F(x0 + (cut.a - cut.b / 2) * u + 2, 26, String(cut.b), 18, RED);
     s += arrow(190, 92, 218, 92, MUTED, 4);
     var x1 = 226;
     cut.after.forEach(function (p) {
@@ -202,35 +202,35 @@
         '" stroke-width="2.5" class="piece" data-side="' + p.w + '" data-area="' + p.area + '"/>';
       s += F(x1 + (p.x + p.w / 2) * u - cut.b * u, y0 + p.h * u / 2 + 6, String(p.area), 18, INK);
     });
-    s += F(x1 + cut.rect.w * u / 2 - cut.b * u, y0 - 8, cut.rect.w + ' = ' + cut.a + ' + ' + cut.b, 15, INK);
+    s += F(x1 + cut.rect.w * u / 2 - cut.b * u, y0 - 8, cut.rect.w + ' = ' + cut.a + ' + ' + cut.b, 18, INK);
     s += F(200, 176, fm4.text, 22, GREEN);
-    s += L(200, 200, cut.area + ' ô = ' + cut.rect.w + DOT + cut.rect.h, cut.area + ' cells = ' + cut.rect.w + DOT + cut.rect.h, 15, MUTED);
-    return card(s, 224);
+    s += L(200, 200, cut.area + ' ô = ' + cut.rect.w + DOT + cut.rect.h, cut.area + ' cells = ' + cut.rect.w + DOT + cut.rect.h, 18, MUTED);
+    return card(s, 230);
   })();
   var picCube = card(
     F(200, 30, fm8.text.split(' = ')[0], 22, INK) +
-    L(200, 58, '8 = 2³ nên b = 2', '8 = 2³, so b = 2', 16, MUTED) +
-    F(200, 92, M.FORMS['a3-b3'].vi, 17, PURPLE) +
-    F(200, 124, fm8.text.split(' = ')[1], 21, GREEN) +
-    F(200, 158, 'x = 3: ' + M.value([TT(1, { x: 3 }), TT(-8, {})], { x: 3 }) + ' = ' +
+    L(200, 58, '8 = 2³ nên b = 2', '8 = 2³, so b = 2', 18, MUTED) +
+    F(200, 102, M.FORMS['a3-b3'].vi, 18, PURPLE) +
+    F(200, 134, fm8.text.split(' = ')[1], 21, GREEN) +
+    F(200, 166, 'x = 3: ' + M.value([TT(1, { x: 3 }), TT(-8, {})], { x: 3 }) + ' = ' +
       M.value(fm8.product[0], { x: 3 }) + DOT + M.value(fm8.product[1], { x: 3 }), 18, INK) +
-    L(200, 186, 'thử số để chắc', 'a number check', 15, MUTED),
-    210);
+    L(200, 198, 'thử số để chắc', 'a number check', 18, MUTED),
+    222);
   var picFour = card(
     F(200, 28, fmFour.text.split(' = ')[0], 20, INK) +
     F(200, 62, '(' + M.polyText(fmFour.A) + ')' + M.SUP[2] + ' ' + MI + ' 3' + M.SUP[2], 20, ORANGE) +
-    L(200, 92, 'ba hạng tử đầu là bình phương của x − y', 'the first three terms are (x − y)²', 15, MUTED) +
-    F(200, 128, M.FORMS['a2-b2'].vi, 17, PURPLE) +
-    F(200, 162, fmFour.text.split(' = ')[1], 19, GREEN) +
-    F(200, 192, 'x = 5, y = 1: ' + M.value(fmFour.poly, { x: 5, y: 1 }) + ' = ' +
-      M.value(fmFour.product[0], { x: 5, y: 1 }) + DOT + M.value(fmFour.product[1], { x: 5, y: 1 }), 17, INK),
-    206);
+    L(200, 90, 'ba hạng tử đầu là bình phương của x − y', 'the first three terms are (x − y)²', 18, MUTED) +
+    F(200, 134, M.FORMS['a2-b2'].vi, 18, PURPLE) +
+    F(200, 168, fmFour.text.split(' = ')[1], 19, GREEN) +
+    F(200, 200, 'x = 5, y = 1: ' + M.value(fmFour.poly, { x: 5, y: 1 }) + ' = ' +
+      M.value(fmFour.product[0], { x: 5, y: 1 }) + DOT + M.value(fmFour.product[1], { x: 5, y: 1 }), 18, INK),
+    214);
   /** ba mẫu hằng đẳng thức mà câu check bên dưới gọi tên, kèm hai phép thế do model tính. */
   var picForms = card(
-    L(200, 24, 'Ba mẫu cần gọi tên', 'the three patterns to name', 15, MUTED) +
-    F(200, 66, M.FORMS['a-b2'].vi, 17, PURPLE) +
-    F(200, 94, M.FORMS['a+b2'].vi, 17, PURPLE) +
-    F(200, 122, M.FORMS['a3+b3'].vi, 17, PURPLE) +
+    L(200, 24, 'Ba mẫu cần gọi tên', 'the three patterns to name', 18, MUTED) +
+    F(200, 66, M.FORMS['a-b2'].vi, 18, PURPLE) +
+    F(200, 94, M.FORMS['a+b2'].vi, 18, PURPLE) +
+    F(200, 122, M.FORMS['a3+b3'].vi, 18, PURPLE) +
     arrow(200, 132, 200, 146, MUTED, 4) +
     F(200, 174, fb2.text, 20, INK) +
     F(200, 206, fb3.text, 19, GREEN),
@@ -249,10 +249,10 @@
     box(34, 68, 140, 46, '#f1f5f9', BLUE) + F(104, 96, 'x = 0', 20, INK) +
     box(226, 68, 148, 46, '#f1f5f9', BLUE) + F(300, 96, '2x + 1 = 0', 19, INK) +
     F(300, 138, 'x = ' + MI + '1/2', 20, GREEN) +
-    L(104, 138, 'thừa số thứ nhất', 'the first factor', 15, MUTED) +
-    L(200, 168, 'thử ' + MI + '1/2: 2' + DOT + '1/4 ' + MI + ' 1/2 = 0', 'check ' + MI + '1/2: 2' + DOT + '1/4 ' + MI + ' 1/2 = 0', 16, GREEN) +
-    L(200, 204, 'tại x = 1, hai thừa số đều khác 0', 'at x = 1 neither factor is zero', 15, MUTED),
-    224);
+    L(104, 138, 'thừa số thứ nhất', 'the first factor', 18, MUTED) +
+    L(200, 180, 'thử ' + MI + '1/2: 2' + DOT + '1/4 ' + MI + ' 1/2 = 0', 'check ' + MI + '1/2: 2' + DOT + '1/4 ' + MI + ' 1/2 = 0', 18, GREEN) +
+    L(200, 220, 'tại x = 1, hai thừa số đều khác 0', 'at x = 1 neither factor is zero', 18, MUTED),
+    246);
   /* ---------- cụm 6, phối hợp: rút chung rồi mới tìm mẫu ---------- */
   var picX3x = card(
     F(200, 26, mx3x.text.split(' = ')[0], 21, INK) +
@@ -267,28 +267,28 @@
     '<rect width="460" height="604" rx="18" fill="#f8fafc"/>' +
     box(108, 26, 244, 60, '#e0e7ff', PURPLE) +
     L(230, 52, 'Viết tổng thành tích', 'a sum becomes a product', 18, INK) +
-    '<path d="M230,86 L230,104 M230,104 L85,104 L85,128 M230,104 L230,128 M230,104 L375,104 L375,128" fill="none" stroke="' + PURPLE + '" stroke-width="3"/>' +
-    box(20, 128, 132, 96, '#f1f5f9', TEAL) +
-    L(86, 152, '1. Nhân tử chung', 'common factor', 15, TEAL) +
-    F(86, 204, eqOf(po6).right, 16, INK) +
-    box(164, 128, 132, 96, '#f1f5f9', PURPLE) +
-    L(230, 152, '2. Nhóm hạng tử', 'grouping', 15, PURPLE) +
-    F(230, 204, eqOf(gwA).right, 16, INK) +
-    box(308, 128, 132, 96, '#f1f5f9', ORANGE) +
-    L(374, 152, '3. Hằng đẳng thức', 'identity', 15, ORANGE) +
-    F(374, 204, eqOf(fm4).right, 16, INK) +
-    '<path d="M86,224 L86,250 L230,250 L374,250 L374,224 M230,250 L230,268" fill="none" stroke="' + MUTED + '" stroke-width="3"/>' +
-    box(106, 268, 248, 92, '#f1f5f9', BLUE) +
-    L(230, 292, '4. Phối hợp cả ba', 'use all three', 16, BLUE) +
-    F(230, 322, mx3.text.split(' = ')[0], 17, INK) +
-    F(230, 348, eqOf(mx3).right, 17, GREEN) +
-    '<path d="M230,360 L230,386" stroke="' + MUTED + '" stroke-width="3"/>' +
-    box(56, 386, 348, 116, '#fef2f2', RED) +
-    L(230, 412, 'Tích bằng 0 thì có thừa số bằng 0', 'a zero product has a zero factor', 16, RED) +
-    F(230, 448, eqOf(mx2).right + ' = 0', 19, INK) +
-    F(230, 480, 'x = 0 hoặc x = ' + MI + '1/2', 18, GREEN) +
-    L(230, 540, 'Nhân ngược lại để kiểm tra', 'multiply back to check', 16, MUTED) +
-    F(230, 572, po6.back, 17, TEAL) +
+    '<path d="M230,86 L230,104 M230,104 L80,104 L80,128 M230,104 L230,128 M230,104 L380,104 L380,128" fill="none" stroke="' + PURPLE + '" stroke-width="3"/>' +
+    box(6, 128, 148, 96, '#f1f5f9', TEAL) +
+    L(80, 152, 'Nhân tử chung', 'common factor', 18, TEAL) +
+    F(80, 204, eqOf(po6).right, 18, INK) +
+    box(156, 128, 148, 96, '#f1f5f9', PURPLE) +
+    L(230, 152, 'Nhóm hạng tử', 'grouping', 18, PURPLE) +
+    F(230, 204, eqOf(gwA).right, 18, INK) +
+    box(306, 128, 148, 96, '#f1f5f9', ORANGE) +
+    L(380, 152, 'Hằng đẳng thức', 'identity', 18, ORANGE) +
+    F(380, 204, eqOf(fm4).right, 18, INK) +
+    '<path d="M80,224 L80,250 L230,250 L380,250 L380,224 M230,250 L230,268" fill="none" stroke="' + MUTED + '" stroke-width="3"/>' +
+    box(106, 268, 248, 104, '#f1f5f9', BLUE) +
+    L(230, 290, 'Phối hợp cả ba', 'use all three', 18, BLUE) +
+    F(230, 334, mx3.text.split(' = ')[0], 18, INK) +
+    F(230, 362, eqOf(mx3).right, 18, GREEN) +
+    '<path d="M230,372 L230,392" stroke="' + MUTED + '" stroke-width="3"/>' +
+    box(56, 392, 348, 116, '#fef2f2', RED) +
+    L(230, 418, 'Tích bằng 0 thì có thừa số bằng 0', 'a zero product has a zero factor', 18, RED) +
+    F(230, 462, eqOf(mx2).right + ' = 0', 19, INK) +
+    F(230, 494, 'x = 0 hoặc x = ' + MI + '1/2', 18, GREEN) +
+    L(230, 546, 'Nhân ngược lại để kiểm tra', 'multiply back to check', 18, MUTED) +
+    F(230, 588, po6.back, 18, TEAL) +
     '</svg>';
 
   var kpTich = card(F(200, 40, fm9.text.split(' = ')[0], 22, INK) + F(200, 74, ARR, 20, MUTED) +
@@ -299,7 +299,7 @@
     F(200, 70, String(gwF.step).split(' = ')[1], 20, ORANGE) +
     F(200, 104, eqOf(gwF).right, 22, GREEN), 126);
   var kpForm = card(F(200, 34, fm8.text.split(' = ')[0], 22, INK) +
-    F(200, 66, M.FORMS['a3-b3'].vi, 16, PURPLE) +
+    F(200, 66, M.FORMS['a3-b3'].vi, 18, PURPLE) +
     F(200, 100, fm8.text.split(' = ')[1], 19, GREEN), 126);
   var kpZero = card(F(200, 34, eqOf(mx2).right + ' = 0', 21, INK) +
     F(200, 68, 'x = 0', 19, GREEN) + F(200, 100, 'x = ' + MI + '1/2', 19, GREEN), 120);
@@ -311,19 +311,19 @@
       '" rx="4" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5" class="piece" data-side="' + fr.a + '"/>' +
       '<rect x="' + (x0 + fr.band * u) + '" y="' + (y0 + fr.band * u) + '" width="' + fr.b * u + '" height="' + fr.b * u +
       '" rx="4" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5" class="piece" data-side="' + fr.b + '"/>';
-    s += F(x0 + fr.a * u / 2, y0 - 8, fr.a + ' m', 16, GREEN);
-    s += F(x0 + fr.a * u / 2, y0 + (fr.band + fr.b / 2) * u + 6, fr.b + ' m', 16, BLUE);
-    s += F(x0 + (fr.band / 2) * u, y0 + fr.band * u / 2 + 5, String(fr.band), 14, INK);
+    s += F(x0 + fr.a * u / 2, y0 - 8, fr.a + ' m', 18, GREEN);
+    s += F(x0 + fr.a * u / 2, y0 + (fr.band + fr.b / 2) * u + 6, fr.b + ' m', 18, BLUE);
+    s += F(x0 + (fr.band / 2) * u, y0 + fr.band * u / 2 + 5, String(fr.band), 18, INK);
     s += F(300, 60, '15' + M.SUP[2] + ' ' + MI + ' 9' + M.SUP[2], 21, INK);
     s += F(300, 96, '= (15 + 9)(15 ' + MI + ' 9)', 19, PURPLE);
     s += F(300, 130, '= 24' + DOT + '6 = 144 m' + M.SUP[2], 19, GREEN);
-    s += L(300, 164, 'diện tích phần sân', 'area of the yard', 16, MUTED);
+    s += L(300, 164, 'diện tích phần sân', 'area of the yard', 18, MUTED);
     return card(s, 200);
   })();
 
   KL.registerLesson({
     id: 'm8-factoring',
-    version: 2,
+    version: 4,
     minutes: 34,
     owner: 'Qoder-dot11',
     title: { vi: 'Phân tích đa thức thành nhân tử', en: 'Factoring a polynomial into factors' },
@@ -959,6 +959,10 @@
           { id: 'a-connect', type: 'mcq', kind: 'connect', skills: ['reason'],
             prompt: { vi: 'Bài lập phương dạy a³ ' + MI + ' b³ = (a ' + MI + ' b)(a² + ab + b²). Điều đó nói gì về x³ ' + MI + ' 27?',
               en: 'The cubes lesson taught a³ ' + MI + ' b³ = (a ' + MI + ' b)(a² + ab + b²). What does that say about x³ ' + MI + ' 27?' },
+            figure: {
+              svg: "<svg viewBox=\"0 0 400 450\" role=\"img\" aria-label=\"Sơ đồ nối hiệu hai lập phương với phân tích x³ − 27\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"218\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Hiệu hai lập</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"76\" font-size=\"22\">phương</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"99\" font-size=\"18\">Earlier: Difference of cubes</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"131\" font-size=\"22\">a³ − b³ = (a − b)(a² + ab +</text><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"159\" font-size=\"22\">b²)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"191\" font-size=\"22\">Mẫu tổng quát</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"214\" font-size=\"18\">General pattern</text></g><path d=\"M200,238 L200,266 M193,257 L200,266 L207,257\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"272\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"306\" font-size=\"22\">Phân tích thành nhân tử</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"329\" font-size=\"18\">Factoring x³ − 27</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"363\" font-size=\"24\">x³ − 27 = x³ − (?)³</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"395\" font-size=\"22\">Tìm a = x và b = ?</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"418\" font-size=\"18\">Match a = x and b = ?</text></g></svg>",
+              alt: { vi: 'Nhận ra 27 là lập phương của số nào để áp dụng ngay mẫu hiệu hai lập phương.', en: 'Recognise 27 as a cube to apply the difference-of-cubes pattern directly.' }
+            },
             options: [
               { text: { vi: 'Lấy b = 3 vì 27 = 3³, được (x ' + MI + ' 3)(x² + 3x + 9)', en: 'Take b = 3 since 27 = 3³, giving (x ' + MI + ' 3)(x² + 3x + 9)' }, correct: true,
                 feedback: { vi: 'Đúng mẫu với a = x, b = 3.', en: 'Exactly the pattern with a = x and b = 3.' } },

@@ -15,7 +15,7 @@
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
   }
-  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 17, weight: 700, fill: color || INK, anchor: anchor }); }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK, anchor: anchor }); }
   function box(x, y, w, h, stroke, fill) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + (fill || '#fff') + '" stroke="' + stroke + '" stroke-width="2.5"/>';
   }
@@ -42,19 +42,19 @@
   }
   function bracket(x, yTop, yBot, vi, en, color) {
     return '<path d="M' + (x + 6) + ',' + yTop + ' L' + x + ',' + yTop + ' L' + x + ',' + yBot + ' L' + (x + 6) + ',' + yBot + '" fill="none" stroke="' + color + '" stroke-width="2.5"/>' +
-      lab(x - 6, (yTop + yBot) / 2 + 2, vi, en, color, 17, 'end');
+      lab(x - 6, (yTop + yBot) / 2 + 2, vi, en, color, 18, 'end');
   }
   var M_PX = 32, GROUND = 214;   // 1 m = 32 px
   function treesPic(answer) {
     var s = '<path d="M12,' + GROUND + ' L388,' + GROUND + '" stroke="#a8a29e" stroke-width="3"/>' +
       tree(90, GROUND, 3 * M_PX, 10, 24) + nail(85, GROUND - M_PX) + bracket(58, GROUND - M_PX, GROUND, '1 m', '1 m', ORANGE) +
       tree(280, GROUND, 6 * M_PX, 22, 50) +
-      D.arrow(124, 150, 204, 150, MUTED, 4) + lab(165, 182, 'vài năm sau', 'years later', MUTED, 17);
+      D.arrow(124, 150, 204, 150, MUTED, 4) + lab(165, 182, 'vài năm sau', 'years later', MUTED, 18);
     if (answer) {
       var y = GROUND - M_PX;   // the nail is still 1 m up, now on the right side of the trunk so the bracket fits
       s += '<rect x="287" y="' + (y - 2) + '" width="20" height="4" fill="#64748b"/><rect x="305" y="' + (y - 7) + '" width="4" height="14" rx="1.5" fill="#334155"/>' +
         '<path d="M314,' + y + ' L320,' + y + ' L320,' + GROUND + ' L314,' + GROUND + '" fill="none" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-        lab(326, y + 4, 'vẫn 1 m', 'still 1 m', GREEN, 17, 'start');
+        lab(326, y + 4, 'vẫn 1 m', 'still 1 m', GREEN, 18, 'start');
     } else s += T(338, 176, '?', '?', { size: 44, weight: 800, fill: PURPLE });
     return pic(s, 246);
   }
@@ -70,7 +70,7 @@
       var cm = d[1];
       s += smallPot(xs[i], SOIL, 30) + D.plant({ x: xs[i], y: SOIL, cm: cm, px: PX, pairs: Math.max(1, Math.round(cm / 4)), leafScale: 0.45 + cm * 0.02 });
       s += T(xs[i] + 4, SOIL - cm * PX - 26, cm + ' cm', cm + ' cm', { size: 18, weight: 800, fill: GREEN });
-      s += lab(xs[i], 240, 'Ngày ' + d[0], 'Day ' + d[0], INK, 17);
+      s += lab(xs[i], 240, 'Ngày ' + d[0], 'Day ' + d[0], INK, 18);
     });
     return pic(s, 268);
   })();
@@ -84,8 +84,8 @@
       cell(120, 100, 32) + cell(154, 100, 32) + D.arrow(178, 100, 198, 100, MUTED, 3.5) +
       cell(220, 84, 30) + cell(252, 84, 30) + cell(220, 116, 30) + cell(252, 116, 30) + D.arrow(276, 100, 296, 100, MUTED, 3.5) +
       cell(324, 76, 44) + cell(370, 76, 44) + cell(324, 124, 44) + cell(370, 124, 44);
-    s += '<path d="M24,160 L274,160" stroke="' + BLUE + '" stroke-width="3"/>' + lab(150, 186, 'tăng số lượng', 'more cells', BLUE, 17) +
-      '<path d="M302,160 L392,160" stroke="' + ORANGE + '" stroke-width="3"/>' + lab(347, 186, 'to ra', 'bigger cells', ORANGE, 17);
+    s += '<path d="M24,160 L274,160" stroke="' + BLUE + '" stroke-width="3"/>' + lab(150, 186, 'tăng số lượng', 'more cells', BLUE, 18) +
+      '<path d="M302,160 L392,160" stroke="' + ORANGE + '" stroke-width="3"/>' + lab(347, 186, 'to ra', 'bigger cells', ORANGE, 18);
     return pic(s, 216);
   })();
 
@@ -103,8 +103,8 @@
     s += D.plant({ x: xs[2], y: SOIL, cm: 18, px: 7, pairs: 4, leafScale: 0.62, flowers: true });
     s += D.plant({ x: xs[3], y: SOIL, cm: 21, px: 7, pairs: 5, leafScale: 0.62, flowers: true, pods: true });
     [[78, 112], [176, 212], [276, 310]].forEach(function (a) { s += D.arrow(a[0], 120, a[1], 120, MUTED, 3.5); });
-    s += lab(xs[0], 220, 'hạt nảy mầm', 'sprouting', INK, 16) + lab(xs[1], 220, 'cây con', 'seedling', INK, 16) +
-      lab(xs[2], 220, 'ra hoa', 'flowers', PURPLE, 16) + lab(xs[3], 220, 'tạo quả', 'pods', GREEN, 16);
+    s += lab(xs[0], 220, 'hạt nảy mầm', 'sprouting', INK, 18) + lab(xs[1], 220, 'cây con', 'seedling', INK, 18) +
+      lab(xs[2], 220, 'ra hoa', 'flowers', PURPLE, 18) + lab(xs[3], 220, 'tạo quả', 'pods', GREEN, 18);
     return pic(s, 248);
   })();
 
@@ -112,7 +112,7 @@
     var s = '<path d="M200,14 L200,226" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>';
     s += smallPot(104, 178, 34) + D.plant({ x: 104, y: 178, cm: 21, px: 7, pairs: 5, leafScale: 0.62, flowers: true });
     s += smallPot(296, 178, 34) + D.plant({ x: 296, y: 178, cm: 7, px: 7, pairs: 2, leafScale: 0.45, kind: 'yellow' });
-    s += lab(104, 224, 'lớn tốt: ra hoa', 'grew well: flowers', GREEN, 17) + lab(296, 224, 'còi cọc: chưa ra hoa', 'stunted: no flowers', ORANGE, 17);
+    s += lab(104, 224, 'lớn tốt: ra hoa', 'grew well: flowers', GREEN, 18) + lab(296, 224, 'còi cọc: chưa ra hoa', 'stunted: no flowers', ORANGE, 18);
     return pic(s, 252);
   })();
 
@@ -135,12 +135,12 @@
     s += D.leaf(X, TOP + 4, -24, 0.38) + D.leaf(X, TOP + 4, 24, 0.38);
     s += meri(X, TOP - 2, 14) + meri(X + 10, 137, 12) + meri(X, 282, 12);
     // arrows: longer at both ends
-    s += D.arrow(126, 98, 126, 52, BLUE, 4) + lab(96, 70, 'dài ra', 'longer', BLUE, 16) +
-      D.arrow(128, 252, 128, 294, BLUE, 4) + lab(94, 280, 'dài ra', 'longer', BLUE, 16, 'middle');
+    s += D.arrow(126, 98, 126, 52, BLUE, 4) + lab(96, 70, 'dài ra', 'longer', BLUE, 18) +
+      D.arrow(128, 252, 128, 294, BLUE, 4) + lab(94, 280, 'dài ra', 'longer', BLUE, 18, 'middle');
     // labels
-    s += line(X + 16, TOP - 2, 238, TOP - 2, MUTED, 2) + lab(244, TOP + 4, 'chồi đỉnh', 'apical bud', ORANGE, 17, 'start');
-    s += line(X + 23, 137, 238, 137, MUTED, 2) + lab(244, 143, 'chồi nách', 'axillary bud', ORANGE, 17, 'start');
-    s += line(X + 14, 282, 238, 282, MUTED, 2) + lab(244, 278, 'đỉnh rễ', 'root tip', ORANGE, 17, 'start');
+    s += line(X + 16, TOP - 2, 238, TOP - 2, MUTED, 2) + lab(244, TOP + 4, 'chồi đỉnh', 'apical bud', ORANGE, 18, 'start');
+    s += line(X + 23, 137, 238, 137, MUTED, 2) + lab(244, 143, 'chồi nách', 'axillary bud', ORANGE, 18, 'start');
+    s += line(X + 14, 282, 238, 282, MUTED, 2) + lab(244, 278, 'đỉnh rễ', 'root tip', ORANGE, 18, 'start');
     return pic(s, 310);
   })();
 
@@ -154,9 +154,9 @@
     for (var a = 0; a < 360; a += 45) { var p = D.up(cx, cy, 60, a), q = D.up(cx, cy, 12, a); s += line(q.x.toFixed(1), q.y.toFixed(1), p.x.toFixed(1), p.y.toFixed(1), '#eab308', 1.5); }
     [0, 180, 270].forEach(function (d) { var p = D.up(cx, cy, 92, d), q = D.up(cx, cy, 116, d); s += D.arrow(p.x, p.y, q.x, q.y, GREEN, 4); });
     var ph = D.up(cx, cy, 82, 55), cb = D.up(cx, cy, 69, 90), xy = D.up(cx, cy, 40, 125);
-    s += line(ph.x.toFixed(1), ph.y.toFixed(1), 236, 62, INK, 2) + lab(242, 68, 'mạch rây', 'phloem', ORANGE, 17, 'start');
-    s += line(cb.x.toFixed(1), cb.y.toFixed(1), 236, 124, INK, 2) + lab(242, 130, 'mô phân sinh bên', 'lateral meristem', GREEN, 17, 'start');
-    s += line(xy.x.toFixed(1), xy.y.toFixed(1), 236, 186, INK, 2) + lab(242, 192, 'mạch gỗ', 'xylem', AMBER, 17, 'start');
+    s += line(ph.x.toFixed(1), ph.y.toFixed(1), 236, 62, INK, 2) + lab(242, 68, 'mạch rây', 'phloem', ORANGE, 18, 'start');
+    s += line(cb.x.toFixed(1), cb.y.toFixed(1), 236, 124, INK, 2) + lab(242, 130, 'mô phân sinh bên', 'lateral meristem', GREEN, 18, 'start');
+    s += line(xy.x.toFixed(1), xy.y.toFixed(1), 236, 186, INK, 2) + lab(242, 192, 'mạch gỗ', 'xylem', AMBER, 18, 'start');
     return pic(s, 250);
   })();
 
@@ -174,7 +174,7 @@
       '<circle cx="' + cx + '" cy="' + cy + '" r="40" fill="#fde68a"/><circle cx="' + cx + '" cy="' + cy + '" r="42" fill="none" stroke="#16a34a" stroke-width="6"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="26" fill="none" stroke="#eab308" stroke-width="2"/>';
     [0, 90, 180, 270].forEach(function (d) { var p = D.up(cx, cy, 60, d), q = D.up(cx, cy, 82, d); s += D.arrow(p.x, p.y, q.x, q.y, GREEN, 4); });
-    s += lab(100, 248, 'đỉnh: dài ra', 'apical: longer', BLUE, 17) + lab(300, 248, 'bên: to ra', 'lateral: wider', GREEN, 17);
+    s += lab(100, 248, 'đỉnh: dài ra', 'apical: longer', BLUE, 18) + lab(300, 248, 'bên: to ra', 'lateral: wider', GREEN, 18);
     return pic(s, 274);
   })();
 
@@ -190,11 +190,11 @@
   var picBamboo = (function () {
     var s = '<path d="M20,214 L380,214" stroke="#a8a29e" stroke-width="3"/>';
     s += bambooStem(80, 214, 26, 4) + bambooStem(190, 214, 46, 4);
-    s += lab(80, 238, 'lúc non', 'young', INK, 17) + lab(190, 238, 'lớn lên', 'older', INK, 17);
+    s += lab(80, 238, 'lúc non', 'young', INK, 18) + lab(190, 238, 'lớn lên', 'older', INK, 18);
     // labels for the taller stem (nodes at y = 168, 122, 76): node, internode, intercalary meristem
-    s += line(206, 168, 236, 186, INK, 2) + lab(242, 192, 'mắt', 'node', INK, 17, 'start');
-    s += '<path d="M208,122 L216,122 L216,76 L208,76" fill="none" stroke="' + BLUE + '" stroke-width="2.5"/>' + lab(224, 104, 'lóng', 'internode', BLUE, 17, 'start');
-    s += line(203, 72, 252, 50, AMBER, 2) + lab(316, 34, 'mô phân sinh lóng', 'intercalary meristem', AMBER, 16);
+    s += line(206, 168, 236, 186, INK, 2) + lab(242, 192, 'mắt', 'node', INK, 18, 'start');
+    s += '<path d="M208,122 L216,122 L216,76 L208,76" fill="none" stroke="' + BLUE + '" stroke-width="2.5"/>' + lab(224, 104, 'lóng', 'internode', BLUE, 18, 'start');
+    s += line(203, 72, 252, 50, AMBER, 2) + lab(316, 34, 'mô phân sinh lóng', 'intercalary meristem', AMBER, 18);
     return pic(s, 262);
   })();
 
@@ -205,10 +205,10 @@
   /** life cycle round (cx, cy): labels sit outside the circle on its axes (above, right, below, left), away from the arrows */
   function cycleArt(animal, cx, cy, r, sc, colors) {
     var L = CY[animal], rr = 44 * sc, out = D.cycle(animal, cx, cy, { r: r, s: sc }), c = colors || [];
-    out += lab(cx, cy - r - rr - 22, L.vi[0], L.en[0], c[0] || INK, 17);
-    out += lab(cx + r + rr + 6, cy + 4, L.vi[1], L.en[1], c[1] || INK, 17, 'start');
-    out += lab(cx, cy + r + rr + 20, L.vi[2], L.en[2], c[2] || INK, 17);
-    out += lab(cx - r - rr - 6, cy + 4, L.vi[3], L.en[3], c[3] || INK, 17, 'end');
+    out += lab(cx, cy - r - rr - 22, L.vi[0], L.en[0], c[0] || INK, 18);
+    out += lab(cx + r + rr + 6, cy + 4, L.vi[1], L.en[1], c[1] || INK, 18, 'start');
+    out += lab(cx, cy + r + rr + 20, L.vi[2], L.en[2], c[2] || INK, 18);
+    out += lab(cx - r - rr - 6, cy + 4, L.vi[3], L.en[3], c[3] || INK, 18, 'end');
     return out;
   }
   var picButterfly = pic(cycleArt('butterfly', 188, 170, 84, 0.78), 340);
@@ -218,7 +218,7 @@
     var s = '<path d="M16,196 L384,196" stroke="#a8a29e" stroke-width="3"/>';
     s += D.person(56, 196, 54, 0.27, '#f9a8d4') + D.person(150, 196, 92, 0.2, '#93c5fd') + D.person(250, 196, 134, 0.16, '#86efac') + D.person(344, 196, 158, 0.14, '#fcd34d');
     s += D.arrow(80, 150, 112, 150, MUTED, 3) + D.arrow(178, 150, 214, 150, MUTED, 3) + D.arrow(278, 150, 316, 150, MUTED, 3);
-    s += lab(56, 222, 'em bé', 'baby', INK, 16) + lab(150, 222, 'trẻ nhỏ', 'child', INK, 16) + lab(250, 222, 'thiếu niên', 'teenager', INK, 16) + lab(344, 222, 'người lớn', 'adult', INK, 16);
+    s += lab(56, 222, 'em bé', 'baby', INK, 18) + lab(150, 222, 'trẻ nhỏ', 'child', INK, 18) + lab(250, 222, 'thiếu niên', 'teenager', INK, 18) + lab(344, 222, 'người lớn', 'adult', INK, 18);
     return pic(s, 250);
   })();
 
@@ -241,13 +241,13 @@
       '<path d="' + d + '" fill="none" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>' +
       '<circle cx="' + X(30).toFixed(1) + '" cy="' + (Y0 - KY) + '" r="5" fill="' + RED + '"/>';
     [[5.6, '5,6', '5.6'], [23, '23', '23'], [30, '30', '30'], [37, '37', '37'], [42, '42', '42']].forEach(function (p) {
-      s += line(X(p[0]).toFixed(1), Y0, X(p[0]).toFixed(1), Y0 + 6, INK, 2) + T(X(p[0]).toFixed(1), Y0 + 24, p[1], p[2], { size: 16, weight: 700, fill: p[0] === 30 ? RED : INK });
+      s += line(X(p[0]).toFixed(1), Y0, X(p[0]).toFixed(1), Y0 + 6, INK, 2) + T(X(p[0]).toFixed(1), Y0 + 24, p[1], p[2], { size: 18, weight: 700, fill: p[0] === 30 ? RED : INK });
     });
-    s += T(388, Y0 - 10, '°C', '°C', { size: 16, weight: 700, fill: INK, anchor: 'end' });
-    s += lab(X(30), 36, 'cực thuận', 'optimum', RED, 16);
+    s += T(388, Y0 - 10, '°C', '°C', { size: 18, weight: 700, fill: INK, anchor: 'end' });
+    s += lab(X(30), 36, 'cực thuận', 'optimum', RED, 18);
     s += '<path d="M' + X(23).toFixed(1) + ',234 L' + X(37).toFixed(1) + ',234" stroke="' + GREEN + '" stroke-width="3"/>' + line(X(23).toFixed(1), 228, X(23).toFixed(1), 240, GREEN, 3) + line(X(37).toFixed(1), 228, X(37).toFixed(1), 240, GREEN, 3) +
-      lab(X(30), 256, 'khoảng thuận lợi', 'favourable range', GREEN, 16);
-    s += lab(44, 30, 'mức sinh trưởng', 'growth', MUTED, 16, 'start');
+      lab(X(30), 256, 'khoảng thuận lợi', 'favourable range', GREEN, 18);
+    s += lab(44, 30, 'mức sinh trưởng', 'growth', MUTED, 18, 'start');
     // a small fish (tilapia)
     s += '<g transform="translate(92 92)"><path d="M18,0 L36,-12 L34,12 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/><ellipse cx="0" cy="0" rx="24" ry="13" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>' +
       '<path d="M-10,-12 Q2,-20 14,-11" fill="#94a3b8" stroke="#475569" stroke-width="2"/><circle cx="-14" cy="-3" r="2.6" fill="' + INK + '"/></g>';
@@ -259,7 +259,7 @@
     s += D.thermo(36, 186, 120, 'low') + D.snowflake(68, 44, 10) + D.snowflake(178, 60, 8);
     s += D.thermo(232, 186, 120, 'mid');
     s += potAfter({ temp: 'low' }, 3, 116, 186, 7, 34) + potAfter({}, 3, 312, 186, 7, 34);
-    s += lab(116, 246, 'lạnh', 'cold', BLUE, 17) + lab(312, 246, 'ấm vừa', 'mild', ORANGE, 17);
+    s += lab(116, 246, 'lạnh', 'cold', BLUE, 18) + lab(312, 246, 'ấm vừa', 'mild', ORANGE, 18);
     return pic(s, 274);
   })();
 
@@ -267,7 +267,7 @@
     var s = '', xs = [70, 200, 330], conds = [{ water: 'low' }, {}, { water: 'high' }];
     s += '<path d="M135,14 L135,222 M265,14 L265,222" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>';
     conds.forEach(function (c, i) { s += potAfter(c, 3, xs[i], 186, 6, 36); });
-    s += lab(70, 246, 'thiếu nước', 'too little', ORANGE, 17) + lab(200, 246, 'vừa đủ', 'just right', GREEN, 17) + lab(330, 246, 'ngập úng', 'flooded', BLUE, 17);
+    s += lab(70, 246, 'thiếu nước', 'too little', ORANGE, 18) + lab(200, 246, 'vừa đủ', 'just right', GREEN, 18) + lab(330, 246, 'ngập úng', 'flooded', BLUE, 18);
     return pic(s, 274);
   })();
 
@@ -275,7 +275,7 @@
     var s = '<rect x="8" y="8" width="188" height="214" rx="12" fill="#e2e8f0"/><rect x="204" y="8" width="188" height="214" rx="12" fill="#e0f2fe"/>';
     s += D.sun(42, 40, 12) + D.cloud(52, 46, 0.8) + D.sun(240, 40, 16);
     s += potAfter({ light: 'low' }, 3, 116, 186, 6, 34) + potAfter({}, 3, 312, 186, 6, 34);
-    s += lab(116, 246, 'thiếu sáng', 'too dim', MUTED, 17) + lab(312, 246, 'đủ sáng', 'enough light', AMBER, 17);
+    s += lab(116, 246, 'thiếu sáng', 'too dim', MUTED, 18) + lab(312, 246, 'đủ sáng', 'enough light', AMBER, 18);
     return pic(s, 274);
   })();
 
@@ -289,7 +289,7 @@
     s += smallPot(70, 186, 36) + D.plant({ x: 70, y: 186, cm: 9, px: 6, pairs: 2, leafScale: 0.5, kind: 'yellow' });
     s += smallPot(200, 186, 36) + granules(200, 186, 4) + D.plant({ x: 200, y: 186, cm: 22, px: 6, pairs: 5, leafScale: 0.7, flowers: true });
     s += smallPot(330, 186, 36) + granules(330, 186, 16) + D.plant({ x: 330, y: 186, cm: 12, px: 6, pairs: 3, leafScale: 0.55, kind: 'scorch' });
-    s += lab(70, 246, 'không bón', 'no fertiliser', ORANGE, 17) + lab(200, 246, 'bón vừa đủ', 'just enough', GREEN, 17) + lab(330, 246, 'bón quá nhiều', 'too much', RED, 17);
+    s += lab(70, 246, 'không bón', 'no fertiliser', ORANGE, 18) + lab(200, 246, 'bón vừa đủ', 'just enough', GREEN, 18) + lab(330, 246, 'bón quá nhiều', 'too much', RED, 18);
     return pic(s, 274);
   })();
 
@@ -304,13 +304,13 @@
         line(x - 10, 110, x - 16, 124, '#a78bfa', 2.5) + line(x, 110, x, 126, '#a78bfa', 2.5) + line(x + 10, 110, x + 16, 124, '#a78bfa', 2.5);
     });
     [44, 78, 122, 156].forEach(function (x) { s += D.plant({ x: x, y: 200, cm: 8, px: 6, pairs: 2, leafScale: 0.5 }); });
-    s += lab(100, 224, 'nhà kính, đèn', 'greenhouse, lamps', TEAL, 17);
+    s += lab(100, 224, 'nhà kính, đèn', 'greenhouse, lamps', TEAL, 18);
     // straw round the base of a young tree, in the cold
     s += '<rect x="292" y="112" width="12" height="88" fill="#a16207" stroke="#78350f" stroke-width="2"/>' +
       '<circle cx="298" cy="96" r="34" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2.5"/>';
     for (var i = 0; i < 16; i++) { var x = 256 + i * 5.5; s += line(x, 200, x + (i % 2 ? 9 : -9), 174 + (i % 3) * 5, '#ca8a04', 3); }
     s += D.snowflake(232, 60, 10) + D.snowflake(362, 44, 9) + D.snowflake(360, 140, 8);
-    s += lab(300, 224, 'ủ rơm chống rét', 'straw against cold', AMBER, 17);
+    s += lab(300, 224, 'ủ rơm chống rét', 'straw against cold', AMBER, 18);
     s += '<path d="M200,14 L200,190" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>';
     return pic(s, 252);
   })();
@@ -323,7 +323,7 @@
     [[70, 66], [96, 52], [124, 62], [62, 96], [88, 84], [114, 88], [138, 96], [76, 118], [102, 112], [128, 122], [146, 74], [56, 76]].forEach(function (p) {
       s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#fb923c" stroke="#c2410c" stroke-width="1.8"/>';
     });
-    s += lab(100, 226, 'kích thích: nhiều quả', 'stimulant: more fruit', ORANGE, 16);
+    s += lab(100, 226, 'kích thích: nhiều quả', 'stimulant: more fruit', ORANGE, 18);
     // garlic bulbs, no sprouts
     function garlic(x, y) {
       return '<path d="M' + x + ',' + (y - 34) + ' C' + (x + 6) + ',' + (y - 20) + ' ' + (x + 30) + ',' + (y - 12) + ' ' + (x + 26) + ',' + (y + 8) + ' C' + (x + 22) + ',' + (y + 26) + ' ' + (x - 22) + ',' + (y + 26) + ' ' + (x - 26) + ',' + (y + 8) +
@@ -331,7 +331,7 @@
         '<path d="M' + x + ',' + (y - 30) + ' L' + x + ',' + (y + 22) + ' M' + (x - 12) + ',' + (y - 14) + ' Q' + (x - 16) + ',' + (y + 6) + ' ' + (x - 10) + ',' + (y + 20) + ' M' + (x + 12) + ',' + (y - 14) + ' Q' + (x + 16) + ',' + (y + 6) + ' ' + (x + 10) + ',' + (y + 20) + '" fill="none" stroke="#d6d3d1" stroke-width="1.8"/>';
     }
     s += garlic(252, 142) + garlic(300, 128) + garlic(348, 142);
-    s += lab(300, 226, 'ức chế: không nảy mầm', 'inhibitor: no sprouting', BLUE, 16);
+    s += lab(300, 226, 'ức chế: không nảy mầm', 'inhibitor: no sprouting', BLUE, 18);
     return pic(s, 254);
   })();
 
@@ -345,7 +345,7 @@
     // feeder with grains and a water dish
     s += '<rect x="268" y="186" width="70" height="16" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="2"/>';
     for (var i = 0; i < 9; i++) s += '<ellipse cx="' + (276 + i * 7) + '" cy="' + (184 + (i % 2) * 2) + '" rx="3.5" ry="2.4" fill="#d97706"/>';
-    s += lab(200, 232, 'đủ ăn, đủ ấm, chuồng sạch', 'good food, warmth, a clean pen', GREEN, 17);
+    s += lab(200, 232, 'đủ ăn, đủ ấm, chuồng sạch', 'good food, warmth, a clean pen', GREEN, 18);
     return pic(s, 260);
   })();
 
@@ -357,7 +357,7 @@
     // bottom right: a jar tipped over, emptying its still water
     out += '<g transform="rotate(-75 352 262)"><path d="M334,236 Q330,276 340,290 L364,290 Q374,276 370,236 Z" fill="#a8a29e" stroke="#57534e" stroke-width="3"/><rect x="336" y="228" width="32" height="10" rx="4" fill="#78716c"/></g>' +
       '<path d="M324,252 Q306,262 310,288 Q326,296 342,290" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="2"/>' +
-      lab(334, 318, 'đổ nước đọng', 'empty still water', BLUE, 16);
+      lab(334, 318, 'đổ nước đọng', 'empty still water', BLUE, 18);
     return pic(out, 340);
   })();
 
@@ -370,17 +370,17 @@
     s += box(8, 92, 188, 164, GREEN) + lab(102, 116, 'Sinh trưởng', 'Growth', GREEN, 18) +
       smallPot(52, 196, 20) + D.plant({ x: 52, y: 196, cm: 3, px: 8, pairs: 1, leafScale: 0.4 }) + D.arrow(78, 176, 106, 176, MUTED, 3) +
       smallPot(146, 196, 24) + D.plant({ x: 146, y: 196, cm: 7, px: 8, pairs: 2, leafScale: 0.5 }) +
-      lab(102, 232, 'to ra, nặng thêm', 'bigger, heavier', GREEN, 16);
+      lab(102, 232, 'to ra, nặng thêm', 'bigger, heavier', GREEN, 18);
     s += box(204, 92, 188, 164, PURPLE) + lab(298, 116, 'Phát triển', 'Development', PURPLE, 18) +
       '<rect x="222" y="196" width="154" height="10" rx="3" fill="#a8743f"/>' + seed(246, 200) + D.arrow(266, 176, 292, 176, MUTED, 3) +
       D.plant({ x: 344, y: 196, cm: 10, px: 4.6, pairs: 3, leafScale: 0.42, flowers: true }) +
-      lab(298, 232, 'có cơ quan mới', 'new organs', PURPLE, 16);
+      lab(298, 232, 'có cơ quan mới', 'new organs', PURPLE, 18);
     // meristems
     s += box(8, 272, 384, 152, ORANGE) + lab(200, 296, 'Mô phân sinh', 'Meristems', ORANGE, 18);
     s += '<path d="M100,384 L100,326" stroke="#4d7c0f" stroke-width="5" stroke-linecap="round"/>' + D.leaf(100, 372, -60, 0.55) + D.leaf(100, 372, 60, 0.55) + D.leaf(100, 346, -58, 0.45) + D.leaf(100, 346, 58, 0.45) +
-      meri(100, 324, 10) + D.arrow(66, 370, 66, 326, BLUE, 3.5) + lab(100, 402, 'đỉnh: dài ra', 'apical: longer', BLUE, 16);
+      meri(100, 324, 10) + D.arrow(66, 370, 66, 326, BLUE, 3.5) + lab(100, 402, 'đỉnh: dài ra', 'apical: longer', BLUE, 18);
     s += '<circle cx="300" cy="350" r="32" fill="#92400e"/><circle cx="300" cy="350" r="27" fill="#fdba74"/><circle cx="300" cy="350" r="21" fill="#fde68a"/><circle cx="300" cy="350" r="23" fill="none" stroke="#16a34a" stroke-width="5"/>' +
-      D.arrow(336, 350, 362, 350, GREEN, 3.5) + D.arrow(264, 350, 238, 350, GREEN, 3.5) + lab(300, 402, 'bên: to ra', 'lateral: wider', GREEN, 16);
+      D.arrow(336, 350, 362, 350, GREEN, 3.5) + D.arrow(264, 350, 238, 350, GREEN, 3.5) + lab(300, 402, 'bên: to ra', 'lateral: wider', GREEN, 18);
     // life cycle | uses
     s += box(8, 440, 188, 176, INK) + lab(102, 462, 'Vòng đời', 'Life cycle', INK, 18) + D.cycle('butterfly', 102, 546, { r: 42, s: 0.4 });
     s += box(204, 440, 188, 176, RED) + lab(298, 462, 'Ứng dụng', 'Uses', RED, 18) +
@@ -391,7 +391,7 @@
     s += D.thermo(56, 720, 50, 'mid') + D.sun(146, 700, 14) +
       '<path d="M240,680 q16,22 12,32 q-4,12 -12,12 q-12,0 -12,-12 q0,-10 12,-32 Z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="2.5"/>' +
       '<path d="M318,684 L350,684 L354,724 L314,724 Z" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2.5"/>' + granules(334, 716, 5);
-    s += lab(56, 748, 'nhiệt độ', 'heat', RED, 16) + lab(146, 748, 'ánh sáng', 'light', AMBER, 16) + lab(240, 748, 'nước', 'water', BLUE, 16) + lab(334, 748, 'dinh dưỡng', 'nutrients', GREEN, 16);
+    s += lab(56, 748, 'nhiệt độ', 'heat', RED, 18) + lab(146, 748, 'ánh sáng', 'light', AMBER, 18) + lab(240, 748, 'nước', 'water', BLUE, 18) + lab(334, 748, 'dinh dưỡng', 'nutrients', GREEN, 18);
     return s + '</svg>';
   })();
 
@@ -400,7 +400,7 @@
 
   KL.registerLesson({
     id: 'b7-growth',
-    version: 1,
+    version: 3,
     minutes: 40,
     summary: q('Đóng một cái đinh vào thân cây, cách đất 1 m. Nhiều năm sau cây cao gấp đôi. Cái đinh có bị đẩy lên 2 m không?',
       'Hammer a nail into a tree trunk 1 m above the ground. Years later the tree is twice as tall. Has the nail been lifted to 2 m?'),
@@ -711,7 +711,21 @@
             ],
             explain: q('Phòng muỗi hiệu quả nhất là cắt đứt giai đoạn sống trong nước của chúng.', 'The best way to fight mosquitoes is to cut off the stages that live in water.') },
 
-          { id: 'a-forest', type: 'mcq', kind: 'explain',
+          { id: 'a-forest', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Mọc dày: vươn cao đón nắng', 'Crowded: they stretch for light', { size: 22, weight: 700, fill: '#d97706' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Quang hợp tạo chất gỗ', 'Photosynthesis builds wood', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Tỉa thưa: thân to ra', 'Thinned out: trunks grow wider', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(200, 316, 'Cây lớn nhờ nắng và quang hợp', 'Trees grow on light and photosynthesis', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp và Sinh trưởng: trồng dày khiến cây vươn cao đón nắng; khi tỉa thưa, tán nhận nhiều nắng để quang hợp mạnh làm thân to ra.', 'Bridge diagram linking Photosynthesis and Growth: crowding makes trees stretch tall for light; thinning lets canopies photosynthesise more so trunks widen.')
+            },
             prompt: q('Người trồng rừng để cây non mọc dày, khi cây đủ cao mới tỉa bớt. Vì sao?', 'Foresters plant young trees close together and thin them out once they are tall enough. Why?'),
             options: [
               { text: q('Mọc dày thì cây vươn cao, tỉa thưa để thân to ra', 'Crowded trees grow tall; thinning lets trunks widen'), correct: true,

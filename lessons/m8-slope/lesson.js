@@ -35,7 +35,7 @@
     o = o || {};
     var step = o.every || 2;
     return M.panel({ xmin: box[0], xmax: box[1], ymin: box[2], ymax: box[3] }, {
-      u: o.u || 38, size: o.size || 16, h: o.h, axisNames: o.axisNames,
+      u: o.u || 38, size: o.size || 18, h: o.h, axisNames: o.axisNames,
       xLabels: o.xLabels || ticks(box[0], box[1], step),
       yLabels: o.yLabels || ticks(box[2], box[3], step),
       inner: o.inner
@@ -79,8 +79,8 @@
     var s = M.svgLine(v, { n: 1, d: 2 }, M.frac(0, 1), BLUE, { width: 4.5 });
     s += M.svgSlope(v, { x: -2, y: -1 }, { x: 2, y: 1 }, { color: PURPLE, size: 18 });
     s += M.svgSlope(v, { x: 0, y: 0 }, { x: 4, y: 2 }, { color: GREEN, size: 18, riseLeft: true });
-    s += M.svgDot(v, { x: -2, y: -1 }, PURPLE, { size: 16 }) + M.svgDot(v, { x: 2, y: 1 }, PURPLE, { size: 16 });
-    s += M.svgDot(v, { x: 0, y: 0 }, GREEN, { size: 16 }) + M.svgDot(v, { x: 4, y: 2 }, GREEN, { size: 16 });
+    s += M.svgDot(v, { x: -2, y: -1 }, PURPLE, { size: 18 }) + M.svgDot(v, { x: 2, y: 1 }, PURPLE, { size: 18 });
+    s += M.svgDot(v, { x: 0, y: 0 }, GREEN, { size: 18 }) + M.svgDot(v, { x: 4, y: 2 }, GREEN, { size: 18 });
     return s;
   } });
   var picRise3 = slopePic([-1, 5, -1, 3], { x: 2, y: 1 }, { x: 4, y: 2 }, {
@@ -94,8 +94,8 @@
     arrow(150, 74, 112, 108, BLUE, 4) + arrow(252, 74, 296, 108, ORANGE, 4) +
     F(112, 136, 'a = 2', 26, BLUE) + L(112, 170, 'độ dốc', 'steepness', 18, INK) +
     F(296, 136, 'b = 1', 26, ORANGE) + L(296, 170, 'tung độ gốc', 'y-intercept', 18, INK) +
-    L(200, 206, 'a đứng cạnh x, b đứng một mình', 'a sits with x, b stands alone', 18, MUTED),
-    236);
+    L(200, 222, 'a đứng cạnh x, b đứng một mình', 'a sits with x, b stands alone', 18, MUTED),
+    252);
 
   /* ======================= HÌNH 6–8: chuỗi góc α ======================= */
   var picAng1 = fig([-3, 3, -2, 3], { u: 38, inner: function (v) {
@@ -140,12 +140,12 @@
   var picSame = twoLines([-3, 3, -3, 3], { a: 2, b: 1 }, { a: 2, b: 1 }, {
     u: 34, dash: '10 8', xLabels: [], yLabels: [],
     f1: [function (v) { return v.px(-2); }, function (v) { return v.py(1.65); }, 'y = 2x + 1'],
-    f2: [function (v) { return v.px(1.24); }, function (v) { return v.py(0.47); }, 'y = 2x + 1', 'start']
+    f2: [function (v) { return v.px(1.24); }, function (v) { return v.py(0.9); }, 'y = 2x + 1', 'start']
   });
   var picCut = twoLines([-3, 3, -3, 3], { a: 2, b: -1 }, { a: -1, b: 2 }, {
     u: 34, xLabels: [], yLabels: [], dot: { x: 1, y: 1 }, dotLabel: '(1; 1)', dotDy: 15, dotDx: 40,
     f1: [function (v) { return v.px(2.35); }, function (v) { return v.py(2.3); }, 'y = 2x − 1', 'start'],
-    f2: [function (v) { return v.px(1.82); }, function (v) { return v.py(0.32); }, 'y = −x + 2', 'start']
+    f2: [function (v) { return v.px(-1.15); }, function (v) { return v.py(2.45); }, 'y = −x + 2', 'end']
   });
 
   /* ======================= HÌNH 12: câu kiểm tra giữa bài ======================= */
@@ -154,19 +154,23 @@
   });
 
   /* ======================= HÌNH 13: bảng tổng kết ======================= */
-  var picSummary = fig([-4, 4, -2, 4], { u: 38, inner: function (v) {
-    var s = M.svgLine(v, { n: 1, d: 2 }, 1, BLUE, { width: 4.5 });
+  /* lưới ở trên, hai nhãn song ngữ xuống dải dưới lưới để chữ 18 không đè lên đường */
+  var picSummary = (function () {
+    var v = M.view({ xmin: -4, xmax: 4, ymin: -2, ymax: 4 }, 72, 16, 32);
+    var s = M.svgGrid(v, { xLabels: [-4, -2, 2, 4], yLabels: [-2, 2, 4], size: 18, originLast: true });
+    s += M.svgLine(v, { n: 1, d: 2 }, 1, BLUE, { width: 4.5 });
     s += M.svgLine(v, { n: 1, d: 2 }, -2, ORANGE, { width: 4, dash: '10 8' });
-    s += M.svgSlope(v, { x: -2, y: 0 }, { x: 2, y: 2 }, { color: PURPLE, size: 18 });
+    s += M.svgSlope(v, { x: -2, y: 0 }, { x: 2, y: 2 }, { color: PURPLE, size: 18, runDx: -34 });
     s += M.svgAngle(v, { n: 1, d: 2 }, 1, { r: 30, color: RED, text: '' });
-    s += F(v.px(-1.7), v.py(3.35), 'y = ax + b', 22, INK);
-    s += L(v.px(-2.84), v.py(1.6), 'α nhọn vì a > 0', 'α is acute: a > 0', 16, RED);
-    s += L(v.px(-2.71), v.py(-1.3), 'a bằng nhau, song song', 'same a, parallel lines', 16, ORANGE);
-    return s;
-  } });
+    s += F(v.px(-2.1), v.py(3.3), 'y = ax + b', 22, INK);
+    s += M.svgOrigin(v, 18);
+    s += L(200, 264, 'α nhọn vì a > 0', 'α is acute: a > 0', 18, RED);
+    s += L(200, 310, 'a bằng nhau, song song', 'same a, parallel lines', 18, ORANGE);
+    return card(s, 342);
+  })();
 
   /* ======================= HÌNH 14–17: bốn thẻ chốt ======================= */
-  var picKp1 = fig([-1, 5, -1, 3], { u: 30, size: 16, axisNames: false, xLabels: [], yLabels: [], inner: function (v) {
+  var picKp1 = fig([-1, 5, -1, 3], { u: 30, size: 18, axisNames: false, xLabels: [], yLabels: [], inner: function (v) {
     var s = M.svgLine(v, { n: 1, d: 2 }, 0, BLUE, { width: 4 });
     s += M.svgSlope(v, { x: 0, y: 0 }, { x: 4, y: 2 }, { color: PURPLE, size: 18 });
     return s;
@@ -178,17 +182,17 @@
     arrow(190, 74, 152, 132, BLUE, 4) + L(150, 168, 'hệ số góc', 'the slope', 18, BLUE) +
     arrow(264, 74, 288, 132, ORANGE, 4) + L(290, 168, 'độ cao đầu', 'starting height', 18, ORANGE),
     196);
-  var picKp3 = fig([-6, 6, -2, 2], { u: 24, size: 16, xLabels: [-4, -2, 2, 4], yLabels: [-2, 2], inner: function (v) {
+  var picKp3 = fig([-6, 6, -2, 2], { u: 24, size: 18, xLabels: [-4, -2, 2, 4], yLabels: [-2, 2], inner: function (v) {
     var s = M.svgLine(v, 1, 4, BLUE, { width: 4 });
     s += M.svgLine(v, -1, 3, ORANGE, { width: 4 });
     s += M.svgAngle(v, 1, 4, { r: 26, color: BLUE, text: '' }) + M.svgAngle(v, -1, 3, { r: 26, color: ORANGE, text: '' });
-    s += L(v.px(-1.9), v.py(0.5), 'nhọn', 'acute', 16, BLUE);
-    s += L(v.px(4.3), v.py(1.15), 'tù', 'obtuse', 16, ORANGE);
+    s += L(v.px(-2.0), v.py(-0.9), 'nhọn', 'acute', 18, BLUE);
+    s += L(v.px(4.9), v.py(1.45), 'tù', 'obtuse', 18, ORANGE);
     return s;
   } });
   var picKp4 = twoLines([-3, 3, -3, 3], { a: 2, b: 1 }, { a: 2, b: -2 }, {
-    u: 26, size: 16, xLabels: [], yLabels: [], axisNames: false,
-    f1: [function (v) { return v.px(1.05); }, function (v) { return v.py(2.6); }, 'y = 2x + 1', 'end'],
+    u: 26, size: 18, xLabels: [], yLabels: [], axisNames: false,
+    f1: [function (v) { return v.px(-0.6); }, function (v) { return v.py(2.2); }, 'y = 2x + 1', 'end'],
     f2: [function (v) { return v.px(0.92); }, function (v) { return v.py(-1.12); }, 'y = 2x − 2', 'start']
   });
 
@@ -198,18 +202,18 @@
     F(200, 62, 'y = (3x + 5)/3', 30, INK) +
     '<rect x="122" y="82" width="156" height="42" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
     F(200, 111, 'a = 3 ?', 26, ORANGE) +
-    L(200, 152, 'Bạn Hoan đọc công thức như vậy', 'This is how Hoan read the formula', 16, MUTED),
+    L(200, 152, 'Bạn Hoan đọc công thức như vậy', 'This is how Hoan read the formula', 18, MUTED),
     184);
   var picTableSlope = card(
     M.svgTable(112, 20, 60, 46, [['x', '1', '2', '3'], ['y', '4', '7', '10']], { size: 18 }) +
-    L(200, 126, 'x tăng đều, y cũng tăng đều', 'x grows evenly, y grows evenly too', 16, MUTED),
-    152);
+    L(200, 140, 'x tăng đều, y cũng tăng đều', 'x grows evenly, y grows evenly too', 18, MUTED),
+    170);
   var picTaxi = card(
-    M.svgTable(10, 20, 76, 46, [['km thêm', '0', '1', '2', '3'], ['Tiền', '12 000', '23 500', '35 000', '46 500']], { size: 18 }) +
-    L(200, 126, 'Bảng cước của một hãng taxi (đồng)', 'One taxi company price list (dong)', 16, MUTED),
-    152);
+    M.svgTable(10, 20, 72, 46, [['km thêm', '0', '1', '2', '3'], ['Tiền', '12 000', '23 500', '35 000', '46 500']], { size: 18, firstW: 92 }) +
+    L(200, 140, 'Bảng cước của một hãng taxi (đồng)', 'One taxi company price list (dong)', 18, MUTED),
+    170);
   var picRamp = fig([0, 7, 0, 2], {
-    u: 48, size: 16, xLabels: [2, 4, 6], yLabels: [], axisNames: false, every: 1, inner: function (v) {
+    u: 48, size: 18, xLabels: [2, 4, 6], yLabels: [], axisNames: false, every: 1, inner: function (v) {
       var s = '<rect x="' + v.px(0) + '" y="' + v.py(0) + '" width="' + (v.px(7) - v.px(0)) + '" height="8" fill="' + MUTED + '"/>';
       s += M.svgSeg(v, { x: 0, y: 0 }, { x: 6, y: 1 }, BLUE, { width: 6 });
       s += M.svgSlope(v, { x: 0, y: 0 }, { x: 6, y: 1 }, { color: PURPLE, size: 18, below: -6 });
@@ -220,8 +224,8 @@
   });
   var picTableBus = card(
     M.svgTable(10, 20, 76, 46, [['Giờ', '0', '1', '2', '3'], ['Còn lại', '100', '80', '60', '40']], { size: 18 }) +
-    L(200, 126, 'Quãng đường còn lại cách đích, đơn vị km', 'Distance still to the destination, in km', 16, MUTED),
-    152);
+    L(200, 140, 'Quãng đường còn lại cách đích, đơn vị km', 'Distance still to the destination, in km', 18, MUTED),
+    170);
   var picShift = twoLines([-4, 4, -2, 4], { a: 2, b: 1 }, { a: 2, b: 4 }, {
     u: 36,
     f1: [function (v) { return v.px(2.14); }, function (v) { return v.py(3.14); }, 'y = 2x + 1', 'start'],
@@ -231,7 +235,7 @@
   /* ======================= NỘI DUNG ======================= */
   root.KL.registerLesson({
     id: 'm8-slope',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Hệ số góc a nói độ dốc: đi ngang một ô thì lên (hay xuống) bao nhiêu ô. a dương thì đường đi lên, a âm thì đi xuống.',
       'The slope a tells the steepness: how many squares up or down for each square across. Positive a climbs, negative a falls.'),

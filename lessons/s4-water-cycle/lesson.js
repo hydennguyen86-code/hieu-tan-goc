@@ -283,7 +283,7 @@
     s += glass(330, 196, 44, 36, 56, 40) + tick(318, 100, 1);
     return card(s + T(140, 226, 'nước biển mặn', 'salty sea water', lbl(BLUE)) + T(330, 226, 'nước ngọt', 'fresh water', lbl(GREEN)), 256);
   })();
-  var picTap = card(tapInner() + T(110, 226, 'để vòi chảy', 'tap left on', lbl(RED, 20)) + T(300, 226, 'khoá vòi', 'tap off', lbl(GREEN, 20)), 256);
+  var picTap = card(tapInner() + T(110, 226, 'để vòi chảy', 'tap left on', lbl(RED, 22)) + T(300, 226, 'khoá vòi', 'tap off', lbl(GREEN, 22)), 256);
   var picReuse = (function () {
     var s = '<path d="M40,120 H170 Q166,176 105,176 Q44,176 40,120 Z" fill="#f8fafc" stroke="' + GLASS + '" stroke-width="3"/>';
     s += '<path d="M46,126 H164 Q158,168 105,168 Q52,168 46,126 Z" fill="#f1f5f9"/><line x1="46" y1="126" x2="164" y2="126" stroke="#cbd5e1" stroke-width="3"/>';
@@ -317,14 +317,14 @@
       var x = 10 + (i % 2) * 195, y = 292 + Math.floor(i / 2) * 172;
       s += '<rect x="' + x + '" y="' + y + '" width="185" height="164" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>';
       s += '<g transform="translate(' + (x + 12) + ' ' + (y + 6) + ') scale(0.4)">' + c[0] + '</g>';
-      s += T(x + 92, y + 124, c[2][0], c[2][1], lbl(c[3], 20));
+      s += T(x + 92, y + 124, c[2][0], c[2][1], lbl(c[3], 22));
     });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 's4-water-cycle',
-    version: 1,
+    version: 3,
     minutes: 25,
     summary: q('Nước mưa từ đâu mà có? Con theo giọt nước đi một vòng, rồi học cách giữ nước sạch.', 'Where does rain come from? Follow a drop of water around the cycle, then learn to keep water clean.'),
 
@@ -534,6 +534,7 @@
             explain: q('Hơi nước phải gặp lạnh mới ngưng tụ thành mây.', 'Vapour must meet cold air to condense into clouds.') },
 
           { id: 'p-connect-mirror', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 476\" role=\"img\" aria-label=\"Sơ đồ nối hơi nước đọng trên gương lạnh với quá trình tạo mây trong vòng tuần hoàn nước\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"219\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Gương lạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Cold mirror</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Hơi nước + lạnh → Giọt</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"135\" font-size=\"24\">nước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"160\" font-size=\"19\">Vapour + cold → Droplets</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"192\" font-size=\"22\">Sự ngưng tụ trên bề mặt mát</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"215\" font-size=\"18\">Condensation on a cool surface</text></g><path d=\"M200,239 L200,267 M193,258 L200,267 L207,258\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"273\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"307\" font-size=\"22\">Vòng tuần hoàn nước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"330\" font-size=\"18\">Water cycle</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"364\" font-size=\"24\">Lên cao gặp lạnh → Mây</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"389\" font-size=\"19\">Rises, cools → Clouds</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"421\" font-size=\"22\">Cùng hiện tượng ngưng tụ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"444\" font-size=\"18\">Same condensation forms clouds</text></g></svg>", alt: {"vi":"Hơi nước bốc lên cao gặp không khí lạnh cũng ngưng tụ thành giọt nhỏ tạo mây, giống hệt hơi nước đọng trên gương lạnh.","en":"Rising water vapour cools high up and condenses into cloud droplets, just like mist on a cold mirror."} },
             prompt: q('Ở bài trước, hơi nước gặp gương lạnh thì đọng thành giọt. Trong vòng tuần hoàn của nước, bước nào giống như thế?', 'In the last lesson, vapour formed drops on a cold mirror. Which step of the water cycle is like that?'),
             options: [
               { text: q('Hơi nước gặp lạnh, thành mây', 'Vapour meets cold air and makes clouds'), correct: true, feedback: q('Đúng lắm! Cả hai đều là ngưng tụ, vì hơi nước gặp lạnh rồi biến thành giọt nước. Trên trời, chỗ lạnh chính là không khí ở trên cao.', 'Yes. Both are condensation: vapour meets cold and turns into drops. In the sky, the cold is the air high up.') },

@@ -49,8 +49,10 @@
   var figFuncVs = (function () {
     var a = M.table({ rows: miniRows('A', M.ISFUNC), x0: 14, y0: 16, lw: 82, rh: 38 });
     var b = M.table({ rows: miniRows('B', M.NOTAFUNC), x0: 14, y0: 112, lw: 82, rh: 38 });
-    var foot = M.t(200, 202, 'Bảng B có x = −2 hai giá trị y khác nhau', 'In table B, x = −2 has two different y values', { size: 16, weight: 800, fill: INK });
-    return '<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">' + M.plate(400, 230) + a.s + b.s + foot + '</svg>';
+    /* chữ 18 không vừa một dòng 400 nên tách hai dòng, giữ nguyên ý */
+    var o = { size: 18, weight: 800, fill: INK };
+    var foot = M.t(200, 212, 'Bảng B có x = −2', 'In table B, x = −2', o) + M.t(200, 250, 'hai giá trị y khác nhau', 'has two different y values', o);
+    return '<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">' + M.plate(400, 280) + a.s + b.s + foot + '</svg>';
   })();
 
   var figSqTable = tableSvg([
@@ -66,7 +68,6 @@
   var figPoint = M.planeSvg(Object.assign({ pts: [{ x: 2, y: 3, label: 'M', color: BLUE }], guides: [{ x: 2, y: 3, color: RED }],
     foot: { vi: 'M(2; 3): hoành độ 2, tung độ 3', en: 'M(2; 3): x-coordinate 2, y-coordinate 3' } }, TICKS));
   var figAxes = M.planeSvg(Object.assign({ pts: [{ x: 0, y: -2, label: 'A', color: PURPLE }, { x: -3, y: 0, label: 'B', color: GREEN }],
-    texts: [{ x: 0, y: 0, text: 'O', dx: 0, dy: 0, color: INK }],
     foot: { vi: 'A(0; −2) thuộc Oy, B(−3; 0) thuộc Ox', en: 'A(0; −2) is on Oy, B(−3; 0) is on Ox' } }, TICKS));
   var figQuadrants = M.planeSvg(Object.assign({
     pts: [{ x: 3, y: 2, label: 'M', color: BLUE }, { x: -3, y: 2, label: 'N', color: PURPLE },
@@ -91,7 +92,7 @@
 
   KL.registerLesson({
     id: 'm8-functions-graphs',
-    version: 2,
+    version: 4,
     minutes: 32,
     summary: { vi: 'Vì sao mỗi giá trị của x chỉ được phép có đúng một giá trị y, và làm sao đọc điểm (2; 3) trên đồ thị.', en: 'Why each x may have just one y, and how to read the point (2; 3) off a graph.' },
 
@@ -380,6 +381,10 @@
 
           { id: 'p-connect', type: 'mcq', kind: 'connect', skills: ['reason', 'apply'],
             prompt: { vi: 'Bài phương trình bậc nhất: giải 45t = 135 được t = 3. Với hàm số S = 45t, điều đó cho con biết gì?', en: 'From the linear-equation lesson: solving 45t = 135 gives t = 3. For the function S = 45t, what does that tell you?' },
+            figure: {
+              svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối nghiệm phương trình 45t = 135 với điểm trên đồ thị hàm số S = 45t\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phương trình</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Linear equation</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">45t = 135  ⇒  t = 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Tìm ẩn t khi biết S = 135</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Find t when S = 135</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Đồ thị hàm số S = 45t</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Graph of S = 45t</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">(t ; S) = ( ? ; ? )</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Biến t trước, giá trị S sau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Input t first, output S second</text></g></svg>",
+              alt: { vi: 'Mỗi nghiệm của phương trình f(x) = a ứng với một điểm (x; a) nằm trên đồ thị hàm số.', en: 'Each solution of f(x) = a corresponds to a point (x; a) on the function’s graph.' }
+            },
             options: [
               { text: { vi: 'Điểm (3; 135) thuộc đồ thị của S = 45t', en: 'The point (3; 135) lies on the graph of S = 45t' }, correct: true, feedback: { vi: 'Nghiệm t = 3 nghĩa là với t = 3 thì S = 135, tức cặp (3; 135) là một điểm của đồ thị.', en: 'The solution t = 3 means S = 135 when t = 3, so the pair (3; 135) is a point of the graph.' } },
               { text: { vi: 'Điểm (135; 3) thuộc đồ thị của S = 45t', en: 'The point (135; 3) lies on the graph of S = 45t' }, feedback: { vi: 'Chỗ trước là biến số t, chỗ sau là giá trị S. Phải viết (3; 135); kiểm tra: 45 · 3 = 135, còn 45 · 135 ≠ 3.', en: 'The first place is the variable t, the second is the value S. It must be (3; 135); check 45 · 3 = 135, while 45 · 135 ≠ 3.' } },

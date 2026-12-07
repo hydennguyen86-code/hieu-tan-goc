@@ -14,29 +14,29 @@
   }
 
   /* Figure: 3 rows of 4 (written 4 × 3: "4 taken 3 times", the Vietnamese textbook reading) and the turned array (3 × 4) */
-  var figArray = '<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="330" fill="#f8fafc"/>' +
-    box(40, 40, 188, 148, '#f5f3ff', PURPLE) + array(52, 52, 3, 4, 44) +
-    T(134, 236, '3 hàng, mỗi hàng 4', '3 rows, 4 in each', { size: 17, weight: 700, fill: INK }) +
-    T(134, 300, '4 × 3 = 12', '4 × 3 = 12', { size: 24, weight: 800, fill: PURPLE }) +
-    '<path d="M268,120 Q320,70 372,120" fill="none" stroke="' + MUTED + '" stroke-width="5" stroke-linecap="round"/><path d="M360,100 L374,122 L350,124" fill="none" stroke="' + MUTED + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
-    T(320, 56, 'xoay', 'turn', { size: 17, weight: 700, fill: MUTED }) +
-    box(412, 20, 148, 188, '#f5f3ff', PURPLE) + array(424, 32, 4, 3, 44) +
-    T(486, 236, '4 hàng, mỗi hàng 3', '4 rows, 3 in each', { size: 17, weight: 700, fill: INK }) +
-    T(486, 300, '3 × 4 = 12', '3 × 4 = 12', { size: 24, weight: 800, fill: PURPLE }) +
+  var figArray = '<svg viewBox="0 0 640 368" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="368" fill="#f8fafc"/>' +
+    box(40, 48, 188, 148, '#f5f3ff', PURPLE) + array(52, 60, 3, 4, 44) +
+    T(150, 248, '3 hàng, mỗi hàng 4', '3 rows, 4 in each', { size: 30, weight: 700, fill: INK }) +
+    T(150, 326, '4 × 3 = 12', '4 × 3 = 12', { size: 32, weight: 800, fill: PURPLE }) +
+    '<path d="M268,128 Q320,78 372,128" fill="none" stroke="' + MUTED + '" stroke-width="5" stroke-linecap="round"/><path d="M360,108 L374,130 L350,132" fill="none" stroke="' + MUTED + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    T(320, 44, 'xoay', 'turn', { size: 30, weight: 700, fill: MUTED }) +
+    box(412, 28, 148, 188, '#f5f3ff', PURPLE) + array(424, 40, 4, 3, 44) +
+    T(486, 248, '4 hàng, mỗi hàng 3', '4 rows, 3 in each', { size: 30, weight: 700, fill: INK }) +
+    T(486, 326, '3 × 4 = 12', '3 × 4 = 12', { size: 32, weight: 800, fill: PURPLE }) +
     '</svg>';
 
   /* Figure: 13 candies in bags of 4 -> 3 bags and 1 left */
   var figRemain = (function () {
-    var s = '<svg viewBox="0 0 640 296" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="296" fill="#f8fafc"/>', i, j;
+    var s = '<svg viewBox="0 0 640 356" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="356" fill="#f8fafc"/>', i, j;
     for (i = 0; i < 3; i++) {
-      s += box(30 + i * 140, 30, 124, 100, '#fde68a', '#b45309', 18);
-      for (j = 0; j < 4; j++) s += candy(62 + i * 140 + (j % 2) * 56, 62 + Math.floor(j / 2) * 40, false);
+      s += box(30 + i * 140, 24, 124, 100, '#fde68a', '#b45309', 18);
+      for (j = 0; j < 4; j++) s += candy(62 + i * 140 + (j % 2) * 56, 56 + Math.floor(j / 2) * 40, false);
     }
-    s += box(470, 30, 100, 100, '#ffffff', RED, 18).replace('stroke-width="3"', 'stroke-width="3" stroke-dasharray="8 6"') + candy(520, 80, true);
-    s += T(520, 160, 'dư 1', 'left over: 1', { size: 20, weight: 800, fill: RED });
-    s += T(170, 160, '3 túi, mỗi túi 4 cái', '3 bags, 4 in each', { size: 18, weight: 700, fill: INK });
-    s += T(170, 214, '13 : 4 = 3 (dư 1)', '13 ÷ 4 = 3 remainder 1', { size: 24, weight: 800, fill: PURPLE });
-    s += T(500, 214, '1 bé hơn 4: hết vòng', '1 is less than 4: no more rounds', { size: 16, weight: 700, fill: RED });
+    s += box(470, 24, 100, 100, '#ffffff', RED, 18).replace('stroke-width="3"', 'stroke-width="3" stroke-dasharray="8 6"') + candy(520, 74, true);
+    s += T(520, 162, 'dư 1', 'left over: 1', { size: 30, weight: 800, fill: RED });
+    s += T(224, 162, '3 túi, mỗi túi 4 cái', '3 bags, 4 in each', { size: 30, weight: 700, fill: INK });
+    s += T(320, 234, '13 : 4 = 3 (dư 1)', '13 ÷ 4 = 3 remainder 1', { size: 30, weight: 800, fill: PURPLE });
+    s += T(320, 304, '1 bé hơn 4: hết vòng', '1 is less than 4: no more rounds', { size: 30, weight: 700, fill: RED });
     return s + '</svg>';
   })();
 
@@ -61,8 +61,8 @@
     T(200, 160, '3 + 3 + 3 + 3', '3 + 3 + 3 + 3', { size: 24, weight: 700, fill: INK }) + T(200, 200, '= 3 × 4 = 12', '= 3 × 4 = 12', BIG));
   var picRows = pic(array(112, 18, 3, 4, 44) + T(200, 196, '4 × 3 = 12', '4 × 3 = 12', BIG));
   var picTurn = pic(array(30, 52, 3, 4, 28) + '<path d="M172,70 Q200,24 228,70" fill="none" stroke="' + MUTED + '" stroke-width="5" stroke-linecap="round"/>' + arrow(212, 52, 230, 74) +
-    T(200, 108, 'xoay', 'turn', { size: 20, weight: 800, fill: MUTED }) + array(270, 24, 4, 3, 28) +
-    T(200, 186, 'không thêm, không bớt', 'nothing added, nothing taken', { size: 20, weight: 700, fill: INK }));
+    T(200, 108, 'xoay', 'turn', { size: 22, weight: 800, fill: MUTED }) + array(270, 24, 4, 3, 28) +
+    T(200, 186, 'không thêm, không bớt', 'nothing added, nothing taken', { size: 22, weight: 700, fill: INK }));
   var picCols = pic(array(134, 12, 4, 3, 44) + T(320, 110, '3 × 4', '3 × 4', BIG) + T(320, 150, '= 12', '= 12', BIG));
   var picShare = pic(heap(56, 100, 12, function (x, y) { return candy(x, y, false); }) + arrow(118, 100, 150, 100) +
     plate(205, 100, 4) + plate(300, 56, 4) + plate(300, 164, 4) +
@@ -70,53 +70,52 @@
   var picBags = pic(heap(56, 100, 12, function (x, y) { return candy(x, y, false); }) + arrow(118, 100, 150, 100) +
     bag(200, 60, 3) + bag(300, 60, 3) + bag(200, 150, 3) + bag(300, 150, 3) + T(370, 112, '4', '4', { size: 30, weight: 800, fill: '#b45309' }));
   var picInverse = pic(T(200, 70, '3 × 4 = 12', '3 × 4 = 12', BIG) + T(200, 186, '12 : 3 = 4', '12 ÷ 3 = 4', { size: 30, weight: 800, fill: '#9d174d' }) +
-    arrow(110, 92, 110, 150, MUTED) + arrow(290, 150, 290, 92, MUTED) + T(200, 128, 'ngược nhau', 'opposites', { size: 18, weight: 700, fill: MUTED }));
+    arrow(100, 92, 100, 150, MUTED) + arrow(300, 150, 300, 92, MUTED) + T(200, 126, 'ngược nhau', 'opposites', { size: 22, weight: 700, fill: MUTED }));
   var picRounds = pic([13, 9, 5, 1].map(function (n, i) {
     var x = 50 + i * 100;
     return '<circle cx="' + x + '" cy="100" r="36" fill="' + (n < 4 ? '#fee2e2' : '#fce7f3') + '" stroke="' + (n < 4 ? RED : '#9d174d') + '" stroke-width="3"/>' +
       T(x, 112, String(n), String(n), { size: 30, weight: 800, fill: n < 4 ? RED : INK }) +
-      (i < 3 ? arrow(x + 40, 100, x + 60, 100) + T(x + 50, 160, '− 4', '− 4', { size: 20, weight: 800, fill: MUTED }) : '');
+      (i < 3 ? arrow(x + 40, 100, x + 60, 100) + T(x + 50, 162, '− 4', '− 4', { size: 22, weight: 800, fill: MUTED }) : '');
   }).join(''));
-  var picFive = pic(bag(150, 100, 4) + candy(250, 100, false) + T(200, 190, 'còn 5: đủ 1 túi nữa', '5 left: one more bag', { size: 20, weight: 800, fill: GREEN }) +
+  var picFive = pic(bag(150, 100, 4) + candy(250, 100, false) + T(200, 190, 'còn 5: đủ 1 túi nữa', '5 left: one more bag', { size: 22, weight: 800, fill: GREEN }) +
     '<path d="M300,80 l14,16 l26,-32" fill="none" stroke="' + GREEN + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>');
-  var picOne = pic(bag(150, 100, 0, true) + T(150, 106, 'cần 4', 'needs 4', { size: 18, weight: 700, fill: MUTED }) + candy(250, 100, true) +
+  var picOne = pic(bag(150, 100, 0, true) + T(150, 104, 'cần 4', 'needs 4', { size: 22, weight: 700, fill: MUTED }) + candy(250, 100, true) +
     '<path d="M300,78 l40,40 M340,78 l-40,40" stroke="' + RED + '" stroke-width="7" stroke-linecap="round"/>' +
-    T(200, 190, 'còn 1: dừng. Dư 1', '1 left: stop. Remainder 1', { size: 20, weight: 800, fill: RED }));
+    T(200, 190, 'còn 1: dừng. Dư 1', '1 left: stop. Remainder 1', { size: 22, weight: 800, fill: RED }));
   var picRemain = pic(bag(70, 80, 4) + bag(170, 80, 4) + bag(270, 80, 4) + candy(352, 80, true) +
-    T(200, 170, '13 : 4 = 3 (dư 1)', '13 ÷ 4 = 3 r 1', BIG) + T(352, 128, 'dư', 'left', { size: 18, weight: 800, fill: RED }));
+    T(200, 174, '13 : 4 = 3 (dư 1)', '13 ÷ 4 = 3 r 1', BIG) + T(352, 128, 'dư', 'left', { size: 22, weight: 800, fill: RED }));
   var picCar = pic('<rect x="40" y="40" width="150" height="90" rx="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' + heap(115, 85, 4, function (x, y) { return dot(x, y, '#fdba74', '#9a3412', 9); }) +
     '<rect x="220" y="40" width="150" height="90" rx="20" fill="#fff" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 6"/>' + dot(295, 85, '#fdba74', '#9a3412', 9) +
-    T(295, 170, '+1 xe', '+1 car', { size: 26, weight: 800, fill: '#1d4ed8' }) + T(115, 170, 'đủ 4', 'full', { size: 20, weight: 700, fill: INK }));
+    T(295, 170, '+1 xe', '+1 car', { size: 26, weight: 800, fill: '#1d4ed8' }) + T(115, 170, 'đủ 4', 'full', { size: 22, weight: 700, fill: INK }));
 
-  /* Summary map: the whole lesson in four pictures around one idea */
+  /* Summary map: the whole lesson in four stacked pictures */
   var figMap = (function () {
-    /* each cell: picture on top, a short title, then the sum; room left for the English line under each (VI+EN mode) */
     function cell(x, y, inner, title, sum, fill, stroke, ink) {
-      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 150, title[0], title[1], { size: 19, weight: 800, fill: INK }) + T(x + 165, y + 205, sum[0], sum[1], { size: 22, weight: 800, fill: ink });
+      return '<rect x="' + x + '" y="' + y + '" width="368" height="204" rx="20" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 184, y + 138, title[0], title[1], { size: 22, weight: 800, fill: INK }) + T(x + 184, y + 184, sum[0], sum[1], { size: 22, weight: 800, fill: ink });
     }
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
-    s += cell(20, 20, plate(85, 85, 3, 'dot') + plate(185, 85, 3, 'dot') + plate(285, 85, 3, 'dot'),
+    var s = '<svg viewBox="0 0 400 980" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="980" fill="#f8fafc"/>';
+    s += '<circle cx="200" cy="52" r="36" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + T(200, 62, '× :', '× :', { size: 30, weight: 800, fill: '#4c1d95' });
+    s += cell(16, 112, plate(90, 170, 3, 'dot') + plate(200, 170, 3, 'dot') + plate(310, 170, 3, 'dot'),
       ['NHÂN: nhóm bằng nhau', 'MULTIPLY: equal groups'], ['3 × 3 = 9', '3 × 3 = 9'], '#fff', PURPLE, PURPLE);
-    s += cell(410, 20, array(440, 40, 2, 3, 30) + T(575, 82, '=', '=', { size: 34, weight: 800, fill: INK }) + array(620, 26, 3, 2, 30),
+    s += cell(16, 328, array(62, 356, 2, 3, 28) + T(200, 394, '=', '=', { size: 32, weight: 800, fill: INK }) + array(254, 342, 3, 2, 28),
       ['Đổi chỗ vẫn bằng', 'Swap: same answer'], ['3 × 2 = 2 × 3', '3 × 2 = 2 × 3'], '#fff', PURPLE, PURPLE);
-    s += cell(20, 300, plate(85, 365, 2) + plate(185, 365, 2) + plate(285, 365, 2),
+    s += cell(16, 544, plate(90, 602, 2) + plate(200, 602, 2) + plate(310, 602, 2),
       ['CHIA: chia đều', 'DIVIDE: share equally'], ['6 : 3 = 2', '6 ÷ 3 = 2'], '#fff', '#9d174d', '#9d174d');
-    s += cell(410, 300, bag(490, 365, 4) + bag(590, 365, 4) + candy(680, 365, true),
+    s += cell(16, 760, bag(108, 818, 4) + bag(212, 818, 4) + candy(308, 818, true),
       ['SỐ DƯ bé hơn số chia', 'REMAINDER < divisor'], ['9 : 4 = 2 (dư 1)', '9 ÷ 4 = 2 r 1'], '#fee2e2', RED, RED);
-    s += '<circle cx="380" cy="280" r="40" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + T(380, 292, '× :', '× :', { size: 30, weight: 800, fill: '#4c1d95' });
     return s + '</svg>';
   })();
 
   /* Figure (apply): 13 children, 4 cars of 4 seats */
   var figCars = (function () {
-    var s = '<svg viewBox="0 0 640 256" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="256" fill="#f8fafc"/>', i, j, n = 0;
+    var s = '<svg viewBox="0 0 640 284" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="284" fill="#f8fafc"/>', i, j, n = 0;
     for (i = 0; i < 4; i++) {
-      s += box(24 + i * 152, 30, 136, 96, '#dbeafe', '#1d4ed8', 16);
-      for (j = 0; j < 4; j++) { if (n < 13) { s += dot(52 + i * 152 + j * 28, 78, '#fdba74', '#9a3412', 10); n++; } else s += '<circle cx="' + (52 + i * 152 + j * 28) + '" cy="78" r="10" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 4"/>'; }
-      s += T(92 + i * 152, 160, 'xe ' + (i + 1), 'car ' + (i + 1), { size: 16, weight: 700, fill: INK });
+      s += box(24 + i * 152, 24, 136, 96, '#dbeafe', '#1d4ed8', 16);
+      for (j = 0; j < 4; j++) { if (n < 13) { s += dot(52 + i * 152 + j * 28, 72, '#fdba74', '#9a3412', 10); n++; } else s += '<circle cx="' + (52 + i * 152 + j * 28) + '" cy="72" r="10" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="4 4"/>'; }
+      s += T(92 + i * 152, 162, 'xe ' + (i + 1), 'car ' + (i + 1), { size: 30, weight: 700, fill: INK });
     }
-    s += T(320, 212, '13 bạn, mỗi xe 4 chỗ', '13 children, 4 seats per car', { size: 17, weight: 800, fill: INK });
+    s += T(320, 232, '13 bạn, mỗi xe 4 chỗ', '13 children, 4 seats per car', { size: 30, weight: 800, fill: INK });
     return s + '</svg>';
   })();
 
@@ -125,7 +124,7 @@
 
   KL.registerLesson({
     id: 'm3-mul-div',
-    version: 4,
+    version: 6,
     minutes: 18,
     summary: q('Vì sao 13 bạn đi xe 4 chỗ lại cần 4 xe chứ không phải 3? Cùng tìm hiểu nhân, chia và số dư.', 'Why do 13 children in 4-seat cars need 4 cars, not 3? Let\'s explore multiplying, dividing and remainders.'),
 
@@ -344,7 +343,8 @@
           alt: q('Bốn chiếc xe, mỗi xe 4 chỗ. Ba xe đầy, xe thứ tư chỉ có 1 bạn.', 'Four cars with 4 seats each. Three are full and the fourth has only 1 child.'),
           caption: q('13 bạn cần 4 xe.', '13 children need 4 cars.') },
         questions: [
-          { id: 'a-bus', type: 'mcq', kind: 'real-world',
+          { id: 'a-bus', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối phép chia có dư với số xe cần dùng\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Phép chia có dư</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Division with remainder</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">18 : 5 = 3 (dư 3)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">18 : 5 = 3 (remainder 3)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">3 xe đầy, còn 3 bạn lẻ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">3 full cars, 3 kids left</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Bài toán thực tế</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Real-world answer</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">3 + 1 = 4 xe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Thêm 1 xe cho 3 bạn lẻ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Add 1 car for the extra 3</text></g></svg>", alt: {"vi":"18 chia 5 được 3 dư 3 nên cần thêm 1 xe nữa để chở nốt 3 bạn còn lại.","en":"18 divided by 5 is 3 remainder 3, so one extra car is needed for the remaining 3 children."} },
             prompt: q('Có 18 bạn đi xe 5 chỗ. Cần ít nhất mấy xe?', '18 children ride in 5-seat cars. How many cars at least?'),
             options: [
               { text: q('4 xe', '4 cars'), correct: true, feedback: q('18 : 5 = 3 dư 3. 3 xe chở 15 bạn. 3 bạn còn lại cần thêm một xe. Vậy cần 4 xe.', '18 ÷ 5 = 3 remainder 3. 3 cars carry 15. The other 3 children need one more car: 4 cars.') },

@@ -22,8 +22,8 @@
     }
     return card(label(200, 38, 'Thang pH', 'pH scale', GREEN) + s +
       label(32, 122, '0', '0') + label(200, 122, '7', '7') + label(368, 122, '14', '14') +
-      label(104, 153, 'Acid', 'Acidic', RED, 17) + label(200, 153, 'Trung tính', 'Neutral', PURPLE, 17) +
-      label(296, 153, 'Base', 'Basic', BLUE, 17) +
+      label(104, 153, 'Acid', 'Acidic', RED, 18) + label(200, 153, 'Trung tính', 'Neutral', PURPLE, 18) +
+      label(296, 153, 'Base', 'Basic', BLUE, 18) +
       (summary ? rect(45, 192, 113, 59, '#fee2e2') + rect(244, 192, 113, 59, '#dbeafe') +
         label(101, 230, 'H⁺', 'H⁺', RED) + label(300, 230, 'OH⁻', 'OH⁻', BLUE) +
         KL.svg.arrow(145, 264, 181, 290, RED) + KL.svg.arrow(256, 264, 219, 290, BLUE) +
@@ -58,7 +58,7 @@
   }
 
   KL.registerLesson({
-    id: 'c8-acids-bases', version: 3, minutes: 22,
+    id: 'c8-acids-bases', version: 6, minutes: 22,
     summary: q('Giấy quỳ đổi màu thế nào trong nước chanh? Con dùng màu và pH để phân loại dung dịch.',
       'How does litmus change in lemon juice? Use colour and pH to classify solutions.'),
     terms: [q('acid', 'acid'), q('base', 'base'), q('kiềm', 'alkali'), q('giấy quỳ tím', 'purple litmus paper'),
@@ -115,6 +115,10 @@
           { svg: figAcid.svg, alt: figAcid.alt, text: q('Acid làm quỳ tím ngả đỏ.', 'Acids shift purple litmus towards red.') },
           { svg: figBase.svg, alt: figBase.alt, text: q('Base làm quỳ tím ngả xanh.', 'Bases shift purple litmus towards blue.') },
           { svg: figNeutral.svg, alt: figNeutral.alt, text: q('Acid phản ứng với base tạo muối và nước.', 'An acid reacts with a base to form a salt and water.') }
+        ],
+        links: [
+          { lesson: 'c8-reactions', note: q('Phản ứng trung hoà là một phản ứng hoá học: acid và base biến đổi tạo thành hai chất mới là muối và nước.', 'Neutralisation is a chemical reaction: an acid and a base form two new substances, salt and water.') },
+          { lesson: 'b8-digestion', note: q('Dịch vị dạ dày chứa acid HCl giúp tiêu hoá thức ăn; đó là ví dụ quen thuộc của dung dịch có pH thấp.', 'Stomach juice contains HCl acid to help digest food — a familiar example of a low-pH solution.') }
         ]
       },
       practice: {
@@ -137,11 +141,24 @@
               [q('Ion H⁺', 'H⁺ ion'), q('Acid tạo ion H⁺ khi tan trong nước.', 'Acids form H⁺ ions in water.')],
               [q('Ion Na⁺', 'Na⁺ ion'), q('Na⁺ cũng có mặt. Ion OH⁻ là dấu hiệu của dung dịch base.', 'Na⁺ is present too. OH⁻ marks a basic solution.')]
             ], q('Dung dịch base có ion OH⁻.', 'A basic solution has hydroxide ions.')),
-          mc('p-neutralise', 'explain', q('Acid phản ứng với base thường tạo những chất gì?', 'What substances usually form when an acid reacts with a base?'),
+          Object.assign(mc('p-neutralise', 'connect', q('Acid phản ứng với base thường tạo những chất gì?', 'What substances usually form when an acid reacts with a base?'),
             q('Muối và nước', 'Salt and water'), [
               [q('Chỉ có khí hydrogen', 'Only hydrogen gas'), q('Hydrogen có thể sinh ra khi acid gặp một số kim loại.', 'Hydrogen can form when an acid meets some metals.')],
               [q('Một acid mới và oxygen', 'A new acid and oxygen'), q('Ion H⁺ và OH⁻ kết hợp tạo nước.', 'H⁺ and OH⁻ combine to make water.')]
-            ], q('Phản ứng trung hoà giữa acid và base tạo muối và nước.', 'Neutralisation between an acid and a base produces salt and water.'))
+            ], q('Phản ứng trung hoà giữa acid và base tạo muối và nước.', 'Neutralisation between an acid and a base produces salt and water.')), {
+            figure: {
+              svg: card(
+                label(200, 34, 'Phản ứng hoá học → Trung hoà', 'Chemical reaction → Neutralisation', GREEN, 20) +
+                rect(16, 74, 108, 80, '#fee2e2') + label(70, 106, 'Acid', 'Acid', RED, 22) + label(70, 138, '(H⁺)', '(H⁺)', RED, 20) +
+                label(144, 122, '+', '+', INK, 26) +
+                rect(164, 74, 108, 80, '#dbeafe') + label(218, 106, 'Base', 'Base', BLUE, 22) + label(218, 138, '(OH⁻)', '(OH⁻)', BLUE, 20) +
+                KL.svg.arrow(280, 114, 314, 114, INK) +
+                rect(322, 74, 64, 80, '#dcfce7') + label(354, 124, '?', '?', GREEN, 28) +
+                label(200, 190, 'Chất phản ứng → Sản phẩm mới', 'Reactants → New products', INK, 20) +
+                label(200, 240, 'không còn tính acid/base', 'no longer acidic/basic', INK, 20), 280),
+              alt: q('Sơ đồ nối phản ứng hoá học với phản ứng trung hoà: Acid (H⁺) + Base (OH⁻) tạo sản phẩm mới.', 'Diagram linking chemical reactions to neutralisation: Acid (H⁺) + Base (OH⁻) forms new products.')
+            }
+          })
         ]
       },
       apply: {

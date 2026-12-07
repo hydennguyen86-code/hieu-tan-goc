@@ -138,8 +138,8 @@
     must(id === 'circle' ? n === Infinity : n === say, id + ' label ' + g[3]);
     var o = id === 'circle' ? { lines: [thru(0), thru(45), thru(90), thru(135)] } : { axes: 'all' };
     return '<rect x="' + (x0 + 4) + '" y="' + (y0 + 4) + '" width="192" height="177" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' +
-      T(cx, y0 + 28, g[1], g[2], { size: 17, weight: 800, fill: INK }) + shape(id, cx, cy, 26, Object.assign({ pad: 0.25 }, o)) +
-      T(cx, y0 + 160, g[3], g[4], { size: 18, weight: 800, fill: n === 0 ? RED : GREEN });
+      T(cx, y0 + 28, g[1], g[2], { size: 18, weight: 800, fill: INK }) + shape(id, cx, cy, 26, Object.assign({ pad: 0.25 }, o)) +
+      T(cx, y0 + 156, g[3], g[4], { size: 18, weight: 800, fill: n === 0 ? RED : GREEN });
   }).join(''));
 
   /* ---------- 4. chain: centre of symmetry (parallelogram ABCD, O = where the diagonals cross) ---------- */
@@ -187,13 +187,13 @@
     ['A', { axes: 'all', noCenter: true }, '1 trục, không tâm', '1 axis, no centre']
   ];
   var figLetters = big(400, 470, (function () {
-    var s = ln(18, 26, 52, 26, GREEN, 3.5, '9 6') + T(60, 32, 'trục đối xứng', 'axis of symmetry', { size: 17, weight: 700, fill: GREEN, anchor: 'start' }) +
-      '<circle cx="232" cy="26" r="7" fill="' + ORANGE + '"/>' + T(246, 32, 'tâm đối xứng', 'centre of symmetry', { size: 17, weight: 700, fill: ORANGE, anchor: 'start' });
+    var s = ln(18, 26, 52, 26, GREEN, 3.5, '9 6') + T(60, 32, 'trục đối xứng', 'axis of symmetry', { size: 18, weight: 700, fill: GREEN, anchor: 'start' }) +
+      '<circle cx="232" cy="26" r="7" fill="' + ORANGE + '"/>' + T(246, 32, 'tâm đối xứng', 'centre of symmetry', { size: 18, weight: 700, fill: ORANGE, anchor: 'start' });
     LETTERS.forEach(function (g, i) {
       var x0 = (i % 2) * 200, y0 = 64 + Math.floor(i / 2) * 202, cx = x0 + 100, id = g[0];
       if (!g[1].axes) must(M.axisCount(id) === 0, id + ' has no axis');
       s += '<rect x="' + (x0 + 4) + '" y="' + y0 + '" width="192" height="196" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' +
-        shape(id, cx, y0 + 82, 34, Object.assign({ lw: 12, letter: BLUE }, g[1])) + T(cx, y0 + 170, g[2], g[3], { size: 17, weight: 800, fill: INK });
+        shape(id, cx, y0 + 82, 34, Object.assign({ lw: 12, letter: BLUE }, g[1])) + T(cx, y0 + 170, g[2], g[3], { size: 18, weight: 800, fill: INK });
     });
     return s;
   })());
@@ -207,9 +207,9 @@
     s += '<g transform="translate(300 110)">';
     for (var i = 0; i < 6; i++) s += '<g transform="rotate(' + (60 * i) + ')">' + snowArm + '</g>';
     s += '<circle r="8" fill="' + ORANGE + '" stroke="#fff" stroke-width="2.5"/></g>';
-    return s + T(100, 234, 'chiếc lá: 1 trục', 'leaf: 1 axis', { size: 17, weight: 800, fill: INK }) +
-      T(300, 226, 'bông tuyết: 6 trục', 'snowflake: 6 axes', { size: 17, weight: 800, fill: INK }) +
-      T(300, 264, 'có tâm', 'and a centre', { size: 17, weight: 800, fill: ORANGE });
+    return s + T(100, 234, 'chiếc lá: 1 trục', 'leaf: 1 axis', { size: 18, weight: 800, fill: INK }) +
+      T(300, 218, 'bông tuyết: 6 trục', 'snowflake: 6 axes', { size: 18, weight: 800, fill: INK }) +
+      T(300, 262, 'có tâm', 'and a centre', { size: 18, weight: 800, fill: ORANGE });
   })());
 
   /* ---------- key-point and question cards ---------- */
@@ -228,7 +228,7 @@
   var figMap = big(400, 600, (function () {
     function cell(x, y, stroke, inner, title, sub, ink) {
       return '<rect x="' + x + '" y="' + y + '" width="192" height="250" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 96, y + (sub ? 182 : 206), title[0], title[1], { size: 18, weight: 800, fill: ink }) + (sub ? T(x + 96, y + 226, sub[0], sub[1], { size: 16, weight: 700, fill: INK }) : '');
+        T(x + 96, y + (sub ? 182 : 206), title[0], title[1], { size: 18, weight: 800, fill: ink }) + (sub ? T(x + 96, y + 226, sub[0], sub[1], { size: 18, weight: 700, fill: INK }) : '');
     }
     var s = '<path d="M200,255 L200,270 M200,330 L200,345" stroke="#94a3b8" stroke-width="3"/>' +
       '<rect x="110" y="270" width="180" height="60" rx="30" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
@@ -241,8 +241,8 @@
       L(38, 500, '4', GREEN, 22) + L(100, 500, '3', GREEN, 22) + L(160, 500, '∞', GREEN, 24), ['Số trục', 'Number of axes'], null, BLUE);
     s += cell(204, 345, PURPLE, shape('H', 240, 425, 21, { axes: 'all', center: true, lw: 8, pad: 0.25 }) + shape('N', 302, 425, 21, { center: true, lw: 8 }) +
       shape('A', 362, 425, 21, { axes: 'all', noCenter: true, lw: 8, pad: 0.25 }) +
-      T(240, 492, 'cả hai', 'both', { size: 16, weight: 800, fill: INK }) + T(302, 492, 'tâm', 'centre', { size: 16, weight: 800, fill: ORANGE }) +
-      T(362, 492, 'trục', 'axis', { size: 16, weight: 800, fill: GREEN }), ['Chữ cái', 'Letters'], null, '#4c1d95');
+      T(240, 492, 'cả hai', 'both', { size: 18, weight: 800, fill: INK }) + T(302, 492, 'tâm', 'centre', { size: 18, weight: 800, fill: ORANGE }) +
+      T(362, 492, 'trục', 'axis', { size: 18, weight: 800, fill: GREEN }), ['Chữ cái', 'Letters'], null, '#4c1d95');
     return s;
   })());
 
@@ -251,7 +251,7 @@
 
   KL.registerLesson({
     id: 'm6-symmetry',
-    version: 1,
+    version: 3,
     minutes: 30,
     summary: q('Vì sao gấp tờ giấy hình chữ nhật theo đường chéo lại không khít, còn chữ N quay ngược đầu vẫn là chữ N?',
       'Why does a rectangle folded along its diagonal not fit, while the letter N turned upside down is still an N?'),
@@ -494,7 +494,8 @@
         intro: q('Đối xứng có ở khắp nơi: chiếc lá, bông tuyết, biển báo, chữ cắt giấy. Con dùng cách gấp và cách quay để trả lời.', 'Symmetry is everywhere: leaves, snowflakes, road signs, paper-cut letters. Use folding and turning to answer.'),
         figure: { svg: figNature, alt: q('Chiếc lá có một trục dọc. Bông tuyết sáu cánh có 6 trục và có tâm.', 'A leaf with one vertical axis. A six-armed snowflake with 6 axes and a centre.') },
         questions: [
-          { id: 'a-cut', type: 'mcq', kind: 'real-world',
+          { id: 'a-cut', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối đường đối xứng lớp 3 với cắt giấy đối xứng trục lớp 6\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Gấp theo trục</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Fold line</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Nếp gấp = trục đối xứng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Fold line = line of symmetry</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Hai nửa chồng khít lên nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Both halves match exactly</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Mở tờ giấy sau khi cắt</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Unfold after cutting</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Nhận được chữ đối xứng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">You get a symmetric letter</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Cắt 1 nửa → được hình cân đối</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Cut half → symmetric shape</text></g></svg>", alt: {"vi":"Nếp gấp đóng vai trò trục đối xứng nên khi mở ra hai nửa chữ đối xứng nhau qua nếp gấp.","en":"The fold acts as a line of symmetry, so unfolding reveals a symmetric letter."} },
             prompt: q('Con gấp đôi tờ giấy, chỉ cắt một nửa chữ sát nếp gấp, rồi mở ra. Cách này cắt được chữ nào?', 'You fold a sheet in half, cut only half a letter against the fold, then open it. Which letter can you get this way?'),
             options: [
               { text: q('Chữ T', 'Letter T'), correct: true, feedback: q('Chữ T có một trục dọc. Nếp gấp nằm đúng trên trục, nên mở ra được chữ T đủ hai bên.', 'T has a vertical axis. The fold sits on that axis, so opening it gives the whole T.') },

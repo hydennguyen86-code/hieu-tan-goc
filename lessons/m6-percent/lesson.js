@@ -148,10 +148,10 @@
     '<rect class="pc-water" data-ml="' + JUG_WATER + '" x="51.5" y="' + jugY(JUG_WATER) + '" width="87" height="' + (JUG_BOT - jugY(JUG_WATER) - 1.5) + '" fill="#7dd3fc"/>' +
     [500, 1000, 1500].map(function (ml) {
       return '<line x1="120" y1="' + jugY(ml) + '" x2="140" y2="' + jugY(ml) + '" stroke="#0369a1" stroke-width="2.5"/>' +
-        tx(148, jugY(ml) + 6, money(ml) + (ml === 1500 ? ' ml' : ''), '#0369a1', 16, 'start');
+        tx(148, jugY(ml) + 6, money(ml) + (ml === 1500 ? ' ml' : ''), '#0369a1', 18, 'start');
     }).join('') +
     tx(95, 178, '600 ml', '#075985', 18) +
-    T(305, 40, '1,5 l = 1 500 ml', '1.5 l = 1 500 ml', { size: 18, weight: 800, fill: INK }) +
+    T(316, 40, '1,5 l = 1 500 ml', '1.5 l = 1 500 ml', { size: 18, weight: 800, fill: INK }) +
     eq(305, 118, [['600', '1 500'], '· 100%'], 22, INK) + tx(305, 190, '= 40%', GREEN, 30), 230);
 
   /* Chain 3: Bài toán 1, m% of a number */
@@ -176,7 +176,7 @@
     T(200, 26, '100 000 đồng, giảm 20%', '100 000 dong, 20% off', { size: 18, weight: 800, fill: INK }) +
     piece(X0, 58, SHIRT.down * PX, 40, SOFTG, GREEN, SHIRT.down) + piece(X0 + SHIRT.down * PX, 58, SHIRT.off * PX, 40, SOFTR, RED, SHIRT.off) +
     [1, 2, 3].map(function (i) { var x = +(X0 + i * SHIRT.off * PX).toFixed(2); return '<line x1="' + x + '" y1="58" x2="' + x + '" y2="98" stroke="' + GREEN + '" stroke-width="1.5" stroke-dasharray="4 4"/>'; }).join('') +
-    tx(X0 + (SHIRT.down + SHIRT.off / 2) * PX, 84, money(SHIRT.off), RED, 16) +
+    tx(X0 + (SHIRT.down + SHIRT.off / 2) * PX, 84, money(SHIRT.off), RED, 18) +
     bracket(X0 + 2, X0 + SHIRT.down * PX - 2, 106, false, GREEN) + tx(X0 + SHIRT.down * PX / 2, 144, money(SHIRT.down), GREEN, 24) +
     tx(200, 194, '100 000 − 20 000 = 80 000', INK, 20));
   var picUp = card(
@@ -184,15 +184,15 @@
     piece(X0, 58, SHIRT.down * PX, 40, SOFTG, GREEN, SHIRT.down) + piece(X0 + SHIRT.down * PX, 58, SHIRT.up * PX, 40, SOFTO, ORANGE, SHIRT.up) +
     [1, 2, 3, 4].map(function (i) { var x = +(X0 + i * SHIRT.up * PX).toFixed(2); return '<line x1="' + x + '" y1="58" x2="' + x + '" y2="98" stroke="' + GREEN + '" stroke-width="1.5" stroke-dasharray="4 4"/>'; }).join('') +
     '<line x1="' + (X0 + SHIRT.price * PX) + '" y1="44" x2="' + (X0 + SHIRT.price * PX) + '" y2="110" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="6 4"/>' +
-    tx(392, 40, '100 000', RED, 16, 'end') +
-    tx(X0 + (SHIRT.down + SHIRT.up / 2) * PX, 122, '16 000', DORANGE, 16) +
+    tx(392, 40, '100 000', RED, 18, 'end') +
+    tx(X0 + (SHIRT.down + SHIRT.up / 2) * PX, 122, '16 000', DORANGE, 18) +
     tx(200, 158, '80 000 + 16 000 = 96 000', INK, 22) +
     T(200, 196, 'Còn thiếu 4 000 đồng so với giá cũ', '4 000 dong short of the old price', { size: 18, weight: 800, fill: RED }), 225);
   var picCompare = card(
-    T(200, 22, '20% của 100 000', '20% of 100 000', { size: 17, weight: 800, fill: INK }) +
+    T(200, 22, '20% của 100 000', '20% of 100 000', { size: 18, weight: 800, fill: INK }) +
     piece(X0, 50, SHIRT.down * PX, 32, '#fff', '#94a3b8', SHIRT.down) + piece(X0 + SHIRT.down * PX, 50, SHIRT.off * PX, 32, '#fca5a5', RED, SHIRT.off) +
-    tx(X0 + (SHIRT.down + SHIRT.off / 2) * PX, 72, money(SHIRT.off), '#7f1d1d', 16) +
-    T(160, 112, '20% của 80 000', '20% of 80 000', { size: 17, weight: 800, fill: INK }) +
+    tx(X0 + (SHIRT.down + SHIRT.off / 2) * PX, 72, money(SHIRT.off), '#7f1d1d', 18) +
+    T(160, 112, '20% của 80 000', '20% of 80 000', { size: 18, weight: 800, fill: INK }) +
     piece(X0, 140, (SHIRT.down - SHIRT.up) * PX, 32, '#fff', '#94a3b8', SHIRT.down - SHIRT.up) + piece(X0 + (SHIRT.down - SHIRT.up) * PX, 140, SHIRT.up * PX, 32, '#fdba74', ORANGE, SHIRT.up) +
     tx(X0 + SHIRT.down * PX + 10, 163, money(SHIRT.up), DORANGE, 18, 'start') +
     tx(200, 208, '20 000 ≠ 16 000', PURPLE, 22));
@@ -242,7 +242,7 @@
     s += eq(200, 88, [['a', 'b'], '· 100%'], 24, '#4c1d95');
     function cell(x, y, title, inner) {
       return '<rect x="' + x + '" y="' + y + '" width="186" height="200" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>' +
-        T(x + 93, y + 26, title[0], title[1], { size: 17, weight: 800, fill: INK }) + inner;
+        T(x + 93, y + 26, title[0], title[1], { size: 18, weight: 800, fill: INK }) + inner;
     }
     s += cell(8, 142, ['Tỉ số (cùng đơn vị)', 'Ratio (same unit)'],
       tx(101, 222, 'a : b', PURPLE, 28) +
@@ -253,11 +253,11 @@
     s += cell(8, 358, ['Tìm m% của a', 'Find m% of a'],
       eq(101, 436, ['a ·', ['m', '100']], 26, PURPLE) +
       T(101, 500, '25% của 80', '25% of 80', { size: 18, weight: 800, fill: INK }) +
-      tx(101, 542, '80 · 25/100 = 20', GREEN, 16));
+      tx(101, 542, '80 · 25/100 = 20', GREEN, 18));
     s += cell(206, 358, ['Tìm số khi biết m%', 'Number from its m%'],
       eq(299, 436, ['b :', ['m', '100']], 26, PURPLE) +
       T(299, 500, '30% của số là 60', '30% of it is 60', { size: 18, weight: 800, fill: INK }) +
-      tx(299, 542, '60 : 30/100 = 200', GREEN, 16));
+      tx(299, 542, '60 : 30/100 = 200', GREEN, 18));
     return s + '</svg>';
   })();
 
@@ -266,7 +266,7 @@
 
   KL.registerLesson({
     id: 'm6-percent',
-    version: 1,
+    version: 3,
     minutes: 30,
     summary: q('Áo giảm 20% rồi tăng lại 20%, giá có về như cũ không? Tỉ số phần trăm sẽ trả lời.', 'A shirt goes 20% down, then 20% up. Is it back to the old price? Percentages give the answer.'),
 
@@ -501,7 +501,8 @@
           alt: q('Đôi giày có mác giá 250 000 đồng, nhãn đỏ ghi giảm 20%.', 'A shoe with a price tag of 250 000 dong and a red label saying 20% off.'),
           caption: q('Giá niêm yết 250 000 đồng, giảm 20%.', 'List price 250 000 dong, 20% off.') },
         questions: [
-          { id: 'a-shoes', type: 'mcq', kind: 'real-world',
+          { id: 'a-shoes', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối số thập phân lớp 5 với tính giá sau khi giảm 20% ở lớp 6\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 5: Tỉ số phần trăm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 5: Percentages</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Giảm 20% = 0,20 × giá</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">20% off = 0.20 × price</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Còn phải trả 80% giá gốc</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Pay 80% of original price</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Tính giá phải trả</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Discounted price</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">250 000 × 80% = 200 000 đ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">250 000 × 80% = 200 000 dong</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Lấy giá gốc trừ phần giảm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Original minus 20% discount</text></g></svg>", alt: {"vi":"Giảm 20% nghĩa là chỉ phải trả 80% giá niêm yết: 250 000 × 0,8 = 200 000 đồng.","en":"A 20% discount means paying 80% of the list price: 250 000 × 0.8 = 200 000 dong."} },
             prompt: q('Đôi giày giá niêm yết 250 000 đồng, đang giảm 20%. Mẹ phải trả bao nhiêu tiền?', 'The shoes have a list price of 250 000 dong and are 20% off. How much does Mum pay?'),
             options: [
               { text: q('200 000 đồng', '200 000 dong'), correct: true, feedback: q('Đúng. 20% của 250 000 là 50 000, còn 250 000 − 50 000 = 200 000 đồng.', 'Right. 20% of 250 000 is 50 000, so 250 000 − 50 000 = 200 000 dong.') },

@@ -136,9 +136,9 @@
       add(el('line', { x1: 30, y1: GY, x2: 30, y2: GY - 4 * PX_PER_M, stroke: '#334155', 'stroke-width': 2 }));
       for (i = 0; i <= 4; i++) {
         add(el('line', { x1: 24, y1: GY - i * PX_PER_M, x2: 36, y2: GY - i * PX_PER_M, stroke: '#334155', 'stroke-width': 2 }));
-        add(el('text', { x: 20, y: GY - i * PX_PER_M + 6, 'text-anchor': 'end', 'font-size': 16, 'font-weight': 800, fill: '#334155', text: String(i) }));
+        add(el('text', { x: 20, y: GY - i * PX_PER_M + 6, 'text-anchor': 'end', 'font-size': 18, 'font-weight': 800, fill: '#334155', text: String(i) }));
       }
-      add(el('text', { x: 42, y: GY - 4 * PX_PER_M - 8, 'font-size': 16, 'font-weight': 800, fill: '#334155', text: 'm' }));
+      add(el('text', { x: 42, y: GY - 4 * PX_PER_M - 8, 'font-size': 18, 'font-weight': 800, fill: '#334155', text: 'm' }));
       /* ladder and platform */
       add(el('line', { x1: X_TOP - 26, y1: GY, x2: X_TOP - 26, y2: topY - 14, stroke: METAL, 'stroke-width': 4 }));
       add(el('line', { x1: X_TOP - 6, y1: GY, x2: X_TOP - 6, y2: topY - 14, stroke: METAL, 'stroke-width': 4 }));
@@ -164,7 +164,7 @@
         add(el('line', { x1: sx, y1: sy, x2: round2(ex - 10 * Math.cos(a2)), y2: round2(ey - 10 * Math.sin(a2)), stroke: C_V, 'stroke-width': 5, 'stroke-linecap': 'round', 'data-role': 'v-arrow', 'data-v': r.v }));
         add(el('path', { d: 'M' + round2(ex) + ',' + round2(ey) + ' L' + round2(ex - 14 * Math.cos(a2) - 7 * Math.sin(a2)) + ',' + round2(ey - 14 * Math.sin(a2) + 7 * Math.cos(a2)) +
           ' L' + round2(ex - 14 * Math.cos(a2) + 7 * Math.sin(a2)) + ',' + round2(ey - 14 * Math.sin(a2) - 7 * Math.cos(a2)) + ' Z', fill: C_V }));
-        add(el('text', { x: round2(ex - L * dx / 2 + 18 * nx), y: round2(ey - L * dy / 2 + 18 * ny), 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: C_V, 'font-style': 'italic', text: 'v' }));
+        add(el('text', { x: round2(ex - L * dx / 2 + 18 * nx), y: round2(ey - L * dy / 2 + 18 * ny), 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: C_V, 'font-style': 'italic', text: 'v' }));
       }
       /* energy bars: one scale for every setting (0,2 per J) */
       [['wt', r.wt, 0, C_WT], ['wd', r.wd, 1, C_WD]].forEach(function (b) {
@@ -184,9 +184,9 @@
       /* dashed frame = the mechanical energy at the start, W0 = 10.m.h0 */
       add(el('rect', { x: BAR_X, y: ROW[2] - BAR_H / 2 - 4, width: round2(w0 * PX_PER_J), height: BAR_H + 8, fill: 'none', stroke: '#334155', 'stroke-width': 2, 'stroke-dasharray': '6 4', 'data-role': 'w0', 'data-j': w0 }));
       add(el('line', { x1: BAR_X, y1: ROW[0] - 20, x2: BAR_X, y2: ROW[2] + 20, stroke: '#334155', 'stroke-width': 2 }));
-      add(el('text', { x: BAR_X + 320, y: H - 12, 'text-anchor': 'end', 'font-size': 16, 'font-weight': 700, fill: '#64748b', text: '1600 J' }));
+      add(el('text', { x: BAR_X + 320, y: H - 12, 'text-anchor': 'end', 'font-size': 18, 'font-weight': 700, fill: '#64748b', text: '1600 J' }));
       add(el('line', { x1: BAR_X + 320, y1: ROW[2] + 18, x2: BAR_X + 320, y2: H - 30, stroke: '#94a3b8', 'stroke-width': 2 }));
-      add(el('text', { x: BAR_X, y: H - 12, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#64748b', text: '0' }));
+      add(el('text', { x: BAR_X, y: H - 12, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#64748b', text: '0' }));
     }
 
     function arrive() {

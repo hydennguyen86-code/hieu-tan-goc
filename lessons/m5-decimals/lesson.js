@@ -94,7 +94,7 @@
   var picDm = card(ruler(20, 18, 10, 36, 20, 'dm', 0) +
     '<path d="M20,38 L20,78 M56,38 L380,78" stroke="' + RED + '" stroke-width="2" stroke-dasharray="6 5"/>' +
     ruler(20, 80, 10, 36, 40, 'cm', 0, '#fb923c') + '<path d="M20,126 v8 h36 v-8" fill="none" stroke="' + RED + '" stroke-width="2.5"/>' +
-    num(44, 158, '1 cm', 22, RED) + num(104, 74, '1 dm', 20, RED) + dn(200, 196, '1 cm = ' + M.fromFraction(1, 100) + ' m', 30), 236);
+    num(44, 158, '1 cm', 22, RED) + num(104, 74, '1 dm', 22, RED) + dn(200, 196, '1 cm = ' + M.fromFraction(1, 100) + ' m', 30), 236);
   var picTwoM = card(num(200, 38, '2 m 45 cm', 32) +
     M.tableSvg([2450], { y: 54, places: 2, noTens: true, noFaint: true, dx: 5, heads: ['', 'm', 'dm', 'cm', 'mm'] }) + dn(200, 210, '= ' + M.formatVi(2.45) + ' m', 30), 250);
 
@@ -118,7 +118,7 @@
     var cols = M.columns({}), c = {}, s = M.tableSvg([], { y: 78 });
     cols.forEach(function (k) { c[k.id] = k.x + k.w / 2; });
     [['thousandths', 'hundredths'], ['hundredths', 'tenths'], ['tenths', 'ones'], ['ones', 'tens']].forEach(function (p) {
-      s += curved(c[p[0]], 74, c[p[1]] + 6, 74, 30, RED) + num((c[p[0]] + c[p[1]]) / 2, 34, '×10', 20, RED);
+      s += curved(c[p[0]], 74, c[p[1]] + 6, 74, 30, RED) + num((c[p[0]] + c[p[1]]) / 2, 34, '×10', 22, RED);
     });
     return s;
   })(), 148);
@@ -171,7 +171,7 @@
     s += panel(y, 150, ['Thêm 0 ở cuối: không đổi', 'Zeros at the end: same value'], grid(28, y + 62, 76, 500, { mode: 'cols' }) + dn(150, y + 108, M.fromFraction(5, 10), 30) +
       num(200, y + 108, '=', 34) + grid(230, y + 62, 76, 500) + dn(350, y + 108, M.fromFraction(50, 100), 30), GREEN);
     y = 576;
-    s += panel(y, 156, ['So từng hàng, từ trái sang', 'Compare place by place'], rich(200, y + 104, [['0,', INK], ['2', RED], ['5 < 0,', INK], ['3', RED]], 44), RED);
+    s += panel(y, 156, ['So từng hàng, từ trái sang', 'Compare place by place'], rich(200, y + 100, [['0,', INK], ['2', RED], ['5 < 0,', INK], ['3', RED]], 44), RED);
     return s + '</svg>';
   })();
 
@@ -180,7 +180,7 @@
 
   KL.registerLesson({
     id: 'm5-decimals',
-    version: 1,
+    version: 3,
     minutes: 30,
     summary: q('Vì sao 0,3 lại lớn hơn 0,25, dù 25 lớn hơn 3? Con sẽ hiểu phần mười, phần trăm, phần nghìn và cách so sánh số thập phân.', 'Why is 0.3 bigger than 0.25, even though 25 is bigger than 3? Learn tenths, hundredths, thousandths and how to compare decimals.'),
 
@@ -441,6 +441,7 @@
             explain: q('1 m 35 cm = 1,35 m.', '1 m 35 cm = 1.35 m.') },
 
           { id: 'a-half', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối phân số 1/2 = 5/10 lớp 4 với số thập phân 0,5 lớp 5\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 4: Phân số thập phân</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 4: Decimal fraction</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">1/2 = 5/10</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Đưa mẫu về 10 phần bằng nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Rewrite over 10 equal parts</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Lớp 5: Số thập phân</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Gr 5: Decimal number</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">5/10 = 0,5</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Chữ số 5 ở hàng phần mười</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Digit 5 sits in tenths place</text></g></svg>", alt: {"vi":"Đổi 1/2 thành phân số thập phân 5/10 rồi viết thành số thập phân 0,5.","en":"Convert 1/2 into the decimal fraction 5/10, which writes as 0.5."} },
             prompt: q('Ở lớp 4 con đã học 1/2 cái bánh, và 1/2 = 5/10. Vậy 1/2 viết thành số thập phân là gì?', 'In grade 4 you met 1/2 of a cake, and 1/2 = 5/10. So what is 1/2 as a decimal?'),
             options: [
               { text: q('0,5', '0.5'), correct: true, feedback: q('Đúng rồi. 1/2 = 5/10 = 0,5, tức 5 cột của hình vuông.', 'Yes! 1/2 = 5/10 = 0.5: 5 columns of the square.') },

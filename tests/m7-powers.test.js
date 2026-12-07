@@ -18,7 +18,7 @@ test('lesson registers, validates clean and stays Bài 3 only', () => {
   assert.ok(lesson, 'lesson loaded');
   assert.equal(KL.validate.lesson(lesson).length, 0, 'validator errors: ' + KL.validate.lesson(lesson).join(' | '));
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   assert.equal(lesson.minutes, 30);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms count');
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);

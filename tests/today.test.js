@@ -258,8 +258,8 @@ test('evidence: on its own, after a hint, still to practise, later re-check; old
   T.addEvidence(p3, 'n5-read', { r: 're-miss', q: 'a-line', lesson: L, src: 'variant' });
   st = T.skillStatus(p3, 'n5-read');
   assert.equal(st.status, 'needs'); assert.deepEqual(st.recheck.ok, false);
-  /* untagged / other subjects: nothing */
-  assert.equal(T.noteAnswer(p3, 's3-heat', KL.lessons['s3-heat'].steps.practice.questions[0].id, { first: true, tries: 1 }), null);
+  /* untagged lesson (every real lesson is now tagged): nothing */
+  assert.equal(T.noteAnswer(p3, 'no-such-lesson', 'p-x', { first: true, tries: 1 }), null);
   /* an older profile: lesson progress alone says nothing; an open mistake says "needs" */
   KL.mastery.start(p7, 'm7-polynomial');
   assert.equal(T.skillStatus(p7, 'poly-value').status, 'unknown');

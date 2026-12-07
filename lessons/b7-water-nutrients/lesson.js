@@ -256,7 +256,7 @@
 
   KL.registerLesson({
     id: 'b7-water-nutrients',
-    version: 2,
+    version: 4,
     owner: 'Qoder-dot9',
     minutes: 40,
     summary: q('Cành rau trong cốc nước sạch vẫn vàng dù đủ nắng. Nước làm được gì cho cơ thể, và chất dinh dưỡng góp phần nào?',
@@ -470,6 +470,20 @@
             explain: q('Ăn quá ít chất béo làm mất năng lượng dự trữ, giảm giữ nhiệt và hạn chế hấp thụ một số vitamin.', 'Very little fat costs stored energy, warmth and the uptake of some vitamins.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Nước (H₂O) từ rễ lên lá', 'Water (H₂O): root to leaf', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Quang hợp: + CO₂, ánh sáng', 'Photosynthesis: + CO₂, light', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#b45309', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Tạo chất hữu cơ và O₂', 'Makes organic matter and O₂', { size: 22, weight: 700, fill: '#b45309' }) +
+                KL.svg.t(200, 316, 'Nước đi vào quá trình quang hợp', 'Water goes into photosynthesis', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp: nước từ rễ lên lá kết hợp với CO2 và ánh sáng làm nguyên liệu tạo chất hữu cơ và oxygen.', 'Bridge diagram to Photosynthesis: water moves from roots to leaves as a raw material with CO2 and light to make organic matter and oxygen.')
+            },
             prompt: q('Bài Quang hợp: lá dùng nước và carbon dioxide để tạo chất hữu cơ. Ở đó nước đóng vai trò nào?',
               'In the photosynthesis lesson a leaf uses water and carbon dioxide to make organic matter. Which job does water do there?'),
             options: [

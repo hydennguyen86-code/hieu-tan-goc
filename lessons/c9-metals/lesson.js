@@ -51,12 +51,12 @@
     });
     return s + KL.svg.arrow(22, 138, 375, 138, GREEN) + KL.svg.arrow(22, 220, 375, 220, GREEN) +
       label(200, 253, 'Hoạt động giảm dần', 'Activity decreases', GREEN, 18) +
-      rect(10, 295, 119, 92, '#f1f5f9', MUTED) + label(69, 325, 'Oxygen', 'Oxygen', MUTED, 17) +
-      label(69, 352, 'Cu → CuO', 'Cu → CuO', MUTED, 16) +
-      rect(141, 295, 119, 92, '#eff6ff', BLUE) + label(200, 325, 'HCl', 'HCl', BLUE, 17) +
-      label(200, 352, 'Zn → H₂', 'Zn → H₂', BLUE, 16) +
-      rect(272, 295, 119, 92, '#ecfdf5', GREEN) + label(332, 325, 'Muối', 'Salt', GREEN, 17) +
-      label(332, 362, 'Fe đẩy Cu', 'Fe displaces Cu', GREEN, 16);
+      rect(10, 295, 119, 92, '#f1f5f9', MUTED) + label(69, 325, 'Oxygen', 'Oxygen', MUTED, 18) +
+      label(69, 352, 'Cu → CuO', 'Cu → CuO', MUTED, 18) +
+      rect(141, 295, 119, 92, '#eff6ff', BLUE) + label(200, 325, 'HCl', 'HCl', BLUE, 18) +
+      label(200, 352, 'Zn → H₂', 'Zn → H₂', BLUE, 18) +
+      rect(272, 295, 119, 92, '#ecfdf5', GREEN) + label(332, 325, 'Muối', 'Salt', GREEN, 18) +
+      label(332, 362, 'Fe đẩy Cu', 'Fe displaces Cu', GREEN, 18);
   })(), 405);
 
   var figPhysical = { svg: physical, alt: q('Hình cắt một đoạn dây điện cho thấy lớp vỏ bọc và lõi đồng bên trong.', 'A cutaway of a wire shows the insulation and the copper core.'),
@@ -85,7 +85,7 @@
   }
 
   KL.registerLesson({
-    id: 'c9-metals', version: 3, minutes: 25,
+    id: 'c9-metals', version: 5, minutes: 25,
     summary: q('Vì sao sắt đẩy được đồng ra khỏi dung dịch muối đồng? Dãy hoạt động hoá học giúp con dự đoán.',
       'Why can iron displace copper from a copper salt solution? Use the activity series to predict it.'),
     terms: [q('ánh kim', 'metallic lustre'), q('tính dẻo', 'malleability'), q('oxide kim loại', 'metal oxide'),
@@ -149,6 +149,8 @@
           { svg: acid, alt: figAcid.alt, text: q('Zn đẩy được hydrogen khỏi HCl loãng.', 'Zn releases hydrogen from dilute HCl.') },
           { svg: displacement, alt: figSalt.alt, text: q('Fe đẩy Cu ra khỏi dung dịch CuSO₄.', 'Fe displaces Cu from CuSO₄ solution.') }
         ]
+      ,
+        links: [{"lesson":"p8-circuits","note":{"vi":"Tính dẫn điện và tính dẻo của kim loại như đồng giải thích vì sao chúng được chọn làm dây dẫn trong mạch điện.","en":"Conductivity and ductility explain why metals like copper are chosen for circuit wires."}},{"lesson":"c8-acids-bases","note":{"vi":"Phản ứng của kim loại với dung dịch acid nối trực tiếp với kiến thức acid ở Hoá học 8.","en":"Metal reactions with acids build directly on Grade 8 acids and bases."}}]
       },
       practice: {
         questions: [
@@ -181,11 +183,11 @@
       apply: {
         intro: q('Con tách riêng câu hỏi về công dụng với câu hỏi về phản ứng.', 'Separate questions about uses from questions about chemical reactions.'),
         questions: [
-          mc('a-wire', 'real-world', q('Tính chất nào giúp đồng làm tốt vai trò lõi dây dẫn điện?', 'Which property makes copper work as the core of an electrical wire?'),
+          Object.assign(mc('a-wire', 'real-world', q('Tính chất nào giúp đồng làm tốt vai trò lõi dây dẫn điện?', 'Which property makes copper work as the core of an electrical wire?'),
             q('Dẫn điện tốt', 'Good electrical conductivity'), [
               [q('Có bề mặt ánh kim', 'A shiny metallic surface'), q('Độ sáng không quyết định dòng điện chạy qua lõi.', 'Shininess does not determine current through the core.')],
               [q('Đứng trước H trong dãy', 'Being before H in the series'), q('Cu đứng sau H. Dãy dự đoán phản ứng, không đo khả năng dẫn điện.', 'Cu is after H. The series predicts reactions, not conductivity.')]
-            ], q('Lõi đồng cho dòng điện đi qua dễ dàng.', 'The copper core lets electric current flow easily.')),
+            ], q('Lõi đồng cho dòng điện đi qua dễ dàng.', 'The copper core lets electric current flow easily.')), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối mạch điện lớp 8 với tính dẫn điện và tính dẻo của kim loại đồng lớp 9\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 8: Mạch điện kín</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 8: Closed circuit</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Cần dây dẫn dòng điện</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Needs wires to carry current</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Dễ kéo sợi và uốn cong</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Easy to draw into wires</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Tính chất vật lí kim loại</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Metal properties</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Đồng dẫn điện tốt &amp; dẻo</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">Copper conducts well &amp; bends</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Ít hao phí, bền khi nối mạch</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">High conductivity &amp; ductility</text></g></svg>", alt: {"vi":"Đồng vừa dẫn điện rất tốt vừa có tính dẻo dễ kéo sợi nên thích hợp làm lõi dây dẫn điện.","en":"Copper conducts electricity well and is ductile, making it ideal for electric wire cores."} } }),
           mc('a-copper', 'real-world', q('Một tấm sắt tiếp xúc với dung dịch CuSO₄ trong phòng học. Lớp nâu đỏ mới có thể là gì?',
             'An iron plate meets CuSO₄ solution in a classroom. What might the new reddish-brown coating be?'),
             q('Đồng kim loại', 'Copper metal'), [

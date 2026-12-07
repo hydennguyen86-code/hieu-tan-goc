@@ -283,7 +283,7 @@ test('widget: organs and tiles stay in sync with the model', () => {
 /* ======================= 5. structure, questions, sources ======================= */
 test('lesson skeleton matches SPEC section 3', () => {
   assert.equal(lesson.id, 'b7-whole-body');
-  assert.equal(lesson.version, 2, 'dot10 rewrote this lesson, so the version moved up');
+  assert.equal(lesson.version, 3, 'dot10 rewrote this lesson, so the version moved up; 06/12: sơ đồ nối kiến thức (version 3)');
   assert.equal(lesson.owner, 'Qoder-dot10');
   assert.ok(lesson.summary.vi.length <= 160, 'hook summary fits one line');
   bi(lesson.summary, 'summary');

@@ -178,26 +178,26 @@
   /* ---------- summary map: the whole lesson around 10 000 ---------- */
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
-      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 146, title[0], title[1], { size: 24, weight: 800, fill: INK }) + T(x + 165, y + 202, sum[0], sum[1], { size: 26, weight: 800, fill: ink });
+      return '<rect x="' + x + '" y="' + y + '" width="368" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 184, y + 146, title[0], title[1], { size: 24, weight: 800, fill: INK }) + T(x + 184, y + 202, sum[0], sum[1], { size: 26, weight: 800, fill: ink });
     }
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>', i, inner = '';
-    for (i = 0; i < 10; i++) inner += SH.rod(52 + i * 11, 40, 7);
-    inner += arrow(176, 75, 214, 75, MUTED) + SH.flat(226, 40, 7);
-    s += cell(20, 20, inner, ['10 nhỏ đổi 1 lớn', '10 small make 1 big'], ['10 chục = 1 trăm', '10 tens = 1 hundred'], TE.ink, HU.ink);
+    var s = '<svg viewBox="0 0 400 1140" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1140" fill="#f8fafc"/>', i, inner = '';
+    s += '<circle cx="200" cy="60" r="46" fill="' + TH.fill + '" stroke="' + TH.ink + '" stroke-width="4"/>' + num(200, 69, '10 000', 24, TH.ink);
+    for (i = 0; i < 10; i++) inner += SH.rod(68 + i * 11, 144, 7);
+    inner += arrow(192, 179, 230, 179, MUTED) + SH.flat(242, 144, 7);
+    s += cell(16, 124, inner, ['10 nhỏ đổi 1 lớn', '10 small make 1 big'], ['10 chục = 1 trăm', '10 tens = 1 hundred'], TE.ink, HU.ink);
     inner = '';
-    M.PLACES.forEach(function (p, k) { var x = 445 + k * 66; inner += rect(x, 50, 60, 72, p.fill, p.ink, 3, 8) + num(x + 30, 102, String(M.digitAt(5327, p.id)), 42, p.ink); });
-    s += cell(410, 20, inner, ['Mỗi hàng một chữ số', 'One digit per place'], ['5 327', '5 327'], TH.ink, INK);
-    inner = '<text x="185" y="350" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">5 <tspan fill="' + RED + '">0</tspan>99</text>' +
-      '<text x="185" y="402" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">5 <tspan fill="' + RED + '">1</tspan>00</text>';
-    s += cell(20, 300, inner, ['So từ hàng nghìn', 'Compare from the left'], ['5 099 < 5 100', '5 099 < 5 100'], BLUE, BLUE);
-    inner = '<line x1="440" y1="370" x2="710" y2="370" stroke="' + INK + '" stroke-width="3"/>' +
-      '<line x1="465" y1="354" x2="465" y2="386" stroke="' + INK + '" stroke-width="5"/><line x1="685" y1="354" x2="685" y2="386" stroke="' + INK + '" stroke-width="5"/>' +
-      '<line x1="575" y1="358" x2="575" y2="382" stroke="' + INK + '" stroke-width="3" stroke-dasharray="5 4"/>' +
-      '<circle cx="575" cy="370" r="9" fill="' + RED + '"/>' + arrow(583, 342, 680, 342, GREEN) + num(575, 328, '4 350', 24, RED) +
-      num(465, 414, '4 300', 22, INK) + num(685, 414, '4 400', 22, GREEN);
-    s += cell(410, 300, inner, ['Từ 5 thì làm tròn lên', '5 or more: round up'], ['4 350 → 4 400', '4 350 → 4 400'], ORANGE, GREEN);
-    s += '<circle cx="380" cy="280" r="46" fill="' + TH.fill + '" stroke="' + TH.ink + '" stroke-width="4"/>' + num(380, 289, '10 000', 24, TH.ink);
+    M.PLACES.forEach(function (p, k) { var x = 70 + k * 66; inner += rect(x, 408, 60, 72, p.fill, p.ink, 3, 8) + num(x + 30, 460, String(M.digitAt(5327, p.id)), 42, p.ink); });
+    s += cell(16, 378, inner, ['Mỗi hàng một chữ số', 'One digit per place'], ['5 327', '5 327'], TH.ink, INK);
+    inner = '<text x="200" y="682" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">5 <tspan fill="' + RED + '">0</tspan>99</text>' +
+      '<text x="200" y="734" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">5 <tspan fill="' + RED + '">1</tspan>00</text>';
+    s += cell(16, 632, inner, ['So từ hàng nghìn', 'Compare from the left'], ['5 099 < 5 100', '5 099 < 5 100'], BLUE, BLUE);
+    inner = '<line x1="65" y1="956" x2="335" y2="956" stroke="' + INK + '" stroke-width="3"/>' +
+      '<line x1="90" y1="940" x2="90" y2="972" stroke="' + INK + '" stroke-width="5"/><line x1="310" y1="940" x2="310" y2="972" stroke="' + INK + '" stroke-width="5"/>' +
+      '<line x1="200" y1="944" x2="200" y2="968" stroke="' + INK + '" stroke-width="3" stroke-dasharray="5 4"/>' +
+      '<circle cx="200" cy="956" r="9" fill="' + RED + '"/>' + arrow(208, 928, 305, 928, GREEN) + num(200, 914, '4 350', 24, RED) +
+      num(90, 1000, '4 300', 22, INK) + num(310, 1000, '4 400', 22, GREEN);
+    s += cell(16, 886, inner, ['Từ 5 thì làm tròn lên', '5 or more: round up'], ['4 350 → 4 400', '4 350 → 4 400'], ORANGE, GREEN);
     return s + '</svg>';
   })();
 
@@ -214,7 +214,7 @@
 
   KL.registerLesson({
     id: 'm3-numbers-10000',
-    version: 2,
+    version: 4,
     minutes: 20,
     summary: q('Cô đọc “hai nghìn không trăm linh năm”, con viết thế nào? Cùng xây số bằng khối đếm đến 10 000.', 'The teacher says “two thousand five”. How do you write it? Build numbers up to 10 000 with blocks.'),
 
@@ -461,7 +461,8 @@
           alt: q('10 tờ 1 000 đồng bằng 1 tờ 10 000 đồng (hình vẽ đơn giản).', '10 notes of 1 000 dong equal 1 note of 10 000 dong (simple drawing).'),
           caption: q('10 tờ 1 000 đồng = 10 000 đồng.', '10 notes of 1 000 dong = 10 000 dong.') },
         questions: [
-          { id: 'a-money', type: 'mcq', kind: 'real-world',
+          { id: 'a-money', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối mệnh giá tiền với cấu tạo hàng nghìn và chục nghìn\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài Tiền Việt Nam</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Money lesson</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">1 tờ 10 000 đồng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">1 note of 10 000 dong</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Đổi sang các tờ 1 000 đồng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Change into 1 000 dong notes</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Cấu tạo số đến 10 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Place value to 10 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">10 nghìn = 10 × 1 nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">10 thousand = 10 × 1 thousand</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">10 tờ 1 000 ghép thành 10 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">10 notes of 1 000 make 10 000</text></g></svg>", alt: {"vi":"Một tờ 10 000 đồng bằng 10 tờ 1 000 đồng, giống như 1 chục nghìn bằng 10 nghìn.","en":"One 10 000 dong note equals ten 1 000 dong notes, just as 1 ten-thousand equals 10 thousands."} },
             prompt: q('Mẹ đổi 1 tờ 10 000 đồng lấy các tờ 1 000 đồng. Mẹ được mấy tờ?', 'Mum changes one 10 000 dong note into 1 000 dong notes. How many notes does she get?'),
             options: [
               { text: q('10 tờ', '10 notes'), correct: true, feedback: q('Đúng. 10 nghìn là 10 000, nên đổi được 10 tờ 1 000 đồng.', 'Right. 10 thousands is 10 000, so she gets ten 1 000 dong notes.') },

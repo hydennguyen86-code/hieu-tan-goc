@@ -59,24 +59,24 @@
   }
 
   /** Half protractor, flat side on the line y = cy, centre (cx, cy), radius R.
-   *  o: { num (number size, default 18), inner/outer (false hides that ring's numbers), mark: { inner: value, outer: value, color, innerColor?, outerColor? } circles a number,
+   *  o: { num (number size, default 22), inner/outer (false hides that ring's numbers), mark: { inner: value, outer: value, color, innerColor?, outerColor? } circles a number,
    *       inside: markup drawn over the protractor but UNDER its numbers (the angle), so a side never hides a number }. */
   function protractorSvg(cx, cy, R, o) {
     o = o || {};
-    var num = o.num || 18, ro = R - 30, ri = R - 30 - num * 1.75, s = '<g class="protractor">', d, p, q;
+    var num = o.num || 22, ro = R - 30 - num * 0.32, ri = ro - num * 1.85, rm = Math.max(0.5, (ro + ri) / 2), s = '<g class="protractor">', d, p, q;   // outer numbers about 4 clear of the ticks; rm = the thin arc between the rings
     s += '<path d="M' + (cx - R) + ',' + cy + ' A' + R + ',' + R + ' 0 0 1 ' + (cx + R) + ',' + cy + ' Z" fill="#e0f2fe" fill-opacity="0.75" stroke="#0369a1" stroke-width="2.5"/>';
-    s += '<path d="M' + (cx - R + 30 + num * 0.9) + ',' + cy + ' A' + (R - 30 - num * 0.9) + ',' + (R - 30 - num * 0.9) + ' 0 0 1 ' + (cx + R - 30 - num * 0.9) + ',' + cy + '" fill="none" stroke="#7dd3fc" stroke-width="1.5"/>';
+    s += '<path d="M' + (cx - rm) + ',' + cy + ' A' + rm + ',' + rm + ' 0 0 1 ' + (cx + rm) + ',' + cy + '" fill="none" stroke="#7dd3fc" stroke-width="1.5"/>';
     for (d = 0; d <= 180; d += 5) {
       p = pt(cx, cy, R, d); q = pt(cx, cy, R - (d % 10 === 0 ? 14 : 8), d);
       s += line(p, q, '#0369a1', d % 30 === 0 ? 2.5 : 1.5);
     }
     function label(r, a, value, color, ring) {
       var c = pt(cx, cy, r, a), y = c.y + num * 0.36;
-      if (a === 0 || a === 180) y = cy - num * 0.35;   // keep 0 and 180 above the flat edge
+      if (a === 0 || a === 180) y = cy - num * 0.2;   // keep 0 and 180 above the flat edge
       var mark = o.mark && o.mark[ring] === value;
       var mc = (o.mark && o.mark[ring + 'Color']) || (o.mark && o.mark.color) || color;
       return (mark ? '<circle class="mark-' + ring + '" cx="' + c.x + '" cy="' + f1(y - num * 0.36) + '" r="' + f1(num * 1.05) + '" fill="#ffffff" stroke="' + mc + '" stroke-width="3.5"/>' : '') +
-        '<text x="' + c.x + '" y="' + f1(y) + '" text-anchor="middle" font-size="' + num + '" font-weight="800" fill="' + color + '" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" class="ring-' + ring + '">' + value + '</text>';
+        '<text x="' + c.x + '" y="' + f1(y) + '" text-anchor="middle" font-size="' + num + '" font-weight="800" fill="' + color + '" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round" class="ring-' + ring + '">' + value + '</text>';
     }
     s += o.inside || '';
     for (d = 0; d <= 180; d += 30) {

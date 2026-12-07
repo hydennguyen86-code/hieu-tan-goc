@@ -18,7 +18,7 @@
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 16, weight: 800, fill: color || INK, anchor: anchor }); }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK, anchor: anchor }); }
   function italic(s) { return '<g font-style="italic">' + s + '</g>'; }
   function box(x, y, w, h, fill, stroke, dash) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="7 5"' : '') + '/>';
@@ -63,20 +63,20 @@
     var x = 6 + i * 13, y = 6 + i * 42, w = 388 - 2 * i * 13, bottom = 364 - i * 4;
     var vi = RANK_VI[i] + ' ' + LION.viPath[i] + (i === 5 ? ' (' + LION.path[5] + ')' : '');
     return '<g class="rank" data-rank="' + r.id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (bottom - y) + '" rx="14" fill="' + RANK_FILL[i] + '" stroke="' + RANK_LINE[i] + '" stroke-width="2.5"/>' +
-      lab(x + 12, y + 22, vi, RANK_EN[i] + ' ' + LION.path[i], INK, 16, 'start') + '</g>';
+      lab(x + 12, y + 22, vi, RANK_EN[i] + ' ' + LION.path[i], INK, 18, 'start') + '</g>';
   }).join('') + face('lion', 286, 304, 0.95));
 
   /* ---------- lion, tiger, house cat: who shares the smaller rank? ---------- */
   var picCats = svg(400, 270,
     face('lion', 70, 56, 1.05) + face('tiger', 200, 58, 1.05) + face('cat', 330, 64, 1) +
     lab(70, 116, 'sư tử', 'lion') + lab(200, 116, 'hổ', 'tiger') + lab(330, 116, 'mèo nhà', 'house cat') +
-    italic(T(70, 158, 'Panthera leo', 'Panthera leo', { size: 16, weight: 700, fill: PURPLE }) + T(200, 158, 'Panthera tigris', 'Panthera tigris', { size: 16, weight: 700, fill: PURPLE }) +
-      T(330, 158, 'Felis catus', 'Felis catus', { size: 16, weight: 700, fill: PURPLE })) +
+    italic(T(70, 158, 'Panthera leo', 'Panthera leo', { size: 18, weight: 700, fill: PURPLE }) + T(200, 158, 'Panthera tigris', 'Panthera tigris', { size: 18, weight: 700, fill: PURPLE }) +
+      T(330, 158, 'Felis catus', 'Felis catus', { size: 18, weight: 700, fill: PURPLE })) +
     '<path d="M22,168 L22,176 L248,176 L248,168" fill="none" stroke="' + BLUE + '" stroke-width="3"/>' + lab(135, 198, 'cùng giống Panthera', 'same genus Panthera', BLUE) +
     '<path d="M14,214 L14,222 L386,222 L386,214" fill="none" stroke="' + GREEN + '" stroke-width="3"/>' + lab(200, 244, 'cùng họ Mèo (Felidae)', 'same family Felidae', GREEN));
 
   /* ---------- the scientific name: genus + species ---------- */
-  var picSci = card(face('lion', 46, 48, 0.75) + lab(84, 42, 'Tên địa phương: sư tử', 'Local name: lion', INK, 16, 'start') +
+  var picSci = card(face('lion', 46, 48, 0.75) + lab(84, 42, 'Tên địa phương: sư tử', 'Local name: lion', INK, 18, 'start') +
     italic(T(228, 104, 'Panthera', 'Panthera', { size: 34, weight: 800, fill: PURPLE, anchor: 'end' }) + T(244, 104, 'leo', 'leo', { size: 34, weight: 800, fill: '#be185d', anchor: 'start' })) +
     '<path d="M82,112 L82,120 L226,120 L226,112 M246,112 L246,120 L300,120 L300,112" fill="none" stroke="' + MUTED + '" stroke-width="3"/>' +
     lab(150, 146, 'tên giống (chi)', 'genus name', PURPLE) + lab(150, 186, 'viết hoa chữ đầu', 'capital first letter', PURPLE) +
@@ -85,7 +85,7 @@
   /* ---------- five kingdoms ---------- */
   var picProk = card('<path d="M200,20 L200,200" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="8 6"/>' +
     bacterium(100, 66, 1.6) + lab(100, 136, 'Khởi sinh', 'Monera', GREEN, 18) + lab(100, 176, 'đơn bào, nhân sơ', 'one cell, prokaryotic', INK) +
-    cell(300, 66, 1.5) + '<path d="M310,66 L338,84" stroke="' + PURPLE + '" stroke-width="2"/>' + lab(366, 98, 'nhân', 'nucleus', PURPLE, 16) +
+    cell(300, 66, 1.5) + '<path d="M310,66 L338,84" stroke="' + PURPLE + '" stroke-width="2"/>' + lab(366, 98, 'nhân', 'nucleus', PURPLE, 18) +
     lab(300, 136, 'Bốn giới còn lại', 'The other four kingdoms', INK, 18) + lab(300, 176, 'nhân thực', 'eukaryotic', PURPLE), 220);
   var picProtist = card(paramecium(105, 70, 1.8) + amoeba(295, 70, 1.7) +
     lab(105, 136, 'trùng giày', 'paramecium') + lab(295, 136, 'trùng biến hình', 'amoeba') +
@@ -99,7 +99,7 @@
   var KG_POS = [[70, 46], [200, 46], [330, 46], [135, 160], [265, 160]];
   var picFive = svg(400, 240, M.KINGDOMS.map(function (k, i) {
     var p = KG_POS[i];
-    return KG_PIC[i](p[0], p[1], 1.05) + lab(p[0], p[1] + 54, k.vi, k.en, INK, 17);
+    return KG_PIC[i](p[0], p[1], 1.05) + lab(p[0], p[1] + 54, k.vi, k.en, INK, 18);
   }).join(''));
 
   /* ---------- the dichotomous key, step by step (drawn by the lab's own key renderer) ---------- */
@@ -114,14 +114,14 @@
   /* ---------- summary map ---------- */
   var figMap = (function () {
     function cellBox(x, y, inner, t1, t2, color) {
-      return box(x, y, 186, 210, '#fff', color) + inner + lab(x + 93, y + 150, t1[0], t1[1], color, 17) + lab(x + 93, y + 186, t2[0], t2[1], INK, 16);
+      return box(x, y, 186, 210, '#fff', color) + inner + lab(x + 93, y + 150, t1[0], t1[1], color, 18) + lab(x + 93, y + 186, t2[0], t2[1], INK, 18);
     }
     var bars = '';
     for (var i = 0; i < 7; i++) bars += '<rect x="' + (101 - (75 - i * 8)) + '" y="' + (92 + i * 15) + '" width="' + (150 - i * 16) + '" height="12" rx="5" fill="' + RANK_FILL[i] + '" stroke="' + RANK_LINE[i] + '" stroke-width="2"/>';
     var five = [[244, 110], [299, 110], [354, 110], [271, 162], [326, 162]].map(function (p, i) { return KG_PIC[i](p[0], p[1], 0.6); }).join('');
     var mini = '<path d="M101,346 L101,356 M56,356 L146,356 M56,356 L56,384 M146,356 L146,384" stroke="#94a3b8" stroke-width="3" fill="none"/>' +
       '<g class="en"><rect x="56" y="320" width="90" height="26" rx="10" fill="#e0e7ff"/></g><rect x="56" y="302" width="90" height="27" rx="12" fill="#e0e7ff"/>' +
-      T(101, 321, 'Có cánh?', 'Wings?', { size: 16, weight: 800, fill: INK }) +
+      T(101, 321, 'Có cánh?', 'Wings?', { size: 18, weight: 800, fill: INK }) +
       D.yes(56, 370) + D.no(146, 370) + animal('bird', 56, 406, 0.72) + animal('fish', 146, 406, 0.72);
     return svg(400, 510, lab(200, 34, 'Phân loại sinh vật', 'Classifying living things', INK, 22) +
       cellBox(8, 72, bars, ['Giới → … → loài', 'Kingdom → … → species'], ['7 đơn vị phân loại', '7 ranks'], '#b45309') +
@@ -133,7 +133,7 @@
 
   KL.registerLesson({
     id: 'b6-classification',
-    version: 1,
+    version: 3,
     minutes: 30,
     summary: q('Trên Trái Đất có hàng triệu loài sinh vật. Làm sao các nhà khoa học xếp chúng gọn gàng, và làm sao gọi đúng tên một con vật lạ?',
       'There are millions of kinds of living things on Earth. How do scientists sort them neatly, and how can you name an animal you have never seen?'),
@@ -277,6 +277,10 @@
             text: q('Tên khoa học: tên giống (chi) rồi tên loài.', 'Scientific name: genus, then species.') },
           { svg: picKey, alt: KEY_ALT,
             text: q('Khoá lưỡng phân: mỗi bước tách hai nhóm bằng một đặc điểm đối lập.', 'Dichotomous key: each step splits in two by one opposite feature.') }
+        ],
+        links: [
+          { lesson: 'b6-cells', note: q('Phân biệt tế bào nhân sơ và nhân thực ở bài Tế bào giúp tách giới Khởi sinh khỏi bốn giới sinh vật còn lại.', 'Telling prokaryotic from eukaryotic cells in the Cells lesson separates Monera from the other four kingdoms.') },
+          { lesson: 's3-animal-parts', note: q('Đặc điểm bên ngoài của động vật (chân, cánh, lông, vảy) là cơ sở để lập khoá lưỡng phân.', 'External animal traits (legs, wings, feathers, scales) are the basis for building a dichotomous key.') }
         ]
       },
 
@@ -306,7 +310,21 @@
             ],
             explain: q('Nấm không tự làm ra chất dinh dưỡng như cây, nên nấm ở giới riêng.', 'Fungi cannot make their own food like plants, so they have their own kingdom.') },
 
-          { id: 'p-bacteria', type: 'mcq', kind: 'explain',
+          { id: 'p-bacteria', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Tế bào nhân sơ (bài Tế bào)', 'Prokaryotic cell (Cells)', { size: 22, weight: 700, fill: '#b45309' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Vi khuẩn: đơn bào', 'Bacteria: one cell', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Giới Khởi sinh (5 giới)', 'Kingdom Monera (5 kingdoms)', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(200, 316, 'Nhân sơ → giới Khởi sinh', 'Prokaryote → kingdom Monera', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Tế bào: đặc điểm tế bào nhân sơ và đơn bào giúp xếp vi khuẩn vào giới Khởi sinh trong 5 giới sinh vật.', 'Bridge diagram to Cells: prokaryotic single-celled structure places bacteria in kingdom Monera among the 5 kingdoms.')
+            },
             prompt: q('Vi khuẩn là cơ thể đơn bào, nhân sơ. Vi khuẩn thuộc giới nào?', 'A bacterium is single-celled and prokaryotic. Which kingdom is it in?'),
             options: [
               { text: q('Giới Khởi sinh', 'Monera'), correct: true, feedback: q('Đúng. Chỉ giới Khởi sinh có tế bào nhân sơ (chưa có nhân hoàn chỉnh).', 'Right. Only Monera has prokaryotic cells (no true nucleus).') },

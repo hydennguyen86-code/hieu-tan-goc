@@ -34,7 +34,7 @@
     s += L(340, y(3) - 12, '?', PURPLE, 22);
     s += box(420, 70, 220, 130, '#ffffff', PURPLE);
     s += T(530, 100, 'Đêm qua: −2°C', 'Last night: -2°C', { size: 15, weight: 800, fill: INK });
-    s += T(530, 136, 'Trưa nay ấm thêm 5°C', 'Noon: 5°C warmer', { size: 14, weight: 700, fill: INK });
+    s += T(530, 136, 'Trưa nay ấm thêm 5°C', 'Noon: 5°C warmer', { size: 15, weight: 700, fill: INK });
     s += T(530, 172, 'Nhiệt độ mới = ?', 'New temperature = ?', { size: 15, weight: 800, fill: PURPLE });
     return s + '</svg>';
   })();
@@ -50,11 +50,11 @@
       if (big) s += L(x(v), 162, String(v).replace('-', '−'), INK, 18);
     }
     s += '<path d="M' + x(-1.5) + ',130 A145,62 0 0 1 ' + x(1.5) + ',130" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
-    s += T(350, 52, 'hai số đối cách đều 0', 'opposites: same distance to 0', { size: 14, weight: 700, fill: PURPLE });
+    s += T(350, 36, 'hai số đối cách đều 0', 'opposites: same distance to 0', { size: 16, weight: 700, fill: PURPLE });
     s += dot(x(-1.5), 130, 6, BLUE) + L(x(-1.5), 100, '−3/2', '#1d4ed8', 18);
     s += dot(x(1.5), 130, 6, BLUE) + L(x(1.5), 100, '3/2', '#1d4ed8', 18);
     s += dot(x(0.5), 130, 6, ORANGE) + L(x(0.5), 196, '1/2 = 0,5', '#c2410c', 16);
-    s += T(350, 226, 'Mỗi số hữu tỉ là một điểm. Chia đơn vị thành b phần để đặt a/b (b > 0)', 'To plot a/b (b > 0), split each unit into b equal parts', { size: 13.5, weight: 700, fill: MUTED });
+    s += T(350, 226, 'Mỗi số hữu tỉ là một điểm. Chia đơn vị thành b phần để đặt a/b (b > 0)', 'To plot a/b (b > 0), split each unit into b equal parts', { size: 16, weight: 700, fill: MUTED });
     return s + '</svg>';
   })();
 
@@ -83,7 +83,7 @@
     bar(60, 1 / 2, BLUE); bar(120, 1 / 3, ORANGE); bar(180, 5 / 6, GREEN);
     for (var k = 1; k < 6; k++) s += ln(x0 + k * 80, 50, x0 + k * 80, 224, MUTED, 2.5, '5 5');
     s += L(60, 82, '1/2', '#1d4ed8', 18) + L(60, 142, '1/3', '#c2410c', 18) + L(60, 202, '5/6', '#14532d', 18);
-    s += L(x0 + 120, 240, '3/6', '#14532d', 15) + L(x0 + 320, 240, '2/6', '#14532d', 15);
+    s += L(x0 + 120, 240, '3/6', '#14532d', 16) + L(x0 + 320, 240, '2/6', '#14532d', 16);
     s += T(350, 266, '1/2 + 1/3 = 3/6 + 2/6 = 5/6', '1/2 + 1/3 = 3/6 + 2/6 = 5/6', { size: 17, weight: 800, fill: INK });
     return s + '</svg>';
   })();
@@ -96,11 +96,11 @@
     s += '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="' + ch + '" fill="' + GREEN + '" fill-opacity="0.75"/>';
     for (var i = 0; i <= 3; i++) s += ln(x + i * cw, y, x + i * cw, y + 2 * ch, INK, 2.5);
     for (var j = 0; j <= 2; j++) s += ln(x, y + j * ch, x + 3 * cw, y + j * ch, INK, 2.5);
-    s += T(x + cw / 2, 30, '1/3 của hình', '1/3 of the shape', { size: 18, weight: 800, fill: '#c2410c' });
-    s += T(x + cw / 2, y + 40, 'phần lấy', 'taken', { size: 16, weight: 700, fill: '#052e16' });
+    s += T(x + cw / 2, 24, '1/3 của hình', '1/3 of the shape', { size: 18, weight: 800, fill: '#c2410c' });
+    s += T(x - 12, y + 44, 'phần lấy', 'taken', { size: 18, weight: 800, fill: GREEN, anchor: 'end' });   // beside the green cell: the cell is too narrow for the words
     s += box(380, 60, 240, 150, '#ffffff', PURPLE);
-    s += T(500, 128, '1/2 của 1/3', '1/2 of 1/3', { size: 22, weight: 800, fill: PURPLE });
-    s += T(500, 168, 'là mấy phần?', 'is what fraction?', { size: 22, weight: 800, fill: PURPLE });
+    s += T(500, 104, '1/2 của 1/3', '1/2 of 1/3', { size: 22, weight: 800, fill: PURPLE });
+    s += T(500, 162, 'là mấy phần?', 'is what fraction?', { size: 22, weight: 800, fill: PURPLE });
     return s + '</svg>';
   })();
 
@@ -149,7 +149,7 @@
     var s = ln(40, 120, 168, 120, '#cbd5e1', 3, '7 6') + ln(180, 120, 366, 120, INK, 3.5) + '<path d="M376,120 l-11,-6 l0,12 z" fill="' + INK + '"/>';
     [0, 1, 2, 3].forEach(function (k) { var x = 180 + 50 * k; s += ln(x, 110, x, 130, INK, 3) + dot(x, 120, 7, PURPLE) + L(x, 156, String(k), INK, 18); });
     s += T(270, 70, 'đếm đồ vật', 'counting things', { size: 18, weight: 800, fill: PURPLE });
-    s += L(104, 106, '?', RED, 30) + L(104, 160, '−2°C ?', RED, 18) + T(104, 192, 'nợ 5 nghìn ?', 'owe 5 thousand ?', { size: 16, weight: 800, fill: RED });
+    s += L(104, 106, '?', RED, 30) + L(104, 160, '−2°C ?', RED, 18) + T(104, 192, 'nợ 5 nghìn ?', 'owe 5 thousand ?', { size: 18, weight: 800, fill: RED });
     return pic(s);
   })();
   var picInt = (function () {
@@ -246,7 +246,7 @@
   var picDebt = (function () {
     var n = nl(40, 330, 130, -6, 1, 1), s = n.s;
     s += dot(n.X(-5), 130, 8, RED) + dot(n.X(-2), 130, 8, ORANGE);
-    s += T(n.X(-5), 70, 'nợ 5 nghìn', 'owe 5 thousand', { size: 16, weight: 800, fill: RED }) + T(n.X(-2), 70, 'nợ 2 nghìn', 'owe 2 thousand', { size: 16, weight: 800, fill: '#c2410c' });
+    s += T(n.X(-5), 70, 'nợ 5 nghìn', 'owe 5 thousand', { size: 18, weight: 800, fill: RED }) + T(n.X(-2), 70, 'nợ 2 nghìn', 'owe 2 thousand', { size: 18, weight: 800, fill: '#c2410c' });
     s += L(200, 206, '−5 < −2', INK, 26);
     return pic(s);
   })();
@@ -270,11 +270,11 @@
         T(x + 125, y + 212, vi, en, { size: 17, weight: 800, fill: ink || INK });
     }
     s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M275,110 L260,110"/><path d="M485,110 L500,110"/><path d="M300,200 L260,300"/><path d="M460,200 L500,300"/><path d="M380,200 L380,300"/></g>';
-    var a = nl(40, 210, 110, -2, 2, 2, { labels: [-2, -1, 0, 1, 2], ls: 16 });
+    var a = nl(40, 210, 110, -2, 2, 2, { labels: [-2, -1, 0, 1, 2], ls: 17 });
     s += cell(10, 10, BLUE, a.s + '<path d="M' + a.X(-1.5) + ',102 A64,52 0 0 1 ' + a.X(1.5) + ',102" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="6 5"/>' +
       dot(a.X(-1.5), 110, 7, BLUE) + dot(a.X(1.5), 110, 7, BLUE) + L(a.X(-1.5) - 20, 84, '−3/2', '#1d4ed8', 17) + L(a.X(1.5) + 18, 84, '3/2', '#1d4ed8', 17),
       'Mỗi số một điểm', 'One point each', '#1d4ed8');
-    var b = nl(530, 700, 110, -6, 0, 1, { labels: [-6, -5, -4, -3, -2, -1, 0], ls: 16 });
+    var b = nl(530, 700, 110, -6, 0, 1, { labels: [-6, -5, -4, -3, -2, -1, 0], ls: 17 });
     s += cell(500, 10, BLUE, b.s + dot(b.X(-5), 110, 7, RED) + dot(b.X(-2), 110, 7, ORANGE) + L(625, 64, '−5 < −2', INK, 22),
       'Bên phải lớn hơn', 'Right is greater', '#1d4ed8');
     s += cell(10, 280, ORANGE, bar(40, 320, 190, 40, 6, [[0, 3, BLUE], [3, 5, ORANGE]]) + L(135, 420, '3/6 + 2/6 = 5/6', INK, 20),
@@ -284,7 +284,7 @@
     s += '<rect x="275" y="40" width="210" height="160" rx="20" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
       T(380, 84, 'SỐ HỮU TỈ', 'RATIONAL NUMBERS', { size: 22, weight: 800, fill: '#4c1d95' }) + L(380, 146, 'a/b, b ≠ 0', INK, 22) + L(380, 182, '5 = 5/1', PURPLE, 20);
     s += '<rect x="275" y="300" width="210" height="190" rx="18" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      L(380, 372, '1/2 + 1/3 ≠ 2/5', RED, 21) + cross(369, 316, RED) + T(380, 430, 'Không cộng mẫu với mẫu', 'Never add the bottoms', { size: 16, weight: 800, fill: RED });
+      L(380, 372, '1/2 + 1/3 ≠ 2/5', RED, 21) + cross(369, 316, RED) + T(380, 430, 'Không cộng hai mẫu', 'Never add the bottoms', { size: 17, weight: 800, fill: RED });
     return s + '</svg>';
   })();
 
@@ -292,7 +292,7 @@
   var figGauge = (function () {
     var s = '<svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="300" fill="#f8fafc"/>';
     function y(m) { return 150 - 100 * m; }
-    s += T(330, 24, 'Trạm đo mực nước sông', 'River level gauge', { size: 16, weight: 800, fill: INK });
+    s += T(330, 18, 'Trạm đo mực nước sông', 'River level gauge', { size: 16, weight: 800, fill: INK });
     s += '<rect x="120" y="40" width="200" height="220" fill="#eff6ff" stroke="' + INK + '" stroke-width="2.5"/>';
     s += '<rect x="122" y="' + y(-0.5) + '" width="196" height="' + (258 - y(-0.5)) + '" fill="' + BLUE + '" fill-opacity="0.45"/>';
     for (var m = -1; m <= 1; m += 0.25) {
@@ -301,7 +301,7 @@
     }
     s += L(96, y(-0.5) + 6, '−1/2 m', '#1d4ed8', 15, 'end');
     s += ln(120, y(0), 320, y(0), PURPLE, 3, '7 5');
-    s += T(98, y(0) + 5, 'vạch chuẩn 0', 'mark 0', { size: 13, weight: 800, fill: PURPLE, anchor: 'end' });
+    s += T(98, y(0) + 5, 'vạch chuẩn 0', 'mark 0', { size: 15, weight: 800, fill: PURPLE, anchor: 'end' });
     s += box(460, 70, 180, 110, '#ffffff', PURPLE);
     s += T(550, 100, 'Dâng thêm 3/4 m', 'Rises 3/4 m', { size: 18, weight: 800, fill: GREEN });
     s += T(550, 146, 'Mực mới ở đâu?', 'New level where?', { size: 18, weight: 800, fill: PURPLE });
@@ -310,7 +310,7 @@
 
   KL.registerLesson({
     id: 'm7-rational',
-    version: 2,
+    version: 4,
     minutes: 34,
     summary: { vi: 'Vì sao nợ 5 nghìn lại "nhỏ hơn" nợ 2 nghìn, và vì sao cộng 1/2 với 1/3 không thể ra 2/5.', en: 'Why owing 5 thousand is "less" than owing 2 thousand, and why adding 1/2 and 1/3 cannot give 2/5.' },
 
@@ -576,7 +576,8 @@
           alt: { vi: 'Bể trạm đo mực nước: vạch chuẩn 0 ở giữa, mực nước đang ở −1/2 m. Khung bên phải: nước dâng thêm 3/4 m, mực mới ở đâu?', en: 'A gauge tank: mark 0 in the middle, the level at −1/2 m. Box on the right: the water rises 3/4 m; where is the new level?' },
           caption: { vi: 'Mực nước dưới vạch là số âm, dâng lên là cộng số dương.', en: 'Below the mark is negative; rising adds a positive.' } },
         questions: [
-          { id: 'a-bank', type: 'mcq', kind: 'real-world',
+          { id: 'a-bank', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối trục số âm dương với số dư tài khoản ngân hàng\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Có 200 → chi 250</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Have 200 → spend 250</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">200 − 250 = −50</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Dư nợ 50 nghìn (số âm)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Overdrawn by 50k (negative)</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Cộng trừ số hữu tỉ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Rational addition</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">Trục số đi sang trái</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">Move left on the number line</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Trừ thêm phí → âm sâu hơn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Subtract fee → more negative</text></g></svg>", alt: {"vi":"Chi vượt số tiền đang có đưa số dư sang phần âm trên trục số hữu tỉ.","en":"Spending more than the balance moves the account into the negative side of the number line."} },
             prompt: { vi: 'Tài khoản của bố có 200 nghìn đồng. Bố trả tiền điện 250 nghìn, và ngân hàng cho phép tài khoản bị âm (gọi là thấu chi). Số dư mới là bao nhiêu?', en: 'Dad\'s account holds 200 thousand dong. He pays a 250 thousand electricity bill (overdraft allowed). What is the new balance?' },
             options: [
               { text: { vi: '−50 nghìn (âm 50 nghìn)', en: '-50 thousand (negative 50 thousand)' }, correct: true, feedback: { vi: '200 − 250 = −50. Trả nhiều hơn số tiền đang có thì tài khoản bị âm, tức là bố nợ ngân hàng 50 nghìn.', en: '200 - 250 = -50: paying more than you hold makes the balance negative, i.e. Dad owes the bank 50 thousand.' } },

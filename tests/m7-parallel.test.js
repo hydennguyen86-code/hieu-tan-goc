@@ -108,3 +108,18 @@ test('dragging b: direction of the dragged ray gives back the tilt (either end),
   assert.equal(m.tiltFromDir(80), 30); assert.equal(m.tiltFromDir(-80), -30);
   assert.equal(m.clampGamma(10), 40); assert.equal(m.clampGamma(200), 140);
 });
+
+test('"looks parallel" picture: the tilt written in its caption and alt is the tilt actually drawn (2°)', () => {
+  const S = KL.lessons['m7-parallel'].steps, uses = [];
+  (function walk(v) { if (!v || typeof v !== 'object') return; if (Array.isArray(v)) return v.forEach(walk);
+    if (typeof v.svg === 'string' && /x1="60" y1="96" x2="340"/.test(v.svg)) uses.push(v); Object.keys(v).forEach((k) => k !== 'svg' && walk(v[k])); })(S);
+  assert.ok(uses.length >= 2, 'picLooks is used in why and in the key points');
+  uses.forEach((u) => {
+    const mm = u.svg.match(/<line x1="60" y1="96" x2="340" y2="([\d.]+)"/);
+    const drawn = Math.atan((96 - Number(mm[1])) / 280) / RAD;
+    [u.alt, u.caption, u.text].filter(Boolean).forEach((t) => ['vi', 'en'].forEach((l) => {
+      (t[l].match(/(\d+)°/g) || []).forEach((d) => assert.ok(Math.abs(parseInt(d, 10) - drawn) < 0.05, l + ': "' + t[l] + '" says ' + d + ' but the drawing is ' + drawn.toFixed(2) + '°'));
+      assert.ok(/\d+°/.test(t[l]), l + ' text names the tilt: ' + t[l]);
+    }));
+  });
+});

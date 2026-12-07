@@ -164,20 +164,20 @@
   var picLight = pic(
     sceneCrop(stLight, 5, 40, 4, 300, { noTendril: true }) +
     lab(62, 150, 'ánh sáng', 'light', AMBER, 18) +
-    lab(62, 210, 'Ngày 5', 'Day 5', MUTED, 17), 270);
+    lab(62, 210, 'Ngày 5', 'Day 5', MUTED, 18), 270);
 
   var picWater = pic(
     lab(102, 24, 'Tưới đều', 'Watered evenly', INK, 18) + lab(298, 24, 'Nước ở bên phải', 'Water on the right', INK, 18) +
     crop(D.scene({ light: 'top', water: 'even', support: 'none' }, 5, { noBg: true, noLight: true, noTendril: true }), 80, 40, 240, 256, 12, 44, 180, 192) +
     crop(D.scene({ light: 'top', water: 'right', support: 'none' }, 5, { noBg: true, noLight: true, noTendril: true }), 80, 40, 240, 256, 208, 44, 180, 192) +
     '<line x1="200" y1="10" x2="200" y2="236" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
-    lab(102, 258, 'rễ mọc thẳng xuống', 'roots go straight down', TEAL, 17) + lab(298, 258, 'rễ mọc về phía nước', 'roots grow to the water', BLUE, 17), 290);
+    lab(102, 258, 'rễ mọc thẳng xuống', 'roots go straight down', TEAL, 18) + lab(298, 258, 'rễ mọc về phía nước', 'roots grow to the water', BLUE, 18), 290);
 
   var picTendril = pic(
     lab(100, 24, 'Chưa chạm cọc', 'Not touching yet', INK, 18) + lab(300, 24, 'Chạm cọc', 'Touching the stake', INK, 18) +
     tendrilPanel(6, 44, false) + tendrilPanel(206, 44, true) +
     '<line x1="200" y1="10" x2="200" y2="226" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
-    lab(100, 200, 'tua cuốn', 'tendril', GREEN, 17) + lab(296, 200, 'quấn cọc', 'coils round', GREEN, 17), 236);
+    lab(100, 200, 'tua cuốn', 'tendril', GREEN, 18) + lab(296, 200, 'quấn cọc', 'coils round', GREEN, 18), 236);
 
   var picMimosa = pic(
     lab(100, 24, 'Trước khi chạm', 'Before the touch', INK, 18) + lab(300, 24, 'Sau khi chạm', 'After the touch', INK, 18) +
@@ -219,7 +219,7 @@
   var picChicks = pic(
     '<path d="M16,182 L384,182" stroke="#a8a29e" stroke-width="3"/>' + hen(96, 134) +
     '<path d="M172,82 q8,10 0,20 M184,74 q14,18 0,36" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-linecap="round"/>' +
-    lab(232, 66, 'cục cục', 'cluck cluck', ORANGE, 17) +
+    lab(232, 66, 'cục cục', 'cluck cluck', ORANGE, 18) +
     chickLeft(236, 150, 0.7) + chickLeft(292, 144, 0.7) + chickLeft(348, 152, 0.7) +
     D.arrow(258, 108, 214, 108, MUTED, 3.5) + D.arrow(318, 104, 274, 104, MUTED, 3.5) + D.arrow(378, 112, 334, 112, MUTED, 3.5) +
     lab(200, 212, 'Mẹ gọi, đàn con chạy lại', 'Mum calls, the chicks run over', INK, 18), 242);
@@ -243,13 +243,13 @@
     '<line x1="200" y1="10" x2="200" y2="200" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
     '<path d="M208,170 L392,170" stroke="#a8a29e" stroke-width="3"/>' + at(300, 136, 0.78, hen(0, 0)) +
     chickLeft(250, 152, 0.42) + chickLeft(336, 152, 0.42) +
-    lab(100, 214, 'đón thêm ánh sáng', 'catches more light', GREEN, 17) + lab(300, 214, 'về chỗ an toàn', 'gets to safety', ORANGE, 17), 244);
+    lab(100, 214, 'đón thêm ánh sáng', 'catches more light', GREEN, 18) + lab(300, 214, 'về chỗ an toàn', 'gets to safety', ORANGE, 18), 244);
 
   /* ---------------- why: chain 3 (behaviour) ---------------- */
   var picSwallow = pic(
     '<rect x="8" y="8" width="192" height="196" rx="12" fill="#e2e8f0"/><rect x="200" y="8" width="192" height="196" rx="12" fill="#fef9c3"/>' +
     bareTree(56, 196) + snowflake(96, 70, 9) + snowflake(28, 150, 8) + snowflake(122, 192, 7) + D.sun(338, 112, 18) +
-    lab(104, 34, 'cuối thu, lạnh dần', 'late autumn, colder', BLUE, 17) + lab(296, 34, 'phương nam ấm', 'the warm south', AMBER, 17) +
+    lab(104, 34, 'cuối thu, lạnh dần', 'late autumn, colder', BLUE, 18) + lab(296, 34, 'phương nam ấm', 'the warm south', AMBER, 18) +
     swallow(150, 116, 0.9) + swallow(206, 140, 0.9) + swallow(178, 172, 0.9) +
     '<path d="M70,118 Q200,90 300,138" fill="none" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="7 6"/>' + D.arrow(286, 130, 304, 140, MUTED, 3), 212);
 
@@ -278,11 +278,11 @@
       '<ellipse cx="102" cy="164" rx="62" ry="14" fill="#60a5fa" stroke="#bfdbfe" stroke-width="2"/>' +
       moth(34, 46) + moth(170, 40) + moth(40, 128) + moth(168, 120) +
       D.arrow(46, 52, 74, 64, '#fde68a', 3) + D.arrow(158, 46, 130, 60, '#fde68a', 3) + D.arrow(52, 122, 78, 96, '#fde68a', 3) + D.arrow(156, 114, 128, 92, '#fde68a', 3) +
-      lab(102, 204, 'đèn bẫy côn trùng', 'insect light trap', '#fde68a', 17);
+      lab(102, 204, 'đèn bẫy côn trùng', 'insect light trap', '#fde68a', 18);
     s += '<rect x="204" y="8" width="188" height="226" rx="12" fill="#ecfccb"/><rect x="204" y="150" width="188" height="84" fill="#bbf7d0"/>';
     for (var x = 216; x < 390; x += 22) s += '<path d="M' + x + ',176 l-5,-14 M' + x + ',176 l0,-16 M' + x + ',176 l5,-14" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>';
     s += scarecrow(298, 176) + bird(236, 52) + bird(362, 40) + D.arrow(236, 60, 214, 76, MUTED, 2.5) + D.arrow(366, 50, 386, 66, MUTED, 2.5) +
-      lab(298, 204, 'bù nhìn đuổi chim', 'scarecrow', INK, 17);
+      lab(298, 204, 'bù nhìn đuổi chim', 'scarecrow', INK, 18);
     return pic(s, 242);
   })();
 
@@ -293,9 +293,9 @@
     for (var d = 0; d < 7; d++) {
       var x = 168 + d * 32;
       s += '<rect x="' + (x - 13) + '" y="76" width="26" height="30" rx="5" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2"/>' + tick(x, 92) +
-        T(x, 66, String(d + 1), String(d + 1), { size: 16, weight: 700, fill: MUTED });
+        T(x, 66, String(d + 1), String(d + 1), { size: 18, weight: 700, fill: MUTED });
     }
-    s += lab(264, 140, 'dậy đúng giờ 7 ngày liền', 'up on time 7 days in a row', GREEN, 17);
+    s += lab(264, 140, 'dậy đúng giờ 7 ngày liền', 'up on time 7 days in a row', GREEN, 18);
     return pic(s, 196);
   })();
 
@@ -303,24 +303,24 @@
   var stWater = { light: 'top', water: 'right', support: 'none' }, stStake = { light: 'top', water: 'even', support: 'right' };
   var picTropisms = pic(
     sceneCrop(stLight, 5, 6, 10, 126, { noTendril: true }) + sceneCrop(stWater, 5, 137, 10, 126, { noLight: true, noTendril: true }) + sceneCrop(stStake, 4, 268, 10, 126, { noLight: true }) +
-    lab(69, 146, 'hướng sáng', 'to light', AMBER, 16) + lab(200, 146, 'hướng nước', 'to water', BLUE, 16) + lab(331, 146, 'hướng tiếp xúc', 'to touch', GREEN, 16), 176);
+    lab(69, 146, 'hướng sáng', 'to light', AMBER, 18) + lab(200, 146, 'hướng nước', 'to water', BLUE, 18) + lab(331, 146, 'hướng tiếp xúc', 'to touch', GREEN, 18), 176);
 
   var mapPic = (function () {
     var s = '<svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="700" rx="16" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4"><path d="M200,214 L200,236 M200,348 L200,366 M200,496 L200,516"/></g>';
-    s += box(8, 8, 384, 206, GREEN) + lab(200, 34, 'Thực vật: chậm, giờ đến ngày', 'Plants: slow, hours to days', GREEN, 17) +
+    s += box(8, 8, 384, 206, GREEN) + lab(200, 34, 'Thực vật: chậm, giờ đến ngày', 'Plants: slow, hours to days', GREEN, 18) +
       sceneCrop(stLight, 5, 14, 60, 118, { noTendril: true }) + sceneCrop(stWater, 5, 141, 60, 118, { noLight: true, noTendril: true }) + sceneCrop(stStake, 4, 268, 60, 118, { noLight: true }) +
-      lab(73, 186, 'hướng sáng', 'to light', AMBER, 16) + lab(200, 186, 'hướng nước', 'to water', BLUE, 16) + lab(327, 186, 'hướng tiếp xúc', 'to touch', GREEN, 16);
+      lab(73, 186, 'hướng sáng', 'to light', AMBER, 18) + lab(200, 186, 'hướng nước', 'to water', BLUE, 18) + lab(327, 186, 'hướng tiếp xúc', 'to touch', GREEN, 18);
     s += '<rect x="60" y="236" width="280" height="112" rx="18" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="4"/>' +
       T(200, 268, 'CẢM ỨNG', 'RESPONSE', { size: 24, weight: 800, fill: '#134e4a' }) +
-      lab(200, 318, 'phản ứng với kích thích', 'reacting to a stimulus', TEAL, 16);
-    s += box(8, 366, 384, 130, RED) + lab(200, 392, 'Động vật: nhanh', 'Animals: fast', RED, 17) +
+      lab(200, 318, 'phản ứng với kích thích', 'reacting to a stimulus', TEAL, 18);
+    s += box(8, 366, 384, 130, RED) + lab(200, 392, 'Động vật: nhanh', 'Animals: fast', RED, 18) +
       mug(120, 456, 0.62) + hand(78, 458, 0.62, false) + D.arrow(70, 482, 30, 482, RED, 3) +
       '<path d="M210,486 L386,486" stroke="#a8a29e" stroke-width="2"/>' + at(250, 454, 0.5, hen(0, 0)) + chickLeft(316, 464, 0.42) + chickLeft(360, 464, 0.42);
     s += box(8, 516, 384, 176, PURPLE) + lab(200, 542, 'TẬP TÍNH', 'BEHAVIOUR', PURPLE, 18) +
       at(14, 566, 0.42, D.ICON['chick-peck']()) + at(218, 566, 0.42, D.ICON['dog-sit'](true)) +
       '<line x1="200" y1="562" x2="200" y2="686" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' +
-      lab(100, 666, 'bẩm sinh', 'innate', PURPLE, 17) + lab(300, 666, 'học được', 'learned', PURPLE, 17);
+      lab(100, 666, 'bẩm sinh', 'innate', PURPLE, 18) + lab(300, 666, 'học được', 'learned', PURPLE, 18);
     return s + '</svg>';
   })();
 
@@ -329,7 +329,7 @@
 
   KL.registerLesson({
     id: 'b7-responses',
-    version: 1,
+    version: 3,
     minutes: 35,
     summary: q('Cây không có mắt, không có thần kinh, vậy mà ngọn cây đặt cạnh cửa sổ vẫn cong về phía có ánh sáng. Cây “biết” bằng cách nào?',
       'A plant has no eyes and no nerves, yet a plant by a window bends toward the light. How does it “know”?'),
@@ -590,7 +590,21 @@
             wrongFeedback: q('Phải có cây non trước, rồi mới che hộp để ánh sáng chỉ vào từ một phía. Chờ vài ngày rồi mới mở ra xem.', 'You need seedlings first, then the box so light comes from one side only. Wait a few days before you look.'),
             explain: q('Hộp có lỗ một bên làm ánh sáng chỉ chiếu từ một phía, nhờ đó ta thấy rõ ngọn cong về phía lỗ.', 'The box lets light in from one side only, so you can clearly see the shoots bend toward the hole.') },
 
-          { id: 'p-shade', type: 'mcq', kind: 'what-if',
+          { id: 'p-shade', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Ánh sáng là kích thích', 'Light is the stimulus', { size: 22, weight: 700, fill: '#d97706' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#0369a1', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Ngọn vươn về phía sáng', 'The shoot bends to the light', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Lá đón nắng, quang hợp', 'Leaves catch light, photosynthesise', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(200, 316, 'Hướng sáng giúp cây có thức ăn', 'Phototropism helps the plant make food', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp: nhờ tính hướng sáng, ngọn cây vươn về phía ánh sáng giúp lá quang hợp tạo chất hữu cơ nuôi cây.', 'Bridge diagram to Photosynthesis: phototropism guides the shoot toward sunlight so leaves can photosynthesise and feed the plant.')
+            },
             prompt: q('Một cây non mọc dưới tán cây to. Nếu ngọn cây không biết hướng về phía ánh sáng thì sao?', 'A seedling grows under a big tree. What if its shoot could not turn toward the light?'),
             options: [
               { text: q('Lá nhận ít ánh sáng nên cây yếu dần', 'Its leaves get little light, so it weakens'), correct: true,

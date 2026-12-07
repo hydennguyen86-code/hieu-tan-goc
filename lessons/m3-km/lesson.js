@@ -123,28 +123,28 @@
 
   /* ---------- sơ đồ tổng kết ---------- */
   function cell(x, y, inner, title, fill, stroke) {
-    return '<rect x="' + x + '" y="' + y + '" width="250" height="170" rx="18" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+    return '<rect x="' + x + '" y="' + y + '" width="360" height="172" rx="18" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
       '<g transform="translate(' + x + ' ' + y + ')">' + inner + '</g>' +
-      T(x + 125, y + 142, title[0], title[1], { size: 22, weight: 800, fill: stroke });
+      T(x + 180, y + 144, title[0], title[1], { size: 22, weight: 800, fill: stroke });
   }
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 660 440" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="440" fill="#f8fafc"/>';
-    s += cell(20, 16, road(20, 76, 210, 10, '', TEAL) + NUM(125, 118, '10 × 100 m', 24, TEAL), ['1 km = 1 000 m', '1 km = 1 000 m'], '#f0fdfa', TEAL);
-    s += cell(390, 16, (function () {
-      var i, r = '<rect x="20" y="54" width="210" height="44" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="3"/>';
-      for (i = 0; i < 10; i++) r += '<rect x="' + (24 + i * 21) + '" y="58" width="17" height="36" rx="4" fill="' + (i % 2 ? '#dbeafe' : '#bfdbfe') + '"/>';
-      return r + NUM(125, 116, '10 × 100 mm', 24, BLUE);
+    var s = '<svg viewBox="0 0 400 844" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="844" fill="#f8fafc"/>';
+    s += '<rect x="40" y="16" width="320" height="66" rx="33" fill="' + TEAL + '"/>' +
+      T(200, 44, 'BA ĐƠN VỊ DÀI', 'THREE LENGTH UNITS', { size: 24, weight: 800, fill: '#ffffff' });
+    s += cell(20, 98, road(35, 68, 290, 10, '', TEAL) + NUM(180, 114, '10 × 100 m', 24, TEAL), ['1 km = 1 000 m', '1 km = 1 000 m'], '#f0fdfa', TEAL);
+    s += cell(20, 284, (function () {
+      var i, r = '<rect x="40" y="42" width="280" height="44" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="3"/>';
+      for (i = 0; i < 10; i++) r += '<rect x="' + (45 + i * 27.5) + '" y="46" width="22.5" height="36" rx="4" fill="' + (i % 2 ? '#dbeafe' : '#bfdbfe') + '"/>';
+      return r + NUM(180, 114, '10 × 100 mm', 24, BLUE);
     })(), ['1 m = 1 000 mm', '1 m = 1 000 mm'], '#eff6ff', BLUE);
-    s += cell(20, 254, NUM(50, 86, 'mm', 32, RED) + NUM(125, 86, 'm', 32, GREEN) + NUM(200, 86, 'km', 32, BLUE) +
-      AR(78, 75, 108, 75, MUTED) + AR(140, 75, 172, 75, MUTED) +
-      NUM(125, 118, 'mm &lt; m &lt; km', 26, INK), ['chọn cỡ cho đúng việc', 'match the unit to the job'], '#fef2f2', RED);
-    s += cell(390, 254, (function () {
+    s += cell(20, 470, NUM(70, 78, 'mm', 32, RED) + NUM(180, 78, 'm', 32, GREEN) + NUM(290, 78, 'km', 32, BLUE) +
+      AR(105, 67, 152, 67, MUTED) + AR(205, 67, 252, 67, MUTED) +
+      NUM(180, 116, 'mm &lt; m &lt; km', 26, INK), ['chọn cỡ cho đúng việc', 'match the unit to the job'], '#fef2f2', RED);
+    s += cell(20, 656, (function () {
       var s2 = '<circle cx="70" cy="76" r="40" fill="#fff" stroke="' + INK + '" stroke-width="4"/>';
       s2 += '<line x1="70" y1="76" x2="100" y2="76" stroke="' + ORANGE + '" stroke-width="6" stroke-linecap="round"/>';
-      return s2 + AR(120, 76, 156, 76, MUTED) + road(164, 76, 66, 1, '', TEAL) + NUM(197, 112, '1 km', 24, TEAL);
+      return s2 + AR(124, 76, 170, 76, MUTED) + road(182, 76, 148, 1, '', TEAL) + NUM(256, 114, '1 km', 24, TEAL);
     })(), ['đi bộ 1 km: 15 phút', 'walk 1 km: 15 min'], '#fff7ed', ORANGE);
-    s += '<rect x="205" y="188" width="250" height="66" rx="33" fill="' + TEAL + '"/>' +
-      T(330, 216, 'BA ĐƠN VỊ DÀI', 'THREE LENGTH UNITS', { size: 24, weight: 800, fill: '#ffffff' });
     return s + '</svg>';
   })();
 
@@ -158,7 +158,7 @@
 
   KL.registerLesson({
     id: 'm3-km',
-    version: 2,
+    version: 4,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('1 km dài 1 000 m, 1 m dài 1 000 mm. Con học chọn đơn vị, đổi đơn vị và ước lượng quãng đường đi.', 'A kilometre is 1 000 metres, a metre is 1 000 millimetres. Choose units, convert them and estimate journeys.'),
@@ -326,13 +326,13 @@
             ],
             explain: q('Nhìn đồ vật trước, rồi chọn đơn vị cho ra số dễ đọc.', 'Look at the object first, then pick the unit that gives a friendly number.') }),
 
-          question('p-connect', 'mcq', 'connect', q('Mỗi km đi bộ hết 15 phút. Theo bài đồng hồ, 2 km đi bộ hết bao lâu?', 'Each km takes 15 minutes on foot. From the clock lesson, how long for 2 km?'), {
+          Object.assign(question('p-connect', 'mcq', 'connect', q('Mỗi km đi bộ hết 15 phút. Theo bài đồng hồ, 2 km đi bộ hết bao lâu?', 'Each km takes 15 minutes on foot. From the clock lesson, how long for 2 km?'), {
             options: [
               choice(q('30 phút', '30 minutes'), q('Đúng: 15 + 15 = 30.', 'Right: 15 + 15 = 30.'), true),
               choice(q('15 phút', '15 minutes'), q('15 phút mới đi được 1 km.', '15 minutes only covers 1 km.')),
               choice(q('2 giờ', '2 hours'), q('2 giờ là 120 phút, đủ đi 8 km.', 'Two hours is 120 minutes, enough for 8 km.'))
             ],
-            explain: q('Quãng đường gấp đôi thì thời gian cũng gấp đôi.', 'Double the distance and the time doubles too.') })
+            explain: q('Quãng đường gấp đôi thì thời gian cũng gấp đôi.', 'Double the distance and the time doubles too.') }), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối quãng đường km với tính thời gian trên đồng hồ\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài này: Độ dài (km)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Here: Distance (km)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">1 km → 15 phút</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">1 km → 15 minutes</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Đi 2 km gấp đôi 1 km</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">2 km is double 1 km</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Bài Đồng hồ (phút)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Clock lesson (minutes)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">15 × 2 = 30 phút</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">15 × 2 = 30 minutes</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">30 phút bằng nửa giờ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">30 minutes is half an hour</text></g></svg>", alt: {"vi":"Mỗi km đi hết 15 phút nên đi 2 km hết 15 × 2 = 30 phút (nửa giờ).","en":"At 15 minutes per km, walking 2 km takes 15 × 2 = 30 minutes (half an hour)."} } })
         ]
       },
 

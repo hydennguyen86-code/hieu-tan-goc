@@ -108,14 +108,14 @@
     '<rect x="44" y="124" width="52" height="42" rx="3" fill="#d6a76c" stroke="#92400e" stroke-width="2.5"/>' + closedJar(70, 168) +
     '<rect class="water" x="157" y="128" width="86" height="38" fill="' + WATER + '" fill-opacity="0.8"/><line x1="157" y1="128" x2="243" y2="128" stroke="#0369a1" stroke-width="3"/>' + closedJar(200, 168) +
     GASDOTS.map(function (p) { return '<circle cx="' + (330 + p[0]) + '" cy="' + (168 + p[1]) + '" r="4" fill="#a78bfa"/>'; }).join('') + closedJar(330, 168) +
-    lab(70, 192, 'giữ hình dạng', 'keeps its shape', INK, 16) + lab(200, 192, 'theo đáy bình', 'fills the bottom', INK, 16) + lab(330, 192, 'đầy cả bình', 'fills the jar', INK, 16), 220);
+    lab(70, 192, 'giữ hình dạng', 'keeps its shape', INK, 18) + lab(200, 192, 'theo đáy bình', 'fills the bottom', INK, 18) + lab(330, 192, 'đầy cả bình', 'fills the jar', INK, 18), 220);
 
   var figSquash = card(heads(HEADS) +
     '<rect x="42" y="96" width="56" height="56" rx="4" fill="#d6a76c" stroke="#92400e" stroke-width="2.5"/>' +
     arrow(12, 124, 36, 124, RED, 4) + arrow(128, 124, 104, 124, RED, 4) +
     syringe(182, 96, 166, 36, 106, 'water') + arrow(236, 66, 236, 92, RED, 4) +
     syringe(312, 96, 166, 36, 138, 'air', 106) + arrow(366, 66, 366, 104, RED, 4) +
-    lab(70, 192, 'rất khó nén', 'very hard to squash', INK, 16) + lab(200, 192, 'khó nén', 'hard to squash', INK, 16) + lab(330, 192, 'dễ bị nén', 'easy to squash', INK, 16), 220);
+    lab(70, 192, 'rất khó nén', 'very hard to squash', INK, 18) + lab(200, 192, 'khó nén', 'hard to squash', INK, 18) + lab(330, 192, 'dễ bị nén', 'easy to squash', INK, 18), 220);
 
   var figFlow = card(heads(HEADS) +
     '<line x1="10" y1="150" x2="390" y2="150" stroke="' + GLASS + '" stroke-width="3"/>' +
@@ -126,13 +126,13 @@
     '<path d="M300,128 L360,128 C360,146 348,150 330,150 C312,150 300,146 300,128 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>' +
     [0, 1, 2].map(function (i) { var x = 314 + i * 16; return '<path d="M' + x + ',120 q-5,-8 0,-16 q5,-8 0,-16" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-linecap="round"/>'; }).join('') +
     arrow(302, 92, 284, 74, PURPLE, 3) + arrow(330, 82, 330, 62, PURPLE, 3) + arrow(358, 92, 376, 74, PURPLE, 3) + arrow(366, 120, 388, 120, PURPLE, 3) + arrow(294, 120, 272, 120, PURPLE, 3) +
-    lab(70, 192, 'không chảy', 'does not flow', INK, 16) + lab(200, 192, 'chảy tràn', 'pours and spreads', INK, 16) + lab(330, 192, 'lan mọi hướng', 'spreads every way', INK, 16), 220);
+    lab(70, 192, 'không chảy', 'does not flow', INK, 18) + lab(200, 192, 'chảy tràn', 'pours and spreads', INK, 18) + lab(330, 192, 'lan mọi hướng', 'spreads every way', INK, 18), 220);
 
   /* ---------- chain B: the particle model (every box: exactly 12 particles) ---------- */
   var figBoxes = card(
     D.box(14, 20, 8, S([12, 0, 0])) + D.box(144, 20, 8, S([0, 12, 0])) + D.box(274, 20, 8, S([0, 0, 12])) +
     lab(70, 162, 'Rắn', 'Solid', AMBER, 20, 800) + lab(200, 162, 'Lỏng', 'Liquid', TEAL, 20, 800) + lab(330, 162, 'Khí', 'Gas', PURPLE, 20, 800) +
-    lab(200, 208, 'mỗi ô 12 hạt', '12 particles in each box', MUTED, 16, 600), 230);
+    lab(200, 208, 'mỗi ô 12 hạt', '12 particles in each box', MUTED, 18, 600), 230);
   function zoomCard(counts, color, a, b) {
     return card(D.box(18, 22, 12, S(counts), { motion: true }) +
       lab(296, 82, a[0], a[1], color, 19, 800) + lab(296, 152, b[0], b[1], color, 19, 800), 220);
@@ -158,9 +158,9 @@
     '<ellipse class="water" cx="110" cy="160" rx="78" ry="14" fill="' + WATER + '" stroke="#0369a1" stroke-width="2"/>' +
     D.vap(84, 132) + D.vap(122, 114) + D.vap(98, 92) + D.vap(140, 80) +
     arrow(112, 66, 112, 40, MUTED, 3) +
-    lab(110, 196, 'vũng nước khô dần', 'a puddle dries up', INK, 16) +
+    lab(110, 196, 'vũng nước khô dần', 'a puddle dries up', INK, 18) +
     D.box(262, 22, 9, S([0, 11, 1]), { motion: true }) +
-    lab(325, 178, 'hạt rời mặt nước', 'leaving the surface', TEAL, 16, 700), 220);
+    lab(325, 178, 'hạt rời mặt nước', 'leaving the surface', TEAL, 18, 700), 220);
 
   var BUB = [[66, 162, 7], [98, 150, 9], [130, 166, 6], [82, 128, 6], [118, 120, 8], [140, 140, 5], [60, 110, 5]];
   var figBoil = card(
@@ -175,20 +175,20 @@
     particleRing(306, 104, 60, 14, 8) +
     '<circle cx="306" cy="104" r="40" fill="#ffffff" stroke="#0369a1" stroke-width="3"/>' +
     D.dot(290, 90, 8, 'gas') + D.dot(322, 98, 8, 'gas') + D.dot(302, 122, 8, 'gas') +
-    lab(306, 208, 'bọt chứa hơi nước', 'bubbles hold water vapour', BLUE, 17, 800), 236);
+    lab(306, 208, 'bọt chứa hơi nước', 'bubbles hold water vapour', BLUE, 18, 800), 236);
 
   var figCondense = card(
     '<path class="water" d="M38,96 L136,96 L130,172 L44,172 Z" fill="' + WATER + '" fill-opacity="0.75"/>' +
     iceCube(50, 90, 26) + iceCube(84, 88, 28) + iceCube(64, 120, 22) +
     '<path class="vessel" d="M30,60 L44,174 L130,174 L144,60" fill="none" stroke="' + GLASS + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>' +
     [[26, 92], [30, 122], [34, 150], [23, 70], [148, 84], [145, 112], [141, 140], [150, 62]].map(function (p) { return drop(p[0], p[1], 5); }).join('') +
-    lab(88, 204, 'giọt đọng ngoài cốc', 'drops outside the glass', BLUE, 16, 800) +
+    lab(88, 204, 'giọt đọng ngoài cốc', 'drops outside the glass', BLUE, 18, 800) +
     hotplate(300, 170, 140) +
     '<path class="vessel" d="M242,116 L246,166 L354,166 L358,116 Z" fill="#cbd5e1" stroke="' + GLASS + '" stroke-width="3.5" stroke-linejoin="round"/>' +
     '<line x1="232" y1="116" x2="368" y2="116" stroke="' + GLASS + '" stroke-width="5" stroke-linecap="round"/>' +
     D.vap(276, 102) + D.vap(304, 96) + D.vap(330, 104) +
     mist(302, 52, 0.95) +
-    lab(300, 210, 'làn trắng: giọt nước', 'white mist: tiny drops', BLUE, 16, 800), 230);
+    lab(300, 210, 'làn trắng: giọt nước', 'white mist: tiny drops', BLUE, 18, 800), 230);
 
   /* the change-of-state diagram: solid ⇄ liquid ⇄ gas with the four names */
   function cycle(opts) {
@@ -201,8 +201,8 @@
     s += '<g class="cyc-arrow" data-from="liquid" data-to="gas" data-name="vaporisation">' + arrow(g2a, top, g2b, top, RED, 5) + '</g>';
     s += '<g class="cyc-arrow" data-from="liquid" data-to="solid" data-name="freezing">' + arrow(g1b, bot, g1a, bot, BLUE, 5) + '</g>';
     s += '<g class="cyc-arrow" data-from="gas" data-to="liquid" data-name="condensation">' + arrow(g2b, bot, g2a, bot, BLUE, 5) + '</g>';
-    s += lab(c1, top - 30, 'nóng chảy', 'melting', RED, 17, 800) + lab(c2, top - 30, 'hoá hơi', 'vaporisation', RED, 17, 800);
-    s += lab(c1, bot + 26, 'đông đặc', 'freezing', BLUE, 17, 800) + lab(c2, bot + 26, 'ngưng tụ', 'condensation', BLUE, 17, 800);
+    s += lab(c1, top - 30, 'nóng chảy', 'melting', RED, 18, 800) + lab(c2, top - 30, 'hoá hơi', 'vaporisation', RED, 18, 800);
+    s += lab(c1, bot + 26, 'đông đặc', 'freezing', BLUE, 18, 800) + lab(c2, bot + 26, 'ngưng tụ', 'condensation', BLUE, 18, 800);
     s += lab(c1, mid + 6, '0 °C', '0 °C', INK, 18, 800) + lab(c2, mid + 6, '100 °C', '100 °C', INK, 18, 800);
     return s;
   }
@@ -219,13 +219,13 @@
     cycle({ r: 4.5, x: [28, 168, 308], by: 112 }) +
     '<line x1="20" y1="246" x2="380" y2="246" stroke="#cbd5e1" stroke-width="2"/>' +
     lab(59.5, 272, 'Rắn', 'Solid', AMBER, 20, 800) + lab(199.5, 272, 'Lỏng', 'Liquid', TEAL, 20, 800) + lab(339.5, 272, 'Khí', 'Gas', PURPLE, 20, 800) +
-    lab(59.5, 314, 'giữ hình dạng', 'keeps its shape', INK, 16) + lab(59.5, 350, 'rất khó nén', 'very hard to squash', INK, 16) +
-    lab(199.5, 314, 'theo vật chứa', 'takes its shape', INK, 16) + lab(199.5, 350, 'khó nén', 'hard to squash', INK, 16) +
-    lab(339.5, 314, 'đầy vật chứa', 'fills the jar', INK, 16) + lab(339.5, 350, 'dễ bị nén', 'easy to squash', INK, 16), 376);
+    lab(59.5, 314, 'giữ hình dạng', 'keeps its shape', INK, 18) + lab(59.5, 350, 'rất khó nén', 'very hard to squash', INK, 18) +
+    lab(199.5, 314, 'theo vật chứa', 'takes its shape', INK, 18) + lab(199.5, 350, 'khó nén', 'hard to squash', INK, 18) +
+    lab(339.5, 314, 'đầy vật chứa', 'fills the jar', INK, 18) + lab(339.5, 350, 'dễ bị nén', 'easy to squash', INK, 18), 376);
 
   KL.registerLesson({
     id: 'c6-states',
-    version: 1,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Vì sao đá đang tan thì nhiệt độ đứng yên? Nhìn vào các hạt nhỏ xíu, con sẽ hiểu rắn, lỏng, khí và các lần nước đổi thể.', en: 'Why does the temperature stop rising while ice melts? Look at the tiny particles to understand solid, liquid, gas and how water changes state.' },
 
@@ -485,6 +485,7 @@
             explain: { vi: 'Bay hơi xảy ra ở mọi nhiệt độ; nắng (nóng hơn) và gió làm bay hơi nhanh hơn.', en: 'Evaporation happens at any temperature; sun (more heat) and wind make it faster.' } },
 
           { id: 'a-clouds', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối vòng tuần hoàn nước lớp 4 với sự bay hơi và ngưng tụ lớp 6\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 4: Vòng tuần hoàn nước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 4: Water cycle</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Nước lỏng → Hơi nước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Liquid water → Vapour</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Bay hơi lên cao gặp lạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Evaporates and rises to cool air</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lớp 6: Chuyển thể</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Gr 6: State changes</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Hơi nước → Giọt nhỏ (mây)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">Vapour → Tiny drops (clouds)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Quá trình ngưng tụ tạo mây</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Condensation forms clouds</text></g></svg>", alt: {"vi":"Nối với vòng tuần hoàn nước lớp 4: hơi nước bay lên cao gặp lạnh ngưng tụ thành các giọt nhỏ tạo nên mây.","en":"Linking to the Grade 4 water cycle: rising water vapour cools and condenses into tiny droplets forming clouds."} },
             prompt: { vi: 'Ở lớp 4, con đã học vòng tuần hoàn của nước. Mây được tạo thành nhờ sự chuyển thể nào?', en: 'In grade 4 you learned the water cycle. Which change of state makes clouds?' },
             options: [
               { text: { vi: 'Ngưng tụ: hơi nước lên cao gặp lạnh thành giọt li ti', en: 'Condensation: vapour rises, meets cold air and forms tiny drops' }, correct: true, feedback: { vi: 'Đúng. Mây là vô số giọt nước li ti, nên ta mới nhìn thấy mây.', en: 'Right. A cloud is countless tiny drops; that is why we can see it.' } },

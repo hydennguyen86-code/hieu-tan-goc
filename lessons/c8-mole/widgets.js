@@ -122,7 +122,7 @@
   function ball(x, y, sym, label, r) {
     var b = BALL[sym], rr = r || b.r;
     return '<circle class="atom atom-' + sym + '" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + rr + '" fill="' + b.fill + '" stroke="' + b.stroke + '" stroke-width="2.5"/>' +
-      (label === false ? '' : '<text x="' + f1(x) + '" y="' + f1(y + 5.5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + b.stroke + '">' + sym + '</text>');
+      (label === false ? '' : '<text x="' + f1(x) + '" y="' + f1(y + 5.5) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + b.stroke + '">' + sym + '</text>');
   }
   function polar(cx, cy, r, deg) { var a = deg * Math.PI / 180; return { x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }; }
   /** Space-filling molecule centred near (cx, cy), same geometry as c8-reactions. Supported: H2 O2 N2 Cl2 C H2O CO2 CH4. */
@@ -171,7 +171,7 @@
   function packet(cx, bottom, formula, half) {
     var h = half ? 27 : 54;
     return '<rect class="packet' + (half ? ' half' : '') + '" x="' + (cx - 20) + '" y="' + (bottom - h) + '" width="40" height="' + h + '" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
-      '<text x="' + cx + '" y="' + (bottom - h / 2 + 6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#78350f">' + pretty(formula) + '</text>';
+      '<text x="' + cx + '" y="' + (bottom - h / 2 + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#78350f">' + pretty(formula) + '</text>';
   }
   /** Packets for n mol (whole packets + one half packet for the .5), centred on cx, standing on y = bottom. */
   function packets(cx, bottom, formula, n) {
@@ -318,8 +318,8 @@
       st.seen[st.id + '@' + st.n] = true;
       var g = '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="#f8fafc"/>' +
         '<line x1="210" y1="20" x2="210" y2="236" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
-        T(105, 30, 'Khối lượng', 'Mass', { size: 17, weight: 800, fill: INK }) +
-        T(305, 30, 'Thể tích khí', 'Gas volume', { size: 17, weight: 800, fill: INK }) +
+        T(105, 30, 'Khối lượng', 'Mass', { size: 18, weight: 800, fill: INK }) +
+        T(305, 30, 'Thể tích khí', 'Gas volume', { size: 18, weight: 800, fill: INK }) +
         scale(105, PLAT, { vi: num(r.m, 'vi') + ' g', en: num(r.m, 'en') + ' g' }, 160) +
         packets(105, PLAT, st.id, st.n);
       if (r.V != null) g += gasBoxes(st.n);

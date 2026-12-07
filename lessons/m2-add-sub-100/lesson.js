@@ -52,7 +52,7 @@
     opts = opts || {};
     var size = opts.size || 38, dx = size * 0.62, dy = size * 1.1, s = '';
     function num(str, yy, fill, shift) { str = String(str); for (var i = 0; i < str.length; i++) s += say(x - (str.length - 1 - i + (shift || 0)) * dx, yy, str[i], size, fill); }
-    if (opts.carry) s += say(x - dx, y - size * 0.85, opts.carry, Math.round(size * 0.6), RED);
+    if (opts.carry) s += say(x - dx, y - size * 0.85, opts.carry, Math.max(22, Math.round(size * 0.6)), RED);
     num(top, y);
     num(bot, y + dy, opts.botFill, opts.botShift);
     s += say(x - 2.4 * dx, y + dy, sign, size);
@@ -129,7 +129,7 @@
 
   var lesson = {
     id: 'm2-add-sub-100',
-    version: 1,
+    version: 2,
     minutes: 15,
     summary: q('38 + 25 bằng 53 hay 63? Đổi 10 khối lấy 1 thanh là biết.', 'Is 38 + 25 equal to 53 or 63? Swap 10 cubes for a rod and see.'),
     terms: [

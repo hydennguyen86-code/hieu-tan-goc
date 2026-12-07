@@ -145,7 +145,7 @@
 
   /* ================= SVG string kit (shared with lesson.js) ================= */
   var T = function (x, y, vi, en, o) { return KL.svg.t(x, y, vi, en, o); };
-  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 16, weight: 700, fill: color || INK, anchor: anchor }); }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK, anchor: anchor }); }
   function pts(list) { return list.map(function (p) { return p[0] + ',' + p[1]; }).join(' '); }
   /* small filled arrowhead at (x, y) pointing at deg (0 = right, 90 = down) */
   function chev(x, y, deg, color, s) {
@@ -190,7 +190,7 @@
       vessel(G.pa, POOR, 'pulmonary-artery', false) + vessel(G.pv, RICH, 'pulmonary-vein', true) +
       chev(62, 106, -90, '#fff') + chev(338, 132, 90, '#fff') +
       (lb ? lab(200, 30, 'Phổi', 'Lungs', '#9d174d', 18) +
-        lab(128, 114, 'động mạch phổi', 'pulmonary artery', POOR, 15) + lab(270, 114, 'tĩnh mạch phổi', 'pulmonary veins', RICH, 15) : '') +
+        lab(128, 114, 'động mạch phổi', 'pulmonary artery', POOR, 18) + lab(270, 114, 'tĩnh mạch phổi', 'pulmonary veins', RICH, 18) : '') +
       '</g>';
     /* systemic loop: organs, aorta (rich), vena cava (poor) */
     s += '<g class="loop loop-systemic" opacity="' + sys + '">' +
@@ -199,16 +199,16 @@
       vessel(G.ao, RICH, 'aorta', true) + vessel(G.vc, POOR, 'vena-cava', false) +
       chev(342, 266, 0, '#fff') + chev(378, 324, 90, '#fff') + chev(22, 286, -90, '#fff') + chev(60, 191, 0, '#fff') +
       (lb ? lab(200, 414, 'Các cơ quan', 'Body organs', '#9a3412', 18) +
-        lab(266, 330, 'động mạch chủ', 'aorta', RICH, 15) + lab(136, 330, 'tĩnh mạch chủ', 'vena cava', POOR, 15) : '') +
+        lab(266, 330, 'động mạch chủ', 'aorta', RICH, 18) + lab(136, 330, 'tĩnh mạch chủ', 'vena cava', POOR, 18) : '') +
       '</g>';
     /* gas exchange arrows */
     if (o.gas === 'lungs' || o.gas === 'both') {
       s += arrow(266, 22, 266, 60, '#0f766e', 4) + arrow(136, 60, 136, 22, MUTED, 4) +
-        T(276, 46, 'O₂', 'O₂', { size: 16, weight: 800, fill: '#0f766e', anchor: 'start' }) + T(126, 46, 'CO₂', 'CO₂', { size: 16, weight: 800, fill: MUTED, anchor: 'end' });
+        T(276, 46, 'O₂', 'O₂', { size: 18, weight: 800, fill: '#0f766e', anchor: 'start' }) + T(126, 46, 'CO₂', 'CO₂', { size: 18, weight: 800, fill: MUTED, anchor: 'end' });
     }
     if (o.gas === 'organs' || o.gas === 'both') {
       s += arrow(266, 392, 266, 432, '#0f766e', 4) + arrow(136, 432, 136, 392, MUTED, 4) +
-        T(276, 418, 'O₂', 'O₂', { size: 16, weight: 800, fill: '#0f766e', anchor: 'start' }) + T(126, 418, 'CO₂', 'CO₂', { size: 16, weight: 800, fill: MUTED, anchor: 'end' });
+        T(276, 418, 'O₂', 'O₂', { size: 18, weight: 800, fill: '#0f766e', anchor: 'start' }) + T(126, 418, 'CO₂', 'CO₂', { size: 18, weight: 800, fill: MUTED, anchor: 'end' });
     }
     /* heart: picture-left = person's right side (poor blood), picture-right = person's left side (rich blood) */
     var Hh = G.heart;
@@ -224,12 +224,12 @@
     /* one-way valves between atrium and ventricle */
     [138, 262].forEach(function (x) { s += '<path class="valve" d="M' + (x - 8) + ',219 L' + (x + 8) + ',219 L' + x + ',230 Z" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/>'; });
     if (lb) {
-      s += lab(138, 196, 'nhĩ phải', 'right atrium', POOR, 16) + lab(262, 196, 'nhĩ trái', 'left atrium', RICH, 16) +
-        lab(147, 278, 'thất phải', 'right ventricle', POOR, 16) + lab(253, 278, 'thất trái', 'left ventricle', RICH, 16);
+      s += lab(138, 196, 'nhĩ phải', 'right atrium', POOR, 18) + lab(262, 196, 'nhĩ trái', 'left atrium', RICH, 18) +
+        lab(147, 278, 'thất phải', 'right ventricle', POOR, 18) + lab(253, 278, 'thất trái', 'left ventricle', RICH, 18);
     }
     if (o.key) {
-      s += '<rect x="58" y="458" width="30" height="12" rx="4" fill="' + RICH + '"/>' + lab(96, 470, 'giàu O₂', 'rich in O₂', INK, 16, 'start') +
-        '<rect x="218" y="458" width="30" height="12" rx="4" fill="' + POOR + '"/>' + lab(256, 470, 'nghèo O₂', 'poor in O₂', INK, 16, 'start');
+      s += '<rect x="58" y="458" width="30" height="12" rx="4" fill="' + RICH + '"/>' + lab(96, 470, 'giàu O₂', 'rich in O₂', INK, 18, 'start') +
+        '<rect x="218" y="458" width="30" height="12" rx="4" fill="' + POOR + '"/>' + lab(256, 470, 'nghèo O₂', 'poor in O₂', INK, 18, 'start');
     }
     return s;
   }
@@ -249,10 +249,10 @@
     [123, 277].forEach(function (x) { s += '<path class="valve" d="M' + (x - 11) + ',145 L' + (x + 11) + ',145 L' + x + ',160 Z" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'; });
     if (o.labels !== false) {
       var cR = o.colour === 'o2' ? POOR : INK, cL = o.colour === 'o2' ? RICH : INK;
-      s += lab(123, 102, 'tâm nhĩ phải', 'right atrium', cR, 17) + lab(277, 102, 'tâm nhĩ trái', 'left atrium', cL, 17) +
-        lab(124, 214, 'tâm thất phải', 'right ventricle', cR, 17) + lab(276, 214, 'tâm thất trái', 'left ventricle', cL, 17);
+      s += lab(123, 102, 'tâm nhĩ phải', 'right atrium', cR, 18) + lab(277, 102, 'tâm nhĩ trái', 'left atrium', cL, 18) +
+        lab(124, 214, 'tâm thất phải', 'right ventricle', cR, 18) + lab(276, 214, 'tâm thất trái', 'left ventricle', cL, 18);
     }
-    if (o.sides !== false) s += lab(110, 30, 'bên phải của người', "the person's right", MUTED, 16) + lab(290, 30, 'bên trái của người', "the person's left", MUTED, 16);
+    if (o.sides !== false) s += lab(110, 30, 'bên phải của người', "the person's right", MUTED, 18) + lab(290, 30, 'bên trái của người', "the person's left", MUTED, 18);
     return s;
   }
 

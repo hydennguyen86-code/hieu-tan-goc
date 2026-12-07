@@ -3,7 +3,7 @@
   'use strict';
   root.KL.registerLesson({
     "id": "m8-pythagoras",
-    "version": 3,
+    "version": 5,
     "minutes": 25,
     "summary": {
       "vi": "Chiếc thang, bức tường và mặt đất tạo thành một tam giác. Từ hai cạnh đã biết, con có thể tìm cạnh thứ ba.",
@@ -138,7 +138,7 @@
                   "vi": "Hai ô vuông nhỏ có tổng diện tích bằng ô vuông lớn.",
                   "en": "The two smaller squares have the same total area as the large square."
                 },
-                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/><text x=\"106.0\" y=\"103.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">9</text><text x=\"148.0\" y=\"145.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">16</text><text x=\"166.0\" y=\"79.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">25</text></svg>"
+                "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/><text x=\"106.0\" y=\"103.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">9</text><text x=\"148.0\" y=\"145.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">16</text><text x=\"166.0\" y=\"79.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">25</text></svg>"
               }
             ]
           },
@@ -242,7 +242,7 @@
             "vi": "Sơ đồ: cạnh huyền, diện tích ba hình vuông, định lí đảo.",
             "en": "Map: the hypotenuse, the three square areas, the converse."
           },
-          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"13\" width=\"152\" height=\"42\" rx=\"12\" fill=\"#ddd6fe\"/><text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"21\" font-weight=\"700\">Pythagore</text><path d=\"M200 54 V75 H68 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"6\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(10 96) scale(.29)\"><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/></g><text class=\"vi\" x=\"68\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Cạnh huyền</text><text class=\"en\" x=\"68\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Hypotenuse</text><path d=\"M200 54 V75 H200 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"138\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(142 96) scale(.29)\"><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/></g><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Diện tích</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Areas</text><path d=\"M200 54 V75 H332 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"270\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(274 96) scale(.29)\"><text x=\"200\" y=\"135\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"54\" font-weight=\"700\">a²+b²=c²</text></g><text class=\"vi\" x=\"332\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"17\" font-weight=\"700\">Định lí đảo</text><text class=\"en\" x=\"332\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Converse</text></svg>"
+          "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><rect x=\"124\" y=\"13\" width=\"152\" height=\"42\" rx=\"12\" fill=\"#ddd6fe\"/><text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"21\" font-weight=\"700\">Pythagore</text><path d=\"M200 54 V75 H68 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"6\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(10 96) scale(.29)\"><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/></g><text class=\"vi\" x=\"68\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">Cạnh huyền</text><text class=\"en\" x=\"68\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Hypotenuse</text><path d=\"M200 54 V75 H200 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"138\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(142 96) scale(.29)\"><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/></g><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">Diện tích</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Areas</text><path d=\"M200 54 V75 H332 V93\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"270\" y=\"93\" width=\"124\" height=\"117\" rx=\"10\" fill=\"#fff\" stroke=\"#cbd5e1\"/><g transform=\"translate(274 96) scale(.29)\"><text x=\"200\" y=\"135\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"54\" font-weight=\"700\">a²+b²=c²</text></g><text class=\"vi\" x=\"332\" y=\"174\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">Định lí đảo</text><text class=\"en\" x=\"332\" y=\"198\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">Converse</text></svg>"
         },
         "keyPoints": [
           {
@@ -265,7 +265,7 @@
               "vi": "Hai ô vuông nhỏ có tổng diện tích bằng ô vuông lớn.",
               "en": "The two smaller squares have the same total area as the large square."
             },
-            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/><text x=\"106.0\" y=\"103.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">9</text><text x=\"148.0\" y=\"145.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">16</text><text x=\"166.0\" y=\"79.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"16\" font-weight=\"700\">25</text></svg>"
+            "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M124 79 V115 H172 Z\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"3\"/><path d=\"M124 105 h10 v10\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"88\" y=\"79\" width=\"36\" height=\"36\" fill=\"#dbeafe\" stroke=\"#0369a1\"/><rect x=\"124\" y=\"115\" width=\"48\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\"/><path d=\"M124 79 l48 36 l36 -48 l-48 -36 Z\" fill=\"#ffedd5\" stroke=\"#c2410c\"/><text x=\"106.0\" y=\"103.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">9</text><text x=\"148.0\" y=\"145.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">16</text><text x=\"166.0\" y=\"79.0\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">25</text></svg>"
           },
           {
             "text": {
@@ -277,6 +277,22 @@
               "en": "If the sides satisfy this equation, the triangle is right-angled."
             },
             "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><text x=\"200\" y=\"90\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">3² + 4² = 5²</text><text x=\"200\" y=\"148\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">9 + 16 = 25</text></svg>"
+          }
+        ],
+        "links": [
+          {
+            "lesson": "m3-perimeter-area",
+            "note": {
+              "vi": "Định lí Pythagore nối trực tiếp với diện tích hình vuông: hai ô vuông trên hai cạnh góc vuông ghép vừa bằng ô vuông trên cạnh huyền.",
+              "en": "Pythagoras’ theorem links straight back to square area: the two squares on the legs match the square on the hypotenuse."
+            }
+          },
+          {
+            "lesson": "m7-angles",
+            "note": {
+              "vi": "Nhờ khái niệm góc vuông 90° đã học ở lớp 7, con nhận ra cạnh huyền là cạnh đối diện góc vuông.",
+              "en": "Using the 90° right angle from grade 7, you spot the hypotenuse as the side opposite the right angle."
+            }
           }
         ]
       },
@@ -423,10 +439,17 @@
           {
             "id": "converse",
             "type": "mcq",
-            "kind": "explain",
+            "kind": "connect",
             "prompt": {
               "vi": "Muốn dùng định lí đảo, con so sánh những gì?",
               "en": "What do you compare when using the converse?"
+            },
+            "figure": {
+              "svg": "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối diện tích hình vuông với góc vuông 90° theo định lí Pythagore đảo\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Diện tích 3 hình vuông</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Areas of 3 squares</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">a² + b²  ?  c²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">c là cạnh dài nhất</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">c is the longest side</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Kết luận về góc (Lớp 7)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Angle check (Grade 7)</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">=  ⇒  90°</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Tam giác vuông tại đỉnh đối c</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Right angle opposite side c</text></g></svg>",
+              "alt": {
+                "vi": "So sánh bình phương cạnh dài nhất với tổng bình phương hai cạnh kia để kiểm tra góc vuông 90°.",
+                "en": "Compare the longest side squared with the sum of the other two squares to test for a 90° angle."
+              }
             },
             "explain": {
               "vi": "Nếu bằng nhau thì góc đối diện cạnh dài nhất là góc vuông.",

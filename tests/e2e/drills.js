@@ -1,6 +1,7 @@
-/* Toán 7 skill drills through the real UI (js/drills.js + the review page), phone 390x844:
- * grade-7 profile -> Toán 7 subject page -> "Luyện kỹ năng" -> each of the 6 sets: one wrong answer, the rest right,
- * submit, score and per-question explanation shown, "Xem lại bài" opens the lesson; the subject tab stays on Toán 7.
+/* Skill drills through the real UI (js/drills.js + the review page), phone 390x844:
+ * grade-7 profile -> Toán 7 subject page -> "Luyện kỹ năng" -> each of the 9 sets (6 in drills/toan7-skills.js, 3 in drills/toan-ky-nang-them.js),
+ * then the grade-3 profile -> Toán 3 -> its 1 set: one wrong answer, the rest right,
+ * submit, score and per-question explanation shown, "Xem lại bài" opens the lesson; the subject tab stays on the course.
  * Run: node tests/e2e/drills.js
  */
 'use strict';
@@ -10,19 +11,21 @@ const L = require('./lib');
 (async () => {
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
-  await L.pickProfile(page, 'p7');
-  const sets = await page.evaluate(() => KL.drillSets.toan7.map((id) => ({ id, n: KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0) })));
-  assert.equal(sets.length, 6);
+  for (const [profile, course, total] of [['p7', 'toan7', 9], ['p3', 'toan3', 1]]) {
+  if (profile === 'p3') { await page.click('[data-act="switch-profile"]'); }
+  await L.pickProfile(page, profile);
+  const sets = await page.evaluate((c) => KL.drillSets[c].map((id) => ({ id, n: KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0) })), course);
+  assert.equal(sets.length, total, course + ' drill sets');
   for (let k = 0; k < sets.length; k++) {
     const set = sets[k];
-    await page.click('[data-subject-tab="toan7"]');
-    await page.waitForSelector('[data-view="subject"][data-course="toan7"] [data-role="course-drills"]');
-    await L.assertNoHScroll(page, 'toan7 subject page');
-    if (k === 0) await L.shot(page, 'drills-01-subject-phone');
+    await page.click('[data-subject-tab="' + course + '"]');
+    await page.waitForSelector('[data-view="subject"][data-course="' + course + '"] [data-role="course-drills"]');
+    await L.assertNoHScroll(page, course + ' subject page');
+    if (k === 0) await L.shot(page, 'drills-01-subject-' + course + '-phone');
     const link = page.locator('[data-act="open-drill"][data-exam="' + set.id + '"]');
     await link.scrollIntoViewIfNeeded(); await link.click();
     await page.waitForSelector('[data-view="semester-review"][data-exam="' + set.id + '"]');
-    assert.equal(await page.getAttribute('[data-subject-tab="toan7"]', 'aria-current'), 'page', 'the Toán 7 tab stays marked on a drill page');
+    assert.equal(await page.getAttribute('[data-subject-tab="' + course + '"]', 'aria-current'), 'page', 'the ' + course + ' tab stays marked on a drill page');
     const qs = page.locator('[data-semester-question]');
     assert.equal(await qs.count(), set.n, set.id + ' question count');
     // answer the first question wrong, the rest right. On-screen index of the correct option of each question (exact text match; options are shuffled on screen)
@@ -52,12 +55,13 @@ const L = require('./lib');
     assert.ok(await first.locator('.semester-why').count(), set.id + ': why the chosen option is wrong');
     const back = first.locator('[data-act="review-lesson"]');
     assert.ok(await back.count(), set.id + ': link back to the lesson');
-    if (k === 0) await L.shot(page, 'drills-02-result-phone');
+    if (k === 0) await L.shot(page, 'drills-02-result-' + course + '-phone');
     const lesson = await back.getAttribute('data-lesson');
     await back.click();
     await page.waitForFunction((x) => location.hash.indexOf('#/lesson/' + x) === 0, lesson);
     console.log(set.id + ': ' + score.trim() + ', review link -> ' + lesson);
     await page.goto(page.url().split('#')[0] + '#/home'); await page.waitForSelector('.home');
+  }
   }
   assert.deepEqual(s.errors, [], 'console errors');
   await s.browser.close();

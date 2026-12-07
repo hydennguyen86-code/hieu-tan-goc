@@ -13,43 +13,43 @@
       if (!withMm && !cm) continue;
       x = x0 + (mm - fromMm) * px; len = cm ? size : half ? size * 0.7 : size * 0.45;
       s += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + len) + '" stroke="' + BROWN + '" stroke-width="' + (cm ? 3 : 1.8) + '"/>';
-      if (cm) s += '<text x="' + x + '" y="' + (y + size + 24) + '" text-anchor="middle" font-size="20" font-weight="800" fill="' + BROWN + '">' + (mm / 10) + '</text>';
+      if (cm) s += '<text x="' + x + '" y="' + (y + size + 26) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + BROWN + '">' + (mm / 10) + '</text>';
     }
     return s;
   }
 
   /* Figure 1 (hook): two erasers on a ruler with only cm marks */
-  var figHook = '<svg viewBox="0 0 640 276" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="276" fill="#f8fafc"/>' +
-    '<rect x="40" y="24" width="328" height="38" rx="6" fill="#fb7185" stroke="#7f1d1d" stroke-width="3"/>' +
-    '<rect x="40" y="74" width="384" height="38" rx="6" fill="#f9a8d4" stroke="#7f1d1d" stroke-width="3"/>' +
-    '<line x1="368" y1="24" x2="368" y2="150" stroke="' + RED + '" stroke-width="2" stroke-dasharray="5 4"/><line x1="424" y1="74" x2="424" y2="150" stroke="' + RED + '" stroke-width="2" stroke-dasharray="5 4"/>' +
-    ruler(40, 150, 8, 0, 70, false, 34) +
-    T(520, 50, 'Tẩy của Bi', 'Bi’s eraser', { size: 17, weight: 800, fill: INK }) + T(520, 100, 'Tẩy của Na', 'Na’s eraser', { size: 17, weight: 800, fill: INK }) +
-    T(320, 248, 'Cả hai đều dừng giữa vạch 4 và vạch 5', 'Both stop between the 4 and the 5', { size: 17, weight: 800, fill: DPURPLE }) +
+  var figHook = '<svg viewBox="0 0 400 296" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="296" fill="#f8fafc"/>' +
+    '<rect x="24" y="20" width="226" height="36" rx="6" fill="#fb7185" stroke="#7f1d1d" stroke-width="3"/>' +
+    '<rect x="24" y="70" width="264" height="36" rx="6" fill="#f9a8d4" stroke="#7f1d1d" stroke-width="3"/>' +
+    '<line x1="250" y1="20" x2="250" y2="132" stroke="' + RED + '" stroke-width="2" stroke-dasharray="5 4"/><line x1="288" y1="70" x2="288" y2="132" stroke="' + RED + '" stroke-width="2" stroke-dasharray="5 4"/>' +
+    ruler(24, 132, 5.5, 0, 60, false, 34) +
+    T(324, 44, 'Tẩy Bi', 'Bi', { size: 22, weight: 800, fill: INK }) + T(342, 94, 'Tẩy Na', 'Na', { size: 22, weight: 800, fill: INK }) +
+    T(200, 244, 'Đều giữa vạch 4 và 5', 'Both between 4 and 5', { size: 22, weight: 800, fill: DPURPLE }) +
     '</svg>';
 
-  /* Figure 2: zoomed ruler with mm marks, eraser 42 mm (x of mark m = 50 + (m - 30) * 28) */
-  var figRuler = '<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="270" fill="#f8fafc"/>' +
-    '<rect x="44" y="52" width="342" height="40" rx="6" fill="#fb7185" stroke="#7f1d1d" stroke-width="3"/>' +
-    '<line x1="386" y1="52" x2="386" y2="150" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="5 4"/>' +
-    ruler(50, 112, 28, 30, 50, true, 44) +
-    '<path d="M330,44 L330,36 L386,36 L386,44" fill="none" stroke="' + BLUE + '" stroke-width="3"/>' +
-    T(358, 26, '2 mm', '2 mm', { size: 17, weight: 800, fill: BLUE }) +
-    T(200, 238, '4 cm + 2 mm = 42 mm', '4 cm + 2 mm = 42 mm', { size: 24, weight: 800, fill: DPURPLE }) +
-    T(500, 244, '1 cm = 10 mm', '1 cm = 10 mm', { size: 18, weight: 800, fill: BROWN }) +
+  /* Figure 2: zoomed ruler with mm marks, eraser 42 mm */
+  var figRuler = '<svg viewBox="0 0 400 290" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="290" fill="#f8fafc"/>' +
+    '<rect x="24" y="54" width="210" height="38" rx="6" fill="#fb7185" stroke="#7f1d1d" stroke-width="3"/>' +
+    '<line x1="234" y1="54" x2="234" y2="136" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+    ruler(30, 108, 17, 30, 50, true, 40) +
+    '<path d="M200,46 L200,38 L234,38 L234,46" fill="none" stroke="' + BLUE + '" stroke-width="3"/>' +
+    T(217, 28, '2 mm', '2 mm', { size: 22, weight: 800, fill: BLUE }) +
+    T(200, 224, '4 cm + 2 mm = 42 mm', '4 cm + 2 mm = 42 mm', { size: 24, weight: 800, fill: DPURPLE }) +
+    T(200, 266, '1 cm = 10 mm', '1 cm = 10 mm', { size: 22, weight: 800, fill: BROWN }) +
     '</svg>';
 
   /* Figure 3: pillow (big, light) vs iron block (small, heavy) on a balance - illustrative numbers */
-  var figPillow = '<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="320" fill="#f8fafc"/>' +
-    '<path d="M320,70 L286,300 L354,300 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>' +
-    '<line x1="93" y1="30" x2="547" y2="110" stroke="#334155" stroke-width="9" stroke-linecap="round"/><circle cx="320" cy="70" r="9" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>' +
-    '<g stroke="#64748b" stroke-width="2"><line x1="93" y1="30" x2="41" y2="120"/><line x1="93" y1="30" x2="145" y2="120"/><line x1="547" y1="110" x2="495" y2="200"/><line x1="547" y1="110" x2="599" y2="200"/></g>' +
-    '<g stroke="#334155" stroke-width="7" stroke-linecap="round"><line x1="35" y1="120" x2="151" y2="120"/><line x1="489" y1="200" x2="605" y2="200"/></g>' +
-    '<rect x="33" y="64" width="120" height="54" rx="26" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>' +
-    '<rect x="525" y="154" width="44" height="44" rx="3" fill="#475569" stroke="#1e293b" stroke-width="3"/>' +
-    T(93, 190, 'Gối bông to', 'Big pillow', { size: 18, weight: 800, fill: INK }) + T(93, 232, '300 g', '300 g', { size: 22, weight: 800, fill: '#be185d' }) +
-    T(547, 250, 'Cục sắt nhỏ', 'Small iron block', { size: 18, weight: 800, fill: INK }) + T(547, 292, '800 g', '800 g', { size: 22, weight: 800, fill: '#334155' }) +
-    T(320, 24, 'Số liệu minh hoạ', 'Illustrative numbers', { size: 14, weight: 700, fill: MUTED }) +
+  var figPillow = '<svg viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="330" fill="#f8fafc"/>' +
+    T(200, 26, 'Số liệu minh hoạ', 'Illustrative numbers', { size: 22, weight: 700, fill: MUTED }) +
+    '<path d="M200,90 L166,220 L234,220 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>' +
+    '<line x1="80" y1="72" x2="320" y2="108" stroke="#334155" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="90" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>' +
+    '<g stroke="#64748b" stroke-width="2"><line x1="80" y1="72" x2="30" y2="140"/><line x1="80" y1="72" x2="130" y2="140"/><line x1="320" y1="108" x2="270" y2="176"/><line x1="320" y1="108" x2="370" y2="176"/></g>' +
+    '<g stroke="#334155" stroke-width="7" stroke-linecap="round"><line x1="24" y1="140" x2="136" y2="140"/><line x1="264" y1="176" x2="376" y2="176"/></g>' +
+    '<rect x="30" y="92" width="100" height="46" rx="22" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>' +
+    '<rect x="300" y="132" width="40" height="40" rx="3" fill="#475569" stroke="#1e293b" stroke-width="3"/>' +
+    T(88, 224, 'Gối bông', 'Pillow', { size: 22, weight: 800, fill: INK }) + T(88, 286, '300 g', '300 g', { size: 24, weight: 800, fill: '#be185d' }) +
+    T(312, 224, 'Cục sắt', 'Iron block', { size: 22, weight: 800, fill: INK }) + T(312, 286, '800 g', '800 g', { size: 24, weight: 800, fill: '#334155' }) +
     '</svg>';
 
   /* Figure 4: thermometer with three landmarks */
@@ -57,18 +57,18 @@
   (function () {
     var v, y, big;
     for (v = 0; v <= 100; v += 5) {
-      y = 310 - v * 2.8; big = v % 10 === 0;
-      th += '<line x1="334" y1="' + y + '" x2="' + (334 + (big ? 22 : 13)) + '" y2="' + y + '" stroke="#334155" stroke-width="' + (big ? 2.5 : 1.5) + '"/>';
-      if (v % 20 === 0) th += '<text x="364" y="' + (y + 5) + '" font-size="15" font-weight="800" fill="#334155">' + v + '</text>';
+      y = 324 - v * 2.8; big = v % 10 === 0;
+      th += '<line x1="278" y1="' + y + '" x2="' + (278 + (big ? 22 : 12)) + '" y2="' + y + '" stroke="#334155" stroke-width="' + (big ? 2.5 : 1.5) + '"/>';
+      if (v % 20 === 0) th += '<text x="306" y="' + (y + 7) + '" font-size="22" font-weight="800" fill="#334155">' + v + '</text>';
     }
   })();
-  var figThermo = '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#f8fafc"/>' +
-    '<rect x="306" y="16" width="28" height="318" rx="14" fill="#fff" stroke="#475569" stroke-width="4"/><circle cx="320" cy="336" r="20" fill="#ef4444" stroke="#475569" stroke-width="4"/>' +
-    '<rect x="313" y="208" width="14" height="136" fill="#ef4444"/>' + th +
-    '<text x="396" y="26" font-size="16" font-weight="800" fill="#334155">°C</text>' +
-    '<line x1="300" y1="310" x2="200" y2="310" stroke="' + BLUE + '" stroke-width="3"/>' + T(100, 286, '0 °C', '0 °C', { size: 22, weight: 800, fill: BLUE }) + T(100, 330, 'Nước đá tan', 'Melting ice', { size: 15, weight: 700, fill: INK }) +
-    '<line x1="300" y1="206" x2="200" y2="206" stroke="' + GREEN + '" stroke-width="3"/>' + T(100, 184, 'khoảng 37 °C', 'about 37 °C', { size: 22, weight: 800, fill: GREEN }) + T(100, 240, 'Người khoẻ', 'A healthy body', { size: 15, weight: 700, fill: INK }) +
-    '<line x1="300" y1="30" x2="200" y2="30" stroke="' + RED + '" stroke-width="3"/>' + T(100, 24, '100 °C', '100 °C', { size: 22, weight: 800, fill: RED }) + T(100, 52, 'Nước sôi, chỉ nhìn', 'Boiling water: look only', { size: 15, weight: 700, fill: INK }) +
+  var figThermo = '<svg viewBox="0 0 400 384" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="384" fill="#f8fafc"/>' +
+    '<rect x="250" y="26" width="28" height="320" rx="14" fill="#fff" stroke="#475569" stroke-width="4"/><circle cx="264" cy="350" r="20" fill="#ef4444" stroke="#475569" stroke-width="4"/>' +
+    '<rect x="257" y="220" width="14" height="136" fill="#ef4444"/>' + th +
+    '<text x="362" y="51" font-size="22" font-weight="800" fill="#334155">°C</text>' +
+    '<line x1="244" y1="324" x2="196" y2="324" stroke="' + BLUE + '" stroke-width="3"/>' + T(100, 304, '0 °C', '0 °C', { size: 24, weight: 800, fill: BLUE }) + T(100, 344, 'Đá tan', 'Ice melts', { size: 22, weight: 700, fill: INK }) +
+    '<line x1="244" y1="220" x2="196" y2="220" stroke="' + GREEN + '" stroke-width="3"/>' + T(100, 200, '37 °C', '37 °C', { size: 24, weight: 800, fill: GREEN }) + T(100, 240, 'Cơ thể', 'Body', { size: 22, weight: 700, fill: INK }) +
+    '<line x1="244" y1="44" x2="196" y2="44" stroke="' + RED + '" stroke-width="3"/>' + T(100, 34, '100 °C', '100 °C', { size: 24, weight: 800, fill: RED }) + T(100, 74, 'Nước sôi', 'Boils', { size: 22, weight: 700, fill: INK }) +
     '</svg>';
 
   /* ---------- Picture-first kit (SPEC §21): 400×220 cards, big shapes and numbers, few words ---------- */
@@ -102,7 +102,7 @@
     var s = balance(200, 50, 120, 0) +
       '<path d="M58,116 L64,74 L96,74 L102,116 Z" fill="#475569" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>' +
       '<rect x="72" y="64" width="16" height="12" rx="3" fill="#475569" stroke="#1e293b" stroke-width="3"/>';
-    if (label) s += T(80, 104, '1 kg', '1 kg', { size: 18, weight: 800, fill: '#fff' });
+    if (label) s += T(80, 106, '1 kg', '1 kg', { size: 22, weight: 800, fill: '#fff' });
     for (var i = 0; i < 10; i++) s += '<rect x="' + (271 + (i % 5) * 20) + '" y="' + (i < 5 ? 99 : 82) + '" width="18" height="16" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="2"/>';
     return s;
   }
@@ -142,18 +142,18 @@
   var BIG = { size: 30, weight: 800, fill: DPURPLE };
 
   /* why · chain 1: millimetres */
-  var picCmOnly = pic(T(200, 36, 'hơn 4 cm một chút', 'a bit more than 4 cm', { size: 20, weight: 800, fill: DPURPLE }) +
+  var picCmOnly = pic(T(200, 36, 'hơn 4 cm một chút', 'a bit more than 4 cm', { size: 22, weight: 800, fill: DPURPLE }) +
     eraser(30, 324, 72, 38) + dashV(324, 72, 124) + ruler(30, 124, 7, 0, 50, false, 34));
-  var picTwo = pic(eraser(30, 30 + 41 * 6.4, 22, 36) + T(120, 48, '≈ 4 cm', '≈ 4 cm', { size: 20, weight: 800, fill: INK }) +
-    eraser(30, 30 + 48 * 6.4, 70, 36, '#f9a8d4') + T(120, 96, '≈ 4 cm', '≈ 4 cm', { size: 20, weight: 800, fill: INK }) +
+  var picTwo = pic(eraser(30, 30 + 41 * 6.4, 22, 36) + T(120, 48, '≈ 4 cm', '≈ 4 cm', { size: 22, weight: 800, fill: INK }) +
+    eraser(30, 30 + 48 * 6.4, 70, 36, '#f9a8d4') + T(120, 96, '≈ 4 cm', '≈ 4 cm', { size: 22, weight: 800, fill: INK }) +
     dashV((30 + 41 * 6.4).toFixed(1), 22, 118) + dashV((30 + 48 * 6.4).toFixed(1), 70, 118) + ruler(30, 118, 6.4, 0, 50, false, 34) +
     T(382, 82, '≠', '≠', { size: 44, weight: 800, fill: RED }));
-  var picSplit = pic(bracket(50, 80, 38) + T(65, 28, '1 mm', '1 mm', { size: 18, weight: 800, fill: BLUE }) + ruler(50, 50, 30, 0, 10, true, 50) +
-    '<rect x="51" y="51" width="28" height="22" fill="#7dd3fc" opacity="0.6"/>' + T(200, 196, '1 cm = 10 mm', '1 cm = 10 mm', BIG));
-  var picRead42 = pic('<path d="M40 44H226Q232 44 232 50V74Q232 80 226 80H40L46 71L40 62L46 53Z" fill="#fb7185" stroke="#7f1d1d" stroke-width="3"/>' + dashV(232, 44, 96) + dashV(200, 34, 96, BLUE) + bracket(200, 232, 30) +
-    T(216, 22, '2 mm', '2 mm', { size: 18, weight: 800, fill: BLUE }) + ruler(40, 96, 16, 30, 50, true, 40) +
-    T(200, 206, '4 cm + 2 mm = 42 mm', '4 cm + 2 mm = 42 mm', { size: 24, weight: 800, fill: DPURPLE }));
-  var picZero = pic(T(200, 32, 'bắt đầu ở vạch 1', 'starts at the 1 mark', { size: 20, weight: 800, fill: RED }) +
+  var picSplit = pic(bracket(50, 80, 40) + T(65, 28, '1 mm', '1 mm', { size: 22, weight: 800, fill: BLUE }) + ruler(50, 52, 30, 0, 10, true, 50) +
+    '<rect x="51" y="53" width="28" height="22" fill="#7dd3fc" opacity="0.6"/>' + T(200, 198, '1 cm = 10 mm', '1 cm = 10 mm', BIG));
+  var picRead42 = pic('<path d="M40 46H226Q232 46 232 52V76Q232 82 226 82H40L46 73L40 64L46 55Z" fill="#fb7185" stroke="#7f1d1d" stroke-width="3"/>' + dashV(232, 46, 98) + dashV(200, 36, 98, BLUE) + bracket(200, 232, 32) +
+    T(216, 24, '2 mm', '2 mm', { size: 22, weight: 800, fill: BLUE }) + ruler(40, 98, 16, 30, 50, true, 40) +
+    T(200, 208, '4 cm + 2 mm = 42 mm', '4 cm + 2 mm = 42 mm', { size: 24, weight: 800, fill: DPURPLE }));
+  var picZero = pic(T(200, 32, 'bắt đầu ở vạch 1', 'starts at the 1 mark', { size: 22, weight: 800, fill: RED }) +
     pencil(100, 340, 62, 30) + dashV(100, 62, 104) + dashV(340, 62, 104) + ruler(40, 104, 6, 0, 50, false, 34) +
     '<circle cx="100" cy="155" r="15" fill="none" stroke="' + RED + '" stroke-width="3"/><circle cx="340" cy="155" r="15" fill="none" stroke="' + RED + '" stroke-width="3"/>' +
     T(200, 210, '5 − 1 = 4 cm', '5 − 1 = 4 cm', { size: 26, weight: 800, fill: GREEN }));
@@ -163,7 +163,7 @@
     T(300, 152, 'nhẹ', 'light', { size: 24, weight: 800, fill: INK }));
   var picRice = pic(sack(110, 120, 1.05) + T(110, 150, '5 kg', '5 kg', { size: 30, weight: 800, fill: '#92400e' }) +
     T(290, 96, '= 5 000 g', '= 5,000 g', { size: 34, weight: 800, fill: RED }) + T(290, 148, 'số dài quá!', 'too long!', { size: 22, weight: 800, fill: INK }));
-  var picKg = pic(kgBalance(true) + T(320, 150, '10 × 100 g', '10 × 100 g', { size: 20, weight: 800, fill: INK }) +
+  var picKg = pic(kgBalance(true) + T(320, 150, '10 × 100 g', '10 × 100 g', { size: 22, weight: 800, fill: INK }) +
     T(200, 208, '1 kg = 1 000 g', '1 kg = 1,000 g', { size: 26, weight: 800, fill: GREEN }));
   var picPick = pic('<line x1="200" y1="24" x2="200" y2="196" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>' +
     candyBag(100, 80, 0.95) + T(100, 190, 'g', 'g', { size: 48, weight: 800, fill: '#9d174d' }) +
@@ -175,7 +175,7 @@
     T(280, 146, '= 1 lít', '= 1 litre', { size: 32, weight: 800, fill: DPURPLE }));
   var picHalf = pic(bottle(22, 66, 56, 84) + T(105, 120, '+', '+', { size: 36, weight: 800, fill: INK }) + bottle(132, 66, 56, 84) +
     T(220, 120, '=', '=', { size: 36, weight: 800, fill: INK }) + bottle(254, 36, 92, 114) +
-    T(50, 180, '500 ml', '500 ml', { size: 18, weight: 800, fill: BLUE }) + T(160, 180, '500 ml', '500 ml', { size: 18, weight: 800, fill: BLUE }) +
+    T(50, 180, '500 ml', '500 ml', { size: 22, weight: 800, fill: BLUE }) + T(160, 180, '500 ml', '500 ml', { size: 22, weight: 800, fill: BLUE }) +
     T(300, 180, '1 lít', '1 litre', { size: 22, weight: 800, fill: DPURPLE }));
   var picUnits = pic(T(110, 36, 'gọn', 'short', { size: 22, weight: 800, fill: GREEN }) + T(290, 36, 'chính xác', 'exact', { size: 22, weight: 800, fill: BLUE }) +
     [['cm', 'cm', 'mm', 'mm', 96], ['kg', 'kg', 'g', 'g', 140], ['lít', 'litre', 'ml', 'ml', 184]].map(function (r) {
@@ -186,7 +186,7 @@
   var picPillowS = pic(balance(200, 50, 120, -18) +
     '<rect x="32" y="50" width="96" height="48" rx="22" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>' +
     '<rect x="300" y="96" width="40" height="40" rx="3" fill="#475569" stroke="#1e293b" stroke-width="3"/>' +
-    T(80, 140, 'to, nhẹ', 'big, light', { size: 20, weight: 800, fill: '#be185d' }) + T(320, 176, 'nhỏ, nặng', 'small, heavy', { size: 20, weight: 800, fill: '#334155' }));
+    T(80, 144, 'to, nhẹ', 'big, light', { size: 22, weight: 800, fill: '#be185d' }) + T(320, 178, 'nhỏ, nặng', 'small, heavy', { size: 22, weight: 800, fill: '#334155' }));
   var picConvert = pic(T(200, 62, '1 cm = 10 mm', '1 cm = 10 mm', { size: 28, weight: 800, fill: '#c2410c' }) +
     T(200, 116, '1 kg = 1 000 g', '1 kg = 1,000 g', { size: 28, weight: 800, fill: GREEN }) +
     T(200, 170, '1 lít = 1 000 ml', '1 litre = 1,000 ml', { size: 28, weight: 800, fill: BLUE }));
@@ -194,24 +194,24 @@
     '<circle cx="180" cy="52" r="20" fill="#fde68a" stroke="#92400e" stroke-width="3"/><circle cx="173" cy="47" r="2.5" fill="#92400e"/><circle cx="187" cy="47" r="2.5" fill="#92400e"/><path d="M171,58 Q180,65 189,58" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>' +
     '<path d="M330,70 L370,70 L366,48 L334,48 Z" fill="#94a3b8" stroke="#334155" stroke-width="3"/><path d="M340,42 q-6,-8 0,-16 M352,42 q-6,-8 0,-16 M364,42 q-6,-8 0,-16" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>' +
     thermoH(80, 100) +
-    T(80, 150, '0 °C', '0 °C', { size: 20, weight: 800, fill: BLUE }) + T(180, 150, '37 °C', '37 °C', { size: 20, weight: 800, fill: GREEN }) + T(350, 150, '100 °C', '100 °C', { size: 20, weight: 800, fill: RED }) +
-    T(80, 184, 'đá tan', 'ice melts', { size: 18, weight: 700, fill: INK }) + T(180, 184, 'cơ thể', 'body', { size: 18, weight: 700, fill: INK }) + T(350, 184, 'nước sôi', 'boils', { size: 18, weight: 700, fill: INK }));
+    T(72, 150, '0 °C', '0 °C', { size: 22, weight: 800, fill: BLUE }) + T(192, 150, '37 °C', '37 °C', { size: 22, weight: 800, fill: GREEN }) + T(334, 150, '100 °C', '100 °C', { size: 22, weight: 800, fill: RED }) +
+    T(72, 186, 'đá tan', 'ice melts', { size: 22, weight: 700, fill: INK }) + T(192, 186, 'cơ thể', 'body', { size: 22, weight: 700, fill: INK }) + T(334, 186, 'nước sôi', 'boils', { size: 22, weight: 700, fill: INK }), 236);
 
-  /* Summary map: one idea in the middle, four picture cells */
+  /* Summary map: one idea at top, four picture cells stacked */
   var figMap = (function () {
     function cell(x, y, inner, title, eq, fill, stroke) {
-      return '<rect x="' + x + '" y="' + y + '" width="330" height="250" rx="20" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 34, title[0], title[1], { size: 20, weight: 800, fill: stroke }) + T(x + 165, y + 212, eq[0], eq[1], { size: 24, weight: 800, fill: INK });
+      return '<rect x="' + x + '" y="' + y + '" width="360" height="236" rx="20" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 180, y + 32, title[0], title[1], { size: 22, weight: 800, fill: stroke }) + T(x + 180, y + 206, eq[0], eq[1], { size: 24, weight: 800, fill: INK });
     }
-    var s = '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>';
-    s += cell(20, 20, ruler(60, 92, 25, 0, 10, true, 30), ['ĐỘ DÀI', 'LENGTH'], ['1 cm = 10 mm', '1 cm = 10 mm'], '#fff7ed', '#c2410c');
-    s += cell(410, 20, '<g transform="translate(435 66) scale(0.7)">' + kgBalance(false) + '</g>', ['KHỐI LƯỢNG', 'MASS'], ['1 kg = 1 000 g', '1 kg = 1,000 g'], '#f0fdf4', GREEN);
-    s += cell(20, 330, spoon(90, 450, 0.7) + bottle(220, 420, 70, 90), ['THỂ TÍCH', 'VOLUME'], ['1 lít = 1 000 ml', '1 litre = 1,000 ml'], '#f0f9ff', BLUE);
-    s += cell(410, 330, '<g transform="translate(391 350) scale(0.9)">' + thermoH(80, 100) + '</g>' +
-      T(463, 484, '0', '0', { size: 22, weight: 800, fill: BLUE }) + T(553, 484, '37', '37', { size: 22, weight: 800, fill: GREEN }) + T(706, 484, '100', '100', { size: 22, weight: 800, fill: RED }),
+    var s = '<svg viewBox="0 0 400 1108" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1108" fill="#f8fafc"/>';
+    s += '<rect x="20" y="16" width="360" height="64" rx="32" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
+      T(200, 42, 'ĐƠN VỊ VỪA VỚI VẬT', 'THE UNIT THAT FITS', { size: 22, weight: 800, fill: '#4c1d95' });
+    s += cell(20, 96, ruler(75, 168, 25, 0, 10, true, 30), ['ĐỘ DÀI', 'LENGTH'], ['1 cm = 10 mm', '1 cm = 10 mm'], '#fff7ed', '#c2410c');
+    s += cell(20, 348, '<g transform="translate(60 390) scale(0.7)">' + kgBalance(false) + '</g>', ['KHỐI LƯỢNG', 'MASS'], ['1 kg = 1 000 g', '1 kg = 1,000 g'], '#f0fdf4', GREEN);
+    s += cell(20, 600, spoon(96, 718, 0.7) + bottle(232, 684, 70, 88), ['THỂ TÍCH', 'VOLUME'], ['1 lít = 1 000 ml', '1 litre = 1,000 ml'], '#f0f9ff', BLUE);
+    s += cell(20, 852, '<g transform="translate(18 874) scale(0.88)">' + thermoH(80, 100) + '</g>' +
+      T(88, 1004, '0', '0', { size: 22, weight: 800, fill: BLUE }) + T(178, 1004, '37', '37', { size: 22, weight: 800, fill: GREEN }) + T(326, 1004, '100', '100', { size: 22, weight: 800, fill: RED }),
       ['NHIỆT ĐỘ', 'TEMPERATURE'], ['°C', '°C'], '#fef2f2', RED);
-    s += '<rect x="190" y="276" width="380" height="50" rx="25" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
-      T(380, 298, 'ĐƠN VỊ VỪA VỚI VẬT', 'THE UNIT THAT FITS', { size: 20, weight: 800, fill: '#4c1d95' });
     return s + '</svg>';
   })();
 
@@ -220,7 +220,7 @@
 
   KL.registerLesson({
     id: 'm3-measure',
-    version: 4,
+    version: 6,
     minutes: 25,
     summary: q('Hai cục tẩy đều “khoảng 4 cm” mà vẫn khác nhau. Con sẽ chọn đúng đơn vị: mm, cm, g, kg, ml, lít, °C.', 'Two erasers are both “about 4 cm” yet different. Pick the right unit: mm, cm, g, kg, ml, litre, °C.'),
 
@@ -437,6 +437,7 @@
             explain: q('800 g, 1 000 g, 1 100 g, 2 000 g. Đổi về cùng đơn vị rồi so sánh.', '800 g, 1,000 g, 1,100 g, 2,000 g. Change to the same unit, then compare.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 398\" role=\"img\" aria-label=\"Sơ đồ nối phép nhân với đổi đơn vị cm sang mm\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"166\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><text x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">1 cm = 10 mm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"82\" font-size=\"24\">Mỗi cm gồm 10 vạch mm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"19\">Each cm has 10 mm marks</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"139\" font-size=\"22\">Đổi đơn vị lớn sang bé</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"18\">Larger unit to smaller unit</text></g><path d=\"M200,186 L200,214 M193,205 L200,214 L207,205\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"220\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"254\" font-size=\"22\">Bài trước: Phép nhân</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"18\">Earlier: Multiplication</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"311\" font-size=\"24\">5 × 10 = 50 mm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"343\" font-size=\"22\">Nhân số cm với 10</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"18\">Multiply cm by 10</text></g></svg>", alt: {"vi":"Vì 1 cm bằng 10 mm nên đổi 5 cm sang mm bằng phép nhân 5 × 10.","en":"Since 1 cm equals 10 mm, convert 5 cm to mm by multiplying 5 × 10."} },
             prompt: q('Đổi 5 cm sang mm. Phép tính nào đúng?', 'Change 5 cm to mm. Which sum is right?'),
             options: [
               { text: q('5 × 10', '5 × 10'), correct: true, feedback: q('Đúng! Giống bài phép nhân, 5 nhóm, mỗi nhóm 10 mm, được 50 mm.', 'Yes! Like the multiplication lesson: 5 groups of 10 mm make 50 mm.') },

@@ -94,33 +94,33 @@
     T(58, 172, 'Mặt Trời', 'Sun', L18) + T(200, 60, 'Mặt Trăng', 'Moon', L18) + T(330, 214, 'Trái Đất', 'Earth', L18), 240);
 
   var picHalfLit = card(
-    rays(10, 64, [76, 116, 156, 196]) + T(14, 30, 'Ánh sáng Mặt Trời', 'Sunlight', { size: 17, weight: 800, fill: AMBER, anchor: 'start' }) +
+    rays(10, 64, [76, 116, 156, 196]) + T(14, 30, 'Ánh sáng Mặt Trời', 'Sunlight', { size: 18, weight: 800, fill: AMBER, anchor: 'start' }) +
     topMoon(170, 100, 26) + topMoon(262, 172, 26) + topMoon(345, 92, 26), 226);
 
   var picOrbit = card(
     rays(10, 52, [80, 118, 156]) + orbit(200, 116, 80) + earth(200, 116, 26) + topMoon(143.43, 172.57, 15) +
-    halo(T(200, 168, 'Trái Đất', 'Earth', { size: 17, weight: 800, fill: EARTH })) +
+    halo(T(200, 168, 'Trái Đất', 'Earth', { size: 18, weight: 800, fill: EARTH })) +
     T(335, 70, 'một vòng', 'one lap', L18) + T(335, 120, '≈ 1 tháng', '≈ 1 month', { size: 20, weight: 800, fill: PURPLE }), 226);
 
   /* Moon below the Earth (first-quarter place): lit half = left, half facing the Earth = top. Seen: lit on the right. */
   var picHalfSeen = card(
-    rays(8, 44, [130, 165, 200]) + earth(110, 40, 22) + halo(T(142, 46, 'Trái Đất', 'Earth', { size: 17, weight: 800, fill: EARTH, anchor: 'start' })) +
+    rays(8, 44, [130, 165, 200]) + earth(110, 40, 22) + halo(T(142, 46, 'Trái Đất', 'Earth', { size: 18, weight: 800, fill: EARTH, anchor: 'start' })) +
     sight(110, 62, 110, 106) + topMoon(110, 162, 50) +
     '<path d="M50,162 A60,60 0 0 1 170,162" fill="none" stroke="' + PURPLE + '" stroke-width="5" stroke-linecap="round"/>' +
-    T(305, 34, 'Từ Trái Đất thấy', 'Seen from Earth', { size: 17, weight: 800, fill: PURPLE }) +
+    T(305, 34, 'Từ Trái Đất thấy', 'Seen from Earth', { size: 18, weight: 800, fill: PURPLE }) +
     skyMoon(305, 125, 120, 90) + T(305, 212, 'Bán nguyệt', 'Half Moon', L18), 244);
 
   /* ---------- the key figure: 8 places on the orbit and the shape seen from each ---------- */
   var figOrbit8 = (function () {
     var cx = 220, cy = 205, R = 90, RI = 155, s = '';
     s += rays(4, 38, [150, 205, 260]);
-    s += T(8, 24, 'Ánh sáng Mặt Trời', 'Sunlight', { size: 17, weight: 800, fill: AMBER, anchor: 'start' });
+    s += T(8, 24, 'Ánh sáng Mặt Trời', 'Sunlight', { size: 18, weight: 800, fill: AMBER, anchor: 'start' });
     s += orbit(cx, cy, R);
     for (var k = 0; k < 8; k++) {
       var p = orbitXY(cx, cy, RI - 21, k * 45);
       s += sight(cx, cy, p.x, p.y);
     }
-    s += earth(cx, cy, 22) + halo(T(cx, cy + 40, 'Trái Đất', 'Earth', { size: 16, weight: 800, fill: EARTH }));
+    s += earth(cx, cy, 22) + halo(T(cx, cy + 40, 'Trái Đất', 'Earth', { size: 18, weight: 800, fill: EARTH }));
     for (k = 0; k < 8; k++) {
       var m = orbitXY(cx, cy, R, k * 45), q = orbitXY(cx, cy, RI, k * 45);
       s += topMoon(m.x, m.y, 13);
@@ -133,7 +133,7 @@
   function phaseCard(theta, vi, en) {
     var cx = 125, cy = 110, R = 68, m = orbitXY(cx, cy, R, theta);
     return card(rays(6, 36, [70, 110, 150]) + orbit(cx, cy, R) + sight(cx, cy, m.x, m.y) + earth(cx, cy, 20) + topMoon(m.x, m.y, 13) +
-      skyMoon(300, 100, 124, theta) + T(296, 192, vi, en, { size: 17, weight: 800, fill: INK }), 224);
+      skyMoon(300, 100, 124, theta) + T(296, 192, vi, en, { size: 18, weight: 800, fill: INK }), 224);
   }
   var picNew = phaseCard(0, 'Không Trăng', 'New Moon');
   var picFirst = phaseCard(90, 'Bán nguyệt đầu tháng', 'First quarter');
@@ -146,19 +146,19 @@
   /* ---------- practice: a place on the orbit, which shape? ---------- */
   var picWhere = card(
     rays(8, 60, [60, 100, 140]) + orbit(200, 96, 72) + sight(200, 96, 200, 168) + earth(200, 96, 22) + topMoon(200, 168, 14) +
-    T(330, 60, 'Nhìn từ', 'Seen from', { size: 17, weight: 700, fill: MUTED }) + T(330, 100, 'trên cao', 'high above', { size: 17, weight: 700, fill: MUTED }) +
+    T(330, 60, 'Nhìn từ', 'Seen from', { size: 18, weight: 700, fill: MUTED }) + T(330, 100, 'trên cao', 'high above', { size: 18, weight: 700, fill: MUTED }) +
     T(270, 176, '?', '?', { size: 30, weight: 800, fill: PURPLE }), 210);
 
   /* ---------- key points ---------- */
   var picSides = card(
     skyMoon(103, 92, 150, 60) + skyMoon(297, 92, 150, 300) +
-    T(103, 192, 'Đầu tháng: sáng phải', 'Early: lit on the right', { size: 16, weight: 800, fill: INK }) +
-    T(297, 192, 'Cuối tháng: sáng trái', 'Late: lit on the left', { size: 16, weight: 800, fill: INK }), 226);
+    T(103, 192, 'Đầu tháng: sáng phải', 'Early: lit on the right', { size: 18, weight: 800, fill: INK }) +
+    T(297, 192, 'Cuối tháng: sáng trái', 'Late: lit on the left', { size: 18, weight: 800, fill: INK }), 226);
 
   var picCycle = (function () {
     var s = T(200, 34, 'Một Tuần Trăng ≈ 29,5 ngày', 'One lunar cycle ≈ 29.5 days', { size: 18, weight: 800, fill: PURPLE });
     for (var k = 0; k < 8; k++) s += '<circle cx="' + (32 + k * 48) + '" cy="104" r="22" fill="' + SKY + '"/>' + seen(32 + k * 48, 104, 18, k * 45);
-    s += T(32, 152, 'mùng 1', 'day 1', { size: 16, weight: 800, fill: INK }) + T(224, 152, 'rằm', 'day 15', { size: 16, weight: 800, fill: INK });
+    s += T(32, 152, 'mùng 1', 'day 1', { size: 18, weight: 800, fill: INK }) + T(224, 152, 'rằm', 'day 15', { size: 18, weight: 800, fill: INK });
     return card(s, 190);
   })();
 
@@ -166,7 +166,7 @@
   var figMap = (function () {
     function cell(x, y, w, h, inner, vi, en, stroke) {
       return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + w / 2, y + h - 34, vi, en, { size: 17, weight: 800, fill: INK });
+        T(x + w / 2, y + h - 34, vi, en, { size: 18, weight: 800, fill: INK });
     }
     var s = '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,222 L100,160"/><path d="M200,222 L300,160"/><path d="M200,222 L100,290"/><path d="M200,222 L300,290"/><path d="M200,222 L200,440"/></g>';
     s += cell(8, 8, 188, 152, sun(50, 60, 18) + KL.svg.arrow(84, 60, 122, 60, SUNC, 4) + topMoon(150, 60, 18), 'Không tự phát sáng', 'Makes no light', AMBER);
@@ -176,8 +176,8 @@
     s += '<rect x="110" y="194" width="180" height="56" rx="16" fill="#e0e7ff" stroke="' + PURPLE + '" stroke-width="4"/>' + T(200, 219, 'MẶT TRĂNG', 'THE MOON', { size: 22, weight: 800, fill: '#312e81' });
     s += '<rect x="8" y="440" width="384" height="132" rx="16" fill="#fff" stroke="' + MUTED + '" stroke-width="3"/>';
     [0, 90, 180, 270, 360].forEach(function (th, i) { s += '<circle cx="' + (50 + i * 75) + '" cy="486" r="27" fill="' + SKY + '"/>' + seen(50 + i * 75, 486, 22, th); });
-    s += T(50, 540, 'mùng 1', 'day 1', { size: 16, weight: 800, fill: INK }) + T(125, 540, 'sáng phải', 'lit right', { size: 16, weight: 800, fill: INK }) +
-      T(200, 540, 'rằm', 'day 15', { size: 16, weight: 800, fill: INK }) + T(275, 540, 'sáng trái', 'lit left', { size: 16, weight: 800, fill: INK });
+    s += T(50, 540, 'mùng 1', 'day 1', { size: 18, weight: 800, fill: INK }) + T(125, 540, 'sáng phải', 'lit right', { size: 18, weight: 800, fill: INK }) +
+      T(200, 540, 'rằm', 'day 15', { size: 18, weight: 800, fill: INK }) + T(275, 540, 'sáng trái', 'lit left', { size: 18, weight: 800, fill: INK });
     return '<svg viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="580" fill="#f8fafc"/>' + s + '</svg>';
   })();
 
@@ -186,12 +186,12 @@
     '<rect x="40" y="20" width="150" height="200" rx="12" fill="#fff" stroke="#dc2626" stroke-width="4"/>' +
     '<path d="M42,32 Q42,22 52,22 L178,22 Q188,22 188,32 L188,82 L42,82 Z" fill="#fee2e2"/><line x1="42" y1="82" x2="188" y2="82" stroke="#dc2626" stroke-width="3"/>' +
     T(115, 48, 'Âm lịch', 'Lunar calendar', { size: 18, weight: 800, fill: '#b91c1c' }) + T(115, 150, '15', '15', { size: 54, weight: 800, fill: '#dc2626' }) +
-    T(115, 186, 'tháng Tám', 'month 8', { size: 17, weight: 800, fill: INK }) +
+    T(115, 186, 'tháng Tám', 'month 8', { size: 18, weight: 800, fill: INK }) +
     '<rect x="220" y="20" width="150" height="200" rx="12" fill="' + SKY + '"/>' + T(295, 138, '?', '?', { size: 54, weight: 800, fill: LIT }), 240);
 
   KL.registerLesson({
     id: 'p6-moon',
-    version: 1,
+    version: 3,
     minutes: 30,
     summary: bi('Mặt Trăng không tự phát sáng, vậy vì sao có đêm Trăng tròn, có đêm chỉ thấy một nửa, có đêm chẳng thấy đâu?',
       'The Moon makes no light of its own, so why is it full on some nights, half on others, and missing on others?'),
@@ -329,6 +329,8 @@
           { svg: picCycle, alt: bi('Tám hình Trăng nối nhau trong một Tuần Trăng 29,5 ngày, từ Không Trăng ngày mùng 1 tới Trăng tròn ngày rằm rồi khuyết dần.', 'Eight Moon shapes in one 29.5-day lunar cycle, from the new Moon on day 1 to the full Moon on day 15 and back.'),
             text: bi('Một Tuần Trăng khoảng 29,5 ngày. Rằm thì Trăng tròn.', 'One lunar cycle is about 29.5 days. Day 15 brings the full Moon.') }
         ]
+      ,
+        links: [{"lesson":"s3-day-night","note":{"vi":"Cũng như ngày và đêm trên Trái Đất, Mặt Trăng luôn có một nửa được Mặt Trời chiếu sáng.","en":"Just like day and night on Earth, half of the Moon is always lit by the Sun."}},{"lesson":"p7-light-shadow","note":{"vi":"Đường truyền thẳng của ánh sáng giải thích vì sao ta thấy các pha Mặt Trăng và hiện tượng nhật thực, nguyệt thực.","en":"Straight-line light paths explain Moon phases as well as solar and lunar eclipses."}}]
       },
 
       /* 5 ---------------------------------------------------------------- */
@@ -427,6 +429,7 @@
             ],
             explain: bi('Mảnh và sáng bên phải là đầu tháng; mảnh và sáng bên trái là cuối tháng.', 'Thin and lit on the right is the start of the month; thin and lit on the left is the end.') },
           { id: 'a-model', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 502\" role=\"img\" aria-label=\"Sơ đồ nối ngày và đêm lớp 3 với pha Mặt Trăng lớp 6\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Ngày và đêm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Day and night</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Nửa hướng Mặt Trời sáng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">The half facing the Sun is lit</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Trái Đất và Mặt Trăng không tự</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"190\" font-size=\"22\">sáng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"213\" font-size=\"18\">Neither body shines on its own</text></g><path d=\"M200,237 L200,265 M193,256 L200,265 L207,256\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"271\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"305\" font-size=\"22\">Lớp 6: Các pha Mặt Trăng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"18\">Gr 6: Moon phases</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"362\" font-size=\"24\">Góc nhìn từ Trái Đất đổi</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"387\" font-size=\"19\">The view from Earth changes</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"419\" font-size=\"22\">Thấy phần sáng khác nhau mỗi</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"447\" font-size=\"22\">đêm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"470\" font-size=\"18\">Viewing angle changes each night</text></g></svg>", alt: {"vi":"Giống hiện tượng ngày và đêm, Mặt Trăng luôn có một nửa được Mặt Trời chiếu sáng; pha thay đổi do góc nhìn từ Trái Đất.","en":"Like day and night, half the Moon is always sunlit; phases change because of our viewing angle from Earth."} },
             prompt: bi('Ở bài ngày và đêm, nửa Trái Đất hướng về Mặt Trời là ban ngày. Điều đó giống gì ở Mặt Trăng?', 'In the day-and-night lesson, the half of the Earth facing the Sun has daytime. What is the same for the Moon?'),
             options: [
               { text: bi('Nửa hướng về Mặt Trời của Mặt Trăng luôn sáng', 'The Moon\'s Sun-facing half is always lit'), correct: true, feedback: bi('Đúng là cùng một ý: vật nào không tự phát sáng cũng chỉ sáng nửa hướng về Mặt Trời.', 'It is the same idea: anything that makes no light is lit only on the half facing the Sun.') },

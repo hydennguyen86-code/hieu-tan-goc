@@ -27,34 +27,34 @@
   }
 
   /* Figure 1: equal versus not equal */
-  var figEqual = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" fill="#f8fafc"/>' +
-    bar(40, 30, 560, 70, eq(3), true) + T(320, 134, 'Bằng nhau: phần tô là một phần ba (1/3)', 'Equal: the coloured piece is one third (1/3)', { size: 17, weight: 800, fill: GREEN }) +
-    bar(40, 180, 560, 70, [0.2, 0.5, 0.3], true) + T(320, 276, 'Không bằng nhau nên không phải một phần ba', 'Not equal: NOT one third', { size: 17, weight: 800, fill: RED }) +
+  var figEqual = '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="360" fill="#f8fafc"/>' +
+    bar(40, 24, 560, 66, eq(3), true) + T(320, 128, 'Bằng nhau: phần tô là 1/3', 'Equal: coloured piece is 1/3', { size: 30, weight: 800, fill: GREEN }) +
+    bar(40, 200, 560, 66, [0.2, 0.5, 0.3], true) + T(320, 304, 'Không bằng nhau: không phải 1/3', 'Not equal: NOT one third', { size: 30, weight: 800, fill: RED }) +
     '</svg>';
 
   /* Figure 3: 1/3 of 12 marbles */
   var figGroup = (function () {
-    var s = '<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="260" fill="#f8fafc"/>', g, m;
+    var s = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" fill="#f8fafc"/>', g, m;
     for (g = 0; g < 3; g++) {
       s += '<rect x="' + (24 + g * 204) + '" y="20" width="188" height="120" rx="18" fill="' + (g === 0 ? '#fef3c7' : '#ffffff') + '" stroke="' + (g === 0 ? '#d97706' : '#94a3b8') + '" stroke-width="' + (g === 0 ? 5 : 3) + '"/>';
       for (m = 0; m < 4; m++) s += dot(66 + g * 204 + (m % 2) * 80 + (m > 1 ? 0 : 0), 58 + Math.floor(m / 2) * 54, g === 0 ? '#f59e0b' : PAL[g + 1], 18);
     }
-    s += T(320, 184, '12 viên bi chia thành 3 nhóm bằng nhau', '12 marbles in 3 equal groups', { size: 18, weight: 700, fill: INK });
-    s += T(320, 232, '1/3 của 12 = 12 : 3 = 4', '1/3 of 12 = 12 ÷ 3 = 4', { size: 24, weight: 800, fill: PURPLE });
+    s += T(320, 184, '12 viên bi chia 3 nhóm đều', '12 marbles in 3 equal groups', { size: 30, weight: 700, fill: INK });
+    s += T(320, 252, '1/3 của 12 = 12 : 3 = 4', '1/3 of 12 = 12 ÷ 3 = 4', { size: 32, weight: 800, fill: PURPLE });
     return s + '</svg>';
   })();
 
   /* Figure 4: three shapes for the "which is one third" question */
   var figWhich = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" fill="#f8fafc"/>' +
-    bar(40, 20, 560, 50, eq(3), true) + T(24, 52, 'A', 'A', { size: 22, weight: 800, fill: INK, anchor: 'end' }) +
-    bar(40, 110, 560, 50, [0.2, 0.5, 0.3], true) + T(24, 142, 'B', 'B', { size: 22, weight: 800, fill: INK, anchor: 'end' }) +
-    bar(40, 200, 560, 50, eq(4), true) + T(24, 232, 'C', 'C', { size: 22, weight: 800, fill: INK, anchor: 'end' }) +
+    bar(48, 20, 552, 50, eq(3), true) + T(36, 56, 'A', 'A', { size: 30, weight: 800, fill: INK, anchor: 'end' }) +
+    bar(48, 110, 552, 50, [0.2, 0.5, 0.3], true) + T(36, 146, 'B', 'B', { size: 30, weight: 800, fill: INK, anchor: 'end' }) +
+    bar(48, 200, 552, 50, eq(4), true) + T(36, 236, 'C', 'C', { size: 30, weight: 800, fill: INK, anchor: 'end' }) +
     '</svg>';
 
   /* Figure 6: pizza for 4 friends */
-  var figPizza = '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="240" fill="#f8fafc"/>' +
-    pie(160, 100, 85, 4) + T(160, 208, '4 phần bằng nhau', '4 equal pieces', { size: 18, weight: 700, fill: INK }) +
-    pie(480, 100, 85, 2) + T(480, 208, '2 phần bằng nhau', '2 equal pieces', { size: 18, weight: 700, fill: INK }) +
+  var figPizza = '<svg viewBox="0 0 640 276" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="276" fill="#f8fafc"/>' +
+    pie(160, 100, 82, 4) + T(160, 218, '4 phần bằng nhau', '4 equal pieces', { size: 30, weight: 700, fill: INK }) +
+    pie(480, 100, 82, 2) + T(480, 218, '2 phần bằng nhau', '2 equal pieces', { size: 30, weight: 700, fill: INK }) +
     '</svg>';
 
   /* ---------- Picture-first kit (grade 3 reads little): big shapes, numbers, very few words ---------- */
@@ -110,7 +110,7 @@
   /* unequal cake: the child with the big piece is happy, the others are not */
   var picUneven = pic(face(72, 48, false) + face(184, 48, true) + face(320, 48, false) +
     cut(40, 100, 320, 70, [0.2, 0.5, 0.3], 1) + T(184, 132, 'to', 'big', { size: 24, weight: 800, fill: '#7c2d12' }) +
-    T(72, 132, 'bé', 'small', { size: 18, weight: 700, fill: MUTED }) + T(312, 132, 'bé', 'small', { size: 18, weight: 700, fill: MUTED }));
+    T(72, 132, 'bé', 'small', { size: 22, weight: 700, fill: MUTED }) + T(312, 132, 'bé', 'small', { size: 22, weight: 700, fill: MUTED }));
   /* unequal: no piece can be called 1/3 */
   var picNoName = pic(cut(40, 26, 320, 70, [0.2, 0.5, 0.3], -1) +
     T(72, 72, '?', '?', { size: 30, weight: 800, fill: RED }) + T(184, 72, '?', '?', { size: 30, weight: 800, fill: RED }) + T(312, 72, '?', '?', { size: 30, weight: 800, fill: RED }) +
@@ -156,25 +156,24 @@
     '<path d="M308,78 L392,78" stroke="#a16207" stroke-width="8" stroke-linecap="round"/><path d="M308,78 L329,78" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>' +
     [308, 329, 350, 371, 392].map(function (x) { return '<path d="M' + x + ',64 L' + x + ',92" stroke="' + INK + '" stroke-width="3"/>'; }).join('') +
     [['1/2', 50], ['1/3', 150], ['1/2', 250], ['1/4', 350]].map(function (p) { return T(p[1], 146, p[0], p[0], { size: 24, weight: 800, fill: INK }); }).join('') +
-    [['bánh', 'cake', 50], ['thanh', 'bar', 150], ['bi', 'marbles', 250], ['dây', 'string', 350]].map(function (p) { return T(p[2], 186, p[0], p[1], { size: 20, weight: 700, fill: MUTED }); }).join(''));
+    [['bánh', 'cake', 50], ['thanh', 'bar', 150], ['bi', 'marbles', 250], ['dây', 'string', 350]].map(function (p) { return T(p[2], 186, p[0], p[1], { size: 22, weight: 700, fill: MUTED }); }).join(''), 230);
 
-  /* Summary map: the whole lesson in four pictures around one cake */
+  /* Summary map: the whole lesson in four stacked pictures */
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
-      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 158, title[0], title[1], { size: 20, weight: 800, fill: INK }) + (sum ? T(x + 165, y + 210, sum[0], sum[1], { size: 22, weight: 800, fill: ink }) : '');
+      return '<rect x="' + x + '" y="' + y + '" width="368" height="204" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 184, y + 138, title[0], title[1], { size: 22, weight: 800, fill: INK }) + (sum ? T(x + 184, y + 184, sum[0], sum[1], { size: 22, weight: 800, fill: ink }) : '');
     }
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
-    s += cell(20, 20, cut(45, 36, 230, 46, eq(3), 0) + tick(290, 46, 0.9) + cut(45, 98, 230, 46, [0.2, 0.5, 0.3], 0) + cross(292, 108, 0.9),
+    var s = '<svg viewBox="0 0 400 884" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="884" fill="#f8fafc"/>';
+    s += cell(16, 16, cut(36, 30, 256, 40, eq(3), 0) + tick(310, 38, 0.85) + cut(36, 84, 256, 40, [0.2, 0.5, 0.3], 0) + cross(312, 92, 0.85),
       ['Phải bằng nhau', 'Pieces must be EQUAL'], null, GREEN, GREEN);
-    s += cell(410, 20, T(455, 68, '1/2', '1/2', { size: 26, weight: 800, fill: INK }) + cut(490, 36, 230, 46, eq(2), 0) +
-      T(455, 130, '1/4', '1/4', { size: 26, weight: 800, fill: INK }) + cut(490, 98, 230, 46, eq(4), 0),
+    s += cell(16, 232, T(62, 272, '1/2', '1/2', { size: 24, weight: 800, fill: INK }) + cut(100, 246, 256, 38, eq(2), 0) +
+      T(62, 322, '1/4', '1/4', { size: 24, weight: 800, fill: INK }) + cut(100, 296, 256, 38, eq(4), 0),
       ['Nhiều phần: phần bé hơn', 'More pieces: smaller pieces'], ['1/2 > 1/4', '1/2 > 1/4'], PURPLE, PURPLE);
-    s += cell(20, 300, groups3(30, 316, 90, 0, 12),
+    s += cell(16, 448, groups3(36, 462, 96, 0, 12),
       ['Một nhóm đồ vật', 'A group of things'], ['1/3 của 12 = 12 : 3', '1/3 of 12 = 12 ÷ 3'], '#9d174d', '#9d174d');
-    s += cell(410, 300, cake(478, 370, 48, eq(2), 0) + cake(575, 370, 48, eq(3), 0) + cake(672, 370, 48, eq(4), 0),
+    s += cell(16, 664, cake(96, 720, 40, eq(2), 0) + cake(200, 720, 40, eq(3), 0) + cake(304, 720, 40, eq(4), 0),
       ['1/4: một phần tư', '1/4: one quarter'], ['1/2: một phần hai', '1/2: one half'], '#d97706', '#b45309');
-    s += '<circle cx="380" cy="280" r="46" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + cake(380, 280, 32, eq(3), 0);
     return s + '</svg>';
   })();
 
@@ -183,7 +182,7 @@
 
   KL.registerLesson({
     id: 'm3-fractions',
-    version: 4,
+    version: 6,
     minutes: 18,
     summary: q('Hai cái bánh bằng nhau: cắt 2 phần hay 4 phần thì phần nào to hơn? Hiểu “một phần mấy” từ cái bánh.', 'Two equal cakes: is a piece bigger when cut in 2 or in 4? Understand “one of equal parts” from a cake.'),
 
@@ -366,6 +365,7 @@
             explain: q('Bằng nhau thì gọi được tên. Không bằng nhau thì không.', 'Equal pieces can be named. Unequal ones cannot.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối một phần tư với phép chia cho 4\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phép chia</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Division</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">8 : 4 = 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Chia đều 8 viên thành 4 phần</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Split 8 into 4 equal groups</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Một phần tư (1/4)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">One quarter (1/4)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">1/4 của 8 = 2</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">1/4 of 8 = 2</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Lấy 1 phần trong 4 phần đều</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Take 1 of the 4 equal parts</text></g></svg>", alt: {"vi":"Tìm một phần tư của 8 viên kẹo chính là chia đều 8 cho 4 để lấy 1 phần.","en":"Finding one quarter of 8 sweets means dividing 8 equally by 4."} },
             prompt: q('Muốn tìm 1/4 của 8 viên kẹo, ta làm phép tính nào?', 'To find 1/4 of 8 candies, which calculation do we do?'),
             options: [
               { text: q('8 : 4', '8 ÷ 4'), correct: true, feedback: q('Đúng! Chia 8 viên thành 4 nhóm bằng nhau: mỗi nhóm 2 viên.', 'Yes! Split 8 candies into 4 equal groups: 2 in each.') },

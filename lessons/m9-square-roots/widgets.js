@@ -174,7 +174,12 @@
             line(X0, BASE - c * U, X0 + s * U, BASE - c * U, PURPLE, 1, null);
           }
         }
-        if (s * U >= 40) text(X0 + s * U / 2, BASE - s * U / 2 + 7, 'S = ' + st.S, PURPLE, 20, 'middle', 'area-label');
+        if (s * U >= 40) {
+          /* not a perfect square: keep the label inside the dashed square k² (or above the square when k² is too small), never across its edge */
+          var lw = info.exact ? s * U : k * U;
+          if (info.exact || lw >= 56) text(X0 + lw / 2, BASE - lw / 2 + 7, 'S = ' + st.S, PURPLE, 20, 'middle', 'area-label');
+          else text(X0 + s * U / 2, BASE - s * U - 10, 'S = ' + st.S, PURPLE, 20, 'middle', 'area-label');
+        }
       }
       /* the neighbouring perfect squares (dashed) when S is not a perfect square */
       if (!info.exact) {

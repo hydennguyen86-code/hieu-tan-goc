@@ -105,7 +105,7 @@
     });
     Object.keys(at).forEach(function (V) {
       var q = inside(p[V], p[other[V][0]], p[other[V][1]], o.angleDist || 46);
-      s += L(q.x, q.y + 6, at[V], wd[V] && wd[V] !== GREY ? (wd[V] === ORANGE ? DARKO : wd[V] === BLUE ? DARKB : wd[V]) : INK, o.angleSize || 17);
+      s += L(q.x, q.y + 6, at[V], wd[V] && wd[V] !== GREY ? (wd[V] === ORANGE ? DARKO : wd[V] === BLUE ? DARKB : wd[V]) : INK, o.angleSize || 18);
     });
     return s;
   }
@@ -212,7 +212,7 @@
   })();
   var picThree = (function () {
     var p = triPts(6, 5, 4, { x: 30, y: 172, u: 30 }), s = '';
-    s += triangle(p, { lens: { a: 'BC', b: 'CA', c: 'AB' }, lenSize: 16, lenOff: 26 });
+    s += triangle(p, { lens: { a: 'BC', b: 'CA', c: 'AB' }, lenSize: 18, lenOff: 26 });
     s += L(296, 72, 'AB < AC + BC', INK, 19) + L(296, 118, 'AC < AB + BC', INK, 19) + L(296, 164, 'BC < AB + AC', INK, 19);
     return pic(s);
   })();
@@ -239,7 +239,7 @@
     [[4, BLUE], [5, TEAL], [8, ORANGE]].forEach(function (x, i) { var y = 50 + i * 40; s += stick(30, y, 30 + x[0] * u, x[1], 10) + L(30 + x[0] * u + 18, y + 7, String(x[0]), x[1] === ORANGE ? DARKO : x[1] === BLUE ? DARKB : TEAL, 19); });
     s += L(120, 192, '8 < 4 + 5 = 9', GREEN, 22) + tick(234, 184);
     s += L(322, 88, '4 < 5 + 8', MUTED, 18) + L(322, 124, '5 < 4 + 8', MUTED, 18);
-    s += T(322, 158, 'tự đúng', 'automatic', { size: 17, weight: 800, fill: MUTED });
+    s += T(322, 158, 'tự đúng', 'automatic', { size: 18, weight: 800, fill: MUTED });
     return pic(s);
   })();
 
@@ -264,7 +264,7 @@
     var n2 = unit(B, C2), p7 = { x: C2.x + (B.x - C2.x) * 0.3 - n2.y * 16, y: C2.y + (B.y - C2.y) * 0.3 + n2.x * 16 };
     s += L(m1.x + 18, m1.y + 2, '4', DARKB, 19) + L(p7.x, p7.y + 6, '7', DARKO, 19);
     var q1 = inside(A, C1, B, 58), q2 = { x: A.x + 70 * Math.cos(100 / DEG), y: A.y - 70 * Math.sin(100 / DEG) };
-    s += L(q1.x + 14, q1.y + 6, r0(a1), DARKB, 17) + L(q2.x, q2.y + 6, r0(a2), DARKO, 17);
+    s += L(q1.x + 14, q1.y + 6, r0(a1), DARKB, 18) + L(q2.x, q2.y + 6, r0(a2), DARKO, 18);
     return pic(s);
   })();
   var picBig = (function () {
@@ -288,7 +288,7 @@
     var p = triPts(5, 4, 3, { x: 75, y: 176, u: 50 }), s = '';
     s += triangle(p, { sideColor: { a: ORANGE }, lens: { b: '4', c: '3' }, w: 7 });
     s += rightMark(p.A, p.B, p.C, 16, DARKO);
-    s += T(200, 206, 'cạnh huyền = 5', 'hypotenuse = 5', { size: 17, weight: 800, fill: DARKO });
+    s += T(200, 206, 'cạnh huyền = 5', 'hypotenuse = 5', { size: 18, weight: 800, fill: DARKO });
     return pic(s, 236);
   })();
 
@@ -370,9 +370,9 @@
     s += ln(An, Bi, BLUE, 5) + ln(Bi, Sch, TEAL, 5) + ln(An, Sch, ORANGE, 5, '10 7');
     s += house(An, '#fde68a') + house(Bi, '#bfdbfe');
     s += '<rect x="' + (Sch.x - 20) + '" y="' + (Sch.y - 14) + '" width="40" height="26" fill="#fecaca" stroke="#334155" stroke-width="2.5"/>' + ln({ x: Sch.x, y: Sch.y - 14 }, { x: Sch.x, y: Sch.y - 40 }, '#334155', 2.5) + '<path d="M' + Sch.x + ',' + (Sch.y - 40) + ' l16,6 l-16,6 z" fill="' + RED + '"/>';
-    s += T(An.x + 6, An.y + 36, 'nhà An', "An's home", { size: 17, weight: 800, fill: INK });
-    s += T(Bi.x, Bi.y - 54, 'nhà Bình', "Binh's home", { size: 17, weight: 800, fill: INK });
-    s += T(Sch.x - 6, Sch.y + 36, 'trường', 'school', { size: 17, weight: 800, fill: INK });
+    s += T(An.x + 6, An.y + 36, 'nhà An', "An's home", { size: 18, weight: 800, fill: INK });
+    s += T(Bi.x, Bi.y - 54, 'nhà Bình', "Binh's home", { size: 18, weight: 800, fill: INK });
+    s += T(Sch.x - 6, Sch.y + 36, 'trường', 'school', { size: 18, weight: 800, fill: INK });
     s += L((An.x + Bi.x) / 2 - 30, (An.y + Bi.y) / 2, '500 m', DARKB, 18) + L((Bi.x + Sch.x) / 2 + 34, (Bi.y + Sch.y) / 2, '400 m', TEAL, 18) + L(200, An.y + 4, '?', DARKO, 26);
     return pic(s, 252);
   })();
@@ -388,7 +388,7 @@
     rows.forEach(function (y) { s += ln({ x: XL + W, y: y + CH / 2 }, { x: XR, y: y + CH / 2 }, GREY, 3) + dot({ x: 200, y: y + CH / 2 }, 5, GREY); });
     s += '<rect x="60" y="10" width="280" height="92" rx="20" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>';
     s += T(200, 40, 'Ba cạnh a, b, c', 'Three sides a, b, c', { size: 21, weight: 800, fill: '#4c1d95' });
-    s += L(200, 90, 'a = BC, b = CA, c = AB', '#4c1d95', 17);
+    s += L(200, 90, 'a = BC, b = CA, c = AB', '#4c1d95', 18);
     var y0, cx, x0, u;
     // row 1 left: it fits (3, 4, 5)
     y0 = rows[0]; cx = XL + W / 2; s += cell(XL, y0, GREEN) + title(cx, y0, 'Ghép được', 'It fits', GREEN);
@@ -409,16 +409,16 @@
     s += L(cx, y0 + 82, 'a < b + c', INK, 19) + L(cx, y0 + 110, '|b − c| < a', INK, 19);
     s += ln({ x: XR + 16, y: y0 + 144 }, { x: XR + W - 16, y: y0 + 144 }, MUTED, 3) + ln({ x: XR + 50, y: y0 + 144 }, { x: XR + W - 50, y: y0 + 144 }, GREEN, 8);
     s += '<circle cx="' + (XR + 50) + '" cy="' + (y0 + 144) + '" r="7" fill="#fff" stroke="' + GREEN + '" stroke-width="3.5"/><circle cx="' + (XR + W - 50) + '" cy="' + (y0 + 144) + '" r="7" fill="#fff" stroke="' + GREEN + '" stroke-width="3.5"/>';
-    s += L(XR + 50, y0 + 170, '|b − c|', GREEN, 16) + L(XR + W - 50, y0 + 170, 'b + c', GREEN, 16);
+    s += L(XR + 50, y0 + 170, '|b − c|', GREEN, 18) + L(XR + W - 50, y0 + 170, 'b + c', GREEN, 18);
     // row 3 left: longest side, largest angle
     y0 = rows[2]; cx = XL + W / 2; s += cell(XL, y0, ORANGE) + title(cx, y0, 'Cạnh lớn, góc lớn', 'Long side, big angle', DARKO);
     var q = triPts(6, 5, 4, { x: cx - 66, y: y0 + 160, u: 22 });
-    s += triangle(q, { sideColor: { a: ORANGE }, wedge: { A: ORANGE }, r: 20, w: 6, names: false, angleText: { A: r0(A456.A) }, angleDist: 36, angleSize: 16 });
+    s += triangle(q, { sideColor: { a: ORANGE }, wedge: { A: ORANGE }, r: 20, w: 6, names: false, angleText: { A: r0(A456.A) }, angleDist: 36, angleSize: 18 });
     // row 3 right: the perpendicular is shortest
     y0 = rows[2]; cx = XR + W / 2; s += cell(XR, y0, PURPLE) + title(cx, y0, 'AH ngắn nhất', 'AH is shortest', PURPLE);
     var A = { x: XR + 46, y: y0 + 76 }, Hh = { x: XR + 46, y: y0 + 150 }, M = { x: XR + 146, y: y0 + 150 };
     s += ln({ x: XR + 14, y: Hh.y }, { x: XR + W - 14, y: Hh.y }, INK, 3) + ln(A, M, ORANGE, 4) + ln(A, Hh, GREEN, 6) + rightMark(Hh, A, M, 11, GREEN);
-    s += L(A.x - 16, A.y + 6, 'A', INK, 17) + L(Hh.x, Hh.y + 22, 'H', INK, 17) + L(M.x, M.y + 22, 'M', INK, 17) + L(XR + 128, y0 + 100, 'AH < AM', INK, 16);
+    s += L(A.x - 16, A.y + 6, 'A', INK, 18) + L(Hh.x, Hh.y + 22, 'H', INK, 18) + L(M.x, M.y + 22, 'M', INK, 18) + L(XR + 128, y0 + 100, 'AH < AM', INK, 18);
     return s + '</svg>';
   })();
 
@@ -426,7 +426,7 @@
 
   KL.registerLesson({
     id: 'm7-triangle-sides',
-    version: 2,
+    version: 4,
     minutes: 38,
     summary: { vi: 'Vì sao có bộ ba que không ghép được thành tam giác, và vì sao cạnh dài nhất luôn nằm đối diện góc lớn nhất?', en: 'Why do some sets of three sticks refuse to make a triangle, and why is the longest side always opposite the largest angle?' },
 
@@ -685,7 +685,8 @@
         intro: { vi: 'Bất đẳng thức tam giác có mặt quanh con: đi tắt qua bãi cỏ, đóng khung tam giác bằng gỗ, rào một mảnh vườn hình tam giác. Còn đường vuông góc giúp kéo dây, đặt cây chống sao cho ngắn nhất.', en: 'The triangle inequality is all around you: cutting across a lawn, building a triangular wooden frame, fencing a triangular garden. And the perpendicular gives the shortest wire or prop.' },
         figure: { svg: figRoute, alt: { vi: 'Nhà An, nhà Bình và trường là ba đỉnh của một tam giác. Nhà An đến nhà Bình 500 m, nhà Bình đến trường 400 m, nhà An đến trường chưa biết.', en: "An's home, Binh's home and the school are the corners of a triangle. An to Binh is 500 m, Binh to school is 400 m, An to school is unknown." } },
         questions: [
-          { id: 'a-route', type: 'mcq', kind: 'real-world',
+          { id: 'a-route', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 476\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nối đường đi thẳng ngắn nhất với bất đẳng thức tam giác\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"240\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Ba điểm không thẳng hàng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Three non-collinear points</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"22\">Nhà An – nhà Bình: 500 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"18\">An – Binh: 500 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"161\" font-size=\"22\">Nhà Bình – trường: 400 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"184\" font-size=\"18\">Binh – school: 400 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"215\" font-size=\"22\">Tạo thành một tam giác</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"238\" font-size=\"18\">They form a triangle</text></g><path d=\"M200,260 L200,288 M193,279 L200,288 L207,279\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"294\" width=\"372\" height=\"168\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"22\">Bất đẳng thức tam giác</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"351\" font-size=\"18\">Triangle inequality</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"387\" font-size=\"24\">|500 − 400| &lt; d &lt; 500 + 400</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"421\" font-size=\"22\">Đoạn thẳng ngắn hơn đường vòng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"444\" font-size=\"18\">Direct path is shorter than detour</text></g></svg>", alt: {"vi":"Khoảng cách thẳng từ nhà An tới trường nằm giữa hiệu và tổng hai đoạn đường còn lại.","en":"The straight distance from An’s home to school lies between the difference and sum of the other two sides."} },
             prompt: { vi: 'Nhà An cách nhà Bình 500 m, nhà Bình cách trường 400 m, ba nơi không thẳng hàng. Khoảng cách thẳng từ nhà An đến trường có thể là bao nhiêu?', en: "An's home is 500 m from Binh's, and Binh's home is 400 m from school; the three are not in a line. What could the straight distance from An's home to school be?" },
             options: [
               { text: { vi: '700 m', en: '700 m' }, correct: true, feedback: { vi: '500 − 400 < 700 < 500 + 400, tức 100 < 700 < 900. Ba nơi tạo thành một tam giác thật.', en: '500 − 400 < 700 < 500 + 400, that is 100 < 700 < 900. The three places make a real triangle.' } },

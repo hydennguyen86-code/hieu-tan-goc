@@ -14,13 +14,13 @@
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
   }
-  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 17, weight: 700, fill: color || INK, anchor: anchor }); }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK, anchor: anchor }); }
   function line(x1, y1, x2, y2, color) {
     return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + '" stroke="' + (color || MUTED) + '" stroke-width="1.6"/><circle cx="' + x2 + '" cy="' + y2 + '" r="2.6" fill="' + (color || MUTED) + '"/>';
   }
   function divider(x, y1, y2) { return '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + y2 + '" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>'; }
   function at(x, y, s, inner) { return D.at(x, y, s, inner); }
-  function num(x, y, k) { return '<circle cx="' + x + '" cy="' + y + '" r="12" fill="' + TEAL + '"/>' + T(x, y + 6, String(k), String(k), { size: 16, weight: 800, fill: '#fff' }); }
+  function num(x, y, k) { return '<circle cx="' + x + '" cy="' + y + '" r="12" fill="' + TEAL + '"/>' + T(x, y + 6, String(k), String(k), { size: 18, weight: 800, fill: '#fff' }); }
   function egg(x, y, s) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (7 * (s || 1)) + '" ry="' + (10 * (s || 1)) + '" fill="#fffbeb" stroke="#a16207" stroke-width="1.8"/>'; }
   function tick(x, y) { return '<path d="M' + (x - 10) + ',' + y + ' l7,8 l14,-17" fill="none" stroke="' + GREEN + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'; }
   function cross(x, y) { return '<path d="M' + (x - 9) + ',' + (y - 9) + ' l18,18 M' + (x + 9) + ',' + (y - 9) + ' l-18,18" stroke="' + RED + '" stroke-width="4.5" stroke-linecap="round"/>'; }
@@ -126,16 +126,16 @@
 
   /* ---------------- hook ---------------- */
   var picHook = pic(
-    D.plant('buoi', 78, 168, 1.05) + lab(78, 194, 'Bưởi ngon nhà ông', 'Grandpa\'s tasty pomelo', INK, 16) +
-    D.arrow(136, 96, 198, 78, MUTED, 4) + D.methodIcon('seed', 236, 74, 0.8) + lab(236, 118, 'gieo hạt', 'sow a seed', AMBER, 16) + D.arrow(268, 74, 302, 74, MUTED, 4) +
+    D.plant('buoi', 78, 168, 1.05) + lab(78, 194, 'Bưởi ngon nhà ông', 'Grandpa\'s tasty pomelo', INK, 18) +
+    D.arrow(136, 96, 198, 78, MUTED, 4) + D.methodIcon('seed', 236, 74, 0.8) + lab(236, 118, 'gieo hạt', 'sow a seed', AMBER, 18) + D.arrow(268, 74, 302, 74, MUTED, 4) +
     '<rect x="310" y="38" width="76" height="72" rx="12" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>' + T(348, 86, '?', '?', { size: 34, weight: 800, fill: PURPLE }) +
-    D.arrow(136, 152, 198, 172, MUTED, 4) + D.methodIcon('layering', 236, 178, 0.8) + lab(236, 226, 'chiết cành', 'air layering', GREEN, 16) + D.arrow(268, 178, 302, 178, MUTED, 4) +
+    D.arrow(136, 152, 198, 172, MUTED, 4) + D.methodIcon('layering', 236, 178, 0.8) + lab(236, 226, 'chiết cành', 'air layering', GREEN, 18) + D.arrow(268, 178, 302, 178, MUTED, 4) +
     '<rect x="310" y="142" width="76" height="72" rx="12" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>' + T(348, 190, '?', '?', { size: 34, weight: 800, fill: PURPLE }), 252);
 
   /* ---------------- why: chain 1 (asexual reproduction in plants) ---------------- */
   var picVeg = pic(
     divider(133, 14, 214) + divider(267, 14, 214) +
-    lab(67, 30, 'từ rễ', 'from a root', GREEN, 17) + lab(200, 30, 'từ thân', 'from a stem', GREEN, 17) + lab(333, 30, 'từ lá', 'from a leaf', GREEN, 17) +
+    lab(67, 30, 'từ rễ', 'from a root', GREEN, 18) + lab(200, 30, 'từ thân', 'from a stem', GREEN, 18) + lab(333, 30, 'từ lá', 'from a leaf', GREEN, 18) +
     // sweet potato: a storage ROOT that sprouts
     '<path d="M40,150 l-4,12 M80,152 l4,12 M108,131 l14,6" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>' +
     '<path d="M24,134 C34,110 92,108 110,130 C98,152 40,156 24,134 Z" fill="#be185d" stroke="#831843" stroke-width="2"/>' +
@@ -148,7 +148,7 @@
     '<rect x="276" y="158" width="114" height="14" rx="5" fill="#a16207" opacity="0.85"/>' +
     '<path d="M280,148 C300,118 366,116 386,146 C366,164 300,166 280,148 Z" fill="#86efac" stroke="#15803d" stroke-width="2.5"/><path d="M286,147 L380,145" stroke="#15803d" stroke-width="1.5"/>' +
     [[302, 131], [333, 125], [364, 130]].map(function (p) { return D.sprout(p[0], p[1], 0.7) + D.roots(p[0], p[1] + 1, 0.2); }).join('') +
-    lab(67, 196, 'khoai lang', 'sweet potato', INK, 17) + lab(200, 196, 'khoai tây', 'potato', INK, 17) + lab(333, 196, 'lá bỏng', 'kalanchoe', INK, 17), 226);
+    lab(67, 196, 'khoai lang', 'sweet potato', INK, 18) + lab(200, 196, 'khoai tây', 'potato', INK, 18) + lab(333, 196, 'lá bỏng', 'kalanchoe', INK, 18), 226);
 
   var picCutting = (function () {
     var s = '';
@@ -161,12 +161,12 @@
     // 2. the cut piece with its buds
     s += '<rect x="185" y="104" width="10" height="52" rx="3" fill="#b08968" stroke="#7c5a3a" stroke-width="1.5"/>';
     [[196, 114], [184, 130], [196, 146]].forEach(function (p) { s += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="3.4" ry="2.6" fill="#7c5a3a"/>'; });
-    s += line(222, 98, 199, 112, '#7c2d12') + lab(234, 92, 'mắt', 'bud', '#7c2d12', 16);
+    s += line(222, 98, 199, 112, '#7c2d12') + lab(234, 92, 'mắt', 'bud', '#7c2d12', 18);
     s += D.arrow(250, 136, 286, 136, MUTED, 4);
     // 3. planted in damp soil: roots below, a shoot from the top bud
     s += D.soil(284, 150, 108, 54) + '<path d="M324,184 L344,128" stroke="#b08968" stroke-width="10" stroke-linecap="round"/>' +
       '<ellipse cx="341" cy="138" rx="3.2" ry="2.5" fill="#7c5a3a"/>' + D.roots(324, 186, 0.5) + D.sprout(345, 126, 1.2);
-    s += lab(60, 222, 'cây mẹ', 'mother plant', INK, 16) + lab(190, 222, 'đoạn cành', 'a cut piece', INK, 16) + lab(338, 222, 'ra rễ, nảy chồi', 'roots and shoots', GREEN, 16);
+    s += lab(60, 222, 'cây mẹ', 'mother plant', INK, 18) + lab(190, 222, 'đoạn cành', 'a cut piece', INK, 18) + lab(326, 222, 'ra rễ, nảy chồi', 'roots and shoots', GREEN, 18);
     return pic(s, 246);
   })();
 
@@ -188,7 +188,7 @@
       '<ellipse cx="52" cy="176" rx="19" ry="13" fill="#a16207" stroke="#78350f" stroke-width="2"/>' + D.roots(46, 184, 0.5) + D.roots(60, 182, 0.4);
     return pic(at(0, 0, 1, p1) + at(133, 0, 1, p2) + at(267, 0, 1, p3) + divider(133, 14, 214) + divider(267, 14, 214) +
       num(44, 28, 1) + num(177, 28, 2) + num(311, 28, 3) +
-      lab(67, 232, 'bóc khoanh vỏ', 'remove a bark ring', INK, 16) + lab(200, 232, 'bó bầu đất', 'wrap in moist soil', INK, 16) + lab(333, 232, 'ra rễ: cắt, trồng', 'rooted: cut, plant', GREEN, 16), 256);
+      lab(67, 232, 'bóc khoanh vỏ', 'remove a bark ring', INK, 18) + lab(200, 232, 'bó bầu đất', 'wrap in moist soil', INK, 18) + lab(322, 232, 'ra rễ: cắt, trồng', 'rooted: cut, plant', GREEN, 18), 256);
   })();
 
   var picGraftTissue = (function () {
@@ -197,15 +197,15 @@
       '<rect x="63" y="50" width="14" height="62" rx="3" fill="#65a30d" stroke="#3f6212" stroke-width="2"/>' +
       D.leaf(70, 56, -40, 0.9) + D.leaf(70, 56, 40, 0.9) + D.leaf(68, 78, -70, 0.8) + D.leaf(72, 84, 70, 0.8) +
       '<rect x="54" y="100" width="32" height="16" rx="3" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="1.8"/><path d="M60,100 l8,16 M70,100 l8,16 M80,100 l5,10" stroke="' + MUTED + '" stroke-width="1.4"/>' +
-      line(108, 70, 80, 74, GREEN) + lab(148, 74, 'cành ghép', 'scion', GREEN, 16) +
-      line(108, 140, 83, 140, BARKLINE) + lab(148, 144, 'gốc ghép', 'rootstock', BARKLINE, 16);
+      line(108, 70, 80, 74, GREEN) + lab(148, 74, 'cành ghép', 'scion', GREEN, 18) +
+      line(108, 140, 83, 140, BARKLINE) + lab(148, 144, 'gốc ghép', 'rootstock', BARKLINE, 18);
     [250, 300, 350].forEach(function (x) {
       s += '<path d="M' + (x - 14) + ',68 L' + (x - 14) + ',150 A14,14 0 0 0 ' + (x + 14) + ',150 L' + (x + 14) + ',68" fill="#eff6ff" stroke="' + MUTED + '" stroke-width="2.5"/>' +
         '<path d="M' + (x - 12.5) + ',124 L' + (x + 12.5) + ',124 L' + (x + 12.5) + ',150 A12.5,12.5 0 0 1 ' + (x - 12.5) + ',150 Z" fill="#fde68a"/>' +
         D.roots(x, 128, 0.25) + D.sprout(x, 126, 0.95) + '<rect x="' + (x - 17) + '" y="62" width="34" height="9" rx="3" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="1.2"/>';
     });
-    s += divider(200, 14, 214) + lab(300, 30, 'trong ống nghiệm', 'in test tubes', MUTED, 16) +
-      lab(100, 228, 'ghép', 'grafting', INK, 17) + lab(300, 228, 'nuôi cấy mô', 'tissue culture', INK, 17);
+    s += divider(200, 14, 214) + lab(300, 30, 'trong ống nghiệm', 'in test tubes', MUTED, 18) +
+      lab(100, 228, 'ghép', 'grafting', INK, 18) + lab(300, 228, 'nuôi cấy mô', 'tissue culture', INK, 18);
     return pic(s, 252);
   })();
 
@@ -213,10 +213,10 @@
   function familyPic(kind) {
     var s = '';
     if (kind === 'same') {
-      s += D.plant('cuc', 200, 136, 0.9) + lab(200, 160, 'Cây mẹ', 'Mother plant', INK, 17) + D.methodIcon('cutting', 254, 202, 0.55);
+      s += D.plant('cuc', 200, 136, 0.9) + lab(200, 160, 'Cây mẹ', 'Mother plant', INK, 18) + D.methodIcon('cutting', 254, 202, 0.55);
     } else {
       s += D.plant('cuc', 110, 136, 0.9) + D.plant('cuc', 290, 136, 0.9, ['father', 'father', 'father']) + T(200, 92, '+', '+', { size: 34, weight: 800, fill: MUTED }) +
-        lab(110, 160, 'Cây mẹ', 'Mother', INK, 17) + lab(290, 160, 'Cây bố', 'Father', INK, 17) + D.methodIcon('seed', 254, 202, 0.55);
+        lab(110, 160, 'Cây mẹ', 'Mother', INK, 18) + lab(290, 160, 'Cây bố', 'Father', INK, 18) + D.methodIcon('seed', 254, 202, 0.55);
     }
     s += D.arrow(200, 190, 200, 220, MUTED, 4);
     var rows = M.traits(kind === 'same' ? 'cutting' : 'seed');
@@ -231,50 +231,50 @@
     '<path d="M10,170 Q100,162 200,170 T390,168 L390,182 L10,182 Z" fill="#a8a29e"/>' +
     hydra(60, 170, 1, 1) + D.arrow(100, 140, 140, 140, MUTED, 4) + hydra(196, 170, 1, 2) + D.arrow(264, 140, 300, 140, MUTED, 4) +
     hydra(330, 170, 1, 0) + hydra(372, 170, 0.5, 0) +
-    lab(60, 204, 'chồi nhô ra', 'a bud appears', INK, 16) + lab(200, 204, 'chồi lớn dần', 'the bud grows', INK, 16) + lab(348, 204, 'tách ra', 'it breaks off', INK, 16), 228);
+    lab(60, 204, 'chồi nhô ra', 'a bud appears', INK, 18) + lab(200, 204, 'chồi lớn dần', 'the bud grows', INK, 18) + lab(348, 204, 'tách ra', 'it breaks off', INK, 18), 228);
 
   var picStar = pic(
     starfish(70, 104, 52, [0, 72, 144, 216, 288]) +
     '<path d="' + (function () { var a = onCircle(70, 104, 62, 324), b = onCircle(70, 104, 62, 108); return 'M' + a.x + ',' + a.y + ' L70,104 L' + b.x + ',' + b.y; })() + '" fill="none" stroke="' + INK + '" stroke-width="2.5" stroke-dasharray="6 4"/>' +
     D.arrow(136, 104, 172, 104, MUTED, 4) +
     starfish(234, 110, 46, [0, 72], [144, 216, 288]) + starfish(340, 110, 46, [144, 216, 288], [0, 72]) +
-    lab(287, 30, 'màu nhạt: phần mọc lại', 'pale: the part growing back', MUTED, 16) +
-    lab(70, 196, '1 con bị đứt', '1 broken starfish', INK, 16) + lab(287, 196, '2 con mới', '2 new starfish', GREEN, 16), 222);
+    lab(287, 30, 'màu nhạt: phần mọc lại', 'pale: the part growing back', MUTED, 18) +
+    lab(70, 196, '1 con bị đứt', '1 broken starfish', INK, 18) + lab(287, 196, '2 con mới', '2 new starfish', GREEN, 18), 222);
 
   var picBeeParth = pic(
     '<rect x="126" y="12" width="266" height="104" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2" stroke-dasharray="6 5"/>' +
-    D.bee(62, 112, 1.3) + lab(62, 160, 'ong chúa', 'queen bee', INK, 17) +
-    lab(204, 34, 'trứng không thụ tinh', 'unfertilised egg', ORANGE, 16) +
+    D.bee(62, 112, 1.3) + lab(62, 160, 'ong chúa', 'queen bee', INK, 18) +
+    lab(204, 34, 'trứng không thụ tinh', 'unfertilised egg', ORANGE, 18) +
     D.arrow(102, 96, 142, 76, MUTED, 3.5) + egg(158, 76) + D.arrow(172, 76, 206, 76, MUTED, 3.5) + D.bee(244, 80, 1.05) + lab(334, 86, 'ong đực', 'drone', ORANGE, 18) +
     D.arrow(102, 128, 142, 152, MUTED, 3.5) + egg(158, 156) + D.arrow(172, 156, 206, 156, MUTED, 3.5) + D.bee(244, 160, 0.85) + lab(334, 166, 'ong thợ', 'worker bee', INK, 18) +
-    lab(204, 200, 'trứng được thụ tinh', 'fertilised egg', INK, 16), 226);
+    lab(204, 200, 'trứng được thụ tinh', 'fertilised egg', INK, 18), 226);
 
   /* ---------------- why: chain 3 (flowers, sexual reproduction in plants) ---------------- */
   var picFlower = pic(
     at(200, 214, 1, D.flower({})) +
     lab(6, 24, 'Nhị', 'Stamen', AMBER, 18, 'start') + lab(394, 24, 'Nhuỵ', 'Pistil', GREEN, 18, 'end') +
-    line(84, 66, 146, 98, AMBER) + lab(6, 70, 'bao phấn', 'anther', AMBER, 16, 'start') +
-    line(76, 118, 161, 156, AMBER) + lab(6, 122, 'chỉ nhị', 'filament', AMBER, 16, 'start') +
-    line(94, 170, 132, 166, PINK) + lab(6, 174, 'tràng hoa', 'petals', PINK, 16, 'start') +
-    line(66, 222, 138, 208, GREEN) + lab(6, 226, 'lá đài', 'sepal', GREEN, 16, 'start') +
-    line(70, 274, 178, 222, '#4d7c0f') + lab(6, 278, 'đế hoa', 'receptacle', '#4d7c0f', 16, 'start') +
-    line(312, 70, 214, 78, GREEN) + lab(394, 74, 'đầu nhuỵ', 'stigma', GREEN, 16, 'end') +
-    line(312, 126, 204, 140, GREEN) + lab(394, 130, 'vòi nhuỵ', 'style', GREEN, 16, 'end') +
-    line(352, 182, 204, 173, GREEN) + lab(394, 186, 'noãn', 'ovule', GREEN, 16, 'end') +
-    line(312, 238, 218, 201, GREEN) + lab(394, 242, 'bầu nhuỵ', 'ovary', GREEN, 16, 'end'), 302);
+    line(84, 66, 146, 98, AMBER) + lab(6, 70, 'bao phấn', 'anther', AMBER, 18, 'start') +
+    line(76, 118, 161, 156, AMBER) + lab(6, 122, 'chỉ nhị', 'filament', AMBER, 18, 'start') +
+    line(94, 170, 132, 166, PINK) + lab(6, 174, 'tràng hoa', 'petals', PINK, 18, 'start') +
+    line(66, 222, 138, 208, GREEN) + lab(6, 226, 'lá đài', 'sepal', GREEN, 18, 'start') +
+    line(70, 274, 178, 222, '#4d7c0f') + lab(6, 278, 'đế hoa', 'receptacle', '#4d7c0f', 18, 'start') +
+    line(312, 70, 214, 78, GREEN) + lab(394, 74, 'đầu nhuỵ', 'stigma', GREEN, 18, 'end') +
+    line(312, 126, 204, 140, GREEN) + lab(394, 130, 'vòi nhuỵ', 'style', GREEN, 18, 'end') +
+    line(352, 182, 204, 173, GREEN) + lab(394, 186, 'noãn', 'ovule', GREEN, 18, 'end') +
+    line(312, 238, 218, 201, GREEN) + lab(394, 242, 'bầu nhuỵ', 'ovary', GREEN, 18, 'end'), 302);
 
   var picSexes = pic(
     at(70, 168, 0.58, D.flower({ noStalk: true })) + at(200, 168, 0.58, D.flower({ noStalk: true, pistil: false })) + at(330, 168, 0.58, D.flower({ noStalk: true, stamens: false })) +
-    lab(70, 32, 'lưỡng tính', 'bisexual', PURPLE, 17) + lab(265, 32, 'đơn tính', 'unisexual', PURPLE, 17) +
+    lab(70, 32, 'lưỡng tính', 'bisexual', PURPLE, 18) + lab(265, 32, 'đơn tính', 'unisexual', PURPLE, 18) +
     '<path d="M148,66 L148,58 L382,58 L382,66" fill="none" stroke="' + PURPLE + '" stroke-width="2"/>' + divider(134, 14, 216) +
-    lab(70, 206, 'nhị và nhuỵ', 'stamens + pistil', INK, 16) + lab(200, 206, 'hoa đực: nhị', 'male: stamens', AMBER, 16) + lab(330, 206, 'hoa cái: nhuỵ', 'female: pistil', GREEN, 16), 232);
+    lab(70, 206, 'nhị và nhuỵ', 'stamens + pistil', INK, 18) + lab(200, 206, 'hoa đực: nhị', 'male: stamens', AMBER, 18) + lab(330, 206, 'hoa cái: nhuỵ', 'female: pistil', GREEN, 18), 232);
 
   var picPollinate = pic(
     at(95, 204, 0.62, D.flower({ noStalk: true })) + at(305, 204, 0.62, D.flower({ noStalk: true })) +
     '<path d="M128,126 Q150,64 178,64 M224,66 Q290,58 304,104" fill="none" stroke="#ca8a04" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>' +
     D.arrow(296, 88, 304, 104, '#ca8a04', 2.5) + D.bee(200, 64, 1, true) +
     '<circle cx="299" cy="113" r="3.4" fill="#fde047" stroke="#ca8a04" stroke-width="1"/><circle cx="309" cy="111" r="3.4" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>' +
-    lab(56, 84, 'hạt phấn', 'pollen', AMBER, 16) + line(344, 62, 311, 107, GREEN) + lab(352, 36, 'đầu nhuỵ', 'stigma', GREEN, 16), 226);
+    lab(56, 84, 'hạt phấn', 'pollen', AMBER, 18) + line(344, 62, 311, 107, GREEN) + lab(352, 36, 'đầu nhuỵ', 'stigma', GREEN, 18), 226);
 
   var picFertilise = pic(
     // left: pistil, the pollen tube grows from the stigma down the style to the ovule
@@ -284,12 +284,12 @@
     '<ellipse cx="46" cy="206" rx="15" ry="23" fill="#fef9c3" stroke="#a16207" stroke-width="2"/><circle cx="46" cy="214" r="6" fill="#f472b6" stroke="' + PINK + '" stroke-width="1.5"/>' +
     '<path d="M42,30 C44,60 48,90 46,120 C44,150 48,170 46,184" fill="none" stroke="#f97316" stroke-width="3"/>' +
     '<circle cx="42" cy="24" r="8" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><circle cx="46" cy="176" r="3.5" fill="#3b82f6"/><circle cx="47" cy="166" r="3.5" fill="#3b82f6"/>' +
-    line(92, 28, 52, 24, AMBER) + lab(96, 32, 'hạt phấn', 'pollen grain', AMBER, 16, 'start') +
-    line(92, 98, 50, 98, '#ea580c') + lab(96, 102, 'ống phấn', 'pollen tube', '#ea580c', 16, 'start') +
-    line(92, 206, 62, 206, AMBER) + lab(96, 210, 'noãn', 'ovule', AMBER, 16, 'start') +
+    line(92, 28, 52, 24, AMBER) + lab(96, 32, 'hạt phấn', 'pollen grain', AMBER, 18, 'start') +
+    line(92, 98, 50, 98, '#ea580c') + lab(96, 102, 'ống phấn', 'pollen tube', '#ea580c', 18, 'start') +
+    line(92, 206, 62, 206, AMBER) + lab(96, 210, 'noãn', 'ovule', AMBER, 18, 'start') +
     divider(180, 14, 256) +
     // right: male gamete + female gamete -> zygote
-    lab(232, 58, 'giao tử đực', 'male gamete', BLUE, 16) + lab(346, 58, 'giao tử cái', 'female gamete', PINK, 16) +
+    lab(232, 58, 'giao tử đực', 'male gamete', BLUE, 18) + lab(346, 58, 'giao tử cái', 'female gamete', PINK, 18) +
     '<circle cx="232" cy="96" r="9" fill="#3b82f6" stroke="' + BLUE + '" stroke-width="1.5"/><circle cx="346" cy="96" r="15" fill="#f472b6" stroke="' + PINK + '" stroke-width="1.5"/>' +
     T(289, 106, '+', '+', { size: 28, weight: 800, fill: MUTED }) + D.arrow(240, 112, 276, 150, MUTED, 3.5) + D.arrow(338, 116, 302, 150, MUTED, 3.5) +
     '<circle cx="289" cy="174" r="20" fill="#c084fc" stroke="' + PURPLE + '" stroke-width="2.5"/>' + lab(289, 226, 'hợp tử', 'zygote', PURPLE, 18), 268);
@@ -309,7 +309,7 @@
     [[300, 104], [276, 148], [324, 148]].map(function (p) {
       return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="11" ry="15" fill="#a16207" stroke="#78350f" stroke-width="2"/><path d="M' + (p[0] - 3) + ',' + (p[1] + 6) + ' q-3,-10 4,-14 q5,4 1,10 Z" fill="#fde68a"/>';
     }).join('') +
-    lab(90, 222, 'bầu nhuỵ, 3 noãn', 'ovary, 3 ovules', GREEN, 16) + lab(300, 222, 'quả, 3 hạt', 'fruit, 3 seeds', ORANGE, 16), 250);
+    lab(90, 222, 'bầu nhuỵ, 3 noãn', 'ovary, 3 ovules', GREEN, 18) + lab(300, 222, 'quả, 3 hạt', 'fruit, 3 seeds', ORANGE, 18), 250);
 
   /* ---------------- why: chain 4 (sexual reproduction in animals) ---------------- */
   var picFishEggs = (function () {
@@ -319,8 +319,8 @@
       s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.6" fill="#fef3c7" stroke="#ca8a04" stroke-width="1.4"/>';
     });
     s += fish(92, 120, 1, 1) + fish(316, 94, -1, 0.9) +
-      lab(92, 164, 'cá cái', 'female', INK, 16) + lab(316, 136, 'cá đực', 'male', INK, 16) +
-      lab(200, 32, 'trứng thụ tinh ngoài, trong nước', 'eggs fertilised outside, in water', BLUE, 16);
+      lab(92, 164, 'cá cái', 'female', INK, 18) + lab(316, 136, 'cá đực', 'male', INK, 18) +
+      lab(200, 32, 'trứng thụ tinh ngoài, trong nước', 'eggs fertilised outside, in water', BLUE, 18);
     return pic(s, 244);
   })();
 
@@ -328,17 +328,17 @@
     divider(200, 14, 226) + at(80, 108, 0.66, hen(0, 0)) + egg(140, 166, 1.3) + D.arrow(152, 166, 164, 166, MUTED, 3) + chick(180, 168, 0.8) +
     '<path d="M16,188 L192,188 M208,188 L392,188" stroke="#a8a29e" stroke-width="3"/>' +
     rabbit(282, 118, 1) + rabbit(236, 174, 0.36) + rabbit(290, 176, 0.36) + rabbit(344, 174, 0.36) +
-    lab(100, 220, 'gà: đẻ trứng', 'hen: lays eggs', INK, 16) + lab(300, 220, 'thỏ: đẻ con', 'rabbit: gives birth', INK, 16), 246);
+    lab(100, 220, 'gà: đẻ trứng', 'hen: lays eggs', INK, 18) + lab(300, 220, 'thỏ: đẻ con', 'rabbit: gives birth', INK, 18), 246);
 
   /* ---------------- why: chain 5 (what affects reproduction, how people control it) ---------------- */
   var picCarp = pic(
     '<rect x="6" y="6" width="190" height="186" rx="12" fill="#e0f2fe"/><rect x="204" y="6" width="190" height="186" rx="12" fill="#dbeafe"/>' +
-    thermometer(172, 12) + T(156, 90, '15 °C', '15 °C', { size: 16, weight: 800, fill: RED, anchor: 'end' }) + fish(74, 112, 1, 0.8) + cross(76, 50) +
-    thermometer(372, 22) + T(356, 90, '15 °C', '15 °C', { size: 16, weight: 800, fill: RED, anchor: 'end' }) + fish(270, 108, 1, 0.8) + tick(276, 50) +
+    thermometer(172, 12) + T(156, 90, '15 °C', '15 °C', { size: 18, weight: 800, fill: RED, anchor: 'end' }) + fish(74, 112, 1, 0.8) + cross(76, 50) +
+    thermometer(372, 22) + T(356, 90, '15 °C', '15 °C', { size: 18, weight: 800, fill: RED, anchor: 'end' }) + fish(270, 108, 1, 0.8) + tick(276, 50) +
     [[250, 150], [262, 158], [274, 148], [286, 160], [298, 150], [254, 166], [268, 172], [282, 170], [296, 166], [310, 158]].map(function (p) {
       return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.4" fill="#fef3c7" stroke="#ca8a04" stroke-width="1.3"/>';
     }).join('') +
-    lab(100, 216, 'nước 12 °C: chưa đẻ', 'water 12 °C: no eggs', INK, 16) + lab(300, 216, 'nước 22 °C: đẻ trứng', 'water 22 °C: lays eggs', GREEN, 16), 242);
+    lab(100, 216, 'nước 12 °C: chưa đẻ', 'water 12 °C: no eggs', INK, 18) + lab(300, 216, 'nước 22 °C: đẻ trứng', 'water 22 °C: lays eggs', GREEN, 18), 242);
 
   var picDragon = pic(
     '<rect x="6" y="6" width="388" height="200" rx="12" fill="#1e293b"/>' +
@@ -348,7 +348,7 @@
     '<path d="M200,104 C170,84 128,92 112,140 M200,104 C230,84 272,92 288,140 M200,104 C196,92 176,86 160,94" fill="none" stroke="#166534" stroke-width="15" stroke-linecap="round"/>' +
     '<path d="M200,104 C170,84 128,92 112,140 M200,104 C230,84 272,92 288,140 M200,104 C196,92 176,86 160,94" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>' +
     dragonFlower(112, 154) + dragonFlower(288, 154) + '<ellipse cx="152" cy="98" rx="6" ry="10" transform="rotate(-50 152 98)" fill="#f9a8d4" stroke="#be185d" stroke-width="1.5"/>' +
-    lab(200, 234, 'Đêm mùa đông thắp đèn: ra hoa', 'Lamps on winter nights: it flowers', AMBER, 17), 262);
+    lab(200, 234, 'Đêm mùa đông thắp đèn: ra hoa', 'Lamps on winter nights: it flowers', AMBER, 18), 262);
 
   var picHelp = pic(
     divider(200, 14, 214) + at(100, 176, 0.55, D.flower({ noStalk: true })) +
@@ -357,12 +357,12 @@
     '<circle cx="104" cy="108" r="2.6" fill="#facc15"/><circle cx="110" cy="110" r="2.6" fill="#facc15"/>' +
     at(254, 182, 0.45, D.flower({ noStalk: true })) + at(350, 182, 0.45, D.flower({ noStalk: true })) +
     D.bee(272, 62, 0.85, true) + D.bee(340, 104, 0.75, true) +
-    lab(100, 220, 'thụ phấn nhân tạo', 'hand pollination', INK, 16) + lab(300, 220, 'bảo vệ ong', 'protect the bees', INK, 16), 244);
+    lab(100, 220, 'thụ phấn nhân tạo', 'hand pollination', INK, 18) + lab(300, 220, 'bảo vệ ong', 'protect the bees', INK, 18), 244);
 
   var picSeedless = pic(
     divider(200, 14, 200) + melon(100, 80, true) + melon(300, 80, false) +
     lab(100, 36, 'có hạt', 'with seeds', INK, 18) + lab(300, 36, 'không hạt', 'seedless', INK, 18) +
-    lab(300, 192, 'giống tam bội', 'triploid variety', ORANGE, 16), 220);
+    lab(300, 192, 'giống tam bội', 'triploid variety', ORANGE, 18), 220);
 
   /* ---------------- summary map ---------------- */
   var mapPic = (function () {
@@ -372,30 +372,30 @@
     s += '<rect x="8" y="8" width="384" height="290" rx="14" fill="#fff" stroke="' + GREEN + '" stroke-width="2.5"/>' +
       lab(200, 36, 'Vô tính: con giống hệt mẹ', 'Asexual: young = copies of mother', GREEN, 18) +
       D.methodIcon('cutting', 56, 104, 0.8) + D.methodIcon('layering', 150, 104, 0.8) + D.methodIcon('grafting', 250, 104, 0.8) + D.methodIcon('tissue', 340, 104, 0.8) +
-      lab(56, 154, 'giâm cành', 'cutting', INK, 16) + lab(150, 154, 'chiết cành', 'layering', INK, 16) + lab(250, 154, 'ghép', 'grafting', INK, 16) + lab(340, 154, 'nuôi cấy mô', 'tissue culture', INK, 16) +
+      lab(56, 154, 'giâm cành', 'cutting', INK, 18) + lab(150, 154, 'chiết cành', 'layering', INK, 18) + lab(250, 154, 'ghép', 'grafting', INK, 18) + lab(340, 154, 'nuôi cấy mô', 'tissue culture', INK, 18) +
       '<path d="M24,178 L376,178" stroke="#e2e8f0" stroke-width="2"/>' +
       hydra(64, 252, 0.52, 1) + starfish(200, 222, 26, [0, 72, 144, 216, 288]) + D.bee(330, 222, 0.9) +
-      lab(64, 274, 'nảy chồi', 'budding', INK, 16) + lab(200, 274, 'phân mảnh', 'fragmentation', INK, 16) + lab(330, 274, 'trinh sản', 'parthenogenesis', INK, 16);
+      lab(64, 274, 'nảy chồi', 'budding', INK, 18) + lab(200, 274, 'phân mảnh', 'fragmentation', INK, 18) + lab(330, 274, 'trinh sản', 'parthenogenesis', INK, 18);
     // centre
     s += '<rect x="70" y="316" width="260" height="64" rx="18" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="4"/>' +
       T(200, 346, 'SINH SẢN', 'REPRODUCTION', { size: 24, weight: 800, fill: '#78350f' });
     // sexual
     s += '<rect x="8" y="398" width="384" height="236" rx="14" fill="#fff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-      lab(200, 426, 'Hữu tính: con mang đặc điểm bố, mẹ', 'Sexual: traits of both parents', PURPLE, 17) +
+      lab(200, 426, 'Hữu tính: con mang đặc điểm bố, mẹ', 'Sexual: traits of both parents', PURPLE, 18) +
       at(72, 546, 0.44, D.flower({ noStalk: true })) + D.bee(124, 474, 0.62, true) + D.arrow(118, 514, 146, 514, MUTED, 3.5) +
       '<circle cx="180" cy="514" r="26" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>' +
       [[180, 502], [170, 522], [190, 522]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="4.5" ry="6.5" fill="#a16207"/>'; }).join('') +
-      lab(114, 604, 'thụ phấn, thụ tinh', 'pollination, fertilisation', INK, 16) + lab(182, 562, 'quả, hạt', 'fruit, seeds', INK, 16) +
+      lab(114, 604, 'thụ phấn, thụ tinh', 'pollination, fertilisation', INK, 18) + lab(182, 562, 'quả, hạt', 'fruit, seeds', INK, 18) +
       '<path d="M222,452 L222,624" stroke="#e2e8f0" stroke-width="2"/>' +
-      fish(306, 476, 1, 0.5) + lab(306, 516, 'thụ tinh ngoài', 'external fertilisation', INK, 16) +
-      egg(256, 566, 1.4) + chick(282, 570, 0.7) + rabbit(346, 570, 0.4) + lab(306, 608, 'đẻ trứng, đẻ con', 'eggs or live young', INK, 16);
+      fish(306, 476, 1, 0.5) + lab(306, 516, 'thụ tinh ngoài', 'external fertilisation', INK, 18) +
+      egg(256, 566, 1.4) + chick(282, 570, 0.7) + rabbit(346, 570, 0.4) + lab(306, 608, 'đẻ trứng, đẻ con', 'eggs or live young', INK, 18);
     // people
     s += '<rect x="8" y="652" width="384" height="152" rx="14" fill="#fff" stroke="' + TEAL + '" stroke-width="2.5"/>' +
-      lab(200, 680, 'Con người điều khiển sinh sản', 'People control reproduction', TEAL, 17) +
+      lab(200, 680, 'Con người điều khiển sinh sản', 'People control reproduction', TEAL, 18) +
       '<circle cx="70" cy="730" r="28" fill="#fde68a" opacity="0.5"/><circle cx="70" cy="730" r="13" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><path d="M70,700 L70,717" stroke="#94a3b8" stroke-width="2"/>' +
       D.bee(200, 730, 0.9, true) +
       '<rect x="323" y="698" width="14" height="52" rx="7" fill="#fff" stroke="' + MUTED + '" stroke-width="2"/><rect x="327" y="716" width="6" height="38" fill="#ef4444"/><circle cx="330" cy="754" r="9" fill="#ef4444"/>' +
-      lab(70, 782, 'thắp đèn', 'lamps', INK, 16) + lab(200, 782, 'bảo vệ ong', 'protect bees', INK, 16) + lab(330, 782, 'nhiệt độ', 'temperature', INK, 16);
+      lab(70, 782, 'thắp đèn', 'lamps', INK, 18) + lab(200, 782, 'bảo vệ ong', 'protect bees', INK, 18) + lab(330, 782, 'nhiệt độ', 'temperature', INK, 18);
     return s + '</svg>';
   })();
 
@@ -404,7 +404,7 @@
 
   KL.registerLesson({
     id: 'b7-reproduction',
-    version: 2,
+    version: 4,
     minutes: 40,
     summary: q('Củ khoai tây để lâu tự mọc thành cây, chẳng cần hạt. Còn cây gieo từ hạt có khi lại không giống cây mẹ. Vì sao vậy?',
       'A forgotten potato grows into a plant with no seed at all, yet a plant grown from seed may not look like its mother. Why?'),
@@ -645,7 +645,21 @@
             ],
             explain: q('Côn trùng thụ phấn giúp cây đậu quả, hạt. Vì vậy cần bảo vệ ong và hạn chế phun thuốc trừ sâu lúc cây ra hoa.', 'Pollinating insects help plants set fruit and seeds. That is why we protect bees and avoid spraying pesticide while plants flower.') },
 
-          { id: 'p-stages', type: 'order', kind: 'explain',
+          { id: 'p-stages', type: 'order', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fce7f3" stroke="#be185d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Thụ phấn, thụ tinh', 'Pollination, fertilisation', { size: 22, weight: 700, fill: '#be185d' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#b45309', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Quả và hạt chứa phôi', 'Fruit and seed hold the embryo', { size: 22, weight: 700, fill: '#b45309' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Sinh trưởng: vòng đời mới', 'Growth: a new life cycle', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(200, 316, 'Hạt nảy mầm, cây lại lớn lên', 'Seeds sprout and grow again', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Sinh trưởng: sinh sản hữu tính qua thụ phấn, thụ tinh tạo quả và hạt chứa phôi, rồi nảy mầm bước vào vòng sinh trưởng mới.', 'Bridge diagram to Growth: sexual reproduction through pollination and fertilisation forms fruits and seeds that germinate into a new growth cycle.')
+            },
             prompt: q('Xếp các giai đoạn sinh sản hữu tính ở cây có hoa theo đúng thứ tự.', 'Put the stages of sexual reproduction in flowering plants in order.'),
             items: [
               { text: q('Tạo giao tử trong bao phấn và bầu nhuỵ', 'Gametes form in the anther and the ovary') },

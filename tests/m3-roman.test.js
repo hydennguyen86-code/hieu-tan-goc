@@ -35,7 +35,7 @@ const allQuestions = [].concat(
 test('bài qua validator mà không cảnh báo nào', () => {
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.deepEqual(env.warnings, [], 'no registration warnings');
-  assert.equal(lesson.version, 4, 'rà 05/12: bỏ L, C (version 2); 06/12: thêm câu biến thể đọc đồng hồ (version 3); 06/12: nâng cỡ chữ lớp 3 (version 4)');
+  assert.equal(lesson.version, 6, 'rà 05/12: bỏ L, C (version 2); 06/12: thêm câu biến thể đọc đồng hồ (version 3); 06/12: nâng cỡ chữ lớp 3 (version 4); 06/12: sơ đồ nối kiến thức (version 5)');
   assert.equal(lesson.owner, 'Qoder-dot9');
 });
 

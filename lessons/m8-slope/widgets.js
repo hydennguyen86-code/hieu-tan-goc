@@ -143,7 +143,7 @@
   /** lưới + hai trục có mũi tên + tên trục + số ở mép dưới và mép trái */
   function svgGrid(v, o) {
     o = o || {};
-    var b = v.box, step = o.step || 1, size = o.size || 16, s = '', k;
+    var b = v.box, step = o.step || 1, size = o.size || 18, s = '', k;
     var x0 = v.px(b.xmin), x1 = v.px(b.xmax), y0 = v.py(b.ymax), y1 = v.py(b.ymin);
     var ink = '#475569';
     s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" fill="#ffffff"/>';
@@ -156,11 +156,18 @@
     s += '<path d="M' + Y + ',' + (y0 - 12) + ' l-5,9 h10 z" fill="' + ink + '"/>';
     if (o.axisNames !== false) {
       s += F(x1 + 8, X - 8, 'x', ink, size + 2) + F(Y + 9, y0 + size, 'y', ink, size + 2, 'start');
-      s += F(Y - 7, X + size + 2, 'O', ink, size, 'end');
+      if (!o.originLast) s += svgOrigin(v, size);
     }
     (o.xLabels || []).forEach(function (t) { s += F(v.px(t), y1 + size + 3, num(t), ink, size); });
-    (o.yLabels || []).forEach(function (t) { s += F(x0 - 7, v.py(t) + Math.round(size * 0.35), num(t), ink, size, 'end'); });
+    /* số đáy trục tung dời lên một chút để không chạm số đầu trục hoành ở góc dưới trái */
+    var corner = (o.xLabels || []).indexOf(b.xmin) >= 0;
+    (o.yLabels || []).forEach(function (t) { s += F(x0 - 7, v.py(t) + Math.round(size * 0.35) - (corner && t === b.ymin ? 7 : 0), num(t), ink, size, 'end'); });
     return s;
+  }
+  /** chữ O ở gốc: viền trắng của F che phần đường thẳng đi qua gốc, nên vẽ SAU các đường (o.originLast) */
+  function svgOrigin(v, size) {
+    size = size || 18;
+    return F(v.px(0) - 7, v.py(0) + size + 2, 'O', '#475569', size, 'end');
   }
   /** đường y = ax + b cắt theo khung */
   function svgLine(v, a, b, color, o) {
@@ -221,7 +228,7 @@
    *  o.inner là chuỗi hoặc hàm nhận view -> chuỗi, vẽ thêm sau lưới theo đúng toạ độ. */
   function panel(box, o) {
     o = o || {};
-    var u = o.u || 38, size = o.size || 16;
+    var u = o.u || 38, size = o.size || 18;
     var padL = Math.round(size * 2 + 8), padR = 24, padT = 14, padB = Math.round(size + 14);
     var W = u * (box.xmax - box.xmin), H = u * (box.ymax - box.ymin);
     var h = o.h || (padT + H + padB);
@@ -229,18 +236,22 @@
     var Y0 = Math.round(padT + Math.max(0, (h - padT - padB - H) / 2));
     var v = view(box, X0, Y0, u);
     var extra = typeof o.inner === 'function' ? o.inner(v) : (o.inner || '');
-    var inner = svgGrid(v, { xLabels: o.xLabels || [], yLabels: o.yLabels || [], size: size, axisNames: o.axisNames }) + extra;
+    var inner = svgGrid(v, { xLabels: o.xLabels || [], yLabels: o.yLabels || [], size: size, axisNames: o.axisNames, originLast: true }) + extra +
+      (o.axisNames !== false ? svgOrigin(v, size) : '');
     return { v: v, svg: KL.svg.card(inner, h), h: h };
   }
   /** bảng giá trị: hàng đầu nền xám, mỗi ô một hình chữ nhật, chữ kẻ giữa ô */
   function svgTable(x, y, colW, rowH, rows, o) {
     o = o || {};
     var size = o.size || 18, s = '';
+    var w0 = o.firstW || colW;   // cột đầu (tên hàng) có thể rộng hơn để chữ cỡ 18 không tràn ô
+    function cx(c) { return c === 0 ? x : x + w0 + (c - 1) * colW; }
     rows.forEach(function (row, r) {
       row.forEach(function (cell, c) {
-        s += '<rect class="cell" x="' + (x + c * colW) + '" y="' + (y + r * rowH) + '" width="' + colW + '" height="' + rowH +
+        var w = c === 0 ? w0 : colW;
+        s += '<rect class="cell" x="' + cx(c) + '" y="' + (y + r * rowH) + '" width="' + w + '" height="' + rowH +
           '" fill="' + (r === 0 ? '#e2e8f0' : '#ffffff') + '" stroke="#94a3b8" stroke-width="1.5"/>';
-        s += F(x + c * colW + colW / 2, y + r * rowH + rowH / 2 + Math.round(size * 0.35), String(cell), r === 0 ? MUTED : (o.color || INK), size);
+        s += F(cx(c) + w / 2, y + r * rowH + rowH / 2 + Math.round(size * 0.35), String(cell), r === 0 ? MUTED : (o.color || INK), size);
       });
     });
     return s;
@@ -252,7 +263,7 @@
     slopeOf: slopeOf, lineOf: lineOf, slopeFromTable: slopeFromTable,
     angleOf: angleOf, angleRound: angleRound, angleStr: angleStr, angleKind: angleKind,
     positionOf: positionOf, intersection: intersection, eqStr: eqStr,
-    view: view, F: F, linePts: linePts, svgGrid: svgGrid, svgLine: svgLine, svgSeg: svgSeg,
+    view: view, F: F, linePts: linePts, svgGrid: svgGrid, svgOrigin: svgOrigin, svgLine: svgLine, svgSeg: svgSeg,
     svgDot: svgDot, svgSlope: svgSlope, svgAngle: svgAngle, panel: panel, svgTable: svgTable
   };
 
@@ -288,13 +299,13 @@
 
     function draw() {
       var ln = model.lineOf(state.p, state.q);
-      var s = svgGrid(v, { xLabels: [-4, -2, 2, 4], yLabels: [-2, 2, 4], size: 16 });
+      var s = svgGrid(v, { xLabels: [-4, -2, 2, 4], yLabels: [-2, 2, 4], size: 18, originLast: true });
       s += ln ? model.svgLine(v, ln.a, ln.b, BLUE, { width: 4 }) : model.svgSeg(v, state.p, state.q, BLUE, { width: 4 });
       s += model.svgSlope(v, state.p, state.q, { size: 18 });
       s += ln ? model.svgAngle(v, ln.a, ln.b, { r: 28, size: 18 }) : '';
       s += model.svgDot(v, state.p, BLUE, { r: 0, label: 'A', dx: -16, dy: 14, size: 18, labelColor: BLUE });
       s += model.svgDot(v, state.q, ORANGE, { r: 0, label: 'B', dx: 16, dy: 16, size: 18, labelColor: ORANGE });
-      scene.innerHTML = s;
+      scene.innerHTML = s + svgOrigin(v, 18);
       handleP.setAttribute('cx', v.px(state.p.x)); handleP.setAttribute('cy', v.py(state.p.y));
       handleQ.setAttribute('cx', v.px(state.q.x)); handleQ.setAttribute('cy', v.py(state.q.y));
       var sp = model.slopeOf(state.p, state.q);
@@ -359,7 +370,7 @@
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
 
     function draw() {
-      var s = svgGrid(v, { xLabels: [-4, -2, 2, 4], yLabels: [-2, 2], size: 16 });
+      var s = svgGrid(v, { xLabels: [-4, -2, 2, 4], yLabels: [-2, 2], size: 18, originLast: true });
       var l1 = { a: toFrac(state.a1), b: toFrac(state.b1) }, l2 = { a: toFrac(state.a2), b: toFrac(state.b2) };
       var kind = model.positionOf(l1, l2);
       s += model.svgLine(v, l1.a, l1.b, BLUE, { width: 4 });
@@ -372,7 +383,7 @@
           s += model.svgDot(v, { x: value(r.x), y: value(r.y) }, RED, { r: 8 });
         }
       }
-      svg.innerHTML = s;
+      svg.innerHTML = s + svgOrigin(v, 18);
       KL.ui.clear(out);
       [eqStr(l1), eqStr(l2)].forEach(function (e, i) { out.appendChild(bi({ vi: e, en: e }, 'span', 'wk-value')); });
       out.appendChild(bi(angleStr('α', l1.a), 'span', 'wk-value'));

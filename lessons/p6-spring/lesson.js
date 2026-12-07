@@ -70,12 +70,12 @@
   function wheel(cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#334155"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r / 3).toFixed(1) + '" fill="#cbd5e1"/>'; }
   function magnet(x, y, w, h) {
     return rect(x, y, w / 2, h, RED, null, 3) + rect(x + w / 2, y, w / 2, h, BLUE, null, 3) +
-      '<text x="' + (x + w / 4) + '" y="' + (y + h / 2 + 6) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">N</text>' +
-      '<text x="' + (x + 3 * w / 4) + '" y="' + (y + h / 2 + 6) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">S</text>';
+      '<text x="' + (x + w / 4) + '" y="' + (y + h / 2 + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">N</text>' +
+      '<text x="' + (x + 3 * w / 4) + '" y="' + (y + h / 2 + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">S</text>';
   }
   function clip(x, y) { return '<path d="M' + (x + 30) + ',' + (y + 4) + ' L' + (x + 4) + ',' + (y + 4) + ' Q' + x + ',' + (y + 4) + ' ' + x + ',' + (y + 9) + ' Q' + x + ',' + (y + 14) + ' ' + (x + 4) + ',' + (y + 14) + ' L' + (x + 26) + ',' + (y + 14) + '" fill="none" stroke="#475569" stroke-width="3"/>' +
     '<path d="M' + (x + 8) + ',' + (y + 9) + ' L' + (x + 32) + ',' + (y + 9) + ' Q' + (x + 36) + ',' + (y + 9) + ' ' + (x + 36) + ',' + (y + 4) + ' Q' + (x + 36) + ',' + y + ' ' + (x + 32) + ',' + y + ' L' + (x + 6) + ',' + y + '" fill="none" stroke="#475569" stroke-width="3"/>'; }
-  var L16 = { size: 16, weight: 700, fill: INK }, L18 = { size: 18, weight: 800, fill: INK };
+  var L16 = { size: 18, weight: 700, fill: INK }, L18 = { size: 18, weight: 800, fill: INK };
   function o(base, more) { var r = {}, k; for (k in base) r[k] = base[k]; for (k in more) r[k] = more[k]; return r; }
 
   /* ---------- hook: 8 cm empty, 12 cm with 100 g, and 200 g = ? (1 cm = 10 units) ---------- */
@@ -83,8 +83,8 @@
     var PX = 10, top = 40, s = beam(80, 380, top), i;
     s += rect(24, top, 28, 16 * PX, '#fde68a', '#b45309', 3);
     for (i = 0; i <= 16; i++) s += line(24, top + i * PX, 24 + (i % 4 ? 8 : 16), top + i * PX, '#78350f', i % 4 ? 1.5 : 2.5);
-    for (i = 0; i <= 16; i += 4) s += '<text x="58" y="' + (top + i * PX + 6) + '" font-size="16" font-weight="700" fill="#78350f">' + i + '</text>';
-    s += '<text x="38" y="' + (top - 18) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#78350f">cm</text>';
+    for (i = 0; i <= 16; i += 4) s += '<text x="58" y="' + (top + i * PX + 6) + '" font-size="18" font-weight="700" fill="#78350f">' + i + '</text>';
+    s += '<text x="38" y="' + (top - 18) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#78350f">cm</text>';
     s += line(84, top + len(0) * PX, 130, top + len(0) * PX, MUTED, 2, ' stroke-dasharray="6 5"') + line(84, top + len(100) * PX, 246, top + len(100) * PX, RED, 2, ' stroke-dasharray="6 5"');
     s += springV(130, top, len(0), PX) + T(152, 116, '8 cm', '8 cm', o(L16, { anchor: 'start' })) + T(152, 70, 'chưa treo', 'empty', o(L16, { anchor: 'start' }));
     s += springV(250, top, len(100), PX) + '<path d="M250,' + (top + len(100) * PX) + ' L250,' + (top + len(100) * PX + 10) + '" stroke="#334155" stroke-width="3"/>' +
@@ -153,7 +153,7 @@
   var picMeter = (function () {
     var y0 = 40, perN = 28, read = 3, yP = y0 + read * perN, s = '', i;
     s += '<circle cx="190" cy="12" r="8" fill="none" stroke="' + STEEL + '" stroke-width="3"/>' + rect(160, 20, 60, 180, '#e2e8f0', STEEL, 10);
-    for (i = 0; i <= 5; i++) s += line(220, y0 + i * perN, 232, y0 + i * perN, INK, 2.5) + '<text x="240" y="' + (y0 + i * perN + 6) + '" font-size="16" font-weight="700" fill="' + INK + '">' + i + '</text>';
+    for (i = 0; i <= 5; i++) s += line(220, y0 + i * perN, 232, y0 + i * perN, INK, 2.5) + '<text x="240" y="' + (y0 + i * perN + 6) + '" font-size="18" font-weight="700" fill="' + INK + '">' + i + '</text>';
     s += '<path class="spring" data-reading="3" d="' + springD(186, 26, yP - 26, 7, 8) + '" fill="none" stroke="' + STEEL + '" stroke-width="2.5"/>';
     s += line(166, yP, 222, yP, RED, 4) + line(186, yP, 186, yP + 92, '#334155', 3) + '<path d="M186,' + (yP + 92) + ' q8,0 8,6" fill="none" stroke="#334155" stroke-width="3"/>' +
       rect(164, yP + 98, 48, 30, '#fbbf24', '#b45309', 6);
@@ -222,7 +222,7 @@
     var PX = 12, top = 34, l = r3(10 + 0.03 * 180), yEnd = top + l * PX, s = beam(60, 236, top), i;
     s += rect(250, top, 28, 18 * PX, '#fde68a', '#b45309', 3);
     for (i = 0; i <= 18; i++) s += line(250, top + i * PX, 250 + (i % 2 ? 8 : 14), top + i * PX, '#78350f', i % 2 ? 1.5 : 2.5);
-    for (i = 0; i <= 18; i += 2) s += '<text x="284" y="' + (top + i * PX + 6) + '" font-size="16" font-weight="700" fill="#78350f">' + i + '</text>';
+    for (i = 0; i <= 18; i += 2) s += '<text x="284" y="' + (top + i * PX + 6) + '" font-size="18" font-weight="700" fill="#78350f">' + i + '</text>';
     [[10, '0 g'], [13, '100 g'], [16, '200 g']].forEach(function (g) {
       s += line(104, top + g[0] * PX, 140, top + g[0] * PX, GREEN, 3) + T(96, top + g[0] * PX + 6, g[1], g[1], o(L16, { anchor: 'end', fill: GREEN }));
     });
@@ -270,7 +270,7 @@
 
   KL.registerLesson({
     id: 'p6-spring',
-    version: 1,
+    version: 3,
     minutes: 35,
     summary: q('Lực là gì, vẽ một lực thế nào, và vì sao treo nặng gấp đôi thì lò xo không dài gấp đôi.', 'What a force is, how to draw one, and why double the weight does not make a spring twice as long.'),
 
@@ -539,7 +539,8 @@
           alt: q('Cân tự chế: lò xo treo một cốc nhựa, bên cạnh là thước. Vạch xanh: 0 g ở 10 cm, 100 g ở 13 cm, 200 g ở 16 cm. Có quả táo trong cốc, lò xo dài 15,4 cm.', 'A homemade scale: a spring holding a plastic cup, with a ruler beside it. Green marks: 0 g at 10 cm, 100 g at 13 cm, 200 g at 16 cm. With an apple in the cup the spring is 15.4 cm long.'),
           caption: q('Cốc rỗng: lò xo dài 10 cm. Mỗi 100 g làm nó dãn thêm 3 cm.', 'Empty cup: the spring is 10 cm. Each 100 g stretches it 3 cm more.') },
         questions: [
-          { id: 'a-apple', type: 'numeric', kind: 'compute',
+          { id: 'a-apple', type: 'numeric', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối độ giãn lò xo tỉ lệ với khối lượng với cân lực kế tự chế\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Độ giãn lò xo Δl</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Spring stretch Δl</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Δl = l − l₀ (l₀ = 10 cm)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Treo thêm vật → giãn tỉ lệ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Stretch scales with weight</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Đọc khối lượng vật</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Find object mass</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">So Δl mới với Δl chuẩn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">Compare new Δl with the standard Δl</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Từ chiều dài đo → tính ra gam</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Use stretch ratio to find mass</text></g></svg>", alt: {"vi":"Trong giới hạn đàn hồi, độ giãn của lò xo tỉ lệ thuận với khối lượng vật treo nên tính được khối lượng quả táo.","en":"Within the elastic limit, spring stretch is proportional to hung mass, letting you calculate the apple’s mass."} },
             prompt: q('Ở cân tự chế trong hình, cốc rỗng thì lò xo dài 10 cm, bỏ 100 g gạo vào thì dài 13 cm. Bỏ quả táo vào cốc rỗng, lò xo dài 15,4 cm. Quả táo nặng bao nhiêu gam?', 'On the homemade scale, the spring is 10 cm with the cup empty and 13 cm with 100 g of rice. With an apple in the empty cup it is 15.4 cm. How many grams is the apple?'),
             answer: 180, tolerance: 0, unit: q('g', 'g'),
             commonErrors: [

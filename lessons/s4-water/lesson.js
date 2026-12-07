@@ -150,9 +150,9 @@
     s += '<path d="M150,48 L252,52 M148,72 L254,88" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="5 4"/>';
     s += '<circle cx="300" cy="70" r="50" fill="#f0f9ff" stroke="#334155" stroke-width="5"/><line x1="336" y1="106" x2="362" y2="132" stroke="#334155" stroke-width="10" stroke-linecap="round"/>';
     [[278, 52], [302, 46], [324, 60], [284, 78], [308, 74], [330, 86], [270, 98], [296, 100], [316, 104]].forEach(function (p) { s += drop(p[0], p[1], 5); });
-    s += T(300, 162, 'giọt nước li ti', 'tiny water drops', lbl(BLUE, 20));
-    s += arrow(232, 200, 148, 126, MUTED, 3) + T(280, 212, 'hơi nước', 'water vapour', lbl(INK, 20)) + eyeOff(366, 206);
-    return card(s, 240);
+    s += T(296, 162, 'giọt nước li ti', 'tiny water drops', lbl(BLUE, 22));
+    s += arrow(220, 204, 148, 126, MUTED, 3) + T(274, 216, 'hơi nước', 'water vapour', lbl(INK, 22)) + eyeOff(368, 210);
+    return card(s, 252);
   })();
 
   /* ---------- chain 1: what water looks like and what shape it has ---------- */
@@ -261,20 +261,20 @@
     return card(s + T(55, 192, 'muối', 'salt', lbl(INK)) + T(152, 192, 'đường', 'sugar', lbl(INK)) + T(249, 192, 'cát', 'sand', lbl(BROWN)) + T(346, 192, 'dầu ăn', 'oil', lbl(AMBER)), 224);
   })();
 
-  /* ---------- summary map: three states with the four changes on top, six properties below ---------- */
+  /* ---------- summary map: 400-wide vertical layout so every label stays >= 22 on phones ---------- */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 760 690" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="690" fill="#f8fafc"/>';
-    s += '<rect x="20" y="20" width="720" height="276" rx="20" fill="#ffffff" stroke="' + BLUE + '" stroke-width="3"/>';
-    s += T(130, 56, 'rắn', 'solid', lbl(INK, 24)) + T(380, 56, 'lỏng', 'liquid', lbl(BLUE, 24)) + T(630, 56, 'khí', 'gas', lbl(MUTED, 24));
-    s += iceCube(84, 140, 44) + iceCube(132, 140, 44) + iceCube(108, 94, 44);
-    s += cup(380, 212, 84, 68, 112, 80);
-    s += vapourCloud(630, 158) + eyeOff(630, 226);
-    s += carrow(190, 120, 255, 82, 320, 120, RED) + T(255, 68, 'nóng chảy', 'melting', lbl(RED, 20));
-    s += carrow(440, 120, 505, 82, 570, 120, RED) + T(505, 68, 'bay hơi', 'evaporation', lbl(RED, 20));
-    s += carrow(320, 200, 255, 246, 190, 200, '#2563eb') + T(255, 260, 'đông đặc', 'freezing', lbl('#2563eb', 20));
-    s += carrow(570, 200, 505, 246, 440, 200, '#2563eb') + T(505, 260, 'ngưng tụ', 'condensation', lbl('#2563eb', 20));
+    var s = '<svg viewBox="0 0 400 1320" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1320" rx="16" fill="#f8fafc"/>';
+    s += '<rect x="12" y="12" width="376" height="268" rx="16" fill="#ffffff" stroke="' + BLUE + '" stroke-width="3"/>';
+    s += T(64, 42, 'rắn', 'solid', lbl(INK, 22)) + T(200, 42, 'lỏng', 'liquid', lbl(BLUE, 22)) + T(336, 42, 'khí', 'gas', lbl(MUTED, 22));
+    s += '<g transform="translate(18 86) scale(0.65)">' + iceCube(16, 62, 42) + iceCube(62, 62, 42) + iceCube(39, 18, 42) + '</g>';
+    s += '<g transform="translate(148 76) scale(0.62)">' + cup(84, 160, 84, 68, 112, 80) + '</g>';
+    s += '<g transform="translate(274 72) scale(0.58)">' + vapourCloud(106, 104) + eyeOff(106, 174) + '</g>';
+    s += carrow(102, 128, 134, 104, 166, 128, RED) + T(134, 86, 'nóng chảy', 'melting', lbl(RED, 22));
+    s += carrow(234, 128, 266, 104, 298, 128, RED) + T(266, 86, 'bay hơi', 'evaporation', lbl(RED, 22));
+    s += carrow(166, 196, 134, 220, 102, 196, '#2563eb') + T(134, 244, 'đông đặc', 'freezing', lbl('#2563eb', 22));
+    s += carrow(298, 196, 266, 220, 234, 196, '#2563eb') + T(266, 244, 'ngưng tụ', 'condensation', lbl('#2563eb', 22));
     /* the centre: water */
-    s += '<circle cx="380" cy="318" r="28" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="4"/>' + drop(380, 324, 10);
+    s += '<circle cx="200" cy="306" r="24" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="4"/>' + drop(200, 311, 9);
     var cells = [
       [clearInner(), ['trong suốt', 'clear']],
       [shapeInner(), ['theo hình vật chứa', 'shape of its container']],
@@ -284,17 +284,17 @@
       [noDissolveInner(), ['cát, dầu không tan', 'sand, oil do not dissolve']]
     ];
     cells.forEach(function (c, i) {
-      var x = 20 + (i % 3) * 244, y = 352 + Math.floor(i / 3) * 168;
-      s += '<rect x="' + x + '" y="' + y + '" width="232" height="160" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>';
-      s += '<g transform="translate(' + (x + 26) + ' ' + (y + 6) + ') scale(0.45)">' + c[0] + '</g>';
-      s += T(x + 116, y + 128, c[1][0], c[1][1], lbl(INK, 19));
+      var y = 342 + i * 160;
+      s += '<rect x="12" y="' + y + '" width="376" height="148" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>';
+      s += '<g transform="translate(110 ' + (y + 4) + ') scale(0.44)">' + c[0] + '</g>';
+      s += T(200, y + 114, c[1][0], c[1][1], lbl(INK, 22));
     });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 's4-water',
-    version: 1,
+    version: 3,
     minutes: 25,
     summary: q('Làn trắng bốc lên từ nồi nước sôi có phải hơi nước không? Con cùng tìm hiểu về nước và ba thể của nước.', 'Is the white cloud over a boiling pot really water vapour? Explore water and its three states.'),
 
@@ -450,6 +450,8 @@
           { svg: figSteam, alt: q('Sát miệng nồi là hơi nước không nhìn thấy. Làn trắng là giọt nước li ti.', 'Just above the pot is invisible vapour. The white mist is tiny drops.'),
             text: q('Hơi nước không nhìn thấy được.', 'You cannot see water vapour.') }
         ]
+      ,
+        links: [{"lesson":"s3-states","note":{"vi":"Ở lớp 3 con đã làm quen với ba thể rắn, lỏng, khí; bài này đi sâu vào tính chất và sự chuyển thể của nước.","en":"Grade 3 introduced solids, liquids and gases; here you explore water’s properties and state changes."}},{"lesson":"s4-water-cycle","note":{"vi":"Sự bay hơi và ngưng tụ của nước chính là động lực tạo nên mây và mưa trong vòng tuần hoàn nước.","en":"Evaporation and condensation of water drive clouds and rain in the water cycle."}}]
       },
 
       /* 5 ---------------------------------------------------------------- */
@@ -539,7 +541,8 @@
       apply: {
         intro: q('Nước ở quanh con, trong bếp, ngoài sân, ngoài ruộng muối. Con giúp mọi người nhé.', 'Water is all around you: in the kitchen, in the yard, at the salt fields. Help everyone out.'),
         questions: [
-          { id: 'a-slope', type: 'mcq', kind: 'real-world',
+          { id: 'a-slope', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 474\" role=\"img\" aria-label=\"Sơ đồ nối tính chảy từ cao xuống thấp của nước với thiết kế sân nhà dốc về cống\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Tính chất của nước lỏng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Property of liquid water</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Chảy từ cao → thấp</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Flows from high → low</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Không có hình dạng cố định</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Flows downhill with no fixed shape</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Ứng dụng đời sống</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Everyday design</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Sân dốc về phía cống</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">The yard slopes to the drain</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Nước mưa thoát nhanh, không</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"419\" font-size=\"22\">đọng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"442\" font-size=\"18\">Rain drains quickly without puddles</text></g></svg>", alt: {"vi":"Vì nước luôn chảy từ nơi cao xuống nơi thấp nên sân nhà được làm dốc nhẹ về phía cống thoát nước.","en":"Because water flows from higher to lower places, courtyards slope gently toward the drain."} },
             prompt: q('Vì sao người ta làm sân nhà hơi dốc về phía cái cống?', 'The yard is built sloping a little towards the drain. Why?'),
             options: [
               { text: q('Để nước chảy xuôi vào cống', 'So water runs down into the drain'), correct: true, feedback: q('Đúng rồi! Vì nước chảy từ chỗ cao xuống chỗ thấp nên sân dốc giúp nước tự chảy vào cống.', 'Yes. Water flows from high to low, so the slope sends it into the drain by itself.') },

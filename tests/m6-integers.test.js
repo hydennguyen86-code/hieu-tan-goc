@@ -466,11 +466,11 @@ test('figure therm: thermometer −5..5, blue zone below the 0 mark, mercury at 
 });
 
 test('figure height: 500 m, 0 m (sea) and −200 m at 0,17 px per metre; plane, sea and submarine on their marks', () => {
-  const svg = FIG.height, tk = vlines(svg, 72);
+  const svg = FIG.height, tk = vlines(svg, 78);
   assert.equal(tk.length, 3);
   const y500 = tk[0].y, y0 = tk[1].y, ym200 = tk[2].y;
   near((y0 - y500) / 500, 0.17, 1e-9, 'px per metre above sea level'); near((ym200 - y0) / 200, 0.17, 1e-9, 'px per metre below sea level');
-  const labs = textsOf(svg).filter((t) => t['text-anchor'] === 'end' && num(t.x) === 66);
+  const labs = textsOf(svg).filter((t) => t['text-anchor'] === 'end' && num(t.x) === 72);
   assert.deepEqual(labs.map((t) => t.content), ['500 m', '0 m', F(-200) + ' m']);
   labs.forEach((t, i) => near(num(t.y) - 6, tk[i].y, 0.01));
   const sea = tagsOf(svg, 'rect').find((r) => r.fill === '#bfdbfe');

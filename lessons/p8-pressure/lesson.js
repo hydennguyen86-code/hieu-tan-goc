@@ -58,7 +58,7 @@
       if (k === n - 1) out += poly([[x0, yt], [x0 + w, yt], [x0 + w + o, yt - o], [x0 + o, yt - o]], BR_TOP, BR_EDGE);
       out += '<rect class="brick brick-' + f.id + '" data-w="' + f.w + '" data-h="' + f.h + '" x="' + x0 + '" y="' + yt + '" width="' + w + '" height="' + hh +
         '" fill="' + BR_FRONT + '" stroke="' + BR_EDGE + '" stroke-width="2"/>';
-      if (label && k === n - 1) out += '<text x="' + (x0 + w / 2) + '" y="' + (yt + Math.min(hh / 2, 26) + 6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">' + label + '</text>';
+      if (label && k === n - 1) out += '<text x="' + (x0 + w / 2) + '" y="' + (yt + Math.min(hh / 2, 26) + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">' + label + '</text>';
     }
     return out;
   }
@@ -141,7 +141,7 @@
 
   /* Chain B1: the brick sunk into sand three ways, same F = 20 N; depths 10, 20, 40 px (1000, 2000, 4000 Pa) */
   var picSink3 = pic(
-    T(200, 30, 'Cùng áp lực 20 N, ba mặt khác nhau', 'The same 20 N force, three different faces', { size: 17, weight: 800, fill: INK }) +
+    T(200, 30, 'Cùng áp lực 20 N, ba mặt khác nhau', 'The same 20 N force, three different faces', { size: 18, weight: 800, fill: INK }) +
     tray(14, 372, 176, 230, 14) +
     sunk(X_BIG, 176, FACE.big, S5, 1, pa(20, 200)) + sunk(X_MID, 176, FACE.mid, S5, 1, pa(20, 100)) + sunk(X_SMALL, 176, FACE.small, S5, 1, pa(20, 50)) +
     T(C_BIG, 258, '200 cm²', '200 cm²', { size: 18, weight: 800, fill: INK }) + T(C_MID, 258, '100 cm²', '100 cm²', { size: 18, weight: 800, fill: INK }) +
@@ -149,13 +149,13 @@
 
   /* Chain B2: the three faces from below, 6 px per cm, grid of 25 cm2 squares: 8, 4, 2 squares; 20 N shared: 2,5 N, 5 N, 10 N each */
   var picFootprint = pic(
-    T(200, 30, 'Mặt ép vẽ đúng tỉ lệ, mỗi ô 25 cm²', 'Faces to scale, each square is 25 cm²', { size: 17, weight: 800, fill: INK }) +
+    T(200, 30, 'Mặt ép vẽ đúng tỉ lệ, mỗi ô 25 cm²', 'Faces to scale, each square is 25 cm²', { size: 18, weight: 800, fill: INK }) +
     footprint(25, 74, FACE.big, 6, true) + footprint(170, 74, FACE.mid, 6, true) + footprint(315, 74, FACE.small, 6, true) +
     T(85, 164, '200 cm²', '200 cm²', { size: 18, weight: 800, fill: INK }) + T(230, 164, '100 cm²', '100 cm²', { size: 18, weight: 800, fill: INK }) +
     T(345, 164, '50 cm²', '50 cm²', { size: 18, weight: 800, fill: INK }) +
-    T(85, 198, 'mỗi ô 2,5 N', '2.5 N each', { size: 17, weight: 800, fill: RED }) + T(230, 198, 'mỗi ô 5 N', '5 N each', { size: 17, weight: 800, fill: RED }) +
-    T(345, 198, 'mỗi ô 10 N', '10 N each', { size: 17, weight: 800, fill: RED }) +
-    T(200, 250, 'Mặt càng nhỏ, mỗi ô chịu lực càng lớn', 'Smaller face: more force on each square', { size: 16, weight: 800, fill: INK }), 280);
+    T(85, 198, 'mỗi ô 2,5 N', '2.5 N each', { size: 18, weight: 800, fill: RED }) + T(230, 198, 'mỗi ô 5 N', '5 N each', { size: 18, weight: 800, fill: RED }) +
+    T(345, 198, 'mỗi ô 10 N', '10 N each', { size: 18, weight: 800, fill: RED }) +
+    T(200, 250, 'Mặt càng nhỏ, mỗi ô chịu lực càng lớn', 'Smaller face: more force on each square', { size: 18, weight: 800, fill: INK }), 280);
 
   /* Chain B3: the formula */
   var picFormula = pic(
@@ -175,10 +175,10 @@
     for (i = 1; i < 10; i++) s += line(20 + i * 18, 40, 20 + i * 18, 220, '#93c5fd', 1.5) + line(20, 40 + i * 18, 200, 40 + i * 18, '#93c5fd', 1.5);
     s += '<rect class="footprint" data-cm2="200" x="20" y="40" width="36" height="18" fill="' + BR_FRONT + '" stroke="' + BR_EDGE + '" stroke-width="2"/>';
     s += rect(20, 40, 180, 180, 'none', BLUE, 0);
-    s += T(110, 244, '100 cm', '100 cm', { size: 16, weight: 800, fill: INK });
-    s += T(110, 274, 'mỗi ô 100 cm²', 'each square is 100 cm²', { size: 16, weight: 700, fill: MUTED });
+    s += T(110, 244, '100 cm', '100 cm', { size: 18, weight: 800, fill: INK });
+    s += T(110, 274, 'mỗi ô 100 cm²', 'each square is 100 cm²', { size: 18, weight: 700, fill: MUTED });
     s += T(302, 72, '1 m²', '1 m²', { size: 26, weight: 800, fill: BLUE });
-    s += T(302, 108, '= 100 cm × 100 cm', '= 100 cm × 100 cm', { size: 16, weight: 800, fill: INK });
+    s += T(302, 108, '= 100 cm × 100 cm', '= 100 cm × 100 cm', { size: 18, weight: 800, fill: INK });
     s += T(302, 144, '= 10 000 cm²', '= 10 000 cm²', { size: 20, weight: 800, fill: BLUE });
     s += '<rect class="footprint" data-cm2="200" x="226" y="176" width="36" height="18" fill="' + BR_FRONT + '" stroke="' + BR_EDGE + '" stroke-width="2"/>';
     s += T(272, 192, '200 cm²', '200 cm²', { size: 18, weight: 800, fill: INK, anchor: 'start' });
@@ -210,14 +210,14 @@
 
   /* Chain D1: the same push on a blunt and a sharp blade; the sharp edge cuts far deeper into a block of butter */
   var picKnife = pic(
-    T(200, 30, 'Cùng lực ấn: lưỡi cùn và lưỡi sắc', 'The same push: a blunt and a sharp blade', { size: 17, weight: 800, fill: INK }) +
+    T(200, 30, 'Cùng lực ấn: lưỡi cùn và lưỡi sắc', 'The same push: a blunt and a sharp blade', { size: 18, weight: 800, fill: INK }) +
     rect(20, 150, 360, 64, '#fde68a', SAND_EDGE, 6) +
     poly([[80, 92], [140, 92], [125, 158], [95, 158]], '#cbd5e1', EDGE, 2.5) +
     poly([[260, 92], [320, 92], [291, 192], [289, 192]], '#cbd5e1', EDGE, 2.5) +
     arr(110, 60, 110, 88, RED, 5) + arr(290, 60, 290, 88, RED, 5) +
-    T(122, 80, 'F', 'F', { size: 17, weight: 800, fill: RED, anchor: 'start' }) + T(302, 80, 'F', 'F', { size: 17, weight: 800, fill: RED, anchor: 'start' }) +
-    T(110, 240, 'S lớn → p nhỏ', 'big S → small p', { size: 17, weight: 800, fill: INK }) +
-    T(290, 240, 'S nhỏ → p lớn', 'small S → big p', { size: 17, weight: 800, fill: RED }), 268);
+    T(122, 80, 'F', 'F', { size: 18, weight: 800, fill: RED, anchor: 'start' }) + T(302, 80, 'F', 'F', { size: 18, weight: 800, fill: RED, anchor: 'start' }) +
+    T(110, 240, 'S lớn → p nhỏ', 'big S → small p', { size: 18, weight: 800, fill: INK }) +
+    T(290, 240, 'S nhỏ → p lớn', 'small S → big p', { size: 18, weight: 800, fill: RED }), 268);
 
   /* Chain D2: boots sink deep into snow, skis stay on top */
   function person(cx, legEnd, legSpread) {
@@ -231,8 +231,8 @@
     '<ellipse cx="100" cy="172" rx="26" ry="6" fill="#cbd5e1"/>' + '<g transform="translate(0,26)">' + person(100, 174, 9) + '</g>' +
     rect(15.5, 175, 369, 67.5, SNOW, null, 0) +
     person(290, 166, 9) + rect(214, 164, 152, 7, BLUE, NAVY, 3) +
-    T(100, 214, 'giày: S nhỏ, lún sâu', 'boots: small S, sink deep', { size: 16, weight: 800, fill: RED }) +
-    T(290, 214, 'ván: S lớn, ít lún', 'skis: big S, hardly sink', { size: 16, weight: 800, fill: GREEN }), 252);
+    T(100, 214, 'giày: S nhỏ, lún sâu', 'boots: small S, sink deep', { size: 18, weight: 800, fill: RED }) +
+    T(290, 214, 'ván: S lớn, ít lún', 'skis: big S, hardly sink', { size: 18, weight: 800, fill: GREEN }), 252);
 
   /* Chain D3: how to raise or lower p */
   var picRules = pic(
@@ -241,16 +241,16 @@
     T(104, 84, 'Tăng áp suất', 'Raise the pressure', { size: 19, weight: 800, fill: RED }) +
     T(104, 136, 'tăng F', 'bigger F', { size: 18, weight: 800, fill: INK }) +
     T(104, 178, 'hoặc giảm S', 'or smaller S', { size: 18, weight: 800, fill: INK }) +
-    T(104, 224, 'dao sắc, đinh nhọn', 'sharp knife, nail', { size: 16, weight: 700, fill: MUTED }) +
+    T(104, 224, 'dao sắc, đinh nhọn', 'sharp knife, nail', { size: 18, weight: 700, fill: MUTED }) +
     T(296, 84, 'Giảm áp suất', 'Lower the pressure', { size: 19, weight: 800, fill: GREEN }) +
     T(296, 136, 'giảm F', 'smaller F', { size: 18, weight: 800, fill: INK }) +
     T(296, 178, 'hoặc tăng S', 'or bigger S', { size: 18, weight: 800, fill: INK }) +
-    T(296, 224, 'ván trượt, bánh xích', 'skis, tank tracks', { size: 16, weight: 700, fill: MUTED }), 270);
+    T(296, 224, 'ván trượt, bánh xích', 'skis, tank tracks', { size: 18, weight: 700, fill: MUTED }), 270);
 
   /* Summary map (400 wide so labels stay readable on a phone) */
   var figMap = (function () {
     function cell(x, y, w, h, inner, vi, en, stroke) {
-      return rect(x, y, w, h, '#fff', stroke, 16) + inner + T(x + w / 2, y + h - 34, vi, en, { size: 17, weight: 800, fill: INK });
+      return rect(x, y, w, h, '#fff', stroke, 16) + inner + T(x + w / 2, y + h - 34, vi, en, { size: 18, weight: 800, fill: INK });
     }
     var s = '<svg viewBox="0 0 400 660" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="660" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,112 L100,130"/><path d="M200,112 L300,130"/><path d="M200,112 L200,502"/></g>';
@@ -263,7 +263,7 @@
       'S nhỏ: lún sâu hơn', 'Small S: deeper dent', BLUE);
     /* 3: units */
     s += cell(8, 316, 184, 170, T(100, 372, '1 Pa = 1 N/m²', '1 Pa = 1 N/m²', { size: 20, weight: 800, fill: PURPLE }) +
-      T(100, 410, '1 m² = 10 000 cm²', '1 m² = 10 000 cm²', { size: 16, weight: 800, fill: PURPLE }), 'Đơn vị: pascal (Pa)', 'Unit: pascal (Pa)', PURPLE);
+      T(100, 410, '1 m² = 10 000 cm²', '1 m² = 10 000 cm²', { size: 18, weight: 800, fill: PURPLE }), 'Đơn vị: pascal (Pa)', 'Unit: pascal (Pa)', PURPLE);
     /* 4: raise p: a sharp blade */
     s += cell(208, 316, 184, 170, rect(232, 404, 136, 28, '#fde68a', SAND_EDGE, 4) + poly([[270, 336], [330, 336], [301, 422], [299, 422]], '#cbd5e1', EDGE, 2.5),
       'Dao sắc: p lớn', 'Sharp blade: big p', RED);
@@ -282,7 +282,7 @@
 
   KL.registerLesson({
     id: 'p8-pressure',
-    version: 2,
+    version: 4,
     minutes: 35,
     summary: q('Cùng một viên gạch, sao đặt kiểu này lún sâu, kiểu kia lún nông? Vì sao dao sắc dễ cắt, còn ván trượt lại giúp đi trên tuyết không bị lún?',
       'The same brick sinks deep one way and only a little another way. Why? Why does a sharp knife cut easily, and why do skis keep you on top of snow?'),
@@ -542,6 +542,23 @@
             explain: q('Cùng F, S giảm một nửa thì p tăng gấp đôi. Vì thế đứng một chân trên cát sẽ lún sâu hơn.', 'Same F, half the S: p doubles. That is why standing on one foot sinks deeper into sand.') },
 
           { id: 'p-friction', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: pic(
+                T(200, 36, 'Cùng một viên gạch 20 N', 'The same 20 N brick', { size: 22, weight: 800, fill: INK }) +
+                line(20, 190, 380, 190, EDGE, 3) +
+                bricks(40, 190, FACE.big, 5, 1) +
+                bricks(262, 190, FACE.small, 5, 1) +
+                arr(168, 150, 244, 150, MUTED, 4) +
+                T(95, 222, 'nằm ngang', 'lying flat', { size: 22, weight: 700, fill: INK }) +
+                T(296, 222, 'dựng đứng', 'upright', { size: 22, weight: 700, fill: INK }) +
+                rect(14, 266, 372, 120, '#eff6ff', BLUE, 12) +
+                T(200, 298, 'Ma sát trượt (Lớp 7)', 'Sliding friction (Grade 7)', { size: 22, weight: 800, fill: NAVY }) +
+                T(200, 352, 'Cùng F → ma sát gần như cũ', 'Same F → friction about the same', { size: 22, weight: 700, fill: BLUE }) +
+                rect(14, 396, 372, 120, '#fef2f2', RED, 12) +
+                T(200, 428, 'Áp suất p = F / S', 'Pressure p = F / S', { size: 22, weight: 800, fill: RED }) +
+                T(200, 482, 'S nhỏ đi → p tăng lên', 'Smaller S → bigger p', { size: 22, weight: 700, fill: RED }), 530),
+              alt: q('Sơ đồ so sánh dựng đứng viên gạch: ma sát trượt (Lớp 7) gần như không đổi, còn áp suất p = F/S tăng vì S giảm.', 'Diagram comparing standing a brick upright: sliding friction (Grade 7) stays nearly the same, while pressure p = F/S rises as S shrinks.')
+            },
             prompt: q('Ở bài Lực ma sát, dựng viên gạch đứng lên thì lực kéo để gạch trượt gần như không đổi. Còn áp suất của gạch lên sàn thì sao?',
               'In the Friction lesson, standing a brick on its end hardly changed the pull needed to slide it. What about its pressure on the floor?'),
             options: [

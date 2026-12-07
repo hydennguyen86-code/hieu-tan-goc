@@ -36,13 +36,14 @@
     if (o.hour !== false) s += line({ x: cx, y: cy }, P(cx, cy, R * 0.52, 90 - 0.5 * (t % 720)), ORANGE, hw);
     if (o.min !== false) s += line({ x: cx, y: cy }, P(cx, cy, R * 0.9, 90 - 6 * (t % 60)), BLUE, mw);
     /* numerals on top of the hands (white halo), so a hand never hides the number it points at */
-    var ns = o.num || Math.round(R * 0.19);
+    var ns = o.num || Math.max(22, Math.round(R * 0.19));
+    var ms = o.minSize || 22;
     for (i = 1; i <= 12; i++) {
       pt = P(cx, cy, R * 0.72, 90 - i * 30);
       s += '<text x="' + f1(pt.x) + '" y="' + f1(pt.y + ns * 0.36) + '" text-anchor="middle" font-size="' + ns + '" font-weight="800" fill="' + INK + '" stroke="#ffffff" stroke-width="' + Math.max(3, Math.round(ns * 0.22)) + '" paint-order="stroke" stroke-linejoin="round">' + i + '</text>';
       if (o.minutes !== false) {
-        pt = P(cx, cy, R + R * 0.17 + 8, 90 - i * 30);
-        s += '<text x="' + f1(pt.x) + '" y="' + f1(pt.y + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + BLUE + '">' + (i * 5) + '</text>';
+        pt = P(cx, cy, R + R * 0.17 + 10, 90 - i * 30);
+        s += '<text x="' + f1(pt.x) + '" y="' + f1(pt.y + 7) + '" text-anchor="middle" font-size="' + ms + '" font-weight="800" fill="' + BLUE + '">' + (i * 5) + '</text>';
       }
     }
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + Math.max(6, Math.round(R * 0.06)) + '" fill="' + INK + '"/>';
@@ -50,43 +51,42 @@
   }
 
   /* Figure 1: the face of the clock, 8:45 */
-  var figFace = '<svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="440" fill="#f8fafc"/>' + clockG(205, 222, 150, 8 * 60 + 45) +
-    T(430, 70, 'Kim ngắn chỉ giờ', 'Short hand: hours', { size: 20, weight: 800, fill: DORANGE, anchor: 'start' }) +
-    T(430, 140, 'Kim dài chỉ phút', 'Long hand: minutes', { size: 20, weight: 800, fill: DBLUE, anchor: 'start' }) +
-    T(430, 215, 'Mỗi số: 5 phút', 'Each number: 5 minutes', { size: 20, weight: 700, fill: INK, anchor: 'start' }) +
-    T(430, 285, 'Mỗi vạch nhỏ: 1 phút', 'Each small tick: 1 minute', { size: 20, weight: 700, fill: INK, anchor: 'start' }) +
-    T(430, 365, '8 giờ 45 phút', '8:45', { size: 26, weight: 800, fill: INK, anchor: 'start' }) +
+  var figFace = '<svg viewBox="0 0 400 572" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="572" fill="#f8fafc"/>' + clockG(200, 174, 120, 8 * 60 + 45, { num: 22, minSize: 22 }) +
+    T(200, 344, 'Kim ngắn chỉ giờ', 'Short hand: hours', { size: 22, weight: 800, fill: DORANGE }) +
+    T(200, 396, 'Kim dài chỉ phút', 'Long hand: minutes', { size: 22, weight: 800, fill: DBLUE }) +
+    T(200, 448, 'Mỗi số: 5 phút', 'Each number: 5 minutes', { size: 22, weight: 700, fill: INK }) +
+    T(200, 500, 'Mỗi vạch nhỏ: 1 phút', 'Each small tick: 1 minute', { size: 22, weight: 700, fill: INK }) +
+    T(200, 548, '8 giờ 45 phút', '8:45', { size: 26, weight: 800, fill: INK }) +
     '</svg>';
 
-  /* Figure (why, with the month tip): days in each month. Bar height grows with the number of days. */
+  /* Figure (why, with the month tip): days in each month (3×4 card grid for crisp 400px readability) */
   var figMonths = (function () {
-    var days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], s = '<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="330" fill="#f8fafc"/>';
+    var days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], s = '<svg viewBox="0 0 400 410" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="410" fill="#f8fafc"/>';
     days.forEach(function (d, i) {
-      var x = 34 + i * 49, h = (d - 20) * 15, col = d === 31 ? ORANGE : d === 30 ? BLUE : PURPLE;
-      s += '<rect x="' + x + '" y="' + (220 - h) + '" width="40" height="' + h + '" rx="6" fill="' + col + '" opacity="0.85"/>' +
-        T(x + 20, 212 - h, d === 28 ? '28/29' : String(d), d === 28 ? '28/29' : String(d), { size: d === 28 ? 15 : 18, weight: 800, fill: INK }) +
-        T(x + 20, 248, String(i + 1), String(i + 1), { size: 20, weight: 800, fill: INK });
+      var col = i % 4, row = Math.floor(i / 4), x = 16 + col * 94, y = 16 + row * 94;
+      var c = d === 31 ? ORANGE : d === 30 ? BLUE : PURPLE, bg = d === 31 ? '#fff7ed' : d === 30 ? '#eff6ff' : '#f5f3ff';
+      s += '<rect x="' + x + '" y="' + y + '" width="86" height="84" rx="12" fill="' + bg + '" stroke="' + c + '" stroke-width="3"/>' +
+        T(x + 43, y + 32, 'T' + (i + 1), 'M' + (i + 1), { size: 22, weight: 800, fill: INK }) +
+        T(x + 43, y + 72, d === 28 ? '28/29' : String(d), d === 28 ? '28/29' : String(d), { size: 22, weight: 800, fill: c });
     });
-    s += '<line x1="24" y1="221" x2="616" y2="221" stroke="' + INK + '" stroke-width="3"/>' +
-      T(30, 290, 'tháng', 'month', { size: 18, weight: 700, fill: MUTED, anchor: 'start' }) +
-      '<rect x="150" y="274" width="22" height="22" rx="4" fill="' + ORANGE + '"/>' + T(180, 292, '31 ngày', '31 days', { size: 20, weight: 800, fill: INK, anchor: 'start' }) +
-      '<rect x="310" y="274" width="22" height="22" rx="4" fill="' + BLUE + '"/>' + T(340, 292, '30 ngày', '30 days', { size: 20, weight: 800, fill: INK, anchor: 'start' }) +
-      '<rect x="460" y="274" width="22" height="22" rx="4" fill="' + PURPLE + '"/>' + T(490, 292, '28 hoặc 29', '28 or 29', { size: 20, weight: 800, fill: INK, anchor: 'start' });
+    s += '<rect x="20" y="314" width="22" height="22" rx="4" fill="' + ORANGE + '"/>' + T(50, 332, '31 ngày', '31 days', { size: 22, weight: 800, fill: INK, anchor: 'start' }) +
+      '<rect x="210" y="314" width="22" height="22" rx="4" fill="' + BLUE + '"/>' + T(240, 332, '30 ngày', '30 days', { size: 22, weight: 800, fill: INK, anchor: 'start' }) +
+      '<rect x="90" y="364" width="22" height="22" rx="4" fill="' + PURPLE + '"/>' + T(120, 382, '28 hoặc 29', '28 or 29', { size: 22, weight: 800, fill: INK, anchor: 'start' });
     return s + '</svg>';
   })();
 
   /* Figure (apply + review): jumping along a timeline, 7:15 to 7:50 */
-  function tx(m) { return Math.round(80 + (m - 15) * 13.14); }
-  var figJump = '<svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="310" fill="#f8fafc"/>' +
-    '<line x1="60" y1="150" x2="590" y2="150" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
-    [15, 30, 50].map(function (m) { return '<line x1="' + tx(m) + '" y1="136" x2="' + tx(m) + '" y2="164" stroke="' + INK + '" stroke-width="5"/><circle cx="' + tx(m) + '" cy="150" r="9" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/>'; }).join('') +
-    T(tx(15), 196, '7 giờ 15', '7:15', { size: 18, weight: 800, fill: INK }) + T(tx(30), 196, '7 giờ 30', '7:30', { size: 18, weight: 800, fill: INK }) + T(tx(50), 196, '7 giờ 50', '7:50', { size: 18, weight: 800, fill: INK }) +
-    '<path d="M' + tx(15) + ',138 Q' + Math.round((tx(15) + tx(30)) / 2) + ',50 ' + tx(30) + ',138" fill="none" stroke="' + BLUE + '" stroke-width="4" stroke-linecap="round"/>' +
-    '<path d="M' + tx(30) + ',138 Q' + Math.round((tx(30) + tx(50)) / 2) + ',50 ' + tx(50) + ',138" fill="none" stroke="' + DPURPLE + '" stroke-width="4" stroke-linecap="round"/>' +
-    T(Math.round((tx(15) + tx(30)) / 2), 52, '+ 15 phút', '+ 15 min', { size: 19, weight: 800, fill: DBLUE }) +
-    T(Math.round((tx(30) + tx(50)) / 2), 52, '+ 20 phút', '+ 20 min', { size: 19, weight: 800, fill: DPURPLE }) +
-    '<path d="M' + tx(15) + ',236 L' + tx(15) + ',250 L' + tx(50) + ',250 L' + tx(50) + ',236" fill="none" stroke="' + DORANGE + '" stroke-width="4" stroke-linejoin="round"/>' +
-    T(Math.round((tx(15) + tx(50)) / 2), 278, '15 + 20 = 35 phút', '15 + 20 = 35 minutes', { size: 20, weight: 800, fill: DORANGE }) +
+  function tx(m) { return Math.round(54 + (m - 15) * 8.34); }
+  var figJump = '<svg viewBox="0 0 400 296" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="296" fill="#f8fafc"/>' +
+    '<line x1="34" y1="138" x2="366" y2="138" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+    [15, 30, 50].map(function (m) { return '<line x1="' + tx(m) + '" y1="124" x2="' + tx(m) + '" y2="152" stroke="' + INK + '" stroke-width="5"/><circle cx="' + tx(m) + '" cy="138" r="9" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/>'; }).join('') +
+    T(tx(15), 184, '7:15', '7:15', { size: 22, weight: 800, fill: INK }) + T(tx(30), 184, '7:30', '7:30', { size: 22, weight: 800, fill: INK }) + T(tx(50), 184, '7:50', '7:50', { size: 22, weight: 800, fill: INK }) +
+    '<path d="M' + tx(15) + ',126 Q' + Math.round((tx(15) + tx(30)) / 2) + ',52 ' + tx(30) + ',126" fill="none" stroke="' + BLUE + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M' + tx(30) + ',126 Q' + Math.round((tx(30) + tx(50)) / 2) + ',52 ' + tx(50) + ',126" fill="none" stroke="' + DPURPLE + '" stroke-width="4" stroke-linecap="round"/>' +
+    T(Math.round((tx(15) + tx(30)) / 2), 48, '+15 phút', '+15 min', { size: 22, weight: 800, fill: DBLUE }) +
+    T(Math.round((tx(30) + tx(50)) / 2), 48, '+20 phút', '+20 min', { size: 22, weight: 800, fill: DPURPLE }) +
+    '<path d="M' + tx(15) + ',210 L' + tx(15) + ',224 L' + tx(50) + ',224 L' + tx(50) + ',210" fill="none" stroke="' + DORANGE + '" stroke-width="4" stroke-linejoin="round"/>' +
+    T(Math.round((tx(15) + tx(50)) / 2), 258, '15 + 20 = 35 phút', '15 + 20 = 35 minutes', { size: 22, weight: 800, fill: DORANGE }) +
     '</svg>';
 
   /* ---------- Picture-first kit (grade 3 reads little): big clocks, numbers, at most a few words ---------- */
@@ -115,7 +115,7 @@
   var DAY_VI = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], DAY_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   /* weekday card: d = 0 (Monday) .. 6 (Sunday); the English name sits under the Vietnamese one in VI+EN mode */
   function day(x, y, w, h, d, hot, size) {
-    var sz = size || 20;
+    var sz = size || 22;
     return box(x, y, w, h, hot ? (hot === 'green' ? '#dcfce7' : '#ffedd5') : '#ffffff', hot ? (hot === 'green' ? GREEN : ORANGE) : '#94a3b8') +
       T(x + w / 2, y + h / 2 - 2, DAY_VI[d % 7], DAY_EN[d % 7], { size: sz, weight: 800, fill: INK });
   }
@@ -133,7 +133,7 @@
     T(290, 92, '12 phần', '12 parts', BIG) + T(290, 158, 'bằng nhau', 'all the same', { size: 24, weight: 800, fill: INK }));
   var picFive = pic(clockG(110, 110, 80, 0, { minutes: false, num: 22, hour: false, min: false, wedge: [0, 5, '#fdba74'] }) +
     T(290, 82, '60 : 12 = 5', '60 ÷ 12 = 5', BIG) + T(290, 168, '5 phút', '5 minutes', { size: 28, weight: 800, fill: DORANGE }));
-  var picTimes5 = pic(clockG(100, 88, 64, 15, { minutes: false, num: 20, hour: false }) + clockG(300, 88, 64, 45, { minutes: false, num: 20, hour: false }) +
+  var picTimes5 = pic(clockG(100, 88, 64, 15, { minutes: false, num: 22, hour: false }) + clockG(300, 88, 64, 45, { minutes: false, num: 22, hour: false }) +
     T(100, 196, '3 × 5 = 15', '3 × 5 = 15', MID) + T(300, 196, '9 × 5 = 45', '9 × 5 = 45', MID));
   var picTicks = (function () {
     var s = '<rect x="30" y="58" width="340" height="54" rx="10" fill="#e0f2fe"/>', i, x;
@@ -148,8 +148,8 @@
   })();
 
   /* Chain 2: the short hand slides */
-  var picHourStep = pic(clockG(85, 88, 62, H(3, 0), { minutes: false, num: 20 }) + clockG(315, 88, 62, H(4, 0), { minutes: false, num: 20 }) +
-    arrow(170, 92, 230, 92, MUTED) + T(200, 50, '60 phút', '60 minutes', { size: 18, weight: 800, fill: MUTED }) +
+  var picHourStep = pic(clockG(85, 88, 62, H(3, 0), { minutes: false, num: 22 }) + clockG(315, 88, 62, H(4, 0), { minutes: false, num: 22 }) +
+    arrow(170, 92, 230, 92, MUTED) + T(200, 44, '60 phút', '60 minutes', { size: 22, weight: 800, fill: MUTED }) +
     T(85, 186, '3 giờ', '3 o’clock', MID) + T(315, 186, '4 giờ', '4 o’clock', MID));
   var picSlide = pic(clockG(115, 110, 82, H(6, 45), { minutes: false, num: 22, min: false, ghosts: [H(6, 0), H(6, 15), H(6, 30)] }) +
     T(295, 92, 'trượt dần', 'slides slowly', { size: 28, weight: 800, fill: DORANGE }) + T(295, 160, 'không nhảy', 'no jumps', { size: 24, weight: 800, fill: INK }));
@@ -164,37 +164,37 @@
   var picDay24 = pic(sun(60, 80, 26) + moon(340, 80, 28) + T(200, 92, '12 + 12 = 24', '12 + 12 = 24', BIG) +
     T(200, 172, '1 ngày = 24 giờ', '1 day = 24 hours', { size: 24, weight: 800, fill: INK }));
   var picTwice = (function () {
-    var s = sun(34, 58, 15) + moon(34, 128, 16), i;
+    var s = sun(24, 58, 13) + moon(24, 128, 14), i;
     for (i = 1; i <= 12; i++) {
-      s += T(42 + i * 27.5, 66, String(i), String(i), { size: 18, weight: 800, fill: INK }) + T(42 + i * 27.5, 136, String(i), String(i), { size: 18, weight: 800, fill: DPURPLE });
+      s += T(34 + i * 28.5, 66, String(i), String(i), { size: 22, weight: 800, fill: INK }) + T(34 + i * 28.5, 136, String(i), String(i), { size: 22, weight: 800, fill: DPURPLE });
     }
     return pic(s + T(200, 186, 'mỗi số dùng 2 lần', 'each number is used twice', { size: 22, weight: 800, fill: DORANGE }));
   })();
-  var picPlus12 = pic(clockG(85, 86, 58, H(14, 0), { minutes: false, num: 19 }) + sun(184, 34, 12) + arrow(160, 86, 200, 86, MUTED) +
-    digital(212, 56, 168, 62, '14:00', 34) + T(85, 184, '2 giờ chiều', '2 p.m.', { size: 20, weight: 800, fill: INK }) +
+  var picPlus12 = pic(clockG(85, 86, 58, H(14, 0), { minutes: false, num: 22 }) + sun(184, 34, 12) + arrow(160, 86, 200, 86, MUTED) +
+    digital(212, 56, 168, 62, '14:00', 34) + T(85, 184, '2 giờ chiều', '2 p.m.', { size: 22, weight: 800, fill: INK }) +
     T(296, 180, '2 + 12 = 14', '2 + 12 = 14', { size: 28, weight: 800, fill: DPURPLE }));
   var picEvening = pic(moon(38, 62, 20) + T(140, 68, '7 giờ tối', '7 p.m.', MID) + arrow(222, 62, 262, 62, MUTED) + digital(276, 34, 108, 56, '19:00', 28) +
     sun(38, 152, 17) + T(140, 158, '12 giờ trưa', '12 noon', MID) + arrow(222, 152, 262, 152, MUTED) + digital(276, 124, 108, 56, '12:00', 28));
 
   /* Chain 4: how long from 7:15 to 7:50 */
-  var picHowLong = pic(clockG(80, 86, 60, H(7, 15), { minutes: false, num: 19 }) + clockG(320, 86, 60, H(7, 50), { minutes: false, num: 19 }) +
+  var picHowLong = pic(clockG(80, 86, 60, H(7, 15), { minutes: false, num: 22 }) + clockG(320, 86, 60, H(7, 50), { minutes: false, num: 22 }) +
     arrow(162, 86, 238, 86, MUTED) + T(200, 62, '?', '?', { size: 30, weight: 800, fill: RED }) +
-    T(80, 186, '7 giờ 15', '7:15', MID) + T(320, 186, '7 giờ 50', '7:50', MID) + T(200, 142, 'bao lâu?', 'how long?', { size: 20, weight: 800, fill: RED }));
+    T(80, 186, '7 giờ 15', '7:15', MID) + T(320, 186, '7 giờ 50', '7:50', MID) + T(200, 142, 'bao lâu?', 'how long?', { size: 22, weight: 800, fill: RED }));
   var picSweep = pic(clockG(110, 110, 82, H(7, 50), { minutes: false, num: 22, wedge: [15, 50, '#ddd6fe'], ghostMin: 15 }) +
     T(290, 56, 'từ số 3: 15', 'from 3: 15', { size: 22, weight: 800, fill: INK }) + T(290, 116, 'đến số 10: 50', 'to 10: 50', { size: 22, weight: 800, fill: INK }) +
-    T(290, 178, 'đều là 7 giờ', 'both in hour 7', { size: 20, weight: 800, fill: MUTED }));
+    T(290, 178, 'đều là 7 giờ', 'both in hour 7', { size: 22, weight: 800, fill: MUTED }));
   function mx(m) { return Math.round(40 + (m - 15) * 9); }
   var picJump = pic('<line x1="25" y1="140" x2="375" y2="140" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
     [15, 30, 50].map(function (m) { return '<circle cx="' + mx(m) + '" cy="140" r="9" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/>' + T(mx(m), 182, String(m), String(m), { size: 24, weight: 800, fill: INK }); }).join('') +
     hop(mx(15), mx(30), 128, 80, DBLUE, '+15') + hop(mx(30), mx(50), 128, 80, DPURPLE, '+20'));
-  var picAdd = pic(T(200, 70, '15 + 20 = 35', '15 + 20 = 35', BIG) + T(200, 118, 'hoặc', 'or', { size: 20, weight: 700, fill: MUTED }) +
+  var picAdd = pic(T(200, 70, '15 + 20 = 35', '15 + 20 = 35', BIG) + T(200, 118, 'hoặc', 'or', { size: 22, weight: 700, fill: MUTED }) +
     T(200, 182, '50 − 15 = 35', '50 − 15 = 35', { size: 30, weight: 800, fill: DORANGE }) +
     '<path d="M330,60 l12,14 l24,-30" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>');
   var picPassHour = pic('<line x1="25" y1="96" x2="375" y2="96" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
-    [[45, 40, '7 giờ 45', '7:45'], [60, 220, '8 giờ', '8:00'], [70, 340, '8 giờ 10', '8:10']].map(function (p) {
-      return '<circle cx="' + p[1] + '" cy="96" r="9" fill="' + (p[0] === 60 ? GREEN : ORANGE) + '" stroke="' + INK + '" stroke-width="3"/>' + T(p[1] + (p[0] === 45 ? 14 : 0), 128, p[2], p[3], { size: 18, weight: 800, fill: INK });
+    [[45, 50, '7:45', '7:45'], [60, 210, '8:00', '8:00'], [70, 340, '8:10', '8:10']].map(function (p) {
+      return '<circle cx="' + p[1] + '" cy="96" r="9" fill="' + (p[0] === 60 ? GREEN : ORANGE) + '" stroke="' + INK + '" stroke-width="3"/>' + T(p[1], 132, p[2], p[3], { size: 22, weight: 800, fill: INK });
     }).join('') +
-    hop(40, 220, 84, 56, DBLUE, '+15') + hop(220, 340, 84, 56, DPURPLE, '+10') +
+    hop(50, 210, 84, 56, DBLUE, '+15') + hop(210, 340, 84, 56, DPURPLE, '+10') +
     T(200, 184, '15 + 10 = 25 phút', '15 + 10 = 25 minutes', { size: 22, weight: 800, fill: DORANGE }));
 
   /* Chain 5: weekdays repeat every 7 days */
@@ -206,7 +206,7 @@
   })();
   var picSeven = (function () {
     var s = '', i;
-    for (i = 0; i < 8; i++) s += day(10 + i * 48, 40, 44, 60, i, i === 0 || i === 7 ? 'orange' : false, 18);
+    for (i = 0; i < 8; i++) s += day(10 + i * 48, 40, 44, 60, i, i === 0 || i === 7 ? 'orange' : false, 22);
     s += '<path d="M32,112 L32,124 L368,124 L368,112" fill="none" stroke="' + DORANGE + '" stroke-width="4" stroke-linejoin="round"/>';
     return pic(s + T(200, 160, '+ 7 ngày: lại T2', '+ 7 days: Monday again', { size: 24, weight: 800, fill: DORANGE }));
   })();
@@ -219,11 +219,11 @@
   })();
   var picCount3 = pic(day(20, 120, 74, 60, 0, false, 22) + day(114, 120, 74, 60, 1, false, 22) + day(208, 120, 74, 60, 2, false, 22) + day(302, 120, 74, 60, 3, 'green', 22) +
     hop(57, 151, 112, 56, DORANGE, '1') + hop(151, 245, 112, 56, DORANGE, '2') + hop(245, 339, 112, 56, DORANGE, '3'));
-  var picToday = pic(T(60, 40, 'hôm nay', 'today', { size: 20, weight: 800, fill: MUTED }) + day(20, 72, 80, 60, 0, 'orange') +
-    T(170, 40, 'ngày mai', 'tomorrow', { size: 20, weight: 800, fill: MUTED }) + day(130, 72, 80, 60, 1) +
+  var picToday = pic(T(60, 36, 'hôm nay', 'today', { size: 22, weight: 800, fill: MUTED }) + day(20, 72, 80, 60, 0, 'orange') +
+    T(170, 36, 'ngày mai', 'tomorrow', { size: 22, weight: 800, fill: MUTED }) + day(130, 72, 80, 60, 1) +
     '<circle cx="60" cy="172" r="20" fill="#f1f5f9" stroke="' + MUTED + '" stroke-width="3"/>' + T(60, 181, '0', '0', { size: 24, weight: 800, fill: MUTED }) +
     '<circle cx="170" cy="172" r="20" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="3"/>' + T(170, 181, '1', '1', { size: 24, weight: 800, fill: DORANGE }) +
-    arrow(226, 102, 262, 102, MUTED) + T(328, 40, '10 ngày nữa', 'in 10 days', { size: 20, weight: 800, fill: GREEN }) + day(278, 72, 100, 60, 3, 'green', 24) +
+    arrow(226, 102, 262, 102, MUTED) + T(328, 36, '10 ngày nữa', 'in 10 days', { size: 22, weight: 800, fill: GREEN }) + day(278, 72, 100, 60, 3, 'green', 24) +
     T(328, 181, '10', '10', { size: 24, weight: 800, fill: GREEN }));
 
   /* Key point picture: which hand shows what */
@@ -231,37 +231,36 @@
     line({ x: 218, y: 62 }, { x: 258, y: 62 }, ORANGE, 9) + T(268, 70, 'ngắn: giờ', 'short: hours', { size: 24, weight: 800, fill: DORANGE, anchor: 'start' }) +
     line({ x: 218, y: 140 }, { x: 258, y: 140 }, BLUE, 5) + T(268, 148, 'dài: phút', 'long: minutes', { size: 24, weight: 800, fill: DBLUE, anchor: 'start' }));
 
-  /* Summary map: the whole lesson in five pictures around one idea */
+  /* Summary map: the whole lesson in five stacked picture cards */
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke) {
-      return '<rect x="' + x + '" y="' + y + '" width="250" height="285" rx="20" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 125, y + 198, title[0], title[1], { size: 19, weight: 800, fill: INK }) + T(x + 125, y + 250, sum[0], sum[1], { size: 21, weight: 800, fill: stroke });
+      return '<rect x="' + x + '" y="' + y + '" width="360" height="248" rx="20" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 180, y + 178, title[0], title[1], { size: 22, weight: 800, fill: INK }) + T(x + 180, y + 228, sum[0], sum[1], { size: 22, weight: 800, fill: stroke });
     }
-    var s = '<svg viewBox="0 0 800 640" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="640" fill="#f8fafc"/>';
-    s += '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M315,150 L270,150"/><path d="M485,150 L530,150"/><path d="M400,235 L400,335"/><path d="M345,215 L250,335"/><path d="M455,215 L550,335"/></g>';
-    s += cell(20, 20, clockG(145, 108, 68, H(8, 45), { minutes: false, num: 20, wedge: [0, 5, '#fdba74'] }),
+    var s = '<svg viewBox="0 0 400 1420" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1420" fill="#f8fafc"/>';
+    s += '<rect x="50" y="16" width="300" height="64" rx="32" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
+      T(200, 42, 'GIỜ &amp; LỊCH', 'TIME &amp; DATES', { size: 24, weight: 800, fill: '#4c1d95' });
+    s += cell(20, 96, clockG(200, 180, 68, H(8, 45), { minutes: false, num: 22, wedge: [0, 5, '#fdba74'] }),
       ['Ngắn: giờ · Dài: phút', 'Short: hour · Long: min'], ['1 số = 5 phút', '1 number = 5 min'], DBLUE);
-    s += cell(530, 20, clockG(655, 108, 68, H(6, 30), { minutes: false, num: 20 }),
+    s += cell(20, 360, clockG(200, 444, 68, H(6, 30), { minutes: false, num: 22 }),
       ['Kim giờ trượt dần', 'Hour hand slides'], ['6:30: giữa 6 và 7', '6:30: between 6 and 7'], DORANGE);
-    s += cell(20, 335, clockG(85, 430, 50, H(14, 0), { minutes: false, num: 18 }) + sun(200, 380, 13) + arrow(142, 445, 162, 445, MUTED) + digital(166, 420, 94, 50, '14:00', 26),
+    s += cell(20, 624, clockG(106, 708, 56, H(14, 0), { minutes: false, num: 22 }) + sun(274, 662, 13) + arrow(182, 718, 214, 718, MUTED) + digital(226, 690, 120, 54, '14:00', 28),
       ['Chiều, tối: + 12', 'Afternoon, evening: + 12'], ['2 + 12 = 14', '2 + 12 = 14'], DPURPLE);
-    s += cell(275, 335, '<line x1="288" y1="470" x2="512" y2="470" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
-      [[15, 300], [30, 385], [50, 498]].map(function (p) { return '<circle cx="' + p[1] + '" cy="470" r="8" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/>' + T(p[1], 502, String(p[0]), String(p[0]), { size: 19, weight: 800, fill: INK }); }).join('') +
-      hop(300, 385, 460, 70, DBLUE, '+15') + hop(385, 498, 460, 70, DPURPLE, '+20'),
+    s += cell(20, 888, '<line x1="50" y1="998" x2="350" y2="998" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+      [[15, 70], [30, 180], [50, 330]].map(function (p) { return '<circle cx="' + p[1] + '" cy="998" r="8" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="3"/>' + T(p[1], 1034, String(p[0]), String(p[0]), { size: 22, weight: 800, fill: INK }); }).join('') +
+      hop(70, 180, 988, 66, DBLUE, '+15') + hop(180, 330, 988, 66, DPURPLE, '+20'),
       ['Bao lâu? Nhảy mốc', 'How long? Jump'], ['15 + 20 = 35 phút', '15 + 20 = 35 min'], GREEN);
-    s += cell(530, 335, (function () {
+    s += cell(20, 1152, (function () {
       var r = '', i, p;
-      for (i = 0; i < 7; i++) { p = P(655, 440, 62, 90 - i * 360 / 7); r += '<circle cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="15" fill="' + (i === 0 ? ORANGE : '#fed7aa') + '" stroke="' + DORANGE + '" stroke-width="2.5"/>'; }
-      return r + T(655, 450, '7', '7', { size: 30, weight: 800, fill: DORANGE });
+      for (i = 0; i < 7; i++) { p = P(200, 1236, 56, 90 - i * 360 / 7); r += '<circle cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="14" fill="' + (i === 0 ? ORANGE : '#fed7aa') + '" stroke="' + DORANGE + '" stroke-width="2.5"/>'; }
+      return r + T(200, 1246, '7', '7', { size: 30, weight: 800, fill: DORANGE });
     })(), ['1 tuần = 7 ngày', '1 week = 7 days'], ['10 : 7 = 1 (dư 3)', '10 ÷ 7 = 1 r 3'], DORANGE);
-    s += '<circle cx="400" cy="150" r="85" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      T(400, 126, 'GIỜ', 'TIME', { size: 28, weight: 800, fill: '#4c1d95' }) + T(400, 196, 'LỊCH', 'DATES', { size: 26, weight: 800, fill: '#4c1d95' });
     return s + '</svg>';
   })();
 
   /* Small clocks used in questions and cards */
   function clockFig(t) {
-    return '<svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="360" fill="#f8fafc"/>' + clockG(180, 180, 138, t) + '</svg>';
+    return '<svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="360" fill="#f8fafc"/>' + clockG(180, 180, 126, t, { num: 22, minSize: 22 }) + '</svg>';
   }
 
   function q(vi, en) { return { vi: vi, en: en }; }
@@ -269,7 +268,7 @@
 
   KL.registerLesson({
     id: 'm3-clock',
-    version: 3,
+    version: 5,
     minutes: 25,
     summary: q('Lúc 6 giờ 30, kim ngắn chỉ ở đâu? Đọc đồng hồ đến từng phút, tính thời gian và đọc lịch.', 'At 6:30, where is the short hand? Read a clock to the minute, work out how long things take, and read a calendar.'),
 
@@ -489,6 +488,7 @@
             explain: q('6:30, 11:30, 14:00, 16:30, 21:00. Đổi sang kiểu 24 giờ thì so sánh dễ hơn.', '6:30, 11:30, 14:00, 16:30, 21:00. The 24-hour style makes comparing easy.') },
 
           { id: 'p-cal', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối phép chia cho 7 với tính thứ trong tuần trên lịch\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Chia có dư</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Remainder division</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">10 : 7 = 1 (dư 3)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">10 : 7 = 1 (remainder 3)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">1 tuần lặp lại đúng thứ cũ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">1 week returns to same day</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Tờ lịch (7 ngày/tuần)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Calendar (7 days/week)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Thứ Hai + 3 ngày</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">Monday + 3 days</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Đếm thêm 3 ngày từ Thứ Hai</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Count 3 days after Monday</text></g></svg>", alt: {"vi":"Mỗi tuần có 7 ngày nên lấy 10 chia 7 dư 3 rồi đếm thêm 3 ngày từ Thứ Hai.","en":"Each week has 7 days, so divide 10 by 7 (remainder 3) and count 3 days on from Monday."} },
             prompt: q('Hôm nay là Thứ Hai. 10 ngày nữa là thứ mấy?', 'Today is Monday. What day will it be in 10 days?'),
             options: [
               { text: q('Thứ Năm, vì 10 là 1 tuần dư 3 ngày', 'Thursday, because 10 is 1 week and 3 days'), correct: true, feedback: q('Đúng! 10 : 7 = 1 dư 3. Thứ Hai đi thêm 3 ngày là Thứ Năm.', 'Yes! 10 ÷ 7 = 1 remainder 3. Three days after Monday is Thursday.') },

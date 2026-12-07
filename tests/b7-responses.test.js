@@ -406,7 +406,7 @@ test('plant(): a shoot bending left puts the tip left of the base, a root bendin
 
 /* ================= 5. lesson figures ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, en without Vietnamese letters', () => {
-  assert.equal(figures.length, 27, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 28, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
@@ -638,7 +638,7 @@ test('habit picture: an alarm clock at 6:00 (hour hand 180 degrees, minute hand 
   assert.ok(textsEn(habitPic).some((t) => t.includes('6:00')) || allText(habitPic).includes('6:00'), '6:00 written');
   assert.equal(count(habitPic, /<rect x="[\d.]+" y="76" width="26" height="30" rx="5"/g), 7, '7 day boxes');
   assert.equal(count(habitPic, /l5,6 l10,-12/g), 7, '7 ticks');
-  same([...habitPic.matchAll(/<text[^>]*font-size="16"[^>]*>(\d)<\/text>/g)].map((r) => +r[1]), [1, 2, 3, 4, 5, 6, 7]);
+  same([...habitPic.matchAll(/<text[^>]*font-size="18"[^>]*>(\d)<\/text>/g)].map((r) => +r[1]), [1, 2, 3, 4, 5, 6, 7]);
   assert.equal(count(habitPic, /<circle cx="[\d.]+" cy="[\d.]+" r="46" fill="#fff" stroke="#ef4444"/g), 1, 'one clock face');
   assert.equal(count(habitPic, /M[\d.]+,[\d.]+ L[\d.]+,[\d.]+" stroke="#64748b" stroke-width="2\.5"/g), 12, '12 hour marks');
   assert.match(chains[3].items[3].alt.en, /7 day boxes/);
