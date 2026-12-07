@@ -26,6 +26,7 @@ const lesson = examId ? null : KL.lessons[id];
 if (examId && !exam) { console.error('unknown exam ' + examId); process.exit(2); }
 if (!examId && !lesson) { console.error('unknown lesson ' + id); process.exit(2); }
 if (exam) KL.mockExams.items(exam).forEach((it, i) => add('question ' + (i + 1) + ' ' + it.key, it.question && it.question.figure));
+if (exam) (exam.written || []).forEach((w) => add('written ' + w.id, w.figure));
 const s = lesson ? lesson.steps : null;
 if (s) {
 add('hook.figure', s.hook.figure);

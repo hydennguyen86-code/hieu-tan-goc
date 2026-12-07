@@ -126,6 +126,13 @@
     'exam:toan7-t5': T({ 'box-cube': 'm7-box-volume m7-cube-volume m7-tank m7-cube-double m7-box-edges',
       'prism-volume': 'm7-prism-volume m7-quad-prism m7-tent', 'prism-faces': 'm7-prism-faces m7-prism-side', 'prism-lateral': 'm7-box-lateral m7-cube-lateral m7-prism-lateral', 'prop-cross': 'm7-rv-prop', 'pq-direct': 'm7-rv-direct', 'pq-inverse': 'm7-rv-inverse',
       'prop-share': 'm7-rv-share', 'poly-value': 'm7-rv-value', 'poly-collect': 'm7-rv-collect', 'prob-value': 'm7-rv-prob', 'tri-angle': 'm7-rv-angle', 'tm-centroid': 'm7-rv-centroid' }),
+    /* Ôn cuối năm (exams/toan3-hk2.js, exams/toan7-hk2.js): mỗi câu một kỹ năng, theo dòng "xem lại" của đề. */
+    'exam:toan3-hk2': T({ 'ro-read': 'q01', 'n4-round': 'q02', 'pa-peri': 'q03', 'pa-area': 'q04 q05', 'o4-addsub': 'q06', 'o4-muldiv': 'q07',
+      'n5-read': 'q08', 'n5-compare': 'q09', 'o5-sub': 'q10', 'o5-story': 'q11', 'ck-read': 'q12', 'ck-cal': 'q13', 'mo-change': 'q14',
+      'm5-div': 'q15', 'm5-mul': 'q16', 'm5-story': 'q17', 'dt-read': 'q18', 'dt-calc': 'q19', 'ch-kind': 'q20' }),
+    'exam:toan7-hk2': T({ 'prop-cross': 'q01', 'pq-direct': 'q02', 'prop-share': 'q03', 'pq-inverse': 'q04 q05', 'poly-value': 'q06', 'poly-collect': 'q07',
+      'poly-root': 'q08', 'pop-addsub': 'q09', 'pdiv-mono': 'q10', 'pop-mul': 'q11', 'prob-kind': 'q12', 'prob-value': 'q13 q14', 'tri-angle': 'q15',
+      'tri-ineq': 'q16', 'tm-centroid': 'q17', 'tri-perp': 'q18', 'alt-circum': 'q19', 'tm-bisector': 'q20', 'box-cube': 'q21 q24', 'prism-lateral': 'q22 q23' }),
     'luyen-d1-rational': T({ 'r-frac': 'd1-add d1-mix d1-solve d1-frac', 'r-sign': 'd1-neg-mult', 'real-sets': 'd1-abs', 'pow-sign': 'd1-sq' }),
     'luyen-d2-sqrt': T({ 'real-sqrt': 'd2-perfect d2-between30 d2-between70 d2-garden d2-comma d2-pm d2-closest', 'real-round': 'd2-round10 d2-round20' }),
     'luyen-d3-unit': T({ 'pq-direct': 'd3-meaning d3-unit-price d3-scale-up d3-noodles d3-shops d3-fruit d3-milk d3-detergent d3-half-kg' }),

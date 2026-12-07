@@ -5,6 +5,8 @@
  *   - câu sai vào "Lỗi hay sai" (KL.guard.logMistake), luyện lại được như câu của bài học;
  *   - +1 Huy chương Vàng mỗi câu đúng, +5 khi nộp đề lần đầu (js/quick-gold.js);
  *   - đề tháng chưa tới thì khóa (bố mẹ mở sớm được ở trang Bố mẹ).
+ * Đề "Ôn cuối năm" (final: true, ví dụ exams/toan3-hk2.js): ôn cả học kỳ 2, hiện thành một hàng riêng sau Tháng 5 (finals),
+ *   mở cùng ngày với đề tháng của nó; forCourse vẫn chỉ trả 5 tháng.
  * Dữ liệu đề: exams/<id>.js gọi KL.mockExams.register({...}) (xem cuối SPEC.md §22). Phần logic thuần ở trên chạy được trong Node (tests/mock-exams.test.js).
  * Lưu trong hồ sơ: profile.mock = { early: bool, exams: { <id>: { current: Attempt|null, attempts: [Attempt] } } }.
  */
@@ -25,7 +27,7 @@
   /* Đề đã soạn (exams/<tên>.js). app.js và tests/helpers.js nạp đúng danh sách này. */
   var FILES = ['toan3-t1', 'tnxh3-t1', 'toan7-t1', 'khtn7-t1', 'toan3-t2', 'tnxh3-t2', 'toan7-t2', 'khtn7-t2',
     'toan3-t3', 'tnxh3-t3', 'toan7-t3', 'khtn7-t3', 'toan3-t4', 'tnxh3-t4', 'toan7-t4', 'khtn7-t4',
-    'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5'];
+    'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5', 'toan3-hk2', 'toan7-hk2'];
 
   /* Lịch chia chương theo tháng: theo thứ tự SGK Kết nối tri thức, gần đều số bài mỗi tháng (tháng 1 nhẹ hơn vì học kỳ 2
    * thường bắt đầu giữa tháng 1). Trường dạy nhanh hoặc chậm hơn thì sửa ở đây và ở docs/THI-THU-HK2.md. */
@@ -99,9 +101,14 @@
   function get(id) { return exams[id] || null; }
   function forCourse(courseId) {
     return MONTHS.map(function (m) {
-      var id = Object.keys(exams).filter(function (k) { return exams[k].course === courseId && exams[k].month === m; })[0];
+      var id = Object.keys(exams).filter(function (k) { return exams[k].course === courseId && exams[k].month === m && !exams[k].final; })[0];
       return { month: m, exam: id ? exams[id] : null, scope: (PLAN[courseId] || [])[m - 1] || null };
     });
+  }
+  /** "Ôn cuối năm" (final: true): end-of-semester review tests of a course, shown after the five months. They open with their month. */
+  function finals(courseId) {
+    return Object.keys(exams).filter(function (k) { return exams[k].course === courseId && exams[k].final; })
+      .map(function (k) { return { month: exams[k].month, exam: exams[k], scope: exams[k].scope || null, final: true }; });
   }
 
   /* ----- khóa theo tháng ----- */
@@ -263,6 +270,7 @@
     else if (course && course.grade !== exam.grade) err('grade', 'course ' + course.id + ' is grade ' + course.grade);
     if (MONTHS.indexOf(exam.month) < 0) err('month', 'must be one of ' + MONTHS.join(', '));
     if (exam.year !== undefined && typeof exam.year !== 'number') err('year', 'must be a number');
+    if (exam.final !== undefined && exam.final !== true) err('final', 'must be true or left out');
     if (typeof exam.minutes !== 'number' || !(exam.minutes >= 15 && exam.minutes <= 90)) err('minutes', 'must be a number of minutes between 15 and 90');
     bi(exam.title, 'title');
     if (exam.scope !== undefined) bi(exam.scope, 'scope');
@@ -326,6 +334,7 @@
         if (!w || typeof w.points !== 'number' || !(w.points > 0)) err(p + '.points', 'must be a positive number');
         bi(w && w.prompt, p + '.prompt');
         bi(w && w.solution, p + '.solution');
+        if (w && w.figure !== undefined) figure(w.figure, p + '.figure');
       });
       var pts = points(exam);
       if (written.length && !(pts.mcq >= 5 && pts.mcq < 10)) err('written', 'written points must leave 5–9.5 points for the multiple-choice part (has ' + pts.mcq + ')');
@@ -336,7 +345,7 @@
 
   KL.mockExams = {
     YEAR: YEAR, MONTHS: MONTHS, PLAN: PLAN, FILES: FILES, LIMITS: LIMITS, BONUS: BONUS,
-    register: register, get: get, all: function () { return Object.keys(exams).map(function (k) { return exams[k]; }); }, forCourse: forCourse,
+    register: register, get: get, all: function () { return Object.keys(exams).map(function (k) { return exams[k]; }); }, forCourse: forCourse, finals: finals,
     items: items, unlockDate: unlockDate, isOpen: isOpen, clock: clock, mmss: mmss, points: points, grade: grade, num: num,
     record: record, start: start, order: order, pick: pick, submit: submit, mark: mark, status: status, best: best,
     findQuestion: findQuestion, validate: validate, nodeId: nodeId, goldKey: goldKey
@@ -360,8 +369,9 @@
 
   /* ---------- danh sách đề theo tháng (trang môn học) ---------- */
   function examRow(p, course, row) {
-    var exam = row.exam, attrs = { 'data-mock-month': String(row.month) };
-    var head = h('div.mock-row-head', null, [text('Tháng ' + row.month, monthName(row.month).en, 'strong', 'mock-month'), row.scope ? bi(row.scope, 'span', 'mock-scope') : null]);
+    var exam = row.exam, attrs = row.final ? { 'data-mock-final': '1' } : { 'data-mock-month': String(row.month) };
+    var label = row.final ? B('Ôn cuối năm · Cuối học kỳ 2', 'End-of-year review') : B('Tháng ' + row.month, monthName(row.month).en);
+    var head = h('div.mock-row-head', null, [bi(label, 'strong', 'mock-month'), row.scope ? bi(row.scope, 'span', 'mock-scope') : null]);
     if (!exam) return h('li.mock-row.mock-row-planned', attrs, [head, text('Đề đang được soạn.', 'Test being written.', 'span', 'muted small')]);
     attrs['data-mock-exam'] = exam.id;
     var st = M.status(p, exam), top = M.best(p, exam);
@@ -380,7 +390,7 @@
     ])]);
   }
   function mockList(p, course) {
-    var rows = M.forCourse(course.id);
+    var rows = M.forCourse(course.id).concat(M.finals(course.id));
     if (!rows.some(function (r) { return r.exam || r.scope; })) return null;
     return h('section.card.mock-list', { 'data-view': 'mock-list', 'data-course': course.id }, [
       h('div.card-head', null, [ui.icon('clock', 24), text('Thi thử học kỳ 2', 'Semester 2 practice tests', 'h2')]),
@@ -403,11 +413,12 @@
     var p = KL.store.active();
     if (!p) return;
     Array.prototype.slice.call(main.querySelectorAll('.course-card[data-course]')).forEach(function (card) {
-      var rows = M.forCourse(card.getAttribute('data-course')).filter(function (r) { return r.exam && M.status(p, r.exam) !== 'locked'; });
+      var id = card.getAttribute('data-course');
+      var rows = M.forCourse(id).concat(M.finals(id)).filter(function (r) { return r.exam && M.status(p, r.exam) !== 'locked'; });
       var next = rows.filter(function (r) { return M.status(p, r.exam) !== 'done'; }).pop();
       var actions = card.querySelector('.course-home-actions');
       if (next && actions) actions.appendChild(h('a.btn.btn-primary', { href: '#/mock/' + next.exam.id, 'data-view': 'mock-entry', 'data-mock-exam': next.exam.id },
-        [ui.icon('clock', 17), bi(B('Thi thử tháng ' + next.month, monthName(next.month).en + ' test'), 'span')]));
+        [ui.icon('clock', 17), bi(next.final ? B('Ôn cuối năm', 'End-of-year review') : B('Thi thử tháng ' + next.month, monthName(next.month).en + ' test'), 'span')]));
     });
   };
   /* Bố mẹ: mở sớm đề các tháng chưa tới. */
@@ -522,7 +533,8 @@
         var marks = h('div.mock-marks', { hidden: true, 'data-written-marks': w.id });
         writtenBoxes.push({ w: w, sol: sol, marks: marks });
         writtenHost.appendChild(h('section.card.semester-question', { 'data-written': w.id }, [
-          h('div.mock-points', null, bi(B(num(w.points).vi + ' điểm', num(w.points).en + (w.points === 1 ? ' point' : ' points')), 'span', 'chip')), bi(w.prompt, 'p'), sol, marks]));
+          h('div.mock-points', null, bi(B(num(w.points).vi + ' điểm', num(w.points).en + (w.points === 1 ? ' point' : ' points')), 'span', 'chip')), bi(w.prompt, 'p'),
+          w.figure ? ui.figure(w.figure, { lessonId: null, grade: exam.grade }) : null, sol, marks]));
       });
     }
 

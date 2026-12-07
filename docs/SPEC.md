@@ -371,9 +371,10 @@ Lịch chia chương, cách bé làm đề và chỗ chưa chắc: `docs/THI-THU
 ```js
 KL.mockExams.register({
   id: 'toan3-t1', course: 'toan3', grade: 3, month: 1 /*1–5*/, year?: 2027, minutes: 30 /*lớp 3 ~30, lớp 7 ~45*/,
+  final?: true,   // đề "Ôn cuối năm": hàng riêng sau Tháng 5 (KL.mockExams.finals), mở cùng ngày với tháng `month`
   title: Bi, scope: Bi, intro?: [Bi],
   groups: [ { title: Bi, recap?: [Bi], items: [ Question(mcq) & { review?: '<id bài>' } | { lesson: '<id bài>', ref: '<id câu mcq của bước 5/6>' } ] } ],
-  written?: [ { id, points, prompt: Bi, solution: Bi } ]   // lớp 6–9: 2–3 bài; tổng điểm để lại 5–9,5 điểm cho trắc nghiệm
+  written?: [ { id, points, prompt: Bi, solution: Bi, figure?: Figure, review?: '<id bài>' } ]   // lớp 6–9: 2–3 bài; tổng điểm để lại 5–9,5 điểm cho trắc nghiệm
 });
 ```
 - `KL.mockExams.validate(exam)` (test chạy cho mọi đề): song ngữ, `en` không dấu tiếng Việt, id duy nhất, đúng 1 đáp án đúng, mọi phương án có `feedback`, không hai phương án trùng chữ; lớp 3–5: 15–20 câu, 3–4 phương án, không tự luận, ít nhất 1/3 số câu có hình; lớp 6–9: 20–25 câu, 3–5 phương án, 2–3 bài tự luận; câu mượn phải là mcq có thật; SVG có viewBox, không script.
