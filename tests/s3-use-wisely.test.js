@@ -117,14 +117,14 @@ for (const [qid, answer] of [
   });
 }
 
-test('every question has 3 options, one right; the right one starts with "Đúng rồi."; wrong ones have their own feedback', () => {
+test('every question has 3 options, one right; the right one gives the reason; wrong ones have their own feedback', () => {
   assert.equal(questions.length, 11);
   for (const qn of questions) {
     assert.equal(qn.options.length, 3, qn.id);
     const fbs = qn.options.map((o) => o.feedback.vi);
     assert.equal(new Set(fbs).size, 3, qn.id + ' feedback repeats');
     for (const o of qn.options) {
-      if (o.correct) assert.match(o.feedback.vi, /^Đúng rồi\./, qn.id);
+      if (o.correct) assert.doesNotMatch(o.feedback.vi, /^Đúng rồi/, qn.id); // app shows its own "Đúng rồi!" heading
       else assert.doesNotMatch(o.feedback.vi, /^Đúng rồi/, qn.id);
     }
   }

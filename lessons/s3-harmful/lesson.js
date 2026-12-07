@@ -178,7 +178,7 @@
     id: 's3-harmful', version: 1, minutes: 20,
     summary: q('Con xếp thói quen tốt và có hại, rồi học cách nói “không” để bảo vệ thần kinh.', 'Sort good and harmful habits, then learn to say no to protect your nervous system.'),
     terms: [
-      Object.assign(q('chất có hại', 'harmful substance'), { note: q('Thứ làm tổn thương cơ thể và cơ quan thần kinh.', 'Something that can hurt the body and nervous system.') }),
+      Object.assign(q('chất có hại', 'harmful substance'), { note: q('Thứ làm hại cơ thể và cơ quan thần kinh.', 'Something that can hurt the body and nervous system.') }),
       Object.assign(q('khói thuốc lá', 'cigarette smoke'), { note: q('Làn khói từ điếu thuốc, có hại cho cả người hít phải.', 'Smoke from cigarettes that harms anyone who breathes it.') }),
       Object.assign(q('nước tăng lực', 'energy drink'), { note: q('Đồ uống chứa chất kích thích, không phù hợp với trẻ em.', 'A drink that keeps nerves alert and is not for children.') }),
       Object.assign(q('từ chối', 'say no'), { note: q('Nói “không” rõ ràng trước điều không an toàn.', 'Clearly saying no to something unsafe.') })
@@ -198,7 +198,7 @@
           { text: q('Nín thở vài giây là hết hại', 'Holding your breath briefly stops harm') }
         ],
         answer: 0,
-        reveal: q('Có hại. Khói thuốc bay trong không khí, con hít vào khi thở. Nín thở không đủ: con hãy ra chỗ thoáng khí.', 'Yes. Smoke in the air gets in when you breathe. Holding your breath is not enough: move to fresh air.')
+        reveal: q('Có hại. Khói thuốc bay trong không khí, con sẽ hít vào khi thở. Nín thở không đủ đâu, con hãy ra chỗ thoáng khí.', 'Yes. Smoke in the air gets in when you breathe. Holding your breath is not enough: move to fresh air.')
       },
       explore: {
         widget: 's3-harmful/shield',
@@ -215,7 +215,7 @@
         { type: 'callout', kind: 'myth', text: q('“Trẻ em uống thử một ngụm bia hay nước tăng lực không sao.” Sai. Cơ thể trẻ đang lớn rất nhạy cảm, cần tránh hẳn.', '“A sip of beer or energy drink is harmless for kids.” Wrong. Growing bodies are sensitive and should avoid these drinks completely.') },
         { type: 'check', question: question('c-drink', 'explain',
           q('Đồ uống nào phù hợp nhất cho học sinh lớp 3 sau giờ ra chơi?', 'Which drink is best for a third grader after break time?'), [
-            right(q('Nước lọc mát sạch', 'Clean plain water'), q('Đúng rồi. Nước lọc tốt cho cơ thể và não của con.', 'Yes. Plain water is good for your body and brain.')),
+            right(q('Nước lọc mát sạch', 'Clean plain water'), q('Nước lọc tốt cho cơ thể và não của con.', 'Yes. Plain water is good for your body and brain.')),
             wrong(q('Cà phê đặc', 'Strong coffee'), q('Cà phê không hợp với trẻ em và dễ làm con khó ngủ. Nước lọc mới tốt cho cơ thể.', 'Coffee does not suit children and can disturb sleep. Plain water is much healthier.')),
             wrong(q('Lon nước tăng lực', 'A can of energy drink'), q('Nước tăng lực không dành cho trẻ em. Con nên uống nước lọc hoặc sữa để giải khát.', 'Energy drinks are not for children. Drink plain water or milk instead.'))
           ], q('Nước lọc, sữa và nước ép trái cây tươi hợp với trẻ em hơn cà phê hay nước tăng lực.', 'Plain water, milk and fresh fruit juice suit children better than coffee or energy drinks.'), drinkCheck) },
@@ -223,7 +223,7 @@
         { type: 'chain', title: q('Khi có người mời, con làm gì?', 'If someone offers, what do you do?'), items: [sayNo, walkAway, talkHappy] },
         { type: 'check', question: question('c-stranger', 'explain',
           q('Khi có người lạ mời con một viên kẹo lạ không rõ nguồn gốc, con làm gì?', 'When a stranger offers you an unknown sweet, what should you do?'), [
-            right(q('Từ chối, đi xa và báo bố mẹ', 'Say no, walk away, tell parents'), q('Đúng rồi. Nói “không”, rời đi và báo người lớn tin cậy là an toàn nhất.', 'Yes. Saying no, leaving and telling a trusted adult is safest.')),
+            right(q('Từ chối, đi xa và báo bố mẹ', 'Say no, walk away, tell parents'), q('Nói “không”, rời đi và báo người lớn tin cậy là an toàn nhất.', 'Yes. Saying no, leaving and telling a trusted adult is safest.')),
             wrong(q('Nhận ăn thử cho lịch sự', 'Take and eat it politely'), q('An toàn quan trọng hơn hết. Con có quyền nói “không” với đồ ăn hay chất lạ từ người lạ.', 'Safety comes first. You always have the right to say no to unknown things from strangers.')),
             wrong(q('Cầm về cất trong cặp sách', 'Put it in your schoolbag'), q('Không nên nhận đồ lạ không rõ nguồn gốc. Con hãy từ chối và báo cho người lớn tin cậy.', 'Never accept unknown things. Say no and tell a trusted adult right away.'))
           ], q('Nói “không”, rời khỏi chỗ đó và báo cho bố mẹ hoặc thầy cô giúp con tránh xa chất có hại.', 'Saying no, walking away and telling parents or teachers keeps you safe from harm.'), stranger) }
@@ -236,55 +236,55 @@
           cardText(lateNight, q('Không thức khuya và chơi điện tử lâu.', 'Avoid late nights and long gaming.')),
           cardText(talkHappy, q('Biết nói “không” và kể với bố mẹ.', 'Say no and talk with your parents.'))
         ],
-        links: [{ lesson: 's3-nervous', note: q('Bài trước: não và dây thần kinh điều khiển cơ thể. Bài này: tránh điều có hại để giữ chúng khoẻ.', 'Last lesson: the brain and nerves control the body. This lesson: avoid harmful things to keep them healthy.') }]
+        links: [{ lesson: 's3-nervous', note: q('Bài trước con học não và dây thần kinh điều khiển cơ thể. Bài này con học tránh điều có hại để giữ chúng khoẻ.', 'Last lesson: the brain and nerves control the body. This lesson: avoid harmful things to keep them healthy.') }]
       },
       practice: { questions: [
         question('p-group', 'explain', q('Nhóm chất nào dưới đây có hại cho cơ quan thần kinh, cần tránh xa?', 'Which group below harms the nervous system and should be avoided?'), [
-          right(q('Rượu, bia, khói thuốc lá, ma tuý', 'Alcohol, cigarette smoke and drugs'), q('Đúng rồi. Những chất này đều gây hại cho thần kinh.', 'Yes. All of these harm the nerves.')),
+          right(q('Rượu, bia, khói thuốc lá, ma tuý', 'Alcohol, cigarette smoke and drugs'), q('Những chất này đều có hại cho thần kinh.', 'Yes. All of these harm the nerves.')),
           wrong(q('Nước lọc, sữa tươi và rau xanh', 'Water, fresh milk and greens'), q('Nước lọc, sữa và rau xanh rất tốt cho cơ thể. Rượu, bia, khói thuốc và ma tuý mới có hại.', 'Water, milk and greens are healthy. Alcohol, tobacco smoke and drugs are harmful.')),
           wrong(q('Trái cây tươi và cơm nóng', 'Fresh fruit and warm rice'), q('Cơm và trái cây nuôi cơ thể khoẻ mạnh, không gây hại cho cơ quan thần kinh.', 'Rice and fruit nourish your body and do not harm your nervous system.'))
         ], q('Rượu, bia, khói thuốc lá và ma tuý đều gây hại cho cơ quan thần kinh và sức khoẻ.', 'Alcohol, tobacco smoke and drugs all harm the nervous system and your health.')),
         question('p-tuan-smoke', 'find-error', q('Tuấn nói: chỉ cần không hút thuốc thì ngồi cạnh người hút thuốc cũng chẳng sao. Đúng không?', 'Tuan says sitting next to a smoker is fine as long as you do not smoke. Right?'), [
-          right(q('Sai, hít khói thuốc vẫn có hại', 'Wrong, breathing smoke still harms'), q('Đúng rồi. Khói thuốc vào người qua hơi thở, nên vẫn có hại.', 'Yes. Smoke gets in when you breathe, so it still harms.')),
-          wrong(q('Đúng, chỉ người hút mới bị hại', 'Right, only the smoker is harmed'), q('Khói thuốc bay trong không khí đi thẳng vào cơ thể người ngồi cạnh nên vẫn rất có hại.', 'Smoke in the air enters the bodies of people nearby and still causes harm.')),
+          right(q('Sai, hít khói thuốc vẫn có hại', 'Wrong, breathing smoke still harms'), q('Khói thuốc vào người qua hơi thở, nên vẫn có hại.', 'Yes. Smoke gets in when you breathe, so it still harms.')),
+          wrong(q('Đúng, chỉ người hút mới bị hại', 'Right, only the smoker is harmed'), q('Khói thuốc bay trong không khí vào cơ thể người ngồi cạnh nên vẫn có hại.', 'Smoke in the air enters the bodies of people nearby and still causes harm.')),
           wrong(q('Đúng, ngồi ngoài trời khói không bay tới', 'Right, outdoor smoke cannot reach you'), q('Gió vẫn có thể thổi khói thuốc vào mặt con. Con nên chủ động đứng ra xa chỗ có khói.', 'Wind can blow smoke right at you. Always move well away from smoky spots.'))
         ], q('Hít phải khói thuốc lá cũng hại sức khoẻ, nên con cần tránh xa nơi có khói thuốc.', 'Breathing other people\'s smoke is harmful, so always move away from smoky places.'), bench),
         question('p-worry', 'what-if', q('Nếu con lo sợ kéo dài mà không kể với ai, điều gì có thể xảy ra?', 'If you feel worried for a long time and tell no one, what might happen?'), [
-          right(q('Thần kinh mệt, khó ngủ ngon', 'Your nerves tire and sleep suffers'), q('Đúng rồi. Lo sợ kéo dài làm thần kinh căng thẳng và khó ngủ.', 'Yes. Lasting worry strains your nerves and spoils sleep.')),
+          right(q('Thần kinh mệt, khó ngủ ngon', 'Your nerves tire and sleep suffers'), q('Lo sợ kéo dài làm thần kinh căng thẳng và khó ngủ.', 'Yes. Lasting worry strains your nerves and spoils sleep.')),
           wrong(q('Nỗi lo tự biến mất ngay lập tức', 'The worry disappears right away'), q('Giữ nỗi lo quá lâu làm đầu óc căng thẳng. Kể với bố mẹ hoặc thầy cô sẽ giúp con nhẹ lòng hơn.', 'Keeping worries inside stresses your mind. Talking to parents or teachers helps you feel better.')),
           wrong(q('Lo sợ lâu giúp nhớ bài nhanh', 'Long worry helps you remember faster'), q('Lo sợ kéo dài làm con khó tập trung. Tinh thần vui vẻ, thoải mái mới giúp học tốt.', 'Lasting worry makes it hard to focus. A calm, happy mind helps you learn best.'))
         ], q('Lo sợ kéo dài có hại cho cơ quan thần kinh. Con hãy chia sẻ với người thân khi có chuyện buồn.', 'Lasting worry harms the nervous system. Share your feelings with your family when you are upset.'), worry),
         question('p-activity', 'connect', q('Hoạt động nào dưới đây có hại cho cơ quan thần kinh?', 'Which activity below is harmful to the nervous system?'), [
-          right(q('Chơi điện tử nhiều giờ liền không nghỉ', 'Gaming for hours without a break'), q('Đúng rồi. Não cần được nghỉ, chơi liền nhiều giờ làm não mệt.', 'Yes. The brain needs rest, and hours of gaming tire it.')),
+          right(q('Chơi điện tử nhiều giờ liền không nghỉ', 'Gaming for hours without a break'), q('Não cần được nghỉ, chơi liền nhiều giờ làm não mệt.', 'Yes. The brain needs rest, and hours of gaming tire it.')),
           wrong(q('Chơi nhảy dây cùng bạn buổi chiều', 'Jumping rope with friends'), q('Vận động vừa sức ngoài trời giúp tinh thần vui vẻ và ngủ ngon hơn.', 'Outdoor play at a healthy pace lifts your mood and helps you sleep well.')),
           wrong(q('Đọc truyện tranh mười lăm phút rồi nghỉ', 'Reading comics for fifteen minutes'), q('Đọc sách vừa phải giúp con thư giãn, không gây hại như chơi điện tử quá lâu.', 'Short reading sessions relax your mind, unlike hours of nonstop video games.'))
         ], q('Chơi điện tử quá lâu và thức khuya khiến mắt mỏi và cơ quan thần kinh căng thẳng.', 'Long gaming sessions and late nights strain your eyes and nervous system.')),
         question('p-beer-party', 'find-error', q('Trong tiệc gia đình, một người định rót chút bia cho bé lớp 3 uống thử. Việc này đúng hay sai?', 'At a family party, someone wants to pour a little beer for a third grader. Right or wrong?'), [
-          right(q('Sai, trẻ em không được uống bia', 'Wrong, children must not drink beer'), q('Đúng rồi. Trẻ em không uống rượu bia.', 'Yes. Children do not drink alcohol.')),
+          right(q('Sai, trẻ em không được uống bia', 'Wrong, children must not drink beer'), q('Trẻ em không uống rượu bia.', 'Yes. Children do not drink alcohol.')),
           wrong(q('Đúng, uống một chút cho vui tiệc', 'Right, a little sip is fine'), q('Rượu bia có hại cho cơ quan thần kinh, nhất là với trẻ em đang lớn. Con hãy chọn nước cam hay nước lọc.', 'Alcohol harms the nervous system, especially in growing kids. Choose juice or water instead.')),
-          wrong(q('Đúng, bia nhẹ nên trẻ em uống được', 'Right, beer is mild enough for kids'), q('Cả rượu lẫn bia đều chứa chất có hại cho thần kinh. Trẻ em tuyệt đối không uống bia.', 'Both alcohol and beer harm the nervous system. Children should never drink beer.'))
+          wrong(q('Đúng, bia nhẹ nên trẻ em uống được', 'Right, beer is mild enough for kids'), q('Cả rượu lẫn bia đều có hại cho thần kinh. Trẻ em không nên uống bia.', 'Both alcohol and beer harm the nervous system. Children should never drink beer.'))
         ], q('Trẻ em không uống rượu bia. Con có thể lễ phép nói “cháu xin uống nước lọc ạ”.', 'Children should not drink alcohol. You can politely ask for water or juice instead.'), party),
         question('p-energy-night', 'what-if', q('Nếu tối nay con uống một lon nước tăng lực, giấc ngủ của con có thể ra sao?', 'If you drink a can of energy drink tonight, what might happen to your sleep?'), [
-          right(q('Khó ngủ và sáng mai mệt mỏi', 'Hard to sleep and tired tomorrow'), q('Đúng rồi. Chất kích thích trong nước tăng lực làm thần kinh khó nghỉ.', 'Yes. The stimulants in energy drinks keep your nerves from resting.')),
+          right(q('Khó ngủ và sáng mai mệt mỏi', 'Hard to sleep and tired tomorrow'), q('Chất kích thích trong nước tăng lực làm thần kinh khó nghỉ.', 'Yes. The stimulants in energy drinks keep your nerves from resting.')),
           wrong(q('Ngủ sâu và khoẻ hơn bình thường', 'Deeper sleep and more energy'), q('Nước tăng lực không hợp với trẻ em, dễ làm con trằn trọc khó ngủ và mệt vào hôm sau.', 'Energy drinks do not suit kids and can make you restless at night and tired the next day.')),
           wrong(q('Không có thay đổi gì cả', 'No change at all'), q('Nước tăng lực có chất kích thích làm thần kinh khó nghỉ ngơi. Trẻ em nên tránh dùng.', 'Energy drinks keep your nervous system alert when it needs rest. Kids should avoid them.'))
         ], q('Cà phê và nước tăng lực không phù hợp với trẻ em vì dễ gây khó ngủ và mệt thần kinh.', 'Coffee and energy drinks do not suit children because they disturb sleep and tire the nerves.'), awake)
       ] },
       apply: {
-        intro: q('Con dùng điều vừa học trong những lúc hằng ngày.', 'Use what you learned in everyday moments.'),
+        intro: q('Con áp dụng điều vừa học vào cuộc sống hằng ngày.', 'Use what you learned in everyday moments.'),
         questions: [
           question('a-restaurant', 'real-world', q('Ở quán ăn, bàn bên cạnh có người hút thuốc, khói bay sang chỗ con. Con nên làm gì?', 'At a restaurant, smoke drifts from the next table toward you. What should you do?'), [
-            right(q('Nói bố mẹ đổi sang bàn thoáng hơn', 'Ask your parents to move to fresh air'), q('Đúng rồi. Ra chỗ thoáng khí là cách bảo vệ con tốt nhất.', 'Yes. Moving to fresh air protects you best.')),
-            wrong(q('Ngồi im chịu đựng suốt bữa ăn', 'Sit quietly through the smoke'), q('Hít khói thuốc suốt bữa ăn có hại cho sức khoẻ. Con nên báo bố mẹ chuyển sang chỗ thoáng khí.', 'Breathing smoke during a meal harms your health. Ask your parents to move to a fresher table.')),
+            right(q('Nói bố mẹ đổi sang bàn thoáng hơn', 'Ask your parents to move to fresh air'), q('Ra chỗ thoáng khí là cách bảo vệ con tốt nhất.', 'Yes. Moving to fresh air protects you best.')),
+            wrong(q('Ngồi im chịu đựng suốt bữa ăn', 'Sit quietly through the smoke'), q('Hít khói thuốc suốt bữa ăn có hại cho sức khoẻ. Con nói bố mẹ đổi sang chỗ thoáng khí.', 'Breathing smoke during a meal harms your health. Ask your parents to move to a fresher table.')),
             wrong(q('Lấy khăn giấy che mũi rồi ăn tiếp', 'Hold a tissue to your nose and stay'), q('Khăn giấy không lọc sạch được khói thuốc. Tránh ra chỗ không có khói mới an toàn.', 'A tissue cannot block cigarette smoke. Moving away to clean air is much safer.'))
           ], q('Chủ động rời xa nơi có khói thuốc lá giúp bảo vệ cơ quan thần kinh và đường thở của con.', 'Moving away from cigarette smoke protects your nervous system and breathing.'), restaurant),
           question('a-tablet', 'real-world', q('Cuối tuần con được chơi trò chơi trên máy tính bảng. Cách chơi nào hợp lí nhất?', 'On the weekend you may play on a tablet. Which way is healthiest?'), [
-            right(q('Chơi ngắn đúng giờ rồi ra ngoài chơi', 'Play briefly, then go play outside'), q('Đúng rồi. Hẹn giờ chơi rồi vận động giúp mắt và thần kinh được nghỉ.', 'Yes. A set play time, then moving around, lets your eyes and nerves rest.')),
+            right(q('Chơi ngắn đúng giờ rồi ra ngoài chơi', 'Play briefly, then go play outside'), q('Hẹn giờ chơi rồi vận động giúp mắt và thần kinh được nghỉ.', 'Yes. A set play time, then moving around, lets your eyes and nerves rest.')),
             wrong(q('Chơi liền từ sáng đến tận trưa', 'Play nonstop from morning to noon'), q('Dù là cuối tuần, nhìn màn hình nhiều giờ liền vẫn làm mỏi mắt và mệt cơ quan thần kinh.', 'Even on weekends, hours of screen time tire your eyes and nervous system.')),
             wrong(q('Tắt đèn tối om rồi trùm chăn chơi', 'Play in the dark under a blanket'), q('Nhìn màn hình trong bóng tối rất hại mắt và làm con khó ngủ. Con hãy chơi nơi đủ sáng và đúng giờ.', 'Using screens in the dark harms your eyes and sleep. Play briefly in good light.'))
           ], q('Giới hạn thời gian dùng màn hình và xen kẽ vận động ngoài trời giúp thần kinh luôn khoẻ.', 'Limiting screen time and mixing in outdoor play keeps your nervous system healthy.'), timer),
           question('a-worry-home', 'real-world', q('Hôm nay ở lớp có chuyện làm con rất lo lắng. Về nhà, con nên làm gì?', 'Something at school made you very worried today. What should you do at home?'), [
-            right(q('Kể bố mẹ nghe để cùng giải quyết', 'Tell your parents and work it out together'), q('Đúng rồi. Chia sẻ với bố mẹ giúp con nhẹ lòng, thần kinh bớt căng thẳng.', 'Yes. Sharing with your parents eases your mind and your nerves.')),
+            right(q('Kể bố mẹ nghe để cùng giải quyết', 'Tell your parents and work it out together'), q('Chia sẻ với bố mẹ giúp con nhẹ lòng, thần kinh bớt căng thẳng.', 'Yes. Sharing with your parents eases your mind and your nerves.')),
             wrong(q('Giấu kín và tự buồn cả tuần', 'Hide it and stay sad all week'), q('Giữ nỗi lo kéo dài làm thần kinh căng thẳng. Kể với bố mẹ giúp con thấy an tâm hơn nhiều.', 'Holding worries alone stresses your mind. Sharing with parents helps you feel safe and calm.')),
             wrong(q('Thức khuya chơi điện tử để quên đi', 'Stay up gaming to forget it'), q('Thức khuya chơi điện tử chỉ làm con mệt thêm, không giải quyết được nỗi lo.', 'Late-night gaming only makes you more tired without solving what worries you.'))
           ], q('Chia sẻ với bố mẹ hoặc thầy cô giúp giải toả lo âu và bảo vệ sức khoẻ tinh thần của con.', 'Sharing with parents or teachers eases worry and protects your mental health.'), talkHappy)

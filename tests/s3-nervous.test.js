@@ -124,7 +124,7 @@ const ANSWERS = {
   'a-horn': 'Đi sát vào vỉa hè, quan sát kĩ',
   'a-evening': 'Học xong sớm, đọc truyện rồi đi ngủ'
 };
-test('every question has exactly the right answer, and the right answer says "Đúng rồi."', () => {
+test('every question has exactly the right answer, and the right answer gives the reason', () => {
   assert.deepEqual(Array.from(byId.keys()).sort(), Object.keys(ANSWERS).sort());
   for (const [qid, answer] of Object.entries(ANSWERS)) {
     const q = byId.get(qid);
@@ -132,7 +132,7 @@ test('every question has exactly the right answer, and the right answer says "Đ
     const right = q.options.filter((o) => o.correct);
     assert.equal(right.length, 1, qid);
     assert.equal(right[0].text.vi, answer, qid);
-    assert.match(right[0].feedback.vi, /^Đúng rồi\./, qid);
+    assert.doesNotMatch(right[0].feedback.vi, /^Đúng rồi/, qid); // app shows its own "Đúng rồi!" heading
     for (const o of q.options) assert.ok(o.feedback.vi.trim() && o.feedback.en.trim(), qid + ' feedback');
     const texts = q.options.map((o) => o.feedback.vi);
     assert.equal(new Set(texts).size, texts.length, qid + ': every option has its own feedback');

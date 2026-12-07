@@ -182,7 +182,7 @@
     wrap.appendChild(pic); wrap.appendChild(count); wrap.appendChild(acts); wrap.appendChild(msg); wrap.appendChild(reset);
     host.appendChild(wrap);
     draw();
-    say(q('Con chạm một nút và xem rừng, suối thay đổi.', 'Tap a button and watch the forest and stream change.'));
+    say(q('Con chạm vào một nút rồi xem rừng và suối thay đổi.', 'Tap a button and watch the forest and stream change.'));
     return { destroy: function () {} };
   }
   forest.model = model;

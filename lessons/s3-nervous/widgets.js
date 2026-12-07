@@ -55,9 +55,9 @@
       msgDone: q('Tai báo tin về não, não ra lệnh cho đôi chân bước đi.', 'The ears tell the brain, and the brain tells the legs to walk.') }
   ];
   var ASK_MSG = {
-    brain: q('Chạm vào số của não.', 'Tap the number of the brain.'),
-    spine: q('Chạm vào số của tuỷ sống.', 'Tap the number of the spinal cord.'),
-    nerves: q('Chạm vào số của dây thần kinh.', 'Tap the number of the nerves.')
+    brain: q('Con chạm vào số chỉ não.', 'Tap the number of the brain.'),
+    spine: q('Con chạm vào số chỉ tuỷ sống.', 'Tap the number of the spinal cord.'),
+    nerves: q('Con chạm vào số chỉ dây thần kinh.', 'Tap the number of the nerves.')
   };
   var WRONG = q('Chưa đúng. Con nhìn hộp sọ, sống lưng và các nhánh đi ra tay chân rồi chọn lại.', 'Not quite. Look at the skull, the backbone and the branches going to the arms and legs, then try again.');
   var ALL_FOUND = q('Đủ ba bộ phận của cơ quan thần kinh: não, tuỷ sống và dây thần kinh.', 'All three parts of the nervous system: the brain, the spinal cord and the nerves.');

@@ -74,7 +74,7 @@ test('tapping: only the school is north and only the library is west; wrong taps
   for (const p of ['park', 'market', 'library']) assert.ok(!model.check('N', p));
   for (const p of ['park', 'market', 'school']) assert.ok(!model.check('W', p));
   assert.ok(!model.check('N', 'zoo'));
-  assert.match(model.feedback('N', 'school').vi, /^Chính xác/);
+  assert.match(model.feedback('N', 'school').vi, /^(Chính xác|Đúng rồi)/);
   assert.match(model.feedback('W', 'library').vi, /^Đúng rồi/);
   assert.match(model.feedback('N', 'market').vi, /^Chợ ở phía nam/);
   assert.match(model.feedback('W', 'park').vi, /^Công viên ở phía đông/);
@@ -102,7 +102,7 @@ test('answer keys', () => {
     const right = q.options.filter((o) => o.correct);
     assert.equal(right.length, 1, q.id);
     assert.equal(right[0].text.vi, answers[q.id], q.id);
-    assert.match(right[0].feedback.vi, /^Đúng rồi\./, q.id + ': the right option says "Đúng rồi." with a reason');
+    assert.doesNotMatch(right[0].feedback.vi, /^Đúng rồi/, q.id + ': the app shows its own "Đúng rồi!" heading, so the feedback starts with the reason');
     const fbs = q.options.map((o) => o.feedback.vi);
     assert.equal(new Set(fbs).size, fbs.length, q.id + ': each option has its own feedback');
   }

@@ -25,11 +25,11 @@
       right: q('Đúng rồi. Chơi điện tử quá lâu làm não mệt và dễ thức khuya.', 'Yes. Gaming too long tires the brain and keeps you up late.'),
       hint: q('Ngồi trước màn hình quá lâu không tốt cho thần kinh. Con xếp vào giỏ cần tránh.', 'Too long in front of a screen is bad for your nerves. Put it in the avoid basket.') },
     { id: 'water', basket: 'good', label: q('Uống nước lọc', 'Drink plain water'),
-      right: q('Đúng rồi. Nước lọc giúp não bộ luôn tươi tỉnh.', 'Yes. Plain water keeps your brain fresh.'),
+      right: q('Đúng rồi. Nước lọc giúp não luôn tỉnh táo.', 'Yes. Plain water keeps your brain fresh.'),
       hint: q('Nước lọc rất tốt cho cơ thể con. Con xếp vào giỏ “Giúp thần kinh khoẻ”.', 'Plain water is very good for you. Put it in “Keeps nerves healthy”.') },
     { id: 'energy', basket: 'bad', label: q('Uống nước tăng lực', 'Energy drink'),
       right: q('Đúng rồi. Nước tăng lực và cà phê không hợp với trẻ em.', 'Yes. Energy drinks and coffee are not for children.'),
-      hint: q('Nước tăng lực dễ làm trẻ em khó ngủ và hồi hộp. Con đặt vào giỏ cần tránh.', 'Energy drinks can make kids jittery and unable to sleep. Put it in the avoid basket.') },
+      hint: q('Nước tăng lực dễ làm trẻ em khó ngủ và hồi hộp. Con xếp vào giỏ cần tránh.', 'Energy drinks can make kids jittery and unable to sleep. Put it in the avoid basket.') },
     { id: 'readsport', basket: 'good', label: q('Đọc sách, chơi thể thao', 'Read and play sports'),
       right: q('Đúng rồi. Đọc sách vừa phải và vận động giúp con vui, ngủ ngon.', 'Yes. Some reading and exercise make you happy and help you sleep.'),
       hint: q('Đọc sách và chơi thể thao rất tốt. Con xếp vào giỏ “Giúp thần kinh khoẻ”.', 'Reading and sports are very good. Put it in “Keeps nerves healthy”.') },
@@ -265,7 +265,7 @@
       say(q('Thẻ “' + BY[id].label.vi + '” vào giỏ nào? Con chạm vào một giỏ ở trên.', 'Which basket for “' + BY[id].label.en + '”? Tap a basket above.'));
     }
     function drop(b) {
-      if (!st.sel) { say(q('Con chạm chọn một thẻ ở dưới trước nhé.', 'First tap a card below.')); return; }
+      if (!st.sel) { say(q('Con chạm một thẻ ở dưới trước nhé.', 'First tap a card below.')); return; }
       var id = st.sel;
       if (!model.check(id, b)) { wrap.setAttribute('data-last', 'wrong'); say(model.hintOf(id)); return; }
       st.placed[id] = b; st.sel = null;
@@ -273,7 +273,7 @@
       draw();
       var done = model.tasksDone(st.placed);
       if (done.indexOf('all') >= 0) say(q('Xong cả 6 thẻ! Con đã chọn đúng thói quen bảo vệ thần kinh.', 'All 6 cards done! You picked the habits that protect your nerves.'));
-      else if (done.indexOf('sleep-water') >= 0 && (id === 'sleep' || id === 'water')) say(q('Tuyệt vời. Nước lọc và giấc ngủ đủ giúp não bộ luôn tươi tỉnh.', 'Great. Plain water and enough sleep keep your brain fresh.'));
+      else if (done.indexOf('sleep-water') >= 0 && (id === 'sleep' || id === 'water')) say(q('Giỏi lắm. Nước lọc và giấc ngủ đủ giúp não luôn tỉnh táo.', 'Great. Plain water and enough sleep keep your brain fresh.'));
       else say(model.rightOf(id));
       done.forEach(function (t) { ctx.done(t); });
       if (done.indexOf('all') >= 0) wrap.setAttribute('data-all', 'true');

@@ -4,7 +4,7 @@
  * RA-SOAT-claude.md ("Chung", "s3-directions"): title "Xác định các phương"; "đầu kim màu đỏ" points north (chain 4,
  * myth, widget task 3); practice 3 picture is just Lan facing the school gate. Adapted to the schema by Claude.
  * The hook options have no per-option feedback in the schema: the draft's feedback for the wrong guesses is folded
- * into `reveal`. Every right option says "Đúng rồi." with the reason; each wrong option keeps its own feedback.
+ * into `reveal`. Every right option gives the reason (the app shows its own "Đúng rồi!" heading); each wrong option keeps its own feedback.
  * Pictures: a child seen FROM BEHIND (so the right hand, orange, is on the right of the picture), or FROM ABOVE on a
  * map with north at the top. The child, Sun and compass come from the widget's drawing kit
  * (KL.widgets['s3-directions/yard'].model.draw). Answer pictures never show the answer.
@@ -54,7 +54,7 @@
     arrow(292, 130, 330, 172, ORANGE, 4) +
     lab(352, 274, 'Đông', 'East', '#b45309') + lab(80, 40, 'Buổi sáng', 'Morning', INK, 22), 310),
     q('Bạn nhỏ nhìn từ phía sau, giang hai tay. Mặt Trời mọc bên tay phải (màu cam): đó là phía đông.', 'A child seen from behind with arms out. The Sun rises at the right hand (orange): that is east.'),
-    q('Buổi sáng, giang tay: tay phải chỉ phía Mặt Trời mọc là phía đông.', 'In the morning, stretch your arms: your right hand points east, to the sunrise.'));
+    q('Buổi sáng, giang tay, tay phải chỉ phía Mặt Trời mọc là phía đông.', 'In the morning, stretch your arms: your right hand points east, to the sunrise.'));
 
   var fourAround = art(card(ground(236) +
     D.kidBack(200, 236, 1.15) +
@@ -173,7 +173,7 @@
 
   KL.registerLesson({
     id: 's3-directions', version: 1, minutes: 20,
-    summary: q('Con tìm bốn phương bằng Mặt Trời mọc, bằng la bàn và trên sơ đồ.', 'Find the four directions with the sunrise, with a compass and on a map.'),
+    summary: q('Con tìm bốn phương nhờ Mặt Trời mọc, la bàn và sơ đồ.', 'Find the four directions with the sunrise, with a compass and on a map.'),
     terms: [
       { vi: 'phương đông', en: 'east', note: q('Phương Mặt Trời mọc vào buổi sáng.', 'The direction where the Sun rises in the morning.') },
       { vi: 'phương tây', en: 'west', note: q('Phương Mặt Trời lặn vào buổi chiều.', 'The direction where the Sun sets in the afternoon.') },
@@ -203,24 +203,24 @@
         widget: 's3-directions/yard',
         intro: q('Con xoay bạn nhỏ, chạm vào các ngôi nhà và xoay thử vỏ la bàn.', 'Turn the child, tap the buildings and try turning the compass case.'),
         tasks: [
-          { id: 'sunrise', auto: true, text: q('Buổi sáng: xoay bạn nhỏ để tay phải (màu cam) chỉ phía Mặt Trời mọc.', 'Morning: turn the child so the right hand (orange) points to the sunrise.') },
+          { id: 'sunrise', auto: true, text: q('Buổi sáng, con xoay bạn nhỏ để tay phải (màu cam) chỉ phía Mặt Trời mọc.', 'Morning: turn the child so the right hand (orange) points to the sunrise.') },
           { id: 'north', auto: true, text: q('Chạm vào ngôi nhà ở phía bắc trên sơ đồ.', 'Tap the building in the north on the map.') },
-          { id: 'west', auto: true, text: q('Xoay vỏ la bàn, xem đầu kim đỏ, rồi chạm vào ngôi nhà ở phía tây.', 'Turn the compass case, watch the red end, then tap the building in the west.') }
+          { id: 'west', auto: true, text: q('Con xoay vỏ la bàn, nhìn đầu kim đỏ, rồi chạm vào ngôi nhà phía tây.', 'Turn the compass case, watch the red end, then tap the building in the west.') }
         ]
       },
       why: { blocks: [
         { type: 'chain', title: q('Tìm bốn phương bằng Mặt Trời', 'Finding directions with the Sun'), items: [rose, armsSun, fourAround] },
         { type: 'check', question: question('c-behind', 'explain',
           q('Buổi sáng, tay phải con chỉ phía Mặt Trời mọc. Vậy sau lưng con là phía nào?', 'In the morning your right hand points to the sunrise. Which direction is behind you?'), [
-            opt('Phía nam', 'South', 'Đúng rồi. Tay phải chỉ đông thì sau lưng là nam.', 'Right. With your right hand pointing east, south is behind you.', true),
+            opt('Phía nam', 'South', 'Tay phải chỉ đông thì sau lưng là nam.', 'With your right hand pointing east, south is behind you.', true),
             opt('Phía bắc', 'North', 'Phía trước mặt con mới là phía bắc. Sau lưng con là phía nam.', 'North is in front of you. South is behind your back.'),
             opt('Phía tây', 'West', 'Phía tây ở bên tay trái con. Sau lưng con là phía nam.', 'West is at your left hand. Behind your back is south.')
           ], q('Tay phải chỉ đông thì tay trái là tây, trước mặt là bắc, sau lưng là nam.', 'With your right hand pointing east, left is west, front is north and back is south.'), checkBack) },
         { type: 'chain', title: q('La bàn và sơ đồ', 'Compass and maps'), items: [compassCard, mapNorthUp] },
-        { type: 'callout', kind: 'myth', text: q('“Kim la bàn chỉ theo hướng mình đi.” Không phải đâu: con đi hướng nào, đầu kim màu đỏ vẫn chỉ phía bắc.', '“A compass needle points the way you walk.” Not true: whichever way you walk, the red end still points north.') },
+        { type: 'callout', kind: 'myth', text: q('“Kim la bàn chỉ theo hướng mình đi.” Không phải đâu. Con đi hướng nào, đầu kim màu đỏ vẫn chỉ phía bắc.', '“A compass needle points the way you walk.” Not true: whichever way you walk, the red end still points north.') },
         { type: 'check', question: question('c-map-east', 'explain',
           q('Trên sơ đồ khu nhà, mũi tên phía bắc chỉ lên trên. Vậy phía đông ở bên nào?', 'On a plan with the north arrow pointing up, which side is east?'), [
-            opt('Bên phải', 'On the right', 'Đúng rồi. Bắc ở trên thì đông ở bên phải sơ đồ.', 'Right. With north at the top, east is on the right.', true),
+            opt('Bên phải', 'On the right', 'Bắc ở trên thì đông ở bên phải sơ đồ.', 'With north at the top, east is on the right.', true),
             opt('Bên trái', 'On the left', 'Bên trái là phía tây. Bắc ở trên thì đông ở bên phải sơ đồ.', 'The left is west. With north at the top, east is on the right.'),
             opt('Phía dưới', 'At the bottom', 'Phía dưới đối diện phía bắc nên là phía nam. Phía đông ở bên phải.', 'The bottom is opposite north, so it is south. East is on the right.')
           ], q('Sơ đồ có bắc ở trên thì nam ở dưới, đông bên phải, tây bên trái.', 'On a map with north at the top, south is down, east is right and west is left.'), checkMap) },
@@ -237,56 +237,56 @@
       },
       practice: { questions: [
         question('p-four', 'explain', q('Bốn phương chính là những phương nào?', 'What are the four main directions?'), [
-          opt('Đông, tây, nam, bắc', 'East, west, south, north', 'Đúng rồi. Bốn phương chính cố định là đông, tây, nam, bắc.', 'Right. The four fixed directions are east, west, south and north.', true),
+          opt('Đông, tây, nam, bắc', 'East, west, south, north', 'Bốn phương chính cố định là đông, tây, nam, bắc.', 'The four fixed directions are east, west, south and north.', true),
           opt('Trên, dưới, trái, phải', 'Up, down, left, right', 'Trái, phải đổi theo hướng con đứng. Bốn phương chính cố định là đông, tây, nam, bắc.', 'Left and right change when you turn. The four fixed directions are east, west, south, north.'),
           opt('Sáng, trưa, chiều, tối', 'Morning, noon, afternoon, night', 'Sáng, trưa, chiều, tối là các buổi trong ngày. Bốn phương là đông, tây, nam, bắc.', 'Those are times of day. The four directions are east, west, south and north.')
         ], q('Bốn phương chính gồm đông, tây, nam và bắc.', 'The four main directions are east, west, south and north.')),
         question('p-an-sunrise', 'find-error', q('Bạn An nói buổi sáng Mặt Trời mọc ở phía tây. Bạn nói đúng hay sai?', 'An says the Sun rises in the west in the morning. Is that right?'), [
-          opt('Sai, Mặt Trời mọc ở phía đông', 'Wrong, the Sun rises in the east', 'Đúng rồi. Buổi sáng Mặt Trời mọc ở phía đông.', 'Right. In the morning the Sun rises in the east.', true),
+          opt('Sai, Mặt Trời mọc ở phía đông', 'Wrong, the Sun rises in the east', 'Buổi sáng Mặt Trời mọc ở phía đông.', 'In the morning the Sun rises in the east.', true),
           opt('Đúng, sáng Mặt Trời mọc phía tây', 'Right, it rises in the west', 'Mặt Trời lặn ở phía tây vào buổi chiều. Buổi sáng Mặt Trời mọc ở phía đông.', 'The Sun sets in the west in the afternoon. In the morning it rises in the east.'),
           opt('Đúng, tuỳ từng ngày mọc đông hay tây', 'Right, it changes each day', 'Ngày nào Mặt Trời cũng mọc ở phía đông và lặn ở phía tây.', 'Every day the Sun rises in the east and sets in the west.')
         ], q('Mặt Trời mọc ở phía đông vào buổi sáng và lặn ở phía tây vào buổi chiều.', 'The Sun rises in the east in the morning and sets in the west in the afternoon.'), picAnSunrise),
         question('p-lan-gate', 'find-error', q('Bạn Lan quay mặt về phía cổng trường rồi nói: trước mặt luôn là phía bắc. Đúng không?', 'Lan faces the school gate and says: straight ahead is always north. Is she right?'), [
-          opt('Sai, phía bắc không quay theo mặt', 'Wrong, north does not follow you', 'Đúng rồi. Bốn phương cố định, không quay theo mặt con.', 'Right. The directions are fixed; they do not turn with your face.', true),
+          opt('Sai, phía bắc không quay theo mặt', 'Wrong, north does not follow you', 'Bốn phương cố định, không quay theo mặt con.', 'The directions are fixed; they do not turn with your face.', true),
           opt('Đúng, nhìn hướng nào đó là phía bắc', 'Right, wherever you look is north', 'Bốn phương cố định. Phía trước mặt con có thể là đông, tây, nam hoặc bắc.', 'The directions are fixed. Ahead of you could be east, west, south or north.'),
           opt('Đúng, cổng trường nào cũng quay hướng bắc', 'Right, all school gates face north', 'Cổng trường có thể quay về bất kì hướng nào. Cần dùng Mặt Trời hoặc la bàn để biết phương.', 'Gates can face any direction. Use the Sun or a compass to find the directions.')
         ], q('Trước mặt chỉ là phía bắc khi con quay đúng về phía bắc, không phải lúc nào cũng vậy.', 'Ahead is north only when you really face north, not always.'), picLanGate),
         question('p-walk-east', 'what-if', q('Nếu con cầm la bàn đi về phía đông, đầu kim đỏ sẽ chỉ về phía nào?', 'If you hold a compass and walk east, which way does the red end point?'), [
-          opt('Vẫn chỉ về phía bắc', 'Still to the north', 'Đúng rồi. Đầu kim đỏ luôn chỉ phía bắc, dù con đi hướng nào.', 'Right. The red end always points north, whichever way you walk.', true),
+          opt('Vẫn chỉ về phía bắc', 'Still to the north', 'Đầu kim đỏ luôn chỉ phía bắc, dù con đi hướng nào.', 'The red end always points north, whichever way you walk.', true),
           opt('Quay theo chỉ về phía đông', 'Turns to point east', 'Đầu kim đỏ luôn chỉ phương bắc, không quay theo bước chân con.', 'The red end always points north; it does not follow your steps.'),
           opt('Quay ngược chỉ về phía tây', 'Turns back to the west', 'Dù con đi hướng nào, đầu kim đỏ vẫn chỉ về phía bắc.', 'Whichever way you walk, the red end keeps pointing north.')
         ], q('Đầu kim đỏ luôn chỉ phương bắc. Biết phương bắc, con tìm được ba phương còn lại.', 'The red end always points north. Knowing north, you can find the other three.'), picWalkCompass),
         question('p-lake', 'explain', q('Trên sơ đồ công viên có phía bắc ở trên, hồ nước nằm ở phía dưới. Hồ nước ở phía nào?', 'On a park map with north at the top, the lake is at the bottom. Which direction is it?'), [
           opt('Phía đông', 'East', 'Phía đông ở bên phải sơ đồ. Đối diện phía bắc ở trên là phía nam ở dưới.', 'East is on the right. Opposite north at the top is south at the bottom.'),
-          opt('Phía nam', 'South', 'Đúng rồi. Phía dưới sơ đồ là phía nam.', 'Right. The bottom of the map is south.', true),
+          opt('Phía nam', 'South', 'Phía dưới sơ đồ là phía nam.', 'The bottom of the map is south.', true),
           opt('Phía tây', 'West', 'Phía tây ở bên trái sơ đồ. Phía dưới của sơ đồ là phía nam.', 'West is on the left. The bottom of the map is south.')
         ], q('Phía nam đối diện phía bắc, nên trên sơ đồ phía nam ở dưới.', 'South is opposite north, so on a map south is at the bottom.'), picParkMap),
         question('p-cloudy', 'what-if', q('Nếu mây che kín Mặt Trời buổi sáng, con dùng đồ vật nào để tìm phương bắc?', 'If clouds hide the morning Sun, which tool can you use to find north?'), [
           opt('Cái đồng hồ đeo tay', 'A wristwatch', 'Đồng hồ cho biết giờ. Khi không thấy Mặt Trời, la bàn giúp con tìm phương bắc.', 'A watch tells the time. When the Sun is hidden, a compass helps you find north.'),
           opt('Cái thước kẻ học sinh', 'A school ruler', 'Thước kẻ chỉ đo độ dài, không chỉ phương hướng. La bàn có kim chỉ phía bắc.', 'A ruler measures length, not direction. A compass needle points north.'),
-          opt('Chiếc la bàn', 'A compass', 'Đúng rồi. Đầu kim đỏ la bàn chỉ phía bắc, cả khi trời nhiều mây.', 'Right. The red end of a compass points north, even on cloudy days.', true)
+          opt('Chiếc la bàn', 'A compass', 'Đầu kim đỏ la bàn chỉ phía bắc, cả khi trời nhiều mây.', 'The red end of a compass points north, even on cloudy days.', true)
         ], q('La bàn rất có ích khi trời nhiều mây hoặc trong rừng không thấy Mặt Trời.', 'A compass is very useful on cloudy days or in a forest where the Sun is hidden.'), picClouds)
       ] },
       apply: {
-        intro: q('Con dùng Mặt Trời và sơ đồ để tìm phương ở ngoài đời.', 'Use the Sun and maps to find directions in real life.'),
+        intro: q('Con dùng Mặt Trời và sơ đồ để tìm phương ngoài đời thật.', 'Use the Sun and maps to find directions in real life.'),
         questions: [
           question('a-face-sunrise', 'real-world', q('Sáng sớm, con đứng ngoài sân và thấy Mặt Trời mọc thẳng trước mặt. Con đang nhìn về phương nào?', 'Early in the morning you see the Sun rising straight ahead. Which direction are you facing?'), [
             opt('Phương bắc', 'North', 'Trước mặt con là nơi Mặt Trời mọc, nên đó là phương đông chứ không phải bắc.', 'The Sun rises straight ahead, so you are facing east, not north.'),
-            opt('Phương đông', 'East', 'Đúng rồi. Mặt Trời mọc ở phương đông, con đang nhìn về phía đó.', 'Right. The Sun rises in the east, and you are facing it.', true),
+            opt('Phương đông', 'East', 'Mặt Trời mọc ở phương đông, con đang nhìn về phía đó.', 'The Sun rises in the east, and you are facing it.', true),
             opt('Phương tây', 'West', 'Buổi sáng Mặt Trời mọc ở phương đông. Phương tây là nơi Mặt Trời lặn.', 'The Sun rises in the east. West is where it sets.')
           ], q('Mặt Trời mọc ở phương đông, nên nhìn về phía Mặt Trời mọc là nhìn về phương đông.', 'The Sun rises in the east, so facing the sunrise means facing east.'), picFaceSunrise),
           question('a-playground', 'real-world', q('Sơ đồ công viên có mũi tên bắc chỉ lên trên. Khu vui chơi ở bên trái. Khu vui chơi ở phía nào?', 'A park map has the north arrow pointing up. The playground is on the left. Which direction is it?'), [
             opt('Phía đông', 'East', 'Bên phải mới là phía đông. Khu vui chơi ở bên trái nên ở phía tây.', 'East is on the right. The playground is on the left, so it is in the west.'),
             opt('Phía nam', 'South', 'Phía nam ở dưới sơ đồ. Bên trái sơ đồ là phía tây.', 'South is at the bottom. The left side of the map is west.'),
-            opt('Phía tây', 'West', 'Đúng rồi. Bắc ở trên thì bên trái là phía tây.', 'Right. With north at the top, the left is west.', true)
+            opt('Phía tây', 'West', 'Bắc ở trên thì bên trái là phía tây.', 'With north at the top, the left is west.', true)
           ], q('Sơ đồ có phía bắc ở trên thì bên trái là phía tây.', 'On a map with north at the top, the left side is west.'), picPlayground),
           question('a-sunset-left', 'real-world', q('Chiều muộn con đi dạo, thấy Mặt Trời lặn ngay bên tay trái. Phía trước mặt con là phía nào?', 'Late in the afternoon the Sun sets right at your left hand. Which direction is ahead of you?'), [
             opt('Phía nam', 'South', 'Tay trái chỉ tây thì tay phải chỉ đông, nên trước mặt con là phía bắc.', 'When your left hand points west, your right points east, so north is ahead.'),
-            opt('Phía bắc', 'North', 'Đúng rồi. Tay trái là tây, tay phải là đông, trước mặt là bắc.', 'Right. Left hand west, right hand east, so ahead is north.', true),
+            opt('Phía bắc', 'North', 'Tay trái là tây, tay phải là đông, trước mặt là bắc.', 'Left hand west, right hand east, so ahead is north.', true),
             opt('Phía đông', 'East', 'Bên tay phải mới là phía đông. Trước mặt con là phía bắc.', 'East is at your right hand. Straight ahead is north.')
           ], q('Buổi chiều Mặt Trời lặn ở phía tây. Tay trái chỉ tây thì trước mặt là phía bắc.', 'The Sun sets in the west. When west is at your left hand, north is straight ahead.'), picSunsetLeft)
         ],
-        mission: q('Sáng mai, cùng người lớn ra sân. Giang tay, tay phải chỉ phía Mặt Trời mọc, rồi nói tên bốn phương. Nhớ không nhìn thẳng vào Mặt Trời.', 'Tomorrow morning, go outside with a grown-up. Stretch your arms, point your right hand to the sunrise and name the four directions. Never look straight at the Sun.')
+        mission: q('Sáng mai, con cùng người lớn ra sân. Con giang hai tay, tay phải chỉ phía Mặt Trời mọc rồi gọi tên bốn phương. Nhớ đừng nhìn thẳng vào Mặt Trời.', 'Tomorrow morning, go outside with a grown-up. Stretch your arms, point your right hand to the sunrise and name the four directions. Never look straight at the Sun.')
       },
       review: { cards: [
         review('four', q('Kể tên bốn phương chính.', 'Name the four main directions.'), q('Đông, tây, nam và bắc.', 'East, west, south and north.')),

@@ -61,7 +61,7 @@
       if (!p) return null;
       if (p.dir === target) {
         return target === 'N'
-          ? q('Chính xác. Trường học ở phía bắc, cũng là phía trên của sơ đồ.', 'Exactly. The school is in the north, which is also the top of the map.')
+          ? q('Đúng rồi. Trường học ở phía bắc, cũng là phía trên sơ đồ.', 'Exactly. The school is in the north, which is also the top of the map.')
           : q('Đúng rồi. Dù xoay vỏ la bàn, đầu kim đỏ vẫn chỉ bắc. Thư viện ở phía tây.', 'Right. However you turn the case, the red end still points north. The library is in the west.');
       }
       var where = q(p.name.vi + ' ở phía ' + DIR[p.dir].vi + '. ', 'The ' + p.name.en.toLowerCase() + ' is in the ' + DIR[p.dir].en + '. ');
@@ -231,7 +231,7 @@
         done('sunrise');
         say(q('Đúng rồi. Tay phải là đông, tay trái là tây, trước mặt là bắc, sau lưng là nam.', 'Right. Your right hand is east, left is west, in front is north, behind is south.'));
       } else {
-        say(q('Mặt Trời mọc ở phía Công viên. Xoay tiếp để tay phải (màu cam) chỉ về phía đó.', 'The Sun rises behind the park. Keep turning until the right hand (orange) points there.'));
+        say(q('Mặt Trời mọc ở phía Công viên. Con xoay tiếp để tay phải (màu cam) chỉ về phía đó.', 'The Sun rises behind the park. Keep turning until the right hand (orange) points there.'));
       }
       draw();
     }
@@ -281,10 +281,10 @@
       bodyBox.appendChild(row({ key: 'left', vi: 'Tay trái', en: 'Left hand' }, b.left, BLUE));
 
       var t = target();
-      KL.ui.clear(ask).appendChild(bi(!st.done.sunrise ? { vi: 'Buổi sáng: xoay bạn nhỏ để tay phải (màu cam) chỉ phía Mặt Trời mọc.', en: 'Morning: turn the child so the right hand (orange) points to the sunrise.' }
+      KL.ui.clear(ask).appendChild(bi(!st.done.sunrise ? { vi: 'Buổi sáng, con xoay bạn nhỏ để tay phải (màu cam) chỉ phía Mặt Trời mọc.', en: 'Morning: turn the child so the right hand (orange) points to the sunrise.' }
         : t === 'N' ? { vi: 'Đố con: chạm vào ngôi nhà ở phía bắc.', en: 'Quiz: tap the building in the north.' }
         : t === 'W' ? { vi: 'Đố con: xoay vỏ la bàn, rồi chạm vào ngôi nhà ở phía tây.', en: 'Quiz: turn the compass case, then tap the building in the west.' }
-        : { vi: 'Giỏi lắm! Chạm ngôi nhà bất kì để biết nó ở phía nào.', en: 'Well done! Tap any building to hear which direction it is in.' }));
+        : { vi: 'Giỏi lắm! Con chạm vào một ngôi nhà bất kì để xem nó ở phía nào.', en: 'Well done! Tap any building to hear which direction it is in.' }));
     }
     say(q('Bạn nhỏ đứng giữa ngã tư. Mũi tên xanh chỉ phía trước mặt bạn.', 'The child stands at the crossroads. The green arrow shows where the child is facing.'));
     draw();

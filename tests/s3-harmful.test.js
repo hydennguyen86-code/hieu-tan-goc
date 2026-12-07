@@ -82,7 +82,7 @@ test('answer keys match the draft', () => {
     const correct = q.options.filter((o) => o.correct);
     assert.equal(correct.length, 1, q.id);
     assert.equal(correct[0].text.vi, answers[q.id], q.id);
-    assert.match(correct[0].feedback.vi, /^Đúng rồi\./, q.id);
+    assert.doesNotMatch(correct[0].feedback.vi, /^Đúng rồi/, q.id); // app shows its own "Đúng rồi!" heading
     const fb = q.options.filter((o) => !o.correct).map((o) => o.feedback.vi);
     assert.equal(new Set(fb).size, fb.length, q.id + ' wrong options keep their own feedback');
   }

@@ -191,7 +191,7 @@
         { type: 'text', text: q('Giữ sạch nơi sống và không săn bắt con vật hoang dã giúp nhiều loài sống lâu dài.', 'Keeping habitats clean and not hunting wild animals helps many species survive for a long time.') },
         { type: 'check', question: question('c-paper', 'explain',
           q('Việc làm nào dưới đây giúp sử dụng hợp lí thực vật?', 'Which action below uses plants wisely?'), [
-            choice(q('Viết kín trang vở, không xé giấy', 'Fill notebook pages, do not tear them'), q('Đúng rồi. Giấy làm từ gỗ cây, dùng hết trang là tiết kiệm cây.', 'Right. Paper comes from trees, so using every page saves trees.'), true,
+            choice(q('Viết kín trang vở, không xé giấy', 'Fill notebook pages, do not tear them'), q('Giấy làm từ gỗ cây, dùng hết trang là tiết kiệm cây.', 'Right. Paper comes from trees, so using every page saves trees.'), true,
               pic(g(80, 60, 1.1, NOTEBOOK_FULL)), q('Cuốn vở mở, hai trang viết kín dòng.', 'An open notebook with both pages fully written.')),
             choice(q('Xé giấy trắng gấp máy bay chơi', 'Tear clean pages for paper planes'), q('Giấy làm từ gỗ cây. Xé giấy lãng phí là làm tốn thêm cây xanh.', 'Paper comes from trees. Wasting paper means more trees are cut down.'), false,
               pic(g(52, 62, 1, TORN) + g(106, 60, 0.9, PLANE)), q('Một trang giấy bị xé và một chiếc máy bay giấy.', 'A torn page and a paper plane.')),
@@ -200,10 +200,10 @@
           ], q('Tiết kiệm giấy vở và không bẻ cành là cách dùng hợp lí thực vật mỗi ngày.', 'Saving paper and not breaking branches are daily ways to use plants wisely.')) },
         { type: 'check', question: question('c-hunt', 'explain',
           q('Vì sao không nên săn bắt con vật hoang dã trong rừng?', 'Why should we not hunt wild animals in the forest?'), [
-            choice(q('Chúng có thể ít dần rồi mất hẳn', 'They may become rare and disappear'), q('Đúng rồi. Bắt mãi thì con vật ít dần, rồi có thể mất hẳn.', 'Right. If we keep catching them, they become rare and may disappear.'), true),
+            choice(q('Chúng có thể ít dần rồi mất hẳn', 'They may become rare and disappear'), q('Bắt mãi thì con vật ít dần, rồi có thể mất hẳn.', 'Right. If we keep catching them, they become rare and may disappear.'), true),
             choice(q('Thú hoang dã sống ở đâu cũng được', 'Wild animals can live anywhere'), q('Con vật hoang dã chỉ sống tốt ở nơi tự nhiên. Bắt chúng đi, chúng dễ chết.', 'Wild animals live well only in nature. Taken away, they easily die.')),
             choice(q('Trong rừng có quá nhiều con vật rồi', 'The forest already has too many animals'), q('Nhiều loài thú rừng đang rất ít. Săn bắt làm chúng biến mất khỏi tự nhiên.', 'Many forest animals are already rare. Hunting can make them vanish.'))
-          ], q('Không săn bắt giúp con vật hoang dã sống an toàn và duy trì nòi giống.', 'Not hunting keeps wild animals safe so they can have young.'), wildForest) },
+          ], q('Không săn bắt giúp con vật hoang dã sống an toàn và sinh con.', 'Not hunting keeps wild animals safe so they can have young.'), wildForest) },
         { type: 'callout', kind: 'model', text: q('Trong trò chơi, cây non mọc ngay. Ngoài đời, cây non cần nhiều năm mới lớn thành rừng.', 'In the game, young trees appear at once. In real life, they take many years to become a forest.') }
       ] },
       summary: {
@@ -216,36 +216,36 @@
         ]
       },
       practice: { questions: [
-        question('p-from-plants', 'explain', q('Đồ dùng nào dưới đây được làm từ thực vật?', 'Which item below is made from plants?'), [
+        question('p-from-plants', 'explain', q('Đồ dùng nào dưới đây làm từ thực vật?', 'Which item below is made from plants?'), [
           choice(q('Chiếc thìa bằng kim loại', 'A metal spoon'), q('Thìa kim loại không làm từ cây. Giấy vở mới làm từ gỗ cây.', 'Metal spoons do not come from plants. Notebook paper is made from wood.'), false,
             pic(g(80, 60, 1.2, SPOON)), q('Một chiếc thìa kim loại.', 'A metal spoon.')),
-          choice(q('Cuốn vở viết bằng giấy', 'A paper notebook'), q('Đúng rồi. Giấy vở làm từ gỗ của cây.', 'Right. Notebook paper is made from wood.'), true,
+          choice(q('Cuốn vở viết bằng giấy', 'A paper notebook'), q('Giấy vở làm từ gỗ của cây.', 'Right. Notebook paper is made from wood.'), true,
             pic(g(80, 60, 1.1, NOTEBOOK_CLOSED)), q('Một cuốn vở giấy.', 'A paper notebook.')),
           choice(q('Chiếc chai làm từ nhựa', 'A plastic bottle'), q('Chai nhựa không làm từ cây. Cuốn vở giấy mới có nguồn gốc từ thực vật.', 'Plastic bottles are not made from plants. Paper notebooks come from trees.'), false,
             pic(g(80, 64, 1, BOTTLE)), q('Một chai nhựa.', 'A plastic bottle.'))
-        ], q('Gỗ từ cây được dùng làm bàn ghế, nhà cửa và giấy viết.', 'Wood from trees is used for furniture, houses and paper.')),
+        ], q('Gỗ từ cây dùng để làm bàn ghế, nhà cửa và giấy viết.', 'Wood from trees is used for furniture, houses and paper.')),
         question('p-leftover', 'find-error', q('Bạn Minh lấy đầy một đĩa thịt rồi ăn dở, bỏ đi. Bạn làm sai ở đâu?', 'Minh takes a full plate of meat and throws half away. What is wrong?'), [
           choice(q('Không sai vì nhà có nhiều tiền', 'Nothing, his family has money'), q('Dù có tiền, bỏ phí thức ăn vẫn phí con vật và công nuôi trồng.', 'Even with money, wasting food wastes animals and farmers’ work.')),
           choice(q('Nên lấy thêm rau cho đĩa đầy hơn', 'He should add more vegetables too'), q('Chỉ nên lấy vừa đủ ăn. Lấy thêm rồi bỏ đi càng lãng phí.', 'Take only what you can finish. Taking more and throwing it away wastes more.')),
-          choice(q('Lấy quá nhiều, gây lãng phí thức ăn', 'He took too much and wasted food'), q('Đúng rồi. Lấy vừa đủ và ăn hết thì không phí thức ăn.', 'Right. Take just enough and finish it, so no food is wasted.'), true)
+          choice(q('Lấy quá nhiều, gây lãng phí thức ăn', 'He took too much and wasted food'), q('Lấy vừa đủ và ăn hết thì không phí thức ăn.', 'Right. Take just enough and finish it, so no food is wasted.'), true)
         ], q('Lấy thức ăn vừa đủ và ăn hết suất là dùng hợp lí thực vật và động vật.', 'Taking just enough food and finishing it uses plants and animals wisely.'),
         fig(card(g(200, 120, 1.5, PLATE) + g(340, 196, 1.1, D.kid('#60a5fa')), 220), q('Một đĩa còn nhiều miếng thịt ăn dở, cạnh đó là bạn Minh.', 'A plate with lots of half-eaten meat, next to Minh.'))),
         question('p-baby-fish', 'what-if', q('Nếu người ta bắt hết cá nhỏ ngoài sông, sau này sẽ ra sao?', 'If people catch all the baby fish in a river, what happens later?'), [
           choice(q('Cá con tự sinh ra gấp đôi ngay', 'Baby fish double right away'), q('Cá con bị bắt hết thì không còn cá lớn đẻ trứng. Sông dần hết cá.', 'With no baby fish to grow up and lay eggs, the river runs out of fish.')),
           choice(q('Nước sông sẽ trở nên sạch hơn', 'The river water gets cleaner'), q('Cá là một phần của dòng sông. Mất cá không làm nước sạch hơn.', 'Fish belong in the river. Losing them does not make the water cleaner.')),
-          choice(q('Cá không kịp lớn, sông sẽ hết cá', 'Fish cannot grow up and the river runs out'), q('Đúng rồi. Cá nhỏ cần thời gian lớn lên rồi mới đẻ trứng.', 'Right. Baby fish need time to grow up before they lay eggs.'), true)
+          choice(q('Cá không kịp lớn, sông sẽ hết cá', 'Fish cannot grow up and the river runs out'), q('Cá nhỏ cần thời gian lớn lên rồi mới đẻ trứng.', 'Right. Baby fish need time to grow up before they lay eggs.'), true)
         ], q('Không bắt cá quá nhỏ giúp cá có thời gian lớn lên và sinh sản tiếp.', 'Leaving baby fish alone lets them grow up and have young.'),
         fig(card('<path d="M0 90 Q200 74 400 90 V204 Q400 220 384 220 H16 Q0 220 0 204Z" fill="#7dd3fc"/>' + g(200, 110, 1.6, NET) +
           [[160, 130], [190, 140], [220, 132], [176, 158], [206, 162], [236, 150], [150, 150], [250, 128]].map(function (p) { return babyFish(p[0], p[1]); }).join(''), 220),
         q('Chiếc lưới mắt dày vớt cả đàn cá con nhỏ xíu dưới sông.', 'A fine net scoops up a whole group of tiny baby fish.'))),
         question('p-wild', 'explain', q('Việc làm nào giúp bảo vệ động vật hoang dã?', 'Which action helps protect wild animals?'), [
           choice(q('Mua chim rừng về nhốt trong lồng', 'Buy wild birds to keep in a cage'), q('Chim rừng cần bay ngoài trời. Mua chim rừng làm người ta bắt thêm chim.', 'Wild birds need the open sky. Buying them makes people catch more.')),
-          choice(q('Không mua đồ làm từ thú rừng', 'Do not buy things made from wild animals'), q('Đúng rồi. Không ai mua thì người ta thôi săn bắt.', 'Right. If nobody buys, people stop hunting.'), true),
+          choice(q('Không mua đồ làm từ thú rừng', 'Do not buy things made from wild animals'), q('Không ai mua thì người ta thôi săn bắt.', 'Right. If nobody buys, people stop hunting.'), true),
           choice(q('Đuổi bắt rùa nhỏ ở ven rừng', 'Catch small turtles near the forest'), q('Con vật nào cũng cần sống ở nơi tự nhiên. Không bắt chúng mới là bảo vệ.', 'Every wild animal needs its natural home. Leaving them alone protects them.'))
         ], q('Không săn bắt và không mua đồ làm từ thú rừng giúp bảo vệ động vật hoang dã.', 'No hunting and no buying wild animal goods help protect wildlife.')),
         question('p-small-plants', 'find-error', q('Bạn Hoa nói chỉ cần bảo vệ cây to, còn cỏ và cây nhỏ nhổ hết cũng được. Đúng không?', 'Hoa says only big trees matter and small plants can all be pulled up. Is she right?'), [
           choice(q('Đúng, vì cỏ không cho gỗ', 'Yes, because grass gives no wood'), q('Cây nhỏ và cỏ giữ đất, là thức ăn và chỗ trú cho sâu bọ, chim nhỏ.', 'Small plants and grass hold the soil and feed and shelter insects and small birds.')),
-          choice(q('Sai, vì cây nhỏ cũng có ích', 'No, small plants are useful too'), q('Đúng rồi. Cỏ và cây nhỏ cũng giữ đất và nuôi nhiều con vật nhỏ.', 'Right. Grass and small plants also hold soil and feed many small animals.'), true),
+          choice(q('Sai, vì cây nhỏ cũng có ích', 'No, small plants are useful too'), q('Cỏ và cây nhỏ cũng giữ đất và nuôi nhiều con vật nhỏ.', 'Right. Grass and small plants also hold soil and feed many small animals.'), true),
           choice(q('Đúng, vì cỏ mọc rất nhanh', 'Yes, because grass grows fast'), q('Dù mọc nhanh, cây nhỏ vẫn cần giữ gìn để bảo vệ đất và con vật nhỏ.', 'Even fast-growing plants protect the soil and support small animals.'))
         ], q('Mọi loài cây, từ cây to đến cỏ nhỏ, đều có ích trong tự nhiên.', 'All plants, from tall trees to small grass, are useful in nature.'),
         fig(card('<path d="M0 150 Q200 136 400 150 V204 Q400 220 384 220 H16 Q0 220 0 204Z" fill="#bbf7d0"/>' +
@@ -256,7 +256,7 @@
         question('p-school-trees', 'what-if', q('Nếu cả trường cùng trồng thêm nhiều cây xanh, sân trường sẽ ra sao?', 'If the whole school plants many more trees, how will the schoolyard change?'), [
           choice(q('Sân trường sẽ nóng và bụi hơn', 'Hotter and dustier'), q('Tán lá che nắng và cản bụi. Nhiều cây làm sân trường mát hơn.', 'Leaves give shade and trap dust. More trees make the yard cooler.')),
           choice(q('Cây lớn lên không có ích gì', 'The trees bring no benefit'), q('Cây xanh cho bóng mát, làm sạch không khí và là chỗ ở cho chim.', 'Trees give shade, clean the air and are homes for birds.')),
-          choice(q('Sân trường mát và trong lành hơn', 'Cooler yard and cleaner air'), q('Đúng rồi. Cây cho bóng mát và làm không khí trong lành.', 'Right. Trees give shade and make the air fresh.'), true)
+          choice(q('Sân trường mát và trong lành hơn', 'Cooler yard and cleaner air'), q('Cây cho bóng mát và làm không khí trong lành.', 'Right. Trees give shade and make the air fresh.'), true)
         ], q('Trồng thêm cây xanh mang lại bóng mát, không khí trong lành và chỗ ở cho con vật.', 'More trees bring shade, fresh air and homes for animals.'),
         fig(card('<path d="M0 120 H400 V204 Q400 220 384 220 H16 Q0 220 0 204Z" fill="#e7d3a1"/>' + g(110, 122, 1, SCHOOL) +
           hole(260, 160) + hole(330, 190) + hole(230, 200) + g(320, 150, 1, D.YOUNG, 'young') + g(370, 150, 1, D.YOUNG, 'young'), 220),
@@ -267,29 +267,29 @@
         questions: [
           question('a-blank-pages', 'real-world', q('Cuối năm học, vở của con còn nhiều trang trắng. Con nên làm gì?', 'At the end of the school year, your notebook has many blank pages. What should you do?'), [
             choice(q('Vứt vào thùng rác cho gọn cặp', 'Throw it in the bin'), q('Trang trắng vẫn viết nháp tốt. Vứt đi là phí gỗ cây làm giấy.', 'Blank pages are fine for rough work. Throwing them away wastes trees.')),
-            choice(q('Giữ lại làm giấy nháp năm sau', 'Keep it as scrap paper for next year'), q('Đúng rồi. Dùng hết giấy là tiết kiệm cây.', 'Right. Using all the paper saves trees.'), true),
+            choice(q('Giữ lại làm giấy nháp năm sau', 'Keep it as scrap paper for next year'), q('Dùng hết giấy là tiết kiệm cây.', 'Right. Using all the paper saves trees.'), true),
             choice(q('Xé vụn tung lên sân cho vui', 'Tear it up and throw it around for fun'), q('Xé giấy vừa xả rác vừa phí cây. Con hãy dùng hết trang trắng.', 'Tearing paper makes litter and wastes trees. Use the blank pages.'))
           ], q('Dùng nốt giấy trắng giúp tiết kiệm giấy và bớt chặt cây.', 'Using up blank pages saves paper and means fewer trees are cut.'),
           fig(card(g(200, 110, 2, NOTEBOOK_HALF), 220), q('Cuốn vở mở: trang trái viết kín, trang phải còn trắng.', 'An open notebook: the left page is written, the right page is blank.'))),
           question('a-market-bird', 'real-world', q('Ở chợ, con thấy người bán một chú chim rừng bị nhốt. Con nên nói gì với bố mẹ?', 'At the market, you see a wild bird in a cage for sale. What should you tell your parents?'), [
             choice(q('Mua về nhốt lồng cho vui nhà', 'Buy it to keep in a cage at home'), q('Mua chim rừng khiến người ta tiếp tục bắt thêm chim ngoài tự nhiên.', 'Buying wild birds makes people catch even more birds.')),
-            choice(q('Mua về nấu ăn thử cho biết', 'Buy it to try eating it'), q('Chim rừng là con vật hoang dã cần được bảo vệ, không mua bán hay ăn thịt.', 'Wild birds need protection. They should not be bought or eaten.')),
-            choice(q('Nhà mình đừng mua thú rừng ạ', 'Let us not buy wild animals'), q('Đúng rồi. Không ai mua thì người ta thôi bắt chim rừng.', 'Right. If nobody buys, people stop catching wild birds.'), true)
-          ], q('Không mua bán động vật hoang dã là cách thiết thực để bảo vệ chúng.', 'Not buying wild animals is a practical way to protect them.'),
+            choice(q('Mua về nấu ăn thử cho biết', 'Buy it to try eating it'), q('Chim rừng là con vật hoang dã, cần bảo vệ chứ không mua bán hay ăn thịt.', 'Wild birds need protection. They should not be bought or eaten.')),
+            choice(q('Nhà mình đừng mua thú rừng ạ', 'Let us not buy wild animals'), q('Không ai mua thì người ta thôi bắt chim rừng.', 'Right. If nobody buys, people stop catching wild birds.'), true)
+          ], q('Không mua bán động vật hoang dã là cách đơn giản để bảo vệ chúng.', 'Not buying wild animals is a practical way to protect them.'),
           fig(card(g(200, 128, 1.9, CAGE) + g(200, 140, 1.4, CAGED_BIRD), 220), q('Một chú chim rừng bị nhốt trong lồng nhỏ ở chợ.', 'A wild bird shut in a small cage at a market.'))),
           question('a-leftover-rice', 'real-world', q('Sau bữa tối, nhà con còn một hộp cơm thừa sạch. Làm thế nào là hợp lí nhất?', 'After dinner, your family has a clean box of leftover rice. What is the wisest choice?'), [
-            choice(q('Cất tủ lạnh để hôm sau ăn tiếp', 'Keep it in the fridge for tomorrow'), q('Đúng rồi. Cơm sạch cất tủ lạnh, hôm sau hâm nóng vẫn ngon.', 'Right. Clean rice kept in the fridge is still good tomorrow.'), true),
+            choice(q('Cất tủ lạnh để hôm sau ăn tiếp', 'Keep it in the fridge for tomorrow'), q('Cơm sạch cất tủ lạnh, hôm sau hâm nóng vẫn ngon.', 'Right. Clean rice kept in the fridge is still good tomorrow.'), true),
             choice(q('Đổ hết đi vì để mai mất ngon', 'Throw it all away now'), q('Cơm sạch cất tủ lạnh, hôm sau rang hay hâm nóng vẫn ngon, đỡ phí gạo.', 'Clean rice in the fridge can be fried or heated tomorrow, so no rice is wasted.')),
             choice(q('Lần sau nấu thật nhiều cho thừa', 'Next time, cook far too much'), q('Nấu vừa đủ ăn giúp tiết kiệm gạo và công sức của bác nông dân.', 'Cooking just enough saves rice and the farmers’ hard work.'))
           ], q('Cất cơm thừa sạch sẽ và nấu vừa đủ là dùng hợp lí thực vật.', 'Keeping clean leftovers and cooking just enough uses plant food wisely.'),
           fig(card(g(130, 130, 1.4, BOX) + arrow(196, 120, 256, 120, '#475569') + g(320, 116, 1.25, FRIDGE), 230), q('Hộp cơm đậy nắp, mũi tên chỉ vào tủ lạnh.', 'A closed box of rice with an arrow to the fridge.')))
         ],
-        mission: q('Cùng bố mẹ, con tìm ở nhà một thứ còn dùng tiếp được: vở còn trang trắng, thức ăn còn sạch. Cả nhà cùng dùng nốt nhé.', 'With your parents, find something at home that can still be used: a notebook with blank pages, clean leftover food. Use it up together.')
+        mission: q('Con cùng bố mẹ tìm ở nhà một thứ còn dùng được, như vở còn trang trắng hay thức ăn còn sạch. Cả nhà cùng dùng nốt nhé.', 'With your parents, find something at home that can still be used: a notebook with blank pages, clean leftover food. Use it up together.')
       },
       review: { cards: [
         review('gifts', q('Thực vật và động vật cho con người những gì?', 'What do plants and animals give people?'), q('Thức ăn, đồ dùng, thuốc và chỗ ở.', 'Food, goods, medicine and shelter.')),
         review('overuse', q('Khai thác cây và con vật quá mức thì sao?', 'What happens if we overuse plants and animals?'), q('Chúng sẽ ít dần hoặc mất hẳn.', 'They become scarce or disappear.')),
-        review('paper', q('Giấy vở được làm từ đâu?', 'Where does notebook paper come from?'), q('Từ gỗ của cây.', 'From the wood of trees.')),
+        review('paper', q('Giấy vở làm từ đâu?', 'Where does notebook paper come from?'), q('Từ gỗ của cây.', 'From the wood of trees.')),
         review('daily', q('Nêu hai cách dùng hợp lí thực vật mỗi ngày.', 'Name two daily ways to use plants wisely.'), q('Tiết kiệm giấy vở và không bỏ phí thức ăn.', 'Save paper and do not waste food.')),
         review('hunt', q('Vì sao không nên săn bắt động vật hoang dã?', 'Why should we not hunt wild animals?'), q('Để chúng không ít dần rồi mất hẳn.', 'So they do not become rare and disappear.')),
         review('trees', q('Trồng thêm cây xanh mang lại lợi ích gì?', 'What do new trees give us?'), q('Bóng mát, không khí sạch và chỗ ở cho chim thú.', 'Shade, clean air and homes for animals.'))

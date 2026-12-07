@@ -179,7 +179,7 @@
             prompt: q('Bộ phận nào đưa tin từ mắt, tai, da về não và tuỷ sống?', 'Which part carries messages from the eyes, ears and skin to the brain and spinal cord?'),
             figure: { svg: picNums, alt: q('Cơ thể bạn nhỏ đánh số 1, 2, 3, chưa ghi tên.', 'A child’s body with the numbers 1, 2, 3 and no names.') },
             options: [
-              { text: q('Các dây thần kinh', 'The nerves'), correct: true, feedback: q('Đúng rồi. Dây thần kinh giống như đường dây dẫn tin đi khắp cơ thể.', 'Right. Nerves are like cables that carry messages all over the body.') },
+              { text: q('Các dây thần kinh', 'The nerves'), correct: true, feedback: q('Dây thần kinh giống như đường dây dẫn tin đi khắp cơ thể.', 'Right. Nerves are like cables that carry messages all over the body.') },
               { text: q('Xương cánh tay', 'Arm bones'), feedback: q('Xương nâng đỡ cơ thể, không truyền tin. Các dây thần kinh mới làm nhiệm vụ đưa tin.', 'Bones hold the body up but do not carry messages. The nerves carry the messages.') },
               { text: q('Dạ dày trong bụng', 'The stomach'), feedback: q('Dạ dày thuộc cơ quan tiêu hoá. Các dây thần kinh mới truyền tin trong cơ thể.', 'The stomach belongs to the digestive system. The nerves carry messages in the body.') }
             ],
@@ -193,12 +193,12 @@
             prompt: q('Việc làm nào dưới đây giúp bảo vệ cơ quan thần kinh của con?', 'Which habit below helps protect your nervous system?'),
             figure: { svg: picHelmetBike, alt: q('Bạn nhỏ đội mũ bảo hiểm màu xanh lá, ngồi trên xe đạp màu đỏ.', 'A child in a green helmet sits on a red bicycle.') },
             options: [
-              { text: q('Ngủ đủ giấc và đội mũ bảo hiểm', 'Sleep enough and wear a helmet'), correct: true, feedback: q('Đúng rồi. Ngủ đủ giúp não nghỉ, mũ bảo hiểm che chở đầu và não.', 'Right. Sleep lets the brain rest, and a helmet guards the head and brain.') },
+              { text: q('Ngủ đủ giấc và đội mũ bảo hiểm', 'Sleep enough and wear a helmet'), correct: true, feedback: q('Ngủ đủ giúp não nghỉ, mũ bảo hiểm che chở đầu và não.', 'Right. Sleep lets the brain rest, and a helmet guards the head and brain.') },
               { text: q('Thức khuya chơi điện thoại mỗi tối', 'Stay up late playing phone games'), feedback: q('Thức khuya làm não không được nghỉ, hôm sau con dễ mệt và khó tập trung học bài.', 'Staying up late tires your brain, so it is hard to focus the next day.') },
               { text: q('Chạy xe đạp thật nhanh không đội mũ', 'Ride fast without a helmet'), feedback: q('Ngã xe rất dễ va đầu làm tổn thương não. Con luôn đội mũ bảo hiểm khi đi xe.', 'A fall can hurt your head and brain. Always wear a helmet when riding.') }
             ],
             explain: q('Ngủ đủ, vui chơi điều độ và đội mũ bảo hiểm giúp bảo vệ não và cơ quan thần kinh.', 'Enough sleep, balanced play and wearing a helmet protect your brain and nervous system.') } },
-          { type: 'callout', kind: 'model', text: q('Hình vẽ đơn giản. Dây thần kinh thật rất nhiều và rất mảnh, toả tới mọi chỗ trên cơ thể.',
+          { type: 'callout', kind: 'model', text: q('Hình vẽ làm gọn cho dễ nhìn. Dây thần kinh thật rất nhiều và mảnh, toả khắp cơ thể.',
             'The pictures are simple. Real nerves are many and very thin, and they reach every part of the body.') }
         ]
       },
@@ -228,7 +228,7 @@
             prompt: q('Ba bộ phận chính của cơ quan thần kinh là gì?', 'What are the three main parts of the nervous system?'),
             figure: { svg: picNums, alt: q('Cơ thể đánh số 1, 2, 3 ở đầu, lưng và tay chân.', 'A body numbered 1, 2, 3 at the head, the back and the arms and legs.') },
             options: [
-              { text: q('Não, tuỷ sống và dây thần kinh', 'Brain, spinal cord and nerves'), correct: true, feedback: q('Đúng rồi. Não ở trong hộp sọ, tuỷ sống ở trong cột sống, dây thần kinh toả khắp cơ thể.', 'Right. The brain is in the skull, the spinal cord in the backbone, and the nerves go all over the body.') },
+              { text: q('Não, tuỷ sống và dây thần kinh', 'Brain, spinal cord and nerves'), correct: true, feedback: q('Não ở trong hộp sọ, tuỷ sống ở trong cột sống, dây thần kinh toả khắp cơ thể.', 'Right. The brain is in the skull, the spinal cord in the backbone, and the nerves go all over the body.') },
               { text: q('Tim, phổi và mạch máu', 'Heart, lungs and blood vessels'), feedback: q('Tim và mạch máu thuộc cơ quan tuần hoàn. Cơ quan thần kinh gồm não, tuỷ sống và dây thần kinh.', 'The heart and vessels belong to circulation. The nervous system has the brain, spinal cord and nerves.') },
               { text: q('Miệng, dạ dày và ruột non', 'Mouth, stomach and small intestine'), feedback: q('Dạ dày và ruột thuộc cơ quan tiêu hoá. Cơ quan thần kinh gồm não, tuỷ sống và dây thần kinh.', 'Those belong to digestion. The nervous system has the brain, spinal cord and nerves.') }
             ],
@@ -238,7 +238,7 @@
             prompt: q('Bạn Nam nói khi đá cầu, tay chân tự cử động, không cần não. Bạn nói đúng hay sai?', 'Nam says that when he plays shuttlecock, his legs move by themselves without the brain. Right or wrong?'),
             figure: { svg: picShuttle, alt: q('Bạn Nam đang tâng cầu bằng chân trên sân trường.', 'Nam kicks a shuttlecock up with his foot in the schoolyard.') },
             options: [
-              { text: q('Sai, vì não điều khiển mọi hoạt động', 'Wrong, the brain controls all actions'), correct: true, feedback: q('Đúng rồi. Nhờ não mà mắt nhìn theo cầu và chân đá trúng.', 'Right. Thanks to the brain, your eyes follow the shuttlecock and your foot hits it.') },
+              { text: q('Sai, vì não điều khiển mọi hoạt động', 'Wrong, the brain controls all actions'), correct: true, feedback: q('Nhờ não mà mắt nhìn theo cầu và chân đá trúng.', 'Right. Thanks to the brain, your eyes follow the shuttlecock and your foot hits it.') },
               { text: q('Đúng, chỉ học toán mới cần tới não', 'Right, only maths needs the brain'), feedback: q('Não điều khiển cả học tập lẫn vận động. Nhờ não mà mắt nhìn cầu và chân đá trúng.', 'Your brain controls both studying and sports, guiding your eyes and feet together.') },
               { text: q('Đúng, đá cầu chỉ cần chân khoẻ', 'Right, you only need strong legs'), feedback: q('Chân khoẻ thôi chưa đủ. Chân phải nhận lệnh từ não qua dây thần kinh mới đá trúng cầu.', 'Strong legs are not enough. Your legs need orders from the brain, through the nerves, to hit the shuttlecock.') }
             ],
@@ -248,26 +248,26 @@
             prompt: q('Nếu ngón tay vô tình chạm vào ấm nước nóng, cơ quan thần kinh làm gì?', 'If your finger accidentally touches a hot kettle, what does your nervous system do?'),
             figure: { svg: picKettle, alt: q('Bàn tay bạn nhỏ vừa chạm nhẹ vào thành ấm nước đang bốc hơi nóng.', 'A child’s hand has just touched the side of a steaming hot kettle.') },
             options: [
-              { text: q('Truyền tin nhanh và lệnh tay rụt lại', 'Sends fast signals to pull back'), correct: true, feedback: q('Đúng rồi. Tin nóng đi rất nhanh, lệnh rụt tay ra ngay nên da không bị bỏng nặng.', 'Right. The hot message travels very fast and the order to pull back comes at once.') },
+              { text: q('Truyền tin nhanh và lệnh tay rụt lại', 'Sends fast signals to pull back'), correct: true, feedback: q('Tin nóng đi rất nhanh, lệnh rụt tay ra ngay nên da không bị bỏng nặng.', 'Right. The hot message travels very fast and the order to pull back comes at once.') },
               { text: q('Tay tự rụt, thần kinh không biết gì', 'Hand pulls back without nerves'), feedback: q('Da thấy nóng, dây thần kinh báo tin rất nhanh nên tay rụt lại.', 'The skin feels the heat, and the nerves send the message very fast, so the hand pulls back.') },
-              { text: q('Đợi một lúc lâu rồi mới báo tin', 'Waits a long time before reacting'), feedback: q('Tin nóng được truyền đi trong chớp mắt để bảo vệ da tay con khỏi bị bỏng.', 'Heat signals travel in a flash to protect your skin from getting burned.') }
+              { text: q('Đợi một lúc lâu rồi mới báo tin', 'Waits a long time before reacting'), feedback: q('Tin nóng truyền đi trong chớp mắt để bảo vệ da tay con khỏi bị bỏng.', 'Heat signals travel in a flash to protect your skin from getting burned.') }
             ],
             explain: q('Nhờ dây thần kinh và tuỷ sống truyền tin cực nhanh, tay con rụt lại ngay khi chạm vật nóng.', 'Fast signals along the nerves and spinal cord make your hand pull back from heat.') },
 
           { id: 'p-skull', type: 'mcq', kind: 'explain',
             prompt: q('Bộ phận nào nằm gọn trong hộp sọ và điều khiển mọi suy nghĩ của con?', 'Which part sits inside your skull and controls your thoughts?'),
             options: [
-              { text: q('Bộ não', 'The brain'), correct: true, feedback: q('Đúng rồi. Não nằm trong hộp sọ, được xương sọ cứng che chở.', 'Right. The brain sits inside the skull, guarded by hard bone.') },
+              { text: q('Bộ não', 'The brain'), correct: true, feedback: q('Não nằm trong hộp sọ, có xương sọ cứng che chở.', 'Right. The brain sits inside the skull, guarded by hard bone.') },
               { text: q('Tuỷ sống', 'The spinal cord'), feedback: q('Tuỷ sống nằm trong cột sống ở lưng. Bộ não mới nằm trong hộp sọ trên đầu.', 'The spinal cord is inside your backbone. The brain sits inside the skull.') },
               { text: q('Dây thần kinh', 'The nerves'), feedback: q('Dây thần kinh dẫn truyền tin khắp cơ thể. Bộ não trong hộp sọ mới điều khiển suy nghĩ.', 'Nerves carry messages around the body. The brain inside the skull guides your thoughts.') }
             ],
-            explain: q('Não nằm trong hộp sọ, được xương sọ cứng che chở và điều khiển mọi suy nghĩ, cử động.', 'The brain sits safely inside the skull and controls thoughts and actions.') },
+            explain: q('Não nằm trong hộp sọ, có xương sọ cứng che chở và điều khiển mọi suy nghĩ, cử động.', 'The brain sits safely inside the skull and controls thoughts and actions.') },
 
           { id: 'p-late', type: 'mcq', kind: 'find-error',
             prompt: q('Bạn Bình thức đến 12 giờ đêm chơi điện thoại và nói chẳng hại gì. Đúng không?', 'Binh stays up until midnight playing phone games and says it does no harm. Is he right?'),
             figure: { svg: picMidnight, alt: q('Đồng hồ chỉ 12 giờ đêm, bạn Bình vẫn ngồi nhìn màn hình điện thoại sáng.', 'The clock shows midnight and Binh is still looking at a bright phone screen.') },
             options: [
-              { text: q('Sai, thức khuya làm thần kinh mệt mỏi', 'Wrong, late nights tire the nerves'), correct: true, feedback: q('Đúng rồi. Ngủ sớm, đủ giấc thì não được nghỉ, hôm sau học tỉnh táo.', 'Right. Going to bed early lets the brain rest, so you stay sharp the next day.') },
+              { text: q('Sai, thức khuya làm thần kinh mệt mỏi', 'Wrong, late nights tire the nerves'), correct: true, feedback: q('Ngủ sớm, đủ giấc giúp não nghỉ ngơi, hôm sau con học tỉnh táo.', 'Right. Going to bed early lets the brain rest, so you stay sharp the next day.') },
               { text: q('Đúng, trẻ em ngủ ít vẫn khoẻ', 'Right, kids stay healthy with little sleep'), feedback: q('Cơ quan thần kinh cần ngủ đủ để phục hồi. Thức khuya làm con mệt mỏi và khó nhớ bài.', 'Your nervous system needs sleep to recover. Staying up late makes you tired and unfocused.') },
               { text: q('Đúng, chơi điện thoại giúp não nghỉ ngơi', 'Right, phone games rest the brain'), feedback: q('Ánh sáng màn hình và trò chơi làm não phải làm việc căng thẳng thêm vào ban đêm.', 'Bright screens and games keep your brain busy instead of letting it rest at night.') }
             ],
@@ -277,8 +277,8 @@
             prompt: q('Nếu con học bài lâu mà thấy mỏi mắt và đau đầu, con nên làm gì?', 'If you study for a long time and your eyes are tired and your head hurts, what should you do?'),
             figure: { svg: picDesk, alt: q('Bạn nhỏ đứng bên bàn học, xoa nhẹ mắt, cạnh cửa sổ nhìn ra cây xanh.', 'A child at a desk gently rubs one eye, next to a window with a green tree outside.') },
             options: [
-              { text: q('Nghỉ giải lao vài phút, nhìn ra xa', 'Take a short break and look far away'), correct: true, feedback: q('Đúng rồi. Nghỉ ngắn, nhìn cây xanh giúp mắt và não tỉnh táo lại.', 'Right. A short break and a look at the trees refresh your eyes and brain.') },
-              { text: q('Cố ngồi học liền thêm hai tiếng nữa', 'Keep studying two more hours straight'), feedback: q('Não làm việc quá lâu không nghỉ sẽ giảm hiệu quả. Nghỉ ngắn giúp đầu óc tỉnh táo lại.', 'Working nonstop tires the brain. A short break helps you think clearly again.') },
+              { text: q('Nghỉ giải lao vài phút, nhìn ra xa', 'Take a short break and look far away'), correct: true, feedback: q('Nghỉ ngắn, nhìn cây xanh giúp mắt và não tỉnh táo lại.', 'Right. A short break and a look at the trees refresh your eyes and brain.') },
+              { text: q('Cố ngồi học liền thêm hai tiếng nữa', 'Keep studying two more hours straight'), feedback: q('Não làm việc quá lâu không nghỉ sẽ mệt. Nghỉ ngắn giúp đầu óc tỉnh táo lại.', 'Working nonstop tires the brain. A short break helps you think clearly again.') },
               { text: q('Mở điện thoại chơi trò chơi ngay', 'Play phone games right away'), feedback: q('Nhìn màn hình càng làm mắt và não mệt thêm. Con nên đứng dậy vươn vai và nhìn cây xanh.', 'Screens tire your eyes and brain even more. Stretch and look at the trees instead.') }
             ],
             explain: q('Xen kẽ học tập với nghỉ ngơi ngắn giúp bảo vệ mắt và giữ cho cơ quan thần kinh khoẻ mạnh.', 'Mixing study with short breaks protects your eyes and keeps your nervous system healthy.') }
@@ -287,13 +287,13 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: q('Một ngày của con: đi học bằng xe máy, đi bộ ven đường và buổi tối ở nhà.', 'A day in your life: riding to school, walking by the road and the evening at home.'),
+        intro: q('Một ngày của con có lúc đi học bằng xe máy, đi bộ ven đường và buổi tối ở nhà.', 'A day in your life: riding to school, walking by the road and the evening at home.'),
         questions: [
           { id: 'a-helmet', type: 'mcq', kind: 'real-world',
-            prompt: q('Sáng nay bố chở con đi học bằng xe máy. Việc đầu tiên con cần làm trước khi xe chạy là gì?', 'This morning Dad takes you to school by motorbike. What should you do first, before the bike moves?'),
+            prompt: q('Sáng nay bố chở con đi học bằng xe máy. Trước khi xe chạy, con cần làm gì đầu tiên?', 'This morning Dad takes you to school by motorbike. What should you do first, before the bike moves?'),
             figure: { svg: picMoto, alt: q('Hai bố con đứng cạnh xe máy, mỗi người cầm một mũ bảo hiểm.', 'A father and child stand by a motorbike, each holding a helmet.') },
             options: [
-              { text: q('Đội mũ bảo hiểm và cài quai chắc', 'Put on a helmet and fasten it'), correct: true, feedback: q('Đúng rồi. Mũ đội vừa, cài quai chắc mới bảo vệ được hộp sọ và não.', 'Right. A helmet that fits and is fastened protects your skull and brain.') },
+              { text: q('Đội mũ bảo hiểm và cài quai chắc', 'Put on a helmet and fasten it'), correct: true, feedback: q('Mũ đội vừa, cài quai chắc mới bảo vệ được hộp sọ và não.', 'Right. A helmet that fits and is fastened protects your skull and brain.') },
               { text: q('Đội mũ hờ lên đầu, không cài quai', 'Wear it loosely without fastening'), feedback: q('Không cài quai thì mũ dễ văng ra khi xe phanh gấp, không bảo vệ được não con.', 'An unfastened helmet can fall off in a sudden stop and fail to protect your brain.') },
               { text: q('Quãng đường gần nên không cần đội mũ', 'Skip the helmet for a short ride'), feedback: q('Va chạm có thể xảy ra ở bất kì đâu. Đội mũ bảo hiểm luôn bảo vệ đầu con an toàn.', 'Accidents can happen anywhere. A helmet always keeps your head safe.') }
             ],
@@ -303,7 +303,7 @@
             prompt: q('Khi nghe tiếng còi xe vang lên phía sau lúc đi bộ ven đường, con phản ứng thế nào?', 'You are walking by the road and hear a horn behind you. What do you do?'),
             figure: { svg: picRoad, alt: q('Bạn nhỏ đi trên vỉa hè, phía sau trên đường có chiếc xe máy đang bấm còi đi tới.', 'A child walks on the pavement; behind, a motorbike on the road is coming and sounding its horn.') },
             options: [
-              { text: q('Đi sát vào vỉa hè, quan sát kĩ', 'Stay on the pavement and watch'), correct: true, feedback: q('Đúng rồi. Tai báo tin về não, não ra lệnh cho chân đưa con vào chỗ an toàn.', 'Right. Your ears tell your brain, and your brain moves your legs to a safe place.') },
+              { text: q('Đi sát vào vỉa hè, quan sát kĩ', 'Stay on the pavement and watch'), correct: true, feedback: q('Tai báo tin về não, não ra lệnh cho chân đưa con vào chỗ an toàn.', 'Right. Your ears tell your brain, and your brain moves your legs to a safe place.') },
               { text: q('Đứng yên giữa đường quay lại nhìn', 'Stop in the middle to look'), feedback: q('Tai nghe còi báo tin về não để con tránh vào nơi an toàn, không đứng giữa đường.', 'Your ears alert your brain so you move to safety instead of stopping on the road.') },
               { text: q('Chạy băng ngang qua đường thật nhanh', 'Run straight across the road'), feedback: q('Chạy băng ngang rất dễ va vào xe khác. Con đi sát lề hoặc lên vỉa hè an toàn hơn.', 'Running across is dangerous. Staying on the pavement is much safer.') }
             ],
@@ -312,13 +312,13 @@
           { id: 'a-evening', type: 'mcq', kind: 'real-world',
             prompt: q('Buổi tối trước ngày đi học, lịch sinh hoạt nào tốt nhất cho cơ quan thần kinh của con?', 'On the evening before a school day, which routine is best for your nervous system?'),
             options: [
-              { text: q('Học xong sớm, đọc truyện rồi đi ngủ', 'Finish early, read, then sleep early'), correct: true, feedback: q('Đúng rồi. Sinh hoạt điều độ, ngủ sớm giúp não nghỉ ngơi đủ.', 'Right. A steady routine and an early bedtime give your brain enough rest.') },
+              { text: q('Học xong sớm, đọc truyện rồi đi ngủ', 'Finish early, read, then sleep early'), correct: true, feedback: q('Sinh hoạt điều độ, ngủ sớm giúp não nghỉ ngơi đủ.', 'Right. A steady routine and an early bedtime give your brain enough rest.') },
               { text: q('Xem ti vi đến tận 11 giờ đêm', 'Watch TV until 11 at night'), feedback: q('Ngủ quá muộn khiến não thiếu thời gian nghỉ ngơi. Trẻ lớp 3 nên đi ngủ sớm.', 'Sleeping too late leaves your brain tired. Third graders should go to bed early.') },
               { text: q('Vừa ăn tối vừa chơi điện tử', 'Play video games while eating'), feedback: q('Vừa ăn vừa nhìn màn hình làm não căng thẳng và ăn không ngon miệng.', 'Watching screens while eating stresses your brain and spoils your meal.') }
             ],
             explain: q('Sinh hoạt điều độ và ngủ đủ giấc mỗi đêm giúp cơ quan thần kinh luôn khoẻ mạnh.', 'A steady routine and enough sleep each night keep your nervous system healthy.') }
         ],
-        mission: q('**Thử ở nhà:**\n1. Nhắm mắt, nhờ bố mẹ chạm nhẹ vào tay con. Con có biết chỗ được chạm không? Da báo tin về não đấy.\n2. Tối nay, cùng bố mẹ đặt giờ đi ngủ trước 9 giờ 30.\n3. Kiểm tra mũ bảo hiểm của con: đội vừa đầu, cài quai chắc chắn.',
+        mission: q('**Thử ở nhà:**\n1. Con nhắm mắt, nhờ bố mẹ chạm nhẹ vào tay. Con có biết bố mẹ chạm chỗ nào không? Da báo tin về não đấy.\n2. Tối nay, con cùng bố mẹ hẹn giờ đi ngủ trước 9 giờ 30.\n3. Con kiểm tra mũ bảo hiểm xem có vừa đầu và cài quai chắc chưa.',
           '**Try at home:**\n1. Close your eyes and ask a parent to touch your arm gently. Can you tell where? Your skin told your brain.\n2. Tonight, set a bedtime before 9:30 with your parents.\n3. Check your helmet: it fits your head and the strap is done up.')
       },
 
