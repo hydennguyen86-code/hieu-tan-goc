@@ -35,7 +35,7 @@
   /* a slab of metal: 70 x 30 = one 10 cm3 piece in the bar pictures */
   function slab(cx, y, fill, label, textFill) {
     return rect(cx - 35, y, 70, 30, fill, EDGE, 3) +
-      (label ? '<text x="' + cx + '" y="' + (y + 21) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + (textFill || '#fff') + '">' + label + '</text>' : '');
+      (label ? '<text x="' + cx + '" y="' + (y + 21) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + (textFill || '#fff') + '">' + label + '</text>' : '');
   }
   /* measuring cylinder: inner left x, inner width w, bottom y, px per mL, water level (mL); ticks every 10 mL, numbers every 20 */
   function cylinder(x, w, bottom, px, level, opts) {
@@ -49,9 +49,9 @@
     for (var i = 10; i <= 100; i += 10) {
       var y = bottom - i * px;
       s += line(x, y, x + (i % 20 ? 8 : 15), y, EDGE, 2);
-      if (!opts.noNumbers && i % 20 === 0) s += '<text x="' + (x - 6) + '" y="' + (y + 6) + '" text-anchor="end" font-size="16" font-weight="700" fill="' + EDGE + '">' + i + '</text>';
+      if (!opts.noNumbers && i % 20 === 0) s += '<text x="' + (x - 6) + '" y="' + (y + 6) + '" text-anchor="end" font-size="18" font-weight="700" fill="' + EDGE + '">' + i + '</text>';
     }
-    if (!opts.noNumbers) s += '<text x="' + (x + w + 6) + '" y="' + (top + 6) + '" font-size="16" font-weight="800" fill="' + EDGE + '">mL</text>';
+    if (!opts.noNumbers) s += '<text x="' + (x + w + 6) + '" y="' + (top + 6) + '" font-size="18" font-weight="800" fill="' + EDGE + '">mL</text>';
     return s;
   }
   /* a pebble whose drawn area is a x b x PI */
@@ -79,7 +79,7 @@
     ironBar(70, 1) + scale(70, 170, '78 g') +
     ironBar(200, 2) + scale(200, 170, '156 g') +
     ironBar(330, 3) + scale(330, 170, '234 g') +
-    T(200, 240, 'V gấp 2, gấp 3 → m gấp 2, gấp 3', 'V × 2, × 3 → m × 2, × 3', { size: 17, weight: 800, fill: BLUE }), 266);
+    T(200, 240, 'V gấp 2, gấp 3 → m gấp 2, gấp 3', 'V × 2, × 3 → m × 2, × 3', { size: 18, weight: 800, fill: BLUE }), 266);
 
   /* Chain 1b: 78/10 = 156/20 = 234/30 = 7,8 (m in g over V in cm3) */
   function frac(cx, top, bottom) {
@@ -88,7 +88,7 @@
   function eq(x) { return T(x, 98, '=', '=', { size: 22, weight: 800, fill: INK }); }
   var picRatio = pic(
     T(200, 32, 'Chia m cho V', 'Divide m by V', { size: 18, weight: 800, fill: INK }) +
-    T(34, 80, 'm (g)', 'm (g)', { size: 16, weight: 800, fill: MUTED }) + T(34, 117, 'V (cm³)', 'V (cm³)', { size: 16, weight: 800, fill: MUTED }) +
+    T(34, 80, 'm (g)', 'm (g)', { size: 18, weight: 800, fill: MUTED }) + T(34, 117, 'V (cm³)', 'V (cm³)', { size: 18, weight: 800, fill: MUTED }) +
     frac(100, '78', '10') + eq(136) + frac(172, '156', '20') + eq(208) + frac(244, '234', '30') + eq(280) +
     T(343, 99, '7,8 g/cm³', '7.8 g/cm³', { size: 20, weight: 800, fill: BLUE }) +
     rect(40, 152, 28, 28, FE, EDGE, 3) +
@@ -96,7 +96,7 @@
 
   /* Chain 1c: the same 10 cm3 of aluminium, iron, copper: 27 g, 78 g, 89 g */
   function metal(cx, fill, textFill, reading, d, vi, en) {
-    return T(cx, 92, d.vi, d.en, { size: 16, weight: 800, fill: BLUE }) + slab(cx, 140, fill, '10 cm³', textFill) + scale(cx, 170, reading) +
+    return T(cx, 92, d.vi, d.en, { size: 18, weight: 800, fill: BLUE }) + slab(cx, 140, fill, '10 cm³', textFill) + scale(cx, 170, reading) +
       T(cx, 238, vi, en, { size: 18, weight: 800, fill: INK });
   }
   var picDiffSub = pic(
@@ -112,24 +112,24 @@
     T(36, 140, 'D: khối lượng riêng', 'D: density', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
     T(36, 184, 'm: khối lượng', 'm: mass', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
     T(36, 228, 'V: thể tích', 'V: volume', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
-    T(316, 140, 'đơn vị', 'units', { size: 17, weight: 700, fill: MUTED }) +
+    T(316, 140, 'đơn vị', 'units', { size: 18, weight: 700, fill: MUTED }) +
     T(316, 184, 'kg/m³', 'kg/m³', { size: 22, weight: 800, fill: GREEN }) +
     T(316, 228, 'g/cm³', 'g/cm³', { size: 22, weight: 800, fill: GREEN }), 256);
 
   /* Figure: cut an iron bar of 40 cm3 / 312 g in half: two bars of 20 cm3 / 156 g; D = 7,8 g/cm3 for all (312/40 = 156/20 = 7,8) */
   var picCut = pic(
-    T(200, 26, 'D = 312/40 = 7,8 g/cm³', 'D = 312/40 = 7.8 g/cm³', { size: 17, weight: 800, fill: BLUE }) +
+    T(200, 26, 'D = 312/40 = 7,8 g/cm³', 'D = 312/40 = 7.8 g/cm³', { size: 18, weight: 800, fill: BLUE }) +
     T(52, 86, '40 cm³', '40 cm³', { size: 18, weight: 800, fill: INK }) +
     rect(100, 56, 200, 50, FE, EDGE, 4) +
     T(350, 86, '312 g', '312 g', { size: 18, weight: 800, fill: INK }) +
     line(200, 48, 200, 114, RED, 4, '7 5') +
     arr(176, 118, 116, 142, MUTED, 4) + arr(224, 118, 284, 142, MUTED, 4) +
     rect(50, 148, 100, 50, FE, EDGE, 4) + rect(250, 148, 100, 50, FE, EDGE, 4) +
-    T(100, 170, '20 cm³', '20 cm³', { size: 17, weight: 800, fill: '#fff' }) + T(100, 192, '156 g', '156 g', { size: 17, weight: 800, fill: '#fff' }) +
-    T(300, 170, '20 cm³', '20 cm³', { size: 17, weight: 800, fill: '#fff' }) + T(300, 192, '156 g', '156 g', { size: 17, weight: 800, fill: '#fff' }) +
-    T(100, 226, 'D = 7,8 g/cm³', 'D = 7.8 g/cm³', { size: 17, weight: 800, fill: BLUE }) +
-    T(300, 226, 'D = 7,8 g/cm³', 'D = 7.8 g/cm³', { size: 17, weight: 800, fill: BLUE }) +
-    T(200, 274, 'm và V cùng giảm một nửa, D giữ nguyên', 'm and V both halve: D stays the same', { size: 17, weight: 800, fill: INK }), 302);
+    T(100, 170, '20 cm³', '20 cm³', { size: 18, weight: 800, fill: '#fff' }) + T(100, 192, '156 g', '156 g', { size: 18, weight: 800, fill: '#fff' }) +
+    T(300, 170, '20 cm³', '20 cm³', { size: 18, weight: 800, fill: '#fff' }) + T(300, 192, '156 g', '156 g', { size: 18, weight: 800, fill: '#fff' }) +
+    T(100, 226, 'D = 7,8 g/cm³', 'D = 7.8 g/cm³', { size: 18, weight: 800, fill: BLUE }) +
+    T(300, 226, 'D = 7,8 g/cm³', 'D = 7.8 g/cm³', { size: 18, weight: 800, fill: BLUE }) +
+    T(200, 274, 'm và V cùng giảm một nửa, D giữ nguyên', 'm and V both halve: D stays the same', { size: 18, weight: 800, fill: INK }), 302);
 
   /* Chain 2a: 1 m3 = 100 cm x 100 cm x 100 cm = 1 000 000 cm3 of water = 1 000 000 g = 1000 kg */
   var picM3 = pic(
@@ -137,11 +137,11 @@
     '<path d="M20,80 L48,52 L178,52 L150,80 Z" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3" stroke-linejoin="round"/>' +
     '<path d="M150,80 L178,52 L178,182 L150,210 Z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="3" stroke-linejoin="round"/>' +
     rect(20, 80, 130, 130, WATER, BLUE, 0) +
-    T(85, 234, '100 cm', '100 cm', { size: 16, weight: 800, fill: INK }) +
+    T(85, 234, '100 cm', '100 cm', { size: 18, weight: 800, fill: INK }) +
     T(290, 40, 'Nước', 'Water', { size: 18, weight: 800, fill: INK }) +
     T(290, 100, '1 cm³ → 1 g', '1 cm³ → 1 g', { size: 20, weight: 800, fill: INK }) +
-    T(290, 146, '1 m³ = 1 000 000 cm³', '1 m³ = 1 000 000 cm³', { size: 17, weight: 800, fill: INK }) +
-    T(290, 190, '1 m³ → 1 000 000 g', '1 m³ → 1 000 000 g', { size: 17, weight: 800, fill: INK }) +
+    T(290, 146, '1 m³ = 1 000 000 cm³', '1 m³ = 1 000 000 cm³', { size: 18, weight: 800, fill: INK }) +
+    T(290, 190, '1 m³ → 1 000 000 g', '1 m³ → 1 000 000 g', { size: 18, weight: 800, fill: INK }) +
     T(290, 232, '= 1000 kg', '= 1000 kg', { size: 22, weight: 800, fill: GREEN }), 254);
 
   /* Chain 2b: g/cm3 x 1000 = kg/m3 */
@@ -160,9 +160,9 @@
       ['Sắt', 'Iron', 7800, FE, '7800'], ['Đồng', 'Copper', 8900, CU, '8900']];
     return rows.map(function (r, i) {
       var yc = 80 + i * 44, L = +(r[2] * 240 / 9000).toFixed(1);
-      return T(100, yc + 5, r[0], r[1], { size: 17, weight: 800, fill: INK, anchor: 'end' }) +
+      return T(100, yc + 5, r[0], r[1], { size: 18, weight: 800, fill: INK, anchor: 'end' }) +
         rect(110, yc - 11, L, 22, r[3], EDGE, 3) +
-        T(110 + L + 6, yc + 6, r[4], r[4], { size: 16, weight: 800, fill: INK, anchor: 'start' });
+        T(110 + L + 6, yc + 6, r[4], r[4], { size: 18, weight: 800, fill: INK, anchor: 'start' });
     }).join('');
   }
   var picBars = pic(T(200, 28, 'Khối lượng riêng (kg/m³)', 'Density (kg/m³)', { size: 18, weight: 800, fill: INK }) + bars(), 290);
@@ -172,14 +172,14 @@
   var picWeigh = pic(
     T(200, 34, 'Bước 1: cân để đo m', 'Step 1: weigh it to get m', { size: 19, weight: 800, fill: INK }) +
     pebble(200, 128, 34, 22) + scale(200, 150, '52 g', 170) +
-    T(200, 224, 'cân khi sỏi còn khô', 'weigh while the pebble is dry', { size: 17, weight: 700, fill: MUTED }), 250);
+    T(200, 224, 'cân khi sỏi còn khô', 'weigh while the pebble is dry', { size: 18, weight: 700, fill: MUTED }), 250);
   var picCyl = pic(
     T(200, 30, 'Bước 2: thả chìm, đọc nước dâng', 'Step 2: sink it, read the rise', { size: 18, weight: 800, fill: INK }) +
     cylinder(70, 60, 220, 1.4, 50) +
     cylinder(260, 60, 220, 1.4, 70, { before: 50, inside: pebble(290, 199.4, 26, 20.6) }) +
     arr(150, 150, 206, 150, MUTED, 4) +
-    T(100, 252, 'V₁ = 50 mL', 'V₁ = 50 mL', { size: 17, weight: 800, fill: INK }) +
-    T(290, 252, 'V₂ = 70 mL', 'V₂ = 70 mL', { size: 17, weight: 800, fill: INK }) +
+    T(100, 252, 'V₁ = 50 mL', 'V₁ = 50 mL', { size: 18, weight: 800, fill: INK }) +
+    T(290, 252, 'V₂ = 70 mL', 'V₂ = 70 mL', { size: 18, weight: 800, fill: INK }) +
     T(200, 290, 'V = 70 − 50 = 20 cm³', 'V = 70 − 50 = 20 cm³', { size: 20, weight: 800, fill: BLUE }), 306);
   var picCalc = pic(
     T(200, 38, 'Bước 3: tính D', 'Step 3: work out D', { size: 19, weight: 800, fill: INK }) +
@@ -190,7 +190,7 @@
   /* Summary map (400 wide so labels stay readable on a phone) */
   var figMap = (function () {
     function cell(x, y, w, h, inner, vi, en, stroke) {
-      return rect(x, y, w, h, '#fff', stroke, 16) + inner + T(x + w / 2, y + h - 34, vi, en, { size: 17, weight: 800, fill: INK });
+      return rect(x, y, w, h, '#fff', stroke, 16) + inner + T(x + w / 2, y + h - 34, vi, en, { size: 18, weight: 800, fill: INK });
     }
     var s = '<svg viewBox="0 0 400 660" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="660" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,112 L100,130"/><path d="M200,112 L300,130"/><path d="M200,112 L200,502"/></g>';
@@ -201,7 +201,7 @@
     /* 2: different substance, different D (aluminium 2700, iron 7800, copper 8900; 100 px for 9000) */
     var b = '';
     [[2700, AL, 'Al', INK], [7800, FE, 'Fe', '#fff'], [8900, CU, 'Cu', '#fff']].forEach(function (r, i) { var hh = +(r[0] * 100 / 9000).toFixed(1); b += rect(240 + i * 46, 244 - hh, 30, hh, r[1], EDGE, 2) +
-      '<text x="' + (255 + i * 46) + '" y="238" text-anchor="middle" font-size="16" font-weight="800" fill="' + r[3] + '">' + r[2] + '</text>'; });
+      '<text x="' + (255 + i * 46) + '" y="238" text-anchor="middle" font-size="18" font-weight="800" fill="' + r[3] + '">' + r[2] + '</text>'; });
     s += cell(208, 130, 184, 170, b + line(228, 244, 372, 244, EDGE, 2), 'Chất khác: D khác', 'Other substance: other D', BLUE);
     /* 3: units */
     s += cell(8, 316, 184, 170, T(100, 370, '1 g/cm³', '1 g/cm³', { size: 22, weight: 800, fill: PURPLE }) + T(100, 406, '= 1000 kg/m³', '= 1000 kg/m³', { size: 20, weight: 800, fill: PURPLE }),
@@ -220,7 +220,7 @@
 
   KL.registerLesson({
     id: 'p8-density',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Cái nồi nhôm nặng hơn cái đinh sắt, sao người ta vẫn nói “sắt nặng hơn nhôm”? Muốn so các chất nặng nhẹ cho công bằng thì làm thế nào?',
       'An aluminium pot is heavier than an iron nail, so why do people say "iron is heavier than aluminium"? How do we compare substances fairly?'),

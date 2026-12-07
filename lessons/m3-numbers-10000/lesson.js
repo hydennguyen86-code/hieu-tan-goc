@@ -178,26 +178,26 @@
   /* ---------- summary map: the whole lesson around 10 000 ---------- */
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
-      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 146, title[0], title[1], { size: 24, weight: 800, fill: INK }) + T(x + 165, y + 202, sum[0], sum[1], { size: 26, weight: 800, fill: ink });
+      return '<rect x="' + x + '" y="' + y + '" width="368" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 184, y + 146, title[0], title[1], { size: 24, weight: 800, fill: INK }) + T(x + 184, y + 202, sum[0], sum[1], { size: 26, weight: 800, fill: ink });
     }
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>', i, inner = '';
-    for (i = 0; i < 10; i++) inner += SH.rod(52 + i * 11, 40, 7);
-    inner += arrow(176, 75, 214, 75, MUTED) + SH.flat(226, 40, 7);
-    s += cell(20, 20, inner, ['10 nhỏ đổi 1 lớn', '10 small make 1 big'], ['10 chục = 1 trăm', '10 tens = 1 hundred'], TE.ink, HU.ink);
+    var s = '<svg viewBox="0 0 400 1140" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1140" fill="#f8fafc"/>', i, inner = '';
+    s += '<circle cx="200" cy="60" r="46" fill="' + TH.fill + '" stroke="' + TH.ink + '" stroke-width="4"/>' + num(200, 69, '10 000', 24, TH.ink);
+    for (i = 0; i < 10; i++) inner += SH.rod(68 + i * 11, 144, 7);
+    inner += arrow(192, 179, 230, 179, MUTED) + SH.flat(242, 144, 7);
+    s += cell(16, 124, inner, ['10 nhỏ đổi 1 lớn', '10 small make 1 big'], ['10 chục = 1 trăm', '10 tens = 1 hundred'], TE.ink, HU.ink);
     inner = '';
-    M.PLACES.forEach(function (p, k) { var x = 445 + k * 66; inner += rect(x, 50, 60, 72, p.fill, p.ink, 3, 8) + num(x + 30, 102, String(M.digitAt(5327, p.id)), 42, p.ink); });
-    s += cell(410, 20, inner, ['Mỗi hàng một chữ số', 'One digit per place'], ['5 327', '5 327'], TH.ink, INK);
-    inner = '<text x="185" y="350" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">5 <tspan fill="' + RED + '">0</tspan>99</text>' +
-      '<text x="185" y="402" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">5 <tspan fill="' + RED + '">1</tspan>00</text>';
-    s += cell(20, 300, inner, ['So từ hàng nghìn', 'Compare from the left'], ['5 099 < 5 100', '5 099 < 5 100'], BLUE, BLUE);
-    inner = '<line x1="440" y1="370" x2="710" y2="370" stroke="' + INK + '" stroke-width="3"/>' +
-      '<line x1="465" y1="354" x2="465" y2="386" stroke="' + INK + '" stroke-width="5"/><line x1="685" y1="354" x2="685" y2="386" stroke="' + INK + '" stroke-width="5"/>' +
-      '<line x1="575" y1="358" x2="575" y2="382" stroke="' + INK + '" stroke-width="3" stroke-dasharray="5 4"/>' +
-      '<circle cx="575" cy="370" r="9" fill="' + RED + '"/>' + arrow(583, 342, 680, 342, GREEN) + num(575, 328, '4 350', 24, RED) +
-      num(465, 414, '4 300', 22, INK) + num(685, 414, '4 400', 22, GREEN);
-    s += cell(410, 300, inner, ['Từ 5 thì làm tròn lên', '5 or more: round up'], ['4 350 → 4 400', '4 350 → 4 400'], ORANGE, GREEN);
-    s += '<circle cx="380" cy="280" r="46" fill="' + TH.fill + '" stroke="' + TH.ink + '" stroke-width="4"/>' + num(380, 289, '10 000', 24, TH.ink);
+    M.PLACES.forEach(function (p, k) { var x = 70 + k * 66; inner += rect(x, 408, 60, 72, p.fill, p.ink, 3, 8) + num(x + 30, 460, String(M.digitAt(5327, p.id)), 42, p.ink); });
+    s += cell(16, 378, inner, ['Mỗi hàng một chữ số', 'One digit per place'], ['5 327', '5 327'], TH.ink, INK);
+    inner = '<text x="200" y="682" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">5 <tspan fill="' + RED + '">0</tspan>99</text>' +
+      '<text x="200" y="734" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">5 <tspan fill="' + RED + '">1</tspan>00</text>';
+    s += cell(16, 632, inner, ['So từ hàng nghìn', 'Compare from the left'], ['5 099 < 5 100', '5 099 < 5 100'], BLUE, BLUE);
+    inner = '<line x1="65" y1="956" x2="335" y2="956" stroke="' + INK + '" stroke-width="3"/>' +
+      '<line x1="90" y1="940" x2="90" y2="972" stroke="' + INK + '" stroke-width="5"/><line x1="310" y1="940" x2="310" y2="972" stroke="' + INK + '" stroke-width="5"/>' +
+      '<line x1="200" y1="944" x2="200" y2="968" stroke="' + INK + '" stroke-width="3" stroke-dasharray="5 4"/>' +
+      '<circle cx="200" cy="956" r="9" fill="' + RED + '"/>' + arrow(208, 928, 305, 928, GREEN) + num(200, 914, '4 350', 24, RED) +
+      num(90, 1000, '4 300', 22, INK) + num(310, 1000, '4 400', 22, GREEN);
+    s += cell(16, 886, inner, ['Từ 5 thì làm tròn lên', '5 or more: round up'], ['4 350 → 4 400', '4 350 → 4 400'], ORANGE, GREEN);
     return s + '</svg>';
   })();
 
@@ -214,7 +214,7 @@
 
   KL.registerLesson({
     id: 'm3-numbers-10000',
-    version: 3,
+    version: 4,
     minutes: 20,
     summary: q('Cô đọc “hai nghìn không trăm linh năm”, con viết thế nào? Cùng xây số bằng khối đếm đến 10 000.', 'The teacher says “two thousand five”. How do you write it? Build numbers up to 10 000 with blocks.'),
 

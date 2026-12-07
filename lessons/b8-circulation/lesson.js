@@ -17,7 +17,7 @@
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
   }
-  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 17, weight: 700, fill: color || INK, anchor: anchor }); }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK, anchor: anchor }); }
   function box(x, y, w, h, stroke, fill) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + (fill || '#fff') + '" stroke="' + stroke + '" stroke-width="2.5"/>';
   }
@@ -43,18 +43,18 @@
   /* ---------------- hook: from the legs back to the heart, then where? ---------------- */
   var picHook = pic(
     runner(66, 40, '#16a34a') +
-    arrow(96, 150, 146, 124, POOR, 5) + lab(92, 196, 'máu nghèo O₂', 'O₂-poor blood', POOR, 15) +
+    arrow(96, 150, 146, 124, POOR, 5) + lab(92, 196, 'máu nghèo O₂', 'O₂-poor blood', POOR, 18) +
     heartIcon(196, 112, 0.85) +
     box(298, 16, 92, 46, '#cbd5e1') + box(298, 88, 92, 46, '#cbd5e1') + box(298, 160, 92, 46, '#cbd5e1') +
-    lab(344, 38, 'não', 'brain', INK, 16) + lab(344, 110, 'phổi', 'lungs', INK, 16) + lab(344, 182, 'chân', 'legs', INK, 16) +
+    lab(344, 38, 'não', 'brain', INK, 18) + lab(344, 110, 'phổi', 'lungs', INK, 18) + lab(344, 182, 'chân', 'legs', INK, 18) +
     line(240, 96, 292, 46, MUTED, 3, ' stroke-dasharray="6 5"') + line(246, 112, 292, 112, MUTED, 3, ' stroke-dasharray="6 5"') + line(240, 128, 292, 180, MUTED, 3, ' stroke-dasharray="6 5"') +
     T(262, 62, '?', '?', { size: 22, weight: 800, fill: PURPLE }) + T(268, 104, '?', '?', { size: 22, weight: 800, fill: PURPLE }) + T(262, 172, '?', '?', { size: 22, weight: 800, fill: PURPLE }), 222);
 
   /* ---------------- why: chain 1, the heart ---------------- */
   var picHeart = pic(heartBig({ colour: 'plain' }), 344);
   var picHalves = pic(heartBig({ colour: 'o2' }) +
-    lab(124, 252, 'máu nghèo O₂', 'O₂-poor blood', POOR, 15) + lab(276, 252, 'máu giàu O₂', 'O₂-rich blood', RICH, 15) +
-    arrow(200, 340, 200, 290, HEART_EDGE, 4) + lab(200, 360, 'vách ngăn', 'the septum (dividing wall)', HEART_EDGE, 16), 386);
+    lab(124, 252, 'máu nghèo O₂', 'O₂-poor blood', POOR, 18) + lab(276, 252, 'máu giàu O₂', 'O₂-rich blood', RICH, 18) +
+    arrow(200, 340, 200, 290, HEART_EDGE, 4) + lab(200, 360, 'vách ngăn', 'the septum (dividing wall)', HEART_EDGE, 18), 386);
 
   function valvePanel(cx, phase) {
     var s = '<rect x="' + (cx - 62) + '" y="30" width="82" height="54" rx="12" fill="#fff1f2" stroke="' + HEART_EDGE + '" stroke-width="3"/>' +   // atrium
@@ -75,16 +75,16 @@
   }
   var picValves = pic(valvePanel(100, 'atrium') + valvePanel(300, 'ventricle') +
     '<line x1="200" y1="14" x2="200" y2="246" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' +
-    lab(100, 206, 'Tâm nhĩ co: van mở', 'Atrium squeezes: valve open', INK, 15) + lab(300, 206, 'Tâm thất co: van đóng', 'Ventricle squeezes: valve shut', INK, 15) +
-    lab(100, 240, 'máu xuống tâm thất', 'blood goes down', RICH, 14) + lab(300, 240, 'máu ra động mạch', 'blood goes out', RICH, 14), 262);
+    lab(100, 206, 'Tâm nhĩ co: van mở', 'Atrium squeezes: valve open', INK, 18) + lab(300, 206, 'Tâm thất co: van đóng', 'Ventricle squeezes: valve shut', INK, 18) +
+    lab(100, 240, 'máu xuống tâm thất', 'blood goes down', RICH, 18) + lab(300, 240, 'máu ra động mạch', 'blood goes out', RICH, 18), 262);
 
   function ring(cx, cy, R, r, lumen) {
     return '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fb7185" stroke="' + HEART_EDGE + '" stroke-width="2"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + lumen + '" stroke="' + HEART_EDGE + '" stroke-width="2"/>';
   }
   var picWalls = pic(ring(110, 84, 58, 48, C.POOR_SOFT) + ring(290, 84, 62, 30, C.RICH_SOFT) +
-    lab(110, 170, 'tâm thất phải', 'right ventricle', POOR, 17) + lab(290, 170, 'tâm thất trái', 'left ventricle', RICH, 17) +
-    lab(110, 208, 'thành mỏng', 'thin wall', POOR, 16) + lab(290, 208, 'thành dày', 'thick wall', RICH, 16) +
-    lab(110, 246, 'bơm lên phổi, gần', 'pumps to the lungs, near', INK, 15) + lab(290, 246, 'bơm khắp cơ thể, xa', 'pumps round the body, far', INK, 15), 276);
+    lab(110, 170, 'tâm thất phải', 'right ventricle', POOR, 18) + lab(290, 170, 'tâm thất trái', 'left ventricle', RICH, 18) +
+    lab(110, 208, 'thành mỏng', 'thin wall', POOR, 18) + lab(290, 208, 'thành dày', 'thick wall', RICH, 18) +
+    lab(110, 246, 'bơm lên phổi, gần', 'pumps to the lungs, near', INK, 18) + lab(290, 246, 'bơm khắp cơ thể, xa', 'pumps round the body, far', INK, 18), 276);
 
   /* ---------------- why: chain 2, the two circulations ---------------- */
   var picPul = pic(circuit({ sys: 0.15, gas: 'lungs', key: true }), 492);
@@ -96,14 +96,14 @@
     '<circle cx="70" cy="76" r="46" fill="#fb7185" stroke="' + HEART_EDGE + '" stroke-width="2"/><circle cx="70" cy="76" r="34" fill="#fda4af"/><circle cx="70" cy="76" r="22" fill="#fff1f2" stroke="' + HEART_EDGE + '" stroke-width="2"/>' +
     '<ellipse cx="200" cy="76" rx="50" ry="36" fill="#fb7185" stroke="' + HEART_EDGE + '" stroke-width="2"/><ellipse cx="200" cy="76" rx="43" ry="29" fill="#fff1f2" stroke="' + HEART_EDGE + '" stroke-width="2"/>' +
     '<circle cx="330" cy="76" r="13" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>' + rbc(330, 76, 8) +
-    lab(70, 156, 'động mạch', 'artery', INK, 17) + lab(200, 156, 'tĩnh mạch', 'vein', INK, 17) + lab(330, 156, 'mao mạch', 'capillary', INK, 17) +
-    lab(70, 198, 'thành dày', 'thick wall', MUTED, 15) + lab(200, 198, 'thành mỏng hơn', 'thinner wall', MUTED, 15) + lab(330, 198, 'một lớp tế bào', 'one cell thick', MUTED, 15), 228);
+    lab(70, 156, 'động mạch', 'artery', INK, 18) + lab(200, 156, 'tĩnh mạch', 'vein', INK, 18) + lab(330, 156, 'mao mạch', 'capillary', INK, 18) +
+    lab(70, 198, 'thành dày', 'thick wall', MUTED, 18) + lab(200, 198, 'thành mỏng hơn', 'thinner wall', MUTED, 18) + lab(330, 198, 'một lớp tế bào', 'one cell thick', MUTED, 18), 228);
 
   var picDirection = pic(heartIcon(200, 100, 0.9) +
     arrow(250, 100, 352, 100, INK, 6) + arrow(48, 100, 150, 100, INK, 6) +
-    lab(300, 78, 'động mạch', 'artery', INK, 17) + lab(300, 134, 'đi khỏi tim', 'away from the heart', INK, 15) +
-    lab(100, 78, 'tĩnh mạch', 'vein', INK, 17) + lab(100, 134, 'về tim', 'back to the heart', INK, 15) +
-    lab(200, 196, 'Gọi tên theo chiều máu chảy', 'Named by the direction of flow', TEAL, 17), 230);
+    lab(300, 78, 'động mạch', 'artery', INK, 18) + lab(300, 134, 'đi khỏi tim', 'away from the heart', INK, 18) +
+    lab(100, 78, 'tĩnh mạch', 'vein', INK, 18) + lab(100, 134, 'về tim', 'back to the heart', INK, 18) +
+    lab(200, 196, 'Gọi tên theo chiều máu chảy', 'Named by the direction of flow', TEAL, 18), 230);
 
   var picCapillary = (function () {
     var s = line(8, 112, 84, 112, RICH, 18) + line(316, 112, 392, 112, POOR, 18) +
@@ -115,9 +115,9 @@
       s += '<rect class="body-cell" x="' + p[0] + '" y="' + p[1] + '" width="72" height="44" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><circle cx="' + (p[0] + 36) + '" cy="' + (p[1] + 22) + '" r="7" fill="#ca8a04"/>';
     });
     s += arrow(110, 102, 110, 80, TEAL, 4) + arrow(190, 122, 190, 144, TEAL, 4) + arrow(280, 80, 280, 102, MUTED, 4) + arrow(280, 144, 280, 122, MUTED, 4) +
-      T(124, 96, 'O₂', 'O₂', { size: 15, weight: 800, fill: TEAL, anchor: 'start' }) + T(204, 140, 'O₂', 'O₂', { size: 15, weight: 800, fill: TEAL, anchor: 'start' }) +
-      T(294, 96, 'CO₂', 'CO₂', { size: 15, weight: 800, fill: MUTED, anchor: 'start' }) + T(294, 140, 'CO₂', 'CO₂', { size: 15, weight: 800, fill: MUTED, anchor: 'start' }) +
-      lab(200, 218, 'Mao mạch trao đổi chất với tế bào', 'Capillaries swap substances with body cells', INK, 16);
+      T(124, 96, 'O₂', 'O₂', { size: 18, weight: 800, fill: TEAL, anchor: 'start' }) + T(204, 140, 'O₂', 'O₂', { size: 18, weight: 800, fill: TEAL, anchor: 'start' }) +
+      T(294, 96, 'CO₂', 'CO₂', { size: 18, weight: 800, fill: MUTED, anchor: 'start' }) + T(294, 140, 'CO₂', 'CO₂', { size: 18, weight: 800, fill: MUTED, anchor: 'start' }) +
+      lab(200, 218, 'Mao mạch trao đổi chất với tế bào', 'Capillaries swap substances with body cells', INK, 18);
     return pic(s, 246);
   })();
 
@@ -129,9 +129,9 @@
     line(180, 192, 200, 178, INK, 4) + line(220, 192, 200, 178, INK, 4) +    // lower valve: shut (flaps meet in the middle)
     arrow(200, 160, 200, 24, POOR, 5) + cross(200, 202, 6) +
     line(226, 46, 300, 46, MUTED, 2) + line(226, 186, 300, 186, MUTED, 2) +
-    lab(346, 44, 'van mở', 'valve open', INK, 15) + lab(346, 184, 'van đóng', 'valve shut', INK, 15) +
-    arrow(52, 86, 52, 24, POOR, 3) + lab(52, 110, 'về tim', 'to the heart', POOR, 15) +
-    lab(200, 240, 'Cơ chân co, ép máu đi lên', 'Leg muscles squeeze blood upwards', INK, 16), 266);
+    lab(346, 44, 'van mở', 'valve open', INK, 18) + lab(346, 184, 'van đóng', 'valve shut', INK, 18) +
+    arrow(52, 86, 52, 24, POOR, 3) + lab(52, 110, 'về tim', 'to the heart', POOR, 18) +
+    lab(200, 240, 'Cơ chân co, ép máu đi lên', 'Leg muscles squeeze blood upwards', INK, 18), 266);
 
   /* ---------------- why: chain 4, blood ---------------- */
   /* the blood sample: liquid from y = 40 to y = 200 (160 units): plasma 88 (55%), cells 72 (45%) */
@@ -141,8 +141,8 @@
     '<rect class="layer layer-cells" x="164" y="128" width="48" height="72" fill="#b91c1c"/>' +
     '<rect x="164" y="128" width="48" height="3" fill="#f8fafc"/>' +
     '<path d="M226,42 L234,42 L234,126 L226,126 M226,132 L234,132 L234,198 L226,198" stroke="' + INK + '" stroke-width="2.5" fill="none"/>' +
-    lab(312, 82, 'huyết tương', 'plasma', '#a16207', 17) + lab(312, 118, '55%', '55%', '#a16207', 18) +
-    lab(312, 160, 'tế bào máu', 'blood cells', '#b91c1c', 17) + lab(312, 196, '45%', '45%', '#b91c1c', 18) +
+    lab(312, 82, 'huyết tương', 'plasma', '#a16207', 18) + lab(312, 118, '55%', '55%', '#a16207', 18) +
+    lab(312, 160, 'tế bào máu', 'blood cells', '#b91c1c', 18) + lab(312, 196, '45%', '45%', '#b91c1c', 18) +
     lab(78, 62, 'lớp mỏng:', 'thin layer:', MUTED, 18) + lab(78, 108, 'bạch cầu,', 'white cells,', MUTED, 18) + lab(78, 150, 'tiểu cầu', 'platelets', MUTED, 18) +
     arrow(126, 130, 162, 130, MUTED, 2.5) +
     lab(78, 204, 'hồng cầu', 'red cells', '#b91c1c', 18) + arrow(124, 196, 162, 180, '#b91c1c', 2.5), 240);
@@ -151,8 +151,8 @@
     var s = rbc(100, 96, 24);
     for (var k = 0; k < 6; k++) { var p = KL.svg.onCircle(100, 96, 50, k * 60); s += rbc(p.x, p.y, 24); }
     s += rbcSide(298, 78, 150) +
-      lab(100, 190, 'hồng cầu', 'red blood cells', '#b91c1c', 17) + lab(298, 138, 'nhìn nghiêng', 'seen from the side', MUTED, 15) +
-      lab(298, 190, 'lõm hai mặt, không nhân', 'dented both sides, no nucleus', INK, 15);
+      lab(100, 190, 'hồng cầu', 'red blood cells', '#b91c1c', 18) + lab(298, 138, 'nhìn nghiêng', 'seen from the side', MUTED, 18) +
+      lab(298, 190, 'lõm hai mặt, không nhân', 'dented both sides, no nucleus', INK, 18);
     return pic(s, 222);
   })();
 
@@ -163,7 +163,7 @@
     }
     s += germ(310, 78, 0) + antibody(310, 60, 180) + antibody(330, 78, -90) + antibody(290, 78, 90) +
       germ(330, 140, 30) + antibody(318, 122, 150) + antibody(346, 156, -30);
-    s += lab(126, 196, 'nuốt vi khuẩn', 'eats germs', PURPLE, 16) + lab(316, 196, 'tạo kháng thể', 'makes antibodies', PURPLE, 16);
+    s += lab(126, 196, 'nuốt vi khuẩn', 'eats germs', PURPLE, 18) + lab(316, 196, 'tạo kháng thể', 'makes antibodies', PURPLE, 18);
     return pic(s, 226);
   })();
 
@@ -174,26 +174,26 @@
     s += line(162, 50, 236, 96, '#a8a29e', 2) + line(160, 92, 240, 52, '#a8a29e', 2) + line(170, 70, 232, 74, '#a8a29e', 2) + line(184, 46, 196, 98, '#a8a29e', 2) + line(214, 46, 206, 98, '#a8a29e', 2);
     s += rbc(184, 82, 10) + rbc(216, 84, 10) + rbc(200, 96, 9);
     [[178, 58], [192, 66], [206, 56], [220, 66], [198, 48], [186, 76]].forEach(function (p) { s += platelet(p[0], p[1], 1.3); });
-    s += lab(200, 24, 'tiểu cầu và tơ máu bịt chỗ đứt', 'platelets and threads plug the cut', PURPLE, 16) +
-      lab(200, 200, 'Máu đông lại, không chảy ra nữa', 'The blood clots and stops leaking out', INK, 17);
+    s += lab(200, 24, 'tiểu cầu và tơ máu bịt chỗ đứt', 'platelets and threads plug the cut', PURPLE, 18) +
+      lab(200, 200, 'Máu đông lại, không chảy ra nữa', 'The blood clots and stops leaking out', INK, 18);
     return pic(s, 230);
   })();
 
   /* ---------------- why: chain 5, a healthy heart ---------------- */
   var picRun = pic(runner(80, 30, '#16a34a') + runner(170, 40, '#f97316') +
-    heartIcon(310, 90, 0.9) + arrow(310, 168, 310, 136, GREEN, 4) + lab(310, 194, 'tim khoẻ hơn', 'a stronger heart', GREEN, 16) +
-    lab(118, 194, 'vận động đều mỗi ngày', 'move every day', INK, 16), 222);
+    heartIcon(310, 90, 0.9) + arrow(310, 168, 310, 136, GREEN, 4) + lab(310, 194, 'tim khoẻ hơn', 'a stronger heart', GREEN, 18) +
+    lab(118, 194, 'vận động đều mỗi ngày', 'move every day', INK, 18), 222);
 
   var picFood = (function () {
     var s = '<path d="M60,70 Q60,46 84,46 Q108,46 108,70 L108,150 L60,150 Z" fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5"/>' +
       '<circle cx="76" cy="58" r="2.5" fill="' + INK + '"/><circle cx="86" cy="54" r="2.5" fill="' + INK + '"/><circle cx="94" cy="62" r="2.5" fill="' + INK + '"/>' +
       '<ellipse cx="146" cy="120" rx="30" ry="22" fill="#b45309" stroke="#78350f" stroke-width="2.5"/><path d="M166,104 L186,82" stroke="#fef3c7" stroke-width="9" stroke-linecap="round"/>' +
       '<circle cx="188" cy="80" r="7" fill="#fef3c7"/>' +
-      lab(116, 194, 'ít muối, ít mỡ', 'less salt, less fat', ORANGE, 17);
+      lab(116, 194, 'ít muối, ít mỡ', 'less salt, less fat', ORANGE, 18);
     s += '<path d="M248,150 Q236,104 262,78 Q290,104 276,150 Z" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2.5"/><path d="M262,84 L262,148" stroke="' + GREEN + '" stroke-width="2"/>' +
       '<circle cx="318" cy="120" r="26" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/><path d="M318,94 Q322,84 330,82" stroke="' + GREEN + '" stroke-width="3" fill="none"/>' +
       '<ellipse cx="360" cy="130" rx="18" ry="22" fill="#f87171" stroke="#b91c1c" stroke-width="2.5"/>' + tick(300, 52) +
-      lab(306, 194, 'nhiều rau, quả', 'plenty of vegetables, fruit', GREEN, 17);
+      lab(306, 194, 'nhiều rau, quả', 'plenty of vegetables, fruit', GREEN, 18);
     return pic(s, 222);
   })();
 
@@ -202,8 +202,8 @@
     '<rect x="30" y="144" width="340" height="42" fill="#fee2e2"/>' + line(30, 144, 370, 144, '#fb7185', 7) + line(30, 186, 370, 186, '#fb7185', 7) +
     '<path d="M120,147 Q200,178 280,147 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><path d="M140,183 Q200,160 260,183 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' +
     arrow(176, 165, 224, 165, RICH, 3) +
-    lab(200, 24, 'động mạch khoẻ', 'a healthy artery', GREEN, 16) + lab(200, 117, 'mỡ bám thành mạch', 'fat stuck to the wall', ORANGE, 16) +
-    lab(200, 214, 'Lòng mạch hẹp, máu khó chảy qua', 'Narrow space: blood flows poorly', ORANGE, 16), 244);
+    lab(200, 24, 'động mạch khoẻ', 'a healthy artery', GREEN, 18) + lab(200, 117, 'mỡ bám thành mạch', 'fat stuck to the wall', ORANGE, 18) +
+    lab(200, 214, 'Lòng mạch hẹp, máu khó chảy qua', 'Narrow space: blood flows poorly', ORANGE, 18), 244);
 
   /* ---------------- summary map ---------------- */
   var mapPic = (function () {
@@ -215,16 +215,16 @@
     s += box(8, 80, 188, 204, '#b91c1c') + lab(102, 104, 'Máu', 'Blood', '#b91c1c', 18) +
       '<path d="M102,128 Q140,176 136,204 Q132,236 102,238 Q72,236 68,204 Q64,176 102,128 Z" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>' +
       rbc(88, 184, 9) + rbc(114, 180, 9) + rbc(84, 210, 9) + rbc(112, 222, 9) + wbc(104, 202, 10) + platelet(96, 164, 1) + platelet(122, 204, 1) +
-      lab(102, 258, '3 loại tế bào', '3 kinds of cells', INK, 15);
+      lab(102, 258, '3 loại tế bào', '3 kinds of cells', INK, 18);
     /* heart */
     s += box(204, 80, 188, 204, HEART_EDGE) + lab(298, 104, 'Tim 4 ngăn', '4-chamber heart', HEART_EDGE, 18) +
       '<g transform="translate(226 118) scale(0.36)">' + heartBig({ colour: 'o2', labels: false, sides: false }) + '</g>' +
-      lab(298, 258, 'van một chiều', 'one-way valves', INK, 15);
+      lab(298, 258, 'van một chiều', 'one-way valves', INK, 18);
     /* two circulations */
     s += box(8, 296, 384, 318, TEAL) + lab(200, 320, 'Hai vòng tuần hoàn', 'Two circulations', TEAL, 18) +
       '<g transform="translate(90 352) scale(0.55)">' + circuit({ labels: false }) + '</g>' +
-      lab(350, 388, 'vòng nhỏ', 'pulmonary', TEAL, 16) + lab(350, 562, 'vòng lớn', 'systemic', TEAL, 16) +
-      lab(350, 478, 'giàu O₂', 'rich in O₂', RICH, 15) + lab(50, 478, 'nghèo O₂', 'poor in O₂', POOR, 15);
+      lab(350, 388, 'vòng nhỏ', 'pulmonary', TEAL, 18) + lab(350, 562, 'vòng lớn', 'systemic', TEAL, 18) +
+      lab(350, 478, 'giàu O₂', 'rich in O₂', RICH, 18) + lab(50, 478, 'nghèo O₂', 'poor in O₂', POOR, 18);
     return s + '</svg>';
   })();
 
@@ -233,10 +233,10 @@
     '<rect x="20" y="96" width="250" height="56" rx="26" fill="#fcd9b6" stroke="#b45309" stroke-width="2.5"/>' +
     '<ellipse cx="300" cy="74" rx="11" ry="24" transform="rotate(35 300 74)" fill="#fcd9b6" stroke="#b45309" stroke-width="2.5"/>' +
     '<path d="M262,92 Q330,80 360,104 Q376,124 360,146 Q330,164 262,156 Z" fill="#fcd9b6" stroke="#b45309" stroke-width="2.5"/>' +
-    lab(340, 44, 'ngón cái', 'thumb', MUTED, 15) +
+    lab(340, 44, 'ngón cái', 'thumb', MUTED, 18) +
     '<rect x="196" y="40" width="20" height="66" rx="10" fill="#f5c9a0" stroke="#b45309" stroke-width="2.5"/><rect x="222" y="44" width="20" height="62" rx="10" fill="#f5c9a0" stroke="#b45309" stroke-width="2.5"/>' +
     '<path d="M60,40 L84,40 L92,22 L102,60 L112,30 L120,40 L150,40" stroke="' + RICH + '" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>' +
-    lab(200, 190, 'Hai ngón tay đặt ở cổ tay, phía ngón cái', 'Two fingers on the wrist, thumb side', INK, 16), 222);
+    lab(200, 190, 'Hai ngón tay đặt ở cổ tay, phía ngón cái', 'Two fingers on the wrist, thumb side', INK, 18), 222);
 
   var picCircBreath = pic(
     box(14, 16, 114, 128, TEAL, '#f0fdfa') +
@@ -254,7 +254,7 @@
 
   KL.registerLesson({
     id: 'b8-circulation',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Máu nghèo oxygen từ chân chảy về tim. Từ tim, máu đi thẳng lên não hay phải đi đâu đó trước đã?', en: 'O₂-poor blood flows from your legs back to the heart. Does it then go straight to the brain, or somewhere else first?' },
 

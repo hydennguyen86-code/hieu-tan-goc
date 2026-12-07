@@ -64,9 +64,9 @@
     return s + num(200, 148, '20 000 × 4 = 80 000', 30, INK) + T(200, 186, '2 chục nghìn × 4 = 8 chục nghìn', '2 ten thousands × 4 = 8 ten thousands', { size: 22, weight: 800, fill: '#be123c' });
   })(), 214);
   var picMentalDiv = card((function () {
-    var s = '<path d="M30,52 q0,-12 12,-12 H190 l10,-12 l10,12 H358 q12,0 12,12" fill="none" stroke="' + INK + '" stroke-width="3"/>' + num(200, 22, '36 000', 22, INK);
-    for (var i = 0; i < 6; i++) s += '<rect class="bar" data-role="part" data-value="6000" x="' + (30 + i * 56.7).toFixed(1) + '" y="60" width="56.7" height="40" rx="4" fill="' + (i === 0 ? '#fde68a' : '#bfdbfe') + '" stroke="' + (i === 0 ? '#b45309' : '#1d4ed8') + '" stroke-width="3"/>' +
-      num((30 + i * 56.7 + 28.3).toFixed(1), 87, '6 000', 20, INK);
+    var s = '<path d="M10,52 q0,-12 12,-12 H190 l10,-12 l10,12 H378 q12,0 12,12" fill="none" stroke="' + INK + '" stroke-width="3"/>' + num(200, 22, '36 000', 22, INK);
+    for (var i = 0; i < 6; i++) s += '<rect class="bar" data-role="part" data-value="6000" x="' + (10 + i * 63.3).toFixed(1) + '" y="60" width="63.3" height="40" rx="4" fill="' + (i === 0 ? '#fde68a' : '#bfdbfe') + '" stroke="' + (i === 0 ? '#b45309' : '#1d4ed8') + '" stroke-width="3"/>' +
+      num((10 + i * 63.3 + 31.6).toFixed(1), 88, '6 000', 22, INK);
     return s + num(200, 148, '36 000 : 6 = 6 000', 30, INK) + T(200, 186, '36 nghìn : 6 = 6 nghìn', '36 thousand ÷ 6 = 6 thousand', { size: 22, weight: 800, fill: '#6d28d9' });
   })(), 214);
 
@@ -76,16 +76,16 @@
 
   /* ---------- summary map ---------- */
   var figMap = (function () {
-    function cell(x, y, inner, title, stroke) {
-      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 206, title[0], title[1], { size: 24, weight: 800, fill: INK });
+    function cell(x, y, h, inner, title, stroke) {
+      return '<rect x="' + x + '" y="' + y + '" width="368" height="' + h + '" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 184, y + h - 38, title[0], title[1], { size: 24, weight: 800, fill: INK });
     }
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
-    s += cell(20, 20, M.columnSvg(21427, 3, { cx: 185, y: 30, cell: 34, size: 26 }), ['Nhân từ phải, nhớ', 'Multiply from the right'], P[4].ink);
-    s += cell(410, 20, M.divSvg(36248, 4, { x: 460, y: 26, cell: 26, size: 22 }), ['Chia từ trái, giữ số 0', 'Divide from the left, keep 0s'], P[3].ink);
-    s += cell(20, 300, num(185, 380, '17 435 : 4', 34, INK) + T(185, 426, '= 4 358 (dư 3)', '= 4 358 r 3', { size: 30, weight: 800, fill: PURPLE }), ['Số dư bé hơn số chia', 'Remainder < divisor'], RED);
-    s += cell(410, 300, num(575, 380, '4 358 × 4 + 3', 32, INK) + num(575, 430, '= 17 435', 32, GREEN) + tick(660, 404), ['Thử lại bằng phép nhân', 'Check with ×'], GREEN);
-    s += '<circle cx="380" cy="280" r="52" fill="#fde68a" stroke="#b45309" stroke-width="4"/>' + num(380, 289, '100 000', 24, '#b45309');
+    var s = '<svg viewBox="0 0 400 1168" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1168" fill="#f8fafc"/>';
+    s += '<circle cx="200" cy="64" r="52" fill="#fde68a" stroke="#b45309" stroke-width="4"/>' + num(200, 73, '100 000', 24, '#b45309');
+    s += cell(16, 132, 244, M.columnSvg(21427, 3, { cx: 200, y: 142, cell: 34, size: 26 }), ['Nhân từ phải, nhớ', 'Multiply from the right'], P[4].ink);
+    s += cell(16, 392, 248, M.divSvg(36248, 4, { x: 84, y: 400, cell: 26, size: 22 }), ['Chia từ trái, giữ số 0', 'Divide from the left, keep 0s'], P[3].ink);
+    s += cell(16, 656, 240, num(200, 728, '17 435 : 4', 34, INK) + T(200, 774, '= 4 358 (dư 3)', '= 4 358 r 3', { size: 30, weight: 800, fill: PURPLE }), ['Số dư bé hơn số chia', 'Remainder < divisor'], RED);
+    s += cell(16, 912, 240, num(200, 984, '4 358 × 4 + 3', 32, INK) + num(200, 1034, '= 17 435', 32, GREEN) + tick(294, 1008), ['Thử lại bằng phép nhân', 'Check with ×'], GREEN);
     return s + '</svg>';
   })();
 
@@ -97,7 +97,7 @@
 
   KL.registerLesson({
     id: 'm3-muldiv-100000',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('12 408 : 4 = ? Lan ra 312. Cùng đặt tính nhân, chia số có năm chữ số và không bỏ quên số 0.', '12 408 ÷ 4 = ? Lan gets 312. Let\'s multiply and divide five-digit numbers in columns and keep every 0.'),
 

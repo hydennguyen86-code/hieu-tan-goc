@@ -367,8 +367,8 @@
    *         focus: path of the group being split, legend: true } */
   var TOP = 34, GAP = 76, SIDE = 6;
   function textW(s, size) { return s.length * size * 0.54; }
-  /* animal name under a leaf: Vietnamese 16, English 12 (not 13) so "butterfly" stays inside its 60-wide box */
-  function leafName(x, y, o) { return T(n1(x), y, o.vi, o.en, { size: 16, weight: 800, fill: INK }).replace('font-size="13"', 'font-size="12"'); }
+  /* animal name under a leaf: Vietnamese 18, English 12 so "butterfly" stays inside its 60-wide box */
+  function leafName(x, y, o) { return T(n1(x), y, o.vi, o.en, { size: 18, weight: 800, fill: INK }).replace(/font-size="1[345]"/, 'font-size="12"'); }
   function keySvg(tree, opts) {
     opts = opts || {};
     var all = organismsIn(tree), slot = (400 - 2 * SIDE) / all.length, D = depth(tree);
@@ -390,12 +390,12 @@
           marks += i === 0 ? yesMark(n1(c[1]), yb + 15) : noMark(n1(c[1]), yb + 15);
           place(c[0], c[3], d + 1, cp);
         });
-        var w = Math.max(textW(t.short.vi, 16), textW(t.short.en, 13)) + 22, cur = opts.current === p;
+        var w = Math.max(textW(t.short.vi, 18), textW(t.short.en, 14)) + 12, cur = opts.current === p;
         var fill = cur ? '#fde68a' : '#e0e7ff', stroke = '';
         pills += '<g class="kq" data-q="' + node.q + '" data-path="' + p + '">' +
-          '<g class="en"><rect x="' + n1(x - w / 2) + '" y="' + (y + 1) + '" width="' + n1(w) + '" height="23" rx="10" fill="' + fill + '"' + stroke + '/></g>' +
-          '<g class="vi"><rect x="' + n1(x - w / 2) + '" y="' + (y - 19) + '" width="' + n1(w) + '" height="27" rx="12" fill="' + fill + '"' + stroke + '/></g>' +
-          T(n1(x), y, t.short.vi, t.short.en, { size: 16, weight: 800, fill: INK }) + '</g>';
+          '<g class="en"><rect x="' + n1(x - w / 2) + '" y="' + (y + 1) + '" width="' + n1(w) + '" height="24" rx="10" fill="' + fill + '"' + stroke + '/></g>' +
+          '<g class="vi"><rect x="' + n1(x - w / 2) + '" y="' + (y - 21) + '" width="' + n1(w) + '" height="29" rx="12" fill="' + fill + '"' + stroke + '/></g>' +
+          T(n1(x), y, t.short.vi, t.short.en, { size: 18, weight: 800, fill: INK }) + '</g>';
       } else if (node.org) {
         var o = organism(node.org), hit = opts.reached === p;
         boxes += '<g class="kleaf" data-org="' + node.org + '" data-path="' + p + '"><rect x="' + n1(x - slot / 2 + 2) + '" y="' + leafTop + '" width="' + n1(slot - 4) + '" height="98" rx="12" fill="#fff" stroke="' +
@@ -413,8 +413,8 @@
       }
     }
     place(tree, 0, 0, '');
-    var legend = opts.legend && D ? yesMark(16, 20) + T(31, 26, 'có', 'yes', { size: 16, weight: 800, fill: GREEN, anchor: 'start' }) +
-      noMark(82, 20) + T(97, 26, 'không', 'no', { size: 16, weight: 800, fill: RED, anchor: 'start' }) : '';
+    var legend = opts.legend && D ? yesMark(16, 20) + T(31, 26, 'có', 'yes', { size: 18, weight: 800, fill: GREEN, anchor: 'start' }) +
+      noMark(88, 20) + T(103, 26, 'không', 'no', { size: 18, weight: 800, fill: RED, anchor: 'start' }) : '';
     return '<svg viewBox="0 0 400 ' + H + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + H + '" rx="16" fill="#f8fafc"/>' +
       legend + lines + marks + boxes + pills + '</svg>';
   }

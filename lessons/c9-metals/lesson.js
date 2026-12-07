@@ -51,12 +51,12 @@
     });
     return s + KL.svg.arrow(22, 138, 375, 138, GREEN) + KL.svg.arrow(22, 220, 375, 220, GREEN) +
       label(200, 253, 'Hoạt động giảm dần', 'Activity decreases', GREEN, 18) +
-      rect(10, 295, 119, 92, '#f1f5f9', MUTED) + label(69, 325, 'Oxygen', 'Oxygen', MUTED, 17) +
-      label(69, 352, 'Cu → CuO', 'Cu → CuO', MUTED, 16) +
-      rect(141, 295, 119, 92, '#eff6ff', BLUE) + label(200, 325, 'HCl', 'HCl', BLUE, 17) +
-      label(200, 352, 'Zn → H₂', 'Zn → H₂', BLUE, 16) +
-      rect(272, 295, 119, 92, '#ecfdf5', GREEN) + label(332, 325, 'Muối', 'Salt', GREEN, 17) +
-      label(332, 362, 'Fe đẩy Cu', 'Fe displaces Cu', GREEN, 16);
+      rect(10, 295, 119, 92, '#f1f5f9', MUTED) + label(69, 325, 'Oxygen', 'Oxygen', MUTED, 18) +
+      label(69, 352, 'Cu → CuO', 'Cu → CuO', MUTED, 18) +
+      rect(141, 295, 119, 92, '#eff6ff', BLUE) + label(200, 325, 'HCl', 'HCl', BLUE, 18) +
+      label(200, 352, 'Zn → H₂', 'Zn → H₂', BLUE, 18) +
+      rect(272, 295, 119, 92, '#ecfdf5', GREEN) + label(332, 325, 'Muối', 'Salt', GREEN, 18) +
+      label(332, 362, 'Fe đẩy Cu', 'Fe displaces Cu', GREEN, 18);
   })(), 405);
 
   var figPhysical = { svg: physical, alt: q('Hình cắt một đoạn dây điện cho thấy lớp vỏ bọc và lõi đồng bên trong.', 'A cutaway of a wire shows the insulation and the copper core.'),
@@ -85,7 +85,7 @@
   }
 
   KL.registerLesson({
-    id: 'c9-metals', version: 4, minutes: 25,
+    id: 'c9-metals', version: 5, minutes: 25,
     summary: q('Vì sao sắt đẩy được đồng ra khỏi dung dịch muối đồng? Dãy hoạt động hoá học giúp con dự đoán.',
       'Why can iron displace copper from a copper salt solution? Use the activity series to predict it.'),
     terms: [q('ánh kim', 'metallic lustre'), q('tính dẻo', 'malleability'), q('oxide kim loại', 'metal oxide'),

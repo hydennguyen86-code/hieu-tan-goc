@@ -166,9 +166,9 @@
       for (i = 10; i <= MAX_ML; i += 10) {
         var y = BOT - i * PX;
         svg.appendChild(el('line', { x1: CYL_X, y1: y, x2: CYL_X + (i % 20 ? 10 : 18), y2: y, stroke: '#334155', 'stroke-width': 2 }));
-        if (i % 20 === 0) svg.appendChild(el('text', { x: CYL_X - 6, y: y + 6, 'text-anchor': 'end', 'font-size': 16, 'font-weight': 700, fill: '#334155', text: String(i) }));
+        if (i % 20 === 0) svg.appendChild(el('text', { x: CYL_X - 6, y: y + 6, 'text-anchor': 'end', 'font-size': 18, 'font-weight': 700, fill: '#334155', text: String(i) }));
       }
-      svg.appendChild(el('text', { x: CYL_X + CYL_W + 8, y: top + 6, 'font-size': 16, 'font-weight': 800, fill: '#334155', text: 'mL' }));
+      svg.appendChild(el('text', { x: CYL_X + CYL_W + 8, y: top + 6, 'font-size': 18, 'font-weight': 800, fill: '#334155', text: 'mL' }));
       /* the block: waiting above the scale, on the scale, or in the water */
       if (st.place === 'scale') add(blockSvg(CX, PLAT, b));
       if (st.place === 'table') {

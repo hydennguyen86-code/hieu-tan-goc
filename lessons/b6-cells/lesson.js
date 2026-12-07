@@ -80,7 +80,7 @@
     [[-27, -11], [0, -11], [27, -11], [-27, 11], [0, 11], [27, 11]].forEach(function (p) { s += miniPlant(70 + p[0], 144 + p[1]); });
     [[-13, -21], [13, -21], [-26, 0], [0, 0], [26, 0], [-13, 21], [13, 21]].forEach(function (p) { s += miniAnimal(200 + p[0], 144 + p[1]); });
     s += cell('bacteria', ALL.bacteria, 316, 144, 0.36);
-    s += lab(70, 216, 'lá cây', 'leaf', GREEN, 17) + lab(200, 216, 'người', 'human', PINK, 17) + lab(330, 216, 'vi khuẩn', 'bacterium', ORANGE, 17);
+    s += lab(70, 216, 'lá cây', 'leaf', GREEN, 18) + lab(200, 216, 'người', 'human', PINK, 18) + lab(330, 216, 'vi khuẩn', 'bacterium', ORANGE, 18);
     return card(s, 246);
   })();
 
@@ -89,10 +89,10 @@
     s += '<circle cx="36" cy="100" r="6" fill="#f59e0b"/><circle cx="54" cy="92" r="6" fill="#f59e0b"/><circle cx="54" cy="110" r="6" fill="#f59e0b"/>';
     s += arrow(70, 100, 132, 100, GREEN, 4);
     s += arrow(266, 100, 330, 100, MUTED, 4) + '<circle cx="348" cy="92" r="5" fill="#94a3b8"/><circle cx="364" cy="106" r="5" fill="#94a3b8"/><circle cx="346" cy="112" r="5" fill="#94a3b8"/>';
-    s += lab(70, 34, 'lấy chất vào', 'takes in food', GREEN, 16) + lab(330, 34, 'thải chất ra', 'gives out waste', MUTED, 16);
+    s += lab(70, 34, 'lấy chất vào', 'takes in food', GREEN, 18) + lab(330, 34, 'thải chất ra', 'gives out waste', MUTED, 18);
     s += arrow(200, 156, 200, 176, PURPLE, 3);
     s += cell('animal', ALL.animal, 166, 200, 0.22) + cell('animal', ALL.animal, 234, 200, 0.22);
-    s += lab(330, 200, 'lớn lên, sinh sản', 'grows, divides', PURPLE, 16);
+    s += lab(316, 200, 'lớn lên, sinh sản', 'grows, divides', PURPLE, 18);
     return card(s, 236);
   })();
 
@@ -110,7 +110,7 @@
     s += '<path d="M' + nx + ',' + ny + ' l-22,-18 m22,18 l20,-20 m-20,20 l-26,4 m26,-4 l24,6 M' + nx + ',' + ny + ' L' + nx + ',150 l-14,12 m14,-12 l0,16 m0,-16 l14,12" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/>' +
       '<circle class="mini" cx="' + nx + '" cy="' + ny + '" r="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><circle cx="' + nx + '" cy="' + ny + '" r="5" fill="' + D.COL.nucleus + '" stroke="' + PURPLE + '" stroke-width="1.5"/>';
     s += cell('bacteria', ALL.bacteria, 234, 96, 0.34) + cell('plant', ALL.plant, 352, 96, 0.38);
-    s += lab(52, 196, 'da người', 'skin', PINK, 16) + lab(152, 196, 'thần kinh', 'nerve', '#7c3aed', 16) + lab(252, 196, 'vi khuẩn', 'bacterium', ORANGE, 16) + lab(352, 196, 'lá cây', 'leaf', GREEN, 16);
+    s += lab(52, 196, 'da người', 'skin', PINK, 18) + lab(152, 196, 'thần kinh', 'nerve', '#7c3aed', 18) + lab(252, 196, 'vi khuẩn', 'bacterium', ORANGE, 18) + lab(352, 196, 'lá cây', 'leaf', GREEN, 18);
     return card(s, 226);
   })();
 
@@ -118,7 +118,7 @@
    *  'below' (label below the point: the line leaves from above the Vietnamese line), 'left' (text ends at lx, line leaves
    *  from its right), 'right' (text starts at lx, line leaves from its left). The line never crosses the label text. */
   function tag(p, lx, ly, vi, en, color, size, side) {
-    size = size || 17;
+    size = size || 18;
     var sx = lx, sy, anchor = 'middle';
     if (side === 'above') sy = ly + Math.round(size * 1.05) + 6;
     else if (side === 'below') sy = ly - Math.round(size * 0.8) - 4;
@@ -134,8 +134,8 @@
     s += '<line class="leader" x1="50" y1="52" x2="' + xb + '" y2="' + (y - 26) + '" stroke="' + MUTED + '" stroke-width="2"/>';
     s += '<line class="leader" x1="182" y1="52" x2="' + xc + '" y2="' + (y - 26) + '" stroke="' + MUTED + '" stroke-width="2"/>';
     s += '<line class="leader" x1="300" y1="52" x2="' + n1(xe + 6) + '" y2="' + (y - 26) + '" stroke="' + MUTED + '" stroke-width="2"/>';
-    s += lab(50, 24, 'vi khuẩn', 'bacteria', ORANGE, 16) + lab(182, 24, 'tế bào người, cây', 'human, plant cells', PINK, 16) + lab(300, 24, 'trứng cá', 'fish egg', INK, 16);
-    s += lab(105, 210, 'cần kính hiển vi', 'needs a microscope', PURPLE, 16) + lab(276, 210, 'mắt thường thấy', 'seen by the eye', GREEN, 16);
+    s += lab(50, 24, 'vi khuẩn', 'bacteria', ORANGE, 18) + lab(182, 24, 'tế bào người, cây', 'human, plant cells', PINK, 18) + lab(300, 24, 'trứng cá', 'fish egg', INK, 18);
+    s += lab(105, 210, 'cần kính hiển vi', 'needs a microscope', PURPLE, 18) + lab(276, 210, 'mắt thường thấy', 'seen by the eye', GREEN, 18);
     return card(s, 240);
   })();
 
@@ -147,21 +147,21 @@
     s += '<circle cx="22" cy="164" r="5" fill="#f59e0b"/>' + arrow(30, 160, 92, 136, GREEN, 4);
     s += arrow(102, 90, 56, 66, MUTED, 4);
     s += tag(at('animal', 'membrane', A1.x, A1.y, A1.k), 262, 44, 'màng tế bào', 'cell membrane', PINK, 18, 'right');
-    s += lab(40, 198, 'vào', 'in', GREEN, 16) + lab(40, 40, 'ra', 'out', MUTED, 16);
+    s += lab(40, 198, 'vào', 'in', GREEN, 18) + lab(40, 40, 'ra', 'out', MUTED, 18);
     return card(s, 236);
   })();
   var picCyto = card(animalAt(A1) + tag(at('animal', 'cytoplasm', A1.x, A1.y, A1.k), 272, 120, 'tế bào chất', 'cytoplasm', '#a16207', 18, 'right'), 236);
   var A2 = { x: 128, y: 120, k: 0.95 };
   var picNucleus = card(animalAt(A2) +
     tag(at('animal', 'nucleus', A2.x, A2.y, A2.k), 56, 36, 'nhân', 'nucleus', PURPLE, 18, 'above') +
-    tag(at('animal', 'dna', A2.x, A2.y, A2.k), 238, 118, 'vật chất di truyền', 'genetic material', PURPLE, 16, 'right'), 236);
+    tag(at('animal', 'dna', A2.x, A2.y, A2.k), 226, 118, 'vật chất di truyền', 'genetic material', PURPLE, 18, 'right'), 236);
   var picProEu = (function () {
     var B = { x: 92, y: 110, k: 0.62 }, E = { x: 300, y: 110, k: 0.62 };
     var s = cell('bacteria', ALL.bacteria, B.x, B.y, B.k) + cell('animal', ALL.animal, E.x, E.y, E.k);
-    s += tag(pt(10, -12, B.x, B.y, B.k), 62, 26, 'vùng nhân', 'nucleoid', PURPLE, 17, 'above');
-    s += tag(at('animal', 'nucleus', E.x, E.y, E.k), 262, 26, 'nhân', 'nucleus', PURPLE, 17, 'above');
+    s += tag(pt(10, -12, B.x, B.y, B.k), 62, 26, 'vùng nhân', 'nucleoid', PURPLE, 18, 'above');
+    s += tag(at('animal', 'nucleus', E.x, E.y, E.k), 262, 26, 'nhân', 'nucleus', PURPLE, 18, 'above');
     s += lab(92, 176, 'nhân sơ', 'prokaryotic', ORANGE, 18) + lab(300, 176, 'nhân thực', 'eukaryotic', PINK, 18);
-    s += lab(92, 216, 'không màng nhân', 'no nuclear membrane', MUTED, 16) + lab(300, 216, 'có màng nhân', 'nuclear membrane', MUTED, 16);
+    s += lab(92, 216, 'không màng nhân', 'no nuclear membrane', MUTED, 18) + lab(300, 216, 'có màng nhân', 'nuclear membrane', MUTED, 18);
     return card(s, 246);
   })();
 
@@ -173,27 +173,27 @@
   var PB = { x: 236, y: 124, k: 1 };
   function plantAt(P) { return cell('plant', ALL.plant, P.x, P.y, P.k); }
   var picWall = card(plantAt(PB) +
-    tag(at('plant', 'membrane', PB.x, PB.y, PB.k), 64, 28, 'màng tế bào', 'cell membrane', '#4d7c0f', 17, 'above') +
-    tag(at('plant', 'wall', PB.x, PB.y, PB.k), 64, 216, 'thành tế bào', 'cell wall', GREEN, 17, 'below'), 248);
+    tag(at('plant', 'membrane', PB.x, PB.y, PB.k), 64, 28, 'màng tế bào', 'cell membrane', '#4d7c0f', 18, 'above') +
+    tag(at('plant', 'wall', PB.x, PB.y, PB.k), 64, 216, 'thành tế bào', 'cell wall', GREEN, 18, 'below'), 248);
   var picChloro = (function () {
     var c = D.LAYOUT.plant.chloro[3], pc = pt(c[0], c[1], PB.x, PB.y, PB.k);
     var sun = '<g class="sun"><circle cx="44" cy="60" r="18" fill="#fbbf24" stroke="#f59e0b" stroke-width="3"/>';
     for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5; sun += '<line x1="' + n1(44 + 23 * Math.cos(a)) + '" y1="' + n1(60 + 23 * Math.sin(a)) + '" x2="' + n1(44 + 33 * Math.cos(a)) + '" y2="' + n1(60 + 33 * Math.sin(a)) + '" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>'; }
     sun += '</g>';
     return card(plantAt(PB) + sun + arrow(74, 88, 120, 110, '#eab308', 4, '6 5') +
-      tag(pc, 352, 22, 'lục lạp', 'chloroplast', GREEN, 17, 'above') + lab(60, 150, 'ánh sáng', 'light', '#a16207', 16), 240);
+      tag(pc, 352, 22, 'lục lạp', 'chloroplast', GREEN, 18, 'above') + lab(60, 150, 'ánh sáng', 'light', '#a16207', 18), 240);
   })();
   var PV = { x: 160, y: 118, k: 1 };
-  var picVacuole = card(plantAt(PV) + tag(pt(50, 6, PV.x, PV.y, PV.k), 282, 130, 'không bào lớn', 'large vacuole', BLUE, 17, 'right'), 236);
+  var picVacuole = card(plantAt(PV) + tag(pt(50, 6, PV.x, PV.y, PV.k), 282, 130, 'không bào lớn', 'large vacuole', BLUE, 18, 'right'), 236);
   var picWrongAnimal = card(cell('animal', ALL.animal.concat(['chloro']), 200, 104, 0.95) +
-    lab(200, 216, 'hình của bạn Nam', 'Nam\'s drawing', MUTED, 16), 240);
+    lab(200, 216, 'hình của bạn Nam', 'Nam\'s drawing', MUTED, 18), 240);
 
   /* ---------- summary ---------- */
   var picParts3 = (function () {
     var C = { x: 120, y: 108, k: 0.9 }, s = cell('animal', ALL.animal, C.x, C.y, C.k);
-    s += tag(at('animal', 'membrane', C.x, C.y, C.k), 250, 44, 'màng tế bào', 'cell membrane', PINK, 17, 'right');
-    s += tag(at('animal', 'cytoplasm', C.x, C.y, C.k), 250, 112, 'tế bào chất', 'cytoplasm', '#a16207', 17, 'right');
-    s += tag(at('animal', 'nucleus-b', C.x, C.y, C.k), 111, 216, 'nhân', 'nucleus', PURPLE, 17, 'below');
+    s += tag(at('animal', 'membrane', C.x, C.y, C.k), 250, 44, 'màng tế bào', 'cell membrane', PINK, 18, 'right');
+    s += tag(at('animal', 'cytoplasm', C.x, C.y, C.k), 250, 112, 'tế bào chất', 'cytoplasm', '#a16207', 18, 'right');
+    s += tag(at('animal', 'nucleus-b', C.x, C.y, C.k), 111, 216, 'nhân', 'nucleus', PURPLE, 18, 'below');
     return card(s, 244);
   })();
 
@@ -204,22 +204,22 @@
     /* top: the three main parts (cell on the right, labels on the left, lines go round the mitochondria) */
     var C = { x: 304, y: 86, k: 0.6 };
     s += box(8, 10, 384, 150, '#f9a8d4') + cell('animal', ALL.animal, C.x, C.y, C.k);
-    s += tag(edge(Math.PI + 0.75, C.x, C.y, C.k), 196, 40, 'màng tế bào', 'membrane', PINK, 16, 'left');
-    s += tag(pt(-68, 14, C.x, C.y, C.k), 196, 90, 'tế bào chất', 'cytoplasm', '#a16207', 16, 'left');
-    s += tag(at('animal', 'nucleus-l', C.x, C.y, C.k), 196, 136, 'nhân / vùng nhân', 'nucleus / nucleoid', PURPLE, 16, 'left');
+    s += tag(edge(Math.PI + 0.75, C.x, C.y, C.k), 196, 40, 'màng tế bào', 'membrane', PINK, 18, 'left');
+    s += tag(pt(-68, 14, C.x, C.y, C.k), 196, 90, 'tế bào chất', 'cytoplasm', '#a16207', 18, 'left');
+    s += tag(at('animal', 'nucleus-l', C.x, C.y, C.k), 196, 136, 'nhân / vùng nhân', 'nucleus / nucleoid', PURPLE, 18, 'left');
     /* centre */
     s += '<rect x="110" y="176" width="180" height="50" rx="18" fill="#fce7f3" stroke="' + PINK + '" stroke-width="4"/>' +
       T(200, 201, 'TẾ BÀO', 'CELLS', { size: 20, weight: 800, fill: '#831843' });
     /* bottom left: prokaryotic and eukaryotic */
     s += box(8, 240, 188, 146, '#fdba74') + cell('bacteria', ALL.bacteria, 56, 292, 0.36) + cell('animal', ALL.animal, 160, 292, 0.3);
-    s += lab(102, 346, 'nhân sơ · nhân thực', 'prokaryotic · eukaryotic', ORANGE, 16);
+    s += lab(102, 346, 'nhân sơ · nhân thực', 'prokaryotic · eukaryotic', ORANGE, 18);
     /* bottom right: animal and plant */
     s += box(204, 240, 188, 146, '#86efac') + cell('animal', ALL.animal, 250, 292, 0.32) + cell('plant', ALL.plant, 342, 292, 0.33);
-    s += lab(298, 346, 'động vật · thực vật', 'animal · plant', GREEN, 16);
+    s += lab(298, 346, 'động vật · thực vật', 'animal · plant', GREEN, 18);
     /* bottom: size */
     s += box(8, 398, 384, 68, '#c4b5fd');
     s += '<circle cx="46" cy="428" r="16" fill="#fff" stroke="' + PURPLE + '" stroke-width="4"/><line x1="58" y1="440" x2="74" y2="456" stroke="' + PURPLE + '" stroke-width="6" stroke-linecap="round"/>';
-    s += lab(226, 426, 'hầu hết chỉ 1–100 µm', 'most are only 1–100 µm', PURPLE, 17);
+    s += lab(226, 426, 'hầu hết chỉ 1–100 µm', 'most are only 1–100 µm', PURPLE, 18);
     return s + '</svg>';
   })();
 
@@ -233,13 +233,13 @@
         '<ellipse cx="' + (cx + 22) + '" cy="' + (cy + 26) + '" rx="12" ry="6" fill="#fdba74" stroke="' + ORANGE + '" stroke-width="2"/>';
     }
     var s = '<rect x="22" y="30" width="156" height="140" rx="10" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="4"/>' + bag(100, 102) + bag(296, 102);
-    s += lab(100, 202, 'túi trong hộp nhựa', 'bag in a plastic box', BLUE, 16) + lab(296, 202, 'chỉ có túi', 'bag only', '#a16207', 16);
+    s += lab(100, 202, 'túi trong hộp nhựa', 'bag in a plastic box', BLUE, 18) + lab(296, 202, 'chỉ có túi', 'bag only', '#a16207', 18);
     return card(s, 232);
   })();
 
   KL.registerLesson({
     id: 'b6-cells',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Con voi to hơn con chuột hàng nghìn lần. Vậy tế bào của voi có to hơn tế bào của chuột không?',
       'An elephant is thousands of times bigger than a mouse. So are an elephant\'s cells bigger than a mouse\'s?'),

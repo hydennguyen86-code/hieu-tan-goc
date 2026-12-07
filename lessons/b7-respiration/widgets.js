@@ -81,14 +81,14 @@
     return '<line x1="' + n1(x1) + '" y1="' + n1(y1) + '" x2="' + n1(bx) + '" y2="' + n1(by) + '" stroke="' + color + '" stroke-width="' + (w || 5) + '" stroke-linecap="round"/>' +
       '<path d="M' + n1(x2) + ',' + n1(y2) + ' L' + n1(bx + px) + ',' + n1(by + py) + ' L' + n1(bx - px) + ',' + n1(by - py) + ' Z" fill="' + color + '"/>';
   }
-  /** a rounded label for one substance, centred on (x, y). size = font size (default 17). */
+  /** a rounded label for one substance, centred on (x, y). size = font size (default 18). */
   function chip(x, y, key, size) {
-    var c = CHIP[key], s = size || 17, w = Math.round(c.label.length * s * 0.62 + s * 1.1), h = Math.round(s * 1.75);
+    var c = CHIP[key], s = Math.max(18, size || 18), w = Math.round(c.label.length * s * 0.62 + s * 1.1), h = Math.round(s * 1.75);
     return '<g class="chip chip-' + key + '"><rect x="' + n1(x - w / 2) + '" y="' + n1(y - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + n1(h / 2) +
       '" fill="' + c.fill + '" stroke="' + c.stroke + '" stroke-width="2.5"/>' +
       '<text x="' + x + '" y="' + n1(y + s * 0.36) + '" text-anchor="middle" font-size="' + s + '" font-weight="800" fill="' + c.ink + '">' + c.label + '</text></g>';
   }
-  function chipWidth(key, size) { var s = size || 17; return Math.round(CHIP[key].label.length * s * 0.62 + s * 1.1); }
+  function chipWidth(key, size) { var s = Math.max(18, size || 18); return Math.round(CHIP[key].label.length * s * 0.62 + s * 1.1); }
   /** a mitochondrion: bean-shaped, folded inner membrane. w x h, centred on (cx, cy) */
   function mito(cx, cy, w, h) {
     var rx = w / 2, ry = h / 2, s = '<g class="mito">';
@@ -200,7 +200,7 @@
       '<rect x="' + (x - 4) + '" y="' + n1(top) + '" width="8" height="' + n1(y1 - top + 8) + '" fill="' + col + '"/>' +
       '<circle cx="' + x + '" cy="' + (y1 + 16) + '" r="14" fill="' + col + '" stroke="#475569" stroke-width="2.5"/>' +
       '<line x1="' + (x + 9) + '" y1="' + n1(zero) + '" x2="' + (x + 18) + '" y2="' + n1(zero) + '" stroke="#475569" stroke-width="2.5"/>' +
-      '<text x="' + (x + 22) + '" y="' + n1(zero + 6) + '" font-size="16" font-weight="700" fill="' + MUTED + '">0 °C</text></g>';
+      '<text x="' + (x + 22) + '" y="' + n1(zero + 6) + '" font-size="18" font-weight="700" fill="' + MUTED + '">0 °C</text></g>';
   }
 
   /* ---------- the bell jar, viewBox 0 0 400 320 ----------
@@ -241,8 +241,8 @@
     s += '<path d="M88,230 L88,122 Q88,80 120,72" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>';
     /* labels */
     if (!o.noLabels) {
-      s += T(124, 288, CONTENT_NAME[contents].vi, CONTENT_NAME[contents].en, 17, INK);
-      s += T(294, 288, 'nước vôi trong', 'limewater', 17, '#1d4ed8');
+      s += T(124, 288, CONTENT_NAME[contents].vi, CONTENT_NAME[contents].en, 18, INK);
+      s += T(294, 288, 'nước vôi trong', 'limewater', 18, '#1d4ed8');
       s += T(366, 32, hours + ' giờ', hours + ' h', 18, INK);
     }
     return s;
@@ -279,7 +279,7 @@
       s += '<path d="M314,52 C334,80 346,96 346,116 A32,32 0 0 1 282,116 C282,96 294,80 314,52 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/>';
       var w = WATERS[o.water || 'dry'];
       s += T(314, 186, w.label.vi.replace(' nước', ''), w.label.en.replace(' water', ''), 22, '#0369a1');
-      s += T(314, 244, 'nước trong hạt', 'water in grains', 17, '#0369a1');
+      s += T(314, 244, 'nước trong hạt', 'water in grains', 18, '#0369a1');
     }
     s += T(130, 244, p.name.vi, p.name.en, 18, INK);
     return s;

@@ -68,7 +68,7 @@
     return s + '</g>';
   }
   function badge(x, y, k) {
-    return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="#1e293b"/><text x="' + x + '" y="' + (y + 7) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">' + k + '</text>';
+    return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="#1e293b"/><text x="' + x + '" y="' + (y + 8) + '" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">' + k + '</text>';
   }
   /** a glass vessel with straight sloping sides: top width wt, bottom width wb, height h, bottom at y = b. half(y) = half width at height y */
   function vessel(cx, b, wt, wb, h) {
@@ -102,8 +102,8 @@
       var big = d === 0 || d === 100;
       s += '<line x1="56" y1="' + thermoY(d) + '" x2="' + (big ? 70 : 63) + '" y2="' + thermoY(d) + '" stroke="' + GLASS + '" stroke-width="' + (big ? 3 : 2) + '"/>';
     }
-    s += '<text x="74" y="' + (thermoY(100) + 7) + '" font-size="20" font-weight="800" fill="#b91c1c">100 °C</text>';
-    s += '<text x="74" y="' + (thermoY(0) + 7) + '" font-size="20" font-weight="800" fill="#1d4ed8">0 °C</text>';
+    s += '<text x="74" y="' + (thermoY(100) + 8) + '" font-size="22" font-weight="800" fill="#b91c1c">100 °C</text>';
+    s += '<text x="74" y="' + (thermoY(0) + 8) + '" font-size="22" font-weight="800" fill="#1d4ed8">0 °C</text>';
     /* heat or cold around the beaker */
     if (t > ROOM && L > 0) s += '<rect x="178" y="218" width="154" height="6" rx="3" fill="#334155"/>' + flame(225, 252) + flame(255, 254, 1.1) + flame(285, 252);
     if (t <= 0) s += snowflake(162, 116, 12) + snowflake(356, 150, 12) + snowflake(356, 206, 10);

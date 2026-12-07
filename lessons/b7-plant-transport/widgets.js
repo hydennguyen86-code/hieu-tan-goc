@@ -264,7 +264,7 @@
       var np = stt.transpiration > 0 ? Math.max(1, Math.round(stt.transpiration * 5)) : 0, gp = el('g', { 'data-role': 'vapour', 'data-count': np });
       for (i = 0; i < np; i++) { var p = el('circle', { r: 6, fill: VAPOUR, stroke: '#0284c7', 'stroke-width': 1.5, opacity: 0.9 }); p._ph = i / np; gp.appendChild(p); puffs.push(p); }
       svg.appendChild(gp);
-      if (np) svg.appendChild(el('text', { x: 282, y: 136, 'font-size': 16, 'font-weight': 800, fill: '#0369a1', 'text-anchor': 'end', text: 'H₂O' }));
+      if (np) svg.appendChild(el('text', { x: 282, y: 136, 'font-size': 18, 'font-weight': 800, fill: '#0369a1', 'text-anchor': 'end', text: 'H₂O' }));
       /* "follow one drop" marker */
       if (st.step >= 0) {
         var at = STAGE_AT[st.step];

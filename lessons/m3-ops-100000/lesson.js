@@ -52,7 +52,7 @@
   function ncard(x, y, label, value, fill, ink, gone, w) {
     w = w || 64;
     return '<g class="ncard' + (gone ? ' gone' : '') + '" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + (gone ? '#fff' : fill) + '" stroke="' + ink + '" stroke-width="2.5"' + (gone ? ' stroke-dasharray="6 5"' : '') + '/>' +
-      num(x + w / 2, y + 23, label, label.length > 5 ? 20 : 22,   // '10 000' only just fits its card at 20
+      num(x + w / 2, y + 24, label, 22,
         gone ? MUTED : INK) + (gone ? '<path d="M' + (x + 4) + ',' + (y + 4) + ' L' + (x + w - 4) + ',' + (y + 28) + '" stroke="' + RED + '" stroke-width="3"/>' : '') + '</g>';
   }
   var picMentalAdd = card((function () {
@@ -77,23 +77,23 @@
   /* ---------- summary map ---------- */
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
-      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 186, title[0], title[1], { size: 24, weight: 800, fill: INK }) + (sum ? T(x + 165, y + 228, sum[0], sum[1], { size: 22, weight: 800, fill: ink }) : '');
+      return '<rect x="' + x + '" y="' + y + '" width="368" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 184, y + 186, title[0], title[1], { size: 24, weight: 800, fill: INK }) + (sum ? T(x + 184, y + 228, sum[0], sum[1], { size: 22, weight: 800, fill: ink }) : '');
     }
     var mini = { cell: 32, size: 24 };
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
-    s += cell(20, 20, M.columnSvg('+', 47386, 25748, Object.assign({ cx: 185, y: 24 }, mini)), ['Cộng: đủ 10 thì nhớ 1', 'Add: 10 or more, carry 1'], null, P[4].ink, INK);
-    s += cell(410, 20, M.columnSvg('-', 50000, 18735, Object.assign({ cx: 575, y: 20 }, mini)), ['Trừ: 10 − 5, nhớ 1', 'Subtract: 10 − 5, carry 1'], null, P[1].ink, INK);
-    s += cell(20, 300, num(185, 372, '31 265 + 18 735', 30, INK) + num(185, 418, '= 50 000', 30, GREEN) + tick(270, 392), ['Thử lại bằng phép ngược', 'Check the other way'], null, GREEN, GREEN);
-    s += cell(410, 300, (function () {   // the 'take' story, drawn again to fit the box: 48 000 in all, 15 000 sold, the rest is "?"
-      var x0 = 440, W = 270, w1 = 15000 * W / 48000, by = 368;
+    var s = '<svg viewBox="0 0 400 1152" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1152" fill="#f8fafc"/>';
+    s += '<circle cx="200" cy="64" r="52" fill="#fde68a" stroke="#b45309" stroke-width="4"/>' + num(200, 73, '100 000', 24, '#b45309');
+    s += cell(16, 132, M.columnSvg('+', 47386, 25748, Object.assign({ cx: 200, y: 136 }, mini)), ['Cộng: đủ 10 thì nhớ 1', 'Add: 10 or more, carry 1'], null, P[4].ink, INK);
+    s += cell(16, 388, M.columnSvg('-', 50000, 18735, Object.assign({ cx: 200, y: 388 }, mini)), ['Trừ: 10 − 5, nhớ 1', 'Subtract: 10 − 5, carry 1'], null, P[1].ink, INK);
+    s += cell(16, 644, num(200, 716, '31 265 + 18 735', 30, INK) + num(200, 762, '= 50 000', 30, GREEN) + tick(290, 736), ['Thử lại bằng phép ngược', 'Check the other way'], null, GREEN, GREEN);
+    s += cell(16, 900, (function () {   // the 'take' story, drawn again to fit the box: 48 000 in all, 15 000 sold, the rest is "?"
+      var x0 = 65, W = 270, w1 = 15000 * W / 48000, by = 968;
       return '<path d="M' + x0 + ',' + (by - 8) + ' q0,-12 12,-12 H' + (x0 + W / 2 - 10) + ' l10,-12 l10,12 H' + (x0 + W - 12) + ' q12,0 12,12" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
         num(x0 + W / 2, by - 44, '48 000', 26, INK) +
         '<rect class="bar" data-role="part1" data-value="15000" x="' + x0 + '" y="' + by + '" width="' + w1.toFixed(1) + '" height="44" rx="4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>' +
         '<rect class="bar" data-role="part2" data-value="33000" x="' + (x0 + w1).toFixed(1) + '" y="' + by + '" width="' + (W - w1).toFixed(1) + '" height="44" rx="4" fill="#fff" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 6"/>' +
         num(x0 + w1 / 2, by + 30, '15 000', 22, '#1d4ed8') + num(x0 + w1 + (W - w1) / 2, by + 34, '?', 34, RED);
     })(), ['Một phần thì trừ', 'A part: subtract'], null, '#b45309', INK);
-    s += '<circle cx="380" cy="280" r="52" fill="#fde68a" stroke="#b45309" stroke-width="4"/>' + num(380, 289, '100 000', 24, '#b45309');
     return s + '</svg>';
   })();
 
@@ -108,7 +108,7 @@
 
   KL.registerLesson({
     id: 'm3-ops-100000',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('40 000 − 12 350 = ? Minh ra 32 350. Cùng đặt tính cộng, trừ số có năm chữ số và chọn đúng phép tính.', '40 000 − 12 350 = ? Minh gets 32 350. Let\'s add and subtract five-digit numbers in columns and pick the right operation.'),
 

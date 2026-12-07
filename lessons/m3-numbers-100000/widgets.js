@@ -98,7 +98,7 @@
   function numCard(x, y, p, o) {
     o = o || {};
     var P = placeOf(p), w = o.w || 70, h = o.h || 30;
-    var size = o.size || fitSize(format(P.size), w, 22, 18);
+    var size = o.size || fitSize(format(P.size), w, 22, 22);
     var s = '<g class="card" data-place="' + P.id + '" data-value="' + P.size + '"><rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + w + '" height="' + h +
       '" rx="6" fill="' + P.block + '" stroke="' + P.ink + '" stroke-width="2.5"/>';
     if (o.withLabel !== false) s += num(x + w / 2, y + h / 2 + size * 0.36, format(P.size), size, INK);
@@ -292,7 +292,7 @@
         var rx = colX(i), on = hi.indexOf(p.id) >= 0, k = c[p.id];
         if (k > 0 || p.id === 'ones') started = true;
         s += '<rect class="lab" x="' + f1(rx) + '" y="' + (y + 32) + '" width="' + COL.w + '" height="40" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>';
-        s += num(colC(i), y + 59, format(p.size), fitSize(format(p.size), COL.w - 8, 22, 18), p.ink);   // '10 000' must not touch the walls
+        s += num(colC(i), y + 59, format(p.size), fitSize(format(p.size), COL.w - 8, 22, 22), p.ink);   // '10 000' must not touch the walls
         s += '<rect class="room" data-place="' + p.id + '" x="' + f1(rx) + '" y="' + (y + 72) + '" width="' + COL.w + '" height="58" fill="' + (on ? HI : '#ffffff') + '" stroke="' + p.ink + '" stroke-width="3"/>';
         if (started) s += num(colC(i), y + 116, String(k), k >= 10 ? 32 : 40, k >= 10 && p.id !== 'tenThousands' ? RED : INK, 'middle', 'dg', ' data-place="' + p.id + '"');
       });
@@ -310,7 +310,7 @@
       steps.slice(0, upto).forEach(function (st) { if (st.place !== 'digits') state[st.place] = st.rel === '=' ? 'same' : 'diff'; });
       cols.forEach(function (p, i) {
         var x = COL.x0 + i * w, cx = x + w / 2;
-        s += '<rect x="' + f1(x) + '" y="' + y + '" width="' + f1(w) + '" height="38" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>' + num(cx, y + 26, format(p.size), fitSize(format(p.size), w, n > 5 ? 16 : 22, 16), p.ink);
+        s += '<rect x="' + f1(x) + '" y="' + y + '" width="' + f1(w) + '" height="38" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>' + num(cx, y + 26, format(p.size), fitSize(format(p.size), w, 22, 22), p.ink);
         [[sa, y + 38], [sb, y + 92]].forEach(function (r) {
           var k = i - (n - r[0].length), has = k >= 0, st = has ? state[p.id] || 'todo' : 'none';
           var fill = st === 'diff' ? HI : st === 'same' ? '#dcfce7' : '#ffffff';

@@ -159,7 +159,7 @@
     top.appendChild(el('circle', { cx: CX, cy: CY, r: ER, fill: '#1e3a8a' }));
     top.appendChild(el('path', { d: 'M' + CX + ',' + (CY - ER) + ' A' + ER + ',' + ER + ' 0 0 0 ' + CX + ',' + (CY + ER) + ' Z', fill: '#60a5fa' }));
     top.appendChild(el('circle', { cx: CX, cy: CY, r: ER, fill: 'none', stroke: '#1e3a8a', 'stroke-width': 3 }));
-    var eLabel = S.biText(CX, CY + ER + 22, { vi: 'Trái Đất', en: 'Earth' }, { size: 17, weight: 800, fill: '#1e3a8a' });
+    var eLabel = S.biText(CX, CY + ER + 22, { vi: 'Trái Đất', en: 'Earth' }, { size: 18, weight: 800, fill: '#1e3a8a' });
     eLabel.setAttribute('style', 'paint-order:stroke;stroke:#f1f5f9;stroke-width:5px;stroke-linejoin:round');
     top.appendChild(eLabel);
     // the Moon in the top view: whole disc dark, Sun-facing (left) half lit

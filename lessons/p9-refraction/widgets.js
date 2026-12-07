@@ -223,7 +223,7 @@
       svg.innerHTML = g;
       svg.appendChild(S.biText(W - 12, 28, { vi: 'Không khí (n ≈ 1)', en: 'Air (n ≈ 1)' }, { size: 18, weight: 800, fill: INK, anchor: 'end' }));
       svg.appendChild(S.biText(W - 12, H - 30, { vi: (m.id === 'water' ? 'Nước' : 'Thuỷ tinh') + ' (n = ' + nTxt.vi + ')', en: (m.id === 'water' ? 'Water' : 'Glass') + ' (n = ' + nTxt.en + ')' }, { size: 18, weight: 800, fill: EDGE[m.id], anchor: 'end' }));
-      svg.appendChild(S.biText(12, inDir ? H - 30 : 28, { vi: 'pháp tuyến: nét đứt', en: 'normal: dashed' }, { size: 16, weight: 700, fill: NORMAL, anchor: 'start' }));
+      svg.appendChild(S.biText(12, inDir ? H - 30 : 28, { vi: 'pháp tuyến: nét đứt', en: 'normal: dashed' }, { size: 18, weight: 700, fill: NORMAL, anchor: 'start' }));
 
       /* readout and message (in HTML, not in the picture) */
       KL.ui.clear(out);

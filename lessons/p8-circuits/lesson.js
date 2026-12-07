@@ -33,8 +33,8 @@
     '<rect x="140" y="102" width="120" height="104" rx="12" fill="#fff" stroke="#cbd5e1"/>' +
     '<rect x="268" y="102" width="120" height="104" rx="12" fill="#fff" stroke="#cbd5e1"/>' +
     M.symbolCell(72, 134, false) + M.symbolSwitch(200, 134, true) + S.arrow(300, 132, 353, 132, '#0369a1', 4) +
-    S.t(72, 172, 'Nguồn điện', 'Power source', { size: 17, weight: 700 }) +
-    S.t(200, 172, 'Mạch kín', 'Closed loop', { size: 17, weight: 700 }) +
+    S.t(72, 172, 'Nguồn điện', 'Power source', { size: 18, weight: 700 }) +
+    S.t(200, 172, 'Mạch kín', 'Closed loop', { size: 18, weight: 700 }) +
     S.t(328, 172, '+ → −', '+ → −', { size: 20, weight: 700 }));
   var closeTile = tile(closed, 'Đường nối kín qua pin, công tắc và đèn. Các mũi tên chạy theo vòng.',
     'A complete loop joins the cell, switch and lamp. Arrows follow the loop.',
@@ -54,7 +54,7 @@
     option('Đèn sáng hơn.', 'It gets brighter.', 'Không có dòng điện chạy qua đèn khi mạch bị hở.', 'An open loop carries no current through the lamp.')
   ]);
   KL.registerLesson({
-    id: 'p8-circuits', version: 4, minutes: 28,
+    id: 'p8-circuits', version: 5, minutes: 28,
     summary: q('Vì sao đèn pin tắt khi chỉ hở một chỗ? Con thử đóng, ngắt và đổi cực pin trong mô phỏng.',
       'Why does one break turn a torch off? Try closing, breaking and reversing a simple circuit.'),
     terms: [q('dòng điện', 'electric current'), q('nguồn điện', 'power source'), q('mạch kín', 'closed circuit'),

@@ -98,7 +98,7 @@
 
   /* Hook: a leafy branch of a potted plant sealed in a clear bag, in the sun. What will the inside of the bag look like? */
   var figHook = pic(
-    T(200, 30, 'Trùm túi kín một cành lá, để ngoài nắng', 'A leafy branch sealed in a clear bag, in the sun', { size: 17, weight: 800, fill: INK }) +
+    T(200, 30, 'Trùm túi kín một cành lá, để ngoài nắng', 'A leafy branch sealed in a clear bag, in the sun', { size: 18, weight: 800, fill: INK }) +
     sun(340, 92, 20) +
     pot(150, 196, 96, 44) +
     line(150, 190, 150, 70, STEM, 7) +
@@ -114,16 +114,16 @@
     var rows = [62, 124, 186, 248];
     /* 1 a cell full of water */
     s += rect(22, rows[0] - 4, 62, 42, '#dbeafe', LEAF_D, 10) + circ(40, rows[0] + 17, 8, '#a78bfa', '#6d28d9', 1.5) + circ(62, rows[0] + 9, 3, BLUE) + circ(70, rows[0] + 24, 3, BLUE) + circ(56, rows[0] + 28, 3, BLUE);
-    s += T(100, rows[0] + 16, 'tạo nên phần lớn tế bào', 'makes up most of every cell', { size: 17, weight: 800, fill: INK, anchor: 'start' });
+    s += T(100, rows[0] + 16, 'tạo nên phần lớn tế bào', 'makes up most of every cell', { size: 18, weight: 800, fill: INK, anchor: 'start' });
     /* 2 leaf + sun: raw material of photosynthesis */
     s += leaf(22, rows[1] + 34, 66, rows[1] + 12, 9) + sun(76, rows[1] + 4, 5) + drop(30, rows[1] + 10, 0.6);
-    s += T(100, rows[1] + 16, 'nguyên liệu của quang hợp', 'a raw material of photosynthesis', { size: 17, weight: 800, fill: INK, anchor: 'start' });
+    s += T(100, rows[1] + 16, 'nguyên liệu của quang hợp', 'a raw material of photosynthesis', { size: 18, weight: 800, fill: INK, anchor: 'start' });
     /* 3 a drop with dissolved specks, carried along */
     s += drop(46, rows[2] + 18, 1.3) + circ(42, rows[2] + 22, 2.5, BROWN) + circ(52, rows[2] + 18, 2.5, ORANGE) + circ(46, rows[2] + 28, 2.5, BROWN) + arr(64, rows[2] + 18, 86, rows[2] + 18, BLUE, 3);
-    s += T(100, rows[2] + 16, 'hoà tan, vận chuyển các chất', 'dissolves and carries substances', { size: 17, weight: 800, fill: INK, anchor: 'start' });
+    s += T(100, rows[2] + 16, 'hoà tan, vận chuyển các chất', 'dissolves and carries substances', { size: 18, weight: 800, fill: INK, anchor: 'start' });
     /* 4 a leaf giving off vapour that carries heat away */
     s += leaf(24, rows[3] + 30, 70, rows[3] + 14, 8) + puff(66, rows[3] + 2, 5) + puff(78, rows[3] - 6, 4) + heat(84, rows[3] + 24);
-    s += T(100, rows[3] + 16, 'giúp điều hoà nhiệt độ', 'helps keep the temperature right', { size: 17, weight: 800, fill: INK, anchor: 'start' });
+    s += T(100, rows[3] + 16, 'giúp điều hoà nhiệt độ', 'helps keep the temperature right', { size: 18, weight: 800, fill: INK, anchor: 'start' });
     return pic(s, 300);
   })();
 
@@ -139,18 +139,18 @@
   var picMinerals = pic(
     T(200, 30, 'Cây cần chất khoáng', 'Plants need minerals', { size: 18, weight: 800, fill: INK }) +
     plantInPot(110, 122, LEAF, LEAF_D, 4) + plantInPot(290, 72, YEL, YEL_D, 2) +
-    T(110, 248, 'đủ chất khoáng', 'all the minerals', { size: 17, weight: 800, fill: LEAF_D }) +
-    T(290, 248, 'thiếu nitrogen (N)', 'lacking nitrogen (N)', { size: 17, weight: 800, fill: YEL_D }) +
-    T(200, 290, 'Phân bón: đạm (N), lân (P), kali (K)', 'Fertilisers: N, P, K', { size: 16, weight: 700, fill: MUTED }), 316);
+    T(110, 248, 'đủ chất khoáng', 'all the minerals', { size: 18, weight: 800, fill: LEAF_D }) +
+    T(290, 248, 'thiếu nitrogen (N)', 'lacking nitrogen (N)', { size: 18, weight: 800, fill: YEL_D }) +
+    T(200, 290, 'Phân bón: đạm (N), lân (P), kali (K)', 'Fertilisers: N, P, K', { size: 18, weight: 700, fill: MUTED }), 316);
 
   /* Chain B1: the structure of one stoma, labelled */
   var picStoma = pic(
-    T(200, 28, 'Một khí khổng nhìn qua kính hiển vi', 'One stoma under a microscope', { size: 17, weight: 800, fill: INK }) +
+    T(200, 28, 'Một khí khổng nhìn qua kính hiển vi', 'One stoma under a microscope', { size: 18, weight: 800, fill: INK }) +
     stoma(150, 142, 1.5, true) +
-    line(186, 104, 238, 86, MUTED, 2) + T(244, 92, 'tế bào khí khổng', 'guard cell', { size: 16, weight: 800, fill: LEAF_D, anchor: 'start' }) +
-    line(170, 142, 238, 146, MUTED, 2) + T(244, 152, 'thành trong dày', 'thick inner wall', { size: 16, weight: 800, fill: INK, anchor: 'start' }) +
-    line(192, 178, 238, 204, MUTED, 2) + T(244, 210, 'thành ngoài mỏng', 'thin outer wall', { size: 16, weight: 800, fill: INK, anchor: 'start' }) +
-    line(146, 150, 84, 196, MUTED, 2) + T(64, 216, 'lỗ khí', 'pore', { size: 16, weight: 800, fill: INK }), 244);
+    line(186, 104, 238, 86, MUTED, 2) + T(244, 92, 'tế bào khí khổng', 'guard cell', { size: 18, weight: 800, fill: LEAF_D, anchor: 'start' }) +
+    line(170, 142, 238, 146, MUTED, 2) + T(244, 152, 'thành trong dày', 'thick inner wall', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    line(192, 178, 238, 204, MUTED, 2) + T(244, 210, 'thành ngoài mỏng', 'thin outer wall', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    line(146, 150, 84, 196, MUTED, 2) + T(64, 216, 'lỗ khí', 'pore', { size: 18, weight: 800, fill: INK }), 244);
 
   /* Chain B2: gases through the stoma: photosynthesis (CO2 in, O2 out) and respiration (O2 in, CO2 out) */
   function gasPanel(cx, inGas, inColor, outGas, outColor) {
@@ -163,8 +163,8 @@
     T(100, 34, 'Khi quang hợp', 'In photosynthesis', { size: 18, weight: 800, fill: LEAF_D }) +
     T(300, 34, 'Khi hô hấp', 'In respiration', { size: 18, weight: 800, fill: ORANGE }) +
     gasPanel(100, 'CO₂', CO2, 'O₂', O2) + gasPanel(300, 'O₂', O2, 'CO₂', CO2) +
-    T(100, 246, 'cần ánh sáng', 'needs light', { size: 16, weight: 700, fill: MUTED }) +
-    T(300, 246, 'cả ngày lẫn đêm', 'day and night', { size: 16, weight: 700, fill: MUTED }), 272);
+    T(100, 246, 'cần ánh sáng', 'needs light', { size: 18, weight: 700, fill: MUTED }) +
+    T(300, 246, 'cả ngày lẫn đêm', 'day and night', { size: 18, weight: 700, fill: MUTED }), 272);
 
   /* Chain B3: open (swollen with water, in light) and closed (limp, short of water) */
   var picOpenClose = pic(
@@ -173,9 +173,9 @@
     stoma(100, 124, 1, true) + drop(36, 92, 0.8) + drop(166, 92, 0.8) + drop(36, 158, 0.8) + drop(166, 158, 0.8) +
     stoma(300, 124, 1, false) +
     T(100, 202, 'Đủ nước', 'Enough water', { size: 18, weight: 800, fill: LEAF_D }) +
-    T(100, 242, 'trương lên, mở', 'swollen, open', { size: 16, weight: 800, fill: INK }) +
+    T(100, 242, 'trương lên, mở', 'swollen, open', { size: 18, weight: 800, fill: INK }) +
     T(300, 202, 'Thiếu nước', 'Too little water', { size: 18, weight: 800, fill: RED }) +
-    T(300, 242, 'xẹp xuống, đóng', 'limp, shut', { size: 16, weight: 800, fill: INK }), 270);
+    T(300, 242, 'xẹp xuống, đóng', 'limp, shut', { size: 18, weight: 800, fill: INK }), 270);
 
   /* Chain C1: from the soil into a root hair, across the root cortex, into the xylem; then up */
   var picRootHair = (function () {
@@ -193,10 +193,10 @@
     /* the way in, then up the xylem */
     s += arr(26, 150, 144, 150, BLUE, 5) + arr(270, 150, 330, 150, BLUE, 5);
     s += arr(333, 136, 333, 66, BLUE, 5);
-    s += T(76, 36, 'nước, chất khoáng', 'water, minerals', { size: 16, weight: 800, fill: BLUE });
-    s += T(220, 248, 'lông hút', 'root hair', { size: 16, weight: 800, fill: ROOT_D }) + line(220, 232, 220, 210, MUTED, 2);
-    s += T(288, 34, 'vỏ rễ', 'cortex', { size: 16, weight: 800, fill: ROOT_D });
-    s += T(362, 248, 'mạch gỗ', 'xylem', { size: 16, weight: 800, fill: BLUE }) + line(334, 232, 334, 226, MUTED, 2);
+    s += T(76, 36, 'nước, chất khoáng', 'water, minerals', { size: 18, weight: 800, fill: BLUE });
+    s += T(220, 248, 'lông hút', 'root hair', { size: 18, weight: 800, fill: ROOT_D }) + line(220, 232, 220, 210, MUTED, 2);
+    s += T(288, 34, 'vỏ rễ', 'cortex', { size: 18, weight: 800, fill: ROOT_D });
+    s += T(362, 248, 'mạch gỗ', 'xylem', { size: 18, weight: 800, fill: BLUE }) + line(334, 232, 334, 226, MUTED, 2);
     return pic(s, 272);
   })();
 
@@ -230,8 +230,8 @@
   var picXylemUp = pic(
     plant({ ground: 196, top: 60, h: 262 }) +
     T(310, 120, 'mạch gỗ', 'xylem', { size: 18, weight: 800, fill: BLUE }) + line(266, 114, 206, 120, MUTED, 2) +
-    T(310, 162, 'dòng đi lên', 'upward stream', { size: 16, weight: 800, fill: BLUE }) +
-    T(80, 232, 'rễ hút nước', 'roots take in water', { size: 16, weight: 800, fill: INK }), 262);
+    T(310, 162, 'dòng đi lên', 'upward stream', { size: 18, weight: 800, fill: BLUE }) +
+    T(80, 232, 'rễ hút nước', 'roots take in water', { size: 18, weight: 800, fill: INK }), 262);
 
   /* Chain C3: water vapour leaving the leaf pulls the whole column of water up the xylem (like sucking a straw) */
   var picPull = (function () {
@@ -242,10 +242,10 @@
     for (i = 0; i < 9; i++) s += circ(203, 236 - i * 20, 8, '#60a5fa', VAP_D, 1.5) + (i < 8 ? line(203, 228 - i * 20, 203, 224 - i * 20, BLUE, 3) : '');
     s += circ(232, 80, 7, '#60a5fa', VAP_D, 1.5) + circ(258, 74, 7, '#60a5fa', VAP_D, 1.5);
     s += puff(306, 90, 8) + puff(326, 108, 9) + puff(350, 124, 10);
-    s += T(320, 166, 'hơi nước ra', 'vapour leaves', { size: 16, weight: 800, fill: VAP_D });
+    s += T(320, 166, 'hơi nước ra', 'vapour leaves', { size: 18, weight: 800, fill: VAP_D });
     s += arr(150, 210, 150, 84, RED, 6);
     s += T(126, 140, 'kéo lên', 'pulled up', { size: 18, weight: 800, fill: RED, anchor: 'end' });
-    s += T(112, 34, 'cột nước trong mạch gỗ', 'the water column in the xylem', { size: 16, weight: 800, fill: BLUE });
+    s += T(112, 34, 'cột nước trong mạch gỗ', 'the water column in the xylem', { size: 18, weight: 800, fill: BLUE });
     return pic(s, 260);
   })();
 
@@ -253,23 +253,23 @@
   var picTwoFlows = pic(
     plant({ ground: 222, top: 72, h: 312, phloem: true, tuber: true }) +
     T(78, 146, 'mạch gỗ', 'xylem', { size: 18, weight: 800, fill: BLUE }) + line(118, 150, 190, 150, MUTED, 2) +
-    T(78, 184, 'nước đi lên', 'water goes up', { size: 16, weight: 800, fill: BLUE }) +
+    T(78, 184, 'nước đi lên', 'water goes up', { size: 18, weight: 800, fill: BLUE }) +
     T(322, 146, 'mạch rây', 'phloem', { size: 18, weight: 800, fill: ORANGE }) + line(282, 150, 210, 150, MUTED, 2) +
-    T(322, 184, 'chất hữu cơ', 'organic matter', { size: 16, weight: 800, fill: ORANGE }) +
-    T(330, 284, 'củ', 'tuber', { size: 16, weight: 800, fill: '#7c2d12' }), 312);
+    T(322, 184, 'chất hữu cơ', 'organic matter', { size: 18, weight: 800, fill: ORANGE }) +
+    T(330, 284, 'củ', 'tuber', { size: 18, weight: 800, fill: '#7c2d12' }), 312);
 
   /* Chain D2: celery in coloured water; the cut stalk shows coloured dots (xylem) */
   var picCelery = (function () {
-    var s = T(200, 28, 'Cần tây cắm vào nước pha màu', 'Celery in coloured water', { size: 17, weight: 800, fill: INK });
+    var s = T(200, 28, 'Cần tây cắm vào nước pha màu', 'Celery in coloured water', { size: 18, weight: 800, fill: INK });
     s += poly([[48, 128], [132, 128], [124, 236], [56, 236]], '#f1f5f9', '#94a3b8', 2.5) + poly([[52, 168], [128, 168], [124, 234], [56, 234]], '#fca5a5');
     s += rect(84, 88, 12, 142, '#bbf7d0', LEAF_D, 4) + line(88, 92, 88, 226, RED, 2) + line(92, 92, 92, 226, RED, 2);
     s += leaf(90, 92, 52, 68, 12, '#86efac', LEAF_D, RED) + leaf(90, 92, 128, 68, 12, '#86efac', LEAF_D, RED) + leaf(90, 88, 90, 62, 8, '#86efac', LEAF_D, RED);
-    s += arr(150, 150, 214, 150, MUTED, 4) + T(182, 116, '30–60 phút', '30–60 min', { size: 16, weight: 800, fill: MUTED });
+    s += arr(150, 150, 214, 150, MUTED, 4) + T(182, 116, '30–60 phút', '30–60 min', { size: 18, weight: 800, fill: MUTED });
     /* the cut stalk: a U-shaped section with coloured dots near the outer edge */
     s += path('M250,100 Q240,150 268,184 Q300,206 332,184 Q360,150 350,100 Q330,118 300,118 Q270,118 250,100 Z', '#dcfce7', LEAF_D, 2.5);
     [[262, 128], [270, 158], [290, 178], [310, 178], [330, 158], [338, 128]].forEach(function (p) { s += circ(p[0], p[1], 6, RED, '#991b1b', 1.5); });
-    s += T(300, 228, 'mặt cắt: chấm màu', 'cut end: coloured dots', { size: 16, weight: 800, fill: RED });
-    s += T(300, 76, 'mạch gỗ', 'xylem', { size: 16, weight: 800, fill: BLUE }) + line(278, 100, 266, 122, MUTED, 2);
+    s += T(300, 228, 'mặt cắt: chấm màu', 'cut end: coloured dots', { size: 18, weight: 800, fill: RED });
+    s += T(300, 76, 'mạch gỗ', 'xylem', { size: 18, weight: 800, fill: BLUE }) + line(278, 100, 266, 122, MUTED, 2);
     return pic(s, 252);
   })();
 
@@ -284,10 +284,10 @@
   var picBag = pic(
     sun(200, 40, 16) +
     bagPot(98, false) + bagPot(302, true) +
-    T(98, 268, 'A: ngắt hết lá', 'A: leaves removed', { size: 16, weight: 800, fill: INK }) +
-    T(302, 268, 'B: còn lá', 'B: leaves kept', { size: 16, weight: 800, fill: INK }) +
-    T(98, 306, 'túi gần như khô', 'bag nearly dry', { size: 16, weight: 800, fill: MUTED }) +
-    T(302, 306, 'túi đọng nước', 'drops in the bag', { size: 16, weight: 800, fill: BLUE }), 330);
+    T(98, 268, 'A: ngắt hết lá', 'A: leaves removed', { size: 18, weight: 800, fill: INK }) +
+    T(302, 268, 'B: còn lá', 'B: leaves kept', { size: 18, weight: 800, fill: INK }) +
+    T(98, 306, 'túi gần như khô', 'bag nearly dry', { size: 18, weight: 800, fill: MUTED }) +
+    T(302, 306, 'túi đọng nước', 'drops in the bag', { size: 18, weight: 800, fill: BLUE }), 330);
 
   /* Chain E2: an open stoma on a sunny leaf: vapour leaves carrying heat, CO2 comes in */
   var picCooling = pic(
@@ -295,23 +295,23 @@
     leaf(60, 204, 340, 120, 40) +
     circ(216, 160, 40, '#f0fdf4', '#475569', 2.5) + stoma(216, 160, 0.7, true) +
     puff(246, 116, 8) + puff(266, 98, 9) + puff(290, 82, 10) + heat(318, 108) + heat(336, 92) +
-    arr(108, 140, 190, 156, CO2, 5) + T(92, 112, 'CO₂ vào', 'CO₂ in', { size: 17, weight: 800, fill: CO2 }) +
-    T(250, 36, 'hơi nước mang nhiệt đi', 'vapour carries heat away', { size: 16, weight: 800, fill: VAP_D }) +
-    T(200, 240, 'lá không bị quá nóng', 'the leaf does not overheat', { size: 17, weight: 800, fill: LEAF_D }), 264);
+    arr(108, 140, 190, 156, CO2, 5) + T(92, 112, 'CO₂ vào', 'CO₂ in', { size: 18, weight: 800, fill: CO2 }) +
+    T(250, 36, 'hơi nước mang nhiệt đi', 'vapour carries heat away', { size: 18, weight: 800, fill: VAP_D }) +
+    T(200, 240, 'lá không bị quá nóng', 'the leaf does not overheat', { size: 18, weight: 800, fill: LEAF_D }), 264);
 
   /* Chain E3: what makes transpiration stronger: sun, dry air, wind; dark or dry soil closes the stomata */
   var picFactors = (function () {
-    var s = T(200, 30, 'Lá thoát hơi nước mạnh hơn khi', 'Leaves give off more vapour when it is', { size: 17, weight: 800, fill: INK });
+    var s = T(200, 30, 'Lá thoát hơi nước mạnh hơn khi', 'Leaves give off more vapour when it is', { size: 18, weight: 800, fill: INK });
     s += rect(10, 60, 120, 130, '#fff', '#cbd5e1', 14) + rect(140, 60, 120, 130, '#fff', '#cbd5e1', 14) + rect(270, 60, 120, 130, '#fff', '#cbd5e1', 14);
-    s += sun(70, 104, 18) + T(70, 160, 'nắng', 'sunny', { size: 17, weight: 800, fill: INK });
+    s += sun(70, 104, 18) + T(70, 160, 'nắng', 'sunny', { size: 18, weight: 800, fill: INK });
     /* dry air: cracked ground and a hot haze */
     s += line(166, 120, 234, 120, SOIL_D, 3) + path('M180,120 l6,8 l-3,7 M214,120 l-5,9 l4,6', null, SOIL_D, 2) + heat(186, 108) + heat(200, 104) + heat(214, 108);
-    s += T(200, 160, 'không khí khô', 'dry air', { size: 16, weight: 800, fill: INK });
+    s += T(200, 160, 'không khí khô', 'dry air', { size: 18, weight: 800, fill: INK });
     s += path('M290,96 q25,-12 50,0 q20,10 34,-2', null, MUTED, 4) + path('M286,114 q30,-12 60,0 q16,8 26,-2', null, MUTED, 4) + path('M296,132 q22,-10 44,0', null, MUTED, 4);
-    s += T(330, 160, 'có gió', 'windy', { size: 17, weight: 800, fill: INK });
+    s += T(330, 160, 'có gió', 'windy', { size: 18, weight: 800, fill: INK });
     s += rect(10, 204, 380, 108, '#fee2e2', RED, 14);
-    s += T(200, 232, 'Đa số cây: ban đêm hoặc đất khô', 'Most plants: at night or in dry soil', { size: 16, weight: 800, fill: RED });
-    s += T(200, 276, 'khí khổng thường đóng', 'the stomata usually close', { size: 16, weight: 800, fill: RED });
+    s += T(200, 232, 'Đa số cây: ban đêm hoặc đất khô', 'Most plants: at night or in dry soil', { size: 18, weight: 800, fill: RED });
+    s += T(200, 276, 'khí khổng thường đóng', 'the stomata usually close', { size: 18, weight: 800, fill: RED });
     return pic(s, 324);
   })();
 
@@ -320,13 +320,13 @@
     function cell(x, y, w, h, inner, name, desc, color) {
       return rect(x, y, w, h, '#fff', color, 16) + inner +
         T(x + w / 2, y + h - 62, name.vi, name.en, { size: 18, weight: 800, fill: color }) +
-        T(x + w / 2, y + h - 22, desc.vi, desc.en, { size: 16, weight: 700, fill: INK });
+        T(x + w / 2, y + h - 22, desc.vi, desc.en, { size: 18, weight: 700, fill: INK });
     }
     var s = '<svg viewBox="0 0 400 720" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="720" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,124 L100,142"/><path d="M200,124 L300,142"/><path d="M200,124 L200,560"/></g>';
     /* 1 stomata: CO2 in, O2 out */
     s += cell(8, 142, 184, 196, stoma(104, 192, 0.8, true) + arr(44, 232, 92, 202, CO2, 4) + arr(118, 186, 150, 166, O2, 4) +
-      T(30, 252, 'CO₂', 'CO₂', { size: 16, weight: 800, fill: CO2 }) + T(156, 172, 'O₂', 'O₂', { size: 16, weight: 800, fill: O2, anchor: 'start' }),
+      T(30, 252, 'CO₂', 'CO₂', { size: 18, weight: 800, fill: CO2 }) + T(156, 172, 'O₂', 'O₂', { size: 18, weight: 800, fill: O2, anchor: 'start' }),
       q('Khí khổng', 'Stomata'), q('CO₂ vào, O₂ ra', 'CO₂ in, O₂ out'), LEAF_D);
     /* 2 root hairs: water and minerals in */
     var rh = rect(216, 152, 96, 106, SOIL, null, 8) + rect(312, 152, 62, 106, '#fef3c7', ROOT_D, 0) + rect(344, 152, 14, 106, XYL, BLUE, 0);
@@ -347,13 +347,13 @@
       q('Thoát hơi nước', 'Transpiration'), q('kéo nước lên, làm mát lá', 'pulls water up, cools the leaf'), VAP_D);
     s += rect(60, 12, 280, 112, '#dcfce7', LEAF_D, 18) +
       T(200, 48, 'CÂY TRAO ĐỔI CHẤT', 'EXCHANGE IN PLANTS', { size: 20, weight: 800, fill: LEAF_D }) +
-      T(200, 94, 'khí, nước, chất dinh dưỡng', 'gases, water, nutrients', { size: 16, weight: 800, fill: INK });
+      T(200, 94, 'khí, nước, chất dinh dưỡng', 'gases, water, nutrients', { size: 18, weight: 800, fill: INK });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 'b7-plant-transport',
-    version: 3,
+    version: 5,
     minutes: 40,
     summary: q('Cây không có tim, vậy sao nước từ đất leo được lên tận ngọn? Lá “thở” qua đâu, và đường do lá làm ra đi xuống củ bằng cách nào?',
       'A plant has no heart, so how does water from the soil climb to the very top? How does a leaf "breathe", and how does the sugar it makes get down to a tuber?'),

@@ -97,9 +97,9 @@
     for (var x = 26; x <= 96; x += 14) s += ln('M' + x + ',91 L' + (x + 8) + ',110', '#57534e', 2.5) + ln('M' + x + ',137 L' + (x + 8) + ',118', '#57534e', 2.5);
     s += arrow(24, 114, 372, 114, AIR, 6);
     [[44, 104], [70, 100], [58, 126], [88, 124], [132, 89], [176, 140], [222, 88], [262, 141], [304, 90]].forEach(function (p) { s += dust(p[0], p[1]); });
-    s += lab(84, 28, 'bụi, lạnh, khô', 'dusty, cold, dry', MUTED, 17) + lab(318, 28, 'sạch, ấm, ẩm', 'clean, warm, moist', AIR, 17);
+    s += lab(84, 28, 'bụi, lạnh, khô', 'dusty, cold, dry', MUTED, 18) + lab(318, 28, 'sạch, ấm, ẩm', 'clean, warm, moist', AIR, 18);
     s += ln('M62,176 L62,186', '#94a3b8', 2) + ln('M200,150 L200,186', '#94a3b8', 2) + ln('M330,166 L330,186', '#94a3b8', 2);
-    s += lab(62, 204, 'lông mũi', 'nose hairs', '#57534e', 17) + lab(200, 204, 'chất nhầy', 'mucus', MUCUS_EDGE, 17) + lab(330, 204, 'mao mạch', 'capillaries', RED, 17);
+    s += lab(62, 204, 'lông mũi', 'nose hairs', '#57534e', 18) + lab(200, 204, 'chất nhầy', 'mucus', MUCUS_EDGE, 18) + lab(330, 204, 'mao mạch', 'capillaries', RED, 18);
     return pic(s, 236);
   })();
 
@@ -112,11 +112,11 @@
     ln('M148,112 Q170,96 194,104', '#be123c', 7) +
     arrow(212, 22, 224, 116, '#a16207', 4) + '<circle cx="230" cy="140" r="13" fill="#a16207"/>' + arrow(230, 160, 230, 214, '#a16207', 5) +
     lab(76, 30, 'Khi nuốt', 'When you swallow', INK, 18) +
-    lab(76, 92, 'nắp thanh quản', 'epiglottis', '#be123c', 17) + lead(130, 106, 160, 104) +
-    lab(76, 186, 'khí quản', 'trachea', TUBE_EDGE, 17) + lead(118, 182, 150, 182) +
-    lab(330, 52, 'họng', 'pharynx', PINK_EDGE, 17) + lead(304, 48, 250, 48) +
-    lab(330, 132, 'thức ăn', 'food', '#a16207', 17) + lead(288, 128, 244, 136) +
-    lab(330, 206, 'thực quản', 'oesophagus', '#b45309', 17) + lead(282, 202, 250, 202), 256);
+    lab(76, 92, 'nắp thanh quản', 'epiglottis', '#be123c', 18) + lead(130, 106, 160, 104) +
+    lab(76, 186, 'khí quản', 'trachea', TUBE_EDGE, 18) + lead(118, 182, 150, 182) +
+    lab(330, 52, 'họng', 'pharynx', PINK_EDGE, 18) + lead(304, 48, 250, 48) +
+    lab(330, 132, 'thức ăn', 'food', '#a16207', 18) + lead(288, 128, 244, 136) +
+    lab(330, 206, 'thực quản', 'oesophagus', '#b45309', 18) + lead(282, 202, 250, 202), 256);
 
   var picTrachea = (function () {
     var s = '<rect x="56" y="10" width="40" height="140" fill="' + TUBE + '" stroke="' + TUBE_EDGE + '" stroke-width="2.5"/>';
@@ -129,9 +129,9 @@
     for (var k = 26; k <= 200; k += 8) s += ln('M340,' + k + ' L328,' + (k - 4), PINK_EDGE, 2);
     [[302, 62], [316, 112], [304, 158], [314, 190]].forEach(function (p) { s += dust(p[0], p[1]); });
     s += arrow(280, 196, 280, 32, MUCUS_EDGE, 5);
-    s += lab(226, 46, 'chất nhầy', 'mucus', MUCUS_EDGE, 17) + lab(226, 116, 'lên họng', 'to the throat', MUCUS_EDGE, 17) +
-      lab(226, 178, 'lông rung', 'cilia', PINK_EDGE, 17) + lead(264, 174, 330, 180);
-    s += lab(76, 214, 'vòng sụn', 'cartilage rings', TUBE_EDGE, 17);
+    s += lab(226, 46, 'chất nhầy', 'mucus', MUCUS_EDGE, 18) + lab(226, 116, 'lên họng', 'to the throat', MUCUS_EDGE, 18) +
+      lab(226, 178, 'lông rung', 'cilia', PINK_EDGE, 18) + lead(264, 174, 330, 180);
+    s += lab(76, 214, 'vòng sụn', 'cartilage rings', TUBE_EDGE, 18);
     return pic(s, 240);
   })();
 
@@ -150,7 +150,7 @@
       s += '<circle class="alveolus" cx="' + p[0] + '" cy="' + p[1] + '" r="22" fill="' + TUBE + '" stroke="' + TUBE_EDGE + '" stroke-width="2.5"/>';
     });
     s += ln('M240,112 C270,84 300,150 356,102', POOR, 3) + ln('M244,150 C282,122 312,188 356,140', D.mix(POOR, RICH, 0.5), 3) + ln('M262,186 C292,160 318,200 344,170', RICH, 3);
-    s += halo(lab(70, 84, 'phổi', 'lung', LUNG_EDGE, 18)) + lab(250, 230, 'phế nang', 'alveoli', TUBE_EDGE, 17) + lab(344, 230, 'mao mạch', 'capillaries', RED, 17);
+    s += halo(lab(70, 84, 'phổi', 'lung', LUNG_EDGE, 18)) + lab(250, 230, 'phế nang', 'alveoli', TUBE_EDGE, 18) + lab(344, 230, 'mao mạch', 'capillaries', RED, 18);
     return pic(s, 258);
   })();
 
@@ -177,7 +177,7 @@
   var picJars = pic(
     at(0, 0, 0.5, D.jar(0, {})) + at(200, 0, 0.5, D.jar(3, { air: 'in', muscle: 'contract' })) +
     ln('M200,10 L200,214', '#cbd5e1', 2, ' stroke-dasharray="6 6"') +
-    lab(100, 196, 'thả màng: bóng nhỏ', 'sheet up: small balloons', MUTED, 16) + lab(300, 196, 'kéo màng: bóng phồng', 'sheet pulled: balloons swell', DIA, 16), 226);
+    lab(100, 196, 'thả màng: bóng nhỏ', 'sheet up: small balloons', MUTED, 18) + lab(300, 196, 'kéo màng: bóng phồng', 'sheet pulled: balloons swell', DIA, 18), 226);
 
   /* ---------------- why: chain 3, gas exchange ---------------- */
   var picLungSite = pic(D.site('lung', { labels: true }), 270);
@@ -190,21 +190,21 @@
     [[248, 58], [320, 96], [270, 128]].forEach(function (p) { s += D.gas('O2', 'right', p[0], p[1]); });
     s += arrow(140, 96, 262, 96, O2C, 6);
     s += lab(96, 182, 'nhiều O₂', 'more O₂', O2C, 18) + lab(304, 182, 'ít O₂', 'less O₂', O2C, 18) +
-      lab(200, 182, 'thành mỏng', 'thin wall', MUTED, 16);
+      lab(200, 182, 'thành mỏng', 'thin wall', MUTED, 18);
     return pic(s, 212);
   })();
   var picCellResp = (function () {
     var s = '<rect x="12" y="12" width="376" height="212" rx="30" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/>';
     s += '<ellipse cx="190" cy="100" rx="64" ry="34" fill="#fdba74" stroke="#c2410c" stroke-width="3"/>' +
       ln('M138,100 q6,-14 12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0', '#c2410c', 2.5);
-    s += '<path d="M62,38 L78,47 L78,65 L62,74 L46,65 L46,47 Z" fill="#fde68a" stroke="#a16207" stroke-width="2.5"/>' + lab(62, 98, 'glucose', 'glucose', '#a16207', 17);
+    s += '<path d="M62,38 L78,47 L78,65 L62,74 L46,65 L46,47 Z" fill="#fde68a" stroke="#a16207" stroke-width="2.5"/>' + lab(62, 98, 'glucose', 'glucose', '#a16207', 18);
     s += D.gas('O2', 'in', 50, 142) + D.gas('O2', 'in', 70, 142) + lab(60, 172, 'O₂', 'O₂', O2C, 18);
     s += arrow(90, 62, 128, 86, INK, 4) + arrow(90, 136, 128, 114, INK, 4);
     s += D.gas('CO2', 'out', 306, 32) + D.gas('CO2', 'out', 326, 32) + lab(316, 58, 'CO₂', 'CO₂', CO2C, 18);
-    s += '<path d="M316,72 q10,13 0,20 q-10,-7 0,-20 z" fill="' + AIR + '"/>' + lab(316, 112, 'nước', 'water', AIR, 16);
-    s += '<path d="M322,138 L308,158 L318,158 L310,178 L330,152 L320,152 L328,138 Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>' + lab(318, 196, 'năng lượng', 'energy', '#a16207', 16);
+    s += '<path d="M316,72 q10,13 0,20 q-10,-7 0,-20 z" fill="' + AIR + '"/>' + lab(316, 112, 'nước', 'water', AIR, 18);
+    s += '<path d="M322,138 L308,158 L318,158 L310,178 L330,152 L320,152 L328,138 Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>' + lab(318, 196, 'năng lượng', 'energy', '#a16207', 18);
     s += arrow(244, 84, 290, 42, INK, 4) + arrow(256, 100, 298, 86, INK, 4) + arrow(244, 118, 298, 152, INK, 4);
-    s += lab(190, 160, 'ti thể', 'mitochondrion', '#c2410c', 17);
+    s += lab(190, 160, 'ti thể', 'mitochondrion', '#c2410c', 18);
     s += lab(200, 252, 'Hô hấp tế bào (lớp 7)', 'Cellular respiration (grade 7)', INK, 18);
     return pic(s, 276);
   })();
@@ -216,7 +216,7 @@
     s += arrow(66, 108, 66, 116, MUTED, 4) + arrow(66, 216, 66, 224, MUTED, 4);
     s += lab(138, 52, '1. Thông khí ở phổi', 'Breathing air in and out', INK, 18, 'start') +
       lab(138, 158, '2. Trao đổi khí ở phổi', 'Gas exchange in the lungs', INK, 18, 'start') +
-      lab(138, 202, 'máu chở khí đi', 'blood carries the gases', RED, 16, 'start') +
+      lab(138, 202, 'máu chở khí đi', 'blood carries the gases', RED, 18, 'start') +
       lab(138, 268, '3. Trao đổi khí ở tế bào', 'Gas exchange in the cells', INK, 18, 'start');
     return s;
   }
@@ -249,10 +249,10 @@
       ln('M208,66 L192,128 M204,84 L232,108 L252,92 M204,84 L172,100 L160,124 M192,128 L222,160 L214,196 M192,128 L160,158 L130,164', '#2563eb', 8) +
       ln('M100,200 L300,200', '#a3a3a3', 3) + arrow(268, 50, 236, 50, AIR, 4) + arrow(268, 64, 238, 60, AIR, 4);
   }
-  var picSmoke = pic(smoke() + lab(200, 214, 'Không hút thuốc, tránh khói thuốc', 'No smoking, keep away from smoke', RED, 17), 242);
-  var picMask = pic(mask() + lab(200, 206, 'Đeo khẩu trang nơi nhiều bụi', 'Wear a mask where it is dusty', TUBE_EDGE, 17), 236);
-  var picTree = pic(tree() + lab(200, 218, 'Trồng nhiều cây xanh', 'Plant more trees', GREEN, 17), 244);
-  var picRun = pic(runner() + lab(200, 226, 'Tập thể dục, hít thở sâu', 'Exercise and breathe deeply', '#2563eb', 17), 252);
+  var picSmoke = pic(smoke() + lab(200, 214, 'Không hút thuốc, tránh khói thuốc', 'No smoking, keep away from smoke', RED, 18), 242);
+  var picMask = pic(mask() + lab(200, 206, 'Đeo khẩu trang nơi nhiều bụi', 'Wear a mask where it is dusty', TUBE_EDGE, 18), 236);
+  var picTree = pic(tree() + lab(200, 218, 'Trồng nhiều cây xanh', 'Plant more trees', GREEN, 18), 244);
+  var picRun = pic(runner() + lab(200, 226, 'Tập thể dục, hít thở sâu', 'Exercise and breathe deeply', '#2563eb', 18), 252);
   var picProtect = pic(at(0, 4, 0.33, smoke()) + at(133, 4, 0.33, mask()) + at(266, 4, 0.33, tree(true)) +
     lab(200, 104, 'Giữ cho đường thở sạch', 'Keep the airways clean', GREEN, 18), 136);
 
@@ -260,14 +260,14 @@
   var mapPic = (function () {
     var s = '<svg viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="620" rx="16" fill="#f8fafc"/>' +
       ln('M102,238 L140,262 M298,238 L260,262 M140,306 L102,326 M260,306 L298,326 M200,306 L200,504', '#94a3b8', 4);
-    s += box(8, 8, 188, 230, TUBE_EDGE) + at(10, 14, 0.46, airway({ labels: false })) + lab(102, 212, 'Đường dẫn khí', 'Airways', TUBE_EDGE, 17);
-    s += box(204, 8, 188, 230, DIA) + at(218, 18, 0.4, D.chest(3, { air: 'in', muscle: 'contract' })) + lab(298, 212, 'Cơ hoành co: hít vào', 'Diaphragm contracts: in', DIA, 16);
+    s += box(8, 8, 188, 230, TUBE_EDGE) + at(10, 14, 0.46, airway({ labels: false })) + lab(102, 212, 'Đường dẫn khí', 'Airways', TUBE_EDGE, 18);
+    s += box(204, 8, 188, 230, DIA) + at(218, 18, 0.4, D.chest(3, { air: 'in', muscle: 'contract' })) + lab(298, 212, 'Cơ hoành co: hít vào', 'Diaphragm contracts: in', DIA, 18);
     s += '<rect x="60" y="262" width="280" height="44" rx="18" fill="#e0f2fe" stroke="' + TUBE_EDGE + '" stroke-width="4"/>' +
       T(200, 279, 'HỆ HÔ HẤP', 'RESPIRATORY SYSTEM', { size: 20, weight: 800, fill: '#0c4a6e' });
-    s += box(8, 326, 188, 170, O2C) + at(14, 334, 0.44, D.site('lung', { gasLabels: false })) + lab(102, 470, 'Ở phổi: O₂ vào máu', 'Lungs: O₂ into blood', O2C, 16);
-    s += box(204, 326, 188, 170, CO2C) + at(210, 334, 0.44, D.site('tissue', { gasLabels: false })) + lab(298, 470, 'Ở tế bào: O₂ vào tế bào', 'Cells: O₂ into cells', CO2C, 16);
+    s += box(8, 326, 188, 170, O2C) + at(14, 334, 0.44, D.site('lung', { gasLabels: false })) + lab(102, 470, 'Ở phổi: O₂ vào máu', 'Lungs: O₂ into blood', O2C, 18);
+    s += box(204, 326, 188, 170, CO2C) + at(210, 334, 0.44, D.site('tissue', { gasLabels: false })) + lab(298, 470, 'Ở tế bào: O₂ vào tế bào', 'Cells: O₂ into cells', CO2C, 18);
     s += box(8, 504, 384, 108, GREEN) + at(16, 506, 0.3, smoke()) + at(140, 506, 0.3, mask()) + at(264, 506, 0.3, tree(true)) +
-      lab(200, 590, 'Bảo vệ đường hô hấp', 'Protect your airways', GREEN, 17);
+      lab(200, 590, 'Bảo vệ đường hô hấp', 'Protect your airways', GREEN, 18);
     return s + '</svg>';
   })();
 
@@ -286,7 +286,7 @@
 
   KL.registerLesson({
     id: 'b8-breathing',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Hơi thở ra của con đã đi qua phổi. Trong đó còn oxygen không, và không khí vào phổi bằng cách nào khi phổi chẳng có cơ?',
       'Your breath out has been through your lungs. Is there still oxygen in it, and how does air get into lungs that have no muscle?'),

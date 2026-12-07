@@ -62,28 +62,28 @@
 
   /* ---------- 1. HOOK: a square whose side is not a fraction ---------- */
   var figArea2 = (function () {
-    var s = '<svg viewBox="0 0 480 284" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="284" fill="#f8fafc"/>';
+    var s = '<svg viewBox="0 0 400 326" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="326" fill="#f8fafc"/>';
     /* the 2 x 2 sheet (2 dm = 2k px) cut along its two diagonals: 4 right triangles of area 1 dm^2 each */
-    var k = 50, x = 60, y = 60, c = { x: x + k, y: y + k };
+    var k = 44, x = 44, y = 74, c = { x: x + k, y: y + k };
     s += box(x, y, 2 * k, 2 * k, '#ffffff', INK, 4);
     s += '<path d="M' + x + ',' + y + ' L' + (x + 2 * k) + ',' + y + ' L' + c.x + ',' + c.y + ' z" fill="' + BLUE + '" fill-opacity="0.55"/>';
     s += '<path d="M' + x + ',' + (y + 2 * k) + ' L' + (x + 2 * k) + ',' + (y + 2 * k) + ' L' + c.x + ',' + c.y + ' z" fill="' + BLUE + '" fill-opacity="0.55"/>';
     s += ln(x, y, x + 2 * k, y + 2 * k, MUTED, 2.5, '6 5') + ln(x + 2 * k, y, x, y + 2 * k, MUTED, 2.5, '6 5');
     s += L(x + k, y - 14, '2 dm', INK, 24);
-    s += T(x + k, y + 2 * k + 32, 'tấm vuông 2 dm', 'a 2 dm square', { size: 22, weight: 800, fill: MUTED });
+    s += T(x + k, y + 2 * k + 30, 'tấm vuông 2 dm', 'a 2 dm square', { size: 22, weight: 800, fill: MUTED });
     /* the new square, SAME scale: side = k * sqrt(2) px = sqrt(2) dm, area 2 dm^2 (the two shaded triangles) */
-    var side = k * R2, cx = 350, cy = 118, h = side / 2;
+    var side = k * R2, cx = 298, cy = 118, h = side / 2;
     s += '<g data-role="new-square" data-side="' + side.toFixed(3) + '" data-unit="' + k + '">';
     s += '<path d="M' + (cx - h) + ',' + (cy - h) + ' L' + (cx + h) + ',' + (cy - h) + ' L' + (cx + h) + ',' + (cy + h) + ' z" fill="' + BLUE + '" fill-opacity="0.55"/>';
     s += '<path d="M' + (cx - h) + ',' + (cy - h) + ' L' + (cx - h) + ',' + (cy + h) + ' L' + (cx + h) + ',' + (cy + h) + ' z" fill="' + BLUE + '" fill-opacity="0.55"/>';
     s += '<rect x="' + (cx - h) + '" y="' + (cy - h) + '" width="' + side + '" height="' + side + '" fill="none" stroke="' + PURPLE + '" stroke-width="4"/></g>';
     s += ln(cx - h, cy - h, cx + h, cy + h, MUTED, 2.5, '6 5');
     s += L(cx - h - 18, cy + 9, 'x', PURPLE, 28);
-    s += T(cx, 44, 'ghép 2 tam giác', 'join 2 triangles', { size: 22, weight: 800, fill: INK });
+    s += T(cx, 38, 'ghép 2 tam giác', 'join 2 triangles', { size: 22, weight: 800, fill: INK });
     s += L(cx, cy + h + 34, 'S = 2 dm²', '#6d28d9', 26);
-    s += KL.svg.arrow(180, 110, 268, 110, MUTED, 5);
-    s += T(160, 250, 'cạnh x bằng số nào?', 'which number is the side x?', { size: 22, weight: 800, fill: RED });
-    s += L(390, 256, 'x² = 2', INK, 28);
+    s += KL.svg.arrow(146, 118, 224, 118, MUTED, 5);
+    s += T(200, 246, 'cạnh x bằng số nào?', 'which number is the side x?', { size: 22, weight: 800, fill: RED });
+    s += L(200, 308, 'x² = 2', INK, 28);
     return s + '</svg>';
   })();
 
@@ -242,15 +242,14 @@
 
   /* ---------- 4. SUMMARY MAP ---------- */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="360" fill="#f8fafc"/>';
-    s += KL.svg.arrow(200, 150, 90, 104, MUTED, 4) + KL.svg.arrow(240, 150, 240, 104, MUTED, 4) +
-      KL.svg.arrow(280, 150, 392, 104, MUTED, 4) + KL.svg.arrow(200, 218, 130, 262, MUTED, 4) + KL.svg.arrow(280, 218, 350, 262, MUTED, 4);
-    s += box(150, 150, 180, 68, '#ede9fe', PURPLE, 16) + T(240, 180, 'SỐ THỰC ℝ', 'REAL NUMBERS R', { size: 24, weight: 800, fill: '#5b21b6' });
-    s += box(10, 10, 148, 94, '#eff6ff', BLUE) + T(84, 38, 'hữu tỉ ℚ', 'rational Q', { size: 22, weight: 800, fill: '#1d4ed8' }) + L(84, 90, '0,75; 0,(3)', BLUE, 22);
-    s += box(166, 10, 148, 94, '#ffe4e6', RED) + T(240, 38, 'vô tỉ 𝕀', 'irrational I', { size: 22, weight: 800, fill: RED }) + L(240, 90, '√2; π', RED, 24);
-    s += box(322, 10, 148, 94, '#f0fdf4', GREEN) + L(396, 44, '√a ≥ 0', GREEN, 24) + L(396, 86, '√9 = 3', GREEN, 24);
-    s += box(30, 262, 200, 88, '#fff7ed', ORANGE) + L(130, 296, '|x| ≥ 0', '#9a3412', 24) + L(130, 334, '|−2,5| = 2,5', ORANGE, 22);
-    s += box(250, 262, 200, 88, '#fff7ed', ORANGE) + T(350, 290, 'làm tròn', 'rounding', { size: 22, weight: 800, fill: '#9a3412' }) + L(350, 338, '3,14159 ≈ 3,14', ORANGE, 22);
+    var s = '<svg viewBox="0 0 400 478" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="478" fill="#f8fafc"/>';
+    s += box(80, 14, 240, 68, '#ede9fe', PURPLE, 16) + T(200, 44, 'SỐ THỰC ℝ', 'REAL NUMBERS R', { size: 24, weight: 800, fill: '#5b21b6' });
+    s += KL.svg.arrow(200, 84, 200, 108, MUTED, 4);
+    s += box(14, 112, 180, 110, '#eff6ff', BLUE) + T(104, 142, 'hữu tỉ ℚ', 'rational Q', { size: 22, weight: 800, fill: '#1d4ed8' }) + L(104, 204, '0,75; 0,(3)', BLUE, 22);
+    s += box(206, 112, 180, 110, '#ffe4e6', RED) + T(296, 142, 'vô tỉ 𝕀', 'irrational I', { size: 22, weight: 800, fill: RED }) + L(296, 204, '√2; π', RED, 24);
+    s += box(14, 236, 180, 104, '#f0fdf4', GREEN) + L(104, 276, '√a ≥ 0', GREEN, 24) + L(104, 318, '√9 = 3', GREEN, 24);
+    s += box(206, 236, 180, 104, '#fff7ed', ORANGE) + L(296, 276, '|x| ≥ 0', '#9a3412', 24) + L(296, 318, '|−2,5| = 2,5', ORANGE, 22);
+    s += box(14, 354, 372, 110, '#fff7ed', ORANGE) + T(200, 386, 'làm tròn', 'rounding', { size: 22, weight: 800, fill: '#9a3412' }) + L(200, 446, '3,14159 ≈ 3,14', ORANGE, 24);
     return s + '</svg>';
   })();
 
@@ -298,7 +297,7 @@
   /* =============================================================== */
   KL.registerLesson({
     id: 'm7-real',
-    version: 3,
+    version: 4,
     owner: 'Qoder-dot10',
     minutes: 38,
     summary: {

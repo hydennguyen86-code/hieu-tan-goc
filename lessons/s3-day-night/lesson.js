@@ -36,41 +36,41 @@
   function searchUrl(q) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); }
 
   /* Figure 1 (hook): you in the dark, a friend in the light */
-  var figHook = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="640" height="300" fill="#f1f5f9"/>' +
-    sun(86, 150, 40) + T(86, 232, 'Mặt Trời', 'Sun', { size: 22, weight: 800, fill: '#92400e' }) +
-    arrow(150, 120, 260, 120, AMBER, 'fhk-a', 4) + arrow(150, 150, 260, 150, AMBER, 'fhk-b', 4) + arrow(150, 180, 260, 180, AMBER, 'fhk-c', 4) +
-    earth(400, 150, 95) + kidAt(400, 150, 95, 180, FR) + kidAt(400, 150, 95, 0, ME) +
-    T(222, 56, 'Bạn: ban ngày', 'Friend: day', { size: 22, weight: 800, fill: FR }) +
-    T(548, 56, 'Con: ban đêm', 'You: night', { size: 22, weight: 800, fill: ME }) +
-    T(400, 268, 'Nhìn từ phía trên cực Bắc (hình không đúng tỉ lệ)', 'Seen from above the North Pole (not to scale)', { size: 18, fill: MUTED }) +
+  var figHook = '<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="640" height="340" fill="#f1f5f9"/>' +
+    sun(86, 160, 40) + T(86, 246, 'Mặt Trời', 'Sun', { size: 30, weight: 800, fill: '#92400e' }) +
+    arrow(150, 130, 260, 130, AMBER, 'fhk-a', 4) + arrow(150, 160, 260, 160, AMBER, 'fhk-b', 4) + arrow(150, 190, 260, 190, AMBER, 'fhk-c', 4) +
+    earth(400, 160, 90) + kidAt(400, 160, 90, 180, FR) + kidAt(400, 160, 90, 0, ME) +
+    T(200, 44, 'Bạn: ban ngày', 'Friend: day', { size: 30, weight: 800, fill: FR }) +
+    T(520, 44, 'Con: ban đêm', 'You: night', { size: 30, weight: 800, fill: ME }) +
+    T(340, 298, 'Nhìn từ trên cực Bắc', 'From above North Pole', { size: 30, fill: MUTED }) +
     '</svg>';
 
   /* Figure 2 (why): torch and ball */
-  var figBall = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="640" height="300" fill="#f1f5f9"/>' +
-    '<rect x="40" y="128" width="96" height="44" rx="10" fill="#475569" stroke="#1e293b" stroke-width="3"/><path d="M136,118 L176,100 L176,200 L136,182 Z" fill="#fde047" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>' +
-    arrow(190, 130, 290, 130, AMBER, 'fb-a', 5) + arrow(190, 150, 290, 150, AMBER, 'fb-b', 5) + arrow(190, 170, 290, 170, AMBER, 'fb-c', 5) +
-    '<circle cx="420" cy="150" r="90" fill="#fde68a" stroke="#1e293b" stroke-width="4"/>' +
-    '<path d="M420,60 A90,90 0 0 1 420,240 Z" fill="rgba(15,23,42,0.62)"/>' +
-    '<circle cx="420" cy="150" r="90" fill="none" stroke="#1e293b" stroke-width="4"/>' +
-    T(376, 154, 'NGÀY', 'DAY', { size: 22, weight: 800, fill: '#78350f' }) + T(466, 154, 'ĐÊM', 'NIGHT', { size: 22, weight: 800, fill: '#f8fafc' }) +
-    T(112, 232, 'Đèn pin = Mặt Trời', 'Torch = Sun', { size: 20, weight: 800, fill: INK }) +
-    T(420, 268, 'Quả bóng = Trái Đất', 'Ball = Earth', { size: 20, weight: 800, fill: INK }) +
+  var figBall = '<svg viewBox="0 0 640 336" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="640" height="336" fill="#f1f5f9"/>' +
+    '<rect x="40" y="118" width="96" height="44" rx="10" fill="#475569" stroke="#1e293b" stroke-width="3"/><path d="M136,108 L176,90 L176,190 L136,172 Z" fill="#fde047" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>' +
+    arrow(190, 120, 290, 120, AMBER, 'fb-a', 5) + arrow(190, 140, 290, 140, AMBER, 'fb-b', 5) + arrow(190, 160, 290, 160, AMBER, 'fb-c', 5) +
+    '<circle cx="420" cy="140" r="90" fill="#fde68a" stroke="#1e293b" stroke-width="4"/>' +
+    '<path d="M420,50 A90,90 0 0 1 420,230 Z" fill="rgba(15,23,42,0.62)"/>' +
+    '<circle cx="420" cy="140" r="90" fill="none" stroke="#1e293b" stroke-width="4"/>' +
+    T(376, 144, 'NGÀY', 'DAY', { size: 30, weight: 800, fill: '#78350f' }) + T(466, 144, 'ĐÊM', 'NIGHT', { size: 30, weight: 800, fill: '#f8fafc' }) +
+    T(140, 272, 'Đèn pin = Mặt Trời', 'Torch = Sun', { size: 30, weight: 800, fill: INK }) +
+    T(460, 272, 'Bóng = Trái Đất', 'Ball = Earth', { size: 30, weight: 800, fill: INK }) +
     '</svg>';
 
   /* Figure 3 (why): why the Sun seems to rise in the east */
-  var figSpin = '<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="640" height="340" fill="#f1f5f9"/>' +
-    sun(70, 175, 36) + arrow(130, 135, 240, 135, AMBER, 'fs-a', 4) + arrow(130, 175, 240, 175, AMBER, 'fs-b', 4) + arrow(130, 215, 240, 215, AMBER, 'fs-c', 4) +
-    earth(360, 175, 95) +
-    '<path d="' + KL.svg.arcPath(360, 175, 128, -48, 48) + '" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" marker-end="url(#fsr)"/>' +
+  var figSpin = '<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="640" height="380" fill="#f1f5f9"/>' +
+    sun(66, 190, 34) + arrow(120, 150, 214, 150, AMBER, 'fs-a', 4) + arrow(120, 190, 214, 190, AMBER, 'fs-b', 4) + arrow(120, 230, 214, 230, AMBER, 'fs-c', 4) +
+    earth(320, 190, 88) +
+    '<path d="' + KL.svg.arcPath(320, 190, 118, -48, 48) + '" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" marker-end="url(#fsr)"/>' +
     '<defs><marker id="fsr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + GREEN + '"/></marker></defs>' +
-    kidAt(360, 175, 95, 90, ME) + kidAt(360, 175, 95, 270, '#7c3aed') +
-    T(566, 160, 'Trái Đất quay', 'Earth turns', { size: 19, weight: 800, fill: GREEN }) +
-    T(566, 202, 'tây sang đông', 'west to east', { size: 19, weight: 800, fill: GREEN }) +
-    T(400, 56, 'Bình minh', 'Sunrise', { size: 20, weight: 800, fill: ME, anchor: 'start' }) +
-    T(400, 306, 'Hoàng hôn', 'Sunset', { size: 20, weight: 800, fill: '#6d28d9', anchor: 'start' }) +
+    kidAt(320, 190, 88, 90, ME) + kidAt(320, 190, 88, 270, '#7c3aed') +
+    T(542, 166, 'Trái Đất quay', 'Earth turns', { size: 30, weight: 800, fill: GREEN }) +
+    T(542, 232, 'tây sang đông', 'west to east', { size: 30, weight: 800, fill: GREEN }) +
+    T(364, 52, 'Bình minh', 'Sunrise', { size: 30, weight: 800, fill: ME, anchor: 'start' }) +
+    T(364, 336, 'Hoàng hôn', 'Sunset', { size: 30, weight: 800, fill: '#6d28d9', anchor: 'start' }) +
     '</svg>';
 
   /* ---------- Picture-first kit (SPEC §21): 400×220 cards. Top views: seen from above the North Pole, Sun on the LEFT,
@@ -131,9 +131,9 @@
     head(200 + 150 * Math.cos(-1.9), 118 - 64 * Math.sin(-1.9), Math.atan2(-64 * Math.cos(-1.9), -150 * Math.sin(-1.9)), MUTED) +
     sun(200, 118, 22) + orbitEarth(200, 118, 150, 64, -28, 18) + T(76, 30, '365 ngày', '365 days', LB(GREEN, 24)));
   var picYear = pic(yearIn);
-  /* review card: spin (one day) beside orbit (one year) */
-  var figDayYear = '<svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' + spinIn +
-    '<g transform="translate(420 0)"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' + yearIn + '</g></svg>';
+  /* review card: spin (one day) above orbit (one year), 400-wide so text stays large on phones */
+  var figDayYear = '<svg viewBox="0 0 400 456" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' + spinIn +
+    '<g transform="translate(0 236)"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' + yearIn + '</g></svg>';
 
   /* why · chain 2: east and west */
   var picEast = pic(sun(28, 30, 10) + globe(200, 112, 66, true) + T(52, 118, 'TÂY', 'WEST', LB('#6d28d9', 22)) + T(350, 118, 'ĐÔNG', 'EAST', LB(ME, 22)));
@@ -148,46 +148,46 @@
   var picRiseSet = pic(horizon('#e0f2fe', sun(334, 140, 22) + arr(334, 90, 334, 50, AMBER) + sun(66, 140, 22) + arr(66, 50, 66, 90, '#6d28d9')) +
     T(262, 96, 'mọc', 'rises', LB(AMBER, 22)) + T(138, 96, 'lặn', 'sets', LB('#6d28d9', 22)));
 
-  /* Summary map: five picture cells around one idea */
+  /* Summary map: 400-wide vertical layout so every label stays >= 22 on phones */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
-    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,430 L135,230"/><path d="M380,430 L380,230"/><path d="M380,430 L625,230"/><path d="M380,430 L250,440"/><path d="M380,430 L510,440"/></g>';
-    function cell(x, y, inner, label, fill, stroke, ink) {
-      return box(x, y, 230, 210, fill, stroke) + inner + T(x + 115, y + 172, label[0], label[1], { size: 21, weight: 800, fill: ink });
+    var s = '<svg viewBox="0 0 400 1050" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1050" rx="16" fill="#f8fafc"/>';
+    s += box(16, 16, 368, 134, '#dbeafe', '#1d4ed8') +
+      earth(78, 83, 36) + spinArc(78, 83, 48, -50, 50, GREEN) +
+      T(250, 76, 'NGÀY VÀ ĐÊM', 'DAY AND NIGHT', { size: 24, weight: 800, fill: '#1e3a8a' });
+    function row(y, inner, label, fill, stroke, ink) {
+      return box(16, y, 368, 162, fill, stroke) + inner + T(200, y + 124, label[0], label[1], { size: 22, weight: 800, fill: ink });
     }
-    s += cell(20, 20, sun(62, 96, 18) + earth(160, 96, 48), ['Chiếu sáng một nửa', 'The Sun lights half'], '#fef9c3', '#a16207', '#713f12');
-    s += cell(265, 20, globe(380, 96, 44), ['Tự quay: 24 giờ', 'One spin: 24 hours'], '#fff', MUTED, INK);
-    s += cell(510, 20, earth(625, 96, 40) + spinArc(625, 96, 62, 196, 344, GREEN) + spinArc(625, 96, 62, 16, 164, GREEN) + kidAt(625, 96, 40, 180, ME),
+    s += row(166, sun(120, 224, 16) + earth(230, 224, 38), ['Chiếu sáng một nửa', 'The Sun lights half'], '#fef9c3', '#a16207', '#713f12');
+    s += row(344, globe(200, 404, 34), ['Tự quay: 24 giờ', 'One spin: 24 hours'], '#fff', MUTED, INK);
+    s += row(522, earth(200, 580, 32) + spinArc(200, 580, 48, 196, 344, GREEN) + spinArc(200, 580, 48, 16, 164, GREEN) + kidAt(200, 580, 32, 180, ME),
       ['Ngày rồi đêm', 'Day, then night'], '#dcfce7', GREEN, '#14532d');
-    s += cell(20, 330, '<rect x="30" y="340" width="210" height="96" fill="#e0f2fe"/>' +
-      sun(196, 436, 18) + arr(196, 390, 196, 356, AMBER) + sun(74, 436, 18) + arr(74, 356, 74, 390, '#6d28d9') +
-      '<rect x="30" y="436" width="210" height="40" fill="#bbf7d0"/><line x1="30" y1="436" x2="240" y2="436" stroke="' + GREEN + '" stroke-width="3"/>',
+    s += row(700, '<rect x="80" y="712" width="240" height="64" fill="#e0f2fe"/>' +
+      sun(260, 776, 14) + arr(260, 742, 260, 718, AMBER) + sun(140, 776, 14) + arr(140, 718, 140, 742, '#6d28d9') +
+      '<rect x="80" y="776" width="240" height="24" fill="#bbf7d0"/><line x1="80" y1="776" x2="320" y2="776" stroke="' + GREEN + '" stroke-width="3"/>',
       ['Mọc đông, lặn tây', 'Rises east, sets west'], '#fee2e2', ME, '#7f1d1d');
-    s += cell(510, 330, earth(625, 410, 46) + kidAt(625, 410, 46, 180, ME) + kidAt(625, 410, 46, 0, FR),
+    s += row(878, earth(200, 934, 36) + kidAt(200, 934, 36, 180, ME) + kidAt(200, 934, 36, 0, FR),
       ['Hai phía: ngày, đêm', 'Two sides: day, night'], '#e0e7ff', '#4338ca', '#312e81');
-    s += box(280, 360, 200, 150, '#dbeafe', '#1d4ed8') + T(380, 392, 'NGÀY VÀ ĐÊM', 'DAY AND NIGHT', { size: 22, weight: 800, fill: '#1e3a8a' }) +
-      earth(380, 464, 34) + spinArc(380, 464, 44, -50, 50, GREEN);
     return s + '</svg>';
   })();
 
   /* Figure 5 (apply): torch and ball with a sticker */
-  var figSticker = '<svg viewBox="0 0 640 292" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="640" height="292" fill="#f1f5f9"/>' +
+  var figSticker = '<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="640" height="330" fill="#f1f5f9"/>' +
     '<rect x="40" y="108" width="96" height="44" rx="10" fill="#475569" stroke="#1e293b" stroke-width="3"/><path d="M136,98 L176,80 L176,180 L136,162 Z" fill="#fde047" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>' +
     arrow(190, 110, 290, 110, AMBER, 'fst-a', 5) + arrow(190, 130, 290, 130, AMBER, 'fst-b', 5) + arrow(190, 150, 290, 150, AMBER, 'fst-c', 5) +
     '<circle cx="420" cy="130" r="86" fill="#93c5fd" stroke="#1e293b" stroke-width="4"/>' +
     '<path d="M420,44 A86,86 0 0 1 420,216 Z" fill="rgba(15,23,42,0.62)"/>' +
     '<circle cx="420" cy="130" r="86" fill="none" stroke="#1e293b" stroke-width="4"/>' +
     '<circle cx="482" cy="86" r="11" fill="' + ME + '" stroke="#fff" stroke-width="3"/>' +
-    T(556, 52, 'Nhãn dán', 'Sticker', { size: 20, weight: 800, fill: ME }) +
+    T(554, 48, 'Nhãn dán', 'Sticker', { size: 30, weight: 800, fill: ME }) +
     '<path d="' + KL.svg.arcPath(420, 130, 110, -62, 12) + '" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" marker-end="url(#fst-r)"/>' +
     '<defs><marker id="fst-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + GREEN + '"/></marker></defs>' +
-    T(400, 264, 'Đèn pin đứng yên. Chỉ quay quả bóng.', 'The torch stays still. Only turn the ball.', { size: 19, weight: 800, fill: INK }) +
+    T(320, 276, 'Đèn pin đứng yên. Chỉ quay bóng.', 'Torch stays still. Only turn ball.', { size: 30, weight: 800, fill: INK }) +
     '</svg>';
 
   KL.registerLesson({
     id: 's3-day-night',
-    version: 7,
+    version: 8,
     minutes: 18,
     summary: { vi: 'Vì sao nơi này là ngày thì nơi kia là đêm? Vì Trái Đất tròn và đang tự quay.', en: 'Why is it day in one place and night in another? Because the Earth is round and spinning.' },
 

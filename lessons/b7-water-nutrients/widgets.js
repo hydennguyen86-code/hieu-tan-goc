@@ -203,15 +203,15 @@
       var scores = model.tray(st.tray), miss = model.missing(scores);
       S.clear(scene);
       scene.appendChild(el('rect', { x: 0, y: 0, width: 640, height: 400, rx: 14, fill: '#f8fafc', stroke: LINE, 'stroke-width': 2 }));
-      scene.appendChild(S.biText(24, 36, { vi: 'Điểm của năm nhóm chất', en: 'Points of the five groups' }, { size: 28, anchor: 'start', fill: INK, weight: 800 }));
+      scene.appendChild(S.biText(24, 36, { vi: 'Điểm của năm nhóm chất', en: 'Points of the five groups' }, { size: 30, anchor: 'start', fill: INK, weight: 800 }));
       GROUPS.forEach(function (g, i) {
         var y = 100 + i * 62;   // 62 apart: the English sub-line of a row stays clear of the next row
-        scene.appendChild(S.biText(24, y, { vi: g.vi, en: g.en }, { size: 28, anchor: 'start', fill: INK, weight: 800 }));
-        scene.appendChild(el('rect', { x: 250, y: y - 22, width: 320, height: 28, rx: 14, fill: '#e2e8f0', 'data-role': 'track', 'data-group': g.id }));
-        var w = Math.round(320 * model.barOf(scores[g.id]));
-        if (w > 0) scene.appendChild(el('rect', { x: 250, y: y - 22, width: w, height: 28, rx: 14, fill: g.color, 'data-role': 'bar', 'data-group': g.id, 'data-points': String(scores[g.id]) }));
-        else scene.appendChild(el('rect', { x: 250, y: y - 22, width: 320, height: 28, rx: 14, fill: 'none', stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-dasharray': '7 6', 'data-role': 'empty', 'data-group': g.id }));
-        scene.appendChild(S.biText(590, y, { vi: String(scores[g.id]), en: String(scores[g.id]) }, { size: 28, anchor: 'start', fill: miss.indexOf(g.id) >= 0 ? '#dc2626' : MUTED, weight: 800 }));
+        scene.appendChild(S.biText(24, y, { vi: g.vi, en: g.en }, { size: 30, anchor: 'start', fill: INK, weight: 800 }));
+        scene.appendChild(el('rect', { x: 262, y: y - 22, width: 308, height: 28, rx: 14, fill: '#e2e8f0', 'data-role': 'track', 'data-group': g.id }));
+        var w = Math.round(308 * model.barOf(scores[g.id]));
+        if (w > 0) scene.appendChild(el('rect', { x: 262, y: y - 22, width: w, height: 28, rx: 14, fill: g.color, 'data-role': 'bar', 'data-group': g.id, 'data-points': String(scores[g.id]) }));
+        else scene.appendChild(el('rect', { x: 262, y: y - 22, width: 308, height: 28, rx: 14, fill: 'none', stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-dasharray': '7 6', 'data-role': 'empty', 'data-group': g.id }));
+        scene.appendChild(S.biText(586, y, { vi: String(scores[g.id]), en: String(scores[g.id]) }, { size: 30, anchor: 'start', fill: miss.indexOf(g.id) >= 0 ? '#dc2626' : MUTED, weight: 800 }));
       });
       KL.ui.clear(readout);
       GROUPS.forEach(function (g) { readout.appendChild(scoreNode(g, scores[g.id], g.color)); });
@@ -241,13 +241,13 @@
       var b = model.waterBalance(st.water, st.water);
       S.clear(scene);
       scene.appendChild(el('rect', { x: 0, y: 0, width: 640, height: 400, rx: 14, fill: '#f8fafc', stroke: LINE, 'stroke-width': 2 }));
-      scene.appendChild(S.biText(24, 36, { vi: 'Nước vào và ra mỗi ngày', en: 'Water in and out each day' }, { size: 28, anchor: 'start', fill: INK, weight: 800 }));
+      scene.appendChild(S.biText(24, 36, { vi: 'Nước vào và ra mỗi ngày', en: 'Water in and out each day' }, { size: 30, anchor: 'start', fill: INK, weight: 800 }));
       [['Vào', 'In', b.inTotal, '#2563eb', 100, 118], ['Ra', 'Out', b.outTotal, '#ea580c', 230, 248]].forEach(function (r) {
-        scene.appendChild(S.biText(24, r[4], { vi: r[0], en: r[1] }, { size: 28, anchor: 'start', fill: r[3], weight: 800 }));
-        scene.appendChild(el('rect', { x: 120, y: r[4] - 24, width: 400, height: 32, rx: 16, fill: '#e2e8f0', 'data-role': 'water-track', 'data-dir': r[0] }));
-        var w = Math.round(400 * model.waterBar(r[2]));
+        scene.appendChild(S.biText(24, r[4], { vi: r[0], en: r[1] }, { size: 30, anchor: 'start', fill: r[3], weight: 800 }));
+        scene.appendChild(el('rect', { x: 120, y: r[4] - 24, width: 380, height: 32, rx: 16, fill: '#e2e8f0', 'data-role': 'water-track', 'data-dir': r[0] }));
+        var w = Math.round(380 * model.waterBar(r[2]));
         if (w > 0) scene.appendChild(el('rect', { x: 120, y: r[4] - 24, width: w, height: 32, rx: 16, fill: r[3], 'data-role': 'water-bar', 'data-dir': r[0], 'data-ml': String(r[2]) }));
-        scene.appendChild(S.biText(534, r[4], { vi: r[2] + ' mL', en: r[2] + ' mL' }, { size: 28, anchor: 'start', fill: r[3], weight: 800 }));
+        scene.appendChild(S.biText(512, r[4], { vi: r[2] + ' mL', en: r[2] + ' mL' }, { size: 30, anchor: 'start', fill: r[3], weight: 800 }));
         scene.appendChild(dropRow(128, r[5], r[2], r[3] === '#2563eb' ? '#93c5fd' : '#fdba74'));
       });
       chanRows.forEach(function (r) {

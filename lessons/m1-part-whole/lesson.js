@@ -30,7 +30,7 @@
   function bond(cx, y, whole, a, b, r, dy, dx) {
     r = r || 28; dy = dy || 84; dx = dx || 60;
     var L = function (x2) { return '<line x1="' + cx + '" y1="' + (y + r) + '" x2="' + x2 + '" y2="' + (y + dy - r) + '" stroke="#64748b" stroke-width="4"/>'; };
-    var C = function (x, yy, v, fill) { return '<circle cx="' + x + '" cy="' + yy + '" r="' + r + '" fill="' + fill + '" stroke="' + GREY + '" stroke-width="3"/>' + num(x, yy + Math.round(r * 0.42), v, Math.round(r * 1.2)); };
+    var C = function (x, yy, v, fill) { var sz = Math.max(22, Math.round(r * 1.2)); return '<circle cx="' + x + '" cy="' + yy + '" r="' + r + '" fill="' + fill + '" stroke="' + GREY + '" stroke-width="3"/>' + num(x, yy + Math.round(sz * 0.35), v, sz); };
     return '<g class="bond">' + L(cx - dx) + L(cx + dx) + C(cx, y, whole, '#fde68a') + C(cx - dx, y + dy, a, '#fff') + C(cx + dx, y + dy, b, '#fff') + '</g>';
   }
   /** a bead string: `left` red beads, a gap, `right` blue beads, starting at x0 */
@@ -165,7 +165,7 @@
 
   var lesson = {
     id: 'm1-part-whole',
-    version: 1,
+    version: 2,
     minutes: 15,
     summary: q('Cắm 7 bông hoa vào hai lọ, có mấy cách?', 'How many ways can 7 flowers go into two vases?'),
     terms: [

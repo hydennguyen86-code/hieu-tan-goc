@@ -107,27 +107,27 @@
     return card(s, 372);
   })();
 
-  /* ---------- summary map: four pictures around "× 100" (frame 600, labels ≥ 24 so they stay readable on a phone) ---------- */
+  /* ---------- summary map: four stacked cards under "× 100" (frame 400, labels ≥ 22) ---------- */
   var figMap = (function () {
-    function box(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="260" height="276" rx="20" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    var s = '<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#f8fafc"/>';
-    s += box(12, 12, PURPLE) + T(142, 40, '1 m', '1 m', B(24)) + grid(82, 50, 12, 10, 'cell-dm2', LPURPLE, PURPLE) +
-      T(142, 216, '1 m² = 100 dm²', '1 m² = 100 dm²', B(26, PURPLE)) + T(142, 258, '1 dm² = 100 cm²', '1 dm² = 100 cm²', B(24, BLUE));
-    s += box(328, 12, GREEN) + T(395, 40, '100 m', '100 m', B(24)) + field(340, 50, 110, 110, 'ha-square') + pitch(462, 68, 1.1) +
-      T(395, 192, '1 ha', '1 ha', B(26, GREEN)) + T(520, 172, '≈ 0,7 ha', '≈ 0.7 ha', B(24, GREEN)) + T(458, 258, '1 ha = 10 000 m²', '1 ha = 10 000 m²', B(26, GREEN));
-    s += box(12, 312, GREEN) + T(142, 342, '1 km', '1 km', B(24)) + grid(77, 352, 13, 10, 'cell-ha', LGREEN, GREEN, firstOne) +
-      T(142, 524, '1 km² = 100 ha', '1 km² = 100 ha', B(26, GREEN)) + T(142, 566, '= 1 000 000 m²', '= 1 000 000 m²', B(24, DORANGE));
+    function box(x, y, h, stroke) { return '<rect x="' + x + '" y="' + y + '" width="376" height="' + h + '" rx="18" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>'; }
+    var s = '<svg viewBox="0 0 400 892" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="892" fill="#f8fafc"/>';
+    s += '<circle cx="200" cy="46" r="38" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="4"/>' + T(200, 54, '× 100', '× 100', B(26, DORANGE));
+    s += box(12, 98, 166, PURPLE) + T(81, 128, '1 m', '1 m', B(22)) + grid(26, 138, 11, 10, 'cell-dm2', LPURPLE, PURPLE) +
+      T(264, 174, '1 m² = 100 dm²', '1 m² = 100 dm²', B(24, PURPLE)) + T(264, 228, '1 dm² = 100 cm²', '1 dm² = 100 cm²', B(22, BLUE));
+    s += box(12, 278, 206, GREEN) + T(94, 308, '100 m', '100 m', B(22)) + field(42, 318, 104, 104, 'ha-square') + pitch(214, 330, 1.05) +
+      T(94, 446, '1 ha', '1 ha', B(24, GREEN)) + T(268, 434, '≈ 0,7 ha', '≈ 0.7 ha', B(22, GREEN)) + T(200, 474, '1 ha = 10 000 m²', '1 ha = 10 000 m²', B(24, GREEN));
+    s += box(12, 498, 166, GREEN) + T(81, 528, '1 km', '1 km', B(22)) + grid(26, 538, 11, 10, 'cell-ha', LGREEN, GREEN, firstOne) +
+      T(264, 574, '1 km² = 100 ha', '1 km² = 100 ha', B(24, GREEN)) + T(264, 628, '= 1 000 000 m²', '= 1 000 000 m²', B(22, DORANGE));
     /* city blocks and a rice field */
-    var city = [[352, 400, 26, 70], [382, 370, 30, 100], [416, 410, 24, 60]].map(function (b) {
+    var city = [[46, 718, 26, 68], [76, 690, 30, 96], [110, 728, 24, 58]].map(function (b) {
       var w = '', r, c;
       for (r = b[1] + 10; r < b[1] + b[3] - 12; r += 16) for (c = b[0] + 6; c < b[0] + b[2] - 6; c += 10) w += '<rect x="' + c + '" y="' + r + '" width="5" height="7" fill="#fde68a"/>';
       return '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" fill="#94a3b8" stroke="#475569" stroke-width="2"/>' + w;
     }).join('');
-    var rice = field(478, 400, 100, 70);
-    for (var k = 0; k < 5; k++) rice += '<path d="M' + (488 + k * 20) + ',408 v54" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="6 5"/>';
-    s += box(328, 312, ORANGE) + city + rice + T(398, 506, 'thành phố', 'city', B(24)) + T(528, 506, 'ruộng', 'fields', B(24)) +
-      T(398, 566, 'km²', 'km²', B(32, DORANGE)) + T(528, 566, 'ha', 'ha', B(32, GREEN));
-    s += '<circle cx="300" cy="300" r="42" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="4"/>' + T(300, 310, '× 100', '× 100', B(28, DORANGE));
+    var rice = field(224, 716, 116, 70);
+    for (var k = 0; k < 5; k++) rice += '<path d="M' + (236 + k * 23) + ',724 v54" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="6 5"/>';
+    s += box(12, 678, 200, ORANGE) + city + rice + T(94, 814, 'thành phố', 'city', B(22)) + T(282, 814, 'ruộng', 'fields', B(22)) +
+      T(94, 864, 'km²', 'km²', B(28, DORANGE)) + T(282, 864, 'ha', 'ha', B(28, GREEN));
     return s + '</svg>';
   })();
 
@@ -148,7 +148,7 @@
 
   KL.registerLesson({
     id: 'm5-area-units',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('1 km = 1 000 m, vậy 1 km² có phải là 1 000 m² không? Con sẽ phóng to một hình vuông để tự đếm.', '1 km = 1 000 m, so is 1 km² equal to 1 000 m²? Zoom into a square and count for yourself.'),
 
