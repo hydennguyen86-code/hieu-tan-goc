@@ -238,7 +238,7 @@
 
   KL.registerLesson({
     id: 'm8-identities',
-    version: 3,
+    version: 4,
     minutes: 32,
     summary: { vi: 'Vì sao (a + b)² không bằng a² + b², và cách tính nhẩm 101² hay 49 · 51 chỉ trong vài giây.', en: 'Why (a + b)² is not a² + b², and how to work out 101² or 49 · 51 in your head in seconds.' },
 
@@ -445,6 +445,10 @@
 
           { id: 'p-like', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Nhân (x + y)(x + y), con được x² + xy + yx + y². Vì sao gộp được xy và yx thành 2xy?', en: 'Multiplying (x + y)(x + y) gives x² + xy + yx + y². Why can xy and yx be combined into 2xy?' },
+            figure: {
+              svg: "<svg viewBox=\"0 0 400 449\" role=\"img\" aria-label=\"Sơ đồ nối đơn thức đồng dạng với hằng đẳng thức (x + y)²\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Đơn thức đồng</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"76\" font-size=\"22\">dạng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"99\" font-size=\"18\">Earlier: Like terms</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"133\" font-size=\"24\">xy  và  yx</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"158\" font-size=\"19\">xy  and  yx</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"190\" font-size=\"22\">Cùng phần biến (yx = xy)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"213\" font-size=\"18\">Same variable part (yx = xy)</text></g><path d=\"M200,237 L200,265 M193,256 L200,265 L207,256\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"271\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"305\" font-size=\"22\">Hằng đẳng thức (x + y)²</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"18\">Identity (x + y)²</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"362\" font-size=\"24\">x² + 2xy + y²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"394\" font-size=\"22\">4 hạng tử → gộp còn 3</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"417\" font-size=\"18\">4 terms → combine to 3</text></g></svg>",
+              alt: { vi: 'Nhờ quy tắc gộp đơn thức đồng dạng ở bài Đa thức, xy + yx thu gọn thành 2xy.', en: 'Using like terms from the Polynomials lesson, xy + yx combines into 2xy.' }
+            },
             options: [
               { text: { vi: 'Vì xy và yx là hai đơn thức đồng dạng', en: 'Because xy and yx are like terms' }, correct: true, feedback: { vi: 'Chuẩn rồi. Vì yx = xy có cùng phần biến nên ta cộng hệ số 1 + 1 = 2, được 2xy.', en: 'Right. yx = xy, the same variable part, so add the coefficients: 1 + 1 = 2, giving 2xy.' } },
               { text: { vi: 'Vì x và y đều là biến có bậc 1', en: 'Because x and y both have degree 1' }, feedback: { vi: 'Cùng bậc vẫn chưa đủ, chẳng hạn x và y cùng bậc 1 nhưng x + y không gộp được. Hai đơn thức phải có cùng phần biến.', en: 'Same degree is not enough: x and y both have degree 1, yet x + y cannot be combined. The variable part must match.' } },

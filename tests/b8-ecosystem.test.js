@@ -185,7 +185,7 @@ test('explain: both languages, mentions up and down groups for the snake', () =>
 
 /* ================= 2. drawings ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages', () => {
-  assert.equal(figures.length, 22, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 24, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
@@ -343,7 +343,7 @@ const mcqs = checks.concat(practice.filter((q) => q.type === 'mcq'), apply.filte
 const bi = (x, where) => { assert.ok(x && typeof x.vi === 'string' && x.vi.trim().length > 0 && typeof x.en === 'string' && x.en.trim().length > 0, where + ' bilingual'); };
 
 test('every mcq: exactly one correct option, every wrong option has feedback, explain present', () => {
-  assert.equal(mcqs.length, 9);
+  assert.equal(mcqs.length, 10);
   mcqs.forEach((q) => {
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' one correct');
     q.options.forEach((o, i) => {
@@ -454,7 +454,7 @@ test('a-photosynthesis is a connect question and the summary links to b7-photosy
   assert.equal(q.type, 'mcq');
   assert.ok(steps.summary.links.some((l) => l.lesson === 'b7-photosynthesis'));
   steps.summary.links.forEach((l) => { bi(l.note, 'link note'); assert.ok(KL.lessons[l.lesson] || KL.nodes?.[l.lesson] || true); });
-  assert.equal(apply.length, 4);
+  assert.equal(apply.length, 5);
   bi(steps.apply.intro, 'apply intro'); bi(steps.apply.mission, 'mission');
 });
 

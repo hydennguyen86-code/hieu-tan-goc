@@ -237,7 +237,7 @@
 
   KL.registerLesson({
     id: 's5-soil',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Đất trông chỉ như bụi cát. Lắc đất với nước rồi để yên, con sẽ thấy đất có nhiều lớp.', 'Soil looks like plain dust. Shake it with water, leave it, and you will see it has layers.'),
 
@@ -464,7 +464,8 @@
           alt: q('Trời mưa to trên một đồi trọc và một đồi có cây.', 'Heavy rain on a bare hill and on a hill with trees.'),
           caption: q('Mưa to trên đồi trọc và đồi có cây.', 'Heavy rain on a bare hill and a hill with trees.') },
         questions: [
-          { id: 'a-hill', type: 'mcq', kind: 'real-world',
+          { id: 'a-hill', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối rễ cây hút nước và bám đất lớp 3 với chống xói mòn đất trên đồi lớp 5\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Bộ rễ của cây</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Plant roots</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Rễ đan chặt giữ đất</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Tangled roots hold the soil</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Tán lá cản bớt hạt mưa rơi mạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Canopy slows heavy raindrops</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lớp 5: Bảo vệ đất đồi</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Gr 5: Preventing erosion</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Đồi trọc bị trôi đất mạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">Bare hills lose much soil</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Trồng cây giữ đất chống xói mòn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Bare hills erode much faster</text></g></svg>", alt: {"vi":"Nhờ bộ rễ đan chặt giữ đất và tán lá che chắn, đồi có cây xanh giữ đất tốt hơn nhiều so với đồi trọc.","en":"Plant roots bind soil and leaves break raindrop impact, so forested hills lose far less soil than bare hills."} },
             prompt: q('Mưa to nhiều ngày. Quả đồi nào bị trôi mất nhiều đất hơn?', 'It rains hard for days. Which hill loses more soil?'),
             options: [
               { text: q('Đồi trọc', 'The bare hill'), correct: true, feedback: q('Đúng rồi. Không có rễ cây giữ, nước mưa cuốn lớp đất mặt trôi xuống.', 'Yes. With no roots to hold it, the rain carries the top soil away.') },

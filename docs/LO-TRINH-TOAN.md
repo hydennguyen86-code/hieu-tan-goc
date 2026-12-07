@@ -141,12 +141,15 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-kind` tỉ lệ thuận với tỉ lệ nghịch | 6 | — | t1×2 | 5 | — |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-direct` cách tính với đại lượng tỉ lệ thuận | 5 | 9 | t1×5, t5×1 | 13 | 3 |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-inverse` cách tính với đại lượng tỉ lệ nghịch | 4 | — | t1×5, t5×1 | 3 | 3 |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-algebraic-expressions | `aexpr-words` lập biểu thức đại số từ lời văn, tình huống | 11 | — | t2×3 | 10 | — |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-value` dấu khi thay số âm vào đa thức | 6 | — | t2×2, t5×1 | 5 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-collect` cách thu gọn, sắp xếp và tìm bậc của đa thức | 5 | — | t2×4, t5×1 | 4 | — |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial | `poly-root` nghiệm của đa thức | 2 | — | t2×2 | 1 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-addsub` dấu khi cộng, trừ đa thức | 6 | — | t2×3 | 5 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-mul` cách nhân đơn thức, đa thức | 6 | — | t2×4 | 5 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-check` cách thử lại kết quả bằng một số cụ thể | 2 | — | — | 1 | 3 |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-division | `pdiv-mono` chia đơn thức cho đơn thức, đa thức cho đơn thức | 6 | — | t2×2 | 5 | — |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-division | `pdiv-long` chia đa thức một biến: thương, dư và thử lại | 9 | — | t2×2 | 8 | — |
 | Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-kind` biến cố chắc chắn, không thể, ngẫu nhiên | 4 | 1 | t3×6 | 4 | — |
 | Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-value` cách tính xác suất bằng các phần bằng nhau | 9 | — | t3×7, t5×1 | 8 | 3 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-ineq` bất đẳng thức tam giác | 8 | — | t4×7 | 7 | 3 |
@@ -162,7 +165,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | — | t5×3 | 1 | 2 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | — | t5×3 | 5 | — |
 
-51 kỹ năng, 257 câu bài đã gắn kỹ năng.
+54 kỹ năng, 283 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -176,8 +179,8 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 | T7-SO-4 | Số và đại số | Số vô tỉ. Số thực | 7 | `real-sets`, `real-line`, `real-round` | 8 | 6 |
 | T7-TL-1 | Số và đại số | Tỉ lệ thức và dãy tỉ số bằng nhau | 4 | `prop-cross`, `prop-share` | 13 | 6 |
 | T7-TL-2 | Số và đại số | Giải toán về đại lượng tỉ lệ | 2 | `pq-kind`, `pq-direct`, `pq-inverse` | 15 | 6 |
-| T7-DS-1 | Số và đại số | Biểu thức đại số | 3 | **chưa có bài** | 0 | — |
-| T7-DS-2 | Số và đại số | Đa thức một biến | 5 | `poly-value`, `poly-collect`, `poly-root`, `pop-addsub`, `pop-mul`, `pop-check` | 27 | 15 |
+| T7-DS-1 | Số và đại số | Biểu thức đại số | 3 | `aexpr-words` | 11 | — |
+| T7-DS-2 | Số và đại số | Đa thức một biến | 5 | `poly-value`, `poly-collect`, `poly-root`, `pop-addsub`, `pop-mul`, `pop-check`, `pdiv-mono`, `pdiv-long` | 42 | 15 |
 | T7-HK-1 | Hình học và đo lường | Hình hộp chữ nhật và hình lập phương | 2 | `box-cube` | 3 | 4 |
 | T7-HK-2 | Hình học và đo lường | Lăng trụ đứng tam giác, lăng trụ đứng tứ giác | 3 | `prism-faces`, `prism-volume`, `prism-lateral` | 11 | 6 |
 | T7-HH-1 | Hình học và đo lường | Góc ở vị trí đặc biệt. Tia phân giác của một góc | 3 | `ang-pair`, `ang-bisect` | 11 | 6 |
@@ -237,13 +240,6 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 - `alt-foot` (đường cao và trực tâm, nhất là trong tam giác tù): chưa có câu trong đề thi thử.
 - `alt-circum` (điểm cách đều ba đỉnh (giao ba đường trung trực)): chưa có câu trong đề thi thử.
 - Câu thi thử chưa gắn kỹ năng (chủ đề chưa có bài trong app; sau khi nộp đề, câu sai loại này chỉ mở được mục "Lỗi hay sai" của đề):
-  - toan7-t2/m7-perimeter-expr: Biểu thức nào biểu thị chu vi của hình chữ nhật trong hình?
-  - toan7-t2/m7-words-expr: Biểu thức nào biểu thị "tổng của x và bình phương của y"?
-  - toan7-t2/m7-tickets: Giá vé xem phim ghi trong hình. Biểu thức nào biểu thị số tiền (đồng)…
-  - toan7-t2/m7-mono-div: 12x⁵ : 4x² = ?
-  - toan7-t2/m7-poly-div-mono: (6x⁴ − 9x³ + 3x²) : 3x² = ?
-  - toan7-t2/m7-long-div: Chia 2x² + 3x − 4 cho x + 2. Thương và dư là gì?
-  - toan7-t2/m7-divisible: Tìm a để x² − 3x + a chia hết cho x − 1.
   - toan7-t4/m7-well: Ba ngôi nhà A, B, C không thẳng hàng như hình. Muốn đào một cái giếng…
   - toan7-t4/m7-circum-dist: O là giao điểm ba đường trung trực của tam giác ABC, OA = 5 cm. Tính …
   - toan7-t4/m7-alt-def: Đường cao kẻ từ đỉnh A của tam giác ABC là đoạn thẳng nào?

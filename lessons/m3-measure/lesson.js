@@ -220,7 +220,7 @@
 
   KL.registerLesson({
     id: 'm3-measure',
-    version: 3,
+    version: 5,
     minutes: 25,
     summary: q('Hai cục tẩy đều “khoảng 4 cm” mà vẫn khác nhau. Con sẽ chọn đúng đơn vị: mm, cm, g, kg, ml, lít, °C.', 'Two erasers are both “about 4 cm” yet different. Pick the right unit: mm, cm, g, kg, ml, litre, °C.'),
 
@@ -437,6 +437,7 @@
             explain: q('800 g, 1 000 g, 1 100 g, 2 000 g. Đổi về cùng đơn vị rồi so sánh.', '800 g, 1,000 g, 1,100 g, 2,000 g. Change to the same unit, then compare.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 398\" role=\"img\" aria-label=\"Sơ đồ nối phép nhân với đổi đơn vị cm sang mm\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"166\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><text x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">1 cm = 10 mm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"82\" font-size=\"24\">Mỗi cm gồm 10 vạch mm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"19\">Each cm has 10 mm marks</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"139\" font-size=\"22\">Đổi đơn vị lớn sang bé</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"18\">Larger unit to smaller unit</text></g><path d=\"M200,186 L200,214 M193,205 L200,214 L207,205\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"220\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"254\" font-size=\"22\">Bài trước: Phép nhân</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"18\">Earlier: Multiplication</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"311\" font-size=\"24\">5 × 10 = 50 mm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"343\" font-size=\"22\">Nhân số cm với 10</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"18\">Multiply cm by 10</text></g></svg>", alt: {"vi":"Vì 1 cm bằng 10 mm nên đổi 5 cm sang mm bằng phép nhân 5 × 10.","en":"Since 1 cm equals 10 mm, convert 5 cm to mm by multiplying 5 × 10."} },
             prompt: q('Đổi 5 cm sang mm. Phép tính nào đúng?', 'Change 5 cm to mm. Which sum is right?'),
             options: [
               { text: q('5 × 10', '5 × 10'), correct: true, feedback: q('Đúng! Giống bài phép nhân, 5 nhóm, mỗi nhóm 10 mm, được 50 mm.', 'Yes! Like the multiplication lesson: 5 groups of 10 mm make 50 mm.') },

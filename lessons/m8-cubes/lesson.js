@@ -258,7 +258,7 @@
 
   KL.registerLesson({
     id: 'm8-cubes',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Cắt khối lập phương thành 8 khối để thấy vì sao (a + b)³ không bằng a³ + b³, cùng tổng, hiệu hai lập phương và cách nhẩm 11³.', en: 'Why (a + b)³ is not a³ + b³: cut a cube into 8 blocks. Plus the sum and difference of two cubes, and working out 11³ in your head.' },
 
@@ -479,6 +479,10 @@
 
           { id: 'p-layer', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Khối lập phương cạnh a + b cắt ngang thành hai lớp. Lớp dày a có thể tích bằng bao nhiêu?', en: 'The cube of side a + b is cut across into two layers. What is the volume of the layer that is a thick?' },
+            figure: {
+              svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối hình vuông (a + b)² với một lớp của khối lập phương (a + b)³\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Mặt đáy (a + b)²</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Base (a + b)²</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">a² + 2ab + b²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Diện tích mặt lớp</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Area of the layer face</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Lớp dày a của (a + b)³</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Layer of thickness a</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">V = a · (a + b)²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Nhân bề dày a với mặt đáy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Multiply thickness a by base</text></g></svg>",
+              alt: { vi: 'Mỗi lớp của khối lập phương có mặt đáy là hình vuông (a + b)² từ bài Hằng đẳng thức bậc hai.', en: 'Each cube layer has a base equal to the square (a + b)² from the quadratic identities lesson.' }
+            },
             options: [
               { text: { vi: 'a(a² + 2ab + b²)', en: 'a(a² + 2ab + b²)' }, correct: true, feedback: { vi: 'Đúng rồi đó. Mặt lớp là hình vuông (a + b)² = a² + 2ab + b² của bài trước, nhân với bề dày a.', en: 'Right. The top is the square (a + b)² = a² + 2ab + b² from the last lesson, times the thickness a.' } },
               { text: { vi: 'a(a² + b²)', en: 'a(a² + b²)' }, feedback: { vi: 'Đây là lỗi (a + b)² = a² + b² của bài trước. Mặt lớp còn hai mảnh ab nữa.', en: 'This is the old mistake (a + b)² = a² + b². The top also has two ab pieces.' } },

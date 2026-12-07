@@ -22,7 +22,7 @@ test('lesson registers, validates clean and carries the bumped version', () => {
   assert.ok(lesson, 'lesson loaded');
   assert.equal(KL.validate.lesson(lesson).length, 0, 'validator errors: ' + KL.validate.lesson(lesson).join(' | '));
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 3, 'the review fixes (hook key, answer leaks, Pythagoras removed) moved the version up');
+  assert.equal(lesson.version, 4, 'the review fixes (hook key, answer leaks, Pythagoras removed) moved the version up');
   assert.equal(lesson.minutes, 30);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms count ' + lesson.terms.length);
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);

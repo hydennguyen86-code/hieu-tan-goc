@@ -58,7 +58,7 @@
     label(110, 254, 'M = F × d') + label(289, 254, 'F₁d₁ = F₂d₂'), 278);
 
   KL.registerLesson({
-    id: 'p8-lever', version: 3, minutes: 33,
+    id: 'p8-lever', version: 4, minutes: 33,
     summary: q('Vì sao tay nắm cửa nằm xa bản lề? Con dùng mô hình để xem lực và khoảng cách cùng làm vật quay thế nào.', 'Why is a door handle far from its hinges? Use a model to see how force and distance work together to turn things.'),
     terms: [
       q('trục quay', 'axis of rotation'), q('điểm tựa', 'fulcrum'), q('giá của lực', 'line of action'),
@@ -117,6 +117,10 @@
           tile(figDoor, 'Hai lực như nhau nhưng cánh tay đòn khác.', 'Equal forces on different lever arms.', 'Cùng lực, cánh tay đòn dài thì moment lớn.', 'For the same force, a longer arm gives a larger moment.'),
           tile(figArm, 'Đoạn d vuông góc với giá lực.', 'The arm d is perpendicular to the line of action.', 'Đo d vuông góc với giá lực.', 'Measure d perpendicular to the line of action.'),
           tile(figLevel, 'Hai lực trái chiều quay có moment bằng nhau.', 'Two forces have equal moments in opposite directions.', 'Cân bằng khi hai moment ngược chiều bằng nhau.', 'Equal, opposite moments balance.')
+        ],
+        links: [
+          { lesson: 'p7-friction', note: q('Bánh xe ở xe cút kít giúp giảm ma sát lăn, còn nguyên tắc đòn bẩy giúp giảm lực nâng tay cầm.', 'The wheel reduces rolling friction, while the lever principle reduces the lifting force at the handles.') },
+          { lesson: 'b8-movement', note: q('Cánh tay người cũng hoạt động như đòn bẩy: khớp khuỷu là điểm tựa O, cơ bắp tạo lực kéo xương nâng vật.', 'Your arm also acts as a lever: the elbow joint is the fulcrum O and muscles pull the bone to lift a load.') }
         ]
       },
       practice: { questions: [
@@ -149,11 +153,21 @@
             o('Dọc mặt cửa, hướng về bản lề.', 'Along the door towards the hinge.', 'Giá lực đi qua bản lề, nên moment bằng 0.', 'The force line passes through the hinge, so the moment is zero.'),
             o('Dọc mặt cửa, hướng ra mép.', 'Along the door towards the outer edge.', 'Đổi hướng dọc cửa vẫn cho cùng đường qua bản lề.', 'Reversing along the door still gives a line through the hinge.')
           ], 'Ở cùng vị trí đặt lực, hướng vuông góc với cánh cửa làm cánh tay đòn lớn nhất.', 'At the same point, pushing perpendicular to the door maximises the lever arm.'),
-          mcq('a-wheelbarrow', 'real-world', 'Đặt cùng một vật nặng ở đâu trên xe cút kít để con cần ít lực nâng tay cầm hơn?', 'Where should the same load sit in a wheelbarrow to reduce the force needed at its handles?', [
+          mcq('a-wheelbarrow', 'connect', 'Đặt cùng một vật nặng ở đâu trên xe cút kít để con cần ít lực nâng tay cầm hơn?', 'Where should the same load sit in a wheelbarrow to reduce the force needed at its handles?', [
             o('Gần trục bánh xe hơn.', 'Closer to the wheel axle.', 'Cánh tay đòn của vật ngắn đi. Vật tạo moment nhỏ hơn.', 'The load has a shorter arm, so it creates less moment.', true),
             o('Xa trục bánh xe hơn.', 'Farther from the wheel axle.', 'Xa trục thì tải tạo moment lớn hơn, tay phải nâng mạnh hơn.', 'A load farther from the axle gives a larger moment and needs more lifting force.'),
             o('Chỗ nào cũng như nhau.', 'Anywhere in the tray.', 'Trọng lượng giữ nguyên nhưng moment đổi theo vị trí.', 'The weight stays the same but its moment changes with position.')
-          ], 'Trục bánh xe là điểm tựa. Đặt tải gần trục làm giảm cánh tay đòn của tải.', 'The wheel axle is the fulcrum. Putting the load closer shortens the load arm.')
+          ], 'Trục bánh xe là điểm tựa. Đặt tải gần trục làm giảm cánh tay đòn của tải.', 'The wheel axle is the fulcrum. Putting the load closer shortens the load arm.',
+          plot(S.card(
+            label(200, 26, 'Đòn bẩy xe cút kít ↔ Hệ vận động (Sinh 8)', 'Wheelbarrow lever ↔ Locomotor system (Bio 8)', BLUE, 14) +
+            '<path d="M56,104H344" stroke="#334155" stroke-width="6" stroke-linecap="round"/>' +
+            '<circle cx="66" cy="118" r="16" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>' +
+            label(66, 154, 'O (trục)', 'O (axle)', GOLD, 13) +
+            S.arrow(144, 52, 144, 98, RED, 4) + label(144, 44, 'Vật (d₁ ngắn)', 'Load (short d₁)', RED, 13) +
+            S.arrow(326, 152, 326, 108, BLUE, 4) + label(318, 174, 'Tay nâng (d₂ dài)', 'Handles (long d₂)', BLUE, 13) +
+            label(200, 202, 'd₁ ngắn → lực nâng F₂ nhỏ (giống đòn bẩy xương – cơ)', 'Shorter d₁ → smaller lift F₂ (like bones & muscles)', INK, 13), 218),
+            'Sơ đồ đòn bẩy xe cút kít nối với nguyên tắc đòn bẩy ở hệ vận động: điểm tựa O ở trục bánh xe, vật gần O có cánh tay đòn d₁ ngắn nên tay nâng xa O cần lực nhỏ hơn.',
+            'Wheelbarrow lever diagram linked to body levers: fulcrum O at the wheel axle, load close to O has short arm d₁ so handles farther from O need less lifting force.'))
         ],
         mission: q('Con quan sát tay nắm và bản lề của một cánh cửa. Chỉ ra điểm tựa rồi vẽ mũi tên đẩy cửa nhìn từ trên.', 'Look at a door handle and its hinges. Point out the pivot and sketch a push arrow as seen from above.')
       },

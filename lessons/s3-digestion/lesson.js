@@ -136,7 +136,7 @@
 
   KL.registerLesson({
     id: 's3-digestion',
-    version: 2,
+    version: 4,
     minutes: 22,
     summary: q('Con nuốt miếng cơm. Miếng cơm rơi thẳng xuống bụng, hay đi một chuyến dài qua nhiều chặng?', 'You swallow a bite of rice. Does it drop straight into your tummy, or take a long trip with many stops?'),
 
@@ -390,7 +390,8 @@
         figure: { svg: picTable,
           alt: q('Ba bạn nhỏ. Bạn A rửa tay trước khi ăn. Bạn B ngồi ăn chậm, nhai kĩ bên bàn. Bạn C vừa ăn xong đã chạy đi.', 'Three children. A washes hands before eating. B sits at the table eating slowly and chewing well. C has just eaten and is running off.') },
         questions: [
-          { id: 'a-table', type: 'mcq', kind: 'real-world',
+          { id: 'a-table', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Rửa tay sạch</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Wash hands</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Nhai kĩ chậm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Chew slowly</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Nghỉ sau ăn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Rest after meal</text></g></svg>", alt: { vi: 'Sơ đồ ba thói quen bảo vệ cơ quan tiêu hoá.', en: 'Diagram of three habits that protect the digestive system.' } },
             prompt: q('Trong hình, bạn nào có thói quen chưa tốt?', 'In the picture, who has a habit that is not good?'),
             options: [
               { text: q('Bạn A rửa tay trước khi ăn', 'A, washing hands before eating'), feedback: q('Rửa tay trước khi ăn là thói quen tốt. Tay sạch thì vi khuẩn không vào bụng.', 'Washing hands before eating is a good habit. Clean hands keep germs out.') },

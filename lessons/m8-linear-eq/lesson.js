@@ -262,7 +262,7 @@
 
   KL.registerLesson({
     id: 'm8-linear-eq',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Vì sao 3x − 9 = 0 cho x = 3? Con hiểu phương trình bậc nhất một ẩn, nghiệm là gì, hai quy tắc biến đổi và cách khử mẫu.',
       'Why does 3x − 9 = 0 give x = 3? Understand linear equations in one unknown, what a solution is, the two transformation rules and clearing denominators.'),
@@ -572,6 +572,10 @@
 
           { id: 'p-connect', type: 'mcq', kind: 'connect', skills: ['reason'],
             prompt: q('Vì sao bỏ ngoặc trong 5(x + 1) − 2(2x − 3) = 3x − 1 lại ra −4x + 6?', 'Why does removing the bracket in 5(x + 1) − 2(2x − 3) = 3x − 1 give −4x + 6?'),
+            figure: {
+              svg: "<svg viewBox=\"0 0 400 373\" role=\"img\" aria-label=\"Sơ đồ nối bỏ ngoặc phương trình bậc nhất với nhân đơn thức với đa thức\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Nhân đơn thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Monomial × Poly</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">−2 · (2x − 3)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Nhân −2 với từng hạng tử</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Multiply −2 by each term</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"141\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Bước bỏ ngoặc phương trình</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Expand bracket in equation</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">−4x + 6</text><text x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">(−2)·(−3) = +6</text></svg>",
+              alt: q('Bỏ ngoặc trong phương trình dùng đúng quy tắc nhân đơn thức với đa thức đã học ở bài trước.', 'Expanding brackets in an equation uses the monomial-times-polynomial rule from earlier.')
+            },
             options: [
               { text: q('Nhân −2 với từng hạng tử trong ngoặc', 'Multiply −2 by each term inside'), correct: true, feedback: q('Đúng: (−2) · 2x = −4x và (−2) · (−3) = +6, chính là nhân đơn thức với đa thức.', 'Right: (−2) · 2x = −4x and (−2) · (−3) = +6, exactly monomial times polynomial.') },
               { text: q('Bỏ ngoặc rồi đảo dấu cả hai hạng tử', 'Drop the bracket, then flip both signs'), feedback: q('Đảo dấu cho ra kết quả trùng, nhưng lí do thật là nhân −2 cho từng hạng tử.', 'Flipping signs happens to match here, but the real reason is multiplying each term by −2.') },

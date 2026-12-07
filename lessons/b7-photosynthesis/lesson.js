@@ -318,7 +318,7 @@
 
   KL.registerLesson({
     id: 'b7-photosynthesis',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Cây xoài lớn thành cây to mà đất quanh gốc không vơi đi. Vậy chất làm nên cây từ đâu ra?',
       'A mango tree grows huge, yet the soil around it does not go down. So where does the stuff of a tree come from?'),
@@ -571,7 +571,21 @@
         intro: q('Người trồng rau, người nuôi cá, người làm vườn đều dùng hiểu biết về quang hợp mỗi ngày.', 'Vegetable growers, fish keepers and gardeners all use what they know about photosynthesis every day.'),
         figure: { svg: picTank, alt: q('Bể cá cảnh có ba cành rong ngoài nắng, 6 bọt khí nhỏ bám quanh rong và hai con cá.', 'A fish tank in the sun with three sprigs of pondweed, 6 small bubbles around them, and two fish.') },
         questions: [
-          { id: 'a-fishtank', type: 'mcq', kind: 'real-world',
+          { id: 'a-fishtank', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Ánh sáng (Vật lí 7)', 'Light (Physics 7)', { size: 22, weight: 700, fill: '#d97706' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Cành rong quang hợp', 'Pondweed photosynthesises', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Khí O₂ cho cá hô hấp', 'O₂ for the fish to breathe', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(200, 316, 'Có ánh sáng, rong nhả O₂', 'In light, pondweed gives off O₂', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối Vật lí 7 (năng lượng ánh sáng) với Sinh 7: ánh sáng chiếu vào cành rong quang hợp nhả khí oxygen cho cá hô hấp.', 'Bridge diagram linking Physics 7 light energy to Biology 7: light powers pondweed photosynthesis to release oxygen for fish.')
+            },
             prompt: q('Vì sao người nuôi cá cảnh thường thả rong vào bể kính để chỗ có ánh sáng?', 'Why do people often put pondweed in a fish tank kept in the light?'),
             options: [
               { text: q('Rong quang hợp, nhả oxygen vào nước cho cá', 'The weed photosynthesises and adds oxygen for the fish'), correct: true, feedback: q('Có ánh sáng, rong quang hợp và nhả oxygen hoà vào nước, cá dùng oxygen đó để thở.', 'In light, the weed photosynthesises and gives oxygen into the water; the fish breathe it.') },

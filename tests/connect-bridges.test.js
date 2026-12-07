@@ -1,0 +1,56 @@
+/* Verifies that every lesson of the app (except the ones listed in SKIP_* below) has:
+ *   1. At least one kind:'connect' question with an SVG figure.
+ *   2. At least one summary.links cross-lesson bridge.
+ *   3. 100% question-to-skill coverage in KL.skillMap (or KL.today.SKILLS for Toán 7).
+ */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load, pathScripts } = require('./helpers');
+
+// Vật lý 7 và Hoá học 7 do Codex giữ: chưa thêm sơ đồ nối ở nhánh này.
+const SKIP_FIGURE = (id) => /^[pc]7-/.test(id) || NOT_YET.has(id);
+// Bài mới vào nhánh chính sau đợt chuẩn hoá (06/12/2026): chưa có sơ đồ nối / kỹ năng. Thêm vào đợt sau rồi xoá khỏi danh sách.
+const NOT_YET = new Set(['m7-algebraic-expressions', 'm7-polynomial-division', 'm2-add-sub-100', 'm2-kg-litre', 'm2-more-less', 'm2-add-sub-20', 's1-sky', 's2-habitats', 's2-seasons']);
+
+test('every lesson across the app have visual connect SVG bridges, summary.links, and 100% skill coverage', () => {
+  const { KL, run } = load({ lessons: true });
+  pathScripts().forEach(run);
+  const allLessons = KL.manifest.lessons.map((m) => m.id);
+  assert.ok(allLessons.length >= 151, `expected at least 151 lessons, got ${allLessons.length}`);
+
+  // Build map of lessonId -> Set of covered question IDs across KL.today.SKILLS + KL.skillMap
+  const covered = new Map();
+  const addSkills = (arr) => {
+    for (const s of (arr || [])) {
+      if (!covered.has(s.lesson)) covered.set(s.lesson, new Set());
+      const set = covered.get(s.lesson);
+      for (const qid of s.qs) set.add(qid);
+    }
+  };
+  addSkills(KL.today && KL.today.SKILLS);
+  for (const key of Object.keys(KL.skillMap || {})) {
+    if (Array.isArray(KL.skillMap[key])) addSkills(KL.skillMap[key]);
+  }
+
+  for (const id of allLessons) {
+    if (NOT_YET.has(id)) continue;
+    const st = KL.lessons[id].steps;
+    const allQs = st.why.blocks.filter((b) => b.question).map((b) => b.question)
+      .concat(st.practice.questions, st.apply.questions);
+
+    // 1. Visual connect SVG bridge
+    const connectWithFig = allQs.filter((q) => q.kind === 'connect' && q.figure && q.figure.svg && q.figure.svg.includes('<svg'));
+    if (!SKIP_FIGURE(id)) assert.ok(connectWithFig.length >= 1, `${id} missing a kind:'connect' question with an SVG figure`);
+
+    // 2. summary.links
+    assert.ok((st.summary.links || []).length >= 1, `${id} missing summary.links`);
+
+    // 3. 100% question-to-skill coverage
+    const skillQs = covered.get(id);
+    assert.ok(skillQs && skillQs.size > 0, `${id} has no skills in KL.skillMap / KL.today.SKILLS`);
+    for (const q of allQs) {
+      assert.ok(skillQs.has(q.id), `${id} question ${q.id} is not mapped to any skill`);
+    }
+  }
+});

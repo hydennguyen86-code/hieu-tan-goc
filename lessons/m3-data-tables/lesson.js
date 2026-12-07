@@ -108,15 +108,14 @@
    * o.totals: adds a total row (sum of each column); o.more: a ">" between the two cells of the highlighted row. */
   function table(o) {
     o = o || {};
-    var X = [40, 140, 260, 380], top = o.totals ? 8 : 14, hh = o.totals ? 46 : 52, rh = o.totals ? 38 : 46, i, j;
-    var Y = [top, top + hh, top + hh + rh, top + hh + 2 * rh, top + hh + 3 * rh], bottom = o.totals ? Y[4] + 40 : Y[4];
+    var X = [40, 140, 260, 380], top = o.totals ? 8 : 14, hh = o.totals ? 52 : 52, rh = o.totals ? 38 : 46, i, j;
+    var Y = [top, top + hh, top + hh + rh, top + hh + 2 * rh, top + hh + 3 * rh], bottom = o.totals ? Y[4] + 50 : Y[4];
     var s = '<rect x="40" y="' + top + '" width="340" height="' + (bottom - top) + '" rx="10" fill="#fff" stroke="#64748b" stroke-width="2"/>';
     if (o.row != null) s += '<rect x="41" y="' + Y[o.row + 1] + '" width="338" height="' + rh + '" fill="#fde68a"/>';
     if (o.col != null) s += '<rect x="' + X[o.col + 1] + '" y="' + (top + 1) + '" width="120" height="' + (bottom - top - 2) + '" fill="#bfdbfe" opacity="0.85"/>';
     s += '<path d="M' + X[1] + ' ' + top + 'V' + bottom + ' M' + X[2] + ' ' + top + 'V' + bottom + ' M40 ' + Y[1] + 'H380 M40 ' + Y[2] + 'H380 M40 ' + Y[3] + 'H380" stroke="#64748b" stroke-width="1.5" fill="none"/>';
     if (o.totals) s += '<line x1="40" y1="' + Y[4] + '" x2="380" y2="' + Y[4] + '" stroke="' + INK + '" stroke-width="3"/>';
-    var hs = o.totals ? 18 : 20;
-    s += T(200, top + hs + 4, 'Sáng', 'Morning', { size: hs, weight: 800, fill: BLUE }) + T(320, top + hs + 4, 'Chiều', 'Afternoon', { size: hs, weight: 800, fill: BLUE });
+    s += T(200, top + 24, 'Sáng', 'Morning', { size: 22, weight: 800, fill: BLUE }) + T(320, top + 24, 'Chiều', 'Afternoon', { size: 22, weight: 800, fill: BLUE });
     for (i = 0; i < 3; i++) {
       var cy = Y[i + 1] + rh / 2;
       s += FRUIT[i](90, cy, o.totals ? 12 : 14);
@@ -125,8 +124,8 @@
     if (o.more) s += T(260, Y[o.row + 1] + rh / 2 + 10, '>', '>', { size: 30, weight: 800, fill: RED });
     if (o.cell) s += '<rect x="' + (X[o.cell[1] + 1] + 30) + '" y="' + (Y[o.cell[0] + 1] + 3) + '" width="60" height="' + (rh - 6) + '" rx="12" fill="none" stroke="' + RED + '" stroke-width="4"/>';
     if (o.totals) {
-      s += T(90, Y[4] + 18, 'Tổng', 'Total', { size: 18, weight: 800, fill: INK });
-      s += T(200, Y[4] + 30, '9', '9', { size: 28, weight: 800, fill: BLUE }) + T(320, Y[4] + 30, '10', '10', { size: 28, weight: 800, fill: GREEN });
+      s += T(90, Y[4] + 22, 'Tổng', 'Total', { size: 22, weight: 800, fill: INK });
+      s += T(200, Y[4] + 35, '9', '9', { size: 28, weight: 800, fill: BLUE }) + T(320, Y[4] + 35, '10', '10', { size: 28, weight: 800, fill: GREEN });
     }
     return s;
   }
@@ -158,18 +157,18 @@
     T(356, 128, '?', '?', { size: 80, weight: 800, fill: RED }));
   var picGrid = pic(table() + arrow(120, 108, 336, 108, AMBER) + arrow(362, 72, 362, 198, BLUE));
   var picMeet = pic(table({ row: 0, col: 0, cell: [0, 0] }));
-  var picTotals = pic(table({ totals: true }));
+  var picTotals = pic(table({ totals: true }), 234);
   var picRow = pic(table({ row: 0, more: true }));
   var picRowOnly = pic(table({ row: 0 }) + arrow(120, 108, 372, 108, AMBER));
   var picColOnly = pic(table({ col: 0 }) + arrow(244, 72, 244, 198, BLUE));
   var picFive = pic(bigFive(70, 50) + T(250, 118, '= 5', '= 5', { size: 48, weight: 800, fill: '#b91c1c' }) +
-    T(118, 168, '4 vạch đứng', '4 bars', { size: 20, weight: 800, fill: INK }) + T(300, 168, '1 vạch chéo', '1 across', { size: 20, weight: 800, fill: '#b91c1c' }));
+    T(118, 168, '4 vạch đứng', '4 bars', { size: 22, weight: 800, fill: INK }) + T(300, 168, '1 vạch chéo', '1 across', { size: 22, weight: 800, fill: '#b91c1c' }));
 
   /* Summary map: one idea in the middle, four picture cells */
   var figMap = (function () {
     function cell(x, y, inner, title, sum, ink) {
       return '<rect x="' + x + '" y="' + y + '" width="330" height="260" rx="20" fill="#fff" stroke="' + ink + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 34, title[0], title[1], { size: 20, weight: 800, fill: ink }) + T(x + 165, y + 232, sum[0], sum[1], { size: 24, weight: 800, fill: INK });
+        T(x + 165, y + 34, title[0], title[1], { size: 22, weight: 800, fill: ink }) + T(x + 165, y + 232, sum[0], sum[1], { size: 24, weight: 800, fill: INK });
     }
     var s = '<svg viewBox="0 0 760 620" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="620" fill="#f8fafc"/>';
     s += cell(20, 20, '<g transform="translate(119 104) scale(2)">' + marks(0, 0, 7) + '</g>',
@@ -178,7 +177,7 @@
     s += cell(20, 340, mini(75, 420, { row: 0 }), ['MỘT LOẠI QUẢ: HÀNG', 'ONE FRUIT: A ROW'], ['4 > 2', '4 > 2'], AMBER);
     s += cell(410, 340, mini(465, 420, { col: 0 }), ['CẢ BUỔI: CỘNG CỘT', 'WHOLE TIME: ADD A COLUMN'], ['4 + 2 + 3 = 9', '4 + 2 + 3 = 9'], BLUE);
     s += '<rect x="230" y="287" width="300" height="48" rx="24" fill="#e0e7ff" stroke="' + BLUE + '" stroke-width="3"/>' +
-      T(380, 308, 'BẢNG SỐ LIỆU', 'DATA TABLE', { size: 20, weight: 800, fill: BLUE });
+      T(380, 306, 'BẢNG SỐ LIỆU', 'DATA TABLE', { size: 22, weight: 800, fill: BLUE });
     return s + '</svg>';
   })();
 
@@ -186,7 +185,7 @@
 
   KL.registerLesson({
     id: 'm3-data-tables',
-    version: 4,
+    version: 6,
     minutes: 22,
     summary: b('Sạp trái cây của cô Ba: buổi nào bán nhiều quả hơn? Kiểm đếm bằng vạch rồi đọc bảng.', 'Co Ba sells fruit at the market: which half of the day sells more? Count with tally marks, then read the table.'),
     terms: [b('bảng số liệu', 'data table'), b('hàng', 'row'), b('cột', 'column'), b('ô', 'cell'), b('tổng', 'total'), b('kiểm đếm', 'tally'), b('vạch', 'tally mark')],
@@ -340,6 +339,7 @@
               o('Chưa chắc, phải xem tên hàng của hai ô', 'Not sure, we must check both row headings', 'Hai hàng có thể ghi hai loại quả khác nhau.', 'Two rows can count two different kinds of fruit.', true)
             ], 'Táo · Chiều và Chuối · Sáng đều ghi 2, nhưng đếm hai loại quả khác nhau.', 'Apples · Afternoon and Bananas · Morning both show 2, but count different fruits.'), { figure: fruitFigure }),
           { id: 'p-fives', type: 'numeric', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối phép nhân và cộng với đếm vạch thống kê nhóm 5\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Nhân và cộng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Multiply &amp; add</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">3 × 5 + 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">3 bó năm vạch và 2 vạch lẻ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">3 bundles of 5 plus 2 marks</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Bảng kiểm đếm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Tally table</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">15 + 2 = 17 quả</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">15 + 2 = 17 fruits</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Đếm theo bó 5 nhanh và ít nhầm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Grouping by 5 is fast and clear</text></g></svg>", alt: {"vi":"3 nhóm vạch 5 và 2 vạch lẻ được tính nhanh bằng phép nhân rồi cộng: 3 × 5 + 2.","en":"3 tally groups of 5 plus 2 extra marks are counted quickly as 3 × 5 + 2."} },
             prompt: b('Cô Ba kẻ 3 nhóm vạch gạch chéo, mỗi nhóm 5 quả, và thêm 2 vạch lẻ. Tất cả bao nhiêu quả?', 'Co Ba draws 3 crossed groups of 5 and 2 single marks. How many fruits in all?'),
             answer: 17, tolerance: 0, unit: b('quả', 'fruits'),
             commonErrors: [

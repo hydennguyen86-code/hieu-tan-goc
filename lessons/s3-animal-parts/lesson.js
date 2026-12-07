@@ -127,9 +127,10 @@
   var picNoLegs = pic(T(200, 34, 'không có chân', 'no legs', lbl(RED)) + D.fish(92, 112, 0.52) + D.worm(296, 104, 0.62) + D.snake(200, 182, 0.56));
 
   /* hen and swallow: who flies far? */
-  var figHenSwallow = pic('<rect x="0" y="0" width="400" height="220" rx="16" fill="#e0f2fe"/>' + ground(184) +
-    D.hen(70, 184, 0.62) + arc(92, 118, 178, 170, 92, AMBER) + T(150, 212, 'bay thấp, ngắn', 'low, short', lbl(AMBER, 20)) +
-    arc(136, 64, 226, 70, 26, BLUE) + D.swallow(300, 74, 0.78) + T(306, 140, 'bay cao, xa', 'high, far', lbl(BLUE, 20)));
+  var figHenSwallow = pic('<rect x="0" y="0" width="400" height="244" rx="16" fill="#e0f2fe"/>' +
+    '<path d="M0,184 H400 V228 Q400,244 384,244 H16 Q0,244 0,228 Z" fill="#bbf7d0"/><line x1="0" y1="184" x2="400" y2="184" stroke="#4d7c0f" stroke-width="3"/>' +
+    D.hen(70, 184, 0.62) + arc(92, 118, 178, 170, 92, AMBER) + T(150, 212, 'bay thấp, ngắn', 'low, short', lbl(AMBER)) +
+    arc(136, 64, 226, 70, 26, BLUE) + D.swallow(300, 74, 0.78) + T(306, 140, 'bay cao, xa', 'high, far', lbl(BLUE)), 244);
 
   /* ---------- chain 4: parts that help animals survive (CK-12 grade 4, 4.1.1) ---------- */
   var picQuills = pic(ground(196) + D.porcupine(176, 196, 1.45, { up: true }) +
@@ -161,20 +162,20 @@
     s += box(276, 250, '#fffbeb', AMBER) + T(200, 306, 'lớp bao phủ', 'body covering', lbl(AMBER));
     [['fur', 76, 372, 'lông mao', 'fur'], ['feathers', 200, 372, 'lông vũ', 'feathers'], ['scales', 324, 372, 'vảy', 'scales'],
       ['shell', 138, 462, 'mai', 'shell'], ['skin', 262, 462, 'da trần', 'bare skin']].forEach(function (c) {
-      s += D.closeUp(c[0], c[1], c[2] - 10, 26, 0) + T(c[1], c[2] + 34, c[3], c[4], lbl(INK, 20));
+      s += D.closeUp(c[0], c[1], c[2] - 10, 26, 0) + T(c[1], c[2] + 34, c[3], c[4], lbl(INK));
     });
     /* 3. moving */
     s += box(540, 206, '#f0fdf4', GREEN) + T(200, 570, 'di chuyển', 'moving', lbl(GREEN));
     s += D.icon('cat', 62, 640, 0.62) + D.swallow(156, 652, 0.62) + D.fish(250, 640, 0.48) + D.snake(342, 640, 0.32);
     [[62, 'đi, chạy', 'walk, run'], [156, 'bay', 'fly'], [250, 'bơi', 'swim'], [342, 'trườn', 'slither']].forEach(function (m) {
-      s += T(m[0], 704, m[1], m[2], lbl(INK, 20));
+      s += T(m[0], 704, m[1], m[2], lbl(INK));
     });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 's3-animal-parts',
-    version: 2,
+    version: 4,
     minutes: 22,
     summary: q('Rắn không có lông, không có chân. Vậy mình rắn có gì che phủ? Con vật đi lại bằng gì?', 'A snake has no fur and no legs. So what covers its body? How do animals get around?'),
 
@@ -412,6 +413,7 @@
             explain: q('Da trần không có gì che. Ếch cần chỗ ẩm để da khỏi khô.', 'Bare skin has nothing over it. A frog needs damp places so its skin does not dry out.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Cây đứng yên</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Plants stay put</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Lá làm thức ăn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Leaves make food</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Vật đi tìm ăn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Animals move</text></g></svg>", alt: { vi: 'Sơ đồ so sánh cây tự tạo thức ăn với động vật di chuyển tìm thức ăn.', en: 'Diagram comparing plants making food with animals moving to find food.' } },
             prompt: q('Ở bài trước, cây đứng yên một chỗ. Con vật thì đi lại. Con vật đi lại để làm gì?', 'In the plant lesson, plants stay in one place. Animals move around. Why do animals move?'),
             options: [
               { text: q('Để đón nắng, tự làm thức ăn', 'To catch sunlight and make food'), feedback: q('Đó là việc của lá cây. Con vật không tự làm thức ăn nhờ nắng.', 'That is what leaves do. Animals cannot make food from sunlight.') },

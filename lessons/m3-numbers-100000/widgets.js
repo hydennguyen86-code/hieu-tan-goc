@@ -89,9 +89,16 @@
 
   /* ---------- number cards (STRING, coloured by place) ---------- */
   /** One card of place p, top-left (x, y), w x h; the value is written on it when withLabel. */
+  /** Font size for a number label in a box w wide: as big as fits, up to max (22 for grade 3: about 18px on a phone), never below min.
+   *  A bold digit is about 0.56 em wide, a space 0.28 em. */
+  function fitSize(label, w, max, min) {
+    var digits = label.replace(/\s/g, '').length, spaces = label.length - digits;
+    return Math.max(min, Math.min(max, Math.floor((w - 6) / (digits * 0.56 + spaces * 0.28))));
+  }
   function numCard(x, y, p, o) {
     o = o || {};
-    var P = placeOf(p), w = o.w || 70, h = o.h || 30, size = o.size || 18;
+    var P = placeOf(p), w = o.w || 70, h = o.h || 30;
+    var size = o.size || fitSize(format(P.size), w, 22, 18);
     var s = '<g class="card" data-place="' + P.id + '" data-value="' + P.size + '"><rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + w + '" height="' + h +
       '" rx="6" fill="' + P.block + '" stroke="' + P.ink + '" stroke-width="2.5"/>';
     if (o.withLabel !== false) s += num(x + w / 2, y + h / 2 + size * 0.36, format(P.size), size, INK);
@@ -285,7 +292,7 @@
         var rx = colX(i), on = hi.indexOf(p.id) >= 0, k = c[p.id];
         if (k > 0 || p.id === 'ones') started = true;
         s += '<rect class="lab" x="' + f1(rx) + '" y="' + (y + 32) + '" width="' + COL.w + '" height="40" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>';
-        s += num(colC(i), y + 59, format(p.size), 20, p.ink);
+        s += num(colC(i), y + 59, format(p.size), fitSize(format(p.size), COL.w - 8, 22, 18), p.ink);   // '10 000' must not touch the walls
         s += '<rect class="room" data-place="' + p.id + '" x="' + f1(rx) + '" y="' + (y + 72) + '" width="' + COL.w + '" height="58" fill="' + (on ? HI : '#ffffff') + '" stroke="' + p.ink + '" stroke-width="3"/>';
         if (started) s += num(colC(i), y + 116, String(k), k >= 10 ? 32 : 40, k >= 10 && p.id !== 'tenThousands' ? RED : INK, 'middle', 'dg', ' data-place="' + p.id + '"');
       });
@@ -303,7 +310,7 @@
       steps.slice(0, upto).forEach(function (st) { if (st.place !== 'digits') state[st.place] = st.rel === '=' ? 'same' : 'diff'; });
       cols.forEach(function (p, i) {
         var x = COL.x0 + i * w, cx = x + w / 2;
-        s += '<rect x="' + f1(x) + '" y="' + y + '" width="' + f1(w) + '" height="38" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>' + num(cx, y + 26, format(p.size), n > 5 ? 16 : 20, p.ink);
+        s += '<rect x="' + f1(x) + '" y="' + y + '" width="' + f1(w) + '" height="38" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>' + num(cx, y + 26, format(p.size), fitSize(format(p.size), w, n > 5 ? 16 : 22, 16), p.ink);
         [[sa, y + 38], [sb, y + 92]].forEach(function (r) {
           var k = i - (n - r[0].length), has = k >= 0, st = has ? state[p.id] || 'todo' : 'none';
           var fill = st === 'diff' ? HI : st === 'same' ? '#dcfce7' : '#ffffff';
@@ -345,7 +352,7 @@
         var won = o.result && m[0] === target;
         if (won) s += '<rect class="won" x="' + (m[1] - 46) + '" y="' + (ay + 24) + '" width="92" height="34" rx="9" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>';
         if (m[0] === mid && o.pin !== false && n === mid) return;   // the pin already names the middle
-        s += num(m[1], ay + 48, format(m[0]), 20, won ? GREEN : m[0] === mid ? MUTED : INK, 'middle', 'mark-label', ' data-value="' + m[0] + '"');
+        s += num(m[1], ay + 48, format(m[0]), 22, won ? GREEN : m[0] === mid ? MUTED : INK, 'middle', 'mark-label', ' data-value="' + m[0] + '"');
       });
       if (o.pin !== false) {
         var px = model.lineX(n, low, high), lx = Math.max(56, Math.min(344, px)), ly = y + 28;

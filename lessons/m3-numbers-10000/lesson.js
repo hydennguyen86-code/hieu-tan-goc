@@ -206,7 +206,7 @@
     var s = '', i;
     for (i = 0; i < 10; i++) {
       var x = 18 + (i % 5) * 74, y = 14 + Math.floor(i / 5) * 46;
-      s += '<rect class="note" data-value="1000" x="' + x + '" y="' + y + '" width="68" height="38" rx="5" fill="#ede9fe" stroke="' + TH.ink + '" stroke-width="2.5"/>' + num(x + 34, y + 26, '1 000', 20, TH.ink);
+      s += '<rect class="note" data-value="1000" x="' + x + '" y="' + y + '" width="68" height="38" rx="5" fill="#ede9fe" stroke="' + TH.ink + '" stroke-width="2.5"/>' + num(x + 34, y + 27, '1 000', 22, TH.ink);
     }
     return s + num(200, 136, '=', 36, MUTED) +
       '<rect class="note" data-value="10000" x="110" y="152" width="180" height="56" rx="7" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' + num(200, 192, '10 000', 32, GREEN);
@@ -214,7 +214,7 @@
 
   KL.registerLesson({
     id: 'm3-numbers-10000',
-    version: 1,
+    version: 3,
     minutes: 20,
     summary: q('Cô đọc “hai nghìn không trăm linh năm”, con viết thế nào? Cùng xây số bằng khối đếm đến 10 000.', 'The teacher says “two thousand five”. How do you write it? Build numbers up to 10 000 with blocks.'),
 
@@ -461,7 +461,8 @@
           alt: q('10 tờ 1 000 đồng bằng 1 tờ 10 000 đồng (hình vẽ đơn giản).', '10 notes of 1 000 dong equal 1 note of 10 000 dong (simple drawing).'),
           caption: q('10 tờ 1 000 đồng = 10 000 đồng.', '10 notes of 1 000 dong = 10 000 dong.') },
         questions: [
-          { id: 'a-money', type: 'mcq', kind: 'real-world',
+          { id: 'a-money', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối mệnh giá tiền với cấu tạo hàng nghìn và chục nghìn\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài Tiền Việt Nam</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Money lesson</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">1 tờ 10 000 đồng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">1 note of 10 000 dong</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Đổi sang các tờ 1 000 đồng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Change into 1 000 dong notes</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Cấu tạo số đến 10 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Place value to 10 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">10 nghìn = 10 × 1 nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">10 thousand = 10 × 1 thousand</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">10 tờ 1 000 ghép thành 10 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">10 notes of 1 000 make 10 000</text></g></svg>", alt: {"vi":"Một tờ 10 000 đồng bằng 10 tờ 1 000 đồng, giống như 1 chục nghìn bằng 10 nghìn.","en":"One 10 000 dong note equals ten 1 000 dong notes, just as 1 ten-thousand equals 10 thousands."} },
             prompt: q('Mẹ đổi 1 tờ 10 000 đồng lấy các tờ 1 000 đồng. Mẹ được mấy tờ?', 'Mum changes one 10 000 dong note into 1 000 dong notes. How many notes does she get?'),
             options: [
               { text: q('10 tờ', '10 notes'), correct: true, feedback: q('Đúng. 10 nghìn là 10 000, nên đổi được 10 tờ 1 000 đồng.', 'Right. 10 thousands is 10 000, so she gets ten 1 000 dong notes.') },

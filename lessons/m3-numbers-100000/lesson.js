@@ -35,7 +35,7 @@
   /* ten small cards in two rows of five, an arrow, one big card; labels under */
   function tenToOne(place, bigLabel, bigFill, bigInk, left, right) {
     var s = '', i, w = place === 'tenThousands' ? 68 : 64, gap = place === 'tenThousands' ? 8 : 10, x0 = 200 - (5 * w + 4 * gap) / 2;
-    for (i = 0; i < 10; i++) s += M.numCard(x0 + (i % 5) * (w + gap), 10 + Math.floor(i / 5) * 44, place, { w: w, h: 36, size: 18 });
+    for (i = 0; i < 10; i++) s += M.numCard(x0 + (i % 5) * (w + gap), 10 + Math.floor(i / 5) * 44, place, { w: w, h: 36 });
     s += arrow(200, 96, 200, 122, MUTED);
     s += '<g class="big-card">' + rect(126, 128, 148, 46, bigFill, bigInk, 4, 8) + num(200, 161, bigLabel, 28, bigInk) + '</g>';
     return card(s + lbl(100, 206, left[0], left[1], left[2]) + lbl(300, 206, right[0], right[1], right[2]), 244);
@@ -101,7 +101,7 @@
   })(), 212);
 
   /* ---------- chain 4: what a digit is worth ---------- */
-  var picFives = card(M.houseSvg(55555, { y: 4 }) + M.PLACES.map(function (p, i) { return num(M.colC(i), 166, F(p.size * 5), 20, p.ink); }).join(''), 180);
+  var picFives = card(M.houseSvg(55555, { y: 4 }) + M.PLACES.map(function (p, i) { return num(M.colC(i), 166, F(p.size * 5), 22, p.ink); }).join(''), 180);
   var picValue27845 = card(M.houseSvg(27845, { y: 4, hi: ['thousands'] }) + arrow(M.colC(1), 140, M.colC(1) + 60, 166, TH.ink) +
     num(M.colC(1) + 120, 184, '7 000', 34, TH.ink), 200);
 
@@ -120,7 +120,7 @@
       var big = k % 5 === 0 || k === 4, d = big ? 14 : 9;
       s += '<line class="kmark" data-value="' + k * 10000 + '" x1="' + fx(k * 10000) + '" y1="' + (110 - d) + '" x2="' + fx(k * 10000) + '" y2="' + (110 + d) + '" stroke="' + INK + '" stroke-width="' + (big ? 4 : 2.5) + '"/>';
     }
-    s += num(fx(0), 150, '0', 20, INK) + num(fx(40000) - 4, 150, '40 000', 20, INK, 'end') + num(fx(50000) + 4, 150, '50 000', 20, INK, 'start') + num(fx(100000) - 4, 150, '100 000', 20, INK);
+    s += num(fx(0), 150, '0', 22, INK) + num(fx(40000) - 4, 150, '40 000', 22, INK, 'end') + num(fx(50000) + 4, 150, '50 000', 22, INK, 'start') + num(fx(100000) - 4, 150, '100 000', 22, INK);
     s += '<line x1="' + fx(46700) + '" y1="56" x2="' + fx(46700) + '" y2="101" stroke="' + RED + '" stroke-width="3"/><circle class="pin" data-value="46700" cx="' + fx(46700) + '" cy="110" r="8" fill="' + RED + '" stroke="#fff" stroke-width="2.5"/>' +
       num(fx(46700), 48, '46 700', 24, RED);
     return s;
@@ -143,7 +143,7 @@
         T(x + 165, y + 150, title[0], title[1], { size: 24, weight: 800, fill: INK }) + T(x + 165, y + 210, sum[0], sum[1], { size: 26, weight: 800, fill: ink });
     }
     var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>', i, inner = '';
-    for (i = 0; i < 10; i++) inner += M.numCard(42 + (i % 5) * 58, 34 + Math.floor(i / 5) * 32, 'thousands', { w: 52, h: 26, size: 18 });
+    for (i = 0; i < 10; i++) inner += M.numCard(42 + (i % 5) * 58, 34 + Math.floor(i / 5) * 32, 'thousands', { w: 52, h: 26 });
     inner += rect(120, 100, 130, 36, TT.block, TT.ink, 3, 6) + num(185, 126, '10 000', 24, INK);
     s += cell(20, 20, inner, ['10 nhỏ đổi 1 lớn', '10 small make 1 big'], ['10 nghìn = 10 000', '10 thousands = 10 000'], TH.ink, TT.ink);
     inner = '';
@@ -183,7 +183,7 @@
 
   KL.registerLesson({
     id: 'm3-numbers-100000',
-    version: 1,
+    version: 3,
     minutes: 25,
     summary: q('Cô đọc “ba mươi nghìn không trăm năm mươi”, con viết thế nào? Cùng xếp thẻ số đến 100 000.', 'The teacher says “thirty thousand fifty”. How do you write it? Build numbers up to 100 000 with number cards.'),
 
@@ -469,6 +469,7 @@
           caption: q('Số khán giả hai trận bóng (số minh hoạ).', 'Fans at two football matches (made-up numbers).') },
         questions: [
           { id: 'a-connect', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối số lớn nhất có 4 chữ số 9 999 với số bé nhất có 5 chữ số 10 000\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Số có 4 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: 4-digit numbers</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Lớn nhất: 9 999</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Largest: 9 999</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Thêm 1 đơn vị nữa</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Add 1 more unit</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Số có 5 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">5-digit numbers</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">9 999 + 1 = 10 000</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Mở sang hàng chục nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Opens the ten-thousands place</text></g></svg>", alt: {"vi":"Cộng thêm 1 vào số lớn nhất có bốn chữ số (9 999) tạo ra số bé nhất có năm chữ số là 10 000.","en":"Adding 1 to the largest 4-digit number (9 999) gives the smallest 5-digit number, 10 000."} },
             prompt: q('Ở bài trước, số lớn nhất có bốn chữ số là 9 999. Số bé nhất có năm chữ số là số nào?', 'Last lesson, the biggest four-digit number was 9 999. What is the smallest five-digit number?'),
             options: [
               opt('10 000', 'Đúng. 9 999 thêm 1 là 10 000, số đầu tiên có năm chữ số.', 'Right. 9 999 plus 1 is 10 000, the first five-digit number.', true),

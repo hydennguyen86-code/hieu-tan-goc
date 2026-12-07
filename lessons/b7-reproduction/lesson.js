@@ -404,7 +404,7 @@
 
   KL.registerLesson({
     id: 'b7-reproduction',
-    version: 2,
+    version: 3,
     minutes: 40,
     summary: q('Củ khoai tây để lâu tự mọc thành cây, chẳng cần hạt. Còn cây gieo từ hạt có khi lại không giống cây mẹ. Vì sao vậy?',
       'A forgotten potato grows into a plant with no seed at all, yet a plant grown from seed may not look like its mother. Why?'),
@@ -645,7 +645,21 @@
             ],
             explain: q('Côn trùng thụ phấn giúp cây đậu quả, hạt. Vì vậy cần bảo vệ ong và hạn chế phun thuốc trừ sâu lúc cây ra hoa.', 'Pollinating insects help plants set fruit and seeds. That is why we protect bees and avoid spraying pesticide while plants flower.') },
 
-          { id: 'p-stages', type: 'order', kind: 'explain',
+          { id: 'p-stages', type: 'order', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fce7f3" stroke="#be185d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Thụ phấn, thụ tinh', 'Pollination, fertilisation', { size: 22, weight: 700, fill: '#be185d' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#b45309', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Quả và hạt chứa phôi', 'Fruit and seed hold the embryo', { size: 22, weight: 700, fill: '#b45309' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Sinh trưởng: vòng đời mới', 'Growth: a new life cycle', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.t(200, 316, 'Hạt nảy mầm, cây lại lớn lên', 'Seeds sprout and grow again', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Sinh trưởng: sinh sản hữu tính qua thụ phấn, thụ tinh tạo quả và hạt chứa phôi, rồi nảy mầm bước vào vòng sinh trưởng mới.', 'Bridge diagram to Growth: sexual reproduction through pollination and fertilisation forms fruits and seeds that germinate into a new growth cycle.')
+            },
             prompt: q('Xếp các giai đoạn sinh sản hữu tính ở cây có hoa theo đúng thứ tự.', 'Put the stages of sexual reproduction in flowering plants in order.'),
             items: [
               { text: q('Tạo giao tử trong bao phấn và bầu nhuỵ', 'Gametes form in the anther and the ovary') },

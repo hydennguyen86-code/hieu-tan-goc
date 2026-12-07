@@ -786,7 +786,7 @@ test('summary.links point at m8-identities (and m8-polynomials) and the manifest
   const node = KL.nodes && KL.nodes['m8-cubes'];
   assert.ok(node, 'm8-cubes is in the manifest');
   assert.ok((node.prerequisites || []).includes('m8-identities'));
-  assert.equal(lesson.id, 'm8-cubes'); assert.equal(lesson.version, 3);
+  assert.equal(lesson.id, 'm8-cubes'); assert.equal(lesson.version, 4);
 });
 
 test('review cards and videos: unique ids, both languages present', () => {

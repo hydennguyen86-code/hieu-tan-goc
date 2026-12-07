@@ -231,7 +231,7 @@
 
   KL.registerLesson({
     id: 'm9-square-roots',
-    version: 2,
+    version: 3,
     minutes: 32,
     summary: { vi: 'Vì sao √9 chỉ bằng 3 dù (−3)² cũng bằng 9, và làm sao biết hình vuông 2 m² có cạnh khoảng 1,41 m.', en: 'Why √9 is only 3 even though (−3)² is also 9, and how to see that a 2 m² square has sides of about 1.41 m.' },
 
@@ -463,6 +463,7 @@
             explain: { vi: '√(x − 2) xác định khi x − 2 ≥ 0, tức là x ≥ 2 (kể cả x = 2).', en: '√(x − 2) is defined when x − 2 ≥ 0, that is x ≥ 2 (x = 2 included).' } },
 
           { id: 'p-order', type: 'order', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối so sánh trên trục số lớp 7 với so sánh căn bậc hai lớp 9\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 7: Trục số thực</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 7: Real number line</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">a &lt; b ⇔ √a &lt; √b</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Đưa cùng dạng để so sánh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Put in same form to compare</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">So sánh căn bậc hai</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Comparing square roots</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">Bình phương hai số dương</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">Square two positive numbers</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Số nhỏ nằm bên trái trục số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Smaller lies to the left</text></g></svg>", alt: {"vi":"Đưa các số về cùng dạng căn hoặc so bình phương giúp sắp xếp đúng thứ tự trên trục số.","en":"Writing numbers under one square root or comparing squares puts them in order on the number line."} },
             prompt: { vi: 'Ở lớp 7 con đã so sánh các số trên trục số. Hãy xếp các số sau từ bé đến lớn.', en: 'In grade 7 you compared numbers on the number line. Put these numbers in order from smallest to largest.' },
             items: [
               { text: { vi: '1,4', en: '1.4' } },

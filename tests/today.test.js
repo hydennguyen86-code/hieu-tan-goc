@@ -101,7 +101,9 @@ test('Toán 7 mock exam mistakes count too: a tagged question names its skill, a
   assert.equal(tip.kind, 'drill'); assert.equal(tip.href, '#/drill/exam%3Atoan7-t1'); assert.equal(tip.skill, 'prop-cross');
   assert.equal(tip.reason.vi, 'Con còn nhầm nhân chéo trong tỉ lệ thức. Luyện 1 câu, khoảng 2 phút.');
   KL.guard.markFixed(p7, 'exam:toan7-t1', 'm7-find-x');
-  wrong(KL, p7, 'exam:toan7-t2', 'm7-mono-div');   // division of polynomials: no lesson yet, so no skill
+  // Every Toán 7 exam question has a skill now (06/12): untag one to stand for a topic without a lesson.
+  delete KL.skillMap.tags['exam:toan7-t2']['m7-mono-div'];
+  wrong(KL, p7, 'exam:toan7-t2', 'm7-mono-div');
   tip = T.pick(p7);
   assert.equal(tip.skill, 'lesson:exam:toan7-t2');
   assert.match(tip.reason.vi, /^Con còn nhầm phần “.+”\. Luyện 1 câu, khoảng 2 phút\.$/);
@@ -256,8 +258,8 @@ test('evidence: on its own, after a hint, still to practise, later re-check; old
   T.addEvidence(p3, 'n5-read', { r: 're-miss', q: 'a-line', lesson: L, src: 'variant' });
   st = T.skillStatus(p3, 'n5-read');
   assert.equal(st.status, 'needs'); assert.deepEqual(st.recheck.ok, false);
-  /* untagged / other subjects: nothing */
-  assert.equal(T.noteAnswer(p3, 's3-heat', KL.lessons['s3-heat'].steps.practice.questions[0].id, { first: true, tries: 1 }), null);
+  /* untagged lesson (every real lesson is now tagged): nothing */
+  assert.equal(T.noteAnswer(p3, 'no-such-lesson', 'p-x', { first: true, tries: 1 }), null);
   /* an older profile: lesson progress alone says nothing; an open mistake says "needs" */
   KL.mastery.start(p7, 'm7-polynomial');
   assert.equal(T.skillStatus(p7, 'poly-value').status, 'unknown');
@@ -369,5 +371,7 @@ test('exam result: tagged questions name their lesson for "Xem lại bài"; unta
   const { KL } = setup();
   const items = KL.mockExams.items(KL.mockExams.get('toan7-t2'));
   assert.equal(items.find((it) => it.key === 'm7-value').review, 'm7-polynomial');
-  assert.equal(items.find((it) => it.key === 'm7-mono-div').review, null);
+  assert.equal(items.find((it) => it.key === 'm7-mono-div').review, 'm7-polynomial-division');
+  delete KL.skillMap.tags['exam:toan7-t2']['m7-mono-div'];   // a topic without a lesson: no "Xem lại bài"
+  assert.equal(KL.mockExams.items(KL.mockExams.get('toan7-t2')).find((it) => it.key === 'm7-mono-div').review, null);
 });

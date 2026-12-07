@@ -3,7 +3,7 @@
   'use strict';
   root.KL.registerLesson({
     "id": "m5-speed",
-    "version": 4,
+    "version": 5,
     "minutes": 25,
     "summary": {
       "vi": "Cùng đi một giờ, xe nào đi được xa hơn?",
@@ -309,6 +309,8 @@
             "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><path d=\"M56 100 H344\" stroke=\"#94a3b8\" stroke-width=\"5\"/><path d=\"M70 100 H160 L146 89 M237 100 H297 L283 89\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"7\"/><text x=\"200\" y=\"165\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"24\" font-weight=\"700\">18 − 12 = 6</text></svg>"
           }
         ]
+      ,
+        "links": [{"lesson":"m3-km","note":{"vi":"Đơn vị quãng đường km và thời gian giờ, phút từ lớp 3 ghép lại thành đơn vị vận tốc km/giờ.","en":"Kilometres and hours/minutes from grade 3 combine into speed units like km/h."}},{"lesson":"p7-speed","note":{"vi":"Công thức v = s : t ở Toán 5 là nền tảng trực tiếp cho bài Tốc độ và đồ thị s–t ở Vật lí 7.","en":"The formula v = s ÷ t from Grade 5 maths leads straight into Grade 7 physics speed and s–t graphs."}}]
       },
       "practice": {
         "questions": [
@@ -507,7 +509,8 @@
           {
             "id": "meet",
             "type": "mcq",
-            "kind": "real-world",
+            "kind": "connect",
+            "figure": { "svg": "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối vận tốc v = s/t với hai xe đi ngược chiều gặp nhau\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Hai xe đi về phía nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Two vehicles heading together</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">18 km/h  →  ←  12 km/h</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Mỗi giờ cả hai cùng rút ngắn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Both shorten the gap each hour</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Tổng vận tốc mỗi giờ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Combined speed per hour</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">18 + 12 = 30 km/h</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Khoảng cách giảm 30 km mỗi giờ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Gap shrinks by 30 km each hour</text></g></svg>", "alt": {"vi":"Hai xe đi ngược chiều tiến lại gần nhau nên mỗi giờ khoảng cách giữa chúng giảm đi đúng bằng tổng hai vận tốc.","en":"Moving toward each other, the distance between the two vehicles shrinks each hour by the sum of their speeds."} },
             "prompt": {
               "vi": "Hai xe chạy về phía nhau với 18 và 12 km/giờ. Mỗi giờ khoảng cách giảm bao nhiêu?",
               "en": "Two bikes ride towards each other at 18 and 12 km/h. How much closer do they get in one hour?"

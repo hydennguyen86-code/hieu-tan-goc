@@ -333,4 +333,101 @@ D['m8-slope'] = async function (page) {
   await waitAll(page, 'm8-slope', ['drag', 'down', 'flat', 'steep']);
 };
 
+D['b8-excretion'] = async function (page) {
+  await pick(page, 'view', 'filter');
+  await tap(page, '[data-role="pred-no"]');
+  await waitTask(page, 'predict');
+  await tap(page, '[data-role="run-filter"]');
+  await waitTask(page, 'filter');
+  await pick(page, 'view', 'pathway');
+  for (const s of ['kidney', 'ureter', 'bladder', 'urethra']) await tap(page, '[data-role="step-' + s + '"]');
+  await waitTask(page, 'pathway');
+  await pick(page, 'view', 'water');
+  await tap(page, '[data-role="water-low"]');
+  await tap(page, '[data-role="water-enough"]');
+  await waitAll(page, 'b8-excretion', ['predict', 'filter', 'pathway', 'water']);
+};
+
+D['b8-nerves-senses'] = async function (page) {
+  await pick(page, 'view', 'signal');
+  await tap(page, '[data-role="pred-cns"]');
+  await waitTask(page, 'predict');
+  await taps(page, '[data-role="sig-next"]', 4);
+  await waitTask(page, 'signal');
+  await pick(page, 'view', 'eye');
+  await tap(page, '[data-role="eye-myopia"]');
+  await tap(page, '[data-role="eye-myopia_fix"]');
+  await waitTask(page, 'eye');
+  await pick(page, 'view', 'ear');
+  for (const s of ['outer', 'middle', 'inner', 'brain']) await tap(page, '[data-role="ear-' + s + '"]');
+  await waitAll(page, 'b8-nerves-senses', ['predict', 'signal', 'eye', 'ear']);
+};
+
+D['b8-hormones'] = async function (page) {
+  await pick(page, 'view', 'compare');
+  await tap(page, '[data-role="pred-nerve"]');
+  await waitTask(page, 'predict');
+  await tap(page, '[data-role="fire-signals"]');
+  await waitTask(page, 'compare');
+  await pick(page, 'view', 'glands');
+  for (const g of ['pituitary', 'thyroid', 'adrenal', 'pancreas']) await tap(page, '[data-role="gland-' + g + '"]');
+  await waitTask(page, 'glands');
+  await pick(page, 'view', 'glucose');
+  await tap(page, '[data-role="glucose-high"]');
+  await tap(page, '[data-role="glucose-low"]');
+  await waitAll(page, 'b8-hormones', ['predict', 'compare', 'glands', 'glucose']);
+};
+
+D['b8-skin-temperature'] = async function (page) {
+  await pick(page, 'view', 'thermo');
+  await tap(page, '[data-role="pred-dilate"]');
+  await waitTask(page, 'predict');
+  await tap(page, '[data-role="env-hot"]');
+  await tap(page, '[data-role="env-cold"]');
+  await waitTask(page, 'thermo');
+  await pick(page, 'view', 'layers');
+  for (const l of ['epidermis', 'dermis', 'fat']) await tap(page, '[data-role="layer-' + l + '"]');
+  await waitTask(page, 'layers');
+  await pick(page, 'view', 'care');
+  await tap(page, '[data-role="care-clean"]');
+  await tap(page, '[data-role="care-dirty"]');
+  await waitAll(page, 'b8-skin-temperature', ['predict', 'thermo', 'layers', 'care']);
+};
+
+D['b8-populations-communities'] = async function (page) {
+  await pick(page, 'view', 'classify');
+  await tap(page, '[data-role="pred-comm"]');
+  await waitTask(page, 'predict');
+  // 4 scenarios: lotus (population), pond_fish (community), cabbage (population), forest (community)
+  await tap(page, '[data-role="pick-population"]');
+  await tap(page, '[data-role="next-card"]');
+  await tap(page, '[data-role="pick-community"]');
+  await tap(page, '[data-role="next-card"]');
+  await tap(page, '[data-role="pick-population"]');
+  await waitTask(page, 'classify');
+  await pick(page, 'view', 'density');
+  for (const p of ['growing', 'stable', 'declining']) await tap(page, '[data-role="pyr-' + p + '"]');
+  await waitTask(page, 'pyramids');
+  await pick(page, 'view', 'diversity');
+  for (const b of ['tropical', 'temperate', 'desert']) await tap(page, '[data-role="biome-' + b + '"]');
+  await waitAll(page, 'b8-populations-communities', ['predict', 'classify', 'pyramids', 'diversity']);
+};
+
+D['b8-environment'] = async function (page) {
+  await pick(page, 'view', 'control');
+  await tap(page, '[data-role="pred-spike"]');
+  await waitTask(page, 'predict');
+  await tap(page, '[data-role="mode-no-pred"]');
+  await tap(page, '[data-role="mode-balanced"]');
+  await waitTask(page, 'control');
+  await pick(page, 'view', 'impact');
+  for (const i of ['forest', 'water', 'air']) await tap(page, '[data-role="imp-' + i + '"]');
+  await waitTask(page, 'impact');
+  await pick(page, 'view', 'action');
+  await tap(page, '[data-role="act-treat"]');
+  await tap(page, '[data-role="act-next"]');
+  await tap(page, '[data-role="act-solar"]');
+  await waitAll(page, 'b8-environment', ['predict', 'control', 'impact', 'action']);
+};
+
 module.exports = D;

@@ -321,7 +321,7 @@
 
   KL.registerLesson({
     id: 'm6-integers',
-    version: 2,
+    version: 3,
     minutes: 32,
     summary: { vi: 'Vì sao −5 lại nhỏ hơn −2, và vì sao 2 − 5 vẫn tính được? Con ếch nhảy trên trục số sẽ chỉ cho con.', en: 'Why is −5 less than −2, and why can you still work out 2 − 5? A frog hopping on the number line shows you.' },
 
@@ -480,6 +480,8 @@
           { svg: picSubNeg, alt: { vi: '4 − (−3) = 4 + 3 = 7 trên trục số.', en: '4 − (−3) = 4 + 3 = 7 on the number line.' },
             text: { vi: 'Trừ là cộng với số đối: a − b = a + (−b).', en: 'Subtracting is adding the opposite: a − b = a + (−b).' } }
         ]
+      ,
+        links: [{"lesson":"m3-numbers-10000","note":{"vi":"Số nguyên mở rộng tập số tự nhiên về phía bên trái số 0 để biểu diễn nợ, độ sâu và nhiệt độ âm.","en":"Integers extend natural numbers to the left of 0 for debt, depth and below-zero temperatures."}},{"lesson":"m7-rational","note":{"vi":"Quy tắc dấu cộng, trừ, nhân số nguyên ở bài này là nền tảng cho số hữu tỉ lớp 7.","en":"The sign rules learned here carry straight into Grade 7 rational numbers."}}]
       },
 
       /* 5 ---------------------------------------------------------------- */
@@ -572,7 +574,8 @@
           alt: { vi: 'Thước độ sâu đúng tỉ lệ từ 0 m đến −200 m. Tàu ngầm ở −150 m, mũi tên đỏ đi xuống 60 m tới một tàu ngầm đứt nét có dấu hỏi.', en: 'A depth scale drawn to scale from 0 m to −200 m. A submarine at −150 m, a red arrow going down 60 m to a dashed submarine with a question mark.' },
           caption: { vi: 'Dưới mực nước biển là độ cao âm. Lặn sâu thêm là cộng một số âm.', en: 'Below sea level the height is negative. Diving deeper is adding a negative number.' } },
         questions: [
-          { id: 'a-sub', type: 'mcq', kind: 'real-world',
+          { id: 'a-sub', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối trục số nguyên âm với độ sâu tàu ngầm dưới mực nước biển\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Mực nước biển = 0 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Sea level = 0 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Đang ở −150 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Now at −150 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Dưới mặt nước ghi dấu âm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Below sea level is negative</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lặn sâu thêm 60 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Dives 60 m deeper</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">−150 − 60 = −210 m</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Đi tiếp về phía âm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Moves further negative</text></g></svg>", alt: {"vi":"Tàu ngầm ở −150 m lặn sâu thêm 60 m tương ứng phép tính −150 − 60 = −210 m.","en":"Diving 60 m deeper from −150 m corresponds to −150 − 60 = −210 m."} },
             prompt: { vi: 'Tàu ngầm đang ở độ cao −150 m. Tàu lặn sâu thêm 60 m. Độ cao mới của tàu là bao nhiêu?', en: 'A submarine is at a height of −150 m. It dives 60 m deeper. What is its new height?' },
             options: [
               { text: { vi: '−210 m', en: '−210 m' }, correct: true, feedback: { vi: 'Đúng. Lặn sâu thêm 60 m là cộng −60: (−150) + (−60) = −(150 + 60) = −210.', en: 'Right. Diving 60 m deeper is adding −60: (−150) + (−60) = −(150 + 60) = −210.' } },

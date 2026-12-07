@@ -400,7 +400,7 @@
 
   KL.registerLesson({
     id: 'b7-growth',
-    version: 1,
+    version: 2,
     minutes: 40,
     summary: q('Đóng một cái đinh vào thân cây, cách đất 1 m. Nhiều năm sau cây cao gấp đôi. Cái đinh có bị đẩy lên 2 m không?',
       'Hammer a nail into a tree trunk 1 m above the ground. Years later the tree is twice as tall. Has the nail been lifted to 2 m?'),
@@ -711,7 +711,21 @@
             ],
             explain: q('Phòng muỗi hiệu quả nhất là cắt đứt giai đoạn sống trong nước của chúng.', 'The best way to fight mosquitoes is to cut off the stages that live in water.') },
 
-          { id: 'a-forest', type: 'mcq', kind: 'explain',
+          { id: 'a-forest', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Mọc dày: vươn cao đón nắng', 'Crowded: they stretch for light', { size: 22, weight: 700, fill: '#d97706' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Quang hợp tạo chất gỗ', 'Photosynthesis builds wood', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Tỉa thưa: thân to ra', 'Thinned out: trunks grow wider', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(200, 316, 'Cây lớn nhờ nắng và quang hợp', 'Trees grow on light and photosynthesis', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp và Sinh trưởng: trồng dày khiến cây vươn cao đón nắng; khi tỉa thưa, tán nhận nhiều nắng để quang hợp mạnh làm thân to ra.', 'Bridge diagram linking Photosynthesis and Growth: crowding makes trees stretch tall for light; thinning lets canopies photosynthesise more so trunks widen.')
+            },
             prompt: q('Người trồng rừng để cây non mọc dày, khi cây đủ cao mới tỉa bớt. Vì sao?', 'Foresters plant young trees close together and thin them out once they are tall enough. Why?'),
             options: [
               { text: q('Mọc dày thì cây vươn cao, tỉa thưa để thân to ra', 'Crowded trees grow tall; thinning lets trunks widen'), correct: true,

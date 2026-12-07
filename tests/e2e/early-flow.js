@@ -15,9 +15,11 @@ const L = require('./lib');
 const E = require('./early');
 
 const REAL = !!process.env.REAL;
-// In unlock order (m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole). LESSONS=a,b to pick.
-const ALL = ['m1-numbers-10', 's1-senses', 'm1-compare', 'm1-part-whole', 'm1-add-sub-10'];
-const LESSONS = process.env.LESSONS ? process.env.LESSONS.split(',') : ALL;
+// In unlock order (m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole; the grade-2
+// lessons after m2-add-sub-20 need it). LESSONS=a,b to pick; GRADES=1 or 2 to run one grade. Each grade has its own learner.
+const ALL = { 1: ['m1-numbers-10', 's1-senses', 's1-sky', 'm1-compare', 'm1-part-whole', 'm1-add-sub-10'], 2: ['m2-add-sub-20', 'm2-more-less', 'm2-kg-litre', 'm2-add-sub-100', 's2-habitats', 's2-seasons'] };
+const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
+const PICK = process.env.LESSONS ? process.env.LESSONS.split(',') : null;
 
 async function heardSince(page, n) {   // fake: texts read to the end since log index n; real: [] (see waitVoice)
   return REAL ? [] : page.evaluate((k) => window.__TTS.log.slice(k).filter((x) => x.done).map((x) => x.text), n);
@@ -101,8 +103,8 @@ async function oneLesson(page, id, out) {
       await box.locator('[data-analysis]').waitFor();
       if (REAL) await waitVoice(page, 'explanation of the wrong answer');
       else { await E.listen(page); assert.ok((await heardSince(page, n)).join(' ').indexOf(say(q.options[wrong].feedback).slice(0, 14)) >= 0, 'the explanation of the wrong answer was read'); }
-      await box.locator('[data-act="retry"]').click({ timeout: 15000 });
-      out.push(id + ': trả lời sai, nghe lời giải thích, bấm Thử lại');
+      await E.retryAfterWrong(page, box);   // grade 1: "Thử lại"; grade 2: the read-aloud gate, then try again
+      out.push(id + ((await page.getAttribute('html', 'data-grade')) === '1' ? ': trả lời sai, nghe lời giải thích, bấm Thử lại' : ': trả lời sai, nghe lời giải thích, qua câu hỏi "vì sao sai" (có loa), làm lại'));
       wrongDone = true;
     }
     await E.answerEarly(page, box, q, false);
@@ -161,8 +163,14 @@ async function main() {
   await page.reload(); await page.waitForSelector('html[data-ready="1"]');
   E.setPace(150);
   try {
-    await E.createGrade1(page);
-    for (const id of LESSONS) await oneLesson(page, id, out);
+    for (const g of GRADES) {
+      const ids = ALL[g].filter((x) => !PICK || PICK.indexOf(x) >= 0);
+      if (!ids.length) continue;
+      if (g !== GRADES[0]) { await page.goto('file://' + path.join(L.ROOT, 'index.html') + '#/'); await page.waitForSelector('[data-act="new-learner"]'); }
+      await E.createLearner(page, g);
+      out.push('— lớp ' + g + ' —');
+      for (const id of ids) await oneLesson(page, id, out);
+    }
     if (errors.length) throw new Error(errors.join('\n'));
     console.log((REAL ? 'REAL voice, ' : 'fake voice, ') + (process.env.CHROME_PATH ? 'Chrome ' : (process.env.BROWSER || 'chromium') + ' ') + (await browser.version()) + '\n' + out.map((x) => '  ok  ' + x).join('\n'));
   } catch (e) {

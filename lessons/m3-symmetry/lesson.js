@@ -289,7 +289,7 @@
 
   KL.registerLesson({
     id: 'm3-symmetry',
-    version: 2,
+    version: 3,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('Gấp giấy mà hai nửa đè khít thì đường kẻ đó là đường đối xứng. Hình vuông có 4 đường, hình bình hành không có đường nào.', 'If folded paper lands shut, that crease is a line of symmetry. A square has 4, a plain parallelogram has none.'),
@@ -475,13 +475,13 @@
             wrongFeedback: q('Đếm 4 đỉnh của mặt trên rồi 4 đỉnh của mặt dưới.', 'Count the 4 corners of the top face, then the 4 of the bottom.'),
             explain: q('4 + 4 = 8 đỉnh. Khối lập phương có 8 đỉnh, 12 cạnh, 6 mặt.', '4 + 4 = 8 corners. A cube has 8 corners, 12 edges and 6 faces.') }),
 
-          question('p-grid', 'mcq', 'connect', q('Bài chu vi dùng lưới ô vuông. Một ô cách đường kẻ 2 ô thì ô đối xứng cách đường kẻ mấy ô?', 'The perimeter lesson used a cell grid. A cell 2 cells from the line: how far is its twin?'), {
+          Object.assign(question('p-grid', 'mcq', 'connect', q('Bài chu vi dùng lưới ô vuông. Một ô cách đường kẻ 2 ô thì ô đối xứng cách đường kẻ mấy ô?', 'The perimeter lesson used a cell grid. A cell 2 cells from the line: how far is its twin?'), {
             options: [
               choice(q('2 ô', '2 cells'), q('Đúng! Hai nửa phải cách đều đường kẻ.', 'Yes! Both halves stay the same distance from the line.'), true),
               choice(q('4 ô', '4 cells'), q('4 là khoảng cách giữa hai ô, không phải tới đường kẻ.', '4 is the gap between the cells, not to the line.')),
               choice(q('1 ô', '1 cell'), q('Nếu gần hơn thì hai nửa lệch nhau.', 'Closer and the halves would not match.'))
             ],
-            explain: q('Đối xứng trên lưới là giữ nguyên khoảng cách tới đường kẻ.', 'Symmetry on a grid means keeping the distance to the line.') })
+            explain: q('Đối xứng trên lưới là giữ nguyên khoảng cách tới đường kẻ.', 'Symmetry on a grid means keeping the distance to the line.') }), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 469\" role=\"img\" aria-label=\"Sơ đồ nối lưới ô vuông bài chu vi với khoảng cách đối xứng qua trục\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"212\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Lưới ô vuông</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Square grid</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Ô gốc cách trục 2 ô</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">The square is 2 squares from the</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"153\" font-size=\"19\">line</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"22\">Đếm số ô vuông đến đường kẻ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"208\" font-size=\"18\">Count squares to the fold line</text></g><path d=\"M200,232 L200,260 M193,251 L200,260 L207,251\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"266\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"22\">Hình đối xứng qua trục</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"323\" font-size=\"18\">Line symmetry</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"357\" font-size=\"24\">Ô đối xứng cũng cách 2 ô</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"382\" font-size=\"19\">Its mirror is also 2 squares away</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"22\">Gấp theo trục hai ô trùng khít</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"437\" font-size=\"18\">Both squares match when folded</text></g></svg>", alt: {"vi":"Trên lưới ô vuông, ô đối xứng nằm phía bên kia trục và cách trục đúng bằng khoảng cách 2 ô.","en":"On a grid, the symmetric square sits on the other side at the exact same distance of 2 squares."} } })
         ]
       },
 

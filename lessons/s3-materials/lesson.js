@@ -214,7 +214,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-materials', version: 3, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-materials', version: 4, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Sáu đồ vật trong bếp, bốn phép thử con tự làm: bấm, soi, thả nước, chạm thìa ấm.',
       'Six kitchen objects and four tests you can do yourself: press, hold to the light, drop in water, touch in warm water.'),
     terms: [
@@ -286,6 +286,7 @@
           'Dry the samples and write in your notebook: hard or soft, floats or sinks. That is what small scientists do.') }
       ] },
       summary: {
+        links: [{ lesson: 's3-states', note: { vi: 'Xem tiếp ba thể rắn, lỏng, khí của vật chất.', en: 'Continue with solids, liquids, and gases.' } }],
         figure: { svg: figMap, alt: q('Bốn ô phép thử: bấm đồ vật, soi chữ A, thả vào nước, nhúng nước ấm.',
           'Four test boxes: pressing objects, a letter seen through glass, objects in water, spoons in warm water.') },
         keyPoints: [
@@ -339,11 +340,11 @@
         intro: q('Nhìn quanh nhà, con đoán vật liệu rồi thử lại bằng mắt.', 'Look around the house, guess the material, then check it yourself.'),
         figure: picture(cardPot),
         questions: [
-          question('a-cup', 'real-world', q('Em con hay làm rơi cốc. Nên chọn cốc bằng gì?', 'Your little brother often drops his cup. What should the cup be made of?'), [
+          Object.assign(question('a-cup', 'connect', q('Em con hay làm rơi cốc. Nên chọn cốc bằng gì?', 'Your little brother often drops his cup. What should the cup be made of?'), [
             choice(q('Nhựa, vì nhẹ và không vỡ', 'Plastic, because it is light and does not break'), q('Nhựa rơi xuống nền chỉ nảy rồi đứng yên.', 'A plastic cup bounces on the floor and stays whole.'), true),
             choice(q('Thuỷ tinh, vì trong suốt đẹp', 'Glass, because it looks clear and nice'), q('Kính đẹp nhưng rơi là vỡ, mảnh kính cắt tay.', 'Glass is pretty but shatters, and the pieces cut hands.')),
             choice(q('Kim loại, vì dẫn nhiệt tốt', 'Metal, because it conducts heat'), q('Kim loại không vỡ, nhưng cốc kim loại dẫn nhiệt nên nước nóng làm tay con nóng theo.', 'Metal does not break, but it carries heat, so hot drinks burn your hand.'))
-          ], q('Chọn vật liệu theo chuyện gì hay xảy ra trong nhà.', 'Choose the material that fits what happens at home.')),
+          ], q('Chọn vật liệu theo chuyện gì hay xảy ra trong nhà.', 'Choose the material that fits what happens at home.')), { figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Hay làm rơi</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Often dropped</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Chọn tính chất</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Match property</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Nhựa nhẹ bền</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Light plastic</text></g></svg>", alt: { vi: 'Sơ đồ chọn vật liệu làm cốc phù hợp với tình huống sử dụng.', en: 'Diagram choosing a cup material to match daily use.' } } }),
           question('a-window', 'real-world', q('Vì sao cửa sổ làm bằng kính chứ không bằng gỗ?', 'Why are windows made of glass and not wood?'), [
             choice(q('Vì kính cho ánh sáng vào nhà', 'Because glass lets daylight into the room'), q('Kính trong suốt nên ban ngày không cần bật đèn.', 'Clear glass lets light through, so the room stays bright.'), true),
             choice(q('Vì kính chắc hơn gỗ, khó vỡ', 'Because glass is stronger than wood and hard to break'), q('Kính giòn, rơi hay va mạnh là vỡ. Người ta dùng kính vì nó trong.', 'Glass is brittle. It is used because it is clear, not because it is tough.')),

@@ -220,7 +220,7 @@
 
   KL.registerLesson({
     id: 'p8-density',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Cái nồi nhôm nặng hơn cái đinh sắt, sao người ta vẫn nói “sắt nặng hơn nhôm”? Muốn so các chất nặng nhẹ cho công bằng thì làm thế nào?',
       'An aluminium pot is heavier than an iron nail, so why do people say "iron is heavier than aluminium"? How do we compare substances fairly?'),
@@ -517,6 +517,21 @@
             explain: q('V = 50 × 30 × 40 = 60 000 cm³ = 0,06 m³. m = D × V = 1000 kg/m³ × 0,06 m³ = 60 kg (hoặc 60 000 g).', 'V = 50 × 30 × 40 = 60 000 cm³ = 0.06 m³. m = D × V = 1000 kg/m³ × 0.06 m³ = 60 kg (or 60 000 g).') },
 
           { id: 'a-connect', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: pic(
+                rect(14, 14, 372, 160, '#dbeafe', BLUE, 12) +
+                T(200, 46, 'Tốc độ (Lớp 7)', 'Speed (Grade 7)', { size: 22, weight: 800, fill: NAVY }) +
+                T(200, 102, 'v = s / t', 'v = s / t', { size: 26, weight: 800, fill: BLUE }) +
+                T(200, 136, 'đưa về 1 giây', 'per 1 second', { size: 22, weight: 700, fill: INK }) +
+                arr(200, 180, 200, 210, MUTED, 4) +
+                rect(14, 216, 372, 160, '#dcfce7', GREEN, 12) +
+                T(200, 248, 'Khối lượng riêng (Lớp 8)', 'Density (Grade 8)', { size: 22, weight: 800, fill: GREEN }) +
+                T(200, 304, 'D = m / V', 'D = m / V', { size: 26, weight: 800, fill: GREEN }) +
+                T(200, 338, 'đưa về 1 đơn vị thể tích', 'per 1 unit of volume', { size: 22, weight: 700, fill: INK }) +
+                T(200, 414, 'Cùng một cách so sánh:', 'The same idea:', { size: 22, weight: 800, fill: PURPLE }) +
+                T(200, 462, 'chia để đưa về 1 đơn vị', 'divide to get per 1 unit', { size: 22, weight: 800, fill: PURPLE }), 500),
+              alt: q('Sơ đồ nối Tốc độ (v = s/t, đưa về 1 giây) với Khối lượng riêng (D = m/V, đưa về 1 đơn vị thể tích).', 'Diagram linking Speed (v = s/t, per 1 second) to Density (D = m/V, per 1 unit of volume).')
+            },
             prompt: q('Ở bài Tốc độ, muốn so ai nhanh hơn ta đưa về cùng 1 giây. Muốn so chất nào “nặng hơn”, ta đưa về cái gì?', 'In the Speed lesson, to compare who is faster we bring both to 1 second. To compare which substance is "heavier", what do we bring them to?'),
             options: [
               { text: q('Cùng một đơn vị thể tích, như 1 cm³', 'The same unit of volume, such as 1 cm³'), correct: true,

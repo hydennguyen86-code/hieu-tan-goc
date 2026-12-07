@@ -903,7 +903,7 @@ test('ids are unique across questions, review cards, explore tasks and terms', (
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
   same(checks.map((q) => q.id), ['c-pa', 'c-clot', 'c-one-loop']);
   same(practice.map((q) => q.id), ['p-systemic-order', 'p-oxygen-sort', 'p-artery-error', 'p-cell-jobs', 'p-leaky-valve', 'p-thick-wall', 'p-heart-passes']);
-  same(apply.map((q) => q.id), ['a-run-pulse', 'a-artery-wall', 'a-pus', 'a-heart-habits']);
+  same(apply.map((q) => q.id), ['a-run-pulse', 'a-artery-wall', 'a-pus', 'a-heart-habits', 'a-breath-link']);
   assert.equal(lesson.terms.length, 12);
   assert.equal(new Set(lesson.terms.map((t) => t.en)).size, 12);
   lesson.terms.forEach((t) => bi(t, 'term ' + t.en));
@@ -911,7 +911,7 @@ test('ids are unique across questions, review cards, explore tasks and terms', (
 
 test('every multiple-choice question has exactly one correct option and feedback on each option', () => {
   const mcq = all.filter((q) => q.type === 'mcq');
-  assert.equal(mcq.length, 3 + 3 + 3, '9 mcq questions');
+  assert.equal(mcq.length, 3 + 3 + 4, '10 mcq questions');
   mcq.forEach((q) => {
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' has exactly one correct option');
     assert.ok(q.options.length >= 3 && q.options.length <= 4, q.id);
@@ -998,7 +998,7 @@ test('a-artery-wall is a "connect" question about pressure; the lesson links to 
   assert.ok(KL.nodes['p8-pressure'], 'the linked lesson exists in the manifest');
   same(Object.keys(steps.summary.links[0]).sort(), ['lesson', 'note']);
   bi(steps.summary.links[0].note, 'link note');
-  assert.ok(apply.filter((x) => x.kind === 'connect').length === 1);
+  assert.ok(apply.filter((x) => x.kind === 'connect').length === 2);
 });
 
 test('a-heart-habits: three healthy habits are right, two are not', () => {
@@ -1019,7 +1019,7 @@ test('question kinds: all valid, the apply step has real-world and connect, prac
   ['compute', 'find-error', 'what-if', 'explain'].forEach((k) => assert.ok(ks(practice).has(k), 'practice has ' + k));
   ['real-world', 'connect'].forEach((k) => assert.ok(ks(apply).has(k), 'apply has ' + k));
   assert.equal(practice.length, 7);
-  assert.equal(apply.length, 4);
+  assert.equal(apply.length, 5);
 });
 
 test('myth callouts target the two real misconceptions; a model callout owns up to the simplifications', () => {
@@ -1162,13 +1162,13 @@ test('review cards: 10 cards with front and back; figures where promised; loops 
   assert.equal(figOf('circ-blood-parts'), picTube); assert.equal(figOf('circ-heart-sides'), picHalves); assert.equal(figOf('circ-two-loops'), picEight);
 });
 
-test('summary: a map figure, six key-point cards, one link to the pressure lesson', () => {
+test('summary: a map figure, six key-point cards and three related lessons', () => {
   const s = steps.summary;
   assert.equal(s.keyPoints.length, 6);
   s.keyPoints.forEach((k, i) => { assert.equal(typeof k.svg, 'string'); bi(k.alt, 'kp alt ' + i); bi(k.text, 'kp text ' + i); });
   bi(s.figure.alt, 'map alt'); bi(s.figure.caption, 'map caption');
   assert.equal(s.figure.svg, mapPic);
-  assert.equal(s.links.length, 1);
+  same(s.links.map((link) => link.lesson).sort(), ['b8-breathing', 'b8-digestion', 'p8-pressure']);
   /* key points reuse the same drawings as the lesson */
   same(s.keyPoints.map((k) => k.svg), [picTube, picHalves, picPul, picSys, picDirection, picPlaque]);
   /* the loop pictures keep their fade: the pulmonary picture dims the systemic loop and vice versa */

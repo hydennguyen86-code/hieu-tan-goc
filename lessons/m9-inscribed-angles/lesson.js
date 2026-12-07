@@ -3,7 +3,7 @@
   'use strict';
   root.KL.registerLesson({
     "id": "m9-inscribed-angles",
-    "version": 4,
+    "version": 5,
     "minutes": 25,
     "summary": {
       "vi": "Đứng ở đâu trên đường tròn để nhìn một đường kính dưới góc vuông?",
@@ -279,6 +279,8 @@
             "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"18\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"101\" r=\"75\" fill=\"#f0f9ff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M200.000 26.000 A75 75 0 0 1 200.000 176.000\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\"/><path d=\"M200.000 26.000 L200 101 L200.000 176.000\" fill=\"none\" stroke=\"#6d28d9\" stroke-width=\"2\"/><path d=\"M200.000 26.000 L129.523 126.652 L200.000 176.000\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"3\"/><circle cx=\"200.000\" cy=\"26.000\" r=\"4\" fill=\"#1e293b\"/><text x=\"200.0\" y=\"18.25\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">A</text><circle cx=\"200.000\" cy=\"176.000\" r=\"4\" fill=\"#1e293b\"/><text x=\"200.0\" y=\"193.75\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">B</text><circle cx=\"129.523\" cy=\"126.652\" r=\"4\" fill=\"#1e293b\"/><text x=\"114.0181251980894\" y=\"136.01226757682744\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\">C</text><text x=\"180\" y=\"112\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"18\" font-weight=\"700\" paint-order=\"stroke\" stroke=\"#f0f9ff\" stroke-width=\"3\">O</text><text x=\"294\" y=\"207\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"20\" font-weight=\"700\">180° ÷ 2 = 90°</text></svg>"
           }
         ]
+      ,
+        "links": [{"lesson":"m7-angles","note":{"vi":"Khái niệm số đo góc và góc vuông 90° từ lớp 7 giúp nhận ra ngay góc nội tiếp chắn nửa đường tròn.","en":"Angle measures and 90° right angles from grade 7 explain the inscribed angle in a semicircle."}},{"lesson":"m8-pythagoras","note":{"vi":"Vì góc nội tiếp chắn đường kính bằng 90°, tam giác tạo thành là tam giác vuông để áp dụng định lí Pythagore.","en":"An angle inscribed in a semicircle is 90°, forming a right triangle for Pythagoras’ theorem."}}]
       },
       "practice": {
         "questions": [
@@ -477,7 +479,8 @@
           {
             "id": "diameter",
             "type": "mcq",
-            "kind": "real-world",
+            "kind": "connect",
+            "figure": { "svg": "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối góc ở tâm 180 độ với góc nội tiếp chắn nửa đường tròn 90 độ\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Đường kính AB</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Diameter AB</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Góc ở tâm = 180°</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Central angle = 180°</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Chắn đúng nửa đường tròn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Spans half the circle</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Góc nội tiếp ∠ACB</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Inscribed angle ∠ACB</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">180° : 2 = 90°</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Góc nội tiếp bằng nửa góc ở tâm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Half the central angle</text></g></svg>", "alt": {"vi":"Đường kính AB tạo góc ở tâm 180°, nên góc nội tiếp ACB chắn nửa đường tròn luôn bằng 90°.","en":"Diameter AB gives a 180° central angle, so the inscribed angle ACB is always 90°."} },
             "prompt": {
               "vi": "AB là đường kính sân tròn. C đứng trên mép sân, khác A và B. Góc ACB là góc gì?",
               "en": "AB is a diameter of a circular court. C stands elsewhere on the edge. What kind of angle is ACB?"

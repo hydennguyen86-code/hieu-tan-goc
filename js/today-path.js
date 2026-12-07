@@ -303,7 +303,7 @@
     page.insertBefore(V.todayCard(p, course), page.children[1] || null);
     var list = h('section.card', { 'data-role': 'science-skills' }, [
       bi(B('Luyện theo kỹ năng', 'Practise by skill'), 'h2'),
-      h('a.btn', { href: T.pathHref('where', course) }, bi(B('Con đang ở đâu?', 'Where are you now?'))),
+      T.placementPlan(course).length ? h('a.btn', { href: T.pathHref('where', course) }, bi(B('Con đang ở đâu?', 'Where are you now?'))) : null,
       h('ul', null, T.SKILLS.filter(function (skill) { return skill.course === course; }).map(function (skill) {
         return h('li', null, h('a', { href: '#/today/skill/' + skill.id }, bi(cap(skill.name))));
       }))

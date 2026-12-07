@@ -188,7 +188,7 @@
 
   KL.registerLesson({
     id: 'm6-primes',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Vì sao 12 bạn xếp được nhiều kiểu hàng đều nhau, còn 13 bạn thì không? Đếm số ước sẽ trả lời.', 'Why can 12 children stand in equal rows in several ways, but 13 cannot? Counting divisors tells us.'),
 
@@ -359,6 +359,7 @@
             explain: q('2 là số nguyên tố chẵn duy nhất.', '2 is the only even prime.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối dấu hiệu chia hết cho 3 với nhận biết hợp số 111\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Chia hết cho 3</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Divisible by 3</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">1 + 1 + 1 = 3 ⋮ 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">111 chia hết cho 3</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">111 is divisible by 3</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Số nguyên tố / Hợp số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Prime vs composite</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">111 = 3 × 37</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Có ước khác 1 và 111 → Hợp số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Extra factor → Composite</text></g></svg>", alt: {"vi":"Tổng các chữ số của 111 bằng 3 chia hết cho 3 nên 111 là hợp số.","en":"The digits of 111 sum to 3 (divisible by 3), so 111 is composite."} },
             prompt: q('Nhớ dấu hiệu chia hết cho 3 ở bài trước. Số 111 là số nguyên tố hay hợp số?', 'Remember the test for divisibility by 3 from the last lesson. Is 111 prime or composite?'),
             options: [
               { text: q('Hợp số, vì 1 + 1 + 1 = 3 chia hết cho 3', 'Composite: 1 + 1 + 1 = 3 divides by 3'), correct: true, feedback: q('Tổng các chữ số chia hết cho 3 nên 111 chia hết cho 3: 111 = 3 · 37.', 'The digit sum divides by 3, so 111 does too: 111 = 3 · 37.') },

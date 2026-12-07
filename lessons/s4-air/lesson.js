@@ -229,7 +229,7 @@
 
   KL.registerLesson({
     id: 's4-air',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Cái cốc trông rỗng, úp xuống nước mà giấy trong cốc vẫn khô. Trong cốc có gì nhỉ?', 'An empty-looking cup goes into water, yet the paper inside stays dry. What is in the cup?'),
 
@@ -377,6 +377,8 @@
           { svg: picPie, alt: q('Hình tròn 5 phần: 4 phần nitrogen, 1 phần oxygen.', 'A circle in 5 parts: 4 nitrogen, 1 oxygen.'), text: q('Nhiều nhất là nitrogen, rồi đến oxygen.', 'Mostly nitrogen, then oxygen.') },
           { svg: picCandleOut, alt: q('Nến bị úp cốc tắt dần.', 'A candle under a glass goes out.'), text: q('Oxygen cần cho sự cháy và sự thở.', 'Oxygen is needed to burn and to breathe.') }
         ]
+      ,
+        links: [{"lesson":"s4-wind","note":{"vi":"Sự chênh lệch nhiệt độ làm không khí chuyển động tạo nên gió ở bài tiếp theo.","en":"Temperature differences move air and create wind in the next lesson."}},{"lesson":"c6-oxygen-air","note":{"vi":"Lên lớp 6 con sẽ đo chính xác tỉ lệ khoảng 21% khí oxygen trong không khí.","en":"In grade 6 you will measure the exact ~21% share of oxygen in air."}}]
       },
 
       practice: {
@@ -461,7 +463,8 @@
           alt: q('Cái bơm xe đạp đang bơm không khí vào lốp xe.', 'A bicycle pump pushing air into a tyre.'),
           caption: q('Ấn bơm, không khí bị nén vào lốp.', 'Push the pump and air is squeezed into the tyre.') },
         questions: [
-          { id: 'a-tyre', type: 'mcq', kind: 'real-world',
+          { id: 'a-tyre', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 498\" role=\"img\" aria-label=\"Sơ đồ nối tính chịu nén của không khí với bơm nhiều khí vào lốp xe\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Tính chất của không khí</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Property of air</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Có thể bị nén lại</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Can be squeezed</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Như khi ấn pít-tông ống tiêm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Just like pushing a sealed syringe</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"241\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lốp xe căng hơi</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Inflated bicycle tyre</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Nén nhiều khí vào thể tích</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"364\" font-size=\"24\">nhỏ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"389\" font-size=\"19\">Lots of air in a small space</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"421\" font-size=\"22\">Tạo độ đàn hồi êm khi chạy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"444\" font-size=\"18\">Packs air tightly for a cushioned</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"466\" font-size=\"18\">ride</text></g></svg>", alt: {"vi":"Không khí có thể bị nén lại nên ta bơm được nhiều không khí vào không gian nhỏ bên trong lốp xe.","en":"Air can be compressed, allowing a large amount of air to be pumped into a small tyre."} },
             prompt: q('Vì sao bơm được rất nhiều không khí vào một cái lốp xe đạp?', 'Why can you pump so much air into one bicycle tyre?'),
             options: [
               { text: q('Không khí bị nén lại trong lốp', 'The air is squeezed in the tyre'), correct: true, feedback: q('Rất đúng. Không khí nén lại được nên lốp chứa được nhiều và căng lên.', 'Yes. Air can be squeezed, so the tyre holds a lot and gets firm.') },

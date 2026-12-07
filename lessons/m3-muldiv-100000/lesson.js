@@ -52,22 +52,22 @@
   /* ---------- chain 4: mental maths with round thousands (plain number cards, counted: <g class="ncard">) ---------- */
   function ncard(x, y, label, value, fill, ink, w) {
     w = w || 70;
-    return '<g class="ncard" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/>' + num(x + w / 2, y + 23, label, 18, INK) + '</g>';
+    return '<g class="ncard" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/>' + num(x + w / 2, y + 24, label, 22, INK) + '</g>';
   }
   var picMentalMul = card((function () {
     var s = '';
     for (var g = 0; g < 4; g++) {
       var gx = 10 + g * 96;
       s += '<rect x="' + gx + '" y="8" width="88" height="96" rx="12" fill="#fff" stroke="#be123c" stroke-width="2" stroke-dasharray="6 5"/>';
-      s += ncard(gx + 9, 18, '10 000', 10000, '#fda4af', '#be123c') + ncard(gx + 9, 62, '10 000', 10000, '#fda4af', '#be123c');
+      s += ncard(gx + 5, 18, '10 000', 10000, '#fda4af', '#be123c', 78) + ncard(gx + 5, 62, '10 000', 10000, '#fda4af', '#be123c', 78);
     }
-    return s + num(200, 148, '20 000 × 4 = 80 000', 30, INK) + T(200, 186, '2 chục nghìn × 4 = 8 chục nghìn', '2 ten thousands × 4 = 8 ten thousands', { size: 20, weight: 800, fill: '#be123c' });
+    return s + num(200, 148, '20 000 × 4 = 80 000', 30, INK) + T(200, 186, '2 chục nghìn × 4 = 8 chục nghìn', '2 ten thousands × 4 = 8 ten thousands', { size: 22, weight: 800, fill: '#be123c' });
   })(), 214);
   var picMentalDiv = card((function () {
     var s = '<path d="M30,52 q0,-12 12,-12 H190 l10,-12 l10,12 H358 q12,0 12,12" fill="none" stroke="' + INK + '" stroke-width="3"/>' + num(200, 22, '36 000', 22, INK);
     for (var i = 0; i < 6; i++) s += '<rect class="bar" data-role="part" data-value="6000" x="' + (30 + i * 56.7).toFixed(1) + '" y="60" width="56.7" height="40" rx="4" fill="' + (i === 0 ? '#fde68a' : '#bfdbfe') + '" stroke="' + (i === 0 ? '#b45309' : '#1d4ed8') + '" stroke-width="3"/>' +
-      num((30 + i * 56.7 + 28.3).toFixed(1), 87, '6 000', 18, INK);
-    return s + num(200, 148, '36 000 : 6 = 6 000', 30, INK) + T(200, 186, '36 nghìn : 6 = 6 nghìn', '36 thousand ÷ 6 = 6 thousand', { size: 20, weight: 800, fill: '#6d28d9' });
+      num((30 + i * 56.7 + 28.3).toFixed(1), 87, '6 000', 20, INK);
+    return s + num(200, 148, '36 000 : 6 = 6 000', 30, INK) + T(200, 186, '36 nghìn : 6 = 6 nghìn', '36 thousand ÷ 6 = 6 thousand', { size: 22, weight: 800, fill: '#6d28d9' });
   })(), 214);
 
   /* ---------- chain 5: choosing × or : from a bar diagram ---------- */
@@ -97,7 +97,7 @@
 
   KL.registerLesson({
     id: 'm3-muldiv-100000',
-    version: 1,
+    version: 3,
     minutes: 25,
     summary: q('12 408 : 4 = ? Lan ra 312. Cùng đặt tính nhân, chia số có năm chữ số và không bỏ quên số 0.', '12 408 ÷ 4 = ? Lan gets 312. Let\'s multiply and divide five-digit numbers in columns and keep every 0.'),
 
@@ -377,6 +377,7 @@
           caption: q('Bảng xếp trứng (số minh hoạ).', 'An egg packing board (made-up numbers).') },
         questions: [
           { id: 'a-connect', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 512\" role=\"img\" aria-label=\"Sơ đồ nối cách nhân số có 4 chữ số với nhân số có 5 chữ số cho số có 1 chữ số\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"222\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Nhân 4 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: 4-digit × 1-digit</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"24\">1 427 × 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"141\" font-size=\"22\">Tính từ phải sang trái</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"164\" font-size=\"18\">Work from right to left</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"195\" font-size=\"22\">Bắt đầu từ hàng đơn vị</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"218\" font-size=\"18\">Start at the ones place</text></g><path d=\"M200,242 L200,270 M193,261 L200,270 L207,261\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"276\" width=\"372\" height=\"222\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"310\" font-size=\"22\">Nhân 5 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"333\" font-size=\"18\">5-digit × 1-digit</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"369\" font-size=\"24\">21 427 × 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"403\" font-size=\"22\">Giữ đúng thứ tự ấy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"426\" font-size=\"18\">Keep the same order</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"457\" font-size=\"22\">Thêm 1 lượt ở hàng chục nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"480\" font-size=\"18\">One extra step at ten-thousands</text></g></svg>", alt: {"vi":"Nhân số có năm chữ số dùng cùng thứ tự từ phải sang trái như bài bốn chữ số, chỉ thêm hàng chục nghìn.","en":"Multiplying a 5-digit number follows the same right-to-left order, adding one step for ten-thousands."} },
             prompt: q('Ở bài trước con tính 1 427 × 3 bắt đầu từ hàng đơn vị. Với 21 427 × 3, con bắt đầu từ hàng nào?', 'Last time you worked out 1 427 × 3 starting from the ones. Where do you start 21 427 × 3?'),
             options: [
               opt(['Hàng đơn vị', 'The ones'], 'Đúng! Nhân luôn bắt đầu từ hàng đơn vị, để số nhớ đi sang trái.', 'Yes! Multiplying always starts at the ones, so the carry moves left.', true),

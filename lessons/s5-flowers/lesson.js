@@ -77,7 +77,7 @@
   }
 
   KL.registerLesson({
-    id: 's5-flowers', version: 3, minutes: 20,
+    id: 's5-flowers', version: 4, minutes: 20,
     summary: q('Con theo dấu hạt phấn từ hoa này đến hoa khác, rồi xem hoa tạo quả và hạt thế nào.', 'Follow pollen from flower to flower, then find out how fruits and seeds grow.'),
     terms: [
       q('nhị hoa', 'stamen'), q('nhuỵ hoa', 'pistil'), q('bao phấn', 'anther'), q('đầu nhuỵ', 'stigma'),
@@ -127,6 +127,8 @@
           cardText(fertilised, q('Thụ tinh xảy ra trong noãn.', 'Fertilisation happens inside the ovule.')),
           cardText(ripe, q('Bầu thành quả, noãn thành hạt.', 'The ovary becomes fruit. Ovules become seeds.'))
         ]
+      ,
+        links: [{"lesson":"s3-plant-parts","note":{"vi":"Ở lớp 3 con đã biết hoa là bộ phận tạo quả và hạt; bài này giải thích quá trình thụ phấn và thụ tinh.","en":"Grade 3 showed that flowers make fruit and seeds; here you see pollination and fertilisation."}},{"lesson":"b7-reproduction","note":{"vi":"Lên Sinh học 7 con sẽ so sánh sinh sản hữu tính ở thực vật có hoa với sinh sản vô tính.","en":"In Grade 7 biology you will compare sexual reproduction in flowering plants with asexual propagation."}}]
       },
       practice: { questions: [
         question('p-stage', 'find-error', q('Mai nói hạt phấn tới đầu nhuỵ là thụ tinh. Con sửa lại thế nào?', 'Mai calls pollen landing on the stigma fertilisation. What is the right word?'), [
@@ -153,11 +155,11 @@
       apply: {
         intro: q('Con theo dấu hạt phấn và quả trong vườn.', 'Follow pollen and fruit in a garden.'),
         questions: [
-          question('a-pumpkin', 'real-world', q('Ong ghé hoa bí đực rồi sang hoa bí cái. Ong có thể mang theo gì?', 'A bee visits a male pumpkin flower, then a female one. What can the bee carry between them?'), [
+          Object.assign(question('a-pumpkin', 'real-world', q('Ong ghé hoa bí đực rồi sang hoa bí cái. Ong có thể mang theo gì?', 'A bee visits a male pumpkin flower, then a female one. What can the bee carry between them?'), [
             choice(q('Noãn của hoa', 'The flower’s ovules'), q('Noãn ở trong bầu nhuỵ hoa cái.', 'Ovules are inside the ovary of the female flower.')),
             choice(q('Hạt phấn', 'Pollen'), q('Hạt phấn có thể bám vào ong rồi rơi lên đầu nhuỵ.', 'Pollen can stick to the bee and later land on the stigma.'), true),
             choice(q('Hạt đã nảy mầm', 'A seed that has sprouted'), q('Hạt phát triển sau thụ tinh, trong quả.', 'Seeds develop in the fruit after fertilisation.'))
-          ], q('Ong có thể đưa phấn từ hoa đực tới hoa cái cùng loài.', 'A bee can transfer pollen from a male flower to a female flower of the same kind.')),
+          ], q('Ong có thể đưa phấn từ hoa đực tới hoa cái cùng loài.', 'A bee can transfer pollen from a male flower to a female flower of the same kind.')), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối các bộ phận hoa lớp 3 với sự thụ phấn nhờ côn trùng lớp 5\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Hoa bí đực (nhị)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Male pumpkin flower (stamen)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Hạt phấn bám vào thân ong</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Pollen sticks to the bee</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Ong tìm mật ghé qua hoa đực</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Bee picks up pollen grains</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Hoa bí cái (nhuỵ)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Female flower (pistil)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Thụ phấn → kết quả bí</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">Pollination → pumpkins form</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Hạt phấn chuyển sang đầu nhuỵ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Pollen lands on stigma → fruit</text></g></svg>", alt: {"vi":"Ong bay từ hoa bí đực sang hoa bí cái giúp chuyển hạt phấn từ nhị sang nhuỵ để thụ phấn tạo quả.","en":"A bee flying from a male to a female pumpkin flower carries pollen to the pistil for pollination."} } }),
           question('a-fruit', 'real-world', q('Quả bí non lớn lên từ bộ phận nào của hoa cái?', 'Which part of the female flower grows into a small pumpkin?'), [
             choice(q('Cánh hoa đã héo', 'The wilted petals'), q('Cánh hoa héo dần khi quả lớn.', 'Petals wilt as the fruit grows.')),
             choice(q('Đầu nhuỵ nhận phấn', 'The stigma that receives pollen'), q('Đầu nhuỵ nhận hạt phấn. Quả lớn lên ở gốc nhuỵ.', 'The stigma receives pollen. The fruit grows at the base of the pistil.')),

@@ -38,12 +38,12 @@
   /* Figure 1 (hook): you in the dark, a friend in the light */
   var figHook = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="640" height="300" fill="#f1f5f9"/>' +
-    sun(86, 150, 40) + T(86, 232, 'Mặt Trời', 'Sun', { size: 17, weight: 800, fill: '#92400e' }) +
+    sun(86, 150, 40) + T(86, 232, 'Mặt Trời', 'Sun', { size: 22, weight: 800, fill: '#92400e' }) +
     arrow(150, 120, 260, 120, AMBER, 'fhk-a', 4) + arrow(150, 150, 260, 150, AMBER, 'fhk-b', 4) + arrow(150, 180, 260, 180, AMBER, 'fhk-c', 4) +
     earth(400, 150, 95) + kidAt(400, 150, 95, 180, FR) + kidAt(400, 150, 95, 0, ME) +
-    T(258, 56, 'Bạn: ban ngày', 'Friend: day', { size: 17, weight: 800, fill: FR }) +
-    T(560, 56, 'Con: ban đêm', 'You: night', { size: 17, weight: 800, fill: ME }) +
-    T(400, 278, 'Nhìn từ phía trên cực Bắc (hình không đúng tỉ lệ)', 'Seen from above the North Pole (not to scale)', { size: 14, fill: MUTED }) +
+    T(222, 56, 'Bạn: ban ngày', 'Friend: day', { size: 22, weight: 800, fill: FR }) +
+    T(548, 56, 'Con: ban đêm', 'You: night', { size: 22, weight: 800, fill: ME }) +
+    T(400, 268, 'Nhìn từ phía trên cực Bắc (hình không đúng tỉ lệ)', 'Seen from above the North Pole (not to scale)', { size: 18, fill: MUTED }) +
     '</svg>';
 
   /* Figure 2 (why): torch and ball */
@@ -54,23 +54,23 @@
     '<circle cx="420" cy="150" r="90" fill="#fde68a" stroke="#1e293b" stroke-width="4"/>' +
     '<path d="M420,60 A90,90 0 0 1 420,240 Z" fill="rgba(15,23,42,0.62)"/>' +
     '<circle cx="420" cy="150" r="90" fill="none" stroke="#1e293b" stroke-width="4"/>' +
-    T(378, 154, 'NGÀY', 'DAY', { size: 18, weight: 800, fill: '#78350f' }) + T(466, 154, 'ĐÊM', 'NIGHT', { size: 18, weight: 800, fill: '#f8fafc' }) +
-    T(88, 232, 'Đèn pin = Mặt Trời', 'Torch = Sun', { size: 16, weight: 800, fill: INK }) +
-    T(420, 270, 'Quả bóng = Trái Đất', 'Ball = Earth', { size: 16, weight: 800, fill: INK }) +
+    T(376, 154, 'NGÀY', 'DAY', { size: 22, weight: 800, fill: '#78350f' }) + T(466, 154, 'ĐÊM', 'NIGHT', { size: 22, weight: 800, fill: '#f8fafc' }) +
+    T(112, 232, 'Đèn pin = Mặt Trời', 'Torch = Sun', { size: 20, weight: 800, fill: INK }) +
+    T(420, 268, 'Quả bóng = Trái Đất', 'Ball = Earth', { size: 20, weight: 800, fill: INK }) +
     '</svg>';
 
   /* Figure 3 (why): why the Sun seems to rise in the east */
   var figSpin = '<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="640" height="340" fill="#f1f5f9"/>' +
     sun(70, 175, 36) + arrow(130, 135, 240, 135, AMBER, 'fs-a', 4) + arrow(130, 175, 240, 175, AMBER, 'fs-b', 4) + arrow(130, 215, 240, 215, AMBER, 'fs-c', 4) +
-    earth(380, 175, 95) +
-    '<path d="' + KL.svg.arcPath(380, 175, 128, -48, 48) + '" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" marker-end="url(#fsr)"/>' +
+    earth(360, 175, 95) +
+    '<path d="' + KL.svg.arcPath(360, 175, 128, -48, 48) + '" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" marker-end="url(#fsr)"/>' +
     '<defs><marker id="fsr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + GREEN + '"/></marker></defs>' +
-    kidAt(380, 175, 95, 90, ME) + kidAt(380, 175, 95, 270, '#7c3aed') +
-    T(578, 160, 'Trái Đất quay', 'Earth turns', { size: 16, weight: 800, fill: GREEN }) +
-    T(578, 202, 'tây sang đông', 'west to east', { size: 16, weight: 800, fill: GREEN }) +
-    T(420, 56, 'Bình minh', 'Sunrise', { size: 17, weight: 800, fill: ME, anchor: 'start' }) +
-    T(420, 306, 'Hoàng hôn', 'Sunset', { size: 17, weight: 800, fill: '#6d28d9', anchor: 'start' }) +
+    kidAt(360, 175, 95, 90, ME) + kidAt(360, 175, 95, 270, '#7c3aed') +
+    T(566, 160, 'Trái Đất quay', 'Earth turns', { size: 19, weight: 800, fill: GREEN }) +
+    T(566, 202, 'tây sang đông', 'west to east', { size: 19, weight: 800, fill: GREEN }) +
+    T(400, 56, 'Bình minh', 'Sunrise', { size: 20, weight: 800, fill: ME, anchor: 'start' }) +
+    T(400, 306, 'Hoàng hôn', 'Sunset', { size: 20, weight: 800, fill: '#6d28d9', anchor: 'start' }) +
     '</svg>';
 
   /* ---------- Picture-first kit (SPEC §21): 400×220 cards. Top views: seen from above the North Pole, Sun on the LEFT,
@@ -112,15 +112,15 @@
   function horizon(sky, inner) {
     return '<path d="M16,0 H384 Q400,0 400,16 V140 H0 V16 Q0,0 16,0 Z" fill="' + sky + '"/>' + inner +
       '<path d="M0,140 H400 V204 Q400,220 384,220 H16 Q0,220 0,204 Z" fill="#bbf7d0"/><line x1="0" y1="140" x2="400" y2="140" stroke="' + GREEN + '" stroke-width="4"/>' + kid(200, 140) +
-      T(66, 178, 'TÂY', 'WEST', { size: 20, weight: 800, fill: '#6d28d9' }) + T(334, 178, 'ĐÔNG', 'EAST', { size: 20, weight: 800, fill: ME });
+      T(66, 178, 'TÂY', 'WEST', { size: 22, weight: 800, fill: '#6d28d9' }) + T(334, 178, 'ĐÔNG', 'EAST', { size: 22, weight: 800, fill: ME });
   }
   var LB = function (c, s) { return { size: s || 20, weight: 800, fill: c || INK }; };
 
   /* why · chain 1: day and night */
-  var picHalf = pic(sun(62, 80, 26) + rays(116, 186, [70, 110, 150]) + earth(276, 110, 74) + T(62, 172, 'một nửa sáng', 'half is lit', LB('#92400e', 19)));
+  var picHalf = pic(sun(62, 80, 26) + rays(116, 186, [70, 110, 150]) + earth(276, 110, 74) + T(86, 182, 'một nửa sáng', 'half is lit', LB('#92400e', 22)));
   var picDayNight = pic(sun(46, 76, 20) + rays(84, 148, [76, 112]) + earth(240, 110, 82, true) +
     T(108, 172, 'NGÀY', 'DAY', LB('#92400e', 24)) + T(362, 116, 'ĐÊM', 'NIGHT', LB('#1e3a8a', 24)));
-  var spinIn = sun(34, 110, 12) + globe(200, 110, 70) + T(290, 30, 'trục', 'axis', LB('#334155', 18)) + T(342, 104, '24 giờ', '24 hours', LB(GREEN, 24));
+  var spinIn = sun(34, 110, 12) + globe(200, 110, 70) + T(290, 30, 'trục', 'axis', LB('#334155', 24)) + T(342, 104, '24 giờ', '24 hours', LB(GREEN, 24));
   var picSpin = pic(spinIn);
   var picPlace = pic(sun(36, 36, 14) + earth(200, 110, 62) + spinArc(200, 110, 96, 196, 344, GREEN) + spinArc(200, 110, 96, 16, 164, GREEN) +
     kidAt(200, 110, 62, 180, ME) + kidAt(200, 110, 62, 0, ME) +
@@ -129,7 +129,7 @@
     T(110, 52, 'trưa', 'noon', LB(ME, 22)) + T(326, 52, 'nửa đêm', 'midnight', LB(FR, 22)));
   var yearIn = ('<ellipse cx="200" cy="118" rx="150" ry="64" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 7"/>' +
     head(200 + 150 * Math.cos(-1.9), 118 - 64 * Math.sin(-1.9), Math.atan2(-64 * Math.cos(-1.9), -150 * Math.sin(-1.9)), MUTED) +
-    sun(200, 118, 22) + orbitEarth(200, 118, 150, 64, -28, 18) + T(72, 30, '365 ngày', '365 days', LB(GREEN, 22)));
+    sun(200, 118, 22) + orbitEarth(200, 118, 150, 64, -28, 18) + T(76, 30, '365 ngày', '365 days', LB(GREEN, 24)));
   var picYear = pic(yearIn);
   /* review card: spin (one day) beside orbit (one year) */
   var figDayYear = '<svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' + spinIn +
@@ -138,7 +138,7 @@
   /* why · chain 2: east and west */
   var picEast = pic(sun(28, 30, 10) + globe(200, 112, 66, true) + T(52, 118, 'TÂY', 'WEST', LB('#6d28d9', 22)) + T(350, 118, 'ĐÔNG', 'EAST', LB(ME, 22)));
   var picEnter = pic(sun(40, 120, 18) + earth(220, 124, 64) + spinArc(220, 124, 86, -50, 50, GREEN) + kidAt(220, 124, 64, 90, ME) +
-    arr(196, 30, 150, 30, ME) + T(84, 36, 'vào vùng sáng', 'into the light', { size: 18, weight: 800, fill: ME }));
+    arr(200, 30, 176, 30, ME) + T(6, 36, 'vào vùng sáng', 'into the light', { anchor: 'start', size: 22, weight: 800, fill: ME }));
   var picSunrise = pic(horizon('#fef3c7', sun(334, 140, 24) + arr(334, 88, 334, 52, AMBER)) + T(200, 40, 'bình minh', 'sunrise', LB('#92400e', 22)));
   var picSunset = pic(horizon('#ede9fe', sun(66, 140, 24) + arr(66, 52, 66, 88, '#6d28d9')) + T(200, 40, 'hoàng hôn', 'sunset', LB('#6d28d9', 22)));
   var picNotSun = pic('<line x1="200" y1="20" x2="200" y2="200" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>' +
@@ -153,10 +153,10 @@
     var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
     s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,430 L135,230"/><path d="M380,430 L380,230"/><path d="M380,430 L625,230"/><path d="M380,430 L250,440"/><path d="M380,430 L510,440"/></g>';
     function cell(x, y, inner, label, fill, stroke, ink) {
-      return box(x, y, 230, 210, fill, stroke) + inner + T(x + 115, y + 172, label[0], label[1], { size: 19, weight: 800, fill: ink });
+      return box(x, y, 230, 210, fill, stroke) + inner + T(x + 115, y + 172, label[0], label[1], { size: 21, weight: 800, fill: ink });
     }
-    s += cell(20, 20, sun(62, 96, 18) + earth(160, 96, 48), ['Mặt Trời chiếu một nửa', 'The Sun lights half'], '#fef9c3', '#a16207', '#713f12');
-    s += cell(265, 20, globe(380, 96, 44), ['Tự quay: khoảng 24 giờ', 'Spins: about 24 hours'], '#fff', MUTED, INK);
+    s += cell(20, 20, sun(62, 96, 18) + earth(160, 96, 48), ['Chiếu sáng một nửa', 'The Sun lights half'], '#fef9c3', '#a16207', '#713f12');
+    s += cell(265, 20, globe(380, 96, 44), ['Tự quay: 24 giờ', 'One spin: 24 hours'], '#fff', MUTED, INK);
     s += cell(510, 20, earth(625, 96, 40) + spinArc(625, 96, 62, 196, 344, GREEN) + spinArc(625, 96, 62, 16, 164, GREEN) + kidAt(625, 96, 40, 180, ME),
       ['Ngày rồi đêm', 'Day, then night'], '#dcfce7', GREEN, '#14532d');
     s += cell(20, 330, '<rect x="30" y="340" width="210" height="96" fill="#e0f2fe"/>' +
@@ -165,29 +165,29 @@
       ['Mọc đông, lặn tây', 'Rises east, sets west'], '#fee2e2', ME, '#7f1d1d');
     s += cell(510, 330, earth(625, 410, 46) + kidAt(625, 410, 46, 180, ME) + kidAt(625, 410, 46, 0, FR),
       ['Hai phía: ngày, đêm', 'Two sides: day, night'], '#e0e7ff', '#4338ca', '#312e81');
-    s += box(280, 360, 200, 150, '#dbeafe', '#1d4ed8') + T(380, 392, 'NGÀY VÀ ĐÊM', 'DAY AND NIGHT', { size: 20, weight: 800, fill: '#1e3a8a' }) +
+    s += box(280, 360, 200, 150, '#dbeafe', '#1d4ed8') + T(380, 392, 'NGÀY VÀ ĐÊM', 'DAY AND NIGHT', { size: 22, weight: 800, fill: '#1e3a8a' }) +
       earth(380, 464, 34) + spinArc(380, 464, 44, -50, 50, GREEN);
     return s + '</svg>';
   })();
 
   /* Figure 5 (apply): torch and ball with a sticker */
-  var figSticker = '<svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="640" height="280" fill="#f1f5f9"/>' +
+  var figSticker = '<svg viewBox="0 0 640 292" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="640" height="292" fill="#f1f5f9"/>' +
     '<rect x="40" y="108" width="96" height="44" rx="10" fill="#475569" stroke="#1e293b" stroke-width="3"/><path d="M136,98 L176,80 L176,180 L136,162 Z" fill="#fde047" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/>' +
     arrow(190, 110, 290, 110, AMBER, 'fst-a', 5) + arrow(190, 130, 290, 130, AMBER, 'fst-b', 5) + arrow(190, 150, 290, 150, AMBER, 'fst-c', 5) +
     '<circle cx="420" cy="130" r="86" fill="#93c5fd" stroke="#1e293b" stroke-width="4"/>' +
     '<path d="M420,44 A86,86 0 0 1 420,216 Z" fill="rgba(15,23,42,0.62)"/>' +
     '<circle cx="420" cy="130" r="86" fill="none" stroke="#1e293b" stroke-width="4"/>' +
     '<circle cx="482" cy="86" r="11" fill="' + ME + '" stroke="#fff" stroke-width="3"/>' +
-    T(552, 52, 'Nhãn dán', 'Sticker', { size: 16, weight: 800, fill: ME }) +
+    T(556, 52, 'Nhãn dán', 'Sticker', { size: 20, weight: 800, fill: ME }) +
     '<path d="' + KL.svg.arcPath(420, 130, 110, -62, 12) + '" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" marker-end="url(#fst-r)"/>' +
     '<defs><marker id="fst-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + GREEN + '"/></marker></defs>' +
-    T(420, 258, 'Đèn pin đứng yên. Chỉ quay quả bóng.', 'The torch stays still. Only turn the ball.', { size: 16, weight: 800, fill: INK }) +
+    T(400, 264, 'Đèn pin đứng yên. Chỉ quay quả bóng.', 'The torch stays still. Only turn the ball.', { size: 19, weight: 800, fill: INK }) +
     '</svg>';
 
   KL.registerLesson({
     id: 's3-day-night',
-    version: 5,
+    version: 7,
     minutes: 18,
     summary: { vi: 'Vì sao nơi này là ngày thì nơi kia là đêm? Vì Trái Đất tròn và đang tự quay.', en: 'Why is it day in one place and night in another? Because the Earth is round and spinning.' },
 
@@ -300,6 +300,7 @@
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
+        links: [{ lesson: 's3-climate-zones', note: { vi: 'Xem thêm 5 đới khí hậu theo góc chiếu Mặt Trời.', en: 'See the 5 climate zones caused by sunlight angle.' } }],
         figure: { svg: figMap,
           alt: { vi: 'Sơ đồ ngày và đêm, 5 hình. Mặt Trời chiếu sáng một nửa Trái Đất. Trái Đất tự quay quanh trục, một vòng khoảng 24 giờ. Mỗi nơi có ngày rồi đêm. Mặt Trời mọc phía đông, lặn phía tây. Hai phía đối diện: một nơi ngày, một nơi đêm.', en: 'Map of day and night, 5 pictures. The Sun lights half of the Earth. The Earth spins on its axis, once in about 24 hours. Each place has day, then night. The Sun rises in the east and sets in the west. Opposite sides: day in one, night in the other.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
@@ -388,7 +389,8 @@
         figure: { svg: figSticker,
           alt: { vi: 'Đèn pin chiếu quả bóng. Một nhãn dán đỏ nằm ở nửa tối. Mũi tên xanh chỉ chiều quay quả bóng để nhãn dán đi sang nửa sáng.', en: 'A torch shines on a ball. A red sticker is on the dark half. A green arrow shows the way to turn the ball so the sticker moves into the light.' } },
         questions: [
-          { id: 'a-ball', type: 'mcq', kind: 'what-if',
+          { id: 'a-ball', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Đèn đứng yên</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Torch stays still</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Quay quả bóng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Spin the ball</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Nửa tối → sáng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Dark to light</text></g></svg>", alt: { vi: 'Sơ đồ mô phỏng Trái Đất tự quay tạo ngày và đêm.', en: 'Diagram modelling Earth spinning to create day and night.' } },
             prompt: { vi: 'Đèn pin đứng yên. Nhãn dán ở nửa tối của quả bóng. Con làm gì để nhãn dán sang nửa sáng?', en: 'The torch stays still. The sticker is on the dark half of the ball. What do you do to bring it into the light?' },
             options: [
               { text: { vi: 'Xoay quả bóng tại chỗ.', en: 'Turn the ball on the spot.' }, correct: true, feedback: { vi: 'Đúng. Giống Trái Đất tự quay. Mặt Trời đứng yên, còn chỗ con đứng đi vào vùng sáng.', en: 'Yes. Like the Earth spinning: the Sun stays still and your spot moves into the light.' } },

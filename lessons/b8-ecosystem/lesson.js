@@ -185,11 +185,11 @@
 
   var picLevels = pic(
     rect(8, 8, 384, 224, TEAL, '#f0fdfa') + sun(360, 40, 12) +
-    lab(22, 34, 'hệ sinh thái', 'ecosystem', TEAL, 17, 'start') +
-    rect(20, 66, 340, 156, '#0ea5e9', '#f0f9ff') + lab(34, 90, 'quần xã', 'community', '#0369a1', 17, 'start') +
-    rect(32, 112, 140, 100, GREEN, '#f0fdf4') + lab(102, 134, 'quần thể', 'population', GREEN, 17) +
-    icon('ech', 62, 186, 0.42) + icon('ech', 102, 186, 0.42) + icon('ech', 142, 186, 0.42) +
-    icon('lua', 222, 160, 0.6) + icon('chuot', 300, 166, 0.55), 240);
+    lab(22, 34, 'hệ sinh thái (+ sinh cảnh)', 'ecosystem (+ habitat)', TEAL, 18, 'start') +
+    rect(20, 66, 340, 156, '#0ea5e9', '#f0f9ff') + lab(34, 90, 'quần xã (nhiều loài)', 'community (many species)', '#0369a1', 18, 'start') +
+    rect(32, 114, 148, 98, GREEN, '#f0fdf4') + lab(106, 136, 'quần thể', 'population', GREEN, 18) +
+    icon('ech', 62, 186, 0.42) + icon('ech', 106, 186, 0.42) + icon('ech', 150, 186, 0.42) +
+    icon('lua', 228, 160, 0.6) + icon('chuot', 304, 166, 0.55), 240);
 
   var picGroups = pic(
     icon('lua', 70, 78, 0.85) + icon('ech', 200, 82, 0.85) + icon('nam', 330, 80, 0.85) +
@@ -200,7 +200,7 @@
 
   KL.registerLesson({
     id: 'b8-ecosystem',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: { vi: 'Rắn không ăn lúa. Vậy vì sao bắt hết rắn ngoài đồng thì vài vụ sau lúa lại bị phá nhiều hơn?', en: 'Snakes do not eat rice. So why does catching all the snakes in the fields mean more rice gets ruined a few seasons later?' },
 
@@ -338,7 +338,9 @@
             text: { vi: 'Mất một loài, cả lưới thay đổi; cần giữ cân bằng tự nhiên.', en: 'Lose one species and the whole web changes: keep the balance of nature.' } }
         ],
         links: [
-          { lesson: 'b7-photosynthesis', note: { vi: 'Lớp 7 con đã học quang hợp. Nhờ quang hợp, cây xanh tạo ra chất hữu cơ, nên mọi chuỗi thức ăn trên cạn đều bắt đầu từ cây xanh.', en: 'In grade 7 you learned photosynthesis. It lets green plants make organic matter, so every food chain on land starts with a green plant.' } }
+          { lesson: 'b7-photosynthesis', note: { vi: 'Lớp 7 con đã học quang hợp. Nhờ quang hợp, cây xanh tạo ra chất hữu cơ, nên mọi chuỗi thức ăn trên cạn đều bắt đầu từ cây xanh.', en: 'In grade 7 you learned photosynthesis. It lets green plants make organic matter, so every food chain on land starts with a green plant.' } },
+          { lesson: 'b8-populations-communities', note: { vi: 'Muốn phân tích sâu hơn về quần thể, mật độ và độ đa dạng loài của quần xã, con xem lại bài Quần thể và quần xã sinh vật.', en: 'For deeper traits of populations and species diversity in communities, review Populations and communities.' } },
+          { lesson: 'b8-environment', note: { vi: 'Khi con người làm đổi sinh cảnh hoặc săn bắt quá mức, cân bằng tự nhiên bị phá vỡ. Xem tiếp bài Cân bằng tự nhiên và bảo vệ môi trường.', en: 'When people alter habitats or overhunt, natural balance breaks. Continue with Natural balance and protecting the environment.' } }
         ]
       },
 
@@ -370,6 +372,7 @@
             explain: { vi: 'Chuỗi thức ăn luôn bắt đầu từ sinh vật sản xuất, và mũi tên chỉ theo chiều thức ăn, năng lượng đi.', en: 'A food chain always starts with a producer, and the arrows follow the flow of food and energy.' } },
 
           { id: 'p-ecosystem', type: 'mcq', kind: 'explain',
+            figure: { svg: picLevels, alt: { vi: 'Ba khung lồng nhau: quần thể ếch nằm trong quần xã nhiều loài, quần xã nằm trong hệ sinh thái có thêm sinh cảnh.', en: 'Three nested frames: a frog population inside a multi-species community, inside an ecosystem with habitat.' } },
             prompt: { vi: 'Ao nhà bác Ba có cá rô, tép, tảo, bèo, cùng bùn, nước và ánh sáng. Tập hợp nào là một hệ sinh thái?', en: 'Uncle Ba\'s pond has perch, shrimps, algae, duckweed, plus mud, water and light. Which set is an ecosystem?' },
             options: [
               { text: { vi: 'Tất cả sinh vật cùng bùn, nước, ánh sáng', en: 'All the living things with the mud, water and light' }, correct: true, feedback: { vi: 'Hệ sinh thái gồm quần xã sinh vật cùng sinh cảnh, ở đây là bùn, nước và ánh sáng.', en: 'An ecosystem is the community plus its habitat, here the mud, water and light.' } },
@@ -461,7 +464,17 @@
               { text: { vi: 'Ruộng, vì có ít loài nên ít bị ảnh hưởng', en: 'The field: fewer species, so fewer are affected' }, feedback: { vi: 'Ít loài nghĩa là mỗi loài chỉ có ít mồi. Mất một mồi là con ăn nó dễ đói ngay.', en: 'Few species means each one has little choice of food. Lose one prey and its predators go hungry fast.' } },
               { text: { vi: 'Như nhau, vì mất một loài thì nơi nào cũng vậy', en: 'The same: losing a species is the same anywhere' }, feedback: { vi: 'Không như nhau. Lưới càng nhiều mắt xích chung thì thay đổi càng nhẹ bớt đi.', en: 'Not the same. The more shared links a web has, the more the shock is spread out.' } }
             ],
-            explain: { vi: 'Đa dạng sinh học giúp hệ sinh thái ổn định. Vì thế ta cần bảo vệ nhiều loài, không chỉ những loài có ích trước mắt.', en: 'Biodiversity keeps ecosystems stable. That is why we protect many species, not only the obviously useful ones.' } }
+            explain: { vi: 'Đa dạng sinh học giúp hệ sinh thái ổn định. Vì thế ta cần bảo vệ nhiều loài, không chỉ những loài có ích trước mắt.', en: 'Biodiversity keeps ecosystems stable. That is why we protect many species, not only the obviously useful ones.' } },
+
+          { id: 'a-levels-link', type: 'mcq', kind: 'connect',
+            figure: { svg: picLevels, alt: { vi: 'Ba khung lồng nhau: quần thể ếch trong quần xã ruộng lúa, và cả hai nằm trong hệ sinh thái cùng mặt trời, đất, nước.', en: 'Three nested frames: a frog population inside a rice-field community, and both inside an ecosystem with sun, soil and water.' } },
+            prompt: { vi: 'Nhìn sơ đồ ba cấp tổ chức. Nếu nước ruộng bị ô nhiễm nặng, vì sao cả hệ sinh thái đều bị ảnh hưởng?', en: 'Look at the three-level diagram. If the field water is heavily polluted, why is the whole ecosystem affected?' },
+            options: [
+              { text: { vi: 'Sinh cảnh đổi làm nhiều quần thể trong quần xã giảm theo', en: 'A changed habitat hits many populations in the community' }, correct: true, feedback: { vi: 'Nước là phần của sinh cảnh. Nước ô nhiễm làm ếch, lúa và nhiều loài trong quần xã cùng suy giảm, kéo lệch cả hệ sinh thái.', en: 'Water is part of the habitat. Polluted water harms frogs, rice and other species in the community, upsetting the ecosystem.' } },
+              { text: { vi: 'Chỉ quần thể ếch bị ảnh hưởng, các loài khác vẫn giữ nguyên', en: 'Only the frog population is affected; others stay unchanged' }, feedback: { vi: 'Lúa, sâu và chuột đều sống chung trong một sinh cảnh và gắn với nhau qua lưới thức ăn nên không thể tách rời.', en: 'Rice, caterpillars and rats share the same habitat and food web, so they cannot stay unaffected.' } },
+              { text: { vi: 'Nước chỉ là yếu tố vô sinh nên không tác động tới quần xã', en: 'Water is abiotic, so it cannot affect the living community' }, feedback: { vi: 'Nhân tố vô sinh như nước, đất, ánh sáng tác động trực tiếp tới sự sống của mọi quần thể trong quần xã.', en: 'Abiotic factors like water, soil and light directly affect every population in the community.' } }
+            ],
+            explain: { vi: 'Quần thể nằm trong quần xã, quần xã gắn chặt với sinh cảnh. Giữ sạch sinh cảnh chính là bảo vệ cả hệ sinh thái.', en: 'Populations live inside a community, tied closely to its habitat. Protecting the habitat protects the whole ecosystem.' } }
         ],
         mission: { vi: 'Con đi cùng bố mẹ ra vườn, công viên hoặc bờ ruộng gần nhà khoảng 15 phút. Ghi lại 5 sinh vật con thấy, xếp mỗi loài vào nhóm sản xuất, tiêu thụ hoặc phân giải. Rồi vẽ một chuỗi thức ăn có mũi tên đúng chiều. Chỉ nhìn, không bắt hay chạm.', en: 'With a parent, spend about 15 minutes in a garden, park or field edge near home. Note 5 living things you see and put each in the producer, consumer or decomposer group. Then draw one food chain with the arrows the right way. Only look; do not catch or touch.' }
       },

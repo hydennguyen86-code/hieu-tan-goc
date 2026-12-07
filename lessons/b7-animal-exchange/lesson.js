@@ -203,7 +203,7 @@
 
   KL.registerLesson({
     id: 'b7-animal-exchange',
-    version: 2,
+    version: 3,
     minutes: 40,
     summary: q('Con ăn và thở mỗi ngày. Thức ăn vào miệng rồi đi đâu? Khí vào phổi có dừng ở phổi không? Bài này vẽ từng mũi tên.',
       'You eat and breathe every day. Where does food go after the mouth? Does air stop in the lungs? This lesson draws every arrow.'),
@@ -552,6 +552,20 @@
             explain: q('Máu là đội vận chuyển; trong máu, hồng cầu lo O₂. Lớp 7 chỉ cần nói “máu chở”.', 'Blood is the delivery team, and inside it the red cells handle O₂. Grade 7 only needs the words "the blood carries".') },
 
           { id: 'a-connect', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Phổi lấy O₂, ruột lấy thức ăn', 'Lungs take O₂, the gut takes food', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#dc2626', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Máu chở chất đến tế bào', 'Blood carries them to cells', { size: 22, weight: 700, fill: '#dc2626' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#c2410c', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Tế bào hô hấp, thải CO₂', 'Cells respire and give off CO₂', { size: 22, weight: 700, fill: '#c2410c' }) +
+                KL.svg.t(200, 316, 'Lấy chất vào, thải chất thừa ra', 'Supplies in, waste out', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Hô hấp tế bào: phổi và ruột lấy O2, chất dinh dưỡng; máu chở tới tế bào hô hấp rồi đưa chất thải ra ngoài.', 'Bridge diagram to Cellular respiration: lungs and gut take in O2 and food; blood delivers them to cells for respiration and removes waste.')
+            },
             prompt: q('Bài Hô hấp tế bào nói tế bào dùng O₂ phân giải chất hữu cơ để lấy năng lượng, rồi thải CO₂ và nước. Bài này thêm điều gì?',
               'The Cell Respiration lesson says a cell uses O₂ to break down food for energy, then gives off CO₂ and water. What does this lesson add?'),
             options: [

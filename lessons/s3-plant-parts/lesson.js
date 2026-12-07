@@ -237,7 +237,7 @@
 
   KL.registerLesson({
     id: 's3-plant-parts',
-    version: 4,
+    version: 6,
     minutes: 22,
     summary: q('Cốc đậu trong tối lại cao hơn cốc ngoài nắng. Vậy nó có khoẻ hơn không? Cây cần gì để sống?', 'The beans in the dark grow taller than the ones in the sun. Are they healthier? What does a plant need to live?'),
 
@@ -486,7 +486,8 @@
       apply: {
         intro: q('Nhà con có vài chậu cây trên ban công. Ngoài đồng, chú Tư đang trồng lúa. Con giúp mọi người nhé.', 'Your home has a few pots on the balcony. Out in the fields, Uncle Tu grows rice. Help everyone out.'),
         questions: [
-          { id: 'a-balcony', type: 'mcq', kind: 'real-world',
+          { id: 'a-balcony', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Rễ hút nước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Roots take water</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Đất cần khí</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Soil needs air</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Lá khỏe xanh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Healthy leaves</text></g></svg>", alt: { vi: 'Sơ đồ nối rễ hút nước, đất thoáng khí và lá khỏe mạnh.', en: 'Diagram linking root water uptake, aerated soil, and healthy leaves.' } },
             prompt: q('Chậu hoa trên ban công tưới ngày ba lần. Đất lúc nào cũng sũng nước. Lá vàng dần. Vì sao?', 'A flower pot on the balcony is watered three times a day. The soil is always soggy. The leaves slowly turn yellow. Why?'),
             options: [
               { text: q('Cây còn thiếu nước, phải tưới thêm', 'It still lacks water, so water it more'), feedback: q('Đất đã sũng nước rồi. Tưới thêm làm rễ càng thiếu không khí.', 'The soil is already soggy. More water leaves the roots even shorter of air.') },

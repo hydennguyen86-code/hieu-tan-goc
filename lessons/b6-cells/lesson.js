@@ -239,7 +239,7 @@
 
   KL.registerLesson({
     id: 'b6-cells',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Con voi to hơn con chuột hàng nghìn lần. Vậy tế bào của voi có to hơn tế bào của chuột không?',
       'An elephant is thousands of times bigger than a mouse. So are an elephant\'s cells bigger than a mouse\'s?'),
@@ -501,7 +501,21 @@
             ],
             explain: q('Thành tế bào giữ hình dạng nên tế bào thực vật xếp sát nhau và cây đứng vững.', 'The wall keeps the shape, so plant cells pack tightly and plants stand firm.') },
 
-          { id: 'a-green', type: 'mcq', kind: 'real-world',
+          { id: 'a-green', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
+                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+                KL.svg.t(200, 45, 'Tế bào lá có lục lạp', 'Leaf cells have chloroplasts', { size: 22, weight: 700, fill: '#15803d' }) +
+                KL.svg.arrow(200, 86, 200, 108, '#b45309', 4) +
+                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+                KL.svg.t(200, 143, 'Diệp lục hấp thụ ánh sáng', 'Chlorophyll absorbs light', { size: 22, weight: 700, fill: '#b45309' }) +
+                KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
+                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+                KL.svg.t(200, 241, 'Quang hợp (Sinh học 7)', 'Photosynthesis (Grade 7)', { size: 22, weight: 700, fill: '#0369a1' }) +
+                KL.svg.t(200, 316, 'Diệp lục làm lá có màu xanh', 'Chlorophyll makes leaves green', { size: 22, weight: 700, fill: '#1e293b' }) +
+                '</svg>',
+              alt: q('Sơ đồ nối bài Quang hợp lớp 7: tế bào lá có lục lạp chứa chất diệp lục màu xanh giúp cây hấp thụ ánh sáng quang hợp.', 'Bridge diagram to Grade 7 Photosynthesis: leaf cells contain green chloroplasts with chlorophyll that trap light for photosynthesis.')
+            },
             prompt: q('Nhìn từ vũ trụ, nhiều vùng đất liền trên Trái Đất có màu xanh lá. Màu xanh đó chủ yếu do đâu?', 'Seen from space, much of the land on Earth looks green. Where does that green mostly come from?'),
             options: [
               { text: q('Lục lạp trong tế bào lá cây', 'Chloroplasts in leaf cells'), correct: true, feedback: q('Lục lạp chứa diệp lục màu xanh. Hàng tỉ tỉ tế bào lá có lục lạp làm cho rừng, đồng ruộng xanh.', 'Chloroplasts hold green chlorophyll. Countless leaf cells full of them make forests and fields green.') },

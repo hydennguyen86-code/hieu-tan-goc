@@ -216,7 +216,7 @@
 
   KL.registerLesson({
     id: 'm7-proportion',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Thêm đường, thêm nước mà nước chanh vẫn ngọt như cũ? Bí mật nằm ở tỉ lệ thức và dãy tỉ số bằng nhau.', 'More sugar, more water, yet the lemonade tastes the same? The secret is proportions and equal ratios.'),
 
@@ -447,7 +447,8 @@
           alt: q('Lá cờ đỏ sao vàng rộng 20 cm, chiều dài chưa biết, tỉ lệ rộng : dài = 2 : 3.', 'A red flag with a yellow star, 20 cm wide, length unknown, width : length = 2 : 3.'),
           caption: q('Quốc kì: chiều rộng : chiều dài = 2 : 3.', 'National flag: width : length = 2 : 3.') },
         questions: [
-          { id: 'a-flag', type: 'mcq', kind: 'real-world',
+          { id: 'a-flag', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối tỉ lệ 2 : 3 với tỉ lệ thức tìm chiều dài lá cờ\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Tỉ lệ chuẩn lá cờ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Standard flag ratio</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">rộng / dài = 2 / 3</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">width / length = 2 / 3</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Hai đại lượng giữ tỉ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Fixed ratio between sides</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Tỉ lệ thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Proportion equation</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">20 / x = 2 / 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Nhân chéo để tìm x</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Cross-multiply to find x</text></g></svg>", alt: {"vi":"Viết tỉ lệ thức 20 / x = 2 / 3 từ tỉ lệ chuẩn 2 : 3 rồi nhân chéo tìm chiều dài lá cờ.","en":"Set up 20 / x = 2 / 3 from the 2 : 3 ratio and cross-multiply to find the length."} },
             prompt: q('Con làm lá cờ giấy rộng 20 cm, đúng tỉ lệ 2 : 3. Chiều dài lá cờ là bao nhiêu?', 'You make a paper flag 20 cm wide in the ratio 2 : 3. How long is the flag?'),
             options: [
               { text: q('30 cm', '30 cm'), correct: true, feedback: q('Đúng. 2/3 = 20/x nên 2 · x = 3 · 20 = 60, x = 30 cm.', 'Right. 2/3 = 20/x so 2 · x = 3 · 20 = 60, x = 30 cm.') },

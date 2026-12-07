@@ -24,9 +24,10 @@
 
   var FOLLOW_DAYS = 3, MANY_DUE = 5, MIN_PER_Q = 1.5, MIN_PER_CARD = 0.5;
   var COURSE = 'toan7';   // the first pilot; COURSES lists every course the card works for
-  var COURSES = { 3: 'toan3', 7: 'toan7' };
-  var SCIENCE = { hoahoc7: 'chemistry', vatly7: 'physics', sinhhoc7: 'biology' };
-  var LABEL = { hoahoc7: { vi: 'Hóa học 7', en: 'Grade 7 chemistry' }, vatly7: { vi: 'Vật lý 7', en: 'Grade 7 physics' }, sinhhoc7: { vi: 'Sinh học 7', en: 'Grade 7 biology' }, toan3: { vi: 'Toán 3', en: 'Toán 3' }, toan7: { vi: 'Toán 7', en: 'Toán 7' } };
+  var COURSES = { 1: 'toan1', 3: 'toan3', 4: 'toan4', 5: 'toan5', 6: 'toan6', 7: 'toan7', 8: 'toan8', 9: 'toan9' };
+  var SCIENCE = { tnxh1: 'science', tnxh3: 'science', khoahoc4: 'natsci', khoahoc5: 'natsci', hoahoc6: 'chemistry', vatly6: 'physics', hoahoc7: 'chemistry', vatly7: 'physics', hoahoc8: 'chemistry', vatly8: 'physics', hoahoc9: 'chemistry', vatly9: 'physics', sinhhoc6: 'biology', sinhhoc7: 'biology', sinhhoc8: 'biology', sinhhoc9: 'biology' };
+  var SCIENCE_GRADE = { tnxh1: 1, tnxh3: 3, khoahoc4: 4, khoahoc5: 5, hoahoc6: 6, vatly6: 6, hoahoc7: 7, vatly7: 7, hoahoc8: 8, vatly8: 8, hoahoc9: 9, vatly9: 9, sinhhoc6: 6, sinhhoc7: 7, sinhhoc8: 8, sinhhoc9: 9 };
+  var LABEL = { tnxh1: { vi: 'Tự nhiên và Xã hội 1', en: 'Grade 1 science' }, tnxh3: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 science' }, khoahoc4: { vi: 'Khoa học 4', en: 'Grade 4 science' }, khoahoc5: { vi: 'Khoa học 5', en: 'Grade 5 science' }, hoahoc6: { vi: 'Hóa học 6', en: 'Grade 6 chemistry' }, vatly6: { vi: 'Vật lý 6', en: 'Grade 6 physics' }, hoahoc7: { vi: 'Hóa học 7', en: 'Grade 7 chemistry' }, vatly7: { vi: 'Vật lý 7', en: 'Grade 7 physics' }, hoahoc8: { vi: 'Hóa học 8', en: 'Grade 8 chemistry' }, vatly8: { vi: 'Vật lý 8', en: 'Grade 8 physics' }, hoahoc9: { vi: 'Hóa học 9', en: 'Grade 9 chemistry' }, vatly9: { vi: 'Vật lý 9', en: 'Grade 9 physics' }, sinhhoc6: { vi: 'Sinh học 6', en: 'Grade 6 biology' }, sinhhoc7: { vi: 'Sinh học 7', en: 'Grade 7 biology' }, sinhhoc8: { vi: 'Sinh học 8', en: 'Grade 8 biology' }, sinhhoc9: { vi: 'Sinh học 9', en: 'Grade 9 biology' }, toan1: { vi: 'Toán 1', en: 'Toán 1' }, toan3: { vi: 'Toán 3', en: 'Toán 3' }, toan4: { vi: 'Toán 4', en: 'Toán 4' }, toan5: { vi: 'Toán 5', en: 'Toán 5' }, toan6: { vi: 'Toán 6', en: 'Toán 6' }, toan7: { vi: 'Toán 7', en: 'Toán 7' }, toan8: { vi: 'Toán 8', en: 'Toán 8' }, toan9: { vi: 'Toán 9', en: 'Toán 9' } };
   var SESSION = 3, MIX = 4, EVIDENCE_CAP = 20, WHERE_PER_CLUSTER = 2;
 
   /* Skills of Toán 7 that really exist in the lessons: each lists the question ids (checks, practice, apply) that test it.
@@ -76,6 +77,9 @@
     S('pop-addsub', 'm7-polynomial-operations', 'dấu khi cộng, trừ đa thức', 'signs when adding or subtracting polynomials', 'c-add-like c-sub-sign p-sub-sign p-degdrop p-order a-money'),
     S('pop-mul', 'm7-polynomial-operations', 'cách nhân đơn thức, đa thức', 'multiplying monomials and polynomials', 'c-area p-mul-missing p-mono-dist p-exp-rule a-path a-age'),
     S('pop-check', 'm7-polynomial-operations', 'cách thử lại kết quả bằng một số cụ thể', 'checking a result by putting in a number', 'c-check p-check-value'),
+    S('pdiv-mono', 'm7-polynomial-division', 'chia đơn thức cho đơn thức, đa thức cho đơn thức', 'dividing a monomial or a polynomial by a monomial', 'c-mono c-poly-mono p-mono-err p-whatif-mono p-poly-terms a-wall'),
+    S('pdiv-long', 'm7-polynomial-division', 'chia đa thức một biến: thương, dư và thử lại', 'long division of polynomials: quotient, remainder and checking', 'c-long-first c-check-div p-long-sub p-stop p-divisible p-connect p-order a-tiles a-candy'),
+    S('aexpr-words', 'm7-algebraic-expressions', 'lập biểu thức đại số từ lời văn, tình huống', 'writing an algebraic expression from words or a situation', 'c-words c-tickets c-perim p-half p-price-up p-match p-shorthand p-walk a-phone a-fence a-age'),
     S('tm-centroid', 'm7-triangle-medians-bisectors', 'trung tuyến và trọng tâm', 'medians and the centroid', 'c-mid q-median-def q-ga q-gn q-board'),
     S('tm-bisector', 'm7-triangle-medians-bisectors', 'giao điểm ba đường phân giác', 'the point where the three angle bisectors meet', 'q-equal-dist q-paint q-connect-isosceles'),
     S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count'),
@@ -88,7 +92,7 @@
     S('alt-circum', 'm7-triangle-perpendicular-altitudes', 'điểm cách đều ba đỉnh (giao ba đường trung trực)', 'the point equally far from the three vertices (where the perpendicular bisectors meet)', 'q-obis q-well q-connect'),
   ];
   SKILLS.forEach(function (s) { s.course = 'toan7'; });
-  ['toan3', 'hoahoc7', 'vatly7', 'sinhhoc7'].forEach(function (course) {
+  ['toan1', 'tnxh1', 'toan3', 'tnxh3', 'toan4', 'toan5', 'toan6', 'toan8', 'toan9', 'khoahoc4', 'khoahoc5', 'hoahoc6', 'vatly6', 'hoahoc7', 'vatly7', 'hoahoc8', 'vatly8', 'hoahoc9', 'vatly9', 'sinhhoc6', 'sinhhoc7', 'sinhhoc8', 'sinhhoc9'].forEach(function (course) {
     ((KL.skillMap && KL.skillMap[course]) || []).forEach(function (s) { s.course = course; SKILLS.push(s); });
   });
   var BY_Q = {}, BY_ID = {};
@@ -104,16 +108,21 @@
   function days(n) { return n * 864e5; }
   function courseOf(profile) { return profile ? COURSES[profile.grade] || null : null; }
   function coursesOf(profile) {
-    var math = courseOf(profile);
-    return math ? [math].concat(profile.grade === 7 ? Object.keys(SCIENCE) : []) : [];
+    if (!profile) return [];
+    var list = [], math = courseOf(profile);
+    if (math) list.push(math);
+    Object.keys(SCIENCE).forEach(function (c) {
+      if (SCIENCE_GRADE[c] === profile.grade && SKILLS.some(function (s) { return s.course === c; })) list.push(c);
+    });
+    return list;
   }
   function pathHref(page, course) { return '#/today/' + page + (SCIENCE[course] ? '/' + course : ''); }
-  function gradeOf(course) { if (SCIENCE[course]) return 7; var g = null; Object.keys(COURSES).forEach(function (k) { if (COURSES[k] === course) g = Number(k); }); return g; }
+  function gradeOf(course) { if (SCIENCE_GRADE[course]) return SCIENCE_GRADE[course]; var g = null; Object.keys(COURSES).forEach(function (k) { if (COURSES[k] === course) g = Number(k); }); return g; }
   /** Is this lesson (or 'exam:<id>') part of a course of the card? With `course`, of that course only. */
   function inCourse(lessonId, course) {
     if (!course) return Object.keys(LABEL).some(function (c) { return inCourse(lessonId, c); });
     if (typeof lessonId !== 'string') return false;
-    if (lessonId.indexOf('exam:' + course + '-') === 0 || (SCIENCE[course] && /^exam:khtn7-/.test(lessonId))) return true;
+    if (lessonId.indexOf('exam:' + course + '-') === 0 || (SCIENCE[course] && SCIENCE_GRADE[course] === 7 && /^exam:khtn7-/.test(lessonId))) return true;
     var n = KL.nodes && KL.nodes[lessonId];
     return !!(n && n.grade === gradeOf(course) && n.subject === (SCIENCE[course] || 'math'));
   }
@@ -254,7 +263,7 @@
 
   function practiceCount(skill) {
     var total = poolOf(skill).length;
-    return SCIENCE[skill.course] ? Math.min(SESSION, Math.max(1, total - 1)) : Math.min(SESSION, total);
+    return (SCIENCE[skill.course] || skill.course !== 'toan3' && skill.course !== 'toan7') ? Math.min(SESSION, Math.max(1, total - 1)) : Math.min(SESSION, total);
   }
 
   /* ---------------- "Con đang ở đâu?" (start check) ---------------- */
@@ -619,10 +628,13 @@
   V.home = function (main) {
     showHome(main);
     var p = KL.store.active(), home = main.querySelector('.home');
-    if (!home || !today.applies(p)) return;
-    var hello = home.querySelector('.home-hello');
-    home.insertBefore(V.todayCard(p), hello ? hello.nextSibling : home.firstChild);
-    if (p.grade === 7) home.insertBefore(h('div.row', { 'data-view': 'science-paths' }, Object.keys(SCIENCE).map(function (course) {
+    if (!home) return;
+    if (today.applies(p)) {
+      var hello = home.querySelector('.home-hello');
+      home.insertBefore(V.todayCard(p), hello ? hello.nextSibling : home.firstChild);
+    }
+    var scienceCourses = coursesOf(p).filter(function (course) { return SCIENCE[course]; });
+    if (scienceCourses.length) home.insertBefore(h('div.row', { 'data-view': 'science-paths' }, scienceCourses.map(function (course) {
       var tip = today.pick(p, null, course);
       return h('section.card', { 'data-course': course }, [
         h('a', { href: '#/subject/' + course }, bi(LABEL[course], 'strong')),

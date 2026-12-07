@@ -47,7 +47,7 @@ const chainOf = (i) => steps.why.blocks.filter((b) => b.type === 'chain')[i].ite
 /* ============================================================ 1) schema và id */
 test('bài đủ 7 bước, qua validator mà không cảnh báo nào', () => {
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 2, 'rà 05/12: sửa nội dung nên lên version 2');
+  assert.equal(lesson.version, 3, 'rà 05/12: sửa nội dung nên lên version 2; 06/12: sơ đồ nối kiến thức (version 3)');
   assert.equal(lesson.owner, 'Qoder-dot9');
   same(KL.STEPS, ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
   KL.STEPS.forEach((k) => assert.ok(steps[k], 'thiếu bước ' + k));

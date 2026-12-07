@@ -416,6 +416,42 @@ D['b7-respiration'] = async function (page) {
   await waitAll(page, 'b7-respiration', ['sprout', 'control', 'dark', 'freeze', 'best']);
 };
 
+/* Long division: for each problem, read the right quotient term from the pure model and press the matching candidate,
+ * then "multiply" and "subtract" (real taps). exact -> rest -> two x checks on the finished rest division -> gap. */
+D['m7-polynomial-division'] = async function (page) {
+  async function play(id) {
+    await pick(page, 'problem', id);
+    const terms = await page.evaluate((pid) => {
+      const m = KL.widgets['m7-polynomial-division/long-div'].model, p = m.problem(pid);
+      return m.divide(p.A, p.B).steps.map((s) => m.termText(s.term.c, s.term.e, 'vi'));
+    }, id);
+    for (const t of terms) {
+      await page.locator(EX + '[data-role="cand"][data-value="' + t + '"]').first().click();
+      await tap(page, '[data-role="mul"]'); await tap(page, '[data-role="sub"]');
+    }
+  }
+  await play('exact'); await waitTask(page, 'exact');
+  await play('rest'); await waitTask(page, 'rest');
+  await tap(page, '[data-role="xval"][data-x="2"]'); await tap(page, '[data-role="xval"][data-x="-1"]');
+  await waitTask(page, 'check');
+  await play('gap');
+  await waitAll(page, 'm7-polynomial-division', ['exact', 'rest', 'gap', 'check']);
+};
+
+/* Expression lab: in each scene choose a candidate and change a value with +, so the right expression matches the
+ * counted total at two settings; in the ticket scene first try the 80 000(x + y) trap. */
+D['m7-algebraic-expressions'] = async function (page) {
+  await pick(page, 'scene', 'rect');
+  await pick(page, 'cands', '0'); await tap(page, '[data-role="inc"][data-var="a"]');
+  await waitTask(page, 'perim');
+  await pick(page, 'scene', 'tickets');
+  await pick(page, 'cands', '1'); await waitTask(page, 'trap');
+  await pick(page, 'cands', '0'); await tap(page, '[data-role="inc"][data-var="y"]');
+  await waitTask(page, 'tickets');
+  await pick(page, 'scene', 'words');
+  await pick(page, 'cands', '1'); await tap(page, '[data-role="inc"][data-var="x"]');
+  await waitAll(page, 'm7-algebraic-expressions', ['perim', 'trap', 'tickets', 'words']);
+};
 for (const id of ['c7-valence-read', 'c7-formula-write', 'c7-formula-check']) {
   D[id] = async function (page) {
     const choices = await page.evaluate((lessonId) => {
@@ -437,5 +473,94 @@ for (const id of ['c7-valence-read', 'c7-formula-write', 'c7-formula-check']) {
     }
   };
 }
+
+
+/* Metabolism lab: Human, then Plant, each card tapped "In" first and "Out" when the message says it was wrong (the
+ * widget only ticks a sort when every card sits on its right side); then Energy chain, runner: tap the forms of energy
+ * in order, after one tap out of order (refused). */
+D['b7-metabolism'] = async function (page) {
+  for (const organism of ['human', 'plant']) {
+    await pick(page, 'organism', organism);
+    const n = await page.locator(EX + '[data-role="cards"] .b7m-card').count();
+    for (let i = 0; i < n; i++) {
+      const card = page.locator(EX + '[data-role="cards"] .b7m-card').nth(i);
+      await card.locator('button').nth(0).click();
+      if (/Chưa đúng|Not quite/.test(await page.locator(EX + '[data-role="sort-msg"]').innerText())) await card.locator('button').nth(1).click();
+    }
+    await waitTask(page, organism === 'human' ? 'sort-human' : 'sort-plant');
+  }
+  await pick(page, 'mode', 'chain'); await pick(page, 'example', 'runner');
+  const steps = await page.evaluate(() => KL.widgets['b7-metabolism/exchange-lab'].model.CHAINS.runner.steps.map((s) => s.label.vi));
+  const btn = (vi) => page.locator(EX + '[data-role="chain-picks"] button', { hasText: vi }).first();
+  await btn(steps[steps.length - 1]).click();   // out of order: refused, nothing placed
+  if (!/Chưa đúng|Not in order/.test(await page.locator(EX + '[data-role="chain-msg"]').innerText())) throw new Error('b7-metabolism: a wrong chain step was accepted');
+  for (const vi of steps) await btn(vi).click();
+  await waitAll(page, 'b7-metabolism', ['sort-human', 'sort-plant', 'chain']);
+};
+
+/* Transposing: tap the 5,1 box on the left (it lands on the right as −5,1 and x is alone); "New equation" gives
+ * a + 6 = −9: tap the −9 box (it arrives as +9); then "Evaluate both sides". The boxes are SVG groups placed by the
+ * widget's fixed grid (left pan from x 18, right pan from x 352; box 128 × 50 at y 92). */
+D['m7-order-transpose'] = async function (page) {
+  const svg = await svgOf(page, 'svg');
+  const box = (side, i) => ({ x: (side === 'left' ? 18 : 352) + 14 + (i % 2) * 138 + 64, y: 92 + Math.floor(i / 2) * 58 + 25 });
+  const eq = async () => (await page.locator(EX + '[data-role="eqline"]').innerText()).trim();
+  if (!/^5,1 \+ x = 7$/.test(await eq())) throw new Error('m7-order-transpose: first equation is "' + await eq() + '"');
+  await svgTap(page, svg, box('left', 0).x, box('left', 0).y, 'term 5,1');
+  await waitTask(page, 'move-plus'); await waitTask(page, 'isolate');
+  await tap(page, '[data-role="new"]');
+  if (!/= −9$/.test(await eq())) throw new Error('m7-order-transpose: second equation is "' + await eq() + '"');
+  await svgTap(page, await svgOf(page, 'svg'), box('right', 0).x, box('right', 0).y, 'term −9');
+  await waitTask(page, 'move-minus');
+  await tap(page, '[data-role="check"]');
+  await waitAll(page, 'm7-order-transpose', ['move-plus', 'move-minus', 'isolate', 'both-sides']);
+};
+
+/* Altitudes and perpendicular bisectors: altitude mode, drag corner A to (3; 5) (the task waits for a real drag);
+ * "Obtuse at A" (two feet outside, H outside); "Right at A" (H on A); bisector mode (OA = OB = OC). */
+D['m7-triangle-perpendicular-altitudes'] = async function (page) {
+  await tap(page, '[data-role="mode-altitude"]');
+  const svg = await svgOf(page, 'svg:has([data-role="drag-a"])');
+  const a = await page.locator(EX + '[data-role="drag-a"]').evaluate((c) => ({ x: +c.getAttribute('cx'), y: +c.getAttribute('cy') }));
+  const to = await page.evaluate(() => { const m = KL.widgets['m7-triangle-perpendicular-altitudes/altitude-lab'].model; return { x: m.ORG.x + 3.5 * m.UNIT, y: m.ORG.y - 5 * m.UNIT }; });
+  await svgDrag(page, svg, a, to, 'corner A');
+  await waitTask(page, 'altitudes');
+  await tap(page, '[data-role="preset-obtuse"]'); await waitTask(page, 'outside');
+  await tap(page, '[data-role="preset-right"]'); await waitTask(page, 'right');
+  await tap(page, '[data-role="mode-bisector"]');
+  await waitAll(page, 'm7-triangle-perpendicular-altitudes', ['altitudes', 'outside', 'right', 'circum']);
+};
+
+/* Journeys of substances: for each of the five lanes tap the organs in the order the substance really moves. On the
+ * first lane one organ is tapped out of place first: the lane shows "one is wrong", then "Undo last" removes it. */
+D['b7-animal-exchange'] = async function (page) {
+  const lanes = await page.evaluate(() => { const m = KL.widgets['b7-animal-exchange/journey'].model; return m.trackIds().map((id) => ({ id, steps: m.track(id).steps })); });
+  let first = true;
+  for (const lane of lanes) {
+    await tap(page, '[data-track="' + lane.id + '"]');
+    if (first) {
+      await tap(page, '[data-station="' + lane.steps[1] + '"]');
+      if (!/sai|wrong/.test(await page.locator(EX + '[data-role="progress"]').innerText())) throw new Error('b7-animal-exchange: an out-of-place organ was not marked');
+      await tap(page, '[data-role="undo"]');
+      first = false;
+    }
+    for (const sid of lane.steps) await tap(page, '[data-station="' + sid + '"]');
+    await waitTask(page, lane.id);
+  }
+  await waitAll(page, 'b7-animal-exchange', lanes.map((l) => l.id));
+};
+
+/* Organ team: Running (tiles change), Kidneys tile while running; then "Who tells whom": one card out of order
+ * (refused), then the five cards in cause -> effect order. */
+D['b7-whole-body'] = async function (page) {
+  await tap(page, '[data-role="level-run"]'); await waitTask(page, 'watch-levels');
+  await tap(page, '[data-role="organ-kidney"]'); await waitTask(page, 'kidney-why');
+  await pick(page, 'mode', 'chain');
+  const ids = await page.evaluate(() => KL.widgets['b7-whole-body/organ-team'].model.STEPS.map((s) => s.id));
+  await tap(page, '[data-role="card-' + ids[ids.length - 1] + '"]');
+  if (!/0\s*\/\s*5/.test(await page.locator(EX + '[data-role="chain-count"]').innerText())) throw new Error('b7-whole-body: a card out of order was placed');
+  for (const id of ids) await tap(page, '[data-role="card-' + id + '"]');
+  await waitAll(page, 'b7-whole-body', ['watch-levels', 'kidney-why', 'chain']);
+};
 
 module.exports = D;

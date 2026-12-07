@@ -29,11 +29,11 @@
   var figHook = card(T(52, 44, 'Minh', 'Minh', { size: 24, weight: 800, fill: '#be185d' }) + calc('-', 40000, 12350, { cx: 220, y: 8, wrong: 32350 }), 214);
 
   /* ---------- chain 1: adding with carries, 47 386 + 25 748 ---------- */
-  var picAlign = card(calc('+', 47386, 25748, { y: 14, upto: 0 }) + [4, 3, 2, 1, 0].map(function (p, i) {
-    var y = 14 + i * 40;
-    return '<rect x="250" y="' + y + '" width="22" height="22" rx="5" fill="' + P[p].fill + '" stroke="' + P[p].ink + '" stroke-width="2.5"/>' +
-      T(280, y + 19, P[p].vi.replace('hàng ', ''), P[p].en, { size: 20, weight: 800, fill: P[p].ink, anchor: 'start' });
-  }).join(''), 214);
+  var picAlign = card(calc('+', 47386, 25748, { cx: 124, y: 14, upto: 0 }) + [4, 3, 2, 1, 0].map(function (p, i) {
+    var y = 8 + i * 45;   // room for the English line under each size-22 place name
+    return '<rect x="246" y="' + y + '" width="22" height="22" rx="5" fill="' + P[p].fill + '" stroke="' + P[p].ink + '" stroke-width="2.5"/>' +
+      T(274, y + 19, P[p].vi.replace('hàng ', ''), p === 4 ? '10 thousands' : P[p].en, { size: 22, weight: 800, fill: P[p].ink, anchor: 'start' });
+  }).join(''), 240);
   var picAddOnes = card(calc('+', 47386, 25748, { y: 14, upto: 1, hi: 0 }) + ann('6 + 8', '= 14', P[0].ink) + T(325, 176, 'nhớ 1', 'carry 1', { size: 24, weight: 800, fill: RED }), 214);
   var picAddTens = card(calc('+', 47386, 25748, { y: 14, upto: 2, hi: 1 }) + ann('8 + 4 + 1', '= 13', P[1].ink, 322, 92, 28) + T(325, 176, 'nhớ 1', 'carry 1', { size: 24, weight: 800, fill: RED }), 214);
   var picAddDone = card(calc('+', 47386, 25748, { y: 14 }) + ann('= 73 134', null, PURPLE, 320, 110), 214);
@@ -52,7 +52,8 @@
   function ncard(x, y, label, value, fill, ink, gone, w) {
     w = w || 64;
     return '<g class="ncard' + (gone ? ' gone' : '') + '" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + (gone ? '#fff' : fill) + '" stroke="' + ink + '" stroke-width="2.5"' + (gone ? ' stroke-dasharray="6 5"' : '') + '/>' +
-      num(x + w / 2, y + 23, label, 18, gone ? MUTED : INK) + (gone ? '<path d="M' + (x + 4) + ',' + (y + 4) + ' L' + (x + w - 4) + ',' + (y + 28) + '" stroke="' + RED + '" stroke-width="3"/>' : '') + '</g>';
+      num(x + w / 2, y + 23, label, label.length > 5 ? 20 : 22,   // '10 000' only just fits its card at 20
+        gone ? MUTED : INK) + (gone ? '<path d="M' + (x + 4) + ',' + (y + 4) + ' L' + (x + w - 4) + ',' + (y + 28) + '" stroke="' + RED + '" stroke-width="3"/>' : '') + '</g>';
   }
   var picMentalAdd = card((function () {
     var s = '', i;
@@ -66,7 +67,7 @@
     var s = '';
     for (var i = 0; i < 9; i++) s += ncard(14 + (i % 5) * 76, 14 + Math.floor(i / 5) * 44, '10 000', 10000, '#fda4af', '#be123c', i >= 6, 70);
     return s + num(200, 140, '90 000 − 30 000 = 60 000', 28, INK) +
-      T(200, 178, '9 chục nghìn − 3 chục nghìn', '9 ten thousands − 3 ten thousands', { size: 20, weight: 800, fill: '#be123c' });
+      T(200, 178, '9 chục nghìn − 3 chục nghìn', '9 ten thousands − 3 ten thousands', { size: 22, weight: 800, fill: '#be123c' });
   })(), 214);
 
   /* ---------- chain 4: choosing the operation from a bar diagram ---------- */
@@ -107,7 +108,7 @@
 
   KL.registerLesson({
     id: 'm3-ops-100000',
-    version: 1,
+    version: 3,
     minutes: 25,
     summary: q('40 000 − 12 350 = ? Minh ra 32 350. Cùng đặt tính cộng, trừ số có năm chữ số và chọn đúng phép tính.', '40 000 − 12 350 = ? Minh gets 32 350. Let\'s add and subtract five-digit numbers in columns and pick the right operation.'),
 
@@ -394,6 +395,7 @@
           caption: q('Bảng vé một trận đấu (số minh hoạ).', 'Ticket board for one match (made-up numbers).') },
         questions: [
           { id: 'a-connect', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 499\" role=\"img\" aria-label=\"Sơ đồ nối quy tắc đổi 10 thẻ 1 000 thành 1 thẻ 10 000 với phép cộng có nhớ\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Đổi thẻ hàng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Trading cards</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">10 thẻ 1 000 = 1 thẻ 10 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">10 cards of 1 000 = 1 card of 10 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Đủ 10 thì gom lên hàng trên</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">10 of one place trade up 1</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"242\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Cộng có nhớ đến 100 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Carrying within 100 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">12 nghìn = 1 chục nghìn + 2</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"364\" font-size=\"24\">nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"389\" font-size=\"19\">12 thousand = 1 ten-thousand + 2</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"412\" font-size=\"19\">thousand</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"444\" font-size=\"22\">Viết 2 ở hàng nghìn, nhớ 1</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"467\" font-size=\"18\">Write 2 in thousands, carry 1</text></g></svg>", alt: {"vi":"Khi hàng nghìn cộng được 12, đổi 10 nghìn thành 1 chục nghìn sang hàng kế bên, còn lại 2 nghìn.","en":"When thousands sum to 12, trade 10 thousands for 1 ten-thousand and write 2 in the thousands place."} },
             prompt: q('Bài trước, 10 thẻ 1 000 đổi được 1 thẻ 10 000. Khi cộng, hàng nghìn được 12 thì sao?', 'Last lesson, ten 1 000 cards made one 10 000 card. When adding, what if the thousands make 12?'),
             options: [
               { text: q('Viết 2, nhớ 1 sang hàng chục nghìn', 'Write 2, carry 1 to the ten thousands'), correct: true, feedback: q('Đúng! 12 nghìn là 1 chục nghìn và 2 nghìn. Nhớ 1 chính là đổi 10 thẻ 1 000 lấy 1 thẻ 10 000.', 'Yes! 12 thousand is 1 ten thousand and 2 thousand. Carrying 1 is trading ten 1 000 cards for one 10 000 card.') },

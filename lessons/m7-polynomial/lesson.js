@@ -234,7 +234,7 @@
 
   KL.registerLesson({
     id: 'm7-polynomial',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Vì sao 2x + 3x² không bằng 5x³, dù thử x = 1 thấy khớp? Con dùng thẻ đại số để thu gọn, sắp xếp đa thức và tìm nghiệm.',
       'Why is 2x + 3x² not 5x³, even though x = 1 seems to work? Use algebra tiles to collect, sort a polynomial and find its roots.'),
@@ -478,7 +478,8 @@
           alt: q('Mảnh vườn hình chữ nhật rộng x mét, dài x + 2 mét, vẽ đúng tỉ lệ khi x = 5: 5 m × 7 m, kẻ ô mỗi ô 1 m².', 'A rectangular garden x metres wide and x + 2 metres long, drawn to scale for x = 5: 5 m by 7 m, with 1 m² squares.'),
           caption: q('Diện tích mảnh vườn là x(x + 2) = x² + 2x (m²).', 'The garden\'s area is x(x + 2) = x² + 2x (m²).') },
         questions: [
-          { id: 'a-garden', type: 'numeric', kind: 'real-world',
+          { id: 'a-garden', type: 'numeric', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối diện tích hình chữ nhật với giá trị đa thức x² + 2x\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Hình chữ nhật (Lớp 3)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Rectangle area (Gr 3)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">rộng x, dài x + 2</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">width x, length x + 2</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Diện tích = dài × rộng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Area = length × width</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Đa thức một biến</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Polynomial value</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">S(x) = x² + 2x</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Thay giá trị x để tính S</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Substitute x to find S</text></g></svg>", alt: {"vi":"Diện tích mảnh vườn viết thành đa thức x² + 2x; thay giá trị x vào để tính diện tích cụ thể.","en":"The garden area is written as x² + 2x; substitute the value of x to evaluate it."} },
             prompt: q('Mảnh vườn rộng x mét, dài x + 2 mét nên diện tích là x² + 2x. Khi x = 5, diện tích là bao nhiêu?', 'The garden is x metres wide and x + 2 metres long, so its area is x² + 2x. When x = 5, what is the area?'),
             answer: 35, tolerance: 0, unit: q('m²', 'm²'),
             commonErrors: [

@@ -52,7 +52,7 @@
 
   root.KL.registerLesson({
     id: 'm8-word-problems',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: {
       vi: 'Ba bước: chọn ẩn và đặt điều kiện, điền bảng để viết phương trình, giải rồi kiểm tra nghiệm. Con làm bài hai xe và bài tiền lãi.',
@@ -689,6 +689,10 @@
             kind: 'connect',
             skills: ['concept', 'reason'],
             prompt: { vi: 'Bước 2 là giải phương trình bậc nhất. Phương trình 40(x + 1) = 60x đưa về dạng nào?', en: 'Step 2 solves the linear equation. Which form does 40(x + 1) = 60x become?' },
+            figure: {
+              svg: "<svg viewBox=\"0 0 400 424\" role=\"img\" aria-label=\"Sơ đồ nối lập phương trình từ bài toán lời văn với giải phương trình bậc nhất\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bước 1: Lập từ bảng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Step 1: From the table</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">40(x + 1) = 60x</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Quãng đường hai xe bằng nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Equal distances</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"192\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Bước 2: Bài trước (ax + b =</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"280\" font-size=\"22\">0)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"303\" font-size=\"18\">Step 2: Earlier (ax + b = 0)</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"337\" font-size=\"24\">40x + 40 = 60x</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"369\" font-size=\"22\">Chuyển vế → dạng ax + b = 0</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"392\" font-size=\"18\">Transpose → form ax + b = 0</text></g></svg>",
+              alt: { vi: 'Sau khi lập phương trình từ bài toán lời văn, bước 2 quay về kỹ năng giải phương trình bậc nhất.', en: 'Once the word problem yields an equation, step 2 uses the linear-equation skills from earlier.' }
+            },
             explain: { vi: 'Bỏ ngoặc rồi chuyển hạng tử chứa x sang một vế: 20x − 40 = 0, nên x = 2.', en: 'Open brackets, move the x terms to one side: 20x − 40 = 0, so x = 2.' },
             options: [
               {

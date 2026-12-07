@@ -257,7 +257,7 @@
 
   KL.registerLesson({
     id: 'm6-powers',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Gấp đôi tờ giấy 3 lần được mấy lớp? Con sẽ viết gọn phép nhân lặp lại bằng luỹ thừa và biết phép tính nào phải làm trước.', 'Fold a sheet in half 3 times: how many layers? Learn to write repeated multiplication as a power, and which operation comes first.'),
 
@@ -520,6 +520,7 @@
             explain: q('Không cần ngoặc: nhân làm trước cộng, đúng như ý bài toán.', 'No brackets needed: multiplying comes before adding, just as the story needs.') },
 
           { id: 'a-million', type: 'mcq', kind: 'connect',
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối số một triệu lớp 4 với luỹ thừa của 10 lớp 6\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 4: Một triệu</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 4: One million</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">1 000 000 (6 chữ số 0)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">1 000 000 (six zeros)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">10 × 10 × 10 × 10 × 10 × 10</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Six factors of 10</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Luỹ thừa của 10</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Power of 10</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">10⁶</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Số mũ bằng số chữ số 0</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Exponent equals zero count</text></g></svg>", alt: {"vi":"Số 1 000 000 có 6 chữ số 0 nên viết gọn bằng luỹ thừa cơ số 10 là 10⁶.","en":"1 000 000 has six zeros, so as a power of 10 it is written 10⁶."} },
             prompt: q('Ở lớp 4 con đã gặp số một triệu: 1 000 000. Viết số đó thành luỹ thừa của 10 thế nào?', 'In grade 4 you met one million: 1 000 000. How do you write it as a power of 10?'),
             options: [
               { text: q('10⁶', '10⁶'), correct: true, feedback: q('Chính xác. Một triệu có 6 chữ số 0, tức 6 thừa số 10.', 'Exactly. One million has 6 zeros: 6 factors of 10.') },
