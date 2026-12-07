@@ -518,5 +518,61 @@ D['s3-static'] = async function (page) {
   await waitAll(page, 's3-static', ['paper-cold', 'rub-paper', 'hair-stands', 'lightning']);
 };
 
+/* Forest and stream: cut too many trees (birds leave); plant young trees until the forest is full (birds return);
+ * throw litter in the stream, then pick it all up (fish return). Big picture buttons in [data-role="acts"]. */
+D['s3-use-wisely'] = async function (page) {
+  await pick(page, 'acts', 'cut'); await waitTask(page, 'cut');
+  for (let k = 0; k < 8 && !(await checked(page, 'plant')); k++) await pick(page, 'acts', 'plant');
+  await pick(page, 'acts', 'litter'); await pick(page, 'acts', 'litter');
+  for (let k = 0; k < 6 && !(await checked(page, 'clean')); k++) await pick(page, 'acts', 'clean');
+  await waitAll(page, 's3-use-wisely', ['cut', 'plant', 'clean']);
+};
+
+/* Habit shield: tap a card, then a basket. First a wrong try (energy drink into "healthy": hint, card stays),
+ * then every card into the basket the pure model names; energy, games, sleep + water, then all six. */
+D['s3-harmful'] = async function (page) {
+  await tap(page, '[data-role="card-energy"]'); await tap(page, '[data-role="basket-good"]');
+  if (await checked(page, 'energy')) throw new Error('s3-harmful: a wrong basket ticked a task');
+  for (const c of ['energy', 'games', 'sleep', 'water', 'readsport', 'smoke']) {
+    const b = await page.evaluate((x) => KL.widgets['s3-harmful/shield'].model.basketOf(x), c);
+    await tap(page, '[data-role="card-' + c + '"]'); await tap(page, '[data-role="basket-' + b + '"]');
+  }
+  await waitAll(page, 's3-harmful', ['energy', 'games', 'sleep-water', 'all']);
+};
+
+/* Yard (starts facing south): a wrong tap first (the market, asked for north) must not tick; "Turn right" until the
+ * right hand points to the sunrise; tap the school (north); tap the library before turning the compass case (must not
+ * tick "west"), then "Turn the compass case" and tap the library again. Buildings are tapped on the SVG map. */
+D['s3-directions'] = async function (page) {
+  const place = async (id) => { const svg = await svgOf(page, '0 0 400 420'); await svg.locator('[data-place="' + id + '"]').click(); };
+  await place('market');
+  if (await checked(page, 'north')) throw new Error('s3-directions: the market ticked "north"');
+  for (let k = 0; k < 4 && !(await checked(page, 'sunrise')); k++) await tap(page, '[data-role="turn-right"]');
+  await waitTask(page, 'sunrise');
+  await place('school'); await waitTask(page, 'north');
+  await place('library');
+  if (await checked(page, 'west')) throw new Error('s3-directions: "west" ticked before the compass case was turned');
+  await tap(page, '[data-role="case"]');
+  await place('library');
+  await waitAll(page, 's3-directions', ['sunrise', 'north', 'west']);
+};
+
+/* Nervous system: one wrong number first (must not tick "parts"), then the number of each part the widget asks for
+ * (read from the pure model), tapped on the picture itself; then the hot cup and the ball (the light dot runs in, then out). */
+D['s3-nervous'] = async function (page) {
+  const nv = (fn, arg) => page.evaluate(fn, arg);
+  const ask = await nv(() => Array.from(KL.widgets['s3-nervous/signal'].model.ASK));
+  const wrong = await nv((p) => (KL.widgets['s3-nervous/signal'].model.numOf(p) % 3) + 1, ask[0]);
+  await tap(page, '[data-role="nums"] [data-value="' + wrong + '"]');
+  if (await checked(page, 'parts')) throw new Error('s3-nervous: "parts" ticked after a wrong number');
+  for (const p of ask) {
+    const n = await nv((x) => KL.widgets['s3-nervous/signal'].model.numOf(x), p);
+    await tap(page, '[data-role="body"] svg .num-mark[data-num="' + n + '"] text');
+  }
+  await waitTask(page, 'parts');
+  await tap(page, '[data-role="sit"] [data-value="hot"]'); await waitTask(page, 'hot');
+  await tap(page, '[data-role="sit"] [data-value="ball"]'); await waitTask(page, 'ball');
+  await waitAll(page, 's3-nervous', ['parts', 'hot', 'ball']);
+};
 
 module.exports = D;

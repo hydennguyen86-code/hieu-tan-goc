@@ -56,4 +56,4 @@ Tổng: 42 bài SGK, gồm 37 bài lý thuyết và 5 bài thực hành. App có
 
 Phần mở rộng (ngoài TN&XH 3): `s3-materials`, `s3-states`, `s3-heat`, `s3-static`.
 
-**Nên làm tiếp:** Bài 22–23 (cơ quan thần kinh), Bài 24, Bài 26, rồi Bài 16. Mỗi bài trên đều đã có câu trong đề thi thử học kỳ 2.
+**Đã làm (07/12/2026):** `s3-use-wisely` (Bài 16), `s3-nervous` (Bài 22–23), `s3-harmful` (Bài 24), `s3-directions` (Bài 26). Nội dung nháp do Gemini soạn, Claude rà và dựng. Học kỳ 2 (Bài 13–30) còn thiếu bài ôn tập 17, 25, 30.

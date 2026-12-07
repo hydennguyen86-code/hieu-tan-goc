@@ -652,6 +652,24 @@ KL.defineManifest({
     { id: 'b7-whole-body', grade: 7, subject: 'biology', owner: 'Opus',
       title: { vi: 'Cơ thể sinh vật là một thể thống nhất', en: 'A living body works as one whole' },
       ref: { vi: 'KHTN 7 · Chương X Bài 42', en: 'Science 7 · Chapter X Lesson 42' },
-      prerequisites: [], related: ['b7-reproduction'] }
+      prerequisites: [], related: ['b7-reproduction'] },
+
+    /* TN&XH 3 học kỳ 2 (docs/RA-LOP3-LOP7.md §3). Nội dung nháp do Gemini soạn, Claude rà và dựng. Tên bài theo docs/THI-THU-HK2.md (đã đối chiếu). */
+    { id: 's3-use-wisely', grade: 3, subject: 'science', owner: 'Claude',
+      title: { vi: 'Sử dụng hợp lí thực vật và động vật', en: 'Using plants and animals wisely' },
+      ref: { vi: 'TNXH 3 · Bài 16', en: 'Nature & Society 3 · Lesson 16' },
+      prerequisites: [], related: ['s3-plant-parts', 's3-animal-parts'] },
+    { id: 's3-nervous', grade: 3, subject: 'science', owner: 'Claude',
+      title: { vi: 'Cơ quan thần kinh', en: 'The nervous system' },
+      ref: { vi: 'TNXH 3 · Bài 22–23', en: 'Nature & Society 3 · Lessons 22–23' },
+      prerequisites: [], related: ['s3-circulation'] },
+    { id: 's3-harmful', grade: 3, subject: 'science', owner: 'Claude',
+      title: { vi: 'Chất và hoạt động có hại cho cơ quan thần kinh', en: 'Things that harm the nervous system' },
+      ref: { vi: 'TNXH 3 · Bài 24', en: 'Nature & Society 3 · Lesson 24' },
+      prerequisites: ['s3-nervous'], related: [] },
+    { id: 's3-directions', grade: 3, subject: 'science', owner: 'Claude',
+      title: { vi: 'Xác định các phương', en: 'Finding the four directions' },
+      ref: { vi: 'TNXH 3 · Bài 26', en: 'Nature & Society 3 · Lesson 26' },
+      prerequisites: [], related: ['s3-day-night', 's3-climate-zones'] }
   ]
 });

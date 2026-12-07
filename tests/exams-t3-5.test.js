@@ -1828,6 +1828,9 @@ EXPECTED_LINKS['toan3-t4'] = ['m3-muldiv-100000', 'm3-clock', 'm3-money'];
 EXPECTED_LINKS['toan3-t5'] = ['m3-numbers-100000', 'm3-muldiv-100000', 'm3-data-tables', 'm3-perimeter-area'];
 /* Toán 3 tháng 5, Phần 2 (khả năng xảy ra: t3-certain, t3-impossible, t3-possible) links to the lesson "Chắc chắn, có thể, không thể". */
 EXPECTED_LINKS['toan3-t5'] = EXPECTED_LINKS['toan3-t5'].concat('m3-chance');
+/* TN&XH 3 (07/12/2026): tháng 3 links circulation and the new nervous-system lesson; tháng 4 adds the harmful-things and directions lessons. */
+EXPECTED_LINKS['tnxh3-t3'] = ['s3-circulation', 's3-nervous'];
+EXPECTED_LINKS['tnxh3-t4'] = ['s3-climate-zones', 's3-digestion', 's3-harmful', 's3-directions'];
 for (const [id] of exams) {
   test(`${id}: "Xem lại bài" links open lessons of the same grade and subject`, () => {
     const exam = get(id);
