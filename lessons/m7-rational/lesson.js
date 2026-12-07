@@ -41,20 +41,20 @@
 
   /* Figure (why): placing fractions and the opposite pair on the line */
   var figLine = (function () {
-    var s = '<svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="250" fill="#f8fafc"/>';
-    function x(v) { return 350 + v * 96.667; }
-    s += ln(50, 130, 650, 130, INK, 3.5) + '<path d="M650,130 l-11,-6 l0,12 z" fill="' + INK + '"/>';
+    /* 400-wide so every label stays >= 18 on a phone (AGENTS.md mistake 4) */
+    var s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
+    function x(v) { return 200 + v * 58; }
+    s += ln(12, 130, 388, 130, INK, 3.5) + '<path d="M390,130 l-11,-6 l0,12 z" fill="' + INK + '"/>';
     for (var v = -3; v <= 3; v += 0.5) {
       var big = v === Math.round(v);
       s += ln(x(v), 130 - (big ? 11 : 6), x(v), 130 + (big ? 11 : 6), big ? INK : MUTED, big ? 3 : 2.5);
-      if (big) s += L(x(v), 162, String(v).replace('-', '−'), INK, 18);
+      if (big) s += L(x(v), 160, String(v).replace('-', '−'), INK, 18);
     }
-    s += '<path d="M' + x(-1.5) + ',130 A145,62 0 0 1 ' + x(1.5) + ',130" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
-    s += T(350, 36, 'hai số đối cách đều 0', 'opposites: same distance to 0', { size: 16, weight: 700, fill: PURPLE });
-    s += dot(x(-1.5), 130, 6, BLUE) + L(x(-1.5), 100, '−3/2', '#1d4ed8', 18);
-    s += dot(x(1.5), 130, 6, BLUE) + L(x(1.5), 100, '3/2', '#1d4ed8', 18);
-    s += dot(x(0.5), 130, 6, ORANGE) + L(x(0.5), 196, '1/2 = 0,5', '#c2410c', 16);
-    s += T(350, 226, 'Mỗi số hữu tỉ là một điểm. Chia đơn vị thành b phần để đặt a/b (b > 0)', 'To plot a/b (b > 0), split each unit into b equal parts', { size: 16, weight: 700, fill: MUTED });
+    s += '<path d="M' + x(-1.5) + ',130 A87,60 0 0 1 ' + x(1.5) + ',130" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
+    s += T(200, 30, 'hai số đối cách đều 0', 'opposites: same distance to 0', { size: 18, weight: 800, fill: PURPLE });
+    s += dot(x(-1.5), 130, 6, BLUE) + L(x(-1.5), 192, '−3/2', '#1d4ed8', 18);
+    s += dot(x(1.5), 130, 6, BLUE) + L(x(1.5), 192, '3/2', '#1d4ed8', 18);
+    s += dot(x(0.5), 130, 6, ORANGE) + L(x(0.5), 114, '1/2 = 0,5', '#c2410c', 18);
     return s + '</svg>';
   })();
 
@@ -74,17 +74,18 @@
 
   /* Figure (why): cutting halves and thirds into sixths to add */
   var figAdd = (function () {
-    var s = '<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="280" fill="#f8fafc"/>';
-    var x0 = 110, w = 480;
+    /* 400-wide so every label stays >= 18 on a phone (AGENTS.md mistake 4) */
+    var s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
+    var x0 = 76, w = 300;
     function bar(y, frac, color) {
-      s += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="34" rx="6" fill="#ffffff" stroke="' + INK + '" stroke-width="2.5"/>';
-      s += '<rect x="' + x0 + '" y="' + y + '" width="' + (w * frac) + '" height="34" rx="6" fill="' + color + '" fill-opacity="0.55"/>';
+      s += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="28" rx="6" fill="#ffffff" stroke="' + INK + '" stroke-width="2.5"/>';
+      s += '<rect x="' + x0 + '" y="' + y + '" width="' + (w * frac) + '" height="28" rx="6" fill="' + color + '" fill-opacity="0.55"/>';
     }
-    bar(60, 1 / 2, BLUE); bar(120, 1 / 3, ORANGE); bar(180, 5 / 6, GREEN);
-    for (var k = 1; k < 6; k++) s += ln(x0 + k * 80, 50, x0 + k * 80, 224, MUTED, 2.5, '5 5');
-    s += L(60, 82, '1/2', '#1d4ed8', 18) + L(60, 142, '1/3', '#c2410c', 18) + L(60, 202, '5/6', '#14532d', 18);
-    s += L(x0 + 120, 240, '3/6', '#14532d', 16) + L(x0 + 320, 240, '2/6', '#14532d', 16);
-    s += T(350, 266, '1/2 + 1/3 = 3/6 + 2/6 = 5/6', '1/2 + 1/3 = 3/6 + 2/6 = 5/6', { size: 17, weight: 800, fill: INK });
+    bar(22, 1 / 2, BLUE); bar(68, 1 / 3, ORANGE); bar(114, 5 / 6, GREEN);
+    for (var k = 1; k < 6; k++) s += ln(x0 + k * 50, 14, x0 + k * 50, 152, MUTED, 2.5, '5 5');
+    s += L(38, 43, '1/2', '#1d4ed8', 18) + L(38, 89, '1/3', '#c2410c', 18) + L(38, 135, '5/6', '#14532d', 18);
+    s += L(x0 + 75, 176, '3/6', '#14532d', 18) + L(x0 + 200, 176, '2/6', '#14532d', 18);
+    s += L(200, 206, '1/2 + 1/3 = 3/6 + 2/6 = 5/6', INK, 18);
     return s + '</svg>';
   })();
 
