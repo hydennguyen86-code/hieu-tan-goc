@@ -79,3 +79,68 @@ test('real speed of sound: about 340 m/s, thunder 3 s away is about 1 km', () =>
 test('drawing stays physical: neighbours never overtake each other', () => {
   m.AMPS.forEach((a) => m.FREQS.forEach((f) => assert.ok(m.strain(a.px, m.V_DISP, f.disp) < 0.7, a.id + '/' + f.id)));
 });
+
+/* Ideas added 07/12/2026 (OpenSciEd 8.2 Sound Waves, idea only; see docs/spec-lop7/p7-sound.md). */
+const lesson = KL.lessons['p7-sound'];
+const S = lesson.steps;
+const checkQ = (id) => S.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).find((q) => q.id === id);
+const NEW = {
+  'p7-snd-c-revise-model': checkQ('p7-snd-c-revise-model'),
+  'p7-snd-whatif-water': S.practice.questions.find((q) => q.id === 'p7-snd-whatif-water'),
+  'p7-snd-a-fish': S.apply.questions.find((q) => q.id === 'p7-snd-a-fish'),
+};
+const VI_MARKS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+function allBi(v, out) {
+  if (!v || typeof v !== 'object') return out;
+  if (typeof v.vi === 'string' && typeof v.en === 'string') { out.push(v); return out; }
+  Object.keys(v).forEach((k) => { if (k !== 'svg') allBi(v[k], out); });
+  return out;
+}
+
+test('new items exist in the right step and right place; old ids are untouched', () => {
+  Object.keys(NEW).forEach((id) => assert.ok(NEW[id], id + ' missing'));
+  const ids = S.why.blocks.map((b) => b.type === 'check' ? b.question.id : b.type + ':' + (b.kind || ''));
+  assert.equal(ids[ids.indexOf('p7-snd-c-revise-model') - 1], 'callout:myth', 'revise-model check comes right after the "speaker blows air" myth');
+  assert.equal(ids[ids.indexOf('p7-snd-c-revise-model') + 1], 'c-travel');
+  assert.ok(S.why.blocks.length <= 14);
+  const p = S.practice.questions.map((q) => q.id);
+  assert.equal(p[p.indexOf('p7-snd-whatif-water') - 1], 'p-media');
+  const a = S.apply.questions.map((q) => q.id);
+  assert.equal(a[a.indexOf('p7-snd-a-fish') - 1], 'a-desk');
+  ['p-wind', 'p-louder-faster', 'p-graphs', 'p-sort', 'p-bell', 'p-freq', 'p-media'].forEach((id) => assert.ok(p.indexOf(id) >= 0, id));
+  ['a-thunder', 'a-desk', 'a-ears', 'a-whistle'].forEach((id) => assert.ok(a.indexOf(id) >= 0, id));
+  assert.ok(checkQ('c-travel') && checkQ('c-loud-speed'));
+  assert.equal(NEW['p7-snd-whatif-water'].kind, 'what-if');
+});
+
+test('new mcqs: exactly one right answer, every text bilingual, no Vietnamese marks in English', () => {
+  Object.keys(NEW).forEach((id) => {
+    const q = NEW[id];
+    assert.equal(q.type, 'mcq');
+    assert.equal(q.options.filter((o) => o.correct).length, 1, id);
+    assert.ok(q.options.every((o) => o.feedback && o.feedback.vi && o.feedback.en), id + ' feedback');
+    allBi(q, []).forEach((b) => {
+      assert.ok(b.vi.trim() && b.en.trim(), id + ' empty text');
+      assert.ok(!VI_MARKS.test(b.en), id + ' Vietnamese mark in en: ' + b.en);
+    });
+  });
+});
+
+test('new pictures: marked "Minh hoạ", labels at least size 18, physics as described', () => {
+  Object.keys(NEW).forEach((id) => {
+    const svg = NEW[id].figure.svg;
+    assert.match(svg, /Minh hoạ/, id);
+    const sizes = [...svg.matchAll(/<text class="vi"[^>]*font-size="(\d+)"/g)].map((m) => +m[1]);
+    assert.ok(sizes.length >= 3 && sizes.every((s) => s >= 18), id + ' label sizes ' + sizes);
+    assert.ok(!VI_MARKS.test(NEW[id].figure.alt.en));
+  });
+  const m = NEW['p7-snd-c-revise-model'];
+  assert.match(m.prompt.vi, /âm trầm rất to/, 'keep the condition: low and very loud');
+  assert.match(m.figure.svg, /Mô hình A/); assert.match(m.figure.svg, /Mô hình B/);
+  assert.match(m.figure.svg, /stroke-dasharray="4 3"/, 'model B shows the flame swinging both ways (dashed ghosts)');
+  const w = NEW['p7-snd-whatif-water'].figure.svg;
+  assert.match(w, /Trong không khí: nhỏ hơn/); assert.doesNotMatch(w, /Trên không khí/);
+  assert.match(w, /Dưới nước: to, rõ hơn/);
+  assert.match(NEW['p7-snd-a-fish'].options[1].feedback.vi, /1 500 m\/s/, 'same water speed as the bar chart');
+  assert.ok(JSON.stringify(lesson).indexOf('≈ 1 500 m/s') >= 0, 'the bar chart picMedium still says ≈ 1 500 m/s');
+});

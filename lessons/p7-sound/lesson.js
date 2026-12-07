@@ -214,6 +214,73 @@
     mBar(144, ['không khí', 'air'], 16, ['≈ 340 m/s', '≈ 340 m/s'], '#93c5fd') +
     mBar(198, ['chân không', 'vacuum'], 0, ['✗ không truyền', '✗ does not carry it'], '', false), 230);
 
+  /* ---------- Added 07/12/2026 (idea only from OpenSciEd 8.2 Sound Waves, CC BY-NC 4.0; words and pictures our own) ---------- */
+  var DIAG = { size: 18, weight: 800, fill: MUTED, anchor: 'end' };
+  function earAt(x, y, k) { return '<g transform="translate(' + x + ',' + y + ') scale(' + k + ')">' + ear(0, 0) + '</g>'; }
+  /** Arc of a wave front centred (cx, cy), radius r, facing right, half-angle `deg` (degrees). */
+  function front(cx, cy, r, deg, color, w, dash, op) {
+    var a = deg * Math.PI / 180, x = (cx + r * Math.cos(a)).toFixed(1), dy = r * Math.sin(a);
+    return '<path d="M' + x + ',' + (cy - dy).toFixed(1) + ' A' + r + ',' + r + ' 0 0 1 ' + x + ',' + (cy + dy).toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="' + w + '"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : '') + (op ? ' opacity="' + op + '"' : '') + ' stroke-linecap="round"/>';
+  }
+  /** Half-angle that keeps a front of radius r inside a band of half-height h (max `cap` degrees). */
+  function fitDeg(r, h, cap) { return Math.min(cap, Math.asin(Math.min(1, h / r)) * 180 / Math.PI); }
+  function candle(x, base, flame) {   // body x-8..x+8 from `base` down 28 px; `flame` = path of the flame
+    return '<rect x="' + (x - 8) + '" y="' + base + '" width="16" height="28" rx="3" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>' + ln(x, base, x, base - 4, INK, 2) + flame;
+  }
+  function flameAt(x, y, lean, style) {   // flame from wick top (x, y); lean > 0 bends to the right
+    return '<path d="M' + (x - 6) + ',' + y + ' Q' + (x - 6 + lean * 0.4) + ',' + (y - 14) + ' ' + (x + lean) + ',' + (y - 24) + ' Q' + (x + 6 + lean * 0.4) + ',' + (y - 10) + ' ' + (x + 6) + ',' + y + ' Z" ' + style + '/>';
+  }
+  /** Dots of air with compressions and rarefactions along x0..x1 (columns of 3, like picPush). */
+  function bands(x0, x1, cy, cycles, strength) {
+    var xs = [], n = Math.round((x1 - x0) / 11);
+    for (var i = 0; i <= n; i++) { var u = i / n; xs.push(+(x0 + (x1 - x0) * u - strength * Math.sin(2 * Math.PI * cycles * u)).toFixed(1)); }
+    return airCols(xs, cy);
+  }
+  /* why: two models of how sound travels, tested by a candle in front of a speaker playing a loud low note */
+  var picModels = pic(
+    '<rect x="6" y="8" width="388" height="134" rx="12" fill="#fef2f2" stroke="' + RED + '" stroke-width="2"/>' +
+    T(18, 34, 'Mô hình A: gió thổi đi', 'Model A: air blows across', { size: 18, weight: 800, fill: RED, anchor: 'start' }) + T(386, 34, 'Minh hoạ', 'Diagram', DIAG) +
+    speaker(14, 104, 0) + arr(74, 78, 318, 78, RED, 4) + arr(74, 96, 318, 96, RED, 4) +
+    candle(200, 112, flameAt(200, 112, 30, 'fill="#f97316" stroke="#c2410c" stroke-width="1.5"')) + earAt(330, 66, 0.62) +
+    '<rect x="6" y="152" width="388" height="138" rx="12" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>' +
+    T(18, 178, 'Mô hình B: rung tại chỗ', 'Model B: vibrates in place', { size: 18, weight: 800, fill: GREEN, anchor: 'start' }) +
+    speaker(14, 252, 6) + bands(72, 168, 252, 2, 9) + bands(238, 316, 252, 1.6, 8) + dbl(116, 282, 18, ORANGE) +
+    candle(200, 258, flameAt(200, 258, -14, 'fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"') +
+      flameAt(200, 258, 14, 'fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"') + flameAt(200, 258, 0, 'fill="#f97316" stroke="#c2410c" stroke-width="1.5"')) +
+    dbl(200, 222, 22, ORANGE) + earAt(334, 220, 0.62), 298);
+
+  /* apply: a foot stamps on the bank, the vibration goes through the soil, then the pond water, to the fish */
+  function fish(x, y, dir, tilt) {   // dir 1 = facing right
+    return '<g transform="translate(' + x + ',' + y + ') rotate(' + tilt + ') scale(' + dir + ',1)"><path d="M-16,0 L-28,-9 L-28,9 Z" fill="#f59e0b"/><ellipse cx="0" cy="0" rx="17" ry="9" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><circle cx="9" cy="-2" r="2.2" fill="' + INK + '"/></g>';
+  }
+  var picFish = pic(
+    '<polygon points="164,112 392,112 392,206 228,206" fill="#bae6fd"/>' + ln(164, 112, 392, 112, '#0284c7', 3) +
+    '<polygon points="8,92 150,92 228,206 392,206 392,232 8,232" fill="#a16207"/>' +
+    '<rect x="64" y="34" width="22" height="42" rx="6" fill="#475569"/><ellipse cx="84" cy="83" rx="24" ry="9" fill="#334155"/>' +
+    '<path d="M44,88 q-8,-8 -4,-18 M112,88 q8,-8 4,-18" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-linecap="round"/>' +
+    [32, 56, 80].map(function (r) { return '<path d="M' + (76 + r * Math.cos(25 * Math.PI / 180)).toFixed(1) + ',' + (92 + r * Math.sin(25 * Math.PI / 180)).toFixed(1) +
+      ' A' + r + ',' + r + ' 0 0 1 ' + (76 + r * Math.cos(145 * Math.PI / 180)).toFixed(1) + ',' + (92 + r * Math.sin(145 * Math.PI / 180)).toFixed(1) + '" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="6 5"/>'; }).join('') +
+    [30, 60, 90, 120].map(function (r) { return front(178, 160, r, fitDeg(r, 40, 60), BLUE, 3); }).join('') +
+    fish(300, 136, 1, -18) + fish(318, 184, 1, 16) +
+    '<rect x="14" y="170" width="124" height="52" rx="10" fill="#fef3c7" stroke="#78350f" stroke-width="2"/>' +
+    T(76, 192, 'Đất (rắn)', 'Soil (solid)', { size: 18, weight: 800, fill: '#78350f' }) +
+    T(286, 68, 'Nước ao (lỏng)', 'Pond water (liquid)', { size: 18, weight: 800, fill: '#0369a1' }) + T(386, 26, 'Minh hoạ', 'Diagram', DIAG), 240);
+
+  /* practice: two pebbles tapped together, heard through air and then underwater (same distance) */
+  function pebbles(x, cy) {
+    return '<ellipse cx="' + (x - 12) + '" cy="' + cy + '" rx="14" ry="10" fill="#94a3b8" stroke="#475569" stroke-width="2"/><ellipse cx="' + (x + 13) + '" cy="' + cy + '" rx="12" ry="9" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>' +
+      ln(x, cy - 14, x, cy - 22, ORANGE, 2.5) + ln(x - 8, cy - 13, x - 13, cy - 20, ORANGE, 2.5) + ln(x + 8, cy - 13, x + 13, cy - 20, ORANGE, 2.5);
+  }
+  var picPool = pic(
+    '<rect x="6" y="8" width="388" height="134" rx="12" fill="#f0f9ff" stroke="#94a3b8" stroke-width="2"/>' +
+    T(18, 34, 'Trong không khí: nhỏ hơn', 'In air: quieter', { size: 18, weight: 800, fill: INK, anchor: 'start' }) + T(386, 34, 'Minh hoạ', 'Diagram', DIAG) +
+    pebbles(56, 104) + [44, 88, 132, 176, 220].map(function (r, i) { return front(80, 104, r, fitDeg(r, 30, 40), '#7dd3fc', 2.5, '6 6', (1 - i * 0.16).toFixed(2)); }).join('') + earAt(334, 70, 0.62) +
+    '<rect x="6" y="152" width="388" height="138" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>' +
+    T(18, 178, 'Dưới nước: to, rõ hơn', 'Underwater: louder, clearer', { size: 18, weight: 800, fill: '#0c4a6e', anchor: 'start' }) +
+    [[300, 170], [316, 186], [290, 194]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="none" stroke="#fff" stroke-width="2"/>'; }).join('') +
+    pebbles(56, 250) + [44, 88, 132, 176, 220].map(function (r) { return front(80, 250, r, fitDeg(r, 30, 40), ORANGE, 4.5); }).join('') + earAt(334, 216, 0.62), 298);
+
   /* Summary map: sound wave in the middle, five picture branches */
   var figMap2 = (function () {
     function cell(x, y, inner, vi, en, stroke, w) {
@@ -242,7 +309,7 @@
 
   KL.registerLesson({
     id: 'p7-sound',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Âm thanh không phải không khí bay từ loa tới tai. Vậy thứ gì đang bay? Và vì sao ngoài vũ trụ lại im phăng phắc?', en: 'Sound is not air flying from the speaker to your ear. So what does travel? And why is outer space completely silent?' },
 
@@ -334,9 +401,18 @@
           ] },
           { type: 'figure', svg: figWave,
             alt: { vi: 'Trên: các hàng hạt không khí trước loa có chỗ dồn sát (vùng nén) và chỗ thưa (vùng dãn); mũi tên xanh lá cho thấy dao động truyền đi, mũi tên đỏ hai chiều cho thấy mỗi lớp chỉ lắc tại chỗ. Dưới: đồ thị dao động hình sin, ghi chú đây chỉ là cách biểu diễn.', en: 'Top: rows of air particles in front of a speaker with crowded spots (compressions) and sparse spots (rarefactions); a green arrow shows the vibration travelling, a two-way red arrow shows each layer only shaking in place. Bottom: a wavy vibration graph, labelled as only a way of showing it.' },
-            caption: { vi: 'Trong không khí, các hạt dao động dọc theo đúng hướng sóng truyền (sóng dọc). Đường lượn sóng chỉ là đồ thị.', en: 'In air the particles vibrate along the same direction the wave travels (a longitudinal wave). The wavy line is only a graph.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Hình "hàng hạt" là **mô hình** đơn giản. Phân tử thật nhỏ hơn nhiều và luôn chạy lung tung. Hình chỉ vẽ phần **lắc thêm** do âm, phóng to lên. Khi nói chuyện, phần lắc này nhỏ hơn bề dày sợi tóc rất nhiều.', en: 'The "rows of particles" picture is a simple **model**. Real molecules are far smaller and always darting around. It only draws the **extra shaking** caused by sound, enlarged. For normal talking, this shaking is far smaller than the width of a hair.' } },
+            caption: { vi: 'Trong không khí, các hạt dao động dọc theo đúng hướng sóng truyền (sóng dọc). Đường lượn sóng chỉ là đồ thị. Hình "hàng hạt" là **mô hình** đơn giản. Phân tử thật nhỏ hơn nhiều và luôn chạy lung tung. Hình chỉ vẽ phần **lắc thêm** do âm, phóng to lên. Khi nói chuyện, phần lắc này nhỏ hơn bề dày sợi tóc rất nhiều.', en: 'In air the particles vibrate along the same direction the wave travels (a longitudinal wave). The wavy line is only a graph. The "rows of particles" picture is a simple **model**. Real molecules are far smaller and always darting around. It only draws the **extra shaking** caused by sound, enlarged. For normal talking, this shaking is far smaller than the width of a hair.' } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Loa thổi không khí bay tới tai."** Không đúng. Nếu vậy, nghe nhạc cả buổi thì phải có gió thổi mãi từ loa ra. Hạt đỏ chỉ lắc quanh vạch đứt, không rời đi.', en: '**"The speaker blows air over to your ear."** Not true. If it did, an evening of music would mean a steady wind from the speaker. The red particle only shakes about its dashed mark and never leaves.' } },
+          { type: 'check', question: { id: 'p7-snd-c-revise-model', type: 'mcq',
+            prompt: { vi: 'Đặt ngọn nến trước loa đang phát âm trầm rất to: ngọn lửa chỉ lay qua lại tại chỗ, không bị thổi nghiêng hẳn sang một bên. Bằng chứng này loại mô hình nào?', en: 'Place a candle before a speaker playing a loud, low sound: the flame only wobbles back and forth and is not blown steadily aside. Which model does this rule out?' },
+            figure: { svg: picModels,
+              alt: { vi: 'Hình minh hoạ hai mô hình: mô hình A vẽ luồng gió thổi nghiêng ngọn nến; mô hình B vẽ vùng nén dãn, các lớp khí dao động tại chỗ làm ngọn nến lay qua lại.', en: 'Diagram comparing two models: Model A shows wind blowing a candle flame aside; Model B shows compressions and rarefactions making the flame wobble in place.' } },
+            options: [
+              { text: { vi: 'Loại mô hình A: không khí không bay thành luồng gió từ loa tới tai', en: 'Rules out Model A: air does not blow as a wind from speaker to ear' }, correct: true, feedback: { vi: 'Nếu không khí bay thành luồng gió thì ngọn nến phải nghiêng hẳn sang phải. Lửa lay qua lại khớp mô hình B: các lớp khí dao động tại chỗ.', en: 'A steady wind would tilt the flame one way. Wobbling back and forth matches Model B: air layers vibrate in place.' } },
+              { text: { vi: 'Loại mô hình B: các lớp không khí không hề dao động khi loa phát', en: 'Rules out Model B: air layers do not vibrate when the speaker plays' }, feedback: { vi: 'Ngọn lửa lay qua lại chính là bằng chứng lớp không khí trước loa đang dao động qua lại tại chỗ, ủng hộ mô hình B.', en: 'The flame wobbling back and forth is direct evidence that air layers vibrate in place, supporting Model B.' } },
+              { text: { vi: 'Loại cả hai mô hình: âm thanh truyền đi không cần không khí', en: 'Rules out both models: sound travels without needing any air' }, feedback: { vi: 'Nếu không cần không khí thì ngọn nến trước loa sẽ đứng im hoàn toàn. Hơn nữa thí nghiệm hút chân không đã cho thấy âm cần môi trường.', en: 'Without air moving, the flame would not wobble. Also, the vacuum experiment proved sound needs a medium.' } }
+            ],
+            explain: { vi: 'Ngọn nến chỉ lay qua lại chứng tỏ không khí dao động tại chỗ và chuyền dao động (mô hình B), chứ không thổi thành gió đi xa (mô hình A).', en: 'The wobbling flame shows air vibrates in place and passes the vibration on (Model B), rather than blowing as a wind (Model A).' } } },
           { type: 'check', question: { id: 'c-travel', type: 'mcq',
             prompt: { vi: 'Khi con nghe tiếng cô giáo giảng bài, thứ gì đã đi từ miệng cô tới tai con?', en: 'When you hear your teacher speaking, what has travelled from her mouth to your ear?' },
             options: [
@@ -482,7 +558,17 @@
               { text: { vi: 'Thép', en: 'Steel' } }
             ],
             wrongFeedback: { vi: 'Con nhớ lại biểu đồ thanh: chất khí chậm nhất, chất lỏng nhanh hơn, chất rắn cứng như thép nhanh nhất.', en: 'Remember the bar chart: gas is slowest, liquid faster, a stiff solid like steel fastest.' },
-            explain: { vi: 'Không khí khoảng 340 m/s, nước khoảng 1 500 m/s, thép hơn 5 000 m/s.', en: 'Air about 340 m/s, water about 1,500 m/s, steel over 5,000 m/s.' } }
+            explain: { vi: 'Không khí khoảng 340 m/s, nước khoảng 1 500 m/s, thép hơn 5 000 m/s.', en: 'Air about 340 m/s, water about 1,500 m/s, steel over 5,000 m/s.' } },
+          { id: 'p7-snd-whatif-water', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Ở bể bơi, bạn gõ hai viên sỏi vào nhau khi con ở trên mặt nước, rồi gõ lại khi cả hai cùng lặn dưới nước. Con nghe thấy khác gì?', en: 'At a pool, a friend taps two pebbles together while you are above water, then again while you both dive underwater. How does the sound differ?' },
+            figure: { svg: picPool,
+              alt: { vi: 'Hình minh hoạ gõ hai viên sỏi: khung trên trong không khí sóng mờ tới tai; khung dưới trong nước bể bơi sóng đậm, tiếng nghe to và rõ hơn.', en: 'Diagram of tapping two pebbles: top panel in air shows faint waves to the ear; bottom panel underwater shows strong waves, sounding louder and clearer.' } },
+            options: [
+              { text: { vi: 'Dưới nước nghe tiếng gõ rõ và to hơn hẳn so với trên mặt nước', en: 'Underwater the tapping sounds clearly louder and sharper than above water' }, correct: true, feedback: { vi: 'Nước truyền dao động âm tốt hơn không khí nên khi lặn dưới nước, tai nhận được tiếng gõ sỏi rõ và to hơn.', en: 'Water carries sound vibrations better than air, so underwater your ears hear the pebble tap much louder and clearer.' } },
+              { text: { vi: 'Dưới nước hoàn toàn không nghe thấy gì vì nước chặn hết sóng âm', en: 'Underwater you hear nothing at all because water blocks all sound waves' }, feedback: { vi: 'Nước không chặn sóng âm. Ngược lại, chất lỏng truyền âm rất tốt nên tiếng gõ sỏi dưới nước nghe rõ hơn.', en: 'Water does not block sound. On the contrary, liquids carry sound well, so the tap sounds clearer underwater.' } },
+              { text: { vi: 'Nghe nhỏ hơn hẳn vì nước đặc làm tiếng gõ bị cản yếu đi', en: 'It sounds much quieter because dense water dampens and weakens the tap' }, feedback: { vi: 'Các hạt nước ở gần nhau hơn hạt không khí nên truyền dao động hiệu quả hơn, khiến tiếng gõ nghe to và rõ hơn.', en: 'Water particles sit closer together than air particles, passing vibrations more effectively so the tap sounds louder and clearer.' } }
+            ],
+            explain: { vi: 'Đổi môi trường từ không khí sang nước (chất lỏng) giúp dao động âm truyền tới tai tốt hơn, nên tiếng gõ sỏi nghe to và rõ hơn hẳn.', en: 'Switching the medium from air to liquid water carries sound vibrations to your ears better, making the pebble tap much louder and clearer.' } }
         ]
       },
 
@@ -509,6 +595,16 @@
             ],
             explain: { vi: 'Âm truyền được qua chất rắn, lỏng, khí. Ở chất rắn như gỗ, kim loại, âm thường đi nhanh hơn và ít yếu đi hơn.', en: 'Sound travels through solids, liquids and gases. In solids such as wood and metal it is usually faster and weakens less.' } },
 
+          { id: 'p7-snd-a-fish', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Khi có người bước mạnh hoặc dậm chân trên bờ đất, đàn cá đang bơi dưới ao giật mình chạy tản ra. Dao động âm đã truyền qua những môi trường nào tới cá?', en: 'When someone stamps hard on the earthen bank, fish in the pond dart away. Which media did the sound vibration travel through to reach the fish?' },
+            figure: { svg: picFish,
+              alt: { vi: 'Hình minh hoạ bàn chân dậm trên bờ đất, sóng âm lan qua đất (rắn) rồi sang nước ao (lỏng) tới đàn cá dưới nước.', en: 'Diagram showing a foot stamping on a soil bank, with sound waves travelling through soil (solid) into pond water (liquid) to the fish.' } },
+            options: [
+              { text: { vi: 'Qua đất (chất rắn) rồi truyền tiếp sang nước ao (chất lỏng)', en: 'Through the soil (solid) and then into the pond water (liquid)' }, correct: true, feedback: { vi: 'Tiếng dậm chân làm bờ đất dao động, dao động truyền từ đất sang nước ao rồi tới cơ quan cảm nhận của cá.', en: 'The stamp vibrates the soil, and that vibration passes into the pond water and reaches the fish.' } },
+              { text: { vi: 'Chỉ truyền qua không khí, vì âm thanh không đi được trong nước', en: 'Only through air, because sound cannot travel in water' }, feedback: { vi: 'Nước là chất lỏng truyền âm rất tốt, nhanh khoảng 1 500 m/s, nhanh gấp hơn 4 lần trong không khí.', en: 'Water carries sound very well, at about 1,500 m/s, over four times faster than in air.' } },
+              { text: { vi: 'Truyền thẳng qua chân không nằm giữa bờ đất và đáy ao', en: 'Straight through a vacuum between the bank and the pond bottom' }, feedback: { vi: 'Giữa bờ đất và nước ao không có chân không, và chân không cũng không hề truyền được sóng âm.', en: 'There is no vacuum between bank and water, and a vacuum cannot carry sound waves anyway.' } }
+            ],
+            explain: { vi: 'Sóng âm truyền qua chất rắn (bờ đất) rồi chuyền tiếp sang chất lỏng (nước ao) nên cá dưới nước vẫn cảm nhận được tiếng bước chân.', en: 'Sound travels through the solid bank and passes into the liquid water, so fish underwater detect the footsteps.' } },
           { id: 'a-ears', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Bạn của con thích đeo tai nghe vặn thật to suốt nhiều giờ. Lời khuyên nào đúng nhất về mặt khoa học?', en: 'Your friend likes wearing earphones turned up very loud for hours. Which advice is most scientifically right?' },
             options: [
