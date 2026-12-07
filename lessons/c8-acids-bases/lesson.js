@@ -58,7 +58,7 @@
   }
 
   KL.registerLesson({
-    id: 'c8-acids-bases', version: 5, minutes: 22,
+    id: 'c8-acids-bases', version: 6, minutes: 22,
     summary: q('Giấy quỳ đổi màu thế nào trong nước chanh? Con dùng màu và pH để phân loại dung dịch.',
       'How does litmus change in lemon juice? Use colour and pH to classify solutions.'),
     terms: [q('acid', 'acid'), q('base', 'base'), q('kiềm', 'alkali'), q('giấy quỳ tím', 'purple litmus paper'),
@@ -148,13 +148,14 @@
             ], q('Phản ứng trung hoà giữa acid và base tạo muối và nước.', 'Neutralisation between an acid and a base produces salt and water.')), {
             figure: {
               svg: card(
-                label(200, 26, 'Phản ứng hoá học (c8-reactions) → Trung hoà', 'Chemical reaction (c8-reactions) → Neutralisation', GREEN, 14) +
-                rect(16, 48, 108, 60, '#fee2e2') + label(70, 76, 'Acid', 'Acid', RED, 16) + label(70, 98, '(H⁺)', '(H⁺)', RED, 14) +
-                label(144, 84, '+', '+', INK, 22) +
-                rect(164, 48, 108, 60, '#dbeafe') + label(218, 76, 'Base', 'Base', BLUE, 16) + label(218, 98, '(OH⁻)', '(OH⁻)', BLUE, 14) +
-                KL.svg.arrow(280, 78, 314, 78, INK) +
-                rect(322, 48, 64, 60, '#dcfce7') + label(354, 84, '?', '?', GREEN, 24) +
-                label(200, 148, 'Chất phản ứng → Sản phẩm mới (không còn tính acid/base)', 'Reactants → New products (no longer acidic/basic)', INK, 13), 178),
+                label(200, 34, 'Phản ứng hoá học → Trung hoà', 'Chemical reaction → Neutralisation', GREEN, 20) +
+                rect(16, 74, 108, 80, '#fee2e2') + label(70, 106, 'Acid', 'Acid', RED, 22) + label(70, 138, '(H⁺)', '(H⁺)', RED, 20) +
+                label(144, 122, '+', '+', INK, 26) +
+                rect(164, 74, 108, 80, '#dbeafe') + label(218, 106, 'Base', 'Base', BLUE, 22) + label(218, 138, '(OH⁻)', '(OH⁻)', BLUE, 20) +
+                KL.svg.arrow(280, 114, 314, 114, INK) +
+                rect(322, 74, 64, 80, '#dcfce7') + label(354, 124, '?', '?', GREEN, 28) +
+                label(200, 190, 'Chất phản ứng → Sản phẩm mới', 'Reactants → New products', INK, 20) +
+                label(200, 240, 'không còn tính acid/base', 'no longer acidic/basic', INK, 20), 280),
               alt: q('Sơ đồ nối phản ứng hoá học với phản ứng trung hoà: Acid (H⁺) + Base (OH⁻) tạo sản phẩm mới.', 'Diagram linking chemical reactions to neutralisation: Acid (H⁺) + Base (OH⁻) forms new products.')
             }
           })

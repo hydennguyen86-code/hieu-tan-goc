@@ -353,7 +353,7 @@
 
   KL.registerLesson({
     id: 'b7-plant-transport',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: q('Cây không có tim, vậy sao nước từ đất leo được lên tận ngọn? Lá “thở” qua đâu, và đường do lá làm ra đi xuống củ bằng cách nào?',
       'A plant has no heart, so how does water from the soil climb to the very top? How does a leaf "breathe", and how does the sugar it makes get down to a tuber?'),

@@ -58,7 +58,7 @@
     label(110, 254, 'M = F × d') + label(289, 254, 'F₁d₁ = F₂d₂'), 278);
 
   KL.registerLesson({
-    id: 'p8-lever', version: 5, minutes: 33,
+    id: 'p8-lever', version: 6, minutes: 33,
     summary: q('Vì sao tay nắm cửa nằm xa bản lề? Con dùng mô hình để xem lực và khoảng cách cùng làm vật quay thế nào.', 'Why is a door handle far from its hinges? Use a model to see how force and distance work together to turn things.'),
     terms: [
       q('trục quay', 'axis of rotation'), q('điểm tựa', 'fulcrum'), q('giá của lực', 'line of action'),
@@ -159,13 +159,15 @@
             o('Chỗ nào cũng như nhau.', 'Anywhere in the tray.', 'Trọng lượng giữ nguyên nhưng moment đổi theo vị trí.', 'The weight stays the same but its moment changes with position.')
           ], 'Trục bánh xe là điểm tựa. Đặt tải gần trục làm giảm cánh tay đòn của tải.', 'The wheel axle is the fulcrum. Putting the load closer shortens the load arm.',
           plot(S.card(
-            label(200, 26, 'Đòn bẩy xe cút kít ↔ Hệ vận động (Sinh 8)', 'Wheelbarrow lever ↔ Locomotor system (Bio 8)', BLUE, 14) +
-            '<path d="M56,104H344" stroke="#334155" stroke-width="6" stroke-linecap="round"/>' +
-            '<circle cx="66" cy="118" r="16" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>' +
-            label(66, 154, 'O (trục)', 'O (axle)', GOLD, 13) +
-            S.arrow(144, 52, 144, 98, RED, 4) + label(144, 44, 'Vật (d₁ ngắn)', 'Load (short d₁)', RED, 13) +
-            S.arrow(326, 152, 326, 108, BLUE, 4) + label(318, 174, 'Tay nâng (d₂ dài)', 'Handles (long d₂)', BLUE, 13) +
-            label(200, 202, 'd₁ ngắn → lực nâng F₂ nhỏ (giống đòn bẩy xương – cơ)', 'Shorter d₁ → smaller lift F₂ (like bones & muscles)', INK, 13), 218),
+            label(200, 30, 'Đòn bẩy xe cút kít', 'Wheelbarrow lever', BLUE, 20) +
+            label(200, 78, '↔ Hệ vận động (Sinh 8)', '↔ Locomotor system (Bio 8)', BLUE, 20) +
+            '<path d="M56,180H344" stroke="#334155" stroke-width="6" stroke-linecap="round"/>' +
+            '<circle cx="66" cy="194" r="16" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>' +
+            label(66, 236, 'O (trục)', 'O (axle)', GOLD, 18) +
+            S.arrow(144, 148, 144, 174, RED, 4) + label(144, 122, 'Vật (d₁ ngắn)', 'Load (short d₁)', RED, 18) +
+            S.arrow(326, 232, 326, 186, BLUE, 4) + label(286, 262, 'Tay nâng (d₂ dài)', 'Handles (long d₂)', BLUE, 18) +
+            label(200, 316, 'd₁ ngắn → lực nâng F₂ nhỏ', 'Shorter d₁ → smaller lift F₂', INK, 18) +
+            label(200, 362, '(giống đòn bẩy xương – cơ)', '(like bones & muscles)', INK, 18), 398),
             'Sơ đồ đòn bẩy xe cút kít nối với nguyên tắc đòn bẩy ở hệ vận động: điểm tựa O ở trục bánh xe, vật gần O có cánh tay đòn d₁ ngắn nên tay nâng xa O cần lực nhỏ hơn.',
             'Wheelbarrow lever diagram linked to body levers: fulcrum O at the wheel axle, load close to O has short arm d₁ so handles farther from O need less lifting force.'))
         ],
