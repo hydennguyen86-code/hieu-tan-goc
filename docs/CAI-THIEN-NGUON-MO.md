@@ -48,7 +48,7 @@ Claude đã đọc nội dung hiện tại của từng bài đợt 1 trước k
    - (a) −2 + (−5): đổi dấu số thứ hai. Kết quả âm hay dương, cách 0 bao xa?
    - (b) −1/2 + 1/3: đổi sang phân số. Kết quả nằm giữa hai số nguyên nào?
    - Bé đoán dấu và vị trí trên trục số trước khi tính.
-3. **Câu tìm lỗi** (`find-error`): bạn tính −3/4 + 1/2 = −2/2 vì "cộng tử với tử, mẫu với mẫu". Bé chỉ chỗ sai bằng hình trục số chia phần tư.
+3. **Câu tìm lỗi** (`find-error`): bạn tính −3/4 + 1/2 = (−3 + 1)/(4 + 2) = −2/6 vì "cộng tử với tử, mẫu với mẫu". Bé chỉ chỗ sai bằng hình trục số chia phần tư.
 
 **Cần kiểm SGK:** bài 1 và bài 2 Toán 7 tập một KNTT có dùng mũi tên trên trục số không. Nếu SGK không dùng, hình vẫn được dùng như cách giải thích thêm, chữ phải dùng đúng thuật ngữ SGK ("số đối", "quy đồng mẫu số").
 
