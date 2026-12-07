@@ -158,6 +158,47 @@
     [['1/2', 50], ['1/3', 150], ['1/2', 250], ['1/4', 350]].map(function (p) { return T(p[1], 146, p[0], p[0], { size: 24, weight: 800, fill: INK }); }).join('') +
     [['bánh', 'cake', 50], ['thanh', 'bar', 150], ['bi', 'marbles', 250], ['dây', 'string', 350]].map(function (p) { return T(p[2], 186, p[0], p[1], { size: 22, weight: 700, fill: MUTED }); }).join(''), 230);
 
+  /* ---------- Added 2026-12 (ideas from IM K–12 Math grade 3 unit 5, own words and pictures) ---------- */
+  /* same 1/4, two shapes: 4 strips and 4 small squares of the same paper; dashed lines show both shaded parts are two 28×56 halves */
+  var picSameQuarter = (function () {
+    var s = '', i, P = '#fef3c7', O = '#f59e0b', SW = '3.5';
+    function sq(x, y, w, h, fill) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + STROKE + '" stroke-width="' + SW + '"/>'; }
+    for (i = 0; i < 4; i++) s += sq(24 + i * 28, 24, 28, 112, i === 0 ? O : P);
+    for (i = 0; i < 4; i++) s += sq(264 + (i % 2) * 56, 24 + Math.floor(i / 2) * 56, 56, 56, i === 0 ? O : P);
+    var dash = ' stroke="' + INK + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
+    s += '<path d="M24,80 L52,80"' + dash + '<path d="M292,24 L292,80"' + dash;
+    s += T(200, 92, '=', '=', { size: 40, weight: 800, fill: PURPLE });
+    s += T(80, 172, '1 dải', '1 strip', { size: 22, weight: 800, fill: INK }) + T(320, 172, '1 ô', '1 square', { size: 22, weight: 800, fill: INK });
+    return pic(s);
+  })();
+  /* small cake 112 long cut in 2 (piece 56), big cake 336 = 3 × 112 cut in 4 (piece 84): drawn to scale */
+  var picWholeSize = pic(cut(32, 30, 112, 42, eq(2), 0) + cut(32, 114, 336, 42, eq(4), 0) +
+    '<path d="M88,72 L88,166" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+    T(162, 52, '1/2 bánh nhỏ', '1/2 small cake', { size: 22, weight: 800, fill: INK, anchor: 'start' }) +
+    T(32, 188, '1/4 bánh to', '1/4 big cake', { size: 22, weight: 800, fill: INK, anchor: 'start' }));
+  /* `n` boxes of 3 things each, the first box highlighted; draw(x, y, on) draws one thing */
+  function boxesOf3(n, x0, step, w, h, y0, gap, draw) {
+    var s = '';
+    for (var b = 0; b < n; b++) {
+      var x = x0 + b * step, on = b === 0;
+      s += '<rect x="' + x + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="14" fill="' + (on ? '#fef3c7' : '#ffffff') + '" stroke="' + (on ? '#d97706' : '#94a3b8') + '" stroke-width="' + (on ? 4 : 2.5) + '"/>';
+      s += KL.svg.heap(x + w / 2, y0 + h / 2, 3, function (cx, cy) { return draw(cx, cy, on); }, gap);
+    }
+    return s;
+  }
+  /* 12 marbles: 4 bags of 3 (each marble is one <circle>) */
+  var picBags12 = pic(boxesOf3(4, 16, 96, 80, 110, 26, 30, function (x, y, on) { return marble(x, y, on, 12); }) +
+    T(200, 170, '12 viên bi · 4 túi', '12 marbles · 4 bags', { size: 22, weight: 800, fill: INK }) +
+    T(200, 228, '1/4 = ?', '1/4 = ?', { size: 26, weight: 800, fill: PURPLE }), 250);
+  /* 15 oranges: 5 plates of 3, each orange one <circle> with a leaf <path> */
+  function orange(x, y) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="10" fill="#f97316" stroke="#9a3412" stroke-width="2"/>' +
+      '<path d="M' + x + ',' + (y - 10) + ' q5,-7 10,-5 q-4,6 -10,5 z" fill="#16a34a"/>';
+  }
+  var picPlates15 = pic(boxesOf3(5, 12, 76, 68, 104, 28, 29, function (x, y) { return orange(x, y + 3); }) +
+    T(200, 170, '15 quả cam · 5 đĩa', '15 oranges · 5 plates', { size: 22, weight: 800, fill: INK }) +
+    T(200, 228, '1/5 = ?', '1/5 = ?', { size: 26, weight: 800, fill: PURPLE }), 250);
+
   /* Summary map: the whole lesson in four stacked pictures */
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
@@ -182,7 +223,7 @@
 
   KL.registerLesson({
     id: 'm3-fractions',
-    version: 6,
+    version: 7,
     minutes: 18,
     summary: q('Hai cái bánh bằng nhau: cắt 2 phần hay 4 phần thì phần nào to hơn? Hiểu “một phần mấy” từ cái bánh.', 'Two equal cakes: is a piece bigger when cut in 2 or in 4? Understand “one of equal parts” from a cake.'),
 
@@ -286,9 +327,21 @@
             { svg: picDivide, alt: q('1/3 của 12 chính là phép chia 12 : 3 = 4.', '1/3 of 12 is the division 12 ÷ 3 = 4.'),
               text: q('Đó chính là phép chia ở bài trước: 12 : 3 = 4.', 'That is the division from the last lesson: 12 ÷ 3 = 4.') }
           ] },
+          { type: 'check', question: { id: 'm3-frac-apply-12marbles', type: 'mcq',
+            prompt: q('An xếp đều 12 viên bi vào 4 túi rồi tặng bạn 1/4 số bi đó. An tặng mấy viên bi?', 'An puts 12 marbles equally into 4 bags and gives a friend 1/4 of them. How many marbles does An give?'),
+            figure: { svg: picBags12, alt: q('12 viên bi chia đều vào 4 túi, mỗi túi 3 viên bi; túi đầu tiên được tô màu cam.', '12 marbles split equally into 4 bags of 3 marbles each; the first bag is shaded orange.') },
+            options: [
+              { text: q('3 viên bi', '3 marbles'), correct: true, feedback: q('Chia đều 12 viên thành 4 túi, mỗi túi có 12 : 4 = 3 viên bi.', 'Splitting 12 marbles equally into 4 bags gives 12 ÷ 4 = 3 marbles in each bag.') },
+              { text: q('4 viên bi', '4 marbles'), feedback: q('4 là số túi, không phải số bi trong một túi. Con đếm số bi trong một túi màu cam nhé.', '4 is the number of bags, not marbles in one bag. Count the marbles in the orange bag.') },
+              { text: q('8 viên bi', '8 marbles'), feedback: q('8 là 12 trừ 4. Muốn tìm 1/4 của 12 viên bi, ta chia cho 4 chứ không trừ đi 4.', '8 is 12 minus 4. To find 1/4 of 12 marbles, divide by 4 instead of subtracting 4.') }
+            ],
+            explain: q('1/4 của 12 viên bi là 12 : 4 = 3 viên bi.', '1/4 of 12 marbles is 12 ÷ 4 = 3 marbles.') } },
           { type: 'callout', kind: 'myth', text: q('**“Phân số chỉ dùng cho hình tròn.”** Không! Bánh tròn, thanh dài, nhóm bi, sợi dây đều chia được thành các phần bằng nhau.', '**“Fractions are only for circles.”** No! A round cake, a bar, a group of marbles or a string can all be cut into equal parts.') },
           { type: 'figure', svg: picAnyShape,
             alt: q('Bánh tròn chia 2 phần, thanh chia 3 phần, 4 viên bi chia 2 nhóm, sợi dây chia 4 đoạn bằng nhau. Mỗi cái có một phần tô màu.', 'A round cake in 2 pieces, a bar in 3, 4 marbles in 2 groups, a string in 4 equal bits. One part of each is coloured.') },
+          { type: 'figure', id: 'm3-frac-same-quarter', svg: picSameQuarter,
+            alt: q('Hai tờ giấy vuông bằng nhau: tờ trái chia 4 dải dọc tô 1 dải, tờ phải chia 4 ô vuông nhỏ tô 1 ô. Cả hai phần tô đều là 1/4 và bằng nhau.', 'Two equal square papers: left cut into 4 strips with 1 shaded, right cut into 4 small squares with 1 shaded. Both shaded parts are 1/4 and equal.'),
+            caption: q('Hai tờ giấy bằng nhau cắt khác kiểu: mỗi phần tô đều là 1/4.', 'Two equal papers cut two ways: each shaded part is still 1/4.') },
           { type: 'callout', kind: 'model', text: q('Lớp 3 mình chỉ học “một phần mấy”: lấy đúng **một** phần. Chưa cộng, trừ phân số.', 'In grade 3 we only learn “one of equal parts”: taking exactly **one** piece. We do not add or subtract fractions yet.') }
         ]
       },
@@ -382,7 +435,17 @@
               { value: 45, feedback: q('45 là 15 × 3. 1/3 của 15 phải bé hơn 15.', '45 is 15 × 3. 1/3 of 15 must be less than 15.') }
             ],
             wrongFeedback: q('Chia 15 viên bi thành 3 nhóm bằng nhau. Mỗi nhóm có mấy viên?', 'Split 15 marbles into 3 equal groups. How many in each?'),
-            explain: q('15 : 3 = 5.', '15 ÷ 3 = 5.') }
+            explain: q('15 : 3 = 5.', '15 ÷ 3 = 5.') },
+
+          { id: 'm3-frac-apply-15oranges-fifth', type: 'mcq', kind: 'real-world',
+            prompt: q('Mẹ xếp đều 15 quả cam vào 5 đĩa. Cả nhà ăn 1/5 số cam đó. Cả nhà ăn mấy quả?', 'Mum puts 15 oranges equally on 5 plates. The family eats 1/5 of them. How many oranges were eaten?'),
+            figure: { svg: picPlates15, alt: q('15 quả cam xếp đều trên 5 đĩa, mỗi đĩa 3 quả cam; đĩa đầu tiên được tô nổi bật.', '15 oranges placed equally on 5 plates of 3 oranges each; the first plate is highlighted.') },
+            options: [
+              { text: q('3 quả cam', '3 oranges'), correct: true, feedback: q('Chia đều 15 quả vào 5 đĩa, mỗi đĩa có 15 : 5 = 3 quả cam.', 'Splitting 15 oranges equally onto 5 plates gives 15 ÷ 5 = 3 oranges per plate.') },
+              { text: q('5 quả cam', '5 oranges'), feedback: q('5 là số đĩa cam, không phải số cam trên mỗi đĩa. Con đếm số quả trên đĩa được khoanh nhé.', '5 is the number of plates, not oranges on one plate. Count the oranges on the highlighted plate.') },
+              { text: q('10 quả cam', '10 oranges'), feedback: q('10 là 15 trừ 5. Tìm 1/5 của 15 quả cam là phép chia 15 : 5, không phải phép trừ.', '10 is 15 minus 5. Finding 1/5 of 15 oranges uses 15 ÷ 5, not subtraction.') }
+            ],
+            explain: q('1/5 của 15 quả cam là 15 : 5 = 3 quả cam.', '1/5 of 15 oranges is 15 ÷ 5 = 3 oranges.') }
         ]
       },
 
@@ -418,6 +481,16 @@
               { text: q('Nam, vì bánh bé nên dễ ăn hết', 'Nam, because a small cake is easy to finish'), feedback: q('Nam ăn một nửa bánh bé, được ít hơn một nửa bánh to.', 'Nam eats half of a small cake, which is less than half of a big cake.') }
             ],
             explain: q('Bánh to và bánh bé thì nửa bánh cũng khác nhau. Muốn so, hai cái bánh phải to bằng nhau.', 'Half of a big cake is not the same as half of a small cake. To compare, the two cakes must be the same size.') },
+
+          { id: 'm3-frac-whatif-whole', type: 'mcq', kind: 'what-if',
+            prompt: q('Bánh to dài gấp 3 lần bánh nhỏ. Con nhìn hình: 1/2 bánh nhỏ hay 1/4 bánh to nhiều hơn?', 'The big cake is 3 times as long as the small cake. Look: is 1/2 of the small cake or 1/4 of the big cake more?'),
+            figure: { svg: picWholeSize, alt: q('Hai thanh bánh vẽ đúng tỉ lệ, bánh to dài gấp 3 bánh nhỏ. Phần tô 1/4 bánh to dài hơn hẳn phần tô 1/2 bánh nhỏ.', 'Two cake bars drawn to scale, the big one 3 times as long. The shaded 1/4 of the big cake is clearly longer than 1/2 of the small cake.') },
+            options: [
+              { text: q('1/4 bánh to nhiều hơn', '1/4 of the big cake is more'), correct: true, feedback: q('Bánh to gấp 3 nên 1/4 của nó vẫn dài hơn 1/2 bánh nhỏ. Muốn so “một phần mấy” phải xem cái nguyên.', 'The big cake is 3 times as long, so 1/4 of it beats 1/2 of the small one. Always check the whole first.') },
+              { text: q('1/2 bánh nhỏ, vì 1/2 luôn lớn hơn 1/4', '1/2 of the small cake, as 1/2 beats 1/4'), feedback: q('1/2 chỉ lớn hơn 1/4 khi cắt trên hai cái bánh bằng nhau. Ở đây bánh to gấp 3 lần bánh nhỏ.', '1/2 is bigger than 1/4 only for equal cakes. Here the big cake is 3 times as big.') },
+              { text: q('Hai phần bánh bằng nhau', 'Both cake pieces are equal'), feedback: q('Con so trực tiếp hai phần màu cam trong hình: phần của bánh to dài hơn phần của bánh nhỏ.', 'Compare the two orange pieces in the picture: the piece from the big cake is longer.') }
+            ],
+            explain: q('Muốn so sánh 1/2 với 1/4 thì hai cái bánh phải bằng nhau. Bánh khác cỡ thì phần 1/4 vẫn có thể to hơn 1/2.', 'To compare 1/2 and 1/4, the two cakes must be the same size. With a much bigger cake, 1/4 can be larger than 1/2.') },
 
           { id: 'a-group', type: 'mcq', kind: 'real-world',
             prompt: q('18 cái kẹo chia đều cho 3 bạn. Mỗi bạn được 1/3 số kẹo. Đó là mấy cái kẹo?', '18 candies are shared equally among 3 friends. Each gets 1/3 of them. How many candies is that?'),

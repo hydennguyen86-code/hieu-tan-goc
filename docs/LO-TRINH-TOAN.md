@@ -11,8 +11,8 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Số và phép tính | m3-mul-div | `md-meaning` ý nghĩa của phép nhân, phép chia | 4 | — | — | 3 | — |
 | Số và phép tính | m3-mul-div | `md-rem` phép chia có dư | 9 | — | — | 8 | — |
 | Số và phép tính | m3-fractions | `fr-equal` một phần mấy: các phần phải bằng nhau | 5 | — | — | 4 | — |
-| Số và phép tính | m3-fractions | `fr-compare` so sánh một phần hai, một phần ba, một phần tư | 5 | — | — | 4 | — |
-| Số và phép tính | m3-fractions | `fr-of` tìm một phần mấy của một số | 3 | 4 | — | 6 | — |
+| Số và phép tính | m3-fractions | `fr-compare` so sánh một phần hai, một phần ba, một phần tư | 6 | — | — | 5 | — |
+| Số và phép tính | m3-fractions | `fr-of` tìm một phần mấy của một số | 5 | 4 | — | 8 | — |
 | Các số đến 10 000 | m3-numbers-10000 | `n4-read` đọc, viết và phân tích số có bốn chữ số | 6 | — | t1×5 | 5 | — |
 | Các số đến 10 000 | m3-numbers-10000 | `n4-compare` so sánh, sắp xếp số có bốn chữ số | 4 | — | t1×4 | 3 | — |
 | Các số đến 10 000 | m3-numbers-10000 | `n4-round` làm tròn số đến hàng chục, hàng trăm | 4 | — | hk2×1, t1×3 | 3 | — |
@@ -50,7 +50,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 9 | — | hk2×1, t5×3 | 8 | — |
 | Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 6 | — | — | 5 | — |
 
-41 kỹ năng, 243 câu bài đã gắn kỹ năng.
+41 kỹ năng, 246 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -66,7 +66,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3
 | T3-PT-3 | Số và phép tính | Tính nhẩm | 1 | **chưa có bài** | 0 | — |
 | T3-PT-4 | Số và phép tính | Biểu thức số | 4 | `ex-order`, `ex-left` | 14 | 8 |
 | T3-PT-5 | Số và phép tính | Thực hành giải quyết vấn đề liên quan đến các phép tính đã học | 1 | `o5-story`, `m5-story` | 9 | — |
-| T3-PS-1 | Số và phép tính | Làm quen với phân số | 2 | `fr-equal`, `fr-compare`, `fr-of` | 13 | — |
+| T3-PS-1 | Số và phép tính | Làm quen với phân số | 2 | `fr-equal`, `fr-compare`, `fr-of` | 16 | — |
 | T3-HH-1 | Hình học và đo lường | Quan sát, nhận biết, mô tả hình dạng và đặc điểm của một số hình phẳng và hình khối đơn giản | 5 | `sy-solid` | 4 | — |
 | T3-HH-2 | Hình học và đo lường | Thực hành đo, vẽ, lắp ghép, tạo hình gắn với một số hình phẳng và hình khối đã học | 4 | **chưa có bài** | 0 | — |
 | T3-DL-1 | Hình học và đo lường | Biểu tượng về đại lượng và đơn vị đo đại lượng | 8 | `mo-count`, `ck-cal` | 10 | — |
