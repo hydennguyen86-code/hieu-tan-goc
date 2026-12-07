@@ -289,7 +289,7 @@
     S('b8-hm-compare', 'b8-hormones', 'phân biệt đường truyền hormone và thần kinh', 'comparing hormonal and nervous signaling', 'b8-hm-c2 b8-hm-p4 b8-hm-p5 b8-hm-a2'),
     S('b8-hm-health', 'b8-hormones', 'phòng tránh bệnh đái tháo đường và bướu cổ', 'preventing diabetes and iodine-deficiency goitre', 'b8-hm-p6 b8-hm-a1 b8-hm-a3 b8-hm-a4'),
     S('b8-st-skin', 'b8-skin-temperature', 'cấu tạo 3 lớp và vai trò của da', '3 skin layers and roles of skin', 'b8-st-c1 b8-st-p1 b8-st-p4 b8-st-p5'),
-    S('b8-st-thermo', 'b8-skin-temperature', 'cơ chế điều hoà thân nhiệt khi nóng và lạnh', 'thermoregulation in hot and cold weather', 'b8-st-c2 b8-st-p2 b8-st-p3 b8-st-a2'),
+    S('b8-st-thermo', 'b8-skin-temperature', 'cơ chế điều hoà thân nhiệt khi nóng và lạnh', 'thermoregulation in hot and cold weather', 'b8-st-c2 b8-st-c3-model b8-st-p2 b8-st-p3 b8-st-p7-humid b8-st-a2 b8-st-a5-fan'),
     S('b8-st-care', 'b8-skin-temperature', 'bảo vệ da và phòng chống nóng, lạnh', 'skin care and hot/cold protection', 'b8-st-p6 b8-st-a1 b8-st-a3 b8-st-a4'),
     S('b8-rp-organs', 'b8-reproduction', 'cơ quan sinh dục nam, nữ và chức năng chính', 'male and female reproductive organs and roles', 'b8-rp-c1 b8-rp-p1 b8-rp-p2 b8-rp-p3'),
     S('b8-rp-process', 'b8-reproduction', 'thụ tinh, thụ thai, chu kì kinh nguyệt và nối với nội tiết', 'fertilisation, implantation, menstrual cycle and hormone link', 'b8-rp-c2 b8-rp-p4 b8-rp-p5 b8-rp-a2'),
