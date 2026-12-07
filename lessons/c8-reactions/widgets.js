@@ -187,7 +187,7 @@
   function ball(x, y, sym, label, r) {
     var b = BALL[sym], rr = r || b.r;
     return '<circle class="atom atom-' + sym + '" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + rr + '" fill="' + b.fill + '" stroke="' + b.stroke + '" stroke-width="2.5"/>' +
-      (label === false ? '' : '<text x="' + f1(x) + '" y="' + f1(y + 5.5) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + b.stroke + '">' + sym + '</text>');
+      (label === false ? '' : '<text x="' + f1(x) + '" y="' + f1(y + 5.5) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + b.stroke + '">' + sym + '</text>');
   }
   function polar(cx, cy, r, deg) { var a = deg * Math.PI / 180; return { x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }; }
   /** A space-filling molecule centred near (cx, cy). Balls overlap a little = bonded. Supported: H2 O2 Cl2 HCl H2O CO2 CH4 C. */
@@ -429,9 +429,9 @@
     var bG = el('g');
     bSvg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, rx: 14, fill: '#f8fafc' }));
     bSvg.appendChild(el('path', { d: 'M133,52 L133,268 M267,52 L267,268', stroke: '#cbd5e1', 'stroke-width': 2.5, 'stroke-dasharray': '6 6' }));
-    bSvg.appendChild(S.biText(67, 24, { vi: 'Chất phản ứng', en: 'Reactants' }, { size: 16, weight: 800, fill: INK }));
-    bSvg.appendChild(S.biText(200, 24, { vi: 'Nguyên tử rời', en: 'Free atoms' }, { size: 16, weight: 800, fill: MUTED }));
-    bSvg.appendChild(S.biText(333, 24, { vi: 'Sản phẩm', en: 'Products' }, { size: 16, weight: 800, fill: '#15803d' }));
+    bSvg.appendChild(S.biText(67, 24, { vi: 'Chất phản ứng', en: 'Reactants' }, { size: 18, weight: 800, fill: INK }));
+    bSvg.appendChild(S.biText(200, 24, { vi: 'Nguyên tử rời', en: 'Free atoms' }, { size: 18, weight: 800, fill: MUTED }));
+    bSvg.appendChild(S.biText(333, 24, { vi: 'Sản phẩm', en: 'Products' }, { size: 18, weight: 800, fill: '#15803d' }));
     bSvg.appendChild(bG);
     var eq = h('div.wk-value', { 'data-role': 'equation' });
     var bActs = h('div.c8r-acts', { 'data-role': 'acts' });

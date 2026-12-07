@@ -74,26 +74,26 @@
   /* ---------------- why: chain 1 (counting in packets) ---------------- */
   var picDozen = pic(tray(68, 40) +
     lab(200, 160, '1 tá trứng = 12 quả', '1 dozen eggs = 12 eggs', INK, 22) +
-    lab(200, 206, 'Đếm theo gói thì nhanh hơn', 'Counting in groups is quicker', TEAL, 17), 236);
+    lab(200, 206, 'Đếm theo gói thì nhanh hơn', 'Counting in groups is quicker', TEAL, 18), 236);
 
   var picPackets = pic(
     '<g transform="translate(13 60) scale(0.43)">' + tray(0, 0) + '</g>' +
     ream(200, 98) +
     D.sack(330, 112, 84, 92, '#fde68a', '#a16207') + subText(330, 92, [['N', false], ['A', true]], 22, '#78350f') +
     lab(70, 148, '1 tá', '1 dozen', INK, 19) + lab(200, 148, '1 ram giấy', '1 ream', INK, 19) + lab(330, 148, '1 mol', '1 mol', PURPLE, 19) +
-    lab(70, 196, '12 quả', '12 eggs', TEAL, 17) + lab(200, 196, '500 tờ', '500 sheets', TEAL, 17) +
-    lab(330, 196, '6,022 × 10²³ hạt', '6.022 × 10²³ particles', PURPLE, 17), 228);
+    lab(70, 196, '12 quả', '12 eggs', TEAL, 18) + lab(200, 196, '500 tờ', '500 sheets', TEAL, 18) +
+    lab(330, 196, '6,022 × 10²³ hạt', '6.022 × 10²³ particles', PURPLE, 18), 228);
 
   var picSacks = pic(
     D.sack(105, 150, 140, 116, '#fef3c7', '#a16207') + D.sack(295, 150, 140, 116, '#fef3c7', '#a16207') +
     ball(80, 110, 'C') + ball(112, 96, 'C') + ball(126, 126, 'C') +
     molAt('H2O', 272, 108, 0.8) + molAt('H2O', 318, 124, 0.8) +
-    lab(105, 180, '1 mol nguyên tử C', '1 mol of C atoms', INK, 17) + lab(295, 180, '1 mol phân tử H₂O', '1 mol of H₂O molecules', INK, 17) +
+    lab(105, 180, '1 mol nguyên tử C', '1 mol of C atoms', INK, 18) + lab(295, 180, '1 mol phân tử H₂O', '1 mol of H₂O molecules', INK, 18) +
     lab(200, 226, 'Mỗi bao: 6,022 × 10²³ hạt', 'Each sack: 6.022 × 10²³ particles', PURPLE, 18), 256);
 
   var picBig = pic(
     D.glass(70, 40, 120, 70, '#bfdbfe') +
-    lab(70, 146, '18 g nước', '18 g of water', INK, 17) +
+    lab(70, 146, '18 g nước', '18 g of water', INK, 18) +
     lab(255, 62, '6,022 × 10²³', '6.022 × 10²³', PURPLE, 26) +
     lab(255, 128, 'phân tử H₂O', 'H₂O molecules', INK, 19) +
     T(200, 200, '602 200 000 000 000 000 000 000', '602 200 000 000 000 000 000 000', { size: 18, weight: 800, fill: TEAL }), 222);
@@ -103,19 +103,19 @@
     ball(100, 84, 'C', true, 22) + mol('H2O', 300, 92) +
     T(100, 150, 'C: 12 amu', 'C: 12 amu', { size: 22, weight: 800, fill: TEAL }) +
     T(300, 150, 'H₂O: 18 amu', 'H₂O: 18 amu', { size: 22, weight: 800, fill: TEAL }) +
-    lab(200, 198, 'Lớp 7: khối lượng một hạt, tính bằng amu', 'Grade 7: the mass of one particle, in amu', INK, 17), 228);
+    lab(200, 198, 'Lớp 7: khối lượng một hạt, tính bằng amu', 'Grade 7: the mass of one particle, in amu', INK, 18), 228);
 
   var picPans = pic(
     T(70, 40, '1 mol C', '1 mol C', { size: 20, weight: 800, fill: INK }) + T(200, 40, '1 mol H₂O', '1 mol H₂O', { size: 20, weight: 800, fill: INK }) +
     T(330, 40, '1 mol Fe', '1 mol Fe', { size: 20, weight: 800, fill: INK }) +
     D.coal(70, 160, 1.15) + D.glass(200, 100, 160, 118, '#bfdbfe', INK, 28) + D.filings(330, 160, 84, 26) +
     scale(70, 160, '12 g', 116) + scale(200, 160, '18 g', 116) + scale(330, 160, '56 g', 116) +
-    lab(200, 240, 'Cùng 6,022 × 10²³ hạt, khối lượng khác nhau', 'Same 6.022 × 10²³ particles, different masses', PURPLE, 17), 270);
+    lab(200, 240, 'Cùng 6,022 × 10²³ hạt, khối lượng khác nhau', 'Same 6.022 × 10²³ particles, different masses', PURPLE, 18), 270);
 
   var picMcalc = pic(
     mol('H2O', 52, 66) + T(98, 72, 'M = 2 × 1 + 16 = 18 g/mol', 'M = 2 × 1 + 16 = 18 g/mol', { size: 19, weight: 800, fill: INK, anchor: 'start' }) +
     mol('CO2', 56, 134) + T(110, 140, 'M = 12 + 2 × 16 = 44 g/mol', 'M = 12 + 2 × 16 = 44 g/mol', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
-    lab(200, 196, 'Cùng con số với amu, đơn vị là g/mol', 'Same number as in amu, unit g/mol', TEAL, 17), 230);
+    lab(200, 196, 'Cùng con số với amu, đơn vị là g/mol', 'Same number as in amu, unit g/mol', TEAL, 18), 230);
 
   var picNmM = pic(
     packets(110, 160, 'H2O', 2) + scale(110, 160, '36 g', 170) +
@@ -131,13 +131,13 @@
         '<rect class="gas-box" x="' + (cx - 55) + '" y="50" width="110" height="110" rx="6" fill="#f0f9ff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
         four(f, cx, 105) + lab(cx, 188, '24,79 L', '24.79 L', BLUE, 20);
     }).join('') +
-    lab(200, 240, 'Cùng số phân tử, cùng thể tích', 'Same number of molecules, same volume', TEAL, 17), 268);
+    lab(200, 240, 'Cùng số phân tử, cùng thể tích', 'Same number of molecules, same volume', TEAL, 18), 268);
 
   var picStd = pic(
     thermometer(48, 160) + gauge(140, 104) +
     T(48, 196, '25 °C', '25 °C', { size: 20, weight: 800, fill: RED }) + T(140, 196, '1 bar', '1 bar', { size: 20, weight: 800, fill: INK }) +
     D.cube(232, 72, 108) + lab(286, 128, '24,79 L', '24.79 L', BLUE, 22) +
-    lab(300, 204, 'cạnh ≈ 29 cm', 'side ≈ 29 cm', INK, 17), 236);
+    lab(300, 204, 'cạnh ≈ 29 cm', 'side ≈ 29 cm', INK, 18), 236);
 
   var picNV = pic(
     lab(116, 34, '49,58 L khí CO₂', '49.58 L of CO₂', INK, 18) +
@@ -152,7 +152,7 @@
     D.cube(30, 70, 132) + lab(96, 142, '24,79 L', '24.79 L', BLUE, 22) +
     '<rect class="water-cube" x="300" y="190" width="12" height="12" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1.5"/>' +
     arrow(306, 132, 306, 180, MUTED, 3) + T(306, 118, '18 mL', '18 mL', { size: 20, weight: 800, fill: BLUE }) +
-    lab(96, 230, '1 mol khí', '1 mol of gas', INK, 17) + lab(306, 230, '1 mol nước lỏng', '1 mol of liquid water', INK, 17), 256);
+    lab(96, 230, '1 mol khí', '1 mol of gas', INK, 18) + lab(306, 230, '1 mol nước lỏng', '1 mol of liquid water', INK, 18), 256);
 
   /* ---------------- why: chain 4 (relative density) ---------------- */
   var picFlasks = pic(
@@ -167,7 +167,7 @@
     lab(200, 30, 'Không khí: M ≈ 29 g/mol', 'Air: M ≈ 29 g/mol', INK, 19) +
     '<rect x="50" y="60" width="300" height="112" rx="10" fill="#f0f9ff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
     mol('N2', 100, 92) + mol('N2', 250, 88) + mol('N2', 140, 146) + mol('N2', 296, 144) + mol('O2', 196, 118) +
-    lab(200, 204, '4 phần N₂ (28) + 1 phần O₂ (32)', '4 parts N₂ (28) + 1 part O₂ (32)', TEAL, 17), 232);
+    lab(200, 204, '4 phần N₂ (28) + 1 phần O₂ (32)', '4 parts N₂ (28) + 1 part O₂ (32)', TEAL, 18), 232);
 
   var picBalloons = pic(
     '<rect x="16" y="20" width="368" height="206" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="16" y="226" width="368" height="8" fill="#d6d3d1"/>' +
@@ -180,24 +180,24 @@
   /* the myth: CH4 has 5 atoms (16 amu), O2 has 2 atoms (32 amu); the beam tips towards O2 */
   var picMyth = pic(
     D.balance(200, 36, 120, 10, function (x, y) { return mol('CH4', x, y - 26); }, function (x, y) { return mol('O2', x, y - 17); }, 110) +
-    lab(96, 222, '5 nguyên tử · 16 amu', '5 atoms · 16 amu', INK, 17) + lab(304, 222, '2 nguyên tử · 32 amu', '2 atoms · 32 amu', RED, 17), 252);
+    lab(96, 222, '5 nguyên tử · 16 amu', '5 atoms · 16 amu', INK, 18) + lab(304, 222, '2 nguyên tử · 32 amu', '2 atoms · 32 amu', RED, 18), 252);
 
   /* ---------------- summary map ---------------- */
   var mapPic = (function () {
     var s = '<svg viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="560" rx="16" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4"><path d="M102,228 L140,250 M298,228 L260,250 M140,300 L102,322 M260,300 L298,322"/></g>';
     s += box(8, 8, 188, 220, PURPLE) + D.sack(102, 120, 90, 90, '#fde68a', '#a16207') +
-      lab(102, 160, '1 mol', '1 mol', PURPLE, 20) + lab(102, 194, '6,022 × 10²³ hạt', '6.022 × 10²³ particles', PURPLE, 16);
+      lab(102, 160, '1 mol', '1 mol', PURPLE, 20) + lab(102, 194, '6,022 × 10²³ hạt', '6.022 × 10²³ particles', PURPLE, 18);
     s += box(204, 8, 188, 220, TEAL) + packet(298, 110, 'H2O') + scale(298, 110, '18 g', 130) +
       T(298, 196, 'n = m / M', 'n = m / M', { size: 22, weight: 800, fill: TEAL });
     s += '<rect x="80" y="250" width="240" height="50" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
       T(200, 284, 'MOL', 'MOL', { size: 26, weight: 800, fill: '#4c1d95' });
     s += box(8, 322, 188, 230, BLUE) + D.cube(58, 345, 70) + lab(102, 446, 'cạnh ≈ 29 cm', 'side ≈ 29 cm', BLUE, 18) +
       lab(102, 486, '24,79 L / mol', '24.79 L / mol', BLUE, 18) +
-      lab(102, 524, 'n = V / 24,79', 'n = V / 24.79', BLUE, 17);
+      lab(102, 524, 'n = V / 24,79', 'n = V / 24.79', BLUE, 18);
     s += box(204, 322, 188, 230, ORANGE) +
       D.balloon(250, 372, 'H2', D.GAS_COLOR.H2[0], D.GAS_COLOR.H2[1], 36) + D.balloon(340, 410, 'CO2', D.GAS_COLOR.CO2[0], D.GAS_COLOR.CO2[1], -1) +
-      subText(298, 488, dFormula, 20, ORANGE) + lab(298, 524, 'không khí: M / 29', 'air: M / 29', ORANGE, 17);
+      subText(298, 488, dFormula, 20, ORANGE) + lab(298, 524, 'không khí: M / 29', 'air: M / 29', ORANGE, 18);
     return s + '</svg>';
   })();
 
@@ -215,7 +215,7 @@
 
   KL.registerLesson({
     id: 'c8-mole',
-    version: 3,
+    version: 4,
     minutes: 40,
     summary: { vi: 'Nguyên tử nhỏ đến mức không ai đếm từng hạt được. Nhà hoá học đếm theo từng "gói" rất lớn gọi là mol, rồi cân và đo thể tích.', en: 'Atoms are far too small to count one by one. Chemists count them in huge "packets" called moles, then weigh them and measure volumes.' },
 

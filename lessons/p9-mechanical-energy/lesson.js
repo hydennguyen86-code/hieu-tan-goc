@@ -52,7 +52,7 @@
     var w = r2(J * scale);
     return '<rect class="ebar ebar-' + kind + '" data-j="' + J + '" data-scale="' + scale + '" x="' + r2(x) + '" y="' + r2(y) + '" width="' + w + '" height="' + h + '" fill="' + FILL[kind] + '"' +
       (kind === 'heat' ? ' stroke="' + C_HEAT + '" stroke-width="2"' : '') + '/>' +
-      (label ? txt(x + w / 2, y + h / 2 + 6, label, 16, kind === 'heat' ? C_HEAT : '#fff') : '');
+      (label ? txt(x + w / 2, y + h / 2 + 6, label, 18, kind === 'heat' ? C_HEAT : '#fff') : '');
   }
   function flame(cx, cy, k) {
     return '<g transform="translate(' + r2(cx) + ',' + r2(cy) + ') scale(' + k + ')"><path d="M0,-11 C6,-4 8,1 6,6 C4,10 -4,10 -6,6 C-8,1 -5,-3 -2,-6 C-2,-3 0,-2 1,-3 C2,-6 1,-9 0,-11 Z" fill="#f97316"/>' +
@@ -62,12 +62,12 @@
   function car(x, gy, len, color, label) {
     var s = rect(x + len * 0.25, gy - 56, len * 0.46, 20, '#bfdbfe', color, 8) + rect(x, gy - 42, len, 30, color, null, 8) +
       circle(x + len * 0.18, gy - 8, 8, '#1e293b') + circle(x + len * 0.82, gy - 8, 8, '#1e293b') + circle(x + len * 0.18, gy - 8, 3, '#e2e8f0') + circle(x + len * 0.82, gy - 8, 3, '#e2e8f0');
-    return s + (label ? txt(x + len / 2, gy - 21, label, 16, '#fff') : '');
+    return s + (label ? txt(x + len / 2, gy - 21, label, 18, '#fff') : '');
   }
   function truck(x, gy, len, color, label) {
     var s = rect(x + len - 34, gy - 52, 34, 44, color, null, 6) + rect(x + len - 28, gy - 46, 20, 14, '#bfdbfe', null, 3) + rect(x, gy - 56, len - 38, 48, '#94a3b8', EDGE, 4) +
       circle(x + 18, gy - 9, 9, '#1e293b') + circle(x + len - 50, gy - 9, 9, '#1e293b') + circle(x + len - 17, gy - 9, 9, '#1e293b');
-    return s + (label ? txt(x + (len - 38) / 2, gy - 27, label, 16, INK) : '');
+    return s + (label ? txt(x + (len - 38) / 2, gy - 27, label, 18, INK) : '');
   }
   /* a child sitting on a platform; (x, y) = the seat point; s = size factor */
   function kid(x, y, s) {
@@ -89,7 +89,7 @@
 
   /* Hook: two identical 2 m slides (50 px per m), a 20 kg and a 40 kg child at the top */
   var figHook = pic(
-    T(200, 28, 'Hai cầu trượt giống nhau, cùng cao 2 m', 'Two identical slides, both 2 m tall', { size: 17, weight: 800, fill: INK }) +
+    T(200, 28, 'Hai cầu trượt giống nhau, cùng cao 2 m', 'Two identical slides, both 2 m tall', { size: 18, weight: 800, fill: INK }) +
     rect(0, 232, 400, 16, GROUND, null, 0) +
     slide(22, 232, 100) + slide(207, 232, 100) +
     kid(56, 132, 0.85) + kid(241, 132, 1.15) +
@@ -98,13 +98,13 @@
 
   /* Kinetic chain 1: a rolling ball pushes a block of wood along the floor */
   var picPush = pic(
-    T(200, 28, 'Quả bóng đang lăn tới khúc gỗ', 'A rolling ball hits a block of wood', { size: 17, weight: 800, fill: INK }) +
+    T(200, 28, 'Quả bóng đang lăn tới khúc gỗ', 'A rolling ball hits a block of wood', { size: 18, weight: 800, fill: INK }) +
     rect(0, 170, 400, 14, GROUND, null, 0) +
     line(40, 136, 82, 136, MUTED, 3, '6 5') + line(30, 148, 82, 148, MUTED, 3, '6 5') + line(40, 160, 82, 160, MUTED, 3, '6 5') +
     circle(124, 147, 23, '#f472b6', '#be185d') + arr(110, 104, 166, 104, GREEN, 5) + txt(138, 92, 'v', 18, GREEN) +
     rect(148, 120, 60, 50, 'none', MUTED, 4, ' stroke-dasharray="6 5"') +
     rect(280, 120, 60, 50, WOOD, '#78350f', 4) + arr(214, 145, 274, 145, C_WD, 5) +
-    T(250, 214, 'khúc gỗ bị đẩy đi', 'the block is pushed along', { size: 17, weight: 800, fill: C_WD }), 236);
+    T(250, 214, 'khúc gỗ bị đẩy đi', 'the block is pushed along', { size: 18, weight: 800, fill: C_WD }), 236);
 
   /* Kinetic chain 2: the formula */
   var picKE = pic(
@@ -117,19 +117,19 @@
   /* Kinetic chain 3 and 4: cars and bars to one scale, 0,001 units per J (200 000 J = 200 units); bars start at x = 170 */
   var KS = 0.001, BX = 170;
   function carRow(gy, vehicle, v, J) {
-    return vehicle + arr(20, gy - 74, 20 + v * 3, gy - 74, GREEN, 5) + txt(28 + v * 3, gy - 68, v + ' m/s', 16, GREEN, 'start') +
+    return vehicle + arr(20, gy - 74, 20 + v * 3, gy - 74, GREEN, 5) + txt(28 + v * 3, gy - 68, v + ' m/s', 18, GREEN, 'start') +
       txt(BX, gy - 44, String(J).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' J', 18, C_WD, 'start') + ebar('wd', BX, gy - 34, J, KS, 24);
   }
   var picMass = pic(
     carRow(104, car(16, 104, 120, '#0ea5e9', '1000 kg'), 10, ke(1000, 10)) +
     carRow(204, truck(16, 204, 130, '#0ea5e9', '2000 kg'), 10, ke(2000, 10)) +
     rect(0, 104, 160, 6, GROUND, null, 0) + rect(0, 204, 160, 6, GROUND, null, 0) +
-    T(200, 238, 'Cùng tốc độ, khối lượng gấp 2 → Wđ gấp 2', 'Same speed, mass × 2 → KE × 2', { size: 17, weight: 800, fill: INK }), 262);
+    T(200, 238, 'Cùng tốc độ, khối lượng gấp 2 → Wđ gấp 2', 'Same speed, mass × 2 → KE × 2', { size: 18, weight: 800, fill: INK }), 262);
   var picSpeed = pic(
     carRow(104, car(16, 104, 120, '#0ea5e9', '1000 kg'), 10, ke(1000, 10)) +
     carRow(204, car(16, 204, 120, '#0ea5e9', '1000 kg'), 20, ke(1000, 20)) +
     rect(0, 104, 160, 6, GROUND, null, 0) + rect(0, 204, 160, 6, GROUND, null, 0) +
-    T(200, 238, 'Cùng khối lượng, tốc độ gấp 2 → Wđ gấp 4', 'Same mass, speed × 2 → KE × 4', { size: 17, weight: 800, fill: INK }), 262);
+    T(200, 238, 'Cùng khối lượng, tốc độ gấp 2 → Wđ gấp 4', 'Same mass, speed × 2 → KE × 4', { size: 18, weight: 800, fill: INK }), 262);
 
   /* Potential chain 1: a weight dropped from low and from high drives a stake into the soil */
   function stake(x, sunk) {   // stake 16 x 80; `sunk` px of it are below the ground line (y = 170)
@@ -141,8 +141,8 @@
     stake(110, 24) + stake(290, 52) +
     rect(86, 50, 48, 30, '#475569', '#1e293b', 4) +
     rect(266, 18, 48, 30, '#475569', '#1e293b', 4) +
-    T(110, 260, 'thả thấp: lún ít', 'low drop: sinks a little', { size: 17, weight: 800, fill: INK }) +
-    T(290, 260, 'thả cao: lún sâu', 'high drop: sinks deeper', { size: 17, weight: 800, fill: C_WT }), 284);
+    T(110, 260, 'thả thấp: lún ít', 'low drop: sinks a little', { size: 18, weight: 800, fill: INK }) +
+    T(290, 260, 'thả cao: lún sâu', 'high drop: sinks deeper', { size: 18, weight: 800, fill: C_WT }), 284);
 
   /* Potential chain 2: the formula and an example */
   var picPE = pic(
@@ -154,16 +154,16 @@
 
   /* Potential chain 3: a 1 kg book on a 0,8 m table (150 px per m: 120 px); zero at the floor or at the table top */
   var picDatum = pic(
-    T(200, 28, 'Quyển sách 1 kg trên bàn cao 0,8 m', 'A 1 kg book on a 0.8 m table', { size: 17, weight: 800, fill: INK }) +
+    T(200, 28, 'Quyển sách 1 kg trên bàn cao 0,8 m', 'A 1 kg book on a 0.8 m table', { size: 18, weight: 800, fill: INK }) +
     rect(0, 230, 400, 14, GROUND, null, 0) +
     rect(140, 110, 120, 12, WOOD, '#78350f', 2) + rect(150, 122, 10, 108, WOOD, '#78350f', 2) + rect(240, 122, 10, 108, WOOD, '#78350f', 2) +
     rect(170, 94, 60, 16, '#16a34a', '#14532d', 3) +
     line(126, 110, 126, 230, PURPLE, 3) + line(118, 110, 134, 110, PURPLE, 3) + line(118, 230, 134, 230, PURPLE, 3) +
     line(260, 110, 392, 110, EDGE, 2, '6 5') +
-    T(64, 100, 'h = 0,8 m', 'h = 0.8 m', { size: 17, weight: 800, fill: PURPLE }) +
-    T(64, 150, 'mốc: sàn', 'zero: floor', { size: 17, weight: 800, fill: INK }) +
+    T(64, 100, 'h = 0,8 m', 'h = 0.8 m', { size: 18, weight: 800, fill: PURPLE }) +
+    T(64, 150, 'mốc: sàn', 'zero: floor', { size: 18, weight: 800, fill: INK }) +
     T(64, 194, 'Wt = ' + pe(1, 0.8) + ' J', 'PE = ' + pe(1, 0.8) + ' J', { size: 18, weight: 800, fill: C_WT }) +
-    T(330, 150, 'mốc: mặt bàn', 'zero: table top', { size: 17, weight: 800, fill: INK }) +
+    T(330, 150, 'mốc: mặt bàn', 'zero: table top', { size: 18, weight: 800, fill: INK }) +
     T(330, 194, 'Wt = ' + pe(1, 0) + ' J', 'PE = ' + pe(1, 0) + ' J', { size: 18, weight: 800, fill: C_WT }), 256);
 
   /* Mechanical chain 1: a 0,5 kg ball at 5 m, 1,8 m and 0 m (34 px per m), one stacked bar per position (6 units per J) */
@@ -172,14 +172,14 @@
     var y = hm === 0 ? GY - 11 : GY - hm * PXM, wt = pe(BALL.m, hm), wd = r2(pe(BALL.m, BALL.h0) - wt), x = 120;
     return (hm === BALL.h0 ? '' : circle(84, y, 11, '#f472b6', '#be185d')) +
       line(48, GY - hm * PXM, 64, GY - hm * PXM, EDGE, 2) +
-      T(42, GY - hm * PXM + 6, hvi, hen, { size: 16, weight: 800, fill: EDGE, anchor: 'end' }) +
+      T(42, GY - hm * PXM + 6, hvi, hen, { size: 18, weight: 800, fill: EDGE, anchor: 'end' }) +
       (wt > 0 ? ebar('wt', x, y - 11, wt, BS, 22, wt + ' J') : '') + (wd > 0 ? ebar('wd', x + wt * BS, y - 11, wd, BS, 22, wd + ' J') : '') +
-      txt(284, y + 6, 'W = ' + r2(wt + wd) + ' J', 16, PURPLE, 'start');
+      txt(284, y + 6, 'W = ' + r2(wt + wd) + ' J', 18, PURPLE, 'start');
   }
   var picBall3 = pic(
-    T(200, 26, 'Bóng 0,5 kg rơi từ 5 m', 'A 0.5 kg ball falls from 5 m', { size: 17, weight: 800, fill: INK }) +
-    rect(110, 54, 16, 16, C_WT, null, 3) + T(132, 68, 'Wt', 'PE', { size: 17, weight: 800, fill: C_WT, anchor: 'start' }) +
-    rect(220, 54, 16, 16, C_WD, null, 3) + T(242, 68, 'Wđ', 'KE', { size: 17, weight: 800, fill: C_WD, anchor: 'start' }) +
+    T(200, 26, 'Bóng 0,5 kg rơi từ 5 m', 'A 0.5 kg ball falls from 5 m', { size: 18, weight: 800, fill: INK }) +
+    rect(110, 54, 16, 16, C_WT, null, 3) + T(132, 68, 'Wt', 'PE', { size: 18, weight: 800, fill: C_WT, anchor: 'start' }) +
+    rect(220, 54, 16, 16, C_WD, null, 3) + T(242, 68, 'Wđ', 'KE', { size: 18, weight: 800, fill: C_WD, anchor: 'start' }) +
     rect(0, GY, 400, 16, GROUND, null, 0) + line(56, GY, 56, GY - 5 * PXM, EDGE, 2) +
     line(84, GY - 5 * PXM + 12, 84, GY - 24, MUTED, 2, '4 6') +
     circle(84, GY - 5 * PXM, 11, '#f472b6', '#be185d') +
@@ -195,13 +195,13 @@
     line(PIV.x, PIV.y, BOB_L.x, BOB_L.y, '#94a3b8', 2) + line(PIV.x, PIV.y, BOB_R.x, BOB_R.y, '#94a3b8', 2) + line(PIV.x, PIV.y, BOB_O.x, BOB_O.y, EDGE, 2.5) +
     line(60, BOB_L.y, 334, BOB_L.y, EDGE, 1.5, '6 5') + line(160, BOB_O.y, 334, BOB_O.y, EDGE, 1.5, '6 5') +
     line(330, BOB_L.y, 330, BOB_O.y, PURPLE, 3, null, ' class="rise" data-m="0.2" data-px="' + r2(BOB_O.y - BOB_L.y) + '"') +
-    T(338, BOB_L.y + 14, '0,2 m', '0.2 m', { size: 16, weight: 800, fill: PURPLE, anchor: 'start' }) +
+    T(338, BOB_L.y + 14, '0,2 m', '0.2 m', { size: 18, weight: 800, fill: PURPLE, anchor: 'start' }) +
     circle(BOB_L.x, BOB_L.y, 12, '#cbd5e1', EDGE) + circle(BOB_R.x, BOB_R.y, 12, '#cbd5e1', EDGE) + circle(BOB_O.x, BOB_O.y, 12, '#facc15', '#a16207') +
-    T(BOB_L.x, 210, 'Wt = ' + P_W + ' J', 'PE = ' + P_W + ' J', { size: 16, weight: 800, fill: C_WT }) +
-    T(BOB_O.x, 210, 'Wđ = ' + ke(1, 2) + ' J', 'KE = ' + ke(1, 2) + ' J', { size: 16, weight: 800, fill: C_WD }) +
-    T(BOB_R.x, 210, 'Wt = ' + P_W + ' J', 'PE = ' + P_W + ' J', { size: 16, weight: 800, fill: C_WT }) +
+    T(BOB_L.x, 210, 'Wt = ' + P_W + ' J', 'PE = ' + P_W + ' J', { size: 18, weight: 800, fill: C_WT }) +
+    T(BOB_O.x, 210, 'Wđ = ' + ke(1, 2) + ' J', 'KE = ' + ke(1, 2) + ' J', { size: 18, weight: 800, fill: C_WD }) +
+    T(BOB_R.x, 210, 'Wt = ' + P_W + ' J', 'PE = ' + P_W + ' J', { size: 18, weight: 800, fill: C_WT }) +
     ebar('wt', BOB_L.x - P_W * PS / 2, 236, P_W, PS, 20) + ebar('wd', BOB_O.x - ke(1, 2) * PS / 2, 236, ke(1, 2), PS, 20) + ebar('wt', BOB_R.x - P_W * PS / 2, 236, P_W, PS, 20) +
-    txt(BOB_L.x, 284, 'v = 0', 16, GREEN) + txt(BOB_O.x, 284, 'v = 2 m/s', 16, GREEN) + txt(BOB_R.x, 284, 'v = 0', 16, GREEN), 298);
+    txt(BOB_L.x, 284, 'v = 0', 18, GREEN) + txt(BOB_O.x, 284, 'v = 2 m/s', 18, GREEN) + txt(BOB_R.x, 284, 'v = 0', 18, GREEN), 298);
 
   /* Mechanical chain 3: W = Wd + Wt, three splits of the same 25 J (the ball) */
   var picW = pic(
@@ -209,26 +209,26 @@
     T(200, 52, 'W = Wđ + Wt', 'W = KE + PE', { size: 32, weight: 800, fill: PURPLE }) +
     [5, 1.8, 0].map(function (hm, i) {
       var wt = pe(0.5, hm), wd = r2(25 - wt), y = 112 + i * 34;
-      return (wt > 0 ? ebar('wt', 110, y, wt, BS, 24) : '') + (wd > 0 ? ebar('wd', 110 + wt * BS, y, wd, BS, 24) : '') + txt(272, y + 18, '= 25 J', 17, PURPLE, 'start');
+      return (wt > 0 ? ebar('wt', 110, y, wt, BS, 24) : '') + (wd > 0 ? ebar('wd', 110 + wt * BS, y, wd, BS, 24) : '') + txt(272, y + 18, '= 25 J', 18, PURPLE, 'start');
     }).join('') +
     T(200, 236, 'Bỏ qua ma sát: W không đổi', 'No friction: W stays the same', { size: 18, weight: 800, fill: INK }), 262);
 
   /* Friction chain 1: a 20 kg child from 2 m: W = 400 J; bottom without friction 400 J of KE; with friction 300 J KE + 100 J heat (0,5 units per J) */
   var FS = 0.5, FX = 40, SL_W = pe(20, 2), SL_HEAT = r2(0.25 * SL_W), SL_WD = r2(SL_W - SL_HEAT);
   var picSlideFric = pic(
-    T(200, 26, 'Bạn 20 kg trượt từ cầu cao 2 m', 'A 20 kg child slides from 2 m', { size: 17, weight: 800, fill: INK }) +
-    T(FX, 66, 'Ở đỉnh', 'At the top', { size: 17, weight: 800, fill: INK, anchor: 'start' }) +
+    T(200, 26, 'Bạn 20 kg trượt từ cầu cao 2 m', 'A 20 kg child slides from 2 m', { size: 18, weight: 800, fill: INK }) +
+    T(FX, 66, 'Ở đỉnh', 'At the top', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
     ebar('wt', FX, 88, SL_W, FS, 26, SL_W + ' J') +
-    T(FX, 140, 'Chân cầu, không ma sát', 'Bottom, no friction', { size: 17, weight: 800, fill: INK, anchor: 'start' }) +
+    T(FX, 140, 'Chân cầu, không ma sát', 'Bottom, no friction', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
     ebar('wd', FX, 164, SL_W, FS, 26, SL_W + ' J') +
-    T(FX, 218, 'Chân cầu, có ma sát', 'Bottom, with friction', { size: 17, weight: 800, fill: INK, anchor: 'start' }) +
+    T(FX, 218, 'Chân cầu, có ma sát', 'Bottom, with friction', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
     ebar('wd', FX, 242, SL_WD, FS, 26, SL_WD + ' J') + ebar('heat', FX + SL_WD * FS, 242, SL_HEAT, FS, 26) + flame(FX + SL_WD * FS + SL_HEAT * FS / 2, 256, 1) +
     [88, 164, 242].map(function (y) { return line(FX + SL_W * FS, y - 5, FX + SL_W * FS, y + 31, PURPLE, 2, '4 4'); }).join('') +
-    T(FX + SL_W * FS + 12, 262, 'nhiệt ' + SL_HEAT + ' J', 'heat ' + SL_HEAT + ' J', { size: 17, weight: 800, fill: C_HEAT, anchor: 'start' }), 290);
+    T(FX + SL_W * FS + 12, 262, 'nhiệt ' + SL_HEAT + ' J', 'heat ' + SL_HEAT + ' J', { size: 18, weight: 800, fill: C_HEAT, anchor: 'start' }), 290);
 
   /* Friction chain 2: a bouncing ball, every bounce lower than the last (no numbers: qualitative) */
   var picBounce = (function () {
-    var s = T(200, 26, 'Quả bóng nảy thấp dần', 'The ball bounces lower each time', { size: 17, weight: 800, fill: INK }) +
+    var s = T(200, 26, 'Quả bóng nảy thấp dần', 'The ball bounces lower each time', { size: 18, weight: 800, fill: INK }) +
       rect(0, 206, 400, 14, GROUND, null, 0) + line(20, 62, 380, 62, MUTED, 2, '6 5');
     var xs = [44, 120, 196, 262, 318, 364], peaks = [62, 96, 126, 150, 170], d = 'M44,62';
     d += ' Q82,62 120,196';
@@ -237,14 +237,14 @@
     s += circle(44, 62, 10, '#f472b6', '#be185d');
     for (i = 1; i < 5; i++) s += circle((xs[i] + xs[i + 1]) / 2, peaks[i], 10, '#f472b6', '#be185d', ' opacity="' + (0.95 - i * 0.12).toFixed(2) + '"');
     [120, 196, 262, 318].forEach(function (x) { s += flame(x, 194, 0.8); });
-    s += T(200, 244, 'Mỗi lần chạm đất, một ít cơ năng thành nhiệt', 'Each bounce turns a little energy into heat', { size: 16, weight: 800, fill: C_HEAT });
+    s += T(200, 244, 'Mỗi lần chạm đất, một ít cơ năng thành nhiệt', 'Each bounce turns a little energy into heat', { size: 18, weight: 800, fill: C_HEAT });
     return pic(s, 268);
   })();
 
   /* Summary map */
   var figMap = (function () {
     function cell(x, y, w, h, inner, vi, en, stroke) {
-      return rect(x, y, w, h, '#fff', stroke, 16) + inner + T(x + w / 2, y + h - 34, vi, en, { size: 17, weight: 800, fill: INK });
+      return rect(x, y, w, h, '#fff', stroke, 16) + inner + T(x + w / 2, y + h - 34, vi, en, { size: 18, weight: 800, fill: INK });
     }
     var s = '<svg viewBox="0 0 400 710" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="710" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,134 L100,152"/><path d="M200,134 L300,152"/><path d="M200,134 L200,540"/></g>';
@@ -256,10 +256,10 @@
       line(330, 186, 330, 250, PURPLE, 3) + line(322, 186, 338, 186, PURPLE, 3) + line(322, 250, 338, 250, PURPLE, 3) + txt(346, 226, 'h', 18, PURPLE, 'start'),
       'Wt = 10·m·h', 'PE = 10·m·h', C_WT);
     /* 3: speed x 2 -> KE x 4 (bars 1 : 4) */
-    s += cell(8, 346, 184, 176, txt(30, 392, 'v', 16, INK, 'start') + ebar('wd', 58, 378, ke(1000, 10), 0.0005, 20) + txt(30, 430, '2v', 16, INK, 'start') + ebar('wd', 58, 416, ke(1000, 20), 0.0005, 20),
+    s += cell(8, 346, 184, 176, txt(30, 392, 'v', 18, INK, 'start') + ebar('wd', 58, 378, ke(1000, 10), 0.0005, 20) + txt(30, 430, '2v', 18, INK, 'start') + ebar('wd', 58, 416, ke(1000, 20), 0.0005, 20),
       'v × 2 → Wđ × 4', 'v × 2 → KE × 4', C_WD);
     /* 4: no friction: the same W split three ways (the ball, 2,4 units per J) */
-    s += cell(208, 346, 184, 176, T(300, 374, 'không ma sát', 'no friction', { size: 16, weight: 800, fill: MUTED }) + [5, 1.8, 0].map(function (hm, i) {
+    s += cell(208, 346, 184, 176, T(300, 374, 'không ma sát', 'no friction', { size: 18, weight: 800, fill: MUTED }) + [5, 1.8, 0].map(function (hm, i) {
       var wt = pe(0.5, hm), wd = r2(25 - wt), y = 400 + i * 22;
       return (wt > 0 ? ebar('wt', 240, y, wt, 4.8, 16) : '') + (wd > 0 ? ebar('wd', 240 + wt * 4.8, y, wd, 4.8, 16) : '');
     }).join(''), 'W không đổi', 'W stays the same', PURPLE);
@@ -275,7 +275,7 @@
 
   KL.registerLesson({
     id: 'p9-mechanical-energy',
-    version: 3,
+    version: 4,
     minutes: 40,
     summary: q('Vì sao vật ở trên cao rơi xuống lại nhanh dần? Vì sao xe chạy nhanh gấp đôi lại nguy hiểm hơn gấp bốn? Câu trả lời nằm ở động năng và thế năng.',
       'Why does a falling object speed up? Why is a car going twice as fast four times as dangerous? The answer lies in kinetic and potential energy.'),

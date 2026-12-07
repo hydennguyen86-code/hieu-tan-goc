@@ -42,7 +42,7 @@
       S.arrow(load, 47, load, 91, RED, 3) + label(load, 36, 'F₁', 'F₁', RED) +
       S.arrow(effort, upward ? 145 : 47, effort, upward ? 99 : 91, BLUE, 3) +
       label(effort, upward ? 164 : 36, 'F₂', 'F₂', BLUE) + label(pivot, 151, 'O') +
-      label(200, 189, vi, en, INK, 17);
+      label(200, 189, vi, en, INK, 18);
   }
   var figClass1 = S.card(leverType(186, 85, 314, 'O ở giữa', 'Fulcrum in the middle'));
   var figClass2 = S.card(leverType(66, 157, 315, 'Vật ở giữa', 'Load in the middle'));
@@ -53,12 +53,12 @@
     S.arrow(87, 112, 87, 163, BLUE, 4) +
     '<path d="M166,159H234M166,152v14M234,152v14" fill="none" stroke="#92400e" stroke-width="3"/>' +
     '<path d="M276,147H351M313,150l-11,20h22z" fill="#fde68a" stroke="#475569" stroke-width="3"/>' +
-    label(87, 202, 'Lực F', 'Force F', BLUE, 16) + label(200, 202, 'Cánh tay đòn d', 'Lever arm d', GOLD, 16) +
-    label(313, 202, 'Cân bằng', 'Balance', INK, 16) +
+    label(87, 202, 'Lực F', 'Force F', BLUE, 18) + label(200, 202, 'Cánh tay đòn d', 'Lever arm d', GOLD, 18) +
+    label(313, 202, 'Cân bằng', 'Balance', INK, 18) +
     label(110, 254, 'M = F × d') + label(289, 254, 'F₁d₁ = F₂d₂'), 278);
 
   KL.registerLesson({
-    id: 'p8-lever', version: 4, minutes: 33,
+    id: 'p8-lever', version: 5, minutes: 33,
     summary: q('Vì sao tay nắm cửa nằm xa bản lề? Con dùng mô hình để xem lực và khoảng cách cùng làm vật quay thế nào.', 'Why is a door handle far from its hinges? Use a model to see how force and distance work together to turn things.'),
     terms: [
       q('trục quay', 'axis of rotation'), q('điểm tựa', 'fulcrum'), q('giá của lực', 'line of action'),

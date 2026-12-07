@@ -122,7 +122,7 @@
     var ghost = M.rayPoint(200, 120, 96, 45, 'down', 'right');
     return pic(medium(0, 400, 120, 240) + dashed(I, ghost, '#94a3b8', 2.5) + p.svg + torch(M.rayPoint(200, 120, 106, 45, 'up', 'left'), 45) +
       T(392, 40, 'không khí', 'air', lb(INK, 18, 'end')) + T(16, 200, 'nước', 'water', lb(WATER_EDGE, 18, 'start')) +
-      T(392, 196, 'nếu đi thẳng', 'if it went straight', lb('#94a3b8', 16, 'end')), 240);
+      T(392, 196, 'nếu đi thẳng', 'if it went straight', lb('#94a3b8', 18, 'end')), 240);
   })();
 
   /* Chain A3: straight down (i = 0): no bending */
@@ -139,18 +139,18 @@
   var picNames = (function () {
     var p = pair(BX, BY, { i: 45, n1: 1, n2: NW });
     return pic(medium(0, 400, BY, 250) + normalLine(BX, 42, 246) + p.svg + dot({ x: BX, y: BY }) +
-      T(BX, 24, 'pháp tuyến', 'normal', lb(NORMAL, 17)) +
+      T(BX, 24, 'pháp tuyến', 'normal', lb(NORMAL, 18)) +
       T(56, 72, 'tia tới', 'incident ray', lb(RED, 18)) +
       T(326, 196, 'tia khúc xạ', 'refracted ray', lb(BLUE, 18)) +
-      T(214, 96, 'I (điểm tới)', 'I (point of incidence)', lb(INK, 17, 'start')) +
-      T(14, 156, 'mặt phân cách', 'boundary', lb(WATER_EDGE, 17, 'start')), 250);
+      T(214, 96, 'I (điểm tới)', 'I (point of incidence)', lb(INK, 18, 'start')) +
+      T(14, 156, 'mặt phân cách', 'boundary', lb(WATER_EDGE, 18, 'start')), 250);
   })();
   function artAngles(withValues) {
     var p = pair(BX, BY, { i: 45, n1: 1, n2: NW, arcs: true });
     return medium(0, 400, BY, 250) + normalLine(BX, 30, 246) + p.svg + dot({ x: BX, y: BY }) +
       (withValues ? T(16, 34, 'i = 45°', 'i = 45°', lb(RED, 22, 'start')) + T(16, 232, 'r ≈ 32°', 'r ≈ 32°', lb(BLUE, 22, 'start')) : '');
   }
-  var picAngles = pic(artAngles(true) + T(392, 34, 'đo từ pháp tuyến', 'from the normal', lb(NORMAL, 17, 'end')), 250);
+  var picAngles = pic(artAngles(true) + T(392, 34, 'đo từ pháp tuyến', 'from the normal', lb(NORMAL, 18, 'end')), 250);
   var COMPARE = [{ i: 20, c: PURPLE }, { i: 45, c: RED }, { i: 70, c: TEAL }];
   function artCompare() {
     return medium(0, 400, BY, 250) + normalLine(BX, 40, 246) +
@@ -164,7 +164,7 @@
     return medium(0, 400, BY, 250) + normalLine(BX, 30, 246) + p.svg + dot({ x: BX, y: BY });
   }
   var picReverse = pic(artReverse() + T(16, 232, 'i ≈ 32°', 'i ≈ 32°', lb(RED, 22, 'start')) + T(392, 34, 'r = 45°', 'r = 45°', lb(BLUE, 22, 'end')) +
-    T(16, 34, 'không khí', 'air', lb(INK, 17, 'start')) + T(392, 214, 'nước', 'water', lb(WATER_EDGE, 17, 'end')), 250);
+    T(16, 34, 'không khí', 'air', lb(INK, 18, 'start')) + T(392, 214, 'nước', 'water', lb(WATER_EDGE, 18, 'end')), 250);
 
   /* Check: the ray makes 50 deg with the water SURFACE, so i = 40 (r = 28.9) */
   var figSurface = (function () {
@@ -172,7 +172,7 @@
     var lab = P(BX, BY, 92, 180 - 25);
     return pic(medium(0, 400, BY, 250) + normalLine(BX, 30, 246) + p.svg + arc(BX, BY, 70, 90 + 40, 180, MUTED, true) + dot({ x: BX, y: BY }) +
       T(lab.x - 18, lab.y + 4, '50°', '50°', lb(MUTED, 20)) + T(244, 62, 'i = ?', 'i = ?', lb(RED, 22, 'start')) +
-      T(392, 232, 'nước', 'water', lb(WATER_EDGE, 17, 'end')), 250);
+      T(392, 232, 'nước', 'water', lb(WATER_EDGE, 18, 'end')), 250);
   })();
 
   /* Chain C1: speed of light, bars to scale (0.9 px per 1000 km/s): 300 000, 225 600 (= 300 000 / 1.33), 200 000 km/s */
@@ -183,9 +183,9 @@
       { vi: 'thuỷ tinh', en: 'glass', v: M.speed(NG), c: GLASS_EDGE, t: '≈ 200 000 km/s' }];
     return pic(rows.map(function (r, k) {
       var y = 26 + k * 64, w = r.v / 1000 * 0.9;
-      return T(100, y + 20, r.vi, r.en, lb(INK, 17, 'end')) +
+      return T(100, y + 20, r.vi, r.en, lb(INK, 18, 'end')) +
         '<rect class="speed-bar" data-kms="' + Math.round(r.v) + '" x="110" y="' + y + '" width="' + f1(w) + '" height="30" rx="6" fill="' + r.c + '"/>' +
-        T(104 + w, y + 21, r.t, r.t, { size: 16, weight: 800, fill: '#fff', anchor: 'end' });
+        T(104 + w, y + 21, r.t, r.t, { size: 18, weight: 800, fill: '#fff', anchor: 'end' });
     }).join(''), 220);
   })();
 
@@ -205,12 +205,12 @@
     var a = M.rayPoint(200, 120, 150, 45, 'up', 'left'), b = M.rayPoint(200, 120, 125, r, 'down', 'right');
     return pic(carpet + normalLine(200, 20, 236) + dashed(a, I, MUTED, 3) + dashed(I, b, MUTED, 3) +
       cart(M.rayPoint(200, 120, 92, 45, 'up', 'left'), 45, null) + cart(I, (45 + r) / 2, 'left') + cart(M.rayPoint(200, 120, 86, r, 'down', 'right'), r, 'both') +
-      T(392, 40, 'sàn nhẵn: nhanh', 'smooth floor: fast', lb(INK, 17, 'end')) + T(14, 204, 'thảm: chậm', 'carpet: slow', lb(GREEN, 17, 'start')), 240);
+      T(392, 40, 'sàn nhẵn: nhanh', 'smooth floor: fast', lb(INK, 18, 'end')) + T(14, 204, 'thảm: chậm', 'carpet: slow', lb(GREEN, 18, 'start')), 240);
   })();
 
   /* Chain C3: refractive index */
   var picIndex = pic(T(200, 46, 'n = c / v', 'n = c / v', lb(INK, 32)) +
-    T(200, 80, 'c: trong chân không, v: trong môi trường', 'c: in a vacuum, v: in the material', { size: 16, weight: 700, fill: MUTED }) +
+    T(200, 80, 'c: trong chân không, v: trong môi trường', 'c: in a vacuum, v: in the material', { size: 18, weight: 700, fill: MUTED }) +
     [{ c: '#e2e8f0', e: '#94a3b8', n: 1, vi: 'không khí: n ≈ 1', en: 'air: n ≈ 1' },
       { c: WATER, e: WATER_EDGE, n: NW, vi: 'nước: n ≈ 1,33', en: 'water: n ≈ 1.33' },
       { c: GLASS, e: GLASS_EDGE, n: NG, vi: 'thuỷ tinh: n ≈ 1,5', en: 'glass: n ≈ 1.5' }].map(function (r, k) {
@@ -237,13 +237,13 @@
   var picLaw = pic(medium(0, 400, 130, 260) + artLaw(110, 130) +
     letter(270, 62, 'sin i', INK, 22) + ln({ x: 226, y: 72 }, { x: 314, y: 72 }, INK, 3) + letter(270, 98, 'sin r', INK, 22) +
     '<text x="322" y="80" font-size="26" font-weight="800" fill="' + INK + '">= n</text>' +
-    T(300, 172, 'từ không khí', 'from air', lb(INK, 17)) + T(300, 214, 'vào môi trường n', 'into a material of index n', lb(INK, 17)), 260);
+    T(300, 172, 'từ không khí', 'from air', lb(INK, 18)) + T(300, 214, 'vào môi trường n', 'into a material of index n', lb(INK, 18)), 260);
 
   /* Chain D: coin in a bowl full of water */
   var COIN_RAY = rl(COIN, COIN_P, ORANGE, 3.5) + rl(COIN_P, { x: EYE.x + 22, y: COIN_P.y + (EYE.y - COIN_P.y) * (COIN_P.x - EYE.x - 22) / (COIN_P.x - EYE.x) }, ORANGE, 3.5, null, 0.5);
   var picCoinRay = pic(bowl(true) + dashed({ x: COIN_P.x, y: YS - 46 }, { x: COIN_P.x, y: YS + 44 }, NORMAL, 2.5) + COIN_RAY + eye(EYE.x, EYE.y, false) +
-    T(COIN.x, 226, 'đồng xu', 'coin', lb('#92400e', 18)) + T(EYE.x + 6, 128, 'mắt', 'eye', lb(INK, 17)) +
-    T(392, 40, 'lệch xa pháp tuyến', 'bends away from the normal', lb(ORANGE, 17, 'end')), 252);
+    T(COIN.x, 226, 'đồng xu', 'coin', lb('#92400e', 18)) + T(EYE.x + 6, 128, 'mắt', 'eye', lb(INK, 18)) +
+    T(392, 40, 'lệch xa pháp tuyến', 'bends away from the normal', lb(ORANGE, 18, 'end')), 252);
   function artCoinImage() {
     return bowl(true) + COIN_RAY + dashed(COIN_P, COIN_IMG, PURPLE, 3) + coin(COIN_IMG.x, COIN_IMG.y, true) + eye(EYE.x, EYE.y, false);
   }
@@ -266,7 +266,7 @@
     ln(STICK.top, STICK.A, '#b45309', 9) + ln(STICK.A, STICK_IMG, '#b45309', 9, ' class="stick-image"') +
     rl(STICK.B, STICK_P, ORANGE, 2.5) + rl(STICK_P, { x: TEYE.x - 20, y: STICK_P.y + (TEYE.y - STICK_P.y) * (TEYE.x - 20 - STICK_P.x) / (TEYE.x - STICK_P.x) }, ORANGE, 2.5, null, 0.5) +
     dashed(STICK_P, STICK_IMG, PURPLE, 2.5) + eye(TEYE.x, TEYE.y, true) +
-    T(STICK.B.x - 34, 192, 'chỗ thật', 'real position', lb(MUTED, 16, 'end')) + T(130, 248, 'đũa trông như gãy ở mặt nước', 'the chopstick looks bent at the surface', lb(INK, 17)), 272);
+    T(STICK.B.x - 34, 192, 'chỗ thật', 'real position', lb(MUTED, 18, 'end')) + T(130, 248, 'đũa trông như gãy ở mặt nước', 'the chopstick looks bent at the surface', lb(INK, 18)), 272);
 
   /* Chain D4: a pool 2 m deep looks about 1.5 m deep from straight above (2 / 1.33 = 1.50). 60 px per metre. */
   var picPool = (function () {
@@ -277,32 +277,32 @@
       eye(125, 30, false) + rl({ x: 125, y: real - 4 }, { x: 125, y: 48 }, ORANGE, 3, null, 0.5) +
       ln({ x: 232, y: top }, { x: 232, y: real }, BLUE, 3) + ln({ x: 226, y: real }, { x: 238, y: real }, BLUE, 3) + ln({ x: 226, y: top }, { x: 238, y: top }, BLUE, 3) +
       ln({ x: 262, y: top }, { x: 262, y: seen }, PURPLE, 3) + ln({ x: 256, y: seen }, { x: 268, y: seen }, PURPLE, 3) + ln({ x: 256, y: top }, { x: 268, y: top }, PURPLE, 3) +
-      T(272, 132, 'trông: ≈ 1,5 m', 'looks: ≈ 1.5 m', lb(PURPLE, 17, 'start')) + T(244, 210, 'thật: 2 m', 'real: 2 m', lb(BLUE, 17, 'start')), 240);
+      T(272, 132, 'trông: ≈ 1,5 m', 'looks: ≈ 1.5 m', lb(PURPLE, 18, 'start')) + T(244, 210, 'thật: 2 m', 'real: 2 m', lb(BLUE, 18, 'start')), 240);
   })();
 
   /* Summary: the whole lesson as a picture map */
   var figMap = (function () {
-    function panel(x, y, art, l) {
-      return '<rect x="' + x + '" y="' + y + '" width="320" height="236" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>' + art +
-        T(x + 160, y + 206, l[0], l[1], lb(l[2] || INK, 20));
+    function panel(y, art, l) {
+      return '<rect x="12" y="' + y + '" width="376" height="248" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>' +
+        grp(36, y + 8, 0.82, '<rect width="400" height="250" rx="12" fill="#f8fafc"/>' + art) +
+        T(200, y + 230, l[0], l[1], lb(l[2] || INK, 18));
     }
-    function clip(x, y, inner) { return grp(x + 22, y + 10, 0.69, '<rect width="400" height="250" rx="12" fill="#f8fafc"/>' + inner); }
     var perp = medium(0, 400, BY, 250) + normalLine(BX, 30, 246) + rl({ x: BX, y: 40 }, { x: BX, y: BY }, RED, 5) + rl({ x: BX, y: BY }, { x: BX, y: 236 }, BLUE, 5) +
       T(110, 92, 'i = 0°', 'i = 0°', lb(RED, 26)) + T(110, 200, 'r = 0°', 'r = 0°', lb(BLUE, 26));
-    return '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>' +
-      panel(10, 12, clip(10, 12, artAngles(false)), ['Không khí → nước: r < i', 'Air → water: r < i', BLUE]) +
-      panel(430, 12, clip(430, 12, artReverse()), ['Nước → không khí: r > i', 'Water → air: r > i', RED]) +
-      panel(10, 352, clip(10, 352, perp), ['Chiếu vuông góc: không gãy', 'Straight in: no bending']) +
-      panel(430, 352, clip(430, 352, artCoinImage()), ['Ảnh nằm cao hơn vật', 'The image is higher', PURPLE]) +
-      '<circle cx="380" cy="300" r="110" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
-      T(380, 266, 'Khúc xạ ánh sáng', 'Refraction of light', lb('#1e3a8a', 22)) +
-      T(380, 330, 'n = c / v', 'n = c / v', lb(INK, 22)) + T(380, 364, 'sin i / sin r', 'sin i / sin r', lb(INK, 19)) +
+    return '<svg viewBox="0 0 400 1160" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1160" fill="#f8fafc"/>' +
+      '<rect x="12" y="10" width="376" height="96" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+      T(200, 42, 'Khúc xạ ánh sáng', 'Refraction of light', lb('#1e3a8a', 22)) +
+      T(200, 88, 'n = c / v  ·  sin i / sin r = n', 'n = c / v  ·  sin i / sin r = n', lb(INK, 18)) +
+      panel(120, artAngles(false), ['Không khí → nước: r < i', 'Air → water: r < i', BLUE]) +
+      panel(380, artReverse(), ['Nước → không khí: r > i', 'Water → air: r > i', RED]) +
+      panel(640, perp, ['Chiếu vuông góc: không gãy', 'Straight in: no bending']) +
+      panel(900, artCoinImage(), ['Ảnh nằm cao hơn vật', 'The image is higher', PURPLE]) +
       '</svg>';
   })();
 
   KL.registerLesson({
     id: 'p9-refraction',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Đồng xu khuất sau thành bát bỗng hiện ra khi rót nước vào. Ánh sáng đã đi đường nào?', 'A coin hidden by the side of a bowl comes into view when water is poured in. Which way did the light go?'),
 

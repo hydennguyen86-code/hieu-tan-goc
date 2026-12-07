@@ -22,8 +22,8 @@
     }
     return card(label(200, 38, 'Thang pH', 'pH scale', GREEN) + s +
       label(32, 122, '0', '0') + label(200, 122, '7', '7') + label(368, 122, '14', '14') +
-      label(104, 153, 'Acid', 'Acidic', RED, 17) + label(200, 153, 'Trung tính', 'Neutral', PURPLE, 17) +
-      label(296, 153, 'Base', 'Basic', BLUE, 17) +
+      label(104, 153, 'Acid', 'Acidic', RED, 18) + label(200, 153, 'Trung tính', 'Neutral', PURPLE, 18) +
+      label(296, 153, 'Base', 'Basic', BLUE, 18) +
       (summary ? rect(45, 192, 113, 59, '#fee2e2') + rect(244, 192, 113, 59, '#dbeafe') +
         label(101, 230, 'H⁺', 'H⁺', RED) + label(300, 230, 'OH⁻', 'OH⁻', BLUE) +
         KL.svg.arrow(145, 264, 181, 290, RED) + KL.svg.arrow(256, 264, 219, 290, BLUE) +
@@ -58,7 +58,7 @@
   }
 
   KL.registerLesson({
-    id: 'c8-acids-bases', version: 4, minutes: 22,
+    id: 'c8-acids-bases', version: 5, minutes: 22,
     summary: q('Giấy quỳ đổi màu thế nào trong nước chanh? Con dùng màu và pH để phân loại dung dịch.',
       'How does litmus change in lemon juice? Use colour and pH to classify solutions.'),
     terms: [q('acid', 'acid'), q('base', 'base'), q('kiềm', 'alkali'), q('giấy quỳ tím', 'purple litmus paper'),
