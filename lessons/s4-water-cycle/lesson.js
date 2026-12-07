@@ -283,7 +283,7 @@
     s += glass(330, 196, 44, 36, 56, 40) + tick(318, 100, 1);
     return card(s + T(140, 226, 'nước biển mặn', 'salty sea water', lbl(BLUE)) + T(330, 226, 'nước ngọt', 'fresh water', lbl(GREEN)), 256);
   })();
-  var picTap = card(tapInner() + T(110, 226, 'để vòi chảy', 'tap left on', lbl(RED, 20)) + T(300, 226, 'khoá vòi', 'tap off', lbl(GREEN, 20)), 256);
+  var picTap = card(tapInner() + T(110, 226, 'để vòi chảy', 'tap left on', lbl(RED, 22)) + T(300, 226, 'khoá vòi', 'tap off', lbl(GREEN, 22)), 256);
   var picReuse = (function () {
     var s = '<path d="M40,120 H170 Q166,176 105,176 Q44,176 40,120 Z" fill="#f8fafc" stroke="' + GLASS + '" stroke-width="3"/>';
     s += '<path d="M46,126 H164 Q158,168 105,168 Q52,168 46,126 Z" fill="#f1f5f9"/><line x1="46" y1="126" x2="164" y2="126" stroke="#cbd5e1" stroke-width="3"/>';
@@ -317,14 +317,14 @@
       var x = 10 + (i % 2) * 195, y = 292 + Math.floor(i / 2) * 172;
       s += '<rect x="' + x + '" y="' + y + '" width="185" height="164" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>';
       s += '<g transform="translate(' + (x + 12) + ' ' + (y + 6) + ') scale(0.4)">' + c[0] + '</g>';
-      s += T(x + 92, y + 124, c[2][0], c[2][1], lbl(c[3], 20));
+      s += T(x + 92, y + 124, c[2][0], c[2][1], lbl(c[3], 22));
     });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 's4-water-cycle',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Nước mưa từ đâu mà có? Con theo giọt nước đi một vòng, rồi học cách giữ nước sạch.', 'Where does rain come from? Follow a drop of water around the cycle, then learn to keep water clean.'),
 

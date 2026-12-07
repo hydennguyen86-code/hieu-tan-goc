@@ -111,7 +111,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-heat', version: 4, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-heat', version: 5, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Con đọc nhiệt kế °C, thấy nhiệt chạy từ cốc nóng sang cốc lạnh, và biết kim loại dẫn nhiệt tốt còn nhựa, gỗ dẫn nhiệt kém.',
       'Read a thermometer in °C, watch heat move from the hot cup to the cold one, and see that metal conducts heat well while plastic and wood do not.'),
     terms: [
