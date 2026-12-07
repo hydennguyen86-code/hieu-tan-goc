@@ -2,7 +2,7 @@
 
 Mỗi tháng một đề có tính giờ cho 4 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
 
-Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 4 môn.
+Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 4 môn. Toán 3 và Toán 7 có thêm đề **Ôn cuối năm** (xem mục dưới).
 
 ## Lịch chia chương theo tháng
 
@@ -70,6 +70,21 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 | Tự nhiên và Xã hội 3 | 16 câu trắc nghiệm (3 câu mượn từ bài "Ngày và đêm"), 6 câu có hình (Trái Đất từ vũ trụ, núi – đồi – đồng bằng, ruộng lúa, sông và hồ, tám hành tinh, Trái Đất quay) | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 22 câu trắc nghiệm (13 câu hình khối, 9 câu ôn tập cuối năm) + 3 bài tự luận (hộp sữa, khối gỗ lăng trụ, chia theo tỉ lệ 3 : 4 : 5) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (bảng chiều cao cây đậu, lá bỏng, thuỷ tức nảy chồi, hoa cắt dọc đánh số) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+
+### Ôn cuối năm (cuối học kỳ 2)
+
+Hai đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên trang môn học, đề hiện thành một hàng riêng **"Ôn cuối năm · Cuối học kỳ 2"** sau Tháng 5, mở cùng ngày với đề tháng 5 (1/5/2027); bố mẹ bật "Mở sớm" thì mở trước được như đề tháng. Dữ liệu: `final: true`, `month: 5` (`KL.mockExams.finals`; `forCourse` vẫn chỉ trả 5 tháng).
+
+| Đề | Số câu | Thời gian | Điểm |
+|---|---|---|---|
+| Toán 3 (`toan3-hk2`) | 20 câu trắc nghiệm, chia 8 phần theo Chủ đề 8–15; 7 câu có hình (hình chữ nhật 9 cm × 5 cm trên lưới, tấm bìa 12 cm × 7 cm cắt hình vuông 4 cm, đồng hồ 8 giờ 45 phút, hộp sữa 36 000 đồng và tờ 50 000 đồng, hai bảng số liệu theo tổ, hộp 5 bi đỏ) | 35 phút | 10 điểm trắc nghiệm |
+| Toán 7 (`toan7-hk2`) | 24 câu trắc nghiệm, chia 5 phần theo Chương VI–X + 3 bài tự luận (chia theo tỉ lệ 4 : 5 : 6; cộng đa thức rồi tìm nghiệm; so sánh cạnh khi biết hai góc). 8 hình: vòng quay 8 ô, tam giác 80°–60°–40°, trọng tâm trên trung tuyến, đường vuông góc và hai đường xiên HB = 4 cm, HC = 7 cm, hình lập phương, hình hộp 8 × 5 × 4, lăng trụ đứng tam giác 2 m – 1,5 m – 2,5 m dài 3 m, tam giác 70°–50° của bài tự luận 3 | 60 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm; lời giải ghi điểm từng ý 0,25 / 0,5) |
+
+- Chữ chép y nguyên từ bản Gemini đã kiểm (mọi đáp án đúng, mỗi lựa chọn sai bắt một lỗi). Chỉ bỏ "Đúng rồi!", "Chính xác!", "Correct!" ở đầu phản hồi của lựa chọn đúng vì app đã có tiêu đề "Đúng rồi!". Dòng "lỗi" của từng lựa chọn sai, lời giải từng bước của câu trắc nghiệm (chỉ có tiếng Việt) và đáp số bài tự luận để ở chú thích trong tệp đề, không hiện trong app.
+- Mỗi câu có link **Xem lại bài** (theo dòng "xem lại" của nguồn) và được gắn kỹ năng trong `js/skill-map.js`, nên kết quả có nút "Luyện phần này".
+- Hình q14 (hộp sữa) và q20 (hộp bi) của Toán 3 không có trong nguồn: thêm để đề lớp 3 đủ 1/3 số câu có hình. Vòng quay Toán 7 ghi "Trúng thưởng / Chúc may mắn" ở chú thích dưới hình (ô vàng có ngôi sao), vì chữ trong ô quạt nhỏ quá trên điện thoại.
+- Bài tự luận có thể có hình (`written[].figure`, `validate` kiểm như hình của câu hỏi).
+- Test: `tests/exams-hk2.test.js` (đo lại hình, tính lại đáp án); e2e: `tests/e2e/mock-exams.js` làm cả đề ôn cuối năm.
 
 Đề tháng 3–5 dùng đúng thuật ngữ, ví dụ và kiểu hình của các bài học mới cùng chương (Biến cố và xác suất; Quan hệ giữa góc và cạnh, ba cạnh của một tam giác; Trái Đất và các đới khí hậu; Trao đổi nước và chất dinh dưỡng ở thực vật; Cảm ứng; Sinh trưởng và phát triển; Sinh sản ở sinh vật), và có link **Xem lại bài** tới đúng bài đó (hiện trong lời giải sau khi chấm). Mọi câu đều tự đứng được khi tách riêng ra mục **Lỗi hay sai**.
 
