@@ -3,7 +3,7 @@
  *     (The Toán 7 skills live in js/today.js, SKILLS; both tables use the same shape and the same ids everywhere.)
  *   KL.skillMap.tags: questions outside the lessons that test one of those skills:
  *     'exam:<mock exam id>' -> { <question key>: <skill id> }   (exams/*.js, own questions; borrowed ones keep their lesson's skill)
- *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js)
+ *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js)
  *   A question that is not tagged stays untagged on purpose: its topic has no lesson yet (see docs/LO-TRINH-TOAN.md, "Vùng thiếu").
  *   KL.skillMap.clusters: the groups "Con đang ở đâu?" (js/today-path.js) asks about first, per course.
  * tests/skill-map.test.js checks every id here against the real lessons, exams and drill sets.
@@ -129,7 +129,11 @@
     'luyen-d1-rational': T({ 'r-frac': 'd1-add d1-mix d1-solve d1-frac', 'r-sign': 'd1-neg-mult', 'real-sets': 'd1-abs', 'pow-sign': 'd1-sq' }),
     'luyen-d2-sqrt': T({ 'real-sqrt': 'd2-perfect d2-between30 d2-between70 d2-garden d2-comma d2-pm d2-closest', 'real-round': 'd2-round10 d2-round20' }),
     'luyen-d3-unit': T({ 'pq-direct': 'd3-meaning d3-unit-price d3-scale-up d3-noodles d3-shops d3-fruit d3-milk d3-detergent d3-half-kg' }),
-    'luyen-d6-data': T({ 'data-pie': 'd6-pct d6-pie d6-pie-err', 'prob-kind': 'd6-dice-err' })
+    'luyen-d6-data': T({ 'data-pie': 'd6-pct d6-pie d6-pie-err', 'prob-kind': 'd6-dice-err' }),
+    'luyen-them-toan3': T({ 'fr-of': 'fr-of-g1 fr-of-g2 fr-of-g3 fr-of-g4', 'ck-cal': 'ck-cal-g1 ck-cal-g2 ck-cal-g3 ck-cal-g4', 'm5-story': 'm5-story-g1 m5-story-g2 m5-story-g3 m5-story-g4', 'pa-which': 'pa-which-g1 pa-which-g2 pa-which-g3 pa-which-g4' }),
+    'luyen-them-so-dai-so': T({ 'pow-rules': 'pow-rules-g1 pow-rules-g2 pow-rules-g3 pow-rules-g4', 'pow-value': 'pow-value-g1 pow-value-g2 pow-value-g3 pow-value-g4', 'real-line': 'real-line-g1 real-line-g2 real-line-g3 real-line-g4', 'poly-root': 'poly-root-g1 poly-root-g2 poly-root-g3 poly-root-g4', 'pop-check': 'pop-check-g1 pop-check-g2 pop-check-g3 pop-check-g4', 'data-line': 'data-line-g1 data-line-g2 data-line-g3 data-line-g4' }),
+    'luyen-them-goc-tam-giac': T({ 'ang-proof': 'ang-proof-g1 ang-proof-g2 ang-proof-g3 ang-proof-g4', 'ang-bisect': 'ang-bisect-g1 ang-bisect-g2 ang-bisect-g3 ang-bisect-g4', 'tm-bisector': 'tm-bisector-g1 tm-bisector-g2 tm-bisector-g3 tm-bisector-g4', 'alt-circum': 'alt-circum-g1 alt-circum-g2 alt-circum-g3 alt-circum-g4' }),
+    'luyen-them-hinh-khoi': T({ 'box-cube': 'box-cube-g1 box-cube-g2 box-cube-g3 box-cube-g4', 'prism-faces': 'prism-faces-g1 prism-faces-g2 prism-faces-g3 prism-faces-g4', 'prism-volume': 'prism-volume-g1 prism-volume-g2 prism-volume-g3 prism-volume-g4' })
   };
 
   /* "Con đang ở đâu?": per course, the clusters asked first (in this order), each with the skills it checks. A cluster is used only if

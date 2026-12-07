@@ -280,7 +280,7 @@
     var drills = (KL.drillSets && KL.drillSets[course.id] || []).map(function (id) { return KL.semesterExams[id]; }).filter(Boolean);
     if (drills.length) page.appendChild(h('section.card.course-drills', { 'data-role': 'course-drills' }, [
       text('Luyện kỹ năng', 'Skill practice', 'h2'),
-      text('Mỗi bộ 9 câu: 3 nhận biết, 3 vận dụng, 3 tìm lỗi. Nộp bài để xem lời giải.', 'Each set has 9 questions: 3 recognise, 3 apply, 3 find the error. Submit to see the explanations.', 'p', 'muted small'),
+      text('Mỗi bộ chia theo kỹ năng, có câu tìm lỗi sai. Nộp bài để xem lời giải.', 'Each set is grouped by skill and has find-the-error questions. Submit to see the explanations.', 'p', 'muted small'),
       h('div.lesson-list', null, drills.map(function (d) {
         return h('a.btn', { href: '#/semester-review/' + d.id, 'data-act': 'open-drill', 'data-exam': d.id }, [ui.icon('cards', 18), bi(d.title, 'span')]);
       }))
