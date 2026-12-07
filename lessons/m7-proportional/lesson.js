@@ -40,7 +40,7 @@
       var y = y0 + i * rh;
       s += rect(x0, y, W, rh, r.fill || '#ffffff', 'none', 0);
       s += rect(x0, y, lw, rh, r.head || '#f1f5f9', 'none', 0);
-      if (r.en && r.en !== r.vi) s += T(x0 + lw / 2, y + rh / 2 - 2, r.vi, r.en, { size: o.ls || 16, weight: 800, fill: r.color || INK });
+      if (r.en && r.en !== r.vi) s += T(x0 + lw / 2, y + rh / 2 - 2, r.vi, r.en, { size: o.ls || 18, weight: 800, fill: r.color || INK });
       else s += L(x0 + lw / 2, y + rh / 2 + 7, r.vi, r.color || INK, o.ls || 19);
       r.cells.forEach(function (v, c) { s += L(cx[c], y + rh / 2 + 7, v, r.color || INK, o.size || 20); });
     });
@@ -97,7 +97,7 @@
 
   /* ---------- chain 1: direct proportion (notebooks at 6 thousand each) ---------- */
   var picBooks = (function () {
-    var s = T(16, 40, 'nghìn đồng', 'thousand dong', { size: 16, weight: 800, fill: MUTED, anchor: 'start' });
+    var s = T(16, 40, 'nghìn đồng', 'thousand dong', { size: 18, weight: 800, fill: MUTED, anchor: 'start' });
     s += ln(40, 150, 370, 150, INK, 3);
     [1, 2, 3].forEach(function (n, i) {
       var cx = 90 + 110 * i, h = 36 * n, k;
@@ -105,16 +105,16 @@
       for (k = 1; k < n; k++) s += ln(cx - 28, 150 - 36 * k, cx + 28, 150 - 36 * k, DBLUE, 2, '5 4');
       s += L(cx, 150 - h - 10, String(6 * n), DBLUE, 22);
       for (k = 0; k < n; k++) s += book(cx - 10 * n + 20 * k + 2, 160, '#93c5fd');
-      s += T(cx, 206, n + ' quyển', n === 1 ? '1 book' : n + ' books', { size: 16, weight: 800, fill: INK });
+      s += T(cx, 206, n + ' quyển', n === 1 ? '1 book' : n + ' books', { size: 18, weight: 800, fill: INK });
     });
     return pic(s, 240);
   })();
   function propTable(rows, yArrows, xArrowColor, yArrowColor, h) {
-    var t = table(14, 90, 116, 76, 42, rows), s = t.s;
+    var t = table(14, 90, 116, 76, 48, rows), s = t.s;   // rows 48 high: room for the English line under each row name
     s += arc(t.cx[0], t.cx[1], t.top - 2, -14, xArrowColor, '×2') + arc(t.cx[0], t.cx[2], t.top - 2, -62, xArrowColor, '×3');
     if (yArrows === 'same') s += arc(t.cx[0], t.cx[1], t.bottom + 2, 14, yArrowColor, '×2') + arc(t.cx[0], t.cx[2], t.bottom + 2, 62, yArrowColor, '×3');
     else s += arc(t.cx[1], t.cx[0], t.bottom + 2, 14, yArrowColor, '×2') + arc(t.cx[2], t.cx[0], t.bottom + 2, 62, yArrowColor, '×3');
-    return pic(s, h || 268);
+    return pic(s, h || 280);
   }
   var picDirTable = propTable([
     { vi: 'x (quyển)', en: 'x (books)', cells: ['1', '2', '3'] },
@@ -130,9 +130,9 @@
   })();
   var picDirDef = pic(
     L(150, 64, 'y = a · x', DBLUE, 40) + T(320, 56, 'a ≠ 0', 'a ≠ 0', { size: 20, weight: 800, fill: MUTED }) +
-    T(150, 98, 'hệ số tỉ lệ a', 'constant of proportionality a', { size: 17, weight: 800, fill: GREEN }) +
+    T(150, 98, 'hệ số tỉ lệ a', 'constant of proportionality a', { size: 18, weight: 800, fill: GREEN }) +
     KL.svg.arrow(150, 126, 150, 146, MUTED, 4) +
-    L(150, 178, 'x = (1/a) · y', DBLUE, 30) + T(320, 172, 'hệ số 1/a', 'constant 1/a', { size: 17, weight: 800, fill: GREEN }) +
+    L(150, 178, 'x = (1/a) · y', DBLUE, 30) + T(320, 172, 'hệ số 1/a', 'constant 1/a', { size: 18, weight: 800, fill: GREEN }) +
     L(200, 222, 'y = 6x  ⇔  x = (1/6) · y', INK, 20), 240);
 
   /* ---------- chain 2: inverse proportion (rectangles of 12 unit squares, drawn to scale) ---------- */
@@ -160,7 +160,7 @@
     L(150, 64, 'y = a/x', DORANGE, 40) + T(320, 56, 'a ≠ 0', 'a ≠ 0', { size: 20, weight: 800, fill: MUTED }) +
     T(150, 98, 'hay x · y = a', 'or x · y = a', { size: 20, weight: 800, fill: GREEN }) +
     KL.svg.arrow(150, 126, 150, 146, MUTED, 4) +
-    L(150, 178, 'x = a/y', DORANGE, 30) + T(320, 172, 'vẫn hệ số a', 'still constant a', { size: 17, weight: 800, fill: GREEN }) +
+    L(150, 178, 'x = a/y', DORANGE, 30) + T(320, 172, 'vẫn hệ số a', 'still constant a', { size: 18, weight: 800, fill: GREEN }) +
     L(200, 222, 'y = 12/x  ⇔  xy = 12', INK, 20), 240);
 
   /* ---------- check figure: both change, but in neither way ---------- */
@@ -170,7 +170,7 @@
       { vi: 'y', cells: ['9', '8', '7', '6'], color: PURPLE }
     ]);
     var s = t.s + KL.svg.arrow(330, 63, 382, 63, GREEN, 4) + KL.svg.arrow(330, 109, 382, 109, RED, 4);
-    s += T(356, 30, 'tăng', 'goes up', { size: 17, weight: 800, fill: GREEN }) + T(356, 150, 'giảm', 'goes down', { size: 17, weight: 800, fill: RED });
+    s += T(356, 30, 'tăng', 'goes up', { size: 18, weight: 800, fill: GREEN }) + T(356, 150, 'giảm', 'goes down', { size: 18, weight: 800, fill: RED });
     return pic(s, 190);
   })();
 
@@ -187,30 +187,30 @@
     var s = t.s;
     s += frac(240, 64, '30', '5', DBLUE) + L(285, 72, '=', INK, 26) + frac(330, 64, 'y', '8', DBLUE);
     s += ln(258, 47, 272, 56, PURPLE, 3) + ln(298, 73, 312, 82, PURPLE, 3) + ln(258, 82, 272, 73, PURPLE, 3) + ln(298, 56, 312, 47, PURPLE, 3);
-    s += T(285, 128, 'tỉ lệ thức: nhân chéo', 'a proportion: cross-multiply', { size: 16, weight: 800, fill: PURPLE });
+    s += T(285, 128, 'tỉ lệ thức: nhân chéo', 'a proportion: cross-multiply', { size: 18, weight: 800, fill: PURPLE });
     s += L(200, 182, '5 · y = 30 · 8', INK, 24) + L(200, 216, 'y = 240 : 5 = 48', GREEN, 24);
     return pic(s, 232);
   })();
   var picSolveInv = (function () {
-    var t = table(14, 22, 64, 52, 42, [
+    var t = table(14, 22, 76, 46, 48, [
       { vi: 'người', en: 'people', cells: ['4', '8'] },
       { vi: 'ngày', en: 'days', cells: ['6', '?'], color: DORANGE }
-    ], { ls: 15 });
+    ], { ls: 18 });
     var s = t.s;
     s += L(290, 58, '4 · 6 = 8 · y', DORANGE, 24);
-    s += T(290, 96, 'tích không đổi', 'the product stays the same', { size: 16, weight: 800, fill: PURPLE });
+    s += T(290, 96, 'tích không đổi', 'the product stays the same', { size: 18, weight: 800, fill: PURPLE });
     s += L(200, 172, '8 · y = 24', INK, 24) + L(200, 210, 'y = 24 : 8 = 3', GREEN, 24);
     return pic(s, 232);
   })();
   var picShare = (function () {
     var s = L(200, 36, 'x/4 = y/6 = 60/10 = 6', INK, 22), x0 = 50, w = 30, k;
     for (k = 0; k < 10; k++) {
-      s += rect(x0 + k * w, 62, w, 40, k < 4 ? '#bfdbfe' : '#fed7aa', 'none', 0) + L(x0 + k * w + w / 2, 89, '6', k < 4 ? DBLUE : DORANGE, 17);
+      s += rect(x0 + k * w, 62, w, 40, k < 4 ? '#bfdbfe' : '#fed7aa', 'none', 0) + L(x0 + k * w + w / 2, 89, '6', k < 4 ? DBLUE : DORANGE, 18);
     }
     for (k = 1; k < 10; k++) s += ln(x0 + k * w, 62, x0 + k * w, 102, k === 4 ? INK : MUTED, k === 4 ? 4 : 1.5);
     s += rect(x0, 62, 10 * w, 40, 'none', INK, 4, 3);
     s += L(x0 + 2 * w, 136, 'x = 4 · 6 = 24', DBLUE, 19) + L(x0 + 7 * w, 136, 'y = 6 · 6 = 36', DORANGE, 19);
-    s += T(200, 186, 'Chia 60 quyển vở theo tỉ lệ 4 : 6', 'Share 60 notebooks in the ratio 4 : 6', { size: 17, weight: 800, fill: INK });
+    s += T(200, 186, 'Chia 60 quyển vở theo tỉ lệ 4 : 6', 'Share 60 notebooks in the ratio 4 : 6', { size: 18, weight: 800, fill: INK });
     return pic(s, 222);
   })();
   var picRatios = (function () {
@@ -234,18 +234,18 @@
       return o;
     }
     s += mini(42, ['3', '6'], 'same', BLUE) + mini(242, ['6', '3'], 'opposite', ORANGE);
-    s += T(100, 212, 'thuận: cùng chiều', 'direct: same way', { size: 16, weight: 800, fill: DBLUE });
-    s += T(300, 212, 'nghịch: ngược chiều', 'inverse: opposite way', { size: 16, weight: 800, fill: DORANGE });
+    s += T(100, 212, 'thuận: cùng chiều', 'direct: same way', { size: 18, weight: 800, fill: DBLUE });
+    s += T(300, 212, 'nghịch: ngược chiều', 'inverse: opposite way', { size: 18, weight: 800, fill: DORANGE });
     return pic(s, 244);
   })();
   var picTrap = (function () {
     var s = ln(200, 14, 200, 226, '#cbd5e1', 2);
     s += L(100, 48, 'y = x + 2', INK, 24) + L(100, 98, '3/1 ≠ 4/2', RED, 22);
     s += T(100, 140, 'cùng tăng', 'both go up', { size: 18, weight: 800, fill: INK });
-    s += T(100, 186, 'không tỉ lệ thuận', 'not direct', { size: 17, weight: 800, fill: RED });
+    s += T(100, 186, 'không tỉ lệ thuận', 'not direct', { size: 18, weight: 800, fill: RED });
     s += L(300, 48, 'y = 10 − x', INK, 24) + L(300, 98, '1 · 9 ≠ 2 · 8', RED, 22);
     s += T(300, 140, 'một tăng, một giảm', 'one up, one down', { size: 18, weight: 800, fill: INK });
-    s += T(300, 186, 'không tỉ lệ nghịch', 'not inverse', { size: 17, weight: 800, fill: RED });
+    s += T(300, 186, 'không tỉ lệ nghịch', 'not inverse', { size: 18, weight: 800, fill: RED });
     return pic(s, 220);
   })();
   var picSolveBoth = pic(
@@ -280,16 +280,16 @@
   var figBeans = (function () {
     var s = T(200, 26, '24 kg đậu đóng vào các túi bằng nhau', '24 kg of beans in equal bags', { size: 18, weight: 800, fill: INK });
     for (var i = 0; i < 12; i++) s += sack(40 + 34 * (i % 4), 80 + 40 * Math.floor(i / 4), 1, '#fcd34d');
-    s += T(91, 198, '12 túi × 2 kg', '12 bags × 2 kg', { size: 17, weight: 800, fill: INK });
+    s += T(91, 198, '12 túi × 2 kg', '12 bags × 2 kg', { size: 18, weight: 800, fill: INK });
     s += KL.svg.arrow(186, 108, 222, 108, MUTED, 4);
     s += sack(268, 150, 1.5, '#fdba74') + L(330, 140, '× ?', PURPLE, 30);
-    s += T(290, 198, '? túi × 3 kg', '? bags × 3 kg', { size: 17, weight: 800, fill: PURPLE });
+    s += T(290, 198, '? túi × 3 kg', '? bags × 3 kg', { size: 18, weight: 800, fill: PURPLE });
     return pic(s, 230);
   })();
 
   KL.registerLesson({
     id: 'm7-proportional',
-    version: 2,
+    version: 3,
     minutes: 34,
     summary: { vi: 'Vì sao 4 thợ sơn xong tường trong 6 ngày mà 8 thợ lại chỉ mất 3 ngày, chứ không phải 12 ngày.', en: 'Why 4 painters finish a wall in 6 days but 8 painters need only 3 days, not 12.' },
 

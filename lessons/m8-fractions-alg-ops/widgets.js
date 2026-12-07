@@ -140,18 +140,18 @@
 
     /** Công thức một dòng (vi === en nên không cần bản dịch) kèm huy hiệu đổi được / không. */
     function check(y, formula, ok) {
-      return '<text x="170" y="' + y + '" text-anchor="middle" font-size="16" font-weight="700" fill="' + (ok ? GREEN : RED) + '">' +
+      return '<text x="170" y="' + y + '" text-anchor="middle" font-size="18" font-weight="700" fill="' + (ok ? GREEN : RED) + '">' +
         formula + '</text>' + badge(320, y - 5, ok);
     }
 
     function draw() {
       var p = PAIRS[st.pair], picked = st.picked, least = mtc(p.den1, p.den2);
       var ok1 = covers(picked, p.den1), ok2 = covers(picked, p.den2);
-      var s = T(200, 22, 'Mẫu chung con ghép', 'Your common denominator', { size: 16, weight: 800, fill: INK });
-      s += picked.length ? row(70, picked, 17, function () { return { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }; })
+      var s = T(200, 22, 'Mẫu chung con ghép', 'Your common denominator', { size: 18, weight: 800, fill: INK });
+      s += picked.length ? row(70, picked, 18, function () { return { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }; })
         : '<rect x="140" y="53" width="120" height="30" rx="7" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="5 4"/>';
       s += check(122, p.show1, ok1);
-      s += picked.length ? row(166, picked, 17, function () { return { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }; })
+      s += picked.length ? row(166, picked, 18, function () { return { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }; })
         : '<rect x="140" y="149" width="120" height="30" rx="7" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="5 4"/>';
       s += check(222, p.show2, ok2);
       svg.innerHTML = s;
@@ -200,7 +200,7 @@
   function barLab(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, S = KL.svg;
     var st = { n1: 1, d1: 2, n2: 1, d2: 3, cut: false };
-    var svg = S.create(400, 212, { class: 'fa-svg', alt: {
+    var svg = S.create(400, 216, { class: 'fa-svg', alt: {
       vi: 'Hai thanh chữ nhật chia ô, tô màu theo tử số; sau khi cắt thì hai thanh có cùng số ô.',
       en: 'Two bars split into cells with the numerators shaded; after recutting both bars have the same number of cells.' } });
     var out = h('div.wk-readout', { 'data-role': 'readout' });
@@ -241,29 +241,31 @@
       var p1 = st.cut ? c.D : st.d1, p2 = st.cut ? c.D : st.d2;
       var q1 = st.cut ? c.N1 : st.n1, q2 = st.cut ? c.N2 : st.n2;
       var s = bar(x, 30, w, hh, p1, q1, '#bfdbfe', BLUE);
-      s += '<text x="' + (x - 8) + '" y="52" text-anchor="end" font-size="17" font-weight="800" fill="' + BLUE + '">' + q1 + '/' + p1 + '</text>';
+      s += '<text x="' + (x - 8) + '" y="52" text-anchor="end" font-size="18" font-weight="800" fill="' + BLUE + '">' + q1 + '/' + p1 + '</text>';
       s += bar(x, 86, w, hh, p2, q2, '#fed7aa', ORANGE);
-      s += '<text x="' + (x - 8) + '" y="108" text-anchor="end" font-size="17" font-weight="800" fill="' + ORANGE + '">' + q2 + '/' + p2 + '</text>';
-      s += '<text x="237" y="152" text-anchor="middle" font-size="17" font-weight="800" fill="' + GREEN + '">' +
+      s += '<text x="' + (x - 8) + '" y="108" text-anchor="end" font-size="18" font-weight="800" fill="' + ORANGE + '">' + q2 + '/' + p2 + '</text>';
+      s += '<text x="237" y="152" text-anchor="middle" font-size="18" font-weight="800" fill="' + GREEN + '">' +
         (st.cut ? c.N1 + '/' + c.D + ' + ' + c.N2 + '/' + c.D + ' = ' + c.S + '/' + c.D
                : p1 === p2 ? st.n1 + '/' + st.d1 + ' + ' + st.n2 + '/' + st.d2 + ' = ' + (st.n1 + st.n2) + '/' + st.d1 : '? + ? = ?') + '</text>';
       s += T(237, 186, p1 === p2 ? 'hai thanh cùng cỡ ô' : 'ô khác cỡ, chưa cộng ô được',
-        p1 === p2 ? 'same cell size' : 'different cell sizes', { size: 16, weight: 700, fill: MUTED });
+        p1 === p2 ? 'same cell size' : 'different cell sizes', { size: 18, weight: 700, fill: MUTED });
       svg.innerHTML = s;
 
       KL.ui.clear(out);
       out.appendChild(bi({ vi: 'Số ô chung nhỏ nhất: ' + c.D, en: 'Smallest common cell count: ' + c.D }, 'span', 'wk-value'));
       out.appendChild(bi({ vi: 'Nhân tử phụ: thanh 1 ×' + c.f1 + ', thanh 2 ×' + c.f2, en: 'Extra factors: bar 1 ×' + c.f1 + ', bar 2 ×' + c.f2 }, 'span', 'wk-value'));
-      var m = p1 === p2
-        ? { vi: 'Hai thanh đã cùng cỡ nên đếm ô luôn được: ' + (st.n1 + st.n2) + ' ô ' + st.d1 + '.', en: 'Same size already, so just count cells: ' + (st.n1 + st.n2) + ' cells of ' + st.d1 + '.' }
-        : st.cut
-          ? { vi: 'Cắt xong mỗi thanh có ' + c.D + ' ô bằng nhau, tổng là ' + c.S + ' ô ' + c.D + '.', en: 'Each bar now has ' + c.D + ' equal cells, so the sum is ' + c.S + ' cells of ' + c.D + '.' }
-          : { vi: 'Bấm "Cắt hai thanh về cùng cỡ" để xem mỗi thanh phải nhân thêm bao nhiêu.', en: 'Press "Recut both bars to one size" to see how much each bar grows.' };
-      KL.ui.clear(msg).appendChild(bi(m));
+      KL.ui.clear(msg).appendChild(bi(barMessage(st)));
     }
     draw();
   }
-  barLab.model = { gcd: gcd, lcm: lcm, toCommon: toCommon };
+  /** Câu thông báo của bar-lab: thanh vốn cùng cỡ thì đếm luôn; đã cắt thì dùng số ô SAU khi cắt. */
+  function barMessage(st) {
+    var c = toCommon(st.n1, st.d1, st.n2, st.d2);
+    if (st.d1 === st.d2) return { vi: 'Hai thanh đã cùng cỡ nên đếm ô luôn được: ' + (st.n1 + st.n2) + ' ô ' + st.d1 + '.', en: 'Same size already, so just count cells: ' + (st.n1 + st.n2) + ' cells of ' + st.d1 + '.' };
+    if (st.cut) return { vi: 'Cắt xong mỗi thanh có ' + c.D + ' ô bằng nhau, tổng là ' + c.S + ' ô ' + c.D + '.', en: 'Each bar now has ' + c.D + ' equal cells, so the sum is ' + c.S + ' cells of ' + c.D + '.' };
+    return { vi: 'Bấm "Cắt hai thanh về cùng cỡ" để xem mỗi thanh phải nhân thêm bao nhiêu.', en: 'Press "Recut both bars to one size" to see how much each bar grows.' };
+  }
+  barLab.model = { gcd: gcd, lcm: lcm, toCommon: toCommon, barMessage: barMessage };
 
   KL.registerWidget('m8-fractions-alg-ops/mtc-board', mtcBoard);
   KL.registerWidget('m8-fractions-alg-ops/bar-lab', barLab);

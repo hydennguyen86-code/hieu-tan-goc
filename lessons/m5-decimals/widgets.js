@@ -433,13 +433,13 @@
       for (i = 0; i < 9; i++) {
         x = 34 + i * 38;
         s += i < t ? '<g class="ten"><rect x="' + x + '" y="' + y + '" width="34" height="34" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5"/>' +
-          '<text x="' + (x + 17) + '" y="' + (y + 24) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9">10</text></g>'
+          '<text x="' + (x + 17) + '" y="' + (y + 25) + '" text-anchor="middle" font-size="22" font-weight="800" fill="#6d28d9">10</text></g>'
           : '<rect x="' + x + '" y="' + y + '" width="34" height="34" rx="5" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 4"/>';
         s += i < u ? '<g class="one">' + gridSvg(x, y + 40, 34, 1000, { mode: 'solid' }) + '</g>'
           : '<rect x="' + x + '" y="' + (y + 40) + '" width="34" height="34" rx="2" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 4"/>';
       }
-      s += '<text x="18" y="' + (y + 24) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#6d28d9">' + t + '</text>' +
-        '<text x="18" y="' + (y + 64) + '" text-anchor="middle" font-size="20" font-weight="800" fill="' + WHOLE.ink + '">' + u + '</text>';
+      s += '<text x="18" y="' + (y + 25) + '" text-anchor="middle" font-size="22" font-weight="800" fill="#6d28d9">' + t + '</text>' +
+        '<text x="18" y="' + (y + 65) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + WHOLE.ink + '">' + u + '</text>';
       return s;
     }
     function drawOne() {

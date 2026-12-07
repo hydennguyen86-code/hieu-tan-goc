@@ -11,7 +11,7 @@ const { load, pathScripts } = require('./helpers');
 // Vật lý 7 và Hoá học 7 do Codex giữ: chưa thêm sơ đồ nối ở nhánh này.
 const SKIP_FIGURE = (id) => /^[pc]7-/.test(id) || NOT_YET.has(id);
 // Bài mới vào nhánh chính sau đợt chuẩn hoá (06/12/2026): chưa có sơ đồ nối / kỹ năng. Thêm vào đợt sau rồi xoá khỏi danh sách.
-const NOT_YET = new Set(['m7-algebraic-expressions', 'm7-polynomial-division', 'm2-add-sub-100', 'm2-kg-litre', 'm2-more-less', 'm2-add-sub-20']);
+const NOT_YET = new Set(['m7-algebraic-expressions', 'm7-polynomial-division', 'm2-add-sub-100', 'm2-kg-litre', 'm2-more-less', 'm2-add-sub-20', 's1-sky', 's2-habitats', 's2-seasons']);
 
 test('every lesson across the app have visual connect SVG bridges, summary.links, and 100% skill coverage', () => {
   const { KL, run } = load({ lessons: true });

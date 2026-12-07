@@ -13,7 +13,7 @@
 
   /* ============================ hình nhỏ dùng chung ============================ */
   var RHEAD = '#e2e8f0', RBIKE = '#dbeafe', RCAR = '#ffedd5';
-  var COLS = [92, 74, 92, 132], CX = [10, 102, 176, 268], RY = [12, 52, 92], RH = 40, CHIP_Y = 268, CHIP_H = 26;
+  var COLS = [82, 86, 86, 134], CX = [6, 88, 174, 260], RY = [10, 56, 102], RH = 46, CHIP_Y = 302, CHIP_H = 30;
 
   /* ============================ logic thuần túy ============================ */
 
@@ -51,7 +51,7 @@
   }
   /** Xếp khay biểu thức thành một hàng cân giữa, trả về hình của từng chip. */
   function chipBoxes(list) {
-    var widths = list.map(function (e) { return Math.max(48, e.text.length * 9 + 18); });
+    var widths = list.map(function (e) { return Math.max(52, Math.round(e.text.length * 8.6 + 24)); });
     var span = widths.reduce(function (a, b) { return a + b; }, 0) + Math.max(0, list.length - 1) * 8;
     var x = Math.max(10, (400 - span) / 2), out = [];
     list.forEach(function (e, i) { out.push({ id: e.id, x: x, y: CHIP_Y, w: widths[i], h: CHIP_H }); x += widths[i] + 8; });
@@ -99,24 +99,25 @@
     /* ---------- ô bảng, ô thả, dải phương trình ---------- */
     function cell(cvs, x, y, w, rh, label, fill) {
       cvs.appendChild(el('rect', { x: x, y: y, width: w, height: rh, rx: 6, fill: fill, stroke: '#94a3b8', 'stroke-width': 1.5 }));
-      if (label != null) cvs.appendChild(bt(x + w / 2, y + 18, label, { size: 16 }));
+      if (label != null) cvs.appendChild(bt(x + w / 2, y + (typeof label === 'object' && label.en !== label.vi ? 20 : 29), label, { size: 18 }));
     }
     function drawSlot(cvs, r, text) {
       cvs.appendChild(el('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: 6,
         fill: text ? '#ffffff' : '#f8fafc', stroke: text ? '#16a34a' : '#94a3b8', 'stroke-width': 2,
         'stroke-dasharray': text ? null : '6 4' }));
-      if (text) cvs.appendChild(bt(r.x + r.w / 2, r.y + 18, text, { size: 16, weight: 800 }));
+      if (text) cvs.appendChild(bt(r.x + r.w / 2, r.y + 26, text, { size: 18, weight: 800 }));
     }
     function strip(cvs, y, hgt, text, tone) {
       var tones = { good: ['#dcfce7', '#16a34a', '#166534'], bad: ['#fee2e2', '#dc2626', '#b91c1c'], idle: ['#f1f5f9', '#cbd5e1', '#64748b'] };
       var c = tones[tone] || tones.idle;
       cvs.appendChild(el('rect', { x: 10, y: y, width: 380, height: hgt, rx: 20, fill: c[0], stroke: c[1], 'stroke-width': 2 }));
-      cvs.appendChild(bt(200, y + 20, text, { size: tone === 'good' ? 17 : 16, weight: 800, fill: c[2] }));
+      var two = typeof text === 'object' && text.en !== text.vi;
+      cvs.appendChild(bt(200, y + (two ? 21 : 30), text, { size: 18, weight: 800, fill: c[2] }));
     }
 
     /* ---------- bảng q – v – t ---------- */
     var motion = h('div.wk-pane');
-    var mCanvas = sApi.create(400, 300, { alt: { vi: 'Bảng v, t, q với hàng xe máy tô xanh và hàng ô tô tô cam, cột q có hai ô trũng; bên dưới là dải phương trình, thanh thời gian hai xe và khay bốn biểu thức kéo thả', en: 'A v, t, q table with a blue bike row and an orange car row, two empty distance cells, an equation strip, a two-vehicle time bar and a tray of four draggable expressions' } });
+    var mCanvas = sApi.create(400, 336, { alt: { vi: 'Bảng v, t, q với hàng xe máy tô xanh và hàng ô tô tô cam, cột q có hai ô trũng; bên dưới là dải phương trình, thanh thời gian hai xe và khay bốn biểu thức kéo thả', en: 'A v, t, q table with a blue bike row and an orange car row, two empty distance cells, an equation strip, a two-vehicle time bar and a tray of four draggable expressions' } });
     var mMsg = h('p.wk-msg', { 'aria-live': 'polite' });
     var mValue = h('p.wk-value', { 'aria-live': 'polite' });
 
@@ -150,9 +151,9 @@
       drawSlot(mCanvas, slotRects[1], c && c.text);
 
       var x = catchUp(state.delay, BIKE_V, state.vCar);
-      if (good()) strip(mCanvas, 138, 46, b.text + ' = ' + c.text + '  →  x = ' + num(x), 'good');
-      else if (filled()) strip(mCanvas, 138, 46, { vi: 'Chưa khớp: xe nào chạy lâu hơn?', en: 'Not right yet: which vehicle runs longer?' }, 'bad');
-      else strip(mCanvas, 138, 46, { vi: 'Điền đủ hai ô q để thấy phương trình', en: 'Fill both q cells to see the equation' }, 'idle');
+      if (good()) strip(mCanvas, 156, 46, b.text + ' = ' + c.text + '  →  x = ' + num(x), 'good');
+      else if (filled()) strip(mCanvas, 156, 46, { vi: 'Chưa khớp: xe nào chạy lâu hơn?', en: 'Not right yet: which vehicle runs longer?' }, 'bad');
+      else strip(mCanvas, 156, 46, { vi: 'Điền đủ hai ô q để thấy phương trình', en: 'Fill both q cells to see the equation' }, 'idle');
       if (good()) ctx.done('fill');
 
       drawTimeline(x);
@@ -162,7 +163,7 @@
 
     /* thanh thời gian: hai xe chạy bao lâu thì gặp nhau, tô màu theo hàng của bảng */
     function drawTimeline(x) {
-      var top = 196, axis = top + 50;
+      var top = 216, axis = top + 50;
       mCanvas.appendChild(el('path', { d: 'M40 ' + axis + ' H360', stroke: '#94a3b8', 'stroke-width': 3, 'stroke-linecap': 'round' }));
       if (x == null) return;
       var span = Math.max(1, x + state.delay + 1), per = 320 / span;
@@ -170,7 +171,7 @@
       for (var hh = 0; hh <= span; hh += step) {
         var px = 40 + hh * per;
         mCanvas.appendChild(el('path', { d: 'M' + px.toFixed(1) + ' ' + (axis - 6) + ' V' + (axis + 6), stroke: '#94a3b8', 'stroke-width': 2 }));
-        mCanvas.appendChild(bt(px, axis + 20, tickLabel(START, hh), { size: 16 }));
+        mCanvas.appendChild(bt(px, axis + 22, tickLabel(START, hh), { size: 18 }));
       }
       var carStart = 40 + state.delay * per, meet = 40 + (x + state.delay) * per;
       mCanvas.appendChild(el('rect', { x: 40, y: top, width: Math.max(6, meet - 40), height: 18, rx: 9, fill: RBIKE, stroke: '#2563eb', 'stroke-width': 2 }));
@@ -187,7 +188,7 @@
         var g = el('g', { transform: 'translate(' + r.x + ',' + r.y + ')' });
         g.appendChild(el('rect', { x: 0, y: 0, width: r.w, height: r.h, rx: r.h / 2, fill: '#ffffff',
           stroke: picked === r.id ? '#7c3aed' : '#475569', 'stroke-width': picked === r.id ? 3 : 2 }));
-        g.appendChild(bt(r.w / 2, 19, of(r.id).text, { size: 16, weight: 800 }));
+        g.appendChild(bt(r.w / 2, 21, of(r.id).text, { size: 18, weight: 800 }));
         sApi.drag(mCanvas, g, {
           start: function () { before = picked; picked = r.id; },
           move: function (pt) { g.setAttribute('transform', 'translate(' + (pt.x - r.w / 2) + ',' + (pt.y - r.h / 2) + ')'); },
@@ -264,7 +265,7 @@
 
     /* ---------- bảng tiền lãi hai sổ ---------- */
     var moneyPane = h('div.wk-pane');
-    var iCanvas = sApi.create(400, 250, { alt: { vi: 'Bảng lãi suất, vốn, tiền lãi của hai sổ tiết kiệm tô xanh và tô cam, bên dưới là thanh tổng tiền lãi ghép hai đoạn với vạch đích 35,5', en: 'A rate, capital and interest table for two savings books shaded blue and orange, with a stacked total-interest bar and a target line at 35.5' } });
+    var iCanvas = sApi.create(400, 284, { alt: { vi: 'Bảng lãi suất, vốn, tiền lãi của hai sổ tiết kiệm tô xanh và tô cam, bên dưới là thanh tổng tiền lãi ghép hai đoạn với vạch đích 35,5', en: 'A rate, capital and interest table for two savings books shaded blue and orange, with a stacked total-interest bar and a target line at 35.5' } });
     var iMsg = h('p.wk-msg', { 'aria-live': 'polite' });
     var iValue = h('p.wk-value', { 'aria-live': 'polite' });
 
@@ -284,14 +285,14 @@
       cell(iCanvas, CX[2], RY[2], COLS[2], RH, TOTAL + ' − x', RCAR);
       cell(iCanvas, CX[3], RY[2], COLS[3], RH, { vi: '0,05(500 − x)', en: '0.05(500 − x)' }, RCAR);
 
-      var top = 150, per = 320 / 40, hit = near(sum, WANT);
+      var top = 172, per = 320 / 40, hit = near(sum, WANT);
       iCanvas.appendChild(el('rect', { x: 40, y: top, width: 320, height: 24, rx: 8, fill: '#f1f5f9', stroke: '#cbd5e1', 'stroke-width': 2 }));
       iCanvas.appendChild(el('rect', { x: 40, y: top, width: Math.max(0, Math.min(320, ia * per)), height: 24, rx: 6, fill: '#93c5fd' }));
       iCanvas.appendChild(el('rect', { x: 40 + ia * per, y: top, width: Math.max(0, Math.min(320 - ia * per, ib * per)), height: 24, fill: '#fdba74' }));
       iCanvas.appendChild(el('path', { d: 'M' + (40 + WANT * per) + ' ' + (top - 10) + ' V' + (top + 34), stroke: hit ? '#16a34a' : '#dc2626', 'stroke-width': 3, 'stroke-dasharray': '5 4' }));
-      iCanvas.appendChild(bt(40, top + 48, '0', { size: 16 }));
-      iCanvas.appendChild(bt(360, top + 48, biNum(40), { size: 16 }));
-      iCanvas.appendChild(bt(200, top + 78, { vi: 'Tổng tiền lãi hai sổ, triệu', en: 'Total interest from both books, million' }, { size: 16 }));
+      iCanvas.appendChild(bt(40, top + 52, '0', { size: 18 }));
+      iCanvas.appendChild(bt(360, top + 52, biNum(40), { size: 18 }));
+      iCanvas.appendChild(bt(200, top + 82, { vi: 'Tổng tiền lãi hai sổ, triệu', en: 'Total interest from both books, million' }, { size: 18 }));
 
       clear(iMsg); clear(iValue);
       if (hit) {

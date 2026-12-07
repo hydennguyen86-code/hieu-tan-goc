@@ -63,9 +63,9 @@
   var figStraight = (function () {
     var cx = 330, cy = 170, th = 62, s = '<svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="250" fill="#f8fafc"/>';
     s += sec(cx, cy, 110, 0, th, BLUE, 0.28) + sec(cx, cy, 110, th, 180, ORANGE, 0.28);
-    s += ln(60, cy, 600, cy, INK, 4) + ray(cx, cy, 200, th, INK, 4);
+    s += ln(60, cy, 600, cy, INK, 4) + ray(cx, cy, 150, th, INK, 4);   // short enough that B stays inside the frame
     s += dot(cx, cy, 5.5) + L(cx + 4, cy + 28, 'O', INK, 18) + L(612, cy + 7, 'A', INK, 18) + L(48, cy + 7, 'C', INK, 18);
-    var pb = P(cx, cy, 218, th); s += L(pb[0], pb[1] + 6, 'B', INK, 18);
+    var pb = P(cx, cy, 168, th); s += L(pb[0], pb[1] + 6, 'B', INK, 18);
     s += L(cx + 70, cy - 22, 'AOB', '#1d4ed8', 17) + L(cx - 78, cy - 62, 'BOC', '#c2410c', 17);
     s += T(cx, cy + 56, 'A, O, C thẳng hàng nên AOC là góc bẹt = 180°', 'A, O, C lie on one line: AOC is a straight angle = 180°', { size: 15, weight: 700, fill: INK });
     return s + '</svg>';
@@ -78,10 +78,10 @@
     s += crossing(cx, cy, th, 140, { noSectors: true });
     s += arc(cx, cy, 36, 2, th - 2, BLUE, 3) + arc(cx, cy, 36, 182, 180 + th - 2, BLUE, 3) + arc(cx, cy, 36, th + 2, 178, ORANGE, 3) + arc(cx, cy, 44, th + 2, 178, ORANGE, 3);
     s += L(cx + 98, cy - 34, 'AOB', '#1d4ed8', 16) + L(cx - 100, cy + 52, 'COD', '#1d4ed8', 16) + L(cx - 40, cy - 94, 'BOC', '#c2410c', 17);
-    s += box(470, 30, 215, 64, '#ffffff', ORANGE) + T(578, 56, 'AOB và BOC kề bù', 'AOB and BOC are supplementary', { size: 14, weight: 800, fill: INK }) ;
-    s += box(470, 118, 215, 64, '#ffffff', ORANGE) + T(578, 144, 'COD và BOC kề bù', 'COD and BOC are supplementary', { size: 14, weight: 800, fill: INK });
-    s += box(470, 206, 215, 64, '#ecfdf5', GREEN) + T(578, 232, 'Vậy AOB = COD', 'So AOB = COD', { size: 17, weight: 800, fill: '#14532d' });
-    s += '<path d="M578,94 L578,118 M578,182 L578,206" stroke="' + MUTED + '" stroke-width="3" fill="none"/>';
+    s += box(460, 30, 234, 64, '#ffffff', ORANGE) + T(577, 56, 'AOB và BOC kề bù', 'AOB and BOC are supplementary', { size: 16, weight: 800, fill: INK }) ;
+    s += box(460, 118, 234, 64, '#ffffff', ORANGE) + T(577, 144, 'COD và BOC kề bù', 'COD and BOC are supplementary', { size: 16, weight: 800, fill: INK });
+    s += box(460, 206, 234, 64, '#ecfdf5', GREEN) + T(577, 232, 'Vậy AOB = COD', 'So AOB = COD', { size: 17, weight: 800, fill: '#14532d' });
+    s += '<path d="M577,94 L577,118 M577,182 L577,206" stroke="' + MUTED + '" stroke-width="3" fill="none"/>';
     return s + '</svg>';
   })();
 
@@ -122,9 +122,9 @@
   var figBisect = (function () {
     var cx = 150, cy = 238, s = '<svg viewBox="0 0 620 262" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="262" fill="#f8fafc"/>';
     s += sec(cx, cy, 120, 0, 38, BLUE, 0.28) + sec(cx, cy, 120, 38, 76, ORANGE, 0.28);
-    s += ray(cx, cy, 300, 0, INK, 4) + ray(cx, cy, 215, 76, INK, 4) + ray(cx, cy, 250, 38, GREEN, 4, '10 7');
+    s += ray(cx, cy, 300, 0, INK, 4) + ray(cx, cy, 200, 76, INK, 4) + ray(cx, cy, 250, 38, GREEN, 4, '10 7');
     s += dot(cx, cy, 5.5) + L(cx - 6, cy + 20, 'O', INK, 18);
-    var px = P(cx, cy, 300, 0), pt = P(cx, cy, 262, 38), py = P(cx, cy, 228, 76);
+    var px = P(cx, cy, 300, 0), pt = P(cx, cy, 262, 38), py = P(cx, cy, 216, 76);
     s += L(px[0] + 14, px[1] + 6, 'x', INK, 18) + L(pt[0] + 10, pt[1] + 2, 't', GREEN, 18) + L(py[0] + 4, py[1] - 4, 'y', INK, 18);
     s += L(cx + 95, cy - 25, '?', '#1d4ed8', 20) + L(cx + 62, cy - 85, '?', '#c2410c', 20);
     s += T(470, 160, 'xOy = 76°', 'xOy = 76°', { size: 16, weight: 700, fill: INK }) + T(470, 184, 'Ot là phân giác', 'Ot is the bisector', { size: 15, weight: 700, fill: GREEN });
@@ -202,7 +202,7 @@
   var XC = 200, XY = 112, XL = 95;
   var picThird = pic(xScene(XC, XY, XL, LP, { BOC: [ORANGE, 0.35], AOB: [BLUE, 0.12], COD: [BLUE, 0.12] }) +
     lab(mid(XC, XY, 66, 0, LP), '?', '#1d4ed8', 22) + lab(mid(XC, XY, 66, 180, 180 + LP), '?', '#1d4ed8', 22) +
-    T(72, 40, 'góc thứ ba', 'a third angle', { size: 18, weight: 800, fill: '#c2410c' }) + lab(mid(XC, XY, 32, LP, 180), 'BOC', '#c2410c', 16));
+    T(72, 40, 'góc thứ ba', 'a third angle', { size: 18, weight: 800, fill: '#c2410c' }) + lab(mid(XC, XY, 68, LP, 180), 'BOC', '#c2410c', 18));
   var picStepA = pic(xScene(XC, XY, XL, LP, { AOB: [BLUE, 0.35], BOC: [ORANGE, 0.35] }, { hl: 'AC' }) +
     L(300, 196, 'AOB = 180° − BOC', '#1d4ed8', 19));
   var picStepC = pic(xScene(XC, XY, XL, LP, { COD: [BLUE, 0.35], BOC: [ORANGE, 0.35] }, { hl: 'BD' }) +
@@ -271,7 +271,7 @@
 
   KL.registerLesson({
     id: 'm7-angles',
-    version: 4,
+    version: 5,
     minutes: 34,
     summary: { vi: 'Vì sao con mở tay cầm kéo ra bao nhiêu thì lưỡi kéo cũng mở ra đúng bấy nhiêu, và vì sao điều đó đúng với mọi cặp đường thẳng cắt nhau.', en: 'Why opening the handles of scissors opens the blades by exactly the same angle, and why that holds for any two crossing lines.' },
 

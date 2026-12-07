@@ -177,9 +177,9 @@
       svg.appendChild(el('path', { d: 'M' + (X1 + 24) + ',' + LY + ' l-12,-7 l0,14 z', fill: INK }));
       for (var v = model.MIN; v <= model.MAX; v++) {
         svg.appendChild(line(px(v), LY - (v === 0 ? 12 : 8), px(v), LY + (v === 0 ? 12 : 8), INK, v === 0 ? 3.5 : 2.5));
-        svg.appendChild(txt(px(v), LY + 34, model.fmt(v), v < 0 ? '#b91c1c' : (v > 0 ? GREEN : INK), 18, 'middle', 'tick'));
+        svg.appendChild(txt(px(v), LY + 34, model.fmt(v), v < 0 ? '#b91c1c' : (v > 0 ? GREEN : INK), 21, 'middle', 'tick'));
       }
-      svg.appendChild(txt(px(0), LY + 58, 'O', MUTED, 16));
+      svg.appendChild(txt(px(0), LY + 58, 'O', MUTED, 21));
       var from = anim ? anim.pos[0] : (landed ? landed.start : st.start);
       // start marker
       svg.appendChild(el('circle', { cx: px(from), cy: LY, r: 7, fill: BLUE, stroke: '#fff', 'stroke-width': 2, 'data-role': 'start-dot' }));
@@ -225,10 +225,10 @@
       for (var v = model.MIN; v <= model.MAX; v++) {
         var big = v % 2 === 0;
         svg.appendChild(line(TX + 13, ty(v), TX + (big ? 27 : 21), ty(v), v === 0 ? INK : MUTED, v === 0 ? 3 : 2));
-        if (big) svg.appendChild(txt(TX + 34, ty(v) + 6, model.fmt(v), v < 0 ? '#b91c1c' : (v > 0 ? GREEN : INK), 18, 'start', 'tick'));
+        if (big) svg.appendChild(txt(TX + 34, ty(v) + 6, model.fmt(v), v < 0 ? '#b91c1c' : (v > 0 ? GREEN : INK), 21, 'start', 'tick'));
       }
       svg.appendChild(line(TX - 30, ty(0), TX - 14, ty(0), INK, 3));
-      svg.appendChild(txt(TX - 36, ty(0) + 6, '0 °C', INK, 16, 'end'));
+      svg.appendChild(txt(TX - 36, ty(0) + 6, '0 °C', INK, 21, 'end'));
       if (landed && landed.end !== landed.start) {
         var d = landed.end - landed.start, col = d > 0 ? GREEN : RED, AX = 236;
         svg.appendChild(line(TX + 60, ty(landed.start), AX + 8, ty(landed.start), MUTED, 2, '4 4'));

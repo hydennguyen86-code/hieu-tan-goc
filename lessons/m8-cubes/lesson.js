@@ -38,9 +38,10 @@
     return s;
   }
   /* the three visible edges of the cube [0, s]³ that carry measure bars: bottom-left (x), bottom-right (y), left (z) */
-  function cubeBars(sc, s, segsX, segsY, segsZ, size) {
-    return bar(sc, [0, s, 0], [1, 0, 0], segsX, [-6, 4], [-10, 9], size) +
-      bar(sc, [s, 0, 0], [0, 1, 0], segsY, [6, 4], [10, 9], size) +
+  function cubeBars(sc, s, segsX, segsY, segsZ, size, drop) {   // drop: extra px moving the x / y labels down and out, clear of their bars
+    var d = drop || 0;
+    return bar(sc, [0, s, 0], [1, 0, 0], segsX, [-6, 4], [-10 - d, 9 + d], size) +
+      bar(sc, [s, 0, 0], [0, 1, 0], segsY, [6, 4], [10 + d, 9 + d], size) +
       bar(sc, [0, s, 0], [0, 0, 1], segsZ, [-9, 0], [-12, 0], size);
   }
   /** centre-bottom of a group of boxes on screen, for a label under it */
@@ -184,7 +185,7 @@
   /* ---------- chain E: mental maths ---------- */
   function mentalCard(head, terms, subs, res) {
     var xs = [64, 160, 256, 346], cols = [BLUE, ORANGE, PURPLE, GREEN], s = F(200, 48, head, INK, 26);
-    terms.forEach(function (t, i) { s += F(xs[i], 112, t, cols[i], 26) + F(xs[i], 144, subs[i], MUTED, 16); });
+    terms.forEach(function (t, i) { s += F(xs[i], 112, t, cols[i], 26) + F(xs[i], 146, subs[i], MUTED, 18); });
     return card(s + F(200, 198, res, GREEN, 30), 220);
   }
   var pic11 = mentalCard('11³ = (10 + 1)³', ['1 000', '+ 300', '+ 30', '+ 1'], ['10³', '3 · 10²', '3 · 10', '1³'], '= 1 331');
@@ -202,17 +203,17 @@
       T(240, 44, 'LẬP PHƯƠNG', 'CUBES', { size: 24, weight: 800, fill: '#4c1d95' });
     /* (a + b)³: the cube of 8 blocks */
     var sc1 = scene(plusParts.pieces, { x: 50, y: 120, w: 145, h: 126 });
-    s += cell(10, 110, BLUE) + sc1.svg + F(122, 278, '(a + b)³ = a³ + 3a²b', INK, 17) + F(122, 304, '+ 3ab² + b³', INK, 17);
+    s += cell(10, 110, BLUE) + sc1.svg + F(122, 278, '(a + b)³ = a³ + 3a²b', INK, 18) + F(122, 304, '+ 3ab² + b³', INK, 18);
     /* (a − b)³: signs + − + − */
     s += cell(245, 110, RED) + F(358, 176, [['+', GREEN], ['  −  ', RED], ['+', GREEN], ['  −', RED]], INK, 44) +
       F(358, 222, [['a³', BLUE], ['  ', INK], ['a²b', ORANGE], ['  ', INK], ['ab²', PURPLE], ['  ', INK], ['b³', GREEN]], INK, 20) +
-      F(358, 278, '(a − b)³ = a³ − 3a²b', INK, 17) + F(358, 304, '+ 3ab² − b³', INK, 17);
+      F(358, 278, '(a − b)³ = a³ − 3a²b', INK, 18) + F(358, 304, '+ 3ab² − b³', INK, 18);
     /* a³ − b³: three slabs laid flat */
     var sc3 = scene(dParts.flat, { x: 24, y: 362, w: 196, h: 92 });
-    s += cell(10, 345, GREEN) + sc3.svg + F(122, 500, 'a³ − b³', INK, 20) + F(122, 532, '= (a − b)(a² + ab + b²)', INK, 16);
+    s += cell(10, 345, GREEN) + sc3.svg + F(122, 498, 'a³ − b³', INK, 20) + F(122, 526, '= (a − b)', INK, 18) + F(122, 554, '(a² + ab + b²)', INK, 18);
     /* a³ + b³: two opposite corners of the cube */
     var sc4 = scene(sParts.keep.concat([sParts.outline]), { x: 300, y: 358, w: 116, h: 110 });
-    s += cell(245, 345, ORANGE) + sc4.svg + F(358, 500, 'a³ + b³', INK, 20) + F(358, 532, '= (a + b)(a² − ab + b²)', INK, 16);
+    s += cell(245, 345, ORANGE) + sc4.svg + F(358, 498, 'a³ + b³', INK, 20) + F(358, 526, '= (a + b)', INK, 18) + F(358, 554, '(a² − ab + b²)', INK, 18);
     s += '<rect x="40" y="584" width="400" height="48" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' + cross(60, 598) +
       F(256, 616, '(a + b)³ ≠ a³ + b³', RED, 22);
     return s + '</svg>';
@@ -228,7 +229,7 @@
     F(200, 206, [['a³', BLUE], [' − ', RED], ['3a²b', ORANGE], [' + ', GREEN], ['3ab²', PURPLE], [' − ', RED], ['b³', GREEN]], INK, 24), 220);
   var kpDiff = (function () {
     var sc = scene(dParts.flat, { x: 40, y: 18, w: 320, h: 110 }), s = sc.svg;
-    dParts.flat.forEach(function (p, i) { s += topOf(sc, p, ['a²', 'ab', 'b²'][i], 17); });
+    dParts.flat.forEach(function (p, i) { s += topOf(sc, p, ['a²', 'ab', 'b²'][i], 18); });
     return card(s + F(200, 184, [['a³ − b³ = (a − b)(', INK], ['a²', BLUE], [' + ', INK], ['ab', ORANGE], [' + ', INK], ['b²', GREEN], [')', INK]], INK, 22), 220);
   })();
   var kpSum = (function () {
@@ -244,9 +245,9 @@
   /* a wooden cube of 10 cm, every edge 1 cm longer: the cube (10 + 1)³ in its 8 blocks, 1 cm = 1 unit */
   var figShell = (function () {
     var sc = scene(M.cubeParts(10, 1).pieces, { x: 40, y: 26, w: 190, h: 170 });
-    return card(sc.svg + cubeBars(sc, 11, [[10, '10 cm', BLUE], [1, '', ORANGE]], [[10, '10 cm', BLUE], [1, '', ORANGE]], [[1, '', ORANGE], [10, '', BLUE]], 16) +
+    return card(sc.svg + cubeBars(sc, 11, [[10, '10 cm', BLUE], [1, '', ORANGE]], [[10, '10 cm', BLUE], [1, '', ORANGE]], [[1, '', ORANGE], [10, '', BLUE]], 18, 10) +
       T(322, 62, 'thêm 1 cm', '1 cm more', { size: 20, weight: 800, fill: ORANGE }) + T(322, 116, 'mỗi cạnh', 'on each edge', { size: 20, weight: 800, fill: ORANGE }) +
-      F(322, 178, '+ ? cm³', INK, 26), 230);
+      F(322, 178, '+ ? cm³', INK, 26), 240);
   })();
   /* a 4 × 4 × 4 block of small cubes with the corner 2 × 2 × 2 taken away (unit cubes drawn) */
   var figRubik = (function () {
@@ -257,7 +258,7 @@
 
   KL.registerLesson({
     id: 'm8-cubes',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Cắt khối lập phương thành 8 khối để thấy vì sao (a + b)³ không bằng a³ + b³, cùng tổng, hiệu hai lập phương và cách nhẩm 11³.', en: 'Why (a + b)³ is not a³ + b³: cut a cube into 8 blocks. Plus the sum and difference of two cubes, and working out 11³ in your head.' },
 

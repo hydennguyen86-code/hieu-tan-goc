@@ -404,7 +404,7 @@
         }
       });
       if (!list.length) s += txt(endX, (TRAY_TOP + TRAY_BOT) / 2 + 7, '0', MUTED, 20);
-      return s + S.t(endX, TRAY_BOT + 18, label[0], label[1], { size: 16, weight: 800, fill: MUTED });
+      return s + S.t(endX, TRAY_BOT + 19, label[0], label[1], { size: 18, weight: 800, fill: MUTED });
     }
 
     function draw() {

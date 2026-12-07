@@ -112,9 +112,9 @@
     F(166, 108, '?', RED, 24) + F(96, 178, '?', RED, 24) + F(96, 108, 'a²', BLUE, 24) + F(166, 177, 'b²', GREEN, 18) +
     F(298, 76, 'a² + b²', INK, 28) + F(298, 120, '≠ (a + b)²', RED, 28) +
     T(298, 168, 'thiếu 2 mảnh ab', '2 ab pieces missing', { size: 21, weight: 800, fill: RED }), 220);
-  var picTable = card(plusSquare(56, 56, 20, 5, 2, ['a·a', 'a·b', 'b·a', 'b·b'], false, 17) +
+  var picTable = card(plusSquare(56, 56, 20, 5, 2, ['a·a', 'a·b', 'b·a', 'b·b'], false, 18) +
     topBars(56, 42, 20, [[5, 'a', BLUE], [2, '+ b', ORANGE]]) + leftBars(42, 56, 20, [[5, 'a', BLUE], [2, '+ b', ORANGE]]) +
-    F(302, 62, '(a + b)(a + b)', INK, 22) + F(302, 104, '= a² + ab + ba + b²', INK, 17) +
+    F(302, 62, '(a + b)(a + b)', INK, 22) + F(302, 104, '= a² + ab + ba + b²', INK, 18) +
     F(302, 146, 'ab + ba = 2ab', ORANGE, 21) + F(302, 192, [['= ', INK], ['a²', BLUE], [' + ', INK], ['2ab', ORANGE], [' + ', INK], ['b²', GREEN]], INK, 22), 220);
 
   /* ---------- chain 2: (a − b)², a = 5, b = 2 units (u = 24) ---------- */
@@ -124,7 +124,7 @@
     topBars(MX, MY + 134, MU, [[5, '', BLUE]]) + F(MX + 60, MY + 160, 'a', BLUE, 20) +
     F(305, 84, '(a − b)²', PURPLE, 30) + T(305, 132, 'hình vuông tím', 'the purple square', { size: 21, weight: 800, fill: INK }) + F(305, 196, '= ?', INK, 28), 220);
   var picStrips = card(minusSquare(MX, MY, MU, 5, 2, { strips: true }) + minusBars + F(MX + 96, MY + 104, 'b²', GREEN, 18) +
-    F(305, 66, 'a² − ab − ab', INK, 24) + T(305, 112, 'góc b² bị bỏ 2 lần', 'corner b² removed twice', { size: 20, weight: 800, fill: RED }) +
+    F(305, 66, 'a² − ab − ab', INK, 24) + T(298, 112, 'góc b² bị bỏ 2 lần', 'corner b² removed twice', { size: 20, weight: 800, fill: RED }) +
     F(305, 186, '+ b²', GREEN, 30), 220);
   var picMinusNum = card(minusSquare(MX, MY, MU, 5, 2, { strips: true, grid: true }) +
     topBars(MX, MY - 12, MU, [[3, '3', PURPLE], [2, '2', ORANGE]]) + leftBars(MX - 12, MY, MU, [[3, '3', PURPLE], [2, '2', ORANGE]]) +
@@ -173,7 +173,7 @@
   function mental(head, t1, t2, t3, l2, res) {
     return card(F(200, 50, head, INK, 26) +
       F(98, 112, t1, BLUE, 30) + F(232, 112, t2, ORANGE, 30) + F(326, 112, t3, GREEN, 30) +
-      F(98, 144, '100²', MUTED, 17) + F(232, 144, l2, MUTED, 17) + F(326, 144, '1²', MUTED, 17) +
+      F(98, 146, '100²', MUTED, 18) + F(232, 146, l2, MUTED, 18) + F(326, 146, '1²', MUTED, 18) +
       F(200, 198, res, GREEN, 32), 220);
   }
   var pic101 = mental('101² = (100 + 1)²', '10 000', '+ 200', '+ 1', '2 · 100 · 1', '= 10 201');
@@ -223,7 +223,7 @@
       piece(x0, y0, u, { x: 0, y: 20, w: 20, h: 1 }, 'ab') + piece(x0, y0, u, { x: 20, y: 20, w: 1, h: 1 }, 'low');
     s += topBars(x0, y0 - 12, u, [[20, '20 m', GREEN, 18]]) + leftBars(x0 - 12, y0, u, [[20, '20 m', GREEN, 18]]);
     s += '<path d="M' + (x0 + 148) + ',' + (y0 + 150) + ' L' + (x0 + 156) + ',' + (y0 + 158) + '" stroke="' + ORANGE + '" stroke-width="2.5"/>' + F(x0 + 158, y0 + 172, '1 m', ORANGE, 18, 'start');
-    s += T(308, 100, 'thêm 1 m mỗi cạnh', '1 m added on each side', { size: 17, weight: 800, fill: ORANGE });
+    s += T(308, 72, 'thêm 1 m', '1 m added', { size: 20, weight: 800, fill: ORANGE }) + T(308, 122, 'mỗi cạnh', 'on each side', { size: 20, weight: 800, fill: ORANGE });
     s += F(308, 172, '+ ? m²', INK, 26);
     return s + '</svg>';
   })();
@@ -238,7 +238,7 @@
 
   KL.registerLesson({
     id: 'm8-identities',
-    version: 3,
+    version: 4,
     minutes: 32,
     summary: { vi: 'Vì sao (a + b)² không bằng a² + b², và cách tính nhẩm 101² hay 49 · 51 chỉ trong vài giây.', en: 'Why (a + b)² is not a² + b², and how to work out 101² or 49 · 51 in your head in seconds.' },
 

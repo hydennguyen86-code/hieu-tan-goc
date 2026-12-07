@@ -49,8 +49,10 @@
   var figFuncVs = (function () {
     var a = M.table({ rows: miniRows('A', M.ISFUNC), x0: 14, y0: 16, lw: 82, rh: 38 });
     var b = M.table({ rows: miniRows('B', M.NOTAFUNC), x0: 14, y0: 112, lw: 82, rh: 38 });
-    var foot = M.t(200, 202, 'Bảng B có x = −2 hai giá trị y khác nhau', 'In table B, x = −2 has two different y values', { size: 16, weight: 800, fill: INK });
-    return '<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">' + M.plate(400, 230) + a.s + b.s + foot + '</svg>';
+    /* chữ 18 không vừa một dòng 400 nên tách hai dòng, giữ nguyên ý */
+    var o = { size: 18, weight: 800, fill: INK };
+    var foot = M.t(200, 212, 'Bảng B có x = −2', 'In table B, x = −2', o) + M.t(200, 250, 'hai giá trị y khác nhau', 'has two different y values', o);
+    return '<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">' + M.plate(400, 280) + a.s + b.s + foot + '</svg>';
   })();
 
   var figSqTable = tableSvg([
@@ -66,7 +68,6 @@
   var figPoint = M.planeSvg(Object.assign({ pts: [{ x: 2, y: 3, label: 'M', color: BLUE }], guides: [{ x: 2, y: 3, color: RED }],
     foot: { vi: 'M(2; 3): hoành độ 2, tung độ 3', en: 'M(2; 3): x-coordinate 2, y-coordinate 3' } }, TICKS));
   var figAxes = M.planeSvg(Object.assign({ pts: [{ x: 0, y: -2, label: 'A', color: PURPLE }, { x: -3, y: 0, label: 'B', color: GREEN }],
-    texts: [{ x: 0, y: 0, text: 'O', dx: 0, dy: 0, color: INK }],
     foot: { vi: 'A(0; −2) thuộc Oy, B(−3; 0) thuộc Ox', en: 'A(0; −2) is on Oy, B(−3; 0) is on Ox' } }, TICKS));
   var figQuadrants = M.planeSvg(Object.assign({
     pts: [{ x: 3, y: 2, label: 'M', color: BLUE }, { x: -3, y: 2, label: 'N', color: PURPLE },
@@ -91,7 +92,7 @@
 
   KL.registerLesson({
     id: 'm8-functions-graphs',
-    version: 3,
+    version: 4,
     minutes: 32,
     summary: { vi: 'Vì sao mỗi giá trị của x chỉ được phép có đúng một giá trị y, và làm sao đọc điểm (2; 3) trên đồ thị.', en: 'Why each x may have just one y, and how to read the point (2; 3) off a graph.' },
 

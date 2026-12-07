@@ -150,10 +150,10 @@
     var s = '<rect x="12" y="14" width="182" height="150" rx="16" fill="#fff" stroke="' + GOLD_DARK + '" stroke-width="3"/>' +
       '<rect x="206" y="14" width="182" height="150" rx="16" fill="#fff" stroke="' + BLUE + '" stroke-width="3"/>';
     s += ribbon(34, 36, 12, 11.5, 4, RED, RED_SOFT, 26) + ribbon(34, 74, 8, 11.5, 4, GREEN, GREEN_SOFT, 26);
-    s += T(103, 136, 'chia đều, lớn nhất', 'split equally, biggest', { size: 17, weight: 800, fill: INK });
+    s += T(103, 136, 'chia đều, lớn nhất', 'split equally, biggest', { size: 18, weight: 800, fill: INK });
     s += lamp(238, 70, 4, RED, RED_SOFT, true, 18, 8) + lamp(298, 70, 6, GREEN, GREEN_SOFT, true, 18, 8) +
       '<path d="M350,52 A18,18 0 1 1 337.3,82.7" fill="none" stroke="' + BLUE + '" stroke-width="4" stroke-linecap="round"/>' + arrow(344, 88.5, 337.3, 82.7, BLUE, 4);
-    s += T(297, 136, 'lặp lại, sớm nhất', 'meet again, soonest', { size: 17, weight: 800, fill: INK });
+    s += T(297, 136, 'lặp lại, sớm nhất', 'meet again, soonest', { size: 18, weight: 800, fill: INK });
     return s + T(103, 196, 'ƯCLN', 'GCD', { size: 26, weight: 800, fill: GOLD_DARK }) + T(297, 196, 'BCNN', 'LCM', { size: 26, weight: 800, fill: BLUE });
   })(), 230);
 
@@ -181,7 +181,7 @@
 
   KL.registerLesson({
     id: 'm6-gcd-lcm',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Hai dây đèn nháy mỗi 4 giây và mỗi 6 giây. Vì sao chúng lại nháy cùng lúc sau 12 giây chứ không phải 24?', 'Two strings of lights blink every 4 and every 6 seconds. Why do they blink together again after 12 seconds, not 24?'),
 

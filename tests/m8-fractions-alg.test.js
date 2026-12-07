@@ -68,7 +68,7 @@ test('loads with no warnings and passes the schema validator', () => {
 test('metadata matches the manifest row', () => {
   const node = KL.nodes['m8-fractions-alg'];
   assert.equal(L.id, 'm8-fractions-alg');
-  assert.equal(L.version, 3);   // v2: gate review (a-reduce feedback/gate, p-error gate on 2/x)
+  assert.equal(L.version, 4);   // v2: gate review (a-reduce feedback/gate, p-error gate on 2/x); v3: figure text 18+; v4: merge with connect bridges
   assert.equal(node.grade, 8);
   assert.equal(node.owner, 'Qoder-dot11');
   assert.ok(node.title.vi.includes('Phân thức') && node.title.en.length > 4);
@@ -444,6 +444,12 @@ test('drawn counts match the text: strikes, chips, and model strings inside figu
   assert.ok(v.includes('x ≠ 3') && v.includes('mẫu = 0'), 'stop line printed');
   const rSign = plain(L.steps.review.cards).find((c) => c.id === 'r-sign');
   assert.ok(rSign.figure.svg.includes('x² − 1 = x² − 1'), 'sign card prints the model equality');
+  const signTexts = figTexts(rSign.figure.svg).texts.map((t) => t.txt.trim());
+  assert.ok(!/−\s*−/.test(signTexts.join(' ')), 'no double minus in the sign card: ' + signTexts.join(' | '));
+  assert.equal(signTexts.filter((t) => t === '−').length, 1, 'exactly one minus sign stands before the right fraction');
+  assert.ok(signTexts.includes('(x + 1)') && signTexts.includes('(x − 1)'), 'the right fraction reads (x + 1)/(x − 1) after the minus');
+  assert.ok(!signTexts.some((t) => /^−\(x \+ 1\)$/.test(t)), 'the right numerator is not −(x + 1) any more');
+  assert.ok(rSign.back.vi.includes('= −(x + 1)/(x − 1)'), 'the card back reads the same equality');
 });
 
 /* ---------- 8. picture-first word limits + option-balance (own lesson) ---------- */

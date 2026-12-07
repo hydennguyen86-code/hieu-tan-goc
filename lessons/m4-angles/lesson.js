@@ -50,7 +50,7 @@
     s += ang(cx, cy, a0, a1, { len: l0, len2: l1, color: mark || C[M.kind(a1 - a0)], r: R * 0.36, width: 7 });
     for (i = 1; i <= 12; i++) {   // numbers on top of the hands (white halo), so a hand never hides its number
       p = onCircle(cx, cy, R * 0.74, i * 30);
-      s += '<text x="' + p.x + '" y="' + f1(p.y + 7) + '" text-anchor="middle" font-size="20" font-weight="800" fill="' + INK + '" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + i + '</text>';
+      s += '<text x="' + p.x + '" y="' + f1(p.y + 7) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + i + '</text>';
     }
     return '<g class="clock" data-hour="' + hour + '">' + s + '</g>';
   }
@@ -147,7 +147,7 @@
 
   KL.registerLesson({
     id: 'm4-angles',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Cái quạt to và cái quạt nhỏ mở rộng như nhau, góc nào lớn hơn? Con sẽ biết đo góc bằng độ và gọi tên bốn loại góc.', 'A big fan and a small fan open the same amount. Which angle is bigger? Learn to measure angles in degrees and name four kinds.'),
 

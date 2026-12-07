@@ -160,20 +160,20 @@
     function cell(col, row, inner, label, stroke) {
       var ox = col ? 206 : 8, oy = 84 + row * 202;
       return '<rect x="' + ox + '" y="' + oy + '" width="186" height="190" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner(ox, oy) +
-        T(ox + 93, oy + 154, label[0], label[1], { size: 17, weight: 800, fill: stroke });
+        T(ox + 93, oy + 154, label[0], label[1], { size: 18, weight: 800, fill: stroke });
     }
     s += cell(0, 0, function (ox, oy) {
       return frac(ox + 50, oy + 48, '2', '3', 28, BLUE) + frac(ox + 136, oy + 48, '4', '6', 28, ORG) +
         ln(ox + 66, oy + 38, ox + 120, oy + 74, BLUE, 3, '5 4') + ln(ox + 66, oy + 74, ox + 120, oy + 38, ORG, 3, '5 4') + same(ox + 93, oy + 118, 'a · d = b · c', 20, PURPLE);
     }, ['Phân số bằng nhau', 'Equal fractions'], PURPLE);
     s += cell(1, 0, function (ox, oy) {
-      return bar(ox + 18, oy + 16, 150, 26, 3, 2, BLUE_F) + bar(ox + 18, oy + 54, 150, 26, 6, 4, ORG_F, 2) + same(ox + 93, oy + 114, '(a·m)/(b·m) = a/b', 17, INK);
+      return bar(ox + 18, oy + 16, 150, 26, 3, 2, BLUE_F) + bar(ox + 18, oy + 54, 150, 26, 6, 4, ORG_F, 2) + same(ox + 93, oy + 114, '(a·m)/(b·m) = a/b', 18, INK);
     }, ['Tính chất cơ bản', 'Basic property'], BLUE);
     s += cell(0, 1, function (ox, oy) {
-      return same(ox + 93, oy + 56, '12/18 = 2/3', 26, INK) + T(ox + 93, oy + 96, 'chia cho ƯCLN 6', 'divide by the GCD 6', { size: 17, weight: 700, fill: MUTED });
+      return same(ox + 93, oy + 56, '12/18 = 2/3', 26, INK) + T(ox + 93, oy + 96, 'chia cho ƯCLN 6', 'divide by the GCD 6', { size: 18, weight: 700, fill: MUTED });
     }, ['Rút gọn → tối giản', 'Simplify fully'], GREEN);
     s += cell(1, 1, function (ox, oy) {
-      return same(ox + 93, oy + 56, '2/−5 = −2/5', 26, INK) + T(ox + 93, oy + 96, '× (−1) cả tử và mẫu', '× (−1) top and bottom', { size: 16, weight: 700, fill: MUTED });
+      return same(ox + 93, oy + 56, '2/−5 = −2/5', 26, INK) + T(ox + 93, oy + 96, '× (−1) cả tử và mẫu', '× (−1) top and bottom', { size: 18, weight: 700, fill: MUTED });
     }, ['Đưa về mẫu dương', 'Positive denominator'], ORG);
     s += cell(0, 2, function (ox, oy) {
       return bar(ox + 18, oy + 16, 150, 26, 12, 8, BLUE_F, 4) + bar(ox + 18, oy + 54, 150, 26, 12, 9, ORG_F, 3) + same(ox + 93, oy + 114, '8/12 < 9/12', 20, INK);
@@ -194,7 +194,7 @@
 
   KL.registerLesson({
     id: 'm6-fractions',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Bẻ thanh sô-cô-la thành 3 phần lấy 2, hay thành 6 phần lấy 4: cách nào được nhiều hơn? Con sẽ biết khi nào hai phân số bằng nhau và cách so sánh chúng.',
       'Break a chocolate bar into 3 and take 2, or into 6 and take 4: which gives more? Learn when two fractions are equal and how to compare them.'),

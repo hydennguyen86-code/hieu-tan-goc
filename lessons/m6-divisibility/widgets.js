@@ -182,7 +182,7 @@
         s += '<rect x="' + (x0 - 8).toFixed(1) + '" y="' + (y0 - 8).toFixed(1) + '" width="' + (gw + 16).toFixed(1) + '" height="' + (gh + 16).toFixed(1) + '" rx="12" fill="#fdf2f8" stroke="' + PINK_D + '" stroke-width="3"/>';
         for (i = 0; i < a.rows; i++) for (j = 0; j < a.cols; j++) s += candy(x0 + j * cell + cell / 2, y0 + i * cell + cell / 2, r, false);
       } else {
-        s += '<text x="225" y="190" text-anchor="middle" font-size="28" font-weight="800" fill="' + MUTED + '">0</text>';
+        s += '<text x="225" y="190" text-anchor="middle" font-size="34" font-weight="800" fill="' + MUTED + '">0</text>';
       }
       /* leftover box on the right */
       s += '<rect x="450" y="16" width="174" height="328" rx="16" fill="' + (a.rest ? '#fff1f2' : '#f0fdf4') + '" stroke="' + (a.rest ? RED : GREEN) + '" stroke-width="3" stroke-dasharray="9 6"/>';
@@ -268,7 +268,7 @@
         s += '<rect x="' + (x + 3).toFixed(1) + '" y="18" width="' + (tile - 6).toFixed(1) + '" height="70" rx="10" fill="' + (last ? '#ffedd5' : '#ede9fe') + '" stroke="' + (last ? ORANGE : '#7c3aed') + '" stroke-width="' + (last ? 4 : 2.5) + '"/>' +
           '<text x="' + (x + tile / 2).toFixed(1) + '" y="66" text-anchor="middle" font-size="40" font-weight="900" fill="' + INK + '">' + dg + '</text>';
       });
-      s += S.t(Math.min(560, x0 + (L - 0.5) * tile).toFixed(1), 118, 'tận cùng', 'last digit', { size: 22, weight: 800, fill: ORANGE });
+      s += S.t(Math.min(560, x0 + (L - 0.5) * tile).toFixed(1), 118, 'tận cùng', 'last digit', { size: 30, weight: 800, fill: ORANGE });
       /* digit sum line */
       var sumTxt = d.join(' + ') + ' = ' + t.sum;
       var fs = Math.min(34, 1100 / sumTxt.length);
