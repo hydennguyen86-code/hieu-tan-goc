@@ -22,10 +22,11 @@ const L = require('./lib');
 
 // In unlock order: m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole (Toán 1, đợt 2).
 // Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre and m2-add-sub-100 need m2-add-sub-20. Each grade runs with its own learner.
-const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 },
+const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 }, { id: 's1-sky', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
-  { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 }];
+  { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
+  { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
 const LESSONS = (process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL).filter((l) => GRADES.indexOf(l.grade) >= 0);
 const NAME = { 1: 'Bin', 2: 'Na' };
@@ -301,6 +302,46 @@ async function explore(page, id) {
     await tap(page, '[data-role="break"]');
     await tap(page, '[data-role="take"]');
     assert.equal(await page.getAttribute(board, 'data-expr'), '63 − 28 = 35');
+  } else if (id === 's1-sky') {
+    await listen(page);
+    const board = '[data-role="sky-board"]';
+    assert.equal(await page.getAttribute(board, 'data-hour'), '9', 'the day starts at 9 h');
+    await tap(page, '[data-role="hour-6"]');   // sunrise: long shadow, away from the Sun
+    assert.equal(await page.getAttribute(board, 'data-night'), '0');
+    const morning = Number(await page.getAttribute(board, 'data-shadow'));
+    await tap(page, '[data-role="hour-12"]');   // noon: the shortest shadow
+    assert.ok(Number(await page.getAttribute(board, 'data-shadow')) < morning, 'the noon shadow is shorter than the morning one');
+    await tap(page, '[data-role="hour-plus"]');
+    assert.equal(await page.getAttribute(board, 'data-hour'), '13');
+    await tap(page, '[data-role="hour-20"]');   // after sunset: night, Moon and stars
+    assert.equal(await page.getAttribute(board, 'data-night'), '1');
+  } else if (id === 's2-habitats') {
+    await listen(page);
+    const board = '[data-role="hb-board"]';
+    await tap(page, '[data-role="item-fish"]');
+    await tap(page, '[data-role="zone-land"]');   // a wrong home: a hint, the fish stays picked
+    assert.equal(await page.getAttribute(board, 'data-last'), 'wrong');
+    await tap(page, '[data-role="zone-water"]');
+    await tap(page, '[data-role="item-lotus"]');
+    await tap(page, '[data-role="zone-water"]');
+    await tap(page, '[data-role="item-frog"]');
+    await tap(page, '[data-role="zone-both"]');
+    assert.equal(await page.getAttribute(board, 'data-placed'), 'fish:water,frog:both,lotus:water');
+  } else if (id === 's2-seasons') {
+    await listen(page);
+    const scene = '[data-role="ws-scene"]';
+    const pick = async (region, season, clothes) => {
+      await tap(page, '[data-role="region"][data-region="' + region + '"]');
+      await tap(page, '[data-role="season"][data-season="' + season + '"]');
+      if (clothes) await tap(page, '[data-role="clothes"][data-clothes="' + clothes + '"]');
+    };
+    await pick('north', 'winter', 'tshirt');   // a T-shirt in winter: not right, nothing ticks
+    assert.equal(await page.getAttribute(scene, 'data-fit'), 'no');
+    await tap(page, '[data-role="clothes"][data-clothes="coat"]');
+    assert.equal(await page.getAttribute(scene, 'data-fit'), 'yes');
+    await pick('south', 'rainy', 'raincoat');
+    await pick('north', 'summer', 'tshirt');
+    assert.equal(await page.getAttribute(scene, 'data-fit'), 'yes');
   } else {
     await tap(page, '[data-role="view-room"]');
     await tap(page, '[data-role="light"]');
