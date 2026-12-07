@@ -113,9 +113,9 @@
   /* ---------- sơ đồ tổng kết: một hình chứa cả bài ---------- */
   /* ô hình 250×170; inner vẽ theo toạ độ trong ô; nhãn dưới ô size 22 */
   function cell(x, y, inner, title, fill, stroke) {
-    return '<rect x="' + x + '" y="' + y + '" width="250" height="170" rx="18" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
-      '<g transform="translate(' + x + ' ' + y + ')">' + inner + '</g>' +
-      T(x + 125, y + 142, title[0], title[1], { size: 22, weight: 800, fill: stroke });
+    return '<rect x="' + x + '" y="' + y + '" width="368" height="176" rx="18" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+      '<g transform="translate(' + (x + 59) + ' ' + y + ')">' + inner + '</g>' +
+      T(x + 184, y + 144, title[0], title[1], { size: 22, weight: 800, fill: stroke });
   }
   /* mặt đồng hồ nhỏ chỉ vạch, không ghi số (ô hình hẹp) */
   function miniDial(cx, cy, R, hour) {
@@ -130,15 +130,15 @@
       '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="' + INK + '"/>';
   }
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 660 440" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="440" fill="#f8fafc"/>';
-    s += cell(20, 16, sticks(26, 40, 3) + BIG(160, 66, 'I  V  X', DPURPLE) + BIG(160, 106, '1  5  10', INK), ['ba dấu, số đến 20', 'three signs, up to 20'], '#eef2ff', DPURPLE);
-    s += cell(390, 16, sign(78, 74, 'IV', 46) + T(78, 104, '= 4', '= 4', { size: 22, weight: 800, fill: INK }) +
+    var s = '<svg viewBox="0 0 400 864" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="864" fill="#f8fafc"/>';
+    s += '<rect x="64" y="16" width="272" height="68" rx="34" fill="' + PURPLE + '"/>' +
+      T(200, 44, 'SỐ LA MÃ', 'ROMAN NUMERALS', { size: 24, weight: 800, fill: '#ffffff' });
+    s += cell(16, 100, sticks(26, 40, 3) + BIG(160, 66, 'I  V  X', DPURPLE) + BIG(160, 106, '1  5  10', INK), ['ba dấu, số đến 20', 'three signs, up to 20'], '#eef2ff', DPURPLE);
+    s += cell(16, 290, sign(78, 74, 'IV', 46) + T(78, 104, '= 4', '= 4', { size: 22, weight: 800, fill: INK }) +
       sign(178, 74, 'IX', 46) + T(178, 104, '= 9', '= 9', { size: 22, weight: 800, fill: INK }), ['nhỏ trước: trừ', 'small in front: minus'], '#fff7ed', ORANGE);
-    s += cell(20, 254, sign(70, 92, 'XII', 44) + T(180, 92, '= 12', '= 12', { size: 28, weight: 800, fill: GREEN }), ['nhỏ sau: cộng', 'small behind: plus'], '#f0fdf4', GREEN);
-    s += cell(390, 254, miniDial(72, 66, 50, 4) + '<path d="M112,92 L148,104" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="6 5"/>' +
+    s += cell(16, 480, sign(70, 92, 'XII', 44) + T(180, 92, '= 12', '= 12', { size: 28, weight: 800, fill: GREEN }), ['nhỏ sau: cộng', 'small behind: plus'], '#f0fdf4', GREEN);
+    s += cell(16, 670, miniDial(72, 66, 50, 4) + '<path d="M112,92 L148,104" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="6 5"/>' +
       sign(196, 112, 'IIII', 34), ['đồng hồ hay ghi IIII', 'clocks often write IIII'], '#fef2f2', RED);
-    s += '<rect x="205" y="188" width="250" height="66" rx="33" fill="' + PURPLE + '"/>' +
-      T(330, 216, 'SỐ LA MÃ', 'ROMAN NUMERALS', { size: 24, weight: 800, fill: '#ffffff' });
     return s + '</svg>';
   })();
 
@@ -152,7 +152,7 @@
 
   KL.registerLesson({
     id: 'm3-roman',
-    version: 5,
+    version: 6,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('“Chương IV” là chương 4 chứ không phải 6. Con học đọc, viết và so sánh số La Mã, cả trên mặt đồng hồ.', '“Chapter IV” is chapter 4, not 6. Read, write and compare Roman numerals, even on a clock face.'),

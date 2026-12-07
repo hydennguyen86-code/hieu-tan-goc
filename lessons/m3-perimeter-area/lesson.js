@@ -14,31 +14,31 @@
   function arrow(id, color) { return '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + color + '"/></marker></defs>'; }
 
   /* Figure 1: an ant walks once around a 4 × 3 rectangle */
-  var figBorder = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" fill="#f8fafc"/>' + arrow('pa-a', DORANGE) +
-    grid(80, 70, 50, 4, 3, true) +
-    '<path d="M80,70 L280,70 L280,220 L80,220 L80,100" fill="none" stroke="' + DORANGE + '" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" marker-end="url(#pa-a)"/>' +
-    '<g transform="translate(140 70)"><g stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"><line x1="-8" y1="0" x2="-14" y2="-9"/><line x1="0" y1="0" x2="-2" y2="-10"/><line x1="6" y1="0" x2="10" y2="-9"/><line x1="-8" y1="0" x2="-14" y2="9"/><line x1="0" y1="0" x2="-2" y2="10"/><line x1="6" y1="0" x2="10" y2="9"/><line x1="16" y1="-3" x2="22" y2="-9"/><line x1="16" y1="3" x2="22" y2="9"/></g>' +
+  var figBorder = '<svg viewBox="0 0 400 370" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="370" rx="16" fill="#f8fafc"/>' + arrow('pa-a', DORANGE) +
+    grid(80, 52, 46, 4, 3, true) +
+    '<path d="M80,52 L264,52 L264,190 L80,190 L80,82" fill="none" stroke="' + DORANGE + '" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" marker-end="url(#pa-a)"/>' +
+    '<g transform="translate(136 52)"><g stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"><line x1="-8" y1="0" x2="-14" y2="-9"/><line x1="0" y1="0" x2="-2" y2="-10"/><line x1="6" y1="0" x2="10" y2="-9"/><line x1="-8" y1="0" x2="-14" y2="9"/><line x1="0" y1="0" x2="-2" y2="10"/><line x1="6" y1="0" x2="10" y2="9"/><line x1="16" y1="-3" x2="22" y2="-9"/><line x1="16" y1="3" x2="22" y2="9"/></g>' +
     '<ellipse cx="-12" cy="0" rx="11" ry="7" fill="#1e293b"/><ellipse cx="3" cy="0" rx="6" ry="5" fill="#1e293b"/><circle cx="13" cy="0" r="5.5" fill="#1e293b"/></g>' +
-    T(180, 50, '4 cm', '4 cm', { size: 18, weight: 800, fill: DORANGE }) + T(318, 150, '3 cm', '3 cm', { size: 18, weight: 800, fill: DORANGE }) +
-    T(470, 100, 'Kiến bò một vòng:', 'The ant walks once round:', { size: 18, weight: 800, fill: INK }) +
-    T(470, 150, '4 + 3 + 4 + 3 = 14 cm', '4 + 3 + 4 + 3 = 14 cm', { size: 22, weight: 800, fill: DORANGE }) +
-    T(470, 200, 'Đó là chu vi', 'That is the perimeter', { size: 18, weight: 700, fill: INK }) +
+    T(172, 34, '4 cm', '4 cm', { size: 22, weight: 800, fill: DORANGE }) + T(312, 128, '3 cm', '3 cm', { size: 22, weight: 800, fill: DORANGE }) +
+    T(200, 232, 'Kiến bò một vòng:', 'The ant walks once round:', { size: 22, weight: 800, fill: INK }) +
+    T(200, 286, '4 + 3 + 4 + 3 = 14 cm', '4 + 3 + 4 + 3 = 14 cm', { size: 24, weight: 800, fill: DORANGE }) +
+    T(200, 326, 'Đó là chu vi', 'That is the perimeter', { size: 22, weight: 700, fill: INK }) +
     '</svg>';
 
   /* Figure 3: three gardens with the same 12 cm border */
-  var figSame = '<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="320" fill="#f8fafc"/>' +
-    grid(24, 40, 28, 5, 1, true) + T(94, 120, '5 × 1', '5 × 1', { size: 18, weight: 800, fill: INK }) + T(94, 160, 'Diện tích 5 cm²', 'Area 5 cm²', { size: 16, weight: 700, fill: DPURPLE }) +
-    grid(236, 40, 28, 4, 2, true) + T(292, 120, '4 × 2', '4 × 2', { size: 18, weight: 800, fill: INK }) + T(292, 160, 'Diện tích 8 cm²', 'Area 8 cm²', { size: 16, weight: 700, fill: DPURPLE }) +
-    grid(440, 40, 28, 3, 3, true) + T(482, 148, '3 × 3', '3 × 3', { size: 18, weight: 800, fill: INK }) + T(482, 188, 'Diện tích 9 cm²', 'Area 9 cm²', { size: 16, weight: 700, fill: DPURPLE }) +
-    T(320, 240, 'Cả ba đều có chu vi 12 cm', 'All three have a 12 cm perimeter', { size: 20, weight: 800, fill: DORANGE }) +
-    T(320, 284, 'mà diện tích khác nhau', 'but their areas differ', { size: 16, weight: 700, fill: INK }) +
+  var figSame = '<svg viewBox="0 0 400 412" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="412" rx="16" fill="#f8fafc"/>' +
+    grid(24, 26, 28, 5, 1, true) + T(276, 42, '5 × 1', '5 × 1', { size: 22, weight: 800, fill: INK }) + T(276, 70, 'Diện tích 5 cm²', 'Area 5 cm²', { size: 22, weight: 700, fill: DPURPLE }) +
+    grid(24, 114, 28, 4, 2, true) + T(276, 134, '4 × 2', '4 × 2', { size: 22, weight: 800, fill: INK }) + T(276, 162, 'Diện tích 8 cm²', 'Area 8 cm²', { size: 22, weight: 700, fill: DPURPLE }) +
+    grid(24, 206, 28, 3, 3, true) + T(276, 236, '3 × 3', '3 × 3', { size: 22, weight: 800, fill: INK }) + T(276, 264, 'Diện tích 9 cm²', 'Area 9 cm²', { size: 22, weight: 700, fill: DPURPLE }) +
+    T(200, 326, 'Cả ba đều có chu vi 12 cm', 'All three have a 12 cm perimeter', { size: 22, weight: 800, fill: DORANGE }) +
+    T(200, 376, 'mà diện tích khác nhau', 'but their areas differ', { size: 22, weight: 700, fill: INK }) +
     '</svg>';
 
   /* Figure 5: garden fence */
-  var figGarden = '<svg viewBox="0 0 640 262" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="262" fill="#f8fafc"/>' +
-    '<rect x="40" y="70" width="250" height="50" fill="#bbf7d0" stroke="#92400e" stroke-width="7" stroke-dasharray="14 6"/>' + T(165, 160, 'Vườn A: 5 m × 1 m', 'Garden A: 5 m × 1 m', { size: 17, weight: 800, fill: INK }) +
-    '<rect x="390" y="48" width="150" height="150" fill="#bbf7d0" stroke="#92400e" stroke-width="7" stroke-dasharray="14 6"/>' + T(465, 232, 'Vườn B: 3 m × 3 m', 'Garden B: 3 m × 3 m', { size: 17, weight: 800, fill: INK }) +
-    T(320, 24, '12 m hàng rào mỗi vườn', '12 m of fence each', { size: 16, weight: 700, fill: DORANGE }) +
+  var figGarden = '<svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="380" rx="16" fill="#f8fafc"/>' +
+    T(200, 32, '12 m hàng rào mỗi vườn', '12 m of fence each', { size: 22, weight: 700, fill: DORANGE }) +
+    '<rect x="75" y="78" width="250" height="50" fill="#bbf7d0" stroke="#92400e" stroke-width="6" stroke-dasharray="14 6"/>' + T(200, 158, 'Vườn A: 5 m × 1 m', 'Garden A: 5 m × 1 m', { size: 22, weight: 800, fill: INK }) +
+    '<rect x="135" y="206" width="130" height="114" fill="#bbf7d0" stroke="#92400e" stroke-width="6" stroke-dasharray="14 6"/>' + T(200, 348, 'Vườn B: 3 m × 3 m', 'Garden B: 3 m × 3 m', { size: 22, weight: 800, fill: INK }) +
     '</svg>';
 
   /* ---------- Picture-first kit (grade 3 reads little): big shapes, numbers, at most a few words ---------- */
@@ -65,7 +65,7 @@
     return '<g transform="translate(' + x + ' ' + y + ')"><g stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"><line x1="-8" y1="0" x2="-14" y2="-9"/><line x1="0" y1="0" x2="-2" y2="-10"/><line x1="6" y1="0" x2="10" y2="-9"/><line x1="-8" y1="0" x2="-14" y2="9"/><line x1="0" y1="0" x2="-2" y2="10"/><line x1="6" y1="0" x2="10" y2="9"/><line x1="16" y1="-3" x2="22" y2="-9"/><line x1="16" y1="3" x2="22" y2="9"/></g>' +
       '<ellipse cx="-12" cy="0" rx="11" ry="7" fill="#1e293b"/><ellipse cx="3" cy="0" rx="6" ry="5" fill="#1e293b"/><circle cx="13" cy="0" r="5.5" fill="#1e293b"/></g>';
   }
-  function badge(x, y, n) { return '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#fff7ed" stroke="' + DORANGE + '" stroke-width="2.5"/>' + T(x, y + 6, n, n, { size: 18, weight: 800, fill: DORANGE }); }
+  function badge(x, y, n) { return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="#fff7ed" stroke="' + DORANGE + '" stroke-width="2.5"/>' + T(x, y + 8, n, n, { size: 22, weight: 800, fill: DORANGE }); }
   var BIGO = { size: 30, weight: 800, fill: DORANGE }, BIGP = { size: 30, weight: 800, fill: DPURPLE };
 
   /* Perimeter chain: the ant walks round a 4 × 3 rectangle and passes 4 sides */
@@ -88,7 +88,7 @@
     var s = line(32, 56, 128, 56, ORANGE, 10) + line(128, 56, 200, 56, BLUE, 10) + line(200, 56, 296, 56, ORANGE, 10) + line(296, 56, 368, 56, BLUE, 10);
     s += '<rect x="20" y="72" width="360" height="50" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2.5"/>';
     for (var i = 0; i <= 14; i++) s += '<line x1="' + (32 + i * 24) + '" y1="72" x2="' + (32 + i * 24) + '" y2="' + (i % 7 === 0 ? 96 : 86) + '" stroke="#a16207" stroke-width="2"/>';
-    s += T(36, 116, '0', '0', { size: 18, weight: 800, fill: '#a16207' }) + T(360, 116, '14', '14', { size: 18, weight: 800, fill: '#a16207' });
+    s += T(36, 118, '0', '0', { size: 22, weight: 800, fill: '#a16207' }) + T(360, 118, '14', '14', { size: 22, weight: 800, fill: '#a16207' });
     return pic(s + T(200, 168, 'dài 14 cm', '14 cm long', { size: 32, weight: 800, fill: DORANGE }));
   })();
 
@@ -99,13 +99,13 @@
     '<circle cx="310" cy="108" r="22" fill="#fff"/>' + T(310, 122, '?', '?', { size: 38, weight: 800, fill: MUTED }) +
     T(288, 184, 'phủ kín', 'cover it all', { size: 22, weight: 800, fill: INK }));
   var picCount = pic(cells(30, 22, 44, 4, 3) +
-    '<g font-size="20" font-weight="800" fill="' + DPURPLE + '" text-anchor="middle">' + [0, 1, 2].map(function (r) { return [0, 1, 2, 3].map(function (c) { return '<text x="' + (52 + c * 44) + '" y="' + (51 + r * 44) + '">' + (r * 4 + c + 1) + '</text>'; }).join(''); }).join('') + '</g>' +
+    '<g font-size="22" font-weight="800" fill="' + DPURPLE + '" text-anchor="middle">' + [0, 1, 2].map(function (r) { return [0, 1, 2, 3].map(function (c) { return '<text x="' + (52 + c * 44) + '" y="' + (52 + r * 44) + '" font-size="22">' + (r * 4 + c + 1) + '</text>'; }).join(''); }).join('') + '</g>' +
     T(305, 90, '12 ô', '12 squares', { size: 34, weight: 800, fill: DPURPLE }) + T(305, 170, 'đếm lâu!', 'slow to count!', { size: 22, weight: 800, fill: MUTED }));
   var picRowsArea = pic(cells(30, 18, 44, 4, 3) +
     [0, 1, 2].map(function (r) { return [0, 1, 2, 3].map(function (c) { return '<circle cx="' + (52 + c * 44) + '" cy="' + (40 + r * 44) + '" r="9" fill="' + PURPLE + '"/>'; }).join('') + T(222, 48 + r * 44, '4', '4', { size: 24, weight: 800, fill: DPURPLE }); }).join('') +
     T(115, 196, '4 + 4 + 4', '4 + 4 + 4', { size: 26, weight: 800, fill: INK }) +
     T(315, 92, '3 hàng', '3 rows', BIGP) + T(315, 168, 'mỗi hàng 4', '4 in each', { size: 22, weight: 800, fill: INK }));
-  var picAreaMul = pic(cells(60, 50, 36, 4, 3) + T(132, 38, '4 cm', '4 cm', { size: 20, weight: 800, fill: INK }) + T(32, 110, '3 cm', '3 cm', { size: 20, weight: 800, fill: INK }) +
+  var picAreaMul = pic(cells(72, 50, 36, 4, 3) + T(144, 38, '4 cm', '4 cm', { size: 22, weight: 800, fill: INK }) + T(36, 110, '3 cm', '3 cm', { size: 22, weight: 800, fill: INK }) +
     T(300, 98, '4 × 3 = 12', '4 × 3 = 12', BIGP) + T(300, 160, '12 cm²', '12 cm²', { size: 36, weight: 800, fill: DPURPLE }));
 
   /* Same 12 cm rope: length + width = 6, then squarer shapes hold more squares */
@@ -114,24 +114,24 @@
     cells(40, 118, 36, 5, 1) + edge(40, 118, 180, 36) + T(130, 186, '5', '5', { size: 22, weight: 800, fill: INK }) + T(238, 144, '1', '1', { size: 22, weight: 800, fill: INK }) +
     T(320, 146, '5 + 1 = 6', '5 + 1 = 6', { size: 26, weight: 800, fill: DORANGE }));
   var pic51 = pic(cells(60, 36, 56, 5, 1) + edge(60, 36, 280, 56) +
-    '<g font-size="22" font-weight="800" fill="' + DPURPLE + '" text-anchor="middle">' + [1, 2, 3, 4, 5].map(function (n) { return '<text x="' + (32 + n * 56) + '" y="' + 72 + '">' + n + '</text>'; }).join('') + '</g>' +
+    '<g font-size="22" font-weight="800" fill="' + DPURPLE + '" text-anchor="middle">' + [1, 2, 3, 4, 5].map(function (n) { return '<text x="' + (32 + n * 56) + '" y="' + 72 + '" font-size="22">' + n + '</text>'; }).join('') + '</g>' +
     T(200, 145, '5 × 1 = 5', '5 × 1 = 5', BIGP) + T(200, 186, '1 hàng', '1 row', { size: 22, weight: 800, fill: INK }));
   var picStep1 = pic(cells(20, 70, 30, 4, 1) + ghost(140, 70, 30) + '<path d="M146,76 l18,18 M164,76 l-18,18" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>' +
     arr(184, 85, 222, 85) + cells(240, 55, 30, 4, 2, function (r) { return r ? LGREEN : '#ddd6fe'; }) +
     T(95, 145, '5 × 1', '5 × 1', { size: 26, weight: 800, fill: INK }) + T(300, 145, '4 × 2', '4 × 2', { size: 26, weight: 800, fill: INK }) +
-    T(200, 186, 'dài −1, rộng +1', 'length −1, width +1', { size: 20, weight: 800, fill: MUTED }));
+    T(200, 186, 'dài −1, rộng +1', 'length −1, width +1', { size: 22, weight: 800, fill: MUTED }));
   var picStep2 = pic(cells(80, 24, 40, 4, 2, function (r) { return r ? LGREEN : '#ddd6fe'; }) + ghost(240, 24, 40) +
-    T(260, 50, '−1', '−1', { size: 18, weight: 800, fill: RED }) + T(268, 92, '+4', '+4', { size: 24, weight: 800, fill: GREEN }) +
+    T(260, 52, '−1', '−1', { size: 22, weight: 800, fill: RED }) + T(268, 92, '+4', '+4', { size: 24, weight: 800, fill: GREEN }) +
     T(200, 152, '5 − 1 + 4 = 8', '5 − 1 + 4 = 8', BIGP) + T(200, 198, '8 > 5', '8 > 5', { size: 26, weight: 800, fill: GREEN }));
   var picStep3 = pic(cells(110, 14, 36, 3, 3, function (r) { return r === 2 ? LGREEN : '#ddd6fe'; }) + ghost(218, 14, 36) + ghost(218, 50, 36) +
-    T(236, 38, '−1', '−1', { size: 18, weight: 800, fill: RED }) + T(236, 74, '−1', '−1', { size: 18, weight: 800, fill: RED }) +
+    T(236, 40, '−1', '−1', { size: 22, weight: 800, fill: RED }) + T(236, 76, '−1', '−1', { size: 22, weight: 800, fill: RED }) +
     T(244, 110, '+3', '+3', { size: 24, weight: 800, fill: GREEN }) +
     T(200, 160, '8 − 2 + 3 = 9', '8 − 2 + 3 = 9', BIGP) + T(200, 202, '9 > 8', '9 > 8', { size: 26, weight: 800, fill: GREEN }));
   /* all four shapes with a 12 cm border, bottoms lined up (unit = 16 px) */
   var picAll = pic([[5, 1, 5, 55], [4, 2, 8, 150], [3, 3, 9, 250], [2, 4, 8, 345]].map(function (d) {
     var w = d[0] * 16, h = d[1] * 16, x = d[3] - w / 2, y = 112 - h, best = d[2] === 9;
     return cells(x, y, 16, d[0], d[1]) + edge(x, y, w, h).replace('stroke-width="6"', 'stroke-width="4"') +
-      T(d[3], 142, d[0] + ' × ' + d[1], d[0] + ' × ' + d[1], { size: 20, weight: 800, fill: INK }) +
+      T(d[3], 142, d[0] + ' × ' + d[1], d[0] + ' × ' + d[1], { size: 22, weight: 800, fill: INK }) +
       (best ? '<circle cx="' + d[3] + '" cy="178" r="22" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' : '') +
       T(d[3], 188, String(d[2]), String(d[2]), { size: 28, weight: 800, fill: best ? GREEN : DPURPLE });
   }).join(''));
@@ -140,13 +140,13 @@
   var picUnits = pic(line(70, 104, 130, 104, ORANGE, 8) + line(70, 92, 70, 116, ORANGE, 4) + line(130, 92, 130, 116, ORANGE, 4) +
     T(100, 72, '1 cm', '1 cm', { size: 28, weight: 800, fill: DORANGE }) + T(100, 160, 'độ dài', 'a length', { size: 24, weight: 800, fill: INK }) +
     T(200, 116, '≠', '≠', { size: 44, weight: 800, fill: RED }) +
-    '<rect x="270" y="56" width="60" height="60" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="3"/>' + T(300, 93, '1 cm²', '1 cm²', { size: 18, weight: 800, fill: DPURPLE }) +
+    '<rect x="266" y="52" width="68" height="68" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="3"/>' + T(300, 94, '1 cm²', '1 cm²', { size: 22, weight: 800, fill: DPURPLE }) +
     T(300, 160, 'ô vuông', 'a square', { size: 24, weight: 800, fill: INK }));
   /* a square: 4 equal sides of 3 cm */
-  var picSquare = pic(cells(70, 50, 40, 3, 3) + edge(70, 50, 120, 120) +
-    T(130, 38, '3 cm', '3 cm', { size: 18, weight: 800, fill: DORANGE }) + T(130, 196, '3 cm', '3 cm', { size: 18, weight: 800, fill: DORANGE }) +
-    T(36, 116, '3 cm', '3 cm', { size: 18, weight: 800, fill: DORANGE }) + T(224, 116, '3 cm', '3 cm', { size: 18, weight: 800, fill: DORANGE }) +
-    T(318, 96, '3 × 4 = 12 cm', '3 × 4 = 12 cm', { size: 20, weight: 800, fill: DORANGE }) + T(318, 150, '3 × 3 = 9 cm²', '3 × 3 = 9 cm²', { size: 20, weight: 800, fill: DPURPLE }));
+  var picSquare = pic(cells(68, 50, 36, 3, 3) + edge(68, 50, 108, 108) +
+    T(122, 36, '3 cm', '3 cm', { size: 22, weight: 800, fill: DORANGE }) + T(122, 186, '3 cm', '3 cm', { size: 22, weight: 800, fill: DORANGE }) +
+    T(34, 112, '3 cm', '3 cm', { size: 22, weight: 800, fill: DORANGE }) + T(210, 112, '3 cm', '3 cm', { size: 22, weight: 800, fill: DORANGE }) +
+    T(316, 92, '3 × 4 = 12 cm', '3 × 4 = 12 cm', { size: 22, weight: 800, fill: DORANGE }) + T(316, 148, '3 × 3 = 9 cm²', '3 × 3 = 9 cm²', { size: 22, weight: 800, fill: DPURPLE }));
   /* same 12 cm border, different areas */
   var picCompare = pic(cells(30, 75, 30, 5, 1) + edge(30, 75, 150, 30) + cells(250, 45, 30, 3, 3) + edge(250, 45, 90, 90) +
     T(105, 160, '12 cm', '12 cm', { size: 22, weight: 800, fill: DORANGE }) + T(295, 160, '12 cm', '12 cm', { size: 22, weight: 800, fill: DORANGE }) +
@@ -156,21 +156,21 @@
   /* Summary map: the whole lesson in four pictures around a rectangle */
   var figMapPic = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
-      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 150, title[0], title[1], { size: 19, weight: 800, fill: INK }) + T(x + 165, y + 205, Array.isArray(sum) ? sum[0] : sum, Array.isArray(sum) ? sum[1] : sum, { size: 22, weight: 800, fill: ink });
+      return '<rect x="' + x + '" y="' + y + '" width="368" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 184, y + 150, title[0], title[1], { size: 22, weight: 800, fill: INK }) + T(x + 184, y + 206, Array.isArray(sum) ? sum[0] : sum, Array.isArray(sum) ? sum[1] : sum, { size: 22, weight: 800, fill: ink });
     }
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
-    s += cell(20, 20, cells(125, 40, 30, 4, 3, function () { return '#fff7ed'; }) + edge(125, 40, 120, 90) + ant(152, 40),
+    var s = '<svg viewBox="0 0 400 1092" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1092" fill="#f8fafc"/>';
+    s += '<circle cx="200" cy="40" r="27" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
+      '<rect x="186" y="30" width="28" height="20" fill="#ddd6fe" stroke="' + ORANGE + '" stroke-width="5"/>';
+    s += cell(16, 80, cells(140, 100, 30, 4, 3, function () { return '#fff7ed'; }) + edge(140, 100, 120, 90) + ant(167, 100),
       ['CHU VI: quanh viền', 'PERIMETER: round the edge'], '(4 + 3) × 2 = 14 cm', ORANGE, DORANGE);
-    s += cell(410, 20, cells(515, 40, 30, 4, 3), ['DIỆN TÍCH: đếm ô', 'AREA: count squares'], '4 × 3 = 12 cm²', PURPLE, DPURPLE);
-    s += cell(20, 300, cells(50, 375, 24, 5, 1) + edge(50, 375, 120, 24) + cells(230, 340, 24, 3, 3) + edge(230, 340, 72, 72),
+    s += cell(16, 336, cells(140, 356, 30, 4, 3), ['DIỆN TÍCH: đếm ô', 'AREA: count squares'], '4 × 3 = 12 cm²', PURPLE, DPURPLE);
+    s += cell(16, 592, cells(64, 667, 24, 5, 1) + edge(64, 667, 120, 24) + cells(244, 632, 24, 3, 3) + edge(244, 632, 72, 72),
       ['Cùng chu vi 12 cm', 'Same perimeter: 12 cm'], '5 cm² < 9 cm²', MUTED, DPURPLE);
-    s += cell(410, 300, cells(536, 326, 26, 3, 3) + edge(536, 326, 78, 78) +
-      T(575, 320, '3', '3', { size: 18, weight: 800, fill: DORANGE }) + T(575, 424, '3', '3', { size: 18, weight: 800, fill: DORANGE }) +
-      T(522, 371, '3', '3', { size: 18, weight: 800, fill: DORANGE }) + T(628, 371, '3', '3', { size: 18, weight: 800, fill: DORANGE }),
+    s += cell(16, 848, cells(161, 876, 24, 3, 3) + edge(161, 876, 72, 72) +
+      T(197, 870, '3', '3', { size: 22, weight: 800, fill: DORANGE }) + T(197, 974, '3', '3', { size: 22, weight: 800, fill: DORANGE }) +
+      T(143, 920, '3', '3', { size: 22, weight: 800, fill: DORANGE }) + T(251, 920, '3', '3', { size: 22, weight: 800, fill: DORANGE }),
       ['HÌNH VUÔNG', 'SQUARE'], ['4 cạnh bằng nhau', '4 equal sides'], MUTED, DORANGE);
-    s += '<circle cx="380" cy="280" r="27" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      '<rect x="366" y="270" width="28" height="20" fill="#ddd6fe" stroke="' + ORANGE + '" stroke-width="5"/>';
     return s + '</svg>';
   })();
 
@@ -179,7 +179,7 @@
 
   KL.registerLesson({
     id: 'm3-perimeter-area',
-    version: 6,
+    version: 7,
     minutes: 20,
     summary: q('Hai mảnh vườn cùng dùng 12 m hàng rào, mảnh nào trồng được nhiều rau hơn? Chu vi và diện tích khác nhau thế nào?', 'Two gardens use 12 m of fence each. Which grows more veggies? How do perimeter and area differ?'),
 

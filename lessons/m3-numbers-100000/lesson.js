@@ -139,26 +139,26 @@
   /* ---------- summary map: the whole lesson around 100 000 ---------- */
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
-      return '<rect x="' + x + '" y="' + y + '" width="330" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 165, y + 150, title[0], title[1], { size: 24, weight: 800, fill: INK }) + T(x + 165, y + 210, sum[0], sum[1], { size: 26, weight: 800, fill: ink });
+      return '<rect x="' + x + '" y="' + y + '" width="368" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
+        T(x + 184, y + 150, title[0], title[1], { size: 24, weight: 800, fill: INK }) + T(x + 184, y + 210, sum[0], sum[1], { size: 26, weight: 800, fill: ink });
     }
-    var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>', i, inner = '';
-    for (i = 0; i < 10; i++) inner += M.numCard(42 + (i % 5) * 58, 34 + Math.floor(i / 5) * 32, 'thousands', { w: 52, h: 26 });
-    inner += rect(120, 100, 130, 36, TT.block, TT.ink, 3, 6) + num(185, 126, '10 000', 24, INK);
-    s += cell(20, 20, inner, ['10 nhỏ đổi 1 lớn', '10 small make 1 big'], ['10 nghìn = 10 000', '10 thousands = 10 000'], TH.ink, TT.ink);
+    var s = '<svg viewBox="0 0 400 1152" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1152" fill="#f8fafc"/>', i, inner = '';
+    s += '<circle cx="200" cy="64" r="52" fill="#fde68a" stroke="' + GOLD + '" stroke-width="4"/>' + num(200, 73, '100 000', 24, GOLD);
+    for (i = 0; i < 10; i++) inner += M.numCard(34 + (i % 5) * 68, 146 + Math.floor(i / 5) * 34, 'thousands', { w: 62, h: 28 });
+    inner += rect(135, 218, 130, 34, TT.block, TT.ink, 3, 6) + num(200, 243, '10 000', 24, INK);
+    s += cell(16, 132, inner, ['10 nhỏ đổi 1 lớn', '10 small make 1 big'], ['10 nghìn = 10 000', '10 thousands = 10 000'], TH.ink, TT.ink);
     inner = '';
-    M.PLACES.forEach(function (p, k) { var x = 437 + k * 56; inner += rect(x, 50, 52, 72, p.fill, p.ink, 3, 8) + num(x + 26, 102, String(M.digitAt(42357, p.id)), 40, p.ink); });
-    s += cell(410, 20, inner, ['Mỗi hàng một chữ số', 'One digit per place'], ['42 357', '42 357'], TT.ink, INK);
-    inner = '<text x="185" y="350" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">67 4<tspan fill="' + RED + '">0</tspan>9</text>' +
-      '<text x="185" y="402" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">67 4<tspan fill="' + RED + '">9</tspan>0</text>';
-    s += cell(20, 300, inner, ['So từ bên trái', 'Compare from the left'], ['67 409 < 67 490', '67 409 < 67 490'], BLUE, BLUE);
-    inner = '<line x1="440" y1="370" x2="710" y2="370" stroke="' + INK + '" stroke-width="3"/>' +
-      '<line x1="465" y1="354" x2="465" y2="386" stroke="' + INK + '" stroke-width="5"/><line x1="685" y1="354" x2="685" y2="386" stroke="' + INK + '" stroke-width="5"/>' +
-      '<line x1="575" y1="358" x2="575" y2="382" stroke="' + INK + '" stroke-width="3" stroke-dasharray="5 4"/>' +
-      '<circle cx="' + (465 + 220 * 0.7) + '" cy="370" r="9" fill="' + RED + '"/>' + arrow(627, 342, 680, 342, GREEN) + num(465 + 220 * 0.7, 328, '46 700', 24, RED) +
-      num(465, 414, '46 000', 22, INK) + num(685, 414, '47 000', 22, GREEN);
-    s += cell(410, 300, inner, ['Từ 5 thì làm tròn lên', '5 or more: round up'], ['46 700 → 47 000', '46 700 → 47 000'], ORANGE, GREEN);
-    s += '<circle cx="380" cy="280" r="52" fill="#fde68a" stroke="' + GOLD + '" stroke-width="4"/>' + num(380, 289, '100 000', 24, GOLD);
+    M.PLACES.forEach(function (p, k) { var x = 62 + k * 56; inner += rect(x, 418, 52, 72, p.fill, p.ink, 3, 8) + num(x + 26, 470, String(M.digitAt(42357, p.id)), 40, p.ink); });
+    s += cell(16, 388, inner, ['Mỗi hàng một chữ số', 'One digit per place'], ['42 357', '42 357'], TT.ink, INK);
+    inner = '<text x="200" y="694" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">67 4<tspan fill="' + RED + '">0</tspan>9</text>' +
+      '<text x="200" y="746" text-anchor="middle" font-size="42" font-weight="800" fill="' + INK + '">67 4<tspan fill="' + RED + '">9</tspan>0</text>';
+    s += cell(16, 644, inner, ['So từ bên trái', 'Compare from the left'], ['67 409 < 67 490', '67 409 < 67 490'], BLUE, BLUE);
+    inner = '<line x1="65" y1="970" x2="335" y2="970" stroke="' + INK + '" stroke-width="3"/>' +
+      '<line x1="90" y1="954" x2="90" y2="986" stroke="' + INK + '" stroke-width="5"/><line x1="310" y1="954" x2="310" y2="986" stroke="' + INK + '" stroke-width="5"/>' +
+      '<line x1="200" y1="958" x2="200" y2="982" stroke="' + INK + '" stroke-width="3" stroke-dasharray="5 4"/>' +
+      '<circle cx="' + (90 + 220 * 0.7) + '" cy="970" r="9" fill="' + RED + '"/>' + arrow(252, 942, 305, 942, GREEN) + num(90 + 220 * 0.7, 928, '46 700', 24, RED) +
+      num(90, 1014, '46 000', 22, INK) + num(310, 1014, '47 000', 22, GREEN);
+    s += cell(16, 900, inner, ['Từ 5 thì làm tròn lên', '5 or more: round up'], ['46 700 → 47 000', '46 700 → 47 000'], ORANGE, GREEN);
     return s + '</svg>';
   })();
 
@@ -183,7 +183,7 @@
 
   KL.registerLesson({
     id: 'm3-numbers-100000',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('Cô đọc “ba mươi nghìn không trăm năm mươi”, con viết thế nào? Cùng xếp thẻ số đến 100 000.', 'The teacher says “thirty thousand fifty”. How do you write it? Build numbers up to 100 000 with number cards.'),
 

@@ -258,9 +258,9 @@
 
   /* ---------- sơ đồ tổng kết: một hình chứa cả bài ---------- */
   function cell(x, y, inner, title, stroke) {
-    return '<rect x="' + x + '" y="' + y + '" width="250" height="176" rx="18" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>' +
-      '<g transform="translate(' + x + ' ' + y + ')">' + inner + '</g>' +
-      T(x + 125, y + 152, title[0], title[1], { size: 22, weight: 800, fill: stroke });
+    return '<rect x="' + x + '" y="' + y + '" width="306" height="204" rx="18" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>' +
+      '<g transform="translate(' + (x + 28) + ' ' + y + ')">' + inner + '</g>' +
+      T(x + 153, y + 160, title[0], title[1], { size: 30, weight: 800, fill: stroke });
   }
   function miniShape(shape, ox, oy, k) {
     var V = verts(shape);
@@ -268,14 +268,14 @@
       lines(V, ox, oy, k, axisAngles(V), 'ax', GREEN);
   }
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 660 456" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="456" fill="#f8fafc"/>';
-    s += cell(20, 16, miniShape('square', 46, 16, 1.15) + num(200, 78, '4', DPURPLE, 46), ['vuông: 4 đường', 'square: 4 lines'], DPURPLE);
-    s += cell(390, 16, miniShape('rectangle', 52, 28, 1.2) + num(222, 84, '2', DPURPLE, 46), ['chữ nhật: 2 đường', 'rectangle: 2 lines'], BLUE);
-    s += cell(20, 264, miniShape('tri-equ', 60, 20, 1.05) + num(216, 60, '3', DPURPLE, 46) + num(214, 112, '0', RED, 34) +
+    var s = '<svg viewBox="0 0 660 552" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="552" fill="#f8fafc"/>';
+    s += cell(16, 16, miniShape('square', 46, 16, 1.15) + num(200, 78, '4', DPURPLE, 46), ['vuông: 4 đường', 'square: 4 lines'], DPURPLE);
+    s += cell(338, 16, miniShape('rectangle', 52, 28, 1.2) + num(222, 84, '2', DPURPLE, 46), ['chữ nhật: 2 đường', 'rectangle: 2 lines'], BLUE);
+    s += cell(16, 332, miniShape('tri-equ', 60, 20, 1.05) + num(216, 60, '3', DPURPLE, 46) + num(214, 112, '0', RED, 34) +
       '<polygon points="' + P(map(verts('parallelogram'), 146, 64, 0.45)) + '" fill="#fee2e2" stroke="' + RED + '" stroke-width="3.5"/>', ['3 đường và 0 đường', '3 lines and 0 lines'], GREEN);
-    s += cell(390, 264, solid('cylinder', 70, 96, 70) + solid('sphere', 176, 96, 70) + T(125, 30, 'lăn được', 'rolls', { size: 22, weight: 800, fill: GREEN }), ['trụ và cầu: lăn', 'cylinder and sphere roll'], ORANGE);
-    s += '<rect x="206" y="190" width="248" height="74" rx="37" fill="' + PURPLE + '"/>' +
-      T(330, 214, 'Đường đối xứng', 'Line of symmetry', { size: 24, weight: 800, fill: '#ffffff' });
+    s += cell(338, 332, solid('cylinder', 70, 102, 68) + solid('sphere', 176, 102, 68) + T(125, 34, 'lăn được', 'rolls', { size: 30, weight: 800, fill: GREEN }), ['trụ và cầu: lăn', 'cylinder and sphere roll'], ORANGE);
+    s += '<rect x="150" y="234" width="360" height="84" rx="42" fill="' + PURPLE + '"/>' +
+      T(330, 266, 'Đường đối xứng', 'Line of symmetry', { size: 30, weight: 800, fill: '#ffffff' });
     return s + '</svg>';
   })();
 
@@ -289,7 +289,7 @@
 
   KL.registerLesson({
     id: 'm3-symmetry',
-    version: 3,
+    version: 4,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('Gấp giấy mà hai nửa đè khít thì đường kẻ đó là đường đối xứng. Hình vuông có 4 đường, hình bình hành không có đường nào.', 'If folded paper lands shut, that crease is a line of symmetry. A square has 4, a plain parallelogram has none.'),
