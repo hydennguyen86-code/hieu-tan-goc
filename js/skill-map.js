@@ -70,6 +70,9 @@
     S('ms-unit', 'm3-measure', 'chọn đơn vị và đọc dụng cụ đo', 'choosing a unit and reading a measuring tool', 'p-sort p-error p-whatif p-heavy p-order a-balance a-fever a-sort'),
     S('dt-read', 'm3-data-tables', 'tìm đúng ô trong bảng số liệu', 'finding the right cell in a data table', 'c-address p-apple p-swap p-move p-sort p-equal-two p-add a-pick m3-dt-whatif-new-row a-limit'),
     S('dt-calc', 'm3-data-tables', 'đếm vạch và tính với số liệu trong bảng', 'counting tallies and working with table data', 'c-tally p-total p-fives a-diff a-total'),
+    /* m3-data-compare: một kỹ năng "nhận xét" cho mọi câu của bài. Ý "so sánh, hơn kém, tổng" của bản soạn (dc-compare) GỘP vào dt-calc:
+     * câu luyện loại đó gắn dt-calc (luyen-bang-so-lieu, drills/toan3-bang-so-lieu.js); câu trong bài vẫn ở dc-conclude vì một kỹ năng chỉ thuộc một bài. */
+    S('dc-conclude', 'm3-data-compare', 'so sánh và rút ra nhận xét đúng từ bảng số liệu', 'comparing and drawing valid conclusions from a table', 'c-books-total c-books-kind p-connect p-notebooks p-flowers p-trees-more p-school-way p-icecream p-oranges a-canteen a-reading a-sport'),
     S('ch-kind', 'm3-chance', 'chắc chắn, có thể hay không thể', 'certain, possible or impossible', 'c-kind c-spin p-kind p-few p-spin p-cards p-sort a-prize a-yellow'),
     S('ch-make', 'm3-chance', 'đổi đồ vật để được khả năng cần có', 'changing the box to get the chance you want', 'c-make p-make p-whatif p-remove a-fair a-self'),
     S('n4-read', 'm3-numbers-10000', 'đọc, viết và phân tích số có bốn chữ số', 'reading, writing and splitting four-digit numbers', 'c-trade p-read p-write p-expand p-whatif a-money'),
@@ -137,6 +140,7 @@
     'luyen-d2-sqrt': T({ 'real-sqrt': 'd2-perfect d2-between30 d2-between70 d2-garden d2-comma d2-pm d2-closest', 'real-round': 'd2-round10 d2-round20' }),
     'luyen-d3-unit': T({ 'pq-direct': 'd3-meaning d3-unit-price d3-scale-up d3-noodles d3-shops d3-fruit d3-milk d3-detergent d3-half-kg' }),
     'luyen-d6-data': T({ 'data-pie': 'd6-pct d6-pie d6-pie-err', 'prob-kind': 'd6-dice-err' }),
+    'luyen-bang-so-lieu': T({ 'dt-calc': 't3-dc-fewest t3-dc-savings', 'dc-conclude': 't3-dc-conclude' }),
     'luyen-them-toan3': T({ 'fr-of': 'fr-of-g1 fr-of-g2 fr-of-g3 fr-of-g4', 'ck-cal': 'ck-cal-g1 ck-cal-g2 ck-cal-g3 ck-cal-g4', 'm5-story': 'm5-story-g1 m5-story-g2 m5-story-g3 m5-story-g4', 'pa-which': 'pa-which-g1 pa-which-g2 pa-which-g3 pa-which-g4' }),
     /* Ôn cuối năm Toán 3 (drills/toan3-on-cuoi-nam.js): 12 kỹ năng, mỗi kỹ năng 3 câu. */
     'luyen-on-cuoi-nam-toan3': T({ 'md-meaning': 'md-meaning-de1 md-meaning-de2 md-meaning-de3', 'md-rem': 'md-rem-de1 md-rem-de2 md-rem-de3',
@@ -458,7 +462,7 @@
     'mo-count': 'T3-DL-1', 'ck-cal': 'T3-DL-1', 'ms-unit': 'T3-DL-2', 'ck-read': 'T3-DL-2',
     'ms-convert': 'T3-DL-3', 'km-convert': 'T3-DL-3', 'km-unit': 'T3-DL-3', 'pa-peri': 'T3-DL-3', 'pa-area': 'T3-DL-3', 'pa-which': 'T3-DL-3',
     'ck-dur': 'T3-DL-3', 'mo-change': 'T3-DL-3',
-    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2', 'ch-kind': 'T3-XS-1', 'ch-make': 'T3-XS-1'
+    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2', 'dc-conclude': 'T3-TK-3', 'ch-kind': 'T3-XS-1', 'ch-make': 'T3-XS-1'
   };
   toan3.forEach(function (s) { s.yccd = yccdOf3[s.id] || null; });
 
