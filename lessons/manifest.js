@@ -643,6 +643,10 @@ KL.defineManifest({
       title: { vi: 'Ba đường trung trực, ba đường cao trong tam giác tù', en: 'Perpendicular bisectors and altitudes, including obtuse triangles' },
       ref: { vi: 'Toán 7 · Chương IX Bài 35', en: 'Maths 7 · Chapter IX Lesson 35' },
       prerequisites: ['m7-triangle-medians-bisectors'], related: ['m7-triangle-sides'] },
+    { id: 'm7-geo-real', grade: 7, subject: 'math', owner: 'Claude',
+      title: { vi: 'Vận dụng hình học vào bài toán thực tiễn', en: 'Applying triangle geometry to real-world problems' },
+      ref: { vi: 'Toán 7 · Vận dụng tam giác vào thực tiễn (Chương IV, IX)', en: 'Maths 7 · Triangles in real life (Chapters IV, IX)' },
+      prerequisites: [], related: ['m7-congruent-triangles', 'm7-isosceles', 'm7-triangle-sides'] },
 
     { id: 'b7-animal-exchange', grade: 7, subject: 'biology', owner: 'Opus',
       title: { vi: 'Trao đổi khí, nước và chất dinh dưỡng ở động vật', en: 'Gas, water and nutrient exchange in animals' },

@@ -108,6 +108,18 @@
     dim(PERP.H, PERP.B, 182, '4 cm') + dim(PERP.H, PERP.C, 224, '7 cm'), 250);
   var perpFig = fig(figPerp, 'Đường thẳng d nằm ngang, điểm A ở phía trên d. AH vuông góc với d tại H (có kí hiệu góc vuông). B và C nằm trên d, cùng ở bên phải H; dưới d ghi HB = 4 cm và HC = 7 cm. Có vẽ các đoạn AB, AC.', 'A horizontal line d with point A above it. AH is perpendicular to d at H (right-angle mark). B and C are on d, both to the right of H; below d, HB = 4 cm and HC = 7 cm are marked. Segments AB and AC are drawn.');
 
+  /* ---------- hình q-canal (bài m7-geo-real): kênh ngang, AB ⊥ bờ tại B, CE = BC, A, C, D thẳng hàng; 1 m = 4 đơn vị ---------- */
+  var CAN = { A: [110, 30], B: [110, 126], C: [170, 126], E: [230, 126], D: [230, 222] };
+  function vtick(x, y) { return '<line x1="' + x + '" y1="' + (y - 8) + '" x2="' + x + '" y2="' + (y + 8) + '" stroke="' + INK + '" stroke-width="2.5"/>'; }
+  var figCanal = card('<rect x="0" y="30" width="400" height="96" fill="#bfdbfe"/><line x1="0" y1="30" x2="400" y2="30" stroke="' + BLUE + '" stroke-width="3"/><line x1="0" y1="126" x2="400" y2="126" stroke="' + BLUE + '" stroke-width="3"/>' +
+    '<polygon points="' + [CAN.A, CAN.B, CAN.C].map(pt).join(' ') + '" fill="#fde68a" fill-opacity="0.6" stroke="' + INK + '" stroke-width="3"/>' +
+    '<polygon points="' + [CAN.D, CAN.E, CAN.C].map(pt).join(' ') + '" fill="#fde68a" fill-opacity="0.6" stroke="' + INK + '" stroke-width="3"/>' +
+    '<path d="M122,126 v-12 h-12" fill="none" stroke="' + INK + '" stroke-width="2"/><path d="M218,126 v12 h12" fill="none" stroke="' + INK + '" stroke-width="2"/>' +
+    vtick(140, 126) + vtick(200, 126) +
+    ['A', 'B', 'C', 'D', 'E'].map(function (k) { return '<circle cx="' + CAN[k][0] + '" cy="' + CAN[k][1] + '" r="4.5" fill="' + INK + '"/>'; }).join('') +
+    T(94, 54, 'A', '', LBL) + T(92, 148, 'B', '', LBL) + T(172, 108, 'C', '', LBL) + T(248, 120, 'E', '', LBL) + T(212, 232, 'D', '', LBL) +
+    T(140, 154, '15 m', '', { size: 18, weight: 800, fill: INK }) + T(285, 180, 'DE = 24 m', '', { size: 18, weight: 800, fill: INK }) + T(56, 84, 'AB = ?', '', { size: 18, weight: 800, fill: RED }), 246);
+
   /* ---------- hình hộp chữ nhật vẽ xiên (cạnh khuất nét đứt) ---------- */
   function cuboid(x, y, L, H, dx, dy) {
     var A = [x, y], B = [x + L, y], C = [x + L, y - H], D = [x, y - H];
@@ -299,7 +311,15 @@
         o('Ba đường trung trực của ΔABC', 'The three perpendicular bisectors of ΔABC', 'Giao điểm ba đường trung trực cách đều ba ngã ba (ba đỉnh), không cách đều ba con đường (ba cạnh).', 'Perpendicular bisectors give a point equidistant from the three vertices, not the three sides.'),   // lỗi: nhầm cách đều ba cạnh với cách đều ba đỉnh
         o('Ba đường trung tuyến của ΔABC', 'The three medians of ΔABC', 'Trọng tâm là giao điểm ba đường trung tuyến, không có tính chất cách đều ba cạnh.', 'The centroid (where medians meet) is not equidistant from the three sides.'),   // lỗi: nhầm tính chất trọng tâm
         o('Ba đường cao của ΔABC', 'The three altitudes of ΔABC', 'Giao điểm ba đường cao là trực tâm, không cách đều ba cạnh tam giác.', 'The orthocentre (where altitudes meet) is not equidistant from the three sides.')   // lỗi: nhầm trực tâm với điểm cách đều ba cạnh
-      ], 'Ba con đường ứng với ba cạnh của ΔABC. Điểm cách đều ba cạnh là giao điểm ba đường phân giác.', 'The three roads are the triangle\'s sides. The point equidistant from all three sides is where the angle bisectors meet.')
+      ], 'Ba con đường ứng với ba cạnh của ΔABC. Điểm cách đều ba cạnh là giao điểm ba đường phân giác.', 'The three roads are the triangle\'s sides. The point equidistant from all three sides is where the angle bisectors meet.'),
+      // q-canal · bài m7-geo-real (đo gián tiếp, ôn kiến thức tam giác bằng nhau của Chương IV đặt trong Chương IX).
+      q('m7-gr-canal', 'real-world', 'm7-geo-real', 'Đo bề rộng kênh AB bằng ΔABC và ΔDEC vuông tại B, E, có BC = EC = 15 m, A, C, D thẳng hàng. Biết DE = 24 m, tìm AB.', 'To measure canal width AB, students build ΔABC and ΔDEC with right angles at B and E, BC = EC = 15 m, and A, C, D in a line. DE = 24 m. Find AB.', [
+        o('15 m', '15 m', '15 m là đoạn BC dọc bờ kênh. Bề rộng kênh AB bằng cạnh tương ứng DE = 24 m.', '15 m is BC along the bank. The width AB matches DE = 24 m.'),
+        o('39 m', '39 m', 'Không cộng hai cạnh lại. Từ ΔABC = ΔDEC ta suy ra ngay AB = DE = 24 m.', 'Do not add 15 and 24. Congruence gives AB = DE = 24 m directly.'),
+        o('12 m', '12 m', 'Hai tam giác bằng nhau nên AB bằng đúng DE = 24 m, không chia đôi.', 'The triangles are congruent, so AB = DE = 24 m, not half of it.'),
+        o('24 m', '24 m', 'Đúng. ΔABC = ΔDEC nên AB = DE = 24 m.', 'Correct. ΔABC = ΔDEC, so AB = DE = 24 m.', true)
+      ], 'Ta có ∠B = ∠E = 90°, BC = EC và ∠ACB = ∠DCE (đối đỉnh), nên ΔABC = ΔDEC (g.c.g), suy ra AB = DE = 24 m.', 'With ∠B = ∠E = 90°, BC = EC and vertical angles at C, ΔABC = ΔDEC (ASA), so AB = DE = 24 m.',
+        fig(figCanal, 'Kênh nước nằm ngang. A ở bờ trên, B ở bờ dưới, AB vuông góc với bờ. C trên bờ dưới, BC = CE = 15 m (hai vạch bằng nhau). E trên bờ dưới, ED vuông góc với bờ, D ở dưới bờ, DE = 24 m. A, C, D thẳng hàng. AB ghi dấu hỏi.', 'A horizontal canal. A on the far bank, B on the near bank, AB perpendicular to the bank. C on the near bank with BC = CE = 15 m (equal tick marks). ED is perpendicular to the bank, D below it, DE = 24 m. A, C, D are in a line. AB is marked with a question mark.'))
     ] },
     { title: { vi: 'Phần 5 · Một số hình khối trong thực tiễn (Chương X)', en: 'Part 5 · 3D shapes in everyday life (Chapter X)' }, items: [
       // q21 · từng bước: V = 5³ = 5 · 5 · 5 = 125 (cm³).

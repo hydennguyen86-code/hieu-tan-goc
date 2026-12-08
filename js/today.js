@@ -55,6 +55,9 @@
     S('tri-ineq', 'm7-triangle-sides', 'bất đẳng thức tam giác', 'the triangle inequality', 'c-bamboo p-which-set p-one-side p-whatif-flat p-count a-route a-frame a-garden'),
     S('tri-angle', 'm7-triangle-sides', 'góc đối diện với cạnh lớn hơn', 'the angle opposite the longer side', 'c-def p-angle-order p-opposite p-obtuse'),
     S('tri-perp', 'm7-triangle-sides', 'đường vuông góc và đường xiên', 'perpendicular and oblique segments', 'p-perp c-perp-short c-perp-far a-wire a-roof'),
+    /* m7-geo-real (T7-HH-5): vận dụng tam giác vào thực tiễn. Gemini soạn, Claude rà. */
+    S('gr-measure', 'm7-geo-real', 'đo gián tiếp bằng tam giác bằng nhau và tam giác cân', 'indirect measurement with congruent and isosceles triangles', 'c-roof p-case p-apex p-wrong-stake p-connect a-awning a-pond'),
+    S('gr-shortest', 'm7-geo-real', 'đường ngắn nhất và điều kiện ghép khung tam giác', 'shortest paths and when bars close into a triangle', 'c-bars p-carpenter p-closer p-third-bar a-pipe'),
     S('cong-sum', 'm7-congruent-triangles', 'tổng ba góc của tam giác', 'the angle sum of a triangle', 'p-angle p-equal-base p-two-obtuse p-sum-error a-plot'),
     S('cong-case', 'm7-congruent-triangles', 'các trường hợp bằng nhau của tam giác', 'the congruence cases for triangles', 'c-included p-scale p-ssa p-order p-asa a-frames a-hinge'),
     S('box-cube', 'm7-prisms', 'hình hộp chữ nhật, hình lập phương: yếu tố và thể tích', 'rectangular prisms and cubes: parts and volume', 'p-cube p-cube-volume p-box-parts'),

@@ -67,6 +67,14 @@
     '<circle cx="' + PERP.A[0] + '" cy="' + PERP.A[1] + '" r="5" fill="' + INK + '"/>' + T(PERP.A[0] - 18, PERP.A[1] + 4, 'A', '', LBL) +
     T(PERP.H[0], 196, 'H', '', LBL) + T(PERP.M[0], 196, 'M', '', LBL) + T(PERP.N[0], 196, 'N', '', LBL) + T(30, 160, 'd', '', { size: 20, weight: 800, fill: BLUE }), 214);
 
+  /* ---------- hình m7-gr-perp: AH ⊥ d tại H, B trên d khác H (bài m7-geo-real) ---------- */
+  var GRP = { A: [150, 46], H: [150, 166], B: [300, 166] };
+  var figGrPerp = card('<line x1="16" y1="166" x2="384" y2="166" stroke="' + INK + '" stroke-width="3"/>' + T(30, 156, 'd', '', LBL) +
+    '<line x1="150" y1="46" x2="150" y2="166" stroke="' + RED + '" stroke-width="3.5"/><line x1="150" y1="46" x2="300" y2="166" stroke="#15803d" stroke-width="3.5"/>' +
+    '<path d="M162,166 v-12 h-12" fill="none" stroke="' + INK + '" stroke-width="2"/>' +
+    '<circle cx="150" cy="46" r="5" fill="' + INK + '"/><circle cx="150" cy="166" r="4.5" fill="' + INK + '"/><circle cx="300" cy="166" r="4.5" fill="' + INK + '"/>' +
+    T(132, 50, 'A', '', LBL) + T(150, 194, 'H', '', LBL) + T(300, 194, 'B', '', LBL), 214);
+
   /* ---------- câu hỏi ---------- */
   var groups = [
     { title: { vi: 'Phần 1 · Làm quen với biến cố (Bài 29)', en: 'Part 1 · Events (Lesson 29)' },
@@ -209,14 +217,22 @@
           ok('5 cm', '5 cm'),
           o('3 cm', '3 cm', 'Đường xiên luôn dài hơn đường vuông góc, nên AB > 4 cm.', 'An oblique is always longer than the perpendicular, so AB > 4 cm.'),
           o('4 cm', '4 cm', 'AB = AH thì B trùng H, AB không còn là đường xiên. Đường xiên phải dài hơn hẳn 4 cm.', 'AB = AH means B is H, so AB is not an oblique. It must be longer than 4 cm.')
-        ], 'Đường xiên AB > AH = 4 cm. Trong ba số chỉ có 5 cm thoả mãn.', 'AB > AH = 4 cm; only 5 cm works.')
+        ], 'Đường xiên AB > AH = 4 cm. Trong ba số chỉ có 5 cm thoả mãn.', 'AB > AH = 4 cm; only 5 cm works.'),
+        q('m7-gr-perp', 'explain', 'Từ điểm A nằm ngoài đường thẳng d, kẻ AH vuông góc d tại H và lấy điểm B trên d (B khác H). Khẳng định nào đúng?', 'From point A outside line d, draw AH perpendicular to d at H and pick B on d (B ≠ H). Which statement is true?', [
+          ok('AH < AB', 'AH < AB'),
+          o('AH > AB', 'AH > AB', 'Đường vuông góc AH luôn là đoạn ngắn nhất, nên AH < AB.', 'The perpendicular AH is always shortest, so AH < AB.'),
+          o('AH = AB', 'AH = AB', 'Vì B khác H nên AB là đường xiên, luôn dài hơn đường vuông góc AH.', 'Since B ≠ H, AB is an oblique and always longer than AH.'),
+          o('Không so sánh được AH và AB', 'AH and AB cannot be compared', 'Không cần số đo: tính chất đường vuông góc luôn cho AH < AB.', 'No measurements are needed: the perpendicular property always gives AH < AB.')
+        ], 'Đường vuông góc AH luôn ngắn hơn mọi đường xiên AB kẻ từ cùng điểm A đến đường thẳng d.', 'The perpendicular AH is always shorter than any oblique AB from A to d.',
+          fig(figGrPerp, 'Đường thẳng d nằm ngang. Điểm A ở trên d. AH vuông góc với d tại H (có kí hiệu góc vuông), AB là đoạn xiên tới điểm B trên d.', 'Horizontal line d with point A above it. AH is perpendicular to d at H (right-angle mark); AB slants down to point B on d.'))
       ] }
   ];
 
   /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
   var REVIEW = {
     'm7-probability': 'm7-ev-sure m7-ev-seven m7-ev-twelve m7-ev-which m7-ev-spinner m7-p-die m7-p-spinner m7-p-streak m7-p-not m7-p-even m7-p-marbles m7-p-groups m7-p-sure',
-    'm7-triangle-sides': 'm7-tri-angle m7-tri-side m7-tri-right m7-tri-order m7-tri-iso m7-perp m7-distance m7-canal m7-oblique'
+    'm7-triangle-sides': 'm7-tri-angle m7-tri-side m7-tri-right m7-tri-order m7-tri-iso m7-perp m7-distance m7-canal m7-oblique',
+    'm7-geo-real': 'm7-gr-perp'
   };
   Object.keys(REVIEW).forEach(function (lesson) {
     REVIEW[lesson].split(' ').forEach(function (qid) {

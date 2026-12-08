@@ -155,6 +155,15 @@ D['b7-plant-transport'] = async function (page) {
   await waitAll(page, 'b7-plant-transport', ['sun-open', 'dark-close', 'dry-wilt', 'most', 'path']);
 };
 
+/* Field lab, room by room: stake D at DC = 20 m = BC (river); M moved to the foot H (shortest); third bar 80 cm, then
+ * "Close the frame" (frame). */
+D['m7-geo-real'] = async function (page) {
+  await pick(page, 'room', 'river'); await slideTo(page, '[data-role="dc-range"]', 20); await waitTask(page, 'river');
+  await pick(page, 'room', 'pipe'); await slideTo(page, '[data-role="m-range"]', 0); await waitTask(page, 'shortest');
+  await pick(page, 'room', 'frame'); await slideTo(page, '[data-role="c-range"]', 80); await tap(page, '[data-role="close-frame"]');
+  await waitAll(page, 'm7-geo-real', ['river', 'shortest', 'frame']);
+};
+
 /* ---- physics ---- */
 /* Echo lab: clap at 3 m (near); real sound on and clap at 3 m; distance slider 3 -> 15 -> 30 m crosses all three bands
  * (threshold) and doubles the distance (double); clap at 30 m with sound (listen); curtain at 30 m (surface). */
