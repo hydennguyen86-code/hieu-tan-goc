@@ -155,7 +155,13 @@
           ok('Ba que nằm thẳng hàng, không thành tam giác', 'They lie in a straight line: no triangle'),
           o('Được một tam giác rất dẹt', 'A very flat triangle', 'Khi 3 + 4 = 7 đúng bằng que dài nhất, hai que ngắn chỉ chạm nhau khi nằm sát que 7. Ba điểm thẳng hàng, không có tam giác.', 'When 3 + 4 = 7, the short sticks only meet lying flat on the long one. The points are in a line.'),
           o('Được một tam giác vuông', 'A right-angled triangle', 'Ba que không tạo được tam giác nào, nên không có góc vuông.', 'They make no triangle at all, so there is no right angle.')
-        ], 'Cạnh lớn nhất bằng tổng hai cạnh kia thì ba điểm thẳng hàng. Phải nhỏ hơn hẳn mới có tam giác.', 'If the longest equals the sum of the others, the points are collinear.')
+        ], 'Cạnh lớn nhất bằng tổng hai cạnh kia thì ba điểm thẳng hàng. Phải nhỏ hơn hẳn mới có tam giác.', 'If the longest equals the sum of the others, the points are collinear.'),
+        q('m7-gr-kite', 'explain', 'Bộ ba thanh tre nào sau đây ghép được thành khung diều hình tam giác?', 'Which set of three bamboo sticks can make a triangular kite frame?', [
+          o('30 cm, 40 cm, 70 cm', '30 cm, 40 cm, 70 cm', '30 + 40 = 70 nên ba thanh chỉ xếp thẳng hàng, không thành tam giác.', '30 + 40 = 70, so the sticks lie in a straight line, not a triangle.'),
+          o('20 cm, 30 cm, 60 cm', '20 cm, 30 cm, 60 cm', '20 + 30 = 50 < 60 nên hai thanh ngắn không chạm nhau được.', '20 + 30 = 50 < 60, so the two short sticks cannot meet.'),
+          ok('40 cm, 50 cm, 80 cm', '40 cm, 50 cm, 80 cm'),
+          o('15 cm, 25 cm, 45 cm', '15 cm, 25 cm, 45 cm', '15 + 25 = 40 < 45 nên không ghép được thành tam giác.', '15 + 25 = 40 < 45, so they cannot make a triangle.')
+        ], 'Chỉ bộ 40 cm, 50 cm, 80 cm có tổng hai thanh ngắn lớn hơn thanh dài nhất: 40 + 50 = 90 > 80.', 'Only 40, 50, 80 cm works: 40 + 50 = 90 > 80.')
       ] },
     { title: { vi: 'Phần 2 · Ba đường trung tuyến, ba đường phân giác (Bài 34)', en: 'Part 2 · Medians and angle bisectors (Lesson 34)' },
       recap: [
@@ -253,7 +259,8 @@
 
   /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
   var REVIEW = {
-    'm7-triangle-sides': 'm7-ineq-which m7-ineq-third m7-ineq-count m7-ineq-iso m7-ineq-towns m7-ineq-quick m7-ineq-flat'
+    'm7-triangle-sides': 'm7-ineq-which m7-ineq-third m7-ineq-count m7-ineq-iso m7-ineq-towns m7-ineq-quick m7-ineq-flat',
+    'm7-geo-real': 'm7-gr-kite'
   };
   Object.keys(REVIEW).forEach(function (lesson) {
     REVIEW[lesson].split(' ').forEach(function (qid) {

@@ -1818,7 +1818,7 @@ const EXPECTED_LINKS = {
   'toan3-t3': ['m3-numbers-100000', 'm3-ops-100000'], 'toan3-t4': ['m3-ops-10000', 'm3-clock', 'm3-money'],
   'toan3-t5': ['m3-numbers-100000', 'm3-ops-10000', 'm3-data-tables', 'm3-perimeter-area'],
   'tnxh3-t3': [], 'tnxh3-t4': ['s3-climate-zones', 's3-digestion'], 'tnxh3-t5': ['s3-climate-zones', 's3-day-night'],
-  'toan7-t3': ['m7-probability', 'm7-triangle-sides'], 'toan7-t4': ['m7-triangle-sides'],
+  'toan7-t3': ['m7-probability', 'm7-triangle-sides', 'm7-geo-real'], 'toan7-t4': ['m7-triangle-sides', 'm7-geo-real'],
   'toan7-t5': ['m7-proportion', 'm7-proportional', 'm7-polynomial', 'm7-probability', 'm7-triangle-sides'],
   'khtn7-t3': ['b7-plant-transport'], 'khtn7-t4': ['b7-responses', 'b7-growth'], 'khtn7-t5': ['b7-growth', 'b7-reproduction']
 };
