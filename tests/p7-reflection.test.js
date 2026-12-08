@@ -72,3 +72,26 @@ test('image size equals object size (tip and base map to the same height differe
   const mx = 420, base = { x: 300, y: 330 }, tip = { x: 300, y: 240 };
   assert.equal(m.image(base, mx).y - m.image(tip, mx).y, base.y - tip.y);
 });
+
+/* Idea added 08/12/2026 (OpenSciEd 6.1 Light & Matter, idea only; see docs/spec-lop7/p7-reflection.md). */
+test('corner-mirror apply question: placed after a-ambulance, one right answer, picture drawn at 45°', () => {
+  const lesson = KL.lessons['p7-reflection'];
+  assert.equal(lesson.version, 4);
+  const a = lesson.steps.apply.questions;
+  const ids = a.map((q) => q.id);
+  assert.equal(ids.length, 4);
+  assert.equal(ids[ids.indexOf('p7-ref-apply-corner-mirror') - 1], 'a-ambulance');
+  ['a-full', 'a-ambulance', 'a-wet-road'].forEach((id) => assert.ok(ids.indexOf(id) >= 0, id));
+  const q = a.find((x) => x.id === 'p7-ref-apply-corner-mirror');
+  assert.equal(q.options.filter((o) => o.correct).length, 1);
+  assert.ok(q.options[0].correct);
+  const svg = q.figure.svg;
+  assert.match(svg, /Minh hoạ/);
+  assert.match(svg, /x1="240" y1="26" x2="310" y2="96"/, 'mirror from (240,26) to (310,96): dx = dy, exactly 45°');
+  const sizes = [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].map((m) => +m[1]);
+  assert.ok(sizes.length >= 3 && sizes.every((s) => s >= 18), 'label sizes ' + sizes);
+  // reflect a ray going right off the 45° mirror: it must go straight down (turn 90°)
+  const mdir = { x: Math.SQRT1_2, y: Math.SQRT1_2 }, d = { x: 1, y: 0 }, dot = d.x * mdir.x + d.y * mdir.y;
+  const r = { x: 2 * dot * mdir.x - d.x, y: 2 * dot * mdir.y - d.y };
+  assert.ok(Math.abs(r.x) < 1e-9 && Math.abs(r.y - 1) < 1e-9);
+});

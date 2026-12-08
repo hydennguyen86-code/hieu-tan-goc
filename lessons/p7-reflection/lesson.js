@@ -197,6 +197,25 @@
   }
   var picLaw = pic(artLaw(0, 0, 1) + T(345, 120, "i' = i", "i' = i", lb(INK, 28)) + T(IX, 204, 'góc phản xạ = góc tới', 'reflection angle = incidence angle', lb(INK, 18)), 236);
 
+  /* apply (added 08/12/2026, idea only from OpenSciEd 6.1 Light & Matter, CC BY-NC 4.0; words and picture our own):
+   * L-shaped hallway seen from above, plane mirror at exactly 45° in the corner: i = i' = 45°, so the ray turns 90°. */
+  var picCorner = (function () {
+    var C = { x: 275, y: 61 }, A = { x: 240, y: 26 }, B = { x: 310, y: 96 }, WALL = '#cbd5e1', n = P(C.x, C.y, 48, 225), s = '';
+    s += '<path d="M8,14 L323,14 L323,214 L222,214 L222,108 L8,108 Z" fill="#e2e8f0"/>' +
+      '<path d="M8,26 L318,26 L318,214 M8,96 L234,96 L234,214" fill="none" stroke="' + WALL + '" stroke-width="10"/>' +
+      '<path d="M8,26 L318,26 L318,214 M8,96 L234,96 L234,214" fill="none" stroke="#94a3b8" stroke-width="2"/>';
+    for (var k = 0.1; k < 1; k += 0.16) { var q = { x: A.x + (B.x - A.x) * k, y: A.y + (B.y - A.y) * k }, h = P(q.x, q.y, 11, 45); s += ln(q.x, q.y, h.x, h.y, '#94a3b8', 2.5); }
+    s += ln(A.x, A.y, B.x, B.y, '#0f172a', 5) + dashed(C.x, C.y, n.x, n.y, '#475569', 3) +
+      arc(C.x, C.y, 34, 180, 225, RED) + arc(C.x, C.y, 34, 225, 270, ORANGE) +
+      rl(40, C.y, C.x, C.y, RED, 4, 0.5) + rl(C.x, C.y, C.x, 164, ORANGE, 4, 0.5) +
+      grp(C.x, 190, 1, '<g transform="rotate(-90)">' + eye(0, 0, false) + '</g>') +
+      '<circle cx="' + C.x + '" cy="' + C.y + '" r="5" fill="' + INK + '"/>';
+    var a1 = P(C.x, C.y, 56, 202.5), a2 = P(C.x, C.y, 56, 247.5);
+    return pic(s + T(a1.x - 6, a1.y + 6, '45°', '45°', lb(RED, 18)) + T(a2.x - 4, a2.y + 10, '45°', '45°', lb(ORANGE, 18)) +
+      T(112, 140, 'Gương nghiêng 45°', '45° flat mirror', lb(INK, 18)) + T(112, 184, 'Rẽ đúng 90°', 'Turns 90°', lb(ORANGE, 18)) +
+      T(397, 128, 'Minh hoạ', 'Diagram', { size: 18, weight: 800, fill: MUTED, anchor: 'end' }));
+  })();
+
   /* --- smooth vs bumpy, from the lab model (the law applied at each tiny facet) --- */
   function artSurface(x0, bumpy, wid) {
     var M = KL.widgets['p7-reflection/mirror-lab'].model, y0 = 150, inc = 30, rad = inc * Math.PI / 180, w = wid || 180;
@@ -272,7 +291,7 @@
 
   KL.registerLesson({
     id: 'p7-reflection',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Tờ giấy trắng cũng hắt lại ánh sáng, vậy sao chỉ gương mới cho con thấy mặt mình?', en: 'White paper bounces light back too, so why does only the mirror show you your face?' },
 
@@ -540,6 +559,17 @@
               { text: { vi: 'Vì gương lộn ngược ảnh trên – dưới, nên phải viết lộn ngược để chữ thành đứng', en: 'Because a mirror turns images upside down, so the word is written flipped to come out upright' }, feedback: { vi: 'Gương phẳng không lộn ngược trên – dưới, vì đầu con vẫn ở trên trong ảnh. Thứ bị đảo là chiều trước – sau, theo hướng vuông góc với mặt gương.', en: 'A plane mirror does not flip top and bottom: your head is still on top in the image. What is reversed is front and back, along the direction at right angles to the mirror.' } }
             ],
             explain: { vi: 'Ta hay nói gương "đổi trái – phải", nhưng chính xác hơn là gương đảo trước – sau. Khi ta quay người lại để so sánh với ảnh, trái và phải mới có vẻ bị đổi.', en: 'People say a mirror "swaps left and right", but more exactly it reverses front and back. Left and right only seem swapped when we turn around in our heads to compare ourselves with the image.' } },
+
+          { id: 'p7-ref-apply-corner-mirror', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Ở góc hành lang chữ L (vuông 90°), người ta đặt gương phẳng nghiêng đúng 45° để người đi tới thấy phía nhánh kia. Vì sao đặt nghiêng 45°?', en: 'At a 90° L-shaped hallway corner, a flat mirror is set at exactly 45° to both corridors so walkers can see around the bend. Why 45°?' },
+            figure: { svg: picCorner,
+              alt: { vi: 'Sơ đồ nhìn từ trên xuống góc hành lang chữ L: gương phẳng đặt nghiêng đúng 45° bẻ tia sáng đi ngang thành tia đi thẳng xuống, tạo góc 90°.', en: 'Top-down diagram of an L-shaped hallway corner: a flat mirror tilted at 45° reflects a horizontal ray straight down by 90°.' } },
+            options: [
+              { text: { vi: 'Tia tới có góc tới 45° nên phản xạ 45°, bẻ góc đúng 90°', en: 'Rays hit at 45° incidence and reflect at 45°, turning exactly 90°' }, correct: true, feedback: { vi: "Tia sáng đi dọc nhánh này gặp gương nghiêng 45° có góc tới i = 45°, góc phản xạ i' = 45°, nên tia đổi hướng đúng 45° + 45° = 90° sang nhánh kia.", en: "A ray along one corridor hits the 45° mirror at i = 45° and reflects at i' = 45°, turning a total of 90° down the other corridor." } },
+              { text: { vi: 'Vì gương phẳng chỉ phản xạ ánh sáng khi đặt nghiêng đúng 45°', en: 'Because a flat mirror only reflects light when tilted at 45°' }, feedback: { vi: "Gương phẳng phản xạ ánh sáng ở mọi góc tới. Đặt 45° riêng cho góc vuông chữ L để tổng i + i' đúng bằng 90°.", en: "Flat mirrors reflect at any angle. Tilting at 45° is chosen specifically so i + i' = 90° matches the right-angle corner." } },
+              { text: { vi: 'Vì đặt nghiêng 45° giúp ánh sáng đi chậm lại ở khúc cua hẹp', en: 'Because a 45° tilt slows light down around the tight corner' }, feedback: { vi: 'Gương phẳng chỉ đổi hướng truyền tia sáng chứ không làm ánh sáng chậm lại; góc 45° giúp bẻ tia rẽ đúng góc vuông 90°.', en: 'A flat mirror redirects light without slowing it; 45° turns the beam by exactly 90°.' } }
+            ],
+            explain: { vi: "Gương phẳng nghiêng 45° tạo góc tới i = 45° và góc phản xạ i' = 45°, bẻ hướng tia sáng đúng 90° (cùng nguyên lí kính tiềm vọng).", en: "A flat mirror tilted at 45° gives i = 45° and i' = 45°, turning the light beam by exactly 90° (just like a periscope)." } },
 
           { id: 'a-wet-road', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Ban đêm trời mưa, mặt đường phủ một lớp nước phẳng. Người lái xe thấy mặt đường trước mặt tối hẳn, vạch kẻ đường khó nhìn, còn đèn xe ngược chiều thì loá mắt hơn. Vì sao?', en: 'On a rainy night the road is covered by a flat film of water. Drivers find the road ahead looks dark, the lane markings are hard to see, and oncoming headlights dazzle more. Why?' },
