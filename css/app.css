@@ -978,3 +978,15 @@ html[data-lang="both"] .buddy-steps li .en { display: none; }
   .buddy-choices, .buddy-shirt, .buddy-steps { justify-content: center; }
   .buddy-choice { width: 58px; height: 58px; }
 }
+
+/* type 'open' questions: the child answers in their own words */
+.open-input { width: 100%; font: inherit; font-size: 1.05rem; line-height: 1.45; resize: vertical; }
+.open-check { display: grid; gap: .5rem; margin-top: .5rem; }
+.open-points { display: grid; gap: .4rem; margin: .4rem 0; }
+.open-point { display: flex; gap: .6rem; align-items: flex-start; padding: .55rem .7rem; border: 2px solid var(--line); border-radius: var(--radius-sm); background: #fff; cursor: pointer; min-height: 44px; }
+.open-point input { width: 22px; height: 22px; flex: none; margin-top: .1rem; }
+.open-mine { background: #fff; border-radius: var(--radius-sm); padding: .45rem .6rem; margin: .35rem 0; white-space: pre-wrap; }
+.open-score { font-weight: 700; margin-top: .35rem; }
+.op-row { display: flex; gap: .45rem; align-items: flex-start; margin: .2rem 0; } .op-row .icon { flex: none; margin-top: .2rem; } .op-yes .icon { color: #16a34a; } .op-no { color: #92400e; } .op-no .icon { color: #d97706; }
+.open-model { border-left: 4px solid #22c55e; padding: .35rem .6rem; margin: .45rem 0; background: #f0fdf4; border-radius: 6px; }
+.open-parent { border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: .4rem .6rem; margin: .35rem 0; background: #fff; } .open-parent summary { cursor: pointer; }

@@ -54,7 +54,7 @@
 
   var toan3 = [
     S('md-meaning', 'm3-mul-div', 'ý nghĩa của phép nhân, phép chia', 'what multiplying and dividing mean', 'c-turn p-array p-error p-inverse'),
-    S('md-rem', 'm3-mul-div', 'phép chia có dư', 'division with a remainder', 'c-rem p-whatif p-remsize p-order p-twodiv p-quotient a-bus a-sort a-share'),
+    S('md-rem', 'm3-mul-div', 'phép chia có dư', 'division with a remainder', 'c-rem p-whatif p-remsize p-order p-twodiv p-quotient a-bus a-sort a-share a-own'),
     S('fr-equal', 'm3-fractions', 'một phần mấy: các phần phải bằng nhau', 'unit fractions: the parts must be equal', 'c-equal p-which p-error p-sort a-pizza'),
     S('fr-compare', 'm3-fractions', 'so sánh một phần hai, một phần ba, một phần tư', 'comparing a half, a third and a quarter', 'c-small p-whatif p-order a-compare a-size m3-frac-whatif-whole'),
     S('fr-of', 'm3-fractions', 'tìm một phần mấy của một số', 'finding a fraction of a number', 'm3-frac-apply-12marbles p-connect p-number m3-frac-apply-15oranges-fifth a-group'),
@@ -613,7 +613,7 @@
     S('s3-st-apply', 's3-states', 'giải thích gương mờ, vũng nước khô và thoát hơi nước ở lá', 'explaining foggy mirrors, drying puddles and leaf vapour', 'a-mirror a-puddle a-leaf'),
     S('s3-ht-flow', 's3-heat', 'chiều truyền nhiệt từ vật nóng sang vật lạnh và nhiệt kế', 'heat flow from hot to cold and thermometers', 'c-way p-tool p-cup p-error'),
     S('s3-ht-safe', 's3-heat', 'vật dẫn nhiệt, cách nhiệt và đọc nhiệt kế an toàn', 'conductors, insulators and reading thermometers safely', 'p-spoon p-safe p-jobs'),
-    S('s3-ht-apply', 's3-heat', 'chọn muôi, cách giữ ấm và làm nguội an toàn', 'choosing ladles and cooling or keeping drinks warm', 'a-ladle a-wait a-cup'),
+    S('s3-ht-apply', 's3-heat', 'chọn muôi, cách giữ ấm và làm nguội an toàn', 'choosing ladles and cooling or keeping drinks warm', 'a-ladle a-wait a-cup a-own'),
     S('s3-sc-rub', 's3-static', 'nhiễm điện do cọ xát và lực hút vật nhẹ', 'static electricity from rubbing and attracting light bits', 'c-hair p-rub p-cold p-error'),
     S('s3-sc-storm', 's3-static', 'sấm sét và quy tắc an toàn khi có dông', 'thunder, lightning and storm safety rules', 'p-dry p-thunder p-storm'),
     S('s3-sc-apply', 's3-static', 'giải thích bụi bám quạt, tất dính và tia lửa nhỏ', 'explaining dusty fans, clinging socks and tiny sparks', 'a-fan a-sock a-more'),

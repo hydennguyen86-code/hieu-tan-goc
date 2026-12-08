@@ -37,6 +37,8 @@ MAX_FAILS, LOCK_SECONDS = 5, 15 * 60
 AI_DAILY_LIMIT = 80
 AI_MODEL = "claude-sonnet-5-5"
 AI_MAX_BODY = 48 * 1024
+LOCAL_AI_URL = "http://127.0.0.1:11434/api/chat"   # Ollama on this Mac: the child's words never leave the machine
+AI_ENGINES = ("auto", "local", "claude")
 KEY_PATTERN = re.compile(r"sk-ant-[A-Za-z0-9_\-]{20,}")
 
 PIN_TEMPLATE = """# Hiểu Tận Gốc · danh sách người học và mã PIN
@@ -296,10 +298,48 @@ class Family:
                     "updatedAt": {k: v["updatedAt"] for k, v in self.progress.items() if "updatedAt" in v}}
 
     # ----- Claude API (key stays on this Mac) -----
-    def ai_ready(self):
-        return read_key(self.key_file) is not None
+    local_model = None                  # exact tag of an installed Ollama model (serve-learning.py --model), or None
+    local_gate = threading.Semaphore(1)  # one local generation at a time: the Mac also serves the site
 
-    def ai_call(self, system, user, max_tokens, opener=None):
+    def ai_ready(self):
+        return self.local_model is not None or read_key(self.key_file) is not None
+
+    @staticmethod
+    def clean_local(text):
+        """Small local models add markdown and sometimes a <think> block; the app shows plain text."""
+        text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+        text = re.sub(r"\*\*|__|^#+\s*", "", text, flags=re.M)
+        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        return text[:1].upper() + text[1:]
+
+    def local_call(self, system, user, max_tokens, opener=None):
+        if not self.local_model:
+            return 503, {"error": "nolocal"}
+        if not self.local_gate.acquire(timeout=60):
+            return 429, {"error": "rate"}
+        try:
+            body = {"model": self.local_model, "stream": False, "think": False, "keep_alive": "30m",
+                    "options": {"temperature": 0.3, "num_predict": max_tokens},
+                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+            request = Request(LOCAL_AI_URL, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+            client = opener or build_opener(ProxyHandler({}), NoRedirect())
+            with client.open(request, timeout=120) as response:
+                result = json.loads(response.read(256 * 1024))
+            text = self.clean_local(str((result.get("message") or {}).get("content", "")))
+        except Exception:  # Ollama stopped, model missing, timeout
+            return 502, {"error": "local"}
+        finally:
+            self.local_gate.release()
+        return (200, {"text": text, "engine": "local"}) if text else (502, {"error": "local"})
+
+    def ai_call(self, system, user, max_tokens, opener=None, engine="auto", local_opener=None):
+        """engine: "local" = Ollama only, "claude" = Claude only, "auto" = Ollama first, Claude if it fails."""
+        if engine in ("auto", "local") and self.local_model:
+            status, payload = self.local_call(system, user, max_tokens, opener=local_opener)
+            if status == 200 or engine == "local":
+                return status, payload
+        elif engine == "local":
+            return 503, {"error": "nolocal"}
         key = read_key(self.key_file)
         if not key:
             return 503, {"error": "nokey"}
@@ -322,4 +362,4 @@ class Family:
             code = getattr(error, "code", None)
             return 502, {"error": "auth" if code in (401, 403) else "rate" if code == 429 else "upstream"}
         text = "".join(b.get("text", "") for b in result.get("content", []) if b.get("type") == "text")
-        return 200, {"text": text}
+        return 200, {"text": text, "engine": "claude"}

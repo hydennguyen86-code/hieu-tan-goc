@@ -121,7 +121,7 @@ class FamilyMode(unittest.TestCase):
     def test_public_roster_has_no_pins(self):
         status, body = self.request("GET", "/api/family")
         self.assertEqual(status, 200)
-        self.assertEqual(body, {"learners": self.fam.learners(), "ai": False})
+        self.assertEqual(body, {"learners": self.fam.learners(), "ai": False, "aiLocal": False})
         self.assertNotIn("1111", json.dumps(body))
 
     def test_login_wrong_pin_lockout_and_origin(self):
@@ -204,12 +204,36 @@ class FamilyMode(unittest.TestCase):
         self.assertEqual(self.request("POST", "/api/ai", kali, {**ask, "max_tokens": 5000})[0], 400)
         opener = FakeOpener({"content": [{"type": "text", "text": "OK"}]})
         status, body = self.fam.ai_call("s", "u", 50, opener=opener)
-        self.assertEqual((status, body), (200, {"text": "OK"}))
+        self.assertEqual((status, body), (200, {"text": "OK", "engine": "claude"}))
         sent = opener.requests[0]
         self.assertEqual(sent.get_header("X-api-key"), "sk-ant-api03-" + "x" * 40)
         self.assertEqual(json.loads(sent.data)["model"], family.AI_MODEL)
         self.fam.ai_count = family.AI_DAILY_LIMIT
         self.assertEqual(self.fam.ai_call("s", "u", 50, opener=opener)[0], 429)
+
+    def test_local_model_answers_first_and_claude_is_the_fallback(self):
+        kali = self.login("p7", "1111")
+        ask = {"system": "s", "user": "u", "max_tokens": 50}
+        self.assertEqual(self.request("GET", "/api/family")[1]["aiLocal"], False)
+        self.assertEqual(self.fam.ai_call("s", "u", 50, engine="local"), (503, {"error": "nolocal"}))
+        self.fam.local_model = "qwen4:35b-a3b-nvfp4"
+        family_body = self.request("GET", "/api/family")[1]
+        self.assertEqual((family_body["ai"], family_body["aiLocal"]), (True, True), "a local model alone turns the AI on")
+        self.assertEqual(self.request("POST", "/api/ai", kali, {**ask, "engine": "gpt"})[0], 400)
+        local = FakeOpener({"message": {"content": "<think>x</think>Con **giỏi** lắm.\n\n\n## Ý thiếu"}})
+        status, body = self.fam.ai_call("s", "u", 50, engine="auto", local_opener=local)
+        self.assertEqual((status, body), (200, {"text": "Con giỏi lắm.\n\nÝ thiếu", "engine": "local"}), "markdown and think blocks are removed")
+        sent = json.loads(local.requests[0].data)
+        self.assertEqual(local.requests[0].full_url, family.LOCAL_AI_URL)
+        self.assertEqual((sent["model"], sent["stream"], sent["think"], sent["options"]["num_predict"]), ("qwen4:35b-a3b-nvfp4", False, False, 50))
+        self.assertEqual(self.fam.ai_count, 0, "local calls do not use the Claude daily quota")
+        broken = FakeOpener(error=OSError("ollama stopped"))
+        self.assertEqual(self.fam.ai_call("s", "u", 50, engine="local", local_opener=broken), (502, {"error": "local"}))
+        self.assertEqual(self.fam.ai_call("s", "u", 50, engine="auto", local_opener=broken), (503, {"error": "nokey"}), "no key: nothing to fall back to")
+        self.key_file.write_text(family.KEY_TEMPLATE + "sk-ant-api03-" + "x" * 40 + "\n", encoding="utf-8")
+        claude = FakeOpener({"content": [{"type": "text", "text": "OK"}]})
+        self.assertEqual(self.fam.ai_call("s", "u", 50, opener=claude, engine="auto", local_opener=broken), (200, {"text": "OK", "engine": "claude"}))
+        self.assertEqual(self.fam.ai_call("s", "u", 50, opener=claude, engine="claude", local_opener=local)[1]["engine"], "claude")
 
     def test_static_files_still_served(self):
         self.assertEqual(self.request("GET", "/")[0], 200)
