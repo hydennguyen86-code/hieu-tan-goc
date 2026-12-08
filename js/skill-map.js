@@ -278,7 +278,7 @@
     S('b8-cr-loops', 'b8-circulation', 'hai vòng tuần hoàn và phối hợp trao đổi khí', 'two circulations and gas transport link', 'c-one-loop p-systemic-order p-oxygen-sort p-heart-passes a-run-pulse a-breath-link'),
     S('b8-br-airway', 'b8-breathing', 'đường dẫn khí và bảo vệ hệ hô hấp', 'airways and protecting the respiratory system', 'c-nose p-path p-volume a-smoke'),
     S('b8-br-ventilate', 'b8-breathing', 'cơ hoành, lồng ngực và cơ chế hít vào, thở ra', 'diaphragm, chest and breathing mechanics', 'c-diaphragm p-sort p-lung-error p-hole'),
-    S('b8-br-exchange', 'b8-breathing', 'trao đổi khí ở phổi, tế bào và nối với tuần hoàn', 'gas exchange in lungs, cells and circulation link', 'c-tissue p-exhaled p-hold a-circulation a-glucose a-run'),
+    S('b8-br-exchange', 'b8-breathing', 'trao đổi khí ở phổi, tế bào và nối với tuần hoàn', 'gas exchange in lungs, cells and circulation link', 'c-revise-model c-tissue p-exhaled p-hold p-stuffy a-circulation a-glucose a-run a-altitude'),
     S('b8-ex-role', 'b8-excretion', 'vai trò hệ bài tiết và các cơ quan tham gia', 'role of excretion and organs involved', 'c-organs p-sort-organs p-error a-dialysis'),
     S('b8-ex-pathway', 'b8-excretion', 'đường đi nước tiểu và phân biệt thận với bóng đái', 'urine pathway and kidneys vs bladder', 'c-kidney-bladder p-path p-whatif p-filter a-circulation'),
     S('b8-ex-health', 'b8-excretion', 'phòng bệnh sỏi thận và bảo vệ hệ bài tiết', 'preventing kidney stones and protecting kidneys', 'p-stones a-water a-hold-urine'),
