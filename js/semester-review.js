@@ -66,12 +66,16 @@
     var field = h('fieldset.card.semester-question', { 'data-semester-question': opts.number }, [
       h('legend', null, [h('span', { text: String(opts.number) + '. ' }), bi(q.prompt, 'span')]),
       q.figure ? ui.figure(q.figure, { lessonId: item.lesson, grade: opts.grade || 7 }) : null,
-      opts.order.map(function (index, i) {
-        var choice = q.options[index];
-        var input = h('input', { type: 'radio', name: opts.name, value: String(i), checked: opts.picked === index ? true : null });
-        inputs.push({ input: input, choice: choice, index: index });
-        return h('label.semester-option', null, [input, bi(choice.text, 'span')]);
-      }), feedback
+      (function () {   // picture answers (grade 3 drills, drills/tnxh3-on-tap.js): a grid of picture cards, the words under each picture
+        var pics = q.options.some(function (o) { return o.svg; });
+        var labels = opts.order.map(function (index, i) {
+          var choice = q.options[index];
+          var input = h('input', { type: 'radio', name: opts.name, value: String(i), checked: opts.picked === index ? true : null });
+          inputs.push({ input: input, choice: choice, index: index });
+          return pics ? h('label.semester-option.semester-pic-option', null, [input, ui.optBody(choice)]) : h('label.semester-option', null, [input, bi(choice.text, 'span')]);
+        });
+        return pics ? h('div.semester-pic-options', null, labels) : labels;
+      })(), feedback
     ]);
     return { field: field, inputs: inputs, feedback: feedback };
   }
@@ -199,6 +203,11 @@
         toggles.push({ input: part.toggle, label: part.optionalLabel || exam.optionalLabel });
       }
     });
+    if (exam.games && exam.games.length) {   // picture games (classify / order) of a drill: each checks itself, not part of the score
+      questionsHost.appendChild(h('section.semester-part.semester-games', { 'data-role': 'drill-games' }, [text('Trò chơi', 'Games', 'h2'),
+        text('Kéo, xếp rồi bấm Kiểm tra. Trò chơi tự chấm, không tính vào điểm.', 'Sort or order, then press Check. Games mark themselves and do not count in the score.', 'p'),
+        exam.games.map(function (g) { return h('div.card.semester-game', { 'data-game': g.id }, ui.question(g, { ctx: { grade: exam.grade } })); })]));
+    }
     if (exam.written && exam.written.length) {
       writtenHost.appendChild(text('Phần tự luận, con làm ra giấy', 'Written part · on paper', 'h2'));
       exam.written.forEach(function (w) {

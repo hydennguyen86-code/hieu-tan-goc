@@ -9,7 +9,7 @@ const { load, ROOT, pathScripts } = require('./helpers');
 
 function setup() {
   const env = load({ lessons: true, exams: true, now: '2027-01-10T09:00:00' });
-  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'drills/vatly7-on-tap.js', 'drills/hoahoc7-on-tap.js', 'drills/toan3-bang-so-lieu.js', 'drills/toan7-on-tap.js', 'js/drills.js', 'drills/toan3-on-cuoi-nam.js', ...pathScripts()].forEach(env.run);
+  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'drills/vatly7-on-tap.js', 'drills/hoahoc7-on-tap.js', 'drills/toan3-bang-so-lieu.js', 'drills/toan7-on-tap.js', 'drills/tnxh3-hinh-1.js', 'drills/tnxh3-hinh-2.js', 'drills/tnxh3-hinh-3.js', 'drills/tnxh3-hinh-4.js', 'drills/tnxh3-on-tap.js', 'js/drills.js', 'drills/toan3-on-cuoi-nam.js', ...pathScripts()].forEach(env.run);
   return env;
 }
 

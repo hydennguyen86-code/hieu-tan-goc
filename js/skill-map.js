@@ -3,7 +3,7 @@
  *     (The Toán 7 skills live in js/today.js, SKILLS; both tables use the same shape and the same ids everywhere.)
  *   KL.skillMap.tags: questions outside the lessons that test one of those skills:
  *     'exam:<mock exam id>' -> { <question key>: <skill id> }   (exams/*.js, own questions; borrowed ones keep their lesson's skill)
- *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js, drills/toan7-on-tap.js, drills/hoahoc7-on-tap.js, drills/vatly7-on-tap.js)
+ *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js, drills/toan7-on-tap.js, drills/hoahoc7-on-tap.js, drills/vatly7-on-tap.js, drills/tnxh3-on-tap.js)
  *   A question that is not tagged stays untagged on purpose: its topic has no lesson yet (see docs/LO-TRINH-TOAN.md, "Vùng thiếu").
  *   KL.skillMap.clusters: the groups "Con đang ở đâu?" (js/today-path.js) asks about first, per course.
  * tests/skill-map.test.js checks every id here against the real lessons, exams and drill sets.
@@ -175,6 +175,22 @@
     'luyen-on-nguyen-tu': T({ 'c7-atom-parts': 'c7-atom-parts-de1 c7-atom-parts-de2', 'c7-atom-mass': 'c7-atom-mass-de1 c7-atom-mass-de2', 'c7-element-id': 'c7-element-id-de1 c7-element-id-de2', 'c7-element-table': 'c7-element-table-de1 c7-element-table-de2', 'c7-table-layout': 'c7-table-layout-de1 c7-table-layout-de2' }),
     'luyen-on-phan-tu-lien-ket': T({ 'c7-substance': 'c7-substance-de1 c7-substance-de2', 'c7-bond-model': 'c7-bond-model-de1 c7-bond-model-de2', 'c7-substance-properties': 'c7-substance-properties-de1 c7-substance-properties-de2', 'c7-bond-ion': 'c7-bond-ion-de1 c7-bond-ion-de2', 'c7-bond-share': 'c7-bond-share-de1 c7-bond-share-de2' }),
     'luyen-on-hoa-tri': T({ 'c7-valence-read': 'c7-valence-read-de1 c7-valence-read-de2', 'c7-formula-build': 'c7-formula-build-de1 c7-formula-build-de2', 'c7-mass-percent': 'c7-mass-percent-de1 c7-mass-percent-de2', 'c7-valence-from-formula': 'c7-valence-from-formula-de1 c7-valence-from-formula-de2', 'c7-formula-write-ratio': 'c7-formula-write-ratio-de1 c7-formula-write-ratio-de2', 'c7-formula-check-error': 'c7-formula-check-error-de1 c7-formula-check-error-de2' }),
+    /* Ôn tập Tự nhiên và Xã hội 3 bản hình (drills/tnxh3-on-tap.js, nguồn cau-de-tnxh3/): mỗi bài một bộ, mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. Trò chơi (games) không gắn kỹ năng. */
+    'luyen-on-tnxh3-plant-parts': T({ 's3-pp-parts': 's3-pp-parts-de1 s3-pp-parts-de2', 's3-pp-needs': 's3-pp-needs-de1 s3-pp-needs-de2', 's3-pp-care': 's3-pp-care-de1 s3-pp-care-de2' }),
+    'luyen-on-tnxh3-animal-parts': T({ 's3-ap-cover': 's3-ap-cover-de1 s3-ap-cover-de2', 's3-ap-move': 's3-ap-move-de1 s3-ap-move-de2', 's3-ap-apply': 's3-ap-apply-de1 s3-ap-apply-de2' }),
+    'luyen-on-tnxh3-use-wisely': T({ 's3-uw-use': 's3-uw-use-de1 s3-uw-use-de2', 's3-uw-save': 's3-uw-save-de1 s3-uw-save-de2', 's3-uw-apply': 's3-uw-apply-de1 s3-uw-apply-de2' }),
+    'luyen-on-tnxh3-digestion': T({ 's3-dg-path': 's3-dg-path-de1 s3-dg-path-de2', 's3-dg-care': 's3-dg-care-de1 s3-dg-care-de2', 's3-dg-habit': 's3-dg-habit-de1 s3-dg-habit-de2' }),
+    'luyen-on-tnxh3-circulation': T({ 's3-cr-flow': 's3-cr-flow-de1 s3-cr-flow-de2', 's3-cr-pulse': 's3-cr-pulse-de1 s3-cr-pulse-de2' }),
+    'luyen-on-tnxh3-nervous': T({ 's3-nv-parts': 's3-nv-parts-de1 s3-nv-parts-de2', 's3-nv-protect': 's3-nv-protect-de1 s3-nv-protect-de2', 's3-nv-apply': 's3-nv-apply-de1 s3-nv-apply-de2' }),
+    'luyen-on-tnxh3-harmful': T({ 's3-hm-know': 's3-hm-know-de1 s3-hm-know-de2', 's3-hm-say-no': 's3-hm-say-no-de1 s3-hm-say-no-de2', 's3-hm-apply': 's3-hm-apply-de1 s3-hm-apply-de2' }),
+    'luyen-on-tnxh3-directions': T({ 's3-dr-four': 's3-dr-four-de1 s3-dr-four-de2', 's3-dr-map': 's3-dr-map-de1 s3-dr-map-de2', 's3-dr-apply': 's3-dr-apply-de1 s3-dr-apply-de2' }),
+    'luyen-on-tnxh3-day-night': T({ 's3-dn-spin': 's3-dn-spin-de1 s3-dn-spin-de2', 's3-dn-time': 's3-dn-time-de1 s3-dn-time-de2', 's3-dn-apply': 's3-dn-apply-de1 s3-dn-apply-de2' }),
+    'luyen-on-tnxh3-climate-zones': T({ 's3-cz-map': 's3-cz-map-de1 s3-cz-map-de2', 's3-cz-zones': 's3-cz-zones-de1 s3-cz-zones-de2', 's3-cz-apply': 's3-cz-apply-de1 s3-cz-apply-de2' }),
+    'luyen-on-tnxh3-landforms': T({ 's3-lf-land': 's3-lf-land-de1 s3-lf-land-de2', 's3-lf-water': 's3-lf-water-de1 s3-lf-water-de2' }),
+    'luyen-on-tnxh3-materials': T({ 's3-mt-props': 's3-mt-props-de1 s3-mt-props-de2', 's3-mt-test': 's3-mt-test-de1 s3-mt-test-de2', 's3-mt-apply': 's3-mt-apply-de1 s3-mt-apply-de2' }),
+    'luyen-on-tnxh3-states': T({ 's3-st-three': 's3-st-three-de1 s3-st-three-de2', 's3-st-change': 's3-st-change-de1 s3-st-change-de2', 's3-st-apply': 's3-st-apply-de1 s3-st-apply-de2' }),
+    'luyen-on-tnxh3-heat': T({ 's3-ht-flow': 's3-ht-flow-de1 s3-ht-flow-de2', 's3-ht-safe': 's3-ht-safe-de1 s3-ht-safe-de2', 's3-ht-apply': 's3-ht-apply-de1 s3-ht-apply-de2' }),
+    'luyen-on-tnxh3-static': T({ 's3-sc-rub': 's3-sc-rub-de1 s3-sc-rub-de2', 's3-sc-storm': 's3-sc-storm-de1 s3-sc-storm-de2', 's3-sc-apply': 's3-sc-apply-de1 s3-sc-apply-de2' }),
     /* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js, nguồn cau-de-ly7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
     'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
     'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2' }),

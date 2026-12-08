@@ -1,7 +1,8 @@
 /* Skill drills through the real UI (js/drills.js + the review page), phone 390x844:
  * grade-7 profile -> Toán 7 subject page (then Hoá học 7: 3 sets in drills/hoahoc7-on-tap.js) -> "Luyện kỹ năng" -> each of the 16 sets (6 in drills/toan7-skills.js, 4 in drills/toan-ky-nang-them.js, 6 in drills/toan7-on-tap.js),
  * then Vật lý 7 -> its 4 review sets (drills/vatly7-on-tap.js),
- * then the grade-3 profile -> Toán 3 -> its 3 sets (toan-ky-nang-them, toan3-on-cuoi-nam, toan3-bang-so-lieu): one wrong answer, the rest right,
+ * then the grade-3 profile -> Toán 3 -> its 3 sets (toan-ky-nang-them, toan3-on-cuoi-nam, toan3-bang-so-lieu), then TNXH 3 -> its 15 picture sets
+ * (drills/tnxh3-on-tap.js: picture answers, and the classify / order picture games solved through the UI): one wrong answer, the rest right,
  * submit, score and per-question explanation shown, "Xem lại bài" opens the lesson; the subject tab stays on the course.
  * Run: node tests/e2e/drills.js
  */
@@ -13,7 +14,7 @@ const L = require('./lib');
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
   let current = null;
-  for (const [profile, course, total] of [['p7', 'toan7', 16], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 3]]) {
+  for (const [profile, course, total] of [['p7', 'toan7', 16], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 3], ['p3', 'tnxh3', 15]]) {
   if (profile !== current) {
     if (current) await page.click('[data-act="switch-profile"]');
     await L.pickProfile(page, profile);
@@ -52,6 +53,29 @@ const L = require('./lib');
       await labels.nth(pick).locator('input').check();
     }
     await L.assertNoHScroll(page, set.id);
+    const games = await page.evaluate((id) => KL.semesterExams[id].games.map((g) => ({ id: g.id, type: g.type, buckets: g.items.map((it) => it.bucket || null) })), set.id);
+    for (const g of games) {   // picture games: solve each through the UI, then it marks itself done
+      const box = page.locator('[data-game="' + g.id + '"]');
+      await box.scrollIntoViewIfNeeded();
+      if (g.type === 'classify') {
+        for (let i = 0; i < g.buckets.length; i++) {
+          await box.locator('.cl-pool [data-item="' + i + '"]').click();
+          await box.locator('[data-bucket="' + g.buckets[i] + '"]').click();
+        }
+      } else {
+        for (let guard = 0; guard < 40; guard++) {   // bubble the cards into order with the up buttons
+          const order = await box.locator('.order-item').evaluateAll((els) => els.map((e) => +e.getAttribute('data-item')));
+          const at = order.findIndex((v, i) => i > 0 && v < order[i - 1]);
+          if (at < 0) break;
+          await box.locator('.order-item').nth(at).locator('[data-move="up"]').click();
+        }
+      }
+      if (k === 0 && g === games[0]) await L.shot(page, 'drills-03-game-' + course + '-phone');
+      await box.locator('[data-act="check"]').click();
+      await page.waitForSelector('[data-game="' + g.id + '"] .question[data-done="1"]');
+    }
+    if (games.length) console.log(set.id + ': ' + games.length + ' picture game(s) solved');
+    if (k === 0 && course === 'tnxh3') await L.shot(page, 'drills-04-pictures-' + course + '-phone');
     await page.click('[data-act="semester-submit"]');
     await page.waitForSelector('[data-role="semester-result"]:not([hidden])');
     const score = await page.textContent('[data-role="semester-result"] h2');

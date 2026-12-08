@@ -519,7 +519,7 @@
             var down = h('button.icon-btn', { type: 'button', 'aria-label': 'down', 'data-move': 'down', disabled: done || pos === idxs.length - 1 }, icon('down', 18));
             up.addEventListener('click', function () { if (!locked) swap(pos, pos - 1); });
             down.addEventListener('click', function () { if (!locked) swap(pos, pos + 1); });
-            list.appendChild(h('li.order-item', { 'data-item': idx }, [h('span.order-moves', null, [up, down]), bi(q.items[idx].text)]));
+            list.appendChild(h('li.order-item' + (q.items[idx].svg ? '.order-has-pic' : ''), { 'data-item': idx }, [h('span.order-moves', null, [up, down]), q.items[idx].svg ? h('span.order-pic', null, optBody(q.items[idx])) : bi(q.items[idx].text)]));
           });
         }
         function swap(a, b) { var x = idxs[a]; idxs[a] = idxs[b]; idxs[b] = x; draw(); }
@@ -642,7 +642,7 @@
         var order = KL.util.shuffle(q.items.map(function (o, i) { return i; }));
         if (done) q.items.forEach(function (it, i) { place[i] = it.bucket; });
         function chip(i) {
-          var c = h('button.cl-item' + (selected === i ? '.cl-sel' : ''), { type: 'button', 'data-item': i, disabled: done }, bi(q.items[i].text));
+          var c = h('button.cl-item' + (selected === i ? '.cl-sel' : '') + (q.items[i].svg ? '.cl-has-pic' : ''), { type: 'button', 'data-item': i, disabled: done }, q.items[i].svg ? optBody(q.items[i]) : bi(q.items[i].text));
           c.addEventListener('click', function () {
             if (done || locked) return;
             if (place[i]) { delete place[i]; selected = i; } else selected = selected === i ? null : i;
