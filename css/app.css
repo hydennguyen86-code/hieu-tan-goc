@@ -990,3 +990,6 @@ html[data-lang="both"] .buddy-steps li .en { display: none; }
 .op-row { display: flex; gap: .45rem; align-items: flex-start; margin: .2rem 0; } .op-row .icon { flex: none; margin-top: .2rem; } .op-yes .icon { color: #16a34a; } .op-no { color: #92400e; } .op-no .icon { color: #d97706; }
 .open-model { border-left: 4px solid #22c55e; padding: .35rem .6rem; margin: .45rem 0; background: #f0fdf4; border-radius: 6px; }
 .open-parent { border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: .4rem .6rem; margin: .35rem 0; background: #fff; } .open-parent summary { cursor: pointer; }
+/* Đồng bộ tiến độ: trạng thái cần bé hoặc bố mẹ xử lý (hai bản khác nhau, cần nhập lại PIN, chưa nối được máy chủ) */
+.progress-warn { color: var(--no); font-weight: 800; }
+.progress-warn-card { background: var(--no-soft); border: 2px solid #fca5a5; }

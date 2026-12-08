@@ -28,13 +28,20 @@
     if (root.location.protocol !== 'https:' || !root.fetch) return Promise.resolve();
     var controller = new AbortController(), timer = root.setTimeout(function () { controller.abort(); }, 3500);
     return root.fetch('/api/family', { cache: 'no-store', credentials: 'same-origin', signal: controller.signal })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (r) { if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; } return r.json(); })
       .then(function (body) {
         if (!body || !Array.isArray(body.learners) || !body.learners.length) throw new Error('roster');
         var d = read(); d.roster = body.learners; d.ai = !!body.ai; d.aiLocal = !!body.aiLocal; write(d);
         return body;
       })
-      .catch(function () { var d = read(); return d.roster ? { learners: d.roster, ai: d.ai, aiLocal: d.aiLocal, offline: true } : null; })
+      .catch(function (error) {
+        var d = read();
+        if (d.roster) return { learners: d.roster, ai: d.ai, aiLocal: d.aiLocal, offline: true };
+        // No roster yet and the server did not answer (timeout, network, 5xx): the app falls back to this device
+        // only, so say so on the home page. A 404 means the page is not served in family mode: nothing to warn.
+        if (error && error.status !== 404 && error.message !== 'roster') fam.unreachable = true;
+        return null;
+      })
       .then(function (body) {
         root.clearTimeout(timer);
         if (!body) return;

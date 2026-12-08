@@ -214,6 +214,27 @@
     return profile.unlockAll || PROGRESS_FIELDS.slice(1).some(function (key) { return Object.keys(profile[key] || {}).length; });
   }
 
+  /** True when every piece of learning in `small` is also in `big`: then sending `big` loses nothing.
+   * The log is capped (oldest entries drop), so entries older than big's oldest kept entry are not required. */
+  function contains(big, small) {
+    var bigLog = big.log || [], smallLog = small.log || [];
+    var since = bigLog.length ? String(bigLog[0].t || '') : null;
+    var seen = new Set(bigLog.map(function (e) { return JSON.stringify(e); }));
+    if (!smallLog.every(function (e) { return (since !== null && String(e.t || '') < since) || seen.has(JSON.stringify(e)); })) return false;
+    var has = function (key) {
+      var b = big[key] || {};
+      return Object.keys(small[key] || {}).every(function (k) { return Object.prototype.hasOwnProperty.call(b, k); });
+    };
+    if (!['badges', 'days', 'cards'].every(has)) return false;
+    var lessons = big.lessons || {};
+    return Object.keys(small.lessons || {}).every(function (id) {
+      var a = lessons[id], b = small.lessons[id];
+      if (!a) return false;
+      if (String(a.updatedAt || '') < String(b.updatedAt || '')) return false;
+      return (b.stepsDone || []).every(function (step) { return (a.stepsDone || []).indexOf(step) >= 0; });
+    });
+  }
+
   async function fingerprint(text) {
     var digest = await root.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
     return Array.from(new Uint8Array(digest), function (byte) { return byte.toString(16).padStart(2, '0'); }).join('');
@@ -241,9 +262,13 @@
   function paint(state) {
     uiState = state;
     var status = root.document.querySelector('[data-progress-status]');
-    if (status) ui.clear(status).appendChild(labels(messages[state][0], messages[state][1], 'span'));
-    var recovery = root.document.querySelector('[data-progress-recovery]');
-    if (recovery) recovery.hidden = state !== 'conflict';
+    if (status) {
+      ui.clear(status).appendChild(labels(messages[state][0], messages[state][1], 'span'));
+      status.classList.toggle('progress-warn', WARN.indexOf(state) >= 0);
+    }
+    root.document.querySelectorAll('[data-progress-recovery], [data-progress-keep]').forEach(function (button) {
+      button.hidden = state !== 'conflict';
+    });
   }
 
   function scheduleProgress(delay) {
@@ -283,6 +308,21 @@
         var dirty = stamp.hash ? stamp.hash !== hash : hasLearning(local);
         if (unchanged || (!remote.profile && !dirty)) {
           storage.setItem(base, JSON.stringify({ revision: remote.revision, hash: hash }));
+          paint('saved');
+          return;
+        }
+        var remoteData = remote.profile ? profileData(remote.profile) : null;
+        var keepLocal = options.keepLocal || (dirty && newer && remoteData && contains(local, remoteData));
+        if (keepLocal && remoteData) {
+          // This device already holds everything on the server (or the learner chose this copy): send it over the
+          // server copy instead of stopping at "conflict". The server copy stays downloadable on this device.
+          storage.setItem(base + '.server', JSON.stringify(remote));
+          paint('sync');
+          var kept = await request(settings.origin, path, settings.kidToken, JSON.stringify({
+            revision: remote.revision, profile: local,
+            summary: KL.gold.snapshot().profiles.find(function (item) { return item.id === profileId; })
+          }));
+          storage.setItem(base, JSON.stringify({ revision: kept.revision, hash: hash }));
           paint('saved');
           return;
         }
@@ -333,7 +373,8 @@
     return inProgress;
   }
 
-  function progressStatus() { return h('p.small', { role: 'status', 'data-progress-status': '1' },
+  var WARN = ['conflict', 'auth'];
+  function progressStatus() { return h('p.small' + (WARN.indexOf(uiState) >= 0 ? '.progress-warn' : ''), { role: 'status', 'data-progress-status': '1' },
     labels(messages[uiState][0], messages[uiState][1], 'span')); }
 
   function progressPanel(profile) {
@@ -344,6 +385,11 @@
         if (root.confirm(KL.i18n.plain({ vi: 'Nhận bản máy chủ và giữ bản hiện tại để tải lại?',
           en: 'Receive the server copy and keep the current copy for download?' }))) syncProgress({ force: true });
       } }, labels('Nhận bản máy chủ', 'Receive server copy', 'span'));
+    var keep = h('button.btn.btn-primary', { type: 'button', 'data-progress-keep': '1', hidden: uiState !== 'conflict',
+      onclick: function () {
+        if (root.confirm(KL.i18n.plain({ vi: 'Gửi bản trên máy này lên máy chủ? Bản cũ trên máy chủ vẫn được giữ lại trên máy này.',
+          en: 'Send this device’s copy to the server? The old server copy is kept on this device.' }))) syncProgress({ keepLocal: true });
+      } }, labels('Giữ bản máy này', 'Keep this device’s copy', 'span'));
     var backup = storage.getItem(base + '.backup');
     var download = backup ? h('button.btn', { type: 'button', onclick: function () {
       var url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }));
@@ -365,7 +411,7 @@
       ]),
       h('div.device-progress-actions', null, [
         last ? h('a.btn.btn-primary', { href: '#/lesson/' + last }, [ui.icon('play', 16), bi(KL.nodes[last].title, 'span')]) : null,
-        recovery, download
+        keep, recovery, download
       ])
     ]);
   }
@@ -373,6 +419,14 @@
   var showHome = KL.views.home;
   KL.views.home = function (main) {
     showHome(main);
+    if (KL.family && KL.family.unreachable) {
+      var top = main.querySelector('.home');
+      if (top) top.insertBefore(h('section.card.progress-warn-card', { 'data-view': 'family-unreachable', role: 'alert' }, [
+        labels('Chưa kết nối được máy chủ. Bài học lúc này chỉ lưu trên máy này, chưa gửi cho bố mẹ.',
+          'Cannot reach the server. Learning is only saved on this device for now.', 'p'),
+        h('button.btn.btn-primary', { type: 'button', onclick: function () { root.location.reload(); } }, labels('Thử kết nối lại', 'Try again', 'span'))
+      ]), top.firstChild);
+    }
     var active = KL.store.active(), settings = connected();
     if (!active || !settings || active.id !== settings.profile) return;
     var home = main.querySelector('.home');
