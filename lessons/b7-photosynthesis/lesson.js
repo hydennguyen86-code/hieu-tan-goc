@@ -318,7 +318,7 @@
 
   KL.registerLesson({
     id: 'b7-photosynthesis',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Cây xoài lớn thành cây to mà đất quanh gốc không vơi đi. Vậy chất làm nên cây từ đâu ra?',
       'A mango tree grows huge, yet the soil around it does not go down. So where does the stuff of a tree come from?'),
@@ -620,7 +620,38 @@
               { text: q('Đó thường là cây ưa bóng, cần ít ánh sáng', 'They are usually shade plants that need little light'), correct: true, feedback: q('Cây ưa bóng quang hợp được với ánh sáng yếu từ cửa sổ hay bóng đèn.', 'Shade plants can photosynthesise with the weak light from a window or a lamp.') },
               { text: q('Cây trong nhà không cần quang hợp nữa', 'Indoor plants no longer need to photosynthesise'), feedback: q('Cây xanh nào cũng phải quang hợp để tạo chất hữu cơ, kể cả cây trong nhà.', 'Every green plant must photosynthesise to make food, indoors too.') }
             ],
-            explain: q('Mỗi loài cây cần lượng ánh sáng khác nhau, cây ưa sáng cần nắng mạnh còn cây ưa bóng sống được nơi ít ánh sáng.', 'Each kind of plant needs a different amount of light: sun plants need strong sun, shade plants manage with little light.') }
+            explain: q('Mỗi loài cây cần lượng ánh sáng khác nhau, cây ưa sáng cần nắng mạnh còn cây ưa bóng sống được nơi ít ánh sáng.', 'Each kind of plant needs a different amount of light: sun plants need strong sun, shade plants manage with little light.') },
+          {
+            id: "a-own",
+            type: "open",
+            kind: "real-world",
+            prompt: {
+              vi: "Minh để chậu cây ưa sáng trong góc phòng tối suốt ba tuần, cây yếu dần. Con giải thích vì sao và Minh nên làm gì.",
+              en: "Minh kept a sun-loving potted plant in a dark corner for three weeks and it grew weak. Explain why and what Minh should do."
+            },
+            points: [
+              {
+                vi: "Cây cần ánh sáng để quang hợp",
+                en: "The plant needs light for photosynthesis"
+              },
+              {
+                vi: "Thiếu sáng, cây tạo ra ít chất hữu cơ (tinh bột) để nuôi cây",
+                en: "With little light it makes little organic matter (starch) to feed itself"
+              },
+              {
+                vi: "Đưa chậu ra chỗ có nhiều ánh sáng",
+                en: "Move the pot to a brighter place"
+              }
+            ],
+            model: {
+              vi: "Cây ưa sáng cần nhiều ánh sáng để quang hợp. Trong góc tối, lá nhận ít ánh sáng nên tạo ra ít chất hữu cơ để nuôi cây, cây yếu dần. Minh nên đưa chậu ra gần cửa sổ hoặc chỗ có nắng.",
+              en: "A sun-loving plant needs plenty of light for photosynthesis. In a dark corner the leaves get little light, so they make little organic matter to feed the plant and it grows weak. Minh should move the pot near a window or into the sun."
+            },
+            explain: {
+              vi: "Ánh sáng là nguồn năng lượng của quang hợp; thiếu sáng thì cây thiếu chất hữu cơ để sống và lớn.",
+              en: "Light is the energy source of photosynthesis; without enough light the plant lacks the organic matter it needs to live and grow."
+            }
+          }
         ],
         mission: q('Xin bố mẹ một cành rong ở bể cá (hoặc ở cửa hàng cá cảnh), thả vào cốc nước trong. Để cốc chỗ có nắng khoảng 30 phút, nhìn kĩ mặt lá rong xem có bọt khí nhỏ không. Rồi đem cốc vào góc tối và so sánh số bọt. Không cần đun hay dùng hoá chất gì.',
           'Ask a parent for a sprig of pondweed from a fish tank (or a fish shop) and put it in a glass of clear water. Leave it in the sun for about 30 minutes and look closely for tiny bubbles on the leaves. Then move it to a dark corner and compare the bubbles. No heating or chemicals needed.')

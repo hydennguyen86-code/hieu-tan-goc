@@ -69,7 +69,7 @@ const kp = steps.summary.keyPoints.map(svgOf);
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b7-photosynthesis');
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'callout:myth', 'chain', 'callout:warning', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
@@ -535,7 +535,7 @@ test('question kinds are valid and spread', () => {
   const kinds = new Set(['explain', 'what-if', 'find-error', 'compute', 'real-world', 'predict', 'connect']);
   practice.concat(apply).forEach((q) => assert.ok(kinds.has(q.kind), q.id + ' kind ' + q.kind));
   same(practice.map((q) => q.id), ['p-sort', 'p-soil-error', 'p-lamp', 'p-saturate', 'p-water-path', 'p-cactus', 'p-stomata-count']);
-  same(apply.map((q) => q.id), ['a-fishtank', 'a-shade', 'a-density', 'a-indoor']);
+  same(apply.map((q) => q.id), ['a-fishtank', 'a-shade', 'a-density', 'a-indoor', 'a-own']);
   assert.ok(apply.every((q) => q.kind === (q.id === 'a-fishtank' ? 'connect' : 'real-world')));
   assert.equal(new Set(practice.concat(apply).map((q) => q.kind)).size >= 5, true);
 });
