@@ -206,7 +206,7 @@
     ],
 
     videos: [
-      { kind: 'video', lang: 'vi', source: 'Cô Giáo Nữ', verified: '2026-11-30',
+      { kind: 'video', lang: 'vi', source: 'Cô Giáo Nữ', verified: '2026-11-30',
         title: { vi: 'Ngày và đêm trên Trái Đất', en: 'Day and night on Earth' },
         url: 'https://www.youtube.com/watch?v=21T5nypStJ4' },
       { kind: 'video', lang: 'en', source: 'Next Generation Science', verified: '2026-11-30',
