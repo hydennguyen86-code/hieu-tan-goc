@@ -63,3 +63,36 @@ test('changes are clamped to the workshop range', () => {
   assert.equal(m.change({ p: 20, n: 0, e: 0 }, 'p', +1).p, 20);
   assert.equal(m.change({ p: 0, n: 24, e: 0 }, 'n', +1).n, 24);
 });
+
+/* Ideas added 08/12/2026 (PhET Build an Atom, OpenSciEd 7.1, idea only; see docs/spec-lop7/c7-atom.md). */
+const lesson = KL.lessons['c7-atom'];
+const S = lesson.steps;
+const VI_MARKS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+
+test('open-source ideas (08/12/2026): placed right, counts within limits, old ids kept', () => {
+  assert.equal(lesson.version, 4);
+  assert.ok(S.why.blocks.length <= 14);
+  const bi = S.why.blocks.findIndex((b) => b.type === 'figure' && /Nặng thêm/.test(b.svg));
+  assert.ok(bi > 0 && S.why.blocks[bi - 1].type === 'chain');
+  assert.equal(S.why.blocks[bi + 1].question.id, 'c-count');
+  const p = S.practice.questions.map((q) => q.id);
+  assert.deepEqual(Array.from(p), ['p-neutral', 'p-error', 'c7-at-err-neutron-element', 'p-neutron', 'c7-at-whatif-add-proton', 'p-aluminium', 'p-mass', 'p-sort']);
+  assert.deepEqual(Array.from(S.apply.questions.map((q) => q.id)), ['a-balloon', 'a-microscope', 'a-carbon']);
+});
+
+test('new questions: one right answer, bilingual, pictures marked and counted, no out-of-grade words', () => {
+  ['c7-at-err-neutron-element', 'c7-at-whatif-add-proton'].forEach((id) => {
+    const q = S.practice.questions.find((x) => x.id === id);
+    assert.equal(q.options.filter((o) => o.correct).length, 1, id);
+    const txt = JSON.stringify(q);
+    assert.ok(!/\bion\b|đồng vị|isotope/i.test(txt.replace(q.figure.svg, '')), id);
+    assert.match(q.figure.svg, /Minh hoạ/);
+    assert.ok([...q.figure.svg.matchAll(/<text class="vi"[^>]*font-size="(\d+)"/g)].every((m) => +m[1] >= 18));
+    q.options.forEach((o) => { assert.ok(!VI_MARKS.test(o.text.en) && !VI_MARKS.test(o.feedback.en)); });
+  });
+  const err = S.practice.questions.find((x) => x.id === 'c7-at-err-neutron-element').figure.svg;
+  assert.equal((err.match(/fill="#dc2626" stroke="#fff"/g) || []).length, 12, '6 + 6 protons drawn');
+  assert.equal((err.match(/fill="#94a3b8" stroke="#fff"/g) || []).length, 13, '6 + 7 neutrons drawn');
+  const add = S.practice.questions.find((x) => x.id === 'c7-at-whatif-add-proton').figure.svg;
+  assert.match(add, />6\+</); assert.match(add, />7\+</);
+});
