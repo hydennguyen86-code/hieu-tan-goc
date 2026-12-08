@@ -34,6 +34,21 @@
     T(200, 376, 'mà diện tích khác nhau', 'but their areas differ', { size: 22, weight: 700, fill: INK }) +
     '</svg>';
 
+  /* Open-source ideas, batch 2 (IM K-5 grade 3, idea only): same area, different perimeter */
+  function tiles(x, y, cell, w, h, fill, line) {
+    var s = '', r, c;
+    for (r = 0; r < h; r++) for (c = 0; c < w; c++) s += '<rect x="' + (x + c * cell) + '" y="' + (y + r * cell) + '" width="' + cell + '" height="' + cell + '" fill="' + fill + '" stroke="' + line + '" stroke-width="1.5"/>';
+    return s + '<rect x="' + x + '" y="' + y + '" width="' + (w * cell) + '" height="' + (h * cell) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-linejoin="round"/>';
+  }
+  var picSameArea = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' +
+    tiles(36, 30, 22, 6, 2, '#fef3c7', '#d97706') + T(290, 54, '12 ô · CV 16', '12 sq · P 16', { size: 22, weight: 800, fill: DORANGE }) +
+    tiles(58, 124, 22, 4, 3, '#fef3c7', '#d97706') + T(290, 154, '12 ô · CV 14', '12 sq · P 14', { size: 22, weight: 800, fill: DORANGE }) +
+    '</svg>';
+  var picCardboard = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' +
+    tiles(24, 56, 26, 6, 2, '#fef3c7', '#d97706') + T(102, 160, 'Tấm A (2×6 cm)', 'Sheet A (2×6 cm)', { size: 22, weight: 800, fill: INK }) +
+    tiles(256, 30, 26, 4, 3, '#fef3c7', '#d97706') + T(308, 160, 'Tấm B (3×4 cm)', 'Sheet B (3×4 cm)', { size: 22, weight: 800, fill: INK }) +
+    '</svg>';
+
   /* Figure 5: garden fence */
   var figGarden = '<svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="380" rx="16" fill="#f8fafc"/>' +
     T(200, 32, '12 m hàng rào mỗi vườn', '12 m of fence each', { size: 22, weight: 700, fill: DORANGE }) +
@@ -179,7 +194,7 @@
 
   KL.registerLesson({
     id: 'm3-perimeter-area',
-    version: 7,
+    version: 8,
     minutes: 20,
     summary: q('Hai mảnh vườn cùng dùng 12 m hàng rào, mảnh nào trồng được nhiều rau hơn? Chu vi và diện tích khác nhau thế nào?', 'Two gardens use 12 m of fence each. Which grows more veggies? How do perimeter and area differ?'),
 
@@ -284,6 +299,9 @@
             { svg: picAll, alt: q('Bốn hình cùng chu vi 12 cm: 5 × 1 được 5 ô, 4 × 2 được 8, 3 × 3 được 9, 2 × 4 được 8.', 'Four shapes with a 12 cm border: 5 × 1 holds 5, 4 × 2 holds 8, 3 × 3 holds 9, 2 × 4 holds 8.'),
               text: q('2 × 4: lại 8. Dài, rộng càng gần nhau, diện tích càng lớn.', '2 × 4 drops back to 8. The closer length and width are, the bigger the area.') }
           ] },
+          { type: 'figure', id: 'm3-pa-same-area-diff-peri', svg: picSameArea,
+            alt: q('Hai hình đều gồm đúng 12 ô vuông: hình 2 hàng 6 cột có chu vi 16 đoạn, hình 3 hàng 4 cột có chu vi 14 đoạn.', 'Two shapes of 12 squares each: the 2 by 6 shape has perimeter 16, and the 3 by 4 shape has perimeter 14.'),
+            caption: q('Cùng 12 ô vuông, nhưng hình dẹt dài có chu vi lớn hơn hẳn.', 'All use 12 squares, yet the long thin shape has a much bigger perimeter.') },
           { type: 'callout', kind: 'myth', text: q('**“Diện tích 12 cm² cũng là 12 cm.”** Sai! cm đo độ dài, như sợi dây. cm² đếm ô vuông phủ kín hình.', '**“An area of 12 cm² is also 12 cm.”** Not true! cm measures a length, like a string. cm² counts the squares that cover a shape.') },
           { type: 'figure', svg: picUnits,
             alt: q('Bên trái: đoạn thẳng 1 cm là độ dài. Bên phải: ô vuông 1 cm². Hai thứ khác nhau.', 'Left: a 1 cm line is a length. Right: a 1 cm² square. They are different.'),
@@ -406,6 +424,16 @@
               { text: q('Bằng nhau, vì cùng 12 m hàng rào', 'Equal, because both use 12 m of fence'), feedback: q('Chu vi bằng nhau chưa chắc diện tích bằng nhau. Con xem lại ba hình cùng chu vi 12 cm.', 'Equal perimeters do not mean equal areas. Look again at the three shapes with a 12 cm perimeter.') }
             ],
             explain: q('Cùng chu vi, hình gần vuông có diện tích lớn hơn.', 'With the same perimeter, a shape closer to a square has more area.') },
+
+          { id: 'm3-pa-apply-cardboard', type: 'mcq', kind: 'real-world',
+            prompt: q('Hai tấm bìa 12 cm²: A (2×6 cm), B (3×4 cm). Tấm nào cần ít băng dính viền mép hơn?', 'Two 12 cm² cardboard sheets: A (2×6 cm) and B (3×4 cm). Which needs less tape around the edge?'),
+            figure: { svg: picCardboard, alt: q('Hai tấm bìa đều gồm 12 ô vuông 1 cm²: tấm A kích thước 2×6 cm dài hơn, tấm B kích thước 3×4 cm gọn hơn.', 'Two cardboard sheets of 12 cm² each: Sheet A is 2×6 cm and longer; Sheet B is 3×4 cm and more compact.') },
+            options: [
+              { text: q('Tấm B, vì chu vi 14 cm nhỏ hơn', 'Sheet B, since its 14 cm border is shorter'), correct: true, feedback: q('Băng dính viền mép tính theo chu vi. Tấm B cần 14 cm, ít hơn tấm A cần 16 cm.', 'Edge tape follows perimeter. Sheet B needs (3 + 4) × 2 = 14 cm, less than Sheet A\'s (2 + 6) × 2 = 16 cm.') },
+              { text: q('Tấm A, vì cạnh rộng 2 cm ngắn hơn', 'Sheet A, since its 2 cm width is shorter'), feedback: q('Tấm A hẹp hơn nhưng cạnh dài tới 6 cm nên cả vòng là 16 cm, tốn băng dính hơn tấm B.', 'Sheet A is narrower, yet its 6 cm length makes the full border 16 cm, needing more tape than Sheet B.') },
+              { text: q('Như nhau, vì cả hai tấm đều 12 cm²', 'The same, since both sheets are 12 cm²'), feedback: q('Cùng diện tích 12 cm² nhưng hình dạng khác nhau nên chu vi khác nhau: 16 cm và 14 cm.', 'Same 12 cm² area does not mean same perimeter; their borders are 16 cm and 14 cm.') }
+            ],
+            explain: q('Cùng diện tích 12 cm², tấm B (3 cm × 4 cm) gọn hơn nên chu vi chỉ 14 cm, tốn ít băng dính hơn tấm A (16 cm).', 'For the same 12 cm² area, Sheet B (3 cm × 4 cm) is more compact, needing only 14 cm of tape instead of 16 cm.') },
 
           { id: 'a-fence', type: 'numeric', kind: 'real-world',
             prompt: q('Sân trường hình chữ nhật dài 20 m, rộng 10 m. Chạy một vòng quanh sân được bao nhiêu mét?', 'A school field is a rectangle 20 m long and 10 m wide. How many metres is one run round it?'),

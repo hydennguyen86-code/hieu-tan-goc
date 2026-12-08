@@ -53,3 +53,39 @@ test('lesson worked numbers', () => {
   assert.equal(m.perimeter(5, 2), 14); assert.equal(m.perimeter(7, 3), 20); assert.equal(m.perimeter(20, 10), 60);
   assert.equal(m.area(6, 2), 12); assert.equal(m.area(3, 2) * 2, m.area(6, 2));
 });
+
+/* Ideas added 08/12/2026 (IM K-5 grade 3, idea only; see docs/spec-lop3/m3-perimeter-area.md). */
+const lesson = KL.lessons['m3-perimeter-area'];
+const S = lesson.steps;
+const VI_MARKS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+
+test('open-source batch 2: version, places, caps', () => {
+  assert.equal(lesson.version, 8);
+  const b = S.why.blocks;
+  assert.ok(b.length <= 14);
+  const i = b.findIndex((x) => x.id === 'm3-pa-same-area-diff-peri');
+  assert.ok(i > 0 && b[i].type === 'figure');
+  assert.equal(b[i - 1].type, 'chain');
+  assert.match(b[i + 1].text.vi, /12 cm²/);
+  assert.equal(S.practice.questions.length, 8);
+  const a = S.apply.questions.map((q) => q.id);
+  assert.equal(a.length, 5);
+  assert.equal(a[a.indexOf('m3-pa-apply-cardboard') - 1], 'a-garden');
+  ['a-garden', 'a-fence', 'a-tiles', 'a-units'].forEach((id) => assert.ok(a.includes(id), id));
+});
+
+test('open-source batch 2: numbers match, one right answer, labels big', () => {
+  assert.equal(m.area(2, 6), 12); assert.equal(m.area(3, 4), 12);
+  assert.equal(m.perimeter(2, 6), 16); assert.equal(m.perimeter(3, 4), 14);
+  const q = S.apply.questions.find((x) => x.id === 'm3-pa-apply-cardboard');
+  assert.equal(q.options.filter((o) => o.correct).length, 1);
+  assert.match(q.options.find((o) => o.correct).text.vi, /Tấm B/);
+  assert.ok(!/m²/.test(q.prompt.vi.replace(/cm²/g, '')), 'grade 3: cm² only');
+  const fig = S.why.blocks.find((x) => x.id === 'm3-pa-same-area-diff-peri');
+  [fig.svg, q.figure.svg].forEach((svg) => {
+    const sizes = [...svg.matchAll(/<text class="vi"[^>]*font-size="(\d+)"/g)].map((x) => +x[1]);
+    assert.ok(sizes.length >= 2 && sizes.every((s) => s >= 22), 'sizes ' + sizes);
+    assert.equal((svg.match(/width="22" height="22"|width="26" height="26"/g) || []).length, 24, '12 + 12 squares');
+  });
+  [fig.alt.en, fig.caption.en, q.prompt.en, q.figure.alt.en].concat(q.options.map((o) => o.feedback.en)).forEach((e) => assert.ok(!VI_MARKS.test(e), e));
+});
