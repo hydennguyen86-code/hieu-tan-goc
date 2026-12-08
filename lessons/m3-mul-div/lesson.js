@@ -124,7 +124,7 @@
 
   KL.registerLesson({
     id: 'm3-mul-div',
-    version: 6,
+    version: 7,
     minutes: 18,
     summary: q('Vì sao 13 bạn đi xe 4 chỗ lại cần 4 xe chứ không phải 3? Cùng tìm hiểu nhân, chia và số dư.', 'Why do 13 children in 4-seat cars need 4 cars, not 3? Let\'s explore multiplying, dividing and remainders.'),
 
@@ -371,7 +371,38 @@
               { text: q('Mỗi bạn 4 viên, dư 2', '4 each, 2 left'), feedback: q('4 × 6 = 24, hơn 20. Không đủ bi để mỗi bạn được 4.', '4 × 6 = 24 is more than 20. There are not enough marbles for 4 each.') },
               { text: q('Mỗi bạn 3 viên, dư 8', '3 each, 8 left'), feedback: q('Dư 8 thì còn chia thêm một vòng nữa được, vì 8 lớn hơn 6.', 'With 8 left we could share another round, because 8 is bigger than 6.') }
             ],
-            explain: q('Số dư luôn bé hơn số chia.', 'The remainder is always less than the divisor.') }
+            explain: q('Số dư luôn bé hơn số chia.', 'The remainder is always less than the divisor.') },
+          {
+            id: "a-own",
+            type: "open",
+            kind: "explain",
+            prompt: {
+              vi: "22 cái bánh xếp vào hộp, mỗi hộp 4 cái. Được mấy hộp đầy? Vì sao lần này không thêm 1 hộp như bài đi xe?",
+              en: "22 cakes go into boxes of 4. How many full boxes? Why do we not add one more box, like in the car question?"
+            },
+            points: [
+              {
+                vi: "22 : 4 = 5 dư 2",
+                en: "22 ÷ 4 = 5 remainder 2"
+              },
+              {
+                vi: "Được 5 hộp đầy",
+                en: "We get 5 full boxes"
+              },
+              {
+                vi: "2 cái bánh còn lại không đủ một hộp đầy",
+                en: "The 2 cakes left are not enough for a full box"
+              }
+            ],
+            model: {
+              vi: "22 : 4 = 5 dư 2. Được 5 hộp đầy. 2 cái bánh còn lại không đủ một hộp đầy, nên không tính thêm hộp. Đi xe thì khác: bạn nào cũng cần chỗ ngồi, nên phải thêm xe.",
+              en: "22 ÷ 4 = 5 remainder 2. We get 5 full boxes. The 2 cakes left do not fill a box, so we do not count another one. Cars are different: every child needs a seat, so we add a car."
+            },
+            explain: {
+              vi: "Đọc kĩ câu hỏi: cần đủ chỗ cho tất cả thì thêm 1; hỏi được mấy phần đầy thì bỏ số dư.",
+              en: "Read the question: if everyone needs a place, add 1; if it asks for full groups, drop the remainder."
+            }
+          }
         ],
         mission: q('Con lấy 13 hạt đậu (hoặc cúc áo) rồi chia vào 4 cái chén. Mỗi chén có mấy hạt? Còn dư mấy hạt? Rồi thử lại với 17 hạt và 5 chén.', 'Take 13 beans (or buttons). Share them into 4 cups. How many in each cup? How many are left? Try again with 17 beans and 5 cups.')
       },
