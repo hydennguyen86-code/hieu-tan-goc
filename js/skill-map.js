@@ -26,7 +26,7 @@
     S('p7-noise', 'p7-sound-reflection', 'chọn cách giảm tiếng ồn', 'choosing ways to reduce noise', 'c-noise p-close p-surface p-sort a-karaoke a-classroom a-cafe'),
     S('p7-light-beam', 'p7-light-shadow', 'nhận biết nguồn sáng và đường truyền ánh sáng', 'recognising light sources and light paths', 'p-beam p-energy p-sort a-street a-photo a-solar'),
     S('p7-shadow', 'p7-light-shadow', 'giải thích vùng tối và bóng', 'explaining shadows', 'c-source c-band p-point p-screen p-dark p-band p-height a-eclipse a-noon'),
-    S('p7-reflect-law', 'p7-reflection', 'dùng định luật phản xạ ánh sáng', 'using the law of reflection', 'c-angle p-eye-arrow p-surface p-turn p-straight p-diffuse-law a-wet-road'),
+    S('p7-reflect-law', 'p7-reflection', 'dùng định luật phản xạ ánh sáng', 'using the law of reflection', 'c-angle p-eye-arrow p-surface p-turn p-straight p-diffuse-law a-wet-road p7-ref-apply-corner-mirror'),
     S('p7-mirror', 'p7-reflection', 'xác định ảnh qua gương phẳng', 'locating images in a plane mirror', 'c-screen p-mirror-point p-image-facts p-step a-full a-ambulance'),
     S('p7-magnet-poles', 'p7-magnet', 'cực và vật liệu bị nam châm hút', 'magnetic poles and materials', 'c-gap p-two-s p-two-arrows p-break p-materials a-fridge a-order a-safe'),
     S('p7-magnet-field', 'p7-magnet', 'đọc từ trường và dùng la bàn', 'interpreting magnetic fields and compasses', 'c-earth p-distance p-compass-end p-move p-lines a-hike a-earth'),
