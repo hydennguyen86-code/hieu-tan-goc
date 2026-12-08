@@ -271,7 +271,7 @@
     S('b8-mv-lever', 'b8-movement', 'cơ chế co cơ kiểu đòn bẩy và nối với Vật lí 8', 'lever-like muscle action and Physics 8 link', 'b8-mv-c2 b8-mv-p4 b8-mv-p5 b8-mv-a2'),
     S('b8-mv-health', 'b8-movement', 'phòng cong vẹo cột sống, loãng xương và sơ cứu gãy xương', 'preventing scoliosis, osteoporosis and fracture first aid', 'b8-mv-p6 b8-mv-a1 b8-mv-a3 b8-mv-a4'),
     S('b8-dg-organs', 'b8-digestion', 'cấu tạo ống tiêu hoá và các tuyến tiêu hoá', 'digestive tract and glands', 'c-liver p-route p-sort p-count p-stomach-error'),
-    S('b8-dg-process', 'b8-digestion', 'tiêu hoá cơ học, hoá học và hấp thụ ở ruột non', 'mechanical, chemical digestion and absorption', 'c-oil p-bile p-chem-where a-chew a-reaction a-to-circulation'),
+    S('b8-dg-process', 'b8-digestion', 'tiêu hoá cơ học, hoá học và hấp thụ ở ruột non', 'mechanical, chemical digestion and absorption', 'c-revise-starch c-oil p-bile p-smooth p-chem-where a-chew a-reaction a-to-circulation'),
     S('b8-dg-nutrition', 'b8-digestion', 'bữa ăn cân đối và vệ sinh an toàn thực phẩm', 'balanced diet and food safety', 'c-tray p-fibre a-minh a-boil'),
     S('b8-cr-blood', 'b8-circulation', 'thành phần máu và chức năng tế bào máu', 'blood components and blood cell jobs', 'c-clot p-cell-jobs a-pus a-heart-habits'),
     S('b8-cr-vessels', 'b8-circulation', 'cấu tạo tim, van tim và ba loại mạch máu', 'heart structure, valves and blood vessels', 'c-pa p-artery-error p-leaky-valve p-thick-wall a-artery-wall'),
