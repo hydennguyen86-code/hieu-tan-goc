@@ -1,4 +1,4 @@
-/* Skill drill sets (drills/toan7-skills.js, drills/sinhhoc7-skills.js, drills/toan-ky-nang-them.js) shown through the existing review page (js/semester-review.js).
+/* Skill drill sets (drills/toan7-skills.js, drills/sinhhoc7-skills.js, drills/toan-ky-nang-them.js, drills/toan7-on-tap.js) shown through the existing review page (js/semester-review.js).
  * Each set becomes one KL.semesterExams entry: id 'luyen-<set id>', its grade, one part per level
  * (Nhận biết / Vận dụng / Tìm lỗi). Every question keeps `review` (the lesson to look back at), which the review
  * page turns into a "Xem lại bài" link after grading. The subject page lists the sets of a course (KL.drillSets[course]).
@@ -39,4 +39,5 @@
   if (KL.sinhhoc7Drills) register('sinhhoc7', KL.sinhhoc7Drills);
   if (KL.toan3SkillDrills) register('toan3', KL.toan3SkillDrills);
   if (KL.toan7SkillDrills) register('toan7', KL.toan7SkillDrills);
+  if (KL.toan7ReviewDrills) register('toan7', KL.toan7ReviewDrills);
 })(typeof window === 'undefined' ? globalThis : window);

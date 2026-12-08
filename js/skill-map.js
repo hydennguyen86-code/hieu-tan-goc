@@ -3,7 +3,7 @@
  *     (The Toán 7 skills live in js/today.js, SKILLS; both tables use the same shape and the same ids everywhere.)
  *   KL.skillMap.tags: questions outside the lessons that test one of those skills:
  *     'exam:<mock exam id>' -> { <question key>: <skill id> }   (exams/*.js, own questions; borrowed ones keep their lesson's skill)
- *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js)
+ *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js, drills/toan7-on-tap.js)
  *   A question that is not tagged stays untagged on purpose: its topic has no lesson yet (see docs/LO-TRINH-TOAN.md, "Vùng thiếu").
  *   KL.skillMap.clusters: the groups "Con đang ở đâu?" (js/today-path.js) asks about first, per course.
  * tests/skill-map.test.js checks every id here against the real lessons, exams and drill sets.
@@ -140,7 +140,14 @@
     'luyen-them-toan3': T({ 'fr-of': 'fr-of-g1 fr-of-g2 fr-of-g3 fr-of-g4', 'ck-cal': 'ck-cal-g1 ck-cal-g2 ck-cal-g3 ck-cal-g4', 'm5-story': 'm5-story-g1 m5-story-g2 m5-story-g3 m5-story-g4', 'pa-which': 'pa-which-g1 pa-which-g2 pa-which-g3 pa-which-g4' }),
     'luyen-them-so-dai-so': T({ 'pow-rules': 'pow-rules-g1 pow-rules-g2 pow-rules-g3 pow-rules-g4', 'pow-value': 'pow-value-g1 pow-value-g2 pow-value-g3 pow-value-g4', 'real-line': 'real-line-g1 real-line-g2 real-line-g3 real-line-g4', 'poly-root': 'poly-root-g1 poly-root-g2 poly-root-g3 poly-root-g4', 'pop-check': 'pop-check-g1 pop-check-g2 pop-check-g3 pop-check-g4', 'data-line': 'data-line-g1 data-line-g2 data-line-g3 data-line-g4' }),
     'luyen-them-goc-tam-giac': T({ 'ang-proof': 'ang-proof-g1 ang-proof-g2 ang-proof-g3 ang-proof-g4', 'ang-bisect': 'ang-bisect-g1 ang-bisect-g2 ang-bisect-g3 ang-bisect-g4', 'tm-bisector': 'tm-bisector-g1 tm-bisector-g2 tm-bisector-g3 tm-bisector-g4', 'alt-circum': 'alt-circum-g1 alt-circum-g2 alt-circum-g3 alt-circum-g4' }),
-    'luyen-them-hinh-khoi': T({ 'box-cube': 'box-cube-g1 box-cube-g2 box-cube-g3 box-cube-g4', 'prism-faces': 'prism-faces-g1 prism-faces-g2 prism-faces-g3 prism-faces-g4', 'prism-volume': 'prism-volume-g1 prism-volume-g2 prism-volume-g3 prism-volume-g4' })
+    'luyen-them-hinh-khoi': T({ 'box-cube': 'box-cube-g1 box-cube-g2 box-cube-g3 box-cube-g4', 'prism-faces': 'prism-faces-g1 prism-faces-g2 prism-faces-g3 prism-faces-g4', 'prism-volume': 'prism-volume-g1 prism-volume-g2 prism-volume-g3 prism-volume-g4' }),
+    /* Ôn tập kỹ năng Toán 7 (drills/toan7-on-tap.js, nguồn cau-de-toan7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
+    'luyen-on-so-huu-ti': T({ 'r-sign': 'r-sign-de1 r-sign-de2', 'r-frac': 'r-frac-de1 r-frac-de2', 'r-order': 'r-order-de1 r-order-de2', 'pow-sign': 'pow-sign-de1 pow-sign-de2', 'pow-rules': 'pow-rules-de1 pow-rules-de2', 'pow-value': 'pow-value-de1 pow-value-de2', 'ot-order': 'ot-order-de1 ot-order-de2', 'ot-move': 'ot-move-de1 ot-move-de2' }),
+    'luyen-on-so-thuc': T({ 'real-sqrt': 'real-sqrt-de1 real-sqrt-de2', 'real-sets': 'real-sets-de1 real-sets-de2', 'real-line': 'real-line-de1 real-line-de2', 'real-round': 'real-round-de1 real-round-de2' }),
+    'luyen-on-goc-song-song': T({ 'ang-pair': 'ang-pair-de1 ang-pair-de2', 'ang-proof': 'ang-proof-de1 ang-proof-de2', 'ang-bisect': 'ang-bisect-de1 ang-bisect-de2', 'par-pairs': 'par-pairs-de1 par-pairs-de2', 'par-test': 'par-test-de1 par-test-de2' }),
+    'luyen-on-tam-giac': T({ 'cong-sum': 'cong-sum-de1 cong-sum-de2', 'cong-case': 'cong-case-de1 cong-case-de2', 'rt-case': 'rt-case-de1 rt-case-de2', 'rt-angle': 'rt-angle-de1 rt-angle-de2', 'iso-angle': 'iso-angle-de1 iso-angle-de2', 'iso-axis': 'iso-axis-de1 iso-axis-de2' }),
+    'luyen-on-du-lieu': T({ 'data-kind': 'data-kind-de1 data-kind-de2', 'data-pie': 'data-pie-de1 data-pie-de2', 'data-line': 'data-line-de1 data-line-de2' }),
+    'luyen-on-hoc-ky-2': T({ 'pop-check': 'pop-check-de1 pop-check-de2', 'tm-tell': 'tm-tell-de1 tm-tell-de2', 'alt-foot': 'alt-foot-de1 alt-foot-de2' })
   };
 
   /* "Con đang ở đâu?": per course, the clusters asked first (in this order), each with the skills it checks. A cluster is used only if

@@ -9,7 +9,7 @@ const { load, ROOT, pathScripts } = require('./helpers');
 
 function setup() {
   const env = load({ lessons: true, exams: true, now: '2027-01-10T09:00:00' });
-  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'js/drills.js', ...pathScripts()].forEach(env.run);
+  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'drills/toan7-on-tap.js', 'js/drills.js', ...pathScripts()].forEach(env.run);
   return env;
 }
 
