@@ -138,7 +138,7 @@ class LearningHandler(gold.GoldHandler):
             self.respond(403, {"error": "Origin refused"})
             return True
         if path == "/api/family" and self.command == "GET":
-            self.respond(200, {"learners": fam.learners(), "ai": fam.ai_ready()})
+            self.respond(200, {"learners": fam.learners(), "ai": fam.ai_ready(), "aiLocal": fam.local_model is not None})
             return True
         if path == "/api/login" and self.command == "POST":
             body = self.json_body(1024)
@@ -213,22 +213,28 @@ class LearningHandler(gold.GoldHandler):
                     or type(body.get("max_tokens")) is not int or not 1 <= body["max_tokens"] <= 1000):
                 self.respond(400, {"error": "Invalid body"})
                 return True
-            status, payload = fam.ai_call(body["system"], body["user"], body["max_tokens"])
+            engine = body.get("engine", "auto")
+            if engine not in family.AI_ENGINES:
+                self.respond(400, {"error": "Invalid body"})
+                return True
+            status, payload = fam.ai_call(body["system"], body["user"], body["max_tokens"], engine=engine)
             self.respond(status, payload)
             return True
         if path == "/api/analysis" and self.command == "POST":
             if who != family.PARENT:
                 self.respond(401, {"error": "Unauthorized"})
                 return True
+            local = parse_qs(urlsplit(self.path).query).get("provider") == ["ollama"] and fam.local_model is not None
             key = family.read_key(fam.key_file)
-            if not key:
+            if not key and not local:
                 self.respond(503, {"error": "Provider not configured"})
                 return True
             if not self.server.analysis_lock.acquire(blocking=False):
                 self.respond(429, {"error": "Analysis already running"})
                 return True
             try:
-                report = local_analysis.analyze(fam.summaries(), DEFAULT_CLAUDE_MODEL, "claude", key)
+                report = (local_analysis.analyze(fam.summaries(), fam.local_model) if local
+                          else local_analysis.analyze(fam.summaries(), DEFAULT_CLAUDE_MODEL, "claude", key))
             except ValueError as error:
                 self.respond(409 if str(error) == "empty" else 503, {"error": "Analysis unavailable"})
             except (OSError, RuntimeError, KeyError, TypeError, IndexError):
@@ -462,6 +468,8 @@ def create_server(port=8875, *, root=APP_ROOT, origin=None, gold_config=DEFAULT_
     server.providers = providers or {}
     server.analysis_lock = threading.Lock()
     server.family = family.Family(**family_files) if family_files else None
+    if server.family:
+        server.family.local_model = model   # --model: the same local Ollama model answers the in-app AI (/api/ai)
     if server.family and not origin:
         raise ValueError("Family mode needs --public-origin")
     return server
