@@ -361,14 +361,14 @@
         o("Bình nói đúng vì thêm proton sẽ thêm điện dương", "Binh is right; adding a proton adds positive charge", "Sự tạo ion chỉ liên quan đến electron lớp ngoài cùng; số proton trong hạt nhân luôn không đổi.", "Ion formation involves only outer electrons; the proton count never changes.")], // lỗi: tưởng phản ứng hoá học làm đổi hạt nhân
       "Khi tạo ion Na⁺, hạt nhân giữ nguyên 11 proton, nguyên tử Na nhường đi 1 electron lớp ngoài cùng.",
       "To form Na⁺, sodium keeps 11 protons and loses 1 outer-shell electron."),
-    q("c7-bond-share-de1", "explain", "c7-bond-share", "c7-bonds", "Nhìn mô hình phân tử khí methane (CH₄). Trong một phân tử CH₄ có bao nhiêu cặp electron dùng chung?", "Look at the methane (CH₄) molecule model. How many shared electron pairs are in one CH₄ molecule?",
+    q("c7-bond-share-de1", "explain", "c7-bond-share", "c7-bonds", "Carbon có 4 electron lớp ngoài, mỗi hydrogen có 1. Trong một phân tử methane (CH₄) có bao nhiêu cặp electron dùng chung?", "Carbon has 4 outer electrons and each hydrogen has 1. How many shared electron pairs are in one methane (CH₄) molecule?",
       [
         o("1 cặp electron dùng chung", "1 shared electron pair", "Mỗi nguyên tử H góp chung 1 cặp với C; có 4 nguyên tử H nên tổng cộng có 4 cặp electron dùng chung.", "Each of the 4 H atoms shares 1 pair with C, making 4 shared pairs in total."), // lỗi: chỉ đếm ở một nguyên tử H
         o("4 cặp electron dùng chung", "4 shared electron pairs", "Nguyên tử C có 4 electron lớp ngoài, góp chung với 4 nguyên tử H tạo 4 cặp electron dùng chung (đủ 8e lớp ngoài).", "Carbon shares its 4 outer electrons with 4 H atoms, forming 4 shared pairs (8 outer electrons).", true),
         o("8 cặp electron dùng chung", "8 shared electron pairs", "Có 8 electron tham gia dùng chung, tức là 8 : 2 = 4 cặp electron dùng chung.", "There are 8 shared electrons, which equals 8 ÷ 2 = 4 shared pairs."), // lỗi: nhầm số electron (8e) với số cặp
         o("2 cặp electron dùng chung", "2 shared electron pairs", "H₂O mới có 2 cặp electron dùng chung; CH₄ có 4 nguyên tử H liên kết với C nên có 4 cặp.", "H₂O has 2 shared pairs, whereas CH₄ has 4 H atoms bonded to C, giving 4 pairs.")], // lỗi: nhầm với phân tử H₂O
       "Trong phân tử CH₄, nguyên tử C góp chung với mỗi nguyên tử H một cặp electron, tổng là 4 cặp.",
-      "In CH₄, carbon shares 1 electron pair with each of the 4 H atoms, totaling 4 pairs.", FIG["c7-bond-share-de1"]),
+      "In CH₄, carbon shares 1 electron pair with each of the 4 H atoms, totaling 4 pairs."),
     q("c7-bond-share-de2", "find-error", "c7-bond-share", "c7-bonds", "Nhìn mô hình phân tử O₂: mỗi nguyên tử O có 6 electron lớp ngoài. Mai nói hai nguyên tử O chỉ góp chung 1 cặp electron. Mai sai ở đâu?", "Look at the oxygen (O₂) model: each O atom has 6 outer electrons. Mai says they only share 1 electron pair. What is wrong?",
       [
         o("Hai nguyên tử O tạo liên kết ion", "Two O atoms form an ionic bond", "Hai nguyên tử O giống hệt nhau đều là phi kim nên không cho – nhận mà dùng chung electron.", "Two identical nonmetal O atoms share electrons rather than transferring them."), // lỗi: nhầm liên kết giữa hai phi kim giống nhau

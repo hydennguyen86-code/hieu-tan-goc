@@ -691,7 +691,7 @@
       "∠DFE = 55°, so exterior ∠DFK = 180° − 55° = 125° (= 40° + 85°).", FIG["cong-sum-de2"]),
     q("cong-case-de1", "find-error", "cong-case", "m7-congruent-triangles", "Cho ΔABC và ΔMNP có AB = MN = 5 cm, AC = MP = 7 cm, ∠B = ∠N = 45°. Chi kết luận ΔABC = ΔMNP (c.g.c). Chi sai đâu?", "ΔABC and ΔMNP have AB = MN = 5 cm, AC = MP = 7 cm, and ∠B = ∠N = 45°. Chi claims ΔABC = ΔMNP by SAS. What is wrong?",
       [
-        o("Thiếu thêm một cặp cạnh bằng nhau nữa", "Needs one more pair of equal sides", "Trường hợp c.g.c chỉ cần hai cạnh và một góc, nhưng góc phải xen giữa hai cạnh đó.", "SAS needs two sides and one angle, as long as the angle is between them."), // lỗi: nhầm c.g.c với c.c.c
+        o("Cạnh 5 cm và 7 cm không thể chung một tam giác", "5 cm and 7 cm cannot be sides of one triangle", "Hai cạnh 5 cm và 7 cm vẫn tạo được tam giác. Lỗi nằm ở vị trí của góc bằng nhau.", "Sides of 5 cm and 7 cm can form a triangle. The mistake is where the equal angle sits."), // lỗi: nghi ngờ số đo thay vì xét góc xen giữa
         o("Phải kết luận theo trường hợp g.c.g", "Must use ASA instead", "Chỉ có một cặp góc bằng nhau nên không thể dùng g.c.g.", "Only one pair of angles is equal, so ASA does not apply."), // lỗi: đổi sang g.c.g vô căn cứ
         o("Góc B, N không xen giữa hai cạnh", "Angles B, N are not included", "Góc xen giữa AB và AC là ∠A, không phải ∠B, nên chưa dùng được c.g.c.", "The angle between AB and AC is ∠A, not ∠B, so SAS fails.", true),
         o("Chi kết luận đúng rồi", "Chi is right", "Hai cạnh và góc không xen giữa (c.c.g) không đảm bảo hai tam giác bằng nhau.", "Two sides and a non-included angle (SSA) do not guarantee congruence.")], // lỗi: quên điều kiện góc xen giữa

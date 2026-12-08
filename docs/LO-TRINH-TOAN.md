@@ -26,6 +26,9 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Các số đến 100 000 | m3-ops-100000 | `o5-add` phép cộng có nhớ trong phạm vi 100 000 | 6 | — | t3×2 | 5 | — |
 | Các số đến 100 000 | m3-ops-100000 | `o5-sub` phép trừ có nhớ, trừ từ số tròn nghìn | 6 | — | hk2×1, t3×2 | 5 | — |
 | Các số đến 100 000 | m3-ops-100000 | `o5-story` chọn phép cộng hay phép trừ cho bài toán có lời văn | 6 | — | hk2×1, t3×3 | 5 | — |
+| Các số đến 100 000 | m3-mental-math | `mm-add-sub` cộng, trừ nhẩm số tròn chục, tròn trăm, tròn nghìn | 4 | — | t3×1 | 3 | — |
+| Các số đến 100 000 | m3-mental-math | `mm-mul-div` nhân, chia nhẩm số tròn chục, tròn trăm, tròn nghìn | 4 | — | t4×1 | 3 | — |
+| Các số đến 100 000 | m3-mental-math | `mm-zeros` giữ đúng số chữ số 0 khi tính nhẩm | 3 | — | t4×1 | 2 | — |
 | Đo lường, thời gian và tiền | m3-measure | `ms-convert` đổi đơn vị mi-li-mét, gam, mi-li-lít | 6 | — | t5×1 | 5 | — |
 | Đo lường, thời gian và tiền | m3-measure | `ms-unit` chọn đơn vị và đọc dụng cụ đo | 8 | — | t1×1 | 7 | — |
 | Đo lường, thời gian và tiền | m3-km | `km-convert` đổi ki-lô-mét, mét, mi-li-mét | 7 | 3 | — | 9 | — |
@@ -45,13 +48,16 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Hình học | m3-perimeter-area | `pa-which` khi nào tính chu vi, khi nào tính diện tích | 4 | 7 | — | 10 | — |
 | Hình học | m3-symmetry | `sy-axis` đường đối xứng của một hình | 9 | 3 | — | 11 | — |
 | Hình học | m3-symmetry | `sy-solid` khối lập phương, khối hộp, khối trụ, khối cầu | 4 | 3 | — | 6 | — |
+| Hình học | m3-shapes-make | `sm-tools` dùng thước, ê ke và compa để đo, vẽ hình | 3 | — | t5×1 | 2 | — |
+| Hình học | m3-shapes-make | `sm-circle` tâm, bán kính và đường kính của đường tròn | 4 | — | t5×1 | 3 | — |
+| Hình học | m3-shapes-make | `sm-compose` vẽ trên lưới ô vuông và lắp ghép hình | 4 | — | t5×1 | 3 | — |
 | Thống kê và xác suất | m3-data-tables | `dt-read` tìm đúng ô trong bảng số liệu | 10 | — | hk2×1, t5×2 | 9 | — |
 | Thống kê và xác suất | m3-data-tables | `dt-calc` đếm vạch và tính với số liệu trong bảng | 5 | 2 | hk2×1, t5×4 | 6 | — |
 | Thống kê và xác suất | m3-data-compare | `dc-conclude` so sánh và rút ra nhận xét đúng từ bảng số liệu | 12 | 1 | — | 12 | — |
 | Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 9 | — | hk2×1, t5×3 | 8 | — |
 | Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 6 | 3 | — | 8 | — |
 
-42 kỹ năng, 260 câu bài đã gắn kỹ năng.
+48 kỹ năng, 282 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -64,12 +70,12 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3
 | T3-SO-3 | Số và phép tính | Làm tròn số | 1 | `n4-round`, `n5-round` | 9 | — |
 | T3-PT-1 | Số và phép tính | Phép cộng, phép trừ | 2 | `o4-addsub`, `o5-add`, `o5-sub` | 18 | — |
 | T3-PT-2 | Số và phép tính | Phép nhân, phép chia | 5 | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div` | 35 | — |
-| T3-PT-3 | Số và phép tính | Tính nhẩm | 1 | **chưa có bài** | 0 | — |
+| T3-PT-3 | Số và phép tính | Tính nhẩm | 1 | `mm-add-sub`, `mm-mul-div`, `mm-zeros` | 11 | — |
 | T3-PT-4 | Số và phép tính | Biểu thức số | 4 | `ex-order`, `ex-left` | 14 | 8 |
 | T3-PT-5 | Số và phép tính | Thực hành giải quyết vấn đề liên quan đến các phép tính đã học | 1 | `o5-story`, `m5-story` | 9 | — |
 | T3-PS-1 | Số và phép tính | Làm quen với phân số | 2 | `fr-equal`, `fr-compare`, `fr-of` | 16 | — |
 | T3-HH-1 | Hình học và đo lường | Quan sát, nhận biết, mô tả hình dạng và đặc điểm của một số hình phẳng và hình khối đơn giản | 5 | `sy-solid` | 4 | — |
-| T3-HH-2 | Hình học và đo lường | Thực hành đo, vẽ, lắp ghép, tạo hình gắn với một số hình phẳng và hình khối đã học | 4 | **chưa có bài** | 0 | — |
+| T3-HH-2 | Hình học và đo lường | Thực hành đo, vẽ, lắp ghép, tạo hình gắn với một số hình phẳng và hình khối đã học | 4 | `sm-tools`, `sm-circle`, `sm-compose` | 11 | — |
 | T3-DL-1 | Hình học và đo lường | Biểu tượng về đại lượng và đơn vị đo đại lượng | 8 | `mo-count`, `ck-cal` | 10 | — |
 | T3-DL-2 | Hình học và đo lường | Thực hành đo đại lượng | 2 | `ck-read`, `ms-unit` | 14 | — |
 | T3-DL-3 | Hình học và đo lường | Tính toán và ước lượng với các số đo đại lượng | 5 | `pa-peri`, `pa-area`, `pa-which`, `mo-change`, `ck-dur`, `ms-convert`, `km-convert`, `km-unit` | 44 | — |
@@ -137,6 +143,8 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-kind` loại dữ liệu và cách thu thập cho đại diện | 5 | 2 | — | 6 | — |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-pie` cách đọc và vẽ biểu đồ hình quạt tròn | 6 | 5 | — | 10 | 3 |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-line` cách đọc biểu đồ đoạn thẳng | 3 | 6 | — | 8 | — |
+| Chương V · Thu thập và biểu diễn dữ liệu | m7-data-problems | `dp-check` số liệu vô lí và biểu đồ gây hiểu lầm | 9 | 2 | — | 10 | — |
+| Chương V · Thu thập và biểu diễn dữ liệu | m7-data-problems | `dp-decide` cách đặt câu hỏi và quyết định từ dữ liệu | 3 | 1 | — | 3 | — |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-cross` nhân chéo trong tỉ lệ thức | 11 | — | hk2×1, t1×6, t5×1 | 10 | 3 |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-share` chia theo tỉ lệ bằng dãy tỉ số bằng nhau | 4 | — | hk2×1, t1×5, t5×1 | 3 | 3 |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-kind` tỉ lệ thuận với tỉ lệ nghịch | 7 | — | t1×2 | 6 | — |
@@ -168,7 +176,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | 4 | t5×3 | 5 | 2 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | — | hk2×2, t5×3 | 5 | — |
 
-56 kỹ năng, 300 câu bài đã gắn kỹ năng.
+58 kỹ năng, 312 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -194,7 +202,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 | T7-HH-6 | Hình học và đo lường | Thực hành trong phòng máy tính với phần mềm toán học (nếu nhà trường có điều kiện thực hiện) | 2 | **chưa có bài** | 0 | — |
 | T7-TK-1 | Một số yếu tố thống kê và xác suất | Thu thập, phân loại, biểu diễn dữ liệu theo các tiêu chí cho trước | 2 | `data-kind` | 5 | — |
 | T7-TK-2 | Một số yếu tố thống kê và xác suất | Mô tả và biểu diễn dữ liệu trên các bảng, biểu đồ | 3 | `data-pie`, `data-line` | 9 | 3 |
-| T7-TK-3 | Một số yếu tố thống kê và xác suất | Hình thành và giải quyết vấn đề đơn giản xuất hiện từ các số liệu và biểu đồ thống kê đã có | 3 | **chưa có bài** | 0 | — |
+| T7-TK-3 | Một số yếu tố thống kê và xác suất | Hình thành và giải quyết vấn đề đơn giản xuất hiện từ các số liệu và biểu đồ thống kê đã có | 3 | `dp-check`, `dp-decide` | 12 | — |
 | T7-XS-1 | Một số yếu tố thống kê và xác suất | Làm quen với biến cố ngẫu nhiên. Làm quen với xác suất của biến cố ngẫu nhiên trong một số ví dụ đơn giản | 2 | `prob-kind`, `prob-value` | 13 | 3 |
 | T7-XS-2 | Một số yếu tố thống kê và xác suất | Thực hành trong phòng máy tính với phần mềm toán học (nếu nhà trường có điều kiện thực hiện) | 1 | **chưa có bài** | 0 | — |
 
@@ -237,6 +245,8 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 - `data-kind` (loại dữ liệu và cách thu thập cho đại diện): chưa có câu trong đề thi thử.
 - `data-pie` (cách đọc và vẽ biểu đồ hình quạt tròn): chưa có câu trong đề thi thử.
 - `data-line` (cách đọc biểu đồ đoạn thẳng): chưa có câu trong đề thi thử.
+- `dp-check` (số liệu vô lí và biểu đồ gây hiểu lầm): chưa có câu trong đề thi thử.
+- `dp-decide` (cách đặt câu hỏi và quyết định từ dữ liệu): chưa có câu trong đề thi thử.
 - `pop-check` (cách thử lại kết quả bằng một số cụ thể): chưa có câu trong đề thi thử.
 - `tm-tell` (trọng tâm với giao điểm ba đường phân giác): chưa có câu trong đề thi thử.
 - `alt-foot` (đường cao và trực tâm, nhất là trong tam giác tù): chưa có câu trong đề thi thử.

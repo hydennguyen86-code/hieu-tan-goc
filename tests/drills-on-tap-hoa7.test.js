@@ -75,10 +75,11 @@ test('đáp án: tính lại trong test', () => {
   assert.equal(right('c7-formula-check-error-de2'), 'Ca(OH)₂');
 });
 
-test('hình: 12 câu, khung rộng 400, chữ ≥ 18, an toàn, mô tả song ngữ', () => {
+test('hình: 11 câu, khung rộng 400, chữ ≥ 18, an toàn, mô tả song ngữ', () => {
   const ids = QS.filter((q) => q.figure).map((q) => q.id);
   assert.deepEqual([...ids], ['c7-atom-parts-de1', 'c7-atom-mass-de1', 'c7-element-id-de2', 'c7-element-table-de1', 'c7-element-table-de2', 'c7-table-layout-de1', 'c7-table-layout-de2',
-    'c7-substance-de2', 'c7-bond-model-de1', 'c7-bond-ion-de1', 'c7-bond-share-de1', 'c7-bond-share-de2']);
+    'c7-substance-de2', 'c7-bond-model-de1', 'c7-bond-ion-de1', 'c7-bond-share-de2']);
+  assert.ok(!byId['c7-bond-share-de1'].figure, 'CH₄: không có hình, vì hình đếm được ngay số cặp dùng chung');
   QS.filter((q) => q.figure).forEach((q) => {
     const s = q.figure.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, q.id);
@@ -98,8 +99,6 @@ test('hình vẽ đúng số hạt và số electron', () => {
   });
   assert.equal(count('c7-bond-model-de1', E, 5), 1 + 17);
   assert.equal(count('c7-bond-ion-de1', E, 5), 20 + 2 + 6); // 2 chỗ trống ở lớp ngoài của O vẽ nét đứt, không tính
-  assert.equal(count('c7-bond-share-de1', E, 5), 2 + 4); // C: 2 trong + 4 dùng chung
-  assert.equal(count('c7-bond-share-de1', P, 5), 4); // mỗi H 1 electron
   assert.equal(count('c7-bond-share-de2', E, 5), 2 * (2 + 4)); // vùng giao để dấu hỏi
   assert.equal((byId['c7-substance-de2'].figure.svg.match(/>O</g) || []).length, 3);
 });
@@ -107,7 +106,7 @@ test('hình vẽ đúng số hạt và số electron', () => {
 test('hình không ghi đáp án', () => {
   const svg = (id) => byId[id].figure.svg;
   ['Ca²⁺', 'O²⁻', 'ion'].forEach((t) => assert.ok(!svg('c7-bond-ion-de1').includes(t), t));
-  ['cặp', 'chung', 'cộng hoá trị'].forEach((t) => ['c7-bond-model-de1', 'c7-bond-share-de1', 'c7-bond-share-de2'].forEach((id) => assert.ok(!svg(id).includes(t), id + ' ' + t)));
+  ['cặp', 'chung', 'cộng hoá trị'].forEach((t) => ['c7-bond-model-de1', 'c7-bond-share-de2'].forEach((id) => assert.ok(!svg(id).includes(t), id + ' ' + t)));
   assert.ok(!/khí hiếm/i.test(svg('c7-table-layout-de2')));
   assert.ok(!/đơn chất|hợp chất/.test(svg('c7-substance-de2')));
   assert.ok(!/nitrogen/i.test(svg('c7-element-id-de2')));
