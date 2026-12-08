@@ -284,9 +284,49 @@
     arrow(268, 116, 130, 116, POOR, 6) + lab(200, 142, 'Máu mang CO₂', 'CO₂-rich blood', POOR, 18) +
     lab(200, 198, 'Phổi nạp O₂, máu chở hai chiều tới tế bào', 'Lungs load O₂; blood carries gases both ways', INK, 18), 226);
 
+  /* ---- open-source idea batch 2 (OpenSciEd 7.3 Metabolic Reactions, idea only; drawings and wording our own) ---- */
+  var DIAG = { size: 18, weight: 800, fill: MUTED, anchor: 'end' };
+  function o2dot(x, y) { return '<circle class="o2-dot" cx="' + x + '" cy="' + y + '" r="6" fill="' + O2C + '" stroke="#fff" stroke-width="1.5"/>'; }
+
+  /* Mục 1: evidence (inhaled vs exhaled air) leads to the corrected model */
+  var picReviseModel = pic(
+    T(386, 24, 'Minh hoạ', 'Diagram', DIAG) +
+    box(14, 50, 178, 96, '#2563eb', '#eff6ff') + lab(103, 80, 'Hít vào: nhiều O₂', 'Inhale: more O₂', '#2563eb', 18) + lab(103, 120, 'ít CO₂', 'little CO₂', INK, 18) +
+    box(208, 50, 178, 96, '#ea580c', '#fff7ed') + lab(297, 80, 'Thở ra: nhiều CO₂', 'Exhale: more CO₂', '#ea580c', 18) + lab(297, 120, 'ít O₂ hơn', 'less O₂', INK, 18) +
+    arrow(200, 150, 200, 174, GREEN, 5) +
+    box(20, 178, 360, 64, GREEN, '#dcfce7') + lab(200, 206, 'Lấy O₂, thải CO₂', 'Take O₂, expel CO₂', GREEN, 18), 254);
+
+  /* Mục 2: a crowded closed room, O2 going down and CO2 going up */
+  var picStuffy = pic(
+    T(386, 24, 'Minh hoạ', 'Diagram', DIAG) + lab(30, 30, 'Phòng kín', 'Closed room', MUTED, 18, 'start') +
+    '<rect x="30" y="56" width="340" height="146" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="4"/>' +
+    '<rect x="338" y="118" width="26" height="80" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/><circle cx="344" cy="160" r="3" fill="#64748b"/>' +
+    '<rect x="38" y="80" width="22" height="44" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>' + ln('M49,80 L49,124', '#64748b', 2) +
+    at(28, 104, 0.4, runner()) + at(118, 104, 0.4, runner()) + at(208, 104, 0.4, runner()) +
+    [96, 186, 276].map(function (x) { return arrow(x, 108, x + 18, 74, CO2C, 4); }).join('') +
+    lab(200, 232, 'O₂ giảm · CO₂ tăng', 'O₂ down · CO₂ up', CO2C, 18), 260);
+
+  /* Mục 3: lowland air (18 O2 dots) vs thin mountain air (6 O2 dots) */
+  var picAltitude = (function () {
+    var s = T(386, 24, 'Minh hoạ', 'Diagram', DIAG) +
+      '<rect x="18" y="44" width="166" height="186" rx="12" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>' +
+      '<rect x="200" y="44" width="182" height="186" rx="12" fill="#f0f9ff" stroke="#bae6fd" stroke-width="2"/>' +
+      ln('M28,166 L174,166', '#65a30d', 4) +
+      '<path d="M214,166 L292,72 L368,166 Z" fill="#d6d3d1" stroke="#78716c" stroke-width="2.5"/>' +
+      '<path d="M276,91 L292,72 L308,91 L300,96 L292,88 L284,96 Z" fill="#fff"/>';
+    [[38, 62], [68, 58], [98, 64], [128, 58], [158, 62], [52, 88], [82, 84], [112, 90], [142, 86], [168, 92],
+      [38, 114], [68, 110], [98, 116], [128, 112], [158, 118], [52, 142], [96, 140], [140, 144]].forEach(function (p) { s += o2dot(p[0], p[1]); });
+    [[222, 64], [352, 60], [236, 110], [350, 112], [318, 76], [252, 140]].forEach(function (p) { s += o2dot(p[0], p[1]); });
+    /* a small climber on the slope */
+    s += '<circle cx="322" cy="104" r="6" fill="' + SKIN + '" stroke="' + SKIN_EDGE + '" stroke-width="2"/>' +
+      ln('M322,110 L326,128 M323,116 L314,120 M323,116 L332,112 M326,128 L320,140 M326,128 L334,138', '#2563eb', 3);
+    s += lab(101, 190, 'Đồng bằng: nhiều O₂', 'Lowland: more O₂', O2C, 18) + lab(291, 190, 'Núi cao: ít O₂ hơn', 'High peak: less O₂', O2C, 18);
+    return pic(s, 240);
+  })();
+
   KL.registerLesson({
     id: 'b8-breathing',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Hơi thở ra của con đã đi qua phổi. Trong đó còn oxygen không, và không khí vào phổi bằng cách nào khi phổi chẳng có cơ?',
       'Your breath out has been through your lungs. Is there still oxygen in it, and how does air get into lungs that have no muscle?'),
@@ -409,6 +449,21 @@
             '**"A breath out is only carbon dioxide."** The lungs take only part of the oxygen in each breath. Exhaled air still has quite a lot of oxygen, just less than inhaled air, plus more carbon dioxide and water vapour.') },
           { type: 'callout', kind: 'myth', text: q('**"Hô hấp chỉ là hít vào, thở ra."** Hít thở mới là khâu đầu. Oxygen còn phải vào máu ở phế nang, theo máu tới tế bào để ti thể dùng trong hô hấp tế bào.',
             '**"Respiration just means breathing in and out."** Breathing is only the first stage. The oxygen must then enter the blood in the alveoli, travel to the cells and be used by the mitochondria in cellular respiration.') },
+          { type: 'check', question: { id: 'c-revise-model', type: 'mcq', kind: 'explain',
+            figure: { svg: picReviseModel, alt: q('Hình minh hoạ bằng chứng trao đổi khí: khí hít vào nhiều O₂, khí thở ra nhiều CO₂ hơn, dẫn tới kết luận hô hấp lấy O₂ cho tế bào và thải CO₂.',
+              'Diagram showing evidence of gas exchange: inhaled air has more O₂ and exhaled air has more CO₂, leading to the model of taking in O₂ and removing CO₂.') },
+            prompt: q('Minh đoán "thở gấp chỉ để lấy gió làm mát phổi". Bằng chứng: khí thở ra nhiều carbon dioxide và ít oxygen hơn khí hít vào. Điều này chỉ ra gì?',
+              'After running, Minh guesses "heavy breathing just cools the lungs with air". Evidence: exhaled air has more carbon dioxide and less oxygen than inhaled air. What does this show?'),
+            options: [
+              { text: q('Thở để đưa oxygen tới tế bào và thải carbon dioxide ra ngoài', 'Breathing supplies oxygen to cells and removes carbon dioxide'), correct: true,
+                feedback: q('Khí thở ra giảm oxygen và tăng carbon dioxide chứng tỏ cơ thể đã dùng oxygen ở tế bào rồi thải carbon dioxide qua phổi.', 'Less oxygen and more carbon dioxide in exhaled air show cells used oxygen and released carbon dioxide via the lungs.') },
+              { text: q('Phổi chỉ giữ lại không khí rồi thổi ra y nguyên như ban đầu', 'The lungs just hold air and blow it back out unchanged'),
+                feedback: q('Nếu không khí đi ra y nguyên thì tỉ lệ oxygen và carbon dioxide không đổi. Thực tế thành phần hai khí này đã thay đổi rõ.', 'If air came out unchanged, oxygen and carbon dioxide levels would stay the same, which contradicts the evidence.') },
+              { text: q('Không khí hít vào đã biến hoàn toàn thành carbon dioxide trong mũi', 'Inhaled air turned completely into carbon dioxide inside the nose'),
+                feedback: q('Trao đổi khí diễn ra ở phế nang và tế bào, không phải ở mũi; hơn nữa khí thở ra vẫn còn khá nhiều oxygen.', 'Gas exchange happens in alveoli and cells, not the nose; besides, exhaled air still contains plenty of oxygen.') }
+            ],
+            explain: q('Bằng chứng thành phần khí đổi bác bỏ ý "thở chỉ lấy gió": mô hình đúng là hô hấp lấy oxygen cho tế bào và thải carbon dioxide.',
+              'Changed gas levels rule out "just taking in air": the right model is taking in oxygen for cells and removing carbon dioxide.') } },
           { type: 'check', question: { id: 'c-tissue', type: 'mcq', kind: 'explain',
             prompt: q('Ở mao mạch quanh một tế bào cơ đang làm việc, khí O₂ và CO₂ đi theo chiều nào?', 'In the capillaries around a working muscle cell, which way do O₂ and CO₂ go?'),
             options: [
@@ -528,6 +583,21 @@
             ],
             explain: q('Thông khí làm mới khí trong phế nang, giữ cho phế nang nhiều O₂, ít CO₂. Nhờ vậy O₂ luôn đi vào máu và CO₂ luôn đi ra được.', 'Breathing refreshes the air in the alveoli, keeping O₂ high and CO₂ low there, so O₂ can keep entering the blood and CO₂ can keep leaving.') },
 
+          { id: 'p-stuffy', type: 'mcq', kind: 'what-if',
+            figure: { svg: picStuffy, alt: q('Hình minh hoạ phòng tập đóng kín cửa đông người: lượng O₂ giảm dần và CO₂ tăng dần trong không khí.', 'Diagram of a crowded closed gym room: O₂ levels drop while CO₂ levels rise in the air.') },
+            prompt: q('Đổi bối cảnh: nhiều bạn tập thể dục trong phòng đóng kín cửa suốt 40 phút. Không khí trong phòng đổi thế nào và các bạn cảm thấy ra sao?',
+              'Change the setting: many students exercise in a closed room for 40 minutes. How does the room air change, and how do they feel?'),
+            options: [
+              { text: q('Oxygen giảm dần, carbon dioxide tăng dần nên thấy ngột ngạt, thở gấp', 'Oxygen drops and carbon dioxide rises, causing stuffiness and fast breathing'), correct: true,
+                feedback: q('Mỗi người liên tục lấy oxygen và thải carbon dioxide. Phòng kín không đổi khí mới nên CO₂ tích tụ, O₂ giảm, gây mệt và thở nhanh.', 'Everyone keeps using oxygen and exhaling carbon dioxide. With no fresh air entering, CO₂ builds up and O₂ falls, causing fatigue and rapid breathing.') },
+              { text: q('Oxygen tăng mạnh vì nhiều người cùng thở ra thêm khí mới', 'Oxygen rises sharply because many people breathe out fresh gas'),
+                feedback: q('Khí thở ra có ít oxygen hơn và nhiều carbon dioxide hơn khí hít vào, nên phòng đông kín cửa sẽ thiếu O₂ chứ không tăng O₂.', 'Exhaled air has less oxygen and more carbon dioxide than inhaled air, so a crowded closed room loses O₂ instead of gaining it.') },
+              { text: q('Thành phần khí không đổi vì phổi tự tạo lại oxygen trong phòng', 'Air stays unchanged because lungs recreate oxygen inside the room'),
+                feedback: q('Phổi không tạo ra oxygen; chỉ cây xanh quang hợp mới tạo O₂. Cần mở cửa thông gió để đổi khí sạch vào phòng.', 'Lungs do not produce oxygen; plants do via photosynthesis. Opening windows lets fresh air replace stale air.') }
+            ],
+            explain: q('Trong phòng kín đông người, hô hấp làm giảm O₂ và tăng CO₂ dần, nên cần mở cửa thoáng khi học và tập thể dục.',
+              'In a crowded closed room, breathing lowers O₂ and raises CO₂, so windows should stay open for fresh air.') },
+
           { id: 'p-volume', type: 'numeric', kind: 'compute',
             prompt: q('Mỗi lần thở bình thường, một bạn đưa vào phổi khoảng 500 mL không khí. Bạn ấy thở 16 lần mỗi phút. Mỗi phút có khoảng bao nhiêu mL không khí vào phổi?', 'In each normal breath, a student takes about 500 mL of air into the lungs. They breathe 16 times a minute. About how many mL of air enter the lungs each minute?'),
             answer: 8000, tolerance: 0, unit: q('mL', 'mL'),
@@ -573,6 +643,21 @@
               { text: q('Khi chạy, không khí quanh ta có ít O₂ hơn', 'When you run, the air around you has less O₂'), feedback: q('Không khí quanh con vẫn như lúc đứng yên. Điều thay đổi là cơ thể con cần nhiều O₂ hơn.', 'The air around you is the same as when you stand still. What changes is how much O₂ your body needs.') }
             ],
             explain: q('Nhịp thở thay đổi theo nhu cầu của tế bào. Tế bào dùng càng nhiều O₂, tạo càng nhiều CO₂ thì ta thở càng nhanh và sâu.', 'Breathing follows what the cells need: the more O₂ they use and CO₂ they make, the faster and deeper we breathe.') },
+
+          { id: 'a-altitude', type: 'mcq', kind: 'real-world',
+            figure: { svg: picAltitude, alt: q('Hình minh hoạ so sánh mật độ hạt O₂ ở đồng bằng (dày) và trên đỉnh núi cao (thưa hơn hẳn).', 'Diagram comparing O₂ density at lowland (denser) versus a high mountain peak (sparser).') },
+            prompt: q('Khi leo lên đỉnh núi cao nơi không khí loãng hơn (mỗi hơi hít vào chứa ít oxygen hơn đồng bằng), vì sao người mới lên thường thở nhanh hơn dù đi chậm?',
+              'On a high mountain where air is thinner (each breath holds less oxygen than at sea level), why do newcomers breathe faster even while walking slowly?'),
+            options: [
+              { text: q('Để tăng số hơi thở mỗi phút, bù đủ lượng oxygen cho tế bào', 'To take more breaths per minute so cells still get enough oxygen'), correct: true,
+                feedback: q('Mỗi hơi hít vào lấy được ít O₂ hơn, nên cơ thể tự tăng nhịp thở để tổng lượng oxygen đưa vào máu vẫn đáp ứng nhu cầu tế bào.', 'Since each breath brings in less O₂, the body raises breathing rate so total oxygen reaching cells stays sufficient.') },
+              { text: q('Vì trên núi cao lạnh nên phổi tự co bóp mạnh để tạo nhiệt', 'Because mountain air is cold, so lungs pump hard to make heat'),
+                feedback: q('Phổi không có cơ tự co bóp và không phải cơ quan chính tạo nhiệt; nguyên nhân chính là không khí loãng ít oxygen hơn.', 'Lungs have no muscles to pump on their own; the real reason for faster breathing is thinner air with less oxygen.') },
+              { text: q('Vì trên núi cao có quá nhiều oxygen làm cơ hoành co liên tục', 'Because high mountains have too much oxygen, forcing rapid breaths'),
+                feedback: q('Càng lên cao không khí càng loãng nên lượng oxygen trong mỗi lít không khí ít đi, không phải nhiều lên.', 'Higher altitude has thinner air with less oxygen per litre, not more.') }
+            ],
+            explain: q('Không khí trên núi cao loãng nên mỗi hơi chứa ít O₂ hơn; thở nhanh hơn giúp cơ thể vẫn lấy đủ O₂ cho hô hấp tế bào.',
+              'Thinner mountain air holds less O₂ per breath, so faster breathing helps supply enough O₂ for cellular respiration.') },
 
           { id: 'a-smoke', type: 'mcq', kind: 'real-world',
             prompt: q('Vì sao người hút thuốc lá lâu năm hay ho và có nhiều đờm?', 'Why do long-time smokers often cough and bring up a lot of phlegm?'),

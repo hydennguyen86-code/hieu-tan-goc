@@ -77,11 +77,14 @@ test('the lesson validates and has the expected structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b8-breathing');
   same(chains.map((c) => c.items.length), [5, 4, 6, 4]);
-  same(checks.map((c) => c.id), ['c-nose', 'c-diaphragm', 'c-tissue']);
+  same(checks.map((c) => c.id), ['c-nose', 'c-diaphragm', 'c-revise-model', 'c-tissue']);
+  assert.equal(lesson.version, 4);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
-  same(blocks.map((b) => b.type), ['text', 'chain', 'check', 'chain', 'callout', 'callout', 'check', 'chain', 'callout', 'callout', 'check', 'chain', 'callout']);
-  assert.equal(practice.length, 7);
-  assert.equal(apply.length, 4);
+  same(blocks.map((b) => b.type), ['text', 'chain', 'check', 'chain', 'callout', 'callout', 'check', 'chain', 'callout', 'callout', 'check', 'check', 'chain', 'callout']);
+  assert.equal(practice.length, 8);
+  same(practice.map((q) => q.id), ['p-path', 'p-sort', 'p-lung-error', 'p-hole', 'p-exhaled', 'p-hold', 'p-stuffy', 'p-volume']);
+  assert.equal(apply.length, 5);
+  same(apply.map((q) => q.id), ['a-circulation', 'a-glucose', 'a-run', 'a-altitude', 'a-smoke']);
   assert.equal(steps.review.cards.length, 9);
 });
 
@@ -415,7 +418,7 @@ test('air drawing: bar lengths follow AIR_MIX, droplets 2 vs 5, focus fades the 
 
 /* ================= 3. figures of the lesson ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, en without Vietnamese letters', () => {
-  assert.equal(figures.length, 31, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 34, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
@@ -581,7 +584,7 @@ test('hook: four options, answer 1, reveal in both languages', () => {
 });
 
 test('every mcq has exactly one correct option; every wrong option has feedback; everything bilingual', () => {
-  assert.equal(mcqs.length, 10, 'three checks, three mcq in practice, four in apply');
+  assert.equal(mcqs.length, 13, 'four checks, four mcq in practice, five in apply');
   mcqs.forEach((q) => {
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' one correct');
     assert.ok(q.options.length >= 3, q.id);
@@ -662,14 +665,15 @@ test('the other practice questions: p-lung-error (find-error), p-hole (what-if),
   assert.equal(byId(practice, 'p-lung-error').kind, 'find-error');
   assert.equal(byId(practice, 'p-hole').kind, 'what-if');
   assert.equal(byId(practice, 'p-hold').kind, 'predict');
-  same(practice.map((q) => q.type), ['order', 'classify', 'mcq', 'mcq', 'multi', 'mcq', 'numeric']);
+  assert.equal(byId(practice, 'p-stuffy').kind, 'what-if');
+  same(practice.map((q) => q.type), ['order', 'classify', 'mcq', 'mcq', 'multi', 'mcq', 'mcq', 'numeric']);
 });
 
 test('apply: two connect questions (a-circulation, a-glucose), the rest real-world', () => {
   const connect = apply.filter((q) => q.kind === 'connect');
   same(connect.map((q) => q.id), ['a-circulation', 'a-glucose']);
   connect.forEach((q) => assert.equal(q.type, 'mcq'));
-  same(apply.filter((q) => q.kind === 'real-world').map((q) => q.id), ['a-run', 'a-smoke']);
+  same(apply.filter((q) => q.kind === 'real-world').map((q) => q.id), ['a-run', 'a-altitude', 'a-smoke']);
   bi(steps.apply.intro, 'apply intro'); bi(steps.apply.mission, 'mission');
   bi(steps.apply.figure.alt, 'apply figure alt');
 });

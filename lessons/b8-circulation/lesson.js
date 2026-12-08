@@ -252,9 +252,44 @@
     arrow(266, 120, 132, 120, POOR, 5) + lab(200, 146, 'CO₂ về phổi', 'CO₂ to lungs', POOR, 18) +
     lab(200, 200, 'Hô hấp ↔ Tuần hoàn: chở khí hai chiều', 'Breathing ↔ Circulation: two-way gas flow', INK, 18), 228);
 
+  /* ---- open-source idea batch 2 (OpenSciEd 7.3 Metabolic Reactions, idea only; drawings and wording our own) ---- */
+  var DIAG = { size: 18, weight: 800, fill: MUTED, anchor: 'end' };
+  /* Mục 1: digestion (nutrients) and breathing (oxygen) both feed the blood, which carries them to the cells */
+  var picThreeSystems = pic(
+    T(386, 24, 'Minh hoạ', 'Diagram', DIAG) +
+    box(14, 44, 122, 60, '#b45309', '#fef3c7') + lab(75, 72, 'Tiêu hoá', 'Digestion', '#b45309', 18) +
+    box(14, 172, 122, 60, '#2563eb', '#dbeafe') + lab(75, 200, 'Hô hấp', 'Breathing', '#2563eb', 18) +
+    box(148, 108, 110, 60, RICH, '#fee2e2') + lab(203, 136, 'Tuần hoàn', 'Blood', RICH, 18) +
+    box(282, 108, 104, 60, GREEN, '#dcfce7') + lab(334, 136, 'Tế bào', 'Cells', GREEN, 18) +
+    arrow(108, 106, 168, 106, '#b45309', 4) + '<polygon points="' + [[0, -7], [6, -3.5], [6, 3.5], [0, 7], [-6, 3.5], [-6, -3.5]].map(function (p) { return (124 + p[0]) + ',' + (92 + p[1]); }).join(' ') + '" fill="#fde047" stroke="#a16207" stroke-width="2"/>' +
+    arrow(108, 170, 168, 170, '#2563eb', 4) + '<circle cx="124" cy="184" r="6" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>' +
+    arrow(258, 138, 282, 138, RICH, 6), 244);
+
+  /* Mục 2: evidence on the stairs (illustrative numbers) leads to the corrected model */
+  var picPulseModel = pic(
+    T(386, 24, 'Minh hoạ', 'Diagram', DIAG) +
+    box(18, 54, 172, 80, RICH, '#fef2f2') + lab(104, 92, 'Tim: 75 → 120', 'Heart: 75 → 120', RICH, 18) +
+    box(210, 54, 172, 80, '#2563eb', '#eff6ff') + lab(296, 92, 'Thở: tăng gấp đôi', 'Breathing: ×2', '#2563eb', 18) +
+    arrow(200, 138, 200, 160, GREEN, 5) +
+    box(24, 164, 352, 66, GREEN, '#dcfce7') + lab(200, 194, 'Chở O₂ + chất tới cơ', 'Rush O₂ + fuel to muscle', GREEN, 18), 244);
+
+  /* Mục 3: a clear artery (3 long flow arrows) vs a section narrowed inside (1 thin arrow) */
+  var WALL = '#fca5a5', WALL_EDGE = '#b91c1c';
+  var picNarrow = pic(
+    T(386, 24, 'Minh hoạ', 'Diagram', DIAG) +
+    lab(30, 40, 'Mạch thông thoáng', 'Clear artery', INK, 18, 'start') +
+    '<rect x="24" y="68" width="352" height="48" fill="' + RICH + '" stroke="' + WALL_EDGE + '" stroke-width="2"/>' +
+    '<rect x="24" y="68" width="352" height="8" fill="' + WALL + '"/><rect x="24" y="108" width="352" height="8" fill="' + WALL + '"/>' +
+    [[44, 124], [154, 234], [264, 344]].map(function (a) { return '<g class="flow">' + arrow(a[0], 92, a[1], 92, '#fff', 5) + '</g>'; }).join('') +
+    lab(30, 150, 'Đoạn mạch bị hẹp', 'Narrowed artery', INK, 18, 'start') +
+    '<rect x="24" y="178" width="352" height="48" fill="' + RICH + '" stroke="' + WALL_EDGE + '" stroke-width="2"/>' +
+    '<path d="M24,178 L376,178 L376,186 L250,186 Q220,186 210,198 L190,198 Q180,186 150,186 L24,186 Z" fill="' + WALL + '" stroke="' + WALL_EDGE + '" stroke-width="1.5"/>' +
+    '<path d="M24,226 L376,226 L376,218 L250,218 Q220,218 210,206 L190,206 Q180,218 150,218 L24,218 Z" fill="' + WALL + '" stroke="' + WALL_EDGE + '" stroke-width="1.5"/>' +
+    '<g class="flow">' + arrow(60, 202, 340, 202, '#fff', 2) + '</g>', 240);
+
   KL.registerLesson({
     id: 'b8-circulation',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Máu nghèo oxygen từ chân chảy về tim. Từ tim, máu đi thẳng lên não hay phải đi đâu đó trước đã?', en: 'O₂-poor blood flows from your legs back to the heart. Does it then go straight to the brain, or somewhere else first?' },
 
@@ -335,6 +370,21 @@
             { svg: picEight, alt: { vi: 'Sơ đồ đủ hai vòng nối nhau ở tim như hình số 8: phổi ở trên, các cơ quan ở dưới. Mạch đỏ là động mạch chủ và tĩnh mạch phổi, mạch xanh tím là động mạch phổi và tĩnh mạch chủ.', en: 'The full diagram: two loops joined at the heart like a figure 8, lungs on top, organs below. Red vessels: the aorta and the pulmonary veins. Blue-violet vessels: the pulmonary artery and the vena cava.' },
               text: { vi: 'Hai vòng nối nhau ở tim như số 8. Đi hết một vòng lớn và một vòng nhỏ, máu qua tim hai lần.', en: 'The two loops meet at the heart like a figure 8. In one full trip round both loops, blood passes through the heart twice.' } }
           ] },
+          { type: 'figure', id: 'three-systems', svg: picThreeSystems,
+            alt: { vi: 'Sơ đồ nối ba hệ: hệ tiêu hoá đưa chất dinh dưỡng và hệ hô hấp đưa oxygen vào máu, hệ tuần hoàn chở cả hai tới tế bào.', en: 'Diagram linking three systems: digestion supplies nutrients and breathing supplies oxygen to blood, which circulation carries to cells.' },
+            caption: { vi: 'Tiêu hoá nạp chất dinh dưỡng, hô hấp nạp oxygen, còn tuần hoàn chở cả hai theo máu tới từng tế bào.', en: 'Digestion adds nutrients, breathing adds oxygen, and circulation delivers both through blood to every cell.' } },
+          { type: 'check', question: { id: 'c-revise-model', type: 'mcq', kind: 'explain',
+            figure: { svg: picPulseModel, alt: { vi: 'Hình minh hoạ bằng chứng khi leo cầu thang: nhịp tim tăng từ 75 lên 120 và nhịp thở tăng gấp đôi, dẫn tới kết luận tim chở nhanh O₂ và chất dinh dưỡng tới cơ.', en: 'Diagram showing stair-climbing evidence: heart rate rises from 75 to 120 while breathing doubles, leading to the model of rushing O₂ and nutrients to muscles.' } },
+            prompt: { vi: 'An đoán "tim đập nhanh chỉ để làm nóng chân". Bằng chứng khi leo cầu thang: nhịp tim lên 120 lần/phút (minh hoạ) và nhịp thở tăng gấp đôi. Điều này chỉ ra gì?', en: 'An guesses "a fast heart on stairs just warms the legs". Evidence: heart rate jumps from 75 to 120 beats/min (illustrative) while breathing rate doubles. What does this show?' },
+            options: [
+              { text: { vi: 'Tim bơm nhanh hơn để kịp chở thêm oxygen và chất dinh dưỡng tới cơ', en: 'The heart pumps faster to rush extra oxygen and nutrients to muscles' }, correct: true,
+                feedback: { vi: 'Nhịp thở tăng để lấy thêm O₂, nhịp tim tăng đồng thời để bơm máu chở nhanh cả O₂ và glucose tới tế bào cơ tạo năng lượng.', en: 'Faster breathing brings in more O₂, and a faster heart pumps that O₂ plus glucose quickly to muscle cells for energy.' } },
+              { text: { vi: 'Tim và phổi hoạt động riêng lẻ, tăng cùng lúc chỉ là ngẫu nhiên', en: 'Heart and lungs act separately; both rising together is just luck' },
+                feedback: { vi: 'Phổi lấy O₂ vào máu nhưng phải nhờ tim bơm máu đi. Hai hệ luôn phối hợp nhịp nhàng khi tế bào cơ cần thêm năng lượng.', en: 'Lungs load O₂ into blood, yet the heart must pump it onward. Both systems coordinate whenever muscles need more energy.' } },
+              { text: { vi: 'Tim đập nhanh là để đẩy bớt nước trong máu ra khỏi cơ thể', en: 'The heart beats faster to push extra water out of the body' },
+                feedback: { vi: 'Máu luân chuyển trong hệ mạch kín để vận chuyển khí và chất dinh dưỡng, không phải để đẩy nước ra ngoài qua nhịp tim.', en: 'Blood circulates in closed vessels to transport gases and nutrients, not to push water out by beating faster.' } }
+            ],
+            explain: { vi: 'Nhịp thở và nhịp tim luôn tăng đồng bộ khi vận động, chứng minh tuần hoàn phối hợp với hô hấp và tiêu hoá để cấp đủ O₂ và glucose cho tế bào cơ.', en: 'Heart and breathing rates rise together during effort, proving circulation works with breathing and digestion to deliver O₂ and glucose to muscles.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Động mạch luôn chứa máu giàu oxygen."** Không đúng. Động mạch là mạch đưa máu **đi khỏi tim**. Động mạch phổi chở máu nghèo O₂ lên phổi, còn tĩnh mạch phổi lại chở máu giàu O₂ về tim.', en: '**"Arteries always carry O₂-rich blood."** Not true. An artery is a vessel that carries blood **away from the heart**. The pulmonary artery takes O₂-poor blood to the lungs, while the pulmonary veins bring O₂-rich blood back.' } },
           { type: 'check', question: { id: 'c-pa', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Máu trong động mạch phổi giàu hay nghèo oxygen?', en: 'Is the blood in the pulmonary artery rich or poor in oxygen?' },
@@ -478,6 +528,19 @@
               { text: { vi: 'Máu chảy thẳng xuống động mạch phổi', en: 'Blood flows straight into the pulmonary artery' }, feedback: { vi: 'Động mạch phổi nối với tâm thất phải, không nối với tâm thất trái. Máu chỉ có thể chảy ngược lên tâm nhĩ trái.', en: 'The pulmonary artery leaves the right ventricle, not the left. The only wrong way here is back into the left atrium.' } }
             ],
             explain: { vi: 'Van tim là cửa một chiều, mở khi máu đi đúng chiều và đóng lại khi máu chảy ngược.', en: 'Heart valves are one-way doors: open for blood going the right way, shut against blood going back.' } },
+
+          { id: 'p-narrow', type: 'mcq', kind: 'what-if',
+            figure: { svg: picNarrow, alt: { vi: 'Hình minh hoạ hai đoạn động mạch: phía trên thông thoáng máu chảy đều; phía dưới bị hẹp lòng nên dòng máu qua rất ít.', en: 'Diagram of two artery sections: top is clear with steady blood flow; bottom is narrowed inside, restricting flow.' } },
+            prompt: { vi: 'Nếu một đoạn động mạch bị hẹp lòng đi nhiều, dòng máu chảy qua chỗ đó và hoạt động của tim thay đổi thế nào?', en: 'If a section of an artery becomes much narrower inside, how do blood flow through it and heart workload change?' },
+            options: [
+              { text: { vi: 'Máu chảy qua ít hơn, tim phải bóp mạnh hơn và dễ thiếu oxygen', en: 'Less blood gets through, the heart pumps harder and tissues risk low oxygen' }, correct: true,
+                feedback: { vi: 'Lòng mạch hẹp cản dòng máu nên lượng máu chở O₂ tới tế bào phía sau giảm, đồng thời tim phải tăng lực đẩy để máu qua chỗ hẹp.', en: 'A narrow vessel resists flow, cutting oxygen delivery to cells beyond it while forcing the heart to pump harder.' } },
+              { text: { vi: 'Máu chảy qua nhiều hơn và tim được nghỉ ngơi nhẹ nhàng hơn', en: 'More blood flows through and the heart gets to rest more easily' },
+                feedback: { vi: 'Lòng mạch hẹp giống ống nước bị bóp nhỏ: lưu lượng giảm đi và chiếc bơm (tim) phải làm việc vất vả hơn chứ không nhẹ hơn.', en: 'A narrow vessel acts like a pinched pipe: flow drops and the pump (heart) must work harder, not easier.' } },
+              { text: { vi: 'Không ảnh hưởng gì vì tế bào lấy oxygen thẳng từ phổi, không cần máu', en: 'No effect, because cells absorb oxygen straight from lungs without blood' },
+                feedback: { vi: 'Tế bào trong cơ thể không nhận khí trực tiếp từ phổi mà luôn cần máu giàu O₂ chảy qua hệ động mạch đưa tới.', en: 'Body cells cannot take air directly from lungs; they rely on oxygen-rich blood flowing through arteries.' } }
+            ],
+            explain: { vi: 'Khi một đoạn động mạch bị hẹp lòng, máu qua khó hơn, tim phải bóp mạnh hơn và các tế bào phía sau dễ thiếu O₂.', en: 'When an artery narrows inside, blood passes with greater resistance, the heart pumps harder, and cells downstream risk low O₂.' } },
 
           { id: 'p-thick-wall', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Vì sao thành tâm thất trái dày hơn hẳn thành tâm thất phải?', en: 'Why is the wall of the left ventricle much thicker than that of the right ventricle?' },

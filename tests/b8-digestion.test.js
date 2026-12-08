@@ -93,10 +93,11 @@ test('the lesson validates and has the expected structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b8-digestion');
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')),
-    ['text', 'chain', 'callout:myth', 'check', 'chain', 'callout:myth', 'callout:model', 'check', 'chain', 'chain', 'callout:myth', 'callout:warning', 'check']);
+    ['text', 'chain', 'callout:myth', 'check', 'chain', 'callout:myth', 'callout:model', 'check', 'check', 'chain', 'chain', 'callout:myth', 'callout:warning', 'check']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
   same(chainBlocks.map((c) => c.items.length), [5, 5, 3, 3]);
-  assert.equal(checks.length, 3);
+  assert.equal(checks.length, 4);
+  assert.equal(lesson.version, 5);
   assert.equal(blocks.filter((b) => b.type === 'callout' && b.kind === 'myth').length, 3);
   assert.ok(lesson.terms.length > 0);
 });
@@ -316,7 +317,7 @@ test('balanced: every tray of up to 5 dishes matches an independent oracle', () 
 
 /* ================= 2. drawings ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages', () => {
-  assert.equal(figures.length, 27, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 29, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
@@ -453,7 +454,7 @@ test('small intestine figure: starch (4+2), protein (3+3) and lipid before; 6 gl
 
 test('villus figure (why, summary, review): one villus with 1 glucose, 2 amino acids, 1 glycerol, 3 fatty acids', () => {
   const f = one('lymph vessel');
-  same(f.map((x) => x.where), ['steps.why.blocks.8.items.1', 'steps.summary.keyPoints.3', 'steps.review.cards.6.figure']);
+  same(f.map((x) => x.where), ['steps.why.blocks.9.items.1', 'steps.summary.keyPoints.3', 'steps.review.cards.6.figure']);
   f.forEach(({ where, fig }) => {
     const t = { glu: cnt(fig.svg, 'glu'), aa: cnt(fig.svg, 'aa'), gly: cnt(fig.svg, 'gly'), fa: cnt(fig.svg, 'fa'), villus: cnt(fig.svg, 'villus') };
     same(t, { glu: 1, aa: 2, gly: 1, fa: 3, villus: 1 }, where);
@@ -486,7 +487,7 @@ test('small intestine overview: coils drawn, nothing counted by mistake', () => 
 
 test('lunch trays: left rice, fish, greens, banana (balanced); right meat, egg, fish, tofu (protein only)', () => {
   const f = one('protein only');
-  same(f.map((x) => x.where), ['steps.why.blocks.9.items.1', 'steps.summary.keyPoints.4']);
+  same(f.map((x) => x.where), ['steps.why.blocks.10.items.1', 'steps.summary.keyPoints.4']);
   f.forEach(({ where, fig }) => {
     const ds = dishes(fig.svg);
     assert.equal(ds.length, 8, where);
@@ -626,7 +627,7 @@ const correctOf = (q) => q.options.filter((o) => o.correct);
 const orgByEn = (en) => Object.keys(M.ORGAN).find((k) => M.ORGAN[k].en === en) || (M.GLANDS.find((g) => g.name.en === en) || {}).id;
 
 test('every mcq: exactly one correct option, every wrong option has feedback, explain present', () => {
-  assert.equal(mcqs.length, 11);
+  assert.equal(mcqs.length, 13);
   mcqs.forEach((q) => {
     assert.equal(correctOf(q).length, 1, q.id + ' one correct');
     assert.ok(q.options.length >= 3 && q.options.length <= 4, q.id + ' options');
@@ -637,7 +638,7 @@ test('every mcq: exactly one correct option, every wrong option has feedback, ex
     bi(q.prompt, q.id + ' prompt'); bi(q.explain, q.id + ' explain');
     assert.equal(new Set(q.options.map((o) => o.text.en)).size, q.options.length, q.id + ' options differ');
   });
-  same(mcqs.map((q) => q.id), ['c-liver', 'c-oil', 'c-tray', 'p-stomach-error', 'p-bile', 'p-fibre', 'a-chew', 'a-minh', 'a-reaction', 'a-boil', 'a-to-circulation']);
+  same(mcqs.map((q) => q.id), ['c-liver', 'c-revise-starch', 'c-oil', 'c-tray', 'p-stomach-error', 'p-bile', 'p-smooth', 'p-fibre', 'a-chew', 'a-minh', 'a-reaction', 'a-boil', 'a-to-circulation']);
 });
 
 test('hook: four options, the answer is the small intestine, where all three nutrients are finished', () => {
@@ -753,8 +754,8 @@ test('question kinds are the allowed ones, and the check blocks sit after the ch
   const kinds = new Set(['explain', 'what-if', 'find-error', 'compute', 'real-world', 'connect', 'predict']);
   practice.concat(apply, checks).forEach((q) => assert.ok(kinds.has(q.kind), q.id + ' kind ' + q.kind));
   assert.equal(apply.length, 5);
-  assert.equal(practice.length, 7);
-  same(practice.map((q) => q.type), ['order', 'classify', 'mcq', 'mcq', 'multi', 'numeric', 'mcq']);
+  assert.equal(practice.length, 8);
+  same(practice.map((q) => q.type), ['order', 'classify', 'mcq', 'mcq', 'mcq', 'multi', 'numeric', 'mcq']);
   assert.equal(apply.filter((q) => q.kind === 'connect').length, 2);
 });
 
@@ -762,7 +763,7 @@ test('question kinds are the allowed ones, and the check blocks sit after the ch
 test('every question, card and task id is unique', () => {
   const ids = [].concat(checks.map((q) => q.id), practice.map((q) => q.id), apply.map((q) => q.id), steps.review.cards.map((c) => c.id), steps.explore.tasks.map((t) => t.id));
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids: ' + ids);
-  assert.equal(ids.length, 3 + 7 + 5 + 9 + 4);
+  assert.equal(ids.length, 4 + 8 + 5 + 9 + 4);
 });
 
 test('every {vi, en} pair in the lesson is non-empty, and en has no Vietnamese letters', () => {

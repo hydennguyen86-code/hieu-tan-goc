@@ -6,3 +6,4 @@ Những lỗi Gemini từng mắc (06/12/2026), phải tránh:
 - Ô quá hẹp thì xếp dọc và tăng chiều cao viewBox, không thu nhỏ chữ; chữ không được tràn khung.
 - Không sửa `lessons/p7-*`, `lessons/c7-*`. Trước khi thêm kỹ năng cho một môn, xem `js/skill-map*.js` đã có chưa.
 - Tạo nhánh mới từ `origin/qoder-noi-dung` mới nhất; `npm test` phải xanh 100% trước khi commit; không push, không mở PR.
+- Nguồn tham khảo mở (Illustrative Mathematics, OpenSciEd, PhET, Wikimedia Commons): theo `docs/NGUON-THAM-KHAO.md`. Ghi rõ nguồn và phiên bản đã tham khảo. Nếu dùng lại hoặc chuyển thể hình, câu hỏi hay mô phỏng, ghi tác giả, liên kết gốc, giấy phép và phần đã sửa.
