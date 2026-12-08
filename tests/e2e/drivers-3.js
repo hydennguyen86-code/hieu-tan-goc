@@ -162,6 +162,28 @@ D['m3-data-tables'] = async function (page) {
   await waitAll(page, 'm3-data-tables', ['read-cell', 'compare-row', 'total-column', 'tally-morning', 'tally-afternoon']);
 };
 
+/* Books table: a wrong first tap (must not tick), then the greatest and smallest cells; sort the three statements
+ * (box read from the widget's pure model); "Change data", then tap the new greatest. */
+D['m3-data-compare'] = async function (page) {
+  const M = (fn, ...a) => page.evaluate(([f, args]) => { const m = KL.widgets['m3-data-compare/compare-table'].model; return m[f](...args); }, [fn, a]);
+  const set0 = await page.evaluate(() => KL.widgets['m3-data-compare/compare-table'].model.SETS[0]);
+  const hi = await M('maxIndex', set0), lo = await M('minIndex', set0);
+  await tap(page, '[data-role="dc-cell"][data-row="' + lo + '"]');
+  if (await checked(page, 'max-min')) throw new Error('m3-data-compare: a wrong cell ticked a task');
+  await tap(page, '[data-role="dc-cell"][data-row="' + hi + '"]');
+  await tap(page, '[data-role="dc-cell"][data-row="' + lo + '"]');
+  await waitTask(page, 'max-min');
+  for (const c of ['most', 'false', 'guess']) {
+    await tap(page, '[data-role="dc-card"][data-card="' + c + '"]');
+    await tap(page, '[data-role="dc-box"][data-box="' + (await M('boxOf', 0, c)) + '"]');
+  }
+  await waitTask(page, 'sort');
+  await tap(page, '[data-role="dc-change"]');
+  const set1 = await page.evaluate(() => KL.widgets['m3-data-compare/compare-table'].model.SETS[1]);
+  await tap(page, '[data-role="dc-cell"][data-row="' + (await M('maxIndex', set1)) + '"]');
+  await waitAll(page, 'm3-data-compare', ['max-min', 'sort', 'new-max']);
+};
+
 /* Predict from the contents of the box, draw six times from a mixed box, then build all three boxes. */
 D['m3-chance'] = async function (page) {
   async function guess(box, color, kind) {

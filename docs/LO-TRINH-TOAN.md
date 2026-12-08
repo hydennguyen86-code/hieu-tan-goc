@@ -46,11 +46,12 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Hình học | m3-symmetry | `sy-axis` đường đối xứng của một hình | 9 | — | — | 8 | — |
 | Hình học | m3-symmetry | `sy-solid` khối lập phương, khối hộp, khối trụ, khối cầu | 4 | — | — | 3 | — |
 | Thống kê và xác suất | m3-data-tables | `dt-read` tìm đúng ô trong bảng số liệu | 10 | — | hk2×1, t5×2 | 9 | — |
-| Thống kê và xác suất | m3-data-tables | `dt-calc` đếm vạch và tính với số liệu trong bảng | 5 | — | hk2×1, t5×4 | 4 | — |
+| Thống kê và xác suất | m3-data-tables | `dt-calc` đếm vạch và tính với số liệu trong bảng | 5 | — | hk2×1, t5×6 | 4 | — |
+| Thống kê và xác suất | m3-data-compare | `dc-conclude` so sánh và rút ra nhận xét đúng từ bảng số liệu | 12 | — | t5×1 | 11 | — |
 | Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 9 | — | hk2×1, t5×3 | 8 | — |
 | Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 6 | — | — | 5 | — |
 
-41 kỹ năng, 248 câu bài đã gắn kỹ năng.
+42 kỹ năng, 260 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -74,7 +75,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3
 | T3-DL-3 | Hình học và đo lường | Tính toán và ước lượng với các số đo đại lượng | 5 | `pa-peri`, `pa-area`, `pa-which`, `mo-change`, `ck-dur`, `ms-convert`, `km-convert`, `km-unit` | 44 | — |
 | T3-TK-1 | Một số yếu tố thống kê và xác suất | Thu thập, phân loại, sắp xếp các số liệu | 1 | `dt-calc` | 5 | — |
 | T3-TK-2 | Một số yếu tố thống kê và xác suất | Đọc, mô tả bảng số liệu | 1 | `dt-read` | 10 | — |
-| T3-TK-3 | Một số yếu tố thống kê và xác suất | Nhận xét về các số liệu trong bảng | 1 | **chưa có bài** | 0 | — |
+| T3-TK-3 | Một số yếu tố thống kê và xác suất | Nhận xét về các số liệu trong bảng | 1 | `dc-conclude` | 12 | — |
 | T3-XS-1 | Một số yếu tố thống kê và xác suất | Nhận biết và mô tả các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện | 1 | `ch-kind`, `ch-make` | 15 | — |
 
 Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.

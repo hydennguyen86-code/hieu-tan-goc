@@ -1,5 +1,6 @@
 /* Thi thử tháng 5 · Toán 3 (Kết nối tri thức, tập hai): Chủ đề 15 · Làm quen với yếu tố thống kê, xác suất (Bài 73–75) và
  * Chủ đề 16 · Ôn tập cuối năm (Bài 76–81).
+ * 3 câu cuối Phần 1 (t3-dc-*) từ bài m3-data-compare (Gemini soạn, Claude rà).
  * 1 câu mượn từ bài "Thu thập, đọc và so sánh số liệu" (m3-data-tables); còn lại viết riêng cho đề.
  * Hình: bảng số liệu, vạch kiểm đếm, đồ chơi, viên bi, chai nước vẽ đúng số lượng; hình chữ nhật, hình vuông đúng tỉ lệ
  * (tests/exams-t3-5.test.js đếm và tính lại).
@@ -102,6 +103,22 @@
     return '<path class="bottle" d="M' + (x + 16) + ',40 h20 v18 q22,10 22,34 v86 q0,8 -8,8 h-48 q-8,0 -8,-8 v-86 q0,-24 22,-34 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>' +
       '<path class="water" d="M' + (x - 3) + ',94 q2,-20 20,-30 h18 q18,10 20,30 v84 q0,5 -5,5 h-48 q-5,0 -5,-5 Z" fill="#7dd3fc"/>' + T(x + 26, 210, '500 ml', '', { size: 22, weight: 900, fill: INK });
   }
+  /* bảng bút màu (câu t3-dc-fewest): 2 cột, hàng cao 52; không tô, không khoanh hàng nào để khỏi lộ đáp án */
+  var CRAYONS = [['Đỏ', 'Red', 12], ['Xanh', 'Blue', 17], ['Vàng', 'Yellow', 9], ['Tím', 'Purple', 14]];
+  var figCrayons = (function () {
+    var x0 = 60, w = 280, sp = 214, top = 6, rh = 52, n = CRAYONS.length + 1, s = '';
+    s += '<rect x="' + x0 + '" y="' + top + '" width="' + w + '" height="' + (n * rh) + '" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<rect x="' + (x0 + 1) + '" y="' + (top + 1) + '" width="' + (w - 2) + '" height="' + (rh - 1) + '" rx="9" fill="#dbeafe"/>';
+    var d = 'M' + sp + ' ' + top + 'V' + (top + n * rh);
+    for (var i = 1; i < n; i++) d += ' M' + x0 + ' ' + (top + i * rh) + 'H' + (x0 + w);
+    s += '<path d="' + d + '" stroke="' + INK + '" stroke-width="1.5" fill="none"/>';
+    s += T(137, top + 25, 'Màu', 'Colour', { size: 22, weight: 800, fill: BLUE }) + T(277, top + 25, 'Số bút', 'Crayons', { size: 22, weight: 800, fill: BLUE });
+    CRAYONS.forEach(function (r, k) {
+      var y = top + (k + 1) * rh;
+      s += T(137, y + 25, r[0], r[1], LBL) + T(277, y + 35, String(r[2]), '', { size: 26, weight: 800, fill: INK });
+    });
+    return card(s, 12 + n * rh);
+  })();
   var figBottles = card(bottle(54) + bottle(174) + bottle(294), 226);
 
   /* ---------- câu hỏi ---------- */
@@ -134,7 +151,28 @@
         o('4', '4', 'Con chỉ đếm khối vuông xanh. Còn 2 quả bóng xanh nữa.', 'You counted only the blue cubes. There are 2 blue balls too.'),
         o('5', '5', 'Con đếm số quả bóng. Đề hỏi đồ chơi màu xanh, gồm cả bóng và khối vuông.', 'You counted the balls. The question asks for blue toys, balls and cubes.')
       ], 'Phân loại theo màu rồi đếm: xanh có 2 quả bóng và 4 khối vuông, tất cả 6.', 'Sort by colour, then count: blue has 2 balls and 4 cubes, 6 in all.',
-        fig(figToys, 'Mười đồ chơi: 3 quả bóng đỏ, 2 quả bóng xanh, 1 khối vuông đỏ và 4 khối vuông xanh.', 'Ten toys: 3 red balls, 2 blue balls, 1 red cube and 4 blue cubes.'))
+        fig(figToys, 'Mười đồ chơi: 3 quả bóng đỏ, 2 quả bóng xanh, 1 khối vuông đỏ và 4 khối vuông xanh.', 'Ten toys: 3 red balls, 2 blue balls, 1 red cube and 4 blue cubes.')),
+      /* --- 3 câu của bài m3-data-compare (Nhận xét về số liệu trong bảng, T3-TK-3). Gemini soạn, Claude rà:
+       * "Gemini sua tieng Viet/bai-thieu-cau-de/m3-data-compare.md", mục "Câu đề thi". Kỹ năng: js/skill-map.js (exam:toan3-t5). --- */
+      q('t3-dc-fewest', 'compute', 'Bảng số bút màu: Đỏ 12, Xanh 17, Vàng 9, Tím 14. Màu nào có ít bút nhất?', 'Crayons: Red 12, Blue 17, Yellow 9, Purple 14. Which colour has the fewest crayons?', [
+        o('Xanh', 'Blue', 'Xanh có 17 cây, là màu nhiều nhất, không phải ít nhất.', 'Blue has 17 crayons, which is the most, not the fewest.'),
+        o('Vàng', 'Yellow', 'Đúng rồi. 9 là số bé nhất.', 'Right. 9 is the smallest.', true),
+        o('Đỏ', 'Red', 'Đỏ có 12 cây, vẫn nhiều hơn Vàng (9 cây).', "Red has 12, still more than Yellow's 9."),
+        o('Tím', 'Purple', 'Tím có 14 cây, nhiều hơn Vàng (9 cây).', "Purple has 14, more than Yellow's 9.")
+      ], 'So các số 9 < 12 < 14 < 17, nên màu Vàng ít nhất với 9 cây bút.', 'Comparing 9 < 12 < 14 < 17 shows Yellow has the fewest with 9 crayons.',
+        fig(figCrayons, 'Bảng số bút màu: Đỏ 12, Xanh 17, Vàng 9, Tím 14.', 'Crayons: Red 12, Blue 17, Yellow 9, Purple 14.')),
+      q('t3-dc-conclude', 'explain', 'Ba tổ gom 18, 22 và 16 chai nhựa. Câu nào không suy ra từ bảng?', 'Plastic bottles collected: Group 1 got 18, Group 2 got 22, Group 3 got 16. Which cannot be concluded?', [
+        o('Tổ 2 thu được nhiều nhất', 'Group 2 collected the most', '22 lớn nhất nên câu này suy ra được từ bảng.', '22 is the highest, so this comes directly from the table.'),
+        o('Tổ 2 hơn Tổ 3 là 6 chai', 'Group 2 beat Group 3 by 6', '22 − 16 = 6, nên câu này suy ra được từ bảng.', '22 − 16 = 6, so this is supported by the table.'),
+        o('Tổ 2 có nhiều học sinh nhất', 'Group 2 has the most students', 'Đúng rồi. Bảng không ghi số học sinh.', 'Right. The table does not show students.', true),
+        o('Cả ba tổ thu được 56 chai', 'All three collected 56 bottles', '18 + 22 + 16 = 56, nên câu này suy ra được từ bảng.', '18 + 22 + 16 = 56, so this comes from the table.')
+      ], 'Bảng chỉ ghi số chai nhựa, không ghi số học sinh mỗi tổ.', 'The table only lists bottles collected, not how many students are in each group.'),
+      q('t3-dc-savings', 'real-world', 'Hoa tiết kiệm ba tuần là 15 000 đ, 20 000 đ và 25 000 đ. Tổng mấy đồng?', "Hoa's savings: Week 1 is 15,000 d, Week 2 is 20,000 d, Week 3 is 25,000 d. What is the total?", [
+        o('35 000 đồng', '35,000 dong', '15 000 + 20 000 = 35 000 mới là hai tuần đầu. Con cộng thêm 25 000 nữa.', "35,000 is only the first two weeks. Add Week 3's 25,000 dong."),
+        o('50 000 đồng', '50,000 dong', '15 + 20 + 25 = 60, nên tổng là 60 000 đồng.', '15 + 20 + 25 = 60, so the total is 60,000 dong.'),
+        o('10 000 đồng', '10,000 dong', '25 000 − 15 000 là phần hơn kém. Hỏi tổng thì con cộng cả ba tuần.', 'Subtracting gives the difference. Add all three weeks for the total.'),
+        o('60 000 đồng', '60,000 dong', 'Đúng rồi. 15 000 + 20 000 + 25 000 = 60 000.', 'Right. 15,000 + 20,000 + 25,000 = 60,000.', true)
+      ], 'Cả ba tuần Hoa tiết kiệm 15 000 + 20 000 + 25 000 = 60 000 đồng.', 'In all three weeks Hoa saved 15,000 + 20,000 + 25,000 = 60,000 dong.')
     ] },
     { title: { vi: 'Phần 2 · Khả năng xảy ra của một sự kiện (Bài 74)', en: 'Part 2 · How likely is an event? (Lesson 74)' }, items: [
       q('t3-certain', 'explain', 'Hộp có 5 viên bi đỏ như hình. Không nhìn, con lấy ra 1 viên. Khả năng lấy được viên bi đỏ là thế nào?', 'The box has 5 red marbles. Without looking, you take 1. "You get a red marble" is…', [
@@ -208,6 +246,7 @@
     'm3-numbers-100000': 't3-read-num t3-prev t3-order5',
     'm3-muldiv-100000': 't3-notebooks',
     'm3-data-tables': 't3-trees-most t3-trees-total t3-trees-diff t3-tally t3-toys',
+    'm3-data-compare': 't3-dc-fewest t3-dc-conclude t3-dc-savings',
     'm3-chance': 't3-certain t3-impossible t3-possible',
     'm3-perimeter-area': 't3-area-review t3-square-review'
   };

@@ -66,7 +66,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 
 | Đề | Số câu | Thời gian | Điểm |
 |---|---|---|---|
-| Toán 3 | 17 câu trắc nghiệm (1 câu mượn từ bài "Thu thập, đọc và so sánh số liệu"), 12 câu có hình (bảng số liệu, vạch kiểm đếm, đồ chơi, hộp bi, hình chữ nhật, hình vuông, chai nước) | 30 phút | 10 điểm trắc nghiệm |
+| Toán 3 | 20 câu trắc nghiệm (1 câu mượn từ bài "Thu thập, đọc và so sánh số liệu"; 3 câu của bài "Nhận xét về số liệu trong bảng", thêm 08/12/2026), 13 câu có hình (bảng số liệu, bảng bút màu, vạch kiểm đếm, đồ chơi, hộp bi, hình chữ nhật, hình vuông, chai nước) | 30 phút | 10 điểm trắc nghiệm |
 | Tự nhiên và Xã hội 3 | 16 câu trắc nghiệm (3 câu mượn từ bài "Ngày và đêm"), 6 câu có hình (Trái Đất từ vũ trụ, núi – đồi – đồng bằng, ruộng lúa, sông và hồ, tám hành tinh, Trái Đất quay) | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 22 câu trắc nghiệm (13 câu hình khối, 9 câu ôn tập cuối năm) + 3 bài tự luận (hộp sữa, khối gỗ lăng trụ, chia theo tỉ lệ 3 : 4 : 5) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (bảng chiều cao cây đậu, lá bỏng, thuỷ tức nảy chồi, hoa cắt dọc đánh số) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |

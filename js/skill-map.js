@@ -70,6 +70,9 @@
     S('ms-unit', 'm3-measure', 'chọn đơn vị và đọc dụng cụ đo', 'choosing a unit and reading a measuring tool', 'p-sort p-error p-whatif p-heavy p-order a-balance a-fever a-sort'),
     S('dt-read', 'm3-data-tables', 'tìm đúng ô trong bảng số liệu', 'finding the right cell in a data table', 'c-address p-apple p-swap p-move p-sort p-equal-two p-add a-pick m3-dt-whatif-new-row a-limit'),
     S('dt-calc', 'm3-data-tables', 'đếm vạch và tính với số liệu trong bảng', 'counting tallies and working with table data', 'c-tally p-total p-fives a-diff a-total'),
+    /* m3-data-compare: một kỹ năng "nhận xét" cho mọi câu của bài. Ý "so sánh, hơn kém, tổng" của bản soạn (dc-compare) GỘP vào dt-calc:
+     * câu đề thi loại đó gắn dt-calc (exam:toan3-t5); câu trong bài vẫn ở dc-conclude vì một kỹ năng chỉ thuộc một bài. */
+    S('dc-conclude', 'm3-data-compare', 'so sánh và rút ra nhận xét đúng từ bảng số liệu', 'comparing and drawing valid conclusions from a table', 'c-books-total c-books-kind p-connect p-notebooks p-flowers p-trees-more p-school-way p-icecream p-oranges a-canteen a-reading a-sport'),
     S('ch-kind', 'm3-chance', 'chắc chắn, có thể hay không thể', 'certain, possible or impossible', 'c-kind c-spin p-kind p-few p-spin p-cards p-sort a-prize a-yellow'),
     S('ch-make', 'm3-chance', 'đổi đồ vật để được khả năng cần có', 'changing the box to get the chance you want', 'c-make p-make p-whatif p-remove a-fair a-self'),
     S('n4-read', 'm3-numbers-10000', 'đọc, viết và phân tích số có bốn chữ số', 'reading, writing and splitting four-digit numbers', 'c-trade p-read p-write p-expand p-whatif a-money'),
@@ -109,7 +112,7 @@
       'n5-round': 't3-round1000 t3-round10000', 'o5-add': 't3-add5 t3-mental', 'o5-sub': 't3-sub5 t3-rice', 'o5-story': 't3-missing5 t3-weeks t3-sign-sum' }),
     'exam:toan3-t4': T({ 'ck-read': 't3-clock-kem t3-clock-digital', 'ck-dur': 't3-clock-duration', 'ck-cal': 't3-cal-8 t3-cal-apr t3-month30 t3-august',
       'mo-count': 't3-wallet t3-tickets', 'mo-change': 't3-change', 'm5-mul': 't3-mul5 t3-tanks', 'm5-div': 't3-div5 t3-div-rem5 t3-seedlings t3-check-div' }),
-    'exam:toan3-t5': T({ 'dt-read': 't3-trees-most', 'dt-calc': 't3-trees-total t3-trees-diff t3-tally t3-toys', 'n5-read': 't3-read-num t3-prev',
+    'exam:toan3-t5': T({ 'dt-read': 't3-trees-most', 'dt-calc': 't3-trees-total t3-trees-diff t3-tally t3-toys t3-dc-fewest t3-dc-savings', 'dc-conclude': 't3-dc-conclude', 'n5-read': 't3-read-num t3-prev',
       'n5-compare': 't3-order5', 'm5-div': 't3-notebooks', 'pa-area': 't3-area-review', 'pa-peri': 't3-square-review', 'ms-convert': 't3-bottles',
       'ex-order': 't3-expr', 'ch-kind': 't3-certain t3-impossible t3-possible' }),
     'exam:toan7-t1': T({ 'prop-cross': 'm7-is-prop m7-find-x m7-from-product m7-solve-dec m7-lemonade m7-swap', 'prop-share': 'm7-sum m7-diff m7-books m7-chain m7-ages',
@@ -443,7 +446,7 @@
     'mo-count': 'T3-DL-1', 'ck-cal': 'T3-DL-1', 'ms-unit': 'T3-DL-2', 'ck-read': 'T3-DL-2',
     'ms-convert': 'T3-DL-3', 'km-convert': 'T3-DL-3', 'km-unit': 'T3-DL-3', 'pa-peri': 'T3-DL-3', 'pa-area': 'T3-DL-3', 'pa-which': 'T3-DL-3',
     'ck-dur': 'T3-DL-3', 'mo-change': 'T3-DL-3',
-    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2', 'ch-kind': 'T3-XS-1', 'ch-make': 'T3-XS-1'
+    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2', 'dc-conclude': 'T3-TK-3', 'ch-kind': 'T3-XS-1', 'ch-make': 'T3-XS-1'
   };
   toan3.forEach(function (s) { s.yccd = yccdOf3[s.id] || null; });
 
