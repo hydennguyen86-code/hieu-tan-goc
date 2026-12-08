@@ -36,10 +36,17 @@ class AssetPaths(unittest.TestCase):
         import re as _re
         for src in _re.findall(r'<script src="([^"]+)"', (ROOT / "index.html").read_text(encoding="utf-8")):
             self.assertIsNotNone(origin.asset_path(ROOT, "/" + src), src)
+        # every stylesheet and every font file it points to must be served too (Be Vietnam Pro, PR font)
+        for href in _re.findall(r'<link rel="stylesheet" href="([^"]+)"', (ROOT / "index.html").read_text(encoding="utf-8")):
+            self.assertIsNotNone(origin.asset_path(ROOT, "/" + href), href)
+        fonts = _re.findall(r"url\(\.\./(fonts/[^)]+)\)", (ROOT / "css/fonts.css").read_text(encoding="utf-8"))
+        self.assertEqual(len(fonts), 18)
+        for font in fonts:
+            self.assertIsNotNone(origin.asset_path(ROOT, "/" + font), font)
         for path in (
             "/.git/config", "/docs/BRIEF.md", "/gold-relay.py", "/js/", "/package.json",
             "/tests/core.test.js", "/js/../gold-relay.py", "/js/%2e%2e/gold-relay.py",
-            "/vendor/ts-fsrs.LICENSE", "/lessons/p7-magnet/../../gold-relay.py", "/exams/../gold-relay.py",
+            "/vendor/ts-fsrs.LICENSE", "/fonts/be-vietnam-pro-OFL.txt", "/fonts/", "/lessons/p7-magnet/../../gold-relay.py", "/exams/../gold-relay.py",
         ):
             with self.subTest(path=path):
                 self.assertIsNone(origin.asset_path(ROOT, path))

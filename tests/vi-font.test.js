@@ -31,7 +31,7 @@ test('mọi chữ trong bài, js, css, html đều ở dạng NFC', () => {
   assert.strictEqual(bad.join('\n'), '');
 });
 
-test('phông có Roboto và Noto Sans trước system-ui', () => {
+test('phông có Be Vietnam Pro, Roboto và Noto Sans trước system-ui', () => {
   const css = fs.readFileSync(path.join(ROOT, 'css/app.css'), 'utf8');
   const m = css.match(/--font:([^;]+);/);
   assert.ok(m, 'thiếu --font');
@@ -39,4 +39,15 @@ test('phông có Roboto và Noto Sans trước system-ui', () => {
   const sys = stack.indexOf('system-ui');
   assert.ok(stack.indexOf('Roboto') > -1 && stack.indexOf('Roboto') < sys);
   assert.ok(stack.indexOf('"Noto Sans"') > -1 && stack.indexOf('"Noto Sans"') < sys);
+  assert.ok(stack.indexOf('"Be Vietnam Pro"') > -1 && stack.indexOf('"Be Vietnam Pro"') < stack.indexOf('Roboto'));
+});
+
+test('Be Vietnam Pro: đủ tệp woff2 cho tiếng Việt, có giấy phép, index.html nạp fonts.css', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'css/fonts.css'), 'utf8');
+  const files = [...css.matchAll(/url\(\.\.\/(fonts\/[^)]+)\)/g)].map((m) => m[1]);
+  assert.strictEqual(files.length, 18);
+  for (const f of files) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
+  assert.ok(files.some((f) => /vietnamese-800/.test(f)));
+  assert.ok(fs.existsSync(path.join(ROOT, 'fonts/be-vietnam-pro-OFL.txt')));
+  assert.match(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), /href="css\/fonts\.css"/);
 });

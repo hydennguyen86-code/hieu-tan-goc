@@ -28,12 +28,13 @@ FAMILY_SPEC.loader.exec_module(family)
 ASSETS = re.compile(
     r"/(?:css/[a-z0-9-]+\.css|js/[a-z0-9-]+\.js|lessons/manifest\.js|"
     r"lessons/[a-z0-9]+(?:-[a-z0-9]+)*/(?:lesson|widgets)\.js|exams/[a-z0-9]+(?:-[a-z0-9]+)*\.js|drills/[a-z0-9]+(?:-[a-z0-9]+)*\.js|"
-    r"vendor/ts-fsrs\.umd\.js)"
+    r"vendor/ts-fsrs\.umd\.js|fonts/be-vietnam-pro-(?:latin|latin-ext|vietnamese)-[0-9]{3}-normal\.woff2)"
 )
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
+    ".woff2": "font/woff2",
 }
 GOLD_PATHS = {gold.SUMMARY_PATH, *gold.PROFILE_PATHS}
 PROGRESS_PATHS = {"/api/progress/" + profile: profile for profile in gold.PROFILES}
