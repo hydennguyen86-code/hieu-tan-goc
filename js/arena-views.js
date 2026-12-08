@@ -108,6 +108,8 @@
         : { vi: 'Chưa có API key. Trên máy chủ, mở file API-KEY.txt trong thư mục Smartlearn, dán key, lưu, rồi tải lại trang này.', en: 'No API key yet. On the server, open API-KEY.txt in the Smartlearn folder, paste the key, save, then reload this page.' })])
         : h('div.fb.fb-info', null, [ui.icon('lock', 20), bi(t('aiWarn'))]),
       A.hosted() ? null : h('div.row', null, [h('label', { text: 'API key' }), key, h('label', { text: 'Model' }), model]),
+      A.hosted() && KL.family.aiLocal ? h('div.row', { 'data-ai-engine-row': '1' }, [bi(t('aiEngine'), 'label'), h('select.text-input', { 'data-role': 'ai-engine', onchange: function (e) { A.save({ engine: e.target.value }); say(true, t('aiEngineSaved')); } },
+        ['auto', 'local', 'claude'].map(function (k) { return h('option', { value: k, selected: s.engine === k ? true : null, text: I.plain(t('aiEngine_' + k)) }); })), bi(t('aiEngineNote'), 'p', 'muted small')]) : null,
       h('label.switch', null, [grade, bi(t('aiExplainOpt'))]),
       h('div.row', null, [
         A.hosted() ? null : ui.button(t('save'), { kind: 'primary', act: 'ai-save', onClick: function () { var patch = { model: model.value.trim() || A.DEFAULTS.model, gradeExplain: grade.checked }; if (key.value.trim()) patch.key = key.value.trim(); A.save(patch); rerender(); } }),

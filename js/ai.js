@@ -12,7 +12,7 @@
   'use strict';
   var KL = root.KL = root.KL || {};
   var KEY = 'kl.ai', CACHE = 'kl.ai.cache';
-  var DEFAULTS = { key: '', model: 'claude-sonnet-5-5', version: '2023-06-01', workspace: '', gradeExplain: false, dailyLimit: 20 };
+  var DEFAULTS = { key: '', model: 'claude-sonnet-5-5', version: '2023-06-01', workspace: '', gradeExplain: false, dailyLimit: 20, engine: 'auto' };   // engine (family server only): auto = local model first, local, claude
   var URL_ = 'https://api.anthropic.com/v1/messages';
 
   function be() { if (ai.backend) return ai.backend; try { return root.localStorage || null; } catch (e) { return null; } }
@@ -80,17 +80,19 @@
       if (!KL.family.ai) return Promise.reject(fail('nokey', 'Chưa có API key trên máy chủ. Dán key vào file API-KEY.txt rồi tải lại trang.', 'No API key on the server yet. Paste it into API-KEY.txt and reload.'));
       if (!token) return Promise.reject(fail('auth', 'Cần nhập mã PIN trước.', 'Enter a PIN first.'));
       if (opts.cacheKey && u.items[opts.cacheKey]) return Promise.resolve(u.items[opts.cacheKey].text);
-      if (u.count >= s.dailyLimit) return Promise.reject(fail('limit', 'Hôm nay đã dùng hết ' + s.dailyLimit + ' lượt gọi AI. Mai thử lại nhé.', 'Today\'s limit of ' + s.dailyLimit + ' AI calls is used up. Try again tomorrow.'));
-      u.count++; write(CACHE, u);
+      var localOnly = KL.family.aiLocal && s.engine === 'local';   // the home model costs nothing: no daily quota
+      if (!localOnly && u.count >= s.dailyLimit) return Promise.reject(fail('limit', 'Hôm nay đã dùng hết ' + s.dailyLimit + ' lượt gọi AI. Mai thử lại nhé.', 'Today\'s limit of ' + s.dailyLimit + ' AI calls is used up. Try again tomorrow.'));
+      if (!localOnly) { u.count++; write(CACHE, u); }
       return f('/api/ai', { method: 'POST', cache: 'no-store', credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ system: opts.system, user: opts.user, max_tokens: Math.min(1000, opts.maxTokens || 700) }) })
+        body: JSON.stringify({ system: opts.system, user: opts.user, max_tokens: Math.min(1000, opts.maxTokens || 700), engine: KL.family.aiLocal ? s.engine : 'claude' }) })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (j) {
             if (res.ok && typeof j.text === 'string') {
               if (opts.cacheKey) { var c = ai.usage(); c.items[opts.cacheKey] = { text: j.text, t: KL.now().toISOString() }; write(CACHE, c); }
               return j.text;
             }
+            if (j.error === 'local' || j.error === 'nolocal') throw fail('local', 'AI trong máy chưa trả lời được (Ollama chưa chạy?). Thử lại sau, hoặc chọn "Claude dự phòng" ở trang Bố mẹ.', 'The local AI did not answer (is Ollama running?). Try again later or allow the Claude fallback on the Parents page.');
             if (j.error === 'nokey') throw fail('nokey', 'Chưa có API key trên máy chủ. Dán key vào file API-KEY.txt.', 'No API key on the server yet.');
             if (j.error === 'auth') throw fail('auth', 'API key trong file API-KEY.txt không đúng hoặc hết hạn.', 'The API key in API-KEY.txt is wrong or expired.');
             if (res.status === 429 || j.error === 'rate' || j.error === 'limit') throw fail('rate', 'AI đang bận hoặc đã dùng hết lượt hôm nay. Thử lại sau.', 'The AI is busy or today\'s calls are used up. Try later.');
@@ -160,11 +162,23 @@
     },
 
     /** Optional: short feedback on the child's own 1-2 sentence explanation of why their choice was wrong. Resolves text or rejects. */
+    /** Type 'open' questions: comment on the child's own answer against the author's key points (never a score). */
+    gradeOpen: function (ctx) {
+      var system = 'Bạn là giáo viên kiên nhẫn. Học sinh lớp ' + ctx.grade + ' vừa tự trả lời một câu hỏi bằng lời của mình. ' +
+        'Hãy phản hồi tối đa 3 câu ngắn, nói trực tiếp với học sinh và gọi học sinh là "con". ' +
+        'Câu 1: khen MỘT ý chính mà câu trả lời của con thật sự có (so từng ý chính với đúng chữ con viết). Nếu con chưa có ý chính nào đúng, chỉ khen con đã chịu khó tự viết, KHÔNG khen nội dung. ' +
+        'Câu 2–3: nếu con viết sai điều gì thì nói nhẹ nhàng chỗ sai; rồi gợi ý MỘT ý chính con còn thiếu. Không nhắc ý con chưa viết như thể con đã viết. ' +
+        'Viết tiếng Việt tự nhiên như người Việt nói với trẻ, câu ngắn, từ quen thuộc, đúng thuật ngữ SGK Kết nối tri thức. Không chấm điểm. Chỉ dựa vào các ý chính và câu mẫu được cung cấp. Viết văn bản thuần (viết hoa đầu câu như bình thường), không dùng dấu ** hay ký hiệu định dạng, không quá 60 từ.';
+      var user = JSON.stringify({ question: ctx.question, keyPoints: ctx.points, modelAnswer: ctx.model, studentAnswer: ai.scrub(String(ctx.text).slice(0, 600)) });
+      return ai.call({ system: system, user: user, maxTokens: 220 });
+    },
     gradeExplanation: function (ctx) {
       var system = 'Bạn là giáo viên kiên nhẫn. Học sinh lớp ' + ctx.grade + ' vừa chọn sai, đã đọc phần phân tích, rồi tự giải thích lại bằng lời vì sao lựa chọn của mình sai. ' +
         'Hãy phản hồi tối đa 2 câu ngắn, nói trực tiếp với học sinh và gọi học sinh là "con": cho con biết con đã nắm được ý chính chưa, thiếu ý nào thì bổ sung một ý. ' +
         'Viết tiếng Việt tự nhiên như người Việt nói với trẻ, không văn dịch từ tiếng Anh: câu ngắn, mỗi câu một ý, từ ngữ quen thuộc, dùng đúng thuật ngữ SGK Kết nối tri thức và giải thích bằng lời thường. ' +
-        'KHÔNG tiết lộ đáp án đúng của câu hỏi. Chỉ dựa vào phần phân tích được cung cấp.';
+        'TUYỆT ĐỐI KHÔNG nói ra đáp án đúng hay lý do đúng của câu hỏi (con sẽ phải tự chọn lại): chỉ nói lựa chọn của con sai ở đâu và gợi con nghĩ theo hướng nào. ' +
+        'Chỉ khen điều con thật sự viết. Nếu con viết "không biết" hoặc quá ngắn, không khen nội dung: chỉ động viên và gợi con đọc lại phần phân tích. ' +
+        'Chỉ dựa vào phần phân tích được cung cấp. Viết văn bản thuần (viết hoa đầu câu như bình thường), không dùng dấu ** hay ký hiệu định dạng.';
       var user = JSON.stringify({ question: ctx.question, chosenWrong: ctx.chosen, analysis: ctx.analysis, studentExplanation: ai.scrub(String(ctx.text).slice(0, 400)) });
       return ai.call({ system: system, user: user, maxTokens: 160 });
     }

@@ -111,7 +111,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-heat', version: 5, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-heat', version: 6, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Con đọc nhiệt kế °C, thấy nhiệt chạy từ cốc nóng sang cốc lạnh, và biết kim loại dẫn nhiệt tốt còn nhựa, gỗ dẫn nhiệt kém.',
       'Read a thermometer in °C, watch heat move from the hot cup to the cold one, and see that metal conducts heat well while plastic and wood do not.'),
     terms: [
@@ -230,7 +230,38 @@
             choice(q('Cốc kim loại', 'The metal cup'), q('Kim loại dẫn nhiệt tốt, nên nhiệt chạy ra thành cốc rất nhanh.', 'Metal conducts heat well, so heat reaches the outer wall fast.'), true),
             choice(q('Cốc sứ', 'The ceramic cup'), q('Sứ dẫn nhiệt kém nên thành cốc ấm chậm hơn.', 'Ceramic conducts heat poorly, so its wall warms slowly.')),
             choice(q('Hai cốc nóng tay như nhau', 'Both warm the hand the same'), q('Cùng nước nóng nhưng vỏ cốc khác vật liệu nên khác độ nóng.', 'Same water, but the cup walls are different materials, so they feel different.'))
-          ], q('Vật liệu làm vỏ quyết định tay con thấy nóng nhanh hay chậm.', 'The material of the wall decides how fast a hand feels the heat.'))
+          ], q('Vật liệu làm vỏ quyết định tay con thấy nóng nhanh hay chậm.', 'The material of the wall decides how fast a hand feels the heat.')),
+          {
+            id: "a-own",
+            type: "open",
+            kind: "real-world",
+            prompt: {
+              vi: "Trời lạnh, con cầm cốc sữa nóng một lúc. Tay con ấm lên, còn sữa thì sao? Nhiệt đã đi từ đâu sang đâu?",
+              en: "On a cold day you hold a cup of hot milk for a while. Your hands get warm. What happens to the milk? Where did the heat go?"
+            },
+            points: [
+              {
+                vi: "Nhiệt đi từ vật nóng sang vật lạnh",
+                en: "Heat goes from hot to cold"
+              },
+              {
+                vi: "Nhiệt đi từ cốc sữa sang tay con",
+                en: "Heat goes from the cup of milk into your hands"
+              },
+              {
+                vi: "Tay ấm lên, sữa nguội dần",
+                en: "Your hands warm up and the milk cools down"
+              }
+            ],
+            model: {
+              vi: "Cốc sữa nóng hơn tay con. Nhiệt đi từ nóng sang lạnh, nên nhiệt đi từ cốc sữa sang tay. Tay con ấm lên, còn sữa nguội dần.",
+              en: "The milk is hotter than your hands. Heat goes from hot to cold, so it moves from the cup into your hands. Your hands warm up and the milk cools down."
+            },
+            explain: {
+              vi: "Nhiệt luôn đi từ vật nóng hơn sang vật lạnh hơn, đến khi hai vật bằng nhiệt độ.",
+              en: "Heat always moves from the hotter thing to the colder one, until both are the same temperature."
+            }
+          }
         ],
         mission: q('Làm cùng bố mẹ: pha một bát nước ấm, tay nhúng vào thấy dễ chịu. Đặt thìa nhựa và thìa kim loại vào 2 phút, rồi sờ nhẹ hai cán. Không dùng nước sôi, không nghịch nhiệt kế thuỷ ngân.', 'Do this with a parent: make a bowl of warm water that feels nice on your hand. Rest a plastic and a metal spoon in it for 2 minutes, then touch both handles lightly. No boiling water, and never play with a mercury thermometer.')
       },

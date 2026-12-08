@@ -18,7 +18,7 @@
     S('b7-mt-energy', 'b7-metabolism', 'chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác', 'energy conversion: energy changing from one form to another', 'c-energy p-connect-photo p-run-hungry a-sort-role'),
     S('b7-ps-equation', 'b7-photosynthesis', 'nguyên liệu và sản phẩm của quang hợp', 'what photosynthesis takes in and gives out', 'c-wood p-sort p-soil-error a-fishtank'),
     S('b7-ps-leaf', 'b7-photosynthesis', 'vì sao lá là nơi quang hợp chính', 'why the leaf is the main place of photosynthesis', 'p-water-path p-cactus p-stomata-count'),
-    S('b7-ps-factors', 'b7-photosynthesis', 'các yếu tố ảnh hưởng đến quang hợp', 'the factors that affect photosynthesis', 'c-greenhouse p-lamp p-saturate a-shade a-density a-indoor'),
+    S('b7-ps-factors', 'b7-photosynthesis', 'các yếu tố ảnh hưởng đến quang hợp', 'the factors that affect photosynthesis', 'c-greenhouse p-lamp p-saturate a-shade a-density a-indoor a-own'),
     S('b7-resp-process', 'b7-respiration', 'chất vào, chất ra và nơi diễn ra hô hấp tế bào', 'what goes in and out of cell respiration, and where it happens', 'c-products p-in-out p-where a-run'),
     S('b7-resp-link', 'b7-respiration', 'quan hệ giữa quang hợp và hô hấp', 'how photosynthesis and respiration depend on each other', 'c-depend p-error p-order p-photo a-bedroom'),
     S('b7-resp-store', 'b7-respiration', 'dùng hô hấp để giải thích cách bảo quản nông sản', 'using respiration to explain how to store crops', 'c-peanuts p-wet p-co2 a-soil a-store'),
