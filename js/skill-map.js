@@ -3,7 +3,7 @@
  *     (The Toán 7 skills live in js/today.js, SKILLS; both tables use the same shape and the same ids everywhere.)
  *   KL.skillMap.tags: questions outside the lessons that test one of those skills:
  *     'exam:<mock exam id>' -> { <question key>: <skill id> }   (exams/*.js, own questions; borrowed ones keep their lesson's skill)
- *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js, drills/toan7-on-tap.js, drills/hoahoc7-on-tap.js)
+ *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js, drills/toan7-on-tap.js, drills/hoahoc7-on-tap.js, drills/vatly7-on-tap.js)
  *   A question that is not tagged stays untagged on purpose: its topic has no lesson yet (see docs/LO-TRINH-TOAN.md, "Vùng thiếu").
  *   KL.skillMap.clusters: the groups "Con đang ở đâu?" (js/today-path.js) asks about first, per course.
  * tests/skill-map.test.js checks every id here against the real lessons, exams and drill sets.
@@ -174,7 +174,12 @@
     /* Ôn tập kỹ năng Hoá học 7 (drills/hoahoc7-on-tap.js, nguồn cau-de-khtn7/cau-de-hoa7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
     'luyen-on-nguyen-tu': T({ 'c7-atom-parts': 'c7-atom-parts-de1 c7-atom-parts-de2', 'c7-atom-mass': 'c7-atom-mass-de1 c7-atom-mass-de2', 'c7-element-id': 'c7-element-id-de1 c7-element-id-de2', 'c7-element-table': 'c7-element-table-de1 c7-element-table-de2', 'c7-table-layout': 'c7-table-layout-de1 c7-table-layout-de2' }),
     'luyen-on-phan-tu-lien-ket': T({ 'c7-substance': 'c7-substance-de1 c7-substance-de2', 'c7-bond-model': 'c7-bond-model-de1 c7-bond-model-de2', 'c7-substance-properties': 'c7-substance-properties-de1 c7-substance-properties-de2', 'c7-bond-ion': 'c7-bond-ion-de1 c7-bond-ion-de2', 'c7-bond-share': 'c7-bond-share-de1 c7-bond-share-de2' }),
-    'luyen-on-hoa-tri': T({ 'c7-valence-read': 'c7-valence-read-de1 c7-valence-read-de2', 'c7-formula-build': 'c7-formula-build-de1 c7-formula-build-de2', 'c7-mass-percent': 'c7-mass-percent-de1 c7-mass-percent-de2', 'c7-valence-from-formula': 'c7-valence-from-formula-de1 c7-valence-from-formula-de2', 'c7-formula-write-ratio': 'c7-formula-write-ratio-de1 c7-formula-write-ratio-de2', 'c7-formula-check-error': 'c7-formula-check-error-de1 c7-formula-check-error-de2' })
+    'luyen-on-hoa-tri': T({ 'c7-valence-read': 'c7-valence-read-de1 c7-valence-read-de2', 'c7-formula-build': 'c7-formula-build-de1 c7-formula-build-de2', 'c7-mass-percent': 'c7-mass-percent-de1 c7-mass-percent-de2', 'c7-valence-from-formula': 'c7-valence-from-formula-de1 c7-valence-from-formula-de2', 'c7-formula-write-ratio': 'c7-formula-write-ratio-de1 c7-formula-write-ratio-de2', 'c7-formula-check-error': 'c7-formula-check-error-de1 c7-formula-check-error-de2' }),
+    /* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js, nguồn cau-de-ly7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
+    'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
+    'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2' }),
+    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2' }),
+    'luyen-on-ly7-tu': T({ 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
   };
 
   /* "Con đang ở đâu?": per course, the clusters asked first (in this order), each with the skills it checks. A cluster is used only if
