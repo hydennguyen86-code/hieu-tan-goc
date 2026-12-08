@@ -34,7 +34,7 @@
     S('p7-em-poles', 'p7-electromagnet', 'xác định và đổi cực nam châm điện', 'finding and reversing electromagnet poles', 'c-needle p-flip p-connect a-compass')
   ];
   var hoa = [
-    S('c7-atom-parts', 'c7-atom', 'đếm hạt và giải thích nguyên tử trung hòa', 'counting particles and explaining neutral atoms', 'c-count c-oxygen p-neutral p-error p-neutron p-aluminium a-balloon a-carbon'),
+    S('c7-atom-parts', 'c7-atom', 'đếm hạt và giải thích nguyên tử trung hòa', 'counting particles and explaining neutral atoms', 'c-count c-oxygen p-neutral p-error c7-at-err-neutron-element p-neutron c7-at-whatif-add-proton p-aluminium a-balloon a-carbon'),
     S('c7-atom-mass', 'c7-atom', 'khối lượng và mô hình nguyên tử', 'atomic mass and models', 'p-mass p-sort a-microscope'),
     S('c7-element-id', 'c7-elements', 'xác định nguyên tố từ số proton và kí hiệu', 'identifying elements by protons and symbols', 'c-symbol p-plus-one p-symbol p-count p-same-element p-kinds a-cell a-salt'),
     S('c7-element-table', 'c7-elements', 'đọc thông tin nguyên tố trong bảng tuần hoàn', 'reading element information in the periodic table', 'c-place p-mass-order p-family a-balloon'),

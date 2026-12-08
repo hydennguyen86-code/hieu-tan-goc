@@ -207,6 +207,53 @@
     arrow(162, 96, 238, 96, MUTED, 4) + lab(200, 70, '+1 proton', '+1 proton', RED, 17) +
     lab(96, 184, 'carbon', 'carbon', INK, 20) + lab(304, 184, 'nitrogen', 'nitrogen', INK, 20), 210);
 
+  /* ---------- Added 08/12/2026 (idea only from PhET Build an Atom and OpenSciEd 7.1, CC BY-NC 4.0; words and pictures our own) ---------- */
+  var ORANGE = '#ea580c', GREEN = '#15803d';
+  var DIAG = { size: 18, weight: 800, fill: MUTED, anchor: 'end' };
+  /* a nucleus drawn as rows of at most 5 particles, protons and neutrons alternating */
+  function nucleus(cx, cy, p, n, r) {
+    var total = p + n, rows = [], k, s = '', kinds = [], pp = p, nn = n;
+    for (k = 0; k < total; k++) { if ((k % 2 === 0 && pp > 0) || nn === 0) { kinds.push('p'); pp--; } else { kinds.push('n'); nn--; } }
+    var nRows = Math.ceil(total / 5), left = total;
+    for (k = 0; k < nRows; k++) { var c = Math.ceil(left / (nRows - k)); rows.push(c); left -= c; }
+    var idx = 0;
+    rows.forEach(function (c, i) {
+      var y = cy + (i - (nRows - 1) / 2) * r * 1.8;
+      for (var j = 0; j < c; j++) { s += particle(+(cx + (j - (c - 1) / 2) * r * 2).toFixed(1), +y.toFixed(1), kinds[idx++], r); }
+    });
+    return s;
+  }
+  /* why: what changes when you change one kind of particle */
+  var picThree = (function () {
+    var cols = [
+      { x: 4, kind: 'p', stroke: RED, fill: '#fef2f2', a: ['Thêm 1 p⁺', 'Add 1 p⁺'], b: ['Đổi nguyên tố', 'New element'] },
+      { x: 136, kind: 'n', stroke: MUTED, fill: '#f1f5f9', a: ['Thêm 1 n⁰', 'Add 1 n⁰'], b: ['Nặng thêm', 'Heavier'] },
+      { x: 268, kind: 'e', stroke: BLUE, fill: '#eff6ff', a: ['Đổi e⁻', 'Change e⁻'], b: ['Mang điện', 'Charged'] }
+    ];
+    return pic(cols.map(function (c) {
+      var cx = c.x + 64;
+      return '<rect x="' + c.x + '" y="12" width="128" height="196" rx="14" fill="' + c.fill + '" stroke="' + c.stroke + '" stroke-width="2.5"/>' +
+        particle(cx, 48, c.kind, c.kind === 'e' ? 14 : 18) + lab(cx, 98, c.a[0], c.a[1], INK, 18) + arrow(cx, 126, cx, 148, c.stroke, 3.5) +
+        lab(cx, 176, c.b[0], c.b[1], c.stroke === MUTED ? INK : c.stroke, 18);
+    }).join(''), 220);
+  })();
+  /* practice what-if: carbon gains one proton */
+  var picAddProton = pic(atom(95, 112, [2, 4], '', 34, 22) + T(95, 118, '6+', '6+', { size: 18, weight: 800, fill: '#7f1d1d' }) + arrow(166, 112, 236, 112, ORANGE, 4) +
+    T(200, 96, '+1 p⁺', '+1 p⁺', { size: 18, weight: 800, fill: ORANGE }) +
+    atom(305, 112, [2, 4], '', 34, 22) + T(305, 118, '7+', '7+', { size: 18, weight: 800, fill: '#7f1d1d' }) + T(380, 122, '?', '?', { size: 30, weight: 900, fill: ORANGE }) +
+    lab(95, 200, 'Carbon: 6p, 6n, 6e', 'Carbon: 6p, 6n, 6e', INK, 18) + lab(305, 200, 'Sau: 7p, 6n, 6e', 'After: 7p, 6n, 6e', INK, 18) +
+    T(386, 26, 'Minh hoạ', 'Diagram', DIAG), 236);
+  /* practice find-error: same 6 protons, 6 or 7 neutrons */
+  var picSameElement = pic(
+    '<rect x="18" y="50" width="170" height="146" rx="14" fill="#fff" stroke="' + GREY + '" stroke-width="2.5"/>' +
+    '<rect x="212" y="50" width="170" height="146" rx="14" fill="#fff" stroke="' + GREY + '" stroke-width="2.5"/>' +
+    nucleus(103, 98, 6, 6, 13) + nucleus(297, 98, 6, 7, 13) +
+    lab(103, 160, 'A: 6p, 6n', 'A: 6p, 6n', INK, 18) + lab(103, 184, '12 amu', '12 amu', INK, 18) +
+    lab(297, 160, 'B: 6p, 7n', 'B: 6p, 7n', INK, 18) + lab(297, 184, '13 amu', '13 amu', INK, 18) +
+    '<path d="M103,204 L103,214 L297,214 L297,204" fill="none" stroke="' + GREEN + '" stroke-width="3" stroke-linejoin="round"/>' +
+    lab(200, 240, 'Cùng 6p → cùng carbon', 'Same 6p → same carbon', GREEN, 18) +
+    T(386, 24, 'Minh hoạ', 'Diagram', DIAG), 268);
+
   /* summary map: the atom in the middle, five branches */
   var mapPic = (function () {
     function boxAt(x, y, inner, vi, en) {
@@ -228,7 +275,7 @@
 
   KL.registerLesson({
     id: 'c7-atom',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Cắt mãi một mẩu nhôm thì tới đâu là hết? Bên trong hạt nhỏ nhất ấy có gì, và vì sao nó gần như rỗng?', en: 'Keep cutting a piece of aluminium: where does it end? What is inside that smallest bit, and why is it almost empty?' },
 
@@ -322,6 +369,9 @@
             { svg: picMass, alt: { vi: 'Hạt nhân carbon có 6 proton và 6 neutron: 6 + 6 = 12 amu. Electron ở ngoài gần như không có khối lượng.', en: 'A carbon nucleus with 6 protons and 6 neutrons: 6 + 6 = 12 amu. The electrons outside add almost no mass.' },
               text: { vi: 'Electron rất nhẹ, nên khối lượng (amu) ≈ số proton + số neutron. Carbon thường gặp: 6 + 6 = 12 amu.', en: 'Electrons are so light that the mass (amu) ≈ protons + neutrons. Common carbon: 6 + 6 = 12 amu.' } }
           ] },
+          { type: 'figure', svg: picThree,
+            alt: { vi: 'Ba cột so sánh tác động khi đổi từng hạt: thêm proton đổi nguyên tố, thêm neutron làm nặng hơn, đổi electron làm nguyên tử mang điện.', en: 'Three columns comparing particle changes: adding a proton changes the element, adding a neutron adds mass, changing electrons gives charge.' },
+            caption: { vi: 'Đổi proton làm đổi tên nguyên tố; đổi neutron chỉ đổi khối lượng; đổi electron làm nguyên tử mang điện.', en: 'Changing protons changes the element; changing neutrons changes mass; changing electrons changes electric charge.' } },
           { type: 'check', question: { id: 'c-count', type: 'mcq',
             prompt: { vi: 'Một nguyên tử trung hoà có 11 proton và 12 neutron. Nó có bao nhiêu electron?', en: 'A neutral atom has 11 protons and 12 neutrons. How many electrons does it have?' },
             options: [
@@ -405,6 +455,17 @@
             ],
             explain: { vi: 'Nguyên tử = hạt nhân rất nhỏ ở giữa + vỏ electron, phần lớn là khoảng trống. Vòng tròn electron là mô hình đơn giản hoá.', en: 'Atom = a tiny nucleus in the middle + electron shells, mostly empty space. Electron rings are a simplified model.' } },
 
+          { id: 'c7-at-err-neutron-element', type: 'mcq', kind: 'find-error',
+            prompt: { vi: 'Thấy nguyên tử A có 6 proton, 6 neutron và nguyên tử B có 6 proton, 7 neutron, Bình kết luận A và B thuộc hai nguyên tố khác nhau. Bình sai ở đâu?', en: 'Seeing atom A (6 protons, 6 neutrons) and atom B (6 protons, 7 neutrons), Binh concludes they are different elements. Where is Binh wrong?' },
+            figure: { svg: picSameElement,
+              alt: { vi: 'Hai hạt nhân đều có 6 proton nhưng A có 6 neutron (12 amu) và B có 7 neutron (13 amu), cùng thuộc nguyên tố carbon.', en: 'Two nuclei both with 6 protons: A has 6 neutrons (12 amu) and B has 7 neutrons (13 amu), both belonging to carbon.' } },
+            options: [
+              { text: { vi: 'Cùng nguyên tố carbon vì đều có 6 proton, chỉ khác khối lượng', en: 'Both are carbon because both have 6 protons; only mass differs' }, correct: true, feedback: { vi: 'Các nguyên tử cùng số proton đều thuộc cùng một nguyên tố. A (12 amu) và B (13 amu) đều là carbon, B chỉ nặng hơn 1 amu.', en: 'Atoms with the same proton count belong to the same element. Both A (12 amu) and B (13 amu) are carbon; B is just 1 amu heavier.' } },
+              { text: { vi: 'Khác nhau vì nguyên tử B mang điện dương lớn hơn nguyên tử A', en: 'They differ because atom B has a stronger positive charge than A' }, feedback: { vi: 'Neutron không mang điện nên thêm 1 neutron không đổi điện tích, và cũng không làm đổi tên nguyên tố.', en: 'Neutrons carry zero charge, so adding a neutron changes neither electric charge nor the element\'s identity.' } },
+              { text: { vi: 'A và B chỉ cùng nguyên tố khi số neutron luôn bằng đúng số proton', en: 'They match only when neutron count equals proton count' }, feedback: { vi: 'Số neutron không cần bằng số proton (ví dụ sodium có 11 proton, 12 neutron). Chỉ cần cùng số proton là cùng nguyên tố.', en: 'Neutrons do not need to equal protons (sodium has 11p, 12n). Matching proton count alone defines the same element.' } }
+            ],
+            explain: { vi: 'Hai nguyên tử có cùng số proton (6p) luôn thuộc cùng nguyên tố carbon; khác số neutron chỉ làm khối lượng nguyên tử khác nhau (12 amu và 13 amu).', en: 'Atoms sharing 6 protons are always carbon; differing neutron counts only change atomic mass (12 amu vs 13 amu).' } },
+
           { id: 'p-neutron', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Một nguyên tử carbon trung hoà (6 proton, 6 neutron, 6 electron) nhận thêm 1 neutron. Điều gì xảy ra?', en: 'A neutral carbon atom (6 protons, 6 neutrons, 6 electrons) gains 1 neutron. What happens?' },
             options: [
@@ -413,6 +474,17 @@
               { text: { vi: 'Mang điện dương, vì hạt nhân có thêm một hạt nên nhiều điện dương hơn', en: 'It turns positive, because the nucleus has one more particle and more positive charge' }, feedback: { vi: 'Chỉ proton mới mang điện dương. Neutron trung hoà nên điện tích vẫn là 0.', en: 'Only protons carry positive charge. A neutron is neutral, so the charge stays 0.' } }
             ],
             explain: { vi: 'Thêm neutron chỉ làm đổi khối lượng, không đổi nguyên tố và không đổi điện tích.', en: 'Neutron: changes the mass, not the element, not the charge.' } },
+
+          { id: 'c7-at-whatif-add-proton', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Đổi từ câu trước: thay vì thêm neutron, ta thêm 1 proton vào hạt nhân nguyên tử carbon (6 proton, 6 neutron, 6 electron). Con đoán điều gì xảy ra?', en: 'Changing the last question: instead of a neutron, add 1 proton to a carbon atom (6 protons, 6 neutrons, 6 electrons). What happens?' },
+            figure: { svg: picAddProton,
+              alt: { vi: 'Sơ đồ biến đổi: từ nguyên tử carbon có 6p, 6n, 6e, thêm 1 proton vào hạt nhân thành 7p, 6n, 6e với dấu hỏi về nguyên tố mới.', en: 'Diagram showing a carbon atom (6p, 6n, 6e) gaining 1 proton to become 7p, 6n, 6e with a question mark for the new element.' } },
+            options: [
+              { text: { vi: 'Biến thành nguyên tố khác (nitrogen, 7 proton) và mang điện dương', en: 'It becomes a new element (nitrogen, 7 protons) with positive charge' }, correct: true, feedback: { vi: 'Số proton tăng từ 6 lên 7 nên nguyên tố đổi từ carbon thành nitrogen; vì 7 proton > 6 electron nên hạt mang điện +1.', en: 'Protons rise from 6 to 7, changing carbon into nitrogen; with 7 protons vs 6 electrons, its charge becomes +1.' } },
+              { text: { vi: 'Vẫn là nguyên tử carbon nhưng nặng hơn một chút và không mang điện', en: 'It stays a carbon atom, just slightly heavier and still neutral' }, feedback: { vi: 'Kết quả đó chỉ đúng khi thêm 1 neutron. Thêm 1 proton làm đổi cả số proton (đổi nguyên tố) lẫn điện tích (+1).', en: 'That happens only when adding a neutron. Adding a proton changes both the element (7 protons) and the charge (+1).' } },
+              { text: { vi: 'Vẫn là carbon nhưng mang điện âm vì hạt nhân có thêm hạt', en: 'It stays carbon with negative charge since the nucleus gained a particle' }, feedback: { vi: 'Proton mang điện dương (+1) và quyết định tên nguyên tố. Khi thành 7 proton, nó không còn là carbon nữa mà là nitrogen.', en: 'Protons are positive (+1) and define the element. At 7 protons, it is nitrogen, not carbon, and has positive charge.' } }
+            ],
+            explain: { vi: 'Chỉ số proton quyết định tên nguyên tố. Thêm 1 proton vào carbon (6p) tạo ra nguyên tố nitrogen (7p), nặng hơn và mang điện +1.', en: 'Proton count defines the element. Adding 1 proton to carbon (6p) produces nitrogen (7p), heavier and with a +1 charge.' } },
 
           { id: 'p-aluminium', type: 'mcq', kind: 'predict',
             prompt: { vi: 'Nguyên tử aluminium (nhôm) có 13 electron. Chúng xếp vào các lớp thế nào?', en: 'An aluminium atom has 13 electrons. How are they arranged in shells?' },
