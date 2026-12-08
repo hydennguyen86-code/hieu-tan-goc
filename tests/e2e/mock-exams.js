@@ -5,6 +5,7 @@
  *  3. Lớp 7: một đề làm quá 45 phút -> kết quả ghi "quá giờ"; tự chấm phần tự luận làm điểm thay đổi.
  *  4. Tháng 2–5 vẫn khóa vào 15/1; bố mẹ bật "Mở sớm" thì các đề mở, bé làm hết đề tháng 2, 3, 4, 5 của cả hai môn và thấy điểm;
  *     câu có bài học liên quan hiện link "Xem lại bài", bấm vào thì mở đúng bài.
+ *  5. Đề "Ôn cuối năm" (toan3-hk2, toan7-hk2): hàng riêng sau Tháng 5, khóa đến 1/5/2027; khi đã mở sớm thì bé làm hết đề và thấy điểm.
  *  Desktop 1280×800 và điện thoại 390×844: không lỗi console, không cuộn ngang.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/mock-exams.js
  * Ảnh chụp: $SHOTS (mặc định docs/screenshots, không đưa vào git).
@@ -120,6 +121,9 @@ async function takeExam(page, viewport, examId, opts) {
       check(/Mở từ ngày 1\/1\/2027/.test(await page.locator('[data-mock-month="1"]').innerText()), 'locked row tells the opening date');
       check(await page.locator('.mock-row-planned').count() === 0, 'every month has its test written');
       for (const m of [2, 3, 4, 5]) check(await page.locator('[data-mock-month="' + m + '"][data-mock-status="locked"]').count() === 1, 'month ' + m + ' is locked in December');
+      check(await page.locator('[data-mock-final][data-mock-status="locked"]').count() === 1, 'the end-of-year review row is locked in December');
+      check(/Ôn cuối năm/.test(await page.locator('[data-mock-final]').innerText()) && /Mở từ ngày 1\/5\/2027/.test(await page.locator('[data-mock-final]').innerText()), 'end-of-year row label and opening date');
+      check(await page.locator('[data-mock-month]').count() === 5, 'still exactly five monthly rows');
       if (shots) await L.shot(page, 'mock-subject-locked-' + kid.grade + '-' + viewport);
       // 2. January 15th 2027: open, take both tests of this grade
       await travel(page, JAN15);
@@ -163,6 +167,14 @@ async function takeExam(page, viewport, examId, opts) {
         await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + c);
         await page.waitForSelector('[data-mock-month="' + m + '"][data-mock-status="done"] [data-mock-best]');
       }
+      // 6. "Ôn cuối năm" of the maths course, opened early too
+      const finalId = kid.courses[0] + '-hk2';
+      await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + kid.courses[0]);
+      await page.waitForSelector('[data-mock-final][data-mock-exam="' + finalId + '"][data-mock-status="new"]');
+      const nFinal = await takeExam(page, viewport, finalId, { shots });
+      console.log(viewport + ' ' + kid.name + ' ' + finalId + ' (end-of-year review): ' + nFinal + ' questions answered, score shown');
+      await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + kid.courses[0]);
+      await page.waitForSelector('[data-mock-final][data-mock-status="done"] [data-mock-best]');
       if (shots) await L.shot(page, 'mock-subject-all-done-' + kid.grade + '-' + viewport);
       // a review link opens its lesson
       await page.goto(page.url().replace(/#.*$/, '') + '#/mock/' + kid.courses[0] + '-t3/1');

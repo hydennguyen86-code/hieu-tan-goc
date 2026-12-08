@@ -287,9 +287,26 @@
     return pic(s, 230);
   })();
 
+
+  /* ---------- apply figure (open-source batch 2): two apple stalls, which price list is proportional? ---------- */
+  var picApples = (function () {
+    var s = '';
+    function stall(x0, vi, en, rows) {
+      var o = rect(x0, 12, 182, 178, '#ffffff', INK, 12, 2.5);
+      o += T(x0 + 91, 42, vi, en, { size: 20, weight: 800, fill: PURPLE });
+      o += ln(x0 + 14, 68, x0 + 168, 68, '#cbd5e1', 2);
+      rows.forEach(function (r, i) { o += L(x0 + 91, 102 + 34 * i, r[0] + ' kg → ' + r[1] + 'k', INK, 20); });
+      return o;
+    }
+    s += stall(12, 'Quầy A', 'Stall A', [[2, 70], [4, 140], [6, 210]]);
+    s += stall(206, 'Quầy B', 'Stall B', [[2, 70], [4, 130], [6, 190]]);
+    s += T(200, 216, 'Minh hoạ: k = nghìn đồng', 'Illustration: k = thousand dong', { size: 18, weight: 800, fill: MUTED });
+    return pic(s, 250);
+  })();
+
   KL.registerLesson({
     id: 'm7-proportional',
-    version: 4,
+    version: 5,
     minutes: 34,
     summary: { vi: 'Vì sao 4 thợ sơn xong tường trong 6 ngày mà 8 thợ lại chỉ mất 3 ngày, chứ không phải 12 ngày.', en: 'Why 4 painters finish a wall in 6 days but 8 painters need only 3 days, not 12.' },
 
@@ -556,6 +573,17 @@
             ],
             wrongFeedback: { vi: 'Cùng độ chua thì số chanh tỉ lệ thuận với số lít: 3/2 = y/6, nên y = 9.', en: 'Same sourness means lemons are directly proportional to litres: 3/2 = y/6, so y = 9.' },
             explain: { vi: '6 lít gấp 3 lần 2 lít, nên số chanh cũng gấp 3: 3 · 3 = 9 quả.', en: '6 litres is 3 times 2 litres, so the lemons are 3 times as many too: 3 · 3 = 9.' } },
+
+          /* open-source batch 2 (IM K-12 grade 7 unit 2, ideas only): check y : x in every column of two price lists */
+          { id: 'm7-prop-apply-apple-table', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Quầy A bán táo: 2 kg 70k, 4 kg 140k, 6 kg 210k. Quầy B: 2 kg 70k, 4 kg 130k, 6 kg 190k. Quầy nào bán theo tỉ lệ thuận?', en: 'Stall A sells apples at 2 kg for 70k, 4 kg for 140k, 6 kg for 210k. Stall B: 2 kg 70k, 4 kg 130k, 6 kg 190k. Which stall is proportional?' },
+            figure: { svg: picApples, alt: { vi: 'Hai bảng giá táo: Quầy A (2 kg 70k, 4 kg 140k, 6 kg 210k); Quầy B (2 kg 70k, 4 kg 130k, 6 kg 190k). Số liệu minh hoạ, k là nghìn đồng.', en: 'Two apple price lists: Stall A (70k, 140k, 210k for 2, 4, 6 kg); Stall B (70k, 130k, 190k). Made-up numbers, k means thousand dong.' } },
+            options: [
+              { text: { vi: 'Chỉ quầy A, với hệ số tỉ lệ 35 nghìn/kg', en: 'Only Stall A, with constant ratio 35k per kg' }, correct: true, feedback: { vi: 'Quầy A có 70 : 2 = 140 : 4 = 210 : 6 = 35 nghìn/kg không đổi. Quầy B có 70 : 2 = 35 nhưng 130 : 4 = 32,5.', en: 'Stall A keeps 70 : 2 = 140 : 4 = 210 : 6 = 35k/kg. Stall B changes from 35 to 130 : 4 = 32.5.' } },
+              { text: { vi: 'Chỉ quầy B, vì mua càng nhiều giá càng rẻ', en: 'Only Stall B, because buying more gets cheaper' }, feedback: { vi: 'Quầy B có ưu đãi giảm đơn giá khi mua nhiều nên tỉ số tiền : kg bị thay đổi, không còn tỉ lệ thuận.', en: 'Stall B lowers the unit price for bulk buys, which changes the cost-per-kg ratio so it is not proportional.' } },
+              { text: { vi: 'Cả hai quầy, vì cứ thêm 2 kg đều tăng tiền', en: 'Both stalls, because adding 2 kg raises the price' }, feedback: { vi: 'Quầy B tăng đều 60 nghìn mỗi 2 kg nhưng không bắt đầu từ 0 nghìn ở 0 kg (2 kg đầu là 70 nghìn), nên tỉ số lệch.', en: 'Stall B adds 60k per extra 2 kg but charges 70k for the first 2 kg, so the cost-per-kg ratio is not constant.' } }
+            ],
+            explain: { vi: 'Quầy A giữ nguyên đơn giá 35 nghìn/kg ở mọi mức mua (tỉ lệ thuận); quầy B giảm đơn giá nên không tỉ lệ thuận.', en: 'Stall A keeps a steady 35k/kg at every weight (proportional); Stall B discounts bulk weight so it is not proportional.' } },
 
           { id: 'a-taxi', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Một hãng taxi (số liệu minh hoạ) tính 10 nghìn đồng lúc mở cửa, sau đó 15 nghìn đồng mỗi km. Tiền taxi có tỉ lệ thuận với số km không?', en: 'A taxi firm (made-up numbers) charges 10 thousand dong to start, then 15 thousand per km. Is the fare directly proportional to the distance?' },

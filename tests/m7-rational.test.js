@@ -159,3 +159,48 @@ test('mission numbers: 4 - (-18) = 22 and -18 - 3 = -21', () => {
   assert.equal(4 - (-18), 22);
   assert.equal(-18 - 3, -21);
 });
+/* ---- open-source ideas, batch 1 (07/12/2026): adding is joining arrows on the number line ---- */
+const blocks = L.steps.why.blocks;
+const arrowFig = blocks.find((b) => b.type === 'figure' && b.id === 'm7-rat-arrow-add');
+const resultX = (svg) => { const m = svg.match(/<circle class="result" data-v="([^"]+)" cx="([^"]+)"/); assert.ok(m, 'result point missing'); return { v: +m[1], x: +m[2] }; };
+
+test('new ids exist: m7-rat-arrow-add (figure), m7-rat-whatif-neg and m7-rat-err-negfrac (checks)', () => {
+  assert.ok(arrowFig, 'figure m7-rat-arrow-add');
+  assert.ok(C['m7-rat-whatif-neg'] && C['m7-rat-err-negfrac']);
+  assert.equal(C['m7-rat-whatif-neg'].kind, 'what-if');
+  assert.equal(C['m7-rat-err-negfrac'].kind, 'find-error');
+  assert.ok(blocks.length <= 14, 'why step has ' + blocks.length + ' blocks');
+});
+
+test('new mcqs have exactly one correct option (the first)', () => {
+  ['m7-rat-whatif-neg', 'm7-rat-err-negfrac'].forEach((id) => {
+    assert.equal(C[id].options.filter((o) => o.correct).length, 1, id);
+    assert.equal(correct(C[id]), 0, id);
+  });
+});
+
+test('independent arithmetic behind the new items', () => {
+  assert.equal(-2 + 5, 3);
+  assert.equal(-2 + (-5), -7);
+  close(-1 / 2 + 1 / 3, -1 / 6);
+  assert.ok(-1 / 2 + 1 / 3 > -1 && -1 / 2 + 1 / 3 < 0);       // between -1 and 0
+  close(-3 / 4 + 1 / 2, -1 / 4);
+  close(-3 / 4 + 2 / 4, -1 / 4);                              // common denominator 4
+  close((-3 + 1) / (4 + 2), -1 / 3);                          // Minh's -2/6 is a different number
+  assert.ok(Math.abs((-3 + 1) / (4 + 2) - (-1 / 4)) > 0.05);
+  // the widget model agrees (sixths): -2 + 5 and -2 + (-5)
+  close(m.dec(m.add(step(-2, 1), step(5, 1))), 3);
+  close(m.dec(m.add(step(-2, 1), step(-5, 1))), -7);
+});
+
+test('result points in the new pictures sit at the right x on their number lines', () => {
+  const a = resultX(arrowFig.svg);                            // -4..5 from x=40 to 364: 36 px per unit, 0 at 184
+  assert.equal(a.v, 3); close(a.x, 184 + 36 * 3, 0.06);
+  assert.ok(/−2 \+ 5 = 3/.test(arrowFig.svg));
+  const n = resultX(C['m7-rat-whatif-neg'].figure.svg);       // -8..2 from x=68 to 368: 30 px per unit, 0 at 308
+  assert.equal(n.v, -7); close(n.x, 98, 0.06);
+  assert.ok(!/>−7</.test(C['m7-rat-whatif-neg'].figure.svg), '-7 must stay unlabelled for the child to predict');
+  const f = resultX(C['m7-rat-err-negfrac'].figure.svg);      // -1..0 from x=56 to 344: 72 px per quarter
+  close(f.v, -1 / 4); close(f.x, 272, 0.06);
+  assert.ok(/−3\/4 \+ 1\/2 ≠ −2\/6/.test(C['m7-rat-err-negfrac'].figure.svg));
+});

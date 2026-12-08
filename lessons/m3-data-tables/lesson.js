@@ -181,11 +181,25 @@
     return s + '</svg>';
   })();
 
+  /* Open-source ideas, batch 2 (IM K-5 grade 3, idea only): the poll gets a new row. Dish names stay in Vietnamese only (no room for an English line). */
+  var picNewRow = (function () {
+    var rows = [['Phở', 7], ['Cơm tấm', 5], ['Bún riêu', 3], ['Hủ tiếu', 5], ['Xôi', 8]], s = '', top = 62, h = 38;
+    s += '<rect x="60" y="10" width="280" height="' + (top - 10 + rows.length * h) + '" rx="8" fill="#fff" stroke="' + MUTED + '" stroke-width="2"/>';
+    s += T(150, 34, 'Món ăn', 'Dish', { size: 22, weight: 800, fill: INK }) + T(290, 34, 'Phiếu', 'Votes', { size: 22, weight: 800, fill: INK });
+    rows.forEach(function (r, i) {
+      var y = top + i * h, isNew = i === rows.length - 1;
+      if (isNew) s += '<rect x="60" y="' + y + '" width="280" height="' + h + '" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' + T(40, y + 27, '+', '+', { size: 26, weight: 800, fill: GREEN });
+      else s += '<line x1="60" y1="' + y + '" x2="340" y2="' + y + '" stroke="#cbd5e1" stroke-width="2"/>';
+      s += T(150, y + 27, r[0], r[0], { size: 22, weight: isNew ? 800 : 600, fill: isNew ? GREEN : INK }) + T(290, y + 27, String(r[1]), String(r[1]), { size: 22, weight: 800, fill: isNew ? GREEN : INK });
+    });
+    return pic(s + '<line x1="240" y1="10" x2="240" y2="' + (top + rows.length * h) + '" stroke="#cbd5e1" stroke-width="2"/>', 266);
+  })();
+
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm3-data-tables',
-    version: 7,
+    version: 8,
     minutes: 22,
     summary: b('Sạp trái cây của cô Ba: buổi nào bán nhiều quả hơn? Kiểm đếm bằng vạch rồi đọc bảng.', 'Co Ba sells fruit at the market: which half of the day sells more? Count with tally marks, then read the table.'),
     terms: [b('bảng số liệu', 'data table'), b('hàng', 'row'), b('cột', 'column'), b('ô', 'cell'), b('tổng', 'total'), b('kiểm đếm', 'tally'), b('vạch', 'tally mark')],
@@ -366,6 +380,13 @@
               o('Cơm tấm', 'Broken rice', 'Cơm tấm có 5 phiếu. Phở có nhiều hơn.', 'Broken rice has 5 votes. Pho has more.'),
               o('Hủ tiếu', 'Hu tieu noodles', 'Hủ tiếu cũng chỉ có 5 phiếu. Hãy so lại với Phở.', 'Hu tieu has only 5 votes too. Compare again with Pho.')
             ], 'Phở có 7 phiếu, nhiều hơn mọi món khác.', 'Pho has 7 votes, more than any other dish.'),
+          Object.assign(q('m3-dt-whatif-new-row', 'what-if', 'Bảng cũ: Phở 7, Cơm tấm 5, Bún riêu 3, Hủ tiếu 5. Thêm Xôi: 8 phiếu. Món nào nhiều nhất?',
+            'Old poll: Pho 7, Broken rice 5, Crab noodle soup 3, Hu tieu noodles 5. Add Sticky rice: 8 votes. Which wins now?', [
+              o('Xôi, vì 8 lớn hơn 7', 'Sticky rice, as 8 beats 7', 'So cả năm hàng (7, 5, 3, 5, 8), số 8 lớn nhất nên Xôi vượt qua Phở để đứng đầu.', 'Comparing all five rows (7, 5, 3, 5, 8), 8 is greatest, so Sticky rice passes Pho for first place.', true),
+              o('Vẫn là Phở vì Phở ở hàng đầu', 'Still Pho, as it is on top', 'Vị trí hàng trên cùng không quyết định món nhiều nhất. Con phải so số phiếu của mọi hàng kể cả hàng mới.', 'Being in the top row does not make it highest. Compare vote counts across every row, including the new one.'),
+              o('Cơm tấm và Hủ tiếu vì cùng 5 phiếu', 'Broken rice and Hu tieu, both at 5', 'Hai món đó đều chỉ có 5 phiếu, ít hơn Phở (7 phiếu) và Xôi mới thêm (8 phiếu).', 'Both dishes have only 5 votes each, fewer than Pho (7 votes) and the newly added Sticky rice (8 votes).')
+            ], 'Khi thêm hàng mới vào bảng, ta so lại cả năm số trong cột phiếu: 8 > 7 > 5 = 5 > 3.', 'When a new row is added, compare all five vote counts again: 8 > 7 > 5 = 5 > 3.'),
+            { figure: { svg: picNewRow, alt: b('Bảng bình chọn 5 hàng gồm Phở 7, Cơm tấm 5, Bún riêu 3, Hủ tiếu 5 và hàng mới thêm màu xanh Xôi 8 phiếu.', 'A 5-row poll table with Pho 7, Broken rice 5, Crab noodle soup 3, Hu tieu noodles 5, and a new green row Sticky rice with 8 votes.') } }),
           { id: 'a-diff', type: 'numeric', kind: 'real-world',
             prompt: b('Phở nhiều hơn Bún riêu mấy phiếu?', 'How many more votes does Pho have than Crab noodle soup?'),
             answer: 4, tolerance: 0, unit: b('phiếu', 'votes'),

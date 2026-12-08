@@ -31,6 +31,14 @@ test('every open question has 2–3 short key points, a model answer and an expl
   assert.ok(n >= PILOT.length);
 });
 
+test('apply: 5 questions plus one own-words question is allowed, two own-words questions are not', () => {
+  const l = JSON.parse(JSON.stringify(KL.lessons['m7-proportional']));
+  assert.equal(l.steps.apply.questions.length, 6);
+  assert.equal(KL.validate.lesson(l).join('\n'), '');
+  l.steps.apply.questions.push(Object.assign({}, l.steps.apply.questions[5], { id: 'a-own-2' }));
+  assert.match(KL.validate.lesson(l).join('\n'), /at most one own-words question/);
+});
+
 test('the validator rejects an open question without key points or model answer', () => {
   const l = JSON.parse(JSON.stringify(KL.lessons['m3-mul-div']));
   const q = l.steps.apply.questions.find((x) => x.type === 'open');

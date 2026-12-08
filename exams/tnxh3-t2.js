@@ -244,6 +244,20 @@
     ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    's3-use-wisely': 'n3-wood-part n3-wool n3-plant-wise n3-protect-animal n3-meal',
+    's3-digestion': 'n3-stomach n3-gullet n3-order n3-mouth n3-small-int n3-waste n3-chew n3-after-meal n3-wash n3-good-food n3-habit'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('tnxh3-t2: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   KL.mockExams.register({
     id: 'tnxh3-t2', course: 'tnxh3', grade: 3, month: 2, minutes: 30,
     title: { vi: 'Thi thử tháng 2 · Tự nhiên và Xã hội 3', en: 'February practice test · Grade 3 nature & society' },

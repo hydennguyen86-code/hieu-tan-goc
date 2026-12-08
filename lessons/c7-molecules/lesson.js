@@ -339,9 +339,32 @@
     return s + '</svg>';
   })();
 
+  /* ---------- Added 08/12/2026 (idea only from PhET Build a Molecule, CC BY-NC 4.0; words and pictures our own) ---------- */
+  var DIAG = { size: 18, weight: 800, fill: MUTED, anchor: 'end' };
+  function ball(x, y, r, sym, fill, ink) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="2"/>' + T(x, y + 6, sym, sym, { size: 18, weight: 800, fill: ink || '#fff' });
+  }
+  function bond(x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>'; }
+  function panel(x, stroke, h) { return '<rect x="' + x + '" y="50" width="168" height="' + (h || 176) + '" rx="14" fill="#fff" stroke="' + stroke + '" stroke-width="2.5"/>'; }
+  var O_RED = '#ef4444', C_GREY = '#475569';
+  /* practice what-if: O2 (2 atoms) and O3 (3 atoms) */
+  var picO2O3 = pic(panel(18, GREY) + panel(214, GREY) +
+    ball(80, 112, 24, 'O', O_RED) + ball(124, 112, 24, 'O', O_RED) +
+    bond(266, 130, 298, 100) + bond(298, 100, 330, 130) + ball(266, 130, 24, 'O', O_RED) + ball(330, 130, 24, 'O', O_RED) + ball(298, 98, 24, 'O', O_RED) +
+    lab(102, 190, 'O₂ (2 nguyên tử)', 'O₂ (2 atoms)', INK, 18) + lab(298, 190, 'O₃ (3 nguyên tử)', 'O₃ (3 atoms)', INK, 18) +
+    T(386, 24, 'Minh hoạ', 'Diagram', DIAG), 236);
+  /* apply: CH4 (burns) and CO2 (puts out fire) */
+  var picCH4CO2 = pic(panel(18, '#ea580c', 186) + panel(214, BLUE, 186) +
+    bond(102, 110, 102, 74) + bond(102, 110, 102, 146) + bond(102, 110, 66, 110) + bond(102, 110, 138, 110) +
+    ball(102, 74, 14, 'H', '#fff', INK) + ball(102, 146, 14, 'H', '#fff', INK) + ball(66, 110, 14, 'H', '#fff', INK) + ball(138, 110, 14, 'H', '#fff', INK) + ball(102, 110, 22, 'C', C_GREY) +
+    bond(250, 110, 346, 110) + ball(252, 110, 22, 'O', O_RED) + ball(298, 110, 22, 'C', C_GREY) + ball(344, 110, 22, 'O', O_RED) +
+    lab(102, 184, 'CH₄ · 16 amu', 'CH₄ · 16 amu', INK, 18) + lab(102, 206, 'cháy được', 'burns', '#ea580c', 18) +
+    lab(298, 184, 'CO₂ · 44 amu', 'CO₂ · 44 amu', INK, 18) + lab(298, 206, 'dập lửa', 'puts out fire', BLUE, 18) +
+    T(386, 24, 'Minh hoạ', 'Diagram', DIAG), 244);
+
   KL.registerLesson({
     id: 'c7-molecules',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Sodium cháy trong nước, chlorine là khí độc, vậy mà ghép lại thành muối ăn. Vì sao các nguyên tử lại liên kết với nhau?', en: 'Sodium burns in water and chlorine is a poison gas, yet together they make table salt. Why do atoms bond at all?' },
 
@@ -539,6 +562,17 @@
             ],
             explain: { vi: 'Số nguyên tử ghép với nhau phụ thuộc vào số electron mỗi bên cho hoặc cần, sao cho tổng điện tích bằng 0.', en: 'How many atoms join is set by the electrons each side gives or needs, so that the total charge is zero.' } },
 
+          { id: 'c7-mol-whatif-o2-o3', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Phân tử khí oxygen ta hít thở gồm 2 nguyên tử oxygen (O₂). Nếu ghép 3 nguyên tử oxygen thành phân tử O₃ (ozone), O₃ và O₂ có phải cùng một chất không?', en: 'An oxygen molecule we breathe has 2 oxygen atoms (O₂). If 3 oxygen atoms join to form O₃ (ozone), are O₃ and O₂ the same substance?' },
+            figure: { svg: picO2O3,
+              alt: { vi: 'Hình minh hoạ so sánh phân tử O₂ gồm 2 nguyên tử oxygen đỏ và phân tử O₃ gồm 3 nguyên tử oxygen đỏ, là hai đơn chất khác nhau.', en: 'Diagram comparing an O₂ molecule (2 red oxygen atoms) and an O₃ molecule (3 red oxygen atoms) as two distinct substances.' } },
+            options: [
+              { text: { vi: 'Không, đều là đơn chất oxygen nhưng khác số nguyên tử nên khác chất', en: 'No, both are oxygen, yet different atom counts make different substances' }, correct: true, feedback: { vi: 'Số nguyên tử mỗi phân tử đổi (2 thành 3) làm cấu tạo và tính chất đổi hẳn: O₂ duy trì sự thở, còn O₃ nồng độ cao gây hại hô hấp.', en: 'Changing the atom count (2 to 3) creates a different molecule with different properties: we breathe O₂, while concentrated O₃ harms lungs.' } },
+              { text: { vi: 'Có, vì cả hai đều chỉ chứa duy nhất nguyên tố oxygen', en: 'Yes, because both contain only the single element oxygen' }, feedback: { vi: 'Cùng một nguyên tố chỉ có nghĩa cả hai đều là đơn chất. Muốn là cùng một chất, phân tử phải giống nhau cả loại lẫn số lượng nguyên tử.', en: 'Sharing one element only means both are simple substances. Being the same substance requires identical atom types and counts.' } },
+              { text: { vi: 'Không, vì O₃ đã biến thành hợp chất do có tới 3 nguyên tử', en: 'No, because O₃ became a compound by having 3 atoms' }, feedback: { vi: 'Hợp chất phải tạo từ ít nhất 2 nguyên tố khác nhau. O₃ chỉ gồm nguyên tố oxygen nên vẫn là đơn chất, nhưng là chất khác O₂.', en: 'A compound needs at least 2 different elements. O₃ contains only oxygen, so it is still a simple substance, just different from O₂.' } }
+            ],
+            explain: { vi: 'O₂ (32 amu) và O₃ (48 amu) đều là đơn chất tạo từ oxygen, nhưng khác số nguyên tử trong mỗi phân tử nên là hai chất khác nhau.', en: 'O₂ (32 amu) and O₃ (48 amu) are both simple substances of oxygen, yet different atom counts per molecule make them different substances.' } },
+
           { id: 'p-fluorine', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Fluorine (F) ở nhóm VIIA, chu kì 2 của bảng tuần hoàn. Hai nguyên tử F liên kết thành F₂. Giữa chúng có mấy cặp electron dùng chung?', en: 'Fluorine (F) is in group VIIA, period 2 of the periodic table. Two F atoms bond to make F₂. How many shared electron pairs are between them?' },
             options: [
@@ -623,7 +657,17 @@
               { text: { vi: 'Chúng là đơn chất vì chỉ chứa C và H', en: 'They are elementary substances because they contain only C and H' }, feedback: { vi: 'C và H là **hai** nguyên tố khác nhau, nên đây là hợp chất. Đơn chất chỉ có một nguyên tố.', en: 'C and H are TWO different elements, so these are compounds. An elementary substance has only one element.' } },
               { text: { vi: 'Chúng có liên kết ion nên rất khó bay hơi', en: 'They have ionic bonds, so they barely evaporate' }, feedback: { vi: 'Không có kim loại nào, nên không có ion. Gas bay hơi rất dễ, vì thế rò gas rất nguy hiểm.', en: 'There is no metal, so no ions. Cooking gas evaporates very easily, which is why gas leaks are dangerous.' } }
             ],
-            explain: { vi: 'Khi đọc công thức, con hãy đếm số nguyên tố (đơn chất hay hợp chất), xem có kim loại không (ion hay cộng hoá trị), rồi cộng khối lượng nguyên tử (ra khối lượng phân tử).', en: 'Read the formula: count the elements (elementary substance or compound), check for a metal (ionic or covalent), add the atomic masses (molecular mass).' } }
+            explain: { vi: 'Khi đọc công thức, con hãy đếm số nguyên tố (đơn chất hay hợp chất), xem có kim loại không (ion hay cộng hoá trị), rồi cộng khối lượng nguyên tử (ra khối lượng phân tử).', en: 'Read the formula: count the elements (elementary substance or compound), check for a metal (ionic or covalent), add the atomic masses (molecular mass).' } },
+          { id: 'c7-mol-apply-ch4-co2', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Khí methane (CH₄, trong biogas) dễ cháy để đun nấu, còn khí carbon dioxide (CO₂) dùng để dập lửa. Cả hai đều chứa nguyên tố carbon, vì sao tính chất trái ngược hẳn?', en: 'Methane (CH₄, in biogas) burns for cooking, while carbon dioxide (CO₂) puts out fires. Both contain carbon, so why are their properties opposite?' },
+            figure: { svg: picCH4CO2,
+              alt: { vi: 'Hình minh hoạ so sánh phân tử methane CH₄ (1 C, 4 H, 16 amu, dễ cháy) và phân tử CO₂ (1 C, 2 O, 44 amu, dùng dập lửa).', en: 'Diagram comparing methane CH₄ (1 C, 4 H, 16 amu, flammable) with CO₂ (1 C, 2 O, 44 amu, puts out fires).' } },
+            options: [
+              { text: { vi: 'Carbon liên kết với nguyên tố khác (H khác O) nên tạo hai chất khác', en: 'Carbon bonds with different elements (H vs O), forming two distinct compounds' }, correct: true, feedback: { vi: 'Phân tử CH₄ gồm 1 C + 4 H (16 amu), còn CO₂ gồm 1 C + 2 O (44 amu). Thành phần phân tử khác hẳn nên tính chất hoá học khác hẳn.', en: 'CH₄ has 1 C + 4 H (16 amu) while CO₂ has 1 C + 2 O (44 amu). Different molecular compositions give completely different properties.' } },
+              { text: { vi: 'Vì CH₄ là hợp chất còn CO₂ là đơn chất của nguyên tố oxygen', en: 'Because CH₄ is a compound while CO₂ is an elementary substance of oxygen' }, feedback: { vi: 'Cả CH₄ (gồm C và H) lẫn CO₂ (gồm C và O) đều tạo từ 2 nguyên tố nên cả hai đều là hợp chất.', en: 'Both CH₄ (C and H) and CO₂ (C and O) contain 2 elements, so both are compounds.' } },
+              { text: { vi: 'Vì phân tử CH₄ nhẹ hơn nên khí nhẹ hơn lúc nào cũng cháy', en: 'Because CH₄ is lighter, and any lighter gas can always burn' }, feedback: { vi: 'CH₄ (16 amu) nhẹ hơn CO₂ (44 amu), nhưng khả năng cháy phụ thuộc cấu tạo phân tử, không phải cứ nhẹ là cháy (helium rất nhẹ nhưng không cháy).', en: 'CH₄ (16 amu) is lighter than CO₂ (44 amu), yet flammability depends on molecular structure, not mass (helium is very light and never burns).' } }
+            ],
+            explain: { vi: 'Cùng chứa carbon nhưng CH₄ (1 C + 4 H, 16 amu) và CO₂ (1 C + 2 O, 44 amu) có thành phần phân tử khác nhau nên tính chất hoàn toàn khác.', en: 'Both contain carbon, yet CH₄ (1 C + 4 H, 16 amu) and CO₂ (1 C + 2 O, 44 amu) have different molecular makeups and completely different properties.' } }
         ],
         mission: { vi: 'Con pha một cốc nước muối đậm và một cốc nước đường đậm. Nhỏ vài giọt mỗi loại lên hai cái đĩa, để chỗ nắng hoặc qua đêm cho khô. Rồi dùng kính lúp so sánh. Muối thường để lại những hạt tinh thể nhỏ có mặt phẳng và góc vuông vức. Đường có thể để lại lớp dính hoặc hạt, tuỳ độ đậm, độ ẩm và thời gian để khô. Con thử nghĩ xem hình khối vuông của hạt muối gợi ý gì về mạng ion bên trong?', en: 'Make a cup of strong salt water and a cup of strong sugar water. Put a few drops of each on two plates and leave them in the sun or overnight to dry. Compare with a magnifying glass: salt usually leaves tiny crystals with flat faces and square corners; sugar may leave a sticky film or grains, depending on how strong the solution is, the humidity and the drying time. Think: what does the cube shape of salt grains suggest about the ion lattice inside?' }
       },

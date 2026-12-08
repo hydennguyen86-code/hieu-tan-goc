@@ -90,7 +90,7 @@ test('the lesson validates and has the expected structure', () => {
   assert.equal(typeof widget, 'function');
   assert.ok(M && typeof M.loop === 'function', 'widget.model exists');
   assert.equal(M.draw, D);
-  same(why.map((b) => b.type), ['text', 'chain', 'chain', 'callout', 'check', 'chain', 'chain', 'callout', 'check', 'callout', 'chain', 'check']);
+  same(why.map((b) => b.type), ['text', 'chain', 'chain', 'figure', 'check', 'callout', 'check', 'chain', 'chain', 'callout', 'check', 'callout', 'chain', 'check']);
   same(chains.map((c) => c.items.length), [4, 3, 4, 4, 3]);
   assert.ok(why.length <= 14, 'at most 14 blocks in step 3');
   same(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
@@ -901,8 +901,9 @@ const correctOf = (q) => q.options.find((o) => o.correct);
 test('ids are unique across questions, review cards, explore tasks and terms', () => {
   const ids = all.map((q) => q.id).concat(steps.review.cards.map((c) => c.id), steps.explore.tasks.map((t) => t.id));
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
-  same(checks.map((q) => q.id), ['c-pa', 'c-clot', 'c-one-loop']);
-  same(practice.map((q) => q.id), ['p-systemic-order', 'p-oxygen-sort', 'p-artery-error', 'p-cell-jobs', 'p-leaky-valve', 'p-thick-wall', 'p-heart-passes']);
+  same(checks.map((q) => q.id), ['c-revise-model', 'c-pa', 'c-clot', 'c-one-loop']);
+  assert.equal(lesson.version, 5);
+  same(practice.map((q) => q.id), ['p-systemic-order', 'p-oxygen-sort', 'p-artery-error', 'p-cell-jobs', 'p-leaky-valve', 'p-narrow', 'p-thick-wall', 'p-heart-passes']);
   same(apply.map((q) => q.id), ['a-run-pulse', 'a-artery-wall', 'a-pus', 'a-heart-habits', 'a-breath-link']);
   assert.equal(lesson.terms.length, 12);
   assert.equal(new Set(lesson.terms.map((t) => t.en)).size, 12);
@@ -911,7 +912,7 @@ test('ids are unique across questions, review cards, explore tasks and terms', (
 
 test('every multiple-choice question has exactly one correct option and feedback on each option', () => {
   const mcq = all.filter((q) => q.type === 'mcq');
-  assert.equal(mcq.length, 3 + 3 + 4, '10 mcq questions');
+  assert.equal(mcq.length, 4 + 4 + 4, '12 mcq questions');
   mcq.forEach((q) => {
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' has exactly one correct option');
     assert.ok(q.options.length >= 3 && q.options.length <= 4, q.id);
@@ -1018,7 +1019,7 @@ test('question kinds: all valid, the apply step has real-world and connect, prac
   const ks = (arr) => new Set(arr.map((q) => q.kind));
   ['compute', 'find-error', 'what-if', 'explain'].forEach((k) => assert.ok(ks(practice).has(k), 'practice has ' + k));
   ['real-world', 'connect'].forEach((k) => assert.ok(ks(apply).has(k), 'apply has ' + k));
-  assert.equal(practice.length, 7);
+  assert.equal(practice.length, 8);
   assert.equal(apply.length, 5);
 });
 
@@ -1031,7 +1032,7 @@ test('myth callouts target the two real misconceptions; a model callout owns up 
   assert.match(co[1].text.en, /Blood in veins is blue/); assert.match(co[1].text.en, /always red/i);
   assert.match(co[2].text.en, /model/i);
   /* the myth checks come right after the myth: pulmonary artery after the first, clotting after the blood chains */
-  assert.equal(why[4].question.id, 'c-pa'); assert.equal(why[8].question.id, 'c-clot'); assert.equal(why[11].question.id, 'c-one-loop');
+  assert.equal(why[6].question.id, 'c-pa'); assert.equal(why[10].question.id, 'c-clot'); assert.equal(why[13].question.id, 'c-one-loop');
   /* the "figure 8" caption says blood passes the heart twice */
   assert.match(chains[1].items[2].text.en, /twice/i);
   assert.match(chains[1].items[0].text.en, /right ventricle pumps blood to the lungs/i);

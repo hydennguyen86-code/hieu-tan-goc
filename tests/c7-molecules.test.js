@@ -102,3 +102,31 @@ test('the model never mutates the state passed in', () => {
   m.transfer(st, 0, 1); m.share(m.create('h2'), 0, 1);
   assert.equal(JSON.stringify(st), before);
 });
+
+/* Ideas added 08/12/2026 (PhET Build a Molecule, idea only; see docs/spec-lop7/c7-molecules.md). */
+const lesson = KL.lessons['c7-molecules'];
+const S = lesson.steps;
+const VI_MARKS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+
+test('open-source ideas (08/12/2026): placed right, within limits, old ids kept', () => {
+  assert.equal(lesson.version, 4);
+  assert.equal(S.why.blocks.length, 14);
+  assert.deepEqual(Array.from(S.practice.questions.map((q) => q.id)), ['p-sort-substances', 'p-ion-error', 'p-na2o', 'c7-mol-whatif-o2-o3', 'p-fluorine', 'p-bond-type', 'p-mass', 'p-conduct']);
+  assert.deepEqual(Array.from(S.apply.questions.map((q) => q.id)), ['a-salt-field', 'a-wet-hands', 'a-bulb', 'a-gas-label', 'c7-mol-apply-ch4-co2']);
+});
+
+test('new questions: one right answer, bilingual, pictures count the atoms, no H2O2 or CO', () => {
+  const o = S.practice.questions.find((q) => q.id === 'c7-mol-whatif-o2-o3');
+  const c = S.apply.questions.find((q) => q.id === 'c7-mol-apply-ch4-co2');
+  [o, c].forEach((q) => {
+    assert.equal(q.options.filter((x) => x.correct).length, 1, q.id);
+    assert.match(q.figure.svg, /Minh hoạ/);
+    assert.ok([...q.figure.svg.matchAll(/<text class="vi"[^>]*font-size="(\d+)"/g)].every((m) => +m[1] >= 18));
+    q.options.forEach((x) => assert.ok(!VI_MARKS.test(x.text.en) && !VI_MARKS.test(x.feedback.en)));
+    assert.ok(!/H₂O₂|\bCO\b(?!₂)/.test(JSON.stringify(q).replace(q.figure.svg, '')), q.id);
+  });
+  const count = (svg, sym) => (svg.match(new RegExp('>' + sym + '</text>', 'g')) || []).length;
+  assert.equal(count(o.figure.svg, 'O'), 5, 'O2 + O3 = 5 oxygen balls');
+  assert.equal(count(c.figure.svg, 'H'), 4); assert.equal(count(c.figure.svg, 'C'), 2); assert.equal(count(c.figure.svg, 'O'), 2);
+  assert.equal(1 * 12 + 4 * 1, 16); assert.equal(12 + 2 * 16, 44); assert.equal(2 * 16, 32); assert.equal(3 * 16, 48);
+});

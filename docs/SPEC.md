@@ -199,7 +199,7 @@ Lớp CSS dùng lại trong widget: `.wk-controls .wk-group .wk-label .wk-seg .w
 
 **Chính xác khoa học là ràng buộc số 1.** Không chắc → tra cứu (WebSearch) hoặc bỏ. Không bịa số liệu; số minh hoạ trong mô phỏng phải ghi là minh hoạ.
 
-**Bản quyền**: `docs/CURRICULUM.md` và SGK chỉ để bám phạm vi, thứ tự, thuật ngữ. KHÔNG chép lời văn, ví dụ, bài tập, hình của SGK, Khan, Mathigon, Brilliant, CK-12, OpenSciEd. Mọi câu chữ và hình đều tự viết/tự vẽ.
+**Bản quyền**: `docs/CURRICULUM.md` và SGK chỉ để bám phạm vi, thứ tự, thuật ngữ. KHÔNG chép lời văn, ví dụ, bài tập, hình của SGK, Khan, Mathigon, Brilliant, CK-12, OpenSciEd. Mọi câu chữ và hình đều tự viết/tự vẽ. Nguồn mở dùng để lấy ý (Illustrative Mathematics, OpenSciEd, PhET, ảnh Wikimedia Commons): giấy phép, khi nào được chuyển thể, cách ghi công ở `docs/NGUON-THAM-KHAO.md`.
 
 **Video**: không bịa link. `kind:'video'` chỉ khi đã kiểm chứng bằng WebFetch tới `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json` (trả về title + author_name đúng nội dung) rồi ghi `verified` ngày kiểm. Không kiểm được → `kind:'search'` với từ khoá tốt. Ưu tiên Khan Academy (tiếng Việt nếu có), kênh giáo dục uy tín; có ít nhất một mục tiếng Anh.
 
@@ -372,9 +372,10 @@ Lịch chia chương, cách bé làm đề và chỗ chưa chắc: `docs/THI-THU
 ```js
 KL.mockExams.register({
   id: 'toan3-t1', course: 'toan3', grade: 3, month: 1 /*1–5*/, year?: 2027, minutes: 30 /*lớp 3 ~30, lớp 7 ~45*/,
+  final?: true,   // đề "Ôn cuối năm": hàng riêng sau Tháng 5 (KL.mockExams.finals), mở cùng ngày với tháng `month`
   title: Bi, scope: Bi, intro?: [Bi],
   groups: [ { title: Bi, recap?: [Bi], items: [ Question(mcq) & { review?: '<id bài>' } | { lesson: '<id bài>', ref: '<id câu mcq của bước 5/6>' } ] } ],
-  written?: [ { id, points, prompt: Bi, solution: Bi } ]   // lớp 6–9: 2–3 bài; tổng điểm để lại 5–9,5 điểm cho trắc nghiệm
+  written?: [ { id, points, prompt: Bi, solution: Bi, figure?: Figure, review?: '<id bài>' } ]   // lớp 6–9: 2–3 bài; tổng điểm để lại 5–9,5 điểm cho trắc nghiệm
 });
 ```
 - `KL.mockExams.validate(exam)` (test chạy cho mọi đề): song ngữ, `en` không dấu tiếng Việt, id duy nhất, đúng 1 đáp án đúng, mọi phương án có `feedback`, không hai phương án trùng chữ; lớp 3–5: 15–20 câu, 3–4 phương án, không tự luận, ít nhất 1/3 số câu có hình; lớp 6–9: 20–25 câu, 3–5 phương án, 2–3 bài tự luận; câu mượn phải là mcq có thật; SVG có viewBox, không script.

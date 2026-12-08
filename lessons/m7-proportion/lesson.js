@@ -214,9 +214,55 @@
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
+
+  /* ---------- open-source batch 2 (IM K-12 grade 7, ideas only) ---------- */
+  var YEL = '#fde68a', YELS = '#d97706', SKY = '#bae6fd', SKYS = '#0284c7';
+  /* m7-prp-tape-scale: tape 2 sugar : 3 water, then a scaling table x1, x2, x3 */
+  var TAPE = { sugar: 2, water: 3, k: [1, 2, 3] };
+  var picTapeScale = (function () {
+    var u = 30, s = '';
+    s += T(96, 38, 'Đường: 2 phần', 'Sugar: 2 parts', { size: 18, weight: 800, fill: '#92400e' });
+    s += bar(196, 18, u * TAPE.sugar, 30, rep(TAPE.sugar, YEL), rep(TAPE.sugar, YELS));
+    s += T(96, 88, 'Nước: 3 phần', 'Water: 3 parts', { size: 18, weight: 800, fill: SKYS });
+    s += bar(196, 68, u * TAPE.water, 30, rep(TAPE.water, SKY), rep(TAPE.water, SKYS));
+    var cx = [200, 270, 340];
+    TAPE.k.forEach(function (k, i) {
+      s += tx(cx[i], 132, '×' + k, PURPLE, 18);
+      s += tx(cx[i], 164, String(TAPE.sugar * k), '#92400e', 22) + tx(cx[i], 196, String(TAPE.water * k), SKYS, 22);
+    });
+    s += '<rect x="112" y="148" width="20" height="20" fill="' + YEL + '" stroke="' + YELS + '" stroke-width="2.5"/>';
+    s += '<rect x="112" y="180" width="20" height="20" fill="' + SKY + '" stroke="' + SKYS + '" stroke-width="2.5"/>';
+    s += '<line x1="104" y1="140" x2="370" y2="140" stroke="#cbd5e1" stroke-width="2"/>';
+    s += T(200, 228, 'Nhân cùng hệ số', 'Scale both equally', { size: 18, weight: 800, fill: GREEN });
+    return card(s, 256);
+  })();
+  /* m7-prp-whatif-add-same: 4 : 6 (scaled) against 4 : 5 (added 2), the missing water cell dashed red */
+  var picAddSame = (function () {
+    var u = 26, x0 = 170, s = '';
+    s += T(84, 52, 'Chuẩn: 4 : 6', 'Match: 4 : 6', { size: 18, weight: 800, fill: GREEN });
+    s += bar(x0, 22, u * 4, 26, rep(4, YEL), rep(4, YELS)) + bar(x0, 54, u * 6, 26, rep(6, SKY), rep(6, SKYS));
+    s += '<line x1="20" y1="104" x2="380" y2="104" stroke="#cbd5e1" stroke-width="2"/>';
+    s += T(84, 152, 'Cộng 2: 4 : 5', 'Add 2: 4 : 5', { size: 18, weight: 800, fill: RED });
+    s += bar(x0, 122, u * 4, 26, rep(4, YEL), rep(4, YELS)) + bar(x0, 154, u * 5, 26, rep(5, SKY), rep(5, SKYS));
+    s += '<rect class="missing" x="' + (x0 + 5 * u) + '" y="154" width="' + u + '" height="26" fill="none" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
+    return card(s, 200);
+  })();
+  /* m7-prp-apply-paint-tape: 3 blue parts (?), 5 yellow parts = 15 litres */
+  var PAINT = { blue: 3, yellow: 5, litres: 15 };
+  var picPaint = (function () {
+    var u = 46, x0 = 128, s = '';
+    s += tx(x0 + u * PAINT.blue / 2, 22, '? L', DBLUE, 20) + bracket(x0, x0 + u * PAINT.blue, 46, true, DBLUE);
+    s += T(64, 70, 'Xanh dương', 'Blue', { size: 18, weight: 800, fill: DBLUE });
+    s += bar(x0, 46, u * PAINT.blue, 38, rep(PAINT.blue, SOFTB), rep(PAINT.blue, BLUE), rep(PAINT.blue, '?'), 20, rep(PAINT.blue, DBLUE));
+    s += T(64, 140, 'Vàng: 15 L', 'Yellow: 15 L', { size: 18, weight: 800, fill: '#92400e' });
+    s += bar(x0, 116, u * PAINT.yellow, 38, rep(PAINT.yellow, YEL), rep(PAINT.yellow, YELS));
+    s += bracket(x0, x0 + u * PAINT.yellow, 154, false, '#92400e') + tx(x0 + u * PAINT.yellow / 2, 196, '15 L', '#92400e', 20);
+    return card(s, 216);
+  })();
+
   KL.registerLesson({
     id: 'm7-proportion',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Thêm đường, thêm nước mà nước chanh vẫn ngọt như cũ? Bí mật nằm ở tỉ lệ thức và dãy tỉ số bằng nhau.', 'More sugar, more water, yet the lemonade tastes the same? The secret is proportions and equal ratios.'),
 
@@ -286,6 +332,9 @@
             { svg: picDef, alt: q('Tỉ lệ thức: a/b = c/d, còn viết a : b = c : d, ví dụ 2 : 3 = 4 : 6.', 'Proportion: a/b = c/d, also written a : b = c : d, for example 2 : 3 = 4 : 6.'),
               text: q('**Tỉ lệ thức** là đẳng thức của hai tỉ số a/b = c/d, còn viết a : b = c : d.', 'A **proportion** is an equation of two ratios a/b = c/d, also written a : b = c : d.') }
           ] },
+          { type: 'figure', id: 'm7-prp-tape-scale', svg: picTapeScale,
+            alt: q('Sơ đồ thanh 2 phần đường và 3 phần nước kèm bảng gấp lần: nhân cả hai với 2 được 4 và 6, nhân với 3 được 6 và 9, giữ nguyên tỉ lệ 2 : 3.', 'Tape diagram of 2 parts sugar and 3 parts water with a scaling table: doubling gives 4 and 6, tripling gives 6 and 9, keeping ratio 2 : 3.'),
+            caption: q('Gấp đôi hay gấp ba cả hai dòng trên sơ đồ thanh thì tỉ số đường : nước vẫn giữ nguyên 2 : 3.', 'Doubling or tripling both rows of a tape diagram keeps the sugar-to-water ratio fixed at 2 : 3.') },
           { type: 'check', question: { id: 'c-ratio', type: 'mcq',
             prompt: q('Hai tỉ số 10 : 15 và 4 : 6 có lập thành một tỉ lệ thức không?', 'Do the ratios 10 : 15 and 4 : 6 form a proportion?'),
             options: [
@@ -401,6 +450,16 @@
             ],
             explain: q('Trong a/b = c/d, đổi chỗ a với d, hoặc b với c, vẫn được tỉ lệ thức vì tích chéo không đổi.', 'In a/b = c/d, swapping a with d, or b with c, still gives a proportion because the cross products stay the same.') },
 
+          { id: 'm7-prp-whatif-add-same', type: 'mcq', kind: 'what-if',
+            prompt: q('Công thức chuẩn là 2 thìa đường cho 3 cốc nước. Nếu ta cộng thêm 2 vào cả hai (4 thìa đường, 5 cốc nước), bình mới có giữ đúng độ ngọt không?', 'The recipe uses 2 spoons of sugar for 3 cups of water. If we add 2 to both (4 spoons, 5 cups), does it keep the same sweetness?'),
+            figure: { svg: picAddSame, alt: q('So sánh hai sơ đồ thanh: trên là 4 phần đường và 6 phần nước đúng tỉ lệ 2 : 3; dưới là 4 phần đường và 5 phần nước bị thiếu 1 phần nước.', 'Two tape diagrams: top shows 4 sugar and 6 water matching 2 : 3; bottom shows 4 sugar and 5 water, short by 1 water part.') },
+            options: [
+              { text: q('Không, bình mới ngọt hơn vì 4/5 lớn hơn 2/3', 'No, it tastes sweeter because 4/5 is greater than 2/3'), correct: true, feedback: q('Kiểm tích chéo: 4 · 3 = 12 > 5 · 2 = 10, nên 4/5 > 2/3. Muốn giữ nguyên tỉ số phải nhân (4/6), không được cộng cùng một số.', 'Cross products give 4 · 3 = 12 > 5 · 2 = 10, so 4/5 > 2/3. Keeping a ratio requires multiplying (4/6), not adding the same amount.') },
+              { text: q('Có, vì cả đường và nước đều tăng thêm đúng 2', 'Yes, because both sugar and water increased by 2'), feedback: q('Tỉ lệ thức giữ nguyên khi nhân cả hai với cùng một số (2→4, 3→6), không giữ nguyên khi cộng thêm cùng một số.', 'Ratios stay equal when both numbers are multiplied by the same factor (4 and 6), not when adding the same number.') },
+              { text: q('Không, bình mới nhạt hơn vì nước tăng lên 5 cốc', 'No, it tastes weaker because water rose to 5 cups'), feedback: q('Đường tăng gấp đôi (từ 2 lên 4) còn nước chưa tăng gấp đôi (chỉ lên 5 thay vì 6), nên bình mới ngọt hơn chứ không nhạt hơn.', 'Sugar doubled (2 to 4) while water did not double (5 instead of 6), so the new pitcher is sweeter, not weaker.') }
+            ],
+            explain: q('2/3 = 10/15 còn 4/5 = 12/15, nên 4/5 > 2/3. Cộng cùng một số làm đổi tỉ số; chỉ nhân cùng hệ số mới giữ tỉ lệ thức.', '2/3 = 10/15 while 4/5 = 12/15, so 4/5 > 2/3. Adding the same number breaks a proportion; only scaling preserves it.') },
+
           { id: 'p-four', type: 'classify', kind: 'explain',
             prompt: q('Từ đẳng thức 2 · 6 = 3 · 4, tỉ lệ thức nào lập được?', 'From the equation 2 · 6 = 3 · 4, which proportions can we write?'),
             buckets: [ { id: 'yes', label: q('Lập được', 'Can be written') }, { id: 'no', label: q('Không lập được', 'Cannot be written') } ],
@@ -485,7 +544,16 @@
               { text: q('12 cm', '12 cm'), feedback: q('Cộng thêm 6 cm như chiều rộng sẽ làm ảnh méo: 10/12 khác 4/6.', 'Adding 6 cm like the width stretches the photo: 10/12 is not 4/6.') },
               { text: q('24 cm', '24 cm'), feedback: q('Chiều rộng chỉ gấp 2,5 lần (10 : 4), nên chiều dài cũng chỉ gấp 2,5 lần.', 'The width grew only 2.5 times (10 ÷ 4), so the length grows only 2.5 times too.') }
             ],
-            explain: q('Ảnh không méo khi tỉ số rộng : dài giữ nguyên.', 'A photo keeps its shape when the width : length ratio stays the same.') }
+            explain: q('Ảnh không méo khi tỉ số rộng : dài giữ nguyên.', 'A photo keeps its shape when the width : length ratio stays the same.') },
+          { id: 'm7-prp-apply-paint-tape', type: 'mcq', kind: 'real-world',
+            prompt: q('Để pha sơn xanh lá, thợ trộn 3 phần sơn xanh dương với 5 phần sơn vàng. Nếu thợ dùng 15 lít sơn vàng, cần bao nhiêu lít sơn xanh dương?', 'To mix green paint, a painter combines 3 parts blue with 5 parts yellow. If 15 litres of yellow are used, how many litres of blue are needed?'),
+            figure: { svg: picPaint, alt: q('Sơ đồ thanh pha sơn: hàng trên 3 ô sơn xanh dương chưa biết số lít, hàng dưới 5 ô sơn vàng tổng 15 lít.', 'Paint mixing tape diagram: top row has 3 blue parts with unknown litres, bottom row has 5 yellow parts totalling 15 litres.') },
+            options: [
+              { text: q('9 lít, vì mỗi phần ứng với 3 lít', '9 litres, because each part is 3 litres'), correct: true, feedback: q('5 phần sơn vàng ứng với 15 lít nên mỗi phần là 15 : 5 = 3 lít. Vậy 3 phần sơn xanh dương là 3 · 3 = 9 lít.', '5 parts of yellow make 15 litres, so 1 part is 15 ÷ 5 = 3 litres. Then 3 parts of blue give 3 × 3 = 9 litres.') },
+              { text: q('13 lít, vì 15 hơn 5 là 10 nên cộng 10 vào 3', '13 litres, because 15 is 10 more than 5, so add 10 to 3'), feedback: q('Tỉ lệ dùng phép nhân, không cộng chênh lệch. 15 gấp 3 lần 5 nên sơn xanh dương cũng gấp 3 lần 3, thành 9 lít.', 'Ratios scale by multiplying, not adding the difference. Since 15 is 3 times 5, blue paint is 3 times 3, which is 9 litres.') },
+              { text: q('25 lít, vì lấy 15 nhân 5 rồi chia 3', '25 litres, from 15 times 5 divided by 3'), feedback: q('Con đặt ngược tỉ số! Tỉ lệ thức đúng là x/15 = 3/5, nên x = (15 · 3) : 5 = 9 lít, nhỏ hơn 15 lít vàng.', 'The ratio was flipped! The right proportion is x/15 = 3/5, giving x = (15 × 3) ÷ 5 = 9 litres, less than 15 litres of yellow.') }
+            ],
+            explain: q('Trên sơ đồ thanh, 5 phần vàng = 15 lít → 1 phần = 3 lít → 3 phần xanh dương = 9 lít (kiểm tra: 9/15 = 3/5).', 'On the tape diagram, 5 yellow parts = 15 L → 1 part = 3 L → 3 blue parts = 9 L (check: 9/15 = 3/5).') }
         ],
         mission: q('Cùng bố mẹ pha nước chanh theo tỉ lệ 1 thìa đường với 2 cốc nước, rồi pha một bình gấp ba (3 thìa, 6 cốc). Nếm thử xem hai bình có ngọt như nhau không.', 'With a parent, make lemonade with 1 spoon of sugar to 2 cups of water, then a jug three times as big (3 spoons, 6 cups). Taste them: are they equally sweet?')
       },

@@ -34,17 +34,17 @@
    * The vi/en text completes "Con còn nhầm …" / "You still mix up …". */
   function S(id, lesson, vi, en, qs) { return { id: id, lesson: lesson, name: { vi: vi, en: en }, qs: qs.split(' ') }; }
   var SKILLS = [
-    S('r-sign', 'm7-rational', 'dấu khi cộng, nhân số hữu tỉ', 'signs when adding or multiplying rational numbers', 'p-sign p-temp p-water p-whatif a-bank a-flood'),
-    S('r-frac', 'm7-rational', 'cách cộng, nhân, chia phân số', 'how to add, multiply and divide fractions', 'c-mult p-error p-div a-cups'),
+    S('r-sign', 'm7-rational', 'dấu khi cộng, nhân số hữu tỉ', 'signs when adding or multiplying rational numbers', 'p-sign p-temp p-water p-whatif m7-rat-whatif-neg a-bank a-flood'),
+    S('r-frac', 'm7-rational', 'cách cộng, nhân, chia phân số', 'how to add, multiply and divide fractions', 'c-mult m7-rat-err-negfrac p-error p-div a-cups'),
     S('r-order', 'm7-rational', 'so sánh số hữu tỉ trên trục số', 'comparing rational numbers on the number line', 'c-place c-compare p-classify p-order a-temp a-mixed'),
     S('ang-pair', 'm7-angles', 'góc đối đỉnh với góc kề bù', 'vertical angles and supplementary adjacent angles', 'c-adj p-sort p-fan p-whatif p-total p-compute p-multi a-chair a-scissors'),
     S('ang-proof', 'm7-angles', 'lập luận thay cho đo góc', 'reasoning instead of measuring angles', 'c-proof p-measure a-measure'),
     S('ang-bisect', 'm7-angles', 'tia phân giác của góc', 'the bisector of an angle', 'p-bisect a-bisect'),
     S('par-pairs', 'm7-parallel', 'cặp góc so le trong, đồng vị', 'alternate and corresponding angle pairs', 'c-corr p-recog-z p-recog-f p-connect p-multi a-shelf'),
     S('par-test', 'm7-parallel', 'cách dùng góc để kiểm tra hai đường song song', 'using angles to test whether two lines are parallel', 'c-sign p-reverse p-whatif5 p-compute a-rail a-eye'),
-    S('prop-cross', 'm7-proportion', 'nhân chéo trong tỉ lệ thức', 'cross-multiplying in a proportion', 'c-ratio p-cross p-error p-whatif p-four p-x a-flag a-lemon a-photo'),
+    S('prop-cross', 'm7-proportion', 'nhân chéo trong tỉ lệ thức', 'cross-multiplying in a proportion', 'c-ratio p-cross p-error p-whatif p-four p-x a-flag a-lemon a-photo m7-prp-whatif-add-same m7-prp-apply-paint-tape'),
     S('prop-share', 'm7-proportion', 'chia theo tỉ lệ bằng dãy tỉ số bằng nhau', 'sharing in a ratio with equal ratios', 'c-share p-sum p-split a-trees'),
-    S('pq-kind', 'm7-proportional', 'tỉ lệ thuận với tỉ lệ nghịch', 'direct and inverse proportion', 'c-neither p-classify p-error p-whatif p-ratio a-taxi a-own'),
+    S('pq-kind', 'm7-proportional', 'tỉ lệ thuận với tỉ lệ nghịch', 'direct and inverse proportion', 'c-neither p-classify p-error p-whatif p-ratio a-taxi m7-prop-apply-apple-table a-own'),
     S('pq-direct', 'm7-proportional', 'cách tính với đại lượng tỉ lệ thuận', 'working with directly proportional quantities', 'c-coef p-connect p-share p-swap a-lemon'),
     S('pq-inverse', 'm7-proportional', 'cách tính với đại lượng tỉ lệ nghịch', 'working with inversely proportional quantities', 'c-speed p-pumps a-beans a-bike'),
     S('poly-value', 'm7-polynomial', 'dấu khi thay số âm vào đa thức', 'signs when putting a negative number into a polynomial', 'c-value p-error p-value a-garden a-ball a-pens'),

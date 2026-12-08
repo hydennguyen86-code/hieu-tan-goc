@@ -207,6 +207,20 @@
     ] }
   ];
 
+  /* Xem lại bài: sau khi chấm, câu có link tới bài học dạy đúng phần đó (js/mock-exams.js, trường review). */
+  var REVIEW = {
+    's3-circulation': 'n3-circ-1 n3-circ-2 n3-circ-parts n3-heart-arrow n3-heart-job n3-pulse n3-run n3-circ-good n3-tight',
+    's3-nervous': 'n3-nerve-2 n3-nerve-parts n3-brain-safe n3-hot-cup n3-nerve-which n3-night n3-helmet n3-study-rest'
+  };
+  Object.keys(REVIEW).forEach(function (lesson) {
+    REVIEW[lesson].split(' ').forEach(function (qid) {
+      var hit = null;
+      groups.forEach(function (g) { g.items.forEach(function (it) { if (it.id === qid) hit = it; }); });
+      if (!hit) throw new Error('tnxh3-t3: REVIEW names an unknown question ' + qid);
+      hit.review = lesson;
+    });
+  });
+
   KL.mockExams.register({
     id: 'tnxh3-t3', course: 'tnxh3', grade: 3, month: 3, minutes: 30,
     title: { vi: 'Thi thử tháng 3 · Tự nhiên và Xã hội 3', en: 'March practice test · Grade 3 nature and society' },
