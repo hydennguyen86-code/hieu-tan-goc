@@ -235,6 +235,26 @@ class FamilyMode(unittest.TestCase):
         self.assertEqual(self.fam.ai_call("s", "u", 50, opener=claude, engine="auto", local_opener=broken), (200, {"text": "OK", "engine": "claude"}))
         self.assertEqual(self.fam.ai_call("s", "u", 50, opener=claude, engine="claude", local_opener=local)[1]["engine"], "claude")
 
+    def test_local_answer_with_chinese_is_retried_then_falls_back(self):
+        self.fam.local_model = "qwen4:35b-a3b-nvfp4"
+        chinese = FakeOpener({"message": {"content": "Bé giỏi lắm,妈妈 tự hào về con!"}})
+        self.assertEqual(self.fam.ai_call("s", "u", 50, engine="local", local_opener=chinese), (502, {"error": "local"}))
+        self.assertEqual(len(chinese.requests), 2, "one retry, then give up")
+        self.key_file.write_text(family.KEY_TEMPLATE + "sk-ant-api03-" + "x" * 40 + "\n", encoding="utf-8")
+        claude = FakeOpener({"content": [{"type": "text", "text": "Con giỏi lắm!"}]})
+        self.assertEqual(self.fam.ai_call("s", "u", 50, opener=claude, engine="auto", local_opener=chinese),
+                         (200, {"text": "Con giỏi lắm!", "engine": "claude"}), "auto falls back to Claude")
+
+        class SecondTryClean(FakeOpener):
+            def open(self, request, timeout):
+                self.reply = {"message": {"content": "Con giỏi lắm!" if self.requests else "好 con"}}
+                return super().open(request, timeout)
+        retry = SecondTryClean()
+        self.assertEqual(self.fam.ai_call("s", "u", 50, engine="local", local_opener=retry),
+                         (200, {"text": "Con giỏi lắm!", "engine": "local"}))
+        clean = FakeOpener({"message": {"content": "Đười ươi ăn 5 phần bằng nhau, ữ ự ỗ."}})
+        self.assertEqual(self.fam.ai_call("s", "u", 50, engine="local", local_opener=clean)[0], 200, "Vietnamese passes")
+
     def test_static_files_still_served(self):
         self.assertEqual(self.request("GET", "/")[0], 200)
         self.assertEqual(self.request("GET", "/family.py")[0], 404, "server code is never served")

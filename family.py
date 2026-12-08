@@ -304,6 +304,12 @@ class Family:
     def ai_ready(self):
         return self.local_model is not None or read_key(self.key_file) is not None
 
+    # Qwen sometimes slips Chinese (or other non-Latin) words into a Vietnamese answer, e.g. "Bé giỏi lắm,妈妈 tự hào".
+    # Vietnamese uses only Latin letters, so any of these scripts means the answer is broken: retry once, then fail.
+    FOREIGN_SCRIPT = re.compile("[\u0400-\u04ff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff"
+                                "\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]")
+    LOCAL_TRIES = 2
+
     @staticmethod
     def clean_local(text):
         """Small local models add markdown and sometimes a <think> block; the app shows plain text."""
@@ -323,9 +329,14 @@ class Family:
                     "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
             request = Request(LOCAL_AI_URL, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
             client = opener or build_opener(ProxyHandler({}), NoRedirect())
-            with client.open(request, timeout=120) as response:
-                result = json.loads(response.read(256 * 1024))
-            text = self.clean_local(str((result.get("message") or {}).get("content", "")))
+            for _ in range(self.LOCAL_TRIES):
+                with client.open(request, timeout=120) as response:
+                    result = json.loads(response.read(256 * 1024))
+                text = self.clean_local(str((result.get("message") or {}).get("content", "")))
+                if not self.FOREIGN_SCRIPT.search(text):
+                    break
+            else:
+                text = ""  # every try mixed in another script: "auto" falls back to Claude, "local" reports an error
         except Exception:  # Ollama stopped, model missing, timeout
             return 502, {"error": "local"}
         finally:
