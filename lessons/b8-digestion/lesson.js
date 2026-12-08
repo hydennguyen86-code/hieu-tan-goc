@@ -263,9 +263,38 @@
     lab(343, 138, 'Tế bào', 'Cells', ORANGE, 18) +
     lab(200, 196, 'Tiêu hoá → Tuần hoàn → Tế bào', 'Digestion → Circulation → Cells', INK, 18), 220);
 
+  /* ---- open-source idea batch 2 (OpenSciEd 7.3 Metabolic Reactions, idea only; drawings and wording our own) ---- */
+  var DIAG = { size: 18, weight: 800, fill: MUTED, anchor: 'end' };
+  /* Mục 1: saliva enzyme cuts a long starch chain (6 units, not sweet) into 3 short sugar pieces of 2 (sweet) */
+  var picSweetRice = pic(
+    T(386, 24, 'Minh hoạ', 'Diagram', DIAG) +
+    D.starch(32, 92, 6, 26, 9) + lab(98, 140, 'Tinh bột (chuỗi dài)', 'Starch (long chain)', BLUE, 18) +
+    arrow(176, 92, 228, 92, ORANGE, 5) +
+    D.starch(242, 92, 2, 20, 9) + D.starch(290, 92, 2, 20, 9) + D.starch(338, 92, 2, 20, 9) +
+    lab(300, 140, 'Đường (vị ngọt)', 'Sugar (sweet)', ORANGE, 18) +
+    '<path d="M116,182 Q104,198 108,204 Q116,214 124,204 Q128,198 116,182 Z" fill="#7dd3fc" stroke="' + BLUE + '" stroke-width="2"/>' +
+    lab(206, 200, 'Enzyme nước bọt', 'Saliva enzyme', TEAL, 18), 236);
+
+  /* Mục 2: folded wall with villi (6 arrows in) vs smooth wall (2 arrows in), same 6 nutrient units above each */
+  var picSmoothGut = (function () {
+    var s = T(386, 24, 'Minh hoạ', 'Diagram', DIAG) + box(14, 52, 178, 136, GREEN) + box(208, 52, 178, 136, RED), i;
+    [0, 1].forEach(function (k) {
+      var x0 = k ? 208 : 14;
+      for (i = 0; i < 6; i++) s += D.glu(x0 + 26 + i * 25, 72, 7);
+      s += '<rect x="' + (x0 + 10) + '" y="140" width="158" height="14" rx="4" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/>';
+      s += '<path d="M' + (x0 + 10) + ',170 L' + (x0 + 168) + ',170" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>';
+    });
+    for (i = 0; i < 6; i++) s += D.villus(40 + i * 25, 142, 42, 16, false);
+    for (i = 0; i < 6; i++) s += arrow(40 + i * 25, 84, 40 + i * 25, 96, ORANGE, 3);
+    [264, 330].forEach(function (x) { s += arrow(x, 84, x, 134, ORANGE, 3); });
+    s += lab(103, 214, 'Có lông ruột:', 'With villi:', GREEN, 18) + lab(103, 254, 'thấm nhiều', 'high uptake', GREEN, 18) +
+      lab(297, 214, 'Trơn phẳng:', 'Smooth wall:', RED, 18) + lab(297, 254, 'thấm ít', 'low uptake', RED, 18);
+    return pic(s, 284);
+  })();
+
   KL.registerLesson({
     id: 'b8-digestion',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Nhai cơm thật lâu, con thấy miệng ngọt dần. Vậy bữa cơm đi qua những đâu, biến thành gì, và vào máu ở chỗ nào?', en: 'Chew rice for a long time and it starts to taste sweet. So where does a meal go, what does it become, and where does it enter the blood?' },
 
@@ -362,6 +391,19 @@
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"Thức ăn được tiêu hoá chủ yếu ở dạ dày."** Dạ dày mới cắt một phần protein. Ruột non mới là nơi tiêu hoá xong tinh bột, protein, lipid và hấp thụ chủ yếu các chất.', en: '**"Food is digested mainly in the stomach."** The stomach only cuts part of the protein. Starch, protein and lipid are finished in the small intestine, and most absorption happens there too.' } },
           { type: 'callout', kind: 'model', text: { vi: 'Chiếc kéo và chuỗi hạt chỉ là **mô hình**. Enzyme không phải kéo thật, mà là chất giúp việc cắt nhỏ xảy ra nhanh ở nhiệt độ cơ thể. Mỗi enzyme thường chỉ tác dụng lên một loại chất.', en: 'The scissors and bead chains are only a **model**. An enzyme is not real scissors but a substance that makes the cutting happen fast at body temperature. Each enzyme usually works on one kind of substance only.' } },
+          { type: 'check', question: { id: 'c-revise-starch', type: 'mcq', kind: 'explain',
+            figure: { svg: picSweetRice, alt: { vi: 'Hình minh hoạ enzyme trong nước bọt cắt chuỗi dài tinh bột (không ngọt) thành các đoạn đường ngắn có vị ngọt.', en: 'Diagram showing saliva enzymes cutting long unsweet starch chains into shorter sweet sugar pieces.' },
+              caption: { vi: 'Enzyme nước bọt cắt chuỗi tinh bột dài thành đoạn đường ngắn có vị ngọt.', en: 'Saliva enzyme cuts the long starch chain into short, sweet sugar pieces.' } },
+            prompt: { vi: 'Hà đoán "miệng chỉ nghiền nát cơm chứ không đổi chất". Thực tế nhai cơm trắng thật lâu thấy vị ngọt (có đường). Bằng chứng này buộc Hà sửa mô hình thế nào?', en: 'Ha guesses "the mouth only grinds rice without changing it". Yet chewing plain rice for a while tastes sweet (sugar appears). How must Ha revise the model?' },
+            options: [
+              { text: { vi: 'Ngoài nghiền cơ học, enzyme nước bọt còn biến đổi tinh bột thành đường', en: 'Besides grinding, saliva enzymes chemically change starch into sugar' }, correct: true,
+                feedback: { vi: 'Cơm trắng ban đầu không ngọt. Vị ngọt xuất hiện chứng tỏ chất mới (đường) đã tạo ra nhờ enzyme trong nước bọt cắt tinh bột.', en: 'Plain rice starts unsweet. Sweetness shows a new substance (sugar) formed as saliva enzymes broke down starch.' } },
+              { text: { vi: 'Trong hạt cơm vốn có sẵn đường, chỉ cần nhai nhỏ là đường chảy ra', en: 'Sugar was already inside rice grains; chewing just squeezes it out' },
+                feedback: { vi: 'Nếu cơm đã sẵn đường thì vừa nhai vài giây đã thấy ngọt. Phải nhai lâu để nước bọt trộn đều và enzyme kịp cắt tinh bột.', en: 'If sugar were already free, rice would taste sweet immediately. Chewing longer gives saliva enzymes time to break down starch.' } },
+              { text: { vi: 'Cơm không hề đổi chất, chỉ do lưỡi tự tạo ra vị ngọt khi mỏi', en: 'Rice does not change; a tired tongue simply imagines a sweet taste' },
+                feedback: { vi: 'Vị ngọt đến từ phân tử đường thật sự được tạo ra khi enzyme trong nước bọt phân giải một phần tinh bột chín.', en: 'The sweetness comes from real sugar molecules formed when saliva enzymes break down part of cooked starch.' } }
+            ],
+            explain: { vi: 'Hiện tượng nhai cơm lâu thấy ngọt chứng minh ở miệng có cả tiêu hoá cơ học (răng nghiền) lẫn tiêu hoá hoá học (enzyme nước bọt cắt tinh bột thành đường).', en: 'Sweet-tasting chewed rice proves the mouth performs both mechanical grinding and chemical breakdown of starch into sugar by saliva enzymes.' } } },
           { type: 'check', question: { id: 'c-oil', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Lipid trong món rau xào bắt đầu bị biến đổi hoá học ở đâu?', en: 'Where does the lipid in stir-fried greens start to change chemically?' },
             options: [
@@ -471,6 +513,20 @@
               { text: { vi: 'Chất xơ, vì chỉ có dịch mật cắt được chất xơ', en: 'Fibre, because only bile can cut fibre' }, feedback: { vi: 'Cơ thể người không cắt được chất xơ, kể cả khi có mật.', en: 'The human body cannot cut fibre at all, even with bile.' } }
             ],
             explain: { vi: 'Dịch mật không có enzyme nhưng giúp chia lipid thành giọt nhỏ, để enzyme của dịch tuỵ và dịch ruột cắt dễ hơn.', en: 'Bile has no enzymes, but it breaks lipid into small droplets so pancreatic and intestinal enzymes can cut it more easily.' } },
+
+          { id: 'p-smooth', type: 'mcq', kind: 'what-if',
+            figure: { svg: picSmoothGut, alt: { vi: 'Hình minh hoạ so sánh thành ruột non có nhiều lông ruột thấm nhiều chất dinh dưỡng với thành ruột trơn phẳng thấm rất ít.', en: 'Diagram comparing a folded villi wall with high nutrient uptake against a smooth wall with very low uptake.' },
+              caption: { vi: 'Có lông ruột: nhiều chỗ thấm. Trơn phẳng: ít chỗ thấm.', en: 'With villi: many places to absorb. Smooth wall: few.' } },
+            prompt: { vi: 'Giả sử ruột non vẫn dài như cũ, nhưng thành trong trơn phẳng hoàn toàn, không có nếp gấp và lông ruột. Việc hấp thụ chất dinh dưỡng đổi thế nào?', en: 'Suppose the small intestine kept its length, but its inner wall were completely smooth with no folds or villi. How would absorption change?' },
+            options: [
+              { text: { vi: 'Hấp thụ giảm đi rất nhiều vì diện tích tiếp xúc bị thu nhỏ hẳn', en: 'Absorption drops sharply because surface area becomes much smaller' }, correct: true,
+                feedback: { vi: 'Nếp gấp và hàng triệu lông ruột làm diện tích tiếp xúc tăng gấp nhiều lần. Mất chúng, rất ít chất dinh dưỡng kịp thấm vào máu.', en: 'Folds and millions of villi multiply surface area. Without them, far fewer nutrients can pass into the blood in time.' } },
+              { text: { vi: 'Hấp thụ tăng nhanh hơn vì thức ăn trôi tuột qua ruột không bị vướng', en: 'Absorption speeds up because food slides smoothly without catching' },
+                feedback: { vi: 'Thức ăn trôi quá nhanh trên thành trơn ít diện tích sẽ không kịp thấm vào mao mạch máu, làm cơ thể thiếu dinh dưỡng.', en: 'Food sliding fast past a small smooth wall leaves too little surface and time for nutrients to enter capillaries.' } },
+              { text: { vi: 'Hấp thụ giữ nguyên vì chiều dài tổng cộng của ruột non không đổi', en: 'Absorption stays the same since total intestine length did not change' },
+                feedback: { vi: 'Chiều dài chỉ là một phần; chính nếp gấp và lông ruột tạo ra diện tích hấp thụ khổng lồ cho ruột non.', en: 'Length alone is not enough; folds and villi create the huge surface area needed for effective absorption.' } }
+            ],
+            explain: { vi: 'Nếp gấp và lông ruột giúp tăng diện tích tiếp xúc của ruột non lên rất nhiều lần; nếu trơn phẳng, khả năng hấp thụ giảm mạnh.', en: "Folds and villi vastly expand the small intestine's surface area; a smooth wall would sharply reduce nutrient absorption." } },
 
           { id: 'p-chem-where', type: 'multi', kind: 'predict',
             prompt: { vi: 'Ở những cơ quan nào có tiêu hoá hoá học, tức là có enzyme cắt chất dinh dưỡng?', en: 'In which organs is there chemical digestion, with enzymes cutting nutrients?' },
