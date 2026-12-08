@@ -6,7 +6,7 @@
   'use strict';
   var KL = root.KL = root.KL || {};
 
-  var Q_TYPES = ['mcq', 'multi', 'order', 'numeric', 'classify'];
+  var Q_TYPES = ['mcq', 'multi', 'order', 'numeric', 'classify', 'open'];
   var Q_KINDS = ['explain', 'find-error', 'what-if', 'real-world', 'connect', 'predict', 'compute'];
   var CALLOUTS = ['model', 'tip', 'warning', 'myth', 'real'];
   var BLOCKS = ['text', 'figure', 'callout', 'chain', 'check', 'widget'];
@@ -126,6 +126,9 @@
             bi(c.feedback, path + '.commonErrors[' + i + '].feedback');
           });
         }
+      } else if (q.type === 'open') {   // free answer in the child's own words: 2–3 key points to tick + a model answer
+        if (arr(q.points, path + '.points', 2, 3)) q.points.forEach(function (pt, i) { bi(pt, path + '.points[' + i + ']', 90); });
+        bi(q.model, path + '.model', 280);
       } else if (q.type === 'classify') {
         var ids = {};
         if (arr(q.buckets, path + '.buckets', 2, 4)) q.buckets.forEach(function (b, i) {
@@ -249,7 +252,10 @@
       bi(s.apply.intro, 'steps.apply.intro');
       if (s.apply.figure !== undefined) figure(s.apply.figure, 'steps.apply.figure');
       if (s.apply.mission !== undefined) bi(s.apply.mission, 'steps.apply.mission');
-      if (arr(s.apply.questions, 'steps.apply.questions', 2, 5)) s.apply.questions.forEach(function (q, i) { question(q, 'steps.apply.questions[' + i + ']', true); scored.push(q); });
+      // 2–5 questions, plus at most one own-words question (type 'open'), which is an extra layer and not counted
+      var nOpen = Array.isArray(s.apply.questions) ? s.apply.questions.filter(function (q) { return q && q.type === 'open'; }).length : 0;
+      if (nOpen > 1) err('steps.apply.questions', 'at most one own-words question (type "open")');
+      if (arr(s.apply.questions, 'steps.apply.questions', 2, 5 + Math.min(nOpen, 1))) s.apply.questions.forEach(function (q, i) { question(q, 'steps.apply.questions[' + i + ']', true); scored.push(q); });
     }
     uniqueIds(scored.filter(Boolean), 'scored questions (practice + apply)');
     if (node && node.prerequisites.length && scored.length && !scored.some(function (q) { return q && q.kind === 'connect'; })) {

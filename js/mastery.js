@@ -86,6 +86,21 @@
     },
 
     /** Record an answer. Only the first call per question fixes `first`; later calls only update tries/done. */
+    /** Latest answers written (or said) in the child's own words: type 'open' questions, newest first. [{ lesson, q, open }] */
+    openAnswers: function (profile, max) {
+      var out = [];
+      Object.keys(profile.lessons || {}).forEach(function (lid) {
+        var ans = (profile.lessons[lid] && profile.lessons[lid].answers) || {};
+        Object.keys(ans).forEach(function (qid) {
+          var a = ans[qid]; if (!a || !a.open) return;
+          var hit = KL.guard.findQuestion(lid, qid); if (!hit || !hit.q || hit.q.type !== 'open') return;
+          out.push({ lesson: lid, q: hit.q, open: a.open });
+        });
+      });
+      out.sort(function (a, b) { return String(b.open.at || '').localeCompare(String(a.open.at || '')); });
+      return out.slice(0, max || 5);
+    },
+
     recordAnswer: function (profile, lessonId, bucket, qid, result) {
       var rec = mastery.start(profile, lessonId);
       var map = bucket === 'checks' ? rec.checks : rec.answers;
@@ -96,6 +111,7 @@
       }
       a.tries = result.tries;
       if (result.done) a.done = true;
+      if (result.open) a.open = { text: String(result.open.text || '').slice(0, 600), said: !!result.open.said, got: result.open.got | 0, n: result.open.n | 0, ticks: Array.isArray(result.open.ticks) ? result.open.ticks.map(Boolean) : null, at: KL.now().toISOString() };
       return a;
     },
 
