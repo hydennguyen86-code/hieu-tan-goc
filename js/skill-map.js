@@ -3,7 +3,7 @@
  *     (The Toán 7 skills live in js/today.js, SKILLS; both tables use the same shape and the same ids everywhere.)
  *   KL.skillMap.tags: questions outside the lessons that test one of those skills:
  *     'exam:<mock exam id>' -> { <question key>: <skill id> }   (exams/*.js, own questions; borrowed ones keep their lesson's skill)
- *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js, drills/toan7-on-tap.js)
+ *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js, drills/toan7-on-tap.js, drills/hoahoc7-on-tap.js)
  *   A question that is not tagged stays untagged on purpose: its topic has no lesson yet (see docs/LO-TRINH-TOAN.md, "Vùng thiếu").
  *   KL.skillMap.clusters: the groups "Con đang ở đâu?" (js/today-path.js) asks about first, per course.
  * tests/skill-map.test.js checks every id here against the real lessons, exams and drill sets.
@@ -165,7 +165,11 @@
     'luyen-on-goc-song-song': T({ 'ang-pair': 'ang-pair-de1 ang-pair-de2', 'ang-proof': 'ang-proof-de1 ang-proof-de2', 'ang-bisect': 'ang-bisect-de1 ang-bisect-de2', 'par-pairs': 'par-pairs-de1 par-pairs-de2', 'par-test': 'par-test-de1 par-test-de2' }),
     'luyen-on-tam-giac': T({ 'cong-sum': 'cong-sum-de1 cong-sum-de2', 'cong-case': 'cong-case-de1 cong-case-de2', 'rt-case': 'rt-case-de1 rt-case-de2', 'rt-angle': 'rt-angle-de1 rt-angle-de2', 'iso-angle': 'iso-angle-de1 iso-angle-de2', 'iso-axis': 'iso-axis-de1 iso-axis-de2' }),
     'luyen-on-du-lieu': T({ 'data-kind': 'data-kind-de1 data-kind-de2', 'data-pie': 'data-pie-de1 data-pie-de2', 'data-line': 'data-line-de1 data-line-de2' }),
-    'luyen-on-hoc-ky-2': T({ 'pop-check': 'pop-check-de1 pop-check-de2', 'tm-tell': 'tm-tell-de1 tm-tell-de2', 'alt-foot': 'alt-foot-de1 alt-foot-de2' })
+    'luyen-on-hoc-ky-2': T({ 'pop-check': 'pop-check-de1 pop-check-de2', 'tm-tell': 'tm-tell-de1 tm-tell-de2', 'alt-foot': 'alt-foot-de1 alt-foot-de2' }),
+    /* Ôn tập kỹ năng Hoá học 7 (drills/hoahoc7-on-tap.js, nguồn cau-de-khtn7/cau-de-hoa7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
+    'luyen-on-nguyen-tu': T({ 'c7-atom-parts': 'c7-atom-parts-de1 c7-atom-parts-de2', 'c7-atom-mass': 'c7-atom-mass-de1 c7-atom-mass-de2', 'c7-element-id': 'c7-element-id-de1 c7-element-id-de2', 'c7-element-table': 'c7-element-table-de1 c7-element-table-de2', 'c7-table-layout': 'c7-table-layout-de1 c7-table-layout-de2' }),
+    'luyen-on-phan-tu-lien-ket': T({ 'c7-substance': 'c7-substance-de1 c7-substance-de2', 'c7-bond-model': 'c7-bond-model-de1 c7-bond-model-de2', 'c7-substance-properties': 'c7-substance-properties-de1 c7-substance-properties-de2', 'c7-bond-ion': 'c7-bond-ion-de1 c7-bond-ion-de2', 'c7-bond-share': 'c7-bond-share-de1 c7-bond-share-de2' }),
+    'luyen-on-hoa-tri': T({ 'c7-valence-read': 'c7-valence-read-de1 c7-valence-read-de2', 'c7-formula-build': 'c7-formula-build-de1 c7-formula-build-de2', 'c7-mass-percent': 'c7-mass-percent-de1 c7-mass-percent-de2', 'c7-valence-from-formula': 'c7-valence-from-formula-de1 c7-valence-from-formula-de2', 'c7-formula-write-ratio': 'c7-formula-write-ratio-de1 c7-formula-write-ratio-de2', 'c7-formula-check-error': 'c7-formula-check-error-de1 c7-formula-check-error-de2' })
   };
 
   /* "Con đang ở đâu?": per course, the clusters asked first (in this order), each with the skills it checks. A cluster is used only if
