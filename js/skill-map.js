@@ -3,7 +3,7 @@
  *     (The Toán 7 skills live in js/today.js, SKILLS; both tables use the same shape and the same ids everywhere.)
  *   KL.skillMap.tags: questions outside the lessons that test one of those skills:
  *     'exam:<mock exam id>' -> { <question key>: <skill id> }   (exams/*.js, own questions; borrowed ones keep their lesson's skill)
- *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js)
+ *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js, drills/hoahoc7-on-tap.js)
  *   A question that is not tagged stays untagged on purpose: its topic has no lesson yet (see docs/LO-TRINH-TOAN.md, "Vùng thiếu").
  *   KL.skillMap.clusters: the groups "Con đang ở đâu?" (js/today-path.js) asks about first, per course.
  * tests/skill-map.test.js checks every id here against the real lessons, exams and drill sets.
@@ -140,7 +140,11 @@
     'luyen-them-toan3': T({ 'fr-of': 'fr-of-g1 fr-of-g2 fr-of-g3 fr-of-g4', 'ck-cal': 'ck-cal-g1 ck-cal-g2 ck-cal-g3 ck-cal-g4', 'm5-story': 'm5-story-g1 m5-story-g2 m5-story-g3 m5-story-g4', 'pa-which': 'pa-which-g1 pa-which-g2 pa-which-g3 pa-which-g4' }),
     'luyen-them-so-dai-so': T({ 'pow-rules': 'pow-rules-g1 pow-rules-g2 pow-rules-g3 pow-rules-g4', 'pow-value': 'pow-value-g1 pow-value-g2 pow-value-g3 pow-value-g4', 'real-line': 'real-line-g1 real-line-g2 real-line-g3 real-line-g4', 'poly-root': 'poly-root-g1 poly-root-g2 poly-root-g3 poly-root-g4', 'pop-check': 'pop-check-g1 pop-check-g2 pop-check-g3 pop-check-g4', 'data-line': 'data-line-g1 data-line-g2 data-line-g3 data-line-g4' }),
     'luyen-them-goc-tam-giac': T({ 'ang-proof': 'ang-proof-g1 ang-proof-g2 ang-proof-g3 ang-proof-g4', 'ang-bisect': 'ang-bisect-g1 ang-bisect-g2 ang-bisect-g3 ang-bisect-g4', 'tm-bisector': 'tm-bisector-g1 tm-bisector-g2 tm-bisector-g3 tm-bisector-g4', 'alt-circum': 'alt-circum-g1 alt-circum-g2 alt-circum-g3 alt-circum-g4' }),
-    'luyen-them-hinh-khoi': T({ 'box-cube': 'box-cube-g1 box-cube-g2 box-cube-g3 box-cube-g4', 'prism-faces': 'prism-faces-g1 prism-faces-g2 prism-faces-g3 prism-faces-g4', 'prism-volume': 'prism-volume-g1 prism-volume-g2 prism-volume-g3 prism-volume-g4' })
+    'luyen-them-hinh-khoi': T({ 'box-cube': 'box-cube-g1 box-cube-g2 box-cube-g3 box-cube-g4', 'prism-faces': 'prism-faces-g1 prism-faces-g2 prism-faces-g3 prism-faces-g4', 'prism-volume': 'prism-volume-g1 prism-volume-g2 prism-volume-g3 prism-volume-g4' }),
+    /* Ôn tập kỹ năng Hoá học 7 (drills/hoahoc7-on-tap.js, nguồn cau-de-khtn7/cau-de-hoa7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
+    'luyen-on-nguyen-tu': T({ 'c7-atom-parts': 'c7-atom-parts-de1 c7-atom-parts-de2', 'c7-atom-mass': 'c7-atom-mass-de1 c7-atom-mass-de2', 'c7-element-id': 'c7-element-id-de1 c7-element-id-de2', 'c7-element-table': 'c7-element-table-de1 c7-element-table-de2', 'c7-table-layout': 'c7-table-layout-de1 c7-table-layout-de2' }),
+    'luyen-on-phan-tu-lien-ket': T({ 'c7-substance': 'c7-substance-de1 c7-substance-de2', 'c7-bond-model': 'c7-bond-model-de1 c7-bond-model-de2', 'c7-substance-properties': 'c7-substance-properties-de1 c7-substance-properties-de2', 'c7-bond-ion': 'c7-bond-ion-de1 c7-bond-ion-de2', 'c7-bond-share': 'c7-bond-share-de1 c7-bond-share-de2' }),
+    'luyen-on-hoa-tri': T({ 'c7-valence-read': 'c7-valence-read-de1 c7-valence-read-de2', 'c7-formula-build': 'c7-formula-build-de1 c7-formula-build-de2', 'c7-mass-percent': 'c7-mass-percent-de1 c7-mass-percent-de2', 'c7-valence-from-formula': 'c7-valence-from-formula-de1 c7-valence-from-formula-de2', 'c7-formula-write-ratio': 'c7-formula-write-ratio-de1 c7-formula-write-ratio-de2', 'c7-formula-check-error': 'c7-formula-check-error-de1 c7-formula-check-error-de2' })
   };
 
   /* "Con đang ở đâu?": per course, the clusters asked first (in this order), each with the skills it checks. A cluster is used only if

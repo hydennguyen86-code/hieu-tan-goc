@@ -2,28 +2,28 @@
 
 Tự sinh bằng `node tools/skill-coverage.js --science --write`. Câu thi gồm đề ôn học kì 1 và phần liên quan trong thi thử học kì 2.
 
-Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (chỉ Toán 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1).
+Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng của bài gắn với kỹ năng. **Bộ luyện** = câu trong bộ luyện kỹ năng (Toán 7, Hoá học 7). **Câu thi** = câu riêng của đề thi thử đã gắn kỹ năng (cả câu mượn từ bài). **Ôn biến thể** = số câu khác cùng kỹ năng còn dùng được để hỏi lại sau khi bé đã làm một câu (bài + bộ luyện, trừ 1).
 
 ## Hoá học 7
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-parts` đếm hạt và giải thích nguyên tử trung hòa | 10 | — | HK1×2 | 9 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-mass` khối lượng và mô hình nguyên tử | 3 | — | — | 2 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 8 | — | HK1×1 | 7 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-table` đọc thông tin nguyên tố trong bảng tuần hoàn | 4 | — | — | 3 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 7 | — | — | 6 |
-| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance` phân loại chất và đọc công thức phân tử | 5 | — | — | 4 |
-| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | — | HK1×3 | 5 |
-| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance-properties` liên hệ liên kết với tính dẫn điện | 4 | — | — | 3 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 4 | — | — | 3 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 3 | — | — | 2 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | — | HK1×1 | 3 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 6 | — | — | 5 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 4 | — | HK1×1 | 3 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence-read | `c7-valence-from-formula` tìm hoá trị từ công thức | 8 | — | — | 7 |
-| Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 8 | — | — | 7 |
-| Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 8 | — | — | 7 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-parts` đếm hạt và giải thích nguyên tử trung hòa | 10 | 2 | HK1×2 | 11 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-mass` khối lượng và mô hình nguyên tử | 3 | 2 | — | 4 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 8 | 2 | HK1×1 | 9 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-table` đọc thông tin nguyên tố trong bảng tuần hoàn | 4 | 2 | — | 5 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 7 | 2 | — | 8 |
+| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance` phân loại chất và đọc công thức phân tử | 5 | 2 | — | 6 |
+| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | 2 | HK1×3 | 7 |
+| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance-properties` liên hệ liên kết với tính dẫn điện | 4 | 2 | — | 5 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 4 | 2 | — | 5 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 3 | 2 | — | 4 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | 2 | HK1×1 | 5 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 6 | 2 | — | 7 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 4 | 2 | HK1×1 | 5 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence-read | `c7-valence-from-formula` tìm hoá trị từ công thức | 8 | 2 | — | 9 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 8 | 2 | — | 9 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 8 | 2 | — | 9 |
 
 16 kỹ năng, 92 câu bài đã gắn kỹ năng.
 

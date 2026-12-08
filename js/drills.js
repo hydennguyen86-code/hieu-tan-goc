@@ -1,4 +1,4 @@
-/* Skill drill sets (drills/toan7-skills.js, drills/sinhhoc7-skills.js, drills/toan-ky-nang-them.js) shown through the existing review page (js/semester-review.js).
+/* Skill drill sets (drills/toan7-skills.js, drills/sinhhoc7-skills.js, drills/toan-ky-nang-them.js, drills/hoahoc7-on-tap.js) shown through the existing review page (js/semester-review.js).
  * Each set becomes one KL.semesterExams entry: id 'luyen-<set id>', its grade, one part per level
  * (Nhận biết / Vận dụng / Tìm lỗi). Every question keeps `review` (the lesson to look back at), which the review
  * page turns into a "Xem lại bài" link after grading. The subject page lists the sets of a course (KL.drillSets[course]).
@@ -10,7 +10,7 @@
   KL.semesterExams = KL.semesterExams || {};
   KL.drillSets = KL.drillSets || {};
 
-  var COURSE_GRADE = { toan3: 3, toan7: 7, sinhhoc7: 7 };
+  var COURSE_GRADE = { toan3: 3, toan7: 7, sinhhoc7: 7, hoahoc7: 7 };
 
   /** Register the sets of one course, after any already registered for it. Returns the new exam ids, in order. */
   function register(course, sets) {
@@ -39,4 +39,5 @@
   if (KL.sinhhoc7Drills) register('sinhhoc7', KL.sinhhoc7Drills);
   if (KL.toan3SkillDrills) register('toan3', KL.toan3SkillDrills);
   if (KL.toan7SkillDrills) register('toan7', KL.toan7SkillDrills);
+  if (KL.hoahoc7ReviewDrills) register('hoahoc7', KL.hoahoc7ReviewDrills);
 })(typeof window === 'undefined' ? globalThis : window);
