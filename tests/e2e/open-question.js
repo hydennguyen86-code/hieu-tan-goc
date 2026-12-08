@@ -78,6 +78,16 @@ async function openQ(page, id) {
     return Array.from(el.querySelectorAll('[data-open-list]')).map((x) => x.querySelectorAll('[data-open-answer]').length);
   });
   check(lists.length === 2 && lists.reduce((a, b) => a + b, 0) === 3, 'parent card lists 2 + 1 own-words answers: ' + JSON.stringify(lists));
+  /* family server with a local model: the parent picks the engine, the request carries it */
+  const eng = await page.evaluate(() => {
+    KL.family.hosted = true; KL.family.ai = true; KL.family.aiLocal = true;
+    const el = KL.views.parentAI(() => {}); document.body.appendChild(el);
+    const sel = el.querySelector('[data-role="ai-engine"]');
+    const opts = Array.from(sel.options).map((o) => o.value + ':' + o.text);
+    sel.value = 'local'; sel.dispatchEvent(new Event('change'));
+    return { opts, saved: KL.ai.settings().engine };
+  });
+  check(eng.opts.length === 3 && eng.saved === 'local' && /Qwen/.test(eng.opts[0]), 'engine choice: ' + JSON.stringify(eng));
   check(!errors.length, errors.join('\n'));
   await browser.close();
   console.log('open-question: ĐẠT');
