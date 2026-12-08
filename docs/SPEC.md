@@ -198,7 +198,7 @@ Lớp CSS dùng lại trong widget: `.wk-controls .wk-group .wk-label .wk-seg .w
 
 **Chính xác khoa học là ràng buộc số 1.** Không chắc → tra cứu (WebSearch) hoặc bỏ. Không bịa số liệu; số minh hoạ trong mô phỏng phải ghi là minh hoạ.
 
-**Bản quyền**: `docs/CURRICULUM.md` và SGK chỉ để bám phạm vi, thứ tự, thuật ngữ. KHÔNG chép lời văn, ví dụ, bài tập, hình của SGK, Khan, Mathigon, Brilliant, CK-12, OpenSciEd. Mọi câu chữ và hình đều tự viết/tự vẽ.
+**Bản quyền**: `docs/CURRICULUM.md` và SGK chỉ để bám phạm vi, thứ tự, thuật ngữ. KHÔNG chép lời văn, ví dụ, bài tập, hình của SGK, Khan, Mathigon, Brilliant, CK-12, OpenSciEd. Mọi câu chữ và hình đều tự viết/tự vẽ. Nguồn mở dùng để lấy ý (Illustrative Mathematics, OpenSciEd, PhET, ảnh Wikimedia Commons): giấy phép, khi nào được chuyển thể, cách ghi công ở `docs/NGUON-THAM-KHAO.md`.
 
 **Video**: không bịa link. `kind:'video'` chỉ khi đã kiểm chứng bằng WebFetch tới `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json` (trả về title + author_name đúng nội dung) rồi ghi `verified` ngày kiểm. Không kiểm được → `kind:'search'` với từ khoá tốt. Ưu tiên Khan Academy (tiếng Việt nếu có), kênh giáo dục uy tín; có ít nhất một mục tiếng Anh.
 
