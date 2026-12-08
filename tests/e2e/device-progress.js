@@ -85,7 +85,44 @@ async function main() {
     assert.deepEqual(await readMark(a), ['hook', 'explore']);
     const backup = await a.evaluate(() => JSON.parse(localStorage.getItem('kl.goldSync.v1.progress.p7.backup')));
     assert.deepEqual(backup.profiles.p7.lessons['p7-magnet'].stepsDone, ['hook', 'why']);
-    console.log('Automatic send, refresh-free resume on a second device, offline conflict, and local backup passed.');
+
+    // The server copy changed revision but holds nothing this device lacks (a re-send, a copy from another tab):
+    // the device sends its own copy instead of stopping at "conflict".
+    a.context().progressOffline = true;
+    await putMark(a, ['hook', 'explore', 'why']);
+    await waitNote(a, 'Đã giữ trên máy.');
+    await b.evaluate(async (token) => {
+      const r = await fetch('/api/progress/p7', { headers: { Authorization: 'Bearer ' + token } }).then((x) => x.json());
+      const summary = KL.gold.snapshot().profiles.find((p) => p.id === 'p7');
+      const put = await fetch('/api/progress/p7', { method: 'PUT', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ revision: r.revision, profile: r.profile, summary }) });
+      if (!put.ok) throw new Error('re-send ' + put.status);
+    }, tokens.p7);
+    a.context().progressOffline = false;
+    await Promise.all([uploaded(a), a.evaluate(() => dispatchEvent(new Event('online')))]);
+    await waitNote(a, 'Tiến độ đã đồng bộ.');
+    const onServer = await b.evaluate(async (token) => (await fetch('/api/progress/p7', { headers: { Authorization: 'Bearer ' + token } }).then((x) => x.json())).profile, tokens.p7);
+    assert.deepEqual(onServer.lessons['p7-magnet'].stepsDone, ['hook', 'explore', 'why']);
+
+    // A real conflict: "Giữ bản máy này" sends this device's copy and keeps the server copy on the device.
+    a.context().progressOffline = true;
+    await putMark(a, ['hook', 'mine']);
+    await waitNote(a, 'Đã giữ trên máy.');
+    await b.evaluate(() => dispatchEvent(new Event('online')));
+    await b.waitForFunction(() => (KL.store.active().lessons['p7-magnet']?.stepsDone || []).length === 3);
+    await Promise.all([uploaded(b), putMark(b, ['hook', 'theirs'])]);
+    a.context().progressOffline = false;
+    await a.evaluate(() => dispatchEvent(new Event('online')));
+    await waitNote(a, 'Hai máy có tiến độ khác nhau.');
+    assert.ok(await a.locator(note + '.progress-warn').count(), 'conflict status is shown as a warning');
+    a.once('dialog', dialog => dialog.accept());
+    await Promise.all([uploaded(a), a.locator('[data-progress-keep]').click()]);
+    await waitNote(a, 'Tiến độ đã đồng bộ.');
+    const kept = await b.evaluate(async (token) => (await fetch('/api/progress/p7', { headers: { Authorization: 'Bearer ' + token } }).then((x) => x.json())).profile, tokens.p7);
+    assert.deepEqual(kept.lessons['p7-magnet'].stepsDone, ['hook', 'mine']);
+    const old = await a.evaluate(() => JSON.parse(localStorage.getItem('kl.goldSync.v1.progress.p7.server')));
+    assert.deepEqual(old.profile.lessons['p7-magnet'].stepsDone, ['hook', 'theirs']);
+    console.log('Automatic send, refresh-free resume on a second device, offline conflict, local backup, auto-send over a server copy with nothing new, and "keep this copy" passed.');
   } finally {
     await browser.close();
     server.kill();
