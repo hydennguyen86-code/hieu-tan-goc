@@ -6,7 +6,7 @@
   --warn: #b45309; --warn-soft: #fef3c7;
   --subj: #2563eb; --subj-soft: #dbeafe;
   --radius: 16px; --radius-sm: 10px; --shadow: 0 2px 0 rgba(30,41,59,.08), 0 8px 24px rgba(30,41,59,.06);
-  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", Roboto, "Noto Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --maxw: 1080px;
 }
 * { box-sizing: border-box; }
