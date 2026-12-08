@@ -57,24 +57,24 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
-| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-plan` lập và kiểm tra kế hoạch thí nghiệm | 9 | — | — | 8 |
-| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-data` đọc và xử lý số đo | 3 | — | — | 2 |
-| Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 8 | — | HK1×2 | 7 |
-| Chương III · Tốc độ | p7-speed | `p7-speed-graph` đọc đồ thị quãng đường–thời gian | 6 | — | HK1×1 | 5 |
-| Chương III · Tốc độ | p7-braking | `p7-road-safety` tốc độ và khoảng cách an toàn | 15 | — | HK1×1 | 14 |
-| Chương IV · Âm thanh | p7-sound | `p7-sound-travel` nguồn âm và sự truyền âm | 10 | — | HK1×2 | 9 |
-| Chương IV · Âm thanh | p7-sound | `p7-sound-pitch` phân biệt độ cao và độ to của âm | 6 | — | — | 5 |
-| Chương IV · Âm thanh | p7-sound-reflection | `p7-echo` nhận biết tiếng vang và tính khoảng cách | 7 | — | — | 6 |
-| Chương IV · Âm thanh | p7-sound-reflection | `p7-noise` chọn cách giảm tiếng ồn | 7 | — | HK1×2 | 6 |
-| Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | — | HK1×1 | 5 |
-| Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | — | HK1×1 | 8 |
-| Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 8 | — | HK1×2 | 7 |
-| Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | — | — | 5 |
-| Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | — | HK1×1, t1×3 | 7 |
-| Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | — | HK1×2, t1×6 | 6 |
-| Chương VI · Từ | p7-electromagnet | `p7-em-design` cấu tạo và độ mạnh của nam châm điện | 11 | — | t1×5 | 10 |
-| Chương VI · Từ | p7-electromagnet | `p7-em-poles` xác định và đổi cực nam châm điện | 4 | — | — | 3 |
-| Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 13 | — | — | 12 |
+| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-plan` lập và kiểm tra kế hoạch thí nghiệm | 9 | 2 | — | 10 |
+| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-data` đọc và xử lý số đo | 3 | 2 | — | 4 |
+| Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 8 | 2 | HK1×2 | 9 |
+| Chương III · Tốc độ | p7-speed | `p7-speed-graph` đọc đồ thị quãng đường–thời gian | 6 | 2 | HK1×1 | 7 |
+| Chương III · Tốc độ | p7-braking | `p7-road-safety` tốc độ và khoảng cách an toàn | 15 | 2 | HK1×1 | 16 |
+| Chương IV · Âm thanh | p7-sound | `p7-sound-travel` nguồn âm và sự truyền âm | 10 | 2 | HK1×2 | 11 |
+| Chương IV · Âm thanh | p7-sound | `p7-sound-pitch` phân biệt độ cao và độ to của âm | 6 | 2 | — | 7 |
+| Chương IV · Âm thanh | p7-sound-reflection | `p7-echo` nhận biết tiếng vang và tính khoảng cách | 7 | 2 | — | 8 |
+| Chương IV · Âm thanh | p7-sound-reflection | `p7-noise` chọn cách giảm tiếng ồn | 7 | 2 | HK1×2 | 8 |
+| Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | 2 | HK1×1 | 7 |
+| Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 2 | HK1×1 | 10 |
+| Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 8 | 2 | HK1×2 | 9 |
+| Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 2 | — | 7 |
+| Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 2 | HK1×1, t1×3 | 9 |
+| Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 2 | HK1×2, t1×6 | 8 |
+| Chương VI · Từ | p7-electromagnet | `p7-em-design` cấu tạo và độ mạnh của nam châm điện | 11 | 2 | t1×5 | 12 |
+| Chương VI · Từ | p7-electromagnet | `p7-em-poles` xác định và đổi cực nam châm điện | 4 | 2 | — | 5 |
+| Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 13 | 2 | — | 14 |
 
 18 kỹ năng, 143 câu bài đã gắn kỹ năng.
 

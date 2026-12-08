@@ -11,7 +11,7 @@ const { load, ROOT, pathScripts } = require('../tests/helpers');
 
 function table(science = false) {
   const env = load({ lessons: true, exams: true, now: '2027-01-10T09:00:00' });
-  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'js/drills.js', ...pathScripts()].forEach(env.run);
+  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'drills/vatly7-on-tap.js', 'js/drills.js', ...pathScripts()].forEach(env.run);
   const KL = env.KL, T = KL.today, out = [];
   if (science) { env.run("js/components.js"); env.run("js/semester-review.js"); }
   const short = (s, n) => { s = String(s || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };

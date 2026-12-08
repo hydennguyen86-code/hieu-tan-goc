@@ -1,5 +1,6 @@
 /* Skill drills through the real UI (js/drills.js + the review page), phone 390x844:
  * grade-7 profile -> Toán 7 subject page -> "Luyện kỹ năng" -> each of the 9 sets (6 in drills/toan7-skills.js, 3 in drills/toan-ky-nang-them.js),
+ * then Vật lý 7 -> its 4 review sets (drills/vatly7-on-tap.js),
  * then the grade-3 profile -> Toán 3 -> its 1 set: one wrong answer, the rest right,
  * submit, score and per-question explanation shown, "Xem lại bài" opens the lesson; the subject tab stays on the course.
  * Run: node tests/e2e/drills.js
@@ -11,9 +12,9 @@ const L = require('./lib');
 (async () => {
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
-  for (const [profile, course, total] of [['p7', 'toan7', 9], ['p3', 'toan3', 1]]) {
+  for (const [profile, course, total] of [['p7', 'toan7', 9], ['p7', 'vatly7', 4], ['p3', 'toan3', 1]]) {
   if (profile === 'p3') { await page.click('[data-act="switch-profile"]'); }
-  await L.pickProfile(page, profile);
+  if (profile !== 'p7' || course === 'toan7') await L.pickProfile(page, profile);
   const sets = await page.evaluate((c) => KL.drillSets[c].map((id) => ({ id, n: KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0) })), course);
   assert.equal(sets.length, total, course + ' drill sets');
   for (let k = 0; k < sets.length; k++) {
