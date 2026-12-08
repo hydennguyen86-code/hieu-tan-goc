@@ -50,7 +50,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 |---|---|---|---|
 | Toán 3 | 18 câu trắc nghiệm, 7 câu có hình (thẻ số 10 000/1 000/100/1, tia số chia vạch đều, tia số làm tròn, ba kho hàng, sơ đồ đoạn thẳng đúng tỉ lệ, kho thóc) | 30 phút | 10 điểm trắc nghiệm |
 | Tự nhiên và Xã hội 3 | 17 câu trắc nghiệm, 9 câu có hình (sơ đồ cơ quan tuần hoàn đánh số 1–2, sơ đồ cơ quan thần kinh đánh số 1–3, đếm mạch, chạy, cốc nước nóng, đi ngủ, mũ bảo hiểm) | 30 phút | 10 điểm trắc nghiệm |
-| Toán 7 | 22 câu trắc nghiệm + 3 bài tự luận (xác suất của biến cố, so sánh cạnh khi biết hai góc, đường vuông góc và đường xiên) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| Toán 7 | 23 câu trắc nghiệm (thêm `m7-gr-perp` của bài Hình học trong thực tiễn) + 3 bài tự luận (xác suất của biến cố, so sánh cạnh khi biết hai góc, đường vuông góc và đường xiên) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (khí khổng, lông hút, cành cần tây trong nước màu, hai chậu cây trùm túi) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 
 ### Tháng 4
@@ -59,7 +59,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 |---|---|---|---|
 | Toán 3 | 18 câu trắc nghiệm (2 câu mượn từ bài "Xem đồng hồ, tháng – năm"), 9 câu có hình (đồng hồ kim đặt đúng giờ phút, đồng hồ điện tử, tờ lịch tháng 3/2027 đúng thứ, tờ tiền, bốn bể nước) | 30 phút | 10 điểm trắc nghiệm |
 | Tự nhiên và Xã hội 3 | 18 câu trắc nghiệm, 10 câu có hình (khói thuốc, ba bộ phận A/B/C, Mặt Trời mọc, giang tay, la bàn, sơ đồ có phương Bắc, quả địa cầu: xích đạo, 5 đới, Việt Nam, gấu trắng) | 30 phút | 10 điểm trắc nghiệm |
-| Toán 7 | 22 câu trắc nghiệm + 3 bài tự luận (bất đẳng thức tam giác tìm cạnh nguyên, trọng tâm, trực tâm và góc) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| Toán 7 | 23 câu trắc nghiệm (thêm `m7-gr-kite` của bài Hình học trong thực tiễn) + 3 bài tự luận (bất đẳng thức tam giác tìm cạnh nguyên, trọng tâm, trực tâm và góc) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (cây hướng sáng, tua cuốn, vòng đời bướm, đồ thị cá rô phi) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 
 ### Tháng 5
@@ -78,7 +78,7 @@ Hai đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tra
 | Đề | Số câu | Thời gian | Điểm |
 |---|---|---|---|
 | Toán 3 (`toan3-hk2`) | 20 câu trắc nghiệm, chia 8 phần theo Chủ đề 8–15; 7 câu có hình (hình chữ nhật 9 cm × 5 cm trên lưới, tấm bìa 12 cm × 7 cm cắt hình vuông 4 cm, đồng hồ 8 giờ 45 phút, hộp sữa 36 000 đồng và tờ 50 000 đồng, hai bảng số liệu theo tổ, hộp 5 bi đỏ) | 35 phút | 10 điểm trắc nghiệm |
-| Toán 7 (`toan7-hk2`) | 24 câu trắc nghiệm, chia 5 phần theo Chương VI–X + 3 bài tự luận (chia theo tỉ lệ 4 : 5 : 6; cộng đa thức rồi tìm nghiệm; so sánh cạnh khi biết hai góc). 8 hình: vòng quay 8 ô, tam giác 80°–60°–40°, trọng tâm trên trung tuyến, đường vuông góc và hai đường xiên HB = 4 cm, HC = 7 cm, hình lập phương, hình hộp 8 × 5 × 4, lăng trụ đứng tam giác 2 m – 1,5 m – 2,5 m dài 3 m, tam giác 70°–50° của bài tự luận 3 | 60 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm; lời giải ghi điểm từng ý 0,25 / 0,5) |
+| Toán 7 (`toan7-hk2`) | 25 câu trắc nghiệm, chia 5 phần theo Chương VI–X (Phần 4 có thêm `m7-gr-canal`, đo bề rộng kênh bằng tam giác bằng nhau, của bài Hình học trong thực tiễn) + 3 bài tự luận (chia theo tỉ lệ 4 : 5 : 6; cộng đa thức rồi tìm nghiệm; so sánh cạnh khi biết hai góc). 8 hình: vòng quay 8 ô, tam giác 80°–60°–40°, trọng tâm trên trung tuyến, đường vuông góc và hai đường xiên HB = 4 cm, HC = 7 cm, hình lập phương, hình hộp 8 × 5 × 4, lăng trụ đứng tam giác 2 m – 1,5 m – 2,5 m dài 3 m, tam giác 70°–50° của bài tự luận 3, và từ 12/2026 thêm hình đo bề rộng kênh (9 hình) | 60 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm; lời giải ghi điểm từng ý 0,25 / 0,5) |
 
 - Chữ chép y nguyên từ bản Gemini đã kiểm (mọi đáp án đúng, mỗi lựa chọn sai bắt một lỗi). Chỉ bỏ "Đúng rồi!", "Chính xác!", "Correct!" ở đầu phản hồi của lựa chọn đúng vì app đã có tiêu đề "Đúng rồi!". Dòng "lỗi" của từng lựa chọn sai, lời giải từng bước của câu trắc nghiệm (chỉ có tiếng Việt) và đáp số bài tự luận để ở chú thích trong tệp đề, không hiện trong app.
 - Mỗi câu có link **Xem lại bài** (theo dòng "xem lại" của nguồn) và được gắn kỹ năng trong `js/skill-map.js`, nên kết quả có nút "Luyện phần này".
@@ -89,6 +89,10 @@ Hai đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tra
 Đề tháng 3–5 dùng đúng thuật ngữ, ví dụ và kiểu hình của các bài học mới cùng chương (Biến cố và xác suất; Quan hệ giữa góc và cạnh, ba cạnh của một tam giác; Trái Đất và các đới khí hậu; Trao đổi nước và chất dinh dưỡng ở thực vật; Cảm ứng; Sinh trưởng và phát triển; Sinh sản ở sinh vật), và có link **Xem lại bài** tới đúng bài đó (hiện trong lời giải sau khi chấm). Mọi câu đều tự đứng được khi tách riêng ra mục **Lỗi hay sai**.
 
 Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đúng tên lỗi đó (ví dụ: "Con cộng 1 + 1 + 500 mà quên đổi 1 kg thành 1 000 g").
+
+### Bộ luyện "Ôn cuối năm · Toán 3" (12/2026)
+
+12 kỹ năng Toán 3 chưa có câu trong đề nào. Theo lịch, 10 kỹ năng thuộc "ôn cuối năm", `pa-which` thuộc tháng 2, `ch-make` thuộc tháng 5. Đề lớp 3 tối đa 20 câu: `toan3-hk2` và `toan3-t5` đã đủ 20 câu, `toan3-t2` có 18 câu. Nên cả 36 câu thành bộ luyện `luyen-on-cuoi-nam-toan3` (`drills/toan3-on-cuoi-nam.js`, mục **Luyện kỹ năng** của Toán 3), mỗi kỹ năng 3 câu, gắn kỹ năng trong `js/skill-map.js`, có link "Xem lại bài". Test: `tests/drills-on-cuoi-nam-toan3.test.js`.
 
 ## Bé làm đề thế nào
 

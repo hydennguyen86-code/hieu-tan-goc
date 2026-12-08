@@ -7,7 +7,7 @@ const { load } = require('./helpers');
 
 function setup() {
   const env = load({ lessons: true, exams: true, now: '2027-01-10T09:00:00' });
-  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'js/drills.js', 'js/skill-map.js', 'js/skill-map-sinh7.js', 'js/gen.js', 'js/gen-toan3.js', 'js/today.js'].forEach(env.run);
+  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'drills/vatly7-on-tap.js', 'drills/hoahoc7-on-tap.js', 'drills/toan3-bang-so-lieu.js', 'drills/toan7-on-tap.js', 'js/drills.js', 'drills/toan3-on-cuoi-nam.js', 'js/skill-map.js', 'js/skill-map-sinh7.js', 'js/gen.js', 'js/gen-toan3.js', 'js/today.js'].forEach(env.run);
   return env;
 }
 const scored = (L) => L.steps.why.blocks.filter((b) => b.question).map((b) => b.question)

@@ -14,11 +14,11 @@
         { title: { vi: 'Chương II · Số thực', en: 'Chapter II · Real numbers' }, ids: ['m7-real'] },
         { title: { vi: 'Chương III · Góc và đường thẳng song song', en: 'Chapter III · Angles and parallel lines' }, ids: ['m7-angles', 'm7-parallel'] },
         { title: { vi: 'Chương IV · Tam giác bằng nhau', en: 'Chapter IV · Congruent triangles' }, ids: ['m7-congruent-triangles', 'm7-right-triangle-congruence', 'm7-isosceles'] },
-        { title: { vi: 'Chương V · Thu thập và biểu diễn dữ liệu', en: 'Chapter V · Collecting and showing data' }, ids: ['m7-data'] },
+        { title: { vi: 'Chương V · Thu thập và biểu diễn dữ liệu', en: 'Chapter V · Collecting and showing data' }, ids: ['m7-data', 'm7-data-problems'] },
         { title: { vi: 'Chương VI · Tỉ lệ thức và đại lượng tỉ lệ', en: 'Chapter VI · Proportions' }, ids: ['m7-proportion', 'm7-proportional'] },
         { title: { vi: 'Chương VII · Biểu thức đại số và đa thức một biến', en: 'Chapter VII · Algebraic expressions and polynomials' }, ids: ['m7-algebraic-expressions', 'm7-polynomial', 'm7-polynomial-operations', 'm7-polynomial-division'] },
         { title: { vi: 'Chương VIII · Làm quen với biến cố và xác suất của biến cố', en: 'Chapter VIII · Events and probability' }, ids: ['m7-probability'] },
-        { title: { vi: 'Chương IX · Quan hệ giữa các yếu tố trong một tam giác', en: 'Chapter IX · Relations inside a triangle' }, ids: ['m7-triangle-sides', 'm7-triangle-medians-bisectors', 'm7-triangle-perpendicular-altitudes'] },
+        { title: { vi: 'Chương IX · Quan hệ giữa các yếu tố trong một tam giác', en: 'Chapter IX · Relations inside a triangle' }, ids: ['m7-triangle-sides', 'm7-triangle-medians-bisectors', 'm7-triangle-perpendicular-altitudes', 'm7-geo-real'] },
         { title: { vi: 'Chương X · Một số hình khối trong thực tiễn', en: 'Chapter X · Solid shapes in everyday life' }, ids: ['m7-prisms'] }
       ] },
     { id: 'vatly7', grade: 7, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
@@ -53,11 +53,11 @@
       chapters: [
         { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-mul-div', 'm3-fractions'] },
         { title: { vi: 'Các số đến 10 000', en: 'Numbers to 10 000' }, ids: ['m3-numbers-10000', 'm3-ops-10000', 'm3-roman'] },
-        { title: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, ids: ['m3-numbers-100000', 'm3-ops-100000'] },
+        { title: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, ids: ['m3-numbers-100000', 'm3-ops-100000', 'm3-mental-math'] },
         { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-km', 'm3-clock', 'm3-money'] },
         { title: { vi: 'Nhân, chia trong phạm vi 100 000', en: 'Multiplying and dividing within 100 000' }, ids: ['m3-muldiv-100000', 'm3-expressions'] },
-        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area', 'm3-symmetry'] },
-        { title: { vi: 'Thống kê và xác suất', en: 'Data and chance' }, ids: ['m3-data-tables', 'm3-chance'] }
+        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area', 'm3-symmetry', 'm3-shapes-make'] },
+        { title: { vi: 'Thống kê và xác suất', en: 'Data and chance' }, ids: ['m3-data-tables', 'm3-data-compare', 'm3-chance'] }
       ] },
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 4', en: 'Grade 4 maths' },

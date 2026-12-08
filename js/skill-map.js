@@ -3,7 +3,7 @@
  *     (The Toán 7 skills live in js/today.js, SKILLS; both tables use the same shape and the same ids everywhere.)
  *   KL.skillMap.tags: questions outside the lessons that test one of those skills:
  *     'exam:<mock exam id>' -> { <question key>: <skill id> }   (exams/*.js, own questions; borrowed ones keep their lesson's skill)
- *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js)
+ *     'luyen-<drill set id>' -> { <question id>: <skill id> }    (drills/toan7-skills.js, drills/toan-ky-nang-them.js, drills/toan7-on-tap.js, drills/hoahoc7-on-tap.js, drills/vatly7-on-tap.js)
  *   A question that is not tagged stays untagged on purpose: its topic has no lesson yet (see docs/LO-TRINH-TOAN.md, "Vùng thiếu").
  *   KL.skillMap.clusters: the groups "Con đang ở đâu?" (js/today-path.js) asks about first, per course.
  * tests/skill-map.test.js checks every id here against the real lessons, exams and drill sets.
@@ -70,6 +70,9 @@
     S('ms-unit', 'm3-measure', 'chọn đơn vị và đọc dụng cụ đo', 'choosing a unit and reading a measuring tool', 'p-sort p-error p-whatif p-heavy p-order a-balance a-fever a-sort'),
     S('dt-read', 'm3-data-tables', 'tìm đúng ô trong bảng số liệu', 'finding the right cell in a data table', 'c-address p-apple p-swap p-move p-sort p-equal-two p-add a-pick m3-dt-whatif-new-row a-limit'),
     S('dt-calc', 'm3-data-tables', 'đếm vạch và tính với số liệu trong bảng', 'counting tallies and working with table data', 'c-tally p-total p-fives a-diff a-total'),
+    /* m3-data-compare: một kỹ năng "nhận xét" cho mọi câu của bài. Ý "so sánh, hơn kém, tổng" của bản soạn (dc-compare) GỘP vào dt-calc:
+     * câu luyện loại đó gắn dt-calc (luyen-bang-so-lieu, drills/toan3-bang-so-lieu.js); câu trong bài vẫn ở dc-conclude vì một kỹ năng chỉ thuộc một bài. */
+    S('dc-conclude', 'm3-data-compare', 'so sánh và rút ra nhận xét đúng từ bảng số liệu', 'comparing and drawing valid conclusions from a table', 'c-books-total c-books-kind p-connect p-notebooks p-flowers p-trees-more p-school-way p-icecream p-oranges a-canteen a-reading a-sport'),
     S('ch-kind', 'm3-chance', 'chắc chắn, có thể hay không thể', 'certain, possible or impossible', 'c-kind c-spin p-kind p-few p-spin p-cards p-sort a-prize a-yellow'),
     S('ch-make', 'm3-chance', 'đổi đồ vật để được khả năng cần có', 'changing the box to get the chance you want', 'c-make p-make p-whatif p-remove a-fair a-self'),
     S('n4-read', 'm3-numbers-10000', 'đọc, viết và phân tích số có bốn chữ số', 'reading, writing and splitting four-digit numbers', 'c-trade p-read p-write p-expand p-whatif a-money'),
@@ -88,6 +91,14 @@
     S('m5-story', 'm3-muldiv-100000', 'bài toán nhân, chia có hai bước', 'two-step word problems with multiplying and dividing', 'c-story p-choose-sort a-two-step'),
     S('ex-order', 'm3-expressions', 'thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau', 'order of operations: multiply and divide before adding and subtracting', 'c-mixed p-first p-mixed p-error a-shop a-connect'),
     S('ex-left', 'm3-expressions', 'biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia', 'expressions with brackets, or with only + − or only × :', 'c-brackets c-left p-left p-brackets p-whatif p-order a-sets a-write'),
+    /* m3-mental-math (Gemini soạn, Claude rà; bài-thiếu đợt 12/2026) */
+    S('mm-add-sub', 'm3-mental-math', 'cộng, trừ nhẩm số tròn chục, tròn trăm, tròn nghìn', 'mental adding and subtracting of round numbers', 'c-sub p-add p-why a-shop'),
+    S('mm-mul-div', 'm3-mental-math', 'nhân, chia nhẩm số tròn chục, tròn trăm, tròn nghìn', 'mental multiplying and dividing of round numbers', 'p-whatif-div p-hundreds a-notebooks a-share'),
+    S('mm-zeros', 'm3-mental-math', 'giữ đúng số chữ số 0 khi tính nhẩm', 'keeping the right number of zeros', 'c-double p-error p-whatif-zero'),
+    /* m3-shapes-make (Gemini soạn, Claude rà; bài-thiếu đợt 12/2026) */
+    S('sm-tools', 'm3-shapes-make', 'dùng thước, ê ke và compa để đo, vẽ hình', 'using a ruler, set square and compass', 'p-error p-place a-frame'),
+    S('sm-circle', 'm3-shapes-make', 'tâm, bán kính và đường kính của đường tròn', 'centre, radius and diameter of a circle', 'c-radius p-compass p-wider a-bowl'),
+    S('sm-compose', 'm3-shapes-make', 'vẽ trên lưới ô vuông và lắp ghép hình', 'drawing on grids and building shapes', 'c-join p-cut p-halves a-cubes'),
     S('ro-read', 'm3-roman', 'đọc, viết số La Mã', 'reading and writing Roman numerals', 'c-four c-order p-read p-error p-whatif p-yes p-sum a-next a-sort'),
     S('ro-clock', 'm3-roman', 'số La Mã trên mặt đồng hồ', 'Roman numerals on a clock face', 'p-connect p-clock-eleven p-clock-half a-clock a-clock-later'),
     S('km-convert', 'm3-km', 'đổi ki-lô-mét, mét, mi-li-mét', 'converting kilometres, metres and millimetres', 'c-km-m c-mm c-order p-km-m p-error p-yes a-way'),
@@ -106,22 +117,25 @@
     'exam:toan3-t2': T({ 'pa-peri': 't3-per-tri t3-per-quad t3-per-rect t3-per-square t3-fence', 'pa-area': 't3-area-grid t3-area-compare t3-area-rect t3-area-square t3-area-units',
       'o4-addsub': 't3-add t3-sub t3-library t3-missing', 'o4-muldiv': 't3-mul t3-trucks t3-div t3-div-rem' }),
     'exam:toan3-t3': T({ 'n5-read': 't3-cards5 t3-write5 t3-digit t3-expand5 t3-line5 t3-next', 'n5-compare': 't3-compare5 t3-largest t3-stores',
-      'n5-round': 't3-round1000 t3-round10000', 'o5-add': 't3-add5 t3-mental', 'o5-sub': 't3-sub5 t3-rice', 'o5-story': 't3-missing5 t3-weeks t3-sign-sum' }),
+      'n5-round': 't3-round1000 t3-round10000', 'o5-add': 't3-add5 t3-mental', 'o5-sub': 't3-sub5 t3-rice', 'o5-story': 't3-missing5 t3-weeks t3-sign-sum',
+      'mm-add-sub': 't3-mm-add' }),   // m3-mental-math đề 1
     'exam:toan3-t4': T({ 'ck-read': 't3-clock-kem t3-clock-digital', 'ck-dur': 't3-clock-duration', 'ck-cal': 't3-cal-8 t3-cal-apr t3-month30 t3-august',
-      'mo-count': 't3-wallet t3-tickets', 'mo-change': 't3-change', 'm5-mul': 't3-mul5 t3-tanks', 'm5-div': 't3-div5 t3-div-rem5 t3-seedlings t3-check-div' }),
+      'mo-count': 't3-wallet t3-tickets', 'mo-change': 't3-change', 'm5-mul': 't3-mul5 t3-tanks', 'm5-div': 't3-div5 t3-div-rem5 t3-seedlings t3-check-div',
+      'mm-zeros': 't3-mm-zeros', 'mm-mul-div': 't3-mm-milk' }),   // m3-mental-math đề 2, đề 3
     'exam:toan3-t5': T({ 'dt-read': 't3-trees-most', 'dt-calc': 't3-trees-total t3-trees-diff t3-tally t3-toys', 'n5-read': 't3-read-num t3-prev',
       'n5-compare': 't3-order5', 'm5-div': 't3-notebooks', 'pa-area': 't3-area-review', 'pa-peri': 't3-square-review', 'ms-convert': 't3-bottles',
-      'ex-order': 't3-expr', 'ch-kind': 't3-certain t3-impossible t3-possible' }),
+      'ex-order': 't3-expr', 'ch-kind': 't3-certain t3-impossible t3-possible',
+      'sm-circle': 't3-sm-diameter', 'sm-tools': 't3-sm-pencil', 'sm-compose': 't3-sm-row' }),   // m3-shapes-make đề 1–3
     'exam:toan7-t1': T({ 'prop-cross': 'm7-is-prop m7-find-x m7-from-product m7-solve-dec m7-lemonade m7-swap', 'prop-share': 'm7-sum m7-diff m7-books m7-chain m7-ages',
       'pq-direct': 'm7-k-direct m7-table m7-oranges m7-cakes m7-iron', 'pq-kind': 'm7-which-direct m7-which-inverse',
       'pq-inverse': 'm7-k-inverse m7-inverse-y m7-workers m7-car m7-gears' }),
     'exam:toan7-t2': T({ 'poly-value': 'm7-value m7-value-two', 'poly-collect': 'm7-is-poly m7-degree m7-coefficients m7-arrange', 'poly-root': 'm7-root m7-no-root',
       'pop-addsub': 'm7-add m7-sub m7-find-r', 'pop-mul': 'm7-mono-mul m7-distribute m7-binomial m7-area-expr',
       'pdiv-mono': 'm7-mono-div m7-poly-div-mono', 'pdiv-long': 'm7-long-div m7-divisible', 'aexpr-words': 'm7-perimeter-expr m7-words-expr m7-tickets' }),
-    'exam:toan7-t3': T({ 'prob-kind': 'm7-ev-sure m7-ev-seven m7-ev-twelve m7-ev-which m7-ev-spinner m7-p-streak',
+    'exam:toan7-t3': T({ 'gr-shortest': 'm7-gr-perp', 'prob-kind': 'm7-ev-sure m7-ev-seven m7-ev-twelve m7-ev-which m7-ev-spinner m7-p-streak',
       'prob-value': 'm7-p-die m7-p-spinner m7-p-not m7-p-even m7-p-marbles m7-p-groups m7-p-sure',
       'tri-angle': 'm7-tri-angle m7-tri-side m7-tri-right m7-tri-order m7-tri-iso', 'tri-perp': 'm7-perp m7-distance m7-canal m7-oblique' }),
-    'exam:toan7-t4': T({ 'tri-ineq': 'm7-ineq-which m7-ineq-third m7-ineq-count m7-ineq-iso m7-ineq-towns m7-ineq-quick m7-ineq-flat',
+    'exam:toan7-t4': T({ 'gr-shortest': 'm7-gr-kite', 'tri-ineq': 'm7-ineq-which m7-ineq-third m7-ineq-count m7-ineq-iso m7-ineq-towns m7-ineq-quick m7-ineq-flat',
       'tm-centroid': 'm7-centroid m7-centroid-ag m7-centroid-gm m7-centroid-bg m7-median-def', 'tm-bisector': 'm7-incenter-equal m7-incenter-dist' }),
     'exam:toan7-t5': T({ 'box-cube': 'm7-box-volume m7-cube-volume m7-tank m7-cube-double m7-box-edges',
       'prism-volume': 'm7-prism-volume m7-quad-prism m7-tent', 'prism-faces': 'm7-prism-faces m7-prism-side', 'prism-lateral': 'm7-box-lateral m7-cube-lateral m7-prism-lateral', 'prop-cross': 'm7-rv-prop', 'pq-direct': 'm7-rv-direct', 'pq-inverse': 'm7-rv-inverse',
@@ -130,17 +144,42 @@
     'exam:toan3-hk2': T({ 'ro-read': 'q01', 'n4-round': 'q02', 'pa-peri': 'q03', 'pa-area': 'q04 q05', 'o4-addsub': 'q06', 'o4-muldiv': 'q07',
       'n5-read': 'q08', 'n5-compare': 'q09', 'o5-sub': 'q10', 'o5-story': 'q11', 'ck-read': 'q12', 'ck-cal': 'q13', 'mo-change': 'q14',
       'm5-div': 'q15', 'm5-mul': 'q16', 'm5-story': 'q17', 'dt-read': 'q18', 'dt-calc': 'q19', 'ch-kind': 'q20' }),
-    'exam:toan7-hk2': T({ 'prop-cross': 'q01', 'pq-direct': 'q02', 'prop-share': 'q03', 'pq-inverse': 'q04 q05', 'poly-value': 'q06', 'poly-collect': 'q07',
+    'exam:toan7-hk2': T({ 'gr-measure': 'm7-gr-canal', 'prop-cross': 'q01', 'pq-direct': 'q02', 'prop-share': 'q03', 'pq-inverse': 'q04 q05', 'poly-value': 'q06', 'poly-collect': 'q07',
       'poly-root': 'q08', 'pop-addsub': 'q09', 'pdiv-mono': 'q10', 'pop-mul': 'q11', 'prob-kind': 'q12', 'prob-value': 'q13 q14', 'tri-angle': 'q15',
       'tri-ineq': 'q16', 'tm-centroid': 'q17', 'tri-perp': 'q18', 'alt-circum': 'q19', 'tm-bisector': 'q20', 'box-cube': 'q21 q24', 'prism-lateral': 'q22 q23' }),
     'luyen-d1-rational': T({ 'r-frac': 'd1-add d1-mix d1-solve d1-frac', 'r-sign': 'd1-neg-mult', 'real-sets': 'd1-abs', 'pow-sign': 'd1-sq' }),
     'luyen-d2-sqrt': T({ 'real-sqrt': 'd2-perfect d2-between30 d2-between70 d2-garden d2-comma d2-pm d2-closest', 'real-round': 'd2-round10 d2-round20' }),
     'luyen-d3-unit': T({ 'pq-direct': 'd3-meaning d3-unit-price d3-scale-up d3-noodles d3-shops d3-fruit d3-milk d3-detergent d3-half-kg' }),
     'luyen-d6-data': T({ 'data-pie': 'd6-pct d6-pie d6-pie-err', 'prob-kind': 'd6-dice-err' }),
+    'luyen-bang-so-lieu': T({ 'dt-calc': 't3-dc-fewest t3-dc-savings', 'dc-conclude': 't3-dc-conclude' }),
     'luyen-them-toan3': T({ 'fr-of': 'fr-of-g1 fr-of-g2 fr-of-g3 fr-of-g4', 'ck-cal': 'ck-cal-g1 ck-cal-g2 ck-cal-g3 ck-cal-g4', 'm5-story': 'm5-story-g1 m5-story-g2 m5-story-g3 m5-story-g4', 'pa-which': 'pa-which-g1 pa-which-g2 pa-which-g3 pa-which-g4' }),
+    /* Ôn cuối năm Toán 3 (drills/toan3-on-cuoi-nam.js): 12 kỹ năng, mỗi kỹ năng 3 câu. */
+    'luyen-on-cuoi-nam-toan3': T({ 'md-meaning': 'md-meaning-de1 md-meaning-de2 md-meaning-de3', 'md-rem': 'md-rem-de1 md-rem-de2 md-rem-de3',
+      'fr-equal': 'fr-equal-de1 fr-equal-de2 fr-equal-de3', 'fr-compare': 'fr-compare-de1 fr-compare-de2 fr-compare-de3', 'fr-of': 'fr-of-de1 fr-of-de2 fr-of-de3',
+      'km-convert': 'km-convert-de1 km-convert-de2 km-convert-de3', 'km-unit': 'km-unit-de1 km-unit-de2 km-unit-de3', 'ex-left': 'ex-left-de1 ex-left-de2 ex-left-de3',
+      'pa-which': 'pa-which-de1 pa-which-de2 pa-which-de3', 'sy-axis': 'sy-axis-de1 sy-axis-de2 sy-axis-de3', 'sy-solid': 'sy-solid-de1 sy-solid-de2 sy-solid-de3',
+      'ch-make': 'ch-make-de1 ch-make-de2 ch-make-de3' }),
     'luyen-them-so-dai-so': T({ 'pow-rules': 'pow-rules-g1 pow-rules-g2 pow-rules-g3 pow-rules-g4', 'pow-value': 'pow-value-g1 pow-value-g2 pow-value-g3 pow-value-g4', 'real-line': 'real-line-g1 real-line-g2 real-line-g3 real-line-g4', 'poly-root': 'poly-root-g1 poly-root-g2 poly-root-g3 poly-root-g4', 'pop-check': 'pop-check-g1 pop-check-g2 pop-check-g3 pop-check-g4', 'data-line': 'data-line-g1 data-line-g2 data-line-g3 data-line-g4' }),
+    /* câu đề thi của bài m7-data-problems (Chương V, học kỳ 1: ngoài lịch đề tháng, đặt ở bộ luyện) */
+    'luyen-them-du-lieu': T({ 'dp-check': 'dp-check-g1 dp-check-g2', 'dp-decide': 'dp-decide-g1' }),
     'luyen-them-goc-tam-giac': T({ 'ang-proof': 'ang-proof-g1 ang-proof-g2 ang-proof-g3 ang-proof-g4', 'ang-bisect': 'ang-bisect-g1 ang-bisect-g2 ang-bisect-g3 ang-bisect-g4', 'tm-bisector': 'tm-bisector-g1 tm-bisector-g2 tm-bisector-g3 tm-bisector-g4', 'alt-circum': 'alt-circum-g1 alt-circum-g2 alt-circum-g3 alt-circum-g4' }),
-    'luyen-them-hinh-khoi': T({ 'box-cube': 'box-cube-g1 box-cube-g2 box-cube-g3 box-cube-g4', 'prism-faces': 'prism-faces-g1 prism-faces-g2 prism-faces-g3 prism-faces-g4', 'prism-volume': 'prism-volume-g1 prism-volume-g2 prism-volume-g3 prism-volume-g4' })
+    'luyen-them-hinh-khoi': T({ 'box-cube': 'box-cube-g1 box-cube-g2 box-cube-g3 box-cube-g4', 'prism-faces': 'prism-faces-g1 prism-faces-g2 prism-faces-g3 prism-faces-g4', 'prism-volume': 'prism-volume-g1 prism-volume-g2 prism-volume-g3 prism-volume-g4' }),
+    /* Ôn tập kỹ năng Toán 7 (drills/toan7-on-tap.js, nguồn cau-de-toan7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
+    'luyen-on-so-huu-ti': T({ 'r-sign': 'r-sign-de1 r-sign-de2', 'r-frac': 'r-frac-de1 r-frac-de2', 'r-order': 'r-order-de1 r-order-de2', 'pow-sign': 'pow-sign-de1 pow-sign-de2', 'pow-rules': 'pow-rules-de1 pow-rules-de2', 'pow-value': 'pow-value-de1 pow-value-de2', 'ot-order': 'ot-order-de1 ot-order-de2', 'ot-move': 'ot-move-de1 ot-move-de2' }),
+    'luyen-on-so-thuc': T({ 'real-sqrt': 'real-sqrt-de1 real-sqrt-de2', 'real-sets': 'real-sets-de1 real-sets-de2', 'real-line': 'real-line-de1 real-line-de2', 'real-round': 'real-round-de1 real-round-de2' }),
+    'luyen-on-goc-song-song': T({ 'ang-pair': 'ang-pair-de1 ang-pair-de2', 'ang-proof': 'ang-proof-de1 ang-proof-de2', 'ang-bisect': 'ang-bisect-de1 ang-bisect-de2', 'par-pairs': 'par-pairs-de1 par-pairs-de2', 'par-test': 'par-test-de1 par-test-de2' }),
+    'luyen-on-tam-giac': T({ 'cong-sum': 'cong-sum-de1 cong-sum-de2', 'cong-case': 'cong-case-de1 cong-case-de2', 'rt-case': 'rt-case-de1 rt-case-de2', 'rt-angle': 'rt-angle-de1 rt-angle-de2', 'iso-angle': 'iso-angle-de1 iso-angle-de2', 'iso-axis': 'iso-axis-de1 iso-axis-de2' }),
+    'luyen-on-du-lieu': T({ 'data-kind': 'data-kind-de1 data-kind-de2', 'data-pie': 'data-pie-de1 data-pie-de2', 'data-line': 'data-line-de1 data-line-de2' }),
+    'luyen-on-hoc-ky-2': T({ 'pop-check': 'pop-check-de1 pop-check-de2', 'tm-tell': 'tm-tell-de1 tm-tell-de2', 'alt-foot': 'alt-foot-de1 alt-foot-de2' }),
+    /* Ôn tập kỹ năng Hoá học 7 (drills/hoahoc7-on-tap.js, nguồn cau-de-khtn7/cau-de-hoa7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
+    'luyen-on-nguyen-tu': T({ 'c7-atom-parts': 'c7-atom-parts-de1 c7-atom-parts-de2', 'c7-atom-mass': 'c7-atom-mass-de1 c7-atom-mass-de2', 'c7-element-id': 'c7-element-id-de1 c7-element-id-de2', 'c7-element-table': 'c7-element-table-de1 c7-element-table-de2', 'c7-table-layout': 'c7-table-layout-de1 c7-table-layout-de2' }),
+    'luyen-on-phan-tu-lien-ket': T({ 'c7-substance': 'c7-substance-de1 c7-substance-de2', 'c7-bond-model': 'c7-bond-model-de1 c7-bond-model-de2', 'c7-substance-properties': 'c7-substance-properties-de1 c7-substance-properties-de2', 'c7-bond-ion': 'c7-bond-ion-de1 c7-bond-ion-de2', 'c7-bond-share': 'c7-bond-share-de1 c7-bond-share-de2' }),
+    'luyen-on-hoa-tri': T({ 'c7-valence-read': 'c7-valence-read-de1 c7-valence-read-de2', 'c7-formula-build': 'c7-formula-build-de1 c7-formula-build-de2', 'c7-mass-percent': 'c7-mass-percent-de1 c7-mass-percent-de2', 'c7-valence-from-formula': 'c7-valence-from-formula-de1 c7-valence-from-formula-de2', 'c7-formula-write-ratio': 'c7-formula-write-ratio-de1 c7-formula-write-ratio-de2', 'c7-formula-check-error': 'c7-formula-check-error-de1 c7-formula-check-error-de2' }),
+    /* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js, nguồn cau-de-ly7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
+    'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
+    'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2' }),
+    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2' }),
+    'luyen-on-ly7-tu': T({ 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
   };
 
   /* "Con đang ở đâu?": per course, the clusters asked first (in this order), each with the skills it checks. A cluster is used only if
@@ -437,13 +476,15 @@
     'n4-compare': 'T3-SO-2', 'n5-compare': 'T3-SO-2', 'n4-round': 'T3-SO-3', 'n5-round': 'T3-SO-3',
     'o4-addsub': 'T3-PT-1', 'o5-add': 'T3-PT-1', 'o5-sub': 'T3-PT-1',
     'md-meaning': 'T3-PT-2', 'md-rem': 'T3-PT-2', 'o4-muldiv': 'T3-PT-2', 'm5-mul': 'T3-PT-2', 'm5-div': 'T3-PT-2',
+    'mm-add-sub': 'T3-PT-3', 'mm-mul-div': 'T3-PT-3', 'mm-zeros': 'T3-PT-3',
+    'sm-tools': 'T3-HH-2', 'sm-circle': 'T3-HH-2', 'sm-compose': 'T3-HH-2',
     'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4', 'o5-story': 'T3-PT-5', 'm5-story': 'T3-PT-5',
     'fr-equal': 'T3-PS-1', 'fr-compare': 'T3-PS-1', 'fr-of': 'T3-PS-1',
     'sy-solid': 'T3-HH-1',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
     'mo-count': 'T3-DL-1', 'ck-cal': 'T3-DL-1', 'ms-unit': 'T3-DL-2', 'ck-read': 'T3-DL-2',
     'ms-convert': 'T3-DL-3', 'km-convert': 'T3-DL-3', 'km-unit': 'T3-DL-3', 'pa-peri': 'T3-DL-3', 'pa-area': 'T3-DL-3', 'pa-which': 'T3-DL-3',
     'ck-dur': 'T3-DL-3', 'mo-change': 'T3-DL-3',
-    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2', 'ch-kind': 'T3-XS-1', 'ch-make': 'T3-XS-1'
+    'dt-calc': 'T3-TK-1', 'dt-read': 'T3-TK-2', 'dc-conclude': 'T3-TK-3', 'ch-kind': 'T3-XS-1', 'ch-make': 'T3-XS-1'
   };
   toan3.forEach(function (s) { s.yccd = yccdOf3[s.id] || null; });
 

@@ -448,7 +448,7 @@ test('the Toán 3 chapter, automatic tasks, skills and May exam link to the less
   assert.deepEqual([...KL.nodes[id].prerequisites], []);
   assert.equal(KL.mastery.state({ lessons: {} }, id), 'available');
   const chapter = KL.courses.get('toan3').chapters.find((c) => c.title.vi === 'Thống kê và xác suất');
-  assert.deepEqual([...chapter.ids], ['m3-data-tables', id]);
+  assert.deepEqual([...chapter.ids], ['m3-data-tables', 'm3-data-compare', id]);
 
   assert.equal(explore.widget, widget);
   assert.deepEqual(Array.from(explore.tasks, ({ id }) => id), ['certain', 'impossible', 'possible', 'draw', 'self']);

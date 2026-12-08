@@ -105,6 +105,29 @@
   var figBottles = card(bottle(54) + bottle(174) + bottle(294), 226);
 
   /* ---------- câu hỏi ---------- */
+  /* ---------- hình của câu đề bài m3-shapes-make (t3-sm-pencil, t3-sm-row) ---------- */
+  /* thước 0..12 cm (1 cm = 30 đơn vị), bút chì đặt từ vạch 2 đến vạch 11; không ghi độ dài bút */
+  var figPencil = (function () {
+    var x0 = 20, u = 30, y0 = 92, s = '<rect class="ruler" data-cm="12" x="' + (x0 - 10) + '" y="' + y0 + '" width="' + (12 * u + 20) + '" height="56" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>';
+    for (var i = 0; i <= 12; i++) {
+      var x = x0 + i * u;
+      s += '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + (y0 + 18) + '" stroke="' + INK + '" stroke-width="2"/>';
+      s += T(x, y0 + 44, String(i), '', { size: 22, weight: 800, fill: INK });
+    }
+    var a = x0 + 2 * u, b = x0 + 11 * u;
+    s += '<g class="pencil" data-from="2" data-to="11"><rect x="' + a + '" y="52" width="' + (b - a - 24) + '" height="28" fill="#facc15" stroke="' + INK + '" stroke-width="2"/>' +
+      '<polygon points="' + (b - 24) + ',52 ' + b + ',66 ' + (b - 24) + ',80" fill="#fde68a" stroke="' + INK + '" stroke-width="2"/>' +
+      '<line x1="' + a + '" y1="80" x2="' + a + '" y2="' + y0 + '" stroke="' + RED + '" stroke-width="2" stroke-dasharray="4 3"/><line x1="' + b + '" y1="66" x2="' + b + '" y2="' + y0 + '" stroke="' + RED + '" stroke-width="2" stroke-dasharray="4 3"/></g>';
+    return card(s, 170);
+  })();
+  /* ba hình vuông bằng nhau xếp thành hàng (1 cm = 26 đơn vị), dưới mỗi hình ghi 4 cm; không ghi chiều dài cả hàng */
+  var figRow = (function () {
+    var u = 26, e = 4 * u, x0 = 44, s = '';
+    for (var i = 0; i < 3; i++) s += '<rect class="sq" data-cm="4" x="' + (x0 + i * e) + '" y="30" width="' + e + '" height="' + e + '" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="3"/>' +
+      T(x0 + i * e + e / 2, 30 + e + 32, '4 cm', '', LBL);
+    return card(s, 200);
+  })();
+
   var groups = [
     { title: { vi: 'Phần 1 · Thu thập, ghi chép số liệu, bảng số liệu (Bài 73, 75)', en: 'Part 1 · Collecting and recording data, data tables (Lessons 73, 75)' }, items: [
       borrow('p-apple'),
@@ -199,7 +222,32 @@
         o('503 ml', '503 ml', 'Con cộng 3 vào 500. Có 3 chai, mỗi chai 500 ml, phải nhân 500 × 3.', 'You added 3. There are 3 bottles of 500 ml: 500 × 3.'),
         o('15 000 ml', '15,000 ml', 'Con viết thừa một chữ số 0. 5 trăm × 3 = 15 trăm, tức 1 500.', 'One 0 too many. 5 hundreds × 3 = 15 hundreds, which is 1,500.')
       ], 'Đếm được 3 chai, mỗi chai 500 ml nên 500 × 3 = 1 500 (ml).', 'There are 3 bottles of 500 ml: 500 × 3 = 1,500 ml.',
-        fig(figBottles, 'Ba chai đầy nước, dưới mỗi chai ghi 500 ml.', 'Three full bottles of water, each labelled 500 ml.'))
+        fig(figBottles, 'Ba chai đầy nước, dưới mỗi chai ghi 500 ml.', 'Three full bottles of water, each labelled 500 ml.')),
+      /* ---- Câu đề của bài m3-shapes-make (ôn tập cuối năm phần hình học; đề Ôn cuối năm toan3-hk2 đã đủ 20 câu).
+       * Nguồn: Gemini soạn, Claude rà, "Gemini sua tieng Viet/bai-thieu-cau-de/m3-shapes-make.md" (ngoài repo). ---- */
+      // t3-sm-diameter · từng bước: đường kính = bán kính × 2 = 6 × 2 = 12 (cm).
+      q('t3-sm-diameter', 'compute', 'Hình tròn tâm O có bán kính 6 cm. Đường kính hình tròn đó dài bao nhiêu?', 'A circle with centre O has radius 6 cm. How long is its diameter?', [
+        o('3 cm', '3 cm', 'Đường kính lớn hơn bán kính. Con phải nhân 6 × 2 = 12 cm.', 'The diameter is longer than the radius. Multiply 6 × 2 = 12 cm.'),   // lỗi: chia 2 thay vì nhân 2
+        o('6 cm', '6 cm', '6 cm mới là bán kính. Đường kính gồm hai bán kính nối qua tâm.', '6 cm is the radius. The diameter is two radii across the centre.'),   // lỗi: coi đường kính bằng bán kính
+        o('12 cm', '12 cm', 'Đường kính gấp đôi bán kính: 6 × 2 = 12 cm.', 'The diameter is twice the radius: 6 × 2 = 12 cm.', true),
+        o('8 cm', '8 cm', 'Gấp đôi nghĩa là nhân 2, không cộng 2: 6 × 2 = 12 cm.', 'Twice means multiply by 2, not add 2: 6 × 2 = 12 cm.')   // lỗi: cộng 2 thay vì nhân 2
+      ], 'Đường kính bằng bán kính nhân 2, ta có 6 × 2 = 12 cm.', 'Diameter = radius × 2 = 6 × 2 = 12 cm.'),
+      // t3-sm-pencil · từng bước: độ dài = vạch cuối − vạch đầu = 11 − 2 = 9 (cm).
+      q('t3-sm-pencil', 'find-error', 'Hà đo bút chì từ vạch 2 cm đến vạch 11 cm rồi nói dài 11 cm. Hà sai đâu?', 'Ha puts a pencil from 2 cm to 11 cm on a ruler and says it is 11 cm long. What is wrong?', [
+        o('Bút dài 13 cm vì 11 + 2 = 13', 'It is 13 cm since 11 + 2 = 13', 'Con lấy vạch cuối trừ vạch đầu, không cộng: 11 − 2 = 9 cm.', 'Subtract the start mark from the end mark: 11 − 2 = 9 cm.'),   // lỗi: cộng hai vạch đo
+        o('Quên trừ 2 cm đầu, bút dài 9 cm', 'Forgot to subtract 2 cm; it is 9 cm', 'Bút không đặt từ vạch 0, nên độ dài là 11 − 2 = 9 cm.', 'The pencil does not start at 0, so its length is 11 − 2 = 9 cm.', true),
+        o('Hà đo đúng vì đầu bút ở vạch 11', 'Ha is right since the tip is at 11', 'Bút không đặt từ vạch 0 nên không đọc ngay số 11 được.', 'The pencil did not start at 0, so you cannot read 11 directly.'),   // lỗi: chỉ nhìn vạch cuối
+        o('Bút chỉ dài 2 cm', 'The pencil is only 2 cm', 'Vạch 2 là chỗ bắt đầu đặt bút, không phải độ dài cây bút.', '2 cm is just the starting mark, not the pencil\'s length.')   // lỗi: đọc nhầm vạch đầu
+      ], 'Độ dài bút chì bằng 11 − 2 = 9 cm.', 'The pencil is 11 − 2 = 9 cm long.',
+        fig(figPencil, 'Thước chia vạch từ 0 đến 12 cm. Bút chì màu vàng đặt từ đúng vạch 2 đến đúng vạch 11.', 'A ruler marked 0 to 12 cm. A yellow pencil lies from exactly mark 2 to exactly mark 11.')),
+      // t3-sm-row · từng bước: chiều dài = 4 × 3 = 12 (cm); chiều rộng vẫn 4 cm.
+      q('t3-sm-row', 'real-world', 'Xếp 3 hình vuông cạnh 4 cm sát nhau thành hàng ngang. Hình chữ nhật mới dài mấy cm?', 'You put 3 square cards of side 4 cm in a row, touching. How long is the new rectangle?', [
+        o('7 cm', '7 cm', 'Có 3 tấm, mỗi tấm dài 4 cm, nên phải nhân 4 × 3 = 12 cm.', 'There are 3 cards of 4 cm each, so multiply 4 × 3 = 12 cm.'),   // lỗi: cộng 4 + 3
+        o('8 cm', '8 cm', 'Con mới ghép 2 tấm. Ba tấm nối nhau dài 4 + 4 + 4 = 12 cm.', 'That is only 2 cards. Three cards give 4 + 4 + 4 = 12 cm.'),   // lỗi: chỉ tính 2 tấm
+        o('16 cm', '16 cm', '4 × 4 = 16 cm là chu vi một tấm bìa, không phải chiều dài 3 tấm ghép.', '16 cm is one square\'s perimeter, not the length of 3 cards in a row.'),   // lỗi: tính chu vi 1 hình vuông
+        o('12 cm', '12 cm', 'Ba cạnh 4 cm nối tiếp nhau: 4 × 3 = 12 cm.', 'Three 4 cm sides end to end: 4 × 3 = 12 cm.', true)
+      ], 'Chiều dài hình chữ nhật mới bằng 4 × 3 = 12 cm (chiều rộng vẫn là 4 cm).', 'The new rectangle is 4 × 3 = 12 cm long (and 4 cm wide).',
+        fig(figRow, 'Ba hình vuông bằng nhau xếp sát nhau thành hàng ngang, dưới mỗi hình ghi 4 cm.', 'Three equal squares side by side in a row, each marked 4 cm below.'))
     ] }
   ];
 
@@ -209,7 +257,8 @@
     'm3-muldiv-100000': 't3-notebooks',
     'm3-data-tables': 't3-trees-most t3-trees-total t3-trees-diff t3-tally t3-toys',
     'm3-chance': 't3-certain t3-impossible t3-possible',
-    'm3-perimeter-area': 't3-area-review t3-square-review'
+    'm3-perimeter-area': 't3-area-review t3-square-review',
+    'm3-shapes-make': 't3-sm-diameter t3-sm-pencil t3-sm-row'
   };
   Object.keys(REVIEW).forEach(function (lesson) {
     REVIEW[lesson].split(' ').forEach(function (qid) {

@@ -3,6 +3,7 @@
  *   node tools/render-figures.js <lessonId> [both|vi|en] [thư mục ra]
  * Ra: <thư mục>/<lessonId>-<lang>.png (một trang dài, mỗi hình có nhãn chỗ dùng) và .html cùng tên.
  * Đề thi thử: node tools/render-figures.js exam:<id> [both|vi|en] (hình của mọi câu, kể cả câu mượn từ bài học).
+ * Bộ luyện: node tools/render-figures.js luyen-<id bộ> [both|vi|en] (drills/*.js).
  * Mặc định lang = both (chế độ Việt + Anh: chữ tiếng Anh nằm DƯỚI chữ Việt, hình phải chừa chỗ).
  * Cần Google Chrome (macOS: /Applications/Google Chrome.app).
  */
@@ -19,13 +20,16 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const figs = [];
 function add(where, f) { if (f && typeof f.svg === 'string') figs.push({ where, svg: f.svg, text: f.text }); }
-const examId = id.indexOf('exam:') === 0 ? id.slice(5) : null;   // monthly mock exam: node tools/render-figures.js exam:toan3-t1
-const { KL } = examId ? load({ lessons: true, exams: [examId] }) : load({ lessons: [id] });
-const exam = examId && KL.mockExams.get(examId);
+const drillId = id.indexOf('luyen-') === 0 ? id : null;            // drill set: node tools/render-figures.js luyen-on-cuoi-nam-toan3
+const examId = id.indexOf('exam:') === 0 ? id.slice(5) : drillId;   // monthly mock exam: node tools/render-figures.js exam:toan3-t1
+const env = examId ? load({ lessons: true, exams: drillId ? [] : [examId] }) : load({ lessons: [id] }), KL = env.KL;
+if (drillId) ['drills/toan7-skills.js', 'drills/sinhhoc7-skills.js', 'drills/toan-ky-nang-them.js', 'js/drills.js', 'drills/toan3-on-cuoi-nam.js'].forEach(env.run);
+const exam = drillId ? KL.semesterExams[drillId] : examId && KL.mockExams.get(examId);
 const lesson = examId ? null : KL.lessons[id];
 if (examId && !exam) { console.error('unknown exam ' + examId); process.exit(2); }
 if (!examId && !lesson) { console.error('unknown lesson ' + id); process.exit(2); }
-if (exam) KL.mockExams.items(exam).forEach((it, i) => add('question ' + (i + 1) + ' ' + it.key, it.question && it.question.figure));
+if (exam && drillId) exam.groups.forEach((g) => g.items.forEach((it) => add('question ' + it.question.id, it.question.figure)));
+else if (exam) KL.mockExams.items(exam).forEach((it, i) => add('question ' + (i + 1) + ' ' + it.key, it.question && it.question.figure));
 if (exam) (exam.written || []).forEach((w) => add('written ' + w.id, w.figure));
 const s = lesson ? lesson.steps : null;
 if (s) {

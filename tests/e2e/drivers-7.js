@@ -155,6 +155,15 @@ D['b7-plant-transport'] = async function (page) {
   await waitAll(page, 'b7-plant-transport', ['sun-open', 'dark-close', 'dry-wilt', 'most', 'path']);
 };
 
+/* Field lab, room by room: stake D at DC = 20 m = BC (river); M moved to the foot H (shortest); third bar 80 cm, then
+ * "Close the frame" (frame). */
+D['m7-geo-real'] = async function (page) {
+  await pick(page, 'room', 'river'); await slideTo(page, '[data-role="dc-range"]', 20); await waitTask(page, 'river');
+  await pick(page, 'room', 'pipe'); await slideTo(page, '[data-role="m-range"]', 0); await waitTask(page, 'shortest');
+  await pick(page, 'room', 'frame'); await slideTo(page, '[data-role="c-range"]', 80); await tap(page, '[data-role="close-frame"]');
+  await waitAll(page, 'm7-geo-real', ['river', 'shortest', 'frame']);
+};
+
 /* ---- physics ---- */
 /* Echo lab: clap at 3 m (near); real sound on and clap at 3 m; distance slider 3 -> 15 -> 30 m crosses all three bands
  * (threshold) and doubles the distance (double); clap at 30 m with sound (listen); curtain at 30 m (surface). */
@@ -561,6 +570,18 @@ D['b7-whole-body'] = async function (page) {
   if (!/0\s*\/\s*5/.test(await page.locator(EX + '[data-role="chain-count"]').innerText())) throw new Error('b7-whole-body: a card out of order was placed');
   for (const id of ids) await tap(page, '[data-role="card-' + id + '"]');
   await waitAll(page, 'b7-whole-body', ['watch-levels', 'kidney-why', 'chain']);
+};
+
+/* Data problems: drag the axis-start slider from 96 to 0 (arrow keys on the real slider), then "Spot bad data":
+ * tap the −10 cell and press −5 twice on the 35% slice (110% -> 100%). */
+D['m7-data-problems'] = async function (page) {
+  await slideTo(page, '[data-role="axis-start"]', 0);
+  await waitTask(page, 'axis-zero');
+  await pick(page, 'tab', 'fix');
+  await pick(page, 'cells', '2');
+  await waitTask(page, 'bad-cell');
+  await taps(page, '[data-role="pct-down"][data-value="0"]', 2);
+  await waitAll(page, 'm7-data-problems', ['axis-zero', 'bad-cell', 'pie-100']);
 };
 
 module.exports = D;

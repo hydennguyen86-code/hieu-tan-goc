@@ -196,7 +196,15 @@
         o('=', '=', 'Đúng rồi. 25 000 + 5 000 = 30 000.', 'Right. 25,000 + 5,000 = 30,000.', true),
         o('>', '>', 'Con thấy bên trái có hai số nên nghĩ vế trái lớn hơn. Phải tính tổng trước rồi mới so.', 'Two numbers on the left does not make it bigger. Work out the sum first.'),
         o('<', '<', 'Con so 25 000 với 30 000 mà quên cộng thêm 5 000.', 'You compared 25,000 with 30,000 and forgot to add the 5,000.')
-      ], 'Tính vế trái: 25 nghìn + 5 nghìn = 30 nghìn. Hai vế bằng nhau.', 'The left side is 30 thousand, the same as the right.')
+      ], 'Tính vế trái: 25 nghìn + 5 nghìn = 30 nghìn. Hai vế bằng nhau.', 'The left side is 30 thousand, the same as the right.'),
+      /* ---- Câu đề của bài m3-mental-math (đề 1, mức nhận biết, kỹ năng mm-add-sub). Nguồn: Gemini soạn, Claude rà,
+       * "Gemini sua tieng Viet/bai-thieu-cau-de/m3-mental-math.md" (ngoài repo). Từng bước: 6 nghìn + 3 nghìn = 9 nghìn = 9 000. ---- */
+      q('t3-mm-add', 'compute', 'Kết quả của phép tính nhẩm 6 000 + 3 000 là bao nhiêu?', 'What is the result of 6,000 + 3,000 worked out mentally?', [
+        o('900', '900', '900 là 9 trăm. Cộng 6 nghìn với 3 nghìn phải ra 9 000.', '900 is 9 hundreds. Adding 6 thousands and 3 thousands gives 9,000.'),   // lỗi: viết thiếu một chữ số 0
+        o('9 000', '9,000', '6 nghìn + 3 nghìn = 9 nghìn, viết là 9 000.', '6 thousands + 3 thousands = 9 thousands, or 9,000.', true),
+        o('90 000', '90,000', '90 000 là 9 chục nghìn, lớn gấp mười lần 9 000.', '90,000 is 90 thousands, ten times too big.'),   // lỗi: viết thừa một chữ số 0
+        o('3 000', '3,000', 'Đề hỏi phép cộng 6 000 + 3 000, không phải phép trừ.', 'The question asks to add 6,000 + 3,000, not subtract.')   // lỗi: trừ thay vì cộng
+      ], '6 nghìn + 3 nghìn = 9 nghìn, viết là 9 000.', '6 thousands + 3 thousands = 9 thousands, or 9,000.')
     ] }
   ];
 
@@ -204,7 +212,8 @@
    * Từ 12/2026 trỏ tới hai bài riêng của Chủ đề 11–12 (trước đó trỏ tạm tới bài đến 10 000). */
   var REVIEW = {
     'm3-numbers-100000': 't3-cards5 t3-write5 t3-digit t3-expand5 t3-line5 t3-next t3-compare5 t3-largest t3-round1000 t3-round10000 t3-stores',
-    'm3-ops-100000': 't3-add5 t3-sub5 t3-mental t3-missing5 t3-weeks t3-rice t3-sign-sum'
+    'm3-ops-100000': 't3-add5 t3-sub5 t3-mental t3-missing5 t3-weeks t3-rice t3-sign-sum',
+    'm3-mental-math': 't3-mm-add'
   };
   Object.keys(REVIEW).forEach(function (lesson) {
     REVIEW[lesson].split(' ').forEach(function (qid) {

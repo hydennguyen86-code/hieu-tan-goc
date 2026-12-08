@@ -55,6 +55,9 @@
     S('tri-ineq', 'm7-triangle-sides', 'bất đẳng thức tam giác', 'the triangle inequality', 'c-bamboo p-which-set p-one-side p-whatif-flat p-count a-route a-frame a-garden'),
     S('tri-angle', 'm7-triangle-sides', 'góc đối diện với cạnh lớn hơn', 'the angle opposite the longer side', 'c-def p-angle-order p-opposite p-obtuse'),
     S('tri-perp', 'm7-triangle-sides', 'đường vuông góc và đường xiên', 'perpendicular and oblique segments', 'p-perp c-perp-short c-perp-far a-wire a-roof'),
+    /* m7-geo-real (T7-HH-5): vận dụng tam giác vào thực tiễn. Gemini soạn, Claude rà. */
+    S('gr-measure', 'm7-geo-real', 'đo gián tiếp bằng tam giác bằng nhau và tam giác cân', 'indirect measurement with congruent and isosceles triangles', 'c-roof p-case p-apex p-wrong-stake p-connect a-awning a-pond'),
+    S('gr-shortest', 'm7-geo-real', 'đường ngắn nhất và điều kiện ghép khung tam giác', 'shortest paths and when bars close into a triangle', 'c-bars p-carpenter p-closer p-third-bar a-pipe'),
     S('cong-sum', 'm7-congruent-triangles', 'tổng ba góc của tam giác', 'the angle sum of a triangle', 'p-angle p-equal-base p-two-obtuse p-sum-error a-plot'),
     S('cong-case', 'm7-congruent-triangles', 'các trường hợp bằng nhau của tam giác', 'the congruence cases for triangles', 'c-included p-scale p-ssa p-order p-asa a-frames a-hinge'),
     S('box-cube', 'm7-prisms', 'hình hộp chữ nhật, hình lập phương: yếu tố và thể tích', 'rectangular prisms and cubes: parts and volume', 'p-cube p-cube-volume p-box-parts'),
@@ -72,6 +75,9 @@
     S('data-kind', 'm7-data', 'loại dữ liệu và cách thu thập cho đại diện', 'kinds of data and collecting a fair sample', 'bus-line classify-rows representative predict connect-grade3'),
     S('data-pie', 'm7-data', 'cách đọc và vẽ biểu đồ hình quạt tròn', 'reading and drawing pie charts', 'what-sector-means count-not-percent sector-angle two-classes breakfast-angle pie-or-line'),
     S('data-line', 'm7-data', 'cách đọc biểu đồ đoạn thẳng', 'reading line graphs', 'steepest rain-gap between-points'),
+    /* m7-data-problems (T7-TK-3; Gemini soạn, Claude rà) */
+    S('dp-check', 'm7-data-problems', 'số liệu vô lí và biểu đồ gây hiểu lầm', 'invalid data and misleading charts', 'c-pie-total c-axis-line p-connect p-pie-105 p-axis-zero p-walkers p-negative a-battery a-sample'),
+    S('dp-decide', 'm7-data-problems', 'cách đặt câu hỏi và quyết định từ dữ liệu', 'asking statistical questions and deciding from data', 'p-question p-electric a-juice'),
     S('rt-case', 'm7-right-triangle-congruence', 'các trường hợp bằng nhau của tam giác vuông', 'the congruence cases for right triangles', 'c-hg p-name p-hyp p-role p-connect p-turn a-ladder a-shelf'),
     S('rt-angle', 'm7-right-triangle-congruence', 'hai góc nhọn của tam giác vuông', 'the two acute angles of a right triangle', 'p-angle p-lan p-half a-lean a-card'),
     S('pop-addsub', 'm7-polynomial-operations', 'dấu khi cộng, trừ đa thức', 'signs when adding or subtracting polynomials', 'c-add-like c-sub-sign p-sub-sign p-degdrop p-order a-money'),

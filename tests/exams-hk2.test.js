@@ -1,4 +1,4 @@
-/* Đề "Ôn cuối năm" (cuối học kỳ 2): exams/toan3-hk2.js (20 câu, 35 phút) và exams/toan7-hk2.js (24 câu + 3 bài tự luận, 60 phút).
+/* Đề "Ôn cuối năm" (cuối học kỳ 2): exams/toan3-hk2.js (20 câu, 35 phút) và exams/toan7-hk2.js (25 câu + 3 bài tự luận, 60 phút).
  * Kiểm: validate sạch, số câu, đúng một đáp án đúng, link "Xem lại bài" trỏ bài có thật cùng lớp, đề cuối năm là hàng riêng
  * (đề tháng không đổi), đo lại mọi hình (kim đồng hồ, tỉ lệ cạnh, ô bảng, bi, vòng quay, góc tam giác, trọng tâm, HB : HC)
  * và tính lại đáp án đúng. */
@@ -41,7 +41,7 @@ test('both end-of-year tests validate and have the right size, time and points',
   assert.deepEqual(Array.from(M.validate(e3)), []);
   assert.deepEqual(Array.from(M.validate(e7)), []);
   assert.equal(M.items(e3).length, 20); assert.equal((e3.written || []).length, 0); assert.equal(e3.minutes, 35);
-  assert.equal(M.items(e7).length, 24); assert.equal(e7.written.length, 3); assert.equal(e7.minutes, 60);
+  assert.equal(M.items(e7).length, 25); assert.equal(e7.written.length, 3); assert.equal(e7.minutes, 60);
   assert.deepEqual(JSON.parse(JSON.stringify(M.points(e7))), { written: 3, mcq: 7 });
   for (const e of [e3, e7]) {
     assert.equal(e.final, true); assert.equal(e.month, 5);
@@ -49,7 +49,7 @@ test('both end-of-year tests validate and have the right size, time and points',
     for (const it of M.items(e)) assert.equal(it.question.options.filter((o) => o.correct === true).length, 1, it.key);
   }
   assert.equal(M.items(e3).filter((it) => it.question.figure).length, 7, 'grade 3: 7 of 20 questions have a picture');
-  assert.equal(M.items(e7).filter((it) => it.question.figure).length + e7.written.filter((w) => w.figure).length, 8);
+  assert.equal(M.items(e7).filter((it) => it.question.figure).length + e7.written.filter((w) => w.figure).length, 9);
 });
 
 test('the correct option starts without "Đúng rồi!", "Chính xác!" or "Correct!" (the app shows its own heading)', () => {
@@ -74,7 +74,7 @@ test('"Xem lại bài": every question and written problem links a real lesson o
   const linked = (id) => [...new Set(M.items(M.get(id)).map((it) => it.review))].sort();
   assert.deepEqual(linked(ID3), ['m3-chance', 'm3-clock', 'm3-data-tables', 'm3-money', 'm3-muldiv-100000', 'm3-numbers-10000',
     'm3-numbers-100000', 'm3-ops-10000', 'm3-ops-100000', 'm3-perimeter-area', 'm3-roman']);
-  assert.deepEqual(linked(ID7), ['m7-algebraic-expressions', 'm7-polynomial', 'm7-polynomial-division', 'm7-polynomial-operations',
+  assert.deepEqual(linked(ID7), ['m7-algebraic-expressions', 'm7-geo-real', 'm7-polynomial', 'm7-polynomial-division', 'm7-polynomial-operations',
     'm7-prisms', 'm7-probability', 'm7-proportion', 'm7-proportional', 'm7-triangle-medians-bisectors', 'm7-triangle-perpendicular-altitudes', 'm7-triangle-sides']);
 });
 

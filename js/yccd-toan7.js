@@ -111,7 +111,7 @@
 
   /* Mỗi kỹ năng Toán 7 (SKILLS trong js/today.js) gắn đúng một mã, theo ô "nội dung" chứa nó. Hiện mọi kỹ năng đều thuộc
    * một ô của lớp 7; chưa có kỹ năng nào là phần mở rộng. Chưa có bài: T7-HK-1 (hộp chữ nhật, lập phương riêng),
-   * T7-HH-5, hai ô thực hành phòng máy (T7-HH-6, T7-XS-2), T7-TK-3. */
+   * hai ô thực hành phòng máy (T7-HH-6, T7-XS-2). T7-TK-3 có bài m7-data-problems, T7-HH-5 có bài m7-geo-real. */
   var yccdOf7 = {
     'r-order': 'T7-SO-1', 'r-sign': 'T7-SO-2', 'r-frac': 'T7-SO-2',
     'pow-sign': 'T7-SO-2', 'pow-rules': 'T7-SO-2', 'pow-value': 'T7-SO-2',
@@ -131,7 +131,9 @@
     'cong-case': 'T7-HH-4', 'rt-case': 'T7-HH-4', 'iso-angle': 'T7-HH-4', 'iso-axis': 'T7-HH-4', 'tri-perp': 'T7-HH-4',
     'tm-centroid': 'T7-HH-4', 'tm-bisector': 'T7-HH-4', 'tm-tell': 'T7-HH-4', 'alt-foot': 'T7-HH-4', 'alt-circum': 'T7-HH-4',
     'data-kind': 'T7-TK-1', 'data-pie': 'T7-TK-2', 'data-line': 'T7-TK-2',
-    'prob-kind': 'T7-XS-1', 'prob-value': 'T7-XS-1'
+    'dp-check': 'T7-TK-3', 'dp-decide': 'T7-TK-3',   // bài m7-data-problems
+    'prob-kind': 'T7-XS-1', 'prob-value': 'T7-XS-1',
+    'gr-measure': 'T7-HH-5', 'gr-shortest': 'T7-HH-5'   // m7-geo-real
   };
 
   KL.skillMap.yccd = KL.skillMap.yccd || {};

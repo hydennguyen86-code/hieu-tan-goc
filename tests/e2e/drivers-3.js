@@ -162,6 +162,28 @@ D['m3-data-tables'] = async function (page) {
   await waitAll(page, 'm3-data-tables', ['read-cell', 'compare-row', 'total-column', 'tally-morning', 'tally-afternoon']);
 };
 
+/* Books table: a wrong first tap (must not tick), then the greatest and smallest cells; sort the three statements
+ * (box read from the widget's pure model); "Change data", then tap the new greatest. */
+D['m3-data-compare'] = async function (page) {
+  const M = (fn, ...a) => page.evaluate(([f, args]) => { const m = KL.widgets['m3-data-compare/compare-table'].model; return m[f](...args); }, [fn, a]);
+  const set0 = await page.evaluate(() => KL.widgets['m3-data-compare/compare-table'].model.SETS[0]);
+  const hi = await M('maxIndex', set0), lo = await M('minIndex', set0);
+  await tap(page, '[data-role="dc-cell"][data-row="' + lo + '"]');
+  if (await checked(page, 'max-min')) throw new Error('m3-data-compare: a wrong cell ticked a task');
+  await tap(page, '[data-role="dc-cell"][data-row="' + hi + '"]');
+  await tap(page, '[data-role="dc-cell"][data-row="' + lo + '"]');
+  await waitTask(page, 'max-min');
+  for (const c of ['most', 'false', 'guess']) {
+    await tap(page, '[data-role="dc-card"][data-card="' + c + '"]');
+    await tap(page, '[data-role="dc-box"][data-box="' + (await M('boxOf', 0, c)) + '"]');
+  }
+  await waitTask(page, 'sort');
+  await tap(page, '[data-role="dc-change"]');
+  const set1 = await page.evaluate(() => KL.widgets['m3-data-compare/compare-table'].model.SETS[1]);
+  await tap(page, '[data-role="dc-cell"][data-row="' + (await M('maxIndex', set1)) + '"]');
+  await waitAll(page, 'm3-data-compare', ['max-min', 'sort', 'new-max']);
+};
+
 /* Predict from the contents of the box, draw six times from a mixed box, then build all three boxes. */
 D['m3-chance'] = async function (page) {
   async function guess(box, color, kind) {
@@ -338,6 +360,23 @@ D['m3-expressions'] = async function (page) {
   await waitAll(page, 'm3-expressions', ['mixed', 'left-right', 'brackets', 'compare']);
 };
 
+/* Mental maths lab: set view, operation and the two numbers with the buttons, then tap the answer with the right number of zeros
+ * (2 000 + 5 000 on the number line, 2 000 × 3, 8 000 : 4); one wrong answer first (one zero too many). */
+D['m3-mental-math'] = async function (page) {
+  async function play(view, op, a, b, value) {
+    await pick(page, 'view', view); await pick(page, 'op', op); await pick(page, 'a', String(a)); await pick(page, 'b', String(b));
+    await pick(page, 'answer', String(value));
+  }
+  await pick(page, 'view', 'line'); await pick(page, 'op', '+'); await pick(page, 'a', '2'); await pick(page, 'b', '5');
+  await pick(page, 'answer', '70000');
+  const wrong = await page.locator(EX + '[data-role="answer"] [data-value="70000"]').getAttribute('data-state');
+  if (wrong !== 'wrong') throw new Error('m3-mental-math: 70 000 should be marked wrong');
+  await pick(page, 'answer', '7000');
+  await play('cards', '×', 2, 3, 6000);
+  await play('cards', ':', 8, 4, 2000);
+  await waitAll(page, 'm3-mental-math', ['add', 'mul', 'div']);
+};
+
 /* ---- Khoa học 3 (plants, animals, digestion, climate) and Roman numerals ---- */
 
 /* Plant lab: game 1, pick each part card and tap its "?" on the plant; game 2, change ONE thing for plant B
@@ -480,6 +519,17 @@ D['m3-symmetry'] = async function (page) {
   for (const s of ['cube', 'cuboid', 'cylinder']) await tap(page, '[data-role="solid"][data-value="' + s + '"]');
   await tap(page, '[data-role="solid-check"]');
   await waitAll(page, 'm3-symmetry', ['fold4', 'fold0', 'mirror', 'roll', 'stack']);
+};
+
+D['m3-shapes-make'] = async function (page) {
+  await pick(page, 'tool', 'square'); await pick(page, 'angle', 'B');
+  await tap(page, '[data-role="lay"]'); await pick(page, 'verdict', 'yes');
+  await waitTask(page, 'right');
+  await pick(page, 'tool', 'compass'); await pick(page, 'radius', '4'); await pick(page, 'diam', '8');
+  await waitTask(page, 'circle');
+  await pick(page, 'tool', 'grid');
+  await taps(page, '[data-role="turn"]', 2); await tap(page, '[data-role="place"]');
+  await waitTask(page, 'square');
 };
 
 /* Material box: for each test pick the samples it asks for and press "Thử mẫu này"; drop all six into water. */
