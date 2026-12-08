@@ -817,10 +817,10 @@ test('review cards: the facts on the cards agree with the model', () => {
 });
 
 /* ---- open-source ideas, batch 2 (08/12/2026): two apple price lists, only one keeps y : x constant ---- */
-test('lesson version 4; apply has 5 questions with m7-prop-apply-apple-table after a-lemon', () => {
-  assert.equal(L.version, 4);
+test('lesson version 5; apply has 5 questions with m7-prop-apply-apple-table after a-lemon, then the own-words a-own', () => {
+  assert.equal(L.version, 5);
   const ids = S.apply.questions.map((q) => q.id);
-  assert.deepEqual(plain(ids), ['a-beans', 'a-bike', 'a-lemon', 'm7-prop-apply-apple-table', 'a-taxi']);
+  assert.deepEqual(plain(ids), ['a-beans', 'a-bike', 'a-lemon', 'm7-prop-apply-apple-table', 'a-taxi', 'a-own']);
   assert.equal(S.practice.questions.length, 8);
 });
 
