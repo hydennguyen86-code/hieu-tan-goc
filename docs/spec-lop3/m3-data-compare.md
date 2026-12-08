@@ -16,8 +16,8 @@ Bản soạn đề xuất hai kỹ năng `dc-compare` (so sánh nhiều nhất, 
 ## Widget `m3-data-compare/compare-table`
 Bảng số sách 3 tổ. Chạm số lớn nhất rồi số bé nhất (`max-min`); xếp 3 câu nhận xét vào "Suy ra được từ bảng" / "Sai hoặc không biết được" (`sort`); "Đổi số liệu" rồi chạm lại số lớn nhất (`new-max`). Câu nhận xét tính từ số đang hiện. Driver: `tests/e2e/drivers-3.js`.
 
-## Đề thi
-3 câu `t3-dc-fewest`, `t3-dc-conclude`, `t3-dc-savings` vào đề tháng 5 (`exams/toan3-t5.js`, Chủ đề 15), cuối Phần 1; đề thành 20 câu (trần lớp 3). Link "Xem lại bài" tới bài này.
+## Câu đề thi → bộ luyện riêng
+3 câu `t3-dc-fewest`, `t3-dc-conclude`, `t3-dc-savings` nằm trong bộ luyện **`luyen-bang-so-lieu`** (tệp mới `drills/toan3-bang-so-lieu.js`, trang "Luyện kỹ năng" của Toán 3), không vào đề tháng 5: PR #95 (m3-shapes-make) đã đưa `exams/toan3-t5.js` lên 20 câu, trần lớp 3. Mỗi câu có link "Xem lại bài" tới bài này. Kỹ năng (tag `luyen-bang-so-lieu` trong `js/skill-map.js`): `t3-dc-fewest`, `t3-dc-savings` → `dt-calc` (quyết định gộp dc-compare vào dt-calc); `t3-dc-conclude` → `dc-conclude`.
 
 ## Nguồn tham khảo
 - Nội dung nháp: Gemini soạn, Claude rà (`Gemini sua tieng Viet/bai-thieu-cau-de/m3-data-compare.md`, ngoài repo), 08/12/2026.

@@ -66,3 +66,22 @@ test('pictures draw the numbers of the text, font at least 22', () => {
   const svgs = [L.steps.hook.figure.svg, L.steps.summary.figure.svg, ...chain.map((c) => c.svg), ...all.filter((q) => q.figure).map((q) => q.figure.svg)];
   svgs.forEach((s) => [...s.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 22, m[0])));
 });
+
+/* 3 câu luyện thêm của bài (drills/toan3-bang-so-lieu.js; trước định đặt vào đề tháng 5): tính lại đáp án, kiểm cách js/drills.js đăng ký. */
+test('drill set luyen-bang-so-lieu: answers recomputed, registered after the old Toán 3 set, review links this lesson', () => {
+  const env = load({ manifest: false });
+  ['drills/toan-ky-nang-them.js', 'drills/toan3-bang-so-lieu.js', 'js/drills.js'].forEach(env.run);
+  const K = env.KL;
+  assert.deepEqual([...K.drillSets.toan3], ['luyen-them-toan3', 'luyen-bang-so-lieu']);
+  const e = K.semesterExams['luyen-bang-so-lieu'];
+  assert.equal(e.grade, 3);
+  const items = e.groups.flatMap((g) => g.items), byQ = Object.fromEntries(items.map((it) => [it.question.id, it.question]));
+  assert.deepEqual(Object.keys(byQ).sort(), ['t3-dc-conclude', 't3-dc-fewest', 't3-dc-savings']);
+  items.forEach((it) => assert.equal(it.review, id));
+  const ans = (q) => q.options.find((o) => o.correct).text.vi;
+  const nums = Array.from(byQ['t3-dc-fewest'].figure.svg.matchAll(/>(\d+)<\/text>/g), (m) => +m[1]);
+  assert.deepEqual(nums, [12, 17, 9, 14]);
+  assert.equal(ans(byQ['t3-dc-fewest']), ['Đỏ', 'Xanh', 'Vàng', 'Tím'][nums.indexOf(Math.min(...nums))]);
+  assert.match(ans(byQ['t3-dc-conclude']), /học sinh/);
+  assert.equal(ans(byQ['t3-dc-savings']), '60 000 đồng'); assert.equal(15000 + 20000 + 25000, 60000);
+});

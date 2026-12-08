@@ -1828,8 +1828,6 @@ EXPECTED_LINKS['toan3-t4'] = ['m3-muldiv-100000', 'm3-clock', 'm3-money'];
 EXPECTED_LINKS['toan3-t5'] = ['m3-numbers-100000', 'm3-muldiv-100000', 'm3-data-tables', 'm3-perimeter-area'];
 /* Toán 3 tháng 5, Phần 2 (khả năng xảy ra: t3-certain, t3-impossible, t3-possible) links to the lesson "Chắc chắn, có thể, không thể". */
 EXPECTED_LINKS['toan3-t5'] = EXPECTED_LINKS['toan3-t5'].concat('m3-chance');
-/* m3-data-compare (bài mới): 3 câu t3-dc-* của đề tháng 5. */
-EXPECTED_LINKS['toan3-t5'] = EXPECTED_LINKS['toan3-t5'].concat('m3-data-compare');
 /* TN&XH 3 (07/12/2026): tháng 3 links circulation and the new nervous-system lesson; tháng 4 adds the harmful-things and directions lessons. */
 EXPECTED_LINKS['tnxh3-t3'] = ['s3-circulation', 's3-nervous'];
 EXPECTED_LINKS['tnxh3-t4'] = ['s3-climate-zones', 's3-digestion', 's3-harmful', 's3-directions'];
@@ -1868,19 +1866,4 @@ test('toan7-t4: the well is equally far from the three houses, inside an acute t
     const Q = houses[(i + 1) % 3], R = houses[(i + 2) % 3];
     assert.equal(side(P, Q, O), side(P, Q, R), 'the well is inside the triangle');
   });
-});
-
-/* 3 câu của bài m3-data-compare trong đề tháng 5 (Gemini soạn, Claude rà): tính lại đáp án từ số trong hình và trong đề. */
-test('toan3-t5: m3-data-compare questions (fewest crayons, what the table cannot tell, savings total)', () => {
-  const right = (q) => q.options.find((o) => o.correct).text.vi;
-  const fewest = math35('t3-dc-fewest');
-  const nums = Array.from(svgOf(fewest).matchAll(/>(\d+)<\/text>/g), (m) => +m[1]);
-  assert.deepEqual(nums, [12, 17, 9, 14]);
-  const names = ['Đỏ', 'Xanh', 'Vàng', 'Tím'];
-  assert.equal(right(fewest), names[nums.indexOf(Math.min(...nums))]);
-  const conclude = math35('t3-dc-conclude');
-  assert.equal(22 - 16, 6); assert.equal(18 + 22 + 16, 56);
-  assert.match(right(conclude), /học sinh/);
-  assert.equal(right(math35('t3-dc-savings')), (15000 + 20000 + 25000).toLocaleString('fr-FR').replace(/ | /g, ' ') + ' đồng');
-  ['t3-dc-fewest', 't3-dc-conclude', 't3-dc-savings'].forEach((id) => assert.equal(math35(id).review, 'm3-data-compare'));
 });
