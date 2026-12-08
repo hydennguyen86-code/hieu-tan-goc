@@ -103,6 +103,7 @@ KL.registerLesson({
 | `order` | `items: [{ text: Bi }]` 3–6, VIẾT THEO THỨ TỰ ĐÚNG (app tự xáo); `wrongFeedback: Bi` |
 | `numeric` | `answer: number, tolerance?: number, unit?: Bi, commonErrors?: [{ value, feedback: Bi }], wrongFeedback: Bi` |
 | `classify` | `buckets: [{ id, label: Bi }]` 2–4; `items: [{ text: Bi, bucket, feedback: Bi }]` 4–8 |
+| `open` | Con tự trả lời bằng lời: `points: [Bi]` 2–3 ý chính (vi ≤ 90 ký tự), `model: Bi` câu mẫu (vi ≤ 280). Con viết (≥ 8 ký tự) hoặc nói cho bố mẹ nghe rồi bấm "Con đã nói"; sau đó tích ý mình có, rồi mới thấy câu mẫu. Không khoá, không vào nhật ký lỗi; `first` = tích đủ mọi ý. Lời con viết lưu ở `answers[qid].open`, hiện ở trang Bố mẹ (5 câu mới nhất). Không dùng lại trong "Hôm nay học gì?". Có AI thì con bấm "Nhờ AI đọc câu trả lời" (`KL.ai.gradeOpen`, không chấm điểm). Thí điểm: m3-mul-div, s3-heat, m7-proportional, b7-photosynthesis (`a-own`, câu cuối bước 6). |
 
 Ràng buộc do `KL.validate.lesson` kiểm (test đỏ nếu sai): song ngữ đủ; `en` không được là bản sao tiếng Việt, không chứa dấu tiếng Việt; MỌI lựa chọn có `feedback`; bài có prerequisites thì `summary.links` phải giải thích mối nối tới từng bài tiền đề và phải có ≥1 câu `kind:'connect'`; widget phải đặt tên `<lessonId>/...` và đã đăng ký; SVG có `viewBox`, không script/sự kiện/ảnh ngoài; URL video đúng dạng; id thẻ duy nhất.
 

@@ -44,7 +44,7 @@ test('the lesson registers cleanly and passes the schema validator', () => {
   assert.deepEqual(env.warnings, [], 'no KL.warn while loading widgets + lesson');
   assert.ok(lesson, 'KL.lessons["s3-heat"] exists');
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 5, 'font-size bump to version 5');
+  assert.equal(lesson.version, 6, 'own-words question a-own: version 6');
   assert.equal(lesson.owner, 'Qoder-dot9');
   // validate runs inside the sandbox realm, so compare its message list rather than the array object
   const errs = KL.validate.lesson(lesson);
@@ -59,7 +59,7 @@ test('every figure this lesson draws also works as a validator Figure (svg + alt
   }
 });
 
-test('steps: 4 tasks, 8 why blocks, 5 key points, 6 practice, 3 apply, 6 review cards', () => {
+test('steps: 4 tasks, 8 why blocks, 5 key points, 6 practice, 4 apply, 6 review cards', () => {
   assert.equal(steps.explore.widget, WIDGET);
   assert.equal(steps.explore.tasks.length, 4);
   assert.deepEqual([...steps.explore.tasks.map((t) => t.id)], ['read-ice', 'read-bath', 'spoons', 'hot-to-cold']);
@@ -69,7 +69,8 @@ test('steps: 4 tasks, 8 why blocks, 5 key points, 6 practice, 3 apply, 6 review 
   assert.equal(blocks.filter((b) => b.type === 'check').length, 1);
   assert.equal(steps.summary.keyPoints.length, 5);
   assert.equal(steps.practice.questions.length, 6);
-  assert.equal(steps.apply.questions.length, 3);
+  assert.equal(steps.apply.questions.length, 4);
+  assert.equal(steps.apply.questions[3].type, 'open', 'a-own: answer in your own words');
   assert.equal(steps.review.cards.length, 6);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12);
 });
@@ -89,7 +90,7 @@ test('no id is used twice, and every scored question has a legal kind', () => {
 });
 
 test('questions: mcq has exactly one correct, multi has 2 correct and 2 wrong, every option has feedback', () => {
-  const all = [checkOf('c-way'), ...steps.practice.questions, ...steps.apply.questions];
+  const all = [checkOf('c-way'), ...steps.practice.questions, ...steps.apply.questions].filter((q) => q.type !== 'open');
   for (const q of all) {
     assert.ok(q.prompt.vi && q.prompt.en && q.explain.vi && q.explain.en, q.id + ' prompt + explain');
     assert.ok(q.options.length >= 3, q.id + ' has at least 3 options');

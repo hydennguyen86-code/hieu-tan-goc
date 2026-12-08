@@ -10,7 +10,7 @@
   'use strict';
   var KL = root.KL = root.KL || {};
   var KEY = 'kl.family.v1';
-  var fam = KL.family = { hosted: false, ai: false, learners: [] };
+  var fam = KL.family = { hosted: false, ai: false, aiLocal: false, learners: [] };   // aiLocal: the server runs a local model (Ollama)
 
   function read() { try { return JSON.parse(root.localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function write(v) { try { root.localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -31,14 +31,14 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (body) {
         if (!body || !Array.isArray(body.learners) || !body.learners.length) throw new Error('roster');
-        var d = read(); d.roster = body.learners; d.ai = !!body.ai; write(d);
+        var d = read(); d.roster = body.learners; d.ai = !!body.ai; d.aiLocal = !!body.aiLocal; write(d);
         return body;
       })
-      .catch(function () { var d = read(); return d.roster ? { learners: d.roster, ai: d.ai, offline: true } : null; })
+      .catch(function () { var d = read(); return d.roster ? { learners: d.roster, ai: d.ai, aiLocal: d.aiLocal, offline: true } : null; })
       .then(function (body) {
         root.clearTimeout(timer);
         if (!body) return;
-        fam.hosted = true; fam.ai = !!body.ai; fam.learners = body.learners;
+        fam.hosted = true; fam.ai = !!body.ai; fam.aiLocal = !!body.aiLocal; fam.learners = body.learners;
         KL.store.roster = rosterOf(body.learners);
         KL.store.rosterNames = true;
       });
