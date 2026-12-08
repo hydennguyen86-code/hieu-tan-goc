@@ -115,9 +115,14 @@ async function main() {
     await a.evaluate(() => dispatchEvent(new Event('online')));
     await waitNote(a, 'Hai máy có tiến độ khác nhau.');
     assert.ok(await a.locator(note + '.progress-warn').count(), 'conflict status is shown as a warning');
+    assert.ok(await a.evaluate(() => document.querySelector('.home').firstElementChild.matches('[data-view="device-progress"].progress-warn-card')),
+      'on conflict the sync card moves to the top of the home page');
     a.once('dialog', dialog => dialog.accept());
     await Promise.all([uploaded(a), a.locator('[data-progress-keep]').click()]);
     await waitNote(a, 'Tiến độ đã đồng bộ.');
+    assert.ok(await a.evaluate(() => { const p = document.querySelector('[data-view="device-progress"]');
+      return !p.classList.contains('progress-warn-card') && p.nextElementSibling && p.nextElementSibling.matches('.home-top'); }),
+      'once synced the card goes back above Ôn bài / Học bài');
     const kept = await b.evaluate(async (token) => (await fetch('/api/progress/p7', { headers: { Authorization: 'Bearer ' + token } }).then((x) => x.json())).profile, tokens.p7);
     assert.deepEqual(kept.lessons['p7-magnet'].stepsDone, ['hook', 'mine']);
     const old = await a.evaluate(() => JSON.parse(localStorage.getItem('kl.goldSync.v1.progress.p7.server')));

@@ -269,6 +269,22 @@
     root.document.querySelectorAll('[data-progress-recovery], [data-progress-keep]').forEach(function (button) {
       button.hidden = state !== 'conflict';
     });
+    placePanel();
+  }
+
+  /** The sync card sits above "Ôn bài / Học bài" while all is well. When the learner must act (two copies differ,
+   * PIN needed) it moves to the very top of the home page in warning colours, so it is not missed mid-page. */
+  function placePanel() {
+    var panel = root.document.querySelector('[data-view="device-progress"]');
+    var home = panel && panel.closest('.home');
+    if (!home) return;
+    var warn = WARN.indexOf(uiState) >= 0;
+    panel.classList.toggle('progress-warn-card', warn);
+    if (warn) { if (home.firstElementChild !== panel) home.insertBefore(panel, home.firstChild); }
+    else {
+      var anchor = home.querySelector('.home-top');
+      if (anchor && panel.nextElementSibling !== anchor) home.insertBefore(panel, anchor);
+    }
   }
 
   function scheduleProgress(delay) {
@@ -426,11 +442,17 @@
           'Cannot reach the server. Learning is only saved on this device for now.', 'p'),
         h('button.btn.btn-primary', { type: 'button', onclick: function () { root.location.reload(); } }, labels('Thử kết nối lại', 'Try again', 'span'))
       ]), top.firstChild);
+      root.setTimeout(function () {   // keep the warning first even after other home add-ons insert their cards
+        var card = top.querySelector('[data-view="family-unreachable"]');
+        if (card && top.firstElementChild !== card) top.insertBefore(card, top.firstChild);
+      }, 0);
     }
     var active = KL.store.active(), settings = connected();
     if (!active || !settings || active.id !== settings.profile) return;
     var home = main.querySelector('.home');
     home.insertBefore(progressPanel(active), home.querySelector('.home-top'));
+    placePanel();
+    root.setTimeout(placePanel, 0);   // other home add-ons insert their cards after this one runs
     scheduleProgress(0);
   };
 
