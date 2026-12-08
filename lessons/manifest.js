@@ -113,6 +113,10 @@ KL.defineManifest({
       title: { vi: 'Chắc chắn, có thể, không thể', en: 'Certain, possible, impossible' },
       ref: { vi: 'Toán 3 · Khả năng xảy ra của một sự kiện', en: 'Maths 3 · How likely is an event?' },
       prerequisites: [], related: ['m3-data-tables'] },
+    { id: 'm7-data-problems', grade: 7, subject: 'math', owner: 'Claude',
+      title: { vi: 'Giải quyết vấn đề từ số liệu và biểu đồ', en: 'Solving problems with data and charts' },
+      ref: { vi: 'Toán 7 · Chương V (cần kiểm SGK)', en: 'Maths 7 · Chapter V (to check against the textbook)' },
+      prerequisites: [], related: ['m7-data'] },
 
     /* ---------- Grade 3 · Nature & Society ---------- */
     { id: 's3-plant-parts', grade: 3, subject: 'science', owner: 'Sonnet-C',

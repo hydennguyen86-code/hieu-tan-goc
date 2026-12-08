@@ -383,6 +383,42 @@
     FIG['prism-volume-g4'] = svg(420, 300, s, 'Khối gỗ lăng trụ đứng tứ giác cao 12 cm, thể tích 180 cm³, diện tích đáy chưa biết.', 'A right quadrilateral prism block 12 cm high with volume 180 cm3; the base area is unknown.');
   })();
 
+
+  /* ---------- m7-data-problems: 3 câu đề thi (Gemini soạn, Claude rà; "Gemini sua tieng Viet/bai-thieu-cau-de/m7-data-problems.md") ---------- */
+  /** Biểu đồ cột có trục đứng từ ymin (không phải 0): cột cao (giá trị − ymin) × đơn vị. */
+  function cutBars(labels, vals, ymin, ymax, step, altVi, altEn) {
+    var W = 400, H = 260, x0 = 70, x1 = W - 30, y0 = H - 52, y1 = 40, s = '';
+    function Y(v) { return y0 - (v - ymin) * (y0 - y1) / (ymax - ymin); }
+    for (var v = ymin; v <= ymax + 1e-9; v += step) {
+      s += line(x0, Y(v), x1, Y(v), { w: 1, color: '#cbd5e1' });
+      s += text(x0 - 8, Y(v) + 7, String(v), { anchor: 'end', size: 19, color: SOFT });
+    }
+    s += line(x0, y0, x1, y0, { w: 2 }) + line(x0, y0, x0, y1 - 6, { w: 2 });
+    var dx = (x1 - x0) / labels.length;
+    vals.forEach(function (v, i) {
+      var cx = x0 + dx * (i + 0.5);
+      s += '<rect class="bar" data-v="' + v + '" x="' + f(cx - 32) + '" y="' + f(Y(v)) + '" width="64" height="' + f(y0 - Y(v)) + '" fill="' + BLUE + '"/>';
+      s += text(cx, Y(v) - 10, String(v), { size: 20 }) + text(cx, y0 + 30, labels[i], { size: 20 });
+    });
+    return svg(W, H, s, altVi, altEn);
+  }
+  /** Biểu đồ quạt tròn vẽ đúng góc: mỗi phần pct × 3,6°, bắt đầu từ 12 giờ, theo chiều kim đồng hồ. */
+  function pieChart(labels, pcts, altVi, altEn) {
+    var cx = 110, cy = 130, r = 95, at = 90, s = '', cols = ['#2563eb', '#16a34a', '#ea580c', '#7c3aed'];
+    pcts.forEach(function (p, i) {
+      var a1 = at - p * 3.6, p0 = pt(cx, cy, r, at), p1 = pt(cx, cy, r, a1), mid = pt(cx, cy, r * 0.6, (at + a1) / 2);
+      s += '<path class="slice" data-pct="' + p + '" d="M' + cx + ' ' + cy + ' L' + f(p0[0]) + ' ' + f(p0[1]) + ' A' + r + ' ' + r + ' 0 ' + (p > 50 ? 1 : 0) + ' 1 ' + f(p1[0]) + ' ' + f(p1[1]) + ' Z" fill="' + cols[i] + '" stroke="#fff" stroke-width="3"/>';
+      s += text(mid[0], mid[1] + 7, p + '%', { size: 19, color: '#ffffff' });
+      s += '<rect x="226" y="' + (76 + i * 44) + '" width="18" height="18" fill="' + cols[i] + '"/>' + text(252, 92 + i * 44, labels[i] + ' ' + p + '%', { anchor: 'start', size: 19 });
+      at = a1;
+    });
+    return svg(400, 260, s, altVi, altEn);
+  }
+  FIG['dp-check-g2'] = cutBars(['A', 'B'], [52, 56], 50, 60, 2, 'Biểu đồ cột, trục đứng bắt đầu từ 50 đến 60: cột A chạm 52, cột B chạm 56 và trông cao gấp ba cột A.',
+    'Bar chart, vertical axis from 50 to 60: bar A reaches 52, bar B reaches 56 and looks three times as tall.');
+  FIG['dp-decide-g1'] = pieChart(['Bánh mì', 'Xôi', 'Phở'], [40, 35, 25], 'Biểu đồ quạt tròn 80 học sinh ăn sáng: Bánh mì 40%, Xôi 35%, Phở 25%.',
+    'Pie chart of 80 students\' breakfasts: bread 40%, sticky rice 35%, pho 25%.');
+
   KL.toan3SkillDrills = [
     { id: "them-toan3", title: { vi: "Luyện thêm · Phân số, lịch, bài toán hai bước, chu vi", en: "Extra practice · Fractions, calendars, two-step problems, perimeter" },
       goal: { vi: "Mỗi kỹ năng 4 câu mới, có câu tìm lỗi sai và câu gắn với đời sống.", en: "Four new questions per skill, with find-the-error and real-life questions." },
@@ -971,6 +1007,39 @@
         o("7,5 cm²", "7.5 cm²", "Con chia thêm cho 2. Đáy tứ giác không chia 2 như tam giác.", "You also halved it. A four-sided base is not halved like a triangle.")],
       "Từ công thức V = S đáy · h, suy ra S đáy = V : h = 180 : 12 = 15 cm².",
       "From V = Base Area · h, we get Base Area = V / h = 180 / 12 = 15 cm².", FIG["prism-volume-g4"])
+      ] },
+    /* Câu đề thi của bài m7-data-problems. Chương V là học kỳ 1, ngoài lịch đề tháng và đề ôn cuối năm (Chương VI–X), nên đặt ở bộ luyện này. */
+    { id: "them-du-lieu", title: { vi: "Luyện thêm · Số liệu và biểu đồ gây hiểu lầm", en: "Extra practice · Invalid data and misleading charts" },
+      goal: { vi: "Ba câu kiểu đề thi: nhận biết, thông hiểu, vận dụng.", en: "Three exam-style questions: recall, understanding, applying." },
+      reviews: ["m7-data-problems"],
+      levels: [
+        { key: "dp-check", title: { vi: "Số liệu vô lí, biểu đồ gây hiểu lầm", en: "Invalid data, misleading charts" }, count: 2 },
+        { key: "dp-decide", title: { vi: "Quyết định từ dữ liệu", en: "Deciding from data" }, count: 1 }],
+      questions: [
+    q("dp-check-g1", "explain", "dp-check", "m7-data-problems", "Trong một biểu đồ hình quạt tròn vẽ đúng, tổng các tỉ lệ phần trăm của tất cả các hình quạt luôn bằng bao nhiêu?", "In a valid pie chart, what must the percentages of all slices add up to?",
+      [
+        o("50%", "50%", "50% chỉ là một nửa hình tròn. Cả hình tròn luôn là 100%.", "50% is only half a circle. The full circle is 100%."),
+        o("100%", "100%", "Đúng rồi. Cả hình tròn biểu diễn toàn bộ dữ liệu.", "Right. The whole circle stands for all the data.", true),
+        o("360%", "360%", "360 là số độ của cả hình tròn, còn tổng tỉ lệ phần trăm luôn là 100%.", "360 is the degrees in a circle; total percentage is always 100%."),
+        o("Tuỳ vào số lượng nhóm dữ liệu", "Depends on the number of groups", "Dù chia mấy nhóm thì tổng các tỉ lệ phần trăm vẫn luôn bằng 100%.", "No matter how many groups there are, percentages always sum to 100%.")],
+      "Cả hình tròn biểu diễn toàn bộ dữ liệu nên tổng phần trăm luôn đúng 100%.",
+      "The whole circle represents all data, so the percentages always sum to 100%."),
+    q("dp-check-g2", "explain", "dp-check", "m7-data-problems", "Một biểu đồ cột có trục đứng bắt đầu từ 50 thay vì 0 sẽ dễ gây ra hiểu lầm nào cho người xem?", "What misunderstanding can a bar chart cause if its vertical axis starts at 50 instead of 0?",
+      [
+        o("Làm các cột trông ngắn bằng nhau", "Makes bars look equally short", "Cắt trục từ 50 làm phần chênh lệch phía trên trông lớn hơn hẳn, không bằng nhau.", "Starting at 50 makes differences look much bigger, not equal."),
+        o("Làm thay đổi thứ tự cột lớn và cột bé", "Reverses which bar is larger", "Cột lớn hơn vẫn đứng cao hơn, chỉ tỉ lệ chênh lệch bị phóng đại.", "The larger bar stays taller; only the visual ratio is exaggerated."),
+        o("Làm chênh lệch giữa các cột trông lớn hơn thực tế", "Makes gaps between bars look larger than reality", "Đúng rồi. 56 chỉ hơn 52 có 4, nhưng cột B trông cao gấp ba cột A.", "Right. 56 is only 4 more than 52, yet bar B looks three times as tall.", true),
+        o("Không gây hiểu lầm gì nếu có màu đẹp", "Causes no confusion if nicely coloured", "Màu sắc không sửa được việc mắt bị đánh lừa khi trục đứng bị cắt gốc 0.", "Nice colours do not fix a distorted scale caused by cutting off 0.")],
+      "Trục đứng không bắt đầu từ 0 làm chiều cao cột không còn tỉ lệ đúng với số liệu thật, dễ phóng đại chênh lệch.",
+      "Skipping 0 breaks true height proportions, exaggerating differences between bars.", FIG["dp-check-g2"]),
+    q("dp-decide-g1", "real-world", "dp-decide", "m7-data-problems", "Khảo sát 80 học sinh ăn sáng: Bánh mì 40%, Xôi 35%, Phở 25%. Căng tin cần chuẩn bị nhiều bánh mì hơn phở bao nhiêu suất?", "A survey of 80 Grade 7 students on breakfast shows Bread 40%, Sticky rice 35%, Pho 25%. How many more bread servings than pho should the canteen prepare?",
+      [
+        o("15 suất", "15 servings", "15% là hiệu tỉ lệ phần trăm, chưa phải số suất. Phải tính 15% của 80 là 12 suất.", "15% is the percentage gap, not servings. 15% of 80 is 12 servings."),
+        o("32 suất", "32 servings", "32 suất là tổng số bạn chọn bánh mì (40% của 80). Phở là 20 suất, hơn nhau 12 suất.", "32 is total bread servings. Pho is 20, so the difference is 12."),
+        o("20 suất", "20 servings", "20 suất là số bạn chọn phở (25% của 80), không phải phần bánh mì nhiều hơn phở.", "20 is the pho servings, not how many more chose bread."),
+        o("12 suất", "12 servings", "Đúng rồi. 32 − 20 = 12 suất.", "Right. 32 − 20 = 12 servings.", true)],
+      "Bánh mì có 80 × 40% = 32 suất, phở có 80 × 25% = 20 suất. Chênh lệch là 32 − 20 = 12 suất (hoặc 80 × 15% = 12).",
+      "Bread has 80 × 40% = 32 servings and pho has 80 × 25% = 20, a difference of 12 servings.", FIG["dp-decide-g1"])
       ] }
   ];
 
