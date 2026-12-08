@@ -88,6 +88,10 @@
     S('m5-story', 'm3-muldiv-100000', 'bài toán nhân, chia có hai bước', 'two-step word problems with multiplying and dividing', 'c-story p-choose-sort a-two-step'),
     S('ex-order', 'm3-expressions', 'thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau', 'order of operations: multiply and divide before adding and subtracting', 'c-mixed p-first p-mixed p-error a-shop a-connect'),
     S('ex-left', 'm3-expressions', 'biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia', 'expressions with brackets, or with only + − or only × :', 'c-brackets c-left p-left p-brackets p-whatif p-order a-sets a-write'),
+    /* m3-mental-math (Gemini soạn, Claude rà; bài-thiếu đợt 12/2026) */
+    S('mm-add-sub', 'm3-mental-math', 'cộng, trừ nhẩm số tròn chục, tròn trăm, tròn nghìn', 'mental adding and subtracting of round numbers', 'c-sub p-add p-why a-shop'),
+    S('mm-mul-div', 'm3-mental-math', 'nhân, chia nhẩm số tròn chục, tròn trăm, tròn nghìn', 'mental multiplying and dividing of round numbers', 'p-whatif-div p-hundreds a-notebooks a-share'),
+    S('mm-zeros', 'm3-mental-math', 'giữ đúng số chữ số 0 khi tính nhẩm', 'keeping the right number of zeros', 'c-double p-error p-whatif-zero'),
     S('ro-read', 'm3-roman', 'đọc, viết số La Mã', 'reading and writing Roman numerals', 'c-four c-order p-read p-error p-whatif p-yes p-sum a-next a-sort'),
     S('ro-clock', 'm3-roman', 'số La Mã trên mặt đồng hồ', 'Roman numerals on a clock face', 'p-connect p-clock-eleven p-clock-half a-clock a-clock-later'),
     S('km-convert', 'm3-km', 'đổi ki-lô-mét, mét, mi-li-mét', 'converting kilometres, metres and millimetres', 'c-km-m c-mm c-order p-km-m p-error p-yes a-way'),
@@ -106,9 +110,11 @@
     'exam:toan3-t2': T({ 'pa-peri': 't3-per-tri t3-per-quad t3-per-rect t3-per-square t3-fence', 'pa-area': 't3-area-grid t3-area-compare t3-area-rect t3-area-square t3-area-units',
       'o4-addsub': 't3-add t3-sub t3-library t3-missing', 'o4-muldiv': 't3-mul t3-trucks t3-div t3-div-rem' }),
     'exam:toan3-t3': T({ 'n5-read': 't3-cards5 t3-write5 t3-digit t3-expand5 t3-line5 t3-next', 'n5-compare': 't3-compare5 t3-largest t3-stores',
-      'n5-round': 't3-round1000 t3-round10000', 'o5-add': 't3-add5 t3-mental', 'o5-sub': 't3-sub5 t3-rice', 'o5-story': 't3-missing5 t3-weeks t3-sign-sum' }),
+      'n5-round': 't3-round1000 t3-round10000', 'o5-add': 't3-add5 t3-mental', 'o5-sub': 't3-sub5 t3-rice', 'o5-story': 't3-missing5 t3-weeks t3-sign-sum',
+      'mm-add-sub': 't3-mm-add' }),   // m3-mental-math đề 1
     'exam:toan3-t4': T({ 'ck-read': 't3-clock-kem t3-clock-digital', 'ck-dur': 't3-clock-duration', 'ck-cal': 't3-cal-8 t3-cal-apr t3-month30 t3-august',
-      'mo-count': 't3-wallet t3-tickets', 'mo-change': 't3-change', 'm5-mul': 't3-mul5 t3-tanks', 'm5-div': 't3-div5 t3-div-rem5 t3-seedlings t3-check-div' }),
+      'mo-count': 't3-wallet t3-tickets', 'mo-change': 't3-change', 'm5-mul': 't3-mul5 t3-tanks', 'm5-div': 't3-div5 t3-div-rem5 t3-seedlings t3-check-div',
+      'mm-zeros': 't3-mm-zeros', 'mm-mul-div': 't3-mm-milk' }),   // m3-mental-math đề 2, đề 3
     'exam:toan3-t5': T({ 'dt-read': 't3-trees-most', 'dt-calc': 't3-trees-total t3-trees-diff t3-tally t3-toys', 'n5-read': 't3-read-num t3-prev',
       'n5-compare': 't3-order5', 'm5-div': 't3-notebooks', 'pa-area': 't3-area-review', 'pa-peri': 't3-square-review', 'ms-convert': 't3-bottles',
       'ex-order': 't3-expr', 'ch-kind': 't3-certain t3-impossible t3-possible' }),
@@ -437,6 +443,7 @@
     'n4-compare': 'T3-SO-2', 'n5-compare': 'T3-SO-2', 'n4-round': 'T3-SO-3', 'n5-round': 'T3-SO-3',
     'o4-addsub': 'T3-PT-1', 'o5-add': 'T3-PT-1', 'o5-sub': 'T3-PT-1',
     'md-meaning': 'T3-PT-2', 'md-rem': 'T3-PT-2', 'o4-muldiv': 'T3-PT-2', 'm5-mul': 'T3-PT-2', 'm5-div': 'T3-PT-2',
+    'mm-add-sub': 'T3-PT-3', 'mm-mul-div': 'T3-PT-3', 'mm-zeros': 'T3-PT-3',
     'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4', 'o5-story': 'T3-PT-5', 'm5-story': 'T3-PT-5',
     'fr-equal': 'T3-PS-1', 'fr-compare': 'T3-PS-1', 'fr-of': 'T3-PS-1',
     'sy-solid': 'T3-HH-1',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống

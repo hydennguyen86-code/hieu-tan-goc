@@ -338,6 +338,23 @@ D['m3-expressions'] = async function (page) {
   await waitAll(page, 'm3-expressions', ['mixed', 'left-right', 'brackets', 'compare']);
 };
 
+/* Mental maths lab: set view, operation and the two numbers with the buttons, then tap the answer with the right number of zeros
+ * (2 000 + 5 000 on the number line, 2 000 × 3, 8 000 : 4); one wrong answer first (one zero too many). */
+D['m3-mental-math'] = async function (page) {
+  async function play(view, op, a, b, value) {
+    await pick(page, 'view', view); await pick(page, 'op', op); await pick(page, 'a', String(a)); await pick(page, 'b', String(b));
+    await pick(page, 'answer', String(value));
+  }
+  await pick(page, 'view', 'line'); await pick(page, 'op', '+'); await pick(page, 'a', '2'); await pick(page, 'b', '5');
+  await pick(page, 'answer', '70000');
+  const wrong = await page.locator(EX + '[data-role="answer"] [data-value="70000"]').getAttribute('data-state');
+  if (wrong !== 'wrong') throw new Error('m3-mental-math: 70 000 should be marked wrong');
+  await pick(page, 'answer', '7000');
+  await play('cards', '×', 2, 3, 6000);
+  await play('cards', ':', 8, 4, 2000);
+  await waitAll(page, 'm3-mental-math', ['add', 'mul', 'div']);
+};
+
 /* ---- Khoa học 3 (plants, animals, digestion, climate) and Roman numerals ---- */
 
 /* Plant lab: game 1, pick each part card and tap its "?" on the plant; game 2, change ONE thing for plant B

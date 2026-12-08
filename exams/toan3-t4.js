@@ -23,6 +23,20 @@
   function fig(svg, altVi, altEn) { return { svg: svg, alt: { vi: altVi, en: altEn } }; }
   function borrow(id) { return { lesson: 'm3-clock', ref: id }; }
 
+  /* ---------- hình t3-mm-milk (bài m3-mental-math): 4 hộp sữa, mỗi hộp 7 000 đ, và tờ tiền 30 000 đ. Không ghi tổng, không lộ đáp án. ---------- */
+  var figMilk = (function () {
+    var s = '';
+    for (var i = 0; i < 4; i++) {
+      var x = 14 + (i % 2) * 104, y = 14 + Math.floor(i / 2) * 104;
+      s += '<g class="milk"><polygon points="' + (x + 14) + ',' + (y + 22) + ' ' + (x + 30) + ',' + (y + 4) + ' ' + (x + 62) + ',' + (y + 4) + ' ' + (x + 78) + ',' + (y + 22) + '" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="2"/>' +
+        '<rect x="' + (x + 14) + '" y="' + (y + 22) + '" width="64" height="44" fill="#fff" stroke="' + BLUE + '" stroke-width="2"/></g>' +
+        T(x + 46, y + 92, '7 000 đ', '', { size: 22, weight: 800, fill: INK });
+    }
+    s += '<g class="note"><rect x="232" y="60" width="156" height="92" rx="10" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>' +
+      T(310, 114, '30 000 đ', '', { size: 24, weight: 800, fill: '#14532d' }) + '</g>';
+    return card(s, 230);
+  })();
+
   /* ---------- hình: đồng hồ ---------- */
   /** Mặt đồng hồ tâm (cx, cy), bán kính r, chỉ h giờ m phút. Kim giờ: (h mod 12)·30 + m·0,5 độ; kim phút: m·6 độ. */
   function clock(cx, cy, r, h, m, numbers) {
@@ -182,7 +196,24 @@
         o('4 207 × 5', '4,207 × 5', 'Đúng rồi. Thương nhân với số chia phải bằng số bị chia, tức 4 207 × 5 = 21 035.', 'Right. Answer × divisor must give back the number: 4,207 × 5 = 21,035.', true),
         o('4 207 + 5', '4,207 + 5', 'Phép chia thử lại bằng phép nhân, không phải phép cộng.', 'Check a division with a multiplication, not an addition.'),
         o('21 035 × 5', '21,035 × 5', 'Con nhân số bị chia với 5. Phải lấy thương (4 207) nhân với số chia (5).', 'You multiplied the big number by 5. Multiply the answer (4,207) by 5.')
-      ], 'Muốn thử lại phép chia, con lấy thương nhân với số chia xem có bằng số bị chia không. 4 207 × 5 = 21 035, vậy Minh tính đúng.', 'To check a division, multiply the answer by the divisor: 4,207 × 5 = 21,035, so Minh is right.')
+      ], 'Muốn thử lại phép chia, con lấy thương nhân với số chia xem có bằng số bị chia không. 4 207 × 5 = 21 035, vậy Minh tính đúng.', 'To check a division, multiply the answer by the divisor: 4,207 × 5 = 21,035, so Minh is right.'),
+      /* ---- Câu đề của bài m3-mental-math (đề 2 thông hiểu, mm-zeros; đề 3 vận dụng, mm-mul-div). Nguồn: Gemini soạn, Claude rà,
+       * "Gemini sua tieng Viet/bai-thieu-cau-de/m3-mental-math.md" (ngoài repo). ---- */
+      // t3-mm-zeros · từng bước: 3 chục nghìn : 3 = 1 chục nghìn = 10 000. Thử lại: 10 000 × 3 = 30 000.
+      q('t3-mm-zeros', 'find-error', 'Lan nhẩm 30 000 : 3 = 1 000. Lan đã sai ở chỗ nào?', 'Lan works out 30,000 ÷ 3 = 1,000 mentally. Where did Lan go wrong?', [
+        o('Viết thiếu một chữ số 0, đúng là 10 000', 'Missed one zero; the answer is 10,000', '3 chục nghìn : 3 = 1 chục nghìn, tức 10 000. Thử lại: 10 000 × 3 = 30 000.', '30 thousands ÷ 3 = 10 thousands, or 10,000. Check: 10,000 × 3 = 30,000.', true),
+        o('Phải nhân 30 000 với 3', 'Should multiply 30,000 by 3', 'Đề là phép chia cho 3, thương phải nhỏ hơn 30 000.', 'The sign is division by 3, so the answer is less than 30,000.'),   // lỗi: đổi phép chia thành nhân
+        o('Viết thừa một chữ số 0, đúng là 100', 'Added an extra zero; it is 100', '3 chục nghìn chia 3 bằng 1 chục nghìn, tức 10 000, không phải 100.', '30 thousands divided by 3 is 10 thousands (10,000), not 100.'),   // lỗi: bỏ bớt quá nhiều số 0
+        o('Lan tính đúng rồi', 'Lan is right', 'Thử lại: 1 000 × 3 = 3 000, chưa bằng 30 000.', 'Check: 1,000 × 3 = 3,000, which does not equal 30,000.')   // lỗi: không kiểm lại bằng phép nhân
+      ], '3 chục nghìn : 3 = 1 chục nghìn = 10 000. Thử lại: 10 000 × 3 = 30 000.', '30,000 ÷ 3 = 10,000. Check: 10,000 × 3 = 30,000.'),
+      // t3-mm-milk · từng bước: 7 000 × 4 = 28 000; 30 000 − 28 000 = 2 000 (đồng).
+      q('t3-mm-milk', 'real-world', 'Bác mua 4 hộp sữa, mỗi hộp 7 000 đồng. Bác đưa 30 000 đồng thì được trả lại bao nhiêu?', 'Uncle buys 4 milk cartons at 7,000 dong each and pays 30,000 dong. How much change does he get?', [
+        o('28 000 đồng', '28,000 dong', '28 000 đồng mới là tiền 4 hộp sữa. Con cần lấy 30 000 − 28 000.', '28,000 dong is the cost of the milk. Subtract it from 30,000 dong for the change.'),   // lỗi: dừng ở tổng tiền mua sữa
+        o('23 000 đồng', '23,000 dong', 'Bác mua 4 hộp chứ không phải 1 hộp. Tiền 4 hộp là 28 000 đồng.', 'He bought 4 cartons, not 1. Four cartons cost 28,000 dong.'),   // lỗi: chỉ trừ tiền 1 hộp sữa
+        o('12 000 đồng', '12,000 dong', '30 nghìn trừ 28 nghìn chỉ còn 2 nghìn, tức là 2 000 đồng.', '30 thousands minus 28 thousands leaves 2 thousands, or 2,000 dong.'),   // lỗi: trừ nhầm hàng chục nghìn
+        o('2 000 đồng', '2,000 dong', '4 hộp hết 7 000 × 4 = 28 000 đồng, trả lại 30 000 − 28 000 = 2 000 đồng.', '4 cartons cost 7,000 × 4 = 28,000 dong; change: 30,000 − 28,000 = 2,000 dong.', true)
+      ], '4 hộp sữa hết 7 000 × 4 = 28 000 đồng. Tiền trả lại là 30 000 − 28 000 = 2 000 đồng.', '4 cartons cost 7,000 × 4 = 28,000 dong. Change: 30,000 − 28,000 = 2,000 dong.',
+        fig(figMilk, 'Bên trái 4 hộp sữa, mỗi hộp ghi 7 000 đ. Bên phải một tờ tiền màu xanh ghi 30 000 đ.', 'On the left 4 milk cartons, each marked 7,000 dong. On the right a green note marked 30,000 dong.'))
     ] }
   ];
 
@@ -190,7 +221,8 @@
   var REVIEW = {
     'm3-muldiv-100000': 't3-mul5 t3-tanks t3-div5 t3-div-rem5 t3-seedlings t3-check-div t3-tickets',
     'm3-clock': 't3-clock-kem t3-clock-digital t3-clock-duration t3-cal-8 t3-cal-apr t3-month30 t3-august',
-    'm3-money': 't3-wallet t3-change'
+    'm3-money': 't3-wallet t3-change',
+    'm3-mental-math': 't3-mm-zeros t3-mm-milk'
   };
   Object.keys(REVIEW).forEach(function (lesson) {
     REVIEW[lesson].split(' ').forEach(function (qid) {
