@@ -60,7 +60,7 @@
     S('fr-of', 'm3-fractions', 'tìm một phần mấy của một số', 'finding a fraction of a number', 'm3-frac-apply-12marbles p-connect p-number m3-frac-apply-15oranges-fifth a-group'),
     S('pa-peri', 'm3-perimeter-area', 'chu vi hình chữ nhật, hình vuông', 'the perimeter of rectangles and squares', 'c-peri p-error p-square p-number a-fence'),
     S('pa-area', 'm3-perimeter-area', 'diện tích hình chữ nhật', 'the area of a rectangle', 'c-area p-whatif p-connect p-order a-tiles a-units'),
-    S('pa-which', 'm3-perimeter-area', 'khi nào tính chu vi, khi nào tính diện tích', 'when to find the perimeter and when the area', 'p-which p-sort a-garden'),
+    S('pa-which', 'm3-perimeter-area', 'khi nào tính chu vi, khi nào tính diện tích', 'when to find the perimeter and when the area', 'p-which p-sort a-garden m3-pa-apply-cardboard'),
     S('mo-count', 'm3-money', 'đếm và so sánh tiền', 'counting and comparing money', 'c-more p-order p-error p-enough p-fewest p-mul a-compare'),
     S('mo-change', 'm3-money', 'tính tiền trả lại', 'working out the change', 'c-change p-whatif a-change a-canteen'),
     S('ck-read', 'm3-clock', 'cách xem giờ trên đồng hồ', 'reading the time on a clock', 'c-minute c-hour p-read p-error p-whatif a-24h'),
