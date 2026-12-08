@@ -39,7 +39,7 @@
     S('c7-element-id', 'c7-elements', 'xác định nguyên tố từ số proton và kí hiệu', 'identifying elements by protons and symbols', 'c-symbol p-plus-one p-symbol p-count p-same-element p-kinds a-cell a-salt'),
     S('c7-element-table', 'c7-elements', 'đọc thông tin nguyên tố trong bảng tuần hoàn', 'reading element information in the periodic table', 'c-place p-mass-order p-family a-balloon'),
     S('c7-table-layout', 'c7-periodic-table', 'đọc ô, nhóm và chu kì', 'reading element cells, groups and periods', 'check-row p-cell p-error p-right p-shell a-label a-balloon'),
-    S('c7-substance', 'c7-molecules', 'phân loại chất và đọc công thức phân tử', 'classifying substances and interpreting molecular formulas', 'p-sort-substances p-mass a-gas-label'),
+    S('c7-substance', 'c7-molecules', 'phân loại chất và đọc công thức phân tử', 'classifying substances and interpreting molecular formulas', 'p-sort-substances c7-mol-whatif-o2-o3 p-mass a-gas-label c7-mol-apply-ch4-co2'),
     S('c7-bond-model', 'c7-molecules', 'phân biệt cho nhận và dùng chung electron', 'distinguishing transfer and sharing of electrons', 'c-mgo c-nh3 p-ion-error p-na2o p-fluorine p-bond-type'),
     S('c7-substance-properties', 'c7-molecules', 'liên hệ liên kết với tính dẫn điện', 'relating bonding to electrical conduction', 'p-conduct a-salt-field a-wet-hands a-bulb'),
     S('c7-bond-ion', 'c7-bonds', 'giải thích sự tạo ion và liên kết ion', 'explaining ion formation and ionic bonding', 'check-ion p-error p-separated a-salt'),
