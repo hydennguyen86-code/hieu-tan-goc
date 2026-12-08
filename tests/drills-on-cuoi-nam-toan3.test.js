@@ -1,11 +1,11 @@
-/* Ôn cuối năm Toán 3 (drills/toan3-on-cuoi-nam.js): 11 kỹ năng × 3 câu, và 3 câu ch-make trong đề tháng 5 (exams/toan3-t5.js).
+/* Ôn cuối năm Toán 3 (drills/toan3-on-cuoi-nam.js): 12 kỹ năng × 3 câu.
  * Kiểm khung, đăng ký, gắn kỹ năng, TÍNH LẠI đáp án có số, đếm vật trong hình và hình không lộ đáp án. */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load } = require('./helpers');
 
-const env = load({ lessons: true, exams: ['toan3-t5'] });
+const env = load({ lessons: true });
 const KL = env.KL;
 ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'js/drills.js', 'drills/toan3-on-cuoi-nam.js', 'js/skill-map.js'].forEach(env.run);
 const SET = KL.toan3FinalDrills[0];
@@ -13,13 +13,13 @@ const QS = SET.questions;
 const byId = Object.fromEntries(QS.map((q) => [q.id, q]));
 const right = (q) => q.options.find((o) => o.correct);
 const VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-const SKILLS = ['md-meaning', 'md-rem', 'fr-equal', 'fr-compare', 'fr-of', 'km-convert', 'km-unit', 'ex-left', 'pa-which', 'sy-axis', 'sy-solid'];
+const SKILLS = ['md-meaning', 'md-rem', 'fr-equal', 'fr-compare', 'fr-of', 'km-convert', 'km-unit', 'ex-left', 'pa-which', 'sy-axis', 'sy-solid', 'ch-make'];
 const count = (svg, re) => (svg.match(re) || []).length;
 
-test('bộ ôn cuối năm: 11 kỹ năng × 3 câu, đăng ký sau bộ cũ ở Toán 3, gắn đúng kỹ năng', () => {
+test('bộ ôn cuối năm: 12 kỹ năng × 3 câu, đăng ký sau bộ cũ ở Toán 3, gắn đúng kỹ năng', () => {
   assert.deepEqual([...SET.levels.map((l) => l.key)], SKILLS);
-  assert.equal(QS.length, 33);
-  assert.equal(new Set(QS.map((q) => q.id)).size, 33);
+  assert.equal(QS.length, 36);
+  assert.equal(new Set(QS.map((q) => q.id)).size, 36);
   assert.deepEqual([...KL.drillSets.toan3], ['luyen-them-toan3', 'luyen-on-cuoi-nam-toan3']);
   const ex = KL.semesterExams['luyen-on-cuoi-nam-toan3'];
   assert.equal(ex.grade, 3); assert.ok(ex.drill);
@@ -30,14 +30,11 @@ test('bộ ôn cuối năm: 11 kỹ năng × 3 câu, đăng ký sau bộ cũ ở
     const sk = KL.skillMap.toan3.find((s) => s.id === q.level);
     assert.equal(q.review, sk.lesson, q.id + ' reviews the skill lesson');
   });
-  ['ch-make-de1', 'ch-make-de2', 'ch-make-de3'].forEach((id) => assert.equal(KL.skillMap.tags['exam:toan3-t5'][id], 'ch-make'));
 });
 
 test('mỗi câu: 4 lựa chọn, một đáp án đúng, song ngữ, đề lớp 3 ≤ 22 từ; mỗi kỹ năng có câu tìm lỗi sai hoặc nếu… thì sao', () => {
-  const t5 = KL.mockExams.items(KL.mockExams.get('toan3-t5')).map((it) => it.question).filter((q) => q && /^ch-make/.test(q.id));
-  assert.equal(t5.length, 3);
   const words = (s) => s.replace(/(\d) (?=\d{3}\b)/g, '$1').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-  [...QS, ...t5].forEach((q) => {
+  QS.forEach((q) => {
     assert.equal(q.options.length, 4, q.id);
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id);
     [q.prompt, q.explain, ...q.options.flatMap((o) => [o.text, o.feedback])].forEach((b) => {
@@ -71,7 +68,7 @@ test('đáp án có số: tính lại', () => {
 
 test('hình: đếm đúng số vật, không lộ đáp án, chữ cỡ ≥ 22, khung rộng 400', () => {
   const figs = QS.filter((q) => q.figure);
-  assert.equal(figs.length, 11);
+  assert.equal(figs.length, 12);
   figs.forEach((q) => {
     assert.match(q.figure.svg, /viewBox="0 0 400 /, q.id);
     assert.ok(!/<script|\son\w+=|javascript:|href=|NaN|undefined/i.test(q.figure.svg), q.id);
@@ -88,4 +85,6 @@ test('hình: đếm đúng số vật, không lộ đáp án, chữ cỡ ≥ 22,
   assert.ok(!/3 000/.test(svg('km-convert-de1')));
   assert.ok(!/>mm<|2 mm/.test(svg('km-unit-de1')));
   assert.ok(!/>16</.test(svg('ex-left-de1')));
+  assert.equal(count(svg('ch-make-de1'), /data-color="blue"/g), 4);
+  assert.equal(count(svg('ch-make-de1'), /data-color="red"/g), 2);
 });

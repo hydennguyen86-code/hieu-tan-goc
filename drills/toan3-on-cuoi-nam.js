@@ -1,8 +1,8 @@
-/* Ôn cuối năm · Toán 3: 11 kỹ năng chưa có câu trong đề thi thử, mỗi kỹ năng 3 câu (nhận biết, thông hiểu, vận dụng), 33 câu.
+/* Ôn cuối năm · Toán 3: 12 kỹ năng chưa có câu trong đề thi thử, mỗi kỹ năng 3 câu (nhận biết, thông hiểu, vận dụng), 36 câu.
  * Câu do Gemini soạn, Claude rà (bản chốt: "Gemini sua tieng Viet/bai-thieu-cau-de/cau-de-toan3.md", ngoài repo).
- * Theo lịch (PROMPT-2) các kỹ năng này thuộc "ôn cuối năm" (pa-which thuộc tháng 2), nhưng exams/toan3-hk2.js đã đủ 20 câu
- * và exams/toan3-t2.js có 18 câu: luật đề lớp 3 tối đa 20 câu (js/mock-exams.js, LIMITS.young). Nên các câu thành một bộ luyện
- * riêng, cùng khuôn drills/toan-ky-nang-them.js (mỗi kỹ năng một nhóm). Kỹ năng thứ 12 (ch-make) nằm ở đề tháng 5 (exams/toan3-t5.js).
+ * Theo lịch (PROMPT-2) các kỹ năng này thuộc "ôn cuối năm" (pa-which thuộc tháng 2, ch-make tháng 5), nhưng luật đề lớp 3 tối đa 20 câu
+ * (js/mock-exams.js, LIMITS.young) và exams/toan3-hk2.js, exams/toan3-t5.js đã đủ 20 câu, exams/toan3-t2.js có 18 câu. Nên các câu thành
+ * một bộ luyện riêng, cùng khuôn drills/toan-ky-nang-them.js (mỗi kỹ năng một nhóm).
  * Dòng "lỗi" của từng lựa chọn sai để ở chú thích. Hình md-rem-de1, fr-of-de1 vẽ khác bản soạn để không lộ đáp án.
  * Gắn kỹ năng: js/skill-map.js, tag 'luyen-on-cuoi-nam-toan3'. Kiểm: tests/drills-on-cuoi-nam-toan3.test.js.
  */
@@ -191,10 +191,21 @@
       'Four solids in a row: A a sphere, B a cylinder, C a long rectangular box, D a cube.');
   })();
 
+  /* Hộp 4 bi xanh, 2 bi đỏ (ch-make-de1). */
+  FIG['ch-make-de1'] = (function () {
+    var s = '<path d="M70,40 V170 H330 V40" fill="#fef3c7" stroke="#92400e" stroke-width="5" stroke-linejoin="round"/>';
+    ['blue', 'blue', 'red', 'blue', 'red', 'blue'].forEach(function (c, i) {
+      var x = 104 + i * 38, y = 146;
+      s += '<circle class="marble" data-color="' + c + '" cx="' + x + '" cy="' + y + '" r="17" fill="' + (c === 'red' ? '#ef4444' : '#3b82f6') + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    });
+    s += T(200, 206, '4 xanh, 2 đỏ', '4 blue, 2 red', LBL);
+    return fig(card(s, 248), 'Hộp mở nắp có 4 viên bi xanh và 2 viên bi đỏ; dưới hộp ghi 4 xanh, 2 đỏ.', 'An open box with 4 blue and 2 red marbles; below it: 4 blue, 2 red.');
+  })();
+
   KL.toan3FinalDrills = [
-    { id: 'on-cuoi-nam-toan3', title: { vi: 'Ôn cuối năm · Nhân chia, phân số, đo độ dài, biểu thức, hình', en: 'End-of-year review · Multiply and divide, fractions, length, expressions, shapes' },
+    { id: 'on-cuoi-nam-toan3', title: { vi: 'Ôn cuối năm · Nhân chia, phân số, đo độ dài, biểu thức, hình', en: 'End-of-year review · Multiply and divide, fractions, length, expressions, shapes, chance' },
       goal: { vi: 'Mỗi kỹ năng 3 câu: nhận biết, thông hiểu (có câu tìm lỗi sai) và vận dụng vào đời sống.', en: 'Three questions per skill: recognise, understand (with find-the-error questions) and use in real life.' },
-      reviews: ['m3-mul-div', 'm3-fractions', 'm3-km', 'm3-expressions', 'm3-perimeter-area', 'm3-symmetry'],
+      reviews: ['m3-mul-div', 'm3-fractions', 'm3-km', 'm3-expressions', 'm3-perimeter-area', 'm3-symmetry', 'm3-chance'],
       levels: [
         { key: 'md-meaning', title: { vi: 'Ý nghĩa của phép nhân, phép chia', en: 'What multiplying and dividing mean' }, count: 3 },
         { key: 'md-rem', title: { vi: 'Phép chia có dư', en: 'Division with a remainder' }, count: 3 },
@@ -206,7 +217,8 @@
         { key: 'ex-left', title: { vi: 'Thứ tự tính trong biểu thức', en: 'Order of operations in expressions' }, count: 3 },
         { key: 'pa-which', title: { vi: 'Chu vi hay diện tích', en: 'Perimeter or area' }, count: 3 },
         { key: 'sy-axis', title: { vi: 'Đường đối xứng của một hình', en: 'Lines of symmetry' }, count: 3 },
-        { key: 'sy-solid', title: { vi: 'Khối lập phương, khối hộp, khối trụ, khối cầu', en: 'Cubes, boxes, cylinders, spheres' }, count: 3 }],
+        { key: 'sy-solid', title: { vi: 'Khối lập phương, khối hộp, khối trụ, khối cầu', en: 'Cubes, boxes, cylinders, spheres' }, count: 3 },
+        { key: 'ch-make', title: { vi: 'Đổi đồ vật để được chắc chắn, có thể, không thể', en: 'Changing what is inside to make it certain, possible or impossible' }, count: 3 }],
       questions: [
       /* md-meaning-de1 · nhận biết */
       q("md-meaning-de1", "compute", "md-meaning", "m3-mul-div", "Có 5 khay bánh, mỗi khay có 6 chiếc bánh. Phép tính tìm tổng số bánh là gì?", "There are 5 trays with 6 cakes on each tray. Which calculation finds the total number of cakes?",
@@ -504,7 +516,34 @@
           o("Lon nước ngọt", "Soda can", "Lon nước ngọt có hai đáy phẳng hình tròn, là dạng khối trụ.", "A soda can has two flat circular ends; it is a cylinder."), // lỗi: nhầm khối trụ với khối cầu
           o("Con xúc xắc", "Die", "Con xúc xắc có 6 mặt hình vuông phẳng, là dạng khối lập phương.", "A die has 6 flat square faces; it is a cube.") // lỗi: nhầm khối lập phương với khối cầu
         ], "Quả bóng đá tròn đều ở mọi phía nên có dạng khối cầu.",
-        "A football is round in every direction, so it has the shape of a sphere.")
+        "A football is round in every direction, so it has the shape of a sphere."),
+      /* ch-make-de1 · nhận biết */
+      q("ch-make-de1", "explain", "ch-make", "m3-chance", "Hộp có 4 bi xanh và 2 bi đỏ. Cần bỏ viên nào để chắc chắn lấy được bi xanh?", "A box has 4 blue and 2 red marbles. Which marbles must you remove so picking blue is certain?",
+        [
+          o("Bỏ ra 1 viên bi đỏ", "Remove 1 red marble", "Còn 1 viên bi đỏ trong hộp thì vẫn có thể lấy trúng bi đỏ.", "With 1 red marble left, you could still pick red."), // lỗi: vẫn để sót 1 bi đỏ
+          o("Bỏ ra 2 viên bi xanh", "Remove 2 blue marbles", "Bỏ bi xanh đi thì bi đỏ vẫn còn trong hộp, chưa thể chắc chắn lấy bi xanh.", "Removing blue still leaves red inside, so blue is not certain."), // lỗi: bỏ nhầm màu cần giữ
+          o("Bỏ ra cả 2 viên bi đỏ", "Remove both red marbles", "Khi trong hộp chỉ còn toàn bi xanh thì lấy 1 viên chắc chắn là bi xanh.", "When only blue marbles remain, picking one is certain to be blue.", true),
+          o("Thêm 2 viên bi xanh nữa", "Add 2 more blue marbles", "Dù có nhiều bi xanh hơn, miễn còn bi đỏ thì vẫn chưa chắc chắn.", "Even with more blue marbles, red is still inside, so it is not certain.") // lỗi: tưởng nhiều hơn là chắc chắn
+        ], "Muốn chắc chắn lấy được bi xanh thì hộp chỉ được chứa bi xanh, nên bỏ hết 2 bi đỏ.",
+        "To be certain of picking blue, only blue may stay, so remove both red marbles.", FIG["ch-make-de1"]),
+      /* ch-make-de2 · thông hiểu */
+      q("ch-make-de2", "what-if", "ch-make", "m3-chance", "Túi có 5 thẻ số 2. Thêm 1 thẻ số 5 thì khả năng rút số 2 đổi thế nào?", "A bag has 5 cards with number 2. If you add one card with 5, how does drawing a 2 change?",
+        [
+          o("Vẫn chắc chắn rút trúng số 2", "Still certain to draw a 2", "Có thêm thẻ số 5 nên con có thể rút trúng số 5, không còn chắc chắn.", "With a 5 card inside, you might draw 5, so 2 is no longer certain."), // lỗi: tưởng nhiều hơn vẫn chắc chắn
+          o("Đổi từ chắc chắn sang có thể", "Changes from certain to possible", "Trước kia chỉ có số 2 nên chắc chắn; nay có cả số 5 nên chỉ là có thể.", "Before, only 2s existed so it was certain; now 5 is there, so it is possible.", true),
+          o("Đổi sang không thể rút số 2", "Changes to impossible to draw 2", "Trong túi vẫn còn 5 thẻ số 2 nên vẫn có thể rút trúng số 2.", "Five 2-cards are still in the bag, so drawing a 2 is still possible."), // lỗi: nhầm có thể với không thể
+          o("Chắc chắn rút trúng số 5", "Certain to draw a 5", "Chỉ có 1 thẻ số 5 cùng 5 thẻ số 2 nên rút số 5 chỉ là có thể.", "There is only one 5 among five 2s, so drawing 5 is only possible.") // lỗi: nhầm thêm vào là chắc chắn
+        ], "Thêm 1 thẻ khác loại làm việc rút số 2 đổi từ chắc chắn sang có thể.",
+        "Adding a different card changes drawing 2 from certain to possible."),
+      /* ch-make-de3 · vận dụng */
+      q("ch-make-de3", "real-world", "ch-make", "m3-chance", "Hộp có 3 bút chì và 4 cục tẩy. Cần làm gì để bốc trúng bút chì là không thể?", "A teacher wants drawing a pencil to be impossible. The box has 3 pencils and 4 erasers. What should she do?",
+        [
+          o("Lấy hết 3 bút chì ra", "Take out all 3 pencils", "Không còn bút chì nào trong hộp thì việc bốc trúng bút chì là không thể.", "With no pencils left in the box, drawing a pencil is impossible.", true),
+          o("Lấy ra 2 bút chì", "Take out 2 pencils", "Còn lại 1 bút chì trong hộp thì vẫn có thể bốc trúng bút chì.", "With 1 pencil still inside, drawing a pencil remains possible."), // lỗi: để sót 1 bút chì
+          o("Thêm 4 cục tẩy nữa", "Add 4 more erasers", "Dù cục tẩy rất nhiều, còn bút chì trong hộp thì vẫn có thể bốc trúng.", "Even with many erasers, any pencil left inside can still be drawn."), // lỗi: tưởng ít đi thành không thể
+          o("Lấy hết 4 cục tẩy ra", "Take out all 4 erasers", "Lấy hết tẩy thì hộp chỉ còn bút chì, khi đó bốc trúng bút chì lại thành chắc chắn.", "Removing all erasers leaves only pencils, making drawing a pencil certain.") // lỗi: nhầm chắc chắn với không thể
+        ], "Muốn một việc không thể xảy ra thì không còn đồ vật đó trong hộp, nên lấy hết 3 bút chì ra.",
+        "For an event to be impossible, none of that item can remain, so remove all 3 pencils.")
       ] }
   ];
 

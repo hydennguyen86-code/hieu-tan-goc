@@ -48,7 +48,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Thống kê và xác suất | m3-data-tables | `dt-read` tìm đúng ô trong bảng số liệu | 10 | — | hk2×1, t5×2 | 9 | — |
 | Thống kê và xác suất | m3-data-tables | `dt-calc` đếm vạch và tính với số liệu trong bảng | 5 | — | hk2×1, t5×4 | 4 | — |
 | Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 9 | — | hk2×1, t5×3 | 8 | — |
-| Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 6 | — | t5×3 | 5 | — |
+| Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 6 | 3 | — | 8 | — |
 
 41 kỹ năng, 248 câu bài đã gắn kỹ năng.
 
@@ -103,6 +103,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 - `pa-which` (khi nào tính chu vi, khi nào tính diện tích): chưa có câu trong đề thi thử.
 - `sy-axis` (đường đối xứng của một hình): chưa có câu trong đề thi thử.
 - `sy-solid` (khối lập phương, khối hộp, khối trụ, khối cầu): chưa có câu trong đề thi thử.
+- `ch-make` (đổi đồ vật để được khả năng cần có): chưa có câu trong đề thi thử.
 
 ## Toán 7
 
