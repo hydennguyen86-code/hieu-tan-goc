@@ -1,5 +1,6 @@
 /* Thi thử tháng 5 · Toán 3 (Kết nối tri thức, tập hai): Chủ đề 15 · Làm quen với yếu tố thống kê, xác suất (Bài 73–75) và
  * Chủ đề 16 · Ôn tập cuối năm (Bài 76–81).
+ * Phần 2 có thêm 3 câu kỹ năng ch-make (đổi đồ vật để được khả năng cần có), 12/2026.
  * 1 câu mượn từ bài "Thu thập, đọc và so sánh số liệu" (m3-data-tables); còn lại viết riêng cho đề.
  * Hình: bảng số liệu, vạch kiểm đếm, đồ chơi, viên bi, chai nước vẽ đúng số lượng; hình chữ nhật, hình vuông đúng tỉ lệ
  * (tests/exams-t3-5.test.js đếm và tính lại).
@@ -82,6 +83,15 @@
   }
   var figAllRed = box(['red', 'red', 'red', 'red', 'red']);
   var figMixed = box(['red', 'blue', 'red', 'red', 'blue']);
+  /* Hộp 4 bi xanh, 2 bi đỏ (câu ch-make-de1). */
+  var figMake = (function () {
+    var s = '<path d="M70,40 V170 H330 V40" fill="#fef3c7" stroke="#92400e" stroke-width="5" stroke-linejoin="round"/>';
+    ['blue', 'blue', 'red', 'blue', 'red', 'blue'].forEach(function (c, i) {
+      var x = 104 + i * 38, y = 146;
+      s += '<circle class="marble" data-color="' + c + '" cx="' + x + '" cy="' + y + '" r="17" fill="' + BALL_FILL[c] + '" stroke="' + INK + '" stroke-width="2.5"/><circle cx="' + (x - 5) + '" cy="' + (y - 5) + '" r="4" fill="#fff" opacity="0.7"/>';
+    });
+    return card(s + T(200, 206, '4 xanh, 2 đỏ', '4 blue, 2 red', LBL), 248);
+  })();
   var mixedAlt = ['Hộp có 3 viên bi đỏ và 2 viên bi xanh.', 'A box with 3 red marbles and 2 blue marbles.'];
 
   /* ---------- hình: đo lường ---------- */
@@ -154,7 +164,33 @@
         o('Không thể', 'Impossible', 'Bi xanh ít hơn bi đỏ nhưng vẫn có 2 viên. Ít hơn không có nghĩa là không thể.', 'There are fewer blue marbles, but there are still 2. Fewer does not mean impossible.'),
         o('Chắc chắn', 'Certain', 'Trong hộp còn có bi đỏ, nên không chắc chắn lấy được bi xanh.', 'There are red marbles too, so blue is not certain.')
       ], 'Hộp có cả bi đỏ và bi xanh, nên lấy được bi xanh là có thể (lúc được, lúc không).', 'There are red and blue marbles, so blue is possible.',
-        fig(figMixed, mixedAlt[0], mixedAlt[1]))
+        fig(figMixed, mixedAlt[0], mixedAlt[1])),
+      /* Câu đề thi thử kỹ năng ch-make (đổi đồ vật để được khả năng cần có), Gemini soạn, Claude rà:
+       * "Gemini sua tieng Viet/bai-thieu-cau-de/cau-de-toan3.md" (ngoài repo). Dòng "lỗi" để ở chú thích. */
+      /* ch-make-de1 · nhận biết */
+      q("ch-make-de1", "explain", "Hộp có 4 bi xanh và 2 bi đỏ. Cần bỏ viên nào để chắc chắn lấy được bi xanh?", "A box has 4 blue and 2 red marbles. Which marbles must you remove so picking blue is certain?", [
+        o("Bỏ ra 1 viên bi đỏ", "Remove 1 red marble", "Còn 1 viên bi đỏ trong hộp thì vẫn có thể lấy trúng bi đỏ.", "With 1 red marble left, you could still pick red."), // lỗi: vẫn để sót 1 bi đỏ
+        o("Bỏ ra 2 viên bi xanh", "Remove 2 blue marbles", "Bỏ bi xanh đi thì bi đỏ vẫn còn trong hộp, chưa thể chắc chắn lấy bi xanh.", "Removing blue still leaves red inside, so blue is not certain."), // lỗi: bỏ nhầm màu cần giữ
+        o("Bỏ ra cả 2 viên bi đỏ", "Remove both red marbles", "Khi trong hộp chỉ còn toàn bi xanh thì lấy 1 viên chắc chắn là bi xanh.", "When only blue marbles remain, picking one is certain to be blue.", true),
+        o("Thêm 2 viên bi xanh nữa", "Add 2 more blue marbles", "Dù có nhiều bi xanh hơn, miễn còn bi đỏ thì vẫn chưa chắc chắn.", "Even with more blue marbles, red is still inside, so it is not certain.") // lỗi: tưởng nhiều hơn là chắc chắn
+      ], "Muốn chắc chắn lấy được bi xanh thì hộp chỉ được chứa bi xanh, nên bỏ hết 2 bi đỏ.",
+        "To be certain of picking blue, only blue may stay, so remove both red marbles.", fig(figMake, "Hộp mở nắp có 4 viên bi xanh và 2 viên bi đỏ; dưới hộp ghi 4 xanh, 2 đỏ.", "An open box with 4 blue and 2 red marbles; below it: 4 blue, 2 red.")),
+      /* ch-make-de2 · thông hiểu */
+      q("ch-make-de2", "what-if", "Túi có 5 thẻ số 2. Thêm 1 thẻ số 5 thì khả năng rút số 2 đổi thế nào?", "A bag has 5 cards with number 2. If you add one card with 5, how does drawing a 2 change?", [
+        o("Vẫn chắc chắn rút trúng số 2", "Still certain to draw a 2", "Có thêm thẻ số 5 nên con có thể rút trúng số 5, không còn chắc chắn.", "With a 5 card inside, you might draw 5, so 2 is no longer certain."), // lỗi: tưởng nhiều hơn vẫn chắc chắn
+        o("Đổi từ chắc chắn sang có thể", "Changes from certain to possible", "Trước kia chỉ có số 2 nên chắc chắn; nay có cả số 5 nên chỉ là có thể.", "Before, only 2s existed so it was certain; now 5 is there, so it is possible.", true),
+        o("Đổi sang không thể rút số 2", "Changes to impossible to draw 2", "Trong túi vẫn còn 5 thẻ số 2 nên vẫn có thể rút trúng số 2.", "Five 2-cards are still in the bag, so drawing a 2 is still possible."), // lỗi: nhầm có thể với không thể
+        o("Chắc chắn rút trúng số 5", "Certain to draw a 5", "Chỉ có 1 thẻ số 5 cùng 5 thẻ số 2 nên rút số 5 chỉ là có thể.", "There is only one 5 among five 2s, so drawing 5 is only possible.") // lỗi: nhầm thêm vào là chắc chắn
+      ], "Thêm 1 thẻ khác loại làm việc rút số 2 đổi từ chắc chắn sang có thể.",
+        "Adding a different card changes drawing 2 from certain to possible."),
+      /* ch-make-de3 · vận dụng */
+      q("ch-make-de3", "real-world", "Hộp có 3 bút chì và 4 cục tẩy. Cần làm gì để bốc trúng bút chì là không thể?", "A teacher wants drawing a pencil to be impossible. The box has 3 pencils and 4 erasers. What should she do?", [
+        o("Lấy hết 3 bút chì ra", "Take out all 3 pencils", "Không còn bút chì nào trong hộp thì việc bốc trúng bút chì là không thể.", "With no pencils left in the box, drawing a pencil is impossible.", true),
+        o("Lấy ra 2 bút chì", "Take out 2 pencils", "Còn lại 1 bút chì trong hộp thì vẫn có thể bốc trúng bút chì.", "With 1 pencil still inside, drawing a pencil remains possible."), // lỗi: để sót 1 bút chì
+        o("Thêm 4 cục tẩy nữa", "Add 4 more erasers", "Dù cục tẩy rất nhiều, còn bút chì trong hộp thì vẫn có thể bốc trúng.", "Even with many erasers, any pencil left inside can still be drawn."), // lỗi: tưởng ít đi thành không thể
+        o("Lấy hết 4 cục tẩy ra", "Take out all 4 erasers", "Lấy hết tẩy thì hộp chỉ còn bút chì, khi đó bốc trúng bút chì lại thành chắc chắn.", "Removing all erasers leaves only pencils, making drawing a pencil certain.") // lỗi: nhầm chắc chắn với không thể
+      ], "Muốn một việc không thể xảy ra thì không còn đồ vật đó trong hộp, nên lấy hết 3 bút chì ra.",
+        "For an event to be impossible, none of that item can remain, so remove all 3 pencils.")
     ] },
     { title: { vi: 'Phần 3 · Ôn tập cuối năm (Bài 76–81)', en: 'Part 3 · End-of-year review (Lessons 76–81)' }, items: [
       q('t3-read-num', 'explain', 'Số 70 605 đọc là gì?', 'How do you read 70,605?', [
@@ -208,7 +244,7 @@
     'm3-numbers-100000': 't3-read-num t3-prev t3-order5',
     'm3-muldiv-100000': 't3-notebooks',
     'm3-data-tables': 't3-trees-most t3-trees-total t3-trees-diff t3-tally t3-toys',
-    'm3-chance': 't3-certain t3-impossible t3-possible',
+    'm3-chance': 't3-certain t3-impossible t3-possible ch-make-de1 ch-make-de2 ch-make-de3',
     'm3-perimeter-area': 't3-area-review t3-square-review'
   };
   Object.keys(REVIEW).forEach(function (lesson) {

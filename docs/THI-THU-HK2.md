@@ -66,7 +66,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 
 | Đề | Số câu | Thời gian | Điểm |
 |---|---|---|---|
-| Toán 3 | 17 câu trắc nghiệm (1 câu mượn từ bài "Thu thập, đọc và so sánh số liệu"), 12 câu có hình (bảng số liệu, vạch kiểm đếm, đồ chơi, hộp bi, hình chữ nhật, hình vuông, chai nước) | 30 phút | 10 điểm trắc nghiệm |
+| Toán 3 | 20 câu trắc nghiệm (1 câu mượn từ bài "Thu thập, đọc và so sánh số liệu"; 3 câu kỹ năng `ch-make` thêm 12/2026), 13 câu có hình (bảng số liệu, vạch kiểm đếm, đồ chơi, hộp bi, hình chữ nhật, hình vuông, chai nước) | 30 phút | 10 điểm trắc nghiệm |
 | Tự nhiên và Xã hội 3 | 16 câu trắc nghiệm (3 câu mượn từ bài "Ngày và đêm"), 6 câu có hình (Trái Đất từ vũ trụ, núi – đồi – đồng bằng, ruộng lúa, sông và hồ, tám hành tinh, Trái Đất quay) | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 22 câu trắc nghiệm (13 câu hình khối, 9 câu ôn tập cuối năm) + 3 bài tự luận (hộp sữa, khối gỗ lăng trụ, chia theo tỉ lệ 3 : 4 : 5) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (bảng chiều cao cây đậu, lá bỏng, thuỷ tức nảy chồi, hoa cắt dọc đánh số) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
@@ -89,6 +89,12 @@ Hai đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tra
 Đề tháng 3–5 dùng đúng thuật ngữ, ví dụ và kiểu hình của các bài học mới cùng chương (Biến cố và xác suất; Quan hệ giữa góc và cạnh, ba cạnh của một tam giác; Trái Đất và các đới khí hậu; Trao đổi nước và chất dinh dưỡng ở thực vật; Cảm ứng; Sinh trưởng và phát triển; Sinh sản ở sinh vật), và có link **Xem lại bài** tới đúng bài đó (hiện trong lời giải sau khi chấm). Mọi câu đều tự đứng được khi tách riêng ra mục **Lỗi hay sai**.
 
 Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đúng tên lỗi đó (ví dụ: "Con cộng 1 + 1 + 500 mà quên đổi 1 kg thành 1 000 g").
+
+### Bộ luyện "Ôn cuối năm · Toán 3" (12/2026)
+
+12 kỹ năng Toán 3 chưa có câu trong đề nào. Theo lịch, 10 kỹ năng thuộc "ôn cuối năm", `pa-which` thuộc tháng 2, `ch-make` thuộc tháng 5. Đề `toan3-hk2` đã đủ 20 câu và `toan3-t2` có 18 câu, mà đề lớp 3 tối đa 20 câu, nên:
+- 3 câu `ch-make` vào đề tháng 5 (`toan3-t5`, Phần 2, thành 20 câu).
+- 33 câu của 11 kỹ năng còn lại thành bộ luyện `luyen-on-cuoi-nam-toan3` (`drills/toan3-on-cuoi-nam.js`, mục **Luyện kỹ năng** của Toán 3), mỗi kỹ năng 3 câu, gắn kỹ năng trong `js/skill-map.js`. Test: `tests/drills-on-cuoi-nam-toan3.test.js`.
 
 ## Bé làm đề thế nào
 
