@@ -688,3 +688,39 @@ test('lesson shape: prerequisite links and the lab widget registration', () => {
   assert.equal(m.split(100, [3, 4]), null);
   assert.deepEqual(m.split(72, [2, 3, 4]).parts, [16, 24, 32]);
 });
+
+/* ---- open-source ideas, batch 2 (08/12/2026): tape diagrams, adding vs scaling, paint mix ---- */
+const fillCount = (svg, fill) => rects(svg).filter((r) => r.fill === fill).length;
+test('version 4; new ids in place; why <= 14 blocks, practice 8, apply 5', () => {
+  assert.equal(L.version, 4);
+  assert.ok(S.why.blocks.length <= 14);
+  assert.equal(S.why.blocks[2].id, 'm7-prp-tape-scale');
+  const p = plain(S.practice.questions.map((q) => q.id)), a = plain(S.apply.questions.map((q) => q.id));
+  assert.equal(p.length, 8); assert.equal(p[p.indexOf('p-whatif') + 1], 'm7-prp-whatif-add-same');
+  assert.equal(a.length, 5); assert.equal(a[4], 'm7-prp-apply-paint-tape');
+});
+
+test('m7-prp-tape-scale: 2 sugar cells, 3 water cells, table 2:3 = 4:6 = 6:9', () => {
+  const svg = S.why.blocks[2].svg;
+  assert.equal(fillCount(svg, '#fde68a'), 2 + 1);    // 2 tape cells + 1 legend square
+  assert.equal(fillCount(svg, '#bae6fd'), 3 + 1);
+  [1, 2, 3].forEach((k) => { assert.equal((2 * k) * 3, (3 * k) * 2); assert.ok(svg.includes('>' + 2 * k + '<') && svg.includes('>' + 3 * k + '<')); });
+});
+
+test('m7-prp-whatif-add-same: 4/5 > 2/3, 4 : 6 drawn as 4 + 6 cells, 4 : 5 with one dashed gap', () => {
+  const q = P('m7-prp-whatif-add-same');
+  assert.equal(correct(q).length, 1); assert.equal(q.options.indexOf(correct(q)[0]), 0);
+  assert.ok(4 * 3 > 5 * 2); assert.equal(2 * 2 * 3, 3 * 2 * 2);
+  const svg = q.figure.svg;
+  assert.equal(fillCount(svg, '#fde68a'), 8); assert.equal(fillCount(svg, '#bae6fd'), 11);
+  assert.equal(count(svg, /class="missing"/g), 1);
+});
+
+test('m7-prp-apply-paint-tape: 15 : 5 = 3 per part, 3 parts = 9 L; 3 blue and 5 yellow cells', () => {
+  const q = A('m7-prp-apply-paint-tape');
+  assert.equal(correct(q).length, 1); assert.equal(q.options.indexOf(correct(q)[0]), 0);
+  assert.equal(15 / 5 * 3, 9); assert.equal(9 / 15, 3 / 5);
+  assert.match(correct(q)[0].text.vi, /^9 lít/);
+  const svg = q.figure.svg;
+  assert.equal(fillCount(svg, '#dbeafe'), 3); assert.equal(fillCount(svg, '#fde68a'), 5);
+});
