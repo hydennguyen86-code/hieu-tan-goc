@@ -8,7 +8,9 @@ const { load, pathScripts } = require('./helpers');
 const env = load({ lessons: true, exams: true });
 const KL = env.KL;
 ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'js/drills.js', ...pathScripts()].forEach(env.run);
-const SETS = { toan3: KL.toan3SkillDrills, toan7: KL.toan7SkillDrills };
+/* Bộ 'them-du-lieu' (3 câu đề thi của bài m7-data-problems) có khuôn riêng, kiểm ở test cuối tệp. */
+const EXTRA = 'them-du-lieu';
+const SETS = { toan3: KL.toan3SkillDrills, toan7: KL.toan7SkillDrills.filter((s) => s.id !== EXTRA) };
 const ALL = [...SETS.toan3, ...SETS.toan7];
 const QS = ALL.flatMap((s) => s.questions);
 const byId = Object.fromEntries(QS.map((q) => [q.id, q]));
@@ -125,10 +127,30 @@ test('đề không quá dài: lớp 3 tối đa 22 từ, lớp 7 tối đa 35 t�
 
 test('js/drills.js đăng ký thêm các bộ sau bộ cũ, ở môn Toán 3 và Toán 7', () => {
   assert.deepEqual([...KL.drillSets.toan3], ['luyen-them-toan3']);
-  assert.equal(KL.drillSets.toan7.length, 9);
-  assert.deepEqual([...KL.drillSets.toan7.slice(6)], ['luyen-them-so-dai-so', 'luyen-them-goc-tam-giac', 'luyen-them-hinh-khoi']);
+  assert.equal(KL.drillSets.toan7.length, 10);
+  assert.deepEqual([...KL.drillSets.toan7.slice(6)], ['luyen-them-so-dai-so', 'luyen-them-goc-tam-giac', 'luyen-them-hinh-khoi', 'luyen-' + EXTRA]);
   const e3 = KL.semesterExams['luyen-them-toan3'];
   assert.equal(e3.grade, 3); assert.equal(e3.course, 'toan3'); assert.ok(e3.drill);
   assert.equal(e3.groups.map((g) => g.items.length).join(','), '4,4,4,4');
   KL.drillSets.toan7.slice(6).forEach((id) => assert.equal(KL.semesterExams[id].grade, 7));
+});
+
+test('bộ them-du-lieu: 3 câu đề thi của bài m7-data-problems, đáp án tính lại, hình đúng số', () => {
+  const set = KL.toan7SkillDrills.find((s) => s.id === EXTRA);
+  assert.deepEqual(JSON.parse(JSON.stringify(set.levels.map((l) => [l.key, l.count, set.questions.filter((q) => q.level === l.key).length]))), [['dp-check', 2, 2], ['dp-decide', 1, 1]]);
+  set.questions.forEach((q) => {
+    assert.equal(q.review, 'm7-data-problems'); assert.equal(q.options.length, 4); assert.equal(q.options.filter((o) => o.correct).length, 1);
+    assert.equal(KL.today.skill(q.level).lesson, 'm7-data-problems');
+    [q.prompt, q.explain, ...q.options.flatMap((o) => [o.text, o.feedback])].forEach((b) => assert.ok(b.vi && b.en && !VI.test(b.en), q.id));
+  });
+  const by = Object.fromEntries(set.questions.map((q) => [q.id, q]));
+  assert.equal(right(by['dp-check-g1']).text.vi, '100%');
+  assert.deepEqual(nums(right(by['dp-decide-g1']).text.vi), [80 * 40 / 100 - 80 * 25 / 100]);
+  // bar chart from 50: heights 52 − 50 and 56 − 50, so B looks 3 times as tall
+  const bars = [...by['dp-check-g2'].figure.svg.matchAll(/class="bar" data-v="(\d+)" x="[\d.]+" y="[\d.]+" width="64" height="([\d.]+)"/g)].map((m) => [+m[1], +m[2]]);
+  assert.deepEqual(bars.map((b) => b[0]), [52, 56]);
+  assert.ok(Math.abs(bars[1][1] / bars[0][1] - 3) < 0.01);
+  const pcts = [...by['dp-decide-g1'].figure.svg.matchAll(/class="slice" data-pct="(\d+)"/g)].map((m) => +m[1]);
+  assert.deepEqual(pcts, [40, 35, 25]); assert.equal(pcts.reduce((a, b) => a + b), 100);
+  assert.ok(!by['dp-decide-g1'].figure.svg.includes('>12'), 'the pie does not show the answer');
 });

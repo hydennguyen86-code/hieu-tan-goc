@@ -72,6 +72,9 @@
     S('data-kind', 'm7-data', 'loại dữ liệu và cách thu thập cho đại diện', 'kinds of data and collecting a fair sample', 'bus-line classify-rows representative predict connect-grade3'),
     S('data-pie', 'm7-data', 'cách đọc và vẽ biểu đồ hình quạt tròn', 'reading and drawing pie charts', 'what-sector-means count-not-percent sector-angle two-classes breakfast-angle pie-or-line'),
     S('data-line', 'm7-data', 'cách đọc biểu đồ đoạn thẳng', 'reading line graphs', 'steepest rain-gap between-points'),
+    /* m7-data-problems (T7-TK-3; Gemini soạn, Claude rà) */
+    S('dp-check', 'm7-data-problems', 'số liệu vô lí và biểu đồ gây hiểu lầm', 'invalid data and misleading charts', 'c-pie-total c-axis-line p-connect p-pie-105 p-axis-zero p-walkers p-negative a-battery a-sample'),
+    S('dp-decide', 'm7-data-problems', 'cách đặt câu hỏi và quyết định từ dữ liệu', 'asking statistical questions and deciding from data', 'p-question p-electric a-juice'),
     S('rt-case', 'm7-right-triangle-congruence', 'các trường hợp bằng nhau của tam giác vuông', 'the congruence cases for right triangles', 'c-hg p-name p-hyp p-role p-connect p-turn a-ladder a-shelf'),
     S('rt-angle', 'm7-right-triangle-congruence', 'hai góc nhọn của tam giác vuông', 'the two acute angles of a right triangle', 'p-angle p-lan p-half a-lean a-card'),
     S('pop-addsub', 'm7-polynomial-operations', 'dấu khi cộng, trừ đa thức', 'signs when adding or subtracting polynomials', 'c-add-like c-sub-sign p-sub-sign p-degdrop p-order a-money'),

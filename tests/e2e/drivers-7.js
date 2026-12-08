@@ -563,4 +563,16 @@ D['b7-whole-body'] = async function (page) {
   await waitAll(page, 'b7-whole-body', ['watch-levels', 'kidney-why', 'chain']);
 };
 
+/* Data problems: drag the axis-start slider from 96 to 0 (arrow keys on the real slider), then "Spot bad data":
+ * tap the −10 cell and press −5 twice on the 35% slice (110% -> 100%). */
+D['m7-data-problems'] = async function (page) {
+  await slideTo(page, '[data-role="axis-start"]', 0);
+  await waitTask(page, 'axis-zero');
+  await pick(page, 'tab', 'fix');
+  await pick(page, 'cells', '2');
+  await waitTask(page, 'bad-cell');
+  await taps(page, '[data-role="pct-down"][data-value="0"]', 2);
+  await waitAll(page, 'm7-data-problems', ['axis-zero', 'bad-cell', 'pie-100']);
+};
+
 module.exports = D;
