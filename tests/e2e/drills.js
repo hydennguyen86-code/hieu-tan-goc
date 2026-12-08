@@ -11,7 +11,7 @@ const L = require('./lib');
 (async () => {
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
-  for (const [profile, course, total] of [['p7', 'toan7', 15], ['p3', 'toan3', 1]]) {
+  for (const [profile, course, total] of [['p7', 'toan7', 15], ['p3', 'toan3', 2]]) {
   if (profile === 'p3') { await page.click('[data-act="switch-profile"]'); }
   await L.pickProfile(page, profile);
   const sets = await page.evaluate((c) => KL.drillSets[c].map((id) => ({ id, n: KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0) })), course);

@@ -138,6 +138,12 @@
     'luyen-d3-unit': T({ 'pq-direct': 'd3-meaning d3-unit-price d3-scale-up d3-noodles d3-shops d3-fruit d3-milk d3-detergent d3-half-kg' }),
     'luyen-d6-data': T({ 'data-pie': 'd6-pct d6-pie d6-pie-err', 'prob-kind': 'd6-dice-err' }),
     'luyen-them-toan3': T({ 'fr-of': 'fr-of-g1 fr-of-g2 fr-of-g3 fr-of-g4', 'ck-cal': 'ck-cal-g1 ck-cal-g2 ck-cal-g3 ck-cal-g4', 'm5-story': 'm5-story-g1 m5-story-g2 m5-story-g3 m5-story-g4', 'pa-which': 'pa-which-g1 pa-which-g2 pa-which-g3 pa-which-g4' }),
+    /* Ôn cuối năm Toán 3 (drills/toan3-on-cuoi-nam.js): 12 kỹ năng, mỗi kỹ năng 3 câu. */
+    'luyen-on-cuoi-nam-toan3': T({ 'md-meaning': 'md-meaning-de1 md-meaning-de2 md-meaning-de3', 'md-rem': 'md-rem-de1 md-rem-de2 md-rem-de3',
+      'fr-equal': 'fr-equal-de1 fr-equal-de2 fr-equal-de3', 'fr-compare': 'fr-compare-de1 fr-compare-de2 fr-compare-de3', 'fr-of': 'fr-of-de1 fr-of-de2 fr-of-de3',
+      'km-convert': 'km-convert-de1 km-convert-de2 km-convert-de3', 'km-unit': 'km-unit-de1 km-unit-de2 km-unit-de3', 'ex-left': 'ex-left-de1 ex-left-de2 ex-left-de3',
+      'pa-which': 'pa-which-de1 pa-which-de2 pa-which-de3', 'sy-axis': 'sy-axis-de1 sy-axis-de2 sy-axis-de3', 'sy-solid': 'sy-solid-de1 sy-solid-de2 sy-solid-de3',
+      'ch-make': 'ch-make-de1 ch-make-de2 ch-make-de3' }),
     'luyen-them-so-dai-so': T({ 'pow-rules': 'pow-rules-g1 pow-rules-g2 pow-rules-g3 pow-rules-g4', 'pow-value': 'pow-value-g1 pow-value-g2 pow-value-g3 pow-value-g4', 'real-line': 'real-line-g1 real-line-g2 real-line-g3 real-line-g4', 'poly-root': 'poly-root-g1 poly-root-g2 poly-root-g3 poly-root-g4', 'pop-check': 'pop-check-g1 pop-check-g2 pop-check-g3 pop-check-g4', 'data-line': 'data-line-g1 data-line-g2 data-line-g3 data-line-g4' }),
     'luyen-them-goc-tam-giac': T({ 'ang-proof': 'ang-proof-g1 ang-proof-g2 ang-proof-g3 ang-proof-g4', 'ang-bisect': 'ang-bisect-g1 ang-bisect-g2 ang-bisect-g3 ang-bisect-g4', 'tm-bisector': 'tm-bisector-g1 tm-bisector-g2 tm-bisector-g3 tm-bisector-g4', 'alt-circum': 'alt-circum-g1 alt-circum-g2 alt-circum-g3 alt-circum-g4' }),
     'luyen-them-hinh-khoi': T({ 'box-cube': 'box-cube-g1 box-cube-g2 box-cube-g3 box-cube-g4', 'prism-faces': 'prism-faces-g1 prism-faces-g2 prism-faces-g3 prism-faces-g4', 'prism-volume': 'prism-volume-g1 prism-volume-g2 prism-volume-g3 prism-volume-g4' }),

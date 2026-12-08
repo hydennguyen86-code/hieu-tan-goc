@@ -90,6 +90,10 @@ Hai đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tra
 
 Mỗi phương án sai bắt một lỗi hay gặp, và phản hồi gọi đúng tên lỗi đó (ví dụ: "Con cộng 1 + 1 + 500 mà quên đổi 1 kg thành 1 000 g").
 
+### Bộ luyện "Ôn cuối năm · Toán 3" (12/2026)
+
+12 kỹ năng Toán 3 chưa có câu trong đề nào. Theo lịch, 10 kỹ năng thuộc "ôn cuối năm", `pa-which` thuộc tháng 2, `ch-make` thuộc tháng 5. Đề lớp 3 tối đa 20 câu: `toan3-hk2` và `toan3-t5` đã đủ 20 câu, `toan3-t2` có 18 câu. Nên cả 36 câu thành bộ luyện `luyen-on-cuoi-nam-toan3` (`drills/toan3-on-cuoi-nam.js`, mục **Luyện kỹ năng** của Toán 3), mỗi kỹ năng 3 câu, gắn kỹ năng trong `js/skill-map.js`, có link "Xem lại bài". Test: `tests/drills-on-cuoi-nam-toan3.test.js`.
+
 ## Bé làm đề thế nào
 
 1. Vào môn học, mục **Thi thử học kỳ 2**, bấm **Làm đề**. Trang đầu ghi số câu, thời gian, phần thưởng.
