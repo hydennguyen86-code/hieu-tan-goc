@@ -815,3 +815,27 @@ test('review cards: the facts on the cards agree with the model', () => {
   assert.equal(m.solveInverse(4, 6, 8), 3);
   S.review.cards.forEach((c) => { assert.ok(c.front.vi && c.front.en && c.back.vi && c.back.en, c.id); });
 });
+
+/* ---- open-source ideas, batch 2 (08/12/2026): two apple price lists, only one keeps y : x constant ---- */
+test('lesson version 4; apply has 5 questions with m7-prop-apply-apple-table after a-lemon', () => {
+  assert.equal(L.version, 4);
+  const ids = S.apply.questions.map((q) => q.id);
+  assert.deepEqual(plain(ids), ['a-beans', 'a-bike', 'a-lemon', 'm7-prop-apply-apple-table', 'a-taxi']);
+  assert.equal(S.practice.questions.length, 8);
+});
+
+test('apply m7-prop-apply-apple-table: stall A is 35k/kg in every column, stall B is not', () => {
+  const q = A('m7-prop-apply-apple-table');
+  const a = [[2, 70], [4, 140], [6, 210]], b = [[2, 70], [4, 130], [6, 190]];
+  assert.equal(m.classify(a), 'direct');
+  assert.equal(m.classify(b), 'neither');
+  a.forEach(([x, y]) => assert.equal(y / x, 35));
+  assert.equal(130 / 4, 32.5);
+  assert.equal(correct(q).length, 1);
+  assert.equal(q.options.indexOf(correct(q)[0]), 0);
+  assert.match(correct(q)[0].text.vi, /35/);
+  const svg = q.figure.svg;
+  ['2 kg → 70k', '4 kg → 140k', '6 kg → 210k', '4 kg → 130k', '6 kg → 190k'].forEach((t) => assert.ok(texts(svg).includes(t), t));
+  assert.ok(/Minh hoạ/.test(svg));
+  assert.match(svg, /viewBox="0 0 400 /);
+});
