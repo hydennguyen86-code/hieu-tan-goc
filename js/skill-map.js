@@ -95,6 +95,10 @@
     S('mm-add-sub', 'm3-mental-math', 'cộng, trừ nhẩm số tròn chục, tròn trăm, tròn nghìn', 'mental adding and subtracting of round numbers', 'c-sub p-add p-why a-shop'),
     S('mm-mul-div', 'm3-mental-math', 'nhân, chia nhẩm số tròn chục, tròn trăm, tròn nghìn', 'mental multiplying and dividing of round numbers', 'p-whatif-div p-hundreds a-notebooks a-share'),
     S('mm-zeros', 'm3-mental-math', 'giữ đúng số chữ số 0 khi tính nhẩm', 'keeping the right number of zeros', 'c-double p-error p-whatif-zero'),
+    /* m3-shapes-make (Gemini soạn, Claude rà; bài-thiếu đợt 12/2026) */
+    S('sm-tools', 'm3-shapes-make', 'dùng thước, ê ke và compa để đo, vẽ hình', 'using a ruler, set square and compass', 'p-error p-place a-frame'),
+    S('sm-circle', 'm3-shapes-make', 'tâm, bán kính và đường kính của đường tròn', 'centre, radius and diameter of a circle', 'c-radius p-compass p-wider a-bowl'),
+    S('sm-compose', 'm3-shapes-make', 'vẽ trên lưới ô vuông và lắp ghép hình', 'drawing on grids and building shapes', 'c-join p-cut p-halves a-cubes'),
     S('ro-read', 'm3-roman', 'đọc, viết số La Mã', 'reading and writing Roman numerals', 'c-four c-order p-read p-error p-whatif p-yes p-sum a-next a-sort'),
     S('ro-clock', 'm3-roman', 'số La Mã trên mặt đồng hồ', 'Roman numerals on a clock face', 'p-connect p-clock-eleven p-clock-half a-clock a-clock-later'),
     S('km-convert', 'm3-km', 'đổi ki-lô-mét, mét, mi-li-mét', 'converting kilometres, metres and millimetres', 'c-km-m c-mm c-order p-km-m p-error p-yes a-way'),
@@ -120,7 +124,8 @@
       'mm-zeros': 't3-mm-zeros', 'mm-mul-div': 't3-mm-milk' }),   // m3-mental-math đề 2, đề 3
     'exam:toan3-t5': T({ 'dt-read': 't3-trees-most', 'dt-calc': 't3-trees-total t3-trees-diff t3-tally t3-toys', 'n5-read': 't3-read-num t3-prev',
       'n5-compare': 't3-order5', 'm5-div': 't3-notebooks', 'pa-area': 't3-area-review', 'pa-peri': 't3-square-review', 'ms-convert': 't3-bottles',
-      'ex-order': 't3-expr', 'ch-kind': 't3-certain t3-impossible t3-possible' }),
+      'ex-order': 't3-expr', 'ch-kind': 't3-certain t3-impossible t3-possible',
+      'sm-circle': 't3-sm-diameter', 'sm-tools': 't3-sm-pencil', 'sm-compose': 't3-sm-row' }),   // m3-shapes-make đề 1–3
     'exam:toan7-t1': T({ 'prop-cross': 'm7-is-prop m7-find-x m7-from-product m7-solve-dec m7-lemonade m7-swap', 'prop-share': 'm7-sum m7-diff m7-books m7-chain m7-ages',
       'pq-direct': 'm7-k-direct m7-table m7-oranges m7-cakes m7-iron', 'pq-kind': 'm7-which-direct m7-which-inverse',
       'pq-inverse': 'm7-k-inverse m7-inverse-y m7-workers m7-car m7-gears' }),
@@ -467,6 +472,7 @@
     'o4-addsub': 'T3-PT-1', 'o5-add': 'T3-PT-1', 'o5-sub': 'T3-PT-1',
     'md-meaning': 'T3-PT-2', 'md-rem': 'T3-PT-2', 'o4-muldiv': 'T3-PT-2', 'm5-mul': 'T3-PT-2', 'm5-div': 'T3-PT-2',
     'mm-add-sub': 'T3-PT-3', 'mm-mul-div': 'T3-PT-3', 'mm-zeros': 'T3-PT-3',
+    'sm-tools': 'T3-HH-2', 'sm-circle': 'T3-HH-2', 'sm-compose': 'T3-HH-2',
     'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4', 'o5-story': 'T3-PT-5', 'm5-story': 'T3-PT-5',
     'fr-equal': 'T3-PS-1', 'fr-compare': 'T3-PS-1', 'fr-of': 'T3-PS-1',
     'sy-solid': 'T3-HH-1',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
