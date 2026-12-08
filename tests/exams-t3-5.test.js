@@ -1831,6 +1831,8 @@ EXPECTED_LINKS['toan3-t5'] = EXPECTED_LINKS['toan3-t5'].concat('m3-chance');
 /* TN&XH 3 (07/12/2026): tháng 3 links circulation and the new nervous-system lesson; tháng 4 adds the harmful-things and directions lessons. */
 EXPECTED_LINKS['tnxh3-t3'] = ['s3-circulation', 's3-nervous'];
 EXPECTED_LINKS['tnxh3-t4'] = ['s3-climate-zones', 's3-digestion', 's3-harmful', 's3-directions'];
+/* Toán 3 tháng 5 (12/2026): ba câu đề của bài m3-shapes-make (Phần 3 Ôn tập cuối năm) link to that lesson. */
+EXPECTED_LINKS['toan3-t5'] = EXPECTED_LINKS['toan3-t5'].concat('m3-shapes-make');
 for (const [id] of exams) {
   test(`${id}: "Xem lại bài" links open lessons of the same grade and subject`, () => {
     const exam = get(id);

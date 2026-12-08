@@ -482,6 +482,17 @@ D['m3-symmetry'] = async function (page) {
   await waitAll(page, 'm3-symmetry', ['fold4', 'fold0', 'mirror', 'roll', 'stack']);
 };
 
+D['m3-shapes-make'] = async function (page) {
+  await pick(page, 'tool', 'square'); await pick(page, 'angle', 'B');
+  await tap(page, '[data-role="lay"]'); await pick(page, 'verdict', 'yes');
+  await waitTask(page, 'right');
+  await pick(page, 'tool', 'compass'); await pick(page, 'radius', '4'); await pick(page, 'diam', '8');
+  await waitTask(page, 'circle');
+  await pick(page, 'tool', 'grid');
+  await taps(page, '[data-role="turn"]', 2); await tap(page, '[data-role="place"]');
+  await waitTask(page, 'square');
+};
+
 /* Material box: for each test pick the samples it asks for and press "Thử mẫu này"; drop all six into water. */
 D['s3-materials'] = async function (page) {
   const plan = { push: ['wood', 'rubber'], look: ['glass', 'wood'], drop: ['wood', 'plastic', 'metal', 'glass', 'paper', 'rubber'], warm: ['metal', 'wood'] };
