@@ -366,6 +366,10 @@ KL.defineManifest({
       title: { vi: 'Biểu thức số. Tính giá trị của biểu thức số', en: 'Number expressions and their values' },
       ref: { vi: 'Toán 3 · Biểu thức số. Tính giá trị của biểu thức số', en: 'Maths 3 · Number expressions and the order of operations' },
       prerequisites: ['m3-ops-100000', 'm3-muldiv-100000'], related: ['m4-expressions', 'm6-powers'] },
+    { id: 'm3-mental-math', grade: 3, subject: 'math', owner: 'Claude',
+      title: { vi: 'Tính nhẩm số tròn chục, tròn trăm, tròn nghìn', en: 'Mental maths with tens, hundreds and thousands' },
+      ref: { vi: 'Toán 3 · Tính nhẩm (cần kiểm số bài SGK)', en: 'Maths 3 · Mental maths (SGK lesson numbers to check)' },
+      prerequisites: ['m3-ops-10000', 'm3-ops-100000'], related: ['m3-mul-div', 'm3-muldiv-100000'] },
 
     /* ---------- Grade 6 (đợt 6) ---------- */
     { id: 'm6-powers', grade: 6, subject: 'math', owner: 'Opus',

@@ -1,0 +1,141 @@
+/* [Claude] m3-mental-math: the place-lab model, every right answer re-computed from the numbers in its prompt, the wrong options
+ * are the "one zero too few / too many" mistakes they say they are, the pictures draw the cards and hops their words count,
+ * registration, skills and the three exam questions (tháng 3, tháng 4). */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load, pathScripts } = require('./helpers');
+
+const id = 'm3-mental-math';
+const { KL, run } = load({ lessons: true, exams: ['toan3-t3', 'toan3-t4'] });
+pathScripts().forEach(run);
+const lesson = KL.lessons[id];
+const steps = lesson.steps;
+const M = KL.widgets[id + '/place-lab'].model;
+const checks = steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question);
+const questions = checks.concat(steps.practice.questions, steps.apply.questions);
+const question = (qid) => { const q = questions.find((x) => x.id === qid); assert.ok(q, qid); return q; };
+const right = (q) => q.options.find((o) => o.correct);
+const val = (s) => Number(String(s).replace(/[^\d]/g, ''));
+const count = (svg, re) => (svg.match(re) || []).length;
+const words = (s) => s.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
+
+test('model: compute, choices and missions', () => {
+  deq(M.compute('+', 3, 4), { value: 7000, ok: true });
+  assert.equal(M.compute('−', 9, 5).value, 4000);
+  assert.equal(M.compute('−', 2, 5).ok, false);
+  assert.equal(M.compute('×', 4, 2).value, 8000);
+  assert.equal(M.compute(':', 8, 4).value, 2000);
+  assert.equal(M.compute(':', 7, 2).ok, false);
+  deq(M.choices(7000), [700, 7000, 70000]);
+  assert.equal(M.mission('line', '+', 2, 5), 'add');
+  assert.equal(M.mission('cards', '+', 2, 5), null, 'the addition mission is on the number line');
+  assert.equal(M.mission('cards', '×', 2, 3), 'mul');
+  assert.equal(M.mission('line', ':', 8, 4), 'div');
+  for (const op of M.OPS) for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) {
+    const r = M.compute(op, a, b);
+    if (!r.ok) continue;
+    assert.ok(r.value <= 100000 && Number.isInteger(r.value / 10), op + a + b);
+    const line = M.lineSvg(op, a, b), cards = M.cardsSvg(op, a, b);
+    if (op === '+') { assert.equal(count(line, /class="hop"/g), 1 + b); assert.equal(count(cards, /class="th"/g), a + b); }
+    if (op === '−') { assert.equal(count(cards, /class="th"/g), a); assert.equal(count(cards, /data-crossed="true"/g), b); }
+    if (op === '×') { assert.equal(count(line, /class="hop"/g), b); assert.equal(count(cards, /class="th"/g), a * b); assert.equal(count(cards, /class="group"/g), b); }
+    if (op === ':') { assert.equal(count(cards, /class="tray"/g), b); assert.equal(count(cards, /class="th"/g), a); }
+  }
+});
+
+test('explore: three auto missions that the widget ticks', () => {
+  deq(steps.explore.tasks.map((t) => [t.id, t.auto]), [['add', true], ['mul', true], ['div', true]]);
+});
+function deq(a, b) { assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b))); }
+
+test('every right answer is the sum, difference, product or quotient in the prompt', () => {
+  const want = {
+    'c-sub': 9000 - 5000, 'c-double': 4000 * 2, 'p-add': 50000 + 30000, 'p-whatif-div': 60000 / 3, 'p-hundreds': 800 * 5,
+    'p-whatif-zero': 1200 / 4, 'a-shop': 2000 + 3000, 'a-notebooks': 6000 * 3, 'a-share': 12000 / 3
+  };
+  for (const [qid, v] of Object.entries(want)) assert.equal(val(right(question(qid)).text.vi), v, qid);
+  assert.equal(steps.hook.options[steps.hook.answer].text.vi, '7 000');
+  assert.match(right(question('p-error')).text.vi, /thừa một chữ số 0/);
+  assert.equal(4000 * 2, 8000);
+});
+
+test('wrong "zero" options are exactly ten times too small or too big', () => {
+  const zeroWrong = { 'c-sub': [400], 'c-double': [80000], 'p-add': [8000], 'p-hundreds': [400, 40000], 'p-whatif-zero': [30, 30000],
+    'a-shop': [500], 'a-notebooks': [1800], 'a-share': [400] };
+  for (const [qid, list] of Object.entries(zeroWrong)) {
+    const q = question(qid), r = val(right(q).text.vi), wrong = q.options.filter((o) => !o.correct).map((o) => val(o.text.vi));
+    for (const w of list) { assert.ok(wrong.includes(w), qid + ' has ' + w); assert.ok(w * 10 === r || w === r * 10 || w * 100 === r || w === r * 100, qid + ': ' + w + ' vs ' + r); }
+  }
+  for (const q of questions) {
+    const texts = q.options.map((o) => o.text.vi);
+    assert.equal(new Set(texts).size, texts.length, q.id + ': options differ');
+    assert.equal(q.options.filter((o) => o.correct).length, 1, q.id);
+  }
+});
+
+test('pictures draw exactly what their words count', () => {
+  const chain = steps.why.blocks.filter((b) => b.type === 'chain').flatMap((b) => b.items);
+  const [line, take, dbl] = chain.map((c) => c.svg);
+  assert.equal(count(line, /class="hop"/g), 5, '1 blue arc + 4 orange hops');
+  assert.match(line, /data-from="0" data-to="3"/);
+  assert.match(line, /data-from="6" data-to="7"/);
+  assert.equal(count(take, /class="th"/g), 9);
+  assert.equal(count(take, /data-crossed="true"/g), 5);
+  assert.equal(count(dbl, /class="frame"/g), 2);
+  assert.equal(count(dbl, /class="th"/g), 4 + 4 + 8);
+  assert.equal(count(steps.hook.figure.svg, /class="th"/g), 3 + 4);
+  assert.equal(count(question('a-notebooks').figure.svg, /class="notebook"/g), 3);
+  assert.doesNotMatch(question('p-error').figure.svg, /circle/, 'An\'s board does not mark the wrong zero');
+  assert.doesNotMatch(question('a-shop').figure.svg, /5 000/, 'the price picture does not show the total');
+});
+
+test('every question has one skill of this lesson; skills carry T3-PT-3', () => {
+  const skills = KL.skillMap.toan3.filter((s) => s.lesson === id);
+  deq(skills.map((s) => [s.id, s.yccd]), [['mm-add-sub', 'T3-PT-3'], ['mm-mul-div', 'T3-PT-3'], ['mm-zeros', 'T3-PT-3']]);
+  const tagged = skills.flatMap((s) => s.qs).sort();
+  deq(tagged, questions.map((q) => q.id).sort());
+  skills.forEach((s) => assert.ok(s.qs.length >= 3, s.id + ' has enough questions to practise and re-check'));
+});
+
+test('validator, manifest and course', () => {
+  deq(KL.validate.lesson(lesson), []);
+  assert.equal(lesson.version, 1);
+  deq(KL.nodes[id].prerequisites, ['m3-ops-10000', 'm3-ops-100000']);
+  assert.match(KL.nodes[id].ref.vi, /cần kiểm/, 'SGK lesson numbers are not guessed');
+});
+
+test('grade-3 word limits (picture first)', () => {
+  steps.why.blocks.forEach((b) => {
+    if (b.type === 'chain') b.items.forEach((it) => assert.ok(words(it.text.vi) <= 14, it.text.vi));
+    if (b.type === 'text') assert.ok(words(b.text.vi) <= 20, b.text.vi);
+    if (b.type === 'callout') assert.ok(words(b.text.vi) <= 32, b.text.vi);
+    if (b.type === 'check') assert.ok(words(b.question.prompt.vi) <= 22, b.question.prompt.vi);
+  });
+  steps.summary.keyPoints.forEach((k) => assert.ok(words(k.text.vi) <= 8, k.text.vi));
+});
+
+test('bilingual text: English without Vietnamese marks, numbers space-grouped and within 100 000', () => {
+  const all = [];
+  (function walk(x) { if (x && typeof x === 'object') { if (typeof x.en === 'string' && typeof x.vi === 'string') all.push(x); Object.values(x).forEach(walk); } })(steps);
+  all.forEach((t) => {
+    assert.doesNotMatch(t.en, /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/i, t.en);
+    assert.doesNotMatch(t.en + t.vi, /\d,\d{3}/, 'space-grouped: ' + t.en);
+    (t.vi.match(/\d{1,3}(?: \d{3})+|\d+/g) || []).forEach((n) => assert.ok(Number(n.replace(/ /g, '')) <= 100000, n));
+  });
+});
+
+test('exam questions: tháng 3 t3-mm-add, tháng 4 t3-mm-zeros and t3-mm-milk, right answers re-computed, skill and review link', () => {
+  const find = (exam, qid) => KL.mockExams.items(KL.mockExams.get(exam)).find((it) => it.key === qid).question;
+  const add = find('toan3-t3', 't3-mm-add'), zeros = find('toan3-t4', 't3-mm-zeros'), milk = find('toan3-t4', 't3-mm-milk');
+  assert.equal(val(right(add).text.vi), 6000 + 3000);
+  assert.match(right(zeros).text.vi, new RegExp(String(30000 / 3).replace(/\B(?=(\d{3})+$)/g, ' ')));
+  assert.equal(val(right(milk).text.vi), 30000 - 7000 * 4);
+  assert.equal(count(milk.figure.svg, /class="milk"/g), 4);
+  assert.doesNotMatch(milk.figure.svg, /28 000|2 000 đ/, 'the picture does not give the answer away');
+  [add, zeros, milk].forEach((q) => assert.equal(q.review, id));
+  assert.equal(KL.skillMap.tags['exam:toan3-t3']['t3-mm-add'], 'mm-add-sub');
+  assert.equal(KL.skillMap.tags['exam:toan3-t4']['t3-mm-zeros'], 'mm-zeros');
+  assert.equal(KL.skillMap.tags['exam:toan3-t4']['t3-mm-milk'], 'mm-mul-div');
+  ['toan3-t3', 'toan3-t4'].forEach((e) => deq(KL.mockExams.validate(KL.mockExams.get(e)), []));
+});
