@@ -1,3 +1,0 @@
-m3-chance fig:a-prize  # hình riêng vẽ hộp 3 đỏ 2 xanh, khác hình chung bước vận dụng (4 đỏ 2 xanh) mà đề dựa vào
-m3-chance fig:a-fair  # như trên: 3 đỏ 2 xanh, khác hình chung 4 đỏ 2 xanh
-m3-chance opt:a-fair  # hình phương án vẽ theo hộp 3 đỏ (bỏ 2 xanh còn 3 đỏ), hộp chung là 4 đỏ 2 xanh nên phải còn 4 đỏ

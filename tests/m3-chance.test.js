@@ -139,9 +139,9 @@ const questionPictures = {
   'p-make': { box: [3, 2, 0] },
   'p-whatif': { box: [5, 0, 0] },
   'p-remove': { box: [3, 2, 0] },
-  'a-prize': { shared: true },
+  'a-prize': { box: [4, 2, 0], balls: true },   // its own picture draws the same 4 red, 2 blue box as the shared one
   'a-yellow': { shared: true },
-  'a-fair': { shared: true },
+  'a-fair': { box: [4, 2, 0], balls: true },
   'a-self': { box: [4, 0, 0], balls: true },
   'a-bag-sort': null,   // drag game: each card has its own bag picture, checked below
   'a-own': { drawn: true }   // own-words question (type 'open'): candy picture checked below
@@ -242,6 +242,13 @@ test('every lesson SVG agrees with the marble colors, sectors or card values in 
     if (expected && !expected.shared && !expected.drawn) entries.push([q.id, q.figure, expected]);
     else if (!expected?.drawn) assert.equal(q.figure, undefined, q.id);
   }
+  // a-fair picture options start from the same 4 red, 2 blue box; balls taken out lie outside it (class "out")
+  const fairOptions = {
+    'Bỏ hết 2 bóng xanh ra': { box: [4, 0, 0], out: ['blue', 'blue'], alt: { vi: /4 bóng đỏ, 2 bóng xanh bỏ ra/, en: /4 red balls with 2 blue balls taken outside/ } },
+    'Thêm thật nhiều bóng đỏ': { box: [8, 2, 0], alt: { vi: /8 bóng đỏ và vẫn còn 2 bóng xanh/, en: /8 red balls and 2 blue balls/ } },
+    'Bỏ 1 bóng xanh ra': { box: [4, 1, 0], out: ['blue'], alt: { vi: /4 bóng đỏ và 1 bóng xanh, 1 bóng xanh bỏ ra/, en: /4 red balls and 1 blue ball with 1 blue ball outside/ } }
+  };
+  for (const o of question('a-fair').options) if (o.svg) entries.push(['a-fair option ' + o.text.vi, { svg: o.svg, alt: o.alt }, fairOptions[o.text.vi]]);
   for (const [label, fig, expected] of entries) checkPicture(fig, expected, label);
 
   // Pictures added with the drag game and the own-words question draw plain circles (no class markers):

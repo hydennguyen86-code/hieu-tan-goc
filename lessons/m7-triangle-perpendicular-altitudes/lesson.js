@@ -607,6 +607,15 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 /* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
 (function (root) { root.KL.extendLesson("m7-triangle-perpendicular-altitudes", {
+ "figures": {
+  "q-well": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"200,46 76,184 324,184\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><polygon points=\"200,26 187,37 213,37\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><rect x=\"190\" y=\"37\" width=\"20\" height=\"14\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.5\"/><polygon points=\"72,163 59,174 85,174\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><rect x=\"62\" y=\"174\" width=\"20\" height=\"14\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.5\"/><polygon points=\"328,163 315,174 341,174\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><rect x=\"318\" y=\"174\" width=\"20\" height=\"14\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.5\"/><text x=\"220\" y=\"44\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"52\" y=\"194\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"348\" y=\"194\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><circle cx=\"336\" cy=\"64\" r=\"22\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"336\" y=\"72\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">?</text></svg>",
+   "alt": {
+    "vi": "Ba ngôi nhà tại đỉnh A, B, C của vườn tam giác, giữa có giếng dấu hỏi.",
+    "en": "Three houses at vertices A, B, C of a triangular garden with a question-mark well inside."
+   }
+  }
+ },
  "games": [
   {
    "step": "apply",

@@ -1,1 +1,0 @@
-b7-animal-exchange fig:p-fish  # lần 5: các ô tên cơ quan vẫn chồng nhau (12,12 và 24,18)
