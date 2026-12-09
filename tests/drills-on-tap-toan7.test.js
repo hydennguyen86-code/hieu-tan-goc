@@ -114,7 +114,8 @@ test('góc vẽ đúng số đo: đo lại trên toạ độ SVG', () => {
   check('rt-angle-de1', [90, 32, 58]); check('alt-foot-de1', [120, 30, 30]); check('alt-foot-de2', [110, 40, 30]); check('rt-case-de1', [90, 35, 55]);
   check('iso-axis-de2', [56, 62, 62]);
   const [A, B, C] = pts('cong-case-de1')[0];
-  near(ang(B, A, C), 45, 'cong-case-de1'); near(Math.hypot(A[0] - C[0], A[1] - C[1]) / Math.hypot(A[0] - B[0], A[1] - B[1]) * 5, 7, 'cong-case-de1 AC : AB');
+  near(ang(B, A, C), 45, 'cong-case-de1'); near(Math.hypot(A[0] - C[0], A[1] - C[1]) / Math.hypot(A[0] - B[0], A[1] - B[1]) * 7, 6, 'cong-case-de1 AC : AB');
+  { const [M, N, P] = pts('cong-case-de1')[1]; near(ang(N, M, P), 45, 'cong-case-de1 N'); near(Math.hypot(M[0] - P[0], M[1] - P[1]) / Math.hypot(M[0] - N[0], M[1] - N[1]) * 7, 6, 'cong-case-de1 MP : MN'); }
 });
 
 test('js/drills.js đăng ký 6 bộ sau các bộ cũ; js/skill-map.js gắn đủ 58 câu', () => {
