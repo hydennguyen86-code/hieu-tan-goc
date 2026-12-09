@@ -17,7 +17,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | 2 | HK1×3 | 7 |
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance-properties` liên hệ liên kết với tính dẫn điện | 4 | 2 | — | 5 |
 | Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 5 | 2 | — | 6 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 4 | 2 | — | 5 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 3 | 2 | — | 4 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | 2 | HK1×1 | 5 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 6 | 2 | — | 7 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 5 | 2 | HK1×1 | 6 |
@@ -25,7 +25,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 10 | 2 | — | 11 |
 | Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 10 | 2 | — | 11 |
 
-16 kỹ năng, 105 câu bài đã gắn kỹ năng.
+16 kỹ năng, 104 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 

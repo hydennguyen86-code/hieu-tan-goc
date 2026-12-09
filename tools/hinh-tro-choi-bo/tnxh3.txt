@@ -4,3 +4,4 @@ s3-static fig:p-error  # chữ trong hình không căn giữa thẻ (x=165, dấ
 s3-static fig:p-thunder  # nhãn "6 s" lệch khỏi giữa thẻ (x=297), bài này yêu cầu nhãn căn giữa
 s3-static fig:a-fan  # dấu ? đặt lệch (x=324), bài này yêu cầu nhãn căn giữa
 s3-static card:cold  # thẻ ôn có 4 nhãn không căn giữa, bài này yêu cầu nhãn căn giữa
+s3-static game:p-storm-sort  # chỉ thẻ cây và thẻ hồ có tia sét (đều là nhóm nguy hiểm), bé đoán nhóm theo tia sét; cả 4 thẻ cần tia sét

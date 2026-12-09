@@ -15,3 +15,4 @@ b7-whole-body open  # hình câu tự trả lời có nhãn tiếng Việt cỡ 
 b7-animal-exchange fig:p-water  # chỉ 1 nhãn tiếng Việt, bài này cần ≥3 tên cơ quan
 b7-animal-exchange fig:a-coal  # chỉ 1 nhãn tiếng Việt, bài này cần ≥3 tên cơ quan
 b7-animal-exchange open  # hình câu tự trả lời chỉ 1 nhãn tiếng Việt (bài cần ≥3)
+c7-bonds game:p-bond-type-sort  # riêng thẻ MgO ghi ion "Mg²⁺ O²⁻", lộ đáp án liên kết ion; bỏ dòng ion hoặc thẻ nào cũng không ghi

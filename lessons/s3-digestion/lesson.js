@@ -515,21 +515,21 @@
  "optionPics": {
   "a-drink": [
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M36,34 L88,34 L88,50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"54\" x2=\"88\" y2=\"76\" stroke=\"#38bdf8\" stroke-width=\"4\" stroke-dasharray=\"4,3\"/><path d=\"M68,68 L74,104 L102,104 L108,68 Z\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"54\" r=\"5\" fill=\"#64748b\"/><circle cx=\"148\" cy=\"70\" r=\"4\" fill=\"#64748b\"/><circle cx=\"132\" cy=\"82\" r=\"4\" fill=\"#64748b\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nước vòi lã</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M36,26 L88,26 L88,42\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"46\" x2=\"88\" y2=\"66\" stroke=\"#38bdf8\" stroke-width=\"4\" stroke-dasharray=\"4,3\"/><path d=\"M68,60 L74,94 L102,94 L108,60 Z\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"46\" r=\"5\" fill=\"#64748b\"/><circle cx=\"148\" cy=\"62\" r=\"4\" fill=\"#64748b\"/><circle cx=\"132\" cy=\"74\" r=\"4\" fill=\"#64748b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nước vòi lã</text><text class=\"en\" x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Raw tap water</text></g></svg>",
     "alt": {
      "vi": "Vòi nước chảy thẳng vào cốc kèm vài chấm vi khuẩn nhỏ.",
      "en": "Tap water flowing straight into a cup with tiny germ dots."
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"76\" y=\"20\" width=\"48\" height=\"12\" rx=\"4\" fill=\"#475569\"/><rect x=\"64\" y=\"32\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M136,46 Q152,46 152,66 Q152,86 136,86\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đun sôi để nguội</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"76\" y=\"14\" width=\"48\" height=\"10\" rx=\"4\" fill=\"#475569\"/><rect x=\"64\" y=\"24\" width=\"72\" height=\"68\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M136,38 Q152,38 152,58 Q152,78 136,78\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đun sôi để nguội</text><text class=\"en\" x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Boiled water</text></g></svg>",
     "alt": {
      "vi": "Bình nước trong sạch gắn nhãn Đun sôi để nguội.",
      "en": "A clean water pitcher labeled Boiled cooled water."
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"86\" y=\"18\" width=\"28\" height=\"12\" rx=\"3\" fill=\"#475569\"/><rect x=\"72\" y=\"30\" width=\"56\" height=\"74\" rx=\"12\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2.2\"/><circle cx=\"90\" cy=\"54\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"108\" cy=\"64\" r=\"5\" fill=\"#ffffff\"/><circle cx=\"96\" cy=\"80\" r=\"4\" fill=\"#ffffff\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nước ngọt có ga</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"86\" y=\"12\" width=\"28\" height=\"10\" rx=\"3\" fill=\"#475569\"/><rect x=\"72\" y=\"22\" width=\"56\" height=\"70\" rx=\"12\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2.2\"/><circle cx=\"90\" cy=\"46\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"108\" cy=\"56\" r=\"5\" fill=\"#ffffff\"/><circle cx=\"96\" cy=\"72\" r=\"4\" fill=\"#ffffff\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nước ngọt có ga</text><text class=\"en\" x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Fizzy soda</text></g></svg>",
     "alt": {
      "vi": "Chai nước ngọt có ga nhiều bọt và đường.",
      "en": "A fizzy soda bottle with bubbles and sugar."

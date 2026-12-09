@@ -606,5 +606,146 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
-(function (root) { root.KL.extendLesson("m7-triangle-perpendicular-altitudes", {}); })(typeof window !== 'undefined' ? window : globalThis);
+(function (root) { root.KL.extendLesson("m7-triangle-perpendicular-altitudes", {
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-orthocenter-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi tam giác vào đúng vị trí của trực tâm H (giao điểm ba đường cao).",
+     "en": "Sort each triangle by where its orthocentre H (meeting point of altitudes) lies."
+    },
+    "explain": {
+     "vi": "Vị trí trực tâm H phụ thuộc vào dạng góc: tam giác nhọn thì H ở trong, tam giác vuông thì H tại đỉnh góc vuông, tam giác tù thì H ở ngoài.",
+     "en": "Orthocentre H lies inside an acute triangle, at the right-angle vertex of a right triangle, and outside an obtuse triangle."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Trong tam giác",
+       "en": "Inside triangle"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Tại đỉnh góc vuông",
+       "en": "At right-angle vertex"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Ngoài tam giác",
+       "en": "Outside triangle"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Tam giác nhọn 50°, 60°, 70°",
+       "en": "Acute triangle 50°, 60°, 70°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"117.0,198.0 218.8,21.7 283.0,198.0\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"210\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">50°</text><text x=\"166\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">60°</text><text x=\"242\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">70°</text></svg>",
+      "alt": {
+       "vi": "Tam giác nhọn có ba góc 50 độ, 60 độ và 70 độ đều nhỏ hơn 90 độ.",
+       "en": "Acute triangle with angles 50, 60, and 70 degrees, all less than 90 degrees."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Trong tam giác nhọn, cả ba đường cao đều nằm bên trong nên trực tâm H nằm trong tam giác.",
+       "en": "In an acute triangle, all three altitudes lie inside, so H is inside."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác vuông 90°, 35°, 55°",
+       "en": "Right triangle 90°, 35°, 55°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"86,28 86,194 323.1,194\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M108,194 L108,172 L86,172\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\"/><text x=\"116\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">55°</text><text x=\"234\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">35°</text></svg>",
+      "alt": {
+       "vi": "Tam giác vuông có góc vuông 90 độ cùng hai góc nhọn 35 độ và 55 độ.",
+       "en": "Right triangle with a 90-degree angle and acute angles of 35 and 55 degrees."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Trong tam giác vuông, hai cạnh góc vuông chính là hai đường cao nên chúng cắt nhau tại đỉnh góc vuông.",
+       "en": "In a right triangle, the two legs are altitudes, meeting at the right-angle vertex."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác tù 120°, 30°, 30°",
+       "en": "Obtuse triangle 120°, 30°, 30°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,188 200,88.7 372,188\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"132\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">120°</text><text x=\"116\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">30°</text><text x=\"284\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">30°</text></svg>",
+      "alt": {
+       "vi": "Tam giác tù có một góc 120 độ và hai góc 30 độ.",
+       "en": "Obtuse triangle with one 120-degree angle and two 30-degree angles."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Trong tam giác tù, hai đường cao hạ xuống phần kéo dài của cạnh nên trực tâm H nằm ngoài tam giác.",
+       "en": "In an obtuse triangle, extended altitudes meet outside the triangle."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác đều ba góc 60°",
+       "en": "Equilateral triangle with three 60°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"101,196 200,24.5 299,196\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">60°</text><text x=\"148\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">60°</text><text x=\"252\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">60°</text></svg>",
+      "alt": {
+       "vi": "Tam giác đều có ba cạnh bằng nhau và ba góc đều bằng 60 độ.",
+       "en": "Equilateral triangle with three equal sides and three 60-degree angles."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Tam giác đều là tam giác nhọn nên trực tâm H nằm bên trong tam giác.",
+       "en": "An equilateral triangle is acute, so its orthocentre H lies inside."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác vuông cân tại A",
+       "en": "Isosceles right triangle at A"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"120,28 120,192 284,192\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M142,192 L142,170 L120,170\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\"/><line x1=\"112\" y1=\"110\" x2=\"128\" y2=\"110\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"202\" y1=\"184\" x2=\"202\" y2=\"200\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"102\" y=\"198\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text></svg>",
+      "alt": {
+       "vi": "Tam giác vuông cân có góc vuông tại đỉnh A và hai cạnh góc vuông bằng nhau.",
+       "en": "Isosceles right triangle with right angle at vertex A and two equal legs."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Đây vẫn là tam giác vuông tại A nên trực tâm H trùng ngay với đỉnh góc vuông A.",
+       "en": "This is a right triangle at A, so H lies right at vertex A."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác tù 110°, 40°, 30°",
+       "en": "Obtuse triangle 110°, 40°, 30°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,190 168.2,72.3 372,190\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"172\" y=\"122\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">110°</text><text x=\"102\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">40°</text><text x=\"278\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">30°</text></svg>",
+      "alt": {
+       "vi": "Tam giác tù có một góc rộng 110 độ cùng hai góc 40 độ và 30 độ.",
+       "en": "Obtuse triangle with a wide 110-degree angle and angles 40 and 30 degrees."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Vì có góc tù 110°, ba đường thẳng chứa đường cao cắt nhau tại điểm H ở ngoài tam giác.",
+       "en": "Because of the 110° obtuse angle, the three altitude lines meet outside."
+      }
+     }
+    ]
+   }
+  }
+ ]
+}); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
