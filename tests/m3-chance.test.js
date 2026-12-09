@@ -142,7 +142,9 @@ const questionPictures = {
   'a-prize': { shared: true },
   'a-yellow': { shared: true },
   'a-fair': { shared: true },
-  'a-self': { box: [4, 0, 0], balls: true }
+  'a-self': { box: [4, 0, 0], balls: true },
+  'a-bag-sort': null,   // drag game: each card has its own bag picture, checked below
+  'a-own': { drawn: true }   // own-words question (type 'open'): candy picture checked below
 };
 
 const colorWords = {
@@ -237,11 +239,39 @@ test('every lesson SVG agrees with the marble colors, sectors or card values in 
   assert.deepEqual(questions.map((q) => q.id).sort(), Object.keys(questionPictures).sort());
   for (const q of questions) {
     const expected = questionPictures[q.id];
-    if (expected && !expected.shared) entries.push([q.id, q.figure, expected]);
-    else assert.equal(q.figure, undefined, q.id);
+    if (expected && !expected.shared && !expected.drawn) entries.push([q.id, q.figure, expected]);
+    else if (!expected?.drawn) assert.equal(q.figure, undefined, q.id);
   }
   for (const [label, fig, expected] of entries) checkPicture(fig, expected, label);
-  assert.deepEqual([...figures(lesson)].map((f) => f.svg).sort(), entries.map(([, f]) => f.svg).sort());
+
+  // Pictures added with the drag game and the own-words question draw plain circles (no class markers):
+  // count the outlined circles by their fill colour and check them against the words.
+  const drawn = [];
+  const outlined = (svg) => Array.from(svg.matchAll(/<circle\b[^>]*\bstroke="[^"]+"[^>]*>/g), ([tag]) => attr(tag, 'fill'));
+  const FILL = { '#dc2626': 'red', '#2563eb': 'blue', '#eab308': 'yellow' };
+  const bagSort = question('a-bag-sort');
+  const bucketKind = Object.fromEntries(bagSort.buckets.map((b) => [b.id, b.label.en.toLowerCase()]));
+  for (const [i, item] of bagSort.items.entries()) {
+    const label = 'a-bag-sort card ' + i;
+    assertBilingual(item.alt, label + ' alt');
+    const marbles = outlined(item.svg).map((fill) => FILL[fill]);
+    const counts = marbleCounts(marbles);
+    for (const lang of languages) {
+      assert.deepEqual(statedCounts(item.text[lang], lang), counts, label + ' ' + lang);
+      assert.deepEqual(statedCounts(item.alt[lang].replace(/viên /g, ''), lang), counts, label + ' alt ' + lang);
+    }
+    assert.equal(model.kind(marbles, 'red'), bucketKind[item.bucket], label + ' bucket');
+    drawn.push(item.svg);
+  }
+  const own = question('a-own');
+  const candies = outlined(own.figure.svg);
+  const [strawberry, orange] = own.prompt.vi.match(/(\d+) kẹo dâu, (\d+) kẹo cam/).slice(1).map(Number);
+  assert.deepEqual([candies.filter((c) => c === '#db2777').length, candies.filter((c) => c === '#ea580c').length, candies.length],
+    [strawberry, orange, strawberry + orange], 'a-own candies');
+  assert.match(own.figure.alt.vi, new RegExp(`${strawberry} kẹo hồng và ${orange} kẹo cam`));
+  assert.match(own.figure.alt.en, new RegExp(`${strawberry} pink candies and ${orange} orange candy`));
+  drawn.push(own.figure.svg);
+  assert.deepEqual([...figures(lesson)].map((f) => f.svg).sort(), [...entries.map(([, f]) => f.svg), ...drawn].sort());
 
   for (const [text, q] of [[hook.scenario, hook], [question('c-kind').prompt, question('c-kind')],
     [question('c-make').prompt, question('c-make')], [question('p-whatif').prompt, question('p-whatif')],

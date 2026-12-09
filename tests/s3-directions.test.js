@@ -97,8 +97,9 @@ test('answer keys', () => {
     'p-lake': 'Phía nam', 'p-cloudy': 'Chiếc la bàn',
     'a-face-sunrise': 'Phương đông', 'a-playground': 'Phía tây', 'a-sunset-left': 'Phía bắc'
   };
-  assert.deepEqual(questions.map((q) => q.id).sort(), Object.keys(answers).sort());
-  for (const q of questions) {
+  const choice = questions.filter((q) => !['open', 'classify', 'order'].includes(q.type));   // drag games and the own-words question have no options
+  assert.deepEqual(choice.map((q) => q.id).sort(), Object.keys(answers).sort());
+  for (const q of choice) {
     const right = q.options.filter((o) => o.correct);
     assert.equal(right.length, 1, q.id);
     assert.equal(right[0].text.vi, answers[q.id], q.id);
@@ -109,7 +110,8 @@ test('answer keys', () => {
   const kinds = steps.practice.questions.map((q) => q.kind);
   assert.equal(kinds.filter((k) => k === 'find-error').length, 2);
   assert.equal(kinds.filter((k) => k === 'what-if').length, 2);
-  assert.equal(steps.apply.questions.length, 3);
+  assert.equal(steps.apply.questions.length, 4);   // 3 + the own-words question
+  assert.equal(steps.apply.questions[3].type, 'open');
   assert.equal(steps.review.cards.length, 6);
 });
 
@@ -141,8 +143,9 @@ test('Vietnamese picture text is at least 22 in a 400-wide frame', () => {
   })(lesson);
   svgs.push(model.draw.yardSvg({ heading: 0 }), model.draw.compassSvg(0));
   for (const svg of svgs) {
-    assert.match(svg, /viewBox="0 0 400 /);
-    for (const [, size] of svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)) assert.ok(+size >= 22, 'font-size ' + size);
+    const w = +(svg.match(/viewBox="0 0 (400|200) /) || [])[1];   // figures are 400 wide, picture options / game items 200 wide
+    assert.ok(w, 'viewBox width');
+    for (const [, size] of svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)) assert.ok(+size * 400 / w >= 22, 'font-size ' + size + ' in a ' + w + '-wide frame');
   }
 });
 

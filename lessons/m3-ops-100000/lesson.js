@@ -477,3 +477,115 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-ops-100000", {
+ "figures": {
+  "p-add": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"86\" y=\"24\" width=\"228\" height=\"172\" rx=\"14\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"272\" y=\"72\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">29 458</text><text x=\"120\" y=\"114\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">+</text><text x=\"272\" y=\"114\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">36 784</text><line x1=\"112\" y1=\"130\" x2=\"282\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Đặt tính cộng 29 458 + 36 784",
+    "en": "Vertical addition 29 458 + 36 784"
+   }
+  },
+  "p-sub-zero": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"86\" y=\"24\" width=\"228\" height=\"172\" rx=\"14\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"272\" y=\"72\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">60 000</text><text x=\"120\" y=\"114\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">−</text><text x=\"272\" y=\"114\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">27 345</text><line x1=\"112\" y1=\"130\" x2=\"282\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#2563eb\">?</text></svg>",
+   "alt": {
+    "vi": "Đặt tính trừ 60 000 − 27 345",
+    "en": "Vertical subtraction 60 000 - 27 345"
+   }
+  },
+  "p-sub-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"34\" y=\"24\" width=\"272\" height=\"172\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"256\" y=\"70\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">40 200</text><text x=\"88\" y=\"112\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">−</text><text x=\"256\" y=\"112\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">15 860</text><line x1=\"74\" y1=\"128\" x2=\"264\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"256\" y=\"170\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">35 660 ?</text><circle cx=\"350\" cy=\"74\" r=\"22\" fill=\"#ea580c\"/><text x=\"350\" y=\"82\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bài trừ sai của Hà 40 200 − 15 860 = 35 660",
+    "en": "Ha wrong subtraction 40 200 - 15 860 = 35 660"
+   }
+  },
+  "p-mental": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"26\" y=\"36\" width=\"348\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"82\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">54 000 − 9 000 = ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">54 nghìn − 9 nghìn</text><text class=\"en\" x=\"200\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">54 thousand − 9 thousand</text></g></svg>",
+   "alt": {
+    "vi": "Thẻ nhẩm 54 000 − 9 000 = ?",
+    "en": "Mental math card 54 000 - 9 000 = ?"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"20\" y=\"34\" width=\"360\" height=\"62\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">47 386 + 25 748 = 73 134</text><rect x=\"20\" y=\"120\" width=\"360\" height=\"62\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">47 386 + 25 758 = ?</text></svg>",
+   "alt": {
+    "vi": "So sánh 47 386 + 25 748 = 73 134 và + 25 758 = ?",
+    "en": "Comparing + 25 748 = 73 134 with + 25 758 = ?"
+   }
+  }
+ },
+ "prompts": {
+  "p-sub-error": "Nhìn bài trừ 40 200 − 15 860 = 35 660 của Hà. Hà sai ở đâu?"
+ },
+ "optionPics": {
+  "p-mental": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"160\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">45 000</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 45 000",
+     "en": "Card 45 000"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"160\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">53 100</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 53 100",
+     "en": "Card 53 100"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"160\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">63 000</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 63 000",
+     "en": "Card 63 000"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "no-swap": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"18\" y=\"34\" width=\"174\" height=\"152\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"105\" y=\"86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">0 − 5 → 5</text><circle cx=\"105\" cy=\"140\" r=\"20\" fill=\"#dc2626\"/><line x1=\"97\" y1=\"132\" x2=\"113\" y2=\"148\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"113\" y1=\"132\" x2=\"97\" y2=\"148\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"208\" y=\"34\" width=\"174\" height=\"152\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"295\" y=\"86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 − 5 = 5</text><circle cx=\"295\" cy=\"140\" r=\"20\" fill=\"#16a34a\"/><polyline points=\"286,140 293,147.6 304.6,133\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+   "alt": {
+    "vi": "Không đổi 0 − 5 thành 5 − 0; phải mượn 10 − 5 = 5",
+    "en": "Never swap 0 - 5 to 5 - 0; borrow 10 - 5 = 5"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Kho có 40 000 kg gạo, xuất đi 12 350 kg. Minh trừ ra 32 350 kg. Vì sao con biết Minh trừ sai?",
+   "en": "A store has 40 000 kg of rice and ships 12 350 kg. Minh gets 32 350 kg left. How do you know Minh is wrong?"
+  },
+  "points": [
+   {
+    "vi": "Thử lại bằng phép cộng: 32 350 + 12 350 = 44 700 > 40 000.",
+    "en": "Check by adding: 32 350 + 12 350 = 44 700, which exceeds 40 000."
+   },
+   {
+    "vi": "Minh lấy chữ số dưới trừ trên thay vì mượn từ hàng trên.",
+    "en": "Minh subtracted upside down instead of borrowing across zeros."
+   }
+  ],
+  "model": {
+   "vi": "Con thử cộng 32 350 + 12 350 = 44 700, lớn hơn 40 000. Minh đã trừ ngược khi gặp số 0 nên kết quả bị sai.",
+   "en": "Adding back gives 32 350 + 12 350 = 44 700, more than 40 000. Minh subtracted upside down across zeros, so his answer is wrong."
+  },
+  "explain": {
+   "vi": "Khi trừ từ số tròn chục nghìn, không bao giờ đổi chỗ chữ số dưới trừ trên; hãy luôn thử lại bằng phép cộng.",
+   "en": "When subtracting from round ten-thousands, never swap digits; always check your answer with addition."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"34\" width=\"150\" height=\"64\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"99\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">40 000 kg</text><line x1=\"182\" y1=\"66\" x2=\"216\" y2=\"66\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"224,66 216,69.6 216,62.4\" fill=\"#ea580c\"/><rect x=\"232\" y=\"34\" width=\"144\" height=\"64\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"304\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">− 12 350</text><rect x=\"48\" y=\"126\" width=\"250\" height=\"60\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"173\" y=\"165\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">Minh: 32 350 ?</text><circle cx=\"342\" cy=\"156\" r=\"22\" fill=\"#ea580c\"/><text x=\"342\" y=\"164\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Kho 40 000 kg xuất 12 350 kg và bảng Minh ghi còn 32 350 kg?",
+    "en": "Store 40 000 kg minus 12 350 kg with Minh claiming 32 350 kg?"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

@@ -598,3 +598,140 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-clock", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"138\" cy=\"110\" r=\"76\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M174,49L176,45M199,75L203,73M209,110L213,110M199,146L203,148M174,171L176,175M138,181L138,185M103,171L101,175M77,146L73,148M67,110L63,110M77,75L73,73M102,49L100,45M138,39L138,35\" stroke=\"#475569\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"169\" y=\"62\">1</text><text x=\"191\" y=\"85\">2</text><text x=\"199\" y=\"115\">3</text><text x=\"191\" y=\"146\">4</text><text x=\"169\" y=\"168\">5</text><text x=\"138\" y=\"176\">6</text><text x=\"108\" y=\"168\">7</text><text x=\"85\" y=\"146\">8</text><text x=\"77\" y=\"115\">9</text><text x=\"85\" y=\"85\">10</text><text x=\"107\" y=\"62\">11</text><text x=\"138\" y=\"54\">12</text></g><line x1=\"138\" y1=\"110\" x2=\"129\" y2=\"143\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"138\" y1=\"110\" x2=\"138\" y2=\"162\" stroke=\"#ea580c\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"138\" cy=\"110\" r=\"4.5\" fill=\"#1e293b\"/><circle cx=\"292\" cy=\"112\" r=\"24\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"284.32\" cy=\"110\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"299.68\" cy=\"110\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M287,117 Q292,122 297,117\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M270.4,150 Q292,134 313.6,150 Z\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"352\" cy=\"54\" r=\"22\" fill=\"#ea580c\"/><text x=\"352\" y=\"62\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+  "alt": {
+   "vi": "Đồng hồ tường chỉ 6 giờ 30 phút và bạn nhỏ thức dậy",
+   "en": "Wall clock showing 6:30 beside a waking child"
+  }
+ },
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><circle cx=\"120\" cy=\"110\" r=\"74\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M155,50L157,47M180,76L183,74M189,110L193,110M180,145L183,147M155,170L157,173M120,179L120,183M86,170L84,173M60,145L57,147M51,110L47,110M60,76L57,74M85,50L83,47M120,41L120,37\" stroke=\"#475569\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"150\" y=\"64\">1</text><text x=\"171\" y=\"86\">2</text><text x=\"179\" y=\"115\">3</text><text x=\"171\" y=\"145\">4</text><text x=\"150\" y=\"166\">5</text><text x=\"120\" y=\"174\">6</text><text x=\"91\" y=\"166\">7</text><text x=\"69\" y=\"145\">8</text><text x=\"61\" y=\"115\">9</text><text x=\"69\" y=\"86\">10</text><text x=\"90\" y=\"64\">11</text><text x=\"120\" y=\"56\">12</text></g><line x1=\"120\" y1=\"110\" x2=\"129\" y2=\"142\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"120\" y1=\"110\" x2=\"120\" y2=\"160\" stroke=\"#ea580c\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"110\" r=\"4.5\" fill=\"#1e293b\"/><rect x=\"224\" y=\"56\" width=\"150\" height=\"78\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"299\" y=\"102\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">6:30 ?</text><circle cx=\"356\" cy=\"46\" r=\"18\" fill=\"#ea580c\"/><text x=\"356\" y=\"53\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Đồng hồ chỉ 5 giờ 30 phút và bong bóng lời Nam 6:30?",
+    "en": "Clock showing 5:30 with Nam speech bubble 6:30?"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"110\" r=\"82\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><text x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12</text><text x=\"266\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"134\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">9</text><path d=\"M206,54 A56,56 0 1,1 182,57\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"188,54 176,54 182,64\" fill=\"#2563eb\"/><line x1=\"200\" y1=\"110\" x2=\"244\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"200\" y1=\"110\" x2=\"200\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"110\" r=\"5\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"336\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">+ 60 phút</text><text class=\"en\" x=\"336\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" fill=\"#2563eb\">+ 60 min</text></g></svg>",
+   "alt": {
+    "vi": "Đồng hồ 3 giờ và mũi tên kim dài quay 1 vòng",
+    "en": "Clock at 3:00 with arrow showing 1 full minute-hand turn"
+   }
+  },
+  "p-dur": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><circle cx=\"90\" cy=\"106\" r=\"62\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M119,57L121,53M139,78L143,76M147,106L151,106M139,135L143,137M119,155L121,159M90,163L90,167M62,155L60,159M41,135L37,137M33,106L29,106M41,78L37,76M61,57L59,53M90,49L90,45\" stroke=\"#475569\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"114\" y=\"70\">1</text><text x=\"131\" y=\"88\">2</text><text x=\"137\" y=\"111\">3</text><text x=\"131\" y=\"135\">4</text><text x=\"114\" y=\"152\">5</text><text x=\"90\" y=\"158\">6</text><text x=\"67\" y=\"152\">7</text><text x=\"49\" y=\"135\">8</text><text x=\"43\" y=\"111\">9</text><text x=\"49\" y=\"88\">10</text><text x=\"66\" y=\"70\">11</text><text x=\"90\" y=\"64\">12</text></g><line x1=\"90\" y1=\"106\" x2=\"65\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"106\" x2=\"127\" y2=\"85\" stroke=\"#ea580c\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"106\" r=\"4.5\" fill=\"#1e293b\"/><circle cx=\"310\" cy=\"106\" r=\"62\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M339,57L341,53M359,78L363,76M367,106L371,106M359,135L363,137M339,155L341,159M310,163L310,167M282,155L280,159M261,135L257,137M253,106L249,106M261,78L257,76M282,57L280,53M310,49L310,45\" stroke=\"#475569\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"334\" y=\"70\">1</text><text x=\"351\" y=\"88\">2</text><text x=\"357\" y=\"111\">3</text><text x=\"351\" y=\"135\">4</text><text x=\"334\" y=\"152\">5</text><text x=\"310\" y=\"158\">6</text><text x=\"287\" y=\"152\">7</text><text x=\"269\" y=\"135\">8</text><text x=\"263\" y=\"111\">9</text><text x=\"269\" y=\"88\">10</text><text x=\"287\" y=\"70\">11</text><text x=\"310\" y=\"64\">12</text></g><line x1=\"310\" y1=\"106\" x2=\"282\" y2=\"107\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"310\" y1=\"106\" x2=\"289\" y2=\"69\" stroke=\"#ea580c\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"310\" cy=\"106\" r=\"4.5\" fill=\"#1e293b\"/><line x1=\"162\" y1=\"106\" x2=\"230\" y2=\"106\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><polygon points=\"238,106 230,109.6 230,102.4\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">? phút</text><text class=\"en\" x=\"200\" y=\"89\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">? min</text></g><text x=\"90\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">8:10</text><text x=\"310\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">8:55</text></svg>",
+   "alt": {
+    "vi": "Hai đồng hồ 8:10 và 8:55 nối mũi tên hỏi số phút",
+    "en": "Two clocks 8:10 and 8:55 with arrow asking minutes"
+   }
+  },
+  "a-school": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"28\" y1=\"132\" x2=\"372\" y2=\"132\" stroke=\"#334155\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"132\" r=\"6\" fill=\"#2563eb\"/><text x=\"48\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">6:45</text><circle cx=\"196\" cy=\"132\" r=\"6\" fill=\"#2563eb\"/><text x=\"196\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7:00</text><circle cx=\"348\" cy=\"132\" r=\"6\" fill=\"#ea580c\"/><text x=\"348\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">7:10</text><path d=\"M48,120 Q122,74 196,120\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"122\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">+15 phút</text><path d=\"M196,120 Q272,74 348,120\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\"/><text x=\"272\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+10 phút</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tổng: ? phút</text><text class=\"en\" x=\"200\" y=\"56\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">Total: ? min</text></g></svg>",
+   "alt": {
+    "vi": "Đường thời gian từ 6:45 qua 7:00 đến 7:10",
+    "en": "Timeline from 6:45 through 7:00 to 7:10"
+   }
+  },
+  "a-film": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ 1 giờ 30 phút</text><circle cx=\"80\" cy=\"122\" r=\"54\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"80\" y=\"86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12</text><text x=\"118\" y=\"130\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"80\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"42\" y=\"130\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">9</text><line x1=\"80\" y1=\"122\" x2=\"106\" y2=\"122\" stroke=\"#2563eb\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"122\" x2=\"80\" y2=\"88\" stroke=\"#ea580c\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"122\" r=\"4.5\" fill=\"#1e293b\"/><text x=\"80\" y=\"204\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">15:00</text><line x1=\"146\" y1=\"122\" x2=\"244\" y2=\"122\" stroke=\"#ea580c\" stroke-width=\"4\"/><polygon points=\"254,122 242,116 242,128\" fill=\"#ea580c\"/><circle cx=\"320\" cy=\"122\" r=\"54\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><circle cx=\"320\" cy=\"122\" r=\"24\" fill=\"#ea580c\"/><text x=\"320\" y=\"131\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "Đồng hồ 15:00 cộng 1 giờ 30 phút sang đồng hồ dấu hỏi",
+    "en": "Clock 15:00 plus 1h 30m to question clock"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Nhìn đồng hồ. Nam đọc 6 giờ 30 phút. Nam sai ở đâu?"
+ },
+ "optionPics": {
+  "p-whatif": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"56\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M126,26L128,22M144,45L148,43M151,70L155,70M144,96L148,98M126,114L128,118M100,121L100,125M75,114L73,118M56,96L52,98M49,70L45,70M56,44L52,42M74,26L72,22M100,19L100,15\" stroke=\"#475569\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"121\" y=\"39\">1</text><text x=\"136\" y=\"55\">2</text><text x=\"141\" y=\"75\">3</text><text x=\"136\" y=\"96\">4</text><text x=\"121\" y=\"111\">5</text><text x=\"100\" y=\"116\">6</text><text x=\"80\" y=\"111\">7</text><text x=\"64\" y=\"96\">8</text><text x=\"59\" y=\"75\">9</text><text x=\"64\" y=\"55\">10</text><text x=\"79\" y=\"39\">11</text><text x=\"100\" y=\"34\">12</text></g><line x1=\"100\" y1=\"70\" x2=\"122\" y2=\"83\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"70\" x2=\"100\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"70\" r=\"4.5\" fill=\"#1e293b\"/></svg>",
+    "alt": {
+     "vi": "Đồng hồ chỉ đúng 4 giờ",
+     "en": "Clock showing 4:00"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"56\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M126,26L128,22M144,45L148,43M151,70L155,70M144,96L148,98M126,114L128,118M100,121L100,125M75,114L73,118M56,96L52,98M49,70L45,70M56,44L52,42M74,26L72,22M100,19L100,15\" stroke=\"#475569\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"121\" y=\"39\">1</text><text x=\"136\" y=\"55\">2</text><text x=\"141\" y=\"75\">3</text><text x=\"136\" y=\"96\">4</text><text x=\"121\" y=\"111\">5</text><text x=\"100\" y=\"116\">6</text><text x=\"80\" y=\"111\">7</text><text x=\"64\" y=\"96\">8</text><text x=\"59\" y=\"75\">9</text><text x=\"64\" y=\"55\">10</text><text x=\"79\" y=\"39\">11</text><text x=\"100\" y=\"34\">12</text></g><line x1=\"100\" y1=\"70\" x2=\"125\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"70\" x2=\"100\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"70\" r=\"4.5\" fill=\"#1e293b\"/></svg>",
+    "alt": {
+     "vi": "Đồng hồ chỉ đúng 3 giờ",
+     "en": "Clock showing 3:00"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"56\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M126,26L128,22M144,45L148,43M151,70L155,70M144,96L148,98M126,114L128,118M100,121L100,125M75,114L73,118M56,96L52,98M49,70L45,70M56,44L52,42M74,26L72,22M100,19L100,15\" stroke=\"#475569\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"121\" y=\"39\">1</text><text x=\"136\" y=\"55\">2</text><text x=\"141\" y=\"75\">3</text><text x=\"136\" y=\"96\">4</text><text x=\"121\" y=\"111\">5</text><text x=\"100\" y=\"116\">6</text><text x=\"80\" y=\"111\">7</text><text x=\"64\" y=\"96\">8</text><text x=\"59\" y=\"75\">9</text><text x=\"64\" y=\"55\">10</text><text x=\"79\" y=\"39\">11</text><text x=\"100\" y=\"34\">12</text></g><line x1=\"100\" y1=\"70\" x2=\"124\" y2=\"77\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"70\" x2=\"100\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"70\" r=\"4.5\" fill=\"#1e293b\"/></svg>",
+    "alt": {
+     "vi": "Đồng hồ chỉ 3 giờ 30 phút",
+     "en": "Clock showing 3:30"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "hands": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"110\" r=\"78\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><text x=\"200\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12</text><text x=\"260\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"140\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">9</text><circle cx=\"238\" cy=\"88\" r=\"3\" fill=\"#64748b\"/><circle cx=\"238\" cy=\"132\" r=\"3\" fill=\"#64748b\"/><line x1=\"200\" y1=\"110\" x2=\"245\" y2=\"84\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"200\" y1=\"110\" x2=\"231\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"110\" r=\"5.5\" fill=\"#1e293b\"/><line x1=\"296\" y1=\"68\" x2=\"252\" y2=\"80\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"246,82 255,84 253,76\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Phút</text><text class=\"en\" x=\"342\" y=\"86\" text-anchor=\"middle\" font-size=\"17\" fill=\"#ea580c\">Minute</text></g><line x1=\"296\" y1=\"154\" x2=\"238\" y2=\"136\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"232,134 240,141 242,133\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">Giờ</text><text class=\"en\" x=\"342\" y=\"178\" text-anchor=\"middle\" font-size=\"17\" fill=\"#2563eb\">Hour</text></g><text x=\"58\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">4:10</text></svg>",
+   "alt": {
+    "vi": "Đồng hồ 4:10 chỉ rõ kim ngắn Giờ và kim dài Phút",
+    "en": "Clock at 4:10 labeling short Hour and long Minute hands"
+   }
+  },
+  "five": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"110\" r=\"70\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/><text x=\"226\" y=\"71\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1</text><text x=\"244\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">5</text><text x=\"245\" y=\"90\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2</text><text x=\"276\" y=\"72\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">10</text><text x=\"252\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"288\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">15</text><text x=\"245\" y=\"142\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4</text><text x=\"276\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">20</text><text x=\"226\" y=\"161\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5</text><text x=\"244\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">25</text><text x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">30</text><text x=\"174\" y=\"161\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7</text><text x=\"156\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">35</text><text x=\"155\" y=\"142\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">8</text><text x=\"124\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">40</text><text x=\"148\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">9</text><text x=\"112\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">45</text><text x=\"155\" y=\"90\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10</text><text x=\"124\" y=\"72\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">50</text><text x=\"174\" y=\"71\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">11</text><text x=\"156\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">55</text><text x=\"200\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12</text><text x=\"200\" y=\"28\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">60</text><circle cx=\"200\" cy=\"110\" r=\"4\" fill=\"#1e293b\"/></svg>",
+   "alt": {
+    "vi": "Đồng hồ với vòng số đếm nhảy 5 phút bên ngoài",
+    "en": "Clock with count-by-5 minute numbers outside"
+   }
+  },
+  "pm": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"34\" width=\"166\" height=\"152\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2\"/><text x=\"101\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#854d0e\">14:00</text><g class=\"bi-svg\"><text class=\"vi\" x=\"101\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#854d0e\">2 giờ chiều</text><text class=\"en\" x=\"101\" y=\"156\" text-anchor=\"middle\" font-size=\"16\" fill=\"#854d0e\">2 PM</text></g><rect x=\"216\" y=\"34\" width=\"166\" height=\"152\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"299\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e40af\">14 − 12 = 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"299\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Chiều: trừ 12</text><text class=\"en\" x=\"299\" y=\"156\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">PM: minus 12</text></g></svg>",
+   "alt": {
+    "vi": "Đổi 2 giờ chiều thành 14:00 bằng cách cộng 12",
+    "en": "Convert 2 PM to 14:00 by adding 12"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Lúc 7 giờ 45 phút, kim ngắn gần số 8. Bình đọc 8 giờ 45 phút. Bình sai ở đâu?",
+   "en": "At 7:45, the short hand is very close to 8. Binh reads it as 8:45. Is Binh right? Show Binh how to read it."
+  },
+  "points": [
+   {
+    "vi": "Bình đọc sai, lúc đó mới là 7 giờ 45 phút.",
+    "en": "Binh is wrong; the time is 7:45."
+   },
+   {
+    "vi": "Kim ngắn chưa chạm số 8 nên giờ vẫn là 7.",
+    "en": "The short hand has not reached 8, so the hour is 7."
+   },
+   {
+    "vi": "Kim dài ở số 9 là 45 phút (9 × 5 = 45).",
+    "en": "The long hand at 9 means 45 minutes (9 x 5 = 45)."
+   }
+  ],
+  "model": {
+   "vi": "Bình đọc sai. Lúc đó là 7 giờ 45 phút. Kim ngắn chưa tới số 8 nên vẫn là 7 giờ. Kim dài chỉ số 9 là 45 phút.",
+   "en": "Binh is wrong. The time is 7:45. The short hand has not reached 8 yet, so it is still 7. The long hand at 9 means 45 minutes."
+  },
+  "explain": {
+   "vi": "Khi kim ngắn ở giữa hai số, con luôn đọc số nhỏ hơn trước khi kim chạm số tiếp theo.",
+   "en": "When the short hand is between two numbers, always read the smaller hour until it reaches the next."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"152\" cy=\"110\" r=\"76\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M188,49L190,45M213,75L217,73M223,110L227,110M213,146L217,148M188,171L190,175M152,181L152,185M117,171L115,175M91,146L87,148M81,110L77,110M91,75L87,73M116,49L114,45M152,39L152,35\" stroke=\"#475569\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"183\" y=\"62\">1</text><text x=\"205\" y=\"85\">2</text><text x=\"213\" y=\"115\">3</text><text x=\"205\" y=\"146\">4</text><text x=\"183\" y=\"168\">5</text><text x=\"152\" y=\"176\">6</text><text x=\"122\" y=\"168\">7</text><text x=\"99\" y=\"146\">8</text><text x=\"91\" y=\"115\">9</text><text x=\"99\" y=\"85\">10</text><text x=\"121\" y=\"62\">11</text><text x=\"152\" y=\"54\">12</text></g><line x1=\"152\" y1=\"110\" x2=\"125\" y2=\"131\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"152\" y1=\"110\" x2=\"100\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"152\" cy=\"110\" r=\"4.5\" fill=\"#1e293b\"/><circle cx=\"316\" cy=\"110\" r=\"28\" fill=\"#ea580c\"/><text x=\"316\" y=\"121\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Đồng hồ chỉ 7 giờ 45 phút với dấu hỏi bên cạnh",
+    "en": "Clock showing 7:45 with question mark"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

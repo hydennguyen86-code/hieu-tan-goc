@@ -173,3 +173,294 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-landforms", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><polygon points=\"16,178 78,56 140,178\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"62,88 78,56 94,88\" fill=\"#fff\"/><path d=\"M112,178 Q166,102 220,178 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><rect x=\"190\" y=\"156\" width=\"120\" height=\"44\" fill=\"#86efac\"/><path d=\"M196,158 Q236,176 286,166 L296,184 Q236,194 188,176 Z\" fill=\"#38bdf8\"/><rect x=\"294\" y=\"148\" width=\"90\" height=\"54\" rx=\"6\" fill=\"#0284c7\"/><circle cx=\"344\" cy=\"52\" r=\"24\" fill=\"#ea580c\"/><text x=\"344\" y=\"61\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+  "alt": {
+   "vi": "Phong cảnh rộng gồm núi cao đỉnh nhọn, đồi tròn xanh.",
+   "en": "Wide landscape showing tall sharp mountains, rounded green hills, a flat plain with a river to the sea, and a question mark."
+  }
+ },
+ "figures": {
+  "p-flat": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"18\" y=\"154\" width=\"144\" height=\"36\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><rect x=\"18\" y=\"176\" width=\"144\" height=\"16\" fill=\"#38bdf8\"/><polygon points=\"236,190 256,74 374,74 384,190\" fill=\"#d97706\" opacity=\"0.7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><line x1=\"256\" y1=\"74\" x2=\"374\" y2=\"74\" stroke=\"#16a34a\" stroke-width=\"6\"/><line x1=\"200\" y1=\"85\" x2=\"200\" y2=\"145\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"200,78 196.9,85 203.2,85\" fill=\"#ea580c\"/><polygon points=\"200,152 196.9,145 203.2,145\" fill=\"#ea580c\"/><circle cx=\"200\" cy=\"44\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Trái là đồng bằng thấp ngang mực sông, phải là cao nguyên phẳng trên vách đá cao.",
+    "en": "Left shows a low flat plain by river level; right shows a high flat plateau on a cliff, with a height arrow and question mark."
+   }
+  },
+  "a-asia": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"24\" y=\"24\" width=\"352\" height=\"172\" rx=\"14\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M52,66 Q88,46 112,82 Q96,128 118,162 Q84,158 68,116 Z\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"1.5\"/><path d=\"M164,54 Q264,38 332,76 Q326,126 276,128 Q242,102 212,148 Q174,148 162,98 Z\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"1.5\"/><path d=\"M276,96 Q284,106 278,118\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"324\" cy=\"150\" r=\"24\" fill=\"#ea580c\"/><text x=\"324\" y=\"159\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bản đồ thế giới giản lược nổi bật vị trí dải đất Việt Nam hình chữ S.",
+    "en": "Simplified world map highlighting S-shaped Vietnam with a question mark asking which continent."
+   }
+  }
+ },
+ "optionPics": {
+  "a-asia": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"10\" width=\"164\" height=\"76\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#64748b\" stroke-width=\"1.8\"/><path d=\"M28,24 L52,20 L56,44 L46,52 L54,76 L40,80 L32,56 L36,42 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M80,18 L106,18 L108,38 L84,40 Z\" fill=\"#f59e0b\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M82,42 L108,42 L112,60 L98,80 L86,70 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M108,18 L168,22 L162,54 L138,58 L112,46 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M144,64 L166,64 L164,80 L146,78 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Châu Âu</text><text class=\"en\" x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Europe</text></g></svg>",
+    "alt": {
+     "vi": "Bản đồ thu nhỏ tô nổi vùng Châu Âu.",
+     "en": "Mini map highlighting Europe."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"10\" width=\"164\" height=\"76\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#64748b\" stroke-width=\"1.8\"/><path d=\"M28,24 L52,20 L56,44 L46,52 L54,76 L40,80 L32,56 L36,42 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M80,18 L106,18 L108,38 L84,40 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M82,42 L108,42 L112,60 L98,80 L86,70 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M108,18 L168,22 L162,54 L138,58 L112,46 Z\" fill=\"#f59e0b\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M144,64 L166,64 L164,80 L146,78 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Châu Á</text><text class=\"en\" x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Asia</text></g></svg>",
+    "alt": {
+     "vi": "Bản đồ thu nhỏ tô nổi vùng Châu Á.",
+     "en": "Mini map highlighting Asia."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"10\" width=\"164\" height=\"76\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#64748b\" stroke-width=\"1.8\"/><path d=\"M28,24 L52,20 L56,44 L46,52 L54,76 L40,80 L32,56 L36,42 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M80,18 L106,18 L108,38 L84,40 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M82,42 L108,42 L112,60 L98,80 L86,70 Z\" fill=\"#f59e0b\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M108,18 L168,22 L162,54 L138,58 L112,46 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><path d=\"M144,64 L166,64 L164,80 L146,78 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Châu Phi</text><text class=\"en\" x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Africa</text></g></svg>",
+    "alt": {
+     "vi": "Bản đồ thu nhỏ tô nổi vùng Châu Phi.",
+     "en": "Mini map highlighting Africa."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "area": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"68\" r=\"46\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M174.7,51.900000000000006 Q195.4,38.099999999999994 211.5,56.5 Q204.6,72.6 186.2,70.3 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M206.9,74.9 Q225.3,70.3 220.7,91 Q204.6,97.9 202.3,84.1 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"130\" width=\"236\" height=\"28\" rx=\"6\" fill=\"#0284c7\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"270\" y=\"130\" width=\"96\" height=\"28\" rx=\"6\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"152\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đại dương (&gt; 2/3)</text><text class=\"en\" x=\"152\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Ocean (&gt; 2/3)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"318\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đất liền</text><text class=\"en\" x=\"318\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Land</text></g></svg>",
+   "alt": {
+    "vi": "Quả địa cầu và thanh tỉ lệ dưới đáy: Đại dương hơn hai phần ba, Đất liền phần còn lại.",
+    "en": "Globe and proportion bar: Ocean over two-thirds in blue, Land in green."
+   }
+  },
+  "hill": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><polygon points=\"36,136 103,40 170,136\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Núi: cao, nhọn</text><text class=\"en\" x=\"103\" y=\"189\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Mountain: tall, sharp</text></g><rect x=\"210\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M230,136 Q297,66 364,136 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đồi: tròn, thoải</text><text class=\"en\" x=\"297\" y=\"189\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Hill: round, gentle</text></g></svg>",
+   "alt": {
+    "vi": "Chia đôi so sánh: trái Núi cao đỉnh nhọn sườn dốc, phải Đồi thấp hơn đỉnh tròn sườn thoải.",
+    "en": "Split comparison: left Mountain tall sharp steep; right Hill lower rounded gentle."
+   }
+  },
+  "plateau": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,154 92,56 308,56 356,154\" fill=\"#d97706\" opacity=\"0.7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"56\" x2=\"308\" y2=\"56\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cao nguyên: cao và khá phẳng</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Plateau: high &amp; fairly flat</text></g></svg>",
+   "alt": {
+    "vi": "Vùng đất cao có mặt đỉnh bằng phẳng rộng lớn ghi Cao nguyên cao và khá phẳng.",
+    "en": "High land with a wide flat top labeled Plateau high and flat."
+   }
+  },
+  "river": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><polygon points=\"36,72 60,34 84,72\" fill=\"#94a3b8\"/><polygon points=\"62,72 90,28 118,72\" fill=\"#64748b\"/><path d=\"M68,62 Q112,86 76,112 Q122,128 156,136\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"12\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sông: chảy</text><text class=\"en\" x=\"103\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">River: flows</text></g><rect x=\"210\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"234\" y=\"38\" width=\"126\" height=\"96\" rx=\"14\" fill=\"#86efac\"/><ellipse cx=\"297\" cy=\"86\" rx=\"40\" ry=\"26\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hồ: kín bờ</text><text class=\"en\" x=\"297\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Lake: enclosed</text></g></svg>",
+   "alt": {
+    "vi": "Dòng sông chảy dài từ núi ra biển cạnh hồ tròn kín bờ có nhãn Sông nước chảy.",
+    "en": "Flowing river from mountains to sea beside an enclosed round lake labeled River flows and Lake enclosed."
+   }
+  },
+  "sea": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"352\" height=\"104\" rx=\"14\" fill=\"#0284c7\"/><path d=\"M44,86 Q76,66 108,86 Q140,106 172,86 Q204,66 236,86 Q268,106 300,86 Q332,66 356,86\" fill=\"none\" stroke=\"#bae6fd\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"172\" y=\"110\" width=\"14\" height=\"14\" fill=\"#fff\"/><rect x=\"206\" y=\"114\" width=\"12\" height=\"12\" fill=\"#fff\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đại dương: mênh mông, mặn</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Ocean: vast &amp; salty</text></g></svg>",
+   "alt": {
+    "vi": "Sóng đại dương xanh rộng kèm hạt muối nhỏ ghi Đại dương mênh mông nước mặn.",
+    "en": "Wide blue ocean waves with salt crystals labeled Ocean vast salty water."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-land-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi dạng bề mặt Trái Đất vào đúng nhóm: đất liền hay vùng nước.",
+     "en": "Sort each Earth surface feature into land or water body."
+    },
+    "explain": {
+     "vi": "Núi, đồi, cao nguyên, đồng bằng là đất liền; sông, hồ, biển và đại dương là vùng nước.",
+     "en": "Mountains, hills, plateaus, and plains are land; rivers, lakes, seas, and oceans are water."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Đất liền",
+       "en": "Land"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Vùng nước",
+       "en": "Water"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Cao nguyên",
+       "en": "Plateau"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"24,116 54,42 146,42 176,116\" fill=\"#d97706\" opacity=\"0.7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><line x1=\"54\" y1=\"42\" x2=\"146\" y2=\"42\" stroke=\"#94a3b8\" stroke-width=\"7\"/></svg>",
+      "alt": {
+       "vi": "Vùng đất cao có mặt trên phẳng rộng.",
+       "en": "High landmass with a wide flat top."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Cao nguyên là vùng đất cao, mặt khá phẳng thuộc phần đất liền.",
+       "en": "A plateau is a high, fairly flat land area."
+      }
+     },
+     {
+      "text": {
+       "vi": "Dòng sông",
+       "en": "River"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M16,18 L184,18 L184,122 L16,122 Z\" fill=\"#dcfce7\"/><path d=\"M40,18 Q126,50 70,80 Q134,102 162,122\" fill=\"none\" stroke=\"#86efac\" stroke-width=\"34\" stroke-linecap=\"round\"/><path d=\"M40,18 Q126,50 70,80 Q134,102 162,122\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"20\" stroke-linecap=\"round\"/><path d=\"M40,18 Q126,50 70,80 Q134,102 162,122\" fill=\"none\" stroke=\"#bae6fd\" stroke-width=\"4\" stroke-dasharray=\"10 8\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Dòng nước xanh uốn lượn chảy về biển.",
+       "en": "A winding blue river flowing toward the sea."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Sông là dòng nước chảy thường xuyên trên mặt đất.",
+       "en": "A river is a flowing body of water on land."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đồng bằng",
+       "en": "Plain"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"72\" width=\"168\" height=\"48\" rx=\"8\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"156\" cy=\"36\" r=\"14\" fill=\"#facc15\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"174.0\" y1=\"36.0\" x2=\"181.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"168.7\" y1=\"48.7\" x2=\"173.7\" y2=\"53.7\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"156.0\" y1=\"54.0\" x2=\"156.0\" y2=\"61.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"143.3\" y1=\"48.7\" x2=\"138.3\" y2=\"53.7\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"138.0\" y1=\"36.0\" x2=\"131.0\" y2=\"36.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"143.3\" y1=\"23.3\" x2=\"138.3\" y2=\"18.3\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"156.0\" y1=\"18.0\" x2=\"156.0\" y2=\"11.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"168.7\" y1=\"23.3\" x2=\"173.7\" y2=\"18.3\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Cánh đồng lúa xanh rộng bằng phẳng.",
+       "en": "A wide flat green rice plain."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Đồng bằng là vùng đất thấp, rộng và khá bằng phẳng.",
+       "en": "A plain is a low, wide, fairly flat land area."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đại dương",
+       "en": "Ocean"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"48\" width=\"168\" height=\"74\" rx=\"10\" fill=\"#0284c7\"/><path d=\"M32,82 Q60,68 88,82 Q116,96 144,82 Q162,72 174,82\" fill=\"none\" stroke=\"#bae6fd\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Mặt biển xanh mênh mông có sóng nhẹ.",
+       "en": "Vast blue sea with gentle waves."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Đại dương là vùng nước mặn khổng lồ bao phủ phần lớn Trái Đất.",
+       "en": "An ocean is a huge saltwater body covering most of Earth."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-height-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp bốn nơi theo độ cao từ thấp nhất đến cao nhất.",
+     "en": "Order these four landforms from lowest to highest."
+    },
+    "explain": {
+     "vi": "Từ thấp lên cao: đồng bằng thấp phẳng, đến đồi tròn thoải, đến cao nguyên cao phẳng, cao nhất là núi.",
+     "en": "From low to high: flat plain, rounded hill, high flat plateau, and tall peaked mountain."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Đồng bằng ven biển",
+       "en": "Coastal plain"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"92\" width=\"168\" height=\"32\" rx=\"6\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"16\" y1=\"120\" x2=\"184\" y2=\"120\" stroke=\"#94a3b8\" stroke-width=\"6\"/></svg>",
+      "alt": {
+       "vi": "Đồng bằng phẳng sát mực nước biển.",
+       "en": "Flat low plain right near sea level."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đồi thấp đỉnh tròn",
+       "en": "Low rounded hill"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,118 Q100,46 176,118 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/></svg>",
+      "alt": {
+       "vi": "Ngọn đồi xanh có đỉnh tròn và sườn thoải.",
+       "en": "Green hill with a rounded top and gentle slopes."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cao nguyên",
+       "en": "High plateau"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"24,118 52,44 148,44 176,118\" fill=\"#d97706\" opacity=\"0.7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><line x1=\"52\" y1=\"44\" x2=\"148\" y2=\"44\" stroke=\"#94a3b8\" stroke-width=\"6\"/></svg>",
+      "alt": {
+       "vi": "Cao nguyên cao có đỉnh phẳng rộng.",
+       "en": "Tall plateau with a wide flat summit."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đỉnh núi cao",
+       "en": "Tall mountain peak"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"24,122 100,22 176,122\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"82,46 100,22 118,46\" fill=\"#fff\"/></svg>",
+      "alt": {
+       "vi": "Ngọn núi cao chót vót đỉnh nhọn có mây vờn.",
+       "en": "Tall sharp-peaked mountain reaching the clouds."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Đồng bằng là vùng đất thấp và bằng phẳng nhất.",
+     "en": "A coastal plain is the lowest and flattest landform."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "explain",
+  "prompt": {
+   "vi": "Đồng bằng và cao nguyên có điểm nào giống nhau và điểm nào khác nhau?",
+   "en": "How are a plain and a plateau alike, and how are they different?"
+  },
+  "points": [
+   {
+    "vi": "Giống nhau: cả hai đều có bề mặt đất rộng và khá bằng phẳng.",
+    "en": "Alike: both have wide, fairly flat land surfaces."
+   },
+   {
+    "vi": "Khác nhau: đồng bằng nằm thấp, còn cao nguyên nằm trên cao.",
+    "en": "Different: a plain is low, while a plateau sits high up."
+   }
+  ],
+  "model": {
+   "vi": "Đồng bằng và cao nguyên giống nhau ở chỗ mặt đất đều khá bằng phẳng. Khác nhau là đồng bằng nằm thấp, còn cao nguyên nằm trên cao.",
+   "en": "Plains and plateaus are alike because both have fairly flat land. They differ in height: plains are low, while plateaus are high up."
+  },
+  "explain": {
+   "vi": "Để phân biệt các dạng địa hình, con cần nhìn cả hình dáng mặt đất lẫn độ cao của nó.",
+   "en": "Telling landforms apart takes checking both surface shape and elevation."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"18\" y=\"148\" width=\"144\" height=\"44\" rx=\"6\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2.5\"/><polygon points=\"236,192 260,68 372,68 386,192\" fill=\"#d97706\" opacity=\"0.7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><line x1=\"260\" y1=\"68\" x2=\"372\" y2=\"68\" stroke=\"#16a34a\" stroke-width=\"7\"/><circle cx=\"200\" cy=\"110\" r=\"24\" fill=\"#ea580c\"/><text x=\"200\" y=\"119\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Đồng bằng thấp xanh bên trái và cao nguyên cao phẳng bên phải.",
+    "en": "Low green plain on the left and high flat plateau on the right with a question mark between."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

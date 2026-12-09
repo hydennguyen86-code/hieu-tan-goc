@@ -698,3 +698,326 @@
   lesson.steps.summary.keyPoints = points.map(function (_, i) { return diagram(i); });
   KL.registerLesson(lesson);
 })();
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("c7-valence-read", {
+ "figures": {
+  "p-ferric": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"116\" y=\"128\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"700\" fill=\"#1e293b\">Fe<tspan dy=\"10\" font-size=\"24\">2</tspan><tspan dy=\"-10\">O</tspan><tspan dy=\"10\" font-size=\"24\">3</tspan></text><text x=\"148\" y=\"76\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#2563eb\">O(II)</text><text x=\"84\" y=\"76\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#ea580c\">Fe(?)</text><rect x=\"218\" y=\"54\" width=\"166\" height=\"106\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"301\" y=\"88\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\">An: \"Chỉ số 2 nên</text><text class=\"en\" x=\"301\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">An: \"Subscript 2,</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"301\" y=\"126\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\">Fe hoá trị II?\"</text><text class=\"en\" x=\"301\" y=\"143\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">so Fe is II?\"</text></g></svg>",
+   "alt": {
+    "vi": "Công thức Fe2O3 có O(II) kèm lời An hỏi Fe có hoá trị II vì chỉ số là 2.",
+    "en": "Formula Fe2O3 with O(II) and An asking if Fe has valence II because its subscript is 2."
+   }
+  },
+  "p-copper-change": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"34\" width=\"174\" height=\"152\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"105\" y=\"86\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#166534\">Cu₂O</text><text x=\"105\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Cu(I), O(II)</text><rect x=\"208\" y=\"34\" width=\"174\" height=\"152\" rx=\"14\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"295\" y=\"86\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#c2410c\">CuO</text><text x=\"295\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Cu(?), O(II)</text></svg>",
+   "alt": {
+    "vi": "Trái: Cu2O có O(II) và Cu(I); phải: CuO có O(II) và Cu(?).",
+    "en": "Left: Cu2O with O(II) and Cu(I); right: CuO with O(II) and Cu(?)."
+   }
+  },
+  "p-aluminium": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"222\" y=\"46\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">II</text><text x=\"200\" y=\"88\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">Al₂O₃</text><rect x=\"52\" y=\"122\" width=\"296\" height=\"64\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">? × 2  =  II × 3</text></svg>",
+   "alt": {
+    "vi": "Thẻ Al2O3 có O(II) phía trên và phép cân bằng ? × 2 = II × 3 bên dưới.",
+    "en": "Card Al2O3 with O(II) above and balance equation ? × 2 = II × 3 below."
+   }
+  },
+  "p-sulfur": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"178\" y=\"46\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">I</text><text x=\"200\" y=\"88\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">H₂S</text><rect x=\"52\" y=\"122\" width=\"296\" height=\"64\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">I × 2  =  ? × 1</text></svg>",
+   "alt": {
+    "vi": "Phân tử H2S có H(I) phía trên và phép cân bằng I × 2 = ? × 1 bên dưới.",
+    "en": "Card H2S with H(I) above and balance equation I × 2 = ? × 1 below."
+   }
+  },
+  "a-rust": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"64\" width=\"28\" height=\"72\" rx=\"4\" fill=\"#92400e\"/><polygon points=\"72,88 184,88 204,100 184,112 72,112\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"224\" y=\"42\" width=\"154\" height=\"126\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"301\" y=\"86\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#9a3412\">Fe₂O₃</text><text x=\"301\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">O(II) → Fe(?)</text></svg>",
+   "alt": {
+    "vi": "Chiếc đinh sắt phủ gỉ nâu đỏ có nhãn Fe2O3, O(II) suy ra Fe(?).",
+    "en": "Rusty brown iron nail labelled Fe2O3 with O(II) asking Fe(?)."
+   }
+  },
+  "a-smoke": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"34\" width=\"252\" height=\"152\" rx=\"16\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"172\" y=\"82\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"228\" y=\"82\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">II</text><text x=\"200\" y=\"134\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#1e3a8a\">CO₂</text></svg>",
+   "alt": {
+    "vi": "Phân tử khí CO2 với hoá trị O(II) ở trên và dấu hỏi trên đầu chữ C.",
+    "en": "Carbon dioxide CO2 with O(II) above O and a question mark above C."
+   }
+  }
+ },
+ "cards": {
+  "rule": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"42\" width=\"332\" height=\"136\" rx=\"16\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"200\" y=\"94\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#166534\">AₓBᵧ</text><text x=\"200\" y=\"146\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#15803d\">a = (b × y) : x</text></svg>",
+   "alt": {
+    "vi": "Công thức tính hoá trị a = (b × y) : x từ công thức hoá học AxBy.",
+    "en": "Formula to find valence a = (b × y) : x from chemical formula AxBy."
+   }
+  },
+  "count": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"82\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"700\" fill=\"#1e293b\">CO₂</text><line x1=\"176\" y1=\"94\" x2=\"120\" y2=\"128.3\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"114,132 118.3,125.7 121.6,131\" fill=\"#2563eb\"/><line x1=\"224\" y1=\"94\" x2=\"280\" y2=\"128.3\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"286,132 278.4,131 281.7,125.7\" fill=\"#ea580c\"/><text x=\"106\" y=\"166\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">C: x = 1</text><text x=\"294\" y=\"166\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#c2410c\">O: y = 2</text></svg>",
+   "alt": {
+    "vi": "Công thức CO2 chỉ rõ C không ghi chỉ số nghĩa là x = 1, O có y = 2.",
+    "en": "CO2 showing C has hidden subscript x = 1 and O has subscript y = 2."
+   }
+  },
+  "one": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"42\" width=\"174\" height=\"136\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"105\" y=\"96\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e40af\">H (I)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Luôn là I</text><text class=\"en\" x=\"105\" y=\"157\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Always I</text></g><rect x=\"208\" y=\"42\" width=\"174\" height=\"136\" rx=\"14\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"295\" y=\"96\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#991b1b\">O (II)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Luôn là II</text><text class=\"en\" x=\"295\" y=\"157\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Always II</text></g></svg>",
+   "alt": {
+    "vi": "Hai mốc chuẩn hay dùng nhất: H luôn có hoá trị I và O luôn có hoá trị II.",
+    "en": "Two key reference valences: H is always I and O is always II."
+   }
+  },
+  "example": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"28\" width=\"352\" height=\"58\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"66\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">SO₃ :  a × 1 = II × 3</text><line x1=\"200\" y1=\"92\" x2=\"200\" y2=\"119\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"200,126 196.9,119 203.2,119\" fill=\"#16a34a\"/><rect x=\"24\" y=\"132\" width=\"352\" height=\"60\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">a = 6  →  S (VI)</text></svg>",
+   "alt": {
+    "vi": "Tìm hoá trị S trong SO3: a × 1 = II × 3 suy ra S hoá trị VI.",
+    "en": "Example finding S valence in SO3: a × 1 = II × 3 gives S(VI)."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-read-valence-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Biết O có hoá trị II và H có hoá trị I. Xếp mỗi công thức theo hoá trị của nguyên tố còn lại.",
+     "en": "Given O(II) and H(I), sort each formula by the valence of the other element."
+    },
+    "explain": {
+     "vi": "Dùng quy tắc hoá trị a × x = b × y với mốc chuẩn H(I) và O(II), con tìm ngay hoá trị nguyên tố còn lại bằng phép chia đơn giản.",
+     "en": "Using a × x = b × y with standard H(I) and O(II), simple division immediately gives the other element's valence."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Hoá trị II",
+       "en": "Valence II"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Hoá trị III",
+       "en": "Valence III"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Hoá trị IV",
+       "en": "Valence IV"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "MgO (tìm hoá trị Mg)",
+       "en": "MgO (find Mg valence)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">MgO</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O(II)</text></svg>",
+      "alt": {
+       "vi": "Thẻ MgO với O hoá trị II.",
+       "en": "Card MgO with O(II)."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Trong MgO có a × 1 = II × 1 nên Mg mang hoá trị II.",
+       "en": "In MgO, a × 1 = II × 1, so Mg has valence II."
+      }
+     },
+     {
+      "text": {
+       "vi": "H₂S (tìm hoá trị S)",
+       "en": "H₂S (find S valence)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">H₂S</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">H(I)</text></svg>",
+      "alt": {
+       "vi": "Thẻ H2S với H hoá trị I.",
+       "en": "Card H2S with H(I)."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Trong H₂S có I × 2 = b × 1 nên S mang hoá trị II.",
+       "en": "In H₂S, I × 2 = b × 1, so S has valence II."
+      }
+     },
+     {
+      "text": {
+       "vi": "Al₂O₃ (tìm hoá trị Al)",
+       "en": "Al₂O₃ (find Al valence)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">Al₂O₃</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O(II)</text></svg>",
+      "alt": {
+       "vi": "Thẻ Al2O3 với O hoá trị II.",
+       "en": "Card Al2O3 with O(II)."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Trong Al₂O₃ có a × 2 = II × 3 = 6 nên a = 6 : 2 = III.",
+       "en": "In Al₂O₃, a × 2 = II × 3 = 6, so a = 6 : 2 = III."
+      }
+     },
+     {
+      "text": {
+       "vi": "NH₃ (tìm hoá trị N)",
+       "en": "NH₃ (find N valence)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">NH₃</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">H(I)</text></svg>",
+      "alt": {
+       "vi": "Thẻ NH3 với H hoá trị I.",
+       "en": "Card NH3 with H(I)."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Trong NH₃ có a × 1 = I × 3 nên N mang hoá trị III.",
+       "en": "In NH₃, a × 1 = I × 3, so N has valence III."
+      }
+     },
+     {
+      "text": {
+       "vi": "CO₂ (tìm hoá trị C)",
+       "en": "CO₂ (find C valence)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">CO₂</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O(II)</text></svg>",
+      "alt": {
+       "vi": "Thẻ CO2 với O hoá trị II.",
+       "en": "Card CO2 with O(II)."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Trong CO₂ có a × 1 = II × 2 = 4 nên C mang hoá trị IV.",
+       "en": "In CO₂, a × 1 = II × 2 = 4, so C has valence IV."
+      }
+     },
+     {
+      "text": {
+       "vi": "CH₄ (tìm hoá trị C)",
+       "en": "CH₄ (find C valence)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">CH₄</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">H(I)</text></svg>",
+      "alt": {
+       "vi": "Thẻ CH4 với H hoá trị I.",
+       "en": "Card CH4 with H(I)."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Trong CH₄ có a × 1 = I × 4 = 4 nên C mang hoá trị IV.",
+       "en": "In CH₄, a × 1 = I × 4 = 4, so C has valence IV."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-find-valence-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Sắp các bước tìm hoá trị của Phosphorus (P) trong hợp chất P₂O₅ (biết O có hoá trị II).",
+     "en": "Order the steps to find the valence of Phosphorus (P) in P₂O₅ (given O has valence II)."
+    },
+    "explain": {
+     "vi": "Theo quy tắc hoá trị: a × 2 = II × 5 = 10, suy ra a = 10 : 2 = 5, viết là hoá trị V.",
+     "en": "By the valence rule: a × 2 = II × 5 = 10, so a = 10 : 2 = 5, written as valence V."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Gọi hoá trị P là a",
+       "en": "Let P valence be a"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">P(a), O(II)</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">P₂O₅</text></svg>",
+      "alt": {
+       "vi": "P2O5 ghi a trên P và II trên O.",
+       "en": "P2O5 with a above P and II above O."
+      }
+     },
+     {
+      "text": {
+       "vi": "Viết đẳng thức a·2 = 2·5",
+       "en": "Write equation a·2 = 2·5"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">a × 2 = II × 5</text></svg>",
+      "alt": {
+       "vi": "Cân thăng bằng a × 2 = II × 5.",
+       "en": "Balanced equation a × 2 = II × 5."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tính ra a bằng 5",
+       "en": "Compute a equals 5"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">a = 10 : 2 = 5</text></svg>",
+      "alt": {
+       "vi": "Phép tính a = 10 : 2 = 5.",
+       "en": "Calculation a = 10 : 2 = 5."
+      }
+     },
+     {
+      "text": {
+       "vi": "Ghi P có hoá trị V",
+       "en": "State P has valence V"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">P (V)</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">P₂O₅</text></svg>",
+      "alt": {
+       "vi": "Thẻ kết quả P hoá trị V trong P2O5.",
+       "en": "Final card P has valence V in P2O5."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Bước đầu gọi hoá trị cần tìm của P là a và ghi sẵn hoá trị II của O.",
+     "en": "First denote the unknown valence of P as a and note O(II)."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Nhìn công thức gỉ sắt Fe₂O₃, bạn Hà nói: “Chữ Fe có chỉ số 2 nên sắt hoá trị II, còn O có chỉ số 3 nên oxygen hoá trị III.” Hà hiểu nhầm quy tắc nào?",
+   "en": "Looking at rust Fe₂O₃, Ha says: \"Fe has subscript 2 so iron has valence II, and O has subscript 3 so oxygen has valence III.\" What rule did Ha misunderstand?"
+  },
+  "points": [
+   {
+    "vi": "Chỉ số ở chân cho biết số nguyên tử trong phân tử, không phải hoá trị nguyên tố.",
+    "en": "Subscripts count atoms in a molecule; they are not the valence of that same element."
+   },
+   {
+    "vi": "Theo quy tắc hoá trị (a × x = b × y), hai tích bằng nhau, không lấy chỉ số làm hoá trị.",
+    "en": "The valence rule requires equal products (a × x = b × y), not copying subscripts as valences."
+   },
+   {
+    "vi": "Với O luôn hoá trị II: a × 2 = II × 3 = 6 nên sắt có hoá trị III (6 : 2 = 3).",
+    "en": "With O(II): a × 2 = II × 3 = 6, so iron actually has valence III (6 : 2 = 3)."
+   }
+  ],
+  "model": {
+   "vi": "Hà nhầm chỉ số nguyên tử với hoá trị. Trong Fe₂O₃, số 2 và 3 chỉ số nguyên tử Fe và O trong phân tử. Biết O luôn có hoá trị II, theo quy tắc hoá trị a × 2 = II × 3 = 6 nên hoá trị của sắt là 6 : 2 = III (bắt chéo với chỉ số của O, không phải chỉ số của Fe).",
+   "en": "Ha confused atom subscripts with valences. In Fe₂O₃, 2 and 3 count Fe and O atoms. Since O has valence II, the valence rule gives a × 2 = II × 3 = 6, so iron has valence 6 : 2 = III."
+  },
+  "explain": {
+   "vi": "Hoá trị được tìm từ đẳng thức tích (a × x = b × y), không bao giờ đọc thẳng từ chỉ số của chính nguyên tố đó.",
+   "en": "Valence is found from equal products (a × x = b × y), never read directly from an element's own subscript."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"126\" text-anchor=\"middle\" font-size=\"44\" font-weight=\"700\" fill=\"#1e293b\">Fe<tspan dy=\"10\" font-size=\"26\">2</tspan><tspan dy=\"-10\">O</tspan><tspan dy=\"10\" font-size=\"26\">3</tspan></text><path d=\"M196,150 C196,184 128,184 128,110 C128,60 158,54 166,76\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><polygon points=\"168,82 161,74 170,73\" fill=\"#2563eb\"/><path d=\"M258,150 C274,178 308,162 308,108 C308,60 248,54 236,76\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><polygon points=\"233,82 232,72 240,75\" fill=\"#ea580c\"/><circle cx=\"64\" cy=\"110\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"64\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"32\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">Suy hoá trị từ chỉ số?</text><text class=\"en\" x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Read valence from subscripts?</text></g></svg>",
+   "alt": {
+    "vi": "Công thức Fe2O3 có mũi tên nét đứt từ chỉ số 2, 3 lên Fe, O kèm dấu hỏi.",
+    "en": "Formula Fe2O3 with dashed arrows pointing from subscript 2 to Fe and 3 to O with ?."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

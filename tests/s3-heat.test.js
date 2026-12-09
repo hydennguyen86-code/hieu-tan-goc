@@ -68,7 +68,8 @@ test('steps: 4 tasks, 8 why blocks, 5 key points, 6 practice, 4 apply, 6 review 
   assert.equal(blocks.filter((b) => b.type === 'chain').length, 3);
   assert.equal(blocks.filter((b) => b.type === 'check').length, 1);
   assert.equal(steps.summary.keyPoints.length, 5);
-  assert.equal(steps.practice.questions.length, 6);
+  assert.equal(steps.practice.questions.length, 7);   // 6 + a drag game
+  assert.equal(steps.practice.questions[6].type, 'classify');
   assert.equal(steps.apply.questions.length, 4);
   assert.equal(steps.apply.questions[3].type, 'open', 'a-own: answer in your own words');
   assert.equal(steps.review.cards.length, 6);
@@ -90,7 +91,7 @@ test('no id is used twice, and every scored question has a legal kind', () => {
 });
 
 test('questions: mcq has exactly one correct, multi has 2 correct and 2 wrong, every option has feedback', () => {
-  const all = [checkOf('c-way'), ...steps.practice.questions, ...steps.apply.questions].filter((q) => q.type !== 'open');
+  const all = [checkOf('c-way'), ...steps.practice.questions, ...steps.apply.questions].filter((q) => !['open', 'classify', 'order'].includes(q.type));
   for (const q of all) {
     assert.ok(q.prompt.vi && q.prompt.en && q.explain.vi && q.explain.en, q.id + ' prompt + explain');
     assert.ok(q.options.length >= 3, q.id + ' has at least 3 options');

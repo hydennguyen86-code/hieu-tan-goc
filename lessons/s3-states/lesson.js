@@ -416,3 +416,150 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* Đã rà (2026-12): TNXH 3 KNTT không có bài này; khớp Khoa học 4 KNTT Bài 2, nên đây là bài mở rộng. */
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-states", {
+ "figures": {
+  "p-route": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"14\" width=\"104\" height=\"72\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"50\" y=\"24\" width=\"32\" height=\"30\" rx=\"5\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"66\" y=\"76\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1. Đá</text><line x1=\"122\" y1=\"50\" x2=\"142\" y2=\"50\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"150,50 140,45 140,55\" fill=\"#64748b\"/><rect x=\"154\" y=\"14\" width=\"108\" height=\"72\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M192,22 L196,52 L220,52 L224,22 Z\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><path d=\"M194,34 L196,51 L220,51 L222,34 Z\" fill=\"#38bdf8\"/><text x=\"208\" y=\"76\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2. Nước</text><line x1=\"266\" y1=\"50\" x2=\"284\" y2=\"50\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"292,50 282,45 282,55\" fill=\"#64748b\"/><rect x=\"296\" y=\"14\" width=\"90\" height=\"72\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M331,52 Q326,40 333,28 M341,50 Q336,38 343,26 M351,52 Q346,40 353,28\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"341\" y=\"76\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3. Hơi</text><line x1=\"341\" y1=\"90\" x2=\"341\" y2=\"104\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"341,112 336,102 346,102\" fill=\"#64748b\"/><rect x=\"14\" y=\"114\" width=\"174\" height=\"94\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"101\" y=\"146\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">Bước 3 → 4</text><text x=\"101\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">là gì?</text><text class=\"en\" x=\"101\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">What is step 3 → 4?</text><rect x=\"200\" y=\"114\" width=\"186\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M242,138 Q293,118 344,138 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"293\" cy=\"125\" r=\"4\" fill=\"#475569\"/><path d=\"M268,141 Q272,148 268,151 Q264,148 268,141 Z\" fill=\"#38bdf8\"/><path d=\"M293,141 Q297,148 293,151 Q289,148 293,141 Z\" fill=\"#38bdf8\"/><path d=\"M318,141 Q322,148 318,151 Q314,148 318,141 Z\" fill=\"#38bdf8\"/><text x=\"293\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4. Vung có</text><text x=\"293\" y=\"196\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">giọt nước</text></svg>",
+   "alt": {
+    "vi": "Bốn ô mũi tên tròn nối viên đá lạnh, nước lỏng, hơi bay lên, giọt nước đọng.",
+    "en": "Four cycle boxes showing ice, liquid water, rising vapor, and droplets on lid, with question mark."
+   }
+  },
+  "p-sort": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M64,74 Q58,62 64,50 Q70,38 64,28\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M76,74 Q70,62 76,50 Q82,38 76,28\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M88,74 Q82,62 88,50 Q94,38 88,28\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"76\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hơi nước</text><rect x=\"176\" y=\"26\" width=\"48\" height=\"44\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Viên đá</text><path d=\"M324,26 Q344,54 324,72 Q304,54 324,26 Z\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"324\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nước lỏng</text><rect x=\"20\" y=\"142\" width=\"110\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"75\" y=\"179\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Rắn</text><rect x=\"145\" y=\"142\" width=\"110\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"200\" y=\"179\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lỏng</text><rect x=\"270\" y=\"142\" width=\"110\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"325\" y=\"179\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Khí</text></svg>",
+   "alt": {
+    "vi": "Ba hình viên đá, cốc nước, làn hơi bốc lên phía trên ba ô trống Rắn, Lỏng, Khí.",
+    "en": "Three icons of ice, cup of water, and rising steam above three boxes labeled Solid, Liquid, Gas."
+   }
+  },
+  "p-steam": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"14\" width=\"290\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"165\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đám trắng là hơi nước?</text><text class=\"en\" x=\"165\" y=\"58\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">White cloud = vapor?</text></g><circle cx=\"352\" cy=\"45\" r=\"22\" fill=\"#ea580c\"/><text x=\"352\" y=\"54\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><rect x=\"34\" y=\"138\" width=\"94\" height=\"58\" rx=\"8\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M128,154 L164,136\" stroke=\"#94a3b8\" stroke-width=\"10\" stroke-linecap=\"round\"/><circle cx=\"238\" cy=\"134\" r=\"22\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"268\" cy=\"128\" r=\"26\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"296\" cy=\"138\" r=\"20\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/></svg>",
+   "alt": {
+    "vi": "Ấm đang đun có khoảng trong suốt sát vòi và đám trắng mờ xa hơn.",
+    "en": "Boiling kettle with clear gap at spout and white cloud further out, Lan asking if the white cloud is water vapor."
+   }
+  },
+  "p-cup": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><circle cx=\"200\" cy=\"38\" r=\"18\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"222.0\" y1=\"38.0\" x2=\"229.0\" y2=\"38.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"215.6\" y1=\"53.6\" x2=\"220.5\" y2=\"58.5\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"60.0\" x2=\"200.0\" y2=\"67.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"184.4\" y1=\"53.6\" x2=\"179.5\" y2=\"58.5\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"178.0\" y1=\"38.0\" x2=\"171.0\" y2=\"38.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"184.4\" y1=\"22.4\" x2=\"179.5\" y2=\"17.5\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"200.0\" y1=\"16.0\" x2=\"200.0\" y2=\"9.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"215.6\" y1=\"22.4\" x2=\"220.5\" y2=\"17.5\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M74,72 L80,158 L136,158 L142,72 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M76,96 L80,157 L136,157 L140,96 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><rect x=\"68\" y=\"64\" width=\"80\" height=\"10\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M258,72 L264,158 L320,158 L326,72 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M260,96 L264,157 L320,157 L324,96 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Sau 1 ngày: ?</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">After 1 day: ?</text></g></svg>",
+   "alt": {
+    "vi": "Hai cốc nước mực bằng nhau dưới nắng: trái đậy nắp kín.",
+    "en": "Two equal water cups in sun: left covered with lid, right open, labeled After 1 day ?."
+   }
+  },
+  "p-count": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"12\" y=\"70\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"70\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"26\" y=\"62\" width=\"62\" height=\"42\" rx=\"8\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"98\" y1=\"72\" x2=\"131.1\" y2=\"52.1\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"138,48 133,55.2 129.3,49\" fill=\"#2563eb\"/><line x1=\"98\" y1=\"94\" x2=\"131.1\" y2=\"113.9\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"138,118 129.3,117 133,110.8\" fill=\"#2563eb\"/><rect x=\"144\" y=\"24\" width=\"42\" height=\"52\" rx=\"6\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"144\" y=\"96\" width=\"42\" height=\"52\" rx=\"6\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"192\" y1=\"50\" x2=\"220\" y2=\"50\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"228,50 220,53.6 220,46.4\" fill=\"#16a34a\"/><line x1=\"192\" y1=\"122\" x2=\"220\" y2=\"122\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"228,122 220,125.6 220,118.4\" fill=\"#16a34a\"/><path d=\"M236,26 L242,70 L266,70 L272,26 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M238,39 L242,69 L266,69 L270,39 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><path d=\"M284,26 L290,70 L314,70 L320,26 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M286,39 L290,69 L314,69 L318,39 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><path d=\"M332,26 L338,70 L362,70 L368,26 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M334,39 L338,69 L362,69 L366,39 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><path d=\"M236,98 L242,142 L266,142 L272,98 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M238,111 L242,141 L266,141 L270,111 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><path d=\"M284,98 L290,142 L314,142 L320,98 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M286,111 L290,141 L314,141 L318,111 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><path d=\"M332,98 L338,142 L362,142 L368,98 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M334,111 L338,141 L362,141 L366,111 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Tất cả = ? cốc</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Total = ? cups</text></g></svg>",
+   "alt": {
+    "vi": "Một chiếc ấm rót sang 2 bình nước, mỗi bình rót ra 3 chiếc cốc.",
+    "en": "One kettle pouring into 2 pitchers, each pouring into 3 cups, labeled Total = ? cups."
+   }
+  },
+  "a-mirror": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"78\" y=\"24\" width=\"172\" height=\"168\" rx=\"16\" fill=\"#cbd5e1\" stroke=\"#2563eb\" stroke-width=\"4\"/><circle cx=\"122\" cy=\"72\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"164\" cy=\"96\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"204\" cy=\"68\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"142\" cy=\"134\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"192\" cy=\"142\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"324\" cy=\"108\" r=\"28\" fill=\"#ea580c\"/><text x=\"324\" y=\"119\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Gương phòng tắm mờ đục phủ đầy hạt nước li ti sau khi tắm nước nóng kèm dấu hỏi.",
+    "en": "Foggy bathroom mirror covered in tiny water droplets after a hot shower with a question mark."
+   }
+  }
+ },
+ "prompts": {
+  "p-steam": "Lan nói đám trắng bốc ra từ vòi ấm là hơi nước. Con sửa lại thế nào?"
+ },
+ "optionPics": {
+  "p-cup": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M28,42 L34,116 L74,116 L80,42 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M30,63 L34,115 L74,115 L78,63 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><rect x=\"24\" y=\"34\" width=\"60\" height=\"8\" rx=\"3\" fill=\"#2563eb\"/><path d=\"M120,42 L126,116 L166,116 L172,42 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M122,92 L126,115 L166,115 L170,92 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/></svg>",
+    "alt": {
+     "vi": "Cốc mở nắp có mực nước tụt thấp hơn hẳn cốc đậy nắp.",
+     "en": "Open cup has a much lower water level than the covered cup."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M28,42 L34,116 L74,116 L80,42 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M30,92 L34,115 L74,115 L78,92 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><rect x=\"24\" y=\"34\" width=\"60\" height=\"8\" rx=\"3\" fill=\"#2563eb\"/><path d=\"M120,42 L126,116 L166,116 L172,42 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M122,63 L126,115 L166,115 L170,63 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/></svg>",
+    "alt": {
+     "vi": "Cốc đậy nắp có mực nước tụt thấp hơn cốc mở nắp.",
+     "en": "Covered cup has a lower water level than the open cup."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M28,42 L34,116 L74,116 L80,42 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M30,63 L34,115 L74,115 L78,63 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><rect x=\"24\" y=\"34\" width=\"60\" height=\"8\" rx=\"3\" fill=\"#2563eb\"/><path d=\"M120,42 L126,116 L166,116 L172,42 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M122,63 L126,115 L166,115 L170,63 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/></svg>",
+    "alt": {
+     "vi": "Hai cốc vẫn giữ nguyên mực nước bằng nhau.",
+     "en": "Both cups keep the exact same water level."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "r-three": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"24\" width=\"116\" height=\"172\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"52\" y=\"48\" width=\"44\" height=\"44\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"74\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Rắn</text><text class=\"en\" x=\"74\" y=\"154\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Solid</text></g><rect x=\"142\" y=\"24\" width=\"116\" height=\"172\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M178,44 L184,96 L216,96 L222,44 Z\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><path d=\"M180,60 L184,95 L216,95 L220,60 Z\" fill=\"#38bdf8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lỏng</text><text class=\"en\" x=\"200\" y=\"154\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Liquid</text></g><rect x=\"268\" y=\"24\" width=\"116\" height=\"172\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M316,92 Q311,71 318,50 M326,90 Q321,69 328,48 M336,92 Q331,71 338,50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"326\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Khí</text><text class=\"en\" x=\"326\" y=\"154\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Gas</text></g></svg>",
+   "alt": {
+    "vi": "Ba ô ngang rõ ràng: Rắn đá lạnh, Lỏng nước uống, Khí hơi nước vô hình.",
+    "en": "Three horizontal cards: Solid ice, Liquid water, Gas invisible vapor."
+   }
+  },
+  "r-shape": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"48\" width=\"48\" height=\"48\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><path d=\"M172,42 L178,104 L222,104 L228,42 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M174,58 L178,103 L222,103 L226,58 Z\" fill=\"#38bdf8\" opacity=\"0.85\"/><circle cx=\"324\" cy=\"74\" r=\"34\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\" stroke-dasharray=\"6,5\"/><path d=\"M314,90 Q309,76 316,62 M324,88 Q319,74 326,60 M334,90 Q329,76 336,62\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Rắn giữ dáng · Lỏng, khí đổi dáng</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Solids keep shape · Liquids, gases change</text></g></svg>",
+   "alt": {
+    "vi": "Viên đá giữ nguyên khối vuông, nước lỏng đổi dáng theo cốc, hơi nước lan ra khắp phòng.",
+    "en": "Ice keeps its cube shape, liquid water takes cup shape, gas spreads everywhere."
+   }
+  },
+  "r-space": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M162,54 L168,140 L232,140 L238,54 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M164,61 L168,139 L232,139 L236,61 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><ellipse cx=\"200\" cy=\"118\" rx=\"20\" ry=\"12\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"116\" r=\"6\" fill=\"#38bdf8\"/><circle cx=\"264\" cy=\"116\" r=\"6\" fill=\"#38bdf8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cả 3 thể đều chiếm chỗ</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">All 3 states take space</text></g></svg>",
+   "alt": {
+    "vi": "Hòn sỏi thả vào cốc nước đầy làm nước tràn ra ngoài.",
+    "en": "Pebble dropped into full glass causing water to overflow, labeled Matter in all 3 states takes space."
+   }
+  },
+  "r-see": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"106\" width=\"84\" height=\"74\" rx=\"14\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2.5\"/><path d=\"M118,126 L144,106 L144,118 L118,138 Z\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"222\" cy=\"84\" r=\"18\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"244\" cy=\"76\" r=\"22\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"262\" cy=\"86\" r=\"16\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"154\" y1=\"54\" x2=\"170\" y2=\"90\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"172,96 165,90 173,86\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"132\" y=\"30\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Hơi nước vô hình</text><text class=\"en\" x=\"132\" y=\"48\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Invisible vapour</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"276\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">Đám trắng = giọt nhỏ</text><text class=\"en\" x=\"276\" y=\"176\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">White mist = droplets</text></g></svg>",
+   "alt": {
+    "vi": "Vòi ấm nước sôi có mũi tên chỉ khoảng trong suốt ghi Hơi nước không thấy.",
+    "en": "Boiling spout showing clear gap labeled Invisible vapor and white cloud labeled Tiny droplets."
+   }
+  },
+  "r-lid": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"96\" y=\"42\" width=\"208\" height=\"16\" rx=\"8\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><circle cx=\"152\" cy=\"70\" r=\"7\" fill=\"#0284c7\"/><circle cx=\"200\" cy=\"76\" r=\"8\" fill=\"#0284c7\"/><circle cx=\"248\" cy=\"70\" r=\"7\" fill=\"#0284c7\"/><line x1=\"176\" y1=\"134\" x2=\"176\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"176,94 179.6,102 172.4,102\" fill=\"#ea580c\"/><line x1=\"224\" y1=\"92\" x2=\"224\" y2=\"126\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"224,134 220.4,126 227.6,126\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngưng tụ: Khí → Lỏng</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Condense: Gas → Liquid</text></g></svg>",
+   "alt": {
+    "vi": "Hơi nước bay lên gặp vung lạnh đọng thành giọt nước rơi xuống ghi Ngưng tụ Khí sang Lỏng.",
+    "en": "Rising vapor hitting cool lid forming falling droplets labeled Condensation Gas to Liquid."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Trời nắng to, vũng nước ngoài sân tự cạn khô dù không ai lau. Nước đi đâu và sang thể nào?",
+   "en": "After rain on a sunny day, a puddle dries up on its own even though nobody wipes it. Where did the water go and into what state?"
+  },
+  "points": [
+   {
+    "vi": "Dưới nắng ấm, nước ở vũng bay hơi dần vào không khí.",
+    "en": "Under warm sunlight, puddle water evaporates into the air."
+   },
+   {
+    "vi": "Nước chuyển từ thể lỏng sang thể khí (hơi nước trong suốt).",
+    "en": "Water changes from liquid state to invisible gas (water vapour)."
+   }
+  ],
+  "model": {
+   "vi": "Nước không biến mất mà đã bay hơi vào không khí nhờ nắng ấm. Nước chuyển từ thể lỏng thành hơi nước ở thể khí.",
+   "en": "The water did not vanish; sunlight made it evaporate into the air. It changed from liquid water into invisible water vapour gas."
+  },
+  "explain": {
+   "vi": "Nước lỏng khi gặp nhiệt ấm sẽ bay hơi liên tục thành hơi nước vô hình trong không khí.",
+   "en": "Warmth makes liquid water evaporate steadily into invisible water vapour in the air."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"86\" cy=\"52\" r=\"22\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"112.0\" y1=\"52.0\" x2=\"119.0\" y2=\"52.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"104.4\" y1=\"70.4\" x2=\"109.3\" y2=\"75.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"78.0\" x2=\"86.0\" y2=\"85.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"67.6\" y1=\"70.4\" x2=\"62.7\" y2=\"75.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"52.0\" x2=\"53.0\" y2=\"52.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"67.6\" y1=\"33.6\" x2=\"62.7\" y2=\"28.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"26.0\" x2=\"86.0\" y2=\"19.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"104.4\" y1=\"33.6\" x2=\"109.3\" y2=\"28.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><ellipse cx=\"200\" cy=\"168\" rx=\"126\" ry=\"26\" fill=\"#60a5fa\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"160\" y1=\"146\" x2=\"160\" y2=\"104\" stroke=\"#93c5fd\" stroke-width=\"3.5\"/><polygon points=\"160,96 163.6,104 156.4,104\" fill=\"#93c5fd\"/><line x1=\"212\" y1=\"146\" x2=\"212\" y2=\"104\" stroke=\"#93c5fd\" stroke-width=\"3.5\"/><polygon points=\"212,96 215.6,104 208.4,104\" fill=\"#93c5fd\"/><line x1=\"264\" y1=\"146\" x2=\"264\" y2=\"104\" stroke=\"#93c5fd\" stroke-width=\"3.5\"/><polygon points=\"264,96 267.6,104 260.4,104\" fill=\"#93c5fd\"/><circle cx=\"342\" cy=\"62\" r=\"24\" fill=\"#ea580c\"/><text x=\"342\" y=\"71\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Vũng nước ngoài sân dưới Mặt Trời chói chang có mũi tên cong nhạt bay lên trời kèm dấu hỏi.",
+    "en": "Outdoor puddle under bright Sun with faint upward wavy arrows and a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

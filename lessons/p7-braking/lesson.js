@@ -550,3 +550,112 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("p7-braking", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"24\" width=\"368\" height=\"74\" rx=\"8\" fill=\"#e2e8f0\"/><rect x=\"16\" y=\"120\" width=\"368\" height=\"74\" rx=\"8\" fill=\"#e2e8f0\"/><rect x=\"28\" y=\"52\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"36,52 43,42 61,42 67,52\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"39\" cy=\"70\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"63\" cy=\"70\" r=\"6\" fill=\"#1e293b\"/><line x1=\"80\" y1=\"62\" x2=\"191\" y2=\"62\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"198,62 191,65.2 191,58.9\" fill=\"#16a34a\"/><circle cx=\"216\" cy=\"62\" r=\"10\" fill=\"#f97316\" stroke=\"#9a3412\" stroke-width=\"2\"/><text x=\"136\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">40 km/h · 20 m</text><rect x=\"28\" y=\"148\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"36,148 43,138 61,138 67,148\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"39\" cy=\"166\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"63\" cy=\"166\" r=\"6\" fill=\"#1e293b\"/><line x1=\"80\" y1=\"158\" x2=\"348\" y2=\"158\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><polygon points=\"356,158 348,161.6 348,154.4\" fill=\"#dc2626\"/><text x=\"218\" y=\"142\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">80 km/h · ? m</text></svg>",
+  "alt": {
+   "vi": "Hai làn khô: trên 40 km/h dừng 20 m, dưới 80 km/h đoạn phanh dấu hỏi.",
+   "en": "Two dry lanes: top 40 km/h stops in 20 m before a ball; bottom 80 km/h has a longer ? m braking path."
+  }
+ },
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"38\" width=\"174\" height=\"54\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"105\" y=\"71\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">40 km/h → 20 m</text><rect x=\"18\" y=\"114\" width=\"248\" height=\"54\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"142\" y=\"147\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">80 km/h → 40 m ?</text><circle cx=\"332\" cy=\"102\" r=\"24\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"332\" y=\"111\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Hai thanh dừng: 40 km/h ứng 20 m và 80 km/h ứng 40 m kèm dấu hỏi.",
+    "en": "Two stopping distance bars: 40 km/h gives 20 m and 80 km/h gives 40 m? with an orange question mark."
+   }
+  },
+  "p-connect": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"16\" y=\"96\" width=\"168\" height=\"34\" rx=\"6\" fill=\"#cbd5e1\"/><rect x=\"22\" y=\"92\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"30,92 37,82 55,82 61,92\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"33\" cy=\"110\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"57\" cy=\"110\" r=\"6\" fill=\"#1e293b\"/><rect x=\"130\" y=\"92\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"138,92 145,82 163,82 169,92\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"141\" cy=\"110\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"165\" cy=\"110\" r=\"6\" fill=\"#1e293b\"/><line x1=\"78\" y1=\"146\" x2=\"120\" y2=\"146\" stroke=\"#16a34a\" stroke-width=\"2\"/><polygon points=\"72,146 78,148.7 78,143.3\" fill=\"#16a34a\"/><polygon points=\"126,146 120,148.7 120,143.3\" fill=\"#16a34a\"/><text x=\"99\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#16a34a\">d</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Đường khô</text><text class=\"en\" x=\"100\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Dry road</text></g><rect x=\"216\" y=\"96\" width=\"168\" height=\"34\" rx=\"6\" fill=\"#93c5fd\"/><rect x=\"222\" y=\"92\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"230,92 237,82 255,82 261,92\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"233\" cy=\"110\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"257\" cy=\"110\" r=\"6\" fill=\"#1e293b\"/><rect x=\"330\" y=\"92\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"338,92 345,82 363,82 369,92\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"341\" cy=\"110\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"365\" cy=\"110\" r=\"6\" fill=\"#1e293b\"/><line x1=\"278\" y1=\"146\" x2=\"320\" y2=\"146\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"272,146 278,148.7 278,143.3\" fill=\"#dc2626\"/><polygon points=\"326,146 320,148.7 320,143.3\" fill=\"#dc2626\"/><text x=\"299\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">d (?)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Đường ướt</text><text class=\"en\" x=\"300\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Wet road</text></g></svg>",
+   "alt": {
+    "vi": "Trái: đường khô hai xe cách d; phải: đường ướt giữ nguyên tốc độ và khoảng cách d.",
+    "en": "Left: dry road two cars distance d apart; right: wet road same speed and distance d with ?."
+   }
+  },
+  "p-react": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"128\" width=\"368\" height=\"24\" rx=\"4\" fill=\"#cbd5e1\"/><rect x=\"34\" y=\"114\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"42,114 49,104 67,104 73,114\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"45\" cy=\"132\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"69\" cy=\"132\" r=\"6\" fill=\"#1e293b\"/><line x1=\"86\" y1=\"124\" x2=\"308\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"316,124 308,127.6 308,120.4\" fill=\"#ea580c\"/><circle cx=\"348\" cy=\"124\" r=\"14\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><text x=\"196\" y=\"52\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">v = 54 km/h</text><text x=\"196\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#15803d\">t = 1 s</text><text x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">s = ? m</text></svg>",
+   "alt": {
+    "vi": "Xe chạy 54 km/h, đồng hồ bấm giây 1 s phản ứng, đoạn đường đi được ghi ? m.",
+    "en": "Motorbike at 54 km/h with a 1 s stopwatch for reaction time and ? m distance."
+   }
+  },
+  "p-three": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"24\" width=\"368\" height=\"74\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"26\" y=\"52\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"34,52 41,42 59,42 65,52\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"37\" cy=\"70\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"61\" cy=\"70\" r=\"6\" fill=\"#1e293b\"/><line x1=\"82\" y1=\"62\" x2=\"161\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"168,62 161,65.2 161,58.9\" fill=\"#2563eb\"/><text x=\"272\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">30 km/h → 5 m</text><rect x=\"16\" y=\"120\" width=\"368\" height=\"74\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"26\" y=\"148\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"34,148 41,138 59,138 65,148\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"37\" cy=\"166\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"61\" cy=\"166\" r=\"6\" fill=\"#1e293b\"/><line x1=\"82\" y1=\"158\" x2=\"243\" y2=\"158\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><polygon points=\"250,158 243,161.2 243,154.9\" fill=\"#dc2626\"/><text x=\"316\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">×3 → ? m</text></svg>",
+   "alt": {
+    "vi": "Hai làn đường khô: làn trên 30 km/h phanh 5 m, làn dưới tốc độ gấp ba ghi ? m.",
+    "en": "Two dry lanes: top 30 km/h brakes in 5 m; bottom triple speed brakes in ? m."
+   }
+  },
+  "a-school": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"100\" cy=\"68\" r=\"30\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"5\"/><text x=\"100\" y=\"76\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">30</text><rect x=\"34\" y=\"114\" width=\"132\" height=\"32\" rx=\"4\" fill=\"#475569\"/><rect x=\"48\" y=\"120\" width=\"16\" height=\"20\" fill=\"#ffffff\"/><rect x=\"80\" y=\"120\" width=\"16\" height=\"20\" fill=\"#ffffff\"/><rect x=\"112\" y=\"120\" width=\"16\" height=\"20\" fill=\"#ffffff\"/><rect x=\"144\" y=\"120\" width=\"14\" height=\"20\" fill=\"#ffffff\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Cổng trường</text><text class=\"en\" x=\"100\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">School zone</text></g><circle cx=\"300\" cy=\"68\" r=\"30\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"5\"/><text x=\"300\" y=\"76\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">80</text><rect x=\"234\" y=\"114\" width=\"132\" height=\"32\" rx=\"4\" fill=\"#64748b\"/><line x1=\"244\" y1=\"130\" x2=\"356\" y2=\"130\" stroke=\"#fde047\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Đường lớn</text><text class=\"en\" x=\"300\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Highway</text></g></svg>",
+   "alt": {
+    "vi": "Cổng trường có biển hạn chế 30 km/h và vạch sang đường, cạnh đường cao tốc tốc độ cao hơn.",
+    "en": "School gate with 30 km/h limit sign and crosswalk beside a higher-speed highway."
+   }
+  }
+ },
+ "cards": {
+  "think-calc": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"48\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"42,48 49,38 67,38 73,48\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"45\" cy=\"66\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"69\" cy=\"66\" r=\"6\" fill=\"#1e293b\"/><line x1=\"90\" y1=\"58\" x2=\"348\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"356,58 348,61.6 348,54.4\" fill=\"#2563eb\"/><rect x=\"44\" y=\"106\" width=\"312\" height=\"84\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"140\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">s = v × t</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Đổi v ra m/s</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">Convert v to m/s</text></g></svg>",
+   "alt": {
+    "vi": "Xe đi thẳng đoạn phản ứng kèm công thức s phản ứng bằng v nhân t phản ứng.",
+    "en": "Car moving through reaction distance with formula reaction distance equals v times reaction time."
+   }
+  },
+  "double": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"28\" width=\"360\" height=\"68\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">v × 2 → Phản ứng × 2</text><text class=\"en\" x=\"200\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">v × 2 → Reaction × 2</text></g><rect x=\"20\" y=\"118\" width=\"360\" height=\"74\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">v × 2 → Phanh × 4 (2²)</text><text class=\"en\" x=\"200\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">v × 2 → Braking × 4 (2²)</text></g></svg>",
+   "alt": {
+    "vi": "So sánh tốc độ tăng gấp đôi: quãng đường phản ứng tăng 2 lần, quãng đường phanh tăng 4 lần.",
+    "en": "Doubling speed doubles reaction distance and quadruples braking distance."
+   }
+  },
+  "wet": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"142\" width=\"368\" height=\"24\" rx=\"4\" fill=\"#64748b\"/><rect x=\"16\" y=\"132\" width=\"368\" height=\"10\" rx=\"3\" fill=\"#38bdf8\"/><circle cx=\"96\" cy=\"96\" r=\"34\" fill=\"#1e293b\"/><circle cx=\"96\" cy=\"96\" r=\"14\" fill=\"#cbd5e1\"/><line x1=\"144\" y1=\"100\" x2=\"357\" y2=\"100\" stroke=\"#dc2626\" stroke-width=\"4\"/><polygon points=\"366,100 357,104.1 357,96\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"256\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Phanh dài hơn</text><text class=\"en\" x=\"256\" y=\"81\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Longer braking</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Đường ướt giảm ma sát</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Wet road lowers friction</text></g></svg>",
+   "alt": {
+    "vi": "Bánh xe trên mặt đường ướt có màng nước mỏng làm giảm ma sát, quãng đường phanh kéo dài.",
+    "en": "Wheel on wet road with a thin water film lowering friction and lengthening braking distance."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "what-if",
+  "prompt": {
+   "vi": "Khi trời mưa đường trơn, một người lái xe vẫn chạy đúng tốc độ như ngày nắng và giữ nguyên khoảng cách với xe trước. Vì sao cách lái đó rất nguy hiểm?",
+   "en": "On a wet, slippery road, a driver keeps the same speed and following distance as on a dry day. Why is this very dangerous?"
+  },
+  "points": [
+   {
+    "vi": "Đường ướt làm giảm ma sát giữa lốp xe và mặt đường nên quãng đường phanh dài ra nhiều.",
+    "en": "Wet roads cut friction between tyres and pavement, making braking distance much longer."
+   },
+   {
+    "vi": "Tầm nhìn khi mưa cũng kém hơn, dễ làm tăng thời gian phản ứng của người lái.",
+    "en": "Rain also lowers visibility, which can increase the driver's reaction time."
+   },
+   {
+    "vi": "Nếu giữ nguyên tốc độ và khoảng cách như ngày nắng, xe khó dừng kịp và dễ đâm xe trước.",
+    "en": "Keeping dry-day speed and gap leaves too little space to stop safely without a crash."
+   }
+  ],
+  "model": {
+   "vi": "Khi trời mưa, nước làm giảm lực ma sát giữa lốp và mặt đường nên quãng đường phanh dài ra nhiều, còn tầm nhìn kém cũng dễ làm chậm phản ứng. Nếu không giảm tốc độ và tăng khoảng cách an toàn, xe sẽ không dừng kịp khi xe trước phanh gấp.",
+   "en": "Rain reduces friction between tyres and the road, lengthening braking distance, while poor visibility can slow reaction time. Without slowing down and widening the gap, the vehicle may not stop in time."
+  },
+  "explain": {
+   "vi": "Quãng đường dừng xe gồm quãng đường phản ứng và quãng đường phanh; đường trơn làm quãng đường phanh tăng mạnh.",
+   "en": "Stopping distance equals reaction distance plus braking distance; slippery roads greatly increase braking distance."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"136\" width=\"368\" height=\"32\" rx=\"6\" fill=\"#93c5fd\"/><line x1=\"60\" y1=\"24\" x2=\"50\" y2=\"54\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"140\" y1=\"24\" x2=\"130\" y2=\"54\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"220\" y1=\"24\" x2=\"210\" y2=\"54\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"300\" y1=\"24\" x2=\"290\" y2=\"54\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><rect x=\"64\" y=\"118\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"72,118 79,108 97,108 103,118\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"75\" cy=\"136\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"99\" cy=\"136\" r=\"6\" fill=\"#1e293b\"/><rect x=\"224\" y=\"118\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"232,118 239,108 257,108 263,118\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"235\" cy=\"136\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"259\" cy=\"136\" r=\"6\" fill=\"#1e293b\"/><line x1=\"123\" y1=\"128\" x2=\"211\" y2=\"128\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"116,128 123,131.2 123,124.9\" fill=\"#ea580c\"/><polygon points=\"218,128 211,131.2 211,124.9\" fill=\"#ea580c\"/><circle cx=\"167\" cy=\"86\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"167\" y=\"94\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Trời mưa đường trơn</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Rainy slippery road</text></g></svg>",
+   "alt": {
+    "vi": "Hai ô tô chạy nối đuôi nhau dưới mưa trên mặt đường bóng nước kèm dấu hỏi.",
+    "en": "Two cars following closely in the rain on a wet road with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

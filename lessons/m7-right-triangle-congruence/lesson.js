@@ -327,3 +327,185 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-right-triangle-congruence", {
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-rt-case-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi cặp tam giác vuông vào đúng trường hợp bằng nhau của tam giác vuông.",
+     "en": "Sort each pair of right triangles into the matching congruence case."
+    },
+    "explain": {
+     "vi": "Tam giác vuông đã có sẵn góc 90°, nên chỉ cần thêm hai yếu tố phù hợp (hai cạnh góc vuông, cạnh huyền – góc nhọn, hoặc cạnh huyền – cạnh góc vuông).",
+     "en": "Right triangles already share a 90° angle, so two matching parts (two legs, hypotenuse–angle, or hypotenuse–leg) prove congruence."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Cạnh huyền – góc nhọn",
+       "en": "Hypotenuse – acute angle"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Cạnh huyền – cạnh góc vuông",
+       "en": "Hypotenuse – leg"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Hai cạnh góc vuông",
+       "en": "Two legs"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Chung huyền, bằng một góc nhọn",
+       "en": "Equal hypotenuse and acute angle"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"18,112 18,38 86,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M27,112 L27,103 L18,103\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"56.4\" y1=\"70.9\" x2=\"47.6\" y2=\"79.1\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M86,112 L73.7,98.8 A18,18 0 0 0 68,112 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"112,112 112,38 180,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M121,112 L121,103 L112,103\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"150.4\" y1=\"70.9\" x2=\"141.6\" y2=\"79.1\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M180,112 L167.7,98.8 A18,18 0 0 0 162,112 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Hai tam giác vuông đánh dấu bằng nhau ở cạnh huyền và một góc nhọn.",
+       "en": "Two right triangles with equal hypotenuse ticks and one equal acute angle."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Hai tam giác vuông có cạnh huyền và một góc nhọn bằng nhau thuộc trường hợp cạnh huyền – góc nhọn.",
+       "en": "Equal hypotenuse and one acute angle give the hypotenuse – acute angle case."
+      }
+     },
+     {
+      "text": {
+       "vi": "Hai thang bằng, cao bằng nhau",
+       "en": "Equal ladders at same height"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"28\" y1=\"24\" x2=\"28\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"28\" y1=\"36\" x2=\"84\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"118\" y1=\"24\" x2=\"118\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"118\" y1=\"36\" x2=\"174\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><text x=\"16\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">h</text><text x=\"106\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">h</text></svg>",
+      "alt": {
+       "vi": "Hai chiếc thang dài bằng nhau tựa vào tường ở cùng độ cao h.",
+       "en": "Two equal-length ladders leaning against walls at the same height h."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Thang là cạnh huyền, chiều cao tường là cạnh góc vuông, nên dùng cạnh huyền – cạnh góc vuông.",
+       "en": "The ladder is the hypotenuse and wall height is a leg, giving hypotenuse – leg."
+      }
+     },
+     {
+      "text": {
+       "vi": "Bằng hai cạnh góc vuông",
+       "en": "Two pairs of legs equal"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"18,112 18,38 86,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M27,112 L27,103 L18,103\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"24\" y1=\"75\" x2=\"12\" y2=\"75\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"49.5\" y1=\"106\" x2=\"49.5\" y2=\"118\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"54.5\" y1=\"106\" x2=\"54.5\" y2=\"118\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"112,112 112,38 180,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M121,112 L121,103 L112,103\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"118\" y1=\"75\" x2=\"106\" y2=\"75\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"143.5\" y1=\"106\" x2=\"143.5\" y2=\"118\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"148.5\" y1=\"106\" x2=\"148.5\" y2=\"118\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Hai tam giác vuông đánh dấu bằng nhau ở cả hai cặp cạnh góc vuông.",
+       "en": "Two right triangles with both pairs of legs marked equal."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Hai cạnh góc vuông bằng nhau kèm góc vuông xen giữa là trường hợp hai cạnh góc vuông (c.g.c).",
+       "en": "Two pairs of equal legs with the right angle between them give the two-legs case."
+      }
+     },
+     {
+      "text": {
+       "vi": "Huyền 5 cm, một góc 35°",
+       "en": "Hypotenuse 5 cm, angle 35°"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,114 28,24.4 156,114\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.2\"/><polyline points=\"28,100 42,100 42,114\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"116\" y=\"58\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text><text x=\"104\" y=\"106\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#1e293b\">35°</text></svg>",
+      "alt": {
+       "vi": "Hai tam giác vuông có cạnh huyền 5 cm và góc nhọn 35 độ.",
+       "en": "Two right triangles with hypotenuse 5 cm and acute angle 35 degrees."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Biết cạnh huyền 5 cm và góc nhọn 35° là đủ điều kiện cạnh huyền – góc nhọn.",
+       "en": "Matching 5 cm hypotenuse and 35° acute angle give hypotenuse – acute angle."
+      }
+     },
+     {
+      "text": {
+       "vi": "Huyền 10 cm, góc vuông 6",
+       "en": "Hypotenuse 10 cm, leg 6 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"36,112 36,30 162,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M46,112 L46,102 L36,102\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"116\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">10 cm</text><text x=\"18\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">6</text></svg>",
+      "alt": {
+       "vi": "Tam giác vuông ghi cạnh huyền 10 cm và một cạnh góc vuông 6 cm.",
+       "en": "Right triangle labeled hypotenuse 10 cm and one leg 6 cm."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Biết cạnh huyền 10 cm và một cạnh góc vuông 6 cm là trường hợp cạnh huyền – cạnh góc vuông.",
+       "en": "Equal 10 cm hypotenuse and 6 cm leg fit the hypotenuse – leg case."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cạnh góc vuông 3 và 4",
+       "en": "Legs 3 cm and 4 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,108 44,30 156,108\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M54,108 L54,98 L44,98\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"26\" y=\"74\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">4 cm</text></svg>",
+      "alt": {
+       "vi": "Tam giác vuông ghi hai cạnh góc vuông dài 3 cm và 4 cm.",
+       "en": "Right triangle labeled with two legs 3 cm and 4 cm."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Hai cặp cạnh góc vuông 3 cm và 4 cm bằng nhau là trường hợp hai cạnh góc vuông.",
+       "en": "Equal legs of 3 cm and 4 cm match the two-legs case."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Hai tam giác vuông ΔABC (vuông tại A) và ΔDEF (vuông tại D) có ∠B = ∠E = 40° và ∠C = ∠F = 50°. Nam kết luận hai tam giác bằng nhau. Nam sai ở đâu?",
+   "en": "Right triangles ΔABC (right at A) and ΔDEF (right at D) have ∠B = ∠E = 40° and ∠C = ∠F = 50°. Nam concludes they are congruent. Where is Nam wrong?"
+  },
+  "points": [
+   {
+    "vi": "Hai tam giác mới chỉ có ba cặp góc bằng nhau, chưa có cặp cạnh nào bằng nhau.",
+    "en": "The two triangles only share three equal angles, with no equal side lengths."
+   },
+   {
+    "vi": "Có thể phóng to hoặc thu nhỏ tam giác vuông mà vẫn giữ nguyên các góc 90°, 40°, 50°.",
+    "en": "A right triangle can be scaled up or down while keeping angles 90°, 40°, and 50°."
+   },
+   {
+    "vi": "Muốn kết luận bằng nhau, cần ít nhất một cặp cạnh tương ứng bằng nhau.",
+    "en": "Congruence requires at least one pair of corresponding equal sides."
+   }
+  ],
+  "model": {
+   "vi": "Nam sai vì hai tam giác vuông chỉ có các góc bằng nhau (90°, 40°, 50°) chứ chưa có cạnh nào bằng nhau. Ta có thể vẽ hai chiếc ê-ke cùng góc 40°, 50° nhưng một chiếc to, một chiếc nhỏ; muốn bằng nhau phải có thêm ít nhất một cặp cạnh bằng nhau.",
+   "en": "Nam is wrong because equal angles (90°, 40°, 50°) alone do not guarantee equal sizes. Two set squares can share those angles while one is bigger; congruence needs at least one pair of equal sides."
+  },
+  "explain": {
+   "vi": "Để hai tam giác bằng nhau, luôn cần ít nhất một cặp cạnh tương ứng bằng nhau.",
+   "en": "Congruent triangles always require at least one pair of corresponding sides to be equal."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,166 44,64 166,166\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polyline points=\"44,152 58,152 58,166\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"32\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"32\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"176\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"64\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\">50°</text><text x=\"110\" y=\"158\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\">40°</text><polygon points=\"234,166 234,64 356,166\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polyline points=\"234,152 248,152 248,166\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"222\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">D</text><text x=\"222\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">E</text><text x=\"366\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">F</text><text x=\"254\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\">50°</text><text x=\"300\" y=\"158\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\">40°</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">△ABC = △DEF ?</text></svg>",
+   "alt": {
+    "vi": "Hai tam giác vuông ABC và DEF cùng cỡ có góc 40 độ và 50 độ.",
+    "en": "Two same-sized right triangles ABC and DEF with 40° and 50° angles."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

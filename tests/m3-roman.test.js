@@ -66,7 +66,9 @@ test('đủ số lượng từng bước, practice có find-error + what-if, <= 
   const kinds = steps.practice.questions.map((q) => q.kind);
   assert.ok(kinds.includes('find-error') && kinds.includes('what-if'));
   assert.ok(kinds.filter((k) => k === 'compute').length <= 2, kinds.join(','));
-  assert.ok(steps.apply.questions.length >= 2 && steps.apply.questions.length <= 5);
+  const applyGraded = steps.apply.questions.filter((q) => q.type !== 'open');   // + one own-words question
+  assert.ok(applyGraded.length >= 2 && applyGraded.length <= 5);
+  assert.ok(steps.apply.questions.length - applyGraded.length <= 1);
   assert.ok(steps.apply.mission.vi.length > 10);
   assert.ok(steps.review.cards.length >= 5 && steps.review.cards.length <= 10);
 });

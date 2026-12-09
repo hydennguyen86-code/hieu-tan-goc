@@ -574,3 +574,105 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("p7-light-shadow", {
+ "figures": {
+  "p-beam": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"106\" width=\"56\" height=\"28\" rx=\"6\" fill=\"#475569\"/><polygon points=\"80,104 96,94 96,146 80,136\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/><polygon points=\"96,94 366,56 366,184 96,146\" fill=\"#fef9c3\" fill-opacity=\"0.7\"/><line x1=\"102\" y1=\"108\" x2=\"347\" y2=\"78.8\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"354,78 347.4,82 346.7,75.7\" fill=\"#eab308\"/><line x1=\"102\" y1=\"120\" x2=\"347\" y2=\"120\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"354,120 347,123.2 347,116.9\" fill=\"#eab308\"/><line x1=\"102\" y1=\"132\" x2=\"347\" y2=\"161.2\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"354,162 346.7,164.3 347.4,158\" fill=\"#eab308\"/><rect x=\"128\" y=\"18\" width=\"244\" height=\"52\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"250\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Chỉ có 3 tia sáng?</text><text class=\"en\" x=\"250\" y=\"59\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Only 3 rays exist?</text></g></svg>",
+   "alt": {
+    "vi": "Đèn pin chiếu chùm sáng rộng có 3 tia đại diện kèm câu hỏi của Nam.",
+    "en": "Torch shining a wide beam with three representative rays and Nam asking a question."
+   }
+  },
+  "p-point": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"60\" cy=\"110\" r=\"24\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><rect x=\"174\" y=\"76\" width=\"16\" height=\"68\" rx=\"4\" fill=\"#334155\"/><rect x=\"344\" y=\"34\" width=\"14\" height=\"152\" rx=\"3\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"60\" y1=\"86\" x2=\"344\" y2=\"56\" stroke=\"#eab308\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"60\" y1=\"134\" x2=\"344\" y2=\"164\" stroke=\"#eab308\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"116\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Đổi nguồn điểm</text><text class=\"en\" x=\"116\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Use a point source</text></g><circle cx=\"300\" cy=\"110\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"300\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Nguồn sáng rộng chiếu qua vật chắn tròn lên màn, mũi tên đổi sang nguồn điểm kèm dấu hỏi.",
+    "en": "Wide light source shining past a disc to a screen, switching to a point source with ?."
+   }
+  },
+  "p-screen": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"96\" cy=\"110\" r=\"22\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"68\" y1=\"110\" x2=\"34\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"26,110 34,106.4 34,113.6\" fill=\"#dc2626\"/><rect x=\"196\" y=\"76\" width=\"16\" height=\"68\" rx=\"4\" fill=\"#334155\"/><rect x=\"344\" y=\"34\" width=\"14\" height=\"152\" rx=\"3\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"292\" cy=\"110\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"292\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"96\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Kéo đèn lùi xa</text><text class=\"en\" x=\"96\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Move lamp back</text></g></svg>",
+   "alt": {
+    "vi": "Nguồn sáng rộng chiếu qua vật chắn lên màn, mũi tên kéo đèn lùi ra xa kèm dấu hỏi.",
+    "en": "Wide light source behind an obstacle with an arrow moving the lamp farther away and ?."
+   }
+  },
+  "a-eclipse": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"48\" cy=\"110\" r=\"34\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><circle cx=\"176\" cy=\"110\" r=\"14\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"316\" cy=\"110\" r=\"32\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><polygon points=\"176,96 346,56 346,164 176,124\" fill=\"#94a3b8\" fill-opacity=\"0.35\"/><polygon points=\"176,98 316,104 316,116 176,122\" fill=\"#1e293b\" fill-opacity=\"0.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"48\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#854d0e\">Mặt Trời</text><text class=\"en\" x=\"48\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" fill=\"#854d0e\">Sun</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"176\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#475569\">Mặt Trăng</text><text class=\"en\" x=\"176\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">Moon</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0369a1\">Trái Đất</text><text class=\"en\" x=\"316\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0369a1\">Earth</text></g></svg>",
+   "alt": {
+    "vi": "Mặt Trời, Mặt Trăng và Trái Đất thẳng hàng có vùng tối đen và vùng nửa tối xám.",
+    "en": "Sun, Moon, and Earth aligned showing dark umbra and grey penumbra on Earth."
+   }
+  }
+ },
+ "cards": {
+  "r-ray": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"100\" x2=\"360\" y2=\"100\" stroke=\"#ea580c\" stroke-width=\"5\"/><polygon points=\"214,100 194,88 194,112\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Tia sáng: đường truyền ánh sáng</text><text class=\"en\" x=\"200\" y=\"177\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Light ray: path of light</text></g></svg>",
+   "alt": {
+    "vi": "Đoạn thẳng vàng cam có mũi tên ở giữa hướng sang phải biểu diễn tia sáng.",
+    "en": "Orange-yellow straight line with a middle arrowhead pointing right representing a light ray."
+   }
+  },
+  "r-beam": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"24\" y1=\"62\" x2=\"108\" y2=\"62\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"114,62 108,64.7 108,59.3\" fill=\"#eab308\"/><line x1=\"24\" y1=\"92\" x2=\"108\" y2=\"92\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"114,92 108,94.7 108,89.3\" fill=\"#eab308\"/><line x1=\"24\" y1=\"122\" x2=\"108\" y2=\"122\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"114,122 108,124.7 108,119.3\" fill=\"#eab308\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"69\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Song song</text><text class=\"en\" x=\"69\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Parallel</text></g><line x1=\"150\" y1=\"56\" x2=\"240.4\" y2=\"89.9\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"246,92 239.4,92.4 241.3,87.4\" fill=\"#ea580c\"/><line x1=\"150\" y1=\"92\" x2=\"240\" y2=\"92\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"246,92 240,94.7 240,89.3\" fill=\"#ea580c\"/><line x1=\"150\" y1=\"128\" x2=\"240.4\" y2=\"94.1\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"246,92 241.3,96.6 239.4,91.6\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Hội tụ</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Converging</text></g><line x1=\"280\" y1=\"92\" x2=\"370.4\" y2=\"58.1\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"376,56 371.3,60.6 369.4,55.6\" fill=\"#2563eb\"/><line x1=\"280\" y1=\"92\" x2=\"370\" y2=\"92\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"376,92 370,94.7 370,89.3\" fill=\"#2563eb\"/><line x1=\"280\" y1=\"92\" x2=\"370.4\" y2=\"125.9\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"376,128 369.4,128.4 371.3,123.4\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Phân kì</text><text class=\"en\" x=\"328\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Diverging</text></g></svg>",
+   "alt": {
+    "vi": "Ba chùm sáng cạnh nhau: song song, hội tụ và phân kì.",
+    "en": "Three light beams side by side: parallel, converging, and diverging."
+   }
+  },
+  "r-dark": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"48\" cy=\"100\" r=\"8\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><polygon points=\"168,72 360,36 360,164 168,128\" fill=\"#1e293b\"/><circle cx=\"168\" cy=\"100\" r=\"28\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Vùng tối: không nhận ánh sáng</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Umbra: receives no light</text></g></svg>",
+   "alt": {
+    "vi": "Nguồn sáng nhỏ chiếu qua quả bóng tạo vùng tối đen hoàn toàn phía sau.",
+    "en": "Small light source shining past a ball creating a completely dark umbra behind it."
+   }
+  },
+  "r-partial": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"100\" r=\"26\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><polygon points=\"174,76 360,26 360,174 174,124\" fill=\"#cbd5e1\"/><polygon points=\"174,76 360,88 360,112 174,124\" fill=\"#1e293b\"/><circle cx=\"174\" cy=\"100\" r=\"24\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Vùng nửa tối: nhận một phần sáng</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">Penumbra: partial light</text></g></svg>",
+   "alt": {
+    "vi": "Nguồn sáng rộng chiếu qua bóng tạo vùng tối ở lõi và viền nửa tối xám nhạt xung quanh.",
+    "en": "Wide light source casting a dark umbra core surrounded by a lighter grey penumbra."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Trên bàn học, vì sao dùng đèn tuýp dài hoặc đèn học có chao tán sáng rộng lại ít bị bóng bàn tay che tối trang vở hơn so với một bóng đèn nhỏ xíu?",
+   "en": "At a study desk, why does a long tube lamp or wide diffuser cast less dark hand shadow on your notebook than a tiny bare bulb?"
+  },
+  "points": [
+   {
+    "vi": "Đèn tuýp dài hay chao tán sáng rộng là nguồn sáng rộng (nhiều điểm cùng phát sáng).",
+    "en": "A long tube or wide diffuser acts as an extended light source with many emitting points."
+   },
+   {
+    "vi": "Khi bàn tay che ánh sáng từ một đầu đèn, ánh sáng từ phần còn lại vẫn chiếu tới trang vở.",
+    "en": "When your hand blocks one part of the lamp, light from other parts still reaches the page."
+   },
+   {
+    "vi": "Nhờ đó vùng tối thu nhỏ lại và vùng nửa tối rộng ra, bóng tay mờ dịu không che tối chữ.",
+    "en": "Thus the dark umbra shrinks and the softer penumbra spreads, keeping text readable."
+   }
+  ],
+  "model": {
+   "vi": "Đèn tuýp dài hay chao rộng là nguồn sáng rộng. Khi bàn tay chắn tia sáng từ một phần đèn, ánh sáng từ các phần khác của đèn vẫn chiếu xuống trang vở nên chỉ tạo bóng nửa tối mờ nhạt, giúp mắt dễ nhìn hơn hẳn bóng đen gắt của đèn nhỏ.",
+   "en": "A long tube or wide diffuser is a broad light source. When your hand blocks light from one part, rays from other parts still reach the notebook, leaving only a soft penumbra instead of a harsh dark shadow."
+  },
+  "explain": {
+   "vi": "Nguồn sáng rộng tạo vùng nửa tối lớn và làm giảm vùng tối đậm phía sau vật cản.",
+   "en": "A broad light source creates a wide penumbra and reduces harsh dark shadows behind obstacles."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"100\" cy=\"36\" r=\"9\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><ellipse cx=\"100\" cy=\"96\" rx=\"22\" ry=\"12\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"42\" y=\"138\" width=\"116\" height=\"22\" rx=\"4\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"100\" cy=\"149\" rx=\"28\" ry=\"7\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Bóng đèn nhỏ</text><text class=\"en\" x=\"100\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">Small bulb</text></g><rect x=\"236\" y=\"28\" width=\"128\" height=\"14\" rx=\"7\" fill=\"#ffffff\" stroke=\"#eab308\" stroke-width=\"2.5\"/><ellipse cx=\"300\" cy=\"96\" rx=\"22\" ry=\"12\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"242\" y=\"138\" width=\"116\" height=\"22\" rx=\"4\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><ellipse cx=\"300\" cy=\"149\" rx=\"34\" ry=\"7\" fill=\"#cbd5e1\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Đèn tuýp dài</text><text class=\"en\" x=\"300\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">Long tube</text></g></svg>",
+   "alt": {
+    "vi": "Trái: đèn nhỏ rọi tay tạo bóng đậm trên vở; phải: đèn tuýp dài rọi tay tạo bóng mờ nhạt.",
+    "en": "Left: tiny bulb casts a sharp dark hand shadow; right: long tube lamp casts a soft faint shadow."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

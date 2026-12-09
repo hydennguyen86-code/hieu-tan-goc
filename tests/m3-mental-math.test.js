@@ -67,7 +67,7 @@ test('wrong "zero" options are exactly ten times too small or too big', () => {
     const q = question(qid), r = val(right(q).text.vi), wrong = q.options.filter((o) => !o.correct).map((o) => val(o.text.vi));
     for (const w of list) { assert.ok(wrong.includes(w), qid + ' has ' + w); assert.ok(w * 10 === r || w === r * 10 || w * 100 === r || w === r * 100, qid + ': ' + w + ' vs ' + r); }
   }
-  for (const q of questions) {
+  for (const q of questions.filter((x) => x.type === 'mcq')) {   // the drag games and the own-words question have no options
     const texts = q.options.map((o) => o.text.vi);
     assert.equal(new Set(texts).size, texts.length, q.id + ': options differ');
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id);

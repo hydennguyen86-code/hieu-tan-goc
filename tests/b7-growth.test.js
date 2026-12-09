@@ -71,7 +71,8 @@ test('the lesson validates and has the expected structure', () => {
   assert.equal(checks.length, 3);
   same(blocks.filter((b) => b.type === 'callout').map((b) => b.kind), ['myth', 'myth', 'myth', 'myth', 'model', 'warning']);
   assert.equal(practice.length, 7);
-  assert.equal(apply.length, 4);
+  assert.equal(apply.filter((x) => x.type !== 'open').length, 4);
+  assert.ok(apply.length <= 5, 'at most one own-words question added');
   assert.equal(kp.length, 6);
   assert.ok(steps.summary.links.some((l) => l.lesson === 'b7-photosynthesis'), 'summary links to photosynthesis');
   assert.ok(KL.nodeOrder.includes('b7-photosynthesis'));
@@ -787,7 +788,7 @@ test('p-frog-order: the four items follow lifeCycle("frog")', () => {
 test('numeric and classify and order questions carry feedback in both languages', () => {
   [].concat(checks, practice, apply).forEach((x) => {
     ['prompt'].forEach((k) => { assert.ok(x[k].vi.trim() && x[k].en.trim(), x.id + ' ' + k); });
-    assert.ok(['mcq', 'classify', 'order', 'numeric'].includes(x.type), x.id + ' type ' + x.type);
+    assert.ok(['mcq', 'classify', 'order', 'numeric', 'open'].includes(x.type), x.id + ' type ' + x.type);
     if (x.explain) assert.ok(x.explain.vi.trim() && x.explain.en.trim(), x.id + ' explain');
   });
 });

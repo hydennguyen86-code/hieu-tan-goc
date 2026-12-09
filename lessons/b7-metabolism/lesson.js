@@ -363,3 +363,184 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("b7-metabolism", {
+ "figures": {
+  "p-stop": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"110\" r=\"46\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"120\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#dc2626\">?</text><line x1=\"24\" y1=\"110\" x2=\"137\" y2=\"110\" stroke=\"#16a34a\" stroke-width=\"4\"/><polygon points=\"146,110 137,114.1 137,106\" fill=\"#16a34a\"/><line x1=\"254\" y1=\"110\" x2=\"367\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"4\"/><polygon points=\"376,110 367,114.1 367,106\" fill=\"#ea580c\"/><line x1=\"72\" y1=\"92\" x2=\"104\" y2=\"128\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"104\" y1=\"92\" x2=\"72\" y2=\"128\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"296\" y1=\"92\" x2=\"328\" y2=\"128\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"328\" y1=\"92\" x2=\"296\" y2=\"128\" stroke=\"#dc2626\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"82\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Thức ăn, O₂</text><text class=\"en\" x=\"82\" y=\"73\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Food, O₂</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"318\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">CO₂, chất thải</text><text class=\"en\" x=\"318\" y=\"73\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">CO₂, waste</text></g></svg>",
+   "alt": {
+    "vi": "Sinh vật ở giữa có mũi tên vào và ra đều bị gạch chéo đỏ kèm dấu hỏi.",
+    "en": "Organism in the centre with both incoming and outgoing arrows blocked by red Xs and a question mark."
+   }
+  },
+  "p-plant-in": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"346\" cy=\"46\" r=\"16\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"366\" y1=\"46\" x2=\"373\" y2=\"46\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"360\" y1=\"60\" x2=\"365\" y2=\"65\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"346\" y1=\"66\" x2=\"346\" y2=\"73\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"332\" y1=\"60\" x2=\"327\" y2=\"65\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"326\" y1=\"46\" x2=\"319\" y2=\"46\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"332\" y1=\"32\" x2=\"327\" y2=\"27\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"346\" y1=\"26\" x2=\"346\" y2=\"19\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"360\" y1=\"32\" x2=\"365\" y2=\"27\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"16\" y=\"150\" width=\"368\" height=\"54\" rx=\"8\" fill=\"#fef3c7\"/><line x1=\"200\" y1=\"150\" x2=\"200\" y2=\"70\" stroke=\"#15803d\" stroke-width=\"5\"/><ellipse cx=\"174\" cy=\"100\" rx=\"22\" ry=\"11\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"226\" cy=\"92\" rx=\"22\" ry=\"11\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><path d=\"M200,150 Q186,174 172,188 M200,150 Q214,174 228,188 M200,150 L200,192\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"3\"/><line x1=\"72\" y1=\"96\" x2=\"138\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"146,96 138,99.6 138,92.4\" fill=\"#2563eb\"/><line x1=\"72\" y1=\"174\" x2=\"154\" y2=\"174\" stroke=\"#0284c7\" stroke-width=\"3.5\"/><polygon points=\"162,174 154,177.6 154,170.4\" fill=\"#0284c7\"/><circle cx=\"46\" cy=\"96\" r=\"18\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"46\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">?</text><circle cx=\"46\" cy=\"174\" r=\"18\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"46\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0284c7\">?</text></svg>",
+   "alt": {
+    "vi": "Cây xanh dưới ánh nắng có hai mũi tên gắn dấu hỏi đi vào lá và rễ.",
+    "en": "Green plant under sunlight with two question-mark arrows entering its leaves and roots."
+   }
+  },
+  "p-run-hungry": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"118\" cy=\"56\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"118\" y1=\"72\" x2=\"108\" y2=\"124\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"114\" y1=\"88\" x2=\"148\" y2=\"102\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"114\" y1=\"88\" x2=\"86\" y2=\"108\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"108\" y1=\"124\" x2=\"140\" y2=\"164\" stroke=\"#1e293b\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"108\" y1=\"124\" x2=\"78\" y2=\"162\" stroke=\"#1e293b\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"144\" cy=\"54\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"152\" cy=\"66\" r=\"3.5\" fill=\"#38bdf8\"/><rect x=\"242\" y=\"54\" width=\"60\" height=\"114\" rx=\"8\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><rect x=\"258\" y=\"42\" width=\"28\" height=\"12\" rx=\"3\" fill=\"#334155\"/><rect x=\"250\" y=\"136\" width=\"44\" height=\"24\" rx=\"4\" fill=\"#ef4444\"/><line x1=\"272\" y1=\"72\" x2=\"272\" y2=\"118\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"272,126 268.4,118 275.6,118\" fill=\"#dc2626\"/><circle cx=\"344\" cy=\"110\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"344\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ chạy bộ toát mồ hôi bên cạnh thanh pin cơ thể tụt xuống kèm dấu hỏi.",
+    "en": "Child jogging and sweating next to a draining body battery icon with a question mark."
+   }
+  },
+  "p-error-pair": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"60\" width=\"154\" height=\"92\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"234\" y=\"60\" width=\"154\" height=\"92\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"188\" y=\"34\" width=\"24\" height=\"148\" rx=\"4\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"106\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"89\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Trao đổi chất</text><text class=\"en\" x=\"89\" y=\"118\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Metabolism</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"90\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Chuyển hoá</text><text class=\"en\" x=\"311\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Energy</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">năng lượng</text><text class=\"en\" x=\"311\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">conversion</text></g></svg>",
+   "alt": {
+    "vi": "Hai hộp Trao đổi chất và Chuyển hoá năng lượng bị tường ngăn cách kèm dấu hỏi cam.",
+    "en": "Metabolism and energy conversion boxes separated by a wall with an orange question mark."
+   }
+  },
+  "a-water-sport": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"56\" cy=\"46\" r=\"18\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><circle cx=\"196\" cy=\"70\" r=\"22\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.2\"/><rect x=\"174\" y=\"96\" width=\"44\" height=\"58\" rx=\"12\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"174\" y1=\"112\" x2=\"148\" y2=\"132\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"218\" y1=\"112\" x2=\"244\" y2=\"132\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"186\" y1=\"154\" x2=\"180\" y2=\"188\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"206\" y1=\"154\" x2=\"212\" y2=\"188\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M228,62 Q233,72 228,76 Q223,72 228,62 Z\" fill=\"#38bdf8\"/><path d=\"M238,78 Q243,88 238,92 Q233,88 238,78 Z\" fill=\"#38bdf8\"/><path d=\"M164,66 Q169,76 164,80 Q159,76 164,66 Z\" fill=\"#38bdf8\"/><circle cx=\"280\" cy=\"176\" r=\"16\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"280,166 287,172 284,180 276,180 273,172\" fill=\"#1e293b\"/><circle cx=\"338\" cy=\"84\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"338\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"112\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sau đá bóng</text><text class=\"en\" x=\"112\" y=\"199\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">After football</text></g></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ ướt mồ hôi dưới nắng sau giờ đá bóng bên cạnh quả bóng và dấu hỏi.",
+    "en": "Sweaty child in the sun after playing football beside a soccer ball and a question mark."
+   }
+  },
+  "a-sort-role": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"20\" width=\"174\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"196\" y=\"20\" width=\"194\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"10\" y1=\"74\" x2=\"184\" y2=\"74\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"196\" y1=\"74\" x2=\"390\" y2=\"74\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"97\" y=\"44\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">Trao đổi chất</text><text class=\"en\" x=\"97\" y=\"61\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Metabolism</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"293\" y=\"44\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#1e293b\">Chuyển hoá năng lượng</text><text class=\"en\" x=\"293\" y=\"61\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Energy conversion</text></g><circle cx=\"97\" cy=\"136\" r=\"22\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"97\" y=\"144\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#64748b\">?</text><circle cx=\"293\" cy=\"136\" r=\"22\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"293\" y=\"144\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#64748b\">?</text></svg>",
+   "alt": {
+    "vi": "Hai cột trống Trao đổi chất và Chuyển hoá năng lượng kèm dấu hỏi.",
+    "en": "Two empty columns for metabolism and energy conversion with question marks."
+   }
+  }
+ },
+ "cards": {
+  "def-metab": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"200\" cy=\"112\" rx=\"54\" ry=\"44\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"112\" r=\"16\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"20\" y1=\"112\" x2=\"128\" y2=\"112\" stroke=\"#16a34a\" stroke-width=\"4.5\"/><polygon points=\"138,112 128,116.5 128,107.5\" fill=\"#16a34a\"/><line x1=\"262\" y1=\"112\" x2=\"370\" y2=\"112\" stroke=\"#ea580c\" stroke-width=\"4.5\"/><polygon points=\"380,112 370,116.5 370,107.5\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lấy chất cần</text><text class=\"en\" x=\"78\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Take in</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Thải chất thừa</text><text class=\"en\" x=\"322\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Excrete</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e3a8a\">Tế bào / Cơ thể</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e3a8a\">Cell / Body</text></g></svg>",
+   "alt": {
+    "vi": "Tế bào ở giữa có mũi tên xanh lấy chất cần thiết và mũi tên cam thải chất thừa.",
+    "en": "Cell in the centre with blue input arrow for needed substances and orange output arrow for waste."
+   }
+  },
+  "def-energy": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"54\" width=\"114\" height=\"112\" rx=\"12\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"142\" y=\"54\" width=\"116\" height=\"112\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"276\" y=\"54\" width=\"114\" height=\"112\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"124\" y1=\"110\" x2=\"134\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"141,110 134,114 134,106\" fill=\"#334155\"/><line x1=\"258\" y1=\"110\" x2=\"268\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"275,110 268,114 268,106\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"67\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Quang</text><text class=\"en\" x=\"67\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Light</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"67\" y=\"130\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">năng</text><text class=\"en\" x=\"67\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">energy</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Hoá</text><text class=\"en\" x=\"200\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Chemical</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"130\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">năng</text><text class=\"en\" x=\"200\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">energy</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"333\" y=\"94\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#9a3412\">Cơ và nhiệt</text><text class=\"en\" x=\"333\" y=\"110\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">Motion and</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"333\" y=\"130\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#9a3412\">năng</text><text class=\"en\" x=\"333\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">heat</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ biến đổi quang năng Mặt Trời sang hoá năng thức ăn rồi thành cơ năng, nhiệt năng.",
+    "en": "Energy flow from solar light energy to food chemical energy to mechanical and heat energy."
+   }
+  },
+  "human-in-out": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"64\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"180\" y=\"84\" width=\"40\" height=\"58\" rx=\"12\" fill=\"#3b82f6\"/><line x1=\"190\" y1=\"142\" x2=\"188\" y2=\"184\" stroke=\"#1e3a8a\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"210\" y1=\"142\" x2=\"212\" y2=\"184\" stroke=\"#1e3a8a\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"22\" y1=\"114\" x2=\"159\" y2=\"114\" stroke=\"#16a34a\" stroke-width=\"4\"/><polygon points=\"168,114 159,118.1 159,110\" fill=\"#16a34a\"/><line x1=\"232\" y1=\"114\" x2=\"369\" y2=\"114\" stroke=\"#ea580c\" stroke-width=\"4\"/><polygon points=\"378,114 369,118.1 369,110\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"92\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Thức ăn, nước, O₂</text><text class=\"en\" x=\"92\" y=\"87\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Food, water, O₂</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"308\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">CO₂, chất thải</text><text class=\"en\" x=\"308\" y=\"87\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">CO₂, waste</text></g></svg>",
+   "alt": {
+    "vi": "Hình người ở giữa: mũi tên vào thức ăn, nước, O2; mũi tên ra CO2 và chất thải.",
+    "en": "Human in the centre taking in food, water, O2 and releasing CO2 and waste."
+   }
+  },
+  "plant-in-out": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M200,170 L200,82\" stroke=\"#15803d\" stroke-width=\"5\"/><ellipse cx=\"176\" cy=\"108\" rx=\"22\" ry=\"10\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.8\"/><ellipse cx=\"224\" cy=\"96\" rx=\"22\" ry=\"10\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.8\"/><line x1=\"138\" y1=\"90\" x2=\"164\" y2=\"100\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"170,102 160,103 163,95\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"72\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">CO₂, nước,</text><text class=\"en\" x=\"72\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">CO₂, water,</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"72\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">muối khoáng</text><text class=\"en\" x=\"72\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">minerals</text></g><line x1=\"234\" y1=\"98\" x2=\"264\" y2=\"88\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"270,86 263,93 260,85\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">O₂, hơi nước</text><text class=\"en\" x=\"330\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">O₂, vapour</text></g></svg>",
+   "alt": {
+    "vi": "Cây xanh ở giữa nhận CO2, nước, muối khoáng và thải ra O2, hơi nước.",
+    "en": "Green plant in the centre taking in CO2, water, minerals and releasing O2 and water vapour."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-energy-flow-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Sắp các chặng chuyển hoá năng lượng từ ánh sáng Mặt Trời cho đến khi con đạp xe tới trường.",
+     "en": "Order the energy conversion stages from sunlight to riding your bicycle to school."
+    },
+    "explain": {
+     "vi": "Năng lượng không tự sinh ra mà chuyển hoá liên tục: quang năng → hoá năng trong thức ăn → cơ năng và nhiệt năng khi cơ thể hoạt động.",
+     "en": "Energy is continuously converted: light energy → chemical energy in food → mechanical and heat energy during activity."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Mặt Trời chiếu quang năng",
+       "en": "Sunlight shines light energy on leaves"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"150\" cy=\"36\" r=\"14\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"168\" y1=\"36\" x2=\"175\" y2=\"36\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"163\" y1=\"49\" x2=\"168\" y2=\"54\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"54\" x2=\"150\" y2=\"61\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"137\" y1=\"49\" x2=\"132\" y2=\"54\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"132\" y1=\"36\" x2=\"125\" y2=\"36\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"137\" y1=\"23\" x2=\"132\" y2=\"18\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"18\" x2=\"150\" y2=\"11\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"163\" y1=\"23\" x2=\"168\" y2=\"18\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"16\" y=\"88\" width=\"168\" height=\"36\" rx=\"8\" fill=\"#4ade80\"/><line x1=\"132\" y1=\"54\" x2=\"100.5\" y2=\"82\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"96,86 98.7,80 102.3,84\" fill=\"#eab308\"/><line x1=\"150\" y1=\"58\" x2=\"143.6\" y2=\"80.2\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"142,86 141.1,79.5 146.2,81\" fill=\"#eab308\"/><line x1=\"48\" y1=\"108\" x2=\"48\" y2=\"80\" stroke=\"#15803d\" stroke-width=\"3\"/><line x1=\"76\" y1=\"108\" x2=\"76\" y2=\"78\" stroke=\"#15803d\" stroke-width=\"3\"/><line x1=\"104\" y1=\"108\" x2=\"104\" y2=\"80\" stroke=\"#15803d\" stroke-width=\"3\"/></svg>",
+      "alt": {
+       "vi": "Mặt Trời chiếu tia sáng xuống ruộng lúa xanh.",
+       "en": "Sun shining light rays down onto a green rice field."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cây lúa tích thành hoá năng",
+       "en": "Rice plants store chemical energy"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M84,122 Q86,62 128,34\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"4\"/><ellipse cx=\"102\" cy=\"58\" rx=\"9\" ry=\"5\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"1.5\"/><ellipse cx=\"116\" cy=\"48\" rx=\"9\" ry=\"5\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"1.5\"/><ellipse cx=\"132\" cy=\"44\" rx=\"9\" ry=\"5\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"1.5\"/><ellipse cx=\"108\" cy=\"72\" rx=\"9\" ry=\"5\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"1.5\"/><ellipse cx=\"122\" cy=\"64\" rx=\"9\" ry=\"5\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"1.5\"/></svg>",
+      "alt": {
+       "vi": "Bông lúa chín vàng chứa tinh bột.",
+       "en": "Ripe golden rice panicle rich in starch."
+      }
+     },
+     {
+      "text": {
+       "vi": "Phân giải cơm tạo năng lượng",
+       "en": "Body breaks down rice for energy"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M22,82 A30,22 0 0,0 82,82 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2\"/><ellipse cx=\"52\" cy=\"76\" rx=\"26\" ry=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"88\" y1=\"76\" x2=\"113\" y2=\"76\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"120,76 113,79.2 113,72.9\" fill=\"#2563eb\"/><circle cx=\"152\" cy=\"76\" r=\"26\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"76\" r=\"9\" fill=\"#3b82f6\"/></svg>",
+      "alt": {
+       "vi": "Bát cơm nối mũi tên vào tế bào cơ thể.",
+       "en": "Bowl of rice with an arrow leading into a body cell."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cơ bắp chuyển thành cơ năng",
+       "en": "Muscles turn it into cycling motion"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"114\" x2=\"180\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"3\"/><circle cx=\"64\" cy=\"96\" r=\"18\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3\"/><circle cx=\"136\" cy=\"96\" r=\"18\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"64\" y1=\"96\" x2=\"100\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"100\" y1=\"70\" x2=\"136\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"100\" y1=\"70\" x2=\"122\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"36\" r=\"11\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"100\" y1=\"47\" x2=\"96\" y2=\"74\" stroke=\"#ef4444\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Bạn học sinh đang đạp xe vui vẻ trên đường.",
+       "en": "Student happily riding a bicycle on the road."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Nguồn năng lượng ban đầu của chuỗi là quang năng từ ánh sáng Mặt Trời.",
+     "en": "The chain begins with light energy from the Sun reaching plant leaves."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Bình nói: “Chỉ khi con chạy nhảy thì cơ thể mới trao đổi chất và chuyển hoá năng lượng, còn lúc ngủ yên thì hai quá trình này dừng hẳn.” Bình sai ở đâu?",
+   "en": "Binh says: \"The body only exchanges matter and transforms energy when running, and both stop completely during sleep.\" Where is Binh wrong?"
+  },
+  "points": [
+   {
+    "vi": "Khi ngủ, tim vẫn đập, phổi vẫn thở và cơ thể vẫn giữ ấm nên vẫn cần năng lượng.",
+    "en": "During sleep, the heart beats, lungs breathe, and body warmth is maintained, all needing energy."
+   },
+   {
+    "vi": "Trao đổi chất và chuyển hoá năng lượng diễn ra liên tục suốt đời, chỉ chậm khi ngủ.",
+    "en": "Thus metabolism and energy conversion run continuously, only slowing down during sleep."
+   }
+  ],
+  "model": {
+   "vi": "Bình sai vì ngay cả khi ngủ yên, tim con vẫn đập, phổi vẫn hít thở, não vẫn hoạt động và cơ thể vẫn giữ ấm. Những hoạt động sống đó đều cần năng lượng, nên trao đổi chất và chuyển hoá năng lượng chỉ diễn ra chậm hơn chứ không bao giờ dừng hẳn.",
+   "en": "Binh is wrong because even while sleeping, the heart beats, lungs breathe, the brain works, and the body stays warm. All these life processes need energy, so metabolism only slows down and never stops."
+  },
+  "explain": {
+   "vi": "Trao đổi chất và chuyển hoá năng lượng diễn ra liên tục ở mọi sinh vật sống; dừng hẳn nghĩa là sinh vật chết.",
+   "en": "Metabolism and energy conversion run continuously in living organisms; stopping completely means death."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"52\" y=\"136\" width=\"210\" height=\"26\" rx=\"8\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"58\" y=\"118\" width=\"44\" height=\"18\" rx=\"6\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"114\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><path d=\"M90,114 Q96,118 102,114\" fill=\"none\" stroke=\"#78350f\" stroke-width=\"2\"/><path d=\"M112,118 Q182,102 252,136 L112,136 Z\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M62,36 A18,18 0 1,0 76,66 A14,14 0 1,1 62,36 Z\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/><circle cx=\"320\" cy=\"64\" r=\"24\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"320\" y1=\"64\" x2=\"320\" y2=\"48\" stroke=\"#334155\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"320\" y1=\"64\" x2=\"332\" y2=\"64\" stroke=\"#334155\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"320\" cy=\"136\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"320\" y=\"144\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"156\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đang ngủ yên</text><text class=\"en\" x=\"156\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Sound asleep</text></g></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ đang ngủ yên trên giường, bên trên có trăng, đồng hồ và dấu hỏi.",
+    "en": "Child sleeping peacefully in bed with a moon, clock, and question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

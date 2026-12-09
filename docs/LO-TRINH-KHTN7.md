@@ -8,24 +8,24 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-parts` đếm hạt và giải thích nguyên tử trung hòa | 10 | 2 | HK1×2 | 11 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-parts` đếm hạt và giải thích nguyên tử trung hòa | 11 | 2 | HK1×2 | 12 |
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-mass` khối lượng và mô hình nguyên tử | 3 | 2 | — | 4 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 8 | 2 | HK1×1 | 9 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 9 | 2 | HK1×1 | 10 |
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-table` đọc thông tin nguyên tố trong bảng tuần hoàn | 4 | 2 | — | 5 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 7 | 2 | — | 8 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 9 | 2 | — | 10 |
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance` phân loại chất và đọc công thức phân tử | 5 | 2 | — | 6 |
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | 2 | HK1×3 | 7 |
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance-properties` liên hệ liên kết với tính dẫn điện | 4 | 2 | — | 5 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 4 | 2 | — | 5 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 3 | 2 | — | 4 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 5 | 2 | — | 6 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 4 | 2 | — | 5 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | 2 | HK1×1 | 5 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 6 | 2 | — | 7 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 4 | 2 | HK1×1 | 5 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence-read | `c7-valence-from-formula` tìm hoá trị từ công thức | 8 | 2 | — | 9 |
-| Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 8 | 2 | — | 9 |
-| Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 8 | 2 | — | 9 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 5 | 2 | HK1×1 | 6 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence-read | `c7-valence-from-formula` tìm hoá trị từ công thức | 10 | 2 | — | 11 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 10 | 2 | — | 11 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 10 | 2 | — | 11 |
 
-16 kỹ năng, 92 câu bài đã gắn kỹ năng.
+16 kỹ năng, 105 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -33,8 +33,8 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt hoahoc7
 
 | Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
 |---|---|---|---|---|---|---|
-| K7-HOATRI-1 | Phân tử | Hoá trị và công thức | 1 | `c7-valence-from-formula` | 8 | — |
-| K7-HOATRI-2 | Phân tử | Viết công thức | 1 | `c7-formula-write-ratio`, `c7-formula-check-error` | 16 | — |
+| K7-HOATRI-1 | Phân tử | Hoá trị và công thức | 1 | `c7-valence-from-formula` | 11 | — |
+| K7-HOATRI-2 | Phân tử | Viết công thức | 1 | `c7-formula-write-ratio`, `c7-formula-check-error` | 22 | — |
 
 Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `c7-atom-parts`, `c7-atom-mass`, `c7-element-id`, `c7-element-table`, `c7-table-layout`, `c7-substance`, `c7-bond-model`, `c7-substance-properties`, `c7-bond-ion`, `c7-bond-share`, `c7-valence-read`, `c7-formula-build`, `c7-mass-percent`.
 
@@ -59,7 +59,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 |---|---|---|---|---|---|---|
 | Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-plan` lập và kiểm tra kế hoạch thí nghiệm | 9 | 2 | — | 10 |
 | Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-data` đọc và xử lý số đo | 3 | 2 | — | 4 |
-| Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 8 | 2 | HK1×2 | 9 |
+| Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 9 | 2 | HK1×2 | 10 |
 | Chương III · Tốc độ | p7-speed | `p7-speed-graph` đọc đồ thị quãng đường–thời gian | 6 | 2 | HK1×1 | 7 |
 | Chương III · Tốc độ | p7-braking | `p7-road-safety` tốc độ và khoảng cách an toàn | 15 | 2 | HK1×1 | 16 |
 | Chương IV · Âm thanh | p7-sound | `p7-sound-travel` nguồn âm và sự truyền âm | 10 | 2 | HK1×2 | 11 |
@@ -68,7 +68,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương IV · Âm thanh | p7-sound-reflection | `p7-noise` chọn cách giảm tiếng ồn | 7 | 2 | HK1×2 | 8 |
 | Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | 2 | HK1×1 | 7 |
 | Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 2 | HK1×1 | 10 |
-| Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 8 | 2 | HK1×2 | 9 |
+| Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 9 | 2 | HK1×2 | 10 |
 | Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 2 | — | 7 |
 | Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 2 | HK1×1, t1×3 | 9 |
 | Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 2 | HK1×2, t1×6 | 8 |
@@ -76,7 +76,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VI · Từ | p7-electromagnet | `p7-em-poles` xác định và đổi cực nam châm điện | 4 | 2 | — | 5 |
 | Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 13 | 2 | — | 14 |
 
-18 kỹ năng, 143 câu bài đã gắn kỹ năng.
+18 kỹ năng, 145 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -84,9 +84,9 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt vatly7 
 
 | Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
 |---|---|---|---|---|---|---|
-| K7-TOCDO-1 | Tốc độ | Đo và tính tốc độ | 1 | `p7-speed-calc` | 8 | — |
-| K7-TOCDO-2 | Tốc độ | Đồ thị quãng đường – thời gian | 1 | `p7-speed-graph` | 6 | — |
-| K7-TOCDO-3 | Tốc độ | An toàn giao thông | 1 | `p7-road-safety` | 15 | — |
+| K7-TOCDO-1 | Tốc độ | Đo và tính tốc độ | 1 | `p7-speed-calc` | 9 | — |
+| K7-TOCDO-2 | Tốc độ | Đồ thị quãng đường – thời gian | 1 | `p7-speed-graph` | 7 | — |
+| K7-TOCDO-3 | Tốc độ | An toàn giao thông | 1 | `p7-road-safety` | 16 | — |
 
 Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `p7-method-plan`, `p7-method-data`, `p7-force-friction`, `p7-sound-travel`, `p7-sound-pitch`, `p7-echo`, `p7-noise`, `p7-light-beam`, `p7-shadow`, `p7-reflect-law`, `p7-mirror`, `p7-magnet-poles`, `p7-magnet-field`, `p7-em-design`, `p7-em-poles`.
 
@@ -111,15 +111,15 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-exchange` trao đổi chất: sinh vật lấy gì vào, thải gì ra và vì sao cần nó | 4 | — | t1×1 | 3 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-energy` chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác | 4 | — | — | 3 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-energy` chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác | 5 | — | — | 4 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-equation` nguyên liệu và sản phẩm của quang hợp | 4 | — | t1×3, t2×4 | 3 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-leaf` vì sao lá là nơi quang hợp chính | 3 | — | t1×2 | 2 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-factors` các yếu tố ảnh hưởng đến quang hợp | 6 | — | HK1×3, t1×1, t2×5 | 5 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-factors` các yếu tố ảnh hưởng đến quang hợp | 7 | — | HK1×3, t1×1, t2×5 | 6 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-process` chất vào, chất ra và nơi diễn ra hô hấp tế bào | 4 | — | t1×1, t2×8 | 3 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-link` quan hệ giữa quang hợp và hô hấp | 5 | — | HK1×1, t2×1 | 4 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-store` dùng hô hấp để giải thích cách bảo quản nông sản | 5 | — | HK1×2, t2×4 | 4 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-water` vai trò của nước với cơ thể | 6 | — | t3×3 | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-diet` các nhóm chất dinh dưỡng và bữa ăn đủ chất | 5 | — | t3×1 | 4 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-diet` các nhóm chất dinh dưỡng và bữa ăn đủ chất | 6 | — | t3×1 | 5 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-vessels` đường đi của nước, chất khoáng và chất hữu cơ trong cây | 6 | — | t3×5 | 5 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-stomata` khí khổng và vai trò của thoát hơi nước | 7 | — | t3×6 | 6 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-gas` đường đi của khí oxygen và carbon dioxide trong cơ thể | 5 | — | t3×3 | 4 |
@@ -135,7 +135,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | — | t5×1 | 5 |
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 4 | — | t5×1 | 3 |
 
-24 kỹ năng, 124 câu bài đã gắn kỹ năng.
+24 kỹ năng, 127 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -143,13 +143,13 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 
 | Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
 |---|---|---|---|---|---|---|
-| K7-VS-1 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Khái quát trao đổi chất và chuyển hoá năng lượng: Vai trò trao đổi chất và chuyển hoá năng lượng | 2 | `b7-mt-exchange`, `b7-mt-energy` | 8 | — |
-| K7-VS-2 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Khái quát trao đổi chất và chuyển hoá năng lượng: Chuyển hoá năng lượng ở tế bào (Quang hợp; Hô hấp tế bào) | 8 | `b7-ps-equation`, `b7-ps-leaf`, `b7-ps-factors`, `b7-resp-process`, `b7-resp-link`, `b7-resp-store` | 28 | — |
-| K7-VS-3 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi khí | 3 | `b7-pt-stomata`, `b7-ae-gas` | 12 | — |
-| K7-VS-4 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi nước và các chất dinh dưỡng ở sinh vật | 13 | `b7-wn-water`, `b7-wn-diet`, `b7-pt-vessels`, `b7-ae-matter` | 25 | — |
-| K7-VS-5 | Cảm ứng ở sinh vật | Khái niệm cảm ứng; Cảm ứng ở thực vật; Cảm ứng ở động vật; Tập tính ở động vật: khái niệm, ví dụ minh hoạ; Vai trò cảm ứng đối với sinh vật | 7 | `b7-cu-plant`, `b7-cu-behaviour` | 13 | — |
-| K7-VS-6 | Sinh trưởng và phát triển ở sinh vật | Khái niệm sinh trưởng và phát triển; Cơ chế sinh trưởng ở thực vật và động vật; Các giai đoạn sinh trưởng và phát triển ở sinh vật; Các nhân tố ảnh hưởng – điều hoà sinh trưởng và các phương pháp điều khiển sinh trưởng, phát triển | 8 | `b7-gr-define`, `b7-gr-meristem`, `b7-gr-factors` | 14 | — |
-| K7-VS-7 | Sinh sản ở sinh vật | Khái niệm sinh sản ở sinh vật; Sinh sản vô tính; Sinh sản hữu tính; Các yếu tố ảnh hưởng đến sinh sản ở sinh vật; Điều hoà, điều khiển sinh sản ở sinh vật | 14 | `b7-rp-asexual`, `b7-rp-flower`, `b7-rp-control` | 15 | — |
+| K7-VS-1 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Khái quát trao đổi chất và chuyển hoá năng lượng: Vai trò trao đổi chất và chuyển hoá năng lượng | 2 | `b7-mt-exchange`, `b7-mt-energy` | 10 | — |
+| K7-VS-2 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Khái quát trao đổi chất và chuyển hoá năng lượng: Chuyển hoá năng lượng ở tế bào (Quang hợp; Hô hấp tế bào) | 8 | `b7-ps-equation`, `b7-ps-leaf`, `b7-ps-factors`, `b7-resp-process`, `b7-resp-link`, `b7-resp-store` | 30 | — |
+| K7-VS-3 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi khí | 3 | `b7-pt-stomata`, `b7-ae-gas` | 13 | — |
+| K7-VS-4 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi nước và các chất dinh dưỡng ở sinh vật | 13 | `b7-wn-water`, `b7-wn-diet`, `b7-pt-vessels`, `b7-ae-matter` | 26 | — |
+| K7-VS-5 | Cảm ứng ở sinh vật | Khái niệm cảm ứng; Cảm ứng ở thực vật; Cảm ứng ở động vật; Tập tính ở động vật: khái niệm, ví dụ minh hoạ; Vai trò cảm ứng đối với sinh vật | 7 | `b7-cu-plant`, `b7-cu-behaviour` | 14 | — |
+| K7-VS-6 | Sinh trưởng và phát triển ở sinh vật | Khái niệm sinh trưởng và phát triển; Cơ chế sinh trưởng ở thực vật và động vật; Các giai đoạn sinh trưởng và phát triển ở sinh vật; Các nhân tố ảnh hưởng – điều hoà sinh trưởng và các phương pháp điều khiển sinh trưởng, phát triển | 8 | `b7-gr-define`, `b7-gr-meristem`, `b7-gr-factors` | 15 | — |
+| K7-VS-7 | Sinh sản ở sinh vật | Khái niệm sinh sản ở sinh vật; Sinh sản vô tính; Sinh sản hữu tính; Các yếu tố ảnh hưởng đến sinh sản ở sinh vật; Điều hoà, điều khiển sinh sản ở sinh vật | 14 | `b7-rp-asexual`, `b7-rp-flower`, `b7-rp-control` | 16 | — |
 | K7-VS-8 | Cơ thể sinh vật là một thể thống nhất | Cơ thể sinh vật là một thể thống nhất | 1 | `b7-wb-organs`, `b7-wb-whole` | 10 | — |
 
 ### "Con đang ở đâu?" (8 câu)

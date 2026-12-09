@@ -400,3 +400,205 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* Vị trí trong chương trình (rà 05/12/2026): km = Toán 2 KNTT Bài 55 (ôn lại); mm = Toán 3 KNTT Bài 30 (tập một). */
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-km", {
+ "figures": {
+  "p-km-m": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"40\" y=\"56\" width=\"120\" height=\"108\" rx=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/><rect x=\"40\" y=\"56\" width=\"120\" height=\"32\" rx=\"12\" fill=\"#dc2626\"/><text x=\"100\" y=\"134\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#2563eb\">5 km</text><line x1=\"174\" y1=\"110\" x2=\"224\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"232,110 224,113.6 224,106.4\" fill=\"#ea580c\"/><rect x=\"244\" y=\"68\" width=\"120\" height=\"84\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"304\" y=\"120\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">? m</text></svg>",
+   "alt": {
+    "vi": "Cột mốc 5 km nối mũi tên sang ô ? m",
+    "en": "Milestone 5 km arrow to ? m"
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"34\" y=\"42\" width=\"260\" height=\"34\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"164\" y=\"67\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">1 km</text><rect x=\"34\" y=\"92\" width=\"260\" height=\"34\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"164\" y=\"117\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">1 000 m</text><text x=\"190\" y=\"178\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">1 km &gt; 1 000 m ?</text><circle cx=\"350\" cy=\"74\" r=\"22\" fill=\"#ea580c\"/><text x=\"350\" y=\"82\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Hai đoạn đường bằng nhau và lời Bi 1 km > 1 000 m",
+    "en": "Two equal road bars with Bi claiming 1 km > 1 000 m"
+   }
+  },
+  "p-unit": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><path d=\"M64,132 Q200,56 336,132\" fill=\"none\" stroke=\"#475569\" stroke-width=\"10\" stroke-linecap=\"round\"/><circle cx=\"64\" cy=\"132\" r=\"10\" fill=\"#dc2626\"/><circle cx=\"336\" cy=\"132\" r=\"10\" fill=\"#2563eb\"/><text x=\"76\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hà Nội</text><text x=\"322\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hải Phòng</text><circle cx=\"200\" cy=\"54\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"62\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Con đường nối Hà Nội và Hải Phòng kèm dấu hỏi đơn vị",
+    "en": "Road linking Ha Noi and Hai Phong with unit question"
+   }
+  },
+  "p-mm": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"70\" y=\"48\" width=\"84\" height=\"54\" rx=\"8\" fill=\"#fce7f3\" stroke=\"#db2777\" stroke-width=\"2.5\"/><rect x=\"50\" y=\"118\" width=\"300\" height=\"38\" rx=\"4\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"70\" y1=\"118\" x2=\"70\" y2=\"136\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"78\" y1=\"118\" x2=\"78\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"86\" y1=\"118\" x2=\"86\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"94\" y1=\"118\" x2=\"94\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"102\" y1=\"118\" x2=\"102\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"110\" y1=\"118\" x2=\"110\" y2=\"136\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"118\" y1=\"118\" x2=\"118\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"126\" y1=\"118\" x2=\"126\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"134\" y1=\"118\" x2=\"134\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"142\" y1=\"118\" x2=\"142\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"150\" y1=\"118\" x2=\"150\" y2=\"136\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"256\" y=\"86\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">10 ?</text></svg>",
+   "alt": {
+    "vi": "Cục tẩy cạnh thước chia vạch nhỏ ghi 10 ?",
+    "en": "Eraser beside ruler ticks labeled 10 ?"
+   }
+  },
+  "a-sign": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"76\" y=\"32\" width=\"248\" height=\"110\" rx=\"14\" fill=\"#2563eb\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><text x=\"200\" y=\"78\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#fff\">Sơn La</text><text x=\"200\" y=\"120\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fde047\">120 km</text><rect x=\"194\" y=\"142\" width=\"12\" height=\"58\" fill=\"#475569\"/></svg>",
+   "alt": {
+    "vi": "Biển báo xanh ghi Sơn La 120 km",
+    "en": "Blue road sign reading Son La 120 km"
+   }
+  },
+  "a-way": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"114\" x2=\"315\" y2=\"114\" stroke=\"#334155\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"114\" r=\"7\" fill=\"#2563eb\"/><text x=\"40\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhà</text><circle cx=\"250\" cy=\"114\" r=\"7\" fill=\"#16a34a\"/><text x=\"250\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chợ</text><circle cx=\"315\" cy=\"114\" r=\"7\" fill=\"#ea580c\"/><text x=\"336\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bưu điện</text><text x=\"145\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">2 km</text><text x=\"282\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">600 m</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Từ Nhà đến Bưu điện: ? m</text><text class=\"en\" x=\"200\" y=\"212\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Home to Post office: ? m</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ Nhà - Chợ 2 km - Bưu điện 600 m hỏi tổng mét",
+    "en": "Route Home - Market 2 km - Post 600 m asking total meters"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Bạn Bi viết 1 km > 1 000 m. Bi sai ở đâu?"
+ },
+ "optionPics": {
+  "p-unit": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"112\" height=\"64\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"66\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">km</text><rect x=\"96\" y=\"88\" width=\"8\" height=\"36\" fill=\"#475569\"/></svg>",
+    "alt": {
+     "vi": "Biển báo giao thông ghi km",
+     "en": "Green road sign labeled km"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"34\" width=\"156\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M36,34V52 M46,34V46 M56,34V46 M66,34V46 M76,34V46 M86,34V52 M96,34V46 M106,34V46 M116,34V46 M126,34V46 M136,34V52 M146,34V46 M156,34V46 M166,34V46\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"100\" y=\"86\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">mm</text></svg>",
+    "alt": {
+     "vi": "Thước chia vạch nhỏ ghi mm",
+     "en": "Ruler zoom showing mm"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"92\" cy=\"70\" r=\"42\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"3\"/><circle cx=\"92\" cy=\"70\" r=\"26\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"92\" y=\"102\" width=\"76\" height=\"12\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M108,102V108 M124,102V108 M140,102V108 M156,102V108\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"92\" y=\"79\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">m</text></svg>",
+    "alt": {
+     "vi": "Thước cuộn ghi m",
+     "en": "Tape measure labeled m"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "r-mm": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"34\" y=\"64\" width=\"332\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"67\" y1=\"64\" x2=\"67\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"100\" y1=\"64\" x2=\"100\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"133\" y1=\"64\" x2=\"133\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"166\" y1=\"64\" x2=\"166\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"199\" y1=\"64\" x2=\"199\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"232\" y1=\"64\" x2=\"232\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"265\" y1=\"64\" x2=\"265\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"298\" y1=\"64\" x2=\"298\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"331\" y1=\"64\" x2=\"331\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">1 m = 1 000 mm</text></svg>",
+   "alt": {
+    "vi": "Thước 1 m = 1 000 mm",
+    "en": "Meter stick showing 1 m = 1 000 mm"
+   }
+  },
+  "r-equal": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"40\" y=\"42\" width=\"320\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"200\" y=\"70\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">2 km</text><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"40\" y=\"134\" width=\"320\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">2 000 m</text></svg>",
+   "alt": {
+    "vi": "Hai đoạn đường bằng nhau 2 km = 2 000 m",
+    "en": "Two equal road bars 2 km = 2 000 m"
+   }
+  },
+  "r-zero": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"32\" y=\"74\" width=\"86\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"75\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">km</text><rect x=\"282\" y=\"74\" width=\"86\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"325\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">m</text><line x1=\"126\" y1=\"92\" x2=\"266\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"3\"/><polygon points=\"274,92 266,95.6 266,88.4\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thêm 000</text><text class=\"en\" x=\"200\" y=\"69\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Add 000</text></g><line x1=\"274\" y1=\"132\" x2=\"134\" y2=\"132\" stroke=\"#94a3b8\" stroke-width=\"3\"/><polygon points=\"126,132 134,128.4 134,135.6\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bỏ 000</text><text class=\"en\" x=\"200\" y=\"199\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Drop 000</text></g></svg>",
+   "alt": {
+    "vi": "Mũi tên đổi km sang m thêm 000 và ngược lại bỏ 000",
+    "en": "Arrows converting km to m (+000) and m to km (-000)"
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-len-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp bốn độ dài sau từ ngắn nhất đến dài nhất.",
+     "en": "Order these four lengths from shortest to longest."
+    },
+    "explain": {
+     "vi": "Đổi cùng đơn vị rồi xếp: 8 mm < 500 m < 1 200 m < 2 000 m.",
+     "en": "Convert to compare: 8 mm < 500 m < 1 200 m (1 km 200 m) < 2 000 m (2 km)."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "8 mm",
+       "en": "8 mm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"34\" width=\"172\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">8 mm</text></svg>",
+      "alt": {
+       "vi": "Hạt gạo nhỏ ghi 8 mm",
+       "en": "Tiny rice grain labeled 8 mm"
+      }
+     },
+     {
+      "text": {
+       "vi": "500 m",
+       "en": "500 m"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"34\" width=\"172\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">500 m</text></svg>",
+      "alt": {
+       "vi": "Đoạn đường ngắn ghi 500 m",
+       "en": "Short road labeled 500 m"
+      }
+     },
+     {
+      "text": {
+       "vi": "1 km 200 m",
+       "en": "1 km 200 m"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"34\" width=\"172\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 km 200 m</text></svg>",
+      "alt": {
+       "vi": "Biển chỉ đường ghi 1 km 200 m",
+       "en": "Road sign reading 1 km 200 m"
+      }
+     },
+     {
+      "text": {
+       "vi": "2 km",
+       "en": "2 km"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"34\" width=\"172\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">2 km</text></svg>",
+      "alt": {
+       "vi": "Cột mốc đường ghi 2 km",
+       "en": "Milestone labeled 2 km"
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Mi-li-mét rất bé, 8 mm nhỏ hơn nhiều so với 1 m.",
+     "en": "Millimetres are tiny, so 8 mm is much shorter than 1 m."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Nhà Hà cách trường 1 km 500 m, nhà Khôi cách 1 400 m. Nhà ai gần hơn? Vì sao?",
+   "en": "Ha lives 1 km 500 m from school. Khoi lives 1 400 m away. Whose home is closer? Explain how you compare."
+  },
+  "points": [
+   {
+    "vi": "Đổi 1 km 500 m thành 1 500 m để cùng đơn vị.",
+    "en": "Convert 1 km 500 m into 1 500 m to match units."
+   },
+   {
+    "vi": "Vì 1 400 m < 1 500 m nên nhà Khôi gần trường hơn.",
+    "en": "Since 1 400 m < 1 500 m, Khoi lives closer to school."
+   }
+  ],
+  "model": {
+   "vi": "Con đổi 1 km 500 m = 1 500 m. So sánh thấy 1 400 m bé hơn 1 500 m. Vậy nhà Khôi gần trường hơn nhà Hà.",
+   "en": "Convert 1 km 500 m to 1 500 m. Compare and see 1 400 m is less than 1 500 m. So Khoi lives closer to school."
+  },
+  "explain": {
+   "vi": "Muốn so sánh hai độ dài khác đơn vị, con phải đổi chúng về cùng một đơn vị trước.",
+   "en": "To compare two lengths in different units, always convert them to the same unit first."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"148,34 200,10 252,34\" fill=\"#fca5a5\" stroke=\"#b91c1c\" stroke-width=\"2\"/><rect x=\"152\" y=\"34\" width=\"96\" height=\"40\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"200\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Trường</text><polygon points=\"12,108 64,84 116,108\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"16\" y=\"108\" width=\"96\" height=\"40\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"64\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Nhà Hà</text><polygon points=\"274,108 332,84 390,108\" fill=\"#fdba74\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"278\" y=\"108\" width=\"108\" height=\"40\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"332\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Nhà Khôi</text><line x1=\"88\" y1=\"84\" x2=\"148\" y2=\"54\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"152,52 142,51 146,59\" fill=\"#2563eb\"/><line x1=\"308\" y1=\"84\" x2=\"252\" y2=\"54\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><polygon points=\"248,52 254,59 258,51\" fill=\"#ea580c\"/><text x=\"82\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">1 km 500 m</text><text x=\"320\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">1 400 m</text><circle cx=\"200\" cy=\"174\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"183\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "Trường ở giữa với khoảng cách nhà Hà 1 km 500 m và nhà Khôi 1 400 m",
+    "en": "School in center with Ha 1 km 500 m and Khoi 1 400 m"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

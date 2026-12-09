@@ -647,3 +647,163 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-real", {
+ "figures": {
+  "p-between": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"26\" y1=\"128\" x2=\"366\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"374,128 366,131.6 366,124.4\" fill=\"#1e293b\"/><circle cx=\"74\" cy=\"128\" r=\"5\" fill=\"#2563eb\"/><text x=\"74\" y=\"158\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"74\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#64748b\">9</text><circle cx=\"158\" cy=\"128\" r=\"5\" fill=\"#2563eb\"/><text x=\"158\" y=\"158\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">4</text><text x=\"158\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#64748b\">16</text><circle cx=\"242\" cy=\"128\" r=\"5\" fill=\"#2563eb\"/><text x=\"242\" y=\"158\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">5</text><text x=\"242\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#64748b\">25</text><circle cx=\"326\" cy=\"128\" r=\"5\" fill=\"#2563eb\"/><text x=\"326\" y=\"158\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"326\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#64748b\">36</text><rect x=\"150\" y=\"24\" width=\"100\" height=\"44\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"200\" y=\"54\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">√20  ?</text></svg>",
+   "alt": {
+    "vi": "Trục số có vạch 3, 4, 5, 6 kèm bình phương 9, 16, 25, 36 và căn 20 phía trên.",
+    "en": "Number line 3, 4, 5, 6 with squares 9, 16, 25, 36 below and sqrt(20) hovering above."
+   }
+  },
+  "p-round": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"184\" y1=\"128\" x2=\"212\" y2=\"128\" stroke=\"#2563eb\" stroke-width=\"4\"/><text x=\"200\" y=\"116\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"#1e293b\">3,14159</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">≈ ?</text></svg>",
+   "alt": {
+    "vi": "Số 3,14159 cỡ lớn chỉ gạch chân chữ số 4 hàng phần trăm.",
+    "en": "Large 3.14159 with only digit 4 in the hundredths place underlined."
+   }
+  },
+  "p-err": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"360\" height=\"152\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><circle cx=\"130\" cy=\"101\" r=\"14\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"130\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"118\" y=\"108\" text-anchor=\"end\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">√(9</text><text x=\"130\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">+</text><text x=\"142\" y=\"108\" text-anchor=\"start\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">16)  =  √9 + √16</text><text x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">=  3 + 4  =  7</text></svg>",
+   "alt": {
+    "vi": "Bài làm của Lan tách √(9 + 16) thành √9 + √16 kèm chấm hỏi cam trên dấu bằng.",
+    "en": "Lan work splitting sqrt(9 + 16) into sqrt(9) + sqrt(16) with an orange question mark above equals."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"30\" y1=\"134\" x2=\"362\" y2=\"134\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"370,134 362,137.6 362,130.4\" fill=\"#1e293b\"/><line x1=\"64\" y1=\"122\" x2=\"64\" y2=\"146\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"64\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2,3</text><line x1=\"336\" y1=\"122\" x2=\"336\" y2=\"146\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"336\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2,4</text><circle cx=\"200\" cy=\"134\" r=\"7\" fill=\"#2563eb\"/><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">2,35</text><circle cx=\"172\" cy=\"134\" r=\"7\" fill=\"#ea580c\"/><text x=\"172\" y=\"96\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#ea580c\">2,34 → ?</text></svg>",
+   "alt": {
+    "vi": "Trục số từ 2,3 đến 2,4 có chấm xanh ở 2,35 và chấm cam ở 2,34 kèm chấm hỏi.",
+    "en": "Zoomed number line from 2.3 to 2.4 showing blue dot at 2.35 and orange dot at 2.34."
+   }
+  },
+  "a-gym": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"136\" y=\"22\" width=\"128\" height=\"128\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"200\" y=\"92\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">S = 144 m²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">Chu vi = ? m</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"15\" fill=\"#dc2626\">Perimeter = ? m</text></g></svg>",
+   "alt": {
+    "vi": "Sàn thi đấu hình vuông xanh nhạt diện tích 144 m² và viền ghi Chu vi chấm hỏi.",
+    "en": "Light blue square gym floor with area S = 144 m² and perimeter question mark."
+   }
+  },
+  "a-line": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">√2 nằm đâu trên [1; 2]?</text><text class=\"en\" x=\"200\" y=\"59\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Where is √2 on [1; 2]?</text></g><line x1=\"28\" y1=\"134\" x2=\"364\" y2=\"134\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"372,134 364,137.6 364,130.4\" fill=\"#1e293b\"/><line x1=\"64\" y1=\"124\" x2=\"64\" y2=\"144\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"64\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0</text><line x1=\"200\" y1=\"124\" x2=\"200\" y2=\"144\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1</text><line x1=\"268\" y1=\"124\" x2=\"268\" y2=\"144\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"268\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#64748b\">1,5</text><line x1=\"336\" y1=\"124\" x2=\"336\" y2=\"144\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"336\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2</text></svg>",
+   "alt": {
+    "vi": "Trục số từ 0 đến 2 có trung điểm 1,5 hỏi vị trí căn 2 trên đoạn 1 đến 2.",
+    "en": "Number line from 0 to 2 with midpoint 1.5 asking where sqrt(2) lies on [1; 2]."
+   }
+  }
+ },
+ "cards": {
+  "myth-sqrt": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"180\" height=\"172\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2.5\"/><text x=\"104\" y=\"72\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">√(9 + 16)</text><text x=\"104\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">= √25 = 5</text><text x=\"104\" y=\"166\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#059669\">✓</text><rect x=\"206\" y=\"24\" width=\"180\" height=\"172\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"296\" y=\"72\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">√9 + √16</text><text x=\"296\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">= 3 + 4 = 7</text><text x=\"296\" y=\"166\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">✕</text></svg>",
+   "alt": {
+    "vi": "So sánh √(9 + 16) = 5 đúng bên trái với √9 + √16 = 7 sai bên phải.",
+    "en": "Comparison of sqrt(9+16) = 5 with check mark versus sqrt(9) + sqrt(16) = 7 crossed out."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-real-steps-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Một mảnh đất hình vuông có diện tích 50 m². Sắp các bước tìm chu vi mảnh đất rồi làm tròn đến hàng phần mười.",
+     "en": "A square plot has area 50 m². Order the steps to find its perimeter rounded to the nearest tenth."
+    },
+    "explain": {
+     "vi": "Tìm cạnh hình vuông bằng căn bậc hai √50 ≈ 7,071 m, nhân 4 được chu vi 28,284 m, rồi làm tròn ở bước cuối thành 28,3 m.",
+     "en": "Find the side √50 ≈ 7.071 m, multiply by 4 to get 28.284 m, and round at the end to 28.3 m."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Biểu diễn cạnh là √50",
+       "en": "Express side as √50"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"52\" y=\"20\" width=\"96\" height=\"80\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">S = 50 m²</text><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">a = √50</text></svg>",
+      "alt": {
+       "vi": "Hình vuông ghi diện tích S = 50 m² và cạnh a = √50.",
+       "en": "Square labeled area S = 50 m² and side a = sqrt(50)."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tìm gần đúng √50 ≈ 7,071",
+       "en": "Approximate √50 ≈ 7.071"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"160\" height=\"72\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">√50 ≈ 7,071...</text></svg>",
+      "alt": {
+       "vi": "Màn hình máy tính hiển thị √50 xấp xỉ 7,071.",
+       "en": "Calculator screen displaying sqrt(50) approximately 7.071."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nhân 4 tính chu vi",
+       "en": "Multiply by 4 for perimeter"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"42\" width=\"172\" height=\"56\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">4 · 7,071 = 28,284</text></svg>",
+      "alt": {
+       "vi": "Phép nhân 4 nhân 7,071 bằng 28,284.",
+       "en": "Multiplication 4 times 7.071 equals 28.284."
+      }
+     },
+     {
+      "text": {
+       "vi": "Làm tròn thành 28,3 m",
+       "en": "Round result to 28.3 m"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"56\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">28,284</text><line x1=\"100\" y1=\"66\" x2=\"100\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"100,92 97.3,86 102.7,86\" fill=\"#64748b\"/><text x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">28,3 m</text></svg>",
+      "alt": {
+       "vi": "Làm tròn 28,284 thành 28,3 m với chữ số 8 nổi bật.",
+       "en": "Rounding 28.284 to 28.3 m highlighting digit 8."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Từ diện tích hình vuông 50 m², bước đầu là viết cạnh bằng √50 m.",
+     "en": "From the square area 50 m², first express the side length as √50 m."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "explain",
+  "prompt": {
+   "vi": "Đường chéo viên gạch vuông cạnh 1 m dài √2 m. Vì sao √2 không viết được thành phân số nguyên a/b, và dạng thập phân của nó thế nào?",
+   "en": "Measuring the diagonal of a 1 m square tile gives √2 m. Why can √2 not be written as an integer fraction a/b, and what does its decimal form look like?"
+  },
+  "points": [
+   {
+    "vi": "√2 là số vô tỉ nên không thể viết dưới dạng phân số a/b với a, b nguyên.",
+    "en": "√2 is irrational, so it cannot be written as a fraction a/b of integers."
+   },
+   {
+    "vi": "Dạng thập phân của √2 là số thập phân vô hạn không tuần hoàn (1,4142135...).",
+    "en": "Its decimal form is infinite and non-repeating (1.4142135...)."
+   }
+  ],
+  "model": {
+   "vi": "√2 là số vô tỉ nên không viết được dưới dạng phân số a/b với a, b là số nguyên. Khi viết dưới dạng số thập phân, √2 là số thập phân vô hạn không tuần hoàn (1,4142135...), các chữ số kéo dài mãi mà không lặp theo chu kì.",
+   "en": "√2 is an irrational number, so it cannot be written as an integer fraction a/b. In decimal form, √2 is infinite and non-repeating (1.4142135...), continuing forever without a repeating cycle."
+  },
+  "explain": {
+   "vi": "Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn, khác hẳn số hữu tỉ.",
+   "en": "An irrational number has an infinite non-repeating decimal, unlike any rational number."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"32\" width=\"144\" height=\"144\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"116\" y1=\"176\" x2=\"260\" y2=\"32\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><text x=\"188\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1 m</text><text x=\"84\" y=\"110\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1 m</text><text x=\"322\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">√2 m</text></svg>",
+   "alt": {
+    "vi": "Viên gạch vuông cạnh 1 m tô đậm đường chéo ghi √2 m.",
+    "en": "1 m square tile with a bold diagonal labeled √2 m."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

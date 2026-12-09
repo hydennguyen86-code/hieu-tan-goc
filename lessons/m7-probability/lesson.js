@@ -502,3 +502,91 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-probability", {
+ "figures": {
+  "p-gambler": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"76\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"34\" y=\"101\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2</text><rect x=\"56\" y=\"76\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"72\" y=\"101\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">5</text><rect x=\"94\" y=\"76\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"110\" y=\"101\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3</text><rect x=\"132\" y=\"76\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"148\" y=\"101\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">6</text><rect x=\"170\" y=\"76\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"186\" y=\"101\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4</text><rect x=\"208\" y=\"76\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"224\" y=\"101\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2</text><rect x=\"246\" y=\"76\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"262\" y=\"101\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">5</text><rect x=\"284\" y=\"76\" width=\"32\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"300\" y=\"101\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3</text><rect x=\"330\" y=\"68\" width=\"52\" height=\"52\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"356\" y=\"103\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Lần thứ 9 ra mặt 1?</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Does roll 9 show a 1?</text></g></svg>",
+   "alt": {
+    "vi": "Chuỗi 8 lần gieo xúc xắc ra 2, 5, 3, 6, 4, 2, 5, 3 và lần 9 chấm hỏi.",
+    "en": "Sequence of 8 die rolls 2, 5, 3, 6, 4, 2, 5, 3 followed by roll 9 with question mark."
+   }
+  },
+  "p-equal": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M136,42 L264,42 L292,188 Q292,202 274,202 L126,202 Q108,202 108,188 Z\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"3\"/><circle cx=\"158\" cy=\"116\" r=\"18\" fill=\"#dc2626\"/><circle cx=\"200\" cy=\"108\" r=\"18\" fill=\"#dc2626\"/><circle cx=\"242\" cy=\"118\" r=\"18\" fill=\"#dc2626\"/><circle cx=\"176\" cy=\"162\" r=\"18\" fill=\"#2563eb\"/><circle cx=\"226\" cy=\"162\" r=\"18\" fill=\"#2563eb\"/></svg>",
+   "alt": {
+    "vi": "Túi vải mở miệng thấy rõ 3 viên bi đỏ và 2 viên bi xanh bằng nhau.",
+    "en": "Open cloth bag showing 3 red marbles and 2 blue marbles of identical size."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"144\" cy=\"112\" r=\"74\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M144,112 L144,38 A74,74 0 0,1 218,112 Z\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M144,112 L218,112 A74,74 0 0,1 144,186 Z\" fill=\"#dcfce7\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M144,112 L144,186 A74,74 0 0,1 70,112 Z\" fill=\"#fef3c7\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M144,112 L70,112 A74,74 0 0,1 144,38 Z\" fill=\"#fee2e2\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"178\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">1</text><text x=\"178\" y=\"152\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">2</text><text x=\"110\" y=\"152\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"110\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">4</text><line x1=\"144\" y1=\"112\" x2=\"144\" y2=\"66\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"144,58 147.6,66 140.4,66\" fill=\"#dc2626\"/><circle cx=\"144\" cy=\"112\" r=\"6\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"102\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#ea580c\">Tăng lên 8 ô?</text><text class=\"en\" x=\"310\" y=\"122\" text-anchor=\"middle\" font-size=\"15\" fill=\"#ea580c\">Split to 8 parts?</text></g></svg>",
+   "alt": {
+    "vi": "Hai vòng quay cạnh nhau: vòng trái 4 phần, vòng phải 8 phần đều chỉ ô số 1.",
+    "en": "Two spinners side by side: left with 4 equal sectors, right with 8 equal sectors."
+   }
+  },
+  "p-percent": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"136\" cy=\"112\" r=\"72\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M136,112 L136,40 A72,72 0 0,1 208,112 Z\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M136,112 L208,112 A72,72 0 1,1 136,40 Z\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"172\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">1/4</text><line x1=\"136\" y1=\"112\" x2=\"107.5\" y2=\"142.2\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"102,148 104.9,139.7 110.1,144.7\" fill=\"#dc2626\"/><circle cx=\"136\" cy=\"112\" r=\"6\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">1/4 = ? %</text><text class=\"en\" x=\"304\" y=\"127\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">1/4 = ? %</text></g></svg>",
+   "alt": {
+    "vi": "Vòng quay chia 4 phần bằng nhau đánh số 1 đến 4, tô nhẹ ô 2 kèm dấu chấm hỏi.",
+    "en": "Four-sector spinner numbered 1 to 4 with sector 2 highlighted and question percent."
+   }
+  },
+  "a-lots": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"52\" y=\"74\" width=\"296\" height=\"96\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"3\"/><rect x=\"74\" y=\"44\" width=\"50\" height=\"72\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"99\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">1</text><rect x=\"140\" y=\"44\" width=\"50\" height=\"72\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"165\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">2</text><rect x=\"206\" y=\"44\" width=\"50\" height=\"72\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"231\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">3</text><rect x=\"272\" y=\"44\" width=\"50\" height=\"72\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"297\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">4</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4 tổ bốc thăm</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">4 teams draw lots</text></g></svg>",
+   "alt": {
+    "vi": "Bốn lá thăm giống hệt nhau ghi 1, 2, 3, 4 đặt trong hộp của 4 tổ.",
+    "en": "Four identical paper lots numbered 1, 2, 3, 4 inside a box for 4 teams."
+   }
+  }
+ },
+ "cards": {
+  "one-over-k": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"44\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"48\" y=\"76\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">1</text><rect x=\"84\" y=\"44\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"108\" y=\"76\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">2</text><rect x=\"144\" y=\"44\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"168\" y=\"76\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">3</text><rect x=\"204\" y=\"44\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"228\" y=\"76\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">4</text><rect x=\"264\" y=\"44\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"288\" y=\"76\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">5</text><rect x=\"324\" y=\"44\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"348\" y=\"76\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#2563eb\">P = 1 / k</text></svg>",
+   "alt": {
+    "vi": "Sáu mặt xúc xắc xếp hàng ngang, khoanh tròn một mặt và công thức P = 1/k.",
+    "en": "Six equally likely die faces in a row with one circled above P = 1/k."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Vì sao gieo xúc xắc 6 mặt dùng được xác suất 1/6 mỗi mặt, còn rút bi từ túi 3 đỏ, 2 xanh lại không thể lấy 1/2 mỗi màu?",
+   "en": "Compare rolling a fair 6-sided die and drawing a marble from a bag of 3 red and 2 blue marbles. Why does 1/6 work per die face, while 1/2 does not work per colour?"
+  },
+  "points": [
+   {
+    "vi": "Xúc xắc cân đối có 6 mặt đồng khả năng nên mỗi mặt có xác suất 1/6.",
+    "en": "A fair die has 6 equally likely faces, so each face has probability 1/6."
+   },
+   {
+    "vi": "Trong túi, số bi đỏ (3) nhiều hơn bi xanh (2) nên hai màu không đồng khả năng.",
+    "en": "In the bag, 3 red vs 2 blue means the two colours are not equally likely."
+   },
+   {
+    "vi": "Muốn dùng quy tắc đồng khả năng, phải đếm theo 5 viên bi (đỏ 3/5, xanh 2/5).",
+    "en": "To use equal outcomes, count all 5 marbles (red 3/5, blue 2/5)."
+   }
+  ],
+  "model": {
+   "vi": "Xúc xắc cân đối có 6 mặt đồng khả năng nên mỗi mặt có xác suất 1/6. Còn trong túi có 3 bi đỏ và 2 bi xanh, khả năng rút trúng hai màu không bằng nhau nên không thể chia 1/2; phải tính trên 5 viên bi giống nhau (đỏ 3/5, xanh 2/5).",
+   "en": "A fair die has 6 equally likely faces, giving 1/6 each. In the bag, 3 red and 2 blue marbles make the two colours unequally likely, so we cannot use 1/2; counting the 5 equal marbles gives 3/5 red and 2/5 blue."
+  },
+  "explain": {
+   "vi": "Chỉ chia đều 1/k khi k kết quả thật sự có khả năng xảy ra như nhau.",
+   "en": "Only divide evenly as 1/k when all k outcomes are truly equally likely."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"56\" y=\"64\" width=\"84\" height=\"84\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"78\" cy=\"86\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"118\" cy=\"86\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"98\" cy=\"106\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"78\" cy=\"126\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"118\" cy=\"126\" r=\"6\" fill=\"#1e293b\"/><path d=\"M236,52 L344,52 L364,174 Q364,186 348,186 L232,186 Q216,186 216,174 Z\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.5\"/><circle cx=\"256\" cy=\"106\" r=\"14\" fill=\"#dc2626\"/><circle cx=\"290\" cy=\"102\" r=\"14\" fill=\"#dc2626\"/><circle cx=\"324\" cy=\"108\" r=\"14\" fill=\"#dc2626\"/><circle cx=\"272\" cy=\"148\" r=\"14\" fill=\"#2563eb\"/><circle cx=\"310\" cy=\"148\" r=\"14\" fill=\"#2563eb\"/></svg>",
+   "alt": {
+    "vi": "Bên trái con xúc xắc 6 mặt cân đối, bên phải túi có 3 bi đỏ và 2 bi xanh.",
+    "en": "Fair 6-sided die on the left beside a bag with 3 red and 2 blue marbles on the right."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

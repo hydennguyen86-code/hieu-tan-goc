@@ -60,7 +60,7 @@ test('question ids and review card ids are unique; every option carries bilingua
   const ids = plain(qs.map((q) => q.id));
   assert.equal(new Set(ids).size, ids.length, 'question ids are unique');
   assert.ok(ids.length >= 9, 'the lesson asks at least nine scored questions');
-  qs.forEach((q) => {
+  qs.filter((q) => !['open', 'classify', 'order'].includes(q.type)).forEach((q) => {   // games and the own-words question have no options
     assert.ok(q.options.length >= 3, q.id + ': at least three options');
     q.options.forEach((o, i) => {
       assert.ok(o.text && o.text.vi && o.text.en, q.id + '/' + i + ': option text is bilingual');

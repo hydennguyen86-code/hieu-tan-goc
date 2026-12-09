@@ -469,3 +469,108 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-climate-zones", {
+ "figures": {
+  "p-count": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><defs><clipPath id=\"globeClip2\"><circle cx=\"200\" cy=\"88\" r=\"68\"/></clipPath></defs><g clip-path=\"url(#globeClip2)\"><rect x=\"128\" y=\"20\" width=\"144\" height=\"24\" fill=\"#bae6fd\"/><rect x=\"128\" y=\"44\" width=\"144\" height=\"26\" fill=\"#bbf7d0\"/><rect x=\"128\" y=\"70\" width=\"144\" height=\"36\" fill=\"#fed7aa\"/><rect x=\"128\" y=\"106\" width=\"144\" height=\"26\" fill=\"#bbf7d0\"/><rect x=\"128\" y=\"132\" width=\"144\" height=\"24\" fill=\"#bae6fd\"/></g><circle cx=\"200\" cy=\"88\" r=\"68\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"132\" y1=\"88\" x2=\"268\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"332\" cy=\"54\" r=\"22\" fill=\"#ea580c\"/><text x=\"332\" y=\"63\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Có mấy đới khí hậu?</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">How many climate zones?</text></g></svg>",
+   "alt": {
+    "vi": "Quả địa cầu chia các dải màu khí hậu từ cực Bắc xuống cực Nam kèm dấu hỏi số đới.",
+    "en": "A globe divided into climate color bands from North to South Pole with a question mark for number of zones."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"46\" cy=\"28\" r=\"14\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"42\" cy=\"26\" r=\"1.8\" fill=\"#1e293b\"/><circle cx=\"50\" cy=\"26\" r=\"1.8\" fill=\"#1e293b\"/><path d=\"M42,34 Q46,31 50,34\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><path d=\"M32,54 Q46,42 60,54 Z\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.6\"/><rect x=\"76\" y=\"10\" width=\"224\" height=\"38\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"76,26 64,30 76,34\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><text x=\"188\" y=\"37\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Cực xa Mặt Trời?</text><circle cx=\"48\" cy=\"124\" r=\"24\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"76\" y1=\"92\" x2=\"206\" y2=\"92\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"212,92 204,96 204,88\" fill=\"#eab308\"/><line x1=\"76\" y1=\"124\" x2=\"188\" y2=\"124\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"194,124 186,128 186,120\" fill=\"#eab308\"/><line x1=\"76\" y1=\"156\" x2=\"206\" y2=\"156\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"212,156 204,160 204,152\" fill=\"#eab308\"/><circle cx=\"264\" cy=\"124\" r=\"54\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"210\" y1=\"124\" x2=\"318\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"264\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Xích đạo</text><text class=\"en\" x=\"264\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Equator</text></g></svg>",
+   "alt": {
+    "vi": "Mặt Trời chiếu tia song song tới Trái Đất.",
+    "en": "Sun sending parallel rays to Earth with Bi asking if poles are farther from the Sun."
+   }
+  },
+  "p-south": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><defs><clipPath id=\"southHalf\"><rect x=\"100\" y=\"54\" width=\"200\" height=\"110\"/></clipPath><clipPath id=\"southGlobe\"><circle cx=\"200\" cy=\"54\" r=\"98\"/></clipPath></defs><g clip-path=\"url(#southHalf)\"><circle cx=\"200\" cy=\"54\" r=\"98\" fill=\"#e0f2fe\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"102\" y1=\"88\" x2=\"298\" y2=\"88\" stroke=\"#475569\" stroke-width=\"2\" clip-path=\"url(#southGlobe)\"/><line x1=\"102\" y1=\"122\" x2=\"298\" y2=\"122\" stroke=\"#475569\" stroke-width=\"2\" clip-path=\"url(#southGlobe)\"/></g><line x1=\"94\" y1=\"54\" x2=\"306\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><line x1=\"200\" y1=\"60\" x2=\"200\" y2=\"142\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"200,150 194,139 206,139\" fill=\"#ea580c\"/><text x=\"172\" y=\"80\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1</text><text x=\"172\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2</text><text x=\"172\" y=\"144\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"200\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Xích đạo</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bán cầu Nam: 1 → 2 → 3?</text><text class=\"en\" x=\"200\" y=\"208\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Southern hemisphere: 1 to 2 to 3?</text></g></svg>",
+   "alt": {
+    "vi": "Nửa dưới quả địa cầu có mũi tên đi từ Xích đạo xuống Cực Nam qua ba vùng trống.",
+    "en": "Southern hemisphere of the globe with arrow from Equator to South Pole labeled 1 to 2 to 3 ?."
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Bi nói hai cực lạnh vì ở xa Mặt Trời. Bi sai ở đâu?"
+ },
+ "optionPics": {
+  "a-pack": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"100\" cy=\"40\" rx=\"44\" ry=\"11\" fill=\"#facc15\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M74,40 Q100,12 126,40 Z\" fill=\"#fde047\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"78\" y1=\"58\" x2=\"78\" y2=\"74\" stroke=\"#0284c7\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"122\" y1=\"58\" x2=\"122\" y2=\"74\" stroke=\"#0284c7\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M72,72 L128,72 L120,122 L100,108 L80,122 Z\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"2.2\"/></svg>",
+    "alt": {
+     "vi": "Bộ đồ bơi và chiếc mũ rộng vành đi biển.",
+     "en": "A swimsuit and wide-brimmed beach hat."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"72,22 128,22 146,44 130,56 124,44 124,80 76,80 76,44 70,56 54,44\" fill=\"#fb923c\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"78,86 122,86 126,124 106,124 100,106 94,124 74,124\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>",
+    "alt": {
+     "vi": "Áo cộc tay và quần đùi mỏng mùa hè.",
+     "en": "A short-sleeve t-shirt and summer shorts."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M78,34 Q100,12 122,34 Z\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"74\" y=\"32\" width=\"52\" height=\"8\" rx=\"3\" fill=\"#b91c1c\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><circle cx=\"100\" cy=\"14\" r=\"5.5\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"62,46 138,46 150,82 134,90 128,68 128,124 72,124 72,68 66,90 50,82\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><line x1=\"100\" y1=\"46\" x2=\"100\" y2=\"124\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"72\" y1=\"70\" x2=\"128\" y2=\"70\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/><line x1=\"72\" y1=\"92\" x2=\"128\" y2=\"92\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/><line x1=\"72\" y1=\"110\" x2=\"128\" y2=\"110\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"96\" width=\"22\" height=\"26\" rx=\"9\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"42\" cy=\"108\" rx=\"6\" ry=\"4\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"158\" y=\"96\" width=\"22\" height=\"26\" rx=\"9\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"158\" cy=\"108\" rx=\"6\" ry=\"4\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"1.5\"/></svg>",
+    "alt": {
+     "vi": "Áo khoác phao dày, mũ len và đôi găng tay ấm.",
+     "en": "A thick puffer coat, knit beanie, and warm mittens."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "equator": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"116\" cy=\"110\" r=\"68\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M78.6,86.2 Q109.2,65.8 133,93 Q122.8,116.8 95.6,113.4 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M126.2,120.2 Q153.4,113.4 146.6,144 Q122.8,154.2 119.4,133.8 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"110\" x2=\"192\" y2=\"110\" stroke=\"#94a3b8\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bán cầu Bắc</text><text class=\"en\" x=\"296\" y=\"67\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">North Hemisphere</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Xích đạo</text><text class=\"en\" x=\"296\" y=\"129\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Equator</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bán cầu Nam</text><text class=\"en\" x=\"296\" y=\"191\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">South Hemisphere</text></g></svg>",
+   "alt": {
+    "vi": "Quả địa cầu có đường kẻ đỏ ngang ghi Xích đạo.",
+    "en": "A globe with a red horizontal line labeled Equator dividing Northern and Southern Hemispheres."
+   }
+  },
+  "vn": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"112\" cy=\"102\" r=\"66\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M75.69999999999999,78.9 Q105.4,59.1 128.5,85.5 Q118.6,108.6 92.2,105.3 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M121.9,111.9 Q148.3,105.3 141.7,135 Q118.6,144.9 115.3,125.1 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"76\" width=\"132\" height=\"52\" fill=\"#fb923c\" opacity=\"0.45\"/><line x1=\"46\" y1=\"102\" x2=\"178\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"136\" cy=\"86\" r=\"8\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"288\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Việt Nam</text><text class=\"en\" x=\"288\" y=\"113\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Vietnam</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Việt Nam ở đới nóng</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Vietnam is in hot zone</text></g></svg>",
+   "alt": {
+    "vi": "Quả địa cầu đánh dấu nổi bật vị trí Việt Nam trong dải màu cam.",
+    "en": "A globe highlighting Vietnam in the warm orange belt above the Equator, labeled Vietnam in hot zone."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Vì sao ở xích đạo trời nóng quanh năm còn ở hai cực lại lạnh giá quanh năm?",
+   "en": "Why is it hot all year at the equator while the two poles stay freezing cold all year?"
+  },
+  "points": [
+   {
+    "vi": "Ở xích đạo, nắng chiếu thẳng góc nên tập trung nhiều nhiệt.",
+    "en": "At the equator, sunlight hits nearly straight on and concentrates heat."
+   },
+   {
+    "vi": "Ở hai cực, ánh nắng chiếu rất xiên nên trải rộng và yếu đi.",
+    "en": "At the poles, sunlight hits at a low slant and spreads thin."
+   }
+  ],
+  "model": {
+   "vi": "Ở xích đạo, nắng chiếu thẳng góc nên rất nóng. Ở hai cực, nắng chiếu xiên yếu nên băng tuyết lạnh quanh năm.",
+   "en": "Sunlight hits straight on at the equator, making it hot. At the poles, sunlight slants thinly, keeping them icy cold."
+  },
+  "explain": {
+   "vi": "Góc chiếu của tia sáng Mặt Trời lên mặt cong Trái Đất quyết định mỗi đới nóng hay lạnh.",
+   "en": "The angle of sunlight hitting curved Earth decides how hot or cold each climate zone is."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"44\" cy=\"110\" r=\"22\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"70.0\" y1=\"110.0\" x2=\"77.0\" y2=\"110.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"62.4\" y1=\"128.4\" x2=\"67.3\" y2=\"133.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"44.0\" y1=\"136.0\" x2=\"44.0\" y2=\"143.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"25.6\" y1=\"128.4\" x2=\"20.7\" y2=\"133.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"18.0\" y1=\"110.0\" x2=\"11.0\" y2=\"110.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"25.6\" y1=\"91.6\" x2=\"20.7\" y2=\"86.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"44.0\" y1=\"84.0\" x2=\"44.0\" y2=\"77.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"62.4\" y1=\"91.6\" x2=\"67.3\" y2=\"86.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"74\" y1=\"110\" x2=\"168\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"4\"/><polygon points=\"176,110 168,113.6 168,106.4\" fill=\"#dc2626\"/><line x1=\"74\" y1=\"58\" x2=\"198\" y2=\"58\" stroke=\"#d97706\" stroke-width=\"3\"/><polygon points=\"206,58 198,61.6 198,54.4\" fill=\"#d97706\"/><line x1=\"74\" y1=\"162\" x2=\"198\" y2=\"162\" stroke=\"#d97706\" stroke-width=\"3\"/><polygon points=\"206,162 198,165.6 198,158.4\" fill=\"#d97706\"/><circle cx=\"244\" cy=\"110\" r=\"62\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M209.9,88.3 Q237.8,69.69999999999999 259.5,94.5 Q250.2,116.2 225.4,113.1 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"1.5\"/><path d=\"M253.3,119.3 Q278.1,113.1 271.9,141 Q250.2,150.3 247.1,131.7 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"1.5\"/><circle cx=\"348\" cy=\"56\" r=\"24\" fill=\"#ea580c\"/><text x=\"348\" y=\"65\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Tia nắng Mặt Trời chiếu thẳng góc vào xích đạo và chiếu xiên trải rộng ở hai cực.",
+    "en": "Sun rays hitting the Equator directly and spreading at an angle near the poles with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

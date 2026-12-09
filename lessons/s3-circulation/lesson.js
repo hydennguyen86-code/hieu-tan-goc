@@ -192,3 +192,311 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-circulation", {
+ "figures": {
+  "p-out": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><g transform=\"translate(122,112) scale(1.35)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><path d=\"M168,112 L316,112\" stroke=\"#dc2626\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"180\" y1=\"112\" x2=\"296\" y2=\"112\" stroke=\"#fff\" stroke-width=\"3.5\"/><polygon points=\"304,112 296,115.6 296,108.4\" fill=\"#fff\"/><circle cx=\"250\" cy=\"56\" r=\"24\" fill=\"#ea580c\"/><text x=\"250\" y=\"65\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Trái tim màu đỏ ở giữa với mạch máu lớn mũi tên đỏ đậm đi ra khỏi tim.",
+    "en": "A red heart with a large red blood vessel arrow going out of the heart and a question mark."
+   }
+  },
+  "p-vein": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><path d=\"M40,148 L156,148\" stroke=\"#2563eb\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"56\" y1=\"148\" x2=\"136\" y2=\"148\" stroke=\"#fff\" stroke-width=\"3.5\"/><polygon points=\"144,148 136,151.6 136,144.4\" fill=\"#fff\"/><g transform=\"translate(204,142) scale(1.15)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><rect x=\"24\" y=\"16\" width=\"286\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"167\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tĩnh mạch đưa máu ra?</text><text class=\"en\" x=\"167\" y=\"63\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Veins carry blood out?</text></g><circle cx=\"352\" cy=\"50\" r=\"24\" fill=\"#ea580c\"/><text x=\"352\" y=\"59\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Trái tim có mạch máu xanh mũi tên đi vào tim.",
+    "en": "A heart with a blue vessel arrow entering it, with Mai asking if veins carry blood out."
+   }
+  },
+  "p-rest": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"92\" cy=\"92\" r=\"22\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"84.96\" cy=\"90\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"99.04\" cy=\"90\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M87,97 Q92,102 97,97\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M72.2,128 Q92,112 111.8,128 Z\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"66\" y=\"138\" width=\"52\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"138\" x2=\"92\" y2=\"174\" stroke=\"#2563eb\" stroke-width=\"2\"/><ellipse cx=\"268\" cy=\"116\" rx=\"72\" ry=\"56\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"6\" stroke-dasharray=\"10,6\"/><g transform=\"translate(268,116) scale(1)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><circle cx=\"344\" cy=\"52\" r=\"22\" fill=\"#ea580c\"/><text x=\"344\" y=\"60\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ ngồi yên đọc sách cạnh hình trái tim và vòng mạch máu kèm dấu chấm hỏi.",
+    "en": "A child sitting quietly reading a book next to a heart and blood loop with a question mark."
+   }
+  },
+  "p-lung": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><g transform=\"translate(114,108) scale(1.25)\"><rect x=\"-5\" y=\"-38\" width=\"10\" height=\"24\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M-4,-16 C-26,-16 -36,8 -28,30 C-22,42 -4,36 -4,20 Z\" fill=\"#fda4af\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><path d=\"M4,-16 C26,-16 36,8 28,30 C22,42 4,36 4,20 Z\" fill=\"#fda4af\" stroke=\"#1e293b\" stroke-width=\"2.2\"/></g><path d=\"M162,124 Q240,124 334,124\" stroke=\"#dc2626\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"168\" y1=\"86\" x2=\"216.9\" y2=\"112.2\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"224,116 215.2,115.4 218.6,109\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"278\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1d4ed8\">Nhận khí ?</text><text class=\"en\" x=\"278\" y=\"75\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1d4ed8\">Takes in air?</text></g></svg>",
+   "alt": {
+    "vi": "Hai lá phổi hồng nối mạch máu đi qua.",
+    "en": "Two pink lungs connected to a blood vessel with an arrow entering blood labeled Gets gas ?."
+   }
+  },
+  "a-habit": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><g transform=\"translate(166,116) scale(1.6)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><circle cx=\"152\" cy=\"106\" r=\"4\" fill=\"#fff\"/><circle cx=\"180\" cy=\"106\" r=\"4\" fill=\"#fff\"/><path d=\"M154,122 Q166,134 178,122\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"288\" cy=\"110\" r=\"28\" fill=\"#ea580c\"/><text x=\"288\" y=\"121\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Trái tim tươi cười ở giữa và dấu chấm hỏi về thói quen tốt cho tim mỗi ngày.",
+    "en": "A smiling heart in the center with a question mark asking which daily habit is good for it."
+   }
+  }
+ },
+ "prompts": {
+  "p-vein": "Mai nói tĩnh mạch đưa máu ra khỏi tim. Con sửa lại thế nào?"
+ },
+ "optionPics": {
+  "a-habit": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"104\" cy=\"36\" r=\"14\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"97\" y1=\"33\" x2=\"101\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"111\" y1=\"33\" x2=\"107\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"104\" cy=\"44\" rx=\"4.5\" ry=\"3.2\" fill=\"#ef4444\"/><path d=\"M124,26 Q129,34 124,38 Q119,34 124,26 Z\" fill=\"#38bdf8\"/><path d=\"M134,38 Q138,44 134,47 Q130,44 134,38 Z\" fill=\"#38bdf8\"/><path d=\"M84,26 Q79,34 84,38 Q89,34 84,26 Z\" fill=\"#38bdf8\"/><path d=\"M122,48 L142,44 M124,54 L144,54\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"82,52 110,52 102,82 74,82\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"80\" y1=\"82\" x2=\"64\" y2=\"98\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"96\" y1=\"82\" x2=\"112\" y2=\"98\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chạy quá mệt</text></svg>",
+    "alt": {
+     "vi": "Bạn nhỏ chạy mệt lả thở dốc, trán đẫm mồ hôi.",
+     "en": "A child panting and exhausted from over-running with sweat drops."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M56,64 C48,14 152,14 144,64\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"40\" r=\"13\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"38\" r=\"1.8\" fill=\"#1e293b\"/><circle cx=\"105\" cy=\"38\" r=\"1.8\" fill=\"#1e293b\"/><path d=\"M95,46 Q100,51 105,46\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"86\" y=\"54\" width=\"28\" height=\"28\" rx=\"7\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"86\" y1=\"62\" x2=\"58\" y2=\"66\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"114\" y1=\"62\" x2=\"142\" y2=\"66\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"93\" y1=\"82\" x2=\"84\" y2=\"100\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"107\" y1=\"82\" x2=\"116\" y2=\"100\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M56,66 Q100,118 144,66\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tập vừa sức</text></svg>",
+    "alt": {
+     "vi": "Bạn nhỏ vui vẻ vận động nhảy dây vừa sức.",
+     "en": "A happy child jumping rope at a healthy pace."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"12\" width=\"68\" height=\"28\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"150\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">23:00</text><circle cx=\"64\" cy=\"44\" r=\"15\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2\"/><ellipse cx=\"58\" cy=\"46\" rx=\"4\" ry=\"2.2\" fill=\"#94a3b8\"/><ellipse cx=\"70\" cy=\"46\" rx=\"4\" ry=\"2.2\" fill=\"#94a3b8\"/><circle cx=\"58\" cy=\"43\" r=\"1.8\" fill=\"#1e293b\"/><circle cx=\"70\" cy=\"43\" r=\"1.8\" fill=\"#1e293b\"/><line x1=\"59\" y1=\"53\" x2=\"69\" y2=\"53\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"46\" y=\"61\" width=\"36\" height=\"34\" rx=\"7\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"106\" y=\"50\" width=\"66\" height=\"42\" rx=\"5\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"78\" y=\"76\" width=\"24\" height=\"13\" rx=\"4\" fill=\"#334155\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Thức khuya 23 giờ</text></svg>",
+    "alt": {
+     "vi": "Đồng hồ chỉ 23 giờ và bạn nhỏ mắt thâm đang thức khuya.",
+     "en": "A clock showing 23:00 and a tired child staying up late."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "pump": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(200,92) scale(1.3)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><line x1=\"156\" y1=\"86\" x2=\"93.6\" y2=\"64.6\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"86,62 94.7,61.2 92.4,68\" fill=\"#dc2626\"/><line x1=\"244\" y1=\"86\" x2=\"306.4\" y2=\"64.6\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"314,62 307.6,68 305.3,61.2\" fill=\"#dc2626\"/><line x1=\"156\" y1=\"108\" x2=\"99.4\" y2=\"131\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"92,134 98.1,127.7 100.8,134.3\" fill=\"#dc2626\"/><line x1=\"244\" y1=\"108\" x2=\"300.6\" y2=\"131\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"308,134 299.2,134.3 301.9,127.7\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tim co bóp bơm máu</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Heart pumps blood</text></g></svg>",
+   "alt": {
+    "vi": "Trái tim đỏ co bóp với các mũi tên đẩy máu đi khắp cơ thể.",
+    "en": "A red heart pumping with arrows pushing blood out, labeled Heart pumps blood."
+   }
+  },
+  "artery": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(104,92) scale(1.2)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><line x1=\"146\" y1=\"92\" x2=\"328\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"160\" y1=\"92\" x2=\"308\" y2=\"92\" stroke=\"#fff\" stroke-width=\"3.5\"/><polygon points=\"316,92 308,95.6 308,88.4\" fill=\"#fff\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Động mạch: ra khỏi tim</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Artery: out of heart</text></g></svg>",
+   "alt": {
+    "vi": "Trái tim và mạch đỏ lớn mũi tên ra ngoài ghi Động mạch ra khỏi tim.",
+    "en": "A heart and large red vessel with outward arrow labeled Artery out of heart."
+   }
+  },
+  "vein": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"72\" y1=\"92\" x2=\"254\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"92\" x2=\"234\" y2=\"92\" stroke=\"#fff\" stroke-width=\"3.5\"/><polygon points=\"242,92 234,95.6 234,88.4\" fill=\"#fff\"/><g transform=\"translate(296,92) scale(1.2)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tĩnh mạch: về tim</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Vein: back to heart</text></g></svg>",
+   "alt": {
+    "vi": "Mạch xanh có mũi tên quay về trái tim ghi Tĩnh mạch về tim.",
+    "en": "A blue vessel with an arrow returning to the heart labeled Vein back to heart."
+   }
+  },
+  "oxygen": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(116,92) scale(1.2)\"><rect x=\"-5\" y=\"-38\" width=\"10\" height=\"24\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M-4,-16 C-26,-16 -36,8 -28,30 C-22,42 -4,36 -4,20 Z\" fill=\"#fda4af\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><path d=\"M4,-16 C26,-16 36,8 28,30 C22,42 4,36 4,20 Z\" fill=\"#fda4af\" stroke=\"#1e293b\" stroke-width=\"2.2\"/></g><line x1=\"164\" y1=\"108\" x2=\"352\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"212\" cy=\"78\" r=\"10\" fill=\"#38bdf8\"/><circle cx=\"246\" cy=\"88\" r=\"10\" fill=\"#38bdf8\"/><circle cx=\"282\" cy=\"76\" r=\"10\" fill=\"#38bdf8\"/><line x1=\"212\" y1=\"88\" x2=\"212\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"212,104 208.4,96 215.6,96\" fill=\"#1d4ed8\"/><line x1=\"246\" y1=\"98\" x2=\"246\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"246,104 242.4,96 249.6,96\" fill=\"#1d4ed8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhận khí ô-xi ở phổi</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Gets oxygen in lungs</text></g></svg>",
+   "alt": {
+    "vi": "Dòng máu qua hai lá phổi nhận các bong bóng khí xanh dương ghi Ô-xi.",
+    "en": "Blood passing through lungs receiving blue gas bubbles labeled Oxygen."
+   }
+  },
+  "pulse": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"58\" y=\"128\" width=\"46\" height=\"8\" fill=\"#92400e\"/><line x1=\"62\" y1=\"136\" x2=\"62\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><line x1=\"100\" y1=\"136\" x2=\"100\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"70\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"68\" y=\"88\" width=\"24\" height=\"40\" rx=\"6\" fill=\"#3b82f6\"/><rect x=\"104\" y=\"96\" width=\"26\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngồi đọc sách</text><text class=\"en\" x=\"100\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Sitting, reading</text></g><circle cx=\"300\" cy=\"64\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"300\" y1=\"80\" x2=\"290\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"296\" y1=\"92\" x2=\"328\" y2=\"104\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"320\" y2=\"156\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"262\" y2=\"158\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"326\" cy=\"56\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"334\" cy=\"70\" r=\"3.5\" fill=\"#38bdf8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Đang chạy bộ</text><text class=\"en\" x=\"300\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Running fast</text></g></svg>",
+   "alt": {
+    "vi": "So sánh bạn ngồi đọc sách tim đập 80 lần mỗi phút.",
+    "en": "Comparing sitting child at 80 beats per minute and running child at 110 beats per minute."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-heart-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi hoạt động vào đúng nhóm: tốt cho tim mạch hay chưa tốt cho tim mạch.",
+     "en": "Sort each habit into good for your heart or not good for your heart."
+    },
+    "explain": {
+     "vi": "Vận động vừa sức, ăn uống lành mạnh và ngủ đủ giấc giúp tim luôn khoẻ mạnh.",
+     "en": "Moderate exercise, healthy food, and enough sleep keep your heart strong."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Tốt cho tim",
+       "en": "Good for heart"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Chưa tốt cho tim",
+       "en": "Not good for heart"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Chơi bóng vừa sức",
+       "en": "Play ball gently"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"168\" cy=\"24\" r=\"10\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"88\" width=\"172\" height=\"14\" rx=\"5\" fill=\"#bbf7d0\"/><circle cx=\"72\" cy=\"34\" r=\"12\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"68\" cy=\"32\" r=\"1.6\" fill=\"#1e293b\"/><circle cx=\"76\" cy=\"32\" r=\"1.6\" fill=\"#1e293b\"/><path d=\"M68,38 Q72,42 76,38\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"60\" y=\"47\" width=\"24\" height=\"24\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"60\" y1=\"54\" x2=\"46\" y2=\"62\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"54\" x2=\"98\" y2=\"48\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"67\" y1=\"71\" x2=\"62\" y2=\"92\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"77\" y1=\"71\" x2=\"96\" y2=\"86\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"122\" cy=\"84\" r=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"122,76 128,81 126,89 118,89 116,81\" fill=\"#1e293b\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chơi bóng vừa sức</text></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ đá bóng vui vẻ ngoài sân nắng nhẹ.",
+       "en": "A child happily playing soccer outside in gentle sun."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Vận động vừa sức giúp cơ tim khoẻ hơn và máu lưu thông tốt.",
+       "en": "Moderate exercise strengthens your heart and helps blood flow."
+      }
+     },
+     {
+      "text": {
+       "vi": "Ngủ đủ mỗi tối",
+       "en": "Sleep well nightly"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"14\" width=\"66\" height=\"28\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"149\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">21:00</text><path d=\"M30,22 A9,9 0 1,0 42,34 A7,7 0 1,1 30,22 Z\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.2\"/><rect x=\"20\" y=\"76\" width=\"160\" height=\"20\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"20\" y=\"60\" width=\"10\" height=\"36\" rx=\"3\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"32\" y=\"64\" width=\"28\" height=\"12\" rx=\"4\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/><circle cx=\"52\" cy=\"56\" r=\"11\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><path d=\"M47,55 Q50,58 53,55 M54,55 Q57,58 60,55\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><path d=\"M62,62 Q118,52 172,66 L172,76 L62,76 Z\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ngủ lúc 9 giờ tối</text></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ ngủ ngon trên giường lúc 9 giờ tối.",
+       "en": "A child sleeping peacefully in bed at 9 PM."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Ngủ đủ giấc giúp tim đập chậm lại và nghỉ ngơi hợp lí.",
+       "en": "Getting enough sleep lets your heart slow down and rest."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chạy tới kiệt sức",
+       "en": "Run until exhausted"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"110\" cy=\"36\" r=\"13\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"104\" y1=\"33\" x2=\"108\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"116\" y1=\"33\" x2=\"112\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"110\" cy=\"43\" rx=\"4\" ry=\"3\" fill=\"#ef4444\"/><path d=\"M126,28 Q131,36 126,40 Q121,36 126,28 Z\" fill=\"#38bdf8\"/><path d=\"M134,42 Q138,48 134,51 Q130,48 134,42 Z\" fill=\"#38bdf8\"/><path d=\"M124,46 L142,42 M125,52 L144,52\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"86,52 112,52 104,78 78,78\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"88\" y1=\"60\" x2=\"66\" y2=\"72\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"108\" y1=\"60\" x2=\"128\" y2=\"72\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"78\" x2=\"66\" y2=\"96\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"98\" y1=\"78\" x2=\"114\" y2=\"96\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chạy quá sức</text></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ thở dốc mệt lả vì chạy quá sức.",
+       "en": "A child panting heavily from running too hard."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Vận động quá sức làm tim đập quá nhanh và mệt mỏi.",
+       "en": "Pushing past exhaustion makes your heart work too hard."
+      }
+     },
+     {
+      "text": {
+       "vi": "Thức khuya chơi game",
+       "en": "Stay up gaming"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"118\" y=\"12\" width=\"66\" height=\"28\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"151\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">23:00</text><rect x=\"114\" y=\"48\" width=\"62\" height=\"42\" rx=\"5\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"2.2\"/><rect x=\"136\" y=\"90\" width=\"18\" height=\"8\" fill=\"#475569\"/><circle cx=\"62\" cy=\"44\" r=\"14\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"57\" cy=\"43\" r=\"3\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><circle cx=\"67\" cy=\"43\" r=\"3\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><circle cx=\"57\" cy=\"43\" r=\"1.2\" fill=\"#1e293b\"/><circle cx=\"67\" cy=\"43\" r=\"1.2\" fill=\"#1e293b\"/><line x1=\"58\" y1=\"52\" x2=\"66\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"46\" y=\"60\" width=\"32\" height=\"36\" rx=\"7\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"78\" y=\"74\" width=\"26\" height=\"14\" rx=\"5\" fill=\"#334155\"/><circle cx=\"85\" cy=\"81\" r=\"2.2\" fill=\"#facc15\"/><circle cx=\"97\" cy=\"81\" r=\"2.2\" fill=\"#ef4444\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chơi game 11 giờ</text></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ thức khuya mắt đỏ bên màn hình lúc 11 giờ đêm.",
+       "en": "A child staying up late with tired eyes at a bright screen at 11 PM."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Thức khuya khiến cơ thể và trái tim không được nghỉ ngơi.",
+       "en": "Staying up late keeps your body and heart from resting."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-blood-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp bốn bước đường đi của dòng máu mang ô-xi theo đúng vòng tuần hoàn.",
+     "en": "Order the four steps of blood carrying oxygen around the body."
+    },
+    "explain": {
+     "vi": "Máu nhận ô-xi ở phổi, theo động mạch đi nuôi cơ thể rồi theo tĩnh mạch quay về tim.",
+     "en": "Blood gets oxygen in the lungs, leaves via arteries to feed the body, and returns through veins."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Phổi nhận ô-xi",
+       "en": "Lungs add oxygen"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"72\" y=\"14\" width=\"8\" height=\"22\" rx=\"3\" fill=\"#94a3b8\"/><ellipse cx=\"56\" cy=\"54\" rx=\"18\" ry=\"26\" fill=\"#fda4af\" stroke=\"#e11d48\" stroke-width=\"2\"/><ellipse cx=\"96\" cy=\"54\" rx=\"18\" ry=\"26\" fill=\"#fda4af\" stroke=\"#e11d48\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"42\" r=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.6\"/><circle cx=\"142\" cy=\"54\" r=\"5\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.6\"/><line x1=\"116\" y1=\"68\" x2=\"162\" y2=\"68\" stroke=\"#dc2626\" stroke-width=\"8\" stroke-linecap=\"round\"/><polygon points=\"174,68 160,59 160,77\" fill=\"#dc2626\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Phổi nhận ô-xi</text></svg>",
+      "alt": {
+       "vi": "Hai lá phổi truyền bong bóng ô-xi vào mạch máu.",
+       "en": "Two lungs passing oxygen bubbles into a blood vessel."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tim bơm động mạch",
+       "en": "Heart pumps out"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M56,84 C36,68 28,50 42,40 C50,34 56,42 56,48 C56,42 62,34 70,40 C84,50 76,68 56,84 Z\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><path d=\"M84,60 L156,60\" stroke=\"#dc2626\" stroke-width=\"10\" stroke-linecap=\"round\"/><polygon points=\"172,60 154,48 154,72\" fill=\"#dc2626\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tim bơm động mạch</text></svg>",
+      "alt": {
+       "vi": "Trái tim đẩy máu đỏ theo động mạch đi ra.",
+       "en": "A heart pushing red blood out through an artery."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nuôi khắp cơ thể",
+       "en": "Feed the body"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"24\" r=\"10\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"88\" y=\"36\" width=\"24\" height=\"32\" rx=\"6\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"88\" y1=\"44\" x2=\"62\" y2=\"56\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"56,59 64,51 66,59\" fill=\"#dc2626\"/><line x1=\"112\" y1=\"44\" x2=\"138\" y2=\"56\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"144,59 134,59 136,51\" fill=\"#dc2626\"/><line x1=\"94\" y1=\"68\" x2=\"84\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"81,100 81,91 88,94\" fill=\"#dc2626\"/><line x1=\"106\" y1=\"68\" x2=\"116\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"119,100 112,94 119,91\" fill=\"#dc2626\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tới tay, chân</text></svg>",
+      "alt": {
+       "vi": "Mạch máu nhỏ mang ô-xi tới tay và chân.",
+       "en": "Small blood vessels carrying oxygen to arms and legs."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tĩnh mạch về tim",
+       "en": "Veins return blood"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M56,84 C36,68 28,50 42,40 C50,34 56,42 56,48 C56,42 62,34 70,40 C84,50 76,68 56,84 Z\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><path d=\"M170,60 L98,60\" stroke=\"#2563eb\" stroke-width=\"10\" stroke-linecap=\"round\"/><polygon points=\"82,60 100,48 100,72\" fill=\"#2563eb\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tĩnh mạch về tim</text></svg>",
+      "alt": {
+       "vi": "Tĩnh mạch xanh đưa máu quay trở về trái tim.",
+       "en": "A blue vein bringing blood back to the heart."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Máu qua phổi lấy khí ô-xi trước khi trở về tim để bơm đi.",
+     "en": "Blood picks up oxygen at the lungs first."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Sau khi chạy 1 vòng sân, nhịp mạch của An tăng từ 80 lên 108 lần mỗi phút. Vì sao tim đập nhanh hơn?",
+   "en": "After running one lap, An's pulse rises from 80 to 108 beats per minute. Why does the heart beat faster?"
+  },
+  "points": [
+   {
+    "vi": "Khi chạy, cơ bắp cần nhiều ô-xi và chất dinh dưỡng hơn.",
+    "en": "When running, muscles need more oxygen and nutrients."
+   },
+   {
+    "vi": "Tim đập nhanh hơn để bơm máu mang ô-xi tới cơ bắp kịp thời.",
+    "en": "The heart beats faster to pump oxygen-rich blood quickly."
+   }
+  ],
+  "model": {
+   "vi": "Khi chạy, cơ thể cần nhiều ô-xi hơn lúc nghỉ. Tim đập nhanh hơn để bơm máu mang đủ ô-xi tới tay chân.",
+   "en": "When running, muscles need more oxygen than at rest. The heart beats faster to pump enough oxygen-rich blood to them."
+  },
+  "explain": {
+   "vi": "Nhịp tim thay đổi theo nhu cầu vận động để luôn cung cấp đủ ô-xi cho toàn cơ thể.",
+   "en": "Heart rate speeds up during exercise so blood delivers enough oxygen to active muscles."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"58\" y=\"128\" width=\"46\" height=\"8\" fill=\"#92400e\"/><line x1=\"62\" y1=\"136\" x2=\"62\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><line x1=\"100\" y1=\"136\" x2=\"100\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"70\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"68\" y=\"88\" width=\"24\" height=\"40\" rx=\"6\" fill=\"#3b82f6\"/><rect x=\"104\" y=\"96\" width=\"26\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngồi đọc sách</text><text class=\"en\" x=\"100\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Sitting, reading</text></g><circle cx=\"300\" cy=\"64\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"300\" y1=\"80\" x2=\"290\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"296\" y1=\"92\" x2=\"328\" y2=\"104\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"320\" y2=\"156\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"262\" y2=\"158\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"326\" cy=\"56\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"334\" cy=\"70\" r=\"3.5\" fill=\"#38bdf8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Đang chạy bộ</text><text class=\"en\" x=\"300\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Running fast</text></g></svg>",
+   "alt": {
+    "vi": "Chia đôi so sánh nhịp tim An ngồi nghỉ 80 lần mỗi phút và vừa chạy 108 lần mỗi phút.",
+    "en": "Split panel comparing An resting at 80 beats per minute and after running at 108 beats per minute with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

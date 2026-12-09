@@ -697,7 +697,7 @@ test('version 4; new ids in place; why <= 14 blocks, practice 8, apply 5', () =>
   assert.equal(S.why.blocks[2].id, 'm7-prp-tape-scale');
   const p = plain(S.practice.questions.map((q) => q.id)), a = plain(S.apply.questions.map((q) => q.id));
   assert.equal(p.length, 8); assert.equal(p[p.indexOf('p-whatif') + 1], 'm7-prp-whatif-add-same');
-  assert.equal(a.length, 5); assert.equal(a[4], 'm7-prp-apply-paint-tape');
+  assert.equal(a.length, 6); assert.equal(a[4], 'm7-prp-apply-paint-tape'); assert.equal(a[5], 'a-own');   // + own-words question
 });
 
 test('m7-prp-tape-scale: 2 sugar cells, 3 water cells, table 2:3 = 4:6 = 6:9', () => {

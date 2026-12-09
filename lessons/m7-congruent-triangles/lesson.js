@@ -287,3 +287,268 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-congruent-triangles", {
+ "figures": {
+  "p-ssa": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"36,174 106,48 184,174\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"65.8\" y1=\"108.1\" x2=\"76.2\" y2=\"113.9\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"148.8\" y1=\"105.7\" x2=\"138.6\" y2=\"112\" stroke=\"#059669\" stroke-width=\"2\"/><line x1=\"151.4\" y1=\"110\" x2=\"141.2\" y2=\"116.3\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M36,174 L60,174 A24,24 0 0 0 47.6,153 Z\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"24\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"106\" y=\"38\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"192\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">C</text><polygon points=\"220,174 290,48 368,174\" fill=\"#fff7ed\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"249.8\" y1=\"108.1\" x2=\"260.2\" y2=\"113.9\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"332.8\" y1=\"105.7\" x2=\"322.6\" y2=\"112\" stroke=\"#059669\" stroke-width=\"2\"/><line x1=\"335.4\" y1=\"110\" x2=\"325.2\" y2=\"116.3\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M220,174 L244,174 A24,24 0 0 0 231.6,153 Z\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"208\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">D</text><text x=\"290\" y=\"38\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">E</text><text x=\"376\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">F</text></svg>",
+   "alt": {
+    "vi": "Hai tam giác ABC và DEF có hai cạnh bằng nhau và góc không xen giữa.",
+    "en": "Triangles ABC and DEF with AB equal DE, BC equal EF, and non-included angles A and D marked."
+   }
+  }
+ },
+ "cards": {
+  "correspond": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"30\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Đúng thứ tự đỉnh</text><text class=\"en\" x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Match vertex order</text></g><text x=\"94\" y=\"122\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">Δ</text><text x=\"118\" y=\"122\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">A</text><text x=\"142\" y=\"122\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">B</text><text x=\"166\" y=\"122\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">C</text><text x=\"200\" y=\"122\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><text x=\"234\" y=\"122\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">Δ</text><text x=\"260\" y=\"122\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">M</text><text x=\"286\" y=\"122\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">N</text><text x=\"310\" y=\"122\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">P</text><path d=\"M118,92 Q189,58 260,92\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><path d=\"M142,132 Q214,164 286,132\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M166,132 Q238,196 310,132\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/></svg>",
+   "alt": {
+    "vi": "Ký hiệu ΔABC = ΔMNP với ba cung màu nối đúng thứ tự đỉnh tương ứng.",
+    "en": "Notation ΔABC = ΔMNP with three colored arcs matching corresponding vertices."
+   }
+  },
+  "sas": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><polygon points=\"34,174 110,56 178,174\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"67\" y1=\"111.8\" x2=\"77\" y2=\"118.2\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"103.5\" y1=\"168\" x2=\"103.5\" y2=\"180\" stroke=\"#059669\" stroke-width=\"2\"/><line x1=\"108.5\" y1=\"168\" x2=\"108.5\" y2=\"180\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M34,174 L60,174 A26,26 0 0 0 48.2,152.2 Z\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"222,174 298,56 366,174\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"255\" y1=\"111.8\" x2=\"265\" y2=\"118.2\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"291.5\" y1=\"168\" x2=\"291.5\" y2=\"180\" stroke=\"#059669\" stroke-width=\"2\"/><line x1=\"296.5\" y1=\"168\" x2=\"296.5\" y2=\"180\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M222,174 L248,174 A26,26 0 0 0 236.2,152.2 Z\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"30\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">c.g.c · Góc xen giữa</text><text class=\"en\" x=\"200\" y=\"49\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">SAS · Included angle</text></g></svg>",
+   "alt": {
+    "vi": "Hai tam giác bằng nhau tô sáng góc xen giữa hai cạnh đã đánh dấu theo trường hợp c.g.c.",
+    "en": "Two congruent triangles highlighting the included angle between two marked sides for SAS."
+   }
+  },
+  "asa": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><polygon points=\"34,174 110,56 178,174\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"34\" y1=\"174\" x2=\"178\" y2=\"174\" stroke=\"#dc2626\" stroke-width=\"4\"/><path d=\"M34,174 L58,174 A24,24 0 0 0 47.1,153.9 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M178,174 L166,153.2 A24,24 0 0 0 154,174 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"222,174 298,56 366,174\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"222\" y1=\"174\" x2=\"366\" y2=\"174\" stroke=\"#dc2626\" stroke-width=\"4\"/><path d=\"M222,174 L246,174 A24,24 0 0 0 235.1,153.9 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M366,174 L354,153.2 A24,24 0 0 0 342,174 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"30\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">g.c.g · Hai góc kề</text><text class=\"en\" x=\"200\" y=\"49\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">ASA · Adjacent angles</text></g></svg>",
+   "alt": {
+    "vi": "Hai tam giác bằng nhau tô sáng một cạnh đáy và hai góc kề cạnh đó theo trường hợp g.c.g.",
+    "en": "Two congruent triangles highlighting one side and its two adjacent angles for ASA."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-case-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Thợ mộc cần đóng hai khung tam giác y hệt nhau. Xếp mỗi bộ số đo vào trường hợp đủ điều kiện bằng nhau (nối hình học với nghề mộc).",
+     "en": "A carpenter wants two identical triangle frames. Sort each data set into the matching congruence case."
+    },
+    "explain": {
+     "vi": "Ba trường hợp c.c.c, c.g.c (góc xen giữa) và g.c.g (hai góc kề cạnh) cố định hình dạng và kích thước tam giác.",
+     "en": "SSS, SAS (included angle), and ASA (adjacent angles) uniquely fix a triangle's size and shape."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Đủ theo c.c.c hoặc c.g.c",
+       "en": "SSS or SAS"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Đủ theo g.c.g",
+       "en": "ASA"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Chưa đủ kết luận",
+       "en": "Not enough"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Ba cạnh 5, 6, 7 cm",
+       "en": "Three sides 5, 6, 7 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"36,110 92,26 168,110\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"46\" y=\"66\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">5</text><text x=\"146\" y=\"66\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"102\" y=\"130\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">7 cm</text></svg>",
+      "alt": {
+       "vi": "Khung tam giác ghi ba cạnh 5, 6 và 7 cm.",
+       "en": "Triangle frame labeled with three sides 5, 6, and 7 cm."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Biết đủ ba cạnh tương ứng bằng nhau là đủ theo trường hợp c.c.c.",
+       "en": "Knowing all three matching sides gives congruence by SSS."
+      }
+     },
+     {
+      "text": {
+       "vi": "Hai cạnh, góc xen giữa 60°",
+       "en": "Sides 4, 7 cm and included 60°"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"86,32 40,108 166,108\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M40,108 L64,108 A24,24 0 0 0 52,87.2 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"42\" y=\"66\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">4</text><text x=\"112\" y=\"128\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">7 cm</text><text x=\"84\" y=\"96\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">60°</text></svg>",
+      "alt": {
+       "vi": "Hai thanh 4 cm và 7 cm kẹp góc 60 độ ở giữa.",
+       "en": "Two sides of 4 cm and 7 cm with a 60 degree included angle."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Hai cạnh và góc xen giữa bằng nhau là đủ theo trường hợp c.g.c.",
+       "en": "Two sides and the included angle guarantee congruence by SAS."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cạnh 8 cm, hai góc kề",
+       "en": "Side 8 cm and adjacent 40°, 65°"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"32,108 129.8,26 168,108\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/><path d=\"M32,108 L52,108 A20,20 0 0 0 47.3,95.1 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M168,108 L159.5,89.9 A20,20 0 0 0 148,108 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">8 cm</text><text x=\"80\" y=\"100\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#1e293b\">40°</text><text x=\"132\" y=\"100\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#1e293b\">65°</text></svg>",
+      "alt": {
+       "vi": "Cạnh đáy 8 cm với hai góc kề 40 độ và 65 độ.",
+       "en": "Base side of 8 cm with adjacent angles 40 degrees and 65 degrees."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Một cạnh và hai góc kề nó bằng nhau là đủ theo trường hợp g.c.g.",
+       "en": "One side and its two adjacent angles give congruence by ASA."
+      }
+     },
+     {
+      "text": {
+       "vi": "Ba góc 50°, 60°, 70°",
+       "en": "Three angles 50°, 60°, 70°"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"16,108 49.2,68.5 72,108\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"90,108 146.9,40.2 186,108\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">50° · 60° · 70°</text></svg>",
+      "alt": {
+       "vi": "Một tam giác nhỏ và một tam giác to cùng ba góc 50, 60, 70 độ.",
+       "en": "A small triangle and a large triangle both with angles 50, 60, and 70 degrees."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Chỉ có ba góc bằng nhau thì hai tam giác có thể to nhỏ khác nhau.",
+       "en": "Three equal angles alone allow triangles of different sizes."
+      }
+     },
+     {
+      "text": {
+       "vi": "Hai cạnh, góc không xen giữa",
+       "en": "Sides 5, 8 cm, non-included angle"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"32,110 88,30 170,110\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/><path d=\"M32,110 L54,110 A22,22 0 0 0 44.6,92 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"44\" y=\"68\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">5</text><text x=\"142\" y=\"68\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">8</text></svg>",
+      "alt": {
+       "vi": "Tam giác có cạnh 5, 8 cm và góc đánh dấu không nằm xen giữa.",
+       "en": "Triangle with sides 5 and 8 cm and a marked angle not between them."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Trường hợp c.g.c bắt buộc góc phải nằm xen giữa hai cạnh đó.",
+       "en": "SAS requires the angle to lie right between the two given sides."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-proof-order",
+    "type": "order",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp các bước chứng minh hai tam giác bằng nhau rồi suy ra hai cạnh tương ứng bằng nhau.",
+     "en": "Order the steps to prove two triangles congruent and deduce equal matching sides."
+    },
+    "explain": {
+     "vi": "Quy trình chuẩn là đánh dấu dữ kiện, nêu đủ 3 điều kiện, kết luận hai tam giác bằng nhau đúng đỉnh, rồi suy ra cạnh hoặc góc.",
+     "en": "Standard proof order: mark givens, list three matching parts, conclude congruence in vertex order, then deduce sides or angles."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Vẽ hình, đánh dấu dữ kiện",
+       "en": "Draw figure and mark given data"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"18,108 54,34 92,108\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"30.6\" y1=\"68.4\" x2=\"41.4\" y2=\"73.6\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M36,108 A18,18 0 0 0 25.9,91.8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"108,108 144,34 182,108\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"120.6\" y1=\"68.4\" x2=\"131.4\" y2=\"73.6\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M126,108 A18,18 0 0 0 115.9,91.8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Hai tam giác có vạch đánh dấu cạnh và cung góc bằng nhau.",
+       "en": "Two triangles with matching tick marks on sides and arcs on angles."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nêu 3 yếu tố bằng nhau",
+       "en": "List three matching equal parts"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">• AB = DE</text><text x=\"100\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">• ∠B = ∠E</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">• BC = EF</text></svg>",
+      "alt": {
+       "vi": "Danh sách ba dòng dấu gạch đầu dòng nêu ba yếu tố bằng nhau.",
+       "en": "List of three bullet lines showing three equal elements."
+      }
+     },
+     {
+      "text": {
+       "vi": "Kết luận bằng nhau đúng đỉnh",
+       "en": "Conclude congruence in vertex order"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"22\" width=\"172\" height=\"96\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">ΔABC = ΔDEF</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">(c.g.c)</text><text class=\"en\" x=\"100\" y=\"99\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">(SAS)</text></g></svg>",
+      "alt": {
+       "vi": "Khung nổi bật ghi ΔABC = ΔDEF theo c.g.c.",
+       "en": "Highlighted box reading ΔABC = ΔDEF by SAS."
+      }
+     },
+     {
+      "text": {
+       "vi": "Suy ra hai cạnh tương ứng",
+       "en": "Deduce matching sides are equal"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"30\" y1=\"70\" x2=\"68\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"76,70 68,73.6 68,66.4\" fill=\"#475569\"/><rect x=\"84\" y=\"44\" width=\"96\" height=\"52\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"132\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">AC = DF</text></svg>",
+      "alt": {
+       "vi": "Mũi tên suy ra AC bằng DF.",
+       "en": "Arrow deducing AC equals DF."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Luôn đánh dấu rõ dữ kiện đề bài lên hình trước khi lập luận.",
+     "en": "Always mark the given facts on the diagram first."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "what-if",
+  "prompt": {
+   "vi": "Minh có hai mảnh bìa tam giác đều có ba góc là 60°, 60°, 60°. Minh nói chắc chắn hai mảnh bìa đó bằng nhau. Minh đúng hay sai? Vì sao?",
+   "en": "Minh has two triangle cutouts, both with angles 60°, 60°, 60°. Minh says they must be congruent. Is Minh right? Why?"
+  },
+  "points": [
+   {
+    "vi": "Ba góc bằng nhau chỉ cho biết hình dạng giống nhau, không cố định độ dài cạnh",
+    "en": "Equal angles fix only the shape, not the side lengths"
+   },
+   {
+    "vi": "Hai tam giác có thể cùng góc 60° nhưng cạnh 3 cm và 6 cm nên không bằng nhau",
+    "en": "Both can have 60° angles with sides 3 cm and 6 cm, so they are not congruent"
+   },
+   {
+    "vi": "Minh sai vì thiếu ít nhất một cặp cạnh tương ứng bằng nhau",
+    "en": "Minh is wrong because at least one pair of equal sides is missing"
+   }
+  ],
+  "model": {
+   "vi": "Minh sai. Biết ba góc 60° chỉ giúp hai tam giác có hình dạng giống nhau, không cho biết kích thước. Một mảnh có thể cạnh 3 cm, mảnh kia cạnh 6 cm nên chúng không bằng nhau.",
+   "en": "Minh is wrong. Knowing all angles are 60° fixes only the shape, not the size. One cutout can have 3 cm sides and the other 6 cm sides, so they are not congruent."
+  },
+  "explain": {
+   "vi": "Mọi trường hợp bằng nhau của tam giác (c.c.c, c.g.c, g.c.g) đều phải có ít nhất một cặp cạnh bằng nhau.",
+   "en": "Every triangle congruence rule (SSS, SAS, ASA) requires at least one pair of equal sides."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><polygon points=\"36,174 102,60 168,174\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"102\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">60°</text><text x=\"70\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">60°</text><text x=\"134\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">60°</text><text x=\"200\" y=\"132\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">= ?</text><polygon points=\"232,174 298,60 364,174\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"298\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">60°</text><text x=\"266\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">60°</text><text x=\"330\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">60°</text></svg>",
+   "alt": {
+    "vi": "Hai tam giác đều vẽ cùng cỡ đều ghi ba góc 60 độ, ở giữa có dấu hỏi bằng nhau.",
+    "en": "Two equal-sized equilateral triangles both labeled with 60 degree angles and a congruence question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

@@ -64,8 +64,10 @@ test('the lesson is bilingual and every question marks the factual choice once',
   };
   const check = lesson.steps.why.blocks.find((block) => block.type === 'check').question;
   const questions = [check, ...lesson.steps.practice.questions, ...lesson.steps.apply.questions];
-  assert.equal(questions.length, Object.keys(expected).length);
-  for (const question of questions) {
+  const mcqs = questions.filter((question) => question.options);   // added drag games and the own-words question have no options
+  assert.deepEqual(questions.filter((question) => !question.options).map((question) => question.id), ['p-bond-type-sort', 'a-nacl-steps-order', 'a-own']);
+  assert.equal(mcqs.length, Object.keys(expected).length);
+  for (const question of mcqs) {
     const choices = question.options.filter((option) => option.correct);
     assert.equal(choices.length, 1, question.id);
     assert.equal(choices[0].text.en, expected[question.id], question.id);

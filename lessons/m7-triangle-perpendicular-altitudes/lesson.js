@@ -605,3 +605,6 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-triangle-perpendicular-altitudes", {}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

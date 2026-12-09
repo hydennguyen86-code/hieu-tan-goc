@@ -581,3 +581,231 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("c7-atom", {
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"96\" cy=\"116\" r=\"56\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"96\" cy=\"116\" r=\"36\" fill=\"#60a5fa\" stroke=\"#1e40af\" stroke-width=\"2.5\"/><circle cx=\"84\" cy=\"102\" r=\"9\" fill=\"#bfdbfe\"/><rect x=\"176\" y=\"34\" width=\"206\" height=\"66\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"279\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Đặc ruột như bi ve?</text><text class=\"en\" x=\"279\" y=\"79\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Solid like a marble?</text></g><circle cx=\"279\" cy=\"152\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"279\" y=\"160\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Quả bi ve đặc ruột có vòng tròn quanh kèm câu hỏi của Lan nguyên tử có đặc ruột không.",
+    "en": "Solid glass marble with rings around it and Lan asking if atoms are solid like marbles."
+   }
+  },
+  "a-balloon": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"106\" cy=\"134\" r=\"34\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><path d=\"M126,104 Q158,86 196,94 M134,116 Q168,108 198,110 M136,130 Q168,128 198,126\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><ellipse cx=\"246\" cy=\"108\" rx=\"44\" ry=\"52\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><circle cx=\"342\" cy=\"108\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"342\" y=\"116\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Quả bóng bay sau khi cọ xát hút các sợi tóc dựng lên kèm dấu hỏi hạt chuyển dịch.",
+    "en": "Rubbed balloon attracting standing hair strands with a question mark for moving particles."
+   }
+  },
+  "a-carbon": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"34\" width=\"20\" height=\"72\" rx=\"3\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/><polygon points=\"34,106 54,106 44,126\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"56\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Than chì</text><text class=\"en\" x=\"56\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">Graphite</text></g><polygon points=\"344,44 374,74 344,114 314,74\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"344\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Kim cương</text><text class=\"en\" x=\"344\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Diamond</text></g><line x1=\"86\" y1=\"86\" x2=\"137.3\" y2=\"100.1\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"144,102 136.4,103.2 138.1,97.1\" fill=\"#475569\"/><line x1=\"304\" y1=\"86\" x2=\"262.6\" y2=\"99.8\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"256,102 261.6,96.8 263.6,102.8\" fill=\"#475569\"/><circle cx=\"200\" cy=\"110\" r=\"34\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"76\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"200\" cy=\"144\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"200\" cy=\"110\" r=\"52\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"58\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"148\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"200\" cy=\"162\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"252\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"200\" cy=\"110\" r=\"16\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"200\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">+6</text><text x=\"200\" y=\"38\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Bút chì than chì bên trái và kim cương bên phải cùng nối về nguyên tử carbon +6.",
+    "en": "Graphite pencil on left and diamond on right both linked to the +6 carbon atom with ?."
+   }
+  }
+ },
+ "cards": {
+  "parts": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"122\" cy=\"110\" r=\"50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"122\" cy=\"60\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"122\" cy=\"160\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"122\" cy=\"110\" r=\"76\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"122\" cy=\"34\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"46\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"122\" cy=\"186\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"198\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"122\" cy=\"110\" r=\"24\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"122\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">p, n</text><rect x=\"226\" y=\"24\" width=\"156\" height=\"50\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"226\" y=\"86\" width=\"156\" height=\"50\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"226\" y=\"148\" width=\"156\" height=\"50\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"304\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Proton (+)</text><text x=\"304\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Neutron (0)</text><text x=\"304\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Electron (−)</text></svg>",
+   "alt": {
+    "vi": "Mô hình nguyên tử chỉ rõ proton dương, neutron không mang điện ở hạt nhân và electron âm.",
+    "en": "Atom diagram labelling positive proton, neutral neutron in nucleus, and negative electron."
+   }
+  },
+  "neutral": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"74\" y1=\"116\" x2=\"326\" y2=\"116\" stroke=\"#334155\" stroke-width=\"5\"/><polygon points=\"200,116 178,158 222,158\" fill=\"#64748b\"/><rect x=\"44\" y=\"64\" width=\"112\" height=\"46\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"244\" y=\"64\" width=\"112\" height=\"46\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"100\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Proton (+)</text><text x=\"300\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Electron (−)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Trung hoà về điện</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Electrically neutral</text></g></svg>",
+   "alt": {
+    "vi": "Cân thăng bằng giữa số proton dương và số electron âm chứng tỏ nguyên tử trung hoà điện.",
+    "en": "Balanced scale between protons (+) and electrons (−) showing electrically neutral atoms."
+   }
+  },
+  "mass": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"24\" width=\"174\" height=\"58\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"206\" y=\"24\" width=\"174\" height=\"58\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"20\" y=\"96\" width=\"360\" height=\"54\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"107\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">1 p ≈ 1 amu</text><text x=\"293\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">1 n ≈ 1 amu</text><text x=\"200\" y=\"130\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">1 e ≈ 0,00055 amu</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Tập trung ở hạt nhân</text><text class=\"en\" x=\"200\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Mass in nucleus</text></g></svg>",
+   "alt": {
+    "vi": "So sánh khối lượng: 1 p ≈ 1 amu, 1 n ≈ 1 amu, 1 e rất nhẹ.",
+    "en": "Mass comparison: 1 p ≈ 1 amu, 1 n ≈ 1 amu, and 1 e ≈ 0.00055 amu."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-atom-shell-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi nguyên tử vào đúng số lớp electron của nó theo mô hình nguyên tử SGK.",
+     "en": "Sort each atom by its number of electron shells according to the textbook model."
+    },
+    "explain": {
+     "vi": "Các electron xếp từ trong ra ngoài: lớp 1 tối đa 2 e, lớp 2 tối đa 8 e, phần dư sang lớp 3 (đây cũng chính là số thứ tự chu kì trong bảng tuần hoàn).",
+     "en": "Electrons fill from the inside out: up to 2 in shell 1, 8 in shell 2, and the rest in shell 3 (matching the period number)."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "1 lớp electron",
+       "en": "1 shell"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "2 lớp electron",
+       "en": "2 shells"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "3 lớp electron",
+       "en": "3 shells"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Hydrogen (H, 1 electron)",
+       "en": "Hydrogen (H, 1 electron)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"30\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"16\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">+1</text></svg>",
+      "alt": {
+       "vi": "Hạt nhân +1 và 1 lớp vỏ có 1 electron.",
+       "en": "Nucleus +1 with 1 shell of 1 electron."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Lớp thứ nhất chứa tối đa 2 electron nên 1 electron của H nằm trọn ở lớp 1.",
+       "en": "The first shell holds up to 2 electrons, so H's 1 electron sits in shell 1."
+      }
+     },
+     {
+      "text": {
+       "vi": "Helium (He, 2 electron)",
+       "en": "Helium (He, 2 electrons)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"30\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"16\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">+2</text></svg>",
+      "alt": {
+       "vi": "Hạt nhân +2 và 1 lớp vỏ có 2 electron.",
+       "en": "Nucleus +2 with 1 shell of 2 electrons."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "He có 2 electron, vừa lấp đầy lớp thứ nhất nên chỉ có 1 lớp electron.",
+       "en": "He has 2 electrons, filling the first shell completely with 1 shell."
+      }
+     },
+     {
+      "text": {
+       "vi": "Carbon (C, 6 electron)",
+       "en": "Carbon (C, 6 electrons)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"33\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"37\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"103\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"51\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"19\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"49\" cy=\"70\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"121\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"151\" cy=\"70\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">+6</text></svg>",
+      "alt": {
+       "vi": "Hạt nhân +6 với 2 lớp vỏ gồm 2 và 4 electron.",
+       "en": "Nucleus +6 with 2 shells of 2 and 4 electrons."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "6 electron của C xếp 2 ở lớp 1 và 4 ở lớp 2, nên có 2 lớp electron.",
+       "en": "Carbon's 6 electrons arrange as 2 and 4, giving 2 electron shells."
+      }
+     },
+     {
+      "text": {
+       "vi": "Oxygen (O, 8 electron)",
+       "en": "Oxygen (O, 8 electrons)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"33\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"37\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"103\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"51\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"19\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"55.8\" cy=\"44.5\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"55.8\" cy=\"95.5\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"121\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"144.2\" cy=\"95.5\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"144.2\" cy=\"44.5\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"15\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">+8</text></svg>",
+      "alt": {
+       "vi": "Hạt nhân +8 với 2 lớp vỏ gồm 2 và 6 electron.",
+       "en": "Nucleus +8 with 2 shells of 2 and 6 electrons."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "8 electron của O xếp 2 ở lớp 1 và 6 ở lớp 2, tổng cộng 2 lớp electron.",
+       "en": "Oxygen's 8 electrons arrange as 2 and 6, giving 2 electron shells."
+      }
+     },
+     {
+      "text": {
+       "vi": "Sodium (Na, 11 electron)",
+       "en": "Sodium (Na, 11 electrons)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"28\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"42\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"98\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"42\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"28\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"70.3\" cy=\"40.3\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"58\" cy=\"70\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"70.3\" cy=\"99.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"112\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"129.7\" cy=\"99.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142\" cy=\"70\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"129.7\" cy=\"40.3\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"56\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"14\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">+11</text></svg>",
+      "alt": {
+       "vi": "Hạt nhân +11 với 3 lớp vỏ gồm 2, 8 và 1 electron.",
+       "en": "Nucleus +11 with 3 shells of 2, 8, and 1 electrons."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "11 electron của Na xếp 2, 8, 1 nên cần đến 3 lớp electron.",
+       "en": "Sodium's 11 electrons arrange as 2, 8, 1, requiring 3 electron shells."
+      }
+     },
+     {
+      "text": {
+       "vi": "Magnesium (Mg, 12 electron)",
+       "en": "Magnesium (Mg, 12 electrons)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"28\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"42\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"98\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"42\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"28\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"70.3\" cy=\"40.3\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"58\" cy=\"70\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"70.3\" cy=\"99.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"112\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"129.7\" cy=\"99.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"142\" cy=\"70\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"129.7\" cy=\"40.3\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"56\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"14\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"126\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"70\" r=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">+12</text></svg>",
+      "alt": {
+       "vi": "Hạt nhân +12 với 3 lớp vỏ gồm 2, 8 và 2 electron.",
+       "en": "Nucleus +12 with 3 shells of 2, 8, and 2 electrons."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "12 electron của Mg xếp 2, 8, 2 nên có 3 lớp electron.",
+       "en": "Magnesium's 12 electrons arrange as 2, 8, 2, giving 3 electron shells."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Một nguyên tử oxygen trung hoà có 8 proton, 8 neutron và 8 electron. Vì sao khi tính khối lượng nguyên tử, ta chỉ cộng 8 + 8 = 16 amu mà bỏ qua 8 electron?",
+   "en": "A neutral oxygen atom has 8 protons, 8 neutrons, and 8 electrons. Why do we calculate its atomic mass as 8 + 8 = 16 amu and ignore the 8 electrons?"
+  },
+  "points": [
+   {
+    "vi": "Mỗi proton và mỗi neutron đều có khối lượng xấp xỉ 1 amu.",
+    "en": "Each proton and each neutron has a mass of about 1 amu."
+   },
+   {
+    "vi": "Mỗi electron nặng khoảng 0,00055 amu, nhỏ hơn rất nhiều so với proton và neutron.",
+    "en": "Each electron's mass is tiny (about 0.00055 amu), far smaller than a proton or neutron."
+   },
+   {
+    "vi": "Nên khối lượng 8 electron không đáng kể; khối lượng tập trung ở hạt nhân (16 amu).",
+    "en": "So 8 electrons add negligible mass; nearly all atomic mass is in the nucleus (16 amu)."
+   }
+  ],
+  "model": {
+   "vi": "Mỗi proton và neutron nặng khoảng 1 amu, còn mỗi electron chỉ nặng khoảng 0,00055 amu, nhẹ hơn gần 2 000 lần. Vì khối lượng của 8 electron quá nhỏ không đáng kể, nên khối lượng nguyên tử tập trung hầu hết ở hạt nhân: 8 + 8 = 16 amu.",
+   "en": "Each proton and neutron weighs about 1 amu, while each electron weighs only about 0.00055 amu, nearly 2,000 times lighter. Because the 8 electrons' mass is negligible, the atomic mass sits almost entirely in the nucleus: 8 + 8 = 16 amu."
+  },
+  "explain": {
+   "vi": "Khối lượng electron rất nhỏ nên khối lượng nguyên tử coi như bằng khối lượng hạt nhân.",
+   "en": "Electron mass is so tiny that atomic mass is practically equal to the nucleus mass."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"112\" cy=\"108\" r=\"44\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"112\" cy=\"64\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"112\" cy=\"152\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"112\" cy=\"108\" r=\"68\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"112\" cy=\"40\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"53.1\" cy=\"74\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"53.1\" cy=\"142\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"112\" cy=\"176\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"170.9\" cy=\"142\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"170.9\" cy=\"74\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"112\" cy=\"108\" r=\"20\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"112\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">O</text><rect x=\"206\" y=\"28\" width=\"176\" height=\"48\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"206\" y=\"88\" width=\"176\" height=\"48\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"206\" y=\"148\" width=\"176\" height=\"48\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"294\" y=\"59\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">8 p, 8 n</text><text x=\"294\" y=\"119\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">8 e (0,00055)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Tổng ≈ ? amu</text><text class=\"en\" x=\"294\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Total ≈ ? amu</text></g></svg>",
+   "alt": {
+    "vi": "Nguyên tử O có hạt nhân 8 p, 8 n và vỏ 8 e, hỏi tổng khối lượng gần đúng.",
+    "en": "Oxygen atom with 8 p, 8 n nucleus and 8 e shells, asking approximate total mass."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

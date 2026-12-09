@@ -475,3 +475,133 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-ops-10000", {
+ "figures": {
+  "p-carry": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"18\" y=\"16\" width=\"364\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><text x=\"200\" y=\"51\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">5 chục + 7 chục = 12 chục</text><rect x=\"12\" y=\"96\" width=\"116\" height=\"96\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><text x=\"70\" y=\"132\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Cột trăm</text><text x=\"70\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ ? trăm</text><line x1=\"236\" y1=\"150\" x2=\"140\" y2=\"150\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"132,150 144,143 144,157\" fill=\"#ea580c\"/><text x=\"186\" y=\"132\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">10 chục</text><rect x=\"244\" y=\"96\" width=\"144\" height=\"96\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.2\"/><text x=\"316\" y=\"132\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cột chục</text><text x=\"316\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">còn ? chục</text></svg>",
+   "alt": {
+    "vi": "5 chục + 7 chục = 12 chục gom 10 chục thành 1 trăm",
+    "en": "5 tens + 7 tens = 12 tens regrouping 10 tens into 1 hundred"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"26\" y=\"32\" width=\"348\" height=\"60\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"72\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">1 250 : 4 = 312 (dư 2)</text><line x1=\"200\" y1=\"98\" x2=\"200\" y2=\"118\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"200,126 196.4,118 203.6,118\" fill=\"#ea580c\"/><rect x=\"26\" y=\"132\" width=\"348\" height=\"60\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"200\" y=\"172\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">1 252 : 4 = ?</text></svg>",
+   "alt": {
+    "vi": "1 250 : 4 = 312 (dư 2) tăng thành 1 252 : 4 = ?",
+    "en": "1 250 : 4 = 312 rem 2 changing to 1 252 : 4 = ?"
+   }
+  },
+  "p-zero": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"66\" y=\"32\" width=\"268\" height=\"156\" rx=\"14\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"150\" y=\"84\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">3 618</text><line x1=\"210\" y1=\"46\" x2=\"210\" y2=\"162\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"210\" y1=\"98\" x2=\"314\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"262\" y=\"84\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#16a34a\">3</text><text x=\"262\" y=\"142\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Đặt tính chia 3 618 : 3 hỏi lượt hạ chữ số 1",
+    "en": "Long division 3 618 : 3 asking bring-down 1"
+   }
+  },
+  "p-mental": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><text x=\"200\" y=\"50\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#2563eb\">6 000 : 3 = ?</text><rect x=\"28\" y=\"90\" width=\"102\" height=\"84\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"79\" y=\"142\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"148\" y=\"90\" width=\"102\" height=\"84\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"268\" y=\"90\" width=\"102\" height=\"84\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"319\" y=\"142\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "6 thẻ 1 000 chia đều vào 3 ô trống",
+    "en": "6 thousand cards split into 3 empty boxes"
+   }
+  },
+  "a-money": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"26\" y=\"44\" width=\"140\" height=\"62\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"96\" y=\"82\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 000 đ</text><text x=\"186\" y=\"84\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">−</text><rect x=\"208\" y=\"44\" width=\"154\" height=\"62\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"285\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">3 500 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Còn: ? đ</text><text class=\"en\" x=\"200\" y=\"179\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Left: ?</text></g></svg>",
+   "alt": {
+    "vi": "Tờ 10 000 đ mua bút 3 500 đ hỏi còn lại",
+    "en": "10 000 bill buying 3 500 pen asking left"
+   }
+  },
+  "a-boxes": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"26\" y=\"36\" width=\"348\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">312 hộp đầy + dư 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Cần ? hộp</text><text class=\"en\" x=\"200\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Need ? boxes</text></g></svg>",
+   "alt": {
+    "vi": "1 250 bánh chia hộp 4 cái được 312 hộp dư 2 cái",
+    "en": "1 250 cakes in 4-cake boxes: 312 full + 2 left"
+   }
+  }
+ },
+ "optionPics": {
+  "a-money": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"36\" width=\"160\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">6 500 đ</text></svg>",
+    "alt": {
+     "vi": "Thẻ tiền 6 500 đ",
+     "en": "Money card 6 500"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"36\" width=\"160\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">7 500 đ</text></svg>",
+    "alt": {
+     "vi": "Thẻ tiền 7 500 đ",
+     "en": "Money card 7 500"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"36\" width=\"160\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">13 500 đ</text></svg>",
+    "alt": {
+     "vi": "Thẻ tiền 13 500 đ",
+     "en": "Money card 13 500"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "align": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"46\" y=\"28\" width=\"174\" height=\"160\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><rect x=\"164\" y=\"36\" width=\"34\" height=\"142\" rx=\"6\" fill=\"#ffffff\"/><text x=\"192\" y=\"76\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">2 456</text><text x=\"192\" y=\"118\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+   52</text><line x1=\"70\" y1=\"132\" x2=\"196\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"192\" y=\"168\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">2 508</text><circle cx=\"296\" cy=\"72\" r=\"22\" fill=\"#16a34a\"/><polyline points=\"286.1,72 293.8,80.36 306.56,64.3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thẳng cột</text><text class=\"en\" x=\"310\" y=\"155\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Align ones</text></g></svg>",
+   "alt": {
+    "vi": "Đặt tính thẳng cột đơn vị 2 456 + 52",
+    "en": "Aligned vertical addition 2 456 + 52"
+   }
+  },
+  "check-div": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"24\" y=\"48\" width=\"352\" height=\"74\" rx=\"14\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"95\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">312 × 4 + 2 = 1 250</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thương × Số chia + Dư</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Quotient × Divisor + Remainder</text></g></svg>",
+   "alt": {
+    "vi": "Thử lại phép chia 312 × 4 + 2 = 1 250",
+    "en": "Checking division 312 x 4 + 2 = 1 250"
+   }
+  },
+  "link-place": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"28\" y=\"44\" width=\"120\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"88\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12 chục</text><line x1=\"156\" y1=\"87\" x2=\"202\" y2=\"87\" stroke=\"#64748b\" stroke-width=\"3.5\"/><polygon points=\"210,87 202,90.6 202,83.4\" fill=\"#16a34a\"/><rect x=\"218\" y=\"44\" width=\"156\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"296\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 trăm 2 chục</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 chục = 1 trăm</text><text class=\"en\" x=\"200\" y=\"195\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">10 tens = 100</text></g></svg>",
+   "alt": {
+    "vi": "12 thanh chục gom thành 1 trăm 2 chục",
+    "en": "12 tens regrouped into 1 hundred 2 tens"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Khôi tính 6 000 − 2 450 = 4 450. Dùng phép cộng để thử lại xem Khôi đúng hay sai.",
+   "en": "Khoi calculates 6 000 - 2 450 = 4 450. Use addition to check whether Khoi is right or wrong."
+  },
+  "points": [
+   {
+    "vi": "Thử lại bằng phép cộng: 4 450 + 2 450 = 6 900.",
+    "en": "Check by adding: 4 450 + 2 450 = 6 900."
+   },
+   {
+    "vi": "Vì 6 900 ≠ 6 000 nên Khôi tính sai (đúng là 3 550).",
+    "en": "Since 6 900 does not equal 6 000, Khoi is wrong (correct is 3 550)."
+   }
+  ],
+  "model": {
+   "vi": "Con thử lại: 4 450 + 2 450 = 6 900. Số này khác 6 000 nên Khôi tính sai. Đáp án đúng là 3 550.",
+   "en": "Check by adding: 4 450 + 2 450 = 6 900. That does not equal 6 000, so Khoi is wrong. The right answer is 3 550."
+  },
+  "explain": {
+   "vi": "Phép cộng là phép tính ngược của phép trừ; lấy hiệu cộng số trừ phải ra đúng số bị trừ.",
+   "en": "Addition is the inverse of subtraction; adding the difference and subtrahend must equal the starting number."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"32\" width=\"352\" height=\"64\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"200\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">6 000 − 2 450 = 4 450 ?</text><rect x=\"24\" y=\"120\" width=\"352\" height=\"64\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">4 450 + 2 450 = ?</text></svg>",
+   "alt": {
+    "vi": "Bài trừ 6 000 − 2 450 = 4 450 ? và khung thử lại",
+    "en": "Subtraction 6 000 - 2 450 = 4 450 ? with check box"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

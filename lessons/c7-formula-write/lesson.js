@@ -716,3 +716,322 @@
   lesson.steps.summary.keyPoints = points.map(function (_, i) { return diagram(i); });
   KL.registerLesson(lesson);
 })();
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("c7-formula-write", {
+ "figures": {
+  "p-aluminium": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"172\" y=\"52\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">III</text><text x=\"228\" y=\"52\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">II</text><text x=\"200\" y=\"92\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">AlₓOᵧ</text><rect x=\"76\" y=\"124\" width=\"248\" height=\"62\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">x = ?  ,  y = ?</text></svg>",
+   "alt": {
+    "vi": "Thẻ AlxOy với hoá trị III trên Al và II trên O cùng khung trống tìm x, y.",
+    "en": "Card AlxOy with valences III on Al and II on O above empty box for x, y."
+   }
+  },
+  "p-magnesium": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"62\" width=\"166\" height=\"92\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"101\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Mg(II), O(II)</text><text x=\"101\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">→ Mg₂O₂</text><line x1=\"190\" y1=\"108\" x2=\"248\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"256,108 248,111.6 248,104.4\" fill=\"#ea580c\"/><text x=\"223\" y=\"94\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">: 2</text><rect x=\"262\" y=\"62\" width=\"120\" height=\"92\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"322\" y=\"118\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
+   "alt": {
+    "vi": "Bảng nháp Mg(II), O(II) thành Mg2O2 có mũi tên chia 2 sang ô dấu hỏi.",
+    "en": "Draft Mg(II), O(II) to Mg2O2 with divide-by-2 arrow pointing to ?."
+   }
+  },
+  "p-iron": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"42\" width=\"174\" height=\"136\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"103\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Fe(II) + O(II)</text><text x=\"103\" y=\"142\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#15803d\">→ FeO</text><rect x=\"210\" y=\"42\" width=\"174\" height=\"136\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"297\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Fe(III) + O(II)</text><text x=\"297\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">→ ?</text></svg>",
+   "alt": {
+    "vi": "Trái: Fe(II) + O(II) thành FeO; phải: Fe(III) + O(II) thành dấu chấm hỏi cam.",
+    "en": "Left: Fe(II) + O(II) → FeO; right: Fe(III) + O(II) → ?."
+   }
+  },
+  "p-potassium": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"174\" y=\"52\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">I</text><text x=\"226\" y=\"52\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">II</text><text x=\"200\" y=\"92\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">KₓOᵧ</text><rect x=\"76\" y=\"124\" width=\"248\" height=\"62\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">x = ?  ,  y = ?</text></svg>",
+   "alt": {
+    "vi": "Thẻ KxOy với hoá trị I trên K và II trên O kèm dấu hỏi ở chỉ số x, y.",
+    "en": "Card KxOy with valences I on K and II on O and ? for subscripts x and y."
+   }
+  },
+  "a-lime": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"70\" y=\"46\" width=\"260\" height=\"148\" rx=\"18\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/><rect x=\"116\" y=\"24\" width=\"168\" height=\"24\" rx=\"6\" fill=\"#94a3b8\"/><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">Calcium oxide</text><text x=\"200\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Ca(II) , O(II)</text><text x=\"200\" y=\"170\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">→ ?</text></svg>",
+   "alt": {
+    "vi": "Hũ vôi sống trắng ghi nhãn Calcium oxide: Ca(II), O(II) thành dấu hỏi.",
+    "en": "White quicklime jar labelled Calcium oxide: Ca(II), O(II) → ?."
+   }
+  },
+  "a-salt": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"70\" y=\"46\" width=\"260\" height=\"148\" rx=\"18\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><rect x=\"116\" y=\"24\" width=\"168\" height=\"24\" rx=\"6\" fill=\"#2563eb\"/><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e3a8a\">Sodium chloride</text><text x=\"200\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Na(I) , Cl(I)</text><text x=\"200\" y=\"170\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">→ ?</text></svg>",
+   "alt": {
+    "vi": "Lọ muối ăn trắng ghi nhãn Sodium chloride: Na(I), Cl(I) thành dấu hỏi.",
+    "en": "Table salt jar labelled Sodium chloride: Na(I), Cl(I) → ?."
+   }
+  }
+ },
+ "cards": {
+  "rule": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"28\" width=\"352\" height=\"62\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">A(a), B(b)  →  x / y = b / a</text><line x1=\"200\" y1=\"96\" x2=\"200\" y2=\"123\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"200,130 196.9,123 203.2,123\" fill=\"#16a34a\"/><rect x=\"44\" y=\"136\" width=\"312\" height=\"62\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Rút gọn phân số tối giản</text><text class=\"en\" x=\"200\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Simplify to lowest terms</text></g></svg>",
+   "alt": {
+    "vi": "Tỉ lệ chéo x / y = b / a từ A(a), B(b) rồi rút gọn tối giản.",
+    "en": "Cross-ratio rule x / y = b / a from valences A(a), B(b) simplified to lowest terms."
+   }
+  },
+  "count": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"34\" width=\"174\" height=\"152\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"105\" y=\"86\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#0369a1\">H₂O</text><text x=\"105\" y=\"138\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#0284c7\">2 H , 1 O</text><rect x=\"208\" y=\"34\" width=\"174\" height=\"152\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"295\" y=\"86\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#92400e\">CO₂</text><text x=\"295\" y=\"138\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#b45309\">1 C , 2 O</text></svg>",
+   "alt": {
+    "vi": "Đếm số nguyên tử từ chỉ số chân chữ trong phân tử H2O và CO2.",
+    "en": "Counting atoms from subscripts in H2O and CO2 molecules."
+   }
+  },
+  "one": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"28\" width=\"352\" height=\"52\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">K₂O₁  →  K₂O</text><rect x=\"24\" y=\"94\" width=\"352\" height=\"52\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"200\" y=\"128\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Mg₁O₁  →  MgO</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Bỏ chỉ số 1</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Drop subscript 1</text></g></svg>",
+   "alt": {
+    "vi": "K2O1 viết gọn thành K2O và Mg1O1 viết gọn thành MgO vì bỏ chỉ số 1.",
+    "en": "K2O1 simplifies to K2O and Mg1O1 simplifies to MgO by omitting subscript 1."
+   }
+  },
+  "example": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"64\" width=\"106\" height=\"84\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"67\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">FeₓOᵧ</text><line x1=\"124\" y1=\"106\" x2=\"138\" y2=\"106\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"144,106 138,108.7 138,103.3\" fill=\"#334155\"/><rect x=\"148\" y=\"64\" width=\"108\" height=\"84\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"202\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">x/y = 2/3</text><line x1=\"260\" y1=\"106\" x2=\"274\" y2=\"106\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"280,106 274,108.7 274,103.3\" fill=\"#334155\"/><rect x=\"284\" y=\"64\" width=\"102\" height=\"84\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"335\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Fe₂O₃</text></svg>",
+   "alt": {
+    "vi": "Ví dụ lập công thức Fe(III) và O(II): FexOy rồi x/y = 2/3 ra Fe2O3.",
+    "en": "Step-by-step Fe(III) and O(II) formula: FexOy to x/y = 2/3 giving Fe2O3."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-write-oxide-order",
+    "type": "order",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Sắp các bước lập công thức hoá học của hợp chất tạo bởi Carbon hoá trị IV và Oxygen hoá trị II.",
+     "en": "Order the steps to write the chemical formula of a compound made from Carbon(IV) and Oxygen(II)."
+    },
+    "explain": {
+     "vi": "Lập công thức theo hoá trị gồm 4 bước: đặt AₓBᵧ, lập tỉ lệ x/y = b/a, rút gọn tối giản, rồi thay chỉ số (bỏ số 1).",
+     "en": "Writing a formula takes 4 steps: write AₓBᵧ, form x/y = b/a, simplify to lowest terms, and substitute (omitting 1)."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Đặt công thức chung CₓOᵧ",
+       "en": "Write general formula CₓOᵧ"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">C(IV) · O(II)</text></svg>",
+      "alt": {
+       "vi": "CxOy ghi hoá trị IV trên C và II trên O.",
+       "en": "CxOy with IV on C and II on O."
+      }
+     },
+     {
+      "text": {
+       "vi": "Lập tỉ lệ x/y = 2/4",
+       "en": "Set ratio x/y = 2/4"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">x/y = 2/4</text></svg>",
+      "alt": {
+       "vi": "Phép biến đổi IV · x = II · y suy ra x/y = 2/4.",
+       "en": "Step IV · x = II · y giving x/y = 2/4."
+      }
+     },
+     {
+      "text": {
+       "vi": "Rút gọn tỉ lệ còn 1/2",
+       "en": "Simplify ratio to 1/2"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">x = 1, y = 2</text></svg>",
+      "alt": {
+       "vi": "Phân số rút gọn 2/4 = 1/2 nên x = 1, y = 2.",
+       "en": "Reduced fraction 2/4 = 1/2 so x = 1, y = 2."
+      }
+     },
+     {
+      "text": {
+       "vi": "Viết công thức đúng CO₂",
+       "en": "Write final formula CO₂"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">CO₂</text></svg>",
+      "alt": {
+       "vi": "Thẻ hoàn chỉnh CO2 bỏ chỉ số 1 ở C.",
+       "en": "Final formula CO2 omitting subscript 1."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Bước đầu tiên là đặt công thức dạng chung CₓOᵧ cùng hoá trị IV và II.",
+     "en": "First write the general formula CₓOᵧ with valences IV and II."
+    }
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-ratio-group-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi cặp nguyên tố (kèm hoá trị) vào đúng dạng tỉ lệ công thức tối giản của chúng.",
+     "en": "Sort each element pair (with valences) into its matching simplified formula ratio."
+    },
+    "explain": {
+     "vi": "Cùng hoá trị luôn rút gọn về tỉ lệ 1 : 1; hoá trị I–II cho tỉ lệ 2 : 1; hoá trị III–II cho tỉ lệ 2 : 3.",
+     "en": "Equal valences simplify to 1 : 1; I–II gives 2 : 1; III–II gives 2 : 3."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Dạng AB (tỉ lệ 1 : 1)",
+       "en": "Type AB (1 : 1)"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Dạng A₂B hoặc AB₂ (1 : 2)",
+       "en": "Type A₂B or AB₂ (1 : 2)"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Dạng A₂B₃ (tỉ lệ 2 : 3)",
+       "en": "Type A₂B₃ (2 : 3)"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Ca(II) và O(II)",
+       "en": "Ca(II) and O(II)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ca(II) + O(II)</text></svg>",
+      "alt": {
+       "vi": "Cặp thẻ Ca(II) + O(II).",
+       "en": "Pair card Ca(II) + O(II)."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Hai hoá trị bằng nhau (II và II) nên rút gọn tỉ lệ 2 : 2 còn 1 : 1 (CaO).",
+       "en": "Equal valences (II and II) simplify from 2 : 2 to 1 : 1 (CaO)."
+      }
+     },
+     {
+      "text": {
+       "vi": "Na(I) và Cl(I)",
+       "en": "Na(I) and Cl(I)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Na(I) + Cl(I)</text></svg>",
+      "alt": {
+       "vi": "Cặp thẻ Na(I) + Cl(I).",
+       "en": "Pair card Na(I) + Cl(I)."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Na(I) và Cl(I) cùng hoá trị I nên ghép theo tỉ lệ 1 : 1 (NaCl).",
+       "en": "Na(I) and Cl(I) both have valence I, giving a 1 : 1 ratio (NaCl)."
+      }
+     },
+     {
+      "text": {
+       "vi": "K(I) và O(II)",
+       "en": "K(I) and O(II)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">K(I) + O(II)</text></svg>",
+      "alt": {
+       "vi": "Cặp thẻ K(I) + O(II).",
+       "en": "Pair card K(I) + O(II)."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "K(I) và O(II) cần 2 nguyên tử K ghép 1 nguyên tử O, tạo K₂O (tỉ lệ 2 : 1).",
+       "en": "K(I) and O(II) need 2 K per 1 O, forming K₂O (a 2 : 1 ratio)."
+      }
+     },
+     {
+      "text": {
+       "vi": "Mg(II) và Cl(I)",
+       "en": "Mg(II) and Cl(I)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Mg(II) + Cl(I)</text></svg>",
+      "alt": {
+       "vi": "Cặp thẻ Mg(II) + Cl(I).",
+       "en": "Pair card Mg(II) + Cl(I)."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Mg(II) và Cl(I) cần 1 Mg ghép 2 Cl, tạo MgCl₂ (tỉ lệ 1 : 2).",
+       "en": "Mg(II) and Cl(I) need 1 Mg per 2 Cl, forming MgCl₂ (a 1 : 2 ratio)."
+      }
+     },
+     {
+      "text": {
+       "vi": "Al(III) và O(II)",
+       "en": "Al(III) and O(II)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Al(III) + O(II)</text></svg>",
+      "alt": {
+       "vi": "Cặp thẻ Al(III) + O(II).",
+       "en": "Pair card Al(III) + O(II)."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Al(III) và O(II) cho tỉ lệ chỉ số 2 : 3, tạo công thức Al₂O₃.",
+       "en": "Al(III) and O(II) give the 2 : 3 ratio, forming Al₂O₃."
+      }
+     },
+     {
+      "text": {
+       "vi": "Fe(III) và O(II)",
+       "en": "Fe(III) and O(II)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Fe(III) + O(II)</text></svg>",
+      "alt": {
+       "vi": "Cặp thẻ Fe(III) + O(II).",
+       "en": "Pair card Fe(III) + O(II)."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Fe(III) và O(II) cho tỉ lệ chỉ số 2 : 3, tạo công thức Fe₂O₃.",
+       "en": "Fe(III) and O(II) give the 2 : 3 ratio, forming Fe₂O₃."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "what-if",
+  "prompt": {
+   "vi": "Trong tự nhiên, sắt có thể mang hoá trị II hoặc III khi kết hợp với oxygen hoá trị II. Nếu đổi hoá trị sắt từ II sang III thì công thức oxide thay đổi thế nào và vì sao?",
+   "en": "Iron can have valence II or III when combining with oxygen(II). If iron's valence changes from II to III, how does the oxide formula change and why?"
+  },
+  "points": [
+   {
+    "vi": "Với Fe(II) và O(II), hai hoá trị bằng nhau nên tỉ lệ 1 : 1, công thức là FeO.",
+    "en": "With Fe(II) and O(II), equal valences give a 1 : 1 ratio, so the formula is FeO."
+   },
+   {
+    "vi": "Với Fe(III) và O(II), quy tắc hoá trị III × x = II × y cho x/y = 2/3, công thức là Fe₂O₃.",
+    "en": "With Fe(III) and O(II), III × x = II × y gives x/y = 2/3, so the formula is Fe₂O₃."
+   }
+  ],
+  "model": {
+   "vi": "Khi sắt hoá trị II kết hợp oxygen hoá trị II, tỉ lệ chỉ số rút gọn là 1 : 1 nên công thức là FeO. Khi sắt đổi sang hoá trị III, theo quy tắc hoá trị III × x = II × y ta được x/y = 2/3, nên công thức đổi thành Fe₂O₃ (cần 2 Fe và 3 O để hai tích cùng bằng 6).",
+   "en": "With iron(II) and oxygen(II), the simplified ratio is 1 : 1, giving FeO. Changing iron to valence III gives III × x = II × y, so x/y = 2/3 and the formula becomes Fe₂O₃ (both products equal 6)."
+  },
+  "explain": {
+   "vi": "Thay đổi hoá trị của một nguyên tố làm thay đổi tỉ lệ nguyên tử liên kết, dẫn đến công thức chất khác.",
+   "en": "Changing an element's valence changes its combining ratio, producing a different chemical formula."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"42\" width=\"174\" height=\"136\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"103\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Fe(II) + O(II)</text><text x=\"103\" y=\"142\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#15803d\">→ FeO</text><rect x=\"210\" y=\"42\" width=\"174\" height=\"136\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"297\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Fe(III) + O(II)</text><text x=\"297\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">→ ?</text></svg>",
+   "alt": {
+    "vi": "Trái: Fe(II) + O(II) tạo FeO; phải: Fe(III) + O(II) kèm dấu hỏi.",
+    "en": "Left: Fe(II) + O(II) gives FeO; right: Fe(III) + O(II) gives ?."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

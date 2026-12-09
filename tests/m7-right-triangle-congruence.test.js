@@ -82,6 +82,7 @@ test('every option of every question carries feedback and prompts stay bilingual
   assert.ok(qs.length >= 8);
   qs.forEach((q) => {
     assert.ok(q.prompt.vi && q.prompt.en && q.explain.vi && q.explain.en, q.id);
+    if (['open', 'classify', 'order'].includes(q.type)) return;   // drag games and own-words questions have no options
     q.options.forEach((o) => {
       assert.ok(o.text.vi && o.text.en && o.feedback.vi && o.feedback.en, q.id + ': every option needs feedback');
     });
@@ -403,7 +404,7 @@ test('the correct option is not usually the longest one', () => {
   S.practice.questions.forEach((q) => qs.push(q));
   S.apply.questions.forEach((q) => qs.push(q));
   let longest = 0, n = 0;
-  qs.forEach((q) => {
+  qs.filter((q) => !['open', 'classify', 'order'].includes(q.type)).forEach((q) => {
     const len = q.options.map((o) => o.text.vi.length), c = q.options.findIndex((o) => o.correct);
     n++;
     if (len[c] === Math.max(...len) && len.filter((l) => l === Math.max(...len)).length === 1) longest++;
@@ -441,7 +442,7 @@ test('rt-angle questions: ids new, practice and apply inside the validator limit
   assert.equal(new Set(ids).size, ids.length);
   ['p-angle', 'p-lan', 'p-half', 'a-lean', 'a-card'].forEach((id) => assert.ok(ids.includes(id), id));
   assert.equal(S.practice.questions.length, 8);
-  assert.equal(S.apply.questions.length, 4);
+  assert.equal(S.apply.questions.length, 6);   // + drag game a-rt-case-sort and own-words a-own
 });
 
 test('p-lan: ∠C = 90 − 30 = 60°, Lan’s 150° breaks the sum (90 + 30 + 150 = 270); the figure shows 30° at B', () => {

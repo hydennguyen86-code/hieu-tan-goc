@@ -184,3 +184,294 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("c7-bonds", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"72\" cy=\"88\" r=\"22\" fill=\"#e9d5ff\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"72\" y=\"95\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#5b21b6\">Na</text><circle cx=\"132\" cy=\"88\" r=\"24\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"132\" y=\"95\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cl</text><text x=\"100\" y=\"44\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#5b21b6\">Muối ăn NaCl</text><text class=\"en\" x=\"100\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#5b21b6\">Table salt</text></g><circle cx=\"300\" cy=\"88\" r=\"24\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><text x=\"300\" y=\"95\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">O</text><circle cx=\"268\" cy=\"112\" r=\"14\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"268\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><circle cx=\"332\" cy=\"112\" r=\"14\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"332\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Nước H₂O</text><text class=\"en\" x=\"300\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Water H₂O</text></g></svg>",
+  "alt": {
+   "vi": "Trái: muối ăn gồm các hạt Na và Cl kèm dấu hỏi; phải: giọt nước gồm cụm H2O.",
+   "en": "Left: salt showing Na and Cl particles with ?; right: water drop showing H2O clusters."
+  }
+ },
+ "figures": {
+  "p-molecule": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"110\" r=\"16\" fill=\"#ef4444\"/><text x=\"200\" y=\"116\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\">+8</text><circle cx=\"200\" cy=\"110\" r=\"32\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.6\"/><circle cx=\"200\" cy=\"78\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"200\" cy=\"142\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"200\" cy=\"110\" r=\"56\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"192\" cy=\"55\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"208\" cy=\"55\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"192\" cy=\"165\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"208\" cy=\"165\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"144\" cy=\"110\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"256\" cy=\"110\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"72\" cy=\"110\" r=\"14\" fill=\"#3b82f6\"/><text x=\"72\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\">H</text><circle cx=\"72\" cy=\"110\" r=\"30\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.8\"/><circle cx=\"102\" cy=\"110\" r=\"4\" fill=\"#ea580c\"/><circle cx=\"328\" cy=\"110\" r=\"14\" fill=\"#3b82f6\"/><text x=\"328\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\">H</text><circle cx=\"328\" cy=\"110\" r=\"30\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.8\"/><circle cx=\"298\" cy=\"110\" r=\"4\" fill=\"#ea580c\"/><text x=\"123\" y=\"117\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"277\" y=\"117\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">O (2, 6) dùng chung e với 2 H</text><text class=\"en\" x=\"200\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">O (2, 6) shares e with 2 H</text></g></svg>",
+   "alt": {
+    "vi": "Nguyên tử O ở giữa và hai nguyên tử H hai bên kèm dấu hỏi chỗ dùng chung electron.",
+    "en": "Oxygen atom in the middle with two hydrogen atoms on either side and ? at the bond."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"102\" cy=\"116\" r=\"14\" fill=\"#ef4444\"/><text x=\"102\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\">+11</text><circle cx=\"102\" cy=\"116\" r=\"28\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.6\"/><circle cx=\"102\" cy=\"116\" r=\"46\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.6\"/><circle cx=\"102\" cy=\"116\" r=\"64\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"88\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"102\" cy=\"144\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"102\" cy=\"70\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"102\" cy=\"162\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"56\" cy=\"116\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"148\" cy=\"116\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"70\" cy=\"84\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"134\" cy=\"84\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"70\" cy=\"148\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"134\" cy=\"148\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"166\" cy=\"116\" r=\"5.5\" fill=\"#dc2626\"/><line x1=\"176\" y1=\"116\" x2=\"238\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"246,116 237,121 237,111\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"218\" y=\"38\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#dc2626\">Nhường 1 e</text><text class=\"en\" x=\"218\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">Loses 1 e</text></g><rect x=\"254\" y=\"72\" width=\"132\" height=\"88\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"320\" y=\"110\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Thành Na⁻ ?</text><text class=\"en\" x=\"320\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">Becomes Na⁻?</text></g></svg>",
+   "alt": {
+    "vi": "Nguyên tử Na nhường 1 electron ra ngoài kèm câu hỏi liệu có thành ion Na âm.",
+    "en": "Sodium atom losing 1 outer electron with a question asking if it becomes Na−."
+   }
+  },
+  "p-separated": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"164\" height=\"152\" rx=\"14\" fill=\"#f3e8ff\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><rect x=\"216\" y=\"34\" width=\"164\" height=\"152\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"102\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#5b21b6\">Na</text><text x=\"102\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#6d28d9\">11 p, 11 e</text><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Điện tích = ?</text><text class=\"en\" x=\"102\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Charge = ?</text></g><text x=\"298\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Cl</text><text x=\"298\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">17 p, 17 e</text><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Điện tích = ?</text><text class=\"en\" x=\"298\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Charge = ?</text></g></svg>",
+   "alt": {
+    "vi": "Nguyên tử Na (11 p, 11 e) và Cl (17 p, 17 e) tách rời, hỏi điện tích.",
+    "en": "Separated Na (11 p, 11 e) and Cl (17 p, 17 e) atoms each asking for total charge."
+   }
+  },
+  "p-helium": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"154\" cy=\"110\" r=\"64\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"154\" cy=\"110\" r=\"24\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"154\" y=\"118\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#991b1b\">+2</text><rect x=\"252\" y=\"76\" width=\"124\" height=\"68\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"314\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#c2410c\">? e</text></svg>",
+   "alt": {
+    "vi": "Mô hình nguyên tử Helium có hạt nhân +2 và 1 vòng vỏ trống gắn dấu ? e.",
+    "en": "Helium atom model with +2 nucleus and one empty shell marked ? e."
+   }
+  },
+  "a-salt": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"94\" cy=\"74\" r=\"24\" fill=\"#e9d5ff\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"94\" y=\"81\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#5b21b6\">Na⁺</text><circle cx=\"154\" cy=\"74\" r=\"24\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"154\" y=\"81\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cl⁻</text><circle cx=\"94\" cy=\"134\" r=\"24\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"94\" y=\"141\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cl⁻</text><circle cx=\"154\" cy=\"134\" r=\"24\" fill=\"#e9d5ff\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"154\" y=\"141\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#5b21b6\">Na⁺</text><circle cx=\"300\" cy=\"104\" r=\"28\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Tinh thể muối ăn gồm các ion Na+ tím và Cl− xanh xếp xen kẽ kèm dấu hỏi lực giữ.",
+    "en": "Salt crystal of alternating purple Na+ and green Cl− ions with ? asking what holds them."
+   }
+  },
+  "a-water": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"176\" y1=\"92\" x2=\"118\" y2=\"144\" stroke=\"#475569\" stroke-width=\"5\"/><line x1=\"224\" y1=\"92\" x2=\"282\" y2=\"144\" stroke=\"#475569\" stroke-width=\"5\"/><circle cx=\"200\" cy=\"84\" r=\"32\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">O</text><circle cx=\"110\" cy=\"152\" r=\"22\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"110\" y=\"160\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#0369a1\">H</text><circle cx=\"290\" cy=\"152\" r=\"22\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"290\" y=\"160\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#0369a1\">H</text><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Phân tử nước gồm 1 quả cầu O đỏ nối 2 quả cầu H trắng kèm dấu hỏi chỗ nối.",
+    "en": "Water molecule with red O sphere linked to two white H spheres and ? at the bond."
+   }
+  }
+ },
+ "cards": {
+  "he": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"106\" cy=\"94\" r=\"42\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"106\" cy=\"52\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"106\" cy=\"136\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"106\" cy=\"94\" r=\"18\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"106\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">He</text><circle cx=\"294\" cy=\"94\" r=\"40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"294\" cy=\"54\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"294\" cy=\"134\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"294\" cy=\"94\" r=\"62\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"294\" cy=\"32\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"250.2\" cy=\"50.2\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"232\" cy=\"94\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"250.2\" cy=\"137.8\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"294\" cy=\"156\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"337.8\" cy=\"137.8\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"356\" cy=\"94\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"337.8\" cy=\"50.2\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"294\" cy=\"94\" r=\"18\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"294\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Ne</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Vỏ ngoài bền (2 e / 8 e)</text><text class=\"en\" x=\"200\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Stable outer shell (2 / 8 e)</text></g></svg>",
+   "alt": {
+    "vi": "Mô hình khí hiếm He có 2 e lớp ngoài và Ne có 8 e lớp ngoài bền vững.",
+    "en": "Noble gas models of He (2 outer e) and Ne (8 outer e) showing stable outer shells."
+   }
+  },
+  "plus": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"34\" width=\"144\" height=\"96\" rx=\"12\" fill=\"#f3e8ff\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"90\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#5b21b6\">Na</text><text x=\"90\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#6d28d9\">11 p, 11 e</text><line x1=\"168\" y1=\"82\" x2=\"224\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"232,82 224,85.6 224,78.4\" fill=\"#dc2626\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">−1 e</text><rect x=\"238\" y=\"34\" width=\"144\" height=\"96\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"310\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Na⁺</text><text x=\"310\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">11 p, 10 e</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Nhường e → ion dương (+)</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Lose e → positive ion (+)</text></g></svg>",
+   "alt": {
+    "vi": "Na nhường 1 electron thành ion dương Na+ vì số proton nhiều hơn electron.",
+    "en": "Sodium loses 1 electron to become positive ion Na+ with more protons than electrons."
+   }
+  },
+  "ions": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"110\" cy=\"96\" r=\"36\" fill=\"#e9d5ff\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><text x=\"110\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#5b21b6\">Na⁺</text><circle cx=\"290\" cy=\"96\" r=\"36\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"290\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Cl⁻</text><line x1=\"156\" y1=\"96\" x2=\"186\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"194,96 186,99.6 186,92.4\" fill=\"#dc2626\"/><line x1=\"244\" y1=\"96\" x2=\"214\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"206,96 214,92.4 214,99.6\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Liên kết ion (hút trái dấu)</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Ionic bond (opposite attract)</text></g></svg>",
+   "alt": {
+    "vi": "Electron chuyển từ Na sang Cl tạo ion Na+ và Cl− hút nhau bằng liên kết ion.",
+    "en": "Electron transfer from Na to Cl forming Na+ and Cl− ions attracting in an ionic bond."
+   }
+  },
+  "water": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"96\" r=\"34\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"200\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">O</text><circle cx=\"96\" cy=\"96\" r=\"24\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"96\" y=\"104\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">H</text><circle cx=\"304\" cy=\"96\" r=\"24\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"304\" y=\"104\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">H</text><circle cx=\"144\" cy=\"88\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"144\" cy=\"104\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"256\" cy=\"88\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"256\" cy=\"104\" r=\"5\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Liên kết cộng hoá trị</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Covalent bond (shared e)</text></g></svg>",
+   "alt": {
+    "vi": "Phân tử H2O có hai cặp electron dùng chung giữa O và hai nguyên tử H.",
+    "en": "Water molecule with two shared electron pairs forming covalent bonds between O and H."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-bond-type-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi chất quen thuộc vào đúng kiểu liên kết hoá học tạo nên nó.",
+     "en": "Sort each familiar substance into the type of chemical bond that forms it."
+    },
+    "explain": {
+     "vi": "Liên kết ion thường hình thành giữa kim loại (nhường e) và phi kim (nhận e); liên kết cộng hoá trị hình thành giữa các phi kim dùng chung electron.",
+     "en": "Ionic bonds typically form between metals and non-metals via electron transfer; covalent bonds form between non-metals via electron sharing."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Liên kết ion",
+       "en": "Ionic bond"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Liên kết cộng hoá trị",
+       "en": "Covalent bond"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Muối ăn (NaCl)",
+       "en": "Table salt (NaCl)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"74,40 94,30 114,40 94,50\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"74,40 94,50 94,72 74,62\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"94,50 114,40 114,62 94,72\" fill=\"#7dd3fc\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"104,56 122,48 140,56 122,64\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"104,56 122,64 122,84 104,76\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"122,64 140,56 140,76 122,84\" fill=\"#7dd3fc\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"56,58 72,50 88,58 72,66\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"56,58 72,66 72,84 56,76\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"72,66 88,58 88,76 72,84\" fill=\"#7dd3fc\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"100\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">NaCl</text></svg>",
+      "alt": {
+       "vi": "Các khối tinh thể muối ăn màu xanh nhạt kèm công thức NaCl.",
+       "en": "Light blue table salt crystals labelled NaCl."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Na (kim loại) nhường electron cho Cl (phi kim) tạo ion Na⁺ và Cl⁻ hút nhau bằng liên kết ion.",
+       "en": "Metal Na transfers an electron to non-metal Cl, forming Na⁺ and Cl⁻ in an ionic bond."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nước tinh khiết (H₂O)",
+       "en": "Pure water (H₂O)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M100,20 Q128,62 100,84 Q72,62 100,20 Z\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M94,38 Q86,56 94,70\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"100\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">H₂O</text></svg>",
+      "alt": {
+       "vi": "Giọt nước màu xanh nhạt kèm công thức H2O.",
+       "en": "Light blue water drop labelled H2O."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "H và O đều là phi kim, chúng dùng chung cặp electron tạo liên kết cộng hoá trị.",
+       "en": "Both H and O are non-metals that share electron pairs in covalent bonds."
+      }
+     },
+     {
+      "text": {
+       "vi": "Khí oxygen (O₂)",
+       "en": "Oxygen gas (O₂)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"80\" cy=\"54\" r=\"22\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"54\" r=\"22\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"80\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"120\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"100\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">O₂</text></svg>",
+      "alt": {
+       "vi": "Hai quả cầu O màu xanh nhạt ghép đôi ghi O2.",
+       "en": "Two light blue oxygen spheres paired as O2."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Hai nguyên tử phi kim O dùng chung electron với nhau tạo liên kết cộng hoá trị.",
+       "en": "Two non-metal O atoms share electrons to form a covalent bond."
+      }
+     },
+     {
+      "text": {
+       "vi": "Magnesium oxide (MgO)",
+       "en": "Magnesium oxide (MgO)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"100\" cy=\"76\" rx=\"58\" ry=\"12\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M54,74 Q100,26 146,74 Z\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"60\" r=\"2.5\" fill=\"#64748b\"/><circle cx=\"100\" cy=\"50\" r=\"2.5\" fill=\"#64748b\"/><circle cx=\"116\" cy=\"60\" r=\"2.5\" fill=\"#64748b\"/><circle cx=\"94\" cy=\"66\" r=\"2.5\" fill=\"#64748b\"/><circle cx=\"108\" cy=\"66\" r=\"2.5\" fill=\"#64748b\"/><text x=\"100\" y=\"110\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">MgO</text><text x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Mg²⁺ O²⁻</text></svg>",
+      "alt": {
+       "vi": "Đống bột màu xanh nhạt kèm công thức MgO.",
+       "en": "Light blue powder mound labelled MgO."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Mg (kim loại) nhường 2 electron cho O (phi kim) tạo liên kết ion giữa Mg²⁺ và O²⁻.",
+       "en": "Metal Mg gives 2 electrons to non-metal O, forming an ionic bond between Mg²⁺ and O²⁻."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-nacl-steps-order",
+    "type": "order",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Sắp đúng thứ tự quá trình hình thành liên kết ion trong muối ăn (NaCl) từ nguyên tử Na và Cl.",
+     "en": "Order the steps showing how an ionic bond forms in table salt (NaCl) from Na and Cl atoms."
+    },
+    "explain": {
+     "vi": "Na nhường 1 electron cho Cl để cả hai đạt lớp vỏ bền giống khí hiếm, tạo ra ion Na⁺ và Cl⁻ hút nhau bằng lực hút tĩnh điện.",
+     "en": "Na gives 1 electron to Cl so both reach noble-gas shells, creating Na⁺ and Cl⁻ ions that attract electrostatically."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Na (2,8,1) gặp Cl (2,8,7)",
+       "en": "Na (2,8,1) meets Cl (2,8,7)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"58\" cy=\"70\" r=\"26\" fill=\"#e9d5ff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"58\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Na</text><circle cx=\"142\" cy=\"70\" r=\"26\" fill=\"#bbf7d0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"142\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Cl</text></svg>",
+      "alt": {
+       "vi": "Nguyên tử Na có 1 e ngoài cùng cạnh nguyên tử Cl có 7 e ngoài cùng.",
+       "en": "Na atom with 1 outer e beside Cl atom with 7 outer e."
+      }
+     },
+     {
+      "text": {
+       "vi": "Na nhường 1 e cho Cl",
+       "en": "Na transfers 1 electron to Cl"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"48\" cy=\"76\" r=\"22\" fill=\"#e9d5ff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"48\" y=\"83\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Na</text><circle cx=\"152\" cy=\"76\" r=\"22\" fill=\"#bbf7d0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"152\" y=\"83\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Cl</text><line x1=\"74\" y1=\"62\" x2=\"117\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"124,62 117,65.2 117,58.9\" fill=\"#dc2626\"/><text x=\"100\" y=\"48\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1 e</text></svg>",
+      "alt": {
+       "vi": "Mũi tên 1 electron bay từ lớp ngoài Na sang lớp ngoài Cl.",
+       "en": "Arrow showing 1 electron transferring from Na to Cl."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tạo ion Na⁺ và Cl⁻",
+       "en": "Ions Na⁺ and Cl⁻ form"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"56\" cy=\"64\" r=\"24\" fill=\"#e9d5ff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"56\" y=\"71\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Na⁺</text><circle cx=\"144\" cy=\"64\" r=\"24\" fill=\"#bbf7d0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"144\" y=\"71\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Cl⁻</text><text x=\"56\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">(2,8)</text><text x=\"144\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">(2,8,8)</text></svg>",
+      "alt": {
+       "vi": "Ion Na+ (2,8) và ion Cl− (2,8,8) đều bền vững 8 e ngoài cùng.",
+       "en": "Stable Na+ (2,8) and Cl− (2,8,8) ions with 8 outer electrons."
+      }
+     },
+     {
+      "text": {
+       "vi": "Hai ion trái dấu hút nhau",
+       "en": "Opposite ions attract strongly"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"52\" cy=\"70\" r=\"24\" fill=\"#e9d5ff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"52\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Na⁺</text><circle cx=\"148\" cy=\"70\" r=\"24\" fill=\"#bbf7d0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"148\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Cl⁻</text><line x1=\"80\" y1=\"70\" x2=\"92\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"98,70 92,72.7 92,67.3\" fill=\"#dc2626\"/><line x1=\"120\" y1=\"70\" x2=\"108\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"102,70 108,67.3 108,72.7\" fill=\"#dc2626\"/></svg>",
+      "alt": {
+       "vi": "Ion Na+ và Cl− hút chặt vào nhau tạo tinh thể NaCl.",
+       "en": "Na+ and Cl− ions pulling together into NaCl crystal."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Ban đầu Na có 1 e lớp ngoài cùng và Cl có 7 e lớp ngoài cùng, cả hai chưa bền vững.",
+     "en": "Initially Na has 1 outer electron and Cl has 7; neither has a full outer shell."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Khôi nói: “Vì nguyên tử Na nhường bớt 1 electron nên nó bị mất bớt hạt, phải mang dấu trừ (Na⁻).” Khôi sai ở đâu?",
+   "en": "Khoi says: \"Since an Na atom gives away 1 electron, it loses a particle and should have a minus sign (Na⁻).\" Where is Khoi wrong?"
+  },
+  "points": [
+   {
+    "vi": "Electron mang điện tích âm (−), còn proton trong hạt nhân mang điện tích dương (+).",
+    "en": "Electrons carry negative charge (−), while protons in the nucleus carry positive charge (+)."
+   },
+   {
+    "vi": "Khi Na (11 p, 11 e) nhường 1 electron, nó còn 11 proton dương và chỉ 10 electron âm.",
+    "en": "When Na (11 p, 11 e) loses 1 electron, it has 11 positive protons and only 10 negative electrons."
+   },
+   {
+    "vi": "Số điện tích dương nhiều hơn âm 1 đơn vị nên Na trở thành ion dương Na⁺, không phải Na⁻.",
+    "en": "Having one more positive than negative charge makes it a positive ion Na⁺, not Na⁻."
+   }
+  ],
+  "model": {
+   "vi": "Khôi sai vì electron mang điện tích âm. Ban đầu nguyên tử Na có 11 proton (+) và 11 electron (−) nên trung hoà. Khi nhường đi 1 electron âm, Na còn 11 (+) và 10 (−), dư ra 1 điện tích dương nên trở thành ion dương Na⁺.",
+   "en": "Khoi is wrong because electrons are negatively charged. Neutral Na has 11 protons (+) and 11 electrons (−). Losing 1 negative electron leaves 11 (+) and 10 (−), a net +1 charge, forming the positive ion Na⁺."
+  },
+  "explain": {
+   "vi": "Mất bớt hạt mang điện âm thì nguyên tử trở nên dư điện dương và tạo thành ion dương.",
+   "en": "Losing negatively charged electrons leaves a surplus of positive charge, forming a positive ion."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"42\" width=\"136\" height=\"92\" rx=\"12\" fill=\"#f3e8ff\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"84\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#5b21b6\">11 (+), 11 (−)</text><line x1=\"158\" y1=\"88\" x2=\"216\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"224,88 216,91.6 216,84.4\" fill=\"#dc2626\"/><text x=\"191\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">−1 e</text><rect x=\"230\" y=\"42\" width=\"154\" height=\"92\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"307\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">11 (+), 10 (−)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Điện tích ion = ?</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Ion charge = ?</text></g></svg>",
+   "alt": {
+    "vi": "Na từ 11 (+) và 11 (−) bớt 1 electron còn 11 (+) và 10 (−), hỏi điện tích ion.",
+    "en": "Na goes from 11(+) 11(−) minus 1 electron to 11(+) 10(−), asking resulting ion charge."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

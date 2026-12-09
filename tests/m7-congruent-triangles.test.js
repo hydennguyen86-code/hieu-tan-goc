@@ -73,6 +73,7 @@ test('scored answers use the included angle, fixed vertex order and the 180° su
 test('bilingual schema, unique correct answers and figure labels', () => {
   assert.deepEqual(plain(KL.validate.lesson(lesson)), []);
   for (const q of questions) {
+    if (['open', 'classify', 'order'].includes(q.type)) continue;   // drag games and own-words questions have no options
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id);
     assert.equal(new Set(q.options.map((o) => o.text.vi)).size, q.options.length, q.id);
   }
@@ -103,7 +104,7 @@ test('new angle-sum questions: ids are new and practice / apply stay inside the 
   assert.equal(new Set(ids).size, ids.length);
   ['p-equal-base', 'p-two-obtuse', 'p-sum-error', 'a-plot'].forEach((id) => assert.ok(ids.includes(id), id));
   assert.equal(steps.practice.questions.length, 8);
-  assert.equal(steps.apply.questions.length, 3);
+  assert.equal(steps.apply.questions.length, 6);   // + drag games a-case-sort, a-proof-order and own-words a-own
   assert.equal(steps.practice.questions.filter((q) => q.kind === 'compute').length, 2);
   assert.equal(lesson.version, 5);
 });

@@ -766,7 +766,7 @@ test('apply a-weather: 20% = 0.2 is unlikely but not impossible (answer 0)', () 
 });
 
 test('quiz questions: exactly one correct option, distinct option texts, no distractor equals the answer', () => {
-  const qs = [checkOf('c-odd'), checkOf('c-wheel8'), checkOf('c-promise')].concat(steps.practice.questions.filter((q) => q.type === 'mcq'), steps.apply.questions);
+  const qs = [checkOf('c-odd'), checkOf('c-wheel8'), checkOf('c-promise')].concat(steps.practice.questions.filter((q) => q.type === 'mcq'), steps.apply.questions.filter((q) => q.type !== 'open'));
   assert.equal(qs.length, 10);
   for (const q of qs) {
     assert.equal(correctOf(q).length, 1, q.id);
@@ -782,7 +782,7 @@ test('every kid-facing question id is unique', () => {
   blocks.forEach((b) => { if (b.type === 'check') ids.push(b.question.id); });
   steps.practice.questions.concat(steps.apply.questions).forEach((q) => ids.push(q.id));
   assert.equal(new Set(ids).size, ids.length);
-  same(ids, ['c-odd', 'c-wheel8', 'c-promise', 'p-cards', 'p-gambler', 'p-not-prob', 'p-equal', 'p-order', 'p-whatif', 'p-percent', 'a-fair', 'a-lots', 'a-weather']);
+  same(ids, ['c-odd', 'c-wheel8', 'c-promise', 'p-cards', 'p-gambler', 'p-not-prob', 'p-equal', 'p-order', 'p-whatif', 'p-percent', 'a-fair', 'a-lots', 'a-weather', 'a-own']);
 });
 
 test('myths of the doc are covered by callouts (rare = possible, not a promise, > 1, 2 colours)', () => {

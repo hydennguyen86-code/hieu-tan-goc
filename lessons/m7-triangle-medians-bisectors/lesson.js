@@ -565,3 +565,245 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-triangle-medians-bisectors", {
+ "figures": {
+  "q-median-def": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"74,178 186,36 334,178\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"186\" y1=\"36\" x2=\"204\" y2=\"178\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"186\" y=\"26\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"56\" y=\"188\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"350\" y=\"188\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"204\" y=\"204\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">M</text></svg>",
+   "alt": {
+    "vi": "Tam giác ABC với đoạn AM nối từ đỉnh A xuống điểm M trên cạnh BC.",
+    "en": "Triangle ABC with segment AM drawn from vertex A to point M on side BC."
+   }
+  },
+  "q-ga": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,184 176,32 328,184\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"176\" y1=\"32\" x2=\"186\" y2=\"184\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"182.7\" cy=\"133.3\" r=\"6\" fill=\"#dc2626\"/><text x=\"176\" y=\"24\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"28\" y=\"192\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"344\" y=\"192\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"186\" y=\"206\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">M</text><text x=\"162\" y=\"138\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">G</text><line x1=\"184\" y1=\"84\" x2=\"290\" y2=\"84\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/><text x=\"336\" y=\"90\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">GA = ?</text><text x=\"242\" y=\"166\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#2563eb\">GM = 2 cm</text></svg>",
+   "alt": {
+    "vi": "Tam giác ABC có trung tuyến AM, trọng tâm G, đoạn GM = 2 cm và GA chấm hỏi.",
+    "en": "Triangle ABC with median AM, centroid G, GM = 2 cm, and GA = ? cm."
+   }
+  },
+  "q-board": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"70,96 226,46 340,104\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"3\"/><polygon points=\"212,86 200,126 224,126\" fill=\"#fde047\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"200\" y=\"126\" width=\"24\" height=\"74\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"212\" cy=\"82\" r=\"6\" fill=\"#dc2626\"/><text x=\"238\" y=\"80\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Miếng bìa tam giác đặt ngang trên đầu nhọn bút chì kèm dấu chấm hỏi.",
+    "en": "Flat cardboard triangle balanced above a pencil tip with a question mark."
+   }
+  }
+ },
+ "cards": {
+  "card-med": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"46,184 134,34 242,184\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"134\" y1=\"34\" x2=\"144\" y2=\"184\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"46\" y1=\"184\" x2=\"188\" y2=\"109\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"242\" y1=\"184\" x2=\"90\" y2=\"109\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"141\" cy=\"134\" r=\"6\" fill=\"#dc2626\"/><text x=\"134\" y=\"24\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"144\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">M</text><text x=\"158\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">G</text><text x=\"314\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">GA = 2/3 AM</text></svg>",
+   "alt": {
+    "vi": "Tam giác ABC có ba trung tuyến cắt tại trọng tâm G kèm công thức GA = 2/3 AM.",
+    "en": "Triangle ABC with three medians intersecting at centroid G and GA = 2/3 AM."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-centroid-incenter-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi đặc điểm vào đúng điểm đặc biệt của tam giác: Trọng tâm G hay Giao điểm ba phân giác I.",
+     "en": "Sort each property under the matching special point: Centroid G or Incentre I."
+    },
+    "explain": {
+     "vi": "Trọng tâm G là giao ba trung tuyến (GA = 2/3 AM), còn giao điểm ba phân giác I thì cách đều ba cạnh tam giác.",
+     "en": "Centroid G meets the three medians (GA = 2/3 AM), while incentre I meets the three bisectors and is equidistant from all sides."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Trọng tâm G",
+       "en": "Centroid G"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Giao điểm phân giác I",
+       "en": "Incentre I"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Giao điểm ba đường trung tuyến",
+       "en": "Intersection of three medians"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,116 100,22 172,116\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"22\" x2=\"100\" y2=\"116\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"28\" y1=\"116\" x2=\"136\" y2=\"69\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"172\" y1=\"116\" x2=\"64\" y2=\"69\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"85\" r=\"5\" fill=\"#1e293b\"/><text x=\"89\" y=\"70\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">G</text></svg>",
+      "alt": {
+       "vi": "Tam giác ABC có ba đường trung tuyến cắt nhau tại trọng tâm G.",
+       "en": "Triangle ABC with three medians meeting at centroid G."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Trọng tâm G là giao điểm của ba đường trung tuyến nối đỉnh với trung điểm cạnh đối.",
+       "en": "The centroid G is where the three medians meet."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cách đều ba cạnh tam giác",
+       "en": "Equidistant from all three sides"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,116 100,22 172,116\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"84\" x2=\"100\" y2=\"116\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"84\" x2=\"74\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"84\" x2=\"126\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"84\" r=\"5\" fill=\"#1e293b\"/><text x=\"116\" y=\"98\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">I</text></svg>",
+      "alt": {
+       "vi": "Tam giác có điểm I và ba đoạn vuông góc bằng nhau tới ba cạnh.",
+       "en": "Triangle with point I and three equal perpendiculars to its three sides."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Giao điểm ba đường phân giác I cách đều ba cạnh của tam giác.",
+       "en": "The incentre I is equidistant from all three sides."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cách đỉnh bằng 2/3 trung tuyến",
+       "en": "At 2/3 median from vertex"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"30\" y1=\"74\" x2=\"170\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"74\" r=\"5\" fill=\"#1e293b\"/><circle cx=\"124\" cy=\"74\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"170\" cy=\"74\" r=\"5\" fill=\"#1e293b\"/><text x=\"30\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"124\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">G</text><text x=\"170\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">M</text><text x=\"78\" y=\"104\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">2</text><text x=\"147\" y=\"104\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">1</text></svg>",
+      "alt": {
+       "vi": "Đoạn trung tuyến AM có điểm G chia theo tỉ lệ 2 phần và 1 phần.",
+       "en": "Median AM divided by G in a 2-to-1 ratio."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Trọng tâm G luôn cách mỗi đỉnh một khoảng bằng 2/3 độ dài đường trung tuyến.",
+       "en": "The centroid G lies 2/3 of the way from each vertex along the median."
+      }
+     },
+     {
+      "text": {
+       "vi": "Giao điểm ba đường phân giác",
+       "en": "Intersection of three angle bisectors"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,116 100,22 172,116\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"22\" x2=\"100\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"28\" y1=\"116\" x2=\"100\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"172\" y1=\"116\" x2=\"100\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"84\" r=\"5\" fill=\"#1e293b\"/><text x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">I</text></svg>",
+      "alt": {
+       "vi": "Tam giác có ba tia phân giác các góc cắt nhau tại I.",
+       "en": "Triangle with three angle bisectors intersecting at incenter I."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Giao điểm ba đường phân giác của ba góc là điểm I.",
+       "en": "The incentre I is where the three angle bisectors meet."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-find-centroid-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "An muốn tìm điểm đặt đầu nhọn để cân bằng miếng bìa tam giác ΔABC. Sắp các bước thực hiện đúng thứ tự.",
+     "en": "An wants to find the balance point of a triangular card ΔABC. Order the steps correctly."
+    },
+    "explain": {
+     "vi": "Ba đường trung tuyến đồng quy tại trọng tâm G, nên con chỉ cần vẽ hai trung tuyến cắt nhau là tìm được điểm cân bằng miếng bìa.",
+     "en": "All three medians meet at centroid G, so drawing just two medians locates the card's exact balance point."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Đo trung điểm M của BC",
+       "en": "Mark midpoint M of BC"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"26\" y1=\"74\" x2=\"174\" y2=\"74\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"63\" y1=\"68\" x2=\"63\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"137\" y1=\"68\" x2=\"137\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"74\" r=\"6\" fill=\"#dc2626\"/><text x=\"26\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">B</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">M</text><text x=\"174\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">C</text></svg>",
+      "alt": {
+       "vi": "Thước đo cạnh BC và chấm trung điểm M ở giữa.",
+       "en": "Ruler measuring side BC and marking midpoint M in the middle."
+      }
+     },
+     {
+      "text": {
+       "vi": "Kẻ trung tuyến thứ nhất AM",
+       "en": "Draw first median AM"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"30,114 100,24 170,114\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"24\" x2=\"100\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"116\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">A</text><text x=\"116\" y=\"110\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">M</text></svg>",
+      "alt": {
+       "vi": "Đoạn thẳng nối đỉnh A xuống trung điểm M của BC.",
+       "en": "Segment connecting vertex A to midpoint M of BC."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đo trung điểm N, kẻ BN",
+       "en": "Mark midpoint N, draw BN"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"30,114 100,24 170,114\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"24\" x2=\"100\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"30\" y1=\"114\" x2=\"135\" y2=\"69\" stroke=\"#64748b\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"84\" r=\"5\" fill=\"#1e293b\"/><text x=\"148\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">N</text></svg>",
+      "alt": {
+       "vi": "Trung điểm N của AC và đoạn BN cắt trung tuyến AM.",
+       "en": "Midpoint N of AC with median BN crossing median AM."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đặt đầu nhọn tại giao điểm",
+       "en": "Balance card at their intersection"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"30,104 100,20 170,104\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"76\" r=\"6\" fill=\"#dc2626\"/><text x=\"118\" y=\"80\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">G</text><polygon points=\"100,82 92,126 108,126\" fill=\"#f59e0b\"/></svg>",
+      "alt": {
+       "vi": "Đầu nhọn đặt đúng giao điểm G của hai trung tuyến AM và BN.",
+       "en": "Pencil tip balancing right under centroid G of medians AM and BN."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Trước hết đo và đánh dấu trung điểm M của cạnh BC.",
+     "en": "First measure and mark the midpoint M of side BC."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Một công viên hình tam giác có ba con đường dọc theo ba cạnh. Muốn đặt một đài phun nước cách đều cả ba con đường, con chọn trọng tâm G hay giao điểm ba phân giác I? Vì sao?",
+   "en": "A triangular park has roads along all three sides. To place a fountain equidistant from all three roads, should you pick centroid G or incentre I? Why?"
+  },
+  "points": [
+   {
+    "vi": "Chọn giao điểm ba đường phân giác I, không chọn trọng tâm G.",
+    "en": "Choose the incentre I (intersection of angle bisectors), not centroid G."
+   },
+   {
+    "vi": "Điểm nằm trên tia phân giác một góc thì cách đều hai cạnh của góc đó.",
+    "en": "Any point on an angle bisector is equidistant from the two sides of that angle."
+   },
+   {
+    "vi": "Giao điểm I thuộc cả ba đường phân giác nên cách đều cả ba cạnh (ba con đường).",
+    "en": "Incentre I lies on all three bisectors, so it is equidistant from all three roads."
+   }
+  ],
+  "model": {
+   "vi": "Con chọn giao điểm ba đường phân giác I. Vì mỗi điểm trên tia phân giác cách đều hai cạnh của góc đó, nên điểm I nằm trên cả ba đường phân giác sẽ cách đều cả ba cạnh tam giác, tức là cách đều ba con đường.",
+   "en": "I choose the incentre I, where the three angle bisectors meet. Since every point on an angle bisector is equidistant from both sides of the angle, I is equally far from all three sides (roads)."
+  },
+  "explain": {
+   "vi": "Giao điểm ba đường phân giác cách đều ba cạnh, còn trọng tâm chỉ là điểm cân bằng của tam giác.",
+   "en": "The incentre is equidistant from all three sides, whereas the centroid is the balance point."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"74,186 200,30 326,186\" fill=\"#bbf7d0\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linejoin=\"round\"/><circle cx=\"200\" cy=\"134\" r=\"20\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"142\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Công viên hình tam giác viền ba con đường xám, bên trong có dấu chấm hỏi.",
+    "en": "Triangular park bordered by three gray roads with a question mark inside."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

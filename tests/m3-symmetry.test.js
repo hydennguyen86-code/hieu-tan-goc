@@ -127,7 +127,7 @@ test('đủ 7 bước; id câu hỏi, thẻ ôn, nhiệm vụ khám phá không 
   deepEq(steps.explore.tasks.map((t) => t.id), ['fold4', 'fold0', 'mirror', 'roll', 'stack']);
   assert.ok(steps.explore.tasks.every((t) => t.auto), 'nhiệm vụ do widget tự tick');
   assert.equal(steps.practice.questions.length, 8, 'rà 05/12: thêm p-corners (đỉnh khối lập phương, Toán 3 Bài 21)');
-  assert.equal(steps.apply.questions.length, 3);
+  assert.equal(steps.apply.questions.length, 5, 'thêm trò a-sym-sort và câu tự nói a-own (open)');
   assert.equal(steps.review.cards.length, 9, 'rà 05/12: thêm r-cube');
 });
 
@@ -171,6 +171,10 @@ test('mọi câu có prompt song ngữ; mcq đúng 1 phương án, multi >=2 đ�
         assert.ok(bucketIds.includes(it.bucket), q.id + ' ô ' + it.bucket);
         assert.ok(it.text.vi && it.text.en && it.feedback.vi && it.feedback.en, q.id + ' thiếu nhãn/feedback');
       });
+      return;
+    }
+    if (q.type === 'open') {   // câu tự nói bằng lời: không có phương án, có ý chính + bài mẫu
+      assert.ok(q.points.length >= 1 && q.model.vi && q.model.en, q.id + ' open');
       return;
     }
     if (q.type === 'numeric') {
@@ -247,10 +251,11 @@ test('hình nào cũng có viewBox, không NaN, thẻ cân nhau, và nhãn Việ
   (function walk(o) {
     if (o && typeof o === 'object') { if (typeof o.svg === 'string') svgs.push(o); Object.keys(o).forEach((k) => walk(o[k])); }
   })(steps);
+  const isOptionPic = (f) => 'correct' in f || 'feedback' in f;   // hình nhỏ trên nút phương án: khung 200 × 140
   assert.ok(svgs.length >= 20, 'số hình: ' + svgs.length);
   svgs.forEach((f, i) => {
     const svg = f.svg, where = (f.alt && f.alt.vi || 'hình ' + i).slice(0, 40);
-    assert.match(svg, /^<svg viewBox="0 0 (400|660) \d+"/, where + ' viewBox');
+    assert.match(svg, isOptionPic(f) ? /^<svg viewBox="0 0 200 140"/ : /^<svg viewBox="0 0 (400|660) \d+"/, where + ' viewBox');
     assert.ok(!/NaN|undefined|Infinity/.test(svg), where + ' có NaN/undefined');
     assert.equal((svg.match(/<g\b/g) || []).length, (svg.match(/<\/g>/g) || []).length, where + ' thẻ g lệch');
     assert.equal((svg.match(/<text\b/g) || []).length, (svg.match(/<\/text>/g) || []).length, where + ' thẻ text lệch');

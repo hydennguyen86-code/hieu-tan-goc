@@ -257,10 +257,10 @@ test('iodine: the whole truth table of the starch test (8 combinations)', () => 
 
 /* ================= 2. drawings ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, no Vietnamese in en', () => {
-  assert.equal(figures.length, 29, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 40, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
-    assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
+    assert.match(s, /questions\.\d+\.items\.\d+$/.test(where) ? /^<svg viewBox="0 0 200 \d+"/ : /^<svg viewBox="0 0 400 \d+"/, where);   // drag-game tiles are 200 wide
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(s), where + ' has a bad number');
     assert.equal(count(s, /<text[ >]/g), count(s, /<\/text>/g), where + ' <text> balanced');
     assert.equal(count(s, /<g[ >]/g), count(s, /<\/g>/g), where + ' <g> balanced');
@@ -535,8 +535,8 @@ test('question kinds are valid and spread', () => {
   const kinds = new Set(['explain', 'what-if', 'find-error', 'compute', 'real-world', 'predict', 'connect']);
   practice.concat(apply).forEach((q) => assert.ok(kinds.has(q.kind), q.id + ' kind ' + q.kind));
   same(practice.map((q) => q.id), ['p-sort', 'p-soil-error', 'p-lamp', 'p-saturate', 'p-water-path', 'p-cactus', 'p-stomata-count']);
-  same(apply.map((q) => q.id), ['a-fishtank', 'a-shade', 'a-density', 'a-indoor', 'a-own']);
-  assert.ok(apply.every((q) => q.kind === (q.id === 'a-fishtank' ? 'connect' : 'real-world')));
+  same(apply.map((q) => q.id), ['a-fishtank', 'a-shade', 'a-density', 'a-indoor', 'a-ps-garden-sort', 'a-own']);
+  assert.ok(apply.filter((q) => q.id !== 'a-ps-garden-sort').every((q) => q.kind === (q.id === 'a-fishtank' ? 'connect' : 'real-world')));
   assert.equal(new Set(practice.concat(apply).map((q) => q.kind)).size >= 5, true);
 });
 
@@ -609,7 +609,7 @@ test('review cards: 9 unique ids with front and back; the equation and limit car
   const c = steps.review.cards;
   assert.equal(c.length, 9);
   c.forEach((x) => { bi(x.front, x.id + ' front'); bi(x.back, x.id + ' back'); });
-  same(c.filter((x) => x.figure).map((x) => x.id), ['equation', 'limiting']);
+  same(c.filter((x) => x.figure).map((x) => x.id), ['equation', 'soil-myth', 'leaf-parts', 'limiting']);
   assert.equal(c.find((x) => x.id === 'equation').figure.svg, equation);
   assert.equal(c.find((x) => x.id === 'limiting').figure.svg, limitPic);
   assert.match(c.find((x) => x.id === 'equation').back.en, /Water \+ Carbon dioxide → Glucose \+ Oxygen/);

@@ -725,3 +725,119 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-rational", {
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M118,76 L118,28 A48,48 0 0 1 118,124 Z\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M118,76 L118,124 A48,48 0 0 1 118,28 Z\" fill=\"#e2e8f0\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"196\" y=\"84\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+</text><path d=\"M274,76 L274,28 A48,48 0 0 1 315.6,100 Z\" fill=\"#059669\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M274,76 L315.6,100 A48,48 0 1 1 274,28 Z\" fill=\"#e2e8f0\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"52\" y=\"142\" width=\"296\" height=\"58\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"179\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">1/2 + 1/3 = 2/5 ?</text></svg>",
+   "alt": {
+    "vi": "Hai hình tròn tô 1/2 và 1/3 kèm lời Mai hỏi 1/2 + 1/3 bằng 2/5.",
+    "en": "Two equal circles shaded 1/2 and 1/3 above Mai asking 1/2 + 1/3 = 2/5?."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"28\" y1=\"128\" x2=\"364\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"372,128 364,131.6 364,124.4\" fill=\"#1e293b\"/><line x1=\"70\" y1=\"118\" x2=\"70\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"70\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">−1</text><line x1=\"130\" y1=\"118\" x2=\"130\" y2=\"138\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"130\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">−1/2</text><line x1=\"190\" y1=\"118\" x2=\"190\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"190\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">0</text><line x1=\"310\" y1=\"118\" x2=\"310\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"310\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1</text><circle cx=\"130\" cy=\"128\" r=\"7\" fill=\"#dc2626\"/><line x1=\"118\" y1=\"96\" x2=\"82\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"74,96 82,92.4 82,99.6\" fill=\"#2563eb\"/><line x1=\"142\" y1=\"96\" x2=\"178\" y2=\"96\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"186,96 178,99.6 178,92.4\" fill=\"#ea580c\"/><text x=\"96\" y=\"82\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">?</text><text x=\"164\" y=\"82\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Trục số có vạch −1, −1/2, 0, 1 với chấm đỏ tại −1/2 và hai mũi tên trái phải.",
+    "en": "Number line marked -1, -1/2, 0, 1 with red dot at -1/2 and left/right question arrows."
+   }
+  },
+  "p-temp": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"24\" width=\"24\" height=\"162\" rx=\"12\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"186\" r=\"18\" fill=\"#2563eb\"/><rect x=\"122\" y=\"128\" width=\"12\" height=\"54\" fill=\"#2563eb\"/><line x1=\"108\" y1=\"48\" x2=\"122\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"76\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">5°C</text><line x1=\"108\" y1=\"98\" x2=\"122\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"76\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">0°C</text><line x1=\"108\" y1=\"128\" x2=\"122\" y2=\"128\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"74\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">−3°C</text><line x1=\"108\" y1=\"148\" x2=\"122\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"74\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">−5°C</text><circle cx=\"128\" cy=\"128\" r=\"6\" fill=\"#dc2626\"/><line x1=\"188\" y1=\"128\" x2=\"188\" y2=\"86\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"188,78 191.6,86 184.4,86\" fill=\"#ea580c\"/><text x=\"284\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+5°C → ?</text></svg>",
+   "alt": {
+    "vi": "Nhiệt kế đứng có vạch −5, −3, 0, 5 độ C với mũi tên tăng thêm 5 độ C.",
+    "en": "Vertical thermometer marked -5, -3, 0, 5 C with an upward arrow labeled +5 C -> ?."
+   }
+  },
+  "p-water": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"126\" y1=\"24\" x2=\"126\" y2=\"196\" stroke=\"#0284c7\" stroke-width=\"4\"/><line x1=\"108\" y1=\"74\" x2=\"144\" y2=\"74\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"66\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0 m</text><line x1=\"108\" y1=\"158\" x2=\"144\" y2=\"158\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"58\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">−1,25 m</text><line x1=\"182\" y1=\"158\" x2=\"182\" y2=\"105\" stroke=\"#059669\" stroke-width=\"3.5\"/><polygon points=\"182,96 186.1,105 178,105\" fill=\"#059669\"/><text x=\"286\" y=\"128\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">+ 3/4 m → ?</text></svg>",
+   "alt": {
+    "vi": "Thước đo mực nước đứng từ −1,25 m dâng lên thêm 3/4 m kèm chấm hỏi.",
+    "en": "Vertical water gauge rising by +3/4 m from -1.25 m relative to 0 m mark."
+   }
+  },
+  "p-sign": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"48\" width=\"360\" height=\"124\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">(−2/3) × (−3/4) = −1/2 ?</text></svg>",
+   "alt": {
+    "vi": "Thẻ phép nhân (−2/3) × (−3/4) = −1/2 ?.",
+    "en": "Card showing (-2/3) × (-3/4) = -1/2 ?."
+   }
+  },
+  "a-flood": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"114\" y=\"24\" width=\"24\" height=\"172\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"92\" x2=\"152\" y2=\"92\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"64\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0 m</text><line x1=\"100\" y1=\"146\" x2=\"152\" y2=\"146\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"56\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">−1/2 m</text><line x1=\"188\" y1=\"146\" x2=\"188\" y2=\"69\" stroke=\"#0284c7\" stroke-width=\"3.5\"/><polygon points=\"188,60 192.1,69 184,69\" fill=\"#0284c7\"/><text x=\"286\" y=\"108\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#dc2626\">+3/4 m → ?</text></svg>",
+   "alt": {
+    "vi": "Cột đo mực nước sông: vạch chuẩn 0 m, mức đầu −1/2 m dâng thêm 3/4 m.",
+    "en": "River water pole showing 0 m mark, initial -1/2 m rising by +3/4 m to question mark."
+   }
+  }
+ },
+ "cards": {
+  "place": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"110\" x2=\"372\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"380,110 372,113.6 372,106.4\" fill=\"#1e293b\"/><circle cx=\"60\" cy=\"110\" r=\"6\" fill=\"#2563eb\"/><text x=\"60\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">−3/2</text><circle cx=\"150\" cy=\"110\" r=\"6\" fill=\"#2563eb\"/><text x=\"150\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">−1/2</text><circle cx=\"195\" cy=\"110\" r=\"6\" fill=\"#1e293b\"/><text x=\"195\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0</text><circle cx=\"240\" cy=\"110\" r=\"6\" fill=\"#2563eb\"/><text x=\"240\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">1/2</text><circle cx=\"330\" cy=\"110\" r=\"6\" fill=\"#2563eb\"/><text x=\"330\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">3/2</text></svg>",
+   "alt": {
+    "vi": "Trục số chia mỗi đơn vị làm hai phần, chấm nổi bật −3/2, −1/2, 0, 1/2, 3/2.",
+    "en": "Number line divided in halves highlighting -3/2, -1/2, 0, 1/2, and 3/2."
+   }
+  },
+  "opposite": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"26\" y1=\"134\" x2=\"366\" y2=\"134\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"374,134 366,137.6 366,130.4\" fill=\"#1e293b\"/><circle cx=\"200\" cy=\"134\" r=\"6\" fill=\"#1e293b\"/><text x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0</text><circle cx=\"96\" cy=\"134\" r=\"6\" fill=\"#dc2626\"/><text x=\"96\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">−3/4</text><circle cx=\"304\" cy=\"134\" r=\"6\" fill=\"#2563eb\"/><text x=\"304\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">3/4</text><path d=\"M200,126 Q148,76 96,126\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><path d=\"M200,126 Q252,76 304,126\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"38\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Hai số đối nhau</text><text class=\"en\" x=\"200\" y=\"57\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Opposite numbers</text></g></svg>",
+   "alt": {
+    "vi": "Trục số có 0 ở giữa, hai cung đối xứng nối tới −3/4 và 3/4.",
+    "en": "Number line centered at 0 with symmetric arcs to -3/4 and 3/4."
+   }
+  },
+  "compare": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"26\" y1=\"128\" x2=\"366\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"374,128 366,131.6 366,124.4\" fill=\"#1e293b\"/><circle cx=\"60\" cy=\"128\" r=\"6\" fill=\"#2563eb\"/><text x=\"60\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">−2</text><circle cx=\"210\" cy=\"128\" r=\"6\" fill=\"#2563eb\"/><text x=\"210\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">−1/2</text><circle cx=\"260\" cy=\"128\" r=\"6\" fill=\"#2563eb\"/><text x=\"260\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">0</text><circle cx=\"310\" cy=\"128\" r=\"6\" fill=\"#2563eb\"/><text x=\"310\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">1/2</text><line x1=\"90\" y1=\"84\" x2=\"302\" y2=\"84\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"310,84 302,87.6 302,80.4\" fill=\"#059669\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Nhỏ hơn &lt; Lớn hơn</text><text class=\"en\" x=\"200\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Smaller &lt; Larger</text></g></svg>",
+   "alt": {
+    "vi": "Trục số ngang tăng từ trái sang phải với các điểm −2, −1/2, 0, 1/2.",
+    "en": "Horizontal number line increasing left to right marking -2 < -1/2 < 0 < 1/2."
+   }
+  },
+  "add-why": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"30\" width=\"30\" height=\"32\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"56\" y=\"30\" width=\"30\" height=\"32\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"30\" width=\"30\" height=\"32\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"116\" y=\"30\" width=\"30\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"146\" y=\"30\" width=\"30\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"176\" y=\"30\" width=\"30\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"296\" y=\"54\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#2563eb\">1/2 = 3/6</text><rect x=\"26\" y=\"90\" width=\"30\" height=\"32\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"56\" y=\"90\" width=\"30\" height=\"32\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"90\" width=\"30\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"116\" y=\"90\" width=\"30\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"146\" y=\"90\" width=\"30\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"176\" y=\"90\" width=\"30\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"296\" y=\"114\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#ea580c\">1/3 = 2/6</text><rect x=\"26\" y=\"150\" width=\"30\" height=\"32\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"56\" y=\"150\" width=\"30\" height=\"32\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"150\" width=\"30\" height=\"32\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"116\" y=\"150\" width=\"30\" height=\"32\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"146\" y=\"150\" width=\"30\" height=\"32\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"176\" y=\"150\" width=\"30\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"296\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">= 5/6</text></svg>",
+   "alt": {
+    "vi": "Hai thanh 1/2 đổi thành 3/6 và 1/3 đổi thành 2/6 ghép lại thành 5/6.",
+    "en": "Fraction bars showing 1/2 as 3/6 and 1/3 as 2/6 combined into 5/6."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Nhiệt kế ngoài trời ở Sa Pa chỉ −4°C, còn ở Mẫu Sơn chỉ −1,5°C. Trên trục số và trong thực tế, nơi nào lạnh hơn? Vì sao số có phần chữ số lớn hơn lại nhỏ hơn?",
+   "en": "A thermometer reads −4°C in Sa Pa and −1.5°C in Mau Son. On the number line and in real life, which place is colder? Why is the number with the larger digit actually smaller?"
+  },
+  "points": [
+   {
+    "vi": "Sa Pa (−4°C) lạnh hơn Mẫu Sơn (−1,5°C) vì −4 < −1,5.",
+    "en": "Sa Pa (−4°C) is colder than Mau Son (−1.5°C) because −4 < −1.5."
+   },
+   {
+    "vi": "Trên trục số, điểm −4 nằm bên trái điểm −1,5 (xa 0 hơn về phía âm).",
+    "en": "On the number line, −4 lies to the left of −1.5 (further from 0 on the negative side)."
+   },
+   {
+    "vi": "Với hai số âm, số nào xa 0 hơn thì càng nhỏ hơn (dưới 0 độ càng sâu thì càng lạnh).",
+    "en": "Between two negative numbers, the one further from 0 is smaller (further below zero means colder)."
+   }
+  ],
+  "model": {
+   "vi": "Sa Pa (−4°C) lạnh hơn Mẫu Sơn (−1,5°C). Trên trục số, −4 nằm xa số 0 về phía âm hơn nên nằm bên trái −1,5, suy ra −4 < −1,5. Giống như nhiệt độ càng tụt sâu dưới 0°C thì trời càng lạnh hơn.",
+   "en": "Sa Pa (−4°C) is colder than Mau Son (−1.5°C). On the number line, −4 is further left from 0 than −1.5, so −4 < −1.5. Just like temperature, the further below 0°C it drops, the colder it gets."
+  },
+  "explain": {
+   "vi": "Trên trục số nằm ngang, số nằm bên trái luôn nhỏ hơn số nằm bên phải.",
+   "en": "On a horizontal number line, a number to the left is always smaller than one to the right."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"28\" x2=\"200\" y2=\"66\" stroke=\"#38bdf8\" stroke-width=\"3\"/><line x1=\"181\" y1=\"47\" x2=\"219\" y2=\"47\" stroke=\"#38bdf8\" stroke-width=\"3\"/><line x1=\"187\" y1=\"34\" x2=\"213\" y2=\"60\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"213\" y1=\"34\" x2=\"187\" y2=\"60\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"24\" y1=\"134\" x2=\"368\" y2=\"134\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"376,134 368,137.6 368,130.4\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"134\" r=\"6\" fill=\"#2563eb\"/><text x=\"64\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">−4</text><circle cx=\"194\" cy=\"134\" r=\"6\" fill=\"#2563eb\"/><text x=\"194\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">−2</text><circle cx=\"227\" cy=\"134\" r=\"6\" fill=\"#2563eb\"/><text x=\"232\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">−1,5</text><circle cx=\"324\" cy=\"134\" r=\"6\" fill=\"#2563eb\"/><text x=\"324\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0</text></svg>",
+   "alt": {
+    "vi": "Trục số ngang đánh dấu −4, −2, −1,5, 0 kèm biểu tượng bông tuyết nhỏ.",
+    "en": "Horizontal number line marked -4, -2, -1.5, 0 with a small snowflake above."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

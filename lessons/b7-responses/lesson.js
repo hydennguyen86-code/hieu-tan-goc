@@ -706,3 +706,112 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("b7-responses", {
+ "figures": {
+  "p-no-nerves": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"52\" cy=\"46\" r=\"16\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"71\" y1=\"46\" x2=\"77\" y2=\"46\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"65\" y1=\"59\" x2=\"70\" y2=\"64\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"52\" y1=\"65\" x2=\"52\" y2=\"71\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"39\" y1=\"59\" x2=\"34\" y2=\"64\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"33\" y1=\"46\" x2=\"27\" y2=\"46\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"39\" y1=\"33\" x2=\"34\" y2=\"28\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"52\" y1=\"27\" x2=\"52\" y2=\"21\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"65\" y1=\"33\" x2=\"70\" y2=\"28\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"186\" x2=\"104\" y2=\"106\" stroke=\"#15803d\" stroke-width=\"5\"/><circle cx=\"100\" cy=\"96\" r=\"24\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><circle cx=\"96\" cy=\"94\" r=\"12\" fill=\"#78350f\"/><rect x=\"158\" y=\"42\" width=\"224\" height=\"66\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"270\" y=\"70\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Không có thần kinh?</text><text class=\"en\" x=\"270\" y=\"89\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">No nervous system?</text></g><circle cx=\"270\" cy=\"154\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"270\" y=\"162\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Hoa hướng dương quay về phía nắng bên cạnh câu hỏi của Minh về hệ thần kinh.",
+    "en": "Sunflower facing the sun beside Minh asking if plants cannot sense without nerves."
+   }
+  },
+  "p-turn-pot": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"24\" width=\"54\" height=\"118\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"84\" y1=\"54\" x2=\"161.6\" y2=\"89.1\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"168,92 160.3,92 162.9,86.2\" fill=\"#eab308\"/><polygon points=\"184,132 246,132 238,166 192,166\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"215\" y1=\"132\" x2=\"215\" y2=\"86\" stroke=\"#16a34a\" stroke-width=\"4\"/><circle cx=\"215\" cy=\"56\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"215\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><path d=\"M174,174 A46,12 0 1,0 256,174\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Xoay mỗi ngày</text><text class=\"en\" x=\"316\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Rotate daily</text></g></svg>",
+   "alt": {
+    "vi": "Chậu cây cạnh cửa sổ nắng chiếu nghiêng, dưới chậu có mũi tên xoay tròn mỗi ngày.",
+    "en": "Potted plant by a sunlit window with a circular daily rotation arrow underneath and a question mark."
+   }
+  },
+  "p-opposite": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"82\" y=\"34\" width=\"224\" height=\"148\" rx=\"10\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"42\" cy=\"96\" r=\"18\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><line x1=\"64\" y1=\"96\" x2=\"94\" y2=\"96\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"100,96 92,100 92,92\" fill=\"#eab308\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"42\" y=\"138\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#854d0e\">Đèn</text><text class=\"en\" x=\"42\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" fill=\"#854d0e\">Lamp</text></g><rect x=\"266\" y=\"136\" width=\"32\" height=\"36\" rx=\"4\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"352\" y=\"146\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0369a1\">Khay ẩm</text><text class=\"en\" x=\"352\" y=\"163\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0369a1\">Moist tray</text></g><line x1=\"194\" y1=\"154\" x2=\"194\" y2=\"104\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"184\" cy=\"108\" rx=\"10\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"204\" cy=\"108\" rx=\"10\" ry=\"6\" fill=\"#22c55e\"/><path d=\"M194,154 L186,172 M194,154 L202,172\" stroke=\"#78350f\" stroke-width=\"2.5\"/><circle cx=\"194\" cy=\"68\" r=\"16\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"194\" y=\"75\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Hộp thí nghiệm có đèn bên trái, khay ẩm bên phải và cây non ở giữa dấu hỏi.",
+    "en": "Experiment box with lamp on the left, moist tray on the right, and seedling in the middle with ?."
+   }
+  },
+  "p-light-test": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"34\" width=\"84\" height=\"152\" rx=\"10\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"110\" y=\"34\" width=\"84\" height=\"152\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"206\" y=\"34\" width=\"84\" height=\"152\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"300\" y=\"34\" width=\"84\" height=\"152\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"34\" y=\"64\" width=\"48\" height=\"44\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"84\" r=\"6\" fill=\"#f8fafc\"/><line x1=\"152\" y1=\"108\" x2=\"152\" y2=\"74\" stroke=\"#16a34a\" stroke-width=\"4\"/><circle cx=\"248\" cy=\"84\" r=\"14\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"265\" y1=\"84\" x2=\"271\" y2=\"84\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"96\" x2=\"264\" y2=\"100\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"248\" y1=\"101\" x2=\"248\" y2=\"107\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"236\" y1=\"96\" x2=\"232\" y2=\"100\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"231\" y1=\"84\" x2=\"225\" y2=\"84\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"236\" y1=\"72\" x2=\"232\" y2=\"68\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"248\" y1=\"67\" x2=\"248\" y2=\"61\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"72\" x2=\"264\" y2=\"68\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M332,112 Q336,78 364,74\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"58\" y=\"148\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#854d0e\">Khoét lỗ</text><text class=\"en\" x=\"58\" y=\"167\" text-anchor=\"middle\" font-size=\"13\" fill=\"#854d0e\">Cut hole</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"152\" y=\"148\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#166534\">Đặt mầm</text><text class=\"en\" x=\"152\" y=\"167\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#166534\">Place seedling</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"248\" y=\"148\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">Để sáng</text><text class=\"en\" x=\"248\" y=\"167\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Add light</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"148\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#9a3412\">5 ngày</text><text class=\"en\" x=\"342\" y=\"167\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">5 days</text></g></svg>",
+   "alt": {
+    "vi": "Bốn hình nhỏ rời nhau của thí nghiệm hướng sáng không đánh số thứ tự.",
+    "en": "Four unnumbered mini panels of the phototropism experiment."
+   }
+  },
+  "a-trellis": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"256\" y=\"24\" width=\"22\" height=\"176\" rx=\"4\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"256\" y1=\"76\" x2=\"278\" y2=\"76\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"256\" y1=\"136\" x2=\"278\" y2=\"136\" stroke=\"#92400e\" stroke-width=\"2\"/><path d=\"M68,196 Q116,136 164,110 Q208,86 254,100\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"5\"/><path d=\"M214,96 Q234,76 254,96\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"3\"/><ellipse cx=\"116\" cy=\"126\" rx=\"22\" ry=\"12\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"1.5\"/><circle cx=\"338\" cy=\"108\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"338\" y=\"116\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Dây mướp có tua cuốn mảnh vươn về phía cọc tre của giàn leo kèm dấu hỏi.",
+    "en": "Loofah vine sending a tendril toward a bamboo trellis pole with a question mark."
+   }
+  },
+  "a-light-trap": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"188\" rx=\"12\" fill=\"#0f172a\"/><circle cx=\"186\" cy=\"92\" r=\"42\" fill=\"#fef08a\" fill-opacity=\"0.25\"/><circle cx=\"186\" cy=\"92\" r=\"18\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"186\" y1=\"16\" x2=\"186\" y2=\"74\" stroke=\"#94a3b8\" stroke-width=\"3\"/><ellipse cx=\"128\" cy=\"84\" rx=\"8\" ry=\"4\" fill=\"#cbd5e1\"/><ellipse cx=\"242\" cy=\"76\" rx=\"8\" ry=\"4\" fill=\"#cbd5e1\"/><ellipse cx=\"144\" cy=\"134\" rx=\"8\" ry=\"4\" fill=\"#cbd5e1\"/><ellipse cx=\"236\" cy=\"128\" rx=\"8\" ry=\"4\" fill=\"#cbd5e1\"/><circle cx=\"332\" cy=\"64\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"332\" y=\"72\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Bóng đèn bẫy côn trùng phát sáng giữa cánh đồng đêm với côn trùng bay quanh kèm dấu hỏi.",
+    "en": "Glowing insect light trap over a night field with insects flying around it and a question mark."
+   }
+  }
+ },
+ "cards": {
+  "what": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"54\" width=\"152\" height=\"112\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><rect x=\"230\" y=\"54\" width=\"152\" height=\"112\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><line x1=\"174\" y1=\"110\" x2=\"217\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"226,110 217,114.1 217,106\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"94\" y=\"104\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">Kích thích</text><text class=\"en\" x=\"94\" y=\"125\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">Stimulus</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"306\" y=\"104\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">Phản ứng</text><text class=\"en\" x=\"306\" y=\"125\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166534\">Response</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ 2 bước cảm ứng: kích thích môi trường dẫn tới phản ứng của sinh vật.",
+    "en": "Two-step response diagram: environmental stimulus leads to organism reaction."
+   }
+  },
+  "mimosa": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"100\" y1=\"154\" x2=\"100\" y2=\"62\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"74\" cy=\"86\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"126\" cy=\"86\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"74\" cy=\"116\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"126\" cy=\"116\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lá mở xoè</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Open leaves</text></g><line x1=\"300\" y1=\"154\" x2=\"300\" y2=\"62\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"292\" cy=\"96\" rx=\"7\" ry=\"18\" fill=\"#16a34a\"/><ellipse cx=\"308\" cy=\"96\" rx=\"7\" ry=\"18\" fill=\"#16a34a\"/><line x1=\"356\" y1=\"86\" x2=\"324.8\" y2=\"94.2\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"318,96 324,91.2 325.6,97.3\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Chạm: cụp lại</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Touch: folds</text></g></svg>",
+   "alt": {
+    "vi": "Cây xấu hổ: bên trái lá mở xoè khi chưa chạm, bên phải lá cụp lại khi ngón tay chạm.",
+    "en": "Mimosa plant: left leaves open untouched; right leaves fold immediately when touched."
+   }
+  },
+  "innate-learned": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"100\" cy=\"92\" r=\"40\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"92\" r=\"22\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"92\" x2=\"140\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"52\" x2=\"100\" y2=\"132\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"92\" r=\"7\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Bẩm sinh</text><text class=\"en\" x=\"100\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Innate</text></g><ellipse cx=\"300\" cy=\"112\" rx=\"28\" ry=\"20\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><circle cx=\"318\" cy=\"84\" r=\"14\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Học được</text><text class=\"en\" x=\"300\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Learned</text></g></svg>",
+   "alt": {
+    "vi": "Trái: tập tính bẩm sinh như nhện giăng tơ; phải: tập tính học được như chó ngồi theo lệnh.",
+    "en": "Left: innate behaviour like spider spinning web; right: learned behaviour like dog sitting on command."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Người ta cắm bù nhìn ngoài ruộng lúa để đuổi chim, nhưng sau vài tuần chim lại sà xuống ngay cạnh bù nhìn. Hiện tượng này thuộc loại tập tính nào và giúp chim thích nghi ra sao?",
+   "en": "Farmers place a scarecrow in rice fields to scare birds, yet after a few weeks birds land right next to it. Which type of behaviour is this, and how does it help birds adapt?"
+  },
+  "points": [
+   {
+    "vi": "Đây là tập tính học được (quen nhờn), hình thành qua trải nghiệm lặp lại trong đời sống.",
+    "en": "This is learned behaviour (habituation), formed through repeated experience."
+   },
+   {
+    "vi": "Thấy bù nhìn đứng yên nhiều lần mà vô hại, chim học được rằng nó không nguy hiểm.",
+    "en": "Seeing the scarecrow never move and cause no harm teaches birds it is safe."
+   },
+   {
+    "vi": "Nhờ đó chim không tốn năng lượng bay trốn vô ích và tìm được thức ăn hiệu quả hơn.",
+    "en": "This saves energy from useless escapes and helps birds feed more efficiently."
+   }
+  ],
+  "model": {
+   "vi": "Đây là tập tính học được. Ban đầu chim sợ vật lạ, nhưng sau nhiều lần thấy bù nhìn đứng yên và không gây nguy hiểm, chim học được rằng nó vô hại nên không sợ nữa. Tập tính này giúp chim tiết kiệm năng lượng, không bay trốn vô ích.",
+   "en": "This is a learned behaviour. Birds fear the unfamiliar object at first, but after seeing it stay still and harmless many times, they learn it poses no threat. This saves energy from unnecessary escapes."
+  },
+  "explain": {
+   "vi": "Tập tính học được giúp động vật điều chỉnh phản ứng linh hoạt theo môi trường thực tế.",
+   "en": "Learned behaviour lets animals adjust their responses flexibly to real-world conditions."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"86\" y1=\"152\" x2=\"86\" y2=\"76\" stroke=\"#78350f\" stroke-width=\"5\"/><line x1=\"56\" y1=\"102\" x2=\"116\" y2=\"102\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"86\" cy=\"64\" r=\"12\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><line x1=\"126\" y1=\"74\" x2=\"165.9\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"172,48 167.5,54.2 164.4,48.7\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ngày 1: bay đi</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Day 1: flees</text></g><line x1=\"296\" y1=\"152\" x2=\"296\" y2=\"76\" stroke=\"#78350f\" stroke-width=\"5\"/><line x1=\"266\" y1=\"102\" x2=\"326\" y2=\"102\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"296\" cy=\"64\" r=\"12\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><ellipse cx=\"322\" cy=\"92\" rx=\"10\" ry=\"6\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Tuần 3: đậu gần</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Week 3: stays</text></g></svg>",
+   "alt": {
+    "vi": "Trái: ngày 1 chim bay vội tránh bù nhìn; phải: tuần 3 chim đậu gần bù nhìn.",
+    "en": "Left: Day 1 bird flees scarecrow; right: Week 3 bird perches near scarecrow."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

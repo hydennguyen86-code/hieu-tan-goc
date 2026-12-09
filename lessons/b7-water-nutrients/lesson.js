@@ -620,3 +620,177 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("b7-water-nutrients", {
+ "cards": {
+  "roles": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M200,66 Q230,112 200,144 Q170,112 200,66 Z\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"174\" y1=\"88\" x2=\"133\" y2=\"61.3\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"128,58 134.5,59 131.6,63.5\" fill=\"#0284c7\"/><line x1=\"226\" y1=\"88\" x2=\"267\" y2=\"61.3\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"272,58 268.4,63.5 265.5,59\" fill=\"#0284c7\"/><line x1=\"174\" y1=\"126\" x2=\"132.9\" y2=\"154.6\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"128,158 131.4,152.4 134.5,156.8\" fill=\"#0284c7\"/><line x1=\"226\" y1=\"126\" x2=\"267.1\" y2=\"154.6\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"272,158 265.5,156.8 268.6,152.4\" fill=\"#0284c7\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Hoà tan chất</text><text class=\"en\" x=\"76\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Dissolves</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Vận chuyển</text><text class=\"en\" x=\"322\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Transports</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Điều hoà nhiệt</text><text class=\"en\" x=\"78\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Cools body</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Môi trường</text><text class=\"en\" x=\"322\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Medium</text></g></svg>",
+   "alt": {
+    "vi": "Giọt nước lớn ở giữa nối 4 vai trò: hoà tan, vận chuyển, điều hoà nhiệt, môi trường.",
+    "en": "Central water drop linked to four roles: dissolving, transport, temperature control, reaction medium."
+   }
+  },
+  "percent": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"136\" y=\"34\" width=\"76\" height=\"156\" rx=\"22\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><rect x=\"136\" y=\"80\" width=\"76\" height=\"110\" rx=\"14\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"174\" y=\"146\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ffffff\">70%</text><text x=\"174\" y=\"64\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#475569\">30%</text><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#0369a1\">Khoảng 70% nước</text><text class=\"en\" x=\"304\" y=\"155\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">About 70% water</text></g></svg>",
+   "alt": {
+    "vi": "Hình cơ thể người tô xanh dương phần nước chiếm khoảng 70%, phần còn lại 30%.",
+    "en": "Human body silhouette shaded 70% blue for water and 30% light grey."
+   }
+  },
+  "groups": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"174\" height=\"80\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"208\" y=\"24\" width=\"174\" height=\"80\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"18\" y=\"116\" width=\"174\" height=\"80\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"208\" y=\"116\" width=\"174\" height=\"80\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Chất bột đường</text><text class=\"en\" x=\"105\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Carbohydrates</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Chất đạm</text><text class=\"en\" x=\"295\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Proteins</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Chất béo</text><text class=\"en\" x=\"105\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">Fats &amp; lipids</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Vitamin &amp; khoáng</text><text class=\"en\" x=\"295\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Vitamins &amp; minerals</text></g></svg>",
+   "alt": {
+    "vi": "Đĩa thức ăn cân đối chia 4 phần: bột đường, đạm, béo và vitamin chất khoáng.",
+    "en": "Balanced food plate divided into four groups: carbs, protein, fats, vitamins and minerals."
+   }
+  },
+  "fat": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M72,56 Q100,104 72,134 Q44,104 72,56 Z\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><ellipse cx=\"72\" cy=\"168\" rx=\"22\" ry=\"16\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"168\" r=\"8\" fill=\"#92400e\"/><rect x=\"142\" y=\"26\" width=\"238\" height=\"48\" rx=\"10\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"142\" y=\"86\" width=\"238\" height=\"48\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"142\" y=\"146\" width=\"238\" height=\"48\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"261\" y=\"48\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Dự trữ năng lượng</text><text class=\"en\" x=\"261\" y=\"67\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Stores energy</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"261\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cấu tạo tế bào</text><text class=\"en\" x=\"261\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Builds cells</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"261\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Hấp thu vitamin A, D, E, K</text><text class=\"en\" x=\"261\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Absorbs vit. A, D, E, K</text></g></svg>",
+   "alt": {
+    "vi": "Dầu thực vật và quả bơ kèm 3 vai trò năng lượng, cấu tạo, hấp thu vitamin.",
+    "en": "Vegetable oil drop and avocado with three roles: energy storage, cell structure, vitamin uptake."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-meal-balance-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi thực phẩm quen thuộc vào đúng vai trò chính của nhóm chất dinh dưỡng trong cơ thể.",
+     "en": "Sort each everyday food under the main role of its nutrient group in the body."
+    },
+    "explain": {
+     "vi": "Một bữa ăn đủ chất cần phối hợp chất bột đường (năng lượng), chất đạm (xây dựng cơ thể), chất béo và vitamin – khoáng chất (bảo vệ cơ thể).",
+     "en": "A balanced meal combines carbohydrates (energy), proteins (body building), fats, and vitamins and minerals (protection)."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Nguồn năng lượng chính",
+       "en": "Main energy source"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Xây dựng cơ bắp",
+       "en": "Muscle building"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Tăng sức đề kháng",
+       "en": "Immunity support"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Cơm trắng và khoai lang",
+       "en": "White rice and sweet potatoes"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M26,74 Q58,116 90,74 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><path d=\"M30,74 Q58,42 86,74 Z\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"48\" cy=\"64\" r=\"2\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"58\" r=\"2\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"67\" r=\"2\" fill=\"#cbd5e1\"/><line x1=\"46\" y1=\"96\" x2=\"70\" y2=\"96\" stroke=\"#334155\" stroke-width=\"2.5\"/><path d=\"M112,84 C122,52 158,44 176,66 C168,94 134,102 112,84 Z\" fill=\"#c2410c\" stroke=\"#7c2d12\" stroke-width=\"2\"/><ellipse cx=\"144\" cy=\"74\" rx=\"14\" ry=\"10\" fill=\"#fde047\" stroke=\"#d97706\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cơm, khoai</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Rice, yam</text></g></svg>",
+      "alt": {
+       "vi": "Bát cơm trắng và củ khoai lang vàng.",
+       "en": "Bowl of white rice and a sweet potato."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Cơm và khoai giàu chất bột đường, là nguồn cung cấp năng lượng chính cho cơ thể hoạt động.",
+       "en": "Rice and sweet potatoes are rich in carbohydrates, the body's main energy source."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cá, trứng và đậu phụ",
+       "en": "Fish, eggs, and tofu"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M20,66 Q48,40 82,66 Q48,92 20,66 Z\" fill=\"#93c5fd\" stroke=\"#1e40af\" stroke-width=\"2\"/><polygon points=\"80,66 96,52 96,80\" fill=\"#60a5fa\" stroke=\"#1e40af\" stroke-width=\"2\"/><circle cx=\"34\" cy=\"62\" r=\"3\" fill=\"#1e293b\"/><path d=\"M48,56 Q52,66 48,76\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"1.5\"/><ellipse cx=\"122\" cy=\"68\" rx=\"14\" ry=\"18\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"148\" y=\"54\" width=\"32\" height=\"28\" rx=\"4\" fill=\"#fffbeb\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"156\" y1=\"68\" x2=\"172\" y2=\"68\" stroke=\"#fcd34d\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cá, trứng, đậu</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Fish, egg, tofu</text></g></svg>",
+      "alt": {
+       "vi": "Miếng cá, quả trứng và bìa đậu phụ.",
+       "en": "Fish fillet, an egg, and a tofu block."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Cá, trứng và đậu phụ giàu chất đạm, giúp xây dựng và sửa chữa tế bào, cơ bắp.",
+       "en": "Fish, eggs, and tofu are rich in protein, which builds and repairs body tissues."
+      }
+     },
+     {
+      "text": {
+       "vi": "Rau cải xanh và cam",
+       "en": "Green cabbage and oranges"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M44,90 Q36,68 46,42 Q60,30 74,42 Q84,68 74,90 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><path d=\"M52,90 Q59,66 59,42\" fill=\"none\" stroke=\"#dcfce7\" stroke-width=\"3\"/><path d=\"M66,90 Q59,66 59,46\" fill=\"none\" stroke=\"#dcfce7\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"68\" r=\"24\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M136,44 Q146,32 154,38 Q148,46 136,44 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><circle cx=\"128\" cy=\"62\" r=\"2\" fill=\"#fed7aa\"/><circle cx=\"144\" cy=\"74\" r=\"2\" fill=\"#fed7aa\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Rau cải, cam</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Greens, orange</text></g></svg>",
+      "alt": {
+       "vi": "Bó rau cải xanh và quả cam tươi.",
+       "en": "Bunch of green leafy greens and a fresh orange."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Rau xanh và trái cây giàu vitamin và chất khoáng, giúp điều hoà hoạt động và tăng sức đề kháng.",
+       "en": "Vegetables and fruit supply vitamins and minerals that support immunity and regulation."
+      }
+     },
+     {
+      "text": {
+       "vi": "Bánh mì và ngô luộc",
+       "en": "Bread and boiled corn"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M22,78 C22,50 94,50 94,78 C94,90 22,90 22,78 Z\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"40\" y1=\"58\" x2=\"48\" y2=\"70\" stroke=\"#fef3c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"58\" y1=\"56\" x2=\"66\" y2=\"68\" stroke=\"#fef3c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"74\" y1=\"58\" x2=\"80\" y2=\"70\" stroke=\"#fef3c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><ellipse cx=\"144\" cy=\"64\" rx=\"16\" ry=\"26\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><path d=\"M128,74 Q124,94 144,94 Q164,94 160,74 Q152,86 144,88 Q136,86 128,74 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><line x1=\"136\" y1=\"48\" x2=\"152\" y2=\"48\" stroke=\"#ca8a04\" stroke-width=\"1\"/><line x1=\"132\" y1=\"60\" x2=\"156\" y2=\"60\" stroke=\"#ca8a04\" stroke-width=\"1\"/><line x1=\"132\" y1=\"72\" x2=\"156\" y2=\"72\" stroke=\"#ca8a04\" stroke-width=\"1\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Bánh mì, ngô</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Bread, corn</text></g></svg>",
+      "alt": {
+       "vi": "Ổ bánh mì vàng và bắp ngô ngọt.",
+       "en": "Golden bread loaf and an ear of yellow corn."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Bánh mì và ngô chứa nhiều tinh bột (chất bột đường), cung cấp năng lượng nhanh.",
+       "en": "Bread and corn are rich in starch (carbohydrates), providing primary energy."
+      }
+     },
+     {
+      "text": {
+       "vi": "Thịt nạc và sữa tươi",
+       "en": "Lean meat and fresh milk"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M24,66 C24,46 66,42 86,58 C96,68 88,88 64,90 C38,92 24,82 24,66 Z\" fill=\"#f87171\" stroke=\"#991b1b\" stroke-width=\"2\"/><circle cx=\"48\" cy=\"68\" r=\"7\" fill=\"#fef2f2\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><polygon points=\"124,42 164,42 158,92 130,92\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"126,54 162,54 157,90 131,90\" fill=\"#e0f2fe\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Thịt, sữa</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Meat, milk</text></g></svg>",
+      "alt": {
+       "vi": "Miếng thịt nạc hồng và ly sữa tươi trắng.",
+       "en": "Lean meat cut and a glass of fresh milk."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Thịt nạc và sữa giàu chất đạm (protein), cần cho sự lớn lên của cơ thể tuổi dậy thì.",
+       "en": "Lean meat and milk are high in protein, essential for adolescent growth."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cà rốt và quả ổi",
+       "en": "Carrots and guava fruit"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><polygon points=\"34,54 78,44 68,94\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M56,48 L48,30 M56,48 L58,28 M56,48 L68,32\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"48\" y1=\"62\" x2=\"62\" y2=\"59\" stroke=\"#fed7aa\" stroke-width=\"1.5\"/><line x1=\"56\" y1=\"74\" x2=\"67\" y2=\"71\" stroke=\"#fed7aa\" stroke-width=\"1.5\"/><circle cx=\"136\" cy=\"68\" r=\"23\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><path d=\"M136,45 Q148,34 156,40 Q146,48 136,45 Z\" fill=\"#16a34a\" stroke=\"#15803d\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cà rốt, ổi</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Carrot, guava</text></g></svg>",
+      "alt": {
+       "vi": "Củ cà rốt cam và quả ổi xanh.",
+       "en": "Orange carrot and a green guava."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Cà rốt giàu tiền vitamin A và ổi giàu vitamin C, giúp bảo vệ mắt và tăng sức đề kháng.",
+       "en": "Carrots provide vitamin A and guava provides vitamin C to protect eyes and immunity."
+      }
+     }
+    ]
+   }
+  }
+ ]
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

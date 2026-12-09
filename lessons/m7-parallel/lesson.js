@@ -481,3 +481,266 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-parallel", {
+ "figures": {
+  "p-whatif5": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"66\" x2=\"360\" y2=\"66\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"40\" y1=\"154\" x2=\"360\" y2=\"154\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"157.8\" y1=\"204\" x2=\"225.5\" y2=\"18\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"40\" y1=\"165.9\" x2=\"360\" y2=\"137.9\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><path d=\"M208,66 L184,66 A24,24 0 0 0 199.8,88.6 Z\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M176,154 L200,154 A24,24 0 0 0 184.2,131.4 Z\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"54\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">a</text><text x=\"54\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">b</text><text x=\"242\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">c</text><text x=\"166\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">70°</text><text x=\"220\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">70°</text><text x=\"340\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">+5°</text></svg>",
+   "alt": {
+    "vi": "Hai đường song song a, b bị cát tuyến c cắt 70 độ, đường b phẩy lệch 5 độ.",
+    "en": "Parallel lines a and b cut by transversal c at 70 degrees, with dashed line tilted by 5 degrees."
+   }
+  },
+  "a-rail": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"34\" y1=\"74\" x2=\"366\" y2=\"74\" stroke=\"#475569\" stroke-width=\"7\"/><line x1=\"34\" y1=\"152\" x2=\"366\" y2=\"152\" stroke=\"#475569\" stroke-width=\"7\"/><line x1=\"130\" y1=\"202\" x2=\"262\" y2=\"24\" stroke=\"#92400e\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M224,74 L248,74 A24,24 0 0 0 238.1,54.6 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M166,152 L190,152 A24,24 0 0 0 180.1,132.6 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"264\" y=\"60\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">=</text><text x=\"206\" y=\"138\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">=</text><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">Ray a</text><text class=\"en\" x=\"78\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Rail a</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">Ray b</text><text class=\"en\" x=\"78\" y=\"199\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Rail b</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"314\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Tà vẹt</text><text class=\"en\" x=\"314\" y=\"133\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Sleeper</text></g></svg>",
+   "alt": {
+    "vi": "Hai thanh ray tàu song song có thanh tà vẹt cắt chéo tạo góc đồng vị bằng nhau.",
+    "en": "Parallel train rails a and b crossed by a wooden sleeper with equal corresponding angles."
+   }
+  }
+ },
+ "cards": {
+  "name-alt": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><line x1=\"34\" y1=\"68\" x2=\"366\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"34\" y1=\"156\" x2=\"366\" y2=\"156\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"204\" x2=\"268\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polyline points=\"72,68 228,68 152,156 322,156\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M228,68 L202,68 A26,26 0 0 0 211.3,87.9 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M152,156 L178,156 A26,26 0 0 0 168.7,136.1 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Chữ Z</text><text class=\"en\" x=\"310\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Z shape</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">So le trong</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Alt. interior</text></g></svg>",
+   "alt": {
+    "vi": "Hai đường thẳng bị cát tuyến cắt, tô đậm chữ Z xanh dương nối hai góc so le trong.",
+    "en": "Two lines cut by a transversal with a bold blue Z highlighting alternate interior angles."
+   }
+  },
+  "name-corr": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><line x1=\"34\" y1=\"68\" x2=\"366\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"34\" y1=\"156\" x2=\"366\" y2=\"156\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"204\" x2=\"268\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><path d=\"M126,186 L254,36 M228,68 L342,68 M152,156 L342,156\" fill=\"none\" stroke=\"#059669\" stroke-width=\"5\"/><path d=\"M228,68 L254,68 A26,26 0 0 0 244.7,48.1 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M152,156 L178,156 A26,26 0 0 0 168.7,136.1 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Chữ F</text><text class=\"en\" x=\"86\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">F shape</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Đồng vị</text><text class=\"en\" x=\"298\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Corresponding</text></g></svg>",
+   "alt": {
+    "vi": "Hai đường thẳng bị cát tuyến cắt, tô đậm chữ F xanh lá chỉ hai góc đồng vị.",
+    "en": "Two lines cut by a transversal with a bold green F highlighting corresponding angles."
+   }
+  },
+  "property": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"18\" y=\"42\" width=\"128\" height=\"134\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"38\" y1=\"78\" x2=\"126\" y2=\"78\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"38\" y1=\"102\" x2=\"126\" y2=\"102\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"82\" y=\"146\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">a // b</text><line x1=\"152\" y1=\"108\" x2=\"193\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"202,108 193,112.1 193,104\" fill=\"#ea580c\"/><rect x=\"208\" y=\"42\" width=\"174\" height=\"134\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">So le trong =</text><text class=\"en\" x=\"295\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Alt. interior =</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Đồng vị =</text><text class=\"en\" x=\"295\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Corresponding =</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ a // b suy ra các cặp góc so le trong và đồng vị bằng nhau.",
+    "en": "Diagram from a // b implying equal alternate interior and corresponding angles."
+   }
+  },
+  "test": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><rect x=\"16\" y=\"42\" width=\"184\" height=\"134\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"108\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">1 cặp so le =</text><text class=\"en\" x=\"108\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">1 alt. pair =</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"108\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">hoặc đồng vị =</text><text class=\"en\" x=\"108\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">or corr. pair =</text></g><line x1=\"206\" y1=\"108\" x2=\"241\" y2=\"108\" stroke=\"#059669\" stroke-width=\"3.5\"/><polygon points=\"250,108 241,112.1 241,104\" fill=\"#059669\"/><rect x=\"256\" y=\"42\" width=\"128\" height=\"134\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2.5\"/><text x=\"320\" y=\"100\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">a // b</text><g class=\"bi-svg\"><text class=\"vi\" x=\"320\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Song song</text><text class=\"en\" x=\"320\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Parallel</text></g></svg>",
+   "alt": {
+    "vi": "Dấu hiệu nhận biết: một cặp so le trong hoặc đồng vị bằng nhau suy ra a // b.",
+    "en": "Parallel test diagram: one equal alternate or corresponding pair implies a // b."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-pair-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi cặp góc tạo bởi cát tuyến c cắt hai đường a, b vào đúng nhóm (nối với bài góc đối đỉnh, kề bù).",
+     "en": "Sort each angle pair formed by transversal c cutting lines a and b into the right group."
+    },
+    "explain": {
+     "vi": "So le trong (chữ Z) và đồng vị (chữ F) nối hai giao điểm khác nhau; còn đối đỉnh và kề bù nằm ở cùng một giao điểm.",
+     "en": "Alternate interior (Z) and corresponding (F) link two intersections, whereas vertical and linear pairs share one vertex."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "So le trong (chữ Z)",
+       "en": "Alternate interior"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Đồng vị (chữ F)",
+       "en": "Corresponding"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Đối đỉnh hoặc kề bù",
+       "en": "Vertical or linear"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Giữa a, b, hai phía c",
+       "en": "Between a, b on opposite sides of c"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"36,30 132,30 68,96 164,96\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M132,30 L112,30 A20,20 0 0 0 118.4,44.6 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M68,96 L88,96 A20,20 0 0 0 81.6,81.4 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">M</text></svg>",
+      "alt": {
+       "vi": "Hình chữ Z tô sáng hai góc bên trong đối phía.",
+       "en": "Z shape highlighting two alternate interior angles."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Hai góc nằm giữa hai đường và ở hai phía cát tuyến là cặp so le trong.",
+       "en": "Angles between the lines on opposite sides of the transversal are alternate interior."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cùng vị trí trên phải",
+       "en": "Both top-right at the two intersections"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,110 L124,16 M100,46 L172,46 M68,92 L172,92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M100,46 L118,46 A18,18 0 0 0 110.3,31.3 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M68,92 L86,92 A18,18 0 0 0 78.3,77.3 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">N</text></svg>",
+      "alt": {
+       "vi": "Hình chữ F đánh dấu hai góc cùng ở vị trí trên phải.",
+       "en": "F shape marking two angles in the top-right position."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Hai góc ở cùng một vị trí tại hai giao điểm gọi là hai góc đồng vị.",
+       "en": "Angles in the same position at both intersections are corresponding."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chung đỉnh P, đối diện nhau",
+       "en": "Opposite angles sharing vertex P"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"32\" y1=\"32\" x2=\"168\" y2=\"100\" stroke=\"#64748b\" stroke-width=\"3.5\"/><line x1=\"32\" y1=\"100\" x2=\"168\" y2=\"32\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M100,66 L80.4,56 A22,22 0 0 0 80.4,76 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M100,66 L119.6,76 A22,22 0 0 0 119.6,56 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">P</text></svg>",
+      "alt": {
+       "vi": "Hai đường thẳng cắt tại P đánh dấu cặp góc đối đỉnh.",
+       "en": "Two lines intersecting at P with vertical angles marked."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Hai góc tại cùng một giao điểm đối diện nhau là cặp góc đối đỉnh.",
+       "en": "Opposite angles at the same intersection are vertical angles."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chung đỉnh Q, thành đường thẳng",
+       "en": "Adjacent angles at Q forming a line"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"22\" y1=\"94\" x2=\"178\" y2=\"94\" stroke=\"#64748b\" stroke-width=\"3.5\"/><line x1=\"100\" y1=\"94\" x2=\"148\" y2=\"32\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M100,94 L126,94 A26,26 0 0 0 116,73.5 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M100,94 L116,73.5 A26,26 0 0 0 74,94 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Q</text></svg>",
+      "alt": {
+       "vi": "Giao điểm Q có hai góc kề bù tạo thành đường thẳng.",
+       "en": "Intersection Q showing two supplementary angles along a straight line."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Hai góc chung đỉnh ghép thành đường thẳng là hai góc kề bù.",
+       "en": "Two angles at one vertex forming a straight line are a linear pair."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-test-order",
+    "type": "order",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp các bước kiểm tra hai thanh gỗ a và b trên khung cửa có thật sự song song hay không.",
+     "en": "Order the steps to test whether two wooden door rails a and b are truly parallel."
+    },
+    "explain": {
+     "vi": "Để kiểm hai đường có song song không, kẻ cát tuyến cắt cả hai rồi kiểm xem một cặp góc đồng vị hoặc so le trong có bằng nhau không.",
+     "en": "To test parallelism, draw a transversal and check whether one pair of corresponding or alternate interior angles is equal."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Đặt thước c cắt a, b",
+       "en": "Place straight edge c across both a and b"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"22\" y1=\"46\" x2=\"178\" y2=\"46\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"22\" y1=\"98\" x2=\"178\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"72\" y1=\"126\" x2=\"132\" y2=\"16\" stroke=\"#64748b\" stroke-width=\"4\"/><text x=\"34\" y=\"38\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">a</text><text x=\"34\" y=\"90\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">b</text><text x=\"144\" y=\"28\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">c</text></svg>",
+      "alt": {
+       "vi": "Hai thanh gỗ a, b và thước thẳng c đặt cắt ngang qua cả hai.",
+       "en": "Two wooden bars a and b crossed by straightedge c."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chọn cặp đồng vị, so le",
+       "en": "Pick one corresponding or alternate pair"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"22\" y1=\"46\" x2=\"178\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"22\" y1=\"98\" x2=\"178\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"72\" y1=\"126\" x2=\"132\" y2=\"16\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M116,46 L134,46 A18,18 0 0 0 124.7,30.3 Z\" fill=\"#fecaca\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M87,98 L105,98 A18,18 0 0 0 95.7,82.3 Z\" fill=\"#fecaca\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Đánh dấu cặp góc đồng vị tại hai giao điểm.",
+       "en": "Marking a pair of corresponding angles at the two intersections."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đo hai góc bằng thước đo",
+       "en": "Measure both angles with a protractor"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,104 A60,60 0 0 1 160,104 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"104\" x2=\"146\" y2=\"46\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"100\" y=\"92\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">°</text></svg>",
+      "alt": {
+       "vi": "Thước đo góc đặt vào góc để đo số đo chính xác.",
+       "en": "Protractor placed over an angle to measure it accurately."
+      }
+     },
+     {
+      "text": {
+       "vi": "Góc bằng nhau suy a//b",
+       "en": "If both angles match, conclude a // b"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"52\" y=\"76\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">∠1 = ∠2</text><line x1=\"96\" y1=\"70\" x2=\"121\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"128,70 121,73.2 121,66.9\" fill=\"#475569\"/><text x=\"162\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">a // b</text></svg>",
+      "alt": {
+       "vi": "Dấu bằng giữa hai góc suy ra a song song b.",
+       "en": "Equals sign between two angles implying a is parallel to b."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Trước hết cần có một cát tuyến c cắt cả hai đường a và b.",
+     "en": "First place a transversal c that cuts both rails a and b."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Bình nhìn hình hai đường thẳng a, b bị đường c cắt và nói: \"Vì có cặp góc so le trong nên hai góc đó chắc chắn bằng nhau.\" Bình đúng hay sai? Giải thích.",
+   "en": "Binh looks at lines a and b cut by c and says: \"Since they are alternate interior angles, they must be equal.\" Is Binh right? Explain."
+  },
+  "points": [
+   {
+    "vi": "Hai góc so le trong chỉ luôn bằng nhau khi hai đường thẳng a và b song song",
+    "en": "Alternate interior angles are equal only when lines a and b are parallel"
+   },
+   {
+    "vi": "Khi a và b không song song, vẫn có cặp góc so le trong nhưng số đo khác nhau",
+    "en": "Non-parallel lines still form alternate interior angles, yet their measures differ"
+   },
+   {
+    "vi": "Bình sai vì nhầm tên vị trí góc với tính chất của hai đường thẳng song song",
+    "en": "Binh is wrong to confuse angle position names with the parallel lines property"
+   }
+  ],
+  "model": {
+   "vi": "Bình sai. \"So le trong\" chỉ là tên vị trí của cặp góc khi hai đường thẳng bị cắt. Chúng chỉ bằng nhau khi biết a // b; nếu a và b không song song thì hai góc so le trong có thể là 65° và 78°.",
+   "en": "Binh is wrong. \"Alternate interior\" only names the angles' positions. They are equal only when a // b; if a and b are not parallel, those angles can measure 65° and 78°."
+  },
+  "explain": {
+   "vi": "Tên cặp góc (so le trong, đồng vị) luôn tồn tại khi có cát tuyến, nhưng bằng nhau thì chỉ đúng khi hai đường song song.",
+   "en": "Angle pair names always exist for any transversal, but equality holds only when the two lines are parallel."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><line x1=\"36\" y1=\"68\" x2=\"364\" y2=\"68\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"36\" y1=\"154\" x2=\"364\" y2=\"154\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"146\" y1=\"204\" x2=\"254\" y2=\"18\" stroke=\"#2563eb\" stroke-width=\"3\"/><path d=\"M225,68 L201,68 A24,24 0 0 0 213,88.8 Z\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M175,154 L199,154 A24,24 0 0 0 187,133.2 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"184\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">∠1</text><text x=\"218\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">∠2</text><text x=\"54\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">a</text><text x=\"54\" y=\"142\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">b</text><text x=\"270\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">c</text></svg>",
+   "alt": {
+    "vi": "Hai đường thẳng a, b bị c cắt với hai góc so le trong góc 1, góc 2.",
+    "en": "Two lines a and b cut by transversal c with alternate interior angles labeled angle 1 and angle 2."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

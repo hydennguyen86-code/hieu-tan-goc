@@ -518,3 +518,143 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-numbers-10000", {
+ "figures": {
+  "p-read": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"18\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"65\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nghìn</text><rect x=\"20\" y=\"62\" width=\"90\" height=\"58\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"65\" y=\"102\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">1</text><rect x=\"110\" y=\"18\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"155\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trăm</text><rect x=\"110\" y=\"62\" width=\"90\" height=\"58\" fill=\"#ffedd5\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"155\" y=\"102\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">0</text><rect x=\"200\" y=\"18\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"245\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chục</text><rect x=\"200\" y=\"62\" width=\"90\" height=\"58\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"245\" y=\"102\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">1</text><rect x=\"290\" y=\"18\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"335\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đv</text><rect x=\"290\" y=\"62\" width=\"90\" height=\"58\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"335\" y=\"102\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">5</text><rect x=\"76\" y=\"140\" width=\"248\" height=\"54\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đọc số này thế nào?</text><text class=\"en\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">How do you read this?</text></g></svg>",
+   "alt": {
+    "vi": "Bảng 4 hàng của số 1 015 với chữ số 0 nổi bật",
+    "en": "4-place table for 1 015 highlighting 0"
+   }
+  },
+  "p-write": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"14\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"65\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nghìn</text><rect x=\"20\" y=\"58\" width=\"90\" height=\"58\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"65\" y=\"98\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">?</text><rect x=\"110\" y=\"14\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"155\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trăm</text><rect x=\"110\" y=\"58\" width=\"90\" height=\"58\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"155\" y=\"98\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">?</text><rect x=\"200\" y=\"14\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"245\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chục</text><rect x=\"200\" y=\"58\" width=\"90\" height=\"58\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"245\" y=\"98\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">?</text><rect x=\"290\" y=\"14\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"335\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đv</text><rect x=\"290\" y=\"58\" width=\"90\" height=\"58\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"335\" y=\"98\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">?</text><rect x=\"18\" y=\"130\" width=\"124\" height=\"72\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"80\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Lan viết:</text><text x=\"80\" y=\"190\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">205</text><rect x=\"154\" y=\"130\" width=\"184\" height=\"72\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"246\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hai nghìn không</text><text x=\"246\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">trăm linh năm</text><circle cx=\"366\" cy=\"166\" r=\"22\" fill=\"#ea580c\"/><text x=\"366\" y=\"175\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "Bảng 4 hàng và bài Lan viết 205 cho 2 005",
+    "en": "4-place table with Lan writing 205 for 2 005"
+   }
+  },
+  "p-expand": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"26\" y=\"34\" width=\"108\" height=\"56\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"80\" y=\"70\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">7 000</text><rect x=\"156\" y=\"34\" width=\"88\" height=\"56\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"70\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">40</text><rect x=\"266\" y=\"34\" width=\"88\" height=\"56\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"310\" y=\"70\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">3</text><line x1=\"200\" y1=\"98\" x2=\"200\" y2=\"126\" stroke=\"#1e293b\" stroke-width=\"3\"/><polygon points=\"200,134 196.4,126 203.6,126\" fill=\"#1e293b\"/><rect x=\"114\" y=\"140\" width=\"172\" height=\"54\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Ba thẻ 7 000, 40, 3 gộp vào số 4 chữ số",
+    "en": "Three cards 7 000, 40, 3 combining into 4-digit number"
+   }
+  },
+  "p-compare": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"70\" y=\"34\" width=\"200\" height=\"148\" rx=\"14\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><rect x=\"138\" y=\"42\" width=\"38\" height=\"132\" rx=\"6\" fill=\"#ffedd5\"/><text x=\"170\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">5 0 9 9</text><text x=\"170\" y=\"152\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">5 1 0 0</text><circle cx=\"328\" cy=\"108\" r=\"26\" fill=\"#ea580c\"/><text x=\"328\" y=\"118\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "So sánh thẳng cột 5 099 và 5 100 tại hàng trăm",
+    "en": "Vertical compare of 5 099 and 5 100 at hundreds"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"30\" y=\"68\" width=\"144\" height=\"84\" rx=\"12\" fill=\"#1e293b\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"102\" y=\"120\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fde047\">3 999</text><line x1=\"184\" y1=\"110\" x2=\"232\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"240,110 232,113.6 232,106.4\" fill=\"#ea580c\"/><text x=\"212\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ 1</text><rect x=\"250\" y=\"68\" width=\"120\" height=\"84\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"310\" y=\"120\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Đồng hồ số 3 999 cộng thêm 1",
+    "en": "Counter 3 999 plus 1"
+   }
+  },
+  "p-round-tens": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><line x1=\"40\" y1=\"128\" x2=\"360\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"114\" x2=\"54\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"116\" x2=\"200\" y2=\"140\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"346\" y1=\"114\" x2=\"346\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"54\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">6 280</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">6 285</text><text x=\"346\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">6 290</text><circle cx=\"171\" cy=\"128\" r=\"9\" fill=\"#dc2626\"/><text x=\"171\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">6 284</text><circle cx=\"344\" cy=\"46\" r=\"20\" fill=\"#ea580c\"/><text x=\"344\" y=\"54\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Tia số 6 280 đến 6 290 với chấm đỏ tại 6 284",
+    "en": "Number line 6 280 to 6 290 with dot at 6 284"
+   }
+  },
+  "a-steps": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"42\" width=\"148\" height=\"134\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"94\" y=\"82\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hôm qua</text><text x=\"94\" y=\"124\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">4 095</text><text x=\"94\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">bước</text><circle cx=\"200\" cy=\"109\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><rect x=\"232\" y=\"42\" width=\"148\" height=\"134\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"306\" y=\"82\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hôm nay</text><text x=\"306\" y=\"124\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">4 509</text><text x=\"306\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">bước</text></svg>",
+   "alt": {
+    "vi": "Hai đồng hồ bước chân 4 095 và 4 509",
+    "en": "Two step counters 4 095 and 4 509"
+   }
+  }
+ },
+ "prompts": {
+  "p-write": "Lan nghe hai nghìn không trăm linh năm và viết 205. Lan sai ở đâu?"
+ },
+ "optionPics": {
+  "p-expand": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">7 043</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 7 043",
+     "en": "Card 7 043"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">743</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 743",
+     "en": "Card 743"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">7 403</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 7 403",
+     "en": "Card 7 403"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "zero-holds": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"18\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"65\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nghìn</text><rect x=\"20\" y=\"62\" width=\"90\" height=\"58\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"65\" y=\"102\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">2</text><rect x=\"110\" y=\"18\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"155\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trăm</text><rect x=\"110\" y=\"62\" width=\"90\" height=\"58\" fill=\"#ffedd5\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"155\" y=\"102\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">0</text><rect x=\"200\" y=\"18\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"245\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chục</text><rect x=\"200\" y=\"62\" width=\"90\" height=\"58\" fill=\"#ffedd5\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"245\" y=\"102\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">0</text><rect x=\"290\" y=\"18\" width=\"90\" height=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"335\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đv</text><rect x=\"290\" y=\"62\" width=\"90\" height=\"58\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"335\" y=\"102\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">5</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"164\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Số 0 giữ chỗ hàng trống</text><text class=\"en\" x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"17\" fill=\"#ea580c\">Zero holds empty hundreds and tens</text></g></svg>",
+   "alt": {
+    "vi": "Số 2 005 với hai số 0 giữ chỗ hàng trăm và chục",
+    "en": "Number 2 005 with zeros holding hundreds and tens"
+   }
+  },
+  "compare": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"150\" y=\"24\" width=\"46\" height=\"106\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"120\" y=\"66\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">5</text><text x=\"173\" y=\"66\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">0</text><text x=\"220\" y=\"66\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">9</text><text x=\"260\" y=\"66\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">9</text><text x=\"120\" y=\"114\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">5</text><text x=\"173\" y=\"114\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">1</text><text x=\"220\" y=\"114\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">0</text><text x=\"260\" y=\"114\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">0</text><line x1=\"50\" y1=\"88\" x2=\"138\" y2=\"88\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"146,88 136,83 136,93\" fill=\"#2563eb\"/><rect x=\"292\" y=\"54\" width=\"88\" height=\"50\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"336\" y=\"88\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">0 &lt; 1</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">So từng hàng từ trái sang phải</text><text class=\"en\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">Compare left to right: 0 &lt; 1</text></g></svg>",
+   "alt": {
+    "vi": "So sánh 5 099 và 5 100 từ trái sang phải: 0 < 1",
+    "en": "Comparing 5 099 and 5 100 left to right: 0 < 1"
+   }
+  },
+  "after-9999": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"26\" y=\"72\" width=\"124\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"88\" y=\"118\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">9 999</text><line x1=\"158\" y1=\"108\" x2=\"214\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3.5\"/><polygon points=\"222,108 214,111.6 214,104.4\" fill=\"#16a34a\"/><text x=\"190\" y=\"90\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">+ 1</text><rect x=\"232\" y=\"72\" width=\"144\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"304\" y=\"118\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">10 000</text></svg>",
+   "alt": {
+    "vi": "9 999 cộng 1 thành 10 000",
+    "en": "9 999 plus 1 makes 10 000"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Trường có 1 847 học sinh. Vì sao làm tròn đến hàng trăm lại là 1 800 mà không phải 1 900?",
+   "en": "A school has 1 847 students. Why does rounding to the nearest hundred give 1 800 instead of 1 900?"
+  },
+  "points": [
+   {
+    "vi": "Hàng chục của 1 847 là 4, bé hơn 5.",
+    "en": "The tens digit of 1 847 is 4, which is less than 5."
+   },
+   {
+    "vi": "Trên tia số, 1 847 gần 1 800 hơn 1 900 nên làm tròn xuống.",
+    "en": "On the number line, 1 847 is closer to 1 800 than 1 900."
+   }
+  ],
+  "model": {
+   "vi": "Chữ số hàng chục là 4, bé hơn 5. Trên tia số, 1 847 gần 1 800 hơn nên làm tròn xuống 1 800.",
+   "en": "The tens digit is 4, which is less than 5. On the number line, 1 847 is closer to 1 800, so it rounds down to 1 800."
+  },
+  "explain": {
+   "vi": "Muốn làm tròn đến hàng trăm, con xem chữ số hàng chục (từ 0 đến 4 làm tròn xuống, từ 5 đến 9 làm tròn lên).",
+   "en": "To round to the nearest hundred, check the tens digit: 0 to 4 rounds down, and 5 to 9 rounds up."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"40\" y1=\"128\" x2=\"360\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"114\" x2=\"54\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"116\" x2=\"200\" y2=\"140\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"346\" y1=\"114\" x2=\"346\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"54\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">1 800</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">1 850</text><text x=\"346\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">1 900</text><circle cx=\"191\" cy=\"128\" r=\"9\" fill=\"#dc2626\"/><text x=\"191\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">1 847</text><circle cx=\"344\" cy=\"46\" r=\"20\" fill=\"#ea580c\"/><text x=\"344\" y=\"54\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Tia số 1 800 đến 1 900 với chấm đỏ tại 1 847",
+    "en": "Number line 1 800 to 1 900 with dot at 1 847"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

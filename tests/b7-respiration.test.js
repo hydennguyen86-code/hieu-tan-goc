@@ -467,8 +467,8 @@ function checkSvg(svg, where) {
 test('figures exist: hook, 5 chains (15 pictures), summary map, 6 key points and the review cards with a picture', () => {
   assert.equal(chains.reduce((n, c) => n + c.items.length, 0), 15);
   assert.equal(steps.summary.keyPoints.length, 6);
-  assert.equal(steps.review.cards.filter((c) => c.figure).length, 3);
-  assert.ok(figures.length >= 15 + 1 + 1 + 6 + 3);
+  assert.equal(steps.review.cards.filter((c) => c.figure).length, 4);   // + the added myth-night picture
+  assert.ok(figures.length >= 15 + 1 + 1 + 6 + 4);
   [picCell, picEquation, picSource, picATP, picDay, picNight, picRoot, picCycle, picBurn, picWater, picTemp, picGas, picGauge, picMethods, picFreeze, picMap, picHook].forEach((s) => assert.equal(typeof s, 'string'));
 });
 
@@ -693,7 +693,7 @@ test('hook picture: the bell jar with 7 sprouting seeds, a clear cup (level 0), 
 test('the same picture is reused where the lesson says so: key points and review cards use the chain pictures', () => {
   const kp = steps.summary.keyPoints.map((k) => k.svg);
   same(kp, [picCell, picEquation, picNight, picCycle, picMethods, picFreeze]);
-  const cards = steps.review.cards.filter((c) => c.figure).map((c) => c.figure.svg);
+  const cards = steps.review.cards.filter((c) => c.figure && c.id !== 'myth-night').map((c) => c.figure.svg);
   same(cards, [picEquation, picCycle, picFreeze]);
 });
 
@@ -722,7 +722,7 @@ test('every mcq has exactly one correct option, feedback on every wrong option a
 
 test('ids are unique across the questions, tasks and review cards; the question ids are the expected ones', () => {
   const ids = allQuestions.map((q) => q.id);
-  same(ids, ['c-products', 'c-depend', 'c-peanuts', 'p-in-out', 'p-where', 'p-error', 'p-wet', 'p-order', 'p-co2', 'p-photo', 'a-bedroom', 'a-soil', 'a-store', 'a-run']);
+  same(ids, ['c-products', 'c-depend', 'c-peanuts', 'p-in-out', 'p-where', 'p-error', 'p-wet', 'p-order', 'p-co2', 'p-photo', 'a-bedroom', 'a-soil', 'a-store', 'a-run', 'a-own']);
   assert.equal(new Set(ids).size, ids.length);
   const cards = steps.review.cards.map((c) => c.id);
   assert.equal(new Set(cards).size, cards.length); assert.equal(cards.length, 9);
@@ -814,7 +814,7 @@ test('kind connect: p-photo is a connect question; summary.links has b7-photosyn
 test('question kinds are valid and spread: explain, find-error, what-if, compute, connect, real-world', () => {
   const kinds = new Set(steps.practice.questions.concat(steps.apply.questions).map((q) => q.kind));
   ['explain', 'find-error', 'what-if', 'compute', 'connect', 'real-world'].forEach((k) => assert.ok(kinds.has(k), k));
-  assert.equal(steps.practice.questions.length, 7); assert.equal(steps.apply.questions.length, 4);
+  assert.equal(steps.practice.questions.length, 7); assert.equal(steps.apply.questions.length, 5);
 });
 
 test('a-store: grains are stored dry, fresh produce cold; the classification agrees with the kind of each product in the model', () => {

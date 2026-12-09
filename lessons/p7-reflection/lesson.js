@@ -611,3 +611,192 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("p7-reflection", {
+ "figures": {
+  "p-eye-arrow": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"104\" cy=\"40\" r=\"14\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><rect x=\"80\" y=\"114\" width=\"48\" height=\"58\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#1e40af\" stroke-width=\"2\"/><line x1=\"40\" y1=\"172\" x2=\"176\" y2=\"172\" stroke=\"#92400e\" stroke-width=\"4\"/><ellipse cx=\"316\" cy=\"126\" rx=\"28\" ry=\"16\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><circle cx=\"308\" cy=\"126\" r=\"8\" fill=\"#1e293b\"/><line x1=\"282\" y1=\"126\" x2=\"146\" y2=\"133.6\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"138,134 145.8,130 146.2,137.2\" fill=\"#ea580c\"/><circle cx=\"212\" cy=\"88\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"212\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Cốc dưới đèn sáng, mắt Tuấn có mũi tên ngược từ mắt tới cốc kèm dấu hỏi.",
+    "en": "Cup under a lit bulb with an arrow drawn backward from Tuan eye to the cup and ?."
+   }
+  },
+  "p-surface": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"36\" y1=\"166\" x2=\"364\" y2=\"166\" stroke=\"#0284c7\" stroke-width=\"5\"/><line x1=\"200\" y1=\"166\" x2=\"200\" y2=\"28\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M200,154 L188,154 L188,166\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"68.6\" y1=\"104.7\" x2=\"192.8\" y2=\"162.6\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"200,166 191.2,165.9 194.3,159.4\" fill=\"#eab308\"/><line x1=\"200\" y1=\"166\" x2=\"324.2\" y2=\"108.1\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"331.4,104.7 325.7,111.3 322.6,104.8\" fill=\"#ea580c\"/><path d=\"M149.2,142.3 A56,56 0 0 0 144,166\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M239.9,147.4 A44,44 0 0 0 200,122\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"116\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">25°</text><text x=\"244\" y=\"118\" text-anchor=\"start\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">i' = ?°</text><text x=\"200\" y=\"22\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">N</text><text x=\"200\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">I</text><text x=\"62.599999999999994\" y=\"98.7\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">S</text><text x=\"337.4\" y=\"98.7\" text-anchor=\"start\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">R</text></svg>",
+   "alt": {
+    "vi": "Gương phẳng ngang, pháp tuyến IN, tia tới SI hợp mặt gương 25 độ, góc phản xạ ghi ?.",
+    "en": "Flat horizontal mirror, normal IN, incident ray SI at 25° to mirror, reflected angle marked ?."
+   }
+  },
+  "p-turn": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"60\" y1=\"176\" x2=\"340\" y2=\"176\" stroke=\"#334155\" stroke-width=\"4\"/><line x1=\"200\" y1=\"176\" x2=\"200\" y2=\"34\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"140\" y1=\"72\" x2=\"200\" y2=\"176\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"123\" y1=\"84\" x2=\"200\" y2=\"176\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><path d=\"M150,86 A95,95 0 0,0 136,96\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"108\" y=\"80\" text-anchor=\"end\" font-size=\"16\" font-weight=\"700\" fill=\"#ea580c\">+10°</text><text x=\"180\" y=\"106\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">30°</text><line x1=\"200\" y1=\"176\" x2=\"262\" y2=\"96\" stroke=\"#16a34a\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"102\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#166534\">Góc mới: ?</text><text class=\"en\" x=\"330\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">New angle: ?</text></g></svg>",
+   "alt": {
+    "vi": "Tia tới góc 30 độ xoay tăng thêm 10 độ kèm dấu hỏi góc giữa hai tia.",
+    "en": "Incident ray at 30° incidence rotated by +10° with ? for the angle between incident and reflected rays."
+   }
+  },
+  "p-step": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"24\" x2=\"200\" y2=\"184\" stroke=\"#0284c7\" stroke-width=\"5\"/><line x1=\"24\" y1=\"184\" x2=\"376\" y2=\"184\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"106\" r=\"14\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"80\" y1=\"120\" x2=\"80\" y2=\"160\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"160\" x2=\"68\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"4\"/><line x1=\"80\" y1=\"160\" x2=\"92\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"4\"/><line x1=\"80\" y1=\"68\" x2=\"124\" y2=\"68\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"130,68 122,72 122,64\" fill=\"#ea580c\"/><text x=\"104\" y=\"54\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#ea580c\">+0,5 m</text><text x=\"96\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Ban đầu: 2 m</text><circle cx=\"320\" cy=\"106\" r=\"14\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/><line x1=\"320\" y1=\"120\" x2=\"320\" y2=\"160\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linecap=\"round\"/><text x=\"296\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#ea580c\">Khoảng cách ảnh: ? m</text></svg>",
+   "alt": {
+    "vi": "Học sinh đứng cách gương phẳng 2 m bước lại gần 0,5 m, bên phải là bóng ảnh đối xứng.",
+    "en": "Student standing 2 m from a flat mirror steps 0.5 m closer, with symmetric image and ? m."
+   }
+  }
+ },
+ "cards": {
+  "normal": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"162\" x2=\"360\" y2=\"162\" stroke=\"#0284c7\" stroke-width=\"5\"/><line x1=\"200\" y1=\"162\" x2=\"200\" y2=\"28\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"109.5\" y1=\"71.5\" x2=\"194.3\" y2=\"156.3\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"200,162 191.8,158.9 196.9,153.8\" fill=\"#eab308\"/><line x1=\"200\" y1=\"162\" x2=\"284.8\" y2=\"77.2\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"290.5,71.5 287.4,79.7 282.3,74.6\" fill=\"#ea580c\"/><path d=\"M200,116 A46,46 0 0 0 167.5,129.5\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M232.5,129.5 A46,46 0 0 0 200,116\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"172\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">i</text><text x=\"228\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">i'</text><text x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">i = i'</text><text x=\"200\" y=\"22\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">N</text></svg>",
+   "alt": {
+    "vi": "Gương phẳng, pháp tuyến IN, tia tới SI và tia phản xạ IR đối xứng với i = i'.",
+    "en": "Flat mirror with normal IN and symmetric incident and reflected rays showing i = i'."
+   }
+  },
+  "diffuse": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"26\" y1=\"138\" x2=\"174\" y2=\"138\" stroke=\"#0284c7\" stroke-width=\"4\"/><line x1=\"36\" y1=\"74\" x2=\"68.9\" y2=\"128.9\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"72,134 66.6,130.2 71.2,127.5\" fill=\"#eab308\"/><line x1=\"72\" y1=\"134\" x2=\"104.9\" y2=\"79.1\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"108,74 107.2,80.5 102.6,77.8\" fill=\"#ea580c\"/><line x1=\"86\" y1=\"74\" x2=\"118.9\" y2=\"128.9\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"122,134 116.6,130.2 121.2,127.5\" fill=\"#eab308\"/><line x1=\"122\" y1=\"134\" x2=\"154.9\" y2=\"79.1\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"158,74 157.2,80.5 152.6,77.8\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Phản xạ gương</text><text class=\"en\" x=\"100\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Specular</text></g><polyline points=\"226,138 244,128 264,142 288,126 312,140 338,128 368,138\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"4\"/><line x1=\"242\" y1=\"72\" x2=\"263.8\" y2=\"128.4\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"266,134 261.3,129.4 266.4,127.4\" fill=\"#eab308\"/><line x1=\"266\" y1=\"134\" x2=\"242.7\" y2=\"87.4\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"240,82 245.1,86.2 240.3,88.6\" fill=\"#ea580c\"/><line x1=\"292\" y1=\"72\" x2=\"312\" y2=\"128.3\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"314,134 309.4,129.2 314.5,127.4\" fill=\"#eab308\"/><line x1=\"314\" y1=\"134\" x2=\"361.2\" y2=\"97.7\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"366,94 362.9,99.8 359.6,95.5\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Khuếch tán</text><text class=\"en\" x=\"300\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Diffuse</text></g></svg>",
+   "alt": {
+    "vi": "Trái: phản xạ gương hắt tia song song; phải: phản xạ khuếch tán hắt nhiều hướng.",
+    "en": "Left: specular reflection keeps rays parallel; right: diffuse reflection scatters rays in many directions."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-reflect-type-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi hiện tượng đời sống vào đúng kiểu phản xạ ánh sáng: Phản xạ gương hay Phản xạ khuếch tán.",
+     "en": "Sort each everyday example into Specular reflection or Diffuse reflection."
+    },
+    "explain": {
+     "vi": "Mặt phẳng nhẵn tạo phản xạ gương cho ảnh rõ (dễ gây chói), còn mặt nhám tạo phản xạ khuếch tán giúp nhìn rõ vật từ nhiều phía.",
+     "en": "Smooth surfaces give specular reflection with clear images (and glare), while rough surfaces give diffuse reflection visible from many angles."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Phản xạ gương",
+       "en": "Specular reflection"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Phản xạ khuếch tán",
+       "en": "Diffuse reflection"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Soi mặt trên mặt hồ lặng",
+       "en": "Seeing your face in still water"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"74\" width=\"164\" height=\"48\" rx=\"6\" fill=\"#7dd3fc\"/><circle cx=\"100\" cy=\"48\" r=\"20\" fill=\"#22c55e\"/><circle cx=\"100\" cy=\"96\" r=\"18\" fill=\"#16a34a\" fill-opacity=\"0.45\"/></svg>",
+      "alt": {
+       "vi": "Mặt hồ phẳng lặng in rõ bóng cây và mây trời.",
+       "en": "Still lake surface clearly reflecting a tree and sky."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Mặt hồ phẳng lặng phản xạ tia sáng theo một hướng đều đặn nên tạo ảnh rõ (phản xạ gương).",
+       "en": "Still water is smooth and reflects rays evenly, forming a clear image (specular reflection)."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đọc chữ trên trang giấy trắng",
+       "en": "Reading text on white paper"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"30\" y=\"54\" width=\"68\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"102\" y=\"54\" width=\"68\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"28\" r=\"11\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Trang sách mở đặt dưới đèn học không bị chói loá.",
+       "en": "Open book page under a study lamp without harsh glare."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Bề mặt giấy gồ ghề ở mức vi mô nên hắt ánh sáng đi nhiều hướng, giúp đọc được từ nhiều góc.",
+       "en": "Paper is microscopically rough and scatters light in all directions so you can read from any angle."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nhìn xe qua gương chiếu hậu",
+       "en": "Checking traffic in a side mirror"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"100\" cy=\"68\" rx=\"64\" ry=\"38\" fill=\"#e0f2fe\" stroke=\"#334155\" stroke-width=\"4\"/><rect x=\"74\" y=\"60\" width=\"52\" height=\"22\" rx=\"5\" fill=\"#2563eb\"/><circle cx=\"86\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"114\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>",
+      "alt": {
+       "vi": "Gương chiếu hậu xe máy hiện rõ ảnh chiếc xe phía sau.",
+       "en": "Motorbike rear-view mirror clearly showing the vehicle behind."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Gương chiếu hậu rất phẳng và nhẵn bóng, cho phản xạ gương tạo ảnh rõ nét.",
+       "en": "A smooth side mirror gives specular reflection and a clear rear image."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nhìn bảng viết phấn cuối lớp",
+       "en": "Seeing a matte chalkboard from back"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"28\" width=\"152\" height=\"84\" rx=\"6\" fill=\"#166534\" stroke=\"#92400e\" stroke-width=\"5\"/><line x1=\"48\" y1=\"56\" x2=\"132\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"48\" y1=\"78\" x2=\"110\" y2=\"78\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Tấm bảng chống loá màu xanh dịu trong lớp học.",
+       "en": "Matte anti-glare green chalkboard inside a classroom."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Mặt bảng chống loá tạo phản xạ khuếch tán để học sinh ngồi mọi dãy đều nhìn rõ không bị chói.",
+       "en": "A matte board uses diffuse reflection so students in every row see clearly without glare."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Trên đầu nhiều xe cứu thương, chữ AMBULANCE được viết ngược trái – phải. Nhờ tính chất nào của ảnh qua gương phẳng mà tài xế xe đi trước lại đọc được chữ xuôi bình thường?",
+   "en": "On the front of many ambulances, AMBULANCE is printed backwards left-to-right. Which property of a plane-mirror image lets drivers ahead read it normally?"
+  },
+  "points": [
+   {
+    "vi": "Ảnh qua gương phẳng luôn đối xứng với vật qua mặt gương (đảo ngược trái – phải).",
+    "en": "A plane mirror forms an image symmetrical across the mirror, flipping left and right."
+   },
+   {
+    "vi": "Chữ viết ngược sẵn trên đầu xe khi soi qua gương chiếu hậu sẽ đảo ngược thêm lần nữa.",
+    "en": "Printing the letters backwards means the rear-view mirror flips them a second time."
+   },
+   {
+    "vi": "Hai lần đảo trái – phải làm chữ hiện đúng chiều xuôi để tài xế đọc ngay.",
+    "en": "Flipping left-to-right twice restores normal text so drivers recognise it fast and give way."
+   }
+  ],
+  "model": {
+   "vi": "Ảnh qua gương phẳng luôn đối xứng với vật qua mặt gương nên bị đảo ngược chiều trái – phải. Khi chữ AMBULANCE viết ngược sẵn ở đầu xe, hình ảnh trong gương chiếu hậu sẽ đảo ngược thêm một lần nữa thành chữ xuôi, giúp tài xế xe trước đọc ngay và nhường đường kịp thời.",
+   "en": "A plane mirror reverses left and right because the image is symmetrical to the object. Printing AMBULANCE backwards lets the rear-view mirror flip it back to normal, so drivers ahead recognise it instantly and give way."
+  },
+  "explain": {
+   "vi": "Ảnh qua gương phẳng đối xứng với vật qua mặt gương nên chiều trái – phải của ảnh ngược với vật.",
+   "en": "A plane-mirror image is symmetrical to the object, reversing left and right."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"54\" width=\"158\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"78\" y=\"34\" width=\"46\" height=\"18\" rx=\"6\" fill=\"#ef4444\"/><rect x=\"34\" y=\"68\" width=\"134\" height=\"44\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><text transform=\"translate(202,0) scale(-1,1)\" x=\"101\" y=\"142\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">AMBULANCE</text><g class=\"bi-svg\"><text class=\"vi\" x=\"101\" y=\"186\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Đầu xe cứu thương</text><text class=\"en\" x=\"101\" y=\"201\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Ambulance front</text></g><line x1=\"186\" y1=\"108\" x2=\"216\" y2=\"108\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"222,108 214,112 214,104\" fill=\"#2563eb\"/><rect x=\"228\" y=\"68\" width=\"154\" height=\"76\" rx=\"14\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"3\"/><text x=\"305\" y=\"113\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">AMBULANCE</text><g class=\"bi-svg\"><text class=\"vi\" x=\"305\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Trong gương xe</text><text class=\"en\" x=\"305\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">In rear-view mirror</text></g></svg>",
+   "alt": {
+    "vi": "Xe cứu thương có chữ viết ngược chiếu vào gương chiếu hậu hiện thành AMBULANCE xuôi.",
+    "en": "Ambulance with reversed lettering reflected in a rear-view mirror as normal AMBULANCE."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

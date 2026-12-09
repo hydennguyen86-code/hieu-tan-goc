@@ -505,3 +505,126 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("p7-methods", {
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"48\" cy=\"46\" r=\"14\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><rect x=\"78\" y=\"106\" width=\"44\" height=\"34\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"100\" cy=\"86\" r=\"20\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">Nắng + ít nước</text><text class=\"en\" x=\"100\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b45309\">Sun + dry</text></g><rect x=\"216\" y=\"24\" width=\"168\" height=\"124\" rx=\"10\" fill=\"#334155\"/><rect x=\"278\" y=\"106\" width=\"44\" height=\"34\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"300\" cy=\"86\" r=\"20\" fill=\"#22c55e\"/><circle cx=\"348\" cy=\"54\" r=\"18\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"348\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Tối + đẫm nước</text><text class=\"en\" x=\"300\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Dark + wet</text></g></svg>",
+   "alt": {
+    "vi": "Chậu A cạnh cửa sổ nắng nhưng ít nước; chậu B xó tối nhưng đẫm nước kèm dấu hỏi.",
+    "en": "Pot A by sunny window with little water; Pot B in dark corner with lots of water and ?."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"34\" width=\"170\" height=\"114\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"103\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">9,999 s</text><text x=\"103\" y=\"122\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#3b82f6\">(0,001 s)</text><rect x=\"212\" y=\"34\" width=\"170\" height=\"114\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"297\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">99,99 s</text><text x=\"297\" y=\"122\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#d97706\">(0,01 s)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Đo 2,8 s: chọn thang nào?</text><text class=\"en\" x=\"200\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Measure 2.8 s: which range?</text></g></svg>",
+   "alt": {
+    "vi": "Hai đồng hồ hiện số: trái thang 9,999 s (0,001 s), phải thang 99,99 s (0,01 s) đo 2,8 s.",
+    "en": "Two digital timers: left 9.999 s (0.001 s), right 99.99 s (0.01 s), measuring 2.8 s with ?."
+   }
+  },
+  "p-order": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"74\" cy=\"64\" r=\"24\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"71\" cy=\"60\" r=\"10\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"79\" y1=\"68\" x2=\"88\" y2=\"77\" stroke=\"#334155\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"54\" r=\"24\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"194\" y=\"38\" width=\"12\" height=\"30\" rx=\"6\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"191\" y1=\"38\" x2=\"209\" y2=\"38\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"326\" cy=\"64\" r=\"24\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"326\" cy=\"58\" r=\"10\" fill=\"#fef08a\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"321\" y=\"68\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#64748b\"/><circle cx=\"136\" cy=\"146\" r=\"24\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"122\" y=\"134\" width=\"28\" height=\"22\" rx=\"3\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"127\" y1=\"142\" x2=\"145\" y2=\"142\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"127\" y1=\"149\" x2=\"140\" y2=\"149\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"264\" cy=\"146\" r=\"24\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"252\" y=\"132\" width=\"24\" height=\"28\" rx=\"3\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"257\" y1=\"140\" x2=\"271\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.8\"/><line x1=\"257\" y1=\"147\" x2=\"271\" y2=\"147\" stroke=\"#334155\" stroke-width=\"1.8\"/><line x1=\"257\" y1=\"154\" x2=\"266\" y2=\"154\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">Xếp đúng thứ tự 5 bước?</text><text class=\"en\" x=\"200\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Put the 5 steps in order?</text></g></svg>",
+   "alt": {
+    "vi": "Năm biểu tượng rời nhau của phương pháp khoa học không nối mũi tên thứ tự.",
+    "en": "Five unlinked icons of the scientific method without order arrows."
+   }
+  },
+  "p-sort": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"42\" width=\"114\" height=\"136\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"143\" y=\"42\" width=\"114\" height=\"136\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"272\" y=\"42\" width=\"114\" height=\"136\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"71\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Quan sát</text><text class=\"en\" x=\"71\" y=\"101\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Observe</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Đo đạc</text><text class=\"en\" x=\"200\" y=\"101\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Measure</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"329\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Dự báo</text><text class=\"en\" x=\"329\" y=\"101\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Predict</text></g><text x=\"71\" y=\"152\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">?</text><text x=\"200\" y=\"152\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">?</text><text x=\"329\" y=\"152\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#d97706\">?</text></svg>",
+   "alt": {
+    "vi": "Ba khung trống cạnh nhau: Quan sát, Đo và Dự báo.",
+    "en": "Three empty boxes side by side: Observe, Measure, and Predict."
+   }
+  },
+  "p-avg": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"52\" y=\"18\" width=\"296\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"52\" y1=\"64\" x2=\"348\" y2=\"64\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"52\" y1=\"110\" x2=\"348\" y2=\"110\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"52\" y1=\"156\" x2=\"348\" y2=\"156\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">t₁ = 4,80 s</text><text x=\"200\" y=\"94\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">t₂ = 5,00 s</text><text x=\"200\" y=\"140\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">t₃ = 5,20 s</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Trung bình = ? s</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Average = ? s</text></g></svg>",
+   "alt": {
+    "vi": "Bảng ghi 3 lần đo thời gian 4,80 s, 5,00 s, 5,20 s và dòng trung bình dấu hỏi.",
+    "en": "Table of 3 time trials: 4.80 s, 5.00 s, 5.20 s, and average row marked ? s."
+   }
+  },
+  "a-plan": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"146\" width=\"352\" height=\"16\" rx=\"4\" fill=\"#cbd5e1\"/><rect x=\"82\" y=\"114\" width=\"44\" height=\"32\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"104\" cy=\"96\" r=\"18\" fill=\"#22c55e\"/><rect x=\"274\" y=\"114\" width=\"44\" height=\"32\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"296\" cy=\"96\" r=\"18\" fill=\"#22c55e\"/><rect x=\"88\" y=\"34\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"268\" y=\"24\" width=\"56\" height=\"42\" rx=\"6\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Ít nước</text><text class=\"en\" x=\"104\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Less water</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Nhiều nước</text><text class=\"en\" x=\"296\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">More water</text></g><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Hai chậu rau muống giống nhau trên cùng bậu cửa sổ, chỉ khác nhau lượng nước tưới.",
+    "en": "Two identical water spinach pots on the same windowsill differing only in water amount."
+   }
+  },
+  "a-gate": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"24\" y1=\"68\" x2=\"226\" y2=\"164\" stroke=\"#475569\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"78\" y=\"64\" width=\"12\" height=\"44\" rx=\"2\" fill=\"#2563eb\"/><rect x=\"164\" y=\"106\" width=\"12\" height=\"44\" rx=\"2\" fill=\"#2563eb\"/><rect x=\"256\" y=\"42\" width=\"120\" height=\"62\" rx=\"10\" fill=\"#1e293b\"/><text x=\"316\" y=\"80\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#4ade80\">0,000 s</text><rect x=\"256\" y=\"122\" width=\"120\" height=\"68\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">3 lần đo (?)</text><text class=\"en\" x=\"316\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">3 trials (?)</text></g></svg>",
+   "alt": {
+    "vi": "Máng nghiêng có 2 cổng quang điện nối đồng hồ hiện số và bảng 3 lượt đo lặp lại.",
+    "en": "Inclined track with 2 photogates linked to a digital timer and a 3-trial table with ?."
+   }
+  }
+ },
+ "cards": {
+  "r-steps": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"20\" width=\"122\" height=\"68\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"140\" y=\"20\" width=\"122\" height=\"68\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"270\" y=\"20\" width=\"122\" height=\"68\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"66\" y=\"128\" width=\"126\" height=\"68\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"212\" y=\"128\" width=\"126\" height=\"68\" rx=\"10\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"2\"/><line x1=\"132\" y1=\"54\" x2=\"136\" y2=\"54\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"140,54 134,58 134,50\" fill=\"#334155\"/><line x1=\"262\" y1=\"54\" x2=\"266\" y2=\"54\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"270,54 264,58 264,50\" fill=\"#334155\"/><path d=\"M331,88 L331,108 L129,108 L129,122\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"129,128 125,121 133,121\" fill=\"#334155\"/><line x1=\"192\" y1=\"162\" x2=\"206\" y2=\"162\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"212,162 205,166 205,158\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"71\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#166534\">1. Quan sát</text><text class=\"en\" x=\"71\" y=\"66\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">1. Observe</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"201\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e40af\">2. Giả thuyết</text><text class=\"en\" x=\"201\" y=\"66\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">2. Hypothesis</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"331\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#92400e\">3. Kế hoạch</text><text class=\"en\" x=\"331\" y=\"66\" text-anchor=\"middle\" font-size=\"13\" fill=\"#92400e\">3. Plan</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"129\" y=\"158\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\">4. Thí nghiệm</text><text class=\"en\" x=\"129\" y=\"174\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">4. Experiment</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"275\" y=\"158\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#5b21b6\">5. Kết luận</text><text class=\"en\" x=\"275\" y=\"174\" text-anchor=\"middle\" font-size=\"13\" fill=\"#5b21b6\">5. Conclude</text></g></svg>",
+   "alt": {
+    "vi": "Năm bước phương pháp khoa học: quan sát, giả thuyết, kế hoạch, thí nghiệm, kết luận.",
+    "en": "Five scientific steps: observe, hypothesize, plan, experiment, conclude."
+   }
+  },
+  "r-fair": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"34\" width=\"174\" height=\"152\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><rect x=\"208\" y=\"34\" width=\"174\" height=\"152\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Đổi 1 yếu tố</text><text class=\"en\" x=\"105\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Change 1</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Ánh sáng</text><text class=\"en\" x=\"105\" y=\"157\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Light only</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Giữ giống nhau</text><text class=\"en\" x=\"295\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Keep same</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e3a8a\">Đất, nước, cây</text><text class=\"en\" x=\"295\" y=\"157\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e3a8a\">Soil, water, plant</text></g></svg>",
+   "alt": {
+    "vi": "Thí nghiệm công bằng: chỉ đổi 1 yếu tố ánh sáng, giữ nguyên đất, nước và giống cây.",
+    "en": "Fair test: change only light while keeping soil, water, and plant type identical."
+   }
+  },
+  "r-average": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"36\" width=\"352\" height=\"72\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">(4,80 + 5,00 + 5,20) : 3 = 5,00 s</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Lấy trung bình giảm sai số</text><text class=\"en\" x=\"200\" y=\"173\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Average reduces error</text></g></svg>",
+   "alt": {
+    "vi": "Cộng 3 lần đo chia 3 bằng 5,00 s để giảm sai số phép đo.",
+    "en": "Average of 3 readings divided by 3 equals 5.00 s to reduce measurement error."
+   }
+  },
+  "r-report": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"174\" height=\"80\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"208\" y=\"24\" width=\"174\" height=\"80\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"18\" y=\"116\" width=\"174\" height=\"80\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"208\" y=\"116\" width=\"174\" height=\"80\" rx=\"10\" fill=\"#f3e8ff\" stroke=\"#7c3aed\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">1. Giả thuyết</text><text class=\"en\" x=\"105\" y=\"79\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">1. Hypothesis</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">2. Cách làm</text><text class=\"en\" x=\"295\" y=\"79\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">2. Method</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">3. Số liệu</text><text class=\"en\" x=\"105\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">3. Data</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#6d28d9\">4. Kết luận</text><text class=\"en\" x=\"295\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6d28d9\">4. Conclusion</text></g></svg>",
+   "alt": {
+    "vi": "Báo cáo khoa học gồm 4 mục: giả thuyết, cách làm, bảng số liệu và kết luận.",
+    "en": "Mini science report with four sections: hypothesis, method, data table, and conclusion."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Mai thử muối tan nhanh hơn trong nước nóng hay nước lạnh bằng cách khuấy cốc nóng nhưng không khuấy cốc lạnh. Thí nghiệm này có công bằng không? Vì sao?",
+   "en": "Mai tests whether salt dissolves faster in hot or cold water. She stirs the hot water cup but leaves the cold water cup unstirred. Is Mai's experiment fair? Why?"
+  },
+  "points": [
+   {
+    "vi": "Thí nghiệm chưa công bằng vì Mai đã thay đổi cùng lúc hai yếu tố: nhiệt độ và việc khuấy.",
+    "en": "The test is unfair because Mai changed two variables at once: temperature and stirring."
+   },
+   {
+    "vi": "Nếu nước nóng tan nhanh hơn, không biết chắc do nước nóng hay do được khuấy.",
+    "en": "If salt dissolves faster in hot water, we cannot tell whether heat or stirring caused it."
+   },
+   {
+    "vi": "Cần giữ giống nhau lượng nước, lượng muối và cách khuấy ở cả hai cốc, chỉ đổi nhiệt độ.",
+    "en": "Keep water volume, salt amount, and stirring identical in both cups; vary only temperature."
+   }
+  ],
+  "model": {
+   "vi": "Thí nghiệm chưa công bằng vì Mai đổi cùng lúc hai yếu tố: nhiệt độ và việc khuấy. Nếu cốc nóng tan nhanh hơn, ta không biết do nước nóng hay do khuấy. Cần giữ giống nhau lượng nước, muối và cách khuấy ở hai cốc, chỉ đổi nhiệt độ.",
+   "en": "Mai's test is unfair because she changed two factors at once: temperature and stirring. If salt dissolves faster in the hot cup, we cannot know if heat or stirring caused it. Keep water, salt, and stirring the same, changing only temperature."
+  },
+  "explain": {
+   "vi": "Một thí nghiệm công bằng chỉ thay đổi đúng một yếu tố cần kiểm tra và giữ nguyên mọi yếu tố khác.",
+   "en": "A fair experiment changes only the one factor being tested while keeping all other factors identical."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"64\" y=\"72\" width=\"72\" height=\"82\" rx=\"8\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"116\" y1=\"36\" x2=\"92\" y2=\"144\" stroke=\"#475569\" stroke-width=\"4\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Nóng + khuấy</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Hot + stir</text></g><rect x=\"264\" y=\"72\" width=\"72\" height=\"82\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"356\" y=\"76\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Lạnh + yên</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Cold + still</text></g></svg>",
+   "alt": {
+    "vi": "Trái: cốc nước nóng đang khuấy thìa; phải: cốc nước lạnh đứng yên kèm dấu hỏi.",
+    "en": "Left: stirred hot water glass; right: still cold water glass with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

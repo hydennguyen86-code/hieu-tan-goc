@@ -343,3 +343,229 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-isosceles", {
+ "figures": {
+  "a-cake": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><polygon points=\"72,182 184,36 296,182\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"3\"/><line x1=\"123.2\" y1=\"105.3\" x2=\"132.8\" y2=\"112.7\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"235.2\" y1=\"112.7\" x2=\"244.8\" y2=\"105.3\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"72\" y1=\"182\" x2=\"242\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><text x=\"184\" y=\"28\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">A</text><text x=\"56\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"312\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">C</text><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Nếp cắt Lan</text><text class=\"en\" x=\"316\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Lan cut</text></g></svg>",
+   "alt": {
+    "vi": "Miếng bánh tam giác cân ABC tại A có đường cắt nét đứt đi từ B sang cạnh AC.",
+    "en": "Isosceles cake slice ABC with equal sides AB, AC and a dashed cut from B to AC."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-iso-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi tam giác vào đúng loại (nối tổng ba góc tam giác với tính chất tam giác cân và đều).",
+     "en": "Sort each triangle into the right type using angle sums and isosceles properties."
+    },
+    "explain": {
+     "vi": "Tìm góc thứ ba bằng 180° trừ hai góc đã biết giúp nhận ra ngay tam giác có hai góc bằng nhau (cân) hay ba góc 60° (đều).",
+     "en": "Finding the third angle from 180° quickly reveals two equal angles (isosceles) or three 60° angles (equilateral)."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Tam giác cân không đều",
+       "en": "Isosceles (not equilateral)"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Tam giác đều",
+       "en": "Equilateral"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Tam giác thường",
+       "en": "Scalene"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Có hai góc 50° và 80°",
+       "en": "Has angles 50° and 80°"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"34,114 100,24 166,114\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"66\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">50°</text><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">80°</text></svg>",
+      "alt": {
+       "vi": "Tam giác ghi hai góc 50 độ và 80 độ.",
+       "en": "Triangle labeled with two angles 50 degrees and 80 degrees."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Góc thứ ba là 180° − 50° − 80° = 50°, có hai góc 50° bằng nhau nên cân.",
+       "en": "The third angle is 50°, giving two equal angles, so it is isosceles."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác cân có góc 60°",
+       "en": "Isosceles triangle with one 60° angle"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"40,116 100,22 160,116\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"64.9\" y1=\"65.8\" x2=\"75.1\" y2=\"72.2\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"124.9\" y1=\"72.2\" x2=\"135.1\" y2=\"65.8\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">60°</text></svg>",
+      "alt": {
+       "vi": "Tam giác cân đánh dấu hai cạnh bằng nhau và một góc 60 độ.",
+       "en": "Isosceles triangle with two equal side ticks and one 60 degree angle."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Tam giác cân có bất kì góc nào 60° thì cả ba góc đều là 60°, thành tam giác đều.",
+       "en": "Any isosceles triangle with a 60° angle has all three angles 60°, making it equilateral."
+      }
+     },
+     {
+      "text": {
+       "vi": "Có hai góc 40° và 65°",
+       "en": "Has angles 40° and 65°"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,112 131.5,25.2 172,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"72\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">40°</text><text x=\"138\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">65°</text></svg>",
+      "alt": {
+       "vi": "Tam giác ghi hai góc 40 độ và 65 độ.",
+       "en": "Triangle labeled with two angles 40 degrees and 65 degrees."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Góc thứ ba là 75°, ba góc 40°, 65°, 75° khác nhau nên là tam giác thường.",
+       "en": "The third angle is 75°; all three angles differ, so it is scalene."
+      }
+     },
+     {
+      "text": {
+       "vi": "Ba cạnh đều dài 6 cm",
+       "en": "All three sides equal 6 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"46,112 100,22 154,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"50\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"150\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">6</text><text x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">6 cm</text></svg>",
+      "alt": {
+       "vi": "Tam giác có cả ba cạnh đều dài 6 cm.",
+       "en": "Triangle with all three sides labeled 6 cm."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Ba cạnh bằng nhau là tam giác đều, có cả ba góc bằng 60°.",
+       "en": "Three equal sides define an equilateral triangle with three 60° angles."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-fold-order",
+    "type": "order",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp các bước gấp tờ bìa tam giác cân ABC (cân tại A) để tìm đúng trục đối xứng của nó.",
+     "en": "Order the steps to fold an isosceles triangle cutout ABC (AB = AC) to find its axis of symmetry."
+    },
+    "explain": {
+     "vi": "Trục đối xứng của tam giác cân đi qua đỉnh cân và vuông góc với cạnh đáy tại trung điểm của nó.",
+     "en": "An isosceles triangle's axis of symmetry passes through the apex and is the perpendicular bisector of the base."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Tìm đỉnh cân A trước",
+       "en": "Find apex A with two equal sides"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"42,116 100,30 158,116\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"66\" y1=\"69.6\" x2=\"76\" y2=\"76.4\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"124\" y1=\"76.4\" x2=\"134\" y2=\"69.6\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"30\" r=\"14\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"28\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">B</text><text x=\"172\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">C</text></svg>",
+      "alt": {
+       "vi": "Miếng bìa ΔABC đánh dấu AB bằng AC và khoanh tròn đỉnh cân A.",
+       "en": "Cardboard ΔABC with AB equal AC and apex A circled."
+      }
+     },
+     {
+      "text": {
+       "vi": "Gấp sao cho B trùng C",
+       "en": "Fold so vertex B meets vertex C"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"42,112 100,24 158,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M52,102 Q100,64 146,102\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"150,106 138,104 146,94\" fill=\"#475569\"/><text x=\"28\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"172\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">C</text></svg>",
+      "alt": {
+       "vi": "Mũi tên cong gập đỉnh B chồng khít lên đỉnh C.",
+       "en": "Curved arrow folding vertex B onto vertex C."
+      }
+     },
+     {
+      "text": {
+       "vi": "Miết nếp gấp qua đỉnh A",
+       "en": "Crease neatly through apex A"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"42,114 100,24 158,114\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"24\" x2=\"100\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><text x=\"100\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">A</text></svg>",
+      "alt": {
+       "vi": "Đường nếp gấp thẳng đứng từ đỉnh A xuống cạnh đáy BC.",
+       "en": "Vertical crease line straight down from apex A to base BC."
+      }
+     },
+     {
+      "text": {
+       "vi": "Mở ra: trung trực đáy BC",
+       "en": "Unfold: crease is perpendicular bisector of BC"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"42,114 100,24 158,114\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"24\" x2=\"100\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M110,114 L110,104 L100,104\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"71\" y1=\"108\" x2=\"71\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"129\" y1=\"108\" x2=\"129\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Nếp gấp có kí hiệu vuông góc và hai đoạn đáy bằng nhau.",
+       "en": "Crease line with right-angle box and equal base half ticks."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Trước hết phải chọn đúng đỉnh cân A nơi hai cạnh bằng nhau gặp nhau.",
+     "en": "First locate apex A where the two equal sides meet."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Nam nói: \"Tam giác cân có một góc 50° thì hai góc còn lại chắc chắn là 50° và 80°.\" Nam nói đúng hay sai? Con giải thích bằng cách chỉ ra hai trường hợp.",
+   "en": "Nam says: \"If an isosceles triangle has a 50° angle, the other two must be 50° and 80°.\" Is Nam right? Explain with both cases."
+  },
+  "points": [
+   {
+    "vi": "Góc 50° có thể là góc ở đáy hoặc là góc ở đỉnh của tam giác cân",
+    "en": "The 50° angle can be either a base angle or the apex angle"
+   },
+   {
+    "vi": "Nếu 50° ở đáy thì hai góc kia là 50° và 80°; nếu 50° ở đỉnh thì hai góc đáy là 65° và 65°",
+    "en": "If 50° is at the base, others are 50° and 80°; if at the apex, base angles are 65° and 65°"
+   },
+   {
+    "vi": "Nam sai vì bỏ sót trường hợp góc 50° nằm ở đỉnh cân",
+    "en": "Nam is wrong because he missed the case where 50° is the apex angle"
+   }
+  ],
+  "model": {
+   "vi": "Nam sai vì chưa rõ 50° là góc ở đáy hay ở đỉnh. Nếu 50° là góc đáy thì góc kia là 50° và 80°. Nếu 50° là góc đỉnh thì hai góc đáy đều bằng (180° − 50°) : 2 = 65°.",
+   "en": "Nam is wrong because 50° could be at the base or apex. At the base, the other angles are 50° and 80°. At the apex, each base angle is (180° - 50°) : 2 = 65°."
+  },
+  "explain": {
+   "vi": "Với góc nhọn trong tam giác cân, luôn xét đủ hai trường hợp: góc đó nằm ở đáy hoặc nằm ở đỉnh cân.",
+   "en": "For an acute angle in an isosceles triangle, always check both cases: base angle or apex angle."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><polygon points=\"116,184 200,36 284,184\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"152\" y1=\"106\" x2=\"164\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"236\" y1=\"112\" x2=\"248\" y2=\"106\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"88\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#475569\">?</text><text x=\"156\" y=\"170\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">50°</text><text x=\"244\" y=\"170\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#475569\">?</text></svg>",
+   "alt": {
+    "vi": "Một tam giác cân đánh dấu hai cạnh bằng nhau, một góc 50 độ và hai góc chấm hỏi.",
+    "en": "One isosceles triangle with equal-side ticks, one 50 degree angle, and question marks on the other two."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

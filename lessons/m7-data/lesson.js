@@ -523,3 +523,155 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-data", {
+ "figures": {
+  "breakfast-angle": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><path d=\"M126,114 L126,38 A76,76 0 0 1 149.5,186.3 Z\" fill=\"#fb923c\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M126,114 L149.5,186.3 A76,76 0 1 1 126,38 Z\" fill=\"#e2e8f0\" stroke=\"#ffffff\" stroke-width=\"2\"/><circle cx=\"126\" cy=\"114\" r=\"4\" fill=\"#1e293b\"/><path d=\"M140.2,157.7 A46,46 0 0 0 126,68\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"150\" y=\"119\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"306\" y=\"48\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng: 20 người</text><text class=\"en\" x=\"306\" y=\"67\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Total: 20 people</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"306\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Phở: 9/20</text><text class=\"en\" x=\"306\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Pho: 9/20</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"306\" y=\"164\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">Góc = ?</text><text class=\"en\" x=\"306\" y=\"184\" text-anchor=\"middle\" font-size=\"15\" fill=\"#dc2626\">Angle = ?</text></g></svg>",
+   "alt": {
+    "vi": "Biểu đồ quạt tròn tổng 20 người, phần Phở chiếm 9/20 kèm cung góc chấm hỏi.",
+    "en": "Pie chart of 20 people with Pho slice 9/20 and a question mark for the central angle."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-chart-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi bài toán thực tế vào loại biểu đồ phù hợp nhất (nối toán dữ liệu với đời sống và khoa học).",
+     "en": "Sort each real-world dataset into the most suitable chart type."
+    },
+    "explain": {
+     "vi": "Biểu đồ hình quạt tròn thể hiện tỉ lệ phần trăm của từng phần trong tổng 100%; biểu đồ đoạn thẳng thể hiện sự thay đổi theo thời gian.",
+     "en": "Pie charts show percentage shares of a 100% whole; line charts show how values change over time."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Biểu đồ hình quạt tròn",
+       "en": "Pie chart"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Biểu đồ đoạn thẳng",
+       "en": "Line chart"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Tỉ lệ chi tiêu gia đình",
+       "en": "Monthly family budget percentages"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"10\" width=\"172\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"32\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Ăn: 45%</text><text class=\"en\" x=\"100\" y=\"47\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Food: 45%</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Học: 25%</text><text class=\"en\" x=\"100\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Study: 25%</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Khác: 30%</text><text class=\"en\" x=\"100\" y=\"119\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Other: 30%</text></g></svg>",
+      "alt": {
+       "vi": "Bảng phần trăm chi tiêu gia đình: Ăn uống 45%, Học tập 25%, Khác 30%.",
+       "en": "Family budget percentages: Food 45%, Study 25%, Other 30%."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Tỉ lệ phần trăm các phần trong một tổng 100% dùng biểu đồ hình quạt tròn.",
+       "en": "Percentages making up 100% of a whole belong on a pie chart."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nhiệt độ Hà Nội trong ngày",
+       "en": "Hanoi temperature from 6 AM to 6 PM"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"24\" y1=\"108\" x2=\"178\" y2=\"108\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"184,108 178,110.7 178,105.3\" fill=\"#475569\"/><line x1=\"24\" y1=\"108\" x2=\"24\" y2=\"24\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"24,18 26.7,24 21.3,24\" fill=\"#475569\"/><polyline points=\"42,84 82,56 124,34 166,68\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\"/><circle cx=\"42\" cy=\"84\" r=\"4\" fill=\"#475569\"/><circle cx=\"82\" cy=\"56\" r=\"4\" fill=\"#475569\"/><circle cx=\"124\" cy=\"34\" r=\"4\" fill=\"#475569\"/><circle cx=\"166\" cy=\"68\" r=\"4\" fill=\"#475569\"/><text x=\"42\" y=\"128\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">6h</text><text x=\"82\" y=\"128\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">10h</text><text x=\"124\" y=\"128\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">14h</text><text x=\"166\" y=\"128\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">18h</text></svg>",
+      "alt": {
+       "vi": "Trục thời gian 6h đến 18h với các chấm nhiệt độ tăng rồi giảm.",
+       "en": "Timeline from 6h to 18h with temperature dots rising then falling."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Theo dõi sự thay đổi liên tục theo thời gian cần dùng biểu đồ đoạn thẳng.",
+       "en": "Tracking change over time calls for a line chart."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tỉ lệ loại sách thư viện",
+       "en": "Share of book genres in school library"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"10\" width=\"172\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"32\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Truyện: 50%</text><text class=\"en\" x=\"100\" y=\"47\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Stories: 50%</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">KH: 30%</text><text class=\"en\" x=\"100\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Sci: 30%</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Khác: 20%</text><text class=\"en\" x=\"100\" y=\"119\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Other: 20%</text></g></svg>",
+      "alt": {
+       "vi": "Ba nhóm sách thư viện: Truyện 50%, Khoa học 30%, Khác 20%.",
+       "en": "Three library book shares: Stories 50%, Science 30%, Other 20%."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Biểu diễn tỉ lệ từng nhóm trong toàn bộ thư viện nên dùng biểu đồ quạt tròn.",
+       "en": "Showing each genre's share of the whole library fits a pie chart."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chiều cao cây đậu 10 ngày",
+       "en": "Bean plant height over 10 days"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"18\" y1=\"106\" x2=\"182\" y2=\"106\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"106\" x2=\"40\" y2=\"88\" stroke=\"#64748b\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"84\" r=\"6\" fill=\"#22c55e\"/><line x1=\"80\" y1=\"106\" x2=\"80\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"64\" r=\"8\" fill=\"#22c55e\"/><line x1=\"120\" y1=\"106\" x2=\"120\" y2=\"48\" stroke=\"#64748b\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"42\" r=\"10\" fill=\"#22c55e\"/><line x1=\"160\" y1=\"106\" x2=\"160\" y2=\"30\" stroke=\"#64748b\" stroke-width=\"4\"/><circle cx=\"160\" cy=\"24\" r=\"11\" fill=\"#22c55e\"/><text x=\"40\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">1</text><text x=\"80\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">4</text><text x=\"120\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">7</text><text x=\"160\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">10</text></svg>",
+      "alt": {
+       "vi": "Bốn chậu cây đậu cao dần qua ngày 1, 4, 7 và 10.",
+       "en": "Four potted bean plants growing taller on days 1, 4, 7, and 10."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Muốn thấy xu hướng tăng trưởng của cây theo ngày, hãy chọn biểu đồ đoạn thẳng.",
+       "en": "To show plant growth trends across days, choose a line chart."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Muốn biết môn thể thao yêu thích của cả khối 7, An chỉ phỏng vấn 15 bạn trong đội bóng rổ rồi kết luận cả khối thích bóng rổ nhất. An sai ở đâu? Con nên làm lại thế nào?",
+   "en": "To find grade 7's favorite sport, An surveys only 15 basketball team players and concludes basketball is #1. Where is An wrong, and how should An fix it?"
+  },
+  "points": [
+   {
+    "vi": "Mẫu khảo sát chỉ lấy từ đội bóng rổ nên bị lệch, không đại diện cho cả khối",
+    "en": "Sampling only the basketball team is biased and not representative"
+   },
+   {
+    "vi": "Kết luận cả khối thích bóng rổ nhất là không đáng tin cậy",
+    "en": "Concluding the whole grade prefers basketball is unreliable"
+   },
+   {
+    "vi": "Cần chọn ngẫu nhiên nhiều bạn ở khắp các lớp trong khối 7",
+    "en": "Pick students randomly across all grade 7 classes instead"
+   }
+  ],
+  "model": {
+   "vi": "An sai vì chỉ hỏi đội bóng rổ nên mẫu không đại diện, đương nhiên hầu hết sẽ chọn bóng rổ. Muốn công bằng, cần chọn ngẫu nhiên nhiều bạn ở tất cả các lớp khối 7.",
+   "en": "An is wrong because surveying only basketball players biases the sample. To get fair data, randomly survey students from every grade 7 class."
+  },
+  "explain": {
+   "vi": "Dữ liệu chỉ đáng tin để kết luận cho cả tập thể khi mẫu khảo sát được chọn ngẫu nhiên và đại diện.",
+   "en": "Survey data represents a whole group only when the sample is chosen randomly and fairly."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"18\" width=\"166\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"99\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Đội bóng rổ</text><text class=\"en\" x=\"99\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Basketball team</text></g><circle cx=\"47\" cy=\"94\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"73\" cy=\"94\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"99\" cy=\"94\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"125\" cy=\"94\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"151\" cy=\"94\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"47\" cy=\"120\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"73\" cy=\"120\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"99\" cy=\"120\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"125\" cy=\"120\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"151\" cy=\"120\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"47\" cy=\"146\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"73\" cy=\"146\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"99\" cy=\"146\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"125\" cy=\"146\" r=\"8\" fill=\"#fb923c\"/><circle cx=\"151\" cy=\"146\" r=\"8\" fill=\"#fb923c\"/><text x=\"99\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">n = 15</text><rect x=\"206\" y=\"18\" width=\"178\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Cả khối 7</text><text class=\"en\" x=\"295\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Whole grade 7</text></g><circle cx=\"242\" cy=\"108\" r=\"11\" fill=\"#2563eb\"/><circle cx=\"276\" cy=\"108\" r=\"11\" fill=\"#059669\"/><circle cx=\"310\" cy=\"108\" r=\"11\" fill=\"#ea580c\"/><circle cx=\"344\" cy=\"108\" r=\"11\" fill=\"#7c3aed\"/><circle cx=\"258\" cy=\"142\" r=\"11\" fill=\"#059669\"/><circle cx=\"294\" cy=\"142\" r=\"11\" fill=\"#2563eb\"/><circle cx=\"330\" cy=\"142\" r=\"11\" fill=\"#dc2626\"/><circle cx=\"276\" cy=\"176\" r=\"11\" fill=\"#7c3aed\"/><circle cx=\"312\" cy=\"176\" r=\"11\" fill=\"#ea580c\"/></svg>",
+   "alt": {
+    "vi": "Khung trái là nhóm nhỏ 15 bạn đội bóng rổ, khung phải là cả khối 7 đa dạng.",
+    "en": "Left frame shows 15 basketball players; right frame shows the diverse whole grade 7."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

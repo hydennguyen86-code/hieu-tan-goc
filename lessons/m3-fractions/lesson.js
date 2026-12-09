@@ -527,3 +527,136 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-fractions", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"104\" cy=\"96\" r=\"58\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M104,96 L104,38 A58,58 0 0 1 104,154 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"104\" y1=\"96\" x2=\"104\" y2=\"154\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"104\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Mai: 1/2</text><circle cx=\"200\" cy=\"96\" r=\"22\" fill=\"#2563eb\"/><text x=\"200\" y=\"104\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text><circle cx=\"296\" cy=\"96\" r=\"58\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M296,96 L296,38 A58,58 0 0 1 354,96 Z\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"296\" y1=\"96\" x2=\"354\" y2=\"96\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"296\" y1=\"96\" x2=\"296\" y2=\"154\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"296\" y1=\"96\" x2=\"238\" y2=\"96\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"296\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">Nam: 1/4</text></svg>",
+  "alt": {
+   "vi": "Hai bánh tròn: Mai 1/2 và Nam 1/4 với dấu hỏi",
+   "en": "Two cakes: Mai 1/2 and Nam 1/4 with question mark"
+  }
+ },
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><circle cx=\"132\" cy=\"110\" r=\"70\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M132,110 L132,40 A70,70 0 1 1 72,145 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"132\" y1=\"110\" x2=\"72\" y2=\"75\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"236\" y=\"64\" width=\"136\" height=\"74\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"304\" y=\"110\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">1/3 ?</text><circle cx=\"356\" cy=\"54\" r=\"18\" fill=\"#ea580c\"/><text x=\"356\" y=\"61\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bánh tròn cắt 3 miếng không đều kèm lời Lan 1/3?",
+    "en": "Circle cut into 3 unequal pieces with Lan saying 1/3?"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><circle cx=\"96\" cy=\"102\" r=\"58\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M96,102 L96,44 A58,58 0 0 1 154,102 Z\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"96\" y1=\"102\" x2=\"154\" y2=\"102\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"96\" y1=\"102\" x2=\"96\" y2=\"160\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"96\" y1=\"102\" x2=\"38\" y2=\"102\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"96\" y=\"192\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">1/4</text><line x1=\"168\" y1=\"102\" x2=\"224\" y2=\"102\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"232,102 224,105.6 224,98.4\" fill=\"#ea580c\"/><circle cx=\"304\" cy=\"102\" r=\"58\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M304,102 L304,44 A58,58 0 0 1 345,61 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"304\" y1=\"102\" x2=\"345\" y2=\"61\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"304\" y1=\"102\" x2=\"362\" y2=\"102\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"304\" y1=\"102\" x2=\"345\" y2=\"143\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"304\" y1=\"102\" x2=\"304\" y2=\"160\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"304\" y1=\"102\" x2=\"263\" y2=\"143\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"304\" y1=\"102\" x2=\"246\" y2=\"102\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"304\" y1=\"102\" x2=\"263\" y2=\"61\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"304\" y=\"192\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">1/8 ?</text></svg>",
+   "alt": {
+    "vi": "Bánh 1/4 mũi tên sang bánh 1/8 cùng cỡ",
+    "en": "Cake 1/4 arrow to same-size cake 1/8"
+   }
+  },
+  "p-number": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"64\" y=\"42\" width=\"272\" height=\"32\" rx=\"10\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><circle cx=\"94\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"146\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"198\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"250\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"302\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"94\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"146\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"198\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"250\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"302\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"94\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"146\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"198\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"250\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"302\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1/3 số bi là mấy viên?</text><text class=\"en\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">How many marbles is 1/3?</text></g></svg>",
+   "alt": {
+    "vi": "15 viên bi xanh xếp 3 hàng 5 viên, khoanh 1 hàng",
+    "en": "15 blue marbles in 3 rows of 5, 1 row dashed"
+   }
+  },
+  "a-pizza": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"136\" cy=\"110\" r=\"64\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"4\"/><circle cx=\"114\" cy=\"92\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"154\" cy=\"96\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"132\" cy=\"130\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"262\" cy=\"74\" r=\"16\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"256.88\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"267.12\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M257,79 Q262,84 267,79\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M247.6,104 Q262,88 276.4,104 Z\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"74\" r=\"16\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"326.88\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"337.12\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M327,79 Q332,84 337,79\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M317.6,104 Q332,88 346.4,104 Z\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"146\" r=\"16\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"256.88\" cy=\"144\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"267.12\" cy=\"144\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M257,151 Q262,156 267,151\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M247.6,176 Q262,160 276.4,176 Z\" fill=\"#7c3aed\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"146\" r=\"16\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"326.88\" cy=\"144\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"337.12\" cy=\"144\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M327,151 Q332,156 337,151\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M317.6,176 Q332,160 346.4,176 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"208\" cy=\"46\" r=\"20\" fill=\"#ea580c\"/><text x=\"208\" y=\"54\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "1 bánh pizza tròn trước mặt 4 bạn nhỏ",
+    "en": "1 round pizza in front of 4 children"
+   }
+  },
+  "a-compare": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><circle cx=\"100\" cy=\"98\" r=\"54\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">1/2</text><text x=\"100\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Mai</text><circle cx=\"200\" cy=\"98\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"106\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text><circle cx=\"300\" cy=\"98\" r=\"54\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"300\" y=\"106\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">1/4</text><text x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nam</text></svg>",
+   "alt": {
+    "vi": "Hai bánh ghi Mai 1/2 và Nam 1/4 với dấu hỏi",
+    "en": "Two cakes labeled Mai 1/2 and Nam 1/4 with question mark"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Lan cắt bánh thành 3 phần không đều rồi nói miếng to là 1/3. Lan sai ở đâu?"
+ },
+ "optionPics": {
+  "a-pizza": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"52\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M100,70 L100,18 A52,52 0 0 1 152,70 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"70\" x2=\"152\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"70\" x2=\"100\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"70\" x2=\"48\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>",
+    "alt": {
+     "vi": "Pizza chia 4 phần bằng nhau tô 1 phần",
+     "en": "Pizza cut into 4 equal slices with 1 shaded"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"52\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M100,70 L100,18 A52,52 0 0 1 100,122 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"70\" x2=\"100\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>",
+    "alt": {
+     "vi": "Pizza chia 2 phần bằng nhau tô 1 phần",
+     "en": "Pizza cut into 2 equal slices with 1 shaded"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"52\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M100,70 L100,18 A52,52 0 0 1 145,96 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"70\" x2=\"145\" y2=\"96\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"70\" x2=\"55\" y2=\"96\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>",
+    "alt": {
+     "vi": "Pizza chia 3 phần bằng nhau tô 1 phần",
+     "en": "Pizza cut into 3 equal slices with 1 shaded"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "equal": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"106\" cy=\"96\" r=\"56\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><path d=\"M106,96 L106,40 A56,56 0 0,1 154,124 Z\" fill=\"#fb923c\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"106\" y1=\"96\" x2=\"106\" y2=\"40\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"106\" y1=\"96\" x2=\"154\" y2=\"124\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"106\" y1=\"96\" x2=\"58\" y2=\"124\" stroke=\"#92400e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"106\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Đúng 1/3</text><text class=\"en\" x=\"106\" y=\"200\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166534\">True 1/3</text></g><circle cx=\"294\" cy=\"96\" r=\"56\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><path d=\"M294,96 L294,40 A56,56 0 0,1 328,51 Z\" fill=\"#fb923c\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"294\" y1=\"96\" x2=\"294\" y2=\"40\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"294\" y1=\"96\" x2=\"328\" y2=\"51\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"294\" y1=\"96\" x2=\"244\" y2=\"120\" stroke=\"#92400e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Không phải 1/3</text><text class=\"en\" x=\"294\" y=\"200\" text-anchor=\"middle\" font-size=\"16\" fill=\"#dc2626\">Not 1/3</text></g></svg>",
+   "alt": {
+    "vi": "So sánh chia 3 phần đều (đúng) và 3 phần lệch (sai)",
+    "en": "Comparing 3 equal parts (right) vs 3 unequal parts (wrong)"
+   }
+  },
+  "smaller": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"40\" y=\"36\" width=\"320\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"42\" y=\"38\" width=\"158\" height=\"40\" fill=\"#ffffff\"/><line x1=\"200\" y1=\"36\" x2=\"200\" y2=\"80\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"120\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1/2</text><rect x=\"40\" y=\"98\" width=\"320\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"42\" y=\"100\" width=\"78\" height=\"40\" fill=\"#ffffff\"/><line x1=\"120\" y1=\"98\" x2=\"120\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"200\" y1=\"98\" x2=\"200\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"280\" y1=\"98\" x2=\"280\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"80\" y=\"128\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1/4</text><text x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">1/4 &lt; 1/2</text></svg>",
+   "alt": {
+    "vi": "Hai băng giấy 1/2 và 1/4 cho thấy 1/4 < 1/2",
+    "en": "Two fraction bars showing 1/4 < 1/2"
+   }
+  },
+  "link-div": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"28\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"54.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"78.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"116\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"142.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"166.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"230.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"254.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"292\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"318.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"342.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1/4 của 8 = 8 : 4 = 2</text></svg>",
+   "alt": {
+    "vi": "8 chấm chia đều 4 khung: 1/4 của 8 = 8 : 4 = 2",
+    "en": "8 dots split into 4 boxes: 1/4 of 8 = 8 : 4 = 2"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Mẹ chia đều 12 quả cam vào 3 đĩa. Mỗi đĩa là mấy phần và mấy quả? Con dùng phép tính nào?",
+   "en": "Mom has 12 oranges and puts them equally on 3 plates. What fraction is each plate, and how many oranges? Which operation do you use?"
+  },
+  "points": [
+   {
+    "vi": "Mỗi đĩa chiếm 1/3 số cam và có 4 quả cam.",
+    "en": "Each plate is 1/3 of the oranges and has 4 oranges."
+   },
+   {
+    "vi": "Dùng phép chia 12 : 3 = 4 để tìm 1/3 của 12.",
+    "en": "Use division 12 : 3 = 4 to find 1/3 of 12."
+   }
+  ],
+  "model": {
+   "vi": "Mỗi đĩa chiếm 1/3 số cam và có 4 quả cam. Muốn tìm 1/3 của 12, con dùng phép chia 12 : 3 = 4.",
+   "en": "Each plate holds 1/3 of the oranges, which is 4 oranges. To find 1/3 of 12, divide 12 : 3 = 4."
+  },
+  "explain": {
+   "vi": "Tìm một phần mấy của một số chính là chia đều số đó thành các phần bằng nhau.",
+   "en": "Finding one equal part of a number means dividing that number into equal groups."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"134.0\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"160.4\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"186.8\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"213.2\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"239.6\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"266.0\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"134.0\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"160.4\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"186.8\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"213.2\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"239.6\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"266.0\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><ellipse cx=\"84\" cy=\"166\" rx=\"46\" ry=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><ellipse cx=\"200\" cy=\"166\" rx=\"46\" ry=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><ellipse cx=\"316\" cy=\"166\" rx=\"46\" ry=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"84\" cy=\"166\" r=\"16\" fill=\"#ea580c\"/><text x=\"84\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "12 quả cam và 3 đĩa trống kèm dấu hỏi",
+    "en": "12 oranges and 3 empty plates with question mark"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

@@ -444,3 +444,136 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-day-night", {
+ "figures": {
+  "p-cause": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><circle cx=\"54\" cy=\"110\" r=\"26\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"84.0\" y1=\"110.0\" x2=\"91.0\" y2=\"110.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"75.2\" y1=\"131.2\" x2=\"80.2\" y2=\"136.2\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"140.0\" x2=\"54.0\" y2=\"147.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"32.8\" y1=\"131.2\" x2=\"27.8\" y2=\"136.2\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"24.0\" y1=\"110.0\" x2=\"17.0\" y2=\"110.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"32.8\" y1=\"88.8\" x2=\"27.8\" y2=\"83.8\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"80.0\" x2=\"54.0\" y2=\"73.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"75.2\" y1=\"88.8\" x2=\"80.2\" y2=\"83.8\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"110\" x2=\"138\" y2=\"110\" stroke=\"#d97706\" stroke-width=\"3.5\"/><polygon points=\"146,110 138,113.6 138,106.4\" fill=\"#d97706\"/><circle cx=\"232\" cy=\"110\" r=\"60\" fill=\"#fde047\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M232,50 A60,60 0 0,1 232,170 Z\" fill=\"#1e293b\" opacity=\"0.82\"/><line x1=\"212\" y1=\"184\" x2=\"252\" y2=\"36\" stroke=\"#475569\" stroke-width=\"3\" stroke-dasharray=\"5,4\"/><path d=\"M196,42 Q232,24 268,42\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><circle cx=\"344\" cy=\"58\" r=\"24\" fill=\"#ea580c\"/><text x=\"344\" y=\"67\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Mặt Trời bên trái chiếu sáng vào quả địa cầu nghiêng có mũi tên cong tự quay, nửa sáng.",
+    "en": "Sun on the left shining on a tilted spinning Earth with light and dark halves and a question mark."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><circle cx=\"46\" cy=\"152\" r=\"20\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"70.0\" y1=\"152.0\" x2=\"77.0\" y2=\"152.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"169.0\" x2=\"67.9\" y2=\"173.9\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"176.0\" x2=\"46.0\" y2=\"183.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"29.0\" y1=\"169.0\" x2=\"24.1\" y2=\"173.9\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"22.0\" y1=\"152.0\" x2=\"15.0\" y2=\"152.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"29.0\" y1=\"135.0\" x2=\"24.1\" y2=\"130.1\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"46.0\" y1=\"128.0\" x2=\"46.0\" y2=\"121.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"135.0\" x2=\"67.9\" y2=\"130.1\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"210\" cy=\"152\" r=\"46\" fill=\"#fde047\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M210,106 A46,46 0 0,1 210,198 Z\" fill=\"#1e293b\" opacity=\"0.82\"/><rect x=\"20\" y=\"16\" width=\"294\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"167\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Mặt Trăng che Mặt Trời?</text><text class=\"en\" x=\"167\" y=\"63\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Moon blocks the Sun?</text></g><circle cx=\"354\" cy=\"50\" r=\"24\" fill=\"#ea580c\"/><text x=\"354\" y=\"59\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Trái Đất nửa sáng nửa tối kèm bong bóng Mai hỏi Mặt Trăng che Mặt Trời.",
+    "en": "Half-lit Earth with Mai asking if the Moon blocks the Sun, plus an orange question mark."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"52\" cy=\"110\" r=\"24\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"80.0\" y1=\"110.0\" x2=\"87.0\" y2=\"110.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"71.8\" y1=\"129.8\" x2=\"76.7\" y2=\"134.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"52.0\" y1=\"138.0\" x2=\"52.0\" y2=\"145.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"32.2\" y1=\"129.8\" x2=\"27.3\" y2=\"134.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"24.0\" y1=\"110.0\" x2=\"17.0\" y2=\"110.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"32.2\" y1=\"90.2\" x2=\"27.3\" y2=\"85.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"52.0\" y1=\"82.0\" x2=\"52.0\" y2=\"75.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"71.8\" y1=\"90.2\" x2=\"76.7\" y2=\"85.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"214\" cy=\"110\" r=\"60\" fill=\"#fde047\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M214,50 A60,60 0 0,1 214,170 Z\" fill=\"#1e293b\" opacity=\"0.85\"/><rect x=\"198\" y=\"90\" width=\"12\" height=\"40\" rx=\"3\" fill=\"#dc2626\"/><rect x=\"218\" y=\"90\" width=\"12\" height=\"40\" rx=\"3\" fill=\"#dc2626\"/><circle cx=\"334\" cy=\"110\" r=\"26\" fill=\"#ea580c\"/><text x=\"334\" y=\"120\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Quả địa cầu có biểu tượng tạm dừng trên trục quay dưới ánh Mặt Trời kèm dấu chấm hỏi.",
+    "en": "A globe with a pause icon on its axis under sunlight, one side bright and one dark, with a question mark."
+   }
+  },
+  "p-noon": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><circle cx=\"44\" cy=\"110\" r=\"22\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"70.0\" y1=\"110.0\" x2=\"77.0\" y2=\"110.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"62.4\" y1=\"128.4\" x2=\"67.3\" y2=\"133.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"44.0\" y1=\"136.0\" x2=\"44.0\" y2=\"143.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"25.6\" y1=\"128.4\" x2=\"20.7\" y2=\"133.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"18.0\" y1=\"110.0\" x2=\"11.0\" y2=\"110.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"25.6\" y1=\"91.6\" x2=\"20.7\" y2=\"86.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"44.0\" y1=\"84.0\" x2=\"44.0\" y2=\"77.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"62.4\" y1=\"91.6\" x2=\"67.3\" y2=\"86.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"212\" cy=\"110\" r=\"56\" fill=\"#fde047\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M212,54 A56,56 0 0,1 212,166 Z\" fill=\"#1e293b\" opacity=\"0.82\"/><circle cx=\"164\" cy=\"110\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"260\" cy=\"110\" r=\"7\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"110\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#d97706\">12 giờ trưa</text><text class=\"en\" x=\"110\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#d97706\">12 noon</text></g><circle cx=\"324\" cy=\"110\" r=\"24\" fill=\"#ea580c\"/><text x=\"324\" y=\"119\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Quả địa cầu nhìn từ trên xuống: phía Việt Nam hướng Mặt Trời ghi 12 giờ trưa.",
+    "en": "Top-down Earth view: Vietnam facing Sun labeled 12 noon, opposite side labeled with a question mark."
+   }
+  },
+  "p-sort": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"16\" y=\"18\" width=\"176\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"86\" y1=\"140\" x2=\"122\" y2=\"36\" stroke=\"#475569\" stroke-width=\"3\" stroke-dasharray=\"5,4\"/><circle cx=\"104\" cy=\"88\" r=\"38\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M83.1,74.7 Q100.2,63.3 113.5,78.5 Q107.8,91.8 92.6,89.9 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"1.5\"/><path d=\"M109.7,93.7 Q124.9,89.9 121.1,107 Q107.8,112.7 105.9,101.3 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1d4ed8\">24 giờ</text><text class=\"en\" x=\"104\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1d4ed8\">24 hours</text></g><rect x=\"208\" y=\"18\" width=\"176\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2\"/><ellipse cx=\"296\" cy=\"92\" rx=\"64\" ry=\"38\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"296\" cy=\"92\" r=\"14\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"314.0\" y1=\"92.0\" x2=\"321.0\" y2=\"92.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"308.7\" y1=\"104.7\" x2=\"313.7\" y2=\"109.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"296.0\" y1=\"110.0\" x2=\"296.0\" y2=\"117.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"283.3\" y1=\"104.7\" x2=\"278.3\" y2=\"109.7\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"278.0\" y1=\"92.0\" x2=\"271.0\" y2=\"92.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"283.3\" y1=\"79.3\" x2=\"278.3\" y2=\"74.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"296.0\" y1=\"74.0\" x2=\"296.0\" y2=\"67.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"308.7\" y1=\"79.3\" x2=\"313.7\" y2=\"74.3\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"356\" cy=\"92\" r=\"10\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">1 năm</text><text class=\"en\" x=\"296\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">1 year</text></g></svg>",
+   "alt": {
+    "vi": "Chia đôi: trái Trái Đất tự quay 24 giờ, phải Trái Đất quay quanh Mặt Trời 1 năm.",
+    "en": "Split panel: left Earth spinning in 24 hours; right Earth orbiting the Sun in 1 year."
+   }
+  },
+  "a-call": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"16\" y=\"20\" width=\"174\" height=\"180\" rx=\"12\" fill=\"#1e293b\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M52,44 A14,14 0 1,0 68,62 A10,10 0 1,1 52,44 Z\" fill=\"#fde047\"/><circle cx=\"103\" cy=\"86\" r=\"18\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"97.24\" cy=\"84\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"108.76\" cy=\"84\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M98,91 Q103,96 108,91\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M86.8,118 Q103,102 119.2,118 Z\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fde047\">8 giờ tối</text><text class=\"en\" x=\"103\" y=\"179\" text-anchor=\"middle\" font-size=\"18\" fill=\"#fde047\">8 PM (VN)</text></g><rect x=\"210\" y=\"20\" width=\"174\" height=\"180\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><circle cx=\"297\" cy=\"86\" r=\"18\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"291.24\" cy=\"84\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"302.76\" cy=\"84\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M292,91 Q297,96 302,91\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M280.8,118 Q297,102 313.2,118 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"297\" cy=\"158\" r=\"22\" fill=\"#ea580c\"/><text x=\"297\" y=\"166\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Màn hình gọi video hai bên: Việt Nam 8 giờ tối có trăng sao.",
+    "en": "Video call split screen: Vietnam at 8 PM with moon and stars; Peru 12 hours away with a question mark."
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Mai nói ban đêm là do Mặt Trăng che mất Mặt Trời. Mai sai ở đâu?"
+ },
+ "optionPics": {
+  "a-call": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"46\" r=\"14\" fill=\"#facc15\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"72.0\" y1=\"46.0\" x2=\"79.0\" y2=\"46.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"66.7\" y1=\"58.7\" x2=\"71.7\" y2=\"63.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"64.0\" x2=\"54.0\" y2=\"71.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"58.7\" x2=\"36.3\" y2=\"63.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"46.0\" x2=\"29.0\" y2=\"46.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"41.3\" y1=\"33.3\" x2=\"36.3\" y2=\"28.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"28.0\" x2=\"54.0\" y2=\"21.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"66.7\" y1=\"33.3\" x2=\"71.7\" y2=\"28.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"132\" cy=\"48\" r=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M145,26L147,23M154,36L157,34M157,48L161,48M154,61L157,63M145,70L147,73M132,73L132,77M120,70L118,73M110,61L107,63M107,48L103,48M110,36L107,34M119,26L117,23M132,23L132,19\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"132\" y1=\"48\" x2=\"120\" y2=\"55\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"132\" y1=\"48\" x2=\"132\" y2=\"28\" stroke=\"#64748b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"132\" cy=\"48\" r=\"4.5\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">8 giờ sáng</text><text class=\"en\" x=\"100\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">8 AM</text></g></svg>",
+    "alt": {
+     "vi": "Mặt trời buổi sáng và đồng hồ ghi 8 giờ sáng.",
+     "en": "Morning sun and a clock labeled 8 AM."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M46,34 A14,14 0 1,0 62,52 A10,10 0 1,1 46,34 Z\" fill=\"#f59e0b\"/><circle cx=\"132\" cy=\"48\" r=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M145,26L147,23M154,36L157,34M157,48L161,48M154,61L157,63M145,70L147,73M132,73L132,77M120,70L118,73M110,61L107,63M107,48L103,48M110,36L107,34M119,26L117,23M132,23L132,19\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"132\" y1=\"48\" x2=\"120\" y2=\"55\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"132\" y1=\"48\" x2=\"132\" y2=\"28\" stroke=\"#64748b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"132\" cy=\"48\" r=\"4.5\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">8 giờ tối</text><text class=\"en\" x=\"100\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">8 PM</text></g></svg>",
+    "alt": {
+     "vi": "Trăng sao ban đêm và đồng hồ ghi 8 giờ tối.",
+     "en": "Night moon and stars with a clock labeled 8 PM."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"38\" r=\"15\" fill=\"#facc15\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"73.0\" y1=\"38.0\" x2=\"80.0\" y2=\"38.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"67.4\" y1=\"51.4\" x2=\"72.4\" y2=\"56.4\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"57.0\" x2=\"54.0\" y2=\"64.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"40.6\" y1=\"51.4\" x2=\"35.6\" y2=\"56.4\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"35.0\" y1=\"38.0\" x2=\"28.0\" y2=\"38.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"40.6\" y1=\"24.6\" x2=\"35.6\" y2=\"19.6\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"54.0\" y1=\"19.0\" x2=\"54.0\" y2=\"12.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"67.4\" y1=\"24.6\" x2=\"72.4\" y2=\"19.6\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"132\" cy=\"48\" r=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M145,26L147,23M154,36L157,34M157,48L161,48M154,61L157,63M145,70L147,73M132,73L132,77M120,70L118,73M110,61L107,63M107,48L103,48M110,36L107,34M119,26L117,23M132,23L132,19\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"132\" y1=\"48\" x2=\"132\" y2=\"35\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"132\" y1=\"48\" x2=\"132\" y2=\"28\" stroke=\"#64748b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"132\" cy=\"48\" r=\"4.5\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">12 giờ trưa</text><text class=\"en\" x=\"100\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">12 noon</text></g></svg>",
+    "alt": {
+     "vi": "Mặt trời trên đỉnh và đồng hồ ghi 12 giờ trưa.",
+     "en": "Noon sun overhead and a clock labeled 12 noon."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "spin": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"182\" y1=\"154\" x2=\"218\" y2=\"22\" stroke=\"#475569\" stroke-width=\"3\" stroke-dasharray=\"5,4\"/><circle cx=\"200\" cy=\"88\" r=\"52\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M171.4,69.8 Q194.8,54.199999999999996 213,75 Q205.2,93.2 184.4,90.6 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M207.8,95.8 Q228.6,90.6 223.4,114 Q205.2,121.80000000000001 202.6,106.2 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M138,88 A66,22 0 1,0 262,88\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 vòng = 24 giờ (ngày đêm)</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1 spin = 24 hours</text></g></svg>",
+   "alt": {
+    "vi": "Trái Đất có trục và mũi tên quay trọn một vòng ghi 24 giờ là một ngày đêm.",
+    "en": "Earth on its axis with a full rotation arrow labeled 1 spin = 24 hours."
+   }
+  },
+  "direction": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"168\" cy=\"86\" r=\"52\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M139.4,67.8 Q162.8,52.199999999999996 181,73 Q173.2,91.2 152.4,88.6 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M175.8,93.8 Q196.6,88.6 191.4,112 Q173.2,119.80000000000001 170.6,104.2 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"336\" cy=\"86\" r=\"22\" fill=\"#facc15\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"362.0\" y1=\"86.0\" x2=\"369.0\" y2=\"86.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"354.4\" y1=\"104.4\" x2=\"359.3\" y2=\"109.3\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"336.0\" y1=\"112.0\" x2=\"336.0\" y2=\"119.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"317.6\" y1=\"104.4\" x2=\"312.7\" y2=\"109.3\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"310.0\" y1=\"86.0\" x2=\"303.0\" y2=\"86.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"317.6\" y1=\"67.6\" x2=\"312.7\" y2=\"62.7\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"336.0\" y1=\"60.0\" x2=\"336.0\" y2=\"53.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"354.4\" y1=\"67.6\" x2=\"359.3\" y2=\"62.7\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"86\" x2=\"200\" y2=\"86\" stroke=\"#94a3b8\" stroke-width=\"4\"/><polygon points=\"208,86 200,89.6 200,82.4\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Quay Tây → Đông, mọc ở Đông</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Spins west to east; Sun rises in the east</text></g></svg>",
+   "alt": {
+    "vi": "Quả địa cầu có mũi tên quay từ Tây sang Đông hướng về Mặt Trời, ghi Quay Tây sang Đông.",
+    "en": "Globe with arrow spinning West to East facing Sun, labeled West to East sunrise in East."
+   }
+  },
+  "opposite": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"58\" cy=\"92\" r=\"28\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"72\" x2=\"146\" y2=\"72\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"92\" x2=\"146\" y2=\"92\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"112\" x2=\"146\" y2=\"112\" stroke=\"#eab308\" stroke-width=\"2.5\"/><path d=\"M236,30 A62,62 0 0,0 236,154 Z\" fill=\"#fef08a\" stroke=\"#334155\" stroke-width=\"2.5\"/><path d=\"M236,30 A62,62 0 0,1 236,154 Z\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"206\" y=\"99\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#854d0e\">Ngày</text><text x=\"266\" y=\"99\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">Đêm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hai nửa: một ngày, một đêm</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Opposite halves: day and night</text></g></svg>",
+   "alt": {
+    "vi": "Trái Đất có hai chấm đối diện: Việt Nam trưa, bên kia nửa đêm.",
+    "en": "Earth with two opposite dots: Vietnam at noon and opposite side at midnight."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Dùng đèn pin và quả bóng tròn, con làm thí nghiệm thế nào để giải thích vì sao có ngày và đêm?",
+   "en": "Using a flashlight and a round ball, how would you show why we have day and night?"
+  },
+  "points": [
+   {
+    "vi": "Chiếu đèn pin vào quả bóng tròn trong phòng tối.",
+    "en": "Shine the flashlight (Sun) onto the ball (Earth) in a dark room."
+   },
+   {
+    "vi": "Nửa sáng là ngày, nửa tối là đêm; xoay bóng thì đổi nhau.",
+    "en": "The lit half is day, the dark half is night; spinning swaps them."
+   }
+  ],
+  "model": {
+   "vi": "Con bật đèn pin chiếu vào quả bóng trong phòng tối. Nửa sáng là ngày, nửa tối là đêm. Xoay chậm quả bóng sẽ thấy điểm đánh dấu luân phiên vào sáng rồi tối.",
+   "en": "Shine a flashlight on the ball in a dark room. The lit side is day and the dark side is night. Spinning the ball turns a spot from day into night."
+  },
+  "explain": {
+   "vi": "Trái Đất hình cầu tự quay quanh trục nên mỗi nơi lần lượt đón ánh sáng Mặt Trời rồi quay vào bóng tối.",
+   "en": "Earth is a spinning sphere, so each place takes turns facing the Sun and turning into shadow."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"28\" y=\"96\" width=\"58\" height=\"28\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"86,96 106,84 106,136 86,124\" fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"106,84 196,56 196,164 106,136\" fill=\"#fef08a\" opacity=\"0.55\"/><circle cx=\"238\" cy=\"110\" r=\"52\" fill=\"#fde047\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M238,58 A52,52 0 0,1 238,162 Z\" fill=\"#334155\" opacity=\"0.8\"/><circle cx=\"204\" cy=\"110\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"344\" cy=\"62\" r=\"24\" fill=\"#ea580c\"/><text x=\"344\" y=\"71\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Đèn pin bật chiếu sáng vào quả bóng tròn có chấm đánh dấu và mũi tên xoay.",
+    "en": "A flashlight shining on a rotating ball with a marker dot and a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

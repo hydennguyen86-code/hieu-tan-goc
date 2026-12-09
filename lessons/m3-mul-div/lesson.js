@@ -430,3 +430,217 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-mul-div", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"20\" y=\"46\" width=\"92\" height=\"68\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"37\" cy=\"80\" r=\"8\"/><circle cx=\"56\" cy=\"80\" r=\"8\"/><circle cx=\"76\" cy=\"80\" r=\"8\"/><circle cx=\"95\" cy=\"80\" r=\"8\"/></g><text x=\"66\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">Xe 1</text><rect x=\"122\" y=\"46\" width=\"92\" height=\"68\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"139\" cy=\"80\" r=\"8\"/><circle cx=\"158\" cy=\"80\" r=\"8\"/><circle cx=\"178\" cy=\"80\" r=\"8\"/><circle cx=\"197\" cy=\"80\" r=\"8\"/></g><text x=\"168\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">Xe 2</text><rect x=\"224\" y=\"46\" width=\"92\" height=\"68\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"241\" cy=\"80\" r=\"8\"/><circle cx=\"260\" cy=\"80\" r=\"8\"/><circle cx=\"280\" cy=\"80\" r=\"8\"/><circle cx=\"299\" cy=\"80\" r=\"8\"/></g><text x=\"270\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">Xe 3</text><circle cx=\"352\" cy=\"74\" r=\"14\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"347.52\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"356.48\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M347,79 Q352,84 357,79\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M339.4,102 Q352,86 364.6,102 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"352\" cy=\"152\" r=\"22\" fill=\"#ea580c\"/><text x=\"352\" y=\"160\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">13 bạn · 4 bạn/xe</text></svg>",
+  "alt": {
+   "vi": "13 bạn nhỏ và 3 xe 4 chỗ, còn 1 bạn đứng lẻ",
+   "en": "13 kids and 3 cars of 4 seats, 1 kid left over"
+  }
+ },
+ "figures": {
+  "p-array": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><g fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"106\" cy=\"40\" r=\"10\"/><circle cx=\"130\" cy=\"40\" r=\"10\"/><circle cx=\"154\" cy=\"40\" r=\"10\"/><circle cx=\"178\" cy=\"40\" r=\"10\"/><circle cx=\"202\" cy=\"40\" r=\"10\"/><circle cx=\"226\" cy=\"40\" r=\"10\"/><circle cx=\"106\" cy=\"64\" r=\"10\"/><circle cx=\"130\" cy=\"64\" r=\"10\"/><circle cx=\"154\" cy=\"64\" r=\"10\"/><circle cx=\"178\" cy=\"64\" r=\"10\"/><circle cx=\"202\" cy=\"64\" r=\"10\"/><circle cx=\"226\" cy=\"64\" r=\"10\"/><circle cx=\"106\" cy=\"88\" r=\"10\"/><circle cx=\"130\" cy=\"88\" r=\"10\"/><circle cx=\"154\" cy=\"88\" r=\"10\"/><circle cx=\"178\" cy=\"88\" r=\"10\"/><circle cx=\"202\" cy=\"88\" r=\"10\"/><circle cx=\"226\" cy=\"88\" r=\"10\"/><circle cx=\"106\" cy=\"112\" r=\"10\"/><circle cx=\"130\" cy=\"112\" r=\"10\"/><circle cx=\"154\" cy=\"112\" r=\"10\"/><circle cx=\"178\" cy=\"112\" r=\"10\"/><circle cx=\"202\" cy=\"112\" r=\"10\"/><circle cx=\"226\" cy=\"112\" r=\"10\"/></g><rect x=\"290\" y=\"74\" width=\"86\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"333\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Mảng chấm 4 hàng, mỗi hàng 6 chấm xanh",
+    "en": "Dot array with 4 rows of 6 blue dots"
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"34\" width=\"290\" height=\"148\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"171\" y=\"90\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">12 : 3 = 3 : 12 ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"171\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đổi chỗ được không?</text><text class=\"en\" x=\"171\" y=\"164\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">Swap ok?</text></g><circle cx=\"354\" cy=\"108\" r=\"24\" fill=\"#ea580c\"/><text x=\"354\" y=\"117\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "Lời Mai nói 12 : 3 = 3 : 12 kèm dấu hỏi",
+    "en": "Mai claiming 12 : 3 = 3 : 12 with question mark"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><text x=\"150\" y=\"56\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">13 : 4 = 3 (dư 1)</text><line x1=\"150\" y1=\"72\" x2=\"150\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"150,118 146.4,110 153.6,110\" fill=\"#ea580c\"/><text x=\"214\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ 3</text><rect x=\"46\" y=\"126\" width=\"212\" height=\"60\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"152\" y=\"165\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">16 : 4 = ?</text><circle cx=\"334\" cy=\"112\" r=\"26\" fill=\"#ea580c\"/><text x=\"334\" y=\"122\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "13 viên kẹo chia 4 bạn dư 1, thêm 3 kẹo hỏi kết quả",
+    "en": "13 candies for 4 kids rem 1, adding 3 candies"
+   }
+  },
+  "p-remsize": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"28\" y=\"42\" width=\"344\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"88\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">□ : 4 = □ (dư ?)</text><g fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"77\" cy=\"166\" r=\"12\"/><circle cx=\"106\" cy=\"166\" r=\"12\"/><circle cx=\"134\" cy=\"166\" r=\"12\"/><circle cx=\"163\" cy=\"166\" r=\"12\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Dư &lt; 4 ?</text><text class=\"en\" x=\"294\" y=\"179\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Remainder &lt; 4 ?</text></g></svg>",
+   "alt": {
+    "vi": "Phép chia cho 4 hỏi số dư có thể là số nào",
+    "en": "Division by 4 asking possible remainders"
+   }
+  },
+  "p-quotient": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"22\" y=\"36\" width=\"84\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"47\" cy=\"62\" r=\"7\"/><circle cx=\"64\" cy=\"62\" r=\"7\"/><circle cx=\"81\" cy=\"62\" r=\"7\"/><circle cx=\"56\" cy=\"79\" r=\"7\"/><circle cx=\"72\" cy=\"79\" r=\"7\"/></g><rect x=\"118\" y=\"36\" width=\"84\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"143\" cy=\"62\" r=\"7\"/><circle cx=\"160\" cy=\"62\" r=\"7\"/><circle cx=\"177\" cy=\"62\" r=\"7\"/><circle cx=\"152\" cy=\"79\" r=\"7\"/><circle cx=\"168\" cy=\"79\" r=\"7\"/></g><rect x=\"214\" y=\"36\" width=\"84\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"239\" cy=\"62\" r=\"7\"/><circle cx=\"256\" cy=\"62\" r=\"7\"/><circle cx=\"273\" cy=\"62\" r=\"7\"/><circle cx=\"248\" cy=\"79\" r=\"7\"/><circle cx=\"264\" cy=\"79\" r=\"7\"/></g><g fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"334\" cy=\"74\" r=\"8\"/><circle cx=\"354\" cy=\"74\" r=\"8\"/></g><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">17 : 5 = ? (dư 2)</text></svg>",
+   "alt": {
+    "vi": "17 ngôi sao xếp 3 nhóm 5 và 2 lẻ hỏi 17 : 5",
+    "en": "17 dots in 3 groups of 5 plus 2 extra asking 17 : 5"
+   }
+  },
+  "p-inverse": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><polygon points=\"200,26 106,154 294,154\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"3\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">20</text><text x=\"134\" y=\"144\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">4</text><text x=\"266\" y=\"144\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">5</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4 × 5 = 20  →  ? : ? = ?</text></svg>",
+   "alt": {
+    "vi": "Tam giác gia đình phép tính 20, 4, 5",
+    "en": "Fact family triangle 20, 4, 5"
+   }
+  },
+  "a-share": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><g fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"114\" cy=\"40\" r=\"8\"/><circle cx=\"133\" cy=\"40\" r=\"8\"/><circle cx=\"152\" cy=\"40\" r=\"8\"/><circle cx=\"171\" cy=\"40\" r=\"8\"/><circle cx=\"190\" cy=\"40\" r=\"8\"/><circle cx=\"210\" cy=\"40\" r=\"8\"/><circle cx=\"229\" cy=\"40\" r=\"8\"/><circle cx=\"248\" cy=\"40\" r=\"8\"/><circle cx=\"267\" cy=\"40\" r=\"8\"/><circle cx=\"286\" cy=\"40\" r=\"8\"/><circle cx=\"114\" cy=\"59\" r=\"8\"/><circle cx=\"133\" cy=\"59\" r=\"8\"/><circle cx=\"152\" cy=\"59\" r=\"8\"/><circle cx=\"171\" cy=\"59\" r=\"8\"/><circle cx=\"190\" cy=\"59\" r=\"8\"/><circle cx=\"210\" cy=\"59\" r=\"8\"/><circle cx=\"229\" cy=\"59\" r=\"8\"/><circle cx=\"248\" cy=\"59\" r=\"8\"/><circle cx=\"267\" cy=\"59\" r=\"8\"/><circle cx=\"286\" cy=\"59\" r=\"8\"/></g><rect x=\"20\" y=\"118\" width=\"52\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"46\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"80\" y=\"118\" width=\"52\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"106\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"140\" y=\"118\" width=\"52\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"166\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"200\" y=\"118\" width=\"52\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"226\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"260\" y=\"118\" width=\"52\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"286\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"320\" y=\"118\" width=\"52\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"346\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"200\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">20 : 6 = ? (dư ?)</text></svg>",
+   "alt": {
+    "vi": "20 viên bi xanh chia đều 6 hộp kèm dấu hỏi",
+    "en": "20 blue marbles shared into 6 empty boxes"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Mai nói 12 : 3 bằng 3 : 12 vì đổi chỗ không sao. Mai sai ở đâu?"
+ },
+ "optionPics": {
+  "p-array": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">6 × 4 = 24</text></svg>",
+    "alt": {
+     "vi": "Thẻ phép nhân 6 × 4 = 24",
+     "en": "Card 6 x 4 = 24"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">4 + 6 = 10</text></svg>",
+    "alt": {
+     "vi": "Thẻ phép cộng 4 + 6 = 10",
+     "en": "Card 4 + 6 = 10"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">6 × 6 = 36</text></svg>",
+    "alt": {
+     "vi": "Thẻ phép nhân 6 × 6 = 36",
+     "en": "Card 6 x 6 = 36"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "swap": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><g fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"64\" cy=\"52\" r=\"9\"/><circle cx=\"85\" cy=\"52\" r=\"9\"/><circle cx=\"107\" cy=\"52\" r=\"9\"/><circle cx=\"128\" cy=\"52\" r=\"9\"/><circle cx=\"64\" cy=\"74\" r=\"9\"/><circle cx=\"85\" cy=\"74\" r=\"9\"/><circle cx=\"107\" cy=\"74\" r=\"9\"/><circle cx=\"128\" cy=\"74\" r=\"9\"/><circle cx=\"64\" cy=\"95\" r=\"9\"/><circle cx=\"85\" cy=\"95\" r=\"9\"/><circle cx=\"107\" cy=\"95\" r=\"9\"/><circle cx=\"128\" cy=\"95\" r=\"9\"/></g><text x=\"96\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 × 4 = 12</text><line x1=\"168\" y1=\"92\" x2=\"222\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"230,92 222,95.6 222,88.4\" fill=\"#ea580c\"/><g fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"1.5\"><circle cx=\"282\" cy=\"42\" r=\"9\"/><circle cx=\"304\" cy=\"42\" r=\"9\"/><circle cx=\"326\" cy=\"42\" r=\"9\"/><circle cx=\"282\" cy=\"64\" r=\"9\"/><circle cx=\"304\" cy=\"64\" r=\"9\"/><circle cx=\"326\" cy=\"64\" r=\"9\"/><circle cx=\"282\" cy=\"85\" r=\"9\"/><circle cx=\"304\" cy=\"85\" r=\"9\"/><circle cx=\"326\" cy=\"85\" r=\"9\"/><circle cx=\"282\" cy=\"107\" r=\"9\"/><circle cx=\"304\" cy=\"107\" r=\"9\"/><circle cx=\"326\" cy=\"107\" r=\"9\"/></g><text x=\"304\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4 × 3 = 12</text></svg>",
+   "alt": {
+    "vi": "Hai mảng chấm 3×4 và 4×3 đều bằng 12",
+    "en": "Two dot arrays 3x4 and 4x3 both equal 12"
+   }
+  },
+  "two-div": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"18\" y=\"28\" width=\"174\" height=\"164\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chia đều</text><text class=\"en\" x=\"105\" y=\"89\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Equal share</text></g><text x=\"105\" y=\"148\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12 : 3 = 4</text><rect x=\"208\" y=\"28\" width=\"174\" height=\"164\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chia nhóm</text><text class=\"en\" x=\"295\" y=\"89\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">By groups</text></g><text x=\"295\" y=\"148\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12 : 4 = 3</text></svg>",
+   "alt": {
+    "vi": "Hai nghĩa phép chia: chia đều và chia theo nhóm",
+    "en": "Two meanings of division: equal share and grouping"
+   }
+  },
+  "rem-small": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"26\" y=\"42\" width=\"224\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"138\" y=\"86\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">Dư: 0, 1, 2, 3</text><rect x=\"274\" y=\"42\" width=\"100\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"324\" y=\"86\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">4</text><circle cx=\"362\" cy=\"48\" r=\"14\" fill=\"#dc2626\"/><line x1=\"357\" y1=\"43\" x2=\"367\" y2=\"53\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"367\" y1=\"43\" x2=\"357\" y2=\"53\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Dư &lt; Số chia</text><text class=\"en\" x=\"200\" y=\"181\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Remainder &lt; Divisor</text></g></svg>",
+   "alt": {
+    "vi": "Số dư 0, 1, 2, 3 luôn bé hơn số chia 4",
+    "en": "Remainders 0, 1, 2, 3 are always less than divisor 4"
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-div-connect",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi bài toán chia có dư vào đúng cách xử lý phần dư.",
+     "en": "Sort each division problem into the right way to handle the remainder."
+    },
+    "explain": {
+     "vi": "Cần chở hết, đựng hết thì thêm 1 nhóm; chỉ tính hộp đầy hay áo hoàn chỉnh thì bỏ phần dư.",
+     "en": "Add 1 group to fit everyone or everything; drop the remainder when counting only full boxes or items."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Thêm 1 nhóm",
+       "en": "Add 1 more"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Bỏ phần dư",
+       "en": "Drop remainder"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "13 bạn, xe 4",
+       "en": "13 kids, 4 per car"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M22,74 L34,44 L94,44 L108,74 Z\" fill=\"#dbeafe\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"14\" y=\"72\" width=\"104\" height=\"24\" rx=\"6\" fill=\"#93c5fd\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"96\" r=\"9\" fill=\"#334155\"/><circle cx=\"94\" cy=\"96\" r=\"9\" fill=\"#334155\"/><text x=\"64\" y=\"65\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4 chỗ</text><circle cx=\"158\" cy=\"52\" r=\"11\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"148\" y=\"64\" width=\"20\" height=\"24\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"153\" y1=\"88\" x2=\"153\" y2=\"100\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"163\" y1=\"88\" x2=\"163\" y2=\"100\" stroke=\"#475569\" stroke-width=\"2.5\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">13 bạn, xe 4 chỗ</text></svg>",
+      "alt": {
+       "vi": "Xe 4 chỗ và 1 bạn đứng lẻ",
+       "en": "4-seat car and 1 extra kid"
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Không thể bỏ lại 1 bạn ở nhà nên phải gọi thêm 1 xe nữa.",
+       "en": "You cannot leave 1 child behind, so you need 1 more car."
+      }
+     },
+     {
+      "text": {
+       "vi": "22 bánh, hộp 4",
+       "en": "22 cakes, 4 per box"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"28\" width=\"84\" height=\"68\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"49\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"78\" cy=\"49\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"46\" cy=\"76\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"78\" cy=\"76\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"138\" cy=\"64\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><circle cx=\"166\" cy=\"64\" r=\"10\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.5\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">22 bánh, hộp 4</text></svg>",
+      "alt": {
+       "vi": "Hộp 4 bánh và 2 bánh lẻ",
+       "en": "Box of 4 cakes and 2 extra cakes"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Hỏi số hộp đầy nên 2 cái bánh lẻ chưa đủ xếp thành 1 hộp đầy.",
+       "en": "Asking for full boxes means 2 leftover cakes cannot make a full box."
+      }
+     },
+     {
+      "text": {
+       "vi": "15 lít, can 4",
+       "en": "15 L oil, 4 L cans"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"22\" width=\"20\" height=\"10\" rx=\"2\" fill=\"#475569\"/><rect x=\"30\" y=\"32\" width=\"56\" height=\"66\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.2\"/><path d=\"M86,44 Q102,44 102,64 Q102,84 86,84\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"4\"/><text x=\"58\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4 l</text><rect x=\"126\" y=\"48\" width=\"44\" height=\"50\" rx=\"6\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"128\" y=\"66\" width=\"40\" height=\"30\" rx=\"4\" fill=\"#bae6fd\"/><text x=\"148\" y=\"88\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3 l</text><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">15 lít, can 4 lít</text></svg>",
+      "alt": {
+       "vi": "Can 4 lít và 3 lít dầu còn dư",
+       "en": "4 L can and 3 L leftover oil"
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Muốn rót hết 3 lít dầu còn lại thì cần thêm 1 chiếc can nữa.",
+       "en": "To pour all 3 leftover litres, you must use 1 more can."
+      }
+     },
+     {
+      "text": {
+       "vi": "19m vải, áo 4m",
+       "en": "19m cloth, 4m shirt"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"36,30 84,30 98,50 86,58 80,48 80,96 40,96 40,48 34,58 22,50\" fill=\"#dbeafe\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"60\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4 m</text><rect x=\"120\" y=\"48\" width=\"58\" height=\"44\" rx=\"5\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"149\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3 m</text><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">19 m vải, áo 4 m</text></svg>",
+      "alt": {
+       "vi": "Áo 4 m vải và mảnh thừa 3 m",
+       "en": "4 m shirt and 3 m leftover cloth"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Mảnh vải thừa 3 m không đủ 4 m nên không may thêm được áo nữa.",
+       "en": "The 3 m leftover cloth is less than 4 m, so no extra shirt fits."
+      }
+     }
+    ]
+   }
+  }
+ ]
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

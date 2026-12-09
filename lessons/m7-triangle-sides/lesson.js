@@ -760,3 +760,91 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-triangle-sides", {
+ "figures": {
+  "p-one-side": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"64\" y=\"48\" width=\"90\" height=\"16\" rx=\"6\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"109\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2 cm</text><rect x=\"204\" y=\"48\" width=\"135\" height=\"16\" rx=\"6\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"271\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3 cm</text><rect x=\"64\" y=\"138\" width=\"270\" height=\"16\" rx=\"6\" fill=\"#fdba74\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"199\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">6 cm</text><text x=\"360\" y=\"108\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Ba que rời nhau dài 2 cm, 3 cm và 6 cm kèm dấu chấm hỏi.",
+    "en": "Three separate sticks of lengths 2 cm, 3 cm, and 6 cm with a question mark."
+   }
+  },
+  "p-whatif-flat": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"156\" x2=\"360\" y2=\"156\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"156\" x2=\"162\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"360\" y1=\"156\" x2=\"176\" y2=\"118\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"110\" y1=\"96\" x2=\"116.1\" y2=\"117.3\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"118,124 113,118.1 119.1,116.4\" fill=\"#64748b\"/><line x1=\"270\" y1=\"96\" x2=\"263.9\" y2=\"117.3\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"262,124 260.9,116.4 267,118.1\" fill=\"#64748b\"/><text x=\"169\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text><text x=\"94\" y=\"118\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">4 cm</text><text x=\"278\" y=\"118\" text-anchor=\"start\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">6 cm</text><text x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">10 cm</text></svg>",
+   "alt": {
+    "vi": "Que 10 cm ở dưới, hai que 4 cm và 6 cm hạ xuống gần thẳng hàng, dấu hỏi.",
+    "en": "A 10 cm stick at the bottom with 4 cm and 6 cm sticks lowering toward it with a question mark."
+   }
+  }
+ },
+ "cards": {
+  "rule": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"150,48 56,164 256,164\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"68\" y1=\"178\" x2=\"236\" y2=\"178\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"244,178 236,181.6 236,174.4\" fill=\"#16a34a\"/><text x=\"150\" y=\"38\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"40\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"272\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"90\" y=\"102\" text-anchor=\"end\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">b</text><text x=\"214\" y=\"102\" text-anchor=\"start\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">a</text><text x=\"156\" y=\"156\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#16a34a\">c</text><rect x=\"274\" y=\"64\" width=\"110\" height=\"44\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"329\" y=\"93\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">a + b &gt; c</text></svg>",
+   "alt": {
+    "vi": "Tam giác ABC có cạnh a, b, c, công thức a + b > c và mũi tên đi thẳng.",
+    "en": "Triangle ABC with sides a, b, c, formula a + b > c, and shortest direct arrow from A to B."
+   }
+  },
+  "flat": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"86\" x2=\"168\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"168\" y1=\"86\" x2=\"360\" y2=\"86\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"108\" x2=\"360\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"104\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">4 cm</text><text x=\"264\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">6 cm</text><text x=\"200\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">10 cm</text><line x1=\"34\" y1=\"160\" x2=\"54\" y2=\"180\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><line x1=\"54\" y1=\"160\" x2=\"34\" y2=\"180\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"220\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">4 + 6 = 10: không thành tam giác</text><text class=\"en\" x=\"220\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">4 + 6 = 10: no triangle</text></g></svg>",
+   "alt": {
+    "vi": "Ba đoạn 4 cm, 6 cm, 10 cm nằm thẳng hàng, gạch chéo đỏ không tạo tam giác.",
+    "en": "Segments 4 cm, 6 cm, and 10 cm lying flat with a red cross showing they form no triangle."
+   }
+  },
+  "angle-side": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"150,40 48,166 348,166\" fill=\"#fff7ed\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><path d=\"M150,40 L128.6,63.8 A32,32 0 0 0 177.7,56 Z\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"48\" y1=\"166\" x2=\"348\" y2=\"166\" stroke=\"#ea580c\" stroke-width=\"5\"/><line x1=\"158\" y1=\"78\" x2=\"191.9\" y2=\"144\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"196,152 188.3,145.8 195.5,142.1\" fill=\"#ea580c\"/><text x=\"150\" y=\"28\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">A</text><text x=\"34\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"364\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">C</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Cạnh đối diện dài nhất</text><text class=\"en\" x=\"200\" y=\"213\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Longest opposite side</text></g></svg>",
+   "alt": {
+    "vi": "Tam giác ABC có góc A lớn nhất tô cam chỉ mũi tên sang cạnh đối diện BC dài nhất.",
+    "en": "Triangle ABC with largest angle A highlighted orange pointing to the longest opposite side BC."
+   }
+  },
+  "perp": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"30\" y1=\"172\" x2=\"370\" y2=\"172\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"140\" y1=\"42\" x2=\"140\" y2=\"172\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><line x1=\"140\" y1=\"42\" x2=\"236\" y2=\"172\" stroke=\"#64748b\" stroke-width=\"2.2\"/><line x1=\"140\" y1=\"42\" x2=\"324\" y2=\"172\" stroke=\"#64748b\" stroke-width=\"2.2\"/><path d=\"M152,172 L152,160 L140,160\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"42\" r=\"4.5\" fill=\"#1e293b\"/><text x=\"140\" y=\"30\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"140\" y=\"196\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#16a34a\">H</text><text x=\"236\" y=\"196\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">B</text><text x=\"324\" y=\"196\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">C</text><text x=\"368\" y=\"162\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">d</text><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#16a34a\">Ngắn nhất</text><text class=\"en\" x=\"76\" y=\"123\" text-anchor=\"middle\" font-size=\"14\" fill=\"#16a34a\">Shortest</text></g></svg>",
+   "alt": {
+    "vi": "Điểm A ngoài đường thẳng d có đường vuông góc AH ngắn nhất và hai đường xiên AB, AC.",
+    "en": "Point A above line d with shortest perpendicular AH and longer slanted segments AB and AC."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Từ điểm A nối ống nước ngắn nhất ra bờ mương thẳng d, người thợ đặt ống vuông góc tại H thay vì đặt chéo sang B. Vì sao cách vuông góc luôn ngắn nhất?",
+   "en": "To run the shortest water pipe from point A on a lawn to a straight canal bank d, a worker lays it perpendicular to d at H instead of slanted to B. Why is the perpendicular always shortest?"
+  },
+  "points": [
+   {
+    "vi": "Đoạn AH là đường vuông góc, còn mọi đoạn AB khác kẻ từ A tới d đều là đường xiên.",
+    "en": "Segment AH is the perpendicular, while any other segment AB to d is an oblique line."
+   },
+   {
+    "vi": "Trong ΔAHB vuông tại H, góc H = 90° lớn nhất nên cạnh huyền AB > AH.",
+    "en": "In right triangle AHB (right at H), 90° is the largest angle, so opposite side AB > AH."
+   },
+   {
+    "vi": "Vì thế AH < AB với mọi điểm B khác H trên bờ mương.",
+    "en": "Thus AH < AB for every point B ≠ H along the bank."
+   }
+  ],
+  "model": {
+   "vi": "Vì ΔAHB vuông tại H nên góc H = 90° là góc lớn nhất trong tam giác, suy ra cạnh huyền AB (đường xiên) luôn dài hơn cạnh góc vuông AH (đường vuông góc). Do đó đặt ống vuông góc với bờ mương luôn ngắn nhất.",
+   "en": "Since ΔAHB is right-angled at H, the 90° angle is the largest, making the hypotenuse AB (oblique) longer than leg AH (perpendicular). Thus laying the pipe perpendicular to the bank is always shortest."
+  },
+  "explain": {
+   "vi": "Đường vuông góc luôn ngắn hơn mọi đường xiên kẻ từ cùng một điểm đến một đường thẳng.",
+   "en": "The perpendicular segment is always shorter than every oblique segment from the same point to a line."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"136\" rx=\"10\" fill=\"#dcfce7\"/><rect x=\"16\" y=\"152\" width=\"368\" height=\"52\" rx=\"8\" fill=\"#bae6fd\"/><line x1=\"16\" y1=\"152\" x2=\"384\" y2=\"152\" stroke=\"#0369a1\" stroke-width=\"3\"/><circle cx=\"176\" cy=\"56\" r=\"6\" fill=\"#dc2626\"/><text x=\"176\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"364\" y=\"142\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">d</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Bờ mương</text><text class=\"en\" x=\"200\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Canal bank</text></g></svg>",
+   "alt": {
+    "vi": "Điểm A trên bãi cỏ phía trên bờ mương thẳng d, chưa vẽ đường ống nước.",
+    "en": "Point A on a lawn above straight canal bank d with no water pipe drawn yet."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

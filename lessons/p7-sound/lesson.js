@@ -653,3 +653,91 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("p7-sound", {
+ "figures": {
+  "p-bell": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M96,170 L96,76 A64,52 0 0,1 224,76 L224,170 Z\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><rect x=\"78\" y=\"170\" width=\"164\" height=\"14\" rx=\"4\" fill=\"#475569\"/><circle cx=\"160\" cy=\"116\" r=\"24\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"224\" y1=\"152\" x2=\"286\" y2=\"152\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"294,152 286,155.6 286,148.4\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"326\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Hút khí</text><text class=\"en\" x=\"326\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Pump out</text></g><circle cx=\"326\" cy=\"68\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"326\" y=\"76\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Chuông điện rung trong chuông thuỷ tinh kín nối máy bơm hút không khí kèm dấu hỏi.",
+    "en": "Ringing electric bell inside a sealed glass bell jar connected to a vacuum pump with ?."
+   }
+  },
+  "p-freq": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,66 Q120,38 200,66 T360,66\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><path d=\"M40,66 Q120,94 200,66 T360,66\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">1 320 dao động</text><text class=\"en\" x=\"122\" y=\"145\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">1,320 cycles</text></g><text x=\"286\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">t = 3 s</text><rect x=\"116\" y=\"164\" width=\"168\" height=\"40\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"191\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#c2410c\">f = ? Hz</text></svg>",
+   "alt": {
+    "vi": "Dây đàn rung ghi 1 320 dao động trong 3 s, dưới cùng ghi f = ? Hz.",
+    "en": "Vibrating guitar string labelled 1,320 vibrations in 3 s, asking f = ? Hz."
+   }
+  },
+  "a-thunder": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"86\" cy=\"54\" rx=\"52\" ry=\"24\" fill=\"#64748b\"/><polyline points=\"84,78 70,114 90,114 74,154\" fill=\"none\" stroke=\"#facc15\" stroke-width=\"5\"/><line x1=\"123\" y1=\"152\" x2=\"287\" y2=\"152\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"116,152 123,155.2 123,148.9\" fill=\"#2563eb\"/><polygon points=\"294,152 287,155.2 287,148.9\" fill=\"#2563eb\"/><text x=\"205\" y=\"138\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">? m</text><text x=\"205\" y=\"184\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">t = 3 s</text><circle cx=\"332\" cy=\"116\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"318\" y=\"134\" width=\"28\" height=\"44\" rx=\"8\" fill=\"#2563eb\"/></svg>",
+   "alt": {
+    "vi": "Mây có chớp bên trái, học sinh đếm 3 s nghe sấm, khoảng cách ? m.",
+    "en": "Storm cloud with lightning on the left, student on the right counting 3 s before thunder, distance ? m."
+   }
+  }
+ },
+ "cards": {
+  "source": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M28,96 Q68,66 108,96\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><ellipse cx=\"200\" cy=\"96\" rx=\"44\" ry=\"24\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"3\"/><path d=\"M312,56 L312,96 A16,16 0 0,0 344,96 L344,56 M328,112 L328,142\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Mọi nguồn âm đều dao động</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">All sound sources vibrate</text></g></svg>",
+   "alt": {
+    "vi": "Ba vật dao động phát âm: dây đàn, mặt trống và âm thoa.",
+    "en": "Three vibrating sound sources: guitar string, drumhead, and tuning fork."
+   }
+  },
+  "loudness": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,62 Q54,48 84,62 T144,62 T204,62 T264,62\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Âm nhỏ</text><text class=\"en\" x=\"332\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Soft</text></g><path d=\"M24,154 Q54,112 84,154 T144,154 T204,154 T264,154\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Âm to</text><text class=\"en\" x=\"332\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Loud</text></g></svg>",
+   "alt": {
+    "vi": "Hai sóng âm cùng nhịp: trên biên độ thấp là âm nhỏ, dưới biên độ cao là âm to.",
+    "en": "Two waves of equal frequency: small amplitude for soft sound, large amplitude for loud sound."
+   }
+  },
+  "pitch": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,62 Q84,30 144,62 T264,62\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Âm trầm</text><text class=\"en\" x=\"332\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Low pitch</text></g><path d=\"M24,154 Q44,122 64,154 T104,154 T144,154 T184,154 T224,154 T264,154\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#6d28d9\">Âm bổng</text><text class=\"en\" x=\"332\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6d28d9\">High pitch</text></g></svg>",
+   "alt": {
+    "vi": "Hai sóng âm cùng biên độ: trên sóng thưa âm trầm, dưới sóng dày âm bổng.",
+    "en": "Two waves of equal amplitude: sparse low-frequency wave for low pitch, dense wave for high pitch."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Trong cơn giông, con thấy chớp trước rồi vài giây sau mới nghe tiếng sấm. Nếu đếm được 2 giây, tia sét cách con khoảng bao nhiêu mét và vì sao có độ trễ đó?",
+   "en": "In a storm, you always see lightning before hearing thunder even though both happen together. If you count 2 seconds, about how far away is the lightning and why is there a delay?"
+  },
+  "points": [
+   {
+    "vi": "Tốc độ ánh sáng trong không khí rất lớn (gần như tức thời), còn âm chỉ khoảng 340 m/s.",
+    "en": "Light travels almost instantly in air, whereas sound moves at only about 340 m/s."
+   },
+   {
+    "vi": "Vì âm truyền chậm hơn ánh sáng rất nhiều nên tiếng sấm tới tai sau tia chớp.",
+    "en": "Because sound is much slower than light, thunder reaches our ears after the flash."
+   },
+   {
+    "vi": "Sau 2 giây, khoảng cách khoảng 340 × 2 = 680 m.",
+    "en": "After 2 seconds, the distance is about 340 × 2 = 680 m."
+   }
+  ],
+  "model": {
+   "vi": "Ánh sáng truyền trong không khí cực nhanh nên ta thấy chớp gần như ngay lập tức, còn âm thanh chỉ truyền khoảng 340 m/s nên tiếng sấm tới tai chậm hơn. Nếu đếm được 2 giây, nơi sét đánh cách con khoảng 340 × 2 = 680 m.",
+   "en": "Light travels almost instantaneously so we see the flash right away, while sound moves at about 340 m/s and arrives later. Counting 2 seconds means the lightning struck about 340 × 2 = 680 m away."
+  },
+  "explain": {
+   "vi": "Ánh sáng truyền nhanh hơn âm thanh rất nhiều trong không khí nên luôn tới mắt trước khi tiếng tới tai.",
+   "en": "Light travels far faster than sound in air, so we always see a distant event before hearing it."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M36,78 Q24,54 52,50 Q66,30 96,46 Q120,48 112,78 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"74,78 60,114 76,114 66,146 98,104 80,104 90,78\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"68\" x2=\"274\" y2=\"68\" stroke=\"#eab308\" stroke-width=\"3.5\"/><polygon points=\"282,68 272,73 272,63\" fill=\"#eab308\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"42\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#a16207\">Chớp</text><text class=\"en\" x=\"204\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" fill=\"#a16207\">Flash</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"104\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">Sấm (t = 2 s)</text><text class=\"en\" x=\"204\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Thunder (t = 2 s)</text></g><line x1=\"126\" y1=\"138\" x2=\"274\" y2=\"138\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-dasharray=\"6 4\"/><polygon points=\"282,138 272,143 272,133\" fill=\"#2563eb\"/><circle cx=\"330\" cy=\"84\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"316\" y=\"104\" width=\"28\" height=\"44\" rx=\"8\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Khoảng cách: ? m</text><text class=\"en\" x=\"204\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Distance: ? m</text></g></svg>",
+   "alt": {
+    "vi": "Tia chớp trên mây gửi ánh sáng và âm 340 m/s tới bạn nhỏ sau 2 s.",
+    "en": "Lightning cloud sending light and 340 m/s sound to a child with a 2 s delay."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

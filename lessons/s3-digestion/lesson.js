@@ -463,3 +463,143 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-digestion", {
+ "figures": {
+  "p-gulp": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"84\" cy=\"66\" r=\"22\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.2\"/><circle cx=\"90\" cy=\"62\" r=\"2.2\" fill=\"#1e293b\"/><ellipse cx=\"94\" cy=\"74\" rx=\"7\" ry=\"5\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><rect x=\"64\" y=\"90\" width=\"40\" height=\"72\" rx=\"10\" fill=\"#3b82f6\"/><path d=\"M84,92 L84,116 C98,116 100,144 80,146 C72,146 74,128 84,116\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M116,104 L164,104 L156,128 L124,128 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M120,104 Q140,86 160,104 Z\" fill=\"#f8fafc\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"102\" y1=\"78\" x2=\"146\" y2=\"96\" stroke=\"#78350f\" stroke-width=\"2.5\"/><rect x=\"174\" y=\"34\" width=\"214\" height=\"58\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"281\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Dạ dày nghiền hộ?</text><text class=\"en\" x=\"281\" y=\"82\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Stomach chews for me?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nuốt vội, chưa nhai kĩ?</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Swallow fast without chewing?</text></g></svg>",
+   "alt": {
+    "vi": "Bạn Na nuốt miếng cơm to xuống dạ dày đang nhăn mặt mệt mỏi.",
+    "en": "Na swallowing a big bite of rice into a tired stomach with a speech bubble asking if stomach chews it."
+   }
+  },
+  "p-glands": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M180,26 L180,76 C180,96 220,96 220,118 C220,144 176,144 176,164 C176,184 218,184 218,200\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"18\" stroke-linecap=\"round\"/><ellipse cx=\"144\" cy=\"40\" rx=\"14\" ry=\"9\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"158\" y1=\"40\" x2=\"172\" y2=\"40\" stroke=\"#b45309\" stroke-width=\"2\" stroke-dasharray=\"3,2\"/><path d=\"M226,80 Q276,74 280,104 Q254,116 226,104 Z\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"316\" y1=\"86\" x2=\"286\" y2=\"92\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"278,94 288,87 289,97\" fill=\"#ea580c\"/><circle cx=\"342\" cy=\"82\" r=\"22\" fill=\"#ea580c\"/><text x=\"342\" y=\"91\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><ellipse cx=\"142\" cy=\"136\" rx=\"22\" ry=\"9\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><line x1=\"164\" y1=\"136\" x2=\"178\" y2=\"136\" stroke=\"#a16207\" stroke-width=\"2\" stroke-dasharray=\"3,2\"/></svg>",
+   "alt": {
+    "vi": "Sơ đồ ống tiêu hoá màu xanh nhạt kèm tuyến nước bọt, gan và tuỵ tiết dịch.",
+    "en": "Digestive tube diagram with salivary glands, liver, and pancreas secreting juice, question mark on liver."
+   }
+  },
+  "p-water": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><path d=\"M52,82 L58,164 L108,164 L114,82 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><circle cx=\"83\" cy=\"122\" r=\"16\" fill=\"#dc2626\"/><line x1=\"77\" y1=\"116\" x2=\"89\" y2=\"128\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"89\" y1=\"116\" x2=\"77\" y2=\"128\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M188,164 L188,82 L278,82 L278,164\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"22\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"212\" cy=\"82\" r=\"7\" fill=\"#92400e\"/><circle cx=\"238\" cy=\"82\" r=\"7\" fill=\"#92400e\"/><circle cx=\"262\" cy=\"82\" r=\"7\" fill=\"#92400e\"/><circle cx=\"344\" cy=\"62\" r=\"24\" fill=\"#ea580c\"/><text x=\"344\" y=\"71\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Cốc nước trống cạnh hình ruột già đang hút nước làm khối cặn khô cứng kèm dấu chấm hỏi.",
+    "en": "An empty water cup next to a large intestine absorbing water leaving dry waste with a question mark."
+   }
+  },
+  "p-length": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"34\" y=\"64\" width=\"320\" height=\"14\" rx=\"7\" fill=\"#fb923c\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"34\" y=\"132\" width=\"110\" height=\"28\" rx=\"10\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"284\" cy=\"146\" r=\"24\" fill=\"#ea580c\"/><text x=\"284\" y=\"155\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Hai đoạn ống kéo thẳng đặt cạnh nhau.",
+    "en": "Two straight tubes side by side: a thin very long one and a thicker shorter one with a question mark."
+   }
+  },
+  "p-navel": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"34\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><path d=\"M156,64 L132,126 M244,64 L268,126\" stroke=\"#fde68a\" stroke-width=\"14\" stroke-linecap=\"round\"/><rect x=\"156\" y=\"54\" width=\"88\" height=\"108\" rx=\"22\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.2\"/><path d=\"M196,68 C218,68 220,96 198,98 C186,98 188,82 196,68 Z\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"126\" r=\"5\" fill=\"#92400e\"/><circle cx=\"200\" cy=\"126\" r=\"24\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><circle cx=\"322\" cy=\"68\" r=\"22\" fill=\"#ea580c\"/><text x=\"322\" y=\"77\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đau quanh rốn: cơ quan nào?</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Pain around navel: which organ?</text></g></svg>",
+   "alt": {
+    "vi": "Hình bóng thân người đánh dấu vị trí rốn bằng chấm xanh và dạ dày nằm cao bên trái.",
+    "en": "Human torso silhouette marking the navel with a blue dot and the stomach higher on the left with a question mark."
+   }
+  },
+  "a-drink": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><circle cx=\"126\" cy=\"104\" r=\"28\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"117.03999999999999\" cy=\"102\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"134.96\" cy=\"102\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M121,109 Q126,114 131,109\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M100.8,146 Q126,130 151.2,146 Z\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"84\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"160\" cy=\"88\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"286\" cy=\"108\" r=\"28\" fill=\"#ea580c\"/><text x=\"286\" y=\"119\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ chơi thể thao về đang khát nước, trước mặt có dấu chấm hỏi chọn nước an toàn.",
+    "en": "A thirsty child after sports facing a question mark to pick the safest drink."
+   }
+  }
+ },
+ "prompts": {
+  "p-gulp": "Na ăn thật nhanh vì nghĩ dạ dày sẽ nghiền hộ. Na sai ở đâu?"
+ },
+ "optionPics": {
+  "a-drink": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M36,34 L88,34 L88,50\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"54\" x2=\"88\" y2=\"76\" stroke=\"#38bdf8\" stroke-width=\"4\" stroke-dasharray=\"4,3\"/><path d=\"M68,68 L74,104 L102,104 L108,68 Z\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"54\" r=\"5\" fill=\"#64748b\"/><circle cx=\"148\" cy=\"70\" r=\"4\" fill=\"#64748b\"/><circle cx=\"132\" cy=\"82\" r=\"4\" fill=\"#64748b\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nước vòi lã</text></svg>",
+    "alt": {
+     "vi": "Vòi nước chảy thẳng vào cốc kèm vài chấm vi khuẩn nhỏ.",
+     "en": "Tap water flowing straight into a cup with tiny germ dots."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"76\" y=\"20\" width=\"48\" height=\"12\" rx=\"4\" fill=\"#475569\"/><rect x=\"64\" y=\"32\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M136,46 Q152,46 152,66 Q152,86 136,86\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đun sôi để nguội</text></svg>",
+    "alt": {
+     "vi": "Bình nước trong sạch gắn nhãn Đun sôi để nguội.",
+     "en": "A clean water pitcher labeled Boiled cooled water."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"86\" y=\"18\" width=\"28\" height=\"12\" rx=\"3\" fill=\"#475569\"/><rect x=\"72\" y=\"30\" width=\"56\" height=\"74\" rx=\"12\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2.2\"/><circle cx=\"90\" cy=\"54\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"108\" cy=\"64\" r=\"5\" fill=\"#ffffff\"/><circle cx=\"96\" cy=\"80\" r=\"4\" fill=\"#ffffff\"/><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nước ngọt có ga</text></svg>",
+    "alt": {
+     "vi": "Chai nước ngọt có ga nhiều bọt và đường.",
+     "en": "A fizzy soda bottle with bubbles and sugar."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "small-job": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"36\" y=\"42\" width=\"328\" height=\"32\" rx=\"14\" fill=\"#fdba74\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><rect x=\"36\" y=\"114\" width=\"328\" height=\"22\" rx=\"10\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"110\" y1=\"76\" x2=\"110\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"110,110 106.4,102 113.6,102\" fill=\"#16a34a\"/><line x1=\"200\" y1=\"76\" x2=\"200\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"200,110 196.4,102 203.6,102\" fill=\"#16a34a\"/><line x1=\"290\" y1=\"76\" x2=\"290\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"290,110 286.4,102 293.6,102\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ruột non thấm dinh dưỡng</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Small gut absorbs nutrients</text></g></svg>",
+   "alt": {
+    "vi": "Đoạn ruột non có mũi tên đưa chất dinh dưỡng thấm sang mạch máu đỏ bên cạnh.",
+    "en": "Small intestine segment with arrows passing nutrients into a red blood vessel beside it."
+   }
+  },
+  "large-job": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"36\" y=\"64\" width=\"276\" height=\"44\" rx=\"16\" fill=\"#fde68a\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"62\" x2=\"112\" y2=\"32\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"112,24 115.6,32 108.4,32\" fill=\"#2563eb\"/><line x1=\"192\" y1=\"62\" x2=\"192\" y2=\"32\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"192,24 195.6,32 188.4,32\" fill=\"#2563eb\"/><line x1=\"318\" y1=\"86\" x2=\"364\" y2=\"86\" stroke=\"#92400e\" stroke-width=\"4\"/><polygon points=\"372,86 364,89.6 364,82.4\" fill=\"#92400e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ruột già hút nước, thải bã</text><text class=\"en\" x=\"200\" y=\"199\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Large gut absorbs water</text></g></svg>",
+   "alt": {
+    "vi": "Đoạn ruột già hấp thụ lại các giọt nước xanh và đẩy chất thải ra ngoài.",
+    "en": "Large intestine absorbing blue water droplets and pushing waste out."
+   }
+  },
+  "chew": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"200\" cy=\"96\" rx=\"76\" ry=\"48\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"3\"/><rect x=\"150\" y=\"54\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"170\" y=\"52\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"190\" y=\"52\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"210\" y=\"52\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"230\" y=\"54\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"154\" y=\"122\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"174\" y=\"124\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"194\" y=\"124\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"214\" y=\"124\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"234\" y=\"122\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><ellipse cx=\"184\" cy=\"96\" rx=\"7\" ry=\"4\" fill=\"#fefce8\" stroke=\"#ca8a04\"/><ellipse cx=\"204\" cy=\"90\" rx=\"7\" ry=\"4\" fill=\"#fefce8\" stroke=\"#ca8a04\"/><ellipse cx=\"216\" cy=\"102\" rx=\"7\" ry=\"4\" fill=\"#fefce8\" stroke=\"#ca8a04\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhai kĩ cơm trước khi nuốt</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Chew rice well before swallowing</text></g></svg>",
+   "alt": {
+    "vi": "Hàm răng nhai nhỏ miếng cơm cùng nước bọt, ghi Nhai kĩ giúp dạ dày đỡ mệt.",
+    "en": "Teeth chewing rice finely with saliva, labeled Chew well to help stomach."
+   }
+  },
+  "after-meal": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"103\" cy=\"74\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"96.6\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"109.4\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M98,79 Q103,84 108,79\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M85,108 Q103,92 121,108 Z\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"46\" r=\"15\" fill=\"#16a34a\"/><polyline points=\"155.25,46 160.5,51.7 169.2,40.75\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nghỉ nhẹ</text><text class=\"en\" x=\"103\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Rest lightly</text></g><rect x=\"210\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"297\" cy=\"74\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"290.6\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"303.4\" cy=\"72\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M292,79 Q297,84 302,79\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M279,108 Q297,92 315,108 Z\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"356\" cy=\"46\" r=\"15\" fill=\"#dc2626\"/><line x1=\"350\" y1=\"40\" x2=\"362\" y2=\"52\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"362\" y1=\"40\" x2=\"350\" y2=\"52\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chạy nhảy</text><text class=\"en\" x=\"297\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Running</text></g></svg>",
+   "alt": {
+    "vi": "Chia đôi: trái bạn ngồi nghỉ sau ăn có tích xanh, phải bạn chạy nhảy ngay có dấu X đỏ.",
+    "en": "Split panel: left sitting calmly after eating with green check; right running right after with red X."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Vì sao sau khi ăn cơm no, con không nên chạy nhảy mạnh ngay mà cần nghỉ ngơi nhẹ nhàng?",
+   "en": "Why should you rest gently after a full meal instead of running and jumping right away?"
+  },
+  "points": [
+   {
+    "vi": "Sau ăn, dạ dày cần nhiều máu để co bóp và tiêu hoá.",
+    "en": "After eating, the stomach needs blood to digest food well."
+   },
+   {
+    "vi": "Chạy nhảy ngay làm dạ dày bị xóc, dễ đau bụng và khó tiêu.",
+    "en": "Running right away shakes the stomach and causes tummy ache."
+   }
+  ],
+  "model": {
+   "vi": "Sau khi ăn, dạ dày cần tập trung máu để tiêu hoá thức ăn. Nếu chạy nhảy ngay, bụng dễ bị xóc đau và tiêu hoá kém đi.",
+   "en": "After eating, your stomach needs blood to digest food. Running right away shakes your stomach and can cause a stomachache."
+  },
+  "explain": {
+   "vi": "Nghỉ ngơi nhẹ sau bữa ăn giúp máu tập trung nuôi cơ quan tiêu hoá làm việc trơn tru.",
+   "en": "Resting gently after meals lets blood flow focus on helping your digestive organs work smoothly."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"14\" x2=\"200\" y2=\"206\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"100\" cy=\"48\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"76\" y=\"66\" width=\"48\" height=\"72\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M98,80 C116,80 118,112 96,114 C86,114 88,96 98,80 Z\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><circle cx=\"152\" cy=\"54\" r=\"18\" fill=\"#ea580c\"/><text x=\"152\" y=\"62\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ffffff\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngồi nghỉ sau ăn</text><text class=\"en\" x=\"100\" y=\"198\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Rest after meal</text></g><circle cx=\"300\" cy=\"48\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"300\" y1=\"64\" x2=\"290\" y2=\"112\" stroke=\"#ea580c\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"112\" x2=\"318\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"112\" x2=\"266\" y2=\"144\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chạy nhảy ngay</text><text class=\"en\" x=\"300\" y=\"198\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Run right away</text></g></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ vừa ăn xong đặt bát xuống.",
+    "en": "Child finishing a meal next to a full stomach with a question mark between resting and running."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

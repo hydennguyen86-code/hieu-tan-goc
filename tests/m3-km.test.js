@@ -61,7 +61,7 @@ test('mọi id duy nhất: câu hỏi, thẻ ôn, nhiệm vụ khám phá', () =
   const ids = allQuestions.map((q) => q.id)
     .concat(steps.review.cards.map((c) => c.id))
     .concat(steps.explore.tasks.map((t) => t.id));
-  assert.equal(ids.length, 3 + 7 + 4 + 8 + 4, 'số câu: 3 check + 7 practice + 4 apply, 8 thẻ, 4 task');
+  assert.equal(ids.length, 3 + 8 + 5 + 8 + 4, 'số câu: 3 check + 8 practice (gồm trò p-len-order) + 5 apply (gồm a-own), 8 thẻ, 4 task');
   assert.equal(new Set(ids).size, ids.length, 'duplicate id: ' + ids.filter((x, i) => ids.indexOf(x) !== i).join(','));
   ids.forEach((id) => assert.ok(/^[a-z0-9][a-z0-9-]*$/.test(id), id));
 });
@@ -447,14 +447,18 @@ test('mọi khẳng định “N đơn vị = M đơn vị” trong chữ đều
     if (Array.isArray(o)) return o.forEach((x, i) => walk(x, path + '[' + i + ']'));
     if (o && typeof o === 'object') Object.keys(o).forEach((k) => { if (k !== 'svg') walk(o[k], path ? path + '.' + k : k); });
   })(lesson, '');
-  const CLAIM = /^(\d[\d ]*)\s*(km|mm|m)\s*=\s*(\d[\d ]*)\s*(km|mm|m)$/;
+  // each side may be compound, e.g. "1 km 500 m = 1 500 m": the whole side is summed, not just its last part
+  const TERM = '\\d[\\d ]*\\s*(?:km|mm|m)';
+  const SIDE = TERM + '(?:\\s+' + TERM + ')?';
+  const CLAIMS = new RegExp('(' + SIDE + ')\\s*=\\s*(' + SIDE + ')\\b', 'g');
+  const sideMetres = (side) => Array.from(side.matchAll(/(\d[\d ]*)\s*(km|mm|m)/g), (t) => inMetres(num(t[1]), t[2])).reduce((a, b) => a + b, 0);
   const bad = []; let n = 0;
   strings.forEach(([path, s]) => {
     if (/Sai|sai|Chưa đúng|nhầm/.test(s)) return;   // câu chỉ rõ ngộ nhận được phép trích lại lời sai
-    (s.match(/(\d[\d ]*)\s*(km|mm|m)\s*=\s*(\d[\d ]*)\s*(km|mm|m)\b/g) || []).forEach((c) => {
-      const g = CLAIM.exec(c); n++;
-      if (inMetres(num(g[1]), g[2]) !== inMetres(num(g[3]), g[4])) bad.push(path + ': ' + c);
-    });
+    for (const g of s.matchAll(CLAIMS)) {
+      n++;
+      if (sideMetres(g[1]) !== sideMetres(g[2])) bad.push(path + ': ' + g[0]);
+    }
   });
   assert.ok(n >= 6, 'quét được ' + n + ' khẳng định đổi đơn vị trong bài');
   same(bad, []);

@@ -1,0 +1,17 @@
+b7-animal-exchange fig:p-fish  # chip chồng nhau, thiếu nhãn tên cơ quan (cần ≥3)
+b7-plant-transport fig:p-night  # hình chỉ có dấu ?, không có nhãn vi/en
+b7-water-nutrients fig:p-sweat  # hình không có nhãn chữ (chỉ dấu ?)
+b7-water-nutrients fig:p-error  # nhãn tiếng Việt cỡ 18, bài này cần ≥22
+b7-water-nutrients fig:a-thirst  # nhãn tiếng Việt cỡ 18, bài này cần ≥22
+b7-water-nutrients fig:a-breakfast  # chỉ 1 nhóm nhãn, nhãn đầu là dấu ?
+b7-water-nutrients open  # hình câu tự trả lời có nhãn tiếng Việt cỡ 18 (<22)
+b7-whole-body fig:p-cell-out  # nhãn tiếng Việt cỡ 18, bài này cần ≥22
+b7-whole-body fig:p-whole  # nhãn tiếng Việt cỡ 18, bài này cần ≥22
+b7-whole-body fig:a-water  # nhãn tiếng Việt cỡ 18, bài này cần ≥22
+b7-whole-body fig:a-fever  # nhãn tiếng Việt cỡ 18, bài này cần ≥22
+b7-whole-body card:r-whole  # nhãn tiếng Việt cỡ 18, bài này cần ≥22
+b7-whole-body card:r-levels  # nhãn chữ cỡ nhỏ hơn 22
+b7-whole-body open  # hình câu tự trả lời có nhãn tiếng Việt cỡ 18 (<22)
+b7-animal-exchange fig:p-water  # chỉ 1 nhãn tiếng Việt, bài này cần ≥3 tên cơ quan
+b7-animal-exchange fig:a-coal  # chỉ 1 nhãn tiếng Việt, bài này cần ≥3 tên cơ quan
+b7-animal-exchange open  # hình câu tự trả lời chỉ 1 nhãn tiếng Việt (bài cần ≥3)

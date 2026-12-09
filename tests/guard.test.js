@@ -100,7 +100,10 @@ test('mistake log: grouping, ranking, fixing, review cards, cap', () => {
 });
 
 test('skills: derived tags, radar needs enough samples, care axis reflects behaviour', () => {
-  const { KL } = load({ now: T0, lessons: ['p7-friction'] });
+  // the lesson as authored: skip the generated picture block (tools/hinh-tro-choi.js), so the derived tags stay the ones below
+  const { KL, run } = load({ now: T0 });
+  KL.extendLesson = () => {};
+  run('lessons/p7-friction/widgets.js'); run('lessons/p7-friction/lesson.js');
   const p = KL.store.profile('p7'), G = KL.guard, l = KL.lessons['p7-friction'];
   const q = (id) => KL.mastery.scoredQuestions(l).find((x) => x.id === id);
   assert.deepEqual(plain(G.skillsOf(q('p-number'), 'practice')), ['compute']);

@@ -84,6 +84,7 @@ test('all exercise answers, bilingual schema and choice uniqueness', () => {
   assert.equal(steps.hook.answer, 1);
   assert.deepEqual(plain(KL.validate.lesson(lesson)), []);
   for (const q of questions) {
+    if (['open', 'classify', 'order'].includes(q.type)) continue;   // drag games and own-words questions have no options
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id);
     assert.equal(new Set(q.options.map((o) => o.text.vi)).size, q.options.length, q.id);
   }

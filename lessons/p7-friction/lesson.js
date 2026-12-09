@@ -538,3 +538,126 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("p7-friction", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"184\" x2=\"380\" y2=\"184\" stroke=\"#92400e\" stroke-width=\"4\"/><circle cx=\"90\" cy=\"90\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"90\" y1=\"106\" x2=\"104\" y2=\"148\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"98\" y1=\"120\" x2=\"152\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"156\" y=\"54\" width=\"110\" height=\"130\" rx=\"6\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2.5\"/><line x1=\"102\" y1=\"74\" x2=\"144\" y2=\"74\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"152,74 144,77.6 144,70.4\" fill=\"#2563eb\"/><line x1=\"256\" y1=\"174\" x2=\"176\" y2=\"174\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-dasharray=\"5 4\"/><polygon points=\"168,174 176,170.4 176,177.6\" fill=\"#dc2626\"/><circle cx=\"320\" cy=\"120\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"320\" y=\"128\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+  "alt": {
+   "vi": "Học sinh đẩy tủ sách nặng sang phải nhưng tủ đứng im, dưới chân tủ có dấu hỏi lực cản.",
+   "en": "Student pushing a heavy bookcase right while it stays still, with a ? arrow underneath."
+  }
+ },
+ "figures": {
+  "p-slope": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"48,184 352,184 352,96\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><g transform=\"translate(200,140) rotate(-16.14)\"><rect x=\"-38\" y=\"-26\" width=\"76\" height=\"26\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"0\" y=\"-8\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#ffffff\">Sách</text><line x1=\"-74\" y1=\"-13\" x2=\"-42\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><line x1=\"42\" y1=\"-13\" x2=\"74\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/></g><circle cx=\"290\" cy=\"68\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"112\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sách nằm yên trên dốc</text><text class=\"en\" x=\"112\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Book still on slope</text></g></svg>",
+   "alt": {
+    "vi": "Quyển sách nằm yên trên mặt bàn nghiêng nhẹ, mũi tên nét đứt dọc mặt bàn kèm dấu hỏi.",
+    "en": "Book resting still on a tilted desk with a dashed arrow along the slope and ?."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"176\" x2=\"380\" y2=\"176\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"92\" cy=\"86\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"92\" y1=\"102\" x2=\"106\" y2=\"144\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"98\" y1=\"116\" x2=\"144\" y2=\"122\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"106\" y1=\"144\" x2=\"86\" y2=\"174\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"106\" y1=\"144\" x2=\"126\" y2=\"174\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"148\" y=\"102\" width=\"84\" height=\"74\" rx=\"6\" fill=\"#d97706\" fill-opacity=\"0.35\" stroke=\"#92400e\" stroke-width=\"2.5\"/><line x1=\"114\" y1=\"84\" x2=\"162\" y2=\"84\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"168,84 159,88 159,80\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"140\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e40af\">Lực đẩy</text><text class=\"en\" x=\"140\" y=\"71\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Push force</text></g><rect x=\"242\" y=\"38\" width=\"146\" height=\"92\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"315\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\">Thùng đứng yên:</text><text class=\"en\" x=\"315\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">Crate stays still:</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"315\" y=\"103\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#dc2626\">F<tspan dy=\"4\" font-size=\"12\">ms</tspan><tspan dy=\"-4\"> &gt; F</tspan><tspan dy=\"4\" font-size=\"12\">đẩy</tspan><tspan dy=\"-4\"> ?</tspan></text><text class=\"en\" x=\"315\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">Friction &gt; Push?</text></g></svg>",
+   "alt": {
+    "vi": "Nam đẩy thùng hàng đứng yên trên sàn kèm câu hỏi ma sát lớn hơn lực đẩy hay không.",
+    "en": "Nam pushing a stationary crate asking whether friction is greater than the push."
+   }
+  },
+  "p-double": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"20\" y1=\"166\" x2=\"184\" y2=\"166\" stroke=\"#64748b\" stroke-width=\"4\"/><rect x=\"34\" y=\"114\" width=\"76\" height=\"52\" rx=\"6\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"112\" y1=\"140\" x2=\"166\" y2=\"140\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"174,140 166,143.6 166,136.4\" fill=\"#2563eb\"/><text x=\"144\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">6 N</text><line x1=\"216\" y1=\"166\" x2=\"380\" y2=\"166\" stroke=\"#64748b\" stroke-width=\"4\"/><rect x=\"230\" y=\"114\" width=\"76\" height=\"52\" rx=\"6\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"230\" y=\"60\" width=\"76\" height=\"52\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"308\" y1=\"140\" x2=\"364\" y2=\"140\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"372,140 364,143.6 364,136.4\" fill=\"#ea580c\"/><text x=\"344\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">? N</text></svg>",
+   "alt": {
+    "vi": "Trái: 1 thùng cần lực kéo 6 N để trượt; phải: 2 thùng chồng nhau cần lực kéo ? N.",
+    "en": "Left: 1 box needs 6 N to slide; right: 2 stacked identical boxes need ? N."
+   }
+  },
+  "p-area": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"20\" y1=\"166\" x2=\"184\" y2=\"166\" stroke=\"#64748b\" stroke-width=\"4\"/><rect x=\"28\" y=\"128\" width=\"90\" height=\"38\" rx=\"4\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"120\" y1=\"148\" x2=\"167\" y2=\"148\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"174,148 167,151.2 167,144.9\" fill=\"#2563eb\"/><text x=\"148\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">?</text><line x1=\"216\" y1=\"166\" x2=\"380\" y2=\"166\" stroke=\"#64748b\" stroke-width=\"4\"/><rect x=\"256\" y=\"76\" width=\"38\" height=\"90\" rx=\"4\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"296\" y1=\"148\" x2=\"349\" y2=\"148\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"356,148 349,151.2 349,144.9\" fill=\"#ea580c\"/><text x=\"328\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Cùng một viên gạch trên sàn: trái đặt nằm mặt rộng, phải dựng đứng mặt hẹp cùng mũi tên kéo.",
+    "en": "Same brick on the same floor: flat wide face on left, narrow upright face on right, both with ? pull."
+   }
+  },
+  "p-number": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"24\" width=\"116\" height=\"82\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"142\" y=\"24\" width=\"116\" height=\"82\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"268\" y=\"24\" width=\"116\" height=\"82\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"74\" y=\"54\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">3 N</text><g class=\"bi-svg\"><text class=\"vi\" x=\"74\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Đứng yên</text><text class=\"en\" x=\"74\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Still</text></g><text x=\"200\" y=\"54\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">5 N</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" fill=\"#92400e\">Đứng yên</text><text class=\"en\" x=\"200\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Still</text></g><text x=\"326\" y=\"54\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">6 N</text><g class=\"bi-svg\"><text class=\"vi\" x=\"326\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Trượt</text><text class=\"en\" x=\"326\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Slides</text></g><rect x=\"52\" y=\"132\" width=\"296\" height=\"62\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Kéo 5 N → F<tspan dy=\"4\" font-size=\"13\">ms</tspan><tspan dy=\"-4\"> = ? N</tspan></text><text class=\"en\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Pull 5 N → friction = ? N</text></g></svg>",
+   "alt": {
+    "vi": "Ba thẻ kéo hộp: 3 N yên, 5 N yên, 6 N trượt; hỏi ma sát nghỉ lúc 5 N.",
+    "en": "Three pull cards: 3 N still, 5 N still, 6 N starts sliding; asks static friction at 5 N."
+   }
+  },
+  "a-rain": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"142\" width=\"368\" height=\"28\" rx=\"6\" fill=\"#93c5fd\"/><rect x=\"40\" y=\"124\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"48,124 55,114 73,114 79,124\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"51\" cy=\"142\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"75\" cy=\"142\" r=\"6\" fill=\"#1e293b\"/><rect x=\"280\" y=\"124\" width=\"46\" height=\"18\" rx=\"5\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><polygon points=\"288,124 295,114 313,114 319,124\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"291\" cy=\"142\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"315\" cy=\"142\" r=\"6\" fill=\"#1e293b\"/><line x1=\"101\" y1=\"134\" x2=\"265\" y2=\"134\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"94,134 101,137.2 101,130.9\" fill=\"#ea580c\"/><polygon points=\"272,134 265,137.2 265,130.9\" fill=\"#ea580c\"/><circle cx=\"184\" cy=\"84\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"184\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Đường mưa ướt</text><text class=\"en\" x=\"200\" y=\"211\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Wet rainy road</text></g></svg>",
+   "alt": {
+    "vi": "Xe đi dưới mưa trên đường ướt bóng, mũi tên khoảng cách tới xe trước kèm dấu hỏi.",
+    "en": "Vehicle riding in rain on a wet road with distance arrow to the vehicle ahead and ?."
+   }
+  },
+  "a-tread": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"44\" y=\"42\" width=\"112\" height=\"106\" rx=\"14\" fill=\"#334155\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"56\" y1=\"68\" x2=\"144\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"5\"/><line x1=\"56\" y1=\"96\" x2=\"144\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"5\"/><line x1=\"56\" y1=\"124\" x2=\"144\" y2=\"124\" stroke=\"#94a3b8\" stroke-width=\"5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Gai sâu</text><text class=\"en\" x=\"100\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Deep tread</text></g><rect x=\"244\" y=\"42\" width=\"112\" height=\"106\" rx=\"14\" fill=\"#475569\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><text x=\"300\" y=\"106\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#fde047\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Lốp mòn nhẵn</text><text class=\"en\" x=\"300\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Bald tyre</text></g></svg>",
+   "alt": {
+    "vi": "So sánh hai lốp xe trên đường ướt: trái có rãnh gai sâu, phải mòn nhẵn kèm dấu hỏi.",
+    "en": "Comparing two tyres on wet road: deep tread grooves on left, bald smooth tyre on right with ?."
+   }
+  }
+ },
+ "cards": {
+  "three-kinds": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"40\" width=\"114\" height=\"140\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"143\" y=\"40\" width=\"114\" height=\"140\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"272\" y=\"40\" width=\"114\" height=\"140\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"48\" y=\"64\" width=\"46\" height=\"40\" rx=\"4\" fill=\"#d97706\"/><rect x=\"170\" y=\"68\" width=\"46\" height=\"36\" rx=\"4\" fill=\"#ef4444\"/><line x1=\"220\" y1=\"86\" x2=\"242\" y2=\"86\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"248,86 242,88.7 242,83.3\" fill=\"#dc2626\"/><circle cx=\"329\" cy=\"86\" r=\"20\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"71\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">MS nghỉ</text><text class=\"en\" x=\"71\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Static</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">MS trượt</text><text class=\"en\" x=\"200\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Sliding</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"329\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">MS lăn</text><text class=\"en\" x=\"329\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Rolling</text></g></svg>",
+   "alt": {
+    "vi": "Ba loại ma sát: ma sát nghỉ, ma sát trượt và ma sát lăn.",
+    "en": "Three types of friction: static, sliding, and rolling."
+   }
+  },
+  "direction": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"162\" x2=\"380\" y2=\"162\" stroke=\"#64748b\" stroke-width=\"4\"/><rect x=\"144\" y=\"88\" width=\"112\" height=\"74\" rx=\"8\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2.5\"/><line x1=\"264\" y1=\"118\" x2=\"357\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"366,118 357,122.1 357,114\" fill=\"#2563eb\"/><line x1=\"136\" y1=\"152\" x2=\"43\" y2=\"152\" stroke=\"#ea580c\" stroke-width=\"4\"/><polygon points=\"34,152 43,148 43,156.1\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Chuyển động</text><text class=\"en\" x=\"316\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Motion</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"84\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Lực ma sát</text><text class=\"en\" x=\"84\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Friction</text></g></svg>",
+   "alt": {
+    "vi": "Thùng trượt sang phải: mũi tên xanh chỉ chiều chuyển động, mũi tên cam ngược chiều là ma sát.",
+    "en": "Sliding crate moving right with blue motion arrow and opposite orange friction arrow."
+   }
+  },
+  "change": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"32\" width=\"174\" height=\"156\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"210\" y=\"32\" width=\"174\" height=\"156\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Tăng ma sát</text><text class=\"en\" x=\"103\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">More friction</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#78350f\">Gai lốp, rãnh</text><text class=\"en\" x=\"103\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#78350f\">Tyre treads, grooves</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Giảm ma sát</text><text class=\"en\" x=\"297\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Less friction</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e3a8a\">Dầu mỡ, ổ bi</text><text class=\"en\" x=\"297\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e3a8a\">Oil, bearings</text></g></svg>",
+   "alt": {
+    "vi": "Trái: tăng ma sát bằng gai lốp, rãnh giày; phải: giảm ma sát bằng dầu mỡ, ổ bi.",
+    "en": "Left: increase friction with treads; right: reduce friction with oil and ball bearings."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Trên cùng một chiếc xe đạp, vì sao ở trục bánh xe người ta lắp ổ bi và tra dầu mỡ, còn ở bàn đạp và lốp xe lại làm nhiều rãnh khía?",
+   "en": "On the same bicycle, why do people put ball bearings and oil in the wheel axle, yet carve deep grooves into the pedals and tyres?"
+  },
+  "points": [
+   {
+    "vi": "Ở trục bánh, ma sát trượt làm mòn và tốn sức nên dùng ổ bi và dầu mỡ để giảm.",
+    "en": "At the axle, friction is harmful (causes wear and wasted effort), so bearings and oil reduce it."
+   },
+   {
+    "vi": "Ở lốp xe và bàn đạp, ma sát có lợi giúp bánh bám đường, không trượt chân khi đạp.",
+    "en": "On tyres and pedals, friction is useful for gripping the road and keeping feet from slipping."
+   },
+   {
+    "vi": "Do đó, tuỳ vị trí mà con người tìm cách tăng ma sát có lợi và giảm ma sát có hại.",
+    "en": "Thus people increase helpful friction and reduce harmful friction depending on the part."
+   }
+  ],
+  "model": {
+   "vi": "Ở trục bánh xe, ma sát làm cản trở chuyển động và mòn trục nên người ta lắp ổ bi (đổi ma sát trượt thành ma sát lăn) và tra dầu mỡ để giảm ma sát có hại. Còn ở lốp và bàn đạp, rãnh khía giúp tăng ma sát có lợi để xe bám đường, phanh ăn và không trượt chân.",
+   "en": "At the axle, friction resists motion and wears parts out, so ball bearings and oil reduce harmful friction. On tyres and pedals, grooves increase helpful friction so tyres grip the road and feet stay steady."
+  },
+  "explain": {
+   "vi": "Ma sát vừa có lợi vừa có hại; ta giảm ma sát ở bộ phận quay trượt và tăng ma sát ở chỗ cần bám chắc.",
+   "en": "Friction can be helpful or harmful; we reduce it in moving joints and increase it where grip is needed."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"110\" cy=\"110\" r=\"62\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"110\" cy=\"110\" r=\"24\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"96\" r=\"5\" fill=\"#475569\"/><circle cx=\"124\" cy=\"96\" r=\"5\" fill=\"#475569\"/><circle cx=\"96\" cy=\"124\" r=\"5\" fill=\"#475569\"/><circle cx=\"124\" cy=\"124\" r=\"5\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"110\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ổ bi tra dầu</text><text class=\"en\" x=\"110\" y=\"211\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Oiled bearing</text></g><circle cx=\"290\" cy=\"110\" r=\"62\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"3\"/><rect x=\"260\" y=\"72\" width=\"60\" height=\"76\" rx=\"10\" fill=\"#334155\"/><line x1=\"266\" y1=\"92\" x2=\"314\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"4\"/><line x1=\"266\" y1=\"112\" x2=\"314\" y2=\"112\" stroke=\"#94a3b8\" stroke-width=\"4\"/><line x1=\"266\" y1=\"132\" x2=\"314\" y2=\"132\" stroke=\"#94a3b8\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Gai lốp xe</text><text class=\"en\" x=\"290\" y=\"211\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Tyre tread</text></g></svg>",
+   "alt": {
+    "vi": "Xe đạp phóng to hai vòng tròn: ổ bi tra dầu ở trục bánh và rãnh gai trên lốp.",
+    "en": "Bicycle magnifying two spots: oiled wheel hub bearings and deep tyre treads."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

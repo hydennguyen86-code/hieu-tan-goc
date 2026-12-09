@@ -69,7 +69,8 @@ test('open-source batch 2: version, places, caps', () => {
   assert.match(b[i + 1].text.vi, /12 cm²/);
   assert.equal(S.practice.questions.length, 8);
   const a = S.apply.questions.map((q) => q.id);
-  assert.equal(a.length, 5);
+  assert.equal(a.length, 6);   // + the own-words question (type 'open') added last
+  assert.equal(a[5], 'a-own');
   assert.equal(a[a.indexOf('m3-pa-apply-cardboard') - 1], 'a-garden');
   ['a-garden', 'a-fence', 'a-tiles', 'a-units'].forEach((id) => assert.ok(a.includes(id), id));
 });

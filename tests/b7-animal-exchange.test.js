@@ -571,7 +571,7 @@ test('the multi list keeps exactly what the lesson taught', () => {
 });
 
 test('apply questions connect to the cell respiration lesson and to real life', () => {
-  assert.ok(apply.length >= 2 && apply.length <= 5, 'apply size ' + apply.length);
+  assert.ok(apply.length >= 2 && apply.filter((q) => q.type !== 'open').length <= 5 && apply.filter((q) => q.type === 'open').length <= 1, 'apply size ' + apply.length);
   const kinds = apply.map((q) => q.kind);
   assert.ok(kinds.includes('connect'), 'one connect question for the prerequisite');
   assert.ok(kinds.filter((k) => k === 'real-world').length >= 2, 'two real-life questions');

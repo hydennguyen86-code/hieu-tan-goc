@@ -685,3 +685,186 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("b7-photosynthesis", {
+ "figures": {
+  "p-soil-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"73.3,146.8 110.69999999999999,146.8 105.6,174 78.39999999999999,174\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"70.75\" y=\"141.70000000000002\" width=\"42.5\" height=\"5.95\" rx=\"2\" fill=\"#b45309\"/><line x1=\"92\" y1=\"141.70000000000002\" x2=\"92\" y2=\"100.9\" stroke=\"#15803d\" stroke-width=\"2.975\"/><ellipse cx=\"78.4\" cy=\"117.9\" rx=\"12.75\" ry=\"6.8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"105.6\" cy=\"111.10000000000002\" rx=\"12.75\" ry=\"6.8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"92\" cy=\"95.80000000000001\" rx=\"9.35\" ry=\"11.9\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text x=\"92\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">5 kg</text><line x1=\"144\" y1=\"126\" x2=\"204\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"212,126 204,129.6 204,122.4\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"178\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">+1 năm</text><text class=\"en\" x=\"178\" y=\"113\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">+1 year</text></g><polygon points=\"268.3,130.8 327.70000000000005,130.8 319.6,174 276.40000000000003,174\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"264.25\" y=\"122.70000000000002\" width=\"67.5\" height=\"9.450000000000001\" rx=\"2\" fill=\"#b45309\"/><line x1=\"298\" y1=\"122.70000000000002\" x2=\"298\" y2=\"57.900000000000006\" stroke=\"#15803d\" stroke-width=\"4.7250000000000005\"/><ellipse cx=\"276.4\" cy=\"84.9\" rx=\"20.25\" ry=\"10.8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"319.6\" cy=\"74.10000000000001\" rx=\"20.25\" ry=\"10.8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"298\" cy=\"49.80000000000001\" rx=\"14.850000000000001\" ry=\"18.900000000000002\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text x=\"298\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">≈ 5 kg</text><text x=\"360\" y=\"72\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Cây nhỏ trong chậu 5 kg đất sau 1 năm lớn hơn nhiều nhưng đất hầu như giữ nguyên.",
+    "en": "Small plant in 5 kg soil pot grows much larger after one year while soil mass stays nearly unchanged."
+   }
+  },
+  "p-lamp": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"30\" y=\"158\" width=\"44\" height=\"10\" rx=\"3\" fill=\"#475569\"/><line x1=\"52\" y1=\"158\" x2=\"52\" y2=\"98\" stroke=\"#475569\" stroke-width=\"4\"/><polygon points=\"52,90 86,78 86,114 52,102\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><line x1=\"94\" y1=\"54\" x2=\"34\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"26,54 36,59 36,49\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"110\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Kéo đèn ra xa</text><text class=\"en\" x=\"110\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Move lamp away</text></g><rect x=\"236\" y=\"52\" width=\"126\" height=\"114\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><path d=\"M298,160 L298,98 M298,136 L282,122 M298,122 L316,108\" stroke=\"#15803d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"292\" cy=\"84\" r=\"4\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><circle cx=\"308\" cy=\"72\" r=\"5\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Bọt khí: ?</text><text class=\"en\" x=\"298\" y=\"211\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Bubbles: ?</text></g></svg>",
+   "alt": {
+    "vi": "Cốc nước có cành rong nổi bọt khí, bên trái là đèn bàn có mũi tên kéo ra xa dần.",
+    "en": "Beaker with bubbling aquatic plant and a desk lamp on the left with an arrow pulling it farther away."
+   }
+  },
+  "p-stomata-count": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"152\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"34\" x2=\"100\" y2=\"186\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"24\" y1=\"110\" x2=\"176\" y2=\"110\" stroke=\"#15803d\" stroke-width=\"2\"/><text x=\"62\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">1 cm²</text><text x=\"138\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">?</text><text x=\"62\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">?</text><text x=\"138\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">?</text><rect x=\"196\" y=\"40\" width=\"188\" height=\"64\" rx=\"10\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">1 ô: 30 000</text><text class=\"en\" x=\"290\" y=\"86\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">1 sq: 30,000</text></g><rect x=\"196\" y=\"118\" width=\"188\" height=\"64\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"146\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">4 ô: ? khí khổng</text><text class=\"en\" x=\"290\" y=\"164\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">4 sq: ? stomata</text></g></svg>",
+   "alt": {
+    "vi": "Mảnh lá 2 × 2 ô 1 cm², một ô 30 000 khí khổng, bốn ô dấu hỏi.",
+    "en": "Leaf piece in a 2 by 2 grid of 1 cm² squares: one square has 30,000 stomata, four squares have ?."
+   }
+  }
+ },
+ "cards": {
+  "soil-myth": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"110\" y=\"138\" width=\"180\" height=\"32\" rx=\"6\" fill=\"#d97706\" fill-opacity=\"0.3\" stroke=\"#92400e\" stroke-width=\"2\"/><path d=\"M200,138 L200,72\" stroke=\"#15803d\" stroke-width=\"5\"/><ellipse cx=\"176\" cy=\"96\" rx=\"22\" ry=\"10\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.8\"/><ellipse cx=\"224\" cy=\"86\" rx=\"22\" ry=\"10\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.8\"/><path d=\"M200,138 L184,158 M200,138 L200,162 M200,138 L216,158\" stroke=\"#78350f\" stroke-width=\"2.2\"/><line x1=\"104\" y1=\"74\" x2=\"152\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"158,88 148,89 151,81\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"62\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">CO₂ khí trời</text><text class=\"en\" x=\"62\" y=\"79\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Air CO₂</text></g><line x1=\"306\" y1=\"154\" x2=\"228\" y2=\"154\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"220,154 229,158 229,150\" fill=\"#0284c7\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"344\" y=\"146\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Nước</text><text class=\"en\" x=\"344\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Water</text></g><circle cx=\"66\" cy=\"196\" r=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"58\" y1=\"188\" x2=\"74\" y2=\"204\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"215\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Không phải ăn đất để lớn</text><text class=\"en\" x=\"215\" y=\"210\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Does not eat soil to grow</text></g></svg>",
+   "alt": {
+    "vi": "Cây lớn chủ yếu nhờ CO2 không khí và nước, gạch chéo ý nghĩ ăn đất để lớn.",
+    "en": "Plant growing mainly from air CO2 and water, with eating soil crossed out."
+   }
+  },
+  "leaf-parts": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M110,118 C140,42 260,42 292,110 C252,166 144,166 110,118 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2.5\"/><line x1=\"110\" y1=\"118\" x2=\"286\" y2=\"110\" stroke=\"#166534\" stroke-width=\"3\"/><line x1=\"154\" y1=\"116\" x2=\"180\" y2=\"82\" stroke=\"#166534\" stroke-width=\"2\"/><line x1=\"196\" y1=\"114\" x2=\"224\" y2=\"80\" stroke=\"#166534\" stroke-width=\"2\"/><line x1=\"164\" y1=\"116\" x2=\"190\" y2=\"146\" stroke=\"#166534\" stroke-width=\"2\"/><line x1=\"210\" y1=\"113\" x2=\"236\" y2=\"142\" stroke=\"#166534\" stroke-width=\"2\"/><ellipse cx=\"242\" cy=\"96\" rx=\"7\" ry=\"4\" fill=\"#15803d\"/><ellipse cx=\"256\" cy=\"102\" rx=\"7\" ry=\"4\" fill=\"#15803d\"/><ellipse cx=\"182\" cy=\"154\" rx=\"8\" ry=\"4\" fill=\"#fef08a\" stroke=\"#166534\" stroke-width=\"1.5\"/><ellipse cx=\"204\" cy=\"154\" rx=\"8\" ry=\"4\" fill=\"#fef08a\" stroke=\"#166534\" stroke-width=\"1.5\"/><line x1=\"94\" y1=\"44\" x2=\"146\" y2=\"74\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"54\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Phiến lá</text><text class=\"en\" x=\"54\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Blade</text></g><line x1=\"304\" y1=\"44\" x2=\"222\" y2=\"84\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Gân lá</text><text class=\"en\" x=\"342\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Veins</text></g><line x1=\"312\" y1=\"176\" x2=\"256\" y2=\"102\" stroke=\"#334155\" stroke-width=\"1.8\"/><circle cx=\"256\" cy=\"102\" r=\"2.5\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lục lạp</text><text class=\"en\" x=\"342\" y=\"204\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Chloroplast</text></g><line x1=\"108\" y1=\"184\" x2=\"178\" y2=\"156\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"70\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Khí khổng</text><text class=\"en\" x=\"70\" y=\"204\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Stomata</text></g></svg>",
+   "alt": {
+    "vi": "Lát cắt lá cây chỉ phiến lá, gân lá dẫn nước, khí khổng lấy CO2 và lục lạp xanh.",
+    "en": "Leaf cross-section labelling blade, veins, stomata for CO2, and green chloroplasts."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-ps-garden-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi biện pháp trồng trọt vào đúng yếu tố quang hợp mà người nông dân đang điều chỉnh.",
+     "en": "Sort each farming practice under the photosynthesis factor that farmers are adjusting."
+    },
+    "explain": {
+     "vi": "Quang hợp phụ thuộc mạnh vào ánh sáng, nước, nhiệt độ và CO₂; mọi biện pháp trồng trọt đều nhằm giữ các yếu tố này ở mức thuận lợi nhất.",
+     "en": "Photosynthesis depends on light, water, temperature, and CO₂; farming practices aim to keep each factor in its best range."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Ánh sáng",
+       "en": "Light"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Nước",
+       "en": "Water"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Nhiệt độ",
+       "en": "Temperature"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Không gieo rau quá dày",
+       "en": "Avoid sowing vegetables too densely"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"162\" cy=\"30\" r=\"12\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"178\" y1=\"30\" x2=\"185\" y2=\"30\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"173\" y1=\"41\" x2=\"178\" y2=\"46\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"46\" x2=\"162\" y2=\"53\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"151\" y1=\"41\" x2=\"146\" y2=\"46\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"146\" y1=\"30\" x2=\"139\" y2=\"30\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"151\" y1=\"19\" x2=\"146\" y2=\"14\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"14\" x2=\"162\" y2=\"7\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"173\" y1=\"19\" x2=\"178\" y2=\"14\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"18\" y=\"96\" width=\"164\" height=\"24\" rx=\"6\" fill=\"#d97706\"/><circle cx=\"48\" cy=\"88\" r=\"14\" fill=\"#22c55e\"/><circle cx=\"100\" cy=\"88\" r=\"14\" fill=\"#22c55e\"/><circle cx=\"152\" cy=\"88\" r=\"14\" fill=\"#22c55e\"/></svg>",
+      "alt": {
+       "vi": "Luống rau trồng thưa đều để mọi lá đều đón ánh nắng.",
+       "en": "Spaced vegetable rows so every leaf receives sunlight."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Trồng khoảng cách hợp lí giúp các lá không che khuất nhau, đón đủ ánh sáng để quang hợp.",
+       "en": "Proper spacing keeps leaves from shading each other so they get enough light."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tưới ẩm luống rau sáng sớm",
+       "en": "Water vegetable beds early morning"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"30\" y=\"34\" width=\"44\" height=\"34\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"74\" y1=\"48\" x2=\"112\" y2=\"38\" stroke=\"#1d4ed8\" stroke-width=\"5\"/><line x1=\"116\" y1=\"46\" x2=\"128\" y2=\"82\" stroke=\"#38bdf8\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"/><line x1=\"124\" y1=\"42\" x2=\"146\" y2=\"82\" stroke=\"#38bdf8\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"/><circle cx=\"122\" cy=\"102\" r=\"14\" fill=\"#22c55e\"/><circle cx=\"152\" cy=\"102\" r=\"14\" fill=\"#22c55e\"/></svg>",
+      "alt": {
+       "vi": "Bình tưới phun nước đều lên luống rau xanh.",
+       "en": "Watering can spraying water evenly onto green vegetables."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Tưới nước cung cấp nguyên liệu cho quang hợp và giúp khí khổng mở ra đón CO₂.",
+       "en": "Watering supplies raw material for photosynthesis and helps stomata stay open."
+      }
+     },
+     {
+      "text": {
+       "vi": "Ủ rơm giữ ấm gốc cây",
+       "en": "Mulch roots with straw in cold"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"92\" y=\"40\" width=\"16\" height=\"68\" fill=\"#92400e\"/><circle cx=\"100\" cy=\"34\" r=\"22\" fill=\"#16a34a\"/><ellipse cx=\"100\" cy=\"108\" rx=\"46\" ry=\"14\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Gốc cây phủ lớp rơm vàng bảo vệ khỏi gió lạnh.",
+       "en": "Tree base covered with golden straw mulch against cold wind."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Ủ ấm gốc cây giúp duy trì nhiệt độ phù hợp để quang hợp không bị ngừng trệ khi trời quá lạnh.",
+       "en": "Mulching protects roots from cold so temperature stays suitable for photosynthesis."
+      }
+     },
+     {
+      "text": {
+       "vi": "Che lưới đen ngày nắng gắt",
+       "en": "Put shade netting in strong sun"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"162\" cy=\"26\" r=\"11\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"177\" y1=\"26\" x2=\"184\" y2=\"26\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"173\" y1=\"37\" x2=\"178\" y2=\"42\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"41\" x2=\"162\" y2=\"48\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"151\" y1=\"37\" x2=\"146\" y2=\"42\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"147\" y1=\"26\" x2=\"140\" y2=\"26\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"151\" y1=\"15\" x2=\"146\" y2=\"10\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"11\" x2=\"162\" y2=\"4\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"173\" y1=\"15\" x2=\"178\" y2=\"10\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"48\" width=\"148\" height=\"12\" rx=\"3\" fill=\"#334155\"/><line x1=\"34\" y1=\"60\" x2=\"34\" y2=\"116\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"166\" y1=\"60\" x2=\"166\" y2=\"116\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"106\" r=\"12\" fill=\"#22c55e\"/><circle cx=\"100\" cy=\"106\" r=\"12\" fill=\"#22c55e\"/><circle cx=\"130\" cy=\"106\" r=\"12\" fill=\"#22c55e\"/></svg>",
+      "alt": {
+       "vi": "Giàn lưới đen che nắng gắt phía trên vườn rau.",
+       "en": "Black shade net protecting a vegetable garden from harsh sun."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Che lưới giúp giảm cường độ ánh sáng quá mạnh làm cháy lá hoặc quá nóng.",
+       "en": "Shade netting softens overly intense sunlight that can stress or scorch leaves."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đắp đất giữ ẩm mùa khô",
+       "en": "Mound soil to hold moisture"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"100\" y1=\"98\" x2=\"100\" y2=\"38\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"82\" cy=\"56\" rx=\"14\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"118\" cy=\"50\" rx=\"14\" ry=\"7\" fill=\"#22c55e\"/><path d=\"M36,118 Q100,74 164,118 Z\" fill=\"#92400e\" stroke=\"#78350f\" stroke-width=\"2\"/><circle cx=\"76\" cy=\"106\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"122\" cy=\"104\" r=\"4\" fill=\"#38bdf8\"/></svg>",
+      "alt": {
+       "vi": "Gốc cây được vun đất ẩm kín quanh rễ.",
+       "en": "Plant base mounded with moist soil around the roots."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Giữ ẩm đất giúp rễ hút đủ nước liên tục cho quá trình quang hợp ở lá.",
+       "en": "Keeping soil moist lets roots supply water steadily for photosynthesis."
+      }
+     },
+     {
+      "text": {
+       "vi": "Làm nhà kính ấm mùa đông",
+       "en": "Use warm greenhouses in winter"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"32,118 32,64 100,26 168,64 168,118\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"26\" x2=\"100\" y2=\"118\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><circle cx=\"68\" cy=\"106\" r=\"11\" fill=\"#22c55e\"/><circle cx=\"100\" cy=\"106\" r=\"11\" fill=\"#22c55e\"/><circle cx=\"132\" cy=\"106\" r=\"11\" fill=\"#22c55e\"/></svg>",
+      "alt": {
+       "vi": "Nhà kính trồng rau xanh ấm áp giữa trời đông.",
+       "en": "Greenhouse sheltering green vegetables during winter."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Nhà kính giữ nhiệt độ ổn định ấm áp giúp cây quang hợp tốt trong mùa đông.",
+       "en": "Greenhouses maintain warm temperatures so crops photosynthesise well in winter."
+      }
+     }
+    ]
+   }
+  }
+ ]
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

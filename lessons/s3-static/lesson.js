@@ -238,3 +238,264 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* TODO: đối chiếu SGK TN&XH lớp 3 (không có trong máy) */
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-static", {
+ "optionPics": {
+  "p-thunder": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"32\" y=\"34\" width=\"136\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e293b\">2 km</text></svg>",
+    "alt": {
+     "vi": "Biển khoảng cách ghi lớn 2 km.",
+     "en": "Distance sign displaying 2 km."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"32\" y=\"34\" width=\"136\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e293b\">6 km</text></svg>",
+    "alt": {
+     "vi": "Biển khoảng cách ghi lớn 6 km.",
+     "en": "Distance sign displaying 6 km."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"32\" y=\"34\" width=\"136\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e293b\">18 km</text></svg>",
+    "alt": {
+     "vi": "Biển khoảng cách ghi lớn 18 km.",
+     "en": "Distance sign displaying 18 km."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "rub": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,86 144,86 158,112 142,120 136,108 136,144 52,144 52,108 46,120 30,112\" fill=\"#fda4af\" stroke=\"#be123c\" stroke-width=\"2\"/><path d=\"M60,100 L68,108 L76,100 L84,108 L92,100 L100,108 L108,100 L116,108 L124,100 M60,118 L68,126 L76,118 L84,126 L92,118 L100,126 L108,118 L116,126 L124,118\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"68\" width=\"96\" height=\"14\" rx=\"3\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><ellipse cx=\"100\" cy=\"64\" rx=\"18\" ry=\"10\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"1.8\"/><line x1=\"176\" y1=\"96\" x2=\"210\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"218,96 208,90 208,102\" fill=\"#64748b\"/><rect x=\"234\" y=\"64\" width=\"136\" height=\"16\" rx=\"3\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><rect x=\"256\" y=\"88\" width=\"18\" height=\"10\" transform=\"rotate(-12 256 88)\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"296\" y=\"86\" width=\"18\" height=\"10\" transform=\"rotate(8 296 86)\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"334\" y=\"90\" width=\"18\" height=\"10\" transform=\"rotate(-8 334 90)\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cọ xát làm vật hút mẩu giấy nhỏ</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Rubbing makes objects attract paper bits</text></g></svg>",
+   "alt": {
+    "vi": "Thước nhựa đã cọ áo len đưa gần làm mẩu giấy bay lên dính.",
+    "en": "Rubbed plastic ruler attracting paper bits upward, labeled Rub -> Static -> Attracts light bits."
+   }
+  },
+  "hair": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"96\" r=\"26\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"191.68\" cy=\"94\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"208.32\" cy=\"94\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M195,101 Q200,106 205,101\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M176.6,136 Q200,120 223.4,136 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M180,74 L154,44 M192,70 L182,36 M208,70 L218,36 M220,74 L246,44\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cùng nhiễm điện → Đẩy nhau</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Same charge → Repel</text></g></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ chải tóc bằng lược nhựa ngày hanh khô, các sợi tóc dựng xoè ra đẩy nhau.",
+    "en": "Child combing hair on a dry day with hair strands standing up and repelling each other."
+   }
+  },
+  "light": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(200,62) scale(1.35)\"><path d=\"M-32,8 A14,14 0 0,1 -26,-16 A18,18 0 0,1 8,-20 A16,16 0 0,1 32,-4 A12,12 0 0,1 26,12 L-28,12 Z\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"2,10 -10,32 0,32 -8,52 16,24 5,24 14,10\" fill=\"#facc15\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tia chớp: phóng điện mạnh</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Lightning: big electric spark</text></g></svg>",
+   "alt": {
+    "vi": "Đám mây dông đen phóng tia chớp sáng ngoằn ngoèo xuống đất ghi Tia chớp phóng điện mạnh.",
+    "en": "Dark storm cloud firing a bright zigzag lightning bolt labeled Lightning strong discharge."
+   }
+  },
+  "thunder": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"204,26 184,78 202,78 192,130 226,68 206,68\" fill=\"#facc15\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"204\" cy=\"78\" r=\"40\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,5\"/><circle cx=\"204\" cy=\"78\" r=\"58\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"6,5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sấm: tiếng không khí nổ</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Thunder: booming air sound</text></g></svg>",
+   "alt": {
+    "vi": "Tia chớp sáng loé kèm sóng âm tròn toả ra ghi Sấm tiếng không khí nổ.",
+    "en": "Lightning bolt with expanding sound wave rings labeled Thunder air boom sound."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-storm-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Khi ngoài trời có sấm sét, xếp mỗi chỗ trú vào đúng nhóm: an toàn hay nguy hiểm.",
+     "en": "During a thunderstorm, sort each shelter choice into safe or dangerous."
+    },
+    "explain": {
+     "vi": "Khi có dông sét, vào nhà kín hoặc xe kín ngay; tuyệt đối tránh cây to, bãi trống và mặt nước.",
+     "en": "Go inside a building or closed car in a storm; stay away from tall trees, open fields, and water."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "An toàn",
+       "en": "Safe"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Nguy hiểm",
+       "en": "Dangerous"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Vào nhà đóng cửa",
+       "en": "Stay inside house"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,32 C42,32 38,22 48,18 C52,10 68,10 74,18 C84,18 86,32 74,32 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"54\" y1=\"36\" x2=\"50\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"68\" y1=\"36\" x2=\"64\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"54,68 100,38 146,68\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"64\" y=\"68\" width=\"72\" height=\"44\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"90\" y=\"84\" width=\"20\" height=\"28\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/></svg>",
+      "alt": {
+       "vi": "Ngôi nhà kín cửa khi ngoài trời mưa sấm.",
+       "en": "A closed sturdy house during a thunderstorm."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Ở trong nhà kín, tránh xa cửa sổ và đồ điện là nơi trú sấm sét an toàn.",
+       "en": "Staying inside a closed house away from windows and plugs is safe."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đứng dưới cây to",
+       "en": "Stand under big tree"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,32 C42,32 38,22 48,18 C52,10 68,10 74,18 C84,18 86,32 74,32 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"54\" y1=\"36\" x2=\"50\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"68\" y1=\"36\" x2=\"64\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"154,16 144,34 154,34 148,50 166,28 156,28\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.4\"/><circle cx=\"116\" cy=\"58\" r=\"24\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><rect x=\"110\" y=\"80\" width=\"12\" height=\"32\" fill=\"#78350f\"/><circle cx=\"94\" cy=\"86\" r=\"8\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.5\"/><rect x=\"88\" y=\"94\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#60a5fa\"/></svg>",
+      "alt": {
+       "vi": "Một gốc cây lớn đứng lẻ loi ngoài đồng lúc có chớp.",
+       "en": "A lone tall tree in an open field during lightning."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Cây cao đứng một mình rất dễ bị sét đánh trúng nên cực kỳ nguy hiểm.",
+       "en": "Tall lone trees attract lightning easily and are very dangerous."
+      }
+     },
+     {
+      "text": {
+       "vi": "Bơi ở hồ rộng",
+       "en": "Swim in open lake"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,32 C42,32 38,22 48,18 C52,10 68,10 74,18 C84,18 86,32 74,32 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"134,16 124,34 134,34 128,50 146,28 136,28\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.4\"/><rect x=\"14\" y=\"76\" width=\"172\" height=\"46\" rx=\"8\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"2\"/><path d=\"M22,96 Q44,88 66,96 Q88,104 110,96 Q132,88 154,96 Q168,102 178,96\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"70\" r=\"11\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><path d=\"M74,80 Q84,68 90,78 M102,78 Q112,68 122,80\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Mặt hồ nước rộng ngoài trời dưới mây dông đen.",
+       "en": "Wide open lake under dark storm clouds."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Nước dẫn điện tốt nên bơi hay đứng gần mặt nước lúc có dông rất nguy hiểm.",
+       "en": "Water conducts electricity, making lakes very dangerous in a storm."
+      }
+     },
+     {
+      "text": {
+       "vi": "Ngồi trong xe kín",
+       "en": "Stay in closed car"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,32 C42,32 38,22 48,18 C52,10 68,10 74,18 C84,18 86,32 74,32 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"54\" y1=\"36\" x2=\"50\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"68\" y1=\"36\" x2=\"64\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M46,80 L62,54 L138,54 L154,80 Z\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"30\" y=\"78\" width=\"140\" height=\"28\" rx=\"7\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"66,58 98,58 98,76 54,76\" fill=\"#e0f2fe\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"104,58 134,58 146,76 104,76\" fill=\"#e0f2fe\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><circle cx=\"62\" cy=\"108\" r=\"13\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"108\" r=\"5\" fill=\"#cbd5e1\"/><circle cx=\"138\" cy=\"108\" r=\"13\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"138\" cy=\"108\" r=\"5\" fill=\"#cbd5e1\"/></svg>",
+      "alt": {
+       "vi": "Chiếc ô tô đóng kín cửa kính trên đường mưa.",
+       "en": "A car with closed windows on a rainy road."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Xe ô tô mui kim loại đóng kín cửa là nơi trú tạm an toàn khi gặp dông.",
+       "en": "A closed metal-roof car protects you safely during a thunderstorm."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-static-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp bốn bước làm thí nghiệm thước nhựa hút giấy vụn theo đúng thứ tự.",
+     "en": "Order the four steps to make a plastic ruler pick up paper bits."
+    },
+    "explain": {
+     "vi": "Xé giấy nhỏ → cọ thước vào len cho nhiễm điện → đưa gần giấy → giấy bị hút bật lên.",
+     "en": "Tear tiny paper -> rub ruler on wool -> hold near paper -> paper jumps up."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Xé giấy thật nhỏ",
+       "en": "Tear tiny paper bits"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"104\" x2=\"180\" y2=\"104\" stroke=\"#92400e\" stroke-width=\"4\"/><rect x=\"44\" y=\"88\" width=\"22\" height=\"12\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"88\" y=\"88\" width=\"22\" height=\"12\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"132\" y=\"88\" width=\"22\" height=\"12\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Vài mẩu giấy vụn nhỏ rải trên mặt bàn.",
+       "en": "Small torn paper bits scattered on a table."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cọ thước lên len",
+       "en": "Rub ruler on wool"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"50,62 150,62 164,88 148,96 142,84 142,118 58,118 58,84 52,96 36,88\" fill=\"#fda4af\" stroke=\"#be123c\" stroke-width=\"2\"/><path d=\"M68,76 L76,84 L84,76 L92,84 L100,76 L108,84 L116,76 L124,84 L132,76 M68,94 L76,102 L84,94 L92,102 L100,94 L108,102 L116,94 L124,102 L132,94\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"46\" width=\"108\" height=\"14\" rx=\"3\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><path d=\"M90,46 L90,34 C90,28 96,28 96,34 L96,42 L99,32 C99,26 105,26 105,32 L105,42 L108,33 C108,27 114,27 114,33 L114,42 L117,36 C117,31 122,31 122,36 L122,48 L90,48 Z\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"1.8\"/><path d=\"M64,20 L136,20\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"58,20 66,16 66,24\" fill=\"#64748b\"/><polygon points=\"142,20 134,16 134,24\" fill=\"#64748b\"/></svg>",
+      "alt": {
+       "vi": "Bàn tay cọ nhanh chiếc thước nhựa lên áo len.",
+       "en": "Rubbing a plastic ruler briskly on a wool sweater."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đưa thước gần giấy",
+       "en": "Hold ruler near bits"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"38\" y=\"42\" width=\"124\" height=\"18\" rx=\"4\" fill=\"#60a5fa\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"100\" y1=\"64\" x2=\"100\" y2=\"80\" stroke=\"#94a3b8\" stroke-width=\"3\"/><polygon points=\"100,88 96.4,80 103.6,80\" fill=\"#16a34a\"/><rect x=\"58\" y=\"96\" width=\"20\" height=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"118\" y=\"96\" width=\"20\" height=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></svg>",
+      "alt": {
+       "vi": "Thước nhựa đưa sát phía trên các mẩu giấy.",
+       "en": "Holding the rubbed plastic ruler close above paper bits."
+      }
+     },
+     {
+      "text": {
+       "vi": "Giấy bay lên dính",
+       "en": "Paper jumps up"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"38\" y=\"46\" width=\"124\" height=\"18\" rx=\"4\" fill=\"#60a5fa\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"58\" y=\"66\" width=\"20\" height=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"92\" y=\"66\" width=\"20\" height=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"124\" y=\"66\" width=\"20\" height=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></svg>",
+      "alt": {
+       "vi": "Các mẩu giấy nhỏ bật lên bám vào thước nhựa.",
+       "en": "Paper bits jumping up and sticking to the plastic ruler."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Trước hết chuẩn bị những mẩu giấy vụn thật nhỏ và nhẹ trên bàn khô.",
+     "en": "First prepare tiny, light bits of dry paper on the desk."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Đang chơi đá bóng ngoài sân rộng thì trời nổi mây đen và loé tia chớp. Con cần làm gì ngay? Tránh đứng ở đâu?",
+   "en": "Dark clouds and lightning flash while you play soccer on an open field. What must you do right away? Where should you avoid?"
+  },
+  "points": [
+   {
+    "vi": "Dừng chơi ngay và chạy nhanh vào trong nhà kín an toàn.",
+    "en": "Stop playing right away and go inside a closed building."
+   },
+   {
+    "vi": "Không đứng trú dưới gốc cây to hay giữa sân trống.",
+    "en": "Never shelter under tall trees or stay out on the open field."
+   }
+  ],
+  "model": {
+   "vi": "Con dừng đá bóng ngay và đi nhanh vào trong nhà kín. Con tránh gốc cây cao và sân trống vì rất dễ bị sét đánh.",
+   "en": "I stop playing right away and go inside a closed building. I never shelter under a tall tree or stay on the open field because lightning can strike."
+  },
+  "explain": {
+   "vi": "Sét thường đánh vào vật cao nhô lên ở bãi trống như cây to hoặc người đứng giữa sân.",
+   "en": "Lightning often strikes the tallest point in an open area, like a lone tree or a person on a field."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><g transform=\"translate(200,44) scale(0.9)\"><path d=\"M-32,8 A14,14 0 0,1 -26,-16 A18,18 0 0,1 8,-20 A16,16 0 0,1 32,-4 A12,12 0 0,1 26,12 L-28,12 Z\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"2,10 -10,32 0,32 -8,52 16,24 5,24 14,10\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"1.8\"/></g><g transform=\"translate(84,146) scale(1.1)\"><rect x=\"-6\" y=\"4\" width=\"12\" height=\"30\" rx=\"3\" fill=\"#92400e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-12\" r=\"22\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/></g><polygon points=\"274,136 324,98 374,136\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><rect x=\"286\" y=\"136\" width=\"76\" height=\"52\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"152\" r=\"24\" fill=\"#ea580c\"/><text x=\"200\" y=\"161\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Sân bóng rộng có mây đen, tia chớp.",
+    "en": "Open field with storm cloud, lightning, a lone tall tree, and a nearby house with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

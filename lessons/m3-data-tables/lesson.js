@@ -428,3 +428,119 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-data-tables", {
+ "figures": {
+  "p-add": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"22\" y=\"30\" width=\"234\" height=\"156\" rx=\"12\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"30\" x2=\"100\" y2=\"186\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"178\" y1=\"30\" x2=\"178\" y2=\"186\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"22\" y1=\"82\" x2=\"256\" y2=\"82\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"22\" y1=\"134\" x2=\"256\" y2=\"134\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"139\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">Sáng</text><text x=\"217\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Chiều</text><text x=\"61\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Táo</text><text x=\"139\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4</text><text x=\"217\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2</text><text x=\"61\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#d97706\">Chuối</text><text x=\"139\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"217\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5</text><circle cx=\"332\" cy=\"96\" r=\"22\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M332,74 Q338,60 348,64\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3\"/><line x1=\"304\" y1=\"96\" x2=\"272\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"264,96 272,92.4 272,99.6\" fill=\"#dc2626\"/><circle cx=\"332\" cy=\"160\" r=\"20\" fill=\"#ea580c\"/><text x=\"332\" y=\"168\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bảng Táo, Chuối theo Sáng, Chiều và 1 quả táo thêm vào",
+    "en": "Fruit table (Apple, Banana x Morning, Afternoon) with 1 extra apple"
+   }
+  },
+  "a-diff": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"22\" y=\"22\" width=\"240\" height=\"176\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"22\" y1=\"66\" x2=\"262\" y2=\"66\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"110\" x2=\"262\" y2=\"110\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"154\" x2=\"262\" y2=\"154\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"100\" y=\"52\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Phở</text><text x=\"220\" y=\"52\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">12</text><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bún riêu</text><text x=\"220\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">8</text><text x=\"100\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cơm tấm</text><text x=\"220\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">10</text><text x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hủ tiếu</text><text x=\"220\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">6</text><line x1=\"286\" y1=\"55\" x2=\"286\" y2=\"85\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"286,48 282.9,55 289.2,55\" fill=\"#ea580c\"/><polygon points=\"286,92 282.9,85 289.2,85\" fill=\"#ea580c\"/><circle cx=\"340\" cy=\"70\" r=\"24\" fill=\"#ea580c\"/><text x=\"340\" y=\"79\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bảng bình chọn Phở 12, Bún riêu 8, Cơm tấm 10, Hủ tiếu 6",
+    "en": "Food vote table: Pho 12, Bun rieu 8, Com tam 10, Hu tieu 6"
+   }
+  }
+ },
+ "optionPics": {
+  "p-add": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"4\" y=\"14\" width=\"192\" height=\"112\" rx=\"8\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"132\" y=\"54\" width=\"64\" height=\"36\" fill=\"#cbd5e1\"/><line x1=\"68\" y1=\"14\" x2=\"68\" y2=\"126\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"132\" y1=\"14\" x2=\"132\" y2=\"126\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"4\" y1=\"54\" x2=\"196\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"4\" y1=\"90\" x2=\"196\" y2=\"90\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"100\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sáng</text><text x=\"164\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chiều</text><text x=\"36\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Táo</text><text x=\"36\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chuối</text><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4</text><text x=\"164\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2</text><text x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"164\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">5</text></svg>",
+    "alt": {
+     "vi": "Bảng tô nổi ô Táo - Chiều",
+     "en": "Table highlighting Apple - Afternoon cell"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"4\" y=\"14\" width=\"192\" height=\"112\" rx=\"8\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"68\" y=\"54\" width=\"64\" height=\"36\" fill=\"#cbd5e1\"/><line x1=\"68\" y1=\"14\" x2=\"68\" y2=\"126\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"132\" y1=\"14\" x2=\"132\" y2=\"126\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"4\" y1=\"54\" x2=\"196\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"4\" y1=\"90\" x2=\"196\" y2=\"90\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"100\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sáng</text><text x=\"164\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chiều</text><text x=\"36\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Táo</text><text x=\"36\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chuối</text><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4</text><text x=\"164\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2</text><text x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"164\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">5</text></svg>",
+    "alt": {
+     "vi": "Bảng tô nổi ô Táo - Sáng",
+     "en": "Table highlighting Apple - Morning cell"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"4\" y=\"14\" width=\"192\" height=\"112\" rx=\"8\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"68\" y=\"90\" width=\"64\" height=\"36\" fill=\"#cbd5e1\"/><line x1=\"68\" y1=\"14\" x2=\"68\" y2=\"126\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"132\" y1=\"14\" x2=\"132\" y2=\"126\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"4\" y1=\"54\" x2=\"196\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"4\" y1=\"90\" x2=\"196\" y2=\"90\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"100\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sáng</text><text x=\"164\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chiều</text><text x=\"36\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Táo</text><text x=\"36\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chuối</text><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4</text><text x=\"164\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2</text><text x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"164\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">5</text></svg>",
+    "alt": {
+     "vi": "Bảng tô nổi ô Chuối - Sáng",
+     "en": "Table highlighting Banana - Morning cell"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "r-cell": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"40\" y=\"32\" width=\"180\" height=\"156\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><rect x=\"42\" y=\"84\" width=\"176\" height=\"52\" fill=\"#ffffff\" opacity=\"0.7\"/><rect x=\"100\" y=\"34\" width=\"60\" height=\"152\" fill=\"#ffffff\" opacity=\"0.7\"/><rect x=\"100\" y=\"84\" width=\"60\" height=\"52\" fill=\"#d97706\" opacity=\"0.55\"/><text x=\"130\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 ô</text><g class=\"bi-svg\"><text class=\"vi\" x=\"312\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Giao 1 ô</text><text class=\"en\" x=\"312\" y=\"125\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1 cell</text></g></svg>",
+   "alt": {
+    "vi": "Bảng 3x3 có 1 hàng và 1 cột giao nhau tại 1 ô",
+    "en": "3x3 table showing 1 row and 1 column intersecting at 1 cell"
+   }
+  },
+  "r-labels": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"48\" y=\"46\" width=\"180\" height=\"126\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><rect x=\"138\" y=\"108\" width=\"90\" height=\"64\" fill=\"#ffffff\"/><text x=\"183\" y=\"86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sáng</text><text x=\"92\" y=\"148\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Táo</text><text x=\"183\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">4</text><g class=\"bi-svg\"><text class=\"vi\" x=\"314\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đọc 2 tên</text><text class=\"en\" x=\"314\" y=\"125\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Read labels</text></g></svg>",
+   "alt": {
+    "vi": "Bảng chỉ mũi tên vào tên hàng và tên cột",
+    "en": "Table pointing to row header and column header"
+   }
+  },
+  "r-across": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"34\" y=\"62\" width=\"224\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"76\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Táo</text><text x=\"148\" y=\"98\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">4</text><text x=\"218\" y=\"98\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">2</text><line x1=\"155\" y1=\"144\" x2=\"211\" y2=\"144\" stroke=\"#94a3b8\" stroke-width=\"3\"/><polygon points=\"148,144 155,147.2 155,140.9\" fill=\"#16a34a\"/><polygon points=\"218,144 211,147.2 211,140.9\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đọc ngang</text><text class=\"en\" x=\"328\" y=\"113\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Across row</text></g></svg>",
+   "alt": {
+    "vi": "Hàng ngang Táo so sánh 4 và 2",
+    "en": "Apple row comparing 4 and 2 across"
+   }
+  },
+  "r-total": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"78\" y=\"24\" width=\"96\" height=\"172\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"126\" y=\"58\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">2</text><text x=\"126\" y=\"104\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">+ 5</text><line x1=\"90\" y1=\"126\" x2=\"162\" y2=\"126\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"126\" y=\"168\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">= 7</text><g class=\"bi-svg\"><text class=\"vi\" x=\"292\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cộng dọc</text><text class=\"en\" x=\"292\" y=\"125\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Sum column</text></g></svg>",
+   "alt": {
+    "vi": "Cột dọc Chiều cộng 2 + 5 = 7",
+    "en": "Afternoon column summing 2 + 5 = 7"
+   }
+  },
+  "r-tally": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"96\" y1=\"82\" x2=\"96\" y2=\"138\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"107\" y1=\"82\" x2=\"107\" y2=\"138\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"118\" y1=\"82\" x2=\"118\" y2=\"138\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"129\" y1=\"82\" x2=\"129\" y2=\"138\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"133\" x2=\"134\" y2=\"87\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"186\" y=\"118\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">= 5</text><g class=\"bi-svg\"><text class=\"vi\" x=\"302\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 bó = 5</text><text class=\"en\" x=\"302\" y=\"125\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1 bundle = 5</text></g></svg>",
+   "alt": {
+    "vi": "Bó 5 vạch kiểm đếm bằng 5",
+    "en": "Bundle of 5 tally marks equals 5"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Mai ghi 2 bó vạch kiểm đếm (mỗi bó 5) và 3 vạch rời. Có mấy bạn thích cam? Con tính nhanh thế nào?",
+   "en": "Mai tallies orange votes with 2 crossed groups of 5 and 3 single marks. How many students in total? How do you count fast?"
+  },
+  "points": [
+   {
+    "vi": "Có tất cả 13 bạn thích cam.",
+    "en": "There are 13 students who like oranges."
+   },
+   {
+    "vi": "Đếm theo nhóm 5: hai nhóm là 10, cộng thêm 3 vạch lẻ là 13.",
+    "en": "Count by fives: two groups make 10, plus 3 extra marks makes 13."
+   }
+  ],
+  "model": {
+   "vi": "Có tất cả 13 bạn. Mỗi bó gạch chéo là 5 bạn nên 2 bó là 10 bạn. Cộng thêm 3 vạch lẻ nữa được 13 bạn.",
+   "en": "There are 13 students. Each crossed bundle is 5, so 2 bundles make 10. Adding 3 single marks gives 13 students."
+  },
+  "explain": {
+   "vi": "Nhóm vạch kiểm đếm 5 giúp con đếm nhanh bằng phép nhân hoặc đếm nhảy 5, ít bị nhầm.",
+   "en": "Bundling tallies in fives lets you count fast by 5s with fewer mistakes."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"44\" y1=\"76\" x2=\"44\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"76\" x2=\"55\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"76\" x2=\"66\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"77\" y1=\"76\" x2=\"77\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"39\" y1=\"127\" x2=\"82\" y2=\"81\" stroke=\"#ea580c\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"124\" y1=\"76\" x2=\"124\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"135\" y1=\"76\" x2=\"135\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"146\" y1=\"76\" x2=\"146\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"157\" y1=\"76\" x2=\"157\" y2=\"132\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"119\" y1=\"127\" x2=\"162\" y2=\"81\" stroke=\"#ea580c\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"210\" y1=\"76\" x2=\"210\" y2=\"132\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"226\" y1=\"76\" x2=\"226\" y2=\"132\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"242\" y1=\"76\" x2=\"242\" y2=\"132\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"266\" y1=\"104\" x2=\"298\" y2=\"104\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"306,104 298,107.6 298,100.4\" fill=\"#ea580c\"/><circle cx=\"344\" cy=\"104\" r=\"24\" fill=\"#ea580c\"/><text x=\"344\" y=\"113\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Hai bó 5 vạch kiểm đếm và 3 vạch rời",
+    "en": "Two bundles of 5 tallies and 3 single marks"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

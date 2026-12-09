@@ -56,9 +56,11 @@ test('every step exists and practice covers the kinds the validator demands', ()
   assert.ok(kinds.includes('connect'), 'has connect (the lesson has prerequisites)');
   assert.ok(kinds.filter((k) => k === 'compute').length <= 2, 'at most 2 compute, got ' + kinds.join(','));
   assert.equal(steps.practice.questions.length >= 4 && steps.practice.questions.length <= 8, true, 'practice size');
-  assert.equal(steps.apply.questions.length >= 2 && steps.apply.questions.length <= 5, true, 'apply size');
-  assert.equal(steps.practice.questions.map((q) => q.id).join(','), 'p-parts,p-myth,p-apex,p-base,p-eq,p-multi,p-connect');
-  assert.equal(steps.apply.questions.map((q) => q.id).join(','), 'a-fold,a-missing,a-cake,a-roof');
+  const applyScored = steps.apply.questions.filter((q) => q.type !== 'open');
+  assert.equal(applyScored.length >= 2 && applyScored.length <= 5, true, 'apply size');
+  assert.ok(steps.apply.questions.length - applyScored.length <= 1, 'at most one own-words question');
+  assert.equal(steps.practice.questions.map((q) => q.id).join(','), 'p-parts,p-myth,p-apex,p-base,p-eq,p-multi,p-connect,p-iso-sort');
+  assert.equal(steps.apply.questions.map((q) => q.id).join(','), 'a-fold,a-missing,a-cake,a-roof,a-fold-order,a-own');
   assert.equal(steps.review.cards.map((c) => c.id).join(','), 'parts,property,converse,equilateral,right-iso,bisector,not-bisector,compass');
 });
 

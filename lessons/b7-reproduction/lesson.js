@@ -819,3 +819,105 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("b7-reproduction", {
+ "figures": {
+  "p-cutting-colour": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"80\" y1=\"168\" x2=\"80\" y2=\"86\" stroke=\"#15803d\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"72\" r=\"22\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"60\" y1=\"126\" x2=\"100\" y2=\"126\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><line x1=\"114\" y1=\"126\" x2=\"160\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"168,126 160,129.6 160,122.4\" fill=\"#2563eb\"/><polygon points=\"194,154 246,154 240,188 200,188\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"220\" y1=\"154\" x2=\"220\" y2=\"96\" stroke=\"#15803d\" stroke-width=\"4\"/><circle cx=\"220\" cy=\"78\" r=\"22\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><text x=\"220\" y=\"86\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"266\" y=\"54\" width=\"118\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"325\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Hoa trắng?</text><text class=\"en\" x=\"325\" y=\"101\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">White rose?</text></g></svg>",
+   "alt": {
+    "vi": "Cành hoa hồng đỏ được cắt giâm thành cây con, bông hoa mới để trắng có dấu hỏi.",
+    "en": "Red rose cutting planted into a new pot with an uncoloured bud and a question mark."
+   }
+  },
+  "p-animal-asexual": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"24\" width=\"360\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"50\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Mọi động vật đều cần bố mẹ?</text><text class=\"en\" x=\"200\" y=\"69\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Do all animals need two parents?</text></g><circle cx=\"84\" cy=\"148\" r=\"34\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"148\" r=\"34\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><circle cx=\"316\" cy=\"148\" r=\"34\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"84\" y=\"156\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e40af\">?</text><text x=\"200\" y=\"156\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#166534\">?</text><text x=\"316\" y=\"156\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#92400e\">?</text></svg>",
+   "alt": {
+    "vi": "Câu hỏi của Hà về bố mẹ ở động vật, kèm 3 bóng sinh vật dấu hỏi.",
+    "en": "Ha asking if all animals need two parents next to three small organism silhouettes with question marks."
+   }
+  },
+  "p-no-bees": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"36\" y1=\"162\" x2=\"146\" y2=\"92\" stroke=\"#78350f\" stroke-width=\"5\"/><circle cx=\"88\" cy=\"110\" r=\"14\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"94\" r=\"14\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"126\" r=\"12\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><ellipse cx=\"204\" cy=\"74\" rx=\"16\" ry=\"10\" fill=\"#facc15\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"184\" y1=\"54\" x2=\"224\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"224\" y1=\"54\" x2=\"184\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"176\" y1=\"134\" x2=\"240\" y2=\"134\" stroke=\"#475569\" stroke-width=\"3\"/><polygon points=\"248,134 240,137.6 240,130.4\" fill=\"#475569\"/><circle cx=\"316\" cy=\"134\" r=\"38\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><text x=\"316\" y=\"144\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Chùm quả?</text><text class=\"en\" x=\"316\" y=\"211\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Fruit cluster?</text></g></svg>",
+   "alt": {
+    "vi": "Cành hoa nhãn nở nhưng biểu tượng ong bướm bị gạch chéo đỏ, mũi tên sang chùm quả dấu hỏi.",
+    "en": "Blooming longan branch with crossed-out bee icon pointing to a question-mark future fruit cluster."
+   }
+  },
+  "p-fruit-from": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M148,148 Q128,116 148,88 Q168,116 148,148 Z\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"2\"/><ellipse cx=\"148\" cy=\"126\" rx=\"14\" ry=\"18\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"148\" cy=\"126\" r=\"6\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><path d=\"M134,132 C100,110 98,64 128,60 C138,84 138,110 134,132 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2\"/><path d=\"M162,132 C196,110 198,64 168,60 C158,84 158,110 162,132 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2\"/><path d=\"M134,144 L108,158 L138,154 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><path d=\"M162,144 L188,158 L158,154 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><line x1=\"148\" y1=\"152\" x2=\"148\" y2=\"188\" stroke=\"#15803d\" stroke-width=\"4\"/><line x1=\"86\" y1=\"42\" x2=\"116\" y2=\"74\" stroke=\"#334155\" stroke-width=\"1.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"54\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9d174d\">Cánh hoa</text><text class=\"en\" x=\"54\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9d174d\">Petal</text></g><line x1=\"88\" y1=\"118\" x2=\"136\" y2=\"122\" stroke=\"#334155\" stroke-width=\"1.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"52\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Bầu nhuỵ</text><text class=\"en\" x=\"52\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Ovary</text></g><line x1=\"94\" y1=\"184\" x2=\"124\" y2=\"154\" stroke=\"#334155\" stroke-width=\"1.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"56\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Đài hoa</text><text class=\"en\" x=\"56\" y=\"202\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Sepal</text></g><line x1=\"226\" y1=\"126\" x2=\"156\" y2=\"126\" stroke=\"#334155\" stroke-width=\"1.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"248\" y=\"120\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Noãn</text><text class=\"en\" x=\"248\" y=\"136\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Ovule</text></g><line x1=\"274\" y1=\"106\" x2=\"304\" y2=\"106\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"312,106 303,110 303,102\" fill=\"#2563eb\"/><circle cx=\"348\" cy=\"108\" r=\"28\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2.5\"/><text x=\"348\" y=\"117\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ffffff\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"348\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Quả</text><text class=\"en\" x=\"348\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">Fruit</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ cắt dọc bông hoa ghi rõ bầu nhuỵ, noãn, cánh hoa, đài hoa và quả có dấu hỏi.",
+    "en": "Flower cross-section labelling ovary, ovule, petal, sepal, next to a fruit with a question mark."
+   }
+  },
+  "a-graft": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"108\" y=\"126\" width=\"28\" height=\"72\" rx=\"4\" fill=\"#92400e\"/><rect x=\"114\" y=\"54\" width=\"16\" height=\"72\" rx=\"4\" fill=\"#16a34a\"/><rect x=\"104\" y=\"118\" width=\"36\" height=\"14\" rx=\"3\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/><ellipse cx=\"94\" cy=\"74\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><ellipse cx=\"150\" cy=\"68\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"56\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#78350f\">Gốc bưởi</text><text class=\"en\" x=\"56\" y=\"183\" text-anchor=\"middle\" font-size=\"14\" fill=\"#78350f\">Pomelo</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"222\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Cành cam</text><text class=\"en\" x=\"222\" y=\"81\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Orange</text></g><line x1=\"176\" y1=\"114\" x2=\"252\" y2=\"114\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"260,114 252,117.6 252,110.4\" fill=\"#ea580c\"/><circle cx=\"318\" cy=\"114\" r=\"34\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"318\" y=\"124\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Gốc bưởi ghép cành cam ngọt phía trên, mũi tên chỉ ra quả kèm dấu hỏi.",
+    "en": "Pomelo rootstock grafted with sweet orange scion, arrow pointing to a question-mark fruit."
+   }
+  },
+  "a-dragon": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"188\" rx=\"12\" fill=\"#1e293b\"/><line x1=\"24\" y1=\"62\" x2=\"376\" y2=\"62\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"94\" cy=\"76\" r=\"12\" fill=\"#fde047\"/><circle cx=\"200\" cy=\"76\" r=\"12\" fill=\"#fde047\"/><circle cx=\"306\" cy=\"76\" r=\"12\" fill=\"#fde047\"/><rect x=\"86\" y=\"122\" width=\"16\" height=\"68\" fill=\"#64748b\"/><ellipse cx=\"94\" cy=\"118\" rx=\"28\" ry=\"12\" fill=\"#22c55e\"/><rect x=\"192\" y=\"122\" width=\"16\" height=\"68\" fill=\"#64748b\"/><ellipse cx=\"200\" cy=\"118\" rx=\"28\" ry=\"12\" fill=\"#22c55e\"/><rect x=\"298\" y=\"122\" width=\"16\" height=\"68\" fill=\"#64748b\"/><ellipse cx=\"306\" cy=\"118\" rx=\"28\" ry=\"12\" fill=\"#22c55e\"/><circle cx=\"348\" cy=\"42\" r=\"18\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"348\" y=\"50\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Vườn thanh long ban đêm mùa đông có hàng bóng đèn vàng bật sáng kèm dấu hỏi.",
+    "en": "Dragon fruit farm at night in winter lit by yellow bulbs with a question mark."
+   }
+  }
+ },
+ "cards": {
+  "asexual": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"76\" y=\"114\" width=\"14\" height=\"54\" fill=\"#15803d\"/><circle cx=\"83\" cy=\"96\" r=\"28\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"136\" y1=\"114\" x2=\"237\" y2=\"114\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"246,114 237,118.1 237,110\" fill=\"#2563eb\"/><rect x=\"296\" y=\"114\" width=\"14\" height=\"54\" fill=\"#15803d\"/><circle cx=\"303\" cy=\"96\" r=\"28\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"83\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">1 cây mẹ</text><text class=\"en\" x=\"83\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">1 parent</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"303\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Giống hệt mẹ</text><text class=\"en\" x=\"303\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Identical</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sinh sản vô tính</text><text class=\"en\" x=\"200\" y=\"211\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Asexual reproduction</text></g></svg>",
+   "alt": {
+    "vi": "Một cây mẹ tạo chồi thành cây con giống hệt mẹ trong sinh sản vô tính.",
+    "en": "One parent plant producing an identical offspring in asexual reproduction."
+   }
+  },
+  "fruit-seed": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"34\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"236\" y=\"34\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"166\" y1=\"65\" x2=\"223\" y2=\"65\" stroke=\"#16a34a\" stroke-width=\"4\"/><polygon points=\"232,65 223,69.1 223,61\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"93\" y=\"62\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">Bầu nhuỵ</text><text class=\"en\" x=\"93\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166534\">Ovary</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"62\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#991b1b\">Quả</text><text class=\"en\" x=\"307\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Fruit</text></g><rect x=\"22\" y=\"124\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"236\" y=\"124\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"166\" y1=\"155\" x2=\"223\" y2=\"155\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"232,155 223,159.1 223,151\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"93\" y=\"152\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">Noãn</text><text class=\"en\" x=\"93\" y=\"173\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Ovule</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"152\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">Hạt</text><text class=\"en\" x=\"307\" y=\"173\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">Seed</text></g></svg>",
+   "alt": {
+    "vi": "Hai mũi tên rõ ràng: Bầu nhuỵ tạo thành Quả và Noãn tạo thành Hạt.",
+    "en": "Two clear arrows showing Ovary develops into Fruit and Ovule develops into Seed."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Bác nông dân muốn giữ nguyên vị ngọt của giống cam ngon nên chọn chiết cành thay vì gieo hạt. Vì sao chiết cành giữ được đúng giống cũ, còn gieo hạt lại có thể ra cây khác vị?",
+   "en": "A farmer wants to preserve the exact sweetness of a great orange variety, so he uses air-layering instead of planting seeds. Why does air-layering keep the exact traits while seeds may taste different?"
+  },
+  "points": [
+   {
+    "vi": "Chiết cành là sinh sản vô tính nên cây con mang nguyên đặc điểm di truyền của cây mẹ.",
+    "en": "Air-layering is asexual reproduction, so offspring inherit identical traits from the parent."
+   },
+   {
+    "vi": "Gieo hạt là kết quả của sinh sản hữu tính (kết hợp giao tử đực và cái từ hoa).",
+    "en": "Seeds come from sexual reproduction, combining male and female gametes."
+   },
+   {
+    "vi": "Kết hợp hai nguồn gen khiến cây mọc từ hạt dễ biến đổi, không giữ đúng vị ngọt.",
+    "en": "Combining two genetic sources can vary traits, so seed-grown trees may lose the sweetness."
+   }
+  ],
+  "model": {
+   "vi": "Chiết cành là sinh sản vô tính từ một cơ thể mẹ nên cây con giống hệt cây mẹ, giữ nguyên vị ngọt. Còn gieo hạt là kết quả của sinh sản hữu tính, có sự kết hợp giữa giao tử đực và giao tử cái nên đời con có thể thay đổi đặc điểm, quả không còn ngon như cây mẹ.",
+   "en": "Air-layering is asexual reproduction from one parent, so the new tree is identical and keeps the sweet taste. Seeds come from sexual reproduction combining male and female gametes, so offspring traits can vary and taste different."
+  },
+  "explain": {
+   "vi": "Sinh sản vô tính giữ nguyên đặc điểm tốt của mẹ, còn sinh sản hữu tính tạo ra sự đa dạng ở đời con.",
+   "en": "Asexual reproduction preserves parent traits exactly, whereas sexual reproduction creates variation in offspring."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"56\" y1=\"138\" x2=\"148\" y2=\"80\" stroke=\"#78350f\" stroke-width=\"5\"/><ellipse cx=\"102\" cy=\"108\" rx=\"22\" ry=\"14\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><circle cx=\"144\" cy=\"70\" r=\"14\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Chiết cành cam</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Layering branch</text></g><ellipse cx=\"268\" cy=\"126\" rx=\"12\" ry=\"8\" fill=\"#b45309\"/><line x1=\"284\" y1=\"126\" x2=\"308\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"314,126 308,128.7 308,123.3\" fill=\"#2563eb\"/><line x1=\"340\" y1=\"146\" x2=\"340\" y2=\"96\" stroke=\"#16a34a\" stroke-width=\"4\"/><ellipse cx=\"326\" cy=\"104\" rx=\"12\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"354\" cy=\"98\" rx=\"12\" ry=\"6\" fill=\"#22c55e\"/><text x=\"340\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Gieo từ hạt</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">From seed</text></g></svg>",
+   "alt": {
+    "vi": "Trái: cành cam chiết từ cây mẹ ngọt; phải: hạt cam gieo lên cây con kèm dấu hỏi.",
+    "en": "Left: air-layered branch from sweet orange; right: orange seed sprouted with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

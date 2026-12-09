@@ -573,3 +573,222 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-angles", {
+ "figures": {
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"120\" x2=\"360\" y2=\"120\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"70\" y1=\"195\" x2=\"330\" y2=\"45\" stroke=\"#2563eb\" stroke-width=\"3\"/><path d=\"M200,120 L244,120 A44,44 0 0 0 238.1,98 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M200,120 L156,120 A44,44 0 0 0 161.9,142 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M227.7,104 A32,32 0 0 0 168,120\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"270\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">30°</text><text x=\"130\" y=\"146\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">30°</text><text x=\"174\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">150°</text><text x=\"226\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">150°</text><path d=\"M292,72 A98,98 0 0 0 264,44\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"260,40 272,41 264,51\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Xoay mở rộng</text><text class=\"en\" x=\"322\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Rotate wider</text></g></svg>",
+   "alt": {
+    "vi": "Hai đường thẳng cắt nhau tạo bốn góc 30 độ và 150 độ, kèm mũi tên xoay mở rộng.",
+    "en": "Two intersecting lines forming 30 and 150 degree angles with a curved rotation arrow."
+   }
+  },
+  "p-measure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><path d=\"M84,142 A66,66 0 0 1 216,142 Z\" fill=\"#e0f2fe\" stroke=\"#38bdf8\" stroke-width=\"1.5\" opacity=\"0.7\"/><line x1=\"40\" y1=\"142\" x2=\"260\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"208\" x2=\"206\" y2=\"76\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M150,142 L180,142 A30,30 0 0 0 169.3,119 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M150,142 L120,142 A30,30 0 0 0 130.7,165 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"150\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"198\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">50°</text><text x=\"100\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">50°</text><circle cx=\"318\" cy=\"168\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"312.2\" cy=\"164.4\" r=\"2\" fill=\"#1e293b\"/><circle cx=\"323.8\" cy=\"164.4\" r=\"2\" fill=\"#1e293b\"/><path d=\"M311.7,171.6 Q318,177.9 324.3,171.6\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"228\" y=\"24\" width=\"156\" height=\"84\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"306\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Đo bằng nhau!</text><text class=\"en\" x=\"306\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Measured equal!</text></g></svg>",
+   "alt": {
+    "vi": "Hai đường thẳng cắt tại O có thước đo góc mờ đo hai góc 50 độ.",
+    "en": "Two lines crossing at O with a faint protractor measuring two 50 degree angles."
+   }
+  },
+  "a-chair": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"112\" y1=\"30\" x2=\"112\" y2=\"96\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"96\" x2=\"238\" y2=\"96\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"151.4\" y1=\"96\" x2=\"206.6\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"206.6\" y1=\"96\" x2=\"151.4\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"179\" cy=\"148\" r=\"5.5\" fill=\"#dc2626\"/><path d=\"M179,148 L167.7,169.2 A24,24 0 0 0 190.3,169.2 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M179,148 L190.3,126.8 A24,24 0 0 0 167.7,126.8 Z\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"179\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">56°</text><text x=\"179\" y=\"117\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">?</text><line x1=\"276\" y1=\"148\" x2=\"199\" y2=\"148\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"192,148 199,144.9 199,151.1\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"146\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Chốt</text><text class=\"en\" x=\"322\" y=\"165\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Pivot</text></g></svg>",
+   "alt": {
+    "vi": "Ghế xếp chữ X nhìn ngang, góc dưới chốt 56 độ và góc trên chốt dấu chấm hỏi.",
+    "en": "Side view of an X-frame folding chair with 56 degrees below the pivot and question mark above."
+   }
+  }
+ },
+ "cards": {
+  "straight": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><line x1=\"36\" y1=\"138\" x2=\"364\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"3\"/><polygon points=\"36,138 48,132 48,144\" fill=\"#1e293b\"/><polygon points=\"364,138 352,132 352,144\" fill=\"#1e293b\"/><path d=\"M200,138 L256,138 A56,56 0 0 0 144,138 Z\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"138\" r=\"5\" fill=\"#dc2626\"/><text x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">O</text><text x=\"52\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">x</text><text x=\"348\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">y</text><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">180°</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Hai tia đối nhau</text><text class=\"en\" x=\"200\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Opposite rays</text></g></svg>",
+   "alt": {
+    "vi": "Đường thẳng ngang có điểm O ở giữa, hai tia đối nhau Ox, Oy tạo góc bẹt 180 độ.",
+    "en": "Horizontal straight line with midpoint O and opposite rays forming a 180 degree straight angle."
+   }
+  },
+  "adj-def": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><line x1=\"40\" y1=\"164\" x2=\"360\" y2=\"164\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"164\" x2=\"296\" y2=\"56\" stroke=\"#059669\" stroke-width=\"3.5\"/><path d=\"M200,164 L248,164 A48,48 0 0 0 232.1,128.3 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M200,164 L232.1,128.3 A48,48 0 0 0 152,164 Z\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"164\" r=\"4.5\" fill=\"#1e293b\"/><line x1=\"176\" y1=\"56\" x2=\"243.8\" y2=\"92.7\" stroke=\"#059669\" stroke-width=\"2\"/><polygon points=\"250,96 242.3,95.4 245.3,89.9\" fill=\"#059669\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"106\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Cạnh chung</text><text class=\"en\" x=\"106\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Shared side</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng 180°</text><text class=\"en\" x=\"200\" y=\"213\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Sum 180°</text></g></svg>",
+   "alt": {
+    "vi": "Đường thẳng ngang qua O và tia Oz chia góc bẹt thành hai góc kề bù màu xanh và cam.",
+    "en": "Horizontal line through O and ray Oz splitting a straight angle into blue and orange adjacent angles."
+   }
+  },
+  "vert-why": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><line x1=\"24\" y1=\"115\" x2=\"216\" y2=\"115\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"56\" y1=\"186\" x2=\"184\" y2=\"44\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M120,115 L156,115 A36,36 0 0 0 144.1,88.2 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M120,115 L84,115 A36,36 0 0 0 95.9,141.8 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M120,115 L144.1,88.2 A36,36 0 0 0 84,115 Z\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><text x=\"166\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">1</text><text x=\"74\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">3</text><text x=\"106\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#a16207\">2</text><text x=\"306\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">∠1 + ∠2 = 180°</text><text x=\"306\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">∠3 + ∠2 = 180°</text><text x=\"306\" y=\"174\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#2563eb\">⇒ ∠1 = ∠3</text></svg>",
+   "alt": {
+    "vi": "Hai đường cắt tại O tô màu góc đối đỉnh 1, 3 và góc kề bù 2.",
+    "en": "Intersecting lines at O with vertical angles 1 and 3 in blue and angle 2 in yellow."
+   }
+  },
+  "bisect": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><line x1=\"60\" y1=\"172\" x2=\"310\" y2=\"172\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"60\" y1=\"172\" x2=\"112.7\" y2=\"27.3\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"60\" y1=\"172\" x2=\"232\" y2=\"51.5\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><path d=\"M122,172 A62,62 0 0 0 110.8,136.4\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M119,130.7 A72,72 0 0 0 84.6,104.3\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"156\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">35°</text><text x=\"128\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">35°</text><g class=\"bi-svg\"><text class=\"vi\" x=\"306\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Tia phân giác</text><text class=\"en\" x=\"306\" y=\"111\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Angle bisector</text></g></svg>",
+   "alt": {
+    "vi": "Góc 70 độ có tia phân giác đỏ chia thành hai góc 35 độ đánh dấu bằng nhau.",
+    "en": "A 70 degree angle split by a red bisector ray into two equal 35 degree angles."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-angle-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi vật thật quanh con vào cặp góc mà nó tạo ra (nối hình học với đời sống).",
+     "en": "Sort each everyday object by the angle pair it forms."
+    },
+    "explain": {
+     "vi": "Đồ vật bắt chéo tạo góc đối đỉnh; tia tựa vào đường thẳng tạo góc kề bù; nếp gấp đôi góc là tia phân giác.",
+     "en": "Crossing parts make vertical angles, a ray on a straight line makes a linear pair, and an equal fold is a bisector."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Góc đối đỉnh",
+       "en": "Vertical angles"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Góc kề bù",
+       "en": "Linear pair"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Tia phân giác",
+       "en": "Angle bisector"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Hai lưỡi và tay cầm kéo",
+       "en": "Scissors blades and handles"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"34\" y1=\"30\" x2=\"166\" y2=\"110\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"34\" y1=\"110\" x2=\"166\" y2=\"30\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"70\" r=\"5\" fill=\"#64748b\"/><path d=\"M100,70 L79.2,58 A24,24 0 0 0 79.2,82 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M100,70 L120.8,82 A24,24 0 0 0 120.8,58 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Cây kéo mở hình chữ X đánh dấu hai góc đối đỉnh qua chốt.",
+       "en": "Open scissors forming an X with two vertical angles marked across the pivot."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Hai thanh kéo bắt chéo qua chốt tạo cặp góc đối đỉnh bằng nhau.",
+       "en": "Crossing scissors blades form equal vertical angles at the pivot."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cành cây mọc từ thân thẳng",
+       "en": "Branch on straight trunk"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"76\" y1=\"18\" x2=\"76\" y2=\"124\" stroke=\"#64748b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"76\" y1=\"74\" x2=\"156\" y2=\"32\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M76,74 L99,61.8 A26,26 0 0 0 76,48 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M76,74 L76,100 A26,26 0 0 0 99,61.8 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Thân cây thẳng đứng có một cành chếch ra tạo hai góc kề nhau.",
+       "en": "Straight tree trunk with a slanted branch forming two adjacent angles."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Thân cây thẳng và cành chung cạnh tạo hai góc kề bù tổng 180°.",
+       "en": "A straight trunk and branch share a side to make a 180° linear pair."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nếp gấp đôi góc tờ giấy",
+       "en": "Fold splitting paper corner"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"54\" y1=\"114\" x2=\"54\" y2=\"24\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"114\" x2=\"148\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"114\" x2=\"132\" y2=\"36\" stroke=\"#64748b\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><path d=\"M54,114 L82,114 A28,28 0 0 0 73.8,94.2 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M54,114 L73.8,94.2 A28,28 0 0 0 54,86 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Tờ giấy gấp chéo chia góc vuông 90 độ thành hai góc 45 độ.",
+       "en": "Folded square paper splitting a 90 degree corner into two 45 degree angles."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Nếp gấp chia góc thành hai phần bằng nhau chính là tia phân giác.",
+       "en": "A fold splitting an angle into two equal halves is an angle bisector."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chân ghế xếp hình chữ X",
+       "en": "X-shaped folding chair legs"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"42\" y1=\"26\" x2=\"158\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"158\" y1=\"26\" x2=\"42\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"70\" r=\"5\" fill=\"#64748b\"/><path d=\"M100,70 L117.3,56.5 A22,22 0 0 0 82.7,56.5 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M100,70 L82.7,83.5 A22,22 0 0 0 117.3,83.5 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Hai chân ghế xếp bắt chéo chữ X đánh dấu góc trên và dưới chốt.",
+       "en": "Crossing X-shaped folding chair legs with top and bottom angles marked."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Hai chân ghế xếp bắt chéo tại chốt tạo cặp góc đối đỉnh.",
+       "en": "Crossing chair legs form vertical angles across the hinge."
+      }
+     },
+     {
+      "text": {
+       "vi": "Thanh chắn tàu nằm nghiêng",
+       "en": "Slanted train barrier"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"108\" x2=\"180\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"108\" x2=\"164\" y2=\"38\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M90,108 L118,108 A28,28 0 0 0 110.1,88.5 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M90,108 L110.1,88.5 A28,28 0 0 0 62,108 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Thanh chắn tàu nằm nghiêng tựa trên mặt đường ngang tạo hai góc kề bù.",
+       "en": "Slanted train barrier meeting a horizontal road to form two supplementary angles."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Mặt đường thẳng và thanh chắn tạo hai góc kề bù cộng lại 180°.",
+       "en": "The straight road and slanted barrier form a linear pair summing to 180°."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Khôi thấy hai góc chung đỉnh O cùng bằng 45° nên kết luận ngay chúng là hai góc đối đỉnh. Khôi nói đúng hay sai? Con giải thích và nêu một ví dụ phản bác.",
+   "en": "Khoi sees two angles sharing vertex O both equal 45°, so he says they are vertical angles. Is he right? Explain with a counterexample."
+  },
+  "points": [
+   {
+    "vi": "Hai góc đối đỉnh cần mỗi cạnh của góc này là tia đối cạnh góc kia",
+    "en": "Vertical angles need opposite rays for both pairs of sides"
+   },
+   {
+    "vi": "Hai góc bằng nhau và chung đỉnh vẫn có thể nằm kề nhau như hai nan quạt",
+    "en": "Equal angles sharing a vertex can lie side by side like fan ribs"
+   },
+   {
+    "vi": "Khôi sai vì chỉ bằng nhau và chung đỉnh chưa đủ để kết luận đối đỉnh",
+    "en": "Khoi is wrong because equal measure and shared vertex are not enough"
+   }
+  ],
+  "model": {
+   "vi": "Khôi sai. Hai góc đối đỉnh phải có các cạnh là từng cặp tia đối nhau. Ví dụ hai góc 45° nằm kề nhau trên chiếc quạt chung đỉnh O và bằng nhau nhưng không phải đối đỉnh.",
+   "en": "Khoi is wrong. Vertical angles must be formed by two pairs of opposite rays. Two adjacent 45° angles on a fan share a vertex and match in size, yet are not vertical."
+  },
+  "explain": {
+   "vi": "Luôn kiểm tra đủ điều kiện hình học (hai cặp tia đối nhau) chứ không chỉ nhìn số đo bằng nhau.",
+   "en": "Always check the full geometric condition (two pairs of opposite rays), not just equal angle measures."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><path d=\"M200,186 L94,80 A150,150 0 0 1 306,80 Z\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"200\" y1=\"186\" x2=\"100\" y2=\"86\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"186\" x2=\"200\" y2=\"44\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"200\" y1=\"186\" x2=\"300\" y2=\"86\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M233.9,152.1 A48,48 0 0 0 200,138\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><path d=\"M200,132 A54,54 0 0 0 161.8,147.8\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"186\" r=\"5\" fill=\"#dc2626\"/><text x=\"200\" y=\"210\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">O</text><text x=\"162\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">45°</text><text x=\"238\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">45°</text></svg>",
+   "alt": {
+    "vi": "Chiếc quạt nan mở ra có ba tia chung gốc O tạo hai góc kề nhau cùng bằng 45 độ.",
+    "en": "Open hand fan with three rays from O creating two adjacent 45 degree angles."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

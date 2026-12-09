@@ -533,3 +533,119 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-order-transpose", {
+ "figures": {
+  "p-steps": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"20\" y=\"20\" width=\"360\" height=\"52\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"53\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">9,8 + 1,5·6 + (6,8 − 2) : 3</text><rect x=\"34\" y=\"92\" width=\"332\" height=\"106\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"120\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Bước đầu của Hương</text><text class=\"en\" x=\"200\" y=\"139\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Huong first step</text></g><rect x=\"64\" y=\"150\" width=\"218\" height=\"36\" rx=\"18\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"173\" y=\"175\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">(9,8 + 1,5)·6 = 67,8</text><text x=\"314\" y=\"176\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Biểu thức 9,8 + 1,5·6 + (6,8 − 2) : 3 phía trên ô bài làm Hương khoanh đỏ.",
+    "en": "Expression above Huong work box circling (9.8 + 1.5) times 6 with a question mark."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Không ngoặc</text><text class=\"en\" x=\"102\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">No brackets</text></g><text x=\"102\" y=\"124\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">20 − 2 · 3² = 2</text><line x1=\"102\" y1=\"168\" x2=\"116.6\" y2=\"142.1\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"120,136 119.3,143.6 113.8,140.6\" fill=\"#2563eb\"/><text x=\"102\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">3² = 9</text><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Thêm ngoặc</text><text class=\"en\" x=\"298\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Add brackets</text></g><rect x=\"220\" y=\"96\" width=\"84\" height=\"40\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"298\" y=\"124\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#ea580c\">(20 − 2) · 3² = ?</text></svg>",
+   "alt": {
+    "vi": "So sánh 20 − 2·3² không ngoặc và (20 − 2)·3² có ngoặc.",
+    "en": "Comparison of 20 - 2*3^2 = 2 without brackets versus (20 - 2)*3^2 = ? with brackets."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"86\" y1=\"74\" x2=\"314\" y2=\"74\" stroke=\"#475569\" stroke-width=\"3.5\"/><polygon points=\"200,74 188,104 212,104\" fill=\"#64748b\"/><rect x=\"64\" y=\"34\" width=\"102\" height=\"36\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"115\" y=\"59\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#2563eb\">x − 5</text><rect x=\"242\" y=\"34\" width=\"86\" height=\"36\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"285\" y=\"59\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#059669\">12</text><rect x=\"44\" y=\"118\" width=\"312\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"110\" y=\"146\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">Toàn viết:</text><text class=\"en\" x=\"110\" y=\"165\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Toan wrote:</text></g><text x=\"244\" y=\"168\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">x = 12 − 5 = 7 ?</text></svg>",
+   "alt": {
+    "vi": "Cân thăng bằng x − 5 và 12, bên dưới bài làm Toàn chuyển 5 nhưng giữ dấu trừ.",
+    "en": "Balance scale with x - 5 and 12 above Toan solution moving 5 without flipping its sign."
+   }
+  },
+  "p-solve": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><line x1=\"66\" y1=\"138\" x2=\"334\" y2=\"138\" stroke=\"#475569\" stroke-width=\"4\"/><polygon points=\"200,138 184,186 216,186\" fill=\"#64748b\"/><rect x=\"52\" y=\"88\" width=\"54\" height=\"44\" rx=\"8\" fill=\"#2563eb\"/><text x=\"79\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">x</text><rect x=\"114\" y=\"88\" width=\"66\" height=\"44\" rx=\"8\" fill=\"#ea580c\"/><text x=\"147\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">7,25</text><rect x=\"248\" y=\"88\" width=\"82\" height=\"44\" rx=\"8\" fill=\"#059669\"/><text x=\"289\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">15,75</text><path d=\"M147,84 Q218,22 282,78\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><polygon points=\"288,84 275,80 284,70\" fill=\"#dc2626\"/><text x=\"218\" y=\"42\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Cân thăng bằng đĩa trái có x và 7,25, đĩa phải có 15,75 với mũi tên chuyển 7,25.",
+    "en": "Balance scale with x and 7.25 on left, 15.75 on right, and arrow moving 7.25 across."
+   }
+  },
+  "a-banh": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><rect x=\"26\" y=\"24\" width=\"168\" height=\"168\" rx=\"12\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"3\"/><line x1=\"26\" y1=\"108\" x2=\"194\" y2=\"108\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"110\" y1=\"24\" x2=\"110\" y2=\"192\" stroke=\"#15803d\" stroke-width=\"2\"/><text x=\"68\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0,5</text><text x=\"152\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0,125</text><text x=\"68\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0,04</text><text x=\"152\" y=\"156\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">x ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Tổng: 0,8 kg</text><text class=\"en\" x=\"296\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Total: 0.8 kg</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Thịt: x kg?</text><text class=\"en\" x=\"296\" y=\"137\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Pork: x kg?</text></g></svg>",
+   "alt": {
+    "vi": "Bánh chưng vuông tổng 0,8 kg chia thành gạo nếp, đậu xanh, lá và thịt lợn x kg.",
+    "en": "Square banh chung totaling 0.8 kg split into rice, beans, leaves, and x kg pork."
+   }
+  },
+  "a-flowers": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"52\" cy=\"70\" r=\"18\" fill=\"#f472b6\"/><circle cx=\"104\" cy=\"70\" r=\"18\" fill=\"#f472b6\"/><circle cx=\"156\" cy=\"70\" r=\"18\" fill=\"#f472b6\"/><circle cx=\"208\" cy=\"70\" r=\"18\" fill=\"#f472b6\"/><line x1=\"52\" y1=\"88\" x2=\"52\" y2=\"118\" stroke=\"#15803d\" stroke-width=\"4\"/><line x1=\"104\" y1=\"88\" x2=\"104\" y2=\"118\" stroke=\"#15803d\" stroke-width=\"4\"/><line x1=\"156\" y1=\"88\" x2=\"156\" y2=\"118\" stroke=\"#15803d\" stroke-width=\"4\"/><line x1=\"208\" y1=\"88\" x2=\"208\" y2=\"118\" stroke=\"#15803d\" stroke-width=\"4\"/><text x=\"130\" y=\"148\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">4 × 45</text><text x=\"254\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">+ 12</text><line x1=\"284\" y1=\"90\" x2=\"315\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"322,90 315,93.2 315,86.9\" fill=\"#1e293b\"/><rect x=\"328\" y=\"64\" width=\"54\" height=\"52\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"355\" y=\"98\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">Đơn vị: nghìn đồng</text><text class=\"en\" x=\"200\" y=\"199\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Unit: thousand VND</text></g></svg>",
+   "alt": {
+    "vi": "Bốn bó hoa giá 45 nghìn mỗi bó và giấy gói cộng 12 nghìn chỉ sang tổng tiền chấm hỏi.",
+    "en": "Four flower bouquets at 45k each plus 12k wrapping pointing to total question mark."
+   }
+  }
+ },
+ "cards": {
+  "levels": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"20\" width=\"236\" height=\"52\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"138\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">1. Luỹ thừa (aⁿ)</text><text class=\"en\" x=\"138\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">1. Powers</text></g><rect x=\"44\" y=\"84\" width=\"236\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"162\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">2. Nhân · Chia</text><text class=\"en\" x=\"162\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">2. Multiply · Divide</text></g><rect x=\"68\" y=\"148\" width=\"236\" height=\"52\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"186\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">3. Cộng + Trừ</text><text class=\"en\" x=\"186\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">3. Add + Subtract</text></g><text x=\"344\" y=\"72\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#059669\">( )</text><text x=\"344\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#059669\">[ ]</text><text x=\"344\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#059669\">{ }</text></svg>",
+   "alt": {
+    "vi": "Cầu thang ba bậc thứ tự phép tính: luỹ thừa, nhân chia, cộng trừ và cổng ngoặc.",
+    "en": "Three-step order of operations stairs: powers, multiply/divide, add/subtract, and brackets."
+   }
+  },
+  "power-times": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"22\" width=\"176\" height=\"176\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"104\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">2 · 3²</text><text x=\"104\" y=\"122\" text-anchor=\"middle\" font-size=\"20\" fill=\"#1e293b\">= 2 · 9</text><text x=\"104\" y=\"166\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">= 18</text><rect x=\"208\" y=\"22\" width=\"176\" height=\"176\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"242\" y=\"48\" width=\"108\" height=\"44\" rx=\"22\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"296\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">(2 · 3)²</text><text x=\"296\" y=\"122\" text-anchor=\"middle\" font-size=\"20\" fill=\"#1e293b\">= 6²</text><text x=\"296\" y=\"166\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">= 36</text></svg>",
+   "alt": {
+    "vi": "Bảng chia đôi so sánh 2·3² = 18 bên trái và (2·3)² = 36 bên phải.",
+    "en": "Split board comparing 2*3^2 = 18 on the left versus (2*3)^2 = 36 on the right."
+   }
+  },
+  "transpose-sign": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><line x1=\"200\" y1=\"24\" x2=\"200\" y2=\"160\" stroke=\"#059669\" stroke-width=\"4\" stroke-dasharray=\"6,4\"/><text x=\"200\" y=\"102\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#059669\">=</text><text x=\"88\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">+ b</text><text x=\"312\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">− b</text><path d=\"M122,58 Q200,18 274,58\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"280,62 268,62 274,50\" fill=\"#dc2626\"/><text x=\"88\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">− b</text><text x=\"312\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">+ b</text><path d=\"M122,134 Q200,170 274,134\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"280,130 274,142 268,130\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Qua dấu = phải đổi dấu</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Flip sign across =</text></g></svg>",
+   "alt": {
+    "vi": "Dấu bằng ở giữa như chiếc cầu, chuyển +b thành −b và −b thành +b.",
+    "en": "Equals sign as a bridge turning +b into -b and -b into +b when moved across."
+   }
+  },
+  "check-value": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><rect x=\"20\" y=\"72\" width=\"88\" height=\"52\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"64\" y=\"105\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">x = 7</text><line x1=\"112\" y1=\"98\" x2=\"144\" y2=\"98\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"152,98 144,101.6 144,94.4\" fill=\"#2563eb\"/><rect x=\"156\" y=\"72\" width=\"90\" height=\"52\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"201\" y=\"105\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">x − 5</text><line x1=\"250\" y1=\"98\" x2=\"278\" y2=\"98\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"286,98 278,101.6 278,94.4\" fill=\"#dc2626\"/><rect x=\"290\" y=\"72\" width=\"94\" height=\"52\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"337\" y=\"105\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">2 ≠ 12</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Thay vào vế trái</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Plug into left side</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ thay x = 7 vào vế trái x − 5 cho kết quả 2 khác 12.",
+    "en": "Check diagram plugging x = 7 into x - 5 giving 2 which does not equal 12."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Nam có x nghìn đồng, tiêu 15 nghìn còn 25 nghìn. Nam viết x − 15 = 25 rồi giải x = 25 − 15 = 10. Nam sai ở đâu? Giải thích bằng thực tế và chuyển vế.",
+   "en": "Nam has x thousand VND, spends 15 on notebooks, and has 25 left. Nam writes x - 15 = 25 then x = 25 - 15 = 10. Where is Nam wrong? Explain using the spending context and transposition."
+  },
+  "points": [
+   {
+    "vi": "Chuyển −15 từ vế trái sang vế phải phải đổi dấu thành +15, nên x = 25 + 15 = 40",
+    "en": "Moving -15 across the equals sign changes it to +15, so x = 25 + 15 = 40"
+   },
+   {
+    "vi": "Thực tế tiền ban đầu phải nhiều hơn tiền còn lại, không thể chỉ có 10 nghìn",
+    "en": "In reality the starting money must exceed what is left, not be just 10"
+   },
+   {
+    "vi": "Thử lại x = 10: 10 − 15 = −5 ≠ 25, nên Nam sai",
+    "en": "Checking x = 10 gives 10 - 15 = -5, not 25, so Nam is wrong"
+   }
+  ],
+  "model": {
+   "vi": "Nam sai vì khi chuyển −15 sang vế phải lại quên đổi dấu thành +15. Đúng là x = 25 + 15 = 40 nghìn đồng; thực tế tiêu 15 nghìn còn 25 nghìn thì lúc đầu phải có 40 nghìn, không thể có 10 nghìn.",
+   "en": "Nam forgot to flip -15 to +15 when transposing. It should be x = 25 + 15 = 40 thousand VND; spending 15 and keeping 25 means starting with 40, not 10."
+  },
+  "explain": {
+   "vi": "Chuyển một số hạng sang vế kia luôn phải đổi dấu, và thử lại bằng thực tế giúp phát hiện ngay lỗi sai.",
+   "en": "Transposing a term always flips its sign, and checking against reality catches mistakes fast."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"34\" y=\"88\" width=\"130\" height=\"44\" rx=\"6\" fill=\"#fb923c\"/><rect x=\"166\" y=\"88\" width=\"200\" height=\"44\" rx=\"6\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"99\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">Tiêu 15</text><text class=\"en\" x=\"99\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ffffff\">Spent 15</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"266\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">Còn 25</text><text class=\"en\" x=\"266\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ffffff\">Left 25</text></g><path d=\"M34,76 Q34,64 48,64 L188,64 Q200,64 200,52 Q200,64 212,64 L352,64 Q366,64 366,76\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"42\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">x</text></svg>",
+   "alt": {
+    "vi": "Sơ đồ đoạn thẳng tổng x nghìn gồm hai phần đã tiêu 15 và còn lại 25.",
+    "en": "Segment diagram of total x split into spent 15 and remaining 25."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

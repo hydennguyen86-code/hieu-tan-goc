@@ -125,7 +125,8 @@ const ANSWERS = {
   'a-evening': 'Học xong sớm, đọc truyện rồi đi ngủ'
 };
 test('every question has exactly the right answer, and the right answer gives the reason', () => {
-  assert.deepEqual(Array.from(byId.keys()).sort(), Object.keys(ANSWERS).sort());
+  const choiceIds = Array.from(byId.values()).filter((q) => !['open', 'classify', 'order'].includes(q.type)).map((q) => q.id);   // games and the own-words question have no options
+  assert.deepEqual(choiceIds.sort(), Object.keys(ANSWERS).sort());
   for (const [qid, answer] of Object.entries(ANSWERS)) {
     const q = byId.get(qid);
     assert.equal(q.type, 'mcq', qid);
@@ -140,9 +141,11 @@ test('every question has exactly the right answer, and the right answer gives th
 });
 
 test('practice: 6 questions with find-error and what-if; apply: 3 real-world', () => {
-  assert.equal(steps.practice.questions.length, 6);
-  assert.deepEqual(Array.from(steps.practice.questions, (q) => q.kind), ['explain', 'find-error', 'what-if', 'connect', 'find-error', 'what-if']);
-  assert.equal(steps.apply.questions.length, 3);
+  assert.equal(steps.practice.questions.length, 8);   // 6 + two drag games
+  assert.deepEqual(Array.from(steps.practice.questions.slice(0, 6), (q) => q.kind), ['explain', 'find-error', 'what-if', 'connect', 'find-error', 'what-if']);
+  assert.deepEqual(Array.from(steps.practice.questions.slice(6), (q) => q.type), ['classify', 'order']);
+  assert.equal(steps.apply.questions.length, 4);   // 3 + the own-words question
+  assert.equal(steps.apply.questions[3].type, 'open');
   assert.ok(steps.apply.questions.every((q) => q.kind === 'real-world'));
   assert.equal(steps.review.cards.length, 6);
   assert.equal(lesson.terms.length, 5);

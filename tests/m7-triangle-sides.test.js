@@ -655,10 +655,10 @@ const qList = [];
 })();
 const Q = Object.fromEntries(qList);
 
-test('question ids are unique and present: 4 check questions, 8 practice, 5 apply', () => {
+test('question ids are unique and present: 4 check questions, 8 practice, 5 apply + own-words', () => {
   const ids = qList.map((x) => x[0]);
   assert.equal(new Set(ids).size, ids.length);
-  deq(ids, ['c-bamboo', 'c-def', 'c-perp-short', 'c-perp-far', 'p-which-set', 'p-one-side', 'p-whatif-flat', 'p-count', 'p-angle-order', 'p-opposite', 'p-obtuse', 'p-perp', 'a-route', 'a-frame', 'a-garden', 'a-wire', 'a-roof']);
+  deq(ids, ['c-bamboo', 'c-def', 'c-perp-short', 'c-perp-far', 'p-which-set', 'p-one-side', 'p-whatif-flat', 'p-count', 'p-angle-order', 'p-opposite', 'p-obtuse', 'p-perp', 'a-route', 'a-frame', 'a-garden', 'a-wire', 'a-roof', 'a-own']);
   assert.equal(S.why.blocks[7].type, 'check'); assert.equal(S.why.blocks[11].type, 'check');
   assert.equal(S.why.blocks[12].type, 'check'); assert.equal(S.why.blocks[13].type, 'check'); assert.equal(S.why.blocks.length, 14);
   assert.equal(lesson.version, 4);
