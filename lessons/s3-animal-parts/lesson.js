@@ -175,7 +175,7 @@
 
   KL.registerLesson({
     id: 's3-animal-parts',
-    version: 4,
+    version: 5,
     minutes: 22,
     summary: q('Rắn không có lông, không có chân. Vậy mình rắn có gì che phủ? Con vật đi lại bằng gì?', 'A snake has no fur and no legs. So what covers its body? How do animals get around?'),
 
@@ -633,3 +633,70 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-animal-parts", [
+ {
+  "q": "c-fish-move",
+  "img": "fish-swimming",
+  "h": 225,
+  "alt": {
+   "vi": "Một con cá rô đang bơi trong làn nước ao trong xanh có rong xanh bên dưới.",
+   "en": "A climbing perch fish swimming through clear pond water above green water plants."
+  }
+ },
+ {
+  "q": "p-error",
+  "img": "earthworm-on-soil",
+  "h": 225,
+  "alt": {
+   "vi": "Một con giun đất màu nâu hồng đang bò trên nền đất vườn ẩm màu nâu sẫm.",
+   "en": "A pinkish-brown earthworm moving across damp dark brown garden soil."
+  }
+ },
+ {
+  "q": "p-whatif",
+  "img": "turtle-on-grass",
+  "h": 225,
+  "alt": {
+   "vi": "Một con rùa nhỏ có mai cứng đang bò chậm rãi trên bãi cỏ xanh cạnh ao.",
+   "en": "A small brown turtle with a hard shell walking across green grass near a pond."
+  }
+ },
+ {
+  "q": "p-frog",
+  "img": "frog-by-pond",
+  "h": 225,
+  "alt": {
+   "vi": "Một con ếch xanh da bóng ướt ngồi trên lá sen rộng bên bờ ao làng.",
+   "en": "A glossy green frog resting on a large lotus leaf at the edge of a pond."
+  }
+ },
+ {
+  "q": "a-cat-winter",
+  "img": "cat-curled-basket",
+  "h": 225,
+  "alt": {
+   "vi": "Một con mèo vàng trắng lông xù nằm cuộn tròn trong chiếc ổ đan bằng tre vào buổi sáng lạnh.",
+   "en": "A fluffy yellow-and-white cat curled up tightly inside a woven bamboo basket on a chilly morning."
+  }
+ },
+ {
+  "q": "a-hen",
+  "img": "hen-low-branch",
+  "h": 225,
+  "alt": {
+   "vi": "Một con gà mái lông nâu đang vỗ cánh bay lên đậu trên cành cây thấp trong sân nhà.",
+   "en": "A brown hen flapping its wings as it flutters onto a low tree branch in a sunny yard."
+  }
+ },
+ {
+  "at": "steps.why.blocks.9.items.0",
+  "img": "porcupine-quills",
+  "h": 225,
+  "alt": {
+   "vi": "Một con nhím nâu đang dựng những chiếc lông dài nhọn sọc đen trắng trên lưng.",
+   "en": "A brown porcupine raising its long sharp black-and-white quills on its back."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

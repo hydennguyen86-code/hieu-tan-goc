@@ -90,6 +90,7 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 - App hiện được ảnh JPG trong SVG bằng đúng một dạng thẻ: `<image href="img/ai|commons/<id-bài>/<tên>.jpg" x y width height/>` (`KL.validate.IMAGE`). Ảnh đặt dưới, chữ và mũi tên vẽ bằng SVG đè lên, nên vẫn đổi được Việt/Anh. `tests/lesson-images.test.js` kiểm tệp có thật, dưới 60 KB, có dòng trong `CREDITS.md` và server (`serve-learning.py`) phục vụ được.
 
 **Ảnh vẽ bằng AI trên máy nhà (Z-Image Turbo, giấy phép Apache 2.0)**, cho TN&XH và Sinh: tệp ở `img/ai/<id-bài>/`, mỗi ảnh một dòng trong `img/ai/CREDITS.md` (mô tả, seed, ngày). Ảnh không có chữ, số hay nhãn. Dùng chung câu phong cách ghi trong `img/ai/CREDITS.md`. JPG rộng 640, khoảng 20–30 KB. Người rà mở từng ảnh xem đúng kiến thức (ví dụ gấu trắng không đứng cạnh chim cánh cụt) và ảnh không lộ đáp án của câu hỏi. Toán và hình học vẫn vẽ 100% bằng SVG. Bài mẫu: `lessons/s3-climate-zones/` (`photo()`, `photoCard()`).
+- Gắn hàng loạt: `node tools/anh-ai.js <thư mục đợt>... --write` đọc `ke-hoach.json` + `anh/jpg/` của từng đợt (ngoài repo), chép ảnh, thêm dòng `CREDITS.md` và ghi khối `<anh-ai>` (`KL.photoLesson`) cuối `lesson.js`. Khối này chạy sau `<hinh-tro-choi>` và thắng nó. Test bài bỏ qua ảnh bằng `isPhoto()` (`tests/helpers.js`) ở các luật chung (nhãn vẽ, SVG thuần); hình nào test đếm vật thì giữ SVG, không thay bằng ảnh.
 
 ### Chọn cách theo chủ đề
 

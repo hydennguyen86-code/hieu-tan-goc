@@ -77,7 +77,7 @@
   }
 
   KL.registerLesson({
-    id: 's5-flowers', version: 4, minutes: 20,
+    id: 's5-flowers', version: 5, minutes: 20,
     summary: q('Con theo dấu hạt phấn từ hoa này đến hoa khác, rồi xem hoa tạo quả và hạt thế nào.', 'Follow pollen from flower to flower, then find out how fruits and seeds grow.'),
     terms: [
       q('nhị hoa', 'stamen'), q('nhuỵ hoa', 'pistil'), q('bao phấn', 'anther'), q('đầu nhuỵ', 'stigma'),
@@ -179,3 +179,79 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s5-flowers", [
+ {
+  "q": "c-pollen",
+  "img": "hibiscus-stamens-and-pistil",
+  "h": 225,
+  "alt": {
+   "vi": "Cận cảnh một bông hoa dâm bụt đỏ nở rộng trong vườn nắng, thấy rõ cánh hoa, các nhị mảnh và nhuỵ ở giữa.",
+   "en": "A close view of a single blooming bright red hibiscus flower showing its open petals, stamens, and central pistil."
+  }
+ },
+ {
+  "q": "p-stage",
+  "img": "honeybee-on-yellow-flower",
+  "h": 225,
+  "alt": {
+   "vi": "Một con ong mật nhỏ đậu trên bông hoa màu vàng rực dưới nắng, thân ong dính các hạt phấn vàng nhỏ.",
+   "en": "A small honeybee perched on a bright yellow garden flower with tiny golden pollen grains on its fuzzy body."
+  }
+ },
+ {
+  "q": "p-petal",
+  "img": "pollen-specks-pink-petal",
+  "h": 225,
+  "alt": {
+   "vi": "Cận cảnh một bông hoa màu hồng nở tươi, có vài chấm hạt phấn vàng nhỏ rơi trên một cánh hoa hồng.",
+   "en": "A close view of a blooming pink garden flower with tiny yellow pollen specks resting on one pink petal."
+  }
+ },
+ {
+  "q": "p-seed",
+  "img": "closed-green-bean-pod",
+  "h": 225,
+  "alt": {
+   "vi": "Một quả đậu xanh tươi đóng kín treo trên dây lá xanh ngoài vườn nắng buổi sáng.",
+   "en": "A single fresh closed green bean pod hanging on a leafy garden vine in morning sunlight."
+  }
+ },
+ {
+  "q": "p-both",
+  "img": "blooming-white-lily-flower",
+  "h": 225,
+  "alt": {
+   "vi": "Một bông hoa loa kèn trắng nở rộng ngoài vườn nắng, thấy rõ cả nhị đầu vàng và nhuỵ xanh ở giữa.",
+   "en": "A single blooming white lily flower clearly displaying both its yellow-tipped stamens and green central pistil inside open petals."
+  }
+ },
+ {
+  "q": "a-fruit",
+  "img": "baby-pumpkin-fading-blossom",
+  "h": 225,
+  "alt": {
+   "vi": "Một quả bí ngô non tròn nhỏ màu xanh mọc trên dây bí, ở đầu quả vẫn còn bông hoa bí vàng hơi héo.",
+   "en": "A tiny round green baby pumpkin growing on a leafy vine with a fading yellow blossom attached at its tip."
+  }
+ },
+ {
+  "at": "steps.why.blocks.3.items.0",
+  "img": "bee-flying-between-flowers",
+  "h": 225,
+  "alt": {
+   "vi": "Một con ong mật dính phấn vàng trên chân bay từ bông hoa vàng thứ nhất sang bông hoa vàng cùng loài thứ hai.",
+   "en": "A honeybee with golden pollen on its legs flying from one blooming yellow flower toward a second identical yellow flower."
+  }
+ },
+ {
+  "at": "steps.why.blocks.3.items.2",
+  "img": "sliced-fruit-three-seeds",
+  "h": 400,
+  "alt": {
+   "vi": "Một nửa quả tươi cắt ngang đặt trên đĩa sứ trắng, lộ rõ ba hạt màu nâu mịn nằm bên trong ruột quả.",
+   "en": "A fresh halved fruit lying cut-side up on a white plate clearly showing three smooth brown seeds inside."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

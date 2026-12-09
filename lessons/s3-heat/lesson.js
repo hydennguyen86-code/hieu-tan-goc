@@ -111,7 +111,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-heat', version: 6, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-heat', version: 7, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Con đọc nhiệt kế °C, thấy nhiệt chạy từ cốc nóng sang cốc lạnh, và biết kim loại dẫn nhiệt tốt còn nhựa, gỗ dẫn nhiệt kém.',
       'Read a thermometer in °C, watch heat move from the hot cup to the cold one, and see that metal conducts heat well while plastic and wood do not.'),
     terms: [
@@ -544,3 +544,52 @@
  ]
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-heat", [
+ {
+  "q": "p-cup",
+  "img": "ice-cup-hot-cup",
+  "h": 225,
+  "alt": {
+   "vi": "Hai cốc thuỷ tinh đặt cạnh nhau trên bàn gỗ: một cốc nước đá và một cốc nước nóng bốc hơi nhẹ.",
+   "en": "Two clear glass cups side by side on a wooden table, one with ice water and one with steaming hot water."
+  }
+ },
+ {
+  "q": "p-spoon",
+  "img": "metal-plastic-spoons-cup",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc thìa inox sáng và một chiếc thìa nhựa xanh cùng cắm trong cốc nước nóng đang bốc hơi.",
+   "en": "A stainless steel spoon and a blue plastic spoon standing together in a glass mug of steaming hot water."
+  }
+ },
+ {
+  "q": "a-ladle",
+  "img": "soup-ladle-plastic-handle",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc muôi canh bằng inox có cán nhựa đen nằm cạnh bát canh nóng trên bàn bếp gỗ.",
+   "en": "A stainless steel soup ladle with a black plastic handle resting beside a bowl of warm soup on a kitchen counter."
+  }
+ },
+ {
+  "q": "a-cup",
+  "img": "metal-ceramic-mugs",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc kim loại sáng và một cốc sứ trắng đặt cạnh nhau trên bàn gỗ, cả hai đều đựng nước nóng bốc hơi.",
+   "en": "A stainless steel mug and a white ceramic mug side by side on a wooden table, both holding steaming hot water."
+  }
+ },
+ {
+  "q": "a-own",
+  "img": "child-holding-warm-milk",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ mặc áo len ấm áp đang áp hai tay quanh cốc sữa nóng vào buổi sáng lạnh.",
+   "en": "A smiling Vietnamese child in a knit sweater holding a warm ceramic mug of milk with both hands on a chilly morning."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

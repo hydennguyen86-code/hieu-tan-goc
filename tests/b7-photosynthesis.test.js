@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { load } = require('./helpers');
+const { load, isPhoto } = require('./helpers');
 
 const { KL } = load({ lessons: ['b7-photosynthesis'] });
 const M = KL.widgets['b7-photosynthesis/leaf-factory'].model;
@@ -53,6 +53,7 @@ const figures = [];
   if (typeof o.svg === 'string') figures.push({ where, fig: o });
   Object.keys(o).forEach((k) => walk(o[k], where + '.' + k));
 })(lesson.steps, 'steps');
+const drawnFigures = figures.filter((f) => !isPhoto(f.fig.svg));   // AI pictures are checked by tests/lesson-images.test.js
 
 const [exchange, energy, inputs, outputs, equation] = chainBlocks[0].items.map(svgOf);
 const [blade, chloroPic, veins, stomaPic] = chainBlocks[1].items.map(svgOf);
@@ -69,7 +70,7 @@ const kp = steps.summary.keyPoints.map(svgOf);
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b7-photosynthesis');
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);   // 10/12: anh AI
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'callout:myth', 'chain', 'callout:warning', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
@@ -257,8 +258,9 @@ test('iodine: the whole truth table of the starch test (8 combinations)', () => 
 
 /* ================= 2. drawings ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, no Vietnamese in en', () => {
-  assert.equal(figures.length, 40, 'found ' + figures.length + ' figures');
-  figures.forEach(({ where, fig }) => {
+  assert.equal(figures.length, 43, 'found ' + figures.length + ' figures');   // 38 drawn + 5 AI pictures (tools/anh-ai.js)
+  assert.equal(drawnFigures.length, 38);
+  drawnFigures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /questions\.\d+\.items\.\d+$/.test(where) ? /^<svg viewBox="0 0 200 \d+"/ : /^<svg viewBox="0 0 400 \d+"/, where);   // drag-game tiles are 200 wide
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(s), where + ' has a bad number');
@@ -287,7 +289,7 @@ test('every molecule model counts its atoms: CO2 = 1 C + 2 O, O2 = 2 O, H2O = 1 
     assert.equal(count(svg, /class="atom /g), molecules(svg).reduce((n, m) => n + m.atoms, 0), where + ' loose atoms');
   };
   [D.co2(50, 50, 10), D.o2(50, 50, 10), D.h2o(50, 50, 10), D.co2(0, 0), D.o2(0, 0), D.h2o(0, 0)].forEach((s, i) => { check(s, 'draw ' + i); });
-  figures.forEach(({ where, fig }) => check(fig.svg, where));
+  drawnFigures.forEach(({ where, fig }) => check(fig.svg, where));
   for (let light = 0; light <= 3; light++) check(M.factorySvg({ light }), 'factory light ' + light);
   assert.ok(seen > 20, 'checked ' + seen + ' molecules');
 });

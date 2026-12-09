@@ -229,7 +229,7 @@
 
   KL.registerLesson({
     id: 's4-air',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Cái cốc trông rỗng, úp xuống nước mà giấy trong cốc vẫn khô. Trong cốc có gì nhỉ?', 'An empty-looking cup goes into water, yet the paper inside stays dry. What is in the cup?'),
 
@@ -520,3 +520,43 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s4-air", [
+ {
+  "q": "a-pan",
+  "img": "covering-pan-with-lid",
+  "h": 225,
+  "alt": {
+   "vi": "Bàn tay người mẹ đang đặt chiếc vung kim loại sáng đậy kín lên chiếc chảo trên bếp.",
+   "en": "A mother hand placing a clean silver metal lid tightly over a dark frying pan on a kitchen stove."
+  }
+ },
+ {
+  "q": "a-smell",
+  "img": "smelling-bread-from-living-room",
+  "h": 225,
+  "alt": {
+   "vi": "Bạn nhỏ Việt Nam tươi cười ngồi ở phòng khách hướng về cửa bếp nơi có khay bánh nướng vàng thơm trên bàn.",
+   "en": "A smiling Vietnamese child in a cozy living room looking toward an open doorway with freshly baked bread on a kitchen counter."
+  }
+ },
+ {
+  "at": "steps.why.blocks.4.items.2",
+  "img": "round-and-long-balloons",
+  "h": 225,
+  "alt": {
+   "vi": "Một quả bóng bay tròn màu đỏ và một quả bóng bay dài màu xanh dương đã thổi căng đặt cạnh nhau trên bàn gỗ.",
+   "en": "One inflated round red balloon and one inflated long blue balloon resting side by side on a light wooden table."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-bag.figure",
+  "img": "inflated-tied-plastic-bag",
+  "h": 400,
+  "alt": {
+   "vi": "Một chiếc túi ni-lông trong suốt đã buộc chặt miệng phồng căng đặt trên mặt bàn gỗ sáng.",
+   "en": "A single clear plastic bag puffed up plump and tied tightly shut at the top on a wooden tabletop."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

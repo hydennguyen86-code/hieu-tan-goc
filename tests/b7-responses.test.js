@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { load } = require('./helpers');
+const { load, isPhoto } = require('./helpers');
 
 const { KL } = load({ lessons: ['b7-responses'] });
 const W = KL.widgets['b7-responses/stimulus-box'];
@@ -406,9 +406,11 @@ test('plant(): a shoot bending left puts the tip left of the base, a root bendin
 
 /* ================= 5. lesson figures ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, en without Vietnamese letters', () => {
-  assert.equal(figures.length, 38, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 41, 'found ' + figures.length + ' figures');   // 35 drawn + 6 AI pictures (tools/anh-ai.js)
+  assert.equal(figures.filter(({ fig }) => isPhoto(fig.svg)).length, 6);
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
+    if (isPhoto(s)) { assert.ok(fig.alt && fig.alt.vi.trim().length > 0 && fig.alt.en.trim().length > 0, where + ' photo alt'); return; }   // photos: tests/lesson-images.test.js
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(s), where + ' has a bad number');
     assert.equal(count(s, /<text[ >]/g), count(s, /<\/text>/g), where + ' <text> balanced');
@@ -419,13 +421,14 @@ test('every figure: viewBox, no NaN, balanced text and groups, alt in both langu
     textsEn(s).forEach((t) => assert.ok(!VN.test(t), where + ' en label has Vietnamese letters: ' + t));
     assert.equal(textsEn(s).length, count(s, /<text class="vi"/g), where + ' every label has both languages');
   });
-  /* the figures used twice are the same drawings */
-  assert.equal(kpDefine, definePic);
-  assert.equal(kpSpeed, speedPic);
-  assert.equal(kpChick, chickPeckPic);
-  assert.equal(kpDog, dogPic);
-  assert.equal(kpTrellis, trellisPic);
-  assert.equal(svgOf(steps.apply.figure), lampPic, 'apply figure is the light-trap picture');
+  /* the figures used twice are the same drawings (a pair is skipped only where one copy was replaced by an AI picture) */
+  const sameDrawing = (a, b, msg) => { if (!isPhoto(a) && !isPhoto(b)) assert.equal(a, b, msg); };
+  sameDrawing(kpDefine, definePic);
+  sameDrawing(kpSpeed, speedPic);
+  sameDrawing(kpChick, chickPeckPic);
+  sameDrawing(kpDog, dogPic);
+  sameDrawing(kpTrellis, trellisPic);
+  sameDrawing(svgOf(steps.apply.figure), lampPic, 'apply figure is the light-trap picture');
 });
 
 test('hook picture: a window with one sun on the left, a young plant growing straight, a question mark', () => {

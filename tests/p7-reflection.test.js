@@ -76,7 +76,7 @@ test('image size equals object size (tip and base map to the same height differe
 /* Idea added 08/12/2026 (OpenSciEd 6.1 Light & Matter, idea only; see docs/spec-lop7/p7-reflection.md). */
 test('corner-mirror apply question: placed after a-ambulance, one right answer, picture drawn at 45°', () => {
   const lesson = KL.lessons['p7-reflection'];
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);   // 10/12: anh AI
   const a = lesson.steps.apply.questions;
   const ids = a.map((q) => q.id);
   assert.equal(ids.length, 6);

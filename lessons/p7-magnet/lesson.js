@@ -341,7 +341,7 @@
 
   KL.registerLesson({
     id: 'p7-magnet',
-    version: 3,
+    version: 4,
     minutes: 40,
     summary: bi('Hai nam châm đẩy nhau qua tấm bìa. Con sẽ lần ra vì sao, qua cực từ, từ trường vô hình, mạt sắt vẽ ra đường sức và la bàn chỉ Bắc.', 'Two magnets push each other through card. Find out why: poles, an invisible field, iron filings that draw field lines, and a compass that points north.'),
     terms: [
@@ -703,3 +703,43 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-magnet", [
+ {
+  "q": "p-two-arrows",
+  "img": "hand-holding-bar-magnet",
+  "h": 225,
+  "alt": {
+   "vi": "Bàn tay học sinh giữ chặt một thanh nam châm đỏ xanh trên mặt bàn gỗ trong khi thanh nam châm thứ hai đặt sát bên cạnh.",
+   "en": "A student hand holding one red and blue bar magnet firmly on a wooden table while a second bar magnet rests nearby."
+  }
+ },
+ {
+  "q": "a-fridge",
+  "img": "fridge-magnet-holding-paper",
+  "h": 225,
+  "alt": {
+   "vi": "Một viên nam châm tròn màu đỏ hít chặt trên cánh cửa tủ lạnh bạc, giữ phẳng một tờ giấy vàng nhạt trơn.",
+   "en": "A small round red magnet sticking to a silver metal refrigerator door holding a blank pale yellow sheet of paper flat."
+  }
+ },
+ {
+  "q": "a-safe",
+  "img": "shiny-small-disc-magnets",
+  "h": 400,
+  "alt": {
+   "vi": "Ba viên nam châm tròn nhỏ màu bạc sáng bóng xếp gọn trên mặt bàn gỗ trong ánh sáng dịu.",
+   "en": "Three small shiny silver disc magnets stacked neatly on a clean wooden tabletop in soft daylight."
+  }
+ },
+ {
+  "at": "steps.why.blocks.5.items.0",
+  "img": "magnet-chain-paper-clips",
+  "h": 400,
+  "alt": {
+   "vi": "Một nam châm chữ U đỏ xanh giữ thẳng đứng phía trên, bên dưới có ba chiếc kẹp giấy kim loại treo nối nhau thành chuỗi.",
+   "en": "A red and blue horseshoe magnet held vertically with three silver metal paper clips hanging linked in a vertical chain beneath it."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

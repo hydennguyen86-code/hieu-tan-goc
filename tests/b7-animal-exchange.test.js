@@ -7,7 +7,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { load, ROOT } = require('./helpers');
+const { load, ROOT, isPhoto } = require('./helpers');
 
 const ID = 'b7-animal-exchange';
 const { KL } = load({ lessons: [ID] });
@@ -31,6 +31,7 @@ const svgs = [];   // { where, svg, alt }
   if (typeof o.svg === 'string') svgs.push({ where: p, svg: o.svg, alt: o.alt });
   Object.keys(o).forEach((k) => { if (k !== 'svg') walk(o[k], p + '/' + k); });
 })(lesson, '');
+const drawn = svgs.filter((s) => !isPhoto(s.svg));   // AI pictures (isPhoto) are checked by tests/lesson-images.test.js
 const questions = [];
 questions.push(steps.hook.question || null);
 practice.forEach((q) => questions.push(q));
@@ -250,7 +251,7 @@ test('there are plenty of pictures and every one of them has alt text in both la
 });
 
 test('every figure is a closed 400-wide card with clean numbers and balanced tags', () => {
-  svgs.forEach(({ where, svg }) => {
+  drawn.forEach(({ where, svg }) => {
     assert.match(svg, /^<svg viewBox="0 0 400 \d+"/, where + ' viewBox');
     assert.ok(svg.endsWith('</svg>'), where + ' closes');
     assert.equal(count(svg, /<svg[\s>]/g), 1, where + ' one root svg');
@@ -261,7 +262,7 @@ test('every figure is a closed 400-wide card with clean numbers and balanced tag
 });
 
 test('every drawn label fits its box: Vietnamese at size 22 or more, and inside the card', () => {
-  svgs.forEach(({ where, svg }) => {
+  drawn.forEach(({ where, svg }) => {
     const H = +/viewBox="0 0 400 (\d+)"/.exec(svg)[1];
     assert.ok(H <= 520, where + ' card is very tall (' + H + ')');
     const vi = count(svg, /<text class="vi"/g), en = count(svg, /<text class="en"/g);
@@ -292,7 +293,7 @@ test('every drawn label fits its box: Vietnamese at size 22 or more, and inside 
 });
 
 test('organ chips never sit on top of each other in the same row', () => {
-  svgs.forEach(({ where, svg }) => {
+  drawn.forEach(({ where, svg }) => {
     const boxes = [...svg.matchAll(/<rect x="(-?[\d.]+)" y="(-?[\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="\d+" fill="(#[0-9a-f]{6})"/g)]
       .filter((r) => r[5] !== '#f8fafc')
       .map((r) => ({ x: +r[1], y: +r[2], w: +r[3], h: +r[4], fill: r[5] }));
@@ -307,9 +308,9 @@ test('organ chips never sit on top of each other in the same row', () => {
 
 test('every picture that carries a route has at least one arrow, and every arrow has one head', () => {
   let total = 0;
-  svgs.forEach(({ where, svg }) => { total += arrowsOf(svg).length; });
+  drawn.forEach(({ where, svg }) => { total += arrowsOf(svg).length; });
   assert.ok(total >= 30, 'arrows drawn across the lesson: ' + total);
-  svgs.forEach(({ where, svg }) => {
+  drawn.forEach(({ where, svg }) => {
     assert.ok(!/marker-start/.test(svg), where + ' has a two-headed arrow');
     if (/Phổi|ruột|thận|máu/i.test(svgOf({ svg: svg })) && where !== '/' + 'steps/hook/scenario') {
       /* nothing to assert here; the per-figure tests below check each route figure */
@@ -599,7 +600,7 @@ test('the lesson shape matches the textbook scope and the manifest', () => {
   const node = KL.nodes[ID];
   assert.equal(node.title.vi, lesson.title ? lesson.title.vi : node.title.vi, 'title comes from the manifest');
   assert.ok(KL.validate.lesson(lesson).length === 0, 'validate is clean');
-  assert.equal(lesson.version, 3, 'dot10 rewrote this lesson, so the version moved up; 06/12: sơ đồ nối kiến thức (version 3)');
+  assert.equal(lesson.version, 4, "dot10 rewrote this lesson; 06/12 so do noi kien thuc (3); 10/12 anh AI (4)");
   assert.ok(steps.why.blocks.length >= 3 && steps.why.blocks.length <= 14, 'why blocks ' + steps.why.blocks.length);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12);
   lesson.terms.forEach((t, i) => { nonEmpty(t, 'term ' + i); nonEmpty(t.note, 'term ' + i + ' note'); });

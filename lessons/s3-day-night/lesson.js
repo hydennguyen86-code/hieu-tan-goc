@@ -187,7 +187,7 @@
 
   KL.registerLesson({
     id: 's3-day-night',
-    version: 8,
+    version: 9,
     minutes: 18,
     summary: { vi: 'Vì sao nơi này là ngày thì nơi kia là đêm? Vì Trái Đất tròn và đang tự quay.', en: 'Why is it day in one place and night in another? Because the Earth is round and spinning.' },
 
@@ -577,3 +577,52 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-day-night", [
+ {
+  "q": "p-noon",
+  "img": "midday-vietnam-yard",
+  "h": 225,
+  "alt": {
+   "vi": "Sân trường Việt Nam nắng chói chang giữa trưa với bóng cây ngắn dưới bầu trời xanh trong.",
+   "en": "A bright sunlit Vietnamese schoolyard at midday with short shadows under green trees."
+  }
+ },
+ {
+  "q": "a-call",
+  "img": "night-video-call",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ Việt Nam ngồi ở bàn học cầm máy tính bảng gọi video vào buổi tối, ngoài cửa sổ là bầu trời đêm có sao.",
+   "en": "A smiling Vietnamese boy sitting at a desk holding a tablet at night with a starry sky outside the window."
+  }
+ },
+ {
+  "q": "a-moon",
+  "img": "afternoon-moon-sky",
+  "h": 225,
+  "alt": {
+   "vi": "Một vầng trăng trắng nhạt hiện trên bầu trời xanh sáng buổi chiều phía trên những tán cây xanh.",
+   "en": "A pale white moon visible high in a bright blue afternoon sky above green treetops."
+  }
+ },
+ {
+  "at": "steps.why.blocks.4.items.2",
+  "img": "child-watching-sunrise",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ đứng trên bãi cỏ xanh nhìn Mặt Trời vàng ấm đang nhô lên từ chân trời buổi sớm.",
+   "en": "A Vietnamese child standing on a grassy field watching the golden sun rise above the horizon."
+  }
+ },
+ {
+  "at": "steps.why.blocks.4.items.3",
+  "img": "child-watching-sunset",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ đứng trên bãi cỏ xanh nhìn Mặt Trời cam dịu đang lặn dần xuống chân trời chiều.",
+   "en": "A Vietnamese child standing on a grassy field watching the orange sun set behind the horizon."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -123,7 +123,7 @@
 
   KL.registerLesson({
     id: 's3-nervous',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: q('Khi con đá bóng, ai bảo mắt nhìn bóng, chân chạy và đá? Cùng tìm hiểu cơ quan thần kinh.', 'When you play football, who tells your eyes to watch and your legs to run and kick? Meet the nervous system.'),
 
@@ -635,3 +635,70 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-nervous", [
+ {
+  "q": "a-evening",
+  "img": "child-evening-desk",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ ngồi bên bàn học gọn gàng có đèn bàn ấm áp và quyển vở gấp lại trong phòng ngủ buổi tối.",
+   "en": "A cheerful Vietnamese child sitting at a tidy study desk with a warm lamp and closed notebook in the evening."
+  }
+ },
+ {
+  "at": "steps.why.blocks.5.c-protect.figure",
+  "img": "child-helmet-bicycle",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ cười tươi đội mũ bảo hiểm xanh lá cài quai chắc chắn khi đạp xe đạp đỏ trong công viên.",
+   "en": "A smiling Vietnamese child wearing a buckled green helmet while riding a red bicycle on a park path."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-kick.figure",
+  "img": "boy-kicking-shuttlecock",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn trai mặc áo đồng phục đang vui vẻ tâng quả cầu lông nhiều màu bằng chân trên sân trường nắng.",
+   "en": "A joyful Vietnamese boy in a school shirt kicking a colorful feathered shuttlecock in a sunny schoolyard."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-hot.figure",
+  "img": "hand-near-hot-kettle",
+  "h": 225,
+  "alt": {
+   "vi": "Đầu ngón tay bạn nhỏ vừa chạm nhẹ vào thành chiếc ấm kim loại đang bốc hơi trắng trên bàn bếp.",
+   "en": "A child fingertip lightly touching the side of a steaming metal kettle on a kitchen counter."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-break.figure",
+  "img": "child-resting-eyes-window",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ đứng cạnh bàn học, đưa tay xoa nhẹ mắt và nhìn qua cửa sổ mở ra hàng cây xanh bên ngoài.",
+   "en": "A Vietnamese child standing by a study desk, gently resting hands near the eyes while looking out at green trees."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-helmet.figure",
+  "img": "father-child-helmets-motorbike",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bố con đứng cạnh chiếc xe máy trong sân nhà, mỗi người cầm sẵn một chiếc mũ bảo hiểm.",
+   "en": "A Vietnamese father and child standing beside a parked motorbike in a yard, each holding a helmet."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-horn.figure",
+  "img": "child-sidewalk-motorbike",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ đeo cặp đi bộ gọn gàng trên vỉa hè, phía sau trên lòng đường có xe máy đang tiến tới.",
+   "en": "A Vietnamese child walking along a paved sidewalk while a motorbike approaches along the street behind."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -256,7 +256,7 @@
 
   KL.registerLesson({
     id: 'b7-water-nutrients',
-    version: 4,
+    version: 5,
     owner: 'Qoder-dot9',
     minutes: 40,
     summary: q('Cành rau trong cốc nước sạch vẫn vàng dù đủ nắng. Nước làm được gì cho cơ thể, và chất dinh dưỡng góp phần nào?',
@@ -858,3 +858,61 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-water-nutrients", [
+ {
+  "q": "p-sweat",
+  "img": "sweaty-student-after-pe",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn học sinh mặc áo thể dục hơi ướt mồ hôi đứng nghỉ bên đường chạy sân trường sau giờ thể dục.",
+   "en": "A Vietnamese middle school student in a damp white gym shirt resting beside a sunny schoolyard track with sweat on the face."
+  }
+ },
+ {
+  "q": "p-error",
+  "img": "student-studying-water-bottle",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nữ ngồi học bài yên tĩnh bên bàn gỗ, cạnh cuốn vở mở là một bình nước cá nhân màu xanh.",
+   "en": "A Vietnamese middle school girl sitting calmly at a wooden study desk with an open notebook and a blue water bottle nearby."
+  }
+ },
+ {
+  "q": "p-lowfat",
+  "img": "rice-and-boiled-greens",
+  "h": 225,
+  "alt": {
+   "vi": "Một bữa ăn đơn giản trên bàn gỗ gồm một bát cơm trắng và một đĩa rau xanh luộc.",
+   "en": "A simple meal on a wooden table with one white bowl of steamed rice and one plate of plain boiled green vegetables."
+  }
+ },
+ {
+  "q": "p-bodywater",
+  "img": "smiling-teen-glass-water",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn học sinh Việt Nam khoẻ mạnh mỉm cười cầm cốc nước lọc trong suốt giữa sân trường nắng sáng.",
+   "en": "A healthy smiling Vietnamese teenager holding a clear glass of drinking water in a sunlit school courtyard."
+  }
+ },
+ {
+  "q": "a-thirst",
+  "img": "child-playing-shuttlecock-afternoon",
+  "h": 225,
+  "alt": {
+   "vi": "Một em nhỏ Việt Nam vui vẻ mải mê chơi đá cầu ngoài sân xóm trong buổi chiều nắng ấm.",
+   "en": "A cheerful young Vietnamese child absorbed in playing shuttlecock kicking on a sunny courtyard in late afternoon."
+  }
+ },
+ {
+  "q": "a-breakfast",
+  "img": "plain-baguette-breakfast",
+  "h": 225,
+  "alt": {
+   "vi": "Một ổ bánh mì vàng giòn đặt riêng lẻ trên chiếc đĩa sứ trắng trên bàn ăn sáng đầy nắng.",
+   "en": "One single crispy golden Vietnamese baguette resting alone on a white ceramic plate on a wooden breakfast table."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -100,9 +100,10 @@ test('mistake log: grouping, ranking, fixing, review cards, cap', () => {
 });
 
 test('skills: derived tags, radar needs enough samples, care axis reflects behaviour', () => {
-  // the lesson as authored: skip the generated picture block (tools/hinh-tro-choi.js), so the derived tags stay the ones below
+  // the lesson as authored: skip the generated picture blocks (tools/hinh-tro-choi.js, tools/anh-ai.js), so the derived tags stay the ones below
   const { KL, run } = load({ now: T0 });
   KL.extendLesson = () => {};
+  KL.photoLesson = () => {};
   run('lessons/p7-friction/widgets.js'); run('lessons/p7-friction/lesson.js');
   const p = KL.store.profile('p7'), G = KL.guard, l = KL.lessons['p7-friction'];
   const q = (id) => KL.mastery.scoredQuestions(l).find((x) => x.id === id);

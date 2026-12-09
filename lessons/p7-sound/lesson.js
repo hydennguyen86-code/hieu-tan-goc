@@ -309,7 +309,7 @@
 
   KL.registerLesson({
     id: 'p7-sound',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Âm thanh không phải không khí bay từ loa tới tai. Vậy thứ gì đang bay? Và vì sao ngoài vũ trụ lại im phăng phắc?', en: 'Sound is not air flying from the speaker to your ear. So what does travel? And why is outer space completely silent?' },
 
@@ -741,3 +741,97 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-sound", [
+ {
+  "q": "c-travel",
+  "img": "teacher-speaking-in-classroom",
+  "h": 225,
+  "alt": {
+   "vi": "Cô giáo Việt Nam đứng trước bảng xanh trơn trong lớp học sáng sủa đang giảng bài cho các bạn học sinh lắng nghe.",
+   "en": "A Vietnamese female teacher standing in front of a blank green chalkboard speaking warmly while students listen at wooden desks."
+  }
+ },
+ {
+  "q": "c-loud-speed",
+  "img": "two-students-calling-yard",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bạn học sinh đứng cạnh nhau trên sân trường nắng rộng, một bạn khum tay gọi to và bạn kia nói nhỏ nhẹ.",
+   "en": "Two Vietnamese middle school students standing side by side in a wide sunny schoolyard, one shouting loudly while the other speaks softly."
+  }
+ },
+ {
+  "q": "p-wind",
+  "img": "black-speaker-wooden-table",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc loa thùng màu đen đặt trên bàn gỗ trong lớp học yên tĩnh trước bức tường màu kem trơn.",
+   "en": "A medium-sized black rectangular loudspeaker resting on a wooden classroom table in soft daylight before a plain wall."
+  }
+ },
+ {
+  "q": "p-louder-faster",
+  "img": "schoolyard-horn-loudspeaker",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc loa phát thanh màu trắng gắn trên cột cao bên sân trường học Việt Nam đầy nắng và cây xanh.",
+   "en": "A white horn loudspeaker mounted on a high pole beside a sunny Vietnamese school courtyard with green trees."
+  }
+ },
+ {
+  "q": "p-bell",
+  "img": "bell-inside-glass-jar",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc chuông điện nhỏ treo trong bình chuông thuỷ tinh kín đặt trên đế kim loại có ống dẫn khí trên bàn thí nghiệm.",
+   "en": "A small silver electric bell suspended inside a clear glass bell jar on a metal base connected to a rubber air hose."
+  }
+ },
+ {
+  "q": "p-freq",
+  "img": "hand-plucking-guitar-string",
+  "h": 225,
+  "alt": {
+   "vi": "Cận cảnh bàn tay học sinh đang gảy nhẹ một dây kim loại trên thùng đàn ghi-ta gỗ màu nâu ấm.",
+   "en": "A close view of a student hand plucking a metal string over the sound hole of a brown wooden acoustic guitar."
+  }
+ },
+ {
+  "q": "a-thunder",
+  "img": "lightning-bolt-over-field",
+  "h": 225,
+  "alt": {
+   "vi": "Một tia chớp sáng rạch ngang đám mây giông xám sẫm phía trên cánh đồng lúa xanh ở xa.",
+   "en": "A bright jagged lightning bolt flashing across dark gray storm clouds above a distant green rice field."
+  }
+ },
+ {
+  "q": "a-desk",
+  "img": "ear-pressed-wooden-desk",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nam áp một bên tai xuống mặt bàn học gỗ dài trong khi bạn cùng bàn gõ nhẹ đầu bút chì ở đầu bàn bên kia.",
+   "en": "A Vietnamese middle school boy pressing one ear against a wooden desk while a classmate taps the far end with a pencil."
+  }
+ },
+ {
+  "q": "a-ears",
+  "img": "student-wearing-headphones",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn học sinh đeo chiếc tai nghe chụp tai lớn màu đen ngồi bên bàn học gỗ trong phòng ngủ dịu sáng.",
+   "en": "A Vietnamese teenage student wearing large black over-ear headphones sitting at a wooden study desk in a softly lit room."
+  }
+ },
+ {
+  "q": "a-whistle",
+  "img": "trainer-blowing-dog-whistle",
+  "h": 225,
+  "alt": {
+   "vi": "Một người đứng trên bãi cỏ nắng thổi chiếc còi kim loại nhỏ, chú chó lông nâu vểnh tai chạy lại gần.",
+   "en": "A trainer standing on a sunny lawn blowing a small silver metal whistle while a brown dog perks its ears and runs closer."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

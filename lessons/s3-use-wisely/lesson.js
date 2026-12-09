@@ -163,7 +163,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-use-wisely', version: 1, minutes: 20,
+    id: 's3-use-wisely', version: 2, minutes: 20,
     summary: q('Con chặt cây, trồng cây, vứt và nhặt rác để thấy rừng và suối thay đổi ra sao.', 'Cut and plant trees, drop and pick up litter, and see how the forest and stream change.'),
     terms: [
       { vi: 'sử dụng hợp lí', en: 'wise use', note: q('Dùng vừa đủ, tiết kiệm và không gây cạn kiệt.', 'Using just enough, without waste, so nothing runs out.') },
@@ -625,3 +625,70 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-use-wisely", [
+ {
+  "q": "p-wild",
+  "img": "wild-deer-forest",
+  "h": 225,
+  "alt": {
+   "vi": "Hai con hươu sao nâu hiền lành đang ăn cỏ yên bình giữa khu rừng xanh ngập nắng.",
+   "en": "Two gentle brown spotted deer grazing peacefully among tall green trees and ferns in a sunlit forest."
+  }
+ },
+ {
+  "at": "steps.why.blocks.0.items.2",
+  "img": "children-watering-saplings",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bạn nhỏ cười tươi cầm bình tưới xanh chăm sóc những cây non mới trồng bên bìa rừng nắng.",
+   "en": "Two smiling Vietnamese children using green watering cans to water young tree saplings at a sunny forest edge."
+  }
+ },
+ {
+  "at": "steps.why.blocks.4.c-hunt.figure",
+  "img": "deer-birds-green-forest",
+  "h": 225,
+  "alt": {
+   "vi": "Hai con hươu đứng yên bình dưới tán cây cao cùng hai chú chim rừng đậu trên cành lá xanh.",
+   "en": "Two brown deer standing calmly beneath tall trees while two small birds perch on a leafy branch in a green forest."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-leftover.figure",
+  "img": "leftover-meat-plate",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn trai ngồi bên bàn ăn cạnh chiếc đĩa trắng còn thừa rất nhiều miếng thịt ăn dở.",
+   "en": "A Vietnamese boy sitting at a dining table beside a white plate still holding many half-eaten pieces of cooked meat."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-baby-fish.figure",
+  "img": "fine-net-tiny-fish",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc lưới mắt dày vừa nhấc lên khỏi mặt sông chứa nhiều con cá con nhỏ xíu màu bạc.",
+   "en": "A fine-mesh fishing net lifted above a Vietnamese river carrying a cluster of tiny silver baby fish."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-small-plants.figure",
+  "img": "girl-grass-butterflies",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn gái mỉm cười chỉ vào khóm cỏ xanh ven đường có hai con bướm vàng đang đậu.",
+   "en": "A smiling Vietnamese girl pointing gently toward a lush patch of roadside grass with two yellow butterflies."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-market-bird.figure",
+  "img": "caged-wild-bird-market",
+  "h": 225,
+  "alt": {
+   "vi": "Một chú chim rừng nhỏ nhiều màu bị nhốt trong chiếc lồng tre tròn đặt trên sạp gỗ ở chợ.",
+   "en": "A small colorful wild forest bird sitting inside a small round bamboo cage on a wooden stall at a market."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -404,7 +404,7 @@
 
   KL.registerLesson({
     id: 'b7-reproduction',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: q('Củ khoai tây để lâu tự mọc thành cây, chẳng cần hạt. Còn cây gieo từ hạt có khi lại không giống cây mẹ. Vì sao vậy?',
       'A forgotten potato grows into a plant with no seed at all, yet a plant grown from seed may not look like its mother. Why?'),
@@ -921,3 +921,70 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-reproduction", [
+ {
+  "q": "c-rose",
+  "img": "red-rose-stem-cuttings",
+  "h": 225,
+  "alt": {
+   "vi": "Một bụi hoa hồng đỏ đang nở trong vườn nắng, bên cạnh là khay đất ẩm cắm các đoạn cành hồng xanh mới giâm.",
+   "en": "A blooming red rose bush in a sunlit garden beside a tray of freshly cut green rose stem cuttings in damp soil."
+  }
+ },
+ {
+  "q": "p-no-bees",
+  "img": "blooming-longan-branch",
+  "h": 225,
+  "alt": {
+   "vi": "Một cành cây nhãn Việt Nam đang nở rộ chùm hoa nhỏ màu vàng nhạt dưới bầu trời xuân trong xanh.",
+   "en": "A Vietnamese longan tree branch blooming with clusters of tiny pale yellow flowers against a clear spring sky."
+  }
+ },
+ {
+  "q": "p-corn",
+  "img": "purple-and-white-corn-cobs",
+  "h": 225,
+  "alt": {
+   "vi": "Một bắp ngô tím đậm và một bắp ngô nếp trắng vàng đã bóc vỏ đặt cạnh nhau trên bàn gỗ.",
+   "en": "One dark purple corn cob and one creamy white waxy corn cob resting side by side on a wooden table."
+  }
+ },
+ {
+  "q": "a-orchid",
+  "img": "potted-purple-orchid",
+  "h": 225,
+  "alt": {
+   "vi": "Một chậu hoa phong lan tím đang nở rộ với lá xanh bóng đặt trên bàn gỗ trong vườn ươm.",
+   "en": "A single potted purple orchid in full bloom resting on a sunlit wooden nursery bench."
+  }
+ },
+ {
+  "q": "a-graft",
+  "img": "citrus-branch-grafting",
+  "h": 225,
+  "alt": {
+   "vi": "Cận cảnh cành ghép màu xanh non gắn khít vào thân gốc cây gỗ nâu, chỗ nối quấn dây nilon trong gọn gàng.",
+   "en": "A close view of a young green citrus branch grafted onto a brown woody trunk and wrapped with clear plastic tape."
+  }
+ },
+ {
+  "q": "a-dragon",
+  "img": "lit-dragon-fruit-farm",
+  "h": 225,
+  "alt": {
+   "vi": "Toàn cảnh vườn thanh long Việt Nam ban đêm rực sáng dưới những hàng bóng đèn vàng treo giữa các trụ cây xanh.",
+   "en": "A wide night view of a Vietnamese dragon fruit farm with green pillars lit by warm yellow hanging light bulbs."
+  }
+ },
+ {
+  "q": "a-carp",
+  "img": "carp-in-winter-pond",
+  "h": 225,
+  "alt": {
+   "vi": "Hai con cá chép bơi chậm dưới mặt nước phẳng lặng của ao quê vào ngày mùa đông se lạnh.",
+   "en": "Two common carp swimming slowly beneath the calm water surface of a rural Vietnamese pond under a misty winter sky."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

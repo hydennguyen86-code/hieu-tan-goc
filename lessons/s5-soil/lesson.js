@@ -237,7 +237,7 @@
 
   KL.registerLesson({
     id: 's5-soil',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Đất trông chỉ như bụi cát. Lắc đất với nước rồi để yên, con sẽ thấy đất có nhiều lớp.', 'Soil looks like plain dust. Shake it with water, leave it, and you will see it has layers.'),
 
@@ -523,3 +523,70 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s5-soil", [
+ {
+  "q": "p-error",
+  "img": "potted-plant-dark-soil",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây xanh non khoẻ mạnh trồng trong chậu đất nung đầy đất vườn nâu sẫm đặt trên hiên nắng.",
+   "en": "A healthy young green plant growing in a terracotta pot filled with rich dark brown garden soil on a sunny porch."
+  }
+ },
+ {
+  "q": "p-sandy",
+  "img": "sandy-soil-and-water-jar",
+  "h": 225,
+  "alt": {
+   "vi": "Một nắm đất cát màu vàng nhạt hạt tơi đặt trên khay sạch cạnh lọ thuỷ tinh đựng nửa nước trên bàn gỗ.",
+   "en": "A small mound of pale yellow granular sandy soil on a tray beside a clear glass jar half-filled with water on a wooden table."
+  }
+ },
+ {
+  "q": "a-loosen",
+  "img": "loosening-soil-around-plant",
+  "h": 225,
+  "alt": {
+   "vi": "Bàn tay người làm vườn dùng xẻng nhỏ xới tơi đất nâu quanh gốc một cây rau xanh trong vườn nhà nắng sáng.",
+   "en": "A gardener hand using a small metal trowel to loosen dark brown soil around a green vegetable plant in a sunny garden."
+  }
+ },
+ {
+  "q": "a-compost",
+  "img": "mixing-compost-into-soil",
+  "h": 225,
+  "alt": {
+   "vi": "Đôi tay đang trộn lớp lá rau ủ mục màu nâu sẫm tơi xốp vào luống đất trồng rau trong vườn nhà nắng.",
+   "en": "Two hands mixing dark crumbly composted vegetable leaves into a brown garden soil bed in a sunny backyard garden."
+  }
+ },
+ {
+  "at": "steps.why.blocks.4.items.0",
+  "img": "freshly-shaken-muddy-jar",
+  "h": 400,
+  "alt": {
+   "vi": "Một lọ thuỷ tinh đóng nắp đựng nước đất nâu đục ngầu vừa lắc đặt trên bàn gỗ.",
+   "en": "A closed clear glass jar filled with freshly shaken cloudy brown muddy water resting on a wooden table."
+  }
+ },
+ {
+  "at": "steps.why.blocks.8.items.0",
+  "img": "tree-roots-firm-in-wind",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây xanh vững chãi đứng trước gió trên sườn cỏ, bộ rễ nâu to khoẻ bám sâu chặt xuống đất.",
+   "en": "A sturdy green tree standing firm in a breeze on a hillside with strong brown roots gripping deeply into the earth."
+  }
+ },
+ {
+  "at": "steps.why.blocks.9.c-flood.figure",
+  "img": "waterlogged-wilting-potted-plant",
+  "h": 400,
+  "alt": {
+   "vi": "Một chậu đất nung ngập đầy nước trên mặt đất, cây xanh nhỏ bên trong rũ héo lá.",
+   "en": "A terracotta pot brimming with standing water over the soil surface while a small green plant inside droops with wilted leaves."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

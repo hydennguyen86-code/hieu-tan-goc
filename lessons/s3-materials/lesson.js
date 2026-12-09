@@ -214,7 +214,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-materials', version: 4, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-materials', version: 5, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Sáu đồ vật trong bếp, bốn phép thử con tự làm: bấm, soi, thả nước, chạm thìa ấm.',
       'Six kitchen objects and four tests you can do yourself: press, hold to the light, drop in water, touch in warm water.'),
     terms: [
@@ -635,3 +635,79 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-materials", [
+ {
+  "q": "c-handle",
+  "img": "metal-pot-plastic-handles",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc xoong inox sáng bóng có hai quai cầm bằng nhựa đen đặt trên bếp.",
+   "en": "A shiny stainless steel cooking pot with black plastic side handles sitting on a kitchen stove."
+  }
+ },
+ {
+  "q": "p-pot",
+  "img": "metal-pot-on-stove",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc nồi kim loại sáng đang nấu canh trên bếp với làn hơi trắng bốc nhẹ.",
+   "en": "A shiny metal cooking pot simmering soup on a kitchen burner with gentle steam rising."
+  }
+ },
+ {
+  "q": "p-error",
+  "img": "plastic-metal-spoons-bowl",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc thìa nhựa trắng và một chiếc thìa inox cùng nhúng trong bát nước ấm trên bàn gỗ.",
+   "en": "A white plastic spoon and a stainless steel spoon resting together in a ceramic bowl of warm water."
+  }
+ },
+ {
+  "q": "p-paper",
+  "img": "dry-paper-over-water-bowl",
+  "h": 225,
+  "alt": {
+   "vi": "Bàn tay bạn nhỏ cầm một mảnh giấy trắng khô ngay phía trên bát thuỷ tinh đựng đầy nước.",
+   "en": "A child hand holding a small dry square of white paper right above a glass bowl of water."
+  }
+ },
+ {
+  "q": "a-window",
+  "img": "house-glass-window",
+  "h": 225,
+  "alt": {
+   "vi": "Một khung cửa sổ bằng kính trong viền gỗ đóng kín trên bức tường vàng nhạt của ngôi nhà Việt Nam.",
+   "en": "A closed clear glass window with a wooden frame on a pale yellow house wall in daylight."
+  }
+ },
+ {
+  "q": "a-box",
+  "img": "closed-empty-bottle-bucket",
+  "h": 225,
+  "alt": {
+   "vi": "Một chai nhựa trong rỗng đã vặn chặt nắp xanh được cầm ngay phía trên xô nước đầy.",
+   "en": "An empty clear plastic bottle tightly capped with a blue lid held just above a bucket of water."
+  }
+ },
+ {
+  "at": "steps.why.blocks.3.items.2",
+  "img": "stretching-rubber-band",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bàn tay đang kéo giãn hai đầu một sợi dây chun cao su màu vàng phía trên bàn gỗ.",
+   "en": "Two hands gently stretching a bright yellow rubber band wide above a wooden table."
+  }
+ },
+ {
+  "at": "steps.why.blocks.3.items.3",
+  "img": "paper-stack-wooden-table",
+  "h": 225,
+  "alt": {
+   "vi": "Một tập giấy trắng mỏng đặt bên trái cạnh chiếc bàn gỗ nâu chắc chắn ở bên phải trong lớp học.",
+   "en": "A thin stack of blank white paper sheets beside a sturdy brown wooden school desk in a bright classroom."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

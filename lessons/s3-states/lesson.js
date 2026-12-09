@@ -231,7 +231,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-states', version: 4, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-states', version: 5, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Nước là một chất nhưng có ba thể: đá rắn, nước lỏng, hơi. Đổi nóng hay lạnh thì đổi thể.',
       'Water is one substance with three states: solid ice, liquid water, vapour. Heating or cooling switches them.'),
     terms: [
@@ -563,3 +563,70 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-states", [
+ {
+  "q": "c-lid",
+  "img": "pot-lid-water-drops",
+  "h": 225,
+  "alt": {
+   "vi": "Chiếc vung nồi kim loại nhấc lên trên nồi nóng, mặt trong vung đọng rất nhiều giọt nước trong suốt.",
+   "en": "A metal pot lid lifted above a warm pot, with many clear water droplets clinging to the underside."
+  }
+ },
+ {
+  "q": "p-steam",
+  "img": "boiling-kettle-white-mist",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc ấm inox đang sôi trên bếp, sát vòi ấm có khoảng trong suốt rồi mới tới đám hơi trắng bốc lên.",
+   "en": "A boiling stainless steel kettle on a stove with a clear gap at the spout before a puffy white mist rises."
+  }
+ },
+ {
+  "q": "p-cup",
+  "img": "covered-uncovered-water-cups",
+  "h": 225,
+  "alt": {
+   "vi": "Hai cốc thuỷ tinh giống nhau đựng mực nước bằng nhau trên bàn nắng: cốc trái đậy đĩa trắng, cốc phải để hở.",
+   "en": "Two identical glass cups filled equally with water on a sunny table, one covered with a saucer and one left open."
+  }
+ },
+ {
+  "q": "a-puddle",
+  "img": "sunny-courtyard-puddle",
+  "h": 225,
+  "alt": {
+   "vi": "Một vũng nước mưa nông lấp lánh đọng trên sân gạch đỏ dưới ánh nắng sáng ấm áp.",
+   "en": "A shallow shiny rainwater puddle resting on a red brick Vietnamese courtyard under bright morning sun."
+  }
+ },
+ {
+  "at": "steps.why.blocks.3.items.1",
+  "img": "boiling-water-bubbles",
+  "h": 225,
+  "alt": {
+   "vi": "Nước trong sôi mạnh trong chiếc nồi thuỷ tinh trên bếp, nhiều bọt khí nổi từ đáy lên mặt nước rồi vỡ ra.",
+   "en": "Clear water boiling inside a glass saucepan with many bubbles rising to the surface and bursting."
+  }
+ },
+ {
+  "at": "steps.why.blocks.3.items.3",
+  "img": "child-breathing-on-mirror",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ cầm chiếc gương tròn nhỏ đưa gần miệng thổi hơi ấm làm mặt gương xuất hiện một mảng mờ.",
+   "en": "A smiling Vietnamese child blowing warm breath onto a small round hand mirror, creating a misty patch."
+  }
+ },
+ {
+  "at": "steps.why.blocks.0.items.3",
+  "img": "pebble-in-full-water-cup",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc nước đầy ắp đặt trên khay nhỏ, một viên sỏi xám tròn thả vào làm nước tràn qua miệng cốc.",
+   "en": "A glass cup filled to the brim with water on a tray as a smooth gray pebble drops in and spills water over the rim."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

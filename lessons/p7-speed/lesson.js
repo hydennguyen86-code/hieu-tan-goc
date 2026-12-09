@@ -235,7 +235,7 @@
 
   KL.registerLesson({
     id: 'p7-speed',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Bạn chạy xa hơn có chắc là nhanh hơn không? Cách so nhanh chậm cho công bằng, và cách đọc cả một chuyến đi từ một đồ thị.', en: 'Is the runner who goes further really faster? How to compare fairly, and how to read a whole trip from one graph.' },
 
@@ -749,3 +749,52 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-speed", [
+ {
+  "q": "c-who",
+  "img": "two-cars-parallel-road",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc ô tô đỏ và một chiếc ô tô xanh dương chạy song song trên hai làn đường nhựa thẳng dưới trời trong xanh.",
+   "en": "One red car and one blue car driving forward in adjacent lanes along a straight dry asphalt highway under a blue sky."
+  }
+ },
+ {
+  "q": "p-fair",
+  "img": "two-girls-cycling-lane",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bạn nữ học sinh đội mũ bảo hiểm đang đạp xe song song trên con đường làng phẳng rợp bóng cây buổi sáng.",
+   "en": "Two Vietnamese middle school girls wearing helmets riding bicycles side by side along a flat tree-lined village road in morning sunlight."
+  }
+ },
+ {
+  "q": "p-error",
+  "img": "motorbike-and-bicycle-road",
+  "h": 225,
+  "alt": {
+   "vi": "Một người lớn đội mũ bảo hiểm đi xe máy bạc và một bạn học sinh đi xe đạp trên con đường rộng đầy nắng.",
+   "en": "A Vietnamese adult wearing a helmet riding a silver motorbike and a student riding a bicycle along a wide sunlit street."
+  }
+ },
+ {
+  "q": "p-convert",
+  "img": "running-cheetah-savanna",
+  "h": 225,
+  "alt": {
+   "vi": "Một con báo săn đốm đang chạy nước đại nhanh nhẹn trên đồng cỏ vàng nâu dưới ánh nắng ban ngày.",
+   "en": "A single spotted cheetah sprinting swiftly across a flat golden-brown grassy savanna in daylight, the only animal in the picture."
+  }
+ },
+ {
+  "q": "p-average",
+  "img": "student-walking-park-path",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nam đeo ba lô xanh đậm đang đi bộ đều trên lối đi lát gạch trong công viên rợp cây xanh buổi sáng.",
+   "en": "A Vietnamese middle school boy with a dark blue backpack walking steadily along a paved green park path in morning light."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

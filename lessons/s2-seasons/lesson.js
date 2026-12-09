@@ -150,7 +150,7 @@
 
   var lesson = {
     id: 's2-seasons',
-    version: 1,
+    version: 2,
     minutes: 15,
     summary: q('Vì sao bạn ở miền Bắc mặc áo ấm, bạn ở miền Nam lại mặc áo mưa?', 'Why does a child in the North wear a warm coat while a child in the South wears a raincoat?'),
     terms: [
@@ -316,3 +316,97 @@
 
   KL.registerLesson(lesson);
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s2-seasons", [
+ {
+  "at": "steps.why.blocks.0.items.0",
+  "img": "spring-pink-blossom-tree",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây hoa đào nở hoa màu hồng dịu đứng trên bãi cỏ xanh dưới bầu trời xanh nhạt nắng xuân.",
+   "en": "A single peach tree covered in soft pink spring blossoms on green grass under a pale blue sunny sky."
+  }
+ },
+ {
+  "at": "steps.why.blocks.0.items.1",
+  "img": "summer-child-red-flamboyant",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ mặc áo thun vui vẻ đứng cạnh cây phượng xanh nở hoa đỏ rực dưới nắng mùa hạ.",
+   "en": "A smiling young Vietnamese child in a t-shirt standing beside a green tree with red flowers under a bright summer sun."
+  }
+ },
+ {
+  "at": "steps.why.blocks.0.items.2",
+  "img": "autumn-yellow-falling-leaves",
+  "h": 225,
+  "alt": {
+   "vi": "Một cái cây lá vàng mùa thu đứng trên bãi cỏ, vài chiếc lá vàng đang nhẹ rơi theo gió.",
+   "en": "A single tree with golden-yellow autumn leaves on a lawn as several yellow leaves drift down in a light breeze."
+  }
+ },
+ {
+  "at": "steps.why.blocks.0.items.3",
+  "img": "winter-bare-tree-warm-coat",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ mặc áo khoác ấm đứng cạnh cái cây trụi lá dưới bầu trời mùa đông xám nhạt có gió lạnh.",
+   "en": "A young Vietnamese child wearing a warm jacket standing beside a bare brown tree under a pale gray winter sky."
+  }
+ },
+ {
+  "at": "steps.why.blocks.1.items.0",
+  "img": "rainy-season-coconut-raincoat",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ mặc áo mưa vàng đứng cạnh cây dừa xanh cao dưới cơn mưa rào và bầu trời mây xám.",
+   "en": "A young Vietnamese child in a yellow raincoat standing beside a tall green coconut palm under falling rain and gray clouds."
+  }
+ },
+ {
+  "at": "steps.why.blocks.1.items.1",
+  "img": "dry-season-coconut-sun",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ mặc áo thun đứng cạnh cây dừa xanh trên nền đất khô dưới ánh nắng chói chang mùa khô.",
+   "en": "A young Vietnamese child in a t-shirt standing beside a tall green coconut palm on dry ground under bright hot sunshine."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-thin.figure",
+  "img": "thin-shirt-cold-window",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc áo thun mỏng màu xanh đặt trên ghế gỗ cạnh cửa sổ nhìn ra cành cây lay trong gió lạnh.",
+   "en": "A thin light blue t-shirt resting on a wooden chair beside a closed window showing bare branches in a chilly wind."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-summer.figure",
+  "img": "sunny-red-flamboyant-tree",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây xanh tán rộng nở hoa đỏ rực đứng dưới ánh nắng chói chang của bầu trời mùa hạ.",
+   "en": "A single leafy green tree blooming with bright red flowers under a bright golden sun and a clear summer sky."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-rain.figure",
+  "img": "child-doorway-gray-clouds",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ đeo cặp sách đứng trước cửa nhà nhìn ra bầu trời đầy mây xám sắp mưa.",
+   "en": "A young Vietnamese child wearing a school backpack standing at an open doorway looking out at heavy gray clouds."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-winter.figure",
+  "img": "closed-wardrobe-winter-window",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc tủ quần áo bằng gỗ đóng kín đứng cạnh cửa sổ nhìn ra cành cây mùa đông trong gió lạnh.",
+   "en": "A closed brown wooden wardrobe beside a window looking out at bare winter tree branches under a cold gray sky."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

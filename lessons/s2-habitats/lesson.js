@@ -114,7 +114,7 @@
 
   var lesson = {
     id: 's2-habitats',
-    version: 1,
+    version: 2,
     minutes: 15,
     summary: q('Tôm, cua sống dưới nước. Vậy tôm có phải là cá không? Con thử đoán nhé.', 'Shrimp and crabs live in water. So is a shrimp a fish? Have a guess.'),
     terms: [
@@ -259,3 +259,97 @@
 
   KL.registerLesson(lesson);
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s2-habitats", [
+ {
+  "at": "steps.hook.figure",
+  "img": "shrimp-swimming-pond-weed",
+  "h": 225,
+  "alt": {
+   "vi": "Một con tôm nước ngọt bơi nhẹ trong làn nước ao trong xanh bên cạnh nhánh rong xanh.",
+   "en": "One single freshwater shrimp swimming underwater in clear pale green pond water beside a small aquatic plant."
+  }
+ },
+ {
+  "at": "steps.why.blocks.0.items.3",
+  "img": "green-frog-pond-edge",
+  "h": 225,
+  "alt": {
+   "vi": "Một con ếch màu xanh ngồi yên trên bờ cỏ sát mép nước ao trong phẳng lặng.",
+   "en": "One single green frog sitting calmly on a grassy pond bank right at the edge of clear water."
+  }
+ },
+ {
+  "at": "steps.why.blocks.2",
+  "img": "lotus-and-hyacinth-pond",
+  "h": 225,
+  "alt": {
+   "vi": "Mặt ao yên bình dưới nắng có một bông sen hồng, hai lá sen xanh tròn và cụm bèo tây nổi trên nước.",
+   "en": "A calm sunlit pond surface with one pink lotus flower, two round green lotus leaves, and a floating green water hyacinth."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-water-plant.options.0",
+  "img": "single-pink-lotus-leaf",
+  "h": 400,
+  "alt": {
+   "vi": "Một bông hoa sen hồng nở cạnh một chiếc lá sen xanh tròn nổi trên mặt nước yên ả.",
+   "en": "One pink lotus flower beside one round green lotus leaf floating on calm pale blue water."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-water-plant.options.1",
+  "img": "single-tropical-almond-tree",
+  "h": 400,
+  "alt": {
+   "vi": "Một cây bàng thân nâu thẳng có tán lá xanh xoè từng tầng đứng riêng trên bãi cỏ dưới trời trong.",
+   "en": "One single tropical almond tree with layered green leafy branches standing alone on grass under a pale sky."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-water-plant.options.2",
+  "img": "single-fruiting-mango-tree",
+  "h": 400,
+  "alt": {
+   "vi": "Một cây xoài tán lá xanh tươi có vài quả xoài chín vàng treo trên cành giữa bãi cỏ nắng.",
+   "en": "One single green mango tree with several ripe yellow mangoes hanging among its branches on a sunny lawn."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-both.options.0",
+  "img": "single-green-frog-option",
+  "h": 400,
+  "alt": {
+   "vi": "Một con ếch màu xanh tươi ngồi gọn gàng trên nền sáng sạch.",
+   "en": "One single bright green frog sitting calmly on a clean pale surface, the only animal in the picture."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-both.options.1",
+  "img": "single-orange-carp-option",
+  "h": 400,
+  "alt": {
+   "vi": "Một con cá chép màu cam sáng bóng bơi trong làn nước xanh nhạt.",
+   "en": "One single shiny orange carp fish swimming smoothly in clear pale blue water, the only animal in the picture."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-both.options.2",
+  "img": "single-orange-cat-option",
+  "h": 400,
+  "alt": {
+   "vi": "Một con mèo lông màu cam ngồi ngay ngắn trên nền sáng sạch.",
+   "en": "One single fluffy orange tabby cat sitting neatly on a clean pale surface, the only animal in the picture."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-nest.figure",
+  "img": "bird-nest-two-chicks",
+  "h": 225,
+  "alt": {
+   "vi": "Một tổ chim nhỏ bằng cành khô đặt trên cành cây xanh, bên trong có hai chú chim non bé xíu.",
+   "en": "A small brown twig bird nest resting on a leafy green tree branch with two tiny baby birds peeking out."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

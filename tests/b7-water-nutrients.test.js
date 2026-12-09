@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { load } = require('./helpers');
+const { load, isPhoto } = require('./helpers');
 
 const ID = 'b7-water-nutrients';
 const WIDGET = ID + '/nutrient-lab';
@@ -34,6 +34,7 @@ function collectFigures() {
   return out;
 }
 const FIGS = collectFigures();
+const DRAWN = FIGS.filter(([, svg]) => !isPhoto(svg));   // AI pictures are checked by tests/lesson-images.test.js
 
 /* ================================================================ 1. the pure model */
 test('the lesson and its widget register cleanly', () => {
@@ -103,7 +104,7 @@ test('waterBalance() adds the channels, clamps them to their own cap and finds t
 /* ================================================================ 2. the pictures */
 test('every figure is a 400-wide card with balanced, inert tags', () => {
   assert.ok(FIGS.length >= 15, 'the lesson draws ' + FIGS.length + ' pictures');
-  FIGS.forEach(([name, svg]) => {
+  DRAWN.forEach(([name, svg]) => {
     assert.match(svg, /^<svg viewBox="0 0 400 \d+" xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, name + ' opens as a 400-wide svg');
     assert.equal(svg.endsWith('</svg>'), true, name + ' closes the svg');
     ['svg', 'g', 'text'].forEach((tag) => {
@@ -116,7 +117,7 @@ test('every figure is a 400-wide card with balanced, inert tags', () => {
 });
 
 test('Vietnamese labels are drawn at 22px or more, English always smaller', () => {
-  FIGS.forEach(([name, svg]) => {
+  DRAWN.forEach(([name, svg]) => {
     const groups = svg.split('<g class="bi-svg').slice(1);
     assert.ok(groups.length >= 2, name + ' really carries labels');
     groups.forEach((g) => {
@@ -130,7 +131,7 @@ test('Vietnamese labels are drawn at 22px or more, English always smaller', () =
 });
 
 test('nothing is drawn outside its frame and no two labels share a line', () => {
-  FIGS.forEach(([name, svg]) => {
+  DRAWN.forEach(([name, svg]) => {
     const h = +svg.match(/viewBox="0 0 400 (\d+)"/)[1];
     const rows = {};
     [...svg.matchAll(/<text([^>]*)>([^<]*)<\/text>/g)].forEach((mt) => {

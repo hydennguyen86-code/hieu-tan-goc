@@ -237,7 +237,7 @@
 
   KL.registerLesson({
     id: 's3-plant-parts',
-    version: 6,
+    version: 7,
     minutes: 22,
     summary: q('Cốc đậu trong tối lại cao hơn cốc ngoài nắng. Vậy nó có khoẻ hơn không? Cây cần gì để sống?', 'The beans in the dark grow taller than the ones in the sun. Are they healthier? What does a plant need to live?'),
 
@@ -699,3 +699,79 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-plant-parts", [
+ {
+  "q": "c-roots",
+  "img": "pulled-vegetable-broken-roots",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây rau xanh vừa bị nhổ khỏi luống đất nâu ẩm ướt với phần rễ đã bị đứt hết.",
+   "en": "A green leafy vegetable plant pulled out of moist dark garden soil with its roots broken off."
+  }
+ },
+ {
+  "q": "c-minerals",
+  "img": "seedling-in-sand",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây đậu nhỏ trồng trong chậu cát vàng đặt bên cửa sổ đầy nắng cạnh bình tưới nước.",
+   "en": "A small green bean seedling in a clear pot of pale sand on a sunny windowsill beside a watering can."
+  }
+ },
+ {
+  "q": "p-soil",
+  "img": "young-mango-potted",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây xoài con xanh tốt vươn cao trong chậu đất nung đầy ắp đất nâu trên hiên nắng.",
+   "en": "A healthy young green mango sapling growing tall in a terracotta pot full of dark soil on a sunny porch."
+  }
+ },
+ {
+  "q": "a-fert",
+  "img": "pale-rice-field",
+  "h": 225,
+  "alt": {
+   "vi": "Một thửa ruộng lúa Việt Nam ngập nước dưới trời nắng nhưng lúa thấp còi và lá ngả vàng nhạt.",
+   "en": "A sunny flooded Vietnamese rice paddy field where the rice plants look short and pale yellowish-green."
+  }
+ },
+ {
+  "q": "a-dark",
+  "img": "tilted-plant-dark-corner",
+  "h": 225,
+  "alt": {
+   "vi": "Một chậu cây đặt ở góc phòng tối có thân mảnh vươn dài nghiêng về phía cửa sổ sáng với lá vàng nhạt.",
+   "en": "A potted houseplant in a dim room corner with a long thin stem leaning toward a bright window and pale leaves."
+  }
+ },
+ {
+  "at": "steps.hook.figure",
+  "img": "two-bean-cups",
+  "h": 225,
+  "alt": {
+   "vi": "Hai cốc nhựa trong có hạt đậu xanh trên bông ẩm: một cốc đặt cạnh cửa sổ nắng, một cốc đặt trong hộp giấy tối.",
+   "en": "Two clear plastic cups with green bean seeds on damp cotton, one on a sunny windowsill and one inside a cardboard box."
+  }
+ },
+ {
+  "at": "steps.why.blocks.9.items.2",
+  "img": "two-rice-plants-compare",
+  "h": 225,
+  "alt": {
+   "vi": "Hai cây lúa đặt cạnh nhau dưới nắng: cây trái cao xanh tốt nhiều hạt, cây phải thấp vàng ít hạt.",
+   "en": "Two potted rice plants side by side in sunlight, one tall and deep green with full grains, the other short and pale yellow."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-cup.figure",
+  "img": "white-flowers-blue-water",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bông hoa trắng cắm trong hai cốc thuỷ tinh: bông bên trái trong nước lã vẫn trắng, bông bên phải trong nước xanh đã ngả xanh.",
+   "en": "Two white flowers in clear glass cups, the left pure white in clear water and the right tinted blue in blue water."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

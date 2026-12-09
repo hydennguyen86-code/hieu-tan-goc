@@ -6,7 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { load, ROOT } = require('./helpers');
+const { load, ROOT, isPhoto } = require('./helpers');
 
 const ID = 'b7-plant-transport';
 const { KL } = load({ lessons: [ID] });
@@ -32,6 +32,7 @@ const svgs = [];   // { where, svg, alt }
   if (typeof o.svg === 'string') svgs.push({ where: p, svg: o.svg, alt: o.alt });
   Object.keys(o).forEach((k) => { if (k !== 'svg') walk(o[k], p + '/' + k); });
 })(lesson, '');
+const drawn = svgs.filter((s) => !isPhoto(s.svg));   // AI pictures (isPhoto) are checked by tests/lesson-images.test.js
 const questions = [];   // every question object in the lesson (practice, apply, check blocks, hook)
 steps.practice.questions.forEach((q) => questions.push(q));
 steps.apply.questions.forEach((q) => questions.push(q));
@@ -174,7 +175,7 @@ test('the lesson draws a good number of figures, and every figure has both-langu
 });
 
 test('every figure has a viewBox of 400 wide, closed tags and no NaN / undefined / Infinity', () => {
-  svgs.forEach(({ where, svg }) => {
+  drawn.forEach(({ where, svg }) => {
     assert.match(svg, /^<svg viewBox="0 0 400 \d+"/, where + ' viewBox');
     assert.ok(svg.endsWith('</svg>'), where + ' closes');
     assert.equal(count(svg, /<svg[\s>]/g), 1, where + ' one root svg');
@@ -185,7 +186,7 @@ test('every figure has a viewBox of 400 wide, closed tags and no NaN / undefined
 });
 
 test('every figure draws inside its own viewBox (labels, circles, rects)', () => {
-  svgs.forEach(({ where, svg }) => {
+  drawn.forEach(({ where, svg }) => {
     const H = +/viewBox="0 0 400 (\d+)"/.exec(svg)[1];
     [...svg.matchAll(/<text[^>]*? x="(-?[\d.]+)"[^>]*? y="(-?[\d.]+)"/g)].forEach((r) => {
       assert.ok(+r[1] >= 0 && +r[1] <= 400, where + ' text x ' + r[1]);
@@ -198,7 +199,7 @@ test('every figure draws inside its own viewBox (labels, circles, rects)', () =>
 });
 
 test('every figure has text labels in both languages (vi + en text for each label)', () => {
-  svgs.forEach(({ where, svg }) => {
+  drawn.forEach(({ where, svg }) => {
     const vi = count(svg, /<text class="vi"/g), en = count(svg, /<text class="en"/g);
     assert.equal(vi, en, where + ' vi/en labels pair up');
     assert.ok(vi > 0, where + ' has labels');
@@ -221,7 +222,7 @@ function chevronsOf(svg) {
 
 test('xylem arrows never point down and phloem arrows never point up, in any figure', () => {
   let blue = 0, orange = 0, chB = 0, chO = 0;
-  svgs.forEach(({ where, svg }) => {
+  drawn.forEach(({ where, svg }) => {
     arrowsOf(svg).forEach((a) => {
       if (a.color === BLUE) { blue++; assert.ok(a.dy <= 0, where + ' blue (water) arrow points down: ' + JSON.stringify(a)); }
       if (a.color === ORANGE) { orange++; assert.ok(a.dy >= 0, where + ' orange (phloem) arrow points up: ' + JSON.stringify(a)); }
@@ -255,7 +256,7 @@ test('vertical vessel arrows: the xylem-up figure points up, the phloem figure p
 
 test('every stoma has exactly two guard cells; the pore is drawn only when the stoma is open', () => {
   let stomata = 0, open = 0, closed = 0;
-  svgs.forEach(({ where, svg }) => {
+  drawn.forEach(({ where, svg }) => {
     const g = count(svg, /class="guard-cell"/g), p = count(svg, /class="pore"/g);
     assert.equal(g % 2, 0, where + ' guard cells come in pairs (' + g + ')');
     const n = g / 2;

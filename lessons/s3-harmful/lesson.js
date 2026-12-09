@@ -188,7 +188,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-harmful', version: 1, minutes: 20,
+    id: 's3-harmful', version: 2, minutes: 20,
     summary: q('Con xếp thói quen tốt và có hại, rồi học cách nói “không” để bảo vệ thần kinh.', 'Sort good and harmful habits, then learn to say no to protect your nervous system.'),
     terms: [
       Object.assign(q('chất có hại', 'harmful substance'), { note: q('Thứ làm hại cơ thể và cơ quan thần kinh.', 'Something that can hurt the body and nervous system.') }),
@@ -582,3 +582,61 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-harmful", [
+ {
+  "at": "steps.why.blocks.2.c-drink.figure",
+  "img": "three-drinks-table",
+  "h": 225,
+  "alt": {
+   "vi": "Ba đồ uống đặt trên bàn gỗ: một cốc nước lọc trong, một tách cà phê đen và một lon nước tăng lực.",
+   "en": "Three drinks on a wooden table: a glass of plain water, a cup of black coffee, and a silver beverage can."
+  }
+ },
+ {
+  "at": "steps.why.blocks.4.items.2",
+  "img": "child-talking-parents",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ ngồi giữa bố và mẹ trên ghế phòng khách, cả nhà cười vui trò chuyện.",
+   "en": "A smiling Vietnamese child sitting between mother and father on a living room sofa, talking happily together."
+  }
+ },
+ {
+  "at": "steps.why.blocks.5.c-stranger.figure",
+  "img": "stranger-candy-gate",
+  "h": 225,
+  "alt": {
+   "vi": "Trước cổng trường, một người lạ đưa viên kẹo bọc giấy màu mời một bạn nhỏ đeo cặp sách.",
+   "en": "Outside a Vietnamese school gate, an unfamiliar adult offering a wrapped candy to a cautious child with a backpack."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-tuan-smoke.figure",
+  "img": "park-bench-prohibition",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc ghế đá dưới tán cây xanh trong công viên, bên cạnh có biển ký hiệu cấm màu đỏ.",
+   "en": "An empty stone bench under green trees in a park with a red prohibition sign symbol beside it."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-worry.figure",
+  "img": "sad-child-with-parents",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ hơi buồn ngồi trên ghế giữa bố và mẹ, bố mẹ mỉm cười hiền hậu lắng nghe.",
+   "en": "A worried Vietnamese child sitting on a sofa between mother and father who listen with gentle smiles."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-beer-party.figure",
+  "img": "family-party-juice-water",
+  "h": 225,
+  "alt": {
+   "vi": "Bàn tiệc gia đình sáng sủa có một bình nước cam tươi và hai cốc nước lọc trong dành cho trẻ em.",
+   "en": "A family dining table with a glass pitcher of orange juice and two glasses of drinking water."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

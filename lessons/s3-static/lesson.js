@@ -103,7 +103,7 @@
       'A yellow bolt from the cloud to the ground, with three sound rings ringing out on the right of the cloud.'));
 
   KL.registerLesson({
-    id: 's3-static', version: 5, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-static', version: 6, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Cọ xát làm thước nhựa nhiễm điện nên hút mẩu giấy, tóc dựng và xoè ra; tia chớp và tiếng sấm là nhiễm điện rất lớn trong mây.',
       'Rubbing leaves a plastic ruler charged, so it lifts paper and hair stands and fans out; lightning and thunder are a huge charge in the cloud.'),
     terms: [
@@ -532,3 +532,34 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-static", [
+ {
+  "q": "p-error",
+  "img": "plastic-ruler-paper-bits",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc thước nhựa màu xanh trong nằm phẳng bên cạnh vài mẩu giấy trắng nhỏ xé vụn trên mặt bàn gỗ.",
+   "en": "A clear blue plastic ruler lying flat beside tiny torn white paper bits on a wooden desk."
+  }
+ },
+ {
+  "q": "p-dry",
+  "img": "ruler-sweater-sunny-window",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc thước nhựa và chiếc áo len gấp gọn đặt trên bàn gỗ cạnh cửa sổ nắng trong ngày trời hanh khô.",
+   "en": "A plastic ruler and a folded wool sweater on a wooden desk beside a sunny window on a dry winter morning."
+  }
+ },
+ {
+  "q": "a-sock",
+  "img": "child-wool-socks-winter",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ mặc đồ ấm ngồi trên sàn gỗ cởi đôi tất len vào buổi tối trời khô hanh.",
+   "en": "A smiling Vietnamese child in winter clothes sitting on a wooden floor pulling off a knitted wool sock."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

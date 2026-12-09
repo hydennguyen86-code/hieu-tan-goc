@@ -112,7 +112,7 @@
 
   var lesson = {
     id: 's1-senses',
-    version: 2,
+    version: 3,
     minutes: 15,
     summary: q('Trong phòng tối om, mắt con có thấy gì không? Con thử xem nhé.', 'In a pitch-dark room, can your eyes see anything? Let us try.'),
     terms: [
@@ -268,3 +268,43 @@
 
   KL.registerLesson(lesson);
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s1-senses", [
+ {
+  "at": "steps.practice.questions.p-ice.figure",
+  "img": "glass-water-two-ice-cubes",
+  "h": 400,
+  "alt": {
+   "vi": "Một cốc thuỷ tinh trong suốt đựng nước mát có hai viên đá lạnh nổi trên mặt nước.",
+   "en": "A single clear glass cup of water with two translucent ice cubes floating near the top on a plain table."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-bread.figure",
+  "img": "warm-steaming-bread-loaf",
+  "h": 400,
+  "alt": {
+   "vi": "Một ổ bánh mì vàng giòn mới nướng đặt trên thớt gỗ, có làn hơi ấm nhẹ bay lên.",
+   "en": "A single freshly baked golden-brown bread loaf on a wooden board with gentle wisps of warm steam rising above it."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-candy.figure",
+  "img": "wrapped-candy-on-floor",
+  "h": 225,
+  "alt": {
+   "vi": "Một viên kẹo bọc giấy nhiều màu nằm riêng lẻ trên nền gạch sáng trong nhà.",
+   "en": "One single brightly wrapped colorful candy lying alone on a clean pale tiled floor indoors."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-sun.figure",
+  "img": "child-hat-sunny-sky",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ Việt Nam đội mũ rộng vành đứng ngoài sân rộng dưới trời nắng sáng.",
+   "en": "A cheerful young Vietnamese child wearing a wide-brimmed sun hat standing outdoors under bright sunshine and a blue sky."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

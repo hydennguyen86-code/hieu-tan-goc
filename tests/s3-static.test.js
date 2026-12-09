@@ -9,7 +9,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
-const { load } = require('./helpers');
+const { load, isPhoto } = require('./helpers');
 
 const ID = 's3-static';
 const WIDGET = ID + '/static-lab';
@@ -45,7 +45,7 @@ const chains = () => steps.why.blocks.filter((b) => b.type === 'chain');
 /* ---------- (a) schema ---------- */
 test('lesson registers once, is version 3, grade 3 science, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 5, 'review fixes bumped version to 4');
+  assert.equal(lesson.version, 6, "review fixes: 4, later 5; 10/12 anh AI: 6");
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(lesson.minutes, 20);
   assert.equal(KL.nodes[ID].grade, 3);
@@ -670,6 +670,7 @@ test('the lesson and widget sources never declare a small font size (no size: 10
 
 test('SVG figures stay free of scripts, event handlers and outside links', () => {
   everyFigureSvg().forEach(([where, svg]) => {
+    if (isPhoto(svg)) return;
     assert.ok(!/<script|\son\w+=|javascript:|<foreignObject|<image|href=/i.test(svg), where + ' is plain SVG');
   });
 });

@@ -249,7 +249,7 @@
   /* =============================================================== lesson */
   KL.registerLesson({
     id: 'b7-whole-body',
-    version: 3,
+    version: 4,
     owner: 'Qoder-dot10',
     minutes: 32,
     summary: q('Con chạy, chỉ đôi chân làm việc. Vậy vì sao tim đập nhanh, phổi thở gấp, da đổ mồ hôi và con buồn tiểu ít hẳn đi?',
@@ -695,3 +695,43 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-whole-body", [
+ {
+  "q": "c-messenger",
+  "img": "student-running-school-track",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nam mặc đồng phục thể thao đang chạy đều trên đường chạy sân trường nắng sáng.",
+   "en": "A Vietnamese middle school boy in a sports uniform running steadily along a sunlit school track."
+  }
+ },
+ {
+  "q": "a-water",
+  "img": "players-sipping-water-break",
+  "h": 225,
+  "alt": {
+   "vi": "Thầy huấn luyện viên đứng trên sân bóng cỏ cạnh hai bạn cầu thủ mặc áo xanh đang uống từng ngụm nước từ bình cá nhân.",
+   "en": "A friendly coach on a grassy soccer field beside two sweaty teenage players sipping from reusable water bottles."
+  }
+ },
+ {
+  "q": "a-fever",
+  "img": "tired-student-resting-sofa",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn học sinh hơi mệt đang nghỉ ngơi yên tĩnh trên ghế sofa đắp chăn mỏng màu xanh nhạt, bên cạnh có cốc nước ấm.",
+   "en": "A tired teenage student resting quietly on a living room sofa wrapped in a light blue blanket beside a warm cup of water."
+  }
+ },
+ {
+  "q": "a-brain",
+  "img": "runners-at-starting-line",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bạn học sinh vào tư thế xuất phát trên đường chạy sân trường, bên cạnh thầy thể dục giơ chiếc còi bạc lên chuẩn bị thổi.",
+   "en": "Two Vietnamese middle school runners crouched at a starting line on a school track while a teacher raises a silver whistle."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */
