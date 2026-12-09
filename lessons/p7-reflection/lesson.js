@@ -800,3 +800,43 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-reflection", [
+ {
+  "q": "p-eye-arrow",
+  "img": "ceramic-cup-under-lamp",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nam ngồi bên bàn gỗ nhìn chiếc cốc sứ trắng đang được chiếc đèn bàn đặt gần đó chiếu sáng.",
+   "en": "A Vietnamese teenage boy sitting at a wooden desk looking at a white ceramic cup illuminated by a glowing desk lamp."
+  }
+ },
+ {
+  "q": "p-diffuse-law",
+  "img": "matte-white-paper-desk",
+  "h": 225,
+  "alt": {
+   "vi": "Một tờ giấy trắng bề mặt nhám đặt phẳng trên mặt bàn gỗ nâu dưới ánh đèn bàn bật sáng.",
+   "en": "A single sheet of plain matte white paper lying flat on a brown wooden desk under a warm lit desk lamp."
+  }
+ },
+ {
+  "q": "p-step",
+  "img": "student-standing-tall-mirror",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nữ học sinh đứng thẳng cách chiếc gương phẳng chữ nhật cao một khoảng trong căn phòng sáng.",
+   "en": "A Vietnamese middle school girl in a uniform standing upright in front of a tall rectangular flat mirror in a bright room."
+  }
+ },
+ {
+  "q": "a-wet-road",
+  "img": "rainy-night-wet-road",
+  "h": 225,
+  "alt": {
+   "vi": "Mặt đường nhựa ướt phẳng vào ban đêm trời mưa, ánh đèn pha xe đi ngược chiều hắt bóng loáng dài trên mặt đường.",
+   "en": "A dark asphalt street covered with a smooth wet water film at night with oncoming car headlights reflecting brightly across the road."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

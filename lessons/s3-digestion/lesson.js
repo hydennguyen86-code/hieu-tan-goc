@@ -610,3 +610,43 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-digestion", [
+ {
+  "q": "c-run",
+  "img": "boy-running-after-lunch",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn trai vừa rời bàn ăn có bát cơm trống đã chạy ngay ra sân cỏ chơi bóng đá.",
+   "en": "A cheerful Vietnamese boy running onto a grassy yard with a soccer ball beside a table with an empty rice bowl."
+  }
+ },
+ {
+  "q": "p-gulp",
+  "img": "girl-eating-fast",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn gái ngồi bên bàn ăn đang và cơm thật nhanh từ bát trắng, hai má phồng lên.",
+   "en": "A Vietnamese girl at a wooden dining table scooping rice quickly from a white bowl with chopsticks."
+  }
+ },
+ {
+  "q": "a-drink",
+  "img": "thirsty-child-home",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ vừa đi đá bóng về bước vào bếp, ôm quả bóng và lau mồ hôi trên trán vì khát.",
+   "en": "A Vietnamese boy stepping into a bright kitchen holding a soccer ball and wiping his forehead after playing outside."
+  }
+ },
+ {
+  "at": "steps.why.blocks.10.items.4",
+  "img": "water-greens-banana",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc nước lọc trong, một bó rau xanh tươi và một quả chuối chín vàng đặt trên bàn gỗ.",
+   "en": "A clear glass of water, a bunch of fresh leafy green vegetables, and a ripe yellow banana on a wooden table."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

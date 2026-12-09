@@ -500,3 +500,16 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-circulation", [
+ {
+  "q": "p-rest",
+  "img": "child-reading-book",
+  "h": 225,
+  "alt": {
+   "vi": "Một bé gái ngồi ngay ngắn bên bàn gỗ đọc sách trong căn phòng sáng.",
+   "en": "A cheerful Vietnamese girl sitting calmly at a wooden desk reading a book in a bright room."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

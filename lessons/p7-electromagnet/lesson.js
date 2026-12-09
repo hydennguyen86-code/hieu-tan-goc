@@ -662,3 +662,70 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-electromagnet", [
+ {
+  "q": "c-off",
+  "img": "crane-electromagnet-iron-plate",
+  "h": 225,
+  "alt": {
+   "vi": "Một cần cẩu công nghiệp màu vàng với đĩa nam châm điện tròn màu đen đang hút nâng một tấm sắt xám lên cao.",
+   "en": "A yellow industrial crane with a large round black electromagnet lifting a flat gray iron plate above a scrapyard."
+  }
+ },
+ {
+  "q": "p-turns",
+  "img": "copper-coiled-iron-nail",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc đinh sắt lớn được quấn đều nhiều vòng dây đồng sáng bóng đặt trên bàn gỗ cạnh mấy chiếc kẹp giấy rời.",
+   "en": "A thick silver iron nail neatly wrapped with coils of shiny copper wire on a wooden workbench beside loose silver paper clips."
+  }
+ },
+ {
+  "q": "p-cells",
+  "img": "electromagnet-three-batteries",
+  "h": 225,
+  "alt": {
+   "vi": "Đinh sắt quấn dây đồng nối qua dây dẫn với khay nhựa đen đựng ba viên pin trụ trơn trên bàn học bằng gỗ.",
+   "en": "A coiled copper wire around an iron nail connected by wires to a black holder with three plain cylindrical batteries on a wooden desk."
+  }
+ },
+ {
+  "q": "p-core",
+  "img": "iron-and-wooden-rods",
+  "h": 225,
+  "alt": {
+   "vi": "Một thanh sắt xám và một thanh gỗ nâu nhạt cùng kích thước đặt song song nhau trên mặt bàn gỗ.",
+   "en": "One smooth gray iron rod and one light brown wooden dowel of equal size lying side by side on a wooden table."
+  }
+ },
+ {
+  "q": "a-crane",
+  "img": "scrapyard-electromagnet-above-bin",
+  "h": 225,
+  "alt": {
+   "vi": "Đĩa nam châm điện tròn treo trên dây cáp thép đang giữ một chùm sắt vụn lơ lửng ngay trên thùng chứa kim loại lớn màu xanh.",
+   "en": "A heavy round electromagnet on steel cables holding a cluster of scrap iron pieces above a large open blue metal container."
+  }
+ },
+ {
+  "q": "a-bell",
+  "img": "classic-electric-school-bell",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc chuông điện kim loại tròn màu bạc gắn trên tường kem với chiếc búa gõ nhỏ đặt ngay bên cạnh vòm chuông.",
+   "en": "A classic round silver metal electric school bell mounted on a wall with a small striker hammer beside the dome."
+  }
+ },
+ {
+  "q": "a-safe",
+  "img": "safe-homemade-electromagnet-switch",
+  "h": 225,
+  "alt": {
+   "vi": "Bộ nam châm điện tự chế trên bàn gỗ gồm đinh sắt quấn dây đồng, một viên pin trụ trơn và công tắc nhỏ nối bằng dây dẫn.",
+   "en": "A homemade electromagnet setup on a wooden desk with a copper-wrapped iron nail, one plain battery, and a small black toggle switch."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

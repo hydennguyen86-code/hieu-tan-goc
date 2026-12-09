@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { load, ROOT } = require('./helpers');
+const { load, ROOT, isPhoto } = require('./helpers');
 
 const id = 's2-habitats';
 const { KL } = load({ lessons: [id] });
@@ -84,7 +84,7 @@ test('every question has 2–3 picture options with alt text and one right answe
     assert.equal(question.type, 'mcq', question.id);
     assert.ok(question.options.length >= 2 && question.options.length <= 3, question.id);
     for (const option of question.options) {
-      assert.match(option.svg, /^<svg\b[^>]*viewBox="0 0 160 120"[\s\S]*<\/svg>$/, question.id);
+      if (!isPhoto(option.svg)) assert.match(option.svg, /^<svg\b[^>]*viewBox="0 0 160 120"[\s\S]*<\/svg>$/, question.id);
       assert.ok(option.alt?.vi?.trim() && option.alt?.en?.trim(), `${question.id} alt`);
     }
     assert.equal(question.options.filter(option => option.correct).length, 1, question.id);

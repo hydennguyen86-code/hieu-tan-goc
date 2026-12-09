@@ -317,3 +317,43 @@
 
   KL.registerLesson(lesson);
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s1-sky", [
+ {
+  "at": "steps.why.blocks.0.items.1",
+  "img": "noon-sun-short-shadow",
+  "h": 225,
+  "alt": {
+   "vi": "Bạn nhỏ đứng giữa sân nắng buổi trưa, Mặt Trời ở trên cao và bóng nhỏ ngắn ngay dưới chân.",
+   "en": "A young Vietnamese child standing on a sunlit yard at midday with the sun high overhead and a tiny shadow beneath the shoes."
+  }
+ },
+ {
+  "at": "steps.why.blocks.4.items.1",
+  "img": "morning-sun-faint-moon",
+  "h": 225,
+  "alt": {
+   "vi": "Bầu trời xanh trong buổi sáng có Mặt Trời vàng sáng bên phải và vầng trăng trắng mờ bên trái.",
+   "en": "A clear pale blue morning sky with a bright golden sun on the right and a faint pale white moon on the left."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-bright-sun.figure",
+  "img": "child-hat-bright-yard",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nhỏ đội mũ màu xanh đứng trên sân trường nắng gắt dưới bầu trời xanh trong.",
+   "en": "A young Vietnamese child wearing a blue sun hat standing on a sunny courtyard under bright midday sunlight."
+  }
+ },
+ {
+  "at": "steps.review.cards.c-day-moon.figure",
+  "img": "faint-moon-blue-sky",
+  "h": 225,
+  "alt": {
+   "vi": "Một vầng trăng khuyết màu trắng mờ hiện nhẹ trên nền bầu trời xanh trong ban ngày.",
+   "en": "A single faint pale white crescent moon visible against a wide clear bright blue daytime sky."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

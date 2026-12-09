@@ -53,4 +53,9 @@ function pathScripts() {
   return all.slice(a, b + 1);
 }
 
-module.exports = { load, memoryStorage, ROOT, pathScripts };
+/** A whole-card AI picture written by KL.photoLesson (tools/anh-ai.js): one <image> of img/ai/<lesson>/<name>.jpg, nothing else.
+ *  Lesson tests that demand drawn labels, counts or plain SVG skip these; tests/lesson-images.test.js checks them instead. */
+const PHOTO_SVG = /^<svg viewBox="0 0 400 (?:225|400)" xmlns="http:\/\/www\.w3\.org\/2000\/svg"><image href="img\/ai\/[a-z0-9-]+\/[a-z0-9-]+\.jpg" x="0" y="0" width="400" height="(?:225|400)" preserveAspectRatio="xMidYMid meet"\/><\/svg>$/;
+const isPhoto = (svg) => typeof svg === 'string' && PHOTO_SVG.test(svg);
+
+module.exports = { load, memoryStorage, ROOT, pathScripts, isPhoto };

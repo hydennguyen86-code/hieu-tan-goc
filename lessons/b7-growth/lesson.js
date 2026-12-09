@@ -883,3 +883,88 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-growth", [
+ {
+  "q": "c-develop",
+  "img": "young-orange-tree",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây cam non thân gỗ nâu, tán lá xanh tươi mọc trên đất vườn có nắng.",
+   "en": "A healthy young orange tree with a brown trunk and green leaves growing in a sunny garden."
+  }
+ },
+ {
+  "q": "c-root-tip",
+  "img": "bean-seedling-roots",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây đậu non đặt trên khay tối màu, lộ rõ thân mảnh, hai lá xanh và bộ rễ trắng mảnh.",
+   "en": "A young green bean seedling on a dark tray showing its slender stem, two leaves, and delicate white roots."
+  }
+ },
+ {
+  "q": "p-even-growth",
+  "img": "low-branch-swing",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc xích đu gỗ buộc dây thừng vào cành thấp của cây xanh lớn trong sân nắng.",
+   "en": "A wooden swing tied with ropes to a low horizontal branch of a tall green tree in a sunny yard."
+  }
+ },
+ {
+  "q": "p-cut-tip",
+  "img": "pinching-bean-shoot",
+  "h": 225,
+  "alt": {
+   "vi": "Bàn tay người làm vườn nhẹ nhàng bấm phần chồi ngọn của một cây đậu xanh trồng trong chậu đất.",
+   "en": "A gardener hand gently pinching the top shoot of a potted green bean plant on a wooden table."
+  }
+ },
+ {
+  "q": "p-flood",
+  "img": "overwatering-bean-pot",
+  "h": 225,
+  "alt": {
+   "vi": "Bình tưới nhựa màu xanh đang tưới rất nhiều nước làm ngập mặt đất của một chậu cây đậu non.",
+   "en": "A green watering can pouring heavy water onto a potted young bean plant until water pools over the soil."
+  }
+ },
+ {
+  "q": "a-still-water",
+  "img": "emptying-standing-water",
+  "h": 225,
+  "alt": {
+   "vi": "Góc sân nhà có chiếc chum đất nâu đậy nắp gỗ và một lốp xe cũ đang nghiêng đổ nước mưa đọng.",
+   "en": "A Vietnamese backyard corner with a covered brown clay jar and an old black tire tilted to pour out rainwater."
+  }
+ },
+ {
+  "q": "a-garlic",
+  "img": "sprouting-garlic-shallots",
+  "h": 225,
+  "alt": {
+   "vi": "Hai củ tỏi trắng trong rổ tre trên bàn gỗ, trên đầu mỗi củ mọc một mầm xanh dài.",
+   "en": "Two white garlic bulbs in a bamboo basket on a wooden table, each with a long green sprout."
+  }
+ },
+ {
+  "q": "a-sunbath",
+  "img": "baby-morning-sunbath",
+  "h": 225,
+  "alt": {
+   "vi": "Một người mẹ Việt Nam tươi cười bế em bé ngồi ngoài hiên đón ánh nắng vàng dịu buổi sáng sớm.",
+   "en": "A smiling Vietnamese mother holding her toddler on a porch in soft early morning sunlight."
+  }
+ },
+ {
+  "at": "steps.why.blocks.10.items.2",
+  "img": "warm-chicken-coop",
+  "h": 225,
+  "alt": {
+   "vi": "Chuồng gà bằng gỗ sạch sẽ có đèn sưởi ấm treo phía trên gà mẹ nâu, hai gà con vàng và máng thóc.",
+   "en": "A clean wooden chicken coop with a warm heat lamp hanging above a brown hen, two yellow chicks, and a trough of rice grains."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

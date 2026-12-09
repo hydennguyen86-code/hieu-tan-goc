@@ -469,3 +469,70 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s5-mixtures", [
+ {
+  "q": "c-iron",
+  "img": "sand-mixed-iron-filings",
+  "h": 225,
+  "alt": {
+   "vi": "Một khay nhựa trắng nông trên bàn gỗ đựng cát vàng trộn lẫn nhiều vụn mạt sắt màu xám đen.",
+   "en": "A shallow white plastic tray on a wooden desk filled with pale yellow sand mixed with dark gray iron filings."
+  }
+ },
+ {
+  "q": "p-foil-whatif",
+  "img": "sand-foil-beside-magnet",
+  "h": 225,
+  "alt": {
+   "vi": "Một đĩa cát vàng trộn lẫn các vụn giấy bạc sáng bóng đặt trên bàn gỗ cạnh thanh nam châm đỏ xanh.",
+   "en": "A shallow dish of yellow sand mixed with shiny silver aluminum foil pieces on a wooden table beside a bar magnet."
+  }
+ },
+ {
+  "q": "p-sugar-wait",
+  "img": "clear-sugar-water-glass",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc thuỷ tinh đựng nước đường đã khuấy tan trong veo đứng yên trên mặt bàn học gỗ buổi chiều.",
+   "en": "A single clear glass cup of completely clear dissolved sugar water standing still on a wooden table in afternoon light."
+  }
+ },
+ {
+  "q": "p-oil-filter",
+  "img": "oil-water-glass-and-funnel",
+  "h": 225,
+  "alt": {
+   "vi": "Một phễu lót giấy lọc trắng đặt trên cốc rỗng bên cạnh cốc nước có lớp dầu ăn vàng nổi trên mặt trên bàn gỗ.",
+   "en": "A funnel lined with white filter paper on a glass beside another glass of water topped with a golden cooking oil layer."
+  }
+ },
+ {
+  "q": "a-muddy-well",
+  "img": "bucket-muddy-well-water",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc xô nhựa xanh đựng đầy nước giếng màu nâu đục đặt trên nền sân gạch đỏ ẩm sau mưa.",
+   "en": "A blue plastic bucket filled with cloudy muddy brown well water resting on a damp red brick courtyard."
+  }
+ },
+ {
+  "q": "a-soup-fat",
+  "img": "hot-soup-floating-fat",
+  "h": 225,
+  "alt": {
+   "vi": "Một nồi inox mở nắp đựng canh xương nóng trên bếp, trên mặt nước canh nổi nhiều váng mỡ vàng bóng.",
+   "en": "An open stainless steel pot of hot bone broth soup on a stove showing shiny yellow circles of floating fat on the surface."
+  }
+ },
+ {
+  "q": "a-scrapyard",
+  "img": "scrapyard-crane-above-heap",
+  "h": 225,
+  "alt": {
+   "vi": "Một cần cẩu màu vàng có đĩa nam châm điện tròn lớn treo phía trên đống phế liệu hỗn hợp ngoài bãi nắng.",
+   "en": "A yellow scrapyard crane with a large round black electromagnet hanging above a mixed heap of scrap items on a sunny yard."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

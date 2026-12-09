@@ -544,3 +544,43 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-metabolism", [
+ {
+  "q": "c-energy",
+  "img": "student-jogging-park",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nam mặc đồ thể thao đang chạy bộ trên lối đi công viên rợp bóng cây buổi sáng.",
+   "en": "A Vietnamese middle school boy in sportswear jogging along a tree-lined park path in morning sunlight."
+  }
+ },
+ {
+  "q": "p-plant-in",
+  "img": "young-tree-in-soil",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây xanh non khoẻ mạnh mọc trên nền đất nâu dưới trời nắng trong xanh.",
+   "en": "A healthy young leafy green tree growing in brown soil on a sunny lawn under a blue sky."
+  }
+ },
+ {
+  "q": "p-run-hungry",
+  "img": "resting-after-sweeping",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn học sinh ngồi nghỉ trên ghế đá sân trường sau khi quét lá rụng, tay cầm chổi tre.",
+   "en": "A Vietnamese teenage student resting on a stone schoolyard bench holding a bamboo broom after sweeping leaves."
+  }
+ },
+ {
+  "q": "a-water-sport",
+  "img": "students-resting-after-football",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bạn học sinh mặc áo thể thao ngồi nghỉ trên ghế gỗ bên sân bóng nắng, trán lấm tấm mồ hôi.",
+   "en": "Two Vietnamese middle school students in sports jerseys resting on a wooden bench beside a sunny soccer field."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

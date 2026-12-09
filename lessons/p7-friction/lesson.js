@@ -661,3 +661,61 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-friction", [
+ {
+  "q": "c-static",
+  "img": "student-pushing-heavy-box",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nam nghiêng người dùng hai tay đẩy ngang một thùng các-tông nâu nặng nằm yên trên sàn gạch phẳng.",
+   "en": "A Vietnamese middle school boy pushing with both hands against a heavy brown cardboard box resting motionless on a tiled floor."
+  }
+ },
+ {
+  "q": "p-double",
+  "img": "two-stacked-wooden-crates",
+  "h": 225,
+  "alt": {
+   "vi": "Hai thùng gỗ nâu giống hệt nhau xếp chồng lên nhau trên sàn gỗ phẳng, có dây kéo buộc ở thùng dưới.",
+   "en": "Two identical brown wooden crates stacked on a polished wooden floor with a short rope tied to the lower crate."
+  }
+ },
+ {
+  "q": "p-area",
+  "img": "flat-and-upright-bricks",
+  "h": 225,
+  "alt": {
+   "vi": "Hai viên gạch đỏ giống nhau đặt cạnh nhau trên nền xi măng, một viên nằm ngang mặt rộng và một viên dựng đứng mặt hẹp.",
+   "en": "Two identical red clay bricks on a flat cement floor, one lying flat on its widest face and one standing upright on its narrowest end."
+  }
+ },
+ {
+  "q": "a-rain",
+  "img": "motorbike-slow-in-rain",
+  "h": 225,
+  "alt": {
+   "vi": "Một người mặc áo mưa vàng đội mũ bảo hiểm lái xe máy chậm trên đường ướt mưa, giữ khoảng cách xa với ô tô trắng phía trước.",
+   "en": "A rider in a yellow raincoat and helmet driving a motorbike slowly on a wet street in light rain, keeping a wide gap behind a white car."
+  }
+ },
+ {
+  "q": "a-tread",
+  "img": "bicycle-tire-tread-closeup",
+  "h": 225,
+  "alt": {
+   "vi": "Cận cảnh chiếc lốp cao su màu đen có các đường rãnh gai sâu rõ nét tiếp xúc với mặt đường nhựa xám.",
+   "en": "A close view of a black rubber bicycle tire with deep grooved tread patterns resting on a gray asphalt road."
+  }
+ },
+ {
+  "q": "a-lock",
+  "img": "student-braking-bicycle-yard",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn học sinh đội mũ bảo hiểm đang bóp phanh tay giảm tốc chiếc xe đạp xanh trên đường nhựa sân trường.",
+   "en": "A Vietnamese middle school student wearing a helmet squeezing the hand brakes on a blue bicycle on a dry schoolyard path."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

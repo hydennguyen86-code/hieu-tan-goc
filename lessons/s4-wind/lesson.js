@@ -466,3 +466,61 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s4-wind", [
+ {
+  "q": "p-error",
+  "img": "tree-swaying-in-breeze",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây xanh trên bãi cỏ có cành lá nghiêng đung đưa sang một bên trong gió, vài chiếc lá xanh bay nhẹ.",
+   "en": "A leafy green tree on a grassy meadow with branches swaying to one side in a breezy wind and a few leaves drifting."
+  }
+ },
+ {
+  "q": "p-ash",
+  "img": "wood-stove-rising-ash",
+  "h": 225,
+  "alt": {
+   "vi": "Một bếp củi quê Việt Nam đang cháy lửa ấm áp với những mẩu tàn tro xám nhẹ bay bổng lên cao phía trên.",
+   "en": "A rustic Vietnamese wood-burning stove with a warm glowing fire and tiny light gray ash flecks drifting gently upward."
+  }
+ },
+ {
+  "q": "a-forecast",
+  "img": "family-listening-storm-radio",
+  "h": 225,
+  "alt": {
+   "vi": "Một gia đình Việt Nam ngồi cùng nhau trong phòng khách lắng nghe chiếc đài nhỏ trên bàn gỗ khi ngoài cửa sổ mây xám kéo tới.",
+   "en": "A Vietnamese family sitting together in a living room beside a small radio on a wooden table as dark clouds gather outside."
+  }
+ },
+ {
+  "q": "a-glass",
+  "img": "stormy-rain-against-window",
+  "h": 225,
+  "alt": {
+   "vi": "Góc nhìn từ trong nhà ra ô cửa kính lớn đóng kín có nước mưa chảy dọc kính và cành cây ngoài trời nghiêng mạnh trong gió bão.",
+   "en": "An indoor view toward a large closed glass window with heavy rain running down the panes and tree branches bending outside."
+  }
+ },
+ {
+  "q": "a-dry",
+  "img": "fluttering-clothes-sunny-breeze",
+  "h": 225,
+  "alt": {
+   "vi": "Ba chiếc áo nhiều màu phơi ngay ngắn trên dây ngoài sân nắng Việt Nam đang tung bay phấp phới trong gió.",
+   "en": "Three colorful cotton shirts hanging on an outdoor clothesline fluttering briskly in a sunny breeze across an open yard."
+  }
+ },
+ {
+  "at": "steps.apply.figure",
+  "img": "braced-house-roof-sandbags",
+  "h": 225,
+  "alt": {
+   "vi": "Một ngôi nhà cấp bốn ở nông thôn Việt Nam có ba bao cát chèn trên mái và bốn sợi dây thừng buộc chặt mái xuống cọc gỗ.",
+   "en": "A Vietnamese countryside house with three sandbags on its roof and sturdy ropes tying the roof edges down to wooden ground stakes."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

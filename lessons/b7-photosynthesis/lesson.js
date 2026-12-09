@@ -868,3 +868,52 @@
  ]
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-photosynthesis", [
+ {
+  "q": "c-greenhouse",
+  "img": "bright-greenhouse-lamps",
+  "h": 225,
+  "alt": {
+   "vi": "Bên trong một nhà kính sáng rực với các luống rau xanh tốt nằm dưới dàn đèn chiếu sáng treo cao.",
+   "en": "Inside a bright glass greenhouse with rows of green leafy vegetables growing under glowing overhead lamps."
+  }
+ },
+ {
+  "q": "p-soil-error",
+  "img": "potted-sapling-full-soil",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây non tán lá xanh tốt trồng trong chậu đất nung đầy ắp đất nâu đặt ngoài sân nắng.",
+   "en": "A lush green sapling growing in a terracotta pot filled to the rim with dark brown soil on a sunny terrace."
+  }
+ },
+ {
+  "q": "p-lamp",
+  "img": "waterweed-lamp-experiment",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc thuỷ tinh đựng nước có cành rong xanh đặt trên bàn gỗ, bên cạnh là chiếc đèn bàn đang bật sáng chiếu vào.",
+   "en": "A clear glass beaker of water holding a green waterweed sprig on a wooden table illuminated by a white desk lamp."
+  }
+ },
+ {
+  "q": "a-indoor",
+  "img": "indoor-pothos-living-room",
+  "h": 225,
+  "alt": {
+   "vi": "Một chậu cây trầu bà xanh mướt đặt trên bàn gỗ trong phòng khách có ánh sáng dịu từ cửa sổ xa.",
+   "en": "A healthy green pothos plant in a white ceramic pot on a wooden table inside a living room with soft indirect light."
+  }
+ },
+ {
+  "q": "a-own",
+  "img": "weak-plant-dark-corner",
+  "h": 225,
+  "alt": {
+   "vi": "Một chậu cây nhỏ có lá rũ nhạt màu và thân mảnh đặt trong góc phòng tối xa cửa sổ.",
+   "en": "A small potted plant with drooping pale leaves sitting alone in a dimly lit room corner."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

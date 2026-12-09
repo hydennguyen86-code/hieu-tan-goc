@@ -649,3 +649,61 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s4-water-cycle", [
+ {
+  "q": "p-cloud-error",
+  "img": "fluffy-white-cloud-sky",
+  "h": 225,
+  "alt": {
+   "vi": "Một đám mây trắng bông xốp trôi êm đềm trên nền bầu trời xanh trong sáng.",
+   "en": "A single fluffy white cumulus cloud drifting across a wide clear bright blue sky in daylight."
+  }
+ },
+ {
+  "q": "a-well-filter",
+  "img": "clear-filtered-water-glass",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc thuỷ tinh đựng nước lọc trong veo đặt trên mặt bàn bếp gỗ sạch sẽ.",
+   "en": "One single clear glass cup filled with crystal clear filtered water resting on a clean wooden kitchen table."
+  }
+ },
+ {
+  "q": "a-puddle",
+  "img": "sunlit-puddle-brick-yard",
+  "h": 225,
+  "alt": {
+   "vi": "Một vũng nước mưa nông phản chiếu bầu trời xanh đọng trên sân gạch đỏ Việt Nam khi nắng lên sau mưa.",
+   "en": "A shallow rainwater puddle reflecting the blue sky on a red brick courtyard as warm sunshine returns after rain."
+  }
+ },
+ {
+  "q": "a-endless",
+  "img": "vast-sunny-blue-ocean",
+  "h": 225,
+  "alt": {
+   "vi": "Mặt biển xanh mênh mông với những gợn sóng trắng nhẹ trải dài tới tận chân trời dưới trời nắng sáng.",
+   "en": "A vast blue ocean with gentle white waves stretching out to the distant horizon under a bright sunny sky."
+  }
+ },
+ {
+  "q": "a-farm",
+  "img": "clean-canal-beside-paddy",
+  "h": 225,
+  "alt": {
+   "vi": "Cánh đồng lúa xanh mướt Việt Nam nằm cạnh một con kênh nhỏ có dòng nước trong mát chảy êm đềm.",
+   "en": "A lush green Vietnamese rice paddy field bordered by a narrow irrigation canal with clean calm flowing water."
+  }
+ },
+ {
+  "at": "steps.why.blocks.6.items.1",
+  "img": "brown-wastewater-pipe-river",
+  "h": 225,
+  "alt": {
+   "vi": "Một ống cống bê tông từ bờ sông xả dòng nước thải màu nâu đục thẳng xuống sông làm loang vệt bẩn trên mặt nước.",
+   "en": "A concrete pipe from a riverbank pouring dark brown wastewater directly into a river as a murky plume spreads across the water."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

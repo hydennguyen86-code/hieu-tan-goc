@@ -628,3 +628,34 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-methods", [
+ {
+  "q": "p-error",
+  "img": "two-pots-sunlight-and-water",
+  "h": 225,
+  "alt": {
+   "vi": "Một chậu cây đậu non đặt cạnh bình tưới xanh trên bệ cửa sổ nắng, còn chậu cây đậu thứ hai đặt trong góc phòng râm mát.",
+   "en": "One potted green bean plant beside a blue watering can on a sunny windowsill, and a second potted bean plant in a shaded room corner."
+  }
+ },
+ {
+  "q": "p-myth",
+  "img": "friends-discussing-science-notebook",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bạn nữ ngồi ở bàn thí nghiệm cạnh chậu cây nhỏ, một bạn mỉm cười động viên bạn còn lại đang nhìn cuốn sổ mở.",
+   "en": "Two Vietnamese middle school girls at a classroom science desk beside a potted plant, one smiling warmly to encourage the other looking at an open notebook."
+  }
+ },
+ {
+  "q": "a-plan",
+  "img": "potted-water-spinach-can",
+  "h": 225,
+  "alt": {
+   "vi": "Một chậu đất nung trồng rau muống non đặt cạnh chiếc bình tưới nhựa màu xanh trên bàn gỗ ngoài vườn nắng.",
+   "en": "A terracotta pot of young green water spinach seedlings resting beside a small green watering can on a sunny wooden garden table."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

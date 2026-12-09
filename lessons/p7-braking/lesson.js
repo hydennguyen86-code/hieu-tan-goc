@@ -659,3 +659,61 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-braking", [
+ {
+  "q": "c-react",
+  "img": "blue-sedan-dry-road",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc ô tô con màu xanh dương chạy đều trên con đường nhựa thẳng khô ráo rợp cây xanh.",
+   "en": "A blue family sedan driving steadily along a straight dry tree-lined asphalt road in clear daylight."
+  }
+ },
+ {
+  "q": "c-phone",
+  "img": "driver-glancing-at-phone",
+  "h": 225,
+  "alt": {
+   "vi": "Góc nhìn trong khoang lái ô tô: người lái một tay giữ vô-lăng, cúi nhìn chiếc điện thoại trên tay trong khi con đường thẳng trải dài phía trước.",
+   "en": "Interior view of a car cabin showing a driver with one hand on the wheel glancing down at a smartphone while a straight road stretches ahead."
+  }
+ },
+ {
+  "q": "p-connect",
+  "img": "two-cars-wet-rainy-road",
+  "h": 225,
+  "alt": {
+   "vi": "Hai chiếc ô tô chạy nối đuôi nhau trên mặt đường nhựa ướt bóng dưới cơn mưa nhẹ, nước bắn lên sau bánh xe.",
+   "en": "Two passenger cars driving one behind the other along a wet glistening asphalt road in light rain with fine spray behind the tires."
+  }
+ },
+ {
+  "q": "p-react",
+  "img": "motorbike-riding-dry-road",
+  "h": 225,
+  "alt": {
+   "vi": "Một người lớn đội mũ bảo hiểm lái chiếc xe máy màu đỏ chạy trên con đường khô ráo rợp cây xanh ban ngày.",
+   "en": "A Vietnamese adult wearing a helmet riding a red motorbike smoothly along a dry tree-lined road in daylight."
+  }
+ },
+ {
+  "q": "a-cross",
+  "img": "students-waiting-at-crosswalk",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bạn học sinh đứng an toàn trên vỉa hè cạnh vạch sang đường, nhìn về phía chiếc xe máy đang chạy tới từ xa.",
+   "en": "Two Vietnamese middle school students standing safely on a sidewalk beside a crosswalk looking at an approaching motorbike in the distance."
+  }
+ },
+ {
+  "q": "a-school",
+  "img": "calm-street-outside-school",
+  "h": 225,
+  "alt": {
+   "vi": "Con đường trước cổng trường học Việt Nam lúc tan học, học sinh đi bộ gọn gàng trên vỉa hè và một chiếc ô tô bạc chạy chậm qua vạch kẻ đường.",
+   "en": "A calm street outside a Vietnamese school gate at dismissal time with students walking on the sidewalk as a silver car drives slowly past a crosswalk."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

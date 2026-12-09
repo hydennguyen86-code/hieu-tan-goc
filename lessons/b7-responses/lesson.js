@@ -815,3 +815,61 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-responses", [
+ {
+  "q": "c-buffalo",
+  "img": "buffalo-hearing-bamboo-clapper",
+  "h": 225,
+  "alt": {
+   "vi": "Một con trâu xám đen đi thong thả dọc lối cỏ về phía chuồng gỗ nơi người nông dân cầm chiếc mõ tre.",
+   "en": "A dark gray Vietnamese water buffalo walking along a village path toward a wooden barn where a farmer holds a bamboo clapper."
+  }
+ },
+ {
+  "q": "p-turn-pot",
+  "img": "rotating-windowsill-pot",
+  "h": 225,
+  "alt": {
+   "vi": "Đôi tay học sinh nhẹ nhàng xoay chậu cây đậu non trên bệ cửa sổ có nắng chiếu xiên từ một bên.",
+   "en": "A teenager hands gently rotating a small potted green bean sprout on a wooden windowsill with sunlight from one side."
+  }
+ },
+ {
+  "q": "a-trellis",
+  "img": "loofah-vine-base-trellis",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây mướp non mọc dưới chân giàn tre trống mới dựng trong vườn nhà Việt Nam đầy nắng.",
+   "en": "A young green loofah vine growing at the base of a newly built bare bamboo trellis frame in a sunny garden."
+  }
+ },
+ {
+  "q": "a-light-trap",
+  "img": "rice-field-light-trap",
+  "h": 225,
+  "alt": {
+   "vi": "Một bóng đèn bẫy côn trùng sáng rực treo trên khung gỗ phía trên chậu nước rộng bên bờ ruộng lúa ban đêm.",
+   "en": "A bright electric insect trap lamp hanging on a wooden stand above a shallow water basin beside a rice field at night."
+  }
+ },
+ {
+  "q": "a-scarecrow",
+  "img": "sparrows-perched-on-scarecrow",
+  "h": 225,
+  "alt": {
+   "vi": "Một bù nhìn rơm mặc áo cũ đội nón lá đứng giữa ruộng lúa chín vàng, hai chú chim sẻ nhỏ thản nhiên đậu trên cánh tay.",
+   "en": "A straw scarecrow in an old shirt and conical hat standing in a golden rice field with two small sparrows perched on its arm."
+  }
+ },
+ {
+  "q": "a-habit",
+  "img": "student-waking-early-morning",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn học sinh vui vẻ vươn vai thức dậy trên giường gọn gàng bên cửa sổ tràn ngập nắng sáng sớm.",
+   "en": "A cheerful Vietnamese middle school student stretching happily on a neat bed beside an open window in early morning sunlight."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

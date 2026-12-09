@@ -768,3 +768,34 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-respiration", [
+ {
+  "q": "c-peanuts",
+  "img": "fresh-damp-peanuts-sack",
+  "h": 225,
+  "alt": {
+   "vi": "Một bao tải đay mở miệng đựng đầy củ lạc tươi vừa nhổ còn ẩm và dính đất đặt trên hiên gạch mát.",
+   "en": "An open burlap sack filled with freshly harvested damp peanut pods resting on a shaded tiled porch floor."
+  }
+ },
+ {
+  "q": "p-co2",
+  "img": "dry-paddy-rice-sack",
+  "h": 225,
+  "alt": {
+   "vi": "Một bao tải đay mở miệng đựng đầy hạt thóc vàng khô sạch đặt trên sân gạch đỏ đầy nắng ở làng quê.",
+   "en": "A single open burlap sack filled with dry golden paddy rice grains standing on a sunny red brick village courtyard."
+  }
+ },
+ {
+  "q": "a-run",
+  "img": "student-sprinting-track",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nữ học sinh mặc đồng phục thể thao đang chạy nhanh trên đường chạy sân trường nắng sáng.",
+   "en": "A Vietnamese middle school girl in a sports uniform sprinting fast along a school running track in daylight."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

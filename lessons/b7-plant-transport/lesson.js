@@ -857,3 +857,52 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-plant-transport", [
+ {
+  "q": "c-tuber",
+  "img": "harvested-sweet-potato-plant",
+  "h": 225,
+  "alt": {
+   "vi": "Một dây khoai lang mới nhổ đặt trên đất vườn, phía trên là lá xanh và phía dưới có hai củ khoai lang tím đỏ.",
+   "en": "A freshly harvested sweet potato plant on brown soil showing green leaves above and two reddish-purple tubers below."
+  }
+ },
+ {
+  "q": "a-transplant",
+  "img": "transplanting-trimmed-sapling",
+  "h": 225,
+  "alt": {
+   "vi": "Đôi tay người làm vườn trồng một cây con đã tỉa thưa lá xuống hố đất trong ngày râm mát.",
+   "en": "A gardener hands planting a young sapling with trimmed sparse leaves into a garden hole on an overcast day."
+  }
+ },
+ {
+  "q": "a-fertiliser",
+  "img": "dry-rice-field-fertiliser",
+  "h": 225,
+  "alt": {
+   "vi": "Cận cảnh ruộng lúa non có mặt đất khô nẻ, các hạt phân trắng nằm rải rác trên bề mặt đất khô.",
+   "en": "A close view of young green rice shoots in dry cracked soil with scattered white fertiliser granules on the surface."
+  }
+ },
+ {
+  "q": "a-shade",
+  "img": "shade-under-schoolyard-tree",
+  "h": 225,
+  "alt": {
+   "vi": "Hai bạn học sinh nghỉ mát dưới tán cây xanh rộng trong sân trường vào trưa nắng, gần đó có mái tôn.",
+   "en": "Two Vietnamese middle school students resting in the shade of a leafy schoolyard tree at sunny midday near a metal roof."
+  }
+ },
+ {
+  "q": "a-greens",
+  "img": "lush-leafy-vegetable-bed",
+  "h": 225,
+  "alt": {
+   "vi": "Các luống rau cải và rau muống xanh mướt mọc dày trong vườn nhà Việt Nam đầy nắng.",
+   "en": "Lush rows of green mustard greens and water spinach growing in dark soil beds in a sunny Vietnamese garden."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

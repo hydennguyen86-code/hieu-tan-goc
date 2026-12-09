@@ -613,3 +613,61 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s4-water", [
+ {
+  "q": "p-dry-whatif",
+  "img": "drying-shirt-sunny-breeze",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc áo thun xanh phơi trên dây ngoài sân nắng Việt Nam đang khẽ đung đưa trong làn gió nhẹ.",
+   "en": "A damp blue cotton t-shirt hanging on an outdoor clothesline swaying in bright sunshine and a soft breeze over a yard."
+  }
+ },
+ {
+  "q": "p-star-mould",
+  "img": "empty-star-ice-mould",
+  "h": 225,
+  "alt": {
+   "vi": "Một khay khuôn đá silicon màu xanh có các ô hình ngôi sao trống đặt trên bàn bếp cạnh ca nước trong.",
+   "en": "A blue silicone ice tray with hollow five-pointed star molds on a kitchen counter beside a clear glass pitcher of water."
+  }
+ },
+ {
+  "q": "p-sugar",
+  "img": "clear-glass-and-teaspoon",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc thuỷ tinh đựng nước hoàn toàn trong suốt đặt trên bàn gỗ cạnh chiếc thìa kim loại nhỏ.",
+   "en": "A clear glass cup filled with clear water resting on a wooden table beside a small silver teaspoon."
+  }
+ },
+ {
+  "q": "a-salt-field",
+  "img": "sunny-vietnamese-salt-field",
+  "h": 225,
+  "alt": {
+   "vi": "Cánh đồng muối ven biển Việt Nam dưới nắng sáng với các ô ruộng phẳng lấp lánh nước và những mô muối trắng tinh.",
+   "en": "A sunny Vietnamese coastal salt field with shallow flat ponds reflecting the blue sky and small mounds of white sea salt."
+  }
+ },
+ {
+  "q": "a-lid",
+  "img": "water-droplets-pot-lid",
+  "h": 225,
+  "alt": {
+   "vi": "Bàn tay người mẹ nhấc nghiêng nắp nồi kính trên bếp, mặt dưới nắp đọng nhiều giọt nước nhỏ trong suốt.",
+   "en": "A mother hand tilting open a clear glass pot lid above a soup pot with tiny glistening water droplets clinging underneath."
+  }
+ },
+ {
+  "at": "steps.why.blocks.5.items.1",
+  "img": "melting-ice-cubes-plate",
+  "h": 225,
+  "alt": {
+   "vi": "Mấy viên nước đá trong suốt đặt trên đĩa sứ trắng dưới trời ấm, đang tan dần thành vũng nước nhỏ quanh đĩa.",
+   "en": "A few clear ice cubes on a white ceramic plate partly melted into a small pool of clear water."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -714,3 +714,52 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b7-animal-exchange", [
+ {
+  "q": "p-fish",
+  "img": "tilapia-breathing-underwater",
+  "h": 225,
+  "alt": {
+   "vi": "Một con cá rô phi bơi dưới làn nước trong xanh, miệng hơi hé mở và nắp mang mở nhẹ.",
+   "en": "A single tilapia fish swimming underwater with its mouth slightly open and gill cover parted."
+  }
+ },
+ {
+  "q": "p-water",
+  "img": "student-glass-of-water",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn học sinh trung học cơ sở ngồi ở bàn gỗ, tay cầm cốc nước lọc trong suốt.",
+   "en": "A Vietnamese middle school student sitting at a wooden desk holding a clear glass of water."
+  }
+ },
+ {
+  "q": "a-coal",
+  "img": "charcoal-brazier-closed-room",
+  "h": 225,
+  "alt": {
+   "vi": "Một chậu than củi đang cháy hồng đặt trên nền gạch trong phòng ngủ đóng kín cửa sổ gỗ.",
+   "en": "A small metal brazier with glowing charcoal resting on the floor inside a bedroom with closed wooden windows."
+  }
+ },
+ {
+  "q": "a-sweat",
+  "img": "sweaty-football-player",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nam mặc áo thể thao hơi ướt mồ hôi đứng nghỉ trên sân bóng đá cỏ, bên cạnh có quả bóng.",
+   "en": "A Vietnamese teenage boy in a damp blue sports jersey standing on a grassy football field with a soccer ball beside his shoes."
+  }
+ },
+ {
+  "q": "a-hygiene",
+  "img": "washing-hands-before-lunch",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nữ rửa tay bằng xà phòng dưới vòi nước ở bồn rửa cạnh nhà ăn trường học.",
+   "en": "A Vietnamese middle school girl washing her hands with soap under a running tap at a school sink."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

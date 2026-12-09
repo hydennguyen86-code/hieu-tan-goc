@@ -464,3 +464,79 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("s3-landforms", [
+ {
+  "q": "c-flat",
+  "img": "high-flat-plateau",
+  "h": 225,
+  "alt": {
+   "vi": "Một vùng đất rộng nhô cao với sườn dốc và bề mặt phía trên khá bằng phẳng.",
+   "en": "A broad flat-topped highland plateau rising high with steep slopes above a lower green valley."
+  }
+ },
+ {
+  "at": "steps.why.blocks.0.items.1",
+  "img": "tall-steep-mountain",
+  "h": 225,
+  "alt": {
+   "vi": "Một ngọn núi cao sườn dốc và đỉnh nhọn vươn lên nền trời xanh có mây trắng.",
+   "en": "A tall rocky green mountain with steep slopes and a sharp peak under a bright blue sky."
+  }
+ },
+ {
+  "at": "steps.why.blocks.0.items.2",
+  "img": "rounded-green-hill",
+  "h": 225,
+  "alt": {
+   "vi": "Một ngọn đồi xanh thấp có sườn thoải và đỉnh tròn mềm mại dưới trời nắng.",
+   "en": "A gentle low green hill with smooth rounded slopes and a rounded top under a sunny sky."
+  }
+ },
+ {
+  "at": "steps.why.blocks.0.items.3",
+  "img": "plain-and-plateau",
+  "h": 225,
+  "alt": {
+   "vi": "Vùng đồng bằng xanh phẳng rộng ở phía trước, xa hơn là một cao nguyên mặt phẳng nhô cao.",
+   "en": "A wide flat green lowland plain in front of a tall flat-topped plateau rising steeply behind it."
+  }
+ },
+ {
+  "at": "steps.why.blocks.3.items.1",
+  "img": "calm-blue-lake",
+  "h": 225,
+  "alt": {
+   "vi": "Một mặt hồ nước xanh phẳng lặng được bao quanh hoàn toàn bởi bờ đất cỏ xanh và hàng cây.",
+   "en": "A calm blue lake completely surrounded by green grassy banks and leafy trees."
+  }
+ },
+ {
+  "at": "steps.why.blocks.3.items.2",
+  "img": "coastline-wide-sea",
+  "h": 225,
+  "alt": {
+   "vi": "Bờ cát tiếp giáp với vùng biển xanh rộng mở trải dài tới chân trời dưới nắng sáng.",
+   "en": "A sandy coastline meeting a wide sparkling blue sea stretching out to the open horizon."
+  }
+ },
+ {
+  "at": "steps.practice.questions.p-hill.figure",
+  "img": "hill-quiz-scene",
+  "h": 225,
+  "alt": {
+   "vi": "Một ngọn đồi xanh thấp có sườn thoải và đỉnh tròn nằm giữa vùng quê nắng sáng.",
+   "en": "A single low grassy hill with gentle slopes and a rounded top in a sunny rural landscape."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-lake.figure",
+  "img": "park-lake-scene",
+  "h": 225,
+  "alt": {
+   "vi": "Một hồ nước xanh yên ả nằm gọn trong công viên có thảm cỏ xanh và hàng cây bao quanh.",
+   "en": "A calm blue lake completely surrounded by green grass, footpaths, and shady trees in a sunny park."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -111,6 +111,43 @@
     if (x.open && A && !A.some(function (q) { return q && q.type === 'open'; })) A.push(x.open);
   };
 
+  /** AI pictures for a lesson already registered (block <anh-ai> at the end of its lesson.js, written by
+   *  tools/anh-ai.js from reviewed Z-Image pictures in img/ai/<id>/). Runs after <hinh-tro-choi> and wins over it.
+   *  list = [{ q: qid } | { at: 'steps.why.blocks.5.items.1' }, plus img, h (225 | 400), alt: {vi,en}]
+   *  q: the question with that id (anywhere in steps) gets figure = picture.
+   *  at: path from the lesson; each part is a key or the id of a child; the object there gets svg + alt. */
+  KL.photoLesson = function (id, list) {
+    var L = KL.lessons[id];
+    if (!L || !L.steps) { warn('photoLesson: "' + id + '" is not registered'); return; }
+    function child(o, part) {
+      if (!o || typeof o !== 'object') return null;
+      if (Object.prototype.hasOwnProperty.call(o, part)) return o[part];
+      var keys = Object.keys(o);
+      for (var i = 0; i < keys.length; i++) { var v = o[keys[i]]; if (v && typeof v === 'object' && v.id === part) return v; }
+      return null;
+    }
+    function findQ(o, qid) {
+      if (!o || typeof o !== 'object') return null;
+      if (o.id === qid && o.type && o.prompt) return o;
+      var keys = Object.keys(o);
+      for (var i = 0; i < keys.length; i++) { var r = findQ(o[keys[i]], qid); if (r) return r; }
+      return null;
+    }
+    (list || []).forEach(function (p) {
+      var h = p.h || 225;
+      var svg = '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><image href="img/ai/' + id + '/' + p.img +
+        '.jpg" x="0" y="0" width="400" height="' + h + '" preserveAspectRatio="xMidYMid meet"/></svg>';
+      if (p.q) {
+        var q = findQ(L.steps, p.q);
+        if (q) q.figure = { svg: svg, alt: p.alt }; else warn('photoLesson: ' + id + ' has no question ' + p.q);
+        return;
+      }
+      var o = L;
+      String(p.at || '').split('.').forEach(function (part) { o = child(o, part); });
+      if (o && typeof o.svg === 'string') { o.svg = svg; o.alt = p.alt; } else warn('photoLesson: ' + id + ' has no picture at ' + p.at);
+    });
+  };
+
   /** Widgets call this from lessons/<id>/widgets.js. Name must be "<lessonId>/<name>" (or "shared/<name>" for core). */
   KL.registerWidget = function (name, factory) {
     if (typeof name !== 'string' || typeof factory !== 'function') { warn('registerWidget: bad arguments'); return; }

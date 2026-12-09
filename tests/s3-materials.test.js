@@ -6,7 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
-const { load } = require('./helpers');
+const { load, isPhoto } = require('./helpers');
 
 const ID = 's3-materials';
 const WIDGET = ID + '/material-box';
@@ -434,6 +434,7 @@ test('the lesson and widget sources never declare a small font size (no size: 10
 
 test('SVG figures stay free of scripts, event handlers and outside links', () => {
   everyFigureSvg().forEach(([where, svg]) => {
+    if (isPhoto(svg)) return;
     assert.ok(!/<script|\son\w+=|javascript:|<foreignObject|<image|href=/i.test(svg), where + ' is plain SVG');
   });
 });

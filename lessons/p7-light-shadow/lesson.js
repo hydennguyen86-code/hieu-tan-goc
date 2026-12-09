@@ -676,3 +676,43 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-light-shadow", [
+ {
+  "q": "p-energy",
+  "img": "desk-lamp-two-cardboards",
+  "h": 225,
+  "alt": {
+   "vi": "Hai tấm bìa vuông màu xám giống nhau đặt cách nhau trên bàn gỗ, một chiếc đèn bàn bật sáng chiếu thẳng xuống tấm bên trái.",
+   "en": "Two identical gray cardboard squares placed apart on a wooden desk with a bright white desk lamp shining down onto the left one."
+  }
+ },
+ {
+  "q": "a-solar",
+  "img": "cardboard-blocking-solar-panel",
+  "h": 225,
+  "alt": {
+   "vi": "Tấm pin mặt trời nhỏ nối dây với quạt mini trên bàn gỗ dưới ánh đèn, bàn tay cầm tấm bìa nâu che phía trên tấm pin.",
+   "en": "A small dark blue solar panel wired to a mini desk fan under a lamp with a hand holding brown cardboard above the panel."
+  }
+ },
+ {
+  "q": "a-street",
+  "img": "pillar-between-two-lamps",
+  "h": 225,
+  "alt": {
+   "vi": "Một khoảng sân trường lát gạch lúc chập tối có chiếc cột tròn đứng giữa hai cột đèn sáng vàng đặt ở hai phía đối diện.",
+   "en": "A quiet paved school courtyard at dusk with a tall concrete pillar standing between two glowing warm street lamps on opposite sides."
+  }
+ },
+ {
+  "q": "a-photo",
+  "img": "studio-softbox-diffuser-lamp",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc đèn chụp ảnh trên chân máy gắn tấm tán sáng vải trắng vuông lớn phía trước, chiếu về phía chiếc ghế gỗ trước phông trơn.",
+   "en": "A photography studio lamp on a tripod with a large glowing white square softbox diffuser aimed toward a wooden stool against a plain backdrop."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */
