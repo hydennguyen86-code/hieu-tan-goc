@@ -218,13 +218,15 @@
     FIG['cong-sum-de2'] = svg(240, s, 'Tam giác DEF có ∠D = 40°, ∠E = 85°; tia EF kéo dài đến K, góc DFK chưa biết.', 'Triangle DEF with angle D of 40 degrees and angle E of 85 degrees; EF is extended to K; angle DFK is unknown.');
   })();
   (function () {
-    function one(x, n) {
-      var u = 14, B = [x, 185], C = [x + 9.577 * u, 185], A = pt(B, 5 * u, 45), s = tri(A, B, C, n);
+    /* AB = 7, AC = 6, ∠B = 45°: hai tam giác khác nhau (BC ≈ 8,34 hoặc 1,56), nên "hai cạnh và góc không xen giữa" không đủ. */
+    function one(x, bc, n) {
+      var u = 19, B = [x, 190], C = [x + bc * u, 190], A = pt(B, 7 * u, 45), s = tri(A, B, C, n);
       s += ticks(A, B, 1) + ticks(A, C, 2) + angle(B, C, A, 26, { label: '45°', lr: 48, la: 22.5 });
       return s;
     }
-    FIG['cong-case-de1'] = svg(220, one(30, ['A', 'B', 'C']) + one(232, ['M', 'N', 'P']),
-      'Hai tam giác ABC và MNP: AB = MN = 5 cm, AC = MP = 7 cm, góc 45° ở đỉnh B và đỉnh N.', 'Triangles ABC and MNP: AB = MN = 5 cm, AC = MP = 7 cm, a 45 degree angle at B and at N.');
+    var h = Math.sqrt(36 - 24.5);
+    FIG['cong-case-de1'] = svg(220, one(25, 4.95 + h, ['A', 'B', 'C']) + one(250, 4.95 - h, ['M', 'N', 'P']),
+      'Hai tam giác ABC và MNP: AB = MN = 7 cm, AC = MP = 6 cm, góc 45° ở đỉnh B và đỉnh N; hai hình trông khác nhau.', 'Triangles ABC and MNP: AB = MN = 7 cm, AC = MP = 6 cm, a 45 degree angle at B and at N; the two shapes look different.');
   })();
   (function () {
     var O = [200, 125], A = pt(O, 150, 160), C = pt(O, 150, -20), B = pt(O, 105, 215), D = pt(O, 105, 35);
@@ -689,12 +691,12 @@
         o("125°", "125°", "Góc ngoài tại F bằng tổng hai góc trong không kề: ∠DFK = 40° + 85° = 125°.", "Exterior angle ∠DFK = ∠D + ∠E = 40° + 85° = 125°.", true)],
       "∠DFE = 180° − 40° − 85° = 55°, nên góc ngoài ∠DFK = 180° − 55° = 125° (cũng bằng 40° + 85°).",
       "∠DFE = 55°, so exterior ∠DFK = 180° − 55° = 125° (= 40° + 85°).", FIG["cong-sum-de2"]),
-    q("cong-case-de1", "find-error", "cong-case", "m7-congruent-triangles", "Cho ΔABC và ΔMNP có AB = MN = 5 cm, AC = MP = 7 cm, ∠B = ∠N = 45°. Chi kết luận ΔABC = ΔMNP (c.g.c). Chi sai đâu?", "ΔABC and ΔMNP have AB = MN = 5 cm, AC = MP = 7 cm, and ∠B = ∠N = 45°. Chi claims ΔABC = ΔMNP by SAS. What is wrong?",
+    q("cong-case-de1", "find-error", "cong-case", "m7-congruent-triangles", "Cho ΔABC và ΔMNP có AB = MN = 7 cm, AC = MP = 6 cm, ∠B = ∠N = 45°. Chi kết luận ΔABC = ΔMNP (c.g.c). Chi sai đâu?", "ΔABC and ΔMNP have AB = MN = 7 cm, AC = MP = 6 cm, and ∠B = ∠N = 45°. Chi claims ΔABC = ΔMNP by SAS. What is wrong?",
       [
         o("Cạnh 5 cm và 7 cm không thể chung một tam giác", "5 cm and 7 cm cannot be sides of one triangle", "Hai cạnh 5 cm và 7 cm vẫn tạo được tam giác. Lỗi nằm ở vị trí của góc bằng nhau.", "Sides of 5 cm and 7 cm can form a triangle. The mistake is where the equal angle sits."), // lỗi: nghi ngờ số đo thay vì xét góc xen giữa
         o("Phải kết luận theo trường hợp g.c.g", "Must use ASA instead", "Chỉ có một cặp góc bằng nhau nên không thể dùng g.c.g.", "Only one pair of angles is equal, so ASA does not apply."), // lỗi: đổi sang g.c.g vô căn cứ
         o("Góc B, N không xen giữa hai cạnh", "Angles B, N are not included", "Góc xen giữa AB và AC là ∠A, không phải ∠B, nên chưa dùng được c.g.c.", "The angle between AB and AC is ∠A, not ∠B, so SAS fails.", true),
-        o("Chi kết luận đúng rồi", "Chi is right", "Hai cạnh và góc không xen giữa (c.c.g) không đảm bảo hai tam giác bằng nhau.", "Two sides and a non-included angle (SSA) do not guarantee congruence.")], // lỗi: quên điều kiện góc xen giữa
+        o("Chi kết luận đúng rồi", "Chi is right", "Hình cho thấy hai tam giác có cùng số đo này mà vẫn khác nhau, nên Chi sai.", "The figure shows two triangles with these measures that still differ, so Chi is wrong.")], // lỗi: quên điều kiện góc xen giữa
       "Trường hợp c.g.c đòi hỏi góc bằng nhau phải xen giữa hai cạnh (tức ∠A = ∠M), còn ∠B không xen giữa AB và AC.",
       "SAS requires the included angle (∠A = ∠M); ∠B is not between AB and AC.", FIG["cong-case-de1"]),
     q("cong-case-de2", "explain", "cong-case", "m7-congruent-triangles", "Cho hình vẽ có hai đoạn thẳng AC và BD cắt nhau tại trung điểm O của mỗi đoạn (OA = OC, OB = OD). ΔOAB = ΔOCD theo trường hợp nào?", "Segments AC and BD bisect each other at O (OA = OC, OB = OD). Which congruence rule proves ΔOAB = ΔOCD?",
