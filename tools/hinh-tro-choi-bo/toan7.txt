@@ -1,1 +1,4 @@
 m7-triangle-perpendicular-altitudes fig:q-well  # lần 5: chữ A ở (220,44) vẫn không nằm cạnh đỉnh nào
+m7-proportion openfig  # CI fig-font: nhãn "2 đường : 3 nước" chỉ 13,8px trên điện thoại 390px
+m7-right-triangle-congruence openfig  # CI fig-font: nhãn 50°, 40° chỉ 13px trên điện thoại
+m7-triangle-medians-bisectors fig:q-ga  # CI fig-font: nhãn "GM = 2 cm" chỉ 13,8px trên điện thoại

@@ -657,13 +657,6 @@
   "explain": {
    "vi": "Tỉ lệ thức giữ nguyên khi nhân hoặc chia cùng một số khác 0, không phải khi cộng thêm cùng một số.",
    "en": "A proportion stays equal when both terms are multiplied or divided by the same non-zero number, not added."
-  },
-  "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"30\" width=\"176\" height=\"160\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><text x=\"102\" y=\"66\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">An</text><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"116\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#b45309\">2 đường : 3 nước</text><text class=\"en\" x=\"102\" y=\"138\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b45309\">2 sugar : 3 water</text></g><rect x=\"210\" y=\"30\" width=\"176\" height=\"160\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"60\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">Bình</text><text class=\"en\" x=\"298\" y=\"80\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Binh</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"116\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#ea580c\">4 đường : 5 nước</text><text class=\"en\" x=\"298\" y=\"138\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">4 sugar : 5 water</text></g></svg>",
-   "alt": {
-    "vi": "Hai bình nước chanh: bình An tỉ lệ 2 đường : 3 nước, bình Bình 4 đường : 5 nước.",
-    "en": "Two lemonade pitchers: An with 2 sugar : 3 water, Binh with 4 sugar : 5 water."
-   }
   }
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);

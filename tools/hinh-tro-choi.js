@@ -126,7 +126,7 @@ const PROTECTED = new Set();
   for (const m of src.matchAll(/(?:borrow\(|\[)'([a-z]\d-[a-z0-9-]+)', *'([a-z0-9-]+)'/g)) PROTECTED.add(m[1] + '/' + m[2]);
 }));
 /* Items held back after review (a lesson test found a real problem): tools/hinh-tro-choi-bo/*.txt, one per line
- * "<bài> <hook|fig:<câu>|prompt:<câu>|opt:<câu>|card:<thẻ>|game:<trò>|open>  # lý do". */
+ * "<bài> <hook|fig:<câu>|prompt:<câu>|opt:<câu>|card:<thẻ>|game:<trò>|open|openfig>  # lý do". */
 const HOLD = new Set();
 const holdDir = path.join(ROOT, 'tools/hinh-tro-choi-bo');
 (fs.existsSync(holdDir) ? fs.readdirSync(holdDir).filter((f) => f.endsWith('.txt')) : []).forEach((f) => fs.readFileSync(path.join(holdDir, f), 'utf8').split('\n').forEach((l) => { const t = l.replace(/#.*/, '').trim().split(/\s+/); if (t.length === 2) HOLD.add(t[0] + ' ' + t[1]); }));
@@ -224,7 +224,7 @@ PAIRS.forEach(([c, s]) => {
       else {
         const q = { id: O.id, type: 'open', kind: O.kind || 'explain', prompt: O.prompt, points: O.points, model: O.model, explain: O.explain };
         const f = fig(S, O.id + '|hình đề của a-own') || fig(S, O.id + '|hình đề');
-        if (f) q.figure = f;
+        if (f && !held(id, 'openfig')) q.figure = f;   // 'openfig' keeps the own-words question but drops its picture
         x.open = q; x.openSkill = O.skill; stat.open++;
       }
     }

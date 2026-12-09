@@ -498,13 +498,6 @@
   "explain": {
    "vi": "Để hai tam giác bằng nhau, luôn cần ít nhất một cặp cạnh tương ứng bằng nhau.",
    "en": "Congruent triangles always require at least one pair of corresponding sides to be equal."
-  },
-  "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,166 44,64 166,166\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polyline points=\"44,152 58,152 58,166\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"32\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"32\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"176\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"64\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\">50°</text><text x=\"110\" y=\"158\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\">40°</text><polygon points=\"234,166 234,64 356,166\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polyline points=\"234,152 248,152 248,166\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"222\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">D</text><text x=\"222\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">E</text><text x=\"366\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">F</text><text x=\"254\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\">50°</text><text x=\"300\" y=\"158\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\">40°</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">△ABC = △DEF ?</text></svg>",
-   "alt": {
-    "vi": "Hai tam giác vuông ABC và DEF cùng cỡ có góc 40 độ và 50 độ.",
-    "en": "Two same-sized right triangles ABC and DEF with 40° and 50° angles."
-   }
   }
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
