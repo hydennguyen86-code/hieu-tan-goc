@@ -117,10 +117,18 @@
     return '<ellipse cx="' + g.cx + '" cy="' + y + '" rx="' + n1(w) + '" ry="14" fill="none" stroke="' + COLD + '" stroke-width="3" stroke-dasharray="6 5"/>';
   }
   function miniGlobe(hi) { var g = { cx: 90, cy: 112, R: 74 }; return D.globe({ cx: g.cx, cy: g.cy, R: g.R, hi: hi }) + capRing(g, hi === 'cold-n'); }
-  var picBear = pic(miniGlobe('cold-n') + D.arrow(118, 40, 196, 60, COLD, 4) + D.ice(290, 120, 190) + art('polar-bear', 286, 93, 1.3) +
-    D.snowflake(228, 30, 12) + D.snowflake(352, 40, 14) + T(290, 190, 'quanh Bắc Cực', 'around the North Pole', LB(COLD)), 230);
-  var picPenguin = pic(miniGlobe('cold-s') + D.arrow(118, 184, 196, 160, COLD, 4) + D.ice(292, 138, 190) + art('penguin', 262, 107, 1.05) + art('penguin', 322, 112, 0.9) +
-    D.snowflake(230, 40, 12) + D.snowflake(360, 46, 14) + T(292, 196, 'quanh Nam Cực', 'around the South Pole', LB(COLD)), 230);
+  /* picture drawn by Z-Image Turbo (img/ai/CREDITS.md): no words in it, labels stay SVG so VI/EN still switch */
+  function photo(name, x, y, w, h) {
+    return '<image href="img/ai/s3-climate-zones/' + name + '.jpg" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid meet"/>';
+  }
+  /** a question picture: the whole 16:9 image, nothing drawn over it */
+  function photoCard(name, viAlt, enAlt) {
+    return { svg: '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">' + photo(name, 0, 0, 400, 225) + '</svg>', alt: { vi: viAlt, en: enAlt } };
+  }
+  var picBear = pic(miniGlobe('cold-n') + D.arrow(118, 40, 196, 60, COLD, 4) + photo('bear', 200, 4, 192, 160) +
+    T(290, 190, 'quanh Bắc Cực', 'around the North Pole', LB(COLD)), 230);
+  var picPenguin = pic(miniGlobe('cold-s') + D.arrow(118, 184, 196, 160, COLD, 4) + photo('penguin', 200, 4, 192, 160) +
+    T(292, 196, 'quanh Nam Cực', 'around the South Pole', LB(COLD)), 230);
   var gVN = { cx: 150, cy: 125, R: 105 };
   var vnC = D.vnCentre(gVN);
   var vnInner = D.globe({ cx: gVN.cx, cy: gVN.cy, R: gVN.R, vn: true }) +
@@ -166,7 +174,7 @@
 
   KL.registerLesson({
     id: 's3-climate-zones',
-    version: 4,
+    version: 5,
     minutes: 20,
     summary: { vi: 'Cùng một Mặt Trời, sao xích đạo nóng còn hai cực đầy băng? Trái Đất có 5 đới khí hậu.', en: 'Same Sun, so why is the equator hot and the poles icy? The Earth has 5 climate zones.' },
 
@@ -348,6 +356,7 @@
             explain: { vi: 'Gần cực lạnh vì nắng chiếu xiên, không phải vì xa Mặt Trời.', en: 'Near the poles it is cold because sunlight is slanted, not because the Sun is further away.' } },
 
           { id: 'p-pair', type: 'mcq', kind: 'find-error',
+            figure: photoCard('pair', 'Bức vẽ của Nam: gấu trắng đứng cạnh chim cánh cụt trên cùng một nền tuyết.', 'Nam\'s drawing: a polar bear next to a penguin on the same snow.'),
             prompt: { vi: 'Nam vẽ gấu trắng và chim cánh cụt chơi chung trên một tảng băng. Nam sai ở đâu?', en: 'Nam draws a polar bear and a penguin playing on the same ice. What is wrong?' },
             options: [
               { text: { vi: 'Chúng sống ở hai cực khác nhau.', en: 'They live at different poles.' }, correct: true, feedback: { vi: 'Đúng. Gấu trắng ở quanh Bắc Cực, chim cánh cụt ở phía nam. Ngoài tự nhiên chúng không gặp nhau.', en: 'Yes. Polar bears live around the North Pole, penguins in the south. In the wild they never meet.' } },
@@ -357,6 +366,7 @@
             explain: { vi: 'Hai đới lạnh ở hai đầu Trái Đất. Mỗi nơi có con vật riêng.', en: 'The two cold zones are at opposite ends of the Earth. Each has its own animals.' } },
 
           { id: 'p-plane', type: 'mcq', kind: 'what-if',
+            figure: photoCard('plane', 'Một chiếc máy bay chở khách đang bay.', 'A passenger plane flying.'),
             prompt: { vi: 'Một máy bay bay từ xích đạo thẳng lên cực Bắc. Mặt đất bên dưới sẽ thế nào?', en: 'A plane flies from the equator straight to the North Pole. What happens to the land below?' },
             options: [
               { text: { vi: 'Lạnh dần, rồi đầy băng tuyết.', en: 'It gets colder, then icy.' }, correct: true, feedback: { vi: 'Đúng. Máy bay đi qua đới nóng, đới ôn hoà, rồi tới đới lạnh.', en: 'Yes. The plane crosses the hot zone, the temperate zone and then the cold zone.' } },
@@ -418,6 +428,7 @@
             explain: { vi: 'Việt Nam ở bán cầu Bắc, trong đới nóng, gần xích đạo hơn cực Bắc.', en: 'Viet Nam is in the Northern Hemisphere, in the hot zone, closer to the equator than to the North Pole.' } },
 
           { id: 'a-pack', type: 'mcq', kind: 'real-world',
+            figure: photoCard('pack', 'Một chiếc va-li mở, còn trống, đặt trên nền tuyết. Phía sau là đồi băng.', 'An open, empty suitcase on snow, with icy hills behind.'),
             prompt: { vi: 'Nhà con đi thăm một nơi ở đới lạnh. Nên mang theo gì?', en: 'Your family visits a place in a cold zone. What should you pack?' },
             options: [
               { text: { vi: 'Đồ bơi và mũ rộng vành.', en: 'Swimsuits and sun hats.' }, feedback: { vi: 'Đồ bơi hợp với biển đới nóng. Ở đới lạnh có băng tuyết, con sẽ bị lạnh cóng.', en: 'Swimsuits suit a beach in the hot zone. In a cold zone there is ice and snow: you would freeze.' } },

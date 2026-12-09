@@ -12,6 +12,8 @@
   var BLOCKS = ['text', 'figure', 'callout', 'chain', 'check', 'widget'];
   var VI_CHARS = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
   var YT_VIDEO = /^https:\/\/(www\.youtube\.com\/watch\?v=[\w-]{11}([&#].*)?|youtu\.be\/[\w-]{11}([?#].*)?)$/;
+  /* the one allowed picture tag: <image href="img/ai|commons/<lesson-id>/<name>.jpg" x y width height [preserveAspectRatio]/> */
+  var KL_IMAGE = /^<image href="img\/(?:ai|commons)\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg"(?:\s+(?:x|y|width|height)="[\d.]+"|\s+preserveAspectRatio="[a-zA-Z ]+")*\s*\/>$/;
   var YT_SEARCH = /^https:\/\/www\.youtube\.com\/results\?search_query=[^\s]+$/;
 
   function validateLesson(lesson, opts) {
@@ -62,7 +64,9 @@
       if (hasSvg) {
         if (!/^\s*<svg[\s>]/.test(f.svg)) err(path + '.svg', 'must start with <svg');
         if (!/viewBox=/.test(f.svg)) err(path + '.svg', 'needs a viewBox (responsive scaling)');
-        if (/<script|\son\w+=|javascript:|<foreignObject|<image|href=["']https?:/i.test(f.svg)) err(path + '.svg', 'no scripts, event attributes, images or external links in SVG');
+        // Pictures only from our own folder (img/ai or img/commons), as a plain <image href="…jpg" …/>.
+        var rest = f.svg.replace(/<image\s[^>]*>/gi, function (tag) { return KL_IMAGE.test(tag) ? '' : '<image'; });
+        if (/<script|\son\w+=|javascript:|<foreignObject|<image|href=["']https?:/i.test(rest)) err(path + '.svg', 'no scripts, event attributes, external images or external links in SVG');
       }
       if (hasW) widgetName(f.widget, path + '.widget');
       bi(f.alt, path + '.alt');
@@ -294,5 +298,5 @@
     return errs;
   }
 
-  KL.validate = { lesson: validateLesson, manifest: validateManifest, Q_TYPES: Q_TYPES, Q_KINDS: Q_KINDS };
+  KL.validate = { lesson: validateLesson, manifest: validateManifest, Q_TYPES: Q_TYPES, Q_KINDS: Q_KINDS, IMAGE: KL_IMAGE };
 })(typeof window !== 'undefined' ? window : globalThis);
